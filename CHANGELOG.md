@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- `Singularity/Valuation/TaylorDominantIndex.lean`: the Taylor lemmas of the cone argument (Volume 5, Chapter 4, Lemmas 4.5.9 and 4.5.11 of the handbook) for a multiplicative valuation. The Taylor bound for `v(f(x) - f(c))` (`valuation_eval_sub_eval_le`), its equality at a strictly dominant index (`valuation_eval_sub_eval_eq_of_dominant`), the stability of the values of the Taylor coefficients (`valuation_eval_hasseDeriv_eq_of_lt`), and the window of the dominant index for real values (`exists_dominant_index_window`).
+
 ## 0.4.75 - 2026-11-29
 
 ### Added
