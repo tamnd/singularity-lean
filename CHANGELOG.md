@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.75 - 2026-11-29
+
 ### Added
 
 - `Singularity/Scheme/AffineDimension.lean`: `ringKrullDim_localization_away_eq`. For a finitely generated domain `A` over a field and a nonzero `f ∈ A`, the localization `A_f` has the same Krull dimension as `A`. This is the affine case of the claim of map node SG0000002Y on open subsets, for basic open subsets.
