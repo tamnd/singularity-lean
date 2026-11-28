@@ -3961,6 +3961,14 @@ status:
       kind: theorem
       status: proved
       note: Map node SG0000002Y, the affine case of the claim on open subsets. For a finitely generated domain A over a field and a nonzero f in A, the localization A_f has the same Krull dimension as A.
+    - name: Singularity.Algebra.regularLocus_hypersurface
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, the case of a hypersurface in affine space. A prime of k[X]/(F) that does not contain some partial derivative of F is in the regular locus.
+    - name: Singularity.Algebra.regularLocus_hypersurface_eq_univ
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, the case of a hypersurface in affine space. If F and its partial derivatives generate the unit ideal, then k[X]/(F) is regular at each prime.
     - name: Singularity.residueAdjoinHom
       kind: definition
       status: proved
