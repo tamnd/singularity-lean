@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.76 - 2026-11-29
+
 ### Added
 
 - `Singularity/Algebra/SmoothHypersurface.lean`: the case of a hypersurface in affine space of map node SG0000000F. For `F ∈ k[X_i : i ∈ σ]`, a prime of `k[X] / (F)` that does not contain some `∂F/∂X_i` is in the regular locus (`regularLocus_hypersurface`). If `F` and the `∂F/∂X_i` generate the unit ideal, then `k[X] / (F)` is regular at each prime (`regularLocus_hypersurface_eq_univ`). The proof uses the Jacobian criterion for one equation and the regularity of `k[X]` from Mathlib.
