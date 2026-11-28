@@ -4385,3 +4385,31 @@ status:
       kind: theorem
       status: proved
       note: Volume 5, Lemma 4.5.11, the window, for real numbers phi_k and Lambda. The statement that k_* is a power of p (Lemma 4.5.10) is not proved, and the real numbers are not connected to a valuation.
+    - name: Singularity.exists_pow_lt_not_dvd_choose
+      kind: theorem
+      status: proved
+      note: The combinatorial part of Volume 5, Lemma 4.5.10. If k >= 1 is not a power of the prime p, then there is j with p^j < k and p does not divide C(k, p^j). The proof uses the theorem of Lucas from Mathlib.
+    - name: Singularity.exists_eq_pow_of_isMin
+      kind: theorem
+      status: proved
+      note: Volume 5, Lemma 4.5.10, the last sentence, for real numbers phi_k and Lambda. Under the inequality (H) of the lemma, each index of the minimum of phi_k + k Lambda on S is a power of p. The inequality (H) is a hypothesis.
+    - name: Singularity.exists_pow_dominant_index_window
+      kind: theorem
+      status: proved
+      note: Volume 5, Lemma 4.5.11, for real numbers phi_k and Lambda. Under the inequality (H) of Lemma 4.5.10, there is a power p^a in S that is the only index of the minimum of phi_k + k mu for mu in a window (Lambda - kappa, Lambda). The inequality (H) is a hypothesis.
+    - name: Singularity.valuation_natCast_eq_one
+      kind: theorem
+      status: proved
+      note: In characteristic p, a natural number n that p does not divide has value 1.
+    - name: Singularity.valuation_hasseDeriv_mul_lt_of_near
+      kind: theorem
+      status: proved
+      note: The pointwise inequality of the proof of Volume 5, Lemma 4.5.10, with a multiplicative valuation. The two properties of c near x from Lemma 4.5.9 are hypotheses, and the passage to the limit Lambda is not proved.
+    - name: Singularity.hasseDeriv_ne_zero_of_near
+      kind: theorem
+      status: proved
+      note: Under the hypotheses of valuation_hasseDeriv_mul_lt_of_near, f_i(x) is not zero and f_i is not zero.
+    - name: Singularity.valuation_hasseDeriv_mul_lt_of_dominant
+      kind: theorem
+      status: proved
+      note: The pointwise inequality of the proof of Volume 5, Lemma 4.5.10, when the Taylor expansion of f_i at x has a unique dominant index. Lemma 4.5.9 is not proved.
