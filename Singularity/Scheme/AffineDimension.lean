@@ -8,6 +8,8 @@ import Mathlib.RingTheory.KrullDimension.Polynomial
 import Mathlib.RingTheory.KrullDimension.Field
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.SetTheory.Cardinal.ENat
+import Mathlib.RingTheory.Localization.InvSubmonoid
+import Mathlib.RingTheory.Algebraic.Basic
 
 /-!
 # The dimension of an affine domain is its transcendence degree
@@ -28,6 +30,7 @@ transcendence degree in towers, since `A` is algebraic over `k[X_1, ..., X_s]`.
   field `k` there is a natural number `n` with `dim A = n` and `trdeg_k A = n`.
 * `Singularity.ringKrullDim_eq_toENat_trdeg`: for such `A`, `dim A` is the transcendence degree
   of `A` over `k`, seen in `WithBot ℕ∞`.
+* `Singularity.ringKrullDim_localization_away_eq`: for a nonzero `f ∈ A`, `dim A_f = dim A`.
 -/
 
 namespace Singularity
@@ -68,6 +71,28 @@ theorem ringKrullDim_eq_toENat_trdeg :
   obtain ⟨n, h1, h2⟩ := exists_ringKrullDim_eq_and_trdeg_eq k A
   rw [h1, h2, Cardinal.toENat_nat]
   all_goals norm_cast
+
+include k in
+/-- Let `A` be a finitely generated domain over a field `k`, and let `f ∈ A` be nonzero. Then the localization `A_f` has the same Krull dimension as `A`. Thus each nonempty basic open subset of `Spec A` has the dimension of `Spec A`. -/
+theorem ringKrullDim_localization_away_eq {f : A} (hf : f ≠ 0) :
+    ringKrullDim (Localization.Away f) = ringKrullDim A := by
+  have hM : Submonoid.powers f ≤ nonZeroDivisors A :=
+    powers_le_nonZeroDivisors_of_noZeroDivisors hf
+  have : IsDomain (Localization.Away f) := IsLocalization.isDomain_localization hM
+  have hA : Algebra.FiniteType A (Localization.Away f) :=
+    IsLocalization.finiteType_of_monoid_fg (Submonoid.powers f) _
+  have : Algebra.FiniteType k (Localization.Away f) :=
+    Algebra.FiniteType.trans (S := A) inferInstance hA
+  have : FaithfulSMul k A :=
+    (faithfulSMul_iff_algebraMap_injective k A).mpr (algebraMap k A).injective
+  have : FaithfulSMul A (Localization.Away f) :=
+    (faithfulSMul_iff_algebraMap_injective _ _).mpr (IsLocalization.injective _ hM)
+  have : Algebra.IsAlgebraic A (Localization.Away f) :=
+    IsLocalization.isAlgebraic (R := A) (S := Localization.Away f) (M := Submonoid.powers f)
+  have h := lift_trdeg_add_eq k A (Localization.Away f)
+  rw [trdeg_eq_zero (R := A) (A := Localization.Away f), Cardinal.lift_zero, add_zero,
+    Cardinal.lift_inj] at h
+  rw [ringKrullDim_eq_toENat_trdeg k (Localization.Away f), ringKrullDim_eq_toENat_trdeg k A, h]
 
 end Affine
 
