@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- `Singularity/Valuation/PthPowerNormalization.lean`: the algebra of the full normalization by `p`-th powers at a centre (Volume 5, Chapter 4, Section 4.5 of the handbook). In characteristic `p`, the Hasse derivatives of `g^p` of order prime to `p` are `0` (`hasseDeriv_pow_char_of_not_dvd`), and `(g^p)_{pj} = (g_j)^p` (`hasseDeriv_mul_pow_char`). For each family `r` there is `Q` with `Q(c) = 0` such that `f - Q^p` keeps the Hasse derivatives of order prime to `p` and has the Taylor coefficients `f_{pj}(c) - r_j^p` (`exists_pth_normalization`), and `z^p = f(x)` gives `(z - Q(x))^p = (f - Q^p)(x)` (`sub_eval_pow_char`). Fact (V) in a general form (`exists_valuation_sum_mul_pow_eq`, `eq_zero_of_sum_mul_pow_eq_zero`). The theorem that the linear term becomes dominant is not proved.
 - `Singularity/Scheme/AffineDimension.lean`: `krullDim_isOpen_eq`. For a finitely generated domain `A` over a field, each nonempty open subset `U` of `Spec A` has the Krull dimension of `A`. The proof finds a nonzero `f` with `D(f) ⊆ U` and uses `dim A_f = dim A`. This is the affine case of the claim on open subsets of map node SG0000002Y.
 
 ## 0.4.76 - 2026-11-29

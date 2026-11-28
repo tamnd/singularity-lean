@@ -3385,6 +3385,38 @@ status:
       kind: theorem
       status: proved
       note: "Volume 5, Chapter 4 of the handbook. If the values v(f - h^p) have no best element, then theta has no best approximation in K. The file does not prove that K(theta)/K is immediate."
+    - name: Singularity.hasseDeriv_pow_char_of_not_dvd
+      kind: theorem
+      status: proved
+      note: "Volume 5, Chapter 4, Section 4.5 of the handbook. In characteristic p, the Hasse derivative of order k of g^p is 0 if p does not divide k."
+    - name: Singularity.hasseDeriv_mul_pow_char
+      kind: theorem
+      status: proved
+      note: "Volume 5, Chapter 4, Section 4.5 of the handbook. In characteristic p, the Hasse derivative of order pj of g^p is the p-th power of the Hasse derivative of order j of g."
+    - name: Singularity.hasseDeriv_sub_pow_char_of_not_dvd
+      kind: theorem
+      status: proved
+      note: "The normalization f - g^p does not change the Hasse derivatives of order prime to p."
+    - name: Singularity.eval_hasseDeriv_mul_sub_pow_char
+      kind: theorem
+      status: proved
+      note: "The Taylor coefficient of order pj at c of f - g^p is f_pj(c) - g_j(c)^p."
+    - name: Singularity.exists_pth_normalization
+      kind: theorem
+      status: proved
+      note: "The full normalization at a centre c. For each family r there is Q with Q(c) = 0 such that f - Q^p has the Hasse derivatives of f in the orders prime to p and the Taylor coefficients f_pj(c) - r_j^p at c for 1 <= j <= n. The handbook section on the full normalization is in preparation."
+    - name: Singularity.sub_eval_pow_char
+      kind: theorem
+      status: proved
+      note: "The equation after the change. If z^p = f(x), then (z - Q(x))^p = (f - Q^p)(x)."
+    - name: Singularity.exists_valuation_sum_mul_pow_eq
+      kind: theorem
+      status: proved
+      note: "Fact (V), Volume 5, Lemma 4.5.2, part 1, in a general form. If the products v(t_e) v(x)^p are different for different indices and nonzero x, then v of the sum of the t_e a_e^p is the largest value of a term."
+    - name: Singularity.eq_zero_of_sum_mul_pow_eq_zero
+      kind: theorem
+      status: proved
+      note: "Fact (V), Volume 5, Lemma 4.5.2, part 1. Under the same hypothesis with each t_e nonzero, a zero sum of the t_e a_e^p has each a_e = 0."
     - name: Singularity.rankOne_iff_mulArchimedean
       kind: theorem
       status: proved

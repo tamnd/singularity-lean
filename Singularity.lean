@@ -289,6 +289,7 @@ import Singularity.Valuation.Coarsening
 import Singularity.Valuation.InftyPlace
 import Singularity.Valuation.QuadraticExtension
 import Singularity.Valuation.PthPowerApproximation
+import Singularity.Valuation.PthPowerNormalization
 import Singularity.Alteration.Basic
 import Singularity.Alteration.Statement
 import Singularity.Alteration.Trace
