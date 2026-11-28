@@ -1564,6 +1564,34 @@ status:
       kind: theorem
       status: proved
       note: Theorem 4.4.16 of Volume 5, Chapter 4 of the handbook. If the log-Jacobian ideal of f is principal with a generator not 0, then f is foliated monomial. The extension of the derivations to E and the two properties of E are hypotheses, and all coordinates are parameters. The existence of a model with a principal log-Jacobian ideal in dimension 4 is open.
+    - name: Singularity.exists_pow_eq_of_pderiv_eq_zero
+      kind: theorem
+      status: proved
+      note: Over a perfect field k of characteristic p, a polynomial in k[x] with all partial derivatives zero is a p-th power.
+    - name: Singularity.derivation_eq_zero_of_isLocalization
+      kind: theorem
+      status: proved
+      note: A derivation of a localization S of R that is zero on the image of R is zero (the quotient rule).
+    - name: Singularity.fractionDerivation
+      kind: def
+      status: proved
+      note: The partial derivative d / d x_i of the fraction field K of k[x]. It extends MvPolynomial.pderiv i.
+    - name: Singularity.fractionDerivation_algebraMap_originLocalRing
+      kind: theorem
+      status: proved
+      note: The hypothesis hext of LogJacobianCriterionField.lean for the local ring L of k[x] at the origin and the fraction field K. The derivation fractionDerivation i extends originDerivation i.
+    - name: Singularity.fractionRing_derivation_eq_zero
+      kind: theorem
+      status: proved
+      note: The hypothesis hdetE of LogJacobianCriterionField.lean. A k-derivation of the fraction field K of k[x] that kills all the x_i is zero.
+    - name: Singularity.exists_pow_eq_of_fractionDerivation_eq_zero
+      kind: theorem
+      status: proved
+      note: The hypothesis hconstE of LogJacobianCriterionField.lean. Over a perfect field k of characteristic p, an element of K that all fractionDerivation j kill is a p-th power.
+    - name: Singularity.isFoliatedMonomial_origin_of_derivLogJacobian_eq_span
+      kind: theorem
+      status: proved
+      note: Theorem 4.4.16 of Volume 5, Chapter 4 of the handbook at the origin of affine space over a perfect field. If the log-Jacobian ideal of f in the local ring L of k[x] at the origin is principal with a generator not 0, then f is foliated monomial for the fraction field of k[x]. The general regular local ring and residual coordinates are not treated. The existence of a model with a principal log-Jacobian ideal in dimension 4 is open.
     - name: Singularity.cpOmega_of_exists
       kind: theorem
       status: proved
