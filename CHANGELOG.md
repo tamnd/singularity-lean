@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- `Singularity/Invariant/LogJacobianCriterionOrigin.lean`: the log-Jacobian criterion at the origin of affine space (Volume 5, Chapter 4, Theorem 4.4.16 of the handbook). Let `k` be a perfect field of characteristic `p` and let `L` be the local ring of `k[x]` at the origin. If the log-Jacobian ideal of `f ∈ L` is principal with a nonzero generator, then `f` is foliated monomial for the fraction field of `k[x]` (`isFoliatedMonomial_origin_of_derivLogJacobian_eq_span`). The file proves the three field hypotheses of `LogJacobianCriterionField.lean` (`fractionDerivation_algebraMap_originLocalRing`, `fractionRing_derivation_eq_zero`, `exists_pow_eq_of_fractionDerivation_eq_zero`), with the lemma that a polynomial with all partial derivatives zero is a `p`-th power (`exists_pow_eq_of_pderiv_eq_zero`). The general regular local ring and residual coordinates are not treated.
 - `Singularity/Valuation/TaylorDominantIndex.lean`: the Taylor lemmas of the cone argument (Volume 5, Chapter 4, Lemmas 4.5.9 and 4.5.11 of the handbook) for a multiplicative valuation. The Taylor bound for `v(f(x) - f(c))` (`valuation_eval_sub_eval_le`), its equality at a strictly dominant index (`valuation_eval_sub_eval_eq_of_dominant`), the stability of the values of the Taylor coefficients (`valuation_eval_hasseDeriv_eq_of_lt`), and the window of the dominant index for real values (`exists_dominant_index_window`).
 
 ## 0.4.75 - 2026-11-29
