@@ -3961,6 +3961,10 @@ status:
       kind: theorem
       status: proved
       note: Map node SG0000002Y, the affine case of the claim on open subsets. For a finitely generated domain A over a field and a nonzero f in A, the localization A_f has the same Krull dimension as A.
+    - name: Singularity.krullDim_isOpen_eq
+      kind: theorem
+      status: proved
+      note: Map node SG0000002Y, the affine case of the claim on open subsets. For a finitely generated domain A over a field, each nonempty open subset of Spec A, with the order of Spec A, has the Krull dimension of A.
     - name: Singularity.Algebra.regularLocus_hypersurface
       kind: theorem
       status: proved

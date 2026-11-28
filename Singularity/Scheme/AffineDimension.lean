@@ -10,6 +10,7 @@ import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.SetTheory.Cardinal.ENat
 import Mathlib.RingTheory.Localization.InvSubmonoid
 import Mathlib.RingTheory.Algebraic.Basic
+import Mathlib.RingTheory.Spectrum.Prime.Topology
 
 /-!
 # The dimension of an affine domain is its transcendence degree
@@ -31,6 +32,7 @@ transcendence degree in towers, since `A` is algebraic over `k[X_1, ..., X_s]`.
 * `Singularity.ringKrullDim_eq_toENat_trdeg`: for such `A`, `dim A` is the transcendence degree
   of `A` over `k`, seen in `WithBot ℕ∞`.
 * `Singularity.ringKrullDim_localization_away_eq`: for a nonzero `f ∈ A`, `dim A_f = dim A`.
+* `Singularity.krullDim_isOpen_eq`: each nonempty open subset of `Spec A` has the dimension of `A`.
 -/
 
 namespace Singularity
@@ -93,6 +95,31 @@ theorem ringKrullDim_localization_away_eq {f : A} (hf : f ≠ 0) :
   rw [trdeg_eq_zero (R := A) (A := Localization.Away f), Cardinal.lift_zero, add_zero,
     Cardinal.lift_inj] at h
   rw [ringKrullDim_eq_toENat_trdeg k (Localization.Away f), ringKrullDim_eq_toENat_trdeg k A, h]
+
+include k in
+/-- Let `A` be a finitely generated domain over a field `k`, and let `U` be a nonempty open subset of `Spec A`. Then `U`, with the order of `Spec A`, has the Krull dimension of `A`. This is the affine case of map node SG0000002Y for each nonempty open subset. -/
+theorem krullDim_isOpen_eq {U : Set (PrimeSpectrum A)} (hU : IsOpen U) (hne : U.Nonempty) :
+    Order.krullDim U = ringKrullDim A := by
+  apply le_antisymm
+  · exact Order.krullDim_le_of_strictMono Subtype.val fun _ _ h => h
+  · obtain ⟨x, hx⟩ := hne
+    obtain ⟨_, ⟨f, rfl⟩, hxf, hfU⟩ :=
+      PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hx hU
+    have hf : f ≠ 0 := by
+      rintro rfl
+      exact (PrimeSpectrum.mem_basicOpen 0 x).mp hxf x.asIdeal.zero_mem
+    rw [← ringKrullDim_localization_away_eq k A hf]
+    let g : PrimeSpectrum (Localization.Away f) → U := fun q =>
+      ⟨PrimeSpectrum.comap (algebraMap A (Localization.Away f)) q, hfU (by
+        show _ ∈ (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum A))
+        rw [← PrimeSpectrum.localization_away_comap_range (Localization.Away f) f]
+        exact ⟨q, rfl⟩)⟩
+    have hmono : Monotone g := fun p q h =>
+      show (PrimeSpectrum.comap (algebraMap A (Localization.Away f)) p).asIdeal ≤
+        (PrimeSpectrum.comap (algebraMap A (Localization.Away f)) q).asIdeal from Ideal.comap_mono h
+    exact Order.krullDim_le_of_strictMono g (hmono.strictMono_of_injective fun p q h =>
+      PrimeSpectrum.localization_comap_injective (S := Localization.Away f) (Submonoid.powers f)
+        (congrArg Subtype.val h))
 
 end Affine
 

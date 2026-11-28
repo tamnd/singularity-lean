@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- `Singularity/Scheme/AffineDimension.lean`: `krullDim_isOpen_eq`. For a finitely generated domain `A` over a field, each nonempty open subset `U` of `Spec A` has the Krull dimension of `A`. The proof finds a nonzero `f` with `D(f) ⊆ U` and uses `dim A_f = dim A`. This is the affine case of the claim on open subsets of map node SG0000002Y.
+
 ## 0.4.76 - 2026-11-29
 
 ### Added
