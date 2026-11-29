@@ -4021,6 +4021,26 @@ status:
       kind: theorem
       status: proved
       note: Map node SG0000000G for several equations. A prime of k[X] / (F_0, ..., F_(r-1)) that does not contain the image of an r by r minor of the Jacobian matrix is in the regular locus.
+    - name: Singularity.Algebra.regularLocus_eq_univ_of_isRegularRing
+      kind: theorem
+      status: proved
+      note: Each prime of a regular ring is in its regular locus.
+    - name: Singularity.Algebra.isRegularRing_of_submersivePresentation
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, the case of a submersive presentation. A k-algebra with a submersive presentation over a field k is a regular ring.
+    - name: Singularity.Algebra.isRegularRing_of_isStandardSmooth
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, the standard smooth case. A standard smooth algebra over a field is a regular ring.
+    - name: Singularity.Algebra.isRegularRing_of_smooth
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, the affine case. A smooth algebra over a field is a regular ring.
+    - name: Singularity.Algebra.regularLocus_eq_univ_of_smooth
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, the affine case. The regular locus of a smooth algebra over a field is all of its spectrum.
     - name: Singularity.Algebra.regularLocus_hypersurface
       kind: theorem
       status: proved

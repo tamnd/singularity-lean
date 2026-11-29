@@ -41,6 +41,7 @@ import Singularity.Algebra.RegularLocus
 import Singularity.Algebra.Jacobian
 import Singularity.Algebra.SmoothHypersurface
 import Singularity.Algebra.JacobianSeveral
+import Singularity.Algebra.SmoothRegular
 import Singularity.Algebra.GenericRegular
 import Singularity.Algebra.GenericRegularPerfect
 import Singularity.Algebra.FlatDescent
