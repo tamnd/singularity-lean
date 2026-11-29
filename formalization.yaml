@@ -1324,6 +1324,54 @@ status:
       kind: theorem
       status: proved
       note: The theorem of Temkin, foliated log monomialization along a valuation and the monomial step give local uniformization over a perfect field. The three inputs are explicit hypotheses that the library does not prove. Foliated log monomialization is open in transcendence degree 4.
+    - name: Singularity.ProblemW
+      kind: statement
+      status: open
+      note: Statement 4 of milestone LM5, Problem W (Volume 9, Problem 3.35.6 of the handbook). For a valuation of rank 1 with a residue field algebraic over k and a rational rank less than n, an element of a regular model that is not a p-th power becomes foliated monomial at the centre of a larger model. The condition that the valuation is not formally monomial is not in the definition. This is a definition of a proposition, not an axiom. It is open for n equal to 4.
+    - name: Singularity.WeakLogMonomializationOneDependent
+      kind: statement
+      status: open
+      note: Statement 5 of milestone LM5, the conjecture with one dependent variable (Volume 9, Conjecture 3.35.7 of the handbook). Weak log monomialization holds along each valuation with rational rank n - 1 and a residue field algebraic over k. This is a definition of a proposition, not an axiom. It is open for n at least 4.
+    - name: Singularity.TruncatedLogMonomializationOneDependent
+      kind: statement
+      status: open
+      note: Statement 6 of milestone LM5, the truncated form (Volume 9, Conjecture 3.35.11 of the handbook). For the valuations of Statement 5 and each value gamma, weak log monomialization holds up to elements of value larger than gamma. This is a definition of a proposition, not an axiom. It follows from Statement 5, and it is open for n at least 4.
+    - name: Singularity.FoliatedLogMonomializationOutsideOpenCase
+      kind: statement
+      status: open
+      note: Foliated log monomialization along each valuation that is not in the class of Problem W. This is an added hypothesis of resolutionDimFourCharP_of_problemW. The package does not prove it. In transcendence degree 4 it contains the valuations with defect at least 2, and it is open.
+    - name: Singularity.LocalUniformizationOfPerfectFour
+      kind: statement
+      status: open
+      note: Local uniformization in transcendence degree 4 over perfect fields of characteristic p gives it over all fields of characteristic p. This is an added hypothesis of resolutionDimFourCharP_of_problemW. The package does not prove it.
+    - name: Singularity.IsMonomialModPowUpTo
+      kind: definition
+      status: proved
+      note: Volume 9, Definition 3.35.9 of the handbook. The element f is h^p + g^p u x^a + e with v(e) larger than gamma and larger than the value of the monomial.
+    - name: Singularity.IsMonomialModPow.isMonomialModPowUpTo
+      kind: theorem
+      status: proved
+      note: Volume 9, Lemma 3.35.10 of the handbook. In a regular local ring an element that is monomial modulo p-th powers is monomial up to each value, with e equal to 0.
+    - name: Singularity.truncatedLogMonomializationOneDependent_of_weakLogMonomializationOneDependent
+      kind: theorem
+      status: proved
+      note: Statement 5 of milestone LM5 gives Statement 6.
+    - name: Singularity.foliatedLogMonomialization_of_problemW
+      kind: theorem
+      status: proved
+      note: Problem W and foliated log monomialization outside the class of Problem W give FoliatedLogMonomialization. Both inputs are explicit hypotheses that the library does not prove.
+    - name: Singularity.IsOpenCaseValuation.not_isAbhyankarValuation
+      kind: theorem
+      status: proved
+      note: A valuation in the class of Problem W is not an Abhyankar valuation.
+    - name: Singularity.localUniformizationFour_of_problemW
+      kind: theorem
+      status: proved
+      note: Problem W, foliated log monomialization outside the class of Problem W, the theorem of Temkin, the toric step and the reduction to perfect fields give LocalUniformizationFour. The inputs are explicit hypotheses that the library does not prove. This does not prove local uniformization in dimension 4.
+    - name: Singularity.resolutionDimFourCharP_of_problemW
+      kind: theorem
+      status: proved
+      note: Problem W, the theorem of Temkin, the toric step, the patching statement, the known statements in transcendence degree 2 and 3, foliated log monomialization outside the class of Problem W and the reduction to perfect fields give ResolutionDimFourCharP. The inputs are explicit hypotheses that the library does not prove. This does not prove resolution in dimension 4.
     - name: Singularity.hasLocalUniformization_of_isGalois
       kind: theorem
       status: proved
