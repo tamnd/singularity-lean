@@ -48,7 +48,7 @@ Let `a` be a nonzero element of `R`. Then `a = x ^ n u` with `u` a power series 
 ## What is not proved
 
 * This file does not prove that the completion of `R` is `k[[x]]`. It only constructs the `p`-th root of `f ^ p` in the completion of `R`, from the truncations of `f`. This is the only fact about the completion that Proposition 5.3.8 needs. The file `Singularity/Algebra/NagataRingFibre.lean` proves that the completion is `k[[x]]` and that `R` is not a G-ring.
-* In Example 5.3.9 we do not prove that `D` is local of dimension `1`.
+* This file does not prove that `D` in Example 5.3.9 is local of dimension `1`. The file `Singularity/Algebra/NagataRingAdjoin.lean` proves it.
 
 ## References
 
