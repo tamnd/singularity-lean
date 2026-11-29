@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.88 - 2026-11-30
+
 ### Added
 
 - Prove that the ring $D = R[f]$ of Example 5.3.9 is a Noetherian local domain of Krull dimension $1$ (Volume 1), in `Singularity/Algebra/NagataRingAdjoin.lean`.
