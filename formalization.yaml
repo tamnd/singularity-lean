@@ -3517,6 +3517,22 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Proposition 5.3.8 of the handbook, step 1: a finite integral closure is a discrete valuation ring.'
+    - name: Singularity.Algebra.tensorAdicCompletionAlgEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 1, Proposition 5.3.8 of the handbook, step 2: the tensor product of the I-adic completion of R with a finite R-algebra S is the J-adic completion of S when J^c is in IS and IS is in J.'
+    - name: Singularity.Algebra.exists_maximalIdeal_pow_eq_map_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.3.8 of the handbook, step 2: the maximal ideal of R generates a power of the maximal ideal of R prime.'
+    - name: Singularity.Algebra.tensorProductAdicCompletionAlgEquivOfIsDiscreteValuationRing
+      kind: definition
+      status: proved
+      note: 'Volume 1, Proposition 5.3.8 of the handbook, step 2: the tensor product of R prime with the completion of R is the completion of R prime.'
+    - name: Singularity.Algebra.isDomain_tensorProduct_adicCompletion_of_isDiscreteValuationRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.3.8 of the handbook, step 2: the tensor product of R prime with the completion of R is a domain.'
     - name: Singularity.Algebra.not_finite_of_not_finite_of_finite
       kind: theorem
       status: proved
