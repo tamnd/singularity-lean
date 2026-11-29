@@ -2909,6 +2909,22 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Section 3.3 of the handbook, the surface A_m: the chart for z has a singular point at the origin.'
+    - name: Singularity.Algebra.amChartRingEquivAmRing
+      kind: definition
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, the surface A_m: the ring k[z, a, b]/(ab - z^(m-1)) is isomorphic to A_(m-2).'
+    - name: Singularity.Algebra.amChartEquivAmRing
+      kind: definition
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, the surface A_m: the chart for z is isomorphic to A_(m-2).'
+    - name: Singularity.Algebra.map_amChartOrigin_amChartRingEquivAmRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, the surface A_m: the origin (z, a, b) goes to the ideal (x, y, z) of A_(m-2).'
+    - name: Singularity.Algebra.map_amChartOriginImage_amChartEquivAmRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, the surface A_m: the origin of the chart goes to the ideal (x, y, z) of A_(m-2).'
     - name: Singularity.Algebra.isRegular_amX_z
       kind: theorem
       status: proved
