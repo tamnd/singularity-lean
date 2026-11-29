@@ -23,7 +23,7 @@ The valuations are multiplicative, as in the other files of the repository. A la
 * `Singularity.DenseSubfield.image_eq_range`: if `E` is dense, then `v` takes the same values on `E` and on `L` (part 2, the value group).
 * `Singularity.DenseSubfield.exists_valuation_sub_lt_one`: if `E` is dense and `v z = 1`, then there is `c ∈ E` with `v (z - c) < 1` (part 2, the residue field).
 * `Singularity.DenseSubfield.of_le`: if `E ≤ E'` and `E` is dense, then `E'` is dense (part 3).
-* `Singularity.DenseSubfield.exists_valuation_sub_lt_of_mem` and `Singularity.DenseSubfield.comap_subtype`: if `E` is dense in `L` and `E ≤ E'`, then `E` is dense in `E'`, in an elementary form and for the restriction of `v` to `E'` (part 3).
+* `Singularity.DenseSubfield.comap_subtype`: if `E` is dense in `L` and `E ≤ E'`, then `E`, as a subfield of `E'`, is dense for the restriction of `v` to `E'` (part 3).
 
 ## The proof
 
@@ -105,11 +105,6 @@ theorem of_le (hE : DenseSubfield v E) (hEE' : E ≤ E') : DenseSubfield v E' :=
   intro z y hy
   obtain ⟨c, hc, h⟩ := hE z y hy
   exact ⟨c, hEE' hc, h⟩
-
-/-- Part 3 of Volume 9, Lemma 3.45.5 of the handbook, in an elementary form. If `E` is dense in `L`, then for each `z ∈ E'` and each nonzero `y ∈ E'` there is `c ∈ E` with `v (z - c) < v y`. So `E` is dense in `E'`, and no new valuation on `E'` is necessary for this statement. -/
-theorem exists_valuation_sub_lt_of_mem (hE : DenseSubfield v E) {z y : L} (_hz : z ∈ E')
-    (_hy : y ∈ E') (hy0 : y ≠ 0) : ∃ c ∈ E, v (z - c) < v y :=
-  hE z y hy0
 
 /-- Part 3 of Volume 9, Lemma 3.45.5 of the handbook, with the restriction of `v` to `E'`. If `E ≤ E'` and `E` is dense in `L`, then `E`, as a subfield of `E'`, is dense for the restriction of `v` to `E'`. -/
 theorem comap_subtype (hE : DenseSubfield v E) (hEE' : E ≤ E') :

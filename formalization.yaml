@@ -5293,10 +5293,6 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 9, Lemma 3.45.5, part 3, a larger subfield is dense.'
-    - name: Singularity.DenseSubfield.exists_valuation_sub_lt_of_mem
-      kind: theorem
-      status: proved
-      note: 'Volume 9, Lemma 3.45.5, part 3, the dense subfield is dense in an intermediate field, elementary form.'
     - name: Singularity.DenseSubfield.comap_subtype
       kind: theorem
       status: proved
