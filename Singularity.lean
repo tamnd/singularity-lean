@@ -96,6 +96,7 @@ import Singularity.Scheme.RegularLocusJ2
 import Singularity.Algebra.ExcellenceCores
 import Singularity.Algebra.NagataStepOne
 import Singularity.Algebra.GenericFormalFibre
+import Singularity.Algebra.NagataStepTwo
 import Singularity.Curves.Resolution
 import Singularity.Fidelity.Positive
 import Singularity.Fidelity.Negative
