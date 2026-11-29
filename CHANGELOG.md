@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.88 - 2026-11-30
+
 ### Added
 
 - Prove the uniqueness of the Cohen ring for a perfect field: each Cohen ring for $k$ is isomorphic to $W(k)$ (Volume 1, Theorem 4.4.9), in `Singularity/Algebra/CohenUnique.lean`.
