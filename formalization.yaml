@@ -3585,6 +3585,30 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Proposition 5.1.6 of the handbook: a Dedekind domain of characteristic 0 is a G-ring.'
+    - name: Singularity.Algebra.isGRing_of_isDedekindDomain_of_isFractionRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 1 for a Dedekind domain: a Dedekind domain whose field of fractions has characteristic 0 is a G-ring.'
+    - name: Singularity.Algebra.isGRing_ringOfIntegers
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 1 for a Dedekind domain: the ring of integers of a number field is a G-ring.'
+    - name: Singularity.Algebra.isRegularLocalRing_localization_of_isDedekindDomain
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 1 for a Dedekind domain: each localization of a Dedekind domain at a prime is a regular local ring.'
+    - name: Singularity.Algebra.isRegularRing_of_isDedekindDomain
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 1 for a Dedekind domain: a Dedekind domain is a regular ring.'
+    - name: Singularity.Algebra.regularLocus_eq_univ_of_isDedekindDomain
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 1 for a Dedekind domain: the regular locus of a Dedekind domain is the whole spectrum.'
+    - name: Singularity.Algebra.isJ1_of_isDedekindDomain
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 1 for a Dedekind domain: a Dedekind domain is J-1.'
     - name: Singularity.Algebra.isGRing_int
       kind: theorem
       status: proved

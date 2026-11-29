@@ -102,6 +102,7 @@ import Singularity.Scheme.RegularLocusJ2
 import Singularity.Algebra.ExcellenceCores
 import Singularity.Algebra.NagataStepOne
 import Singularity.Algebra.GenericFormalFibre
+import Singularity.Algebra.DedekindGRing
 import Singularity.Algebra.NagataStepTwo
 import Singularity.Algebra.NagataProposition
 import Singularity.Algebra.NagataRing
