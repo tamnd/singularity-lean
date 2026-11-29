@@ -3385,6 +3385,38 @@ status:
       kind: theorem
       status: proved
       note: "Volume 5, Chapter 4 of the handbook. If the values v(f - h^p) have no best element, then theta has no best approximation in K. The file does not prove that K(theta)/K is immediate."
+    - name: Singularity.exists_forall_mul_pow_lt
+      kind: theorem
+      status: proved
+      note: "Volume 5, Chapter 4, Section 4.6, the claim in the proof of Theorem 4.6.6, part 2, in multiplicative notation. If theta^p = f, theta has no best approximation in K and the value group is archimedean, then each nonzero g of degree less than p is of constant type. Rank one is the hypothesis MulArchimedean."
+    - name: Singularity.exists_valuation_eval_eq
+      kind: theorem
+      status: proved
+      note: "Volume 5, Chapter 4, Section 4.6, Lemma 4.6.5 in the case of constant type, pointwise. For h near theta, w(g(h)) = w(g(theta)) and w(g(theta) - g(h)) < w(g(theta)). The form with a dominant index and a window for real values is not proved."
+    - name: Singularity.exists_forall_mul_pow_lt_of_lt_natDegree
+      kind: theorem
+      status: proved
+      note: "The inductive step of the proof of Volume 5, Theorem 4.6.6, part 2, with the claim for the smaller degrees as a hypothesis. A Newton iteration in K replaces Hensel's lemma in the completion."
+    - name: Singularity.exists_valuation_aeval_sub_lt_of_natDegree_le_one
+      kind: theorem
+      status: proved
+      note: "Volume 5, Theorem 4.6.6, part 2, for the elements c1 theta + c0. No archimedean hypothesis is needed."
+    - name: Singularity.exists_valuation_aeval_sub_algebraMap_lt
+      kind: theorem
+      status: proved
+      note: "Volume 5, Theorem 4.6.6, part 2. Each nonzero g(theta) with deg g < p has a in K with w(g(theta) - a) < w(g(theta)). The value group is archimedean."
+    - name: Singularity.exists_valuation_sub_algebraMap_lt_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: "Volume 5, Theorem 4.6.6, part 2. Each nonzero y in K[theta] has a in K with w(y - a) < w(y), so the extension is immediate in an elementary form."
+    - name: Singularity.range_eq_of_not_exists
+      kind: theorem
+      status: proved
+      note: "Volume 5, Theorem 4.6.6, part 2, the value group. If delta(f) is not a maximum, w extends v, L = K[theta] and the value group is archimedean, then w and v have the same set of values."
+    - name: Singularity.exists_valuation_sub_lt_one_of_not_exists
+      kind: theorem
+      status: proved
+      note: "Volume 5, Theorem 4.6.6, part 2, the residue field in an elementary form. Each y with w(y) = 1 has a in K with v(a) = 1 and w(y - a) < 1."
     - name: Singularity.hasseDeriv_pow_char_of_not_dvd
       kind: theorem
       status: proved
