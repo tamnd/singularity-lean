@@ -3425,6 +3425,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Proposition 5.3.8 of the handbook, step 3.'
+    - name: Singularity.Algebra.integralClosure_ideal_eq_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.3.8 of the handbook, step 1: two prime ideals of the integral closure with the same contraction are equal.'
+    - name: Singularity.Algebra.isLocalRing_integralClosure_of_forall_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.3.8 of the handbook, step 1: the integral closure is a local ring.'
+    - name: Singularity.Algebra.not_isField_integralClosure_of_forall_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.3.8 of the handbook, step 1: the integral closure is not a field.'
+    - name: Singularity.Algebra.isIntegrallyClosed_integralClosure_of_forall_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.3.8 of the handbook, step 1: the integral closure is integrally closed.'
+    - name: Singularity.Algebra.isDiscreteValuationRing_integralClosure_of_forall_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.3.8 of the handbook, step 1: a finite integral closure is a discrete valuation ring.'
     - name: Singularity.Algebra.not_finite_of_not_finite_of_finite
       kind: theorem
       status: proved
