@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.89 - 2026-11-30
+
 ### Added
 
 - Prove that two maximal regular sequences in the maximal ideal of a Noetherian local ring have the same length, the depth, and that $\operatorname{depth} M \le \dim R/p$ for each associated prime $p$ of $M$ (Volume 1, Theorem 5.2.5, the local theory of depth), in `Singularity/Algebra/RegularSequenceLength.lean`. If $\operatorname{depth} R = \dim R$, then each associated prime of $R$ is minimal.
