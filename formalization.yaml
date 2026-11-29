@@ -2293,6 +2293,22 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 6.4.7 of the handbook, the direction from regular to flat. The Frobenius of a regular ring of characteristic p is flat.'
+    - name: Singularity.Algebra.free_and_finrank_comp
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Remark 6.4.8 of the handbook, ranks multiply in a tower of ring maps.'
+    - name: Singularity.Algebra.free_and_finrank_frobenius_mvPowerSeries
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Remark 6.4.8 of the handbook, the rank of the Frobenius of a power series ring.'
+    - name: Singularity.Algebra.free_and_finrank_frobenius_of_isAdicComplete
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Remark 6.4.8 of the handbook, for a complete regular local ring.'
+    - name: Singularity.Algebra.free_and_finrank_frobenius_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Remark 6.4.8 of the handbook, for the completion of a regular local ring.'
     - name: Singularity.Algebra.injOn_invLimMap
       kind: theorem
       status: proved
