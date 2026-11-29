@@ -102,6 +102,7 @@ import Singularity.Algebra.GenericFormalFibre
 import Singularity.Algebra.NagataStepTwo
 import Singularity.Algebra.NagataProposition
 import Singularity.Algebra.NagataRing
+import Singularity.Algebra.NagataRingFibre
 import Singularity.Algebra.GRingPermanence
 import Singularity.Curves.Resolution
 import Singularity.Fidelity.Positive

@@ -3689,6 +3689,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Proposition 5.3.8 of the handbook: if k is not finite over k^p, then the ring of Nagata has a finite field extension K(f) of K in which its integral closure is not finite.'
+    - name: Singularity.Algebra.nagataRingAdicCompletionEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 1, Example 5.3.7 of the handbook: the completion of the ring of Nagata R at its maximal ideal is the ring k[[x]] of formal power series.'
+    - name: Singularity.Algebra.nagataRingAdicCompletionEquiv_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 5.3.7 of the handbook: the isomorphism of the completion of R with k[[x]] agrees with the inclusion of R in k[[x]].'
+    - name: Singularity.Algebra.not_isGeometricallyRegular_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 5.3.7 of the handbook: if an element of a field K of characteristic p has no p-th root in K but has a p-th root in a nonzero K-algebra B, then B is not geometrically regular over K.'
+    - name: Singularity.Algebra.nagataRing_not_isGeometricallyRegular
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 5.3.7 of the handbook: if f is not in R, then the generic formal fibre of the ring of Nagata R is not geometrically regular.'
+    - name: Singularity.Algebra.nagataRing_not_isRegularAlgebra
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 5.3.7 of the handbook: if k is not finite over k^p, then the completion of the ring of Nagata is not a regular R-algebra.'
+    - name: Singularity.Algebra.nagataRing_not_isGRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 5.3.7 of the handbook: if k is not finite over k^p, then the ring of Nagata is not a G-ring.'
+    - name: Singularity.Algebra.nagataRing_not_isQuasiExcellent
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 5.3.7 of the handbook: if k is not finite over k^p, then the ring of Nagata is not quasi-excellent.'
     - name: Singularity.Algebra.not_finite_of_not_finite_of_finite
       kind: theorem
       status: proved
