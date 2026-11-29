@@ -29,7 +29,7 @@ Let `K` be the field of fractions of `R`, and let `F = K ⊗_R R̂` be the gener
 
 ## What is not proved
 
-* We do not identify the generic formal fibre `K ⊗_R R̂` with the field `k((x))`. The proof only needs that this ring is not `0`, which `Singularity.Algebra.isField_residueField_bot_tensorProduct_adicCompletion` gives.
+* This file does not identify the generic formal fibre `K ⊗_R R̂` with the field `k((x))`. The proof only needs that this ring is not `0`, which `Singularity.Algebra.isField_residueField_bot_tensorProduct_adicCompletion` gives. The file `Singularity/Algebra/NagataRingGenericFibre.lean` proves that the fibre is `k((x))`.
 
 ## References
 

@@ -3849,6 +3849,22 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Example 5.3.9 of the handbook: if f is not in R, then D is a Noetherian local domain of Krull dimension 1, and the integral closure of D in its field of fractions is not a finite D-module.'
+    - name: Singularity.Algebra.isFractionRing_tensorProduct_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 5.3.7 of the handbook: for a discrete valuation ring R with field of fractions K, the ring K tensor the completion of R is a field of fractions of the completion of R.'
+    - name: Singularity.Algebra.nagataRingGenericFibreEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 1, Example 5.3.7 of the handbook: the generic formal fibre of the ring of Nagata is isomorphic to the field k((x)) of Laurent series.'
+    - name: Singularity.Algebra.nagataRingGenericFibreEquiv_one_tmul
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 5.3.7 of the handbook: the isomorphism of the generic formal fibre with k((x)) agrees with the maps from the completion of R and from k[[x]].'
+    - name: Singularity.Algebra.nagataRingGenericFibreEquiv_algebraMap_tmul_one
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 5.3.7 of the handbook: the isomorphism of the generic formal fibre with k((x)) sends an element of R to the same power series.'
     - name: Singularity.Algebra.not_finite_of_not_finite_of_finite
       kind: theorem
       status: proved

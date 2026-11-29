@@ -106,6 +106,7 @@ import Singularity.Algebra.NagataProposition
 import Singularity.Algebra.NagataRing
 import Singularity.Algebra.NagataRingFibre
 import Singularity.Algebra.NagataRingAdjoin
+import Singularity.Algebra.NagataRingGenericFibre
 import Singularity.Algebra.GRingPermanence
 import Singularity.Algebra.GRingQuotient
 import Singularity.Algebra.ExcellentPermanence

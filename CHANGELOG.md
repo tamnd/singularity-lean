@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove that the generic formal fibre of the ring of Nagata is the field $k((x))$ (Volume 1, Example 5.3.7), in `Singularity/Algebra/NagataRingGenericFibre.lean`.
 - Prove that a quotient and a localization of an excellent or quasi-excellent ring are excellent or quasi-excellent (Volume 1, Theorem 5.2.8, part 2), in `Singularity/Algebra/ExcellentPermanence.lean`.
 - Prove that a complete Noetherian local ring with a perfect residue field $k$ is a quotient of $W(k)[[X_1, \dots, X_n]]$ (Volume 1, Theorem 4.4.9, part 2), in `Singularity/Algebra/CohenWittQuotient.lean`.
 - Prove that a quotient of a Noetherian G-ring is a G-ring (Volume 1, Theorem 5.1.7, part 1), in `Singularity/Algebra/GRingQuotient.lean`.
