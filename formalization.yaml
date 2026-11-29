@@ -4041,6 +4041,10 @@ status:
       kind: theorem
       status: proved
       note: Map node SG0000000F, the affine case. The regular locus of a smooth algebra over a field is all of its spectrum.
+    - name: Singularity.regularLocus_eq_univ_of_smooth
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, the first claim. A scheme that is smooth over a field is regular. The field need not be perfect.
     - name: Singularity.Algebra.regularLocus_hypersurface
       kind: theorem
       status: proved
