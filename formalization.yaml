@@ -2385,6 +2385,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 4.4.7 of the handbook, with a coefficient field as a hypothesis. This is map node SG0000000P in this case.'
+    - name: Singularity.not_formallySmooth_of_retraction_of_eq
+      kind: theorem
+      status: proved
+      note: 'A K-algebra that has K[X]/(f) with f = X^p - a as a retract is not formally smooth. This is a step of Volume 1, Example 1.8.26 of the handbook.'
+    - name: Singularity.not_formallySmooth_of_retraction
+      kind: theorem
+      status: proved
+      note: 'A K-algebra that has K[X]/(X^p - a) as a retract is not formally smooth. This is a step of Volume 1, Example 1.8.26 of the handbook.'
+    - name: Singularity.not_formallySmooth_polynomial_adjoinRoot
+      kind: theorem
+      status: proved
+      note: 'The polynomial ring over K[X]/(X^p - a) is not formally smooth over K. This is a step of Volume 1, Example 1.8.26 of the handbook.'
+    - name: Singularity.irreducible_X_pow_sub_C_ratFunc
+      kind: theorem
+      status: proved
+      note: 'The polynomial X^p - t over F_p(t) is irreducible. This is a step of Volume 1, Example 1.8.26 of the handbook.'
+    - name: Singularity.exists_regular_not_smooth
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 1.8.26 of the handbook. Over F_p(t) there is a regular ring of finite type of dimension 1 that is not smooth. This is map node SG0000000C.'
     - name: Singularity.maximalContact_small_multiplicity
       kind: theorem
       status: proved
