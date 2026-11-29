@@ -11,7 +11,7 @@ import Singularity.Valuation.DenseSubfield
 
 Let `v` be a valuation on a field `N` and let `D : N → N` be an additive map with a bound `v (D g) ≤ C * v g` for each `g`. This is the multiplicative form of the additive bound `ν(D g) ≥ ν(g) - c`. If `D a = 0`, then `D h = D (h - a)`, so `v (D h) ≤ C * v (h - a)`. Thus an element `h` with `D h ≠ 0` has a distance at least `C⁻¹ * v (D h)` from each element of the kernel of `D`. In characteristic `p` each `p`-th power is in the kernel of a derivation, so an element `t` with `D t = 1` has a bounded distance from the `p`-th powers.
 
-The statements are the algebra steps of three arguments of the handbook on the immediate extensions of the henselization of a rational function field. The first argument: a field of smaller transcendence degree is not dense, because a derivation is zero on it and is not zero on the generator. The second argument: the distance of the generator from the `p`-th powers is bounded by its distance from the base. The third argument: a purely inseparable step with no derivative in the immediate direction is ramified. For the third argument the file gives the value of `y - c ^ p` for `y = g ^ p + r`, and the value `w (η - g) ^ p = w r` for a root `η` of `η ^ p = g ^ p + r`.
+The statements are the algebra steps of three arguments on the immediate extensions of the henselization of a rational function field. The first argument: a field of smaller transcendence degree is not dense, because a derivation is zero on it and is not zero on the generator. The second argument: the distance of the generator from the `p`-th powers is bounded by its distance from the base. The third argument: a purely inseparable step with no derivative in the immediate direction is ramified. For the third argument the file gives the value of `y - c ^ p` for `y = g ^ p + r`, and the value `w (η - g) ^ p = w r` for a root `η` of `η ^ p = g ^ p + r`.
 
 The valuations are multiplicative, as in the other files of the repository: `v : Valuation N Γ₀` with `Γ₀` a `LinearOrderedCommGroupWithZero`. A small multiplicative value is a large additive value. So "`h` is far from `a`" is a lower bound for `v (h - a)`.
 
@@ -46,7 +46,6 @@ The map `D` is additive, so `D (h - a) = D h - D a = D h`, and the bound for `h 
 
 * The handbook, Volume 5, Chapter 4 (the immediate extensions of the henselization of a rational function field).
 * F.-V. Kuhlmann, A classification of Artin-Schreier defect extensions and characterizations of defectless fields, Illinois J. Math. 54 (2010).
-* S. D. Cutkosky, F.-V. Kuhlmann and A. Rzepka, On the computation of Kähler differentials and characterizations of Galois extensions with independent defect, Math. Nachr. 298 (2025).
 -/
 
 namespace Singularity
