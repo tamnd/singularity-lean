@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Prove the best representative and the ramified Artin-Schreier step, in `Singularity/Valuation/ArtinSchreierRamified.lean`. For $p \ge 2$, $v(\theta^p - \theta) > 1$ if and only if $v(\theta) > 1$. In characteristic $p$, $\wp(\theta - c) = \wp(\theta) - \wp(c)$. If $v(f) > 1$ and $v(f)$ is not the $p$-th power of a value, then $v(f - \wp(c)) = \max(v(f), v(\wp(c)))$ for each $c$. If $\theta^p - \theta = f \in K$ with this $f$ and $p$ prime, then $v(\theta)^p = v(f)$, $v(\theta)$ is not a value of $K$, the powers $1, \theta, \dots, \theta^{p-1}$ are linearly independent over $K$, $p \le [L : K]$, and the value of $\sum a_i \theta^i$ is the largest value of a term. This is a part of Volume 5, Chapter 4, Section 4.7 of the handbook. The defect and the immediate case are not proved.
+- Prove that a weighted perturbation of the identity matrix has a one-unit determinant, in `Singularity/Valuation/OneUnitDeterminant.lean`. Let $v$ be a valuation on a commutative ring $R$, let $A$ be a square matrix over $R$, and let $c_i$ be units of the value group with $v(a_{ij}) < c_i / c_j$ for all $i, j$. Then $v(\det(1 + A) - 1) < 1$, so $v(\det(1 + A)) = 1$ and $\det(1 + A) \ne 0$, and over a field the matrix $1 + A$ is a unit. The case $c = 1$ is the case $v(a_{ij}) < 1$. The statement is for the Jacobian matrix of a change of generators near to the identity. The module has no statement on derivations or on henselizations.
 
 ## 0.4.86 - 2026-11-29
 

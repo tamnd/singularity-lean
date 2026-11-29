@@ -380,3 +380,4 @@ import Singularity.Portfolio.Mixed
 import Singularity.Valuation.DenseSubfield
 import Singularity.Valuation.ValueCosets
 import Singularity.Valuation.ArtinSchreierRamified
+import Singularity.Valuation.OneUnitDeterminant
