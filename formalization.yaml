@@ -3649,6 +3649,30 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 5.2.8 of the handbook, part 2: a finitely generated algebra over an excellent ring is excellent if it is a G-ring.'
+    - name: Singularity.Algebra.isCatenary_of_height_covBy
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook, the formal part: if each prime has finite height and the height goes up by 1 along each covering relation of primes, then the ring is catenary.'
+    - name: Singularity.Algebra.HasHeightDimFormula
+      kind: definition
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook, the formal part: the formula ht P + dim S/P = dim S for each prime P of S.'
+    - name: Singularity.Algebra.isCatenary_of_hasHeightDimFormula
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook, the formal part: a Noetherian ring whose local rings satisfy the formula ht P + dim S/P = dim S is catenary.'
+    - name: Singularity.Algebra.IsCatenary.quotient
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook, the formal part: a quotient of a catenary ring is catenary.'
+    - name: Singularity.Algebra.isUniversallyCatenary_iff_forall_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook, the formal part: a ring is universally catenary if and only if each polynomial ring in finitely many variables over it is catenary.'
+    - name: Singularity.Algebra.IsRegularRing.isUniversallyCatenary_of_hasHeightDimFormula
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook, the formal part: if each regular local ring satisfies the formula ht P + dim S/P = dim S, then each regular ring is universally catenary. The formula itself is a hypothesis.'
     - name: Singularity.Algebra.IsGRing.localization
       kind: theorem
       status: proved
