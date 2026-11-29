@@ -5369,3 +5369,39 @@ status:
       kind: theorem
       status: proved
       note: 'The case of prime degree p, with the hypothesis that v y ^ p is a value of K. The powers 1, y, ..., y ^ (p - 1) span L over K. The file does not derive this hypothesis from the degree.'
+    - name: Singularity.one_lt_valuation_pow_sub_self_iff
+      kind: theorem
+      status: proved
+      note: 'For p at least 2, the value of theta ^ p - theta is larger than 1 if and only if the value of theta is larger than 1.'
+    - name: Singularity.sub_pow_sub_self_eq
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, the Artin-Schreier operator of theta - c is the operator of theta minus the operator of c.'
+    - name: Singularity.valuation_pow_sub_self_sub_eq_pow
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, if v (theta - c) is larger than 1, then the value of the difference of the Artin-Schreier operators is v (theta - c) ^ p.'
+    - name: Singularity.valuation_sub_pow_sub_self_eq_max
+      kind: theorem
+      status: proved
+      note: 'The best representative. If v f is larger than 1 and is not the p-th power of a value, then v (f - (c ^ p - c)) is the maximum of v f and v (c ^ p - c).'
+    - name: Singularity.valuation_le_valuation_sub_pow_sub_self
+      kind: theorem
+      status: proved
+      note: 'Under the same hypotheses, v f is at most v (f - (c ^ p - c)) for each c.'
+    - name: Singularity.valuation_ne_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'If theta ^ p - theta = f with f in K, v f larger than 1 and v f not the p-th power of a value of K, then v theta is not a value of K.'
+    - name: Singularity.linearIndependent_pow_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'The ramified step. Under the same hypotheses and for p prime, 1, theta, ..., theta ^ (p - 1) are linearly independent over K.'
+    - name: Singularity.le_finrank_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Under the same hypotheses and for L finite dimensional over K, p is at most the degree of L over K.'
+    - name: Singularity.valuation_sum_smul_pow_eq_sup'_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Under the same hypotheses, the value of a combination of 1, theta, ..., theta ^ (p - 1) is the largest value of a term.'

@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the best representative and the ramified Artin-Schreier step, in `Singularity/Valuation/ArtinSchreierRamified.lean`. For $p \ge 2$, $v(\theta^p - \theta) > 1$ if and only if $v(\theta) > 1$. In characteristic $p$, $\wp(\theta - c) = \wp(\theta) - \wp(c)$. If $v(f) > 1$ and $v(f)$ is not the $p$-th power of a value, then $v(f - \wp(c)) = \max(v(f), v(\wp(c)))$ for each $c$. If $\theta^p - \theta = f \in K$ with this $f$ and $p$ prime, then $v(\theta)^p = v(f)$, $v(\theta)$ is not a value of $K$, the powers $1, \theta, \dots, \theta^{p-1}$ are linearly independent over $K$, $p \le [L : K]$, and the value of $\sum a_i \theta^i$ is the largest value of a term. This is a part of Volume 5, Chapter 4, Section 4.7 of the handbook. The defect and the immediate case are not proved.
+
 ## 0.4.86 - 2026-11-29
 
 ### Added

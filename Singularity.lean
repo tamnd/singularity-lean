@@ -379,3 +379,4 @@ import Singularity.Example.BlowupCharts
 import Singularity.Portfolio.Mixed
 import Singularity.Valuation.DenseSubfield
 import Singularity.Valuation.ValueCosets
+import Singularity.Valuation.ArtinSchreierRamified
