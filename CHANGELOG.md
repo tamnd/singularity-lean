@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.84 - 2026-11-29
+
 ### Added
 
 - `Singularity/Invariant/OneRise.lean`: the combinatorial core of Volume 9, Section 3.40 of the handbook (research notes 110, 110a and 112). Step 2 of Theorem 3.40.3 (Corollary 110.2): let `j ∉ K`, let `λ_k ≠ 0` for `k ∈ K`, and let each monomial `x^α` of a nonzero polynomial `P` have `α_j ≥ m_j` and `α_k ≥ m_k` for `k ∈ K`. Then `P`, written in the coordinates `x̃_k = x_k - λ_k x_j`, has a monomial with `α_j ≥ m_j + ∑_{k ∈ K} m_k` (`exists_mem_support_chartShift`). For the initial form `in_(iδ) a_i^(z)` this gives a point of the `δ`-face with `α_j / i ≥ μ_j + ∑_{k ∈ K} μ_k` (`exists_isHomogeneous_mem_support_chartShift`). The proof takes the lowest piece in the grading by the degree in the variables of `K`. The window of Lemma 3.40.8 (Lemma 110a.3), its parts (1) and (2), and Proposition 112.5 (2) follow from the inequalities of Proposition 3.40.2 and from `δ ∈ ℤ`, which are hypotheses (`window_of_rise`, `exists_int_iff_of_rise`, `not_isInt_of_rise`, `isInt_of_rise_cases`, `le_two_mul_sub_two_of_rise`). For Example 3.40.10, the file proves in each commutative ring of characteristic 3 the identity (40.1), the chart of `x_0` at `(1, 1)`, the solvable vertex `z'^6 + x_0^3 z'^3 + x_0^6 = (z' - x_0)^6`, the strict transform after the lift `z = x_0 Z + x_0^2`, and the next divisorial step. The values of `δ`, `μ` and `ω` of the example and Conjecture 3.34.12 are not proved. The conjecture is open, and the file does not state it.
