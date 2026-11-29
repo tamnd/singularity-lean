@@ -3605,6 +3605,50 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 5.1.7 of the handbook, part 1: for a surjection of local rings B to C with B Noetherian, if the completion of B is a regular B-algebra, then the completion of C is a regular C-algebra.'
+    - name: Singularity.Algebra.IsJ2.of_surjective
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 2: the image of a J-2 ring by a surjective ring homomorphism is J-2.'
+    - name: Singularity.Algebra.IsQuasiExcellent.quotient
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 2: a quotient of a quasi-excellent ring is quasi-excellent.'
+    - name: Singularity.Algebra.IsExcellent.quotient
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 2: a quotient of an excellent ring is excellent.'
+    - name: Singularity.Algebra.IsJ1.of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 2: a localization of a J-1 ring is J-1.'
+    - name: Singularity.Algebra.IsCatenary.of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 2: a localization of a catenary ring is catenary.'
+    - name: Singularity.Algebra.exists_finiteType_isLocalization_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 2: a finitely generated algebra over a localization of A is a localization of a finitely generated A-algebra.'
+    - name: Singularity.Algebra.IsJ2.of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 2: a localization of a J-2 ring is J-2.'
+    - name: Singularity.Algebra.IsUniversallyCatenary.of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 2: a localization of a universally catenary ring is universally catenary.'
+    - name: Singularity.Algebra.IsQuasiExcellent.of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 2: a localization of a quasi-excellent ring is quasi-excellent.'
+    - name: Singularity.Algebra.IsExcellent.of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 2: a localization of an excellent ring is excellent.'
+    - name: Singularity.Algebra.IsExcellent.of_finiteType
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.8 of the handbook, part 2: a finitely generated algebra over an excellent ring is excellent if it is a G-ring.'
     - name: Singularity.Algebra.IsGRing.localization
       kind: theorem
       status: proved

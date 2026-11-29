@@ -108,6 +108,7 @@ import Singularity.Algebra.NagataRingFibre
 import Singularity.Algebra.NagataRingAdjoin
 import Singularity.Algebra.GRingPermanence
 import Singularity.Algebra.GRingQuotient
+import Singularity.Algebra.ExcellentPermanence
 import Singularity.Curves.Resolution
 import Singularity.Fidelity.Positive
 import Singularity.Fidelity.Negative
