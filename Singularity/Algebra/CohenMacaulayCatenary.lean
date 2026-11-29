@@ -30,7 +30,7 @@ A quotient of a catenary ring is catenary. A finitely generated `A`-algebra is a
 
 ## What is not proved
 
-The local part of Theorem 5.2.5 is not proved. This is the statement that a Cohen-Macaulay local ring satisfies the dimension formula, and that a regular local ring is Cohen-Macaulay. Mathlib has no definition of a Cohen-Macaulay ring. The file `Singularity/Algebra/RegularSequenceLength.lean` shows that two maximal regular sequences have the same length, and that `depth M ≤ dim R/p` for each associated prime `p`. The behaviour of depth under localization is not in Lean yet. So the theorems about regular rings in this file take the dimension formula for regular local rings as a hypothesis. When the local part is proved, the hypothesis can be removed.
+The local part of Theorem 5.2.5 is not in this file. This is the statement that a Cohen-Macaulay local ring satisfies the dimension formula, and that a regular local ring is Cohen-Macaulay. So the theorems about regular rings in this file take the dimension formula for regular local rings as a hypothesis. The file `Singularity/Algebra/CohenMacaulayFormula.lean` proves the local part and removes the hypothesis, in `Singularity.Algebra.IsRegularRing.isUniversallyCatenary`.
 
 ## References
 

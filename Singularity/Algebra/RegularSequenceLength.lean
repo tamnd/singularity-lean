@@ -33,7 +33,7 @@ The inequality `depth M ≤ dim R/p` is also proved by induction on the length o
 
 ## What is not proved
 
-The dimension formula `ht P + dim R/P = dim R` for a Cohen-Macaulay local ring `R` is not proved. Its proof in [Mat, Theorem 17.4] needs two more facts. The first is that `R/(x_1, ..., x_n)` is Cohen-Macaulay of dimension `dim R - n` for an `R`-regular sequence `x_1, ..., x_n`. This follows from the results here and from `Module.supportDim_add_length_eq_supportDim_of_isRegular` of Mathlib. The second is that the localization `R_P` is Cohen-Macaulay, with `ht P = depth R_P`. This needs the behaviour of regular sequences and of depth under localization, which is not in this file. The results here are stated for a module `M` in a universe `v` with `Small.{v} R`, as in Mathlib. This holds when `M` and `R` are in the same universe.
+The dimension formula `ht P + dim R/P = dim R` for a Cohen-Macaulay local ring `R` is not in this file. The file `Singularity/Algebra/CohenMacaulayFormula.lean` proves it from the results here, by induction on `dim R`. The results here are stated for a module `M` in a universe `v` with `Small.{v} R`, as in Mathlib. This holds when `M` and `R` are in the same universe.
 
 ## References
 

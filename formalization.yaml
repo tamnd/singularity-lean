@@ -3712,7 +3712,7 @@ status:
     - name: Singularity.Algebra.IsRegularRing.isUniversallyCatenary_of_hasHeightDimFormula
       kind: theorem
       status: proved
-      note: 'Volume 1, Theorem 5.2.5 of the handbook, the formal part: if each regular local ring satisfies the formula ht P + dim S/P = dim S, then each regular ring is universally catenary. The formula itself is a hypothesis.'
+      note: 'Volume 1, Theorem 5.2.5 of the handbook, the formal part: if each regular local ring satisfies the formula ht P + dim S/P = dim S, then each regular ring is universally catenary. The formula is a hypothesis here. Singularity.Algebra.IsRegularRing.isUniversallyCatenary removes it.'
     - name: Singularity.Algebra.depth_eq_length_of_isRegular_of_maximal
       kind: theorem
       status: proved
@@ -3741,6 +3741,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 5.2.5 of the handbook, the local theory of depth: if depth R = dim R, then each associated prime of R is a minimal prime (Matsumura, Theorem 17.3 (i)).'
+    - name: Singularity.Algebra.hasHeightDimFormula_of_depth_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook: a Noetherian local ring with depth R = dim R satisfies ht P + dim R/P = dim R for each prime P (Matsumura, Theorem 17.4 (ii)).'
+    - name: Singularity.Algebra.depth_eq_ringKrullDim_of_isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook: a regular local ring has depth R = dim R (Matsumura, Theorem 17.8).'
+    - name: Singularity.Algebra.hasHeightDimFormula_of_isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook: a regular local ring satisfies ht P + dim R/P = dim R for each prime P.'
+    - name: Singularity.Algebra.IsRegularRing.isCatenary
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook: a regular ring is catenary.'
+    - name: Singularity.Algebra.IsRegularRing.isUniversallyCatenary
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook: a regular ring is universally catenary. No hypothesis is left.'
     - name: Singularity.Algebra.IsGRing.localization
       kind: theorem
       status: proved
