@@ -4933,3 +4933,23 @@ status:
       kind: theorem
       status: proved
       note: "In characteristic p, if the Hasse derivative D^k f is not zero, i <= k and p does not divide C(k, i), then D^i f is not zero. This is the part of (H) that says that i is in S. The strict inequality of (H) is not proved."
+    - name: Singularity.OneRise.exists_mem_support_chartShift
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 3.40.3, Step 2 (Corollary 110.2 of note 110). A nonzero polynomial whose monomials have alpha_j >= m_j and alpha_k >= m_k for k in K, written in the coordinates x_k - lambda_k x_j with lambda_k nonzero and j not in K, has a monomial with alpha_j >= m_j + sum over K of m_k."
+    - name: Singularity.OneRise.exists_isHomogeneous_mem_support_chartShift
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 3.40.3, Step 2. For a homogeneous initial form of degree D whose monomials have alpha_l >= i mu_l, the substituted form has a monomial of degree D with alpha_j >= i (mu_j + sum over K of mu_k). This is the bound theta_j(z) >= mu_j + sum over K of mu_k."
+    - name: Singularity.OneRise.exists_int_iff_of_rise
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.40.8 (Lemma 110a.3). The inequalities of Proposition 3.40.2 are hypotheses. For an integer delta, the new slope is an integer if and only if it is 2 delta - 1 - n with an integer n, theta <= n < M."
+    - name: Singularity.OneRise.le_two_mul_sub_two_of_rise
+      kind: theorem
+      status: proved
+      note: "Proposition 112.5 (2) of note 112. The inequalities of Proposition 3.40.2 and theta > 0 are hypotheses. An integer new slope is at most 2 delta - 2, and M > 1."
+    - name: Singularity.OneRise.exampleGerm_chart_lift
+      kind: theorem
+      status: proved
+      note: "Volume 9, Example 3.40.10. In characteristic 3, the germ (z^3 + F)^2 + 2 x_0^7 x_1^14 x_2^39 in the chart of x_0 at (1, 1), with z = x_0 Z + x_0^2, is x_0^6 ((Z^3 + x_0^3 T)^2 + 2 x_0^54 u). The values of delta, mu and omega are not proved."
