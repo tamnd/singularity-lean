@@ -5809,3 +5809,43 @@ status:
       kind: theorem
       status: proved
       note: 'In characteristic p, if eta ^ p = g ^ p + r, then w (eta - g) ^ p = w r. Henselizations and the ramification of the step are not proved.'
+    - name: Singularity.sum_range_pow_pow_sub_eq
+      kind: theorem
+      status: proved
+      note: 'The telescoping sum. The sum over i < n of ((c ^ p ^ i) ^ p - c ^ p ^ i) is c ^ p ^ n - c. The characteristic is not used.'
+    - name: Singularity.exists_pow_sub_self_eq_sub_of_pow_pow_eq
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, if c ^ p ^ n = b, then h ^ p - h = b - c for some h.'
+    - name: Singularity.add_pow_sub_self_eq
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, (a + b) ^ p - (a + b) = (a ^ p - a) + (b ^ p - b).'
+    - name: Singularity.valuation_add_pow_sub_self_eq_max
+      kind: theorem
+      status: proved
+      note: 'If p >= 2, 1 < v rho and v rho is not v c ^ p for each c, then v (rho + (d ^ p - d)) = max (v rho) (v (d ^ p - d)) for each d.'
+    - name: Singularity.valuation_le_valuation_add_pow_sub_self
+      kind: theorem
+      status: proved
+      note: 'Under the same hypotheses, v rho <= v (rho + (d ^ p - d)) for each d. The existence of a reduced element is not proved.'
+    - name: Singularity.valuation_eq_of_sub_eq_pow_sub_self
+      kind: theorem
+      status: proved
+      note: 'If p >= 2, rho1 - rho2 = d ^ p - d, both values are larger than 1 and neither value is a p-th power of a value, then v rho1 = v rho2.'
+    - name: Singularity.valuation_sub_algebraMap_pow_eq_of_eq_add
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, if w extends v, theta ^ p - theta = g, g = rho + (c ^ p - c) and 1 < v rho, then w (theta - c) ^ p = v rho.'
+    - name: Singularity.valuation_sub_algebraMap_ne_of_eq_add
+      kind: theorem
+      status: proved
+      note: 'If also v rho is not v x ^ p for each x in K, then w (theta - c) is not a value of K. The degree of the extension is not proved.'
+    - name: Singularity.mul_add_mul_pow_eq_mul_pow_sub_self
+      kind: theorem
+      status: proved
+      note: 'If p is not 0, t = eps * z and C = -(B * eps ^ (p - 1)), then C * t + B * t ^ p = B * eps ^ p * (z ^ p - z).'
+    - name: Singularity.pow_sub_self_eq_of_eq_add_mul
+      kind: theorem
+      status: proved
+      note: 'In a field, if theta ^ p - theta = A + D * (z ^ p - z) and D is not 0, then z ^ p - z = -A / D - (1 / D) * theta + (1 / D) * theta ^ p.'
