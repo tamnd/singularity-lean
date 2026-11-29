@@ -5613,3 +5613,63 @@ status:
       kind: theorem
       status: proved
       note: "For a valuation v on L, if P(theta) = f(t), 0 < rho and the bound holds, then there is t' in K(theta) with v (t' - t) < rho. The equality of the henselizations is not proved."
+    - name: Singularity.valuation_apply_le_mul_valuation_sub
+      kind: theorem
+      status: proved
+      note: 'If D is additive with v (D g) <= C * v g for each g and D a = 0, then v (D h) <= C * v (h - a).'
+    - name: Singularity.inv_mul_valuation_apply_le_valuation_sub
+      kind: theorem
+      status: proved
+      note: 'If also C is not 0, then C⁻¹ * v (D h) <= v (h - a). No element of the kernel of D is closer to h.'
+    - name: Singularity.valuation_sub_ne_zero_of_apply_ne_zero
+      kind: theorem
+      status: proved
+      note: 'If D h is not 0 and D a = 0, then v (h - a) is not 0.'
+    - name: Singularity.inv_mul_valuation_apply_le_of_forall_mem
+      kind: theorem
+      status: proved
+      note: 'If D is zero on a set L, then C⁻¹ * v (D h) <= v (h - a) for each a in L.'
+    - name: Singularity.not_forall_exists_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'If D is zero on a set L and D h is not 0, then h is not in the closure of L. This is the algebra step of the statement that a field of smaller transcendence degree is not dense.'
+    - name: Singularity.not_denseSubfield_of_bound
+      kind: theorem
+      status: proved
+      note: 'If the bound is v c0 for a nonzero c0, D is zero on a subfield E and D h is not 0, then E is not dense in the sense of DenseSubfield.'
+    - name: Singularity.derivation_apply_pow_char_eq_zero
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, a derivation D over R of a commutative ring has D (c ^ p) = 0 for each c.'
+    - name: Singularity.valuation_derivation_le_mul_valuation_sub_pow
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, a derivation with v (D g) <= C * v g has v (D t) <= C * v (t - c ^ p) for each c.'
+    - name: Singularity.one_le_mul_valuation_sub_pow
+      kind: theorem
+      status: proved
+      note: 'If also D t = 1, then 1 <= C * v (t - c ^ p) for each c. The bound of the derivation is a hypothesis.'
+    - name: Singularity.inv_le_valuation_sub_pow
+      kind: theorem
+      status: proved
+      note: 'If also D t = 1 and C is not 0, then C⁻¹ <= v (t - c ^ p) for each c.'
+    - name: Singularity.valuation_sum_mul_apply_le
+      kind: theorem
+      status: proved
+      note: 'If v (D i g) <= C i * v g and v (c i) * C i <= B for each i, then v (sum of c i * D i g) <= B * v g.'
+    - name: Singularity.valuation_sum_mul_apply_le_mul_valuation_sub
+      kind: theorem
+      status: proved
+      note: 'If also the sum of c i * D i a is 0, then v (sum of c i * D i h) <= B * v (h - a).'
+    - name: Singularity.sub_pow_char_of_eq_add
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, if y = g ^ p + r, then y - c ^ p = (g - c) ^ p + r.'
+    - name: Singularity.valuation_sub_pow_char_eq_max
+      kind: theorem
+      status: proved
+      note: 'If also v r is not v (g - c) ^ p, then v (y - c ^ p) = max (v (g - c) ^ p) (v r).'
+    - name: Singularity.valuation_sub_pow_eq_of_pow_eq_add
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, if eta ^ p = g ^ p + r, then w (eta - g) ^ p = w r. Henselizations and the ramification of the step are not proved.'
