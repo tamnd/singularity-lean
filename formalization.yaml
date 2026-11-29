@@ -3693,6 +3693,46 @@ status:
       kind: theorem
       status: proved
       note: "The reduced form with the terms of equal exponent n collected, with the coefficient B_n the sum of the roots of the Taylor coefficients of order p^a n. Each exponent n is prime to p."
+    - name: Singularity.valuation_pow_sub_self_of_lt_one
+      kind: theorem
+      status: proved
+      note: "Volume 5, Chapter 4, Section 4.7 of the handbook. If v(z) < 1 and p >= 2, then v(z^p - z) = v(z). The valuation is multiplicative."
+    - name: Singularity.one_lt_valuation_of_one_lt_valuation_pow_sub_self
+      kind: theorem
+      status: proved
+      note: "If v(z^p - z) > 1, then v(z) > 1."
+    - name: Singularity.algebraMap_sub_pow_sub_self
+      kind: theorem
+      status: proved
+      note: "In characteristic p, if theta^p - theta = a, then (theta - c)^p - (theta - c) = a - (c^p - c) for c in K."
+    - name: Singularity.valuation_sub_pow_sub_self_eq_pow
+      kind: theorem
+      status: proved
+      note: "If theta^p - theta = a, w extends v and w(theta - c) > 1, then v(a - (c^p - c)) = w(theta - c)^p. This is v(a - wp(c)) = p v(theta - c) of Cutkosky, Kuhlmann and Rzepka, Math. Nachr. 298 (2025), Theorem 1.7, in multiplicative notation."
+    - name: Singularity.one_lt_valuation_sub_algebraMap
+      kind: theorem
+      status: proved
+      note: "If each u in K with v(u) <= 1 is r^p - r for some r in K (a named hypothesis) and theta is not in K, then w(theta - c) > 1 for each c in K."
+    - name: Singularity.valuation_sub_pow_sub_self_eq_pow_of_forall
+      kind: theorem
+      status: proved
+      note: "Under the same hypotheses, v(a - (c^p - c)) = w(theta - c)^p for each c in K."
+    - name: Singularity.not_exists_min_valuation_sub_pow_sub_self_iff
+      kind: theorem
+      status: proved
+      note: "Under the same hypotheses, the map c -> v(a - (c^p - c)) has no least value if and only if the map c -> w(theta - c) has no least value."
+    - name: Singularity.eval_artinSchreierInvariant
+      kind: theorem
+      status: proved
+      note: "The value of the invariant Psi_(n,A)(h) at c is the sum over 0 <= a <= A of the p^(A-a)-th powers of the values at c of the Hasse derivatives of order p^a n of h."
+    - name: Singularity.sum_pow_eq_eval_artinSchreierInvariant
+      kind: theorem
+      status: proved
+      note: "Volume 5, Chapter 4, Section 4.9 of the handbook. If s_a^(p^a) is the value at c of the Hasse derivative of order p^a n of h for each a <= A, then (sum of the s_a)^(p^A) = Psi_(n,A)(h)(c). This is B_n(c)^q = Psi_n(c)."
+    - name: Singularity.hasseDeriv_artinSchreierInvariant_one
+      kind: theorem
+      status: proved
+      note: "For n >= 1, the Hasse derivative of order p^A (n - 1) of Psi_(1,A)(h) is n Psi_(n,A)(h). The hypothesis that p does not divide n is not used."
     - name: Singularity.rankOne_iff_mulArchimedean
       kind: theorem
       status: proved
