@@ -3773,6 +3773,50 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 5.2.8 of the handbook, part 1: a field is excellent.'
+    - name: Singularity.Algebra.ringKrullDim_add_le_ringKrullDim_mvPowerSeries
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.2.6 of the handbook: dim A + n is at most dim A[[X_1, ..., X_n]].'
+    - name: Singularity.Algebra.isRegularRing_of_isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.2.6 of the handbook: a regular local ring is a regular ring, by the theorem of Serre on localization.'
+    - name: Singularity.Algebra.isRegularLocalRing_mvPowerSeries_of_field
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.2.6 of the handbook: K[[X_1, ..., X_n]] is a regular local ring for a field K.'
+    - name: Singularity.Algebra.isRegularLocalRing_mvPowerSeries_wittVector
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.2.6 of the handbook: W(k)[[X_1, ..., X_n]] is a regular local ring for a perfect field k of characteristic p.'
+    - name: Singularity.Algebra.isUniversallyCatenary_of_surjective_of_isRegularRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.2.6 of the handbook: a quotient of a regular ring is universally catenary.'
+    - name: Singularity.Algebra.isUniversallyCatenary_of_coefficientField
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.2.6 of the handbook: a complete Noetherian local ring with a coefficient field is universally catenary.'
+    - name: Singularity.Algebra.isUniversallyCatenary_of_charZero_residueField
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.2.6 of the handbook: a complete Noetherian local ring whose residue field has characteristic 0 is universally catenary.'
+    - name: Singularity.Algebra.isUniversallyCatenary_of_algebra_charZero
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.2.6 of the handbook: a complete Noetherian local ring that contains a field of characteristic 0 is universally catenary.'
+    - name: Singularity.Algebra.isUniversallyCatenary_of_charP_of_perfectRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.2.6 of the handbook: a complete Noetherian local ring of characteristic p with a perfect residue field is universally catenary.'
+    - name: Singularity.Algebra.isUniversallyCatenary_of_charP_residueField
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.2.6 of the handbook: a complete Noetherian local ring with a perfect residue field of characteristic p is universally catenary. This contains the case of mixed characteristic.'
+    - name: Singularity.Algebra.isUniversallyCatenary_of_perfectField_residueField
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.2.6 of the handbook: a complete Noetherian local ring with a perfect residue field is universally catenary.'
     - name: Singularity.Algebra.IsGRing.localization
       kind: theorem
       status: proved

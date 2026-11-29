@@ -116,6 +116,7 @@ import Singularity.Algebra.CohenMacaulayCatenary
 import Singularity.Algebra.RegularSequenceLength
 import Singularity.Algebra.CohenMacaulayFormula
 import Singularity.Algebra.DedekindCatenary
+import Singularity.Algebra.CompleteUniversallyCatenary
 import Singularity.Curves.Resolution
 import Singularity.Fidelity.Positive
 import Singularity.Fidelity.Negative

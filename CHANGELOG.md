@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove that a complete Noetherian local ring with a perfect residue field, or with a residue field of characteristic $0$, is universally catenary (Volume 1, Proposition 5.2.6), in `Singularity/Algebra/CompleteUniversallyCatenary.lean`. The file also proves that $K[[X_1, \dots, X_n]]$ and $W(k)[[X_1, \dots, X_n]]$ are regular local rings.
 - Prove that a Dedekind domain and a field are universally catenary, and that a field is excellent (Volume 1, Theorem 5.2.8, part 1), in `Singularity/Algebra/DedekindCatenary.lean`.
 - Prove that a Noetherian local ring with $\operatorname{depth} R = \dim R$ satisfies $\operatorname{ht} P + \dim R/P = \dim R$, that a regular local ring has $\operatorname{depth} R = \dim R$, and that a regular ring is universally catenary (Volume 1, Theorem 5.2.5), in `Singularity/Algebra/CohenMacaulayFormula.lean`. No hypothesis is left.
 
