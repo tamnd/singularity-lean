@@ -3485,6 +3485,46 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Proposition 5.1.6 of the handbook: k[x] is a G-ring for a field k of characteristic 0.'
+    - name: Singularity.Algebra.adicCompletionRingEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 1, Theorem 5.1.7 of the handbook: a ring isomorphism gives a ring isomorphism of the adic completions.'
+    - name: Singularity.Algebra.IsGRing.of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.1.7 of the handbook: a ring isomorphic to a G-ring is a G-ring.'
+    - name: Singularity.Algebra.IsGRing.localization
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.1.7 of the handbook: part 1, a localization of a G-ring is a G-ring.'
+    - name: Singularity.Algebra.IsGRing.of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.1.7 of the handbook: part 1, a localization of a G-ring is a G-ring.'
+    - name: Singularity.Algebra.IsGRing.isRegularAlgebra_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.1.7 of the handbook: a local G-ring maps to its completion by a regular homomorphism.'
+    - name: Singularity.Algebra.isReduced_of_flat_of_isReduced_fibre
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.1.7 of the handbook: part 3, a flat algebra with reduced fibres at the minimal primes over a reduced Noetherian ring is reduced.'
+    - name: Singularity.Algebra.IsGRing.isReduced_iff_isReduced_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.1.7 of the handbook: part 3, a local G-ring is reduced if and only if its completion is reduced.'
+    - name: Singularity.Algebra.isDomain_of_isDomain_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.1.7 of the handbook: part 3, if the completion is a domain, then so is the ring.'
+    - name: Singularity.Algebra.isIntegrallyClosed_of_faithfullyFlat
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.1.7 of the handbook: part 3, normality descends along a faithfully flat injective map of domains.'
+    - name: Singularity.Algebra.isIntegrallyClosed_of_isIntegrallyClosed_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.1.7 of the handbook: part 3, if the completion is a normal domain, then so is the ring.'
     - name: Singularity.Algebra.isRegularAlgebra_adicCompletion
       kind: theorem
       status: proved
