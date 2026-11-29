@@ -4041,6 +4041,50 @@ status:
       kind: theorem
       status: proved
       note: Map node SG0000000F, the affine case. The regular locus of a smooth algebra over a field is all of its spectrum.
+    - name: Singularity.Algebra.eq_bot_of_le_maximalIdeal_sq
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, a step of the converse. Let I be an ideal of a regular local ring in the square of the maximal ideal. If the quotient by I is a regular local ring, then I is zero.
+    - name: Singularity.Algebra.inf_maximalIdeal_sq_le_mul_of_quotient
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, a step of the converse. The induction step on the dimension of the quotient.
+    - name: Singularity.Algebra.inf_maximalIdeal_sq_le_mul_of_ringKrullDim_eq
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, a step of the converse. The statement for a fixed dimension of the quotient.
+    - name: Singularity.Algebra.inf_maximalIdeal_sq_le_mul
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, a step of the converse. Let I be an ideal of a regular local ring P with a regular quotient. Then I meets the square of the maximal ideal in I times the maximal ideal (Matsumura, Theorem 14.2).
+    - name: Singularity.Algebra.mem_ker_sq_of_one_tmul_eq_zero
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, a step of the converse. A lemma on the cotangent space of a quotient.
+    - name: Singularity.Algebra.one_tmul_eq_zero_of_mem_mul
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, a step of the converse. A lemma on the cotangent space of a quotient.
+    - name: Singularity.Algebra.formallySmooth_of_isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, the abstract form of the converse. A regular local quotient of a regular local ring that is formally smooth with free differentials is formally smooth, if its residue field is formally smooth.
+    - name: Singularity.Algebra.isSmoothAt_of_isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, the local form of the converse. Over a perfect field, an algebra of finite type is smooth at each prime with a regular local ring.
+    - name: Singularity.Algebra.smooth_of_isRegularRing
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, the converse in affine form. Over a perfect field, a regular algebra of finite type is smooth.
+    - name: Singularity.Algebra.smooth_iff_isRegularRing
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, affine form. Over a perfect field, an algebra of finite type is smooth if and only if it is a regular ring.
+    - name: Singularity.Algebra.regularLocus_subset_smoothLocus
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, affine form. Over a perfect field, the regular locus of an algebra of finite type is in its smooth locus.
     - name: Singularity.regularLocus_eq_univ_of_smooth
       kind: theorem
       status: proved
