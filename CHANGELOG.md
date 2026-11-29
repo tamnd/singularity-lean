@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove that the chart for $z$ of the blowup of $A_m$ at the vertex is isomorphic to $A_{m-2}$ for $m \ge 2$, in `Singularity/Algebra/AmChartType.lean`. The origin of the chart goes to the ideal $(x, y, z)$ of $A_{m-2}$. This is a part of Volume 1, Section 3.3 of the handbook.
 - Prove Step 2 of the proof of Proposition 5.3.8, in `Singularity/Algebra/NagataStepTwo.lean`. Let $R \to R'$ be an injective map of discrete valuation rings such that $R'$ is a finite $R$-module. Then $R' \otimes_R \hat{R}$ is isomorphic to the completion of $R'$, so it is a domain. The general form is for a Noetherian ring $R$, an ideal $I$, a finite $R$-algebra $S$ and an ideal $J$ of $S$ with $J^c \le IS \le J$: then $\hat{R} \otimes_R S$ is the $J$-adic completion of $S$. This is a part of Volume 1, Section 5.3 of the handbook.
 - Prove part 2 of Theorem 4.4.9 for a perfect residue field, in `Singularity/Algebra/CohenWittLift.lean`. Let $R$ be a complete Noetherian local ring whose residue field $k$ is perfect of characteristic $p$. Then there is a local homomorphism $W(k) \to R$ that induces the identity of $k$. The proof uses the map $\theta$ of Fontaine from Mathlib. A complete Noetherian local ring is also complete for each ideal in its maximal ideal. This is a part of Volume 1, Section 4.4 of the handbook. Part 2 for a residue field that is not perfect and part 3 are not proved.
 

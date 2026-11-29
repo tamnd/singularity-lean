@@ -73,6 +73,7 @@ import Singularity.Algebra.MvPolynomialOrigin
 import Singularity.Algebra.SamuelExamples
 import Singularity.Algebra.Example1819
 import Singularity.Algebra.AmChart
+import Singularity.Algebra.AmChartType
 import Singularity.Algebra.RegularIntegrallyClosed
 import Singularity.Algebra.BlowupChart
 import Singularity.Algebra.QuadraticTransform
