@@ -198,6 +198,7 @@ import Singularity.Invariant.PlanarRunsCleanValue
 import Singularity.Invariant.PlanarRunsGermClass
 import Singularity.Invariant.OriginChartIota
 import Singularity.Invariant.PointBlowupOmega
+import Singularity.Invariant.OneRise
 import Singularity.Example.HauserPerlega
 import Singularity.Example.HauserPerlegaCycle
 import Singularity.Example.Narasimhan
