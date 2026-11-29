@@ -200,6 +200,7 @@ import Singularity.Invariant.OriginChartIota
 import Singularity.Invariant.PointBlowupOmega
 import Singularity.Invariant.OneRise
 import Singularity.Invariant.SlopeData
+import Singularity.Invariant.TwoRises
 import Singularity.Example.HauserPerlega
 import Singularity.Example.HauserPerlegaCycle
 import Singularity.Example.Narasimhan
