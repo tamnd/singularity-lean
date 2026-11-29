@@ -110,7 +110,7 @@ coefficient. Let `f = y^2 - x^p + t`.
   degree `n`, and the claim that a separating transcendence basis is a `p`-basis. Only
   `K = k(t)` is done.
 * In Example 1.8.19: that `n` is a maximal ideal, and that the base change `A ⊗_k k'` is not
-  regular at `(x - a, y)`. Only the facts that lead to these claims are proved.
+  regular at `(x - a, y)`. These two claims are in `Singularity/Algebra/Example1819.lean`.
 * In Example 3.3.16: the blowup chart paragraph on `A_m`.
 * Proposition 4.2.8 is stated for a finitely generated ideal `I`, not for a Noetherian ring.
   This covers the Noetherian case, where each ideal is finitely generated.

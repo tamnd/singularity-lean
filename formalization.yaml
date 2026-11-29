@@ -2853,6 +2853,22 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Example 1.8.19 of the handbook, regularity.'
+    - name: Singularity.Algebra.isMaximal_example_1_8_19
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 1.8.19 of the handbook, the ideal n is maximal.'
+    - name: Singularity.Algebra.isMaximal_example_1_8_19_ratFunc
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 1.8.19 of the handbook, the ideal n is maximal for the field k(t).'
+    - name: Singularity.Algebra.mem_span_example_1_8_19
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 1.8.19 of the handbook, the ideal n contains f.'
+    - name: Singularity.Algebra.not_isRegularLocalRing_localization_example_1_8_19_baseChange
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 1.8.19 of the handbook, the base change is not regular at the point.'
     - name: Singularity.range_reesChartMap
       kind: theorem
       status: proved
