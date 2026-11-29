@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove that a regular algebra of finite type over a perfect field is smooth, in `Singularity/Algebra/RegularSmooth.lean`. This is the converse in map node SG0000000F, in affine form.
+
 ## 0.4.78 - 2026-11-29
 
 ### Added
