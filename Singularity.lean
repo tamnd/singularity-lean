@@ -328,6 +328,8 @@ import Singularity.Algebra.CohenQuotient
 import Singularity.Algebra.CohenRegular
 import Singularity.Algebra.CoefficientFieldCharZero
 import Singularity.Algebra.CoefficientFieldPerfect
+import Singularity.Algebra.CoefficientFieldSmooth
+import Singularity.Algebra.CohenStructure
 import Singularity.Algebra.LocalPolynomialCompletion
 import Singularity.Algebra.DifferentialOperator
 import Singularity.Surface.AChainChart
