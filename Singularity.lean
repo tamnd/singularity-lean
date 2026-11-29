@@ -407,3 +407,4 @@ import Singularity.Valuation.OneUnitDeterminant
 import Singularity.Valuation.LinearSwap
 import Singularity.Valuation.DerivationDistance
 import Singularity.Valuation.PIndependentValues
+import Singularity.Valuation.LocalUniformizationCells
