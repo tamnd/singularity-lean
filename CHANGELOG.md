@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.89 - 2026-11-30
+
 ### Added
 
 - Prove part 3 of the theorem of Cohen for a perfect residue field (Volume 1, Theorem 4.4.9): a complete regular local ring of mixed characteristic is $W(k)[[X_1, \dots, X_{d-1}]]$ or $W(k)[[X_1, \dots, X_d]]/(p - g)$, in `Singularity/Algebra/CohenWittRegular.lean`.
