@@ -3413,6 +3413,22 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 4.4.9 of the handbook, part 2 for a perfect residue field: a complete Noetherian local ring of characteristic p with a perfect residue field k is a quotient of k[[X_1, ..., X_n]].'
+    - name: Singularity.Algebra.injective_of_surjective_of_ringKrullDim_le
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 3 for a perfect residue field: a surjective ring homomorphism from a domain of dimension at most n onto a ring of dimension n is injective.'
+    - name: Singularity.Algebra.ringKrullDim_mvPowerSeries_le_card_add_one
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 3 for a perfect residue field: the ring of power series in n variables over a discrete valuation ring has dimension at most n + 1.'
+    - name: Singularity.Algebra.exists_ringEquiv_mvPowerSeries_wittVector_of_natCast_notMem_sq
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 3 for a perfect residue field: if R is a complete regular local ring of dimension d and p is not in the square of the maximal ideal, then R is isomorphic to W(k)[[X_1, ..., X_(d-1)]].'
+    - name: Singularity.Algebra.exists_ringEquiv_quotient_mvPowerSeries_wittVector_of_natCast_mem_sq
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 3 for a perfect residue field: if R is a complete regular local ring of dimension d and p is in the square of the maximal ideal, then R is isomorphic to W(k)[[X_1, ..., X_d]]/(p - g) for some g in the square of the maximal ideal.'
     - name: Singularity.Algebra.free_mvPowerSeries_and_finrank
       kind: theorem
       status: proved
