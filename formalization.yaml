@@ -3141,6 +3141,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Remark 3.1.7 of the handbook, for one primary ideal with dim R generators.'
+    - name: Singularity.Algebra.IsEventuallyPolynomial.of_le
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, the comparison of two eventually polynomial functions.'
+    - name: Singularity.Algebra.isEventuallyPolynomial_hilbertSamuel_iff_of_pow_le
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Remark 3.1.7 of the handbook, the bound on the degree for each primary ideal.'
+    - name: Singularity.Algebra.ringKrullDim_le_of_isEventuallyPolynomial_hilbertSamuel
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, the dimension is at most the degree.'
+    - name: Singularity.Algebra.isEventuallyPolynomial_hilbertSamuel_iff_ringKrullDim_le
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, the degree bound and the dimension bound are equivalent.'
+    - name: Singularity.Algebra.natDegree_eq_ringKrullDim_of_hilbertSamuel
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Remark 3.1.7 of the handbook, the degree of the Hilbert-Samuel polynomial is the dimension.'
+    - name: Singularity.Algebra.exists_hilbertSamuel_polynomial_natDegree_eq_ringKrullDim
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, the polynomial exists and its degree is the dimension.'
+    - name: Singularity.Algebra.not_eventually_hilbertSamuel_le_of_lt_ringKrullDim
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, no bound of smaller degree.'
     - name: Singularity.Algebra.exists_surjective_mvPowerSeries_adicCompletion
       kind: theorem
       status: proved

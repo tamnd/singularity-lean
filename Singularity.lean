@@ -61,6 +61,7 @@ import Singularity.Algebra.HilbertSerre
 import Singularity.Algebra.CompletionCores
 import Singularity.Algebra.Multiplicity
 import Singularity.Algebra.MultiplicityRegular
+import Singularity.Algebra.HilbertSamuelDegree
 import Singularity.Algebra.HypersurfaceMultiplicity
 import Singularity.Algebra.RegularOrderMul
 import Singularity.Algebra.MultiplicityOne
