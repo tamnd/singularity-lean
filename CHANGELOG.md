@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.87 - 2026-11-29
+
 ### Added
 
 - Prove that the ring of Witt vectors of a perfect field is a Cohen ring, in `Singularity/Algebra/CohenWitt.lean`. Let $k$ be a perfect field of characteristic $p$. Then $W(k)$ is a complete discrete valuation ring of characteristic $0$ with maximal ideal $(p)$ and residue field $k$. This is part 1 of Volume 1, Theorem 4.4.9 of the handbook for a perfect field. The uniqueness, part 2 for a perfect field and the fields that are not perfect are not proved.
