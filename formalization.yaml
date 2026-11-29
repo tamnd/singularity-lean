@@ -3653,6 +3653,46 @@ status:
       kind: theorem
       status: proved
       note: "Fact (V), Volume 5, Lemma 4.5.2, part 1. Under the same hypothesis with each t_e nonzero, a zero sum of the t_e a_e^p has each a_e = 0."
+    - name: Singularity.hasseDeriv_pow_mul_pow_char_pow
+      kind: theorem
+      status: proved
+      note: "Volume 5, Chapter 4 of the handbook, the Artin-Schreier step. In characteristic p, the Hasse derivative of order p^a j of r^(p^a) is the p^a-th power of the Hasse derivative of order j of r."
+    - name: Singularity.artinSchreierInvariant
+      kind: definition
+      status: proved
+      note: "The invariant Psi_(n,A)(h), the sum over 0 <= a <= A of the p^(A-a)-th powers of the Hasse derivatives of order p^a n of h."
+    - name: Singularity.artinSchreierInvariant_add
+      kind: theorem
+      status: proved
+      note: "The invariant Psi_(n,A) is additive in characteristic p."
+    - name: Singularity.artinSchreierInvariant_pow_char_sub
+      kind: theorem
+      status: proved
+      note: "If p does not divide n, then Psi_(n,A)(r^p - r) is minus the Hasse derivative of order p^A n of r. The sum is telescopic."
+    - name: Singularity.artinSchreierInvariant_sub_pow_char_sub
+      kind: theorem
+      status: proved
+      note: "If p does not divide n and deg r < p^A n, then Psi_(n,A)(f - (r^p - r)) = Psi_(n,A)(f)."
+    - name: Singularity.artinSchreierCorrector
+      kind: definition
+      status: proved
+      note: "The corrector, the sum over 1 <= i <= a of C(t_i) (X - c)^(p^(a-i) n)."
+    - name: Singularity.artinSchreierCorrector_pow_char_sub
+      kind: theorem
+      status: proved
+      note: "The reduction of one term. If t_(i+1)^p = t_i for i < a, then the corrector r has r^p - r = C(t_0) (X - c)^(p^a n) - C(t_a) (X - c)^n."
+    - name: Singularity.eq_C_eval_add_sum_hasseDeriv
+      kind: theorem
+      status: proved
+      note: "The Taylor expansion of a polynomial f at a centre c with the Hasse derivatives of f."
+    - name: Singularity.exists_artinSchreier_reducedForm
+      kind: theorem
+      status: proved
+      note: "The reduced form at a centre c. With a family of iterated p-th roots of the Taylor coefficients of f at c as a hypothesis, there is r such that f - (r^p - r) is f(c) plus a sum of terms C(b) (X - c)^m with m prime to p. The existence of the roots and the uniqueness of the reduced form are not proved."
+    - name: Singularity.exists_artinSchreier_reducedForm_fiberwise
+      kind: theorem
+      status: proved
+      note: "The reduced form with the terms of equal exponent n collected, with the coefficient B_n the sum of the roots of the Taylor coefficients of order p^a n. Each exponent n is prime to p."
     - name: Singularity.rankOne_iff_mulArchimedean
       kind: theorem
       status: proved
