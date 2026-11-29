@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.83 - 2026-11-29
+
 ### Added
 
 - Prove the relation between the distance of an Artin-Schreier generator and the values $v(a - \wp(c))$, in `Singularity/Valuation/ArtinSchreierDistance.lean`. If $\theta^p - \theta = a$, $w$ extends $v$ and $w(\theta - c) > 1$, then $v(a - \wp(c)) = w(\theta - c)^p$ (Cutkosky, Kuhlmann and Rzepka, Theorem 1.7). If each $u$ with $v(u) \le 1$ is in $\wp(K)$ and $\theta \notin K$, then this holds for each $c \in K$, and the map $c \mapsto v(a - \wp(c))$ has no least value if and only if $c \mapsto w(\theta - c)$ has no least value. The file also proves $(\sum_{a \le A} s_a)^{p^A} = \Psi_{n,A}(h)(c)$ and $(\Psi_{1,A}(h))_{p^A (n-1)} = n\,\Psi_{n,A}(h)$ for the invariant $\Psi_{n,A}$. This is a part of Volume 5, Chapter 4, Sections 4.7 and 4.9 of the handbook. The hypothesis on $\wp(K)$ is not proved.
