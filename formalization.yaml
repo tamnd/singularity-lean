@@ -3593,6 +3593,34 @@ status:
       kind: theorem
       status: proved
       note: "Volume 5, Theorem 4.6.6, part 2, the residue field in an elementary form. Each y with w(y) = 1 has a in K with v(a) = 1 and w(y - a) < 1."
+    - name: Singularity.exists_mem_valuation_sum_eq_of_ne
+      kind: theorem
+      status: proved
+      note: "A finite sum whose nonzero terms have pairwise different values has the value of its largest term."
+    - name: Singularity.valuation_sub_algebraMap_pow_ne_of_isLeast
+      kind: theorem
+      status: proved
+      note: "Volume 5, Chapter 4 of the handbook, in multiplicative notation. In the case of a best approximation h, the power w(theta - h)^i is not a value of v for 0 < i < p."
+    - name: Singularity.valuation_mul_pow_ne_of_isLeast
+      kind: theorem
+      status: proved
+      note: "Volume 5, Chapter 4 of the handbook. In the case of a best approximation h, with t = w(theta - h), the values v(a) t^i and v(b) t^j are different for i different from j in 0, ..., p - 1 and a, b not both zero."
+    - name: Singularity.exists_valuation_sum_eq_max_of_isLeast
+      kind: theorem
+      status: proved
+      note: "Volume 5, Chapter 4 of the handbook. In the case of a best approximation h, the value of the sum of a_i (theta - h)^i over i < p is the largest value v(a_i) t^i of its terms."
+    - name: Singularity.exists_valuation_eq_mul_pow_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: "Volume 5, Chapter 4 of the handbook. In the case of a best approximation h, each nonzero y in K[theta] has w(y) = v(a) t^i with i < p and a nonzero."
+    - name: Singularity.relIndex_valueGroup_eq_of_isLeast
+      kind: theorem
+      status: proved
+      note: "Volume 5, Section 4.6, Theorem 4.6.6, the case where delta(f) is a maximum. The value group of v has index p in the value group of the restriction of w to K[theta]. The file does not prove that this is the value group of w on the field K(theta)."
+    - name: Singularity.exists_valuation_sub_lt_one_of_isLeast
+      kind: theorem
+      status: proved
+      note: "Volume 5, Section 4.6, Theorem 4.6.6, the case where delta(f) is a maximum, the residue field in an elementary form. Each y in K[theta] with w(y) <= 1 has r in K with v(r) <= 1 and w(y - r) < 1."
     - name: Singularity.hasseDeriv_pow_char_of_not_dvd
       kind: theorem
       status: proved
