@@ -4037,6 +4037,46 @@ status:
       kind: theorem
       status: proved
       note: Map node SG0000002Y, the affine case. The Krull dimension of a finitely generated domain A over a field k is the transcendence degree of the function field of A over k.
+    - name: Singularity.topologicalKrullDim_eq_iSup_coheight
+      kind: theorem
+      status: proved
+      note: Map node SG0000002Y, a step. The topological Krull dimension of a quasi-sober T0 space is the supremum of the coheights of its points in the specialization order.
+    - name: Singularity.topologicalKrullDim_isOpen_eq_iSup
+      kind: theorem
+      status: proved
+      note: Map node SG0000002Y, a step. The topological Krull dimension of an open subset is the supremum of the coheights of its points.
+    - name: Singularity.topologicalKrullDim_isOpen_eq_of_isTopologicalBasis
+      kind: theorem
+      status: proved
+      note: Map node SG0000002Y, a step. If each nonempty member of a basis has dimension d, then each nonempty open subset has dimension d.
+    - name: Singularity.trdeg_eq_of_isFractionRing
+      kind: theorem
+      status: proved
+      note: Map node SG0000002Y, a step. A domain over a field and its fraction field have the same transcendence degree.
+    - name: Singularity.functionFieldAlgebra
+      kind: definition
+      status: proved
+      note: Map node SG0000002Y. The algebra structure on the function field of a scheme over a field.
+    - name: Singularity.topologicalKrullDim_isAffineOpen_eq
+      kind: theorem
+      status: proved
+      note: Map node SG0000002Y, a step. A nonempty affine open subset of an integral scheme of finite type over a field has the transcendence degree of the function field as its dimension.
+    - name: Singularity.topologicalKrullDim_isOpen_eq_toENat_trdeg
+      kind: theorem
+      status: proved
+      note: Map node SG0000002Y. Each nonempty open subset of an integral scheme of finite type over a field has the transcendence degree of the function field as its dimension.
+    - name: Singularity.topologicalKrullDim_eq_toENat_trdeg
+      kind: theorem
+      status: proved
+      note: Map node SG0000002Y. The dimension of an integral scheme of finite type over a field is the transcendence degree of its function field.
+    - name: Singularity.topologicalKrullDim_isOpen_eq
+      kind: theorem
+      status: proved
+      note: Map node SG0000002Y. Each nonempty open subset of an integral scheme of finite type over a field has the dimension of the scheme.
+    - name: Singularity.topologicalKrullDim_opens_eq
+      kind: theorem
+      status: proved
+      note: Map node SG0000002Y. The same statement for an open subscheme.
     - name: Singularity.Algebra.quotientDerivation
       kind: definition
       status: proved

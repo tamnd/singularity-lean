@@ -51,6 +51,7 @@ import Singularity.Algebra.Normalization
 import Singularity.Algebra.NormalizationCharP
 import Singularity.Scheme.NormalDimOne
 import Singularity.Scheme.AffineDimension
+import Singularity.Scheme.Dimension
 import Singularity.Algebra.NormalLocus
 import Singularity.Algebra.HilbertSamuel
 import Singularity.Algebra.FiniteDifference
