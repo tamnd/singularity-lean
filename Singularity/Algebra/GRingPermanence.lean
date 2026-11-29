@@ -38,7 +38,7 @@ For part 3, let `A` be a Noetherian local ring with completion `Â`. The map `A 
 
 ## What is not proved
 
-* Part 1 for quotients is not proved. It needs a ring isomorphism from the completion of `(A/I)_P` to the quotient of the completion of `A_p` by the extension of `I`, and the identification of the formal fibres of `A/I` with formal fibres of `A`. Mathlib does not have this isomorphism of completions as rings.
+* This file does not prove part 1 for quotients. The file `Singularity/Algebra/GRingQuotient.lean` proves it.
 * For the normal property, the direction from `A` to `Â` is not proved. It needs Serre's criterion for normality, or the ascent of normality along regular homomorphisms [Mat89, Theorem 23.9 and Corollary]. The file proves the converse direction only, for an integrally closed domain.
 * Part 2 and part 4 are not in this file.
 

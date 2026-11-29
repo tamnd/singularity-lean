@@ -3569,6 +3569,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 5.1.7 of the handbook: a ring isomorphic to a G-ring is a G-ring.'
+    - name: Singularity.Algebra.IsGRing.quotient
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.1.7 of the handbook, part 1: a quotient of a Noetherian G-ring is a G-ring.'
+    - name: Singularity.Algebra.IsGRing.of_surjective
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.1.7 of the handbook, part 1: the image of a Noetherian G-ring by a surjective ring homomorphism is a G-ring.'
+    - name: Singularity.Algebra.adicCompletionQuotientRingEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 1, Theorem 5.1.7 of the handbook, part 1: for a Noetherian ring R, the completion of R/J is isomorphic as a ring to the quotient of the completion of R by the extension of J.'
+    - name: Singularity.Algebra.IsRegularAlgebra.quotient
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.1.7 of the handbook, part 1: if N is a regular A-algebra, then the quotient of N by IN is a regular A/I-algebra.'
+    - name: Singularity.Algebra.isRegularAlgebra_adicCompletion_of_surjective
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.1.7 of the handbook, part 1: for a surjection of local rings B to C with B Noetherian, if the completion of B is a regular B-algebra, then the completion of C is a regular C-algebra.'
     - name: Singularity.Algebra.IsGRing.localization
       kind: theorem
       status: proved
