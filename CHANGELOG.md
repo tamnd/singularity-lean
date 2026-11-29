@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- `Singularity/Scheme/AffineDimension.lean`: `trdeg_fractionRing_eq` and `ringKrullDim_eq_toENat_trdeg_fractionRing`. For a domain `A` over a field `k`, `Frac A` has the transcendence degree of `A`. Thus for a finitely generated domain `A`, the Krull dimension of `A` is the transcendence degree of its function field, as map node SG0000002Y states.
+
 ## 0.4.77 - 2026-11-29
 
 ### Added
