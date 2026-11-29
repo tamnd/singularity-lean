@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove that the ring $D = R[f]$ of Example 5.3.9 is a Noetherian local domain of Krull dimension $1$ (Volume 1), in `Singularity/Algebra/NagataRingAdjoin.lean`.
 - Prove the uniqueness of the Cohen ring for a perfect field: each Cohen ring for $k$ is isomorphic to $W(k)$ (Volume 1, Theorem 4.4.9), in `Singularity/Algebra/CohenUnique.lean`.
 - Prove that the completion of the ring of Nagata is $k[[x]]$, and that the ring of Nagata is not a G-ring and not quasi-excellent when $k$ is not finite over $k^p$ (Volume 1, Example 5.3.7), in `Singularity/Algebra/NagataRingFibre.lean`.
 - Prove Proposition 6.2.5 in full, in `Singularity/Algebra/SeparatingBasis.lean`. Let $k$ be a perfect field of characteristic $p$ and let $K$ be a finitely generated field extension of $k$ of transcendence degree $n$. Then $K$ has a $p$-basis over $k$ with $n$ elements, $[K : K^p] = p^n$ and $\dim_K \Omega_{K/k} = n$. The existence of a separating transcendence basis comes from Mathlib. This is a part of Volume 1, Section 6.2 of the handbook.

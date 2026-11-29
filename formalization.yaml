@@ -3745,6 +3745,30 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Example 5.3.7 of the handbook: if k is not finite over k^p, then the ring of Nagata is not quasi-excellent.'
+    - name: Singularity.Algebra.nagataRingAdjoin
+      kind: definition
+      status: proved
+      note: 'Volume 1, Example 5.3.9 of the handbook: the ring D = R[f], generated over the ring of Nagata R by the power series f.'
+    - name: Singularity.Algebra.nagataRingAdjoin_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 5.3.9 of the handbook: the p-th power of each element of D is in R.'
+    - name: Singularity.Algebra.nagataRingAdjoin_isLocalRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 5.3.9 of the handbook: the ring D is local.'
+    - name: Singularity.Algebra.nagataRingAdjoin_isNoetherianRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 5.3.9 of the handbook: the ring D is Noetherian.'
+    - name: Singularity.Algebra.nagataRingAdjoin_ringKrullDim
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 5.3.9 of the handbook: the ring D has Krull dimension 1.'
+    - name: Singularity.Algebra.nagataRingAdjoin_isLocalRing_ringKrullDim
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 5.3.9 of the handbook: if f is not in R, then D is a Noetherian local domain of Krull dimension 1, and the integral closure of D in its field of fractions is not a finite D-module.'
     - name: Singularity.Algebra.not_finite_of_not_finite_of_finite
       kind: theorem
       status: proved
