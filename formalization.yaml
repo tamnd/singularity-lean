@@ -4869,3 +4869,31 @@ status:
       kind: theorem
       status: proved
       note: The pointwise inequality of the proof of Volume 5, Lemma 4.5.10, when the Taylor expansion of f_i at x has a unique dominant index. Lemma 4.5.9 is not proved.
+    - name: Singularity.LocalUniformizationZeroDimensionalInDim
+      kind: statement
+      status: open
+      note: Local uniformization in transcendence degree n over fields of characteristic p, for the valuations with a residue field that is algebraic over k. This is a definition of a proposition, not an axiom. It is open for n equal to 4 and p prime.
+    - name: Singularity.exists_isTranscendenceBasis_residue
+      kind: theorem
+      status: proved
+      note: There are elements of V whose residues form a transcendence basis of the residue field over k.
+    - name: Singularity.trdeg_residueField_le_trdeg
+      kind: theorem
+      status: proved
+      note: The transcendence degree of the residue field over k is at most the transcendence degree of K over k.
+    - name: Singularity.exists_intermediateField_trdeg_add_trdeg_residueField
+      kind: theorem
+      status: proved
+      note: Volume 5, Lemma 1.4.2 of the handbook, the new ground field. There is a subfield k' of K that is finitely generated over k and lies in V, such that K is a function field over k' and trdeg of K over k' plus trdeg of the residue field is trdeg of K over k.
+    - name: Singularity.hasLocalUniformization_of_trdeg_le_trdeg_residueField_add
+      kind: theorem
+      status: proved
+      note: Volume 5, Corollary 3.1.3 of the handbook, in each degree. If local uniformization holds in each transcendence degree m at most d in characteristic p, then each valuation with trdeg of K at most trdeg of the residue field plus d has local uniformization.
+    - name: Singularity.localUniformizationInDim_iff_zeroDimensional
+      kind: theorem
+      status: proved
+      note: If local uniformization holds in each transcendence degree m less than n, then local uniformization in transcendence degree n is equivalent to LocalUniformizationZeroDimensionalInDim p n.
+    - name: Singularity.localUniformizationFour_iff_zeroDimensional
+      kind: theorem
+      status: proved
+      note: With LocalUniformizationTrdegTwo and localUniformization_three as hypotheses, LocalUniformizationFour is equivalent to LocalUniformizationZeroDimensionalInDim p 4 for each prime p. The theorem does not prove either side. Local uniformization in dimension 4 is open.
