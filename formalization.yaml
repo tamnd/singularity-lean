@@ -2885,6 +2885,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Example 1.8.19 of the handbook, the base change is not regular at the point.'
+    - name: Singularity.Algebra.amChartHom_injective
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, the surface A_m: the map from k[z, a, b]/(ab - z^(m-1)) to the localization at z is injective.'
+    - name: Singularity.Algebra.amChartHom_range
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, the surface A_m: the image of this map is the chart for z.'
+    - name: Singularity.Algebra.amChartEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, the surface A_m: the chart for z of the blowup of A_m is isomorphic to k[z, a, b]/(ab - z^(m-1)).'
+    - name: Singularity.Algebra.amChartRel_mem_sq
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, the surface A_m: for m at least 3, ab - z^(m-1) is in the square of (z, a, b).'
+    - name: Singularity.Algebra.not_isRegularLocalRing_amChartRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, the surface A_m: the local ring of k[z, a, b]/(ab - z^(m-1)) at the origin is not regular.'
+    - name: Singularity.Algebra.not_isRegularLocalRing_amChart
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, the surface A_m: the chart for z has a singular point at the origin.'
+    - name: Singularity.Algebra.isRegular_amX_z
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Section 3.3 of the handbook, the surface A_m: z is a nonzerodivisor of k[x, y, z]/(xy - z^(m+1)).'
     - name: Singularity.range_reesChartMap
       kind: theorem
       status: proved
