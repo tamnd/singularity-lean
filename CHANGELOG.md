@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.82 - 2026-11-29
+
 ### Added
 
 - Prove that the Frobenius of a regular ring of characteristic $p$ is flat, in `Singularity/Algebra/KunzRegularRing.lean`. The ring need not be local.
