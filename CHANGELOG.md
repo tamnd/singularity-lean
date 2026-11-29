@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.81 - 2026-11-29
+
 ### Added
 
 - Prove the Cohen structure theorem `Singularity.cohen_structure` in `Singularity/Algebra/CohenStructure.lean`. A complete regular local ring that contains a field is isomorphic to a power series ring over its residue field. This closes map node SG0000000P.
