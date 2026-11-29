@@ -24,6 +24,7 @@ import Singularity.Algebra.FrobeniusRank
 import Singularity.Algebra.PowerSeriesBaseChange
 import Singularity.Algebra.FlatnessModPowers
 import Singularity.Algebra.PowerSeriesFlat
+import Singularity.Algebra.KunzRegular
 import Singularity.Algebra.CuspFrobenius
 import Singularity.Algebra.CuspFrobeniusLocal
 import Singularity.Algebra.InverseLimitExact
