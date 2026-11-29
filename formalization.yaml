@@ -3997,6 +3997,22 @@ status:
       kind: theorem
       status: proved
       note: Map node SG0000002Y, the affine case of the claim on open subsets. For a finitely generated domain A over a field, each nonempty open subset of Spec A, with the order of Spec A, has the Krull dimension of A.
+    - name: Singularity.Algebra.quotientDerivation
+      kind: definition
+      status: proved
+      note: A derivation of A that maps an ideal I into I descends to a derivation of A / I.
+    - name: Singularity.Algebra.isRegularLocalRing_quotient_of_derivations
+      kind: theorem
+      status: proved
+      note: The Jacobian criterion for several equations, local form. If A_q is regular, F_0 to F_(r-1) lie in q, and there are derivations D_i with D_i F_j = 0 for j < i and D_i F_i not in q, then A_q modulo the ideal of the F_i is a regular local ring.
+    - name: Singularity.Algebra.mem_regularLocus_quotient_of_derivations
+      kind: theorem
+      status: proved
+      note: The Jacobian criterion for several equations over a regular ring. A prime of A / (F_0, ..., F_(r-1)) that contains no image of D_i F_i is in the regular locus.
+    - name: Singularity.Algebra.regularLocus_quotient_of_jacobian
+      kind: theorem
+      status: proved
+      note: Map node SG0000000G for several equations. A prime of k[X] / (F_0, ..., F_(r-1)) that does not contain the image of an r by r minor of the Jacobian matrix is in the regular locus.
     - name: Singularity.Algebra.regularLocus_hypersurface
       kind: theorem
       status: proved
