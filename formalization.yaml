@@ -3549,6 +3549,22 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Proposition 5.3.8 of the handbook, step 2: the tensor product of R prime with the completion of R is a domain.'
+    - name: Singularity.Algebra.mem_range_algebraMap_of_tmul_one_eq_one_tmul
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.3.8 of the handbook, step 3: if a tensor 1 equals 1 tensor b over a faithfully flat B, then a comes from R.'
+    - name: Singularity.Algebra.isIntegral_of_pow_eq_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.3.8 of the handbook: an element with a power in R is integral over R.'
+    - name: Singularity.Algebra.not_finite_integralClosure_of_tmul_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.3.8 of the handbook, in an abstract form: the integral closure of R in K prime is not a finite R-module.'
+    - name: Singularity.Algebra.not_finite_integralClosure_adjoin_of_tmul_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 5.3.9 of the handbook, the last step: the normalization of R[f] is not finite over R[f].'
     - name: Singularity.Algebra.not_finite_of_not_finite_of_finite
       kind: theorem
       status: proved
