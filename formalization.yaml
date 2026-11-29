@@ -3269,6 +3269,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 4.4.9 of the handbook, for the residue field F_p.'
+    - name: Singularity.Algebra.maximalIdeal_wittVector_eq_span_p
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1 for a perfect field: the maximal ideal of W(k) is (p).'
+    - name: Singularity.Algebra.residueFieldWittVectorEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1 for a perfect field: the residue field of W(k) is isomorphic to k.'
+    - name: Singularity.Algebra.charZero_wittVector
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1 for a perfect field: W(k) has characteristic 0.'
+    - name: Singularity.Algebra.wittVector_isCohenRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1 for a perfect field: W(k) is a Cohen ring for a perfect field k.'
+    - name: Singularity.Algebra.exists_isCohenRing_of_perfectRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1 for a perfect field: each perfect field of characteristic p has a Cohen ring.'
     - name: Singularity.Algebra.free_mvPowerSeries_and_finrank
       kind: theorem
       status: proved
