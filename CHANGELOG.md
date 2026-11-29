@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.77 - 2026-11-29
+
 ### Added
 
 - `Singularity/Valuation/DominantIndexPower.lean`: the dominant index is a power of `p` (Volume 5, Chapter 4, Lemmas 4.5.10 and 4.5.11 of the handbook). The combinatorial part with the theorem of Lucas (`exists_pow_lt_not_dvd_choose`), the minimum and the window for real values under the inequality (H) of Lemma 4.5.10 (`exists_eq_pow_of_isMin`, `exists_pow_dominant_index_window`), the value `1` of a natural number prime to `p` (`valuation_natCast_eq_one`), and the pointwise valuation inequality of the proof (`valuation_hasseDeriv_mul_lt_of_near`, `valuation_hasseDeriv_mul_lt_of_dominant`). Lemma 4.5.9 and the passage to the limit `Λ` are hypotheses.
