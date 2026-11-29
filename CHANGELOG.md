@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove that a Dedekind domain and a field are universally catenary, and that a field is excellent (Volume 1, Theorem 5.2.8, part 1), in `Singularity/Algebra/DedekindCatenary.lean`.
 - Prove that a Noetherian local ring with $\operatorname{depth} R = \dim R$ satisfies $\operatorname{ht} P + \dim R/P = \dim R$, that a regular local ring has $\operatorname{depth} R = \dim R$, and that a regular ring is universally catenary (Volume 1, Theorem 5.2.5), in `Singularity/Algebra/CohenMacaulayFormula.lean`. No hypothesis is left.
 
 ## 0.4.89 - 2026-11-30
