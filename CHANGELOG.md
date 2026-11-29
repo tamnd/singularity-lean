@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.78 - 2026-11-29
+
 ### Added
 
 - `Singularity/Scheme/SmoothRegular.lean`: the first claim of map node SG0000000F. A scheme that is smooth over a field is regular (`regularLocus_eq_univ_of_smooth`). The proof uses that `Γ(X, U)` is a smooth algebra on each affine open set `U`.
