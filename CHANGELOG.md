@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.80 - 2026-11-29
+
 ### Added
 
 - Prove that the dimension of an integral scheme that is locally of finite type over a field is the transcendence degree of its function field, and that each nonempty open subset has the same dimension, in `Singularity/Scheme/Dimension.lean`. This is map node SG0000002Y.
