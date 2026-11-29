@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove the Cohen structure theorem for a complete regular local ring with a coefficient field, in `Singularity/Algebra/CohenRegular.lean`. The ring is isomorphic to the power series ring over the field in $d$ variables, where $d$ is the number of generators of the maximal ideal. This is Volume 1, Theorem 4.4.7 of the handbook. The existence of a coefficient field is a hypothesis, because Mathlib does not have it.
 - Prove that the dimension of an integral scheme that is locally of finite type over a field is the transcendence degree of its function field, and that each nonempty open subset has the same dimension, in `Singularity/Scheme/Dimension.lean`. This is map node SG0000002Y.
 
 ## 0.4.79 - 2026-11-29

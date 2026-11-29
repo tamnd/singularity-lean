@@ -324,6 +324,7 @@ import Singularity.Algebra.Equicharacteristic
 import Singularity.Algebra.HypersurfaceHeight
 import Singularity.Algebra.CohenMap
 import Singularity.Algebra.CohenQuotient
+import Singularity.Algebra.CohenRegular
 import Singularity.Algebra.LocalPolynomialCompletion
 import Singularity.Algebra.DifferentialOperator
 import Singularity.Surface.AChainChart
