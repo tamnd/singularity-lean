@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove that a complete local ring of characteristic $p$ with a perfect residue field has a coefficient field, in `Singularity/Algebra/CoefficientFieldPerfect.lean`. The coefficient field is the image of the Teichmüller map. With this, the Cohen structure theorem holds in Lean for a complete regular local ring of this type. This is Volume 1, Theorems 4.4.4 and 4.4.7 of the handbook for a perfect residue field.
 - Prove that smoothness is stronger than regularity over an imperfect field, in `Singularity/Algebra/RegularNotSmooth.lean`. Over $\mathbb{F}_p(t)$, the ring $k'[Y]$ with $k' = \mathbb{F}_p(t)[s]/(s^p - t)$ is regular of dimension 1 and of finite type, but it is not smooth. This is Volume 1, Example 1.8.26 of the handbook and map node SG0000000C.
 - Prove the Cohen structure theorem for a complete regular local ring with a coefficient field, in `Singularity/Algebra/CohenRegular.lean`. The ring is isomorphic to the power series ring over the field in $d$ variables, where $d$ is the number of generators of the maximal ideal. This is Volume 1, Theorem 4.4.7 of the handbook. The existence of a coefficient field is a hypothesis, because Mathlib does not have it.
 - Prove that the dimension of an integral scheme that is locally of finite type over a field is the transcendence degree of its function field, and that each nonempty open subset has the same dimension, in `Singularity/Scheme/Dimension.lean`. This is map node SG0000002Y.
