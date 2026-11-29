@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- `Singularity/Algebra/SmoothRegular.lean`: the affine case of map node SG0000000F. A smooth algebra over a field is a regular ring (`isRegularRing_of_smooth`). A `k`-algebra with a submersive presentation is `k[X] / (F_1, ..., F_r)` with a Jacobian that is a unit, so the Jacobian criterion for several equations applies (`isRegularRing_of_submersivePresentation`). A smooth algebra is standard smooth near each prime by Mathlib, and regularity is local.
 - `Singularity/Scheme/AffineDimension.lean`: `trdeg_fractionRing_eq` and `ringKrullDim_eq_toENat_trdeg_fractionRing`. For a domain `A` over a field `k`, `Frac A` has the transcendence degree of `A`. Thus for a finitely generated domain `A`, the Krull dimension of `A` is the transcendence degree of its function field, as map node SG0000002Y states.
 
 ## 0.4.77 - 2026-11-29
