@@ -5241,3 +5241,31 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 3.44.6, the second rise for the slope data dataOf, with the preparedness of the coordinates at N_2 and N_3 as a hypothesis."
+    - name: Singularity.PrimeToPDenominators
+      kind: definition
+      status: proved
+      note: "The hypothesis (H) on two additive subgroups L and A of M: for each a in A there is a natural number N prime to p with N a in L. The model is Z^m in a group A with Z^m in A in Z_(p)^m, the tame value groups of Volume 5, Chapter 4 of the handbook."
+    - name: Singularity.mem_of_nsmul_mem_of_coprime
+      kind: theorem
+      status: proved
+      note: "The lemma of Bezout in a subgroup H: if N and m are coprime and N x and m x are in H, then x is in H."
+    - name: Singularity.PrimeToPDenominators.exists_eq_add_pow_nsmul
+      kind: theorem
+      status: proved
+      note: "Under (H), each a in A is b + p^n c with b in L and c in A. The proof is the lemma of Bezout for N and p^n."
+    - name: Singularity.PrimeToPDenominators.eq_sup_map_pow_nsmul
+      kind: theorem
+      status: proved
+      note: "Under (H) and L <= A, A = L + p^n A as additive subgroups, with p^n A the image of A under the multiplication by p^n."
+    - name: Singularity.PrimeToPDenominators.mem_of_pow_nsmul_mem
+      kind: theorem
+      status: proved
+      note: "Under (H), if a is in A and p^n a is in L, then a is in L. The case n = 1 is PrimeToPDenominators.mem_of_nsmul_mem."
+    - name: Singularity.PrimeToPDenominators.inf_map_pow_nsmul
+      kind: theorem
+      status: proved
+      note: "Under (H) and L <= A, L meet p^n A is p^n L. The case n = 1 is PrimeToPDenominators.inf_map_nsmul."
+    - name: Singularity.PrimeToPDenominators.bijective_quotientPowNsmulMap
+      kind: theorem
+      status: proved
+      note: "Under (H) and L <= A, the natural map L / p^n L to A / p^n A (quotientPowNsmulMap) is bijective. The module has no statement on valued fields."

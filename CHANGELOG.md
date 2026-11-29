@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the group theory of a group with denominators prime to `p`, in `Singularity/Valuation/PrimeToPLattice.lean`. Let $L \le A$ be subgroups of an additive commutative group, and let each $a \in A$ have $N a \in L$ for some $N$ prime to $p$. Then $A = L + p^n A$, $L \cap p^n A = p^n L$, and the natural map $L / p^n L \to A / p^n A$ is bijective. The proof is the lemma of Bezout. It does not use that $p$ is prime or that the group is torsion free. This is the group theory of the tame value groups of Volume 5, Chapter 4 of the handbook. The module has no statement on valued fields.
+
 ## 0.4.85 - 2026-11-29
 
 ### Added
