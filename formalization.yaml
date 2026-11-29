@@ -6141,3 +6141,39 @@ status:
       kind: theorem
       status: proved
       note: 'In a field, if theta ^ p - theta = A + D * (z ^ p - z) and D is not 0, then z ^ p - z = -A / D - (1 / D) * theta + (1 / D) * theta ^ p.'
+    - name: Singularity.eq_zero_of_sum_eq_zero_of_valuation
+      kind: theorem
+      status: proved
+      note: 'If two different terms of a finite sum never have the same nonzero value and the sum is 0, then each term is 0.'
+    - name: Singularity.eq_zero_of_sum_pow_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: 'If the nonzero y i satisfy v (y i) ≠ v c ^ p * v (y j) for i ≠ j and c ≠ 0, then a sum of the a i ^ p * y i equal to 0 gives a i = 0 for each i.'
+    - name: Singularity.linearIndependent_frobenius_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Under the same hypothesis and for F of exponential characteristic p, the y i are linearly independent over the subfield of the p-th powers.'
+    - name: Singularity.valuation_pow_ne_pow_mul_pow
+      kind: theorem
+      status: proved
+      note: 'If v x is not 0 and v x ^ i is not a p-th power of a value for 0 < i < p, then the powers x ^ i with i < p have values in different cosets of the p-th powers of the values.'
+    - name: Singularity.eq_zero_of_sum_pow_mul_pow_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Under the same hypothesis, a sum of the a i ^ p * x ^ i with i < p equal to 0 gives a i = 0 for each i.'
+    - name: Singularity.linearIndependent_pow_frobenius_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Under the same hypothesis and for F of exponential characteristic p, 1, x, ..., x ^ (p - 1) are linearly independent over the subfield of the p-th powers. The valuation step of the reduction of a valued function field to a finite separable extension of a rational function field.'
+    - name: Singularity.prod_pow_ne_pow_mul_prod_pow
+      kind: theorem
+      status: proved
+      note: 'If the product of the v (x i) ^ d i is not a p-th power of a value for each exponent vector d with a nonzero entry, then two different monomials with exponents below p have values in different cosets of the p-th powers of the values.'
+    - name: Singularity.eq_zero_of_sum_pow_mul_prod_pow_eq_zero
+      kind: theorem
+      status: proved
+      note: 'If the values v (x i) are independent modulo the p-th powers of the values, then a sum of the a e ^ p * x ^ e over the exponent vectors e in Fin m → Fin p equal to 0 gives a e = 0 for each e.'
+    - name: Singularity.linearIndependent_prod_pow_frobenius_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Under the same hypothesis and for F of exponential characteristic p, the monomials x ^ e with e in Fin m → Fin p are linearly independent over the subfield of the p-th powers. The extension to a separating transcendence basis is not proved.'
