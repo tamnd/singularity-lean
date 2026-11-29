@@ -4089,6 +4089,14 @@ status:
       kind: theorem
       status: proved
       note: Map node SG0000000F, the first claim. A scheme that is smooth over a field is regular. The field need not be perfect.
+    - name: Singularity.smooth_of_regularLocus_eq_univ
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F, the converse for schemes. A regular scheme that is locally of finite type over a perfect field is smooth.
+    - name: Singularity.smooth_iff_regularLocus_eq_univ
+      kind: theorem
+      status: proved
+      note: Map node SG0000000F for schemes. A scheme that is locally of finite type over a perfect field is smooth if and only if it is regular.
     - name: Singularity.Algebra.regularLocus_hypersurface
       kind: theorem
       status: proved
