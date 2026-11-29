@@ -64,6 +64,7 @@ import Singularity.Algebra.HilbertSerre
 import Singularity.Algebra.CompletionCores
 import Singularity.Algebra.CohenWitt
 import Singularity.Algebra.CohenWittLift
+import Singularity.Algebra.CohenUnique
 import Singularity.Algebra.Multiplicity
 import Singularity.Algebra.MultiplicityRegular
 import Singularity.Algebra.HilbertSamuelDegree
