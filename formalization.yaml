@@ -3713,6 +3713,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 5.2.5 of the handbook, the formal part: if each regular local ring satisfies the formula ht P + dim S/P = dim S, then each regular ring is universally catenary. The formula itself is a hypothesis.'
+    - name: Singularity.Algebra.depth_eq_length_of_isRegular_of_maximal
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook, the local theory of depth: a maximal M-regular sequence in the maximal ideal has length depth M.'
+    - name: Singularity.Algebra.length_eq_length_of_isRegular_of_maximal
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook, the local theory of depth: two maximal M-regular sequences in the maximal ideal have the same length.'
+    - name: Singularity.Algebra.exists_isRegular_append_maximal
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook, the local theory of depth: each M-regular sequence in the maximal ideal extends to a maximal one.'
+    - name: Singularity.Algebra.depth_le_ringKrullDim_quotient_of_isAssociatedPrime
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook, the local theory of depth: depth M is at most dim R/p for each associated prime p of M (Matsumura, Theorem 17.2).'
+    - name: Singularity.Algebra.depth_le_supportDim
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook, the local theory of depth: depth M is at most dim M.'
+    - name: Singularity.Algebra.ringKrullDim_quotient_eq_of_depth_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook, the local theory of depth: if depth R = dim R, then dim R/p = dim R for each associated prime p of R.'
+    - name: Singularity.Algebra.mem_minimalPrimes_of_depth_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook, the local theory of depth: if depth R = dim R, then each associated prime of R is a minimal prime (Matsumura, Theorem 17.3 (i)).'
     - name: Singularity.Algebra.IsGRing.localization
       kind: theorem
       status: proved

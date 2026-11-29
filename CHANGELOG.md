@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove that two maximal regular sequences in the maximal ideal of a Noetherian local ring have the same length, the depth, and that $\operatorname{depth} M \le \dim R/p$ for each associated prime $p$ of $M$ (Volume 1, Theorem 5.2.5, the local theory of depth), in `Singularity/Algebra/RegularSequenceLength.lean`. If $\operatorname{depth} R = \dim R$, then each associated prime of $R$ is minimal.
 - Prove that a Dedekind domain whose field of fractions has characteristic $0$ is a G-ring, and that a Dedekind domain is regular and J-1 (Volume 1, Theorem 5.2.8, part 1), in `Singularity/Algebra/DedekindGRing.lean`.
 - Prove part 3 of the theorem of Cohen for a perfect residue field (Volume 1, Theorem 4.4.9): a complete regular local ring of mixed characteristic is $W(k)[[X_1, \dots, X_{d-1}]]$ or $W(k)[[X_1, \dots, X_d]]/(p - g)$, in `Singularity/Algebra/CohenWittRegular.lean`.
 - Prove the formal part of Theorem 5.2.5 (Volume 1): a Noetherian ring whose local rings satisfy $\operatorname{ht} P + \dim S/P = \dim S$ is catenary, and a quotient of a catenary ring is catenary, in `Singularity/Algebra/CohenMacaulayCatenary.lean`. The formula for regular local rings is a hypothesis.

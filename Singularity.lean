@@ -113,6 +113,7 @@ import Singularity.Algebra.GRingPermanence
 import Singularity.Algebra.GRingQuotient
 import Singularity.Algebra.ExcellentPermanence
 import Singularity.Algebra.CohenMacaulayCatenary
+import Singularity.Algebra.RegularSequenceLength
 import Singularity.Curves.Resolution
 import Singularity.Fidelity.Positive
 import Singularity.Fidelity.Negative
