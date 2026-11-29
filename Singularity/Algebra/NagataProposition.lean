@@ -10,7 +10,7 @@ import Singularity.Algebra.NagataStepTwo
 
 This file proves Volume 1, Proposition 5.3.8 of the handbook in an abstract form. Let `p` be a prime, and let `R` be a discrete valuation ring of characteristic `p` with field of fractions `K` and completion `R̂`. Let `K'` be a field extension of `K` such that `y ^ p` is in `K` for each `y` in `K'`. Let `f` be an element of `K'` that is not in `K`, with `f ^ p = c` for some `c` in `R`. Suppose that `c` is also the `p`-th power of an element `g` of `R̂`. Then the integral closure `R'` of `R` in `K'` is not a finite `R`-module.
 
-In the example of Nagata (Example 5.3.7), `R̂ = k[[x]]`, the element `f` is a power series in `k[[x]]` that is not in `K`, and `g = f`. The ring of Nagata itself is not in Lean yet, so this file does not prove that its hypotheses hold for that ring.
+In the example of Nagata (Example 5.3.7), `R̂ = k[[x]]`, the element `f` is a power series in `k[[x]]` that is not in `K`, and `g = f`. The file `Singularity/Algebra/NagataRing.lean` builds the ring of Nagata and proves that it satisfies these hypotheses.
 
 The proof follows the handbook. Assume that `R'` is a finite `R`-module. By Step 1 (`Singularity.Algebra.isDiscreteValuationRing_integralClosure_of_forall_pow`), the ring `R'` is a discrete valuation ring. By Step 2 (`Singularity.Algebra.isDomain_tensorProduct_adicCompletion_of_isDiscreteValuationRing`), the ring `R' ⊗_R R̂` is a domain. The element `f` is in `R'`, because `f ^ p = c` is in `R`. By Step 3 (`Singularity.Algebra.tmul_eq_tmul_of_isReduced`), the element `f ⊗ 1 - 1 ⊗ g` is nilpotent, so it is zero, and `f ⊗ 1 = 1 ⊗ g`.
 
@@ -25,7 +25,6 @@ The handbook uses flatness of `R̂` and a basis of `F[T]/(T ^ p - c)` to show th
 
 ## What is not proved
 
-* The ring of Nagata (Example 5.3.7) is not in Lean yet. So we do not prove that it satisfies the hypotheses of `Singularity.Algebra.not_finite_integralClosure_of_tmul_pow`.
 * In Example 5.3.9 we do not prove that `D` is local of dimension `1` with field of fractions `K'`.
 
 ## References
