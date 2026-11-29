@@ -33,6 +33,7 @@ transcendence degree in towers, since `A` is algebraic over `k[X_1, ..., X_s]`.
   of `A` over `k`, seen in `WithBot ℕ∞`.
 * `Singularity.ringKrullDim_localization_away_eq`: for a nonzero `f ∈ A`, `dim A_f = dim A`.
 * `Singularity.krullDim_isOpen_eq`: each nonempty open subset of `Spec A` has the dimension of `A`.
+* `Singularity.ringKrullDim_eq_toENat_trdeg_fractionRing`: `dim A` is the transcendence degree of the function field `Frac A` over `k`.
 -/
 
 namespace Singularity
@@ -120,6 +121,25 @@ theorem krullDim_isOpen_eq {U : Set (PrimeSpectrum A)} (hU : IsOpen U) (hne : U.
     exact Order.krullDim_le_of_strictMono g (hmono.strictMono_of_injective fun p q h =>
       PrimeSpectrum.localization_comap_injective (S := Localization.Away f) (Submonoid.powers f)
         (congrArg Subtype.val h))
+
+omit [Algebra.FiniteType k A] in
+/-- Let `A` be a domain over a field `k`. Then the function field `Frac A` has the transcendence degree of `A` over `k`, because `Frac A` is algebraic over `A`. -/
+theorem trdeg_fractionRing_eq : Algebra.trdeg k (FractionRing A) = Algebra.trdeg k A := by
+  have : FaithfulSMul k A :=
+    (faithfulSMul_iff_algebraMap_injective k A).mpr (algebraMap k A).injective
+  have : FaithfulSMul A (FractionRing A) :=
+    (faithfulSMul_iff_algebraMap_injective _ _).mpr (IsFractionRing.injective A _)
+  have : Algebra.IsAlgebraic A (FractionRing A) :=
+    IsLocalization.isAlgebraic (R := A) (S := FractionRing A) (M := nonZeroDivisors A)
+  have h := lift_trdeg_add_eq k A (FractionRing A)
+  rw [trdeg_eq_zero (R := A) (A := FractionRing A), Cardinal.lift_zero, add_zero,
+    Cardinal.lift_inj] at h
+  exact h.symm
+
+/-- Let `A` be a finitely generated domain over a field `k`. Then the Krull dimension of `A` is the transcendence degree of the function field `Frac A` over `k`. -/
+theorem ringKrullDim_eq_toENat_trdeg_fractionRing :
+    ringKrullDim A = ((Algebra.trdeg k (FractionRing A)).toENat : WithBot ℕ∞) := by
+  rw [trdeg_fractionRing_eq, ringKrullDim_eq_toENat_trdeg k A]
 
 end Affine
 

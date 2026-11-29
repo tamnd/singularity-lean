@@ -3997,6 +3997,14 @@ status:
       kind: theorem
       status: proved
       note: Map node SG0000002Y, the affine case of the claim on open subsets. For a finitely generated domain A over a field, each nonempty open subset of Spec A, with the order of Spec A, has the Krull dimension of A.
+    - name: Singularity.trdeg_fractionRing_eq
+      kind: theorem
+      status: proved
+      note: Map node SG0000002Y. For a domain A over a field k, the fraction field of A has the transcendence degree of A over k.
+    - name: Singularity.ringKrullDim_eq_toENat_trdeg_fractionRing
+      kind: theorem
+      status: proved
+      note: Map node SG0000002Y, the affine case. The Krull dimension of a finitely generated domain A over a field k is the transcendence degree of the function field of A over k.
     - name: Singularity.Algebra.quotientDerivation
       kind: definition
       status: proved
