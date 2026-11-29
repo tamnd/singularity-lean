@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove that a regular scheme that is locally of finite type over a perfect field is smooth, in `Singularity/Scheme/RegularSmooth.lean`. With this, both claims of map node SG0000000F have a Lean proof for schemes.
 - Prove that a regular algebra of finite type over a perfect field is smooth, in `Singularity/Algebra/RegularSmooth.lean`. This is the converse in map node SG0000000F, in affine form.
 
 ## 0.4.78 - 2026-11-29

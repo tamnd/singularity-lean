@@ -81,6 +81,7 @@ import Singularity.Scheme.Components
 import Singularity.Scheme.Reduction
 import Singularity.Scheme.RegularLocus
 import Singularity.Scheme.SmoothRegular
+import Singularity.Scheme.RegularSmooth
 import Singularity.Scheme.RegularLocusJ2
 import Singularity.Algebra.ExcellenceCores
 import Singularity.Curves.Resolution
