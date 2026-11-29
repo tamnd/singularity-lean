@@ -5665,6 +5665,118 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 3.44.6, the second rise for the slope data dataOf, with the preparedness of the coordinates at N_2 and N_3 as a hypothesis."
+    - name: Singularity.GermVRises.germV_eq_termsξ₀
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9. The germ V = W_9 + x_0^3 x_1^4 x_2^4 Q^2 with Q = (x_2 - x_0)^2 - x_0^5 is the sextic of a list of 13 terms over F_3, in each commutative ring of characteristic 3."
+    - name: Singularity.GermVRises.germV_chart_N
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9, the step from xi_0 to N. The chart of x_0 with x_1 = y_0 y_1, x_2 = y_0 (1 + y_2) and z = y_0 (Z - y_0 y_1) gives y_0^6 times the strict transform at N, in characteristic 3."
+    - name: Singularity.GermVRises.germNz_translate
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9. The translation z = Z - y_0 y_1 (c = 1) at N, in characteristic 3."
+    - name: Singularity.GermVRises.germN_divisorial
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9, the divisorial step from N to N_0, Z = y_0 z, in each commutative ring."
+    - name: Singularity.GermVRises.germN₀_chart
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9, the step from N_0 to N_1, the origin of the chart of y_0, in each commutative ring."
+    - name: Singularity.GermVRises.germN₁_chart
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9, the step from N_1 to N_2, the origin of the chart of y_2, in each commutative ring."
+    - name: Singularity.GermVRises.germN₂_chart
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9, the step from N_2 to N_3. The chart of y_0 with y_1 = y_0 y_1, y_2 = y_0 (1 + y_2) and z = y_0 (Z - 2 y_0 y_1) gives y_0^6 times the strict transform at N_3, in characteristic 3."
+    - name: Singularity.GermVRises.germN₃z_translate
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9. The translation z = Z - 2 y_0 y_1 (c = 2) at N_3, in characteristic 3."
+    - name: Singularity.GermVRises.germN₃_divisorial
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9, the divisorial step from N_3 to N_4, in each commutative ring."
+    - name: Singularity.GermVRises.germN₄_chart
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9, the step from N_4 to N_5, the origin of the chart of y_0, in each commutative ring."
+    - name: Singularity.GermVRises.germN₅_chart
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9, the step from N_5 to R, the origin of the chart of y_2, in each commutative ring."
+    - name: Singularity.GermVRises.vertex_Nz
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9. Before the translation at N, the part of level 2 for (1, 1, 1) is (z + y_0 y_1)^6 in characteristic 3."
+    - name: Singularity.GermVRises.vertex_N₃z
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9. Before the translation at N_3, the part of level 2 for (1, 1, 1) is (z + 2 y_0 y_1)^6 in characteristic 3."
+    - name: Singularity.GermVRises.coeff_toPoly
+      kind: theorem
+      status: proved
+      note: "The coefficient of the monomial of a term of a well formed list in its sextic over ZMod 3 is the coefficient of the term."
+    - name: Singularity.GermVRises.coeff_toPoly_eq_zero
+      kind: theorem
+      status: proved
+      note: "If the key of a term is not the key of a live term of a well formed list, then the coefficient of its monomial in the sextic of the list over ZMod 3 is 0."
+    - name: Singularity.GermVRises.branchData_two_rises
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9. On the supports over ZMod 3, in the coordinates of the note, the values of omega on the nine points are 13/10, 4/3, 4/3, 19/15, 16/15, 4/3, 4/3, 7/6 and 7/6. The steps 0 and 4 are rises, and the other six steps are not."
+    - name: Singularity.GermVRises.zData_N₄_eq_divStep
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9. The data at N_4 are the divisorial step at the index 0 of the data at N_3 (Volume 9, Lemma 3.42.3)."
+    - name: Singularity.GermVRises.lt_ω_iff_tau_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Definition 3.44.3 (4). With tau = omega(xi) + the sum of mu_l(xi') over l in E', a step is a rise if and only if tau < delta(xi')."
+    - name: Singularity.GermVRises.gap_N
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9. In the coordinate of the note, the shadow at N (the restriction to y_2 = 0) has the slope 12/5, tau = 23/10, and the gap is 1/10."
+    - name: Singularity.GermVRises.gap_N₃
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9. In the coordinate of the note, the shadow at N_3 has the slope 7/3, tau = 31/15, and the gap is 4/15."
+    - name: Singularity.GermVRises.delta_N₃_eq_sigma
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9. At N_3 the slope delta = 7/3 in the coordinate of the note is equal to the slope of the shadow."
+    - name: Singularity.GermVRises.delta₁₂_N₂
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9. At N_2 the slope for the weight (0, 1, 1) in the coordinate of the note is 3/2."
+    - name: Singularity.GermVRises.breaker_N₂
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9 and Lemma 114.6. The only live term at N_2 with (b + c)/i < 5/3 is the term y_0^7 y_1^4 y_2^5 of a_6."
+    - name: Singularity.GermVRises.coeff_N₃_a₆
+      kind: theorem
+      status: proved
+      note: "Research note 114, Proposition 114.10 (3), in the coordinates of the note. Before the translation at N_3 the coefficient of y_0^7 y_1^7 in a_6 is 0 and the coefficient of y_0^6 y_1^6 in a_5 is 1. After the translation the coefficient of y_0^7 y_1^7 in a_6 is 1."
+    - name: Singularity.GermVRises.coeff_R_a₆
+      kind: theorem
+      status: proved
+      note: "Research note 114, Proposition 114.10 (3), in the coordinates of the note. At R the coefficient of the echo y_0^2 y_1^7 y_2^3 in a_6 is 1."
+    - name: Singularity.GermVRises.rise_ξ₀_of_isPrepared
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9, the first rise for the slope data dataOf, with the preparedness of the coordinates at xi_0 and N as a hypothesis."
+    - name: Singularity.GermVRises.rise_N₂_of_isPrepared
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9, the second rise for the slope data dataOf, with the preparedness of the coordinates at N_2 and N_3 as a hypothesis."
+    - name: Singularity.GermVRises.delta_N₃_of_isPrepared
+      kind: theorem
+      status: proved
+      note: "Research note 114, Theorem 114.9. delta(N_3) = 7/3 for the slope data dataOf, with the preparedness of the coordinate at N_3 as a hypothesis."
     - name: Singularity.PrimeToPDenominators
       kind: definition
       status: proved
