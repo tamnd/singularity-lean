@@ -2429,6 +2429,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 4.4.7 of the handbook for a perfect residue field of characteristic p. This is map node SG0000000P in this case.'
+    - name: Singularity.Algebra.exists_algHom_residue_section_of_formallySmooth
+      kind: theorem
+      status: proved
+      note: 'The lifting theorem of Grothendieck. A complete local ring whose residue field is formally smooth over k has a k-algebra section of the residue map. This is Volume 1, Theorem 4.4.4 of the handbook in this case.'
+    - name: Singularity.Algebra.nonempty_ringEquiv_mvPowerSeries_of_formallySmooth
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.7 of the handbook for a residue field that is formally smooth over a base ring.'
+    - name: Singularity.Algebra.PartialLift
+      kind: structure
+      status: proved
+      note: 'A lift of a map L to B/I on an intermediate field of L over K0. This is a step of the proof of formallySmooth_zmod_of_field.'
+    - name: Singularity.Algebra.exists_lift_of_forall_pow
+      kind: theorem
+      status: proved
+      note: 'If L^p is in K0 and each lift of f x has the p-th power x^p in B, then f lifts to a map L to B. The proof uses the lemma of Zorn.'
+    - name: Singularity.Algebra.formallySmooth_zmod_of_field
+      kind: theorem
+      status: proved
+      note: 'Each field of characteristic p is formally smooth over F_p. The proof does not use a p-basis.'
+    - name: Singularity.Algebra.nonempty_ringEquiv_mvPowerSeries_of_charP
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.7 of the handbook for each complete regular local ring of characteristic p. This is map node SG0000000P in characteristic p.'
+    - name: Singularity.cohen_structure
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.7 of the handbook, the Cohen structure theorem for a complete regular local ring that contains a field. This is map node SG0000000P.'
     - name: Singularity.not_formallySmooth_of_retraction_of_eq
       kind: theorem
       status: proved
