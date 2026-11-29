@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.77 - 2026-11-29
+
 ### Added
 
 - `Singularity/Algebra/JacobianSeveral.lean`: the Jacobian criterion for several equations ([Mat89, Theorem 30.3]). A derivation that maps an ideal into itself descends to the quotient (`quotientDerivation`). If `A_q` is regular, `F_0, ..., F_{r-1} ∈ q`, `D_i F_j = 0` for `j < i` and `D_i F_i ∉ q`, then `A_q / (F_0, ..., F_{r-1})` is regular (`isRegularLocalRing_quotient_of_derivations`). For `F_0, ..., F_{r-1} ∈ k[X]`, a prime that does not contain an `r × r` minor of the Jacobian matrix is in the regular locus (`regularLocus_quotient_of_jacobian`).
