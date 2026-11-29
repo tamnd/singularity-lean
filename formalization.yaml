@@ -2385,6 +2385,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 4.4.7 of the handbook, with a coefficient field as a hypothesis. This is map node SG0000000P in this case.'
+    - name: Singularity.Algebra.exists_mul_eq_one_of_maximal
+      kind: theorem
+      status: proved
+      note: 'A maximal subring on which the residue map is injective is a field. This is a step of Volume 1, Theorem 4.4.4 of the handbook.'
+    - name: Singularity.Algebra.mem_of_maximal_of_eval₂_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Let K be a maximal subring on which the residue map is injective. If each polynomial over K that vanishes at the residue of a also vanishes at a, then a is in K. This is a step of Volume 1, Theorem 4.4.4 of the handbook.'
+    - name: Singularity.Algebra.exists_coefficientField_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.4 of the handbook for a residue field of characteristic 0. A complete local ring with a residue field of characteristic 0 has a coefficient field.'
+    - name: Singularity.Algebra.exists_field_algebra_of_charZero
+      kind: theorem
+      status: proved
+      note: 'The form of exists_coefficientField_of_charZero with a field K and an algebra structure, as the theorems of CohenQuotient and CohenRegular use it.'
+    - name: Singularity.Algebra.nonempty_ringEquiv_mvPowerSeries_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.7 of the handbook for a residue field of characteristic 0. This is map node SG0000000P in this case.'
     - name: Singularity.Algebra.charP_residueField
       kind: theorem
       status: proved
