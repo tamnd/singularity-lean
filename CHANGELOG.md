@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.86 - 2026-11-29
+
 ### Added
 
 - Prove the rank of the Frobenius of a complete regular local ring, in `Singularity/Algebra/FrobeniusRankCompletion.lean`. Let $\kappa$ be a field of characteristic $p$ with $[\kappa : \kappa^p] = p^r$. Then $F_* \kappa[[x_1, \dots, x_d]]$ is a free module of rank $p^{d + r}$ (`free_and_finrank_frobenius_mvPowerSeries`). With the Cohen structure theorem, the same holds for a complete regular local ring of dimension $d$ and for the completion of a regular local ring (`free_and_finrank_frobenius_of_isAdicComplete`, `free_and_finrank_frobenius_adicCompletion`). This is Volume 1, Remark 6.4.8 of the handbook.
