@@ -3289,6 +3289,22 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1 for a perfect field: each perfect field of characteristic p has a Cohen ring.'
+    - name: Singularity.Algebra.isAdicComplete_of_le_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 2 for a perfect residue field: a complete Noetherian local ring is complete for each ideal in the maximal ideal.'
+    - name: Singularity.Algebra.exists_isLocalHom_wittVector
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 2 for a perfect residue field: there is a local homomorphism from W(k) to R that induces the given isomorphism of residue fields.'
+    - name: Singularity.Algebra.exists_isLocalHom_wittVector_residueField
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 2 for a perfect residue field: there is a local homomorphism from W(k) to R that induces the identity of k.'
+    - name: Singularity.Algebra.residueField_map_wittVectorLift
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 2 for a perfect residue field: the map on residue fields is the given isomorphism.'
     - name: Singularity.Algebra.free_mvPowerSeries_and_finrank
       kind: theorem
       status: proved
