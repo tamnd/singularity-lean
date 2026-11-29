@@ -5405,3 +5405,47 @@ status:
       kind: theorem
       status: proved
       note: 'Under the same hypotheses, the value of a combination of 1, theta, ..., theta ^ (p - 1) is the largest value of a term.'
+    - name: Singularity.map_mul_sub_one_lt_one
+      kind: theorem
+      status: proved
+      note: 'A product of two one-units is a one-unit. If v (x - 1) < 1 and v (y - 1) < 1, then v (x * y - 1) < 1.'
+    - name: Singularity.map_prod_sub_one_lt_one
+      kind: theorem
+      status: proved
+      note: 'A finite product of one-units is a one-unit.'
+    - name: Singularity.valuation_one_add_apply_le
+      kind: theorem
+      status: proved
+      note: 'If v (A i j) < c i / c j for all i and j, then each entry of 1 + A has v ((1 + A) i j) at most c i / c j.'
+    - name: Singularity.valuation_prod_perm_lt_one
+      kind: theorem
+      status: proved
+      note: 'Under the weight hypothesis, the term of a permutation other than the identity in the Leibniz formula for the determinant of 1 + A has a value less than 1.'
+    - name: Singularity.valuation_prod_diag_sub_one_lt_one
+      kind: theorem
+      status: proved
+      note: 'Under the weight hypothesis, the product of the diagonal entries of 1 + A is a one-unit.'
+    - name: Singularity.valuation_det_one_add_sub_one_lt_one
+      kind: theorem
+      status: proved
+      note: 'If v (A i j) < c i / c j for all i and j with weights c i in the units of the value group, then v ((1 + A).det - 1) < 1. The module has no statement on derivations.'
+    - name: Singularity.valuation_det_one_add_eq_one
+      kind: theorem
+      status: proved
+      note: 'Under the weight hypothesis, the determinant of 1 + A has value 1.'
+    - name: Singularity.det_one_add_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Under the weight hypothesis, the determinant of 1 + A is not zero.'
+    - name: Singularity.isUnit_one_add_of_valuation_lt
+      kind: theorem
+      status: proved
+      note: 'Over a field and under the weight hypothesis, the matrix 1 + A is a unit.'
+    - name: Singularity.valuation_det_one_add_sub_one_lt_one_of_lt_one
+      kind: theorem
+      status: proved
+      note: 'The case with no weights. If v (A i j) < 1 for all i and j, then v ((1 + A).det - 1) < 1.'
+    - name: Singularity.isUnit_one_add_of_valuation_lt_one
+      kind: theorem
+      status: proved
+      note: 'The case with no weights over a field. If v (A i j) < 1 for all i and j, then the matrix 1 + A is a unit.'
