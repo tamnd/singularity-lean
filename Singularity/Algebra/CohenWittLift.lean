@@ -32,7 +32,7 @@ The file also proves that `R` is complete for the `I`-adic topology for each ide
 
 ## What is not proved
 
-Part 2 of Theorem 4.4.9 for a residue field that is not perfect is not proved, because the Cohen ring of such a field is not constructed. The claim of part 2 that `R` is a quotient of `C[[X_1, ..., X_n]]` is not proved in this file. The uniqueness of the Cohen ring in part 1 and part 3 are not proved.
+Part 2 of Theorem 4.4.9 for a residue field that is not perfect is not proved, because the Cohen ring of such a field is not constructed. The claim of part 2 that `R` is a quotient of `C[[X_1, ..., X_n]]` is proved in `Singularity/Algebra/CohenWittQuotient.lean`. The uniqueness of the Cohen ring in part 1 is proved in `Singularity/Algebra/CohenUnique.lean`. Part 3 is not proved.
 
 ## References
 

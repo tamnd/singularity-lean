@@ -3397,6 +3397,22 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 4.4.9 of the handbook, the uniqueness of the Cohen ring for a perfect field: two Cohen rings for k are isomorphic by an isomorphism that agrees with the residue fields.'
+    - name: Singularity.Algebra.exists_cohenMap_of_commRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 2 for a perfect residue field: for a complete local ring R, a ring A with a map to R and elements x_i of the maximal ideal, there is a map from A[[X]] to R with X_i to x_i, and it is surjective if the x_i generate the maximal ideal and A maps onto the residue field.'
+    - name: Singularity.Algebra.exists_surjective_mvPowerSeries_wittVector
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 2 for a perfect residue field: a complete Noetherian local ring R with a perfect residue field k is a quotient of W(k)[[X_1, ..., X_n]], by a map that sends each X_i into the maximal ideal and extends the map from W(k) to R.'
+    - name: Singularity.Algebra.exists_surjective_mvPowerSeries_wittVector_residueField
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 2 for a perfect residue field: a complete Noetherian local ring R with a perfect residue field k is a quotient of W(k)[[X_1, ..., X_n]], by a map that induces the identity of k.'
+    - name: Singularity.Algebra.exists_surjective_mvPowerSeries_residueField_of_perfectRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 2 for a perfect residue field: a complete Noetherian local ring of characteristic p with a perfect residue field k is a quotient of k[[X_1, ..., X_n]].'
     - name: Singularity.Algebra.free_mvPowerSeries_and_finrank
       kind: theorem
       status: proved

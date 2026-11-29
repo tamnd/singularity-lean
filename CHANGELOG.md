@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove that a complete Noetherian local ring with a perfect residue field $k$ is a quotient of $W(k)[[X_1, \dots, X_n]]$ (Volume 1, Theorem 4.4.9, part 2), in `Singularity/Algebra/CohenWittQuotient.lean`.
 - Prove that a quotient of a Noetherian G-ring is a G-ring (Volume 1, Theorem 5.1.7, part 1), in `Singularity/Algebra/GRingQuotient.lean`.
 
 ## 0.4.88 - 2026-11-30
