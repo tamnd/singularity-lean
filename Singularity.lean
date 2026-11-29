@@ -310,6 +310,7 @@ import Singularity.Valuation.ExtensionComparable
 import Singularity.Valuation.FundamentalInequality
 import Singularity.Valuation.AffineModelLocalization
 import Singularity.Valuation.ArtinSchreier
+import Singularity.Valuation.ArtinSchreierClass
 import Singularity.Valuation.ArtinSchreierValue
 import Singularity.Valuation.RankOneArchimedean
 import Singularity.Valuation.ApproximationRankOne
