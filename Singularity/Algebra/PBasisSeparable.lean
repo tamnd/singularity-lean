@@ -31,9 +31,9 @@ The proof does not follow the degree count of the handbook. It uses the module o
 * `Singularity.Algebra.pSubring_eq_frobenius_range`: if `k` is perfect, then `k K^p = K^p`.
 * `Singularity.Algebra.finrank_frobenius_range_of_algebraicIndependent`: if `k` is perfect, then `[K : K^p] = p^n`.
 
-## What is not proved
+## The existence of a separating transcendence basis
 
-The handbook takes `K` finitely generated over a perfect field `k` of transcendence degree `n`, and it uses that such a `K` has a separating transcendence basis [Mat, Section 26]. This existence theorem is not in Lean. The results here take a separating transcendence basis as a hypothesis.
+The handbook takes `K` finitely generated over a perfect field `k` of transcendence degree `n`, and it uses that such a `K` has a separating transcendence basis [Mat, Section 26]. The results here take a separating transcendence basis as a hypothesis. The file `Singularity/Algebra/SeparatingBasis.lean` gives the existence from Mathlib and proves the full proposition.
 
 ## References
 

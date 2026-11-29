@@ -2893,6 +2893,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Proposition 6.2.5 of the handbook: the degree of K over K^p is p^n for a perfect field k.'
+    - name: Singularity.Algebra.exists_isTranscendenceBasis_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 6.2.5 of the handbook: a finitely generated extension of a perfect field has a separating transcendence basis with trdeg elements.'
+    - name: Singularity.Algebra.exists_isPBasis_of_perfectField
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 6.2.5 of the handbook: the full proposition: a finitely generated extension of a perfect field has a p-basis with trdeg elements.'
+    - name: Singularity.Algebra.exists_isPBasis_of_fg_top
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 6.2.5 of the handbook: the full proposition for a finitely generated intermediate field top.'
+    - name: Singularity.Algebra.finrank_frobenius_range_of_perfectField
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 6.2.5 of the handbook: the degree of K over K^p is p^n with n the transcendence degree.'
+    - name: Singularity.Algebra.finrank_kaehler_of_perfectField
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 6.2.5 of the handbook: the dimension of the module of differentials is the transcendence degree.'
     - name: Singularity.Algebra.isRegularRing_example_1_8_19
       kind: theorem
       status: proved
