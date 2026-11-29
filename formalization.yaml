@@ -3417,6 +3417,42 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Proposition 5.1.6 of the handbook, for a field.'
+    - name: Singularity.Algebra.isDomain_adicCompletion_of_isDiscreteValuationRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.1.6 of the handbook: the completion of a discrete valuation ring is a domain.'
+    - name: Singularity.Algebra.isDiscreteValuationRing_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.1.6 of the handbook: the completion of a discrete valuation ring is a discrete valuation ring.'
+    - name: Singularity.Algebra.irreducible_algebraMap_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.1.6 of the handbook: a uniformizer of R is a uniformizer of the completion.'
+    - name: Singularity.Algebra.isField_tensorProduct_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.1.6 of the handbook: the generic formal fibre of a discrete valuation ring is a field.'
+    - name: Singularity.Algebra.bijective_includeLeft_residueField_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.1.6 of the handbook: the closed formal fibre of a Noetherian local ring is the residue field.'
+    - name: Singularity.Algebra.isRegularAlgebra_adicCompletion_of_isDiscreteValuationRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.1.6 of the handbook: the map from a discrete valuation ring of characteristic 0 to its completion is regular.'
+    - name: Singularity.Algebra.isGRing_of_isDedekindDomain
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.1.6 of the handbook: a Dedekind domain of characteristic 0 is a G-ring.'
+    - name: Singularity.Algebra.isGRing_int
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.1.6 of the handbook: the ring of integers is a G-ring.'
+    - name: Singularity.Algebra.isGRing_polynomial
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.1.6 of the handbook: k[x] is a G-ring for a field k of characteristic 0.'
     - name: Singularity.Algebra.isRegularAlgebra_adicCompletion
       kind: theorem
       status: proved
