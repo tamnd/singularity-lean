@@ -5517,3 +5517,31 @@ status:
       kind: theorem
       status: proved
       note: 'The case with no weights over a field. If v (A i j) < 1 for all i and j, then the matrix 1 + A is a unit.'
+    - name: Singularity.eval_sub_eval_sub_mul_eq_sum_Ico
+      kind: theorem
+      status: proved
+      note: 'The Taylor identity f(t) - f(a) - f_1(a) (t - a) = sum over 2 <= j <= deg f of f_j(a) (t - a) ^ j, with f_j the Hasse derivatives.'
+    - name: Singularity.linearSwap_sub_eq_sum_div
+      kind: theorem
+      status: proved
+      note: "If B = f_1(a) is not 0 and t' = a + (f(t) - f(a)) / B, then t' - t is the sum of the Taylor terms of index at least 2, divided by B."
+    - name: Singularity.valuation_linearSwap_sub_lt
+      kind: theorem
+      status: proved
+      note: "The bound. If 0 < rho and v (f_j(a)) * v (t - a) ^ j < v B * rho for each 2 <= j <= deg f, then v (t' - t) < rho."
+    - name: Singularity.valuation_linearSwap_sub_eq
+      kind: theorem
+      status: proved
+      note: "If t is not a and the bound holds with rho = v (t - a), then v (t' - a) = v (t - a)."
+    - name: Singularity.linearSwap_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'For f and P in K[X], a in K and P(theta) = f(t), the linear swap a + (f(t) - f(a)) / f_1(a) lies in K(theta).'
+    - name: Singularity.linearSwap_mem_adjoin_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'The Artin-Schreier case. If theta ^ p - theta = f(t), the linear swap lies in K(theta).'
+    - name: Singularity.exists_mem_adjoin_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: "For a valuation v on L, if P(theta) = f(t), 0 < rho and the bound holds, then there is t' in K(theta) with v (t' - t) < rho. The equality of the henselizations is not proved."

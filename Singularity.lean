@@ -384,3 +384,4 @@ import Singularity.Valuation.DenseSubfield
 import Singularity.Valuation.ValueCosets
 import Singularity.Valuation.ArtinSchreierRamified
 import Singularity.Valuation.OneUnitDeterminant
+import Singularity.Valuation.LinearSwap
