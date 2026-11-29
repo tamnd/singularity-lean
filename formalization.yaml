@@ -4897,3 +4897,39 @@ status:
       kind: theorem
       status: proved
       note: With LocalUniformizationTrdegTwo and localUniformization_three as hypotheses, LocalUniformizationFour is equivalent to LocalUniformizationZeroDimensionalInDim p 4 for each prime p. The theorem does not prove either side. Local uniformization in dimension 4 is open.
+    - name: Singularity.LeastIndex.pairChoose
+      kind: definition
+      status: proved
+      note: "The coefficient C(k, i) = C(k_1, i_1) C(k_2, i_2) of two pairs of natural numbers, the coefficient in the rule (f_i)_{k - i} = C(k, i) f_k for Hasse derivatives in two variables."
+    - name: Singularity.LeastIndex.IsAxisPow
+      kind: definition
+      status: proved
+      note: "The property that a pair k is (p^a, 0) or (0, p^a) for some a."
+    - name: Singularity.LeastIndex.isAxisPow_iff
+      kind: theorem
+      status: proved
+      note: "The theorem of Lucas for pairs, Volume 5, Chapter 4 of the handbook in two variables. For k not 0, k is (p^a, 0) or (0, p^a) if and only if there is no i with i not 0, i <= k, i not k and p not dividing C(k, i)."
+    - name: Singularity.LeastIndex.isAxisPow_of_min
+      kind: theorem
+      status: proved
+      note: "The least index for pairs. Under the hypothesis (H) on a set S of nonzero pairs and a function V with values in a preorder, each index of the least value of V on S is (p^a, 0) or (0, p^a). The hypothesis (H) is an input. The valued field and the two limits are not constructed."
+    - name: Singularity.LeastIndex.exists_isAxisPow_min
+      kind: theorem
+      status: proved
+      note: "For a finite nonempty S and V with values in a linear order, under (H), V has its least value on S at an index (p^a, 0) or (0, p^a). The hypothesis (H) is an input."
+    - name: Singularity.LeastIndex.eq_single_pow_iff
+      kind: theorem
+      status: proved
+      note: "The theorem of Lucas for multi-indices in sigma ->0 N, with the coefficient MvHasse.choose. For k not 0, k is single j (p^a) if and only if there is no i with i not 0, i <= k, i not k and p not dividing C(k, i)."
+    - name: Singularity.LeastIndex.eq_single_pow_of_min
+      kind: theorem
+      status: proved
+      note: "The least index for multi-indices. Under the hypothesis (H), each index of the least value of V on S is single j (p^a). The hypothesis (H) is an input."
+    - name: Singularity.LeastIndex.exists_single_pow_min
+      kind: theorem
+      status: proved
+      note: "For a finite nonempty S of multi-indices and V with values in a linear order, under (H), V has its least value on S at an index single j (p^a)."
+    - name: Singularity.LeastIndex.hasseDeriv_ne_zero_of_not_dvd
+      kind: theorem
+      status: proved
+      note: "In characteristic p, if the Hasse derivative D^k f is not zero, i <= k and p does not divide C(k, i), then D^i f is not zero. This is the part of (H) that says that i is in S. The strict inequality of (H) is not proved."
