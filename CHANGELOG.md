@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- `Singularity/Invariant/LogJacobianCurveBlowupNotPrincipal.lean`: Example 107.7 of research note 107, with Fix 9 of note 107a. The blowup of a curve does not keep a principal log-Jacobian ideal. For `a = x_1 + x_2^m` with `m ≥ 2`, `m ≠ 0` in `k`, and `Δ ⊆ {0}`, the ideal `Θ_Δ(a)` is `(1)` (`logJacobian_curveExample`). The chart `x_0 = s`, `x_1 = s t` of the blowup of the curve `V(x_0, x_1)` (`centerChart {0, 1} 0 0`) gives `Θ'(a') = (x_0, x_2^(m-1))` (`logJacobian_centerChart_curveExample`), and this ideal is not principal in the local ring of the origin of the chart (`not_isPrincipal_map_logJacobian_centerChart_curveExample`). By contrast, each chart of the blowup of the origin keeps the ideal principal for the same `a`, by Lemma A1 (`exists_map_logJacobian_pointChart_curveExample_eq_span`). The proof uses that a principal ideal `(a, b)` of a local ring is `(a)` or `(b)` (`mem_span_singleton_or_of_span_pair_eq`). The result holds for every such `m`, in every characteristic.
+
 ## 0.4.80 - 2026-11-29
 
 ### Added
