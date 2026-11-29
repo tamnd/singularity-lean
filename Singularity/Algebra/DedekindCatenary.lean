@@ -18,7 +18,7 @@ This file proves a part of Volume 1, Theorem 5.2.8, part 1 of the handbook. A De
 
 ## What is not proved
 
-The J-2 property of a Dedekind domain whose field of fractions has characteristic `0` (Theorem 5.2.3) is not proved. So the file does not prove that such a Dedekind domain is excellent. The case of a complete Noetherian local ring in Theorem 5.2.8, part 1, is not proved.
+The J-2 property of a Dedekind domain whose field of fractions has characteristic `0` (Theorem 5.2.3) is not proved. So the file does not prove that such a Dedekind domain is excellent. The case of a complete Noetherian local ring in Theorem 5.2.8, part 1, is not proved. The file `Singularity/Algebra/CompleteUniversallyCatenary.lean` proves that such a ring is universally catenary when its residue field is perfect.
 
 ## References
 
