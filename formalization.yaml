@@ -2865,6 +2865,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Proposition 6.2.5 of the handbook, the case k(t).'
+    - name: Singularity.Algebra.pSubring_eq_top_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 6.2.5 of the handbook: a separable extension L of M is generated over M by the p-th powers.'
+    - name: Singularity.Algebra.IsPBasis.image_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 6.2.5 of the handbook: a p-basis of M is a p-basis of a separable algebraic extension L of M.'
+    - name: Singularity.Algebra.isPBasis_image_X
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 6.2.5 of the handbook: the variables are a p-basis of the field of rational functions in n variables.'
+    - name: Singularity.Algebra.isPBasis_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 6.2.5 of the handbook: a separating transcendence basis is a p-basis.'
+    - name: Singularity.Algebra.finrank_pSubring_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 6.2.5 of the handbook: the degree of K over kK^p is p^n for a separating transcendence basis with n elements.'
+    - name: Singularity.Algebra.finrank_kaehler_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 6.2.5 of the handbook: the dimension of the module of differentials is n for a separating transcendence basis with n elements.'
+    - name: Singularity.Algebra.finrank_frobenius_range_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 6.2.5 of the handbook: the degree of K over K^p is p^n for a perfect field k.'
     - name: Singularity.Algebra.isRegularRing_example_1_8_19
       kind: theorem
       status: proved

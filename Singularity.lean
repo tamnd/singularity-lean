@@ -34,6 +34,7 @@ import Singularity.Algebra.PBasis
 import Singularity.Algebra.PIndependence
 import Singularity.Algebra.PBasisDifferentials
 import Singularity.Algebra.PBasisExistence
+import Singularity.Algebra.PBasisSeparable
 import Singularity.Algebra.RegularSequence
 import Singularity.Algebra.ExtCriterion
 import Singularity.Algebra.GlobalDimension
