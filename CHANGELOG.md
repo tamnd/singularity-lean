@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.87 - 2026-11-29
+
 ### Added
 
 - Prove Proposition 5.1.6, in `Singularity/Algebra/GenericFormalFibre.lean`. The completion of a discrete valuation ring $R$ is a discrete valuation ring, and a uniformizer of $R$ is a uniformizer of the completion. The generic formal fibre $K \otimes_R \hat{R}$ is a field, and the closed formal fibre of a Noetherian local ring is its residue field. If $R$ has characteristic $0$, then $R \to \hat{R}$ is regular. Thus a Dedekind domain of characteristic $0$ is a G-ring, and so are $\mathbb{Z}$ and $k[x]$ for a field $k$ of characteristic $0$. This is Volume 1, Proposition 5.1.6 of the handbook.
