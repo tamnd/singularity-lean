@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Prove the group theory of a group with denominators prime to `p`, in `Singularity/Valuation/PrimeToPLattice.lean`. Let $L \le A$ be subgroups of an additive commutative group, and let each $a \in A$ have $N a \in L$ for some $N$ prime to $p$. Then $A = L + p^n A$, $L \cap p^n A = p^n L$, and the natural map $L / p^n L \to A / p^n A$ is bijective. The proof is the lemma of Bezout. It does not use that $p$ is prime or that the group is torsion free. This is the group theory of the tame value groups of Volume 5, Chapter 4 of the handbook. The module has no statement on valued fields.
+- Prove parts 1 to 3 of the lemma on dense subfields, in `Singularity/Valuation/DenseSubfield.lean`. The definition `DenseSubfield v E` is Volume 9, Definition 3.45.4 of the handbook with multiplicative valuations. If $v$ is trivial on a dense subfield $E$, then $E = L$ (`DenseSubfield.eq_top_of_valuation_eq_one`). For $z \ne 0$ there is $c \in E$ with $v(z - c) < v(z)$ and $v(c) = v(z)$, so $v$ has the same values on $E$ and on $L$, and each $z$ with $v(z) = 1$ has a $c \in E$ with $v(z - c) < 1$. If $E \le E'$, then $E'$ is dense in $L$ and $E$ is dense in $E'$. This is Volume 9, Lemma 3.45.5, parts 1 to 3. Part 4, completions and the completion principle (Theorem 3.45.12) are not proved.
 
 ## 0.4.85 - 2026-11-29
 

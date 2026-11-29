@@ -375,3 +375,4 @@ import Singularity.Algebra.RegularNotSmooth
 import Singularity.Algebra.KrullDomain
 import Singularity.Example.BlowupCharts
 import Singularity.Portfolio.Mixed
+import Singularity.Valuation.DenseSubfield
