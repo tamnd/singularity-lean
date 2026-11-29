@@ -2277,6 +2277,18 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Lemma 6.4.2 of the handbook. Flatness of the Frobenius is local.'
+    - name: Singularity.Algebra.flat_of_comp_of_faithfullyFlat
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Lemma 6.4.6 of the handbook for ring maps. If C is faithfully flat over B and the composite A to B to C is flat, then A to B is flat.'
+    - name: Singularity.Algebra.flat_frobenius_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Flatness of the Frobenius is invariant under ring isomorphisms.'
+    - name: Singularity.Algebra.flat_frobenius_of_isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, one direction of the local case. The Frobenius of a regular local ring of characteristic p is flat. This is one direction of map node SG0000000N.'
     - name: Singularity.Algebra.injOn_invLimMap
       kind: theorem
       status: proved
