@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove part 2 of Theorem 4.4.9 for a perfect residue field, in `Singularity/Algebra/CohenWittLift.lean`. Let $R$ be a complete Noetherian local ring whose residue field $k$ is perfect of characteristic $p$. Then there is a local homomorphism $W(k) \to R$ that induces the identity of $k$. The proof uses the map $\theta$ of Fontaine from Mathlib. A complete Noetherian local ring is also complete for each ideal in its maximal ideal. This is a part of Volume 1, Section 4.4 of the handbook. Part 2 for a residue field that is not perfect and part 3 are not proved.
+
 ## 0.4.87 - 2026-11-29
 
 ### Added
