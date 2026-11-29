@@ -5313,3 +5313,43 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 9, Lemma 3.45.5, part 3, the dense subfield is dense in an intermediate field for the restricted valuation.'
+    - name: Singularity.valuation_sum_eq_sup'
+      kind: theorem
+      status: proved
+      note: 'In a ring, if two different terms of a nonempty finite sum never have the same nonzero value, then the value of the sum is the largest value of a term.'
+    - name: Singularity.valuation_sum_smul_eq_sup'
+      kind: theorem
+      status: proved
+      note: 'If the values of the y i lie in different cosets of the values of K, then the value of a combination of the y i with coefficients in K is the largest value of a term.'
+    - name: Singularity.valuation_sum_smul_ne_zero
+      kind: theorem
+      status: proved
+      note: 'If the values of the nonzero y i lie in different cosets of the values of K and some coefficient is not zero, then the combination has a nonzero value.'
+    - name: Singularity.linearIndependent_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Nonzero elements with values in different cosets of the values of K are linearly independent over K.'
+    - name: Singularity.valuation_sum_smul_pow_eq_sup'
+      kind: theorem
+      status: proved
+      note: 'If v y ^ i is not a value of K for 0 < i < n, then the value of a combination of 1, y, ..., y ^ (n - 1) is the largest value of a term.'
+    - name: Singularity.linearIndependent_pow_of_valuation
+      kind: theorem
+      status: proved
+      note: 'If y is not zero and v y ^ i is not a value of K for 0 < i < n, then 1, y, ..., y ^ (n - 1) are linearly independent over K.'
+    - name: Singularity.le_finrank_of_valuation_pow
+      kind: theorem
+      status: proved
+      note: 'Under the same hypothesis and for L finite dimensional over K, n is at most the degree of L over K.'
+    - name: Singularity.exists_eq_sum_smul_pow
+      kind: theorem
+      status: proved
+      note: 'Under the same hypothesis and for n equal to the degree, each element of L is a combination of 1, y, ..., y ^ (n - 1).'
+    - name: Singularity.valuation_pow_ne_of_prime
+      kind: theorem
+      status: proved
+      note: 'If p is prime, v y is not a value of K and v y ^ p is a value of K, then v y ^ i is not a value of K for 0 < i < p.'
+    - name: Singularity.exists_eq_sum_smul_pow_of_prime
+      kind: theorem
+      status: proved
+      note: 'The case of prime degree p, with the hypothesis that v y ^ p is a value of K. The powers 1, y, ..., y ^ (p - 1) span L over K. The file does not derive this hypothesis from the degree.'
