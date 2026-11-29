@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove that the Frobenius of a regular ring of characteristic $p$ is flat, in `Singularity/Algebra/KunzRegularRing.lean`. The ring need not be local.
 - Prove that the Frobenius of a regular local ring of characteristic $p$ is flat, in `Singularity/Algebra/KunzRegular.lean`. This is one direction of the theorem of Kunz. The proof uses the completion, the Cohen structure theorem and the descent of flatness.
 - `Singularity/Valuation/OpenCaseDimFour.lean`: the open part of milestone LM5 in dimension 4 (Volume 9, Section 3.35 of the handbook). Problem W (`ProblemW`), the conjecture with one dependent variable (`WeakLogMonomializationOneDependent`) and its truncated form (`TruncatedLogMonomializationOneDependent`, with `IsMonomialModPowUpTo`) are definitions of type `Prop` with the status open. They are not axioms. Statement 5 gives Statement 6, and `FoliatedLogMonomialization` gives Problem W. The theorem `resolutionDimFourCharP_of_problemW` gets `ResolutionDimFourCharP` from Problem W, the theorem of Temkin, the toric step, the patching statement, the known statements in transcendence degree 2 and 3, and two added hypotheses: foliated log monomialization outside the class of Problem W (`FoliatedLogMonomializationOutsideOpenCase`) and the reduction to perfect fields (`LocalUniformizationOfPerfectFour`). The library does not prove these hypotheses, and resolution in dimension 4 is not proved.
 
