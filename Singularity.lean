@@ -305,6 +305,7 @@ import Singularity.Valuation.PthRootImmediate
 import Singularity.Valuation.PthRootRamified
 import Singularity.Valuation.PthPowerNormalization
 import Singularity.Valuation.ArtinSchreierReducedForm
+import Singularity.Valuation.ArtinSchreierDistance
 import Singularity.Alteration.Basic
 import Singularity.Alteration.Statement
 import Singularity.Alteration.Trace
