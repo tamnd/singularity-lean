@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.93 - 2026-11-30
+
 ### Added
 
 - Prove Krasner's lemma for a valuation $v$ on a normal extension $L/K$ that the $K$-automorphisms of $L$ keep, and its dense form, in `Singularity/Valuation/KrasnerValuation.lean`. `krasner_of_valuation_invariant` gives $x \in K(y)$ when $x$ is separable over $K$ and $y$ is nearer to $x$ than each other conjugate of $x$. `mem_range_of_valuation_invariant` gives $x \in K$ when $x$ is separable over $K$ and $x$ has elements of $K$ at each distance. This is the algebraic core of the Krasner step of Volume 9, Lemma 3.45.11 of the handbook, used in the proof of Target T4 of the milestone HR3. The invariance of $v$ is a hypothesis, because the unique extension of the valuation of a henselian field and the henselization are not in the library. Lemma 3.45.11 and Target T4 are not proved.
