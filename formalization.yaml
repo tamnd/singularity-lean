@@ -6861,3 +6861,23 @@ status:
       kind: theorem
       status: proved
       note: The same as mem_range_algebraMap_of_pow_expChar_eq for b^(p^n) in K. Target T3 of the milestone HR2 is not proved.
+    - name: Singularity.range_frobenius_eq_image
+      kind: theorem
+      status: proved
+      note: The range of the Frobenius map of L is the set of the p-th powers of the elements of L.
+    - name: Singularity.isSeparable_of_adjoin_pow_eq_top
+      kind: theorem
+      status: proved
+      note: If L/K is a finite extension of fields, p is the exponential characteristic of K and L is generated over K by the p-th powers of its elements, then L/K is separable. The extension of L over the separable closure S of K in L is purely inseparable and finite, so it has an exponent, and a downward step on the exponent gives L = S. This is a step for Target T3 of the milestone HR2. Target T3 is not proved.
+    - name: Singularity.isSeparable_of_adjoin_range_frobenius_eq_top
+      kind: theorem
+      status: proved
+      note: The same as isSeparable_of_adjoin_pow_eq_top with the range of the Frobenius map of L, for p the exponential characteristic of L.
+    - name: Singularity.isSeparable_iff_adjoin_pow_eq_top
+      kind: theorem
+      status: proved
+      note: A finite extension L/K is separable if and only if L is generated over K by the p-th powers of its elements. The direct implication is IntermediateField.adjoin_eq_adjoin_pow_expChar_of_isSeparable' in Mathlib.
+    - name: Singularity.mem_range_algebraMap_of_adjoin_pow_eq_top
+      kind: theorem
+      status: proved
+      note: If L/K is finite, L is generated over K by the p-th powers of its elements, b is in L and b^(p^n) is in K, then b is in K. The element b is separable and purely inseparable over K. Target T3 of the milestone HR2 is not proved.
