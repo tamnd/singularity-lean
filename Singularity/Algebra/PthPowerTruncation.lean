@@ -65,9 +65,7 @@ theorem exists_polynomial_pow_eq_of_coeff_eq_zero {G : k[X]}
   obtain ⟨h, hh⟩ : ∃ h : k[X], ∀ i, frobenius k p (h.coeff i) = G.coeff (i * p) := by
     refine ⟨Polynomial.contract p (G.map ((frobeniusEquiv k p).symm : k →+* k)), fun i => ?_⟩
     rw [Polynomial.coeff_contract hp.ne_zero, Polynomial.coeff_map]
-    first
-      | exact frobenius_apply_frobeniusEquiv_symm k p _
-      | simp
+    exact frobenius_apply_frobeniusEquiv_symm k p _
   refine ⟨h, ?_, fun h0 => ?_⟩
   · rw [← Polynomial.map_frobenius_expand p h]
     refine Polynomial.ext fun n => ?_
@@ -96,10 +94,10 @@ theorem exists_polynomial_order_sub_pow_eq {g : k⟦X⟧} {e₀ : ℕ}
   refine ⟨h, ?_, fun hc => h0 ?_⟩
   · rw [← Polynomial.coe_pow, hpow, PowerSeries.order_eq_nat]
     refine ⟨?_, fun i hi => ?_⟩
-    · rw [map_sub, Polynomial.coeff_coe, PowerSeries.coeff_trunc, if_neg (lt_irrefl e₀),
+    · rw [map_sub, Polynomial.coeff_coe, PowerSeries.coeff_trunc, ite_eq_right (lt_irrefl e₀),
         sub_zero]
       exact hne
-    · rw [map_sub, Polynomial.coeff_coe, PowerSeries.coeff_trunc, if_pos hi, sub_self]
+    · rw [map_sub, Polynomial.coeff_coe, PowerSeries.coeff_trunc, ite_eq_left hi, sub_self]
   · rw [PowerSeries.coeff_trunc]
     split_ifs
     · rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, hc]
