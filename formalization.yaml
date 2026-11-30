@@ -6881,3 +6881,55 @@ status:
       kind: theorem
       status: proved
       note: If L/K is finite, L is generated over K by the p-th powers of its elements, b is in L and b^(p^n) is in K, then b is in K. The element b is separable and purely inseparable over K. Target T3 of the milestone HR2 is not proved.
+    - name: Singularity.ne_zero_of_isUnit_natCast
+      kind: theorem
+      status: proved
+      note: If the natural number d is a unit in a local ring, then d is not zero.
+    - name: Singularity.neZero_natCast_residue
+      kind: theorem
+      status: proved
+      note: If the natural number d is a unit in a local ring R, then d is not zero in the residue field of R.
+    - name: Singularity.isUnit_derivative_X_pow_sub_C_eval
+      kind: theorem
+      status: proved
+      note: If d and c are units in a local ring, then the derivative d X^(d - 1) of X^d - a is a unit at c.
+    - name: Singularity.eq_of_pow_eq_of_sub_mem
+      kind: theorem
+      status: proved
+      note: In a local ring with d a unit, if c is a unit, b^d = b'^d and b - c and b' - c are in the maximal ideal, then b = b'.
+    - name: Singularity.eq_of_pow_eq_of_sub_one_mem
+      kind: theorem
+      status: proved
+      note: Volume 9, Lemma 3.55.10 of the handbook, part 2, the uniqueness. In a local ring with d a unit, two d-th roots of the same element that are in 1 + m are equal.
+    - name: Singularity.exists_pow_eq_of_pow_sub_mem
+      kind: theorem
+      status: proved
+      note: In a henselian local ring with d a unit, if c is a unit and c^d - a is in the maximal ideal m, then a = b^d for some b with b - c in m. This is the henselian property for X^d - a at c.
+    - name: Singularity.exists_pow_eq_of_sub_one_mem
+      kind: theorem
+      status: proved
+      note: Volume 9, Lemma 3.55.10 of the handbook, part 2, the existence. In a henselian local ring with d a unit, each element of 1 + m has a d-th root in 1 + m.
+    - name: Singularity.existsUnique_pow_eq_of_sub_one_mem
+      kind: theorem
+      status: proved
+      note: Volume 9, Lemma 3.55.10 of the handbook, part 2. In a henselian local ring with d a unit, each element of 1 + m has exactly one d-th root in 1 + m.
+    - name: Singularity.exists_pow_eq_of_residue_pow_eq
+      kind: theorem
+      status: proved
+      note: In a henselian local ring with d a unit, a d-th root in the residue field of the residue of a unit a lifts to a d-th root of a.
+    - name: Singularity.exists_pow_eq_of_isUnit
+      kind: theorem
+      status: proved
+      note: In a henselian local ring with a separably closed residue field and d a unit, each unit is a d-th power. An algebraically closed residue field is separably closed.
+    - name: Singularity.exists_isPrimitiveRoot_of_henselian
+      kind: theorem
+      status: proved
+      note: A henselian local ring with a separably closed residue field has a primitive d-th root of unity for each d that is a unit in the ring.
+    - name: Singularity.mem_range_algebraMap_of_pow_eq_algebraMap
+      kind: theorem
+      status: proved
+      note: Volume 9, Lemma 3.55.10 of the handbook, part 3, in ring form. Let R be a henselian local ring with a separably closed residue field, let d be a unit in R and let R be a subring of a domain Ω. If y is in Ω and y^d is a unit of R, then y is in R. This is the algebraic core of the statement on the value group from the support (Lemma 3.55.17) of the milestone HR2. Lemma 3.55.17 and the valued field form of Lemma 3.55.10 are not proved.
+    - name: Singularity.mem_range_algebraMap_of_pow_eq_mul_pow
+      kind: theorem
+      status: proved
+      note: Volume 9, Lemma 3.55.10 of the handbook, part 3. The same as mem_range_algebraMap_of_pow_eq_algebraMap for a field Ω and y^d = u z^d with u a unit of R and z in R not zero, that is z has the value of y.
