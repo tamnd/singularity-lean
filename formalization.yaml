@@ -3845,6 +3845,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Proposition 5.2.6 of the handbook: a complete Noetherian local ring with a perfect residue field is universally catenary.'
+    - name: Singularity.Algebra.isUniversallyCatenary_of_finiteType_field
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Corollary 5.2.9 of the handbook, the universally catenary part: an algebra of finite type over a field is universally catenary.'
+    - name: Singularity.Algebra.isUniversallyCatenary_of_finiteType_isDedekindDomain
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Corollary 5.2.9 of the handbook, the universally catenary part: an algebra of finite type over a Dedekind domain is universally catenary.'
+    - name: Singularity.Algebra.isUniversallyCatenary_of_finiteType_int
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Corollary 5.2.9 of the handbook, the universally catenary part: an algebra of finite type over the integers is universally catenary.'
+    - name: Singularity.Algebra.isUniversallyCatenary_of_finiteType_complete
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Corollary 5.2.9 of the handbook, the universally catenary part: an algebra of finite type over a complete Noetherian local ring with a perfect residue field is universally catenary.'
+    - name: Singularity.Algebra.isUniversallyCatenary_of_isLocalization_finiteType_field
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Corollary 5.2.9 of the handbook, the universally catenary part: a localization of an algebra of finite type over a field is universally catenary.'
     - name: Singularity.Algebra.IsGRing.localization
       kind: theorem
       status: proved

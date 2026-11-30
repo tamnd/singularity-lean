@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove that an algebra of finite type over a field, over a Dedekind domain such as $\mathbb{Z}$, or over a complete Noetherian local ring with a perfect residue field, is universally catenary, and that a localization of an algebra of finite type over a field is universally catenary (Volume 1, Corollary 5.2.9, the universally catenary part), in `Singularity/Algebra/FiniteTypeCatenary.lean`.
 - Define the states and the property M of a valued function field (Volume 9, Definition 3.47.1 of the handbook), and state Target T9 of the milestone HR3, in `Singularity/Valuation/PropertyM.lean`. `HasPropertyM k V` is the property M. `PropertyMPseudoLimitStep` asks that $E(t)$ has the property M when $E$ has it and $t$ is a limit of a pseudo Cauchy sequence in $E$ of transcendental type, indexed by $\mathbb{N}$, for a valuation of rank one. The statement is a definition of a proposition, not an axiom. It is proved in the handbook (Volume 9, Theorem 3.58.7) and not in Lean.
 
 ## 0.4.91 - 2026-11-30
