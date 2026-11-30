@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Prove that a Dedekind domain whose field of fractions has characteristic 0, for example `ℤ`, is J-2 (Volume 1, Theorem 5.2.3), in `Singularity/Algebra/DedekindJ2.lean`. An algebra of finite type over such a ring is J-2, and the regular locus of a scheme locally of finite type over it is open.
+- Prove that a field of finite index in a perfect field is perfect, in `Singularity/Algebra/PerfectOfFinite.lean`. `perfectRing_of_finiteDimensional` gives that $K$ is a perfect ring of exponential characteristic $p$ when $L/K$ is finite and $L$ is a perfect ring of exponential characteristic $p$, and `perfectField_of_finiteDimensional` gives the same for perfect fields. `mem_range_algebraMap_of_pow_expChar_eq` and `mem_range_algebraMap_of_pow_pow_expChar_eq` give $b \in K$ when $b \in L$ and $b^p \in K$ (or $b^{p^n} \in K$). This is a step for Target T3 of the milestone HR2, the wild part of the transcendence defect 1. Target T3 is open and it is not proved, and the equality of the $p$-degrees of $K$ and $L$ for a finite extension is not proved.
 
 ## 0.4.93 - 2026-11-30
 
