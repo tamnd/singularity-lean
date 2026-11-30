@@ -7001,3 +7001,15 @@ status:
       kind: theorem
       status: proved
       note: If v (δ g) ≤ v g for each g, g is in R_i, h is in R_j and i ≠ j, then v (g + h) = max (v g) (v h).
+    - name: Singularity.index_range_nsmul_eq_relIndex_map
+      kind: theorem
+      status: proved
+      note: Volume 9, Section 6.11 of the handbook, the step by a p-th root. Let n G be the image of multiplication by n on an additive commutative group G, and let this map be injective. If H is a subgroup of G that contains n G, then the index of n G in G is the index of n H in H. For a value group Γ and Γ ⊆ Γ' ⊆ p⁻¹Γ this gives [Γ' : pΓ'] = [Γ : pΓ].
+    - name: Singularity.zpow_mul_zpow_pow_eq_self
+      kind: theorem
+      status: proved
+      note: Let g be not zero in a field and let a a' + p b' = 1 for integers a, a', b' and a natural number p. Then (g^a)^a' (g^b')^p = g.
+    - name: Singularity.mem_of_zpow_mem_of_pow_mem
+      kind: theorem
+      status: proved
+      note: Volume 9, Section 6.11 of the handbook, the step by a p-th root. If a subfield K of F contains x^p for each x in F and g^a is in K with a a' + p b' = 1, then g is in K. This gives F^p(g^a) = F^p(g) when p does not divide a.

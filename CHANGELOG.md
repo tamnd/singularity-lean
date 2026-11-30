@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove two algebraic facts for the step by a $p$-th root (Volume 9, Section 6.11 of the handbook), in `Singularity/Valuation/PthRootStepAlgebra.lean`. `index_range_nsmul_eq_relIndex_map` gives $[\Gamma' : p\Gamma'] = [\Gamma : p\Gamma]$ when $\Gamma \subseteq \Gamma'$, $p\Gamma' \subseteq \Gamma$ and multiplication by $p$ is injective on $\Gamma'$. `zpow_mul_zpow_pow_eq_self` gives $g = (g^a)^{a'} (g^{b'})^p$ when $g \neq 0$ and $a a' + p b' = 1$, and `mem_of_zpow_mem_of_pow_mem` gives $g \in K$ when a subfield $K$ contains all $p$-th powers and $g^a$. This is the statement $F^p(g^a) = F^p(g)$ when $p$ does not divide $a$. The step by a $p$-th root of the handbook is not proved.
+
 ## 0.4.96 - 2026-11-30
 
 ### Added
