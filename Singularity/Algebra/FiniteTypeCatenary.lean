@@ -21,7 +21,7 @@ This file proves the universally catenary part of Volume 1, Corollary 5.2.9 of t
 
 ## What is not proved
 
-The G-ring property in Corollary 5.2.9 is not proved, because Theorem 5.1.7, part 2 is not proved for an algebra of finite type. The J-2 property is proved over a field in `Singularity.Algebra.isJ2_of_finiteType_field`, but not over `ℤ` or over a complete local ring. The base rings with a residue field that is not perfect are not treated.
+The G-ring property in Corollary 5.2.9 is not proved, because Theorem 5.1.7, part 2 is not proved for an algebra of finite type. The J-2 property is proved over a field in `Singularity.Algebra.isJ2_of_finiteType_field`, and over a Dedekind domain of characteristic 0 such as `ℤ` in `Singularity.Algebra.isJ2_of_finiteType_isDedekindDomain`. It is not proved over a complete local ring. The base rings with a residue field that is not perfect are not treated.
 
 ## References
 
