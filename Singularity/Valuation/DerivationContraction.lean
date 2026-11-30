@@ -16,7 +16,7 @@ This is the algebraic core of the grading of a ramified purely inseparable exten
 
 ## Main results
 
-* `Singularity.valuation_natCast_le_one`, `Singularity.valuation_intCast_le_one`, `Singularity.valuation_zmodCast_le_one`: the value of the image of an integer or of an element of `ZMod p` is at most `1`.
+* `Singularity.valuation_natCast_le_one'`, `Singularity.valuation_intCast_le_one`, `Singularity.valuation_zmodCast_le_one`: the value of the image of an integer or of an element of `ZMod p` is at most `1`.
 * `Singularity.valuation_pow_apply_le`: if an endomorphism `f` satisfies `v (f g) ≤ v g` for each `g`, then so does each power of `f`.
 * `Singularity.valuation_gradingProj_apply_le`: if `v (δ g) ≤ v g` for each `g`, then `v (π_i g) ≤ v g` for each `i` and `g`.
 * `Singularity.valuation_apply_le_of_gradingProj`: if `δ^p = δ` and `v (π_i g) ≤ v g` for each `i` and `g`, then `v (δ g) ≤ v g` for each `g`.
@@ -52,7 +52,7 @@ section Cast
 variable {R Γ₀ : Type*} [Ring R] [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation R Γ₀)
 
 /-- The value of the image of a natural number is at most `1`. -/
-theorem valuation_natCast_le_one (n : ℕ) : v (n : R) ≤ 1 := by
+theorem valuation_natCast_le_one' (n : ℕ) : v (n : R) ≤ 1 := by
   induction n with
   | zero =>
     rw [Nat.cast_zero, v.map_zero]
@@ -65,14 +65,14 @@ theorem valuation_natCast_le_one (n : ℕ) : v (n : R) ≤ 1 := by
 theorem valuation_intCast_le_one (n : ℤ) : v (n : R) ≤ 1 := by
   rcases Int.natAbs_eq n with h | h
   · rw [h, Int.cast_natCast]
-    exact valuation_natCast_le_one v _
+    exact valuation_natCast_le_one' v _
   · rw [h, Int.cast_neg, Int.cast_natCast, v.map_neg]
-    exact valuation_natCast_le_one v _
+    exact valuation_natCast_le_one' v _
 
 /-- The value of the image of an element of `ZMod p` is at most `1`. -/
 theorem valuation_zmodCast_le_one {p : ℕ} [NeZero p] (i : ZMod p) : v (ZMod.cast i : R) ≤ 1 := by
   rw [← ZMod.natCast_val]
-  exact valuation_natCast_le_one v _
+  exact valuation_natCast_le_one' v _
 
 /-- Multiplication by the image of an element of `ZMod p` does not make the value larger. -/
 theorem valuation_zmodCast_mul_le {p : ℕ} [NeZero p] (i : ZMod p) (g : R) :
@@ -161,10 +161,10 @@ theorem valuation_add_eq_max_of_mem_weightSpace (hv : ∀ g, v (δ g) ≤ v g) {
     v (g + h) = max (v g) (v h) := by
   have hgi : gradingProj δ i (g + h) = g := by
     rw [map_add, gradingProj_apply_of_mem δ hg i, gradingProj_apply_of_mem δ hh i,
-      if_pos (rfl : i = i), if_neg (Ne.symm hij), add_zero]
+      ite_eq_left (rfl : i = i), ite_eq_right (Ne.symm hij), add_zero]
   have hhj : gradingProj δ j (g + h) = h := by
-    rw [map_add, gradingProj_apply_of_mem δ hg j, gradingProj_apply_of_mem δ hh j, if_neg hij,
-      if_pos (rfl : j = j), zero_add]
+    rw [map_add, gradingProj_apply_of_mem δ hg j, gradingProj_apply_of_mem δ hh j, ite_eq_right hij,
+      ite_eq_left (rfl : j = j), zero_add]
   have h1 : v g ≤ v (g + h) := by
     have h3 := valuation_gradingProj_apply_le v δ hv i (g + h)
     rwa [hgi] at h3

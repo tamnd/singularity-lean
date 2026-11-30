@@ -6953,7 +6953,7 @@ status:
       kind: theorem
       status: proved
       note: The same as exists_linearIndependent_add_nsmul_of_linearIndependent for a subgroup Γ of the real numbers, with the real numbers as a vector space over Q. This is the form for the value group of a valuation of rank 1.
-    - name: Singularity.valuation_natCast_le_one
+    - name: Singularity.valuation_natCast_le_one'
       kind: theorem
       status: proved
       note: For a valuation v on a ring R and a natural number n, the value v n of the image of n in R is at most 1.
