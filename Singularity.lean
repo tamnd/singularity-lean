@@ -418,3 +418,4 @@ import Singularity.Valuation.LocalUniformizationCells
 import Singularity.Valuation.DefectOneFinitelyGenerated
 import Singularity.Valuation.PurelyInseparableStepStatement
 import Singularity.Valuation.PropertyM
+import Singularity.Valuation.TranscendenceDefectTwo

@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- State Target T4 and Part T5-R of Target T5 of the milestone HR3 in `Singularity/Valuation/TranscendenceDefectTwo.lean`. `PropertyMCompleteFirstLevel` and `LocalUniformizationCompleteFirstLevel` are Target T4 (Volume 9, Theorem 3.57.5 and Corollary 3.57.6 of the handbook) for $t_1 \in F$, and `PropertyMSecondLevel` is Part T5-R. The statements are definitions of a proposition, not axioms. A proof of Target T4 is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean. Part T5-R is open. Prove that Part T5-R is equivalent to its case of algebraic approximation type and its case of transcendental approximation type together. Part T5-HR is not stated, because the library has no henselization.
+
 ## 0.4.92 - 2026-11-30
 
 ### Added

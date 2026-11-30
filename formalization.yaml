@@ -6621,3 +6621,63 @@ status:
       kind: statement
       status: known
       note: Target T9 of the milestone HR3. Let F = E(t) be a function field over k with a valuation of rank one, and let t be a limit of a pseudo Cauchy sequence in E of transcendental type, indexed by the natural numbers. If E has the property M, then F has the property M. This is a definition of a proposition, not an axiom. It is proved in the handbook (Volume 9, Theorem 3.58.7) and not in Lean.
+    - name: Singularity.IsValueIndependent
+      kind: definition
+      status: proved
+      note: The values of the elements x i are linearly independent over Q. Each x i is not zero, and v of the product of the x i to the powers n i is 1 only for n = 0. Independence over Z is the same as independence over Q in a value group.
+    - name: Singularity.IsImmediateOver
+      kind: definition
+      status: proved
+      note: The extension L/K of intermediate fields keeps the value group and the residue field. Each element of L has the value of an element of K, and each element of L of value 1 has the residue of an element of K.
+    - name: Singularity.HasFiniteDistance
+      kind: definition
+      status: proved
+      note: The distance of t from the field E is finite. There is y not zero with v y at most v(t - c) for each c in E, in multiplicative notation.
+    - name: Singularity.IsAlgebraicApproximationType
+      kind: definition
+      status: proved
+      note: The approximation type of t over E is algebraic (Volume 9, Definition 3.58.2 of the handbook). The values v(t - c) have no smallest element, and some polynomial over E does not have a fixed value on each ball around t.
+    - name: Singularity.IsCompleteOverFirstLevel
+      kind: definition
+      status: proved
+      note: The data of Target T4 of the milestone HR3. The values of x are linearly independent over Q, k(x, t1) is immediate over k(x), and k(x, t1) is dense in F.
+    - name: Singularity.IsRationalSecondLevel
+      kind: definition
+      status: proved
+      note: The data of Part T5-R of Target T5 of the milestone HR3. The values of x are independent, t1 is transcendental and immediate over k(x), t2 is transcendental over k(x, t1) with a finite distance, F is immediate over k(x, t1), and F = k(x, t1, t2).
+    - name: Singularity.PropertyMCompleteFirstLevel
+      kind: statement
+      status: known
+      note: Target T4 of the milestone HR3 with the conclusion M (Volume 9, Theorem 3.57.5 of the handbook), for t1 in F. This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean.
+    - name: Singularity.LocalUniformizationCompleteFirstLevel
+      kind: statement
+      status: known
+      note: Target T4 of the milestone HR3 with the conclusion local uniformization (Volume 9, Corollary 3.57.6 of the handbook), for t1 in F. This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean.
+    - name: Singularity.PropertyMSecondLevel
+      kind: statement
+      status: open
+      note: Part T5-R of Target T5 of the milestone HR3. The rational field k(x, t1, t2) of the second level has the property M. This is a definition of a proposition, not an axiom. It is open.
+    - name: Singularity.PropertyMSecondLevelAlgebraic
+      kind: statement
+      status: open
+      note: Part T5-R of Target T5 when the approximation type of t2 over k(x, t1) is algebraic. This is a definition of a proposition, not an axiom. It is open.
+    - name: Singularity.PropertyMSecondLevelTranscendental
+      kind: statement
+      status: open
+      note: Part T5-R of Target T5 when the approximation type of t2 over k(x, t1) is not algebraic, the case of Target T9. This is a definition of a proposition, not an axiom. The reduction to Target T9 is not in Lean.
+    - name: Singularity.propertyMSecondLevel_of_cases
+      kind: theorem
+      status: proved
+      note: The statements of Part T5-R in the case of algebraic type and in the case of transcendental type give the statement of Part T5-R. No case is proved.
+    - name: Singularity.propertyMSecondLevelAlgebraic_of_secondLevel
+      kind: theorem
+      status: proved
+      note: The statement of Part T5-R gives the statement in the case of algebraic type.
+    - name: Singularity.propertyMSecondLevelTranscendental_of_secondLevel
+      kind: theorem
+      status: proved
+      note: The statement of Part T5-R gives the statement in the case of transcendental type.
+    - name: Singularity.propertyMSecondLevel_iff_cases
+      kind: theorem
+      status: proved
+      note: The statement of Part T5-R is equivalent to the two case statements together. No case is proved.
