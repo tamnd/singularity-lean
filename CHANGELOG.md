@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.96 - 2026-11-30
+
 ### Added
 
 - Prove that a derivation $\delta$ with $\delta^p = \delta$ does not lower the value of an element if and only if its weight decomposition is orthogonal for the valuation, in `Singularity/Valuation/DerivationContraction.lean`. Here $R$ is a commutative ring of characteristic $p$ and $v$ is a valuation on $R$. `forall_valuation_apply_le_iff` gives that $v(\delta g) \leq v(g)$ for each $g$ if and only if $v(\pi_i g) \leq v(g)$ for each projection $\pi_i = 1 - (\delta - i)^{p-1}$. `valuation_sum_weightSpace_eq_sup'` gives that the value of a sum of elements of different weight spaces is the largest value of a term, and `valuation_add_eq_max_of_mem_weightSpace` gives $v(g + h) = \max(v(g), v(h))$ for $g$ and $h$ of different weights. This is the algebraic core of the grading of a ramified purely inseparable extension of degree $p$ (Volume 9, Section 6.7 of the handbook). The grading statement of the handbook for such an extension is not proved.
