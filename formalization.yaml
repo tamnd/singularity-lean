@@ -6681,3 +6681,47 @@ status:
       kind: theorem
       status: proved
       note: The statement of Part T5-R is equivalent to the two case statements together. No case is proved.
+    - name: Singularity.IsIndependentModP
+      kind: definition
+      status: proved
+      note: A family g of elements of an additive group G is independent modulo p if each relation sum c_i g_i = p h with integer coefficients c_i has p dividing each c_i. This says that the classes of the g_i in G/pG are linearly independent over F_p.
+    - name: Singularity.isIndependentModP_of_linearEquiv
+      kind: theorem
+      status: proved
+      note: For an isomorphism e from G to Fin r → ℤ as modules over ℤ, the images under the inverse of e of the standard basis vectors are independent modulo p, for each p.
+    - name: Singularity.not_isIndependentModP_of_divisible
+      kind: theorem
+      status: proved
+      note: For p at least 2, a group in which each element is p times an element has no nonempty family that is independent modulo p.
+    - name: Singularity.isIndependentModP_of_addSubgroup_of_coprime
+      kind: theorem
+      status: proved
+      note: Let H be a subgroup of an additive group G such that d x is in H for each x in G, with d prime to p. A family of elements of H that is independent modulo p in H is independent modulo p in G. The proof uses the lemma mem_of_nsmul_mem_of_coprime of the module PrimeToPLattice, which is Lemma 4.3.3 of Volume 9 of the handbook.
+    - name: Singularity.LocalUniformizationTameCorankOne
+      kind: statement
+      status: open
+      note: Target T2 of the milestone HR2, the tame part, for local uniformization. Local uniformization for the valuations of rank 1 with residue field k and rational rank r, of a function field of transcendence degree r + 1 over an algebraically closed field k of characteristic p, when r elements of the value group are independent modulo p, that is dim Γ/pΓ = r. This is a definition of a proposition, not an axiom. It has a written proof in the project that is not in Lean and not published.
+    - name: Singularity.PropertyMTameCorankOne
+      kind: statement
+      status: open
+      note: Target T2 of the milestone HR2, the tame part, for the property M. The hypotheses of LocalUniformizationTameCorankOne, with the conclusion that K has the property M. This is a definition of a proposition, not an axiom. It has a written proof in the project that is not in Lean and not published.
+    - name: Singularity.LocalUniformizationWildCorankOne
+      kind: statement
+      status: open
+      note: Target T3 of the milestone HR2, the wild part, for local uniformization. The hypotheses of LocalUniformizationTameCorankOne, with the condition that no r elements of the value group are independent modulo p, that is dim Γ/pΓ < r. This is a definition of a proposition, not an axiom. It is open, and no method is known to us. For r = 1, local uniformization is a theorem of Abhyankar.
+    - name: Singularity.localUniformizationTameCorankOne_of_defectOneCell
+      kind: theorem
+      status: proved
+      note: The cell (r, 1) gives the statement of Target T2 for local uniformization. The theorem does not prove the cell or Target T2.
+    - name: Singularity.localUniformizationWildCorankOne_of_defectOneCell
+      kind: theorem
+      status: proved
+      note: The cell (r, 1) gives the statement of Target T3. The theorem does not prove the cell or Target T3.
+    - name: Singularity.localUniformizationDefectOneFinitelyGenerated_of_tameCorankOne
+      kind: theorem
+      status: proved
+      note: The statement of Target T2 for local uniformization gives the statement of Target T1. A finitely generated value group of rational rank r is isomorphic to Fin r → ℤ, and a basis is independent modulo p. The theorem does not prove Target T1 or Target T2.
+    - name: Singularity.localUniformization_of_tame_of_wild
+      kind: theorem
+      status: proved
+      note: The statements of Target T2 and Target T3 for local uniformization together give local uniformization for each valuation of rank 1 with residue field k and rational rank r, with no condition on Γ/pΓ. This is the cell (r, 1) restricted to an algebraically closed field k and residue field k. The theorem does not prove Target T2 or Target T3.
