@@ -39,11 +39,11 @@ The characteristic is given by `CharP K p`, and `p` is not asked to be prime. Th
 ## What is not proved
 
 * The statement that the step by a `p`-th root of a rational function of degree less than `p` in one coordinate is a tame extension is not proved here. This file gives only the elementary steps.
-* The handbook has no section on this statement yet.
+* The statement is Theorem 6.17.9 of the handbook (Volume 9, Section 6.17). It is not in Lean.
 
 ## References
 
-* Volume 9, Chapter 6 of the singularity handbook.
+* Volume 9, Section 6.17 of the singularity handbook.
 * Mathlib, `Mathlib.Algebra.Polynomial.Derivative` (the derivative of a polynomial and `Polynomial.natDegree_derivative_lt`).
 -/
 
