@@ -73,6 +73,7 @@ theorem neZero_natCast_residue {d : ℕ} (hd : IsUnit (d : R)) : NeZero (d : Res
   rw [map_natCast] at h
   exact ⟨h⟩
 
+omit [IsLocalRing R] in
 /-- If `d` and `c` are units, then the derivative of `X ^ d - a` at `c` is a unit. The derivative is `d c ^ (d - 1)`. -/
 theorem isUnit_derivative_X_pow_sub_C_eval {d : ℕ} (hd : IsUnit (d : R)) (a : R) {c : R}
     (hc : IsUnit c) : IsUnit ((X ^ d - C a).derivative.eval c) := by
@@ -142,7 +143,7 @@ theorem exists_pow_eq_of_residue_pow_eq {d : ℕ} (hd : IsUnit (d : R)) {a : R} 
       exact ha.map (residue R)
     rw [isUnit_pow_iff (ne_zero_of_isUnit_natCast hd)] at h1
     exact IsUnit.of_map (residue R) c h1
-  obtain ⟨b, hb, hbc⟩ := exists_pow_eq_of_pow_sub_mem hd hc (by
+  obtain ⟨b, hb, hbc⟩ := exists_pow_eq_of_pow_sub_mem (a := a) hd hc (by
     rw [← residue_eq_zero_iff, map_sub, map_pow, hz, sub_self])
   refine ⟨b, hb, ?_⟩
   rw [← sub_eq_zero, ← map_sub, residue_eq_zero_iff]
@@ -151,7 +152,7 @@ theorem exists_pow_eq_of_residue_pow_eq {d : ℕ} (hd : IsUnit (d : R)) {a : R} 
 /-- **Each unit is a `d`-th power.** Let `R` be a henselian local ring with a separably closed residue field, for example an algebraically closed residue field, and let `d` be a unit in `R`. Then each unit `u` of `R` is a `d`-th power. A `d`-th root of the residue of `u` lifts to `R` by the henselian property. -/
 theorem exists_pow_eq_of_isUnit [IsSepClosed (ResidueField R)] {d : ℕ} (hd : IsUnit (d : R))
     {u : R} (hu : IsUnit u) : ∃ b : R, b ^ d = u := by
-  haveI := neZero_natCast_residue hd
+  have := neZero_natCast_residue hd
   obtain ⟨z, hz⟩ := IsSepClosed.exists_pow_nat_eq (residue R u) d
   obtain ⟨b, hb, -⟩ := exists_pow_eq_of_residue_pow_eq hd hu z hz
   exact ⟨b, hb⟩
@@ -159,7 +160,7 @@ theorem exists_pow_eq_of_isUnit [IsSepClosed (ResidueField R)] {d : ℕ} (hd : I
 /-- **A primitive root of unity.** Let `R` be a henselian local ring with a separably closed residue field, for example an algebraically closed residue field, and let `d` be a unit in `R`. Then `R` has a primitive `d`-th root of unity. A primitive `d`-th root of unity of the residue field lifts to a root `ζ` of `X ^ d - 1`, and `ζ` is primitive because `ζ ^ l = 1` gives the same equation in the residue field. -/
 theorem exists_isPrimitiveRoot_of_henselian [IsSepClosed (ResidueField R)] {d : ℕ}
     (hd : IsUnit (d : R)) : ∃ ζ : R, IsPrimitiveRoot ζ d := by
-  haveI := neZero_natCast_residue hd
+  have := neZero_natCast_residue hd
   obtain ⟨ζ₀, hζ₀⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (ResidueField R) d
   obtain ⟨ζ, hζ, hres⟩ := exists_pow_eq_of_residue_pow_eq hd isUnit_one ζ₀
     (by rw [map_one]; exact hζ₀.pow_eq_one)
@@ -171,7 +172,7 @@ theorem mem_range_algebraMap_of_pow_eq_algebraMap [IsSepClosed (ResidueField R)]
     [CommRing Ω] [IsDomain Ω] [Algebra R Ω] (hinj : Function.Injective (algebraMap R Ω))
     {d : ℕ} (hd : IsUnit (d : R)) {u : R} (hu : IsUnit u) {y : Ω}
     (hy : y ^ d = algebraMap R Ω u) : y ∈ (algebraMap R Ω).range := by
-  haveI : NeZero d := ⟨ne_zero_of_isUnit_natCast hd⟩
+  have : NeZero d := ⟨ne_zero_of_isUnit_natCast hd⟩
   obtain ⟨b, hb⟩ := exists_pow_eq_of_isUnit hd hu
   obtain ⟨ζ, hζ⟩ := exists_isPrimitiveRoot_of_henselian hd
   have hbu : IsUnit b := by
