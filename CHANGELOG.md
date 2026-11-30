@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.97 - 2026-12-01
+
 ### Added
 
 - Prove the eigenprojections of an element $x$ with $x^p = x$ in a commutative ring of characteristic $p$, in `Singularity/Valuation/ToralEigenprojections.lean`. `eigenproj x i` is $e_i = 1 - (x - c_i)^{p-1}$, where $c_i$ is the image of $i \in \mathbb{Z}/p$. `sub_castHom_mul_eigenproj` and `mul_eigenproj` give $(x - c_i) e_i = 0$ and $x e_i = c_i e_i$, `eigenproj_mul_self` gives $e_i^2 = e_i$, `eigenproj_mul_eigenproj_of_ne` gives $e_i e_j = 0$ for $i \neq j$, and `sum_eigenproj` gives $\sum_i e_i = 1$. This is the algebra of the multiplicative case of a derivation $E$ with $E^p = E$ on a power series ring. The geometric use is not proved.
