@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.DefectOneFinitelyGenerated
+import Singularity.Valuation.PrimeToPLattice
 import Singularity.Valuation.PropertyM
 
 /-!
@@ -12,7 +13,7 @@ This file states Target T2 and Target T3 of the milestone HR2 as definitions of 
 
 Target T2 has a written proof in the project. This proof has readings inside the project only. It is not in Lean, and it is not published. Target T3 is open, and no method is known to us. For `r = 1`, that is for surfaces, local uniformization is a theorem of Abhyankar [Abh56]. The definitions of this file are propositions. They are not axioms, and no theorem of the library assumes them. Nothing in this file proves local uniformization or the property M.
 
-The file proves only easy relations around the statements. For an isomorphism `e : G ≃ ℤ ^ r`, the images under `e⁻¹` of the standard basis vectors are independent modulo `p`, and a group in which each element is divisible by `p` has no family that is independent modulo `p`. If a subgroup `H` of `G` contains `d G` for an integer `d` prime to `p`, then `pG ∩ H = pH`, and independence modulo `p` in `H` gives independence modulo `p` in `G`. This is the algebraic core of the statement on the value group in Volume 9, Chapter 4 of the handbook. If `Γ` is finitely generated, then `Γ` is isomorphic to `ℤ ^ r` and `dim_{F_p} Γ/pΓ = r`, so Target T2 gives Target T1 of the milestone HR1. The cell `(r, 1)` of `Singularity.LocalUniformizationDefectOneCell` gives the local uniformization part of Target T2 and Target T3. The two parts together give local uniformization for each valuation of the class, with no condition on `Γ/pΓ`.
+The file proves only easy relations around the statements. For an isomorphism `e : G ≃ ℤ ^ r`, the images under `e⁻¹` of the standard basis vectors are independent modulo `p`, and a group in which each element is divisible by `p` has no family that is independent modulo `p`. If a subgroup `H` of `G` contains `d G` for an integer `d` prime to `p`, then `pG ∩ H = pH` (this is in `Singularity/Valuation/PrimeToPLattice.lean`), and independence modulo `p` in `H` gives independence modulo `p` in `G`. This is the algebraic core of the statement on the value group in Volume 9, Chapter 4 of the handbook. If `Γ` is finitely generated, then `Γ` is isomorphic to `ℤ ^ r` and `dim_{F_p} Γ/pΓ = r`, so Target T2 gives Target T1 of the milestone HR1. The cell `(r, 1)` of `Singularity.LocalUniformizationDefectOneCell` gives the local uniformization part of Target T2 and Target T3. The two parts together give local uniformization for each valuation of the class, with no condition on `Γ/pΓ`.
 
 ## Main definitions
 
@@ -25,8 +26,7 @@ The file proves only easy relations around the statements. For an isomorphism `e
 
 * `Singularity.isIndependentModP_of_linearEquiv`: for an isomorphism `e : G ≃ ℤ ^ r`, the images under `e⁻¹` of the standard basis vectors are independent modulo `p`.
 * `Singularity.not_isIndependentModP_of_divisible`: for `p ≥ 2`, a group in which each element is `p` times an element has no nonempty family that is independent modulo `p`.
-* `Singularity.mem_of_nsmul_mem_of_coprime`: if `H` is a subgroup of `G` with `d G ⊆ H` and `d` is prime to `p`, then `p y ∈ H` gives `y ∈ H`. So `pG ∩ H = pH`.
-* `Singularity.isIndependentModP_of_addSubgroup_of_coprime`: under the same hypotheses, a family of elements of `H` that is independent modulo `p` in `H` is independent modulo `p` in `G`.
+* `Singularity.isIndependentModP_of_addSubgroup_of_coprime`: if `H` is a subgroup of `G` with `d G ⊆ H` and `d` is prime to `p`, then a family of elements of `H` that is independent modulo `p` in `H` is independent modulo `p` in `G`.
 * `Singularity.localUniformizationTameCorankOne_of_defectOneCell`: the cell `(r, 1)` gives the statement of Target T2 for local uniformization.
 * `Singularity.localUniformizationWildCorankOne_of_defectOneCell`: the cell `(r, 1)` gives the statement of Target T3.
 * `Singularity.localUniformizationDefectOneFinitelyGenerated_of_tameCorankOne`: the statement of Target T2 for local uniformization gives the statement of Target T1.
@@ -38,7 +38,7 @@ Let `e : G ≃ ℤ ^ r` be an isomorphism of groups and let `g i = e⁻¹(e_i)`,
 
 If each element of `G` is divisible by `p`, take an index `i` and write `g i = p h`. Then the relation `1 g_i = p h` has the coefficient 1 at `i`. Independence modulo `p` gives `p ∣ 1`, which is false for `p ≥ 2`.
 
-Let `H` be a subgroup of `G` with `d G ⊆ H`, and let `d` be prime to `p`. Take integers `a` and `b` with `a d + b p = 1`. If `p y ∈ H`, then `y = a (d y) + b (p y)` is in `H`. So `pG ∩ H = pH`, and the map from `H/pH` to `G/pG` is injective. Now let `g` be a family of elements of `H` that is independent modulo `p` in `H`, and let `∑ c_i g_i = p h` with `h` in `G`. The left side is in `H`, so `h` is in `H`, and the relation is a relation in `H`. So `p` divides each `c_i`. In the handbook this is the step from a value group `Γ` to a value group `Γ'` that contains `Γ` with an index prime to `p`. It shows that the condition of Target T2 stays true after a tame extension of the value group.
+Let `H` be a subgroup of `G` with `d G ⊆ H`, and let `d` be prime to `p`. Take integers `a` and `b` with `a d + b p = 1`. If `p y ∈ H`, then `y = a (d y) + b (p y)` is in `H` (`Singularity.mem_of_nsmul_mem_of_coprime` of `Singularity/Valuation/PrimeToPLattice.lean`). So `pG ∩ H = pH`, and the map from `H/pH` to `G/pG` is injective. Now let `g` be a family of elements of `H` that is independent modulo `p` in `H`, and let `∑ c_i g_i = p h` with `h` in `G`. The left side is in `H`, so `h` is in `H`, and the relation is a relation in `H`. So `p` divides each `c_i`. In the handbook this is the step from a value group `Γ` to a value group `Γ'` that contains `Γ` with an index prime to `p`. It shows that the condition of Target T2 stays true after a tame extension of the value group.
 
 A valuation of Target T1 has a finitely generated value group of rational rank `r`, so the value group is isomorphic to `ℤ ^ r` (`Singularity.nonempty_valueGroup_linearEquiv_fin`). The first result then gives `r` elements that are independent modulo `p`, and Target T2 applies. A valuation with residue field `k` has residue transcendence degree 0 (`Singularity.residueTrdeg_eq_zero_of_surjective`), so it lies in the cell `(r, 1)`. Each valuation of the class satisfies the condition of Target T2 or its negation, the condition of Target T3.
 
@@ -114,20 +114,6 @@ theorem not_isIndependentModP_of_divisible {p : ℕ} (hp : 2 ≤ p) {ι : Type*}
   have h1 : (p : ℤ) = 1 := Int.eq_one_of_dvd_one (Int.natCast_nonneg p) hdvd
   omega
 
-/-- **A tame index keeps divisibility by `p`.** Let `H` be a subgroup of `G` such that `d • x ∈ H` for each `x` in `G`, with `d` prime to `p`. If `p • y ∈ H`, then `y ∈ H`. So `pG ∩ H = pH`. This is Lemma 4.3.3 of Volume 9 of the handbook. -/
-theorem mem_of_nsmul_mem_of_coprime {G : Type*} [AddCommGroup G] (H : AddSubgroup G) {d p : ℕ}
-    (hd : ∀ x : G, d • x ∈ H) (hdp : Nat.Coprime d p) {y : G} (hy : p • y ∈ H) : y ∈ H := by
-  have hb : (1 : ℤ) = d * Nat.gcdA d p + p * Nat.gcdB d p := by
-    have h := Nat.gcd_eq_gcd_ab d p
-    rwa [Nat.Coprime.gcd_eq_one hdp, Nat.cast_one] at h
-  have hy1 : y = Nat.gcdA d p • (d • y) + Nat.gcdB d p • (p • y) := by
-    calc y = (1 : ℤ) • y := (one_zsmul y).symm
-      _ = ((d : ℤ) * Nat.gcdA d p + (p : ℤ) * Nat.gcdB d p) • y := by rw [← hb]
-      _ = Nat.gcdA d p • (d • y) + Nat.gcdB d p • (p • y) := by
-        rw [add_zsmul, mul_zsmul', mul_zsmul', natCast_zsmul, natCast_zsmul]
-  rw [hy1]
-  exact H.add_mem (H.zsmul_mem (hd y) _) (H.zsmul_mem hy _)
-
 /-- **Independence modulo `p` goes up along a tame index.** Let `H` be a subgroup of `G` such that `d • x ∈ H` for each `x` in `G`, with `d` prime to `p`. Then a family of elements of `H` that is independent modulo `p` in `H` is independent modulo `p` in `G`. So the map from `H/pH` to `G/pG` is injective. -/
 theorem isIndependentModP_of_addSubgroup_of_coprime {G : Type*} [AddCommGroup G]
     {H : AddSubgroup G} {d p : ℕ} (hd : ∀ x : G, d • x ∈ H) (hdp : Nat.Coprime d p)
@@ -137,14 +123,12 @@ theorem isIndependentModP_of_addSubgroup_of_coprime {G : Type*} [AddCommGroup G]
   have hmem : p • h ∈ H := by
     rw [← hc]
     exact sum_mem fun j _ => H.zsmul_mem (g j).2 (c j)
-  have hh : h ∈ H := mem_of_nsmul_mem_of_coprime H hd hdp hmem
+  have hh : h ∈ H := mem_of_nsmul_mem_of_coprime H hdp (hd h) hmem
   refine hg c ⟨h, hh⟩ ?_ i
   apply H.subtype_injective
   rw [map_sum, map_nsmul]
   simp only [map_zsmul]
-  first
-    | exact hc
-    | simpa using hc
+  exact hc
 
 end ModP
 

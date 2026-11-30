@@ -6693,14 +6693,10 @@ status:
       kind: theorem
       status: proved
       note: For p at least 2, a group in which each element is p times an element has no nonempty family that is independent modulo p.
-    - name: Singularity.mem_of_nsmul_mem_of_coprime
-      kind: theorem
-      status: proved
-      note: Let H be a subgroup of an additive group G such that d x is in H for each x in G, with d prime to p. If p y is in H, then y is in H. So the intersection of pG and H is pH. This is Lemma 4.3.3 of Volume 9 of the handbook.
     - name: Singularity.isIndependentModP_of_addSubgroup_of_coprime
       kind: theorem
       status: proved
-      note: Let H be a subgroup of an additive group G such that d x is in H for each x in G, with d prime to p. A family of elements of H that is independent modulo p in H is independent modulo p in G.
+      note: Let H be a subgroup of an additive group G such that d x is in H for each x in G, with d prime to p. A family of elements of H that is independent modulo p in H is independent modulo p in G. The proof uses the lemma mem_of_nsmul_mem_of_coprime of the module PrimeToPLattice, which is Lemma 4.3.3 of Volume 9 of the handbook.
     - name: Singularity.LocalUniformizationTameCorankOne
       kind: statement
       status: open
