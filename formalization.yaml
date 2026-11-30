@@ -6489,3 +6489,47 @@ status:
       kind: theorem
       status: proved
       note: The cell (3, 1) gives the statement of Target T1 in dimension 4. The theorem does not prove the cell (3, 1), which is open.
+    - name: Singularity.HasBestPthPowerApproximation
+      kind: definition
+      status: proved
+      note: Case R of a purely inseparable step z^p = a. The set of the values v(a - h^p) for h in K has a largest element in additive notation. Its negation is case D, the immediate step.
+    - name: Singularity.ne_pow_of_not_hasBestPthPowerApproximation
+      kind: theorem
+      status: proved
+      note: In case D the element a is not a p-th power in K.
+    - name: Singularity.LocalUniformizationPthRootStep
+      kind: statement
+      status: open
+      note: Target T7 of the milestone HR4. Let V be a valuation of rank 1 with residue field k and with local uniformization of a function field K of transcendence degree n over an algebraically closed field k of characteristic p, and let a in K not be a p-th power. Then the extension of V to L = K(z) with z^p = a has local uniformization. This is a definition of a proposition, not an axiom. It is open for n at least 4 and p prime.
+    - name: Singularity.LocalUniformizationPthRootStepRamified
+      kind: statement
+      status: open
+      note: Target T7 in case R, where the step is ramified. This is a definition of a proposition, not an axiom. It is open for n at least 4 and p prime.
+    - name: Singularity.LocalUniformizationPthRootStepDefect
+      kind: statement
+      status: open
+      note: Target T7 in case D, where the step is immediate and has a defect. This is a definition of a proposition, not an axiom. It is open for n at least 4 and p prime.
+    - name: Singularity.LocalUniformizationPthRootStepFour
+      kind: statement
+      status: open
+      note: Target T7 in dimension 4, that is for n equal to 4. This is a definition of a proposition, not an axiom. It is open for p prime.
+    - name: Singularity.localUniformizationPthRootStep_of_cases
+      kind: theorem
+      status: proved
+      note: The statements of Target T7 in case R and in case D give the statement of Target T7. The theorem does not prove a case.
+    - name: Singularity.localUniformizationPthRootStepRamified_of_pthRootStep
+      kind: theorem
+      status: proved
+      note: The statement of Target T7 gives the statement in case R.
+    - name: Singularity.localUniformizationPthRootStepDefect_of_pthRootStep
+      kind: theorem
+      status: proved
+      note: The statement of Target T7 gives the statement in case D.
+    - name: Singularity.localUniformizationPthRootStep_iff_cases
+      kind: theorem
+      status: proved
+      note: The statement of Target T7 is equivalent to the statements in case R and in case D together. The theorem does not prove a case.
+    - name: Singularity.localUniformizationPthRootStepFour_of_cases
+      kind: theorem
+      status: proved
+      note: The statements in case R and in case D in dimension 4 give the statement of Target T7 in dimension 4. The theorem does not prove a case.
