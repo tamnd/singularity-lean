@@ -7125,3 +7125,19 @@ status:
       kind: theorem
       status: proved
       note: If 0 < e and e p^j <= n < p for natural numbers, then j = 0. This is the arithmetic step that says that an extension of degree less than p has no defect.
+    - name: Singularity.exists_polynomial_pow_eq_of_coeff_eq_zero
+      kind: theorem
+      status: proved
+      note: Over a perfect field k of characteristic p, a polynomial G with G.coeff n = 0 for each n not divisible by p is h^p for a polynomial h, and h.coeff 0 = 0 when G.coeff 0 = 0. The coefficient of h at i is the p-th root of the coefficient of G at i p.
+    - name: Singularity.exists_polynomial_order_sub_pow_eq
+      kind: theorem
+      status: proved
+      note: Over a perfect field k of characteristic p, if a power series g has a nonzero coefficient at e0 and each nonzero coefficient of g below e0 has an index divisible by p, then there is a polynomial h with order (g - h^p) = e0, and h.coeff 0 = 0 when the constant coefficient of g is zero. This is the one-variable step of Volume 9, Section 6.18 of the handbook after Corollary 6.18.25.
+    - name: Singularity.exists_polynomial_not_dvd_order_sub_pow
+      kind: theorem
+      status: proved
+      note: Over a perfect field k of characteristic p, for each power series g, the coefficients of g at indices not divisible by p are zero, or there is a polynomial h such that the order of g - h^p is a number not divisible by p. No statement on rational complete fields is proved, and Problem 6.11.13 of the handbook stays open.
+    - name: Singularity.exists_pow_eq_of_coeff_eq_zero
+      kind: theorem
+      status: proved
+      note: Over a perfect field k of characteristic p, a power series g with coefficient 0 at each index not divisible by p is h^p for a power series h.
