@@ -6647,11 +6647,11 @@ status:
       note: The data of Part T5-R of Target T5 of the milestone HR3. The values of x are independent, t1 is transcendental and immediate over k(x), t2 is transcendental over k(x, t1) with a finite distance, F is immediate over k(x, t1), and F = k(x, t1, t2).
     - name: Singularity.PropertyMCompleteFirstLevel
       kind: statement
-      status: open
+      status: known
       note: Target T4 of the milestone HR3 with the conclusion M (Volume 9, Theorem 3.57.5 of the handbook), for t1 in F. This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean.
     - name: Singularity.LocalUniformizationCompleteFirstLevel
       kind: statement
-      status: open
+      status: known
       note: Target T4 of the milestone HR3 with the conclusion local uniformization (Volume 9, Corollary 3.57.6 of the handbook), for t1 in F. This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean.
     - name: Singularity.PropertyMSecondLevel
       kind: statement
