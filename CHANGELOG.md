@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.95 - 2026-11-30
+
 ### Added
 
 - Prove the converse of the theorem of Kunz in dimension at most 1 (Volume 1, Theorem 6.4.7), in `Singularity/Algebra/KunzConverse.lean`. A Noetherian local ring of characteristic $p$ with flat Frobenius is an integrally closed domain, and it is regular if its dimension is at most 1.

@@ -68,6 +68,7 @@ This file does not prove local uniformization or the property M for any valuatio
 * Volume 9, Chapter 4 of the handbook (Target T1). Lemma 4.3.3 is the statement on a tame index.
 * Volume 9, Section 3.47 of the handbook (the property M).
 * Volume 9, Chapter 5 of the handbook (Target T2). Theorem 5.1.1 is the statement of Target T2.
+* Volume 9, Chapter 6 of the handbook (Target T3). Section 6.8 has a written proof of the property M when the `p`-degree of the completion of `K` is at most `r`. The case of `p`-degree `r + 1` is open.
 * [Abh56] S. S. Abhyankar, *Local uniformization on algebraic surfaces over ground fields of characteristic p ≠ 0*, Ann. of Math. 63 (1956).
 -/
 
