@@ -2293,6 +2293,30 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 6.4.7 of the handbook, the direction from regular to flat. The Frobenius of a regular ring of characteristic p is flat.'
+    - name: Singularity.Algebra.exists_of_flat_of_mul_add_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, the direction from flat to regular, the equational criterion of flatness for a relation with two terms.'
+    - name: Singularity.Algebra.eq_zero_or_mem_span_of_forall_mul_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, the direction from flat to regular, a step: if c a^q is in (b^q) for all q = p^e, then c = 0 or a is in (b).'
+    - name: Singularity.Algebra.isDomain_of_flat_frobenius
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, the direction from flat to regular, a Noetherian local ring with flat Frobenius is a domain.'
+    - name: Singularity.Algebra.isIntegrallyClosed_of_flat_frobenius
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, the direction from flat to regular, a Noetherian local domain with flat Frobenius is integrally closed.'
+    - name: Singularity.Algebra.isRegularLocalRing_of_flat_frobenius_of_ringKrullDim_le_one
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, the direction from flat to regular, a Noetherian local ring of dimension at most 1 with flat Frobenius is regular.'
+    - name: Singularity.Algebra.isRegularRing_of_flat_frobenius_of_ringKrullDim_le_one
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, the direction from flat to regular, a Noetherian ring of dimension at most 1 with flat Frobenius is regular.'
     - name: Singularity.Algebra.free_and_finrank_comp
       kind: theorem
       status: proved
