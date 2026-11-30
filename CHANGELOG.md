@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.94 - 2026-11-30
+
 ### Added
 
 - Prove that a Cohen-Macaulay ring is universally catenary (Volume 1, Theorem 5.2.5 in full), in `Singularity/Algebra/CohenMacaulayRing.lean`. The file defines Cohen-Macaulay local rings and Cohen-Macaulay rings, and proves that a localization of a Cohen-Macaulay local ring is Cohen-Macaulay, that a regular ring is Cohen-Macaulay, and that a polynomial ring over a Cohen-Macaulay ring is Cohen-Macaulay.
