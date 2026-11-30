@@ -3809,6 +3809,42 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 5.2.5 of the handbook: a regular ring is universally catenary. No hypothesis is left.'
+    - name: Singularity.Algebra.IsCohenMacaulayLocalRing
+      kind: definition
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook: a Noetherian local ring whose depth equals its dimension.'
+    - name: Singularity.Algebra.IsCohenMacaulayRing
+      kind: definition
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook: a Noetherian ring whose localizations at primes are Cohen-Macaulay local rings.'
+    - name: Singularity.Algebra.IsCohenMacaulayLocalRing.localization
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook: a localization of a Cohen-Macaulay local ring at a prime is Cohen-Macaulay.'
+    - name: Singularity.Algebra.IsCohenMacaulayRing.of_isMaximal
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook: it is enough to check the localizations at maximal ideals.'
+    - name: Singularity.Algebra.IsRegularRing.isCohenMacaulayRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook: a regular ring is Cohen-Macaulay.'
+    - name: Singularity.Algebra.IsCohenMacaulayRing.isCatenary
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook: a Cohen-Macaulay ring is catenary.'
+    - name: Singularity.Algebra.isCohenMacaulayRing_polynomial
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook: a polynomial ring over a Cohen-Macaulay ring is Cohen-Macaulay.'
+    - name: Singularity.Algebra.isCohenMacaulayRing_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook: a polynomial ring in finitely many variables over a Cohen-Macaulay ring is Cohen-Macaulay.'
+    - name: Singularity.Algebra.IsCohenMacaulayRing.isUniversallyCatenary
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.5 of the handbook: a Cohen-Macaulay ring is universally catenary.'
     - name: Singularity.Algebra.isUniversallyCatenary_of_isDedekindDomain
       kind: theorem
       status: proved
