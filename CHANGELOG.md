@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.90 - 2026-11-30
+
 ### Added
 
 - Prove that a complete Noetherian local ring with a perfect residue field, or with a residue field of characteristic $0$, is universally catenary (Volume 1, Proposition 5.2.6), in `Singularity/Algebra/CompleteUniversallyCatenary.lean`. The file also proves that $K[[X_1, \dots, X_n]]$ and $W(k)[[X_1, \dots, X_n]]$ are regular local rings.
