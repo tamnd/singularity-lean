@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.93 - 2026-11-30
+
 ### Added
 
 - Prove that each field of characteristic $p$ has a Cohen ring (Volume 1, Theorem 4.4.9, part 1, the existence), in `Singularity/Algebra/CohenRingDirectLimit.lean`. The proof uses Zorn's lemma and a lemma on directed unions of discrete valuation rings with maximal ideal $(p)$.
