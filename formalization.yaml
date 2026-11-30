@@ -7069,3 +7069,7 @@ status:
       kind: theorem
       status: proved
       note: If x^p = x in a commutative ring of characteristic p and i ≠ j, then e i e j = 0. This is the algebra of the multiplicative case of a derivation E with E^p = E on a power series ring.
+    - name: Singularity.sum_eigenproj
+      kind: theorem
+      status: proved
+      note: For x in a commutative ring of characteristic p, the sum of the eigenprojections e i over all i in ZMod p is 1.
