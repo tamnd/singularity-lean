@@ -6533,3 +6533,71 @@ status:
       kind: theorem
       status: proved
       note: The statements in case R and in case D in dimension 4 give the statement of Target T7 in dimension 4. The theorem does not prove a case.
+    - name: Singularity.IsState
+      kind: definition
+      status: proved
+      note: A state (A, D) of a valued function field K over k. The ring A is a k-subalgebra of K that is a regular local ring, essentially of finite type over k, with fraction field K and dominated by V. The finite set D is a part of a regular system of parameters of A.
+    - name: Singularity.IsMonomial
+      kind: definition
+      status: proved
+      note: A monomial of a state (A, D) is a unit of A times a product of powers of the elements of D with exponents in Z.
+    - name: Singularity.IsLaterState
+      kind: definition
+      status: proved
+      note: A later state (A', D') of a state (A, D) is a state with A contained in A' such that each element of D is a monomial of (A', D').
+    - name: Singularity.DividesIn
+      kind: definition
+      status: proved
+      note: The element s' divides s in A when s / s' is in A.
+    - name: Singularity.IsTotallyOrderedByDivisibility
+      kind: definition
+      status: proved
+      note: A finite set is totally ordered by divisibility in A if one of each two of its elements divides the other in A.
+    - name: Singularity.HasPropertyM
+      kind: definition
+      status: proved
+      note: The property M of Volume 9, Definition 3.47.1 of the handbook. The field has a state, and for each state and each finite set of nonzero elements there is a later state in which each element of the set is a monomial and the set is totally ordered by divisibility.
+    - name: Singularity.isMonomial_of_isUnit
+      kind: theorem
+      status: proved
+      note: Each unit of A is a monomial of (A, D).
+    - name: Singularity.isMonomial_one
+      kind: theorem
+      status: proved
+      note: The element 1 is a monomial of (A, D).
+    - name: Singularity.dividesIn_refl
+      kind: theorem
+      status: proved
+      note: Each nonzero element divides itself in A.
+    - name: Singularity.isTotallyOrderedByDivisibility_singleton
+      kind: theorem
+      status: proved
+      note: A set with one nonzero element is totally ordered by divisibility in A.
+    - name: Singularity.HasPropertyM.exists_isState
+      kind: theorem
+      status: proved
+      note: If a field has the property M, then it has a state.
+    - name: Singularity.IsPseudoCauchySeq
+      kind: definition
+      status: proved
+      note: A pseudo Cauchy sequence indexed by the natural numbers, with multiplicative valuations.
+    - name: Singularity.IsPseudoLimit
+      kind: definition
+      status: proved
+      note: A limit of a pseudo Cauchy sequence indexed by the natural numbers.
+    - name: Singularity.IsTranscendentalType
+      kind: definition
+      status: proved
+      note: A pseudo Cauchy sequence of transcendental type. For each polynomial f, the value of f at the terms of the sequence is constant from some index on.
+    - name: Singularity.IsPseudoCauchySeq.strictAnti
+      kind: theorem
+      status: proved
+      note: For a pseudo Cauchy sequence c, the values v(c (n + 1) - c n) decrease strictly in multiplicative notation.
+    - name: Singularity.IsPseudoLimit.strictAnti
+      kind: theorem
+      status: proved
+      note: For a limit t of a pseudo Cauchy sequence c, the values v(t - c n) decrease strictly in multiplicative notation.
+    - name: Singularity.PropertyMPseudoLimitStep
+      kind: statement
+      status: known
+      note: Target T9 of the milestone HR3. Let F = E(t) be a function field over k with a valuation of rank one, and let t be a limit of a pseudo Cauchy sequence in E of transcendental type, indexed by the natural numbers. If E has the property M, then F has the property M. This is a definition of a proposition, not an axiom. It is proved in the handbook (Volume 9, Theorem 3.58.7) and not in Lean.
