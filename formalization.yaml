@@ -7049,3 +7049,27 @@ status:
       kind: theorem
       status: proved
       note: Volume 9, Section 6.11 of the handbook, the step by a p-th root. If a subfield K of F contains x^p for each x in F and g^a is in K with a a' + p b' = 1, then g is in K. This gives F^p(g^a) = F^p(g) when p does not divide a.
+    - name: Singularity.eigenproj
+      kind: definition
+      status: proved
+      note: For x in a commutative ring A of characteristic p and i in ZMod p, the eigenprojection e i = 1 - (x - c i)^(p-1), where c i is the image of i in A.
+    - name: Singularity.sub_castHom_mul_eigenproj
+      kind: theorem
+      status: proved
+      note: If x^p = x in a commutative ring of characteristic p, then (x - c i) e i = 0.
+    - name: Singularity.mul_eigenproj
+      kind: theorem
+      status: proved
+      note: If x^p = x in a commutative ring of characteristic p, then x e i = c i e i.
+    - name: Singularity.eigenproj_mul_self
+      kind: theorem
+      status: proved
+      note: If x^p = x in a commutative ring of characteristic p, then e i e i = e i.
+    - name: Singularity.eigenproj_mul_eigenproj_of_ne
+      kind: theorem
+      status: proved
+      note: If x^p = x in a commutative ring of characteristic p and i ≠ j, then e i e j = 0. This is the algebra of the multiplicative case of a derivation E with E^p = E on a power series ring.
+    - name: Singularity.sum_eigenproj
+      kind: theorem
+      status: proved
+      note: For x in a commutative ring of characteristic p, the sum of the eigenprojections e i over all i in ZMod p is 1.
