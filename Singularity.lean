@@ -428,3 +428,4 @@ import Singularity.Valuation.KrasnerValuation
 import Singularity.Algebra.PerfectOfFinite
 import Singularity.Algebra.SeparableOfFrobenius
 import Singularity.Valuation.HenselianUnitRoots
+import Singularity.Valuation.IndependentValuesInCosets
