@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.100 - 2026-12-01
+
 ### Added
 
 - Add the $p$-th power truncation of a power series, in `Singularity/Algebra/PthPowerTruncation.lean`. Over a perfect field $k$ of characteristic $p$, `exists_polynomial_pow_eq_of_coeff_eq_zero` writes a polynomial with nonzero coefficients only at multiples of $p$ as $h^p$. `exists_polynomial_order_sub_pow_eq` gives a polynomial $h$ with $\mathrm{ord}(g - h^p) = e_0$ when $g$ has a nonzero coefficient at $e_0$ and each nonzero coefficient below $e_0$ has an index divisible by $p$, and $h(0) = 0$ when $g(0) = 0$. `exists_polynomial_not_dvd_order_sub_pow` gives, for each $g \in k[[X]]$, that the coefficients of $g$ at indices prime to $p$ are zero, or that $\mathrm{ord}(g - h^p)$ is not divisible by $p$ for a polynomial $h$. `exists_pow_eq_of_coeff_eq_zero` gives $g = h^p$ for a power series $h$ in the first case. This is the one-variable step of Volume 9, Section 6.18 of the handbook after Corollary 6.18.25. No statement on rational complete fields is proved, and Problem 6.11.13 stays open.
