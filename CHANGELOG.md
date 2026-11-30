@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.92 - 2026-11-30
+
 ### Added
 
 - Prove that an algebra of finite type over a field, over a Dedekind domain such as $\mathbb{Z}$, or over a complete Noetherian local ring with a perfect residue field, is universally catenary, and that a localization of an algebra of finite type over a field is universally catenary (Volume 1, Corollary 5.2.9, the universally catenary part), in `Singularity/Algebra/FiniteTypeCatenary.lean`.
