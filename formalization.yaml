@@ -6953,3 +6953,51 @@ status:
       kind: theorem
       status: proved
       note: The same as exists_linearIndependent_add_nsmul_of_linearIndependent for a subgroup Γ of the real numbers, with the real numbers as a vector space over Q. This is the form for the value group of a valuation of rank 1.
+    - name: Singularity.valuation_natCast_le_one
+      kind: theorem
+      status: proved
+      note: For a valuation v on a ring R and a natural number n, the value v n of the image of n in R is at most 1.
+    - name: Singularity.valuation_intCast_le_one
+      kind: theorem
+      status: proved
+      note: For a valuation v on a ring R and an integer n, the value v n of the image of n in R is at most 1.
+    - name: Singularity.valuation_zmodCast_le_one
+      kind: theorem
+      status: proved
+      note: For a valuation v on a ring R and i in ZMod p, the value of the image of i in R is at most 1.
+    - name: Singularity.valuation_zmodCast_mul_le
+      kind: theorem
+      status: proved
+      note: For a valuation v on a ring R, i in ZMod p and g in R, v (i g) is at most v g.
+    - name: Singularity.valuation_pow_apply_le
+      kind: theorem
+      status: proved
+      note: If an endomorphism f of R satisfies v (f g) ≤ v g for each g, then v ((f ^ n) g) ≤ v g for each n and g.
+    - name: Singularity.valuation_gradingProj_apply_le
+      kind: theorem
+      status: proved
+      note: Let R be a commutative ring of characteristic p and let δ be a derivation of R. If v (δ g) ≤ v g for each g, then v (π_i g) ≤ v g for each projection π_i = 1 - (δ - i)^(p-1).
+    - name: Singularity.valuation_apply_le_of_gradingProj
+      kind: theorem
+      status: proved
+      note: Let δ^p = δ. If v (π_i g) ≤ v g for each i and g, then v (δ g) ≤ v g for each g.
+    - name: Singularity.forall_valuation_apply_le_iff
+      kind: theorem
+      status: proved
+      note: Let δ^p = δ. Then v (δ g) ≤ v g for each g if and only if v (π_i g) ≤ v g for each i and g. This is the algebraic core of the grading of a ramified purely inseparable extension of degree p (Volume 9, Section 6.7 of the handbook). The grading statement of the handbook is not proved.
+    - name: Singularity.valuation_le_valuation_sum_weightSpace
+      kind: theorem
+      status: proved
+      note: If v (δ g) ≤ v g for each g and c i is in the weight space R_i for each i, then v (c i) ≤ v (Σ_j c j) for each i.
+    - name: Singularity.valuation_sum_weightSpace_eq_sup'
+      kind: theorem
+      status: proved
+      note: If v (δ g) ≤ v g for each g and c i is in the weight space R_i for each i, then v (Σ_i c i) is the largest of the values v (c i).
+    - name: Singularity.exists_valuation_sum_weightSpace_eq
+      kind: theorem
+      status: proved
+      note: If v (δ g) ≤ v g for each g and c i is in the weight space R_i for each i, then v (Σ_i c i) = v (c j) for some j.
+    - name: Singularity.valuation_add_eq_max_of_mem_weightSpace
+      kind: theorem
+      status: proved
+      note: If v (δ g) ≤ v g for each g, g is in R_i, h is in R_j and i ≠ j, then v (g + h) = max (v g) (v h).
