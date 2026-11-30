@@ -434,3 +434,4 @@ import Singularity.Valuation.IndependentValuesInCosets
 import Singularity.Valuation.DerivationContraction
 import Singularity.Valuation.PthRootStepAlgebra
 import Singularity.Valuation.ToralEigenprojections
+import Singularity.Algebra.SmallDegreeDerivative

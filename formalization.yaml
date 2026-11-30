@@ -7105,3 +7105,23 @@ status:
       kind: theorem
       status: proved
       note: Let D_i (y_l) = u_l if i = l and 0 if not, with u_l not zero. Let D_0 be a derivation and t an element with D_0 t = 1, D_0 (y_l) = 0 and D_i t = 0. If D_0^p is a linear combination of D_0 and the D_l and p is at least 2, then D_0^p = 0.
+    - name: Singularity.derivative_eq_zero_natDegree_lt
+      kind: theorem
+      status: proved
+      note: Over a field of characteristic p, a polynomial A with A' = 0 and deg A < p has deg A = 0. The coefficient of X^(d - 1) in A' is d times the leading coefficient of A, and d is not zero in K for 0 < d < p. This is a step in the proof that the step by a p-th root of a rational function of degree less than p in one coordinate is a tame extension (Volume 9, Chapter 6 of the handbook), which is not proved.
+    - name: Singularity.eq_C_of_derivative_eq_zero_of_natDegree_lt
+      kind: theorem
+      status: proved
+      note: The same as derivative_eq_zero_natDegree_lt in the form A = C (A.coeff 0).
+    - name: Singularity.derivative_eq_zero_of_dvd_derivative
+      kind: theorem
+      status: proved
+      note: If a polynomial A over a field divides its derivative A', then A' = 0, since the derivative lowers the degree of a polynomial that is not constant.
+    - name: Singularity.natDegree_eq_zero_of_wronskian_eq_zero
+      kind: theorem
+      status: proved
+      note: Over a field of characteristic p, if A and B are coprime polynomials of degree less than p with A' B = A B', then deg A = 0 and deg B = 0. This is a step in the proof that the step by a p-th root of a rational function A / B of degree less than p in one coordinate is a tame extension (Volume 9, Chapter 6 of the handbook), which is not proved.
+    - name: Singularity.defect_exponent_eq_zero
+      kind: theorem
+      status: proved
+      note: If 0 < e and e p^j <= n < p for natural numbers, then j = 0. This is the arithmetic step that says that an extension of degree less than p has no defect.

@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove that a polynomial of degree less than $p$ with zero derivative is constant, in `Singularity/Algebra/SmallDegreeDerivative.lean`. Over a field of characteristic $p$, `derivative_eq_zero_natDegree_lt` gives $\deg A = 0$ when $A' = 0$ and $\deg A < p$, and `eq_C_of_derivative_eq_zero_of_natDegree_lt` gives the same in the form $A = C(A_0)$. `natDegree_eq_zero_of_wronskian_eq_zero` gives $\deg A = \deg B = 0$ when $A$ and $B$ are coprime of degree less than $p$ and $A'B = AB'$, and `defect_exponent_eq_zero` gives $j = 0$ when $0 < e$ and $e p^j \le n < p$. These are elementary steps in the proof that the step by a $p$-th root of a rational function of degree less than $p$ in one coordinate is a tame extension (Volume 9, Chapter 6 of the handbook). That statement is not proved.
+
 ## 0.4.98 - 2026-12-01
 
 ### Added
