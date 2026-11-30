@@ -2317,6 +2317,42 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 6.4.7 of the handbook, the direction from flat to regular, a Noetherian ring of dimension at most 1 with flat Frobenius is regular.'
+    - name: Singularity.Algebra.IsLechIndependent
+      kind: definition
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, a family whose relations have all coefficients in the ideal of the family.'
+    - name: Singularity.Algebra.IsLechIndependent.update_of_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, a step: if f_j = g h, then the family with g in place of f_j is Lech independent.'
+    - name: Singularity.Algebra.IsLechIndependent.length_quotient_eq_add_update
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, a step: the length formula of Lech.'
+    - name: Singularity.Algebra.length_quotient_span_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, a step: the length of R/(x_1^N, ..., x_n^N) is N^n times the length of R/(x).'
+    - name: Singularity.Algebra.IsLechIndependent.pow_char_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, a step: if the Frobenius is flat, the p^e-th powers of a Lech independent family are Lech independent.'
+    - name: Singularity.Algebra.isRegularLocalRing_of_flat_frobenius
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, the direction from flat to regular: a Noetherian local ring with flat Frobenius is regular.'
+    - name: Singularity.Algebra.isRegularRing_of_flat_frobenius
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, the direction from flat to regular: a Noetherian ring with flat Frobenius is regular.'
+    - name: Singularity.Algebra.isRegularLocalRing_iff_flat_frobenius
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, the theorem of Kunz: a Noetherian local ring of characteristic p is regular if and only if its Frobenius is flat.'
+    - name: Singularity.Algebra.isRegularRing_iff_flat_frobenius
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 6.4.7 of the handbook, the theorem of Kunz, global form.'
     - name: Singularity.Algebra.free_and_finrank_comp
       kind: theorem
       status: proved
@@ -7004,7 +7040,7 @@ status:
     - name: Singularity.index_range_nsmul_eq_relIndex_map
       kind: theorem
       status: proved
-      note: Volume 9, Section 6.11 of the handbook, the step by a p-th root. Let n G be the image of multiplication by n on an additive commutative group G, and let this map be injective. If H is a subgroup of G that contains n G, then the index of n G in G is the index of n H in H. For a value group Γ and Γ ⊆ Γ' ⊆ p⁻¹Γ this gives [Γ' : pΓ'] = [Γ : pΓ].
+      note: "Volume 9, Section 6.11 of the handbook, the step by a p-th root. Let n G be the image of multiplication by n on an additive commutative group G, and let this map be injective. If H is a subgroup of G that contains n G, then the index of n G in G is the index of n H in H. For a value group Γ and Γ ⊆ Γ' ⊆ p⁻¹Γ this gives [Γ' : pΓ'] = [Γ : pΓ]."
     - name: Singularity.zpow_mul_zpow_pow_eq_self
       kind: theorem
       status: proved

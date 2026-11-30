@@ -27,6 +27,7 @@ import Singularity.Algebra.PowerSeriesFlat
 import Singularity.Algebra.KunzRegular
 import Singularity.Algebra.KunzRegularRing
 import Singularity.Algebra.KunzConverse
+import Singularity.Algebra.KunzConverseGeneral
 import Singularity.Algebra.FrobeniusRankCompletion
 import Singularity.Algebra.CuspFrobenius
 import Singularity.Algebra.CuspFrobeniusLocal
