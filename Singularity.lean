@@ -66,6 +66,7 @@ import Singularity.Algebra.CohenWitt
 import Singularity.Algebra.CohenWittLift
 import Singularity.Algebra.CohenUnique
 import Singularity.Algebra.CohenRingExists
+import Singularity.Algebra.CohenRingDirectLimit
 import Singularity.Algebra.CohenWittQuotient
 import Singularity.Algebra.CohenWittRegular
 import Singularity.Algebra.Multiplicity
