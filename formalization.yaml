@@ -7141,3 +7141,23 @@ status:
       kind: theorem
       status: proved
       note: Over a perfect field k of characteristic p, a power series g with coefficient 0 at each index not divisible by p is h^p for a power series h.
+    - name: Singularity.ValuedNorm
+      kind: definition
+      status: proved
+      note: A function N from a vector space V over a field K to the value group with zero of a valuation v of K is an ultrametric norm over v. N x = 0 only for x = 0, N (a x) = v a * N x, and N (x + y) <= max (N x) (N y).
+    - name: Singularity.norm_sum_eq_sup'
+      kind: theorem
+      status: proved
+      note: For an ultrametric norm N on a vector space, if two different terms of a nonempty finite sum never have the same nonzero norm, then the norm of the sum is the largest norm of a term.
+    - name: Singularity.norm_sum_smul_eq_sup'
+      kind: theorem
+      status: proved
+      note: For an ultrametric norm N on a vector space V over a valued field K, if the norms of the x i lie in different cosets of the value group of K, then N (sum of a i x i) is the largest of the values v (a i) * N (x i).
+    - name: Singularity.linearIndependent_of_norm_cosets
+      kind: theorem
+      status: proved
+      note: Nonzero vectors whose norms lie in different cosets of the value group of K are linearly independent over K.
+    - name: Singularity.card_le_finrank_of_norm_cosets
+      kind: theorem
+      status: proved
+      note: If V is finite dimensional over K, a finite family of nonzero vectors whose norms lie in different cosets of the value group of K has at most dim V elements. So the norm takes its nonzero values in at most dim V cosets of the value group. The handbook will use this for the norm on the differentials of a complete field over its p-th powers (Volume 9, Chapter 6). The file proves only linear algebra, and Problem 6.11.13 of the handbook stays open.
