@@ -432,3 +432,4 @@ import Singularity.Valuation.HenselianUnitRoots
 import Singularity.Valuation.IndependentValuesInCosets
 import Singularity.Valuation.DerivationContraction
 import Singularity.Valuation.PthRootStepAlgebra
+import Singularity.Valuation.ToralEigenprojections
