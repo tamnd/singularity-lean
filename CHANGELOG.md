@@ -4,13 +4,16 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Define the states and the property M of a valued function field (Volume 9, Definition 3.47.1 of the handbook), and state Target T9 of the milestone HR3, in `Singularity/Valuation/PropertyM.lean`. `HasPropertyM k V` is the property M. `PropertyMPseudoLimitStep` asks that $E(t)$ has the property M when $E$ has it and $t$ is a limit of a pseudo Cauchy sequence in $E$ of transcendental type, indexed by $\mathbb{N}$, for a valuation of rank one. The statement is a definition of a proposition, not an axiom. It is proved in the handbook (Volume 9, Theorem 3.58.7) and not in Lean.
+
 ## 0.4.91 - 2026-11-30
 
 ### Added
 
 - Prove that a field of characteristic $p$ that is finitely generated over a perfect field has a Cohen ring (Volume 1, Theorem 4.4.9, part 1), in `Singularity/Algebra/CohenRingExists.lean`. The proof extends a discrete valuation ring one element at a time and then takes the completion. A field that is not finitely generated over a perfect field is not covered yet.
 - State Target T7 of the milestone HR4, one purely inseparable step of degree $p$, in `Singularity/Valuation/PurelyInseparableStepStatement.lean`. `LocalUniformizationPthRootStep p n` asks that the extension of $V$ to $L = K(z)$ with $z^p = a$ has local uniformization, where $V$ is a valuation of rank 1 with residue field $k$ and with local uniformization of a function field $K$ of transcendence degree $n$ over an algebraically closed field $k$ of characteristic $p$, and $a \in K$ is not a $p$-th power. The statements in case R (`HasBestPthPowerApproximation`, the step is ramified) and in case D (the step is immediate) together are equivalent to the statement (`localUniformizationPthRootStep_iff_cases`), also in dimension 4. The statements are definitions of propositions, not axioms. They are open for $n \ge 4$ and $p$ prime, and they are not proved.
-- Define the states and the property M of a valued function field (Volume 9, Definition 3.47.1 of the handbook), and state Target T9 of the milestone HR3, in `Singularity/Valuation/PropertyM.lean`. `HasPropertyM k V` is the property M. `PropertyMPseudoLimitStep` asks that $E(t)$ has the property M when $E$ has it and $t$ is a limit of a pseudo Cauchy sequence in $E$ of transcendental type, indexed by $\mathbb{N}$, for a valuation of rank one. The statement is a definition of a proposition, not an axiom. It is proved in the handbook (Volume 9, Theorem 3.58.7) and not in Lean.
 
 ## 0.4.90 - 2026-11-30
 
