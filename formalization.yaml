@@ -3941,6 +3941,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Corollary 5.2.9 of the handbook, the J-2 part.'
+    - name: Singularity.Algebra.isIntegrallyClosed_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.3 of the handbook, a step: a polynomial ring in finitely many variables over an integrally closed domain is integrally closed.'
+    - name: Singularity.Algebra.exists_ne_zero_basicOpen_subset_regularLocus_of_injective
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.3 of the handbook, a step: a domain of finite type over a regular, integrally closed domain of characteristic 0, with an injective structure map, is generically regular.'
+    - name: Singularity.Algebra.exists_ne_zero_basicOpen_subset_regularLocus_of_isDedekindDomain
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.3 of the handbook, a step: a domain of finite type over a Dedekind domain of characteristic 0 is generically regular.'
+    - name: Singularity.Algebra.isJ2_of_isDedekindDomain
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.3 of the handbook: a Dedekind domain whose field of fractions has characteristic 0 is J-2.'
+    - name: Singularity.Algebra.isJ2_int
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.2.3 of the handbook: the ring of integers is J-2.'
+    - name: Singularity.Algebra.isJ2_of_finiteType_isDedekindDomain
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Corollary 5.2.9 of the handbook, the J-2 part: an algebra of finite type over a Dedekind domain of characteristic 0 is J-2.'
+    - name: Singularity.Algebra.regularLocus_isOpen_of_isDedekindDomain
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 5.3.3 of the handbook: the regular locus of a scheme locally of finite type over a Dedekind domain of characteristic 0 is open.'
     - name: Singularity.Algebra.tmul_eq_tmul_of_isReduced
       kind: theorem
       status: proved
