@@ -426,3 +426,4 @@ import Singularity.Valuation.PropertyM
 import Singularity.Valuation.TranscendenceDefectTwo
 import Singularity.Valuation.KrasnerValuation
 import Singularity.Algebra.PerfectOfFinite
+import Singularity.Algebra.SeparableOfFrobenius
