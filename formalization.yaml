@@ -6725,3 +6725,15 @@ status:
       kind: theorem
       status: proved
       note: The statements of Target T2 and Target T3 for local uniformization together give local uniformization for each valuation of rank 1 with residue field k and rational rank r, with no condition on Γ/pΓ. This is the cell (r, 1) restricted to an algebraically closed field k and residue field k. The theorem does not prove Target T2 or Target T3.
+    - name: Singularity.krasner_of_valuation_invariant
+      kind: theorem
+      status: proved
+      note: Krasner's lemma for a valuation v on a normal extension L/K with v(s z) = v z for each K-automorphism s of L. If x is separable over K and v(x - y) < v(x - x') for each conjugate x' of x other than x, then x is in K(y). The invariance of v is a hypothesis, because the unique extension of the valuation of a henselian field is not in the library.
+    - name: Singularity.exists_ne_zero_valuation_le
+      kind: theorem
+      status: proved
+      note: For a finite set s with x not in s there is y not zero with v y at most v(x - x') for each x' in s.
+    - name: Singularity.mem_range_of_valuation_invariant
+      kind: theorem
+      status: proved
+      note: The dense form of Krasner's lemma, the algebraic core of the Krasner step of Volume 9, Lemma 3.45.11 of the handbook, used for Target T4 of the milestone HR3. If v is kept by the K-automorphisms of the normal extension L, x is separable over K and for each y not zero there is c in K with v(x - c) < v y, then x is in K. Lemma 3.45.11 and Target T4 are not proved.

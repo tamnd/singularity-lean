@@ -420,3 +420,4 @@ import Singularity.Valuation.TameCorankOne
 import Singularity.Valuation.PurelyInseparableStepStatement
 import Singularity.Valuation.PropertyM
 import Singularity.Valuation.TranscendenceDefectTwo
+import Singularity.Valuation.KrasnerValuation
