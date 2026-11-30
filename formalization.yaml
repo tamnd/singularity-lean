@@ -6933,3 +6933,23 @@ status:
       kind: theorem
       status: proved
       note: Volume 9, Lemma 3.55.10 of the handbook, part 3. The same as mem_range_algebraMap_of_pow_eq_algebraMap for a field Ω and y^d = u z^d with u a unit of R and z in R not zero, that is z has the value of y.
+    - name: Singularity.exists_mem_add_nsmul_notMem
+      kind: theorem
+      status: proved
+      note: Let W be a vector space over Q, let Γ be a subgroup of W and let n be not zero. If Γ is not contained in the subspace V, then for each c in W there is g in Γ with c + n g not in V.
+    - name: Singularity.exists_linearIndependent_add_nsmul
+      kind: theorem
+      status: proved
+      note: The combinatorial step of the lemma of the handbook on a p-basis of the completion with independent values (Volume 9, Section 6.8). If Γ is not contained in the span over Q of k vectors for each k < d, then for each family c of d elements of W there are g_i in Γ such that the elements c_i + n g_i are linearly independent over Q. Target T3 of the milestone HR2 is not proved.
+    - name: Singularity.not_subset_span_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: If Γ contains m elements that are linearly independent over Q and k < m, then Γ is not contained in the span over Q of k vectors.
+    - name: Singularity.exists_linearIndependent_add_nsmul_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: The same as exists_linearIndependent_add_nsmul when Γ contains m elements that are linearly independent over Q and d ≤ m.
+    - name: Singularity.exists_linearIndependent_add_nsmul_real
+      kind: theorem
+      status: proved
+      note: The same as exists_linearIndependent_add_nsmul_of_linearIndependent for a subgroup Γ of the real numbers, with the real numbers as a vector space over Q. This is the form for the value group of a valuation of rank 1.
