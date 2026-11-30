@@ -35,7 +35,7 @@ For a field `K` that is finitely generated over a perfect field `k`, we start th
 
 ## What is not proved
 
-The existence of a Cohen ring for a field that is not finitely generated over a perfect field is not proved. An example is `𝔽_p(t_1, t_2, ...)`. The proof of the handbook for this case uses a transfinite iteration of the one-step lemma along a well ordering of the field, with a direct limit at each limit step. The direct limit of such a system of discrete valuation rings with maximal ideal `(p)` is again a discrete valuation ring with maximal ideal `(p)`, and its residue field is the union of the residue fields. This direct limit argument and the transfinite construction of the system are not formalized here. The uniqueness of the Cohen ring of a field that is not perfect is not proved, and the flatness of `A → B` is not stated.
+The existence of a Cohen ring for a field that is not finitely generated over a perfect field, for example `𝔽_p(t_1, t_2, ...)`, is proved in `Singularity.Algebra.CohenRingDirectLimit`. That file uses Zorn's lemma and a lemma on directed unions of discrete valuation rings with maximal ideal `(p)`. The uniqueness of the Cohen ring of a field that is not perfect is not proved, and the flatness of `A → B` is not stated.
 
 ## References
 

@@ -3381,6 +3381,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1: a finitely generated field of characteristic p has a Cohen ring.'
+    - name: Singularity.Algebra.isDiscreteValuationRing_of_cover
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1: a ring covered by injective images of discrete valuation rings with maximal ideal (p) is such a discrete valuation ring.'
+    - name: Singularity.Algebra.isDiscreteValuationRing_of_subrings
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1: a directed union of discrete valuation rings with maximal ideal (p) is such a discrete valuation ring.'
+    - name: Singularity.Algebra.exists_residueField_map_eq_of_cover
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1: the residue field of such a cover is the union of the images of the residue fields.'
+    - name: Singularity.Algebra.exists_isDiscreteValuationRing_residueField_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1: each field of characteristic p is the residue field of a discrete valuation ring of characteristic 0 with maximal ideal (p).'
+    - name: Singularity.Algebra.exists_isCohenRing_of_charP
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1: each field of characteristic p has a Cohen ring.'
     - name: Singularity.Algebra.isAdicComplete_of_le_maximalIdeal
       kind: theorem
       status: proved
