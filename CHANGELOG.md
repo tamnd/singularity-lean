@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.94 - 2026-11-30
+
 ### Added
 
 - Prove that a Dedekind domain whose field of fractions has characteristic 0, for example `ℤ`, is J-2 (Volume 1, Theorem 5.2.3), in `Singularity/Algebra/DedekindJ2.lean`. An algebra of finite type over such a ring is J-2, and the regular locus of a scheme locally of finite type over it is open.
