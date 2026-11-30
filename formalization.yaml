@@ -7073,3 +7073,35 @@ status:
       kind: theorem
       status: proved
       note: For x in a commutative ring of characteristic p, the sum of the eigenprojections e i over all i in ZMod p is 1.
+    - name: Singularity.coeff_eq_of_sum
+      kind: theorem
+      status: proved
+      note: Let D_i be derivations of a field K and let D_i (y_l) = u_l if i = l and 0 if not. If E a = sum of c_l D_l a for each a, then c_j u_j = E (y_j).
+    - name: Singularity.coeff_eq_div_of_sum
+      kind: theorem
+      status: proved
+      note: Let D_i (y_l) = u_l if i = l and 0 if not, with u_l not zero. If E a = sum of c_l D_l a for each a, then c_j = E (y_j) / u_j.
+    - name: Singularity.eq_zero_of_sum_of_apply_eq_zero
+      kind: theorem
+      status: proved
+      note: Let D_i (y_l) = u_l if i = l and 0 if not, with u_l not zero. A linear combination E of the D_l with E (y_j) = 0 for each j is 0.
+    - name: Singularity.eq_of_sum_of_apply_eq
+      kind: theorem
+      status: proved
+      note: Let D_i (y_l) = u_l if i = l and 0 if not, with u_l not zero. Two linear combinations of the D_l that agree on each y_j are equal.
+    - name: Singularity.iterate_apply_log
+      kind: theorem
+      status: proved
+      note: Let D_i (y_l) = y_l if i = l and 0 if not. Then D_i^n (y_l) = y_l if i = l and 0 if not, for each n at least 1.
+    - name: Singularity.pow_eq_self_of_sum
+      kind: theorem
+      status: proved
+      note: Let D_i (y_l) = y_l if i = l and 0 if not, with y_l not zero. If D_i^p is a linear combination of the D_l and p is at least 1, then D_i^p = D_i. Volume 9, Chapter 6 of the handbook uses this for a prime p in characteristic p.
+    - name: Singularity.commute_of_sum
+      kind: theorem
+      status: proved
+      note: Let D_i (y_l) = y_l if i = l and 0 if not, with y_l not zero. If D_i D_j - D_j D_i is a linear combination of the D_l, then D_i and D_j commute.
+    - name: Singularity.pow_eq_zero_of_sum
+      kind: theorem
+      status: proved
+      note: Let D_i (y_l) = u_l if i = l and 0 if not, with u_l not zero. Let D_0 be a derivation and t an element with D_0 t = 1, D_0 (y_l) = 0 and D_i t = 0. If D_0^p is a linear combination of D_0 and the D_l and p is at least 2, then D_0^p = 0.
