@@ -6785,3 +6785,19 @@ status:
       kind: theorem
       status: proved
       note: The dense form of Krasner's lemma, the algebraic core of the Krasner step of Volume 9, Lemma 3.45.11 of the handbook, used for Target T4 of the milestone HR3. If v is kept by the K-automorphisms of the normal extension L, x is separable over K and for each y not zero there is c in K with v(x - c) < v y, then x is in K. Lemma 3.45.11 and Target T4 are not proved.
+    - name: Singularity.perfectRing_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: If L/K is a finite extension of fields and L is a perfect ring of exponential characteristic p, then K is a perfect ring of exponential characteristic p. The p-th powers of a K-basis of L span L, so they are a K-basis of L, and the coordinates of a p-th root give a p-th root in K. This is a step for Target T3 of the milestone HR2. Target T3 is not proved.
+    - name: Singularity.perfectField_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: If L/K is a finite extension of fields and L is a perfect field, then K is a perfect field. The converse for an algebraic extension is Algebra.IsAlgebraic.perfectField in Mathlib. The equality of the p-degrees of K and L for a finite extension is not proved.
+    - name: Singularity.mem_range_algebraMap_of_pow_expChar_eq
+      kind: theorem
+      status: proved
+      note: If L/K is finite, L is a perfect ring of exponential characteristic p, b is in L and b^p is in K, then b is in K. The closure of a subfield of finite index in a perfect complete field contains each p-power root that the large field contains. This is a step for Target T3 of the milestone HR2, which is not proved.
+    - name: Singularity.mem_range_algebraMap_of_pow_pow_expChar_eq
+      kind: theorem
+      status: proved
+      note: The same as mem_range_algebraMap_of_pow_expChar_eq for b^(p^n) in K. Target T3 of the milestone HR2 is not proved.

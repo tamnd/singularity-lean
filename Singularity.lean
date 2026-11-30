@@ -423,3 +423,4 @@ import Singularity.Valuation.PurelyInseparableStepStatement
 import Singularity.Valuation.PropertyM
 import Singularity.Valuation.TranscendenceDefectTwo
 import Singularity.Valuation.KrasnerValuation
+import Singularity.Algebra.PerfectOfFinite
