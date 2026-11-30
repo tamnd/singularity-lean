@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.91 - 2026-11-30
+
 ### Added
 
 - Prove that a field of characteristic $p$ that is finitely generated over a perfect field has a Cohen ring (Volume 1, Theorem 4.4.9, part 1), in `Singularity/Algebra/CohenRingExists.lean`. The proof extends a discrete valuation ring one element at a time and then takes the completion. A field that is not finitely generated over a perfect field is not covered yet.
