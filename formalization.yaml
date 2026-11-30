@@ -7161,3 +7161,31 @@ status:
       kind: theorem
       status: proved
       note: If V is finite dimensional over K, a finite family of nonzero vectors whose norms lie in different cosets of the value group of K has at most dim V elements. So the norm takes its nonzero values in at most dim V cosets of the value group. The handbook will use this for the norm on the differentials of a complete field over its p-th powers (Volume 9, Chapter 6). The file proves only linear algebra, and Problem 6.11.13 of the handbook stays open.
+    - name: Singularity.norm_smul_add_smul_eq_max_of_le_add_smul
+      kind: theorem
+      status: proved
+      note: For an ultrametric norm N on a vector space over a valued field K, if N x <= N (x + f y) for each f in K, then N (a x + b y) is the largest of the values v a * N x and v b * N y.
+    - name: Singularity.exists_norm_smul_add_smul_eq_of_le_add_smul
+      kind: theorem
+      status: proved
+      note: For an ultrametric norm N on a vector space over a valued field K, if N x <= N (x + f y) for each f in K and a or b is not 0, then N (a x + b y) is v c * N x or v c * N y for some nonzero c in K.
+    - name: Singularity.le_norm_add_smul_of_forall_le
+      kind: theorem
+      status: proved
+      note: If the norm on the line e1 + K e2 is least at e1 + f0 e2, then the norm on the line (e1 + f0 e2) + K e2 is least at e1 + f0 e2.
+    - name: Singularity.norm_smul_add_smul_eq_max
+      kind: theorem
+      status: proved
+      note: Lemma 6.19.6 of Volume 9 of the handbook, the attained case, in multiplicative notation. If the norm on the line e1 + K e2 is least at e1' = e1 + f0 e2, then N (a e1' + b e2) is the largest of the values v a * N e1' and v b * N e2.
+    - name: Singularity.exists_norm_smul_add_smul_eq_of_forall_le
+      kind: theorem
+      status: proved
+      note: Lemma 6.19.6 of Volume 9 of the handbook, the attained case. If the norm on the line e1 + K e2 is least at e1' = e1 + f0 e2 and a or b is not 0, then N (a e1' + b e2) is v c * N e1' or v c * N e2 for some nonzero c in K.
+    - name: Singularity.exists_norm_add_smul_eq_of_forall_exists_lt
+      kind: theorem
+      status: proved
+      note: Lemma 6.19.6 of Volume 9 of the handbook, the case that is not attained. If the norm on the line e1 + K e2 has no least value, then for each f in K there is a nonzero c in K with N (e1 + f e2) = v c * N e2.
+    - name: Singularity.exists_norm_smul_add_smul_eq_of_forall_exists_lt
+      kind: theorem
+      status: proved
+      note: Lemma 6.19.6 of Volume 9 of the handbook, the case that is not attained. If the norm on the line e1 + K e2 has no least value and a or b is not 0, then there is a nonzero c in K with N (a e1 + b e2) = v c * N e2. The file does not construct the norm of the differentials and does not prove a statement on resolution of singularities.

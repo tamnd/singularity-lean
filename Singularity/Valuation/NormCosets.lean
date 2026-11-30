@@ -10,7 +10,7 @@ import Mathlib.RingTheory.Valuation.Basic
 
 Let `K` be a field with a valuation `v`, and let `V` be a vector space over `K`. Let `N` be an ultrametric norm on `V` with values in the same group with zero as `v`: `N x = 0` only for `x = 0`, `N (a • x) = v a * N x`, and `N (x + y) ≤ max (N x) (N y)`. This file proves that vectors whose norms lie in different cosets of the value group of `K` are linearly independent over `K`, and that the norm of a combination of them is the largest norm of a term. So if `V` has dimension `n` over `K`, the norm takes its nonzero values in at most `n` cosets of the value group.
 
-This is the version for vector spaces of the file `Singularity/Valuation/ValueCosets.lean`, which treats the value of an element of an extension field. The handbook uses the statement for the norm on the differentials of a complete field over its subfield of `p`-th powers (Volume 9, Chapter 6). The handbook has no section on this statement yet.
+This is the version for vector spaces of the file `Singularity/Valuation/ValueCosets.lean`, which treats the value of an element of an extension field. The handbook uses the statement for the norm on the differentials of a complete field over its subfield of `p`-th powers (Volume 9, Chapter 6). The statements are Lemma 6.19.4 and the abstract part of Theorem 6.19.5, part 1, of Volume 9 of the handbook.
 
 The valuations are multiplicative, as in the other files of the repository. The value group of `K` is the set of the values `v c` with `c ≠ 0`. The hypothesis that `N (x i)` and `N (x j)` lie in different cosets is stated as: `N (x i) ≠ v c * N (x j)` for each `i ≠ j` and each nonzero `c : K`.
 
@@ -44,7 +44,7 @@ First `N (-x) = N ((-1) • x) = v (-1) * N x = N x`. If `N y < N x`, then `N x 
 
 ## References
 
-* The handbook, Volume 9, Chapter 6. The handbook has no section on this statement yet.
+* The handbook, Volume 9, Section 6.19, "The norm of the differentials and the distances". The statements are Lemma 6.19.4 and the abstract part of Theorem 6.19.5, part 1, of Volume 9 of the handbook.
 * A. J. Engler and A. Prestel, Valued Fields, Springer (2005), Section 3.2.
 -/
 
