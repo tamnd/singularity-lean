@@ -12,7 +12,7 @@ This file is part of the Lean proof of Target T1 (milestone S10). It proves the 
 
 The setting is as in `Singularity/Valuation/ArtinSchreierTruncation.lean`. The field `K` has a valuation `v` and monomials `x : AddChar Γ K`. In Target T1, `Γ = ℤ ^ m`. The coefficients come from a perfect field `k` through `φ : k →+* K`. The field `L` is an immediate extension of `K` with the valuation `w`. The element `θ ∈ L` is a root of `X ^ p - X = f(t)`.
 
-The hypothesis `Singularity.HahnRepresentative` states that the elements of a `K`-subalgebra `D` of `L` have Hahn expansions with coefficients in `k` (A9.5 of the transcript), and that the elements of `K` have only finitely many terms of value at least `r` for each `r` (A9.7). The expansion is additive, it is compatible with the multiplication by a monomial of `K`, the expansion of a `p`-th power has its support in `p Γ`, and the value of an element is the value of its leading term. The Hahn embedding of Level 4 of the plan of Target T1 gives these properties for `D = K(θ)`.
+The hypothesis `Singularity.HahnRepresentative` states that the elements of a `K`-subalgebra `D` of `L` have Hahn expansions with coefficients in `k` (A9.5 of the transcript), and that the elements of `K` have only finitely many terms of value at least `r` for each `r > 0` (A9.7). The expansion is additive, it is compatible with the multiplication by a monomial of `K`, the expansion of a `p`-th power has its support in `p Γ`, and the value of an element is the value of its leading term. The Hahn embedding of Level 4 of the plan of Target T1 gives these properties for `D = K(θ)`.
 
 ## Main definitions
 
@@ -59,7 +59,7 @@ section Hahn
 variable {k K L Γ Γ₀ : Type*} [Field k] [Field K] [Field L] [Algebra K L] [AddCommGroup Γ]
   [LinearOrderedCommGroupWithZero Γ₀]
 
-/-- **A Hahn representative with local finiteness.** The function `coeff` gives the Hahn expansion `∑ η, coeff y η x η` of each element `y` of the `K`-subalgebra `D` of `L`, with coefficients in `k`. The expansion of `1` is `x 0`, the expansion is additive, and the multiplication by the monomial `φ a * x γ` of `K` multiplies the coefficients by `a` and shifts them by `γ`. The expansion of a `p`-th power has its support in `p Γ`. The value of `y` is the value of its leading term: each term has value at most `w y`, and some term has value `w y`. The elements of `K` have only finitely many terms of value at least `r` for each `r`. This is A9.5 and A9.7 of the transcript. The Hahn embedding of `K(θ)` gives these properties for `D = K(θ)`. -/
+/-- **A Hahn representative with local finiteness.** The function `coeff` gives the Hahn expansion `∑ η, coeff y η x η` of each element `y` of the `K`-subalgebra `D` of `L`, with coefficients in `k`. The expansion of `1` is `x 0`, the expansion is additive, and the multiplication by the monomial `φ a * x γ` of `K` multiplies the coefficients by `a` and shifts them by `γ`. The expansion of a `p`-th power has its support in `p Γ`. The value of `y` is the value of its leading term: each term has value at most `w y`, and some term has value `w y`. The elements of `K` have only finitely many terms of value at least `r` for each `r > 0`. This is A9.5 and A9.7 of the transcript. The Hahn embedding of `K(θ)` gives these properties for `D = K(θ)`. -/
 structure HahnRepresentative (v : Valuation K Γ₀) (w : Valuation L Γ₀) (φ : k →+* K)
     (x : AddChar Γ K) (p : ℕ) (D : Subalgebra K L) where
   /-- The Hahn coefficients of an element of `L`. Only the elements of `D` are used. -/
@@ -79,8 +79,8 @@ structure HahnRepresentative (v : Valuation K Γ₀) (w : Valuation L Γ₀) (φ
   valuation_le : ∀ y ∈ D, ∀ η : Γ, coeff y η ≠ 0 → v (x η) ≤ w y
   /-- A nonzero element has the value of one of its terms. -/
   exists_valuation_eq : ∀ y ∈ D, y ≠ 0 → ∃ η : Γ, coeff y η ≠ 0 ∧ w y = v (x η)
-  /-- Local finiteness of the elements of `K` (A9.7). -/
-  finite_coeff : ∀ (b : K) (r : Γ₀),
+  /-- Local finiteness of the elements of `K` (A9.7): for each `r > 0`, only finitely many terms have value at least `r`. -/
+  finite_coeff : ∀ (b : K) (r : Γ₀), 0 < r →
     {η : Γ | coeff (algebraMap K L b) η ≠ 0 ∧ r ≤ v (x η)}.Finite
 
 /-- A monomial is not zero. -/
@@ -165,12 +165,12 @@ theorem coeff_eq_of_valuation_sub_lt {y z : L} (hy : y ∈ D) (hz : z ∈ D) {η
     exact sub_ne_zero.2 hne
   exact absurd (H.valuation_le _ (sub_mem hy hz) η h1) (not_le.2 h)
 
-/-- **Local finiteness near `K`.** If some `b ∈ K` has `w (y - b) < r`, then `y` has only finitely many terms of value at least `r`. -/
-theorem finite_coeff_of_exists {y : L} (hy : y ∈ D) {r : Γ₀}
+/-- **Local finiteness near `K`.** Let `r > 0`. If some `b ∈ K` has `w (y - b) < r`, then `y` has only finitely many terms of value at least `r`. -/
+theorem finite_coeff_of_exists {y : L} (hy : y ∈ D) {r : Γ₀} (hr : 0 < r)
     (h : ∃ b : K, w (y - algebraMap K L b) < r) :
     {η : Γ | H.coeff y η ≠ 0 ∧ r ≤ v (x η)}.Finite := by
   obtain ⟨b, hb⟩ := h
-  refine (H.finite_coeff b r).subset fun η hη => ⟨?_, hη.2⟩
+  refine (H.finite_coeff b r hr).subset fun η hη => ⟨?_, hη.2⟩
   rw [← H.coeff_eq_of_valuation_sub_lt hy (D.algebraMap_mem b) (hb.trans_le hη.2)]
   exact hη.1
 
@@ -266,7 +266,7 @@ theorem HahnRepresentative.pow_sub_self_ne_add (H : HahnRepresentative v w φ x 
   -- the terms of `z` of value larger than `1`
   have hZfin : {η : Γ | H.coeff z η ≠ 0 ∧ 1 < v (x η)}.Finite := by
     obtain ⟨c, hc⟩ := hzc
-    refine (H.finite_coeff c 1).subset fun η hη => ⟨?_, hη.2.le⟩
+    refine (H.finite_coeff c 1 zero_lt_one).subset fun η hη => ⟨?_, hη.2.le⟩
     rw [← H.coeff_eq_of_valuation_sub_lt hz (D.algebraMap_mem c) (hc.trans hη.2)]
     exact hη.1
   obtain ⟨Z, hZ⟩ : ∃ Z : Finset Γ, ∀ η, η ∈ Z ↔ H.coeff z η ≠ 0 ∧ 1 < v (x η) :=
@@ -290,7 +290,7 @@ theorem HahnRepresentative.pow_sub_self_ne_add (H : HahnRepresentative v w φ x 
     exact mem_image_of_mem ρ ((hZ ρ₀).2 ⟨h, hρ₀1⟩)
   -- the truncation of `O + z` at the value of `x ρ₀`
   have hSfin : {η : Γ | H.coeff (O + z) η ≠ 0 ∧ v (x ρ₀) ≤ v (x η)}.Finite := by
-    refine ((H.finite_coeff_of_exists hO (hO2 _ hρ₀1)).union hZfin).subset fun η hη => ?_
+    refine ((H.finite_coeff_of_exists hO (zero_lt_one.trans hρ₀1) (hO2 _ hρ₀1)).union hZfin).subset fun η hη => ?_
     by_cases hzη : H.coeff z η = 0
     · have h1 : H.coeff O η ≠ 0 := by
         have h2 := hη.1
