@@ -2725,6 +2725,30 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Example 2.3.5 of the handbook, on rational points. The surface z^p = x^(p+1) + y^(p+1) is regular at a rational point (a, b, c) if and only if a or b is not zero.'
+    - name: Singularity.Algebra.anSurface_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Proposition 2.3.2 of the handbook, a step. For n not zero, the polynomial xy - z^n is not zero.'
+    - name: Singularity.Algebra.eval_pderiv_zero_anSurface
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Proposition 2.3.2 of the handbook, a step. The partial derivative of xy - z^n in x is y.'
+    - name: Singularity.Algebra.eval_pderiv_one_anSurface
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Proposition 2.3.2 of the handbook, a step. The partial derivative of xy - z^n in y is x.'
+    - name: Singularity.Algebra.eval_pderiv_two_anSurface
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Proposition 2.3.2 of the handbook, a step. The partial derivative of xy - z^n in z is -n z^(n-1).'
+    - name: Singularity.Algebra.isRegularLocalRing_anSurface_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Proposition 2.3.2, part 1 of the handbook, at the rational points. The surface xy = z^n is regular at a rational point (a, b, c) if and only if a or b is not zero or n = 1.'
+    - name: Singularity.Algebra.isRegularLocalRing_anSurface_origin_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Proposition 2.3.2, part 1 of the handbook, at the origin. The surface xy = z^n is regular at the origin if and only if n = 1.'
     - name: Singularity.isRegularLocalRing_of_height_le_one
       kind: theorem
       status: proved
