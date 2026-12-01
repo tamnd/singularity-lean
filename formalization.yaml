@@ -1527,11 +1527,11 @@ status:
     - name: Singularity.GradedPBasis.exists_pow_add_odd
       kind: theorem
       status: proved
-      note: 'Each c in K is phi ^ p + c' with c' odd and with the values of phi ^ p and c' at most the value of c.'
+      note: 'Each c in K is phi ^ p + c'' with c'' odd and with the values of phi ^ p and c'' at most the value of c.'
     - name: Singularity.GradedPBasis.exists_normalForm
       kind: theorem
       status: proved
-      note: 'Volume 9, Lemma 4.4.3 of the handbook, the downward normal form, in a polynomial form. A sum of C_k X ^ k is r ^ p - r plus a sum of odd C'_k X ^ k with controlled weights.'
+      note: 'Volume 9, Lemma 4.4.3 of the handbook, the downward normal form, in a polynomial form. A sum of C_k X ^ k is r ^ p - r plus a sum of odd C''_k X ^ k with controlled weights.'
     - name: Singularity.ZeroDistanceData
       kind: definition
       status: proved
@@ -1623,7 +1623,7 @@ status:
     - name: Singularity.ImmediateOver.exists_valuation_sub_eq
       kind: theorem
       status: proved
-      note: 'Corollary A2.1.1 for Target T1. In an immediate extension, each value above some w(t - a) is a value w(t - a').'
+      note: 'Corollary A2.1.1 for Target T1. In an immediate extension, each value above some w(t - a) is a value w(t - a'').'
     - name: Singularity.exists_strictMono_nnreal
       kind: theorem
       status: proved
