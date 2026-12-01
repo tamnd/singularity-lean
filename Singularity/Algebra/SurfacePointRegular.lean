@@ -43,7 +43,7 @@ theorem algebraMap_mem_maximalIdeal_pow_iff_of_isMaximal {A : Type*} [CommRing A
     rw [Ideal.radical_pow M he, IsPrime.radical (IsMaximal.isPrime ‹M.IsMaximal›)]
   have hprim : (M ^ e).IsPrimary :=
     Ideal.isPrimary_of_isMaximal_radical (by rw [hrad]; infer_instance)
-  have hdisj : Disjoint (M.primeCompl : Set A) (M ^ e : Set A) :=
+  have hdisj : Disjoint (M.primeCompl : Set A) ((M ^ e : Ideal A) : Set A) :=
     Set.disjoint_left.mpr fun x hx hxe =>
       (Ideal.mem_primeCompl_iff.mp hx) (Ideal.pow_le_self he hxe)
   have h := IsLocalization.under_map_of_isPrimary_disjoint M.primeCompl
@@ -59,10 +59,6 @@ theorem ringKrullDim_localization_mvPolynomial (M : Ideal (MvPolynomial (Fin n) 
   have h := IsLocalization.AtPrime.ringKrullDim_eq_height M (Localization.AtPrime M)
   rw [height_isMaximal_mvPolynomial] at h
   rw [h]
-  all_goals first
-    | rfl
-    | norm_cast
-    | simp
 
 /-- Let `F ∈ M` be nonzero. Then the image of `F` in the localization at `M` is a nonzero element of the maximal ideal. -/
 theorem algebraMap_mem_maximalIdeal_and_ne_zero (M : Ideal (MvPolynomial (Fin n) k))
@@ -92,6 +88,16 @@ theorem ringKrullDim_quotient_localization_mvPolynomial_three
     ringKrullDim (Localization.AtPrime M ⧸
       span {algebraMap (MvPolynomial (Fin 3) k) (Localization.AtPrime M) F}) = 2 := by
   have h := ringKrullDim_quotient_localization_mvPolynomial_add_one M hF h0
+  have hne : span {algebraMap (MvPolynomial (Fin 3) k) (Localization.AtPrime M) F} ≠ ⊤ := by
+    rw [Ne, Ideal.span_singleton_eq_top]
+    exact mem_nonunits_iff.mp
+      ((IsLocalRing.mem_maximalIdeal _).mp (algebraMap_mem_maximalIdeal_and_ne_zero M hF h0).1)
+  haveI : Nontrivial (Localization.AtPrime M ⧸
+      span {algebraMap (MvPolynomial (Fin 3) k) (Localization.AtPrime M) F}) :=
+    Ideal.Quotient.nontrivial_iff.mpr hne
+  haveI : IsLocalRing (Localization.AtPrime M ⧸
+      span {algebraMap (MvPolynomial (Fin 3) k) (Localization.AtPrime M) F}) :=
+    .of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
   obtain ⟨m, hm⟩ := exists_ringKrullDim_eq_natCast (Localization.AtPrime M ⧸
     span {algebraMap (MvPolynomial (Fin 3) k) (Localization.AtPrime M) F})
   rw [hm] at h ⊢
