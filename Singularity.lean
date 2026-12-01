@@ -310,6 +310,7 @@ import Singularity.Valuation.LexMonomialValuation
 import Singularity.Valuation.MonomialNegativeWeights
 import Singularity.Valuation.LocalUniformizationTrdegTwo
 import Singularity.Valuation.DegreePSteps
+import Singularity.Valuation.InseparableStepEquation
 import Singularity.Valuation.EtaleRegular
 import Singularity.Valuation.EtaleGenerator
 import Singularity.Valuation.EtaleGeneratorExistence

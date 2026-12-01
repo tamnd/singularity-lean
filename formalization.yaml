@@ -1160,6 +1160,42 @@ status:
       kind: theorem
       status: proved
       note: Lemma 2.3.1 of Volume 6 of the handbook for R = k[x, y, w].
+    - name: Singularity.exists_adjoin_eq_top_of_finrank_eq_prime
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A purely inseparable extension of degree p is K(θ) with θ ^ p = a in K, θ in the extension of the valuation and minimal polynomial X ^ p - a.'
+    - name: Singularity.adjoin_simple_algebraMap_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Multiplication of the generator by a nonzero element of K does not change the field.'
+    - name: Singularity.exists_mul_pow_eq_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If c ^ p = x / y with x and y in S, then (y c) ^ p = y ^ (p - 1) x is in S. This clears the denominators of the equation.'
+    - name: Singularity.exists_X_pow_sub_C_model
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The extension is K(θ) with θ in the extension of the valuation and θ ^ p = b in a given domain S in V with fraction field K.'
+    - name: Singularity.exists_algebraMap_eq_of_isIntegral_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If c is integral over the integrally closed domain S and c ^ p = a is in K, then a is in S.'
+    - name: Singularity.eq_X_pow_sub_C_of_monic
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Each monic equation of degree p of a p-th root c of a, with c not in K, is X ^ p - a.'
+    - name: Singularity.eq_X_pow_add_C_of_aeval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Each monic equation of degree p over S of a p-th root c of a is z ^ p + g with g in S and g = -a. So it is in case 1 of Theorem 1.2.6.'
+    - name: Singularity.exists_pow_eq_sum_pow_mul_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If θ ^ p = f, each y in K[θ] has y ^ p equal to a sum of a_i ^ p f ^ i over i < p.'
+    - name: Singularity.eq_sum_pow_mul_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If θ ^ p = f and y in K(θ) has y ^ p = g in K, then g is in K ^ p [f].'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
