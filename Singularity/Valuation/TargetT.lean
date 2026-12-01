@@ -38,7 +38,7 @@ The statements are definitions of type `Prop`. They are not axioms, and the libr
 * `Singularity.TargetT.exists_linear_coeff_ne_zero_of_not_dvd`: the case `p ∤ e` of Lemma 3.21.13.
 * `Singularity.TargetT.example_3_21_14_identity`: the identity behind Example 3.21.14.
 * `Singularity.TargetT.hermitian_pow_identity` and `Singularity.TargetT.hermitian_sum_identity`: the identity behind Example 3.21.10.
-* `Singularity.TargetT.exists_minimal_subset`, `Singularity.TargetT.prod_pow_blowup` and `Singularity.TargetT.remainder_sum_lt`: the combinatorial core of [Cut09, Lemma 14.3] (Lemma 3.68.2 of the handbook).
+* `Singularity.TargetT.exists_minimal_subset`, `Singularity.TargetT.prod_pow_blowup` and `Singularity.TargetT.remainder_sum_lt`: the combinatorial core of [Cut09, Lemma 14.3] (Lemma 3.69.2 of the handbook).
 
 ## The proof
 
@@ -52,13 +52,13 @@ This file does not prove Theorem 3.21.7. The hypotheses of `JungLocalUniformizat
 
 The definitions differ from the handbook in these points.
 
-* `LocalMonomializationInDim` asks for an affine model `A` that contains a given finite set `s ⊆ V`, not for a sequence of local blowups. It asks this for each valuation ring that contains `k` and each finite set, so it contains local uniformization of `k(x_1, ..., x_n)` for finite sets, and it is stronger than what the proof of Theorem 3.21.7 needs. The proof uses only valuations with residue field `k` and the set `{x_1, ..., x_n, f}` (Definition 3.68.1 of the handbook). Its proof from `Emb(P^n)` needs, besides Lemma 3.21.2, the monomial blowups of Zariski and composite valuations.
+* `LocalMonomializationInDim` asks for an affine model `A` that contains a given finite set `s ⊆ V`, not for a sequence of local blowups. It asks this for each valuation ring that contains `k` and each finite set, so it contains local uniformization of `k(x_1, ..., x_n)` for finite sets, and it is stronger than what the proof of Theorem 3.21.7 needs. The proof uses only valuations with residue field `k` and the set `{x_1, ..., x_n, f}` (Definition 3.69.1 of the handbook). Its proof from `Emb(P^n)` needs, besides Lemma 3.21.2, the monomial blowups of Zariski and composite valuations.
 * `AlbaneseBoundInDim` asks for a complete normal model, not a projective one, and bounds the multiplicity at closed points. The proof uses only the local ring at the center of the valuation.
 * `PatchingZariskiInDim` and `ResolutionAlgClosedInDim` cover the varieties of dimension at most `n`, not only dimension `n`. In dimension at most 3 the conclusion is a theorem of Cossart and Piltant.
 
 ## References
 
-* Volume 9, Sections 3.21, 3.24 and 3.68 of the handbook.
+* Volume 9, Sections 3.21, 3.24 and 3.69 of the handbook.
 * [Cut09] S. D. Cutkosky, *Resolution of singularities for 3-folds in positive characteristic*, Amer. J. Math. 131 (2009).
 * [ZS60] O. Zariski and P. Samuel, *Commutative algebra*, Volume II, 1960.
 -/

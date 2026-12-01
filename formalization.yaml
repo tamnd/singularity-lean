@@ -10013,7 +10013,7 @@ status:
     - name: Singularity.TargetT.LocalMonomializationInDim
       kind: statement
       status: open
-      note: 'Volume 9, Lemma 3.21.2 and Section 3.68 of the handbook, the local form of Emb(P^n). Along a valuation of k(x_1, ..., x_n), a nonzero element is a unit times a monomial in a regular system of parameters of the local ring at the center on an affine model. This is a definition of a proposition, not an axiom. It is open for n equal to 4.'
+      note: 'Volume 9, Lemma 3.21.2 and Section 3.69 of the handbook, the local form of Emb(P^n). Along a valuation of k(x_1, ..., x_n), a nonzero element is a unit times a monomial in a regular system of parameters of the local ring at the center on an affine model. This is a definition of a proposition, not an axiom. It is open for n equal to 4.'
     - name: Singularity.TargetT.AlbaneseBoundInDim
       kind: statement
       status: known
@@ -10037,7 +10037,7 @@ status:
     - name: Singularity.TargetT.JungLocalUniformizationFour
       kind: statement
       status: known
-      note: 'Volume 9, Theorem 3.21.7 of the handbook, Cutkosky, Theorem 14.4, in dimension 4. For p > 24, the reduction parameters, the bound of Albanese, the lemma of Abhyankar and the local form of Emb(P^4) give weak local uniformization in dimension 4. The handbook proves it from cited theorems (Section 3.68 lists them). This is a definition of a proposition. The package does not prove it.'
+      note: 'Volume 9, Theorem 3.21.7 of the handbook, Cutkosky, Theorem 14.4, in dimension 4. For p > 24, the reduction parameters, the bound of Albanese, the lemma of Abhyankar and the local form of Emb(P^4) give weak local uniformization in dimension 4. The handbook proves it from cited theorems (Section 3.69 lists them). This is a definition of a proposition. The package does not prove it.'
     - name: Singularity.TargetT.resolutionAlgClosedInDim_of_resolutionInDim
       kind: theorem
       status: proved
@@ -10081,12 +10081,12 @@ status:
     - name: Singularity.TargetT.exists_minimal_subset
       kind: theorem
       status: proved
-      note: 'Volume 9, Lemma 3.68.2 of the handbook, the choice of a minimal set T with a sum of remainders at least e.'
+      note: 'Volume 9, Lemma 3.69.2 of the handbook, the choice of a minimal set T with a sum of remainders at least e.'
     - name: Singularity.TargetT.prod_pow_blowup
       kind: theorem
       status: proved
-      note: 'Volume 9, Lemma 3.68.2 of the handbook, the monomial in the chart of y_j of the blowup of the ideal of the y_i with i in T.'
+      note: 'Volume 9, Lemma 3.69.2 of the handbook, the monomial in the chart of y_j of the blowup of the ideal of the y_i with i in T.'
     - name: Singularity.TargetT.remainder_sum_lt
       kind: theorem
       status: proved
-      note: 'Volume 9, Lemma 3.68.2 of the handbook (Cutkosky, Lemma 14.3). The sum of the remainders modulo e of the exponents goes down after the blowup along a minimal set.'
+      note: 'Volume 9, Lemma 3.69.2 of the handbook (Cutkosky, Lemma 14.3). The sum of the remainders modulo e of the exponents goes down after the blowup along a minimal set.'
