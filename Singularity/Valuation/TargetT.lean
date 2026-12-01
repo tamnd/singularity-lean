@@ -34,7 +34,7 @@ The statements are definitions of type `Prop`. They are not axioms, and the libr
 * `Singularity.TargetT.resolution_of_jung_four`: Corollary 3.21.9. Theorem 3.21.7, its inputs and Conjecture 3.21.8 give resolution of 4-folds for `p > 24`.
 * `Singularity.TargetT.regularModification_of_jung_four`: Theorem 3.21.7 and Theorem 3.24.4 with `Fund_4` give `Res_4^pr` for `p > 24`.
 * `Singularity.TargetT.coeff_single_hasseDeriv`: the coefficient of `x_j` in `D^α F` is `(α_j + 1) c_(α + e_j)`.
-* `Singularity.TargetT.exists_linear_coeff_ne_zero_iff`: Lemma 3.21.13 for one homogeneous form. Some `D^α F` with `|α| = e - 1` has a nonzero linear part if and only if `F` is not a polynomial in the `x_i^p`.
+* `Singularity.TargetT.exists_linear_coeff_ne_zero_iff`: Lemma 3.21.13 for one homogeneous form, for polynomials (not power series). Some `D^α F` with `|α| = e - 1` has a nonzero linear part if and only if `F` is not a polynomial in the `x_i^p`.
 * `Singularity.TargetT.exists_linear_coeff_ne_zero_of_not_dvd`: the case `p ∤ e` of Lemma 3.21.13.
 * `Singularity.TargetT.example_3_21_14_identity`: the identity behind Example 3.21.14.
 * `Singularity.TargetT.hermitian_pow_identity` and `Singularity.TargetT.hermitian_sum_identity`: the identity behind Example 3.21.10.
@@ -48,11 +48,11 @@ For Lemma 14.3, let `ā_i` be `a_i` modulo `e`. If `∑ ā_i ≥ e`, take a set 
 
 ## What is not proved
 
-This file does not prove Theorem 3.21.7. The proof in the handbook also uses facts of commutative algebra that the statement does not list, because they hold without hypotheses: the multiplicity in finite extensions [ZS60, VIII.10, Theorem 24], the normality of the completion of an excellent normal local ring, the subspace theorem of Zariski, the integral closure of a complete local domain, the fundamental inequality and composite valuations. Lemma 3.21.2, Lemma 3.21.6 and Example 3.21.10 are not in Lean beyond the identities above. The geometric part of Lemma 14.3 (the regular system of parameters after a blowup) is not in Lean.
+This file does not prove Theorem 3.21.7. The hypotheses of `JungLocalUniformizationFour` are the inputs that Section 3.21 of the handbook names as hypotheses (3.21.3 and 3.21.4), the reduction parameters of [Cut09, Theorem 4.1] and `LocalMonomializationInDim`. Some of them are theorems, but their proofs are long and not in Mathlib. The proof in the handbook also uses standard facts of commutative algebra that the statement does not list: the multiplicity in finite extensions [ZS60, VIII.10, Theorem 24], the theorem of Nagata on multiplicity 1, the normality of the completion of an excellent normal local ring, the subspace theorem of Zariski, the integral closure of a complete local domain, the fundamental inequality, the discriminant criterion for étale algebras, the finiteness of the integral closure with Zariski's Main Theorem, Hensel's lemma, the multiplicity of a hypersurface and composite valuations. Lemma 3.21.2, Lemma 3.21.6 and Example 3.21.10 are not in Lean beyond the identities above. The geometric part of Lemma 14.3 (the regular system of parameters after a blowup) is not in Lean.
 
 The definitions differ from the handbook in these points.
 
-* `LocalMonomializationInDim` asks for an affine model `A` that contains a given finite set `s ⊆ V`, not for a sequence of local blowups. The proof of Theorem 3.21.7 needs only this form (Section 3.68 of the handbook).
+* `LocalMonomializationInDim` asks for an affine model `A` that contains a given finite set `s ⊆ V`, not for a sequence of local blowups. It asks this for each valuation ring that contains `k` and each finite set, so it contains local uniformization of `k(x_1, ..., x_n)` for finite sets, and it is stronger than what the proof of Theorem 3.21.7 needs. The proof uses only valuations with residue field `k` and the set `{x_1, ..., x_n, f}` (Definition 3.68.1 of the handbook). Its proof from `Emb(P^n)` needs, besides Lemma 3.21.2, the monomial blowups of Zariski and composite valuations.
 * `AlbaneseBoundInDim` asks for a complete normal model, not a projective one, and bounds the multiplicity at closed points. The proof uses only the local ring at the center of the valuation.
 * `PatchingZariskiInDim` and `ResolutionAlgClosedInDim` cover the varieties of dimension at most `n`, not only dimension `n`. In dimension at most 3 the conclusion is a theorem of Cossart and Piltant.
 
