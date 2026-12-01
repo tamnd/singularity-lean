@@ -404,6 +404,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 5, Theorem 2.2.1 of the handbook, the full choice of the subfield K_0 = k(x, y) under the hypothesis of localUniformization_abhyankar. The values of the x_i are a basis of the value group (e = 1), the residues of the y_j are a separating transcendence basis, the residues of K_0 in V lie in k(y residues), and the restriction to K_0 is monomial over k(y). The defect and the splitting of K over K_0 are not treated.'
+    - name: Singularity.isSeparable_of_forall_mem_range
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Theorem 2.2.1 of the handbook, a step of algebra. If L is separable over a subfield E, and each element of E is in the image of a field F, then L is separable over F.'
+    - name: Singularity.adjoin_residue_subset_range_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Theorem 2.2.1 of the handbook. If v extends v_0 of K_0 and y_1, ..., y_t in V lie in K_0, then k(y residues) lies in the image of the residue field of v_0.'
+    - name: Singularity.range_algebraMap_residueField_eq_adjoin_residue
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Theorem 2.2.1 of the handbook. If moreover the residues of K_0 in V lie in k(y residues), then the residue field of v_0 is k(y residues).'
+    - name: Singularity.isSeparable_residueField_of_isSeparable_adjoin_residue
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Theorem 2.2.1 of the handbook. If the residue field of v is separable over k(y residues) and the y_j lie in K_0, then it is separable over the residue field of v_0, as an algebra over it.'
+    - name: Singularity.IsAbhyankarValuation.exists_isSeparable_residueField_comap
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Theorem 2.2.1 of the handbook, the choice of K_0 = k(x, y) in the form of hasLocalUniformization_of_isAbhyankarValuation_of_finrank_residueField_eq. For each v_0 of K_0 that v extends, the residue field of v is separable over the residue field of v_0, which is k(y residues), and the degree condition gives local uniformization. The degree condition (defect 1 and one extension) is not proved.'
     - name: Singularity.finite_quotient_of_valuation_mem
       kind: theorem
       status: proved
