@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Fixed
+
+- Fix the build of main. In `Singularity/Algebra/RationalPointRegular.lean` and `Singularity/Algebra/AnSurfaceRegular.lean` the singleton sets `span {algebraMap ...}` that span several lines are written `span {(algebraMap ...)}`, so that they no longer parse as set-builder notation. The fixes of `Singularity/Algebra/SurfacePointRegular.lean` and `Singularity/Valuation/FullNormalizationExamples.lean` are in #519.
+
 ### Added
 
 - Prove the first step of the approximation theorem for incomparable valuation rings, for each rank, in `Singularity/Valuation/ApproximationIncomparable.lean`. If a valuation ring $A$ of $K$ is incomparable with each ring of a finite set $s$, there is $x$ with $v_A(x) > 0$ and $v_B(x) < 0$ for each $B \in s$ (`ValuationSubring.exists_valuation_lt_one_forall_one_lt`), and $z$ with $v_A(z - 1) > 0$ and $v_B(z) > 0$ (`ValuationSubring.exists_valuation_sub_one_lt_one_forall_lt_one`). This proves Volume 3, Lemma 3.1.5 (1) for each rank, also for distinct extensions of a valuation (`ValuationSubring.exists_one_lt_valuation_forall_lt_one_of_comap_eq`), and Lemma 3.1.5 (2) with archimedean value groups without a hypothesis on $x$ (`ValuationSubring.exists_approx_one_of_comap_eq`). The approximation with arbitrary precision in higher rank and Theorem 3.1.2 for $g \ge 2$ are not proved.
