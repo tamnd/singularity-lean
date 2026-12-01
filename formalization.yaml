@@ -1688,6 +1688,66 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 9, Proposition 4.6.2, Step 5 of the handbook, the shift of the distance. For z not 0 in a subfield S, z^(-1) T is at a distance less than r from S if and only if T is at a distance less than r w(z) from S.'
+    - name: Singularity.relfinrank_sup_eq_finrank_of_coprime
+      kind: theorem
+      status: proved
+      note: 'If L and N' are finite over N with coprime degrees, then [L N' : N'] = [L : N]. Stage A6 of the proof of Target T1, Level 5 of the Lean plan.'
+    - name: Singularity.isGalois_isPGroup_of_fixedField_le
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.9 of the proof of Target T1. Let M/N be finite Galois with M N' = Omega, and let the fixed field of a p-subgroup of Gal(M/N) lie in N'. Then Omega/N' is finite Galois and its Galois group is a p-group.'
+    - name: Singularity.exists_artinSchreier_tower_sup
+      kind: theorem
+      status: proved
+      note: 'If Omega/N' is finite Galois with a p-group as Galois group, in characteristic p, then L N' is the top of a tower of Artin-Schreier steps over N' for each intermediate field L.'
+    - name: Singularity.finrank_fixedField_eq_index
+      kind: theorem
+      status: proved
+      note: 'For a finite Galois extension M/N and a subgroup H of Gal(M/N), the degree of the fixed field of H over N is the index of H.'
+    - name: Singularity.exists_artinSchreier_tower_sylow
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, let M/N be finite Galois and [L : N] = p ^ a. Over the fixed field E of a Sylow p-subgroup, [E : N] is prime to p, Gal(M/E) is a p-group, [L E : E] = p ^ a, and L E is the top of a tower of Artin-Schreier steps. No valuation is used. This does not suffice for Target T1.'
+    - name: Singularity.isPGroup_of_forall_orderOf_prime
+      kind: theorem
+      status: proved
+      note: 'A finite group whose elements of prime order all have order p is a p-group, by the theorem of Cauchy.'
+    - name: Singularity.not_dvd_index_ker
+      kind: theorem
+      status: proved
+      note: 'If chi is a homomorphism from a finite group to a group without elements of order p, then p does not divide the index of the kernel of chi.'
+    - name: Singularity.units_eq_one_of_pow_eq_one
+      kind: theorem
+      status: proved
+      note: 'In a field of characteristic p, a unit x with x ^ p = 1 is 1.'
+    - name: Singularity.exists_eigenvector_of_orderOf_eq_prime
+      kind: theorem
+      status: proved
+      note: 'An algebra automorphism of prime order l has an eigenvector whose eigenvalue is a primitive l-th root of unity, if the base field has one and l is a unit in it. The proof uses the resolvents.'
+    - name: Singularity.isPGroup_of_forall_ne_smul
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.1 of the proof of Target T1, the kernel. In characteristic p, with the roots of unity of prime order l different from p in the base, a finite group of automorphisms in which no element moves a nonzero z by such a root of unity is a p-group.'
+    - name: Singularity.finrank_fixedField_ker_coprime
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.1 of the proof of Target T1, the quotient. If chi takes values in a group without elements of order p, the degree of the fixed field of the kernel of chi is prime to p.'
+    - name: Singularity.TamePartAbsorbed
+      kind: definition
+      status: proved
+      note: 'The valuation input of stage A6 of the proof of Target T1: some p-subgroup of Gal(M/N) has its fixed field in N'. It is discharged by the ramification character (Lemma A6.1, I2 and I7), Kummer theory and Hensel's lemma (Lemmas A6.2 and A6.3). These are not proved.'
+    - name: Singularity.tamePartAbsorbed_of_character
+      kind: theorem
+      status: proved
+      note: 'TamePartAbsorbed from a character of Gal(M/N) whose kernel moves no nonzero element by a root of unity of prime order different from p, and whose kernel has its fixed field in N'.'
+    - name: Singularity.exists_artinSchreier_tower_of_tamePartAbsorbed
+      kind: theorem
+      status: proved
+      note: 'Stage A6 of the proof of Target T1. In characteristic p, from TamePartAbsorbed, M N' = Omega, [L : N] = p ^ a and [N' : N] prime to p: Omega/N' is finite Galois with a p-group, [L N' : N'] = p ^ a, and L N' is the top of a tower of Artin-Schreier steps over N'. TamePartAbsorbed is a hypothesis. This does not prove Target T1.'
+    - name: Singularity.artinSchreier_tower_induction_of_tamePartAbsorbed
+      kind: theorem
+      status: proved
+      note: 'The induction along the tower over N' after the tame base change. TamePartAbsorbed and the passage along one step are hypotheses. This does not prove Target T1.'
     - name: Singularity.finiteDimensional_residueField_and_finrank_le
       kind: theorem
       status: proved
