@@ -380,6 +380,30 @@ status:
       kind: theorem
       status: proved
       note: The value group of an Abhyankar valuation with rational rank r has a basis over the integers with r elements.
+    - name: Singularity.exists_valuation_eq_laurentMonomial_of_basis
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Theorem 2.2.1 of the handbook, the choice of the subfield. If the values of x_1, ..., x_r are a basis of the value group, then each nonzero element of K has the value of a Laurent monomial in the x_i.'
+    - name: Singularity.IsAbhyankarValuation.exists_laurentMonomial_basis
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Theorem 2.2.1 of the handbook, the choice of the subfield. For an Abhyankar valuation with rational rank r there are nonzero x_1, ..., x_r in K whose values are a basis of the value group.'
+    - name: Singularity.IsAbhyankarValuation.exists_basis_isMonomialValuation_comap
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Theorem 2.2.1 of the handbook, the choice of the subfield. For given y_1, ..., y_t in V with algebraically independent residues, there are x_1, ..., x_r with values a basis of the value group such that K_0 = k(x, y) has all the properties of the choice, and each value of K is a value of K_0, so e = 1.'
+    - name: Singularity.IsAbhyankarValuation.exists_isMonomialValuation_comap_basis
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Theorem 2.2.1 of the handbook, the choice of the subfield with a basis of values. This is IsAbhyankarValuation.exists_isMonomialValuation_comap with the values of the x_i a basis of the value group, so the value group of the restriction to K_0 is the whole value group.'
+    - name: Singularity.IsAbhyankarValuation.exists_isSeparable_residue
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Theorem 2.2.1 of the handbook, the choice of y. If the residue field of an Abhyankar valuation is separably generated over k, there are y_1, ..., y_t in V whose residues are a separating transcendence basis of the residue field over k.'
+    - name: Singularity.IsAbhyankarValuation.exists_isMonomialValuation_comap_of_isSeparablyGenerated
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Theorem 2.2.1 of the handbook, the full choice of the subfield K_0 = k(x, y) under the hypothesis of localUniformization_abhyankar. The values of the x_i are a basis of the value group (e = 1), the residues of the y_j are a separating transcendence basis, the residues of K_0 in V lie in k(y residues), and the restriction to K_0 is monomial over k(y). The defect and the splitting of K over K_0 are not treated.'
     - name: Singularity.finite_quotient_of_valuation_mem
       kind: theorem
       status: proved
