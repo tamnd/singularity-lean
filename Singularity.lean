@@ -460,6 +460,8 @@ import Singularity.Valuation.PurelyInseparableStepStatement
 import Singularity.Valuation.PropertyM
 import Singularity.Valuation.TranscendenceDefectTwo
 import Singularity.Valuation.KrasnerValuation
+import Singularity.Valuation.T1HenselInvariance
+import Singularity.Valuation.T1SwapHensel
 import Singularity.Algebra.PerfectOfFinite
 import Singularity.Algebra.SeparableOfFrobenius
 import Singularity.Valuation.HenselianUnitRoots
