@@ -6,7 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Fixed
 
-- Fix the build of main. `Singularity/Valuation/FullNormalizationExamples.lean` now imports `Mathlib.Algebra.CharP.Two` for `CharTwo.sub_eq_add`, and `ringKrullDim_localization_mvPolynomial` in `Singularity/Algebra/SurfacePointRegular.lean` closes the remaining cast goal with `rfl`. In `Singularity/Algebra/RationalPointRegular.lean` the singleton sets `span {algebraMap ...}` that span several lines are written `span {(algebraMap ...)}`, so that they no longer parse as set-builder notation.
+- Fix the build of main. `Singularity/Valuation/FullNormalizationExamples.lean` now imports `Mathlib.Algebra.CharP.Two` for `CharTwo.sub_eq_add`, and `ringKrullDim_localization_mvPolynomial` in `Singularity/Algebra/SurfacePointRegular.lean` closes the remaining cast goal with `rfl`. In `Singularity/Algebra/RationalPointRegular.lean` and `Singularity/Algebra/AnSurfaceRegular.lean` the singleton sets `span {algebraMap ...}` that span several lines are written `span {(algebraMap ...)}`, so that they no longer parse as set-builder notation.
 
 ### Added
 
