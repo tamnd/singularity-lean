@@ -5437,6 +5437,50 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Lemma 3.1.5 (2) of the handbook. Part (1) of the lemma is a hypothesis: the element x with w_i(x) > 1 and w_j(x) < 1.'
+    - name: Singularity.valuation_one_add_of_one_lt
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 3.1.5 of the handbook, a step. If 1 < v(y), then v(1 + y) = v(y).'
+    - name: Singularity.ValuationSubring.exists_valuation_lt_one_one_lt_of_not_le
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 3.1.5 (1) of the handbook, the case of two rings. Two incomparable valuation rings A and B give x with v_A(x) < 1 and 1 < v_B(x).'
+    - name: Singularity.ValuationSubring.exists_valuation_one_add_eq_one
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 3.1.5 (1) of the handbook, a step. The element y can be changed so that 1 + y is a unit of a given ring B.'
+    - name: Singularity.ValuationSubring.exists_valuation_lt_one_forall_one_lt
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 3.1.5 (1) of the handbook, for each rank. If A is incomparable with each ring of a finite set s, there is x with v_A(x) < 1 and 1 < v_B(x) for each B in s.'
+    - name: Singularity.ValuationSubring.exists_valuation_sub_one_lt_one_forall_lt_one
+      kind: theorem
+      status: proved
+      note: 'Volume 3, the approximation theorem for incomparable valuation rings, first form. There is z with v_A(z - 1) < 1 and v_B(z) < 1 for each B in s.'
+    - name: Singularity.ValuationSubring.exists_one_lt_valuation_forall_lt_one
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 3.1.5 (1) of the handbook, for a finite family of pairwise incomparable valuation rings of each rank.'
+    - name: Singularity.ValuationSubring.exists_valuation_sub_one_lt_one_forall_ne
+      kind: theorem
+      status: proved
+      note: 'Volume 3, the approximation theorem for incomparable valuation rings, first form, for a finite family.'
+    - name: Singularity.ValuationSubring.exists_approx_one_of_not_le
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 3.1.5 (2) of the handbook, for pairwise incomparable valuation rings with archimedean value groups. No hypothesis on x is left.'
+    - name: Singularity.ValuationSubring.eq_of_le_of_forall_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 3.1.1 of the handbook, for a family. Distinct extensions to an algebraic extension are pairwise incomparable.'
+    - name: Singularity.ValuationSubring.exists_one_lt_valuation_forall_lt_one_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 3.1.5 (1) of the handbook, for distinct extensions of a valuation to an algebraic extension, of each rank.'
+    - name: Singularity.ValuationSubring.exists_approx_one_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 3.1.5 (2) of the handbook, for distinct extensions of a valuation to an algebraic extension with archimedean value groups.'
     - name: Singularity.ZariskiRiemann.mem_closure_singleton_iff
       kind: theorem
       status: proved
