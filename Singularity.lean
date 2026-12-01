@@ -257,6 +257,7 @@ import Singularity.Example.ThreefoldPolyhedronExamples
 import Singularity.Example.ThreefoldInvariantExamples
 import Singularity.Example.CleanBlowupExamples
 import Singularity.Example.CleanBlowupExample436
+import Singularity.Example.CleanBlowupOmega
 import Singularity.Fidelity.Embedded
 import Singularity.Fidelity.LocalUniformization
 import Singularity.Fidelity.Fundamental

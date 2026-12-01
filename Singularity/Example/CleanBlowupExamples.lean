@@ -31,9 +31,9 @@ What the file proves for Example 4.3.5: for each of the four charts at the origi
 `π(F) = x_j^2 F'_j` with the polynomial `F'_j` of the table, the order of `F'_j`, its residual
 factor for `E' = E`, and `ε(x')`. The new divisor at the origin of each chart is `E`.
 
-What is not proved: the invariants `ω` and `ι` (the module `CossartPiltantOmega` is not used
-here), the appeal to Lemma 2.3.3 and Lemma 4.3.1, condition (E) as a property of the triple
-`(S, h, E)`, and the blowups as schemes. The series ring is replaced by the polynomial ring.
+The invariants `ω` and `ι` of these examples are in `Singularity/Example/CleanBlowupOmega.lean`.
+What is not proved: the appeal to Lemma 2.3.3 and Lemma 4.3.1, condition (E) as a property of the
+triple `(S, h, E)`, and the blowups as schemes. The series ring is replaced by the polynomial ring.
 -/
 
 open MvPolynomial Finsupp
