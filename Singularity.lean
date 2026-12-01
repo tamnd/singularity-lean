@@ -314,6 +314,7 @@ import Singularity.Valuation.LocalUniformizationTrdegTwo
 import Singularity.Valuation.DegreePSteps
 import Singularity.Valuation.InseparableStepEquation
 import Singularity.Valuation.InseparableStepClean
+import Singularity.Valuation.InseparableStepChart
 import Singularity.Valuation.T1TieAdditive
 import Singularity.Valuation.T1TieUniformGain
 import Singularity.Valuation.T1TieTheorem
