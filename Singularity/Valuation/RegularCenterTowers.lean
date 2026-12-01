@@ -164,7 +164,7 @@ variable (p n : ℕ) [hp : Fact p.Prime] {k : Type v} [Field k] [CharP k p]
 attribute [local instance] isScalarTower_intermediateField
 
 /-- If `K → L` is bijective, a regular centre of `W ∩ K` that contains `S` gives a regular centre of `W` that contains the image of `S`. -/
-private theorem hasRegularCenter_of_bot_eq_top {K L : Type*} [Field K] [Field L] [Algebra k K]
+theorem hasRegularCenter_of_bot_eq_top {K L : Type*} [Field K] [Field L] [Algebra k K]
     [Algebra k L] [Algebra K L] [IsScalarTower k K L] (hbot : (⊥ : IntermediateField K L) = ⊤)
     (W : ValuationSubring L) {S : Set K} (h : HasRegularCenter k (W.comap (algebraMap K L)) S) :
     HasRegularCenter k W (algebraMap K L '' S) := by
@@ -364,7 +364,7 @@ end Frobenius
 section Reduction
 
 /-- Let `K` be finitely generated over `k` as a field, and let `F` be an intermediate field of `K/k` such that `K/F` is integral. Then `K/F` is finite. -/
-private theorem finiteDimensional_of_isFunctionField {k K : Type*} [Field k] [Field K]
+theorem finiteDimensional_of_isFunctionField {k K : Type*} [Field k] [Field K]
     [Algebra k K] (hK : IsFunctionField k K) (F : IntermediateField k K)
     [Algebra.IsIntegral F K] : FiniteDimensional F K := by
   obtain ⟨t, ht⟩ := hK
