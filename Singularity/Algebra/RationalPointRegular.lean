@@ -129,9 +129,9 @@ variable (p : ℕ) [CharP k p]
 theorem isRegularLocalRing_purelyInseparable_iff (hp : p ≠ 0) (G : MvPolynomial σ k) (x : σ → k)
     (c : k) (hc : c ^ p = eval x G) :
     IsRegularLocalRing (Localization.AtPrime (pointIdeal (fun o : Option σ => o.elim c x)) ⧸
-      span {algebraMap (MvPolynomial (Option σ) k)
+      span {(algebraMap (MvPolynomial (Option σ) k)
         (Localization.AtPrime (pointIdeal (fun o : Option σ => o.elim c x)))
-        (X none ^ p - rename Option.some G)}) ↔
+        (X none ^ p - rename Option.some G))}) ↔
       ∃ i, eval x (pderiv i G) ≠ 0 := by
   have hev : eval (fun o : Option σ => o.elim c x) (X none ^ p - rename Option.some G) = 0 := by
     rw [map_sub, map_pow, eval_X, eval_rename]
@@ -148,9 +148,9 @@ theorem isRegularLocalRing_purelyInseparable_iff_fin_two (hp : p ≠ 0) (G : MvP
     (a b c : k) (hc : c ^ p = eval ![a, b] G) :
     IsRegularLocalRing
       (Localization.AtPrime (pointIdeal (fun o : Option (Fin 2) => o.elim c ![a, b])) ⧸
-        span {algebraMap (MvPolynomial (Option (Fin 2)) k)
+        span {(algebraMap (MvPolynomial (Option (Fin 2)) k)
           (Localization.AtPrime (pointIdeal (fun o : Option (Fin 2) => o.elim c ![a, b])))
-          (X none ^ p - rename Option.some G)}) ↔
+          (X none ^ p - rename Option.some G))}) ↔
       eval ![a, b] (pderiv 0 G) ≠ 0 ∨ eval ![a, b] (pderiv 1 G) ≠ 0 := by
   rw [isRegularLocalRing_purelyInseparable_iff p hp G ![a, b] c hc, Fin.exists_fin_two]
 
@@ -171,10 +171,10 @@ theorem isRegularLocalRing_exampleTwoThreeFive_iff (hp : p ≠ 0) (a b c : k)
     (hc : c ^ p = a ^ (p + 1) + b ^ (p + 1)) :
     IsRegularLocalRing
       (Localization.AtPrime (pointIdeal (fun o : Option (Fin 2) => o.elim c ![a, b])) ⧸
-        span {algebraMap (MvPolynomial (Option (Fin 2)) k)
+        span {(algebraMap (MvPolynomial (Option (Fin 2)) k)
           (Localization.AtPrime (pointIdeal (fun o : Option (Fin 2) => o.elim c ![a, b])))
           (X none ^ p - rename Option.some
-            (X 0 ^ (p + 1) + X 1 ^ (p + 1) : MvPolynomial (Fin 2) k))}) ↔
+            (X 0 ^ (p + 1) + X 1 ^ (p + 1) : MvPolynomial (Fin 2) k)))}) ↔
       a ≠ 0 ∨ b ≠ 0 := by
   have hc' : c ^ p = eval ![a, b] (X 0 ^ (p + 1) + X 1 ^ (p + 1) : MvPolynomial (Fin 2) k) := by
     rw [map_add, map_pow, map_pow, eval_X, eval_X]
