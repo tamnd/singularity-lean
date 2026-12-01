@@ -317,6 +317,7 @@ import Singularity.Valuation.T1TieUniformGain
 import Singularity.Valuation.T1TieTheorem
 import Singularity.Valuation.GradedPBasis
 import Singularity.Valuation.ArtinSchreierTruncation
+import Singularity.Valuation.T1TieObstruction
 import Singularity.Valuation.EtaleRegular
 import Singularity.Valuation.EtaleGenerator
 import Singularity.Valuation.EtaleGeneratorExistence
