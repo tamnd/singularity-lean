@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the extension of a valuation to a $p$-th root, in `Singularity/Valuation/PthRootExtension.lean`. Let $\theta^p = f \in K$ in characteristic $p$. Each $y \in K[\theta]$ has $y^p \in K$, so $v$ has at most one extension $w$ to $L = K[\theta]$, and $w(y)^p$ is a value of $v$. If the residue field of $v$ is perfect, the residue field does not grow, with no hypothesis on a best approximation. In rank one the index of the value groups is $1$ or $p$, and it is $p$ if and only if $\delta(f)$ is a maximum. This is Volume 5, Lemma 4.6.1, part 2 (the uniqueness), Lemma 4.6.4 and Corollary 4.6.7, part 1, of the handbook in multiplicative notation. The existence of $w$ and the defect statement of Corollary 4.6.7, part 2, are not proved.
+
 ## 0.4.103 - 2026-12-01
 
 ### Added

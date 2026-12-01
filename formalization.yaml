@@ -4621,6 +4621,46 @@ status:
       kind: theorem
       status: proved
       note: "Volume 5, Section 4.6, Theorem 4.6.6, the case where delta(f) is a maximum, the residue field in an elementary form. Each y in K[theta] with w(y) <= 1 has r in K with v(r) <= 1 and w(y - r) < 1."
+    - name: Singularity.exists_pow_eq_algebraMap_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 4.6.1 of the handbook. If theta^p = f is in K, then each y in K[theta] has y^p in K.'
+    - name: Singularity.valuation_eq_of_pow_eq_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 4.6.1 of the handbook. Two valuations of L that extend v have the same value at each y with y^p in K.'
+    - name: Singularity.valuation_eq_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 4.6.1 of the handbook. Two valuations of L that extend v agree on K[theta] when theta^p is in K.'
+    - name: Singularity.valuation_eq_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 4.6.1 of the handbook, part 2, the uniqueness. If L = K[theta] with theta^p in K, then v has at most one extension to L.'
+    - name: Singularity.exists_valuation_pow_eq_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 4.6.4 of the handbook, part 2. Each y in K[theta] has c in K with w(y)^p = v(c), so the values lie in (1/p) times the value group of v.'
+    - name: Singularity.exists_valuation_sub_lt_one_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 4.6.4 of the handbook, part 1, for one element. If the residue field of v is perfect, y^p is in K and w(y) <= 1, then w(y - r) < 1 for some r in K with v(r) <= 1.'
+    - name: Singularity.exists_valuation_sub_lt_one_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 4.6.4 of the handbook, part 1. If the residue field of v is perfect, each y in K[theta] with w(y) <= 1 has r in K with v(r) <= 1 and w(y - r) < 1.'
+    - name: Singularity.relIndex_valueGroup_eq_one_of_not_exists
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 4.6.7 of the handbook, part 1. If the value group is archimedean, L = K[theta] and delta(f) is not a maximum, the value group of v has index 1 in the value group of w on K[theta].'
+    - name: Singularity.relIndex_valueGroup_eq_one_or_eq
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 4.6.4 of the handbook, part 2. Under rank one, a perfect residue field and L = K[theta], the index of the value groups is 1 or p.'
+    - name: Singularity.relIndex_valueGroup_eq_iff_exists
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 4.6.7 of the handbook, part 1. Under the same hypotheses, the index of the value groups is p if and only if delta(f) is a maximum.'
     - name: Singularity.hasseDeriv_pow_char_of_not_dvd
       kind: theorem
       status: proved
