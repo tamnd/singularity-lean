@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Mathlib.Topology.Basic
+import Mathlib.Topology.Closure
 import Mathlib.Logic.Relation
 
 /-!
@@ -93,7 +93,7 @@ theorem weakPatching_of_not_hasBadChain [Finite ι] {A U L : Set X} {Γ : ι →
   have memY : ∀ x, x ∈ Y ↔ ∃ j, ¬ Bad j ∧ x ∈ Γ j := by
     intro x
     simp only [Y, Set.mem_iUnion, exists_prop]
-  refine ⟨U \ Z, hU.sdiff hZ, ?_, Set.diff_subset, ?_⟩
+  refine ⟨U \ Z, hU.sdiff hZ, ?_, Set.sdiff_subset, ?_⟩
   · intro p hp
     refine ⟨hLU hp, fun hpZ => ?_⟩
     obtain ⟨j, ⟨k, hjk, hk⟩, hpΓ⟩ := (memZ p).mp hpZ
