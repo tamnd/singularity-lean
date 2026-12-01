@@ -134,6 +134,7 @@ theorem prod_valuation_pow_ne_pow_mul_prod_of_free [Fintype ι] {p : ℕ} (u : �
   rw [heq, ← hb]
   exact mul_comm _ _
 
+set_option maxHeartbeats 800000 in
 /-- **Volume 5, Lemma 4.5.2, part 1, the value**, of the handbook. Under `hgen` and `hinj`, for each family `φ_e` indexed by `{0, ..., p - 1}^ι` there is an index `e₀` such that `v(∑_e u^e φ_e^p) = v(u^{e₀} φ_{e₀}^p)` and `v(u^e φ_e^p) ≤ v(u^{e₀} φ_{e₀}^p)` for each `e`. In additive notation: `ν(∑_e u^e φ_e^p) = min_e ν(u^e φ_e^p)`. -/
 theorem exists_valuation_sum_monomial_mul_pow_eq [Fintype ι] [DecidableEq ι] {p : ℕ} [Fact p.Prime]
     (u : ι → F) (hu : ∀ i, u i ≠ 0)
@@ -144,8 +145,11 @@ theorem exists_valuation_sum_monomial_mul_pow_eq [Fintype ι] [DecidableEq ι] {
         v ((∏ i, u i ^ (e₀ i : ℕ)) * φ e₀ ^ p) ∧
       ∀ e, v ((∏ i, u i ^ (e i : ℕ)) * φ e ^ p) ≤ v ((∏ i, u i ^ (e₀ i : ℕ)) * φ e₀ ^ p) := by
   have : Nonempty (ι → Fin p) := ⟨fun _ => ⟨0, (Fact.out : p.Prime).pos⟩⟩
-  exact exists_valuation_sum_mul_pow_eq v (fun e => ∏ i, u i ^ (e i : ℕ)) φ
-    (valuation_monomial_mul_pow_ne v u hu hgen hinj)
+  have ht : ∀ e e' : ι → Fin p, e ≠ e' → ∀ x y : F, x ≠ 0 → y ≠ 0 →
+      v (∏ i, u i ^ (e i : ℕ)) * v x ^ p ≠ v (∏ i, u i ^ (e' i : ℕ)) * v y ^ p :=
+    valuation_monomial_mul_pow_ne v u hu hgen hinj
+  exact exists_valuation_sum_mul_pow_eq (ι := ι → Fin p) (p := p) v
+    (fun e : ι → Fin p => ∏ i, u i ^ (e i : ℕ)) φ ht
 
 /-- **Volume 5, Lemma 4.5.2, part 1, the relations**, of the handbook. Under `hgen` and `hinj`, if `∑_e φ_e^p u^e = 0` with `e` in `{0, ..., p - 1}^m`, then each `φ_e = 0`. -/
 theorem eq_zero_of_sum_pow_mul_monomial_eq_zero_of_free {m p : ℕ} (u : Fin m → F)
