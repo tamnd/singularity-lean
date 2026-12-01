@@ -7525,3 +7525,95 @@ status:
       kind: theorem
       status: proved
       note: Lemma 6.16.21 of Volume 9 of the handbook for a polynomial over K that splits over L, the form with an inverse. If eps is not 0 and eps <= v (t - rho) for each root rho of g in L, then v (aeval t (hasseDeriv n g)) <= v (aeval t g) * (eps^-1) ^ n. The file is algebra. It does not construct a Newton polygon or a distance and does not prove a statement on resolution of singularities.
+    - name: Singularity.pthPowers
+      kind: definition
+      status: proved
+      note: "The subfield F^p of F that the p-th powers generate. Used for the analytic regime and for the field F^p(s)."
+    - name: Singularity.pthPowerAdjoin
+      kind: definition
+      status: proved
+      note: "The field F^p(s), the subfield of F that the p-th powers and s generate. It is the image of the field F(s^{1/p}) of Volume 9, Section 6.11 of the handbook under u -> u ^ p. This isomorphism is not proved."
+    - name: Singularity.pow_mem_pthPowers
+      kind: theorem
+      status: proved
+      note: "For each x, x ^ p is in F^p."
+    - name: Singularity.pow_mem_pthPowerAdjoin
+      kind: theorem
+      status: proved
+      note: "For each x, x ^ p is in F^p(s)."
+    - name: Singularity.self_mem_pthPowerAdjoin
+      kind: theorem
+      status: proved
+      note: "The element s is in F^p(s)."
+    - name: Singularity.pthPowerAdjoin_le
+      kind: theorem
+      status: proved
+      note: "If a subfield K contains s and each p-th power, then F^p(s) <= K."
+    - name: Singularity.pthPowers_le_pthPowerAdjoin
+      kind: theorem
+      status: proved
+      note: "The field F^p is in F^p(s)."
+    - name: Singularity.pthPowerAdjoin_pow
+      kind: theorem
+      status: proved
+      note: "If s = b ^ p, then F^p(s) = F^p."
+    - name: Singularity.pthPowerAdjoin_pow_mul_add_pow
+      kind: theorem
+      status: proved
+      note: "Proposition 6.11.11, part 3, of Volume 9 of the handbook, the equality of the fields. If c is not 0, then F^p(c ^ p * s + b ^ p) = F^p(s), in each characteristic."
+    - name: Singularity.exists_pow_eq_pow_mul_add_pow_iff
+      kind: theorem
+      status: proved
+      note: "In characteristic p, if c is not 0, then c ^ p * s + b ^ p is a p-th power if and only if s is a p-th power."
+    - name: Singularity.forall_pow_ne_pow_mul_add_pow_iff
+      kind: theorem
+      status: proved
+      note: "In characteristic p, if c is not 0, then c ^ p * s + b ^ p is not a p-th power if and only if s is not a p-th power."
+    - name: Singularity.IsRationalCoordinateSystem
+      kind: definition
+      status: proved
+      note: "Volume 9, Definition 6.11.7 of the handbook, the rational coordinate system, for a subfield E of F with the restriction of v. The field k(zeta) is in E, the family zeta is algebraically independent over k, the values of zeta 1, ..., zeta m are nonzero and multiplicatively independent, and k(zeta) is dense in E (DenseSubfield)."
+    - name: Singularity.IsRationalCoordinateSystem.mem
+      kind: theorem
+      status: proved
+      note: "Each entry of a rational coordinate system of E is in E."
+    - name: Singularity.IsGoodElement
+      kind: definition
+      status: proved
+      note: "The set S of Volume 9, Section 6.11 of the handbook, in the form of the file. The element s is not a p-th power, and F^p(s) with the restriction of v has a rational coordinate system with the same m. The handbook uses F(s^{1/p}). The isomorphism from F(s^{1/p}) onto F^p(s) is not proved."
+    - name: Singularity.IsGoodElement.forall_pow_ne
+      kind: theorem
+      status: proved
+      note: "A good element is not a p-th power."
+    - name: Singularity.IsGoodElement.of_pthPowerAdjoin_eq
+      kind: theorem
+      status: proved
+      note: "If s is good, F^p(s) = F^p(s') and s' is not a p-th power, then s' is good."
+    - name: Singularity.isGoodElement_iff_of_pthPowerAdjoin_eq
+      kind: theorem
+      status: proved
+      note: "Proposition 6.11.11, part 3, of Volume 9 of the handbook, the first claim, in the form of the file. If s and s' are not p-th powers and F^p(s) = F^p(s'), then s is good if and only if s' is good."
+    - name: Singularity.isGoodElement_pow_mul_add_pow_iff
+      kind: theorem
+      status: proved
+      note: "Proposition 6.11.11, part 3, of Volume 9 of the handbook, the last claim. In characteristic p, if c is not 0, then c ^ p * s + b ^ p is good if and only if s is good."
+    - name: Singularity.IsSequentiallyComplete
+      kind: definition
+      status: proved
+      note: "Each Cauchy sequence for a valuation with values in the nonnegative reals has a limit."
+    - name: Singularity.IsRationalCompleteField
+      kind: definition
+      status: proved
+      note: "Volume 9, Definition 6.11.7 of the handbook, a rational complete field of rational rank m, with values in the nonnegative reals. The valuation is trivial on k and not trivial on F, F is sequentially complete, the residue field is k, F has a rational coordinate system, and each nonzero value has a positive power in the group of the values of X. The equivalence with the definition of the handbook is not proved."
+    - name: Singularity.IsAnalyticRegime
+      kind: definition
+      status: proved
+      note: "Volume 9, Definition 6.11.7 of the handbook, the analytic regime. The degree of F over F^p is p ^ (m + 1)."
+    - name: Singularity.StepByPthRootStatement
+      kind: statement
+      status: open
+      note: "The statement (UP) of Volume 9, Section 6.11 of the handbook for one valued field F over k, in the form of the file with F^p(s) in place of F(s^{1/p}). If F is a rational complete field of rational rank m of the analytic regime, then each s that is not a p-th power is good. This is a definition of a proposition, not an axiom. It is not proved, and it is open for m >= 3."
+    - name: Singularity.StepByPthRootProblem
+      kind: statement
+      status: open
+      note: "Target T3 of the milestone HR2 in the form of Problem 6.11.13 of Volume 9 of the handbook. StepByPthRootStatement for each prime p, each algebraically closed field k of characteristic p, each field F over k and each valuation of F with values in the nonnegative reals. Problem 6.11.13 is this statement for m >= 3, and it is open. For m = 1 and m = 2 the handbook has it only through quoted theorems (Remark 6.11.14, part 2), and these cases are not in Lean. This is a definition of a proposition, not an axiom. The relation to LocalUniformizationWildCorankOne (Theorem 6.11.10) is not proved."
