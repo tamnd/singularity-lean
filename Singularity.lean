@@ -363,6 +363,7 @@ import Singularity.Valuation.CoarseningValueGroup
 import Singularity.Valuation.InftyPlace
 import Singularity.Valuation.QuadraticExtension
 import Singularity.Valuation.PthPowerApproximation
+import Singularity.Valuation.PthPowerApproximationExample
 import Singularity.Valuation.PthRootImmediate
 import Singularity.Valuation.PthRootRamified
 import Singularity.Valuation.PthRootExtension
@@ -370,6 +371,7 @@ import Singularity.Valuation.PthPowerNormalization
 import Singularity.Valuation.MonomialPBasisValues
 import Singularity.Valuation.PthRootDerivativeZero
 import Singularity.Valuation.ArtinSchreierReducedForm
+import Singularity.Valuation.ArtinSchreierPeeling
 import Singularity.Valuation.ArtinSchreierDistance
 import Singularity.Valuation.PrimeToPLattice
 import Singularity.Alteration.Basic
