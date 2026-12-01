@@ -66,8 +66,10 @@ end MvHasse
 /-- Volume 1, Lemma 6.3.4 of the handbook, the last claim in one variable. The Hasse derivative `∂^(n)` of Mathlib is a differential operator of order at most `n` on `k[x]` over `k`. -/
 theorem isDiffOp_polynomial_hasseDeriv (n : ℕ) :
     IsDiffOp (k := k) n (Polynomial.hasseDeriv n : Module.End k (Polynomial k)) :=
-  IsDiffOp.of_hasseSchmidt (fun n => Polynomial.hasseDeriv n) Polynomial.hasseDeriv_zero
+  IsDiffOp.of_hasseSchmidt (k := k) (A := Polynomial k)
+    (fun n => (Polynomial.hasseDeriv n : Module.End k (Polynomial k))) Polynomial.hasseDeriv_zero
     (fun n a b => by
-      rw [Polynomial.hasseDeriv_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]) n
+      change Polynomial.hasseDeriv n (a * b) = _
+      rw [Polynomial.hasseDeriv_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk] <;> rfl) n
 
 end Singularity.Algebra
