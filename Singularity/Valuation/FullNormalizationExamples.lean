@@ -226,9 +226,13 @@ theorem hasseDeriv_two_cubic_of_charTwo (a d G b : R) :
 theorem cubic_sub_C_sq_mul_X_sub_C_sq (a d G b r c : R) :
     C a * X ^ 3 + C d * X ^ 2 + C G * X + C b - C (r ^ 2) * (X - C c) ^ 2 =
       C a * X ^ 3 + C (d - r ^ 2) * X ^ 2 + C G * X + C (b - r ^ 2 * c ^ 2) := by
-  rw [sub_pow_char (X : R[X]) (C c), CharTwo.sub_eq_add b (r ^ 2 * c ^ 2)]
-  simp only [map_sub, map_add, map_mul, map_pow]
-  ring
+  have h2 : (2 : R) = 0 := by exact_mod_cast CharP.cast_eq_zero R 2
+  have h : (2 : R[X]) = 0 := by rw [← map_ofNat C 2, h2, map_zero]
+  calc _ = C a * X ^ 3 + C (d - r ^ 2) * X ^ 2 + C G * X + C (b - r ^ 2 * c ^ 2) +
+        2 * (C (r ^ 2) * C c * X) := by
+        simp only [map_sub, map_mul, map_pow]
+        ring
+    _ = _ := by rw [h, zero_mul, add_zero]
 
 end CharTwo
 
