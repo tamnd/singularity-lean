@@ -61,8 +61,9 @@ theorem expStep_zero_eq (j : σ) (e : σ →₀ ℕ) :
     rw [OriginRuns.expStep_apply_self, Finsupp.add_apply, Finsupp.single_eq_same]
     omega
   · rw [OriginRuns.expStep_apply_of_ne 0 hi, Finsupp.add_apply, Finsupp.single_apply,
-      if_neg (fun h => hi h.symm), add_zero]
+      ite_eq_right (fun h => hi h.symm), add_zero]
 
+omit [Fintype σ] in
 /-- If `|e| ≥ p`, the full image `e'` of `e` is `e'' + p · x_j`, with `e'' = expStep p j e`. -/
 theorem expStep_zero_eq_add (p : ℕ) (j : σ) {e : σ →₀ ℕ} (he : p ≤ e.degree) :
     OriginRuns.expStep 0 j e = OriginRuns.expStep p j e + Finsupp.single j p := by
@@ -73,7 +74,7 @@ theorem expStep_zero_eq_add (p : ℕ) (j : σ) {e : σ →₀ ℕ} (he : p ≤ e
       Finsupp.single_eq_same]
     omega
   · rw [Finsupp.add_apply, OriginRuns.expStep_apply_of_ne 0 hi, OriginRuns.expStep_apply_of_ne p hi,
-      Finsupp.single_apply, if_neg (fun h => hi h.symm), add_zero]
+      Finsupp.single_apply, ite_eq_right (fun h => hi h.symm), add_zero]
 
 theorem expStep_zero_injective (j : σ) :
     Function.Injective (OriginRuns.expStep 0 j : (σ →₀ ℕ) → σ →₀ ℕ) := by
@@ -96,6 +97,7 @@ theorem degree_expStep_add (j : σ) {p : ℕ} {e : σ →₀ ℕ} (he : p ≤ e.
 noncomputable def seriesChartVar (j : σ) (i : σ) : MvPowerSeries σ k :=
   ((pointChart j (0 : σ → k) (MvPolynomial.X i) : MvPolynomial σ k) : MvPowerSeries σ k)
 
+omit [Fintype σ] in
 theorem constantCoeff_seriesChartVar (j i : σ) :
     MvPowerSeries.constantCoeff (seriesChartVar (k := k) j i) = 0 := by
   rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, seriesChartVar, MvPolynomial.coeff_coe,
@@ -120,8 +122,8 @@ theorem aeval_seriesChartVar (j : σ) (g : MvPolynomial σ k) :
       ((pointChart j (0 : σ → k) g : MvPolynomial σ k) : MvPowerSeries σ k) := by
   induction g using MvPolynomial.induction_on with
   | C a =>
-    rw [MvPolynomial.aeval_C, MvPolynomial.algHom_C, MvPolynomial.coe_C]
-    rfl
+    rw [MvPolynomial.aeval_C, MvPolynomial.algHom_C, MvPolynomial.algebraMap_eq,
+      MvPolynomial.coe_C, ← MvPowerSeries.c_eq_algebraMap]
   | add f g hf hg => rw [map_add, map_add, hf, hg, MvPolynomial.coe_add]
   | mul_X f i hf =>
     rw [map_mul, map_mul, hf, MvPolynomial.aeval_X, MvPolynomial.coe_mul]
@@ -172,6 +174,7 @@ noncomputable def seriesOriginTransform (p : ℕ) (j : σ) (g : MvPowerSeries σ
   fun d => if h : ∃ e : σ →₀ ℕ, p ≤ e.degree ∧ OriginRuns.expStep p j e = d then coeff h.choose g
     else 0
 
+omit [Fintype σ] [DecidableEq σ] in
 open Classical in
 theorem coeff_seriesOriginTransform (p : ℕ) (j : σ) (g : MvPowerSeries σ k) (d : σ →₀ ℕ) :
     coeff d (seriesOriginTransform p j g) =
@@ -184,14 +187,14 @@ theorem coeff_seriesOriginTransform_expStep (j : σ) {p : ℕ} {g : MvPowerSerie
     coeff (OriginRuns.expStep p j e) (seriesOriginTransform p j g) = coeff e g := by
   have hex : ∃ e' : σ →₀ ℕ, p ≤ e'.degree ∧ OriginRuns.expStep p j e' = OriginRuns.expStep p j e :=
     ⟨e, he, rfl⟩
-  rw [coeff_seriesOriginTransform, dif_pos hex]
+  rw [coeff_seriesOriginTransform, dite_eq_left hex]
   have hc := hex.choose_spec
   rw [OriginRuns.expStep_injOn p j hc.1 he hc.2]
 
 theorem coeff_seriesOriginTransform_of_not (j : σ) {p : ℕ} {g : MvPowerSeries σ k}
     {d : σ →₀ ℕ} (h : ¬∃ e : σ →₀ ℕ, p ≤ e.degree ∧ OriginRuns.expStep p j e = d) :
     coeff d (seriesOriginTransform p j g) = 0 := by
-  rw [coeff_seriesOriginTransform, dif_neg h]
+  rw [coeff_seriesOriginTransform, dite_eq_right h]
 
 /-- **The chart at the origin.** If `p ≤ ord g`, the origin of the `x_j`-chart sends `g` to `x_j ^ p g'`. -/
 theorem seriesChart_eq_X_pow_mul (p : ℕ) (j : σ) {g : MvPowerSeries σ k}
@@ -203,29 +206,31 @@ theorem seriesChart_eq_X_pow_mul (p : ℕ) (j : σ) {g : MvPowerSeries σ k}
   · obtain ⟨e, rfl⟩ := hd
     rw [coeff_seriesChart_expStep]
     by_cases he : p ≤ e.degree
-    · rw [expStep_zero_eq_add p j he, if_pos le_add_self, add_tsub_cancel_right,
+    · rw [expStep_zero_eq_add p j he, ite_eq_left le_add_self, add_tsub_cancel_right,
         coeff_seriesOriginTransform_expStep j he]
     · have hlt : ((e.degree : ℕ) : ℕ∞) < g.order :=
         lt_of_lt_of_le (ENat.natCast_lt_natCast.mpr (not_le.mp he)) hg
       rw [MvPowerSeries.coeff_of_lt_order hlt]
-      split_ifs with hle
-      · rw [coeff_seriesOriginTransform_of_not j]
+      by_cases hle : Finsupp.single j p ≤ OriginRuns.expStep 0 j e
+      · rw [ite_eq_left hle, coeff_seriesOriginTransform_of_not j]
         rintro ⟨e', he', heq⟩
         apply he
         have h1 : OriginRuns.expStep 0 j e' = OriginRuns.expStep 0 j e := by
           rw [expStep_zero_eq_add p j he', heq, tsub_add_cancel_of_le hle]
-        rw [← expStep_zero_injective j h1]
+        have h2 : e' = e := expStep_zero_injective j h1
+        rw [← h2]
         exact he'
-      · rfl
-  · push_neg at hd
+      · rw [ite_eq_right hle]
+  · push Not at hd
     rw [coeff_seriesChart_of_forall_ne j g hd]
-    split_ifs with hle
-    · rw [coeff_seriesOriginTransform_of_not j]
+    by_cases hle : Finsupp.single j p ≤ d
+    · rw [ite_eq_left hle, coeff_seriesOriginTransform_of_not j]
       rintro ⟨e', he', heq⟩
       apply hd e'
       rw [expStep_zero_eq_add p j he', heq, tsub_add_cancel_of_le hle]
-    · rfl
+    · rw [ite_eq_right hle]
 
+omit [Fintype σ] [DecidableEq σ] in
 /-- A factor `x_j ^ p` can be cancelled. -/
 theorem eq_of_X_pow_mul_eq (j : σ) {p : ℕ} {A B : MvPowerSeries σ k}
     (h : MvPowerSeries.X j ^ p * A = MvPowerSeries.X j ^ p * B) : A = B := by
@@ -316,9 +321,7 @@ theorem seriesOriginTransform_coe (p : ℕ) (j : σ) {g : MvPolynomial σ k}
     (h : OriginRuns.DegreeGe p g) :
     seriesOriginTransform p j (g : MvPowerSeries σ k) =
       ((OriginRuns.originTransform p j g : MvPolynomial σ k) : MvPowerSeries σ k) := by
-  have hp : (p : ℕ∞) ≤ (g : MvPowerSeries σ k).order := by
-    rw [← ord_def]
-    exact OriginRuns.le_ord_of_degreeGe h
+  have hp : (p : ℕ∞) ≤ (g : MvPowerSeries σ k).order := OriginRuns.le_ord_of_degreeGe h
   have h1 := seriesChart_eq_X_pow_mul p j hp
   rw [seriesChart_coe, OriginRuns.pointChart_eq_X_pow_mul_originTransform j h,
     MvPolynomial.coe_mul, MvPolynomial.coe_pow, MvPolynomial.coe_X] at h1
