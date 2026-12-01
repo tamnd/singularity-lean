@@ -7385,3 +7385,59 @@ status:
       kind: theorem
       status: proved
       note: The strict form of Lemma 6.10.7 of Volume 9 of the handbook. If g is not 0, g splits over L, and r < v (u - theta) for each root theta of g in L, then v (g' u) * r < v (g u). The file is algebra. It does not construct a derivation of a complete field and does not prove a statement on resolution of singularities.
+    - name: Singularity.NormOrthogonal
+      kind: definition
+      status: proved
+      note: A family x of vectors of a vector space V over a field K with a valuation v is orthogonal for a function N from V to the value group with zero of v if v (c i) * N (x i) <= N (sum over s of c j x j) for each finite set s of indices, each family c of scalars and each i in s. For an ultrametric norm N the other bound always holds, so the norm of a combination is the largest of the values v (c i) * N (x i). In multiplicative notation a larger additive norm of the handbook (Volume 9, Section 6.19) is a smaller value of N.
+    - name: Singularity.norm_sum_smul_le_sup'
+      kind: theorem
+      status: proved
+      note: For an ultrametric norm N and each family x, the norm of the sum of the c i x i over a nonempty finite set s is at most the largest of the values v (c i) * N (x i).
+    - name: Singularity.NormOrthogonal.norm_sum_smul_eq_sup'
+      kind: theorem
+      status: proved
+      note: If x is orthogonal for an ultrametric norm N, then for each nonempty finite set s the norm of the sum of the c i x i over s is the largest of the values v (c i) * N (x i).
+    - name: Singularity.normOrthogonal_iff
+      kind: theorem
+      status: proved
+      note: For an ultrametric norm N, a family x is orthogonal if and only if for each nonempty finite set s and each family c of scalars the norm of the sum of the c i x i over s is the largest of the values v (c i) * N (x i).
+    - name: Singularity.NormOrthogonal.norm_sum_smul_ne_zero
+      kind: theorem
+      status: proved
+      note: If x is an orthogonal family of nonzero vectors for an ultrametric norm N and c i is not 0 for some i in s, then the sum of the c j x j over s has a nonzero norm.
+    - name: Singularity.NormOrthogonal.linearIndependent
+      kind: theorem
+      status: proved
+      note: An orthogonal family of nonzero vectors for an ultrametric norm is linearly independent over K.
+    - name: Singularity.NormOrthogonal.card_le_finrank
+      kind: theorem
+      status: proved
+      note: If V is finite dimensional over K, a finite orthogonal family of nonzero vectors for an ultrametric norm has at most dim V elements.
+    - name: Singularity.normOrthogonal_of_norm_cosets
+      kind: theorem
+      status: proved
+      note: For an ultrametric norm N, a family whose norms lie in different cosets of the value group of K is orthogonal.
+    - name: Singularity.NormOrthogonal.comp
+      kind: theorem
+      status: proved
+      note: A subfamily of an orthogonal family is orthogonal. If x is orthogonal and f is injective, then x composed with f is orthogonal.
+    - name: Singularity.NormOrthogonal.smul
+      kind: theorem
+      status: proved
+      note: If x is orthogonal for an ultrametric norm, then the family of the vectors a i x i is orthogonal for each family a of scalars.
+    - name: Singularity.NormOrthogonal.linearIndependent_of_norm_sub_lt
+      kind: theorem
+      status: proved
+      note: The approximation lemma. If x is an orthogonal family of nonzero vectors for an ultrametric norm N and N (x i - w i) < N (x i) for each i, then the family w is linearly independent over K.
+    - name: Singularity.NormOrthogonal.card_le_finrank_of_norm_sub_lt
+      kind: theorem
+      status: proved
+      note: If V is finite dimensional, x is a finite orthogonal family of nonzero vectors for an ultrametric norm N, and w is a family of vectors of a subspace W with N (x i - w i) < N (x i) for each i, then the family has at most dim W elements.
+    - name: Singularity.not_normOrthogonal_of_forall_exists_norm_sub_lt
+      kind: theorem
+      status: proved
+      note: Let V be finite dimensional and let W be a subspace with dim W < dim V. If each nonzero y in V has a w in W with N (y - w) < N y, then no orthogonal family of nonzero vectors for the ultrametric norm N has dim V elements.
+    - name: Singularity.not_normOrthogonal_basis_of_forall_exists_norm_sub_lt
+      kind: theorem
+      status: proved
+      note: Let W be a subspace of V with dim W < dim V. If each nonzero y in V has a w in W with N (y - w) < N y, then no finite basis of V is orthogonal for the ultrametric norm N. The file does not construct the norm on the differentials of a field and does not prove that a given field has or has no orthogonal basis.
