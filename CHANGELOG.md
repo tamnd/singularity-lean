@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.101 - 2026-12-01
+
 ### Added
 
 - Add the norm on a space of dimension two, in `Singularity/Valuation/NormDimensionTwo.lean`. Let $N$ be an ultrametric norm on a vector space over a field $K$ with a valuation $v$, as in `ValuedNorm`, and let $e_1, e_2$ be two vectors. If the norm on the line $e_1 + K e_2$ is least at $e_1' = e_1 + f_0 e_2$, then `norm_smul_add_smul_eq_max` gives $N(a e_1' + b e_2) = \max(v(a) N(e_1'), v(b) N(e_2))$, and `exists_norm_smul_add_smul_eq_of_forall_le` gives that this value is $v(c) N(e_1')$ or $v(c) N(e_2)$ for some $c \neq 0$. If the norm on the line has no least value, then `exists_norm_add_smul_eq_of_forall_exists_lt` gives $N(e_1 + f e_2) = v(c) N(e_2)$ for some $c \neq 0$, and `exists_norm_smul_add_smul_eq_of_forall_exists_lt` gives the same for each nonzero combination $a e_1 + b e_2$. This is Lemma 6.19.6 of Volume 9 of the handbook in multiplicative notation. The module doc of `Singularity/Valuation/NormCosets.lean` now says that its statements are Lemma 6.19.4 and the abstract part of Theorem 6.19.5, part 1, of Volume 9 of the handbook. The norm of the differentials is not constructed, no statement on resolution of singularities is proved, and Problem 6.11.13 stays open.
