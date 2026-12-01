@@ -120,13 +120,11 @@ def cycInv (i A B C : ℤ) : ℤ × ℤ × ℤ :=
 
 theorem cycInv_cyc (i f₀ f₁ f₂ : ℤ) :
     cycInv i (cyc i f₀ f₁ f₂).1 (cyc i f₀ f₁ f₂).2.1 (cyc i f₀ f₁ f₂).2.2 = (f₀, f₁, f₂) := by
-  simp only [cyc, cycInv, Prod.mk.injEq]
-  omega
+  ext <;> simp only [cyc, cycInv] <;> ring
 
 theorem cyc_cycInv (i A B C : ℤ) :
     cyc i (cycInv i A B C).1 (cycInv i A B C).2.1 (cycInv i A B C).2.2 = (A, B, C) := by
-  simp only [cyc, cycInv, Prod.mk.injEq]
-  omega
+  ext <;> simp only [cyc, cycInv] <;> ring
 
 /-- The exponent map `T(n, b, r) = (n + b + r - 3i, b, n + 2b + 2r - 4i)` of Lemma 3.51.3 (1). -/
 def expT (i n b r : ℤ) : ℤ × ℤ × ℤ :=
@@ -138,18 +136,15 @@ def expTInv (i A B C : ℤ) : ℤ × ℤ × ℤ :=
 
 /-- Lemma 3.51.3 (1): `T` is the cycle map at `(n - i, b, r)`. -/
 theorem expT_eq_cyc (i n b r : ℤ) : expT i n b r = cyc i (n - i) b r := by
-  simp only [expT, cyc, Prod.mk.injEq]
-  omega
+  ext <;> simp only [expT, cyc] <;> ring
 
 theorem expTInv_expT (i n b r : ℤ) :
     expTInv i (expT i n b r).1 (expT i n b r).2.1 (expT i n b r).2.2 = (n, b, r) := by
-  simp only [expT, expTInv, Prod.mk.injEq]
-  omega
+  ext <;> simp only [expT, expTInv] <;> ring
 
 theorem expT_expTInv (i A B C : ℤ) :
     expT i (expTInv i A B C).1 (expTInv i A B C).2.1 (expTInv i A B C).2.2 = (A, B, C) := by
-  simp only [expT, expTInv, Prod.mk.injEq]
-  omega
+  ext <;> simp only [expT, expTInv] <;> ring
 
 /-- Lemma 3.51.3 (1): `T` is injective, so the images of different pieces do not cancel. -/
 theorem expT_injective (i n b r n' b' r' : ℤ) (h : expT i n b r = expT i n' b' r') :
@@ -168,20 +163,17 @@ def expCoordInv (i A B C : ℤ) : ℤ × ℤ × ℤ :=
 
 /-- Lemma 3.51.3 (2): the map is the cycle map at `(a + b + r - i, b, r)`. -/
 theorem expCoord_eq_cyc (i a b r : ℤ) : expCoord i a b r = cyc i (a + b + r - i) b r := by
-  simp only [expCoord, cyc, Prod.mk.injEq]
-  omega
+  ext <;> simp only [expCoord, cyc] <;> ring
 
 theorem expCoordInv_expCoord (i a b r : ℤ) :
     expCoordInv i (expCoord i a b r).1 (expCoord i a b r).2.1 (expCoord i a b r).2.2 =
       (a, b, r) := by
-  simp only [expCoord, expCoordInv, Prod.mk.injEq]
-  omega
+  ext <;> simp only [expCoord, expCoordInv] <;> ring
 
 theorem expCoord_expCoordInv (i A B C : ℤ) :
     expCoord i (expCoordInv i A B C).1 (expCoordInv i A B C).2.1 (expCoordInv i A B C).2.2 =
       (A, B, C) := by
-  simp only [expCoord, expCoordInv, Prod.mk.injEq]
-  omega
+  ext <;> simp only [expCoord, expCoordInv] <;> ring
 
 theorem expCoord_injective (i a b r a' b' r' : ℤ) (h : expCoord i a b r = expCoord i a' b' r') :
     a = a' ∧ b = b' ∧ r = r' := by
@@ -210,7 +202,7 @@ theorem expT_last_sub_first (i n b r : ℤ) : (expT i n b r).2.2 - (expT i n b r
 `u_1 = b/i` and `ρ = r/i`. -/
 theorem slope_expT (i n b r : ℚ) (hi : i ≠ 0) :
     (2 * n + 4 * b + 3 * r - 7 * i) / i = 2 * (n / i) + 4 * (b / i) + 3 * (r / i) - 7 := by
-  first | (field_simp; done) | (field_simp; ring)
+  field_simp
 
 /-- Lemma 3.51.3 (3): `s' - s^* = 2(s - s^*)` with `s^* = 7 - 4u_1 - 3ρ`. -/
 theorem slope_expT_sub_fix (s u₁ ρ : ℚ) :
@@ -220,15 +212,21 @@ theorem slope_expT_sub_fix (s u₁ ρ : ℚ) :
 /-- Lemma 3.51.3 (3): `u_2' - u_0' = u_1 + ρ - 1`. -/
 theorem u_diff_expT (i n b r : ℚ) (hi : i ≠ 0) :
     (n + 2 * b + 2 * r - 4 * i) / i - (n + b + r - 3 * i) / i = b / i + r / i - 1 := by
-  first | (field_simp; done) | (field_simp; ring)
+  field_simp
 
 /-- Lemma 3.51.3 (4): the fixed points of `T`. -/
 theorem expT_eq_self_iff (i e₀ e₁ e₂ r : ℤ) :
     expT i (e₀ + e₁ + e₂) e₁ r = (e₀, e₁, e₂) ↔
       e₀ + e₁ + e₂ = 7 * i - 4 * e₁ - 3 * r ∧ e₀ = 4 * i - 3 * e₁ - 2 * r ∧
         e₂ = 3 * i - 2 * e₁ - r := by
-  simp only [expT, Prod.mk.injEq]
-  omega
+  constructor
+  · intro h
+    have h₁ := congrArg Prod.fst h
+    have h₃ := congrArg (fun p => p.2.2) h
+    simp only [expT] at h₁ h₃
+    refine ⟨?_, ?_, ?_⟩ <;> omega
+  · rintro ⟨h₁, h₂, h₃⟩
+    ext <;> simp only [expT] <;> omega
 
 /-- Lemma 3.51.3 (4): `F = x_0 x_1^3 x_2^2` in `a_3` with the piece `r = 1` is fixed. -/
 theorem expT_F : expT 3 (1 + 3 + 2) 3 1 = (1, 3, 2) := by
@@ -277,8 +275,7 @@ theorem psi_piece (i' r r' e₀ e₁ e₂ : ℤ) :
 
 /-- Lemma 3.65.3 (1): the pure translation term gives `ψ_i(i, i, 0) = (0, i, 0)`. -/
 theorem psi_pure (i : ℤ) : psi i i i 0 = (0, i, 0) := by
-  simp only [psi, Prod.mk.injEq]
-  omega
+  ext <;> simp only [psi] <;> ring
 
 /-- Lemma 3.65.3 (2): if `m ≤ 1`, `φ ≥ m i'` and `r ≥ 0`, then `φ + r + r' ≥ m (i' + r) + r'`. -/
 theorem phi_bound (m φ i' r r' : ℚ) (hm : m ≤ 1) (hφ : m * i' ≤ φ) (hr : 0 ≤ r) :
@@ -310,7 +307,7 @@ theorem f4_order (i e₀ e₁ e₂ : ℤ) :
 
 /-- Lemma 3.65.2 (2): if `|e| = L i`, then `(2|e| - i)/i = 2L - 1`. -/
 theorem two_L_sub_one_eq (L i : ℚ) (hi : i ≠ 0) : (2 * (L * i) - i) / i = 2 * L - 1 := by
-  first | (field_simp; done) | (field_simp; ring)
+  field_simp
 
 end ExponentMaps
 
@@ -421,26 +418,26 @@ theorem climb_bound (d : ℕ → ℚ) (n : ℕ) (h : ∀ t < n, d (t + 1) - 1 �
 /-- Proposition 3.66.7 (3): `2^n (δ - 1) ≥ 1` with `δ = 3/2` needs `n ≥ 1`. -/
 theorem climb_depth_three_halves (n : ℕ) (h : 1 ≤ (2 : ℚ) ^ n * (3 / 2 - 1)) : 1 ≤ n := by
   by_contra hn
-  push_neg at hn
+  rw [not_le] at hn
   interval_cases n
   norm_num at h
 
 /-- Proposition 3.66.7 (3): `2^n (δ - 1) ≥ 1` with `δ = 4/3` needs `n ≥ 2`. -/
 theorem climb_depth_four_thirds (n : ℕ) (h : 1 ≤ (2 : ℚ) ^ n * (4 / 3 - 1)) : 2 ≤ n := by
   by_contra hn
-  push_neg at hn
+  rw [not_le] at hn
   interval_cases n <;> norm_num at h
 
 /-- Proposition 3.66.7 (3): `2^n (δ - 1) ≥ 1` with `δ = 7/5` needs `n ≥ 2`. -/
 theorem climb_depth_seven_fifths (n : ℕ) (h : 1 ≤ (2 : ℚ) ^ n * (7 / 5 - 1)) : 2 ≤ n := by
   by_contra hn
-  push_neg at hn
+  rw [not_le] at hn
   interval_cases n <;> norm_num at h
 
 /-- Proposition 3.66.7 (3): `2^n (δ - 1) ≥ 1` with `δ = 7/6` needs `n ≥ 3`. -/
 theorem climb_depth_seven_sixths (n : ℕ) (h : 1 ≤ (2 : ℚ) ^ n * (7 / 6 - 1)) : 3 ≤ n := by
   by_contra hn
-  push_neg at hn
+  rw [not_le] at hn
   interval_cases n <;> norm_num at h
 
 /-- Proposition 3.66.7 (5): `2δ - 3 ≥ μ ≥ 0` gives `δ ≥ 3/2`, and `δ = 3/2` gives `μ = 0`. -/
@@ -489,8 +486,7 @@ theorem n5_image (i f₀ f₁ f₂ : ℤ) :
         (3 * (f₀ + f₁ + f₂) + 4 * f₁ + 2 * f₂ - 10 * i, f₁, 0) ∧
       divStep i (pieceZero i (n3Image i f₀ f₁ f₂).1 (n3Image i f₀ f₁ f₂).2.1
         (n3Image i f₀ f₁ f₂).2.2) = (3 * (f₀ + f₁ + f₂) + 4 * f₁ + 2 * f₂ - 11 * i, f₁, 0) := by
-  simp only [n3Image, pieceZero, divStep, Prod.mk.injEq]
-  omega
+  constructor <;> ext <;> simp only [n3Image, pieceZero, divStep] <;> ring
 
 /-- The `(1, 2, 2)`-value `e_0 + 2e_1 + 2e_2`. -/
 def v122 (e : ℤ × ℤ × ℤ) : ℤ :=
@@ -709,14 +705,11 @@ private theorem choose_10_8 : Nat.choose 10 8 = 45 := rfl
 private theorem choose_10_9 : Nat.choose 10 9 = 10 := rfl
 
 /-- Unfold the maps at a literal exponent and evaluate the sums, the conditions and the binomial
-coefficients. -/
-syntax "echo_simp" (" [" term,* "]")? : tactic
-
-macro_rules
-  | `(tactic| echo_simp) => `(tactic| echo_simp [])
-  | `(tactic| echo_simp [$ts,*]) => `(tactic| simp only [translate, lamPoint, shiftBy, withOne,
+coefficients. The hypotheses in the context are used as rewrite rules. -/
+macro "echo_simp" : tactic => `(tactic| simp only [translate, lamPoint, shiftBy, withOne,
       Expo.mk.injEq, Finset.sum_range_succ, Finset.sum_range_zero,
-      Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,
+      Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Nat.reduceAdd, Nat.reduceSub,
+      Nat.reduceMul, Nat.reduceSucc, Nat.reduceLT, Nat.reduceLeDiff, Nat.reduceEqDiff,
       Nat.choose_zero_right, Nat.choose_one_right, Nat.choose_self, Nat.choose_eq_zero_of_lt,
       choose_3_2, choose_4_2, choose_4_3, choose_5_2, choose_5_3, choose_5_4, choose_6_2,
       choose_6_3, choose_6_4, choose_6_5, choose_7_2, choose_7_3, choose_7_4, choose_7_5,
@@ -724,19 +717,26 @@ macro_rules
       choose_9_2, choose_9_3, choose_9_4, choose_9_5, choose_9_6, choose_9_7, choose_9_8,
       choose_10_2, choose_10_3, choose_10_4, choose_10_5, choose_10_6, choose_10_7, choose_10_8,
       choose_10_9, Nat.cast_ofNat, Nat.cast_one, Nat.cast_zero, pow_zero, pow_one, mul_zero,
-      zero_mul, mul_one, one_mul, add_zero, zero_add, ↓reduceIte, and_self, and_true, true_and,
-      and_false, false_and, or_true, true_or, or_false, false_or, $ts,*])
+      zero_mul, mul_one, one_mul, add_zero, zero_add, ↓reduceIte, ite_true, ite_false, and_self,
+      and_true, true_and, and_false, false_and, or_true, true_or, or_false, false_or, *])
 
-/-- Close an equation of polynomials in a commutative ring of characteristic `3`. -/
-macro "mod3_ring" : tactic =>
-  `(tactic| first | ring | (rw [← sub_eq_zero]; ring_nf; reduce_mod_char!; try ring_nf; try simp))
+/-- Close an equation of polynomials, in a commutative ring or in characteristic `3`. -/
+macro "echo_close" : tactic =>
+  `(tactic| first
+    | done
+    | ring1
+    | (ring_nf; reduce_mod_char!; done)
+    | (ring_nf; reduce_mod_char!; ring_nf; done)
+    | (rw [← sub_eq_zero]; ring_nf; reduce_mod_char!; done)
+    | (rw [← sub_eq_zero]; ring_nf; reduce_mod_char!; ring_nf; done))
 
 /-- Unfold the translation at a literal `j` and evaluate the binomial coefficients. -/
 macro "translate_simp" : tactic =>
-  `(tactic| simp only [translate, Finset.sum_range_succ, Finset.sum_range_zero,
-      Nat.choose_zero_right, Nat.choose_one_right, Nat.choose_self, choose_3_2, choose_4_2,
-      choose_4_3, choose_5_2, choose_5_3, choose_5_4, choose_6_2, choose_6_3, choose_6_4,
-      choose_6_5, Nat.cast_ofNat, Nat.cast_one, pow_zero, pow_one, mul_one, one_mul, zero_add])
+  `(tactic| simp only [translate, Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceAdd,
+      Nat.reduceSub, Nat.choose_zero_right, Nat.choose_one_right, Nat.choose_self, choose_3_2,
+      choose_4_2, choose_4_3, choose_5_2, choose_5_3, choose_5_4, choose_6_2, choose_6_3,
+      choose_6_4, choose_6_5, Nat.cast_ofNat, Nat.cast_one, pow_zero, pow_one, mul_one, one_mul,
+      zero_add])
 
 section Generic
 
@@ -747,43 +747,56 @@ theorem translate_six (s : k) (b : Coeffs k) (f : Expo) :
     translate s b 6 f = shiftBy b 6 0 f + s * shiftBy b 5 1 f + s ^ 2 * shiftBy b 4 2 f +
       s ^ 3 * shiftBy b 3 3 f + s ^ 4 * shiftBy b 2 4 f + s ^ 5 * shiftBy b 1 5 f +
       s ^ 6 * shiftBy b 0 6 f := by
-  simp only [translate, Finset.sum_range_succ, Finset.sum_range_zero, Nat.choose_zero_right,
-    Nat.choose_one_right, Nat.choose_self, Nat.cast_one, Nat.cast_zero, pow_zero, pow_one,
-    mul_one, one_mul, zero_add]
-  ring
+  translate_simp
+  echo_close
 
 /-- Lemma 3.62.2 for `i = 1`: `[b_1]_220(N_2) = 0`. -/
 theorem b_220 {a₁ aX : Coeffs k} (hX : HCycle a₁ aX) (hS : SlopeGe a₁) (l' : k) :
     lamPoint l' aX 1 ⟨2, 2, 0⟩ = 0 := by
-  echo_simp [hcyc_apply hX, slope_zero hS]
+  have e0 := hcyc_apply hX
+  have e1 := slope_zero hS
+  echo_simp
+  echo_close
 
 /-- Lemma 3.62.2 for `i = 2`: `[b_2]_330(N_2) = 0`. -/
 theorem b_330 {a₁ aX : Coeffs k} (hX : HCycle a₁ aX) (hS : SlopeGe a₁) (l' : k) :
     lamPoint l' aX 2 ⟨3, 3, 0⟩ = 0 := by
-  echo_simp [hcyc_apply hX, slope_zero hS]
+  have e0 := hcyc_apply hX
+  have e1 := slope_zero hS
+  echo_simp
+  echo_close
 
 /-- Lemma 3.62.2 for `i = 3`: `[b_3]_440(N_2) = λ'^2 [a_3]_340(N_1)`. -/
 theorem b_440 {a₁ aX : Coeffs k} (hX : HCycle a₁ aX) (hS : SlopeGe a₁) (l' : k) :
     lamPoint l' aX 3 ⟨4, 4, 0⟩ = l' ^ 2 * a₁ 3 ⟨3, 4, 0⟩ := by
-  echo_simp [hcyc_apply hX, slope_zero hS]
-  ring
+  have e0 := hcyc_apply hX
+  have e1 := slope_zero hS
+  echo_simp
+  echo_close
 
 /-- Lemma 3.62.2 for `i = 4`: `[b_4]_550(N_2) = 0`. -/
 theorem b_550 {a₁ aX : Coeffs k} (hX : HCycle a₁ aX) (hS : SlopeGe a₁) (l' : k) :
     lamPoint l' aX 4 ⟨5, 5, 0⟩ = 0 := by
-  echo_simp [hcyc_apply hX, slope_zero hS]
+  have e0 := hcyc_apply hX
+  have e1 := slope_zero hS
+  echo_simp
+  echo_close
 
 /-- Lemma 3.62.2 for `i = 5`: `[b_5]_660(N_2) = λ'^3 [a_5]_660(N_1)`. -/
 theorem b_660 {a₁ aX : Coeffs k} (hX : HCycle a₁ aX) (hS : SlopeGe a₁) (l' : k) :
     lamPoint l' aX 5 ⟨6, 6, 0⟩ = l' ^ 3 * a₁ 5 ⟨6, 6, 0⟩ := by
-  echo_simp [hcyc_apply hX, slope_zero hS]
-  ring
+  have e0 := hcyc_apply hX
+  have e1 := slope_zero hS
+  echo_simp
+  echo_close
 
 /-- Lemma 3.62.2 for `i = 6`: `[b_6]_770(N_2) = λ'^4 [a_6]_671(N_1)`. -/
 theorem b_770 {a₁ aX : Coeffs k} (hX : HCycle a₁ aX) (hS : SlopeGe a₁) (l' : k) :
     lamPoint l' aX 6 ⟨7, 7, 0⟩ = l' ^ 4 * a₁ 6 ⟨6, 7, 1⟩ := by
-  echo_simp [hcyc_apply hX, slope_zero hS]
-  ring
+  have e0 := hcyc_apply hX
+  have e1 := slope_zero hS
+  echo_simp
+  echo_close
 
 /-- Lemma 3.62.2: `[a_3]_142(ξ_1) = [a_3]_340(N_1)`. -/
 theorem xi1_142 {a₁ aX : Coeffs k} (hX : HCycle a₁ aX) : aX 3 ⟨1, 4, 2⟩ = a₁ 3 ⟨3, 4, 0⟩ := by
@@ -804,13 +817,18 @@ theorem gamma_three_terms {a₁ aX : Coeffs k} (hX : HCycle a₁ aX) (hS : Slope
     translate s' (lamPoint l' aX) 6 ⟨7, 7, 0⟩ =
       l' ^ 4 * a₁ 6 ⟨6, 7, 1⟩ + s' * l' ^ 3 * a₁ 5 ⟨6, 6, 0⟩ +
         s' ^ 3 * l' ^ 2 * a₁ 3 ⟨3, 4, 0⟩ := by
-  echo_simp [hcyc_apply hX, slope_zero hS]
-  ring
+  have e0 := hcyc_apply hX
+  have e1 := slope_zero hS
+  echo_simp
+  echo_close
 
 /-- Lemma 3.65.3 (3): `[b_1]_110(N_2) = 0`. -/
 theorem b_110 {a₁ aX : Coeffs k} (hX : HCycle a₁ aX) (hS : SlopeGe a₁) (l' : k) :
     lamPoint l' aX 1 ⟨1, 1, 0⟩ = 0 := by
-  echo_simp [hcyc_apply hX, slope_zero hS]
+  have e0 := hcyc_apply hX
+  have e1 := slope_zero hS
+  echo_simp
+  echo_close
 
 end Generic
 
@@ -827,55 +845,57 @@ theorem two_ne_zero_three : (2 : k) ≠ 0 := by
 /-- (G2) for `j = 1` in characteristic `3`. -/
 theorem translate_one (s : k) (b : Coeffs k) (f : Expo) :
     translate s b 1 f = shiftBy b 1 0 f + 6 * s * shiftBy b 0 1 f := by
-  simp only [translate, Finset.sum_range_succ, Finset.sum_range_zero, Nat.choose_zero_right,
-    Nat.choose_one_right, Nat.cast_one, Nat.cast_ofNat, pow_zero, pow_one, mul_one, one_mul,
-    zero_add]
-  ring
+  translate_simp
+  echo_close
 
 /-- (G2) for `j = 2` in characteristic `3`: `a_2 = b_2 + 2s b_1 (y_0 y_1)`. -/
 theorem translate_two (s : k) (b : Coeffs k) (f : Expo) :
     translate s b 2 f = shiftBy b 2 0 f + 2 * s * shiftBy b 1 1 f := by
   translate_simp
-  mod3_ring
+  echo_close
 
 /-- (G2) for `j = 3` in characteristic `3`. -/
 theorem translate_three (s : k) (b : Coeffs k) (f : Expo) :
     translate s b 3 f = shiftBy b 3 0 f + s * shiftBy b 2 1 f + s ^ 2 * shiftBy b 1 2 f +
       2 * s ^ 3 * shiftBy b 0 3 f := by
   translate_simp
-  mod3_ring
+  echo_close
 
 /-- (G2) for `j = 4` in characteristic `3`: `a_4 = b_4 + s^3 b_1 (y_0 y_1)^3`. -/
 theorem translate_four (s : k) (b : Coeffs k) (f : Expo) :
     translate s b 4 f = shiftBy b 4 0 f + s ^ 3 * shiftBy b 1 3 f := by
   translate_simp
-  mod3_ring
+  echo_close
 
 /-- (G2) for `j = 5` in characteristic `3`. -/
 theorem translate_five (s : k) (b : Coeffs k) (f : Expo) :
     translate s b 5 f = shiftBy b 5 0 f + 2 * s * shiftBy b 4 1 f + s ^ 3 * shiftBy b 2 3 f +
       2 * s ^ 4 * shiftBy b 1 4 f := by
   translate_simp
-  mod3_ring
+  echo_close
 
 /-! #### The coefficients at `N_1` from `ξ_0` -/
 
 /-- Lemma 3.62.3: under (A), `[a_3]_340(N_1) = 0`. -/
 theorem n1_340 {a₀ : Coeffs k} (hA : HypA a₀) (l s : k) :
     translate s (lamPoint l a₀) 3 ⟨3, 4, 0⟩ = 0 := by
-  echo_simp [hypA_zero hA]
+  have e0 := hypA_zero hA
+  echo_simp
+  echo_close
 
 /-- Lemma 3.62.3: under (A), `[a_4]_450(N_1) = λ^2 [a_4]_152(ξ_0)`. -/
 theorem n1_450 {a₀ : Coeffs k} (hA : HypA a₀) (l s : k) :
     translate s (lamPoint l a₀) 4 ⟨4, 5, 0⟩ = l ^ 2 * a₀ 4 ⟨1, 5, 2⟩ := by
-  echo_simp [hypA_zero hA]
-  mod3_ring
+  have e0 := hypA_zero hA
+  echo_simp
+  echo_close
 
 /-- Lemma 3.62.3: under (A), `[a_6]_671(N_1) = 2λ s^2 [a_4]_152(ξ_0)`. -/
 theorem n1_671 {a₀ : Coeffs k} (hA : HypA a₀) (l s : k) :
     translate s (lamPoint l a₀) 6 ⟨6, 7, 1⟩ = 2 * l * s ^ 2 * a₀ 4 ⟨1, 5, 2⟩ := by
-  echo_simp [hypA_zero hA]
-  mod3_ring
+  have e0 := hypA_zero hA
+  echo_simp
+  echo_close
 
 /-- Lemma 3.62.3: under (A), `δ(N_1) ≥ 7/3` and `λ ≠ 0`, `[a_4]_152(ξ_0) = 0`. -/
 theorem xi0_152_eq_zero {a₀ : Coeffs k} (hA : HypA a₀) {l s : k} (hl : l ≠ 0)
@@ -897,8 +917,9 @@ theorem pi_formula {a₀ : Coeffs k} (hA : HypA a₀) (l s : k) :
     translate s (lamPoint l a₀) 5 ⟨6, 6, 0⟩ =
       l ^ 4 * a₀ 5 ⟨1, 6, 4⟩ + l ^ 3 * a₀ 5 ⟨2, 6, 3⟩ +
         2 * s * l ^ 2 * (l * a₀ 4 ⟨1, 5, 3⟩ + a₀ 4 ⟨2, 5, 2⟩) + s ^ 3 * l * a₀ 2 ⟨1, 3, 1⟩ := by
-  echo_simp [hypA_zero hA]
-  mod3_ring
+  have e0 := hypA_zero hA
+  echo_simp
+  echo_close
 
 /-- Proposition 3.64.4 (4): under (A), the second image
 `ρ = [a_5]_850(N_1) = ∑ λ^(8-A) [a_5]_(A,5,8-A) + 2s ∑ λ^(7-A) [a_4]_(A,4,7-A)
@@ -909,32 +930,37 @@ theorem rho_formula {a₀ : Coeffs k} (hA : HypA a₀) (l s : k) :
         2 * s * ∑ A ∈ Finset.range 5, l ^ (6 - A) * a₀ 4 ⟨A + 1, 4, 6 - A⟩ +
         s ^ 3 * ∑ A ∈ Finset.range 4, l ^ (4 - A) * a₀ 2 ⟨A + 1, 2, 4 - A⟩ +
         2 * s ^ 4 * ∑ A ∈ Finset.range 3, l ^ (3 - A) * a₀ 1 ⟨A + 1, 1, 3 - A⟩ := by
-  echo_simp [hypA_zero hA]
-  mod3_ring
+  have e0 := hypA_zero hA
+  echo_simp
+  echo_close
 
 /-- Lemma 3.66.2: `[a_2]_220(N_1) = λ [a_2]_121(ξ_0)`. -/
 theorem n1_220 {a₀ : Coeffs k} (hA : HypA a₀) (l s : k) :
     translate s (lamPoint l a₀) 2 ⟨2, 2, 0⟩ = l * a₀ 2 ⟨1, 2, 1⟩ := by
-  echo_simp [hypA_zero hA]
-  mod3_ring
+  have e0 := hypA_zero hA
+  echo_simp
+  echo_close
 
 /-- Lemma 3.66.2: `A_2 = [a_2]_221(N_1) = [a_2]_121(ξ_0)`. -/
 theorem n1_221 {a₀ : Coeffs k} (hA : HypA a₀) (l s : k) :
     translate s (lamPoint l a₀) 2 ⟨2, 2, 1⟩ = a₀ 2 ⟨1, 2, 1⟩ := by
-  echo_simp [hypA_zero hA]
-  mod3_ring
+  have e0 := hypA_zero hA
+  echo_simp
+  echo_close
 
 /-- Lemma 3.66.2: `[a_4]_441(N_1) = 2λ [a_4]_242(ξ_0)`. -/
 theorem n1_441 {a₀ : Coeffs k} (hA : HypA a₀) (l s : k) :
     translate s (lamPoint l a₀) 4 ⟨4, 4, 1⟩ = 2 * l * a₀ 4 ⟨2, 4, 2⟩ := by
-  echo_simp [hypA_zero hA]
-  mod3_ring
+  have e0 := hypA_zero hA
+  echo_simp
+  echo_close
 
 /-- Lemma 3.66.2: `A_5 = [a_5]_552(N_1) = 2s [a_4]_242(ξ_0)`. -/
 theorem n1_552 {a₀ : Coeffs k} (hA : HypA a₀) (l s : k) :
     translate s (lamPoint l a₀) 5 ⟨5, 5, 2⟩ = 2 * s * a₀ 4 ⟨2, 4, 2⟩ := by
-  echo_simp [hypA_zero hA]
-  mod3_ring
+  have e0 := hypA_zero hA
+  echo_simp
+  echo_close
 
 /-- Lemma 3.66.2 (1): `[a_2]_121(ξ_0) = 0`. -/
 theorem xi0_121_eq_zero {a₀ : Coeffs k} (hA : HypA a₀) {l s : k} (hl : l ≠ 0)
@@ -981,7 +1007,7 @@ theorem echo_N2 (s' : k) (b : Coeffs k) :
     translate s' b 6 ⟨7, 6, 0⟩ - s' * translate s' b 5 ⟨6, 5, 0⟩ =
       b 6 ⟨7, 6, 0⟩ - s' ^ 2 * b 4 ⟨5, 4, 0⟩ + s' ^ 3 * b 3 ⟨4, 3, 0⟩ - s' ^ 5 * b 1 ⟨2, 1, 0⟩ := by
   echo_simp
-  mod3_ring
+  echo_close
 
 /-- Proposition 3.64.4 (1), (E1), for each `b` at the `λ`-point:
 `[a_6]_960 - s [a_5]_850 = [b_6]_960 - s^2 [b_4]_740 + s^3 [b_3]_630 - s^5 [b_1]_410`. -/
@@ -989,21 +1015,21 @@ theorem echo_E1 (s : k) (b : Coeffs k) :
     translate s b 6 ⟨9, 6, 0⟩ - s * translate s b 5 ⟨8, 5, 0⟩ =
       b 6 ⟨9, 6, 0⟩ - s ^ 2 * b 4 ⟨7, 4, 0⟩ + s ^ 3 * b 3 ⟨6, 3, 0⟩ - s ^ 5 * b 1 ⟨4, 1, 0⟩ := by
   echo_simp
-  mod3_ring
+  echo_close
 
 /-- Lemma 3.65.3 (3): `[a_3]_330 = [b_3]_330 + s' [b_2]_220 + s'^2 [b_1]_110 + 2s'^3`. -/
 theorem a3_330 (s' : k) (b : Coeffs k) :
     translate s' b 3 ⟨3, 3, 0⟩ =
       b 3 ⟨3, 3, 0⟩ + s' * b 2 ⟨2, 2, 0⟩ + s' ^ 2 * b 1 ⟨1, 1, 0⟩ + 2 * s' ^ 3 := by
   echo_simp
-  mod3_ring
+  echo_close
 
 /-- Lemma 3.65.3 (3): if `[a_3]_330(N_2) = 0`, `s' ≠ 0` and `[b_1]_110 = 0`, then `[b_3]_330` or
 `[b_2]_220` is not `0`. -/
 theorem phi_witness {s' : k} (hs : s' ≠ 0) (b : Coeffs k) (h₀ : translate s' b 3 ⟨3, 3, 0⟩ = 0)
     (h₁ : b 1 ⟨1, 1, 0⟩ = 0) : b 3 ⟨3, 3, 0⟩ ≠ 0 ∨ b 2 ⟨2, 2, 0⟩ ≠ 0 := by
   by_contra hc
-  push_neg at hc
+  simp only [not_or, ne_eq, not_not] at hc
   rw [a3_330, hc.1, hc.2, h₁] at h₀
   have : (2 : k) * s' ^ 3 = 0 := by linear_combination h₀
   rcases mul_eq_zero.1 this with h | h
@@ -1017,8 +1043,10 @@ theorem n2_650 {a₁ aX : Coeffs k} (hX : HCycle a₁ aX) (hS : SlopeGe a₁) (l
     translate s' (lamPoint l' aX) 5 ⟨6, 5, 0⟩ =
       l' ^ 3 * aX 5 ⟨3, 5, 3⟩ + l' ^ 4 * aX 5 ⟨2, 5, 4⟩ + 2 * s' * l' ^ 3 * aX 4 ⟨2, 4, 3⟩ +
         s' ^ 3 * l' ^ 2 * aX 2 ⟨1, 2, 2⟩ + 2 * s' ^ 4 * l' * aX 1 ⟨1, 1, 1⟩ := by
-  echo_simp [hcyc_apply hX, slope_zero hS]
-  mod3_ring
+  have e0 := hcyc_apply hX
+  have e1 := slope_zero hS
+  echo_simp
+  echo_close
 
 /-- Proposition 3.65.4 (3), (G5): with the coefficients at `N_1`,
 `[a_5]_650(N_2) = λ'^3 ρ + λ'^4 A_5 + 2s' λ'^3 A_4 + s'^3 λ'^2 A_2 + 2s'^4 λ' A_1`, with
@@ -1027,8 +1055,10 @@ theorem n2_650_n1 {a₁ aX : Coeffs k} (hX : HCycle a₁ aX) (hS : SlopeGe a₁)
     translate s' (lamPoint l' aX) 5 ⟨6, 5, 0⟩ =
       l' ^ 3 * a₁ 5 ⟨8, 5, 0⟩ + l' ^ 4 * a₁ 5 ⟨5, 5, 2⟩ + 2 * s' * l' ^ 3 * a₁ 4 ⟨5, 4, 1⟩ +
         s' ^ 3 * l' ^ 2 * a₁ 2 ⟨2, 2, 1⟩ + 2 * s' ^ 4 * l' * a₁ 1 ⟨2, 1, 0⟩ := by
-  echo_simp [hcyc_apply hX, slope_zero hS]
-  mod3_ring
+  have e0 := hcyc_apply hX
+  have e1 := slope_zero hS
+  echo_simp
+  echo_close
 
 /-- Proposition 3.64.4 (3), (E3): with the coefficients at `ξ_1`, `[a_6]_660(N_2)` is
 `λ'^3 [a_6]_363 + λ'^4 [a_6]_264 + s' λ'^3 [a_5]_253 + s'^2 λ'^2 [a_4]_242 + s'^3 λ'^2 [a_3]_132
@@ -1038,8 +1068,10 @@ theorem n2_660 {a₁ aX : Coeffs k} (hX : HCycle a₁ aX) (hS : SlopeGe a₁) (l
       l' ^ 3 * aX 6 ⟨3, 6, 3⟩ + l' ^ 4 * aX 6 ⟨2, 6, 4⟩ + s' * l' ^ 3 * aX 5 ⟨2, 5, 3⟩ +
         s' ^ 2 * l' ^ 2 * aX 4 ⟨2, 4, 2⟩ + s' ^ 3 * l' ^ 2 * aX 3 ⟨1, 3, 2⟩ +
         s' ^ 4 * l' * aX 2 ⟨1, 2, 1⟩ + s' ^ 6 := by
-  echo_simp [hcyc_apply hX, slope_zero hS]
-  mod3_ring
+  have e0 := hcyc_apply hX
+  have e1 := slope_zero hS
+  echo_simp
+  echo_close
 
 /-- Proposition 3.65.4 (3): with `f_0 ≥ i` at `N_1`, the echo `X` of Proposition 3.65.4 (2) is
 `λ'^4 [a_6]_861 - s'^2 λ'^3 [a_4]_541 + s'^3 λ'^2 [a_3]_530 - s'^5 λ' [a_1]_210`. -/
@@ -1049,8 +1081,11 @@ theorem echo_X {a₁ aX : Coeffs k} (hX : HCycle a₁ aX) (hS : SlopeGe a₁) (h
       l' ^ 4 * a₁ 6 ⟨8, 6, 1⟩ - s' ^ 2 * l' ^ 3 * a₁ 4 ⟨5, 4, 1⟩ +
         s' ^ 3 * l' ^ 2 * a₁ 3 ⟨5, 3, 0⟩ - s' ^ 5 * l' * a₁ 1 ⟨2, 1, 0⟩ := by
   rw [echo_N2]
-  echo_simp [hcyc_apply hX, slope_zero hS, muZero_zero hM]
-  mod3_ring
+  have e0 := hcyc_apply hX
+  have e1 := slope_zero hS
+  have e2 := muZero_zero hM
+  echo_simp
+  echo_close
 
 /-- Proposition 3.65.4 (4): if `[a_6]_861`, `[a_5]_552`, `[a_4]_541`, `[a_3]_530`, `[a_2]_221` and
 `[a_1]_210` at `N_1` are `0`, then `[a_5]_650(N_2) = λ'^3 ρ` and `[a_6]_760(N_2) = s' λ'^3 ρ`. -/
@@ -1073,8 +1108,10 @@ theorem echo_rho {a₁ aX : Coeffs k} (hX : HCycle a₁ aX) (hS : SlopeGe a₁) 
 theorem M_formula {a₁ aX : Coeffs k} (hX : HCycle a₁ aX) (hS : SlopeGe a₁) (l' s' : k) :
     translate s' (lamPoint l' aX) 4 ⟨5, 4, 0⟩ =
       l' ^ 3 * a₁ 4 ⟨5, 4, 1⟩ + s' ^ 3 * l' * a₁ 1 ⟨2, 1, 0⟩ := by
-  echo_simp [hcyc_apply hX, slope_zero hS]
-  mod3_ring
+  have e0 := hcyc_apply hX
+  have e1 := slope_zero hS
+  echo_simp
+  echo_close
 
 /-- Proposition 3.66.3: under (A), the cycle, `δ(N_1) ≥ 7/3` and `λ ≠ 0`,
 `[a_5]_650(N_2) = λ'^3 ρ + 2s' M`. -/
