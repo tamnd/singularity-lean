@@ -248,6 +248,7 @@ import Singularity.Invariant.SlopeData
 import Singularity.Invariant.TwoRises
 import Singularity.Invariant.GermVRises
 import Singularity.Invariant.GermW5Rises
+import Singularity.Invariant.EchoIdentities
 import Singularity.Example.HauserPerlega
 import Singularity.Example.HauserPerlegaCycle
 import Singularity.Example.Narasimhan
@@ -461,6 +462,7 @@ import Singularity.Valuation.DefectOneFinitelyGenerated
 import Singularity.Valuation.TameCorankOne
 import Singularity.Valuation.PurelyInseparableStepStatement
 import Singularity.Valuation.PropertyM
+import Singularity.Valuation.TranscendentalDistance
 import Singularity.Valuation.TranscendenceDefectTwo
 import Singularity.Valuation.KrasnerValuation
 import Singularity.Algebra.PerfectOfFinite
@@ -479,3 +481,4 @@ import Singularity.Valuation.NormOrthogonal
 import Singularity.Valuation.UniformGain
 import Singularity.Valuation.TranslationCoefficients
 import Singularity.Valuation.StepByPthRoot
+import Singularity.Scheme.PatchingChains

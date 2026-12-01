@@ -7957,6 +7957,126 @@ status:
       kind: theorem
       status: proved
       note: For a limit t of a pseudo Cauchy sequence c, the values v(t - c n) decrease strictly in multiplicative notation.
+    - name: Singularity.mul_pow_lt_mul_pow
+      kind: theorem
+      status: proved
+      note: 'A term beta * gamma ^ k with beta not zero and k at least 1 decreases strictly with gamma.'
+    - name: Singularity.mul_pow_lt_mul_pow_of_le
+      kind: theorem
+      status: proved
+      note: 'Two lines cross at most once. For i < j, if beta_j * gamma ^ j is at most beta_i * gamma ^ i, then the strict inequality holds at each smaller nonzero gamma.'
+    - name: Singularity.exists_lt_valuation_sub_of_strictAnti
+      kind: theorem
+      status: proved
+      note: 'If v(u - x n) is a strictly decreasing sequence mu n and the values v(x n - b) are constant from some index on, then mu n < v(u - b) for some n.'
+    - name: Singularity.IsTranscendentalPseudoLimit
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The element t is a limit of a pseudo Cauchy sequence c in K of transcendental type for the valuation subring W of F.'
+    - name: Singularity.taylorMax
+      kind: definition
+      status: proved
+      note: 'The largest of the values w(f_j(t)) * gamma ^ j with 1 <= j <= deg f, where f_j is the j-th Hasse derivative. In additive notation it is the minimum of beta_j + j gamma.'
+    - name: Singularity.taylorMax_mono
+      kind: theorem
+      status: proved
+      note: 'The Taylor maximum increases with gamma.'
+    - name: Singularity.le_taylorMax
+      kind: theorem
+      status: proved
+      note: 'Each term of the Taylor maximum is at most the Taylor maximum.'
+    - name: Singularity.valuation_aeval_sub_eq_of_dominant
+      kind: theorem
+      status: proved
+      note: 'The Taylor formula at t. If the term of index k of f at t in the direction a - t is strictly the largest, then w(f(t) - f(a)) = w(f_k(t)) * w(t - a) ^ k.'
+    - name: Singularity.IsTranscendentalPseudoLimit.strictAnti
+      kind: theorem
+      status: proved
+      note: 'The values w(t - c n) decrease strictly.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_eval_eq
+      kind: theorem
+      status: proved
+      note: 'The values of a polynomial at the elements c n are constant from some index on.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_eval_sub_eq
+      kind: theorem
+      status: proved
+      note: 'The values of f(c n) - b are constant from some index on.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_lt_valuation_sub
+      kind: theorem
+      status: proved
+      note: 'For each b in K some c n is strictly closer to t than b. The distances of the c n are cofinal in the distance of t.'
+    - name: Singularity.IsTranscendentalPseudoLimit.valuation_sub_ne_zero
+      kind: theorem
+      status: proved
+      note: 'The element t is not in K.'
+    - name: Singularity.IsTranscendentalPseudoLimit.valuation_sub_lt_of_le
+      kind: theorem
+      status: proved
+      note: 'If w(t - a) < w(t - c N), then w(t - a) < w(t - c n) for each n <= N.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_order_near
+      kind: theorem
+      status: proved
+      note: 'For i < j and beta_i not zero, the order of the terms beta_i * w(t - a) ^ i and beta_j * w(t - a) ^ j is the same for all a near the endpoint.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_order_near_of_ne
+      kind: theorem
+      status: proved
+      note: 'The same for two different indices with nonzero coefficients.'
+    - name: Singularity.IsTranscendentalPseudoLimit.valuation_aeval_hasseDeriv_natDegree_ne_zero
+      kind: theorem
+      status: proved
+      note: 'If f is not zero, then the value of its leading Hasse derivative at t is not zero.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_dominant_index_seq
+      kind: theorem
+      status: proved
+      note: 'Near the endpoint, measured by the sequence c, one Taylor term of f at t is strictly the largest.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_eq_seq
+      kind: theorem
+      status: proved
+      note: 'Lemma A3.1 of the proof of Target T1, first part, measured by the sequence c. Near the endpoint, w(f(t) - f(a)) is the dominant Taylor term and the Taylor maximum.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_dominant_index
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.1, first part. There is a0 in K such that for each a closer to t than a0, one fixed Taylor term of f at t is strictly the largest and w(f(t) - f(a)) is this term.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_taylorMax_lt
+      kind: theorem
+      status: proved
+      note: 'For each b in K there is a in K whose Taylor maximum is less than w(f(t) - b).'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.1 in cut form. Some w(f(t) - b) is less than r if and only if some Taylor maximum at w(t - a) is less than r. The distance of f(t) is the minimum of beta_j + j lambda.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_valuation_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.1, second part. The distance of f(t) from K is not attained.'
+    - name: Singularity.IsTranscendentalPseudoLimit.transcendental
+      kind: theorem
+      status: proved
+      note: 'The limit t is transcendental over K.'
+    - name: Singularity.IsTranscendentalPseudoLimit.valuation_aeval_ne_zero
+      kind: theorem
+      status: proved
+      note: 'A nonzero polynomial over K has a nonzero value at t.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_hasseDeriv_mul_pow_lt
+      kind: theorem
+      status: proved
+      note: 'The step of Lemma A3.2 of the proof of Target T1 with the theorem of Lucas. If i < j, p does not divide C(j, i) and f_j is not zero, then w(f_j(t)) * w(t - a0) ^ (j - i) < w(f_i(t)) for some a0 in K.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_hasseDeriv_mul_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.2. If i < j, p does not divide C(j, i) and f_j is not zero, then the term of index i is strictly larger than the term of index j near the endpoint.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_pow_lt_of_not_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.2. If f_j is not zero and j is not a power of p, then a term of index p ^ e < j is strictly larger than the term of index j near the endpoint.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_pow_dominant_index
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemmas A3.1 and A3.2. The dominant index of f near the endpoint is a power of p.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_eq_pow_of_isMin
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.2 in additive form. With a map e from the values to the real numbers and an upper bound Lambda of the distances of t, each index of the least value of e(beta_k) + k Lambda is a power of p.'
     - name: Singularity.PropertyMPseudoLimitStep
       kind: statement
       status: known
@@ -8633,3 +8753,31 @@ status:
       kind: statement
       status: open
       note: "Target T3 of the milestone HR2 in the form of Problem 6.11.13 of Volume 9 of the handbook. StepByPthRootStatement for each prime p, each algebraically closed field k of characteristic p, each field F over k and each valuation of F with values in the nonnegative reals. Problem 6.11.13 is this statement for m >= 3, and it is open. For m = 1 and m = 2 the handbook has it only through quoted theorems (Remark 6.11.14, part 2), and these cases are not in Lean. This is a definition of a proposition, not an axiom. The relation to LocalUniformizationWildCorankOne (Theorem 6.11.10) is not proved."
+    - name: Singularity.WeakPatching
+      kind: definition
+      status: proved
+      note: "The condition (A^w) of Proposition 3.24.21 of Volume 9 of the handbook, in topological form, for the union of the sets Γ i."
+    - name: Singularity.HasBadChain
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 3.67.4 of the handbook. A sequence of links, possibly empty, from a set Γ i that meets L to a set Γ j that meets A \\ U. Two sets are linked if they meet at a point of A."
+    - name: Singularity.weakPatching_iff_not_hasBadChain
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 3.67.4 of the handbook, the chain criterion, in topological form, for finitely many sets Γ i that are the closures of points. The geometric reading for the models V_2 and V_3 is not in Lean."
+    - name: Singularity.not_hasBadChain_of_weakPatching
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 3.67.4 of the handbook, the direction from (A^w) to no bad chain."
+    - name: Singularity.weakPatching_of_not_hasBadChain
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 3.67.4 of the handbook, the direction from no bad chain to (A^w), for finitely many closed sets."
+    - name: Singularity.weakPatching_of_subset
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 3.67.5, part 1, of the handbook, in topological form."
+    - name: Singularity.not_weakPatching_of_meets
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 3.67.5, part 4, of the handbook, in topological form, the form of Lemma 3.26.8."
