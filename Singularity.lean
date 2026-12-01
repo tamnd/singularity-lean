@@ -368,6 +368,7 @@ import Singularity.Valuation.PthRootImmediate
 import Singularity.Valuation.PthRootRamified
 import Singularity.Valuation.PthRootExtension
 import Singularity.Valuation.PthPowerNormalization
+import Singularity.Valuation.FullNormalizationExamples
 import Singularity.Valuation.MonomialPBasisValues
 import Singularity.Valuation.PthRootDerivativeZero
 import Singularity.Valuation.ArtinSchreierReducedForm
