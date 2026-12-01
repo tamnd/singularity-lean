@@ -1972,6 +1972,174 @@ status:
       kind: theorem
       status: proved
       note: The last part of Step 4 of the reduction of Cossart-Piltant, the induction on the degree of a Galois extension of degree p ^ r. The passage through one Galois step of degree p is an explicit hypothesis (LocalUniformizationGaloisStep) that the library does not prove.
+    - name: Singularity.exists_subgroup_le_card_pow
+      kind: theorem
+      status: proved
+      note: 'In a finite group, a subgroup of order p ^ s is contained in a subgroup of order p ^ j for each j >= s with p ^ j dividing the order of the group, by the theorem of Sylow applied j - s times. Level 5 of the Lean plan for Target T1.'
+    - name: Singularity.exists_isGalois_le_finrank_eq_prime
+      kind: theorem
+      status: proved
+      note: 'Let L/K be Galois of degree p ^ (r + 1) and let F be an intermediate field different from K. There is a Galois subextension M of degree p with M <= F and [L : M] = p ^ r. Level 5 of the Lean plan for Target T1.'
+    - name: Singularity.exists_artinSchreier_tower_le
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Proposition 4.5.14, step (e) of the handbook. In characteristic p, each intermediate field F of a Galois extension of degree p ^ r is reached from the base by a tower of Artin-Schreier steps of degree p. The field F need not be Galois over the base.'
+    - name: Singularity.exists_finrank_eq_pow_of_isPGroup
+      kind: theorem
+      status: proved
+      note: 'The degree of a finite Galois extension whose Galois group is a p-group is a power of p.'
+    - name: Singularity.exists_artinSchreier_tower_le_of_isPGroup
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Proposition 4.5.14, step (e) of the handbook, for a Galois group that is a p-group. That the group is a p-group (stage A6 of the proof of Target T1) is a hypothesis.'
+    - name: Singularity.artinSchreier_tower_induction
+      kind: theorem
+      status: proved
+      note: 'The induction along the tower. A property of intermediate fields that holds for the base and passes along each Artin-Schreier step of degree p holds for each intermediate field. The passage along one step (Volume 9, Proposition 4.5.12, Levels 2 and 3 of the plan) is a hypothesis. This does not prove Target T1.'
+    - name: Singularity.artinSchreier_tower_induction_of_isPGroup
+      kind: theorem
+      status: proved
+      note: 'The induction along the tower when the Galois group is a p-group. The passage along one step and the claim that the group is a p-group are hypotheses. This does not prove Target T1.'
+    - name: Singularity.AddSubgroup.primeToPDenominators_of_coprime_relIndex
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 4.3.3 of the handbook, a step. If the index of L in A is prime to p, then each element of A has a multiple in L by a number prime to p.'
+    - name: Singularity.AddSubgroup.inf_map_nsmul_of_coprime_relIndex
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 4.3.3 of the handbook. If L <= A and the index of L in A is prime to p, then L meets p A in p L.'
+    - name: Singularity.kummerMonomial
+      kind: definition
+      status: proved
+      note: 'The monomial y ^ a, the product of the y_i ^ a_i, for an exponent vector a in {0, ..., n - 1} ^ m.'
+    - name: Singularity.kummerMonomial_zero
+      kind: theorem
+      status: proved
+      note: 'The monomial y ^ 0 is 1.'
+    - name: Singularity.exists_prod_pow_eq_smul_monomial
+      kind: theorem
+      status: proved
+      note: 'If y_i ^ n is in K for each i, a product of powers of the y_i is an element of K times a monomial y ^ a with a_i < n.'
+    - name: Singularity.toSubmodule_adjoin_eq_span_monomial
+      kind: theorem
+      status: proved
+      note: 'If y_i ^ n is in K for each i and n is not 0, the algebra K[y] is the K-span of the monomials y ^ a with a_i < n.'
+    - name: Singularity.mem_adjoin_iff_mem_span_monomial
+      kind: theorem
+      status: proved
+      note: 'If y_i ^ n is in K for each i and n is not 0, the field K(y) is the K-span of the monomials y ^ a with a_i < n.'
+    - name: Singularity.valuation_monomial_ne_mul
+      kind: theorem
+      status: proved
+      note: 'The grading of a tame base change (Volume 9, Section 4.3 of the handbook). If the values of the y_i are free and the values of F are n times the group that they generate, the monomials y ^ a with a_i < n have values in different cosets of the values of F.'
+    - name: Singularity.valuation_free_of_immediate
+      kind: theorem
+      status: proved
+      note: 'The coset hypothesis passes from K to an extension F whose values are values of K, for example an immediate extension.'
+    - name: Singularity.kummerMonomial_ne_zero
+      kind: theorem
+      status: proved
+      note: 'A monomial in nonzero elements is not 0.'
+    - name: Singularity.linearIndependent_monomial_of_free
+      kind: theorem
+      status: proved
+      note: 'Under the hypotheses of valuation_monomial_ne_mul, the monomials y ^ a with a_i < n are linearly independent over F.'
+    - name: Singularity.valuation_sum_monomial_eq_sup'
+      kind: theorem
+      status: proved
+      note: 'The value formula of the grading of a tame base change. The value of a sum of terms c_a y ^ a is the largest value of a term.'
+    - name: Singularity.finrank_adjoin_eq_pow_card
+      kind: theorem
+      status: proved
+      note: 'The degree of the tame base change K(y) over K is n ^ m when y_i ^ n is in K and the values of the y_i are free with the values of K equal to n times their group.'
+    - name: Singularity.valuation_sub_le_of_cosets
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 4.3.1 of the handbook, a step. If the monomials have values in different cosets of the values of F, then w(u - b_0) <= w(u - sum of b_a y ^ a) for u and b_a in F.'
+    - name: Singularity.exists_valuation_sub_lt_iff_of_cosets
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 4.3.1 of the handbook in the graded form. If the monomials have values in different cosets of the values of F, an element of F is at a distance less than r from the K-span of the monomials if and only if it is at a distance less than r from K.'
+    - name: Singularity.eq_of_le_of_le_adjoin_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Proposition 4.6.2, Step 4 of the handbook, the descent of the field. If B <= F, y_i ^ n is in B, F <= B(y) and the monomials are linearly independent over F, then B = F. The inclusion of the henselization in B_V(y) is a hypothesis.'
+    - name: Singularity.charProj
+      kind: definition
+      status: proved
+      note: 'Volume 9, Lemma 4.6.1 of the handbook. The component of u for a character chi of the Galois group G, the average of chi(sigma)^(-1) sigma(u) over G.'
+    - name: Singularity.charProj_add
+      kind: theorem
+      status: proved
+      note: 'The component for a character is additive.'
+    - name: Singularity.charProj_smul
+      kind: theorem
+      status: proved
+      note: 'The component for a character is linear over the base field.'
+    - name: Singularity.charProjLinearMap
+      kind: definition
+      status: proved
+      note: 'The component for a character as a linear map over the base field.'
+    - name: Singularity.charProjLinearMap_apply
+      kind: theorem
+      status: proved
+      note: 'The value of charProjLinearMap is charProj.'
+    - name: Singularity.charProj_sub
+      kind: theorem
+      status: proved
+      note: 'The component of a difference is the difference of the components.'
+    - name: Singularity.charProj_apply
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 4.6.1 of the handbook. The component for chi moves by chi: tau(u_chi) = chi(tau) u_chi.'
+    - name: Singularity.charProj_div_mem_bot
+      kind: theorem
+      status: proved
+      note: 'If M/F is Galois and z moves by chi, then u_chi / z is in F.'
+    - name: Singularity.charProj_eq_self_of_eigen
+      kind: theorem
+      status: proved
+      note: 'If z moves by chi and the order of G is not 0 in M, the component of z for chi is z.'
+    - name: Singularity.charProj_eq_zero_of_eigen
+      kind: theorem
+      status: proved
+      note: 'If z moves by chi'' and chi is not chi'', the component of z for chi is 0, by the sum of the values of a nontrivial character.'
+    - name: Singularity.charProj_sum_smul_of_eigen
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 4.6.1 of the handbook. If the z_a move by different characters chi_a, the chi_a-component of the sum of the c_b z_b is c_a z_a.'
+    - name: Singularity.sum_charProj_eq_self
+      kind: theorem
+      status: proved
+      note: 'An element of the span of the z_a is the sum of its components.'
+    - name: Singularity.eq_one_of_pow_eq_one
+      kind: theorem
+      status: proved
+      note: 'In a linearly ordered commutative group with zero, an element with a positive power equal to 1 is 1.'
+    - name: Singularity.valuation_algebraMap_char_inv
+      kind: theorem
+      status: proved
+      note: 'The values of a character of a finite group are roots of unity, so their values for a valuation are 1.'
+    - name: Singularity.valuation_charProj_le
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Proposition 4.6.2, Step 2 of the handbook, the averaging. If w is invariant under G and w(|G|) = 1, then w(u_chi) <= w(u). The invariance of w (the uniqueness for the henselization, Level 3 of the plan) is a hypothesis.'
+    - name: Singularity.valuation_charProj_lt
+      kind: theorem
+      status: proved
+      note: 'The strict form of valuation_charProj_le.'
+    - name: Singularity.valuation_charProj_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Proposition 4.6.2, Step 3 of the handbook. If w is invariant under G, w(|G|) = 1 and w(u - t) < r, then w(u_chi - t_chi) < r.'
+    - name: Singularity.valuation_smul_le_of_eigen
+      kind: theorem
+      status: proved
+      note: 'Each term c_a z_a of a sum of eigenvectors for different characters has a value at most the value of the sum.'
+    - name: Singularity.exists_valuation_sub_lt_iff_mul
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Proposition 4.6.2, Step 5 of the handbook, the shift of the distance. For z not 0 in a subfield S, z^(-1) T is at a distance less than r from S if and only if T is at a distance less than r w(z) from S.'
     - name: Singularity.finiteDimensional_residueField_and_finrank_le
       kind: theorem
       status: proved

@@ -330,6 +330,9 @@ import Singularity.Valuation.EtaleGenerator
 import Singularity.Valuation.EtaleGeneratorExistence
 import Singularity.Valuation.MonomialFiniteExtension
 import Singularity.Valuation.DegreePTowers
+import Singularity.Valuation.T1TowerPGroup
+import Singularity.Valuation.T1DescentGrading
+import Singularity.Valuation.T1DescentAverage
 import Singularity.Valuation.RegularCenterTowers
 import Singularity.Valuation.WeakLogMonomialization
 import Singularity.Valuation.MonomialEndCases
