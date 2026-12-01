@@ -2449,6 +2449,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Corollary 2.1.3 and Theorem 3.1.2 for one extension of the handbook. The inequality e f at most n.'
+    - name: Singularity.exists_forall_valuation_sub_le_of_card_mul_finrank_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Proposition 3.2.3 of the handbook. If e f = n, then each z in L but not in K has a best approximation in K. The families x and y are chosen from e and f.'
+    - name: Singularity.card_quotient_mul_finrank_residueField_lt_finrank_of_forall_exists
+      kind: theorem
+      status: proved
+      note: 'Volume 3, the remark after Proposition 3.2.3 of the handbook. If some z in L but not in K has no best approximation in K, then e f is less than n.'
     - name: Singularity.idealOrd_chartTransformIdeal_le
       kind: theorem
       status: proved
