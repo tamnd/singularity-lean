@@ -212,7 +212,9 @@ theorem slope_expT_sub_fix (s u₁ ρ : ℚ) :
 /-- Lemma 3.51.3 (3): `u_2' - u_0' = u_1 + ρ - 1`. -/
 theorem u_diff_expT (i n b r : ℚ) (hi : i ≠ 0) :
     (n + 2 * b + 2 * r - 4 * i) / i - (n + b + r - 3 * i) / i = b / i + r / i - 1 := by
-  field_simp
+  have h : (n + 2 * b + 2 * r - 4 * i) / i - (n + b + r - 3 * i) / i = (b + r - i) / i := by
+    ring
+  rw [h, sub_div, add_div, div_self hi]
 
 /-- Lemma 3.51.3 (4): the fixed points of `T`. -/
 theorem expT_eq_self_iff (i e₀ e₁ e₂ r : ℤ) :
