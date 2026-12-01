@@ -2653,6 +2653,50 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Lemma 2.3.1 of the handbook. The local ring of a surface at a closed point is regular if and only if F is not in the square of the maximal ideal.'
+    - name: Singularity.Algebra.mem_pointIdeal_iff_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.1 of the handbook, a step. A polynomial is in the ideal of the point x if and only if it vanishes at x.'
+    - name: Singularity.Algebra.pointIdeal_eq_ker_eval
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.1 of the handbook, a step. The ideal of the point x is the kernel of the evaluation at x.'
+    - name: Singularity.Algebra.isMaximal_pointIdeal
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.1 of the handbook, a step. Over a field, the ideal of a rational point is a maximal ideal.'
+    - name: Singularity.Algebra.isRegularLocalRing_quotient_localization_mvPolynomial_iff_of_finite
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.1 of the handbook, the regularity, for each finite set of variables.'
+    - name: Singularity.Algebra.isRegularLocalRing_quotient_localization_pointIdeal_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.1 of the handbook, at a rational point. The local ring is regular if and only if some partial derivative of F does not vanish at the point.'
+    - name: Singularity.Algebra.X_none_pow_sub_rename_some_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.4 of the handbook, a step. For p not zero, the polynomial w^p - G is not zero.'
+    - name: Singularity.Algebra.isRegularLocalRing_purelyInseparable_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.4 of the handbook, for each finite set of variables. The surface w^p = G is regular at a rational point if and only if some partial derivative of G does not vanish there.'
+    - name: Singularity.Algebra.isRegularLocalRing_purelyInseparable_iff_fin_two
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.4 of the handbook. The surface w^p = G(s, t) is regular at (a, b, c) if and only if G_s(a, b) or G_t(a, b) is not zero.'
+    - name: Singularity.Algebra.eval_pderiv_X_pow_succ_of_charP
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Example 2.3.5 of the handbook, a step. In characteristic p, the derivative of x^(p+1) is x^p.'
+    - name: Singularity.Algebra.pderiv_X_pow_of_ne
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Example 2.3.5 of the handbook, a step. The partial derivative of a power of another variable is zero.'
+    - name: Singularity.Algebra.isRegularLocalRing_exampleTwoThreeFive_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Example 2.3.5 of the handbook, on rational points. The surface z^p = x^(p+1) + y^(p+1) is regular at a rational point (a, b, c) if and only if a or b is not zero.'
     - name: Singularity.isRegularLocalRing_of_height_le_one
       kind: theorem
       status: proved
