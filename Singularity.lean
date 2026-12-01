@@ -358,6 +358,7 @@ import Singularity.Valuation.ArtinSchreierClass
 import Singularity.Valuation.ArtinSchreierValue
 import Singularity.Valuation.RankOneArchimedean
 import Singularity.Valuation.ApproximationRankOne
+import Singularity.Valuation.ApproximationIncomparable
 import Singularity.Valuation.ZariskiRiemannClosure
 import Singularity.Valuation.RankDimension
 import Singularity.Valuation.ValuationRingProperties
