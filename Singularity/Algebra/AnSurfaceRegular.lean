@@ -68,8 +68,8 @@ theorem eval_pderiv_two_anSurface (n : ℕ) (x : Fin 3 → k) :
 theorem isRegularLocalRing_anSurface_iff {n : ℕ} (hn : n ≠ 0) (x : Fin 3 → k)
     (hx : x 0 * x 1 = x 2 ^ n) :
     IsRegularLocalRing (Localization.AtPrime (pointIdeal x) ⧸
-      span {algebraMap (MvPolynomial (Fin 3) k) (Localization.AtPrime (pointIdeal x))
-        (X 0 * X 1 - X 2 ^ n)}) ↔
+      span {(algebraMap (MvPolynomial (Fin 3) k) (Localization.AtPrime (pointIdeal x))
+        (X 0 * X 1 - X 2 ^ n))}) ↔
       x 0 ≠ 0 ∨ x 1 ≠ 0 ∨ n = 1 := by
   have hF : eval x (X 0 * X 1 - X 2 ^ n : MvPolynomial (Fin 3) k) = 0 := by
     rw [map_sub, map_mul, map_pow, eval_X, eval_X, eval_X, hx, sub_self]
@@ -112,8 +112,8 @@ theorem isRegularLocalRing_anSurface_iff {n : ℕ} (hn : n ≠ 0) (x : Fin 3 →
 /-- The claim of Volume 4, Proposition 2.3.2, part 1 of the handbook, at the origin. Let `n ≠ 0`. Then `X_n = V(xy - z^n)` is regular at the origin if and only if `n = 1`. -/
 theorem isRegularLocalRing_anSurface_origin_iff {n : ℕ} (hn : n ≠ 0) :
     IsRegularLocalRing (Localization.AtPrime (pointIdeal (0 : Fin 3 → k)) ⧸
-      span {algebraMap (MvPolynomial (Fin 3) k) (Localization.AtPrime (pointIdeal (0 : Fin 3 → k)))
-        (X 0 * X 1 - X 2 ^ n)}) ↔ n = 1 := by
+      span {(algebraMap (MvPolynomial (Fin 3) k) (Localization.AtPrime (pointIdeal (0 : Fin 3 → k)))
+        (X 0 * X 1 - X 2 ^ n))}) ↔ n = 1 := by
   have hx : (0 : Fin 3 → k) 0 * (0 : Fin 3 → k) 1 = (0 : Fin 3 → k) 2 ^ n := by
     show (0 : k) * 0 = 0 ^ n
     rw [zero_mul, zero_pow hn]
