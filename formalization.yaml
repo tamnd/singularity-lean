@@ -4965,6 +4965,94 @@ status:
       kind: theorem
       status: proved
       note: "The equation after the change. If z^p = f(x), then (z - Q(x))^p = (f - Q^p)(x)."
+    - name: Singularity.hasseDeriv_X_pow_eq_C_choose_mul
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. The Hasse derivative of order k of X^n is the binomial coefficient C(n, k) times X^(n - k).'
+    - name: Singularity.hasseDeriv_C_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. The Hasse derivatives are linear over the constants.'
+    - name: Singularity.natCast_char_add_one
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. In characteristic p, the number p + 1 is 1.'
+    - name: Singularity.X_mul_X_add_C_pow_char
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. In characteristic p, X (X + G)^p = X^(p+1) + G^p X.'
+    - name: Singularity.hasseDeriv_one_X_pow_succ_add
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. For f = X^(p+1) + G^p X, the first Hasse derivative is (X + G)^p.'
+    - name: Singularity.hasseDeriv_char_X_pow_succ_add
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. For f = X^(p+1) + G^p X, the Hasse derivative of order p is X.'
+    - name: Singularity.hasseDeriv_char_add_one_X_pow_succ_add
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. For f = X^(p+1) + G^p X, the Hasse derivative of order p + 1 is 1.'
+    - name: Singularity.hasseDeriv_X_pow_succ_add_of_ne
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. For f = X^(p+1) + G^p X, the other Hasse derivatives of order at least 2 are zero.'
+    - name: Singularity.hasseDeriv_X_sub_C_pow_char
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. In characteristic p, the Hasse derivative of order k of (X - c)^p is 1 for k = p and 0 for the other k not 0.'
+    - name: Singularity.hasseDeriv_one_normalize_X_pow_succ_add
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. Part 1. The first Hasse derivative does not change under the normalization.'
+    - name: Singularity.hasseDeriv_char_normalize_X_pow_succ_add
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. Part 1. After the normalization the Hasse derivative of order p is X - c0^p.'
+    - name: Singularity.hasseDeriv_char_add_one_normalize_X_pow_succ_add
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. Part 1. After the normalization the Hasse derivative of order p + 1 is 1.'
+    - name: Singularity.pow_char_sub_mul_sub_eq_eval
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. Part 1. If z^p = f(x), then (z - c0 (x - c))^p is the value of the normalized polynomial at x.'
+    - name: Singularity.add_pow_char_add_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. Part 4. For x = (c0 + tau)^p, x + G = (c0^p + G) + tau^p.'
+    - name: Singularity.add_pow_char_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. Part 3. For x = (c0 + tau)^p, x - c = tau^p - (c - c0^p).'
+    - name: Singularity.sub_mul_sub_eq_of_eq_add_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. Part 4. The formula for z - c0 (x - c) in terms of tau.'
+    - name: Singularity.div_add_pow_eq_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. If z^p = x (x + G)^p and x + G is not 0, then t = z/(x + G) has t^p = x.'
+    - name: Singularity.eq_div_add_pow_succ_add_mul
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.9 of the handbook. If z^p = x (x + G)^p and x + G is not 0, then z = t^(p+1) + G t for t = z/(x + G).'
+    - name: Singularity.hasseDeriv_three_cubic
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.11 of the handbook. The Hasse derivative of order 3 of a X^3 + d X^2 + G X + b is a.'
+    - name: Singularity.hasseDeriv_one_cubic_of_charTwo
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.11 of the handbook. In characteristic 2, the first Hasse derivative of a X^3 + d X^2 + G X + b is a X^2 + G.'
+    - name: Singularity.hasseDeriv_two_cubic_of_charTwo
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.11 of the handbook. In characteristic 2, the Hasse derivative of order 2 of a X^3 + d X^2 + G X + b is a X + d.'
+    - name: Singularity.cubic_sub_C_sq_mul_X_sub_C_sq
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.11 of the handbook. Part 1. In characteristic 2, the formula for the normalized cubic.'
     - name: Singularity.exists_valuation_sum_mul_pow_eq
       kind: theorem
       status: proved
