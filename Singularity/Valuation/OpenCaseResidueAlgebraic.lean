@@ -303,7 +303,7 @@ theorem localUniformizationPerfectInDim_four_of_problemW_residueAlgebraic (p : �
         (foliatedLogMonomializationResidueAlgebraic_of_problemW (hW k) (hout k)) (hmono k))
       hK htr V ?_
     exact (isResidueAlgebraic_iff V).2 ((residueTrdeg_eq_zero_iff V).1 h0)
-  · refine hasLocalUniformization_of_residueTrdeg_ne_zero (fun m hm => ?_) hK htr V h0
+  · refine hasLocalUniformization_of_residueTrdeg_ne_zero (p := p) (fun m hm => ?_) hK htr V h0
     interval_cases m
     · exact localUniformizationInDim_zero p
     · exact localUniformizationInDim_one p
