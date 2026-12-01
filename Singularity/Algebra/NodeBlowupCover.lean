@@ -153,7 +153,7 @@ theorem reesIrrelevant_eq_span (g : ι → A) :
   · rw [Ideal.span_le]
     rintro _ ⟨i, rfl⟩
     rw [SetLike.mem_coe, mem_reesIrrelevant, coe_reesGen, coeff_monomial]
-    exact if_neg one_ne_zero
+    exact ite_eq_right_iff.mpr fun h => absurd h one_ne_zero
 
 /-- Volume 4, Lemma 1.1.3, part 1 of the handbook, in algebraic form. Let `I = (g_i)`. An ideal of the Rees algebra that does not contain the irrelevant ideal misses one of the elements `g_i t`. For a homogeneous prime, this says that the open sets `D₊(g_i t)` cover `Proj S`. -/
 theorem exists_reesGen_notMem (g : ι → A) {𝔭 : Ideal (reesAlgebra (Ideal.span (Set.range g)))}
@@ -231,7 +231,7 @@ section Node
 variable {R : Type*} [CommRing R] (c : R)
 
 /-- The center `I = (u, v, t₁, t₂)` of the blowup, as an ideal of `P = R[u, v, t₁, t₂] / (u v - t₁ t₂ c)`. -/
-abbrev nodeBlowupCenter : Ideal (NodeBlowupRing c) :=
+noncomputable abbrev nodeBlowupCenter : Ideal (NodeBlowupRing c) :=
   Ideal.span (Set.range (nodeBlowupX c))
 
 /-- Volume 8, Proposition 2.4.3 of the handbook, the cover in algebraic form. An ideal of the Rees algebra of `I = (u, v, t₁, t₂)` that does not contain the irrelevant ideal misses one of `u t`, `v t`, `t₁ t`, `t₂ t`. So the four sets `D₊(x t)` with `x ∈ {u, v, t₁, t₂}` cover the blowup `Proj S`. -/
