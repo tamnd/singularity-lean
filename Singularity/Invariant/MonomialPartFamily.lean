@@ -77,7 +77,7 @@ theorem prod_pow_dvd_of_forall_pow_dvd {s : Finset ι} {t : ι → R} (hp : ∀ 
     intro x hp hd hx
     obtain ⟨y, rfl⟩ := hx a (Finset.mem_insert_self a s)
     rw [Finset.prod_insert ha]
-    refine mul_dvd_mul_left _ (ih y (fun i hi => hp i (Finset.mem_insert_of_mem hi))
+    refine mul_dvd_mul_left _ (@ih y (fun i hi => hp i (Finset.mem_insert_of_mem hi))
       (fun i hi j hj hij => hd i (Finset.mem_insert_of_mem hi) j (Finset.mem_insert_of_mem hj) hij)
       ?_)
     intro i hi
@@ -161,7 +161,11 @@ theorem eq_familyNonmonoPart_of_mul {s : Finset ι} {t : ι → R} (hp : ∀ i �
       obtain ⟨w, hw⟩ := mem_span_singleton.mp (hle hmem)
       have hta : t i ^ a i ≠ 0 := pow_ne_zero _ (hp i hi).ne_zero
       have hw' : (∏ j ∈ s.erase i, t j ^ a j) * z = t i * w :=
-        mul_left_cancel₀ hta (by linear_combination hw + z * hsplit)
+        mul_left_cancel₀ hta (by
+          calc t i ^ a i * ((∏ j ∈ s.erase i, t j ^ a j) * z)
+              = (∏ j ∈ s, t j ^ a j) * z := by rw [← mul_assoc, hsplit]
+            _ = t i ^ (a i + 1) * w := hw
+            _ = t i ^ a i * (t i * w) := by ring)
       exact mem_span_singleton.mpr (((hp i hi).dvd_or_dvd ⟨w, hw'⟩).resolve_left hQ)
   refine ⟨hdo, ?_⟩
   have hgen : familyMonoGen s t I = ∏ i ∈ s, t i ^ a i := by
