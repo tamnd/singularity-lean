@@ -325,6 +325,7 @@ import Singularity.Valuation.T1TieAdditive
 import Singularity.Valuation.T1TieUniformGain
 import Singularity.Valuation.T1TieTheorem
 import Singularity.Valuation.T1TieLink
+import Singularity.Valuation.T1TameBaseChange
 import Singularity.Valuation.EtaleRegular
 import Singularity.Valuation.EtaleGenerator
 import Singularity.Valuation.EtaleGeneratorExistence
