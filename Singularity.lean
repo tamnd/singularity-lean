@@ -319,6 +319,7 @@ import Singularity.Valuation.T1DistanceNegative
 import Singularity.Valuation.T1DistanceZero
 import Singularity.Valuation.T1DistanceDominantIndex
 import Singularity.Valuation.T1DistanceLink
+import Singularity.Valuation.T1ApproximationType
 import Singularity.Valuation.EtaleRegular
 import Singularity.Valuation.EtaleGenerator
 import Singularity.Valuation.EtaleGeneratorExistence

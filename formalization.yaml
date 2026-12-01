@@ -1544,6 +1544,74 @@ status:
       kind: theorem
       status: proved
       note: 'Kernel 10 for Target T1 without the hypothesis hdist. Some centre a with l < w(t - a) and some r give f - (r^p - r) with M = {1}. The approximation type, the root families and a nonzero reduced coefficient at some centre are hypotheses.'
+    - name: Singularity.exists_strictAnti_le
+      kind: theorem
+      status: proved
+      note: 'A step of Lemma A2 for Target T1. If each element has a better one, then each sequence d has a sequence c below it whose values decrease strictly.'
+    - name: Singularity.not_isPseudoLimit_of_cofinal
+      kind: theorem
+      status: proved
+      note: 'Lemma A2.3 for Target T1. If the values w(t - c n) decrease strictly and are cofinal, then no element of K is a limit of c.'
+    - name: Singularity.ImmediateOver.exists_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Lemma A2.1 for Target T1. In an immediate extension, no element of K is a best approximation of t outside K.'
+    - name: Singularity.ImmediateOver.exists_valuation_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Corollary A2.1.1 for Target T1. In an immediate extension, each value above some w(t - a) is a value w(t - a').'
+    - name: Singularity.exists_strictMono_nnreal
+      kind: theorem
+      status: proved
+      note: 'A MulArchimedean linearly ordered commutative group with zero has a strictly monotone homomorphism into the nonnegative reals.'
+    - name: Singularity.realEndpoint
+      kind: definition
+      status: proved
+      note: 'The real endpoint of Target T1: the infimum in the nonnegative reals of the image of a set of values. For the values w(t - a) it is exp(-delta), with delta the distance of t from K.'
+    - name: Singularity.isGLB_iff_eq_realEndpoint
+      kind: theorem
+      status: proved
+      note: 'For a nonempty set S of nonzero values with no minimum that is closed upwards, a value g is the greatest lower bound of S if and only if its real image is the real endpoint.'
+    - name: Singularity.PseudoCauchyTranscendental
+      kind: definition
+      status: proved
+      note: 'The hypothesis of Lemma A2 for Target T1: each pseudo Cauchy sequence in K without a limit in K is of transcendental type. This is Theorem 3 of Kaplansky for algebraically maximal fields.'
+    - name: Singularity.eventually_const_or_isLimit
+      kind: theorem
+      status: proved
+      note: 'The dichotomy of Kaplansky. For a pseudo Cauchy sequence x and an element alpha, either u(x n - alpha) is constant from some index on or alpha is a limit of x.'
+    - name: Singularity.pseudoCauchyTranscendental_comap
+      kind: theorem
+      status: proved
+      note: 'Lemmas A2.5 and A2.6 for Target T1. If each element of an algebraically closed valued field over K that is algebraic over K has a best approximation in K, then PseudoCauchyTranscendental holds for K. The best approximations (Lemma A2.4) are a hypothesis.'
+    - name: Singularity.ImmediateOver.exists_pseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Lemmas A2.2 and A2.3 for Target T1. In an immediate extension of rank one, t outside K is the limit of a pseudo Cauchy sequence in K with cofinal values and no limit in K.'
+    - name: Singularity.ImmediateOver.exists_isTranscendentalPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Lemma A2 for Target T1. In an immediate extension of rank one, t outside K is the limit of a pseudo Cauchy sequence in K of transcendental type. The hypothesis PseudoCauchyTranscendental is not proved here.'
+    - name: Singularity.ImmediateOver.exists_isTranscendentalPseudoLimit_of_best
+      kind: theorem
+      status: proved
+      note: 'Lemmas A2.4 to A2.6 for Target T1. The approximation type from best approximations of algebraic elements in an algebraically closed extension. The best approximations and the extension of the valuation are hypotheses.'
+    - name: Singularity.ImmediateOver.isGLB_iff
+      kind: theorem
+      status: proved
+      note: 'The endpoint of Target T1 in the value group. A value g is the greatest lower bound of the values w(t - a) if and only if its real image is the real endpoint.'
+    - name: Singularity.ImmediateOver.exists_lowerBound_iff
+      kind: theorem
+      status: proved
+      note: 'The hypothesis hl of T1DistanceLink holds for some l other than 0 if and only if the real endpoint is not 0, that is, if and only if the distance of t from K is finite.'
+    - name: Singularity.ImmediateOver.exists_isGLB_iff
+      kind: theorem
+      status: proved
+      note: 'The hypothesis IsGLB of T1TieLink holds for some element Lambda other than 0 if and only if the real endpoint is not 0 and is the image of a value. Over K this is false in general.'
+    - name: Singularity.ImmediateOver.exists_realEndpoint
+      kind: theorem
+      status: proved
+      note: 'The corrected endpoint of Target T1. In an immediate extension of rank one the real endpoint is the greatest lower bound of the real values of w(t - a), and it is not attained.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
