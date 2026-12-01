@@ -25,7 +25,7 @@ The file also proves the analogue in equal characteristic `p` for a perfect resi
 
 ## What is not proved
 
-The result for a residue field that is not perfect is not proved, because the Cohen ring of such a field is not constructed. Part 3 of Theorem 4.4.9 is not proved.
+The file `Singularity/Algebra/CohenQuotientExists.lean` proves the result for a residue field that is not perfect. Part 3 of Theorem 4.4.9 is not proved.
 
 ## References
 

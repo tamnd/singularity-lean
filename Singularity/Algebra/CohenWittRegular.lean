@@ -34,7 +34,7 @@ Case `p ∈ m^2`. Let `φ : T = W(k)[[X_1, ..., X_d]] → R` be the surjective m
 
 ## What is not proved
 
-Part 3 of Theorem 4.4.9 for a residue field that is not perfect is not proved, because the Cohen ring of such a field is not constructed.
+This file treats only a perfect residue field. The file `Singularity/Algebra/CohenRegularStructure.lean` proves part 3 for each residue field of characteristic `p`.
 
 ## References
 

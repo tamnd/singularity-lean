@@ -37,7 +37,7 @@ The file proves that the power series rings are regular local rings. Let `A` be 
 
 ## What is not proved
 
-Proposition 5.2.6 for a residue field of characteristic `p` that is not perfect is not proved. That case needs a Cohen ring of an imperfect field, or a coefficient field of an equicharacteristic complete local ring with an imperfect residue field. These are not in the repository.
+Proposition 5.2.6 for a residue field of characteristic `p` that is not perfect is not proved in this file. The file `Singularity/Algebra/CohenQuotientExists.lean` proves it with a Cohen ring of the residue field (`Singularity.Algebra.isUniversallyCatenary_of_isAdicComplete`).
 
 ## References
 

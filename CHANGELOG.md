@@ -4,6 +4,11 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove Volume 1, Theorem 4.4.9, the uniqueness in part 1 and part 3, for a field that is not perfect, in `Singularity/Algebra/CohenUniqueGeneral.lean` and `Singularity/Algebra/CohenRegularStructure.lean`. Two Cohen rings for the same field are isomorphic. A complete regular local ring of mixed characteristic is a power series ring over a Cohen ring, or a quotient of one by a single element.
+- Prove Volume 1, Theorem 4.4.9, part 2 and Proposition 5.2.6 for a residue field that is not perfect, in `Singularity/Algebra/CohenMapExists.lean` and `Singularity/Algebra/CohenQuotientExists.lean`. A complete local ring with residue field of characteristic $p$ receives a local homomorphism from a Cohen ring, and a complete Noetherian local ring is a quotient of a power series ring over a Cohen ring. Each complete Noetherian local ring is universally catenary.
+
 ## 0.4.102 - 2026-12-01
 
 ### Added

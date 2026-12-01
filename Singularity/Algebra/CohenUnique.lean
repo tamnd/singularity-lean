@@ -30,7 +30,7 @@ The map `φ` is surjective. The image of the ideal `(p)` of `W(k)` is the maxima
 
 ## What is not proved
 
-The uniqueness of the Cohen ring of a field that is not perfect is not proved. Part 3 of Theorem 4.4.9 and the claim of part 2 that `R` is a quotient of `C[[X_1, ..., X_n]]` are not proved.
+This file treats only a perfect field. The file `Singularity/Algebra/CohenUniqueGeneral.lean` proves the uniqueness for each field of characteristic `p`.
 
 ## References
 
