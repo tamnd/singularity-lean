@@ -7473,3 +7473,47 @@ status:
       kind: theorem
       status: proved
       note: Proposition 6.16.20, part 2, of Volume 9 of the handbook, the converse. In characteristic p, if v (phi g - g) <= E * v g for each g, gamma <= v (s - b ^ p) for each b and E * v (s - b0 ^ p) < gamma for one b0, then gamma <= v (phi s - b' ^ p) for each b'. The file has no statement on the series description, on the set of the tie or on the supremum, and the bound on phi is a hypothesis.
+    - name: Singularity.valuation_coeff_X_add_C_mul_mul_pow_le
+      kind: theorem
+      status: proved
+      note: For a commutative ring R with a valuation v, if v (q.coeff m) * eps ^ m <= P for each m and eps <= v a, then v (((X + C a) * q).coeff n) * eps ^ n <= v a * P for each n. This is the step of the induction.
+    - name: Singularity.valuation_coeff_multiset_prod_X_add_C_mul_pow_le
+      kind: theorem
+      status: proved
+      note: The core of Lemma 6.16.21 of Volume 9 of the handbook, in multiplicative notation. If s is a finite multiset of elements of R with eps <= v a for each a in s, then each coefficient of the product of the X + a over s satisfies v (coeff n) * eps ^ n <= the product of the v a over s.
+    - name: Singularity.taylor_multiset_prod_X_sub_C
+      kind: theorem
+      status: proved
+      note: The translation by t of the product of the X - rho over a finite multiset s is the product of the X + (t - rho) over s.
+    - name: Singularity.eval_multiset_prod_X_sub_C_eq
+      kind: theorem
+      status: proved
+      note: The value at t of the product of the X - rho over a finite multiset s is the product of the t - rho over s.
+    - name: Singularity.valuation_taylor_coeff_mul_pow_le
+      kind: theorem
+      status: proved
+      note: Lemma 6.16.21 of Volume 9 of the handbook, the form with the translation. If g = C c * the product of the X - rho over s and eps <= v (t - rho) for each rho in s, then v ((taylor t g).coeff n) * eps ^ n <= v (g t).
+    - name: Singularity.valuation_eval_hasseDeriv_mul_pow_le
+      kind: theorem
+      status: proved
+      note: Lemma 6.16.21 of Volume 9 of the handbook, the form with the Hasse derivative. If g = C c * the product of the X - rho over s and eps <= v (t - rho) for each rho in s, then v ((hasseDeriv n g) t) * eps ^ n <= v (g t).
+    - name: Singularity.valuation_eval_hasseDeriv_mul_pow_le_of_splits
+      kind: theorem
+      status: proved
+      note: Lemma 6.16.21 of Volume 9 of the handbook for a polynomial g over a domain that splits. If eps <= v (t - rho) for each root rho of g, then v ((hasseDeriv n g) t) * eps ^ n <= v (g t).
+    - name: Singularity.valuation_aeval_hasseDeriv_mul_pow_le_of_splits
+      kind: theorem
+      status: proved
+      note: Lemma 6.16.21 of Volume 9 of the handbook for a polynomial g over K that splits over a K-algebra L that is a domain, with a valuation v on L. If eps <= v (t - rho) for each root rho of g in L, then v (aeval t (hasseDeriv n g)) * eps ^ n <= v (aeval t g).
+    - name: Singularity.le_mul_inv_pow_of_mul_pow_le
+      kind: theorem
+      status: proved
+      note: In a linearly ordered commutative group with zero, if eps is not 0 and x * eps ^ n <= y, then x <= y * (eps^-1) ^ n.
+    - name: Singularity.valuation_eval_hasseDeriv_le_mul_inv_pow
+      kind: theorem
+      status: proved
+      note: Lemma 6.16.21 of Volume 9 of the handbook, the form with an inverse. If eps is not 0, g = C c * the product of the X - rho over s and eps <= v (t - rho) for each rho in s, then v ((hasseDeriv n g) t) <= v (g t) * (eps^-1) ^ n.
+    - name: Singularity.valuation_aeval_hasseDeriv_le_mul_inv_pow_of_splits
+      kind: theorem
+      status: proved
+      note: Lemma 6.16.21 of Volume 9 of the handbook for a polynomial over K that splits over L, the form with an inverse. If eps is not 0 and eps <= v (t - rho) for each root rho of g in L, then v (aeval t (hasseDeriv n g)) <= v (aeval t g) * (eps^-1) ^ n. The file is algebra. It does not construct a Newton polygon or a distance and does not prove a statement on resolution of singularities.
