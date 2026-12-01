@@ -1280,6 +1280,102 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. A shift z to z + phi by a power series sends X ^ p - f to X ^ p - f with f replaced by its clean part.'
+    - name: Singularity.GradedPBasis
+      kind: definition
+      status: proved
+      note: 'A graded p-basis of a valued field: a finite family x with 1 in it, each c in K is a sum of b_i ^ p x_i, and the values of the terms lie in different classes modulo p-th powers of values. Volume 9, Lemma 4.2.18 of the handbook is an example.'
+    - name: Singularity.ImmediateOver
+      kind: definition
+      status: proved
+      note: 'The valuation w of L extends the valuation v of K with the same values and the same residues.'
+    - name: Singularity.ImmediateOver.refl
+      kind: theorem
+      status: proved
+      note: 'A valued field is an immediate extension of itself.'
+    - name: Singularity.ImmediateOver.exists_ne_zero
+      kind: theorem
+      status: proved
+      note: 'In an immediate extension, a nonzero element has the value of a nonzero element of K.'
+    - name: Singularity.GradedPBasis.univ_nonempty
+      kind: theorem
+      status: proved
+      note: 'The index set of a graded p-basis is not empty.'
+    - name: Singularity.GradedPBasis.valuation_sum_eq_sup'
+      kind: theorem
+      status: proved
+      note: 'In an immediate extension, the value of a sum of d_i ^ p x_i over a graded p-basis is the largest value of a term.'
+    - name: Singularity.GradedPBasis.valuation_le_valuation_sum
+      kind: theorem
+      status: proved
+      note: 'Each term of a sum over a graded p-basis has a value at most the value of the sum.'
+    - name: Singularity.GradedPBasis.eq_of_sum_eq
+      kind: theorem
+      status: proved
+      note: 'The coefficients of an element of K in a graded p-basis are unique.'
+    - name: Singularity.GradedPBasis.exists_valuation_sub_pow_le
+      kind: theorem
+      status: proved
+      note: 'For y in an immediate extension and c in K there is a in K with w(y - a) ^ p at most w(y ^ p - c).'
+    - name: Singularity.frobenius_cut_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The Frobenius cut: some w(u ^ p - c) is less than r ^ p if and only if some w(u - a) is less than r. The distance of u ^ p is p times the distance of u.'
+    - name: Singularity.GradedPBasis.exists_valuation_sub_pow_le_max
+      kind: theorem
+      status: proved
+      note: 'If u ^ p - u = g, then for a and c in K there is b in K with w(u - b) ^ p at most max(w(g - c), w(u - a)).'
+    - name: Singularity.GradedPBasis.pow_pow_le_valuation_sub
+      kind: theorem
+      status: proved
+      note: 'If u ^ p - u = g, w(g - c) is less than r ^ p and each w(u - a) is at least r, then each w(u - a) is at least r ^ (p ^ n).'
+    - name: Singularity.artinSchreier_cut_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The Artin-Schreier endpoint in rank one: if u ^ p - u = g and r is larger than 1, then some w(u - a) is less than r if and only if some w(g - c) is less than r ^ p.'
+    - name: Singularity.laurentSum
+      kind: definition
+      status: proved
+      note: 'A finite Laurent sum of monomials x ^ eta with coefficients from a field k.'
+    - name: Singularity.chainReduction
+      kind: definition
+      status: proved
+      note: 'The chain reduction of a finite Laurent sum: each term c x ^ eta with eta = p ^ n rho is replaced by c ^ (1 / p ^ n) x ^ rho.'
+    - name: Singularity.laurentSum_sub_chainReduction
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 4.2.20 of the handbook, in a finite form. A finite Laurent sum minus its chain reduction is y ^ p - y for some y.'
+    - name: Singularity.exists_pow_smul_eq_of_forall_ne
+      kind: theorem
+      status: proved
+      note: 'If some power of p does not divide eta, then eta = p ^ n rho with rho not in p Gamma.'
+    - name: Singularity.exists_pow_smul_ne_of_ne_zero
+      kind: theorem
+      status: proved
+      note: 'In Z ^ m, a nonzero element is not divisible by all powers of p.'
+    - name: Singularity.exists_finite_chain_reduction
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The finite telescoping reduction: a finite Laurent sum is congruent modulo the image of y ^ p - y to a Laurent sum with exponents outside p Gamma.'
+    - name: Singularity.valuation_sub_ne_of_truncation
+      kind: theorem
+      status: proved
+      note: 'If theta ^ p - theta = g, w(g - b) is less than v(R), b - R = e ^ p - e, and v(R) is larger than 1 and not a p-th power of a value, then w(theta - e) is not a value of K.'
+    - name: Singularity.valuation_addChar_ne_pow
+      kind: theorem
+      status: proved
+      note: 'If the values of the monomials are distinct and give all values, then the value of x ^ rho with rho not in p Gamma is not a p-th power of a value.'
+    - name: Singularity.valuation_chainReduction_eq
+      kind: theorem
+      status: proved
+      note: 'The value of a chain reduction with a surviving dominant term x ^ rho is the value of x ^ rho.'
+    - name: Singularity.value_not_mem_of_surviving_term
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The finite truncation obstruction: a surviving term of a truncation of g gives e in K with w(theta - e) not a value of K. The truncation is a hypothesis.'
+    - name: Singularity.not_immediateOver_of_surviving_term
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A surviving term of a truncation of g shows that the extension by a root of X ^ p - X - g is not immediate.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
@@ -7937,6 +8033,126 @@ status:
       kind: theorem
       status: proved
       note: For a limit t of a pseudo Cauchy sequence c, the values v(t - c n) decrease strictly in multiplicative notation.
+    - name: Singularity.mul_pow_lt_mul_pow
+      kind: theorem
+      status: proved
+      note: 'A term beta * gamma ^ k with beta not zero and k at least 1 decreases strictly with gamma.'
+    - name: Singularity.mul_pow_lt_mul_pow_of_le
+      kind: theorem
+      status: proved
+      note: 'Two lines cross at most once. For i < j, if beta_j * gamma ^ j is at most beta_i * gamma ^ i, then the strict inequality holds at each smaller nonzero gamma.'
+    - name: Singularity.exists_lt_valuation_sub_of_strictAnti
+      kind: theorem
+      status: proved
+      note: 'If v(u - x n) is a strictly decreasing sequence mu n and the values v(x n - b) are constant from some index on, then mu n < v(u - b) for some n.'
+    - name: Singularity.IsTranscendentalPseudoLimit
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The element t is a limit of a pseudo Cauchy sequence c in K of transcendental type for the valuation subring W of F.'
+    - name: Singularity.taylorMax
+      kind: definition
+      status: proved
+      note: 'The largest of the values w(f_j(t)) * gamma ^ j with 1 <= j <= deg f, where f_j is the j-th Hasse derivative. In additive notation it is the minimum of beta_j + j gamma.'
+    - name: Singularity.taylorMax_mono
+      kind: theorem
+      status: proved
+      note: 'The Taylor maximum increases with gamma.'
+    - name: Singularity.le_taylorMax
+      kind: theorem
+      status: proved
+      note: 'Each term of the Taylor maximum is at most the Taylor maximum.'
+    - name: Singularity.valuation_aeval_sub_eq_of_dominant
+      kind: theorem
+      status: proved
+      note: 'The Taylor formula at t. If the term of index k of f at t in the direction a - t is strictly the largest, then w(f(t) - f(a)) = w(f_k(t)) * w(t - a) ^ k.'
+    - name: Singularity.IsTranscendentalPseudoLimit.strictAnti
+      kind: theorem
+      status: proved
+      note: 'The values w(t - c n) decrease strictly.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_eval_eq
+      kind: theorem
+      status: proved
+      note: 'The values of a polynomial at the elements c n are constant from some index on.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_eval_sub_eq
+      kind: theorem
+      status: proved
+      note: 'The values of f(c n) - b are constant from some index on.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_lt_valuation_sub
+      kind: theorem
+      status: proved
+      note: 'For each b in K some c n is strictly closer to t than b. The distances of the c n are cofinal in the distance of t.'
+    - name: Singularity.IsTranscendentalPseudoLimit.valuation_sub_ne_zero
+      kind: theorem
+      status: proved
+      note: 'The element t is not in K.'
+    - name: Singularity.IsTranscendentalPseudoLimit.valuation_sub_lt_of_le
+      kind: theorem
+      status: proved
+      note: 'If w(t - a) < w(t - c N), then w(t - a) < w(t - c n) for each n <= N.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_order_near
+      kind: theorem
+      status: proved
+      note: 'For i < j and beta_i not zero, the order of the terms beta_i * w(t - a) ^ i and beta_j * w(t - a) ^ j is the same for all a near the endpoint.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_order_near_of_ne
+      kind: theorem
+      status: proved
+      note: 'The same for two different indices with nonzero coefficients.'
+    - name: Singularity.IsTranscendentalPseudoLimit.valuation_aeval_hasseDeriv_natDegree_ne_zero
+      kind: theorem
+      status: proved
+      note: 'If f is not zero, then the value of its leading Hasse derivative at t is not zero.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_dominant_index_seq
+      kind: theorem
+      status: proved
+      note: 'Near the endpoint, measured by the sequence c, one Taylor term of f at t is strictly the largest.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_eq_seq
+      kind: theorem
+      status: proved
+      note: 'Lemma A3.1 of the proof of Target T1, first part, measured by the sequence c. Near the endpoint, w(f(t) - f(a)) is the dominant Taylor term and the Taylor maximum.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_dominant_index
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.1, first part. There is a0 in K such that for each a closer to t than a0, one fixed Taylor term of f at t is strictly the largest and w(f(t) - f(a)) is this term.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_taylorMax_lt
+      kind: theorem
+      status: proved
+      note: 'For each b in K there is a in K whose Taylor maximum is less than w(f(t) - b).'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.1 in cut form. Some w(f(t) - b) is less than r if and only if some Taylor maximum at w(t - a) is less than r. The distance of f(t) is the minimum of beta_j + j lambda.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_valuation_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.1, second part. The distance of f(t) from K is not attained.'
+    - name: Singularity.IsTranscendentalPseudoLimit.transcendental
+      kind: theorem
+      status: proved
+      note: 'The limit t is transcendental over K.'
+    - name: Singularity.IsTranscendentalPseudoLimit.valuation_aeval_ne_zero
+      kind: theorem
+      status: proved
+      note: 'A nonzero polynomial over K has a nonzero value at t.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_hasseDeriv_mul_pow_lt
+      kind: theorem
+      status: proved
+      note: 'The step of Lemma A3.2 of the proof of Target T1 with the theorem of Lucas. If i < j, p does not divide C(j, i) and f_j is not zero, then w(f_j(t)) * w(t - a0) ^ (j - i) < w(f_i(t)) for some a0 in K.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_hasseDeriv_mul_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.2. If i < j, p does not divide C(j, i) and f_j is not zero, then the term of index i is strictly larger than the term of index j near the endpoint.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_pow_lt_of_not_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.2. If f_j is not zero and j is not a power of p, then a term of index p ^ e < j is strictly larger than the term of index j near the endpoint.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_pow_dominant_index
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemmas A3.1 and A3.2. The dominant index of f near the endpoint is a power of p.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_eq_pow_of_isMin
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.2 in additive form. With a map e from the values to the real numbers and an upper bound Lambda of the distances of t, each index of the least value of e(beta_k) + k Lambda is a power of p.'
     - name: Singularity.PropertyMPseudoLimitStep
       kind: statement
       status: known
