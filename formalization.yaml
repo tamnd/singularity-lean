@@ -1648,6 +1648,54 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The tie theorem for K = B^h without the hypothesis HahnBaseEmbedding. The transcendental approximation type of theta, the graded p-basis, the immediate extension and the distance of f(t) are hypotheses. Target T1 is not proved.'
+    - name: Singularity.isTranscendentalApproximationType_of_bestApprox
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, H2 of Level 4. If each element of an algebraically closed field that is algebraic over K has a best approximation in K, then each theta of an immediate extension that is not in K has a transcendental approximation type.'
+    - name: Singularity.exists_ball_valuation_sub_eq
+      kind: theorem
+      status: proved
+      note: 'In an immediate extension, for theta not in K and alpha with a best approximation in K, the value w(theta - a) - alpha is constant on a ball around theta.'
+    - name: Singularity.GradedPBasis.mem_range_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. With a graded p-basis of K, an element y of an immediate extension with y ^ p in K is in K.'
+    - name: Singularity.addChar_injective_of_le_iff
+      kind: theorem
+      status: proved
+      note: 'An order reversing character of an ordered group is injective.'
+    - name: Singularity.T1AlgebraicBestApproximation
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The hypothesis that each element of the algebraic closure of LF that is algebraic over K = B^h has a best approximation in K. The library does not prove it.'
+    - name: Singularity.t1Valuation_isEquiv
+      kind: theorem
+      status: proved
+      note: 'The valuation of K = B^h is equivalent to the restriction of the valuation of the algebraic closure of LF.'
+    - name: Singularity.isTranscendentalApproximationType_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The hypothesis IsTranscendentalApproximationType (H2) for K = B^h, from the hypothesis T1AlgebraicBestApproximation. Target T1 is not proved.'
+    - name: Singularity.t1Valuation_eq_order
+      kind: theorem
+      status: proved
+      note: 'The value of a nonzero element of K = B^h is chi of the order of its Hahn series.'
+    - name: Singularity.hahnHenselizationEmbedding_t1Coeff
+      kind: theorem
+      status: proved
+      note: 'The Hahn embedding of K = B^h sends a constant c of k to the Hahn series c.'
+    - name: Singularity.t1_exists_artinSchreier_normalForm
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, each a in K = B^h is c ^ p - c + a' with v(a') at most 1 or v(a') not a p-th power of a value of K.'
+    - name: Singularity.t1_exists_artinSchreier_root
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, if v(a) is at most 1, then X ^ p - X = a has a root in K = B^h.'
+    - name: Singularity.t1_artinSchreier_mem_range
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. K = B^h has no immediate Artin-Schreier extension: a root of X ^ p - X = a in an immediate extension is in K.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
