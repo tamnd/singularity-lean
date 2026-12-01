@@ -1216,6 +1216,70 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. If θ ^ p = f and y in K(θ) has y ^ p = g in K, then g is in K ^ p [f].'
+    - name: Singularity.IsSeriesClean
+      kind: definition
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A power series is clean for q if its coefficient at each exponent in q N ^ n is zero.'
+    - name: Singularity.seriesCleanPart
+      kind: definition
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The clean part of a power series: the terms whose exponent is not in q N ^ n.'
+    - name: Singularity.coeff_seriesCleanPart
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The coefficients of the clean part of a power series.'
+    - name: Singularity.isSeriesClean_seriesCleanPart
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The clean part of a power series is clean.'
+    - name: Singularity.seriesCleanPart_eq_self
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The clean part of a clean power series is the series itself.'
+    - name: Singularity.isSeriesClean_iff_seriesCleanPart_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A power series is clean if and only if it is equal to its clean part.'
+    - name: Singularity.isSeriesClean_coe_iff
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For a polynomial, cleanness as a power series is cleanness as a polynomial.'
+    - name: Singularity.seriesCleanPart_coe
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For a polynomial, the clean part as a power series is the clean part as a polynomial.'
+    - name: Singularity.coeff_series_pow_eq_zero_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. In characteristic p, a p ^ e-th power of a power series has no term outside p ^ e N ^ n.'
+    - name: Singularity.coeff_series_pow_nsmul
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. In characteristic p, the coefficient of h ^ (p ^ e) at p ^ e a is the p ^ e-th power of the coefficient of h at a.'
+    - name: Singularity.exists_coeff_series_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a perfect ring, the part of g with exponents in p ^ e N ^ n is a p ^ e-th power of a power series.'
+    - name: Singularity.exists_add_pow_eq_seriesCleanPart
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a perfect ring, each power series g has a power series phi such that g + phi ^ (p ^ e) is the clean part of g.'
+    - name: Singularity.exists_sub_pow_eq_seriesCleanPart
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a perfect ring, each power series g has a power series phi such that g - phi ^ (p ^ e) is the clean part of g.'
+    - name: Singularity.exists_isSeriesClean_add_pow
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a perfect ring, some g + phi ^ (p ^ e) is clean.'
+    - name: Singularity.pow_eq_zero_of_isSeriesClean
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g and g + h ^ (p ^ e) are both clean, then h ^ (p ^ e) = 0, so the clean representative is unique.'
+    - name: Singularity.exists_taylor_X_pow_sub_C_eq_seriesCleanPart
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A shift z to z + phi by a power series sends X ^ p - f to X ^ p - f with f replaced by its clean part.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
