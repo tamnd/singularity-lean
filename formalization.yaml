@@ -2833,6 +2833,18 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 6, Definition 3.1.3 of the handbook, the initial form at a vertex.'
+    - name: Singularity.exists_finite_projPolyhedron_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Definition 3.1.3 of the handbook. The projected polyhedron is the convex hull of a finite set plus the orthant.'
+    - name: Singularity.exists_pos_isUniqueMinimizer_of_finite
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Definition 3.1.3 of the handbook. Each vertex of the convex hull of a finite set plus the orthant is the only minimum point of a positive weight.'
+    - name: Singularity.exists_pos_isUniqueMinimizer_of_mem_extremePoints_projPolyhedron
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Definition 3.1.3 of the handbook. Each vertex of the projected polyhedron is the only minimum point of a positive weight.'
     - name: Singularity.isGreatest_polyDelta_taylor
       kind: theorem
       status: proved
