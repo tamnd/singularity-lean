@@ -1687,7 +1687,7 @@ status:
     - name: Singularity.t1_exists_artinSchreier_normalForm
       kind: theorem
       status: proved
-      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, each a in K = B^h is c ^ p - c + a' with v(a') at most 1 or v(a') not a p-th power of a value of K.'
+      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, each a in K = B^h is c ^ p - c + a'' with v(a'') at most 1 or v(a'') not a p-th power of a value of K.'
     - name: Singularity.t1_exists_artinSchreier_root
       kind: theorem
       status: proved
@@ -1696,6 +1696,54 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. K = B^h has no immediate Artin-Schreier extension: a root of X ^ p - X = a in an immediate extension is in K.'
+    - name: Singularity.IsImmediateIn
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). An intermediate field E of Omega over K is immediate for a valuation u on Omega if each nonzero element of E has the value of an element of K and each unit of E has the residue of an element of K.'
+    - name: Singularity.IsAlgebraicallyMaximalIn
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). K is algebraically maximal in Omega for u if each algebraic immediate intermediate field of Omega over K is K.'
+    - name: Singularity.eventually_valuation_eval₂_eq_of_hasseDeriv
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). If s is a limit of the approximations and each Hasse derivative of P has an eventually constant value, then u(P(s)) = v(P(a)) and u(P(s) - P(a)) < v(P(a)) for a near s.'
+    - name: Singularity.eventually_valuation_sub_eq_or_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). For gamma in Omega, either gamma is a limit of the approximations of alpha or u(gamma - a) is eventually constant.'
+    - name: Singularity.valuation_sub_eq_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). If u(gamma - alpha) < u(alpha - a), then u(gamma - a) = u(alpha - a).'
+    - name: Singularity.exists_eventually_valuation_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). Over an algebraically closed Omega, if no root of P is a limit of the approximations of alpha, then u(P(a)) is eventually constant.'
+    - name: Singularity.exists_limit_root
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). If alpha is algebraic over K and has no best approximation, a nonzero Q of smallest degree with a root beta that is a limit exists, and each R of smaller degree has an eventually constant value.'
+    - name: Singularity.isImmediateIn_adjoin_of_limit_root
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). For such a root beta, K(beta) is algebraic and immediate over K and beta is not in K.'
+    - name: Singularity.exists_bestApprox_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2, theorem of Kaplansky). If K is algebraically maximal in an algebraically closed Omega, each alpha in Omega algebraic over K has a best approximation in K.'
+    - name: Singularity.T1AlgebraicallyMaximal
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. K = B^h is algebraically maximal in the Hahn closure. This is a hypothesis and is not proved.'
+    - name: Singularity.t1AlgebraicBestApproximation_of_algebraicallyMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. T1AlgebraicBestApproximation follows from T1AlgebraicallyMaximal. Target T1 is not proved.'
+    - name: Singularity.isTranscendentalApproximationType_t1Base_of_algebraicallyMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The hypothesis IsTranscendentalApproximationType (H2) for K = B^h, from the hypothesis T1AlgebraicallyMaximal. Target T1 is not proved.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
