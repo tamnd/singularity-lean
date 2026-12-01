@@ -356,6 +356,7 @@ import Singularity.Valuation.QuadraticExtension
 import Singularity.Valuation.PthPowerApproximation
 import Singularity.Valuation.PthRootImmediate
 import Singularity.Valuation.PthRootRamified
+import Singularity.Valuation.PthRootExtension
 import Singularity.Valuation.PthPowerNormalization
 import Singularity.Valuation.ArtinSchreierReducedForm
 import Singularity.Valuation.ArtinSchreierDistance
