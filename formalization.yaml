@@ -7945,6 +7945,98 @@ status:
       kind: theorem
       status: proved
       note: "For a valuation v on L, if P(theta) = f(t), 0 < rho and the bound holds, then there is t' in K(theta) with v (t' - t) < rho. The equality of the henselizations is not proved."
+    - name: Singularity.valuation_eval_sub_eval_le_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'A polynomial with coefficients in a valuation ring W is 1-Lipschitz on W: w(g(x) - g(y)) <= w(x - y) for x and y in W.'
+    - name: Singularity.decompositionSubgroup_eq_top_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (input I2). For a finite Galois extension L/K and a valuation ring W of L with a henselian restriction to K, the decomposition group of W is the whole Galois group.'
+    - name: Singularity.valuation_apply_eq_of_henselian
+      kind: theorem
+      status: proved
+      note: 'For a finite Galois extension L/K and a valuation v of L whose ring over K is henselian, v(s x) = v x for each K-automorphism s of L. This discharges the invariance hypothesis of krasner_of_valuation_invariant.'
+    - name: Singularity.valuationSubring_valuation_apply_eq
+      kind: theorem
+      status: proved
+      note: 'The same invariance for the valuation of a valuation subring W of L with a henselian restriction to K.'
+    - name: Singularity.valuationSubring_eq_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (input I2). Uniqueness of extension in the finite Galois case: if the restriction of W to K is henselian and W'' has the same restriction to K, then W'' = W. The case that is not Galois and the converse are not proved.'
+    - name: Singularity.krasner_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Krasner''s lemma for a finite Galois extension of a henselian field: if v(x - y) < v(x - x'') for each conjugate x'' of x other than x, then x is in K(y).'
+    - name: Singularity.mem_range_of_henselian
+      kind: theorem
+      status: proved
+      note: 'The dense form of Krasner''s lemma for a finite Galois extension of a henselian field.'
+    - name: Singularity.valuation_aeval_eq_of_isConjRoot
+      kind: theorem
+      status: proved
+      note: 'Over a henselian subfield E of a valued field, conjugate separable elements x and x'' with split minimal polynomial give the same value w(p(x'')) = w(p(x)) for each p in E[X].'
+    - name: Singularity.lt_valuation_sub_of_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (kernel 14). If g(t'') = g(t) with t'' not t, g_1(t) not 0 and v(g_j(t)) * rho ^ (j - 1) < v(g_1(t)) for each 2 <= j <= deg g, then rho < v(t'' - t).'
+    - name: Singularity.isSeparable_of_aeval_eq_algebraMap
+      kind: theorem
+      status: proved
+      note: 'If g(t) is in E and g''(t) is not 0, then t is separable over E.'
+    - name: Singularity.mem_range_of_dominantIndex_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (kernel 14). The swap over a henselian field E: if g(t) is in E, strict linear dominance holds with rho and w(t - a) <= rho for some a in E, then t is in E.'
+    - name: Singularity.IsHenselianIn
+      kind: definition
+      status: proved
+      note: 'An intermediate field E of Omega/K is henselian for the valuation w of Omega.'
+    - name: Singularity.IsHenselizationIn
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1 (input I1, as a hypothesis). The universal property of the henselization H of F inside Omega: F <= H, H is henselian, and H is in each henselian field that contains F. The henselization is not constructed.'
+    - name: Singularity.IsHenselizationIn.unique
+      kind: theorem
+      status: proved
+      note: 'Two henselizations of the same field in Omega are equal.'
+    - name: Singularity.IsHenselizationIn.mono
+      kind: theorem
+      status: proved
+      note: 'The henselization is monotone.'
+    - name: Singularity.IsHenselizationIn.of_isHenselianIn
+      kind: theorem
+      status: proved
+      note: 'A henselian field is its own henselization.'
+    - name: Singularity.IsHenselizationIn.eq_of_isHenselianIn
+      kind: theorem
+      status: proved
+      note: 'The henselization of a henselian field is the field.'
+    - name: Singularity.aeval_mem_adjoin_simple
+      kind: theorem
+      status: proved
+      note: 'The value p(x) of a polynomial p in K[X] is in K(x).'
+    - name: Singularity.mem_of_isHenselianIn_of_dominantIndex_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (kernel 14). With Omega algebraically closed and strict linear dominance for f in K[X] at t, each henselian intermediate field that contains f(t) contains t.'
+    - name: Singularity.henselization_eq_of_dominantIndex_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (kernel 14). Under strict linear dominance, the henselizations of K(f(t)) and K(t) in Omega are equal.'
+    - name: Singularity.isHenselizationIn_sup_of_dominantIndex_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (kernel 14). If P(theta) = f(t) and strict linear dominance holds, the henselization of K(theta) is the henselization of N(theta), with N the henselization of K(t).'
+    - name: Singularity.eq_of_isHenselianIn_sup_of_dominantIndex_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (kernel 14). If moreover N(theta) is henselian, then N(theta) is the henselization of K(theta). That a finite extension of a henselian field is henselian is not proved.'
+    - name: Singularity.eq_of_isHenselianIn_sup_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'The Artin-Schreier case theta ^ p - theta = f(t) of the swap.'
     - name: Singularity.valuation_apply_le_mul_valuation_sub
       kind: theorem
       status: proved
