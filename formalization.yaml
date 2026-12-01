@@ -1376,6 +1376,118 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. A surviving term of a truncation of g shows that the extension by a root of X ^ p - X - g is not immediate.'
+    - name: Singularity.endpointWeight
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The endpoint weight w(f^[j](t)) * l ^ j of the index j, with the Hasse derivative f^[j]. In additive notation it is beta_j + j lambda.'
+    - name: Singularity.IsLinearlyDominant
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The weight of each index j >= 2 is smaller than the weight of the index 1, that is M(f) = {1}.'
+    - name: Singularity.eval_hasseDeriv_X_sub_C_pow
+      kind: theorem
+      status: proved
+      note: 'The Hasse derivative of order j of (X - a) ^ q at t is C(q, j) (t - a) ^ (q - j).'
+    - name: Singularity.eval_hasseDeriv_reducedForm
+      kind: theorem
+      status: proved
+      note: 'The Hasse derivatives of A + sum of b_q (X - a) ^ q at t, for j >= 1.'
+    - name: Singularity.exists_top_reducedForm
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a reduced form with exponents q >= 1 not divisible by p and pairwise different nonzero values w(b_q) w(t - a) ^ q, the largest term gives the weight of the index 1 and bounds the other weights.'
+    - name: Singularity.isLinearlyDominant_reducedForm
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A reduced form with pairwise different nonzero term values has M(F) = {1} for each endpoint l < w(t - a).'
+    - name: Singularity.frobeniusReducedCoeff
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The coefficient of (X - a) ^ n of the Frobenius reduction of f, from a family of iterated p-th roots of the Taylor coefficients of f at a.'
+    - name: Singularity.exists_rootFamily
+      kind: theorem
+      status: proved
+      note: 'If deg f < p ^ (E + 1) and the Taylor coefficients of f at a have p ^ E-th roots, then they have a family of iterated p-th roots.'
+    - name: Singularity.exists_frobeniusReduction_isLinearlyDominant
+      kind: theorem
+      status: proved
+      note: 'Kernel 10 of the Lean plan for Target T1, the Frobenius reduction. With iterated p-th roots of the Taylor coefficients and pairwise different nonzero values of the reduced terms, some f - (r ^ p - r) has M = {1} for each endpoint l < w(t - a). The different values are a hypothesis.'
+    - name: Singularity.lt_of_pow_le_of_one_lt
+      kind: theorem
+      status: proved
+      note: 'If 2 <= p, 1 < m and x ^ p <= m, then x < m. This is the strict separation of the negative distance case.'
+    - name: Singularity.le_of_pow_le_of_one_le
+      kind: theorem
+      status: proved
+      note: 'If p is not 0, 1 <= m and x ^ p <= m, then x <= m.'
+    - name: Singularity.IsValueGrading
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. A grading of a valued field by additive submonoids V a such that V 0 contains 1, V 0 * V a is in V a, and nonzero elements of different degrees have different values.'
+    - name: Singularity.IsValueGrading.pow_mem
+      kind: theorem
+      status: proved
+      note: 'The powers of an element of degree 0 have degree 0.'
+    - name: Singularity.IsValueGrading.eval_hasseDeriv_mem
+      kind: theorem
+      status: proved
+      note: 'If t has degree 0 and the coefficients of C have degree a, then each Hasse derivative of C at t has degree a.'
+    - name: Singularity.IsValueGrading.exists_valuation_sum_pow_eq
+      kind: theorem
+      status: proved
+      note: 'The value of a sum of p-th powers of elements of different degrees is the p-th power of the value of one of them.'
+    - name: Singularity.eval_hasseDeriv_descent
+      kind: theorem
+      status: proved
+      note: 'The Hasse derivatives of F + sum of (C_a ^ p - C_a) at t.'
+    - name: Singularity.endpointWeight_le_of_descent
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If M(F) = {1}, the weight m of the index 1 of F is at least 1, and each weight x of each C_a has x ^ p <= m, then each weight of F + sum of (C_a ^ p - C_a) is at most m.'
+    - name: Singularity.isLinearlyDominant_of_negativeDescent
+      kind: theorem
+      status: proved
+      note: 'Kernel 11 of the Lean plan for Target T1, the negative distance descent. If 1 < m, then M(f_0) = {1} and the weight of the index 1 of f_0 is m. The bound on the weights of the components and the tie theorem are hypotheses.'
+    - name: Singularity.GradedPBasis.exists_valuation_sub_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. In an immediate extension, if w u is the p-th power of a value of K, then some delta in K has w(u - delta ^ p) < w u.'
+    - name: Singularity.endpointWeight_artinSchreierPeel
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, sub-case 2a of the zero distance case. The peeling step keeps the weights at most 1 and makes the weight of the top index p ^ (b + 1) smaller than 1.'
+    - name: Singularity.IsPBasisOdd
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. An element of K is odd for a graded p-basis if its component along the element 1 is 0.'
+    - name: Singularity.GradedPBasis.exists_pow_add_odd
+      kind: theorem
+      status: proved
+      note: 'Each c in K is phi ^ p + c' with c' odd and with the values of phi ^ p and c' at most the value of c.'
+    - name: Singularity.GradedPBasis.exists_normalForm
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 4.4.3 of the handbook, the downward normal form, in a polynomial form. A sum of C_k X ^ k is r ^ p - r plus a sum of odd C'_k X ^ k with controlled weights.'
+    - name: Singularity.ZeroDistanceData
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The analytic hypotheses of the zero distance case: no positive distance, the peeling step keeps a representative, a top dominant index is a power of p, and its value is a p-th power of a value of K (exclusion of sub-case 2b). These are hypotheses, not proved here.'
+    - name: Singularity.exists_isLinearlyDominant_of_zeroDistance
+      kind: theorem
+      status: proved
+      note: 'Kernel 12 of the Lean plan for Target T1, the zero distance case. If a representative has all weights at most 1, then some representative g has M(g) = {1} with weight 1. The fields of ZeroDistanceData are hypotheses.'
+    - name: Singularity.endpointWeight_map
+      kind: theorem
+      status: proved
+      note: 'The endpoint weights do not change under an extension of valued fields.'
+    - name: Singularity.isLinearlyDominant_map_iff
+      kind: theorem
+      status: proved
+      note: 'M(f) = {1} is not changed by an extension of valued fields.'
+    - name: Singularity.exists_dominantIndex_one_of_descent
+      kind: theorem
+      status: proved
+      note: 'Kernel 13 of the Lean plan for Target T1, the dominant index theorem from the descent. Some representative g has M(g) = {1} and a weight of the index 1 at least 1. The bound 1 <= m, the bound on the components, the tie theorem and ZeroDistanceData are hypotheses.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
