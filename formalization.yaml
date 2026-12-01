@@ -5805,6 +5805,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Lemma 3.1.5 (2) of the handbook, for distinct extensions of a valuation to an algebraic extension with archimedean value groups.'
+    - name: Singularity.exists_ne_zero_le_one_forall_le
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. Finitely many nonzero values have a common nonzero lower bound at most 1.'
+    - name: Singularity.ValuationSubring.exists_valuation_sub_lt_of_not_le
+      kind: theorem
+      status: proved
+      note: 'Volume 3, the approximation theorem of the handbook for finitely many pairwise incomparable valuation rings with archimedean value groups. One element approximates given targets at all the rings.'
+    - name: Singularity.ValuationSubring.valuation_algebraMap_le_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. Two valuation rings with the same intersection with K order the elements of K in the same way.'
+    - name: Singularity.ValuationSubring.linearIndependent_sigma_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook, for each rank. The elements u_l x_lj y_lk are linearly independent over K.'
+    - name: Singularity.ValuationSubring.sum_card_mul_card_le_finrank_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook, for each rank. The number of the elements u_l x_lj y_lk is at most the degree.'
+    - name: Singularity.ValuationSubring.exists_valuation_eq_one_forall_valuation_mul_lt
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. The elements u_l exist when the value groups are archimedean.'
+    - name: Singularity.ValuationSubring.sum_card_quotient_mul_finrank_residueField_le_finrank
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook (the fundamental inequality) for several distinct extensions with archimedean value groups.'
     - name: Singularity.ZariskiRiemann.mem_closure_singleton_iff
       kind: theorem
       status: proved
