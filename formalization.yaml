@@ -2933,6 +2933,18 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 2, Lemma 3.3.7 of the handbook, part 1 in the local form.'
+    - name: Singularity.familyMonoPart_mul_familyNonmonoPart
+      kind: theorem
+      status: proved
+      note: 'Volume 2, Lemma 3.3.7 of the handbook, part 1 for several components at once.'
+    - name: Singularity.eq_familyNonmonoPart_of_mul
+      kind: theorem
+      status: proved
+      note: 'Volume 2, Lemma 3.3.7 of the handbook, uniqueness in part 1 for several components at once.'
+    - name: Singularity.familyNonmonoPart_eq_of_span_prod_pow_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 2, Lemma 3.3.7 of the handbook, part 2 with integer coefficients for several components at once.'
     - name: Singularity.monomialStep_lt_mark
       kind: theorem
       status: proved
