@@ -330,6 +330,7 @@ import Singularity.Valuation.ResidueTranscendenceReduction
 import Singularity.Valuation.AbhyankarResidueField
 import Singularity.Valuation.UniformizationCorollaries
 import Singularity.Valuation.AbhyankarValueGroup
+import Singularity.Valuation.AbhyankarSubfieldBasis
 import Singularity.Valuation.FactorialSeries
 import Singularity.Valuation.FactorialArc
 import Singularity.Valuation.QuadraticSequence
