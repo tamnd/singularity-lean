@@ -1443,7 +1443,7 @@ status:
     - name: Singularity.HahnRepresentative
       kind: definition
       status: proved
-      note: 'Part of the proof of Target T1, A9.5 and A9.7 of the transcript. The Hahn expansions with coefficients in k of the elements of a K-subalgebra D of L: additive, compatible with monomials of K, the support of a p-th power is in p Gamma, the value is the value of the leading term, and the elements of K have finitely many terms of value at least r. The Hahn embedding of Level 4 gives it.'
+      note: 'Part of the proof of Target T1, A9.5 and A9.7 of the transcript. The Hahn expansions with coefficients in k of the elements of a K-subalgebra D of L: additive, compatible with monomials of K, the support of a p-th power is in p Gamma, the value is the value of the leading term, and the elements of K have finitely many terms of value at least r for each r > 0. The Hahn embedding of Level 4 gives it for D = K[theta].'
     - name: Singularity.addChar_ne_zero
       kind: theorem
       status: proved
@@ -1459,7 +1459,7 @@ status:
     - name: Singularity.HahnRepresentative.finite_coeff_of_exists
       kind: theorem
       status: proved
-      note: 'Local finiteness near K: an element close to K has finitely many terms of value at least r.'
+      note: 'Local finiteness near K: for r > 0, an element close to K has finitely many terms of value at least r.'
     - name: Singularity.HahnRepresentative.valuation_sub_laurentSum_lt
       kind: theorem
       status: proved
@@ -1496,6 +1496,90 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The value of the J-th Hasse derivative is the value of x (p gamma), without the hypothesis TieObstruction. The Hahn representative and the distance of f(t) are hypotheses. Target T1 is not proved.'
+    - name: Singularity.hahn_exists_nsmul_eq_of_coeff_pow_ne_zero
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, each exponent of the p-th power of a Hahn series is p times an exponent of the series.'
+    - name: Singularity.IsValueOrder
+      kind: definition
+      status: proved
+      note: 'The isomorphism of the exponents reverses the order of the values of the monomials.'
+    - name: Singularity.hahnValuation
+      kind: definition
+      status: proved
+      note: 'The valuation of the Hahn field with values in the value group of K: the value of the monomial of the order.'
+    - name: Singularity.HahnEmbedding
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, A9.5 and A9.7 of the transcript. A ring homomorphism from a K-subalgebra D of L to the Hahn field that keeps the monomials and the values, with local finiteness on K.'
+    - name: Singularity.HahnEmbedding.toHahnRepresentative
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. A Hahn embedding of D gives a Hahn representative of D.'
+    - name: Singularity.HahnLocallyFinite
+      kind: definition
+      status: proved
+      note: 'A Hahn series is locally finite if it has only finitely many exponents below each bound.'
+    - name: Singularity.HahnLocallyFinite.inv
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, A9.7 of the transcript. Over an archimedean group, the inverse of a locally finite Hahn series is locally finite.'
+    - name: Singularity.HahnLocallyFinite.finite_coeff
+      kind: theorem
+      status: proved
+      note: 'A locally finite Hahn series has only finitely many terms of value at least r, when some monomial has a value less than r.'
+    - name: Singularity.rationalHahn
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, A9.5 of the transcript. The embedding of the rational function field into the Hahn field that sends X_i to t ^ (e i).'
+    - name: Singularity.addVal_rationalHahn
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, A9.5 of the transcript. The order of the image of a rational function is its monomial valuation.'
+    - name: Singularity.hahnLocallyFinite_rationalHahn
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, A9.7 of the transcript. Over an archimedean group, the images of the rational functions are locally finite.'
+    - name: Singularity.IsTranscendentalApproximationType
+      kind: definition
+      status: proved
+      note: 'For each polynomial P over K, the value of P(a) is constant for a in K close enough to theta. Volume 9, Definition 3.58.2 of the handbook.'
+    - name: Singularity.ImmediateOver.exists_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'In an immediate extension, an element outside K has no best approximation in K.'
+    - name: Singularity.eventually_valuation_eval₂_eq
+      kind: theorem
+      status: proved
+      note: 'The transfer of values of Kaplansky: if the value of each polynomial at the approximations is eventually constant, then the value of P at a pseudo-limit is the value of P at the approximations.'
+    - name: Singularity.HahnBaseEmbedding
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, A9.5 and A9.7 of the transcript. A Hahn embedding of the base field K, a hypothesis. For K the henselization of k(x) it follows from the universal property of the henselization.'
+    - name: Singularity.HahnBaseEmbedding.ofLocallyFinite
+      kind: definition
+      status: proved
+      note: 'A ring homomorphism from K to the Hahn field that keeps the monomials and the values and has locally finite images is a Hahn embedding of K.'
+    - name: Singularity.HahnBaseEmbedding.limitSeries
+      kind: definition
+      status: proved
+      note: 'The pseudo-limit in the Hahn field of the images of the approximations of theta in K.'
+    - name: Singularity.HahnBaseEmbedding.valuation_aeval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a transcendental approximation type, the value of P(theta) is the value of P at the limit series.'
+    - name: Singularity.HahnBaseEmbedding.extend
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, A9.5 of the transcript. A Hahn embedding of K extends to K[theta] for theta in an immediate extension with a transcendental approximation type.'
+    - name: Singularity.exists_hahnRepresentative
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, A9.5 and A9.7 of the transcript. Under the hypotheses HahnBaseEmbedding and IsTranscendentalApproximationType, K[theta] has a Hahn representative.'
+    - name: Singularity.tie_value_mem_pGroup_of_hahnBase
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The tie theorem with a Hahn embedding of K and a transcendental approximation type of theta in place of the Hahn representative. These two and the distance of f(t) are hypotheses. Target T1 is not proved.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
