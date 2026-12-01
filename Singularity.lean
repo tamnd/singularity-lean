@@ -248,6 +248,7 @@ import Singularity.Invariant.SlopeData
 import Singularity.Invariant.TwoRises
 import Singularity.Invariant.GermVRises
 import Singularity.Invariant.GermW5Rises
+import Singularity.Invariant.EchoIdentities
 import Singularity.Example.HauserPerlega
 import Singularity.Example.HauserPerlegaCycle
 import Singularity.Example.Narasimhan
@@ -320,6 +321,10 @@ import Singularity.Valuation.T1DistanceZero
 import Singularity.Valuation.T1DistanceDominantIndex
 import Singularity.Valuation.T1DistanceLink
 import Singularity.Valuation.T1ApproximationType
+import Singularity.Valuation.T1TieAdditive
+import Singularity.Valuation.T1TieUniformGain
+import Singularity.Valuation.T1TieTheorem
+import Singularity.Valuation.T1TieLink
 import Singularity.Valuation.EtaleRegular
 import Singularity.Valuation.EtaleGenerator
 import Singularity.Valuation.EtaleGeneratorExistence
@@ -485,3 +490,4 @@ import Singularity.Valuation.NormOrthogonal
 import Singularity.Valuation.UniformGain
 import Singularity.Valuation.TranslationCoefficients
 import Singularity.Valuation.StepByPthRoot
+import Singularity.Scheme.PatchingChains

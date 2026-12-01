@@ -1612,6 +1612,126 @@ status:
       kind: theorem
       status: proved
       note: 'The corrected endpoint of Target T1. In an immediate extension of rank one the real endpoint is the greatest lower bound of the real values of w(t - a), and it is not attained.'
+    - name: Singularity.eval_add_of_coeff_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Lemma 4.4.1 of the handbook. A polynomial with nonzero coefficients only at the indices p ^ i is additive.'
+    - name: Singularity.derivative_eq_C_coeff_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Lemma 4.4.1 of the handbook. A polynomial with nonzero coefficients only at the indices p ^ i has a constant derivative, its linear coefficient.'
+    - name: Singularity.exists_additive_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Lemma 4.4.1 of the handbook. For each i at most r there is a monic additive separable polynomial of degree p ^ i whose roots are roots of A.'
+    - name: Singularity.exists_eq_C_mul_pow_sub_C_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Lemma 4.4.1 of the handbook. An additive polynomial with nonzero linear coefficient and degree p ^ r, r at least 1, over an algebraically closed field is c (G ^ p - b ^ (p - 1) G) with b nonzero.'
+    - name: Singularity.pow_sub_self_eq_of_eq_C_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Lemma 4.4.1 of the handbook. If A = c (G ^ p - b ^ (p - 1) G), then Y = G(z) / b satisfies Y ^ p - Y = A(z) / (c b ^ p).'
+    - name: Singularity.exists_pow_sub_self_eq_of_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. In a henselian local ring of characteristic p, each element of the maximal ideal is y ^ p - y.'
+    - name: Singularity.exists_pow_sub_self_eq_of_valuation_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. In a valued field of characteristic p with a henselian valuation ring, each element of positive value is y ^ p - y.'
+    - name: Singularity.valuation_eval_sub_eval_le_of_splits
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2, Step 3, of the handbook. The root bound w (P(a) - P(t)) <= delta w (P(t)) for a split polynomial P.'
+    - name: Singularity.tieCoeff
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The tie coefficient Lambda ^ j m^-1 (D^[j] f)(x).'
+    - name: Singularity.exists_residue_coeffs
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2, Step 3, of the handbook. Elements of value at most 1 have residues with one common bound below 1, and the residue is nonzero exactly at value 1.'
+    - name: Singularity.valuation_tie_error_le
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2, Step 3, of the handbook. The error of the additive approximation of m^-1 (f(t) - f(a)) is at most max delta eta0 * max 1 (w z) ^ d.'
+    - name: Singularity.exists_uniform_gain
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2, Step 3, of the handbook. The uniform gain: residues e_j and one bound eta0 below 1 that does not depend on the approximant a.'
+    - name: Singularity.tieAdditive
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2, Step 4, of the handbook. The additive polynomial sum of e_j Z ^ j.'
+    - name: Singularity.exists_auxiliary_root_of_tie
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2, Step 4, of the handbook. The auxiliary Artin-Schreier root X ^ p - X = kappa (f(t) - f(a)) in N.'
+    - name: Singularity.TieObstruction
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2, Steps 5 and 6, of the handbook. The hypothesis that the auxiliary equation has no root when w m is not a p-th power of a value. The handbook proves it with the Hahn representative, A9.4 and A9.9.'
+    - name: Singularity.tie_value_mem_pGroup
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The value beta_J of the J-th Hasse derivative is a p-th power of a value, from the hypothesis TieObstruction. Target T1 is not proved.'
+    - name: Singularity.exists_one_lt_mul_self_lt
+      kind: theorem
+      status: proved
+      note: 'If each x > 1 has some y with 1 < y < x, then each x > 1 has some y > 1 with y * y < x.'
+    - name: Singularity.exists_one_lt_pow_two_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Under the same density hypothesis, each x > 1 has some y > 1 with y ^ (2 ^ n) < x.'
+    - name: Singularity.exists_one_lt_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Under the same density hypothesis, for each x > 1 and each n there is y > 1 with y ^ n < x.'
+    - name: Singularity.eval_hasseDeriv_map
+      kind: theorem
+      status: proved
+      note: 'The Hasse derivatives of f in K[X] mapped to F[X] have the values aeval x (D^[j] f).'
+    - name: Singularity.valuation_tieCoeff_map
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The tie coefficient of index j of f mapped to F[X] has the value beta_j * w(Lambda) ^ j * w(m)^-1.'
+    - name: Singularity.valuation_tieCoeff_map_le_one_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The tie coefficient has value at most 1 if and only if beta_j * w(Lambda) ^ j <= w(m).'
+    - name: Singularity.valuation_tieCoeff_map_eq_one_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The tie coefficient has value 1 if and only if beta_j * w(Lambda) ^ j = w(m).'
+    - name: Singularity.valuation_eval_sub_aeval_le_taylorMax
+      kind: theorem
+      status: proved
+      note: 'The Taylor bound w(g(a) - g(t)) <= taylorMax W t g (w(t - a)) for g in K[X] and a in K.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_eq_pow_of_isMax
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. Lemma A3.2 in multiplicative form with a nonzero lower bound L of the values w(t - a): an index k where beta_k * L ^ k is at least each earlier term is a power of p.'
+    - name: Singularity.IsTranscendentalPseudoLimit.tie_index_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The hypothesis hpow of the tie theorem: each index where the tie coefficient has value 1 is a power of p.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_close
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. One delta < 1 such that w(f_j(a) - f_j(t)) <= delta * w(f_j(t)) for each j and each a near the endpoint.'
+    - name: Singularity.IsTranscendentalPseudoLimit.dense_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. If w(Lambda) is the greatest lower bound of the values w(t - a), then the values are dense near 1.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The hypothesis happrox of the tie theorem, with the approximants c n.'
+    - name: Singularity.IsTranscendentalPseudoLimit.tie_value_mem_pGroup
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The tie theorem beta_J in p Gamma from the approximation type, the value of Lambda, the tie at 1 and J, the residue section, the henselian valuation ring and the hypothesis TieObstruction. Target T1 is not proved.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
@@ -8897,3 +9017,31 @@ status:
       kind: statement
       status: open
       note: "Target T3 of the milestone HR2 in the form of Problem 6.11.13 of Volume 9 of the handbook. StepByPthRootStatement for each prime p, each algebraically closed field k of characteristic p, each field F over k and each valuation of F with values in the nonnegative reals. Problem 6.11.13 is this statement for m >= 3, and it is open. For m = 1 and m = 2 the handbook has it only through quoted theorems (Remark 6.11.14, part 2), and these cases are not in Lean. This is a definition of a proposition, not an axiom. The relation to LocalUniformizationWildCorankOne (Theorem 6.11.10) is not proved."
+    - name: Singularity.WeakPatching
+      kind: definition
+      status: proved
+      note: "The condition (A^w) of Proposition 3.24.21 of Volume 9 of the handbook, in topological form, for the union of the sets Γ i."
+    - name: Singularity.HasBadChain
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 3.67.4 of the handbook. A sequence of links, possibly empty, from a set Γ i that meets L to a set Γ j that meets A \\ U. Two sets are linked if they meet at a point of A."
+    - name: Singularity.weakPatching_iff_not_hasBadChain
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 3.67.4 of the handbook, the chain criterion, in topological form, for finitely many sets Γ i that are the closures of points. The geometric reading for the models V_2 and V_3 is not in Lean."
+    - name: Singularity.not_hasBadChain_of_weakPatching
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 3.67.4 of the handbook, the direction from (A^w) to no bad chain."
+    - name: Singularity.weakPatching_of_not_hasBadChain
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 3.67.4 of the handbook, the direction from no bad chain to (A^w), for finitely many closed sets."
+    - name: Singularity.weakPatching_of_subset
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 3.67.5, part 1, of the handbook, in topological form."
+    - name: Singularity.not_weakPatching_of_meets
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 3.67.5, part 4, of the handbook, in topological form, the form of Lemma 3.26.8."
