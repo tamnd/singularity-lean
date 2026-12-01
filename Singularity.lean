@@ -384,6 +384,7 @@ import Singularity.Algebra.Completion
 import Singularity.Algebra.Hensel
 import Singularity.Algebra.Equicharacteristic
 import Singularity.Algebra.HypersurfaceHeight
+import Singularity.Algebra.SurfacePointRegular
 import Singularity.Algebra.CohenMap
 import Singularity.Algebra.CohenQuotient
 import Singularity.Algebra.CohenRegular

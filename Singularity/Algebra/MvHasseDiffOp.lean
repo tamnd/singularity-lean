@@ -70,6 +70,6 @@ theorem isDiffOp_polynomial_hasseDeriv (n : ℕ) :
     (fun n => (Polynomial.hasseDeriv n : Module.End k (Polynomial k))) Polynomial.hasseDeriv_zero
     (fun n a b => by
       change Polynomial.hasseDeriv n (a * b) = _
-      rw [Polynomial.hasseDeriv_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk] <;> rfl) n
+      rw [Polynomial.hasseDeriv_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]) n
 
 end Singularity.Algebra

@@ -2637,6 +2637,22 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Lemma 1.2.6 of the handbook, the dimension of the local rings.'
+    - name: Singularity.Algebra.ringKrullDim_quotient_localization_mvPolynomial_add_one
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.1 of the handbook, the dimension, for n variables.'
+    - name: Singularity.Algebra.ringKrullDim_quotient_localization_mvPolynomial_three
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.1 of the handbook. The local ring of a surface in affine 3-space at a closed point has dimension 2.'
+    - name: Singularity.Algebra.isRegularLocalRing_quotient_localization_mvPolynomial_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.1 of the handbook, the regularity, for n variables.'
+    - name: Singularity.Algebra.isRegularLocalRing_quotient_localization_mvPolynomial_three_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.1 of the handbook. The local ring of a surface at a closed point is regular if and only if F is not in the square of the maximal ideal.'
     - name: Singularity.isRegularLocalRing_of_height_le_one
       kind: theorem
       status: proved
