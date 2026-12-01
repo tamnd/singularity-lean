@@ -1687,7 +1687,7 @@ status:
     - name: Singularity.t1_exists_artinSchreier_normalForm
       kind: theorem
       status: proved
-      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, each a in K = B^h is c ^ p - c + a' with v(a') at most 1 or v(a') not a p-th power of a value of K.'
+      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, each a in K = B^h is c ^ p - c + a'' with v(a'') at most 1 or v(a'') not a p-th power of a value of K.'
     - name: Singularity.t1_exists_artinSchreier_root
       kind: theorem
       status: proved
@@ -1696,6 +1696,46 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. K = B^h has no immediate Artin-Schreier extension: a root of X ^ p - X = a in an immediate extension is in K.'
+    - name: Singularity.t1Var
+      kind: definition
+      status: proved
+      note: 'The variable x_i of K = B^h, the image of x_i of B = k(x).'
+    - name: Singularity.t1Monomial_eq_prod
+      kind: theorem
+      status: proved
+      note: 'The Laurent monomial x ^ gamma of K = B^h is the product of the powers x_i ^ (gamma i).'
+    - name: Singularity.algebraicIndependent_t1Var
+      kind: theorem
+      status: proved
+      note: 'The variables of K = B^h are algebraically independent over k.'
+    - name: Singularity.isSeparable_t1Of
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Each element of K = B^h is separable over B = k(x), because the henselization lies in the separable closure of B.'
+    - name: Singularity.isSeparable_adjoin_t1Var
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. K = B^h is separable algebraic over the subfield k(x_1, ..., x_m).'
+    - name: Singularity.exists_t1Valuation_eq_prod
+      kind: theorem
+      status: proved
+      note: 'Each nonzero value of K = B^h is a product of integer powers of the values of the variables.'
+    - name: Singularity.t1Valuation_t1Var_prod_injective
+      kind: theorem
+      status: proved
+      note: 'The values of the variables of K = B^h are independent.'
+    - name: Singularity.gradedPBasis_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A9.1 of the transcript and Volume 9, Lemma 4.2.18 of the handbook. Over a perfect field k of characteristic p, the monomials x^a with a in {0, ..., p - 1}^m are a graded p-basis of K = B^h for t1Valuation. There is no other hypothesis.'
+    - name: Singularity.t1_mem_range_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. K = B^h has no immediate purely inseparable step of degree p: an element y of an immediate extension with y ^ p in K is in K.'
+    - name: Singularity.tie_value_mem_pGroup_of_t1Base'
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The tie theorem for K = B^h without the hypotheses HahnBaseEmbedding and GradedPBasis. The transcendental approximation type of theta, the immediate extension and the distance of f(t) are hypotheses. Target T1 is not proved.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
