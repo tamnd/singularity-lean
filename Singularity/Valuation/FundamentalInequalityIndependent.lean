@@ -83,24 +83,24 @@ def ValuationSubring.dominatedSubring (A B : ValuationSubring K) : Subring K whe
     exact ha'
 
 theorem ValuationSubring.mem_dominatedSubring {A B : ValuationSubring K} {y : K} :
-    y ∈ A.dominatedSubring B ↔ ∃ s ∈ A, B.valuation y ≤ B.valuation s :=
+    y ∈ ValuationSubring.dominatedSubring A B ↔ ∃ s ∈ A, B.valuation y ≤ B.valuation s :=
   Iff.rfl
 
 /-- **The values of an independent ring are not bounded** (a step of the proof of Volume 3, Theorem 3.1.2 of the handbook, in each rank). Let `A ⊔ B = ⊤`, that is, the only valuation ring of `K` that contains `A` and `B` is `K`. Then for each `a ∈ K` there is `s ∈ A` with `v_B(a) ≤ v_B(s)`. The ring `ValuationSubring.dominatedSubring A B` contains `B`, so it is a valuation ring, and it contains `A`. So it is `K`. -/
 theorem ValuationSubring.exists_mem_valuation_le_of_sup_eq_top {A B : ValuationSubring K}
     (h : A ⊔ B = ⊤) (a : K) : ∃ s ∈ A, B.valuation a ≤ B.valuation s := by
-  have hB : B.toSubring ≤ A.dominatedSubring B := by
+  have hB : B.toSubring ≤ ValuationSubring.dominatedSubring A B := by
     intro y hy
     rw [ValuationSubring.mem_dominatedSubring]
     refine ⟨1, A.one_mem, ?_⟩
     rw [Valuation.map_one]
     exact (B.valuation_le_one_iff y).mpr hy
-  have hA : A ≤ B.ofLE (A.dominatedSubring B) hB := fun y hy =>
-    show y ∈ A.dominatedSubring B from
+  have hA : A ≤ B.ofLE (ValuationSubring.dominatedSubring A B) hB := fun y hy =>
+    show y ∈ ValuationSubring.dominatedSubring A B from
       ValuationSubring.mem_dominatedSubring.mpr ⟨y, hy, le_rfl⟩
-  have hB' : B ≤ B.ofLE (A.dominatedSubring B) hB := fun y hy =>
-    show y ∈ A.dominatedSubring B from hB hy
-  have hle : (⊤ : ValuationSubring K) ≤ B.ofLE (A.dominatedSubring B) hB := by
+  have hB' : B ≤ B.ofLE (ValuationSubring.dominatedSubring A B) hB := fun y hy =>
+    show y ∈ ValuationSubring.dominatedSubring A B from hB hy
+  have hle : (⊤ : ValuationSubring K) ≤ B.ofLE (ValuationSubring.dominatedSubring A B) hB := by
     rw [← h]
     exact sup_le hA hB'
   exact ValuationSubring.mem_dominatedSubring.mp (hle (ValuationSubring.mem_top a))
