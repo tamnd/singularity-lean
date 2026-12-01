@@ -8509,3 +8509,31 @@ status:
       kind: statement
       status: open
       note: "Target T3 of the milestone HR2 in the form of Problem 6.11.13 of Volume 9 of the handbook. StepByPthRootStatement for each prime p, each algebraically closed field k of characteristic p, each field F over k and each valuation of F with values in the nonnegative reals. Problem 6.11.13 is this statement for m >= 3, and it is open. For m = 1 and m = 2 the handbook has it only through quoted theorems (Remark 6.11.14, part 2), and these cases are not in Lean. This is a definition of a proposition, not an axiom. The relation to LocalUniformizationWildCorankOne (Theorem 6.11.10) is not proved."
+    - name: Singularity.WeakPatching
+      kind: definition
+      status: proved
+      note: "The condition (A^w) of Proposition 3.24.21 of Volume 9 of the handbook, in topological form, for the union of the sets Γ i."
+    - name: Singularity.HasBadChain
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 3.67.4 of the handbook. A sequence of links, possibly empty, from a set Γ i that meets L to a set Γ j that meets A \\ U. Two sets are linked if they meet at a point of A."
+    - name: Singularity.weakPatching_iff_not_hasBadChain
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 3.67.4 of the handbook, the chain criterion, in topological form, for finitely many sets Γ i that are the closures of points. The geometric reading for the models V_2 and V_3 is not in Lean."
+    - name: Singularity.not_hasBadChain_of_weakPatching
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 3.67.4 of the handbook, the direction from (A^w) to no bad chain."
+    - name: Singularity.weakPatching_of_not_hasBadChain
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 3.67.4 of the handbook, the direction from no bad chain to (A^w), for finitely many closed sets."
+    - name: Singularity.weakPatching_of_subset
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 3.67.5, part 1, of the handbook, in topological form."
+    - name: Singularity.not_weakPatching_of_meets
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 3.67.5, part 4, of the handbook, in topological form, the form of Lemma 3.26.8."
