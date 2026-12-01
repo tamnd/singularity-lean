@@ -240,6 +240,7 @@ import Singularity.Invariant.OneRise
 import Singularity.Invariant.SlopeData
 import Singularity.Invariant.TwoRises
 import Singularity.Invariant.GermVRises
+import Singularity.Invariant.GermW5Rises
 import Singularity.Example.HauserPerlega
 import Singularity.Example.HauserPerlegaCycle
 import Singularity.Example.Narasimhan
