@@ -332,6 +332,8 @@ import Singularity.Valuation.ConeLemma
 import Singularity.Valuation.ConeRelationsFinite
 import Singularity.Valuation.TaylorDominantIndex
 import Singularity.Valuation.DominantIndexPower
+import Singularity.Valuation.DominantIndexLimit
+import Singularity.Valuation.ImmediateLeadingTerm
 import Singularity.Valuation.TwoLimitsLeastIndex
 import Singularity.Valuation.GradedIndependence
 import Singularity.Valuation.AbhyankarRankOne
@@ -359,6 +361,7 @@ import Singularity.Valuation.PthRootImmediate
 import Singularity.Valuation.PthRootRamified
 import Singularity.Valuation.PthRootExtension
 import Singularity.Valuation.PthPowerNormalization
+import Singularity.Valuation.MonomialPBasisValues
 import Singularity.Valuation.ArtinSchreierReducedForm
 import Singularity.Valuation.ArtinSchreierDistance
 import Singularity.Valuation.PrimeToPLattice
