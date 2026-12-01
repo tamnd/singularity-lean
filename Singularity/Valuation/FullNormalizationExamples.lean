@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.Data.Nat.Choose.Dvd
 import Singularity.Valuation.ArtinSchreierPeeling
 
 /-!
@@ -114,7 +115,7 @@ theorem hasseDeriv_X_pow_succ_add_of_ne (G : R) {k : ℕ} (hk : 2 ≤ k) (hkp : 
     (hkp1 : k ≠ p + 1) : hasseDeriv k ((X : R[X]) ^ (p + 1) + C (G ^ p) * X) = 0 := by
   have hdvd : p ∣ (p + 1).choose k := by
     rcases Nat.lt_or_gt_of_ne hkp with h | h
-    · exact (Fact.out : p.Prime).dvd_choose h (by omega) (by omega)
+    · exact Nat.Prime.dvd_choose (Fact.out : p.Prime) h (by omega) (by omega)
     · rw [Nat.choose_eq_zero_of_lt (show p + 1 < k by omega)]
       exact dvd_zero p
   have hc : (((p + 1).choose k : ℕ) : R) = 0 := (CharP.cast_eq_zero_iff R p _).mpr hdvd
@@ -225,8 +226,8 @@ theorem hasseDeriv_two_cubic_of_charTwo (a d G b : R) :
 theorem cubic_sub_C_sq_mul_X_sub_C_sq (a d G b r c : R) :
     C a * X ^ 3 + C d * X ^ 2 + C G * X + C b - C (r ^ 2) * (X - C c) ^ 2 =
       C a * X ^ 3 + C (d - r ^ 2) * X ^ 2 + C G * X + C (b - r ^ 2 * c ^ 2) := by
-  rw [sub_pow_char (X : R[X]) (C c)]
-  simp only [map_sub, map_mul, map_pow]
+  rw [sub_pow_char (X : R[X]) (C c), CharTwo.sub_eq_add b (r ^ 2 * c ^ 2)]
+  simp only [map_sub, map_add, map_mul, map_pow]
   ring
 
 end CharTwo
