@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.103 - 2026-12-01
+
 ### Added
 
 - Prove the last claim of Volume 1, Lemma 6.3.4, in `Singularity/Algebra/MvHasseDiffOp.lean`. For each multi-index $\beta$, the Hasse derivative $\partial^{(\beta)}$ on $k[x_i : i \in \sigma]$ is a differential operator of order at most $|\beta|$. The one variable case for the Hasse derivative of Mathlib is also proved.
