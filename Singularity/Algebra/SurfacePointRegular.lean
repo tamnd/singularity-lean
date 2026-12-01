@@ -59,6 +59,7 @@ theorem ringKrullDim_localization_mvPolynomial (M : Ideal (MvPolynomial (Fin n) 
   have h := IsLocalization.AtPrime.ringKrullDim_eq_height M (Localization.AtPrime M)
   rw [height_isMaximal_mvPolynomial] at h
   rw [h]
+  rfl
 
 /-- Let `F ∈ M` be nonzero. Then the image of `F` in the localization at `M` is a nonzero element of the maximal ideal. -/
 theorem algebraMap_mem_maximalIdeal_and_ne_zero (M : Ideal (MvPolynomial (Fin n) k))
