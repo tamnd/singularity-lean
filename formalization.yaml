@@ -3461,6 +3461,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1: each field of characteristic p has a Cohen ring.'
+    - name: Singularity.Algebra.exists_ringHom_lift_of_sq_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 2: a ring map from a Cohen ring lifts along a surjection whose kernel I satisfies I^2 = 0 and p I = 0.'
+    - name: Singularity.Algebra.exists_ringHom_lift_of_isAdicComplete
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 2: a ring map from a Cohen ring to S/I lifts to S when S is I-adically complete and p is in I.'
+    - name: Singularity.Algebra.exists_isLocalHom_residue_of_maximalIdeal_eq_span
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 2 (Matsumura, Theorem 29.2): each map from the residue field of a discrete valuation ring with maximal ideal (p) to the residue field of a complete local ring comes from a local homomorphism.'
+    - name: Singularity.Algebra.exists_isCohenRing_isLocalHom
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 2 for every residue field of characteristic p: a complete local ring receives a local homomorphism from a Cohen ring that induces an isomorphism of residue fields.'
+    - name: Singularity.Algebra.exists_isCohenRing_surjective_mvPowerSeries
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 2 for every residue field of characteristic p: a complete Noetherian local ring is a quotient of a power series ring over a Cohen ring.'
     - name: Singularity.Algebra.isAdicComplete_of_le_maximalIdeal
       kind: theorem
       status: proved
@@ -3505,6 +3525,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 4.4.9 of the handbook, the uniqueness of the Cohen ring for a perfect field: two Cohen rings for k are isomorphic by an isomorphism that agrees with the residue fields.'
+    - name: Singularity.Algebra.injective_ringHom_of_maximalIdeal_eq_span
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1: a ring map from a discrete valuation ring with maximal ideal (p) to a domain in which p is not zero is injective.'
+    - name: Singularity.Algebra.surjective_ringHom_of_isCohenRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1: a ring map between two discrete valuation rings with maximal ideal (p) that induces a surjection of residue fields is surjective, if the source is complete.'
+    - name: Singularity.Algebra.bijective_ringHom_of_isCohenRing
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1: such a ring map is bijective.'
+    - name: Singularity.Algebra.exists_ringEquiv_of_isCohenRing_of_charP
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1, the uniqueness for every field of characteristic p: two Cohen rings for k are isomorphic by an isomorphism that agrees with the residue fields.'
+    - name: Singularity.Algebra.nonempty_ringEquiv_of_isCohenRing_of_charP
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1, the uniqueness for every field of characteristic p: two Cohen rings for k are isomorphic.'
     - name: Singularity.Algebra.exists_cohenMap_of_commRing
       kind: theorem
       status: proved
@@ -3537,6 +3577,18 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 4.4.9 of the handbook, part 3 for a perfect residue field: if R is a complete regular local ring of dimension d and p is in the square of the maximal ideal, then R is isomorphic to W(k)[[X_1, ..., X_d]]/(p - g) for some g in the square of the maximal ideal.'
+    - name: Singularity.Algebra.exists_ringEquiv_mvPowerSeries_of_isCohenRing_of_natCast_notMem_sq
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 3 for every residue field of characteristic p: if R is a complete regular local ring of dimension d and p is not in the square of the maximal ideal, then R is isomorphic to C[[X_1, ..., X_(d-1)]] for a Cohen ring C.'
+    - name: Singularity.Algebra.exists_isCohenRing_ringEquiv_mvPowerSeries_of_natCast_notMem_sq
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 3 for every residue field of characteristic p: the same result with a Cohen ring that exists.'
+    - name: Singularity.Algebra.exists_ringEquiv_quotient_mvPowerSeries_of_isCohenRing_of_natCast_mem_sq
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.9 of the handbook, part 3 for every residue field of characteristic p: if p is in the square of the maximal ideal, then R is isomorphic to C[[X_1, ..., X_d]]/(p - g) for some g in the square of the maximal ideal.'
     - name: Singularity.Algebra.free_mvPowerSeries_and_finrank
       kind: theorem
       status: proved
@@ -3961,6 +4013,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Proposition 5.2.6 of the handbook: a complete Noetherian local ring with a perfect residue field is universally catenary.'
+    - name: Singularity.Algebra.isRegularLocalRing_mvPowerSeries_of_maximalIdeal_eq_span
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.2.6 of the handbook: C[[X_1, ..., X_n]] is a regular local ring for each discrete valuation ring C with maximal ideal (p).'
+    - name: Singularity.Algebra.isUniversallyCatenary_of_isAdicComplete
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Proposition 5.2.6 of the handbook: each complete Noetherian local ring is universally catenary.'
     - name: Singularity.Algebra.isUniversallyCatenary_of_finiteType_field
       kind: theorem
       status: proved
