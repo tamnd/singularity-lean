@@ -2845,6 +2845,70 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.6 of the handbook, the chart.'
+    - name: Singularity.Examples.example_4_3_3_cpOmega
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.3 of the handbook. The invariant omega is 2 at the point x.'
+    - name: Singularity.Examples.example_4_3_3_cpIota
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.3 of the handbook. The invariant iota is (2, 2, 2) at the point x.'
+    - name: Singularity.Examples.example_4_3_3_cpOmega'
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.3 of the handbook. The invariant omega is 2 at the point x prime.'
+    - name: Singularity.Examples.example_4_3_3_cpIota'
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.3 of the handbook. The invariant iota is (2, 2, 2) at the point x prime.'
+    - name: Singularity.Examples.example_4_3_5_cpOmega_0
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.5 of the handbook. The invariant omega is 2 at the origin of the first chart.'
+    - name: Singularity.Examples.example_4_3_5_cpOmega_1
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.5 of the handbook. The invariant omega is 0 at the origin of the second chart.'
+    - name: Singularity.Examples.example_4_3_5_cpOmega_2
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.5 of the handbook. The invariant omega is 2 at the origin of the third chart.'
+    - name: Singularity.Examples.example_4_3_5_cpOmega_3
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.5 of the handbook. The invariant omega is 2 at the origin of the fourth chart.'
+    - name: Singularity.Examples.example_4_3_5_cpIota_0
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.5 of the handbook. The invariant iota is (2, 2, 2) at the origin of the first chart.'
+    - name: Singularity.Examples.example_4_3_5_cpIota_1
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.5 of the handbook. The invariant iota is (2, 0, 1) at the origin of the second chart.'
+    - name: Singularity.Examples.example_4_3_5_cpIota_2
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.5 of the handbook. The invariant iota is (2, 2, 2) at the origin of the third chart.'
+    - name: Singularity.Examples.example_4_3_5_cpIota_3
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.5 of the handbook. The invariant iota is (2, 2, 2) at the origin of the fourth chart.'
+    - name: Singularity.Examples.example_4_3_6_cpOmega
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.6 of the handbook. The invariant omega is 3 at the point x.'
+    - name: Singularity.Examples.example_4_3_6_cpIota
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.6 of the handbook. The invariant iota is (3, 3, 2) at the point x.'
+    - name: Singularity.Examples.example_4_3_6_cpOmega'
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.6 of the handbook. The invariant omega is 3 at the point x prime in characteristic 3.'
+    - name: Singularity.Examples.example_4_3_6_cpIota'
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Example 4.3.6 of the handbook. The invariant iota is (3, 3, 2) at the point x prime in characteristic 3.'
     - name: Singularity.FactorialSeries.arcOrder_Y_sub_sum
       kind: theorem
       status: proved

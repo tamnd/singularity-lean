@@ -29,11 +29,10 @@ characteristic `3`:
 * `F'` is clean for `3`, `ord F' = 7`, `E' = div(x_1 x_3 x_4)`, the residual factor of `F'` for
   `E'` is `x_1^{-3} F'` (so `r' = (3, 0, 0)`), and `ε(x') = 4`.
 
-What is not proved: the invariants `ω(x) = 3`, `ω(x') = 3` and `ι` (the module
-`CossartPiltantOmega` is not on the build server used to check this file, so `cpOmega` is not
-used), the appeal to Lemma 2.3.3 and Lemma 4.3.1, condition (E) as a property of the triple
-`(S, h, E)`, the blowups as schemes, and the count of the 40 points of the exceptional divisor
-over `𝔽_3`. The series ring is replaced by the polynomial ring.
+The invariants `ω(x) = 3`, `ω(x') = 3` and `ι` are in `Singularity/Example/CleanBlowupOmega.lean`.
+What is not proved: the appeal to Lemma 2.3.3 and Lemma 4.3.1, condition (E) as a property of the
+triple `(S, h, E)`, the blowups as schemes, and the count of the 40 points of the exceptional
+divisor over `𝔽_3`. The series ring is replaced by the polynomial ring.
 -/
 
 open MvPolynomial Finsupp
