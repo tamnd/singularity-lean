@@ -2929,6 +2929,22 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 8, Proposition 2.4.3 of the handbook, the chart t1.'
+    - name: Singularity.Algebra.nodeBlowupChartVEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the chart v. The chart P[I/v] is isomorphic to a polynomial ring in three variables over R.'
+    - name: Singularity.Algebra.nodeBlowupChartVHom_Z
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the chart v. The function t1 t2 d of Z becomes v^2 t1 t2 d.'
+    - name: Singularity.Algebra.nodeBlowupChartT₂Equiv
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the chart t2. The chart P[I/t2] is isomorphic to the ring R[u, v, t, s]/(uv - s c).'
+    - name: Singularity.Algebra.nodeBlowupChartT₂Hom_Z
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the chart t2. The function t1 t2 d of Z becomes t2^2 s d.'
     - name: Singularity.Scheme.exists_isCenter_of_isCenterAlong
       kind: theorem
       status: proved
