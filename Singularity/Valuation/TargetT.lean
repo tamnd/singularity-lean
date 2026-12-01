@@ -216,7 +216,7 @@ theorem exists_linear_coeff_ne_zero_iff {F : MvPolynomial σ R} {e : ℕ}
     exact left_ne_zero_of_mul h ((CharP.cast_eq_zero_iff R p _).mpr hdvd)
   · intro hne
     rw [exists_expand_eq_iff] at hne
-    push_neg at hne
+    push Not at hne
     obtain ⟨β, hβ, i, hi⟩ := hne
     have hβi : 1 ≤ β i := Nat.one_le_iff_ne_zero.mpr fun h0 => hi (by rw [h0]; exact dvd_zero p)
     have hle : single i 1 ≤ β := Finsupp.single_le_iff.mpr hβi
@@ -228,7 +228,7 @@ theorem exists_linear_coeff_ne_zero_iff {F : MvPolynomial σ R} {e : ℕ}
     · rw [coeff_single_hasseDeriv, hsum]
       have hβi' : (single i 1 + (β - single i 1) : σ →₀ ℕ) i = β i := by rw [hsum]
       rw [Finsupp.add_apply, single_eq_same] at hβi'
-      have hcast : (β - single i 1) i + 1 = β i := by omega
+      have hcast : (β - single i 1 : σ →₀ ℕ) i + 1 = β i := by omega
       rw [hcast]
       exact mul_ne_zero (fun h0 => hi ((CharP.cast_eq_zero_iff R p _).mp h0))
         (MvPolynomial.mem_support_iff.mp hβ)
@@ -297,7 +297,7 @@ theorem exists_minimal_subset (e : ℕ) (b : ι → ℕ) :
     intro hs
     by_cases h : ∀ j ∈ s, ∑ i ∈ s.erase j, b i < e
     · exact ⟨s, subset_rfl, hs, h⟩
-    · push_neg at h
+    · push Not at h
       obtain ⟨j, hj, hle⟩ := h
       obtain ⟨T, hT, h1, h2⟩ := ih (s.erase j) (Finset.erase_ssubset hj) hle
       exact ⟨T, hT.trans (Finset.erase_subset _ _), h1, h2⟩
