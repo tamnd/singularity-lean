@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add the bound for the value of a derivative, in `Singularity/Valuation/DerivativeValueBound.lean`. Let $L$ be a field with a valuation $v$, let $u \in L$ and let $r$ be a value. If $g = \prod_j (X - \theta_j)$ and $r \le v(u - \theta_j)$ for each $j$, then `valuation_eval_derivative_multiset_prod_mul_le` gives $v(g'(u)) \cdot r \le v(g(u))$. If $g$ splits over $L$ and $r \le v(u - \theta)$ for each root $\theta$ of $g$, then `valuation_eval_derivative_mul_le_of_splits` gives the same bound. If $r < v(u - \theta)$ for each root, then `valuation_eval_derivative_multiset_prod_mul_lt` gives $v(g'(u)) \cdot r < v(g(u))$, and `valuation_eval_derivative_mul_lt_of_splits` gives the same for a nonzero $g$ that splits. This is Lemma 6.10.7 of Volume 9 of the handbook in multiplicative notation, and the strict form is the bound of Proposition 6.19.29, part 3. The module is algebra. No derivation of a complete field is constructed, and no statement on resolution of singularities is proved.
+
 ## 0.4.101 - 2026-12-01
 
 ### Added

@@ -438,3 +438,4 @@ import Singularity.Algebra.SmallDegreeDerivative
 import Singularity.Algebra.PthPowerTruncation
 import Singularity.Valuation.NormCosets
 import Singularity.Valuation.NormDimensionTwo
+import Singularity.Valuation.DerivativeValueBound

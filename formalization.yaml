@@ -7189,3 +7189,27 @@ status:
       kind: theorem
       status: proved
       note: Lemma 6.19.6 of Volume 9 of the handbook, the case that is not attained. If the norm on the line e1 + K e2 has no least value and a or b is not 0, then there is a nonzero c in K with N (a e1 + b e2) = v c * N e2. The file does not construct the norm of the differentials and does not prove a statement on resolution of singularities.
+    - name: Singularity.valuation_eval_derivative_X_sub_C_mul_mul_le
+      kind: theorem
+      status: proved
+      note: For a field L with a valuation v, u in L and a value r, if v (h' u) * r <= v (h u) and r <= v (u - theta), then v (g' u) * r <= v (g u) for g = (X - theta) * h. This is the step of the induction.
+    - name: Singularity.valuation_eval_derivative_multiset_prod_mul_le
+      kind: theorem
+      status: proved
+      note: Lemma 6.10.7 of Volume 9 of the handbook, the product form, in multiplicative notation. If s is a finite multiset of elements of L with r <= v (u - theta) for each theta in s, and g is the product of the X - theta over s, then v (g' u) * r <= v (g u).
+    - name: Singularity.valuation_eval_derivative_mul_le_of_splits
+      kind: theorem
+      status: proved
+      note: Lemma 6.10.7 of Volume 9 of the handbook. If g splits over L and r <= v (u - theta) for each root theta of g in L, then v (g' u) * r <= v (g u).
+    - name: Singularity.valuation_eval_derivative_X_sub_C_mul_mul_lt
+      kind: theorem
+      status: proved
+      note: If v (h' u) * r < v (h u) and r < v (u - theta), then v (g' u) * r < v (g u) for g = (X - theta) * h. This is the step of the induction for the strict form.
+    - name: Singularity.valuation_eval_derivative_multiset_prod_mul_lt
+      kind: theorem
+      status: proved
+      note: The strict form of Lemma 6.10.7 of Volume 9 of the handbook, as in Proposition 6.19.29, part 3. If s is a finite multiset of elements of L with r < v (u - theta) for each theta in s, and g is the product of the X - theta over s, then v (g' u) * r < v (g u).
+    - name: Singularity.valuation_eval_derivative_mul_lt_of_splits
+      kind: theorem
+      status: proved
+      note: The strict form of Lemma 6.10.7 of Volume 9 of the handbook. If g is not 0, g splits over L, and r < v (u - theta) for each root theta of g in L, then v (g' u) * r < v (g u). The file is algebra. It does not construct a derivation of a complete field and does not prove a statement on resolution of singularities.
