@@ -1280,6 +1280,70 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. A shift z to z + phi by a power series sends X ^ p - f to X ^ p - f with f replaced by its clean part.'
+    - name: Singularity.eval_add_of_coeff_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Lemma 4.4.1 of the handbook. A polynomial with nonzero coefficients only at the indices p ^ i is additive.'
+    - name: Singularity.derivative_eq_C_coeff_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Lemma 4.4.1 of the handbook. A polynomial with nonzero coefficients only at the indices p ^ i has a constant derivative, its linear coefficient.'
+    - name: Singularity.exists_additive_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Lemma 4.4.1 of the handbook. For each i at most r there is a monic additive separable polynomial of degree p ^ i whose roots are roots of A.'
+    - name: Singularity.exists_eq_C_mul_pow_sub_C_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Lemma 4.4.1 of the handbook. An additive polynomial with nonzero linear coefficient and degree p ^ r, r at least 1, over an algebraically closed field is c (G ^ p - b ^ (p - 1) G) with b nonzero.'
+    - name: Singularity.pow_sub_self_eq_of_eq_C_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Lemma 4.4.1 of the handbook. If A = c (G ^ p - b ^ (p - 1) G), then Y = G(z) / b satisfies Y ^ p - Y = A(z) / (c b ^ p).'
+    - name: Singularity.exists_pow_sub_self_eq_of_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. In a henselian local ring of characteristic p, each element of the maximal ideal is y ^ p - y.'
+    - name: Singularity.exists_pow_sub_self_eq_of_valuation_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. In a valued field of characteristic p with a henselian valuation ring, each element of positive value is y ^ p - y.'
+    - name: Singularity.valuation_eval_sub_eval_le_of_splits
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2, Step 3, of the handbook. The root bound w (P(a) - P(t)) <= delta w (P(t)) for a split polynomial P.'
+    - name: Singularity.tieCoeff
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The tie coefficient Lambda ^ j m^-1 (D^[j] f)(x).'
+    - name: Singularity.exists_residue_coeffs
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2, Step 3, of the handbook. Elements of value at most 1 have residues with one common bound below 1, and the residue is nonzero exactly at value 1.'
+    - name: Singularity.valuation_tie_error_le
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2, Step 3, of the handbook. The error of the additive approximation of m^-1 (f(t) - f(a)) is at most max delta eta0 * max 1 (w z) ^ d.'
+    - name: Singularity.exists_uniform_gain
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2, Step 3, of the handbook. The uniform gain: residues e_j and one bound eta0 below 1 that does not depend on the approximant a.'
+    - name: Singularity.tieAdditive
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2, Step 4, of the handbook. The additive polynomial sum of e_j Z ^ j.'
+    - name: Singularity.exists_auxiliary_root_of_tie
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2, Step 4, of the handbook. The auxiliary Artin-Schreier root X ^ p - X = kappa (f(t) - f(a)) in N.'
+    - name: Singularity.TieObstruction
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2, Steps 5 and 6, of the handbook. The hypothesis that the auxiliary equation has no root when w m is not a p-th power of a value. The handbook proves it with the Hahn representative, A9.4 and A9.9.'
+    - name: Singularity.tie_value_mem_pGroup
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The value beta_J of the J-th Hasse derivative is a p-th power of a value, from the hypothesis TieObstruction. Target T1 is not proved.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
