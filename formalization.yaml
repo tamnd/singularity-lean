@@ -1999,15 +1999,15 @@ status:
     - name: Singularity.relfinrank_sup_eq_finrank_of_coprime
       kind: theorem
       status: proved
-      note: 'If L and N' are finite over N with coprime degrees, then [L N' : N'] = [L : N]. Stage A6 of the proof of Target T1, Level 5 of the Lean plan.'
+      note: 'If L and N'' are finite over N with coprime degrees, then [L N'' : N''] = [L : N]. Stage A6 of the proof of Target T1, Level 5 of the Lean plan.'
     - name: Singularity.isGalois_isPGroup_of_fixedField_le
       kind: theorem
       status: proved
-      note: 'Lemma A6.9 of the proof of Target T1. Let M/N be finite Galois with M N' = Omega, and let the fixed field of a p-subgroup of Gal(M/N) lie in N'. Then Omega/N' is finite Galois and its Galois group is a p-group.'
+      note: 'Lemma A6.9 of the proof of Target T1. Let M/N be finite Galois with M N'' = Omega, and let the fixed field of a p-subgroup of Gal(M/N) lie in N''. Then Omega/N'' is finite Galois and its Galois group is a p-group.'
     - name: Singularity.exists_artinSchreier_tower_sup
       kind: theorem
       status: proved
-      note: 'If Omega/N' is finite Galois with a p-group as Galois group, in characteristic p, then L N' is the top of a tower of Artin-Schreier steps over N' for each intermediate field L.'
+      note: 'If Omega/N'' is finite Galois with a p-group as Galois group, in characteristic p, then L N'' is the top of a tower of Artin-Schreier steps over N'' for each intermediate field L.'
     - name: Singularity.finrank_fixedField_eq_index
       kind: theorem
       status: proved
@@ -2043,19 +2043,19 @@ status:
     - name: Singularity.TamePartAbsorbed
       kind: definition
       status: proved
-      note: 'The valuation input of stage A6 of the proof of Target T1: some p-subgroup of Gal(M/N) has its fixed field in N'. It is discharged by the ramification character (Lemma A6.1, I2 and I7), Kummer theory and Hensel's lemma (Lemmas A6.2 and A6.3). These are not proved.'
+      note: 'The valuation input of stage A6 of the proof of Target T1: some p-subgroup of Gal(M/N) has its fixed field in N''. It is discharged by the ramification character (Lemma A6.1, I2 and I7), Kummer theory and Hensel''s lemma (Lemmas A6.2 and A6.3). These are not proved.'
     - name: Singularity.tamePartAbsorbed_of_character
       kind: theorem
       status: proved
-      note: 'TamePartAbsorbed from a character of Gal(M/N) whose kernel moves no nonzero element by a root of unity of prime order different from p, and whose kernel has its fixed field in N'.'
+      note: 'TamePartAbsorbed from a character of Gal(M/N) whose kernel moves no nonzero element by a root of unity of prime order different from p, and whose kernel has its fixed field in N''.'
     - name: Singularity.exists_artinSchreier_tower_of_tamePartAbsorbed
       kind: theorem
       status: proved
-      note: 'Stage A6 of the proof of Target T1. In characteristic p, from TamePartAbsorbed, M N' = Omega, [L : N] = p ^ a and [N' : N] prime to p: Omega/N' is finite Galois with a p-group, [L N' : N'] = p ^ a, and L N' is the top of a tower of Artin-Schreier steps over N'. TamePartAbsorbed is a hypothesis. This does not prove Target T1.'
+      note: 'Stage A6 of the proof of Target T1. In characteristic p, from TamePartAbsorbed, M N'' = Omega, [L : N] = p ^ a and [N'' : N] prime to p: Omega/N'' is finite Galois with a p-group, [L N'' : N''] = p ^ a, and L N'' is the top of a tower of Artin-Schreier steps over N''. TamePartAbsorbed is a hypothesis. This does not prove Target T1.'
     - name: Singularity.artinSchreier_tower_induction_of_tamePartAbsorbed
       kind: theorem
       status: proved
-      note: 'The induction along the tower over N' after the tame base change. TamePartAbsorbed and the passage along one step are hypotheses. This does not prove Target T1.'
+      note: 'The induction along the tower over N'' after the tame base change. TamePartAbsorbed and the passage along one step are hypotheses. This does not prove Target T1.'
     - name: Singularity.finiteDimensional_residueField_and_finrank_le
       kind: theorem
       status: proved
