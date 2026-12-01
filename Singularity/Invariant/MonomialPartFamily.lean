@@ -62,6 +62,8 @@ theorem mem_familyNonmonoPart {s : Finset ι} {t : ι → R} {I : Ideal R} {x : 
     x ∈ familyNonmonoPart s t I ↔ familyMonoGen s t I * x ∈ I :=
   Iff.rfl
 
+variable [IsDomain R]
+
 /-- Let the `t i` with `i ∈ s` be prime, and let `t i` not divide `t j` for `i ≠ j`. If `t i ^ n i` divides `x` for each `i ∈ s`, then `∏ i ∈ s, t i ^ n i` divides `x`. -/
 theorem prod_pow_dvd_of_forall_pow_dvd {s : Finset ι} {t : ι → R} (hp : ∀ i ∈ s, Prime (t i))
     (hd : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → ¬ t i ∣ t j) {n : ι → ℕ} {x : R}
@@ -127,8 +129,6 @@ theorem not_familyNonmonoPart_le {s : Finset ι} {t : ι → R} (hp : ∀ i ∈ 
     exact Finset.dvd_prod_of_mem (fun j => t j ^ divOrd (t j) I) hi
   rw [hk]
   exact mem_span_singleton.mpr ⟨k * w, by ring⟩
-
-variable [IsDomain R]
 
 /-- **Volume 2, Lemma 3.3.7 (1)**, for a family of components: the decomposition is unique. If `I = (∏ i ∈ s, t i ^ a i) * N'` and `N'` is not contained in `(t i)` for each `i ∈ s`, then `c i = a i` for each `i ∈ s` and `N' = N(I)`. -/
 theorem eq_familyNonmonoPart_of_mul {s : Finset ι} {t : ι → R} (hp : ∀ i ∈ s, Prime (t i))
