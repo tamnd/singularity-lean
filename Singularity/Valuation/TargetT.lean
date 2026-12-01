@@ -226,7 +226,7 @@ theorem exists_linear_coeff_ne_zero_iff {F : MvPolynomial σ R} {e : ℕ}
       rw [map_add, degree_single] at hdeg
       rw [← hF β hβ, ← hdeg, Nat.add_comm]
     · rw [coeff_single_hasseDeriv, hsum]
-      have hβi' : (single i 1 + (β - single i 1)) i = β i := by rw [hsum]
+      have hβi' : (single i 1 + (β - single i 1) : σ →₀ ℕ) i = β i := by rw [hsum]
       rw [Finsupp.add_apply, single_eq_same] at hβi'
       have hcast : (β - single i 1) i + 1 = β i := by omega
       rw [hcast]
