@@ -276,6 +276,7 @@ import Singularity.Valuation.CenterMap
 import Singularity.Valuation.ZariskiRiemannCover
 import Singularity.Valuation.DefectlessDistance
 import Singularity.Valuation.RamificationResidueBound
+import Singularity.Valuation.RamificationResidueOne
 import Singularity.Valuation.DefectlessBestApproximation
 import Singularity.Valuation.RatFuncPlaces
 import Singularity.Valuation.OstrowskiCases
