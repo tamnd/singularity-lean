@@ -2421,6 +2421,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Proposition 3.2.3 of the handbook in an elementary form. The families x and y are hypotheses.'
+    - name: Singularity.linearIndependent_mul_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 2.1.2 of the handbook, the last claim. The products x_i y_j are linearly independent.'
+    - name: Singularity.card_mul_card_le_finrank_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Corollary 2.1.3 of the handbook. There are at most n products x_i y_j.'
+    - name: Singularity.valuation_mul_ne_of_injective_mk
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Corollary 2.1.3 of the handbook. Values in distinct cosets give the hypothesis of Lemma 2.1.2.'
+    - name: Singularity.valuation_lt_one_of_linearIndependent_residue
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Corollary 2.1.3 of the handbook. Independent residues give the hypothesis of Lemma 2.1.2.'
+    - name: Singularity.finite_quotient_valueGroup_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Corollary 2.1.3 of the handbook. The ramification index of a finite extension is finite.'
+    - name: Singularity.finiteDimensional_residueField_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Corollary 2.1.3 of the handbook. The residue degree of a finite extension is finite.'
+    - name: Singularity.card_quotient_mul_finrank_residueField_le_finrank
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Corollary 2.1.3 and Theorem 3.1.2 for one extension of the handbook. The inequality e f at most n.'
     - name: Singularity.idealOrd_chartTransformIdeal_le
       kind: theorem
       status: proved
