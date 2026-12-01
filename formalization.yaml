@@ -1496,6 +1496,98 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The value of the J-th Hasse derivative is the value of x (p gamma), without the hypothesis TieObstruction. The Hahn representative and the distance of f(t) are hypotheses. Target T1 is not proved.'
+    - name: Singularity.IsPowSum
+      kind: definition
+      status: proved
+      note: 'The element z is a sum of b_i ^ p x_i for some family b.'
+    - name: Singularity.isPowSum_zero
+      kind: theorem
+      status: proved
+      note: 'The element 0 is a sum of b_i ^ p x_i.'
+    - name: Singularity.IsPowSum.add
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, the sums of b_i ^ p x_i are closed under addition.'
+    - name: Singularity.IsPowSum.pow_mul
+      kind: theorem
+      status: proved
+      note: 'The sums of b_i ^ p x_i are closed under multiplication by a p-th power.'
+    - name: Singularity.isPowSum_pow_mul
+      kind: theorem
+      status: proved
+      note: 'The element y ^ p x_j is a sum of b_i ^ p x_i.'
+    - name: Singularity.isPowSum_sum
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, a finite sum of sums of b_i ^ p x_i is again such a sum.'
+    - name: Singularity.IsPowSum.map
+      kind: theorem
+      status: proved
+      note: 'A ring homomorphism sends a sum of b_i ^ p x_i to a sum of the same form.'
+    - name: Singularity.isPowSum_prod_pow
+      kind: theorem
+      status: proved
+      note: 'Each monomial x ^ d is a sum of b_a ^ p x ^ a over the monomials x ^ a with 0 <= a_i < p.'
+    - name: Singularity.isPowSum_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Over a perfect field of characteristic p, each polynomial is a sum of b_a ^ p x ^ a with polynomials b_a and 0 <= a_i < p.'
+    - name: Singularity.existsUnique_sum_pow_mul_prod_of_isPBasis
+      kind: theorem
+      status: proved
+      note: 'If the image of an injective family t is a finite p-basis of K over a perfect field, then each element of K is a sum of b_a ^ p t ^ a for exactly one family b.'
+    - name: Singularity.existsUnique_sum_pow_mul_monomial_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If K is separable algebraic over k(t_1, ..., t_m) with t algebraically independent over a perfect field k, then each element of K is a sum of b_a ^ p t ^ a for exactly one family b.'
+    - name: Singularity.existsUnique_sum_pow_mul_monomial_fractionRing
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A9.1 for k(x). Over a perfect field k, each element of k(x_1, ..., x_m) is a sum of b_a ^ p x ^ a for exactly one family b, with 0 <= a_i < p.'
+    - name: Singularity.algebraMap_X_ne_zero
+      kind: theorem
+      status: proved
+      note: 'The variables are not zero in the field of fractions of a polynomial ring.'
+    - name: Singularity.eq_of_sum_pow_mul_monomial_eq
+      kind: theorem
+      status: proved
+      note: 'Over a perfect field, the coefficients b_a of a sum of b_a ^ p x ^ a in the polynomial ring are unique.'
+    - name: Singularity.existsUnique_sum_pow_mul_monomial_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Over a perfect field k, each polynomial in k[x_1, ..., x_m] is a sum of b_a ^ p x ^ a for exactly one family b of polynomials.'
+    - name: Singularity.gradedPBasis_monomial
+      kind: theorem
+      status: proved
+      note: 'The monomials t ^ a with 0 <= a_i < p are a graded p-basis if they span and the value group is free on the values v(t_i).'
+    - name: Singularity.gradedPBasis_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If K is separable algebraic over k(t_1, ..., t_m) and the value group is free on the values v(t_i), then the monomials t ^ a are a graded p-basis of K.'
+    - name: Singularity.gradedPBasis_fractionRing
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A9.1 for k(x). If the value group of k(x_1, ..., x_m) is free on the values v(x_i), then the monomials x ^ a with 0 <= a_i < p are a graded p-basis.'
+    - name: Singularity.exists_valuation_algebraMap_eq_prod_zpow
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A9.1. For a valuation of k(x_1, ..., x_m) that is trivial on k with independent values v(x_i), the value of a nonzero polynomial is the value of one of its monomials.'
+    - name: Singularity.exists_valuation_eq_prod_zpow_fractionRing
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A9.1. For a valuation of k(x_1, ..., x_m) that is trivial on k with independent values v(x_i), each nonzero value is a product of integer powers of the values v(x_i).'
+    - name: Singularity.gradedPBasis_fractionRing_of_valuation_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A9.1 for k(x). For a valuation of k(x_1, ..., x_m) that is trivial on the perfect field k with independent values v(x_i), the monomials x ^ a with 0 <= a_i < p are a graded p-basis.'
+    - name: Singularity.GradedPBasis.map_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'A graded p-basis of K is a graded p-basis of each immediate extension of K that is separable algebraic over K.'
+    - name: Singularity.gradedPBasis_of_isSeparable_fractionRing
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A9.1. The monomials x ^ a are a graded p-basis of each immediate separable algebraic extension of k(x_1, ..., x_m), for a valuation that is trivial on k with independent values v(x_i). The extension is a hypothesis.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
@@ -3389,6 +3481,38 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Lemma 3.1.7 of the handbook, part 5, in a module form. The length of M over O is m(m-1)/2 plus the length of M over O prime, with the chart facts as hypotheses.'
+    - name: Singularity.length_quotient_sup_eq_length_quotient_map
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 4. The length of A/(I+J) over A is the length of (A/I)/J(A/I) over A/I.'
+    - name: Singularity.le_length_quotient_span_of_mem_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 4. In a discrete valuation ring, an element of the mu-th power of the maximal ideal has colength at least mu.'
+    - name: Singularity.blowupCurve_mult_le_length
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 4, the local step. If A/(u) is a discrete valuation ring and g is in the mu-th power of the maximal ideal, then mu is at most the length of A/(u, g).'
+    - name: Singularity.blowupCurve_multiplicity_le
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 4, in a length form. Each multiplicity of the strict transform over P is at most m, with the decomposition over the points as a hypothesis.'
+    - name: Singularity.length_quotient_eq_one_iff_eq_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. In a local ring the length of A/I is 1 if and only if I is the maximal ideal.'
+    - name: Singularity.length_quotient_span_mul_irreducible
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. In a discrete valuation ring the colength of a uniformizer times x is the colength of x plus 1.'
+    - name: Singularity.blowupCurve_contact_succ
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The contact of two components goes down by 1 under the blowup.'
+    - name: Singularity.exists_iterate_snc
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Steps 3 and 4. The count of tangencies and then the count of triple points reach 0 after finitely many blowups.'
     - name: Singularity.length_quotient_eq_sum_choose_add
       kind: theorem
       status: proved
@@ -3437,6 +3561,46 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 8, Proposition 2.4.3 of the handbook, the chart t2. The function t1 t2 d of Z becomes t2^2 s d.'
+    - name: Singularity.Algebra.reesIrrelevant
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the cover. The irrelevant ideal of the Rees algebra, the kernel of the constant term map.'
+    - name: Singularity.Algebra.reesGen
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the cover. The element g_i t of degree 1 of the Rees algebra of I = (g_i).'
+    - name: Singularity.Algebra.reesIrrelevant_eq_span
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the cover. The irrelevant ideal of the Rees algebra of I = (g_i) is generated by the elements g_i t.'
+    - name: Singularity.Algebra.exists_reesGen_notMem
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the cover. An ideal of the Rees algebra that does not contain the irrelevant ideal misses some g_i t, so the sets D+(g_i t) cover Proj.'
+    - name: Singularity.Algebra.idealChart_span_range
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the cover. For I = (g_i) the chart A[I/x] is generated by the fractions g_i/x.'
+    - name: Singularity.Algebra.nodeBlowup_exists_reesGen_notMem
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the cover. An ideal of the Rees algebra of I = (u, v, t1, t2) that does not contain the irrelevant ideal misses one of u t, v t, t1 t, t2 t.'
+    - name: Singularity.Algebra.nodeBlowupChartU_eq_idealChart
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the cover. The chart u is the chart P[I/u] of idealChart.'
+    - name: Singularity.Algebra.nodeBlowupChartV_eq_idealChart
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the cover. The chart v is the chart P[I/v] of idealChart.'
+    - name: Singularity.Algebra.nodeBlowupChartT_eq_idealChart
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the cover. The chart t1 is the chart P[I/t1] of idealChart.'
+    - name: Singularity.Algebra.nodeBlowupChartT₂_eq_idealChart
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the cover. The chart t2 is the chart P[I/t2] of idealChart.'
     - name: Singularity.Scheme.exists_isCenter_of_isCenterAlong
       kind: theorem
       status: proved
@@ -5697,6 +5861,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Lemma 3.1.5 (2) of the handbook, for distinct extensions of a valuation to an algebraic extension with archimedean value groups.'
+    - name: Singularity.exists_ne_zero_le_one_forall_le
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. Finitely many nonzero values have a common nonzero lower bound at most 1.'
+    - name: Singularity.ValuationSubring.exists_valuation_sub_lt_of_not_le
+      kind: theorem
+      status: proved
+      note: 'Volume 3, the approximation theorem of the handbook for finitely many pairwise incomparable valuation rings with archimedean value groups. One element approximates given targets at all the rings.'
+    - name: Singularity.ValuationSubring.valuation_algebraMap_le_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. Two valuation rings with the same intersection with K order the elements of K in the same way.'
+    - name: Singularity.ValuationSubring.linearIndependent_sigma_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook, for each rank. The elements u_l x_lj y_lk are linearly independent over K.'
+    - name: Singularity.ValuationSubring.sum_card_mul_card_le_finrank_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook, for each rank. The number of the elements u_l x_lj y_lk is at most the degree.'
+    - name: Singularity.ValuationSubring.exists_valuation_eq_one_forall_valuation_mul_lt
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. The elements u_l exist when the value groups are archimedean.'
+    - name: Singularity.ValuationSubring.sum_card_quotient_mul_finrank_residueField_le_finrank
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook (the fundamental inequality) for several distinct extensions with archimedean value groups.'
     - name: Singularity.ZariskiRiemann.mem_closure_singleton_iff
       kind: theorem
       status: proved
@@ -7985,6 +8177,126 @@ status:
       kind: theorem
       status: proved
       note: For a limit t of a pseudo Cauchy sequence c, the values v(t - c n) decrease strictly in multiplicative notation.
+    - name: Singularity.mul_pow_lt_mul_pow
+      kind: theorem
+      status: proved
+      note: 'A term beta * gamma ^ k with beta not zero and k at least 1 decreases strictly with gamma.'
+    - name: Singularity.mul_pow_lt_mul_pow_of_le
+      kind: theorem
+      status: proved
+      note: 'Two lines cross at most once. For i < j, if beta_j * gamma ^ j is at most beta_i * gamma ^ i, then the strict inequality holds at each smaller nonzero gamma.'
+    - name: Singularity.exists_lt_valuation_sub_of_strictAnti
+      kind: theorem
+      status: proved
+      note: 'If v(u - x n) is a strictly decreasing sequence mu n and the values v(x n - b) are constant from some index on, then mu n < v(u - b) for some n.'
+    - name: Singularity.IsTranscendentalPseudoLimit
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The element t is a limit of a pseudo Cauchy sequence c in K of transcendental type for the valuation subring W of F.'
+    - name: Singularity.taylorMax
+      kind: definition
+      status: proved
+      note: 'The largest of the values w(f_j(t)) * gamma ^ j with 1 <= j <= deg f, where f_j is the j-th Hasse derivative. In additive notation it is the minimum of beta_j + j gamma.'
+    - name: Singularity.taylorMax_mono
+      kind: theorem
+      status: proved
+      note: 'The Taylor maximum increases with gamma.'
+    - name: Singularity.le_taylorMax
+      kind: theorem
+      status: proved
+      note: 'Each term of the Taylor maximum is at most the Taylor maximum.'
+    - name: Singularity.valuation_aeval_sub_eq_of_dominant
+      kind: theorem
+      status: proved
+      note: 'The Taylor formula at t. If the term of index k of f at t in the direction a - t is strictly the largest, then w(f(t) - f(a)) = w(f_k(t)) * w(t - a) ^ k.'
+    - name: Singularity.IsTranscendentalPseudoLimit.strictAnti
+      kind: theorem
+      status: proved
+      note: 'The values w(t - c n) decrease strictly.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_eval_eq
+      kind: theorem
+      status: proved
+      note: 'The values of a polynomial at the elements c n are constant from some index on.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_eval_sub_eq
+      kind: theorem
+      status: proved
+      note: 'The values of f(c n) - b are constant from some index on.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_lt_valuation_sub
+      kind: theorem
+      status: proved
+      note: 'For each b in K some c n is strictly closer to t than b. The distances of the c n are cofinal in the distance of t.'
+    - name: Singularity.IsTranscendentalPseudoLimit.valuation_sub_ne_zero
+      kind: theorem
+      status: proved
+      note: 'The element t is not in K.'
+    - name: Singularity.IsTranscendentalPseudoLimit.valuation_sub_lt_of_le
+      kind: theorem
+      status: proved
+      note: 'If w(t - a) < w(t - c N), then w(t - a) < w(t - c n) for each n <= N.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_order_near
+      kind: theorem
+      status: proved
+      note: 'For i < j and beta_i not zero, the order of the terms beta_i * w(t - a) ^ i and beta_j * w(t - a) ^ j is the same for all a near the endpoint.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_order_near_of_ne
+      kind: theorem
+      status: proved
+      note: 'The same for two different indices with nonzero coefficients.'
+    - name: Singularity.IsTranscendentalPseudoLimit.valuation_aeval_hasseDeriv_natDegree_ne_zero
+      kind: theorem
+      status: proved
+      note: 'If f is not zero, then the value of its leading Hasse derivative at t is not zero.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_dominant_index_seq
+      kind: theorem
+      status: proved
+      note: 'Near the endpoint, measured by the sequence c, one Taylor term of f at t is strictly the largest.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_eq_seq
+      kind: theorem
+      status: proved
+      note: 'Lemma A3.1 of the proof of Target T1, first part, measured by the sequence c. Near the endpoint, w(f(t) - f(a)) is the dominant Taylor term and the Taylor maximum.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_dominant_index
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.1, first part. There is a0 in K such that for each a closer to t than a0, one fixed Taylor term of f at t is strictly the largest and w(f(t) - f(a)) is this term.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_taylorMax_lt
+      kind: theorem
+      status: proved
+      note: 'For each b in K there is a in K whose Taylor maximum is less than w(f(t) - b).'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.1 in cut form. Some w(f(t) - b) is less than r if and only if some Taylor maximum at w(t - a) is less than r. The distance of f(t) is the minimum of beta_j + j lambda.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_valuation_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.1, second part. The distance of f(t) from K is not attained.'
+    - name: Singularity.IsTranscendentalPseudoLimit.transcendental
+      kind: theorem
+      status: proved
+      note: 'The limit t is transcendental over K.'
+    - name: Singularity.IsTranscendentalPseudoLimit.valuation_aeval_ne_zero
+      kind: theorem
+      status: proved
+      note: 'A nonzero polynomial over K has a nonzero value at t.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_hasseDeriv_mul_pow_lt
+      kind: theorem
+      status: proved
+      note: 'The step of Lemma A3.2 of the proof of Target T1 with the theorem of Lucas. If i < j, p does not divide C(j, i) and f_j is not zero, then w(f_j(t)) * w(t - a0) ^ (j - i) < w(f_i(t)) for some a0 in K.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_hasseDeriv_mul_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.2. If i < j, p does not divide C(j, i) and f_j is not zero, then the term of index i is strictly larger than the term of index j near the endpoint.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_pow_lt_of_not_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.2. If f_j is not zero and j is not a power of p, then a term of index p ^ e < j is strictly larger than the term of index j near the endpoint.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_pow_dominant_index
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemmas A3.1 and A3.2. The dominant index of f near the endpoint is a power of p.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_eq_pow_of_isMin
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A3.2 in additive form. With a map e from the values to the real numbers and an upper bound Lambda of the distances of t, each index of the least value of e(beta_k) + k Lambda is a power of p.'
     - name: Singularity.PropertyMPseudoLimitStep
       kind: statement
       status: known
