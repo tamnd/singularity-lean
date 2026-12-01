@@ -25,8 +25,7 @@ In Step 3 of the reduction of Cossart and Piltant (Volume 6, Proposition 2.2.1 o
 The reduction itself (Volume 6, Proposition 2.2.1) is not proved. These parts are missing.
 
 * Theorem 1.2.6 of Volume 6 [CP19, Theorem 1.5], local uniformization for the equations of degree `p`. It is the hypothesis of the reduction.
-* The choice of a regular local ring `S` of dimension 3 in `V`, the passage to its completion `k[[x, y, w]]`, and the bound on the order of `g`. This file takes `S` as a hypothesis and does not bound orders.
-* The cleaning of `g` by `z ↦ z + φ` with `φ` a power series. The identity `(X + φ) ^ p - f = X ^ p - (f - φ ^ p)` is `Singularity.taylor_X_pow_sub_C_char`, but the choice of `φ` that makes `g` clean is proved only for polynomials (`Singularity.exists_add_pow_eq_cleanPart`).
+* The choice of a regular local ring `S` of dimension 3 in `V`, the passage to its completion `k[[x, y, w]]`, and the bound on the order of `g`. This file takes `S` as a hypothesis and does not bound orders. The cleaning of `g` by `z ↦ z + φ` with `φ` a power series is in `Singularity/Valuation/InseparableStepClean.lean`.
 * The patching of Zariski, Steps 1 and 2 of the reduction (the tame part and the Artin-Schreier steps), and a model of `K(θ)` that contains a given finite subset of `W`.
 
 ## References
