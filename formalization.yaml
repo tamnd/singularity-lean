@@ -7441,3 +7441,35 @@ status:
       kind: theorem
       status: proved
       note: Let W be a subspace of V with dim W < dim V. If each nonzero y in V has a w in W with N (y - w) < N y, then no finite basis of V is orthogonal for the ultrametric norm N. The file does not construct the norm on the differentials of a field and does not prove that a given field has or has no orthogonal basis.
+    - name: Singularity.map_sub_self_eq_add_pow
+      kind: theorem
+      status: proved
+      note: Proposition 6.16.20 of Volume 9 of the handbook, the identity. In a commutative ring R of characteristic p, for a ring homomorphism phi of R and s, b in R, phi s - s = (phi (s - b ^ p) - (s - b ^ p)) + (phi b - b) ^ p.
+    - name: Singularity.valuation_map_sub_self_sub_pow_le
+      kind: theorem
+      status: proved
+      note: Proposition 6.16.20, part 1, of Volume 9 of the handbook, in multiplicative notation. If v (phi g - g) <= E * v g for each g, then v (phi s - s - (phi b - b) ^ p) <= E * v (s - b ^ p).
+    - name: Singularity.valuation_pow_mul_sub_mul_pow
+      kind: theorem
+      status: proved
+      note: Lemma 6.16.17, part 2, of Volume 9 of the handbook, in pointwise form. For each c, h and b, v (c ^ p * h - (c * b) ^ p) = v c ^ p * v (h - b ^ p).
+    - name: Singularity.valuation_add_pow_sub_add_pow
+      kind: theorem
+      status: proved
+      note: Lemma 6.16.17, part 2, of Volume 9 of the handbook, in pointwise form. In characteristic p, v (h + c ^ p - (b + c) ^ p) = v (h - b ^ p) for each h, b and c.
+    - name: Singularity.valuation_map_eq_of_gain
+      kind: theorem
+      status: proved
+      note: If v (phi g - g) <= E * v g for each g and E < 1, then v (phi g) = v g for each g.
+    - name: Singularity.valuation_map_sub_map_pow
+      kind: theorem
+      status: proved
+      note: If v (phi g - g) <= E * v g for each g and E < 1, then v (phi s - phi b ^ p) = v (s - b ^ p) for each s and b.
+    - name: Singularity.le_valuation_sub_pow_of_map
+      kind: theorem
+      status: proved
+      note: Proposition 6.16.20, part 2, of Volume 9 of the handbook, one direction. If v (phi g - g) <= E * v g for each g, E < 1 and gamma <= v (phi s - b ^ p) for each b, then gamma <= v (s - b ^ p) for each b.
+    - name: Singularity.le_valuation_map_sub_pow
+      kind: theorem
+      status: proved
+      note: Proposition 6.16.20, part 2, of Volume 9 of the handbook, the converse. In characteristic p, if v (phi g - g) <= E * v g for each g, gamma <= v (s - b ^ p) for each b and E * v (s - b0 ^ p) < gamma for one b0, then gamma <= v (phi s - b' ^ p) for each b'. The file has no statement on the series description, on the set of the tie or on the supremum, and the bound on phi is a hypothesis.
