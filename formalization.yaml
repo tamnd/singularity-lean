@@ -1376,6 +1376,98 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. A surviving term of a truncation of g shows that the extension by a root of X ^ p - X - g is not immediate.'
+    - name: Singularity.IsPowSum
+      kind: definition
+      status: proved
+      note: 'The element z is a sum of b_i ^ p x_i for some family b.'
+    - name: Singularity.isPowSum_zero
+      kind: theorem
+      status: proved
+      note: 'The element 0 is a sum of b_i ^ p x_i.'
+    - name: Singularity.IsPowSum.add
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, the sums of b_i ^ p x_i are closed under addition.'
+    - name: Singularity.IsPowSum.pow_mul
+      kind: theorem
+      status: proved
+      note: 'The sums of b_i ^ p x_i are closed under multiplication by a p-th power.'
+    - name: Singularity.isPowSum_pow_mul
+      kind: theorem
+      status: proved
+      note: 'The element y ^ p x_j is a sum of b_i ^ p x_i.'
+    - name: Singularity.isPowSum_sum
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, a finite sum of sums of b_i ^ p x_i is again such a sum.'
+    - name: Singularity.IsPowSum.map
+      kind: theorem
+      status: proved
+      note: 'A ring homomorphism sends a sum of b_i ^ p x_i to a sum of the same form.'
+    - name: Singularity.isPowSum_prod_pow
+      kind: theorem
+      status: proved
+      note: 'Each monomial x ^ d is a sum of b_a ^ p x ^ a over the monomials x ^ a with 0 <= a_i < p.'
+    - name: Singularity.isPowSum_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Over a perfect field of characteristic p, each polynomial is a sum of b_a ^ p x ^ a with polynomials b_a and 0 <= a_i < p.'
+    - name: Singularity.existsUnique_sum_pow_mul_prod_of_isPBasis
+      kind: theorem
+      status: proved
+      note: 'If the image of an injective family t is a finite p-basis of K over a perfect field, then each element of K is a sum of b_a ^ p t ^ a for exactly one family b.'
+    - name: Singularity.existsUnique_sum_pow_mul_monomial_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If K is separable algebraic over k(t_1, ..., t_m) with t algebraically independent over a perfect field k, then each element of K is a sum of b_a ^ p t ^ a for exactly one family b.'
+    - name: Singularity.existsUnique_sum_pow_mul_monomial_fractionRing
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A9.1 for k(x). Over a perfect field k, each element of k(x_1, ..., x_m) is a sum of b_a ^ p x ^ a for exactly one family b, with 0 <= a_i < p.'
+    - name: Singularity.algebraMap_X_ne_zero
+      kind: theorem
+      status: proved
+      note: 'The variables are not zero in the field of fractions of a polynomial ring.'
+    - name: Singularity.eq_of_sum_pow_mul_monomial_eq
+      kind: theorem
+      status: proved
+      note: 'Over a perfect field, the coefficients b_a of a sum of b_a ^ p x ^ a in the polynomial ring are unique.'
+    - name: Singularity.existsUnique_sum_pow_mul_monomial_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Over a perfect field k, each polynomial in k[x_1, ..., x_m] is a sum of b_a ^ p x ^ a for exactly one family b of polynomials.'
+    - name: Singularity.gradedPBasis_monomial
+      kind: theorem
+      status: proved
+      note: 'The monomials t ^ a with 0 <= a_i < p are a graded p-basis if they span and the value group is free on the values v(t_i).'
+    - name: Singularity.gradedPBasis_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If K is separable algebraic over k(t_1, ..., t_m) and the value group is free on the values v(t_i), then the monomials t ^ a are a graded p-basis of K.'
+    - name: Singularity.gradedPBasis_fractionRing
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A9.1 for k(x). If the value group of k(x_1, ..., x_m) is free on the values v(x_i), then the monomials x ^ a with 0 <= a_i < p are a graded p-basis.'
+    - name: Singularity.exists_valuation_algebraMap_eq_prod_zpow
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A9.1. For a valuation of k(x_1, ..., x_m) that is trivial on k with independent values v(x_i), the value of a nonzero polynomial is the value of one of its monomials.'
+    - name: Singularity.exists_valuation_eq_prod_zpow_fractionRing
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A9.1. For a valuation of k(x_1, ..., x_m) that is trivial on k with independent values v(x_i), each nonzero value is a product of integer powers of the values v(x_i).'
+    - name: Singularity.gradedPBasis_fractionRing_of_valuation_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A9.1 for k(x). For a valuation of k(x_1, ..., x_m) that is trivial on the perfect field k with independent values v(x_i), the monomials x ^ a with 0 <= a_i < p are a graded p-basis.'
+    - name: Singularity.GradedPBasis.map_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'A graded p-basis of K is a graded p-basis of each immediate extension of K that is separable algebraic over K.'
+    - name: Singularity.gradedPBasis_of_isSeparable_fractionRing
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma A9.1. The monomials x ^ a are a graded p-basis of each immediate separable algebraic extension of k(x_1, ..., x_m), for a valuation that is trivial on k with independent values v(x_i). The extension is a hypothesis.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
