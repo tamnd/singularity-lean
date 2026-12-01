@@ -6057,6 +6057,46 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Theorem 3.1.2 of the handbook (the fundamental inequality) for several distinct extensions with archimedean value groups.'
+    - name: Singularity.ValuationSubring.dominatedSubring
+      kind: def
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. The subring of the elements whose value at B is at most the value at B of an element of A.'
+    - name: Singularity.ValuationSubring.mem_dominatedSubring
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. Membership in the dominated subring.'
+    - name: Singularity.ValuationSubring.exists_mem_valuation_le_of_sup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. For independent valuation rings A and B, the values at B of the elements of A are not bounded.'
+    - name: Singularity.ValuationSubring.exists_valuation_lt_one_lt_valuation_of_sup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. For two incomparable independent valuation rings there is an element that is small at A and larger than a given bound at B.'
+    - name: Singularity.ValuationSubring.exists_one_le_valuation_one_add
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. A step of the induction of the approximation with bounds.'
+    - name: Singularity.ValuationSubring.exists_valuation_lt_one_forall_lt_valuation
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. One element is small at A and larger than given bounds at finitely many rings, if this holds for each ring alone.'
+    - name: Singularity.ValuationSubring.exists_valuation_eq_one_forall_valuation_lt_of_sup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. The elements u_l for pairwise incomparable and independent valuation rings, in each rank.'
+    - name: Singularity.ValuationSubring.sup_eq_top_of_mulArchimedean
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. Incomparable valuation rings with an archimedean value group are independent.'
+    - name: Singularity.ValuationSubring.exists_valuation_eq_one_forall_valuation_mul_lt_of_sup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. The elements u_l for pairwise independent distinct extensions, in each rank.'
+    - name: Singularity.ValuationSubring.sum_card_quotient_mul_finrank_residueField_le_finrank_of_sup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook (the fundamental inequality) for several distinct extensions that are pairwise independent, in each rank.'
     - name: Singularity.ZariskiRiemann.mem_closure_singleton_iff
       kind: theorem
       status: proved
