@@ -6213,6 +6213,118 @@ status:
       kind: theorem
       status: proved
       note: "Research note 114, Theorem 114.9. delta(N_3) = 7/3 for the slope data dataOf, with the preparedness of the coordinate at N_3 as a hypothesis."
+    - name: Singularity.GermW5Rises.germW₅_eq_termsξ₀
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 3.61. The germ W_5 = (z^5 + F)^2 + x_0 x_1^10 x_2^8 z + x_0^27 x_2^5 z^4 + x_0^3 x_1^11 x_2^7 with F = x_0 x_1^5 x_2^4 is the decic of a list of terms, in each commutative ring."
+    - name: Singularity.GermW5Rises.germW₅_chart_N
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.1, the step from xi_0 to N. The chart of x_0 with x_1 = y_0 y_1, x_2 = y_0 (1 + y_2) and z = y_0 (Z - y_0 y_1) gives y_0^10 times the strict transform at N, in characteristic 5."
+    - name: Singularity.GermW5Rises.germW₅_chart_NAt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.4. The chart of x_0 at x_2' = lambda with the translation z' = Z - y_0 y_1 gives y_0^10 times a decic, for each lambda, in characteristic 5."
+    - name: Singularity.GermW5Rises.germN_divisorial
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.1, the divisorial step from N to N_0, Z = y_0 z, in each commutative ring."
+    - name: Singularity.GermW5Rises.germN₀_chart
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.1, the step from N_0 to N_1, the origin of the chart of y_0, in each commutative ring."
+    - name: Singularity.GermW5Rises.germN₁_chart
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.1, the step from N_1 to N_2, the origin of the chart of y_2, in each commutative ring."
+    - name: Singularity.GermW5Rises.germN₂_chart
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.1, the step from N_2 to N_3, the origin of the chart of y_0, in each commutative ring."
+    - name: Singularity.GermW5Rises.germN₃_chart_N₄
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.1, the step from N_3 to N_4. The chart of y_0 with y_1 = y_0 y_1, y_2 = y_0 (lambda' + y_2) and z = y_0 (Z + lambda'^2 y_0 y_1) gives y_0^10 times the strict transform at N_4, for each lambda', in characteristic 5."
+    - name: Singularity.GermW5Rises.germN₄_divisorial
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.1, the divisorial step from N_4 to N_5, for lambda' in {1, 2, 3, 4}, in each commutative ring."
+    - name: Singularity.GermW5Rises.Term.eval_expandA
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.61.2. The chart of step (a) maps a term to the binomial expansion of the lemma."
+    - name: Singularity.GermW5Rises.Term.exp_N₃
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.61.2. The steps (b) to (e) map the exponent f of a term of b_i to (2|f| + 2 f_1 + f_2 - 6i, f_1, |f| + f_1 + f_2 - 3i)."
+    - name: Singularity.GermW5Rises.Term.exp_N₃_injective
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.61.2. For a fixed i the exponent map of the steps (b) to (e) is injective on the exponents that satisfy the order conditions of the steps."
+    - name: Singularity.GermW5Rises.fReturn
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.3. For each prime p, in characteristic p, the five steps map z^p + c F with F = x_0 x_1^p x_2^(p-1) and s^p = -c lambda^(p-1) to (u_0^8 u_2^4)^p times w^p + c u_1^p times the sum over 1 <= r <= p - 1 of binom(p-1, r) lambda^(p-1-r) u_0^(3r) u_2^(2r)."
+    - name: Singularity.GermW5Rises.fReturn_slope_int_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.3. The weight 3r + p + 2r of a piece r with 1 <= r <= p - 1 is divisible by p for some r if and only if p = 5."
+    - name: Singularity.GermW5Rises.a₅_N₃
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.3. On the branch, the part a_5 at N_3 is 3 F' + 2 (6, 5, 4) + 3 (9, 5, 6) + 2 (12, 5, 8) with F' = x_0^3 x_1^5 x_2^2."
+    - name: Singularity.GermW5Rises.decic_translate
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 3.61, the Setting. In characteristic 5 the translation z = Z + c y changes a_5 to a_5 + 2 c^5 and keeps a_6 in a decic z^10 + a_5 z^5 + a_6 z^4 + ... + a_10"
+    - name: Singularity.GermW5Rises.gamma_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.4 (1). In a field of characteristic 5 with lambda nonzero and s^5 = -lambda^4, lambda^7 (1 + lambda s) = 0 if and only if lambda^9 = 1."
+    - name: Singularity.GermW5Rises.pow_nine_eq_one_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.4 (3). Over F_5, lambda^9 = 1 if and only if lambda = 1."
+    - name: Singularity.GermW5Rises.coeff_NAt_γ_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.4 (1) and (3). For lambda in F_5^*, the coefficient of y_0^11 y_1^11 in a_10 after the step (a) at x_2' = lambda is 0 if and only if lambda = 1."
+    - name: Singularity.GermW5Rises.vertex_Nz
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.1. Before the translation at N, the part of level 2 for (1, 1, 1) is (z + y_0 y_1)^10 in characteristic 5."
+    - name: Singularity.GermW5Rises.vertex_N₄z
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.1. Before the translation at N_4, the part of level 2 for (1, 1, 1) is (z - lambda'^2 y_0 y_1)^10 in characteristic 5, for each lambda' in F_5^*."
+    - name: Singularity.GermW5Rises.branchData_two_rises
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.1. On the supports over ZMod 5, in the coordinates of the section, the values of omega on the eight points are 107/90, 6/5, 6/5, 17/15, 16/15, 16/15, 6/5 and 6/5, for each lambda'. The steps 0 and 5 are rises, and the other five steps are not."
+    - name: Singularity.GermW5Rises.rise_ξ₀_N_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.1. In the coordinate of the section, tau = 197/90 at the step from xi_0 to N, and the rise is 1/90."
+    - name: Singularity.GermW5Rises.rise_N₃_N₄_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.1. In the coordinate of the section, tau = 31/15 at the step from N_3 to N_4, and the rise is 2/15."
+    - name: Singularity.GermW5Rises.coeff_N_breaker
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.61.5 (2). The term (30, 4, 0) of a_10 at N has the coefficient 1."
+    - name: Singularity.GermW5Rises.delta₁₂_N₃
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.61.5 (2). At N_3 the slope for the weight (0, 1, 1) in the coordinate of the section is 6/5."
+    - name: Singularity.GermW5Rises.rise_ξ₀_of_isPrepared
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.1, the first rise for the slope data dataOf, with the preparedness of the coordinates at xi_0 and N as a hypothesis."
+    - name: Singularity.GermW5Rises.rise_N₃_of_isPrepared
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.61.1, the second rise for the slope data dataOf, for each lambda', with the preparedness of the coordinates at N_3 and N_4 as a hypothesis."
     - name: Singularity.PrimeToPDenominators
       kind: definition
       status: proved
