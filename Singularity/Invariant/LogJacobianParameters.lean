@@ -54,6 +54,7 @@ polynomial substitution, and Mathlib has no chain rule for the substitution of p
 -/
 
 open MvPolynomial
+open scoped Matrix
 
 namespace Singularity
 
@@ -67,7 +68,7 @@ variable {σ k : Type*} [Field k] [Fintype σ] [DecidableEq σ]
 /-- The matrix of the linear part of an endomorphism `φ` of `k[x]`: the entry `(i, j)` is the
 coefficient of `x_j` in `φ(x_i)`. -/
 noncomputable def linearPart (φ : MvPolynomial σ k →ₐ[k] MvPolynomial σ k) : Matrix σ σ k :=
-  fun i j => coeff (Finsupp.single j 1) (φ (X i))
+  fun i j => (φ (X i)).coeff (Finsupp.single j 1)
 
 omit [Fintype σ] [DecidableEq σ] in
 /-- An endomorphism with `φ(x_i)(0) = 0` for each `i` keeps the constant term. -/
@@ -152,7 +153,7 @@ theorem sub_linearChange_mem (h0 : ∀ i, constantCoeff (φ (X i)) = 0) (i : σ)
   rw [mem_pow_idealOfVars_iff']
   intro d hd
   rw [linearChange_X, coeff_sub, coeff_sum]
-  simp only [coeff_C_mul, coeff_X']
+  simp only [coeff_C_mul, coeff_X]
   rcases eq_or_ne d 0 with rfl | hd0
   · have h := h0 i
     rw [constantCoeff_eq] at h
@@ -224,61 +225,63 @@ variable {σ k : Type*} [Field k] [Fintype σ] [DecidableEq σ]
   {φ : MvPolynomial σ k →ₐ[k] MvPolynomial σ k}
 
 /-- The substitution `x_l ↦ 0`. -/
-noncomputable def killVar (l : σ) : MvPolynomial σ k →ₐ[k] MvPolynomial σ k :=
+noncomputable def paramKillVar (l : σ) : MvPolynomial σ k →ₐ[k] MvPolynomial σ k :=
   aeval fun i => if i = l then 0 else X i
 
 omit [Fintype σ] in
-theorem killVar_X_self (l : σ) : killVar l (X l : MvPolynomial σ k) = 0 := by
-  simp [killVar]
+theorem paramKillVar_X_self (l : σ) : paramKillVar l (X l : MvPolynomial σ k) = 0 := by
+  simp [paramKillVar]
 
 omit [Fintype σ] in
-theorem killVar_X_of_ne {i l : σ} (h : i ≠ l) : killVar l (X i : MvPolynomial σ k) = X i := by
-  simp [killVar, h]
+theorem paramKillVar_X_of_ne {i l : σ} (h : i ≠ l) :
+    paramKillVar l (X i : MvPolynomial σ k) = X i := by
+  simp [paramKillVar, h]
 
 omit [Fintype σ] in
-theorem sub_killVar_mem (l : σ) (f : MvPolynomial σ k) :
-    f - killVar l f ∈ Ideal.span {X l} := by
+theorem sub_paramKillVar_mem (l : σ) (f : MvPolynomial σ k) :
+    f - paramKillVar l f ∈ Ideal.span {X l} := by
   induction f using MvPolynomial.induction_on with
-  | C a => simp [killVar]
+  | C a => simp [paramKillVar]
   | add f g hf hg =>
     rw [map_add, add_sub_add_comm]
     exact add_mem hf hg
   | mul_X f i hf =>
     rw [map_mul]
-    have e : f * X i - killVar l f * killVar l (X i) =
-        (f - killVar l f) * X i + killVar l f * (X i - killVar l (X i)) := by ring
+    have e : f * X i - paramKillVar l f * paramKillVar l (X i) =
+        (f - paramKillVar l f) * X i + paramKillVar l f * (X i - paramKillVar l (X i)) := by ring
     rw [e]
     refine add_mem (Ideal.mul_mem_right _ _ hf) (Ideal.mul_mem_left _ _ ?_)
     rcases eq_or_ne i l with rfl | h
-    · rw [killVar_X_self, sub_zero]
+    · rw [paramKillVar_X_self, sub_zero]
       exact Ideal.mem_span_singleton_self _
-    · rw [killVar_X_of_ne h, sub_self]
+    · rw [paramKillVar_X_of_ne h, sub_self]
       exact zero_mem _
 
 omit [Fintype σ] in
 /-- `x_l` divides `f` if and only if `f(x_l = 0) = 0`. -/
-theorem X_dvd_iff_killVar (l : σ) (f : MvPolynomial σ k) : X l ∣ f ↔ killVar l f = 0 := by
+theorem X_dvd_iff_paramKillVar (l : σ) (f : MvPolynomial σ k) : X l ∣ f ↔ paramKillVar l f = 0 := by
   constructor
   · rintro ⟨q, rfl⟩
-    rw [map_mul, killVar_X_self, zero_mul]
+    rw [map_mul, paramKillVar_X_self, zero_mul]
   · intro h
-    have := sub_killVar_mem l f
+    have := sub_paramKillVar_mem l f
     rwa [h, sub_zero, Ideal.mem_span_singleton] at this
 
 omit [Fintype σ] in
-theorem killVar_comp_killVar (l : σ) :
-    (killVar l).comp (killVar l) = (killVar l : MvPolynomial σ k →ₐ[k] MvPolynomial σ k) := by
+theorem paramKillVar_comp_paramKillVar (l : σ) :
+    (paramKillVar l).comp (paramKillVar l) =
+      (paramKillVar l : MvPolynomial σ k →ₐ[k] MvPolynomial σ k) := by
   refine MvPolynomial.algHom_ext fun i => ?_
   rw [AlgHom.comp_apply]
   rcases eq_or_ne i l with rfl | h
-  · rw [killVar_X_self, map_zero]
-  · rw [killVar_X_of_ne h, killVar_X_of_ne h]
+  · rw [paramKillVar_X_self, map_zero]
+  · rw [paramKillVar_X_of_ne h, paramKillVar_X_of_ne h]
 
 omit [Fintype σ] in
-theorem coeff_single_killVar {j l : σ} (hj : j ≠ l) (f : MvPolynomial σ k) :
-    coeff (Finsupp.single j 1) (killVar l f) = coeff (Finsupp.single j 1) f := by
-  obtain ⟨q, hq⟩ := Ideal.mem_span_singleton.mp (sub_killVar_mem l f)
-  have h : coeff (Finsupp.single j 1) (X l * q) = 0 := by
+theorem coeff_single_paramKillVar {j l : σ} (hj : j ≠ l) (f : MvPolynomial σ k) :
+    (paramKillVar l f).coeff (Finsupp.single j 1) = f.coeff (Finsupp.single j 1) := by
+  obtain ⟨q, hq⟩ := Ideal.mem_span_singleton.mp (sub_paramKillVar_mem l f)
+  have h : (X l * q).coeff (Finsupp.single j 1) = 0 := by
     rw [coeff_X_mul', if_neg]
     rw [Finsupp.mem_support_iff, Finsupp.single_apply, if_neg hj]
     exact fun h => h rfl
@@ -287,7 +290,7 @@ theorem coeff_single_killVar {j l : σ} (hj : j ≠ l) (f : MvPolynomial σ k) :
 
 omit [Fintype σ] in
 theorem coeff_single_mul_X (u : MvPolynomial σ k) (j l : σ) :
-    coeff (Finsupp.single j 1) (u * X l) = if j = l then constantCoeff u else 0 := by
+    (u * X l).coeff (Finsupp.single j 1) = if j = l then constantCoeff u else 0 := by
   by_cases hjl : j = l
   · subst hjl
     have h := coeff_mul_X 0 j u
@@ -301,7 +304,7 @@ theorem coeff_single_mul_X (u : MvPolynomial σ k) (j l : σ) :
 and `x_i` to `φ(x_i)(x_l = 0)` for `i ≠ l`. -/
 noncomputable def restrictChange (φ : MvPolynomial σ k →ₐ[k] MvPolynomial σ k) (l : σ) :
     MvPolynomial σ k →ₐ[k] MvPolynomial σ k :=
-  aeval fun i => if i = l then X l else killVar l (φ (X i))
+  aeval fun i => if i = l then X l else paramKillVar l (φ (X i))
 
 omit [Fintype σ] in
 theorem restrictChange_X_self (l : σ) : restrictChange φ l (X l) = X l := by
@@ -309,38 +312,39 @@ theorem restrictChange_X_self (l : σ) : restrictChange φ l (X l) = X l := by
 
 omit [Fintype σ] in
 theorem restrictChange_X_of_ne {i l : σ} (h : i ≠ l) :
-    restrictChange φ l (X i) = killVar l (φ (X i)) := by
+    restrictChange φ l (X i) = paramKillVar l (φ (X i)) := by
   simp [restrictChange, h]
 
 omit [Fintype σ] in
-theorem killVar_comp_eq_restrictChange {l : σ} {u : MvPolynomial σ k}
-    (hu : φ (X l) = u * X l) : (killVar l).comp φ = (killVar l).comp (restrictChange φ l) := by
+theorem paramKillVar_comp_eq_restrictChange {l : σ} {u : MvPolynomial σ k}
+    (hu : φ (X l) = u * X l) :
+    (paramKillVar l).comp φ = (paramKillVar l).comp (restrictChange φ l) := by
   refine MvPolynomial.algHom_ext fun i => ?_
   rw [AlgHom.comp_apply, AlgHom.comp_apply]
   rcases eq_or_ne i l with rfl | h
-  · rw [hu, restrictChange_X_self, map_mul, killVar_X_self, mul_zero]
-  · rw [restrictChange_X_of_ne h, ← AlgHom.comp_apply (killVar l) (killVar l),
-      killVar_comp_killVar]
+  · rw [hu, restrictChange_X_self, map_mul, paramKillVar_X_self, mul_zero]
+  · rw [restrictChange_X_of_ne h, ← AlgHom.comp_apply (paramKillVar l) (paramKillVar l),
+      paramKillVar_comp_paramKillVar]
 
 omit [Fintype σ] in
-theorem killVar_comp_restrictChange (l : σ) :
-    (killVar l).comp (restrictChange φ l) = (restrictChange φ l).comp (killVar l) := by
+theorem paramKillVar_comp_restrictChange (l : σ) :
+    (paramKillVar l).comp (restrictChange φ l) = (restrictChange φ l).comp (paramKillVar l) := by
   refine MvPolynomial.algHom_ext fun i => ?_
   rw [AlgHom.comp_apply, AlgHom.comp_apply]
   rcases eq_or_ne i l with rfl | h
-  · rw [restrictChange_X_self, killVar_X_self, map_zero]
-  · rw [restrictChange_X_of_ne h, killVar_X_of_ne h, restrictChange_X_of_ne h,
-      ← AlgHom.comp_apply (killVar l) (killVar l), killVar_comp_killVar]
+  · rw [restrictChange_X_self, paramKillVar_X_self, map_zero]
+  · rw [restrictChange_X_of_ne h, paramKillVar_X_of_ne h, restrictChange_X_of_ne h,
+      ← AlgHom.comp_apply (paramKillVar l) (paramKillVar l), paramKillVar_comp_paramKillVar]
 
 omit [Fintype σ] in
 theorem restrictChange_origin (h0 : ∀ i, constantCoeff (φ (X i)) = 0) (l : σ) (i : σ) :
     constantCoeff (restrictChange φ l (X i)) = 0 := by
   rcases eq_or_ne i l with rfl | h
   · rw [restrictChange_X_self, constantCoeff_X]
-  · have hk : ∀ j, constantCoeff (killVar l (X j : MvPolynomial σ k)) = 0 := fun j => by
+  · have hk : ∀ j, constantCoeff (paramKillVar l (X j : MvPolynomial σ k)) = 0 := fun j => by
       rcases eq_or_ne j l with rfl | hj
-      · rw [killVar_X_self, map_zero]
-      · rw [killVar_X_of_ne hj, constantCoeff_X]
+      · rw [paramKillVar_X_self, map_zero]
+      · rw [paramKillVar_X_of_ne hj, constantCoeff_X]
     rw [restrictChange_X_of_ne h, constantCoeff_map_of_origin hk, h0]
 
 /-- The linear part of the restricted change is invertible. -/
@@ -353,7 +357,7 @@ theorem det_linearPart_restrictChange_ne_zero {l : σ} {u : MvPolynomial σ k}
     congrFun hBv i
   have hvl : v l = 0 := by
     have h := hrow l
-    simp only [linearPart, restrictChange_X_self, coeff_X'] at h
+    simp only [linearPart, restrictChange_X_self, coeff_X] at h
     simpa [Finsupp.single_left_inj] using h
   refine hA (Matrix.exists_mulVec_eq_zero_iff.mp ⟨v, hv, ?_⟩)
   funext i
@@ -365,18 +369,19 @@ theorem det_linearPart_restrictChange_ne_zero {l : σ} {u : MvPolynomial σ k}
     refine Finset.sum_congr rfl fun j _ => ?_
     rcases eq_or_ne j l with rfl | hj
     · rw [hvl, mul_zero, mul_zero]
-    · simp only [linearPart, restrictChange_X_of_ne hi, coeff_single_killVar hj]
+    · simp only [linearPart, restrictChange_X_of_ne hi, coeff_single_paramKillVar hj]
 
 /-- **`x_l` is not lost.** Let `φ` be a change of parameters with `φ(x_l) = u x_l`. If `x_l`
 divides `φ(a)`, then `x_l` divides `a`. -/
 theorem X_dvd_of_X_dvd_map (h0 : ∀ i, constantCoeff (φ (X i)) = 0)
     (hA : (linearPart φ).det ≠ 0) {l : σ} {u : MvPolynomial σ k} (hu : φ (X l) = u * X l)
     {a : MvPolynomial σ k} (h : X l ∣ φ a) : X l ∣ a := by
-  rw [X_dvd_iff_killVar] at h ⊢
+  rw [X_dvd_iff_paramKillVar] at h ⊢
   refine eq_zero_of_map_eq_zero (restrictChange_origin h0 l)
     (det_linearPart_restrictChange_ne_zero hu hA) ?_
-  rw [← AlgHom.comp_apply, ← killVar_comp_restrictChange, AlgHom.comp_apply,
-    ← AlgHom.comp_apply (killVar l) (restrictChange φ l), ← killVar_comp_eq_restrictChange hu,
+  rw [← AlgHom.comp_apply, ← paramKillVar_comp_restrictChange, AlgHom.comp_apply,
+    ← AlgHom.comp_apply (paramKillVar l) (restrictChange φ l),
+    ← paramKillVar_comp_eq_restrictChange hu,
     AlgHom.comp_apply, h]
 
 theorem X_pow_dvd_of_X_pow_dvd_map (h0 : ∀ i, constantCoeff (φ (X i)) = 0)
@@ -447,7 +452,7 @@ variable {σ k : Type*} [Field k] [Fintype σ] [DecidableEq σ] {Δ : Finset σ}
 noncomputable def logCoord (Δ : Finset σ) (i : σ) : MvPolynomial σ k :=
   if i ∈ Δ then X i else 1
 
-omit [Fintype σ] [DecidableEq σ] in
+omit [Fintype σ] in
 theorem logJacobian_eq_span_range (Δ : Finset σ) (g : MvPolynomial σ k) :
     logJacobian Δ g = Ideal.span (Set.range fun i => logCoord Δ i * pderiv i g) := by
   rw [logJacobian]
@@ -464,7 +469,7 @@ theorem logJacobian_eq_span_range (Δ : Finset σ) (g : MvPolynomial σ k) :
     · exact Or.inl ⟨i, hi, by rw [if_pos hi]⟩
     · exact Or.inr ⟨i, hi, by rw [if_neg hi, one_mul]⟩
 
-omit [Fintype σ] [DecidableEq σ] in
+omit [Fintype σ] in
 theorem logCoord_mul_pderiv_mem (Δ : Finset σ) (g : MvPolynomial σ k) (i : σ) :
     logCoord Δ i * pderiv i g ∈ logJacobian Δ g := by
   rw [logJacobian_eq_span_range]
@@ -487,7 +492,7 @@ theorem logCoord_mul_pderiv_map (hu : ∀ l ∈ Δ, φ (X l) = u l * X l) (G : M
   by_cases hl : l ∈ Δ
   · rw [hu l hl, pderiv_mul]
     rcases eq_or_ne i l with rfl | hil
-    · simp only [logJacobianMatrix, logCoord, if_pos hl, if_pos rfl, pderiv_X_self]
+    · simp only [logJacobianMatrix, logCoord, if_pos hl, reduceIte, pderiv_X_self]
       ring
     · simp only [logJacobianMatrix, logCoord, if_pos hl, if_neg hil,
         pderiv_X_of_ne (Ne.symm hil)]
@@ -539,9 +544,9 @@ theorem det_mul_map_mem_logJacobian (hu : ∀ l ∈ Δ, φ (X l) = u l * X l) (G
     rw [logCoord_mul_pderiv_map hu]
     rfl
   have hDw : ∀ l, M.det * w l ∈ logJacobian Δ (φ G) := fun l => by
-    have e : M.det • w = M.adjugate *ᵥ (fun i => logCoord Δ i * pderiv i (φ G)) := by
-      rw [hθ, Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec,
-        Matrix.one_mulVec]
+    have e : M.det • w = M.adjugate *ᵥ (M *ᵥ w) := by
+      rw [Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec, Matrix.one_mulVec]
+    rw [← hθ] at e
     have e' := congrFun e l
     simp only [Pi.smul_apply, smul_eq_mul] at e'
     rw [e']
@@ -585,7 +590,7 @@ theorem constantCoeff_det_logJacobianMatrix_ne_zero
       · rw [logCoord, if_pos hi, if_pos hi, constantCoeff_X]
       · rw [logCoord, if_neg hi, if_neg hi, map_one]
   have hpd : ∀ (i : σ) (f : MvPolynomial σ k),
-      constantCoeff (pderiv i f) = coeff (Finsupp.single i 1) f := fun i f => by
+      constantCoeff (pderiv i f) = f.coeff (Finsupp.single i 1) := fun i f => by
     rw [constantCoeff_eq, coeff_pderiv, zero_add]
     simp
   -- The entries of `M(0)` in the columns `l ∉ Δ` are the entries of the transpose of `A`.
@@ -601,8 +606,9 @@ theorem constantCoeff_det_logJacobianMatrix_ne_zero
     · refine (Finset.sum_congr rfl fun i _ => ?_).trans (hcol l)
       simp only [logJacobianMatrix, if_neg hl, map_mul, hcc, hpd, linearPart]
       by_cases hi : i ∈ Δ
-      · simp [hi]
-      · simp [hi, mul_comm]
+      · simp only [hi, reduceIte, mul_zero, zero_mul]
+      · simp only [hi, reduceIte, one_mul]
+        ring
   have hv0 : ∀ i, i ∉ Δ → w i = 0 := by
     by_contra hne
     push_neg at hne
@@ -614,7 +620,7 @@ theorem constantCoeff_det_logJacobianMatrix_ne_zero
   by_cases hl : l ∈ Δ
   · have h1 := hcol l
     rw [Finset.sum_eq_single l] at h1
-    · simp only [logJacobianMatrix, if_pos hl, if_pos (rfl : l = l), map_add, map_mul, hcc] at h1
+    · simp only [logJacobianMatrix, if_pos hl, reduceIte, map_add, map_mul, hcc] at h1
       simp only [if_pos hl, zero_mul, zero_add] at h1
       exact (mul_eq_zero.mp h1).resolve_right (hu l hl).1
     · intro i _ hil
@@ -761,7 +767,7 @@ theorem isAdaptedParams_id : IsAdaptedParams Δ (AlgHom.id k (MvPolynomial σ k)
   refine ⟨⟨fun _ => 1, fun l _ => ⟨by simp, by simp⟩⟩, fun i => by simp, ?_⟩
   have h1 : linearPart (AlgHom.id k (MvPolynomial σ k)) = 1 := by
     ext i j
-    simp [linearPart, coeff_X', Matrix.one_apply, Finsupp.single_left_inj]
+    simp [linearPart, coeff_X, Matrix.one_apply, Finsupp.single_left_inj]
   rw [h1, Matrix.det_one]
   exact one_ne_zero
 
