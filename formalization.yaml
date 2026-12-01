@@ -2933,6 +2933,30 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3.'
+    - name: Singularity.blowupCurve_length_adjoinRoot
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. The ring k[T]/(g) has length m over R.'
+    - name: Singularity.blowupCurve_length_quotient_eq_choose
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. The length of O prime over O is m(m-1)/2, with the chart facts as hypotheses.'
+    - name: Singularity.length_quotient_pow_smul_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. For a nonzerodivisor u the length of M/u^n M is n times the length of M/uM.'
+    - name: Singularity.length_quotient_eq_add_length_quotient_of_le
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, parts 3 and 5. The additivity of length for submodules L in N in M.'
+    - name: Singularity.length_quotient_maximalIdeal_pow_of_ringKrullDim_eq_two
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. A regular local ring of dimension 2 has length of R/m^n equal to (n+1) choose 2.'
+    - name: Singularity.blowupCurve_length_quotient_sup
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. For f in m^m the ring R/((f) + m^(m-1)) has length m choose 2.'
     - name: Singularity.Algebra.nodeBlowupQ_t₁_isRegular
       kind: theorem
       status: proved
