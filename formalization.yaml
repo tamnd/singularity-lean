@@ -1800,6 +1800,38 @@ status:
       kind: theorem
       status: proved
       note: 'Kernel 13 for Target T1 without exists_pow_of_top and without the hypotheses hCw and hcut. The bound 1 <= m, M(F) = {1} at a value w(t - a0), the decomposition of K_E, the setting of L K_E, the tie theorem and the other fields of ZeroDistanceData are hypotheses.'
+    - name: Singularity.isBoxSum_of_gradedPBasis
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the graded p-basis of K consists of monomials in u, then each element of K is a sum of b_a ^ (p ^ n) u ^ a over the box 0 <= a_i < p ^ n.'
+    - name: Singularity.exists_pow_eq_algebraMap_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'If E = K(y) with y_i ^ (p ^ n) in K, then e ^ (p ^ n) is in K for each e in E.'
+    - name: Singularity.exists_sum_algebraMap_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For the radical base K_E = K(y) with y_i ^ (p ^ n) = u_i, each element of K_E is a sum of b_a y ^ a with b_a in K over the box 0 <= a_i < p ^ n.'
+    - name: Singularity.existsUnique_sum_algebraMap_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the monomials y ^ a have different degrees of a value grading, then the coefficients b_a of e = sum of b_a y ^ a are unique. So K_E is the direct sum of the y ^ a K.'
+    - name: Singularity.exists_gradedSum
+      kind: theorem
+      status: proved
+      note: 'The hypothesis hE of kernel 13 for Target T1. Each element of K_E = K(y) is a graded sum of components d_g of degree g, if y ^ a has the degree deg a.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_frobeniusReduction_of_seq
+      kind: theorem
+      status: proved
+      note: 'Kernel 10 for Target T1 with the roots of the Taylor coefficients only at the centres c n. If no f - (r ^ p - r) is a constant, then some f - (r ^ p - r) has M = {1} at the value w(t - c (n + 1)). This is the hypothesis hF0 of kernel 13. The approximation type is a hypothesis.'
+    - name: Singularity.IsTranscendentalPseudoLimit.one_le_endpointWeight_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'The bound hm of kernel 13 for Target T1 at the greatest lower bound l of the distance, from Lemma A3.6 for P(t) and M(P) = {1} at a value. Lemma A3.6 is a hypothesis. For a smaller lower bound the bound can be false.'
+    - name: Singularity.exists_dominantIndex_one_of_descent_of_radical
+      kind: theorem
+      status: proved
+      note: 'Kernel 13 for Target T1 over the radical base K_E = K(y). The hypotheses hE, hF0 and hm and the data of the descent are proved. Lemma A3.6 over K_E, the greatest lower bound, the transcendental type over K_E, the setting of L K_E, the tie theorem and the other fields of ZeroDistanceData are hypotheses.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
