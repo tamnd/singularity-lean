@@ -8213,3 +8213,51 @@ status:
       kind: statement
       status: open
       note: "Target T3 of the milestone HR2 in the form of Problem 6.11.13 of Volume 9 of the handbook. StepByPthRootStatement for each prime p, each algebraically closed field k of characteristic p, each field F over k and each valuation of F with values in the nonnegative reals. Problem 6.11.13 is this statement for m >= 3, and it is open. For m = 1 and m = 2 the handbook has it only through quoted theorems (Remark 6.11.14, part 2), and these cases are not in Lean. This is a definition of a proposition, not an axiom. The relation to LocalUniformizationWildCorankOne (Theorem 6.11.10) is not proved."
+    - name: Singularity.dyadicG
+      kind: definition
+      status: proved
+      note: 'Volume 9, Lemma 6.31.8 of the handbook, the dyadic data. g l = 1 + v_2(l), with g 0 = 1 since padicValNat 2 0 = 0.'
+    - name: Singularity.dyadicZ
+      kind: definition
+      status: proved
+      note: 'Volume 9, Lemma 6.31.8 of the handbook, the dyadic data. The letter z l is x_1 (true) if v_2(l) is even and x_2 (false) if v_2(l) is odd, with z 0 = x_1.'
+    - name: Singularity.padicValNat_two_pow_self
+      kind: theorem
+      status: proved
+      note: 'The exponent of 2 in 2 ^ K is K.'
+    - name: Singularity.padicValNat_two_pow_add
+      kind: theorem
+      status: proved
+      note: 'The key step for Volume 9, Lemma 6.31.8 of the handbook. If 0 < l < 2 ^ K, then v_2(2 ^ K + l) = v_2(l).'
+    - name: Singularity.dyadicG_two_pow_add
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 6.31.8 of the handbook. If 0 < l < 2 ^ K, then g (2 ^ K + l) = g l.'
+    - name: Singularity.dyadicZ_two_pow_add
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 6.31.8 of the handbook. If 0 < l < 2 ^ K, then z (2 ^ K + l) = z l.'
+    - name: Singularity.exists_dyadicZ_true_lt_dyadicG
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 6.31.8 of the handbook, property (AB1) for the letter x_1. For each N there is l with z l = x_1 and N < g l.'
+    - name: Singularity.exists_dyadicZ_false_lt_dyadicG
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 6.31.8 of the handbook, property (AB1) for the letter x_2. For each N there is l with z l = x_2 and N < g l.'
+    - name: Singularity.exists_dyadic_period
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 6.31.8 of the handbook, property (AB2) for the dyadic data. For each M there is j >= 1 with z j = z 0, g 0 < g j, and g (j + l) = g l, z (j + l) = z l for 1 <= l <= M. The file does not construct the tower or the valuation of the lemma.'
+    - name: Singularity.dyadicN
+      kind: definition
+      status: proved
+      note: 'Volume 9, Lemma 6.31.8 of the handbook, the partial sums N r of the values g 0, ..., g (r - 1) of the dyadic data.'
+    - name: Singularity.dyadicN_strictMono
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 6.31.8 of the handbook. The partial sums of the dyadic data are strictly increasing.'
+    - name: Singularity.le_dyadicN
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 6.31.8 of the handbook. The partial sum N r of the dyadic data is at least r.'
