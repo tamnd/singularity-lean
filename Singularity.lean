@@ -392,6 +392,7 @@ import Singularity.Algebra.CoefficientFieldSmooth
 import Singularity.Algebra.CohenStructure
 import Singularity.Algebra.LocalPolynomialCompletion
 import Singularity.Algebra.DifferentialOperator
+import Singularity.Algebra.MvHasseDiffOp
 import Singularity.Surface.AChainChart
 import Singularity.Surface.AnBlowupChart
 import Singularity.Surface.WhitneyUmbrella

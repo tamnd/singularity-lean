@@ -2253,6 +2253,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Lemma 6.3.4 of the handbook. The term D n of a Hasse-Schmidt derivation has order at most n.'
+    - name: Singularity.Algebra.MvHasse.isDiffOp_hasseDeriv
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Lemma 6.3.4 of the handbook, the last claim. The Hasse derivative of index beta on a polynomial ring has order at most the degree of beta.'
+    - name: Singularity.Algebra.isDiffOp_polynomial_hasseDeriv
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Lemma 6.3.4 of the handbook, in one variable. The Hasse derivative of order n on k[x] has order at most n.'
     - name: Singularity.Algebra.existsUnique_minimalPrimes_le_of_isRegularLocalRing
       kind: theorem
       status: proved
