@@ -424,6 +424,8 @@ import Singularity.Surface.LipmanRational
 import Singularity.Surface.LipmanResolution
 import Singularity.Surface.CubicConeBlowup
 import Singularity.Surface.BlowupCurveLength
+import Singularity.Surface.BlowupCurveDelta
+import Singularity.Surface.POneTransitionDegree
 import Singularity.Surface.IsolatedSingular
 import Singularity.Surface.CuspPairBlowup
 import Singularity.Surface.InseparableBlowup
