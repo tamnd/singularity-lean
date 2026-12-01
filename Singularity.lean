@@ -313,12 +313,16 @@ import Singularity.Valuation.LocalUniformizationTrdegTwo
 import Singularity.Valuation.DegreePSteps
 import Singularity.Valuation.InseparableStepEquation
 import Singularity.Valuation.InseparableStepClean
+import Singularity.Valuation.T1TieAdditive
+import Singularity.Valuation.T1TieUniformGain
+import Singularity.Valuation.T1TieTheorem
 import Singularity.Valuation.GradedPBasis
 import Singularity.Valuation.ArtinSchreierTruncation
 import Singularity.Valuation.T1DistanceFrobenius
 import Singularity.Valuation.T1DistanceNegative
 import Singularity.Valuation.T1DistanceZero
 import Singularity.Valuation.T1DistanceDominantIndex
+import Singularity.Valuation.T1MonomialPBasis
 import Singularity.Valuation.EtaleRegular
 import Singularity.Valuation.EtaleGenerator
 import Singularity.Valuation.EtaleGeneratorExistence
@@ -461,6 +465,7 @@ import Singularity.Valuation.LinearSwap
 import Singularity.Valuation.DerivationDistance
 import Singularity.Valuation.PIndependentValues
 import Singularity.Valuation.LocalUniformizationCells
+import Singularity.Valuation.OpenCaseResidueAlgebraic
 import Singularity.Valuation.DefectOneFinitelyGenerated
 import Singularity.Valuation.TameCorankOne
 import Singularity.Valuation.PurelyInseparableStepStatement
