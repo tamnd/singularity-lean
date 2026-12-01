@@ -4829,6 +4829,18 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 5, Lemma 4.5.2, part 1 of the handbook. The monomials u^e are linearly independent over the field of the p-th powers. Parts 2 and 3 are not proved.'
+    - name: Singularity.exists_expand_eq_sum_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.5 of the handbook. Under fact (P), each polynomial q(X^p) over K is a sum of the t_e g_e^p with g_e in K[X].'
+    - name: Singularity.eq_aeval_of_derivative_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.5 of the handbook. Under facts (P) and (V), if the derivative of f is zero and z^p = f(x), then z = g(x) for a polynomial g over K.'
+    - name: Singularity.eq_aeval_of_derivative_eq_zero_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.8.5 of the handbook. The same statement, with fact (V) from a valuation whose values separate the terms t_e a^p.'
     - name: Singularity.hasseDeriv_pow_mul_pow_char_pow
       kind: theorem
       status: proved
