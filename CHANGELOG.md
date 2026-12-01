@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.4.103 - 2026-12-01
+
 ### Added
 
 - Prove the choice of the weight in Volume 6, Definition 3.1.3, in `Singularity/Invariant/VertexWeight.lean`. Each vertex of the projected polyhedron $\Delta(f; x; z)$ is the only point where $|\cdot|_w$ is minimal, for a weight $w$ with all $w_j > 0$. The polyhedron is the convex hull of a finite set plus the orthant, by the lemma of Dickson.
