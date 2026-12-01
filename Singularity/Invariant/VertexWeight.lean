@@ -55,9 +55,9 @@ theorem notMem_convexHull_diff_add_orthant {F : Set (σ → ℝ)} {y : σ → �
     y ∉ convexHull ℝ (F \ {y}) + orthant σ := by
   rintro ⟨c, hc, v, hv, hcv⟩
   have hsub : convexHull ℝ (F \ {y}) ⊆ convexHull ℝ F + orthant σ :=
-    fun u hu => ⟨u, convexHull_mono Set.diff_subset hu, 0, zero_mem_orthant, add_zero u⟩
+    fun u hu => ⟨u, convexHull_mono Set.sdiff_subset hu, 0, zero_mem_orthant, add_zero u⟩
   have h2 : c + (2 : ℝ) • v ∈ convexHull ℝ F + orthant σ :=
-    ⟨c, convexHull_mono Set.diff_subset hc, (2 : ℝ) • v, fun i => by
+    ⟨c, convexHull_mono Set.sdiff_subset hc, (2 : ℝ) • v, fun i => by
       simp only [Pi.smul_apply, smul_eq_mul]
       exact mul_nonneg (by norm_num) (hv i), rfl⟩
   have hseg : y ∈ openSegment ℝ c (c + (2 : ℝ) • v) := by
@@ -101,7 +101,8 @@ theorem exists_finite_projPolyhedron_eq {k : Type*} [CommSemiring k] [Finite σ]
   · exact Set.mem_biUnion (show i ∈ Set.Icc 1 f.natDegree from ⟨hi1, him⟩) ⟨β, hβ, rfl⟩
   · simp only [Pi.smul_apply, expToReal_apply, smul_eq_mul]
     positivity
-  · rw [← smul_add, ← map_add, add_tsub_cancel_of_le hβα]
+  · dsimp only
+    rw [← smul_add, ← map_add, add_tsub_cancel_of_le hβα]
 
 variable [Fintype σ]
 
@@ -127,7 +128,7 @@ theorem isUniqueMinimizer_of_forall_lt {F : Set (σ → ℝ)} {y : σ → ℝ} (
   have key : ∀ c ∈ convexHull ℝ F, linWeight w y ≤ linWeight w c ∧
       (linWeight w c = linWeight w y → c = y) := by
     intro c hc
-    have hFeq : F = insert y (F \ {y}) := (Set.insert_diff_singleton_eq_self hyF).symm
+    have hFeq : F = insert y (F \ {y}) := (Set.insert_sdiff_self_of_mem hyF).symm
     rcases (F \ {y}).eq_empty_or_nonempty with hE | hne
     · rw [hFeq, hE] at hc
       simp only [insert_empty_eq, convexHull_singleton, Set.mem_singleton_iff] at hc
@@ -165,6 +166,7 @@ theorem isUniqueMinimizer_of_forall_lt {F : Set (σ → ℝ)} {y : σ → ℝ} (
     rcases mul_eq_zero.mp hj with h0 | h0
     · exact absurd h0 (hw j).ne'
     · exact h0
+  dsimp only
   rw [hv', add_zero]
   exact heq (by linarith)
 
@@ -177,7 +179,7 @@ theorem exists_pos_forall_linWeight_lt_of_finite {F : Set (σ → ℝ)} (hF : F.
   · refine ⟨fun _ => 1, fun _ => one_pos, fun b hb => ?_⟩
     rw [hE] at hb
     simp at hb
-  have hTf : (F \ {y}).Finite := hF.subset Set.diff_subset
+  have hTf : (F \ {y}).Finite := hF.subset Set.sdiff_subset
   obtain ⟨g, u, hgy, hgC⟩ := geometric_hahn_banach_point_closed
     (convex_convexHull_add_orthant (F \ {y})) (isClosed_convexHull_add_orthant hTf)
     (notMem_convexHull_diff_add_orthant hy)
