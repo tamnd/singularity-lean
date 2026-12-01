@@ -3025,6 +3025,30 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Lemma 3.1.7 of the handbook, parts 3 and 5. The additivity of length for submodules L in N in M.'
+    - name: Singularity.blowupCurve_length_eq_choose_add
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 5, in a module form. The length of M over O is m(m-1)/2 plus the length of M over O prime, with the chart facts as hypotheses.'
+    - name: Singularity.length_quotient_eq_sum_choose_add
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Corollary 3.1.9 of the handbook, for lengths. A chain of submodules with steps of length m_i choose 2 gives the sum formula.'
+    - name: Singularity.length_quotient_eq_sum_of_blowups
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Corollary 3.1.9 of the handbook, for lengths. If the last length is 0, the first length is the sum of the m_i choose 2.'
+    - name: Singularity.blowups_le_length
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 (1) of the handbook, for lengths. If each m_i is at least 2, the number of steps is at most the first length.'
+    - name: Singularity.blowupCurve_delta_step
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 (1) of the handbook. The lengths give the hypothesis of blowups_le_delta, that is, Lemma 3.1.7 (5) for lengths.'
+    - name: Singularity.blowups_le_length_toNat
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 (1) of the handbook. The bound of blowups_le_delta with delta given by lengths.'
     - name: Singularity.length_quotient_maximalIdeal_pow_of_ringKrullDim_eq_two
       kind: theorem
       status: proved
@@ -4557,6 +4581,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Corollary 1.1.9 of the handbook, with the degree on P^1 by transition functions.'
+    - name: Singularity.IsPOneTransition.one
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.9 of the handbook, part 3. The trivial bundle has transition function 1 of degree 0, in the model by transition functions.'
+    - name: Singularity.IsPOneTransition.mul
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.9 of the handbook, part 1. The degrees add under the product of transition functions, in the model.'
+    - name: Singularity.isPOneTransition_principal
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.9 of the handbook, part 3. A change of trivializations of the trivial bundle has degree 0, in the model.'
+    - name: Singularity.IsPOneTransition.add_principal
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.9 of the handbook, parts 1 and 3. The degree of D plus div(g) is the degree of D, in the model.'
+    - name: Singularity.IsPOneTransition.eq_zero_of_principal
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 2.3.9 of the handbook, part 3. Each degree of a transition function of the trivial bundle is 0, in the model.'
     - name: Singularity.exceptional_selfIntersection_eq_neg_one
       kind: theorem
       status: proved
