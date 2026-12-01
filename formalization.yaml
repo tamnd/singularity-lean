@@ -4969,6 +4969,18 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Lemma 2.3.2, part 1 of the handbook. The maximal ideal of the coarsening W is the set of the x with v(x) below each element of H.'
+    - name: Singularity.surjective_unitsMap_mapOfLE
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 1 of the handbook. For valuation rings V in W, the map of value groups is surjective.'
+    - name: Singularity.ker_unitsMap_mapOfLE_coarsening
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 1 of the handbook. For a convex subgroup H, the kernel of the map to the value group of the coarsening is H.'
+    - name: Singularity.nonempty_mulEquiv_valueGroup_coarsening
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 1 of the handbook. The value group of the coarsening along a convex subgroup H is isomorphic to the quotient by H.'
     - name: Singularity.not_exists_center_inftyValuation_polynomial
       kind: theorem
       status: proved
