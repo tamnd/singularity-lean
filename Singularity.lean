@@ -196,9 +196,11 @@ import Singularity.Invariant.LogJacobianType
 import Singularity.Invariant.LogJacobianTau
 import Singularity.Invariant.LogJacobianBlowupLocal
 import Singularity.Invariant.LogJacobianBlowupPoint
+import Singularity.Invariant.LogJacobianBlowupPrime
 import Singularity.Invariant.LogJacobianBlowupPrincipal
 import Singularity.Invariant.LogJacobianCurveBlowupNotPrincipal
 import Singularity.Invariant.LogJacobianCoordinates
+import Singularity.Invariant.LogJacobianResidualOrderMax
 import Singularity.Invariant.LogJacobianUnitLocal
 import Singularity.Invariant.LogJacobianPowerSeries
 import Singularity.Invariant.LogJacobianTypeSwitch
