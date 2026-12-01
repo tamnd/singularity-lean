@@ -1488,6 +1488,62 @@ status:
       kind: theorem
       status: proved
       note: 'Kernel 13 of the Lean plan for Target T1, the dominant index theorem from the descent. Some representative g has M(g) = {1} and a weight of the index 1 at least 1. The bound 1 <= m, the bound on the components, the tie theorem and ZeroDistanceData are hypotheses.'
+    - name: Singularity.exists_pow_of_top_of_lt
+      kind: theorem
+      status: proved
+      note: 'A step of Lemma 4.2.27 for Target T1. If all weights are at most 1, the weight of J >= 2 is 1, and the weight of J is smaller than the weight of each i < J with p not dividing C(J, i), then J is a power p^(b+1).'
+    - name: Singularity.IsTranscendentalPseudoLimit.endpointWeight_lt_of_not_dvd_choose
+      kind: theorem
+      status: proved
+      note: 'Lemma A3.2 of the proof of Target T1 for the endpoint weights. If i < j, p does not divide C(j, i) and f_j is not 0, the weight of j is smaller than the weight of i. The approximation type and the bound of the endpoint are hypotheses.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_pow_of_top
+      kind: theorem
+      status: proved
+      note: 'Lemma 4.2.27 for Target T1. A top dominant index J >= 2 of a polynomial over K with distance 0 is a power of p. This is the field exists_pow_of_top of ZeroDistanceData. The approximation type and the bound of the endpoint are hypotheses.'
+    - name: Singularity.IsTranscendentalPseudoLimit.endpointWeight_pow_le_of_cut
+      kind: theorem
+      status: proved
+      note: 'The bound hCw of kernel 13 for Target T1 from Lemma A3.1. If the distance of g(t) is at least mu / n in cut form, the n-th power of each weight of g is at most m. The distance bound is a hypothesis.'
+    - name: Singularity.ZeroDistanceData.of_transcendental
+      kind: theorem
+      status: proved
+      note: 'The hypotheses ZeroDistanceData of kernel 12 for Target T1 without the field exists_pow_of_top, for polynomials over K. The other three fields are hypotheses.'
+    - name: Singularity.ZeroDistanceData.of_transcendental_map
+      kind: theorem
+      status: proved
+      note: 'The hypotheses ZeroDistanceData of kernel 12 for Target T1 without the field exists_pow_of_top, through an extension of valued fields. The other three fields are hypotheses.'
+    - name: Singularity.exists_isLinearlyDominant_of_zeroDistance_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Kernel 12 for Target T1 without the hypothesis exists_pow_of_top. The representatives are polynomials over K. The other fields of ZeroDistanceData and the approximation type are hypotheses.'
+    - name: Singularity.exists_dominantIndex_one_of_descent_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Kernel 13 for Target T1 without the hypothesis exists_pow_of_top. The bound 1 <= m, the bound on the components, the tie theorem, the other fields of ZeroDistanceData and the approximation type are hypotheses.'
+    - name: Singularity.exists_dominantIndex_one_of_descent_of_cut
+      kind: theorem
+      status: proved
+      note: 'Kernel 13 for Target T1 without exists_pow_of_top and with the bound on the components replaced by the distance bound of Lemmas A3.15 and A3.16. The distance bound, the bound 1 <= m, the tie theorem and the other fields of ZeroDistanceData are hypotheses.'
+    - name: Singularity.frobeniusInvariant
+      kind: definition
+      status: proved
+      note: 'The polynomial G_q of Section 13 of the proof of A3 for Target T1. Its value at a is the p^E-th power of the reduced coefficient b_q(a).'
+    - name: Singularity.frobeniusReducedCoeff_pow_eq
+      kind: theorem
+      status: proved
+      note: 'The Frobenius identity for Target T1. The reduced coefficient b_q satisfies b_q^(p^E) = G_q(a).'
+    - name: Singularity.IsTranscendentalPseudoLimit.eventually_frobeniusReducedCoeff_ne
+      kind: theorem
+      status: proved
+      note: 'The hypothesis hdist of kernel 10 for Target T1. At the centre c n for each large n, the nonzero values of the reduced terms are pairwise different. The approximation type is a hypothesis.'
+    - name: Singularity.IsTranscendentalPseudoLimit.eventually_exists_frobeniusReducedCoeff_ne_zero
+      kind: theorem
+      status: proved
+      note: 'The hypothesis hne of kernel 10 for Target T1 near the endpoint. If some centre has a nonzero reduced coefficient, the centre c n has one for each large n. The approximation type is a hypothesis.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_frobeniusReduction
+      kind: theorem
+      status: proved
+      note: 'Kernel 10 for Target T1 without the hypothesis hdist. Some centre a with l < w(t - a) and some r give f - (r^p - r) with M = {1}. The approximation type, the root families and a nonzero reduced coefficient at some centre are hypotheses.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
