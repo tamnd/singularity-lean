@@ -1280,6 +1280,118 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. A shift z to z + phi by a power series sends X ^ p - f to X ^ p - f with f replaced by its clean part.'
+    - name: Singularity.expStep_zero_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The origin of the x_j chart sends the exponent e to e plus (|e| - e_j) times the unit vector of j.'
+    - name: Singularity.expStep_zero_eq_add
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If |e| is at least p, the image of e in the x_j chart is the exponent of the transform plus p times the unit vector of j.'
+    - name: Singularity.expStep_zero_injective
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The map of exponents of the origin of the x_j chart is injective.'
+    - name: Singularity.degree_expStep_add
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The exponent of the transform at e has degree 2 |e| - e_j - p.'
+    - name: Singularity.seriesChartVar
+      kind: definition
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The images of the variables in the origin of the x_j chart: x_j to x_j and x_i to x_j x_i.'
+    - name: Singularity.constantCoeff_seriesChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The images of the variables in the origin of the x_j chart have no constant term.'
+    - name: Singularity.hasSubst_seriesChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The origin of the x_j chart is a substitution of power series.'
+    - name: Singularity.seriesChart
+      kind: definition
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The origin of the x_j chart of the blowup of the origin, on power series.'
+    - name: Singularity.seriesChart_apply
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The chart on power series is the substitution of the images of the variables.'
+    - name: Singularity.aeval_seriesChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The evaluation of a polynomial at the images of the variables is the polynomial chart.'
+    - name: Singularity.seriesChart_coe
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. On polynomials the chart on power series is the polynomial chart at the origin.'
+    - name: Singularity.finsuppProd_seriesChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The chart sends the monomial x ^ e to the monomial of the image of e.'
+    - name: Singularity.coeff_seriesChart_expStep
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The coefficient of the image of g at the image of e is the coefficient of g at e.'
+    - name: Singularity.coeff_seriesChart_of_forall_ne
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The image of g has no term outside the image of the map of exponents.'
+    - name: Singularity.seriesOriginTransform
+      kind: definition
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The power series g prime with chart image of g equal to x_j ^ p g prime when the order of g is at least p.'
+    - name: Singularity.coeff_seriesOriginTransform
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The coefficients of the transform g prime.'
+    - name: Singularity.coeff_seriesOriginTransform_expStep
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The coefficient of g prime at the step of e is the coefficient of g at e.'
+    - name: Singularity.coeff_seriesOriginTransform_of_not
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The coefficients of g prime outside the image of the step are zero.'
+    - name: Singularity.seriesChart_eq_X_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If the order of g is at least p, the origin of the x_j chart sends g to x_j ^ p g prime.'
+    - name: Singularity.eq_of_X_pow_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A factor x_j ^ p of power series can be cancelled.'
+    - name: Singularity.chart_X_pow_add_C_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. With z = x_j z prime, the equation z ^ p + g becomes x_j ^ p (z prime ^ p + g prime).'
+    - name: Singularity.order_seriesOriginTransform_le_of_coeff_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A term x ^ e of g with |e| at least p bounds the order of g prime by 2 |e| - e_j - p.'
+    - name: Singularity.order_seriesOriginTransform_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g has order m at least p, then g prime has order at most 2 m - p.'
+    - name: Singularity.order_seriesOriginTransform_self_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g has order m, then the strict transform of g in the origin of a chart has order at most m.'
+    - name: Singularity.le_order_seriesOriginTransform
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g has order at least m, then g prime has order at least m - p.'
+    - name: Singularity.seriesOriginTransform_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g is not zero and has order at least p, then g prime is not zero.'
+    - name: Singularity.isSeriesClean_seriesOriginTransform
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g is clean for p, then g prime is clean for p.'
+    - name: Singularity.seriesOriginTransform_coe
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For a polynomial g with all terms of degree at least p, g prime is the polynomial origin transform.'
     - name: Singularity.eval_add_of_coeff_ne_zero
       kind: theorem
       status: proved
