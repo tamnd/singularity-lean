@@ -131,7 +131,7 @@ theorem blowupCurve_multiplicity_le {R : Type*} [CommRing R] [IsLocalRing R]
         (A Q' ⧸ (Ideal.span {algebraMap R (A Q') u} ⊔ Ideal.span {g Q'})) :=
     Finset.single_le_sum (f := fun Q' => Module.length R
         (A Q' ⧸ (Ideal.span {algebraMap R (A Q') u} ⊔ Ideal.span {g Q'})))
-      (fun _ _ => zero_le _) (Finset.mem_univ Q)
+      (fun _ _ => zero_le) (Finset.mem_univ Q)
   have h4 : ∑ Q', Module.length R
         (A Q' ⧸ (Ideal.span {algebraMap R (A Q') u} ⊔ Ideal.span {g Q'})) = m := by
     rw [← Module.length_pi_of_fintype R, ← e.length_eq, hM]
