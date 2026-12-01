@@ -4785,6 +4785,58 @@ status:
       kind: theorem
       status: proved
       note: "Volume 5, Chapter 4 of the handbook. In the case of a best approximation h, the value w(theta - h) is not a value of v."
+    - name: Singularity.valuation_sub_pow_eq_max
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.6.9 of the handbook. If v(f) is not a p-th power of a value, then v(f - h^p) = max(v(f), v(h)^p) for each h.'
+    - name: Singularity.valuation_le_valuation_sub_pow_of_forall_ne
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.6.9 of the handbook. If v(f) is not a p-th power of a value, then h = 0 gives the best approximation of f by p-th powers.'
+    - name: Singularity.valuation_ne_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.6.9 of the handbook. If v(f) is not a p-th power of a value, theta^p = f and w extends v, then w(theta) is not a value of v.'
+    - name: Singularity.pow_add_pow_succ_sub_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.6.9 of the handbook. In characteristic p, t^p + t^(p+1) - h^p = t^(p+1) - (h - t)^p.'
+    - name: Singularity.pow_ne_exp_neg_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.6.9 of the handbook. In the multiplicative integers with zero, x^p is not exp(-n) if p does not divide n.'
+    - name: Singularity.idealX_valuation_pow_ne_X
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.6.9 of the handbook, part 1. For the t-adic valuation of k(t), v(t) is not a p-th power of a value.'
+    - name: Singularity.idealX_valuation_X_sub_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.6.9 of the handbook, part 1. For the t-adic valuation of k(t), v(t - h^p) = max(exp(-1), v(h)^p).'
+    - name: Singularity.idealX_valuation_X_sub_zero_pow_le
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.6.9 of the handbook, part 1. The best approximation of t by p-th powers is h = 0.'
+    - name: Singularity.idealX_valuation_ne_of_pow_eq_X
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.6.9 of the handbook, part 1. If theta^p = t and w extends the t-adic valuation v, then w(theta) is not a value of v.'
+    - name: Singularity.idealX_valuation_pow_ne_X_pow_succ
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.6.9 of the handbook, part 2. For the t-adic valuation of k(t), v(t^(p+1)) is not a p-th power of a value.'
+    - name: Singularity.idealX_valuation_X_pow_add_sub_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.6.9 of the handbook, part 2. In characteristic p, v(t^p + t^(p+1) - h^p) = max(v(t^(p+1)), v(h - t)^p).'
+    - name: Singularity.idealX_valuation_X_pow_add_sub_X_pow_le
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.6.9 of the handbook, part 2. In characteristic p, the best approximation of t^p + t^(p+1) by p-th powers is h = t.'
+    - name: Singularity.idealX_valuation_sub_X_ne
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.6.9 of the handbook, part 2. If theta^p = t^p + t^(p+1) and w extends the t-adic valuation v, then w(theta - t) is not a value of v.'
     - name: Singularity.exists_valuation_sub_algebraMap_lt_of_not_exists
       kind: theorem
       status: proved
@@ -4973,6 +5025,54 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 5, Item 4.8.5 of the handbook. The same statement, with fact (V) from a valuation whose values separate the terms t_e a^p.'
+    - name: Singularity.pow_char_sub_self_sub_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.7.13 of the handbook. In characteristic p, the Artin-Schreier value of theta - delta x^(p^b) is the value of theta minus delta^p x^(p^(b+1)) plus delta x^(p^b).'
+    - name: Singularity.pow_succ_ne_pow_of_prime
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.7.13 of the handbook. For a prime q, q^(b+1) is not q^b.'
+    - name: Singularity.artinSchreierPeel
+      kind: definition
+      status: proved
+      note: 'Volume 5, Item 4.7.13 of the handbook. The polynomial f - delta^p X^(p^(b+1)) + delta X^(p^b) of the peeling step.'
+    - name: Singularity.eval_artinSchreierPeel
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.7.13 of the handbook. The value of the new polynomial at x.'
+    - name: Singularity.pow_char_sub_self_eq_eval_artinSchreierPeel
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.7.13 of the handbook. If theta^p - theta = f(x), then the new element satisfies the equation of the new polynomial.'
+    - name: Singularity.hasseDeriv_X_pow_char_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.7.13 of the handbook. In characteristic p and for k not 0, the Hasse derivative of order k of X^(p^b) is 1 if k = p^b and 0 otherwise.'
+    - name: Singularity.hasseDeriv_artinSchreierPeel
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.7.13 of the handbook. The Hasse derivatives of the new polynomial in one formula.'
+    - name: Singularity.hasseDeriv_artinSchreierPeel_pow_succ
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.7.13 of the handbook. The Hasse derivative of order p^(b+1) of the new polynomial is the old one minus delta^p.'
+    - name: Singularity.hasseDeriv_artinSchreierPeel_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.7.13 of the handbook. The Hasse derivative of order p^b of the new polynomial is the old one plus delta.'
+    - name: Singularity.hasseDeriv_artinSchreierPeel_of_ne
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.7.13 of the handbook. The other Hasse derivatives of positive order do not change.'
+    - name: Singularity.adjoin_pair_sub_mul_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.7.13 of the handbook. For delta in K, K(x, theta - delta x^n) = K(x, theta).'
+    - name: Singularity.le_add_pow_mul_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 5, Item 4.7.13 of the handbook. The bound for the value of the new term. If M is at most 0, then M is at most M/p.'
     - name: Singularity.hasseDeriv_pow_mul_pow_char_pow
       kind: theorem
       status: proved
