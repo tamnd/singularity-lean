@@ -476,3 +476,4 @@ import Singularity.Valuation.NormOrthogonal
 import Singularity.Valuation.UniformGain
 import Singularity.Valuation.TranslationCoefficients
 import Singularity.Valuation.StepByPthRoot
+import Singularity.Scheme.PatchingChains
