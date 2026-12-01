@@ -293,7 +293,7 @@ theorem coeff_single_mul_X (u : MvPolynomial σ k) (j l : σ) :
     have h := coeff_mul_X 0 j u
     rw [zero_add] at h
     rw [h, if_pos rfl, constantCoeff_eq]
-  · rw [coeff_mul_X', if_neg, if_neg hjl]
+  · rw [coeff_mul_X', if_neg hjl, if_neg]
     rw [Finsupp.mem_support_iff, Finsupp.single_apply, if_neg hjl]
     exact fun h => h rfl
 
@@ -515,6 +515,8 @@ theorem mul_mem_map_logJacobian (hu : ∀ l ∈ Δ, φ (X l) = u l * X l) (G : M
   induction hf using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨i, rfl⟩ := hx
+    show (∏ l ∈ Δ, u l) * (logCoord Δ i * pderiv i (φ G)) ∈
+      Ideal.map φ (logJacobian Δ G)
     rw [logCoord_mul_pderiv_map hu, Finset.mul_sum]
     refine Ideal.sum_mem _ fun l _ => ?_
     rw [mul_left_comm]
@@ -533,6 +535,7 @@ theorem det_mul_map_mem_logJacobian (hu : ∀ l ∈ Δ, φ (X l) = u l * X l) (G
   set w : σ → MvPolynomial σ k := fun l => logCoord Δ l * φ (pderiv l G)
   have hθ : (fun i => logCoord Δ i * pderiv i (φ G)) = M *ᵥ w := by
     funext i
+    show logCoord Δ i * pderiv i (φ G) = (M *ᵥ w) i
     rw [logCoord_mul_pderiv_map hu]
     rfl
   have hDw : ∀ l, M.det * w l ∈ logJacobian Δ (φ G) := fun l => by
@@ -542,11 +545,13 @@ theorem det_mul_map_mem_logJacobian (hu : ∀ l ∈ Δ, φ (X l) = u l * X l) (G
     have e' := congrFun e l
     simp only [Pi.smul_apply, smul_eq_mul] at e'
     rw [e']
+    simp only [Matrix.mulVec, dotProduct]
     exact Ideal.sum_mem _ fun i _ => Ideal.mul_mem_left _ _ (logCoord_mul_pderiv_mem Δ _ i)
   rw [logJacobian_eq_span_range, Ideal.map_span] at hf
   induction hf using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨_, ⟨l, rfl⟩, rfl⟩ := hx
+    show M.det * φ (logCoord Δ l * pderiv l G) ∈ logJacobian Δ (φ G)
     rw [map_mul]
     by_cases hl : l ∈ Δ
     · have e : M.det * (φ (logCoord Δ l) * φ (pderiv l G)) = u l * (M.det * w l) := by
@@ -589,12 +594,11 @@ theorem constantCoeff_det_logJacobianMatrix_ne_zero
     simp only [Matrix.mulVec, dotProduct, Pi.zero_apply]
     by_cases hl : l ∈ Δ
     · refine Finset.sum_eq_zero fun i _ => ?_
-      rw [linearPart, (hu l hl).2, coeff_single_mul_X]
+      simp only [linearPart, (hu l hl).2, coeff_single_mul_X]
       by_cases hil : i = l
       · rw [hil, if_pos hl, mul_zero]
       · rw [if_neg hil, zero_mul]
-    · rw [← hcol l]
-      refine Finset.sum_congr rfl fun i _ => ?_
+    · refine (Finset.sum_congr rfl fun i _ => ?_).trans (hcol l)
       simp only [logJacobianMatrix, if_neg hl, map_mul, hcc, hpd, linearPart]
       by_cases hi : i ∈ Δ
       · simp [hi]
@@ -610,7 +614,7 @@ theorem constantCoeff_det_logJacobianMatrix_ne_zero
   by_cases hl : l ∈ Δ
   · have h1 := hcol l
     rw [Finset.sum_eq_single l] at h1
-    · simp only [logJacobianMatrix, if_pos hl, if_pos rfl, map_add, map_mul, hcc] at h1
+    · simp only [logJacobianMatrix, if_pos hl, if_pos (rfl : l = l), map_add, map_mul, hcc] at h1
       simp only [if_pos hl, zero_mul, zero_add] at h1
       exact (mul_eq_zero.mp h1).resolve_right (hu l hl).1
     · intro i _ hil
@@ -644,7 +648,7 @@ theorem idealOrd_logJacobian_map_eq (hφ : IsAdaptedParams Δ φ) (G : MvPolynom
     idealOrd (logJacobian Δ (φ G)) = idealOrd (logJacobian Δ G) := by
   obtain ⟨⟨u, hu⟩, h0, hA⟩ := hφ
   have hu' : ∀ l ∈ Δ, φ (X l) = u l * X l := fun l hl => (hu l hl).2
-  rw [← idealOrd_map_eq_of_linearPart h0 hA]
+  rw [← idealOrd_map_eq_of_linearPart h0 hA (logJacobian Δ G)]
   have hU : ord (∏ l ∈ Δ, u l) = 0 := by
     rw [ord_eq_zero_iff_constantCoeff_ne_zero, map_prod]
     exact Finset.prod_ne_zero_iff.mpr fun l hl => (hu l hl).1
@@ -721,7 +725,7 @@ theorem logJacobianOrder_cleanPart_eq_of_params (hφ : IsAdaptedParams Δ φ) (h
     divisorExponent Δ (cleanPart p G) = divisorExponent Δ g ∧
       logJacobianOrder Δ (cleanPart p G) = logJacobianOrder Δ g := by
   have hord : idealOrd (logJacobian Δ (cleanPart p G)) = idealOrd (logJacobian Δ g) := by
-    rw [logJacobian_cleanPart, ← idealOrd_logJacobian_map_eq hφ, hG]
+    rw [logJacobian_cleanPart, ← idealOrd_logJacobian_map_eq hφ G, hG]
   have hne : cleanPart p G ≠ 0 := by
     intro h0
     rw [h0, logJacobian_zero, idealOrd_bot] at hord
