@@ -139,6 +139,7 @@ import Singularity.Hypotheses.Integral
 import Singularity.Bridge.FormalConjectures
 import Singularity.Invariant.Order
 import Singularity.Invariant.MonomialPart
+import Singularity.Invariant.MonomialPartFamily
 import Singularity.Invariant.PurelyInseparableOrder
 import Singularity.Invariant.ClassicalCoefficientIdeal
 import Singularity.Invariant.OrderAlong
