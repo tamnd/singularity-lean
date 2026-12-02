@@ -12470,7 +12470,7 @@ status:
     - name: Singularity.T1DominanceOffValue.CaseOneDichotomy
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof: the reduction, the components (a) and (b), and Case 1 with Theorem 4.4.2. Off the values, a representative has the dominant index 1 in point form or a distance at least 0. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof: the reduction, the components (a) and (b), and Case 1 with Theorem 4.4.2. Off the values, a representative has the dominant index 1 in point form or a distance at least 0. A named hypothesis. It is not proved. Singularity.T1CaseOne.caseOneDichotomy_iff splits it into CaseOneIrrational and CaseOneRational.'
     - name: Singularity.T1DominanceOffValue.CaseTwoOffValue
       kind: statement
       status: open
@@ -12567,6 +12567,54 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. CaseOneDichotomy and SubCaseTwoB give T1DefectStep.DominanceOffValue. The two hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T1CaseOne.exists_forall_mul_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If each index j of a finite set has a point a_j with beta_j w(t - a_j)^(e_j) < x, then the point a_j nearest to t serves for all the indices.'
+    - name: Singularity.T1CaseOne.exists_mul_pow_lt_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Let Omega be algebraically closed and let l be the greatest lower bound of the values w(t - a). If beta l^j < x with j not 0, then beta w(t - a)^j < x for some a.'
+    - name: Singularity.T1CaseOne.exists_dominant_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook. The dominant index 1 in the limit form at the greatest lower bound l gives the dominant index 1 in point form.'
+    - name: Singularity.T1CaseOne.forall_exists_lt_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook. A distance at least 0 in the limit form at the greatest lower bound l gives the distance at least 0 in point form.'
+    - name: Singularity.T1CaseOne.isGLB_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The greatest lower bound of the values w(theta_0 - b) with b in B is not 0, because the distance of a coordinate to B is finite.'
+    - name: Singularity.T1CaseOne.CaseOneIrrational
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof: the reduction, the components and Case 1, for lambda not in QGamma (no greatest lower bound in the value group). Some representative has g_1(theta_0) not 0, and for each j >= 2 a point where the weight of j is smaller than the weight of 1. Theorem 4.4.2 is not needed (the paragraph after Example 4.4.14). A named hypothesis. It is not proved.'
+    - name: Singularity.T1CaseOne.CaseOneRational
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof: the reduction, the components and Case 1 with Theorem 4.4.2, for lambda in QGamma and not in Gamma. With l = w(varpi), some representative has J = 1 in the limit form (beta_j l^(j-1) < beta_1 for j >= 2) or beta_j l^j <= 1 for j >= 1. A named hypothesis. It is not proved.'
+    - name: Singularity.T1CaseOne.caseOneDichotomy_of_cases
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook. CaseOneIrrational and CaseOneRational give T1DominanceOffValue.CaseOneDichotomy. The two hypotheses are not proved.'
+    - name: Singularity.T1CaseOne.caseOneIrrational_of_caseOneDichotomy
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. CaseOneDichotomy gives CaseOneIrrational. In the irrational case the second alternative does not occur, because the base is algebraically maximal.'
+    - name: Singularity.T1CaseOne.caseOneRational_of_caseOneDichotomy
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. CaseOneDichotomy gives CaseOneRational. The point form gives the limit form.'
+    - name: Singularity.T1CaseOne.caseOneDichotomy_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. CaseOneDichotomy is equivalent to CaseOneIrrational and CaseOneRational together. The two hypotheses are not proved.'
+    - name: Singularity.T1CaseOne.dominanceOffValue_of_caseOne_cases
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. CaseOneIrrational, CaseOneRational and SubCaseTwoB give T1DefectStep.DominanceOffValue. The three hypotheses are not proved, and Target T1 is not proved.'
     - name: Singularity.one_lt_of_artinSchreier_dist
       kind: theorem
       status: proved
