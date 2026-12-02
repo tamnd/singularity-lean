@@ -9,7 +9,7 @@ import Singularity.Valuation.T1ChainTower
 import Singularity.Valuation.T1PerturbationSeparable
 import Singularity.Valuation.T1DefectStep
 import Singularity.Valuation.T1TameComponent
-import Singularity.Valuation.T1TieValue
+import Singularity.Valuation.T1TieRootObstruction
 import Singularity.Valuation.T1DominanceOffValue
 
 /-!
@@ -55,13 +55,12 @@ For a prime `p`, the eight hypotheses of `DescentHypotheses p r` come from these
 
 Two of the four hypotheses above have finer reductions.
 
-* `Singularity.T1DominanceInputs.dominanceAtValue_of_tieValue`: `TieValue` gives `DominanceAtValue`.
-* `Singularity.T1TieValue.tieValue_holds`: `TieRootObstruction` gives `TieValue`.
+* `Singularity.T1TieRootObstruction.dominanceAtValue_of_oddPartObstruction`: `OddPartObstruction` gives `DominanceAtValue`. It uses `tieRootObstruction_of_oddPartObstruction` (`OddPartObstruction` gives `TieRootObstruction`), `Singularity.T1TieValue.tieValue_holds` (`TieRootObstruction` gives `TieValue`) and `Singularity.T1DominanceInputs.dominanceAtValue_of_tieValue` (`TieValue` gives `DominanceAtValue`).
 * `Singularity.T1DominanceOffValue.dominanceOffValue_of_cases`: `BaseAlgebraicallyMaximal`, `CaseOneDichotomy` and `CaseTwoOffValue` give `DominanceOffValue`.
 
 So the open hypotheses are these six.
 
-* `Singularity.T1TieValue.TieRootObstruction`: Volume 9, Theorem 4.4.2, Steps 1, 3 and 4. Let the weight of `g` at the index `1` be the largest weight and the value of a Laurent monomial `z ^ μ`. If this value is not the `p`-th power of a value of `L`, then for each `c ∈ k^×` and each `A ∈ B` the equation `X ^ p - X = (c z ^ μ)⁻¹ (g(θ₀) - A)` has no root `X ∈ L`.
+* `Singularity.T1TieRootObstruction.OddPartObstruction`: Volume 9, Theorem 5.7.9, Step 2, over the base `B = k(z)^h` with `N' = L`. Let `L(θ)/L` be a defect step, let `κ, A ∈ B`, let `w(κ) < 1`, and let `w(κ)` not be the `p`-th power of a value of `L`. Let `1 < w(κ) w(θ - b) ^ p` for each `b ∈ B`, and for each `ρ > 1` let some `b ∈ B` have `w(κ) w(θ - b) ^ p < ρ`. Then the equation `X ^ p - X = κ (θ ^ p - θ - A)` has no root `X ∈ L`.
 * `Singularity.T1DominanceOffValue.CaseOneDichotomy`: Volume 9, Theorem 4.4.4, the proof, Case 1 with Theorem 4.4.2.
 * `Singularity.T1DominanceOffValue.CaseTwoOffValue`: Volume 9, Theorem 4.4.4, the proof, Case 2 with Sub-cases 2a and 2b.
 * `Singularity.T1DominanceOffValue.BaseAlgebraicallyMaximal`: Volume 5, Corollary 4.5.6. The henselian monomial base `B = k(z)^h` is algebraically maximal. For a prime `p` this is the statement of `Singularity.isAlgebraicallyMaximalIn_henselization_of_isT1Setting`, but this file keeps it as a hypothesis.
@@ -75,7 +74,7 @@ So the open hypotheses are these six.
 
 ## References
 
-* The handbook, Volume 9, Section 3.55 (Proposition 3.55.3, Proposition 3.55.7, fact (M1)), Section 4.4 (Theorem 4.4.2, Theorem 4.4.4), Section 4.5 (Lemma 4.5.1, Lemmas 4.5.8, 4.5.10, 4.5.11, Proposition 4.5.12, Proposition 4.5.14, Lemma 4.5.18) and Section 4.6 (Proposition 4.6.2, Lemma 4.6.12). Volume 5, Corollary 4.5.6.
+* The handbook, Volume 9, Section 3.55 (Proposition 3.55.3, Proposition 3.55.7, fact (M1)), Section 4.4 (Theorem 4.4.2, Theorem 4.4.4), Section 4.5 (Lemma 4.5.1, Lemmas 4.5.8, 4.5.10, 4.5.11, Proposition 4.5.12, Proposition 4.5.14, Lemma 4.5.18) Section 4.6 (Proposition 4.6.2, Lemma 4.6.12) and Section 5.7 (Theorem 5.7.9). Volume 5, Corollary 4.5.6.
 -/
 
 namespace Singularity
@@ -168,22 +167,23 @@ theorem T1Remaining.localUniformizationDefectOneFinitelyGenerated [Fact p.Prime]
   localUniformizationDefectOneFinitelyGenerated_of_remaining h.atValue h.offValue h.conjugate
     h.swap
 
-/-- **The eight hypotheses of the descent from the six open hypotheses.** For a prime `p`, `TieRootObstruction` (Volume 9, Theorem 4.4.2, Steps 1, 3 and 4), `CaseOneDichotomy` and `CaseTwoOffValue` (Theorem 4.4.4, Cases 1 and 2), `BaseAlgebraicallyMaximal` (Volume 5, Corollary 4.5.6), `ConjugateApproximation` (Lemmas 4.5.8 and 4.5.11) and `SwapCoordinate` (Lemma 4.5.10) give `DescentHypotheses p r`. -/
-theorem descentHypotheses_of_open [Fact p.Prime] (hT : T1TieValue.TieRootObstruction.{u} p r)
+/-- **The eight hypotheses of the descent from the six open hypotheses.** For a prime `p`, `OddPartObstruction` (Volume 9, Theorem 5.7.9, Step 2), `CaseOneDichotomy` and `CaseTwoOffValue` (Theorem 4.4.4, Cases 1 and 2), `BaseAlgebraicallyMaximal` (Volume 5, Corollary 4.5.6), `ConjugateApproximation` (Lemmas 4.5.8 and 4.5.11) and `SwapCoordinate` (Lemma 4.5.10) give `DescentHypotheses p r`. -/
+theorem descentHypotheses_of_open [Fact p.Prime]
+    (hO : T1TieRootObstruction.OddPartObstruction.{u} p r)
     (h₁ : T1DominanceOffValue.CaseOneDichotomy.{u} p r)
     (h₂ : T1DominanceOffValue.CaseTwoOffValue.{u} p r)
     (hM : T1DominanceOffValue.BaseAlgebraicallyMaximal.{u} p r)
     (hA : ConjugateApproximation.{u} p r) (hW : SwapCoordinate.{u} p r) :
     DescentHypotheses.{u} p r :=
   descentHypotheses_of_remaining
-    (T1DominanceInputs.dominanceAtValue_of_tieValue (T1TieValue.tieValue_holds hT))
+    (T1TieRootObstruction.dominanceAtValue_of_oddPartObstruction hO)
     (T1DominanceOffValue.dominanceOffValue_of_cases hM h₁ h₂) hA hW
 
-/-- **Target T1 from the six open hypotheses.** For a prime `p`, the hypotheses `TieRootObstruction`, `CaseOneDichotomy`, `CaseTwoOffValue`, `BaseAlgebraicallyMaximal`, `ConjugateApproximation` and `SwapCoordinate` give the statement of Target T1 for the rational rank `r` (`Singularity.LocalUniformizationDefectOneFinitelyGenerated`).
+/-- **Target T1 from the six open hypotheses.** For a prime `p`, the hypotheses `OddPartObstruction`, `CaseOneDichotomy`, `CaseTwoOffValue`, `BaseAlgebraicallyMaximal`, `ConjugateApproximation` and `SwapCoordinate` give the statement of Target T1 for the rational rank `r` (`Singularity.LocalUniformizationDefectOneFinitelyGenerated`).
 
 This is not a proof of Target T1. The six hypotheses are open. They are:
 
-* `TieRootObstruction`: Volume 9, Theorem 4.4.2 of the handbook, Steps 1, 3 and 4.
+* `OddPartObstruction`: Volume 9, Theorem 5.7.9 of the handbook, Step 2, over the base `B = k(z)^h`.
 * `CaseOneDichotomy`: Volume 9, Theorem 4.4.4, the proof, Case 1 with Theorem 4.4.2.
 * `CaseTwoOffValue`: Volume 9, Theorem 4.4.4, the proof, Case 2 with Sub-cases 2a and 2b.
 * `BaseAlgebraicallyMaximal`: Volume 5, Corollary 4.5.6, for the henselian monomial base.
@@ -192,14 +192,14 @@ This is not a proof of Target T1. The six hypotheses are open. They are:
 
 All the other parts of the descent are proved. -/
 theorem localUniformizationDefectOneFinitelyGenerated_of_open [Fact p.Prime]
-    (hT : T1TieValue.TieRootObstruction.{u} p r)
+    (hO : T1TieRootObstruction.OddPartObstruction.{u} p r)
     (h₁ : T1DominanceOffValue.CaseOneDichotomy.{u} p r)
     (h₂ : T1DominanceOffValue.CaseTwoOffValue.{u} p r)
     (hM : T1DominanceOffValue.BaseAlgebraicallyMaximal.{u} p r)
     (hA : ConjugateApproximation.{u} p r) (hW : SwapCoordinate.{u} p r) :
     LocalUniformizationDefectOneFinitelyGenerated.{u} p r :=
   localUniformizationDefectOneFinitelyGenerated_of_hypotheses
-    (descentHypotheses_of_open hT h₁ h₂ hM hA hW)
+    (descentHypotheses_of_open hO h₁ h₂ hM hA hW)
 
 end Remaining
 

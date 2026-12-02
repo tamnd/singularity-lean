@@ -18,7 +18,7 @@ This file is part of the Lean proof of Target T1 (milestone S10). The file `Sing
 ## Main results
 
 * `Singularity.isAlgebraicallyMaximalWithin_of_ringEquiv`: a valued isomorphism of henselian subfields of algebraically closed fields keeps algebraic maximality (Section 3.45, fact (a)).
-* `Singularity.exists_smul_eq_of_comap_eq`: in a finite Galois extension, two valuation rings with the same intersection with the base are conjugate (Volume 5, Theorem 4.5.24).
+* `Singularity.exists_smul_eq_of_comap_eq`: in a finite Galois extension, two valuation rings with the same intersection with the base are conjugate [Kuh-book].
 * `Singularity.exists_valued_separableClosure`: if `W₁ ∩ K = W₂ ∩ K`, then the separable closure of `K` in `Ω₁` has a valued `K`-embedding into `Ω₂`.
 * `Singularity.exists_ringEquiv_henselizationOver`: the henselizations of `K` in `Ω₁` and in `Ω₂` are valued isomorphic.
 * `Singularity.isAlgebraicallyMaximalWithin_henselizationOver`: the algebraic maximality of the henselization depends only on the valuation ring of `K`.
@@ -48,8 +48,9 @@ This file is part of the Lean proof of Target T1 (milestone S10). The file `Sing
 ## References
 
 * The handbook, Volume 9, Section 3.45, fact (a); Section 3.53; Section 3.55, fact (M1) and Proposition 3.55.3.
-* The handbook, Volume 5, Corollary 4.5.6 and Theorem 4.5.24.
+* The handbook, Volume 5, Corollary 4.5.6 and Theorem 4.5.24 (a second proof of the algebraic maximality).
 * The handbook, Volume 3, Lemma 1.2.6.
+* [Kuh-book] F.-V. Kuhlmann, Valuation theory, book in preparation. The conjugacy of the extensions of a valuation to a normal extension, in step 3 of the proof.
 -/
 
 open Polynomial IntermediateField
@@ -198,7 +199,7 @@ section Conjugate
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
 
-/-- **The extensions of a valuation to a finite Galois extension are conjugate.** Let `L/K` be finite Galois and let `U₁`, `U₂` be valuation subrings of `L` with `U₁ ∩ K = U₂ ∩ K`. Then `σ U₁ = U₂` for some `σ ∈ Gal(L/K)`.
+/-- **The extensions of a valuation to a finite Galois extension are conjugate** [Kuh-book]. Let `L/K` be finite Galois and let `U₁`, `U₂` be valuation subrings of `L` with `U₁ ∩ K = U₂ ∩ K`. Then `σ U₁ = U₂` for some `σ ∈ Gal(L/K)`.
 
 Suppose not. For each `σ`, `Singularity.exists_isIntegral_sub_one_of_ne` gives `a_σ` integral over `A = U₁ ∩ K` with `a_σ ≡ 1` for `σ U₁` and `a_σ ≡ 0` for `U₂`. Let `b = 1 - ∏_σ (1 - a_σ)`. Then `b ≡ 0` for `U₂`, and `τ b ≡ 1` for `U₁` and each `τ`. The norm of `b` then has value `1` for `U₁` and value less than `1` for `U₂`. This is not possible, since `U₁ ∩ K = U₂ ∩ K`. -/
 theorem exists_smul_eq_of_comap_eq (U₁ U₂ : ValuationSubring L)
@@ -306,7 +307,7 @@ theorem isValuedLift_union (c : Set (Lifts K Ω₁ Ω₂)) (hc : IsChain (· ≤
   rw [e]
   exact hv i.1 i.2 ⟨y, hi⟩
 
-/-- **A valued lift extends to a separable element** (Volume 5, Theorem 4.5.24 of the handbook, in the form of the conjugacy of extensions). Let `φ` be a valued lift and let `α ∈ Ω₁` be separable over `K` and outside the domain `E` of `φ`. Let `L` be the splitting field over `E` of the minimal polynomial of `α`. Extend `φ` to some `ψ₀ : L → Ω₂`. The valuation rings `W₁ ∩ L` and `ψ₀⁻¹ W₂` have the same intersection with `E`, so they are conjugate by some `σ ∈ Gal(L/E)` (`Singularity.exists_smul_eq_of_comap_eq`). Then `ψ₀ ∘ σ` is a valued lift with domain `L`. -/
+/-- **A valued lift extends to a separable element** (the conjugacy of the extensions of a valuation to a normal extension, [Kuh-book]). Let `φ` be a valued lift and let `α ∈ Ω₁` be separable over `K` and outside the domain `E` of `φ`. Let `L` be the splitting field over `E` of the minimal polynomial of `α`. Extend `φ` to some `ψ₀ : L → Ω₂`. The valuation rings `W₁ ∩ L` and `ψ₀⁻¹ W₂` have the same intersection with `E`, so they are conjugate by some `σ ∈ Gal(L/E)` (`Singularity.exists_smul_eq_of_comap_eq`). Then `ψ₀ ∘ σ` is a valued lift with domain `L`. -/
 theorem exists_isValuedLift_gt (φ : Lifts K Ω₁ Ω₂) (hφ : IsValuedLift W₁ W₂ φ) {α : Ω₁}
     (hα : IsSeparable K α) (hαφ : α ∉ φ.carrier) :
     ∃ φ' : Lifts K Ω₁ Ω₂, φ < φ' ∧ IsValuedLift W₁ W₂ φ' := by
@@ -368,7 +369,7 @@ section Henselization
 variable {K Ω₁ Ω₂ : Type*} [Field K] [Field Ω₁] [Field Ω₂] [Algebra K Ω₁] [Algebra K Ω₂]
   [IsAlgClosed Ω₁] [IsAlgClosed Ω₂] (W₁ : ValuationSubring Ω₁) (W₂ : ValuationSubring Ω₂)
 
-/-- **The henselizations of a field with two embeddings are valued isomorphic** (Volume 9, Section 3.45, fact (a), and Volume 5, Theorem 4.5.24 of the handbook). Let `K` embed into algebraically closed fields `Ω₁` and `Ω₂` with `W₁ ∩ K = W₂ ∩ K`. Let `H₁` and `H₂` be the henselizations of `K` in `Ω₁` and `Ω₂`. Then there is an isomorphism `H₁ ≃ H₂` with `φ y ∈ W₂` if and only if `y ∈ W₁`.
+/-- **The henselizations of a field with two embeddings are valued isomorphic** (Volume 9, Section 3.45, fact (a) of the handbook, with the conjugacy of extensions [Kuh-book]). Let `K` embed into algebraically closed fields `Ω₁` and `Ω₂` with `W₁ ∩ K = W₂ ∩ K`. Let `H₁` and `H₂` be the henselizations of `K` in `Ω₁` and `Ω₂`. Then there is an isomorphism `H₁ ≃ H₂` with `φ y ∈ W₂` if and only if `y ∈ W₁`.
 
 Let `χ` be the restriction to `H₁` of a valued embedding of the separable closure (`Singularity.exists_valued_separableClosure`). Its image `I` is henselian, so `H₂ ⊆ I`. The inverse image `J ⊆ H₁` of `H₂` is henselian, so `H₁ ⊆ J`. Thus `I = H₂`. -/
 theorem exists_ringEquiv_henselizationOver
