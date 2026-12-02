@@ -575,7 +575,6 @@ import Singularity.Valuation.T1SubCaseTwoB
 import Singularity.Valuation.T1Final
 import Singularity.Valuation.T1CaseOneIrrational
 import Singularity.Valuation.T1CutKernels
-import Singularity.Valuation.T1CaseOneOddDominant
 import Singularity.Valuation.T2TieObstruction
 import Singularity.Valuation.T2UnionBase
 import Singularity.Valuation.T2CoherentMonomials
@@ -586,6 +585,7 @@ import Singularity.Valuation.T2Perturbation
 import Singularity.Valuation.T2DefectStep
 import Singularity.Valuation.T2CaseOneRational
 import Singularity.Valuation.T2GoodCentreCut
+import Singularity.Valuation.T1CaseOneOddDominant
 import Singularity.Valuation.T2Dominance
 import Singularity.Valuation.T2DominanceAtValue
 import Singularity.Valuation.T2UnionPerturbation

@@ -13584,18 +13584,30 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. CaseOneDichotomy gives the hypothesis T2Assembly.DefectStep. CaseOneDichotomy is not proved, and Target T2 is not proved.'
-    - name: Singularity.T1CaseOneOddDominant.GoodCentreExists
+    - name: Singularity.T1CaseOneOddDominant.CutValueConstant
       kind: statement
       status: open
-      note: 'Volume IX, Definition 4.3.10 with Corollary 4.3.11 (3) of the handbook, for Target T1. In the irrational case, for each g in B[X] with g(theta_0) = wp(theta) - wp(s), some centre a in B is farther from theta_0 than some point of B, and the nonzero values w(b_q) w(theta_0 - a)^q of the Frobenius reduced coefficients of g at a are pairwise different. A named hypothesis. It is not proved.'
-    - name: Singularity.T1CaseOneOddDominant.ComponentDistanceBound
+      note: 'Volume IX, Corollary 4.2.24 of the handbook in cut form, for Target T1. In the irrational case, the value of each nonzero polynomial G in B[X] is constant and nonzero near theta_0: some U not 0 and some a_0 in B have w(G(a)) = U for each a in B with w(theta_0 - a) <= w(theta_0 - a_0). This is the input hval of T2GoodCentreCut for the base B. A named hypothesis. It is not proved.'
+    - name: Singularity.T1CaseOneOddDominant.RadicalComponentDistance
       kind: statement
       status: open
-      note: 'Volume IX, Corollary 4.3.11 (5) of the handbook, for Target T1. In the irrational case, let g = F + wp(sum_a y^a R_a) with M(F) = {1} in the cut form and 1 < w(F''(theta_0)) w(theta_0 - b) for each b in B. Then each component y^a R_a with a not 0 has the bound hCw of kernel 11. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Lemmas A3.15 and A3.16 with Corollary 4.3.11 (1) of the handbook, for Target T1. In the irrational case, let g(theta_0) = wp(theta) - wp(s), y_i^(p^n) = z_i, K_E = B(y), and g = F + wp(sum_a y^a R_a) with R_a in B[X] and F in K_E[X]. If 1 < rho and some w(F(theta_0) - c) with c in K_E is less than rho^p, then for each component y^a R_a with a not 0 some w(C_a(theta_0) - e) with e in K_E is less than rho. This is the input hcomp of T2GoodCentreCut with E = K_E. A named hypothesis. It is not proved.'
+    - name: Singularity.T1CaseOneOddDominant.CutTaylorBound
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.2.26 of the handbook, the lower half, in cut form, for Target T1. In the irrational case, for G in K_E[X] and e in K_E some a_3 in B has w(G^[i](theta_0)) w(theta_0 - a_3)^i < w(G(theta_0) - e) for each 1 <= i <= deg G. This is the input hadm of T2GoodCentreCut with E = K_E. A named hypothesis. It is not proved.'
     - name: Singularity.T1CaseOneOddDominant.IsCutGoodCentre
       kind: definition
       status: proved
       note: 'Part of the proof of Target T1, Volume IX, Definition 4.3.10 of the handbook. The nonzero values w(b_q) w(t - a)^q of the Frobenius reduced coefficients of f at the centre a are pairwise different.'
+    - name: Singularity.T1CaseOneOddDominant.frobeniusInvariant_map
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The invariant polynomials G_q of the Frobenius reduction commute with a field homomorphism.'
+    - name: Singularity.T1CaseOneOddDominant.exists_isCutGoodCentre_of_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Definition 4.3.10 with Corollary 4.3.11 (3) of the handbook. For K in L, a cut of distance type and the values of the polynomials over K constant near t (Corollary 4.2.24 in cut form), each f in K[X] has a good centre in the cut form, with the p-th roots in L.'
     - name: Singularity.T1CaseOneOddDominant.exists_near_of_forall
       kind: theorem
       status: proved
@@ -13607,16 +13619,16 @@ status:
     - name: Singularity.T1CaseOneOddDominant.exists_isCutLinearlyDominant_of_goodCentre
       kind: theorem
       status: proved
-      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1, for lambda not in QGamma. With a good centre and the component bound for g_0, some c in L and f^0 in B[X] have f^0(theta_0) = wp(theta - c) and M(f^0) = {1} in the cut form. The proof uses kernels 10 and 11 with cut weights over the radical base.'
-    - name: Singularity.T1CaseOneOddDominant.oddDominantRepresentative_of_goodCentreExists
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1, for lambda not in QGamma. With a good centre for g_0 and the inputs hcomp and hadm over K_E, some c in L and f^0 in B[X] have f^0(theta_0) = wp(theta - c) and M(f^0) = {1} in the cut form. The proof uses kernels 10 and 11 with cut weights over the radical base.'
+    - name: Singularity.T1CaseOneOddDominant.oddDominantRepresentative_of_cutValueConstant
       kind: theorem
       status: proved
-      note: 'Part of the proof of Target T1. GoodCentreExists and ComponentDistanceBound give T1CaseOneIrrational.OddDominantRepresentative, with J = 1. The two hypotheses are not proved.'
-    - name: Singularity.T1CaseOneOddDominant.caseOneIrrational_of_goodCentreExists
+      note: 'Part of the proof of Target T1. CutValueConstant, RadicalComponentDistance and CutTaylorBound give T1CaseOneIrrational.OddDominantRepresentative, with J = 1. The three hypotheses are not proved.'
+    - name: Singularity.T1CaseOneOddDominant.caseOneIrrational_of_cutValueConstant
       kind: theorem
       status: proved
-      note: 'Part of the proof of Target T1. GoodCentreExists and ComponentDistanceBound give T1CaseOne.CaseOneIrrational. The two hypotheses are not proved.'
-    - name: Singularity.T1CaseOneOddDominant.localUniformizationDefectOneFinitelyGenerated_of_goodCentreExists
+      note: 'Part of the proof of Target T1. CutValueConstant, RadicalComponentDistance and CutTaylorBound give T1CaseOne.CaseOneIrrational. The three hypotheses are not proved.'
+    - name: Singularity.T1CaseOneOddDominant.localUniformizationDefectOneFinitelyGenerated_of_cutValueConstant
       kind: theorem
       status: proved
-      note: 'Part of the proof of Target T1. For a prime p, GoodCentreExists, ComponentDistanceBound and CaseOneRational give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the three hypotheses are not proved.'
+      note: 'Part of the proof of Target T1. For a prime p, CutValueConstant, RadicalComponentDistance, CutTaylorBound and CaseOneRational give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the four hypotheses are not proved.'

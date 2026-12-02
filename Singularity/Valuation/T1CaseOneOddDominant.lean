@@ -4,13 +4,14 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T1CaseOneIrrational
 import Singularity.Valuation.T1CutKernels
+import Singularity.Valuation.T2GoodCentreCut
 import Singularity.Valuation.T1GradedSum
 import Singularity.Valuation.T1DominanceInputs
 
 /-!
 # The irrational case of Case 1 for Target T1: the representative `f^0`
 
-This file is part of the Lean proof of Target T1 (milestone S10, issue #509). It reduces the hypothesis `Singularity.T1CaseOneIrrational.OddDominantRepresentative` (Volume 9, Theorem 4.4.4 of the handbook, the proof, Case 1, when the distance `λ` is not in `QΓ`) to two named hypotheses: the good centre (Definition 4.3.10 with Corollary 4.3.11 (3)) and the component bound (Corollary 4.3.11 (5)). Then it gives `Singularity.T1CaseOne.CaseOneIrrational` from these two hypotheses.
+This file is part of the Lean proof of Target T1 (milestone S10, issue #509). It reduces the hypothesis `Singularity.T1CaseOneIrrational.OddDominantRepresentative` (Volume 9, Theorem 4.4.4 of the handbook, the proof, Case 1, when the distance `λ` is not in `QΓ`) to three named hypotheses: the values near `θ₀` (Corollary 4.2.24 in cut form), the distance of a component (Lemmas A3.15 and A3.16) and the Taylor weights near `θ₀` (Lemma 4.2.26, the lower half). Then it gives `Singularity.T1CaseOne.CaseOneIrrational` from these three hypotheses. The kernel inputs come from `Singularity/Valuation/T2GoodCentreCut.lean`.
 
 ## The setting
 
@@ -18,39 +19,41 @@ Let `B = k(z)^h` be the henselian monomial base in an algebraically closed field
 
 ## The proof
 
-1. A good centre `a ∈ B` of `g₀` is farther from `θ₀` than some point of `B`, and the nonzero values `w(b_q) * w(θ₀ - a) ^ q` of the Frobenius reduced coefficients `b_q` of `g₀` at `a` are pairwise different (the named hypothesis `GoodCentreExists`). The `p`-th roots of the Taylor coefficients of `g₀` at `a` lie in `K_E`, because `B` has the graded `p`-basis of the monomials in `z`.
+1. A good centre `a ∈ B` of `g₀` is farther from `θ₀` than some point of `B`, and the nonzero values `w(b_q) * w(θ₀ - a) ^ q` of the Frobenius reduced coefficients `b_q` of `g₀` at `a` are pairwise different (`exists_isCutGoodCentre_of_cut`, from the named hypothesis `CutValueConstant`). The `p`-th roots of the Taylor coefficients of `g₀` at `a` lie in `K_E`, because `B` has the graded `p`-basis of the monomials in `z`.
 2. Lemma A3.6 over `K_E`: `w(℘(θ) - ℘(x) - e) ≥ 1` for each `x ∈ L(y)` and `e ∈ K_E`. It uses the algebraic maximality of `K_E` (Lemma 4.2.30 (1)) and Hensel's lemma in `L(y)`.
 3. By step 2, no `g₀ - ℘(r)` with `r ∈ K_E[X]` is a constant. So some reduced coefficient is nonzero (`Singularity.exists_frobeniusReducedCoeff_ne_zero`). Kernel 10 with cut weights (`Singularity.exists_frobeniusReduction_isCutLinearlyDominant`) gives `r ∈ K_E[X]` such that `F = g₀ - ℘(r)` has `M(F) = {1}` in the cut form.
 4. Fact (F2) for `F`: `1 < w(F'(θ₀)) w(θ₀ - b)` for each `b ∈ B`. Otherwise take a point `b₁ ∈ B` nearer to `θ₀` than `b` and than the points of the cut form of `M(F) = {1}`. Each term of the Taylor expansion of `F(b₁) - F(θ₀)` at `θ₀` has a value less than `1`. But `F(θ₀) - F(b₁) = ℘(θ) - ℘(s₀ + r(θ₀)) - F(b₁)` with `F(b₁) ∈ K_E`, and step 2 gives a value of at least `1` (`one_lt_endpointWeight_of_cut`).
 5. Each coefficient of `r` is a sum `∑_a c_a y ^ a` with `c_a ∈ B` (`Singularity.exists_sum_algebraMap_mul_prod`). So `r = ∑_a y ^ a R_a` with `R_a ∈ B[X]`. Let `f^0 = g₀ - ℘(R_0) ∈ B[X]` and `c = s₀ + R_0(θ₀) ∈ L`. Then `f^0(θ₀) = ℘(θ - c)` and `f^0 = F + ∑_{a ≠ 0} ℘(y ^ a R_a)`.
-6. The component bound (the named hypothesis `ComponentDistanceBound`) gives the hypothesis `hCw` of kernel 11 for the components `y ^ a R_a` with `a ≠ 0`. Kernel 11 with cut weights (`Singularity.isCutLinearlyDominant_of_negativeDescent`) gives `M(f^0) = {1}` in the cut form. This is the first alternative `J = 1` of `OddDominantRepresentative` (`Singularity.IsCutLinearlyDominant.exists_oddDominant`).
+6. The component bound (`Singularity.forall_endpointWeight_pow_le_of_componentDistance`, from the named hypotheses `RadicalComponentDistance` and `CutTaylorBound`) gives the hypothesis `hCw` of kernel 11 for the components `y ^ a R_a` with `a ≠ 0`. Kernel 11 with cut weights (`Singularity.isCutLinearlyDominant_of_negativeDescent_of_componentDistance`) gives `M(f^0) = {1}` in the cut form. This is the first alternative `J = 1` of `OddDominantRepresentative` (`Singularity.IsCutLinearlyDominant.exists_oddDominant`).
 
 ## Main definitions
 
 * `IsCutGoodCentre p w t f a`: the nonzero values `w(b_q) * w(t - a) ^ q` of the Frobenius reduced coefficients `b_q` of `f` at `a` are pairwise different. This is the condition of Definition 4.3.10 of the handbook.
 * `radicalComponent y R a`: the component `y ^ a R_a` of a polynomial over the radical base.
-* `GoodCentreExists p r`: Definition 4.3.10 with Corollary 4.3.11 (3). A named hypothesis.
-* `ComponentDistanceBound p r`: Corollary 4.3.11 (5). A named hypothesis.
+* `CutValueConstant p r`: Corollary 4.2.24 in cut form, for the base `B`. A named hypothesis.
+* `RadicalComponentDistance p r`: Lemmas A3.15 and A3.16 with Corollary 4.3.11 (1), for the radical base `K_E`. A named hypothesis.
+* `CutTaylorBound p r`: Lemma 4.2.26, the lower half, in cut form, for the radical base `K_E`. A named hypothesis.
 
 ## Main results
 
 * `exists_near_of_forall`: for a cut with no minimum, finitely many properties that hold near `t` hold together at a point nearer to `t` than a given point.
 * `one_lt_endpointWeight_of_cut`: fact (F2) in the cut form, from `M(F) = {1}` and `w(F(t) - F(b)) ≥ 1`.
 * `frobeniusReducedCoeff_map`, `IsCutGoodCentre.frobeniusReducedCoeff_ne`: the good centre over `Ω` gives the hypothesis `hdist` of kernel 10 over a subfield.
+* `frobeniusInvariant_map`, `exists_isCutGoodCentre_of_cut`: a good centre from the values near `t` (Definition 4.3.10 with Corollary 4.3.11 (3)), for a general field `K ⊆ L` with the `p`-th roots in `L`.
 * `exists_isCutLinearlyDominant_of_goodCentre`: steps 1 to 6 for one representative `g₀`.
-* `oddDominantRepresentative_of_goodCentreExists`: `GoodCentreExists p r` and `ComponentDistanceBound p r` imply `OddDominantRepresentative p r`.
-* `caseOneIrrational_of_goodCentreExists`: they imply `Singularity.T1CaseOne.CaseOneIrrational p r`.
-* `localUniformizationDefectOneFinitelyGenerated_of_goodCentreExists`: for a prime `p`, they and `Singularity.T1CaseOne.CaseOneRational p r` give the statement of Target T1.
+* `oddDominantRepresentative_of_cutValueConstant`: `CutValueConstant p r`, `RadicalComponentDistance p r` and `CutTaylorBound p r` imply `OddDominantRepresentative p r`.
+* `caseOneIrrational_of_cutValueConstant`: they imply `Singularity.T1CaseOne.CaseOneIrrational p r`.
+* `localUniformizationDefectOneFinitelyGenerated_of_cutValueConstant`: for a prime `p`, they and `Singularity.T1CaseOne.CaseOneRational p r` give the statement of Target T1.
 
 ## What is not proved
 
-* `GoodCentreExists` and `ComponentDistanceBound` are not proved. The file `Singularity/Valuation/T2GoodCentreCut.lean` gives a good centre from the cut form of Corollary 4.2.24 (`Singularity.exists_goodCentre_of_cut`), and the bound `hCw` from the cut form of Lemmas A3.15, A3.16 and 4.2.26 (`Singularity.forall_endpointWeight_pow_le_of_componentDistance_range`). These inputs are not proved here for the base `B`.
+* `CutValueConstant`, `RadicalComponentDistance` and `CutTaylorBound` are not proved. They are the hypotheses `hval`, `hcomp` and `hadm` of `Singularity/Valuation/T2GoodCentreCut.lean`, in the setting of Target T1. The setting of `K_E`, its graded `p`-basis and the value grading are not built here.
 * `CaseOneRational` is not proved.
 * Target T1 of the milestone S10 is not proved. Local uniformization in characteristic `p` in dimension 4 or more is open. This file does not prove it.
 
 ## References
 
-* The handbook, Volume 9, Theorem 4.4.4, the proof, Case 1, Section 4.3 (Lemma 4.3.9, Definition 4.3.10, Proposition 4.3.10, Corollary 4.3.11), Lemmas 4.2.19, 4.2.29 and 4.2.30, and Lemma A3.6.
+* The handbook, Volume 9, Theorem 4.4.4, the proof, Case 1, Section 4.3 (Lemma 4.3.9, Definition 4.3.10, Proposition 4.3.10, Corollary 4.3.11), Corollary 4.2.24, Lemmas 4.2.19, 4.2.26, 4.2.29 and 4.2.30, and Lemmas A3.6, A3.15 and A3.16.
 -/
 
 open Polynomial IntermediateField Finset
@@ -176,6 +179,77 @@ theorem IsCutGoodCentre.frobeniusReducedCoeff_ne {K : Type*} [Field K] [Algebra 
     (hne n h0) (hne n' h0')
   rwa [frobeniusReducedCoeff_map, frobeniusReducedCoeff_map] at h'
 
+/-- The invariant polynomials `G_q` commute with a field homomorphism. -/
+theorem frobeniusInvariant_map {K : Type*} [Field K] (p : ℕ) (φ : K →+* L) (f : K[X])
+    (E q : ℕ) : frobeniusInvariant p (f.map φ) E q = (frobeniusInvariant p f E q).map φ := by
+  simp only [frobeniusInvariant, natDegree_map, Polynomial.map_sum, Polynomial.map_pow,
+    hasseDeriv_map]
+
+/-- **A good centre from the values near `t`** (Volume 9, Definition 4.3.10 with Corollary 4.3.11 (3)). Let `K ⊆ L`, let the cut of the image of `A ⊆ K` be of distance type, and let the value of each nonzero polynomial over `K` be constant and nonzero near `t` (`hval`, Corollary 4.2.24 in cut form). Then each `f ∈ K[X]` has a good centre `a ∈ A` in the cut form, and some point of the image of `A` is nearer to `t` than `a`. The `p`-th roots of the Taylor coefficients can lie in `L` and not in `K`. The proof is the argument of `Singularity.exists_goodCentre_of_cut` for the values `w (b_q) ^ (p ^ E) = w (G_q(a))`. -/
+theorem exists_isCutGoodCentre_of_cut {K : Type*} [Field K] [Algebra K L] {p : ℕ}
+    [Fact p.Prime] [CharP L p] {w : Valuation L Γ₀} {t : L} {A : Set K}
+    (hcut : IsDistanceCut w t (algebraMap K L '' A))
+    (hval : ∀ G : K[X], G ≠ 0 → ∃ U ≠ 0,
+      CutEventually w t (algebraMap K L) A fun a => w (algebraMap K L (G.eval a)) = U)
+    (f : K[X]) :
+    ∃ a ∈ A, (∃ c ∈ algebraMap K L '' A, w (t - c) < w (t - algebraMap K L a)) ∧
+      IsCutGoodCentre p w t (f.map (algebraMap K L)) (algebraMap K L a) := by
+  classical
+  have hA : A.Nonempty := by
+    obtain ⟨_, a, ha, -⟩ := hcut.nonempty
+    exact ⟨a, ha⟩
+  have hmin : ∀ a₀ ∈ A, ∃ a ∈ A, w (t - algebraMap K L a) < w (t - algebraMap K L a₀) := by
+    intro a₀ ha₀
+    obtain ⟨_, ⟨a, ha, rfl⟩, hlt⟩ := hcut.exists_lt _ (Set.mem_image_of_mem _ ha₀)
+    exact ⟨a, ha, hlt⟩
+  have hx0 : ∀ a ∈ A, w (t - algebraMap K L a) ≠ 0 := fun a ha =>
+    hcut.ne_zero (Set.mem_image_of_mem _ ha)
+  obtain ⟨N, hN⟩ : ∃ N : ℕ, N = p ^ f.natDegree := ⟨_, rfl⟩
+  have hN0 : N ≠ 0 := hN ▸ pow_ne_zero _ (Fact.out : p.Prime).ne_zero
+  obtain ⟨u, hu⟩ : ∃ u : ℕ → K → Γ₀,
+      u = fun q a => w (algebraMap K L ((frobeniusInvariant p f f.natDegree q).eval a)) :=
+    ⟨_, rfl⟩
+  have hU : ∀ q, ∃ U : Γ₀, CutEventually w t (algebraMap K L) A fun a => u q a = U := by
+    intro q
+    by_cases hG : frobeniusInvariant p f f.natDegree q = 0
+    · exact ⟨0, CutEventually.of_forall hA fun a _ => by simp only [hu, hG, eval_zero, map_zero]⟩
+    · obtain ⟨U, -, h⟩ := hval _ hG
+      exact ⟨U, by rw [hu]; exact h⟩
+  have hdist : CutEventually w t (algebraMap K L) A fun a =>
+      ∀ q ∈ (Icc 1 f.natDegree).image (fun k => ordCompl[p] k),
+        ∀ q' ∈ (Icc 1 f.natDegree).image (fun k => ordCompl[p] k), q ≠ q' →
+          u q a ≠ 0 → u q' a ≠ 0 →
+            u q a * w (t - algebraMap K L a) ^ (q * N) ≠
+              u q' a * w (t - algebraMap K L a) ^ (q' * N) := by
+    refine CutEventually.forall_finset hA _ fun q _ =>
+      CutEventually.forall_finset hA _ fun q' _ => ?_
+    by_cases hqq : q = q'
+    · exact CutEventually.of_forall hA fun a _ h => absurd hqq h
+    obtain ⟨U, hU1⟩ := hU q
+    obtain ⟨U', hU2⟩ := hU q'
+    exact (CutEventually.mul_pow_ne hmin hx0 hU1 hU2
+      fun h => hqq (Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero hN0) h)).mono
+        fun _ _ h _ => h
+  obtain ⟨a, ha, h⟩ := hdist.exists
+  obtain ⟨c, hc, hlt⟩ := hcut.exists_lt _ (Set.mem_image_of_mem _ ha)
+  refine ⟨a, ha, ⟨c, hc, hlt⟩, fun s hs0 hs n hn n' hn' hnn h0 h0' heq => ?_⟩
+  have hdeg : (f.map (algebraMap K L)).natDegree = f.natDegree := natDegree_map _
+  have hpow : ∀ m, w (frobeniusReducedCoeff p (f.map (algebraMap K L)) s m) ^ N = u m a := by
+    intro m
+    have hE : ∀ k ∈ Icc 1 (f.map (algebraMap K L)).natDegree,
+        k.factorization p ≤ f.natDegree := by
+      rw [hdeg]
+      exact factorization_le_natDegree f
+    rw [hN, ← map_pow, frobeniusReducedCoeff_pow_eq _ s _ hs0 hs hE m, frobeniusInvariant_map,
+      eval_map, eval₂_hom, hu]
+  rw [hdeg] at hn hn'
+  refine h n hn n' hn' hnn ?_ ?_ ?_
+  · rw [← hpow]
+    exact pow_ne_zero _ ((Valuation.ne_zero_iff w).2 h0)
+  · rw [← hpow]
+    exact pow_ne_zero _ ((Valuation.ne_zero_iff w).2 h0')
+  · rw [← hpow, ← hpow, pow_mul, pow_mul, ← mul_pow, ← mul_pow, heq]
+
 end GoodCentre
 
 /-! ### The components over the radical base -/
@@ -189,25 +263,24 @@ noncomputable def radicalComponent {B Ω : Type*} [CommRing B] [CommRing Ω] [Al
 
 section Hypotheses
 
-/-- **The good centre** (Volume 9, Definition 4.3.10 with Corollary 4.3.11 (3)). This is a named hypothesis. It is not proved. In the irrational case, let `s ∈ L` and `g ∈ B[X]` with `g(θ₀) = ℘(θ) - ℘(s)`. Then some `a ∈ B` is a good centre of `g` in the cut form (`IsCutGoodCentre`), and some `c ∈ B` is nearer to `θ₀` than `a`. -/
-def GoodCentreExists (p r : ℕ) : Prop :=
+/-- **The values near `θ₀`** (Volume 9, Corollary 4.2.24 in cut form). This is a named hypothesis. It is not proved. In the irrational case, the value of each nonzero polynomial `G ∈ B[X]` is constant and nonzero near `θ₀`: some `U ≠ 0` and some `a₀ ∈ B` have `w(G(a)) = U` for each `a ∈ B` with `w(θ₀ - a) ≤ w(θ₀ - a₀)`. This is the hypothesis `hval` of `Singularity.exists_goodCentre_of_cut` for the base `B`. -/
+def CutValueConstant (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
     (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K] (W : ValuationSubring Ω),
-    IsT1Setting r k K Ω V W → ∀ (z : Fin r → Ω) (L : IntermediateField k Ω) (θ₀ θ : Ω),
-      HasFreeValues W z → IsCoordinate k W z L θ₀ → IsDefectStep p k W L θ →
+    IsT1Setting r k K Ω V W → ∀ (z : Fin r → Ω) (L : IntermediateField k Ω) (θ₀ : Ω),
+      HasFreeValues W z → IsCoordinate k W z L θ₀ →
         (∀ ℓ : W.ValueGroup,
           ¬ IsGLB (Set.range fun b : henselization W.valuation (adjoin k (Set.range z)) =>
             W.valuation (θ₀ - algebraMap _ Ω b)) ℓ) →
-        ∀ s ∈ L, ∀ g : (henselization W.valuation (adjoin k (Set.range z)))[X],
-          aeval θ₀ g = (θ ^ p - θ) - (s ^ p - s) →
-            ∃ a : henselization W.valuation (adjoin k (Set.range z)),
-              (∃ c : henselization W.valuation (adjoin k (Set.range z)),
-                W.valuation (θ₀ - algebraMap _ Ω c) < W.valuation (θ₀ - algebraMap _ Ω a)) ∧
-              IsCutGoodCentre p W.valuation θ₀ (g.map (algebraMap _ Ω)) (algebraMap _ Ω a)
+        ∀ G : (henselization W.valuation (adjoin k (Set.range z)))[X], G ≠ 0 →
+          ∃ U ≠ 0, CutEventually W.valuation θ₀
+            (algebraMap (henselization W.valuation (adjoin k (Set.range z))) Ω) Set.univ
+            fun a => W.valuation
+              (algebraMap (henselization W.valuation (adjoin k (Set.range z))) Ω (G.eval a)) = U
 
-/-- **The component bound** (Volume 9, Corollary 4.3.11 (5)). This is a named hypothesis. It is not proved. In the irrational case, let `s ∈ L` and `g ∈ B[X]` with `g(θ₀) = ℘(θ) - ℘(s)`, and let `y_i ^ (p ^ n) = z_i`. Let `g = F + ℘(∑_a y ^ a R_a)` with `R_a ∈ B[X]` and `F ∈ Ω[X]`, let `M(F) = {1}` in the cut form, and let `1 < w(F'(θ₀)) w(θ₀ - b)` for each `b ∈ B`. Then each component `C_a = y ^ a R_a` with `a ≠ 0` has the bound `hCw` of kernel 11 (`Singularity.isCutLinearlyDominant_of_negativeDescent`): for each `j ≥ 1` and each `b ∈ B` some `b₁ ∈ B` has `(w(C_a^[j](θ₀)) w(θ₀ - b₁) ^ j) ^ p ≤ w(F'(θ₀)) w(θ₀ - b)`. -/
-def ComponentDistanceBound (p r : ℕ) : Prop :=
+/-- **The distance of a component** (Volume 9, Lemmas A3.15 and A3.16, with Corollary 4.3.11 (1)). This is a named hypothesis. It is not proved. In the irrational case, let `s ∈ L` and `g ∈ B[X]` with `g(θ₀) = ℘(θ) - ℘(s)`, let `y_i ^ (p ^ n) = z_i`, and let `K_E = B(y)`. Let `g = F + ℘(∑_a y ^ a R_a)` with `R_a ∈ B[X]` and `F ∈ K_E[X]`. Let `1 < ρ`, and let some `w(F(θ₀) - c)` with `c ∈ K_E` be less than `ρ ^ p`. Then for each component `C_a = y ^ a R_a` with `a ≠ 0`, some `w(C_a(θ₀) - e)` with `e ∈ K_E` is less than `ρ`. This is the hypothesis `hcomp` of `Singularity.isCutLinearlyDominant_of_negativeDescent_of_componentDistance` with `E = K_E`. It has the form of the conclusion of `Singularity.exists_valuation_aeval_sub_lt_of_artinSchreier`. -/
+def RadicalComponentDistance (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
     (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K] (W : ValuationSubring Ω),
@@ -221,20 +294,33 @@ def ComponentDistanceBound (p r : ℕ) : Prop :=
           ∀ (n : ℕ) (y : Fin r → Ω), (∀ i, y i ^ p ^ n = z i) →
           ∀ (R : (Fin r → Fin (p ^ n)) →
               (henselization W.valuation (adjoin k (Set.range z)))[X]) (F : Polynomial Ω),
+            (∀ j, F.coeff j ∈ henselization W.valuation (adjoin k (Set.range z)) ⊔
+              adjoin k (Set.range y)) →
             g.map (algebraMap _ Ω) =
               F + ((∑ a, radicalComponent y R a) ^ p - ∑ a, radicalComponent y R a) →
-            IsCutLinearlyDominant W.valuation θ₀
-              (Set.range (algebraMap (henselization W.valuation (adjoin k (Set.range z))) Ω)) F →
-            (∀ b ∈ Set.range (algebraMap (henselization W.valuation (adjoin k (Set.range z))) Ω),
-              1 < endpointWeight W.valuation θ₀ (W.valuation (θ₀ - b)) F 1) →
-            ∀ a : Fin r → Fin (p ^ n), (∃ l, (a l : ℕ) ≠ 0) → ∀ j, 1 ≤ j →
-              ∀ b ∈ Set.range (algebraMap (henselization W.valuation (adjoin k (Set.range z))) Ω),
-                ∃ b₁ ∈ Set.range
-                    (algebraMap (henselization W.valuation (adjoin k (Set.range z))) Ω),
-                  endpointWeight W.valuation θ₀ (W.valuation (θ₀ - b₁)) (radicalComponent y R a)
-                      j ^ p ≤
-                    endpointWeight W.valuation θ₀ (W.valuation (θ₀ - b)) F 1
+            ∀ a : Fin r → Fin (p ^ n), (∃ l, (a l : ℕ) ≠ 0) → ∀ ρ : W.ValueGroup, 1 < ρ →
+              (∃ c ∈ henselization W.valuation (adjoin k (Set.range z)) ⊔ adjoin k (Set.range y),
+                W.valuation (F.eval θ₀ - c) < ρ ^ p) →
+              ∃ e ∈ henselization W.valuation (adjoin k (Set.range z)) ⊔ adjoin k (Set.range y),
+                W.valuation ((radicalComponent y R a).eval θ₀ - e) < ρ
 
+/-- **The Taylor weights near `θ₀`** (Volume 9, Lemma 4.2.26, the lower half, in cut form). This is a named hypothesis. It is not proved. In the irrational case, let `y_i ^ (p ^ n) = z_i` and `K_E = B(y)`. Let `G ∈ K_E[X]` and `e ∈ K_E`. Then some `a₃ ∈ B` has `w(G^[i](θ₀)) w(θ₀ - a₃) ^ i < w(G(θ₀) - e)` for each `1 ≤ i ≤ deg G`. This is the hypothesis `hadm` of `Singularity.isCutLinearlyDominant_of_negativeDescent_of_componentDistance` with `E = K_E`. -/
+def CutTaylorBound (p r : ℕ) : Prop :=
+  ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
+    [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
+    (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K] (W : ValuationSubring Ω),
+    IsT1Setting r k K Ω V W → ∀ (z : Fin r → Ω) (L : IntermediateField k Ω) (θ₀ : Ω),
+      HasFreeValues W z → IsCoordinate k W z L θ₀ →
+        (∀ ℓ : W.ValueGroup,
+          ¬ IsGLB (Set.range fun b : henselization W.valuation (adjoin k (Set.range z)) =>
+            W.valuation (θ₀ - algebraMap _ Ω b)) ℓ) →
+        ∀ (n : ℕ) (y : Fin r → Ω), (∀ i, y i ^ p ^ n = z i) → ∀ G : Polynomial Ω,
+          (∀ j, G.coeff j ∈ henselization W.valuation (adjoin k (Set.range z)) ⊔
+            adjoin k (Set.range y)) →
+          ∀ e ∈ henselization W.valuation (adjoin k (Set.range z)) ⊔ adjoin k (Set.range y),
+            ∃ a₃ ∈ Set.range (algebraMap (henselization W.valuation (adjoin k (Set.range z))) Ω),
+              ∀ i ∈ Icc 1 G.natDegree, W.valuation ((hasseDeriv i G).eval θ₀) *
+                W.valuation (θ₀ - a₃) ^ i < W.valuation (G.eval θ₀ - e)
 end Hypotheses
 
 /-! ### The representative `f^0` -/
@@ -242,7 +328,7 @@ end Hypotheses
 section Core
 
 set_option maxHeartbeats 1600000 in
-/-- **Steps 1 to 6 for one representative.** Let `θ₀` be a coordinate of `L` over `B = k(z)^h`, let `L(θ)/L` be a defect step, and let `g₀(θ₀) = ℘(θ) - ℘(s₀)` with `s₀ ∈ L` and `g₀ ∈ B[X]`. Let the cut of `B` be of distance type and tie free, let `g₀` have a good centre in `B`, and let the component bound hold for `g₀`. Then there are `c ∈ L` and `f^0 ∈ B[X]` with `f^0(θ₀) = ℘(θ - c)` and `M(f^0) = {1}` in the cut form. -/
+/-- **Steps 1 to 6 for one representative.** Let `θ₀` be a coordinate of `L` over `B = k(z)^h`, let `L(θ)/L` be a defect step, and let `g₀(θ₀) = ℘(θ) - ℘(s₀)` with `s₀ ∈ L` and `g₀ ∈ B[X]`. Let the cut of `B` be of distance type and tie free, and let `g₀` have a good centre in `B`. Let the distance of the components (`hcomp`, Lemmas A3.15 and A3.16) and the Taylor weights (`hadm`, Lemma 4.2.26) hold over the radical bases `K_E`. Then there are `c ∈ L` and `f^0 ∈ B[X]` with `f^0(θ₀) = ℘(θ - c)` and `M(f^0) = {1}` in the cut form. -/
 theorem exists_isCutLinearlyDominant_of_goodCentre {k Ω : Type*} [Field k] [IsAlgClosed k]
     {p : ℕ} [Fact p.Prime] [CharP k p] [Field Ω] [IsAlgClosed Ω] [Algebra k Ω]
     {W : ValuationSubring Ω} {r : ℕ} {z : Fin r → Ω} {L B : IntermediateField k Ω} {θ₀ θ : Ω}
@@ -259,16 +345,18 @@ theorem exists_isCutLinearlyDominant_of_goodCentre {k Ω : Type*} [Field k] [IsA
       IsCutGoodCentre p W.valuation θ₀ (g₀.map (algebraMap B Ω)) (algebraMap B Ω a))
     (hcomp : ∀ (n : ℕ) (y : Fin r → Ω), (∀ i, y i ^ p ^ n = z i) →
       ∀ (R : (Fin r → Fin (p ^ n)) → B[X]) (F : Polynomial Ω),
+        (∀ j, F.coeff j ∈ B ⊔ adjoin k (Set.range y)) →
         g₀.map (algebraMap B Ω) =
           F + ((∑ a, radicalComponent y R a) ^ p - ∑ a, radicalComponent y R a) →
-        IsCutLinearlyDominant W.valuation θ₀ (Set.range (algebraMap B Ω)) F →
-        (∀ b ∈ Set.range (algebraMap B Ω),
-          1 < endpointWeight W.valuation θ₀ (W.valuation (θ₀ - b)) F 1) →
-        ∀ a : Fin r → Fin (p ^ n), (∃ l, (a l : ℕ) ≠ 0) → ∀ j, 1 ≤ j →
-          ∀ b ∈ Set.range (algebraMap B Ω), ∃ b₁ ∈ Set.range (algebraMap B Ω),
-            endpointWeight W.valuation θ₀ (W.valuation (θ₀ - b₁)) (radicalComponent y R a)
-                j ^ p ≤
-              endpointWeight W.valuation θ₀ (W.valuation (θ₀ - b)) F 1) :
+        ∀ a : Fin r → Fin (p ^ n), (∃ l, (a l : ℕ) ≠ 0) → ∀ ρ : W.ValueGroup, 1 < ρ →
+          (∃ c ∈ B ⊔ adjoin k (Set.range y), W.valuation (F.eval θ₀ - c) < ρ ^ p) →
+          ∃ e ∈ B ⊔ adjoin k (Set.range y),
+            W.valuation ((radicalComponent y R a).eval θ₀ - e) < ρ)
+    (hadm : ∀ (n : ℕ) (y : Fin r → Ω), (∀ i, y i ^ p ^ n = z i) → ∀ G : Polynomial Ω,
+      (∀ j, G.coeff j ∈ B ⊔ adjoin k (Set.range y)) → ∀ e ∈ B ⊔ adjoin k (Set.range y),
+        ∃ a₃ ∈ Set.range (algebraMap B Ω), ∀ i ∈ Icc 1 G.natDegree,
+          W.valuation ((hasseDeriv i G).eval θ₀) * W.valuation (θ₀ - a₃) ^ i <
+            W.valuation (G.eval θ₀ - e)) :
     ∃ c ∈ L, ∃ g : B[X], aeval θ₀ g = (θ - c) ^ p - (θ - c) ∧
       IsCutLinearlyDominant W.valuation θ₀ (Set.range (algebraMap B Ω))
         (g.map (algebraMap B Ω)) := by
@@ -482,45 +570,64 @@ theorem exists_isCutLinearlyDominant_of_goodCentre {k Ω : Type*} [Field k] [IsA
       hcomp0, add_pow_char, sum_pow_char, sum_sub_distrib]
     abel
   -- Kernel 11 with cut weights (step 6).
-  have hCw := hcomp n y hy R FΩ hdec hFdom hN
-  obtain ⟨hdom, -⟩ := isCutLinearlyDominant_of_negativeDescent hcut.nonempty htf hf₀ hFdom hN
-    fun a ha => hCw a (hDa a ha)
+  have hFcoeff : ∀ j, FΩ.coeff j ∈ B ⊔ adjoin k (Set.range y) := by
+    intro j
+    rw [hFΩ, coeff_map, hKE]
+    exact SetLike.coe_mem _
+  have hFE : ∀ b ∈ Set.range (algebraMap B Ω),
+      FΩ.eval b ∈ ((B ⊔ adjoin k (Set.range y) : IntermediateField k Ω) : Set Ω) := by
+    rintro _ ⟨β, rfl⟩
+    rw [hFΩ, IsScalarTower.algebraMap_apply B KE Ω, eval_map_algebraMap, aeval_algebraMap_apply,
+      SetLike.mem_coe, hKE]
+    exact SetLike.coe_mem _
+  have hCcoeff : ∀ a j, (radicalComponent y R a).coeff j ∈ B ⊔ adjoin k (Set.range y) := by
+    intro a j
+    rw [radicalComponent, coeff_C_mul, coeff_map, hKE]
+    exact mul_mem (prod_mem fun l _ => pow_mem (hyKE l) _) (hBKE (SetLike.coe_mem _))
+  obtain ⟨hdom, -⟩ := isCutLinearlyDominant_of_negativeDescent_of_componentDistance hcut htf
+    (exists_pow_eq_of_isAlgClosed W) hf₀ hFdom hN hFE
+    (fun a ha ρ hρ hc => hcomp n y hy R FΩ hFcoeff hdec a (hDa a ha) ρ hρ hc)
+    (fun a _ e he => hadm n y hy _ (hCcoeff a) e he)
   exact ⟨_, hcL, _, hf0, hdom⟩
 
 end Core
 
 /-! ### The reduction of the irrational case -/
 
-/-- **An odd dominant representative from a good centre** (Volume 9, Theorem 4.4.4, the proof, Case 1, for `λ ∉ QΓ`). `GoodCentreExists p r` and `ComponentDistanceBound p r` imply `Singularity.T1CaseOneIrrational.OddDominantRepresentative p r`, with the first alternative `J = 1`. The other inputs are proved: the representative `g₀` (`Singularity.T1DominanceInputs.polynomialRepresentative_holds`), the values of `B` (`Singularity.T1DominanceInputs.baseValues_holds`), the algebraic maximality of `K_E` (`Singularity.T1DominanceInputs.rootFieldMaximal_holds`), and the cut of distance type, tie free (`Singularity.isDistanceCut_of_comap_eq`, `Singularity.isTieFreeCut_of_comap_eq`). -/
-theorem oddDominantRepresentative_of_goodCentreExists {p r : ℕ}
-    (hG : GoodCentreExists.{u} p r) (hB : ComponentDistanceBound.{u} p r) :
-    OddDominantRepresentative.{u} p r := by
+/-- **An odd dominant representative from the cut inputs** (Volume 9, Theorem 4.4.4, the proof, Case 1, for `λ ∉ QΓ`). `CutValueConstant p r`, `RadicalComponentDistance p r` and `CutTaylorBound p r` imply `Singularity.T1CaseOneIrrational.OddDominantRepresentative p r`, with the first alternative `J = 1`. The good centre comes from `CutValueConstant` (`exists_isCutGoodCentre_of_cut`). The other inputs are proved: the representative `g₀` (`Singularity.T1DominanceInputs.polynomialRepresentative_holds`), the values of `B` (`Singularity.T1DominanceInputs.baseValues_holds`), the algebraic maximality of `K_E` (`Singularity.T1DominanceInputs.rootFieldMaximal_holds`), the cut of distance type and tie free (`Singularity.isDistanceCut_of_comap_eq`, `Singularity.isTieFreeCut_of_comap_eq`), and the roots in the value group (`Singularity.exists_pow_eq_of_isAlgClosed`). -/
+theorem oddDominantRepresentative_of_cutValueConstant {p r : ℕ}
+    (hV : CutValueConstant.{u} p r) (hA : RadicalComponentDistance.{u} p r)
+    (hT : CutTaylorBound.{u} p r) : OddDominantRepresentative.{u} p r := by
   intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS z L θ₀ θ hz hC hD hirr
   have : Fact p.Prime := ⟨prime_of_isDefectStep hD⟩
+  have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
   obtain ⟨s₀, hs₀, g₀, hg₀⟩ :=
     T1DominanceInputs.polynomialRepresentative_holds p r k K Ω V W hS z L θ₀ θ hz hC hD
+  have hcut := isDistanceCut_of_comap_eq hS.comap_eq hS.data.ringKrullDim_eq hirr
+  obtain ⟨a, -, ⟨_, ⟨c, -, rfl⟩, hc⟩, hgood⟩ := exists_isCutGoodCentre_of_cut
+    (by rwa [Set.image_univ]) (hV k K Ω V W hS z L θ₀ hz hC hirr) g₀
   obtain ⟨c, hc, g, hg, hdom⟩ := exists_isCutLinearlyDominant_of_goodCentre rfl hz hC hD
     (T1DominanceInputs.baseValues_holds p r k K Ω V W hS z L θ₀ θ hz hC hD)
     (T1DominanceInputs.rootFieldMaximal_holds p r k K Ω V W hS z L θ₀ θ hz hC hD) hs₀ hg₀
-    (isDistanceCut_of_comap_eq hS.comap_eq hS.data.ringKrullDim_eq hirr)
-    (isTieFreeCut_of_comap_eq hS.comap_eq hS.data.ringKrullDim_eq hirr)
-    (hG k K Ω V W hS z L θ₀ θ hz hC hD hirr s₀ hs₀ g₀ hg₀)
-    (hB k K Ω V W hS z L θ₀ θ hz hC hD hirr s₀ hs₀ g₀ hg₀)
+    hcut (isTieFreeCut_of_comap_eq hS.comap_eq hS.data.ringKrullDim_eq hirr)
+    ⟨a, ⟨c, hc⟩, hgood⟩ (hA k K Ω V W hS z L θ₀ θ hz hC hD hirr s₀ hs₀ g₀ hg₀)
+    (hT k K Ω V W hS z L θ₀ hz hC hirr)
   obtain ⟨J, hJ, hJ0, hdomJ, hJ1⟩ := hdom.exists_oddDominant
   exact ⟨c, hc, g, hg, J, hJ, hJ0, hdomJ, Or.inl hJ1⟩
 
-/-- **The irrational case from a good centre.** `GoodCentreExists p r` and `ComponentDistanceBound p r` imply `Singularity.T1CaseOne.CaseOneIrrational p r`. -/
-theorem caseOneIrrational_of_goodCentreExists {p r : ℕ} (hG : GoodCentreExists.{u} p r)
-    (hB : ComponentDistanceBound.{u} p r) : T1CaseOne.CaseOneIrrational.{u} p r :=
+/-- **The irrational case from the cut inputs.** `CutValueConstant p r`, `RadicalComponentDistance p r` and `CutTaylorBound p r` imply `Singularity.T1CaseOne.CaseOneIrrational p r`. -/
+theorem caseOneIrrational_of_cutValueConstant {p r : ℕ} (hV : CutValueConstant.{u} p r)
+    (hA : RadicalComponentDistance.{u} p r) (hT : CutTaylorBound.{u} p r) :
+    T1CaseOne.CaseOneIrrational.{u} p r :=
   caseOneIrrational_of_oddDominantRepresentative
-    (oddDominantRepresentative_of_goodCentreExists hG hB)
+    (oddDominantRepresentative_of_cutValueConstant hV hA hT)
 
-/-- **Target T1 from a good centre.** For a prime `p`, the hypotheses `GoodCentreExists p r`, `ComponentDistanceBound p r` and `Singularity.T1CaseOne.CaseOneRational p r` give the statement of Target T1 for the rational rank `r` (`Singularity.LocalUniformizationDefectOneFinitelyGenerated`). This is not a proof of Target T1, because the three hypotheses are not proved. -/
-theorem localUniformizationDefectOneFinitelyGenerated_of_goodCentreExists (p r : ℕ)
-    [Fact p.Prime] (hG : GoodCentreExists.{u} p r) (hB : ComponentDistanceBound.{u} p r)
-    (hR : T1CaseOne.CaseOneRational.{u} p r) :
+/-- **Target T1 from the cut inputs.** For a prime `p`, the hypotheses `CutValueConstant p r`, `RadicalComponentDistance p r`, `CutTaylorBound p r` and `Singularity.T1CaseOne.CaseOneRational p r` give the statement of Target T1 for the rational rank `r` (`Singularity.LocalUniformizationDefectOneFinitelyGenerated`). This is not a proof of Target T1, because the four hypotheses are not proved. -/
+theorem localUniformizationDefectOneFinitelyGenerated_of_cutValueConstant (p r : ℕ)
+    [Fact p.Prime] (hV : CutValueConstant.{u} p r) (hA : RadicalComponentDistance.{u} p r)
+    (hT : CutTaylorBound.{u} p r) (hR : T1CaseOne.CaseOneRational.{u} p r) :
     LocalUniformizationDefectOneFinitelyGenerated.{u} p r :=
   localUniformizationDefectOneFinitelyGenerated_of_oddDominantRepresentative p r
-    (oddDominantRepresentative_of_goodCentreExists hG hB) hR
+    (oddDominantRepresentative_of_cutValueConstant hV hA hT) hR
 
 end Singularity.T1CaseOneOddDominant
