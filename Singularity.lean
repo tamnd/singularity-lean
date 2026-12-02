@@ -203,6 +203,7 @@ import Singularity.Invariant.LogJacobianBlowupPrincipal
 import Singularity.Invariant.LogJacobianCurveBlowupNotPrincipal
 import Singularity.Invariant.LogJacobianCoordinates
 import Singularity.Invariant.LogJacobianResidualOrderMax
+import Singularity.Invariant.LogJacobianParameters
 import Singularity.Invariant.LogJacobianUnitLocal
 import Singularity.Invariant.LogJacobianPowerSeries
 import Singularity.Invariant.LogJacobianTypeSwitch
