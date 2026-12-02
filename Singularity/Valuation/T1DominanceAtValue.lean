@@ -690,8 +690,8 @@ theorem artinSchreier_ne_of_isAlgebraicallyMaximalIn {W : ValuationSubring Ω}
   intro h
   have hp : p.Prime := Fact.out
   have hte : (θ - x) ^ p - (θ - x) = e := by
-    rw [sub_pow_char, h]
-    ring
+    rw [sub_pow_char]
+    linear_combination h
   have htF : θ - x ∈ F := sub_mem hθF (hLEF hx)
   have hint : IsIntegral KE (θ - x) := by
     refine ⟨X ^ p - (X + C ⟨e, he⟩), monic_X_pow_sub ?_, ?_⟩
@@ -787,8 +787,8 @@ def RootFieldMaximal (p r : ℕ) : Prop :=
       HasFreeValues W z → IsCoordinate k W z L θ₀ → IsDefectStep p k W L θ →
         ∀ (n : ℕ) (y : Fin r → Ω), (∀ i, y i ^ p ^ n = z i) →
           IsAlgebraicallyMaximalIn
-            (henselization W.valuation (adjoin k (Set.range z)) ⊔ adjoin k (Set.range y))
-            W.valuation
+            (henselization W.valuation (adjoin k (Set.range z)) ⊔ adjoin k (Set.range y) :
+              IntermediateField k Ω) W.valuation
 
 /-- **H6: an archimedean value group.** The value group of `W` is archimedean. In Target T1 the valuation of `K` has rank `1` and `Ω/K` is algebraic, so this holds. -/
 def ArchimedeanValues (p r : ℕ) : Prop :=
@@ -893,7 +893,7 @@ end Bases
 
 section Core
 
-count_heartbeats in
+set_option maxHeartbeats 1600000 in
 /-- **Kernel 13 in the setting of Theorem 4.4.4.** Let `θ₀` be a coordinate of `L` over `B = k(z)^h`, let `L(θ)/L` be a defect step, and let the distance of `θ₀` to `B` be the value of `y₀ ∈ B`. Then the conclusion of `DominanceAtValue` holds, from the data H1 to H6 of this file for this instance.
 
 The proof feeds `exists_dominantIndex_one_of_radical_of_isGLB` with `K = B`, `N = L`, `M = L(θ, y)`, `E = K_E = B(y)` and the field `L(θ, y)` in the place of `Ω`. Here `y_i ^ (p ^ n) = z_i` with `n = deg g₀ + 1`. -/
@@ -914,7 +914,7 @@ theorem exists_isLinearlyDominant_of_data {k Ω : Type*} [Field k] [IsAlgClosed 
         endpointWeight W.valuation θ₀ (W.valuation y₀) (g.map (algebraMap B Ω)) 1 →
       ∃ b ∈ B, W.valuation (aeval θ₀ (hasseDeriv J g)) = W.valuation b ^ p)
     (h5 : ∀ (n : ℕ) (y : Fin r → Ω), (∀ i, y i ^ p ^ n = z i) →
-      IsAlgebraicallyMaximalIn (B ⊔ adjoin k (Set.range y)) W.valuation) :
+      IsAlgebraicallyMaximalIn (B ⊔ adjoin k (Set.range y) : IntermediateField k Ω) W.valuation) :
     ∃ c ∈ L, ∃ g : B[X], aeval θ₀ g = (θ - c) ^ p - (θ - c) ∧
       IsLinearlyDominant W.valuation θ₀ (W.valuation y₀) (g.map (algebraMap B Ω)) := by
   classical
