@@ -1628,6 +1628,50 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. The hypersurface form over a Noether normalization: a finite torsion free algebra A = R[z] over R = k[x_1, ..., x_d] is R[X]/(F) with F monic of degree [Frac A : k(x)].'
+    - name: Singularity.exists_algebraMap_eq_mul_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If A is integral over the domain R, each element x of Frac A has a multiple r x in A with r in R nonzero.'
+    - name: Singularity.exists_adjoin_eq_top_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If Frac A is finite and separable over K = Frac R and A is integral over R, there is z in A with Frac A = K(z).'
+    - name: Singularity.exists_algebraMap_notMem_range_of_finrank_ne_one
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If [Frac A : K] is not 1, some element of A does not lie in K.'
+    - name: Singularity.exists_X_pow_sub_C_of_finrank_eq_prime
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If Frac A is purely inseparable of degree p over K = Frac R with R integrally closed, each z in A outside K has Frac A = K(z), z ^ p = c in R and minimal polynomial X ^ p - c over R.'
+    - name: Singularity.isTorsionFree_of_isFractionRing
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A domain A over a domain R with compatible fraction fields is a torsion free R-module.'
+    - name: Singularity.module_finite_adjoin_singleton
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A finite R-algebra A is finite over the subring R[z] for each z in A.'
+    - name: Singularity.exists_monic_algEquiv_adjoin_singleton
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If R is integrally closed, z in A is integral over R and Frac A = K(z), then the subring R[z] is R[X]/(F) with F monic of degree [Frac A : K].'
+    - name: Singularity.exists_smul_mem_adjoin_singleton_of_mem
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If z is integral over R and Frac A = K(z), each a in A has a multiple r a in R[z] with r in R nonzero.'
+    - name: Singularity.exists_smul_mem_adjoin_singleton
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If A is finite over R and Frac A = K(z), there is a nonzero c in R with c A contained in R[z].'
+    - name: Singularity.exists_birational_generator_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The separable case of Step 2: there is z in A with Frac A = K(z), A finite over R[z], R[z] a monic hypersurface of degree [Frac A : K], and c A in R[z] for a nonzero c in R.'
+    - name: Singularity.exists_birational_generator_of_finrank_eq_prime
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The purely inseparable case of degree p of Step 2: each z in A outside K gives R[z] = R[X]/(X ^ p - c) with c in R, A finite over R[z], and d A in R[z] for a nonzero d in R.'
     - name: Singularity.eval_add_of_coeff_ne_zero
       kind: theorem
       status: proved
@@ -3743,6 +3787,30 @@ status:
       kind: theorem
       status: proved
       note: 'Volume V, Item 1.3.3 of the handbook. An integral unit of the subfield moves by a unit under each element of the decomposition group outside the fixing group.'
+    - name: Singularity.exists_mem_smul_eq_of_comap_fixedField_eq
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. A group of automorphisms acts transitively on the extensions of a valuation ring of its fixed field.'
+    - name: Singularity.eq_of_comap_decompositionField_eq
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. A valuation ring of a finite extension is the only extension of its intersection with the decomposition field.'
+    - name: Singularity.valuation_sum_powersetCard_prod_eq
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The Newton polygon argument: the dominant term of an elementary symmetric function of finitely many elements.'
+    - name: Singularity.valuation_algebraMap_neg_nextCoeff_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The sum of the conjugates of an element of the decomposition field approximates the element when the other conjugates are small.'
+    - name: Singularity.exists_valuation_sub_lt_one_of_mem_decompositionField
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The decomposition field has the residue field of the base, so f equals 1.'
+    - name: Singularity.exists_valuation_algebraMap_eq_of_mem_decompositionField
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The decomposition field has the value group of the base, so e equals 1.'
     - name: Singularity.exists_ne_zero_forall_notMem_subalgebra
       kind: theorem
       status: proved
@@ -11866,6 +11934,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 3.55.5, part 2 of the handbook. If B is a finite p-basis of a finitely generated extension K/k, then the differentials of K over k(B) are zero, so K/k(B) is finite and separable.'
+    - name: Singularity.T1PBasisExists.isPIndependent_image_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.4 of the handbook, over a perfect field k. If the values of the monomials x^e with 0 <= e_i < p are in different classes modulo the p-th powers, then x_1, ..., x_r are p-independent over k.'
     - name: Singularity.T1PBasisExists.isPIndependent_image
       kind: theorem
       status: proved
@@ -12474,7 +12546,7 @@ status:
     - name: Singularity.T1DominanceOffValue.CaseTwoOffValue
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 2 with Sub-cases 2a and 2b. Off the values, no representative has all its weights at the greatest lower bound at most 1, the weight of the index 1 smaller than 1, and the weight of an index j >= 2 equal to 1. A named hypothesis. Singularity.T1DominanceOffCases.caseTwoOffValue_of_subCaseTwoB reduces it to Sub-case 2b.'
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 2 with Sub-cases 2a and 2b. Off the values, no representative has all its weights at the greatest lower bound at most 1, the weight of the index 1 smaller than 1, and the weight of an index j >= 2 equal to 1. A named hypothesis. Singularity.T1DominanceOffCases.caseTwoOffValue_of_subCaseTwoB reduces it to Sub-case 2b. It is proved by Singularity.T1SubCaseTwoB.caseTwoOffValue_holds.'
     - name: Singularity.T1DominanceOffValue.dominanceOffValue_of_cases
       kind: theorem
       status: proved
@@ -12558,7 +12630,7 @@ status:
     - name: Singularity.T1DominanceOffCases.SubCaseTwoB
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 2, Sub-case 2b, with Lemma 4.4.3 and Corollary 4.2.37. Off the values, the value beta_J of a top index J = p^(e+1) of a representative with all its weights at most 1 is a p-th power of a value of B. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 2, Sub-case 2b, with Lemma 4.4.3 and Corollary 4.2.37. Off the values, the value beta_J of a top index J = p^(e+1) of a representative with all its weights at most 1 is a p-th power of a value of B. A named hypothesis. It is proved by Singularity.T1SubCaseTwoB.subCaseTwoB_holds.'
     - name: Singularity.T1DominanceOffCases.caseTwoOffValue_of_subCaseTwoB
       kind: theorem
       status: proved
@@ -12567,6 +12639,46 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. CaseOneDichotomy and SubCaseTwoB give T1DefectStep.DominanceOffValue. The two hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T1SubCaseTwoB.exists_threshold
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If x l^j < 1 and l < M in the value group, some c with l < c <= M has x s^j < 1 for each s < c.'
+    - name: Singularity.T1SubCaseTwoB.exists_threshold_finset
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The same threshold for finitely many indices j at the same time.'
+    - name: Singularity.T1SubCaseTwoB.exists_eval_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Lemma 5.3.2 of the handbook. Each element of the union base B is near a finite sum of monomials with coefficients in k.'
+    - name: Singularity.T1SubCaseTwoB.exists_sub_le_of_pow_sub_le
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Lemma 5.3.1 of the handbook, used i times. If x is in a field E over B whose nonzero values are values of monomials, P is in B and w(x^(p^i) - P) <= w(varpi)^(p^i), then some T in B has w(x - T) <= w(varpi). Each step splits a finite sum into a p-th power and an odd sum.'
+    - name: Singularity.T1SubCaseTwoB.exists_valuation_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 2, Sub-case 2b. The core over a union base. If l = w(varpi) is the greatest lower bound of the values w(t - b) and is not attained, f(t) = theta^p - theta, all the weights of f at l are at most 1, the weight of J = p^n with n >= 1 is 1 and the weights above J are smaller than 1, then beta_J is a p-th power of a value of B. The proof uses no Hahn field, no normal form of Lemma 4.4.3, no Corollary 4.2.37 and no best approximation.'
+    - name: Singularity.T1SubCaseTwoB.dvd_of_pow_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. In Z^r, if m is not a p-th power and p^n a = j m, then p^n divides j.'
+    - name: Singularity.T1SubCaseTwoB.subCaseTwoB_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 2, Sub-case 2b. The hypothesis Singularity.T1DominanceOffCases.SubCaseTwoB holds with no hypothesis. Target T1 is not proved.'
+    - name: Singularity.T1SubCaseTwoB.caseTwoOffValue_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, Case 2 off the values. The hypothesis Singularity.T1DominanceOffValue.CaseTwoOffValue holds with no hypothesis.'
+    - name: Singularity.T1SubCaseTwoB.dominanceOffValue_of_caseOne
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. CaseOneDichotomy alone gives T1DefectStep.DominanceOffValue. CaseOneDichotomy is not proved, and Target T1 is not proved.'
+    - name: Singularity.T1SubCaseTwoB.dominanceOffValue_of_caseOne_cases
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. CaseOneIrrational and CaseOneRational of T1CaseOne give T1DefectStep.DominanceOffValue. The two hypotheses are not proved, and Target T1 is not proved.'
     - name: Singularity.T1CaseOne.exists_forall_mul_pow_lt
       kind: theorem
       status: proved
@@ -12615,6 +12727,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. CaseOneIrrational, CaseOneRational and SubCaseTwoB give T1DefectStep.DominanceOffValue. The three hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T1Final.localUniformizationDefectOneFinitelyGenerated_of_caseOneDichotomy
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, CaseOneDichotomy (Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1) gives LocalUniformizationDefectOneFinitelyGenerated p r. The other five open hypotheses of T1Assembly are proved. This is not a proof of Target T1: CaseOneDichotomy is not proved.'
+    - name: Singularity.T1Final.localUniformizationDefectOneFinitelyGenerated_of_caseOne
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, CaseOneIrrational and CaseOneRational (Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1) give LocalUniformizationDefectOneFinitelyGenerated p r. These two statements are the only hypotheses left for Target T1. This is not a proof of Target T1: the two statements are not proved.'
     - name: Singularity.one_lt_of_artinSchreier_dist
       kind: theorem
       status: proved
@@ -12751,6 +12871,30 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 3.55.10, part 3, of the handbook, in valued field form, for Target T2. Over a henselian valuation ring with a separably closed residue field, a d-th root y of a in K with d prime to p and v(a) = v(z)^d lies in K. This is the step on the monomials of kernel K1; K1 is not proved.'
+    - name: Singularity.CoherentMonomials.exists_isMonomialSection_of_forall_nsmul_mem
+      kind: theorem
+      status: proved
+      note: 'Research notes, stage T2.2, Theorem B3, for Target T2. A coherent system of monomials on a subgroup Lambda extends to a larger subgroup G if each element of G has a multiple N a in Lambda with N > 0 and the units of value 1 have the roots of each order that divides N.'
+    - name: Singularity.T2MonomialSection.exists_valueGroup_monoidHom
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 5.4 of the handbook, for Target T2. If W lies over V, then w(a) = iota(v(a)) for an injective homomorphism iota of the value groups.'
+    - name: Singularity.T2MonomialSection.exists_pow_eq_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.1 of the handbook with the henselian property, for Target T2. Each element of value 1 of the henselization K^h has a d-th root in K^h for each d that is not zero in k.'
+    - name: Singularity.T2MonomialSection.monomialSection_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.11 of the handbook, for Target T2. The hypothesis MonomialSection holds: there is phi from the value group to the units of Omega with v(phi g) = g, phi(g_i) = x_i and phi(g) in K^h.'
+    - name: Singularity.T2PBasis.prod_valuation_pow_ne_pow
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.6 of the handbook, for Target T2. If the values g_i of x_i are independent modulo p, then the value of x^d with 0 <= d_i < p and d nonzero is not a p-th power of a value.'
+    - name: Singularity.T2PBasis.pBasisExists_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 3.55.7, part 1 of the handbook, for Target T2. The hypothesis PBasisExists holds: for values of x independent modulo p there is t with x, t algebraically independent over k and K/k(x, t) separable.'
     - name: Singularity.UnionLevels.IsDefectlessIn
       kind: definition
       status: proved
@@ -12830,7 +12974,7 @@ status:
     - name: Singularity.T2Assembly.T2Hypotheses
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. Lemma 5.4.3 (Perturbation) is proved for a prime p in T2UnionPerturbation. The others are not proved.'
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. Lemma 5.4.3 (Perturbation) is proved for a prime p in T2UnionPerturbation. Proposition 3.55.7 part 1 (B1) is proved in T2PBasis. Lemma 3.55.11 (B2) is proved in T2MonomialSection. The others are not proved.'
     - name: Singularity.T2Assembly.exists_valuation_sub_lt
       kind: theorem
       status: proved
