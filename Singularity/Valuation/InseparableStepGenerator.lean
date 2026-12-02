@@ -111,7 +111,7 @@ theorem exists_X_pow_sub_C_of_finrank_eq_prime [IsIntegrallyClosed R] [Algebra.I
     K⟮algebraMap A L z⟯ = ⊤ ∧ ∃ c : R, z ^ p = algebraMap R A c ∧
       minpoly K (algebraMap A L z) = X ^ p - C (algebraMap R K c) ∧
       minpoly R z = X ^ p - C c := by
-  have hzR : IsIntegral R z := Algebra.IsIntegral.isIntegral z
+  have hzR : IsIntegral R z := Algebra.IsIntegral.isIntegral (R := R) z
   have hxR : IsIntegral R (algebraMap A L z) := hzR.map (IsScalarTower.toAlgHom R A L)
   have hxK : IsIntegral K (algebraMap A L z) := hxR.tower_top
   obtain ⟨n, y, hmin⟩ := IsPurelyInseparable.minpoly_eq_X_pow_sub_C K p (algebraMap A L z)
@@ -192,7 +192,7 @@ theorem exists_smul_mem_adjoin_singleton_of_mem {z : A} (hz : IsIntegral R z)
       IntermediateField.top_toSubalgebra]
     exact Algebra.mem_top
   rw [Algebra.adjoin_singleton_eq_range_aeval] at ha
-  obtain ⟨P, hP⟩ := AlgHom.mem_range.mp ha
+  obtain ⟨P, hP⟩ := (AlgHom.mem_range _).mp ha
   obtain ⟨b, hb, hQ⟩ := IsLocalization.integerNormalization_spec (nonZeroDivisors R) P
   set Q := IsLocalization.integerNormalization (nonZeroDivisors R) P
   have key : algebraMap A L (aeval z Q) = algebraMap A L (b • a) := by
@@ -208,7 +208,7 @@ theorem exists_smul_mem_adjoin_singleton [Module.Finite R A] {z : A}
     (htop : K⟮algebraMap A L z⟯ = ⊤) :
     ∃ c : R, c ≠ 0 ∧ ∀ a : A, c • a ∈ Algebra.adjoin R ({z} : Set A) := by
   classical
-  have hz : IsIntegral R z := Algebra.IsIntegral.isIntegral z
+  have hz : IsIntegral R z := Algebra.IsIntegral.isIntegral (R := R) z
   choose f hf0 hf using fun a : A => exists_smul_mem_adjoin_singleton_of_mem K L hz htop a
   obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := R) (M := A)
   refine ⟨∏ a ∈ s, f a, Finset.prod_ne_zero_iff.mpr fun a _ => hf0 a, fun x => ?_⟩
@@ -239,9 +239,10 @@ theorem exists_birational_generator_of_isSeparable [IsIntegrallyClosed R] [Modul
       ∃ c : R, c ≠ 0 ∧ ∀ a : A, c • a ∈ Algebra.adjoin R ({z} : Set A) := by
   obtain ⟨z, htop⟩ := exists_adjoin_eq_top_of_isSeparable (R := R) (A := A) K L
   obtain ⟨F, hF, -, hdeg, -, e, he⟩ :=
-    exists_monic_algEquiv_adjoin_singleton K L (Algebra.IsIntegral.isIntegral z) htop
+    exists_monic_algEquiv_adjoin_singleton (R := R) K L
+      (Algebra.IsIntegral.isIntegral (R := R) z) htop
   exact ⟨z, htop, module_finite_adjoin_singleton z, ⟨F, hF, hdeg, e, he⟩,
-    exists_smul_mem_adjoin_singleton K L htop⟩
+    exists_smul_mem_adjoin_singleton (R := R) K L htop⟩
 
 /-- **The birational generator and its hypersurface, purely inseparable case (Volume 6, Proposition 2.2.1, Step 2).** Let `R` be an integrally closed domain with fraction field `K` of characteristic `p`, and let `A` be a domain that is a finite `R`-algebra, with fraction field `L` purely inseparable of degree `p` over `K`. Let `z ∈ A` with `z ∉ K`; such `z` exists by `Singularity.exists_algebraMap_notMem_range_of_finrank_ne_one`. Then `L = K(z)`, `A` is finite over `R[z]`, `z ^ p = c` with `c ∈ R`, `X ^ p - c` is the minimal polynomial of `z` over `R`, `R[z] ≅ R[X]/(X ^ p - c)` with the class of `X` sent to `z`, and there is `d ∈ R`, `d ≠ 0`, with `d A ⊆ R[z]`. -/
 theorem exists_birational_generator_of_finrank_eq_prime [IsIntegrallyClosed R]
@@ -253,10 +254,10 @@ theorem exists_birational_generator_of_finrank_eq_prime [IsIntegrallyClosed R]
         ∃ e : AdjoinRoot (X ^ p - C c) ≃ₐ[R] Algebra.adjoin R ({z} : Set A),
           (e (AdjoinRoot.root (X ^ p - C c)) : A) = z) ∧
       ∃ d : R, d ≠ 0 ∧ ∀ a : A, d • a ∈ Algebra.adjoin R ({z} : Set A) := by
-  obtain ⟨htop, c, hzc, -, hminR⟩ := exists_X_pow_sub_C_of_finrank_eq_prime K L p hL hz
-  have hzR : IsIntegral R z := Algebra.IsIntegral.isIntegral z
+  obtain ⟨htop, c, hzc, -, hminR⟩ := exists_X_pow_sub_C_of_finrank_eq_prime (R := R) K L p hL hz
+  have hzR : IsIntegral R z := Algebra.IsIntegral.isIntegral (R := R) z
   refine ⟨htop, module_finite_adjoin_singleton z, ⟨c, hzc, hminR, ?_⟩,
-    exists_smul_mem_adjoin_singleton K L htop⟩
+    exists_smul_mem_adjoin_singleton (R := R) K L htop⟩
   rw [← hminR]
   refine ⟨minpoly.equivAdjoin hzR, ?_⟩
   rw [minpoly.coe_equivAdjoin, ← AdjoinRoot.mk_X, AdjoinRoot.Minpoly.coe_toAdjoin_mk_X]
