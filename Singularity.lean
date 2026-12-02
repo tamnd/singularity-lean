@@ -574,6 +574,7 @@ import Singularity.Valuation.T2DistanceKernel
 import Singularity.Valuation.T1DominanceOffCases
 import Singularity.Valuation.T1CaseOne
 import Singularity.Valuation.T1SubCaseTwoB
+import Singularity.Valuation.T1Final
 import Singularity.Valuation.T2TieObstruction
 import Singularity.Valuation.T2UnionBase
 import Singularity.Valuation.T2CoherentMonomials
