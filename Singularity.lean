@@ -314,12 +314,17 @@ import Singularity.Valuation.LocalUniformizationTrdegTwo
 import Singularity.Valuation.DegreePSteps
 import Singularity.Valuation.InseparableStepEquation
 import Singularity.Valuation.InseparableStepClean
+import Singularity.Valuation.InseparableStepChart
 import Singularity.Valuation.T1TieAdditive
 import Singularity.Valuation.T1TieUniformGain
 import Singularity.Valuation.T1TieTheorem
 import Singularity.Valuation.T1TieLink
 import Singularity.Valuation.GradedPBasis
 import Singularity.Valuation.ArtinSchreierTruncation
+import Singularity.Valuation.T1DistanceFrobenius
+import Singularity.Valuation.T1DistanceNegative
+import Singularity.Valuation.T1DistanceZero
+import Singularity.Valuation.T1DistanceDominantIndex
 import Singularity.Valuation.T1TieObstruction
 import Singularity.Valuation.T1MonomialPBasis
 import Singularity.Valuation.EtaleRegular
@@ -373,6 +378,7 @@ import Singularity.Valuation.RankOneArchimedean
 import Singularity.Valuation.ApproximationRankOne
 import Singularity.Valuation.ApproximationIncomparable
 import Singularity.Valuation.FundamentalInequalitySeveral
+import Singularity.Valuation.FundamentalInequalityIndependent
 import Singularity.Valuation.ZariskiRiemannClosure
 import Singularity.Valuation.RankDimension
 import Singularity.Valuation.ValuationRingProperties
