@@ -159,6 +159,176 @@ theorem index_le_finrank (hp : p.Prime) (hS : IsT2Setting r k K Ω V W)
 
 end Support
 
+/-! ### The coefficients of a support -/
+
+section Coeff
+
+variable {k : Type*} [Field k] {G : Type*}
+
+open Classical in
+/-- The coefficient of the monomial `x^u` in the series `∑ c_n x^{a_n}`. It is `c_n` if `u = a_n`, and `0` if `u` is not an exponent. -/
+noncomputable def coeff (a : ℕ → G) (c : ℕ → k) (u : G) : k :=
+  if h : ∃ n, a n = u then c h.choose else 0
+
+theorem coeff_apply {a : ℕ → G} (c : ℕ → k) (ha : Function.Injective a) (n : ℕ) :
+    coeff a c (a n) = c n := by
+  have h : ∃ m, a m = a n := ⟨n, rfl⟩
+  unfold coeff
+  rw [dite_cond_eq_true (eq_true h), ha h.choose_spec]
+
+theorem coeff_eq_zero {a : ℕ → G} (c : ℕ → k) {u : G} (hu : u ∉ Set.range a) :
+    coeff a c u = 0 := by
+  have hu' : ¬ ∃ n, a n = u := hu
+  unfold coeff
+  rw [dite_cond_eq_false (eq_false hu')]
+
+theorem mem_range_of_coeff_ne_zero {a : ℕ → G} {c : ℕ → k} {u : G} (hu : coeff a c u ≠ 0) :
+    u ∈ Set.range a := by
+  by_contra h
+  exact hu (coeff_eq_zero c h)
+
+variable {Ω : Type*} [Field Ω] [Algebra k Ω] {W : ValuationSubring Ω} [Group G] {φ : G →* Ωˣ}
+
+/-- The exponents of a support are distinct. -/
+theorem isSupport_injective {w : Ω} {a : ℕ → G} {c : ℕ → k} (hs : IsSupport k W φ w a c) :
+    Function.Injective a := fun i j hij =>
+  hs.strictAnti.injective (by simp only [hij])
+
+theorem coeff_ne_zero {w : Ω} {a : ℕ → G} {c : ℕ → k} (hs : IsSupport k W φ w a c) (n : ℕ) :
+    coeff a c (a n) ≠ 0 := by
+  rw [coeff_apply c (isSupport_injective hs)]
+  exact hs.ne_zero n
+
+/-- **The exponents go to infinity.** Let `w` be a limit of elements of `B` with a support. Then for each `u` some exponent of the support is larger than `u`, in additive notation. -/
+theorem exists_lt_of_isSupport {w : Ω} {a : ℕ → G} {c : ℕ → k} (hs : IsSupport k W φ w a c)
+    (hlim : ∀ y : Ω, y ≠ 0 → ∃ b ∈ unionBase k W φ, W.valuation (w - b) < W.valuation y)
+    (u : G) : ∃ n, W.valuation (φ (a n) : Ω) < W.valuation (φ u : Ω) := by
+  obtain ⟨b, hb, hlt⟩ := hlim _ (Units.ne_zero (φ u))
+  obtain ⟨n, hn⟩ := hs.lt_dist b hb
+  exact ⟨n, hn.trans hlt⟩
+
+/-- **The truncation of a support.** Let the exponents of the support go beyond `u`. Then a finite sum of terms of the support is nearer to `w` than `x^u`, and its coefficient at `u` is the coefficient of the support at `u`. -/
+theorem exists_trunc {w : Ω} {a : ℕ → G} {c : ℕ → k} (hs : IsSupport k W φ w a c)
+    {u : G} (hu : ∃ n, W.valuation (φ (a n) : Ω) < W.valuation (φ u : Ω)) :
+    ∃ F : G →₀ k, W.valuation (w - T2SupportSequence.MonomialSum.eval φ F) <
+      W.valuation (φ u : Ω) ∧ F u = coeff a c u := by
+  classical
+  set N := Nat.find hu with hN
+  refine ⟨∑ i ∈ Finset.range N, Finsupp.single (a i) (c i), ?_, ?_⟩
+  · have heval : T2SupportSequence.MonomialSum.eval φ
+        (∑ i ∈ Finset.range N, Finsupp.single (a i) (c i)) =
+        ∑ i ∈ Finset.range N, algebraMap k Ω (c i) * (φ (a i) : Ω) := by
+      simp [T2SupportSequence.MonomialSum.eval, map_sum, Finsupp.linearCombination_single,
+        Algebra.smul_def]
+    rw [heval, hs.valuation_sub N]
+    exact Nat.find_spec hu
+  · rw [Finsupp.finsetSum_apply]
+    by_cases hmem : u ∈ Set.range a
+    · obtain ⟨n, rfl⟩ := hmem
+      have hn : n < N := by
+        by_contra hle
+        have h1 : W.valuation (φ (a n) : Ω) ≤ W.valuation (φ (a N) : Ω) :=
+          hs.strictAnti.antitone (not_lt.1 hle)
+        exact lt_irrefl _ (h1.trans_lt (Nat.find_spec hu))
+      rw [coeff_apply c (isSupport_injective hs), Finset.sum_eq_single n]
+      · simp
+      · intro i _ hin
+        rw [Finsupp.single_apply, ite_cond_eq_false _ _ (eq_false fun h => hin (isSupport_injective hs h))]
+      · intro h
+        exact absurd (Finset.mem_range.2 hn) h
+    · rw [coeff_eq_zero c hmem]
+      refine Finset.sum_eq_zero fun i _ => ?_
+      rw [Finsupp.single_apply, ite_cond_eq_false _ _ (eq_false fun h => hmem ⟨i, h⟩)]
+
+/-- **The coefficients of a sum** (Volume 9, Lemma 3.55.17, the supports of sums, of the handbook). Let `w_t`, `w_w` and `w_s = w_t + c₀ w_w` have supports whose exponents go to infinity. Then the coefficient of `w_s` at each `u` is the coefficient of `w_t` plus `c₀` times the coefficient of `w_w`. The proof truncates the three supports beyond `u` and uses that a nonzero finite sum of monomials has the value of its largest monomial. -/
+theorem coeff_add (hk : ∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1)
+    (hinj : Function.Injective fun u => W.valuation (φ u : Ω)) {wt ww : Ω} (c₀ : k)
+    {a b e : ℕ → G} {α β γ : ℕ → k} (ht : IsSupport k W φ wt a α) (hw : IsSupport k W φ ww b β)
+    (hs : IsSupport k W φ (wt + algebraMap k Ω c₀ * ww) e γ)
+    (hut : ∀ u, ∃ n, W.valuation (φ (a n) : Ω) < W.valuation (φ u : Ω))
+    (huw : ∀ u, ∃ n, W.valuation (φ (b n) : Ω) < W.valuation (φ u : Ω))
+    (hus : ∀ u, ∃ n, W.valuation (φ (e n) : Ω) < W.valuation (φ u : Ω)) (u : G) :
+    coeff e γ u = coeff a α u + c₀ * coeff b β u := by
+  obtain ⟨Ft, hFt, hFtu⟩ := exists_trunc ht (hut u)
+  obtain ⟨Fw, hFw, hFwu⟩ := exists_trunc hw (huw u)
+  obtain ⟨Fs, hFs, hFsu⟩ := exists_trunc hs (hus u)
+  set D := Fs - Ft - c₀ • Fw with hD
+  have hDu : D u = coeff e γ u - coeff a α u - c₀ * coeff b β u := by
+    rw [hD, Finsupp.sub_apply, Finsupp.sub_apply, Finsupp.smul_apply, smul_eq_mul, hFtu, hFwu,
+      hFsu]
+  by_contra hne
+  have hDu0 : D u ≠ 0 := by
+    rw [hDu, sub_sub, sub_ne_zero]
+    exact hne
+  have hle := T2SupportSequence.MonomialSum.valuation_le_of_mem_support φ hk hinj
+    (Finsupp.mem_support_iff.2 hDu0)
+  have heval : T2SupportSequence.MonomialSum.eval φ D =
+      -(wt + algebraMap k Ω c₀ * ww - T2SupportSequence.MonomialSum.eval φ Fs) +
+        (wt - T2SupportSequence.MonomialSum.eval φ Ft) +
+          algebraMap k Ω c₀ * (ww - T2SupportSequence.MonomialSum.eval φ Fw) := by
+    simp only [hD, T2SupportSequence.MonomialSum.eval, map_sub, map_smul, Algebra.smul_def]
+    ring
+  have hc₀ : W.valuation (algebraMap k Ω c₀ * (ww - T2SupportSequence.MonomialSum.eval φ Fw)) <
+      W.valuation (φ u : Ω) := by
+    by_cases h0 : c₀ = 0
+    · rw [h0, map_zero, zero_mul, map_zero]
+      exact (W.valuation.pos_iff).2 (Units.ne_zero _)
+    · rw [map_mul, hk c₀ h0, one_mul]
+      exact hFw
+  have hlt : W.valuation (T2SupportSequence.MonomialSum.eval φ D) < W.valuation (φ u : Ω) := by
+    rw [heval]
+    refine Valuation.map_add_lt _ (Valuation.map_add_lt _ ?_ hFt) hc₀
+    rw [Valuation.map_neg]
+    exact hFs
+  exact lt_irrefl _ (hle.trans_lt hlt)
+
+/-- The exponents of the support of `w_t + c₀ w_w` are exponents of `w_t` or of `w_w`. -/
+theorem range_subset_of_add (hk : ∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1)
+    (hinj : Function.Injective fun u => W.valuation (φ u : Ω)) {wt ww : Ω} (c₀ : k)
+    {a b e : ℕ → G} {α β γ : ℕ → k} (ht : IsSupport k W φ wt a α) (hw : IsSupport k W φ ww b β)
+    (hs : IsSupport k W φ (wt + algebraMap k Ω c₀ * ww) e γ)
+    (hut : ∀ u, ∃ n, W.valuation (φ (a n) : Ω) < W.valuation (φ u : Ω))
+    (huw : ∀ u, ∃ n, W.valuation (φ (b n) : Ω) < W.valuation (φ u : Ω))
+    (hus : ∀ u, ∃ n, W.valuation (φ (e n) : Ω) < W.valuation (φ u : Ω)) :
+    Set.range e ⊆ Set.range a ∪ Set.range b := by
+  rintro _ ⟨n, rfl⟩
+  have h := coeff_ne_zero hs n
+  rw [coeff_add hk hinj c₀ ht hw hs hut huw hus] at h
+  by_cases ha : coeff a α (e n) = 0
+  · rw [ha, zero_add] at h
+    exact Or.inr (mem_range_of_coeff_ne_zero (right_ne_zero_of_mul h))
+  · exact Or.inl (mem_range_of_coeff_ne_zero ha)
+
+/-- **Two values of the parameter** (Volume 9, Lemma 3.55.18, step 3 of the proof, of the handbook). For `c₁ ≠ c₂`, each exponent of `w_t` or of `w_w` is an exponent of `w_t + c₁ w_w` or of `w_t + c₂ w_w`. -/
+theorem range_subset_of_ne (hk : ∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1)
+    (hinj : Function.Injective fun u => W.valuation (φ u : Ω)) {wt ww : Ω} {c₁ c₂ : k}
+    (hc : c₁ ≠ c₂) {a b e₁ e₂ : ℕ → G} {α β γ₁ γ₂ : ℕ → k} (ht : IsSupport k W φ wt a α)
+    (hw : IsSupport k W φ ww b β) (hs₁ : IsSupport k W φ (wt + algebraMap k Ω c₁ * ww) e₁ γ₁)
+    (hs₂ : IsSupport k W φ (wt + algebraMap k Ω c₂ * ww) e₂ γ₂)
+    (hut : ∀ u, ∃ n, W.valuation (φ (a n) : Ω) < W.valuation (φ u : Ω))
+    (huw : ∀ u, ∃ n, W.valuation (φ (b n) : Ω) < W.valuation (φ u : Ω))
+    (hus₁ : ∀ u, ∃ n, W.valuation (φ (e₁ n) : Ω) < W.valuation (φ u : Ω))
+    (hus₂ : ∀ u, ∃ n, W.valuation (φ (e₂ n) : Ω) < W.valuation (φ u : Ω)) :
+    Set.range a ∪ Set.range b ⊆ Set.range e₁ ∪ Set.range e₂ := by
+  intro u hu
+  by_contra hne
+  rw [Set.mem_union, not_or] at hne
+  have h₁ := coeff_add hk hinj c₁ ht hw hs₁ hut huw hus₁ u
+  have h₂ := coeff_add hk hinj c₂ ht hw hs₂ hut huw hus₂ u
+  rw [coeff_eq_zero γ₁ hne.1] at h₁
+  rw [coeff_eq_zero γ₂ hne.2] at h₂
+  have hB : coeff b β u = 0 := by
+    have h3 : (c₁ - c₂) * coeff b β u = 0 := by linear_combination h₂ - h₁
+    exact (mul_eq_zero.1 h3).resolve_left (sub_ne_zero.2 hc)
+  have hA : coeff a α u = 0 := by
+    rw [hB, mul_zero, add_zero] at h₁
+    exact h₁.symm
+  rcases hu with ⟨n, rfl⟩ | ⟨n, rfl⟩
+  · exact coeff_ne_zero ht n hA
+  · exact coeff_ne_zero hw n hB
+
+end Coeff
+
 /-! ### The step and the reduction -/
 
 section Hypothesis
