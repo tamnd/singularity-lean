@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the named hypothesis `CaseTwoOffValue` of `Singularity/Valuation/T2DefectStep.lean` for Target T2 (issue #580, item B6), in `Singularity/Valuation/T2Dominance.lean` (Volume 9, Theorem 5.3.8, the proof, Case 2 with Sub-cases 2a and 2b, over the union base of $G' = n_0^{-1}G$). `caseTwoOffValue_holds` proves `CaseTwoOffValue p r`, and `defectStep_of_caseOne_of_dominanceAtValue` gives `T2Assembly.DefectStep p r` from `DominanceAtValue p r` and `CaseOneDichotomy p r`. The file also proves the graded $p$-basis of the union base (`gradedPBasis_unionBase`) and `TieOddDistance` and `TieOddPartObstruction` over the union base of $G'$. `DominanceAtValue` and `CaseOneDichotomy` are not proved, and Target T2 is not proved.
+
 ## 0.4.111 - 2026-12-02
 
 ### Added
