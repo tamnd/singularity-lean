@@ -16,6 +16,7 @@ import Singularity.Algebra.NodeBlowupCharts
 import Singularity.Algebra.NodeBlowupOtherCharts
 import Singularity.Algebra.NodeBlowupCover
 import Singularity.Algebra.ReesAwayChart
+import Singularity.Algebra.ReesAwayOverlap
 import Singularity.Algebra.NodeRegular
 import Singularity.Algebra.SurfaceRegularExamples
 import Singularity.Algebra.CofinalChains
@@ -404,6 +405,7 @@ import Singularity.Valuation.Coarsening
 import Singularity.Valuation.CoarseningValueGroup
 import Singularity.Valuation.CompositeValuation
 import Singularity.Valuation.FundamentalInequalityOverring
+import Singularity.Valuation.FundamentalInequalityGeneral
 import Singularity.Valuation.InftyPlace
 import Singularity.Valuation.QuadraticExtension
 import Singularity.Valuation.PthPowerApproximation
@@ -472,6 +474,7 @@ import Singularity.Surface.BlowupCurveDelta
 import Singularity.Surface.BlowupCurveMultiplicity
 import Singularity.Surface.BlowupCurveContactChart
 import Singularity.Surface.BlowupCurveOtherPairs
+import Singularity.Surface.BlowupChartAway
 import Singularity.Surface.BlowupCurveSncCount
 import Singularity.Surface.POneTransitionDegree
 import Singularity.Surface.IsolatedSingular
@@ -499,6 +502,7 @@ import Singularity.Valuation.PIndependentValues
 import Singularity.Valuation.LocalUniformizationCells
 import Singularity.Valuation.OpenCaseResidueAlgebraic
 import Singularity.Valuation.FrobeniusDescentAllFields
+import Singularity.Valuation.OpenCaseNonAbhyankar
 import Singularity.Valuation.DefectOneFinitelyGenerated
 import Singularity.Valuation.TameCorankOne
 import Singularity.Valuation.PurelyInseparableStepStatement
@@ -510,11 +514,12 @@ import Singularity.Valuation.T1HenselExtension
 import Singularity.Valuation.T1HenselInvariance
 import Singularity.Valuation.T1Henselization
 import Singularity.Valuation.T1HahnBase
-import Singularity.Valuation.KaplanskyAlgebraic
-import Singularity.Valuation.T1ResidueField
 import Singularity.Valuation.T1TranscendentalType
 import Singularity.Valuation.T1BasePBasis
 import Singularity.Valuation.T1AlgebraicMaximal
+import Singularity.Valuation.KaplanskyAlgebraic
+import Singularity.Valuation.T1ResidueField
+import Singularity.Valuation.T1TameExtension
 import Singularity.Valuation.T1SwapHensel
 import Singularity.Algebra.PerfectOfFinite
 import Singularity.Algebra.SeparableOfFrobenius
