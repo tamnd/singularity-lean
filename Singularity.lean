@@ -328,6 +328,7 @@ import Singularity.Valuation.T1TieObstruction
 import Singularity.Valuation.T1MonomialPBasis
 import Singularity.Valuation.T1ComponentDistance
 import Singularity.Valuation.T1GradedSum
+import Singularity.Valuation.T1ZeroDistanceData
 import Singularity.Valuation.EtaleRegular
 import Singularity.Valuation.EtaleGenerator
 import Singularity.Valuation.EtaleGeneratorExistence
