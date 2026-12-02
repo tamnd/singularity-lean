@@ -13410,8 +13410,8 @@ status:
       note: 'Volume IX, Lemma 5.4.1, part 3, of the handbook, for Target T2. The union base of G prime = G over n0 is algebraically maximal, for each n0-th root psi of the monomial map.'
     - name: Singularity.T2DefectStep.DominanceAtValue
       kind: statement
-      status: open
-      note: 'Volume IX, Theorem 5.3.8 of the handbook, with Theorem 5.3.7, over the union base of G prime, for Target T2. If the distance of the coordinate to the base is a value of the base, then a representative is strictly linearly dominant at it. Not proved.'
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, with Theorem 5.3.7, over the union base of G prime, for Target T2. If the distance of the coordinate to the base is a value of the base, then a representative is strictly linearly dominant at it. Proved as T2DominanceAtValue.dominanceAtValue_holds.'
     - name: Singularity.T2DefectStep.CaseOneDichotomy
       kind: statement
       status: open
@@ -13547,4 +13547,40 @@ status:
     - name: Singularity.T2Dominance.defectStep_of_caseOne_of_dominanceAtValue
       kind: theorem
       status: proved
-      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. DominanceAtValue and CaseOneDichotomy give the hypothesis T2Assembly.DefectStep. These two hypotheses are not proved, and Target T2 is not proved.'
+      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. DominanceAtValue and CaseOneDichotomy give the hypothesis T2Assembly.DefectStep. DominanceAtValue is proved as T2DominanceAtValue.dominanceAtValue_holds. CaseOneDichotomy is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2DominanceAtValue.exists_isLinearlyDominant_of_roots
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, kernel 13, over a base. Let E be a field of roots over the base B with graded p-bases, let E be algebraically maximal, and let the values of the elements c y^a separate the exponents. Then the tie values give the conclusion of DominanceAtValue.'
+    - name: Singularity.T2DominanceAtValue.isValueGrading_radicalGrading_of_ne
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the radical grading of L(theta, y), over a base. The radical grading is a value grading when the values of the elements c y^a separate the exponents a.'
+    - name: Singularity.T2DominanceAtValue.exists_polynomialRepresentative
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.29 and Lemma 4.2.19 of the handbook, H3 over the union base of G prime, for Target T2. A defect step has a representative g in B[X] with g(theta0) = AS(theta) - AS(s).'
+    - name: Singularity.T2DominanceAtValue.exists_isLinearlyDominant_of_root
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, kernel 13 over the union base of G prime, for Target T2. The field of roots is the union base of the p^n-th root of psi. The tie values give the conclusion of DominanceAtValue.'
+    - name: Singularity.T2DominanceAtValue.not_root_of_oddPart
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.2, Steps 1, 3 and 4, and Theorem 5.7.9, Step 2, of the handbook, over an algebraically maximal base. The odd part obstruction gives the root obstruction of the tie theorem.'
+    - name: Singularity.T2DominanceAtValue.exists_valuation_eq_pow_of_tie
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.2 of the handbook, the tie theorem, over a base. The value of the Hasse derivative at a tie index is a p-th power of a value of the base, from the root obstruction.'
+    - name: Singularity.T2DominanceAtValue.oddPart_rootBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.7.9, Step 2, and Theorem 5.7.15, part 1, of the handbook, over the union base of G prime, for Target T2. The odd part obstruction in membership form, from T2Dominance.tieOddPartObstruction_rootBase.'
+    - name: Singularity.T2DominanceAtValue.dominanceAtValue_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook for lambda in G prime, with Theorem 4.4.4 and Theorem 4.4.2, for Target T2. The hypothesis T2DefectStep.DominanceAtValue holds for each p and r.'
+    - name: Singularity.T2DominanceAtValue.defectStep_of_caseOne
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. CaseOneDichotomy gives the hypothesis T2Assembly.DefectStep. CaseOneDichotomy is not proved, and Target T2 is not proved.'
