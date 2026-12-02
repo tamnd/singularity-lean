@@ -298,17 +298,23 @@ theorem idealChartOverlapEquiv_cocycle (hf : f ∈ I) (hg : g ∈ I) (hh : h ∈
     mul_right_comm (reesDegOne hf) (reesDegOne hg) (reesDegOne hh)
   have e₁ : (idealChartTripleEquiv hg hf hh hyg).toRingHom.comp ψ₁ =
       (idealChartTripleEquiv hf hg hh hyf).toRingHom :=
-    idealChartTripleMapFst_ringHom_ext hg hh f fun z => by
+    by
+      apply idealChartTripleMapFst_ringHom_ext hg hh f
+      intro z
       rw [RingHom.comp_apply, h₁]
       exact idealChartTripleEquiv_overlap₁ hf hg hh hyf hyg rfl z
   have e₂ : (idealChartTripleEquiv hh hf hg hyh).toRingHom.comp ψ₂ =
       (idealChartTripleEquiv hg hf hh hyg).toRingHom :=
-    idealChartTripleMapSnd_ringHom_ext hf hh g fun z => by
+    by
+      apply idealChartTripleMapSnd_ringHom_ext hf hh g
+      intro z
       rw [RingHom.comp_apply, h₂]
       exact idealChartTripleEquiv_overlap₂ hf hg hh hyg hyh hx₂ z
   have e₃ : (idealChartTripleEquiv hh hf hg hyh).toRingHom.comp ψ₃ =
       (idealChartTripleEquiv hf hg hh hyf).toRingHom :=
-    idealChartTripleMapSnd_ringHom_ext hg hh f fun z => by
+    by
+      apply idealChartTripleMapSnd_ringHom_ext hg hh f
+      intro z
       rw [RingHom.comp_apply, h₃]
       exact idealChartTripleEquiv_overlap₃ hf hg hh hyf hyh hx₃ z
   refine RingHom.ext fun w => (idealChartTripleEquiv hh hf hg hyh).injective ?_
