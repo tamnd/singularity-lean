@@ -33,6 +33,7 @@ Let `S ⊆ L` be the set of the approximation points (the image of the base `B`)
 * `Singularity.exists_frobeniusReduction_isCutLinearlyDominant`: the Frobenius reduction (kernel 10) with cut weights.
 * `Singularity.cutWeightLT_of_descent`, `Singularity.isCutLinearlyDominant_of_negativeDescent`: the negative distance descent (kernel 11) with cut weights, for a tie free cut. It needs no grading and no tie theorem.
 * `Singularity.IsCutLinearlyDominant.exists_aeval_mul_pow_lt`: `M(g) = {1}` in the cut form gives the conclusion of `Singularity.T1CaseOne.CaseOneIrrational` for `g`.
+* `Singularity.IsCutDominantAt.forall_aeval`, `Singularity.IsCutLinearlyDominant.exists_oddDominant`: the cut form of this file is the cut form of `Singularity.T1CaseOneIrrational.OddDominantRepresentative`, and `M(g) = {1}` gives its first alternative `J = 1`.
 * `Singularity.isCutDominantAt_iff`: the cut form of condition (D) for all indices `j ≥ 1` is equivalent to the form for the indices `1 ≤ j ≤ deg f`.
 
 ## The proofs
@@ -49,7 +50,7 @@ The same argument for the index `1` gives `w (C_a'(t)) < m`, so `w (f₀'(t)) = 
 
 ## Use in Case 1
 
-In the irrational case, `Singularity.isDistanceCut_of_comap_eq` and `Singularity.isTieFreeCut_of_comap_eq` give the two properties of the cut of the points of `B` from the hypothesis of `CaseOneIrrational`. Kernel 10 over the radical base `K_E` at a good centre gives `F` with `M(F) = {1}` in the cut form. The bound `1 < m * w (θ₀ - b)` is fact (F2) for `F`. With the component bound `hCw`, kernel 11 gives `M(f^0) = {1}` in the cut form, and `Singularity.IsCutLinearlyDominant.exists_aeval_mul_pow_lt` gives the conclusion of `CaseOneIrrational` for `f^0`.
+In the irrational case, `Singularity.isDistanceCut_of_comap_eq` and `Singularity.isTieFreeCut_of_comap_eq` give the two properties of the cut of the points of `B` from the hypothesis of `CaseOneIrrational`. Kernel 10 over the radical base `K_E` at a good centre gives `F` with `M(F) = {1}` in the cut form. The bound `1 < m * w (θ₀ - b)` is fact (F2) for `F`. With the component bound `hCw`, kernel 11 gives `M(f^0) = {1}` in the cut form. Then `Singularity.IsCutLinearlyDominant.exists_oddDominant` gives the first alternative `J = 1` of `Singularity.T1CaseOneIrrational.OddDominantRepresentative` for `f^0`, and `Singularity.IsCutLinearlyDominant.exists_aeval_mul_pow_lt` gives the conclusion of `CaseOneIrrational` for `f^0` directly.
 
 ## What is not proved
 
@@ -644,6 +645,37 @@ theorem isCutDominantAt_iff (hS : S.Nonempty) (hne : ∀ b ∈ S, w (t - b) ≠ 
     · rw [hasseDeriv_eq_zero_of_lt_natDegree f j (by omega), eval_zero, map_zero]
       exact cutWeightLT_zero hS fun b hb =>
         zero_lt_iff.2 (mul_ne_zero ((Valuation.ne_zero_iff w).2 hJ) (pow_ne_zero J (hne b hb)))
+
+/-- **Condition (D) over a base field.** Let `g ∈ K[X]`, and let the index `J` be dominant in the cut form for the points of the image of `K`. Then for each index `1 ≤ j ≤ deg g` with `j ≠ J` some `a ∈ K` has `w (g^[j](t)) * w (t - b₁) ^ j < w (g^[J](t)) * w (t - b) ^ J` for all `b₁, b ∈ K` with `w (t - b₁) ≤ w (t - a)`. For `K = B` and `t = θ₀`, this is the form of the dominance in `Singularity.T1CaseOneIrrational.OddDominantRepresentative`. -/
+theorem IsCutDominantAt.forall_aeval {K : Type*} [Field K] [Algebra K L] {g : K[X]} {J : ℕ}
+    (h : IsCutDominantAt w t (Set.range (algebraMap K L)) (g.map (algebraMap K L)) J) :
+    ∀ j ∈ (Icc 1 g.natDegree).erase J, ∃ a : K, ∀ b₁ : K,
+      w (t - algebraMap K L b₁) ≤ w (t - algebraMap K L a) → ∀ b : K,
+        w (aeval t (hasseDeriv j g)) * w (t - algebraMap K L b₁) ^ j <
+          w (aeval t (hasseDeriv J g)) * w (t - algebraMap K L b) ^ J := by
+  have hG : ∀ j, (hasseDeriv j (g.map (algebraMap K L))).eval t = aeval t (hasseDeriv j g) :=
+    fun j => by rw [hasseDeriv_map, eval_map_algebraMap]
+  intro j hj
+  obtain ⟨hjJ, hjm⟩ := mem_erase.1 hj
+  obtain ⟨_, ⟨a, rfl⟩, ha⟩ := h j (mem_Icc.1 hjm).1 hjJ
+  refine ⟨a, fun b₁ hle b => ?_⟩
+  rw [← hG, ← hG]
+  exact ha _ ⟨b₁, rfl⟩ hle _ ⟨b, rfl⟩
+
+/-- **The dominant index `1` in the form of `OddDominantRepresentative`.** Let `g ∈ K[X]`, and let `M(g) = {1}` in the cut form for the points of the image of `K`. Then the index `J = 1` has `1 ≤ J ≤ deg g` and `g^[J](t) ≠ 0`, and it is dominant in the cut form for the indices `j ≤ deg g`. For `K = B` and `t = θ₀`, this is the first alternative of `Singularity.T1CaseOneIrrational.OddDominantRepresentative` for `g`. -/
+theorem IsCutLinearlyDominant.exists_oddDominant {K : Type*} [Field K] [Algebra K L] {g : K[X]}
+    (h : IsCutLinearlyDominant w t (Set.range (algebraMap K L)) (g.map (algebraMap K L))) :
+    ∃ J ∈ Icc 1 g.natDegree, aeval t (hasseDeriv J g) ≠ 0 ∧
+      (∀ j ∈ (Icc 1 g.natDegree).erase J, ∃ a : K, ∀ b₁ : K,
+        w (t - algebraMap K L b₁) ≤ w (t - algebraMap K L a) → ∀ b : K,
+          w (aeval t (hasseDeriv j g)) * w (t - algebraMap K L b₁) ^ j <
+            w (aeval t (hasseDeriv J g)) * w (t - algebraMap K L b) ^ J) ∧ J = 1 := by
+  obtain ⟨h1, -⟩ := h.exists_aeval_mul_pow_lt
+  have hdeg : 1 ≤ g.natDegree := by
+    by_contra hd
+    rw [hasseDeriv_eq_zero_of_lt_natDegree g 1 (by omega), map_zero] at h1
+    exact h1 rfl
+  exact ⟨1, mem_Icc.2 ⟨le_rfl, hdeg⟩, h1, IsCutDominantAt.forall_aeval h, rfl⟩
 
 end CaseOne
 
