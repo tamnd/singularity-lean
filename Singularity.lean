@@ -330,15 +330,12 @@ import Singularity.Valuation.T1TieUniformGain
 import Singularity.Valuation.T1TieTheorem
 import Singularity.Valuation.T1TieObstruction
 import Singularity.Valuation.T1HahnRepresentative
-import Singularity.Valuation.T1DistanceFrobenius
-import Singularity.Valuation.T1DistanceNegative
-import Singularity.Valuation.T1DistanceZero
-import Singularity.Valuation.T1DistanceDominantIndex
-import Singularity.Valuation.T1DistanceLink
 import Singularity.Valuation.T1ApproximationType
 import Singularity.Valuation.T1TieLink
 import Singularity.Valuation.T1TameBaseChange
 import Singularity.Valuation.InseparableStepChart
+import Singularity.Valuation.InseparableStepPoint
+import Singularity.Valuation.InseparableStepPointClean
 import Singularity.Valuation.InseparableStepWeierstrass
 import Singularity.Valuation.T1MonomialPBasis
 import Singularity.Valuation.T1ComponentDistance
@@ -474,6 +471,8 @@ import Singularity.Surface.BlowupCurveLength
 import Singularity.Surface.BlowupCurveDelta
 import Singularity.Surface.BlowupCurveMultiplicity
 import Singularity.Surface.BlowupCurveContactChart
+import Singularity.Surface.BlowupCurveOtherPairs
+import Singularity.Surface.BlowupCurveSncCount
 import Singularity.Surface.POneTransitionDegree
 import Singularity.Surface.IsolatedSingular
 import Singularity.Surface.CuspPairBlowup
@@ -499,6 +498,7 @@ import Singularity.Valuation.DerivationDistance
 import Singularity.Valuation.PIndependentValues
 import Singularity.Valuation.LocalUniformizationCells
 import Singularity.Valuation.OpenCaseResidueAlgebraic
+import Singularity.Valuation.FrobeniusDescentAllFields
 import Singularity.Valuation.DefectOneFinitelyGenerated
 import Singularity.Valuation.TameCorankOne
 import Singularity.Valuation.PurelyInseparableStepStatement
@@ -511,8 +511,10 @@ import Singularity.Valuation.T1HenselInvariance
 import Singularity.Valuation.T1Henselization
 import Singularity.Valuation.T1HahnBase
 import Singularity.Valuation.KaplanskyAlgebraic
+import Singularity.Valuation.T1ResidueField
 import Singularity.Valuation.T1TranscendentalType
 import Singularity.Valuation.T1BasePBasis
+import Singularity.Valuation.T1AlgebraicMaximal
 import Singularity.Valuation.T1SwapHensel
 import Singularity.Algebra.PerfectOfFinite
 import Singularity.Algebra.SeparableOfFrobenius
@@ -538,3 +540,4 @@ import Singularity.Valuation.T1LocalUniformization
 import Singularity.Valuation.T1DescentAssembly
 import Singularity.Valuation.T1DefectStep
 import Singularity.Valuation.T1DominanceAtValue
+import Singularity.Valuation.OpenCasePatchFund4
