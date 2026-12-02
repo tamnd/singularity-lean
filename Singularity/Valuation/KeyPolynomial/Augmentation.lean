@@ -2,14 +2,14 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.KeyPolynomials
+import Singularity.Valuation.KeyPolynomial.Basic
 
 /-!
 # The augmented valuation
 
 Let `μ` be a valuation on `K[X]` and let `φ` be a key polynomial for `μ`. This file proves that the augmentation `[μ; φ, γ]` of Definition 3.3.4 is a valuation on `K[X]`. This is part 1 of Theorem 3.3.5 of Volume 3 of the handbook (MacLane-Vaquié). The file also proves part 2, and the first claim of part 3: `φ` is a key polynomial for `[μ; φ, γ]`.
 
-The conventions are those of `Singularity/Valuation/KeyPolynomials.lean`. The valuations are multiplicative. Thus the handbook condition `γ > μ(φ)` is `γ < μ φ` here, the inequality `μ ≤ μ'` of the handbook is `μ' f ≤ μ f` here, and `γ = ∞` is `γ = 0`. The file assumes only `γ ≤ μ φ`. For `γ = μ φ` the augmentation is `μ` (`augmentedValuation_eq_self`).
+The conventions are those of `Singularity/Valuation/KeyPolynomial/Basic.lean`. The valuations are multiplicative. Thus the handbook condition `γ > μ(φ)` is `γ < μ φ` here, the inequality `μ ≤ μ'` of the handbook is `μ' f ≤ μ f` here, and `γ = ∞` is `γ = 0`. The file assumes only `γ ≤ μ φ`. For `γ = μ φ` the augmentation is `μ` (`augmentedValuation_eq_self`).
 
 ## The proof
 
@@ -30,7 +30,7 @@ The conventions are those of `Singularity/Valuation/KeyPolynomials.lean`. The va
 * `Singularity.muDvd_iff_of_forall_eq`: the criterion for `[μ; φ, γ]`-divisibility by `φ`.
 * `Singularity.augmentedValuationFun_sum_mul_pow` and `Singularity.KeyPolynomial.muEquiv_augmentedValuation_mul_modByMonic`: two elementwise parts of the second claim of part 3. The first gives the value of `∑ cⱼ φ ^ j` for `cⱼ` of degree less than the degree of `φ`. The second says that for `γ < μ φ` a product `a * b` of such polynomials is `[μ; φ, γ]`-equivalent to its remainder modulo `φ`.
 
-The file does not prove the rest of part 3 of Theorem 3.3.5, that is the description of the graded algebra of `[μ; φ, γ]` as a polynomial ring. It does not prove part 4. The file `Singularity/Valuation/MacLaneStep.lean` proves one step of the chain of part 4.
+The file does not prove the rest of part 3 of Theorem 3.3.5, that is the description of the graded algebra of `[μ; φ, γ]` as a polynomial ring. It does not prove part 4. The file `Singularity/Valuation/KeyPolynomial/MacLaneStep.lean` proves one step of the chain of part 4.
 
 ## References
 

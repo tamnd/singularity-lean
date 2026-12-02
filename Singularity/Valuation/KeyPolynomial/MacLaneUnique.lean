@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.MacLaneChain
+import Singularity.Valuation.KeyPolynomial.MacLaneChain
 
 /-!
 # The choice of the key polynomial, and the graded algebra of an augmentation
@@ -17,7 +17,7 @@ The second is the claim of part 3 of Theorem 3.3.5 on the graded algebra, in the
 * The initial form of each `f` is a polynomial in `in φ` over `Δ`: `f` is `μ'`-equivalent to the sum of the terms `aⱼ φ ^ j` of its `φ`-expansion with `μ' (aⱼ φ ^ j) = μ' f` (`KeyPolynomial.muEquiv_augmentedValuation_sum_filter`).
 * The element `in φ` is transcendental over `Δ`: for `cⱼ` of degree less than the degree of `φ`, the value of `∑ cⱼ φ ^ j` is the maximum of the values of the terms (`augmentedValuationFun_sum_mul_pow`, `KeyPolynomial.augmentedValuation_sum_mul_pow`). So a sum of terms `in(cⱼ) (in φ) ^ j` of the same degree is not `0`.
 
-The conventions are those of `Singularity/Valuation/KeyPolynomials.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the handbook is `∀ f, ν f ≤ μ f` here, `μ(φ) < ν(φ)` is `ν φ < μ φ`, and `MuEquiv μ φ ψ` is `μ (φ - ψ) < μ φ`.
+The conventions are those of `Singularity/Valuation/KeyPolynomial/Basic.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the handbook is `∀ f, ν f ≤ μ f` here, `μ(φ) < ν(φ)` is `ν φ < μ φ`, and `MuEquiv μ φ ψ` is `μ (φ - ψ) < μ φ`.
 
 ## The proof
 
