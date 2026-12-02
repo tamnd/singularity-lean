@@ -15,6 +15,8 @@ The setting is a tower `K → N → F`. The field `K` is the base after the tame
 ## Main definitions
 
 * `Singularity.TieOddPartObstruction K N w p θ`: Step 2 of Theorem 5.7.9 (the contradiction in `N'`). Let the value group of `N` be the value group of `K`. Let `κ, A ∈ K`, let `w(κ) < 1`, let `w(κ)` not be a `p`-th power of a value of `N`, and let the distance of `θ` from `K` be `w(κ) ^ (-1 / p)`, not attained, in cut form. Then the equation `X ^ p - X = κ (θ ^ p - θ - A)` has no root `X ∈ N`. In additive notation: `v(κ) = -μ > 0`, `-μ ∉ pG` and `dist(θ, K) = μ / p`.
+* `Singularity.TieOddDistance K w p θ`: the output of the paragraph "The reduction of `w`" of Step 2. Under the same hypotheses on `κ` and `A`, with `g* = κ (θ ^ p - θ - A)`, some `R > 1` has `R ≤ w(g* - ℘(e))` for each `e ∈ K`. In additive notation, `sup_{e ∈ K} v(g* - ℘(e)) < 0`. It involves only `K` and `θ`.
+* `Singularity.TieOddReduction K w p θ`: the element `e` of the paragraph "The end" of Step 2. Some `e ∈ K` has `w(g* - ℘(e)) > 1`, and this value is not a `p`-th power of a value of `K`.
 
 ## Main results
 
@@ -22,6 +24,9 @@ The setting is a tower `K → N → F`. The field `K` is the base after the tame
 * `Singularity.lt_valuation_sub_pow_of_artinSchreier_dist` and `Singularity.exists_valuation_sub_pow_lt_of_artinSchreier_dist`: Theorem 5.7.5, part 1, read from `g` to `θ`. If the distance of `g` from `K` is `M` in cut form, then the distance of `θ` is `M ^ (1 / p)`, and it is not attained.
 * `Singularity.tieObstruction_of_oddPart`: `TieObstruction` for `m = m₀ ∈ K` from `TieOddPartObstruction`, best approximation over `K`, the defect step data and the distance of `f(t)`.
 * `Singularity.tie_value_mem_pGroup_of_oddPart`: the tie theorem `β_J ∈ pG` over `K` from `TieOddPartObstruction`. The value of `(D^[J] f)(t)` is the `p`-th power of the value of an element of `K`.
+* `Singularity.tieOddReduction_of_oddDistance`: `TieOddReduction` from `TieOddDistance`, best approximation over `K`, the roots of `X ^ p - X - a` in `F` and the residues of `F` in `K`. The proof uses no Hahn field.
+* `Singularity.tieOddPartObstruction_of_oddReduction`: `TieOddPartObstruction` from `TieOddReduction`, with Lemma 4.2.21, part 2, and the value group of `N`.
+* `Singularity.tieOddPartObstruction_of_oddDistance`: `TieOddPartObstruction` from `TieOddDistance` and the hypotheses above.
 
 ## The proof
 
@@ -29,12 +34,12 @@ Let `X ∈ N` with `X ^ p - X = (m₀ ι(c))⁻¹ (f(t) - f(a))`, and let `w(m�
 
 ## What is not proved
 
-* `TieOddPartObstruction` is not proved. It is Step 2 of Theorem 5.7.9. Over a union base the handbook proves it with the embedding `ι` of Proposition 5.7.4 into the Hahn field `H_{G_λ}` and the map `R` of Lemma 5.3.2. So the handbook proof of Step 2 needs a Hahn embedding of `K(θ)^h`. It needs no extension of `ι` to the root and no theorem of Kaplansky. A proof for a general base would need a replacement for the odd part of `κ θ ^ p`.
+* `TieOddDistance` is not proved. It is the part of Step 2 of Theorem 5.7.9 that uses the Hahn field. Over a union base the handbook proves it with the embedding `ι` of Proposition 5.7.4 into the Hahn field `H_{G_λ}` and the map `R` of Lemma 5.3.2. So the handbook proof of Step 2 needs a Hahn embedding of `K(θ)^h`. It needs no extension of `ι` to the root and no theorem of Kaplansky. A proof for a general base would need a replacement for the odd part of `κ θ ^ p`. The rest of Step 2 is proved here: `TieOddDistance` gives `TieOddReduction`, and `TieOddReduction` gives `TieOddPartObstruction`.
 * The handbook takes `κ = c x^{-μ}` with `c ∈ k`. Here `κ = (m₀ φ(c))⁻¹` for any `m₀ ∈ K` of the value `μ`. For a union base the two forms differ by a factor `u` with `w(u - 1) < 1`. The term `(u - 1) κ θ ^ p` has a positive distance from `K` and goes into the part `z` of Corollary 4.2.37. This remark is not in the handbook.
 * Step 0 of Theorem 5.7.9, the tame base change to `G_λ = G + ℤλ` and the equality `G ∩ pG_λ = pG`, is not in this file. The theorem is stated over the base after the change, as `Singularity.tie_value_mem_pGroup` is. The conclusion is `β_J ∈ pG_λ`.
 * The distance `w(m₀) = dist(f(t), K)` is a hypothesis in cut form (`hdist_le`, `hdist_ge`), as in `Singularity.tieObstruction_of_hahn`. K3 (`Singularity.ImmediateOver.exists_valuation_sub_lt_iff_taylorMax`) gives the distance as `min_j (β_j + jλ)`, and this file does not join the two.
 * Best approximation over `K` (K1) is a hypothesis, as in `Singularity/Valuation/T2DistanceKernel.lean`. The statement that each element of `N` of value at most `1` is in `℘(N)` (Lemma 4.2.19) and the non-attainment of the distance of `θ` (Lemma 4.2.21, part 3, for the immediate extension `N(θ)`) are hypotheses.
-* The reduction does not use that the value group has rank one. The handbook uses rank one in Step 2 through the Hahn field.
+* The reduction does not use that the value group has rank one. The handbook uses rank one in Step 2 through the Hahn field, so only `TieOddDistance` may need it.
 * Target T2 is not proved here. Local uniformization in characteristic `p` in dimension 4 or more is open, and this file does not prove it.
 
 ## References
@@ -214,5 +219,141 @@ theorem tie_value_mem_pGroup_of_oddPart [CharP k p] [CharP N p] [IsAlgClosed k]
   exact ⟨c, by rw [hy, ← hNF, hc]⟩
 
 end Tie
+
+section OddDistance
+
+variable (K : Type*) {F Γ₀ : Type*} [Field K] [Field F] [Algebra K F]
+  [LinearOrderedCommGroupWithZero Γ₀]
+
+/-- **The odd part is far from `℘(K)`.** This is the named hypothesis of the second part of this file. It is the output of the paragraph "The reduction of `w`" of Volume 9, Theorem 5.7.9, Step 2, of the handbook, with Lemma 5.3.2, part 2. Let `κ, A ∈ K` satisfy the hypotheses of `TieOddPartObstruction`, with the `p`-th powers of the values of `K`, and put `g* = κ (θ ^ p - θ - A)`. Then some `R > 1` has `R ≤ w(g* - ℘(e))` for each `e ∈ K`. In additive notation, `sup_{e ∈ K} v(g* - ℘(e)) < 0`. Over a union base the handbook gets it from the Hahn embedding of Proposition 5.7.4 and the map `R` of Lemma 5.3.2: `R(ι(g*)) ≠ 0` has the value `δ < 0`, `R(℘(e)) = 0` for `e ∈ B'`, and part 2 gives `v(g* - ℘(e)) ≤ δ`. The identity `R(℘(e)) = 0` follows from `R(e ^ p) = R(e)`, and the handbook does not state it. It is not proved in Lean. -/
+def TieOddDistance (w : Valuation F Γ₀) (p : ℕ) (θ : F) : Prop :=
+  ∀ κ A : K, w (algebraMap K F κ) < 1 →
+    (∀ c : K, w (algebraMap K F κ) ≠ w (algebraMap K F c) ^ p) →
+    (∀ b : K, 1 < w (algebraMap K F κ) * w (θ - algebraMap K F b) ^ p) →
+    (∀ r : Γ₀, 1 < r → ∃ b : K, w (algebraMap K F κ) * w (θ - algebraMap K F b) ^ p < r) →
+    ∃ R : Γ₀, 1 < R ∧ ∀ e : K,
+      R ≤ w (algebraMap K F κ * (θ ^ p - θ - algebraMap K F A) - algebraMap K F (e ^ p - e))
+
+/-- **The element `e` of the end of Step 2.** This is the conclusion of the paragraph "The end" of Volume 9, Theorem 5.7.9, Step 2, of the handbook, before the use of Lemma 4.2.21. Let `κ, A ∈ K` satisfy the hypotheses of `TieOddPartObstruction`, with the `p`-th powers of the values of `K`, and put `g* = κ (θ ^ p - θ - A)`. Then some `e ∈ K` has `w(g* - ℘(e)) > 1`, and this value is not the `p`-th power of a value of `K`. In additive notation, `δ = v(g* - ℘(e)) < 0` and `δ ∉ pG`. The theorem `Singularity.tieOddReduction_of_oddDistance` proves it from `TieOddDistance`. -/
+def TieOddReduction (w : Valuation F Γ₀) (p : ℕ) (θ : F) : Prop :=
+  ∀ κ A : K, w (algebraMap K F κ) < 1 →
+    (∀ c : K, w (algebraMap K F κ) ≠ w (algebraMap K F c) ^ p) →
+    (∀ b : K, 1 < w (algebraMap K F κ) * w (θ - algebraMap K F b) ^ p) →
+    (∀ r : Γ₀, 1 < r → ∃ b : K, w (algebraMap K F κ) * w (θ - algebraMap K F b) ^ p < r) →
+    ∃ e : K,
+      1 < w (algebraMap K F κ * (θ ^ p - θ - algebraMap K F A) - algebraMap K F (e ^ p - e)) ∧
+      ∀ c : K, w (algebraMap K F κ * (θ ^ p - θ - algebraMap K F A) -
+        algebraMap K F (e ^ p - e)) ≠ w (algebraMap K F c) ^ p
+
+end OddDistance
+
+section OddReduction
+
+variable {K F Γ₀ : Type*} [Field K] [Field F] [Algebra K F] [LinearOrderedCommGroupWithZero Γ₀]
+  {p : ℕ} [Fact p.Prime] [CharP F p]
+
+/-- **The end of Step 2 from the distance of the odd part.** This proves `TieOddReduction` from `TieOddDistance` (Volume 9, Theorem 5.7.9, Step 2, the paragraph "The end", of the handbook). Let each element of `F` that is algebraic over `K` have a best approximation in `K`, let `F` contain the roots of `X ^ p - X - a` for `a ∈ K`, and let each element of `F` of value `1` have a residue in `K`. Choose `b ∈ K` with `w(κ) w(θ - b) ^ p < R`, let `α` be a root of `℘(X) = κ (℘(b) - A)`, and let `e` be a best approximation of `α` in `K`. Then `g* - ℘(e) = ℘(α - e) + κ (θ - b) ^ p - κ (θ - b)`, and the last two terms have a value smaller than `R`. So `w(g* - ℘(e)) = w(α - e) ^ p > 1`. If this value were `w(c) ^ p` with `c ∈ K`, a residue of `(α - e) / c` would give a better approximation of `α`. The proof uses no Hahn field. -/
+theorem tieOddReduction_of_oddDistance (w : Valuation F Γ₀) {θ : F}
+    (hroot : ∀ a : K, ∃ α : F, α ^ p - α = algebraMap K F a)
+    (hbest : ∀ α : F, IsAlgebraic K α →
+      ∃ b₀ : K, ∀ b : K, w (α - algebraMap K F b₀) ≤ w (α - algebraMap K F b))
+    (hres : ∀ x : F, w x = 1 → ∃ d : K, w (x - algebraMap K F d) < 1)
+    (hdist : TieOddDistance K w p θ) : TieOddReduction K w p θ := by
+  intro κ A hκ1 hκp hcut1 hcut2
+  have hp : p.Prime := Fact.out
+  obtain ⟨R, hR1, hR⟩ := hdist κ A hκ1 hκp hcut1 hcut2
+  obtain ⟨b, hb⟩ := hcut2 R hR1
+  have hκ0 : 0 < w (algebraMap K F κ) := zero_lt_iff.2 fun h => by
+    have := hcut1 b
+    rw [h, zero_mul] at this
+    exact not_lt.2 zero_le_one this
+  -- the distance of `θ` from `b` is larger than `1`
+  have hε : 1 < w (θ - algebraMap K F b) := by
+    by_contra hle
+    have h1 : w (θ - algebraMap K F b) ^ p ≤ 1 := pow_le_one' (not_lt.1 hle) p
+    have h2 := hcut1 b
+    have h3 : w (algebraMap K F κ) * w (θ - algebraMap K F b) ^ p ≤ w (algebraMap K F κ) := by
+      exact mul_le_of_le_one_right' h1
+    exact absurd (h2.trans_le h3) (not_lt.2 hκ1.le)
+  -- the root `α` and its best approximation `e`
+  obtain ⟨α, hα⟩ := hroot (κ * (b ^ p - b - A))
+  obtain ⟨e, he⟩ := hbest α (isAlgebraic_of_pow_sub_self_eq hα)
+  set z := (algebraMap K F κ) * (θ ^ p - θ - algebraMap K F A) - algebraMap K F (e ^ p - e) with hzdef
+  set T := (algebraMap K F κ) * (θ - algebraMap K F b) ^ p - (algebraMap K F κ) * (θ - algebraMap K F b) with hTdef
+  set U := (α - algebraMap K F e) ^ p - (α - algebraMap K F e) with hUdef
+  have hα' : α ^ p - α = (algebraMap K F κ) * (algebraMap K F b ^ p - algebraMap K F b - algebraMap K F A) := by
+    rw [hα, map_mul, map_sub, map_sub, map_pow]
+  have hzUT : z = U + T := by
+    rw [hzdef, hUdef, hTdef, sub_pow_char, sub_pow_char, map_sub, map_pow]
+    linear_combination -hα'
+  -- the value of `T`
+  have hTval : w T = w (algebraMap K F κ) * w (θ - algebraMap K F b) ^ p := by
+    have hlt : w ((algebraMap K F κ) * (θ - algebraMap K F b)) < w ((algebraMap K F κ) * (θ - algebraMap K F b) ^ p) := by
+      rw [Valuation.map_mul, Valuation.map_mul, map_pow]
+      exact mul_lt_mul_of_pos_left (lt_self_pow₀ hε hp.one_lt) hκ0
+    rw [hTdef, w.map_sub_eq_of_lt_left hlt, Valuation.map_mul, map_pow]
+  have hz : R ≤ w z := hR e
+  have hTz : w T < w z := by rw [hTval]; exact hb.trans_le hz
+  have hUz : w U = w z := by
+    have hU : U = z - T := by rw [hzUT]; ring
+    rw [hU, w.map_sub_eq_of_lt_left hTz]
+  have hz1 : 1 < w z := hR1.trans_le hz
+  have hU1 : 1 < w U := by rw [hUz]; exact hz1
+  have hUpow : w (α - algebraMap K F e) ^ p = w U :=
+    valuation_pow_eq_of_one_lt_valuation_pow_sub_self w hp.two_le hU1
+  refine ⟨e, hz1, fun c hc' => ?_⟩
+  have hc : w z = w (algebraMap K F c) ^ p := hc'
+  -- a value `w(c) ^ p` gives a better approximation of `α`
+  have hαc : w (α - algebraMap K F e) = w (algebraMap K F c) := by
+    rw [← pow_left_inj₀ zero_le zero_le hp.ne_zero, hUpow, hUz, hc]
+  have hc0 : algebraMap K F c ≠ 0 := by
+    intro h0
+    rw [h0, Valuation.map_zero] at hαc
+    rw [← hUpow, hαc, zero_pow hp.ne_zero] at hU1
+    exact not_lt.2 zero_le_one hU1
+  have hx1 : w ((α - algebraMap K F e) / algebraMap K F c) = 1 := by
+    rw [map_div₀, hαc, div_self ((Valuation.ne_zero_iff w).2 hc0)]
+  obtain ⟨d, hd⟩ := hres _ hx1
+  have hbetter : w (α - algebraMap K F (e + c * d)) < w (α - algebraMap K F e) := by
+    have heq : α - algebraMap K F (e + c * d) =
+        algebraMap K F c * ((α - algebraMap K F e) / algebraMap K F c - algebraMap K F d) := by
+      rw [map_add, map_mul, mul_sub, mul_div_assoc', mul_comm (algebraMap K F c) (α - _),
+        mul_div_assoc, div_self hc0, mul_one]
+      ring
+    rw [heq, Valuation.map_mul, hαc]
+    have hcpos : 0 < w (algebraMap K F c) := zero_lt_iff.2 ((Valuation.ne_zero_iff w).2 hc0)
+    simpa using mul_lt_mul_of_pos_left hd hcpos
+  exact absurd (he (e + c * d)) (not_le.2 hbetter)
+
+/-- **The contradiction in `N`.** This proves `TieOddPartObstruction` from `TieOddReduction` (Volume 9, Theorem 5.7.9, Step 2, the last lines of "The end", of the handbook). Let `X ∈ N` be a root of `℘(X) = g*`, and let `e ∈ K` be as in `TieOddReduction`. Then `℘(X - e) = g* - ℘(e)` has a value larger than `1`, so by Lemma 4.2.21, part 2, `w(X - e) ^ p` is this value. Since `N` has the value group of `K`, the value is the `p`-th power of a value of `K`. This is false. -/
+theorem tieOddPartObstruction_of_oddReduction {N : Type*} [Field N] [Algebra K N] [Algebra N F]
+    [IsScalarTower K N F] (w : Valuation F Γ₀) {θ : F} (hred : TieOddReduction K w p θ) :
+    TieOddPartObstruction K N w p θ := by
+  intro hval κ A hκ1 hκN hcut1 hcut2 X hX
+  have hp : p.Prime := Fact.out
+  have hκK : ∀ c : K, w (algebraMap K F κ) ≠ w (algebraMap K F c) ^ p := fun c h =>
+    hκN (algebraMap K N c) (by rwa [← IsScalarTower.algebraMap_apply])
+  obtain ⟨e, he1, hep⟩ := hred κ A hκ1 hκK hcut1 hcut2
+  set Z : F := algebraMap N F (X - algebraMap K N e) with hZ
+  have hZeq : Z ^ p - Z = algebraMap K F κ * (θ ^ p - θ - algebraMap K F A) -
+      algebraMap K F (e ^ p - e) := by
+    rw [hZ, map_sub, ← IsScalarTower.algebraMap_apply, sub_pow_char, ← hX, map_sub, map_pow]
+    ring
+  have h1 : 1 < w (Z ^ p - Z) := by rw [hZeq]; exact he1
+  obtain ⟨c, hc⟩ := hval (X - algebraMap K N e)
+  apply hep c
+  rw [← hZeq, ← valuation_pow_eq_of_one_lt_valuation_pow_sub_self w hp.two_le h1, hZ, hc]
+
+/-- **Step 2 of Theorem 5.7.9 from the distance of the odd part.** This proves `TieOddPartObstruction` from `TieOddDistance` (Volume 9, Theorem 5.7.9, Step 2, of the handbook), with best approximation over `K`, the roots of `X ^ p - X - a` for `a ∈ K` in `F`, and the residues of `F` in `K`. It joins `Singularity.tieOddReduction_of_oddDistance` and `Singularity.tieOddPartObstruction_of_oddReduction`. -/
+theorem tieOddPartObstruction_of_oddDistance {N : Type*} [Field N] [Algebra K N] [Algebra N F]
+    [IsScalarTower K N F] (w : Valuation F Γ₀) {θ : F}
+    (hroot : ∀ a : K, ∃ α : F, α ^ p - α = algebraMap K F a)
+    (hbest : ∀ α : F, IsAlgebraic K α →
+      ∃ b₀ : K, ∀ b : K, w (α - algebraMap K F b₀) ≤ w (α - algebraMap K F b))
+    (hres : ∀ x : F, w x = 1 → ∃ d : K, w (x - algebraMap K F d) < 1)
+    (hdist : TieOddDistance K w p θ) : TieOddPartObstruction K N w p θ :=
+  tieOddPartObstruction_of_oddReduction w (tieOddReduction_of_oddDistance w hroot hbest hres hdist)
+
+end OddReduction
 
 end Singularity

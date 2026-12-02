@@ -11902,11 +11902,11 @@ status:
     - name: Singularity.T1TameComponent.ConjugateApproximation
       kind: statement
       status: open
-      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook. For two coordinates of the same field with the same distance, there is a polynomial P over k(y)^h that approximates the second coordinate at the first, with the conditions of Lemma 4.5.10 on the Hasse derivatives. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook. For two coordinates of the same field with the same distance, there is a polynomial P over k(y)^h that approximates the second coordinate at the first, with the conditions of Lemma 4.5.10 on the Hasse derivatives. A named hypothesis. For p prime, Singularity.T1ConjugateSwap.conjugateApproximation_holds proves it.'
     - name: Singularity.T1TameComponent.SwapCoordinate
       kind: statement
       status: open
-      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0. Such a polynomial P gives a coordinate P(theta) with a distance at most the distance of theta. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0. Such a polynomial P gives a coordinate P(theta) with a distance at most the distance of theta. A named hypothesis. For p prime, Singularity.T1ConjugateSwap.swapCoordinate_holds proves it.'
     - name: Singularity.T1TameComponent.isHenselianIn_map
       kind: theorem
       status: proved
@@ -11943,6 +11943,58 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 4.6.2 with Proposition 4.6.4, parts 1 and 2 of the handbook. HenselizationDense, ConjugateApproximation, SwapCoordinate and Perturbation give TameDescent. The hypotheses are not proved here.'
+    - name: Singularity.T1ConjugateSwap.exists_mul_le_of_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. In an archimedean value group, a set of values with a lower bound that is not 0 has an element g0 with g0 a <= g for each g in the set, if a < 1.'
+    - name: Singularity.T1ConjugateSwap.exists_dominant_of_finset
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a set of nonzero values with no least element and a finite set of indices, one term A_J g^J is strictly the largest near the bottom of the set.'
+    - name: Singularity.T1ConjugateSwap.exists_approx
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.8 of the handbook. If k(z, theta) is dense in L and the value group is archimedean, each element of L is near P(theta) for a polynomial P with coefficients in B.'
+    - name: Singularity.T1ConjugateSwap.exists_dominant
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.7 of the handbook. Near a coordinate theta, one index J of the Taylor expansion of a polynomial f at theta is strictly dominant, and w(f(c) - f(theta)) = w(f_J(theta)) w(theta - c)^J.'
+    - name: Singularity.T1ConjugateSwap.mem_of_eval_mem
+      kind: theorem
+      status: proved
+      note: 'If D is henselian, P has coefficients in D, P(theta) is in D, w(P_1(theta)) = 1 and the Taylor term of index 1 is strictly dominant near theta, then theta is in D.'
+    - name: Singularity.T1ConjugateSwap.isCoordinate_eval
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0. If B is algebraically maximal, P(theta) is a coordinate of L and each bound of the distance of theta is a bound of the distance of P(theta).'
+    - name: Singularity.T1ConjugateSwap.exists_conjugate_approx
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook. If B is algebraically maximal, the value group is archimedean and each henselization is dense, two coordinates with the same distance give the polynomial P of ConjugateApproximation.'
+    - name: Singularity.T1ConjugateSwap.swapCoordinate_of_monomialBaseMaximal
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0. MonomialBaseMaximal gives SwapCoordinate.'
+    - name: Singularity.T1ConjugateSwap.conjugateApproximation_of_two
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook. HenselizationDense and MonomialBaseMaximal give ConjugateApproximation.'
+    - name: Singularity.T1ConjugateSwap.swapCoordinate_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0. For p prime, SwapCoordinate holds. This is the hypothesis hW of Singularity.T1Assembly.'
+    - name: Singularity.T1ConjugateSwap.conjugateApproximation_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook. For p prime, ConjugateApproximation holds. This is the hypothesis hA of Singularity.T1Assembly.'
+    - name: Singularity.T1ConjugateSwap.tameComponent_of_prime
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.2 of the handbook. For p prime, TameComponent holds.'
+    - name: Singularity.T1ConjugateSwap.tameDescent_of_prime
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.2 with Proposition 4.6.4, parts 1 and 2 of the handbook. For p prime, TameDescent holds.'
     - name: Singularity.T1ChainTower.toField_sup_adjoin
       kind: theorem
       status: proved
@@ -12326,7 +12378,7 @@ status:
     - name: Singularity.T1DominanceOffValue.BaseAlgebraicallyMaximal
       kind: statement
       status: open
-      note: 'Volume V, Corollary 4.5.6 of the handbook. The henselian monomial base B = k(z)^h is algebraically maximal in Omega. For a prime p it is the statement of isAlgebraicallyMaximalIn_henselization_of_isT1Setting (pull request 575), which proves T1Perturbation.MonomialBaseMaximal. A named hypothesis on this branch.'
+      note: 'Volume V, Corollary 4.5.6 of the handbook. The henselian monomial base B = k(z)^h is algebraically maximal in Omega. A named hypothesis. It is proved by Singularity.T1DominanceOffCases.baseAlgebraicallyMaximal_holds.'
     - name: Singularity.T1DominanceOffValue.CaseOneDichotomy
       kind: statement
       status: open
@@ -12334,7 +12386,7 @@ status:
     - name: Singularity.T1DominanceOffValue.CaseTwoOffValue
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 2 with Sub-cases 2a and 2b. Off the values, no representative has all its weights at the greatest lower bound at most 1, the weight of the index 1 smaller than 1, and the weight of an index j >= 2 equal to 1. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 2 with Sub-cases 2a and 2b. Off the values, no representative has all its weights at the greatest lower bound at most 1, the weight of the index 1 smaller than 1, and the weight of an index j >= 2 equal to 1. A named hypothesis. Singularity.T1DominanceOffCases.caseTwoOffValue_of_subCaseTwoB reduces it to Sub-case 2b.'
     - name: Singularity.T1DominanceOffValue.dominanceOffValue_of_cases
       kind: theorem
       status: proved
@@ -12407,6 +12459,26 @@ status:
       kind: theorem
       status: proved
       note: 'K4 of Target T2 for a limit theta of a pseudo Cauchy sequence of transcendental type. dist(g, K) = p dist(theta, K) in cut form.'
+    - name: Singularity.T1DominanceOffCases.baseAlgebraicallyMaximal_holds
+      kind: theorem
+      status: proved
+      note: 'Volume V, Corollary 4.5.6 of the handbook. The hypothesis BaseAlgebraicallyMaximal holds: B = k(z)^h is algebraically maximal in Omega. It is isAlgebraicallyMaximalIn_henselization_of_isT1Setting.'
+    - name: Singularity.T1DominanceOffCases.false_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, Case 2. Off the values, with the greatest lower bound l = w(varpi), no representative has all its weights at l at most 1. The proof is kernel 12 for the representatives over L. Algebraic maximality, H1, H2 and Sub-case 2b for this instance are hypotheses.'
+    - name: Singularity.T1DominanceOffCases.SubCaseTwoB
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 2, Sub-case 2b, with Lemma 4.4.3 and Corollary 4.2.37. Off the values, the value beta_J of a top index J = p^(e+1) of a representative with all its weights at most 1 is a p-th power of a value of B. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DominanceOffCases.caseTwoOffValue_of_subCaseTwoB
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, Case 2 off the values. SubCaseTwoB gives T1DominanceOffValue.CaseTwoOffValue. SubCaseTwoB is not proved.'
+    - name: Singularity.T1DominanceOffCases.dominanceOffValue_of_caseOne_of_subCaseTwoB
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. CaseOneDichotomy and SubCaseTwoB give T1DefectStep.DominanceOffValue. The two hypotheses are not proved, and Target T1 is not proved.'
     - name: Singularity.one_lt_of_artinSchreier_dist
       kind: theorem
       status: proved
@@ -12570,7 +12642,7 @@ status:
     - name: Singularity.T2Assembly.T2Hypotheses
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. None is proved.'
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. The others are not proved.'
     - name: Singularity.T2Assembly.exists_valuation_sub_lt
       kind: theorem
       status: proved
@@ -12607,6 +12679,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 5.4.3 of the handbook, for Target T2. The hypothesis UnionBaseMaximal (kernel K1) gives the hypothesis Perturbation of the assembly of Target T2. K1 and Target T2 are not proved.'
+    - name: Singularity.TieOddDistance
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.7.9, Step 2 of the handbook, the paragraph "The reduction of w" with Lemma 5.3.2, part 2. For g* = kappa (theta^p - theta - A), sup over e in K of v(g* - wp(e)) is negative. Only K and theta occur. A named hypothesis. It is not proved.'
+    - name: Singularity.TieOddReduction
+      kind: definition
+      status: proved
+      note: 'Volume IX, Theorem 5.7.9, Step 2 of the handbook, the paragraph "The end": some e in K has v(g* - wp(e)) < 0 and not in pG.'
+    - name: Singularity.tieOddReduction_of_oddDistance
+      kind: theorem
+      status: proved
+      note: 'TieOddReduction from TieOddDistance, best approximation over K, the roots of X^p - X - a in F and the residues of F in K. The proof uses no Hahn field.'
+    - name: Singularity.tieOddPartObstruction_of_oddReduction
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.7.9, Step 2 of the handbook, the end: TieOddPartObstruction from TieOddReduction, with Lemma 4.2.21, part 2, and the value group of N.'
+    - name: Singularity.tieOddPartObstruction_of_oddDistance
+      kind: theorem
+      status: proved
+      note: 'K5 of Target T2 (issue #580): TieOddPartObstruction from TieOddDistance, best approximation over K, the roots of X^p - X - a in F and the residues of F in K. TieOddDistance is not proved, and Target T2 is not proved.'
     - name: Singularity.T2Transfer.hasPropertyM_of_forall_finset
       kind: theorem
       status: proved
@@ -12627,3 +12719,75 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 5.10.3 of the handbook, for Target T2. The hypothesis T2Assembly.Transfer holds for each p. This is one of the fourteen hypotheses of T2Assembly.T2Hypotheses. Target T2 is not proved.'
+    - name: Singularity.T2FiniteChainM.exists_isState_of_injective
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.14.3, part 2 of the handbook, for Target T2. Algebraically independent elements with values less than 1 that generate F give a state of F at the origin, and each unit times a Laurent monomial in them is a monomial of the state.'
+    - name: Singularity.T2FiniteChainM.exists_monomialForm
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.14.3 of the handbook, the main step, for Target T2. If the roots of each polynomial over k[x] are far from w, then each nonzero polynomial in (w, x) is a Laurent monomial in x times an element of value 1 in each subalgebra that contains T_n and a finite set of monomials.'
+    - name: Singularity.T2FiniteChainM.hasPropertyM_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.9.2 and Lemma 5.9.3 of the handbook, for Target T2. If k(x)^h is algebraically maximal, the values of x are a basis of the value group and w has a support, then k(w, x) has the property M.'
+    - name: Singularity.T2FiniteChainM.finiteChainM_of_monomialAlgebraicallyMaximal
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.9.2 and Corollary 5.9.4, part 1 of the handbook, for Target T2. Fact (M1) of Section 3.55 in the form T1CompleteCase.MonomialAlgebraicallyMaximal p r gives the hypothesis T2Assembly.FiniteChainM p r.'
+    - name: Singularity.T2FiniteChainM.finiteChainM_holds_of_prime
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.9.2 of the handbook, for Target T2. For a prime p the hypothesis T2Assembly.FiniteChainM p r holds.'
+    - name: Singularity.T2FiniteChainM.finiteChainM_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.9.2 of the handbook, for Target T2. The hypothesis T2Assembly.FiniteChainM p r holds for each p, given fact (M1) in characteristic 0 (T1CompleteCase.MonomialAlgebraicallyMaximal 0 r). This is one of the fourteen hypotheses of T2Assembly.T2Hypotheses. Target T2 is not proved.'
+    - name: Singularity.T2SupportSequence.MonomialSum.exists_dominant
+      kind: theorem
+      status: proved
+      note: 'Volume IX, proof of Lemma 5.5.1, part 2 of the handbook, for Target T2. If distinct monomials have distinct values, then a nonzero finite sum of monomials with coefficients in k has the value of its dominant term.'
+    - name: Singularity.T2SupportSequence.exists_valuation_sub_lt_of_mem_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.2, part 1 and Lemma 4.5.1 of the handbook, the step that the support needs, for Target T2. Each element of the union base B is a limit of finite sums of monomials with coefficients in k.'
+    - name: Singularity.T2SupportSequence.exists_isSupport_of_not_mem
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.1, part 2 and Lemma 3.55.15, part 4 of the handbook, for Target T2. Each element of K^h that is not in the union base B has a support over B. The proof does not use a Hahn field or the theorem of Kaplansky.'
+    - name: Singularity.T2SupportSequence.isAlgebraic_of_mem_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.6, part 1 and Lemma 5.2.2 of the handbook, for Target T2. If the values of x are linearly independent over Z, then the union base B is algebraic over k(x).'
+    - name: Singularity.T2SupportSequence.supportSequence_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.1, part 2 of the handbook, with Lemma 5.4.2 and Lemma 4.5.2. The named hypothesis B8 (SupportSequence) of Target T2 holds. Target T2 is not proved.'
+    - name: Singularity.T2SupportSequence.completeSupport_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.15, part 4 of the handbook, with part 1 of the proof of Corollary 5.9.4. The named hypothesis B4 (CompleteSupport) of Target T2 holds. The hypothesis that t prime is a limit of elements of B is not used. Target T2 is not proved.'
+    - name: Singularity.T2RationalSubfield.mem_of_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.2, step (a) of the proof, of the handbook, for Target T2. Let E be henselian, z in E and y to the power d in E with d a unit, and v(z - y) > v(y). Then y is in E.'
+    - name: Singularity.T2RationalSubfield.monomial_mem_of_isSupport
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.2, step (a) of the proof, of the handbook, for Target T2. A henselian field that contains x and a coordinate contains each monomial of the support of the coordinate.'
+    - name: Singularity.T2RationalSubfield.rationalSubfield_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.2, part 1, and Theorem 5.5.3, step 4 of the proof, of the handbook, for Target T2. The hypothesis T2Assembly.RationalSubfield holds for each p and r. The proof does not use Lemma 5.5.2, part 2. Target T2 is not proved.'
+    - name: Singularity.T2RationalSubfield.exists_isSupport_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.5.3, step 2 of the proof, of the handbook, for Target T2. A coordinate changed by finitely many monomials below its support stays a coordinate, and the group of its support contains the old group and the given elements.'
+    - name: Singularity.T2RationalSubfield.SupportFiniteIndex
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 5.5.2, part 3, of the handbook, for Target T2. For a coordinate s in K, the group generated by the values of x and the support of s has finite index in the value group. Not proved.'
+    - name: Singularity.T2RationalSubfield.monomialChange_of_supportFiniteIndex
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.5.3, step 2 of the proof, of the handbook, for Target T2. The hypothesis SupportFiniteIndex gives the hypothesis T2Assembly.MonomialChange. SupportFiniteIndex is not proved, and Target T2 is not proved.'
