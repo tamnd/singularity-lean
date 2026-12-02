@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Reduce item K5 of the kernel of Target T2 (issue #580), the tie theorem $\beta_J \in pG$, to one named hypothesis over a general valued field base, in `Singularity/Valuation/T2TieObstruction.lean` (Volume 9, Theorem 5.7.9 of the handbook). The file proves the sign of $\mu$ from K4 (`one_lt_of_artinSchreier_dist`) and the distance of $\theta$ in cut form (`lt_valuation_sub_pow_of_artinSchreier_dist`, `exists_valuation_sub_pow_lt_of_artinSchreier_dist`). Then the hypothesis `TieObstruction` of `Singularity/Valuation/T1TieTheorem.lean` follows from best approximation over the base, the defect step data, the distance of $f(t)$ and the named hypothesis `TieOddPartObstruction` (`tieObstruction_of_oddPart`). `TieOddPartObstruction` is Step 2 of Theorem 5.7.9, the contradiction in $N'$. With Lemma 4.4.1 this gives $\beta_J \in pG$ over the base after the tame base change (`tie_value_mem_pGroup_of_oddPart`). The file uses no monomial base and no Hahn representative. `TieOddPartObstruction`, Step 0 of Theorem 5.7.9 and best approximation over the union base are not proved, and Target T2 is not proved.
+
 ## 0.4.107 - 2026-12-02
 
 ### Added
