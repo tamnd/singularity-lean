@@ -11455,3 +11455,67 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, Level 6. The descent T1Descent gives LocalUniformizationDefectOneFinitelyGenerated. The descent is a hypothesis, and Target T1 is not proved.'
+    - name: Singularity.T1DescentAssembly.IsCoordinate
+      kind: definition
+      status: proved
+      note: 'Volume IX, Section 4.5 of the handbook, the setting. An element is a coordinate of L over the henselian monomial base k(z)^h: z and the element are algebraically independent over k, L is k(z, element)^h, L is immediate over the base, and the distance to the base is finite.'
+    - name: Singularity.T1DescentAssembly.IsDefectStep
+      kind: definition
+      status: proved
+      note: 'Volume IX, Section 4.5 of the handbook, the setting. L(θ)/L is an Artin-Schreier defect step: θ^p - θ is in L, θ is not in L, and L(θ)/L is immediate.'
+    - name: Singularity.T1DescentAssembly.HenselizationDense
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.5.1 of the handbook, the density of a field in its henselization, in the setting of Target T1. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.PBasisExists
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 3.55.7, parts 1 and 2 of the handbook. A basis of values extends to a p-basis (x, t), with x, t algebraically independent and K/k(x, t) separable. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.CompleteCase
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 3.55.3, part 2 of the handbook. If t is a limit of elements of k(x), then K is in the henselization of k(x, t). A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.ChainExists
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 4.5.14, parts 2 and 3 of the handbook. The chain of defect steps from k(y, t)^h to K^h(y). A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.DefectStep
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 4.5.12 of the handbook, through Theorem 4.4.4. A defect step over a coordinate gives a new coordinate. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.TameDescent
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 4.6.2 of the handbook, with Proposition 4.5.14, part 1. A coordinate of K^h(y) over k(y)^h gives a coordinate of K^h over k(x)^h. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.Perturbation
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.5.18 of the handbook (Lemma 4.5.9, Lemma A7.1 of the notes). An element of L nearer to a coordinate than its distance is a coordinate. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.TaylorPoints
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.6.12 of the handbook. A coordinate s of K^h over k(x)^h with s in K has Taylor points over k(x). A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.exists_isValueBasis
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 3.55.7, part 2 of the handbook, the first sentence. A finitely generated value group of rational rank r has a basis of values x_1, ..., x_r.'
+    - name: Singularity.T1DescentAssembly.hasTaylorPoints_of_dense
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A transcendental element that is a limit of elements of a subfield F has Taylor points over F.'
+    - name: Singularity.T1DescentAssembly.exists_chart_of_le_henselization
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.6.15, part 1 and Proposition 3.55.3, part 2 of the handbook, the last step. If K is in the henselization of E = k(x, s) and E is dense in its henselization, then K/E is finite and separable, E is dense in K, and (x, s) is rational chart data. The Taylor points are a hypothesis.'
+    - name: Singularity.T1DescentAssembly.exists_coordinate_of_chain
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.14, part 4 of the handbook, the induction on the chain. Proposition 4.5.12 is a hypothesis.'
+    - name: Singularity.T1DescentAssembly.t1Descent_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The eight named hypotheses of DescentHypotheses give T1Descent. The hypotheses are not proved.'
+    - name: Singularity.T1DescentAssembly.localUniformizationDefectOneFinitelyGenerated_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The eight named hypotheses of DescentHypotheses give LocalUniformizationDefectOneFinitelyGenerated. The hypotheses are not proved, and Target T1 is not proved.'
