@@ -12735,6 +12735,138 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. For a prime p, CaseOneIrrational and CaseOneRational (Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1) give LocalUniformizationDefectOneFinitelyGenerated p r. These two statements are the only hypotheses left for Target T1. This is not a proof of Target T1: the two statements are not proved.'
+    - name: Singularity.T1CaseOneIrrational.exists_mul_le_of_lowerBound
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. In rank 1, if the values w(t - b) with b in B have a nonzero lower bound, then for each rho < 1 some b_1 in B has rho w(t - b_1) <= w(t - b) for each b in B.'
+    - name: Singularity.T1CaseOneIrrational.exists_near_mul_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If u < v, J is not 0 and no value w(t - b) is the minimum, then u w(t - b_1)^J < v w(t - b)^J for all b in B and all b_1 in B near t.'
+    - name: Singularity.T1CaseOneIrrational.exists_near_forall
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Finitely many properties that hold at the points of B near t hold together at the points of B near t.'
+    - name: Singularity.T1CaseOneIrrational.exists_lowerBound_of_not_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over a general base B: if the values w(t - b) with b in B have no greatest lower bound in the value group, then some y not 0 has w(y) <= w(t - b) for each b in B.'
+    - name: Singularity.T1CaseOneIrrational.exists_lt_of_not_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over a general base B: if the values w(t - b) with b in B have no greatest lower bound in the value group, then none of them is the minimum.'
+    - name: Singularity.T1CaseOneIrrational.one_lt_mul_pow_of_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma 4.2.30 (2) of Volume IX of the handbook in the cut form. Over a general base B: if f maps B into B, w(f(t) - b) >= 1 for each b in B, no value w(t - b) is the minimum and J is dominant in the cut form, then beta_J w(t - b)^J > 1 for each b in B.'
+    - name: Singularity.T1CaseOneIrrational.exists_valuation_eq_pow_of_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1 (Lemma X). Over a union base, in the cut form: if the values w(t - b) have a nonzero lower bound and no minimum, f(t) = theta^p - theta, J = p^n with n >= 1 is dominant in the cut form and beta_J w(t - b)^J > 1 for each b, then beta_J is a p-th power of a value of B. The proof is the proof of Sub-case 2b with the cut in place of the greatest lower bound.'
+    - name: Singularity.T1CaseOneIrrational.exists_valuation_eq_pow_of_not_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1 (Lemma X), over a union base with no reference to k(z)^h. If the values w(t - b) have no greatest lower bound, f(t) = theta^p - theta, w(f(t) - b) >= 1 for each b, and J = p^n with n >= 1 is dominant in the cut form, then beta_J is a p-th power of a value of B. Target T2 can use it with T2DefectStep.one_le_valuation_sub_of_isAlgebraicallyMaximalIn.'
+    - name: Singularity.T1CaseOneIrrational.valuation_eq_pow_of_not_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1 (Lemma X), for lambda not in QGamma. A dominant index J = p^(e+1) in the cut form of a representative has a value beta_J that is a p-th power of a value of B. Algebraic maximality gives beta_J w(theta_0 - b)^J > 1.'
+    - name: Singularity.T1CaseOneIrrational.OddDominantRepresentative
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1, for lambda not in QGamma, with the Frobenius reduction at a good centre (Definition 4.3.10, Proposition 4.3.10, Corollary 4.3.11 (5)). Some representative has an index J with g_J(theta_0) not 0 that is dominant in the cut form, and J = 1, or J = p^(e+1) and beta_J is not a p-th power of a value of B. A named hypothesis. It is not proved.'
+    - name: Singularity.T1CaseOneIrrational.caseOneIrrational_of_oddDominantRepresentative
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. OddDominantRepresentative gives T1CaseOne.CaseOneIrrational. Lemma X excludes the second alternative. OddDominantRepresentative is not proved.'
+    - name: Singularity.T1CaseOneIrrational.dominanceOffValue_of_oddDominantRepresentative
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. OddDominantRepresentative and CaseOneRational give T1DefectStep.DominanceOffValue. The two hypotheses are not proved.'
+    - name: Singularity.T1CaseOneIrrational.localUniformizationDefectOneFinitelyGenerated_of_oddDominantRepresentative
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, OddDominantRepresentative and CaseOneRational give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the two hypotheses are not proved.'
+    - name: Singularity.CutWeightLT
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The strict comparison of two cut weights: some a in S has u w(t - b1)^i < u'' w(t - b)^i'' for all b1, b in S with b1 nearer to t than a. In additive notation beta + i lambda > beta'' + i'' lambda.'
+    - name: Singularity.CutWeightLE
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The weak comparison of two cut weights: for each b in S some b1 in S has u w(t - b1)^i <= u'' w(t - b)^i''.'
+    - name: Singularity.IsCutDominantAt
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, condition (D) in the cut form. For each index j >= 1 other than J, the cut weight of j is strictly smaller than the cut weight of J.'
+    - name: Singularity.IsCutLinearlyDominant
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. M(f) = {1} in the cut form, that is IsCutDominantAt for J = 1.'
+    - name: Singularity.IsDistanceCut
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The set S is not empty, no value w(t - b) is the smallest, and the approximation lemma of rank one holds.'
+    - name: Singularity.IsTieFreeCut
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, fact (F1) of the irrational case. Two nonzero cut weights with different indices are never equal.'
+    - name: Singularity.IsDistanceCut.of_not_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. An archimedean value group and a cut with no greatest lower bound give IsDistanceCut.'
+    - name: Singularity.IsDistanceCut.exists_near_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If g is larger than some value of the cut and j >= 2, then some a in S has w(t - b1)^j < w(t - b) g^(j - 1) for all b in S and all b1 nearer to t than a.'
+    - name: Singularity.IsDistanceCut.isTieFreeCut
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the value group is divisible and the cut has no greatest lower bound, then the cut is tie free.'
+    - name: Singularity.isDistanceCut_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. In the setting of Target T1, if the values w(t - b) with b in F have no greatest lower bound, then the cut of the points of F is IsDistanceCut.'
+    - name: Singularity.isTieFreeCut_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. In the setting of Target T1 with Omega algebraically closed, if the values w(t - b) with b in F have no greatest lower bound, then the cut of the points of F is tie free.'
+    - name: Singularity.isCutLinearlyDominant_reducedForm
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, kernel 10 with cut weights. A reduced form at a centre farther from t than some point of S, with pairwise different values w(b_q) w(t - a)^q, has M = {1} in the cut form.'
+    - name: Singularity.exists_frobeniusReduction_isCutLinearlyDominant
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, kernel 10 with cut weights (Volume IX, Lemma 4.3.9 and Corollary 4.3.11 of the handbook). At a good centre, the Frobenius reduction gives F = f - (r^p - r) with M(F) = {1} in the cut form. The good centre is a hypothesis.'
+    - name: Singularity.cutWeightLT_of_descent
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, kernel 11 with cut weights. For j >= 2 the cut weight of the index j of f0 = F + sum (C_a^p - C_a) is strictly smaller than the cut weight of the index 1 of F.'
+    - name: Singularity.isCutLinearlyDominant_of_negativeDescent
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, kernel 11 with cut weights. For a tie free cut, M(F) = {1}, the bound 1 < w(F''(t)) w(t - b) and the cut bound on the components give M(f0) = {1} in the cut form and w(f0''(t)) = w(F''(t)). No grading and no tie theorem are needed. The component bound (Corollary 4.3.11 (5)) and fact (F2) are hypotheses.'
+    - name: Singularity.IsCutLinearlyDominant.exists_mul_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. M(f) = {1} in the cut form gives f''(t) not 0 and, for each j >= 2, a point a in S with w(f^[j](t)) w(t - a)^(j - 1) < w(f''(t)).'
+    - name: Singularity.IsCutLinearlyDominant.exists_aeval_mul_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For g in K[X], M(g) = {1} in the cut form for the points of K gives the conclusion of T1CaseOne.CaseOneIrrational for g. CaseOneIrrational is not proved, and Target T1 is not proved.'
+    - name: Singularity.IsCutDominantAt.forall_aeval
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For g in K[X], an index J dominant in the cut form for the points of K is dominant in the form of T1CaseOneIrrational.OddDominantRepresentative for the indices j <= deg g.'
+    - name: Singularity.IsCutLinearlyDominant.exists_oddDominant
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For g in K[X], M(g) = {1} in the cut form for the points of K gives the first alternative J = 1 of T1CaseOneIrrational.OddDominantRepresentative for g. OddDominantRepresentative is not proved, and Target T1 is not proved.'
+    - name: Singularity.isCutDominantAt_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Condition (D) in the cut form for all indices j >= 1 is equivalent to the form for the indices 1 <= j <= deg f.'
     - name: Singularity.one_lt_of_artinSchreier_dist
       kind: theorem
       status: proved
@@ -13322,16 +13454,16 @@ status:
       note: 'Volume IX, Lemma 5.4.1, part 3, of the handbook, for Target T2. The union base of G prime = G over n0 is algebraically maximal, for each n0-th root psi of the monomial map.'
     - name: Singularity.T2DefectStep.DominanceAtValue
       kind: statement
-      status: open
-      note: 'Volume IX, Theorem 5.3.8 of the handbook, with Theorem 5.3.7, over the union base of G prime, for Target T2. If the distance of the coordinate to the base is a value of the base, then a representative is strictly linearly dominant at it. Not proved.'
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, with Theorem 5.3.7, over the union base of G prime, for Target T2. If the distance of the coordinate to the base is a value of the base, then a representative is strictly linearly dominant at it. Proved as T2DominanceAtValue.dominanceAtValue_holds.'
     - name: Singularity.T2DefectStep.CaseOneDichotomy
       kind: statement
       status: open
       note: 'Volume IX, Theorem 5.3.8 of the handbook, the reduction, the components and Case 1 with Theorem 5.3.7, off the values, over the union base of G prime, for Target T2. Some representative has the dominant index 1 or the distance at least 0, in point form. Not proved.'
     - name: Singularity.T2DefectStep.CaseTwoOffValue
       kind: statement
-      status: open
-      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 2 with Sub-cases 2a and 2b, off the values, over the union base of G prime, for Target T2. No representative has all its weights at the greatest lower bound at most 1 with a dangerous index j at least 2. Not proved.'
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 2 with Sub-cases 2a and 2b, off the values, over the union base of G prime, for Target T2. No representative has all its weights at the greatest lower bound at most 1 with a dangerous index j at least 2. Proved as T2Dominance.caseTwoOffValue_holds.'
     - name: Singularity.T2DefectStep.isCoordinateOver_sup_of_dominant
       kind: theorem
       status: proved
@@ -13340,3 +13472,159 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. The named hypotheses DominanceAtValue, CaseOneDichotomy and CaseTwoOffValue give the hypothesis T2Assembly.DefectStep. These hypotheses are not proved, and Target T2 is not proved.'
+    - name: Singularity.false_of_tie_of_negativeDescent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Theorem 4.4.4 of the handbook, Case 1. In the descent of kernel 11 with 1 < m, a tie of an index J >= 2 with the index 1 and a value of the J-th Hasse derivative that is the p-th power of a value of degree 0 give a contradiction.'
+    - name: Singularity.isLinearlyDominant_of_negativeDescent_of_top
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Theorem 4.4.4 of the handbook, Case 1. Kernel 11 with the tie theorem 4.4.2 in its top form: the tie hypothesis is needed only for the largest index of a tie, and only if the weight of the index 1 is larger than 1.'
+    - name: Singularity.isLinearlyDominant_or_le_one_of_descent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Theorem 4.4.4 of the handbook, Case 1. If 1 <= m after the Frobenius reduction, then M(f0) = {1} (mu prime < 0) or each weight of f0 is at most 1 (mu prime = 0).'
+    - name: Singularity.caseOne_of_isFrobeniusDescent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Theorem 4.4.4 of the handbook, Case 1, over a general base. A representative that is the result of a Frobenius reduction (Corollary 4.3.11) and has the tie theorem in its top form satisfies the conclusion of the rational case in the limit form.'
+    - name: Singularity.T2CaseOneRational.FrobeniusDescentRational
+      kind: statement
+      status: open
+      note: 'Volume IX, Definition 4.3.10 and Corollary 4.3.11 of the handbook, at a good centre for the weight w(varpi), in the rational case off the values of Target T1. A named hypothesis. It is not proved.'
+    - name: Singularity.T2CaseOneRational.TieRational
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.2 of the handbook in its top form, in the rational case off the values of Target T1. A named hypothesis. It is not proved.'
+    - name: Singularity.T2CaseOneRational.caseOneRational_of_frobeniusDescent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T1, Volume IX, Theorem 4.4.4 of the handbook, Case 1. FrobeniusDescentRational and TieRational give T1CaseOne.CaseOneRational. The two hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T2CaseOneRational.UnionCaseOneIrrational
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 1, for lambda not in QG prime, over the union base, for Target T2. A named hypothesis. It is not proved.'
+    - name: Singularity.T2CaseOneRational.UnionCaseOneRational
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 1 with Theorem 5.3.7, for lambda in QG prime and not in G prime, over the union base, for Target T2, in the limit form. A named hypothesis. unionCaseOneRational_of_frobeniusDescent reduces it to two named hypotheses.'
+    - name: Singularity.T2CaseOneRational.caseOneDichotomy_of_unionCases
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2, Volume IX, Theorem 5.3.8 of the handbook. UnionCaseOneIrrational and UnionCaseOneRational give T2DefectStep.CaseOneDichotomy. The two hypotheses are not proved, and Target T2 is not proved.'
+    - name: Singularity.T2CaseOneRational.unionCaseOneRational_of_frobeniusDescent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2, Volume IX, Theorem 5.3.8 of the handbook, Case 1. UnionFrobeniusDescentRational and UnionTieRational give UnionCaseOneRational. The two hypotheses are not proved, and Target T2 is not proved.'
+    - name: Singularity.CutEventually
+      kind: definition
+      status: proved
+      note: 'Part of the work on Targets T1 and T2. A property holds near t: for each point of A at least as near to t as some point of A.'
+    - name: Singularity.CutEventually.mul_pow_ne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Definition 4.3.10 of the handbook. Two lines u gamma^q and u prime gamma^q prime with q different from q prime and constant coefficients near t do not meet near t.'
+    - name: Singularity.exists_goodCentre_of_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Definition 4.3.10 of the handbook, with cut weights. A good centre gives the hypotheses ha, hne and hdist of kernel 10 in exactly its form. The cut form of Corollary 4.2.24 is a hypothesis.'
+    - name: Singularity.exists_frobeniusReduction_isCutLinearlyDominant_of_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Corollary 4.3.11 of the handbook, with cut weights. Kernel 10 at the good centre. The cut form of Corollary 4.2.24 is a hypothesis.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_goodCentre_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Definition 4.3.10 of the handbook. For a limit of a pseudo Cauchy sequence of transcendental type, some c n gives ha, hne and hdist of kernel 10 in exactly its form.'
+    - name: Singularity.endpointWeight_pow_le_of_componentDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Corollary 4.3.11 (5) of the handbook, with cut weights. The bound n (beta_i + i lambda) >= mu prime for one component, from the component distance and the lower half of Lemma 4.2.26, which are hypotheses.'
+    - name: Singularity.forall_endpointWeight_pow_le_of_componentDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Corollary 4.3.11 (5) of the handbook, with cut weights. The hypothesis hCw of kernel 11 in exactly its form.'
+    - name: Singularity.forall_endpointWeight_pow_le_of_componentDistance_range
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Corollary 4.3.11 (5) of the handbook. The hypothesis hCw of kernel 11 for polynomials over a base field, with the component distance in the form of exists_valuation_aeval_sub_lt_of_artinSchreier.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_hasseDeriv_mul_pow_lt_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Lemma 4.2.26 of the handbook, the lower half, for a limit of a pseudo Cauchy sequence of transcendental type.'
+    - name: Singularity.isCutLinearlyDominant_of_negativeDescent_of_componentDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Corollary 4.3.11 (5) of the handbook, with cut weights. Kernel 11 with hCw from the component distance. Targets T1 and T2 are not proved.'
+    - name: Singularity.T2Dominance.gradedPBasis_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.18 of the handbook, for the union base of G prime, for Target T2. The monomials psi of the sums of a_i g_i with a_i below p are a graded p-basis of the union base, when psi takes the value 1 only at 1.'
+    - name: Singularity.T2Dominance.exists_isTranscendentalPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.19 and Theorem 4.2.6 of the handbook, over a base. A coordinate over an algebraically maximal base is a limit of a pseudo Cauchy sequence of transcendental type in the base, when the value group is archimedean.'
+    - name: Singularity.T2Dominance.false_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, the proof, Case 2, over an algebraically maximal base with a graded p-basis. From Sub-case 2b, no representative has all its weights at most 1 when the distance is not a value of the base.'
+    - name: Singularity.T2Dominance.exists_valuation_eq_pow_of_top
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, the proof, Case 2, Sub-case 2b, over the union base of G prime, for Target T2. The value of the Hasse derivative at the top dangerous index is a p-th power of a value of the base.'
+    - name: Singularity.T2Dominance.tieOddDistance_rootBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.7.15, part 1, of the handbook, over the union base of G prime, for Target T2. The hypotheses of tieOddDistance_of_dense hold for the root psi of the monomial map.'
+    - name: Singularity.T2Dominance.tieOddPartObstruction_rootBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.7.9, Step 2, of the handbook, over the union base of G prime, for Target T2. TieOddPartObstruction holds, with best approximation from rootBaseMaximal_holds. Step 0 is not needed when the distance is a value of the base.'
+    - name: Singularity.T2Dominance.caseTwoOffValue_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 2 with Sub-cases 2a and 2b, off the values, over the union base of G prime, for Target T2. The hypothesis T2DefectStep.CaseTwoOffValue holds for each p and r.'
+    - name: Singularity.T2Dominance.dominanceOffValue_of_caseOne
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, off the values, for Target T2. CaseOneDichotomy gives DominanceOffValue. CaseOneDichotomy is not proved.'
+    - name: Singularity.T2Dominance.defectStep_of_caseOne_of_dominanceAtValue
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. DominanceAtValue and CaseOneDichotomy give the hypothesis T2Assembly.DefectStep. DominanceAtValue is proved as T2DominanceAtValue.dominanceAtValue_holds. CaseOneDichotomy is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2DominanceAtValue.exists_isLinearlyDominant_of_roots
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, kernel 13, over a base. Let E be a field of roots over the base B with graded p-bases, let E be algebraically maximal, and let the values of the elements c y^a separate the exponents. Then the tie values give the conclusion of DominanceAtValue.'
+    - name: Singularity.T2DominanceAtValue.isValueGrading_radicalGrading_of_ne
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the radical grading of L(theta, y), over a base. The radical grading is a value grading when the values of the elements c y^a separate the exponents a.'
+    - name: Singularity.T2DominanceAtValue.exists_polynomialRepresentative
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.29 and Lemma 4.2.19 of the handbook, H3 over the union base of G prime, for Target T2. A defect step has a representative g in B[X] with g(theta0) = AS(theta) - AS(s).'
+    - name: Singularity.T2DominanceAtValue.exists_isLinearlyDominant_of_root
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, kernel 13 over the union base of G prime, for Target T2. The field of roots is the union base of the p^n-th root of psi. The tie values give the conclusion of DominanceAtValue.'
+    - name: Singularity.T2DominanceAtValue.not_root_of_oddPart
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.2, Steps 1, 3 and 4, and Theorem 5.7.9, Step 2, of the handbook, over an algebraically maximal base. The odd part obstruction gives the root obstruction of the tie theorem.'
+    - name: Singularity.T2DominanceAtValue.exists_valuation_eq_pow_of_tie
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.2 of the handbook, the tie theorem, over a base. The value of the Hasse derivative at a tie index is a p-th power of a value of the base, from the root obstruction.'
+    - name: Singularity.T2DominanceAtValue.oddPart_rootBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.7.9, Step 2, and Theorem 5.7.15, part 1, of the handbook, over the union base of G prime, for Target T2. The odd part obstruction in membership form, from T2Dominance.tieOddPartObstruction_rootBase.'
+    - name: Singularity.T2DominanceAtValue.dominanceAtValue_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook for lambda in G prime, with Theorem 4.4.4 and Theorem 4.4.2, for Target T2. The hypothesis T2DefectStep.DominanceAtValue holds for each p and r.'
+    - name: Singularity.T2DominanceAtValue.defectStep_of_caseOne
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. CaseOneDichotomy gives the hypothesis T2Assembly.DefectStep. CaseOneDichotomy is not proved, and Target T2 is not proved.'
