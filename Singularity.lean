@@ -339,6 +339,7 @@ import Singularity.Valuation.InseparableStepPoint
 import Singularity.Valuation.InseparableStepPointClean
 import Singularity.Valuation.InseparableStepPointExtension
 import Singularity.Valuation.InseparableStepWeierstrass
+import Singularity.Valuation.InseparableStepNoether
 import Singularity.Valuation.T1MonomialPBasis
 import Singularity.Valuation.T1ComponentDistance
 import Singularity.Valuation.T1GradedSum
