@@ -10778,7 +10778,7 @@ status:
     - name: Singularity.T1ChainTameDescent.ChainTower
       kind: statement
       status: open
-      note: 'Volume IX, Proposition 4.5.14, part 2 of the handbook, steps (b), (c) and (e) of the proof. There are n0 prime to p, roots y of x, and a tower of Artin-Schreier steps from k(x, t)^h(y) to K^h(y). A named hypothesis. It is not proved.'
+      note: 'Volume IX, Proposition 4.5.14, part 2 of the handbook, steps (b), (c) and (e) of the proof. There are n0 prime to p, roots y of x, and a tower of Artin-Schreier steps from k(x, t)^h(y) to K^h(y). A named hypothesis. For p prime, Singularity.T1ChainTower.chainTower_holds proves it from HenselizationDense.'
     - name: Singularity.T1ChainTameDescent.TameComponent
       kind: statement
       status: open
@@ -10811,3 +10811,23 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 4.6.2 with Proposition 4.6.4, parts 1 and 2 of the handbook. HenselizationDense and TameComponent give TameDescent. The two hypotheses are not proved.'
+    - name: Singularity.T1ChainTower.toField_sup_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. An intermediate field E of C over B, seen as a subfield of the big field, sends E(theta) to E(theta).'
+    - name: Singularity.T1ChainTower.isGalois_isPGroup_sup
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.14, part 2, step (c) of the proof in the handbook. If M is finite and Galois over N and the tame part of M is absorbed by N(y), then M(y) is finite and Galois over N(y) and its Galois group is a p-group.'
+    - name: Singularity.T1ChainTower.isAlgClosed_residueField
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If an algebraically closed field k is in the valuation ring and each element of the valuation ring is near an element of k, the residue field is algebraically closed.'
+    - name: Singularity.T1ChainTower.chainTower_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.14, part 2, steps (b), (c) and (e) of the proof, with Lemma 4.5.16 of the handbook. For p prime, HenselizationDense gives ChainTower. HenselizationDense is a hypothesis.'
+    - name: Singularity.T1ChainTower.chainExists_of_henselizationDense
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.14, parts 2 and 3 of the handbook. For p prime, HenselizationDense gives ChainExists. HenselizationDense is a hypothesis.'
