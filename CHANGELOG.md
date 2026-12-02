@@ -15,7 +15,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Fixed
 
-- Fix the root module of main. `Singularity/Valuation/T1RamificationCharacter.lean` (#537) and `Singularity/Valuation/DominantIndexPower.lean` both declared `Singularity.valuation_natCast_eq_one`. The lemma in `T1RamificationCharacter.lean` is now `Singularity.valuation_natCast_eq_one_of_not_dvd`.
+- Fix the root module of main. Three lemmas had a name that was also in another module. `Singularity/Valuation/T1RamificationCharacter.lean` (#537) and `Singularity/Valuation/DominantIndexPower.lean` both declared `Singularity.valuation_natCast_eq_one`. The lemma in `T1RamificationCharacter.lean` is now `Singularity.valuation_natCast_eq_one_of_not_dvd`. In the same way, `Singularity.eval_hasseDeriv_map` of `T1TieLink.lean` is now `Singularity.eval_hasseDeriv_map_algebraMap` (it was also in `PthRootImmediate.lean`), and `Singularity.exists_valuation_pow_eq_of_mem_adjoin` of `T1TameBaseChange.lean` is now `Singularity.exists_valuation_pow_eq_of_mem_adjoin_tame` (it was also in `PthRootExtension.lean`).
 - Rename `Singularity.ImmediateOver.exists_valuation_sub_lt` in `Singularity/Valuation/T1HahnRepresentative.lean` to `Singularity.ImmediateOver.exists_valuation_sub_lt_of_forall_ne`. `Singularity/Valuation/T1ApproximationType.lean` has a lemma with the same name, and the root module `Singularity` could not import both files.
 
 ## 0.4.105 - 2026-12-02

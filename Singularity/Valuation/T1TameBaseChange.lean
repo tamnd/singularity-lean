@@ -318,7 +318,7 @@ theorem not_mem_range_adjoin (htK : t ∉ Set.range (algebraMap K L)) :
 
 omit hF ht in
 /-- **The values of `K(y)`.** For each `z ∈ K(y)`, the value `w (z) ^ d` is a value of `K`. -/
-theorem exists_valuation_pow_eq_of_mem_adjoin {z : L} (hz : z ∈ K⟮y⟯) :
+theorem exists_valuation_pow_eq_of_mem_adjoin_tame {z : L} (hz : z ∈ K⟮y⟯) :
     ∃ b : K, W.valuation z ^ d = W.valuation (algebraMap K L b) := by
   obtain ⟨a, rfl⟩ := exists_sum_smul_pow_eq_of_mem_adjoin hd hy hz
   have hs : (univ : Finset (Fin d)).Nonempty := ⟨⟨0, hd⟩, mem_univ _⟩
@@ -591,7 +591,7 @@ theorem tie_value_mem_pGroup_of_tameBaseChange [MulArchimedean W.ValueGroup] {k 
     exact hβJ hz
   obtain ⟨z', hz'⟩ := hImm.exists_valuation_eq z hz0
   have hz'' : W.valuation z = W.valuation (z' : L) := hz'
-  obtain ⟨b₂, hb₂⟩ := exists_valuation_pow_eq_of_mem_adjoin hy0 hd hy hn z'.2
+  obtain ⟨b₂, hb₂⟩ := exists_valuation_pow_eq_of_mem_adjoin_tame hy0 hd hy hn z'.2
   obtain ⟨b, hb⟩ := exists_eq_of_pow_eq_of_coprime (W.valuation.comap (algebraMap K L))
     hcop.symm (x := W.valuation z) (b₁ := bJ) (b₂ := b₂)
     (by rw [Valuation.comap_apply, ← hbJ, hz]) (by rw [Valuation.comap_apply, hz'', hb₂])

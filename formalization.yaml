@@ -1488,7 +1488,7 @@ status:
       kind: theorem
       status: proved
       note: 'Under the same density hypothesis, for each x > 1 and each n there is y > 1 with y ^ n < x.'
-    - name: Singularity.eval_hasseDeriv_map
+    - name: Singularity.eval_hasseDeriv_map_algebraMap
       kind: theorem
       status: proved
       note: 'The Hasse derivatives of f in K[X] mapped to F[X] have the values aeval x (D^[j] f).'
