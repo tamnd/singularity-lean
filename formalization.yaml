@@ -1524,6 +1524,70 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a perfect field of characteristic p the shift of z prime gives a clean equation z prime ^ p + g prime + phi ^ p with order at most 2 m - p.'
+    - name: Singularity.order_map_of_injective
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The map of coefficients of a power series by an injective ring map keeps the order.'
+    - name: Singularity.isSeriesClean_map_iff
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The map of coefficients by an injective ring map keeps the cleanness of a power series, in both directions.'
+    - name: Singularity.map_seriesCleanPart
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The map of coefficients commutes with the clean part.'
+    - name: Singularity.map_mem_pow_of_map_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A ring map that sends the ideal I into the ideal J sends I ^ r into J ^ r.'
+    - name: Singularity.map_mem_maximalIdeal_pow
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A local map of local rings sends the r-th power of the maximal ideal into the r-th power of the maximal ideal, so the order goes up along it.'
+    - name: Singularity.map_seriesPointChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The base change of the coefficients commutes with the images of the variables under the chart at a rational point.'
+    - name: Singularity.map_seriesPointChart
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The base change of the coefficients commutes with the chart at a rational point of the exceptional divisor.'
+    - name: Singularity.map_seriesPointTransform
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The base change of the coefficients commutes with the transform g prime at a rational point of the exceptional divisor.'
+    - name: Singularity.order_seriesPointTransform_algHom
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The order of the transform at a point t with values in an extension does not change under a k-embedding of the extension.'
+    - name: Singularity.order_map_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The base change from k to an extension field keeps the order of a power series.'
+    - name: Singularity.order_seriesPointTransform_extension_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. At a point of the exceptional divisor with values in an extension K of k, the transform of g over K has order at most 2 m - p.'
+    - name: Singularity.order_seriesPointTransform_self_extension_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. At a point of the exceptional divisor with values in an extension K of k, the strict transform of g over K has order at most the order of g.'
+    - name: Singularity.exists_coeff_seriesPointTransform_extension_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. At a point with values in an extension K of k, the transform of a clean g over K has a nonzero term of degree at most 2 m - q whose exponent is not in q N ^ n.'
+    - name: Singularity.order_seriesCleanPart_seriesPointTransform_extension_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. At a point with values in an extension K of k, the clean part of the transform of a clean g over K has order at most 2 m - q.'
+    - name: Singularity.exists_isSeriesClean_seriesPointTransform_extension_add_pow
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a perfect field k and an algebraic extension K, one cleaning step at a point with values in K gives a clean series with order at most 2 m - q.'
+    - name: Singularity.exists_taylor_seriesPointTransform_extension_isSeriesClean
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a perfect field k of characteristic p and an algebraic extension K, the shift of z prime at a point with values in K gives a clean equation with order at most 2 m - p.'
     - name: Singularity.isUnit_natCast_of_pos_of_lt
       kind: theorem
       status: proved
