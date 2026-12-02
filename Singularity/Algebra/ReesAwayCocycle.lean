@@ -285,48 +285,45 @@ theorem idealChartOverlapEquiv_cocycle_of_eq (hf : f ∈ I) (hg : g ∈ I) (hh :
     (h₃ : ∀ z, ψ₃ (idealChartTripleMapSnd hg hh f z) =
       idealChartTripleMapFst hf hg h (idealChartOverlapEquiv hf hh z)) :
     ψ₂.comp ψ₁ = ψ₃ := by
-  have e₁ : (idealChartTripleEquiv hg hf hh hyg).toRingHom.comp ψ₁ =
-      (idealChartTripleEquiv hf hg hh hyf).toRingHom.comp (RingHom.id _) := by
+  have e₁ : (idealChartTripleEquiv hf hg hh hyf).symm.toRingHom.comp
+      ((idealChartTripleEquiv hg hf hh hyg).toRingHom.comp ψ₁) = RingHom.id _ := by
     apply idealChartTripleMapFst_ringHom_ext hg hh f
     intro z
     simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom]
-    rw [h₁]
-    exact idealChartTripleEquiv_overlap₁ hf hg hh hyf hyg hx₁ z
-  have e₂ : (idealChartTripleEquiv hh hf hg hyh).toRingHom.comp ψ₂ =
-      (idealChartTripleEquiv hg hf hh hyg).toRingHom.comp (RingHom.id _) := by
-    apply idealChartTripleMapSnd_ringHom_ext hf hh g
-    intro z
-    simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom]
-    rw [h₂]
-    exact idealChartTripleEquiv_overlap₂ hf hg hh hyg hyh hx₂ z
-  have e₃ : (idealChartTripleEquiv hh hf hg hyh).toRingHom.comp ψ₃ =
-      (idealChartTripleEquiv hf hg hh hyf).toRingHom.comp (RingHom.id _) := by
-    apply idealChartTripleMapSnd_ringHom_ext hg hh f
-    intro z
-    simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom]
-    rw [h₃]
-    exact idealChartTripleEquiv_overlap₃ hf hg hh hyf hyh hx₃ z
+      RingEquiv.coe_toRingHom]
+    rw [h₁, idealChartTripleEquiv_overlap₁ hf hg hh hyf hyg hx₁ z, RingEquiv.symm_apply_apply]
   have p₁ : ∀ w, idealChartTripleEquiv hg hf hh hyg (ψ₁ w) =
       idealChartTripleEquiv hf hg hh hyf w := fun w => by
     have hw := RingHom.congr_fun e₁ w
     simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom] at hw
-    exact hw
+      RingEquiv.coe_toRingHom] at hw
+    exact (RingEquiv.symm_apply_eq _).mp hw
+  have e₂ : (idealChartTripleEquiv hg hf hh hyg).symm.toRingHom.comp
+      ((idealChartTripleEquiv hh hf hg hyh).toRingHom.comp ψ₂) = RingHom.id _ := by
+    apply idealChartTripleMapSnd_ringHom_ext hf hh g
+    intro z
+    simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
+      RingEquiv.coe_toRingHom]
+    rw [h₂, idealChartTripleEquiv_overlap₂ hf hg hh hyg hyh hx₂ z, RingEquiv.symm_apply_apply]
   have p₂ : ∀ w, idealChartTripleEquiv hh hf hg hyh (ψ₂ w) =
       idealChartTripleEquiv hg hf hh hyg w := fun w => by
     have hw := RingHom.congr_fun e₂ w
     simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom] at hw
-    exact hw
+      RingEquiv.coe_toRingHom] at hw
+    exact (RingEquiv.symm_apply_eq _).mp hw
+  have e₃ : (idealChartTripleEquiv hf hg hh hyf).symm.toRingHom.comp
+      ((idealChartTripleEquiv hh hf hg hyh).toRingHom.comp ψ₃) = RingHom.id _ := by
+    apply idealChartTripleMapSnd_ringHom_ext hg hh f
+    intro z
+    simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
+      RingEquiv.coe_toRingHom]
+    rw [h₃, idealChartTripleEquiv_overlap₃ hf hg hh hyf hyh hx₃ z, RingEquiv.symm_apply_apply]
   have p₃ : ∀ w, idealChartTripleEquiv hh hf hg hyh (ψ₃ w) =
       idealChartTripleEquiv hf hg hh hyf w := fun w => by
     have hw := RingHom.congr_fun e₃ w
     simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
-        RingEquiv.coe_toRingHom] at hw
-    exact hw
+      RingEquiv.coe_toRingHom] at hw
+    exact (RingEquiv.symm_apply_eq _).mp hw
   refine RingHom.ext fun w => (idealChartTripleEquiv hh hf hg hyh).injective ?_
   rw [RingHom.comp_apply, p₂, p₁, p₃]
 
