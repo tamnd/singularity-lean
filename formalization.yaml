@@ -1392,6 +1392,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. For a polynomial g with all terms of degree at least p, g prime is the polynomial origin transform.'
+    - name: Singularity.isUnit_natCast_of_pos_of_lt
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 1.2.6 of the handbook. In a ring of characteristic p, each integer n with 0 < n < p is a unit.'
+    - name: Singularity.derivative_eq_zero_iff_eq_X_pow_add_C
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 1.2.6 of the handbook, condition 1. A monic polynomial h of degree p in characteristic p has derivative 0 if and only if h = X ^ p + h(0).'
+    - name: Singularity.coeff_pred_taylor_eq_of_charP
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 1.2.6 of the handbook. In characteristic p a translation z to z + theta does not change the coefficient of z ^ (p - 1) of a monic h of degree p.'
+    - name: Singularity.derivative_mem_span_iff_eq_X_pow_add_C
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For a Weierstrass factorization G = f u in A[[z]] with f of degree p, the derivative of G lies in (G) if and only if f = z ^ p + f(0).'
+    - name: Singularity.exists_weierstrass_X_pow_add_C
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a complete local ring of characteristic p, a power series G of order p modulo the maximal ideal with dG/dz in (G) is (z ^ p + c) u with c in the maximal ideal and u a unit.'
     - name: Singularity.eval_add_of_coeff_ne_zero
       kind: theorem
       status: proved

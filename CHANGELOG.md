@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the form `z ^ p + g` of an equation of degree `p` in characteristic `p` (Volume 6, Theorem 1.2.6 and Proposition 2.2.1 of the handbook) in `Singularity/Valuation/InseparableStepWeierstrass.lean`. A monic `h` of degree `p` has `h' = 0` if and only if `h = z ^ p + h(0)` (`derivative_eq_zero_iff_eq_X_pow_add_C`), and a translation `z ↦ z + θ` does not change the coefficient of `z ^ (p - 1)` (`coeff_pred_taylor_eq_of_charP`). Over a complete local ring `A` of characteristic `p`, a power series `G ∈ A[[z]]` of order `p` modulo the maximal ideal with `∂G/∂z ∈ (G)` is `(z ^ p + c) u` with `c` in the maximal ideal and `u` a unit (`exists_weierstrass_X_pow_add_C`, from the Weierstrass preparation theorem of Mathlib). The choice of `S`, the passage to the completion and Theorem 1.2.6 are not proved.
+
 ## 0.4.105 - 2026-12-02
 
 ### Added
