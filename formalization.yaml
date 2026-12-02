@@ -5381,22 +5381,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. The chart isomorphism sends (g t)/(f t) to g/f.'
-    - name: Singularity.Algebra.idealChartAwayDivEquiv
+    - name: Singularity.Algebra.idealChartAwayMulEquiv
       kind: definition
       status: proved
-      note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. Localizing the chart A[I/f] at g/f is localizing the degree 0 part at (g t)/(f t).'
-    - name: Singularity.Algebra.idealChartAwayDivEquiv_algebraMap
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. Localizing the chart A[I/f] at g/f gives the degree 0 part of the Rees algebra localized at (f t)(g t).'
+    - name: Singularity.Algebra.idealChartAwayMulEquiv_algebraMap
       kind: theorem
       status: proved
       note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. This isomorphism is compatible with the maps from A.'
-    - name: Singularity.Algebra.reesAwayLocEquiv
-      kind: definition
-      status: proved
-      note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. The degree 0 part at (f t)(g t) is the localization of the degree 0 part at f t at (g t)/(f t).'
-    - name: Singularity.Algebra.reesAwayLocEquiv_algebraMap
-      kind: theorem
-      status: proved
-      note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. This isomorphism extends the map of Mathlib between the degree 0 parts.'
     - name: Singularity.Algebra.idealChartOverlapEquiv
       kind: definition
       status: proved

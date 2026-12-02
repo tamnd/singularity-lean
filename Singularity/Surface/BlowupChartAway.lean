@@ -93,7 +93,7 @@ theorem blowupChart_exists_pow_mul_eq_of (u v : R) (x : AdjoinRoot (C u * X - C 
 theorem blowupChart_isLocalization_away (u v : R) :
     letI := (blowupChartToAway u v).toAlgebra
     IsLocalization.Away (AdjoinRoot.of (C u * X - C v) u) (Localization.Away u) := by
-  letI := (blowupChartToAway u v).toAlgebra
+  let := (blowupChartToAway u v).toAlgebra
   refine IsLocalization.Away.mk _ ?_ (fun z => ?_) (fun a b h => ?_)
   · rw [RingHom.algebraMap_toAlgebra, blowupChartToAway_of]
     exact IsLocalization.Away.algebraMap_isUnit u
@@ -131,8 +131,8 @@ theorem blowupChartAwayEquiv_algebraMap (u v : R) (x : AdjoinRoot (C u * X - C v
         (algebraMap (AdjoinRoot (C u * X - C v))
           (Localization.Away (AdjoinRoot.of (C u * X - C v) u)) x) =
       blowupChartToAway u v x := by
-  letI := (blowupChartToAway u v).toAlgebra
-  haveI := blowupChart_isLocalization_away u v
+  let := (blowupChartToAway u v).toAlgebra
+  have := blowupChart_isLocalization_away u v
   exact (Localization.algEquiv (Submonoid.powers (AdjoinRoot.of (C u * X - C v) u))
     (Localization.Away u)).commutes x
 
@@ -182,7 +182,7 @@ theorem idealChartAwayEquiv_algebraMap (I : Ideal R) (f : R) (x : idealChart I f
     idealChartAwayEquiv I f
         (algebraMap (idealChart I f) (Localization.Away (algebraMap R (idealChart I f) f)) x) =
       x := by
-  haveI := idealChart_isLocalization_away I f
+  have := idealChart_isLocalization_away I f
   exact ((Localization.algEquiv (Submonoid.powers (algebraMap R (idealChart I f) f))
     (Localization.Away f)).commutes x).trans (Subalgebra.algebraMap_apply _ x)
 
