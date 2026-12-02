@@ -32,7 +32,7 @@ The handbook proves Lemma 3.55.11 with a decomposition `χ = χ₁ χ₂` of a u
 
 ## What is not proved
 
-* The other thirteen hypotheses of `Singularity.T2Assembly.T2Hypotheses` are not proved here. Target T2 is not proved here.
+* The other hypotheses of `Singularity.T2Assembly.T2Hypotheses` are not proved here. Target T2 is not proved here.
 
 ## References
 
