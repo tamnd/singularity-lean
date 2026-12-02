@@ -12687,6 +12687,42 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. For a prime p, CaseOneIrrational and CaseOneRational (Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1) give LocalUniformizationDefectOneFinitelyGenerated p r. These two statements are the only hypotheses left for Target T1. This is not a proof of Target T1: the two statements are not proved.'
+    - name: Singularity.T1CaseOneIrrational.exists_mul_le_of_lowerBound
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. In rank 1, if the values w(t - b) with b in B have a nonzero lower bound, then for each rho < 1 some b_1 in B has rho w(t - b_1) <= w(t - b) for each b in B.'
+    - name: Singularity.T1CaseOneIrrational.exists_near_mul_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If u < v, J is not 0 and no value w(t - b) is the minimum, then u w(t - b_1)^J < v w(t - b)^J for all b in B and all b_1 in B near t.'
+    - name: Singularity.T1CaseOneIrrational.exists_near_forall
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Finitely many properties that hold at the points of B near t hold together at the points of B near t.'
+    - name: Singularity.T1CaseOneIrrational.exists_valuation_eq_pow_of_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1 (Lemma X). Over a union base, in the cut form: if the values w(t - b) have a nonzero lower bound and no minimum, f(t) = theta^p - theta, J = p^n with n >= 1 is dominant in the cut form and beta_J w(t - b)^J > 1 for each b, then beta_J is a p-th power of a value of B. The proof is the proof of Sub-case 2b with the cut in place of the greatest lower bound.'
+    - name: Singularity.T1CaseOneIrrational.valuation_eq_pow_of_not_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1 (Lemma X), for lambda not in QGamma. A dominant index J = p^(e+1) in the cut form of a representative has a value beta_J that is a p-th power of a value of B. Algebraic maximality gives beta_J w(theta_0 - b)^J > 1.'
+    - name: Singularity.T1CaseOneIrrational.OddDominantRepresentative
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1, for lambda not in QGamma, with the Frobenius reduction at a good centre (Definition 4.3.10, Proposition 4.3.10, Corollary 4.3.11 (5)). Some representative has an index J with g_J(theta_0) not 0 that is dominant in the cut form, and J = 1, or J = p^(e+1) and beta_J is not a p-th power of a value of B. A named hypothesis. It is not proved.'
+    - name: Singularity.T1CaseOneIrrational.caseOneIrrational_of_oddDominantRepresentative
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. OddDominantRepresentative gives T1CaseOne.CaseOneIrrational. Lemma X excludes the second alternative. OddDominantRepresentative is not proved.'
+    - name: Singularity.T1CaseOneIrrational.dominanceOffValue_of_oddDominantRepresentative
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. OddDominantRepresentative and CaseOneRational give T1DefectStep.DominanceOffValue. The two hypotheses are not proved.'
+    - name: Singularity.T1CaseOneIrrational.localUniformizationDefectOneFinitelyGenerated_of_oddDominantRepresentative
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, OddDominantRepresentative and CaseOneRational give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the two hypotheses are not proved.'
     - name: Singularity.one_lt_of_artinSchreier_dist
       kind: theorem
       status: proved
