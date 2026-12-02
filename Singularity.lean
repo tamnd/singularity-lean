@@ -540,3 +540,4 @@ import Singularity.Valuation.T1LocalUniformization
 import Singularity.Valuation.T1DescentAssembly
 import Singularity.Valuation.T1DefectStep
 import Singularity.Valuation.OpenCasePatchFund4
+import Singularity.Valuation.T1DominanceOffValue
