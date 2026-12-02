@@ -589,4 +589,5 @@ import Singularity.Valuation.T2RationalSubfield
 import Singularity.Valuation.T2TameDescent
 import Singularity.Valuation.T2MonomialSection
 import Singularity.Valuation.T2PBasis
+import Singularity.Valuation.T2CompleteChoice
 import Singularity.Valuation.OpenCaseRankOne
