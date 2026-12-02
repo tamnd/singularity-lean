@@ -12423,3 +12423,15 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The named hypotheses give the property M part of Target T2. The case split on a finitely generated value group is in the proof. Target T2 is not proved.'
+    - name: Singularity.T2Perturbation.UnionBaseMaximal
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 5.4.1, part 3 of the handbook, for Target T2. The union base B = h(k(x^G)) is algebraically maximal. This is kernel K1 in the form that Lemma 5.4.3 uses. It is not proved.'
+    - name: Singularity.T2Perturbation.IsCoordinateOver.of_perturbation
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.3 of the handbook, with Lemma 4.5.18, over an algebraically maximal base B in Omega. If each intermediate field is dense in its henselization, theta is a coordinate of L over B, and theta prime in L is nearer to theta than the distance of theta to B, then theta prime is a coordinate of L over B.'
+    - name: Singularity.T2Perturbation.perturbation_of_unionBaseMaximal
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.3 of the handbook, for Target T2. The hypothesis UnionBaseMaximal (kernel K1) gives the hypothesis Perturbation of the assembly of Target T2. K1 and Target T2 are not proved.'
