@@ -93,7 +93,7 @@ theorem valuation_natCast_eq_one_of_not_dvd (p : ℕ) [hp : Fact p.Prime] [CharP
 
 /-- **A root of unity of order prime to `p` is not congruent to `1`.** In characteristic `p`, let `ω` be a primitive `ℓ`-th root of unity with `ℓ > 1` and `p ∤ ℓ`. Then `v(ω - 1) = 1`. So the residue of `ω` is not `1`.
 
-If `v(ω - 1) < 1`, then each `ω ^ i - 1 = (ω - 1)(1 + ω + ... + ω ^ (i - 1))` has value less than `1`. Since `∑_{i < ℓ} ω ^ i = 0`, the element `ℓ = -∑_{i < ℓ} (ω ^ i - 1)` has value less than `1`. This is false by `Singularity.valuation_natCast_eq_one`. -/
+If `v(ω - 1) < 1`, then each `ω ^ i - 1 = (ω - 1)(1 + ω + ... + ω ^ (i - 1))` has value less than `1`. Since `∑_{i < ℓ} ω ^ i = 0`, the element `ℓ = -∑_{i < ℓ} (ω ^ i - 1)` has value less than `1`. This is false by `Singularity.valuation_natCast_eq_one_of_not_dvd`. -/
 theorem valuation_sub_one_eq_one_of_isPrimitiveRoot (p : ℕ) [Fact p.Prime] [CharP K p]
     {ω : K} {ℓ : ℕ} (hω : IsPrimitiveRoot ω ℓ) (hℓ : 1 < ℓ) (hpℓ : ¬ p ∣ ℓ) :
     v (ω - 1) = 1 := by
