@@ -1392,6 +1392,94 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. For a polynomial g with all terms of degree at least p, g prime is the polynomial origin transform.'
+    - name: Singularity.seriesPointChartVar
+      kind: definition
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The images of the variables in the x_j chart centred at a rational point t: x_j to x_j and x_i to x_j (x_i + t_i).'
+    - name: Singularity.constantCoeff_seriesPointChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The images of the variables in the x_j chart centred at t have no constant term.'
+    - name: Singularity.hasSubst_seriesPointChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The x_j chart centred at a rational point t is a substitution of power series.'
+    - name: Singularity.seriesPointChart
+      kind: definition
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The x_j chart of the blowup of the origin, centred at a rational point t of the exceptional divisor, on power series.'
+    - name: Singularity.seriesPointChart_apply
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The chart centred at t is the substitution of the images of the variables.'
+    - name: Singularity.aeval_seriesPointChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The evaluation of a polynomial at the images of the variables is the polynomial chart at t.'
+    - name: Singularity.seriesPointChart_coe
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. On polynomials the chart centred at t is the polynomial chart at t.'
+    - name: Singularity.seriesPointChart_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For t = 0 the chart centred at t is the origin of the x_j chart.'
+    - name: Singularity.finsuppProd_seriesPointChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The chart centred at t sends x ^ e to x_j ^ |e| times the image of x ^ e under x_j to 1 and x_i to x_i + t_i.'
+    - name: Singularity.coeff_seriesPointChart
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The coefficients of the image of g under the chart centred at t.'
+    - name: Singularity.coeff_X_pow_mul_eq_zero_of_lt
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A multiple of x_j ^ n has no term at d with d_j less than n.'
+    - name: Singularity.coeff_seriesPointChart_congr
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The coefficient of the image of g at d depends only on the coefficients of g of total degree at most d_j.'
+    - name: Singularity.coeff_seriesPointChart_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If the order of g is at least p, the image of g has no term at d with d_j less than p.'
+    - name: Singularity.seriesPointTransform
+      kind: definition
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The series g prime with the image of g under the chart centred at t equal to x_j ^ p g prime.'
+    - name: Singularity.coeff_seriesPointTransform
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The coefficient of g prime at d is the coefficient of the image of g at d + p x_j.'
+    - name: Singularity.seriesPointChart_eq_X_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If p is at most the order of g, the chart centred at t sends g to x_j ^ p g prime.'
+    - name: Singularity.seriesPointChart_X_pow_add_C_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. With z = x_j z prime, the chart centred at t sends z ^ p + g to x_j ^ p (z prime ^ p + g prime).'
+    - name: Singularity.seriesPointTransform_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For t = 0 the transform at t is the transform at the origin of the chart.'
+    - name: Singularity.seriesPointTransform_coe
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For a polynomial g, the transform at t is the polynomial chart transform.'
+    - name: Singularity.exists_coeff_seriesPointChart_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g has order m, the image of g has a nonzero term at d + m x_j for some d of total degree at most m.'
+    - name: Singularity.order_seriesPointTransform_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g has order m at least p, then g prime at a rational point of the exceptional divisor has order at most 2 m - p.'
+    - name: Singularity.order_seriesPointTransform_self_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The order of the strict transform of g at a rational point of the exceptional divisor is at most the order of g.'
     - name: Singularity.isUnit_natCast_of_pos_of_lt
       kind: theorem
       status: proved
