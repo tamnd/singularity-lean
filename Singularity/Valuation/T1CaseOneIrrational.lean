@@ -74,6 +74,7 @@ section Near
 variable {Ω : Type*} [Field Ω] [IsAlgClosed Ω] {W : ValuationSubring Ω}
   {S : Type*} [SetLike S Ω]
 
+omit [IsAlgClosed Ω] in
 /-- **An almost best point** (rank `1`). Let `w(y) ≤ w(t - b)` for each `b ∈ B`, with `y ≠ 0`, and let `ρ < 1`. Then some `b₁ ∈ B` has `ρ w(t - b₁) ≤ w(t - b)` for each `b ∈ B`. Otherwise there are points `b` with `w(t - b) ≤ ρ ^ n w(t)` for each `n`, and the archimedean property gives a contradiction with `w(y) ≤ w(t - b)`. -/
 theorem exists_mul_le_of_lowerBound
     (harch : ∀ e y : Ω, W.valuation e < 1 → y ≠ 0 → ∃ n : ℕ, W.valuation e ^ n < W.valuation y)
@@ -150,6 +151,7 @@ theorem exists_near_mul_pow_lt
         rw [← mul_assoc, hvu]
     _ < v * W.valuation (t - b) ^ J := mul_lt_mul_of_pos_left h2 (zero_lt_iff.2 hv0)
 
+omit [IsAlgClosed Ω] in
 /-- **Finitely many properties near `t`.** If each index of a finite set has a point `a_j ∈ B` such that its property holds at each point `b₁ ∈ B` nearer to `t` than `a_j`, then one point serves for all the indices. It is the point `a_j` nearest to `t`. -/
 theorem exists_near_forall {ι : Type*} {B : S} (hB0 : (0 : Ω) ∈ B) {t : Ω} (s : Finset ι)
     (P : ι → Ω → Prop)
@@ -174,6 +176,7 @@ theorem exists_near_forall {ι : Type*} {B : S} (hB0 : (0 : Ω) ∈ B) {t : Ω} 
       · exact h₁ j hj b₁ hb₁ (hb.trans hle)
 
 
+omit [IsAlgClosed Ω] in
 /-- **A nonzero lower bound.** If the values `w(t - b)` with `b ∈ B` have no greatest lower bound in the value group, then some `y ≠ 0` has `w(y) ≤ w(t - b)` for each `b ∈ B`. Otherwise `0` is the greatest lower bound. -/
 theorem exists_lowerBound_of_not_isGLB {B : S} {t : Ω}
     (hirr : ∀ ℓ : W.ValueGroup, ¬ IsGLB (Set.range fun b : B => W.valuation (t - b)) ℓ) :
@@ -191,6 +194,7 @@ theorem exists_lowerBound_of_not_isGLB {B : S} {t : Ω}
   obtain ⟨b, hb, hbu⟩ := hno u hu0
   exact absurd (hx ⟨⟨b, hb⟩, rfl⟩) (not_le.2 (hu ▸ hbu))
 
+omit [IsAlgClosed Ω] in
 /-- **No minimum.** If the values `w(t - b)` with `b ∈ B` have no greatest lower bound in the value group, then none of them is the minimum. -/
 theorem exists_lt_of_not_isGLB {B : S} {t : Ω}
     (hirr : ∀ ℓ : W.ValueGroup, ¬ IsGLB (Set.range fun b : B => W.valuation (t - b)) ℓ) :
@@ -200,6 +204,7 @@ theorem exists_lt_of_not_isGLB {B : S} {t : Ω}
   push Not at hno
   exact hirr _ (IsLeast.isGLB ⟨⟨⟨b₀, hb₀⟩, rfl⟩, by rintro _ ⟨b, rfl⟩; exact hno b b.2⟩)
 
+omit [IsAlgClosed Ω] in
 /-- **The dominant weight is larger than `1`** (Lemma 4.2.30 (2) in the cut form). Let `f ∈ Ω[X]` map `B` into `B`, let `w(f(t) - b) ≥ 1` for each `b ∈ B`, and let no value `w(t - b)` be the minimum. Let the index `J ≠ 0` with `G_J = f^[J](t) ≠ 0` be dominant in the cut form. Then `β_J w(t - b) ^ J > 1` for each `b ∈ B`. Otherwise all the weights at a point `b₁` near `t` are smaller than `1`, and the Taylor formula gives `w(f(t) - f(b₁)) < 1`. -/
 theorem one_lt_mul_pow_of_cut {B : S} (hB0 : (0 : Ω) ∈ B) {t : Ω}
     (hmin : ∀ b₀ ∈ B, ∃ b ∈ B, W.valuation (t - b) < W.valuation (t - b₀))
@@ -504,9 +509,10 @@ theorem exists_valuation_eq_pow_of_not_isGLB {n : ℕ}
   have hp : p.Prime := Fact.out
   obtain ⟨y, hy, hlow⟩ := exists_lowerBound_of_not_isGLB hirr
   have hmin := exists_lt_of_not_isGLB hirr
+  have hneg := one_lt_mul_pow_of_cut (zero_mem (unionBase k W φ)) hmin f hfB hAS
+    (pow_pos hp.pos n).ne' hGJ hdom
   exact exists_valuation_eq_pow_of_cut harch hk hinj hroot hres hBE hval ht hϑ hy hlow hmin f hfB
-    hfE hf hn (one_lt_mul_pow_of_cut (zero_mem _) hmin f hfB hAS (pow_pos hp.pos n).ne' hGJ hdom)
-    hdom
+    hfE hf hn hneg hdom
 
 end Core
 
