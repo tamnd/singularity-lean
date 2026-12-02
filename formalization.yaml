@@ -1628,6 +1628,50 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. The hypersurface form over a Noether normalization: a finite torsion free algebra A = R[z] over R = k[x_1, ..., x_d] is R[X]/(F) with F monic of degree [Frac A : k(x)].'
+    - name: Singularity.exists_algebraMap_eq_mul_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If A is integral over the domain R, each element x of Frac A has a multiple r x in A with r in R nonzero.'
+    - name: Singularity.exists_adjoin_eq_top_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If Frac A is finite and separable over K = Frac R and A is integral over R, there is z in A with Frac A = K(z).'
+    - name: Singularity.exists_algebraMap_notMem_range_of_finrank_ne_one
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If [Frac A : K] is not 1, some element of A does not lie in K.'
+    - name: Singularity.exists_X_pow_sub_C_of_finrank_eq_prime
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If Frac A is purely inseparable of degree p over K = Frac R with R integrally closed, each z in A outside K has Frac A = K(z), z ^ p = c in R and minimal polynomial X ^ p - c over R.'
+    - name: Singularity.isTorsionFree_of_isFractionRing
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A domain A over a domain R with compatible fraction fields is a torsion free R-module.'
+    - name: Singularity.module_finite_adjoin_singleton
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A finite R-algebra A is finite over the subring R[z] for each z in A.'
+    - name: Singularity.exists_monic_algEquiv_adjoin_singleton
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If R is integrally closed, z in A is integral over R and Frac A = K(z), then the subring R[z] is R[X]/(F) with F monic of degree [Frac A : K].'
+    - name: Singularity.exists_smul_mem_adjoin_singleton_of_mem
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If z is integral over R and Frac A = K(z), each a in A has a multiple r a in R[z] with r in R nonzero.'
+    - name: Singularity.exists_smul_mem_adjoin_singleton
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If A is finite over R and Frac A = K(z), there is a nonzero c in R with c A contained in R[z].'
+    - name: Singularity.exists_birational_generator_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The separable case of Step 2: there is z in A with Frac A = K(z), A finite over R[z], R[z] a monic hypersurface of degree [Frac A : K], and c A in R[z] for a nonzero c in R.'
+    - name: Singularity.exists_birational_generator_of_finrank_eq_prime
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The purely inseparable case of degree p of Step 2: each z in A outside K gives R[z] = R[X]/(X ^ p - c) with c in R, A finite over R[z], and d A in R[z] for a nonzero d in R.'
     - name: Singularity.eval_add_of_coeff_ne_zero
       kind: theorem
       status: proved
