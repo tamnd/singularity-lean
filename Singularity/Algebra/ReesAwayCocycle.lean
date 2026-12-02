@@ -264,26 +264,23 @@ theorem idealChartTripleEquiv_overlap₃ (hf : f ∈ I) (hg : g ∈ I) (hh : h �
 
 /-! ### Two general facts on ring isomorphisms -/
 
-/-- Let `E : T ≃+* S` and `E' : T' ≃+* S` be ring isomorphisms, let `ψ : T → T'` be a ring map and let `j : B → T` be a ring map such that two ring maps `T → T` that agree on the image of `j` are equal. If `E' ∘ ψ` and `E` agree on the image of `j`, then `E' ∘ ψ = E`. -/
+/-- Let `E : T ≃+* S` and `E' : T' ≃+* S` be ring isomorphisms, let `ψ : T → T'` be a ring map and let `j : B → T` be a ring map such that two ring maps `T → T'` that agree on the image of `j` are equal. If `E' ∘ ψ` and `E` agree on the image of `j`, then `E' ∘ ψ = E`. -/
 theorem ringEquiv_apply_eq_of_ringHom_ext {B T T' S : Type*} [CommRing B] [CommRing T]
-    [CommRing T'] [CommRing S] (j : B →+* T)
-    (hj : ∀ χ₁ χ₂ : T →+* T, (∀ z, χ₁ (j z) = χ₂ (j z)) → χ₁ = χ₂)
-    (E : T ≃+* S) (E' : T' ≃+* S) (ψ : T →+* T') (hψ : ∀ z, E' (ψ (j z)) = E (j z))
-    (w : T) : E' (ψ w) = E w := by
-  have key : E.symm.toRingHom.comp (E'.toRingHom.comp ψ) = RingHom.id T := by
+    [CommRing T'] [Mul S] [Add S] (E : T ≃+* S) (E' : T' ≃+* S) (ψ : T →+* T')
+    (j : B →+* T) (hj : ∀ χ₁ χ₂ : T →+* T', (∀ z, χ₁ (j z) = χ₂ (j z)) → χ₁ = χ₂)
+    (hψ : ∀ z, E' (ψ (j z)) = E (j z)) (w : T) : E' (ψ w) = E w := by
+  have key : ψ = (E.trans E'.symm).toRingHom := by
     apply hj
     intro z
-    simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom]
-    rw [hψ z, RingEquiv.symm_apply_apply]
-  have hw := RingHom.congr_fun key w
-  simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom] at hw
-  exact (RingEquiv.symm_apply_eq _).mp hw
+    simp only [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.trans_apply]
+    rw [← hψ z, RingEquiv.symm_apply_apply]
+  rw [key]
+  simp only [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.trans_apply]
+  rw [RingEquiv.apply_symm_apply]
 
 /-- Let `E : T ≃+* S`, `E' : T' ≃+* S` and `E'' : T'' ≃+* S` be ring isomorphisms. If the ring maps `ψ₁ : T → T'`, `ψ₂ : T' → T''` and `ψ₃ : T → T''` commute with them, then `ψ₂ ∘ ψ₁ = ψ₃`. -/
 theorem ringHom_comp_eq_of_ringEquiv_apply {T T' T'' S : Type*} [CommRing T] [CommRing T']
-    [CommRing T''] [CommRing S] (E : T ≃+* S) (E' : T' ≃+* S) (E'' : T'' ≃+* S)
+    [CommRing T''] [Mul S] [Add S] (E : T ≃+* S) (E' : T' ≃+* S) (E'' : T'' ≃+* S)
     (ψ₁ : T →+* T') (ψ₂ : T' →+* T'') (ψ₃ : T →+* T'')
     (p₁ : ∀ w, E' (ψ₁ w) = E w) (p₂ : ∀ w, E'' (ψ₂ w) = E' w)
     (p₃ : ∀ w, E'' (ψ₃ w) = E w) : ψ₂.comp ψ₁ = ψ₃ := by
@@ -313,26 +310,22 @@ theorem idealChartOverlapEquiv_cocycle_of_eq (hf : f ∈ I) (hg : g ∈ I) (hh :
     (h₃ : ∀ z, ψ₃ (idealChartTripleMapSnd hg hh f z) =
       idealChartTripleMapFst hf hg h (idealChartOverlapEquiv hf hh z)) :
     ψ₂.comp ψ₁ = ψ₃ := by
-  refine ringHom_comp_eq_of_ringEquiv_apply (idealChartTripleEquiv hf hg hh hyf)
-    (idealChartTripleEquiv hg hf hh hyg) (idealChartTripleEquiv hh hf hg hyh) ψ₁ ψ₂ ψ₃
-    (ringEquiv_apply_eq_of_ringHom_ext (idealChartTripleMapFst hg hh f)
-      (fun _ _ hχ => idealChartTripleMapFst_ringHom_ext hg hh f hχ)
-      (idealChartTripleEquiv hf hg hh hyf) (idealChartTripleEquiv hg hf hh hyg) ψ₁ ?_)
-    (ringEquiv_apply_eq_of_ringHom_ext (idealChartTripleMapSnd hf hh g)
-      (fun _ _ hχ => idealChartTripleMapSnd_ringHom_ext hf hh g hχ)
-      (idealChartTripleEquiv hg hf hh hyg) (idealChartTripleEquiv hh hf hg hyh) ψ₂ ?_)
-    (ringEquiv_apply_eq_of_ringHom_ext (idealChartTripleMapSnd hg hh f)
-      (fun _ _ hχ => idealChartTripleMapSnd_ringHom_ext hg hh f hχ)
-      (idealChartTripleEquiv hf hg hh hyf) (idealChartTripleEquiv hh hf hg hyh) ψ₃ ?_)
-  · intro z
-    refine (congrArg (fun t => idealChartTripleEquiv hg hf hh hyg t) (h₁ z)).trans ?_
-    exact idealChartTripleEquiv_overlap₁ hf hg hh hyf hyg hx₁ z
-  · intro z
-    refine (congrArg (fun t => idealChartTripleEquiv hh hf hg hyh t) (h₂ z)).trans ?_
-    exact idealChartTripleEquiv_overlap₂ hf hg hh hyg hyh hx₂ z
-  · intro z
-    refine (congrArg (fun t => idealChartTripleEquiv hh hf hg hyh t) (h₃ z)).trans ?_
-    exact idealChartTripleEquiv_overlap₃ hf hg hh hyf hyh hx₃ z
+  have p₁ := ringEquiv_apply_eq_of_ringHom_ext (idealChartTripleEquiv hf hg hh hyf)
+    (idealChartTripleEquiv hg hf hh hyg) ψ₁ (idealChartTripleMapFst hg hh f)
+    (fun _ _ hχ => idealChartTripleMapFst_ringHom_ext hg hh f hχ) (fun z => by
+      exact (congrArg (fun t => idealChartTripleEquiv hg hf hh hyg t) (h₁ z)).trans
+        (idealChartTripleEquiv_overlap₁ hf hg hh hyf hyg hx₁ z))
+  have p₂ := ringEquiv_apply_eq_of_ringHom_ext (idealChartTripleEquiv hg hf hh hyg)
+    (idealChartTripleEquiv hh hf hg hyh) ψ₂ (idealChartTripleMapSnd hf hh g)
+    (fun _ _ hχ => idealChartTripleMapSnd_ringHom_ext hf hh g hχ) (fun z => by
+      exact (congrArg (fun t => idealChartTripleEquiv hh hf hg hyh t) (h₂ z)).trans
+        (idealChartTripleEquiv_overlap₂ hf hg hh hyg hyh hx₂ z))
+  have p₃ := ringEquiv_apply_eq_of_ringHom_ext (idealChartTripleEquiv hf hg hh hyf)
+    (idealChartTripleEquiv hh hf hg hyh) ψ₃ (idealChartTripleMapSnd hg hh f)
+    (fun _ _ hχ => idealChartTripleMapSnd_ringHom_ext hg hh f hχ) (fun z => by
+      exact (congrArg (fun t => idealChartTripleEquiv hh hf hg hyh t) (h₃ z)).trans
+        (idealChartTripleEquiv_overlap₃ hf hg hh hyf hyh hx₃ z))
+  exact ringHom_comp_eq_of_ringEquiv_apply _ _ _ ψ₁ ψ₂ ψ₃ p₁ p₂ p₃
 
 /-- **The cocycle condition** (Volume 4, Lemma 1.1.3 and the formula `(∗)` after it, in algebraic form). Let `f, g, h ∈ I` and let `T_f = (A[I/f])_{(g/f)(h/f)}`, `T_g = (A[I/g])_{(f/g)(h/g)}` and `T_h = (A[I/h])_{(f/h)(g/h)}` be the three rings of the triple overlap. Let `ψ₁ : T_f → T_g`, `ψ₂ : T_g → T_h` and `ψ₃ : T_f → T_h` be ring maps that extend the overlap isomorphisms `φ_{fg}`, `φ_{gh}` and `φ_{fh}`. Then `ψ₂ ∘ ψ₁ = ψ₃`. -/
 theorem idealChartOverlapEquiv_cocycle (hf : f ∈ I) (hg : g ∈ I) (hh : h ∈ I)
