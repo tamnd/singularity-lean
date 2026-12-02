@@ -337,6 +337,7 @@ import Singularity.Valuation.T1TameBaseChange
 import Singularity.Valuation.InseparableStepChart
 import Singularity.Valuation.InseparableStepPoint
 import Singularity.Valuation.InseparableStepPointClean
+import Singularity.Valuation.InseparableStepPointExtension
 import Singularity.Valuation.InseparableStepWeierstrass
 import Singularity.Valuation.T1MonomialPBasis
 import Singularity.Valuation.T1ComponentDistance
@@ -561,3 +562,5 @@ import Singularity.Scheme.PatchingPermanence
 import Singularity.Valuation.T1DominanceInputs
 import Singularity.Valuation.T1DominanceOffValue
 import Singularity.Valuation.T2DistanceKernel
+import Singularity.Valuation.T2UnionBase
+import Singularity.Valuation.T2CoherentMonomials
