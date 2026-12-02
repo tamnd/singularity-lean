@@ -207,6 +207,7 @@ import Singularity.Invariant.LogJacobianResidualOrderMax
 import Singularity.Invariant.LogJacobianParameters
 import Singularity.Invariant.LogJacobianUnitLocal
 import Singularity.Invariant.LogJacobianPowerSeries
+import Singularity.Invariant.LogJacobianCompletion
 import Singularity.Invariant.LogJacobianTypeSwitch
 import Singularity.Invariant.LogJacobianRhoConstant
 import Singularity.Invariant.LogJacobianKangaroo
