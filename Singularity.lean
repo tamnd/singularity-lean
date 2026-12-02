@@ -318,6 +318,7 @@ import Singularity.Valuation.InseparableStepChart
 import Singularity.Valuation.T1TieAdditive
 import Singularity.Valuation.T1TieUniformGain
 import Singularity.Valuation.T1TieTheorem
+import Singularity.Valuation.T1TieLink
 import Singularity.Valuation.GradedPBasis
 import Singularity.Valuation.ArtinSchreierTruncation
 import Singularity.Valuation.T1DistanceFrobenius

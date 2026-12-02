@@ -1456,6 +1456,62 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The value beta_J of the J-th Hasse derivative is a p-th power of a value, from the hypothesis TieObstruction. Target T1 is not proved.'
+    - name: Singularity.exists_one_lt_mul_self_lt
+      kind: theorem
+      status: proved
+      note: 'If each x > 1 has some y with 1 < y < x, then each x > 1 has some y > 1 with y * y < x.'
+    - name: Singularity.exists_one_lt_pow_two_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Under the same density hypothesis, each x > 1 has some y > 1 with y ^ (2 ^ n) < x.'
+    - name: Singularity.exists_one_lt_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Under the same density hypothesis, for each x > 1 and each n there is y > 1 with y ^ n < x.'
+    - name: Singularity.eval_hasseDeriv_map
+      kind: theorem
+      status: proved
+      note: 'The Hasse derivatives of f in K[X] mapped to F[X] have the values aeval x (D^[j] f).'
+    - name: Singularity.valuation_tieCoeff_map
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The tie coefficient of index j of f mapped to F[X] has the value beta_j * w(Lambda) ^ j * w(m)^-1.'
+    - name: Singularity.valuation_tieCoeff_map_le_one_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The tie coefficient has value at most 1 if and only if beta_j * w(Lambda) ^ j <= w(m).'
+    - name: Singularity.valuation_tieCoeff_map_eq_one_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The tie coefficient has value 1 if and only if beta_j * w(Lambda) ^ j = w(m).'
+    - name: Singularity.valuation_eval_sub_aeval_le_taylorMax
+      kind: theorem
+      status: proved
+      note: 'The Taylor bound w(g(a) - g(t)) <= taylorMax W t g (w(t - a)) for g in K[X] and a in K.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_eq_pow_of_isMax
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. Lemma A3.2 in multiplicative form with a nonzero lower bound L of the values w(t - a): an index k where beta_k * L ^ k is at least each earlier term is a power of p.'
+    - name: Singularity.IsTranscendentalPseudoLimit.tie_index_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The hypothesis hpow of the tie theorem: each index where the tie coefficient has value 1 is a power of p.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_close
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. One delta < 1 such that w(f_j(a) - f_j(t)) <= delta * w(f_j(t)) for each j and each a near the endpoint.'
+    - name: Singularity.IsTranscendentalPseudoLimit.dense_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. If w(Lambda) is the greatest lower bound of the values w(t - a), then the values are dense near 1.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The hypothesis happrox of the tie theorem, with the approximants c n.'
+    - name: Singularity.IsTranscendentalPseudoLimit.tie_value_mem_pGroup
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The tie theorem beta_J in p Gamma from the approximation type, the value of Lambda, the tie at 1 and J, the residue section, the henselian valuation ring and the hypothesis TieObstruction. Target T1 is not proved.'
     - name: Singularity.GradedPBasis
       kind: definition
       status: proved
