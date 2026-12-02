@@ -2,14 +2,14 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.T1DominanceAtValue
+import Singularity.Valuation.T1DominanceInputs
 import Singularity.Valuation.T1ResidueField
 import Singularity.Valuation.T1TieLink
 
 /-!
 # The value of a tie in the T1 setting
 
-This file is part of the Lean proof of Target T1 (milestone S10). It reduces the hypothesis `Singularity.T1DominanceAtValue.TieValue` (H4, Volume 9, Theorem 4.4.2 of the handbook) to the hypotheses H1 and H2 of `Singularity.Valuation.T1DominanceAtValue` and one new named hypothesis, `TieRootObstruction`. It applies the tie theorem of Level 2 (`Singularity.IsTranscendentalPseudoLimit.tie_value_mem_pGroup`) in the T1 setting and proves all its other inputs.
+This file is part of the Lean proof of Target T1 (milestone S10). It reduces the hypothesis `Singularity.T1DominanceAtValue.TieValue` (H4, Volume 9, Theorem 4.4.2 of the handbook) to one new named hypothesis, `TieRootObstruction`. The hypotheses H1 and H2 of `Singularity.Valuation.T1DominanceAtValue` are proved in `Singularity.Valuation.T1DominanceInputs`. It applies the tie theorem of Level 2 (`Singularity.IsTranscendentalPseudoLimit.tie_value_mem_pGroup`) in the T1 setting and proves all its other inputs.
 
 ## The setting
 
@@ -21,10 +21,11 @@ Let `B = k(z)^h` be a henselian monomial base in an algebraically closed field `
 
 ## Main results
 
-* `valuation_algebraMap_eq_one_of_isT1Setting`: each nonzero constant `e ∈ k` has value `1` in `Ω`.
 * `exists_valuation_sub_lt_one_of_isT1Setting`: the residue field of `Ω` is `k`. Each `y` with `w(y) ≤ 1` has `e ∈ k` with `w(y - e) < 1`.
 * `exists_valuation_eq_pow_of_data`: the conclusion of `TieValue` for one instance, from the data of H1, H2 and H4a for this instance.
-* `tieValue_holds`: H1, H2 and H4a imply `TieValue p r`.
+* `tieValue_of_hypotheses`: H1, H2 and H4a imply `TieValue p r`.
+* `tieValue_holds`: H4a implies `TieValue p r`. The hypotheses H1 and H2 come from `Singularity.T1DominanceInputs.baseValues_holds` and `Singularity.T1DominanceInputs.transcendentalLimit_holds`.
+* `dominanceAtValue_of_tieRootObstruction`: H4a implies `Singularity.T1DefectStep.DominanceAtValue p r` (Theorem 4.4.4), by `Singularity.T1DominanceInputs.dominanceAtValue_of_tieValue`.
 
 ## The proof
 
@@ -36,7 +37,7 @@ The inputs of `Singularity.IsTranscendentalPseudoLimit.tie_value_mem_pGroup` com
 * `m`: a Laurent monomial `z ^ μ`. The element `y₀ g_1(θ₀)` of `L` has the value of an element of `B`, because `L/B` is immediate. By H1 this is the value of some `z ^ μ`. If `g_1(θ₀) = 0`, then the weight at `J` is `0` too, and the conclusion holds with `b = 0`.
 * `hμ`, `h1`, `hJ`: the comparison of the weights, from the hypotheses of `TieValue`.
 * `hJd`: if `J > deg g`, then `g_J = 0`, and the weight at `J` is `0`. This is false, because it is equal to the weight at `1`.
-* `ι`, `hι`, `hres`: the map `k → L`. The constants have value `1`, because they lie in `V` and are units there. The residue field of `V` is `k`, and `Ω/K` is algebraic, so the residue field of `Ω` is `k` (`Singularity.ResidueSurjective.exists_sub_lt_one_of_isAlgebraic`). This goes down to `L`.
+* `ι`, `hι`, `hres`: the map `k → L`. The constants have value `1`, because they lie in `V` and are units there (`Singularity.valuation_algebraMap_eq_one_of_isT1Setting`). The residue field of `V` is `k`, and `Ω/K` is algebraic, so the residue field of `Ω` is `k` (`Singularity.ResidueSurjective.exists_sub_lt_one_of_isAlgebraic`). This goes down to `L`.
 * `S`: the image of `B` in `L`. It contains the sequence of H2.
 * `hobs`: H4a, with `A = g(a)` for `a ∈ B`.
 
@@ -44,7 +45,7 @@ The conclusion of the tie theorem is `y ∈ L` with `w(g_J(θ₀)) = w(y) ^ p`. 
 
 ## What is not proved
 
-* H1 and H2 are hypotheses. H1 is Lemma 4.3.5 and Lemma 4.2.18. H2 is Lemma A2 with the theorem of Kaplansky (Theorem 4.2.6).
+* H1 (Lemma 4.3.5 and Lemma 4.2.18) and H2 (Lemma A2 with the theorem of Kaplansky, Theorem 4.2.6) are not proved in this file. They are proved in `Singularity.Valuation.T1DominanceInputs`.
 * H4a is a hypothesis. It is Theorem 4.4.2, Steps 1, 3 and 4. Step 1 embeds `B(θ)^h` into the Hahn field over `B` by Lemma 4.2.28, and it uses Lemma 4.2.26 for `λ_g = β_1 + λ`. Step 3 finds an odd part `κ ξ ^ p` with `acc = 0`. Step 4 is Corollary 4.2.37 with Lemmas 4.2.33 to 4.2.36: a root `X ∈ L` would give an element of `L` whose value is not in the value group. Step 2 of Theorem 4.4.2 (Lemma 4.4.1, the explicit root) is proved: it is part of `Singularity.tie_value_mem_pGroup`.
 * Target T1 of the milestone S10 is not proved. Local uniformization in characteristic `p` in dimension 4 or more is open. This file does not prove it.
 
@@ -61,23 +62,13 @@ open T1DescentAssembly T1DefectStep T1DominanceAtValue
 
 universe u
 
-/-! ### The constants and the residue field -/
+/-! ### The residue field -/
 
 section Residue
 
 variable {r : ℕ} {k K Ω : Type*} [Field k] [Field K] [Algebra k K] [Field Ω] [Algebra K Ω]
   [Algebra k Ω] [IsScalarTower k K Ω] {V : ValuationSubring K} [Algebra k V]
   [IsScalarTower k V K] {W : ValuationSubring Ω}
-
-/-- **The constants have value 1.** Each nonzero `e ∈ k` lies in `V` and is a unit there. Since `W ∩ K = V`, its value in `Ω` is `1`. -/
-theorem valuation_algebraMap_eq_one_of_isT1Setting (hS : IsT1Setting r k K Ω V W) {e : k} (he : e ≠ 0) :
-    W.valuation (algebraMap k Ω e) = 1 := by
-  have hu : IsUnit (algebraMap k V e) := (isUnit_iff_ne_zero.2 he).map (algebraMap k V)
-  have hV : V.valuation (algebraMap k K e) = 1 := by
-    rw [IsScalarTower.algebraMap_apply k V K]
-    exact (V.valuation_eq_one_iff _).1 hu
-  rw [IsScalarTower.algebraMap_apply k K Ω]
-  exact (valuation_eq_one_iff_of_comap_eq hS.comap_eq _).1 hV
 
 /-- **The residue field of `Ω` is `k`.** Let `Ω/K` be algebraic and let `k` be algebraically closed. Each `y ∈ Ω` with `w(y) ≤ 1` has `e ∈ k` with `w(y - e) < 1`. The residue field of `V` is `k`, and this goes up to the algebraic extension `Ω` (`Singularity.ResidueSurjective.exists_sub_lt_one_of_isAlgebraic`). -/
 theorem exists_valuation_sub_lt_one_of_isT1Setting [IsAlgClosed k] [Algebra.IsAlgebraic K Ω]
@@ -302,8 +293,8 @@ def TieRootObstruction (p r : ℕ) : Prop :=
               ∀ X ∈ L, X ^ p - X ≠ (laurentMonomial z μ * algebraMap k Ω c)⁻¹ * (aeval θ₀ g - A)
 
 /-- **The value of a tie from the named hypotheses** (Volume 9, Theorem 4.4.2). The hypotheses H1, H2 and H4a imply `TieValue p r`. -/
-theorem tieValue_holds {p r : ℕ} (h1 : BaseValues.{u} p r) (h2 : TranscendentalLimit.{u} p r)
-    (h7 : TieRootObstruction.{u} p r) : TieValue.{u} p r := by
+theorem tieValue_of_hypotheses {p r : ℕ} (h1 : BaseValues.{u} p r)
+    (h2 : TranscendentalLimit.{u} p r) (h7 : TieRootObstruction.{u} p r) : TieValue.{u} p r := by
   intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS z L θ₀ θ hz hC hD y₀ hy₀ hy₀0 hglb s hs g hg J hJ
     hle heq
   have hw : ∀ j, endpointWeight W.valuation θ₀ (W.valuation y₀) (g.map (algebraMap _ Ω)) j =
@@ -318,6 +309,16 @@ theorem tieValue_holds {p r : ℕ} (h1 : BaseValues.{u} p r) (h2 : Transcendenta
     rwa [hw, hw, pow_one] at h
   · have h := heq
     rwa [hw, hw, pow_one] at h
+
+/-- **The value of a tie** (Volume 9, Theorem 4.4.2). The hypothesis H4a implies `TieValue p r`. The hypotheses H1 and H2 are proved in `Singularity.Valuation.T1DominanceInputs`. -/
+theorem tieValue_holds {p r : ℕ} (h7 : TieRootObstruction.{u} p r) : TieValue.{u} p r :=
+  tieValue_of_hypotheses (T1DominanceInputs.baseValues_holds.{u} p r)
+    (T1DominanceInputs.transcendentalLimit_holds.{u} p r) h7
+
+/-- **The dominance at a value from H4a** (Volume 9, Theorem 4.4.4). The hypothesis H4a implies `DominanceAtValue p r`. -/
+theorem dominanceAtValue_of_tieRootObstruction {p r : ℕ} (h7 : TieRootObstruction.{u} p r) :
+    DominanceAtValue.{u} p r :=
+  T1DominanceInputs.dominanceAtValue_of_tieValue (tieValue_holds h7)
 
 end Hypotheses
 
