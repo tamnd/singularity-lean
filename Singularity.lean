@@ -557,3 +557,4 @@ import Singularity.Valuation.T1HenselizationDense
 import Singularity.Valuation.T1PBasisExists
 import Singularity.Valuation.OpenCasePatchFund4
 import Singularity.Valuation.T1DominanceOffValue
+import Singularity.Valuation.T1DominanceInputs

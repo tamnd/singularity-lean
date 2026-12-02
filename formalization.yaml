@@ -12068,15 +12068,16 @@ status:
     - name: Singularity.T1DominanceAtValue.BaseValues
       kind: statement
       status: open
-      note: 'Volume IX, Lemma 4.3.5 and Lemma 4.2.18 of the handbook. Each nonzero element of B = k(z)^h has the value of a Laurent monomial in z. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Lemma 4.3.5 and Lemma 4.2.18 of the handbook. Each nonzero element of B = k(z)^h has the value of a Laurent monomial in z. A named hypothesis. It is proved by Singularity.T1DominanceInputs.baseValues_holds.'
     - name: Singularity.T1DominanceAtValue.TranscendentalLimit
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 4.2.6 (Kaplansky) and Lemma A2 of the handbook. The coordinate is a limit of a pseudo Cauchy sequence in B of transcendental type. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Theorem 4.2.6 (Kaplansky) and Lemma A2 of the handbook. The coordinate is a limit of a pseudo Cauchy sequence in B of transcendental type. A named hypothesis. It is proved by Singularity.T1DominanceInputs.transcendentalLimit_holds.'
     - name: Singularity.T1DominanceAtValue.PolynomialRepresentative
       kind: statement
       status: open
-      note: 'Volume IX, Lemma 4.2.29 and Lemma 4.2.19 of the handbook. There are s in L and g in B[X] with g(W) = wp(theta) - wp(s). A named hypothesis. It is not proved.'
+      note: 'Volume IX, Lemma 4.2.29 and Lemma 4.2.19 of the handbook. There are s in L and g in B[X] with g(W) = wp(theta) - wp(s). A named hypothesis. It is proved by Singularity.T1DominanceInputs.polynomialRepresentative_holds.'
+      note: 'Volume IX, Lemma 4.3.5 and Lemma 4.2.18 of the handbook. Each nonzero element of B = k(z)^h has the value of a Laurent monomial in z. A named hypothesis. It is not proved.'
     - name: Singularity.T1DominanceAtValue.TieValue
       kind: statement
       status: open
@@ -12084,11 +12085,12 @@ status:
     - name: Singularity.T1DominanceAtValue.RootFieldMaximal
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 4.2.5 (Kuhlmann) of the handbook, for the monomials y with y_i ^ (p ^ n) = z_i. The field K_E = B(y) is algebraically maximal in Omega. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Theorem 4.2.5 (Kuhlmann) of the handbook, for the monomials y with y_i ^ (p ^ n) = z_i. The field K_E = B(y) is algebraically maximal in Omega. A named hypothesis. It is proved by Singularity.T1DominanceInputs.rootFieldMaximal_holds.'
     - name: Singularity.T1DominanceAtValue.ArchimedeanValues
       kind: statement
       status: open
-      note: 'Part of the proof of Target T1. The value group of W is archimedean. In Target T1 the valuation of K has rank 1 and Omega/K is algebraic. A named hypothesis. It is not proved.'
+      note: 'Part of the proof of Target T1. The value group of W is archimedean. In Target T1 the valuation of K has rank 1 and Omega/K is algebraic. A named hypothesis. It is proved by Singularity.T1DominanceInputs.archimedeanValues_holds.'
+      note: 'Volume IX, Theorem 4.2.5 (Kuhlmann) of the handbook, for the monomials y with y_i ^ (p ^ n) = z_i. The field K_E = B(y) is algebraically maximal in Omega. A named hypothesis. It is not proved.'
     - name: Singularity.T1DominanceAtValue.exists_isLinearlyDominant_of_data
       kind: theorem
       status: proved
@@ -12149,3 +12151,51 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. BaseAlgebraicallyMaximal, CaseOneDichotomy and CaseTwoOffValue give T1DefectStep.DominanceOffValue. The three hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T1DominanceInputs.mulArchimedean_of_units
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the units of a linearly ordered commutative group with zero are archimedean, then the group with zero is archimedean.'
+    - name: Singularity.T1DominanceInputs.archimedeanValues_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The hypothesis ArchimedeanValues (H6) holds: the value group of W is archimedean.'
+    - name: Singularity.T1DominanceInputs.algebraicIndependent_of_hasFreeValues
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.53 of the handbook. If the nonzero constants have value 1 and the values of y are free, then y is algebraically independent over k.'
+    - name: Singularity.T1DominanceInputs.exists_valuation_eq_laurentMonomial_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.3.5 of the handbook. With free values, each nonzero element of k(z) has the value of a Laurent monomial in z.'
+    - name: Singularity.T1DominanceInputs.henselization_adjoin_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If y_i ^ q = z_i with q > 0, then the henselization of k(y) is k(z)^h(y).'
+    - name: Singularity.T1DominanceInputs.rootFieldMaximal_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.2.5 and Section 3.55, fact (M1) of the handbook, for the monomials y. The hypothesis RootFieldMaximal (H5) holds.'
+    - name: Singularity.T1DominanceInputs.baseValues_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.3.5 and Lemma 4.2.18 of the handbook. The hypothesis BaseValues (H1) holds, from the density of k(z) in its henselization.'
+    - name: Singularity.T1DominanceInputs.isTranscendentalPseudoLimit_of_comap
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A transcendental pseudo limit for the restriction of W to a subfield is a transcendental pseudo limit for W.'
+    - name: Singularity.T1DominanceInputs.transcendentalLimit_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma A2 and Theorem 4.2.6 (Kaplansky) of the handbook. The hypothesis TranscendentalLimit (H2) holds.'
+    - name: Singularity.T1DominanceInputs.exists_valuation_div_sub_aeval_lt_one
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.29 of the handbook, the approximation step. A quotient P(t) / Q(t) is close to a polynomial in t, by a geometric series.'
+    - name: Singularity.T1DominanceInputs.polynomialRepresentative_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.29 and Lemma 4.2.19 of the handbook. The hypothesis PolynomialRepresentative (H3) holds.'
+    - name: Singularity.T1DominanceInputs.dominanceAtValue_of_tieValue
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, in the form of kernel 13. The hypothesis TieValue (H4, Theorem 4.4.2) gives DominanceAtValue. TieValue is not proved, and Target T1 is not proved.'
