@@ -13191,3 +13191,47 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. The named hypotheses DominanceAtValue, CaseOneDichotomy and CaseTwoOffValue give the hypothesis T2Assembly.DefectStep. These hypotheses are not proved, and Target T2 is not proved.'
+    - name: Singularity.false_of_tie_of_negativeDescent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Theorem 4.4.4 of the handbook, Case 1. In the descent of kernel 11 with 1 < m, a tie of an index J >= 2 with the index 1 and a value of the J-th Hasse derivative that is the p-th power of a value of degree 0 give a contradiction.'
+    - name: Singularity.isLinearlyDominant_of_negativeDescent_of_top
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Theorem 4.4.4 of the handbook, Case 1. Kernel 11 with the tie theorem 4.4.2 in its top form: the tie hypothesis is needed only for the largest index of a tie, and only if the weight of the index 1 is larger than 1.'
+    - name: Singularity.isLinearlyDominant_or_le_one_of_descent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Theorem 4.4.4 of the handbook, Case 1. If 1 <= m after the Frobenius reduction, then M(f0) = {1} (mu prime < 0) or each weight of f0 is at most 1 (mu prime = 0).'
+    - name: Singularity.caseOne_of_isFrobeniusDescent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Theorem 4.4.4 of the handbook, Case 1, over a general base. A representative that is the result of a Frobenius reduction (Corollary 4.3.11) and has the tie theorem in its top form satisfies the conclusion of the rational case in the limit form.'
+    - name: Singularity.T2CaseOneRational.FrobeniusDescentRational
+      kind: statement
+      status: open
+      note: 'Volume IX, Definition 4.3.10 and Corollary 4.3.11 of the handbook, at a good centre for the weight w(varpi), in the rational case off the values of Target T1. A named hypothesis. It is not proved.'
+    - name: Singularity.T2CaseOneRational.TieRational
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.2 of the handbook in its top form, in the rational case off the values of Target T1. A named hypothesis. It is not proved.'
+    - name: Singularity.T2CaseOneRational.caseOneRational_of_frobeniusDescent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T1, Volume IX, Theorem 4.4.4 of the handbook, Case 1. FrobeniusDescentRational and TieRational give T1CaseOne.CaseOneRational. The two hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T2CaseOneRational.UnionCaseOneIrrational
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 1, for lambda not in QG prime, over the union base, for Target T2. A named hypothesis. It is not proved.'
+    - name: Singularity.T2CaseOneRational.UnionCaseOneRational
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 1 with Theorem 5.3.7, for lambda in QG prime and not in G prime, over the union base, for Target T2, in the limit form. A named hypothesis. unionCaseOneRational_of_frobeniusDescent reduces it to two named hypotheses.'
+    - name: Singularity.T2CaseOneRational.caseOneDichotomy_of_unionCases
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2, Volume IX, Theorem 5.3.8 of the handbook. UnionCaseOneIrrational and UnionCaseOneRational give T2DefectStep.CaseOneDichotomy. The two hypotheses are not proved, and Target T2 is not proved.'
+    - name: Singularity.T2CaseOneRational.unionCaseOneRational_of_frobeniusDescent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2, Volume IX, Theorem 5.3.8 of the handbook, Case 1. UnionFrobeniusDescentRational and UnionTieRational give UnionCaseOneRational. The two hypotheses are not proved, and Target T2 is not proved.'
