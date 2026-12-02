@@ -533,6 +533,80 @@ theorem exists_dominant (h : IsCoordinate k W z L θ) (f : Polynomial Ω)
     exact hall i (Finset.mem_Icc.1 hi).1 hiJ)
   rw [hval, Valuation.map_sub_swap]
 
+/-- **A simple root over a henselian field.** Let `D` be henselian, let `P` have coefficients in `D` with `P(θ) ∈ D`, `w(P_1(θ)) = 1` and `w(P_i(θ)) w(θ - b) ^ (i - 1) < 1` for each `i ≥ 2` and some `b ∈ D`. Then `θ ∈ D`.
+
+The element `θ` is a simple root of `P - P(θ)`, so it is separable over `D`. A conjugate `θ* ≠ θ` over `D` has `P(θ*) = P(θ)` and `w(θ* - θ) ≤ w(θ - b)`, since `D` is henselian. In the Taylor expansion of `P(θ*) - P(θ)` at `θ` the term of index `1` is strictly the largest, so `P(θ*) ≠ P(θ)`. -/
+theorem mem_of_eval_mem {D : IntermediateField k Ω} (hD : IsHenselianIn W.valuation D)
+    {P : Polynomial Ω} (hP : ∀ n, P.coeff n ∈ D) (hu : P.eval θ ∈ D)
+    (hP1 : W.valuation ((hasseDeriv 1 P).eval θ) = 1) {b : Ω} (hb : b ∈ D)
+    (hPi : ∀ i, 2 ≤ i →
+      W.valuation ((hasseDeriv i P).eval θ) * W.valuation (θ - b) ^ (i - 1) < 1) :
+    θ ∈ D := by
+  have : HenselianLocalRing (W.valuation.valuationSubring.comap (algebraMap D Ω)) := hD
+  obtain ⟨PD, hPD⟩ := exists_map_eq hP
+  have hPDeval : ∀ x : Ω, aeval x PD = P.eval x := fun x => by
+    rw [← eval_map_algebraMap, hPD]
+  have hc : aeval θ PD = algebraMap D Ω ⟨P.eval θ, hu⟩ := by
+    rw [hPDeval]
+    rfl
+  have hder : aeval θ (derivative PD) = (hasseDeriv 1 P).eval θ := by
+    rw [← eval_map_algebraMap, ← Polynomial.derivative_map, hPD, hasseDeriv_one']
+  have hd0 : aeval θ (derivative PD) ≠ 0 := by
+    rw [hder]
+    intro h0
+    rw [h0, map_zero] at hP1
+    exact zero_ne_one hP1
+  have hsep : IsSeparable D θ := isSeparable_of_aeval_eq_algebraMap PD hc hd0
+  by_contra hθD
+  have hbot : θ ∉ (⊥ : Subalgebra D Ω) := by
+    intro hm
+    obtain ⟨x, hx⟩ := Algebra.mem_bot.1 hm
+    exact hθD (hx ▸ x.2)
+  obtain ⟨θs, hne, hconj⟩ :=
+    (notMem_iff_exists_ne_and_isConjRoot hsep (IsAlgClosed.splits _)).1 hbot
+  have hinv : ∀ g : D[X], W.valuation (aeval θs g) = W.valuation (aeval θ g) :=
+    valuation_aeval_eq_of_isConjRoot W.valuation hsep (IsAlgClosed.splits _) hconj
+  have hPs : P.eval θs = P.eval θ := by
+    have h1 := hinv (PD - C ⟨P.eval θ, hu⟩)
+    simp only [map_sub, aeval_C, hPDeval, IntermediateField.algebraMap_apply] at h1
+    have h2 : W.valuation (P.eval θs - P.eval θ) = W.valuation (P.eval θ - P.eval θ) := h1
+    rw [sub_self, map_zero, Valuation.zero_iff, sub_eq_zero] at h2
+    exact h2
+  have hδ : W.valuation (θs - θ) ≤ W.valuation (θ - b) := by
+    have h1 := hinv (X - C ⟨b, hb⟩)
+    simp only [map_sub, aeval_X, aeval_C, IntermediateField.algebraMap_apply] at h1
+    have e : θs - θ = (θs - b) - (θ - b) := by ring
+    rw [e]
+    exact (Valuation.map_sub _ _ _).trans (max_le h1.le le_rfl)
+  have hδ0 : θs - θ ≠ 0 := sub_ne_zero.2 hne.symm
+  have hpos : 0 < W.valuation (θs - θ) := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hδ0)
+  have hdeg : 0 < P.natDegree := by
+    by_contra hd
+    have h1 : hasseDeriv 1 P = 0 :=
+      hasseDeriv_eq_zero_of_lt_natDegree P 1 (by omega)
+    rw [h1, eval_zero, map_zero] at hP1
+    exact zero_ne_one hP1
+  have hT := eval_add_sub_eval P θ (θs - θ)
+  rw [sub_add_cancel, hPs, sub_self] at hT
+  have hv := Valuation.map_sum_eq_of_lt W.valuation (Finset.mem_range.2 hdeg)
+    (f := fun i => (hasseDeriv (i + 1) P).eval θ * (θs - θ) ^ (i + 1)) ?_
+  · simp only [zero_add, pow_one, map_mul, hP1, one_mul] at hv
+    rw [← hT, map_zero] at hv
+    exact hpos.ne hv
+  · intro i hi
+    rw [Finset.mem_sdiff, Finset.mem_singleton] at hi
+    have hi2 := hPi (i + 1) (by omega)
+    rw [Nat.add_sub_cancel] at hi2
+    simp only [zero_add, pow_one, map_mul, map_pow, hP1, one_mul]
+    calc W.valuation ((hasseDeriv (i + 1) P).eval θ) * W.valuation (θs - θ) ^ (i + 1)
+        = W.valuation ((hasseDeriv (i + 1) P).eval θ) * W.valuation (θs - θ) ^ i *
+            W.valuation (θs - θ) := by rw [pow_succ, mul_assoc]
+      _ ≤ W.valuation ((hasseDeriv (i + 1) P).eval θ) * W.valuation (θ - b) ^ i *
+            W.valuation (θs - θ) :=
+          mul_le_mul' (mul_le_mul' le_rfl (pow_le_pow_left₀ zero_le hδ i)) le_rfl
+      _ < 1 * W.valuation (θs - θ) := mul_lt_mul_of_pos_right hi2 hpos
+      _ = W.valuation (θs - θ) := one_mul _
+
 /-- **The swap** (Volume 9, Lemma 4.5.10 of the handbook, for `β_1 = 0`). Let `B` be algebraically maximal, let `θ` be a coordinate of `L`, and let `P` have coefficients in `B` with `w(P_1(θ)) = 1` and `w(P_i(θ)) γ_b ^ (i - 1) < 1` for each `i ≥ 2`. Then `P(θ)` is a coordinate of `L`, and each bound of the distance of `θ` is a bound of the distance of `P(θ)`. -/
 theorem isCoordinate_eval
     (hB : IsAlgebraicallyMaximalIn (henselization W.valuation (adjoin k (Set.range z)))
@@ -582,93 +656,16 @@ theorem isCoordinate_eval
       (isAlgebraic_of_le (isHenselizationIn_henselization W.valuation _).le halg)
     rw [sub_self, map_zero, le_zero_iff, Valuation.zero_iff] at hle
     exact hu0 a ha hle
-  -- The field `D = k(z, P(θ))^h` contains `θ`.
-  set D := henselization W.valuation (adjoin k (insert (P.eval θ) (Set.range z))) with hDdef
-  have hDh := isHenselizationIn_henselization W.valuation
+  -- The field `k(z, P(θ))^h` contains `θ`.
+  have hH := isHenselizationIn_henselization W.valuation
     (adjoin k (insert (P.eval θ) (Set.range z)))
-  have hBD : B ≤ D := (isHenselizationIn_henselization W.valuation _).mono
-    (adjoin.mono k _ _ (Set.subset_insert _ _)) hDh
-  have huD : P.eval θ ∈ D := hDh.le (subset_adjoin k _ (Set.mem_insert _ _))
-  have hθD : θ ∈ D := by
-    have : HenselianLocalRing (W.valuation.valuationSubring.comap (algebraMap D Ω)) :=
-      hDh.isHenselianIn
-    obtain ⟨PB, hPB⟩ := exists_map_eq hP
-    set Q : D[X] := PB.map (inclusion hBD).toRingHom - C ⟨P.eval θ, huD⟩ with hQ
-    have hcomp : (algebraMap D Ω).comp (inclusion hBD).toRingHom = algebraMap B Ω :=
-      RingHom.ext fun _ => rfl
-    have hQmap : Q.map (algebraMap D Ω) = P - C (P.eval θ) := by
-      rw [hQ, Polynomial.map_sub, Polynomial.map_map, hcomp, hPB, map_C]
-      rfl
-    have hQeval : ∀ x : Ω, aeval x Q = P.eval x - P.eval θ := by
-      intro x
-      rw [← eval_map_algebraMap, hQmap, eval_sub, eval_C]
-    have hder : (derivative (Q.map (algebraMap D Ω))).eval θ = (hasseDeriv 1 P).eval θ := by
-      rw [hQmap, derivative_sub, derivative_C, sub_zero, hasseDeriv_one']
-    have hQ0 : Q ≠ 0 := by
-      intro h0
-      rw [h0, Polynomial.map_zero, derivative_zero, eval_zero] at hder
-      rw [← hder, map_zero] at hP1
-      exact zero_ne_one hP1
-    have hroot : aeval θ Q = 0 := by rw [hQeval, sub_self]
-    have hint : IsIntegral D θ := IsAlgebraic.isIntegral ⟨Q, hQ0, hroot⟩
-    have hsep : IsSeparable D θ := by
-      show (minpoly D θ).Separable
-      rw [(minpoly.irreducible hint).separable_iff_derivative_ne_zero]
-      intro hd0
-      obtain ⟨q, hq⟩ := minpoly.dvd D θ hroot
-      have h1 : aeval θ (derivative Q) = 0 := by
-        rw [hq, derivative_mul, hd0, zero_mul, zero_add, map_mul, minpoly.aeval, zero_mul]
-      rw [← eval_map_algebraMap, ← Polynomial.derivative_map, hder] at h1
-      rw [h1, map_zero] at hP1
-      exact zero_ne_one hP1
-    by_contra hθD
-    have hbot : θ ∉ (⊥ : Subalgebra D Ω) := fun hmem => by
-      obtain ⟨d, hd⟩ := Algebra.mem_bot.1 hmem
-      apply hθD
-      rw [← hd]
-      exact d.2
-    obtain ⟨θs, hne, hconj⟩ :=
-      (notMem_iff_exists_ne_and_isConjRoot hsep (IsAlgClosed.splits _)).1 hbot
-    have hinv : ∀ g : D[X], W.valuation (aeval θs g) = W.valuation (aeval θ g) :=
-      valuation_aeval_eq_of_isConjRoot W.valuation hsep (IsAlgClosed.splits _) hconj
-    have hPs : P.eval θs = P.eval θ := by
-      have h1 := hinv Q
-      rw [hQeval, hQeval, sub_self, map_zero, Valuation.zero_iff, sub_eq_zero] at h1
-      exact h1
-    have hδ : W.valuation (θs - θ) ≤ W.valuation (θ - b) := by
-      have h1 := hinv (X - C ⟨b, hBD hb⟩)
-      simp only [map_sub, aeval_X, aeval_C, IntermediateField.algebraMap_apply] at h1
-      have e : θs - θ = (θs - b) - (θ - b) := by ring
-      rw [e]
-      exact (Valuation.map_sub _ _ _).trans (max_le h1.le le_rfl)
-    have hδ0 : θs - θ ≠ 0 := sub_ne_zero.2 hne.symm
-    have hpos : 0 < W.valuation (θs - θ) := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hδ0)
-    have hdeg : 0 < P.natDegree := by
-      by_contra hd
-      have h1 : hasseDeriv 1 P = 0 :=
-        hasseDeriv_eq_zero_of_lt_natDegree P 1 (by omega)
-      rw [h1, eval_zero, map_zero] at hP1
-      exact zero_ne_one hP1
-    have hT := eval_add_sub_eval P θ (θs - θ)
-    rw [sub_add_cancel, hPs, sub_self] at hT
-    have hv := Valuation.map_sum_eq_of_lt W.valuation (Finset.mem_range.2 hdeg)
-      (f := fun i => (hasseDeriv (i + 1) P).eval θ * (θs - θ) ^ (i + 1)) ?_
-    · simp only [zero_add, pow_one, map_mul, hP1, one_mul] at hv
-      rw [← hT, map_zero] at hv
-      exact hpos.ne hv
-    · intro i hi
-      rw [Finset.mem_sdiff, Finset.mem_singleton] at hi
-      have hi2 := hPi (i + 1) (by omega)
-      rw [Nat.add_sub_cancel] at hi2
-      simp only [zero_add, pow_one, map_mul, map_pow, hP1, one_mul]
-      calc W.valuation ((hasseDeriv (i + 1) P).eval θ) * W.valuation (θs - θ) ^ (i + 1)
-          = W.valuation ((hasseDeriv (i + 1) P).eval θ) * W.valuation (θs - θ) ^ i *
-              W.valuation (θs - θ) := by rw [pow_succ, mul_assoc]
-        _ ≤ W.valuation ((hasseDeriv (i + 1) P).eval θ) * W.valuation (θ - b) ^ i *
-              W.valuation (θs - θ) :=
-            mul_le_mul' (mul_le_mul' le_rfl (pow_le_pow_left₀ zero_le hδ i)) le_rfl
-        _ < 1 * W.valuation (θs - θ) := mul_lt_mul_of_pos_right hi2 hpos
-        _ = W.valuation (θs - θ) := one_mul _
+  have hBD : B ≤ henselization W.valuation (adjoin k (insert (P.eval θ) (Set.range z))) :=
+    (isHenselizationIn_henselization W.valuation _).mono
+      (adjoin.mono k _ _ (Set.subset_insert _ _)) hH
+  have huD : P.eval θ ∈ henselization W.valuation (adjoin k (insert (P.eval θ) (Set.range z))) :=
+    hH.le (subset_adjoin k _ (Set.mem_insert _ _))
+  have hθD : θ ∈ henselization W.valuation (adjoin k (insert (P.eval θ) (Set.range z))) :=
+    mem_of_eval_mem hH.isHenselianIn (fun n => hBD (hP n)) huD hP1 (hBD hb) hPi
   have hzL : ∀ i, z i ∈ L := fun i => hBL
     ((isHenselizationIn_henselization W.valuation _).le (subset_adjoin k _ ⟨i, rfl⟩))
   refine ⟨⟨AlgebraicIndependent.option_iff.2 ⟨hzind, transcendental_adjoin_iff.1 htr⟩, ?_,
@@ -676,18 +673,18 @@ theorem isCoordinate_eval
   have hLh : IsHenselianIn W.valuation L := by
     rw [← h.henselization_eq]
     exact (isHenselizationIn_henselization W.valuation _).isHenselianIn
-  refine le_antisymm (hDh.le_of_isHenselianIn L hLh ?_) ?_
+  refine le_antisymm (hH.le_of_isHenselianIn L hLh ?_) ?_
   · rw [adjoin_le_iff]
     rintro x (rfl | ⟨i, rfl⟩)
     · exact huL
     · exact hzL i
   · rw [← h.henselization_eq]
     refine (isHenselizationIn_henselization W.valuation _).le_of_isHenselianIn _
-      hDh.isHenselianIn ?_
+      hH.isHenselianIn ?_
     rw [adjoin_le_iff]
     rintro x (rfl | ⟨i, rfl⟩)
     · exact hθD
-    · exact hDh.le (subset_adjoin k _ (Set.mem_insert_of_mem _ ⟨i, rfl⟩))
+    · exact hH.le (subset_adjoin k _ (Set.mem_insert_of_mem _ ⟨i, rfl⟩))
 
 /-- **The approximation of a conjugate** (Volume 9, Lemmas 4.5.8 and 4.5.11 of the handbook). Let `B` be algebraically maximal, let the value group be archimedean, and let each henselization be dense. Let `θ` and `θ'` be coordinates of `L` with the same distance. Then there is `P` with coefficients in `B`, `w(θ' - P(θ)) < w(y₀)` for a bound `y₀` of the distance, `w(P_1(θ)) = 1` and `w(P_i(θ)) γ_b ^ (i - 1) < 1` for each `i ≥ 2` and one `b ∈ B`. -/
 theorem exists_conjugate_approx [MulArchimedean W.ValueGroup]

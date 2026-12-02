@@ -11959,6 +11959,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 4.5.7 of the handbook. Near a coordinate theta, one index J of the Taylor expansion of a polynomial f at theta is strictly dominant, and w(f(c) - f(theta)) = w(f_J(theta)) w(theta - c)^J.'
+    - name: Singularity.T1ConjugateSwap.mem_of_eval_mem
+      kind: theorem
+      status: proved
+      note: 'If D is henselian, P has coefficients in D, P(theta) is in D, w(P_1(theta)) = 1 and the Taylor term of index 1 is strictly dominant near theta, then theta is in D.'
     - name: Singularity.T1ConjugateSwap.isCoordinate_eval
       kind: theorem
       status: proved
