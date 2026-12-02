@@ -1392,6 +1392,138 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. For a polynomial g with all terms of degree at least p, g prime is the polynomial origin transform.'
+    - name: Singularity.seriesPointChartVar
+      kind: definition
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The images of the variables in the x_j chart centred at a rational point t: x_j to x_j and x_i to x_j (x_i + t_i).'
+    - name: Singularity.constantCoeff_seriesPointChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The images of the variables in the x_j chart centred at t have no constant term.'
+    - name: Singularity.hasSubst_seriesPointChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The x_j chart centred at a rational point t is a substitution of power series.'
+    - name: Singularity.seriesPointChart
+      kind: definition
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The x_j chart of the blowup of the origin, centred at a rational point t of the exceptional divisor, on power series.'
+    - name: Singularity.seriesPointChart_apply
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The chart centred at t is the substitution of the images of the variables.'
+    - name: Singularity.aeval_seriesPointChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The evaluation of a polynomial at the images of the variables is the polynomial chart at t.'
+    - name: Singularity.seriesPointChart_coe
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. On polynomials the chart centred at t is the polynomial chart at t.'
+    - name: Singularity.seriesPointChart_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For t = 0 the chart centred at t is the origin of the x_j chart.'
+    - name: Singularity.finsuppProd_seriesPointChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The chart centred at t sends x ^ e to x_j ^ |e| times the image of x ^ e under x_j to 1 and x_i to x_i + t_i.'
+    - name: Singularity.coeff_seriesPointChart
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The coefficients of the image of g under the chart centred at t.'
+    - name: Singularity.coeff_X_pow_mul_eq_zero_of_lt
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A multiple of x_j ^ n has no term at d with d_j less than n.'
+    - name: Singularity.coeff_seriesPointChart_congr
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The coefficient of the image of g at d depends only on the coefficients of g of total degree at most d_j.'
+    - name: Singularity.coeff_seriesPointChart_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If the order of g is at least p, the image of g has no term at d with d_j less than p.'
+    - name: Singularity.seriesPointTransform
+      kind: definition
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The series g prime with the image of g under the chart centred at t equal to x_j ^ p g prime.'
+    - name: Singularity.coeff_seriesPointTransform
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The coefficient of g prime at d is the coefficient of the image of g at d + p x_j.'
+    - name: Singularity.seriesPointChart_eq_X_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If p is at most the order of g, the chart centred at t sends g to x_j ^ p g prime.'
+    - name: Singularity.seriesPointChart_X_pow_add_C_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. With z = x_j z prime, the chart centred at t sends z ^ p + g to x_j ^ p (z prime ^ p + g prime).'
+    - name: Singularity.seriesPointTransform_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For t = 0 the transform at t is the transform at the origin of the chart.'
+    - name: Singularity.seriesPointTransform_coe
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For a polynomial g, the transform at t is the polynomial chart transform.'
+    - name: Singularity.exists_coeff_seriesPointChart_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g has order m, the image of g has a nonzero term at d + m x_j for some d of total degree at most m.'
+    - name: Singularity.order_seriesPointTransform_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g has order m at least p, then g prime at a rational point of the exceptional divisor has order at most 2 m - p.'
+    - name: Singularity.order_seriesPointTransform_self_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The order of the strict transform of g at a rational point of the exceptional divisor is at most the order of g.'
+    - name: Singularity.chartShift_comp_expand
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. In characteristic p the translation of the chart commutes with expand (p ^ e) up to the change t to t ^ (p ^ e).'
+    - name: Singularity.exists_expand_eq_of_forall_dvd
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A polynomial whose exponents are all multiples of q is in the image of expand q.'
+    - name: Singularity.coeff_dehomogenize_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The dehomogenization at x_j has no term with a positive exponent of x_j.'
+    - name: Singularity.coeff_chartRest_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The substitution x_j to 1 and x_i to x_i + t_i has no term with a positive exponent of x_j.'
+    - name: Singularity.coeff_dehomogenize_erase
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For a homogeneous polynomial the dehomogenization keeps the coefficient at each exponent with x_j removed.'
+    - name: Singularity.pointChart_eq_X_pow_mul_chartRest_of_degree_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. On a homogeneous polynomial of degree m the point chart is x_j ^ m times the substitution chartRest.'
+    - name: Singularity.exists_mem_support_chartRest_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For a clean nonzero homogeneous polynomial Q of degree m at least q, chartRest of Q has a term whose product with x_j ^ (m - q) is not a q-th power.'
+    - name: Singularity.exists_coeff_seriesPointTransform_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g is clean with order m at least q, then g prime at a rational point has a nonzero term of degree at most 2 m - q whose exponent is not a multiple of q.'
+    - name: Singularity.order_seriesCleanPart_seriesPointTransform_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The clean part of g prime at a rational point of the exceptional divisor has order at most 2 m - q.'
+    - name: Singularity.exists_isSeriesClean_seriesPointTransform_add_pow
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a perfect field one cleaning step makes g prime clean at a rational point and keeps the bound 2 m - q on the order.'
+    - name: Singularity.exists_taylor_seriesPointTransform_isSeriesClean
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a perfect field of characteristic p the shift of z prime gives a clean equation z prime ^ p + g prime + phi ^ p with order at most 2 m - p.'
     - name: Singularity.isUnit_natCast_of_pos_of_lt
       kind: theorem
       status: proved
@@ -2215,6 +2347,58 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. The hypothesis IsTranscendentalApproximationType (H2) for K = B^h, from the hypothesis T1AlgebraicallyMaximal. Target T1 is not proved.'
+    - name: Singularity.ResidueSurjective
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The hypothesis hres: each y with w y <= 1 has e in k with w (y - iota e) < 1. So the residue field of w is the image of k.'
+    - name: Singularity.ResidueSurjective.comap
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue property goes down to a subfield that contains the image of k.'
+    - name: Singularity.ResidueSurjective.of_isEquiv
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue property depends only on the valuation ring.'
+    - name: Singularity.ImmediateOver.residueSurjective
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue property goes up to an immediate extension.'
+    - name: Singularity.ResidueSurjective.exists_sub_lt_one_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Let k be algebraically closed and let the residue field of K be k. Each y of value at most 1 that is algebraic over K has a residue in k. The rank of the valuation is arbitrary.'
+    - name: Singularity.ResidueSurjective.of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Let k be algebraically closed. The residue field of an algebraic extension of a valued field with residue field k is k. The rank of the valuation is arbitrary.'
+    - name: Singularity.residueSurjective_hahnClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of the algebraic closure Omega of the field of locally finite Hahn series over an algebraically closed k is k.'
+    - name: Singularity.residueSurjective_of_valuationSubring_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of each field N in Omega, with the valuation ring W meet N, is k.'
+    - name: Singularity.residueSurjective_t1Valuation
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of K = B^h is k. The residue of an element is the constant coefficient of its Hahn series.'
+    - name: Singularity.residueSurjective_of_isAlgebraic_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of an algebraic extension of K = B^h is k, for k algebraically closed.'
+    - name: Singularity.residueSurjective_of_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of a field in Omega over K = B^h is k, for k algebraically closed.'
+    - name: Singularity.tie_value_mem_pGroup_of_t1Base_immediate
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The tie theorem for K = B^h without the hypothesis hres. The other hypotheses stay, and Target T1 is not proved.'
+    - name: Singularity.tie_value_mem_pGroup_of_hahnClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The tie theorem tie_value_mem_pGroup for a field in Omega without the hypotheses on iota. The other hypotheses stay, and Target T1 is not proved.'
     - name: Singularity.t1Var
       kind: definition
       status: proved
@@ -2255,6 +2439,82 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The tie theorem for K = B^h without the hypotheses HahnBaseEmbedding and GradedPBasis. The transcendental approximation type of theta, the immediate extension and the distance of f(t) are hypotheses. Target T1 is not proved.'
+    - name: Singularity.IsImmediateWithin
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. E is immediate over F inside Omega for the valuation ring W: each nonzero z in E has a in F with v(z - a) < v(z).'
+    - name: Singularity.IsImmediateWithin.mono
+      kind: theorem
+      status: proved
+      note: 'An immediate extension stays immediate for a larger base and a smaller top.'
+    - name: Singularity.IsAlgebraicallyMaximalWithin
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The subfield F of Omega has no proper immediate algebraic extension inside Omega.'
+    - name: Singularity.TameCompositumImmediate
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, Step 5 of part (c) of the proof of H2. For each finite extension F of K of degree prime to p and each finite immediate extension E of K inside Omega, the compositum FE is immediate over F. A hypothesis, not proved.'
+    - name: Singularity.TameArtinSchreierClosed
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, Steps 4 and 7 of part (c) of the proof of H2. A finite extension F of K of degree prime to p has no immediate Artin-Schreier extension inside Omega. A hypothesis, not proved.'
+    - name: Singularity.valuation_multiset_sum_le
+      kind: theorem
+      status: proved
+      note: 'The sum of a multiset of elements of value at most g has value at most g.'
+    - name: Singularity.valuation_natCast_eq_one_of_coprime
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, a natural number prime to p has value 1. The form with Nat.Coprime of valuation_natCast_eq_one.'
+    - name: Singularity.mem_of_isImmediateIn_of_coprime
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Step 3 of part (c) of the proof of H2 (the trace lemma). Over a henselian subfield K of characteristic p, a separable element of degree prime to p with K(beta) immediate over K lies in K.'
+    - name: Singularity.mem_of_isSeparable_of_isImmediateIn
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Steps 2, 3 and 6 of part (c) of the proof of H2. In an algebraically closed Omega, under the hypotheses TameCompositumImmediate and TameArtinSchreierClosed, a separable element beta with K(beta) immediate over a henselian K lies in K.'
+    - name: Singularity.hahnHenselizationEmbedding_t1Monomial
+      kind: theorem
+      status: proved
+      note: 'The Hahn embedding sends the Laurent monomial x ^ gamma to the Hahn monomial of exponent epsilon gamma.'
+    - name: Singularity.t1Char
+      kind: definition
+      status: proved
+      note: 'The character g to v_W(x ^ (epsilon^-1 g)) of the valuation ring W on the monomials of K = B^h.'
+    - name: Singularity.le_iff_t1Char
+      kind: theorem
+      status: proved
+      note: 'The character t1Char k epsilon reverses the order.'
+    - name: Singularity.t1Valuation_t1Char
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. With the character t1Char, the valuation of K = B^h is the restriction of the valuation of W.'
+    - name: Singularity.immediateOver_of_isImmediateIn
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. An intermediate field of Omega / K that is immediate inside Omega is an ImmediateOver extension of K.'
+    - name: Singularity.charP_hahnClosure
+      kind: theorem
+      status: proved
+      note: 'The field Omega has characteristic p when k has characteristic p.'
+    - name: Singularity.henselianLocalRing_t1Base
+      kind: theorem
+      status: proved
+      note: 'The valuation ring of W on K = B^h is henselian.'
+    - name: Singularity.mem_t1Base_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Theorem B for W. An element y of an immediate extension of K inside Omega with y ^ p in K is in K.'
+    - name: Singularity.artinSchreier_mem_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Theorem A for W. Over an algebraically closed k, K = B^h has no immediate Artin-Schreier extension inside Omega.'
+    - name: Singularity.isAlgebraicallyMaximalIn_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, part (c) of the proof of H2. Over a perfect field k of characteristic p, K = B^h is algebraically maximal in Omega under the hypotheses TameCompositumImmediate and TameArtinSchreierClosed. Target T1 is not proved.'
     - name: Singularity.IsPowSum
       kind: definition
       status: proved
@@ -4804,6 +5064,142 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. For one pair of components with the same tangent line, the strict transform of b in the chart has contact one less with the strict transform of V(v).'
+    - name: Singularity.span_add_mul_pair_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. In a commutative ring, if c d2 - c2 d is a unit, then the ideal (U, c + d T + U z, c2 + d2 T + U z2) is the unit ideal.'
+    - name: Singularity.span_add_mul_eq_top_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. In a commutative ring, if c is a unit, then (U, c + U w) is the unit ideal.'
+    - name: Singularity.span_pair_add_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. In a commutative ring, if d e = 1, then (U, c + d T + U z) = (U, T + e c).'
+    - name: Singularity.blowupChart_exists_strict
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. If a = c u + d v + q with q in the square of (u, v), then a = u (c + d t + u z) in the chart.'
+    - name: Singularity.blowupChart_span_of_isUnit_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. A component that does not pass through the center does not meet anything over the center in the chart.'
+    - name: Singularity.blowupChart_exists_sub_mem_span
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. Each element of the chart is congruent to an element of R modulo t - r.'
+    - name: Singularity.blowupChart_span_root_sub_isMaximal
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. If the maximal ideal is (u, v), then (u, t - r) is a maximal ideal of the chart.'
+    - name: Singularity.blowupChart_strict_isMaximal
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Steps 3 and 4. A component through the center whose tangent line is not V(u) meets the exceptional curve in the chart at one point, transversally.'
+    - name: Singularity.blowupChart_strict_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. A component through the center with tangent line V(u) does not meet the exceptional curve in the chart.'
+    - name: Singularity.isUnit_det_of_sup_eq_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. If (a, b) is the maximal ideal (u, v) and u, v are independent modulo the square of the maximal ideal, then the tangent lines of a and b are distinct.'
+    - name: Singularity.blowupChart_strict_separated
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Steps 3 and 4. Two components with contact 1 have strict transforms that do not meet over the center in the chart.'
+    - name: Singularity.sum_map_pred_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The sum of l - 1 over contacts at most 1 is 0.'
+    - name: Singularity.le_one_of_sum_map_pred_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. If the sum of l - 1 over a multiset of contacts is 0, then each contact is at most 1.'
+    - name: Singularity.sum_map_pred_filter_add_card
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. Lowering each contact at least 2 by 1 lowers the sum of l - 1 by the number of these contacts.'
+    - name: Singularity.sncPointTau
+      kind: definition
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The count tau at one point: the sum of l - 1 over the contacts of the pairs through the point.'
+    - name: Singularity.sncTau
+      kind: definition
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The count tau of a configuration of points.'
+    - name: Singularity.sncTriple
+      kind: definition
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 4. The number of points with at least 3 components.'
+    - name: Singularity.sncTau_zero
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The empty configuration has tau = 0.'
+    - name: Singularity.sncTau_cons
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The count tau of a configuration with one more point.'
+    - name: Singularity.sncTau_add
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The count tau is additive.'
+    - name: Singularity.sncTau_eq_add_erase
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The count tau is the count at a point plus the count of the other points.'
+    - name: Singularity.sncTau_eq_sum_contacts
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The count tau is the sum of l - 1 over all the contacts.'
+    - name: Singularity.sncTau_eq_zero_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. If each contact is at most 1, then tau = 0.'
+    - name: Singularity.le_one_of_sncTau_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. If tau = 0, then each contact is at most 1.'
+    - name: Singularity.le_two_of_sncTriple_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 4. If there are no triple points, then each point has at most 2 components.'
+    - name: Singularity.sncTriple_add
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 4. The number of triple points is additive.'
+    - name: Singularity.sncTriple_eq_add_erase
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 4. Removing a triple point lowers the number of triple points by 1.'
+    - name: Singularity.sncTau_replicate
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 4. The new points of Step 4 have tau = 0.'
+    - name: Singularity.sncTriple_replicate
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 4. The new points of Step 4 are not triple points.'
+    - name: Singularity.sncTau_blowup_add_card
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. Under the rule of Step 3, tau goes down by the number of pairs at the center with contact at least 2.'
+    - name: Singularity.sncTau_blowup_lt
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. Under the rule of Step 3, tau goes down.'
+    - name: Singularity.sncTau_blowup_triple
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 4. Under the rule of Step 4, tau stays 0.'
+    - name: Singularity.sncTriple_blowup
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 4. Under the rule of Step 4, the number of triple points goes down.'
+    - name: Singularity.exists_iterate_snc_config
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Steps 3 and 4. If a blowup map follows the local rules of Steps 3 and 4, then after finitely many blowups each point has at most two components and each pair has contact at most 1. The rules are hypotheses.'
     - name: Singularity.length_quotient_eq_sum_choose_add
       kind: theorem
       status: proved
