@@ -10,14 +10,9 @@ import Singularity.Algebra.RegularSystem
 import Singularity.Algebra.RegularComponent
 import Singularity.Algebra.RegularParameter
 import Singularity.Algebra.MonomialParameter
-import Singularity.Algebra.NodeChart
-import Singularity.Algebra.NodeChartTwo
-import Singularity.Algebra.NodeBlowupCharts
-import Singularity.Algebra.NodeBlowupOtherCharts
-import Singularity.Algebra.NodeBlowupCover
+import Singularity.Alteration.NodeBlowup
 import Singularity.Algebra.ReesAwayChart
 import Singularity.Algebra.ReesAwayOverlap
-import Singularity.Algebra.NodeRegular
 import Singularity.Algebra.SurfaceRegularExamples
 import Singularity.Algebra.CofinalChains
 import Singularity.Algebra.FrobeniusLocalization
