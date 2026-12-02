@@ -520,6 +520,7 @@ import Singularity.Valuation.T1AlgebraicMaximal
 import Singularity.Valuation.KaplanskyAlgebraic
 import Singularity.Valuation.T1ResidueField
 import Singularity.Valuation.T1TameExtension
+import Singularity.Valuation.T1KummerArtinSchreier
 import Singularity.Valuation.T1SwapHensel
 import Singularity.Algebra.PerfectOfFinite
 import Singularity.Algebra.SeparableOfFrobenius
@@ -544,4 +545,5 @@ import Singularity.Valuation.T1RationalChart
 import Singularity.Valuation.T1LocalUniformization
 import Singularity.Valuation.T1DescentAssembly
 import Singularity.Valuation.T1DefectStep
+import Singularity.Valuation.T1PBasisExists
 import Singularity.Valuation.OpenCasePatchFund4
