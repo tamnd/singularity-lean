@@ -361,6 +361,7 @@ import Singularity.Valuation.FoliatedMonomial
 import Singularity.Valuation.MonomialNormalForm
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
+import Singularity.Valuation.TargetTProof
 import Singularity.Valuation.ToricStepRegular
 import Singularity.Valuation.InertiaField
 import Singularity.Valuation.DecompositionField

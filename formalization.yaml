@@ -11710,6 +11710,94 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 9, Lemma 3.69.2 of the handbook (Cutkosky, Lemma 14.3). The sum of the remainders modulo e of the exponents goes down after the blowup along a minimal set.'
+    - name: Singularity.TargetT.HasResidueFieldBase
+      kind: definition
+      status: proved
+      note: 'Volume 9, Section 3.69 of the handbook. The residue field of the valuation ring V is k: each element of V differs from an element of k by an element of value less than 1.'
+    - name: Singularity.TargetT.centerMultiplicity
+      kind: definition
+      status: proved
+      note: 'Volume 9, Section 3.69 of the handbook. The multiplicity e_n of the local ring of an affine model at the center of V.'
+    - name: Singularity.TargetT.ResidueFieldRefinementInDim
+      kind: statement
+      status: known
+      note: 'Volume 9, (A13) and the reduction in the proof of Theorem 3.69.5 of the handbook. Each valuation ring of K/k contains a valuation ring of K/k with residue field k (Zariski and Samuel, Volume II, Chapter VI, Section 10). This is a definition of a proposition, not an axiom. The package does not prove it.'
+    - name: Singularity.TargetT.MultiplicityOneRegularInDim
+      kind: statement
+      status: known
+      note: 'Volume 9, (A4) and (A5) of the handbook, the theorem of Nagata (Local rings, (40.6)), in the form that the proof of Theorem 3.69.5 uses. A normal local ring at the center of a valuation with residue field k with multiplicity at most 1 is regular. This is a definition of a proposition, not an axiom. The package does not prove it.'
+    - name: Singularity.TargetT.JungDescentStepFour
+      kind: statement
+      status: open
+      note: 'Volume 9, Steps 1 to 5 of the proof of Theorem 3.69.5 of the handbook. A normal center of multiplicity e with 1 < e < p has a normal affine model with a center of smaller multiplicity. This is a definition of a proposition, not an axiom. The package does not prove it.'
+    - name: Singularity.TargetT.mem_valuationCenter_iff_valuation_lt_one
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Section 3.69 of the handbook. An element of A is in the center of V if and only if its value is less than 1.'
+    - name: Singularity.TargetT.isMaximal_valuationCenter_of_hasResidueFieldBase
+      kind: theorem
+      status: proved
+      note: 'Volume 9, the proof of Theorem 3.69.5 of the handbook. If the residue field of V is k, then the center of V on an affine model is a maximal ideal.'
+    - name: Singularity.TargetT.valuationCenter_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Volume 9, the reduction in the proof of Theorem 3.69.5 of the handbook. If W is a valuation ring contained in V, then the center of V on A is contained in the center of W.'
+    - name: Singularity.TargetT.isRegularLocalRing_atPrime_of_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 9, the reduction in the proof of Theorem 3.69.5 of the handbook. The regularity of the localization at a prime depends only on the prime.'
+    - name: Singularity.TargetT.isRegularLocalRing_atPrime_of_localization
+      kind: theorem
+      status: proved
+      note: 'Volume 9, the reduction in the proof of Theorem 3.69.5 of the handbook. The localization of a localization at a prime is regular if the localization at the contracted prime is regular.'
+    - name: Singularity.TargetT.hasRegularCenter_of_le
+      kind: theorem
+      status: proved
+      note: 'Volume 9, the reduction in the proof of Theorem 3.69.5 of the handbook. With the theorem of Serre (Singularity.Algebra.isRegularLocalRing_localization), a regular center for a valuation ring W contained in V gives a regular center for V on the same model.'
+    - name: Singularity.TargetT.exists_center_multiplicity_le_of_albanese
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Step 0 of the proof of Theorem 3.69.5 of the handbook. The bound of Albanese gives a normal affine model whose local ring at the center of V has multiplicity at most n factorial.'
+    - name: Singularity.TargetT.hasRegularCenter_of_descent
+      kind: theorem
+      status: proved
+      note: 'Volume 9, the induction on the multiplicity in the proof of Theorem 3.69.5 of the handbook, from the theorem of Nagata and JungDescentStepFour.'
+    - name: Singularity.TargetT.weakLocalUniformizationInDim_four_of_descent
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Theorem 3.69.5 of the handbook for one p > 24, from the bound of Albanese, (A13), the theorem of Nagata and JungDescentStepFour. JungDescentStepFour is open.'
+    - name: Singularity.TargetT.jungLocalUniformizationFour_of_descent
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Theorem 3.69.5 of the handbook (JungLocalUniformizationFour), from (A13), the theorem of Nagata and JungDescentStepFour, which may use the named inputs. JungDescentStepFour is open, so Theorem 3.69.5 is not proved.'
+    - name: Singularity.TargetT.exists_monomial_of_localMonomialization
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Step 2 of the proof of Theorem 3.69.5 of the handbook. LocalMonomializationInDim applies to the subfield k(x_1, ..., x_n) of L and the restriction of V.'
+    - name: Singularity.TargetT.natDegree_minpoly_le_of_isScalarTower
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Steps 3 and 5 of the proof of Theorem 3.69.5 of the handbook. The degree of the minimal polynomial does not go up over a larger field.'
+    - name: Singularity.TargetT.finrank_adjoin_simple_le_of_isScalarTower
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Steps 3 and 5 of the proof of Theorem 3.69.5 of the handbook. The degree of F''(r) over F'' is at most the degree of F(r) over F.'
+    - name: Singularity.TargetT.irreducible_X_pow_sub_C_iff_not_mem
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Step 5 and Remark 3.69.6, item 2, of the handbook. If F contains the q-th roots of unity of E and x^q = a, then X^q - a is irreducible over F if and only if x is not in F.'
+    - name: Singularity.TargetT.step5_multiplicity_lt
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Step 5 of the proof of Theorem 3.69.5 of the handbook. The inequality e(S_1) <= max(1, b) e(S)/q < e(S) in natural numbers.'
+    - name: Singularity.TargetT.exists_remainderSum_lt_of_step
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 3.69.2 of the handbook (Cutkosky, Lemma 14.3), the induction on the exponents. The geometric step is a hypothesis.'
+    - name: Singularity.TargetT.prod_pow_eq_pow_mul_prod_pow_mod
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 3.69.2 of the handbook. The identity y^a = (y^m)^e y^b with m_i = a_i / e and b_i = a_i mod e.'
     - name: Singularity.hasRegularCenter_of_injective_aeval
       kind: theorem
       status: proved

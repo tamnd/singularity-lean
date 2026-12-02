@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Reduce Theorem 3.69.5 of Volume 9 of the handbook (Target T, issue #297, `JungLocalUniformizationFour`) to the named inputs of `JungLocalUniformizationFour` and three further named statements, in `Singularity/Valuation/TargetTProof.lean`. Two of them are published theorems: (A13) (`ResidueFieldRefinementInDim`) and the theorem of Nagata on multiplicity 1 (`MultiplicityOneRegularInDim`). The third, `JungDescentStepFour`, is Steps 1 to 5 of the proof: a normal center of multiplicity $e$ with $1 < e < p$ has a normal affine model with a center of smaller multiplicity. The file proves the reduction to a valuation with residue field $k$ with the theorem of Serre of the library (`hasRegularCenter_of_le`), that the center is then a closed point (`isMaximal_valuationCenter_of_hasResidueFieldBase`), Step 0 with the bound of Albanese (`exists_center_multiplicity_le_of_albanese`), the induction on the multiplicity (`hasRegularCenter_of_descent`) and the assembly (`weakLocalUniformizationInDim_four_of_descent`, `jungLocalUniformizationFour_of_descent`). It also proves Step 2 (`exists_monomial_of_localMonomialization`), the field theory of Steps 3 and 5 (`finrank_adjoin_simple_le_of_isScalarTower`, `irreducible_X_pow_sub_C_iff_not_mem`), the inequality of Step 5 (`step5_multiplicity_lt`) and the induction of Lemma 3.69.2 on the exponents (`exists_remainderSum_lt_of_step`, `prod_pow_eq_pow_mul_prod_pow_mod`); the main theorems do not use these results. `JungDescentStepFour` is not proved, so Theorem 3.69.5 is not proved.
+
 ## 0.4.109 - 2026-12-02
 
 ### Added
