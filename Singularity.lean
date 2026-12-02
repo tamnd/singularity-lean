@@ -498,6 +498,7 @@ import Singularity.Valuation.PIndependentValues
 import Singularity.Valuation.LocalUniformizationCells
 import Singularity.Valuation.OpenCaseResidueAlgebraic
 import Singularity.Valuation.FrobeniusDescentAllFields
+import Singularity.Valuation.OpenCaseNonAbhyankar
 import Singularity.Valuation.DefectOneFinitelyGenerated
 import Singularity.Valuation.TameCorankOne
 import Singularity.Valuation.PurelyInseparableStepStatement
