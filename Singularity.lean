@@ -564,3 +564,4 @@ import Singularity.Valuation.T1DominanceOffValue
 import Singularity.Valuation.T2DistanceKernel
 import Singularity.Valuation.T2UnionBase
 import Singularity.Valuation.T2CoherentMonomials
+import Singularity.Valuation.T2Assembly
