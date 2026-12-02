@@ -565,3 +565,5 @@ import Singularity.Valuation.T2DistanceKernel
 import Singularity.Valuation.T2UnionBase
 import Singularity.Valuation.T2CoherentMonomials
 import Singularity.Valuation.T2Assembly
+import Singularity.Valuation.T2MonomialSection
+import Singularity.Valuation.T2PBasis

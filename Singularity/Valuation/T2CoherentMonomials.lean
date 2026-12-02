@@ -23,6 +23,7 @@ Let `K` be a field with a valuation `v` with values in `Γ₀`. We write the val
 ## Main results
 
 * `Singularity.CoherentMonomials.IsMonomialSection.exists_extend_sup_zmultiples`: the cyclic extension lemma (the research notes, stage T2.2, Lemma B2.1). Let `N • g ∈ H` with `N > 0`, let `g` be a value, and let each unit of value `1` have a `d`-th root for each `d ∣ N`. Then a coherent system on `H` extends to `H + ℤ g`.
+* `Singularity.CoherentMonomials.exists_isMonomialSection_of_forall_nsmul_mem`: the global extension with roots of given orders. Let `Λ ⊆ G`, and for each `a ∈ G` let there be `N > 0` with `N • a ∈ Λ` such that each unit of value `1` has a `d`-th root for each `d ∣ N`. Then each coherent system on `Λ` extends to `G`. This form also applies in characteristic `0`.
 * `Singularity.CoherentMonomials.exists_isMonomialSection_of_primeToP`: the global extension. Let `Λ ⊆ G`, let each element of `G/Λ` have an order prime to `p`, and let each unit of value `1` have a `d`-th root for each `d` prime to `p`. Then each coherent system on `Λ` extends to `G`. The proof uses the lemma of Zorn, so `G` need not be countable.
 * `Singularity.CoherentMonomials.exists_isMonomialSection_lattice`: on the lattice `Λ = ∑ ℤ γ_i` of a family `γ` that is linearly independent over `ℤ`, the monomials `x^{∑ n_i γ_i} = ∏ x_i ^ n_i` form a coherent system.
 * `Singularity.CoherentMonomials.exists_isMonomialSection`: for a union base pair `(γ, G)` (`Singularity.IsUnionBasePair`) and elements `x_i` with `v (x_i) = γ_i`, there is a coherent system `x^g` on `G` with `x^{γ_i} = x_i`.
@@ -200,12 +201,12 @@ theorem exists_extend_sup_zmultiples (hf : IsMonomialSection v H f) {g : Additiv
 
 end IsMonomialSection
 
-/-- **The global extension of a coherent system** (the research notes, stage T2.2, Lemma B3.2, and Lemma 3.55.11 of the handbook). Let `p ≠ 1`, let `Λ ⊆ G` be subgroups of the value group, and let each element of `G/Λ` have an order prime to `p`. Let each element of `G` be a value, and let each element of value `1` have a `d`-th root for each `d` prime to `p`. Then each coherent system on `Λ` extends to a coherent system on `G`. -/
-theorem exists_isMonomialSection_of_primeToP {p : ℕ} (hp : p ≠ 1)
-    {Λ G : AddSubgroup (Additive Γ₀ˣ)} (hΛG : Λ ≤ G) (hH : PrimeToPDenominators p Λ G)
+/-- **The global extension of a coherent system, with roots of given orders.** Let `Λ ⊆ G` be subgroups of the value group. For each `a ∈ G`, let there be `N > 0` with `N • a ∈ Λ` such that each element of value `1` has a `d`-th root for each `d ∣ N`. Let each element of `G` be a value. Then each coherent system on `Λ` extends to a coherent system on `G`. The proof uses the lemma of Zorn. -/
+theorem exists_isMonomialSection_of_forall_nsmul_mem {Λ G : AddSubgroup (Additive Γ₀ˣ)}
+    (hΛG : Λ ≤ G) (hH : ∀ a ∈ G, ∃ N : ℕ, 0 < N ∧ N • a ∈ Λ ∧
+      ∀ d, d ∣ N → ∀ u : K, v u = 1 → ∃ c : K, c ^ d = u)
     {f₀ : Additive Γ₀ˣ → K} (hf₀ : IsMonomialSection v Λ f₀)
-    (hval : ∀ a ∈ G, ∃ z : K, v z = ((Additive.toMul a : Γ₀ˣ) : Γ₀))
-    (hroot : ∀ d : ℕ, d.Coprime p → ∀ u : K, v u = 1 → ∃ c : K, c ^ d = u) :
+    (hval : ∀ a ∈ G, ∃ z : K, v z = ((Additive.toMul a : Γ₀ˣ) : Γ₀)) :
     ∃ f : Additive Γ₀ˣ → K, IsMonomialSection v G f ∧ ∀ a ∈ Λ, f a = f₀ a := by
   classical
   let P := {q : AddSubgroup (Additive Γ₀ˣ) × (Additive Γ₀ˣ → K) //
@@ -275,20 +276,31 @@ theorem exists_isMonomialSection_of_primeToP {p : ℕ} (hp : p ≠ 1)
   have hGm : G ≤ m.1.1 := by
     intro g hg
     by_contra hgm
-    obtain ⟨N, hNp, hNg⟩ := hH g hg
-    have hN0 : 0 < N := by
-      rcases Nat.eq_zero_or_pos N with h0 | h0
-      · rw [h0, Nat.coprime_zero_left] at hNp
-        exact (hp hNp).elim
-      · exact h0
+    obtain ⟨N, hN0, hNg, hNroot⟩ := hH g hg
     obtain ⟨f', hf', hagree⟩ := m.2.2.2.1.exists_extend_sup_zmultiples (hval g hg) hN0
-      (m.2.1 hNg) fun d hd => hroot d (Nat.Coprime.coprime_dvd_left hd hNp)
+      (m.2.1 hNg) hNroot
     let q' : P := ⟨(m.1.1 ⊔ AddSubgroup.zmultiples g, f'), le_sup_of_le_left m.2.1,
       sup_le m.2.2.1 ((AddSubgroup.zmultiples_le_of_mem hg)), hf',
       fun a ha => (hagree a (m.2.1 ha)).trans (m.2.2.2.2 a ha)⟩
     have h1 : r m q' := ⟨le_sup_left, fun a ha => (hagree a ha).symm⟩
     exact hgm ((hm q' h1).1 (AddSubgroup.mem_sup_right (AddSubgroup.mem_zmultiples g)))
   exact ⟨m.1.2, m.2.2.2.1.mono hGm, m.2.2.2.2⟩
+
+/-- **The global extension of a coherent system** (the research notes, stage T2.2, Lemma B3.2, and Lemma 3.55.11 of the handbook). Let `p ≠ 1`, let `Λ ⊆ G` be subgroups of the value group, and let each element of `G/Λ` have an order prime to `p`. Let each element of `G` be a value, and let each element of value `1` have a `d`-th root for each `d` prime to `p`. Then each coherent system on `Λ` extends to a coherent system on `G`. -/
+theorem exists_isMonomialSection_of_primeToP {p : ℕ} (hp : p ≠ 1)
+    {Λ G : AddSubgroup (Additive Γ₀ˣ)} (hΛG : Λ ≤ G) (hH : PrimeToPDenominators p Λ G)
+    {f₀ : Additive Γ₀ˣ → K} (hf₀ : IsMonomialSection v Λ f₀)
+    (hval : ∀ a ∈ G, ∃ z : K, v z = ((Additive.toMul a : Γ₀ˣ) : Γ₀))
+    (hroot : ∀ d : ℕ, d.Coprime p → ∀ u : K, v u = 1 → ∃ c : K, c ^ d = u) :
+    ∃ f : Additive Γ₀ˣ → K, IsMonomialSection v G f ∧ ∀ a ∈ Λ, f a = f₀ a := by
+  refine exists_isMonomialSection_of_forall_nsmul_mem hΛG (fun a ha => ?_) hf₀ hval
+  obtain ⟨N, hNp, hNa⟩ := hH a ha
+  have hN0 : 0 < N := by
+    rcases Nat.eq_zero_or_pos N with h0 | h0
+    · rw [h0, Nat.coprime_zero_left] at hNp
+      exact (hp hNp).elim
+    · exact h0
+  exact ⟨N, hN0, hNa, fun d hd => hroot d (Nat.Coprime.coprime_dvd_left hd hNp)⟩
 
 /-- **The monomials of the lattice** (the research notes, stage T2.2, Lemma B3.1). Let `γ` be linearly independent over `ℤ` and let `v (x_i) = γ_i`. Then `x^{∑ n_i γ_i} = ∏ x_i ^ n_i` is a coherent system on the lattice `Λ = ∑ ℤ γ_i`, with `x^{γ_i} = x_i`. -/
 theorem exists_isMonomialSection_lattice {ι : Type*} [Fintype ι] {γ : ι → Additive Γ₀ˣ}
