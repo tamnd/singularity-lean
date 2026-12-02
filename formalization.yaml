@@ -12033,58 +12033,6 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. The conclusion of kernel 13 for a field N in Omega, read in Omega. It has the form of the conclusion of DominanceAtValue.'
-    - name: Singularity.T1DominanceOffValue.valuation_aeval_sub_lt_one
-      kind: theorem
-      status: proved
-      note: 'Part of the proof of Target T1. If all the weights w(g_j(t)) w(t - a)^j with j >= 1 are smaller than 1, then w(g(t) - g(a)) < 1. The proof is the Taylor formula.'
-    - name: Singularity.T1DominanceOffValue.exists_forall_lt_one
-      kind: theorem
-      status: proved
-      note: 'Part of the proof of Target T1. If each index has a point where its weight is smaller than 1, then one point serves for all the indices.'
-    - name: Singularity.T1DominanceOffValue.isGLB_of_forall_one_le
-      kind: theorem
-      status: proved
-      note: 'Part of the proof of Target T1. If all the weights of an index j are at least 1 and come near 1, then the greatest lower bound of the values w(t - a) is the value of a j-th root of 1 / g_j(t).'
-    - name: Singularity.T1DominanceOffValue.mul_pow_le_one_of_isGLB
-      kind: theorem
-      status: proved
-      note: 'Part of the proof of Target T1. If the weights of an index j come near 1, then the weight of j at the greatest lower bound is at most 1.'
-    - name: Singularity.T1DominanceOffValue.aeval_mem_of_isCoordinate
-      kind: theorem
-      status: proved
-      note: 'Part of the proof of Target T1. The value of a polynomial over B at a coordinate of L lies in L.'
-    - name: Singularity.T1DominanceOffValue.one_le_valuation_sub_of_isAlgebraicallyMaximalIn
-      kind: theorem
-      status: proved
-      note: 'Volume IX, Lemma 4.2.30, part 2 of the handbook, from algebraic maximality. If B = k(z)^h is algebraically maximal in Omega, then w(wp(theta - c) - b) >= 1 for each c in L and b in B.'
-    - name: Singularity.T1DominanceOffValue.false_of_forall_lt
-      kind: theorem
-      status: proved
-      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook. Off the values, a representative with a distance at least 0 gives a contradiction. Algebraic maximality and Case 2 of the proof are hypotheses.'
-    - name: Singularity.T1DominanceOffValue.exists_dominant_of_caseOne
-      kind: theorem
-      status: proved
-      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook. Off the values, the dichotomy of Case 1 gives the dominant index 1 in point form. Algebraic maximality and Case 2 of the proof are hypotheses.'
-    - name: Singularity.T1DominanceOffValue.exists_dominant_of_not_isGLB
-      kind: theorem
-      status: proved
-      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook. If the values w(theta_0 - b) have no greatest lower bound in the value group, the dichotomy of Case 1 and algebraic maximality give the dominant index 1 in point form. Case 2 does not occur.'
-    - name: Singularity.T1DominanceOffValue.BaseAlgebraicallyMaximal
-      kind: statement
-      status: open
-      note: 'Volume V, Corollary 4.5.6 of the handbook. The henselian monomial base B = k(z)^h is algebraically maximal in Omega. For a prime p it is the statement of isAlgebraicallyMaximalIn_henselization_of_isT1Setting (pull request 575), which proves T1Perturbation.MonomialBaseMaximal. A named hypothesis on this branch.'
-    - name: Singularity.T1DominanceOffValue.CaseOneDichotomy
-      kind: statement
-      status: open
-      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof: the reduction, the components (a) and (b), and Case 1 with Theorem 4.4.2. Off the values, a representative has the dominant index 1 in point form or a distance at least 0. A named hypothesis. It is not proved.'
-    - name: Singularity.T1DominanceOffValue.CaseTwoOffValue
-      kind: statement
-      status: open
-      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 2 with Sub-cases 2a and 2b. Off the values, no representative has all its weights at the greatest lower bound at most 1, the weight of the index 1 smaller than 1, and the weight of an index j >= 2 equal to 1. A named hypothesis. It is not proved.'
-    - name: Singularity.T1DominanceOffValue.dominanceOffValue_of_cases
-      kind: theorem
-      status: proved
-      note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. BaseAlgebraicallyMaximal, CaseOneDichotomy and CaseTwoOffValue give T1DefectStep.DominanceOffValue. The three hypotheses are not proved, and Target T1 is not proved.'
     - name: Singularity.T1DominanceAtValue.exists_dominantIndex_one_of_radical_of_isGLB
       kind: theorem
       status: proved
@@ -12149,3 +12097,55 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 4.4.4 of the handbook, in the form of kernel 13. The named hypotheses H1 to H6 give DominanceAtValue. The hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T1DominanceOffValue.valuation_aeval_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If all the weights w(g_j(t)) w(t - a)^j with j >= 1 are smaller than 1, then w(g(t) - g(a)) < 1. The proof is the Taylor formula.'
+    - name: Singularity.T1DominanceOffValue.exists_forall_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If each index has a point where its weight is smaller than 1, then one point serves for all the indices.'
+    - name: Singularity.T1DominanceOffValue.isGLB_of_forall_one_le
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If all the weights of an index j are at least 1 and come near 1, then the greatest lower bound of the values w(t - a) is the value of a j-th root of 1 / g_j(t).'
+    - name: Singularity.T1DominanceOffValue.mul_pow_le_one_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the weights of an index j come near 1, then the weight of j at the greatest lower bound is at most 1.'
+    - name: Singularity.T1DominanceOffValue.aeval_mem_of_isCoordinate
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The value of a polynomial over B at a coordinate of L lies in L.'
+    - name: Singularity.T1DominanceOffValue.one_le_valuation_sub_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.30, part 2 of the handbook, from algebraic maximality. If B = k(z)^h is algebraically maximal in Omega, then w(wp(theta - c) - b) >= 1 for each c in L and b in B.'
+    - name: Singularity.T1DominanceOffValue.false_of_forall_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook. Off the values, a representative with a distance at least 0 gives a contradiction. Algebraic maximality and Case 2 of the proof are hypotheses.'
+    - name: Singularity.T1DominanceOffValue.exists_dominant_of_caseOne
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook. Off the values, the dichotomy of Case 1 gives the dominant index 1 in point form. Algebraic maximality and Case 2 of the proof are hypotheses.'
+    - name: Singularity.T1DominanceOffValue.exists_dominant_of_not_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook. If the values w(theta_0 - b) have no greatest lower bound in the value group, the dichotomy of Case 1 and algebraic maximality give the dominant index 1 in point form. Case 2 does not occur.'
+    - name: Singularity.T1DominanceOffValue.BaseAlgebraicallyMaximal
+      kind: statement
+      status: open
+      note: 'Volume V, Corollary 4.5.6 of the handbook. The henselian monomial base B = k(z)^h is algebraically maximal in Omega. For a prime p it is the statement of isAlgebraicallyMaximalIn_henselization_of_isT1Setting (pull request 575), which proves T1Perturbation.MonomialBaseMaximal. A named hypothesis on this branch.'
+    - name: Singularity.T1DominanceOffValue.CaseOneDichotomy
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof: the reduction, the components (a) and (b), and Case 1 with Theorem 4.4.2. Off the values, a representative has the dominant index 1 in point form or a distance at least 0. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DominanceOffValue.CaseTwoOffValue
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 2 with Sub-cases 2a and 2b. Off the values, no representative has all its weights at the greatest lower bound at most 1, the weight of the index 1 smaller than 1, and the weight of an index j >= 2 equal to 1. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DominanceOffValue.dominanceOffValue_of_cases
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. BaseAlgebraicallyMaximal, CaseOneDichotomy and CaseTwoOffValue give T1DefectStep.DominanceOffValue. The three hypotheses are not proved, and Target T1 is not proved.'
