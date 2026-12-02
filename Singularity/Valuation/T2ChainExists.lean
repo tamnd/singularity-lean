@@ -176,7 +176,8 @@ theorem exists_sum_of_mem_sup {E : IntermediateField k Ω} (hE : ∀ u, (φ u : 
     have h := MonoidHom.mclosure_range ((Units.coeHom Ω).comp ψ)
     have h' : Set.range ((Units.coeHom Ω).comp ψ) = Set.range fun u => (ψ u : Ω) := rfl
     rw [h'] at h
-    rw [h, MonoidHom.coe_mrange] <;> rfl
+    rw [h, MonoidHom.coe_mrange]
+    rfl
   rw [hcl] at hz
   obtain ⟨c, hc⟩ := Finsupp.mem_span_range_iff_exists_finsupp.1 hz
   choose v hv using exists_eq_rep_mul_pow (G := G) q
@@ -264,7 +265,7 @@ theorem exists_max (h1 : ∀ u, W.valuation (ψ u : Ω) = 1 → u = 1) (hψ : �
   · have hall : ∀ a ∈ S, f a * ψ a = 0 := fun a ha => by
       have h := hmax a ha
       rw [h0, zero_mul, map_zero] at h
-      exact (Valuation.zero_iff _).1 (le_antisymm h zero_le')
+      exact (Valuation.zero_iff _).1 (le_antisymm h zero_le)
     rw [Finset.sum_eq_zero hall, h0, zero_mul]
   · refine Valuation.map_sum_eq_of_lt _ ha₀ fun a ha => ?_
     obtain ⟨haS, hne'⟩ := Finset.mem_sdiff.1 ha
@@ -464,6 +465,7 @@ theorem chainExists_holds [hp : Fact p.Prime] : T2Assembly.ChainExists.{u} p r :
     refine (isHenselizationIn_henselization _ _).le_of_isHenselianIn _ hL0hens ?_
     rw [adjoin_le_iff]
     rintro _ ⟨u, rfl⟩
+    show ((φ u : Ωˣ) : Ω) ∈ L0
     rw [← hψ u, Units.val_pow_eq_pow_val]
     exact pow_mem (hB'L0 (hYB' (subset_adjoin k _ ⟨u, rfl⟩))) q
   have hNL0 : N ≤ L0 := (isHenselizationIn_henselization _ _).le_of_isHenselianIn _ hL0hens
@@ -499,7 +501,7 @@ theorem chainExists_holds [hp : Fact p.Prime] : T2Assembly.ChainExists.{u} p r :
     set f : V.ValueGroupˣ → Ω := fun a => (if a = 1 then t' else 0) - e a with hf
     have hsum : t' - ∑ a ∈ S, e a * (ψ a : Ω) = ∑ a ∈ S, f a * (ψ a : Ω) := by
       simp only [hf, sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul, Finset.sum_ite_eq',
-        if_pos h1S, map_one, Units.val_one, mul_one]
+        h1S, ↓reduceIte, map_one, Units.val_one, mul_one]
     have hfN : ∀ a, f a ∈ N := by
       intro a
       refine sub_mem ?_ (hBN (heB a))
@@ -510,7 +512,7 @@ theorem chainExists_holds [hp : Fact p.Prime] : T2Assembly.ChainExists.{u} p r :
       fun a _ h => (exists_valuation_monomial_eq hS hφ (hNFh (hfN a)) h).imp fun _ hw => hw.symm
     obtain ⟨a₀, ha₀, hv, hmax⟩ := exists_max h1ψ hψ hrep ⟨1, h1S⟩ hf'
     have h1 : f 1 * (ψ 1 : Ω) = t' - e 1 := by
-      rw [hf, if_pos rfl, map_one, Units.val_one, mul_one]
+      simp only [hf, ↓reduceIte, map_one, Units.val_one, mul_one]
     calc W.valuation y ≤ W.valuation (t' - e 1) := hy _ (heB 1)
       _ = W.valuation (f 1 * (ψ 1 : Ω)) := by rw [h1]
       _ ≤ W.valuation (f a₀ * (ψ a₀ : Ω)) := hmax 1 h1S
@@ -533,7 +535,7 @@ theorem chainExists_holds [hp : Fact p.Prime] : T2Assembly.ChainExists.{u} p r :
       intro h
       have h' := hdist' b hbB'
       rw [h, map_zero] at h'
-      exact hy0' (le_antisymm h' zero_le')
+      exact hy0' (le_antisymm h' zero_le)
     obtain ⟨b', hb'B, hlt⟩ := T1Perturbation.exists_sub_lt_of_immediate hB'L0 hvalL0 hresL0 hu hu0
     have h2 := hb ⟨b + b', add_mem hbB' hb'B⟩
     have h3 : t' - algebraMap B' Ω ⟨b + b', add_mem hbB' hb'B⟩ = t' - b - b' := by
