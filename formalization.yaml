@@ -1865,6 +1865,50 @@ status:
       kind: theorem
       status: proved
       note: 'The corrected endpoint of Target T1. In an immediate extension of rank one the real endpoint is the greatest lower bound of the real values of w(t - a), and it is not attained.'
+    - name: Singularity.dvd_sub_one_and_coprime_of_tie
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1, the case split of the endpoint. If d is the least exponent such that E ^ d is the image of a value of K and there is a tie at 1 and at J = p ^ r with r > 0, then d divides J - 1 and d is prime to p.'
+    - name: Singularity.no_tie_of_forall_pow_ne
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1. If no power E ^ n with n > 0 is the image of a value of K, then there is no tie between two different indices. So the case where E is not in Q tensor Gamma has no tie, and the tie theorem is vacuous.'
+    - name: Singularity.exists_eq_of_pow_eq_of_coprime
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1, the prime to p descent. If x ^ p and x ^ d are values of K and d is prime to p, then x is a value of K.'
+    - name: Singularity.exists_sum_smul_pow_eq_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Each element of K(y) with y ^ d in K is a sum of a_i y ^ i with i < d and a_i in K.'
+    - name: Singularity.exists_valuation_sub_le_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1. If F is immediate over K, t is in F and the powers y, ..., y ^ (d - 1) have no values in the value group of K, then each z in K(y) has an element a of K with w(t - a) at most w(t - z).'
+    - name: Singularity.realEndpoint_range_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1. The real endpoint of the values w(t - z) with z in K(y) is the real endpoint of the values w(t - a) with a in K.'
+    - name: Singularity.not_mem_range_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1. If t is not in K, then t is not in the Kummer extension K(y).'
+    - name: Singularity.immediateOver_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1. If F is immediate over K, then F(y) is immediate over K(y). The equality F(y) = L is a hypothesis.'
+    - name: Singularity.isGLB_adjoin_kummerRoot
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1, the endpoint over K(y). If phi(w c0) = E ^ d with d least and y ^ d = c0, then the value of y is the greatest lower bound of the values w(t - z) with z in K(y), and the real endpoint over K(y) is E.'
+    - name: Singularity.exists_kummerRoot_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1. If some power E ^ n with n > 0 is the image of a value of K and L has the roots of the elements of K, then a Kummer root y gives the greatest lower bound Lambda = y over K(y).'
+    - name: Singularity.tie_value_mem_pGroup_of_tameBaseChange
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1, the tie theorem after the tame base change. From the endpoint E over K, a Kummer root y, a tie at 1 and at J over K in real form and the hypotheses over K(y), beta_J is in p Gamma_K. The hypotheses PseudoCauchyTranscendental and TieObstruction over K(y), the henselian ring and F(y) = L are not proved. Target T1 is not proved.'
     - name: Singularity.HahnRepresentative
       kind: definition
       status: proved
