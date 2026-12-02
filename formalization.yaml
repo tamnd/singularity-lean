@@ -12097,3 +12097,31 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 4.4.4 of the handbook, in the form of kernel 13. The named hypotheses H1 to H6 give DominanceAtValue. The hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T1Assembly.monomialBaseMaximal_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.55, fact (M1), and Volume V, Corollary 4.5.6 of the handbook. For a prime p, the hypothesis MonomialBaseMaximal holds: the henselization of k(z) in Omega is algebraically maximal.'
+    - name: Singularity.T1Assembly.perturbation_holds_of_prime
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.18 of the handbook. For a prime p, the hypothesis Perturbation of the descent holds.'
+    - name: Singularity.T1Assembly.taylorPoints_holds_of_prime
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.6.12 of the handbook. For a prime p, the hypothesis TaylorPoints of the descent holds.'
+    - name: Singularity.T1Assembly.descentHypotheses_of_remaining
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, DominanceAtValue, DominanceOffValue (Volume IX, Theorem 4.4.4 in the two cases), ConjugateApproximation (Lemmas 4.5.8 and 4.5.11) and SwapCoordinate (Lemma 4.5.10) give the eight hypotheses DescentHypotheses of the descent. The four hypotheses are not proved.'
+    - name: Singularity.T1Assembly.localUniformizationDefectOneFinitelyGenerated_of_remaining
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, DominanceAtValue, DominanceOffValue, ConjugateApproximation and SwapCoordinate give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the four hypotheses are open.'
+    - name: Singularity.T1Assembly.T1Remaining
+      kind: statement
+      status: open
+      note: 'Part of the proof of Target T1. The four remaining named hypotheses DominanceAtValue, DominanceOffValue, ConjugateApproximation and SwapCoordinate in one structure. They are not proved.'
+    - name: Singularity.T1Assembly.T1Remaining.localUniformizationDefectOneFinitelyGenerated
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, T1Remaining p r gives LocalUniformizationDefectOneFinitelyGenerated p r. T1Remaining is not proved, and Target T1 is not proved.'
