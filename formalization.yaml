@@ -2500,6 +2500,170 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, H2 of Level 4. Over an algebraically closed k of characteristic p, H2 holds for K = B^h under the hypothesis T1KummerArtinSchreierClosed, by the theorem of Kaplansky. Target T1 is not proved.'
+    - name: Singularity.nsmulHom
+      kind: definition
+      status: proved
+      note: 'The map g to n g of an ordered additive group.'
+    - name: Singularity.nsmulHom_le_iff
+      kind: theorem
+      status: proved
+      note: 'For n not zero, the map g to n g keeps the order.'
+    - name: Singularity.nsmulHom_injective
+      kind: theorem
+      status: proved
+      note: 'For n not zero, the map g to n g is injective.'
+    - name: Singularity.le_max_of_nsmul_le
+      kind: theorem
+      status: proved
+      note: 'If n d is at most C with n not zero, then d is at most max C 0.'
+    - name: Singularity.hahnScale
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. For n not zero, the ring map of Hahn series that sends t ^ g to t ^ (n g).'
+    - name: Singularity.hahnScale_apply
+      kind: theorem
+      status: proved
+      note: 'The scaling map is embDomain for the map g to n g.'
+    - name: Singularity.hahnScale_single
+      kind: theorem
+      status: proved
+      note: 'The scaling map sends r t ^ g to r t ^ (n g).'
+    - name: Singularity.hahnScale_C
+      kind: theorem
+      status: proved
+      note: 'The scaling map fixes the constants.'
+    - name: Singularity.orderTop_hahnScale
+      kind: theorem
+      status: proved
+      note: 'The scaling map multiplies the order by n.'
+    - name: Singularity.support_hahnScale_subset
+      kind: theorem
+      status: proved
+      note: 'The support of the scaled series is in n times the support.'
+    - name: Singularity.hahnLocallyFinite_hahnScale
+      kind: theorem
+      status: proved
+      note: 'The scaling map keeps the locally finite Hahn series.'
+    - name: Singularity.lfScale
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The scaling map t ^ g to t ^ (n g) of the field LF of locally finite Hahn series.'
+    - name: Singularity.coe_lfScale
+      kind: theorem
+      status: proved
+      note: 'The Hahn series of the scaled element of LF is the scaled Hahn series.'
+    - name: Singularity.hahnClosure_valuation_eq_of_orderTop_eq
+      kind: theorem
+      status: proved
+      note: 'Two elements of LF with the same order have the same value in Omega.'
+    - name: Singularity.hahnClosure_valuation_lfScale
+      kind: theorem
+      status: proved
+      note: 'The scaling map of LF multiplies the values in Omega by n.'
+    - name: Singularity.comap_lfScale
+      kind: theorem
+      status: proved
+      note: 'The valuation ring of LF is also the valuation ring of LF for the scaled embedding of LF in Omega.'
+    - name: Singularity.ScaledHahnClosure
+      kind: definition
+      status: proved
+      note: 'A copy of Omega with the LF-algebra structure of the scaling map of LF.'
+    - name: Singularity.ScaledHahnClosure.instField
+      kind: definition
+      status: proved
+      note: 'The field structure of the copy of Omega.'
+    - name: Singularity.ScaledHahnClosure.instIsAlgClosed
+      kind: theorem
+      status: proved
+      note: 'The copy of Omega is algebraically closed.'
+    - name: Singularity.ScaledHahnClosure.instAlgebra
+      kind: definition
+      status: proved
+      note: 'The LF-algebra structure of the copy of Omega from the scaling map.'
+    - name: Singularity.scaledValuationSubring
+      kind: definition
+      status: proved
+      note: 'The valuation ring W of Omega, as a valuation ring of the copy of Omega.'
+    - name: Singularity.hahnClosureScaleAlgHom
+      kind: definition
+      status: proved
+      note: 'An LF-algebra map from Omega to the copy of Omega with the scaled LF-algebra structure.'
+    - name: Singularity.hahnClosureScale
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. A field map psi of Omega that extends the scaling map of LF.'
+    - name: Singularity.hahnClosureScale_algebraMap
+      kind: theorem
+      status: proved
+      note: 'The map psi extends the scaling map of LF.'
+    - name: Singularity.hahnClosureScale_lfConst
+      kind: theorem
+      status: proved
+      note: 'The map psi fixes the constants.'
+    - name: Singularity.henselianLocalRing_comap_scaledHahnClosure
+      kind: theorem
+      status: proved
+      note: 'The valuation ring of LF for the scaled embedding is henselian.'
+    - name: Singularity.hahnClosure_valuation_hahnClosureScale
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The map psi multiplies the values by n: v(psi z) = v(z) ^ n.'
+    - name: Singularity.comap_hahnClosureScale
+      kind: theorem
+      status: proved
+      note: 'The map psi keeps the valuation ring W of Omega.'
+    - name: Singularity.isIntegral_of_algebraMap_mem
+      kind: theorem
+      status: proved
+      note: 'An element integral over F is integral over each subfield that contains the image of F.'
+    - name: Singularity.mem_of_isIntegral_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'An algebraically closed subfield contains each element that is integral over it.'
+    - name: Singularity.henselianLocalRing_comap_left_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'A field map psi that keeps W carries the henselian property of W from a field to its inverse image.'
+    - name: Singularity.henselianLocalRing_comap_right_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'A field map psi that keeps W carries the henselian property of W from a field to its image.'
+    - name: Singularity.mem_of_forall_C_X
+      kind: theorem
+      status: proved
+      note: 'A ring map from k(x) lands in a subfield if the constants and the variables do.'
+    - name: Singularity.t1Base_le_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. K = B^h is in each henselian subfield of Omega that contains the constants and the variables.'
+    - name: Singularity.hahnClosureScale_t1Var
+      kind: theorem
+      status: proved
+      note: 'The map psi sends the variable x_i to x_i ^ n.'
+    - name: Singularity.t1Base_le_fieldRange_hahnClosureScale
+      kind: theorem
+      status: proved
+      note: 'K = B^h is in the image of psi.'
+    - name: Singularity.hahnClosureScale_mem_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The map psi sends K = B^h into K.'
+    - name: Singularity.t1KummerArtinSchreierClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, the hypothesis T1KummerArtinSchreierClosed holds, by the scaling map psi and Theorem A. Target T1 is not proved.'
+    - name: Singularity.isAlgebraicallyMaximalWithin_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, K = B^h has no proper immediate algebraic extension inside Omega. Target T1 is not proved.'
+    - name: Singularity.t1AlgebraicallyMaximal_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, T1AlgebraicallyMaximal k eps holds. Target T1 is not proved.'
+    - name: Singularity.isTranscendentalApproximationType_t1Base_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, H2 of Level 4. Over an algebraically closed k of characteristic p, H2 holds for K = B^h with no named hypothesis. Target T1 is not proved.'
     - name: Singularity.t1Var
       kind: definition
       status: proved
