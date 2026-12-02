@@ -38,7 +38,7 @@ The argument has two parts.
 
 The hypotheses of `Singularity.resolutionDimFourCharP_of_problemW_nonAbhyankar` are not proved. The new theorem has one more hypothesis than `Singularity.resolutionDimFourCharP_of_problemW_residueAlgebraic`: the theorem of Knaf and Kuhlmann, `localUniformization_abhyankar`. This is a published theorem [KK05], but the library does not prove it. So the gain is a split of the old open hypothesis into a published part (`localUniformization_abhyankar`) and a smaller open part (`FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar`). The file does not show that the new hypothesis and `localUniformization_abhyankar` give the old hypothesis: the theorem of Knaf and Kuhlmann gives local uniformization, not foliated log monomialization. It shows that they give the statement that the main reduction needs, `LocalUniformizationPerfectInDim p 4`. This file does not prove resolution in dimension 4.
 
-The open part contains the valuations of rank not 1 (in transcendence degree 4: rank 2, 3 or 4) with a residue field that is algebraic over `k` and a rational rank less than 4.
+The open part contains the valuations of rank not 1 with a residue field that is algebraic over `k` and a rational rank less than 4. This file proves only that the rank is not 1. On paper, in transcendence degree 4, the rank is 2 or 3: the rank is not 0 because the residue field is algebraic, and the rank is at most the rational rank, which is less than 4. The file `Singularity/Valuation/OpenCaseRankOne.lean` removes this hypothesis from the main reduction with the reduction to rank 1 of Novacoski and Spivakovsky.
 
 ## References
 
