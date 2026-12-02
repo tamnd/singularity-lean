@@ -11798,11 +11798,11 @@ status:
     - name: Singularity.T1TameComponent.ConjugateApproximation
       kind: statement
       status: open
-      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook. For two coordinates of the same field with the same distance, there is a polynomial P over k(y)^h that approximates the second coordinate at the first, with the conditions of Lemma 4.5.10 on the Hasse derivatives. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook. For two coordinates of the same field with the same distance, there is a polynomial P over k(y)^h that approximates the second coordinate at the first, with the conditions of Lemma 4.5.10 on the Hasse derivatives. A named hypothesis. For p prime, Singularity.T1ConjugateSwap.conjugateApproximation_holds proves it.'
     - name: Singularity.T1TameComponent.SwapCoordinate
       kind: statement
       status: open
-      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0. Such a polynomial P gives a coordinate P(theta) with a distance at most the distance of theta. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0. Such a polynomial P gives a coordinate P(theta) with a distance at most the distance of theta. A named hypothesis. For p prime, Singularity.T1ConjugateSwap.swapCoordinate_holds proves it.'
     - name: Singularity.T1TameComponent.isHenselianIn_map
       kind: theorem
       status: proved
@@ -11839,6 +11839,54 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 4.6.2 with Proposition 4.6.4, parts 1 and 2 of the handbook. HenselizationDense, ConjugateApproximation, SwapCoordinate and Perturbation give TameDescent. The hypotheses are not proved here.'
+    - name: Singularity.T1ConjugateSwap.exists_mul_le_of_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. In an archimedean value group, a set of values with a lower bound that is not 0 has an element g0 with g0 a <= g for each g in the set, if a < 1.'
+    - name: Singularity.T1ConjugateSwap.exists_dominant_of_finset
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a set of nonzero values with no least element and a finite set of indices, one term A_J g^J is strictly the largest near the bottom of the set.'
+    - name: Singularity.T1ConjugateSwap.exists_approx
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.8 of the handbook. If k(z, theta) is dense in L and the value group is archimedean, each element of L is near P(theta) for a polynomial P with coefficients in B.'
+    - name: Singularity.T1ConjugateSwap.exists_dominant
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.7 of the handbook. Near a coordinate theta, one index J of the Taylor expansion of a polynomial f at theta is strictly dominant, and w(f(c) - f(theta)) = w(f_J(theta)) w(theta - c)^J.'
+    - name: Singularity.T1ConjugateSwap.isCoordinate_eval
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0. If B is algebraically maximal, P(theta) is a coordinate of L and each bound of the distance of theta is a bound of the distance of P(theta).'
+    - name: Singularity.T1ConjugateSwap.exists_conjugate_approx
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook. If B is algebraically maximal, the value group is archimedean and each henselization is dense, two coordinates with the same distance give the polynomial P of ConjugateApproximation.'
+    - name: Singularity.T1ConjugateSwap.swapCoordinate_of_monomialBaseMaximal
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0. MonomialBaseMaximal gives SwapCoordinate.'
+    - name: Singularity.T1ConjugateSwap.conjugateApproximation_of_two
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook. HenselizationDense and MonomialBaseMaximal give ConjugateApproximation.'
+    - name: Singularity.T1ConjugateSwap.swapCoordinate_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0. For p prime, SwapCoordinate holds. This is the hypothesis hW of Singularity.T1Assembly.'
+    - name: Singularity.T1ConjugateSwap.conjugateApproximation_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook. For p prime, ConjugateApproximation holds. This is the hypothesis hA of Singularity.T1Assembly.'
+    - name: Singularity.T1ConjugateSwap.tameComponent_of_prime
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.2 of the handbook. For p prime, TameComponent holds.'
+    - name: Singularity.T1ConjugateSwap.tameDescent_of_prime
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.2 with Proposition 4.6.4, parts 1 and 2 of the handbook. For p prime, TameDescent holds.'
     - name: Singularity.T1ChainTower.toField_sup_adjoin
       kind: theorem
       status: proved
