@@ -4436,6 +4436,86 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Steps 3 and 4. The count of tangencies and then the count of triple points reach 0 after finitely many blowups.'
+    - name: Singularity.blowupChart_root_mul
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. In the chart B = R[T]/(uT - v) of the blowup, u t = v.'
+    - name: Singularity.blowupChart_mk_of
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The image of r in B/(t) is the algebra map of r.'
+    - name: Singularity.blowupChart_algebraMap_quot_root
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The element v is 0 in B/(t).'
+    - name: Singularity.blowupChartEval
+      kind: def
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The evaluation from B to R/(v) that sends t to 0.'
+    - name: Singularity.blowupChartEval_root
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The evaluation from B to R/(v) sends t to 0.'
+    - name: Singularity.blowupChartEval_eq_zero_of_mem
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The evaluation from B to R/(v) kills the ideal (t).'
+    - name: Singularity.blowupChart_ofId_eq_zero_of_mem
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The map from R to B/(t) kills the ideal (v).'
+    - name: Singularity.blowupChartQuotEval
+      kind: def
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The map from B/(t) to R/(v) induced by the evaluation at t = 0.'
+    - name: Singularity.blowupChartQuotEval_mk
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The map from B/(t) to R/(v) sends the image of x to the evaluation of x at t = 0.'
+    - name: Singularity.blowupChartQuotRootEquiv
+      kind: def
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The identification of B/(t) with R/(v) as R-algebras.'
+    - name: Singularity.blowupChartQuotRootEquiv_mk_of
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The identification of B/(t) with R/(v) sends the image of r to the image of r.'
+    - name: Singularity.blowupChart_algebraMap_quot_root_surjective
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The map from R to B/(t) is surjective.'
+    - name: Singularity.blowupChart_length_quotient_root_sup
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The length of B/(t, x) over B is the length of the quotient of R/(v) by the image of x.'
+    - name: Singularity.blowupChart_length_quotient_root_sup_of
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. For b in R the length of B/(t, b) over B is the length of R/(v, b) over R.'
+    - name: Singularity.blowupChart_contact_add_one
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. If R/(v) is a discrete valuation ring with uniformizer u and b = u b2 in B, then the length of B/(t, b2) plus 1 is the length of R/(v, b).'
+    - name: Singularity.blowupChart_exists_mul_of_mem_sq
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. An element of the square of (u, v) is u squared times an element of B.'
+    - name: Singularity.mem_span_sup_maximalIdeal_sq_of_two_le_length
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. If the maximal ideal is (u, v) and the length of A/(v, b) is at least 2, then b is in (v) plus the square of the maximal ideal.'
+    - name: Singularity.isUnit_of_sub_mul_mem_maximalIdeal_sq
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. If b is not in the square of the maximal ideal and b - c v is in it, then c is a unit.'
+    - name: Singularity.exists_isUnit_mul_add_of_two_le_length
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. If the maximal ideal is (u, v), b is not in its square and the length of A/(v, b) is at least 2, then b = c v + q with c a unit and q in the square of the maximal ideal.'
+    - name: Singularity.blowupChart_contact_step
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. For one pair of components with the same tangent line, the strict transform of b in the chart has contact one less with the strict transform of V(v).'
     - name: Singularity.length_quotient_eq_sum_choose_add
       kind: theorem
       status: proved
