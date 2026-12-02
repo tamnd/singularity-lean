@@ -320,16 +320,16 @@ import Singularity.Valuation.InseparableStepEquation
 import Singularity.Valuation.InseparableStepClean
 import Singularity.Valuation.GradedPBasis
 import Singularity.Valuation.ArtinSchreierTruncation
-import Singularity.Valuation.T1DistanceFrobenius
-import Singularity.Valuation.T1DistanceNegative
-import Singularity.Valuation.T1DistanceZero
-import Singularity.Valuation.T1DistanceDominantIndex
-import Singularity.Valuation.T1DistanceLink
 import Singularity.Valuation.T1TieAdditive
 import Singularity.Valuation.T1TieUniformGain
 import Singularity.Valuation.T1TieTheorem
 import Singularity.Valuation.T1TieObstruction
 import Singularity.Valuation.T1HahnRepresentative
+import Singularity.Valuation.T1DistanceFrobenius
+import Singularity.Valuation.T1DistanceNegative
+import Singularity.Valuation.T1DistanceZero
+import Singularity.Valuation.T1DistanceDominantIndex
+import Singularity.Valuation.T1DistanceLink
 import Singularity.Valuation.T1ApproximationType
 import Singularity.Valuation.T1TieLink
 import Singularity.Valuation.T1TameBaseChange
@@ -515,6 +515,8 @@ import Singularity.Valuation.T1ResidueField
 import Singularity.Valuation.T1TranscendentalType
 import Singularity.Valuation.T1BasePBasis
 import Singularity.Valuation.T1AlgebraicMaximal
+import Singularity.Valuation.T1TameExtension
+import Singularity.Valuation.T1KummerArtinSchreier
 import Singularity.Valuation.T1SwapHensel
 import Singularity.Algebra.PerfectOfFinite
 import Singularity.Algebra.SeparableOfFrobenius
@@ -542,3 +544,5 @@ import Singularity.Valuation.T1DefectStep
 import Singularity.Valuation.T1DominanceAtValue
 import Singularity.Valuation.T1HenselizationDense
 import Singularity.Valuation.OpenCasePatchFund4
+import Singularity.Valuation.T1CompleteCase
+import Singularity.Valuation.T1MonomialAlgMax
