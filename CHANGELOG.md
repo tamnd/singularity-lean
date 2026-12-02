@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Reduce the hypothesis `T2Assembly.ChainM` of Target T2 (issue #580, item B12) to the two named hypotheses `KeyChain` and `ChainCharts`, in `Singularity/Valuation/T2ChainM.lean` (Volume 9, Lemma 3.45.6, Lemma 5.5.6, Proposition 5.5.8, Corollary 5.9.4, part 2, and Section 5.13). The file proves Lemma 3.45.6: the property M gives local uniformization (`hasLocalUniformization_of_hasPropertyM`). It also proves Theorem 5.13.11, part 1, from the charts of Theorem 5.13.10 (`chainStates_of_chainCharts`). `KeyChain` is Lemma 5.5.6 with Lemma 5.13.8, part 1, and `ChainCharts` is Theorem 5.13.10 without the condition (C3). These two hypotheses are not proved. The other hypotheses of `T2Assembly.T2Hypotheses` are not proved, and Target T2 is not proved.
+
 ## 0.4.109 - 2026-12-02
 
 ### Added

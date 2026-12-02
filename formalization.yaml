@@ -12743,6 +12743,30 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 5.9.2 of the handbook, for Target T2. The hypothesis T2Assembly.FiniteChainM p r holds for each p, given fact (M1) in characteristic 0 (T1CompleteCase.MonomialAlgebraicallyMaximal 0 r). This is one of the fourteen hypotheses of T2Assembly.T2Hypotheses. Target T2 is not proved.'
+    - name: Singularity.T2ChainM.hasRegularCenter_of_isState
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.45 of the handbook, for Target T2. The ring of a state is the local ring of an affine model at a regular center, so a finite set in the ring of a state has a regular center.'
+    - name: Singularity.T2ChainM.hasLocalUniformization_of_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.45.6 of the handbook, for Target T2. The property M gives local uniformization.'
+    - name: Singularity.T2ChainM.IsKeyChain.le_natDegree
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Setting C of Section 5.13 of the handbook, for Target T2. The polynomial Q_{l+1} of a chain in Setting C has degree at least l+1.'
+    - name: Singularity.T2ChainM.chainStates_of_chainCharts
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.13.11, part 1 of the handbook, for Target T2. The charts of Theorem 5.13.10 without the condition (C3) give, for each finite set of nonzero elements of k(x, w), a state in which each element is a monomial and the set is totally ordered by divisibility. The hypothesis ChainCharts is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2ChainM.chainM_of_keyChain_of_chainStates
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.6, Proposition 5.5.8 and Corollary 5.9.4, part 2 of the handbook, for Target T2 (issue #580, item B12). The hypotheses KeyChain and ChainStates give the hypothesis T2Assembly.ChainM. These hypotheses are not proved, and Target T2 is not proved.'
+    - name: Singularity.T2ChainM.chainM_of_keyChain_of_chainCharts
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.6, Corollary 5.9.4, part 2 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypotheses KeyChain (Lemma 5.5.6 with Lemma 5.13.8, part 1) and ChainCharts (Theorem 5.13.10 without the condition (C3)) give the hypothesis T2Assembly.ChainM. These two hypotheses are not proved, and Target T2 is not proved.'
     - name: Singularity.T2SupportSequence.MonomialSum.exists_dominant
       kind: theorem
       status: proved

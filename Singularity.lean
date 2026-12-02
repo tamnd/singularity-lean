@@ -577,5 +577,6 @@ import Singularity.Valuation.T2Assembly
 import Singularity.Valuation.T2Perturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
+import Singularity.Valuation.T2ChainM
 import Singularity.Valuation.T2SupportSequence
 import Singularity.Valuation.T2RationalSubfield
