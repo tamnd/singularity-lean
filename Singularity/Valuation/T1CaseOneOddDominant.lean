@@ -44,7 +44,7 @@ Let `B = k(z)^h` be the henselian monomial base in an algebraically closed field
 
 ## What is not proved
 
-* `GoodCentreExists` and `ComponentDistanceBound` are not proved.
+* `GoodCentreExists` and `ComponentDistanceBound` are not proved. The file `Singularity/Valuation/T2GoodCentreCut.lean` gives a good centre from the cut form of Corollary 4.2.24 (`Singularity.exists_goodCentre_of_cut`), and the bound `hCw` from the cut form of Lemmas A3.15, A3.16 and 4.2.26 (`Singularity.forall_endpointWeight_pow_le_of_componentDistance_range`). These inputs are not proved here for the base `B`.
 * `CaseOneRational` is not proved.
 * Target T1 of the milestone S10 is not proved. Local uniformization in characteristic `p` in dimension 4 or more is open. This file does not prove it.
 
