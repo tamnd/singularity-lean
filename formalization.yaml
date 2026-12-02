@@ -2216,6 +2216,58 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. The hypothesis IsTranscendentalApproximationType (H2) for K = B^h, from the hypothesis T1AlgebraicallyMaximal. Target T1 is not proved.'
+    - name: Singularity.ResidueSurjective
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The hypothesis hres: each y with w y <= 1 has e in k with w (y - iota e) < 1. So the residue field of w is the image of k.'
+    - name: Singularity.ResidueSurjective.comap
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue property goes down to a subfield that contains the image of k.'
+    - name: Singularity.ResidueSurjective.of_isEquiv
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue property depends only on the valuation ring.'
+    - name: Singularity.ImmediateOver.residueSurjective
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue property goes up to an immediate extension.'
+    - name: Singularity.ResidueSurjective.exists_sub_lt_one_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Let k be algebraically closed and let the residue field of K be k. Each y of value at most 1 that is algebraic over K has a residue in k. The rank of the valuation is arbitrary.'
+    - name: Singularity.ResidueSurjective.of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Let k be algebraically closed. The residue field of an algebraic extension of a valued field with residue field k is k. The rank of the valuation is arbitrary.'
+    - name: Singularity.residueSurjective_hahnClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of the algebraic closure Omega of the field of locally finite Hahn series over an algebraically closed k is k.'
+    - name: Singularity.residueSurjective_of_valuationSubring_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of each field N in Omega, with the valuation ring W meet N, is k.'
+    - name: Singularity.residueSurjective_t1Valuation
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of K = B^h is k. The residue of an element is the constant coefficient of its Hahn series.'
+    - name: Singularity.residueSurjective_of_isAlgebraic_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of an algebraic extension of K = B^h is k, for k algebraically closed.'
+    - name: Singularity.residueSurjective_of_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of a field in Omega over K = B^h is k, for k algebraically closed.'
+    - name: Singularity.tie_value_mem_pGroup_of_t1Base_immediate
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The tie theorem for K = B^h without the hypothesis hres. The other hypotheses stay, and Target T1 is not proved.'
+    - name: Singularity.tie_value_mem_pGroup_of_hahnClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The tie theorem tie_value_mem_pGroup for a field in Omega without the hypotheses on iota. The other hypotheses stay, and Target T1 is not proved.'
     - name: Singularity.t1Var
       kind: definition
       status: proved
