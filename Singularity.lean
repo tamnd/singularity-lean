@@ -573,4 +573,5 @@ import Singularity.Valuation.T2CoherentMonomials
 import Singularity.Valuation.T2UnionLevels
 import Singularity.Valuation.T2Assembly
 import Singularity.Valuation.T2Transfer
+import Singularity.Valuation.T2FiniteChainM
 import Singularity.Valuation.T2SupportSequence

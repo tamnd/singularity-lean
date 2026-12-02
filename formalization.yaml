@@ -12635,6 +12635,30 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 5.10.3 of the handbook, for Target T2. The hypothesis T2Assembly.Transfer holds for each p. This is one of the fourteen hypotheses of T2Assembly.T2Hypotheses. Target T2 is not proved.'
+    - name: Singularity.T2FiniteChainM.exists_isState_of_injective
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.14.3, part 2 of the handbook, for Target T2. Algebraically independent elements with values less than 1 that generate F give a state of F at the origin, and each unit times a Laurent monomial in them is a monomial of the state.'
+    - name: Singularity.T2FiniteChainM.exists_monomialForm
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.14.3 of the handbook, the main step, for Target T2. If the roots of each polynomial over k[x] are far from w, then each nonzero polynomial in (w, x) is a Laurent monomial in x times an element of value 1 in each subalgebra that contains T_n and a finite set of monomials.'
+    - name: Singularity.T2FiniteChainM.hasPropertyM_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.9.2 and Lemma 5.9.3 of the handbook, for Target T2. If k(x)^h is algebraically maximal, the values of x are a basis of the value group and w has a support, then k(w, x) has the property M.'
+    - name: Singularity.T2FiniteChainM.finiteChainM_of_monomialAlgebraicallyMaximal
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.9.2 and Corollary 5.9.4, part 1 of the handbook, for Target T2. Fact (M1) of Section 3.55 in the form T1CompleteCase.MonomialAlgebraicallyMaximal p r gives the hypothesis T2Assembly.FiniteChainM p r.'
+    - name: Singularity.T2FiniteChainM.finiteChainM_holds_of_prime
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.9.2 of the handbook, for Target T2. For a prime p the hypothesis T2Assembly.FiniteChainM p r holds.'
+    - name: Singularity.T2FiniteChainM.finiteChainM_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.9.2 of the handbook, for Target T2. The hypothesis T2Assembly.FiniteChainM p r holds for each p, given fact (M1) in characteristic 0 (T1CompleteCase.MonomialAlgebraicallyMaximal 0 r). This is one of the fourteen hypotheses of T2Assembly.T2Hypotheses. Target T2 is not proved.'
     - name: Singularity.T2SupportSequence.MonomialSum.exists_dominant
       kind: theorem
       status: proved
