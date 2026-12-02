@@ -15,6 +15,7 @@ import Singularity.Algebra.NodeChartTwo
 import Singularity.Algebra.NodeBlowupCharts
 import Singularity.Algebra.NodeBlowupOtherCharts
 import Singularity.Algebra.NodeBlowupCover
+import Singularity.Algebra.ReesAwayChart
 import Singularity.Algebra.NodeRegular
 import Singularity.Algebra.SurfaceRegularExamples
 import Singularity.Algebra.CofinalChains
