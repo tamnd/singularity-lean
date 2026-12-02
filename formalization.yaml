@@ -2099,6 +2099,50 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, Lemma A9.1. The monomials x ^ a are a graded p-basis of each immediate separable algebraic extension of k(x_1, ..., x_m), for a valuation that is trivial on k with independent values v(x_i). The extension is a hypothesis.'
+    - name: Singularity.exists_lowerBound_mul_lt
+      kind: theorem
+      status: proved
+      note: 'An archimedean step for Target T1. If l is not 0 and is a lower bound of a family s, and B < A, then some lower bound l2 >= l and some index i have s i * B < A * l2. The greatest lower bound need not be a value.'
+    - name: Singularity.neg_mem_of_charP
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, an additive submonoid is closed under negation.'
+    - name: Singularity.IsValueGrading.valuation_le_valuation_sum
+      kind: theorem
+      status: proved
+      note: 'The core of Lemma A3.16 of the proof of Target T1. Each component of a graded sum has a value at most the value of the sum.'
+    - name: Singularity.IsValueGrading.exists_valuation_sub_lt_of_sum
+      kind: theorem
+      status: proved
+      note: 'Lemma A3.16 of the proof of Target T1 in cut form. If each element of E is a graded sum and the sum of the components is near E, then each component is near E. The decomposition of E is a hypothesis.'
+    - name: Singularity.exists_valuation_component_sub_lt_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Lemmas A3.15 and A3.16 of the proof of Target T1 in cut form. Let T = theta - sum of z_a with T^p - T = g and 1 < r. If some w(g - c) with c in E is less than r^p, then each component z_a has some w(z_a - b) with b in E less than r. The graded p-basis, the immediate extension, the value grading and the decomposition of E are hypotheses.'
+    - name: Singularity.isLinearlyDominant_of_le
+      kind: theorem
+      status: proved
+      note: 'If M(f) = {1} for an endpoint g, then M(f) = {1} for each endpoint g2 with 0 < g2 <= g.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_of_isLinearlyDominant
+      kind: theorem
+      status: proved
+      note: 'Lemma A3.1 with 1 in M for Target T1. If M(P) = {1} at w(t - a0) and w(P1(t)), where P1 is the first Hasse derivative, * w(t - a) < R, then some w(P(t) - b) is less than R. The approximation type is a hypothesis.'
+    - name: Singularity.IsTranscendentalPseudoLimit.endpointWeight_pow_le_of_artinSchreierCut
+      kind: theorem
+      status: proved
+      note: 'The bound hCw of kernel 13 for Target T1 for each lower bound l of the distance, from the cut form of Lemmas A3.15 and A3.16, with an archimedean value group. The bound 1 <= m, M(P) = {1} at a value w(t - a0) and the approximation type are hypotheses.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'The hypothesis hcut of exists_dominantIndex_one_of_descent_of_cut for Target T1 when l is the greatest lower bound of the distance and a value. For a lower bound below the endpoint hcut can be false. The bound 1 <= m, M(P) = {1} at a value w(t - a0) and the approximation type are hypotheses.'
+    - name: Singularity.exists_valuation_aeval_sub_lt_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Lemmas A3.15 and A3.16 of the proof of Target T1 for the components D_a(t) of the descent, in cut form. The Artin-Schreier root theta in L K_E, the value grading of L K_E, the graded p-basis of K_E, the immediate extension and the decomposition of K_E are hypotheses.'
+    - name: Singularity.exists_dominantIndex_one_of_descent_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Kernel 13 for Target T1 without exists_pow_of_top and without the hypotheses hCw and hcut. The bound 1 <= m, M(F) = {1} at a value w(t - a0), the decomposition of K_E, the setting of L K_E, the tie theorem and the other fields of ZeroDistanceData are hypotheses.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
