@@ -468,6 +468,8 @@ import Singularity.Surface.BlowupCurveLength
 import Singularity.Surface.BlowupCurveDelta
 import Singularity.Surface.BlowupCurveMultiplicity
 import Singularity.Surface.BlowupCurveContactChart
+import Singularity.Surface.BlowupCurveOtherPairs
+import Singularity.Surface.BlowupCurveSncCount
 import Singularity.Surface.POneTransitionDegree
 import Singularity.Surface.IsolatedSingular
 import Singularity.Surface.CuspPairBlowup
