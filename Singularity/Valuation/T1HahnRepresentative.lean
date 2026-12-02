@@ -34,7 +34,7 @@ The setting is as in `Singularity/Valuation/T1TieObstruction.lean`. The field `K
 
 ## The extension to `K[θ]`
 
-Let `d(a) = w(θ - a)` for `a ∈ K`. In an immediate extension, `θ` has no best approximation in `K` (`Singularity.ImmediateOver.exists_valuation_sub_lt`). Two elements `a, a' ∈ K` with `d(a), d(a') < r` have `v(a - a') < r`, so their images have the same coefficients at the exponents of value at least `r`. The limit of these coefficients is a Hahn series `ξ` (`Singularity.HahnBaseEmbedding.limitSeries`), and the value of `ξ - ψ(a)` is `d(a)` for each `a`. This is the pseudo-limit of the approximations of `θ` in the maximal field `k((Γ'))`.
+Let `d(a) = w(θ - a)` for `a ∈ K`. In an immediate extension, `θ` has no best approximation in `K` (`Singularity.ImmediateOver.exists_valuation_sub_lt_of_forall_ne`). Two elements `a, a' ∈ K` with `d(a), d(a') < r` have `v(a - a') < r`, so their images have the same coefficients at the exponents of value at least `r`. The limit of these coefficients is a Hahn series `ξ` (`Singularity.HahnBaseEmbedding.limitSeries`), and the value of `ξ - ψ(a)` is `d(a)` for each `a`. This is the pseudo-limit of the approximations of `θ` in the maximal field `k((Γ'))`.
 
 The map `P ↦ P(ξ)` is the extension. For a polynomial `P` over `K`, the Taylor expansion of `P` at `a` gives `v(P(a)) = w(P(θ))` and `v(P(a)) = v(P(ξ))` for `a` close enough to `θ`, when `v(P(a))` is eventually constant (`Singularity.eventually_valuation_eval₂_eq`). This is the transfer of values of Kaplansky. The transcendental approximation type gives the constant value. So `w(P(θ)) = v(P(ξ))`, the kernel of `P ↦ P(θ)` is in the kernel of `P ↦ P(ξ)`, and the map factors through `K[θ]` and keeps the values.
 
@@ -735,7 +735,7 @@ def IsTranscendentalApproximationType (v : Valuation K Γ₀) (w : Valuation L �
     w (θ - algebraMap K L a') ≤ w (θ - algebraMap K L a₀) → v (P.eval a) = v (P.eval a')
 
 /-- **No best approximation.** In an immediate extension, an element `θ` outside `K` has no best approximation in `K`: for each `a ∈ K` some `a' ∈ K` has `w(θ - a') < w(θ - a)`. -/
-theorem ImmediateOver.exists_valuation_sub_lt {v : Valuation K Γ₀} {w : Valuation L Γ₀}
+theorem ImmediateOver.exists_valuation_sub_lt_of_forall_ne {v : Valuation K Γ₀} {w : Valuation L Γ₀}
     (hL : ImmediateOver v w) {θ : L} (hθ : ∀ a : K, θ ≠ algebraMap K L a) (a : K) :
     ∃ a' : K, w (θ - algebraMap K L a') < w (θ - algebraMap K L a) := by
   obtain ⟨c, hc0, hc⟩ := hL.exists_ne_zero (sub_ne_zero.2 (hθ a))
@@ -1034,7 +1034,7 @@ theorem valuation_aeval_eq (hε : IsValueOrder v x ε) (hL : ImmediateOver v w)
     w (aeval θ P) = hahnValue v x ε (P.eval₂ B.toRingHom
       (B.limitSeries hε (fun a => w (θ - algebraMap K L a)) (valuation_sub_le_max hL))) := by
   set d : K → Γ₀ := fun a => w (θ - algebraMap K L a)
-  have hnb : ∀ a, ∃ a', d a' < d a := hL.exists_valuation_sub_lt hθ
+  have hnb : ∀ a, ∃ a', d a' < d a := hL.exists_valuation_sub_lt_of_forall_ne hθ
   have hT' := hT.eventually
   have hF := approxFilter_neBot hnb
   have h1 := eventually_valuation_eval₂_eq w (algebraMap K L) hL.valuation_algebraMap

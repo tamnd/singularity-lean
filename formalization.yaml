@@ -1280,6 +1280,138 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. A shift z to z + phi by a power series sends X ^ p - f to X ^ p - f with f replaced by its clean part.'
+    - name: Singularity.expStep_zero_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The origin of the x_j chart sends the exponent e to e plus (|e| - e_j) times the unit vector of j.'
+    - name: Singularity.expStep_zero_eq_add
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If |e| is at least p, the image of e in the x_j chart is the exponent of the transform plus p times the unit vector of j.'
+    - name: Singularity.expStep_zero_injective
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The map of exponents of the origin of the x_j chart is injective.'
+    - name: Singularity.degree_expStep_add
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The exponent of the transform at e has degree 2 |e| - e_j - p.'
+    - name: Singularity.seriesChartVar
+      kind: definition
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The images of the variables in the origin of the x_j chart: x_j to x_j and x_i to x_j x_i.'
+    - name: Singularity.constantCoeff_seriesChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The images of the variables in the origin of the x_j chart have no constant term.'
+    - name: Singularity.hasSubst_seriesChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The origin of the x_j chart is a substitution of power series.'
+    - name: Singularity.seriesChart
+      kind: definition
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The origin of the x_j chart of the blowup of the origin, on power series.'
+    - name: Singularity.seriesChart_apply
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The chart on power series is the substitution of the images of the variables.'
+    - name: Singularity.aeval_seriesChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The evaluation of a polynomial at the images of the variables is the polynomial chart.'
+    - name: Singularity.seriesChart_coe
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. On polynomials the chart on power series is the polynomial chart at the origin.'
+    - name: Singularity.finsuppProd_seriesChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The chart sends the monomial x ^ e to the monomial of the image of e.'
+    - name: Singularity.coeff_seriesChart_expStep
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The coefficient of the image of g at the image of e is the coefficient of g at e.'
+    - name: Singularity.coeff_seriesChart_of_forall_ne
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The image of g has no term outside the image of the map of exponents.'
+    - name: Singularity.seriesOriginTransform
+      kind: definition
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The power series g prime with chart image of g equal to x_j ^ p g prime when the order of g is at least p.'
+    - name: Singularity.coeff_seriesOriginTransform
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The coefficients of the transform g prime.'
+    - name: Singularity.coeff_seriesOriginTransform_expStep
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The coefficient of g prime at the step of e is the coefficient of g at e.'
+    - name: Singularity.coeff_seriesOriginTransform_of_not
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The coefficients of g prime outside the image of the step are zero.'
+    - name: Singularity.seriesChart_eq_X_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If the order of g is at least p, the origin of the x_j chart sends g to x_j ^ p g prime.'
+    - name: Singularity.eq_of_X_pow_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A factor x_j ^ p of power series can be cancelled.'
+    - name: Singularity.chart_X_pow_add_C_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. With z = x_j z prime, the equation z ^ p + g becomes x_j ^ p (z prime ^ p + g prime).'
+    - name: Singularity.order_seriesOriginTransform_le_of_coeff_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A term x ^ e of g with |e| at least p bounds the order of g prime by 2 |e| - e_j - p.'
+    - name: Singularity.order_seriesOriginTransform_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g has order m at least p, then g prime has order at most 2 m - p.'
+    - name: Singularity.order_seriesOriginTransform_self_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g has order m, then the strict transform of g in the origin of a chart has order at most m.'
+    - name: Singularity.le_order_seriesOriginTransform
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g has order at least m, then g prime has order at least m - p.'
+    - name: Singularity.seriesOriginTransform_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g is not zero and has order at least p, then g prime is not zero.'
+    - name: Singularity.isSeriesClean_seriesOriginTransform
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g is clean for p, then g prime is clean for p.'
+    - name: Singularity.seriesOriginTransform_coe
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For a polynomial g with all terms of degree at least p, g prime is the polynomial origin transform.'
+    - name: Singularity.isUnit_natCast_of_pos_of_lt
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 1.2.6 of the handbook. In a ring of characteristic p, each integer n with 0 < n < p is a unit.'
+    - name: Singularity.derivative_eq_zero_iff_eq_X_pow_add_C
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 1.2.6 of the handbook, condition 1. A monic polynomial h of degree p in characteristic p has derivative 0 if and only if h = X ^ p + h(0).'
+    - name: Singularity.coeff_pred_taylor_eq_of_charP
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 1.2.6 of the handbook. In characteristic p a translation z to z + theta does not change the coefficient of z ^ (p - 1) of a monic h of degree p.'
+    - name: Singularity.derivative_mem_span_iff_eq_X_pow_add_C
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For a Weierstrass factorization G = f u in A[[z]] with f of degree p, the derivative of G lies in (G) if and only if f = z ^ p + f(0).'
+    - name: Singularity.exists_weierstrass_X_pow_add_C
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a complete local ring of characteristic p, a power series G of order p modulo the maximal ideal with dG/dz in (G) is (z ^ p + c) u with c in the maximal ideal and u a unit.'
     - name: Singularity.eval_add_of_coeff_ne_zero
       kind: theorem
       status: proved
@@ -1344,6 +1476,62 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The value beta_J of the J-th Hasse derivative is a p-th power of a value, from the hypothesis TieObstruction. Target T1 is not proved.'
+    - name: Singularity.exists_one_lt_mul_self_lt
+      kind: theorem
+      status: proved
+      note: 'If each x > 1 has some y with 1 < y < x, then each x > 1 has some y > 1 with y * y < x.'
+    - name: Singularity.exists_one_lt_pow_two_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Under the same density hypothesis, each x > 1 has some y > 1 with y ^ (2 ^ n) < x.'
+    - name: Singularity.exists_one_lt_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Under the same density hypothesis, for each x > 1 and each n there is y > 1 with y ^ n < x.'
+    - name: Singularity.eval_hasseDeriv_map_algebraMap
+      kind: theorem
+      status: proved
+      note: 'The Hasse derivatives of f in K[X] mapped to F[X] have the values aeval x (D^[j] f).'
+    - name: Singularity.valuation_tieCoeff_map
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The tie coefficient of index j of f mapped to F[X] has the value beta_j * w(Lambda) ^ j * w(m)^-1.'
+    - name: Singularity.valuation_tieCoeff_map_le_one_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The tie coefficient has value at most 1 if and only if beta_j * w(Lambda) ^ j <= w(m).'
+    - name: Singularity.valuation_tieCoeff_map_eq_one_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The tie coefficient has value 1 if and only if beta_j * w(Lambda) ^ j = w(m).'
+    - name: Singularity.valuation_eval_sub_aeval_le_taylorMax
+      kind: theorem
+      status: proved
+      note: 'The Taylor bound w(g(a) - g(t)) <= taylorMax W t g (w(t - a)) for g in K[X] and a in K.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_eq_pow_of_isMax
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. Lemma A3.2 in multiplicative form with a nonzero lower bound L of the values w(t - a): an index k where beta_k * L ^ k is at least each earlier term is a power of p.'
+    - name: Singularity.IsTranscendentalPseudoLimit.tie_index_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The hypothesis hpow of the tie theorem: each index where the tie coefficient has value 1 is a power of p.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_close
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. One delta < 1 such that w(f_j(a) - f_j(t)) <= delta * w(f_j(t)) for each j and each a near the endpoint.'
+    - name: Singularity.IsTranscendentalPseudoLimit.dense_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. If w(Lambda) is the greatest lower bound of the values w(t - a), then the values are dense near 1.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The hypothesis happrox of the tie theorem, with the approximants c n.'
+    - name: Singularity.IsTranscendentalPseudoLimit.tie_value_mem_pGroup
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the link of Lemmas A3.1 and A3.2 with Volume IX, Theorem 4.4.2 of the handbook. The tie theorem beta_J in p Gamma from the approximation type, the value of Lambda, the tie at 1 and J, the residue section, the henselian valuation ring and the hypothesis TieObstruction. Target T1 is not proved.'
     - name: Singularity.GradedPBasis
       kind: definition
       status: proved
@@ -1440,10 +1628,292 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. A surviving term of a truncation of g shows that the extension by a root of X ^ p - X - g is not immediate.'
+    - name: Singularity.endpointWeight
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The endpoint weight w(f^[j](t)) * l ^ j of the index j, with the Hasse derivative f^[j]. In additive notation it is beta_j + j lambda.'
+    - name: Singularity.IsLinearlyDominant
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The weight of each index j >= 2 is smaller than the weight of the index 1, that is M(f) = {1}.'
+    - name: Singularity.eval_hasseDeriv_X_sub_C_pow
+      kind: theorem
+      status: proved
+      note: 'The Hasse derivative of order j of (X - a) ^ q at t is C(q, j) (t - a) ^ (q - j).'
+    - name: Singularity.eval_hasseDeriv_reducedForm
+      kind: theorem
+      status: proved
+      note: 'The Hasse derivatives of A + sum of b_q (X - a) ^ q at t, for j >= 1.'
+    - name: Singularity.exists_top_reducedForm
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a reduced form with exponents q >= 1 not divisible by p and pairwise different nonzero values w(b_q) w(t - a) ^ q, the largest term gives the weight of the index 1 and bounds the other weights.'
+    - name: Singularity.isLinearlyDominant_reducedForm
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A reduced form with pairwise different nonzero term values has M(F) = {1} for each endpoint l < w(t - a).'
+    - name: Singularity.frobeniusReducedCoeff
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The coefficient of (X - a) ^ n of the Frobenius reduction of f, from a family of iterated p-th roots of the Taylor coefficients of f at a.'
+    - name: Singularity.exists_rootFamily
+      kind: theorem
+      status: proved
+      note: 'If deg f < p ^ (E + 1) and the Taylor coefficients of f at a have p ^ E-th roots, then they have a family of iterated p-th roots.'
+    - name: Singularity.exists_frobeniusReduction_isLinearlyDominant
+      kind: theorem
+      status: proved
+      note: 'Kernel 10 of the Lean plan for Target T1, the Frobenius reduction. With iterated p-th roots of the Taylor coefficients and pairwise different nonzero values of the reduced terms, some f - (r ^ p - r) has M = {1} for each endpoint l < w(t - a). The different values are a hypothesis.'
+    - name: Singularity.lt_of_pow_le_of_one_lt
+      kind: theorem
+      status: proved
+      note: 'If 2 <= p, 1 < m and x ^ p <= m, then x < m. This is the strict separation of the negative distance case.'
+    - name: Singularity.le_of_pow_le_of_one_le
+      kind: theorem
+      status: proved
+      note: 'If p is not 0, 1 <= m and x ^ p <= m, then x <= m.'
+    - name: Singularity.IsValueGrading
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. A grading of a valued field by additive submonoids V a such that V 0 contains 1, V 0 * V a is in V a, and nonzero elements of different degrees have different values.'
+    - name: Singularity.IsValueGrading.pow_mem
+      kind: theorem
+      status: proved
+      note: 'The powers of an element of degree 0 have degree 0.'
+    - name: Singularity.IsValueGrading.eval_hasseDeriv_mem
+      kind: theorem
+      status: proved
+      note: 'If t has degree 0 and the coefficients of C have degree a, then each Hasse derivative of C at t has degree a.'
+    - name: Singularity.IsValueGrading.exists_valuation_sum_pow_eq
+      kind: theorem
+      status: proved
+      note: 'The value of a sum of p-th powers of elements of different degrees is the p-th power of the value of one of them.'
+    - name: Singularity.eval_hasseDeriv_descent
+      kind: theorem
+      status: proved
+      note: 'The Hasse derivatives of F + sum of (C_a ^ p - C_a) at t.'
+    - name: Singularity.endpointWeight_le_of_descent
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If M(F) = {1}, the weight m of the index 1 of F is at least 1, and each weight x of each C_a has x ^ p <= m, then each weight of F + sum of (C_a ^ p - C_a) is at most m.'
+    - name: Singularity.isLinearlyDominant_of_negativeDescent
+      kind: theorem
+      status: proved
+      note: 'Kernel 11 of the Lean plan for Target T1, the negative distance descent. If 1 < m, then M(f_0) = {1} and the weight of the index 1 of f_0 is m. The bound on the weights of the components and the tie theorem are hypotheses.'
+    - name: Singularity.GradedPBasis.exists_valuation_sub_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. In an immediate extension, if w u is the p-th power of a value of K, then some delta in K has w(u - delta ^ p) < w u.'
+    - name: Singularity.endpointWeight_artinSchreierPeel
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, sub-case 2a of the zero distance case. The peeling step keeps the weights at most 1 and makes the weight of the top index p ^ (b + 1) smaller than 1.'
+    - name: Singularity.IsPBasisOdd
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. An element of K is odd for a graded p-basis if its component along the element 1 is 0.'
+    - name: Singularity.GradedPBasis.exists_pow_add_odd
+      kind: theorem
+      status: proved
+      note: 'Each c in K is phi ^ p + c'' with c'' odd and with the values of phi ^ p and c'' at most the value of c.'
+      note: 'Each c in K is phi ^ p + c1 with c1 odd and with the values of phi ^ p and c1 at most the value of c.'
+    - name: Singularity.GradedPBasis.exists_normalForm
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 4.4.3 of the handbook, the downward normal form, in a polynomial form. A sum of C_k X ^ k is r ^ p - r plus a sum of odd C''_k X ^ k with controlled weights.'
+    - name: Singularity.ZeroDistanceData
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The analytic hypotheses of the zero distance case: no positive distance, the peeling step keeps a representative, a top dominant index is a power of p, and its value is a p-th power of a value of K (exclusion of sub-case 2b). These are hypotheses, not proved here.'
+    - name: Singularity.exists_isLinearlyDominant_of_zeroDistance
+      kind: theorem
+      status: proved
+      note: 'Kernel 12 of the Lean plan for Target T1, the zero distance case. If a representative has all weights at most 1, then some representative g has M(g) = {1} with weight 1. The fields of ZeroDistanceData are hypotheses.'
+    - name: Singularity.endpointWeight_map
+      kind: theorem
+      status: proved
+      note: 'The endpoint weights do not change under an extension of valued fields.'
+    - name: Singularity.isLinearlyDominant_map_iff
+      kind: theorem
+      status: proved
+      note: 'M(f) = {1} is not changed by an extension of valued fields.'
+    - name: Singularity.exists_dominantIndex_one_of_descent
+      kind: theorem
+      status: proved
+      note: 'Kernel 13 of the Lean plan for Target T1, the dominant index theorem from the descent. Some representative g has M(g) = {1} and a weight of the index 1 at least 1. The bound 1 <= m, the bound on the components, the tie theorem and ZeroDistanceData are hypotheses.'
+    - name: Singularity.exists_pow_of_top_of_lt
+      kind: theorem
+      status: proved
+      note: 'A step of Lemma 4.2.27 for Target T1. If all weights are at most 1, the weight of J >= 2 is 1, and the weight of J is smaller than the weight of each i < J with p not dividing C(J, i), then J is a power p^(b+1).'
+    - name: Singularity.IsTranscendentalPseudoLimit.endpointWeight_lt_of_not_dvd_choose
+      kind: theorem
+      status: proved
+      note: 'Lemma A3.2 of the proof of Target T1 for the endpoint weights. If i < j, p does not divide C(j, i) and f_j is not 0, the weight of j is smaller than the weight of i. The approximation type and the bound of the endpoint are hypotheses.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_pow_of_top
+      kind: theorem
+      status: proved
+      note: 'Lemma 4.2.27 for Target T1. A top dominant index J >= 2 of a polynomial over K with distance 0 is a power of p. This is the field exists_pow_of_top of ZeroDistanceData. The approximation type and the bound of the endpoint are hypotheses.'
+    - name: Singularity.IsTranscendentalPseudoLimit.endpointWeight_pow_le_of_cut
+      kind: theorem
+      status: proved
+      note: 'The bound hCw of kernel 13 for Target T1 from Lemma A3.1. If the distance of g(t) is at least mu / n in cut form, the n-th power of each weight of g is at most m. The distance bound is a hypothesis.'
+    - name: Singularity.ZeroDistanceData.of_transcendental
+      kind: theorem
+      status: proved
+      note: 'The hypotheses ZeroDistanceData of kernel 12 for Target T1 without the field exists_pow_of_top, for polynomials over K. The other three fields are hypotheses.'
+    - name: Singularity.ZeroDistanceData.of_transcendental_map
+      kind: theorem
+      status: proved
+      note: 'The hypotheses ZeroDistanceData of kernel 12 for Target T1 without the field exists_pow_of_top, through an extension of valued fields. The other three fields are hypotheses.'
+    - name: Singularity.exists_isLinearlyDominant_of_zeroDistance_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Kernel 12 for Target T1 without the hypothesis exists_pow_of_top. The representatives are polynomials over K. The other fields of ZeroDistanceData and the approximation type are hypotheses.'
+    - name: Singularity.exists_dominantIndex_one_of_descent_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Kernel 13 for Target T1 without the hypothesis exists_pow_of_top. The bound 1 <= m, the bound on the components, the tie theorem, the other fields of ZeroDistanceData and the approximation type are hypotheses.'
+    - name: Singularity.exists_dominantIndex_one_of_descent_of_cut
+      kind: theorem
+      status: proved
+      note: 'Kernel 13 for Target T1 without exists_pow_of_top and with the bound on the components replaced by the distance bound of Lemmas A3.15 and A3.16. The distance bound, the bound 1 <= m, the tie theorem and the other fields of ZeroDistanceData are hypotheses.'
+    - name: Singularity.frobeniusInvariant
+      kind: definition
+      status: proved
+      note: 'The polynomial G_q of Section 13 of the proof of A3 for Target T1. Its value at a is the p^E-th power of the reduced coefficient b_q(a).'
+    - name: Singularity.frobeniusReducedCoeff_pow_eq
+      kind: theorem
+      status: proved
+      note: 'The Frobenius identity for Target T1. The reduced coefficient b_q satisfies b_q^(p^E) = G_q(a).'
+    - name: Singularity.IsTranscendentalPseudoLimit.eventually_frobeniusReducedCoeff_ne
+      kind: theorem
+      status: proved
+      note: 'The hypothesis hdist of kernel 10 for Target T1. At the centre c n for each large n, the nonzero values of the reduced terms are pairwise different. The approximation type is a hypothesis.'
+    - name: Singularity.IsTranscendentalPseudoLimit.eventually_exists_frobeniusReducedCoeff_ne_zero
+      kind: theorem
+      status: proved
+      note: 'The hypothesis hne of kernel 10 for Target T1 near the endpoint. If some centre has a nonzero reduced coefficient, the centre c n has one for each large n. The approximation type is a hypothesis.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_frobeniusReduction
+      kind: theorem
+      status: proved
+      note: 'Kernel 10 for Target T1 without the hypothesis hdist. Some centre a with l < w(t - a) and some r give f - (r^p - r) with M = {1}. The approximation type, the root families and a nonzero reduced coefficient at some centre are hypotheses.'
+    - name: Singularity.exists_strictAnti_le
+      kind: theorem
+      status: proved
+      note: 'A step of Lemma A2 for Target T1. If each element has a better one, then each sequence d has a sequence c below it whose values decrease strictly.'
+    - name: Singularity.not_isPseudoLimit_of_cofinal
+      kind: theorem
+      status: proved
+      note: 'Lemma A2.3 for Target T1. If the values w(t - c n) decrease strictly and are cofinal, then no element of K is a limit of c.'
+    - name: Singularity.ImmediateOver.exists_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Lemma A2.1 for Target T1. In an immediate extension, no element of K is a best approximation of t outside K.'
+    - name: Singularity.ImmediateOver.exists_valuation_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Corollary A2.1.1 for Target T1. In an immediate extension, each value above some w(t - a) is a value w(t - a'').'
+    - name: Singularity.exists_strictMono_nnreal
+      kind: theorem
+      status: proved
+      note: 'A MulArchimedean linearly ordered commutative group with zero has a strictly monotone homomorphism into the nonnegative reals.'
+    - name: Singularity.realEndpoint
+      kind: definition
+      status: proved
+      note: 'The real endpoint of Target T1: the infimum in the nonnegative reals of the image of a set of values. For the values w(t - a) it is exp(-delta), with delta the distance of t from K.'
+    - name: Singularity.isGLB_iff_eq_realEndpoint
+      kind: theorem
+      status: proved
+      note: 'For a nonempty set S of nonzero values with no minimum that is closed upwards, a value g is the greatest lower bound of S if and only if its real image is the real endpoint.'
+    - name: Singularity.PseudoCauchyTranscendental
+      kind: definition
+      status: proved
+      note: 'The hypothesis of Lemma A2 for Target T1: each pseudo Cauchy sequence in K without a limit in K is of transcendental type. This is Theorem 3 of Kaplansky for algebraically maximal fields.'
+    - name: Singularity.eventually_const_or_isLimit
+      kind: theorem
+      status: proved
+      note: 'The dichotomy of Kaplansky. For a pseudo Cauchy sequence x and an element alpha, either u(x n - alpha) is constant from some index on or alpha is a limit of x.'
+    - name: Singularity.pseudoCauchyTranscendental_comap
+      kind: theorem
+      status: proved
+      note: 'Lemmas A2.5 and A2.6 for Target T1. If each element of an algebraically closed valued field over K that is algebraic over K has a best approximation in K, then PseudoCauchyTranscendental holds for K. The best approximations (Lemma A2.4) are a hypothesis.'
+    - name: Singularity.ImmediateOver.exists_pseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Lemmas A2.2 and A2.3 for Target T1. In an immediate extension of rank one, t outside K is the limit of a pseudo Cauchy sequence in K with cofinal values and no limit in K.'
+    - name: Singularity.ImmediateOver.exists_isTranscendentalPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Lemma A2 for Target T1. In an immediate extension of rank one, t outside K is the limit of a pseudo Cauchy sequence in K of transcendental type. The hypothesis PseudoCauchyTranscendental is not proved here.'
+    - name: Singularity.ImmediateOver.exists_isTranscendentalPseudoLimit_of_best
+      kind: theorem
+      status: proved
+      note: 'Lemmas A2.4 to A2.6 for Target T1. The approximation type from best approximations of algebraic elements in an algebraically closed extension. The best approximations and the extension of the valuation are hypotheses.'
+    - name: Singularity.ImmediateOver.isGLB_iff
+      kind: theorem
+      status: proved
+      note: 'The endpoint of Target T1 in the value group. A value g is the greatest lower bound of the values w(t - a) if and only if its real image is the real endpoint.'
+    - name: Singularity.ImmediateOver.exists_lowerBound_iff
+      kind: theorem
+      status: proved
+      note: 'The hypothesis hl of T1DistanceLink holds for some l other than 0 if and only if the real endpoint is not 0, that is, if and only if the distance of t from K is finite.'
+    - name: Singularity.ImmediateOver.exists_isGLB_iff
+      kind: theorem
+      status: proved
+      note: 'The hypothesis IsGLB of T1TieLink holds for some element Lambda other than 0 if and only if the real endpoint is not 0 and is the image of a value. Over K this is false in general.'
+    - name: Singularity.ImmediateOver.exists_realEndpoint
+      kind: theorem
+      status: proved
+      note: 'The corrected endpoint of Target T1. In an immediate extension of rank one the real endpoint is the greatest lower bound of the real values of w(t - a), and it is not attained.'
+    - name: Singularity.dvd_sub_one_and_coprime_of_tie
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1, the case split of the endpoint. If d is the least exponent such that E ^ d is the image of a value of K and there is a tie at 1 and at J = p ^ r with r > 0, then d divides J - 1 and d is prime to p.'
+    - name: Singularity.no_tie_of_forall_pow_ne
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1. If no power E ^ n with n > 0 is the image of a value of K, then there is no tie between two different indices. So the case where E is not in Q tensor Gamma has no tie, and the tie theorem is vacuous.'
+    - name: Singularity.exists_eq_of_pow_eq_of_coprime
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1, the prime to p descent. If x ^ p and x ^ d are values of K and d is prime to p, then x is a value of K.'
+    - name: Singularity.exists_sum_smul_pow_eq_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Each element of K(y) with y ^ d in K is a sum of a_i y ^ i with i < d and a_i in K.'
+    - name: Singularity.exists_valuation_sub_le_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1. If F is immediate over K, t is in F and the powers y, ..., y ^ (d - 1) have no values in the value group of K, then each z in K(y) has an element a of K with w(t - a) at most w(t - z).'
+    - name: Singularity.realEndpoint_range_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1. The real endpoint of the values w(t - z) with z in K(y) is the real endpoint of the values w(t - a) with a in K.'
+    - name: Singularity.not_mem_range_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1. If t is not in K, then t is not in the Kummer extension K(y).'
+    - name: Singularity.immediateOver_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1. If F is immediate over K, then F(y) is immediate over K(y). The equality F(y) = L is a hypothesis.'
+    - name: Singularity.isGLB_adjoin_kummerRoot
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1, the endpoint over K(y). If phi(w c0) = E ^ d with d least and y ^ d = c0, then the value of y is the greatest lower bound of the values w(t - z) with z in K(y), and the real endpoint over K(y) is E.'
+    - name: Singularity.exists_kummerRoot_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1. If some power E ^ n with n > 0 is the image of a value of K and L has the roots of the elements of K, then a Kummer root y gives the greatest lower bound Lambda = y over K(y).'
+    - name: Singularity.tie_value_mem_pGroup_of_tameBaseChange
+      kind: theorem
+      status: proved
+      note: 'Part of A9.10 for Target T1, the tie theorem after the tame base change. From the endpoint E over K, a Kummer root y, a tie at 1 and at J over K in real form and the hypotheses over K(y), beta_J is in p Gamma_K. The hypotheses PseudoCauchyTranscendental and TieObstruction over K(y), the henselian ring and F(y) = L are not proved. Target T1 is not proved.'
     - name: Singularity.HahnRepresentative
       kind: definition
       status: proved
       note: 'Part of the proof of Target T1, A9.5 and A9.7 of the transcript. The Hahn expansions with coefficients in k of the elements of a K-subalgebra D of L: additive, compatible with monomials of K, the support of a p-th power is in p Gamma, the value is the value of the leading term, and the elements of K have finitely many terms of value at least r for each r > 0. The Hahn embedding of Level 4 gives it for D = K[theta].'
+      note: 'Part of the proof of Target T1, A9.5 and A9.7 of the transcript. The Hahn expansions with coefficients in k of the elements of a K-subalgebra D of L: additive, compatible with monomials of K, the support of a p-th power is in p Gamma, the value is the value of the leading term, and the elements of K have finitely many terms of value at least r. The Hahn embedding of Level 4 gives it.'
     - name: Singularity.addChar_ne_zero
       kind: theorem
       status: proved
@@ -1460,6 +1930,7 @@ status:
       kind: theorem
       status: proved
       note: 'Local finiteness near K: for r > 0, an element close to K has finitely many terms of value at least r.'
+      note: 'Local finiteness near K: an element close to K has finitely many terms of value at least r.'
     - name: Singularity.HahnRepresentative.valuation_sub_laurentSum_lt
       kind: theorem
       status: proved
@@ -1545,6 +2016,7 @@ status:
       status: proved
       note: 'For each polynomial P over K, the value of P(a) is constant for a in K close enough to theta. Volume 9, Definition 3.58.2 of the handbook.'
     - name: Singularity.ImmediateOver.exists_valuation_sub_lt
+    - name: Singularity.ImmediateOver.exists_valuation_sub_lt_of_forall_ne
       kind: theorem
       status: proved
       note: 'In an immediate extension, an element outside K has no best approximation in K.'
@@ -1696,6 +2168,54 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. K = B^h has no immediate Artin-Schreier extension: a root of X ^ p - X = a in an immediate extension is in K.'
+    - name: Singularity.IsImmediateIn
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). An intermediate field E of Omega over K is immediate for a valuation u on Omega if each nonzero element of E has the value of an element of K and each unit of E has the residue of an element of K.'
+    - name: Singularity.IsAlgebraicallyMaximalIn
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). K is algebraically maximal in Omega for u if each algebraic immediate intermediate field of Omega over K is K.'
+    - name: Singularity.eventually_valuation_eval₂_eq_of_hasseDeriv
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). If s is a limit of the approximations and each Hasse derivative of P has an eventually constant value, then u(P(s)) = v(P(a)) and u(P(s) - P(a)) < v(P(a)) for a near s.'
+    - name: Singularity.eventually_valuation_sub_eq_or_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). For gamma in Omega, either gamma is a limit of the approximations of alpha or u(gamma - a) is eventually constant.'
+    - name: Singularity.valuation_sub_eq_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). If u(gamma - alpha) < u(alpha - a), then u(gamma - a) = u(alpha - a).'
+    - name: Singularity.exists_eventually_valuation_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). Over an algebraically closed Omega, if no root of P is a limit of the approximations of alpha, then u(P(a)) is eventually constant.'
+    - name: Singularity.exists_limit_root
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). If alpha is algebraic over K and has no best approximation, a nonzero Q of smallest degree with a root beta that is a limit exists, and each R of smaller degree has an eventually constant value.'
+    - name: Singularity.isImmediateIn_adjoin_of_limit_root
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2). For such a root beta, K(beta) is algebraic and immediate over K and beta is not in K.'
+    - name: Singularity.exists_bestApprox_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (step D2, theorem of Kaplansky). If K is algebraically maximal in an algebraically closed Omega, each alpha in Omega algebraic over K has a best approximation in K.'
+    - name: Singularity.T1AlgebraicallyMaximal
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. K = B^h is algebraically maximal in the Hahn closure. This is a hypothesis and is not proved.'
+    - name: Singularity.t1AlgebraicBestApproximation_of_algebraicallyMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. T1AlgebraicBestApproximation follows from T1AlgebraicallyMaximal. Target T1 is not proved.'
+    - name: Singularity.isTranscendentalApproximationType_t1Base_of_algebraicallyMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The hypothesis IsTranscendentalApproximationType (H2) for K = B^h, from the hypothesis T1AlgebraicallyMaximal. Target T1 is not proved.'
     - name: Singularity.t1Var
       kind: definition
       status: proved
@@ -1904,6 +2424,82 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, Lemma A9.1. The monomials x ^ a are a graded p-basis of each immediate separable algebraic extension of k(x_1, ..., x_m), for a valuation that is trivial on k with independent values v(x_i). The extension is a hypothesis.'
+    - name: Singularity.exists_lowerBound_mul_lt
+      kind: theorem
+      status: proved
+      note: 'An archimedean step for Target T1. If l is not 0 and is a lower bound of a family s, and B < A, then some lower bound l2 >= l and some index i have s i * B < A * l2. The greatest lower bound need not be a value.'
+    - name: Singularity.neg_mem_of_charP
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, an additive submonoid is closed under negation.'
+    - name: Singularity.IsValueGrading.valuation_le_valuation_sum
+      kind: theorem
+      status: proved
+      note: 'The core of Lemma A3.16 of the proof of Target T1. Each component of a graded sum has a value at most the value of the sum.'
+    - name: Singularity.IsValueGrading.exists_valuation_sub_lt_of_sum
+      kind: theorem
+      status: proved
+      note: 'Lemma A3.16 of the proof of Target T1 in cut form. If each element of E is a graded sum and the sum of the components is near E, then each component is near E. The decomposition of E is a hypothesis.'
+    - name: Singularity.exists_valuation_component_sub_lt_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Lemmas A3.15 and A3.16 of the proof of Target T1 in cut form. Let T = theta - sum of z_a with T^p - T = g and 1 < r. If some w(g - c) with c in E is less than r^p, then each component z_a has some w(z_a - b) with b in E less than r. The graded p-basis, the immediate extension, the value grading and the decomposition of E are hypotheses.'
+    - name: Singularity.isLinearlyDominant_of_le
+      kind: theorem
+      status: proved
+      note: 'If M(f) = {1} for an endpoint g, then M(f) = {1} for each endpoint g2 with 0 < g2 <= g.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_of_isLinearlyDominant
+      kind: theorem
+      status: proved
+      note: 'Lemma A3.1 with 1 in M for Target T1. If M(P) = {1} at w(t - a0) and w(P1(t)), where P1 is the first Hasse derivative, * w(t - a) < R, then some w(P(t) - b) is less than R. The approximation type is a hypothesis.'
+    - name: Singularity.IsTranscendentalPseudoLimit.endpointWeight_pow_le_of_artinSchreierCut
+      kind: theorem
+      status: proved
+      note: 'The bound hCw of kernel 13 for Target T1 for each lower bound l of the distance, from the cut form of Lemmas A3.15 and A3.16, with an archimedean value group. The bound 1 <= m, M(P) = {1} at a value w(t - a0) and the approximation type are hypotheses.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'The hypothesis hcut of exists_dominantIndex_one_of_descent_of_cut for Target T1 when l is the greatest lower bound of the distance and a value. For a lower bound below the endpoint hcut can be false. The bound 1 <= m, M(P) = {1} at a value w(t - a0) and the approximation type are hypotheses.'
+    - name: Singularity.exists_valuation_aeval_sub_lt_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Lemmas A3.15 and A3.16 of the proof of Target T1 for the components D_a(t) of the descent, in cut form. The Artin-Schreier root theta in L K_E, the value grading of L K_E, the graded p-basis of K_E, the immediate extension and the decomposition of K_E are hypotheses.'
+    - name: Singularity.exists_dominantIndex_one_of_descent_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Kernel 13 for Target T1 without exists_pow_of_top and without the hypotheses hCw and hcut. The bound 1 <= m, M(F) = {1} at a value w(t - a0), the decomposition of K_E, the setting of L K_E, the tie theorem and the other fields of ZeroDistanceData are hypotheses.'
+    - name: Singularity.isBoxSum_of_gradedPBasis
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the graded p-basis of K consists of monomials in u, then each element of K is a sum of b_a ^ (p ^ n) u ^ a over the box 0 <= a_i < p ^ n.'
+    - name: Singularity.exists_pow_eq_algebraMap_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'If E = K(y) with y_i ^ (p ^ n) in K, then e ^ (p ^ n) is in K for each e in E.'
+    - name: Singularity.exists_sum_algebraMap_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For the radical base K_E = K(y) with y_i ^ (p ^ n) = u_i, each element of K_E is a sum of b_a y ^ a with b_a in K over the box 0 <= a_i < p ^ n.'
+    - name: Singularity.existsUnique_sum_algebraMap_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the monomials y ^ a have different degrees of a value grading, then the coefficients b_a of e = sum of b_a y ^ a are unique. So K_E is the direct sum of the y ^ a K.'
+    - name: Singularity.exists_gradedSum
+      kind: theorem
+      status: proved
+      note: 'The hypothesis hE of kernel 13 for Target T1. Each element of K_E = K(y) is a graded sum of components d_g of degree g, if y ^ a has the degree deg a.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_frobeniusReduction_of_seq
+      kind: theorem
+      status: proved
+      note: 'Kernel 10 for Target T1 with the roots of the Taylor coefficients only at the centres c n. If no f - (r ^ p - r) is a constant, then some f - (r ^ p - r) has M = {1} at the value w(t - c (n + 1)). This is the hypothesis hF0 of kernel 13. The approximation type is a hypothesis.'
+    - name: Singularity.IsTranscendentalPseudoLimit.one_le_endpointWeight_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'The bound hm of kernel 13 for Target T1 at the greatest lower bound l of the distance, from Lemma A3.6 for P(t) and M(P) = {1} at a value. Lemma A3.6 is a hypothesis. For a smaller lower bound the bound can be false.'
+    - name: Singularity.exists_dominantIndex_one_of_descent_of_radical
+      kind: theorem
+      status: proved
+      note: 'Kernel 13 for Target T1 over the radical base K_E = K(y). The hypotheses hE, hF0 and hm and the data of the descent are proved. Lemma A3.6 over K_E, the greatest lower bound, the transcendental type over K_E, the setting of L K_E, the tie theorem and the other fields of ZeroDistanceData are hypotheses.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
@@ -2312,6 +2908,130 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 9, Proposition 4.6.2, Step 5 of the handbook, the shift of the distance. For z not 0 in a subfield S, z^(-1) T is at a distance less than r from S if and only if T is at a distance less than r w(z) from S.'
+    - name: Singularity.relfinrank_sup_eq_finrank_of_coprime
+      kind: theorem
+      status: proved
+      note: 'If L and N'' are finite over N with coprime degrees, then [L N'' : N''] = [L : N]. Stage A6 of the proof of Target T1, Level 5 of the Lean plan.'
+    - name: Singularity.isGalois_isPGroup_of_fixedField_le
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.9 of the proof of Target T1. Let M/N be finite Galois with M N'' = Omega, and let the fixed field of a p-subgroup of Gal(M/N) lie in N''. Then Omega/N'' is finite Galois and its Galois group is a p-group.'
+    - name: Singularity.exists_artinSchreier_tower_sup
+      kind: theorem
+      status: proved
+      note: 'If Omega/N'' is finite Galois with a p-group as Galois group, in characteristic p, then L N'' is the top of a tower of Artin-Schreier steps over N'' for each intermediate field L.'
+    - name: Singularity.finrank_fixedField_eq_index
+      kind: theorem
+      status: proved
+      note: 'For a finite Galois extension M/N and a subgroup H of Gal(M/N), the degree of the fixed field of H over N is the index of H.'
+    - name: Singularity.exists_artinSchreier_tower_sylow
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, let M/N be finite Galois and [L : N] = p ^ a. Over the fixed field E of a Sylow p-subgroup, [E : N] is prime to p, Gal(M/E) is a p-group, [L E : E] = p ^ a, and L E is the top of a tower of Artin-Schreier steps. No valuation is used. This does not suffice for Target T1.'
+    - name: Singularity.isPGroup_of_forall_orderOf_prime
+      kind: theorem
+      status: proved
+      note: 'A finite group whose elements of prime order all have order p is a p-group, by the theorem of Cauchy.'
+    - name: Singularity.not_dvd_index_ker
+      kind: theorem
+      status: proved
+      note: 'If chi is a homomorphism from a finite group to a group without elements of order p, then p does not divide the index of the kernel of chi.'
+    - name: Singularity.units_eq_one_of_pow_eq_one
+      kind: theorem
+      status: proved
+      note: 'In a field of characteristic p, a unit x with x ^ p = 1 is 1.'
+    - name: Singularity.exists_eigenvector_of_orderOf_eq_prime
+      kind: theorem
+      status: proved
+      note: 'An algebra automorphism of prime order l has an eigenvector whose eigenvalue is a primitive l-th root of unity, if the base field has one and l is a unit in it. The proof uses the resolvents.'
+    - name: Singularity.isPGroup_of_forall_ne_smul
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.1 of the proof of Target T1, the kernel. In characteristic p, with the roots of unity of prime order l different from p in the base, a finite group of automorphisms in which no element moves a nonzero z by such a root of unity is a p-group.'
+    - name: Singularity.finrank_fixedField_ker_coprime
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.1 of the proof of Target T1, the quotient. If chi takes values in a group without elements of order p, the degree of the fixed field of the kernel of chi is prime to p.'
+    - name: Singularity.TamePartAbsorbed
+      kind: definition
+      status: proved
+      note: 'The valuation input of stage A6 of the proof of Target T1: some p-subgroup of Gal(M/N) has its fixed field in N''. It is discharged by the ramification character (Lemma A6.1, I2 and I7), Kummer theory and Hensel''s lemma (Lemmas A6.2 and A6.3). These are not proved.'
+    - name: Singularity.tamePartAbsorbed_of_character
+      kind: theorem
+      status: proved
+      note: 'TamePartAbsorbed from a character of Gal(M/N) whose kernel moves no nonzero element by a root of unity of prime order different from p, and whose kernel has its fixed field in N''.'
+    - name: Singularity.exists_artinSchreier_tower_of_tamePartAbsorbed
+      kind: theorem
+      status: proved
+      note: 'Stage A6 of the proof of Target T1. In characteristic p, from TamePartAbsorbed, M N'' = Omega, [L : N] = p ^ a and [N'' : N] prime to p: Omega/N'' is finite Galois with a p-group, [L N'' : N''] = p ^ a, and L N'' is the top of a tower of Artin-Schreier steps over N''. TamePartAbsorbed is a hypothesis. This does not prove Target T1.'
+    - name: Singularity.artinSchreier_tower_induction_of_tamePartAbsorbed
+      kind: theorem
+      status: proved
+      note: 'The induction along the tower over N'' after the tame base change. TamePartAbsorbed and the passage along one step are hypotheses. This does not prove Target T1.'
+    - name: Singularity.valuation_sub_one_eq_one_of_isPrimitiveRoot
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, a primitive l-th root of unity w with l > 1 and p not dividing l has v(w - 1) = 1. So its residue is not 1.'
+    - name: Singularity.ramificationCharacter
+      kind: definition
+      status: proved
+      note: 'Lemma A6.1 of the proof of Target T1 and Volume 9, Lemma 4.5.16 of the handbook. If each element of Gal(M/N) keeps v and each element of value 1 is congruent to an element of N, then the map that sends s to the class of s(z)/z modulo the principal units is a homomorphism. The product rule uses v(t z) = v(z).'
+    - name: Singularity.mem_ker_ramificationCharacter_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 4.5.16, part 3. An automorphism s is in the kernel of the ramification character if and only if v(s z - z) < v(z) for each z not 0.'
+    - name: Singularity.commutator_mem_ker_ramificationCharacter
+      kind: theorem
+      status: proved
+      note: 'The commutators of Gal(M/N) lie in the kernel of the ramification character, so the quotient by the kernel is abelian.'
+    - name: Singularity.eq_one_of_pow_char_eq_one
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, the target of the ramification character has no elements of order p.'
+    - name: Singularity.isPGroup_ker_ramificationCharacter
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.1 of the proof of Target T1. In characteristic p, if the base contains the roots of unity of prime order l different from p, the kernel of the ramification character is a p-group.'
+    - name: Singularity.finrank_fixedField_ker_ramificationCharacter_coprime
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.1 of the proof of Target T1. In characteristic p, the fixed field of the kernel of the ramification character has degree prime to p over N.'
+    - name: Singularity.mem_span_eigen_of_mem_fixedField
+      kind: theorem
+      status: proved
+      note: 'Kummer theory by resolvents. If G acts on the fixed field E of P through an abelian group of exponent dividing q, and the base has a primitive q-th root of unity with q not 0, then each element of E is a sum of common eigenvectors of a given finite set of automorphisms.'
+    - name: Singularity.fixedField_le_of_kummer
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.1a and Corollary A6.3 of the proof of Target T1. If P contains the commutators and the q-th powers of Gal(M/N), then each element of the fixed field of P is a sum of elements z of the fixed field with z ^ q in N.'
+    - name: Singularity.mem_of_pow_eq_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.2 of the proof of Target T1. Over a henselian valued field with a separably closed residue field, in characteristic p, a q-th root of b with p not dividing q lies in the field if v(b) = v(y) ^ q for some y in the field.'
+    - name: Singularity.exists_valuation_pow_eq_of_monomial
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.2 of the proof of Target T1, the monomial root. If y_i ^ q = x_i and v(b) is a product of powers of the v(x_i), then v(b) = v(y) ^ q for a monomial y in the y_i.'
+    - name: Singularity.tamePartAbsorbed_of_ramificationCharacter
+      kind: theorem
+      status: proved
+      note: 'TamePartAbsorbed from the ramification character, if each z in M with z ^ q in N lies in the base change. Here q is prime to p and a multiple of the index of the kernel.'
+    - name: Singularity.tamePartAbsorbed_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Stage A6 of the proof of Target T1. TamePartAbsorbed from the ramification character and Hensel lemma for q-th roots. The invariance of v, the residue condition, the henselian property of the base change and the divisibility of the values are hypotheses.'
+    - name: Singularity.tamePartAbsorbed_of_henselian_base
+      kind: theorem
+      status: proved
+      note: 'Stage A6 of the proof of Target T1. TamePartAbsorbed as in tamePartAbsorbed_of_henselian, with the invariance of v from a henselian valuation ring of N (valuation_apply_eq_of_henselian). The residue condition, the henselian property of the base change and the divisibility of the values are hypotheses.'
+    - name: Singularity.exists_isPrimitiveRoot_of_isSepClosed
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, an algebra over a separably closed field has a primitive n-th root of unity for each n prime to p.'
+    - name: Singularity.exists_artinSchreier_tower_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Stage A6 of the proof of Target T1. The tower of Artin-Schreier steps over the base change, with TamePartAbsorbed from tamePartAbsorbed_of_henselian. The hypotheses of tamePartAbsorbed_of_henselian remain. This does not prove Target T1.'
     - name: Singularity.finiteDimensional_residueField_and_finrank_le
       kind: theorem
       status: proved
@@ -3997,6 +4717,86 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Steps 3 and 4. The count of tangencies and then the count of triple points reach 0 after finitely many blowups.'
+    - name: Singularity.blowupChart_root_mul
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. In the chart B = R[T]/(uT - v) of the blowup, u t = v.'
+    - name: Singularity.blowupChart_mk_of
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The image of r in B/(t) is the algebra map of r.'
+    - name: Singularity.blowupChart_algebraMap_quot_root
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The element v is 0 in B/(t).'
+    - name: Singularity.blowupChartEval
+      kind: def
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The evaluation from B to R/(v) that sends t to 0.'
+    - name: Singularity.blowupChartEval_root
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The evaluation from B to R/(v) sends t to 0.'
+    - name: Singularity.blowupChartEval_eq_zero_of_mem
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The evaluation from B to R/(v) kills the ideal (t).'
+    - name: Singularity.blowupChart_ofId_eq_zero_of_mem
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The map from R to B/(t) kills the ideal (v).'
+    - name: Singularity.blowupChartQuotEval
+      kind: def
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The map from B/(t) to R/(v) induced by the evaluation at t = 0.'
+    - name: Singularity.blowupChartQuotEval_mk
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The map from B/(t) to R/(v) sends the image of x to the evaluation of x at t = 0.'
+    - name: Singularity.blowupChartQuotRootEquiv
+      kind: def
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The identification of B/(t) with R/(v) as R-algebras.'
+    - name: Singularity.blowupChartQuotRootEquiv_mk_of
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The identification of B/(t) with R/(v) sends the image of r to the image of r.'
+    - name: Singularity.blowupChart_algebraMap_quot_root_surjective
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The map from R to B/(t) is surjective.'
+    - name: Singularity.blowupChart_length_quotient_root_sup
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. The length of B/(t, x) over B is the length of the quotient of R/(v) by the image of x.'
+    - name: Singularity.blowupChart_length_quotient_root_sup_of
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. For b in R the length of B/(t, b) over B is the length of R/(v, b) over R.'
+    - name: Singularity.blowupChart_contact_add_one
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. If R/(v) is a discrete valuation ring with uniformizer u and b = u b2 in B, then the length of B/(t, b2) plus 1 is the length of R/(v, b).'
+    - name: Singularity.blowupChart_exists_mul_of_mem_sq
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. An element of the square of (u, v) is u squared times an element of B.'
+    - name: Singularity.mem_span_sup_maximalIdeal_sq_of_two_le_length
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. If the maximal ideal is (u, v) and the length of A/(v, b) is at least 2, then b is in (v) plus the square of the maximal ideal.'
+    - name: Singularity.isUnit_of_sub_mul_mem_maximalIdeal_sq
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. If b is not in the square of the maximal ideal and b - c v is in it, then c is a unit.'
+    - name: Singularity.exists_isUnit_mul_add_of_two_le_length
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. If the maximal ideal is (u, v), b is not in its square and the length of A/(v, b) is at least 2, then b = c v + q with c a unit and q in the square of the maximal ideal.'
+    - name: Singularity.blowupChart_contact_step
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Step 3. For one pair of components with the same tangent line, the strict transform of b in the chart has contact one less with the strict transform of V(v).'
     - name: Singularity.length_quotient_eq_sum_choose_add
       kind: theorem
       status: proved
@@ -4085,6 +4885,86 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 8, Proposition 2.4.3 of the handbook, the cover. The chart t2 is the chart P[I/t2] of idealChart.'
+    - name: Singularity.Algebra.reesGrade
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The part of degree n of the Rees algebra, the monomials b t^n with b in I^n.'
+    - name: Singularity.Algebra.mem_reesGrade
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. An element of the Rees algebra has degree n if it is a monomial of degree n.'
+    - name: Singularity.Algebra.monomial_mem_reesGrade
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The element b t^n with b in I^n has degree n.'
+    - name: Singularity.Algebra.algebraMap_mem_reesGrade_zero
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The elements of A have degree 0 in the Rees algebra.'
+    - name: Singularity.Algebra.reesGrade_gradedMonoid
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The parts of the Rees algebra are compatible with the product.'
+    - name: Singularity.Algebra.reesGrade_isInternal
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The Rees algebra is the direct sum of its parts I^n t^n.'
+    - name: Singularity.Algebra.reesGrade_gradedRing
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The Rees algebra is a graded ring.'
+    - name: Singularity.Algebra.reesDegOne
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The element x t of degree 1 of the Rees algebra, for x in I.'
+    - name: Singularity.Algebra.reesEval
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The map from the Rees algebra to A_x that sends a t^n to a/x^n.'
+    - name: Singularity.Algebra.reesLift
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The extension of reesEval to the localization of the Rees algebra at x t.'
+    - name: Singularity.Algebra.reesAwayToLoc
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The map from the degree 0 part of the localization at x t to A_x.'
+    - name: Singularity.Algebra.reesAwayToLoc_injective
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The map from the degree 0 part of the localization at x t to A_x is injective.'
+    - name: Singularity.Algebra.algebraMap_mul_invSelf_pow_mem_idealChart
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. For b in I^n the fraction b/x^n is in the chart A[I/x].'
+    - name: Singularity.Algebra.reesAwayToLoc_mem
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The image of the degree 0 part of the localization at x t lies in the chart A[I/x].'
+    - name: Singularity.Algebra.exists_reesAwayToLoc_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. Each element of the chart A[I/x] comes from the degree 0 part of the localization at x t.'
+    - name: Singularity.Algebra.reesAwayEquivIdealChart
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. For x in I the degree 0 part of the localization of the Rees algebra at x t is isomorphic to the chart A[I/x].'
+    - name: Singularity.Algebra.reesAwayEquivIdealChart_mk_of_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The isomorphism sends the fraction b t^n over (x t)^n to b/x^n.'
+    - name: Singularity.Algebra.reesAwayEquivIdealChart_fromZeroRingHom
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The isomorphism is compatible with the maps from A.'
+    - name: Singularity.Algebra.nodeBlowupX_mem_center
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The variables u, v, t1, t2 are in the ideal I of the node.'
+    - name: Singularity.Algebra.nodeBlowupAwayEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. For x one of u, v, t1, t2 the degree 0 part of the localization of the Rees algebra at x t is isomorphic to the chart P[I/x].'
     - name: Singularity.Scheme.exists_isCenter_of_isCenterAlong
       kind: theorem
       status: proved
@@ -6373,6 +7253,74 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Theorem 3.1.2 of the handbook (the fundamental inequality) for several distinct extensions with archimedean value groups.'
+    - name: Singularity.ValuationSubring.dominatedSubring
+      kind: def
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. The subring of the elements whose value at B is at most the value at B of an element of A.'
+    - name: Singularity.ValuationSubring.mem_dominatedSubring
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. Membership in the dominated subring.'
+    - name: Singularity.ValuationSubring.exists_mem_valuation_le_of_sup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. For independent valuation rings A and B, the values at B of the elements of A are not bounded.'
+    - name: Singularity.ValuationSubring.exists_valuation_lt_one_lt_valuation_of_sup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. For two incomparable independent valuation rings there is an element that is small at A and larger than a given bound at B.'
+    - name: Singularity.ValuationSubring.exists_one_le_valuation_one_add
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. A step of the induction of the approximation with bounds.'
+    - name: Singularity.ValuationSubring.exists_valuation_lt_one_forall_lt_valuation
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. One element is small at A and larger than given bounds at finitely many rings, if this holds for each ring alone.'
+    - name: Singularity.ValuationSubring.exists_valuation_eq_one_forall_valuation_lt_of_sup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. The elements u_l for pairwise incomparable and independent valuation rings, in each rank.'
+    - name: Singularity.ValuationSubring.sup_eq_top_of_mulArchimedean
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. Incomparable valuation rings with an archimedean value group are independent.'
+    - name: Singularity.ValuationSubring.exists_valuation_eq_one_forall_valuation_mul_lt_of_sup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. The elements u_l for pairwise independent distinct extensions, in each rank.'
+    - name: Singularity.ValuationSubring.sum_card_quotient_mul_finrank_residueField_le_finrank_of_sup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook (the fundamental inequality) for several distinct extensions that are pairwise independent, in each rank.'
+    - name: Singularity.ValuationSubring.residueFieldComapMap
+      kind: definition
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. The map from the residue field of W meet K to the residue field of W.'
+    - name: Singularity.ValuationSubring.residueFieldComapMap_residue_mem_reductionOfLE_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. For O in W and a in W meet K, the residue of a is in the image of O if and only if a is in O.'
+    - name: Singularity.ValuationSubring.comap_residueFieldComapMap_reductionOfLE
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. The image of O in the residue field of W meets the residue field of W meet K in the image of O meet K.'
+    - name: Singularity.ValuationSubring.reductionSubgroup
+      kind: definition
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. The part of a subgroup of the value group of O in the value group of the image of O in the residue field of W.'
+    - name: Singularity.ValuationSubring.index_eq_index_reductionSubgroup_mul_index_map
+      kind: theorem
+      status: proved
+      note: 'Volume 3, proof of Theorem 3.1.2 of the handbook. The ramification index is multiplicative through a common overring W.'
+    - name: Singularity.ValuationSubring.sum_card_quotient_mul_finrank_residueField_le_finrank_of_sup_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook (the fundamental inequality) for several distinct extensions in one valuation ring W with pairwise join W, in each rank.'
+    - name: Singularity.ValuationSubring.sum_card_quotient_mul_finrank_residueField_le_finrank_of_fin_two
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook (the fundamental inequality) for two distinct extensions, in each rank.'
     - name: Singularity.ZariskiRiemann.mem_closure_singleton_iff
       kind: theorem
       status: proved
@@ -6417,6 +7365,38 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Lemma 2.3.2, part 1 of the handbook. The value group of the coarsening along a convex subgroup H is isomorphic to the quotient by H.'
+    - name: Singularity.ValuationSubring.reductionOfLE
+      kind: definition
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. The image of a valuation ring O inside W in the residue field of W is a valuation ring.'
+    - name: Singularity.ValuationSubring.residue_mem_reductionOfLE_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. An element of W has its residue in the image of O if and only if it is in O.'
+    - name: Singularity.ValuationSubring.liftResidue
+      kind: definition
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. The valuation ring of L inside W that belongs to a valuation ring of the residue field of W.'
+    - name: Singularity.ValuationSubring.orderIsoReductionOfLE
+      kind: definition
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. The valuation rings of L inside W correspond to the valuation rings of the residue field of W.'
+    - name: Singularity.ValuationSubring.residue_mem_nonunits_reductionOfLE_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. The maximal ideal of the image of O is the image of the maximal ideal of O.'
+    - name: Singularity.ValuationSubring.residueFieldEquivReductionOfLE
+      kind: definition
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. The residue field of O is isomorphic to the residue field of its image in the residue field of W.'
+    - name: Singularity.ValuationSubring.valueGroupReductionOfLEEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. The value group of the image of O is isomorphic to the kernel of the map to the value group of W.'
+    - name: Singularity.nonempty_mulEquiv_valueGroup_reductionOfLE_coarsening
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. For the coarsening along a convex subgroup H, the value group of the image of V in the residue field is isomorphic to H.'
     - name: Singularity.not_exists_center_inftyValuation_polynomial
       kind: theorem
       status: proved
@@ -8369,6 +9349,7 @@ status:
       kind: definition
       status: proved
       note: 'Part of the proof of Target T1 (input I1, as a hypothesis). The universal property of the henselization H of F inside Omega: F <= H, H is henselian, and H is in each henselian field that contains F. The henselization is constructed in Singularity.henselization.'
+      note: 'Part of the proof of Target T1 (input I1, as a hypothesis). The universal property of the henselization H of F inside Omega: F <= H, H is henselian, and H is in each henselian field that contains F. The henselization is not constructed.'
     - name: Singularity.IsHenselizationIn.unique
       kind: theorem
       status: proved
@@ -8405,6 +9386,7 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1 (kernel 14). If moreover N(theta) is henselian, then N(theta) is the henselization of K(theta). Singularity.sup_eq_of_dominantIndex_one removes this hypothesis.'
+      note: 'Part of the proof of Target T1 (kernel 14). If moreover N(theta) is henselian, then N(theta) is the henselization of K(theta). That a finite extension of a henselian field is henselian is not proved.'
     - name: Singularity.eq_of_isHenselianIn_sup_of_artinSchreier
       kind: theorem
       status: proved
@@ -9681,3 +10663,83 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 3.67.5, part 4, of the handbook, in topological form, the form of Lemma 3.26.8."
+    - name: Singularity.TargetT.LocalMonomializationInDim
+      kind: statement
+      status: open
+      note: 'Volume 9, Lemma 3.21.2 and Section 3.69 of the handbook, the local form of Emb(P^n). Along a valuation of k(x_1, ..., x_n), a nonzero element is a unit times a monomial in a regular system of parameters of the local ring at the center on an affine model. This is a definition of a proposition, not an axiom. It is open for n equal to 4.'
+    - name: Singularity.TargetT.AlbaneseBoundInDim
+      kind: statement
+      status: known
+      note: 'Volume 9, Hypothesis 3.21.3 of the handbook, the theorem of Albanese. A function field of transcendence degree n has a complete normal model whose closed points have multiplicity at most n factorial. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.TargetT.ReductionParametersInDim
+      kind: statement
+      status: known
+      note: 'Cutkosky, Theorem 4.1, and Zariski and Samuel, VIII.10, Theorem 22. A noetherian local ring of dimension n with an infinite residue field has a system of parameters whose ideal has the multiplicity of the maximal ideal. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.TargetT.AbhyankarLemmaInDim
+      kind: statement
+      status: known
+      note: 'Volume 9, Hypothesis 3.21.4 of the handbook, in the form that Step 4 of the proof of Theorem 3.21.7 uses. Over the fraction field of k[[y_1, ..., y_n]], an extension of degree less than p generated by an integral element whose power basis has discriminant a unit times a monomial is trivial, or contains an element s outside the base with s^q a monomial for a prime q different from p. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.TargetT.ResolutionAlgClosedInDim
+      kind: statement
+      status: open
+      note: 'Resolution of varieties of dimension at most n over algebraically closed fields of characteristic p. This is a definition of a proposition, not an axiom. It is open for n at least 4.'
+    - name: Singularity.TargetT.PatchingZariskiInDim
+      kind: statement
+      status: open
+      note: 'Volume 9, Conjecture 3.21.8 of the handbook. Weak local uniformization in dimension n gives resolution of varieties of dimension at most n over algebraically closed fields. This is a definition of a proposition, not an axiom. It is open for n equal to 4.'
+    - name: Singularity.TargetT.JungLocalUniformizationFour
+      kind: statement
+      status: known
+      note: 'Volume 9, Theorem 3.21.7 of the handbook, Cutkosky, Theorem 14.4, in dimension 4. For p > 24, the reduction parameters, the bound of Albanese, the lemma of Abhyankar and the local form of Emb(P^4) give weak local uniformization in dimension 4. The handbook proves it from cited theorems (Section 3.69 lists them). This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.TargetT.resolutionAlgClosedInDim_of_resolutionInDim
+      kind: theorem
+      status: proved
+      note: 'Resolution over all fields of characteristic p gives resolution over the algebraically closed ones.'
+    - name: Singularity.TargetT.resolution_of_jung_four
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Corollary 3.21.9 of the handbook. Theorem 3.21.7, its inputs and the patching statement of Conjecture 3.21.8 give resolution of 4-folds over algebraically closed fields of characteristic p > 24. All inputs are explicit hypotheses that the library does not prove.'
+    - name: Singularity.TargetT.regularModification_of_jung_four
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Theorem 3.21.7 with Theorem 3.24.4 of the handbook. The inputs of Theorem 3.21.7 and the fundamental theorem in dimension 4 give a regular modification of each integral variety of dimension 4 for p > 24. All inputs are explicit hypotheses.'
+    - name: Singularity.TargetT.choose_single_one_add
+      kind: theorem
+      status: proved
+      note: 'The binomial coefficient of e_j + alpha over alpha is alpha_j + 1.'
+    - name: Singularity.TargetT.coeff_single_hasseDeriv
+      kind: theorem
+      status: proved
+      note: 'The coefficient of x_j in the Hasse derivative of index alpha of F is (alpha_j + 1) times the coefficient of x^(alpha + e_j) in F.'
+    - name: Singularity.TargetT.exists_linear_coeff_ne_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 3.21.13 of the handbook for one form over a domain of characteristic p. Some Hasse derivative of order e - 1 of a form F of degree e has a nonzero linear part if and only if F is not a polynomial in the p-th powers of the variables.'
+    - name: Singularity.TargetT.exists_linear_coeff_ne_zero_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 3.21.13 of the handbook, the case where p does not divide e.'
+    - name: Singularity.TargetT.example_3_21_14_identity
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Example 3.21.14 of the handbook, the identity of the example, in each commutative ring.'
+    - name: Singularity.TargetT.hermitian_pow_identity
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Example 3.21.10 of the handbook. In characteristic p, with q = p^m, (a + t b)^(q + 1) = (a^q + t^q b^q)(a + t b).'
+    - name: Singularity.TargetT.hermitian_sum_identity
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Example 3.21.10 of the handbook. The expansion of the Hermitian form along a line in characteristic p.'
+    - name: Singularity.TargetT.exists_minimal_subset
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 3.69.2 of the handbook, the choice of a minimal set T with a sum of remainders at least e.'
+    - name: Singularity.TargetT.prod_pow_blowup
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 3.69.2 of the handbook, the monomial in the chart of y_j of the blowup of the ideal of the y_i with i in T.'
+    - name: Singularity.TargetT.remainder_sum_lt
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 3.69.2 of the handbook (Cutkosky, Lemma 14.3). The sum of the remainders modulo e of the exponents goes down after the blowup along a minimal set.'
