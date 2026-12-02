@@ -64,7 +64,7 @@ universe u
 /-- **The base is algebraically maximal** (Volume 5, Corollary 4.5.6 of the handbook). The hypothesis `BaseAlgebraicallyMaximal p r` holds. It is `Singularity.isAlgebraicallyMaximalIn_henselization_of_isT1Setting`. -/
 theorem baseAlgebraicallyMaximal_holds (p r : ℕ) : BaseAlgebraicallyMaximal.{u} p r := by
   intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hp hS z hz hfree
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   exact isAlgebraicallyMaximalIn_henselization_of_isT1Setting p hS hz hfree
 
 /-! ### Case 2 from kernel 12 -/
@@ -97,18 +97,23 @@ theorem false_of_le_one {k Ω : Type*} [Field k] [IsAlgClosed k] {p : ℕ} [Char
     (hle : ∀ j ∈ Finset.Icc 1 g.natDegree,
       W.valuation (aeval θ₀ (hasseDeriv j g)) * W.valuation ϖ ^ j ≤ 1) :
     False := by
-  subst hBdef
+  -- Lemma 4.2.30 (2) over `B`.
+  have h4230 : ∀ c ∈ L, ∀ b : B, 1 ≤ W.valuation ((θ - c) ^ p - (θ - c) - algebraMap B Ω b) := by
+    subst hBdef
+    exact fun c hc b => one_le_valuation_sub_of_isAlgebraicallyMaximalIn hM hC hD hc b
   -- The characteristic.
   have hp : p.Prime := prime_of_isDefectStep hD
   have : Fact p.Prime := ⟨hp⟩
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
-  set B := henselization W.valuation (adjoin k (Set.range z)) with hB
   have : CharP B p := charP_of_injective_algebraMap (algebraMap k B).injective p
   have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
   have hz0 : ∀ i, z i ≠ 0 := fun i => hC.algebraicIndependent.ne_zero (some i)
   -- The fields and the valuations.
-  have hBL : B ≤ L := base_le_of_isCoordinate hC
-  have hzB : ∀ i, z i ∈ B := fun i => mem_base i
+  have hBL : B ≤ L := hBdef ▸ base_le_of_isCoordinate hC
+  have hzB : ∀ i, z i ∈ B := fun i => hBdef ▸ mem_base i
+  have hvalC := hC.value
+  have hresC := hC.residue
+  rw [hBdef] at hvalC hresC
   let : Algebra B L := (inclusion hBL).toRingHom.toAlgebra
   have : IsScalarTower B L Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
   let wN : Valuation L W.ValueGroup := W.valuation.comap (algebraMap L Ω)
@@ -136,14 +141,14 @@ theorem false_of_le_one {k Ω : Type*} [Field k] [IsAlgClosed k] {p : ℕ} [Char
     ring
   -- The graded `p`-basis of `B` and the immediate extension `L/B`.
   have hB : GradedPBasis v p fun a : Fin r → Fin p => ∏ i, zB i ^ (a i : ℕ) :=
-    gradedPBasis_henselization rfl hz hz0
+    gradedPBasis_henselization hBdef hz hz0
       (hC.algebraicIndependent.comp _ (Option.some_injective _)) h1 (fun _ => rfl) v
       fun _ _ => Iff.rfl
   have hL : ImmediateOver v wN := by
     refine immediateOver_of_values wN (fun _ _ => Iff.rfl) (fun u hu => ?_) fun u hu => ?_
-    · obtain ⟨b, hb, h⟩ := hC.value u u.2 fun h0 => hu (Subtype.ext h0)
+    · obtain ⟨b, hb, h⟩ := hvalC u u.2 fun h0 => hu (Subtype.ext h0)
       exact ⟨⟨b, hb⟩, h⟩
-    · obtain ⟨b, hb, h⟩ := hC.residue u u.2 hu
+    · obtain ⟨b, hb, h⟩ := hresC u u.2 hu
       exact ⟨⟨b, hb⟩, h⟩
   -- The greatest lower bound and Lemma 4.2.30 (2).
   have hglb' : IsGLB (Set.range fun a : B => W.valuation (algebraMap L Ω tL - algebraMap B Ω a))
@@ -152,7 +157,7 @@ theorem false_of_le_one {k Ω : Type*} [Field k] [IsAlgClosed k] {p : ℕ} [Char
     hglb'.1 (Set.mem_range_self a)
   have hA36 : ∀ s : L, ∀ b : B, 1 ≤ wN (zL - (s ^ p - s) - algebraMap B L b) := by
     intro s b
-    have h := one_le_valuation_sub_of_isAlgebraicallyMaximalIn hM hC hD s.2 b
+    have h := h4230 s s.2 b
     rw [hAS] at h
     exact h
   -- Sub-case 2b for the representatives over `L`.
@@ -168,8 +173,15 @@ theorem false_of_le_one {k Ω : Type*} [Field k] [IsAlgClosed k] {p : ℕ} [Char
         endpointWeight W.valuation (algebraMap L Ω tL) ℓ (f₀.map (algebraMap B Ω)) j := by
       intro j
       rw [← endpointWeight_map hNM, Polynomial.map_map, ← IsScalarTower.algebraMap_eq]
-    have hpow := hT.exists_pow_of_top hp hℓ0 hℓ f₀ hJ (fun j hj => by rw [← hwΩ]; exact hf1 j hj)
-      (by rw [← hwΩ]; exact hJ1)
+    have hpow := hT.exists_pow_of_top hp hℓ0 hℓ f₀ hJ
+      (fun j hj => by
+        have h := hf1 j hj
+        rw [hwΩ] at h
+        exact h)
+      (by
+        have h := hJ1
+        rw [hwΩ] at h
+        exact h)
     obtain ⟨b, hb, hbv⟩ := h2b s s.2 f₀ hs' J hJ hpow
       (fun j hj => by rw [← hw]; exact hf1 j hj) (by rw [← hw]; exact hJ1)
       (fun j hj => by rw [← hw]; exact hJ2 j hj)
@@ -195,7 +207,7 @@ theorem false_of_le_one {k Ω : Type*} [Field k] [IsAlgClosed k] {p : ℕ} [Char
     by_cases hjd : j ≤ g.natDegree
     · exact hle j (Finset.mem_Icc.2 ⟨hj, hjd⟩)
     · rw [hasseDeriv_eq_zero_of_lt_natDegree g j (not_le.1 hjd), map_zero, map_zero, zero_mul]
-      exact zero_le'
+      exact zero_le
   -- Kernel 12 and the contradiction.
   obtain ⟨y₀, hy₀⟩ := (exists_isLinearlyDominant_artinSchreierRep_map_iff hB hL hNM hT hℓ0 hglb'
     hA36 hgRep hg1).1 (exists_isLinearlyDominant_of_zeroDistance hB hL hℓ0 Z hgRep hg1)
