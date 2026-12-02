@@ -572,6 +572,7 @@ import Singularity.Valuation.T1DominanceOffCases
 import Singularity.Valuation.T1CaseOne
 import Singularity.Valuation.T1SubCaseTwoB
 import Singularity.Valuation.T1Final
+import Singularity.Valuation.T1CaseOneIrrational
 import Singularity.Valuation.T2TieObstruction
 import Singularity.Valuation.T2UnionBase
 import Singularity.Valuation.T2CoherentMonomials
@@ -584,9 +585,13 @@ import Singularity.Valuation.T2Dominance
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
+import Singularity.Valuation.T2ChainM
 import Singularity.Valuation.T2SupportSequence
 import Singularity.Valuation.T2TieOddDistance
 import Singularity.Valuation.T2RationalSubfield
+import Singularity.Valuation.T2TameDescent
+import Singularity.Valuation.T2SupportFiniteIndex
 import Singularity.Valuation.T2MonomialSection
 import Singularity.Valuation.T2PBasis
+import Singularity.Valuation.T2CompleteChoice
 import Singularity.Valuation.OpenCaseRankOne
