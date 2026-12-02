@@ -11890,6 +11890,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 3.55.5, part 2 of the handbook. If B is a finite p-basis of a finitely generated extension K/k, then the differentials of K over k(B) are zero, so K/k(B) is finite and separable.'
+    - name: Singularity.T1PBasisExists.isPIndependent_image_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.4 of the handbook, over a perfect field k. If the values of the monomials x^e with 0 <= e_i < p are in different classes modulo the p-th powers, then x_1, ..., x_r are p-independent over k.'
     - name: Singularity.T1PBasisExists.isPIndependent_image
       kind: theorem
       status: proved
@@ -12823,6 +12827,30 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 3.55.10, part 3, of the handbook, in valued field form, for Target T2. Over a henselian valuation ring with a separably closed residue field, a d-th root y of a in K with d prime to p and v(a) = v(z)^d lies in K. This is the step on the monomials of kernel K1; K1 is not proved.'
+    - name: Singularity.CoherentMonomials.exists_isMonomialSection_of_forall_nsmul_mem
+      kind: theorem
+      status: proved
+      note: 'Research notes, stage T2.2, Theorem B3, for Target T2. A coherent system of monomials on a subgroup Lambda extends to a larger subgroup G if each element of G has a multiple N a in Lambda with N > 0 and the units of value 1 have the roots of each order that divides N.'
+    - name: Singularity.T2MonomialSection.exists_valueGroup_monoidHom
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 5.4 of the handbook, for Target T2. If W lies over V, then w(a) = iota(v(a)) for an injective homomorphism iota of the value groups.'
+    - name: Singularity.T2MonomialSection.exists_pow_eq_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.1 of the handbook with the henselian property, for Target T2. Each element of value 1 of the henselization K^h has a d-th root in K^h for each d that is not zero in k.'
+    - name: Singularity.T2MonomialSection.monomialSection_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.11 of the handbook, for Target T2. The hypothesis MonomialSection holds: there is phi from the value group to the units of Omega with v(phi g) = g, phi(g_i) = x_i and phi(g) in K^h.'
+    - name: Singularity.T2PBasis.prod_valuation_pow_ne_pow
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.6 of the handbook, for Target T2. If the values g_i of x_i are independent modulo p, then the value of x^d with 0 <= d_i < p and d nonzero is not a p-th power of a value.'
+    - name: Singularity.T2PBasis.pBasisExists_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 3.55.7, part 1 of the handbook, for Target T2. The hypothesis PBasisExists holds: for values of x independent modulo p there is t with x, t algebraically independent over k and K/k(x, t) separable.'
     - name: Singularity.UnionLevels.IsDefectlessIn
       kind: definition
       status: proved
@@ -12902,7 +12930,7 @@ status:
     - name: Singularity.T2Assembly.T2Hypotheses
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. Lemma 5.4.3 (Perturbation) is proved for a prime p in T2UnionPerturbation. The others are not proved.'
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. Lemma 5.4.3 (Perturbation) is proved for a prime p in T2UnionPerturbation. Proposition 3.55.7 part 1 (B1) is proved in T2PBasis. Lemma 3.55.11 (B2) is proved in T2MonomialSection. The others are not proved.'
     - name: Singularity.T2Assembly.exists_valuation_sub_lt
       kind: theorem
       status: proved

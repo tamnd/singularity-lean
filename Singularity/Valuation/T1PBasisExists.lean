@@ -19,7 +19,7 @@ Let `k` be an algebraically closed field, let `K/k` be a function field of trans
 The proof follows the handbook (Volume 9, Lemmas 3.55.4 and 3.55.5, and Proposition 3.55.7).
 
 1. The values of `x` are linearly independent over `ℤ`, and the residue field is `k`. So `x_1, ..., x_r` are algebraically independent over `k` (`Singularity.algebraicIndependent_sumElim_of_laurentMonomial`). In particular `x` is injective.
-2. Let `p` be prime. The values of the monomials `x^e` with `0 ≤ e_i < p` are in different classes modulo `p Γ`. So the monomials `x^e` are linearly independent over `K^p` (Lemma 3.55.4, `Singularity.eq_zero_of_sum_pow_mul_monomial_eq_zero_of_free`). Since `k` is perfect, `k K^p = K^p`. So the set of the `x_i` is `p`-independent over `k` (`isPIndependent_image`).
+2. Let `p` be prime. The values of the monomials `x^e` with `0 ≤ e_i < p` are in different classes modulo `p Γ`. So the monomials `x^e` are linearly independent over `K^p` (Lemma 3.55.4, `Singularity.eq_zero_of_sum_pow_mul_prod_pow_eq_zero`). Since `k` is perfect, `k K^p = K^p`. So the set of the `x_i` is `p`-independent over `k` (`isPIndependent_image_of_valuation`, `isPIndependent_image`).
 3. The field `K` has a `p`-basis over `k` with `r + 1` elements (`Singularity.Algebra.exists_isPBasis_of_perfectField`). So `[K : K^p]` is finite, the set of the `x_i` is in a `p`-basis `B` (`Singularity.Algebra.IsPIndependent.exists_isPBasis_superset`), and `B` has `r + 1` elements (`Singularity.Algebra.IsPBasis.card_eq`). This is Lemma 3.55.5, parts 1 and 3.
 4. Let `B` be a `p`-basis of `K` over `k`, and let `E = k(B)`. The `db` for `b ∈ B` span `Ω_{K/k}` (`Singularity.Algebra.span_D_pBasis`). They map to `0` in `Ω_{K/E}`, and the map `Ω_{K/k} → Ω_{K/E}` is onto. So `Ω_{K/E} = 0`, and `K/E` is formally unramified. The extension `K/E` is finitely generated, so it is finite and separable (`Algebra.FormallyUnramified.isSeparable`). This is Lemma 3.55.5, part 2 (`isSeparable_adjoin_of_isPBasis`).
 5. The set `B` is the set of the `x_i` and one more element `t`. The field `K` is algebraic over `k(x, t)`, and `r + 1` is the transcendence degree. So `x, t` are algebraically independent (`exists_option_elim_of_finset`).
@@ -28,6 +28,7 @@ The proof follows the handbook (Volume 9, Lemmas 3.55.4 and 3.55.5, and Proposit
 ## Main results
 
 * `Singularity.T1PBasisExists.isSeparable_adjoin_of_isPBasis`: a finite `p`-basis `B` of a finitely generated extension `K/k` gives a separable algebraic extension `K/k(B)`.
+* `Singularity.T1PBasisExists.isPIndependent_image_of_valuation`: Lemma 3.55.4. If the values of the monomials `x^e` with `0 ≤ e_i < p` are in different classes modulo the `p`-th powers, then the `x_i` are `p`-independent over a perfect field `k`.
 * `Singularity.T1PBasisExists.isPIndependent_image`: Lemma 3.55.4 for a basis of values. The `x_i` are `p`-independent over a perfect field `k`.
 * `Singularity.T1PBasisExists.exists_isPBasis_superset_of_perfectField`: Lemma 3.55.5, parts 1 and 3. A finite `p`-independent set is in a `p`-basis with `trdeg_k K` elements.
 * `Singularity.T1PBasisExists.pBasisExists_holds`: the hypothesis `PBasisExists p r` holds for each `p` and `r`.
@@ -111,6 +112,49 @@ theorem valuation_laurentMonomial (v : Valuation K Γ₀) (x : Fin r → K) (a :
     v (laurentMonomial x a) = ∏ i, v (x i) ^ a i := by
   simp only [laurentMonomial, map_prod, map_zpow₀]
 
+/-- **Lemma 3.55.4** (Volume 9 of the handbook). Let `k` be perfect of characteristic `p`. Let `x_1, ..., x_r` be nonzero and injective, and let the values of the monomials `x^e` with `0 ≤ e_i < p` be in different classes modulo the `p`-th powers of the values. Then the set of the `x_i` is `p`-independent over `k`. A relation `∑_e φ_e^p x^e = 0` has each `φ_e = 0` (`Singularity.eq_zero_of_sum_pow_mul_prod_pow_eq_zero`), and `k K^p = K^p`. -/
+theorem isPIndependent_image_of_valuation [Fact p.Prime] [CharP k p] [PerfectRing k p] [CharP K p]
+    [DecidableEq K] (v : Valuation K Γ₀) {x : Fin r → K} (hx0 : ∀ i, x i ≠ 0)
+    (hxp : ∀ e e' : Fin r → Fin p, e ≠ e' → ∀ c : K, c ≠ 0 →
+      ∏ i, v (x i) ^ (e i : ℕ) ≠ v c ^ p * ∏ i, v (x i) ^ (e' i : ℕ))
+    (hinj : Function.Injective x) :
+    Singularity.Algebra.IsPIndependent k p (Finset.univ.image x) := by
+  -- The monomials `x^β` are linearly independent over `k K^p = K^p`.
+  have hw : LinearIndependent (Singularity.Algebra.pSubring (K := K) k p)
+      (fun β : Fin r → Fin p => ∏ i, x i ^ (β i : ℕ)) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg β
+    have hmem : ∀ γ, ((g γ : Singularity.Algebra.pSubring (K := K) k p) : K) ∈
+        (frobenius K p).range := fun γ => by
+      rw [← Singularity.Algebra.pSubring_eq_frobenius_range (k := k)]
+      exact (g γ).2
+    choose φ hφ using fun γ => RingHom.mem_range.mp (hmem γ)
+    have hsum : ∑ γ, φ γ ^ p * ∏ i, x i ^ (γ i : ℕ) = 0 := by
+      rw [← hg]
+      refine Finset.sum_congr rfl fun γ _ => ?_
+      rw [Subring.smul_def, smul_eq_mul, ← hφ γ, frobenius_def]
+    have h := eq_zero_of_sum_pow_mul_prod_pow_eq_zero v
+      (fun i => (Valuation.ne_zero_iff v).mpr (hx0 i)) hxp hsum β
+    apply Subtype.ext
+    rw [← hφ β, frobenius_def, h, zero_pow (NeZero.ne p)]
+    rfl
+  -- Transport along the bijection `Fin r ≃ {x_1, ..., x_r}`.
+  set S := Finset.univ.image x
+  let e : Fin r ≃ S := Equiv.ofBijective (fun i => ⟨x i, Finset.mem_image_of_mem x (Finset.mem_univ i)⟩)
+    ⟨fun i j h => hinj (congrArg Subtype.val h), fun b => by
+      obtain ⟨i, -, hi⟩ := Finset.mem_image.mp b.2
+      exact ⟨i, Subtype.ext hi⟩⟩
+  have hcomp : Singularity.Algebra.pMonomial (p := p) S =
+      (fun β : Fin r → Fin p => ∏ i, x i ^ (β i : ℕ)) ∘ fun α => α ∘ e := by
+    funext α
+    simp only [Singularity.Algebra.pMonomial, Function.comp_apply]
+    exact (Fintype.prod_equiv e _ _ fun i => rfl).symm
+  unfold Singularity.Algebra.IsPIndependent
+  rw [hcomp]
+  refine hw.comp _ fun α α' h => funext fun b => ?_
+  have := congrFun h (e.symm b)
+  simpa using this
+
 /-- **Lemma 3.55.4 for a basis of values** (Volume 9 of the handbook). Let `k` be perfect of characteristic `p`. Let `x_1, ..., x_r` be nonzero and injective, let the values of the Laurent monomials `x^a` with `a ≠ 0` not be `1`, and let each value be the value of a Laurent monomial. Then the set of the `x_i` is `p`-independent over `k`. The values of `x^e φ^p` with `0 ≤ e_i < p` are in different classes modulo `p Γ`, so a relation `∑_e φ_e^p x^e = 0` has each `φ_e = 0`. -/
 theorem isPIndependent_image [Fact p.Prime] [CharP k p] [PerfectRing k p] [CharP K p]
     [DecidableEq K] (v : Valuation K Γ₀) {x : Fin r → K} (hx0 : ∀ i, x i ≠ 0)
@@ -131,40 +175,8 @@ theorem isPIndependent_image [Fact p.Prime] [CharP k p] [PerfectRing k p] [CharP
       rw [Finset.prod_div_distrib, h, div_self]
       exact Finset.prod_ne_zero_iff.mpr fun i _ => zpow_ne_zero _ (hne i)
     exact sub_eq_zero.mp (hind _ h1)
-  -- The monomials `x^β` are linearly independent over `k K^p = K^p`.
-  have hw : LinearIndependent (Singularity.Algebra.pSubring (K := K) k p)
-      (fun β : Fin r → Fin p => ∏ i, x i ^ (β i : ℕ)) := by
-    rw [Fintype.linearIndependent_iff]
-    intro g hg β
-    have hmem : ∀ γ, ((g γ : Singularity.Algebra.pSubring (K := K) k p) : K) ∈
-        (frobenius K p).range := fun γ => by
-      rw [← Singularity.Algebra.pSubring_eq_frobenius_range (k := k)]
-      exact (g γ).2
-    choose φ hφ using fun γ => RingHom.mem_range.mp (hmem γ)
-    have hsum : ∑ γ, φ γ ^ p * ∏ i, x i ^ (γ i : ℕ) = 0 := by
-      rw [← hg]
-      refine Finset.sum_congr rfl fun γ _ => ?_
-      rw [Subring.smul_def, smul_eq_mul, ← hφ γ, frobenius_def]
-    have h := eq_zero_of_sum_pow_mul_monomial_eq_zero_of_free v x hx0 hgen hfree hsum β
-    apply Subtype.ext
-    rw [← hφ β, frobenius_def, h, zero_pow (NeZero.ne p)]
-    rfl
-  -- Transport along the bijection `Fin r ≃ {x_1, ..., x_r}`.
-  set S := Finset.univ.image x
-  let e : Fin r ≃ S := Equiv.ofBijective (fun i => ⟨x i, Finset.mem_image_of_mem x (Finset.mem_univ i)⟩)
-    ⟨fun i j h => hinj (congrArg Subtype.val h), fun b => by
-      obtain ⟨i, -, hi⟩ := Finset.mem_image.mp b.2
-      exact ⟨i, Subtype.ext hi⟩⟩
-  have hcomp : Singularity.Algebra.pMonomial (p := p) S =
-      (fun β : Fin r → Fin p => ∏ i, x i ^ (β i : ℕ)) ∘ fun α => α ∘ e := by
-    funext α
-    simp only [Singularity.Algebra.pMonomial, Function.comp_apply]
-    exact (Fintype.prod_equiv e _ _ fun i => rfl).symm
-  unfold Singularity.Algebra.IsPIndependent
-  rw [hcomp]
-  refine hw.comp _ fun α α' h => funext fun b => ?_
-  have := congrFun h (e.symm b)
-  simpa using this
+  exact isPIndependent_image_of_valuation v hx0
+    (prod_valuation_pow_ne_pow_mul_prod_of_free v x hx0 hgen hfree) hinj
 
 end Values
 
