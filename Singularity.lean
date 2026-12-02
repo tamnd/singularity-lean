@@ -13,6 +13,7 @@ import Singularity.Algebra.MonomialParameter
 import Singularity.Alteration.NodeBlowup
 import Singularity.Algebra.ReesAwayChart
 import Singularity.Algebra.ReesAwayOverlap
+import Singularity.Algebra.ReesAwayCocycle
 import Singularity.Algebra.SurfaceRegularExamples
 import Singularity.Algebra.CofinalChains
 import Singularity.Algebra.FrobeniusLocalization
