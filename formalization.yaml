@@ -11350,3 +11350,27 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 4.4.4 of the handbook, in the form of kernel 13. The named hypotheses H1 to H6 give DominanceAtValue. The hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.exists_valuation_pow_lt_of_ringKrullDim_eq_one
+      kind: theorem
+      status: proved
+      note: 'Volume III, Lemma 1.2.6 of the handbook, in the form for elements. A valuation ring of dimension 1 has an archimedean value group: if v(a) < 1 and b is not 0, then v(a)^n < v(b) for some n.'
+    - name: Singularity.exists_valuation_pow_lt_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If Ω/K is algebraic and the restriction of W to K has dimension 1, then the value group of W is archimedean.'
+    - name: Singularity.valuationClosure
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The closure of a subfield F in Ω: the elements that are limits of elements of F. It is an intermediate field.'
+    - name: Singularity.henselianLocalRing_valuationClosure
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.45, fact (b) of the handbook, in the form used for Lemma 4.5.1. If the value group is archimedean, the closure of F in an algebraically closed Ω is henselian (Hensel lemma by the Newton method).'
+    - name: Singularity.exists_valuation_sub_lt_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.1 of the handbook (density). If the value group is archimedean, each element of the henselization of F is a limit of elements of F.'
+    - name: Singularity.T1HenselizationDense.henselizationDense_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.1 of the handbook, with Section 3.45, fact (b). The hypothesis HenselizationDense of the assembly of the descent holds. The other hypotheses are not proved, and Target T1 is not proved.'
