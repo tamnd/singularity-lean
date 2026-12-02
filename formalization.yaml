@@ -13159,3 +13159,35 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 5.5.3, step 2 of the proof, of the handbook, for Target T2. The hypothesis SupportFiniteIndex gives the hypothesis T2Assembly.MonomialChange. SupportFiniteIndex is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2DefectStep.RootBaseMaximal
+      kind: statement
+      status: proved
+      note: 'Volume IX, Lemma 5.4.1, part 3, of the handbook, from Theorem 5.11.3 for the union base pair (G prime, Gamma over n0), for Target T2. The union base of G prime = G over n0 is algebraically maximal. Proved as rootBaseMaximal_holds.'
+    - name: Singularity.T2DefectStep.isAlgebraicallyMaximalIn_unionBase_of_eq_one
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.1, part 3, of the handbook, with Theorem 5.11.3. If a monomial map psi of a T2 setting takes the value 1 only at the unit 1, then its union base is algebraically maximal. This is the proof of T2UnionMaximal.isAlgebraicallyMaximalIn_unionBase, moved to psi.'
+    - name: Singularity.T2DefectStep.rootBaseMaximal_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.1, part 3, of the handbook, for Target T2. The union base of G prime = G over n0 is algebraically maximal, for each n0-th root psi of the monomial map.'
+    - name: Singularity.T2DefectStep.DominanceAtValue
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, with Theorem 5.3.7, over the union base of G prime, for Target T2. If the distance of the coordinate to the base is a value of the base, then a representative is strictly linearly dominant at it. Not proved.'
+    - name: Singularity.T2DefectStep.CaseOneDichotomy
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, the reduction, the components and Case 1 with Theorem 5.3.7, off the values, over the union base of G prime, for Target T2. Some representative has the dominant index 1 or the distance at least 0, in point form. Not proved.'
+    - name: Singularity.T2DefectStep.CaseTwoOffValue
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 2 with Sub-cases 2a and 2b, off the values, over the union base of G prime, for Target T2. No representative has all its weights at the greatest lower bound at most 1 with a dangerous index j at least 2. Not proved.'
+    - name: Singularity.T2DefectStep.isCoordinateOver_sup_of_dominant
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.9, the second part, of the handbook, over each base B. A representative with the dominant index 1 in point form gives a coordinate of L(theta) over B.'
+    - name: Singularity.T2DefectStep.defectStep_of_cases
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. The named hypotheses DominanceAtValue, CaseOneDichotomy and CaseTwoOffValue give the hypothesis T2Assembly.DefectStep. These hypotheses are not proved, and Target T2 is not proved.'
