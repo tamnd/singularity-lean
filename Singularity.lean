@@ -344,6 +344,7 @@ import Singularity.Valuation.T1TowerPGroup
 import Singularity.Valuation.T1DescentGrading
 import Singularity.Valuation.T1DescentAverage
 import Singularity.Valuation.T1PGroupReduction
+import Singularity.Valuation.T1RamificationCharacter
 import Singularity.Valuation.RegularCenterTowers
 import Singularity.Valuation.WeakLogMonomialization
 import Singularity.Valuation.MonomialEndCases

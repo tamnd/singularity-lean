@@ -2643,6 +2643,70 @@ status:
       kind: theorem
       status: proved
       note: 'The induction along the tower over N'' after the tame base change. TamePartAbsorbed and the passage along one step are hypotheses. This does not prove Target T1.'
+    - name: Singularity.valuation_sub_one_eq_one_of_isPrimitiveRoot
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, a primitive l-th root of unity w with l > 1 and p not dividing l has v(w - 1) = 1. So its residue is not 1.'
+    - name: Singularity.ramificationCharacter
+      kind: definition
+      status: proved
+      note: 'Lemma A6.1 of the proof of Target T1 and Volume 9, Lemma 4.5.16 of the handbook. If each element of Gal(M/N) keeps v and each element of value 1 is congruent to an element of N, then the map that sends s to the class of s(z)/z modulo the principal units is a homomorphism. The product rule uses v(t z) = v(z).'
+    - name: Singularity.mem_ker_ramificationCharacter_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 9, Lemma 4.5.16, part 3. An automorphism s is in the kernel of the ramification character if and only if v(s z - z) < v(z) for each z not 0.'
+    - name: Singularity.commutator_mem_ker_ramificationCharacter
+      kind: theorem
+      status: proved
+      note: 'The commutators of Gal(M/N) lie in the kernel of the ramification character, so the quotient by the kernel is abelian.'
+    - name: Singularity.eq_one_of_pow_char_eq_one
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, the target of the ramification character has no elements of order p.'
+    - name: Singularity.isPGroup_ker_ramificationCharacter
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.1 of the proof of Target T1. In characteristic p, if the base contains the roots of unity of prime order l different from p, the kernel of the ramification character is a p-group.'
+    - name: Singularity.finrank_fixedField_ker_ramificationCharacter_coprime
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.1 of the proof of Target T1. In characteristic p, the fixed field of the kernel of the ramification character has degree prime to p over N.'
+    - name: Singularity.mem_span_eigen_of_mem_fixedField
+      kind: theorem
+      status: proved
+      note: 'Kummer theory by resolvents. If G acts on the fixed field E of P through an abelian group of exponent dividing q, and the base has a primitive q-th root of unity with q not 0, then each element of E is a sum of common eigenvectors of a given finite set of automorphisms.'
+    - name: Singularity.fixedField_le_of_kummer
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.1a and Corollary A6.3 of the proof of Target T1. If P contains the commutators and the q-th powers of Gal(M/N), then each element of the fixed field of P is a sum of elements z of the fixed field with z ^ q in N.'
+    - name: Singularity.mem_of_pow_eq_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.2 of the proof of Target T1. Over a henselian valued field with a separably closed residue field, in characteristic p, a q-th root of b with p not dividing q lies in the field if v(b) = v(y) ^ q for some y in the field.'
+    - name: Singularity.exists_valuation_pow_eq_of_monomial
+      kind: theorem
+      status: proved
+      note: 'Lemma A6.2 of the proof of Target T1, the monomial root. If y_i ^ q = x_i and v(b) is a product of powers of the v(x_i), then v(b) = v(y) ^ q for a monomial y in the y_i.'
+    - name: Singularity.tamePartAbsorbed_of_ramificationCharacter
+      kind: theorem
+      status: proved
+      note: 'TamePartAbsorbed from the ramification character, if each z in M with z ^ q in N lies in the base change. Here q is prime to p and a multiple of the index of the kernel.'
+    - name: Singularity.tamePartAbsorbed_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Stage A6 of the proof of Target T1. TamePartAbsorbed from the ramification character and Hensel lemma for q-th roots. The invariance of v, the residue condition, the henselian property of the base change and the divisibility of the values are hypotheses.'
+    - name: Singularity.tamePartAbsorbed_of_henselian_base
+      kind: theorem
+      status: proved
+      note: 'Stage A6 of the proof of Target T1. TamePartAbsorbed as in tamePartAbsorbed_of_henselian, with the invariance of v from a henselian valuation ring of N (valuation_apply_eq_of_henselian). The residue condition, the henselian property of the base change and the divisibility of the values are hypotheses.'
+    - name: Singularity.exists_isPrimitiveRoot_of_isSepClosed
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, an algebra over a separably closed field has a primitive n-th root of unity for each n prime to p.'
+    - name: Singularity.exists_artinSchreier_tower_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Stage A6 of the proof of Target T1. The tower of Artin-Schreier steps over the base change, with TamePartAbsorbed from tamePartAbsorbed_of_henselian. The hypotheses of tamePartAbsorbed_of_henselian remain. This does not prove Target T1.'
     - name: Singularity.finiteDimensional_residueField_and_finrank_le
       kind: theorem
       status: proved
