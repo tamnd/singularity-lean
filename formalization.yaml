@@ -12787,6 +12787,86 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. For a prime p, OddDominantRepresentative and CaseOneRational give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the two hypotheses are not proved.'
+    - name: Singularity.CutWeightLT
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The strict comparison of two cut weights: some a in S has u w(t - b1)^i < u'' w(t - b)^i'' for all b1, b in S with b1 nearer to t than a. In additive notation beta + i lambda > beta'' + i'' lambda.'
+    - name: Singularity.CutWeightLE
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The weak comparison of two cut weights: for each b in S some b1 in S has u w(t - b1)^i <= u'' w(t - b)^i''.'
+    - name: Singularity.IsCutDominantAt
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, condition (D) in the cut form. For each index j >= 1 other than J, the cut weight of j is strictly smaller than the cut weight of J.'
+    - name: Singularity.IsCutLinearlyDominant
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. M(f) = {1} in the cut form, that is IsCutDominantAt for J = 1.'
+    - name: Singularity.IsDistanceCut
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The set S is not empty, no value w(t - b) is the smallest, and the approximation lemma of rank one holds.'
+    - name: Singularity.IsTieFreeCut
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, fact (F1) of the irrational case. Two nonzero cut weights with different indices are never equal.'
+    - name: Singularity.IsDistanceCut.of_not_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. An archimedean value group and a cut with no greatest lower bound give IsDistanceCut.'
+    - name: Singularity.IsDistanceCut.exists_near_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If g is larger than some value of the cut and j >= 2, then some a in S has w(t - b1)^j < w(t - b) g^(j - 1) for all b in S and all b1 nearer to t than a.'
+    - name: Singularity.IsDistanceCut.isTieFreeCut
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the value group is divisible and the cut has no greatest lower bound, then the cut is tie free.'
+    - name: Singularity.isDistanceCut_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. In the setting of Target T1, if the values w(t - b) with b in F have no greatest lower bound, then the cut of the points of F is IsDistanceCut.'
+    - name: Singularity.isTieFreeCut_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. In the setting of Target T1 with Omega algebraically closed, if the values w(t - b) with b in F have no greatest lower bound, then the cut of the points of F is tie free.'
+    - name: Singularity.isCutLinearlyDominant_reducedForm
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, kernel 10 with cut weights. A reduced form at a centre farther from t than some point of S, with pairwise different values w(b_q) w(t - a)^q, has M = {1} in the cut form.'
+    - name: Singularity.exists_frobeniusReduction_isCutLinearlyDominant
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, kernel 10 with cut weights (Volume IX, Lemma 4.3.9 and Corollary 4.3.11 of the handbook). At a good centre, the Frobenius reduction gives F = f - (r^p - r) with M(F) = {1} in the cut form. The good centre is a hypothesis.'
+    - name: Singularity.cutWeightLT_of_descent
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, kernel 11 with cut weights. For j >= 2 the cut weight of the index j of f0 = F + sum (C_a^p - C_a) is strictly smaller than the cut weight of the index 1 of F.'
+    - name: Singularity.isCutLinearlyDominant_of_negativeDescent
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, kernel 11 with cut weights. For a tie free cut, M(F) = {1}, the bound 1 < w(F''(t)) w(t - b) and the cut bound on the components give M(f0) = {1} in the cut form and w(f0''(t)) = w(F''(t)). No grading and no tie theorem are needed. The component bound (Corollary 4.3.11 (5)) and fact (F2) are hypotheses.'
+    - name: Singularity.IsCutLinearlyDominant.exists_mul_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. M(f) = {1} in the cut form gives f''(t) not 0 and, for each j >= 2, a point a in S with w(f^[j](t)) w(t - a)^(j - 1) < w(f''(t)).'
+    - name: Singularity.IsCutLinearlyDominant.exists_aeval_mul_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For g in K[X], M(g) = {1} in the cut form for the points of K gives the conclusion of T1CaseOne.CaseOneIrrational for g. CaseOneIrrational is not proved, and Target T1 is not proved.'
+    - name: Singularity.IsCutDominantAt.forall_aeval
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For g in K[X], an index J dominant in the cut form for the points of K is dominant in the form of T1CaseOneIrrational.OddDominantRepresentative for the indices j <= deg g.'
+    - name: Singularity.IsCutLinearlyDominant.exists_oddDominant
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For g in K[X], M(g) = {1} in the cut form for the points of K gives the first alternative J = 1 of T1CaseOneIrrational.OddDominantRepresentative for g. OddDominantRepresentative is not proved, and Target T1 is not proved.'
+    - name: Singularity.isCutDominantAt_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Condition (D) in the cut form for all indices j >= 1 is equivalent to the form for the indices 1 <= j <= deg f.'
     - name: Singularity.one_lt_of_artinSchreier_dist
       kind: theorem
       status: proved

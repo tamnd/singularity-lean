@@ -573,6 +573,7 @@ import Singularity.Valuation.T1CaseOne
 import Singularity.Valuation.T1SubCaseTwoB
 import Singularity.Valuation.T1Final
 import Singularity.Valuation.T1CaseOneIrrational
+import Singularity.Valuation.T1CutKernels
 import Singularity.Valuation.T2TieObstruction
 import Singularity.Valuation.T2UnionBase
 import Singularity.Valuation.T2CoherentMonomials
