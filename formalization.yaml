@@ -12679,6 +12679,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. CaseOneIrrational, CaseOneRational and SubCaseTwoB give T1DefectStep.DominanceOffValue. The three hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T1Final.localUniformizationDefectOneFinitelyGenerated_of_caseOneDichotomy
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, CaseOneDichotomy (Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1) gives LocalUniformizationDefectOneFinitelyGenerated p r. The other five open hypotheses of T1Assembly are proved. This is not a proof of Target T1: CaseOneDichotomy is not proved.'
+    - name: Singularity.T1Final.localUniformizationDefectOneFinitelyGenerated_of_caseOne
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, CaseOneIrrational and CaseOneRational (Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1) give LocalUniformizationDefectOneFinitelyGenerated p r. These two statements are the only hypotheses left for Target T1. This is not a proof of Target T1: the two statements are not proved.'
     - name: Singularity.one_lt_of_artinSchreier_dist
       kind: theorem
       status: proved
