@@ -25,7 +25,7 @@ In Step 3 of the reduction of Cossart and Piltant (Volume 6, Proposition 2.2.1 o
 The reduction itself (Volume 6, Proposition 2.2.1) is not proved. These parts are missing.
 
 * Theorem 1.2.6 of Volume 6 [CP19, Theorem 1.5], local uniformization for the equations of degree `p`. It is the hypothesis of the reduction.
-* The choice of a regular local ring `S` of dimension 3 in `V`, the passage to its completion `k[[x, y, w]]`, and the bound on the order of `g`. This file takes `S` as a hypothesis and does not bound orders. The cleaning of `g` by `z ↦ z + φ` with `φ` a power series is in `Singularity/Valuation/InseparableStepClean.lean`.
+* The choice of a regular local ring `S` of dimension 3 in `V`, and the passage to its completion `k[[x, y, w]]`. This file takes `S` as a hypothesis and does not bound orders. The bound on the order of `g` after one blowup at the origin of a chart is in `Singularity/Valuation/InseparableStepChart.lean`. The bound at the other points of the exceptional divisor is not proved for power series. The cleaning of `g` by `z ↦ z + φ` with `φ` a power series is in `Singularity/Valuation/InseparableStepClean.lean`.
 * The patching of Zariski, Steps 1 and 2 of the reduction (the tame part and the Artin-Schreier steps), and a model of `K(θ)` that contains a given finite subset of `W`.
 
 ## References
