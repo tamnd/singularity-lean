@@ -12659,3 +12659,31 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 3.55.15, part 4 of the handbook, with part 1 of the proof of Corollary 5.9.4. The named hypothesis B4 (CompleteSupport) of Target T2 holds. The hypothesis that t prime is a limit of elements of B is not used. Target T2 is not proved.'
+    - name: Singularity.T2TieOddDistance.IsOdd
+      kind: definition
+      status: proved
+      note: 'Volume IX, Section 5.3 of the handbook, the word odd, for Target T2. A finite sum of monomials with coefficients in k such that no exponent is a p-th power in G.'
+    - name: Singularity.T2TieOddDistance.valuation_ne_pow_of_isOdd
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.3.2, part 2 of the handbook, for Target T2. The value of a nonzero odd sum is not the p-th power of a value of the union base B.'
+    - name: Singularity.T2TieOddDistance.exists_reduction
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.3.2, parts 2 and 5 of the handbook, for Target T2. For each finite sum P there is an odd sum F such that for each r > 1 some E in B has w(P - (E^p - E) - F) < r. This holds for each commutative group G.'
+    - name: Singularity.T2TieOddDistance.exists_pow_add_isOdd
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.3.1 of the handbook, for finite sums, for Target T2. Each finite sum is t^p + O with t in B and O odd.'
+    - name: Singularity.T2TieOddDistance.tieOddDistance_of_dense
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.7.9, Step 2, the reduction of w, with Lemma 5.3.2, part 2 of the handbook, for Target T2. TieOddDistance holds over the union base B for each theta when the value group is archimedean, the nonzero elements of k have the value 1, distinct monomials have distinct values and each element of k has a p-th root. The proof uses no Hahn field.'
+    - name: Singularity.T2TieOddDistance.tieOddDistance_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.7.9, Step 2, the reduction of w, of the handbook, for Target T2. TieOddDistance holds over the union base B in the setting IsT2Setting, IsMonomialMap with k algebraically closed. Target T2 is not proved.'
+    - name: Singularity.T2TieOddDistance.tieOddPartObstruction_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.7.9, Step 2 of the handbook, for Target T2. TieOddPartObstruction over the union base B from best approximation over B (K1), the roots of X^p - X - a and the residues in B. These three hypotheses are not proved. Target T2 is not proved.'
