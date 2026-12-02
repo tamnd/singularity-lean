@@ -565,6 +565,7 @@ import Singularity.Valuation.OpenCasePatchFund4
 import Singularity.Scheme.PatchingPermanence
 import Singularity.Valuation.T1DominanceInputs
 import Singularity.Valuation.T1DominanceOffValue
+import Singularity.Valuation.T1Assembly
 import Singularity.Valuation.T2DistanceKernel
 import Singularity.Valuation.T2TieObstruction
 import Singularity.Valuation.T2UnionBase
@@ -573,3 +574,4 @@ import Singularity.Valuation.T2UnionLevels
 import Singularity.Valuation.T2Assembly
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
+import Singularity.Valuation.T2SupportSequence
