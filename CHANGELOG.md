@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove stages T2.1 and T2.2 of the research notes for Target T2 (issue #580, milestone HR2.1), in `Singularity/Valuation/T2UnionBase.lean` and `Singularity/Valuation/T2CoherentMonomials.lean` (Volume 9, Sections 5.1 and 5.2, Lemma 5.1.2, Lemma 5.2.3, Lemma 3.55.10 and Lemma 3.55.11 of the handbook). `IsUnionBasePair p γ G` says that $\gamma$ is linearly independent over $\mathbb Z$, that each $\gamma_i$ is in $G$, and that each element of $G/\Lambda$ has an order prime to $p$, where $\Lambda$ is the lattice of $\gamma$. In rank $r$, the pair $(\gamma, M)$ is a union base pair if and only if $\gamma$ is independent modulo $p$ (`UnionBase.isUnionBasePair_top_iff`, Lemma 5.1.2). For a union base pair, $G = \Lambda + p^E G$ (`IsUnionBasePair.eq_sup_pow`), $\Lambda \cap p^E G = p^E \Lambda$ (`IsUnionBasePair.inf_pow_eq`), $G/p^E G$ has $p^{E r}$ elements (`IsUnionBasePair.card_quotient_pow`), and each nonzero element is $p^n \delta$ with unique $n$ and $\delta \notin pG$ (`IsUnionBasePair.eq_of_pow_nsmul_eq`). The pair stays a union base pair for a smaller group and under division by $n$ (`IsUnionBasePair.of_le`, `IsUnionBasePair.comap_nsmul`, Lemma 5.2.3). A coherent system of monomials on a union base pair exists by the lemma of Zorn when the units of value $1$ have the roots of order prime to $p$ (`CoherentMonomials.exists_isMonomialSection`), and over a henselian valuation ring with a separably closed residue field this gives $\varphi : \Gamma \to K^\times$ with $v(\varphi(g)) = g$ and $\varphi(\gamma_i) = x_i$ (`CoherentMonomials.exists_monoidHom_valueGroup`, Lemma 3.55.11). Two such systems differ by roots of $1$ of order prime to $p$. A root $y$ of $a \in K$ of order prime to $p$ with the value of an element of $K$ lies in $K$ (`CoherentMonomials.mem_range_of_pow_eq_of_valuation_eq`, Lemma 3.55.10, part 3). Kernel K1 (the union base is defectless) and Target T2 are not proved.
+
 ## 0.4.107 - 2026-12-02
 
 ### Added
