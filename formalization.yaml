@@ -1628,6 +1628,50 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. The hypersurface form over a Noether normalization: a finite torsion free algebra A = R[z] over R = k[x_1, ..., x_d] is R[X]/(F) with F monic of degree [Frac A : k(x)].'
+    - name: Singularity.exists_algebraMap_eq_mul_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If A is integral over the domain R, each element x of Frac A has a multiple r x in A with r in R nonzero.'
+    - name: Singularity.exists_adjoin_eq_top_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If Frac A is finite and separable over K = Frac R and A is integral over R, there is z in A with Frac A = K(z).'
+    - name: Singularity.exists_algebraMap_notMem_range_of_finrank_ne_one
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If [Frac A : K] is not 1, some element of A does not lie in K.'
+    - name: Singularity.exists_X_pow_sub_C_of_finrank_eq_prime
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If Frac A is purely inseparable of degree p over K = Frac R with R integrally closed, each z in A outside K has Frac A = K(z), z ^ p = c in R and minimal polynomial X ^ p - c over R.'
+    - name: Singularity.isTorsionFree_of_isFractionRing
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A domain A over a domain R with compatible fraction fields is a torsion free R-module.'
+    - name: Singularity.module_finite_adjoin_singleton
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A finite R-algebra A is finite over the subring R[z] for each z in A.'
+    - name: Singularity.exists_monic_algEquiv_adjoin_singleton
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If R is integrally closed, z in A is integral over R and Frac A = K(z), then the subring R[z] is R[X]/(F) with F monic of degree [Frac A : K].'
+    - name: Singularity.exists_smul_mem_adjoin_singleton_of_mem
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If z is integral over R and Frac A = K(z), each a in A has a multiple r a in R[z] with r in R nonzero.'
+    - name: Singularity.exists_smul_mem_adjoin_singleton
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If A is finite over R and Frac A = K(z), there is a nonzero c in R with c A contained in R[z].'
+    - name: Singularity.exists_birational_generator_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The separable case of Step 2: there is z in A with Frac A = K(z), A finite over R[z], R[z] a monic hypersurface of degree [Frac A : K], and c A in R[z] for a nonzero c in R.'
+    - name: Singularity.exists_birational_generator_of_finrank_eq_prime
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The purely inseparable case of degree p of Step 2: each z in A outside K gives R[z] = R[X]/(X ^ p - c) with c in R, A finite over R[z], and d A in R[z] for a nonzero d in R.'
     - name: Singularity.eval_add_of_coeff_ne_zero
       kind: theorem
       status: proved
@@ -13139,3 +13183,35 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 3.55.18 and Proposition 3.55.19 of the handbook, with Theorem 5.8.3, part 1, for Target T2 and a prime p. The hypothesis SupportChoice gives the hypothesis T2Assembly.CompleteChoice. SupportChoice is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2DefectStep.RootBaseMaximal
+      kind: statement
+      status: proved
+      note: 'Volume IX, Lemma 5.4.1, part 3, of the handbook, from Theorem 5.11.3 for the union base pair (G prime, Gamma over n0), for Target T2. The union base of G prime = G over n0 is algebraically maximal. Proved as rootBaseMaximal_holds.'
+    - name: Singularity.T2DefectStep.isAlgebraicallyMaximalIn_unionBase_of_eq_one
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.1, part 3, of the handbook, with Theorem 5.11.3. If a monomial map psi of a T2 setting takes the value 1 only at the unit 1, then its union base is algebraically maximal. This is the proof of T2UnionMaximal.isAlgebraicallyMaximalIn_unionBase, moved to psi.'
+    - name: Singularity.T2DefectStep.rootBaseMaximal_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.1, part 3, of the handbook, for Target T2. The union base of G prime = G over n0 is algebraically maximal, for each n0-th root psi of the monomial map.'
+    - name: Singularity.T2DefectStep.DominanceAtValue
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, with Theorem 5.3.7, over the union base of G prime, for Target T2. If the distance of the coordinate to the base is a value of the base, then a representative is strictly linearly dominant at it. Not proved.'
+    - name: Singularity.T2DefectStep.CaseOneDichotomy
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, the reduction, the components and Case 1 with Theorem 5.3.7, off the values, over the union base of G prime, for Target T2. Some representative has the dominant index 1 or the distance at least 0, in point form. Not proved.'
+    - name: Singularity.T2DefectStep.CaseTwoOffValue
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 2 with Sub-cases 2a and 2b, off the values, over the union base of G prime, for Target T2. No representative has all its weights at the greatest lower bound at most 1 with a dangerous index j at least 2. Not proved.'
+    - name: Singularity.T2DefectStep.isCoordinateOver_sup_of_dominant
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.9, the second part, of the handbook, over each base B. A representative with the dominant index 1 in point form gives a coordinate of L(theta) over B.'
+    - name: Singularity.T2DefectStep.defectStep_of_cases
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. The named hypotheses DominanceAtValue, CaseOneDichotomy and CaseTwoOffValue give the hypothesis T2Assembly.DefectStep. These hypotheses are not proved, and Target T2 is not proved.'

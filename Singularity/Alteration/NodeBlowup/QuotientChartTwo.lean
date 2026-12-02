@@ -2,13 +2,13 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Algebra.NodeChart
+import Singularity.Alteration.NodeBlowup.QuotientChartOne
 
 /-!
 # The second chart of the blowup of a node family
 
 This file gives an algebraic part of Proposition 2.1.5 of Volume 8, Section 2.1 of the handbook.
-We use the notation of `Singularity.Algebra.NodeChart`. The ring `P` is
+We use the notation of `Singularity.Alteration.NodeBlowup.QuotientChartOne`. The ring `P` is
 `k[u, v, t₁, t] / (u v - t₁ g)`.
 
 The second chart of the blowup of `(u, t₁)` adds the variable `s = u / t₁`. The handbook calls

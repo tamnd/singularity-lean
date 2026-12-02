@@ -7,7 +7,7 @@ import Mathlib.Algebra.DualNumber
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.RingTheory.MvPolynomial.Ideal
 import Mathlib.RingTheory.RegularLocalRing.Polynomial
-import Singularity.Algebra.NodeRegular
+import Singularity.Alteration.NodeBlowup.Regular
 
 /-!
 # The surfaces `A_m` over a field
@@ -36,7 +36,7 @@ Let `p` be a prime and let `S = ℤ[x]_(p, x)`.
 The rings `S` are regular by the Mathlib instances for polynomial rings over a regular ring.
 The criterion "`S / (f)` is regular if and only if `f ∉ 𝔪_S²`" is
 `Singularity.Algebra.isRegularLocalRing_quotient_span_singleton_iff` in
-`Singularity/Algebra/NodeRegular.lean`. To show
+`Singularity/Alteration/NodeBlowup/Regular.lean`. To show
 `f_0 ∉ 𝔪_S²` we use the map `S → k[ε]` with `X 0, X 1 ↦ 0` and `X 2 ↦ ε`. It kills `𝔪_S²` and
 sends `f_0` to `-ε`. To show `x^2 - p ∉ 𝔪_S²` we take constant coefficients: `𝔪²` goes into
 `p² ℤ`, while `(x^2 - p) s` has constant coefficient `-p s(0)` with `p ∤ s(0)`. The class of
