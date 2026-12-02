@@ -5964,7 +5964,15 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Definition 1.1.1 of the handbook. The isomorphism from A to the degree 0 part is the algebra map.'
-    - name: Singularity.Algebra.isIso_specMap_algebraMap_reesGrade_zero
+    - name: Singularity.Algebra.reesGradeZeroHom
+      kind: definition
+      status: proved
+      note: 'Volume 4, Definition 1.1.1 of the handbook. The map from A to the degree 0 part of the Rees algebra, as a map of commutative rings.'
+    - name: Singularity.Algebra.isIso_reesGradeZeroHom
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Definition 1.1.1 of the handbook. The map from A to the degree 0 part of the Rees algebra is an isomorphism of commutative rings.'
+    - name: Singularity.Algebra.isIso_specMap_reesGradeZeroHom
       kind: theorem
       status: proved
       note: 'Volume 4, Definition 1.1.1 of the handbook. The map from Spec of the degree 0 part to Spec A is an isomorphism.'

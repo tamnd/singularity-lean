@@ -79,11 +79,18 @@ theorem reesGradeZeroEquiv_apply (a : A) :
     reesGradeZeroEquiv I a = algebraMap A (reesGrade I 0) a :=
   rfl
 
+/-- The map `A → S₀` as a map of commutative rings. -/
+noncomputable abbrev reesGradeZeroHom : CommRingCat.of A ⟶ CommRingCat.of (reesGrade I 0) :=
+  CommRingCat.ofHom (R := A) (S := reesGrade I 0) (algebraMap A (reesGrade I 0))
+
+/-- The map `A → S₀` is an isomorphism of commutative rings. -/
+instance isIso_reesGradeZeroHom : IsIso (reesGradeZeroHom I) :=
+  ⟨⟨CommRingCat.ofHom (reesGradeZeroEquiv I).symm.toRingHom,
+    CommRingCat.hom_ext (RingHom.ext fun a => (reesGradeZeroEquiv I).symm_apply_apply a),
+    CommRingCat.hom_ext (RingHom.ext fun z => (reesGradeZeroEquiv I).apply_symm_apply z)⟩⟩
+
 /-- The map `Spec S₀ → Spec A` is an isomorphism of schemes. -/
-instance isIso_specMap_algebraMap_reesGrade_zero :
-    IsIso (Spec.map (CommRingCat.ofHom (algebraMap A (reesGrade I 0)))) :=
-  haveI : IsIso (CommRingCat.ofHom (algebraMap A (reesGrade I 0))) :=
-    (reesGradeZeroEquiv I).toCommRingCatIso.isIso_hom
+instance isIso_specMap_reesGradeZeroHom : IsIso (Spec.map (reesGradeZeroHom I)) :=
   inferInstance
 
 end GradeZero
@@ -100,7 +107,7 @@ noncomputable abbrev blowupScheme : Scheme.{u} :=
 
 /-- The structure map `Proj S → Spec A` of the blowup. It is the structure map `Proj S → Spec S₀` of Mathlib, followed by `Spec S₀ ≅ Spec A`. -/
 noncomputable def blowupSchemeToSpec : blowupScheme I ⟶ Spec (CommRingCat.of A) :=
-  Proj.toSpecZero (reesGrade I) ≫ Spec.map (CommRingCat.ofHom (algebraMap A (reesGrade I 0)))
+  Proj.toSpecZero (reesGrade I) ≫ Spec.map (reesGradeZeroHom I)
 
 variable {I} {x : A}
 
@@ -169,7 +176,7 @@ theorem irrelevant_reesGrade_le_reesIrrelevant (I : Ideal A) :
   obtain ⟨b, hb⟩ := mem_reesGrade.mp hz'
   show z ∈ reesIrrelevant I
   rw [mem_reesIrrelevant, ← hb, coeff_monomial]
-  exact if_neg (Nat.pos_iff_ne_zero.mp hn)
+  exact ite_eq_right (Nat.pos_iff_ne_zero.mp hn)
 
 variable {ι : Type*} (x : ι → A)
 
