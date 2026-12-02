@@ -12395,3 +12395,31 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 3.55.10, part 3, of the handbook, in valued field form, for Target T2. Over a henselian valuation ring with a separably closed residue field, a d-th root y of a in K with d prime to p and v(a) = v(z)^d lies in K. This is the step on the monomials of kernel K1; K1 is not proved.'
+    - name: Singularity.T2Assembly.T2Hypotheses
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. None is proved.'
+    - name: Singularity.T2Assembly.exists_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.1 of the handbook, in the setting of Target T2. Each intermediate field is dense in its henselization.'
+    - name: Singularity.T2Assembly.finite_separable_dense_of_le_henselization
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Corollary 5.10.5 of the handbook, the field E. If K is in the henselization of E, then K/E is finite and separable and E is dense in K.'
+    - name: Singularity.T2Assembly.IsSupport.of_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.1, part 3 of the handbook, the equality of the supports. An element near w has the support of w.'
+    - name: Singularity.T2Assembly.exists_rationalSubfield
+      kind: theorem
+      status: proved
+      note: 'Volume IX, steps (ii) to (v) of the proof of Theorem 5.1.1 of the handbook, from the named hypotheses. There is w in K with K in the henselization of k(x, w) and a support of w that generates the value group with the values of x.'
+    - name: Singularity.T2Assembly.localUniformizationTameCorankOne_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The named hypotheses and the statement of Target T1 give the local uniformization part of Target T2. The case split on a finitely generated value group is in the proof. Target T2 is not proved.'
+    - name: Singularity.T2Assembly.propertyMTameCorankOne_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The named hypotheses give the property M part of Target T2. The case split on a finitely generated value group is in the proof. Target T2 is not proved.'
