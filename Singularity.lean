@@ -365,6 +365,7 @@ import Singularity.Valuation.ToricStepRegular
 import Singularity.Valuation.InertiaField
 import Singularity.Valuation.DecompositionField
 import Singularity.Valuation.EtaleGeneratorInertia
+import Singularity.Valuation.DecompositionFieldImmediate
 import Singularity.Valuation.AbhyankarSubfield
 import Singularity.Valuation.GroundFieldTrdeg
 import Singularity.Valuation.ResidueTranscendenceReduction
