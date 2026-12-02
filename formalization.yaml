@@ -12331,6 +12331,30 @@ status:
       kind: theorem
       status: proved
       note: 'K4 of Target T2 for a limit theta of a pseudo Cauchy sequence of transcendental type. dist(g, K) = p dist(theta, K) in cut form.'
+    - name: Singularity.one_lt_of_artinSchreier_dist
+      kind: theorem
+      status: proved
+      note: 'K5 of Target T2 (issue #580), the sign of mu in Volume IX, Theorem 5.7.9 of the handbook. If theta^p - theta = g, the hypotheses of K4 hold and the distance of g from K is at most M in cut form with M not 1, then M > 1. In additive notation mu < 0.'
+    - name: Singularity.lt_valuation_sub_pow_of_artinSchreier_dist
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.7.5, part 1, read from g to theta. If M <= w(g - a) for each a in K, then M < w(theta - b)^p for each b in K.'
+    - name: Singularity.exists_valuation_sub_pow_lt_of_artinSchreier_dist
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.7.5, part 1, read from g to theta. If the distance of g from K is at most M in cut form, then for each r > M some b in K has w(theta - b)^p < r.'
+    - name: Singularity.TieOddPartObstruction
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.7.9, Step 2 of the handbook, the contradiction in N. If w(kappa) < 1 is not a p-th power of a value of N and dist(theta, K) = w(kappa)^(-1/p) in cut form, then X^p - X = kappa (theta^p - theta - A) has no root in N. A named hypothesis. It is not proved.'
+    - name: Singularity.tieObstruction_of_oddPart
+      kind: theorem
+      status: proved
+      note: 'K5 of Target T2 (issue #580): TieObstruction over a general base K from TieOddPartObstruction, best approximation over K, the defect step data and the distance of f(t) in cut form.'
+    - name: Singularity.tie_value_mem_pGroup_of_oddPart
+      kind: theorem
+      status: proved
+      note: 'K5 of Target T2 (issue #580), Volume IX, Theorem 5.7.9 of the handbook over the base after the tame base change: beta_J is in pG, from TieOddPartObstruction. TieOddPartObstruction is not proved, and Target T2 is not proved.'
     - name: Singularity.T1TieValue.exists_valuation_sub_lt_one_of_isT1Setting
       kind: theorem
       status: proved
