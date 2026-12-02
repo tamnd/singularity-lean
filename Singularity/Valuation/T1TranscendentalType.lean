@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.FieldTheory.Finite.Basic
 import Singularity.Valuation.GradedPBasis
+import Singularity.Valuation.KaplanskyAlgebraic
 import Singularity.Valuation.T1HahnBase
 
 /-!
@@ -15,6 +16,7 @@ This file is part of the Lean proof of Target T1 (milestone S10). Level 4 of the
 
 * `Singularity.isTranscendentalApproximationType_of_bestApprox`: best approximations give H2. Let `(L, w)` be an immediate extension of `(K, v)` and let `θ ∈ L` be outside `K`. Let `Ω` be an algebraically closed field over `K` with a valuation `u` whose restriction to `K` is equivalent to `v`. If each element of `Ω` that is algebraic over `K` has a best approximation in `K`, then `θ` has a transcendental approximation type.
 * `Singularity.isTranscendentalApproximationType_t1Base`: H2 for `K = t1Base k ε`, under the named hypothesis `Singularity.T1AlgebraicBestApproximation k ε` for `Ω = HahnClosure Γ' k`.
+* `Singularity.t1AlgebraicBestApproximation_of_algebraicallyMaximal`: the hypothesis `Singularity.T1AlgebraicBestApproximation k ε` follows from the algebraic maximality of `K` in `Ω` (`Singularity.T1AlgebraicallyMaximal k ε`), by the theorem of Kaplansky in `Singularity.Valuation.KaplanskyAlgebraic`. So `Singularity.isTranscendentalApproximationType_t1Base_of_algebraicallyMaximal` gives H2 from algebraic maximality.
 * `Singularity.t1_artinSchreier_mem_range`: `K = t1Base k ε` has no immediate Artin-Schreier extension. If `(L, w)` is an immediate extension and `ϑ ^ p - ϑ ∈ K`, then `ϑ ∈ K`.
 * `Singularity.GradedPBasis.mem_range_of_pow_eq`: a field with a graded `p`-basis has no immediate purely inseparable extension. If `(L, w)` is an immediate extension and `y ^ p ∈ K`, then `y ∈ K`.
 
@@ -26,7 +28,7 @@ Artin-Schreier. Write `℘(y) = y ^ p - y`. Each `a ∈ K` is `℘(c) + a'` with
 
 ## What is not proved
 
-* `Singularity.T1AlgebraicBestApproximation k ε` is a hypothesis. It follows from the algebraic maximality of `K` by Kaplansky's theorem on pseudo Cauchy nets of algebraic type. The algebraic maximality reduces to the two results above, over `K` and over its tame extensions `k(x ^ (1/n))^h`. This needs the uniqueness of the extension of a henselian valuation, the trace lemma for immediate extensions of degree prime to `p`, and the structure of tame extensions. None of these is in Lean here.
+* `Singularity.T1AlgebraicBestApproximation k ε` is a hypothesis. It follows from the algebraic maximality of `K` (`Singularity.T1AlgebraicallyMaximal k ε`) by Kaplansky's theorem on pseudo Cauchy nets of algebraic type, which is proved in `Singularity.Valuation.KaplanskyAlgebraic`. The algebraic maximality is a hypothesis. It reduces to the two results above, over `K` and over its tame extensions `k(x ^ (1/n))^h`. This needs the uniqueness of the extension of a henselian valuation, the trace lemma for immediate extensions of degree prime to `p`, and the structure of tame extensions. None of these is in Lean here.
 * The graded `p`-basis of `t1Base k ε` is a hypothesis of `Singularity.GradedPBasis.mem_range_of_pow_eq`.
 * Target T1 is not proved here. Local uniformization in characteristic `p` in dimension 4 or more is open, and this file does not prove it.
 
@@ -204,6 +206,27 @@ theorem isTranscendentalApproximationType_t1Base (hBA : T1AlgebraicBestApproxima
     (hθ : ∀ a : t1Base k ε, θ ≠ algebraMap (t1Base k ε) L a) :
     IsTranscendentalApproximationType (t1Valuation k ε χ hχ) w θ :=
   isTranscendentalApproximationType_of_bestApprox _ (t1Valuation_isEquiv ε χ hχ) hL hθ hBA
+
+variable (k) in
+/-- **Algebraic maximality of `K = B^h`.** Each intermediate field of `Ω | K` that is algebraic and immediate over `K = t1Base k ε` for the valuation of `W` is `K`. Here `Ω = HahnClosure Γ' k`. This is the named hypothesis that gives `Singularity.T1AlgebraicBestApproximation k ε` by the theorem of Kaplansky (`Singularity.t1AlgebraicBestApproximation_of_algebraicallyMaximal`). -/
+def T1AlgebraicallyMaximal (ε : (σ → ℤ) ≃+ Γ') : Prop :=
+  IsAlgebraicallyMaximalIn (t1Base k ε) (hahnClosureValuationSubring Γ' k).valuation
+
+omit [Fintype σ] in
+/-- **Best approximations from algebraic maximality** (D2). If `K = t1Base k ε` is algebraically maximal in `Ω = HahnClosure Γ' k`, then each element of `Ω` that is algebraic over `K` has a best approximation in `K`. -/
+theorem t1AlgebraicBestApproximation_of_algebraicallyMaximal (hAM : T1AlgebraicallyMaximal k ε) :
+    T1AlgebraicBestApproximation k ε := fun _ hα =>
+  exists_bestApprox_of_isAlgebraicallyMaximalIn _ hAM hα
+
+omit [Fintype σ] in
+/-- **H2 for `K = B^h` from algebraic maximality.** Let `(L, w)` be an immediate extension of `K = t1Base k ε` and let `θ ∈ L` be outside `K`. If `K` is algebraically maximal in `Ω = HahnClosure Γ' k`, then `θ` has a transcendental approximation type over `K`. -/
+theorem isTranscendentalApproximationType_t1Base_of_algebraicallyMaximal
+    (hAM : T1AlgebraicallyMaximal k ε) {L : Type*} [Field L] [Algebra (t1Base k ε) L]
+    {w : Valuation L Γ₀} (hL : ImmediateOver (t1Valuation k ε χ hχ) w) {θ : L}
+    (hθ : ∀ a : t1Base k ε, θ ≠ algebraMap (t1Base k ε) L a) :
+    IsTranscendentalApproximationType (t1Valuation k ε χ hχ) w θ :=
+  isTranscendentalApproximationType_t1Base ε χ hχ
+    (t1AlgebraicBestApproximation_of_algebraicallyMaximal ε hAM) hL hθ
 
 omit [Fintype σ] in
 /-- The value of a nonzero element of `K` is `χ` of the order of its Hahn series. -/
