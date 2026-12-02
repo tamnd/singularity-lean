@@ -556,3 +556,4 @@ import Singularity.Valuation.T1MonomialAlgMax
 import Singularity.Valuation.T1HenselizationDense
 import Singularity.Valuation.T1PBasisExists
 import Singularity.Valuation.OpenCasePatchFund4
+import Singularity.Scheme.PatchingPermanence
