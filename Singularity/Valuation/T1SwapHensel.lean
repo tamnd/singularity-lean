@@ -39,7 +39,7 @@ The statements on henselizations follow from the minimality of the henselization
 
 ## The choices
 
-The henselization is not constructed. `Singularity.IsHenselizationIn` states its universal property inside a fixed field `Ω`, as a hypothesis on a given intermediate field. If `Ω` is an algebraic closure and `w` is a valuation of `Ω`, the henselization of `F` in `Ω` in the usual sense (the decomposition field of `w` over `F` in the separable closure) has this property. This fact is not proved here.
+The henselization is not constructed in this file. `Singularity.IsHenselizationIn` states its universal property inside a fixed field `Ω`, as a hypothesis on a given intermediate field. If `Ω` is algebraically closed, the henselization of `F` in `Ω` in the usual sense (the decomposition field of `w` over `F` in the separable closure) has this property. This fact is proved in `Singularity.Valuation.T1Henselization`.
 
 The henselian property is the property `HenselianLocalRing` of Mathlib for the valuation ring. The field `Ω` is algebraically closed in the statements on henselizations, so that each minimal polynomial splits in `Ω`. The element `t` need not be algebraic over `K`: in the setting of Target T1 it is transcendental over `K`. It is algebraic over `K(f(t))` because `f'(t) ≠ 0`.
 
@@ -47,8 +47,8 @@ The linear swap `t' = a + (f(t) - f(a)) / f_1(a)` of `Singularity.Valuation.Line
 
 ## What is not proved
 
-* The henselization (input I1 of the Lean plan) is not constructed, and the existence of a field with the property `Singularity.IsHenselizationIn` is not proved.
-* That a finite extension of a henselian field is henselian is not proved. So `Singularity.eq_of_isHenselianIn_sup_of_dominantIndex_one` has the hypothesis that `N(θ)` is henselian.
+* The henselization (input I1 of the Lean plan) is not constructed here. It is constructed in `Singularity.Valuation.T1Henselization`.
+* That an algebraic extension of a henselian field is henselian is not proved here. So `Singularity.eq_of_isHenselianIn_sup_of_dominantIndex_one` has the hypothesis that `N(θ)` is henselian. `Singularity.sup_eq_of_dominantIndex_one` in `Singularity.Valuation.T1HenselExtension` removes it.
 * Strict linear dominance (the theorem DI of the transcript) is a hypothesis here. Its proof is Level 2 of the Lean plan.
 * Target T1 of the milestone S10 is not proved. Local uniformization in characteristic `p` in dimension 4 or more is open. This file does not prove it.
 
@@ -171,7 +171,7 @@ variable {K Ω Γ₀ : Type*} [Field K] [Field Ω] [Algebra K Ω] [LinearOrdered
 def IsHenselianIn (w : Valuation Ω Γ₀) (E : IntermediateField K Ω) : Prop :=
   HenselianLocalRing (w.valuationSubring.comap (algebraMap E Ω))
 
-/-- The intermediate field `H` of `Ω/K` is a henselization of the intermediate field `F` for the valuation `w` of `Ω`. The field `H` contains `F`, it is henselian, and it is contained in each henselian intermediate field that contains `F`. This is the universal property of the henselization inside `Ω`. It is a hypothesis: the henselization is not constructed. -/
+/-- The intermediate field `H` of `Ω/K` is a henselization of the intermediate field `F` for the valuation `w` of `Ω`. The field `H` contains `F`, it is henselian, and it is contained in each henselian intermediate field that contains `F`. This is the universal property of the henselization inside `Ω`. The henselization is constructed in `Singularity.Valuation.T1Henselization`, and `Singularity.isHenselizationIn_henselization` proves this property for it. -/
 structure IsHenselizationIn (w : Valuation Ω Γ₀) (F H : IntermediateField K Ω) : Prop where
   /-- The henselization contains the field. -/
   le : F ≤ H
