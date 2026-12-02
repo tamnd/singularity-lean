@@ -556,6 +556,7 @@ import Singularity.Valuation.T1DefectStep
 import Singularity.Valuation.T1DominanceAtValue
 import Singularity.Valuation.T1TieValue
 import Singularity.Valuation.T1TieRootObstruction
+import Singularity.Valuation.T1OddPart
 import Singularity.Valuation.T1ChainTower
 import Singularity.Valuation.T1Perturbation
 import Singularity.Valuation.T1PerturbationSeparable
