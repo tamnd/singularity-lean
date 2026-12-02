@@ -549,7 +549,6 @@ import Singularity.Valuation.T1MonomialAlgMax
 import Singularity.Valuation.T1HenselizationDense
 import Singularity.Valuation.T1ChainTameDescent
 import Singularity.Valuation.T1Perturbation
-import Singularity.Valuation.T1CompleteCase
 import Singularity.Valuation.T1DefectStep
 import Singularity.Valuation.T1PBasisExists
 import Singularity.Valuation.OpenCasePatchFund4
