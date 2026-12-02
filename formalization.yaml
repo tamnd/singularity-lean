@@ -4604,6 +4604,86 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 8, Proposition 2.4.3 of the handbook, the cover. The chart t2 is the chart P[I/t2] of idealChart.'
+    - name: Singularity.Algebra.reesGrade
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The part of degree n of the Rees algebra, the monomials b t^n with b in I^n.'
+    - name: Singularity.Algebra.mem_reesGrade
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. An element of the Rees algebra has degree n if it is a monomial of degree n.'
+    - name: Singularity.Algebra.monomial_mem_reesGrade
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The element b t^n with b in I^n has degree n.'
+    - name: Singularity.Algebra.algebraMap_mem_reesGrade_zero
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The elements of A have degree 0 in the Rees algebra.'
+    - name: Singularity.Algebra.reesGrade_gradedMonoid
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The parts of the Rees algebra are compatible with the product.'
+    - name: Singularity.Algebra.reesGrade_isInternal
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The Rees algebra is the direct sum of its parts I^n t^n.'
+    - name: Singularity.Algebra.reesGrade_gradedRing
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The Rees algebra is a graded ring.'
+    - name: Singularity.Algebra.reesDegOne
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The element x t of degree 1 of the Rees algebra, for x in I.'
+    - name: Singularity.Algebra.reesEval
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The map from the Rees algebra to A_x that sends a t^n to a/x^n.'
+    - name: Singularity.Algebra.reesLift
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The extension of reesEval to the localization of the Rees algebra at x t.'
+    - name: Singularity.Algebra.reesAwayToLoc
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The map from the degree 0 part of the localization at x t to A_x.'
+    - name: Singularity.Algebra.reesAwayToLoc_injective
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The map from the degree 0 part of the localization at x t to A_x is injective.'
+    - name: Singularity.Algebra.algebraMap_mul_invSelf_pow_mem_idealChart
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. For b in I^n the fraction b/x^n is in the chart A[I/x].'
+    - name: Singularity.Algebra.reesAwayToLoc_mem
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The image of the degree 0 part of the localization at x t lies in the chart A[I/x].'
+    - name: Singularity.Algebra.exists_reesAwayToLoc_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. Each element of the chart A[I/x] comes from the degree 0 part of the localization at x t.'
+    - name: Singularity.Algebra.reesAwayEquivIdealChart
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. For x in I the degree 0 part of the localization of the Rees algebra at x t is isomorphic to the chart A[I/x].'
+    - name: Singularity.Algebra.reesAwayEquivIdealChart_mk_of_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The isomorphism sends the fraction b t^n over (x t)^n to b/x^n.'
+    - name: Singularity.Algebra.reesAwayEquivIdealChart_fromZeroRingHom
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The isomorphism is compatible with the maps from A.'
+    - name: Singularity.Algebra.nodeBlowupX_mem_center
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. The variables u, v, t1, t2 are in the ideal I of the node.'
+    - name: Singularity.Algebra.nodeBlowupAwayEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. For x one of u, v, t1, t2 the degree 0 part of the localization of the Rees algebra at x t is isomorphic to the chart P[I/x].'
     - name: Singularity.Scheme.exists_isCenter_of_isCenterAlong
       kind: theorem
       status: proved
