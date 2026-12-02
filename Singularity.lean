@@ -334,6 +334,7 @@ import Singularity.Valuation.T1ApproximationType
 import Singularity.Valuation.T1TieLink
 import Singularity.Valuation.T1TameBaseChange
 import Singularity.Valuation.InseparableStepChart
+import Singularity.Valuation.InseparableStepPoint
 import Singularity.Valuation.InseparableStepWeierstrass
 import Singularity.Valuation.T1MonomialPBasis
 import Singularity.Valuation.T1ComponentDistance
@@ -468,6 +469,8 @@ import Singularity.Surface.BlowupCurveLength
 import Singularity.Surface.BlowupCurveDelta
 import Singularity.Surface.BlowupCurveMultiplicity
 import Singularity.Surface.BlowupCurveContactChart
+import Singularity.Surface.BlowupCurveOtherPairs
+import Singularity.Surface.BlowupCurveSncCount
 import Singularity.Surface.POneTransitionDegree
 import Singularity.Surface.IsolatedSingular
 import Singularity.Surface.CuspPairBlowup
@@ -493,6 +496,7 @@ import Singularity.Valuation.DerivationDistance
 import Singularity.Valuation.PIndependentValues
 import Singularity.Valuation.LocalUniformizationCells
 import Singularity.Valuation.OpenCaseResidueAlgebraic
+import Singularity.Valuation.FrobeniusDescentAllFields
 import Singularity.Valuation.DefectOneFinitelyGenerated
 import Singularity.Valuation.TameCorankOne
 import Singularity.Valuation.PurelyInseparableStepStatement
