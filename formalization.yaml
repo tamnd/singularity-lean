@@ -11795,6 +11795,50 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 4.6.2 with Proposition 4.6.4, parts 1 and 2 of the handbook. HenselizationDense and TameComponent give TameDescent. The two hypotheses are not proved.'
+    - name: Singularity.T1TameComponent.ConjugateApproximation
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook. For two coordinates of the same field with the same distance, there is a polynomial P over k(y)^h that approximates the second coordinate at the first, with the conditions of Lemma 4.5.10 on the Hasse derivatives. A named hypothesis. It is not proved.'
+    - name: Singularity.T1TameComponent.SwapCoordinate
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0. Such a polynomial P gives a coordinate P(theta) with a distance at most the distance of theta. A named hypothesis. It is not proved.'
+    - name: Singularity.T1TameComponent.isHenselianIn_map
+      kind: theorem
+      status: proved
+      note: 'An automorphism of Omega that keeps the valuation maps a henselian field to a henselian field.'
+    - name: Singularity.T1TameComponent.apply_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'An automorphism of Omega that keeps the valuation and maps R into R maps the henselization of R into itself.'
+    - name: Singularity.T1TameComponent.sum_prod_pow_eq_ite
+      kind: theorem
+      status: proved
+      note: 'The orthogonality of the characters of (mu_n)^r. The sum of the products of the d_i ^ a_i over a is n ^ r if each d_i is 1, and 0 otherwise.'
+    - name: Singularity.T1TameComponent.valuation_apply_eq
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.6.1, first part of the handbook. Over a henselian field F, each automorphism of Omega keeps the valuation.'
+    - name: Singularity.T1TameComponent.apply_mem_henselization_range
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.6.1 of the handbook. Over a henselian field F with y_i ^ n0 in F, each automorphism of Omega maps k(y)^h into itself.'
+    - name: Singularity.T1TameComponent.apply_mem_sup
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.6.1 of the handbook. Each automorphism of Omega over F with y_i ^ n0 in F maps F(y) into itself.'
+    - name: Singularity.T1TameComponent.isCoordinate_apply
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.2, Step 1, first part of the handbook. Each conjugate of a coordinate of F^h(y) over k(y)^h is a coordinate with the same distance.'
+    - name: Singularity.T1TameComponent.tameComponent_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.2, Steps 1 to 3, with Lemma 4.6.1 of the handbook. ConjugateApproximation, SwapCoordinate and Perturbation give TameComponent. The three hypotheses are not proved here.'
+    - name: Singularity.T1TameComponent.tameDescent_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.2 with Proposition 4.6.4, parts 1 and 2 of the handbook. HenselizationDense, ConjugateApproximation, SwapCoordinate and Perturbation give TameDescent. The hypotheses are not proved here.'
     - name: Singularity.T1ChainTower.toField_sup_adjoin
       kind: theorem
       status: proved
