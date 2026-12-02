@@ -50,7 +50,7 @@ theorem order_map_of_injective {f : R →+* S} (hf : Function.Injective f) (g : 
     (MvPowerSeries.map f g).order = g.order := by
   refine le_antisymm ?_ (MvPowerSeries.le_order_map f)
   by_cases hg : g = 0
-  · exact le_of_eq (by rw [hg, map_zero])
+  · simp only [hg, map_zero, MvPowerSeries.order_zero, le_refl]
   · obtain ⟨d, hd, hdeg⟩ :=
       MvPowerSeries.exists_coeff_ne_zero_and_order (MvPowerSeries.ne_zero_iff_order_finite.mp hg)
     rw [← hdeg]
