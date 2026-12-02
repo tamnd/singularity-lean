@@ -550,6 +550,7 @@ import Singularity.Valuation.T1TameComponent
 import Singularity.Valuation.T1DefectStep
 import Singularity.Valuation.T1DominanceAtValue
 import Singularity.Valuation.T1TieValue
+import Singularity.Valuation.T1TieRootObstruction
 import Singularity.Valuation.T1ChainTower
 import Singularity.Valuation.T1Perturbation
 import Singularity.Valuation.T1PerturbationSeparable
@@ -562,7 +563,9 @@ import Singularity.Scheme.PatchingPermanence
 import Singularity.Valuation.T1DominanceInputs
 import Singularity.Valuation.T1DominanceOffValue
 import Singularity.Valuation.T2DistanceKernel
+import Singularity.Valuation.T2TieObstruction
 import Singularity.Valuation.T2UnionBase
 import Singularity.Valuation.T2CoherentMonomials
+import Singularity.Valuation.T2UnionLevels
 import Singularity.Valuation.T2Assembly
 import Singularity.Valuation.T2Perturbation
