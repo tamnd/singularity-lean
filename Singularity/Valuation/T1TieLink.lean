@@ -101,7 +101,7 @@ section Link
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] {W : ValuationSubring F} {t : F}
 
 /-- The Hasse derivatives of `f ∈ K[X]` mapped to `F[X]`: `(D^[j] f)(x) = aeval x (D^[j] f)`. -/
-theorem eval_hasseDeriv_map (f : K[X]) (j : ℕ) (x : F) :
+theorem eval_hasseDeriv_map_algebraMap (f : K[X]) (j : ℕ) (x : F) :
     (hasseDeriv j (f.map (algebraMap K F))).eval x = aeval x (hasseDeriv j f) := by
   rw [hasseDeriv_map, eval_map_algebraMap]
 
@@ -109,7 +109,7 @@ theorem eval_hasseDeriv_map (f : K[X]) (j : ℕ) (x : F) :
 theorem valuation_tieCoeff_map (f : K[X]) (Λ m : F) (j : ℕ) :
     W.valuation (tieCoeff (f.map (algebraMap K F)) Λ m t j) =
       W.valuation (aeval t (hasseDeriv j f)) * W.valuation Λ ^ j * (W.valuation m)⁻¹ := by
-  rw [tieCoeff, eval_hasseDeriv_map, map_mul, map_mul, map_pow, map_inv₀]
+  rw [tieCoeff, eval_hasseDeriv_map_algebraMap, map_mul, map_mul, map_pow, map_inv₀]
   exact (mul_rotate _ _ _).symm
 
 /-- The tie coefficient of index `j` has value at most `1` if and only if `β_j * w(Λ) ^ j ≤ w(m)`. -/
@@ -134,7 +134,7 @@ theorem valuation_eval_sub_aeval_le_taylorMax (g : K[X]) (a : K) :
   rw [eval_map_algebraMap, eval_map_algebraMap, aeval_algebraMap_apply_eq_algebraMap_eval] at h
   rw [h]
   refine W.valuation.map_sum_le fun j hj => ?_
-  rw [map_mul, map_pow, eval_hasseDeriv_map, Valuation.map_sub_swap _ (algebraMap K F a) t]
+  rw [map_mul, map_pow, eval_hasseDeriv_map_algebraMap, Valuation.map_sub_swap _ (algebraMap K F a) t]
   exact le_taylorMax g _ hj
 
 namespace IsTranscendentalPseudoLimit
@@ -270,7 +270,7 @@ theorem exists_approx (f : K[X]) (d : ℕ) {Λ : F} (hΛ : Λ ≠ 0)
       _ < max δ η₀ * (max δ η₀)⁻¹ := mul_lt_mul_of_pos_left hyd hε
       _ = 1 := mul_inv_cancel₀ hε0
   refine ⟨n, δ, fun j hj => ?_, ?_⟩
-  · rw [eval_hasseDeriv_map, eval_hasseDeriv_map, aeval_algebraMap_apply_eq_algebraMap_eval]
+  · rw [eval_hasseDeriv_map_algebraMap, eval_hasseDeriv_map_algebraMap, aeval_algebraMap_apply_eq_algebraMap_eval]
     exact hclose (c n) (h.strictAnti.antitone hnN) j hj
   · rw [map_mul, map_inv₀]
     exact hn
@@ -313,7 +313,7 @@ theorem tie_value_mem_pGroup {k : Type*} [Field k] [IsAlgClosed k] {p : ℕ} [Fa
       obtain ⟨n, δ, hclose, hlt⟩ := h.exists_approx f f.natDegree hΛ hglb hη₀
       exact ⟨_, hS n, δ, hclose, hlt⟩)
     hobs
-  rw [eval_hasseDeriv_map] at hy
+  rw [eval_hasseDeriv_map_algebraMap] at hy
   exact ⟨y, hy⟩
 
 end IsTranscendentalPseudoLimit
