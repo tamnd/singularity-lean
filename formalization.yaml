@@ -12068,15 +12068,16 @@ status:
     - name: Singularity.T1DominanceAtValue.BaseValues
       kind: statement
       status: open
-      note: 'Volume IX, Lemma 4.3.5 and Lemma 4.2.18 of the handbook. Each nonzero element of B = k(z)^h has the value of a Laurent monomial in z. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Lemma 4.3.5 and Lemma 4.2.18 of the handbook. Each nonzero element of B = k(z)^h has the value of a Laurent monomial in z. A named hypothesis. It is proved by Singularity.T1DominanceInputs.baseValues_holds.'
     - name: Singularity.T1DominanceAtValue.TranscendentalLimit
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 4.2.6 (Kaplansky) and Lemma A2 of the handbook. The coordinate is a limit of a pseudo Cauchy sequence in B of transcendental type. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Theorem 4.2.6 (Kaplansky) and Lemma A2 of the handbook. The coordinate is a limit of a pseudo Cauchy sequence in B of transcendental type. A named hypothesis. It is proved by Singularity.T1DominanceInputs.transcendentalLimit_holds.'
     - name: Singularity.T1DominanceAtValue.PolynomialRepresentative
       kind: statement
       status: open
-      note: 'Volume IX, Lemma 4.2.29 and Lemma 4.2.19 of the handbook. There are s in L and g in B[X] with g(W) = wp(theta) - wp(s). A named hypothesis. It is not proved.'
+      note: 'Volume IX, Lemma 4.2.29 and Lemma 4.2.19 of the handbook. There are s in L and g in B[X] with g(W) = wp(theta) - wp(s). A named hypothesis. It is proved by Singularity.T1DominanceInputs.polynomialRepresentative_holds.'
+      note: 'Volume IX, Lemma 4.3.5 and Lemma 4.2.18 of the handbook. Each nonzero element of B = k(z)^h has the value of a Laurent monomial in z. A named hypothesis. It is not proved.'
     - name: Singularity.T1DominanceAtValue.TieValue
       kind: statement
       status: open
@@ -12084,11 +12085,12 @@ status:
     - name: Singularity.T1DominanceAtValue.RootFieldMaximal
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 4.2.5 (Kuhlmann) of the handbook, for the monomials y with y_i ^ (p ^ n) = z_i. The field K_E = B(y) is algebraically maximal in Omega. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Theorem 4.2.5 (Kuhlmann) of the handbook, for the monomials y with y_i ^ (p ^ n) = z_i. The field K_E = B(y) is algebraically maximal in Omega. A named hypothesis. It is proved by Singularity.T1DominanceInputs.rootFieldMaximal_holds.'
     - name: Singularity.T1DominanceAtValue.ArchimedeanValues
       kind: statement
       status: open
-      note: 'Part of the proof of Target T1. The value group of W is archimedean. In Target T1 the valuation of K has rank 1 and Omega/K is algebraic. A named hypothesis. It is not proved.'
+      note: 'Part of the proof of Target T1. The value group of W is archimedean. In Target T1 the valuation of K has rank 1 and Omega/K is algebraic. A named hypothesis. It is proved by Singularity.T1DominanceInputs.archimedeanValues_holds.'
+      note: 'Volume IX, Theorem 4.2.5 (Kuhlmann) of the handbook, for the monomials y with y_i ^ (p ^ n) = z_i. The field K_E = B(y) is algebraically maximal in Omega. A named hypothesis. It is not proved.'
     - name: Singularity.T1DominanceAtValue.exists_isLinearlyDominant_of_data
       kind: theorem
       status: proved
@@ -12117,6 +12119,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. For a prime p, DominanceAtValue, DominanceOffValue, ConjugateApproximation and SwapCoordinate give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the four hypotheses are open.'
+    - name: Singularity.T1Assembly.descentHypotheses_of_open
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, TieValue (Volume IX, Theorem 4.4.2), CaseOneDichotomy and CaseTwoOffValue (Theorem 4.4.4, Cases 1 and 2), BaseAlgebraicallyMaximal (Volume V, Corollary 4.5.6), ConjugateApproximation (Lemmas 4.5.8 and 4.5.11) and SwapCoordinate (Lemma 4.5.10) give DescentHypotheses. The six hypotheses are not proved.'
+    - name: Singularity.T1Assembly.localUniformizationDefectOneFinitelyGenerated_of_open
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, TieValue, CaseOneDichotomy, CaseTwoOffValue, BaseAlgebraicallyMaximal, ConjugateApproximation and SwapCoordinate give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the six hypotheses are open.'
     - name: Singularity.T1Assembly.T1Remaining
       kind: statement
       status: open
@@ -12125,3 +12135,171 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. For a prime p, T1Remaining p r gives LocalUniformizationDefectOneFinitelyGenerated p r. T1Remaining is not proved, and Target T1 is not proved.'
+    - name: Singularity.T1DominanceInputs.mulArchimedean_of_units
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the units of a linearly ordered commutative group with zero are archimedean, then the group with zero is archimedean.'
+    - name: Singularity.T1DominanceInputs.archimedeanValues_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The hypothesis ArchimedeanValues (H6) holds: the value group of W is archimedean.'
+    - name: Singularity.T1DominanceInputs.algebraicIndependent_of_hasFreeValues
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.53 of the handbook. If the nonzero constants have value 1 and the values of y are free, then y is algebraically independent over k.'
+    - name: Singularity.T1DominanceInputs.exists_valuation_eq_laurentMonomial_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.3.5 of the handbook. With free values, each nonzero element of k(z) has the value of a Laurent monomial in z.'
+    - name: Singularity.T1DominanceInputs.henselization_adjoin_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If y_i ^ q = z_i with q > 0, then the henselization of k(y) is k(z)^h(y).'
+    - name: Singularity.T1DominanceInputs.rootFieldMaximal_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.2.5 and Section 3.55, fact (M1) of the handbook, for the monomials y. The hypothesis RootFieldMaximal (H5) holds.'
+    - name: Singularity.T1DominanceInputs.baseValues_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.3.5 and Lemma 4.2.18 of the handbook. The hypothesis BaseValues (H1) holds, from the density of k(z) in its henselization.'
+    - name: Singularity.T1DominanceInputs.isTranscendentalPseudoLimit_of_comap
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A transcendental pseudo limit for the restriction of W to a subfield is a transcendental pseudo limit for W.'
+    - name: Singularity.T1DominanceInputs.transcendentalLimit_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma A2 and Theorem 4.2.6 (Kaplansky) of the handbook. The hypothesis TranscendentalLimit (H2) holds.'
+    - name: Singularity.T1DominanceInputs.exists_valuation_div_sub_aeval_lt_one
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.29 of the handbook, the approximation step. A quotient P(t) / Q(t) is close to a polynomial in t, by a geometric series.'
+    - name: Singularity.T1DominanceInputs.polynomialRepresentative_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.29 and Lemma 4.2.19 of the handbook. The hypothesis PolynomialRepresentative (H3) holds.'
+    - name: Singularity.T1DominanceInputs.dominanceAtValue_of_tieValue
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, in the form of kernel 13. The hypothesis TieValue (H4, Theorem 4.4.2) gives DominanceAtValue. TieValue is not proved, and Target T1 is not proved.'
+    - name: Singularity.T1DominanceOffValue.valuation_aeval_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If all the weights w(g_j(t)) w(t - a)^j with j >= 1 are smaller than 1, then w(g(t) - g(a)) < 1. The proof is the Taylor formula.'
+    - name: Singularity.T1DominanceOffValue.exists_forall_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If each index has a point where its weight is smaller than 1, then one point serves for all the indices.'
+    - name: Singularity.T1DominanceOffValue.isGLB_of_forall_one_le
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If all the weights of an index j are at least 1 and come near 1, then the greatest lower bound of the values w(t - a) is the value of a j-th root of 1 / g_j(t).'
+    - name: Singularity.T1DominanceOffValue.mul_pow_le_one_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the weights of an index j come near 1, then the weight of j at the greatest lower bound is at most 1.'
+    - name: Singularity.T1DominanceOffValue.aeval_mem_of_isCoordinate
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The value of a polynomial over B at a coordinate of L lies in L.'
+    - name: Singularity.T1DominanceOffValue.one_le_valuation_sub_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.30, part 2 of the handbook, from algebraic maximality. If B = k(z)^h is algebraically maximal in Omega, then w(wp(theta - c) - b) >= 1 for each c in L and b in B.'
+    - name: Singularity.T1DominanceOffValue.false_of_forall_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook. Off the values, a representative with a distance at least 0 gives a contradiction. Algebraic maximality and Case 2 of the proof are hypotheses.'
+    - name: Singularity.T1DominanceOffValue.exists_dominant_of_caseOne
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook. Off the values, the dichotomy of Case 1 gives the dominant index 1 in point form. Algebraic maximality and Case 2 of the proof are hypotheses.'
+    - name: Singularity.T1DominanceOffValue.exists_dominant_of_not_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook. If the values w(theta_0 - b) have no greatest lower bound in the value group, the dichotomy of Case 1 and algebraic maximality give the dominant index 1 in point form. Case 2 does not occur.'
+    - name: Singularity.T1DominanceOffValue.BaseAlgebraicallyMaximal
+      kind: statement
+      status: open
+      note: 'Volume V, Corollary 4.5.6 of the handbook. The henselian monomial base B = k(z)^h is algebraically maximal in Omega. For a prime p it is the statement of isAlgebraicallyMaximalIn_henselization_of_isT1Setting (pull request 575), which proves T1Perturbation.MonomialBaseMaximal. A named hypothesis on this branch.'
+    - name: Singularity.T1DominanceOffValue.CaseOneDichotomy
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof: the reduction, the components (a) and (b), and Case 1 with Theorem 4.4.2. Off the values, a representative has the dominant index 1 in point form or a distance at least 0. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DominanceOffValue.CaseTwoOffValue
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 2 with Sub-cases 2a and 2b. Off the values, no representative has all its weights at the greatest lower bound at most 1, the weight of the index 1 smaller than 1, and the weight of an index j >= 2 equal to 1. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DominanceOffValue.dominanceOffValue_of_cases
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. BaseAlgebraicallyMaximal, CaseOneDichotomy and CaseTwoOffValue give T1DefectStep.DominanceOffValue. The three hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.exists_valuation_sub_lt_of_forall_le
+      kind: theorem
+      status: proved
+      note: 'Part of the kernel of Target T2 (K2, issue #580), Volume IX, Proposition 4.2.41 (1) of the handbook. If the distance of t from K is not attained and alpha has a best approximation in K, then some b in K has w(t - b) < w(t - alpha). Target T2 is not proved.'
+    - name: Singularity.exists_valuation_sub_lt_of_isAlgebraic_of_bestApprox
+      kind: theorem
+      status: proved
+      note: 'K2 of Target T2 over a base in which each algebraic element has a best approximation. Each element algebraic over K is farther from t than some element of K.'
+    - name: Singularity.transcendental_of_bestApprox
+      kind: theorem
+      status: proved
+      note: 'Under the hypotheses of K2 over a defectless base, t is transcendental over K.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'K2 of Target T2 for a limit t of a pseudo Cauchy sequence c of transcendental type. For each alpha algebraic over K there is n with w(t - c n) < w(t - alpha).'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_valuation_sub_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'K2 of Target T2 for a limit of transcendental type, with an element b of K in place of c n.'
+    - name: Singularity.ImmediateOver.exists_valuation_sub_lt_iff_taylorMax
+      kind: theorem
+      status: proved
+      note: 'Part of the kernel of Target T2 (K3, issue #580), Volume IX, Lemma 4.2.26 of the handbook, over a general immediate base of rank one with best approximations. The distance of f(t) is the minimum of beta_j + j lambda, in cut form. Target T2 is not proved.'
+    - name: Singularity.ImmediateOver.exists_valuation_sub_lt_valuation_sub_of_bestApprox
+      kind: theorem
+      status: proved
+      note: 'K3 of Target T2: under the same hypotheses the distance of f(t) from K is not attained.'
+    - name: Singularity.ImmediateOver.exists_dominant_index_of_bestApprox
+      kind: theorem
+      status: proved
+      note: 'K3 of Target T2: under the same hypotheses there is a strictly dominant Taylor index k near the endpoint, and w(f(t) - f(a)) is the term of index k.'
+    - name: Singularity.isAlgebraic_of_pow_sub_self_eq
+      kind: theorem
+      status: proved
+      note: 'A root of X^p - X - a with a in K is algebraic over K.'
+    - name: Singularity.valuation_sub_artinSchreier_eq_pow
+      kind: theorem
+      status: proved
+      note: 'If theta^p - theta = g and w(theta - b) > 1, then w(g - (b^p - b)) = w(theta - b)^p.'
+    - name: Singularity.exists_valuation_pow_lt_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'The reverse inequality of K4 of Target T2. For each a in K some b in K has w(theta - b)^p < w(g - a). K2 for theta is a hypothesis.'
+    - name: Singularity.exists_valuation_sub_lt_iff_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Part of the kernel of Target T2 (K4, issue #580), Volume IX, Lemma 4.2.34 of the handbook, for g = theta^p - theta outside the base. dist(g, K) = p dist(theta, K) in cut form. K2 for theta and the roots of X^p - X - a are hypotheses. Target T2 is not proved.'
+    - name: Singularity.one_lt_valuation_sub_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'K4 of Target T2: under the same hypotheses w(g - a) > 1 for each a in K, so the distance of g is finite and at most 0.'
+    - name: Singularity.exists_valuation_sub_artinSchreier_lt
+      kind: theorem
+      status: proved
+      note: 'K4 of Target T2: under the same hypotheses the distance of g from K is not attained.'
+    - name: Singularity.one_lt_valuation_sub_of_artinSchreierClosed
+      kind: theorem
+      status: proved
+      note: 'If theta^p - theta = g with g in an intermediate field N in which each element of value at most 1 is in the image of the Artin-Schreier map, and theta is not in N, then w(theta - b) > 1 for each b in K.'
+    - name: Singularity.exists_valuation_sub_lt_iff_artinSchreier_of_bestApprox
+      kind: theorem
+      status: proved
+      note: 'Lemma B of the research notes on T2 (K4 over a defectless base). dist(theta, K) = (1/p) dist(g, K), in cut form, with best approximations, a non-attained distance of theta and an Artin-Schreier closed intermediate field N as hypotheses.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_iff_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'K4 of Target T2 for a limit theta of a pseudo Cauchy sequence of transcendental type. dist(g, K) = p dist(theta, K) in cut form.'
