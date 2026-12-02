@@ -6,6 +6,7 @@ import Singularity.Valuation.T1CaseOne
 import Singularity.Valuation.T1DistanceNegative
 import Singularity.Valuation.T1DistanceLink
 import Singularity.Valuation.T2DefectStep
+import Singularity.Valuation.T1CaseOneIrrational
 
 /-!
 # The rational case of Case 1 from the Frobenius reduction
@@ -45,7 +46,7 @@ Let `m` be the weight of the index `1` of `F`. The proof of kernel 11 shows that
 * `FrobeniusDescentRational p r` and `UnionFrobeniusDescentRational p r` are not proved. They are the Frobenius reduction of Section 4.3 of the handbook at a good centre for the weight `ℓ = w(ϖ)`: the radical base `K_E`, its graded `p`-basis, the immediate extension `N_E(θ) / N_E` and the grading of `N_E` by the values (Corollary 4.3.11 (1)), the parts (2) to (4) of Corollary 4.3.11, and the choice of the good centre (Definition 4.3.10). The bound `hCw` on the components is in the hypothesis. The merged results `Singularity.artinSchreier_cut_iff`, `Singularity.exists_valuation_aeval_sub_lt_of_artinSchreier` and `Singularity.IsTranscendentalPseudoLimit.endpointWeight_pow_le_of_artinSchreierCut` prove Corollary 4.3.11 (5), the component distance and the bound `hCw` under their own hypotheses (an archimedean value group, `M(F) = {1}` at a point near `t`, and the cut form). The merged results `Singularity.IsTranscendentalPseudoLimit.exists_frobeniusReduction` and `Singularity.IsTranscendentalPseudoLimit.exists_valuation_frobeniusReducedCoeff_eq` give the good centre and its stability. This file does not connect them to the setting of the field of roots.
 * `TieRational p r` and `UnionTieRational p r` are not proved. They are Theorem 4.4.2 of the handbook in the rational case off the values, in its top form. Its proof uses the tame base change `K' = K(x^λ)` (Lemmas 4.3.4 and 4.4.11), and it is not formalized in this setting.
 * The constant descent `G - ℘(y X^(J/p))` is not used. The research notes give an example where this descent does not end. The Frobenius reduction at a good centre replaces it.
-* `Singularity.T1CaseOne.CaseOneIrrational p r` and `UnionCaseOneIrrational p r` are not proved here.
+* `Singularity.T1CaseOne.CaseOneIrrational p r` and `UnionCaseOneIrrational p r` are not proved here. For them, `Singularity.T1CaseOneIrrational.exists_valuation_eq_pow_of_not_isGLB` is Lemma X over a union base in the cut form, and `Singularity.T1CaseOneIrrational.caseOneIrrational_of_oddDominantRepresentative` reduces the case of Target T1 to a named hypothesis. Lemma X is for the irrational case, where no two weights are equal. The rational case has ties, so this file uses the tie theorem instead.
 * Target T1 and Target T2 of the milestone S10 are not proved. Local uniformization in characteristic `p` in dimension 4 or more is open. This file does not prove it.
 
 ## References
@@ -235,7 +236,8 @@ variable {K Ω : Type u} [Field K] [Field Ω] [Algebra K Ω] (W : ValuationSubri
 
 /-- **The Frobenius reduction of a representative.** The polynomial `g ∈ K[X]` has the form `F + ∑_{a ∈ S} (C_a ^ p - C_a)` over `Ω`, as at the end of the Frobenius reduction at a good centre (Corollary 4.3.11 of the handbook, and the descent `f₀ = f^{(r)} - ℘(C_0)` of Case 1 of Theorem 4.4.4). There is a grading `V` of `Ω` by the values with `K` and `t` in the degree `0`. The degrees of `S` are not `0`, and `C_a` has its coefficients in the degree `a`. At the weight `ℓ`, `M(F) = {1}`, the weight `m` of the index `1` of `F` has `1 ≤ m`, and each weight `x` of each `C_a` has `x ^ p ≤ m`. -/
 def IsFrobeniusDescent (p : ℕ) (t : Ω) (ℓ : W.ValueGroup) (g : K[X]) : Prop :=
-  ∃ (G : Type u) (_ : Zero G) (V : G → AddSubmonoid Ω) (S : Finset G) (C : G → Ω[X]) (F : Ω[X]),
+  ∃ (G : Type u) (_ : Zero G) (V : G → AddSubmonoid Ω) (S : Finset G) (C : G → Polynomial Ω)
+    (F : Polynomial Ω),
     IsValueGrading W.valuation V ∧ (∀ y : K, algebraMap K Ω y ∈ V 0) ∧ t ∈ V 0 ∧
       (0 : G) ∉ S ∧ (∀ a ∈ S, ∀ n, (C a).coeff n ∈ V a) ∧
       g.map (algebraMap K Ω) = F + ∑ a ∈ S, (C a ^ p - C a) ∧
@@ -258,8 +260,9 @@ variable {W} {p : ℕ} [Fact p.Prime] [CharP Ω p]
 /-- **The rational case of Case 1 from the descent.** Let `g ∈ K[X]` have the form `F + ∑_{a ∈ S} (C_a ^ p - C_a)` over `Ω`, as in `Singularity.isLinearlyDominant_or_le_one_of_descent`, with `K` and `t` in the degree `0`, and let the tie theorem hold for `g` in its top form. Write `β_j = w(g_j(t))`. Then `g_1(t) ≠ 0` and `β_j ℓ^(j - 1) < β_1` for `2 ≤ j ≤ deg g`, or `β_j ℓ^j ≤ 1` for `1 ≤ j ≤ deg g`. This is the conclusion of `Singularity.T1CaseOne.CaseOneRational`. -/
 theorem caseOne_of_descent {G : Type*} [Zero G] {V : G → AddSubmonoid Ω}
     (hV : IsValueGrading W.valuation V) (hK : ∀ y : K, algebraMap K Ω y ∈ V 0) {t : Ω}
-    (ht : t ∈ V 0) {ℓ : W.ValueGroup} (hℓ : ℓ ≠ 0) {g : K[X]} {F : Ω[X]} {S : Finset G}
-    (hS : (0 : G) ∉ S) {C : G → Ω[X]} (hC : ∀ a ∈ S, ∀ n, (C a).coeff n ∈ V a)
+    (ht : t ∈ V 0) {ℓ : W.ValueGroup} (hℓ : ℓ ≠ 0) {g : K[X]} {F : Polynomial Ω}
+    {S : Finset G}
+    (hS : (0 : G) ∉ S) {C : G → Polynomial Ω} (hC : ∀ a ∈ S, ∀ n, (C a).coeff n ∈ V a)
     (hg : g.map (algebraMap K Ω) = F + ∑ a ∈ S, (C a ^ p - C a))
     (hF : IsLinearlyDominant W.valuation t ℓ F) (hm : 1 ≤ endpointWeight W.valuation t ℓ F 1)
     (hCw : ∀ a ∈ S, ∀ i, 1 ≤ i →
