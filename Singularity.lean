@@ -507,7 +507,6 @@ import Singularity.Valuation.T1HahnBase
 import Singularity.Valuation.KaplanskyAlgebraic
 import Singularity.Valuation.T1ResidueField
 import Singularity.Valuation.T1TranscendentalType
-import Singularity.Valuation.T1TranscendentalType
 import Singularity.Valuation.T1BasePBasis
 import Singularity.Valuation.T1SwapHensel
 import Singularity.Algebra.PerfectOfFinite
