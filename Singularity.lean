@@ -588,6 +588,7 @@ import Singularity.Valuation.T2SupportSequence
 import Singularity.Valuation.T2TieOddDistance
 import Singularity.Valuation.T2RationalSubfield
 import Singularity.Valuation.T2TameDescent
+import Singularity.Valuation.T2ConjugateSwap
 import Singularity.Valuation.T2SupportFiniteIndex
 import Singularity.Valuation.T2MonomialSection
 import Singularity.Valuation.T2PBasis

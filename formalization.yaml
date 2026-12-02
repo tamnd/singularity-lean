@@ -13206,12 +13206,12 @@ status:
       note: 'Volume IX, Lemma 5.4.1, part 3 of the handbook, for the group G prime = n0^(-1) G, as used in Proposition 5.4.12, for Target T2. The union base of the monomials psi with psi(u) ^ n0 = phi(u) is algebraically maximal. This is T2DefectStep.RootBaseMaximal without the hypothesis that p is prime. For a prime p it is proved (powerBaseMaximal_of_prime). Not proved for other p.'
     - name: Singularity.T2TameDescent.ConjugateApproximation
       kind: statement
-      status: open
-      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook, over an algebraically maximal base B in the setting of Target T2. The form of T1TameComponent.ConjugateApproximation with a general base. Not proved.'
+      status: proved
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook, over an algebraically maximal base B in the setting of Target T2. The form of T1TameComponent.ConjugateApproximation with a general base. Proved for each p as T2ConjugateSwap.conjugateApproximation_holds.'
     - name: Singularity.T2TameDescent.SwapCoordinate
       kind: statement
-      status: open
-      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0, over an algebraically maximal base B in the setting of Target T2. The form of T1TameComponent.SwapCoordinate with a general base. Not proved.'
+      status: proved
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0, over an algebraically maximal base B in the setting of Target T2. The form of T1TameComponent.SwapCoordinate with a general base. Proved for each p as T2ConjugateSwap.swapCoordinate_holds.'
     - name: Singularity.T2TameDescent.TameComponent
       kind: statement
       status: open
@@ -13239,7 +13239,47 @@ status:
     - name: Singularity.T2TameDescent.tameDescent_of_prime
       kind: theorem
       status: proved
-      note: 'Volume IX, Proposition 5.4.12 of the handbook, for Target T2. For a prime p, ConjugateApproximation and SwapCoordinate give the hypothesis B7 (T2Assembly.TameDescent). The two hypotheses are not proved, and Target T2 is not proved.'
+      note: 'Volume IX, Proposition 5.4.12 of the handbook, for Target T2. For a prime p, ConjugateApproximation and SwapCoordinate give the hypothesis B7 (T2Assembly.TameDescent). The two hypotheses are proved in T2ConjugateSwap. Target T2 is not proved.'
+    - name: Singularity.T2ConjugateSwap.exists_hasseDeriv_le
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.7 of the handbook, the bound over a general algebraically maximal base B, for Target T2. For R with coefficients in B, some a in B has w(R_i(theta)) gamma_a ^ i at most w(R(theta)) for each i.'
+    - name: Singularity.T2ConjugateSwap.exists_eval_sub_le
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.7 of the handbook, the Taylor tail over a general algebraically maximal base B, for Target T2.'
+    - name: Singularity.T2ConjugateSwap.exists_le_of_mem
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.6 of the handbook, in the weak form, for an element t of L outside B, over a general algebraically maximal base B, for Target T2.'
+    - name: Singularity.T2ConjugateSwap.exists_approx
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.8 of the handbook, over a general base B, for Target T2. If B(theta) is dense in L and the value group is archimedean, each element of L is near P(theta) with P over B.'
+    - name: Singularity.T2ConjugateSwap.exists_dominant
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.7 of the handbook, the dominant index over a general base B, for Target T2.'
+    - name: Singularity.T2ConjugateSwap.isCoordinateOver_eval
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0, over a general algebraically maximal base B, for Target T2. P(theta) is a coordinate of L over B, and each bound of the distance of theta is a bound of the distance of P(theta).'
+    - name: Singularity.T2ConjugateSwap.exists_conjugate_approx
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook, over a general algebraically maximal base B, for Target T2, when each henselization is dense and the value group is archimedean.'
+    - name: Singularity.T2ConjugateSwap.swapCoordinate_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, as used in Lemma 5.4.11, for Target T2. The hypothesis T2TameDescent.SwapCoordinate holds for each p.'
+    - name: Singularity.T2ConjugateSwap.conjugateApproximation_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook, as used in Lemma 5.4.11, for Target T2. The hypothesis T2TameDescent.ConjugateApproximation holds for each p.'
+    - name: Singularity.T2ConjugateSwap.tameDescent_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.12 of the handbook, with Lemma 5.4.11, for Target T2. For a prime p, the hypothesis B7 (T2Assembly.TameDescent) holds. Target T2 is not proved.'
     - name: Singularity.T2CompleteChoice.mem_of_isAlgebraicallyMaximalIn
       kind: theorem
       status: proved
