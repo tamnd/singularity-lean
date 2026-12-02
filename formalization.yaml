@@ -12799,10 +12799,38 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 5.2.2, part 6, of the handbook, for Target T2. Each element of G lies in a level, so the levels form a directed family with union G.'
+    - name: Singularity.T2UnionMaximal.henselianLocalRing_of_directed
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 5.11 of the handbook, the setting, for Target T2. A directed union of henselian subfields of an algebraically closed valued field is henselian.'
+    - name: Singularity.T2UnionMaximal.exists_mem_level_of_mem_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 5.11 of the handbook, the setting, with Lemma 5.2.4, part 3, for Target T2. The union base B = h(K_G) is the directed union of the levels B_H = h(K_H) for the levels H.'
+    - name: Singularity.T2UnionMaximal.valueGroup_inf_le_level
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.11.2, part 2, of the handbook, with Lemma 3.55.10, part 3, for Target T2. For a finite extension L prime of a level B_H, Gamma_L prime meets Gamma_B inside Gamma_(L prime meet B).'
+    - name: Singularity.T2UnionMaximal.isAlgebraicallyMaximalIn_level
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.11.1, part 3, of the handbook, for Target T2. For a finitely generated subgroup H of the value group, the level B_H = h(k(x^H)) is algebraically maximal. The proof uses fact (M1), Volume V, Corollary 4.5.6.'
+    - name: Singularity.T2UnionMaximal.isAlgebraicallyMaximalIn_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.11.3, part 1, of the handbook, for Target T2. In the setting of Target T2, with monomial data and a monomial map, the union base B = h(k(x^G)) is algebraically maximal. This is the main part of kernel K1 of issue 580. Theorem 5.11.3, part 2, is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2UnionMaximal.exists_bestApprox_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.11.3, part 1, of the handbook, with Kaplansky, Theorem 3, for Target T2. Each element algebraic over the union base B has a best approximation in B. This is the hypothesis hbest of Singularity.Valuation.T2DistanceKernel for the base B.'
+    - name: Singularity.T2UnionMaximal.exists_valuation_sub_lt_of_isAlgebraic_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.2.41 of the handbook, with Theorem 5.11.3, part 1, for Target T2. If the distance of t from the union base B is not attained, then each element algebraic over B is farther from t than some element of B.'
     - name: Singularity.T2Assembly.T2Hypotheses
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. The others are not proved.'
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. Lemma 5.4.3 (Perturbation) is proved for a prime p in T2UnionPerturbation. The others are not proved.'
     - name: Singularity.T2Assembly.exists_valuation_sub_lt
       kind: theorem
       status: proved
@@ -12830,7 +12858,7 @@ status:
     - name: Singularity.T2Perturbation.UnionBaseMaximal
       kind: statement
       status: open
-      note: 'Volume IX, Lemma 5.4.1, part 3 of the handbook, for Target T2. The union base B = h(k(x^G)) is algebraically maximal. This is kernel K1 in the form that Lemma 5.4.3 uses. It is not proved.'
+      note: 'Volume IX, Lemma 5.4.1, part 3 of the handbook, for Target T2. The union base B = h(k(x^G)) is algebraically maximal. This is kernel K1 in the form that Lemma 5.4.3 uses. For a prime p, Singularity.T2UnionPerturbation.unionBaseMaximal_holds proves it.'
     - name: Singularity.T2Perturbation.IsCoordinateOver.of_perturbation
       kind: theorem
       status: proved
@@ -12839,6 +12867,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 5.4.3 of the handbook, for Target T2. The hypothesis UnionBaseMaximal (kernel K1) gives the hypothesis Perturbation of the assembly of Target T2. K1 and Target T2 are not proved.'
+    - name: Singularity.T2UnionPerturbation.unionBaseMaximal_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.1, part 3, of the handbook, from Theorem 5.11.3, part 1, for Target T2. For a prime p, the named hypothesis T2Perturbation.UnionBaseMaximal p r holds. Target T2 is not proved.'
+    - name: Singularity.T2UnionPerturbation.perturbation_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.3 of the handbook, for Target T2. For a prime p, the hypothesis T2Assembly.Perturbation p r holds. This is one of the fourteen hypotheses of T2Assembly.T2Hypotheses. Target T2 is not proved.'
     - name: Singularity.TieOddDistance
       kind: statement
       status: open

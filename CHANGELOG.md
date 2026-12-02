@@ -4,6 +4,11 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the main part of kernel K1 of Target T2 (issue #580), in `Singularity/Valuation/T2UnionMaximal.lean` (Volume 9, Lemma 5.11.1, part 3, Lemma 5.11.2, part 2, and Theorem 5.11.3, part 1, of the handbook). In the setting of Target T2 with monomial data and a monomial map, the union base $B = h(k(x^G))$ is algebraically maximal in $\Omega$ (`isAlgebraicallyMaximalIn_unionBase`). The levels $B_H = h(k(x^H))$ for the finitely generated $H$ with $\Lambda \subseteq H$ are algebraically maximal by fact (M1) (`isAlgebraicallyMaximalIn_level`), their directed union is $B$ (`exists_mem_level_of_mem_unionBase`, with `henselianLocalRing_of_directed`), the residue field does not grow (`residueOver_level`), and the step "the monomials" holds (`valueGroup_inf_le_level`). With Kaplansky, Theorem 3, each element algebraic over $B$ has a best approximation in $B$ (`exists_bestApprox_unionBase`), which is the hypothesis `hbest` of `Singularity/Valuation/T2DistanceKernel.lean` for the base $B$, and K2 holds over $B$ (`exists_valuation_sub_lt_of_isAlgebraic_unionBase`). Theorem 5.11.3, part 2, the defectlessness of $B$ (Theorem 5.11.8) and Target T2 are not proved.
+- Prove the hypothesis `Perturbation` of the assembly of Target T2 (issue #580, Volume 9, Lemma 5.4.3 of the handbook) for a prime $p$, in `Singularity/Valuation/T2UnionPerturbation.lean`. The named hypothesis `UnionBaseMaximal` of `Singularity/Valuation/T2Perturbation.lean` holds by `isAlgebraicallyMaximalIn_unionBase` (`unionBaseMaximal_holds`), so `perturbation_of_unionBaseMaximal` gives `Perturbation` (`perturbation_holds`). The other hypotheses of the assembly and Target T2 are not proved.
+
 ## 0.4.110 - 2026-12-02
 
 ### Added
