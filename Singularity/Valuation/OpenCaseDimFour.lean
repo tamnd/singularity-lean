@@ -285,7 +285,7 @@ def LocalUniformizationPerfectInDim : Prop :=
 
 /-- **The reduction to perfect fields in transcendence degree 4.** For each prime `p`, local uniformization in transcendence degree 4 over perfect fields of characteristic `p` gives it over all fields of characteristic `p`.
 
-This is an added hypothesis of the main theorem. The library does not prove it. The step of degree `p` in the library uses the Frobenius map of `k`, so it needs a perfect field. -/
+This is an added hypothesis of the main theorem. The library does not prove it. The Frobenius descent `Singularity.exists_intermediateField_hasRegularCenter_of_isPurelyInseparable` uses the Frobenius map of `k`, so it needs a perfect field; the step of degree `p` itself does not. See `Singularity/Valuation/FrobeniusDescentAllFields.lean` for a form of the descent over every field. -/
 def LocalUniformizationOfPerfectFour : Prop :=
   ∀ p : ℕ, p.Prime → LocalUniformizationPerfectInDim.{u} p 4 → LocalUniformizationInDim.{u} p 4
 
