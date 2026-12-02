@@ -396,6 +396,7 @@ variable {p r : ℕ} {k K Ω : Type*} [Field k] [IsAlgClosed k] [CharP k p] [Fie
   {W : ValuationSubring Ω} {g : Fin r → Additive V.ValueGroupˣ} {x : Fin r → K}
   {ψ ψ' : V.ValueGroupˣ →* Ωˣ} {n : ℕ}
 
+omit [IsAlgClosed k] [CharP k p] in
 /-- **The monomials of the roots separate the exponents.** Let a monomial `ψ(u)` of value `1` have `u = 1`, and let `ψ'(u) ^ (p ^ n) = ψ(u)`. Let `y_i = ψ'(g_i)` with `g` independent modulo `p`. Let `c, c'` be nonzero elements of the union base `B` of `ψ`, and let `a ≠ b` be exponents in `{0, ..., p ^ n - 1} ^ r`. Then `w(c y ^ a) ≠ w(c' y ^ b)`. The value of `c` is the value of `ψ(s) = ψ'(s) ^ (p ^ n)`, so `c y ^ a` has the value of the monomial `ψ'(p ^ n s + ∑ a_i g_i)`. Equal values give `∑ (a_i - b_i) g_i ∈ p ^ n G`, and so `p ^ n` divides each `a_i - b_i`. -/
 theorem valuation_mul_prod_ne [Fact p.Prime] (hS : IsT2Setting r k K Ω V W)
     (hd : IsMonomialData p V g x) (h1 : ∀ u : V.ValueGroupˣ, W.valuation (ψ u : Ω) = 1 → u = 1)
@@ -550,5 +551,452 @@ theorem exists_isLinearlyDominant_of_root [Fact p.Prime] (hS : IsT2Setting r k K
     (valuation_mul_prod_ne hS hd h1 hψ') hc hs₀ hg₀ hdeg hy₀ hy₀0 hglb h4
 
 end Roots
+
+/-! ### The tie over a base -/
+
+section TieCore
+
+variable {p r : ℕ} {k K Ω : Type*} [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K]
+  [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω]
+  [IsScalarTower k K Ω] {V : ValuationSubring K} [Algebra k V] [IsScalarTower k V K]
+  {W : ValuationSubring Ω}
+
+/-- **The Artin-Schreier closure of `L`** (Volume 9, Lemma 4.2.19 of the handbook, in the setting of Target T2). Let `θ₀` be a coordinate of `L` over `B`. Then each `u ∈ L` with `w(u) ≤ 1` is `y ^ p - y` for some `y ∈ L`. This is the proof of `Singularity.T1TieRootObstruction.exists_pow_sub_self_eq_of_isCoordinate`: the residue field of `Ω` is `k`, the field `k` is algebraically closed, and `L` is henselian. -/
+theorem exists_pow_sub_self_eq_of_isCoordinateOver [Fact p.Prime] (hS : IsT2Setting r k K Ω V W)
+    {B L : IntermediateField k Ω} {θ₀ : Ω} (hC : IsCoordinateOver W B L θ₀)
+    (u : L) (hu : W.valuation (u : Ω) ≤ 1) : ∃ y : L, y ^ p - y = u := by
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
+  obtain ⟨e, he⟩ := exists_valuation_sub_lt_one_of_isT2Setting hS hu
+  obtain ⟨r₀, hr₀⟩ : ∃ r₀ : k, r₀ ^ p - r₀ = e := by
+    have hdeg : (X ^ p - (X + C e) : k[X]).degree = p := by
+      rw [degree_sub_eq_left_of_degree_lt] <;> rw [degree_X_pow]
+      rw [degree_X_add_C]
+      exact_mod_cast (Fact.out : p.Prime).one_lt
+    obtain ⟨r, hr⟩ := IsAlgClosed.exists_root _
+      (by rw [hdeg]; exact_mod_cast (Fact.out : p.Prime).ne_zero)
+    refine ⟨r, ?_⟩
+    simp only [IsRoot, eval_sub, eval_pow, eval_X, eval_add, eval_C] at hr
+    linear_combination hr
+  have : HenselianLocalRing (W.comap (algebraMap L Ω)).valuation.valuationSubring := by
+    have hPh := T2DefectStep.isHenselianIn_of_isCoordinateOver hC
+    unfold IsHenselianIn at hPh
+    rw [ValuationSubring.valuationSubring_valuation] at hPh ⊢
+    exact hPh
+  have hlt : (W.comap (algebraMap L Ω)).valuation (u - algebraMap k L e) < 1 := by
+    refine valuation_comap_lt_one ?_
+    rw [map_sub, ← IsScalarTower.algebraMap_apply]
+    exact he
+  obtain ⟨y, hy⟩ := exists_pow_sub_self_eq_of_valuation_lt_one _ hlt
+  refine ⟨y + algebraMap k L r₀, ?_⟩
+  have h1 : (y + algebraMap k L r₀) ^ p = y ^ p + algebraMap k L r₀ ^ p := add_pow_char _ _ _
+  have h2 := congrArg (algebraMap k L) hr₀
+  rw [map_sub, map_pow] at h2
+  rw [h1]
+  linear_combination hy + h2
+
+set_option maxHeartbeats 800000 in
+/-- **No Artin-Schreier root for an odd monomial over a base** (Volume 9, Theorem 4.4.2, Steps 1, 3 and 4, and Theorem 5.7.9, Step 2, of the handbook). Let `θ₀` be a coordinate of `L` over an algebraically maximal base `B`, let `L(θ)/L` be a defect step, and let the distance of `θ₀` to `B` be the value of `y₀`. Let `g ∈ B[X]` with `g(θ₀) = ℘(θ) - ℘(s)`, and let the weight of `g` at the index `1` be the largest weight. Let `m ∈ B` have this weight as its value, and let it not be the `p`-th power of a value of `L`. Then for each `c ∈ k^×` and each `A ∈ B` the equation `X ^ p - X = (c m)⁻¹ (g(θ₀) - A)` has no root `X ∈ L`, from the odd part obstruction `hobs` over `B`.
+
+This is the proof of `Singularity.T1TieRootObstruction.tieRootObstruction_of_oddPartObstruction` over the base `B`. -/
+theorem not_root_of_oddPart [Fact p.Prime] (hS : IsT2Setting r k K Ω V W)
+    {B L : IntermediateField k Ω} {θ₀ θ : Ω} (hC : IsCoordinateOver W B L θ₀)
+    (hD : IsDefectStep p k W L θ) (hmax : IsAlgebraicallyMaximalIn B W.valuation)
+    {cs : ℕ → B} (hcs : IsTranscendentalPseudoLimit W cs θ₀)
+    (hobs : ∀ θ' : Ω, ∀ κ ∈ B, ∀ A ∈ B, W.valuation κ < 1 →
+      (∀ y ∈ L, W.valuation κ ≠ W.valuation y ^ p) →
+      (∀ b ∈ B, 1 < W.valuation κ * W.valuation (θ' - b) ^ p) →
+      (∀ ρ : W.ValueGroup, 1 < ρ → ∃ b ∈ B, W.valuation κ * W.valuation (θ' - b) ^ p < ρ) →
+      ∀ X ∈ L, X ^ p - X ≠ κ * (θ' ^ p - θ' - A))
+    {y₀ : Ω} (hy₀0 : y₀ ≠ 0)
+    (hglb : IsGLB (Set.range fun b : B => W.valuation (θ₀ - algebraMap B Ω b)) (W.valuation y₀))
+    {s : Ω} (hs : s ∈ L) {g : B[X]} (hg : aeval θ₀ g = (θ ^ p - θ) - (s ^ p - s))
+    (hle : ∀ j, 1 ≤ j → W.valuation (aeval θ₀ (hasseDeriv j g)) * W.valuation y₀ ^ j ≤
+      W.valuation (aeval θ₀ (hasseDeriv 1 g)) * W.valuation y₀)
+    {m : Ω} (hm : m ∈ B) (hμ : W.valuation m = W.valuation (aeval θ₀ (hasseDeriv 1 g)) *
+      W.valuation y₀) (hnp : ∀ y ∈ L, W.valuation m ≠ W.valuation y ^ p)
+    {c : k} (hc : c ≠ 0) {A : Ω} (hA : A ∈ B) {X : Ω} (hX : X ∈ L) :
+    X ^ p - X ≠ (m * algebraMap k Ω c)⁻¹ * (aeval θ₀ g - A) := by
+  intro hXeq
+  classical
+  have hp : p.Prime := Fact.out
+  have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
+  have hBL : B ≤ L := T2Perturbation.IsCoordinateOver.base_le hC
+  -- The shifted generator `θ' = θ - s`.
+  have hD' : IsDefectStep p k W L (θ - s) := T1TieRootObstruction.isDefectStep_sub hD hs
+  have hθ' : (θ - s) ^ p - (θ - s) = aeval θ₀ g := by
+    rw [hg, sub_pow_char]
+    ring
+  -- The weights.
+  obtain ⟨M, hMdef⟩ : ∃ M, W.valuation m = M := ⟨_, rfl⟩
+  rw [hMdef] at hμ hnp
+  have hM : M = W.valuation (aeval θ₀ (hasseDeriv 1 g)) * W.valuation y₀ := hμ
+  have hle' : ∀ j, 1 ≤ j →
+      W.valuation (aeval θ₀ (hasseDeriv j g)) * W.valuation y₀ ^ j ≤ M := fun j hj =>
+    (hle j hj).trans_eq hμ.symm
+  have hM0 : M ≠ 0 := fun h0 => hnp 0 (zero_mem L) (by rw [h0, map_zero, zero_pow hp.ne_zero])
+  have hM0' : 0 < M := zero_lt_iff.2 hM0
+  have hdeg : 0 < g.natDegree := by
+    refine Nat.pos_of_ne_zero fun h0 => hM0 ?_
+    rw [hM, hasseDeriv_eq_zero_of_lt_natDegree g 1 (by omega), map_zero, map_zero, zero_mul]
+  -- Step 1: the distance of `g(θ₀)` to `B` is `M`.
+  have hdist_le : ∀ b : B, M < W.valuation (aeval θ₀ g - algebraMap B Ω b) := by
+    intro b
+    obtain ⟨a, ha⟩ := hcs.exists_taylorMax_lt g hdeg b
+    refine lt_of_le_of_lt ?_ ha
+    rw [hM]
+    calc W.valuation (aeval θ₀ (hasseDeriv 1 g)) * W.valuation y₀
+        ≤ W.valuation (aeval θ₀ (hasseDeriv 1 g)) * W.valuation (θ₀ - algebraMap B Ω a) ^ 1 := by
+          rw [pow_one]
+          exact mul_le_mul_right (hglb.1 (Set.mem_range_self a)) _
+      _ ≤ taylorMax W θ₀ g (W.valuation (θ₀ - algebraMap B Ω a)) :=
+          le_taylorMax g _ (Finset.mem_Icc.2 ⟨le_rfl, hdeg⟩)
+  have hdense := hcs.dense_of_isGLB hy₀0 hglb
+  have hdist_ge : ∀ ρ, M < ρ → ∃ b : B, W.valuation (aeval θ₀ g - algebraMap B Ω b) < ρ := by
+    intro ρ hρ
+    have hx : 1 < ρ * M⁻¹ := by
+      rw [lt_mul_inv_iff₀ hM0', one_mul]
+      exact hρ
+    obtain ⟨y, hy1, hyd⟩ := exists_one_lt_pow_lt hdense g.natDegree hx
+    have hy₀v : 0 < W.valuation y₀ := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hy₀0)
+    have hlt : W.valuation y₀ < W.valuation y₀ * y := lt_mul_of_one_lt_right hy₀v hy1
+    obtain ⟨_, ⟨a, rfl⟩, -, ha⟩ := hglb.exists_between hlt
+    refine ⟨g.eval a, ?_⟩
+    rw [Valuation.map_sub_swap]
+    refine lt_of_le_of_lt (valuation_eval_sub_aeval_le_taylorMax g a) ?_
+    rw [taylorMax, Finset.sup_lt_iff (lt_of_le_of_lt bot_le (hM0'.trans hρ))]
+    intro j hj
+    obtain ⟨hj1, hjd⟩ := Finset.mem_Icc.1 hj
+    calc W.valuation (aeval θ₀ (hasseDeriv j g)) * W.valuation (θ₀ - algebraMap B Ω a) ^ j
+        ≤ W.valuation (aeval θ₀ (hasseDeriv j g)) * (W.valuation y₀ * y) ^ j :=
+          mul_le_mul_right (pow_le_pow_left₀ zero_le ha.le j) _
+      _ = W.valuation (aeval θ₀ (hasseDeriv j g)) * W.valuation y₀ ^ j * y ^ j := by
+          rw [mul_pow, mul_assoc]
+      _ ≤ M * y ^ g.natDegree := mul_le_mul' (hle' j hj1) (pow_le_pow_right₀ hy1.le hjd)
+      _ < M * (ρ * M⁻¹) := mul_lt_mul_of_pos_left hyd hM0'
+      _ = ρ := by rw [mul_comm ρ, ← mul_assoc, mul_inv_cancel₀ hM0, one_mul]
+  -- Step 2: the distance of `θ - s` to `B` is not attained.
+  have hnot : ∀ b : B, ∃ b' : B,
+      W.valuation (θ - s - algebraMap B Ω b') < W.valuation (θ - s - algebraMap B Ω b) := by
+    intro b
+    have hθ : θ ∈ L ⊔ adjoin k {θ} := (le_sup_right : adjoin k {θ} ≤ L ⊔ adjoin k {θ})
+      (mem_adjoin_simple_self k θ)
+    have hmem : θ - s - (b : Ω) ∈ L ⊔ adjoin k {θ} :=
+      sub_mem (sub_mem hθ (le_sup_left (b := adjoin k {θ}) hs))
+        (le_sup_left (b := adjoin k {θ}) (hBL b.2))
+    have hne : θ - s - (b : Ω) ≠ 0 := fun h0 => hD.not_mem (by
+      rw [show θ = (θ - s - b) + s + b by ring, h0, zero_add]
+      exact add_mem hs (hBL b.2))
+    obtain ⟨b₁, hb₁, hlt⟩ := T1Perturbation.exists_sub_lt_of_immediate
+      (hBL.trans le_sup_left) (T2DefectStep.value_of_isDefectStep hC hD)
+      (T2DefectStep.residue_of_isDefectStep hC hD) hmem hne
+    refine ⟨⟨(b : Ω) + b₁, add_mem b.2 hb₁⟩, ?_⟩
+    change W.valuation (θ - s - ((b : Ω) + b₁)) < W.valuation (θ - s - b)
+    rw [← sub_sub]
+    exact hlt
+  -- Step 3: best approximation, the roots of `X ^ p - X - a` and the bound `w(θ - s - b) > 1`.
+  have hbest : ∀ α : Ω, IsAlgebraic B α → ∃ b₀ : B, ∀ b : B,
+      W.valuation (α - algebraMap B Ω b₀) ≤ W.valuation (α - algebraMap B Ω b) :=
+    fun α hα => exists_bestApprox_of_isAlgebraicallyMaximalIn W.valuation hmax hα
+  have hsep : ∀ α : Ω, IsAlgebraic B α →
+      ∃ b : B, W.valuation (θ - s - algebraMap B Ω b) < W.valuation (θ - s - α) :=
+    fun _ hα => exists_valuation_sub_lt_of_isAlgebraic_of_bestApprox W.valuation hnot hbest hα
+  have hroot : ∀ a : B, ∃ α : Ω, α ^ p - α = algebraMap B Ω a := by
+    intro a
+    have hdeg :
+        (Polynomial.X ^ p - (Polynomial.X + C (algebraMap B Ω a)) : Polynomial Ω).degree = p := by
+      rw [degree_sub_eq_left_of_degree_lt] <;> rw [degree_X_pow]
+      rw [degree_X_add_C]
+      exact_mod_cast hp.one_lt
+    obtain ⟨α, hα⟩ := IsAlgClosed.exists_root _ (by rw [hdeg]; exact_mod_cast hp.ne_zero)
+    refine ⟨α, ?_⟩
+    simp only [IsRoot, eval_sub, eval_pow, eval_X, eval_add, eval_C] at hα
+    linear_combination hα
+  have hfar : ∀ b : B, 1 < W.valuation (θ - s - algebraMap B Ω b) := fun b =>
+    one_lt_valuation_sub_algebraMap (K := L) (W.valuation.comap (algebraMap L Ω)) W.valuation
+      (fun _ => rfl) (θ := θ - s) (a := ⟨_, hD'.artinSchreier⟩) rfl
+      (fun u hu => exists_pow_sub_self_eq_of_isCoordinateOver hS hC u hu)
+      (fun c' h' => hD'.not_mem (by rw [h']; exact c'.2)) ⟨b, hBL b.2⟩
+  -- Step 4: the sign of `μ`.
+  have hM1 : 1 < M := by
+    refine lt_of_le_of_ne (not_lt.1 fun hlt => ?_) fun h1 => ?_
+    · obtain ⟨a, ha⟩ := hdist_ge 1 hlt
+      exact absurd (one_lt_valuation_sub_of_artinSchreier W.valuation hθ' hfar hroot hsep a)
+        (not_lt.2 ha.le)
+    · exact hnp 1 (one_mem L) (by rw [map_one, one_pow, h1])
+  -- Step 5: the scaling `κ = (c m)⁻¹`.
+  have hcv : W.valuation (algebraMap k Ω c) = 1 := valuation_algebraMap_eq_one_of_isT2Setting hS hc
+  have hκB : (m * algebraMap k Ω c)⁻¹ ∈ B :=
+    inv_mem (mul_mem hm (IntermediateField.algebraMap_mem B c))
+  have hκM : W.valuation (m * algebraMap k Ω c)⁻¹ * M = 1 := by
+    rw [map_inv₀, map_mul, hcv, mul_one, hMdef, inv_mul_cancel₀ hM0]
+  have hκinv : W.valuation (m * algebraMap k Ω c)⁻¹ = M⁻¹ :=
+    eq_inv_of_mul_eq_one_left hκM
+  have hκ0 : 0 < W.valuation (m * algebraMap k Ω c)⁻¹ := by
+    rw [hκinv]
+    exact inv_pos.2 hM0'
+  refine hobs (θ - s) _ hκB A hA ?_ ?_ ?_ ?_ X hX ?_
+  · rw [hκinv]
+    exact inv_lt_one_of_one_lt₀ hM1
+  · intro y hy heq
+    refine hnp y⁻¹ (inv_mem hy) ?_
+    rw [map_inv₀, inv_pow, ← heq, hκinv, inv_inv]
+  · intro b hb
+    have h1 := valuation_sub_artinSchreier_eq_pow W.valuation hθ' (hfar ⟨b, hb⟩)
+    have h2 := hdist_le (⟨b, hb⟩ ^ p - ⟨b, hb⟩)
+    rw [h1] at h2
+    exact hκM.symm.trans_lt (mul_lt_mul_of_pos_left h2 hκ0)
+  · intro ρ hρ
+    obtain ⟨a, ha⟩ := hdist_ge (ρ * M) (lt_mul_of_one_lt_left hM0' hρ)
+    obtain ⟨b, hb⟩ := exists_valuation_pow_lt_of_artinSchreier W.valuation hθ' hfar hroot hsep a
+    refine ⟨b, b.2, ?_⟩
+    calc W.valuation (m * algebraMap k Ω c)⁻¹ * W.valuation (θ - s - b) ^ p
+        < W.valuation (m * algebraMap k Ω c)⁻¹ * (ρ * M) :=
+          mul_lt_mul_of_pos_left (hb.trans ha) hκ0
+      _ = ρ := by rw [mul_left_comm, hκM, mul_one]
+  · rw [hθ']
+    exact hXeq
+
+set_option maxHeartbeats 800000 in
+/-- **The tie theorem over a base** (Volume 9, Theorem 4.4.2, in the setting of Target T2). Let `θ₀` be a coordinate of `L` over `B`, let `L(θ)/L` be a defect step, and let the distance of `θ₀` to `B` be the value of `y₀ ∈ B`. Let `g ∈ B[X]`, let the weight of `g` at the index `1` be the largest weight, and let the weight at an index `J ≥ 2` be equal to it. Then `w(g_J(θ₀))` is the `p`-th power of a value of `B`, from the root obstruction `h7` for each `m ∈ B` with this weight as its value.
+
+This is the proof of `Singularity.T1TieValue.exists_valuation_eq_pow_of_data` over the base `B`. -/
+theorem exists_valuation_eq_pow_of_tie (hS : IsT2Setting r k K Ω V W)
+    {B L : IntermediateField k Ω} {θ₀ θ : Ω} (hC : IsCoordinateOver W B L θ₀)
+    (hD : IsDefectStep p k W L θ) {c : ℕ → B} (hc : IsTranscendentalPseudoLimit W c θ₀)
+    {y₀ : Ω} (hy₀ : y₀ ∈ B) (hy₀0 : y₀ ≠ 0)
+    (hglb : IsGLB (Set.range fun b : B => W.valuation (θ₀ - algebraMap B Ω b)) (W.valuation y₀))
+    {g : B[X]}
+    (h7 : ∀ m ∈ B, W.valuation m =
+        W.valuation (aeval θ₀ (hasseDeriv 1 g)) * W.valuation y₀ →
+      (∀ y ∈ L, W.valuation m ≠ W.valuation y ^ p) →
+      ∀ e : k, e ≠ 0 → ∀ A ∈ B, ∀ X ∈ L,
+        X ^ p - X ≠ (m * algebraMap k Ω e)⁻¹ * (aeval θ₀ g - A))
+    {J : ℕ} (hJ : 2 ≤ J)
+    (hle : ∀ j, 1 ≤ j → W.valuation (aeval θ₀ (hasseDeriv j g)) * W.valuation y₀ ^ j ≤
+      W.valuation (aeval θ₀ (hasseDeriv 1 g)) * W.valuation y₀)
+    (heq : W.valuation (aeval θ₀ (hasseDeriv J g)) * W.valuation y₀ ^ J =
+      W.valuation (aeval θ₀ (hasseDeriv 1 g)) * W.valuation y₀) :
+    ∃ b ∈ B, W.valuation (aeval θ₀ (hasseDeriv J g)) = W.valuation b ^ p := by
+  classical
+  -- The characteristic.
+  have hp : p.Prime := T1DefectStep.prime_of_isDefectStep hD
+  have : Fact p.Prime := ⟨hp⟩
+  have : CharP B p := charP_of_injective_algebraMap (algebraMap k B).injective p
+  have hy₀v : W.valuation y₀ ≠ 0 := (Valuation.ne_zero_iff _).2 hy₀0
+  -- The case `g_1(θ₀) = 0`.
+  by_cases h10 : W.valuation (aeval θ₀ (hasseDeriv 1 g)) * W.valuation y₀ = 0
+  · refine ⟨0, zero_mem B, ?_⟩
+    rw [h10] at heq
+    rw [map_zero, zero_pow hp.ne_zero]
+    exact (mul_eq_zero.1 heq).resolve_right (pow_ne_zero _ hy₀v)
+  -- The base and the coordinate.
+  have hBL : B ≤ L := T2Perturbation.IsCoordinateOver.base_le hC
+  have hθ₀L : θ₀ ∈ L := hC.mem
+  -- The algebras.
+  let : Algebra B L := (inclusion hBL).toRingHom.toAlgebra
+  have : IsScalarTower B L Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  -- The valuation of `L`.
+  let WL := W.comap (algebraMap L Ω)
+  have : HenselianLocalRing WL := by
+    have hPh := T2DefectStep.isHenselianIn_of_isCoordinateOver hC
+    unfold IsHenselianIn at hPh
+    rwa [ValuationSubring.valuationSubring_valuation] at hPh
+  -- The elements.
+  let tL : L := ⟨θ₀, hθ₀L⟩
+  let ΛL : L := ⟨y₀, hBL hy₀⟩
+  have hev : ∀ P : B[X], algebraMap L Ω (aeval tL P) = aeval θ₀ P := fun P => by
+    rw [← aeval_algebraMap_apply]
+    rfl
+  -- The element `m`.
+  obtain ⟨m, hmB, hμ⟩ : ∃ m ∈ B, W.valuation m =
+      W.valuation (aeval θ₀ (hasseDeriv 1 g)) * W.valuation y₀ := by
+    have hu : algebraMap L Ω (aeval tL (hasseDeriv 1 g) * ΛL) ∈ L := (aeval tL _ * ΛL).2
+    have hu0 : algebraMap L Ω (aeval tL (hasseDeriv 1 g) * ΛL) ≠ 0 := by
+      intro h0
+      apply h10
+      rw [map_mul (algebraMap L Ω), hev] at h0
+      rw [← W.valuation.map_mul]
+      exact (Valuation.zero_iff _).2 h0
+    obtain ⟨b, hb, hub⟩ := hC.value _ hu hu0
+    refine ⟨b, hb, ?_⟩
+    rw [← hub, map_mul (algebraMap L Ω), hev, W.valuation.map_mul]
+    rfl
+  let mL : L := ⟨m, hBL hmB⟩
+  -- The comparison of the weights.
+  have hprod : ∀ j, algebraMap L Ω (aeval tL (hasseDeriv j g) * ΛL ^ j) =
+      aeval θ₀ (hasseDeriv j g) * y₀ ^ j := fun j => by
+    rw [map_mul (algebraMap L Ω), map_pow (algebraMap L Ω), hev]
+    rfl
+  have hwle : ∀ j, WL.valuation (aeval tL (hasseDeriv j g)) * WL.valuation ΛL ^ j ≤
+      WL.valuation mL ↔
+        W.valuation (aeval θ₀ (hasseDeriv j g)) * W.valuation y₀ ^ j ≤ W.valuation m :=
+      fun j => by
+    rw [← WL.valuation.map_pow, ← WL.valuation.map_mul,
+      valuation_le_iff_of_comap_eq (f := algebraMap L Ω) rfl, hprod, W.valuation.map_mul,
+      W.valuation.map_pow]
+    rfl
+  have hweq : ∀ j, WL.valuation (aeval tL (hasseDeriv j g)) * WL.valuation ΛL ^ j =
+      WL.valuation mL ↔
+        W.valuation (aeval θ₀ (hasseDeriv j g)) * W.valuation y₀ ^ j = W.valuation m :=
+      fun j => by
+    rw [← WL.valuation.map_pow, ← WL.valuation.map_mul,
+      valuation_eq_iff_of_comap_eq (f := algebraMap L Ω) rfl, hprod, W.valuation.map_mul,
+      W.valuation.map_pow]
+    rfl
+  -- The inputs of the tie theorem.
+  have hT : IsTranscendentalPseudoLimit WL c tL := isTranscendentalPseudoLimit_comap (t := tL) hc
+  have hΛ : ΛL ≠ 0 := fun h0 => hy₀0 (congrArg Subtype.val h0)
+  have hglbL : IsGLB (Set.range fun a : B => WL.valuation (tL - algebraMap B L a))
+      (WL.valuation ΛL) :=
+    isGLB_comap (F := L) (fun a : B => tL - algebraMap B L a) ΛL hglb
+  have hμle : ∀ j ∈ Icc 1 g.natDegree,
+      WL.valuation (aeval tL (hasseDeriv j g)) * WL.valuation ΛL ^ j ≤ WL.valuation mL :=
+    fun j hj => (hwle j).2 ((hle j (Finset.mem_Icc.1 hj).1).trans_eq hμ.symm)
+  have h1L : WL.valuation (aeval tL (hasseDeriv 1 g)) * WL.valuation ΛL = WL.valuation mL := by
+    have h := (hweq 1).2 (by rw [hμ, pow_one])
+    rwa [pow_one] at h
+  have hJL : WL.valuation (aeval tL (hasseDeriv J g)) * WL.valuation ΛL ^ J =
+      WL.valuation mL := (hweq J).2 (heq.trans hμ.symm)
+  have hJd : J ≤ g.natDegree := by
+    by_contra hlt
+    rw [hasseDeriv_eq_zero_of_lt_natDegree g J (not_le.1 hlt), map_zero, map_zero,
+      zero_mul] at heq
+    exact h10 heq.symm
+  have hι : ∀ e : k, e ≠ 0 → WL.valuation (algebraMap k L e) = 1 := fun e he =>
+    (valuation_eq_one_iff_of_comap_eq (f := algebraMap L Ω) rfl _).2
+      (valuation_algebraMap_eq_one_of_isT2Setting hS he)
+  have hres : ∀ y : L, WL.valuation y ≤ 1 → ∃ e : k, WL.valuation (y - algebraMap k L e) < 1 := by
+    intro y hy
+    have hy' := (valuation_le_iff_of_comap_eq (A := W) (f := algebraMap L Ω) rfl y 1).1
+      (by rwa [map_one])
+    rw [map_one, map_one] at hy'
+    obtain ⟨e, he⟩ := exists_valuation_sub_lt_one_of_isT2Setting hS hy'
+    refine ⟨e, valuation_comap_lt_one ?_⟩
+    rw [map_sub, ← IsScalarTower.algebraMap_apply]
+    exact he
+  have hSc : ∀ n, algebraMap B L (c n) ∈ Set.range (algebraMap B L) := fun n => ⟨c n, rfl⟩
+  have hobs : TieObstruction WL.valuation (algebraMap k L) p (g.map (algebraMap B L)) tL mL
+      (Set.range (algebraMap B L)) := by
+    rintro hnp e he _ ⟨a, rfl⟩ X hX
+    refine h7 m hmB hμ (fun y hy hyp => hnp ⟨y, hy⟩ ?_) e he _ (g.eval a).2 X X.2 ?_
+    · rw [← WL.valuation.map_pow, valuation_eq_iff_of_comap_eq (f := algebraMap L Ω) rfl,
+        map_pow (algebraMap L Ω), W.valuation.map_pow]
+      exact hyp
+    · have h := congrArg (algebraMap L Ω) hX
+      have hevb : algebraMap L Ω ((g.map (algebraMap B L)).eval (algebraMap B L a)) =
+          ((g.eval a : B) : Ω) := by
+        rw [eval_map_algebraMap, ← aeval_algebraMap_apply, ← IsScalarTower.algebraMap_apply,
+          aeval_algebraMap_apply, coe_aeval_eq_eval]
+        rfl
+      rw [map_sub, map_pow, map_mul, map_inv₀, map_mul, map_sub, hevb, eval_map_algebraMap,
+        hev, ← IsScalarTower.algebraMap_apply] at h
+      exact h
+  -- The tie theorem.
+  obtain ⟨y, hy⟩ := hT.tie_value_mem_pGroup (k := k) g hΛ hglbL hμle h1L (by omega) hJd hJL
+    (algebraMap k L) hι hres hSc hobs
+  rw [← WL.valuation.map_pow, valuation_eq_iff_of_comap_eq (f := algebraMap L Ω) rfl,
+    map_pow (algebraMap L Ω), W.valuation.map_pow, hev] at hy
+  -- The value of `y` is a value of `B`.
+  by_cases hy0 : y = 0
+  · refine ⟨0, zero_mem B, ?_⟩
+    rw [hy, hy0, map_zero]
+  · have hyΩ : algebraMap L Ω y ≠ 0 := fun h0 => hy0 (Subtype.ext h0)
+    obtain ⟨b, hb, hyb⟩ := hC.value _ y.2 hyΩ
+    exact ⟨b, hb, hy.trans (congrArg (· ^ p) hyb)⟩
+
+end TieCore
+
+/-! ### The odd part obstruction over the union base -/
+
+section TieRoot
+
+variable {p r : ℕ} {k K Ω : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field K]
+  [Algebra k K] [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω]
+  [IsScalarTower k K Ω] {V : ValuationSubring K} [Algebra k V] [IsScalarTower k V K]
+  {W : ValuationSubring Ω} {g : Fin r → Additive V.ValueGroupˣ} {x : Fin r → K}
+  {φ ψ : V.ValueGroupˣ →* Ωˣ} {n₀ : ℕ}
+
+/-- **The odd part obstruction over the union base, in membership form** (Volume 9, Theorem 5.7.9, Step 2, and Theorem 5.7.15, part 1, of the handbook). Let `B` be the union base of `ψ` with `ψ(u) ^ n₀ = φ(u)`, and let `L ⊇ B` have the values of `B`. Then the conclusion of `Singularity.T2Dominance.tieOddPartObstruction_rootBase` for `N = L` holds with the membership in `B` and `L` in place of the maps of a tower. -/
+theorem oddPart_rootBase [Fact p.Prime] (hS : IsT2Setting r k K Ω V W)
+    (hd : IsMonomialData p V g x) (hφ : IsMonomialMap k K V W g x φ) (hn₀ : 0 < n₀)
+    (hcop : n₀.Coprime p) (hψ : ∀ u, ψ u ^ n₀ = φ u) {L : IntermediateField k Ω}
+    (hBL : unionBase k W ψ ≤ L)
+    (hval : ∀ y ∈ L, y ≠ 0 → ∃ b ∈ unionBase k W ψ, W.valuation y = W.valuation b) (θ' : Ω) :
+    ∀ κ ∈ unionBase k W ψ, ∀ A ∈ unionBase k W ψ, W.valuation κ < 1 →
+      (∀ y ∈ L, W.valuation κ ≠ W.valuation y ^ p) →
+      (∀ b ∈ unionBase k W ψ, 1 < W.valuation κ * W.valuation (θ' - b) ^ p) →
+      (∀ ρ : W.ValueGroup, 1 < ρ →
+        ∃ b ∈ unionBase k W ψ, W.valuation κ * W.valuation (θ' - b) ^ p < ρ) →
+      ∀ X ∈ L, X ^ p - X ≠ κ * (θ' ^ p - θ' - A) := by
+  let : Algebra (unionBase k W ψ) L := (inclusion hBL).toRingHom.toAlgebra
+  have : IsScalarTower (unionBase k W ψ) L Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have h := tieOddPartObstruction_rootBase hS hd hφ hn₀ hcop hψ (N := L) θ'
+  intro κ hκ A hA hκ1 hnp hfar hnear X hX
+  refine h (fun y => ?_) ⟨κ, hκ⟩ ⟨A, hA⟩ hκ1 (fun y => hnp y y.2) (fun b => hfar b b.2)
+    (fun ρ hρ => ?_) ⟨X, hX⟩
+  · by_cases hy : (y : Ω) = 0
+    · refine ⟨0, ?_⟩
+      change W.valuation (y : Ω) = W.valuation (algebraMap _ Ω 0)
+      simp only [hy, map_zero]
+    · obtain ⟨b, hb, hyb⟩ := hval y y.2 hy
+      exact ⟨⟨b, hb⟩, hyb⟩
+  · obtain ⟨b, hb, hbρ⟩ := hnear ρ hρ
+    exact ⟨⟨b, hb⟩, hbρ⟩
+
+end TieRoot
+
+/-! ### The dominance at a value -/
+
+section Main
+
+/-- **The dominance at a value holds** (Volume 9, Theorem 5.3.8, for `λ ∈ G'`, with Theorem 4.4.4 and Theorem 4.4.2 of the handbook). The hypothesis `Singularity.T2DefectStep.DominanceAtValue p r` holds.
+
+The proof. Let `B` be the union base of `ψ`. H3 gives `s₀ ∈ L` and `g₀ ∈ B[X]` with `g₀(θ₀) = ℘(θ) - ℘(s₀)`. Let `n` be the degree of `g₀`, and let `ψ'(u)` be the `p ^ n`-th root of `ψ(u)` in `Ω`. Kernel 13 over the union base of `ψ'` (`exists_isLinearlyDominant_of_root`) gives the conclusion from the tie values. The tie values come from the tie theorem over `B` (`exists_valuation_eq_pow_of_tie`), with the root obstruction `not_root_of_oddPart` and the odd part obstruction `oddPart_rootBase`. -/
+theorem dominanceAtValue_holds (p r : ℕ) : T2DefectStep.DominanceAtValue.{u} p r := by
+  intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS g x φ n₀ ψ L θ₀ θ hd hφ hn₀ hcop hψ hC hD
+    y₀ hy₀ hy₀0 hglb
+  have hp : p.Prime := T1DefectStep.prime_of_isDefectStep hD
+  have : Fact p.Prime := ⟨hp⟩
+  have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
+  have h1 : ∀ u : V.ValueGroupˣ, W.valuation (ψ u : Ω) = 1 → u = 1 := fun _ hu =>
+    T2DefectStep.eq_one_of_valuation_root_eq_one hS hφ hψ hu
+  have hM := T2DefectStep.isAlgebraicallyMaximalIn_unionBase_of_eq_one hp hS hd h1
+  have := mulArchimedean_of_isT2Setting hS
+  have : MulArchimedean W.ValueGroup := T1DominanceInputs.mulArchimedean_of_units
+  obtain ⟨cs, hcs⟩ := exists_isTranscendentalPseudoLimit hC hM
+  obtain ⟨s₀, hs₀, g₀, hg₀⟩ := exists_polynomialRepresentative hS hC hD
+  -- The roots `ψ'(u) = ψ(u) ^ (1 / p ^ n)`.
+  let ψ' : V.ValueGroupˣ →* Ωˣ :=
+    (Units.map (iterateFrobeniusEquiv Ω p g₀.natDegree).symm.toMonoidHom).comp ψ
+  have hψ' : ∀ u, (ψ' u : Ω) ^ p ^ g₀.natDegree = ψ u := fun u => by
+    have h := (iterateFrobeniusEquiv Ω p g₀.natDegree).apply_symm_apply (ψ u : Ω)
+    rw [iterateFrobeniusEquiv_def] at h
+    exact h
+  have hdeg : g₀.natDegree < p ^ (g₀.natDegree + 1) :=
+    (Nat.lt_succ_self _).trans (Nat.lt_pow_self hp.one_lt)
+  -- The odd part obstruction.
+  have hobs := oddPart_rootBase hS hd hφ hn₀ hcop hψ
+    (T2Perturbation.IsCoordinateOver.base_le hC) hC.value
+  refine exists_isLinearlyDominant_of_root hS hd h1 hψ' hC hD hcs hs₀ hg₀ hdeg hy₀ hy₀0 hglb
+    fun s hs f hf J hJ hle heq => ?_
+  have hw : ∀ j, endpointWeight W.valuation θ₀ (W.valuation y₀) (f.map (algebraMap _ Ω)) j =
+      W.valuation (aeval θ₀ (hasseDeriv j f)) * W.valuation y₀ ^ j := fun j => by
+    rw [endpointWeight, hasseDeriv_map, eval_map_algebraMap]
+  have hle' : ∀ j, 1 ≤ j → W.valuation (aeval θ₀ (hasseDeriv j f)) * W.valuation y₀ ^ j ≤
+      W.valuation (aeval θ₀ (hasseDeriv 1 f)) * W.valuation y₀ := fun j hj => by
+    have h := hle j hj
+    rwa [hw, hw, pow_one] at h
+  refine exists_valuation_eq_pow_of_tie hS hC hD hcs hy₀ hy₀0 hglb
+    (fun m hm hμ hnp e he A hA X hX => ?_) hJ hle' ?_
+  · exact not_root_of_oddPart hS hC hD hM hcs hobs hy₀0 hglb hs hf hle' hm hμ hnp he hA hX
+  · have h := heq
+    rwa [hw, hw, pow_one] at h
+
+/-- **Proposition 5.4.9 from the dichotomy of Case 1** (Volume 9 of the handbook). `CaseOneDichotomy p r` implies `Singularity.T2Assembly.DefectStep p r`. The dominance at a value is `dominanceAtValue_holds`, and Case 2 off the values is `Singularity.T2Dominance.caseTwoOffValue_holds`. Target T2 is not proved here. -/
+theorem defectStep_of_caseOne {p r : ℕ} (h₁ : T2DefectStep.CaseOneDichotomy.{u} p r) :
+    T2Assembly.DefectStep.{u} p r :=
+  defectStep_of_caseOne_of_dominanceAtValue (dominanceAtValue_holds p r) h₁
+
+end Main
 
 end Singularity.T2DominanceAtValue
