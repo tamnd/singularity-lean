@@ -541,3 +541,5 @@ import Singularity.Valuation.T1EtaleLift
 import Singularity.Valuation.T1RationalChart
 import Singularity.Valuation.T1LocalUniformization
 import Singularity.Valuation.OpenCasePatchFund4
+import Singularity.Valuation.T2UnionBase
+import Singularity.Valuation.T2CoherentMonomials
