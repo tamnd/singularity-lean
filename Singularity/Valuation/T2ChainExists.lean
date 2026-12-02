@@ -208,6 +208,7 @@ theorem exists_sum_of_mem_sup {E : IntermediateField k Ω} (hE : ∀ u, (φ u : 
       show (c i : Ω) * _ = _
       ring
     · intro h1
+      dsimp only
       rw [Finset.sum_eq_zero, zero_mul]
       intro i hi
       exact absurd (Finset.mem_image.2 ⟨i, (Finset.mem_filter.1 hi).1,
@@ -307,14 +308,14 @@ variable {p r : ℕ}
 
 theorem toField_mono {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω] {N : IntermediateField k Ω}
     {C : IntermediateField N Ω} {B : IntermediateField N C} {E₁ E₂ : IntermediateField B C}
-    (h : E₁ ≤ E₂) : toField E₁ ≤ toField E₂ := fun _ hz =>
+    (h : E₁ ≤ E₂) : T1ChainTower.toField E₁ ≤ T1ChainTower.toField E₂ := fun _ hz =>
   let ⟨hC, hE⟩ := mem_toField.1 hz
   mem_toField.2 ⟨hC, h hE⟩
 
 /-- **The chain exists** (Volume 9, Proposition 5.4.10 of the handbook). For each prime `p` and each `r`, the hypothesis `Singularity.T2Assembly.ChainExists p r` holds.
 
 Proof. See the module documentation. -/
-theorem chainExists_holds [hp : Fact p.Prime] : ChainExists.{u} p r := by
+theorem chainExists_holds [hp : Fact p.Prime] : T2Assembly.ChainExists.{u} p r := by
   intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS g x φ t hd hφ hind hsep hdist
   classical
   set ι := IsScalarTower.toAlgHom k K Ω with hι
@@ -584,10 +585,10 @@ theorem chainExists_holds [hp : Fact p.Prime] : ChainExists.{u} p r := by
   have : CharP N₁ p := charP_of_injective_algebraMap (algebraMap N N₁).injective p
   obtain ⟨n, E, θ, hE0, hEn, hstep⟩ :=
     exists_artinSchreier_tower_le_of_isPGroup p hpg (extendScalars hN₁F₁)
-  have hL0eq : toField (E 0) = L0 := by
+  have hL0eq : T1ChainTower.toField (E 0) = L0 := by
     rw [hE0, toField_bot, lift_restrict]
     rfl
-  have hLn : toField (E n) = Fh ⊔ Y := by
+  have hLn : T1ChainTower.toField (E n) = Fh ⊔ Y := by
     rw [hEn]
     ext z
     rw [mem_toField]
@@ -596,7 +597,7 @@ theorem chainExists_holds [hp : Fact p.Prime] : ChainExists.{u} p r := by
       exact (mem_restrict hF₀C ⟨z, hz⟩).1 hzF
     · intro hz
       exact ⟨hFYC hz, (mem_restrict hF₀C ⟨z, hFYC hz⟩).2 hz⟩
-  have hL0le : ∀ i, L0 ≤ toField (E i) := fun i => by
+  have hL0le : ∀ i, L0 ≤ T1ChainTower.toField (E i) := fun i => by
     rw [← hL0eq, hE0]
     exact toField_mono bot_le
   have hEle : ∀ i j, i ≤ j → j ≤ n → E i ≤ E j := by
@@ -607,15 +608,17 @@ theorem chainExists_holds [hp : Fact p.Prime] : ChainExists.{u} p r := by
       intro hj
       rw [(hstep j (by omega)).1]
       exact (ih (by omega)).trans le_sup_left
-  refine ⟨q, ψ, n, fun i => ((θ i : C) : Ω), fun i => toField (E i), hq0, hqp, hψ, ?_, ?_, ?_⟩
-  · show IsCoordinateOver W B' (toField (E 0)) t'
+  refine ⟨q, ψ, n, fun i => ((θ i : C) : Ω), fun i => T1ChainTower.toField (E i), hq0, hqp, hψ,
+    ?_, ?_, ?_⟩
+  · show IsCoordinateOver W B' (T1ChainTower.toField (E 0)) t'
     rw [hL0eq]
     exact hcoord
   · intro i hi
     obtain ⟨h1, h2, h3, -⟩ := hstep i hi
-    have hsup : toField (E (i + 1)) = toField (E i) ⊔ k⟮((θ i : C) : Ω)⟯ := by
+    have hsup : T1ChainTower.toField (E (i + 1)) =
+        T1ChainTower.toField (E i) ⊔ k⟮((θ i : C) : Ω)⟯ := by
       rw [h1, toField_sup_adjoin]
-    have hle : toField (E i) ⊔ k⟮((θ i : C) : Ω)⟯ ≤ Fh ⊔ Y := by
+    have hle : T1ChainTower.toField (E i) ⊔ k⟮((θ i : C) : Ω)⟯ ≤ Fh ⊔ Y := by
       rw [← hsup, ← hLn]
       exact toField_mono (hEle _ _ (by omega) le_rfl)
     refine ⟨⟨?_, fun h => h2 ((coe_mem_toField _).1 h), ?_, ?_⟩, hsup⟩
@@ -627,7 +630,7 @@ theorem chainExists_holds [hp : Fact p.Prime] : ChainExists.{u} p r := by
       exact ⟨b, hL0le i (hB'L0 hb), hub⟩
     · intro u _ hu
       exact hresk _ u hu
-  · show toField (E n) = _
+  · show T1ChainTower.toField (E n) = _
     exact hLn
 
 end Chain
