@@ -97,7 +97,8 @@ theorem reesGrade_isInternal : DirectSum.IsInternal (reesGrade I) := by
       obtain ⟨c, hc⟩ := mem_reesGrade.mp hw
       rw [LinearMap.mem_ker]
       change (w : A[X]).coeff n = 0
-      rw [← hc, coeff_monomial, if_neg hj]
+      rw [← hc]
+      exact coeff_monomial_of_ne c (Ne.symm hj)
     have h0 := LinearMap.mem_ker.mp (hle hz')
     change (z : A[X]).coeff n = 0 at h0
     rw [← hb, coeff_monomial_same] at h0
@@ -153,9 +154,9 @@ theorem reesEval_monomial (n : ℕ) (b : A) (hb : b ∈ I ^ n) :
 
 theorem reesEval_reesDegOne_mul_one (hx : x ∈ I) : reesEval I x (reesDegOne hx) * 1 = 1 := by
   have h := reesEval_monomial (I := I) (x := x) 1 x (by rw [pow_one]; exact hx)
-  rw [pow_one, IsLocalization.Away.mul_invSelf] at h
   rw [mul_one]
-  exact h
+  refine h.trans ?_
+  rw [pow_one, IsLocalization.Away.mul_invSelf]
 
 /-- The map `S_{x t} → A_x` that extends `reesEval`. It exists because `reesEval` sends `x t` to `1`. -/
 noncomputable def reesLift (hx : x ∈ I) : Localization.Away (reesDegOne hx) →+* Localization.Away x :=
@@ -254,11 +255,13 @@ theorem exists_reesAwayToLoc_eq (hx : x ∈ I) {y : Localization.Away x}
     refine ⟨HomogeneousLocalization.Away.mk (reesGrade I) (reesDegOne_mem hx) 1
       ⟨monomial 1 a, reesAlgebra.monomial_mem.mpr ha'⟩ (mem_reesGrade.mpr ⟨a, rfl⟩), ?_⟩
     rw [reesAwayToLoc_mk, reesEval_monomial, pow_one]
+    exact ha'
   | algebraMap r =>
     have hr : r ∈ I ^ 0 := by rw [pow_zero, Ideal.one_eq_top]; exact Submodule.mem_top
     refine ⟨HomogeneousLocalization.Away.mk (reesGrade I) (reesDegOne_mem hx) 0
       ⟨monomial 0 r, reesAlgebra.monomial_mem.mpr hr⟩ (mem_reesGrade.mpr ⟨r, rfl⟩), ?_⟩
     rw [reesAwayToLoc_mk, reesEval_monomial, pow_zero, mul_one]
+    exact hr
   | add y w _ _ hy hw =>
     obtain ⟨u, rfl⟩ := hy
     obtain ⟨v, rfl⟩ := hw
@@ -272,7 +275,7 @@ theorem exists_reesAwayToLoc_eq (hx : x ∈ I) {y : Localization.Away x}
 noncomputable def reesAwayEquivIdealChart (hx : x ∈ I) :
     HomogeneousLocalization.Away (reesGrade I) (reesDegOne hx) ≃+* idealChart I x :=
   RingEquiv.ofBijective ((reesAwayToLoc hx).codRestrict (idealChart I x) (reesAwayToLoc_mem hx))
-    ⟨fun z w h => reesAwayToLoc_injective hx (congrArg Subtype.val h),
+    ⟨fun _ _ h => reesAwayToLoc_injective hx (congrArg Subtype.val h),
       fun y => (exists_reesAwayToLoc_eq hx y.2).elim fun z hz => ⟨z, Subtype.ext hz⟩⟩
 
 theorem coe_reesAwayEquivIdealChart (hx : x ∈ I)
