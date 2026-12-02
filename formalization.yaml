@@ -10858,3 +10858,35 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. The eight named hypotheses of DescentHypotheses give LocalUniformizationDefectOneFinitelyGenerated. The hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T1DefectStep.isCoordinate_sup_of_dominant
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.12 of the handbook, the second part. If c is in L and g in B[X] has g(W) = wp(theta - c) and the dominant index 1 in point form, then theta - c is a coordinate of L(theta) over B. The distance bound comes from a conjugate of theta - c over the henselian field L.'
+    - name: Singularity.T1DefectStep.exists_point_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the greatest lower bound l of the values w(t - a) is not 0, strict linear dominance at l gives an element a with the dominance in point form.'
+    - name: Singularity.T1DefectStep.DominantRepresentative
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 4.5.12 of the handbook, the first part, through Theorem 4.4.4. A representative g in B[X] of the class of the defect step with the dominant index 1 in point form. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DefectStep.DominanceAtValue
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, in the form of kernel 13. Strict linear dominance at the greatest lower bound of the values w(W - b), for the instances where this bound exists and is a value of B. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DefectStep.DominanceOffValue
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances that kernel 13 does not cover. The dominant index 1 in point form when no element of B has the greatest lower bound of the values w(W - b) as its value. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DefectStep.defectStep_of_dominantRepresentative
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.12 of the handbook. DominantRepresentative gives the hypothesis DefectStep of the assembly of the descent.'
+    - name: Singularity.T1DefectStep.defectStep_of_dominance
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.12 of the handbook. DominanceAtValue and DominanceOffValue give DefectStep. The two hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T1DefectStep.exists_isLinearlyDominant_map_of_artinSchreierRep
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The conclusion of kernel 13 for a field N in Omega, read in Omega. It has the form of the conclusion of DominanceAtValue.'
