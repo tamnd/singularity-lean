@@ -1608,6 +1608,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a complete local ring of characteristic p, a power series G of order p modulo the maximal ideal with dG/dz in (G) is (z ^ p + c) u with c in the maximal ideal and u a unit.'
+    - name: Singularity.exists_finite_inj_algHom_of_ringKrullDim_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A finitely generated domain over a field k with Krull dimension d is finite over the polynomial ring in d variables by an injective map of k-algebras.'
+    - name: Singularity.adjoin_algebraMap_eq_top_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If A is generated over R by one element z, then the fraction field of A is K(z) for each field K between R and the fraction field of A.'
+    - name: Singularity.natDegree_minpoly_eq_finrank_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If R is integrally closed, A = R[z] is a domain and z is integral over R, then the degree of the minimal polynomial of z over R is the degree of the extension of the fraction fields.'
+    - name: Singularity.exists_monic_algEquiv_adjoinRoot
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If R is integrally closed, A = R[z] is a torsion free domain and z is integral over R, then A is R[X]/(F) with F the monic minimal polynomial of z, F divides each polynomial that vanishes at z, and the degree of F is the degree of the extension of the fraction fields.'
+    - name: Singularity.exists_monic_algEquiv_adjoinRoot_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The hypersurface form over a Noether normalization: a finite torsion free algebra A = R[z] over R = k[x_1, ..., x_d] is R[X]/(F) with F monic of degree [Frac A : k(x)].'
     - name: Singularity.eval_add_of_coeff_ne_zero
       kind: theorem
       status: proved
@@ -3707,6 +3727,26 @@ status:
       kind: theorem
       status: proved
       note: Local uniformization of W ∩ K gives local uniformization of W ∩ K^T, where K^T is the inertia field. This is unconditional. The tame part, the passage down to K, Steps 1 and 2 and the Galois steps of degree p are not proved.
+    - name: Singularity.exists_etaleGenerator_of_le_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. A subfield of the inertia field of a finite Galois extension has an etale generator over the base.'
+    - name: Singularity.hasLocalUniformization_of_le_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Local uniformization goes up from the base to a subfield of the inertia field.'
+    - name: Singularity.mem_fixingSubgroup_of_valuation_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. An element of the decomposition group that fixes the subfield modulo the valuation fixes the subfield.'
+    - name: Singularity.exists_isIntegral_valuation_sub_eq_one
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. An integral unit of the subfield moves by a unit under each element of the decomposition group outside the fixing group.'
+    - name: Singularity.exists_ne_zero_forall_notMem_subalgebra
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. A finite field extension is not a finite union of proper subalgebras.'
     - name: Singularity.ContinuousFamily.IsLimitKeyPolynomial.muDvd_iff_of_forall_eq
       kind: theorem
       status: proved
@@ -12443,6 +12483,54 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 3.55.10, part 3, of the handbook, in valued field form, for Target T2. Over a henselian valuation ring with a separably closed residue field, a d-th root y of a in K with d prime to p and v(a) = v(z)^d lies in K. This is the step on the monomials of kernel K1; K1 is not proved.'
+    - name: Singularity.UnionLevels.IsDefectlessIn
+      kind: definition
+      status: proved
+      note: 'Volume IX, Lemma 5.2.5 of the handbook, for Target T2. A subfield B of a valued field is defectless in it if each finite extension E of B has [E : B] = (Gamma_E : Gamma_B) [kappa_E : kappa_B]. This is the per-level hypothesis of Lemma 5.2.5 ([Kuh10]). Theorem 5.11.8 and, for a henselian level, Corollary 5.12.4 of the handbook give it.'
+    - name: Singularity.UnionLevels.relIndex_le_relfinrank
+      kind: theorem
+      status: proved
+      note: 'Volume III, Corollary 2.1.3 of the handbook, for subfields of a valued field, for Target T2. The ramification index (Gamma_E : Gamma_B) is finite and at most [E : B].'
+    - name: Singularity.UnionLevels.relfinrank_sup_eq_relIndex
+      kind: theorem
+      status: proved
+      note: 'Volume IX, proof of Theorem 5.2.6 of the handbook, the degree chain, for Target T2. If L prime is finite over a level B_i with [L prime : B_i] = (Gamma_L prime : Gamma_B_i) and the step on the monomials holds, then [L prime B : B] = (Gamma_L prime B : Gamma_B).'
+    - name: Singularity.UnionLevels.exists_isIntegral_of_directed
+      kind: theorem
+      status: proved
+      note: 'Volume IX, proof of Theorem 5.2.6 of the handbook, the descent, for Target T2. Finitely many elements integral over a directed union of subfields are integral over one member.'
+    - name: Singularity.UnionLevels.isDefectlessIn_of_directed
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.2.6, part 1, from Lemma 5.2.5 of the handbook, for Target T2. If each member of a directed family of subfields is defectless, the residue field does not grow and the step on the monomials holds, then the union is defectless. Kernel K1 of issue 580 is not proved.'
+    - name: Singularity.UnionLevels.isAlgebraicallyMaximalIn_of_directed
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.11.3, part 1, of the handbook, for Target T2. If each member of a directed family of subfields is algebraically maximal, the residue field does not grow and the step on the monomials holds, then the union is algebraically maximal.'
+    - name: Singularity.UnionLevels.valueGroup_inf_le_of_monomials
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.11.2, part 2, of the handbook, for Target T2. With monomials on a union base pair and roots of order prime to p in L prime, Gamma_L prime meets Gamma_B inside Gamma_(L prime meet B).'
+    - name: Singularity.UnionLevels.hasPrimeToPRoots_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.10, part 3, of the handbook, for Target T2. A henselian subfield with a separably closed residue field of characteristic p has the roots of order prime to p.'
+    - name: Singularity.UnionLevels.valueGroup_monomialField
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.2.4, part 2, of the handbook, for Target T2. If the valuation is trivial on k, the level field k(x^H) has the value group H.'
+    - name: Singularity.UnionLevels.exists_isLevel_mem_monomialField
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.2.4, part 3, of the handbook, for Target T2. The union field K_G is the directed union of the level fields K_H for the levels H.'
+    - name: Singularity.UnionLevels.IsLevel.isUnionBasePair
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.2.2, part 6, of the handbook, for Target T2. Each level H, finitely generated with Lambda in H in G, gives a union base pair (gamma, H).'
+    - name: Singularity.UnionLevels.exists_isLevel_mem
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.2.2, part 6, of the handbook, for Target T2. Each element of G lies in a level, so the levels form a directed family with union G.'
     - name: Singularity.T2Assembly.T2Hypotheses
       kind: statement
       status: open
@@ -12491,3 +12579,23 @@ status:
       kind: theorem
       status: proved
       note: 'K5 of Target T2 (issue #580): TieOddPartObstruction from TieOddDistance, best approximation over K, the roots of X^p - X - a in F and the residues of F in K. TieOddDistance is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2Transfer.hasPropertyM_of_forall_finset
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.9.3 of the handbook, for Target T2. If for each finite set S of nonzero elements there is a state in which each element of S is a monomial and S is totally ordered by divisibility, then the field has the property M.'
+    - name: Singularity.T2Transfer.isPart_localization_adjoinRoot
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.10.1, part 3 of the handbook, for Target T2. At a prime over the maximal ideal where P prime is a unit, the localization of A[X]/(P) is a regular local ring, and a part of a regular system of parameters of A stays a part of a regular system of parameters.'
+    - name: Singularity.T2Transfer.exists_isState_of_isEtaleGenerator
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.10.1, parts 3 and 4 of the handbook, for Target T2. A state of E whose ring contains the coefficients of the minimal polynomial of an etale generator gives a state of K with the same parameters.'
+    - name: Singularity.T2Transfer.hasPropertyM_of_denseSubfield
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.10.3 of the handbook, for Target T2. If K/E is finite and separable, E is dense in K and E has the property M, then K has the property M. The proof does not use rank one.'
+    - name: Singularity.T2Transfer.transfer_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.10.3 of the handbook, for Target T2. The hypothesis T2Assembly.Transfer holds for each p. This is one of the fourteen hypotheses of T2Assembly.T2Hypotheses. Target T2 is not proved.'
