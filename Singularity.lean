@@ -390,6 +390,7 @@ import Singularity.Valuation.ValuationRingProperties
 import Singularity.Valuation.LexConvexSubgroup
 import Singularity.Valuation.Coarsening
 import Singularity.Valuation.CoarseningValueGroup
+import Singularity.Valuation.CompositeValuation
 import Singularity.Valuation.InftyPlace
 import Singularity.Valuation.QuadraticExtension
 import Singularity.Valuation.PthPowerApproximation

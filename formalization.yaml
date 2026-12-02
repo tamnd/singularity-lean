@@ -6712,6 +6712,38 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Lemma 2.3.2, part 1 of the handbook. The value group of the coarsening along a convex subgroup H is isomorphic to the quotient by H.'
+    - name: Singularity.ValuationSubring.reductionOfLE
+      kind: definition
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. The image of a valuation ring O inside W in the residue field of W is a valuation ring.'
+    - name: Singularity.ValuationSubring.residue_mem_reductionOfLE_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. An element of W has its residue in the image of O if and only if it is in O.'
+    - name: Singularity.ValuationSubring.liftResidue
+      kind: definition
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. The valuation ring of L inside W that belongs to a valuation ring of the residue field of W.'
+    - name: Singularity.ValuationSubring.orderIsoReductionOfLE
+      kind: definition
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. The valuation rings of L inside W correspond to the valuation rings of the residue field of W.'
+    - name: Singularity.ValuationSubring.residue_mem_nonunits_reductionOfLE_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. The maximal ideal of the image of O is the image of the maximal ideal of O.'
+    - name: Singularity.ValuationSubring.residueFieldEquivReductionOfLE
+      kind: definition
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. The residue field of O is isomorphic to the residue field of its image in the residue field of W.'
+    - name: Singularity.ValuationSubring.valueGroupReductionOfLEEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. The value group of the image of O is isomorphic to the kernel of the map to the value group of W.'
+    - name: Singularity.nonempty_mulEquiv_valueGroup_reductionOfLE_coarsening
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Lemma 2.3.2, part 2 of the handbook. For the coarsening along a convex subgroup H, the value group of the image of V in the residue field is isomorphic to H.'
     - name: Singularity.not_exists_center_inftyValuation_polynomial
       kind: theorem
       status: proved
