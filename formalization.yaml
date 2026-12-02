@@ -2015,6 +2015,7 @@ status:
       kind: definition
       status: proved
       note: 'For each polynomial P over K, the value of P(a) is constant for a in K close enough to theta. Volume 9, Definition 3.58.2 of the handbook.'
+    - name: Singularity.ImmediateOver.exists_valuation_sub_lt
     - name: Singularity.ImmediateOver.exists_valuation_sub_lt_of_forall_ne
       kind: theorem
       status: proved
@@ -2051,6 +2052,74 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The tie theorem with a Hahn embedding of K and a transcendental approximation type of theta in place of the Hahn representative. These two and the distance of f(t) are hypotheses. Target T1 is not proved.'
+    - name: Singularity.locallyFiniteSubfield
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, A9.7 of the transcript. Over an archimedean group, the locally finite Hahn series form a subfield LF of the Hahn field.'
+    - name: Singularity.locallyFiniteValuationSubring
+      kind: definition
+      status: proved
+      note: 'The valuation ring of LF: the locally finite Hahn series of order at least 0.'
+    - name: Singularity.isPrecomplete_span_singleton
+      kind: theorem
+      status: proved
+      note: 'The valuation ring of LF is complete for the c-adic topology when c has positive order, because a limit of locally finite series is locally finite.'
+    - name: Singularity.henselianLocalRing_locallyFiniteValuationSubring
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The field of locally finite Hahn series over an archimedean group is henselian, by the Hensel lemma of Mathlib for adically complete rings.'
+    - name: Singularity.hahnHenselization
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, A9.5 of the transcript. The henselization of a field F with F -> LF inside the algebraic closure of LF, for a valuation ring over the valuation ring of LF.'
+    - name: Singularity.hahnHenselization_le_fieldRange
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, A9.5 of the transcript. The henselization lies in LF, by the minimality of the henselization.'
+    - name: Singularity.hahnHenselizationEmbedding
+      kind: definition
+      status: proved
+      note: 'The embedding of the henselization into the Hahn field.'
+    - name: Singularity.hahnLocallyFinite_hahnHenselizationEmbedding
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, A9.7 of the transcript. The images of the elements of the henselization are locally finite.'
+    - name: Singularity.mem_hahnClosureValuationSubring_iff_orderTop
+      kind: theorem
+      status: proved
+      note: 'The embedding keeps the valuation ring: an element of the henselization is in the valuation ring if and only if its Hahn series has order at least 0.'
+    - name: Singularity.charValuation
+      kind: definition
+      status: proved
+      note: 'The valuation of the Hahn field from an order reversing character chi: the value of f is chi of the order of f.'
+    - name: Singularity.t1Base
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The base field K = B^h: the henselization of B = k(x) in the algebraic closure of LF, with x_i sent to t ^ (epsilon e_i).'
+    - name: Singularity.t1Valuation
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The valuation of K = B^h: chi of the order of the Hahn series.'
+    - name: Singularity.t1HahnBaseEmbedding
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, A9.5 and A9.7 of the transcript. The hypothesis HahnBaseEmbedding (H1) holds for K = B^h.'
+    - name: Singularity.valuationSubring_t1Valuation
+      kind: theorem
+      status: proved
+      note: 'The valuation ring of K = B^h is the restriction of the valuation ring of the algebraic closure of LF.'
+    - name: Singularity.henselianLocalRing_t1Valuation
+      kind: theorem
+      status: proved
+      note: 'The valuation ring of K = B^h is henselian.'
+    - name: Singularity.exists_hahnRepresentative_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For K = B^h, K[theta] has a Hahn representative under the hypothesis IsTranscendentalApproximationType, without the hypothesis HahnBaseEmbedding.'
+    - name: Singularity.tie_value_mem_pGroup_of_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The tie theorem for K = B^h without the hypothesis HahnBaseEmbedding. The transcendental approximation type of theta, the graded p-basis, the immediate extension and the distance of f(t) are hypotheses. Target T1 is not proved.'
     - name: Singularity.IsPowSum
       kind: definition
       status: proved
