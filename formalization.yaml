@@ -12791,3 +12791,35 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 5.5.3, step 2 of the proof, of the handbook, for Target T2. The hypothesis SupportFiniteIndex gives the hypothesis T2Assembly.MonomialChange. SupportFiniteIndex is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2TameDescent.PowerBaseMaximal
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 5.4.1, part 3 of the handbook, for the group G prime = n0^(-1) G, as used in Proposition 5.4.12, for Target T2. The union base of the monomials psi with psi(u) ^ n0 = phi(u) is algebraically maximal. The merged kernel K1 (T2UnionMaximal.isAlgebraicallyMaximalIn_unionBase) needs a monomial map of G, and psi is not one. Not proved.'
+    - name: Singularity.T2TameDescent.ConjugateApproximation
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook, over an algebraically maximal base B in the setting of Target T2. The form of T1TameComponent.ConjugateApproximation with a general base. Not proved.'
+    - name: Singularity.T2TameDescent.SwapCoordinate
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0, over an algebraically maximal base B in the setting of Target T2. The form of T1TameComponent.SwapCoordinate with a general base. Not proved.'
+    - name: Singularity.T2TameDescent.TameComponent
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 4.6.2, Steps 1 to 3 of the handbook, over the union base of G prime, for Target T2. A coordinate theta of M over K prime gives a coordinate x^a s of M over K prime with s in K^h. It follows from the three named hypotheses above (tameComponent_of_powerBaseMaximal).'
+    - name: Singularity.T2TameDescent.isCoordinateOver_of_component
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.2, Steps 4 and 5, and Proposition 4.6.4, parts 1 and 2 of the handbook, over the union base, as used in Proposition 5.4.12. If s is in K^h and x^a s is a coordinate of M over K prime, then s is a coordinate of K^h over the union base B. The quotient of G prime by n0 G prime need not be finite.'
+    - name: Singularity.T2TameDescent.tameComponent_of_powerBaseMaximal
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.2, Steps 1 to 3 of the handbook, with Lemma 4.6.1, over the union base of G prime. PowerBaseMaximal, ConjugateApproximation and SwapCoordinate give TameComponent. The perturbation is T2Perturbation.IsCoordinateOver.of_perturbation.'
+    - name: Singularity.T2TameDescent.tameDescent_of_tameComponent
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.12 of the handbook, with Lemma 5.4.11, for Target T2. TameComponent gives the hypothesis B7 (T2Assembly.TameDescent).'
+    - name: Singularity.T2TameDescent.tameDescent_of_powerBaseMaximal
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.12 of the handbook, for Target T2. PowerBaseMaximal, ConjugateApproximation and SwapCoordinate give the hypothesis B7 (T2Assembly.TameDescent). The three hypotheses are not proved, and Target T2 is not proved.'

@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Reduce the hypothesis B7 (`T2Assembly.TameDescent`) of Target T2 (issue #580) to three named hypotheses, in `Singularity/Valuation/T2TameDescent.lean` (Volume 9, Proposition 5.4.12 with Lemma 5.4.11, and Propositions 4.6.2 and 4.6.4 of the handbook). The theorem `T2TameDescent.tameDescent_of_powerBaseMaximal` gives `TameDescent p r` from `PowerBaseMaximal` (Lemma 5.4.1, part 3, for the monomials of $G' = n_0^{-1} G$), `ConjugateApproximation` (Lemmas 4.5.8 and 4.5.11 over an algebraically maximal base) and `SwapCoordinate` (Lemma 4.5.10 over an algebraically maximal base). The perturbation is `T2Perturbation.IsCoordinateOver.of_perturbation`. The graded component (`tameComponent_of_powerBaseMaximal`) is the average of the conjugates of $\theta$ over $K^h$, with a finite set of monomials so that the extension is finite and Galois. The descent (`isCoordinateOver_of_component`) uses representatives of $G'$ modulo $n_0$-th powers, so $G' / n_0 G'$ need not be finite, and the linear independence of monomials with values in distinct cosets. The three hypotheses are not proved, and Target T2 is not proved.
+
 ## 0.4.109 - 2026-12-02
 
 ### Added
