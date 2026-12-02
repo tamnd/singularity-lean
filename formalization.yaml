@@ -11226,7 +11226,7 @@ status:
     - name: Singularity.T1CompleteCase.MonomialAlgebraicallyMaximal
       kind: statement
       status: open
-      note: 'Volume IX, Section 3.55, fact (M1) of the handbook (Volume V, Corollary 4.5.6 and Theorem 4.5.24). The henselization of k(x) in Ω is algebraically maximal when the values of x are a basis of the value group. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Section 3.55, fact (M1) of the handbook (Volume V, Corollary 4.5.6 and Theorem 4.5.24). The henselization of k(x) in Ω is algebraically maximal when the values of x are a basis of the value group. A named hypothesis. For a prime p it is proved by Singularity.monomialAlgebraicallyMaximal_holds.'
     - name: Singularity.T1CompleteCase.le_henselization_of_isAlgebraicallyMaximalIn
       kind: theorem
       status: proved
@@ -11235,3 +11235,51 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 3.55.3, part 2 of the handbook. HenselizationDense and MonomialAlgebraicallyMaximal give CompleteCase. The two hypotheses are not proved.'
+    - name: Singularity.isAlgebraicallyMaximalWithin_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.45, fact (a) of the handbook. A valued isomorphism of henselian subfields of algebraically closed fields keeps algebraic maximality.'
+    - name: Singularity.exists_smul_eq_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume V, Theorem 4.5.24 of the handbook. In a finite Galois extension, two valuation rings with the same intersection with the base field are conjugate.'
+    - name: Singularity.exists_valued_separableClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If W1 and W2 have the same intersection with K, then the separable closure of K in Ω1 has a valued K-embedding into Ω2. The proof uses Zorn''s lemma and Volume V, Theorem 4.5.24.'
+    - name: Singularity.exists_ringEquiv_henselizationOver
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If W1 and W2 have the same intersection with K, then the henselizations of K in Ω1 and in Ω2 are valued isomorphic.'
+    - name: Singularity.isAlgebraicallyMaximalWithin_henselizationOver
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The algebraic maximality of the henselization of K depends only on the valuation ring of K.'
+    - name: Singularity.mulArchimedean_of_ringKrullDim_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A valuation ring of dimension 1 with a value group of finite rational rank has an archimedean value group.'
+    - name: Singularity.mulArchimedean_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If Ω is algebraic over K, W ∩ K = V and the value group of V is archimedean, then the value group of W is archimedean.'
+    - name: Singularity.exists_valuation_aeval_eq_dominant
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.53 of the handbook. Each nonzero polynomial in x has the value of its dominant monomial.'
+    - name: Singularity.isAlgebraicallyMaximalIn_henselization_of_hasFreeValues
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.55, fact (M1) and Volume V, Corollary 4.5.6 of the handbook, the general form. Let k be algebraically closed of prime characteristic p, let W have an archimedean value group and value 1 on the nonzero constants, and let y in Ω be algebraically independent over k with values that are linearly independent over Z. Then the henselization of k(y) in Ω is algebraically maximal.'
+    - name: Singularity.isAlgebraicallyMaximalIn_henselization_of_isT1Setting
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.55, fact (M1) and Volume V, Corollary 4.5.6 of the handbook. In the setting of Target T1 with a prime p, the henselization of k(z) is algebraically maximal for z with free values. This is the statement of the hypothesis MonomialBaseMaximal p r of the perturbation lemma.'
+    - name: Singularity.monomialAlgebraicallyMaximal_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.55, fact (M1) of the handbook. For a prime p, MonomialAlgebraicallyMaximal p r holds. The proof moves the algebraic maximality of the Hahn model t1Base to Ω.'
+    - name: Singularity.completeCase_of_henselizationDense
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 3.55.3, part 2 of the handbook. For a prime p, HenselizationDense p r gives CompleteCase p r. HenselizationDense is not proved, and Target T1 is not proved.'

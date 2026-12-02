@@ -535,3 +535,4 @@ import Singularity.Valuation.T1RationalChart
 import Singularity.Valuation.T1LocalUniformization
 import Singularity.Valuation.T1DescentAssembly
 import Singularity.Valuation.T1CompleteCase
+import Singularity.Valuation.T1MonomialAlgMax
