@@ -327,6 +327,7 @@ import Singularity.Valuation.T1TieTheorem
 import Singularity.Valuation.InseparableStepChart
 import Singularity.Valuation.T1TieLink
 import Singularity.Valuation.T1TieObstruction
+import Singularity.Valuation.T1HahnRepresentative
 import Singularity.Valuation.T1MonomialPBasis
 import Singularity.Valuation.EtaleRegular
 import Singularity.Valuation.EtaleGenerator
