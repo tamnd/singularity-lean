@@ -12491,6 +12491,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 5.2.2, part 6, of the handbook, for Target T2. Each element of G lies in a level, so the levels form a directed family with union G.'
+    - name: Singularity.T2UnionMaximal.henselianLocalRing_of_directed
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 5.11 of the handbook, the setting, for Target T2. A directed union of henselian subfields of an algebraically closed valued field is henselian.'
+    - name: Singularity.T2UnionMaximal.exists_mem_level_of_mem_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 5.11 of the handbook, the setting, with Lemma 5.2.4, part 3, for Target T2. The union base B = h(K_G) is the directed union of the levels B_H = h(K_H) for the levels H.'
+    - name: Singularity.T2UnionMaximal.valueGroup_inf_le_level
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.11.2, part 2, of the handbook, with Lemma 3.55.10, part 3, for Target T2. For a finite extension L prime of a level B_H, Gamma_L prime meets Gamma_B inside Gamma_(L prime meet B).'
+    - name: Singularity.T2UnionMaximal.isAlgebraicallyMaximalIn_level
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.11.1, part 3, of the handbook, for Target T2. For a finitely generated subgroup H of the value group, the level B_H = h(k(x^H)) is algebraically maximal. The proof uses fact (M1), Volume V, Corollary 4.5.6.'
+    - name: Singularity.T2UnionMaximal.isAlgebraicallyMaximalIn_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.11.3, part 1, of the handbook, for Target T2. In the setting of Target T2, with monomial data and a monomial map, the union base B = h(k(x^G)) is algebraically maximal. This is the main part of kernel K1 of issue 580. Theorem 5.11.3, part 2, is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2UnionMaximal.exists_bestApprox_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.11.3, part 1, of the handbook, with Kaplansky, Theorem 3, for Target T2. Each element algebraic over the union base B has a best approximation in B. This is the hypothesis hbest of Singularity.Valuation.T2DistanceKernel for the base B.'
+    - name: Singularity.T2UnionMaximal.exists_valuation_sub_lt_of_isAlgebraic_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.2.41 of the handbook, with Theorem 5.11.3, part 1, for Target T2. If the distance of t from the union base B is not attained, then each element algebraic over B is farther from t than some element of B.'
     - name: Singularity.T2Assembly.T2Hypotheses
       kind: statement
       status: open

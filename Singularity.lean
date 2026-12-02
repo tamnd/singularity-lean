@@ -567,4 +567,5 @@ import Singularity.Valuation.T2TieObstruction
 import Singularity.Valuation.T2UnionBase
 import Singularity.Valuation.T2CoherentMonomials
 import Singularity.Valuation.T2UnionLevels
+import Singularity.Valuation.T2UnionMaximal
 import Singularity.Valuation.T2Assembly
