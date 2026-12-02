@@ -16,6 +16,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Fixed
 
+- Rename `Singularity.exists_valuation_pow_eq_of_mem_adjoin` in `Singularity/Valuation/T1TameBaseChange.lean` to `Singularity.exists_valuation_pow_eq_of_mem_adjoin_tame`. `Singularity/Valuation/PthRootExtension.lean` has a lemma with the same name and a different statement.
+- Rename `Singularity.valuation_natCast_eq_one` in `Singularity/Valuation/T1RamificationCharacter.lean` to `Singularity.valuation_natCast_eq_one_of_not_dvd`. `Singularity/Valuation/DominantIndexPower.lean` has a lemma with the same name, and the root module `Singularity` could not import both files.
 - Rename `Singularity.ImmediateOver.exists_valuation_sub_lt` in `Singularity/Valuation/T1HahnRepresentative.lean` to `Singularity.ImmediateOver.exists_valuation_sub_lt_of_forall_ne`. `Singularity/Valuation/T1ApproximationType.lean` has a lemma with the same name, and the root module `Singularity` could not import both files.
 
 ## 0.4.105 - 2026-12-02

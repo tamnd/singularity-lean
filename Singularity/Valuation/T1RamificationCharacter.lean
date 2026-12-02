@@ -81,7 +81,7 @@ theorem valuation_eq_one_of_pow_eq_one {x : K} {n : ℕ} (hn : n ≠ 0) (hx : x 
   exact (pow_eq_one_iff_of_nonneg zero_le hn).1 h
 
 /-- **The value of an integer prime to the characteristic.** In characteristic `p`, if `p ∤ n`, then `v(n) = 1`. The element `n` is a nonzero element of the prime field, so `n ^ (p - 1) = 1`. -/
-theorem valuation_natCast_eq_one (p : ℕ) [hp : Fact p.Prime] [CharP K p] {n : ℕ}
+theorem valuation_natCast_eq_one_of_not_dvd (p : ℕ) [hp : Fact p.Prime] [CharP K p] {n : ℕ}
     (hn : ¬ p ∣ n) : v (n : K) = 1 := by
   have h0 : (n : ZMod p) ≠ 0 := by
     rwa [Ne, ZMod.natCast_eq_zero_iff]
@@ -93,7 +93,7 @@ theorem valuation_natCast_eq_one (p : ℕ) [hp : Fact p.Prime] [CharP K p] {n : 
 
 /-- **A root of unity of order prime to `p` is not congruent to `1`.** In characteristic `p`, let `ω` be a primitive `ℓ`-th root of unity with `ℓ > 1` and `p ∤ ℓ`. Then `v(ω - 1) = 1`. So the residue of `ω` is not `1`.
 
-If `v(ω - 1) < 1`, then each `ω ^ i - 1 = (ω - 1)(1 + ω + ... + ω ^ (i - 1))` has value less than `1`. Since `∑_{i < ℓ} ω ^ i = 0`, the element `ℓ = -∑_{i < ℓ} (ω ^ i - 1)` has value less than `1`. This is false by `Singularity.valuation_natCast_eq_one`. -/
+If `v(ω - 1) < 1`, then each `ω ^ i - 1 = (ω - 1)(1 + ω + ... + ω ^ (i - 1))` has value less than `1`. Since `∑_{i < ℓ} ω ^ i = 0`, the element `ℓ = -∑_{i < ℓ} (ω ^ i - 1)` has value less than `1`. This is false by `Singularity.valuation_natCast_eq_one_of_not_dvd`. -/
 theorem valuation_sub_one_eq_one_of_isPrimitiveRoot (p : ℕ) [Fact p.Prime] [CharP K p]
     {ω : K} {ℓ : ℕ} (hω : IsPrimitiveRoot ω ℓ) (hℓ : 1 < ℓ) (hpℓ : ¬ p ∣ ℓ) :
     v (ω - 1) = 1 := by
@@ -116,7 +116,7 @@ theorem valuation_sub_one_eq_one_of_isPrimitiveRoot (p : ℕ) [Fact p.Prime] [Ch
   have hlt' : v (ℓ : K) < 1 := by
     rw [hsum, Valuation.map_neg]
     exact v.map_sum_lt one_ne_zero hterm
-  rw [valuation_natCast_eq_one v p hpℓ] at hlt'
+  rw [valuation_natCast_eq_one_of_not_dvd v p hpℓ] at hlt'
   exact lt_irrefl _ hlt'
 
 end Values
@@ -494,7 +494,7 @@ theorem mem_of_pow_eq_of_henselian [CharP N p] (N' : IntermediateField N Ω)
   have huU : IsUnit (⟨⟨b / y ^ q, huN⟩, huR⟩ : R) :=
     isUnit_of_valuation_eq_one _ _ (by rw [Valuation.comap_apply]; exact hwu)
   -- `q` is a unit of `R`
-  have hqw : w (q : Ω) = 1 := valuation_natCast_eq_one w p hpq
+  have hqw : w (q : Ω) = 1 := valuation_natCast_eq_one_of_not_dvd w p hpq
   have hqU : IsUnit ((q : R)) :=
     isUnit_of_valuation_eq_one _ _ (by
       rw [Valuation.comap_apply]
