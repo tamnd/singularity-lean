@@ -1,11 +1,16 @@
 /-
-Volume 1, Corollary 6.1.6, rank part. For a perfect field K of characteristic p and
-S = K[[x_σ]] with σ finite, the module F^e_* S is free over S of rank q^n, q = p^e.
-
-S already acts on itself by multiplication, so F^e_* S is the type synonym
-`FrobeniusPush σ K p e` with the action c • f = c^(p^e) * f.
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Algebra.FrobeniusFlat
+
+/-!
+# The rank of the Frobenius push-forward of a power series ring
+
+This file proves Volume 1, Corollary 6.1.6 of the handbook, the rank part. For a perfect field `K` of characteristic `p` and `S = K[[x_σ]]` with `σ` finite, the module `F^e_* S` is free over `S` of rank `q^n`, where `q = p^e`.
+
+The ring `S` already acts on itself by multiplication, so `F^e_* S` is the type synonym `FrobeniusPush σ K p e` with the action `c • f = c^(p^e) * f`.
+-/
 
 namespace Singularity.Algebra
 
