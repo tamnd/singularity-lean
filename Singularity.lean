@@ -332,6 +332,7 @@ import Singularity.Valuation.T1TieTheorem
 import Singularity.Valuation.T1TieLink
 import Singularity.Valuation.T1TameBaseChange
 import Singularity.Valuation.InseparableStepChart
+import Singularity.Valuation.InseparableStepPoint
 import Singularity.Valuation.InseparableStepWeierstrass
 import Singularity.Valuation.T1TieObstruction
 import Singularity.Valuation.T1HahnRepresentative
