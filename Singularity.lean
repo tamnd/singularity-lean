@@ -525,3 +525,7 @@ import Singularity.Valuation.UniformGain
 import Singularity.Valuation.TranslationCoefficients
 import Singularity.Valuation.StepByPthRoot
 import Singularity.Scheme.PatchingChains
+import Singularity.Valuation.T1MonomialChart
+import Singularity.Valuation.T1EtaleLift
+import Singularity.Valuation.T1RationalChart
+import Singularity.Valuation.T1LocalUniformization

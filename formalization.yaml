@@ -10667,3 +10667,47 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 9, Lemma 3.69.2 of the handbook (Cutkosky, Lemma 14.3). The sum of the remainders modulo e of the exponents goes down after the blowup along a minimal set.'
+    - name: Singularity.hasRegularCenter_of_injective_aeval
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Level 6. Elements of V that are algebraically independent over k and generate K give a regular center on an affine model that contains each finite subset of the local ring of k[y] at the center of V.'
+    - name: Singularity.MonomialChart.injective_aeval
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Level 6. Nonzero elements whose values are linearly independent over Z are algebraically independent over k.'
+    - name: Singularity.MonomialChart.exists_chart_mem_centerSubring
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.6.10 of the handbook, in the language of subrings, for Target T1. For each finite subset of k(x) and V there is a unimodular change of exponents u = x^B with v(u_l) < 1 such that the set lies in the local ring of k[u] at the center of V.'
+    - name: Singularity.MonomialChart.exists_chart_totallyOrdered
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.6.10 of the handbook, the total order, for Target T1. For each finite set of Laurent monomials there is a chart in which they are totally ordered by divisibility.'
+    - name: Singularity.T1EtaleLift.exists_isEtaleGenerator
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.6.14 of the handbook, for Target T1. If K/E is finite and separable and E is dense in K, then 1/(Z - 1) is an étale generator of K over E. The density is a hypothesis.'
+    - name: Singularity.T1EtaleLift.hasLocalUniformization_of_denseSubfield
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Level 6. If K/E is finite and separable and E is dense in K, local uniformization of the restriction of V to E gives local uniformization of V.'
+    - name: Singularity.T1RationalChart.HasTaylorPoints
+      kind: definition
+      status: proved
+      note: 'Volume IX, Lemma 4.6.12 of the handbook, as a property. For each finite set of nonzero polynomials there is one Taylor point. It is a hypothesis of the rational chart.'
+    - name: Singularity.T1RationalChart.taylor_factor
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.13 of the handbook, step 2, for Target T1. At a Taylor point, P(t) is P(c) times a unit 1 + sum g_j e^(j+1) with v(g_j) < 1.'
+    - name: Singularity.T1RationalChart.hasLocalUniformization
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.13 of the handbook, for Target T1. Rational chart data with residue field k give local uniformization. The Taylor points of Lemma 4.6.12 are a hypothesis.'
+    - name: Singularity.T1LocalUniformization.T1Descent
+      kind: statement
+      status: open
+      note: 'The output of the descent of Target T1 (Levels 2 to 5 of the plan): a dense subfield E = k(x, t) of K with K/E finite and separable and rational chart data. This is a definition of a proposition, not an axiom. It is not proved.'
+    - name: Singularity.T1LocalUniformization.localUniformizationDefectOneFinitelyGenerated_of_descent
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Level 6. The descent T1Descent gives LocalUniformizationDefectOneFinitelyGenerated. The descent is a hypothesis, and Target T1 is not proved.'
