@@ -18,6 +18,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Fixed
 
 - Cite [Kuh-book] in place of Volume 5, Theorem 4.5.24 of the handbook for the conjugacy of the extensions of a valuation in the documentation of `Singularity/Valuation/T1MonomialAlgMax.lean` (Target T1, issue #509). Theorem 4.5.24 is a second proof of the algebraic maximality, and Volume 5 has no conjugacy theorem. Only comments change.
+- Prove the second part of Volume 5, Lemma 1.3.3 of the handbook with several extensions, in its Galois form, in `Singularity/Valuation/EtaleGeneratorInertia.lean`. Let `L/F` be finite Galois, let `W` be a valuation subring of `L`, and let `K` be an intermediate field inside the inertia field of `W`. Then there is `z` in `K ∩ W` with `F(z) = K`, with the coefficients of the minimal polynomial `P` of `z` in `W` and `P'(z)` a unit of `W` (`exists_etaleGenerator_of_le_inertiaField`). So local uniformization goes up from `W ∩ F` to `W ∩ K` (`hasLocalUniformization_of_le_inertiaField`). The key step: an element of the decomposition group that fixes `K` modulo `W` lies in the fixing group of `K` (`mem_fixingSubgroup_of_valuation_sub_lt_one`). The proof does not use the henselization. The passage from the hypotheses `e = d = 1` of the handbook to the Galois form is not proved.
 
 ## 0.4.107 - 2026-12-02
 

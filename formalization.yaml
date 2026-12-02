@@ -3707,6 +3707,26 @@ status:
       kind: theorem
       status: proved
       note: Local uniformization of W ∩ K gives local uniformization of W ∩ K^T, where K^T is the inertia field. This is unconditional. The tame part, the passage down to K, Steps 1 and 2 and the Galois steps of degree p are not proved.
+    - name: Singularity.exists_etaleGenerator_of_le_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. A subfield of the inertia field of a finite Galois extension has an etale generator over the base.'
+    - name: Singularity.hasLocalUniformization_of_le_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Local uniformization goes up from the base to a subfield of the inertia field.'
+    - name: Singularity.mem_fixingSubgroup_of_valuation_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. An element of the decomposition group that fixes the subfield modulo the valuation fixes the subfield.'
+    - name: Singularity.exists_isIntegral_valuation_sub_eq_one
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. An integral unit of the subfield moves by a unit under each element of the decomposition group outside the fixing group.'
+    - name: Singularity.exists_ne_zero_forall_notMem_subalgebra
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. A finite field extension is not a finite union of proper subalgebras.'
     - name: Singularity.ContinuousFamily.IsLimitKeyPolynomial.muDvd_iff_of_forall_eq
       kind: theorem
       status: proved
