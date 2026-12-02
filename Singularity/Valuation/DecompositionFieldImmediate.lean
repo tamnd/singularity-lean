@@ -61,7 +61,7 @@ theorem exists_mem_smul_eq_of_comap_fixedField_eq (H : Subgroup (L ≃ₐ[F] L))
   have hcomap : ∀ σ : L ≃ₐ[F] L, (σ • W).comap (algebraMap F L) = A := fun σ =>
     comap_pointwise_smul σ W
   by_contra hne
-  push_neg at hne
+  push Not at hne
   -- The elements `b σ`.
   have hb : ∀ σ : H, ∃ b : L, IsIntegral A b ∧ ((σ : L ≃ₐ[F] L) • W).valuation b < 1 ∧
       W'.valuation (b - 1) < 1 := by
@@ -164,7 +164,7 @@ theorem valuation_sum_powersetCard_prod_eq (v : Valuation L Γ₀) {S T : Finset
   obtain ⟨t₀, ht₀, hmin⟩ := (T \ U).exists_min_image (fun i => v i) hTU
   have ht₀T : t₀ ∈ T := (Finset.mem_sdiff.1 ht₀).1
   have hpos : ∀ t ∈ T, 0 < v t := fun t ht =>
-    lt_of_le_of_lt zero_le' (hlt t ht s₀ (hUS hs₀U) hs₀T)
+    lt_of_le_of_lt zero_le (hlt t ht s₀ (hUS hs₀U) hs₀T)
   -- The product over `U \ T` is small.
   have hsmall : v (∏ i ∈ U \ T, i) < v t₀ ^ (U \ T).card := by
     rw [map_prod, ← Finset.prod_erase_mul _ _ hs₀, ← Finset.card_erase_add_one hs₀, pow_succ]
@@ -182,7 +182,7 @@ theorem valuation_sum_powersetCard_prod_eq (v : Valuation L Γ₀) {S T : Finset
     exact Finset.pow_card_le_prod _ _ _ fun i hi => hmin i hi
   have hinter : 0 < v (∏ i ∈ U ∩ T, i) := by
     rw [map_prod]
-    refine lt_of_le_of_ne zero_le' (Ne.symm ?_)
+    refine lt_of_le_of_ne zero_le (Ne.symm ?_)
     rw [Finset.prod_ne_zero_iff]
     exact fun i hi => (hpos i (Finset.mem_inter.1 hi).2).ne'
   have e1 : ∏ i ∈ U, i = (∏ i ∈ U ∩ T, i) * ∏ i ∈ U \ T, i :=
@@ -203,6 +203,7 @@ section Residue
 variable {F L : Type*} [Field F] [Field L] [Algebra F L] [FiniteDimensional F L] [IsGalois F L]
 
 /-- **The sum of the conjugates.** Let `L/F` be a finite Galois extension, let `W` be a valuation subring of `L`, and let `y` be an element of the decomposition field of `W`. Assume that `w(σ y) < γ` for each `σ` outside the decomposition group, where `γ ≠ 0`. Then the sum `c = -a_{n-1}` of the roots of the minimal polynomial `X^n + a_{n-1} X^(n-1) + ...` of `y` satisfies `w(c - y) < γ`, because the roots other than `y` are the elements `σ y` with `σ` outside the decomposition group. -/
+omit [FiniteDimensional F L] in
 theorem valuation_algebraMap_neg_nextCoeff_sub_lt {W : ValuationSubring L} {y : L}
     (hyD : y ∈ fixedField (W.decompositionSubgroup F)) {γ : W.ValueGroup} (hγ : γ ≠ 0)
     (hσ : ∀ σ : L ≃ₐ[F] L, σ ∉ W.decompositionSubgroup F → W.valuation (σ y) < γ) :
@@ -227,7 +228,7 @@ theorem valuation_algebraMap_neg_nextCoeff_sub_lt {W : ValuationSubring L} {y : 
     | empty =>
       intro _
       rw [Multiset.sum_zero, map_zero]
-      exact lt_of_le_of_ne zero_le' (Ne.symm hγ)
+      exact lt_of_le_of_ne zero_le (Ne.symm hγ)
     | cons a s ih =>
       intro hs
       rw [Multiset.sum_cons]
@@ -329,7 +330,7 @@ theorem exists_valuation_algebraMap_eq_of_mem_decompositionField {W : ValuationS
   obtain ⟨k, hk⟩ : ∃ k : ℕ, ∀ σ : L ≃ₐ[F] L, σ ∉ W.decompositionSubgroup F →
       W.valuation (σ x) * W.valuation (σ z) ^ k ≠ W.valuation x := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     choose g hgD hg using fun i : Fin (Fintype.card (L ≃ₐ[F] L) + 1) => hcon i
     have hinj : Function.Injective g := by
       intro i j hij
@@ -337,7 +338,7 @@ theorem exists_valuation_algebraMap_eq_of_mem_decompositionField {W : ValuationS
       have h2 := hg j
       rw [hij, ← h2] at h1
       have h3 := mul_left_cancel₀ (hx0' (g j)) h1
-      exact Fin.ext ((pow_right_strictAnti₀ (lt_of_le_of_ne zero_le' (hz0 (g j)).symm)
+      exact Fin.ext ((pow_right_strictAnti₀ (lt_of_le_of_ne zero_le (hz0 (g j)).symm)
         (hzσ (g j) (hgD j))).injective h3)
     have := Fintype.card_le_of_injective g hinj
     rw [Fintype.card_fin] at this
@@ -417,7 +418,7 @@ theorem exists_valuation_algebraMap_eq_of_mem_decompositionField {W : ValuationS
     rwa [Finset.card_insert_of_notMem hyT] at this
   have hPT : W.valuation (∏ i ∈ T, i) ≠ 0 := by
     rw [map_prod, Finset.prod_ne_zero_iff]
-    exact fun i hi => (lt_of_le_of_lt zero_le' (Finset.mem_filter.1 hi).2).ne'
+    exact fun i hi => (lt_of_le_of_lt zero_le (Finset.mem_filter.1 hi).2).ne'
   refine ⟨(minpoly F y).coeff (S.card - (T.card + 1)) / (minpoly F y).coeff (S.card - T.card), ?_⟩
   rw [map_div₀, map_div₀, hv _ hTc, hv T.card (by omega), hN1, hN2, Finset.prod_insert hyT,
     map_mul, mul_div_cancel_right₀ _ hPT, hyv]
