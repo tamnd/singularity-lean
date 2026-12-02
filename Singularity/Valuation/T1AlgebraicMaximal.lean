@@ -13,8 +13,8 @@ This file is part of the Lean proof of Target T1 (milestone S10). It treats part
 
 ## Main definitions
 
-* `Singularity.IsImmediateIn W F E`: for subsets `F` and `E` of a field `Ω` with a valuation ring `W`, each nonzero `z ∈ E` has an element `a ∈ F` with `v(z - a) < v(z)`. For subfields `F ⊆ E` this is the usual criterion for an immediate extension: the same value group and the same residue field.
-* `Singularity.IsAlgebraicallyMaximalIn W F`: each element `α ∈ Ω` algebraic over `F` with `F(α)` immediate over `F` lies in `F`. So `F` has no proper immediate algebraic extension inside `Ω`.
+* `Singularity.IsImmediateWithin W F E`: for subsets `F` and `E` of a field `Ω` with a valuation ring `W`, each nonzero `z ∈ E` has an element `a ∈ F` with `v(z - a) < v(z)`. For subfields `F ⊆ E` this is the usual criterion for an immediate extension: the same value group and the same residue field.
+* `Singularity.IsAlgebraicallyMaximalWithin W F`: each element `α ∈ Ω` algebraic over `F` with `F(α)` immediate over `F` lies in `F`. So `F` has no proper immediate algebraic extension inside `Ω`.
 * `Singularity.TameCompositumImmediate W K p`: for each finite extension `F` of `K` inside `Ω` of degree prime to `p`, and each finite immediate extension `E` of `K` inside `Ω`, the compositum `FE` is immediate over `F`. This is Step 5 of part (c) (item (c3) of the audit).
 * `Singularity.TameArtinSchreierClosed W K p`: each finite extension `F` of `K` inside `Ω` of degree prime to `p` has no immediate Artin-Schreier extension inside `Ω`. This is Step 7 of part (c), with Step 4 (item (c4) of the audit).
 * `Singularity.t1Char k ε`: the character `g ↦ v_W(x ^ (ε⁻¹ g))`. With this character the valuation `Singularity.t1Valuation` of `K` is the restriction of the valuation of `W` (`Singularity.t1Valuation_t1Char`).
@@ -23,7 +23,7 @@ This file is part of the Lean proof of Target T1 (milestone S10). It treats part
 
 * `Singularity.mem_of_isImmediateIn_of_coprime`: **the trace lemma** (Step 3 of part (c), item (c2) of the audit). Let `K` be a henselian subfield of `Ω` of characteristic `p`, and let `β ∈ Ω` be separable over `K` of degree `n` prime to `p`, with `K(β)` immediate over `K`. Then `β ∈ K`.
 * `Singularity.mem_of_isSeparable_of_isImmediateIn`: **the separable case** (Steps 2, 3 and 6 of part (c), item (c5) of the audit). Let `Ω` be algebraically closed of characteristic `p`, and let `K` be henselian. Under the two hypotheses above, each `β ∈ Ω` separable over `K` with `K(β)` immediate over `K` lies in `K`.
-* `Singularity.immediateOver_of_isImmediateIn`: an immediate intermediate field of `Ω / K` in the sense of `Singularity.IsImmediateIn` is a `Singularity.ImmediateOver` extension of `K` for the valuation of `W`.
+* `Singularity.immediateOver_of_isImmediateIn`: an immediate intermediate field of `Ω / K` in the sense of `Singularity.IsImmediateWithin` is a `Singularity.ImmediateOver` extension of `K` for the valuation of `W`.
 * `Singularity.artinSchreier_mem_t1Base`: Theorem A of part (a) for `W`: `K` has no immediate Artin-Schreier extension inside `Ω`. So the hypothesis `Singularity.TameArtinSchreierClosed` holds for the extension `F = K` of degree `1`.
 * `Singularity.isAlgebraicallyMaximalIn_t1Base`: **`K` is algebraically maximal in `Ω`**, under the hypotheses `Singularity.TameCompositumImmediate` and `Singularity.TameArtinSchreierClosed` for `K`. The field `k` is a perfect field of characteristic `p`.
 
@@ -67,28 +67,28 @@ section General
 variable {Ω : Type*} [Field Ω]
 
 /-- **An immediate extension inside `Ω`.** Each nonzero `z ∈ E` has an element `a ∈ F` with `v(z - a) < v(z)`, for the valuation `v` of the valuation ring `W`. For subfields `F ⊆ E` this says that `E / F` is immediate: the same value group and the same residue field. -/
-def IsImmediateIn (W : ValuationSubring Ω) (F E : Set Ω) : Prop :=
+def IsImmediateWithin (W : ValuationSubring Ω) (F E : Set Ω) : Prop :=
   ∀ z ∈ E, z ≠ 0 → ∃ a ∈ F, W.valuation (z - a) < W.valuation z
 
 /-- An immediate extension stays immediate for a larger base and a smaller top. -/
-theorem IsImmediateIn.mono {W : ValuationSubring Ω} {F F' E E' : Set Ω} (h : IsImmediateIn W F E)
-    (hF : F ⊆ F') (hE : E' ⊆ E) : IsImmediateIn W F' E' := fun z hz hz0 =>
+theorem IsImmediateWithin.mono {W : ValuationSubring Ω} {F F' E E' : Set Ω} (h : IsImmediateWithin W F E)
+    (hF : F ⊆ F') (hE : E' ⊆ E) : IsImmediateWithin W F' E' := fun z hz hz0 =>
   let ⟨a, ha, hlt⟩ := h z (hE hz) hz0
   ⟨a, hF ha, hlt⟩
 
 /-- **An algebraically maximal subfield of `Ω`.** Each element `α ∈ Ω` algebraic over `F` with `F(α)` immediate over `F` lies in `F`. So `F` has no proper immediate algebraic extension inside `Ω`. -/
-def IsAlgebraicallyMaximalIn (W : ValuationSubring Ω) (F : Subfield Ω) : Prop :=
-  ∀ α : Ω, IsAlgebraic F α → IsImmediateIn W F (F⟮α⟯ : Set Ω) → α ∈ F
+def IsAlgebraicallyMaximalWithin (W : ValuationSubring Ω) (F : Subfield Ω) : Prop :=
+  ∀ α : Ω, IsAlgebraic F α → IsImmediateWithin W F (F⟮α⟯ : Set Ω) → α ∈ F
 
 /-- **The compositum with a tame extension is immediate** (Step 5 of part (c)). For each finite extension `F` of `K` inside `Ω` of degree prime to `p`, and each finite immediate extension `E` of `K` inside `Ω`, the compositum `FE` is immediate over `F`. -/
 def TameCompositumImmediate (W : ValuationSubring Ω) (K : Subfield Ω) (p : ℕ) : Prop :=
   ∀ F E : IntermediateField K Ω, FiniteDimensional K F → (finrank K F).Coprime p →
-    FiniteDimensional K E → IsImmediateIn W K E → IsImmediateIn W F (F ⊔ E : IntermediateField K Ω)
+    FiniteDimensional K E → IsImmediateWithin W K E → IsImmediateWithin W F (F ⊔ E : IntermediateField K Ω)
 
 /-- **No immediate Artin-Schreier extension of a tame extension** (Steps 4 and 7 of part (c)). Let `F` be a finite extension of `K` inside `Ω` of degree prime to `p`, and let `θ ∈ Ω` with `θ ^ p - θ ∈ F` and `F(θ)` immediate over `F`. Then `θ ∈ F`. -/
 def TameArtinSchreierClosed (W : ValuationSubring Ω) (K : Subfield Ω) (p : ℕ) : Prop :=
   ∀ F : IntermediateField K Ω, FiniteDimensional K F → (finrank K F).Coprime p →
-    ∀ θ : Ω, θ ^ p - θ ∈ F → IsImmediateIn W F (F ⊔ K⟮θ⟯ : IntermediateField K Ω) → θ ∈ F
+    ∀ θ : Ω, θ ^ p - θ ∈ F → IsImmediateWithin W F (F ⊔ K⟮θ⟯ : IntermediateField K Ω) → θ ∈ F
 
 /-- The sum of a multiset of elements of value at most `g` has value at most `g`. -/
 theorem valuation_multiset_sum_le {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
@@ -126,7 +126,7 @@ theorem mem_of_isImmediateIn_of_coprime {p : ℕ} [hp : Fact p.Prime] [CharP Ω 
     (W : ValuationSubring Ω) (K : Subfield Ω)
     [HenselianLocalRing (W.valuation.valuationSubring.comap (algebraMap K Ω))] {β : Ω}
     (hsep : IsSeparable K β) (hsp : ((minpoly K β).map (algebraMap K Ω)).Splits)
-    (hn : (minpoly K β).natDegree.Coprime p) (hβ : IsImmediateIn W K (K⟮β⟯ : Set Ω)) : β ∈ K := by
+    (hn : (minpoly K β).natDegree.Coprime p) (hβ : IsImmediateWithin W K (K⟮β⟯ : Set Ω)) : β ∈ K := by
   have hint : IsIntegral K β := hsep.isIntegral
   set f := minpoly K β with hf
   set n := f.natDegree with hndef
@@ -197,7 +197,7 @@ theorem mem_of_isSeparable_of_isImmediateIn {p : ℕ} [hp : Fact p.Prime] [CharP
     (W : ValuationSubring Ω) (K : Subfield Ω)
     [HenselianLocalRing (W.valuation.valuationSubring.comap (algebraMap K Ω))]
     (hI : TameCompositumImmediate W K p) (hA : TameArtinSchreierClosed W K p) {β : Ω}
-    (hsep : IsSeparable K β) (hβ : IsImmediateIn W K (K⟮β⟯ : Set Ω)) : β ∈ K := by
+    (hsep : IsSeparable K β) (hβ : IsImmediateWithin W K (K⟮β⟯ : Set Ω)) : β ∈ K := by
   classical
   have hint : IsIntegral K β := hsep.isIntegral
   have hsp : ((minpoly K β).map (algebraMap K Ω)).Splits := IsAlgClosed.splits _
@@ -290,9 +290,9 @@ theorem mem_of_isSeparable_of_isImmediateIn {p : ℕ} [hp : Fact p.Prime] [CharP
         exact hβT
       exact hle hθE
     have hθΩ : (θ 0 : Ω) ∈ FΩ ⊔ K⟮β⟯ := hθT
-    have himm : IsImmediateIn W FΩ (FΩ ⊔ K⟮β⟯ : IntermediateField K Ω) :=
+    have himm : IsImmediateWithin W FΩ (FΩ ⊔ K⟮β⟯ : IntermediateField K Ω) :=
       hI FΩ K⟮β⟯ hFΩ (hFΩdeg ▸ hcop) (adjoin.finiteDimensional hint) hβ
-    have himm' : IsImmediateIn W FΩ (FΩ ⊔ K⟮(θ 0 : Ω)⟯ : IntermediateField K Ω) :=
+    have himm' : IsImmediateWithin W FΩ (FΩ ⊔ K⟮(θ 0 : Ω)⟯ : IntermediateField K Ω) :=
       himm.mono subset_rfl (sup_le le_sup_left (adjoin_simple_le_iff.2 hθΩ))
     have hθpΩ : (θ 0 : Ω) ^ p - θ 0 ∈ FΩ := ⟨θ 0 ^ p - θ 0, hθpF, rfl⟩
     obtain ⟨y, hy, hyθ⟩ := hA FΩ hFΩ (hFΩdeg ▸ hcop) _ hθpΩ himm'
@@ -371,10 +371,10 @@ theorem t1Valuation_t1Char (ε : (σ → ℤ) ≃+ Γ') (y : t1Base k ε) :
   show W.valuation (t1Monomial k ε (ε.symm (ε γ)) : HahnClosure Γ' k) = _
   rw [AddEquiv.symm_apply_apply]
 
-/-- **An immediate extension inside `Ω` is `ImmediateOver`.** Let `E` be an intermediate field of `Ω / K` with `Singularity.IsImmediateIn W K E`. Then `E`, with the valuation of `W`, is an immediate extension of `K` with the valuation `Singularity.t1Valuation k ε (Singularity.t1Char k ε)`. -/
+/-- **An immediate extension inside `Ω` is `ImmediateOver`.** Let `E` be an intermediate field of `Ω / K` with `Singularity.IsImmediateWithin W K E`. Then `E`, with the valuation of `W`, is an immediate extension of `K` with the valuation `Singularity.t1Valuation k ε (Singularity.t1Char k ε)`. -/
 theorem immediateOver_of_isImmediateIn (ε : (σ → ℤ) ≃+ Γ')
     (E : IntermediateField (t1Base k ε) (HahnClosure Γ' k))
-    (hE : IsImmediateIn (hahnClosureValuationSubring Γ' k) (t1Base k ε) E) :
+    (hE : IsImmediateWithin (hahnClosureValuationSubring Γ' k) (t1Base k ε) E) :
     ImmediateOver (t1Valuation k ε (t1Char k ε) (le_iff_t1Char ε))
       ((hahnClosureValuationSubring Γ' k).valuation.comap (algebraMap E (HahnClosure Γ' k))) where
   valuation_algebraMap c := (t1Valuation_t1Char ε c).symm
@@ -417,7 +417,7 @@ theorem henselianLocalRing_t1Base (ε : (σ → ℤ) ≃+ Γ') :
 /-- **No immediate purely inseparable step inside `Ω`** (Theorem B for `W`). Let `k` be perfect of characteristic `p`, let `E` be an intermediate field of `Ω / K` immediate over `K`, and let `y ∈ E` with `y ^ p ∈ K`. Then `y ∈ K`. -/
 theorem mem_t1Base_of_pow_mem (ε : (σ → ℤ) ≃+ Γ') {p : ℕ} [Fact p.Prime] [CharP k p] [PerfectRing k p]
     (E : IntermediateField (t1Base k ε) (HahnClosure Γ' k))
-    (hE : IsImmediateIn (hahnClosureValuationSubring Γ' k) (t1Base k ε) E) {y : HahnClosure Γ' k}
+    (hE : IsImmediateWithin (hahnClosureValuationSubring Γ' k) (t1Base k ε) E) {y : HahnClosure Γ' k}
     (hy : y ∈ E) (hyp : y ^ p ∈ t1Base k ε) : y ∈ t1Base k ε := by
   have := charP_hahnClosure (k := k) ε p
   have : CharP E p := (algebraMap E (HahnClosure Γ' k)).charP (algebraMap E (HahnClosure Γ' k)).injective p
@@ -430,7 +430,7 @@ theorem mem_t1Base_of_pow_mem (ε : (σ → ℤ) ≃+ Γ') {p : ℕ} [Fact p.Pri
 /-- **No immediate Artin-Schreier extension inside `Ω`** (Theorem A for `W`). Let `k` be algebraically closed of characteristic `p`, and let `θ ∈ Ω` with `θ ^ p - θ ∈ K` and `K(θ)` immediate over `K`. Then `θ ∈ K`. So `Singularity.TameArtinSchreierClosed` holds for the extension `F = K` of degree `1`. -/
 theorem artinSchreier_mem_t1Base (ε : (σ → ℤ) ≃+ Γ') {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed k]
     {θ : HahnClosure Γ' k} (hθ : θ ^ p - θ ∈ t1Base k ε)
-    (hE : IsImmediateIn (hahnClosureValuationSubring Γ' k) (t1Base k ε) ((t1Base k ε)⟮θ⟯ : Set _)) :
+    (hE : IsImmediateWithin (hahnClosureValuationSubring Γ' k) (t1Base k ε) ((t1Base k ε)⟮θ⟯ : Set _)) :
     θ ∈ t1Base k ε := by
   obtain ⟨c, hc⟩ := t1_artinSchreier_mem_range ε (t1Char k ε) (le_iff_t1Char ε)
     (immediateOver_of_isImmediateIn ε _ hE) (ϑ := ⟨θ, mem_adjoin_simple_self _ θ⟩)
@@ -446,7 +446,7 @@ theorem isAlgebraicallyMaximalIn_t1Base (ε : (σ → ℤ) ≃+ Γ') {p : ℕ} [
     [PerfectRing k p]
     (hI : TameCompositumImmediate (hahnClosureValuationSubring Γ' k) (t1Base k ε) p)
     (hA : TameArtinSchreierClosed (hahnClosureValuationSubring Γ' k) (t1Base k ε) p) :
-    IsAlgebraicallyMaximalIn (hahnClosureValuationSubring Γ' k) (t1Base k ε) := by
+    IsAlgebraicallyMaximalWithin (hahnClosureValuationSubring Γ' k) (t1Base k ε) := by
   intro α hα hE
   have := charP_hahnClosure (k := k) ε p
   have := charP_t1Base (k := k) ε p

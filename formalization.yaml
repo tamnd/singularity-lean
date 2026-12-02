@@ -2256,15 +2256,15 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The tie theorem for K = B^h without the hypotheses HahnBaseEmbedding and GradedPBasis. The transcendental approximation type of theta, the immediate extension and the distance of f(t) are hypotheses. Target T1 is not proved.'
-    - name: Singularity.IsImmediateIn
+    - name: Singularity.IsImmediateWithin
       kind: definition
       status: proved
       note: 'Part of the proof of Target T1. E is immediate over F inside Omega for the valuation ring W: each nonzero z in E has a in F with v(z - a) < v(z).'
-    - name: Singularity.IsImmediateIn.mono
+    - name: Singularity.IsImmediateWithin.mono
       kind: theorem
       status: proved
       note: 'An immediate extension stays immediate for a larger base and a smaller top.'
-    - name: Singularity.IsAlgebraicallyMaximalIn
+    - name: Singularity.IsAlgebraicallyMaximalWithin
       kind: definition
       status: proved
       note: 'Part of the proof of Target T1. The subfield F of Omega has no proper immediate algebraic extension inside Omega.'
