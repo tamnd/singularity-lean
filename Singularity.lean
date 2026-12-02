@@ -509,6 +509,7 @@ import Singularity.Valuation.T1BasePBasis
 import Singularity.Valuation.T1AlgebraicMaximal
 import Singularity.Valuation.KaplanskyAlgebraic
 import Singularity.Valuation.T1ResidueField
+import Singularity.Valuation.T1TameExtension
 import Singularity.Valuation.T1SwapHensel
 import Singularity.Algebra.PerfectOfFinite
 import Singularity.Algebra.SeparableOfFrobenius
