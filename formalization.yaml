@@ -3815,6 +3815,50 @@ status:
       kind: theorem
       status: proved
       note: 'Volume V, Item 1.3.3 of the handbook. A finite field extension is not a finite union of proper subalgebras.'
+    - name: Singularity.exists_algEquiv_apply_mem_iff_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The Galois group of an infinite Galois extension acts transitively on the extensions of a valuation ring, by compactness of the Krull topology.'
+    - name: Singularity.exists_mem_decompositionSubgroup_algebraMap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Each element of the decomposition group of a normal subextension lifts to the decomposition group of the top field.'
+    - name: Singularity.algebraMap_mem_fixedField_decompositionSubgroup_iff
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. An element of a normal subextension is fixed by its decomposition group if and only if it is fixed by the decomposition group of the top field.'
+    - name: Singularity.exists_valuation_algebraMap_eq_of_mem_henselizationOver
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The henselization has the value group of the base, so e equals 1.'
+    - name: Singularity.exists_valuation_sub_lt_one_of_mem_henselizationOver
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The henselization has the residue field of the base, so f equals 1.'
+    - name: Singularity.mem_henselizationOver_iff
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. An element of a Galois extension is in the henselization if and only if it is in the decomposition field.'
+    - name: Singularity.henselizationOver_inf_eq
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The henselization meets a Galois extension in the decomposition field.'
+    - name: Singularity.valuation_algebraMap_coeff_zero_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Over a henselian field, the norm of a separable element has the value of the element to the power of its degree.'
+    - name: Singularity.mem_iff_mem_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Over a henselian field, two valuation rings with the same restriction agree on each algebraic element.'
+    - name: Singularity.eq_comap_of_henselianLocalRing
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Over a henselian field, each extension of the valuation ring to an algebraic extension is the restriction of the given one.'
+    - name: Singularity.existsUnique_comap_eq_of_henselianLocalRing
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Over a henselian field, an algebraic extension has exactly one valuation ring over the base.'
     - name: Singularity.ContinuousFamily.IsLimitKeyPolynomial.muDvd_iff_of_forall_eq
       kind: theorem
       status: proved
