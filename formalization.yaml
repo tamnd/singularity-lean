@@ -1848,7 +1848,6 @@ status:
       kind: theorem
       status: proved
       note: 'Each c in K is phi ^ p + c'' with c'' odd and with the values of phi ^ p and c'' at most the value of c.'
-      note: 'Each c in K is phi ^ p + c1 with c1 odd and with the values of phi ^ p and c1 at most the value of c.'
     - name: Singularity.GradedPBasis.exists_normalForm
       kind: theorem
       status: proved
@@ -2400,6 +2399,314 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. The tie theorem tie_value_mem_pGroup for a field in Omega without the hypotheses on iota. The other hypotheses stay, and Target T1 is not proved.'
+    - name: Singularity.addChar_sub_mem_of_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the values of a subfield E are values of monomials Y h in E, and c Y j and c'' Y j'' have the same value with c, c'' in E nonzero, then Y (j - j'') is in E.'
+    - name: Singularity.exists_lead
+      kind: theorem
+      status: proved
+      note: 'If the nonzero terms of a finite sum have distinct values, then the term of largest value is a leading term of the sum.'
+    - name: Singularity.exists_sum_eq_of_distinct
+      kind: theorem
+      status: proved
+      note: 'A sum of c_i Y (j_i) with c_i in a subfield E is a sum over fewer terms with coefficients in E and no quotient Y (j_i - j_i'') in E.'
+    - name: Singularity.exists_sum_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Each element of the field generated over E by the monomials Y j in F is a finite sum of c_i Y (j_i) with c_i in E and Y (j_i) in F, when each Y (n j) is in E.'
+    - name: Singularity.exists_pow_eq_of_valuation_sub_one_lt_one
+      kind: theorem
+      status: proved
+      note: 'In a valued field with a henselian valuation ring and w(n) = 1, each a with w(a - 1) < 1 is an n-th power.'
+    - name: Singularity.valuation_pow_natDegree_minpoly
+      kind: theorem
+      status: proved
+      note: 'Over a henselian subfield of an algebraically closed field, v(z) ^ d is the value of the constant coefficient of the minimal polynomial of z of degree d.'
+    - name: Singularity.isSeparable_of_natDegree_coprime
+      kind: theorem
+      status: proved
+      note: 'An element whose minimal polynomial has degree prime to p is separable.'
+    - name: Singularity.mem_of_isImmediateIn_of_coprime_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The trace lemma mem_of_isImmediateIn_of_coprime for an intermediate field in place of a subfield.'
+    - name: Singularity.isIntegral_of_mem
+      kind: theorem
+      status: proved
+      note: 'An element of a finite intermediate field is integral.'
+    - name: Singularity.KummerFamily
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. A family of monomials Y h over K with Y (n h) in K, the values of K among the values of Y (n g), distinct values for distinct h, residues from n-th powers of K and a primitive n-th root of unity in K.'
+    - name: Singularity.KummerFamily.ne_zero
+      kind: theorem
+      status: proved
+      note: 'The exponent of a Kummer family is not zero.'
+    - name: Singularity.KummerFamily.exists_valuation_eq_of_mem
+      kind: theorem
+      status: proved
+      note: 'Each nonzero value of K is the value of a monomial in K.'
+    - name: Singularity.KummerFamily.exists_lead
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A sum of monomials with coefficients in E and distinct classes has a leading term.'
+    - name: Singularity.KummerFamily.mem_of_sum_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The induction on leading terms: if the leading monomials of the elements of G lie in S, then each monomial of a sum in G lies in S.'
+    - name: Singularity.KummerFamily.mem_of_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Kummer and Hensel: if z in a henselian F is nonzero and v(Y h) = v(z), then Y h is in F.'
+    - name: Singularity.KummerFamily.exists_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Each value of a finite extension F of K with [F : K] dividing n is the value of a monomial in F.'
+    - name: Singularity.KummerFamily.le_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A finite extension F of K with [F : K] dividing n is generated over K by the monomials in F.'
+    - name: Singularity.KummerFamily.isImmediateIn_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Step 5 of part (c). The compositum of a tame extension F and an immediate extension E of K is immediate over F.'
+    - name: Singularity.KummerFamily.mem_of_isImmediateIn_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Steps 4 and 7 of part (c). If the field generated by all monomials has no immediate Artin-Schreier extension, then no tame extension F of K has one.'
+    - name: Singularity.kummerChar
+      kind: definition
+      status: proved
+      note: 'The monomials h to the product of y_i ^ h_i for nonzero y_i.'
+    - name: Singularity.kummerChar_apply
+      kind: theorem
+      status: proved
+      note: 'The value of kummerChar at h is the product of y_i ^ h_i.'
+    - name: Singularity.kummerChar_nsmul
+      kind: theorem
+      status: proved
+      note: 'The monomial y ^ (n g) is x ^ g when y_i ^ n = x_i.'
+    - name: Singularity.kummerChar_single
+      kind: theorem
+      status: proved
+      note: 'The monomial y ^ e_i is y_i.'
+    - name: Singularity.adjoin_range_kummerChar
+      kind: theorem
+      status: proved
+      note: 'The field generated by the y_i is the field generated by the monomials y ^ h.'
+    - name: Singularity.t1Var_eq_t1Monomial
+      kind: theorem
+      status: proved
+      note: 'The variable x_i of K = B^h is the monomial x ^ e_i.'
+    - name: Singularity.t1Var_ne_zero
+      kind: theorem
+      status: proved
+      note: 'The variable x_i of K = B^h is not zero.'
+    - name: Singularity.coe_t1Monomial_eq_prod
+      kind: theorem
+      status: proved
+      note: 'The monomial x ^ g in Omega is the product of x_i ^ g_i.'
+    - name: Singularity.kummerFamily_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, the monomials y ^ h with y_i ^ n = x_i and n prime to p are a Kummer family over K = B^h.'
+    - name: Singularity.T1KummerArtinSchreierClosed
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The hypothesis that for each n prime to p and y_i ^ n = x_i the field K(y) has no immediate Artin-Schreier extension inside Omega. For n = 1 it is Theorem A.'
+    - name: Singularity.exists_pow_eq_t1Var
+      kind: theorem
+      status: proved
+      note: 'Each variable x_i has a nonzero n-th root in Omega.'
+    - name: Singularity.tameCompositumImmediate_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Step 5 of part (c). Over an algebraically closed k of characteristic p, the hypothesis TameCompositumImmediate holds for K = B^h.'
+    - name: Singularity.tameArtinSchreierClosed_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Steps 4 and 7 of part (c). Over an algebraically closed k, TameArtinSchreierClosed holds for K = B^h under the hypothesis T1KummerArtinSchreierClosed.'
+    - name: Singularity.isAlgebraicallyMaximalIn_t1Base_of_kummer
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, part (c) of the proof of H2. Over an algebraically closed k of characteristic p, K = B^h is algebraically maximal in Omega under the hypothesis T1KummerArtinSchreierClosed. Target T1 is not proved.'
+    - name: Singularity.isAlgebraicallyMaximalIn_of_isAlgebraicallyMaximalWithin
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A subfield F of Omega that is algebraically maximal within the valuation ring W is algebraically maximal for the restriction of W in the form IsAlgebraicallyMaximalIn of KaplanskyAlgebraic.'
+    - name: Singularity.t1AlgebraicallyMaximal_of_kummer
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, part (c) of the proof of H2. Over an algebraically closed k of characteristic p, T1AlgebraicallyMaximal k eps holds under the hypothesis T1KummerArtinSchreierClosed. Target T1 is not proved.'
+    - name: Singularity.isTranscendentalApproximationType_t1Base_of_kummer
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, H2 of Level 4. Over an algebraically closed k of characteristic p, H2 holds for K = B^h under the hypothesis T1KummerArtinSchreierClosed, by the theorem of Kaplansky. Target T1 is not proved.'
+    - name: Singularity.nsmulHom
+      kind: definition
+      status: proved
+      note: 'The map g to n g of an ordered additive group.'
+    - name: Singularity.nsmulHom_le_iff
+      kind: theorem
+      status: proved
+      note: 'For n not zero, the map g to n g keeps the order.'
+    - name: Singularity.nsmulHom_injective
+      kind: theorem
+      status: proved
+      note: 'For n not zero, the map g to n g is injective.'
+    - name: Singularity.le_max_of_nsmul_le
+      kind: theorem
+      status: proved
+      note: 'If n d is at most C with n not zero, then d is at most max C 0.'
+    - name: Singularity.hahnScale
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. For n not zero, the ring map of Hahn series that sends t ^ g to t ^ (n g).'
+    - name: Singularity.hahnScale_apply
+      kind: theorem
+      status: proved
+      note: 'The scaling map is embDomain for the map g to n g.'
+    - name: Singularity.hahnScale_single
+      kind: theorem
+      status: proved
+      note: 'The scaling map sends r t ^ g to r t ^ (n g).'
+    - name: Singularity.hahnScale_C
+      kind: theorem
+      status: proved
+      note: 'The scaling map fixes the constants.'
+    - name: Singularity.orderTop_hahnScale
+      kind: theorem
+      status: proved
+      note: 'The scaling map multiplies the order by n.'
+    - name: Singularity.support_hahnScale_subset
+      kind: theorem
+      status: proved
+      note: 'The support of the scaled series is in n times the support.'
+    - name: Singularity.hahnLocallyFinite_hahnScale
+      kind: theorem
+      status: proved
+      note: 'The scaling map keeps the locally finite Hahn series.'
+    - name: Singularity.lfScale
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The scaling map t ^ g to t ^ (n g) of the field LF of locally finite Hahn series.'
+    - name: Singularity.coe_lfScale
+      kind: theorem
+      status: proved
+      note: 'The Hahn series of the scaled element of LF is the scaled Hahn series.'
+    - name: Singularity.hahnClosure_valuation_eq_of_orderTop_eq
+      kind: theorem
+      status: proved
+      note: 'Two elements of LF with the same order have the same value in Omega.'
+    - name: Singularity.hahnClosure_valuation_lfScale
+      kind: theorem
+      status: proved
+      note: 'The scaling map of LF multiplies the values in Omega by n.'
+    - name: Singularity.comap_lfScale
+      kind: theorem
+      status: proved
+      note: 'The valuation ring of LF is also the valuation ring of LF for the scaled embedding of LF in Omega.'
+    - name: Singularity.ScaledHahnClosure
+      kind: definition
+      status: proved
+      note: 'A copy of Omega with the LF-algebra structure of the scaling map of LF.'
+    - name: Singularity.ScaledHahnClosure.instField
+      kind: definition
+      status: proved
+      note: 'The field structure of the copy of Omega.'
+    - name: Singularity.ScaledHahnClosure.instIsAlgClosed
+      kind: theorem
+      status: proved
+      note: 'The copy of Omega is algebraically closed.'
+    - name: Singularity.ScaledHahnClosure.instAlgebra
+      kind: definition
+      status: proved
+      note: 'The LF-algebra structure of the copy of Omega from the scaling map.'
+    - name: Singularity.scaledValuationSubring
+      kind: definition
+      status: proved
+      note: 'The valuation ring W of Omega, as a valuation ring of the copy of Omega.'
+    - name: Singularity.hahnClosureScaleAlgHom
+      kind: definition
+      status: proved
+      note: 'An LF-algebra map from Omega to the copy of Omega with the scaled LF-algebra structure.'
+    - name: Singularity.hahnClosureScale
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. A field map psi of Omega that extends the scaling map of LF.'
+    - name: Singularity.hahnClosureScale_algebraMap
+      kind: theorem
+      status: proved
+      note: 'The map psi extends the scaling map of LF.'
+    - name: Singularity.hahnClosureScale_lfConst
+      kind: theorem
+      status: proved
+      note: 'The map psi fixes the constants.'
+    - name: Singularity.henselianLocalRing_comap_scaledHahnClosure
+      kind: theorem
+      status: proved
+      note: 'The valuation ring of LF for the scaled embedding is henselian.'
+    - name: Singularity.hahnClosure_valuation_hahnClosureScale
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The map psi multiplies the values by n: v(psi z) = v(z) ^ n.'
+    - name: Singularity.comap_hahnClosureScale
+      kind: theorem
+      status: proved
+      note: 'The map psi keeps the valuation ring W of Omega.'
+    - name: Singularity.isIntegral_of_algebraMap_mem
+      kind: theorem
+      status: proved
+      note: 'An element integral over F is integral over each subfield that contains the image of F.'
+    - name: Singularity.mem_of_isIntegral_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'An algebraically closed subfield contains each element that is integral over it.'
+    - name: Singularity.henselianLocalRing_comap_left_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'A field map psi that keeps W carries the henselian property of W from a field to its inverse image.'
+    - name: Singularity.henselianLocalRing_comap_right_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'A field map psi that keeps W carries the henselian property of W from a field to its image.'
+    - name: Singularity.mem_of_forall_C_X
+      kind: theorem
+      status: proved
+      note: 'A ring map from k(x) lands in a subfield if the constants and the variables do.'
+    - name: Singularity.t1Base_le_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. K = B^h is in each henselian subfield of Omega that contains the constants and the variables.'
+    - name: Singularity.hahnClosureScale_t1Var
+      kind: theorem
+      status: proved
+      note: 'The map psi sends the variable x_i to x_i ^ n.'
+    - name: Singularity.t1Base_le_fieldRange_hahnClosureScale
+      kind: theorem
+      status: proved
+      note: 'K = B^h is in the image of psi.'
+    - name: Singularity.hahnClosureScale_mem_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The map psi sends K = B^h into K.'
+    - name: Singularity.t1KummerArtinSchreierClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, the hypothesis T1KummerArtinSchreierClosed holds, by the scaling map psi and Theorem A. Target T1 is not proved.'
+    - name: Singularity.isAlgebraicallyMaximalWithin_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, K = B^h has no proper immediate algebraic extension inside Omega. Target T1 is not proved.'
+    - name: Singularity.t1AlgebraicallyMaximal_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, T1AlgebraicallyMaximal k eps holds. Target T1 is not proved.'
+    - name: Singularity.isTranscendentalApproximationType_t1Base_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, H2 of Level 4. Over an algebraically closed k of characteristic p, H2 holds for K = B^h with no named hypothesis. Target T1 is not proved.'
     - name: Singularity.t1Var
       kind: definition
       status: proved
@@ -7797,6 +8104,86 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Theorem 3.1.2 of the handbook (the fundamental inequality) for two distinct extensions, in each rank.'
+    - name: Singularity.sum_le_sum_of_forall_sum_fiber_le
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. A sum over the indices is at most the sum of the bounds for the classes.'
+    - name: Singularity.ValuationSubring.le_total_of_le
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. Two valuation rings that contain one valuation ring are comparable.'
+    - name: Singularity.ValuationSubring.sup_ne_top_of_sup_ne_top
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. The relation of a proper join is transitive.'
+    - name: Singularity.ValuationSubring.exists_ne_top_le_forall_le
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. A proper valuation ring that contains B and the rings with a proper join with B.'
+    - name: Singularity.ValuationSubring.exists_le_ne_top_sup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. The classes of rings with a proper join have proper and pairwise independent joins.'
+    - name: Singularity.ValuationSubring.residueFieldComapAlgebra
+      kind: definition
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. The algebra structure on the residue field of W over the residue field of W meet K.'
+    - name: Singularity.ValuationSubring.exists_residueFieldComapMap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. The residues of the elements of W meet K come from the residue field of W meet K.'
+    - name: Singularity.ValuationSubring.injective_reductionOfLE
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. Distinct valuation rings in W have distinct images in the residue field of W.'
+    - name: Singularity.ValuationSubring.comap_reductionOfLE_eq_comap
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. The images in the residue field of W have the same intersection with the residue field of W meet K.'
+    - name: Singularity.ValuationSubring.eq_top_of_forall_reductionOfLE_le
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. In the residue field of the join W, the images of the rings have no common proper overring.'
+    - name: Singularity.ValuationSubring.valuation_algebraMap_le_of_le_comap
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. Comparison of values of K through a valuation ring of K in W meet K.'
+    - name: Singularity.ValuationSubring.linearIndependent_sigma_of_valuation_of_le_comap
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. Linear independence for several extensions whose intersections with K contain one valuation ring of K.'
+    - name: Singularity.ValuationSubring.sum_card_mul_card_le_finrank_of_valuation_of_le_comap
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. The count for several extensions whose intersections with K contain one valuation ring of K.'
+    - name: Singularity.ValuationSubring.exists_valuation_eq_one_forall_valuation_mul_lt_of_pairwise_sup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. The elements u for pairwise independent and incomparable valuation rings.'
+    - name: Singularity.ValuationSubring.sum_card_quotient_mul_finrank_residueField_le_finrank_of_sup_eq_top_of_le_comap
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. The fundamental inequality for independent rings whose intersections with K contain one valuation ring of K.'
+    - name: Singularity.ValuationSubring.exists_sum_card_quotient_mul_finrank_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. The reduction of the fundamental inequality through a common overring W.'
+    - name: Singularity.ValuationSubring.FundamentalInequalityStatement
+      kind: definition
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. The statement of the fundamental inequality for n rings, for the induction on n.'
+    - name: Singularity.ValuationSubring.sum_card_quotient_mul_finrank_residueField_le_finrank_of_forall_le_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. The induction step when the only common overring of the rings is L.'
+    - name: Singularity.ValuationSubring.fundamentalInequalityStatement
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. The fundamental inequality for n rings holds for each n.'
+    - name: Singularity.ValuationSubring.sum_card_quotient_mul_finrank_residueField_le_finrank_of_injective
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.2 of the handbook. The fundamental inequality for finitely many distinct extensions, in each rank and for each g.'
     - name: Singularity.ZariskiRiemann.mem_closure_singleton_iff
       kind: theorem
       status: proved
@@ -11263,6 +11650,453 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, Level 6. The descent T1Descent gives LocalUniformizationDefectOneFinitelyGenerated. The descent is a hypothesis, and Target T1 is not proved.'
+    - name: Singularity.T1DescentAssembly.IsCoordinate
+      kind: definition
+      status: proved
+      note: 'Volume IX, Section 4.5 of the handbook, the setting. An element is a coordinate of L over the henselian monomial base k(z)^h: z and the element are algebraically independent over k, L is k(z, element)^h, L is immediate over the base, and the distance to the base is finite.'
+    - name: Singularity.T1DescentAssembly.IsDefectStep
+      kind: definition
+      status: proved
+      note: 'Volume IX, Section 4.5 of the handbook, the setting. L(θ)/L is an Artin-Schreier defect step: θ^p - θ is in L, θ is not in L, and L(θ)/L is immediate.'
+    - name: Singularity.T1DescentAssembly.HenselizationDense
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.5.1 of the handbook, the density of a field in its henselization, in the setting of Target T1. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.PBasisExists
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 3.55.7, parts 1 and 2 of the handbook. A basis of values extends to a p-basis (x, t), with x, t algebraically independent and K/k(x, t) separable. A named hypothesis. Singularity.T1PBasisExists.pBasisExists_holds proves it.'
+    - name: Singularity.T1PBasisExists.pBasisExists_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 3.55.7, parts 1 and 2 of the handbook. The hypothesis PBasisExists holds: for a basis of values x there is t with x, t algebraically independent over k and K/k(x, t) separable.'
+    - name: Singularity.T1PBasisExists.isSeparable_adjoin_of_isPBasis
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.5, part 2 of the handbook. If B is a finite p-basis of a finitely generated extension K/k, then the differentials of K over k(B) are zero, so K/k(B) is finite and separable.'
+    - name: Singularity.T1PBasisExists.isPIndependent_image
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.4 of the handbook, for a basis of values over a perfect field k. The elements x_1, ..., x_r are p-independent over k.'
+    - name: Singularity.T1PBasisExists.exists_isPBasis_superset_of_perfectField
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.5, parts 1 and 3 of the handbook. Over a perfect field, a finite p-independent set is in a p-basis with trdeg elements.'
+      note: 'Volume IX, Proposition 3.55.7, parts 1 and 2 of the handbook. A basis of values extends to a p-basis (x, t), with x, t algebraically independent and K/k(x, t) separable. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.CompleteCase
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 3.55.3, part 2 of the handbook. If t is a limit of elements of k(x), then K is in the henselization of k(x, t). A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.ChainExists
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 4.5.14, parts 2 and 3 of the handbook. The chain of defect steps from k(y, t)^h to K^h(y). A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.DefectStep
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 4.5.12 of the handbook, through Theorem 4.4.4. A defect step over a coordinate gives a new coordinate. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.TameDescent
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 4.6.2 of the handbook, with Proposition 4.5.14, part 1. A coordinate of K^h(y) over k(y)^h gives a coordinate of K^h over k(x)^h. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.Perturbation
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.5.18 of the handbook (Lemma 4.5.9, Lemma A7.1 of the notes). An element of L nearer to a coordinate than its distance is a coordinate. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.TaylorPoints
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.6.12 of the handbook. A coordinate s of K^h over k(x)^h with s in K has Taylor points over k(x). A named hypothesis. It is not proved.'
+    - name: Singularity.T1DescentAssembly.exists_isValueBasis
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 3.55.7, part 2 of the handbook, the first sentence. A finitely generated value group of rational rank r has a basis of values x_1, ..., x_r.'
+    - name: Singularity.T1DescentAssembly.hasTaylorPoints_of_dense
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A transcendental element that is a limit of elements of a subfield F has Taylor points over F.'
+    - name: Singularity.T1DescentAssembly.exists_chart_of_le_henselization
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.6.15, part 1 and Proposition 3.55.3, part 2 of the handbook, the last step. If K is in the henselization of E = k(x, s) and E is dense in its henselization, then K/E is finite and separable, E is dense in K, and (x, s) is rational chart data. The Taylor points are a hypothesis.'
+    - name: Singularity.T1DescentAssembly.exists_coordinate_of_chain
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.14, part 4 of the handbook, the induction on the chain. Proposition 4.5.12 is a hypothesis.'
+    - name: Singularity.T1DescentAssembly.t1Descent_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The eight named hypotheses of DescentHypotheses give T1Descent. The hypotheses are not proved.'
+    - name: Singularity.T1DescentAssembly.localUniformizationDefectOneFinitelyGenerated_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The eight named hypotheses of DescentHypotheses give LocalUniformizationDefectOneFinitelyGenerated. The hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T1ChainTameDescent.ChainTower
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 4.5.14, part 2 of the handbook, steps (b), (c) and (e) of the proof. There are n0 prime to p, roots y of x, and a tower of Artin-Schreier steps from k(x, t)^h(y) to K^h(y). A named hypothesis. For p prime, Singularity.T1ChainTower.chainTower_holds proves it from HenselizationDense.'
+    - name: Singularity.exists_valuation_pow_lt_of_ringKrullDim_eq_one
+      kind: theorem
+      status: proved
+      note: 'Volume III, Lemma 1.2.6 of the handbook, in the form for elements. A valuation ring of dimension 1 has an archimedean value group: if v(a) < 1 and b is not 0, then v(a)^n < v(b) for some n.'
+    - name: Singularity.exists_valuation_pow_lt_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If Ω/K is algebraic and the restriction of W to K has dimension 1, then the value group of W is archimedean.'
+    - name: Singularity.valuationClosure
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The closure of a subfield F in Ω: the elements that are limits of elements of F. It is an intermediate field.'
+    - name: Singularity.henselianLocalRing_valuationClosure
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.45, fact (b) of the handbook, in the form used for Lemma 4.5.1. If the value group is archimedean, the closure of F in an algebraically closed Ω is henselian (Hensel lemma by the Newton method).'
+    - name: Singularity.exists_valuation_sub_lt_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.1 of the handbook (density). If the value group is archimedean, each element of the henselization of F is a limit of elements of F.'
+    - name: Singularity.T1HenselizationDense.henselizationDense_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.1 of the handbook, with Section 3.45, fact (b). The hypothesis HenselizationDense of the assembly of the descent holds. The other hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T1ChainTameDescent.ChainTower
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 4.5.14, part 2 of the handbook, steps (b), (c) and (e) of the proof. There are n0 prime to p, roots y of x, and a tower of Artin-Schreier steps from k(x, t)^h(y) to K^h(y). A named hypothesis. It is not proved.'
+    - name: Singularity.T1ChainTameDescent.TameComponent
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 4.6.2, Steps 1 to 3 of the handbook, with Lemma 4.6.1. A graded component y^a V of a coordinate of K^h(y) over k(y)^h, with V in K^h, is a coordinate. A named hypothesis. It is not proved.'
+    - name: Singularity.T1ChainTameDescent.algebraicIndependent_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'If f_1, ..., f_n are algebraically independent over k and algebraic over k[g_1, ..., g_n], then g_1, ..., g_n are algebraically independent. The proof uses the matroid of algebraic independence.'
+    - name: Singularity.T1ChainTameDescent.exists_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of the extension W of V to an algebraic closure is k.'
+    - name: Singularity.T1ChainTameDescent.exists_valuation_eq_of_mem_sup
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.4 and Lemma 4.5.5, part 1 of the handbook. Each nonzero element of K^h(y) has the value of a Laurent monomial in y. Lemma 4.5.1 is a hypothesis.'
+    - name: Singularity.T1ChainTameDescent.isCoordinate_initial
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.14, step (d) and part 3 of the handbook. The element t is a coordinate of k(x, t)^h(y) over k(y)^h. Lemma 4.5.1 is a hypothesis.'
+    - name: Singularity.T1ChainTameDescent.chainExists_of_chainTower
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.14, parts 2 and 3 of the handbook. HenselizationDense and ChainTower give ChainExists. The two hypotheses are not proved.'
+    - name: Singularity.T1ChainTameDescent.isCoordinate_of_component
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.2, Steps 4 and 5, and Proposition 4.6.4, parts 1 and 2 of the handbook. If y^a V is a coordinate of K^h(y) over k(y)^h with V in K^h, then V is a coordinate of K^h over k(x)^h. Lemma 4.5.1 is a hypothesis.'
+    - name: Singularity.T1ChainTameDescent.tameDescent_of_tameComponent
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.2 with Proposition 4.6.4, parts 1 and 2 of the handbook. HenselizationDense and TameComponent give TameDescent. The two hypotheses are not proved.'
+    - name: Singularity.T1TameComponent.ConjugateApproximation
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook. For two coordinates of the same field with the same distance, there is a polynomial P over k(y)^h that approximates the second coordinate at the first, with the conditions of Lemma 4.5.10 on the Hasse derivatives. A named hypothesis. It is not proved.'
+    - name: Singularity.T1TameComponent.SwapCoordinate
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0. Such a polynomial P gives a coordinate P(theta) with a distance at most the distance of theta. A named hypothesis. It is not proved.'
+    - name: Singularity.T1TameComponent.isHenselianIn_map
+      kind: theorem
+      status: proved
+      note: 'An automorphism of Omega that keeps the valuation maps a henselian field to a henselian field.'
+    - name: Singularity.T1TameComponent.apply_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'An automorphism of Omega that keeps the valuation and maps R into R maps the henselization of R into itself.'
+    - name: Singularity.T1TameComponent.sum_prod_pow_eq_ite
+      kind: theorem
+      status: proved
+      note: 'The orthogonality of the characters of (mu_n)^r. The sum of the products of the d_i ^ a_i over a is n ^ r if each d_i is 1, and 0 otherwise.'
+    - name: Singularity.T1TameComponent.valuation_apply_eq
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.6.1, first part of the handbook. Over a henselian field F, each automorphism of Omega keeps the valuation.'
+    - name: Singularity.T1TameComponent.apply_mem_henselization_range
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.6.1 of the handbook. Over a henselian field F with y_i ^ n0 in F, each automorphism of Omega maps k(y)^h into itself.'
+    - name: Singularity.T1TameComponent.apply_mem_sup
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.6.1 of the handbook. Each automorphism of Omega over F with y_i ^ n0 in F maps F(y) into itself.'
+    - name: Singularity.T1TameComponent.isCoordinate_apply
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.2, Step 1, first part of the handbook. Each conjugate of a coordinate of F^h(y) over k(y)^h is a coordinate with the same distance.'
+    - name: Singularity.T1TameComponent.tameComponent_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.2, Steps 1 to 3, with Lemma 4.6.1 of the handbook. ConjugateApproximation, SwapCoordinate and Perturbation give TameComponent. The three hypotheses are not proved here.'
+    - name: Singularity.T1TameComponent.tameDescent_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.6.2 with Proposition 4.6.4, parts 1 and 2 of the handbook. HenselizationDense, ConjugateApproximation, SwapCoordinate and Perturbation give TameDescent. The hypotheses are not proved here.'
+    - name: Singularity.T1ChainTower.toField_sup_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. An intermediate field E of C over B, seen as a subfield of the big field, sends E(theta) to E(theta).'
+    - name: Singularity.T1ChainTower.isGalois_isPGroup_sup
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.14, part 2, step (c) of the proof in the handbook. If M is finite and Galois over N and the tame part of M is absorbed by N(y), then M(y) is finite and Galois over N(y) and its Galois group is a p-group.'
+    - name: Singularity.T1ChainTower.isAlgClosed_residueField
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If an algebraically closed field k is in the valuation ring and each element of the valuation ring is near an element of k, the residue field is algebraically closed.'
+    - name: Singularity.T1ChainTower.chainTower_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.14, part 2, steps (b), (c) and (e) of the proof, with Lemma 4.5.16 of the handbook. For p prime, HenselizationDense gives ChainTower. HenselizationDense is a hypothesis.'
+    - name: Singularity.T1ChainTower.chainExists_of_henselizationDense
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.14, parts 2 and 3 of the handbook. For p prime, HenselizationDense gives ChainExists. HenselizationDense is a hypothesis.'
+    - name: Singularity.T1Perturbation.MonomialBaseMaximal
+      kind: statement
+      status: open
+      note: 'Volume V, Corollary 4.5.6 of the handbook, with Kaplansky [Kap42, Theorem 3] and Kuhlmann [Kuh10, Theorem 1.1]. The henselian monomial base k(z)^h is algebraically maximal. It is the input of Volume IX, Lemmas 4.5.3 and 4.5.6. A named hypothesis. It is not proved.'
+    - name: Singularity.T1Perturbation.PerturbationSeparable
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.5.18, parts (ii) and (iii) of the proof in the handbook. In the setting of the perturbation lemma, the coordinate is separable over k(z, θ'')^h. A named hypothesis. Singularity.T1PerturbationSeparable.perturbationSeparable_holds proves it from HenselizationDense and MonomialBaseMaximal.'
+      note: 'Volume IX, Lemma 4.5.18, parts (ii) and (iii) of the proof in the handbook. In the setting of the perturbation lemma, the coordinate is separable over k(z, θ'')^h. A named hypothesis. It is not proved.'
+    - name: Singularity.T1Perturbation.valuation_hasseDeriv_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, a bound for the Taylor coefficients, used for Volume IX, Lemmas 4.5.18 and 4.6.12 of the handbook. If ρ ≤ v(θ - r) for each root r of Q, then v(Q_i(θ)) ρ^i ≤ v(Q(θ)) for the Hasse derivatives Q_i.'
+    - name: Singularity.T1Perturbation.IsCoordinate.exists_lt
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.2 of the handbook. The distance of a coordinate to the base has no smallest value.'
+    - name: Singularity.T1Perturbation.IsCoordinate.exists_le
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.6 of the handbook, in a weak form. If the base is algebraically maximal, then each element algebraic over the base is at least as far from a coordinate as some element of the base.'
+    - name: Singularity.T1Perturbation.exists_taylorPoint
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.6.12 of the handbook, in Ω. Let L/B be immediate, let each element algebraic over B be at least as far from θ as some element of B, and let E be dense in B. Then finitely many polynomials over B have one Taylor point in E.'
+    - name: Singularity.T1Perturbation.false_of_isConj
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.18, parts (iv) and (v) of the proof in the handbook, the computation. A conjugate of θ over k(z, θ'')^h is not nearer to θ than an approximation of θ'' in k(z, θ).'
+    - name: Singularity.T1Perturbation.mem_henselization_of_perturbation
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.18, parts (iv) and (v) of the proof in the handbook. The coordinate θ is in k(z, θ'')^h. The algebraic maximality of the base, the density and the separability are hypotheses.'
+    - name: Singularity.T1Perturbation.taylorPoints_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.6.12 of the handbook. HenselizationDense and MonomialBaseMaximal give TaylorPoints. These two hypotheses are not proved.'
+    - name: Singularity.T1Perturbation.perturbation_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.18 of the handbook. HenselizationDense, MonomialBaseMaximal and PerturbationSeparable give Perturbation. These three hypotheses are not proved.'
+    - name: Singularity.T1PerturbationSeparable.isAlgebraic_adjoin_insert_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the exchange property of algebraic dependence. If a is transcendental over F(s) and algebraic over F(s, b), then b is algebraic over F(s, a).'
+    - name: Singularity.T1PerturbationSeparable.isSeparable_of_mem_adjoin_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. In characteristic p, if x is integral over F and x is in F(x^p), then x is separable over F.'
+    - name: Singularity.T1PerturbationSeparable.mem_adjoin_simple_of_mem_adjoin_simple
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. In prime characteristic p, let θ^p be in M and let θ'' be in M(θ) and not in M. Then θ is in M(θ'').'
+    - name: Singularity.T1PerturbationSeparable.le_valuation_sub_of_mem_sup_adjoin_pow
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.18, part (ii) of the proof in the handbook, in a different form (with the bound of Lemma 4.5.7). If each element algebraic over B is at least as far from θ as y₀, then each element of B(θ^p) is at least as far from θ as y₀.'
+    - name: Singularity.T1PerturbationSeparable.le_valuation_sub_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If each element of E is at least as far from θ as y₀ and E is dense in its henselization, then each element of the henselization is at least as far from θ as y₀.'
+    - name: Singularity.T1PerturbationSeparable.perturbationSeparable_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.18, parts (ii) and (iii) of the proof in the handbook. HenselizationDense and MonomialBaseMaximal give PerturbationSeparable. The proof uses no derivation and no completion. These two hypotheses are not proved.'
+    - name: Singularity.T1PerturbationSeparable.perturbation_of_two
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.18 of the handbook. HenselizationDense and MonomialBaseMaximal give Perturbation. These two hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T1CompleteCase.exists_root_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.1 of the handbook, the continuity of roots. If the coefficients of a monic polynomial g are near those of f and f(α) = 0, then g has a root near α.'
+    - name: Singularity.T1CompleteCase.mem_adjoin_of_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.45, fact (c) of the handbook, Krasner''s lemma inside an algebraically closed field Ω over a henselian subfield N. If β is nearer to α than the other conjugates of α, then α is in N(β).'
+    - name: Singularity.T1CompleteCase.limits
+      kind: definition
+      status: proved
+      note: 'Volume IX, proof of Proposition 3.55.3, part 2 of the handbook. The limits of elements of a subfield F of K form an intermediate field.'
+    - name: Singularity.T1CompleteCase.MonomialAlgebraicallyMaximal
+      kind: statement
+      status: open
+      note: 'Volume IX, Section 3.55, fact (M1) of the handbook (Volume V, Corollary 4.5.6 and Theorem 4.5.24). The henselization of k(x) in Ω is algebraically maximal when the values of x are a basis of the value group. A named hypothesis. For a prime p it is proved by Singularity.monomialAlgebraicallyMaximal_holds.'
+      note: 'Volume IX, Section 3.55, fact (M1) of the handbook (Volume V, Corollary 4.5.6 and Theorem 4.5.24). The henselization of k(x) in Ω is algebraically maximal when the values of x are a basis of the value group. A named hypothesis. It is not proved.'
+    - name: Singularity.T1CompleteCase.le_henselization_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 3.55.3, part 2 of the handbook. If t is a limit of elements of k(x), the fields are dense in their henselizations and k(x)^h is algebraically maximal, then K is in the henselization of k(x, t).'
+    - name: Singularity.T1CompleteCase.completeCase_of_algebraicallyMaximal
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 3.55.3, part 2 of the handbook. HenselizationDense and MonomialAlgebraicallyMaximal give CompleteCase. The two hypotheses are not proved.'
+    - name: Singularity.isAlgebraicallyMaximalWithin_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.45, fact (a) of the handbook. A valued isomorphism of henselian subfields of algebraically closed fields keeps algebraic maximality.'
+    - name: Singularity.exists_smul_eq_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume V, Theorem 4.5.24 of the handbook. In a finite Galois extension, two valuation rings with the same intersection with the base field are conjugate.'
+    - name: Singularity.exists_valued_separableClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If W1 and W2 have the same intersection with K, then the separable closure of K in Ω1 has a valued K-embedding into Ω2. The proof uses Zorn''s lemma and Volume V, Theorem 4.5.24.'
+    - name: Singularity.exists_ringEquiv_henselizationOver
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If W1 and W2 have the same intersection with K, then the henselizations of K in Ω1 and in Ω2 are valued isomorphic.'
+    - name: Singularity.isAlgebraicallyMaximalWithin_henselizationOver
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The algebraic maximality of the henselization of K depends only on the valuation ring of K.'
+    - name: Singularity.mulArchimedean_of_ringKrullDim_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A valuation ring of dimension 1 with a value group of finite rational rank has an archimedean value group.'
+    - name: Singularity.mulArchimedean_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If Ω is algebraic over K, W ∩ K = V and the value group of V is archimedean, then the value group of W is archimedean.'
+    - name: Singularity.exists_valuation_aeval_eq_dominant
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.53 of the handbook. Each nonzero polynomial in x has the value of its dominant monomial.'
+    - name: Singularity.isAlgebraicallyMaximalIn_henselization_of_hasFreeValues
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.55, fact (M1) and Volume V, Corollary 4.5.6 of the handbook, the general form. Let k be algebraically closed of prime characteristic p, let W have an archimedean value group and value 1 on the nonzero constants, and let y in Ω be algebraically independent over k with values that are linearly independent over Z. Then the henselization of k(y) in Ω is algebraically maximal.'
+    - name: Singularity.isAlgebraicallyMaximalIn_henselization_of_isT1Setting
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.55, fact (M1) and Volume V, Corollary 4.5.6 of the handbook. In the setting of Target T1 with a prime p, the henselization of k(z) is algebraically maximal for z with free values. This is the statement of the hypothesis MonomialBaseMaximal p r of the perturbation lemma.'
+    - name: Singularity.monomialAlgebraicallyMaximal_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.55, fact (M1) of the handbook. For a prime p, MonomialAlgebraicallyMaximal p r holds. The proof moves the algebraic maximality of the Hahn model t1Base to Ω.'
+    - name: Singularity.completeCase_of_henselizationDense
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 3.55.3, part 2 of the handbook. For a prime p, HenselizationDense p r gives CompleteCase p r. HenselizationDense is not proved, and Target T1 is not proved.'
+    - name: Singularity.T1DefectStep.isCoordinate_sup_of_dominant
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.12 of the handbook, the second part. If c is in L and g in B[X] has g(W) = wp(theta - c) and the dominant index 1 in point form, then theta - c is a coordinate of L(theta) over B. The distance bound comes from a conjugate of theta - c over the henselian field L.'
+    - name: Singularity.T1DefectStep.exists_point_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the greatest lower bound l of the values w(t - a) is not 0, strict linear dominance at l gives an element a with the dominance in point form.'
+    - name: Singularity.T1DefectStep.DominantRepresentative
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 4.5.12 of the handbook, the first part, through Theorem 4.4.4. A representative g in B[X] of the class of the defect step with the dominant index 1 in point form. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DefectStep.DominanceAtValue
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, in the form of kernel 13. Strict linear dominance at the greatest lower bound of the values w(W - b), for the instances where this bound exists and is a value of B. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DefectStep.DominanceOffValue
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances that kernel 13 does not cover. The dominant index 1 in point form when no element of B has the greatest lower bound of the values w(W - b) as its value. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DefectStep.defectStep_of_dominantRepresentative
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.12 of the handbook. DominantRepresentative gives the hypothesis DefectStep of the assembly of the descent.'
+    - name: Singularity.T1DefectStep.defectStep_of_dominance
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 4.5.12 of the handbook. DominanceAtValue and DominanceOffValue give DefectStep. The two hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T1DefectStep.exists_isLinearlyDominant_map_of_artinSchreierRep
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The conclusion of kernel 13 for a field N in Omega, read in Omega. It has the form of the conclusion of DominanceAtValue.'
+    - name: Singularity.T1DominanceAtValue.exists_dominantIndex_one_of_radical_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Kernel 13 with the inputs hTE, hlE and hlglb replaced by the greatest lower bound over K. The bound over K_E comes from the value grading and the box sums of the graded p-basis.'
+    - name: Singularity.T1DominanceAtValue.isValueGrading_radicalGrading
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.3.5 of the handbook, the grading. Let y_i ^ q = z_i with free values. The elements c y ^ a with c in S are a value grading of F.'
+    - name: Singularity.T1DominanceAtValue.gradedPBasis_henselization
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.18 and Lemma 4.3.5 of the handbook. If each nonzero element of B = k(z)^h has the value of a Laurent monomial in z, then the monomials z ^ a with a in {0, ..., p - 1} ^ r are a graded p-basis of B.'
+    - name: Singularity.T1DominanceAtValue.gradedPBasis_radical
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 4.3 of the handbook. The monomials y ^ a with a in {0, ..., p - 1} ^ r are a graded p-basis of the field of roots K_E = B(y).'
+    - name: Singularity.T1DominanceAtValue.pow_pow_eq_add_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If theta ^ p - theta = a in characteristic p, then theta ^ (p ^ n) = theta + sum over i < n of a ^ (p ^ i).'
+    - name: Singularity.T1DominanceAtValue.mem_of_mem_sup_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If theta ^ p - theta is in L and theta is in a purely inseparable extension L(T) of exponent n, then theta is in L.'
+    - name: Singularity.T1DominanceAtValue.artinSchreier_ne_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.30, part 1 and Lemma A3.6 of the handbook, over K_E. If K_E is algebraically maximal, F has the values and the residues of K_E, and theta in F is not in L_E, then wp(theta) is not in K_E + wp(L_E).'
+    - name: Singularity.T1DominanceAtValue.one_le_valuation_of_not_mem_add
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.30, part 2 of the handbook, from part 1 by Hensel''s lemma (Lemma 4.2.19) in a field algebraic over a henselian field.'
+    - name: Singularity.T1DominanceAtValue.BaseValues
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.3.5 and Lemma 4.2.18 of the handbook. Each nonzero element of B = k(z)^h has the value of a Laurent monomial in z. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DominanceAtValue.TranscendentalLimit
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.2.6 (Kaplansky) and Lemma A2 of the handbook. The coordinate is a limit of a pseudo Cauchy sequence in B of transcendental type. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DominanceAtValue.PolynomialRepresentative
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.2.29 and Lemma 4.2.19 of the handbook. There are s in L and g in B[X] with g(W) = wp(theta) - wp(s). A named hypothesis. It is not proved.'
+    - name: Singularity.T1DominanceAtValue.TieValue
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.2 of the handbook. The value of a tie is the p-th power of a value of B. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DominanceAtValue.RootFieldMaximal
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.2.5 (Kuhlmann) of the handbook, for the monomials y with y_i ^ (p ^ n) = z_i. The field K_E = B(y) is algebraically maximal in Omega. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DominanceAtValue.ArchimedeanValues
+      kind: statement
+      status: open
+      note: 'Part of the proof of Target T1. The value group of W is archimedean. In Target T1 the valuation of K has rank 1 and Omega/K is algebraic. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DominanceAtValue.exists_isLinearlyDominant_of_data
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, in the form of kernel 13, for one instance. The data of H1 to H6 for this instance give the conclusion of DominanceAtValue.'
+    - name: Singularity.T1DominanceAtValue.dominanceAtValue_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, in the form of kernel 13. The named hypotheses H1 to H6 give DominanceAtValue. The hypotheses are not proved, and Target T1 is not proved.'
     - name: Singularity.exists_valuation_sub_lt_of_forall_le
       kind: theorem
       status: proved
