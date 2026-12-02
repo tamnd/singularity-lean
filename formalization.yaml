@@ -10726,7 +10726,23 @@ status:
     - name: Singularity.T1DescentAssembly.PBasisExists
       kind: statement
       status: open
-      note: 'Volume IX, Proposition 3.55.7, parts 1 and 2 of the handbook. A basis of values extends to a p-basis (x, t), with x, t algebraically independent and K/k(x, t) separable. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Proposition 3.55.7, parts 1 and 2 of the handbook. A basis of values extends to a p-basis (x, t), with x, t algebraically independent and K/k(x, t) separable. A named hypothesis. Singularity.T1PBasisExists.pBasisExists_holds proves it.'
+    - name: Singularity.T1PBasisExists.pBasisExists_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 3.55.7, parts 1 and 2 of the handbook. The hypothesis PBasisExists holds: for a basis of values x there is t with x, t algebraically independent over k and K/k(x, t) separable.'
+    - name: Singularity.T1PBasisExists.isSeparable_adjoin_of_isPBasis
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.5, part 2 of the handbook. If B is a finite p-basis of a finitely generated extension K/k, then the differentials of K over k(B) are zero, so K/k(B) is finite and separable.'
+    - name: Singularity.T1PBasisExists.isPIndependent_image
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.4 of the handbook, for a basis of values over a perfect field k. The elements x_1, ..., x_r are p-independent over k.'
+    - name: Singularity.T1PBasisExists.exists_isPBasis_superset_of_perfectField
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.5, parts 1 and 3 of the handbook. Over a perfect field, a finite p-independent set is in a p-basis with trdeg elements.'
     - name: Singularity.T1DescentAssembly.CompleteCase
       kind: statement
       status: open
