@@ -12203,6 +12203,42 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 4.4.4 of the handbook, in the form of kernel 13. The named hypotheses H1 to H6 give DominanceAtValue. The hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T1Assembly.monomialBaseMaximal_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.55, fact (M1), and Volume V, Corollary 4.5.6 of the handbook. For a prime p, the hypothesis MonomialBaseMaximal holds: the henselization of k(z) in Omega is algebraically maximal.'
+    - name: Singularity.T1Assembly.perturbation_holds_of_prime
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.18 of the handbook. For a prime p, the hypothesis Perturbation of the descent holds.'
+    - name: Singularity.T1Assembly.taylorPoints_holds_of_prime
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.6.12 of the handbook. For a prime p, the hypothesis TaylorPoints of the descent holds.'
+    - name: Singularity.T1Assembly.descentHypotheses_of_remaining
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, DominanceAtValue, DominanceOffValue (Volume IX, Theorem 4.4.4 in the two cases), ConjugateApproximation (Lemmas 4.5.8 and 4.5.11) and SwapCoordinate (Lemma 4.5.10) give the eight hypotheses DescentHypotheses of the descent. The four hypotheses are not proved.'
+    - name: Singularity.T1Assembly.localUniformizationDefectOneFinitelyGenerated_of_remaining
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, DominanceAtValue, DominanceOffValue, ConjugateApproximation and SwapCoordinate give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the four hypotheses are open.'
+    - name: Singularity.T1Assembly.descentHypotheses_of_open
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, OddPartObstruction (Volume IX, Theorem 5.7.9, Step 2), CaseOneDichotomy and CaseTwoOffValue (Theorem 4.4.4, Cases 1 and 2), BaseAlgebraicallyMaximal (Volume V, Corollary 4.5.6), ConjugateApproximation (Lemmas 4.5.8 and 4.5.11) and SwapCoordinate (Lemma 4.5.10) give DescentHypotheses. The six hypotheses are not proved.'
+    - name: Singularity.T1Assembly.localUniformizationDefectOneFinitelyGenerated_of_open
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, OddPartObstruction, CaseOneDichotomy, CaseTwoOffValue, BaseAlgebraicallyMaximal, ConjugateApproximation and SwapCoordinate give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the six hypotheses are open.'
+    - name: Singularity.T1Assembly.T1Remaining
+      kind: statement
+      status: open
+      note: 'Part of the proof of Target T1. The four remaining named hypotheses DominanceAtValue, DominanceOffValue, ConjugateApproximation and SwapCoordinate in one structure. They are not proved.'
+    - name: Singularity.T1Assembly.T1Remaining.localUniformizationDefectOneFinitelyGenerated
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, T1Remaining p r gives LocalUniformizationDefectOneFinitelyGenerated p r. T1Remaining is not proved, and Target T1 is not proved.'
     - name: Singularity.T1DominanceInputs.mulArchimedean_of_units
       kind: theorem
       status: proved
@@ -12534,7 +12570,7 @@ status:
     - name: Singularity.T2Assembly.T2Hypotheses
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. None is proved.'
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. The others are not proved.'
     - name: Singularity.T2Assembly.exists_valuation_sub_lt
       kind: theorem
       status: proved
@@ -12599,3 +12635,27 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 5.10.3 of the handbook, for Target T2. The hypothesis T2Assembly.Transfer holds for each p. This is one of the fourteen hypotheses of T2Assembly.T2Hypotheses. Target T2 is not proved.'
+    - name: Singularity.T2SupportSequence.MonomialSum.exists_dominant
+      kind: theorem
+      status: proved
+      note: 'Volume IX, proof of Lemma 5.5.1, part 2 of the handbook, for Target T2. If distinct monomials have distinct values, then a nonzero finite sum of monomials with coefficients in k has the value of its dominant term.'
+    - name: Singularity.T2SupportSequence.exists_valuation_sub_lt_of_mem_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.2, part 1 and Lemma 4.5.1 of the handbook, the step that the support needs, for Target T2. Each element of the union base B is a limit of finite sums of monomials with coefficients in k.'
+    - name: Singularity.T2SupportSequence.exists_isSupport_of_not_mem
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.1, part 2 and Lemma 3.55.15, part 4 of the handbook, for Target T2. Each element of K^h that is not in the union base B has a support over B. The proof does not use a Hahn field or the theorem of Kaplansky.'
+    - name: Singularity.T2SupportSequence.isAlgebraic_of_mem_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.6, part 1 and Lemma 5.2.2 of the handbook, for Target T2. If the values of x are linearly independent over Z, then the union base B is algebraic over k(x).'
+    - name: Singularity.T2SupportSequence.supportSequence_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.1, part 2 of the handbook, with Lemma 5.4.2 and Lemma 4.5.2. The named hypothesis B8 (SupportSequence) of Target T2 holds. Target T2 is not proved.'
+    - name: Singularity.T2SupportSequence.completeSupport_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.15, part 4 of the handbook, with part 1 of the proof of Corollary 5.9.4. The named hypothesis B4 (CompleteSupport) of Target T2 holds. The hypothesis that t prime is a limit of elements of B is not used. Target T2 is not proved.'
