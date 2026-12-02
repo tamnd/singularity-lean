@@ -586,3 +586,4 @@ import Singularity.Valuation.T2FiniteChainM
 import Singularity.Valuation.T2SupportSequence
 import Singularity.Valuation.T2TieOddDistance
 import Singularity.Valuation.T2RationalSubfield
+import Singularity.Valuation.T2SupportFiniteIndex
