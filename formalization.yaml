@@ -10782,7 +10782,7 @@ status:
     - name: Singularity.T1Perturbation.PerturbationSeparable
       kind: statement
       status: open
-      note: 'Volume IX, Lemma 4.5.18, parts (ii) and (iii) of the proof in the handbook. In the setting of the perturbation lemma, the coordinate is separable over k(z, θ'')^h. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Lemma 4.5.18, parts (ii) and (iii) of the proof in the handbook. In the setting of the perturbation lemma, the coordinate is separable over k(z, θ'')^h. A named hypothesis. Singularity.T1PerturbationSeparable.perturbationSeparable_holds proves it from HenselizationDense and MonomialBaseMaximal.'
     - name: Singularity.T1Perturbation.valuation_hasseDeriv_mul_pow_le
       kind: theorem
       status: proved
@@ -10815,3 +10815,31 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 4.5.18 of the handbook. HenselizationDense, MonomialBaseMaximal and PerturbationSeparable give Perturbation. These three hypotheses are not proved.'
+    - name: Singularity.T1PerturbationSeparable.isAlgebraic_adjoin_insert_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, the exchange property of algebraic dependence. If a is transcendental over F(s) and algebraic over F(s, b), then b is algebraic over F(s, a).'
+    - name: Singularity.T1PerturbationSeparable.isSeparable_of_mem_adjoin_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. In characteristic p, if x is integral over F and x is in F(x^p), then x is separable over F.'
+    - name: Singularity.T1PerturbationSeparable.mem_adjoin_simple_of_mem_adjoin_simple
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. In prime characteristic p, let θ^p be in M and let θ'' be in M(θ) and not in M. Then θ is in M(θ'').'
+    - name: Singularity.T1PerturbationSeparable.le_valuation_sub_of_mem_sup_adjoin_pow
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.18, part (ii) of the proof in the handbook, in a different form (with the bound of Lemma 4.5.7). If each element algebraic over B is at least as far from θ as y₀, then each element of B(θ^p) is at least as far from θ as y₀.'
+    - name: Singularity.T1PerturbationSeparable.le_valuation_sub_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If each element of E is at least as far from θ as y₀ and E is dense in its henselization, then each element of the henselization is at least as far from θ as y₀.'
+    - name: Singularity.T1PerturbationSeparable.perturbationSeparable_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.18, parts (ii) and (iii) of the proof in the handbook. HenselizationDense and MonomialBaseMaximal give PerturbationSeparable. The proof uses no derivation and no completion. These two hypotheses are not proved.'
+    - name: Singularity.T1PerturbationSeparable.perturbation_of_two
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.18 of the handbook. HenselizationDense and MonomialBaseMaximal give Perturbation. These two hypotheses are not proved, and Target T1 is not proved.'

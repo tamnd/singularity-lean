@@ -531,3 +531,4 @@ import Singularity.Valuation.T1RationalChart
 import Singularity.Valuation.T1LocalUniformization
 import Singularity.Valuation.T1DescentAssembly
 import Singularity.Valuation.T1Perturbation
+import Singularity.Valuation.T1PerturbationSeparable
