@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Algebra.NodeBlowupCover
+import Singularity.Alteration.NodeBlowup.Cover
 import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
 
 /-!
@@ -23,7 +23,7 @@ We use the Rees algebra `reesAlgebra I` of Mathlib, a subalgebra of `A[t]`. Math
 * `Singularity.Algebra.reesAwayEquivIdealChart`: the ring isomorphism `S_(x t) ≃ A[I/x]`.
 * `Singularity.Algebra.reesAwayEquivIdealChart_mk_of_eq`: it sends `(b t^n)/(x t)^n` to `b/x^n`.
 * `Singularity.Algebra.reesAwayEquivIdealChart_fromZeroRingHom`: it is compatible with the maps from `A`, so it is an isomorphism of `A`-algebras.
-* `Singularity.Algebra.nodeBlowupAwayEquiv`: for the node and `I = (u, v, t₁, t₂)`, the degree 0 part of `S_(x t)` is the chart `P[I/x]` for each `x ∈ {u, v, t₁, t₂}`. The file `Singularity/Algebra/NodeBlowupCover.lean` identifies these charts with the four charts of the node files.
+* `Singularity.Algebra.nodeBlowupAwayEquiv`: for the node and `I = (u, v, t₁, t₂)`, the degree 0 part of `S_(x t)` is the chart `P[I/x]` for each `x ∈ {u, v, t₁, t₂}`. The file `Singularity/Alteration/NodeBlowup/Cover.lean` identifies these charts with the four charts of the node files.
 
 ## The proof
 
