@@ -13584,3 +13584,39 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. CaseOneDichotomy gives the hypothesis T2Assembly.DefectStep. CaseOneDichotomy is not proved, and Target T2 is not proved.'
+    - name: Singularity.T1CaseOneOddDominant.GoodCentreExists
+      kind: statement
+      status: open
+      note: 'Volume IX, Definition 4.3.10 with Corollary 4.3.11 (3) of the handbook, for Target T1. In the irrational case, for each g in B[X] with g(theta_0) = wp(theta) - wp(s), some centre a in B is farther from theta_0 than some point of B, and the nonzero values w(b_q) w(theta_0 - a)^q of the Frobenius reduced coefficients of g at a are pairwise different. A named hypothesis. It is not proved.'
+    - name: Singularity.T1CaseOneOddDominant.ComponentDistanceBound
+      kind: statement
+      status: open
+      note: 'Volume IX, Corollary 4.3.11 (5) of the handbook, for Target T1. In the irrational case, let g = F + wp(sum_a y^a R_a) with M(F) = {1} in the cut form and 1 < w(F''(theta_0)) w(theta_0 - b) for each b in B. Then each component y^a R_a with a not 0 has the bound hCw of kernel 11. A named hypothesis. It is not proved.'
+    - name: Singularity.T1CaseOneOddDominant.IsCutGoodCentre
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Definition 4.3.10 of the handbook. The nonzero values w(b_q) w(t - a)^q of the Frobenius reduced coefficients of f at the centre a are pairwise different.'
+    - name: Singularity.T1CaseOneOddDominant.exists_near_of_forall
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a cut with no minimum, finitely many properties that hold near t hold together at a point nearer to t than a given point.'
+    - name: Singularity.T1CaseOneOddDominant.one_lt_endpointWeight_of_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, fact (F2) in the cut form. If M(F) = {1} in the cut form and w(F(t) - F(b)) >= 1 for each b in S, then 1 < w(F''(t)) w(t - b) for each b in S.'
+    - name: Singularity.T1CaseOneOddDominant.exists_isCutLinearlyDominant_of_goodCentre
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1, for lambda not in QGamma. With a good centre and the component bound for g_0, some c in L and f^0 in B[X] have f^0(theta_0) = wp(theta - c) and M(f^0) = {1} in the cut form. The proof uses kernels 10 and 11 with cut weights over the radical base.'
+    - name: Singularity.T1CaseOneOddDominant.oddDominantRepresentative_of_goodCentreExists
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. GoodCentreExists and ComponentDistanceBound give T1CaseOneIrrational.OddDominantRepresentative, with J = 1. The two hypotheses are not proved.'
+    - name: Singularity.T1CaseOneOddDominant.caseOneIrrational_of_goodCentreExists
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. GoodCentreExists and ComponentDistanceBound give T1CaseOne.CaseOneIrrational. The two hypotheses are not proved.'
+    - name: Singularity.T1CaseOneOddDominant.localUniformizationDefectOneFinitelyGenerated_of_goodCentreExists
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, GoodCentreExists, ComponentDistanceBound and CaseOneRational give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the three hypotheses are not proved.'
