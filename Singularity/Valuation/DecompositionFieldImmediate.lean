@@ -202,8 +202,8 @@ section Residue
 
 variable {F L : Type*} [Field F] [Field L] [Algebra F L] [FiniteDimensional F L] [IsGalois F L]
 
-/-- **The sum of the conjugates.** Let `L/F` be a finite Galois extension, let `W` be a valuation subring of `L`, and let `y` be an element of the decomposition field of `W`. Assume that `w(σ y) < γ` for each `σ` outside the decomposition group, where `γ ≠ 0`. Then the sum `c = -a_{n-1}` of the roots of the minimal polynomial `X^n + a_{n-1} X^(n-1) + ...` of `y` satisfies `w(c - y) < γ`, because the roots other than `y` are the elements `σ y` with `σ` outside the decomposition group. -/
 omit [FiniteDimensional F L] in
+/-- **The sum of the conjugates.** Let `L/F` be a finite Galois extension, let `W` be a valuation subring of `L`, and let `y` be an element of the decomposition field of `W`. Assume that `w(σ y) < γ` for each `σ` outside the decomposition group, where `γ ≠ 0`. Then the sum `c = -a_{n-1}` of the roots of the minimal polynomial `X^n + a_{n-1} X^(n-1) + ...` of `y` satisfies `w(c - y) < γ`, because the roots other than `y` are the elements `σ y` with `σ` outside the decomposition group. -/
 theorem valuation_algebraMap_neg_nextCoeff_sub_lt {W : ValuationSubring L} {y : L}
     (hyD : y ∈ fixedField (W.decompositionSubgroup F)) {γ : W.ValueGroup} (hγ : γ ≠ 0)
     (hσ : ∀ σ : L ≃ₐ[F] L, σ ∉ W.decompositionSubgroup F → W.valuation (σ y) < γ) :
