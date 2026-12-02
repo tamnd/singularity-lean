@@ -550,15 +550,10 @@ import Singularity.Valuation.T1DominanceInputs
 import Singularity.Valuation.T1HenselizationDense
 import Singularity.Valuation.T1ChainTameDescent
 import Singularity.Valuation.T1TameComponent
-import Singularity.Valuation.T1DefectStep
-import Singularity.Valuation.T1DominanceAtValue
 import Singularity.Valuation.T1ChainTower
 import Singularity.Valuation.T1Perturbation
 import Singularity.Valuation.T1PerturbationSeparable
 import Singularity.Valuation.T1CompleteCase
 import Singularity.Valuation.T1MonomialAlgMax
-import Singularity.Valuation.T1HenselizationDense
 import Singularity.Valuation.T1PBasisExists
 import Singularity.Valuation.OpenCasePatchFund4
-import Singularity.Valuation.T1CompleteCase
-import Singularity.Valuation.T1MonomialAlgMax
