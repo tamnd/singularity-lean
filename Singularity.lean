@@ -558,3 +558,4 @@ import Singularity.Valuation.T1PBasisExists
 import Singularity.Valuation.OpenCasePatchFund4
 import Singularity.Scheme.PatchingPermanence
 import Singularity.Valuation.T1DominanceInputs
+import Singularity.Valuation.T1DominanceOffValue
