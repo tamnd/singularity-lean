@@ -128,7 +128,7 @@ theorem exists_monic_algEquiv_adjoinRoot [Module.IsTorsionFree R A] (K L : Type*
     ((Subalgebra.equivOfEq _ _ htop).trans Subalgebra.topEquiv), ?_⟩
   change (((minpoly.equivAdjoin hz) (AdjoinRoot.root (minpoly R z)) :
     Algebra.adjoin R ({z} : Set A)) : A) = z
-  rw [minpoly.coe_equivAdjoin, ← AdjoinRoot.mk_X, Minpoly.coe_toAdjoin_mk_X]
+  rw [minpoly.coe_equivAdjoin, ← AdjoinRoot.mk_X, AdjoinRoot.Minpoly.coe_toAdjoin_mk_X]
 
 end Hypersurface
 
