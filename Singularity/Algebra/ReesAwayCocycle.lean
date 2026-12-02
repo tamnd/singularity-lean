@@ -264,6 +264,72 @@ theorem idealChartTripleEquiv_overlap₃ (hf : f ∈ I) (hg : g ∈ I) (hh : h �
 
 /-! ### The cocycle condition -/
 
+/-- The cocycle condition with the element `y = (f t)(g t)(h t)` of `S` as a variable. This is the form in which `idealChartOverlapEquiv_cocycle` is proved. -/
+theorem idealChartOverlapEquiv_cocycle_of_eq (hf : f ∈ I) (hg : g ∈ I) (hh : h ∈ I)
+    {y : reesAlgebra I} (hyf : y = reesDegOne hf * (reesDegOne hg * reesDegOne hh))
+    (hyg : y = reesDegOne hg * (reesDegOne hf * reesDegOne hh))
+    (hyh : y = reesDegOne hh * (reesDegOne hf * reesDegOne hg))
+    (hx₁ : y = reesDegOne hf * reesDegOne hg * reesDegOne hh)
+    (hx₂ : y = reesDegOne hg * reesDegOne hh * reesDegOne hf)
+    (hx₃ : y = reesDegOne hf * reesDegOne hh * reesDegOne hg)
+    (ψ₁ : Localization.Away (idealChartDiv hg f * idealChartDiv hh f) →+*
+      Localization.Away (idealChartDiv hf g * idealChartDiv hh g))
+    (ψ₂ : Localization.Away (idealChartDiv hf g * idealChartDiv hh g) →+*
+      Localization.Away (idealChartDiv hf h * idealChartDiv hg h))
+    (ψ₃ : Localization.Away (idealChartDiv hg f * idealChartDiv hh f) →+*
+      Localization.Away (idealChartDiv hf h * idealChartDiv hg h))
+    (h₁ : ∀ z, ψ₁ (idealChartTripleMapFst hg hh f z) =
+      idealChartTripleMapFst hf hh g (idealChartOverlapEquiv hf hg z))
+    (h₂ : ∀ z, ψ₂ (idealChartTripleMapSnd hf hh g z) =
+      idealChartTripleMapSnd hf hg h (idealChartOverlapEquiv hg hh z))
+    (h₃ : ∀ z, ψ₃ (idealChartTripleMapSnd hg hh f z) =
+      idealChartTripleMapFst hf hg h (idealChartOverlapEquiv hf hh z)) :
+    ψ₂.comp ψ₁ = ψ₃ := by
+  have e₁ : (idealChartTripleEquiv hg hf hh hyg).toRingHom.comp ψ₁ =
+      (idealChartTripleEquiv hf hg hh hyf).toRingHom.comp (RingHom.id _) := by
+    apply idealChartTripleMapFst_ringHom_ext hg hh f
+    intro z
+    simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
+        RingEquiv.coe_toRingHom]
+    rw [h₁]
+    exact idealChartTripleEquiv_overlap₁ hf hg hh hyf hyg hx₁ z
+  have e₂ : (idealChartTripleEquiv hh hf hg hyh).toRingHom.comp ψ₂ =
+      (idealChartTripleEquiv hg hf hh hyg).toRingHom.comp (RingHom.id _) := by
+    apply idealChartTripleMapSnd_ringHom_ext hf hh g
+    intro z
+    simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
+        RingEquiv.coe_toRingHom]
+    rw [h₂]
+    exact idealChartTripleEquiv_overlap₂ hf hg hh hyg hyh hx₂ z
+  have e₃ : (idealChartTripleEquiv hh hf hg hyh).toRingHom.comp ψ₃ =
+      (idealChartTripleEquiv hf hg hh hyf).toRingHom.comp (RingHom.id _) := by
+    apply idealChartTripleMapSnd_ringHom_ext hg hh f
+    intro z
+    simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
+        RingEquiv.coe_toRingHom]
+    rw [h₃]
+    exact idealChartTripleEquiv_overlap₃ hf hg hh hyf hyh hx₃ z
+  have p₁ : ∀ w, idealChartTripleEquiv hg hf hh hyg (ψ₁ w) =
+      idealChartTripleEquiv hf hg hh hyf w := fun w => by
+    have hw := RingHom.congr_fun e₁ w
+    simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
+        RingEquiv.coe_toRingHom] at hw
+    exact hw
+  have p₂ : ∀ w, idealChartTripleEquiv hh hf hg hyh (ψ₂ w) =
+      idealChartTripleEquiv hg hf hh hyg w := fun w => by
+    have hw := RingHom.congr_fun e₂ w
+    simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
+        RingEquiv.coe_toRingHom] at hw
+    exact hw
+  have p₃ : ∀ w, idealChartTripleEquiv hh hf hg hyh (ψ₃ w) =
+      idealChartTripleEquiv hf hg hh hyf w := fun w => by
+    have hw := RingHom.congr_fun e₃ w
+    simp only [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
+        RingEquiv.coe_toRingHom] at hw
+    exact hw
+  refine RingHom.ext fun w => (idealChartTripleEquiv hh hf hg hyh).injective ?_
+  rw [RingHom.comp_apply, p₂, p₁, p₃]
+
 /-- **The cocycle condition** (Volume 4, Lemma 1.1.3 and the formula `(∗)` after it, in algebraic form). Let `f, g, h ∈ I` and let `T_f = (A[I/f])_{(g/f)(h/f)}`, `T_g = (A[I/g])_{(f/g)(h/g)}` and `T_h = (A[I/h])_{(f/h)(g/h)}` be the three rings of the triple overlap. Let `ψ₁ : T_f → T_g`, `ψ₂ : T_g → T_h` and `ψ₃ : T_f → T_h` be ring maps that extend the overlap isomorphisms `φ_{fg}`, `φ_{gh}` and `φ_{fh}`. Then `ψ₂ ∘ ψ₁ = ψ₃`. -/
 theorem idealChartOverlapEquiv_cocycle (hf : f ∈ I) (hg : g ∈ I) (hh : h ∈ I)
     (ψ₁ : Localization.Away (idealChartDiv hg f * idealChartDiv hh f) →+*
@@ -296,33 +362,7 @@ theorem idealChartOverlapEquiv_cocycle (hf : f ∈ I) (hg : g ∈ I) (hh : h ∈
   have hx₃ : reesDegOne hf * reesDegOne hg * reesDegOne hh =
       reesDegOne hf * reesDegOne hh * reesDegOne hg :=
     mul_right_comm (reesDegOne hf) (reesDegOne hg) (reesDegOne hh)
-  have e₁ : (idealChartTripleEquiv hg hf hh hyg).toRingHom.comp ψ₁ =
-      (idealChartTripleEquiv hf hg hh hyf).toRingHom :=
-    by
-      apply idealChartTripleMapFst_ringHom_ext hg hh f
-      intro z
-      rw [RingHom.comp_apply, h₁]
-      exact idealChartTripleEquiv_overlap₁ hf hg hh hyf hyg rfl z
-  have e₂ : (idealChartTripleEquiv hh hf hg hyh).toRingHom.comp ψ₂ =
-      (idealChartTripleEquiv hg hf hh hyg).toRingHom :=
-    by
-      apply idealChartTripleMapSnd_ringHom_ext hf hh g
-      intro z
-      rw [RingHom.comp_apply, h₂]
-      exact idealChartTripleEquiv_overlap₂ hf hg hh hyg hyh hx₂ z
-  have e₃ : (idealChartTripleEquiv hh hf hg hyh).toRingHom.comp ψ₃ =
-      (idealChartTripleEquiv hf hg hh hyf).toRingHom :=
-    by
-      apply idealChartTripleMapSnd_ringHom_ext hg hh f
-      intro z
-      rw [RingHom.comp_apply, h₃]
-      exact idealChartTripleEquiv_overlap₃ hf hg hh hyf hyh hx₃ z
-  refine RingHom.ext fun w => (idealChartTripleEquiv hh hf hg hyh).injective ?_
-  rw [RingHom.comp_apply]
-  calc idealChartTripleEquiv hh hf hg hyh (ψ₂ (ψ₁ w))
-      = idealChartTripleEquiv hg hf hh hyg (ψ₁ w) := RingHom.congr_fun e₂ (ψ₁ w)
-    _ = idealChartTripleEquiv hf hg hh hyf w := RingHom.congr_fun e₁ w
-    _ = idealChartTripleEquiv hh hf hg hyh (ψ₃ w) := (RingHom.congr_fun e₃ w).symm
+  exact idealChartOverlapEquiv_cocycle_of_eq hf hg hh hyf hyg hyh rfl hx₂ hx₃ ψ₁ ψ₂ ψ₃ h₁ h₂ h₃
 
 /-- **The cocycle condition, existence** (Volume 4, Lemma 1.1.3 and the formula `(∗)` after it, in algebraic form). The overlap isomorphisms `φ_{fg}`, `φ_{gh}` and `φ_{fh}` extend to ring isomorphisms `ψ₁ : T_f ≃ T_g`, `ψ₂ : T_g ≃ T_h` and `ψ₃ : T_f ≃ T_h` of the triple overlaps, and `ψ₁` followed by `ψ₂` is `ψ₃`. By `idealChartOverlapEquiv_cocycle` these extensions are unique. -/
 theorem exists_idealChartOverlapEquiv_cocycle (hf : f ∈ I) (hg : g ∈ I) (hh : h ∈ I) :
