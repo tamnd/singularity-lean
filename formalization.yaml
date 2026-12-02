@@ -2512,6 +2512,90 @@ status:
       kind: theorem
       status: proved
       note: 'Kernel 13 for Target T1 over the radical base K_E = K(y). The hypotheses hE, hF0 and hm and the data of the descent are proved. Lemma A3.6 over K_E, the greatest lower bound, the transcendental type over K_E, the setting of L K_E, the tie theorem and the other fields of ZeroDistanceData are hypotheses.'
+    - name: Singularity.artinSchreierRep
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The Artin-Schreier representatives: the polynomials f over K with f(t) = z - (s ^ p - s) for some s in N.'
+    - name: Singularity.artinSchreierRep.exists_eq_map
+      kind: theorem
+      status: proved
+      note: 'A representative is the image of a polynomial over K. This is the hypothesis hRep.'
+    - name: Singularity.map_artinSchreierPeel
+      kind: theorem
+      status: proved
+      note: 'The peeling step commutes with the map of the coefficients.'
+    - name: Singularity.artinSchreierRep.peel_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The peeling step keeps an Artin-Schreier representative. This is the field peel_mem (hpeel) of ZeroDistanceData.'
+    - name: Singularity.artinSchreierRep.sub_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The set of the Artin-Schreier representatives is closed under f - (P ^ p - P) with P in K[X]. This is the hypothesis hRepAS.'
+    - name: Singularity.exists_pow_two_pow_lt
+      kind: theorem
+      status: proved
+      note: 'If each element of S is at least 1 and each x > 1 is larger than some element of S, then for each k and each x > 1 some y in S has y ^ (2 ^ k) < x. The value group need not be archimedean.'
+    - name: Singularity.eval_sub_eval_eq_sum
+      kind: theorem
+      status: proved
+      note: 'The Taylor expansion of f(s) - f(t) in powers of s - t, with the Hasse derivatives at t.'
+    - name: Singularity.exists_valuation_eval_sub_lt_one_of_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If l is the greatest lower bound of the values w(t - a) with a in K and all weights of f with an index j >= 1 are smaller than 1, then w(f(t) - f(a)) < 1 for some a in K.'
+    - name: Singularity.valuation_hasseDeriv_eq_pow_of_top
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the endpoint l is v y0 and the weight of p ^ (b + 1) is 1, then the value of the Hasse derivative of order p ^ (b + 1) at t is a p-th power of a value of K. This is h2b.'
+    - name: Singularity.one_le_valuation_sub_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Lemma A3.6 over K for Target T1 from Hensel''s lemma in N. If z is not in K + (N ^ p - N), then w(z - (s ^ p - s) - b) >= 1 for each s in N and b in K.'
+    - name: Singularity.artinSchreierRep.not_forall_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The field not_forall_lt_one (hpos) of ZeroDistanceData for the Artin-Schreier representatives, at the greatest lower bound l. Lemma A3.6 is a hypothesis. At a smaller lower bound hpos can be false.'
+    - name: Singularity.exists_valuation_eq_of_immediateOver
+      kind: theorem
+      status: proved
+      note: 'If F is immediate over K, then each nonzero element of the value group of F is a value of K. So in the setting of kernel 12 the endpoint is a value of K and sub-case 2b does not occur.'
+    - name: Singularity.ZeroDistanceData.of_artinSchreierRep
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. All the fields of ZeroDistanceData for the Artin-Schreier representatives in the immediate setting of kernel 12. The greatest lower bound, Lemma A3.6 and the transcendental type are hypotheses.'
+    - name: Singularity.exists_isLinearlyDominant_of_artinSchreierRep
+      kind: theorem
+      status: proved
+      note: 'Kernel 12 for Target T1 for the Artin-Schreier representatives, without hRep, hpos, hpeel and h2b. The greatest lower bound, Lemma A3.6 and the transcendental type are hypotheses.'
+    - name: Singularity.isGLB_valuation_sub_of_map
+      kind: theorem
+      status: proved
+      note: 'The greatest lower bound of the values w(t - a) in M is the greatest lower bound of the values wN(t - a) in N.'
+    - name: Singularity.exists_valuation_eq_pow_of_top_of_map
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The field exists_valuation_eq_pow_of_top (h2b) of ZeroDistanceData through an extension, if the endpoint l is a value of K.'
+    - name: Singularity.ZeroDistanceData.of_artinSchreierRep_map
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. All the fields of ZeroDistanceData for the Artin-Schreier representatives through an extension. The greatest lower bound, Lemma A3.6, the condition that l is a value of K and the transcendental type are hypotheses.'
+    - name: Singularity.exists_isLinearlyDominant_artinSchreierRep_map_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, sub-case 2b. Through an extension, some Artin-Schreier representative g has M(g) = {1} with the weight 1 if and only if the endpoint l is a value of K. So the condition on l cannot be removed.'
+    - name: Singularity.exists_dominantIndex_one_of_descent_of_artinSchreierRep
+      kind: theorem
+      status: proved
+      note: 'Kernel 13 for Target T1 for the Artin-Schreier representatives, without hRep, hpos, hpeel and h2b. The greatest lower bound, Lemma A3.6, the condition that l is a value of K, the bounds hm and hCw and the tie theorem are hypotheses.'
+    - name: Singularity.exists_dominantIndex_one_of_descent_of_cut_of_artinSchreierRep
+      kind: theorem
+      status: proved
+      note: 'Kernel 13 for Target T1 in cut form for the Artin-Schreier representatives, without hRep, hpos, hpeel and h2b. The greatest lower bound, Lemma A3.6, the condition that l is a value of K, hm, hcut and the tie theorem are hypotheses.'
+    - name: Singularity.exists_dominantIndex_one_of_descent_of_radical_of_artinSchreierRep
+      kind: theorem
+      status: proved
+      note: 'Kernel 13 for Target T1 over the radical base K_E for the Artin-Schreier representatives, without hRep, hRepAS, hpos, hpeel and h2b. Lemma A3.6 over K_E, the greatest lower bound, the condition that l is a value of K, the setting of L K_E and the tie theorem are hypotheses.'
     - name: Singularity.HasLocalUniformization.of_algEquiv
       kind: theorem
       status: proved
