@@ -12974,7 +12974,7 @@ status:
     - name: Singularity.T2Assembly.T2Hypotheses
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. Lemma 5.4.3 (Perturbation) is proved for a prime p in T2UnionPerturbation. Proposition 3.55.7 part 1 (B1) is proved in T2PBasis. Lemma 3.55.11 (B2) is proved in T2MonomialSection. Lemma 3.55.18 with Proposition 3.55.19 (B3) is reduced in T2CompleteChoice to the named hypothesis SupportChoice (Lemma 3.55.18). The others are not proved.'
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. Lemma 5.4.3 (Perturbation) is proved for a prime p in T2UnionPerturbation. Proposition 3.55.7 part 1 (B1) is proved in T2PBasis. Lemma 3.55.11 (B2) is proved in T2MonomialSection. Lemma 3.55.18 with Proposition 3.55.19 (B3) is proved for a prime p in T2SupportChoice, with T2CompleteChoice. The others are not proved.'
     - name: Singularity.T2Assembly.exists_valuation_sub_lt
       kind: theorem
       status: proved
@@ -13258,12 +13258,56 @@ status:
       note: 'Volume IX, Proposition 3.55.19 of the handbook, item B3.2 of issue 580, for Target T2 and a prime p. If t is a limit of elements of B, K/k(x, t) is separable and the support of t generates the value group with the values of x, then K is in h(k(x, t)).'
     - name: Singularity.T2CompleteChoice.SupportChoice
       kind: statement
-      status: open
-      note: 'Volume IX, Lemma 3.55.18 of the handbook, item B3.1 of issue 580, for Target T2. If x, t are algebraically independent, K/k(x, t) is separable and each element of K is a limit of elements of B, then some t in K has the same properties and each support of t generates the value group with the values of x. Not proved.'
+      status: proved
+      note: 'Volume IX, Lemma 3.55.18 of the handbook, item B3.1 of issue 580, for Target T2. If x, t are algebraically independent, K/k(x, t) is separable and each element of K is a limit of elements of B, then some t in K has the same properties and each support of t generates the value group with the values of x. Proved for p prime in Singularity.T2SupportChoice.supportChoice_holds.'
     - name: Singularity.T2CompleteChoice.completeChoice_of_supportChoice
       kind: theorem
       status: proved
-      note: 'Volume IX, Lemma 3.55.18 and Proposition 3.55.19 of the handbook, with Theorem 5.8.3, part 1, for Target T2 and a prime p. The hypothesis SupportChoice gives the hypothesis T2Assembly.CompleteChoice. SupportChoice is not proved, and Target T2 is not proved.'
+      note: 'Volume IX, Lemma 3.55.18 and Proposition 3.55.19 of the handbook, with Theorem 5.8.3, part 1, for Target T2 and a prime p. The hypothesis SupportChoice gives the hypothesis T2Assembly.CompleteChoice. SupportChoice is proved for p prime in T2SupportChoice. Target T2 is not proved.'
+    - name: Singularity.T2SupportChoice.isSupport_unique
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.15 of the handbook, the uniqueness of the support, for Target T2. Two supports of the same element are equal.'
+    - name: Singularity.T2SupportChoice.index_le_finrank
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.17, part 2, of the handbook, with the fundamental inequality, for Target T2 and a prime p. If x, s are algebraically independent and s has a support, then K/k(x, s) is finite and the index of the group of the support is at most [K : k(x, s)].'
+    - name: Singularity.T2SupportChoice.coeff_add
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.17 of the handbook, the supports of sums, for Target T2. The coefficients of the support of t + c w are the coefficients of t plus c times the coefficients of w. The proof uses finite truncations and no field of Hahn.'
+    - name: Singularity.T2SupportChoice.exists_finrank_le
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.18, step 4 of the proof, of the handbook. If K/k(x, t) is finite, then [K : k(x, t + c w)] has a bound that does not depend on c.'
+    - name: Singularity.T2SupportChoice.isSeparable_add_pow
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.18, step 2 of the proof, of the handbook. If K/k(x, t) is separable and K/k(x, t + c z^p) is algebraic, then K/k(x, t + c z^p) is separable.'
+    - name: Singularity.T2SupportChoice.exists_eq_of_sup_eq
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.6, part 3, of the handbook, in the form used in Lemma 3.55.18. In a torsion-free abelian group of rank at most r, let infinitely many subgroups of G have index at most D in G, and let any two of them generate G. Then one of them is G.'
+    - name: Singularity.T2SupportChoice.SupportStep
+      kind: statement
+      status: proved
+      note: 'Volume IX, Lemma 3.55.18, steps 2 to 4 of the proof, of the handbook, for Target T2. If the support of t does not generate the value group with the values of x, then another element with the same properties has a support whose group is strictly larger. Proved for p prime in Singularity.T2SupportChoice.supportStep_holds.'
+    - name: Singularity.T2SupportChoice.supportChoice_of_supportStep
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.18, step 1 of the proof, of the handbook, for Target T2 and a prime p. SupportStep gives T2CompleteChoice.SupportChoice by induction on the index of the group of the support.'
+    - name: Singularity.T2SupportChoice.supportStep_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.18, steps 2 to 4 of the proof, of the handbook, for Target T2 and a prime p. The hypothesis SupportStep holds.'
+    - name: Singularity.T2SupportChoice.supportChoice_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.18 of the handbook, item B3.1 of issue 580, for Target T2 and a prime p. The hypothesis T2CompleteChoice.SupportChoice holds.'
+    - name: Singularity.T2SupportChoice.completeChoice_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.18 and Proposition 3.55.19 of the handbook, item B3 of issue 580, for Target T2 and a prime p. The hypothesis T2Assembly.CompleteChoice holds. Target T2 is not proved.'
     - name: Singularity.T2DefectStep.RootBaseMaximal
       kind: statement
       status: proved
