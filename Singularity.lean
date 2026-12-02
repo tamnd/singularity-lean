@@ -207,6 +207,7 @@ import Singularity.Invariant.LogJacobianResidualOrderMax
 import Singularity.Invariant.LogJacobianParameters
 import Singularity.Invariant.LogJacobianUnitLocal
 import Singularity.Invariant.LogJacobianPowerSeries
+import Singularity.Invariant.LogJacobianCompletion
 import Singularity.Invariant.LogJacobianTypeSwitch
 import Singularity.Invariant.LogJacobianRhoConstant
 import Singularity.Invariant.LogJacobianKangaroo
@@ -555,6 +556,7 @@ import Singularity.Valuation.T1DefectStep
 import Singularity.Valuation.T1DominanceAtValue
 import Singularity.Valuation.T1TieValue
 import Singularity.Valuation.T1TieRootObstruction
+import Singularity.Valuation.T1OddPart
 import Singularity.Valuation.T1ChainTower
 import Singularity.Valuation.T1Perturbation
 import Singularity.Valuation.T1PerturbationSeparable
@@ -570,15 +572,19 @@ import Singularity.Valuation.T1DominanceOffValue
 import Singularity.Valuation.T1Assembly
 import Singularity.Valuation.T2DistanceKernel
 import Singularity.Valuation.T1DominanceOffCases
+import Singularity.Valuation.T1CaseOne
 import Singularity.Valuation.T2TieObstruction
 import Singularity.Valuation.T2UnionBase
 import Singularity.Valuation.T2CoherentMonomials
 import Singularity.Valuation.T2UnionLevels
+import Singularity.Valuation.T2UnionMaximal
 import Singularity.Valuation.T2Assembly
 import Singularity.Valuation.T2Perturbation
+import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
 import Singularity.Valuation.T2SupportSequence
+import Singularity.Valuation.T2TieOddDistance
 import Singularity.Valuation.T2RationalSubfield
 import Singularity.Valuation.T2MonomialSection
 import Singularity.Valuation.T2PBasis
