@@ -325,7 +325,13 @@ import Singularity.Valuation.T1ApproximationType
 import Singularity.Valuation.T1TieAdditive
 import Singularity.Valuation.T1TieUniformGain
 import Singularity.Valuation.T1TieTheorem
+import Singularity.Valuation.T1TieAdditive
+import Singularity.Valuation.T1TieUniformGain
+import Singularity.Valuation.T1TieTheorem
+import Singularity.Valuation.InseparableStepChart
+import Singularity.Valuation.T1TieLink
 import Singularity.Valuation.T1TieObstruction
+import Singularity.Valuation.T1HahnRepresentative
 import Singularity.Valuation.T1MonomialPBasis
 import Singularity.Valuation.EtaleRegular
 import Singularity.Valuation.EtaleGenerator
@@ -335,6 +341,7 @@ import Singularity.Valuation.DegreePTowers
 import Singularity.Valuation.T1TowerPGroup
 import Singularity.Valuation.T1DescentGrading
 import Singularity.Valuation.T1DescentAverage
+import Singularity.Valuation.T1PGroupReduction
 import Singularity.Valuation.RegularCenterTowers
 import Singularity.Valuation.WeakLogMonomialization
 import Singularity.Valuation.MonomialEndCases
@@ -378,6 +385,7 @@ import Singularity.Valuation.RankOneArchimedean
 import Singularity.Valuation.ApproximationRankOne
 import Singularity.Valuation.ApproximationIncomparable
 import Singularity.Valuation.FundamentalInequalitySeveral
+import Singularity.Valuation.FundamentalInequalityIndependent
 import Singularity.Valuation.ZariskiRiemannClosure
 import Singularity.Valuation.RankDimension
 import Singularity.Valuation.ValuationRingProperties
@@ -482,7 +490,9 @@ import Singularity.Valuation.PropertyM
 import Singularity.Valuation.TranscendentalDistance
 import Singularity.Valuation.TranscendenceDefectTwo
 import Singularity.Valuation.KrasnerValuation
+import Singularity.Valuation.T1HenselExtension
 import Singularity.Valuation.T1HenselInvariance
+import Singularity.Valuation.T1Henselization
 import Singularity.Valuation.T1SwapHensel
 import Singularity.Algebra.PerfectOfFinite
 import Singularity.Algebra.SeparableOfFrobenius
