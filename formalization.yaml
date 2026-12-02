@@ -12907,3 +12907,27 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 5.5.3, step 2 of the proof, of the handbook, for Target T2. The hypothesis SupportFiniteIndex gives the hypothesis T2Assembly.MonomialChange. SupportFiniteIndex is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2DefectStep.RootBaseMaximal
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 5.4.1, part 3, of the handbook, from Theorem 5.11.3 for the union base pair (G prime, Gamma over n0), for Target T2. The union base of G prime = G over n0 is algebraically maximal. For n0 = 1 this is T2Perturbation.UnionBaseMaximal (kernel K1). Not proved.'
+    - name: Singularity.T2DefectStep.DominanceAtValue
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, with Theorem 5.3.7, over the union base of G prime, for Target T2. If the distance of the coordinate to the base is a value of the base, then a representative is strictly linearly dominant at it. Not proved.'
+    - name: Singularity.T2DefectStep.CaseOneDichotomy
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, the reduction, the components and Case 1 with Theorem 5.3.7, off the values, over the union base of G prime, for Target T2. Some representative has the dominant index 1 or the distance at least 0, in point form. Not proved.'
+    - name: Singularity.T2DefectStep.CaseTwoOffValue
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 2 with Sub-cases 2a and 2b, off the values, over the union base of G prime, for Target T2. No representative has all its weights at the greatest lower bound at most 1 with a dangerous index j at least 2. Not proved.'
+    - name: Singularity.T2DefectStep.isCoordinateOver_sup_of_dominant
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.9, the second part, of the handbook, over each base B. A representative with the dominant index 1 in point form gives a coordinate of L(theta) over B.'
+    - name: Singularity.T2DefectStep.defectStep_of_cases
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. The named hypotheses RootBaseMaximal, DominanceAtValue, CaseOneDichotomy and CaseTwoOffValue give the hypothesis T2Assembly.DefectStep. These hypotheses are not proved, and Target T2 is not proved.'
