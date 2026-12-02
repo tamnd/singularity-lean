@@ -39,7 +39,10 @@ The last step does not use the algebraic maximality of `B`.
 * `exists_near_mul_pow_lt`: if `u < v` and no value `w(t - b)` is the minimum, then `u w(t - b₁) ^ J < v w(t - b) ^ J` for all `b` and all `b₁` near `t`.
 * `exists_near_forall`: finitely many properties that hold near `t` hold together near `t`.
 * `exists_valuation_eq_pow_of_cut`: Lemma X over a union base, in the cut form.
-* `valuation_eq_pow_of_not_isGLB`: Lemma X for Target T1 in the irrational case.
+* `exists_lowerBound_of_not_isGLB`, `exists_lt_of_not_isGLB`: in the irrational case, the values `w(t - b)` have a nonzero lower bound and no minimum.
+* `one_lt_mul_pow_of_cut`: over a general base, `w(f(t) - b) ≥ 1` for each `b ∈ B` gives `β_J w(t - b) ^ J > 1` for a dominant index `J` (step 1).
+* `exists_valuation_eq_pow_of_not_isGLB`: Lemma X over a union base in the irrational case, with no reference to `k(z)^h`. Target T2 can use it with `Singularity.T2DefectStep.one_le_valuation_sub_of_isAlgebraicallyMaximalIn`.
+* `valuation_eq_pow_of_not_isGLB`: Lemma X for Target T1 in the irrational case, the specialization to `B = k(z)^h`.
 * `caseOneIrrational_of_oddDominantRepresentative`: `OddDominantRepresentative p r` implies `CaseOneIrrational p r`.
 * `localUniformizationDefectOneFinitelyGenerated_of_oddDominantRepresentative`: for a prime `p`, `OddDominantRepresentative p r` and `CaseOneRational p r` give the statement of Target T1.
 
@@ -69,11 +72,12 @@ universe u
 section Near
 
 variable {Ω : Type*} [Field Ω] [IsAlgClosed Ω] {W : ValuationSubring Ω}
+  {S : Type*} [SetLike S Ω]
 
 /-- **An almost best point** (rank `1`). Let `w(y) ≤ w(t - b)` for each `b ∈ B`, with `y ≠ 0`, and let `ρ < 1`. Then some `b₁ ∈ B` has `ρ w(t - b₁) ≤ w(t - b)` for each `b ∈ B`. Otherwise there are points `b` with `w(t - b) ≤ ρ ^ n w(t)` for each `n`, and the archimedean property gives a contradiction with `w(y) ≤ w(t - b)`. -/
 theorem exists_mul_le_of_lowerBound
     (harch : ∀ e y : Ω, W.valuation e < 1 → y ≠ 0 → ∃ n : ℕ, W.valuation e ^ n < W.valuation y)
-    {B : Set Ω} (hB0 : (0 : Ω) ∈ B) {t y : Ω} (hy : y ≠ 0)
+    {B : S} (hB0 : (0 : Ω) ∈ B) {t y : Ω} (hy : y ≠ 0)
     (hlow : ∀ b ∈ B, W.valuation y ≤ W.valuation (t - b)) {ρ : W.ValueGroup} (hρ : ρ < 1) :
     ∃ b₁ ∈ B, ∀ b ∈ B, ρ * W.valuation (t - b₁) ≤ W.valuation (t - b) := by
   by_contra hno
@@ -107,7 +111,7 @@ theorem exists_mul_le_of_lowerBound
 /-- **A strict comparison near `t`.** Let `w(y) ≤ w(t - b)` for each `b ∈ B`, with `y ≠ 0`, let no value `w(t - b)` be the minimum, and let `u < v` and `J ≠ 0`. Then some `a ∈ B` has `u w(t - b₁) ^ J < v w(t - b) ^ J` for all `b₁, b ∈ B` with `w(t - b₁) ≤ w(t - a)`. The proof takes a `J`-th root `ρ` of `u / v` in `Ω`. -/
 theorem exists_near_mul_pow_lt
     (harch : ∀ e y : Ω, W.valuation e < 1 → y ≠ 0 → ∃ n : ℕ, W.valuation e ^ n < W.valuation y)
-    {B : Set Ω} (hB0 : (0 : Ω) ∈ B) {t y : Ω} (hy : y ≠ 0)
+    {B : S} (hB0 : (0 : Ω) ∈ B) {t y : Ω} (hy : y ≠ 0)
     (hlow : ∀ b ∈ B, W.valuation y ≤ W.valuation (t - b))
     (hmin : ∀ b₀ ∈ B, ∃ b ∈ B, W.valuation (t - b) < W.valuation (t - b₀))
     {u v : W.ValueGroup} (huv : u < v) {J : ℕ} (hJ : J ≠ 0) :
@@ -147,7 +151,7 @@ theorem exists_near_mul_pow_lt
     _ < v * W.valuation (t - b) ^ J := mul_lt_mul_of_pos_left h2 (zero_lt_iff.2 hv0)
 
 /-- **Finitely many properties near `t`.** If each index of a finite set has a point `a_j ∈ B` such that its property holds at each point `b₁ ∈ B` nearer to `t` than `a_j`, then one point serves for all the indices. It is the point `a_j` nearest to `t`. -/
-theorem exists_near_forall {ι : Type*} {B : Set Ω} (hB0 : (0 : Ω) ∈ B) {t : Ω} (s : Finset ι)
+theorem exists_near_forall {ι : Type*} {B : S} (hB0 : (0 : Ω) ∈ B) {t : Ω} (s : Finset ι)
     (P : ι → Ω → Prop)
     (h : ∀ j ∈ s, ∃ a ∈ B, ∀ b₁ ∈ B, W.valuation (t - b₁) ≤ W.valuation (t - a) → P j b₁) :
     ∃ a ∈ B, ∀ j ∈ s, ∀ b₁ ∈ B, W.valuation (t - b₁) ≤ W.valuation (t - a) → P j b₁ := by
@@ -168,6 +172,69 @@ theorem exists_near_forall {ι : Type*} {B : Set Ω} (hB0 : (0 : Ω) ∈ B) {t :
       rcases Finset.mem_insert.1 hj with rfl | hj
       · exact h₂ b₁ hb₁ hb
       · exact h₁ j hj b₁ hb₁ (hb.trans hle)
+
+
+/-- **A nonzero lower bound.** If the values `w(t - b)` with `b ∈ B` have no greatest lower bound in the value group, then some `y ≠ 0` has `w(y) ≤ w(t - b)` for each `b ∈ B`. Otherwise `0` is the greatest lower bound. -/
+theorem exists_lowerBound_of_not_isGLB {B : S} {t : Ω}
+    (hirr : ∀ ℓ : W.ValueGroup, ¬ IsGLB (Set.range fun b : B => W.valuation (t - b)) ℓ) :
+    ∃ y : Ω, y ≠ 0 ∧ ∀ b ∈ B, W.valuation y ≤ W.valuation (t - b) := by
+  by_contra hno
+  push Not at hno
+  refine hirr 0 ⟨by rintro _ ⟨b, rfl⟩; exact zero_le, fun x hx => ?_⟩
+  by_contra hx0
+  push Not at hx0
+  obtain ⟨u, hu⟩ := W.valuation_surjective x
+  have hu0 : u ≠ 0 := by
+    rintro rfl
+    rw [map_zero] at hu
+    exact hx0.ne hu
+  obtain ⟨b, hb, hbu⟩ := hno u hu0
+  exact absurd (hx ⟨⟨b, hb⟩, rfl⟩) (not_le.2 (hu ▸ hbu))
+
+/-- **No minimum.** If the values `w(t - b)` with `b ∈ B` have no greatest lower bound in the value group, then none of them is the minimum. -/
+theorem exists_lt_of_not_isGLB {B : S} {t : Ω}
+    (hirr : ∀ ℓ : W.ValueGroup, ¬ IsGLB (Set.range fun b : B => W.valuation (t - b)) ℓ) :
+    ∀ b₀ ∈ B, ∃ b ∈ B, W.valuation (t - b) < W.valuation (t - b₀) := by
+  intro b₀ hb₀
+  by_contra hno
+  push Not at hno
+  exact hirr _ (IsLeast.isGLB ⟨⟨⟨b₀, hb₀⟩, rfl⟩, by rintro _ ⟨b, rfl⟩; exact hno b b.2⟩)
+
+/-- **The dominant weight is larger than `1`** (Lemma 4.2.30 (2) in the cut form). Let `f ∈ Ω[X]` map `B` into `B`, let `w(f(t) - b) ≥ 1` for each `b ∈ B`, and let no value `w(t - b)` be the minimum. Let the index `J ≠ 0` with `G_J = f^[J](t) ≠ 0` be dominant in the cut form. Then `β_J w(t - b) ^ J > 1` for each `b ∈ B`. Otherwise all the weights at a point `b₁` near `t` are smaller than `1`, and the Taylor formula gives `w(f(t) - f(b₁)) < 1`. -/
+theorem one_lt_mul_pow_of_cut {B : S} (hB0 : (0 : Ω) ∈ B) {t : Ω}
+    (hmin : ∀ b₀ ∈ B, ∃ b ∈ B, W.valuation (t - b) < W.valuation (t - b₀))
+    (f : Polynomial Ω) (hfB : ∀ b ∈ B, f.eval b ∈ B) (hAS : ∀ b ∈ B, 1 ≤ W.valuation (f.eval t - b))
+    {J : ℕ} (hJ : J ≠ 0) (hGJ : (hasseDeriv J f).eval t ≠ 0)
+    (hdom : ∀ j ∈ (Finset.Icc 1 f.natDegree).erase J, ∃ a ∈ B, ∀ b₁ ∈ B,
+      W.valuation (t - b₁) ≤ W.valuation (t - a) → ∀ b ∈ B,
+        W.valuation ((hasseDeriv j f).eval t) * W.valuation (t - b₁) ^ j <
+          W.valuation ((hasseDeriv J f).eval t) * W.valuation (t - b) ^ J) :
+    ∀ b ∈ B, 1 < W.valuation ((hasseDeriv J f).eval t) * W.valuation (t - b) ^ J := by
+  intro b₀ hb₀
+  by_contra h0
+  push Not at h0
+  have hβ0 : W.valuation ((hasseDeriv J f).eval t) ≠ 0 := (W.valuation.ne_zero_iff).2 hGJ
+  obtain ⟨b₂, hb₂, hlt₂⟩ := hmin b₀ hb₀
+  obtain ⟨a, ha, h₁⟩ := exists_near_forall hB0 _ _ hdom
+  obtain ⟨b₁, hb₁, hb₁a, hb₁b₂⟩ : ∃ b₁ ∈ B, W.valuation (t - b₁) ≤ W.valuation (t - a) ∧
+      W.valuation (t - b₁) ≤ W.valuation (t - b₂) := by
+    rcases le_total (W.valuation (t - a)) (W.valuation (t - b₂)) with h | h
+    · exact ⟨a, ha, le_rfl, h⟩
+    · exact ⟨b₂, hb₂, h, le_rfl⟩
+  have e := eval_sub_eval_eq_sum_hasseDeriv f (le_refl f.natDegree) t b₁
+  have hlt : W.valuation (f.eval t - f.eval b₁) < 1 := by
+    rw [Valuation.map_sub_swap, e]
+    refine Valuation.map_sum_lt _ one_ne_zero fun j hj => ?_
+    rw [map_mul, map_pow, Valuation.map_sub_swap]
+    by_cases hjJ : j = J
+    · rw [hjJ]
+      calc W.valuation ((hasseDeriv J f).eval t) * W.valuation (t - b₁) ^ J
+          < W.valuation ((hasseDeriv J f).eval t) * W.valuation (t - b₀) ^ J :=
+            mul_lt_mul_of_pos_left (pow_lt_pow_left₀ (hb₁b₂.trans_lt hlt₂) zero_le hJ)
+              (zero_lt_iff.2 hβ0)
+        _ ≤ 1 := h0
+    · exact (h₁ j (Finset.mem_erase.2 ⟨hjJ, hj⟩) b₁ hb₁ hb₁a b₀ hb₀).trans_le h0
+  exact absurd (hAS _ (hfB b₁ hb₁)) (not_le.2 hlt)
 
 end Near
 
@@ -412,6 +479,35 @@ theorem exists_valuation_eq_pow_of_cut {n : ℕ}
   rw [show t - (b₁ + T) = t - b₁ - T by ring] at hlt
   exact absurd (hϖlow b hb) (not_le.2 (hlt.trans_le hle'))
 
+
+/-- **Lemma X over a union base** (the irrational case). Let `B` be the union base of `φ`, and let the values `w(t - b)` with `b ∈ B` have no greatest lower bound in the value group. Let `f ∈ Ω[X]` be as in `exists_valuation_eq_pow_of_cut`, with `w(f(t) - b) ≥ 1` for each `b ∈ B` (Lemma 4.2.30 (2), from the algebraic maximality of `B`). Let `J = p ^ n` with `n ≥ 1` and `G_J ≠ 0` be dominant in the cut form. Then `β_J` is the `p`-th power of a value of `B`. This form does not use the base `k(z)^h` of Target T1. -/
+theorem exists_valuation_eq_pow_of_not_isGLB {n : ℕ}
+    (harch : ∀ e y : Ω, W.valuation e < 1 → y ≠ 0 → ∃ n : ℕ, W.valuation e ^ n < W.valuation y)
+    (hk : ∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1)
+    (hinj : Function.Injective fun u => W.valuation (φ u : Ω))
+    (hroot : ∀ c : k, ∃ c' : k, c' ^ p = c)
+    (hres : ∀ y : Ω, W.valuation y = 1 → ∃ c : k, W.valuation (y - algebraMap k Ω c) < 1)
+    {E : IntermediateField k Ω} (hBE : unionBase k W φ ≤ E)
+    (hval : ∀ u ∈ E, u ≠ 0 → ∃ c ∈ unionBase k W φ, W.valuation u = W.valuation c)
+    {t ϑ : Ω} (ht : t ∈ E) (hϑ : ϑ ∈ E)
+    (hirr : ∀ ℓ : W.ValueGroup,
+      ¬ IsGLB (Set.range fun b : unionBase k W φ => W.valuation (t - b)) ℓ)
+    (f : Polynomial Ω) (hfB : ∀ b ∈ unionBase k W φ, f.eval b ∈ unionBase k W φ)
+    (hfE : ∀ j, (hasseDeriv j f).eval t ∈ E) (hf : f.eval t = ϑ ^ p - ϑ) (hn : 1 ≤ n)
+    (hAS : ∀ b ∈ unionBase k W φ, 1 ≤ W.valuation (f.eval t - b))
+    (hGJ : (hasseDeriv (p ^ n) f).eval t ≠ 0)
+    (hdom : ∀ j ∈ (Finset.Icc 1 f.natDegree).erase (p ^ n), ∃ a ∈ unionBase k W φ,
+      ∀ b₁ ∈ unionBase k W φ, W.valuation (t - b₁) ≤ W.valuation (t - a) →
+        ∀ b ∈ unionBase k W φ, W.valuation ((hasseDeriv j f).eval t) * W.valuation (t - b₁) ^ j <
+          W.valuation ((hasseDeriv (p ^ n) f).eval t) * W.valuation (t - b) ^ (p ^ n)) :
+    ∃ c ∈ unionBase k W φ, W.valuation ((hasseDeriv (p ^ n) f).eval t) = W.valuation c ^ p := by
+  have hp : p.Prime := Fact.out
+  obtain ⟨y, hy, hlow⟩ := exists_lowerBound_of_not_isGLB hirr
+  have hmin := exists_lt_of_not_isGLB hirr
+  exact exists_valuation_eq_pow_of_cut harch hk hinj hroot hres hBE hval ht hϑ hy hlow hmin f hfB
+    hfE hf hn (one_lt_mul_pow_of_cut (zero_mem _) hmin f hfB hAS (pow_pos hp.pos n).ne' hGJ hdom)
+    hdom
+
 end Core
 
 /-! ### Lemma X for Target T1 -/
@@ -452,90 +548,22 @@ theorem valuation_eq_pow_of_not_isGLB [CharP k p] (hS : IsT1Setting r k K Ω V W
   have hindep := T1DominanceInputs.algebraicIndependent_of_isCoordinate hC
   have hz0 : ∀ i, z i ≠ 0 := hindep.ne_zero
   have hmax := isAlgebraicallyMaximalIn_henselization_of_isT1Setting p hS hindep hz
-  have hk : ∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1 := fun c hc =>
-    valuation_algebraMap_eq_one_of_isT1Setting hS hc
-  have harch : ∀ e y : Ω, W.valuation e < 1 → y ≠ 0 →
-      ∃ n : ℕ, W.valuation e ^ n < W.valuation y := fun e y he hy =>
-    exists_valuation_pow_lt_of_comap_eq hS.comap_eq hS.data.ringKrullDim_eq he hy
   have hU := unionBase_monomialHom (k := k) W hz0
   have hLE : L ≤ L ⊔ adjoin k {θ} := le_sup_left
   have hGf : ∀ j, (hasseDeriv j (g.map (algebraMap 𝔹 Ω))).eval θ₀ = aeval θ₀ (hasseDeriv j g) :=
     fun j => by rw [hasseDeriv_map, eval_map_algebraMap]
-  have hB0 : (0 : Ω) ∈ 𝔹 := zero_mem _
-  -- A nonzero lower bound.
-  obtain ⟨y, hy, hlow⟩ : ∃ y : Ω, y ≠ 0 ∧ ∀ b ∈ 𝔹, W.valuation y ≤ W.valuation (θ₀ - b) := by
-    by_contra hno
-    push Not at hno
-    refine hirr 0 ⟨by rintro _ ⟨b, rfl⟩; exact zero_le, fun x hx => ?_⟩
-    by_contra hx0
-    push Not at hx0
-    obtain ⟨u, hu⟩ := W.valuation_surjective x
-    have hu0 : u ≠ 0 := by
-      rintro rfl
-      rw [map_zero] at hu
-      exact hx0.ne hu
-    obtain ⟨b, hb, hbu⟩ := hno u hu0
-    exact absurd (hx ⟨⟨b, hb⟩, rfl⟩) (not_le.2 (hu ▸ hbu))
-  -- No minimum.
-  have hmin : ∀ b₀ ∈ 𝔹, ∃ b ∈ 𝔹, W.valuation (θ₀ - b) < W.valuation (θ₀ - b₀) := by
-    intro b₀ hb₀
-    by_contra hno
-    push Not at hno
-    exact hirr _ (IsLeast.isGLB ⟨⟨⟨b₀, hb₀⟩, rfl⟩, by rintro _ ⟨b, rfl⟩; exact hno b b.2⟩)
-  have hdom' : ∀ j ∈ (Finset.Icc 1 g.natDegree).erase (p ^ (e + 1)), ∃ a ∈ 𝔹, ∀ b₁ ∈ 𝔹,
-      W.valuation (θ₀ - b₁) ≤ W.valuation (θ₀ - a) → ∀ b ∈ 𝔹,
-        W.valuation (aeval θ₀ (hasseDeriv j g)) * W.valuation (θ₀ - b₁) ^ j <
-          W.valuation (aeval θ₀ (hasseDeriv (p ^ (e + 1)) g)) *
-            W.valuation (θ₀ - b) ^ (p ^ (e + 1)) := by
-    intro j hj
-    obtain ⟨a, ha⟩ := hdom j hj
-    exact ⟨a, a.2, fun b₁ hb₁ hle b hb => ha ⟨b₁, hb₁⟩ hle ⟨b, hb⟩⟩
-  have hβ0 : W.valuation (aeval θ₀ (hasseDeriv (p ^ (e + 1)) g)) ≠ 0 :=
-    (W.valuation.ne_zero_iff).2 hJ0
-  -- The dominant weight is larger than `1` (algebraic maximality).
-  have hneg : ∀ b ∈ 𝔹, 1 < W.valuation (aeval θ₀ (hasseDeriv (p ^ (e + 1)) g)) *
-      W.valuation (θ₀ - b) ^ (p ^ (e + 1)) := by
-    intro b₀ hb₀
-    by_contra h0
-    push Not at h0
-    obtain ⟨b₂, hb₂, hlt₂⟩ := hmin b₀ hb₀
-    obtain ⟨a, ha, h₁⟩ := exists_near_forall (W := W) hB0 _ _ hdom'
-    obtain ⟨b₁, hb₁, hb₁a, hb₁b₂⟩ : ∃ b₁ ∈ 𝔹, W.valuation (θ₀ - b₁) ≤ W.valuation (θ₀ - a) ∧
-        W.valuation (θ₀ - b₁) ≤ W.valuation (θ₀ - b₂) := by
-      rcases le_total (W.valuation (θ₀ - a)) (W.valuation (θ₀ - b₂)) with h | h
-      · exact ⟨a, ha, le_rfl, h⟩
-      · exact ⟨b₂, hb₂, h, le_rfl⟩
-    have hall : ∀ j ∈ Finset.Icc 1 g.natDegree, W.valuation (aeval θ₀ (hasseDeriv j g)) *
-        W.valuation (θ₀ - algebraMap 𝔹 Ω ⟨b₁, hb₁⟩) ^ j < 1 := by
-      intro j hj
-      by_cases hjJ : j = p ^ (e + 1)
-      · rw [hjJ]
-        calc W.valuation (aeval θ₀ (hasseDeriv (p ^ (e + 1)) g)) *
-              W.valuation (θ₀ - b₁) ^ (p ^ (e + 1))
-            < W.valuation (aeval θ₀ (hasseDeriv (p ^ (e + 1)) g)) *
-                W.valuation (θ₀ - b₀) ^ (p ^ (e + 1)) :=
-              mul_lt_mul_of_pos_left (pow_lt_pow_left₀ (hb₁b₂.trans_lt hlt₂) zero_le
-                (pow_pos hp.pos _).ne') (zero_lt_iff.2 hβ0)
-          _ ≤ 1 := h0
-      · exact (h₁ j (Finset.mem_erase.2 ⟨hjJ, hj⟩) b₁ hb₁ hb₁a b₀ hb₀).trans_le h0
-    have h1 := valuation_aeval_sub_lt_one W.valuation g hall
-    rw [hg] at h1
-    exact absurd (one_le_valuation_sub_of_isAlgebraicallyMaximalIn hmax hC hD hc
-      (g.eval ⟨b₁, hb₁⟩)) (not_le.2 h1)
-  obtain ⟨b, hb, hbv⟩ := exists_valuation_eq_pow_of_cut (k := k) (W := W)
-    (φ := monomialHom z hz0) (p := p) (n := e + 1) harch hk (injective_valuation_monomialHom hz hz0)
-    (fun c => IsAlgClosed.exists_pow_nat_eq c hp.pos)
+  obtain ⟨b, hb, hbv⟩ := exists_valuation_eq_pow_of_not_isGLB (k := k) (W := W)
+    (φ := monomialHom z hz0) (p := p) (n := e + 1)
+    (fun e y he hy => exists_valuation_pow_lt_of_comap_eq hS.comap_eq hS.data.ringKrullDim_eq he hy)
+    (fun c hc => valuation_algebraMap_eq_one_of_isT1Setting hS hc)
+    (injective_valuation_monomialHom hz hz0) (fun c => IsAlgClosed.exists_pow_nat_eq c hp.pos)
     (fun y hy => T1TieValue.exists_valuation_sub_lt_one_of_isT1Setting hS hy.le)
     (E := L ⊔ adjoin k {θ}) (by rw [hU]; exact hBL.trans hLE)
     (fun u hu hu0 => by
       obtain ⟨b, hb, hbu⟩ := value_of_isDefectStep hC hD u hu hu0
       exact ⟨b, by rw [hU]; exact hb, hbu⟩)
-    (hLE hC.mem) (sub_mem (le_sup_right (a := L) (mem_adjoin_simple_self k θ)) (hLE hc)) hy
-    (fun b hb => hlow b (by rwa [hU] at hb))
-    (fun b₀ hb₀ => by
-      obtain ⟨b, hb, h⟩ := hmin b₀ (by rwa [hU] at hb₀)
-      exact ⟨b, by rw [hU]; exact hb, h⟩)
-    (g.map (algebraMap 𝔹 Ω))
+    (hLE hC.mem) (sub_mem (le_sup_right (a := L) (mem_adjoin_simple_self k θ)) (hLE hc))
+    (by rw [hU]; exact hirr) (g.map (algebraMap 𝔹 Ω))
     (fun b hb => by
       rw [hU] at hb ⊢
       rw [eval_map_algebraMap, show b = algebraMap 𝔹 Ω ⟨b, hb⟩ from rfl,
@@ -543,13 +571,18 @@ theorem valuation_eq_pow_of_not_isGLB [CharP k p] (hS : IsT1Setting r k K Ω V W
       exact (g.eval ⟨b, hb⟩).2)
     (fun j => by rw [hGf]; exact hLE (aeval_mem_of_isCoordinate hC _))
     (by rw [eval_map_algebraMap]; exact hg) (by omega)
-    (fun b hb => by rw [hGf]; exact hneg b (by rwa [hU] at hb))
+    (fun b hb => by
+      rw [hU] at hb
+      rw [eval_map_algebraMap, hg]
+      exact one_le_valuation_sub_of_isAlgebraicallyMaximalIn hmax hC hD hc ⟨b, hb⟩)
+    (by rw [hGf]; exact hJ0)
     (fun j hj => by
       rw [natDegree_map] at hj
-      obtain ⟨a, ha, h⟩ := hdom' j hj
-      refine ⟨a, by rw [hU]; exact ha, fun b₁ hb₁ hle b hb => ?_⟩
+      obtain ⟨a, ha⟩ := hdom j hj
+      refine ⟨a, by rw [hU]; exact a.2, fun b₁ hb₁ hle b hb => ?_⟩
       rw [hGf, hGf]
-      exact h b₁ (by rwa [hU] at hb₁) hle b (by rwa [hU] at hb))
+      rw [hU] at hb₁ hb
+      exact ha ⟨b₁, hb₁⟩ hle ⟨b, hb⟩)
   exact ⟨⟨b, by rw [← hU]; exact hb⟩, by rw [← hGf]; exact hbv⟩
 
 end T1
@@ -597,6 +630,7 @@ theorem caseOneIrrational_of_oddDominantRepresentative {p r : ℕ}
     refine ⟨c, hc, g, hg, hJ0, fun j hj => ?_⟩
     obtain ⟨hj2, hjN⟩ := Finset.mem_Icc.1 hj
     obtain ⟨a, ha⟩ := hdom j (Finset.mem_erase.2 ⟨by omega, Finset.mem_Icc.2 ⟨by omega, hjN⟩⟩)
+    refine ⟨a, ?_⟩
     have hlt := ha a le_rfl a
     by_contra hge
     push Not at hge

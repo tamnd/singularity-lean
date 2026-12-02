@@ -12699,10 +12699,26 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. Finitely many properties that hold at the points of B near t hold together at the points of B near t.'
+    - name: Singularity.T1CaseOneIrrational.exists_lowerBound_of_not_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over a general base B: if the values w(t - b) with b in B have no greatest lower bound in the value group, then some y not 0 has w(y) <= w(t - b) for each b in B.'
+    - name: Singularity.T1CaseOneIrrational.exists_lt_of_not_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over a general base B: if the values w(t - b) with b in B have no greatest lower bound in the value group, then none of them is the minimum.'
+    - name: Singularity.T1CaseOneIrrational.one_lt_mul_pow_of_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Lemma 4.2.30 (2) of Volume IX of the handbook in the cut form. Over a general base B: if f maps B into B, w(f(t) - b) >= 1 for each b in B, no value w(t - b) is the minimum and J is dominant in the cut form, then beta_J w(t - b)^J > 1 for each b in B.'
     - name: Singularity.T1CaseOneIrrational.exists_valuation_eq_pow_of_cut
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1 (Lemma X). Over a union base, in the cut form: if the values w(t - b) have a nonzero lower bound and no minimum, f(t) = theta^p - theta, J = p^n with n >= 1 is dominant in the cut form and beta_J w(t - b)^J > 1 for each b, then beta_J is a p-th power of a value of B. The proof is the proof of Sub-case 2b with the cut in place of the greatest lower bound.'
+    - name: Singularity.T1CaseOneIrrational.exists_valuation_eq_pow_of_not_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1 (Lemma X), over a union base with no reference to k(z)^h. If the values w(t - b) have no greatest lower bound, f(t) = theta^p - theta, w(f(t) - b) >= 1 for each b, and J = p^n with n >= 1 is dominant in the cut form, then beta_J is a p-th power of a value of B. Target T2 can use it with T2DefectStep.one_le_valuation_sub_of_isAlgebraicallyMaximalIn.'
     - name: Singularity.T1CaseOneIrrational.valuation_eq_pow_of_not_isGLB
       kind: theorem
       status: proved
