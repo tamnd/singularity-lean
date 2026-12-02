@@ -10,7 +10,44 @@ import Singularity.Valuation.T1Perturbation
 /-!
 # The chain for Target T2
 
-DOC_PLACEHOLDER
+This file is a step to Target T2 of the milestone HR2 (issue #580, item B5). It proves the hypothesis `Singularity.T2Assembly.ChainExists` of `Singularity/Valuation/T2Assembly.lean` (Volume 9, Proposition 5.4.10 of the handbook, parts 2 and 3) for each prime `p` and each `r`. The result is `chainExists_holds`.
+
+## The setting
+
+Let `φ : G → Ωˣ` be the monomials of Lemma 3.55.11, where `G` is the value group of `V`, and let `B = h(k(φ(G)))` be the union base. Let `t ∈ K` have a finite distance to `B`. Put `N = B(t)^h` and `K^h = h(K)`. The proposition gives `n₀ ≥ 1` prime to `p`, a homomorphism `ψ : G → Ωˣ` with `ψ(u) ^ n₀ = φ(u)`, and a tower `L₀ ⊆ L₁ ⊆ ... ⊆ L_n` of Artin-Schreier defect steps. Here `t` is a coordinate of `L₀` over the union base `B' = h(k(ψ(G)))` of `G' = n₀⁻¹G`, and `L_n = K^h(ψ(G))`. We use multiplicative notation for the values.
+
+## Main results
+
+* `exists_root_hom`: the root monomials `ψ` with `ψ(u) ^ n₀ = φ(u)` (Lemma 5.4.1, part 1). The group `Ωˣ` is divisible, so it is an injective abelian group (Baer's criterion).
+* `exists_sum_of_mem_sup`: the coset decomposition of Lemma 5.4.5. Let `E` contain the monomials `φ(u)`. Then each element of `E(ψ(G))` is a finite sum `∑ e_a ψ(a)` with `e_a ∈ E`, over representatives `a` of distinct cosets of `G ^ n₀`. The representative of `G ^ n₀` is `1`.
+* `exists_max`: if each nonzero `e_a` has the value of a monomial `φ(w)`, then the terms of this sum have distinct values, so the value of the sum is the greatest value of a term.
+* `isHenselianIn_sup_range`: if `E` is henselian and `ψ(u) ^ n₀ ∈ E` for each `u`, then `E(ψ(G))` is henselian.
+* `chainExists_holds`: `Singularity.T2Assembly.ChainExists p r` holds for each prime `p` and each `r`.
+
+## The proof
+
+The proof is the proof of `Singularity.T1ChainTower.chainTower_holds`, with the changed lines of the proof of Proposition 5.4.10.
+
+* Step (a). The field `N = B(t)^h` lies in `K^h`, because `K^h` is henselian and contains `B` and `t`. It contains `k(x, t)`, because `x_i = φ(g_i)`.
+* Step (b). Let `M` be the splitting field over `N` of the minimal polynomial of a primitive element of `K` over `k(x, t)`. Then `M / N` is finite Galois and `K^h ⊆ M`. Let `n₀` be the index of the kernel of the ramification character of `M / N`. It is prime to `p`. Then `exists_root_hom` gives `ψ`.
+* Step (d). Put `L₀ = B'(t)^h`. The field `N(ψ(G))` is henselian and contains `B'` and `t`, so `L₀ ⊆ N(ψ(G))`. The field `L₀` contains `φ(u) = ψ(u) ^ n₀` and `t`, so `N ⊆ L₀`. Each value of `K^h(ψ(G))` is the value of a root monomial `ψ(c)` (Lemma 5.4.5, from `exists_sum_of_mem_sup` and `exists_max` with `E = K^h`). Each residue is a residue of `k`. So `L₀ / B'` is immediate.
+* The distance (Lemma 5.4.7, part 2). Let `c ∈ B'`. Then `c ∈ B(ψ(G))`, so `c = ∑ e_a ψ(a)` with `e_a ∈ B`. The element `t - c` is the sum `(t - e_1) + ∑_{a ≠ 1} (-e_a) ψ(a)` with coefficients in `N`. By `exists_max`, its value is at least the value of `t - e_1`, which is at least the bound for `B`. So the bound for `B` is a bound for `B'`.
+* The transcendence. The base `B'` is algebraically maximal (`Singularity.T2DefectStep.rootBaseMaximal_holds`). If `t` were algebraic over `B'`, then `t` would have a best approximation `b ∈ B'` (Kaplansky). The element `t - b ≠ 0` lies in `L₀`, and `L₀ / B'` is immediate. So some `b' ∈ B'` is nearer to `t - b` than `0`, and `b + b'` is a better approximation. This is false.
+* Step (c). Each value of `N` is the value of a monomial `φ(u)`, and `ψ(u) ∈ L₀` has `w(ψ(u)) ^ n₀ = w(φ(u))`. So the tame part of `M / N` is absorbed by `L₀` (`Singularity.tamePartAbsorbed_of_henselian`).
+* Step (e). The extension `M L₀ / L₀` is finite Galois with a `p`-group, and it contains `K^h(ψ(G))`. The tower of Artin-Schreier steps from `L₀` to `K^h(ψ(G))` comes from `Singularity.exists_artinSchreier_tower_le_of_isPGroup`. Each step is immediate, because `L_{i+1} ⊆ K^h(ψ(G))`, each value of `K^h(ψ(G))` is the value of some `ψ(c) ∈ B' ⊆ L_i`, and each residue is a residue of `k`.
+
+## The radical projection K6
+
+The proof of Proposition 5.4.10 does not use the radical projection K6. The kernel K6 enters only through Theorem 5.3.8, which is an input of Proposition 5.4.9 (the hypothesis `Singularity.T2Assembly.DefectStep`, item B6). Step (f) of the proof of Proposition 5.4.10 is the induction with Proposition 5.4.9. In Lean it is a separate step (`Singularity.T2Assembly`), and it is not a part of `ChainExists`.
+
+## What is not proved
+
+* This file proves `ChainExists` with no extra hypothesis. Step (f) of Proposition 5.4.10 and part 4 use Proposition 5.4.9 (`Singularity.T2Assembly.DefectStep`, item B6). This file does not prove it.
+* Target T2 is not proved here. Local uniformization in characteristic `p` in dimension 4 or more is open, and this file does not prove it.
+
+## References
+
+* The handbook, Volume 9, Proposition 5.4.10, Lemmas 5.4.1, 5.4.5 and 5.4.7, and Proposition 4.5.14 (the model for Target T1).
 -/
 
 open Polynomial IntermediateField
@@ -29,8 +66,8 @@ section Roots
 
 variable {G Ω : Type*} [CommGroup G] [Field Ω] [IsAlgClosed Ω]
 
-/-- **The root monomials** (Volume 9, Lemma 5.4.1, part 1, of the handbook). Let `G` be a commutative group in which `u ↦ u ^ q` is injective, with `q > 0`, and let `φ : G → Ωˣ` be a homomorphism. Then there is a homomorphism `ψ : G → Ωˣ` with `ψ(u) ^ q = φ(u)` for each `u`. The group `Ωˣ` is divisible, so it is an injective abelian group (Baer's criterion), and `ψ` extends `u ^ q ↦ φ(u)` from the subgroup `G ^ q` to `G`. -/
-theorem exists_root_hom {q : ℕ} (hq : 0 < q) (hinj : Function.Injective fun u : G => u ^ q)
+/-- **The root monomials** (Volume 9, Lemma 5.4.1, part 1, of the handbook). Let `G` be a commutative group in which `u ↦ u ^ q` is injective, and let `φ : G → Ωˣ` be a homomorphism. Then there is a homomorphism `ψ : G → Ωˣ` with `ψ(u) ^ q = φ(u)` for each `u`. The group `Ωˣ` is divisible, so it is an injective abelian group (Baer's criterion), and `ψ` extends `u ^ q ↦ φ(u)` from the subgroup `G ^ q` to `G`. -/
+theorem exists_root_hom {q : ℕ} (hinj : Function.Injective fun u : G => u ^ q)
     (φ : G →* Ωˣ) : ∃ ψ : G →* Ωˣ, ∀ u, ψ u ^ q = φ u := by
   have hsurj : ∀ {n : ℕ}, n ≠ 0 → Function.Surjective (fun a : Additive Ωˣ => n • a) := by
     intro n hn a
@@ -44,8 +81,8 @@ theorem exists_root_hom {q : ℕ} (hq : 0 < q) (hinj : Function.Injective fun u 
     apply Additive.toMul.injective
     ext
     simp [toMul_nsmul, hz]
-  letI : DivisibleBy (Additive Ωˣ) ℕ := divisibleByOfSMulRightSurj _ _ hsurj
-  letI : DivisibleBy (Additive Ωˣ) ℤ := AddGroup.divisibleByIntOfDivisibleByNat _
+  let _ : DivisibleBy (Additive Ωˣ) ℕ := divisibleByOfSMulRightSurj _ _ hsurj
+  let _ : DivisibleBy (Additive Ωˣ) ℤ := AddGroup.divisibleByIntOfDivisibleByNat _
   obtain ⟨h, hh⟩ := (Module.Baer.of_divisible (Additive Ωˣ)).extension_property_addMonoidHom
     (MonoidHom.toAdditive (powMonoidHom q : G →* G)) (fun a b hab => hinj hab)
     (MonoidHom.toAdditive φ)
@@ -71,7 +108,7 @@ open Classical in
 noncomputable def rep (u : G) : G :=
   if (u : G ⧸ H) = 1 then 1 else (u : G ⧸ H).out
 
-theorem mk_rep (u : G) : (rep H u : G ⧸ H) = u := by
+theorem mk_rep (u : G) : ((rep H u : G) : G ⧸ H) = u := by
   unfold rep
   split_ifs with h
   · rw [h, QuotientGroup.mk_one]
@@ -83,7 +120,7 @@ theorem rep_eq_of_mk_eq {a b : G} (h : (a : G ⧸ H) = b) : rep H a = rep H b :=
 
 theorem rep_one : rep H 1 = 1 := by
   unfold rep
-  rw [if_pos QuotientGroup.mk_one]
+  simp
 
 theorem rep_rep (u : G) : rep H (rep H u) = rep H u :=
   rep_eq_of_mk_eq H (mk_rep H u)
@@ -104,8 +141,8 @@ theorem mk_eq_of_pow_mul_eq {q : ℕ} {a b w w' : G} (h : w ^ q * a = w' ^ q * b
   refine MonoidHom.mem_range.2 ⟨w * w'⁻¹, ?_⟩
   rw [powMonoidHom_apply]
   have h' : b = (w' ^ q)⁻¹ * (w ^ q * a) := by rw [h, inv_mul_cancel_left]
-  rw [h', mul_pow, inv_pow]
-  group
+  rw [h', mul_pow, inv_pow, mul_comm (w' ^ q)⁻¹, mul_comm (w ^ q) a, mul_assoc,
+    inv_mul_cancel_left]
 
 end Reps
 
@@ -136,9 +173,10 @@ theorem exists_sum_of_mem_sup {E : IntermediateField k Ω} (hE : ∀ u, (φ u : 
     Algebra.adjoin_eq_span] at hz
   have hcl : (Submonoid.closure (Set.range fun u => (ψ u : Ω)) : Set Ω) =
       Set.range fun u => (ψ u : Ω) := by
-    have h := congrArg (fun S : Submonoid Ω => (S : Set Ω))
-      (MonoidHom.mclosure_range ((Units.coeHom Ω).comp ψ))
-    simpa [MonoidHom.coe_mrange] using h
+    have h := MonoidHom.mclosure_range ((Units.coeHom Ω).comp ψ)
+    have h' : Set.range ((Units.coeHom Ω).comp ψ) = Set.range fun u => (ψ u : Ω) := rfl
+    rw [h'] at h
+    rw [h, MonoidHom.coe_mrange] <;> rfl
   rw [hcl] at hz
   obtain ⟨c, hc⟩ := Finsupp.mem_span_range_iff_exists_finsupp.1 hz
   choose v hv using exists_eq_rep_mul_pow (G := G) q
@@ -392,7 +430,7 @@ theorem chainExists_holds [hp : Fact p.Prime] : ChainExists.{u} p r := by
     rw [h0, Nat.coprime_zero_left] at hqp
     exact hp.out.one_lt.ne' hqp
   -- The root monomials `ψ` of `G' = q⁻¹ G`.
-  obtain ⟨ψ, hψ⟩ := exists_root_hom (Ω := Ω) hq0
+  obtain ⟨ψ, hψ⟩ := exists_root_hom (Ω := Ω)
     (pow_left_strictMono (M := V.ValueGroupˣ) hq0.ne').injective φ
   have h1ψ : ∀ u, W.valuation (ψ u : Ω) = 1 → u = 1 := fun u hu =>
     eq_one_of_valuation_root_eq_one hS hφ hψ hu
