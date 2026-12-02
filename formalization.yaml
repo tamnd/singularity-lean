@@ -10775,3 +10775,43 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. The eight named hypotheses of DescentHypotheses give LocalUniformizationDefectOneFinitelyGenerated. The hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.T1Perturbation.MonomialBaseMaximal
+      kind: statement
+      status: open
+      note: 'Volume V, Corollary 4.5.6 of the handbook, with Kaplansky [Kap42, Theorem 3] and Kuhlmann [Kuh10, Theorem 1.1]. The henselian monomial base k(z)^h is algebraically maximal. It is the input of Volume IX, Lemmas 4.5.3 and 4.5.6. A named hypothesis. It is not proved.'
+    - name: Singularity.T1Perturbation.PerturbationSeparable
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.5.18, parts (ii) and (iii) of the proof in the handbook. In the setting of the perturbation lemma, the coordinate is separable over k(z, θ'')^h. A named hypothesis. It is not proved.'
+    - name: Singularity.T1Perturbation.valuation_hasseDeriv_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, a bound for the Taylor coefficients, used for Volume IX, Lemmas 4.5.18 and 4.6.12 of the handbook. If ρ ≤ v(θ - r) for each root r of Q, then v(Q_i(θ)) ρ^i ≤ v(Q(θ)) for the Hasse derivatives Q_i.'
+    - name: Singularity.T1Perturbation.IsCoordinate.exists_lt
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.2 of the handbook. The distance of a coordinate to the base has no smallest value.'
+    - name: Singularity.T1Perturbation.IsCoordinate.exists_le
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.6 of the handbook, in a weak form. If the base is algebraically maximal, then each element algebraic over the base is at least as far from a coordinate as some element of the base.'
+    - name: Singularity.T1Perturbation.exists_taylorPoint
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.6.12 of the handbook, in Ω. Let L/B be immediate, let each element algebraic over B be at least as far from θ as some element of B, and let E be dense in B. Then finitely many polynomials over B have one Taylor point in E.'
+    - name: Singularity.T1Perturbation.false_of_isConj
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.18, parts (iv) and (v) of the proof in the handbook, the computation. A conjugate of θ over k(z, θ'')^h is not nearer to θ than an approximation of θ'' in k(z, θ).'
+    - name: Singularity.T1Perturbation.mem_henselization_of_perturbation
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.18, parts (iv) and (v) of the proof in the handbook. The coordinate θ is in k(z, θ'')^h. The algebraic maximality of the base, the density and the separability are hypotheses.'
+    - name: Singularity.T1Perturbation.taylorPoints_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.6.12 of the handbook. HenselizationDense and MonomialBaseMaximal give TaylorPoints. These two hypotheses are not proved.'
+    - name: Singularity.T1Perturbation.perturbation_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.18 of the handbook. HenselizationDense, MonomialBaseMaximal and PerturbationSeparable give Perturbation. These three hypotheses are not proved.'
