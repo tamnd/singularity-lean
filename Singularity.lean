@@ -207,6 +207,7 @@ import Singularity.Invariant.LogJacobianResidualOrderMax
 import Singularity.Invariant.LogJacobianParameters
 import Singularity.Invariant.LogJacobianUnitLocal
 import Singularity.Invariant.LogJacobianPowerSeries
+import Singularity.Invariant.LogJacobianCompletion
 import Singularity.Invariant.LogJacobianTypeSwitch
 import Singularity.Invariant.LogJacobianRhoConstant
 import Singularity.Invariant.LogJacobianKangaroo
@@ -361,6 +362,7 @@ import Singularity.Valuation.FoliatedMonomial
 import Singularity.Valuation.MonomialNormalForm
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
+import Singularity.Valuation.TargetTProof
 import Singularity.Valuation.ToricStepRegular
 import Singularity.Valuation.InertiaField
 import Singularity.Valuation.DecompositionField
@@ -575,7 +577,9 @@ import Singularity.Valuation.T2UnionBase
 import Singularity.Valuation.T2CoherentMonomials
 import Singularity.Valuation.T2UnionLevels
 import Singularity.Valuation.T2Assembly
+import Singularity.Valuation.T2Perturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
 import Singularity.Valuation.T2SupportSequence
+import Singularity.Valuation.T2TieOddDistance
 import Singularity.Valuation.T2RationalSubfield
