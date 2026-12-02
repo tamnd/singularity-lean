@@ -12855,6 +12855,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. For g in K[X], M(g) = {1} in the cut form for the points of K gives the conclusion of T1CaseOne.CaseOneIrrational for g. CaseOneIrrational is not proved, and Target T1 is not proved.'
+    - name: Singularity.IsCutDominantAt.forall_aeval
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For g in K[X], an index J dominant in the cut form for the points of K is dominant in the form of T1CaseOneIrrational.OddDominantRepresentative for the indices j <= deg g.'
+    - name: Singularity.IsCutLinearlyDominant.exists_oddDominant
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For g in K[X], M(g) = {1} in the cut form for the points of K gives the first alternative J = 1 of T1CaseOneIrrational.OddDominantRepresentative for g. OddDominantRepresentative is not proved, and Target T1 is not proved.'
     - name: Singularity.isCutDominantAt_iff
       kind: theorem
       status: proved
