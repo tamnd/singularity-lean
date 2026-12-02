@@ -321,6 +321,7 @@ import Singularity.Valuation.T1DistanceNegative
 import Singularity.Valuation.T1DistanceZero
 import Singularity.Valuation.T1DistanceDominantIndex
 import Singularity.Valuation.T1DistanceLink
+import Singularity.Valuation.T1ApproximationType
 import Singularity.Valuation.T1TieAdditive
 import Singularity.Valuation.T1TieUniformGain
 import Singularity.Valuation.T1TieTheorem
