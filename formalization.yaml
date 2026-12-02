@@ -1480,6 +1480,50 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. The order of the strict transform of g at a rational point of the exceptional divisor is at most the order of g.'
+    - name: Singularity.chartShift_comp_expand
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. In characteristic p the translation of the chart commutes with expand (p ^ e) up to the change t to t ^ (p ^ e).'
+    - name: Singularity.exists_expand_eq_of_forall_dvd
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A polynomial whose exponents are all multiples of q is in the image of expand q.'
+    - name: Singularity.coeff_dehomogenize_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The dehomogenization at x_j has no term with a positive exponent of x_j.'
+    - name: Singularity.coeff_chartRest_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The substitution x_j to 1 and x_i to x_i + t_i has no term with a positive exponent of x_j.'
+    - name: Singularity.coeff_dehomogenize_erase
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For a homogeneous polynomial the dehomogenization keeps the coefficient at each exponent with x_j removed.'
+    - name: Singularity.pointChart_eq_X_pow_mul_chartRest_of_degree_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. On a homogeneous polynomial of degree m the point chart is x_j ^ m times the substitution chartRest.'
+    - name: Singularity.exists_mem_support_chartRest_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. For a clean nonzero homogeneous polynomial Q of degree m at least q, chartRest of Q has a term whose product with x_j ^ (m - q) is not a q-th power.'
+    - name: Singularity.exists_coeff_seriesPointTransform_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If g is clean with order m at least q, then g prime at a rational point has a nonzero term of degree at most 2 m - q whose exponent is not a multiple of q.'
+    - name: Singularity.order_seriesCleanPart_seriesPointTransform_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The clean part of g prime at a rational point of the exceptional divisor has order at most 2 m - q.'
+    - name: Singularity.exists_isSeriesClean_seriesPointTransform_add_pow
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a perfect field one cleaning step makes g prime clean at a rational point and keeps the bound 2 m - q on the order.'
+    - name: Singularity.exists_taylor_seriesPointTransform_isSeriesClean
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a perfect field of characteristic p the shift of z prime gives a clean equation z prime ^ p + g prime + phi ^ p with order at most 2 m - p.'
     - name: Singularity.isUnit_natCast_of_pos_of_lt
       kind: theorem
       status: proved
