@@ -24,7 +24,7 @@ Let `S = ⊕ I^n t^n` be the Rees algebra and let `x = (f t)(g t)`. Mathlib prov
 
 ## What is not proved
 
-We do not construct `Proj S` or the blowup as a scheme. So we do not prove that `D₊(f t) ∩ D₊(g t)` is `Spec (B_f)_{g/f}`, and we do not glue the charts. We do not prove the cocycle condition for three charts. The isomorphism is not given by a formula on the elements of `B_f`, other than its compatibility with `A`.
+We do not construct `Proj S` or the blowup as a scheme. So we do not prove that `D₊(f t) ∩ D₊(g t)` is `Spec (B_f)_{g/f}`, and we do not glue the charts. The cocycle condition for three charts, in algebraic form, is in `Singularity/Algebra/ReesAwayCocycle.lean`. The isomorphism is not given by a formula on the elements of `B_f`, other than its compatibility with `A`.
 
 ## References
 
