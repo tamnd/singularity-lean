@@ -13162,7 +13162,7 @@ status:
     - name: Singularity.T2TameDescent.PowerBaseMaximal
       kind: statement
       status: open
-      note: 'Volume IX, Lemma 5.4.1, part 3 of the handbook, for the group G prime = n0^(-1) G, as used in Proposition 5.4.12, for Target T2. The union base of the monomials psi with psi(u) ^ n0 = phi(u) is algebraically maximal. The merged kernel K1 (T2UnionMaximal.isAlgebraicallyMaximalIn_unionBase) needs a monomial map of G, and psi is not one. Not proved.'
+      note: 'Volume IX, Lemma 5.4.1, part 3 of the handbook, for the group G prime = n0^(-1) G, as used in Proposition 5.4.12, for Target T2. The union base of the monomials psi with psi(u) ^ n0 = phi(u) is algebraically maximal. This is T2DefectStep.RootBaseMaximal without the hypothesis that p is prime. For a prime p it is proved (powerBaseMaximal_of_prime). Not proved for other p.'
     - name: Singularity.T2TameDescent.ConjugateApproximation
       kind: statement
       status: open
@@ -13191,6 +13191,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 5.4.12 of the handbook, for Target T2. PowerBaseMaximal, ConjugateApproximation and SwapCoordinate give the hypothesis B7 (T2Assembly.TameDescent). The three hypotheses are not proved, and Target T2 is not proved.'
+    - name: Singularity.T2TameDescent.powerBaseMaximal_of_prime
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.1, part 3 of the handbook, for G prime = n0^(-1) G, for Target T2. For a prime p, PowerBaseMaximal holds. The proof is T2DefectStep.rootBaseMaximal_holds.'
+    - name: Singularity.T2TameDescent.tameDescent_of_prime
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.12 of the handbook, for Target T2. For a prime p, ConjugateApproximation and SwapCoordinate give the hypothesis B7 (T2Assembly.TameDescent). The two hypotheses are not proved, and Target T2 is not proved.'
     - name: Singularity.T2DefectStep.RootBaseMaximal
       kind: statement
       status: proved

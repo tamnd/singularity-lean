@@ -7,11 +7,12 @@ import Singularity.Valuation.T1HenselExtension
 import Singularity.Valuation.ValueCosets
 import Singularity.Valuation.T1TameComponent
 import Singularity.Valuation.T2Perturbation
+import Singularity.Valuation.T2DefectStep
 
 /-!
 # The tame descent over the union base for Target T2
 
-This file is a step to Target T2 of the milestone HR2 (issue #580). The file `Singularity/Valuation/T2Assembly.lean` states the named hypotheses of Target T2. This file reduces one of them, `Singularity.T2Assembly.TameDescent` (hypothesis B7, Volume 9, Proposition 5.4.12 of the handbook, with Lemma 5.4.11), to three smaller named hypotheses: `PowerBaseMaximal`, `ConjugateApproximation` and `SwapCoordinate`.
+This file is a step to Target T2 of the milestone HR2 (issue #580). The file `Singularity/Valuation/T2Assembly.lean` states the named hypotheses of Target T2. This file reduces one of them, `Singularity.T2Assembly.TameDescent` (hypothesis B7, Volume 9, Proposition 5.4.12 of the handbook, with Lemma 5.4.11), to three smaller named hypotheses: `PowerBaseMaximal`, `ConjugateApproximation` and `SwapCoordinate`. For a prime `p`, `PowerBaseMaximal` is proved (`powerBaseMaximal_of_prime`), so two named hypotheses stay open: `ConjugateApproximation` and `SwapCoordinate`.
 
 ## The statement
 
@@ -19,6 +20,8 @@ Let `n₀ ≥ 1` be prime to `p`, let `φ` be the monomials of the value group `
 
 ## Main results
 
+* `Singularity.T2TameDescent.tameDescent_of_prime`: for a prime `p`, `ConjugateApproximation p r` and `SwapCoordinate p r` give `Singularity.T2Assembly.TameDescent p r`.
+* `Singularity.T2TameDescent.powerBaseMaximal_of_prime`: for a prime `p`, `PowerBaseMaximal p r` holds. This is `Singularity.T2DefectStep.rootBaseMaximal_holds`.
 * `Singularity.T2TameDescent.tameDescent_of_powerBaseMaximal`: `PowerBaseMaximal p r`, `ConjugateApproximation p r` and `SwapCoordinate p r` give `Singularity.T2Assembly.TameDescent p r`.
 * `Singularity.T2TameDescent.tameComponent_of_powerBaseMaximal`: the three hypotheses give `TameComponent p r` (Steps 1 to 3 of Proposition 4.6.2 over the union base `K'`).
 * `Singularity.T2TameDescent.tameDescent_of_tameComponent`: `TameComponent p r` gives `Singularity.T2Assembly.TameDescent p r`.
@@ -28,7 +31,7 @@ Let `n₀ ≥ 1` be prime to `p`, let `φ` be the monomials of the value group `
 
 ## The hypotheses
 
-* `PowerBaseMaximal`: the union base `K'` of the monomials of `G'` is algebraically maximal (Lemma 5.4.1, part 3, for `G'`). The map `ψ` is not a monomial map of `G` in the sense of `Singularity.T2Assembly.IsMonomialMap`, since `v(ψ(u)) ^ n₀ = u`. So the merged kernel K1 (`Singularity.T2UnionMaximal.isAlgebraicallyMaximalIn_unionBase`) does not give it directly.
+* `PowerBaseMaximal`: the union base `K'` of the monomials of `G'` is algebraically maximal (Lemma 5.4.1, part 3, for `G'`). For a prime `p` this is proved: it is `Singularity.T2DefectStep.RootBaseMaximal`, which `Singularity.T2DefectStep.rootBaseMaximal_holds` proves.
 * `ConjugateApproximation`: Lemmas 4.5.8 and 4.5.11 over an algebraically maximal base. This is `Singularity.T1TameComponent.ConjugateApproximation` with a general base.
 * `SwapCoordinate`: Lemma 4.5.10 over an algebraically maximal base. This is `Singularity.T1TameComponent.SwapCoordinate` with a general base.
 
@@ -48,7 +51,7 @@ The descent (`isCoordinateOver_of_component`) is the proof of `Singularity.T1Cha
 
 ## What is not proved
 
-* `PowerBaseMaximal`, `ConjugateApproximation` and `SwapCoordinate` are not proved here.
+* `ConjugateApproximation` and `SwapCoordinate` are not proved here. `PowerBaseMaximal` is proved only for a prime `p`.
 * The other hypotheses of `Singularity.T2Assembly.T2Hypotheses` are not proved here. Target T2 is not proved here.
 
 ## References
@@ -455,7 +458,7 @@ section Hypotheses
 
 /-- **The base of `G'` is algebraically maximal** (Volume 9, Lemma 5.4.1, part 3 of the handbook, for the group `G' = n₀⁻¹ G`, as used in Proposition 5.4.12). In the setting of Section 5.4, let `n₀ ≥ 1` be prime to `p`, and let `ψ(u) ^ n₀ = φ(u)` for each `u`. Then the union base `K' = h(k(x^{G'}))` of the monomials `ψ` is algebraically maximal in `Ω`.
 
-This is the kernel K1 for the monomials of `G'`. The kernel K1 for the monomials of `G` is proved: it is `Singularity.T2UnionMaximal.isAlgebraicallyMaximalIn_unionBase`. That theorem needs a monomial map of `G` in the sense of `Singularity.T2Assembly.IsMonomialMap`. The map `ψ` is not such a map, since `v(ψ(u)) ^ n₀ = u`. So the merged theorem does not give `PowerBaseMaximal` directly. In the handbook `K'` is the union base of the field `K(x^{G'})`, and Lemma 5.4.1, part 3 applies to this field. The merged proof (the levels `h(k(x^H))` for the finitely generated subgroups `H`, and the passage to the directed union) can be a model for a proof for `ψ`. This file does not give that proof. -/
+This is the kernel K1 for the monomials of `G'`. It is `Singularity.T2DefectStep.RootBaseMaximal` without the hypothesis that `p` is prime. For a prime `p` it holds (`powerBaseMaximal_of_prime`). -/
 def PowerBaseMaximal (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
@@ -768,6 +771,16 @@ theorem tameDescent_of_powerBaseMaximal (hM : PowerBaseMaximal.{u} p r)
     (hA : ConjugateApproximation.{u} p r) (hW : SwapCoordinate.{u} p r) :
     T2Assembly.TameDescent.{u} p r :=
   tameDescent_of_tameComponent (tameComponent_of_powerBaseMaximal hM hA hW)
+
+/-- **`PowerBaseMaximal` holds for a prime `p`** (Volume 9, Lemma 5.4.1, part 3 of the handbook, for `G' = n₀⁻¹ G`). This is `Singularity.T2DefectStep.rootBaseMaximal_holds`. -/
+theorem powerBaseMaximal_of_prime (hp : p.Prime) : PowerBaseMaximal.{u} p r := by
+  intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS g x φ n₀ ψ hd hφ hn₀ hcop hψ
+  exact T2DefectStep.rootBaseMaximal_holds p r k K Ω V W hp hS g x φ n₀ ψ hd hφ hn₀ hcop hψ
+
+/-- **The tame descent over the union base for a prime `p`** (hypothesis B7 of Target T2, Volume 9, Proposition 5.4.12 of the handbook). For a prime `p`, the approximation of a conjugate (`ConjugateApproximation`) and the swap (`SwapCoordinate`) give `Singularity.T2Assembly.TameDescent`. -/
+theorem tameDescent_of_prime (hp : p.Prime) (hA : ConjugateApproximation.{u} p r)
+    (hW : SwapCoordinate.{u} p r) : T2Assembly.TameDescent.{u} p r :=
+  tameDescent_of_powerBaseMaximal (powerBaseMaximal_of_prime hp) hA hW
 
 end Main
 
