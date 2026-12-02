@@ -325,9 +325,6 @@ import Singularity.Valuation.T1ApproximationType
 import Singularity.Valuation.T1TieAdditive
 import Singularity.Valuation.T1TieUniformGain
 import Singularity.Valuation.T1TieTheorem
-import Singularity.Valuation.T1TieAdditive
-import Singularity.Valuation.T1TieUniformGain
-import Singularity.Valuation.T1TieTheorem
 import Singularity.Valuation.InseparableStepChart
 import Singularity.Valuation.T1TieLink
 import Singularity.Valuation.T1TieObstruction
