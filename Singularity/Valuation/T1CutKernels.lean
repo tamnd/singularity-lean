@@ -33,6 +33,7 @@ Let `S ⊆ L` be the set of the approximation points (the image of the base `B`)
 * `Singularity.exists_frobeniusReduction_isCutLinearlyDominant`: the Frobenius reduction (kernel 10) with cut weights.
 * `Singularity.cutWeightLT_of_descent`, `Singularity.isCutLinearlyDominant_of_negativeDescent`: the negative distance descent (kernel 11) with cut weights, for a tie free cut. It needs no grading and no tie theorem.
 * `Singularity.IsCutLinearlyDominant.exists_aeval_mul_pow_lt`: `M(g) = {1}` in the cut form gives the conclusion of `Singularity.T1CaseOne.CaseOneIrrational` for `g`.
+* `Singularity.isCutDominantAt_iff`: the cut form of condition (D) for all indices `j ≥ 1` is equivalent to the form for the indices `1 ≤ j ≤ deg f`.
 
 ## The proofs
 
