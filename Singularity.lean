@@ -542,6 +542,7 @@ import Singularity.Valuation.T1LocalUniformization
 import Singularity.Valuation.T1DescentAssembly
 import Singularity.Valuation.T1DefectStep
 import Singularity.Valuation.T1DominanceAtValue
+import Singularity.Valuation.T1DominanceInputs
 import Singularity.Valuation.T1HenselizationDense
 import Singularity.Valuation.OpenCasePatchFund4
 import Singularity.Valuation.T1CompleteCase
