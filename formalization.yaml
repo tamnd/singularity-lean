@@ -1524,6 +1524,70 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a perfect field of characteristic p the shift of z prime gives a clean equation z prime ^ p + g prime + phi ^ p with order at most 2 m - p.'
+    - name: Singularity.order_map_of_injective
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The map of coefficients of a power series by an injective ring map keeps the order.'
+    - name: Singularity.isSeriesClean_map_iff
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The map of coefficients by an injective ring map keeps the cleanness of a power series, in both directions.'
+    - name: Singularity.map_seriesCleanPart
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The map of coefficients commutes with the clean part.'
+    - name: Singularity.map_mem_pow_of_map_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A ring map that sends the ideal I into the ideal J sends I ^ r into J ^ r.'
+    - name: Singularity.map_mem_maximalIdeal_pow
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A local map of local rings sends the r-th power of the maximal ideal into the r-th power of the maximal ideal, so the order goes up along it.'
+    - name: Singularity.map_seriesPointChartVar
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The base change of the coefficients commutes with the images of the variables under the chart at a rational point.'
+    - name: Singularity.map_seriesPointChart
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The base change of the coefficients commutes with the chart at a rational point of the exceptional divisor.'
+    - name: Singularity.map_seriesPointTransform
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The base change of the coefficients commutes with the transform g prime at a rational point of the exceptional divisor.'
+    - name: Singularity.order_seriesPointTransform_algHom
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The order of the transform at a point t with values in an extension does not change under a k-embedding of the extension.'
+    - name: Singularity.order_map_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The base change from k to an extension field keeps the order of a power series.'
+    - name: Singularity.order_seriesPointTransform_extension_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. At a point of the exceptional divisor with values in an extension K of k, the transform of g over K has order at most 2 m - p.'
+    - name: Singularity.order_seriesPointTransform_self_extension_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. At a point of the exceptional divisor with values in an extension K of k, the strict transform of g over K has order at most the order of g.'
+    - name: Singularity.exists_coeff_seriesPointTransform_extension_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. At a point with values in an extension K of k, the transform of a clean g over K has a nonzero term of degree at most 2 m - q whose exponent is not in q N ^ n.'
+    - name: Singularity.order_seriesCleanPart_seriesPointTransform_extension_le
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. At a point with values in an extension K of k, the clean part of the transform of a clean g over K has order at most 2 m - q.'
+    - name: Singularity.exists_isSeriesClean_seriesPointTransform_extension_add_pow
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a perfect field k and an algebraic extension K, one cleaning step at a point with values in K gives a clean series with order at most 2 m - q.'
+    - name: Singularity.exists_taylor_seriesPointTransform_extension_isSeriesClean
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a perfect field k of characteristic p and an algebraic extension K, the shift of z prime at a point with values in K gives a clean equation with order at most 2 m - p.'
     - name: Singularity.isUnit_natCast_of_pos_of_lt
       kind: theorem
       status: proved
@@ -12291,3 +12355,95 @@ status:
       kind: theorem
       status: proved
       note: 'K5 of Target T2 (issue #580), Volume IX, Theorem 5.7.9 of the handbook over the base after the tame base change: beta_J is in pG, from TieOddPartObstruction. TieOddPartObstruction is not proved, and Target T2 is not proved.'
+    - name: Singularity.T1TieValue.exists_valuation_sub_lt_one_of_isT1Setting
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of Omega is k. Each y with w(y) at most 1 has e in k with w(y - e) less than 1. The residue field of V is k, and Omega/K is algebraic.'
+    - name: Singularity.T1TieValue.exists_valuation_eq_pow_of_data
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.2 of the handbook, for one instance. The tie theorem of Level 2 (IsTranscendentalPseudoLimit.tie_value_mem_pGroup) with K = B and F = L. The data of H1, H2 and H4a for this instance give the conclusion of TieValue.'
+    - name: Singularity.T1TieValue.TieRootObstruction
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.2, Steps 1, 3 and 4 of the handbook, with Lemmas 4.2.26 and 4.2.28 and Corollary 4.2.37. If the weight of g at the index 1 is the largest weight and the value of a monomial z^mu that is not a p-th power of a value of L, then X^p - X = (c z^mu)^(-1) (g(theta_0) - A) has no root X in L for c in k nonzero and A in B. A named hypothesis. It is not proved.'
+    - name: Singularity.T1TieValue.tieValue_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.2 of the handbook. The named hypotheses H1, H2 and H4a give TieValue (H4).'
+    - name: Singularity.T1TieValue.tieValue_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.2 of the handbook. The named hypothesis H4a gives TieValue (H4). H1 and H2 come from T1DominanceInputs. H4a is not proved, and Target T1 is not proved.'
+    - name: Singularity.T1TieValue.dominanceAtValue_of_tieRootObstruction
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook. The named hypothesis H4a gives DominanceAtValue, by T1DominanceInputs.dominanceAtValue_of_tieValue. H4a is not proved, and Target T1 is not proved.'
+    - name: Singularity.IsUnionBasePair
+      kind: definition
+      status: proved
+      note: 'Volume IX, Section 5.2 of the handbook, for Target T2. A union base pair (gamma, G): gamma is linearly independent over Z, each gamma_i is in G, and each element of G/Lambda has an order prime to p, where Lambda is the lattice of gamma.'
+    - name: Singularity.UnionBase.isUnionBasePair_top_iff
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.1.2 of the handbook, for Target T2. For a torsion-free group of rank r and r elements, the pair (gamma, M) is a union base pair if and only if gamma is independent modulo p.'
+    - name: Singularity.IsUnionBasePair.eq_sup_pow
+      kind: theorem
+      status: proved
+      note: 'Research notes, stage T2.1, for Target T2. For a union base pair, G = Lambda + p^E G for each E.'
+    - name: Singularity.IsUnionBasePair.inf_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Research notes, stage T2.1, for Target T2. For a union base pair, Lambda meets p^E G in p^E Lambda.'
+    - name: Singularity.IsUnionBasePair.card_quotient_pow
+      kind: theorem
+      status: proved
+      note: 'Research notes, stage T2.1, for Target T2. For a union base pair of r elements, G/p^E G has p^(E r) elements.'
+    - name: Singularity.IsUnionBasePair.eq_of_pow_nsmul_eq
+      kind: theorem
+      status: proved
+      note: 'Research notes, stage T2.1, parts 4 and 5, for Target T2. Each nonzero element of G is p^n delta with delta not in pG, and n and delta are unique.'
+    - name: Singularity.IsUnionBasePair.comap_nsmul
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.2.3, part 3, of the handbook, for Target T2. If (gamma, G) is a union base pair, then (gamma/n, (1/n) G) is a union base pair.'
+    - name: Singularity.CoherentMonomials.exists_isMonomialSection
+      kind: theorem
+      status: proved
+      note: 'Research notes, stage T2.2, Theorem B3, for Target T2. For a union base pair (gamma, G) and v(x_i) = gamma_i, there is a coherent system of monomials x^g on G with x^(gamma_i) = x_i, if each unit of value 1 has the roots of order prime to p.'
+    - name: Singularity.CoherentMonomials.exists_monoidHom_valueGroup
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.11 of the handbook, for Target T2. Over a henselian valuation ring with a separably closed residue field of characteristic p, a union base pair of the value group gives a homomorphism phi from the value group to the units of K with v(phi g) = g and phi(gamma_i) = x_i.'
+    - name: Singularity.CoherentMonomials.mem_range_of_pow_eq_of_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.10, part 3, of the handbook, in valued field form, for Target T2. Over a henselian valuation ring with a separably closed residue field, a d-th root y of a in K with d prime to p and v(a) = v(z)^d lies in K. This is the step on the monomials of kernel K1; K1 is not proved.'
+    - name: Singularity.T2Assembly.T2Hypotheses
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. None is proved.'
+    - name: Singularity.T2Assembly.exists_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.1 of the handbook, in the setting of Target T2. Each intermediate field is dense in its henselization.'
+    - name: Singularity.T2Assembly.finite_separable_dense_of_le_henselization
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Corollary 5.10.5 of the handbook, the field E. If K is in the henselization of E, then K/E is finite and separable and E is dense in K.'
+    - name: Singularity.T2Assembly.IsSupport.of_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.1, part 3 of the handbook, the equality of the supports. An element near w has the support of w.'
+    - name: Singularity.T2Assembly.exists_rationalSubfield
+      kind: theorem
+      status: proved
+      note: 'Volume IX, steps (ii) to (v) of the proof of Theorem 5.1.1 of the handbook, from the named hypotheses. There is w in K with K in the henselization of k(x, w) and a support of w that generates the value group with the values of x.'
+    - name: Singularity.T2Assembly.localUniformizationTameCorankOne_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The named hypotheses and the statement of Target T1 give the local uniformization part of Target T2. The case split on a finitely generated value group is in the proof. Target T2 is not proved.'
+    - name: Singularity.T2Assembly.propertyMTameCorankOne_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The named hypotheses give the property M part of Target T2. The case split on a finitely generated value group is in the proof. Target T2 is not proved.'

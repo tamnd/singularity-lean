@@ -337,6 +337,7 @@ import Singularity.Valuation.T1TameBaseChange
 import Singularity.Valuation.InseparableStepChart
 import Singularity.Valuation.InseparableStepPoint
 import Singularity.Valuation.InseparableStepPointClean
+import Singularity.Valuation.InseparableStepPointExtension
 import Singularity.Valuation.InseparableStepWeierstrass
 import Singularity.Valuation.T1MonomialPBasis
 import Singularity.Valuation.T1ComponentDistance
@@ -548,6 +549,7 @@ import Singularity.Valuation.T1ChainTameDescent
 import Singularity.Valuation.T1TameComponent
 import Singularity.Valuation.T1DefectStep
 import Singularity.Valuation.T1DominanceAtValue
+import Singularity.Valuation.T1TieValue
 import Singularity.Valuation.T1ChainTower
 import Singularity.Valuation.T1Perturbation
 import Singularity.Valuation.T1PerturbationSeparable
@@ -561,3 +563,6 @@ import Singularity.Valuation.T1DominanceInputs
 import Singularity.Valuation.T1DominanceOffValue
 import Singularity.Valuation.T2DistanceKernel
 import Singularity.Valuation.T2TieObstruction
+import Singularity.Valuation.T2UnionBase
+import Singularity.Valuation.T2CoherentMonomials
+import Singularity.Valuation.T2Assembly
