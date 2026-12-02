@@ -1608,6 +1608,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a complete local ring of characteristic p, a power series G of order p modulo the maximal ideal with dG/dz in (G) is (z ^ p + c) u with c in the maximal ideal and u a unit.'
+    - name: Singularity.exists_finite_inj_algHom_of_ringKrullDim_eq
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. A finitely generated domain over a field k with Krull dimension d is finite over the polynomial ring in d variables by an injective map of k-algebras.'
+    - name: Singularity.adjoin_algebraMap_eq_top_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If A is generated over R by one element z, then the fraction field of A is K(z) for each field K between R and the fraction field of A.'
+    - name: Singularity.natDegree_minpoly_eq_finrank_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If R is integrally closed, A = R[z] is a domain and z is integral over R, then the degree of the minimal polynomial of z over R is the degree of the extension of the fraction fields.'
+    - name: Singularity.exists_monic_algEquiv_adjoinRoot
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. If R is integrally closed, A = R[z] is a torsion free domain and z is integral over R, then A is R[X]/(F) with F the monic minimal polynomial of z, F divides each polynomial that vanishes at z, and the degree of F is the degree of the extension of the fraction fields.'
+    - name: Singularity.exists_monic_algEquiv_adjoinRoot_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Proposition 2.2.1 of the handbook. The hypersurface form over a Noether normalization: a finite torsion free algebra A = R[z] over R = k[x_1, ..., x_d] is R[X]/(F) with F monic of degree [Frac A : k(x)].'
     - name: Singularity.eval_add_of_coeff_ne_zero
       kind: theorem
       status: proved
