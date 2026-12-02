@@ -161,8 +161,9 @@ theorem moduleFinite_mvPowerSeries_of_radical_span_eq {σ : Type*} [Fintype σ]
     intro b
     obtain ⟨a, rfl⟩ := Submodule.Quotient.mk_surjective _ b
     obtain ⟨p, hp, hap⟩ := exists_totalDegree_le_sub_mem_pow_succ y hy hres a N
-    have hpN : p ∈ MvPolynomial.restrictTotalDegree (Fin (maximalIdeal A).spanFinrank) K N :=
-      (MvPolynomial.mem_restrictTotalDegree p).mpr hp
+    have hpN : p ∈ MvPolynomial.restrictTotalDegree (Fin (maximalIdeal A).spanFinrank) K N := by
+      rw [MvPolynomial.mem_restrictTotalDegree]
+      exact hp
     have hmem : (⟨p, hpN⟩ : MvPolynomial.restrictTotalDegree
         (Fin (maximalIdeal A).spanFinrank) K N) ∈ Submodule.span K (Set.range s) := by
       rw [hs]
