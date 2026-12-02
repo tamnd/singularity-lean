@@ -6,9 +6,38 @@ import Singularity.Valuation.T2Dominance
 import Singularity.Valuation.T1TieRootObstruction
 
 /-!
-# The dominance at a value over the union base
+# The dominance at a value over the union base for Target T2
 
-MODULE_DOC_PLACEHOLDER
+This file is a step to Target T2 of the milestone HR2 (issue #580, item B6). It proves the named hypothesis `Singularity.T2DefectStep.DominanceAtValue` of `Singularity/Valuation/T2DefectStep.lean`. This is the dominant index theorem over a union base when the distance is a value of the base (Volume 9, Theorem 5.3.8 of the handbook for `λ ∈ G'`, with Theorem 4.4.4 and Theorem 4.4.2), over the union base `B = h(k(ψ(G)))` of `G' = n₀⁻¹G`, where `ψ(u) ^ n₀ = φ(u)`. With `Singularity.T2Dominance.defectStep_of_caseOne_of_dominanceAtValue`, the hypothesis `CaseOneDichotomy` alone gives `Singularity.T2Assembly.DefectStep`. The hypothesis `CaseOneDichotomy` stays open.
+
+## Main results
+
+* `exists_isLinearlyDominant_of_roots`: kernel 13 over a general base `B` with a field of roots `E`.
+* `exists_polynomialRepresentative`: H3 over the union base (Lemma 4.2.29 and Lemma 4.2.19).
+* `exists_isLinearlyDominant_of_root`: kernel 13 over the union base of `ψ`, with the union base of the roots `ψ'(u) = ψ(u) ^ (1 / p ^ n)` as the field of roots.
+* `not_root_of_oddPart`: Steps 1, 3 and 4 of the tie theorem over an algebraically maximal base, from the odd part obstruction.
+* `exists_valuation_eq_pow_of_tie`: the tie theorem (Theorem 4.4.2) over a base.
+* `oddPart_rootBase`: the odd part obstruction over the union base of `ψ`, in membership form, from `Singularity.T2Dominance.tieOddPartObstruction_rootBase`.
+* `dominanceAtValue_holds`: the hypothesis `DominanceAtValue p r` holds.
+* `defectStep_of_caseOne`: `CaseOneDichotomy p r` gives `Singularity.T2Assembly.DefectStep p r`.
+
+## The proof
+
+The proof follows kernel 13 of Target T1 in `Singularity/Valuation/T1DominanceAtValue.lean`, `Singularity/Valuation/T1TieValue.lean`, `Singularity/Valuation/T1TieRootObstruction.lean` and `Singularity/Valuation/T1OddPart.lean`, with these changes.
+
+* The field of roots. Target T1 uses the field `B(y)` with `y_i ^ (p ^ n) = z_i` and the Laurent monomials of `k(z)`. Here we take the union base `E` of the map `ψ'(u) = ψ(u) ^ (1 / p ^ n)`. This is a map of groups, because the Frobenius map of `Ω` is bijective. The monomials `ψ'(g_i)` are a graded `p`-basis of `E` (`Singularity.T2Dominance.gradedPBasis_unionBase`), and `E` is algebraically maximal (`Singularity.T2DefectStep.isAlgebraicallyMaximalIn_unionBase_of_eq_one`). The field `E` lies in `B(ψ'(G))` (`unionBase_le_sup`), because `B(ψ'(G))` is algebraic over the henselian field `B`.
+* The radical grading. The radical grading of `L(θ, y)` is a value grading when the elements `c y ^ a` with `c ∈ B` and `a ∈ {0, ..., p ^ n - 1} ^ r` have values that separate the exponents (`isValueGrading_radicalGrading_of_ne`). Over the union base, `c y ^ a` has the value of a monomial `ψ'(p ^ n s + ∑ a_i g_i)`, and the values `g_i` are independent modulo `p`. So equal values give `p ^ n ∣ a_i - b_i` (`pow_dvd_of_sum_eq_pow_nsmul`).
+* H3. The density of the base in `L` comes from `Singularity.T2Assembly.exists_valuation_sub_lt`.
+* The tie value. The distance is the value of `y₀ ∈ B`, so `λ ∈ G'` and Step 0 of Theorem 5.7.9 does not change the base. The odd part obstruction over `B` is `Singularity.T2Dominance.tieOddPartObstruction_rootBase`. The root obstruction (`not_root_of_oddPart`) and the tie theorem (`exists_valuation_eq_pow_of_tie`) quantify over the elements `m ∈ B` in place of the Laurent monomials.
+
+## What is not proved
+
+* `CaseOneDichotomy` (Theorem 5.3.8, Case 1, off the values) is not proved here.
+* Target T2 is not proved here. Local uniformization in characteristic `p` in dimension 4 or more is open, and this file does not prove it.
+
+## References
+
+* The handbook, Volume 9, Theorem 5.3.8, Theorem 5.3.7, Theorem 4.4.4, Theorem 4.4.2, Theorem 5.7.9, Step 2, Theorem 5.7.15, part 1, Proposition 5.4.9, Lemma 4.2.18, Lemma 4.2.19 and Lemma 4.2.29.
 -/
 
 open Polynomial hiding monomial
