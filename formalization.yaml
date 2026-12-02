@@ -2216,6 +2216,366 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. The hypothesis IsTranscendentalApproximationType (H2) for K = B^h, from the hypothesis T1AlgebraicallyMaximal. Target T1 is not proved.'
+    - name: Singularity.ResidueSurjective
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The hypothesis hres: each y with w y <= 1 has e in k with w (y - iota e) < 1. So the residue field of w is the image of k.'
+    - name: Singularity.ResidueSurjective.comap
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue property goes down to a subfield that contains the image of k.'
+    - name: Singularity.ResidueSurjective.of_isEquiv
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue property depends only on the valuation ring.'
+    - name: Singularity.ImmediateOver.residueSurjective
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue property goes up to an immediate extension.'
+    - name: Singularity.ResidueSurjective.exists_sub_lt_one_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Let k be algebraically closed and let the residue field of K be k. Each y of value at most 1 that is algebraic over K has a residue in k. The rank of the valuation is arbitrary.'
+    - name: Singularity.ResidueSurjective.of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Let k be algebraically closed. The residue field of an algebraic extension of a valued field with residue field k is k. The rank of the valuation is arbitrary.'
+    - name: Singularity.residueSurjective_hahnClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of the algebraic closure Omega of the field of locally finite Hahn series over an algebraically closed k is k.'
+    - name: Singularity.residueSurjective_of_valuationSubring_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of each field N in Omega, with the valuation ring W meet N, is k.'
+    - name: Singularity.residueSurjective_t1Valuation
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of K = B^h is k. The residue of an element is the constant coefficient of its Hahn series.'
+    - name: Singularity.residueSurjective_of_isAlgebraic_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of an algebraic extension of K = B^h is k, for k algebraically closed.'
+    - name: Singularity.residueSurjective_of_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The residue field of a field in Omega over K = B^h is k, for k algebraically closed.'
+    - name: Singularity.tie_value_mem_pGroup_of_t1Base_immediate
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The tie theorem for K = B^h without the hypothesis hres. The other hypotheses stay, and Target T1 is not proved.'
+    - name: Singularity.tie_value_mem_pGroup_of_hahnClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The tie theorem tie_value_mem_pGroup for a field in Omega without the hypotheses on iota. The other hypotheses stay, and Target T1 is not proved.'
+    - name: Singularity.addChar_sub_mem_of_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the values of a subfield E are values of monomials Y h in E, and c Y j and c'' Y j'' have the same value with c, c'' in E nonzero, then Y (j - j'') is in E.'
+    - name: Singularity.exists_lead
+      kind: theorem
+      status: proved
+      note: 'If the nonzero terms of a finite sum have distinct values, then the term of largest value is a leading term of the sum.'
+    - name: Singularity.exists_sum_eq_of_distinct
+      kind: theorem
+      status: proved
+      note: 'A sum of c_i Y (j_i) with c_i in a subfield E is a sum over fewer terms with coefficients in E and no quotient Y (j_i - j_i'') in E.'
+    - name: Singularity.exists_sum_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Each element of the field generated over E by the monomials Y j in F is a finite sum of c_i Y (j_i) with c_i in E and Y (j_i) in F, when each Y (n j) is in E.'
+    - name: Singularity.exists_pow_eq_of_valuation_sub_one_lt_one
+      kind: theorem
+      status: proved
+      note: 'In a valued field with a henselian valuation ring and w(n) = 1, each a with w(a - 1) < 1 is an n-th power.'
+    - name: Singularity.valuation_pow_natDegree_minpoly
+      kind: theorem
+      status: proved
+      note: 'Over a henselian subfield of an algebraically closed field, v(z) ^ d is the value of the constant coefficient of the minimal polynomial of z of degree d.'
+    - name: Singularity.isSeparable_of_natDegree_coprime
+      kind: theorem
+      status: proved
+      note: 'An element whose minimal polynomial has degree prime to p is separable.'
+    - name: Singularity.mem_of_isImmediateIn_of_coprime_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The trace lemma mem_of_isImmediateIn_of_coprime for an intermediate field in place of a subfield.'
+    - name: Singularity.isIntegral_of_mem
+      kind: theorem
+      status: proved
+      note: 'An element of a finite intermediate field is integral.'
+    - name: Singularity.KummerFamily
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. A family of monomials Y h over K with Y (n h) in K, the values of K among the values of Y (n g), distinct values for distinct h, residues from n-th powers of K and a primitive n-th root of unity in K.'
+    - name: Singularity.KummerFamily.ne_zero
+      kind: theorem
+      status: proved
+      note: 'The exponent of a Kummer family is not zero.'
+    - name: Singularity.KummerFamily.exists_valuation_eq_of_mem
+      kind: theorem
+      status: proved
+      note: 'Each nonzero value of K is the value of a monomial in K.'
+    - name: Singularity.KummerFamily.exists_lead
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A sum of monomials with coefficients in E and distinct classes has a leading term.'
+    - name: Singularity.KummerFamily.mem_of_sum_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The induction on leading terms: if the leading monomials of the elements of G lie in S, then each monomial of a sum in G lies in S.'
+    - name: Singularity.KummerFamily.mem_of_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Kummer and Hensel: if z in a henselian F is nonzero and v(Y h) = v(z), then Y h is in F.'
+    - name: Singularity.KummerFamily.exists_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Each value of a finite extension F of K with [F : K] dividing n is the value of a monomial in F.'
+    - name: Singularity.KummerFamily.le_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A finite extension F of K with [F : K] dividing n is generated over K by the monomials in F.'
+    - name: Singularity.KummerFamily.isImmediateIn_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Step 5 of part (c). The compositum of a tame extension F and an immediate extension E of K is immediate over F.'
+    - name: Singularity.KummerFamily.mem_of_isImmediateIn_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Steps 4 and 7 of part (c). If the field generated by all monomials has no immediate Artin-Schreier extension, then no tame extension F of K has one.'
+    - name: Singularity.kummerChar
+      kind: definition
+      status: proved
+      note: 'The monomials h to the product of y_i ^ h_i for nonzero y_i.'
+    - name: Singularity.kummerChar_apply
+      kind: theorem
+      status: proved
+      note: 'The value of kummerChar at h is the product of y_i ^ h_i.'
+    - name: Singularity.kummerChar_nsmul
+      kind: theorem
+      status: proved
+      note: 'The monomial y ^ (n g) is x ^ g when y_i ^ n = x_i.'
+    - name: Singularity.kummerChar_single
+      kind: theorem
+      status: proved
+      note: 'The monomial y ^ e_i is y_i.'
+    - name: Singularity.adjoin_range_kummerChar
+      kind: theorem
+      status: proved
+      note: 'The field generated by the y_i is the field generated by the monomials y ^ h.'
+    - name: Singularity.t1Var_eq_t1Monomial
+      kind: theorem
+      status: proved
+      note: 'The variable x_i of K = B^h is the monomial x ^ e_i.'
+    - name: Singularity.t1Var_ne_zero
+      kind: theorem
+      status: proved
+      note: 'The variable x_i of K = B^h is not zero.'
+    - name: Singularity.coe_t1Monomial_eq_prod
+      kind: theorem
+      status: proved
+      note: 'The monomial x ^ g in Omega is the product of x_i ^ g_i.'
+    - name: Singularity.kummerFamily_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, the monomials y ^ h with y_i ^ n = x_i and n prime to p are a Kummer family over K = B^h.'
+    - name: Singularity.T1KummerArtinSchreierClosed
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The hypothesis that for each n prime to p and y_i ^ n = x_i the field K(y) has no immediate Artin-Schreier extension inside Omega. For n = 1 it is Theorem A.'
+    - name: Singularity.exists_pow_eq_t1Var
+      kind: theorem
+      status: proved
+      note: 'Each variable x_i has a nonzero n-th root in Omega.'
+    - name: Singularity.tameCompositumImmediate_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Step 5 of part (c). Over an algebraically closed k of characteristic p, the hypothesis TameCompositumImmediate holds for K = B^h.'
+    - name: Singularity.tameArtinSchreierClosed_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Steps 4 and 7 of part (c). Over an algebraically closed k, TameArtinSchreierClosed holds for K = B^h under the hypothesis T1KummerArtinSchreierClosed.'
+    - name: Singularity.isAlgebraicallyMaximalIn_t1Base_of_kummer
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, part (c) of the proof of H2. Over an algebraically closed k of characteristic p, K = B^h is algebraically maximal in Omega under the hypothesis T1KummerArtinSchreierClosed. Target T1 is not proved.'
+    - name: Singularity.isAlgebraicallyMaximalIn_of_isAlgebraicallyMaximalWithin
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A subfield F of Omega that is algebraically maximal within the valuation ring W is algebraically maximal for the restriction of W in the form IsAlgebraicallyMaximalIn of KaplanskyAlgebraic.'
+    - name: Singularity.t1AlgebraicallyMaximal_of_kummer
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, part (c) of the proof of H2. Over an algebraically closed k of characteristic p, T1AlgebraicallyMaximal k eps holds under the hypothesis T1KummerArtinSchreierClosed. Target T1 is not proved.'
+    - name: Singularity.isTranscendentalApproximationType_t1Base_of_kummer
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, H2 of Level 4. Over an algebraically closed k of characteristic p, H2 holds for K = B^h under the hypothesis T1KummerArtinSchreierClosed, by the theorem of Kaplansky. Target T1 is not proved.'
+    - name: Singularity.nsmulHom
+      kind: definition
+      status: proved
+      note: 'The map g to n g of an ordered additive group.'
+    - name: Singularity.nsmulHom_le_iff
+      kind: theorem
+      status: proved
+      note: 'For n not zero, the map g to n g keeps the order.'
+    - name: Singularity.nsmulHom_injective
+      kind: theorem
+      status: proved
+      note: 'For n not zero, the map g to n g is injective.'
+    - name: Singularity.le_max_of_nsmul_le
+      kind: theorem
+      status: proved
+      note: 'If n d is at most C with n not zero, then d is at most max C 0.'
+    - name: Singularity.hahnScale
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. For n not zero, the ring map of Hahn series that sends t ^ g to t ^ (n g).'
+    - name: Singularity.hahnScale_apply
+      kind: theorem
+      status: proved
+      note: 'The scaling map is embDomain for the map g to n g.'
+    - name: Singularity.hahnScale_single
+      kind: theorem
+      status: proved
+      note: 'The scaling map sends r t ^ g to r t ^ (n g).'
+    - name: Singularity.hahnScale_C
+      kind: theorem
+      status: proved
+      note: 'The scaling map fixes the constants.'
+    - name: Singularity.orderTop_hahnScale
+      kind: theorem
+      status: proved
+      note: 'The scaling map multiplies the order by n.'
+    - name: Singularity.support_hahnScale_subset
+      kind: theorem
+      status: proved
+      note: 'The support of the scaled series is in n times the support.'
+    - name: Singularity.hahnLocallyFinite_hahnScale
+      kind: theorem
+      status: proved
+      note: 'The scaling map keeps the locally finite Hahn series.'
+    - name: Singularity.lfScale
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The scaling map t ^ g to t ^ (n g) of the field LF of locally finite Hahn series.'
+    - name: Singularity.coe_lfScale
+      kind: theorem
+      status: proved
+      note: 'The Hahn series of the scaled element of LF is the scaled Hahn series.'
+    - name: Singularity.hahnClosure_valuation_eq_of_orderTop_eq
+      kind: theorem
+      status: proved
+      note: 'Two elements of LF with the same order have the same value in Omega.'
+    - name: Singularity.hahnClosure_valuation_lfScale
+      kind: theorem
+      status: proved
+      note: 'The scaling map of LF multiplies the values in Omega by n.'
+    - name: Singularity.comap_lfScale
+      kind: theorem
+      status: proved
+      note: 'The valuation ring of LF is also the valuation ring of LF for the scaled embedding of LF in Omega.'
+    - name: Singularity.ScaledHahnClosure
+      kind: definition
+      status: proved
+      note: 'A copy of Omega with the LF-algebra structure of the scaling map of LF.'
+    - name: Singularity.ScaledHahnClosure.instField
+      kind: definition
+      status: proved
+      note: 'The field structure of the copy of Omega.'
+    - name: Singularity.ScaledHahnClosure.instIsAlgClosed
+      kind: theorem
+      status: proved
+      note: 'The copy of Omega is algebraically closed.'
+    - name: Singularity.ScaledHahnClosure.instAlgebra
+      kind: definition
+      status: proved
+      note: 'The LF-algebra structure of the copy of Omega from the scaling map.'
+    - name: Singularity.scaledValuationSubring
+      kind: definition
+      status: proved
+      note: 'The valuation ring W of Omega, as a valuation ring of the copy of Omega.'
+    - name: Singularity.hahnClosureScaleAlgHom
+      kind: definition
+      status: proved
+      note: 'An LF-algebra map from Omega to the copy of Omega with the scaled LF-algebra structure.'
+    - name: Singularity.hahnClosureScale
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. A field map psi of Omega that extends the scaling map of LF.'
+    - name: Singularity.hahnClosureScale_algebraMap
+      kind: theorem
+      status: proved
+      note: 'The map psi extends the scaling map of LF.'
+    - name: Singularity.hahnClosureScale_lfConst
+      kind: theorem
+      status: proved
+      note: 'The map psi fixes the constants.'
+    - name: Singularity.henselianLocalRing_comap_scaledHahnClosure
+      kind: theorem
+      status: proved
+      note: 'The valuation ring of LF for the scaled embedding is henselian.'
+    - name: Singularity.hahnClosure_valuation_hahnClosureScale
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The map psi multiplies the values by n: v(psi z) = v(z) ^ n.'
+    - name: Singularity.comap_hahnClosureScale
+      kind: theorem
+      status: proved
+      note: 'The map psi keeps the valuation ring W of Omega.'
+    - name: Singularity.isIntegral_of_algebraMap_mem
+      kind: theorem
+      status: proved
+      note: 'An element integral over F is integral over each subfield that contains the image of F.'
+    - name: Singularity.mem_of_isIntegral_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'An algebraically closed subfield contains each element that is integral over it.'
+    - name: Singularity.henselianLocalRing_comap_left_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'A field map psi that keeps W carries the henselian property of W from a field to its inverse image.'
+    - name: Singularity.henselianLocalRing_comap_right_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'A field map psi that keeps W carries the henselian property of W from a field to its image.'
+    - name: Singularity.mem_of_forall_C_X
+      kind: theorem
+      status: proved
+      note: 'A ring map from k(x) lands in a subfield if the constants and the variables do.'
+    - name: Singularity.t1Base_le_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. K = B^h is in each henselian subfield of Omega that contains the constants and the variables.'
+    - name: Singularity.hahnClosureScale_t1Var
+      kind: theorem
+      status: proved
+      note: 'The map psi sends the variable x_i to x_i ^ n.'
+    - name: Singularity.t1Base_le_fieldRange_hahnClosureScale
+      kind: theorem
+      status: proved
+      note: 'K = B^h is in the image of psi.'
+    - name: Singularity.hahnClosureScale_mem_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The map psi sends K = B^h into K.'
+    - name: Singularity.t1KummerArtinSchreierClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, the hypothesis T1KummerArtinSchreierClosed holds, by the scaling map psi and Theorem A. Target T1 is not proved.'
+    - name: Singularity.isAlgebraicallyMaximalWithin_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, K = B^h has no proper immediate algebraic extension inside Omega. Target T1 is not proved.'
+    - name: Singularity.t1AlgebraicallyMaximal_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Over an algebraically closed k of characteristic p, T1AlgebraicallyMaximal k eps holds. Target T1 is not proved.'
+    - name: Singularity.isTranscendentalApproximationType_t1Base_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, H2 of Level 4. Over an algebraically closed k of characteristic p, H2 holds for K = B^h with no named hypothesis. Target T1 is not proved.'
     - name: Singularity.t1Var
       kind: definition
       status: proved
@@ -2256,6 +2616,82 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The tie theorem for K = B^h without the hypotheses HahnBaseEmbedding and GradedPBasis. The transcendental approximation type of theta, the immediate extension and the distance of f(t) are hypotheses. Target T1 is not proved.'
+    - name: Singularity.IsImmediateWithin
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. E is immediate over F inside Omega for the valuation ring W: each nonzero z in E has a in F with v(z - a) < v(z).'
+    - name: Singularity.IsImmediateWithin.mono
+      kind: theorem
+      status: proved
+      note: 'An immediate extension stays immediate for a larger base and a smaller top.'
+    - name: Singularity.IsAlgebraicallyMaximalWithin
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The subfield F of Omega has no proper immediate algebraic extension inside Omega.'
+    - name: Singularity.TameCompositumImmediate
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, Step 5 of part (c) of the proof of H2. For each finite extension F of K of degree prime to p and each finite immediate extension E of K inside Omega, the compositum FE is immediate over F. A hypothesis, not proved.'
+    - name: Singularity.TameArtinSchreierClosed
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, Steps 4 and 7 of part (c) of the proof of H2. A finite extension F of K of degree prime to p has no immediate Artin-Schreier extension inside Omega. A hypothesis, not proved.'
+    - name: Singularity.valuation_multiset_sum_le
+      kind: theorem
+      status: proved
+      note: 'The sum of a multiset of elements of value at most g has value at most g.'
+    - name: Singularity.valuation_natCast_eq_one_of_coprime
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, a natural number prime to p has value 1. The form with Nat.Coprime of valuation_natCast_eq_one.'
+    - name: Singularity.mem_of_isImmediateIn_of_coprime
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Step 3 of part (c) of the proof of H2 (the trace lemma). Over a henselian subfield K of characteristic p, a separable element of degree prime to p with K(beta) immediate over K lies in K.'
+    - name: Singularity.mem_of_isSeparable_of_isImmediateIn
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Steps 2, 3 and 6 of part (c) of the proof of H2. In an algebraically closed Omega, under the hypotheses TameCompositumImmediate and TameArtinSchreierClosed, a separable element beta with K(beta) immediate over a henselian K lies in K.'
+    - name: Singularity.hahnHenselizationEmbedding_t1Monomial
+      kind: theorem
+      status: proved
+      note: 'The Hahn embedding sends the Laurent monomial x ^ gamma to the Hahn monomial of exponent epsilon gamma.'
+    - name: Singularity.t1Char
+      kind: definition
+      status: proved
+      note: 'The character g to v_W(x ^ (epsilon^-1 g)) of the valuation ring W on the monomials of K = B^h.'
+    - name: Singularity.le_iff_t1Char
+      kind: theorem
+      status: proved
+      note: 'The character t1Char k epsilon reverses the order.'
+    - name: Singularity.t1Valuation_t1Char
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. With the character t1Char, the valuation of K = B^h is the restriction of the valuation of W.'
+    - name: Singularity.immediateOver_of_isImmediateIn
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. An intermediate field of Omega / K that is immediate inside Omega is an ImmediateOver extension of K.'
+    - name: Singularity.charP_hahnClosure
+      kind: theorem
+      status: proved
+      note: 'The field Omega has characteristic p when k has characteristic p.'
+    - name: Singularity.henselianLocalRing_t1Base
+      kind: theorem
+      status: proved
+      note: 'The valuation ring of W on K = B^h is henselian.'
+    - name: Singularity.mem_t1Base_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Theorem B for W. An element y of an immediate extension of K inside Omega with y ^ p in K is in K.'
+    - name: Singularity.artinSchreier_mem_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Theorem A for W. Over an algebraically closed k, K = B^h has no immediate Artin-Schreier extension inside Omega.'
+    - name: Singularity.isAlgebraicallyMaximalIn_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, part (c) of the proof of H2. Over a perfect field k of characteristic p, K = B^h is algebraically maximal in Omega under the hypotheses TameCompositumImmediate and TameArtinSchreierClosed. Target T1 is not proved.'
     - name: Singularity.IsPowSum
       kind: definition
       status: proved
