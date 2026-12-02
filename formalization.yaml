@@ -13338,8 +13338,8 @@ status:
       note: 'Volume IX, Theorem 5.3.8 of the handbook, the reduction, the components and Case 1 with Theorem 5.3.7, off the values, over the union base of G prime, for Target T2. Some representative has the dominant index 1 or the distance at least 0, in point form. Not proved.'
     - name: Singularity.T2DefectStep.CaseTwoOffValue
       kind: statement
-      status: open
-      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 2 with Sub-cases 2a and 2b, off the values, over the union base of G prime, for Target T2. No representative has all its weights at the greatest lower bound at most 1 with a dangerous index j at least 2. Not proved.'
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 2 with Sub-cases 2a and 2b, off the values, over the union base of G prime, for Target T2. No representative has all its weights at the greatest lower bound at most 1 with a dangerous index j at least 2. Proved as T2Dominance.caseTwoOffValue_holds.'
     - name: Singularity.T2DefectStep.isCoordinateOver_sup_of_dominant
       kind: theorem
       status: proved
@@ -13392,3 +13392,39 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T2, Volume IX, Theorem 5.3.8 of the handbook, Case 1. UnionFrobeniusDescentRational and UnionTieRational give UnionCaseOneRational. The two hypotheses are not proved, and Target T2 is not proved.'
+    - name: Singularity.T2Dominance.gradedPBasis_unionBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.18 of the handbook, for the union base of G prime, for Target T2. The monomials psi of the sums of a_i g_i with a_i below p are a graded p-basis of the union base, when psi takes the value 1 only at 1.'
+    - name: Singularity.T2Dominance.exists_isTranscendentalPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.19 and Theorem 4.2.6 of the handbook, over a base. A coordinate over an algebraically maximal base is a limit of a pseudo Cauchy sequence of transcendental type in the base, when the value group is archimedean.'
+    - name: Singularity.T2Dominance.false_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, the proof, Case 2, over an algebraically maximal base with a graded p-basis. From Sub-case 2b, no representative has all its weights at most 1 when the distance is not a value of the base.'
+    - name: Singularity.T2Dominance.exists_valuation_eq_pow_of_top
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, the proof, Case 2, Sub-case 2b, over the union base of G prime, for Target T2. The value of the Hasse derivative at the top dangerous index is a p-th power of a value of the base.'
+    - name: Singularity.T2Dominance.tieOddDistance_rootBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.7.15, part 1, of the handbook, over the union base of G prime, for Target T2. The hypotheses of tieOddDistance_of_dense hold for the root psi of the monomial map.'
+    - name: Singularity.T2Dominance.tieOddPartObstruction_rootBase
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.7.9, Step 2, of the handbook, over the union base of G prime, for Target T2. TieOddPartObstruction holds, with best approximation from rootBaseMaximal_holds. Step 0 is not needed when the distance is a value of the base.'
+    - name: Singularity.T2Dominance.caseTwoOffValue_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 2 with Sub-cases 2a and 2b, off the values, over the union base of G prime, for Target T2. The hypothesis T2DefectStep.CaseTwoOffValue holds for each p and r.'
+    - name: Singularity.T2Dominance.dominanceOffValue_of_caseOne
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, off the values, for Target T2. CaseOneDichotomy gives DominanceOffValue. CaseOneDichotomy is not proved.'
+    - name: Singularity.T2Dominance.defectStep_of_caseOne_of_dominanceAtValue
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. DominanceAtValue and CaseOneDichotomy give the hypothesis T2Assembly.DefectStep. These two hypotheses are not proved, and Target T2 is not proved.'
