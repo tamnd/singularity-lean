@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the hypothesis `T2Assembly.Transfer` of Target T2 (issue #580), in `Singularity/Valuation/T2Transfer.lean` (Volume 9, Theorem 5.10.3, Lemma 5.10.1 and Lemma 5.9.3 of the handbook). If $K/E$ is finite and separable, $E$ is dense in $K$ for $V$ and $E$ has the property M for $V \cap E$, then $K$ has the property M for $V$ (`T2Transfer.hasPropertyM_of_denseSubfield`, `T2Transfer.transfer_holds`). The proof uses the étale generator of `T1EtaleLift` and writes each element as an element of $E$ times a unit, so it does not use rank one. The file also proves the property M from charts (`T2Transfer.hasPropertyM_of_forall_finset`, Lemma 5.9.3) and the étale chart (`T2Transfer.isPart_localization_adjoinRoot` and `T2Transfer.exists_isState_of_isEtaleGenerator`, Lemma 5.10.1). The other thirteen hypotheses of `T2Assembly.T2Hypotheses` are not proved, and Target T2 is not proved.
+
 ## 0.4.108 - 2026-12-02
 
 ### Added
