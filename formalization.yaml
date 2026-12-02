@@ -12355,6 +12355,30 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 4.4.4 of the handbook. The named hypothesis H4a gives DominanceAtValue, by T1DominanceInputs.dominanceAtValue_of_tieValue. H4a is not proved, and Target T1 is not proved.'
+    - name: Singularity.T1TieRootObstruction.isDefectStep_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If L(theta)/L is a defect step and s is in L, then L(theta - s)/L is a defect step.'
+    - name: Singularity.T1TieRootObstruction.exists_pow_sub_self_eq_of_isCoordinate
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.19 of the handbook, in the setting of Target T1. If theta_0 is a coordinate of L, then each u in L with w(u) at most 1 is y^p - y for some y in L.'
+    - name: Singularity.T1TieRootObstruction.OddPartObstruction
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 5.7.9, Step 2 of the handbook, over the base B = k(z)^h with N prime = L. If w(kappa) is less than 1 and not a p-th power of a value of L, and dist(theta, B) = -v(kappa)/p is not attained, then X^p - X = kappa (theta^p - theta - A) has no root X in L. The shape of TieOddPartObstruction of the work on Target T2 with K = B and N = L. A named hypothesis. It is not proved.'
+    - name: Singularity.T1TieRootObstruction.tieRootObstruction_of_oddPartObstruction
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.2, Steps 1, 3 and 4, and Theorem 5.7.9 of the handbook. OddPartObstruction gives TieRootObstruction (H4a). The proof shifts theta by s and proves the distance of g(theta_0) to B, the sign of mu and the distance of theta - s to B.'
+    - name: Singularity.T1TieRootObstruction.tieValue_of_oddPartObstruction
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.2 of the handbook. OddPartObstruction gives TieValue (H4). OddPartObstruction is not proved, and Target T1 is not proved.'
+    - name: Singularity.T1TieRootObstruction.dominanceAtValue_of_oddPartObstruction
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook. OddPartObstruction gives DominanceAtValue. OddPartObstruction is not proved, and Target T1 is not proved.'
     - name: Singularity.IsUnionBasePair
       kind: definition
       status: proved
