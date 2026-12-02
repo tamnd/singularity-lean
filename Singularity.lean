@@ -544,11 +544,12 @@ import Singularity.Valuation.T1EtaleLift
 import Singularity.Valuation.T1RationalChart
 import Singularity.Valuation.T1LocalUniformization
 import Singularity.Valuation.T1DescentAssembly
+import Singularity.Valuation.T1Perturbation
+import Singularity.Valuation.T1PerturbationSeparable
 import Singularity.Valuation.T1CompleteCase
 import Singularity.Valuation.T1MonomialAlgMax
 import Singularity.Valuation.T1HenselizationDense
 import Singularity.Valuation.T1ChainTameDescent
-import Singularity.Valuation.T1Perturbation
 import Singularity.Valuation.T1DefectStep
 import Singularity.Valuation.T1PBasisExists
 import Singularity.Valuation.OpenCasePatchFund4
