@@ -12138,7 +12138,7 @@ status:
     - name: Singularity.T1DominanceOffValue.BaseAlgebraicallyMaximal
       kind: statement
       status: open
-      note: 'Volume V, Corollary 4.5.6 of the handbook. The henselian monomial base B = k(z)^h is algebraically maximal in Omega. For a prime p it is the statement of isAlgebraicallyMaximalIn_henselization_of_isT1Setting (pull request 575), which proves T1Perturbation.MonomialBaseMaximal. A named hypothesis on this branch.'
+      note: 'Volume V, Corollary 4.5.6 of the handbook. The henselian monomial base B = k(z)^h is algebraically maximal in Omega. A named hypothesis. It is proved by Singularity.T1DominanceOffCases.baseAlgebraicallyMaximal_holds.'
     - name: Singularity.T1DominanceOffValue.CaseOneDichotomy
       kind: statement
       status: open
@@ -12146,7 +12146,7 @@ status:
     - name: Singularity.T1DominanceOffValue.CaseTwoOffValue
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 2 with Sub-cases 2a and 2b. Off the values, no representative has all its weights at the greatest lower bound at most 1, the weight of the index 1 smaller than 1, and the weight of an index j >= 2 equal to 1. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 2 with Sub-cases 2a and 2b. Off the values, no representative has all its weights at the greatest lower bound at most 1, the weight of the index 1 smaller than 1, and the weight of an index j >= 2 equal to 1. A named hypothesis. Singularity.T1DominanceOffCases.caseTwoOffValue_of_subCaseTwoB reduces it to Sub-case 2b.'
     - name: Singularity.T1DominanceOffValue.dominanceOffValue_of_cases
       kind: theorem
       status: proved
@@ -12199,3 +12199,23 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 4.4.4 of the handbook, in the form of kernel 13. The hypothesis TieValue (H4, Theorem 4.4.2) gives DominanceAtValue. TieValue is not proved, and Target T1 is not proved.'
+    - name: Singularity.T1DominanceOffCases.baseAlgebraicallyMaximal_holds
+      kind: theorem
+      status: proved
+      note: 'Volume V, Corollary 4.5.6 of the handbook. The hypothesis BaseAlgebraicallyMaximal holds: B = k(z)^h is algebraically maximal in Omega. It is isAlgebraicallyMaximalIn_henselization_of_isT1Setting.'
+    - name: Singularity.T1DominanceOffCases.false_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, Case 2. Off the values, with the greatest lower bound l = w(varpi), no representative has all its weights at l at most 1. The proof is kernel 12 for the representatives over L. Algebraic maximality, H1, H2 and Sub-case 2b for this instance are hypotheses.'
+    - name: Singularity.T1DominanceOffCases.SubCaseTwoB
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 2, Sub-case 2b, with Lemma 4.4.3 and Corollary 4.2.37. Off the values, the value beta_J of a top index J = p^(e+1) of a representative with all its weights at most 1 is a p-th power of a value of B. A named hypothesis. It is not proved.'
+    - name: Singularity.T1DominanceOffCases.caseTwoOffValue_of_subCaseTwoB
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, Case 2 off the values. SubCaseTwoB gives T1DominanceOffValue.CaseTwoOffValue. SubCaseTwoB is not proved.'
+    - name: Singularity.T1DominanceOffCases.dominanceOffValue_of_caseOne_of_subCaseTwoB
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. CaseOneDichotomy and SubCaseTwoB give T1DefectStep.DominanceOffValue. The two hypotheses are not proved, and Target T1 is not proved.'

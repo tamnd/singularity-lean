@@ -54,7 +54,7 @@ Volume 9, Theorem 4.4.2 uses the tame base change `K' = K(x^λ)` (Lemmas 4.3.4 a
 
 * `CaseOneDichotomy` is not proved here. It contains the reduction (Lemmas 4.2.29 and 4.2.19), the Frobenius reduction of Section 4.3, the components (a) and (b), and Case 1 with Theorem 4.4.2.
 * `CaseTwoOffValue` is not proved here. It is Sub-case 2a (the descent of `J` with `℘(b X^{J/p})`) and Sub-case 2b (Lemma 4.4.3 and Corollary 4.2.37).
-* `BaseAlgebraicallyMaximal` is not proved here. It is the statement of `Singularity.T1Perturbation.MonomialBaseMaximal` (Volume 5, Corollary 4.5.6). The theorem `Singularity.isAlgebraicallyMaximalIn_henselization_of_isT1Setting` of pull request #575 proves it, but that pull request is not in the base branch.
+* `BaseAlgebraicallyMaximal` is not proved here. It is the statement of `Singularity.T1Perturbation.MonomialBaseMaximal` (Volume 5, Corollary 4.5.6). The file `Singularity.Valuation.T1DominanceOffCases` proves it from `Singularity.isAlgebraicallyMaximalIn_henselization_of_isT1Setting` (`Singularity.T1DominanceOffCases.baseAlgebraicallyMaximal_holds`). That file also reduces `CaseTwoOffValue` to Sub-case 2b.
 * Target T1 of the milestone S10 is not proved. Local uniformization in characteristic `p` in dimension 4 or more is open. This file does not prove it.
 
 ## References
