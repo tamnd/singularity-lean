@@ -13472,6 +13472,46 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T2, Volume IX, Theorem 5.3.8 of the handbook, Case 1. UnionFrobeniusDescentRational and UnionTieRational give UnionCaseOneRational. The two hypotheses are not proved, and Target T2 is not proved.'
+    - name: Singularity.CutEventually
+      kind: definition
+      status: proved
+      note: 'Part of the work on Targets T1 and T2. A property holds near t: for each point of A at least as near to t as some point of A.'
+    - name: Singularity.CutEventually.mul_pow_ne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Definition 4.3.10 of the handbook. Two lines u gamma^q and u prime gamma^q prime with q different from q prime and constant coefficients near t do not meet near t.'
+    - name: Singularity.exists_goodCentre_of_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Definition 4.3.10 of the handbook, with cut weights. A good centre gives the hypotheses ha, hne and hdist of kernel 10 in exactly its form. The cut form of Corollary 4.2.24 is a hypothesis.'
+    - name: Singularity.exists_frobeniusReduction_isCutLinearlyDominant_of_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Corollary 4.3.11 of the handbook, with cut weights. Kernel 10 at the good centre. The cut form of Corollary 4.2.24 is a hypothesis.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_goodCentre_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Definition 4.3.10 of the handbook. For a limit of a pseudo Cauchy sequence of transcendental type, some c n gives ha, hne and hdist of kernel 10 in exactly its form.'
+    - name: Singularity.endpointWeight_pow_le_of_componentDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Corollary 4.3.11 (5) of the handbook, with cut weights. The bound n (beta_i + i lambda) >= mu prime for one component, from the component distance and the lower half of Lemma 4.2.26, which are hypotheses.'
+    - name: Singularity.forall_endpointWeight_pow_le_of_componentDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Corollary 4.3.11 (5) of the handbook, with cut weights. The hypothesis hCw of kernel 11 in exactly its form.'
+    - name: Singularity.forall_endpointWeight_pow_le_of_componentDistance_range
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Corollary 4.3.11 (5) of the handbook. The hypothesis hCw of kernel 11 for polynomials over a base field, with the component distance in the form of exists_valuation_aeval_sub_lt_of_artinSchreier.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_hasseDeriv_mul_pow_lt_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Lemma 4.2.26 of the handbook, the lower half, for a limit of a pseudo Cauchy sequence of transcendental type.'
+    - name: Singularity.isCutLinearlyDominant_of_negativeDescent_of_componentDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Corollary 4.3.11 (5) of the handbook, with cut weights. Kernel 11 with hCw from the component distance. Targets T1 and T2 are not proved.'
     - name: Singularity.T2Dominance.gradedPBasis_unionBase
       kind: theorem
       status: proved
