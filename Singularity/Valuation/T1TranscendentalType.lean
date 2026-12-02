@@ -77,7 +77,7 @@ theorem exists_ball_valuation_sub_eq {v : Valuation K Γ₀} {w : Valuation L Γ
     ∃ a₀ : K, ∀ a a' : K, w (θ - algebraMap K L a) ≤ w (θ - algebraMap K L a₀) →
       w (θ - algebraMap K L a') ≤ w (θ - algebraMap K L a₀) →
         u (algebraMap K Ω a - α) = u (algebraMap K Ω a' - α) := by
-  obtain ⟨a₀, h₀⟩ := hL.exists_valuation_sub_lt hθ b
+  obtain ⟨a₀, h₀⟩ := hL.exists_valuation_sub_lt_of_forall_ne hθ b
   refine ⟨a₀, fun a a' ha ha' => ?_⟩
   have hab : v (a - b) = v (a' - b) := by
     rw [hL.valuation_sub_eq_of_lt (ha.trans_lt h₀), hL.valuation_sub_eq_of_lt (ha'.trans_lt h₀)]
