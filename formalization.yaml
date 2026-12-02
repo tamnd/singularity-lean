@@ -1736,6 +1736,82 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.2 of the handbook. The tie theorem for K = B^h without the hypotheses HahnBaseEmbedding and GradedPBasis. The transcendental approximation type of theta, the immediate extension and the distance of f(t) are hypotheses. Target T1 is not proved.'
+    - name: Singularity.IsImmediateIn
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. E is immediate over F inside Omega for the valuation ring W: each nonzero z in E has a in F with v(z - a) < v(z).'
+    - name: Singularity.IsImmediateIn.mono
+      kind: theorem
+      status: proved
+      note: 'An immediate extension stays immediate for a larger base and a smaller top.'
+    - name: Singularity.IsAlgebraicallyMaximalIn
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1. The subfield F of Omega has no proper immediate algebraic extension inside Omega.'
+    - name: Singularity.TameCompositumImmediate
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, Step 5 of part (c) of the proof of H2. For each finite extension F of K of degree prime to p and each finite immediate extension E of K inside Omega, the compositum FE is immediate over F. A hypothesis, not proved.'
+    - name: Singularity.TameArtinSchreierClosed
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, Steps 4 and 7 of part (c) of the proof of H2. A finite extension F of K of degree prime to p has no immediate Artin-Schreier extension inside Omega. A hypothesis, not proved.'
+    - name: Singularity.valuation_multiset_sum_le
+      kind: theorem
+      status: proved
+      note: 'The sum of a multiset of elements of value at most g has value at most g.'
+    - name: Singularity.valuation_natCast_eq_one_of_coprime
+      kind: theorem
+      status: proved
+      note: 'In characteristic p, a natural number prime to p has value 1. The form with Nat.Coprime of valuation_natCast_eq_one.'
+    - name: Singularity.mem_of_isImmediateIn_of_coprime
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Step 3 of part (c) of the proof of H2 (the trace lemma). Over a henselian subfield K of characteristic p, a separable element of degree prime to p with K(beta) immediate over K lies in K.'
+    - name: Singularity.mem_of_isSeparable_of_isImmediateIn
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Steps 2, 3 and 6 of part (c) of the proof of H2. In an algebraically closed Omega, under the hypotheses TameCompositumImmediate and TameArtinSchreierClosed, a separable element beta with K(beta) immediate over a henselian K lies in K.'
+    - name: Singularity.hahnHenselizationEmbedding_t1Monomial
+      kind: theorem
+      status: proved
+      note: 'The Hahn embedding sends the Laurent monomial x ^ gamma to the Hahn monomial of exponent epsilon gamma.'
+    - name: Singularity.t1Char
+      kind: definition
+      status: proved
+      note: 'The character g to v_W(x ^ (epsilon^-1 g)) of the valuation ring W on the monomials of K = B^h.'
+    - name: Singularity.le_iff_t1Char
+      kind: theorem
+      status: proved
+      note: 'The character t1Char k epsilon reverses the order.'
+    - name: Singularity.t1Valuation_t1Char
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. With the character t1Char, the valuation of K = B^h is the restriction of the valuation of W.'
+    - name: Singularity.immediateOver_of_isImmediateIn
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. An intermediate field of Omega / K that is immediate inside Omega is an ImmediateOver extension of K.'
+    - name: Singularity.charP_hahnClosure
+      kind: theorem
+      status: proved
+      note: 'The field Omega has characteristic p when k has characteristic p.'
+    - name: Singularity.henselianLocalRing_t1Base
+      kind: theorem
+      status: proved
+      note: 'The valuation ring of W on K = B^h is henselian.'
+    - name: Singularity.mem_t1Base_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Theorem B for W. An element y of an immediate extension of K inside Omega with y ^ p in K is in K.'
+    - name: Singularity.artinSchreier_mem_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Theorem A for W. Over an algebraically closed k, K = B^h has no immediate Artin-Schreier extension inside Omega.'
+    - name: Singularity.isAlgebraicallyMaximalIn_t1Base
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, part (c) of the proof of H2. Over a perfect field k of characteristic p, K = B^h is algebraically maximal in Omega under the hypotheses TameCompositumImmediate and TameArtinSchreierClosed. Target T1 is not proved.'
     - name: Singularity.IsPowSum
       kind: definition
       status: proved

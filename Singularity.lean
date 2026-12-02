@@ -483,6 +483,7 @@ import Singularity.Valuation.T1HahnBase
 import Singularity.Valuation.T1TranscendentalType
 import Singularity.Valuation.T1MonomialPBasis
 import Singularity.Valuation.T1BasePBasis
+import Singularity.Valuation.T1AlgebraicMaximal
 import Singularity.Valuation.T1SwapHensel
 import Singularity.Algebra.PerfectOfFinite
 import Singularity.Algebra.SeparableOfFrobenius
