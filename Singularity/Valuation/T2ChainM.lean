@@ -47,7 +47,7 @@ The handbook gets M(`E'`) from Proposition 5.5.8, and Remark 5.13.13 replaces th
 
 ## What is not proved
 
-* The hypothesis `KeyChain` is not proved. In the handbook it is Lemma 5.5.6 with Lemma 5.13.8, part 1. The construction of `Q_l` takes the norm of `Y - b_l` over a Kummer extension, so it needs the Galois theory of the extensions `K_H` of Lemma 5.5.6.
+* The hypothesis `KeyChain` is not proved in this file. In the handbook it is Lemma 5.5.6 with Lemma 5.13.8, part 1. The file `Singularity.Valuation.T2KeyChain` proves it (`Singularity.T2KeyChain.keyChain_holds`), with the norm in a group algebra in place of the norm over a Kummer extension.
 * The hypothesis `ChainCharts` is not proved. In the handbook it is Theorem 5.13.10. Each level of the charts is a monomial transform of a regular local ring, and Lemma 5.13.7 gets its regularity from flatness [Mat, Theorems 14.4, 15.1, 17.8, 23.1 and 23.7]. The condition (C3) on the degree of the extension of the residue fields is not in `IsChart`, because the proof of Theorem 5.13.11, part 1, does not use it.
 * The other hypotheses of `Singularity.T2Assembly.T2Hypotheses` are not proved here. Target T2 is not proved here.
 
