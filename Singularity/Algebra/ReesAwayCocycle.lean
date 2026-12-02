@@ -262,7 +262,7 @@ theorem idealChartTripleEquiv_overlap₃ (hf : f ∈ I) (hg : g ∈ I) (hh : h �
     idealChartTripleEquiv_mapSnd hf hg hh rfl hxy hyf, idealChartOverlapEquiv,
     RingEquiv.trans_apply, RingEquiv.apply_symm_apply]
 
-/-! ### Two general facts on ring isomorphisms -/
+/-! ### A general fact on ring isomorphisms -/
 
 /-- Let `E : T ≃+* S` and `E' : T' ≃+* S` be ring isomorphisms, let `ψ : T → T'` be a ring map and let `j : B → T` be a ring map such that two ring maps `T → T'` that agree on the image of `j` are equal. If `E' ∘ ψ` and `E` agree on the image of `j`, then `E' ∘ ψ = E`. -/
 theorem ringEquiv_apply_eq_of_ringHom_ext {B T T' S : Type*} [CommRing B] [CommRing T]
@@ -277,15 +277,6 @@ theorem ringEquiv_apply_eq_of_ringHom_ext {B T T' S : Type*} [CommRing B] [CommR
   rw [key]
   simp only [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.trans_apply]
   rw [RingEquiv.apply_symm_apply]
-
-/-- Let `E : T ≃+* S`, `E' : T' ≃+* S` and `E'' : T'' ≃+* S` be ring isomorphisms. If the ring maps `ψ₁ : T → T'`, `ψ₂ : T' → T''` and `ψ₃ : T → T''` commute with them, then `ψ₂ ∘ ψ₁ = ψ₃`. -/
-theorem ringHom_comp_eq_of_ringEquiv_apply {T T' T'' S : Type*} [CommRing T] [CommRing T']
-    [CommRing T''] [Mul S] [Add S] (E : T ≃+* S) (E' : T' ≃+* S) (E'' : T'' ≃+* S)
-    (ψ₁ : T →+* T') (ψ₂ : T' →+* T'') (ψ₃ : T →+* T'')
-    (p₁ : ∀ w, E' (ψ₁ w) = E w) (p₂ : ∀ w, E'' (ψ₂ w) = E' w)
-    (p₃ : ∀ w, E'' (ψ₃ w) = E w) : ψ₂.comp ψ₁ = ψ₃ := by
-  refine RingHom.ext fun w => E''.injective ?_
-  rw [RingHom.comp_apply, p₂, p₁, p₃]
 
 /-! ### The cocycle condition -/
 
@@ -310,22 +301,53 @@ theorem idealChartOverlapEquiv_cocycle_of_eq (hf : f ∈ I) (hg : g ∈ I) (hh :
     (h₃ : ∀ z, ψ₃ (idealChartTripleMapSnd hg hh f z) =
       idealChartTripleMapFst hf hg h (idealChartOverlapEquiv hf hh z)) :
     ψ₂.comp ψ₁ = ψ₃ := by
-  have p₁ := ringEquiv_apply_eq_of_ringHom_ext (idealChartTripleEquiv hf hg hh hyf)
-    (idealChartTripleEquiv hg hf hh hyg) ψ₁ (idealChartTripleMapFst hg hh f)
-    (fun _ _ hχ => idealChartTripleMapFst_ringHom_ext hg hh f hχ) (fun z => by
+  have p₁ := ringEquiv_apply_eq_of_ringHom_ext
+    (B := Localization.Away (idealChartDiv hg f))
+    (T := Localization.Away (idealChartDiv hg f * idealChartDiv hh f))
+    (T' := Localization.Away (idealChartDiv hf g * idealChartDiv hh g))
+    (S := HomogeneousLocalization.Away (reesGrade I) y)
+    (idealChartTripleEquiv hf hg hh hyf) (idealChartTripleEquiv hg hf hh hyg) ψ₁
+    (idealChartTripleMapFst hg hh f)
+    (by
+      intro χ₁ χ₂ hχ
+      exact idealChartTripleMapFst_ringHom_ext
+        (Q := Localization.Away (idealChartDiv hf g * idealChartDiv hh g)) hg hh f hχ)
+    (by
+      intro z
       exact (congrArg (fun t => idealChartTripleEquiv hg hf hh hyg t) (h₁ z)).trans
         (idealChartTripleEquiv_overlap₁ hf hg hh hyf hyg hx₁ z))
-  have p₂ := ringEquiv_apply_eq_of_ringHom_ext (idealChartTripleEquiv hg hf hh hyg)
-    (idealChartTripleEquiv hh hf hg hyh) ψ₂ (idealChartTripleMapSnd hf hh g)
-    (fun _ _ hχ => idealChartTripleMapSnd_ringHom_ext hf hh g hχ) (fun z => by
+  have p₂ := ringEquiv_apply_eq_of_ringHom_ext
+    (B := Localization.Away (idealChartDiv hh g))
+    (T := Localization.Away (idealChartDiv hf g * idealChartDiv hh g))
+    (T' := Localization.Away (idealChartDiv hf h * idealChartDiv hg h))
+    (S := HomogeneousLocalization.Away (reesGrade I) y)
+    (idealChartTripleEquiv hg hf hh hyg) (idealChartTripleEquiv hh hf hg hyh) ψ₂
+    (idealChartTripleMapSnd hf hh g)
+    (by
+      intro χ₁ χ₂ hχ
+      exact idealChartTripleMapSnd_ringHom_ext
+        (Q := Localization.Away (idealChartDiv hf h * idealChartDiv hg h)) hf hh g hχ)
+    (by
+      intro z
       exact (congrArg (fun t => idealChartTripleEquiv hh hf hg hyh t) (h₂ z)).trans
         (idealChartTripleEquiv_overlap₂ hf hg hh hyg hyh hx₂ z))
-  have p₃ := ringEquiv_apply_eq_of_ringHom_ext (idealChartTripleEquiv hf hg hh hyf)
-    (idealChartTripleEquiv hh hf hg hyh) ψ₃ (idealChartTripleMapSnd hg hh f)
-    (fun _ _ hχ => idealChartTripleMapSnd_ringHom_ext hg hh f hχ) (fun z => by
+  have p₃ := ringEquiv_apply_eq_of_ringHom_ext
+    (B := Localization.Away (idealChartDiv hh f))
+    (T := Localization.Away (idealChartDiv hg f * idealChartDiv hh f))
+    (T' := Localization.Away (idealChartDiv hf h * idealChartDiv hg h))
+    (S := HomogeneousLocalization.Away (reesGrade I) y)
+    (idealChartTripleEquiv hf hg hh hyf) (idealChartTripleEquiv hh hf hg hyh) ψ₃
+    (idealChartTripleMapSnd hg hh f)
+    (by
+      intro χ₁ χ₂ hχ
+      exact idealChartTripleMapSnd_ringHom_ext
+        (Q := Localization.Away (idealChartDiv hf h * idealChartDiv hg h)) hg hh f hχ)
+    (by
+      intro z
       exact (congrArg (fun t => idealChartTripleEquiv hh hf hg hyh t) (h₃ z)).trans
         (idealChartTripleEquiv_overlap₃ hf hg hh hyf hyh hx₃ z))
-  exact ringHom_comp_eq_of_ringEquiv_apply _ _ _ ψ₁ ψ₂ ψ₃ p₁ p₂ p₃
+  refine RingHom.ext fun w => (idealChartTripleEquiv hh hf hg hyh).injective ?_
+  exact (p₂ (ψ₁ w)).trans ((p₁ w).trans (p₃ w).symm)
 
 /-- **The cocycle condition** (Volume 4, Lemma 1.1.3 and the formula `(∗)` after it, in algebraic form). Let `f, g, h ∈ I` and let `T_f = (A[I/f])_{(g/f)(h/f)}`, `T_g = (A[I/g])_{(f/g)(h/g)}` and `T_h = (A[I/h])_{(f/h)(g/h)}` be the three rings of the triple overlap. Let `ψ₁ : T_f → T_g`, `ψ₂ : T_g → T_h` and `ψ₃ : T_f → T_h` be ring maps that extend the overlap isomorphisms `φ_{fg}`, `φ_{gh}` and `φ_{fh}`. Then `ψ₂ ∘ ψ₁ = ψ₃`. -/
 theorem idealChartOverlapEquiv_cocycle (hf : f ∈ I) (hg : g ∈ I) (hh : h ∈ I)
