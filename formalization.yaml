@@ -13017,8 +13017,16 @@ status:
       note: 'Volume IX, Theorem 5.5.3, step 2 of the proof, of the handbook, for Target T2. The hypothesis SupportFiniteIndex gives the hypothesis T2Assembly.MonomialChange. SupportFiniteIndex is not proved, and Target T2 is not proved.'
     - name: Singularity.T2DefectStep.RootBaseMaximal
       kind: statement
-      status: open
-      note: 'Volume IX, Lemma 5.4.1, part 3, of the handbook, from Theorem 5.11.3 for the union base pair (G prime, Gamma over n0), for Target T2. The union base of G prime = G over n0 is algebraically maximal. For n0 = 1 this is T2Perturbation.UnionBaseMaximal (kernel K1). Not proved.'
+      status: proved
+      note: 'Volume IX, Lemma 5.4.1, part 3, of the handbook, from Theorem 5.11.3 for the union base pair (G prime, Gamma over n0), for Target T2. The union base of G prime = G over n0 is algebraically maximal. Proved as rootBaseMaximal_holds.'
+    - name: Singularity.T2DefectStep.isAlgebraicallyMaximalIn_unionBase_of_eq_one
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.1, part 3, of the handbook, with Theorem 5.11.3. If a monomial map psi of a T2 setting takes the value 1 only at the unit 1, then its union base is algebraically maximal. This is the proof of T2UnionMaximal.isAlgebraicallyMaximalIn_unionBase, moved to psi.'
+    - name: Singularity.T2DefectStep.rootBaseMaximal_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.1, part 3, of the handbook, for Target T2. The union base of G prime = G over n0 is algebraically maximal, for each n0-th root psi of the monomial map.'
     - name: Singularity.T2DefectStep.DominanceAtValue
       kind: statement
       status: open
@@ -13038,4 +13046,4 @@ status:
     - name: Singularity.T2DefectStep.defectStep_of_cases
       kind: theorem
       status: proved
-      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. The named hypotheses RootBaseMaximal, DominanceAtValue, CaseOneDichotomy and CaseTwoOffValue give the hypothesis T2Assembly.DefectStep. These hypotheses are not proved, and Target T2 is not proved.'
+      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. The named hypotheses DominanceAtValue, CaseOneDichotomy and CaseTwoOffValue give the hypothesis T2Assembly.DefectStep. These hypotheses are not proved, and Target T2 is not proved.'

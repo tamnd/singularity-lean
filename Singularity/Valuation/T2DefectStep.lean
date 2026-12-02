@@ -3,12 +3,14 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T2Perturbation
+import Singularity.Valuation.T2UnionMaximal
 import Singularity.Valuation.T1DominanceOffValue
+import Singularity.Valuation.T1DominanceInputs
 
 /-!
 # One defect step over the union base for Target T2
 
-This file is a step to Target T2 of the milestone HR2 (issue #580, item B6). It reduces the hypothesis `Singularity.T2Assembly.DefectStep` of `Singularity/Valuation/T2Assembly.lean` (Volume 9, Proposition 5.4.9 of the handbook) to four named hypotheses. Each hypothesis is one statement of the handbook: the algebraic maximality of the union base of `G' = n₀⁻¹G` (Lemma 5.4.1, part 3), and three parts of the dominant index theorem over a union base (Theorem 5.3.8, with the tie theorem 5.3.7 in its Case 1). The file proves all the other parts of Proposition 5.4.9.
+This file is a step to Target T2 of the milestone HR2 (issue #580, item B6). It reduces the hypothesis `Singularity.T2Assembly.DefectStep` of `Singularity/Valuation/T2Assembly.lean` (Volume 9, Proposition 5.4.9 of the handbook) to three named hypotheses. Each hypothesis is one part of the dominant index theorem over a union base (Theorem 5.3.8, with the tie theorem 5.3.7 in its Case 1). The file proves all the other parts of Proposition 5.4.9. It also proves that the union base of `G' = n₀⁻¹G` is algebraically maximal (Lemma 5.4.1, part 3), with the method of kernel K1 (`Singularity/Valuation/T2UnionMaximal.lean`).
 
 ## The setting
 
@@ -18,7 +20,7 @@ Proposition 5.4.9 gives `c ∈ L` and a representative `f` with the dominant ind
 
 ## Main definitions
 
-* `RootBaseMaximal p r`: the union base `B` of `G'` is algebraically maximal in `Ω` (Lemma 5.4.1, part 3, from Theorem 5.11.3 for the pair `(G', n₀⁻¹Γ)`).
+* `RootBaseMaximal p r`: the union base `B` of `G'` is algebraically maximal in `Ω` (Lemma 5.4.1, part 3, from Theorem 5.11.3 for the pair `(G', n₀⁻¹Γ)`). This statement is proved here (`rootBaseMaximal_holds`).
 * `DominanceAtValue p r`: Theorem 5.3.8 for the instances where the greatest lower bound `ℓ` of the values `w(θ₀ - b)` with `b ∈ B` is the value of some `y₀ ∈ B`. The conclusion is strict linear dominance at `ℓ` (`Singularity.IsLinearlyDominant`).
 * `CaseOneDichotomy p r`: the reduction, the components and Case 1 of the proof of Theorem 5.3.8 (with Theorem 5.3.7), off the values. There is a representative with `J(f) = 1` in point form, or with a distance at least `0` in point form.
 * `CaseTwoOffValue p r`: Case 2 of the proof of Theorem 5.3.8 (Sub-cases 2a and 2b), off the values, where `ℓ = w(ϖ)` exists in the value group of `Ω`.
@@ -26,6 +28,7 @@ Proposition 5.4.9 gives `c ∈ L` and a representative `f` with the dominant ind
 
 ## Main results
 
+* `rootBaseMaximal_holds`: the union base `h(k(ψ(G)))` of `G'` is algebraically maximal (Lemma 5.4.1, part 3). The general form is `isAlgebraicallyMaximalIn_unionBase_of_eq_one`: it needs only that a monomial `ψ(u)` of value `1` has `u = 1`.
 * `isCoordinateOver_sup_of_dominant`: the second part of Proposition 5.4.9 over each base `B`. If `c` and `f` are as in `DominantRepresentative`, then `θ - c` is a coordinate of `L(θ)` over `B`.
 * `transcendental_of_mem_henselization`: if `θ₀` lies in the henselization of `B(θ')`, then `θ'` is transcendental over `B`.
 * `one_le_valuation_sub_of_isAlgebraicallyMaximalIn`: Lemma 4.2.30 (2) over an algebraically maximal base `B`. Then `w(℘(θ - c) - b) ≥ 1` for each `c ∈ L` and `b ∈ B`.
@@ -33,8 +36,8 @@ Proposition 5.4.9 gives `c ∈ L` and a representative `f` with the dominant ind
 * `exists_dominant_of_not_isGLB`: if `ℓ` does not exist in the value group of `Ω`, then the dichotomy of Case 1 and algebraic maximality give the dominant representative. Case 2 is not used.
 * `defectStep_of_dominantRepresentative`: `DominantRepresentative p r` implies `Singularity.T2Assembly.DefectStep p r`.
 * `dominantRepresentative_of_dominance`: `DominanceAtValue p r` and `DominanceOffValue p r` imply `DominantRepresentative p r`.
-* `dominanceOffValue_of_cases`: `RootBaseMaximal p r`, `CaseOneDichotomy p r` and `CaseTwoOffValue p r` imply `DominanceOffValue p r`.
-* `defectStep_of_cases`: the four named hypotheses imply `Singularity.T2Assembly.DefectStep p r`.
+* `dominanceOffValue_of_cases`: `CaseOneDichotomy p r` and `CaseTwoOffValue p r` imply `DominanceOffValue p r`.
+* `defectStep_of_cases`: the three named hypotheses `DominanceAtValue p r`, `CaseOneDichotomy p r` and `CaseTwoOffValue p r` imply `Singularity.T2Assembly.DefectStep p r`.
 
 ## The proof
 
@@ -46,11 +49,11 @@ The proof is the proof of `Singularity/Valuation/T1DefectStep.lean` and of `Sing
 * The distance. The field `L` is henselian, `θ' ∉ L` and `℘(θ') ∈ L`. A conjugate of `θ'` over `L` gives `w(θ' - b) ≥ 1` for each `b ∈ L` (`Singularity.T1DefectStep.one_le_valuation_sub`). So the bound `y = 1` holds.
 * Off the values. Let `f` be a representative with a distance at least `0`. If each index has a point with a weight smaller than `1`, then the Taylor formula gives `w(f(θ₀) - f(a)) < 1` with `f(a) ∈ B`. This is false by Lemma 4.2.30 (2), which follows from the algebraic maximality of `B`. So some index `j ≥ 1` is dangerous, and the greatest lower bound is `ℓ = w(ϖ)` with `ϖ^j f_j(θ₀) = 1`. If `j = 1`, then `ϖ ∈ L`, and `w(ϖ)` is a value of `B`, because `L/B` is immediate. This is false off the values. So `j ≥ 2`, and this is the situation that `CaseTwoOffValue` excludes.
 * At the values. The conclusion of `DominanceAtValue` is strict linear dominance at `ℓ`. The lemma `Singularity.T1DefectStep.exists_point_of_isGLB` turns it into the point form.
+* The algebraic maximality of `B = h(k(ψ(G)))`. The monomials `ψ(u)` need not lie in `K^h`, so `Singularity.T2UnionMaximal.isAlgebraicallyMaximalIn_unionBase` does not apply to `ψ`. Its proof applies with two changes. A monomial `ψ(u)` of value `1` has `φ(u) = ψ(u)^n₀` of value `1`, so `u = 1`, and the levels `h(k(ψ(H)))` are algebraically maximal by fact (M1). Each value of `B` is the value of a monomial `ψ(u)`, because `k(ψ(H))` is dense in its henselization (Lemma 4.5.1) and each element of `k(ψ(H))` has the value of a Laurent monomial (Lemma 4.3.5). The rest of the proof is the step "the monomials" (Lemma 5.11.2, part 2) and the passage to the directed union of the levels.
 
 ## What is not proved
 
-* `RootBaseMaximal` is Lemma 5.4.1, part 3, for the pair `(G', n₀⁻¹Γ)`. The open pull request #606 proves `Singularity.T2Perturbation.UnionBaseMaximal` (kernel K1), the algebraic maximality of `unionBase k W φ`. That statement is the case `n₀ = 1`, `ψ = φ` of `RootBaseMaximal` (`unionBaseMaximal_of_rootBaseMaximal`). For `n₀ > 1` the monomials `ψ(u)` need not lie in `K^h`, and the proof of #606 uses `φ(u) ∈ K^h` in the step on the monomials. So #606 does not close `RootBaseMaximal` directly. Its proof for the levels of the pair `(G', n₀⁻¹Γ)` is the remaining work.
-* `DominanceAtValue`, `CaseOneDichotomy` and `CaseTwoOffValue` are Theorem 5.3.8 of the handbook, split as in the merged work on Target T1. The tie theorem 5.3.7 is used in Case 1, so it is a part of `CaseOneDichotomy` and of `DominanceAtValue`. The merged results `Singularity.TieOddDistance` over the union base (`Singularity/Valuation/T2TieOddDistance.lean`) and `Singularity.TieOddPartObstruction` (`Singularity/Valuation/T2TieObstruction.lean`) are inputs of Theorem 5.3.7. They are stated for the union base of a map `φ` with `IsMonomialMap`, after the tame base change of Step 0. This file does not plug them in, because the base here is the union base of `ψ`, and Step 0 (the base change to `G_λ`) is not formalized.
+* `DominanceAtValue`, `CaseOneDichotomy` and `CaseTwoOffValue` are Theorem 5.3.8 of the handbook, split as in the merged work on Target T1. The tie theorem 5.3.7 is used in Case 1, so it is a part of `CaseOneDichotomy` and of `DominanceAtValue`. The merged results `Singularity.TieOddDistance` over the union base (`Singularity/Valuation/T2TieOddDistance.lean`) and `Singularity.TieOddPartObstruction` (`Singularity/Valuation/T2TieObstruction.lean`) are inputs of Theorem 5.3.7. They are stated for the union base of a map `φ` with `IsMonomialMap`, after the tame base change of Step 0. This file does not plug them in, because the base here is the union base of `ψ`, and Step 0 (the base change to `G_λ`) is not formalized. For Target T1, `Singularity/Valuation/T1DominanceOffCases.lean` reduces `CaseTwoOffValue` further to Sub-case 2b with the graded `p`-basis of the monomials `z^a`. The same step over the union base needs a graded `p`-basis of `B`, and this file does not do it.
 * Target T2 is not proved here. Local uniformization in characteristic `p` in dimension 4 or more is open, and this file does not prove it.
 
 ## References
@@ -428,9 +431,172 @@ theorem exists_dominant_of_not_isGLB [CharP k p] (hM : IsAlgebraicallyMaximalIn 
 
 end Core
 
+section RootBase
+
+open T2UnionMaximal UnionLevels
+
+variable {p r : ℕ} {k K Ω : Type*} [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K]
+  [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω]
+  [IsScalarTower k K Ω] {V : ValuationSubring K} [Algebra k V] [IsScalarTower k V K]
+  {W : ValuationSubring Ω} {g : Fin r → Additive V.ValueGroupˣ} {x : Fin r → K}
+  {φ ψ : V.ValueGroupˣ →* Ωˣ}
+
+omit [IsAlgClosed k] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [IsScalarTower k V K] in
+/-- **A root monomial of value `1` is `1`.** Let `φ` be a monomial map, and let `ψ(u) ^ n₀ = φ(u)` with `n₀ > 0`. If `w(ψ(u)) = 1`, then `w(φ(u)) = 1`, so `u = 1`. -/
+theorem eq_one_of_valuation_root_eq_one (hS : IsT2Setting r k K Ω V W)
+    (hφ : IsMonomialMap k K V W g x φ) {n₀ : ℕ} (hψ : ∀ u, ψ u ^ n₀ = φ u) {u : V.ValueGroupˣ}
+    (hu : W.valuation (ψ u : Ω) = 1) : u = 1 := by
+  refine eq_one_of_valuation_eq_one hS hφ ?_
+  rw [← hψ u, Units.val_pow_eq_pow_val, map_pow, hu, one_pow]
+
+omit [IsAlgClosed k] [Algebra k K] [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω]
+  [IsScalarTower k K Ω] [Algebra k V] [IsScalarTower k V K] in
+/-- **The monomials of a level** (Volume 9, Lemma 5.11.1, part 3, the proof, for the monomials `ψ`). Let a monomial `ψ(u)` of value `1` have `u = 1`. Let `H` be a finitely generated subgroup of the value group `G` of `V`. Then `k(ψ(H)) = k(y)` for monomials `y_j = ψ(b_j)` with free values, and each Laurent monomial in `y` is a monomial `ψ(u)`. -/
+theorem exists_free_of_level (h1 : ∀ u : V.ValueGroupˣ, W.valuation (ψ u : Ω) = 1 → u = 1)
+    {H : AddSubgroup (Additive V.ValueGroupˣ)} (hH : H.FG) :
+    ∃ (n : ℕ) (y : Fin n → Ω), monomialField k (monomial ψ) H = adjoin k (Set.range y) ∧
+      (∀ j, y j ≠ 0) ∧ HasFreeValues W y ∧
+        ∀ c : Fin n → ℤ, ∃ u : V.ValueGroupˣ, laurentMonomial y c = (ψ u : Ω) := by
+  classical
+  have : Module.Finite ℤ H :=
+    Module.Finite.iff_addGroup_fg.mpr ((AddGroup.fg_iff_addSubgroup_fg H).mpr hH)
+  obtain ⟨n, b⟩ := Module.basisOfFiniteTypeTorsionFree' (R := ℤ) (M := H)
+  set y : Fin n → Ω := fun j => monomial ψ (b j : Additive V.ValueGroupˣ) with hy
+  have hy0 : ∀ j, y j ≠ 0 := fun j => Units.ne_zero _
+  have hsum : ∀ c : Fin n → ℤ,
+      monomial ψ (∑ j, c j • (b j : Additive V.ValueGroupˣ)) = laurentMonomial y c := by
+    intro c
+    simp [T2UnionMaximal.monomial, laurentMonomial, hy, toMul_sum, toMul_zsmul, map_prod, map_zpow]
+  refine ⟨n, y, ?_, hy0, ?_, fun c => ⟨_, (hsum c).symm⟩⟩
+  · apply le_antisymm
+    · rw [monomialField, adjoin_le_iff]
+      rintro _ ⟨a, ha, rfl⟩
+      have ha' : a = ∑ j, (b.repr ⟨a, ha⟩ j) • (b j : Additive V.ValueGroupˣ) := by
+        have h := congrArg Subtype.val (b.sum_repr ⟨a, ha⟩)
+        rw [AddSubgroup.val_finsetSum] at h
+        simpa using h.symm
+      rw [ha', hsum, laurentMonomial]
+      exact prod_mem fun j _ => zpow_mem (subset_adjoin k (Set.range y) ⟨j, rfl⟩) _
+    · rw [adjoin_le_iff]
+      rintro _ ⟨j, rfl⟩
+      exact monomial_mem_monomialField _ (b j).2
+  · intro c hc
+    rw [← hsum] at hc
+    have h0 := h1 (Additive.toMul (∑ j, c j • (b j : Additive V.ValueGroupˣ))) hc
+    have h0' : ∑ j, c j • b j = 0 := by
+      apply Subtype.ext
+      rw [AddSubgroup.val_finsetSum]
+      have h2 : Additive.toMul (∑ j, c j • (b j : Additive V.ValueGroupˣ)) = Additive.toMul 0 := by
+        simpa using h0
+      simpa using Additive.toMul.injective h2
+    funext j
+    exact Fintype.linearIndependent_iff.mp b.linearIndependent c h0' j
+
+/-- **A level of `G'` is algebraically maximal** (Volume 9, Lemma 5.11.1, part 3, of the handbook, for the monomials `ψ`). Let a monomial `ψ(u)` of value `1` have `u = 1`, and let `H` be a finitely generated subgroup of the value group of `V`. Then the level `h(k(ψ(H)))` is algebraically maximal in `Ω`. This is fact (M1) (`Singularity.isAlgebraicallyMaximalIn_henselization_of_hasFreeValues`) for the monomials of `exists_free_of_level`. -/
+theorem isAlgebraicallyMaximalIn_level_of_eq_one (hp : p.Prime) (hS : IsT2Setting r k K Ω V W)
+    (h1 : ∀ u : V.ValueGroupˣ, W.valuation (ψ u : Ω) = 1 → u = 1)
+    {H : AddSubgroup (Additive V.ValueGroupˣ)} (hH : H.FG) :
+    IsAlgebraicallyMaximalIn (level k W ψ H) W.valuation := by
+  have : Fact p.Prime := ⟨hp⟩
+  have hk : ∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1 := fun _ hc =>
+    valuation_algebraMap_eq_one_of_isT2Setting hS hc
+  obtain ⟨n, y, hfield, hy0, hind, -⟩ := exists_free_of_level (k := k) h1 hH
+  have := mulArchimedean_of_isT2Setting hS
+  rw [level, hfield]
+  exact isAlgebraicallyMaximalIn_henselization_of_hasFreeValues p hk
+    (T1DominanceInputs.algebraicIndependent_of_hasFreeValues hk hy0 hind) hind
+
+omit [IsAlgClosed k] in
+/-- **Each value of the union base of `G'` is the value of a monomial** (Volume 9, Lemma 5.4.1, part 2, of the handbook). Let a monomial `ψ(u)` of value `1` have `u = 1`. Let `b ≠ 0` lie in `h(k(ψ(G)))`. Then `w(b) = w(ψ(u))` for some `u`. The element `b` lies in a level `h(k(y))`. The field `k(y)` is dense in `h(k(y))` (Lemma 4.5.1), and each nonzero element of `k(y)` has the value of a Laurent monomial in `y` (Lemma 4.3.5). -/
+theorem exists_valuation_root_eq (g : Fin r → Additive V.ValueGroupˣ)
+    (hS : IsT2Setting r k K Ω V W) (h1 : ∀ u : V.ValueGroupˣ, W.valuation (ψ u : Ω) = 1 → u = 1)
+    {b : Ω} (hb : b ∈ unionBase k W ψ) (hb0 : b ≠ 0) :
+    ∃ u : V.ValueGroupˣ, W.valuation (ψ u : Ω) = W.valuation b := by
+  obtain ⟨H, hbH⟩ := exists_mem_level_of_mem_unionBase g ψ hb
+  have hk : ∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1 := fun _ hc =>
+    valuation_algebraMap_eq_one_of_isT2Setting hS hc
+  obtain ⟨n, y, hfield, hy0, hind, hmon⟩ := exists_free_of_level (k := k) h1 H.2.2.2
+  obtain ⟨c, hc, hbc⟩ := T2Assembly.exists_valuation_sub_lt hS
+    (monomialField k (monomial ψ) H.1) hbH hb0
+  have hcb : W.valuation c = W.valuation b :=
+    Valuation.map_eq_of_sub_lt W.valuation (by rwa [Valuation.map_sub_swap])
+  have hc0 : c ≠ 0 := by
+    rintro rfl
+    rw [map_zero, eq_comm, Valuation.zero_iff] at hcb
+    exact hb0 hcb
+  rw [hfield] at hc
+  obtain ⟨m, hm⟩ :=
+    T1DominanceInputs.exists_valuation_eq_laurentMonomial_of_mem_adjoin hk hy0 hind hc hc0
+  obtain ⟨u, hu⟩ := hmon m
+  exact ⟨u, by rw [← hu, ← hm, hcb]⟩
+
+/-- **The step "the monomials" for the union base of `G'`** (Volume 9, Lemma 5.11.2, part 2, of the handbook, with Lemma 3.55.10, part 3, for the monomials `ψ`). Let `L'` be a finite extension of a level `B_H` in `Ω`. Then `Γ_{L'} ∩ Γ_B ⊆ Γ_{L' ∩ B}` for the union base `B` of `G'`. The proof is the proof of `Singularity.T2UnionMaximal.valueGroup_inf_le_level`, with `exists_valuation_root_eq` in place of the density of `K` in `K^h`. -/
+theorem valueGroup_inf_le_level_of_eq_one (hp : p.Prime) (hS : IsT2Setting r k K Ω V W)
+    (hd : IsMonomialData p V g x)
+    (h1 : ∀ u : V.ValueGroupˣ, W.valuation (ψ u : Ω) = 1 → u = 1)
+    {H : AddSubgroup (Additive V.ValueGroupˣ)} (hH : IsLevel g ⊤ H) (L' : Subfield Ω)
+    (hiL : (level k W ψ H).toSubfield ≤ L') (hfin : (level k W ψ H).toSubfield.relfinrank L' ≠ 0) :
+    valueGroup W L' ⊓ valueGroup W (unionBase k W ψ).toSubfield ≤
+      valueGroup W (L' ⊓ (unionBase k W ψ).toSubfield) := by
+  rintro a ⟨⟨z, hz, hza⟩, ⟨b, hb, hba⟩⟩
+  have hb0 : b ≠ 0 := by
+    rintro rfl
+    rw [map_zero] at hba
+    exact Units.ne_zero _ hba.symm
+  obtain ⟨u, hu⟩ := exists_valuation_root_eq g hS h1 hb hb0
+  -- A power of the monomial lies in the level.
+  obtain ⟨N, hN, hNu⟩ := (UnionBase.isUnionBasePair_of_valueGroup V hp hS.data.rationalRank_eq
+    hd.independent).primeToP (Additive.ofMul u) (AddSubgroup.mem_top _)
+  have hpow : (ψ u : Ω) ^ N ∈ L' := by
+    have h2 := monomial_mem_level (k := k) (W := W) ψ (hH.1 hNu)
+    rw [monomial_nsmul] at h2
+    exact hiL h2
+  -- The extension `L'` is henselian with residue field `k`.
+  set Bi := (level k W ψ H).toSubfield with hBi
+  have hfd := (relfinrank_ne_zero_iff hiL).mp hfin
+  have : HenselianLocalRing (W.comap (algebraMap Bi Ω)) := henselianLocalRing_level ψ H
+  set L'' : IntermediateField Bi Ω := Subfield.extendScalars hiL with hL''
+  have : FiniteDimensional Bi L'' := hfd
+  have : Algebra.IsAlgebraic Bi L'' := Algebra.IsAlgebraic.of_finite _ _
+  have hL : HenselianLocalRing (W.comap (algebraMap L'' Ω)) :=
+    henselianLocalRing_of_isAlgebraic (E := Bi) W
+  have : HenselianLocalRing (W.comap L'.subtype) := hL
+  obtain ⟨e⟩ := nonempty_ringEquiv_residueField_of_level_le (φ := ψ) hS H hiL
+  have : IsAlgClosed (IsLocalRing.ResidueField (W.comap L'.subtype)) := by
+    refine IsAlgClosed.of_exists_root (k := IsLocalRing.ResidueField (W.comap L'.subtype))
+      fun P _ hP => ?_
+    obtain ⟨t, ht⟩ := IsAlgClosed.exists_root (P.map e.symm.toRingHom)
+      (by rw [degree_map]; exact (degree_pos_of_irreducible hP).ne')
+    have h := congrArg e.toRingHom ht.eq_zero
+    rw [eval_map, hom_eval₂, map_zero] at h
+    rw [show e.toRingHom.comp e.symm.toRingHom = RingHom.id _ by ext; simp, eval₂_id] at h
+    exact ⟨_, h⟩
+  have : CharP (IsLocalRing.ResidueField (W.comap L'.subtype)) p :=
+    charP_of_injective_ringHom (f := e.toRingHom) e.injective p
+  have hroot : HasPrimeToPRoots W p L' := hasPrimeToPRoots_of_henselian hp.ne_one L'
+  have hu' : (ψ u : Ω) ∈ L' := hroot N hN _ hpow ⟨z, hz, by rw [hu, hba, hza]⟩
+  exact ⟨_, ⟨hu', mem_unionBase ψ u⟩, by rw [hu, hba]⟩
+
+/-- **The union base of `G'` is algebraically maximal** (Volume 9, Lemma 5.4.1, part 3, and Theorem 5.11.3, part 1, of the handbook, for the monomials `ψ`). Let `x` be monomial data, and let a monomial `ψ(u)` of value `1` have `u = 1`. Then the union base `h(k(ψ(G)))` is algebraically maximal in `Ω`. The proof is the proof of `Singularity.T2UnionMaximal.isAlgebraicallyMaximalIn_unionBase` (kernel K1) for `ψ`: the passage `Singularity.UnionLevels.isAlgebraicallyMaximalIn_of_directed` over the levels. -/
+theorem isAlgebraicallyMaximalIn_unionBase_of_eq_one (hp : p.Prime)
+    (hS : IsT2Setting r k K Ω V W) (hd : IsMonomialData p V g x)
+    (h1 : ∀ u : V.ValueGroupˣ, W.valuation (ψ u : Ω) = 1 → u = 1) :
+    IsAlgebraicallyMaximalIn (unionBase k W ψ) W.valuation := by
+  have h := isAlgebraicallyMaximalIn_of_directed (V := W)
+    (Bs := fun H : {H // IsLevel g ⊤ H} => (level k W ψ H.1).toSubfield)
+    (directed_level_toSubfield g ψ) (B := (unionBase k W ψ).toSubfield)
+    (fun H _ hz => level_le_unionBase ψ H.1 hz)
+    (fun z hz => exists_mem_level_of_mem_unionBase g ψ hz)
+    (fun H L' _ _ => residueOver_level hS H.1 L')
+    (fun H L' hiL hfin => valueGroup_inf_le_level_of_eq_one hp hS hd h1 H.2 L' hiL hfin)
+    (fun H => isAlgebraicallyMaximalIn_level_of_eq_one hp hS h1 H.2.2.2)
+  exact h
+
+end RootBase
+
 section Hypotheses
 
-/-- **The union base of `G'` is algebraically maximal** (Volume 9, Lemma 5.4.1, part 3 of the handbook, from Theorem 5.11.3 for the union base pair `(G', n₀⁻¹Γ)`). Let `p` be a prime, let `φ` be the monomials of Lemma 3.55.11, let `n₀ ≥ 1` be prime to `p`, and let `ψ` have `ψ(u) ^ n₀ = φ(u)` for each `u` in the value group `G` of `V`. Then the union base `h(k(ψ(G)))` of `G' = n₀⁻¹G` is algebraically maximal in `Ω`. For `n₀ = 1` this is `Singularity.T2Perturbation.UnionBaseMaximal` (kernel K1). -/
+/-- **The union base of `G'` is algebraically maximal** (Volume 9, Lemma 5.4.1, part 3 of the handbook, from Theorem 5.11.3 for the union base pair `(G', n₀⁻¹Γ)`). Let `p` be a prime, let `φ` be the monomials of Lemma 3.55.11, let `n₀ ≥ 1` be prime to `p`, and let `ψ` have `ψ(u) ^ n₀ = φ(u)` for each `u` in the value group `G` of `V`. Then the union base `h(k(ψ(G)))` of `G' = n₀⁻¹G` is algebraically maximal in `Ω`. For `n₀ = 1` this is `Singularity.T2Perturbation.UnionBaseMaximal` (kernel K1). This statement is proved (`rootBaseMaximal_holds`). -/
 def RootBaseMaximal (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
@@ -472,7 +638,7 @@ def DominanceAtValue (p r : ℕ) : Prop :=
           ∃ c ∈ L, ∃ f : (unionBase k W ψ)[X], aeval θ₀ f = (θ - c) ^ p - (θ - c) ∧
             IsLinearlyDominant W.valuation θ₀ (W.valuation y₀) (f.map (algebraMap _ Ω))
 
-/-- **The dominance off the values** (Volume 9, Theorem 5.3.8, for `λ ∉ G'`). This is `DominantRepresentative` for the instances where no `y₀` in the union base `B` of `G'` has as its value the greatest lower bound of the values `w(θ₀ - b)` with `b ∈ B`. This is a step of the reduction. `dominanceOffValue_of_cases` proves it from `RootBaseMaximal`, `CaseOneDichotomy` and `CaseTwoOffValue`. -/
+/-- **The dominance off the values** (Volume 9, Theorem 5.3.8, for `λ ∉ G'`). This is `DominantRepresentative` for the instances where no `y₀` in the union base `B` of `G'` has as its value the greatest lower bound of the values `w(θ₀ - b)` with `b ∈ B`. This is a step of the reduction. `dominanceOffValue_of_cases` proves it from `CaseOneDichotomy` and `CaseTwoOffValue`, with `rootBaseMaximal_holds`. -/
 def DominanceOffValue (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
@@ -547,11 +713,11 @@ section Reduction
 
 variable {p r : ℕ}
 
-/-- **The case `n₀ = 1`.** `RootBaseMaximal p r` for a prime `p` implies `Singularity.T2Perturbation.UnionBaseMaximal p r` (kernel K1): take `n₀ = 1` and `ψ = φ`. So `RootBaseMaximal` extends kernel K1 to the union base of `G' = n₀⁻¹G`. -/
-theorem unionBaseMaximal_of_rootBaseMaximal (h : RootBaseMaximal.{u} p r) (hp : p.Prime) :
-    T2Perturbation.UnionBaseMaximal.{u} p r := by
-  intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS g x φ hd hφ
-  exact h k K Ω V W hp hS g x φ 1 φ hd hφ one_pos (Nat.coprime_one_left p) fun u => pow_one _
+/-- **`RootBaseMaximal` holds** (Volume 9, Lemma 5.4.1, part 3, of the handbook). For each `p` and `r`, the union base of `G' = n₀⁻¹G` is algebraically maximal. A monomial `ψ(u)` of value `1` has `u = 1` (`eq_one_of_valuation_root_eq_one`), and `isAlgebraicallyMaximalIn_unionBase_of_eq_one` applies. -/
+theorem rootBaseMaximal_holds (p r : ℕ) : RootBaseMaximal.{u} p r := by
+  intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hp hS g x φ n₀ ψ hd hφ _ _ hψ
+  exact isAlgebraicallyMaximalIn_unionBase_of_eq_one hp hS hd
+    fun _ hu => eq_one_of_valuation_root_eq_one hS hφ hψ hu
 
 /-- **Proposition 5.4.9 from the dominant representative.** `DominantRepresentative p r` implies `Singularity.T2Assembly.DefectStep p r`. -/
 theorem defectStep_of_dominantRepresentative (h : DominantRepresentative.{u} p r) :
@@ -577,22 +743,21 @@ theorem dominantRepresentative_of_dominance (h₁ : DominanceAtValue.{u} p r)
   · push Not at h
     exact h₂ k K Ω V W hS g x φ n₀ ψ L θ₀ θ hd hφ hn₀ hcop hψ hC hD h
 
-/-- **The dominance off the values from the cases of Theorem 5.3.8.** `RootBaseMaximal p r`, `CaseOneDichotomy p r` and `CaseTwoOffValue p r` imply `DominanceOffValue p r`. -/
-theorem dominanceOffValue_of_cases (hM : RootBaseMaximal.{u} p r)
-    (h₁ : CaseOneDichotomy.{u} p r) (h₂ : CaseTwoOffValue.{u} p r) :
-    DominanceOffValue.{u} p r := by
+/-- **The dominance off the values from the cases of Theorem 5.3.8.** `CaseOneDichotomy p r` and `CaseTwoOffValue p r` imply `DominanceOffValue p r`. The algebraic maximality of the union base is `rootBaseMaximal_holds`. -/
+theorem dominanceOffValue_of_cases (h₁ : CaseOneDichotomy.{u} p r)
+    (h₂ : CaseTwoOffValue.{u} p r) : DominanceOffValue.{u} p r := by
   intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS g x φ n₀ ψ L θ₀ θ hd hφ hn₀ hcop hψ hC hD hoff
   exact exists_dominant_of_caseOne
-    (hM k K Ω V W (T1DefectStep.prime_of_isDefectStep hD) hS g x φ n₀ ψ hd hφ hn₀ hcop hψ) hC hD
+    (rootBaseMaximal_holds p r k K Ω V W (T1DefectStep.prime_of_isDefectStep hD) hS g x φ n₀ ψ
+      hd hφ hn₀ hcop hψ) hC hD
     hoff (h₂ k K Ω V W hS g x φ n₀ ψ L θ₀ θ hd hφ hn₀ hcop hψ hC hD hoff)
     (h₁ k K Ω V W hS g x φ n₀ ψ L θ₀ θ hd hφ hn₀ hcop hψ hC hD hoff)
 
-/-- **Proposition 5.4.9 from four named hypotheses** (Volume 9 of the handbook). `RootBaseMaximal p r` (Lemma 5.4.1, part 3), `DominanceAtValue p r` (Theorem 5.3.8 for `λ ∈ G'`), `CaseOneDichotomy p r` (Theorem 5.3.8, Case 1 with Theorem 5.3.7, for `λ ∉ G'`) and `CaseTwoOffValue p r` (Theorem 5.3.8, Case 2, for `λ ∉ G'`) imply the hypothesis `Singularity.T2Assembly.DefectStep p r` of the assembly of Target T2. Target T2 is not proved here. -/
-theorem defectStep_of_cases (hM : RootBaseMaximal.{u} p r) (hAt : DominanceAtValue.{u} p r)
-    (h₁ : CaseOneDichotomy.{u} p r) (h₂ : CaseTwoOffValue.{u} p r) :
-    T2Assembly.DefectStep.{u} p r :=
+/-- **Proposition 5.4.9 from three named hypotheses** (Volume 9 of the handbook). `DominanceAtValue p r` (Theorem 5.3.8 for `λ ∈ G'`), `CaseOneDichotomy p r` (Theorem 5.3.8, Case 1 with Theorem 5.3.7, for `λ ∉ G'`) and `CaseTwoOffValue p r` (Theorem 5.3.8, Case 2, for `λ ∉ G'`) imply the hypothesis `Singularity.T2Assembly.DefectStep p r` of the assembly of Target T2. The algebraic maximality of the union base of `G'` (Lemma 5.4.1, part 3) is proved here (`rootBaseMaximal_holds`). Target T2 is not proved here. -/
+theorem defectStep_of_cases (hAt : DominanceAtValue.{u} p r) (h₁ : CaseOneDichotomy.{u} p r)
+    (h₂ : CaseTwoOffValue.{u} p r) : T2Assembly.DefectStep.{u} p r :=
   defectStep_of_dominantRepresentative
-    (dominantRepresentative_of_dominance hAt (dominanceOffValue_of_cases hM h₁ h₂))
+    (dominantRepresentative_of_dominance hAt (dominanceOffValue_of_cases h₁ h₂))
 
 end Reduction
 
