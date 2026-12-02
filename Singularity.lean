@@ -335,6 +335,7 @@ import Singularity.Valuation.T1TieLink
 import Singularity.Valuation.T1TameBaseChange
 import Singularity.Valuation.InseparableStepChart
 import Singularity.Valuation.InseparableStepPoint
+import Singularity.Valuation.InseparableStepPointClean
 import Singularity.Valuation.InseparableStepWeierstrass
 import Singularity.Valuation.T1MonomialPBasis
 import Singularity.Valuation.T1ComponentDistance
@@ -537,3 +538,4 @@ import Singularity.Valuation.T1EtaleLift
 import Singularity.Valuation.T1RationalChart
 import Singularity.Valuation.T1LocalUniformization
 import Singularity.Valuation.T1DescentAssembly
+import Singularity.Valuation.OpenCasePatchFund4
