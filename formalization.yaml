@@ -5065,6 +5065,50 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Theorem 3.1.8 of the handbook, part 2, Steps 3 and 4. Two components with contact 1 have strict transforms that do not meet over the center in the chart.'
+    - name: Singularity.blowupChartToAway
+      kind: definition
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, Step 1. The map from the chart R[T]/(uT - v) to R[1/u] that sends t to v/u.'
+    - name: Singularity.blowupChartToAway_of
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, Step 1. The map from the chart to R[1/u] is the identity on R.'
+    - name: Singularity.blowupChartToAway_root
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, Step 1. The map from the chart to R[1/u] sends t to v/u.'
+    - name: Singularity.blowupChart_exists_pow_mul_eq_of
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, Step 1. Each element of the chart times a power of u is in the image of R.'
+    - name: Singularity.blowupChart_isLocalization_away
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, Step 1. The ring R[1/u] is the localization of the chart at u.'
+    - name: Singularity.blowupChartAwayEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, Step 1. Inverting u in the chart gives R[1/u] as an R-algebra.'
+    - name: Singularity.blowupChartAwayEquiv_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, Step 1. The isomorphism extends the map from the chart to R[1/u].'
+    - name: Singularity.blowupChartAwayEquiv_root
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, Step 1. The isomorphism sends t to v/u.'
+    - name: Singularity.idealChart_isLocalization_away
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.2 of the handbook, part 2 on one chart. The ring R[1/f] is the localization of the chart R[I/f] at f.'
+    - name: Singularity.idealChartAwayEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 4, Theorem 1.1.2 of the handbook, part 2 on one chart. Inverting f in the chart R[I/f] gives R[1/f] as an R-algebra.'
+    - name: Singularity.idealChartAwayEquiv_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.2 of the handbook, part 2 on one chart. The isomorphism extends the inclusion of the chart in R[1/f].'
     - name: Singularity.sum_map_pred_eq_zero
       kind: theorem
       status: proved
@@ -5325,6 +5369,42 @@ status:
       kind: definition
       status: proved
       note: 'Volume 8, Proposition 2.4.3 of the handbook, the charts. For x one of u, v, t1, t2 the degree 0 part of the localization of the Rees algebra at x t is isomorphic to the chart P[I/x].'
+    - name: Singularity.Algebra.idealChartDiv
+      kind: definition
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. The element g/f of the chart A[I/f] for g in I.'
+    - name: Singularity.Algebra.coe_idealChartDiv
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. The element g/f of the chart is g/f in the localization at f.'
+    - name: Singularity.Algebra.reesAwayEquivIdealChart_isLocalizationElem
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. The chart isomorphism sends (g t)/(f t) to g/f.'
+    - name: Singularity.Algebra.idealChartAwayDivEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. Localizing the chart A[I/f] at g/f is localizing the degree 0 part at (g t)/(f t).'
+    - name: Singularity.Algebra.idealChartAwayDivEquiv_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. This isomorphism is compatible with the maps from A.'
+    - name: Singularity.Algebra.reesAwayLocEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. The degree 0 part at (f t)(g t) is the localization of the degree 0 part at f t at (g t)/(f t).'
+    - name: Singularity.Algebra.reesAwayLocEquiv_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. This isomorphism extends the map of Mathlib between the degree 0 parts.'
+    - name: Singularity.Algebra.idealChartOverlapEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. The charts A[I/f] and A[I/g] agree on their overlap as rings.'
+    - name: Singularity.Algebra.idealChartOverlapEquiv_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. The overlap isomorphism is compatible with the maps from A.'
     - name: Singularity.Scheme.exists_isCenter_of_isCenterAlong
       kind: theorem
       status: proved
