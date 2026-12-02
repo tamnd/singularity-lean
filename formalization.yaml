@@ -12199,3 +12199,71 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 4.4.4 of the handbook, the instances off the values. BaseAlgebraicallyMaximal, CaseOneDichotomy and CaseTwoOffValue give T1DefectStep.DominanceOffValue. The three hypotheses are not proved, and Target T1 is not proved.'
+    - name: Singularity.exists_valuation_sub_lt_of_forall_le
+      kind: theorem
+      status: proved
+      note: 'Part of the kernel of Target T2 (K2, issue #580), Volume IX, Proposition 4.2.41 (1) of the handbook. If the distance of t from K is not attained and alpha has a best approximation in K, then some b in K has w(t - b) < w(t - alpha). Target T2 is not proved.'
+    - name: Singularity.exists_valuation_sub_lt_of_isAlgebraic_of_bestApprox
+      kind: theorem
+      status: proved
+      note: 'K2 of Target T2 over a base in which each algebraic element has a best approximation. Each element algebraic over K is farther from t than some element of K.'
+    - name: Singularity.transcendental_of_bestApprox
+      kind: theorem
+      status: proved
+      note: 'Under the hypotheses of K2 over a defectless base, t is transcendental over K.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'K2 of Target T2 for a limit t of a pseudo Cauchy sequence c of transcendental type. For each alpha algebraic over K there is n with w(t - c n) < w(t - alpha).'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_valuation_sub_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'K2 of Target T2 for a limit of transcendental type, with an element b of K in place of c n.'
+    - name: Singularity.ImmediateOver.exists_valuation_sub_lt_iff_taylorMax
+      kind: theorem
+      status: proved
+      note: 'Part of the kernel of Target T2 (K3, issue #580), Volume IX, Lemma 4.2.26 of the handbook, over a general immediate base of rank one with best approximations. The distance of f(t) is the minimum of beta_j + j lambda, in cut form. Target T2 is not proved.'
+    - name: Singularity.ImmediateOver.exists_valuation_sub_lt_valuation_sub_of_bestApprox
+      kind: theorem
+      status: proved
+      note: 'K3 of Target T2: under the same hypotheses the distance of f(t) from K is not attained.'
+    - name: Singularity.ImmediateOver.exists_dominant_index_of_bestApprox
+      kind: theorem
+      status: proved
+      note: 'K3 of Target T2: under the same hypotheses there is a strictly dominant Taylor index k near the endpoint, and w(f(t) - f(a)) is the term of index k.'
+    - name: Singularity.isAlgebraic_of_pow_sub_self_eq
+      kind: theorem
+      status: proved
+      note: 'A root of X^p - X - a with a in K is algebraic over K.'
+    - name: Singularity.valuation_sub_artinSchreier_eq_pow
+      kind: theorem
+      status: proved
+      note: 'If theta^p - theta = g and w(theta - b) > 1, then w(g - (b^p - b)) = w(theta - b)^p.'
+    - name: Singularity.exists_valuation_pow_lt_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'The reverse inequality of K4 of Target T2. For each a in K some b in K has w(theta - b)^p < w(g - a). K2 for theta is a hypothesis.'
+    - name: Singularity.exists_valuation_sub_lt_iff_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Part of the kernel of Target T2 (K4, issue #580), Volume IX, Lemma 4.2.34 of the handbook, for g = theta^p - theta outside the base. dist(g, K) = p dist(theta, K) in cut form. K2 for theta and the roots of X^p - X - a are hypotheses. Target T2 is not proved.'
+    - name: Singularity.one_lt_valuation_sub_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'K4 of Target T2: under the same hypotheses w(g - a) > 1 for each a in K, so the distance of g is finite and at most 0.'
+    - name: Singularity.exists_valuation_sub_artinSchreier_lt
+      kind: theorem
+      status: proved
+      note: 'K4 of Target T2: under the same hypotheses the distance of g from K is not attained.'
+    - name: Singularity.one_lt_valuation_sub_of_artinSchreierClosed
+      kind: theorem
+      status: proved
+      note: 'If theta^p - theta = g with g in an intermediate field N in which each element of value at most 1 is in the image of the Artin-Schreier map, and theta is not in N, then w(theta - b) > 1 for each b in K.'
+    - name: Singularity.exists_valuation_sub_lt_iff_artinSchreier_of_bestApprox
+      kind: theorem
+      status: proved
+      note: 'Lemma B of the research notes on T2 (K4 over a defectless base). dist(theta, K) = (1/p) dist(g, K), in cut form, with best approximations, a non-attained distance of theta and an Artin-Schreier closed intermediate field N as hypotheses.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_iff_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'K4 of Target T2 for a limit theta of a pseudo Cauchy sequence of transcendental type. dist(g, K) = p dist(theta, K) in cut form.'
