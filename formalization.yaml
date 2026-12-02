@@ -8515,6 +8515,7 @@ status:
     - name: Singularity.IsHenselizationIn
       kind: definition
       status: proved
+      note: 'Part of the proof of Target T1 (input I1, as a hypothesis). The universal property of the henselization H of F inside Omega: F <= H, H is henselian, and H is in each henselian field that contains F. The henselization is constructed in Singularity.henselization.'
       note: 'Part of the proof of Target T1 (input I1, as a hypothesis). The universal property of the henselization H of F inside Omega: F <= H, H is henselian, and H is in each henselian field that contains F. The henselization is not constructed.'
     - name: Singularity.IsHenselizationIn.unique
       kind: theorem
@@ -8551,11 +8552,116 @@ status:
     - name: Singularity.eq_of_isHenselianIn_sup_of_dominantIndex_one
       kind: theorem
       status: proved
+      note: 'Part of the proof of Target T1 (kernel 14). If moreover N(theta) is henselian, then N(theta) is the henselization of K(theta). Singularity.sup_eq_of_dominantIndex_one removes this hypothesis.'
       note: 'Part of the proof of Target T1 (kernel 14). If moreover N(theta) is henselian, then N(theta) is the henselization of K(theta). That a finite extension of a henselian field is henselian is not proved.'
     - name: Singularity.eq_of_isHenselianIn_sup_of_artinSchreier
       kind: theorem
       status: proved
       note: 'The Artin-Schreier case theta ^ p - theta = f(t) of the swap.'
+    - name: Singularity.valuation_eq_of_isConjRoot_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (Level 3). Over a henselian subfield E of an algebraically closed field Omega, conjugate elements x and x'' that are integral over E have the same value. They need not be separable.'
+    - name: Singularity.henselianLocalRing_of_valuation_lt_one
+      kind: theorem
+      status: proved
+      note: 'Hensel''s lemma from the invariance of the valuation: if w(x - c) < 1 implies w(x'' - c) < 1 for each x separable over E, each conjugate x'' of x over E and each c in E, then the valuation ring of E is henselian.'
+    - name: Singularity.henselianLocalRing_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (Level 3). An algebraic extension F of a henselian subfield E of an algebraically closed field Omega is henselian.'
+    - name: Singularity.isHenselianIn_restrictScalars_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'An algebraic extension of a henselian intermediate field N of Omega/K is henselian.'
+    - name: Singularity.isHenselianIn_sup_adjoin
+      kind: theorem
+      status: proved
+      note: 'If N is henselian and theta is algebraic over N, then N(theta) is henselian.'
+    - name: Singularity.isAlgebraic_of_aeval_eq_mem
+      kind: theorem
+      status: proved
+      note: 'If P in K[X] is not constant and P(theta) is in N, then theta is algebraic over N.'
+    - name: Singularity.natDegree_X_pow_sub_X
+      kind: theorem
+      status: proved
+      note: 'The degree of X ^ p - X is p for p >= 2.'
+    - name: Singularity.isHenselianIn_sup_of_aeval_eq
+      kind: theorem
+      status: proved
+      note: 'If N is a henselization of K(t), P is not constant and P(theta) = f(t), then N(theta) is henselian.'
+    - name: Singularity.sup_eq_of_dominantIndex_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (kernel 14). If P(theta) = f(t) with P not constant and strict linear dominance holds, then N(theta) is the henselization of K(theta), with N the henselization of K(t). No hypothesis that N(theta) is henselian.'
+    - name: Singularity.sup_eq_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'The Artin-Schreier case theta ^ p - theta = f(t), p >= 2, of the swap, without the hypothesis that N(theta) is henselian.'
+    - name: Singularity.mem_decompositionSubgroup_iff
+      kind: theorem
+      status: proved
+      note: 'An automorphism s is in the decomposition group of V if and only if s y is in V exactly when y is in V.'
+    - name: Singularity.mem_decompositionSubgroup_of_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'An automorphism that keeps the values of all elements is in the decomposition group.'
+    - name: Singularity.isClosed_decompositionSubgroup
+      kind: theorem
+      status: proved
+      note: 'The decomposition group of a valuation subring is closed in the Krull topology.'
+    - name: Singularity.sepDecompositionSubgroup
+      kind: definition
+      status: proved
+      note: 'The decomposition group of W in the Galois group of the separable closure of F in Omega.'
+    - name: Singularity.henselizationOver
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1 (input I1). The henselization of F in Omega: the fixed field of the decomposition group of W in the separable closure of F in Omega.'
+    - name: Singularity.henselizationOver_le_separableClosure
+      kind: theorem
+      status: proved
+      note: 'The henselization is in the separable closure.'
+    - name: Singularity.valuation_derivative_eval_eq_one
+      kind: theorem
+      status: proved
+      note: 'If G has coefficients in W, x and y are in W, w(x - y) < 1 and w(G''(y)) = 1, then w(G''(x)) = 1.'
+    - name: Singularity.henselianLocalRing_henselizationOver
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (input I1). With Omega algebraically closed, the henselization is henselian.'
+    - name: Singularity.henselianLocalRing_comap_comap
+      kind: theorem
+      status: proved
+      note: 'If S contains each element of Omega separable over S and E is henselian, then the intersection of E and S is henselian.'
+    - name: Singularity.henselizationOver_le
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (input I1). With Omega algebraically closed, the henselization is in each henselian intermediate field.'
+    - name: Singularity.henselization
+      kind: definition
+      status: proved
+      note: 'The henselization of an intermediate field F of Omega/K for the valuation w, as an intermediate field of Omega/K.'
+    - name: Singularity.isHenselizationIn_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (input I1). With Omega algebraically closed, henselization w F is a henselization of F in the sense of IsHenselizationIn.'
+    - name: Singularity.exists_isHenselizationIn
+      kind: theorem
+      status: proved
+      note: 'Each intermediate field of Omega/K has a henselization in Omega.'
+    - name: Singularity.henselization_eq_iff
+      kind: theorem
+      status: proved
+      note: 'H is a henselization of F if and only if H = henselization w F.'
+    - name: Singularity.henselization_sup_eq_of_dominantIndex_one
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 (kernel 14). If P(theta) = f(t) with P not constant and strict linear dominance holds, then K(t)^h(theta) = K(theta)^h for the constructed henselizations.'
+    - name: Singularity.henselization_sup_eq_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'The Artin-Schreier case of the swap for the constructed henselizations.'
     - name: Singularity.valuation_apply_le_mul_valuation_sub
       kind: theorem
       status: proved
