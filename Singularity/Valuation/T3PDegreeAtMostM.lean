@@ -60,6 +60,7 @@ theorem isPIndependent_of_subset {K : Type*} [Field K] [CharP K p] {B T : Finset
   exact hB t (hTB ht) (IntermediateField.adjoin.mono _ _ _
     (Finset.coe_subset.mpr (Finset.erase_subset_erase t hTB)) hmem)
 
+omit hp in
 /-- **The `p`-monomials of an image.** Let `f : K →+* K'` and let `B` be a finite set in `K`. If the `p`-monomials of `f B` are linearly independent over a ring `R`, then so are the images under `f` of the `p`-monomials of `B`. -/
 theorem linearIndependent_map_pMonomial {K K' R : Type*} [Field K] [Field K'] [Semiring R]
     [Module R K'] [DecidableEq K'] (f : K →+* K') (B : Finset K)
@@ -77,7 +78,7 @@ theorem linearIndependent_map_pMonomial {K K' R : Type*} [Field K] [Field K'] [S
   have heq : (fun α => f (pMonomial (p := p) B α)) = pMonomial (p := p) (B.image f) ∘ E := by
     funext α
     simp only [Function.comp_apply, pMonomial, map_prod, map_pow, E]
-    exact Fintype.prod_equiv e _ _ fun x => by simp [e]
+    exact Fintype.prod_equiv e _ _ fun x => by simp [e]; rfl
   rw [heq]
   exact h.comp E hE
 
@@ -100,7 +101,8 @@ theorem linearIndependent_of_inclusion {p : ℕ} {L N : Subfield Ω} (h : L ≤ 
     exact h2
   · have h2 := congrArg (fun x : L => (x : Ω)) hsum
     apply Subtype.ext
-    simpa using h2
+    simp at h2 ⊢
+    exact h2
 
 /-- **The perfect closure of `M` in `Ω`.** The set of the `x ∈ Ω` with `x ^ p ^ n ∈ M` for some `n`. In the handbook it is the field `M^{1/p^∞}`. -/
 def rootSet (M : Subfield Ω) (p : ℕ) : Set Ω :=
@@ -134,8 +136,8 @@ variable [(Valued.v : Valuation Ω ℝ≥0).IsNontrivial]
 /-- **The closure in terms of the valuation.** A point `x` is in the closure of a set `s` if and only if for each `ε > 0` some `y ∈ s` has `v (x - y) < ε`. -/
 theorem mem_closure_iff_valuation {s : Set Ω} {x : Ω} :
     x ∈ closure s ↔ ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ s, Valued.v (x - y) < ε := by
-  letI := rankOne (Valued.v : Valuation Ω ℝ≥0)
-  letI := Valued.toNormedField Ω ℝ≥0
+  let := rankOne (Valued.v : Valuation Ω ℝ≥0)
+  let := Valued.toNormedField Ω ℝ≥0
   refine Metric.mem_closure_iff.trans ⟨fun h ε hε => ?_, fun h ε hε => ?_⟩
   · obtain ⟨y, hy, hd⟩ := h ε (by exact_mod_cast hε)
     refine ⟨y, hy, ?_⟩
@@ -156,8 +158,8 @@ noncomputable def subfieldValued (N : Subfield Ω) : Valued N ℝ≥0 :=
 /-- **The valuation of a subfield.** The valuation of `subfieldValued N` is the valuation of `Ω`. -/
 theorem subfieldValued_v (N : Subfield Ω) (x : N) :
     (subfieldValued N).v x = Valued.v (x : Ω) := by
-  letI := rankOne (Valued.v : Valuation Ω ℝ≥0)
-  letI := Valued.toNormedField Ω ℝ≥0
+  let := rankOne (Valued.v : Valuation Ω ℝ≥0)
+  let := Valued.toNormedField Ω ℝ≥0
   apply NNReal.eq
   exact norm_eq (x : Ω)
 
@@ -183,10 +185,10 @@ theorem not_linearIndependent_of_mem_closure {M N : Subfield Ω} (hMN : M ≤ N)
     {u : Ω} (huN : u ∈ N) (huM : u ∉ M) (hu : u ∈ closure (rootSet M p)) :
     ¬ LinearIndependent (pthPowers N p) w := by
   intro hw
-  letI := subfieldValued N
-  haveI : (Valued.v : Valuation N ℝ≥0).IsNontrivial :=
+  let := subfieldValued N
+  have : (Valued.v : Valuation N ℝ≥0).IsNontrivial :=
     isNontrivial_subfieldValued (let ⟨x, hx, h⟩ := hMv; ⟨x, hMN hx, h⟩)
-  haveI : CompleteSpace N := hN.completeSpace_coe
+  have : CompleteSpace N := hN.completeSpace_coe
   have hv : ∀ x : N, Valued.v x = Valued.v (x : Ω) := subfieldValued_v N
   obtain ⟨C, hC⟩ := exists_valuation_sub_pow_le (p := p) hw hw₀ {x : N | (x : Ω) ∈ M} (by
     intro c hc
@@ -195,7 +197,7 @@ theorem not_linearIndependent_of_mem_closure {M N : Subfield Ω} (hMN : M ≤ N)
     rw [hcm]
     simp)
   set C' : ℝ≥0 := C + 1 with hC'
-  have hC1 : 1 ≤ C' := le_add_of_nonneg_left (zero_le _)
+  have hC1 : 1 ≤ C' := le_add_of_nonneg_left zero_le
   have hC0 : 0 < C' := zero_lt_one.trans_le hC1
   -- One step: compare `y` with an element of `M`.
   have step : ∀ c ∈ M, ∀ y ∈ N, ∃ m ∈ M, Valued.v (y - m) ^ p ≤ C' * Valued.v (y ^ p - c) := by
@@ -209,9 +211,9 @@ theorem not_linearIndependent_of_mem_closure {M N : Subfield Ω} (hMN : M ≤ N)
       ring
     rw [← map_pow, e1]
     refine (Valuation.map_add _ _ _).trans (max_le ?_ ?_)
-    · exact le_mul_of_one_le_left (zero_le _) hC1
+    · exact le_mul_of_one_le_left zero_le hC1
     · rw [Valuation.map_sub_swap _ c (y ^ p)] at h
-      exact h.trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (zero_le _)) (zero_le _))
+      exact h.trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le) zero_le)
   -- The induction on `n`.
   have ind : ∀ n : ℕ, ∀ c ∈ M, ∃ m ∈ M,
       Valued.v (u - m) ^ p ^ n ≤ C' ^ (p ^ n - 1) * Valued.v (u ^ p ^ n - c) := by
@@ -235,17 +237,17 @@ theorem not_linearIndependent_of_mem_closure {M N : Subfield Ω} (hMN : M ≤ N)
         omega
       calc Valued.v (u - m) ^ p ^ (n + 1) = (Valued.v (u - m) ^ p ^ n) ^ p := by
             rw [pow_succ, pow_mul]
-        _ ≤ (C' ^ (p ^ n - 1) * Valued.v (u ^ p ^ n - m₁)) ^ p := pow_le_pow_left₀ (zero_le _) h p
+        _ ≤ (C' ^ (p ^ n - 1) * Valued.v (u ^ p ^ n - m₁)) ^ p := pow_le_pow_left₀ zero_le h p
         _ = C' ^ ((p ^ n - 1) * p) * Valued.v (u ^ p ^ n - m₁) ^ p := by rw [mul_pow, pow_mul]
         _ ≤ C' ^ ((p ^ n - 1) * p) * (C' * Valued.v ((u ^ p ^ n) ^ p - c)) :=
-            mul_le_mul_left' h₁ _
+            mul_le_mul_right h₁ _
         _ = C' ^ ((p ^ n - 1) * p + 1) * Valued.v (u ^ p ^ (n + 1) - c) := by
             rw [← pow_mul, ← pow_succ, pow_succ C' ((p ^ n - 1) * p), mul_assoc]
         _ ≤ C' ^ (p ^ (n + 1) - 1) * Valued.v (u ^ p ^ (n + 1) - c) :=
-            mul_le_mul_right' (pow_le_pow_right₀ hC1 hexp) _
+            mul_le_mul_left (pow_le_pow_right₀ hC1 hexp) _
   -- So `u` is in the closure of `M`.
   apply huM
-  rw [← hM.closure_eq, mem_closure_iff_valuation]
+  rw [← SetLike.mem_coe, ← hM.closure_eq, mem_closure_iff_valuation]
   rw [mem_closure_iff_valuation] at hu
   intro ε hε
   obtain ⟨a, ⟨n, han⟩, hua⟩ := hu (ε / C') (div_pos hε hC0)
@@ -256,9 +258,9 @@ theorem not_linearIndependent_of_mem_closure {M N : Subfield Ω} (hMN : M ≤ N)
     calc Valued.v (u - m) ^ p ^ n ≤ C' ^ (p ^ n - 1) * Valued.v (u ^ p ^ n - a ^ p ^ n) := h
       _ = C' ^ (p ^ n - 1) * Valued.v (u - a) ^ p ^ n := by rw [← sub_pow_char_pow, map_pow]
       _ ≤ C' ^ p ^ n * Valued.v (u - a) ^ p ^ n :=
-          mul_le_mul_right' (pow_le_pow_right₀ hC1 (Nat.sub_le _ _)) _
+          mul_le_mul_left (pow_le_pow_right₀ hC1 (Nat.sub_le _ _)) _
       _ = (C' * Valued.v (u - a)) ^ p ^ n := (mul_pow _ _ _).symm
-  have h3 : Valued.v (u - m) ≤ C' * Valued.v (u - a) := le_of_pow_le_pow_left₀ hpn (zero_le _) h2
+  have h3 : Valued.v (u - m) ≤ C' * Valued.v (u - a) := le_of_pow_le_pow_left₀ hpn zero_le h2
   calc Valued.v (u - m) ≤ C' * Valued.v (u - a) := h3
     _ < C' * (ε / C') := mul_lt_mul_of_pos_left hua hC0
     _ = ε := mul_div_cancel₀ ε hC0.ne'
@@ -295,18 +297,18 @@ theorem pDegree_adjoinClosure_le {L : Subfield Ω} (hL : IsClosed (L : Set Ω))
       calc c = ((⟨c, hc⟩ : L) : Ω) := rfl
         _ = ((∑ α, g α • pMonomial (p := p) b α : L) : Ω) := by rw [hg]
         _ = ∑ α, (r α : Ω) ^ p * ((f (pMonomial (p := p) b α) : L') : Ω) := by
-          rw [Subfield.coe_sum]
+          rw [AddSubmonoidClass.coe_finsetSum]
           refine Finset.sum_congr rfl fun α _ => ?_
           have e : ((g α • pMonomial (p := p) b α : L) : Ω) =
-              ((g α : L) : Ω) * (pMonomial (p := p) b α : Ω) := rfl
+              ((g α : L) : Ω) * ((pMonomial (p := p) b α : L) : Ω) := rfl
           rw [e, ← hr α]
           push_cast
           rfl
   -- The `p`-monomials of `b ∪ {u}` span `L'` over `L'^p`.
-  letI := subfieldValued L'
-  haveI : (Valued.v : Valuation L' ℝ≥0).IsNontrivial :=
+  let := subfieldValued L'
+  have : (Valued.v : Valuation L' ℝ≥0).IsNontrivial :=
     isNontrivial_subfieldValued (let ⟨x, hx, h⟩ := hLv; ⟨x, hLL' hx, h⟩)
-  haveI : CompleteSpace L' := hL'c.completeSpace_coe
+  have : CompleteSpace L' := hL'c.completeSpace_coe
   set u' : L' := ⟨u, huL'⟩ with hu'
   set B' : Finset L' := insert u' (b.image f) with hB'
   have hspan : Submodule.span (pthPowers L' p) (Set.range (pMonomial (p := p) B')) = ⊤ := by
@@ -377,7 +379,7 @@ theorem pDegree_adjoinClosure_le {L : Subfield Ω} (hL : IsClosed (L : Set Ω))
   rw [hdeg, pDegree_eq_of_isPBasis hb]
   refine Nat.pow_le_pow_right hp.out.pos ?_
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hcardB' : B'.card ≤ b.card + 1 :=
     (Finset.card_insert_le _ _).trans (Nat.add_le_add_right Finset.card_image_le 1)
   have hCB' : C = B' := Finset.eq_of_subset_of_card_le hCB (by omega)
@@ -402,7 +404,7 @@ theorem exists_le_of_finset {M N : Subfield Ω} (hMN : M ≤ N)
     · refine ⟨L, hML, hLN, hL, ?_, hLfin, hLdeg⟩
       rw [Finset.coe_insert]
       exact Set.insert_subset huL hSL
-    · haveI := hLfin
+    · have := hLfin
       have hu : u ∈ closure (rootSet L p) := closure_mono (rootSet_mono hML) (hNP hS.1)
       obtain ⟨hfin, hdeg⟩ :=
         pDegree_adjoinClosure_le hL (let ⟨x, hx, h⟩ := hMv; ⟨x, hML hx, h⟩) huL hu
@@ -426,7 +428,7 @@ theorem finiteDimensional_and_pDegree_le {M N : Subfield Ω} (hMN : M ≤ N)
         intro x hx
         obtain ⟨y, -, rfl⟩ := Finset.mem_image.mp hx
         exact y.2)
-    haveI := hLfin
+    have := hLfin
     let g : s → L := fun i => ⟨((i : N) : Ω), hsL (Finset.mem_image_of_mem _ i.2)⟩
     have hg : LinearIndependent (pthPowers L p) g := linearIndependent_of_inclusion hLN hs
     have h1 := hg.fintype_card_le_finrank
@@ -434,7 +436,7 @@ theorem finiteDimensional_and_pDegree_le {M N : Subfield Ω} (hMN : M ≤ N)
     exact h1.trans hLdeg
   have hrank := rank_le H
   have hfin : FiniteDimensional (pthPowers N p) N :=
-    Module.rank_lt_aleph0_iff.mp (hrank.trans_lt (Cardinal.nat_lt_aleph0 _))
+    Module.rank_lt_aleph0_iff.mp (hrank.trans_lt Cardinal.natCast_lt_aleph0)
   exact ⟨hfin, finrank_le_of_rank_le hrank⟩
 
 end Subfield
