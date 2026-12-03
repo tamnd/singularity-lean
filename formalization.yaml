@@ -13634,6 +13634,22 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.21, parts 1 and 2 (Lemma 6.9.11), of the handbook, for z admissible with t. [E_{n+1} : E_n^p] = p ^ m, [E_n : E_{n+1}] = p, [E_n : E_n^p] = p ^ (m + 1), t ^ p ^ n is not in E_{n+1}, E_n = E_{n+1}(t ^ p ^ n) and E_n = E_n^p(z, t ^ p ^ n)."
+    - name: Singularity.T3PDegreeAtMostM.subfieldValued
+      kind: definition
+      status: proved
+      note: "A subfield of a valued field with values in the nonnegative reals is a valued field, with the restricted valuation and the topology of a subspace."
+    - name: Singularity.T3PDegreeAtMostM.not_linearIndependent_of_mem_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.8 (Lemma 6.8.5), of the handbook, in a stronger form. If u is in N, not in M, and in the closure of the perfect closure of M, then a family in M with M = M^p(b) is not p-independent in N."
+    - name: Singularity.T3PDegreeAtMostM.pDegree_adjoinClosure_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.2.9 (Theorem 6.8.6), of the handbook, the step of the proof. If u is not in the closed field L and is in the closure of the perfect closure of L, then the closure of L(u) has a p-degree at most that of L."
+    - name: Singularity.T3PDegreeAtMostM.finiteDimensional_and_pDegree_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.2.9 (Theorem 6.8.6), of the handbook. A closed field N between M and the completion of the perfect closure of M has a finite p-degree, at most the p-degree of M."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
