@@ -1528,6 +1528,58 @@ status:
       kind: theorem
       status: proved
       note: 'Volume VI, Proposition 2.2.1 of the handbook. Over a perfect field of characteristic p the shift of z prime gives a clean equation z prime ^ p + g prime + phi ^ p with order at most 2 m - p.'
+    - name: Singularity.exists_add_pow_eq_seriesPCleanPart
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 2.3.7 of the handbook. For a Frobenius projection of a ring of characteristic exponent p, each power series g has a phi with g + phi ^ q equal to the clean part of g.'
+    - name: Singularity.exists_isSeriesPClean_add_pow
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 2.3.7 of the handbook. For a Frobenius projection, some g + phi ^ q is clean for the projection.'
+    - name: Singularity.exists_frobeniusProjection_isSeriesPClean_add_pow
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 2.3.7 of the handbook. Over each field of characteristic exponent p there is a Frobenius projection for which some g + phi ^ q is clean.'
+    - name: Singularity.FrobeniusProjection.nonempty
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 2.3.7 of the handbook. Each field of characteristic exponent p has a Frobenius projection for each q = p ^ e.'
+    - name: Singularity.isSeriesPClean_ofPBasis_iff
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 2.3.7 of the handbook. For the projection of a finite p-basis, g is clean if and only if each coefficient at an exponent in p N ^ n has no component on the monomial 1.'
+    - name: Singularity.exists_isSeriesPClean_ofPBasis_add_pow
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 2.3.7 of the handbook. For the projection of a finite p-basis, some g + phi ^ p is clean.'
+    - name: Singularity.exists_taylor_X_pow_add_C_eq_seriesPCleanPart
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 2.3.7 of the handbook. The shift z to z + phi sends z ^ p + g to z ^ p + g prime with g prime the clean part of g for the projection.'
+    - name: Singularity.pow_eq_zero_of_isSeriesPClean
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 2.3.7 of the handbook. If g and g + h ^ q are both clean for the projection, then h ^ q = 0.'
+    - name: Singularity.add_pow_eq_of_isSeriesPClean
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 2.3.7 of the handbook. Two clean series of the form g + h ^ q are equal.'
+    - name: Singularity.order_add_pow_le_of_isSeriesPClean
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 2.3.7 of the handbook. If g is clean for the projection, then g + h ^ q has order at most the order of g.'
+    - name: Singularity.isGreatest_order_add_pow
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 2.3.7 of the handbook. The order of the clean part of g is the largest order of a series g + h ^ q.'
+    - name: Singularity.seriesPCleanPart_ofPerfect
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 2.3.7 of the handbook. Over a perfect ring the clean part for the identity projection is seriesCleanPart of the file Clean.'
+    - name: Singularity.exists_isSeriesPClean_seriesPointTransform_add_pow
+      kind: theorem
+      status: proved
+      note: 'Volume VI, Theorem 2.3.7 of the handbook. Over each field one cleaning step at a rational point gives a series that is clean for the projection with order at most 2 m - q, if g is clean in the strong sense.'
     - name: Singularity.order_map_of_injective
       kind: theorem
       status: proved
