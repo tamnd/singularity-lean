@@ -7184,6 +7184,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 8, Proposition 1.2.3 of the handbook. Each integral curve over a field has a regular alteration, in each characteristic.'
+    - name: Singularity.morphismRestrict_of_isPullback
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Section 2.3 of the handbook (step B3.3 of tamnd/singularity#9). A property stable under base change passes from the restriction of a morphism over an open set to the restriction of its base change.'
+    - name: Singularity.IsAlteration.pullback_fst
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Section 2.3 of the handbook (step B3.3 of tamnd/singularity#9). The base change of an alteration along a dominant morphism is an alteration if the two schemes are integral.'
+    - name: Singularity.range_pullback_section
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Section 2.3 of the handbook (step B3.3 of tamnd/singularity#9). The image of a pulled back section is the preimage of the image of the section.'
+    - name: Singularity.SituationAResolution
+      kind: statement
+      status: known
+      note: 'Volume 8, Section 2.4 of the handbook, Situation A. A stable pointed curve over a regular base with a divisor with strict normal crossings, smooth outside the divisor, has a solution of the theorem of de Jong for its marked set. It follows from the theorem of de Jong. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.StableFibration
+      kind: structure
+      status: known
+      note: 'Volume 8, Section 2.3, Steps 1 to 6, and Proposition 2.4.2 of the handbook. The reduction data of the induction: a stable pointed curve over a variety of one less dimension, with an alteration to X, and Lemmas 2.3.2 and 2.3.5 for these data. The package does not construct a term.'
+    - name: Singularity.StableFibration.deJongSolution
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Section 2.3 of the handbook (step B3.3 of tamnd/singularity#9). The induction step: the theorem of de Jong for the base and Situation A give the theorem of de Jong for X.'
+    - name: Singularity.deJongSolution_of_stableFibration
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Sections 2.3 and 2.4 of the handbook (step B3.3 of tamnd/singularity#9). The induction on the dimension from the curve case, with the reduction data and Situation A as hypotheses.'
     - name: Singularity.exists_eq_biUnion_of_subset_iUnion
       kind: theorem
       status: proved
