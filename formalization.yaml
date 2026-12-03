@@ -6568,6 +6568,46 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. For a regular local ring of dimension 2 with m = (u, v), E is the image of V(u) in the chart of u together with one more point.'
+    - name: Singularity.Algebra.algebraMap_notMem_maximalIdeal_pow_of_totalDegree_le
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 4. Let B map onto k[T] with kernel in a prime Q. If the image of g is nonzero of degree at most n, then g is not in the (n+1)-th power of the maximal ideal of the local ring of B at Q.'
+    - name: Singularity.Algebra.exists_totalDegree_le_aeval_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 4. For f in the n-th power of m, the strict transform f/x^n is a polynomial of degree at most n in the fractions y/x.'
+    - name: Singularity.Algebra.blowupChartQuotientEquiv_mk_blowupChartAeval
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 4. The image of F(y/x) in the ring k[T] of the exceptional curve is the reduction of F.'
+    - name: Singularity.Algebra.div_pow_notMem_maximalIdeal_atPrime_pow_succ
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 4. For a regular local ring of dimension 2 with m = (x, y) and f of order m, the strict transform f/x^m has order at most m in the local ring of the chart R[m/x] at each point of E.'
+    - name: Singularity.Algebra.algebraMap_quotient_span_atPrime_surjective
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, Step 3. With t = y/x in Q, the map from R to the quotient of the local ring at Q by t is surjective.'
+    - name: Singularity.Algebra.ker_algebraMap_quotient_span_atPrime
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, Step 3. With t = y/x in Q, the kernel of the map from R to the quotient of the local ring at Q by t is (y).'
+    - name: Singularity.Algebra.length_quotient_sup_span_add_one_of_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, Step 3, abstract form. If S/(t) is isomorphic to the discrete valuation ring A/(v) with uniformizer u and b = u b prime in S, then the length of S/(t, b prime) plus 1 is the length of A/(v, b).'
+    - name: Singularity.Algebra.quotient_span_right_of_dim_two
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, Step 3. For a regular local ring of dimension 2 with m = (x, y), the ring R/(y) is a regular local ring of dimension 1.'
+    - name: Singularity.Algebra.irreducible_mk_quotient_span_right_of_dim_two
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, Step 3. For a regular local ring of dimension 2 with m = (x, y), the image of x is a uniformizer of R/(y).'
+    - name: Singularity.Algebra.blowupChart_atPrime_contact_add_one
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, Step 3, on the local ring of the blowup. With t = y/x in Q and b in m, the length of C/(t, b/x) plus 1 is the length of R/(y, b), where C is the local ring of the chart R[m/x] at Q.'
     - name: Singularity.Scheme.exists_isCenter_of_isCenterAlong
       kind: theorem
       status: proved
