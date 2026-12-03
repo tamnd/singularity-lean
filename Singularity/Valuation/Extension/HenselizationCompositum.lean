@@ -261,7 +261,8 @@ theorem finrank_adjoin_henselizationOver_eq_residueDegree_iff (K : IntermediateF
     change IntermediateField.relfinrank ⊥ K ≠ 0
     rw [hbot]
     exact Module.finrank_pos.ne'
-  have hbK : (⊥ : IntermediateField F Ω).toSubfield ≤ K.toSubfield := fun _ hx => bot_le hx
+  have hbK : (⊥ : IntermediateField F Ω).toSubfield ≤ K.toSubfield := fun _ hx =>
+    (bot_le : (⊥ : IntermediateField F Ω) ≤ K) hx
   have he1 : (1 : ℚ) ≤ Valuation.ramificationIndex W (⊥ : IntermediateField F Ω).toSubfield
       K.toSubfield := by
     exact_mod_cast Nat.one_le_iff_ne_zero.2 (Valuation.ramificationIndex_ne_zero hbK hfin)
@@ -304,24 +305,36 @@ section Residue
 variable {Ω : Type*} [Field Ω] (W : ValuationSubring Ω) (B : Type*) [Field B] [Algebra B Ω]
 
 /-- The inclusion `W ∩ B → W`, for the valuation ring of the restriction to `B` of the valuation of `W`. -/
-def comapValuationSubringHom : (W.valuation.comap (algebraMap B Ω)).valuationSubring →+* W :=
+noncomputable def comapValuationSubringHom :
+    (W.valuation.comap (algebraMap B Ω)).valuationSubring →+* W :=
   ((algebraMap B Ω).comp (W.valuation.comap (algebraMap B Ω)).valuationSubring.subtype).codRestrict
     W fun x => by
       have hx : W.valuation (algebraMap B Ω x) ≤ 1 := x.2
       exact (W.valuation_le_one_iff _).1 hx
 
+/-- The map `W ∩ B → W` is a local homomorphism: an element of `W ∩ B` that is a unit of `W` is a unit of `W ∩ B`. -/
+instance isLocalHom_comapValuationSubringHom : IsLocalHom (comapValuationSubringHom W B) := by
+  refine ⟨fun x hx => ?_⟩
+  have hx1 : W.valuation (algebraMap B Ω (x : B)) = 1 :=
+    (ValuationSubring.valuation_eq_one_iff W _).mp hx
+  have hx0 : (x : B) ≠ 0 := by
+    intro h0
+    rw [h0, map_zero, map_zero] at hx1
+    exact zero_ne_one hx1
+  have hinv : (x : B)⁻¹ ∈ (W.valuation.comap (algebraMap B Ω)).valuationSubring := by
+    change W.valuation (algebraMap B Ω (x : B)⁻¹) ≤ 1
+    simp only [map_inv₀, hx1, inv_one, le_refl]
+  exact ⟨⟨x, ⟨_, hinv⟩, Subtype.ext (mul_inv_cancel₀ hx0), Subtype.ext (inv_mul_cancel₀ hx0)⟩,
+    rfl⟩
+
 /-- The map of residue fields `κ(W ∩ B) → κ(W)`, for the valuation ring of the restriction to `B` of the valuation of `W`. -/
 noncomputable def comapResidueFieldMap :
     ResidueField (W.valuation.comap (algebraMap B Ω)).valuationSubring →+* ResidueField W :=
-  Ideal.Quotient.lift (maximalIdeal _) ((residue W).comp (comapValuationSubringHom W B))
-    fun a ha => by
-      rw [RingHom.comp_apply, residue_eq_zero_iff, ValuationSubring.valuation_lt_one_iff]
-      have h := (mem_maximalIdeal_valuationSubring_iff _ a).1 ha
-      exact h
+  ResidueField.map (comapValuationSubringHom W B)
 
 theorem comapResidueFieldMap_residue (a : (W.valuation.comap (algebraMap B Ω)).valuationSubring) :
     comapResidueFieldMap W B (residue _ a) = residue W (comapValuationSubringHom W B a) :=
-  rfl
+  ResidueField.map_residue _ a
 
 variable {W B} in
 /-- **The image of the residue field.** If the subfield `S` of `Ω` is the image of `B`, then the residue subfield `κ_S` of `S` is the image of the residue field of `W ∩ B`. -/
@@ -362,7 +375,7 @@ theorem finrank_residueField_eq_residueDegree (K : IntermediateField F Ω) :
     ⟨fun hx => ⟨⟨x, hx⟩, rfl⟩, fun ⟨b, hb⟩ => by rw [← hb]; exact b.2⟩
   have hle : UnionLevels.residueSubfield W (⊥ : IntermediateField F Ω).toSubfield ≤
       UnionLevels.residueSubfield W K.toSubfield :=
-    Valuation.residueSubfield_mono fun _ hx => bot_le hx
+    Valuation.residueSubfield_mono fun _ hx => (bot_le : (⊥ : IntermediateField F Ω) ≤ K) hx
   let i := RingEquiv.ofBijective ((comapResidueFieldMap W F).codRestrict
       (UnionLevels.residueSubfield W (⊥ : IntermediateField F Ω).toSubfield)
       fun y => (mem_residueSubfield_iff_exists_comapResidueFieldMap hF).2 ⟨y, rfl⟩)
