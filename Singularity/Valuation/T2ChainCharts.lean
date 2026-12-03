@@ -229,15 +229,15 @@ def ChartStep (p r : ℕ) : Prop :=
 
 section Zero
 
-variable {p : ℕ} {k K : Type*} [Field k] [CharP k p] [Field K] [Algebra k K]
+variable {p : ℕ} {k K : Type*} [Field k] [Field K] [Algebra k K]
   {V : ValuationSubring K} [Algebra k V] [IsScalarTower k V K] {r : ℕ}
   {g : Fin r → Additive V.ValueGroupˣ} {x : Fin r → K} {w : K} {Q : ℕ → K[X]}
   {γ : ℕ → V.ValueGroupˣ}
 
-/-- **The full charts of level 0 with the dimension** (Volume 9, Theorem 5.13.10, the level 0 of the proof). In Setting C, with monomial data and `w, x` algebraically independent over `k`, the full charts of level 0 exist, and the dimension of the ring is `r + 1`.
+/-- **The full charts of level 0 with the dimension** (Volume 9, Theorem 5.13.10, the level 0 of the proof). In Setting C, with monomial data for a number `p` that is `0` or at least 2, and `w, x` algebraically independent over `k`, the full charts of level 0 exist, and the dimension of the ring is `r + 1`. The number `p` need not be the characteristic of `k`: the proof uses only that the values of `x` are linearly independent over `ℤ`. Target T3 uses `p = 0` in the wild case (`Singularity.T3RFChain`).
 
 The proof. Each `f ∈ Z` has degree 0, so it is a nonzero element `c x^α (1 + F)` of `L_0` (`exists_leadingTerm_of_mem_laurentRing`). The lattice lemma gives a basis `z_l = x^{B_l}` of the monomials, with `v(z_l) < 1`, in which the monomials of the `F` and the values of `S` have coordinates in `ℕ`. With `Q_0 = y + b` and `γ_0 < v(x^{a'})`, put `t = (w + b) / x^{a'}`. The ring `A` is the localization of `k[t, z]` at the origin. -/
-theorem hasRegularCharts_zero (hM : IsMonomialData p V g x)
+theorem hasRegularCharts_zero_of (hp : p = 0 ∨ 2 ≤ p) (hM : IsMonomialData p V g x)
     (hind : AlgebraicIndependent k (fun o : Option (Fin r) => o.elim w x))
     (hQ : IsKeyChain k V g x w Q γ) : HasRegularCharts k V g x w Q γ 0 := by
   classical
@@ -248,8 +248,7 @@ theorem hasRegularCharts_zero (hM : IsMonomialData p V g x)
     rw [h, map_zero] at this
     exact (Additive.toMul (g i)).ne_zero this.symm
   have hindx : ∀ a : Fin r → ℤ, V.valuation (laurentMonomial x a) = 1 → a = 0 :=
-    eq_zero_of_valuation_eq_one
-      ((CharP.char_is_prime_or_zero k p).symm.imp_right Nat.Prime.two_le) hM
+    eq_zero_of_valuation_eq_one hp hM
   have hlevel0 : chainLevel V g γ 0 =
       Subgroup.closure (Set.range fun i => Additive.toMul (g i)) := by
     have h0 : γ '' Set.Iio 0 = ∅ := by
@@ -551,8 +550,15 @@ theorem hasRegularCharts_zero (hM : IsMonomialData p V g x)
   exact ⟨A, zA, ζ, tA, ⟨⟨isState_of_subset hAfull (Finset.subset_insert _ _), hval, hclos, hindep,
     hmono, hnonneg⟩, hAfull, hnot, hkey⟩, hdim⟩
 
+/-- **The full charts of level 0 with the dimension, for `CharP k p`** (Volume 9, Theorem 5.13.10, the level 0 of the proof). This is `hasRegularCharts_zero_of` with the characteristic `p` of `k`, which is `0` or a prime. -/
+theorem hasRegularCharts_zero [CharP k p] (hM : IsMonomialData p V g x)
+    (hind : AlgebraicIndependent k (fun o : Option (Fin r) => o.elim w x))
+    (hQ : IsKeyChain k V g x w Q γ) : HasRegularCharts k V g x w Q γ 0 :=
+  hasRegularCharts_zero_of ((CharP.char_is_prime_or_zero k p).symm.imp_right Nat.Prime.two_le) hM
+    hind hQ
+
 /-- **The full charts of level 0** (Volume 9, Theorem 5.13.10, the level 0 of the proof). In Setting C, with monomial data and `w, x` algebraically independent over `k`, the full charts of level 0 exist (`hasRegularCharts_zero`). -/
-theorem hasFullCharts_zero (hM : IsMonomialData p V g x)
+theorem hasFullCharts_zero [CharP k p] (hM : IsMonomialData p V g x)
     (hind : AlgebraicIndependent k (fun o : Option (Fin r) => o.elim w x))
     (hQ : IsKeyChain k V g x w Q γ) : HasFullCharts k V g x w Q γ 0 :=
   (hasRegularCharts_zero hM hind hQ).hasFullCharts
