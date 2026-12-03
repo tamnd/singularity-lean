@@ -14638,6 +14638,42 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.9, part 2 (Theorem 6.11.8, part 2), of the handbook. If the completions are isomorphic over k by a map that scales the values, then HR(K) holds if and only if HR(K') holds."
+    - name: Singularity.T3RationalHenselian.IsLimit
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.2, facts (F2) and (F5), of the handbook. An element a of Omega is a limit of K if for each nonzero y in K some b in K has W(a - b) < W(y)."
+    - name: Singularity.T3RationalHenselian.IsEmbeddingData
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The conditions on K in Omega and on the completion L of K that are used to embed the limits of K in L."
+    - name: Singularity.T3RationalHenselian.IsEmbeddingData.exists_lt_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2, fact (F5), of the handbook. A limit a of K has a limit z in the completion L with W(a - b) < W(y) if and only if w(z - b) < w(y) for b, y in K."
+    - name: Singularity.T3RationalHenselian.IsEmbeddingData.limitField
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The limits of K in Omega form an intermediate field over K."
+    - name: Singularity.T3RationalHenselian.IsEmbeddingData.limitEmbedding
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.2, facts (F2) and (F5), of the handbook. The embedding over K of the field of the limits of K in the completion L."
+    - name: Singularity.T3RationalHenselian.IsEmbeddingData.lt_iff_limitEmbedding
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2, fact (F5), of the handbook. The embedding of the limits of K in the completion respects the valuations."
+    - name: Singularity.T3RationalHenselian.IsEmbeddingData.henselization_le_limitField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2, facts (F2) and (F5), of the handbook. The henselization of K in Omega consists of limits of K, so it embeds in the completion of K."
+    - name: Singularity.T3RationalHenselian.hasRationalHenselianSubfield_of_dense_henselization
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 4 (Theorem 6.11.2, part 4), of the handbook, for d = r + 1. If x_1, ..., x_r, t in the henselization of K have free values and k(x, t) is dense in the completion, then HR(K) holds."
+    - name: Singularity.T3RationalHenselian.hasRationalHenselianSubfield_of_le_henselization
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 2 (Corollary 6.8.13, part 2), of the handbook, for d = r + 1. If K is in F' and F' is in the henselization of K, and HR(F') holds, then HR(K) holds."
     - name: Singularity.T3RationalRoot.pthPowerAdjoinEquiv
       kind: definition
       status: proved
