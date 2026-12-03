@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.8.8 - 2026-12-04
+
 ### Added
 
 - Prove box B5 of Level 5 of Target T7 (issue #685) in `Singularity/Valuation/T7Tower.lean`: the tower of Volume 9, Theorem 2.8.3 of the handbook, with each field in the class `C(n, k)` (Proposition 2.8.4, part 1). The new Prop `RegularCenterPthRootStep p n` is Target T7 with a regular center, and it gives Target T7 (`localUniformizationPthRootStep_of_regularCenterPthRootStep`). With the theorem of Temkin as a hypothesis, `IsInT7Class.exists_pthRoot_tower` gives the tower in the class, and `hasLocalUniformization_of_regularCenterPthRootStep` gives local uniformization for each pair of `C(n, k)`. `IsInT7Class.hasLocalUniformization_of_localUniformizationPthRootStep` moves local uniformization up a purely inseparable tower with Target T7, and `hasLocalUniformization_of_monomialJacobianInDim` is Corollary 2.8.15 for the pairs of `C(n, k)`.
