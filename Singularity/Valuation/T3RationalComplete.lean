@@ -424,7 +424,6 @@ structure TaylorData (Kc η : ℝ≥0) (δ : ι → K) : Prop where
   rate_lt : taylorRate p Kc η < 1
   delta_le : ∀ i, Valued.v (δ i) ≤ η * Valued.v (ζ i)
 
-variable {hζ} in
 /-- **A limit of the Taylor iterates.** The additive map `φ` is the limit of the iterates `taylorIter hζ (ζ + δ) n`, with the bound `v (φ g - ψ n g) ≤ Kc * η * q ^ n * v g` for the rate `q`. -/
 def IsTaylorLimit (Kc η : ℝ≥0) (δ : ι → K) (φ : K →+ K) : Prop :=
   ∀ n g, Valued.v (φ g - taylorIter hζ (ζ + δ) n g) ≤
@@ -488,7 +487,7 @@ theorem iter_succ_sub_le (n : ℕ) (g : K) :
 
 /-- **The iterates converge.** In a complete field of rank one there is an additive limit `φ` of the iterates. -/
 theorem exists_limit [CompleteSpace K] [(Valued.v : Valuation K ℝ≥0).IsNontrivial] :
-    ∃ φ : K →+ K, IsTaylorLimit Kc η δ φ := by
+    ∃ φ : K →+ K, IsTaylorLimit hζ Kc η δ φ := by
   have hlim : ∀ g, ∃ x, ∀ n, Valued.v (x - taylorIter hζ (ζ + δ) n g) ≤
       Kc * η * Valued.v g * taylorRate p Kc η ^ n := fun g =>
     exists_lim (u := fun n => taylorIter hζ (ζ + δ) n g) (B := Kc * η * Valued.v g) hT.rate_lt
@@ -517,7 +516,7 @@ theorem exists_limit [CompleteSpace K] [(Valued.v : Valuation K ℝ≥0).IsNontr
     · exact (hf' n _).trans (b _ (le_max_right _ _))
   exact ⟨AddMonoidHom.mk' f hadd, hf'⟩
 
-variable {φ : K →+ K} (hφ : IsTaylorLimit Kc η δ φ)
+variable {φ : K →+ K} (hφ : IsTaylorLimit hζ Kc η δ φ)
 
 include hφ
 
@@ -695,7 +694,8 @@ theorem mul_sub_le (n : ℕ) : ∀ x y, Valued.v (φ (x * y) - φ x * φ y) ≤
           mul_le_mul_left' (mul_le_mul' (hT.coeff_le x α) (hT.coeff_le y β)) _
       _ = Kc ^ 2 * (Kc * η * taylorRate p Kc η ^ n) ^ p * Valued.v x * Valued.v y := by ring
       _ ≤ _ := mul_le_mul_right' (mul_le_mul_right'
-          (bound_step hp.out.ne_zero le_rfl hT.rate_lt.le n) _) _
+          (bound_step (A := Kc ^ 2) (L := Kc * η) (q := taylorRate p Kc η) hp.out.ne_zero le_rfl
+            hT.rate_lt.le n) _) _
 
 theorem phi_mul (x y : K) : φ (x * y) = φ x * φ y :=
   eq_of_valuation_sub_le_geometric (C := Kc * η * Valued.v x * Valued.v y) hT.rate_lt
@@ -704,7 +704,7 @@ theorem phi_mul (x y : K) : φ (x * y) = φ x * φ y :=
 /-- **The limit keeps the values.** -/
 theorem phi_valuation (g : K) : Valued.v (φ g) = Valued.v g := by
   by_cases hg : g = 0
-  · rw [hg, map_zero]
+  · rw [hg, map_zero φ]
   · refine Valuation.map_eq_of_sub_lt _ ((hT.phi_sub_le hφ g).trans_lt ?_)
     exact mul_lt_of_lt_one_left
       (zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hg)) hT.lt_one
@@ -747,7 +747,7 @@ theorem phi_surjective [CompleteSpace K] [(Valued.v : Valuation K ℝ≥0).IsNon
 end TaylorData
 
 /-- **The automorphism for given constants.** Volume 9, Theorem 7.4.5 of the handbook (Theorem 6.11.5). Let `K` be a complete valued field of rank one and characteristic `p` with a finite `p`-basis `ζ`, and let the constants `Kc` and `η` and the family `δ` satisfy `TaylorData`. Then there is a ring automorphism `φ` of `K` with `φ (ζ i) = ζ i + δ i` for each `i`. It keeps the values, it satisfies `v (φ g - g) ≤ Kc * η * v g`, and it fixes each set `S` whose elements are `p`-th powers of elements of `S`. -/
-theorem TaylorData.exists_ringEquiv [CompleteSpace K] [(Valued.v : Valuation K ℝ≥0).IsNontrivial]
+theorem TaylorData.exists_ringEquiv {hζ : IsPBasisFamily p ζ} [CompleteSpace K] [(Valued.v : Valuation K ℝ≥0).IsNontrivial]
     {Kc η : ℝ≥0} {δ : ι → K} (hT : TaylorData hζ Kc η δ) :
     ∃ φ : K ≃+* K, (∀ i, φ (ζ i) = ζ i + δ i) ∧ (∀ g, Valued.v (φ g) = Valued.v g) ∧
       (∀ g, Valued.v (φ g - g) ≤ Kc * η * Valued.v g) ∧
@@ -763,7 +763,7 @@ theorem TaylorData.exists_ringEquiv [CompleteSpace K] [(Valued.v : Valuation K �
     fun S hS s hs => hT.phi_fix hφ hS hs⟩
 
 /-- **The linear bound.** Volume 9, Lemma 7.4.4, part 1, of the handbook (Lemma 6.11.4, part 1). Let `K` be a complete valued field of rank one and characteristic `p` with a finite `p`-basis `ζ`. There is `Kc ≥ 1` such that `v (c β ^ p * ζ ^ β) ≤ Kc * v g` for each `g = ∑ β, c β ^ p * ζ ^ β` and each `β`. In additive notation, `min_β ν(c_β^p ζ^β) ≥ ν(g) - κ` with `κ = log_ρ Kc`. The proof uses the equivalence of norms of Lemma 7.2.7 (`T3CompletionDegree.exists_valuation_coeff_le`). -/
-theorem exists_coeff_bound [Valued K ℝ≥0] [CompleteSpace K]
+theorem exists_coeff_bound [CompleteSpace K]
     [(Valued.v : Valuation K ℝ≥0).IsNontrivial] :
     ∃ Kc : ℝ≥0, 1 ≤ Kc ∧ ∀ g β, Valued.v (hζ.coeff g β ^ p * pmon p ζ β) ≤ Kc * Valued.v g := by
   obtain ⟨C, hC⟩ := T3CompletionDegree.exists_valuation_coeff_le hζ.1
@@ -782,7 +782,7 @@ theorem exists_coeff_bound [Valued K ℝ≥0] [CompleteSpace K]
 
 /-- **Automorphisms of a complete field.** Volume 9, Theorem 7.4.5 of the handbook (Theorem 6.11.5). Let `K` be a complete valued field of rank one and characteristic `p` with a finite `p`-basis `ζ`, and let `k` be a perfect field with an algebra map into `K`. There is a constant `Kc ≥ 1` with the following property. Let `η` satisfy `Kc ^ 2 * (Kc * η) ^ (p - 1) < 1`, and let `v (δ i) ≤ η * v (ζ i)` for each `i`. Then there is an automorphism `φ` of `K` over `k` with `φ (ζ i) = ζ i + δ i` for each `i`. It keeps the values, `v (φ g - g) ≤ Kc * η * v g` for each `g`, and `φ` and its inverse are continuous. -/
 theorem exists_algEquiv (k : Type*) [Field k] [ExpChar k p] [PerfectRing k p] [Algebra k K]
-    [Valued K ℝ≥0] [CompleteSpace K] [(Valued.v : Valuation K ℝ≥0).IsNontrivial] :
+    [CompleteSpace K] [(Valued.v : Valuation K ℝ≥0).IsNontrivial] :
     ∃ Kc : ℝ≥0, 1 ≤ Kc ∧ ∀ η : ℝ≥0, Kc ^ 2 * (Kc * η) ^ (p - 1) < 1 → ∀ δ : ι → K,
       (∀ i, Valued.v (δ i) ≤ η * Valued.v (ζ i)) →
       ∃ φ : K ≃ₐ[k] K, (∀ i, φ (ζ i) = ζ i + δ i) ∧ (∀ g, Valued.v (φ g) = Valued.v g) ∧
