@@ -18559,6 +18559,30 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b. With the theorem of Nagata, a weak principalization of F over U that is an isomorphism outside Z gives the conclusion of WeakPrincipalizationFourModel over X.'
+    - name: Singularity.T8BridgeModel.isCompatible_comp_of_isKMap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A map that is the identity in K on the stalks keeps the compatibility of a map to Spec k with the isomorphism of the function field with K.'
+    - name: Singularity.T8BridgeModel.isCompatible_modelToSpec
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The structure map of the scheme of a model is compatible with the isomorphism of its function field with K.'
+    - name: Singularity.T8BridgeModel.coe_stalkSubalgebra
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The local ring of a point of an integral scheme over k is the set of the values in K of its stalk.'
+    - name: Singularity.T8BridgeModel.exists_range_eq_centerLocalRing
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The center of a valuation on a chart of a finite affine cover is a point whose stalk is the local ring of the chart at the center.'
+    - name: Singularity.T8BridgeModel.exists_mem_schemeModel_of_dominates
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A valuation that dominates the stalk at a point contains the chart of a member of the affine cover that contains the point.'
+    - name: Singularity.T8BridgeModel.exists_bridgeModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b (Volume 9, Theorem 12.14.14). K1 gives a model W_U with integrally closed charts that dominates a regular model U, with regular centers and F principal at the centers over U, and with the local rings of U where F is principal.'
     - name: Singularity.T8SchemeCharts.chart
       kind: definition
       status: proved
