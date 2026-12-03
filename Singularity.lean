@@ -568,6 +568,7 @@ import Singularity.Valuation.T2FiniteChainM
 import Singularity.Valuation.T2ChainM
 import Singularity.Valuation.T2KeyChain
 import Singularity.Valuation.T2ChainCharts
+import Singularity.Valuation.T2ChartStep
 import Singularity.Valuation.T2SupportSequence
 import Singularity.Valuation.T2TieOddDistance
 import Singularity.Valuation.T2RationalSubfield

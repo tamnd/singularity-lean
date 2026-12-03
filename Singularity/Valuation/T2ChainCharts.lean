@@ -26,6 +26,8 @@ This is the first part of the proof of Theorem 5.13.10 in the handbook. Write `v
 * `Singularity.T2ChainCharts.HasFullCharts`: the full charts of level `n` exist for each `(Z, S)`.
 * `Singularity.T2ChainCharts.ChartStep`: the named hypothesis, the step from level `n` to level `n + 1`.
 * `Singularity.T2ChainCharts.exists_leadingTerm_of_mem_laurentRing`: the leading term of a nonzero element of `L_0`.
+* `Singularity.T2ChainCharts.HasRegularCharts`: the full charts of level `n` whose ring has the dimension `r + 1`.
+* `Singularity.T2ChainCharts.hasRegularCharts_zero`: the full charts of level 0, with the dimension.
 * `Singularity.T2ChainCharts.hasFullCharts_zero`: the full charts of level 0.
 * `Singularity.T2ChainCharts.chainCharts_of_chartStep`: `ChartStep` gives `ChainCharts`.
 * `Singularity.T2ChainCharts.chainM_of_chartStep`: `ChartStep` gives the hypothesis B12.
@@ -193,6 +195,25 @@ def HasFullCharts (V : ValuationSubring K) (g : Fin r → Additive V.ValueGroup�
       IsFullChart V (IntermediateField.adjoin k (insert w (Set.range x))) w (chainLevel V g γ n)
         (Q n) Z S A z ζ t
 
+variable (k) in
+/-- **The full charts of level `n` with the dimension.** This is `HasFullCharts` with one more condition: the dimension of the ring `A` is `r + 1`. With this condition, the set `{t, z_1, ..., z_r}` is a regular system of parameters, as in Definition 5.13.9 of the handbook. -/
+def HasRegularCharts (V : ValuationSubring K) (g : Fin r → Additive V.ValueGroupˣ) (x : Fin r → K)
+    (w : K) (Q : ℕ → K[X]) (γ : ℕ → V.ValueGroupˣ) (n : ℕ) : Prop :=
+  ∀ (Z : Finset K[X]) (S : Finset V.ValueGroupˣ),
+    (∀ f ∈ Z, f ≠ 0 ∧ (∀ i, f.coeff i ∈ laurentRing k x) ∧ f.natDegree < (Q n).natDegree) →
+    (∀ s ∈ S, s ∈ chainLevel V g γ n ∧ (s : V.ValueGroup) ≤ 1) →
+    ∃ (A : Subalgebra k (IntermediateField.adjoin k (insert w (Set.range x))))
+      (z : Fin r → A) (ζ : Fin r → V.ValueGroupˣ) (t : A),
+      IsFullChart V (IntermediateField.adjoin k (insert w (Set.range x))) w (chainLevel V g γ n)
+        (Q n) Z S A z ζ t ∧ ringKrullDim A = (r + 1 : ℕ)
+
+/-- The full charts with the dimension are full charts. -/
+theorem HasRegularCharts.hasFullCharts {V : ValuationSubring K} {g : Fin r → Additive V.ValueGroupˣ}
+    {x : Fin r → K} {w : K} {Q : ℕ → K[X]} {γ : ℕ → V.ValueGroupˣ} {n : ℕ}
+    (h : HasRegularCharts k V g x w Q γ n) : HasFullCharts k V g x w Q γ n := fun Z S hZ hS => by
+  obtain ⟨A, z, ζ, t, hc, -⟩ := h Z S hZ hS
+  exact ⟨A, z, ζ, t, hc⟩
+
 end FullChart
 
 /-- **The step of the charts** (Volume 9, Theorem 5.13.10, the step from `n` to `n + 1` in the proof, steps (a) to (g)). In the setting of `Singularity.T2ChainM.ChainCharts`, if the full charts of level `n` exist, then the full charts of level `n + 1` exist. The proof in the handbook uses Lemma 5.13.7 (a monomial transform of a regular local ring is regular) with [Mat, Theorems 14.4, 15.1, 17.8, 23.1 and 23.7]. This is a named hypothesis: it is not proved here. -/
@@ -213,12 +234,12 @@ variable {p : ℕ} {k K : Type*} [Field k] [CharP k p] [Field K] [Algebra k K]
   {g : Fin r → Additive V.ValueGroupˣ} {x : Fin r → K} {w : K} {Q : ℕ → K[X]}
   {γ : ℕ → V.ValueGroupˣ}
 
-/-- **The full charts of level 0** (Volume 9, Theorem 5.13.10, the level 0 of the proof). In Setting C, with monomial data and `w, x` algebraically independent over `k`, the full charts of level 0 exist.
+/-- **The full charts of level 0 with the dimension** (Volume 9, Theorem 5.13.10, the level 0 of the proof). In Setting C, with monomial data and `w, x` algebraically independent over `k`, the full charts of level 0 exist, and the dimension of the ring is `r + 1`.
 
 The proof. Each `f ∈ Z` has degree 0, so it is a nonzero element `c x^α (1 + F)` of `L_0` (`exists_leadingTerm_of_mem_laurentRing`). The lattice lemma gives a basis `z_l = x^{B_l}` of the monomials, with `v(z_l) < 1`, in which the monomials of the `F` and the values of `S` have coordinates in `ℕ`. With `Q_0 = y + b` and `γ_0 < v(x^{a'})`, put `t = (w + b) / x^{a'}`. The ring `A` is the localization of `k[t, z]` at the origin. -/
-theorem hasFullCharts_zero (hM : IsMonomialData p V g x)
+theorem hasRegularCharts_zero (hM : IsMonomialData p V g x)
     (hind : AlgebraicIndependent k (fun o : Option (Fin r) => o.elim w x))
-    (hQ : IsKeyChain k V g x w Q γ) : HasFullCharts k V g x w Q γ 0 := by
+    (hQ : IsKeyChain k V g x w Q γ) : HasRegularCharts k V g x w Q γ 0 := by
   classical
   intro Z S hZ hS
   -- The values of the `x_i`.
@@ -412,8 +433,9 @@ theorem hasFullCharts_zero (hM : IsMonomialData p V g x)
     rwa [show t' = t from Subtype.ext heq] at ht'
   have hinj := T2FiniteChainM.injective_aeval_of_adjoin_eq_top hsEind htop
   -- The state.
-  obtain ⟨A, D, hA, hadjA, -, hD⟩ :=
+  obtain ⟨A, D, hA, hadjA, -, hD, hdim⟩ :=
     T2FiniteChainM.exists_isState_of_injective (V := VE) hkE hinj hylt htop
+  rw [Fintype.card_option, Fintype.card_fin] at hdim
   have hyA : ∀ o, y o ∈ A := fun o => hadjA _ (Algebra.subset_adjoin ⟨o, rfl⟩)
   set zA : Fin r → A := fun l => ⟨uE l, hyA (some l)⟩ with hzAdef
   set tA : A := ⟨tE, hyA none⟩ with htAdef
@@ -526,8 +548,14 @@ theorem hasFullCharts_zero (hM : IsMonomialData p V g x)
     refine mul_mem ?_ (hprodmem a')
     rw [← hclos]
     exact Subgroup.subset_closure ⟨l, rfl⟩
-  exact ⟨A, zA, ζ, tA, ⟨isState_of_subset hAfull (Finset.subset_insert _ _), hval, hclos, hindep,
-    hmono, hnonneg⟩, hAfull, hnot, hkey⟩
+  exact ⟨A, zA, ζ, tA, ⟨⟨isState_of_subset hAfull (Finset.subset_insert _ _), hval, hclos, hindep,
+    hmono, hnonneg⟩, hAfull, hnot, hkey⟩, hdim⟩
+
+/-- **The full charts of level 0** (Volume 9, Theorem 5.13.10, the level 0 of the proof). In Setting C, with monomial data and `w, x` algebraically independent over `k`, the full charts of level 0 exist (`hasRegularCharts_zero`). -/
+theorem hasFullCharts_zero (hM : IsMonomialData p V g x)
+    (hind : AlgebraicIndependent k (fun o : Option (Fin r) => o.elim w x))
+    (hQ : IsKeyChain k V g x w Q γ) : HasFullCharts k V g x w Q γ 0 :=
+  (hasRegularCharts_zero hM hind hQ).hasFullCharts
 
 end Zero
 

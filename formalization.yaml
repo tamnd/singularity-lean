@@ -13524,6 +13524,22 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 5.13.10 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypothesis ChartStep alone gives the hypothesis T2Assembly.ChainM. ChartStep is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2ChartStep.MonomialTransform
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 5.13.7 of the handbook, for Target T2 (issue #580, item B12). A monomial transform of a regular local ring with the residue field k, given by a basis of Laurent monomials and a monomial with a nonzero residue c, is dominated by a regular local ring of the same dimension. The handbook proves it with flatness and [Mat, Theorems 14.4, 15.1, 17.8, 23.1 and 23.7]. These results are not in the project, and the lemma is not proved.'
+    - name: Singularity.T2ChartStep.hasRegularCharts_succ
+      kind: theorem
+      status: proved
+      note: 'Volume IX, proof of Theorem 5.13.10, steps (a) to (g) of the handbook, for Target T2 (issue #580, item B12). The hypothesis MonomialTransform and the full charts of level n with a ring of dimension r + 1 give such charts of level n + 1.'
+    - name: Singularity.T2ChartStep.chartStep_of_monomialTransform
+      kind: theorem
+      status: proved
+      note: 'Volume IX, proof of Theorem 5.13.10 of the handbook, for Target T2 (issue #580, item B12). The hypothesis MonomialTransform (Lemma 5.13.7) alone gives the hypothesis T2ChainCharts.ChartStep. MonomialTransform is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2ChartStep.chainM_of_monomialTransform
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.13.10 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypothesis MonomialTransform alone gives the hypothesis T2Assembly.ChainM. MonomialTransform is not proved, and Target T2 is not proved.'
     - name: Singularity.T2SupportSequence.MonomialSum.exists_dominant
       kind: theorem
       status: proved
