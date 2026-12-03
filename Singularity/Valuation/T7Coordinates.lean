@@ -11,7 +11,7 @@ import Mathlib.RingTheory.Etale.Kaehler
 /-!
 # Families of coordinates for the normal form of Target T7
 
-This file constructs families of coordinates (`Singularity.IsCoordinateFamily` of `Singularity/Valuation/T7NormalForm.lean`) for Level 3 of Target T7 (tamnd/singularity-lean#685, item B3.1). So the results of `T7NormalForm.lean` hold with no hypothesis on a family of coordinates for the polynomial ring over a perfect field, for each of its localizations and for its local ring at the origin.
+This file constructs families of coordinates (`Singularity.IsCoordinateFamily` of `Singularity/Valuation/T7NormalForm.lean`) for Level 3 of Target T7 (tamnd/singularity-lean#685, item B3.1). So the results of `T7NormalForm.lean` hold with no hypothesis on a family of coordinates for the polynomial ring over a perfect field, for each of its localizations (in particular its local ring at each prime) and for its local ring at the origin.
 
 ## Main results
 
