@@ -12646,6 +12646,14 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.2.7 (Lemma 6.8.4), of the handbook, in multiplicative form. There is C such that for each c in M and y in K some m in M has v(c - m ^ p) at most C times v(c - y ^ p)."
+    - name: Singularity.T3CompletionDegree.exists_pos_le_valuation_sub_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.11.12, part 1, and Proposition 6.11.11, part 6, the first claim, of the handbook. If s is not a p-th power in a complete field K of rank one, then there is a positive ε with ε at most v(s - b ^ p) for each b."
+    - name: Singularity.T3CompletionDegree.valuation_sub_pow_eq_of_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 6.11.11, part 6, the second claim, of the handbook. If v(s' - s) is less than such a bound ε, then v(s' - b ^ p) = v(s - b ^ p) for each b."
     - name: Singularity.WeakPatching
       kind: definition
       status: proved

@@ -31,6 +31,9 @@ The valuations take values in `ℝ≥0`, as in `Singularity/Valuation/StepByPthR
 * `Singularity.T3CompletionDegree.exists_valuation_coeff_le`: the equivalence of norms of Lemma 7.2.7 (Lemma 6.8.4). For a finite family `b` that is linearly independent over `K^p` in a complete field `K`, there is `C` with `v (n i) ≤ C * v (∑ j, n j * b j)` for all coefficients `n j ∈ K^p`.
 * `Singularity.T3CompletionDegree.exists_valuation_sub_pow_le`: Lemma 7.2.7 (Lemma 6.8.4) in the multiplicative form. There is `C` such that for each `c ∈ M` and each `y ∈ N` some `m ∈ M` has `v (c - m ^ p) ≤ C * v (c - y ^ p)`. In additive notation this gives `ν(c - y^p) ≤ dist(c, M^p) + C`.
 
+* `Singularity.T3CompletionDegree.exists_pos_le_valuation_sub_pow`: Lemma 6.11.12, part 1, and the first claim of Proposition 6.11.11, part 6. If `s ∈ K` is not a `p`-th power in a complete field `K`, then there is `ε > 0` with `ε ≤ v (s - b ^ p)` for each `b`. So `dist(s, K^p)` is finite.
+* `Singularity.T3CompletionDegree.valuation_sub_pow_eq_of_lt`: the second claim of Proposition 6.11.11, part 6. If `v (s' - s) < ε` for such a bound `ε`, then `v (s' - b ^ p) = v (s - b ^ p)` for each `b`.
+
 ## The proof
 
 The map `x ↦ x ^ p` satisfies `v (x ^ p - y ^ p) = v (x - y) ^ p`. So it is uniformly inducing, and its image `K^p` is complete in a complete field `K`, hence closed. For the completion, the image of `F` is dense in `F̂` and the map `x ↦ x ^ p` is continuous. So each `y ^ p` with `y ∈ F̂` is a limit of elements `x ^ p` with `x ∈ F`.
@@ -45,13 +48,13 @@ For Lemma 7.2.7, the coordinates in a basis of a space of finite dimension over 
 * Lemma 7.2.3, part 3 (`s ≤ d`), needs the fundamental inequality for `F̂ / F̂^p`. It is not proved here.
 * Lemma 7.2.1 of the handbook is a statement on the value group in the wild case. It is not proved here. The file proves the facts on `F̂` that the task lists under Lemma 6.1.1.
 * Lemma 7.2.8, Theorem 7.2.9, Proposition 7.2.11, Theorems 7.2.15 and 7.2.16 and Corollary 7.2.18 are not proved. They need the perfect closure with its valuation, its completion, henselizations and infinite Galois theory.
-* Proposition 6.11.11, parts 2, 5 and 6, and Lemma 6.11.12, part 1, are not proved.
+* Proposition 6.11.11, part 2, is proved only in its first claim, that `𝔽^p` is closed (`isClosed_pthPowers`). The claims on the automorphisms of `𝔽` and the openness of `𝒮` are not proved. Proposition 6.11.11, part 5, needs Proposition 3.50.7 and Lemma 3.50.10 and is not proved. Proposition 6.11.11, part 6, and Lemma 6.11.12, part 1, are proved with a positive bound `ε` in place of the constant `C_s` of the handbook.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it, and it does not prove a part of a proof of it.
 
 ## References
 
 * The handbook, Volume 9, Section 7.2: Lemma 7.2.2, Lemma 7.2.3 (Lemma 6.1.3) and Lemma 7.2.7 (Lemma 6.8.4), and the quoted fact (F1).
-* The handbook, Volume 9, Section 6.11: Definition 6.11.7, the analytic regime.
+* The handbook, Volume 9, Section 6.11: Definition 6.11.7, the analytic regime, Proposition 6.11.11, parts 2 and 6, and Lemma 6.11.12, part 1.
 * N. Bourbaki, Topological Vector Spaces, Chapter I, Section 2, Theorem 2.
 -/
 
@@ -320,7 +323,35 @@ theorem exists_valuation_sub_pow_le {ι : Type*} [Fintype ι] [DecidableEq ι] {
   · exact hb.trans
       (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (by positivity)) (by positivity))
 
+/-- **The distance to the `p`-th powers is finite.** Volume 9, Lemma 6.11.12, part 1, of the handbook, and the first claim of Proposition 6.11.11, part 6. Let `K` be a complete valued field of rank one and characteristic `p`, and let `s ∈ K` not be a `p`-th power. Then there is `ε > 0` with `ε ≤ v (s - b ^ p)` for each `b ∈ K`. In additive notation, `ν(s - b^p)` is bounded above, so `dist(s, K^p)` is finite. The proof uses that `K^p` is closed. -/
+theorem exists_pos_le_valuation_sub_pow {s : K} (hs : s ∉ pthPowers K p) :
+    ∃ ε : ℝ≥0, 0 < ε ∧ ∀ b : K, ε ≤ Valued.v (s - b ^ p) := by
+  let _ := rankOne (Valued.v : Valuation K ℝ≥0)
+  let _ : NormedField K := Valued.toNormedField K ℝ≥0
+  have ho : IsOpen (pthPowers K p : Set K)ᶜ := (isClosed_pthPowers (p := p)).isOpen_compl
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp ho s hs
+  refine ⟨⟨ε, hε.le⟩, hε, fun b => ?_⟩
+  refine not_lt.mp fun h => ?_
+  have hy : b ^ p ∈ Metric.ball s ε := by
+    rw [Metric.mem_ball, dist_comm, dist_eq_norm, norm_eq]
+    exact NNReal.coe_lt_coe.mpr h
+  exact hball hy (pow_mem_pthPowers p b)
+
 end NormEquiv
+
+section Distance
+
+variable {K : Type*} [Field K] [Valued K ℝ≥0] {p : ℕ}
+
+/-- **Near elements have the same distances to the `p`-th powers.** Volume 9, Proposition 6.11.11, part 6, the second claim, of the handbook. Let `ε ≤ v (s - b ^ p)` for each `b`, and let `v (s' - s) < ε`. Then `v (s' - b ^ p) = v (s - b ^ p)` for each `b`. -/
+theorem valuation_sub_pow_eq_of_lt {ε : ℝ≥0} {s s' : K}
+    (hε : ∀ b : K, ε ≤ Valued.v (s - b ^ p)) (hs' : Valued.v (s' - s) < ε) (b : K) :
+    Valued.v (s' - b ^ p) = Valued.v (s - b ^ p) := by
+  have h : s' - b ^ p = (s' - s) + (s - b ^ p) := by ring
+  rw [h]
+  exact Valuation.map_add_eq_of_lt_right _ (hs'.trans_le (hε b))
+
+end Distance
 
 section Completion
 
