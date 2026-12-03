@@ -17071,6 +17071,42 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b. If A is finitely generated over k, then Spec A is a variety over k: it is reduced, and Spec A to Spec k is locally of finite type, quasi-compact and separated.'
+    - name: Singularity.T8ModelGlue.localSubalgebra
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The local ring A_P of a chart A at a prime P, as the subalgebra of K of the fractions a / s with a, s in A and s not in P.'
+    - name: Singularity.T8ModelGlue.isLocalization_localSubalgebra
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The local ring A_P of a chart A in K is a localization of A at the prime P.'
+    - name: Singularity.T8ModelGlue.overlap
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The overlap of a chart A with a chart B: the primes P of A such that A_P = B_Q for a prime Q of B.'
+    - name: Singularity.T8ModelGlue.mem_overlap_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A prime P of A is in the overlap of A with B if and only if B is contained in A_P and A is contained in B_Q for the contraction Q of P to B.'
+    - name: Singularity.T8ModelGlue.isOpen_overlap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If the charts A and B are finitely generated over k, then the overlap of A with B is open in Spec A.'
+    - name: Singularity.T8ModelGlue.overlapHomeomorph
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The overlap of A with B and the overlap of B with A are homeomorphic. The map sends P to its contraction Q to B, and A_P = B_Q.'
+    - name: Singularity.T8ModelGlue.mem_overlap_iff_exists_valuation
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A prime P of A is in the overlap of A with B if and only if P is the center of a valuation V that contains A and B with the same local rings of A and B at the center of V.'
+    - name: Singularity.T8ModelGlue.mem_overlap_iff_of_isModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. For two charts A and B of a model, a prime P of A is in the overlap of A with B if and only if B is contained in A_P.'
+    - name: Singularity.T8ModelGlue.isOpen_overlap_of_isModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. For two charts A and B of a model, the overlap of A with B is open in Spec A.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
