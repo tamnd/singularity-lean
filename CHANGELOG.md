@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Reduce the named hypothesis `ChartStep` of `Singularity/Valuation/T2ChainCharts.lean` for Target T2 (issue #580, item B12) to the named hypothesis `MonomialTransform`, in `Singularity/Valuation/T2ChartStep.lean` (Volume 9, steps (a) to (g) of the proof of Theorem 5.13.10). `MonomialTransform` is the Lean form of Lemma 5.13.7 alone. `chartStep_of_monomialTransform` gives `ChartStep`, and `chainM_of_monomialTransform` gives the hypothesis `ChainM`. `MonomialTransform` is not proved, and Target T2 is not proved.
+
 ## 0.4.112 - 2026-12-03
 
 ### Added

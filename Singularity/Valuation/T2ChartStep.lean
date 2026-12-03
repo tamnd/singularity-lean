@@ -7,7 +7,28 @@ import Singularity.Valuation.T2ChainCharts
 /-!
 # The step of the charts (hypothesis B12 of Target T2)
 
-MODULEDOC
+This file is a step to Target T2 of the milestone HR2 (issue #580). It works on the named hypothesis `Singularity.T2ChainCharts.ChartStep`, the last open input of the hypothesis B12 (`Singularity.T2Assembly.ChainM`). `ChartStep` is the step from `n` to `n + 1` in the proof of Volume 9, Theorem 5.13.10 of the handbook, with Definition 5.13.9 and Lemmas 5.13.7 and 5.13.8.
+
+This file proves the step from a named hypothesis `MonomialTransform`. This is the Lean form of Lemma 5.13.7 alone. The handbook proves Lemma 5.13.7 with flatness and results of [Mat] that are not in the project. `MonomialTransform` is not proved here.
+
+## The step
+
+The proof follows the steps (a) to (g) of the handbook. Write `v` for the valuation and `Q = Q_n`, `e` for the relative index of `Γ_n` in `Γ_{n+1}`.
+
+1. **(a) The expansion.** Each `f ∈ Z` of degree less than `deg Q_{n+1} = e deg Q` is `∑_j f_j Q^j` with `deg f_j < deg Q` (`exists_digits`). The chart of level `n` is applied to the set of all `f_j` and to a larger set of values.
+2. **(b) The dominant term.** The value of `f_j(w) Q(w)^j` is `h_j γ^j` with `h_j ∈ Γ_n`. Because `j < e`, one term has a larger value than all the others (`exists_max_term`).
+3. **(c) The lattice.** The lattice lemma gives a basis `W` of the monomials in the parameters `η = (t, z)` of level `n`, a monomial `s = η^ρ` with value in `Γ_n` times `γ^e`, and coordinates in `ℕ` (`exists_lattice`).
+4. **(d) The transform.** `MonomialTransform` gives a new ring `A'` with the parameters `z'_q = η^{W_q}` and `t' = s - c`, where `c ∈ k` is the residue of `s`.
+5. **(e) The parameter `t'`.** `Q_{n+1}(w)` is a unit times a monomial in `z'` times `t'`. The parameters `(t', z')` are a regular system of parameters of `A'`.
+6. **(f) The monomials.** Each `f ∈ Z` is a unit of `A'` times a monomial in `z'`.
+7. **(g) The values.** Each element of `S` is a monomial in `v(z')` with exponents in `ℕ`.
+
+## Main results
+
+* `Singularity.T2ChartStep.MonomialTransform`: the named hypothesis (Lemma 5.13.7).
+* `Singularity.T2ChartStep.hasRegularCharts_succ`: the step from `n` to `n + 1` from `MonomialTransform`.
+* `Singularity.T2ChartStep.chartStep_of_monomialTransform`: `MonomialTransform → ChartStep p r`.
+* `Singularity.T2ChartStep.chainM_of_monomialTransform`: `MonomialTransform → ChainM p r`.
 -/
 
 open Polynomial
