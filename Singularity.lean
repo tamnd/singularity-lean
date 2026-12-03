@@ -561,6 +561,7 @@ import Singularity.Valuation.T2DominanceAtValue
 import Singularity.Valuation.T2RadicalBase
 import Singularity.Valuation.T1RationalFrobenius
 import Singularity.Valuation.T2TieRational
+import Singularity.Valuation.T2TameRootChange
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM

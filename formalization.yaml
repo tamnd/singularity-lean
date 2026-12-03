@@ -13835,12 +13835,12 @@ status:
       note: 'Part of the work on Targets T1 and T2, Volume IX, Lemma 4.2.27 of the handbook, at a lower bound of the distance. The index J of a tie with the index 1 is a power p^(e+1).'
     - name: Singularity.T2TieRational.UnionTameRootChange
       kind: statement
-      status: open
-      note: 'Volume IX, Lemma 4.3.1 (1) and Lemma 4.3.4 of the handbook, for the root base of (n0 d)^(-1) G with d prime to p, for Target T2. The coordinate, the defect step and the greatest lower bound of the distance move to the root base. A named hypothesis. It is not proved.'
+      status: proved
+      note: 'Volume IX, Lemma 4.3.1 (1) and Lemma 4.3.4 of the handbook, for the root base of (n0 d)^(-1) G with d prime to p, for Target T2. The coordinate, the defect step and the greatest lower bound of the distance move to the root base. Proved as T2TameRootChange.unionTameRootChange_holds.'
     - name: Singularity.T2TieRational.TameRootChange
       kind: statement
-      status: open
-      note: 'Volume IX, Lemma 4.3.1 (1) and Lemma 4.3.4 of the handbook, for the roots y_i^d = z_i with d prime to p, for Target T1. The coordinate, the defect step and the greatest lower bound of the distance move to k(y)^h. A named hypothesis. It is not proved.'
+      status: proved
+      note: 'Volume IX, Lemma 4.3.1 (1) and Lemma 4.3.4 of the handbook, for the roots y_i^d = z_i with d prime to p, for Target T1. The coordinate, the defect step and the greatest lower bound of the distance move to k(y)^h. Proved as T2TameRootChange.tameRootChange_holds.'
     - name: Singularity.T2TieRational.unionTieRational_of_unionTameRootChange
       kind: theorem
       status: proved
@@ -13849,6 +13849,54 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T1, Volume IX, Theorem 4.4.2 of the handbook with Step 0. TameRootChange gives T2CaseOneRational.TieRational. The hypothesis is not proved, and Target T1 is not proved.'
+    - name: Singularity.T2TameRootChange.exists_valuation_sub_ne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Lemma 4.3.1 (1) of the handbook, the coset decomposition. If each value of F is the value of a monomial psi(u) and psi''(u)^d = psi(u), then each z in F(psi''(G)) has c in F such that the value of z - c is not the value of a monomial.'
+    - name: Singularity.T2TameRootChange.exists_valuation_eq_root
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Lemma 5.4.5 of the handbook. Each nonzero value of F(psi''(G)) is the value of a root monomial.'
+    - name: Singularity.T2TameRootChange.exists_valuation_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2. Each element of F(psi''(G)) of value 1 has the residue of an element of F.'
+    - name: Singularity.T2TameRootChange.valuation_root_of_immediate
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2. The values of an immediate extension of B are values of monomials if the values of B are.'
+    - name: Singularity.T2TameRootChange.le_valuation_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Lemma 4.3.1 (1) of the handbook. A lower bound of the values w(theta0 - b) over B is a lower bound over B'' in B(psi''(G)).'
+    - name: Singularity.T2TameRootChange.isGLB_of_le_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Lemma 4.3.1 (1) of the handbook. A base change keeps the greatest lower bound of the distance.'
+    - name: Singularity.T2TameRootChange.transcendental_of_le_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2. If theta0 is transcendental over B, then it is transcendental over each B'' in B(psi''(G)).'
+    - name: Singularity.T2TameRootChange.tameRootChange_core
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Lemma 4.3.4 of the handbook, for the roots of all the monomials. L'' is immediate over B'' and L''(theta)/L'' is a defect step. The condition that d is prime to p is not used.'
+    - name: Singularity.T2TameRootChange.unionTameRootChange_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2. For each p and r, T2TieRational.UnionTameRootChange p r holds. Target T2 is not proved.'
+    - name: Singularity.T2TameRootChange.tameRootChange_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T1. For each p and r, T2TieRational.TameRootChange p r holds. Target T1 is not proved.'
+    - name: Singularity.T2TameRootChange.unionTieRational_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2, Volume IX, Theorem 5.3.7 of the handbook with Step 0 of Theorem 4.4.2. For each p and r, T2CaseOneRational.UnionTieRational p r holds. Target T2 is not proved.'
+    - name: Singularity.T2TameRootChange.tieRational_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T1, Volume IX, Theorem 4.4.2 of the handbook with Step 0. For each p and r, T2CaseOneRational.TieRational p r holds. Target T1 is not proved.'
     - name: Singularity.CutEventually
       kind: definition
       status: proved
