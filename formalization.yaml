@@ -6364,6 +6364,90 @@ status:
       kind: definition
       status: proved
       note: 'Volume 8, Proposition 2.4.3 of the handbook, part 2, as schemes. The open set D+(t2 t) is Spec Q with Q a node over R.'
+    - name: Singularity.Algebra.exceptionalLocus
+      kind: definition
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. The set E of points of the blowup of Spec A along I that lie over V(I).'
+    - name: Singularity.Algebra.isClosed_exceptionalLocus
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. The set E of points of the exceptional divisor is closed.'
+    - name: Singularity.Algebra.blowupSchemeToSpec_chartι_apply
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. A point P of the chart Spec A[I/x] lies over the prime P meet A.'
+    - name: Singularity.Algebra.blowupSchemeChartι_mem_exceptionalLocus_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. A point P of the chart Spec A[I/x] is in E if and only if x is in P.'
+    - name: Singularity.Algebra.exceptionalLocus_inter_blowupSchemeChartOpen
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. The part of E in the chart of x is the image of V(x).'
+    - name: Singularity.Algebra.exceptionalLocus_eq_iUnion
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. If I = (x_i), then E is the union of the images of the sets V(x_i) of the charts.'
+    - name: Singularity.Algebra.blowupSchemeChartι_mem_chartOpen_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. A point P of the chart Spec A[I/x] is in D+(a t) if and only if a/x is not in P.'
+    - name: Singularity.Algebra.strictLocus
+      kind: definition
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. The closed set V+(a t) of the blowup, which is V(a/x) on the chart of x.'
+    - name: Singularity.Algebra.blowupSchemeChartι_mem_strictLocus_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. A point P of the chart Spec A[I/x] is in V+(a t) if and only if a/x is in P.'
+    - name: Singularity.Algebra.setOf_mem_blowupSchemeToSpec_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. The total transform of V(a) is the union of E and V+(a t).'
+    - name: Singularity.Algebra.exists_blowupSchemeChartι_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. A point P of the chart of y comes from the chart of x if and only if x/y is not in P.'
+    - name: Singularity.Algebra.algebraMap_mem_iff_of_blowupSchemeChartι_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. Two charts agree on the points of E.'
+    - name: Singularity.Algebra.idealChartDiv_mem_iff_of_blowupSchemeChartι_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. Two charts agree on the points of V+(a t).'
+    - name: Singularity.Algebra.exceptionalLocus_eq_union_of_span_pair
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. If I = (u, v), then E is the image of V(u) in the chart of u together with the image of V(v, u/v) in the chart of v.'
+    - name: Singularity.Algebra.idealChartDiv_eq_add
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. For a = c x + d y + q with q in I^2, the identity a/x = c + d (y/x) + x (q/x^2) holds in the chart A[I/x].'
+    - name: Singularity.Algebra.exceptionalLocus_inter_strictLocus_subset_blowupSchemeChartOpen
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. If I = (u, v) and a = c u + d v + q with d a unit and q in I^2, then the points of E on V+(a t) are in the chart of u.'
+    - name: Singularity.Algebra.exceptionalLocus_inter_strictLocus_inter_strictLocus
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. The rule of Step 4. If the tangent lines of a and b are distinct, then V+(a t) and V+(b t) do not meet on E.'
+    - name: Singularity.Algebra.mem_exceptionalLocus_maximalIdeal_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. For a local ring, a point of the blowup at m is in E if and only if it lies over the closed point.'
+    - name: Singularity.Algebra.isMaximal_span_idealChartDiv
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. For a regular local ring of dimension 2 with m = (x, y) and a = c x + d y + q with d a unit, the ideal (x, a/x) of the chart R[m/x] is maximal.'
+    - name: Singularity.Algebra.exceptionalLocus_inter_strictLocus_eq_singleton
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. For a regular local ring of dimension 2, a regular curve V(a) with d a unit meets E at one point of the chart of u.'
+    - name: Singularity.Algebra.exists_exceptionalLocus_eq_union_singleton
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 3.1.8 of the handbook, on points. For a regular local ring of dimension 2 with m = (u, v), E is the image of V(u) in the chart of u together with one more point.'
     - name: Singularity.Scheme.exists_isCenter_of_isCenterAlong
       kind: theorem
       status: proved
