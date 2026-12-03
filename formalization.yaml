@@ -14270,6 +14270,110 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.10, part 4 (Lemma 6.11.9, part 4), of the handbook, the last claim. For a dense subfield R there is g_0 in R with v(g_0) = v(g), g_0 not in K^p, and K(g^{1/p}) isomorphic to K(g_0^{1/p}) as valued fields over k."
+    - name: Singularity.T3RationalTaylor.fdiv
+      kind: definition
+      status: proved
+      note: "Volume 9, the proof of Lemma 7.4.4, part 2 (Lemma 6.11.4, part 2), of the handbook. The quotient alpha'' in alpha = alpha' + p alpha'' with alpha' < p."
+    - name: Singularity.T3RationalTaylor.degree_fdiv_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, the proof of Lemma 7.4.4, part 2, of the handbook. The quotient alpha'' has a smaller degree than a nonzero alpha, so the recursion for the Hasse derivatives ends."
+    - name: Singularity.T3RationalTaylor.binom
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 3 (Lemma 6.11.3, part 3), of the handbook. The product of the binomial coefficients choose (beta i) (mu i) in K."
+    - name: Singularity.T3RationalTaylor.shift
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 3, of the handbook. The family zeta_i + Z_i in K[[Z]]."
+    - name: Singularity.T3RationalTaylor.mon_shift_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 3, of the handbook. The binomial expansion of (zeta + Z) ^ gamma."
+    - name: Singularity.T3RationalTaylor.coeff_pow_mul_pmon
+      kind: theorem
+      status: proved
+      note: "Volume 9, the proof of Lemma 7.4.4, part 2, of the handbook. For beta < p the coefficient of Z ^ alpha in F ^ p (zeta + Z) ^ beta is binom beta alpha' (coeff alpha'' F) ^ p zeta ^ (beta - alpha')."
+    - name: Singularity.T3RationalTaylor.hasse
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 3 (Lemma 6.11.3, part 3), of the handbook. The Hasse derivative along a finite p-basis, defined by the recursion of the proof of Lemma 7.4.4, part 2."
+    - name: Singularity.T3RationalTaylor.hasse_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 4, of the handbook. The Hasse derivative of order 0 is the identity."
+    - name: Singularity.T3RationalTaylor.hasse_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, the proof of Lemma 7.4.4, part 2 (Lemma 6.11.4, part 2), of the handbook. The formula for the Hasse derivative of g = sum c_beta ^ p zeta ^ beta."
+    - name: Singularity.T3RationalTaylor.hasse_add
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 4, of the handbook. Each Hasse derivative is additive."
+    - name: Singularity.T3RationalTaylor.taylor
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 3 (Lemma 6.11.3, part 3), of the handbook. The Taylor map T : K -> K[[Z]] along a finite p-basis, as a ring homomorphism."
+    - name: Singularity.T3RationalTaylor.coeff_taylor
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 3, of the handbook. The coefficient of Z ^ alpha in T g is the Hasse derivative of order alpha of g."
+    - name: Singularity.T3RationalTaylor.constantCoeff_taylor
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 4, of the handbook. The constant coefficient of T g is g."
+    - name: Singularity.T3RationalTaylor.taylor_zeta
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 4, of the handbook. T (zeta_i) = zeta_i + Z_i."
+    - name: Singularity.T3RationalTaylor.taylor_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 5, of the handbook. T (a ^ p) = T a ^ p."
+    - name: Singularity.T3RationalTaylor.hasse_pow_smul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 5, of the handbook. The Hasse derivative of order p gamma of a ^ p is the p-th power of the Hasse derivative of order gamma of a."
+    - name: Singularity.T3RationalTaylor.taylor_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, the proof of Lemma 7.4.4, part 2, of the handbook. T g = sum T (c_beta) ^ p (zeta + Z) ^ beta."
+    - name: Singularity.T3RationalTaylor.hasse_mul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 4 (Lemma 6.11.3, part 4), of the handbook. The product formula for the Hasse derivatives."
+    - name: Singularity.T3RationalTaylor.taylor_algebraMap
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 4, of the handbook. T fixes the elements of a perfect subfield k."
+    - name: Singularity.T3RationalTaylor.hasse_algebraMap_mul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 4, of the handbook. Each Hasse derivative is linear over a perfect subfield k."
+    - name: Singularity.T3RationalTaylor.hasse_algebraMap
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 4, of the handbook. The Hasse derivatives of nonzero order vanish on a perfect subfield k."
+    - name: Singularity.T3RationalTaylor.eq_taylor
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, parts 2 and 3 (Lemma 6.11.3), of the handbook. A ring homomorphism K -> K[[Z]] with constant coefficient the identity and zeta_i -> zeta_i + Z_i is T."
+    - name: Singularity.T3RationalTaylor.bexp
+      kind: definition
+      status: proved
+      note: "Volume 9, the proof of Lemma 7.4.4, part 2, of the handbook. The exponent S(r) = (p ^ r - 1) / (p - 1) of the bound."
+    - name: Singularity.T3RationalTaylor.valuation_hasse_mul_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, the induction in the proof of Lemma 7.4.4, part 2 (Lemma 6.11.4, part 2), of the handbook. For alpha < p ^ r, v(Hasse derivative) v(zeta ^ alpha) <= Kc ^ S(r) v(g)."
+    - name: Singularity.T3RationalTaylor.valuation_hasse_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.4, part 2 (Lemma 6.11.4, part 2), of the handbook. The linear bound v(Hasse derivative of order alpha of g) v(zeta ^ alpha) <= (Kc ^ (p / (p - 1))) ^ |alpha| v(g)."
+    - name: Singularity.T3RationalTaylor.exists_valuation_hasse_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.4 (Lemma 6.11.4), parts 1 and 2 together, of the handbook, for a complete valued field of rank one with a finite p-basis."
     - name: Singularity.WeakPatching
       kind: definition
       status: proved
