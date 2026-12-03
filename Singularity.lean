@@ -615,6 +615,7 @@ import Singularity.Valuation.T8ModelSchemeGlue
 import Singularity.Valuation.T8ModelSchemeData
 import Singularity.Valuation.T8ModelSchemeSeparated
 import Singularity.Valuation.T8ModelSchemeProper
+import Singularity.Valuation.T8ModelSchemeMaps
 import Singularity.Valuation.T8ModelSchemeNormal
 import Singularity.Valuation.T8PrincipalPoles
 import Singularity.Valuation.T8TraceIdeal

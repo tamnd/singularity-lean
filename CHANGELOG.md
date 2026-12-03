@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove parts 3 and 4 of Proposition 12.14.5 of the handbook, a step of box S5b of Target T8 of the milestone S16 (issue #686), in `Singularity/Valuation/T8ModelSchemeMaps.lean`. If a model $W$ dominates a model $M$, the local maps to the charts of $M$ glue to a map from the scheme of $W$ to the scheme of $M$ (`Singularity.T8ModelSchemeMaps.modelMap`). It keeps the values in $K$ on the stalks (`isKMap_modelMap`) and is a map over $\operatorname{Spec} k$ (`modelMap_modelToSpec`). If each local ring of $W$ is a local ring of $M$, the map keeps the local rings (`modelLocalRing_modelMap`) and is an open immersion (`isOpenImmersion_modelMap`). The uniqueness of such maps is not proved.
+
 ## 0.8.5 - 2026-12-04
 
 ### Added
