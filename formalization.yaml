@@ -4255,6 +4255,38 @@ status:
       kind: theorem
       status: proved
       note: 'Volume V, Item 1.3.3 of the handbook. If e = 1, d = 1 and the residue extension is separable, then local uniformization goes up from the base to the extension.'
+    - name: Singularity.ValuationSubring.finrank_add_finrank_le_finrank
+      kind: theorem
+      status: proved
+      note: 'Volume III, Item 3.1.2 of the handbook. The fundamental inequality for two distinct extensions: the sum of the two residue degrees is at most the degree.'
+    - name: Singularity.ValuationSubring.eq_of_comap_eq_of_finrank_eq
+      kind: theorem
+      status: proved
+      note: 'Volume III, Item 3.1.2 of the handbook. If one extension has residue degree equal to the degree, then it is the only extension.'
+    - name: Singularity.finrank_adjoin_henselizationOver_le_finrank
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 2.2.9 of the handbook. The degree of H(K) over the henselization H of F is at most the degree of K over F.'
+    - name: Singularity.residueDegree_le_finrank_adjoin_henselizationOver
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 2.2.9 of the handbook. The residue degree f of K/F is at most the degree of H(K) over the henselization H of F.'
+    - name: Singularity.finrank_eq_residueDegree_iff
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 2.2.9 of the handbook. The degree of K/F equals f if and only if e = 1, d = 1 and the degree of H(K) over H equals the degree of K/F.'
+    - name: Singularity.finrank_residueField_eq_finrank
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 2.2.9 of the handbook. The degree equality: if e = 1, d = 1 and the degree of H(K) over H equals the degree of K/F, then the residue extension has degree [K : F]. The hypothesis d = 1 is explicit.'
+    - name: Singularity.finrank_residueField_eq_finrank_iff
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 2.2.9 of the handbook. The residue extension has degree [K : F] if and only if e = 1, d = 1 and the degree of H(K) over H equals the degree of K/F.'
+    - name: Singularity.eq_comap_of_finrank_residueField_eq_finrank
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 2.2.9 of the handbook. If the residue extension has degree [K : F], then the valuation ring of K is the only extension of the valuation ring of F.'
     - name: Singularity.ContinuousFamily.IsLimitKeyPolynomial.muDvd_iff_of_forall_eq
       kind: theorem
       status: proved
