@@ -10,6 +10,8 @@ import Mathlib.RingTheory.MvPolynomial.Homogeneous
 /-!
 # The blowup of a regular local ring at its maximal ideal
 
+Handbook: Volume 4, Section 1.1 (Blowups).
+
 This file proves Volume 4, Theorem 1.1.7, parts 1 and 2 of the handbook for the base `X = Spec R`, where `R` is a regular local ring. This is step B4.4 of the milestone tamnd/singularity#5. Let `𝔪` be the maximal ideal of `R`, let `κ = R/𝔪`, and let `X' = Proj S` be the blowup of `Spec R` along `𝔪` (`Singularity.Algebra.blowupScheme`), with `S = ⊕ 𝔪^n t^n`.
 
 Part 1 says that `X'` is regular. Each point of `X'` lies in a chart `D₊(x t) ≅ Spec R[𝔪/x]` with `x ∈ 𝔪 \ 𝔪²`, because these elements generate `𝔪`. The ring `R[𝔪/x]` is regular by `Singularity.Algebra.isRegularRing_blowupChart`, and an open immersion keeps the local rings. The proof does not need `dim R = 2`.

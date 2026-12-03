@@ -18,8 +18,12 @@ import Mathlib.AlgebraicGeometry.Restrict
 /-!
 # Numerical cores of intersection numbers and of the embedded resolution of curves
 
+Handbook: Volume 4, Sections 1.1 (Blowups), 2.1 (Rational singularities), 2.3 (Examples in characteristic p) and 3.1 (Embedded resolution and history).
+
 This file proves algebraic and numerical cores of several results of Volume 4 of the handbook.
-No intersection theory on schemes is formalized here. The main declarations are as follows.
+No intersection theory on schemes is formalized here.
+
+## Main results
 
 Definition 1.1.8 and Corollary 1.1.9 (the self-intersection `E · E = -1`).
 
@@ -87,7 +91,9 @@ Definition 2.1.1 (normal modifications).
   integrally closed stalks, and an isomorphism over a dense open `U` with dense inverse image.
 * `Singularity.isNormalModification_id`: the identity of a normal integral scheme is one.
 
-Not proved. There are no line bundles on `P^1_κ` and no degree of line bundles here. So the
+## What is not proved
+
+There are no line bundles on `P^1_κ` and no degree of line bundles here. So the
 identification of line bundles on `P^1` with transition functions `c T^d`, the computation of
 `I_E/I_E^2` on schemes (Theorem 1.1.7) and Lemma 2.3.9 are not proved; they are only modelled.
 The projection formula `π^* C · E = 0` and the theorem of Castelnuovo in Remark 1.1.10 are not

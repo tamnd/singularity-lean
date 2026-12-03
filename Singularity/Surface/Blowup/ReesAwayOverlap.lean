@@ -7,6 +7,8 @@ import Singularity.Surface.Blowup.ReesAwayChart
 /-!
 # Two charts of the blowup agree on their overlap
 
+Handbook: Volume 4, Section 1.1 (Blowups).
+
 This file proves the algebraic form of the formula `(∗)` after Volume 4, Lemma 1.1.3 of the handbook. Let `A` be a commutative ring, let `I` be an ideal of `A` and let `f, g ∈ I`. Let `B_f = A[I/f]` and `B_g = A[I/g]` be the two charts of `Singularity.idealChart`. The element `g/f` is in `B_f`, and `f/g` is in `B_g`. The overlap `D₊(f t) ∩ D₊(g t)` of the two charts of the blowup is `Spec (B_f)_{g/f}` in the first chart and `Spec (B_g)_{f/g}` in the second chart. We prove that the two rings are isomorphic, compatibly with the maps from `A`. We do not need that `f` or `g` is a nonzerodivisor.
 
 ## Main results

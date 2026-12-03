@@ -12,7 +12,7 @@ import Singularity.Surface.Lipman.IsolatedSingular
 /-!
 # The theorem of Lipman and rational singularities
 
-This module collects the files on the theorem of Lipman on surfaces and on rational singularities, Volume 4 of the handbook. The files prove the algebraic, numerical and affine steps of the results. The scheme theory and the cohomology around these steps are not in Lean.
+This module collects the files on the theorem of Lipman on surfaces and on rational singularities, Volume 4, Chapter 2 of the handbook (Sections 2.1, 2.2 and 2.3), with steps of Chapters 1 and 3 (Sections 1.1, 1.2 and 3.1). The files prove the algebraic, numerical and affine steps of the results. The scheme theory and the cohomology around these steps are not in Lean.
 
 ## Files
 

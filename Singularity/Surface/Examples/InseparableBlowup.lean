@@ -9,12 +9,18 @@ import Mathlib.Tactic.Ring
 /-!
 # The blowup of `z^p = x^(p+1) + y^(p+1)`
 
+Handbook: Volume 4, Section 2.3 (Examples in characteristic p).
+
 Let `k` be a field of characteristic `p > 0` and let `f = z^p - x^(p+1) - y^(p+1)`. Volume 4, Example 2.3.5 of the handbook shows that the blowup of `V(f)` at the origin has exactly `p + 1` singular points. This file proves the algebraic steps of the proof.
+
+## Main results
 
 * `Singularity.inseparable_xChart` and `Singularity.inseparable_zChart`: the substitutions of the `x`-chart and the `z`-chart. With `y = x y_1` and `z = x z_1`, `f = x^p (z_1^p - x h(y_1))` with `h = 1 + y_1^(p+1)`. With `x = z x_1` and `y = z y_1`, `f = z^p (1 - z (x_1^(p+1) + y_1^(p+1)))`. These hold in each commutative ring.
 * `Singularity.derivative_one_add_X_pow_succ`: in characteristic `p`, `h' = (p + 1) y_1^p = y_1^p`.
 * `Singularity.separable_one_add_X_pow_succ`: `h` is separable, since `1 · h + (-y_1) · h' = 1`.
 * `Singularity.card_roots_one_add_X_pow_succ`: over an algebraically closed field of characteristic `p`, `h` has exactly `p + 1` distinct roots `c_1, ..., c_(p+1)`. These give the `p + 1` singular points `P_i = (0, c_i, 0)` of the `x`-chart.
+
+## What is not proved
 
 The file does not prove that the points `P_i` are the singular points, the normality of the blowup, or the local form of the blowup at `P_i`.
 -/

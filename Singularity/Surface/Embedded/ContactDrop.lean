@@ -15,6 +15,8 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # The order and the contact go down on the local rings of the blowup
 
+Handbook: Volume 4, Section 3.1 (Embedded resolution and history).
+
 This file proves two facts of Volume 4, Chapter 3 of the handbook (the embedded resolution of a curve on a surface) on the local rings of the chart `B = R[𝔪/x]` of the blowup of a regular local ring `R` of dimension `2` at its closed point. The first fact is Lemma 3.1.7, part 4: the strict transform of a curve of order `m` has order at most `m` at each point of the exceptional curve `E`. The second fact is Step 3 of the proof of Theorem 3.1.8: the contact of two components goes down by `1`.
 
 Let `𝔪 = (x, y)` and let `Q` be a prime of `B` with `x ∈ Q`, that is, a point of `E` in the chart of `x`. Let `C = B_Q` be the local ring at `Q`. The theorems on the contact hold for every localization `C` of `B` at `Q`. The ring `B` is the ring `Singularity.idealChart (maximalIdeal R) x` of the chart `Spec R[𝔪/x]` of the blowup scheme.

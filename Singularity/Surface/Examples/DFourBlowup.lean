@@ -11,14 +11,22 @@ import Mathlib.Tactic.NormNum
 /-!
 # The blowup of the singularity `D_4`
 
+Handbook: Volume 4, Section 2.3 (Examples in characteristic p).
+
 Let `F = z^2 + xy(x + y)`. Volume 4, Example 2.3.11 of the handbook resolves `X = V(F)` in each characteristic, with the dual graph `D_4`. This file proves the algebraic steps of parts 1 and 2.
+
+## Main results
 
 * `Singularity.dFour_singular_origin`: part 1. In a domain of any characteristic, a common zero of `F`, `F_x = y(2x + y)`, `F_y = x(x + 2y)` and `F_z = 2z` is the origin.
 * `Singularity.dFour_xChart`, `Singularity.dFour_yChart` and `Singularity.dFour_zChart`: the three charts of the blowup at the origin. In the `x`-chart, `F = x^2 G` with `G = z_1^2 + x y_1 (1 + y_1)`.
 * `Singularity.dFour_xChart_singular_iff`: part 2. In a domain of any characteristic, the common zeros of `G` and its partial derivatives are the two points `(0, 0, 0)` and `(0, -1, 0)`.
 * `Singularity.dFour_order_z`: on `V(G)`, `z = x z_1` satisfies `z y_1 (1 + y_1) = -z_1^3`. Where `y_1 (1 + y_1)` is a unit, this gives `v_{E_0}(z) = 3`.
 
-The identities hold in each commutative ring. The file does not prove the claims on normality, the local forms at the singular points, part 3, or the self-intersections.
+The identities hold in each commutative ring.
+
+## What is not proved
+
+The file does not prove the claims on normality, the local forms at the singular points, part 3, or the self-intersections.
 -/
 
 namespace Singularity

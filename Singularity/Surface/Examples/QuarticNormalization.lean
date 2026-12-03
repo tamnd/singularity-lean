@@ -13,7 +13,11 @@ import Mathlib.Tactic.Ring
 /-!
 # The blowup of `z^2 = x^4 + y^4` and its normalization
 
+Handbook: Volume 4, Section 2.3 (Examples in characteristic p).
+
 Let `f = z^2 - x^4 - y^4`. Volume 4, Example 2.3.6 of the handbook shows that the blowup of `V(f)` at the origin is not normal, and that its normalization is regular. This file proves the algebraic steps of the proof.
+
+## Main results
 
 * `Singularity.quartic_xChart`, `Singularity.quartic_yChart` and `Singularity.quartic_zChart`: the three charts. With `y = x y_1` and `z = x z_1`, `f = x^2 (z_1^2 - x^2 h)` with `h = 1 + y_1^4`.
 * `Singularity.quarticNormHom` and `Singularity.quarticNormHom_equation`: the map `B → C` with `x ↦ x`, `y_1 ↦ y_1`, `z_1 ↦ x w`, where `C = k[x, y_1, w]/(w^2 - h)`, sends the equation `z_1^2 - x^2 h` of `B` to `0`. The induced map of the quotient is `Singularity.quarticNormQuot`.
@@ -23,7 +27,11 @@ Let `f = z^2 - x^4 - y^4`. Volume 4, Example 2.3.6 of the handbook shows that th
 * `Singularity.quartic_overlap`: on the overlap of the charts, `z / y^2 = (z / x^2) (x / y)^2`, that is, `w' = w / y_1^2`.
 * `Singularity.quartic_charTwo`: in characteristic `2`, `z^2 - x^4 - y^4 = (z + x^2 + y^2)^2`.
 
-The identities hold in each commutative ring. The file does not prove that `C` is the integral closure of `B`, the claims on normality, the computation of `H^1` of the exceptional curve, or the claim that the singularity is not rational.
+The identities hold in each commutative ring.
+
+## What is not proved
+
+The file does not prove that `C` is the integral closure of `B`, the claims on normality, the computation of `H^1` of the exceptional curve, or the claim that the singularity is not rational.
 -/
 
 open MvPolynomial

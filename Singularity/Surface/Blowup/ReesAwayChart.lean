@@ -8,6 +8,8 @@ import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
 /-!
 # The degree 0 part of `S_{x t}` is the chart `A[I/x]`
 
+Handbook: Volume 4, Section 1.1 (Blowups); Volume 8, Section 2.4 (The extension of the family and the end of the proof).
+
 This file proves the algebraic core of Volume 4, Lemma 1.1.3, part 2 of the handbook, and applies it to the blowup of the node in Volume 8, Proposition 2.4.3. Let `A` be a commutative ring, let `I` be an ideal of `A` and let `x ∈ I`. Let `S = ⊕ I^n t^n` be the Rees algebra of `I`. The open set `D₊(x t)` of the blowup `Proj S` is `Spec S_(x t)`, where `S_(x t)` is the degree 0 part of the localization of `S` at `x t`. We prove that `S_(x t)` is isomorphic to the chart `A[I/x]` of `Singularity.idealChart`. We do not need that `x` is a nonzerodivisor.
 
 We use the Rees algebra `reesAlgebra I` of Mathlib, a subalgebra of `A[t]`. Mathlib does not give it a grading, so we define the grading by the submodules `reesGrade I n` of monomials of degree `n`, and we prove that this is a graded ring. Then the degree 0 part of the localization is `HomogeneousLocalization.Away (reesGrade I) (x t)` of Mathlib.

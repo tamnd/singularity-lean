@@ -10,13 +10,21 @@ import Mathlib.Tactic.Ring
 /-!
 # The embedded resolution of the two cusps `y^2 = x^3` and `y^2 = x^5`
 
+Handbook: Volume 4, Section 3.1 (Embedded resolution and history).
+
 Let `f = (y^2 - x^3)(y^2 - x^5)`. Volume 4, Example 3.1.10 of the handbook resolves the curve `C = V(f)` with five blowups of points. This file proves the algebraic identities of parts 1, 2 and 4.
+
+## Main results
 
 * `Singularity.cuspPair_inter`: part 1, the curves `C_1 = V(y^2 - x^3)` and `C_2 = V(y^2 - x^5)` meet only at the origin of `S = A^2 \ V(1 - x^2)`. The statement holds in each ring without zero divisors.
 * `Singularity.cuspPair_chart_one`, `Singularity.cuspPair_chart_two_y`, `Singularity.cuspPair_chart_two_x` and `Singularity.cuspPair_chart_three`: the substitutions of part 2 in the charts of the first three blowups.
 * `Singularity.cuspPair_order_one` to `Singularity.cuspPair_order_five`: part 4. In a chart of the blowup `i` that contains the generic point of `E_i`, the composite substitution writes `f` as `e^(v_i)` times a polynomial that `e` does not divide, where `e` is the local equation of `E_i`. The exponents are `4, 7, 8, 12, 16`. The identities also give the orders of `f` along the earlier curves that pass through the chart.
 
-The identities hold in each commutative ring. The file does not prove that the factors are not divisible by `e`, the claims on regularity and normal crossings, the value `δ = 9`, or part 3.
+The identities hold in each commutative ring.
+
+## What is not proved
+
+The file does not prove that the factors are not divisible by `e`, the claims on regularity and normal crossings, the value `δ = 9`, or part 3.
 -/
 
 namespace Singularity

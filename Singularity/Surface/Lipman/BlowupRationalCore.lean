@@ -16,8 +16,12 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # Algebraic cores of blowups, normalization and rational singularities
 
+Handbook: Volume 4, Sections 1.1 (Blowups), 1.2 (Normal surfaces), 2.1 (Rational singularities), 2.2 (The theorem of Lipman) and 2.3 (Examples in characteristic p).
+
 This file proves the ring theoretic cores of several results of Volume 4 of the handbook.
-None of them is proved on schemes. The main declarations are as follows.
+None of them is proved on schemes.
+
+## Main results
 
 Definition 1.1.1 (the Rees algebra and the charts of the blowup). The Rees algebra is
 Mathlib's `reesAlgebra I`, the graded algebra `⊕ I^n t^n` inside `R[t]`.
@@ -79,7 +83,9 @@ Lemma 2.3.9, part 2 (the count of zeros of a form on `P^1`). Let `G` be a nonzer
   `X_0 ≠ 0` plus its length at the point `X_0 = 0` is `n`. Thus a section of `O(n)` has `n`
   zeros, counted with length.
 
-Not proved. Definitions 1.1.1 and 1.1.4 are not formalized on schemes: there is no `Proj` and no
+## What is not proved
+
+Definitions 1.1.1 and 1.1.4 are not formalized on schemes: there is no `Proj` and no
 scheme theoretic closure here. Definition 1.1.8, Corollary 1.1.9 and Remark 1.1.10 (the
 self-intersection `E · E = -1`) need line bundles on `P^1` and their degree, and they are not
 proved. The statement on schemes of Definition 1.2.1 and Corollary 1.2.5 is not proved; in

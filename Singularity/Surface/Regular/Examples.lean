@@ -12,8 +12,12 @@ import Singularity.Alteration.NodeBlowup.Regular
 /-!
 # The surfaces `A_m` over a field
 
+Handbook: Volume 1, Section 1.2 (Regular local rings).
+
 This file proves Volume 1, Example 1.2.11 of the handbook in part: the surfaces `A_m` and the
 ramified discrete valuation ring.
+
+## Main results
 
 Let `k` be a field, let `𝔪 = (X 0, X 1, X 2)` in `k[X 0, X 1, X 2]` and let `S` be the
 localization at `𝔪`. Put `f_m = X 0 * X 1 - X 2 ^ (m + 1)`.
@@ -42,9 +46,12 @@ sends `f_0` to `-ε`. To show `x^2 - p ∉ 𝔪_S²` we take constant coefficien
 `p² ℤ`, while `(x^2 - p) s` has constant coefficient `-p s(0)` with `p ∤ s(0)`. The class of
 `x` in `S / (x^2 - p)` is not zero, because the map `x ↦ ε` to `𝔽_p[ε]` kills `x^2 - p`.
 
-Not proved here: the dimension statements, the isomorphism `S / (f_0) ≅ k[x, y]_(x, y)`, the
-arithmetic regular local ring `ℤ[x]_(p, x)` of dimension 2 (beyond its regularity, which comes
-from Mathlib), the statement that `R / (p)` is not regular, and the arithmetic cusp.
+## What is not proved
+
+The following claims are not proved here: the dimension statements, the isomorphism
+`S / (f_0) ≅ k[x, y]_(x, y)`, the arithmetic regular local ring `ℤ[x]_(p, x)` of dimension 2
+(beyond its regularity, which comes from Mathlib), the statement that `R / (p)` is not regular,
+and the arithmetic cusp.
 -/
 
 open IsLocalRing Ideal

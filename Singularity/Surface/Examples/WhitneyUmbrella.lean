@@ -9,7 +9,11 @@ import Mathlib.Tactic.Ring
 /-!
 # The Whitney umbrella `x^2 = y^2 z`
 
+Handbook: Volume 4, Sections 1.2 (Normal surfaces) and 3.1 (Embedded resolution and history).
+
 Let `F = x^2 - y^2 z`. This file proves the algebraic identities of two statements of Volume 4 of the handbook on the Whitney umbrella `X = V(F)`.
+
+## Main results
 
 Example 1.2.7, part 2: the normalization is `ν : A^2 = Spec k[s, t] → X` with `x ↦ st`, `y ↦ s`, `z ↦ t^2`.
 
@@ -21,6 +25,8 @@ Example 3.1.6, parts 2 and 3: the charts of the blowups of `A^3`.
 
 * `Singularity.whitney_lineChart_x` and `Singularity.whitney_lineChart_y`: the two charts of the blowup along the line `L = V(x, y)`. With `x = y x_2` we get `F = y^2 (x_2^2 - z)`, and with `y = x y_3` we get `F = x^2 (1 - y_3^2 z)`.
 * `Singularity.whitney_pointChart_z`: the `z`-chart of the blowup at the origin. With `x = z x_1` and `y = z y_1` we get `F = z^2 (x_1^2 - y_1^2 z)`, which is the same equation as `F`.
+
+## What is not proved
 
 The file does not prove that `ν` is injective or that it is the normalization, and it does not prove the claims on regularity and normal crossings.
 -/

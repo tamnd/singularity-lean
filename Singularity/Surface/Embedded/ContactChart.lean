@@ -8,6 +8,8 @@ import Mathlib.RingTheory.AdjoinRoot
 /-!
 # The contact of two components in the chart of a blowup
 
+Handbook: Volume 4, Section 3.1 (Embedded resolution and history).
+
 This file proves more of Step 3 of the proof of Volume 4, Theorem 3.1.8, part 2 of the handbook, in a chart model. Step 3 lowers the contact `ℓ_Q = ℓ(𝒪_Q/(a, b))` of two components `D_1 = V(a)` and `D_2 = V(b)` through a point `Q` with `ℓ_Q ≥ 2`. The proof chooses a regular system of parameters `u, v` at `Q` with `a = v`, writes `b = c v + q` with `c` a unit and `q ∈ 𝔪_Q^2`, and blows up `Q`. In the chart `B = R[v/u]`, with `t = v/u`, the strict transforms are `V(t)` and `V(b/u)`. The ring `B/(t)` is `R/(v)`, a discrete valuation ring with uniformizer `u`, and so the new contact is `ℓ_Q - 1`.
 
 We use the chart model `B = R[T]/(u T - v)` of the handbook (Lemma 3.1.7, part 1), as `AdjoinRoot (C u * X - C v)`, with `t` the root. Here `R` is any commutative ring and `u, v ∈ R`. In the local statements `R` is a local ring with maximal ideal `(u, v)`.
