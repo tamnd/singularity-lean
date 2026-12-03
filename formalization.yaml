@@ -11876,8 +11876,8 @@ status:
       note: 'Part of the proof of Target T1, Lemma A3.2 in additive form. With a map e from the values to the real numbers and an upper bound Lambda of the distances of t, each index of the least value of e(beta_k) + k Lambda is a power of p.'
     - name: Singularity.PropertyMPseudoLimitStep
       kind: statement
-      status: known
-      note: Target T9 of the milestone HR3. Let F = E(t) be a function field over k with a valuation of rank one, and let t be a limit of a pseudo Cauchy sequence in E of transcendental type, indexed by the natural numbers. If E has the property M, then F has the property M. This is a definition of a proposition, not an axiom. It is proved in the handbook (Volume 9, Theorem 3.58.7) and not in Lean.
+      status: proved
+      note: Target T9 of the milestone HR3. Let F = E(t) be a function field over k with a valuation of rank one, and let t be a limit of a pseudo Cauchy sequence in E of transcendental type, indexed by the natural numbers. If E has the property M, then F has the property M. This is a definition of a proposition, not an axiom. It is proved in the handbook (Volume 9, Theorem 3.58.7), and in Lean by T9Assembly.propertyMPseudoLimitStep_holds (issue #677).
     - name: Singularity.IsValueIndependent
       kind: definition
       status: proved
@@ -15838,3 +15838,43 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, box A4. T0KernelsFour gives the core problem P1 in dimension 4 for each prime p.'
+    - name: Singularity.T9Assembly.TaylorBound
+      kind: statement
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, boxes C1 to C3. Volume IX, Lemma 3.58.6 of the handbook, the Taylor bound of transcendental type. For a limit t of a pseudo Cauchy sequence c of transcendental type and a finite set Z of nonzero polynomials, there are indices rho < sigma such that with c0 = c sigma, mu = c sigma - c rho and t'' = (t - c0) / mu, the value of t'' is less than 1, t'' is transcendental with E(t'') = E(t), and for each g in Z the Taylor formula in t'' holds and the constant term g(c0) is not zero, has the value of g(t), and has strictly the least value. This is a named hypothesis, not an axiom. It is proved in T9Assembly.taylorBound_holds.'
+    - name: Singularity.T9Assembly.PolynomialStateExists
+      kind: statement
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, boxes D1 to D4. Volume IX, Lemma 3.45.17 of the handbook for one variable. For F = E(t'') with t'' transcendental over E and of value less than 1, each state (R, D) of E gives a state (R'', D'') of F with R in R'', t'' in R'' and each element of D in D''. This is a named hypothesis, not an axiom. It is proved in T9Assembly.polynomialStateExists_holds.'
+    - name: Singularity.T9Assembly.propertyMPseudoLimitStep_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Target T9 from two named hypotheses, issue #677, box A1. Volume IX, Theorem 3.58.7 of the handbook, Steps 1 to 5. TaylorBound and PolynomialStateExists give PropertyMPseudoLimitStep.'
+    - name: Singularity.T9Assembly.taylorBound_holds
+      kind: theorem
+      status: proved
+      note: 'Issue #677, boxes C1 to C3. Volume IX, Lemma 3.58.6 of the handbook. The named hypothesis TaylorBound holds. This is T9TaylorBound.exists_taylorBound.'
+    - name: Singularity.T9Assembly.polynomialStateExists_holds
+      kind: theorem
+      status: proved
+      note: 'Issue #677, boxes D1 to D4. Volume IX, Lemma 3.45.17 of the handbook for one variable. The named hypothesis PolynomialStateExists holds. This is PolynomialState.exists_isState_polynomial.'
+    - name: Singularity.T9Assembly.propertyMPseudoLimitStep_holds
+      kind: theorem
+      status: proved
+      note: 'Target T9 of the milestone S13, issue #677. Volume IX, Theorem 3.58.7 of the handbook. PropertyMPseudoLimitStep holds. This is propertyMPseudoLimitStep_of_hypotheses with taylorBound_holds and polynomialStateExists_holds.'
+    - name: Singularity.T9Rules.isState_dividesIn_of_div_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box E1. Volume IX, rule (C) after Definition 3.45.2 of the handbook. Two nonzero elements that are comparable for divisibility in the ring of a state, with quotient b / a in the valuation ring, satisfy b / a in the ring.'
+    - name: Singularity.IsMonomial.map
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box E2. Volume IX, rule (D) after Definition 3.45.2 of the handbook. A monomial of a state of E maps to a monomial of a state of F, if the ring maps into the ring and each parameter maps to a monomial.'
+    - name: Singularity.T9Steps.div_mem_of_taylor
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box E4. Volume IX, Theorem 3.58.7, Step 3 of the handbook. If the Taylor formula in t'' holds and the constant term has the least value, then g(t) / g(c0) lies in R''. With inv_div_mem_of_taylor it is a unit of R''.'
+    - name: Singularity.T9Steps.isMonomial_and_isTotallyOrdered
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, boxes E5 and E6. Volume IX, Theorem 3.58.7, Steps 4 and 5 of the handbook. The quotients a(t) / b(t) are monomials of the polynomial state and are totally ordered by divisibility.'
