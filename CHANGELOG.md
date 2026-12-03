@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.5.0 - 2026-12-03
+
 ### Added
 
 - Prove the Lean statement of Target T1 (issue #509) for a prime `p`, in `Singularity/Valuation/T1Proof.lean`. `T1Proof.localUniformizationDefectOneFinitelyGenerated_holds` proves `LocalUniformizationDefectOneFinitelyGenerated p r` for each `r`, and `T1Proof.localUniformizationDefectOneFinitelyGeneratedFour_holds` proves the case `r = 3`. The proof puts together `T2TameRootChange.tameRootChange_holds` (#662) and `T1RationalFrobenius.localUniformizationDefectOneFinitelyGenerated_of_tameRootChange` (#661). The axioms are `propext`, `Classical.choice` and `Quot.sound`. The statement is about valuations of rank 1 with residue field `k` and a finitely generated value group. Local uniformization of all valuations in characteristic `p` in dimension 4 or more is not proved.
