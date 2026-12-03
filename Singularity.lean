@@ -270,11 +270,6 @@ import Singularity.Fidelity.Fundamental
 import Singularity.Fidelity.Principalization
 import Singularity.Scheme.Embedded
 import Singularity.Valuation.Abhyankar
-import Singularity.Valuation.AbhyankarEquality
-import Singularity.Valuation.AbhyankarResidue
-import Singularity.Valuation.AbhyankarValueGroupSum
-import Singularity.Valuation.AbhyankarFiniteGeneration
-import Singularity.Valuation.AbhyankarRationalRank
 import Singularity.Valuation.ZariskiRiemann
 import Singularity.Valuation.SchemeCenter
 import Singularity.Valuation.CenterAlong
@@ -361,11 +356,8 @@ import Singularity.Valuation.DecompositionFieldImmediate
 import Singularity.Valuation.AbhyankarSubfield
 import Singularity.Valuation.GroundFieldTrdeg
 import Singularity.Valuation.ResidueTranscendenceReduction
-import Singularity.Valuation.AbhyankarResidueField
 import Singularity.Valuation.UniformizationCorollaries
-import Singularity.Valuation.AbhyankarValueGroup
 import Singularity.Valuation.AbhyankarSubfieldBasis
-import Singularity.Valuation.AbhyankarResidueSeparable
 import Singularity.Valuation.FactorialSeries
 import Singularity.Valuation.FactorialArc
 import Singularity.Valuation.QuadraticSequence
@@ -377,7 +369,6 @@ import Singularity.Valuation.DominantIndexLimit
 import Singularity.Valuation.ImmediateLeadingTerm
 import Singularity.Valuation.TwoLimitsLeastIndex
 import Singularity.Valuation.GradedIndependence
-import Singularity.Valuation.AbhyankarRankOne
 import Singularity.Valuation.ConvexSubgroup
 import Singularity.Valuation.ValuationProperties
 import Singularity.Valuation.Chevalley

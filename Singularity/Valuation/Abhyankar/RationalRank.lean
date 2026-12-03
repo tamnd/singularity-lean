@@ -3,8 +3,8 @@ Copyright (c) 2026. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.FieldTheory.FinTrdeg
-import Singularity.Valuation.Abhyankar
-import Singularity.Valuation.AbhyankarFiniteGeneration
+import Singularity.Valuation.Abhyankar.Basic
+import Singularity.Valuation.Abhyankar.FiniteGeneration
 
 /-!
 # Theorem 2.2.2 with the rational rank

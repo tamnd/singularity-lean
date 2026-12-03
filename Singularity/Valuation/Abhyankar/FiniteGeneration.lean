@@ -3,12 +3,12 @@ Copyright (c) 2026 Singularity contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Singularity.Valuation.AbhyankarEquality
-import Singularity.Valuation.AbhyankarResidue
-import Singularity.Valuation.AbhyankarResidueField
--- The value group file of agent W, renamed from `AbhyankarValueGroup` because the repo already
--- has a module `Singularity.Valuation.AbhyankarValueGroup`.
-import Singularity.Valuation.AbhyankarValueGroupSum
+import Singularity.Valuation.Abhyankar.Equality
+import Singularity.Valuation.Abhyankar.Residue
+import Singularity.Valuation.Abhyankar.ResidueField
+-- The value group file of agent W, named `ValueGroupSum` because the folder already
+-- has a module `Singularity.Valuation.Abhyankar.ValueGroup`.
+import Singularity.Valuation.Abhyankar.ValueGroupSum
 
 /-!
 # The case of equality in the inequality of Abhyankar
