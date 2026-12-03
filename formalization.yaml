@@ -12484,12 +12484,12 @@ status:
       note: Let H be a subgroup of an additive group G such that d x is in H for each x in G, with d prime to p. A family of elements of H that is independent modulo p in H is independent modulo p in G. The proof uses the lemma mem_of_nsmul_mem_of_coprime of the module PrimeToPLattice, which is Lemma 4.3.3 of Volume 9 of the handbook.
     - name: Singularity.LocalUniformizationTameCorankOne
       kind: statement
-      status: open
-      note: Target T2 of the milestone HR2, the tame part, for local uniformization. Local uniformization for the valuations of rank 1 with residue field k and rational rank r, of a function field of transcendence degree r + 1 over an algebraically closed field k of characteristic p, when r elements of the value group are independent modulo p, that is dim Γ/pΓ = r. This is a definition of a proposition, not an axiom. It has a written proof in the project that is not published. For a prime p it is proved in Lean (Singularity.T2Proof.localUniformizationTameCorankOne_holds). The case p = 0 is not proved in Lean.
+      status: proved
+      note: Target T2 of the milestone HR2, the tame part, for local uniformization. Local uniformization for the valuations of rank 1 with residue field k and rational rank r, of a function field of transcendence degree r + 1 over an algebraically closed field k of characteristic p, when r elements of the value group are independent modulo p, that is dim Γ/pΓ = r. This is a definition of a proposition, not an axiom. It has a written proof in the project that is not published. For a prime p it is proved in Lean (Singularity.T2Proof.localUniformizationTameCorankOne_holds), and for each p (Singularity.T2CharZero.localUniformizationTameCorankOne_all).
     - name: Singularity.PropertyMTameCorankOne
       kind: statement
-      status: open
-      note: Target T2 of the milestone HR2, the tame part, for the property M. The hypotheses of LocalUniformizationTameCorankOne, with the conclusion that K has the property M. This is a definition of a proposition, not an axiom. It has a written proof in the project that is not published. For a prime p it is proved in Lean (Singularity.T2Proof.propertyMTameCorankOne_holds). The case p = 0 is not proved in Lean.
+      status: proved
+      note: Target T2 of the milestone HR2, the tame part, for the property M. The hypotheses of LocalUniformizationTameCorankOne, with the conclusion that K has the property M. This is a definition of a proposition, not an axiom. It has a written proof in the project that is not published. For a prime p it is proved in Lean (Singularity.T2Proof.propertyMTameCorankOne_holds), and for each p (Singularity.T2CharZero.propertyMTameCorankOne_all).
     - name: Singularity.LocalUniformizationWildCorankOne
       kind: statement
       status: open
@@ -14830,7 +14830,7 @@ status:
     - name: Singularity.T2Assembly.T2Hypotheses
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. For a prime p each hypothesis is proved in its own module, and Singularity.T2Proof.t2Hypotheses_holds collects them. For p = 0, six of them (CompleteChoice, ChainExists, TameDescent, Perturbation, MonomialChange and FiniteChainM) are not proved in Lean.'
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. For a prime p each hypothesis is proved in its own module, and Singularity.T2Proof.t2Hypotheses_holds collects them. For p = 0 the six others (CompleteChoice, ChainExists, TameDescent, Perturbation, MonomialChange and FiniteChainM) are proved in T2CharZeroMaximal, T2CharZeroComplete and T2CharZeroChain, and Singularity.T2CharZero.t2Hypotheses_zero collects them.'
     - name: Singularity.T2Assembly.exists_valuation_sub_lt
       kind: theorem
       status: proved
@@ -14850,11 +14850,11 @@ status:
     - name: Singularity.T2Assembly.localUniformizationTameCorankOne_of_hypotheses
       kind: theorem
       status: proved
-      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The named hypotheses and the statement of Target T1 give the local uniformization part of Target T2. The case split on a finitely generated value group is in the proof. For a prime p the hypotheses are proved, see Singularity.T2Proof.'
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The named hypotheses and the statement of Target T1 give the local uniformization part of Target T2. The case split on a finitely generated value group is in the proof. For a prime p the hypotheses are proved, see Singularity.T2Proof, and for p = 0, see Singularity.T2CharZero.'
     - name: Singularity.T2Assembly.propertyMTameCorankOne_of_hypotheses
       kind: theorem
       status: proved
-      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The named hypotheses give the property M part of Target T2. The case split on a finitely generated value group is in the proof. For a prime p the hypotheses are proved, see Singularity.T2Proof.'
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The named hypotheses give the property M part of Target T2. The case split on a finitely generated value group is in the proof. For a prime p the hypotheses are proved, see Singularity.T2Proof, and for p = 0, see Singularity.T2CharZero.'
     - name: Singularity.T2Perturbation.UnionBaseMaximal
       kind: statement
       status: open
@@ -15880,6 +15880,34 @@ status:
       kind: theorem
       status: proved
       note: 'Target T2, issue #580, Volume IX, Theorem 5.5.3, step 2 of the proof, of the handbook, for p = 0. The field change of T2Assembly.T2Hypotheses 0 r holds.'
+    - name: Singularity.T2CharZeroChain.henselization_eq
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, Volume IX, Proposition 5.4.10 of the handbook, for p = 0. Let K/k(x, t) be separable. Then K^h = B(t)^h, where B is the union base. K^h is algebraic and immediate over the henselian field B(t)^h, and a henselian field of residue characteristic 0 is algebraically maximal.'
+    - name: Singularity.T2CharZeroChain.chainExists_zero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, Volume IX, Proposition 5.4.10 of the handbook, for p = 0. The field chain of T2Assembly.T2Hypotheses 0 r holds, with n0 = 1, psi = phi and no defect step.'
+    - name: Singularity.T2CharZero.t2Hypotheses_zero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for p = 0. The fourteen named hypotheses T2Assembly.T2Hypotheses 0 r hold.'
+    - name: Singularity.T2CharZero.propertyMTameCorankOne_zero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, for p = 0. For each r, PropertyMTameCorankOne 0 r holds.'
+    - name: Singularity.T2CharZero.localUniformizationTameCorankOne_zero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, for p = 0. For each r, LocalUniformizationTameCorankOne 0 r holds. The proof uses Lemma 3.45.6 (T2Proof.localUniformizationTameCorankOne_of_propertyMTameCorankOne) and does not use Target T1.'
+    - name: Singularity.T2CharZero.propertyMTameCorankOne_all
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580. For each p and r, PropertyMTameCorankOne p r holds.'
+    - name: Singularity.T2CharZero.localUniformizationTameCorankOne_all
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580. For each p and r, LocalUniformizationTameCorankOne p r holds.'
     - name: Singularity.T6Coarsening.IsSmallestNontrivialConvexSubgroup
       kind: definition
       status: proved

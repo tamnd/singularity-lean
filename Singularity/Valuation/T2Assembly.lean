@@ -52,7 +52,7 @@ The proof follows Theorem 5.1.1 of the handbook in the form of Corollary 5.10.5.
 
 ## What is not proved
 
-* This file does not prove the fourteen hypotheses of `T2Hypotheses`. For a prime `p` they are proved in other modules, and `Singularity.T2Proof.t2Hypotheses_holds` collects them. For `p = 0`, six of them are not proved in Lean.
+* This file does not prove the fourteen hypotheses of `T2Hypotheses`. For a prime `p` they are proved in other modules, and `Singularity.T2Proof.t2Hypotheses_holds` collects them. For `p = 0` they are proved in `Singularity.Valuation.T2CharZeroMaximal`, `Singularity.Valuation.T2CharZeroComplete` and `Singularity.Valuation.T2CharZeroChain`, and `Singularity.T2CharZero.t2Hypotheses_zero` collects them.
 * The file does not use Lemma 3.45.6 (M gives local uniformization, `Singularity.hasLocalUniformization_of_hasPropertyM`). For this reason the local uniformization in the case of a finitely generated value group comes from Target T1, and `ChainM` gives local uniformization of `E'` with the property M.
 * Partial Lean results for the hypotheses: `Singularity.CoherentMonomials.exists_monoidHom_of_isIndependentModP` (Lemma 3.55.11 for a henselian valuation ring with a separably closed residue field, used for `MonomialSection`), the kernels of `Singularity.Valuation.T2DistanceKernel` and of the modules of Target T1 (used for `DefectStep`), and `Singularity.T1PBasisExists.exists_isPBasis_superset_of_perfectField` (used for `PBasisExists`). This file does not use them.
 
