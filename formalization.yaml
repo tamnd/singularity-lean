@@ -17775,6 +17775,62 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b. If K is the fraction field of a chart A, then each finite subset of K has a nonzero common denominator in A.'
+    - name: Singularity.T8TraceIdeal.traceIdeal
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The trace ideal J(A:J) of a finite subset F of K over a ring A with a map to K. It is spanned by the products af with a in the colon set (A:J) and f in F.'
+    - name: Singularity.T8TraceIdeal.traceIdeal_ne_bot
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The trace ideal is not zero if each element of K is a fraction of elements of A and F has a nonzero element.'
+    - name: Singularity.T8TraceIdeal.map_traceIdeal_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The trace ideal commutes with localization, because F is finite.'
+    - name: Singularity.T8TraceIdeal.traceIdeal_eq_top_of_isPrincipalIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If F is principal in A, then the trace ideal of F is the unit ideal.'
+    - name: Singularity.T8TraceIdeal.isPrincipalIn_of_isInvertibleAt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Let A map to a local ring R in K. If the trace ideal of F generates an invertible ideal of R, then F is principal in R.'
+    - name: Singularity.T8TraceIdeal.isInvertibleAt_map_traceIdeal_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. For a local ring R that is a localization of A, the trace ideal generates an invertible ideal of R if and only if F is principal in R.'
+    - name: Singularity.T8TraceIdeal.isPrincipalAtCenter_iff_isInvertibleAt_traceIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A finite subset F of K is principal at the center of a valuation on a chart A if and only if its trace ideal is invertible in the local ring at the center. This replaces the polar divisor twist of Volume 9, Lemma 12.14.6.'
+    - name: Singularity.T8TraceIdeal.traceIdealSheaf
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The trace ideal sheaf of a finite subset F of K on an integral scheme whose function field is K. Its ideal on an affine open U is the trace ideal of F over the sections on U.'
+    - name: Singularity.T8TraceIdeal.stalkIdeal_traceIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The stalk of the trace ideal sheaf at a point is the trace ideal of F over the stalk.'
+    - name: Singularity.T8TraceIdeal.invertibleLocus_traceIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The invertible locus of the trace ideal sheaf is the set of the points where F is principal in the stalk.'
+    - name: Singularity.T8TraceIdeal.interior_support_traceIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If F has a nonzero element, then the support of the trace ideal sheaf has empty interior.'
+    - name: Singularity.T8TraceIdeal.isPrincipalIn_of_isInvertibleAt_pullbackStalkIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If the pullback of the trace ideal sheaf to W is invertible at a point w, then F is principal in the stalk of W at w, for a map compatible with the values in K.'
+    - name: Singularity.T8TraceIdeal.isPrincipalIn_of_isInvertibleAt_of_isKMap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The same for a map of integral schemes that is the identity in K on the stalks.'
+    - name: Singularity.T8TraceIdeal.modelTraceIdealSheaf
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The trace ideal sheaf on the scheme of a model.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
