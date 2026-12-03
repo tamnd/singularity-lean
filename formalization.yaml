@@ -17231,6 +17231,50 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b. The isomorphism of the overlap of A with itself is the identity.'
+    - name: Singularity.T8ModelSchemeData.IsKMap
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A map of schemes keeps the values in K on the stalks. The stalk of Spec A at P has the value map from A_P into K.'
+    - name: Singularity.T8ModelSchemeData.ext_of_isKMap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Let X have injective values in K on its stalks. Two maps from X to Spec A that keep the values in K are equal.'
+    - name: Singularity.T8ModelSchemeData.isKMap_overlapIso_hom
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The isomorphism of the overlap of A with B and the overlap of B with A keeps the values in K on the stalks.'
+    - name: Singularity.T8ModelSchemeData.overlapIso_symm
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The isomorphism of the overlap of B with A and the overlap of A with B is the inverse of the isomorphism of the overlap of A with B and the overlap of B with A.'
+    - name: Singularity.T8ModelSchemeData.cocycle
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The isomorphisms of the overlaps of a family of finitely generated charts satisfy the cocycle condition on the triple overlaps.'
+    - name: Singularity.T8ModelSchemeData.glueData
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The gluing data of a family of finitely generated charts: the schemes Spec A_i glued along the overlaps.'
+    - name: Singularity.T8ModelSchemeData.chartι_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Two points of the charts are the same point of the glued scheme if and only if they have the same local ring in K.'
+    - name: Singularity.T8ModelSchemeData.localRing_injective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A point of the glued scheme of a family of charts is determined by its local ring in K.'
+    - name: Singularity.T8ModelSchemeData.modelScheme
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The scheme of a model of K/k, glued from the charts of the model along their overlaps.'
+    - name: Singularity.T8ModelSchemeData.range_modelLocalRing
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The points of the scheme of a model are the local rings A_P of the charts A of the model, each once.'
+    - name: Singularity.T8ModelSchemeData.isRegularScheme_modelScheme_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The scheme of a model is regular if and only if the model is regular.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
