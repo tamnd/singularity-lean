@@ -567,6 +567,7 @@ import Singularity.Valuation.T6Gluing
 import Singularity.Valuation.T8Join
 import Singularity.Valuation.T8RegularLocus
 import Singularity.Valuation.T8Reductions
+import Singularity.Valuation.T8FundamentalRoute
 import Singularity.Valuation.T0Statements
 import Singularity.Valuation.T0Induction
 import Singularity.Valuation.T0Assembly

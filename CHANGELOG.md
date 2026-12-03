@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove boxes E5, E6 and E7 of Target T8 of the milestone S16 (issue #686), in `Singularity/Valuation/T8FundamentalRoute.lean`. The condition (A^w)(N₀) of Volume 9, Definition 12.7.12, is stated for the models of Zariski (`WeakPatchingCondition`). Theorem 12.7.13 is proved with the open Step 5 (`RemovalStep`) as a hypothesis: (A^w)(N₀) gives `Fund_4(N₀)` (`fundamentalOn_of_weakPatchingCondition`), and the kernel K2 gives `FundamentalTheoremInDim p 4` (`fundamentalTheoremInDim_of_kernelTwo`). The file also proves `Fund_4(N₀)` for finitely many divisorial valuations (box E7, Proposition 12.7.18) and the case of an embedded resolution (box E6).
+
 ## 0.6.0 - 2026-12-03
 
 ### Added
