@@ -16927,3 +16927,43 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. PerturbationSeparable gives DescentByPerturbation. Theorem P is proved from this named statement only.'
+    - name: Singularity.hasRegularCenter_of_derivLogJacobian_eq_span
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B4.4, Volume IX, Corollary 2.8.11 of the handbook. Let E''/E have degree p, let W be a valuation subring of E'', and let A be an affine model of E/k in W with a regular local ring R at the center. Let theta be in E'' and not in E with theta^p = f in R. Let D and x be a family of coordinates of R whose values are a regular system of parameters, with each residue class a p-th power. If J_D(f) = x^alpha R, then W has a regular center on an affine model of E''/k that contains A. The proof combines Proposition 2.8.10 with monomialInseparableStep_of_prime.'
+    - name: Singularity.hasRegularCenter_of_derivLogJacobian_eq_span_of_residue
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B4.4, Volume IX, Corollary 2.8.11 of the handbook with its hypothesis on the residue field: k is perfect and the residue field of R is k.'
+    - name: Singularity.RegularParametersArePBasis.hasRegularCenter_of_derivLogJacobian_eq_span
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B4.4. Volume IX, Corollary 2.8.11 of the handbook for each regular system of parameters of R, with k perfect and residue field k. The open statement RegularParametersArePBasis is a hypothesis.'
+    - name: Singularity.hasRegularCenter_of_derivLogJacobian_eq_span_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B4.4. Volume IX, Corollary 2.8.11 of the handbook for the fraction field of k[x_i] over a perfect field k, the model k[x] and a valuation with its center at the origin. Each family of derivations dual to x is a family of coordinates, so there is no hypothesis on coordinates.'
+    - name: Singularity.exists_derivation_dual_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B4.4. The local ring of k[x] at the origin of a valuation has k-derivations D_i with D_i x_j = 1 if i = j and 0 if not.'
+    - name: Singularity.isLocalization_centerSubring
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B4.4. The local ring T_A at the center of a valuation is the localization of A at the elements of value 1.'
+    - name: Singularity.isPurelyInseparable_of_finrank_eq_prime
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B4.4. An extension of prime degree p in characteristic p with an element theta not in E and theta^p in E is purely inseparable.'
+    - name: Singularity.monomialInseparableStepRankOne_of_prime
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B4.4. The monomial step for the valuations of rank 1 of the route, MonomialInseparableStepRankOne p n k, holds for each prime p and each field k of characteristic p.'
+    - name: Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction_of_prime
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B4.4. This is resolutionDimFourCharP_of_problemW_rankOneReduction without the hypothesis hmono. The other hypotheses are not proved, and this does not prove resolution in dimension 4.'
+    - name: Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction_fund4_of_prime
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B4.4. This is resolutionDimFourCharP_of_problemW_rankOneReduction_fund4 without the hypothesis hmono. The other hypotheses are not proved, and this does not prove resolution in dimension 4.'
