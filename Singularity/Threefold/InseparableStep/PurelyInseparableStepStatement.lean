@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.LocalUniformizationCells
-import Singularity.Valuation.PthPowerApproximation
+import Singularity.Valuation.Temkin.PthPowerApproximation
 
 /-!
 # The statement of Target T7: one purely inseparable step of degree p
@@ -38,7 +38,7 @@ The field `k` is algebraically closed (`IsAlgClosed k`) and has characteristic `
 
 The file does not build the field `K(a ^ (1/p))`. The statement asks the conclusion for each field `L` with `[Algebra K L]` and `[Algebra k L]` over `K`, each `z ∈ L` with `z ^ p = a` and `Algebra.adjoin K {z} = ⊤`, and each valuation subring `W` of `L` with `W.comap (algebraMap K L) = V`. The condition `Algebra.adjoin K {z} = ⊤` is the hypothesis `hL` of `Singularity.range_eq_of_not_exists`. The condition `W.comap (algebraMap K L) = V` is the form of `Singularity.LocalUniformizationInseparableStep`. For a purely inseparable extension `L/K` there is exactly one such `W` (`Singularity.existsUnique_valuationSubring_comap_eq`), so `W` is the unique extension of `V`.
 
-The valuations are multiplicative, as in the file `Singularity/Valuation/PthPowerApproximation.lean`. So the largest element of `A(a)` in additive notation is a smallest value `V.valuation (a - h ^ p)` in multiplicative notation. Case R is the form `∃ h, ∀ h', v (a - h ^ p) ≤ v (a - h' ^ p)` of `Singularity.valuation_sub_pow_ne_of_isLeast` and `Singularity.relIndex_valueGroup_eq_of_isLeast`. Case D is its negation, the hypothesis `hno` of `Singularity.range_eq_of_not_exists`.
+The valuations are multiplicative, as in the file `Singularity/Valuation/Temkin/PthPowerApproximation.lean`. So the largest element of `A(a)` in additive notation is a smallest value `V.valuation (a - h ^ p)` in multiplicative notation. Case R is the form `∃ h, ∀ h', v (a - h ^ p) ≤ v (a - h' ^ p)` of `Singularity.valuation_sub_pow_ne_of_isLeast` and `Singularity.relIndex_valueGroup_eq_of_isLeast`. Case D is its negation, the hypothesis `hno` of `Singularity.range_eq_of_not_exists`.
 
 ## What is not proved
 

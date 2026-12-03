@@ -9,7 +9,7 @@ import Singularity.Valuation.Temkin.PthRootRamified
 
 Let `K` be a field of characteristic `p` with a valuation `v`, let `L` be a field extension of `K`, and let `θ ∈ L` with `θ ^ p = f ∈ K`. This file proves the parts of Lemma 4.6.1, Lemma 4.6.4 and Corollary 4.6.7 of Volume 5, Chapter 4, Section 4.6 of the handbook that are pure valuation theory. Each element `y` of `K[θ]` has `y ^ p ∈ K`. So two valuations of `L = K[θ]` that extend `v` are equal, the values of `K[θ]` are `p`-th roots of values of `v`, and the residue field of `K[θ]` is the residue field of `K` when the residue field of `K` is perfect.
 
-The valuations are multiplicative, as in the other files of the repository. A large additive value is a small multiplicative value. The hypothesis that the residue field of `v` is perfect is the hypothesis `hres` of `Singularity/Valuation/PthPowerApproximation.lean`: for each `u ∈ K` with `v u ≤ 1` there is `r ∈ K` with `v r ≤ 1` and `v (u - r ^ p) < 1`. The hypothesis `hw` says that `w` extends `v`.
+The valuations are multiplicative, as in the other files of the repository. A large additive value is a small multiplicative value. The hypothesis that the residue field of `v` is perfect is the hypothesis `hres` of `Singularity/Valuation/Temkin/PthPowerApproximation.lean`: for each `u ∈ K` with `v u ≤ 1` there is `r ∈ K` with `v r ≤ 1` and `v (u - r ^ p) < 1`. The hypothesis `hw` says that `w` extends `v`.
 
 ## Main results
 
