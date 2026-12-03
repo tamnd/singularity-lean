@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.8.4 - 2026-12-04
+
 ### Added
 
 - Prove Part T5-R of Target T5 in the case of transcendental type (milestone S13, issue #678, box A2 of the plan, Volume 9, Corollary 3.59.11 of the handbook), in `Singularity/Valuation/T5Transcendental.lean`. `T4Final.rationalFieldM_holds` proves Theorem 3.47.2 and Target T9 is proved, so `T5Transcendental.propertyMSecondLevelTranscendental_holds` holds for each $p$. `T5DescentRemainingHypotheses` keeps the two open hypotheses of the descent: the exchange of the levels and Corollaries P' and P''.
