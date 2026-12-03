@@ -14233,3 +14233,11 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T1. For a prime p, TameRootChange p r gives LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: TameRootChange is not proved.'
+    - name: Singularity.T1Proof.localUniformizationDefectOneFinitelyGenerated_holds
+      kind: theorem
+      status: proved
+      note: 'Target T1, issue #509. For a prime p and each r, LocalUniformizationDefectOneFinitelyGenerated p r holds. The proof is T1RationalFrobenius.localUniformizationDefectOneFinitelyGenerated_of_tameRootChange with T2TameRootChange.tameRootChange_holds. The axioms are propext, Classical.choice and Quot.sound. A reader outside the project has not checked the result.'
+    - name: Singularity.T1Proof.localUniformizationDefectOneFinitelyGeneratedFour_holds
+      kind: theorem
+      status: proved
+      note: 'Target T1 in dimension 4, issue #509. For a prime p, LocalUniformizationDefectOneFinitelyGeneratedFour p holds. This is the case r = 3 of T1Proof.localUniformizationDefectOneFinitelyGenerated_holds.'
