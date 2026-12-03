@@ -6256,6 +6256,114 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Theorem 1.1.7, parts 1 and 2 of the handbook, for the base Spec R of a regular local ring of dimension 2. The blowup is regular and S / m S is the polynomial ring in two variables over the residue field. The isomorphism of schemes E = P^1 is not proved.'
+    - name: Singularity.Algebra.nodeBlowupChart
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ring chart of the node files for the variable i.'
+    - name: Singularity.Algebra.nodeBlowupChart_u
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ring chart for u is nodeBlowupChartU.'
+    - name: Singularity.Algebra.nodeBlowupChart_v
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ring chart for v is nodeBlowupChartV.'
+    - name: Singularity.Algebra.nodeBlowupChart_t₁
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ring chart for t1 is nodeBlowupChartT.'
+    - name: Singularity.Algebra.nodeBlowupChart_t₂
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ring chart for t2 is nodeBlowupChartT2.'
+    - name: Singularity.Algebra.nodeBlowupChart_eq_idealChart
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ring chart for x is the chart P[I/x] of idealChart.'
+    - name: Singularity.Algebra.nodeBlowupChartRingEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ring isomorphism from the ring chart for x to the chart P[I/x].'
+    - name: Singularity.Algebra.coe_nodeBlowupChartRingEquiv
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ring isomorphism to P[I/x] keeps each element of the localization.'
+    - name: Singularity.Algebra.nodeBlowupScheme
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, as schemes. The blowup of the node along (u, v, t1, t2) is Proj of the Rees algebra.'
+    - name: Singularity.Algebra.nodeBlowupScheme_eq_proj
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, as schemes. The blowup of the node is Proj (reesGrade I).'
+    - name: Singularity.Algebra.nodeBlowupSchemeToSpec
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, as schemes. The structure map from the blowup of the node to Spec P.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartOpen
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, as schemes. The open set D+(x t) of the blowup of the node.'
+    - name: Singularity.Algebra.isAffineOpen_nodeBlowupSchemeChartOpen
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, as schemes. The open set D+(x t) of the blowup of the node is affine.'
+    - name: Singularity.Algebra.blowupSchemeChartIso_nodeBlowup
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, as schemes. The isomorphism D+(x t) to Spec P[I/x] comes from the ring isomorphism nodeBlowupAwayEquiv.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartIso
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, as schemes. The open set D+(x t) is isomorphic to Spec of the ring chart for x.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartι
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, as schemes. The chart map from Spec of the ring chart for x to the blowup of the node.'
+    - name: Singularity.Algebra.isOpenImmersion_nodeBlowupSchemeChartι
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, as schemes. The chart map of the blowup of the node is an open immersion.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartIso_inv_ι
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, as schemes. The chart map is the inverse of the chart isomorphism followed by the inclusion of D+(x t).'
+    - name: Singularity.Algebra.opensRange_nodeBlowupSchemeChartι
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, as schemes. The image of the chart map for x is D+(x t).'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartι_toSpec
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, as schemes. The chart map is a map over Spec P.'
+    - name: Singularity.Algebra.iSup_nodeBlowupSchemeChartOpen_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, as schemes. The four open sets D+(x t) cover the blowup of the node.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartCover
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, as schemes. The affine open cover of the blowup of the node by the four charts.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartCover_f
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, as schemes. The maps of the cover are the chart maps.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartUIso
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, part 1, as schemes. The open set D+(u t) is Spec of a polynomial ring in three variables over R.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartVIso
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, part 1, as schemes. The open set D+(v t) is Spec of a polynomial ring in three variables over R.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartTIso
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, part 2, as schemes. The open set D+(t1 t) is Spec Q with Q a node over R.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartT₂Iso
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook, part 2, as schemes. The open set D+(t2 t) is Spec Q with Q a node over R.'
     - name: Singularity.Scheme.exists_isCenter_of_isCenterAlong
       kind: theorem
       status: proved

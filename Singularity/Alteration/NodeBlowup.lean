@@ -8,6 +8,7 @@ import Singularity.Alteration.NodeBlowup.QuotientChartTwo
 import Singularity.Alteration.NodeBlowup.FirstCharts
 import Singularity.Alteration.NodeBlowup.OtherCharts
 import Singularity.Alteration.NodeBlowup.Cover
+import Singularity.Alteration.NodeBlowup.Scheme
 
 /-!
 # The node and the blowup of a node
@@ -20,6 +21,7 @@ This module collects the files on the node of Volume 8, Chapter 2 of the handboo
 * `Singularity.Alteration.NodeBlowup.QuotientChartOne` and `Singularity.Alteration.NodeBlowup.QuotientChartTwo`: Volume 8, Proposition 2.1.5, the two charts as quotient rings.
 * `Singularity.Alteration.NodeBlowup.FirstCharts` and `Singularity.Alteration.NodeBlowup.OtherCharts`: Volume 8, Proposition 2.4.3, the charts `u`, `t₁`, `v` and `t₂` of the blowup of `(u, v, t₁, t₂)`.
 * `Singularity.Alteration.NodeBlowup.Cover`: Volume 8, Proposition 2.4.3, the four charts cover the blowup, in an algebraic form.
+* `Singularity.Alteration.NodeBlowup.Scheme`: Volume 8, Proposition 2.4.3, the blowup of the node as the scheme `Proj S`. The four charts `D₊(x t)` are `Spec` of the ring charts, and they cover the blowup.
 
-The blowup of the node as a scheme is not in this module yet. It is step B2 of the milestone issue tamnd/singularity#9.
+The statement that the blowup of a node of a family of curves is a semistable family is not in this module yet. It is step B2.2 of the milestone issue tamnd/singularity#9.
 -/
