@@ -597,5 +597,6 @@ import Singularity.Valuation.T2SupportFiniteIndex
 import Singularity.Valuation.T2MonomialSection
 import Singularity.Valuation.T2PBasis
 import Singularity.Valuation.T2CompleteChoice
+import Singularity.Valuation.T2ChainExists
 import Singularity.Valuation.T2SupportChoice
 import Singularity.Valuation.OpenCaseRankOne

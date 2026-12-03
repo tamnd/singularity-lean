@@ -13222,6 +13222,7 @@ status:
     - name: Singularity.T2Assembly.T2Hypotheses
       kind: statement
       status: open
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. Lemma 5.4.3 (Perturbation) is proved for a prime p in T2UnionPerturbation. Proposition 3.55.7 part 1 (B1) is proved in T2PBasis. Lemma 3.55.11 (B2) is proved in T2MonomialSection. Lemma 3.55.18 with Proposition 3.55.19 (B3) is reduced in T2CompleteChoice to the named hypothesis SupportChoice (Lemma 3.55.18). Proposition 5.4.10 (B5) is proved for a prime p in T2ChainExists. The others are not proved.'
       note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. Lemma 5.4.3 (Perturbation) is proved for a prime p in T2UnionPerturbation. Proposition 3.55.7 part 1 (B1) is proved in T2PBasis. Lemma 3.55.11 (B2) is proved in T2MonomialSection. Lemma 3.55.18 with Proposition 3.55.19 (B3) is proved for a prime p in T2SupportChoice, with T2CompleteChoice. The others are not proved.'
     - name: Singularity.T2Assembly.exists_valuation_sub_lt
       kind: theorem
@@ -13672,6 +13673,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. The named hypotheses DominanceAtValue, CaseOneDichotomy and CaseTwoOffValue give the hypothesis T2Assembly.DefectStep. These hypotheses are not proved, and Target T2 is not proved.'
+    - name: Singularity.T2ChainExists.exists_root_hom
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.1, part 1, of the handbook. If u to u to the power q is injective on G, then each homomorphism phi from G to the units of an algebraically closed field has a q-th root psi. The units form a divisible group, so the criterion of Baer applies.'
+    - name: Singularity.T2ChainExists.exists_sum_of_mem_sup
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.5 of the handbook, the coset decomposition. If E contains the monomials phi(u) and psi(u) to the power q is phi(u), then each element of E(psi(G)) is a finite sum of e_a psi(a) with e_a in E, over representatives a of distinct cosets of the q-th powers, with the representative 1 in the sum.'
+    - name: Singularity.T2ChainExists.exists_max
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.5 of the handbook. If each nonzero coefficient has the value of a monomial phi(w), then the terms over distinct cosets have distinct values, and the value of the sum is the greatest value of a term.'
+    - name: Singularity.T2ChainExists.isHenselianIn_sup_range
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.45 of the handbook, fact (b), for an arbitrary family. If E is henselian and y_i to the power q is in E for each i, then E(y) is henselian.'
+    - name: Singularity.T2ChainExists.chainExists_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.10, parts 2 and 3, of the handbook, item B5 of issue 580. For each prime p and each r, the hypothesis T2Assembly.ChainExists holds. The proof does not use the radical projection K6. Target T2 is not proved.'
     - name: Singularity.false_of_tie_of_negativeDescent
       kind: theorem
       status: proved
