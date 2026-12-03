@@ -13107,6 +13107,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. A transcendental element that is a limit of elements of a subfield F has Taylor points over F.'
+    - name: Singularity.T1DescentAssembly.isSeparable_of_le_henselization
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 4.6.15, part 1 of the handbook. If K is in the henselization of an intermediate field E, then K/E is separable.'
+    - name: Singularity.T1DescentAssembly.denseSubfield_of_le_henselization
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.1 of the handbook. If K is in the henselization of an intermediate field E and E is dense in its henselization, then E is dense in K.'
     - name: Singularity.T1DescentAssembly.exists_chart_of_le_henselization
       kind: theorem
       status: proved
@@ -13437,6 +13445,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Section 3.55, fact (M1) and Volume V, Corollary 4.5.6 of the handbook. In the setting of Target T1 with a prime p, the henselization of k(z) is algebraically maximal for z with free values. This is the statement of the hypothesis MonomialBaseMaximal p r of the perturbation lemma.'
+    - name: Singularity.algebraicIndependent_of_valuation_laurentMonomial
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.53 of the handbook. If the nonzero constants have value 1 and the Laurent monomials in y have distinct values, then y is algebraically independent over k.'
+    - name: Singularity.isAlgebraicallyMaximalIn_henselization_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.55, fact (M1) and Volume V, Corollary 4.5.6 of the handbook, for Target T6 of milestone S15 (issue #687, box B6.2). Let k be algebraically closed of prime characteristic p, let W ∩ K = V with Ω algebraic over K, let V have dimension 1 and rational rank r, and let x be a value basis of V. Then the henselization of k(x) in Ω is algebraically maximal. The transcendence degree of K is not used.'
+    - name: Singularity.T6AbhyankarCell.le_henselization_adjoin
+      kind: theorem
+      status: proved
+      note: 'Target T6 of milestone S15 (issue #687, box B6.3), Volume IX, Proposition 13.7.4, part 1 of the handbook. Let the residue field of V be k, let x be a value basis of V with K algebraic over k(x), and let the henselization of k(x) be algebraically maximal. Then K is in the henselization of k(x).'
+    - name: Singularity.T6AbhyankarCell.hasLocalUniformization_abhyankar_algClosed
+      kind: theorem
+      status: proved
+      note: 'Target T6 of milestone S15 (issue #687, box B6.4). Let k be algebraically closed of prime characteristic p, let K/k be a function field of transcendence degree n, and let V be a valuation of rank 1 with rational rank n and a residue field that is algebraic over k. Then V has local uniformization, with no other hypothesis. This is the Abhyankar cell (n, 0). Local uniformization in characteristic p in dimension 4 or more is not proved.'
+    - name: Singularity.localUniformizationCellAlgClosed_abhyankar_holds
+      kind: theorem
+      status: proved
+      note: 'Target T6 of milestone S15 (issue #687, box A3), Volume IX, Theorem 13.7.5 of the handbook. For each prime p and each n, LocalUniformizationCellAlgClosed p n 0 holds with no hypothesis. Local uniformization in characteristic p in dimension 4 or more is not proved.'
     - name: Singularity.monomialAlgebraicallyMaximal_holds
       kind: theorem
       status: proved
