@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.8.1 - 2026-12-04
+
 ### Added
 
 - Glue the charts of a model into one scheme, a step of box S5b of Target T8 of the milestone S16 (issue #686), in `Singularity/Valuation/T8ModelSchemeData.lean`. A map of schemes is a $K$-map if it keeps the values in $K$ on the stalks (`Singularity.T8ModelSchemeData.IsKMap`). Two $K$-maps into a chart are equal (`Singularity.T8ModelSchemeData.ext_of_isKMap`). The isomorphisms of the overlaps are $K$-maps, so the isomorphism of $B$ with $A$ is the inverse of the isomorphism of $A$ with $B$ (`overlapIso_symm`), and the cocycle condition holds (`cocycle`). This gives the gluing data `glueData` of a family of finitely generated charts and the scheme `modelScheme` of a model. Two points of the charts are the same point of the glued scheme if and only if they have the same local ring in $K$ (`chartι_eq_iff`), so the points of the scheme of a model are the local rings of the model (`range_modelLocalRing`, `modelLocalRing_injective`). The scheme of a model is regular if and only if the model is regular (`isRegularScheme_modelScheme_iff`). Separatedness is the next step.
