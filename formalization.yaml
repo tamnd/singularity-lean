@@ -13798,6 +13798,38 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.2.11 (Proposition 6.8.8), of the handbook, a form of the theorem of Ax, Sen and Tate in characteristic p. If H is henselian and in the closure of the algebraic closure of K, then H is in the closure of the perfect closure of the algebraic closure of K in H."
+    - name: Singularity.T3ClosurePDegree.genField
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 7.2.12 (Theorem 6.8.9), of the handbook, the field K = k(z). The subfield of Omega that a subfield k and a finite family z generate."
+    - name: Singularity.T3ClosurePDegree.pDegree_eq_relfinrank
+      kind: theorem
+      status: proved
+      note: "The p-degree [N : N^p] of a subfield N of Omega is the degree of N over the image of N under the Frobenius map of Omega."
+    - name: Singularity.T3ClosurePDegree.pDegree_eq_of_relfinrank_ne_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.2.1, of the handbook, for subfields of Omega. If L is finite over K, then [L : L^p] = [K : K^p]."
+    - name: Singularity.T3ClosurePDegree.pDegree_genField_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.2.12 (Theorem 6.8.9), of the handbook, the third inequality. If k is perfect, then [k(z) : k(z)^p] is finite and at most p ^ m."
+    - name: Singularity.T3ClosurePDegree.finiteDimensional_and_pDegree_le_of_isIntegral
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.2.12 (Theorem 6.8.9), of the handbook, the second and the third inequality. A field M that is algebraic over k(z) has [M : M^p] at most p ^ m."
+    - name: Singularity.T3ClosurePDegree.isHenselianIn_of_isClosed
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2, fact (F2), of the handbook, in the form IsHenselianIn. A closed subfield of a complete valued field Omega with a valuation that is not trivial is henselian. The proof uses the spectral norm."
+    - name: Singularity.T3ClosurePDegree.finiteDimensional_and_pDegree_closure_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.2.12 (Theorem 6.8.9), of the handbook. If H is henselian, contains k and z, and is in the closure of the algebraic closure of k(z), then the closure of H has a p-degree at most p ^ m."
+    - name: Singularity.T3ClosurePDegree.finiteDimensional_and_pDegree_closure_le_of_subset
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.13 (Corollary 6.8.10), of the handbook. If F is in C_z for a family z of m elements of F, then the closure of F has a p-degree at most p ^ m, that is d is at most m."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
