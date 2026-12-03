@@ -14178,6 +14178,102 @@ status:
       kind: theorem
       status: proved
       note: "Research notes on Target T3, A11, link L11. If the value group of v on G is not finitely generated and G^p ⊆ K, then the value group of the restriction of v to K is not finitely generated."
+    - name: Singularity.T3StepDerivationAlgebra.IsPStep
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 6.7.1 of the handbook. The step K ⊆ L with L^p ⊆ K and [L : K] = p."
+    - name: Singularity.T3StepDerivationAlgebra.minpoly_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.1, part 1, of the handbook. For θ in L and not in K, the minimal polynomial of θ over K is X^p - θ^p."
+    - name: Singularity.T3StepDerivationAlgebra.adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.1, part 1, of the handbook. For θ in L and not in K, L = K(θ)."
+    - name: Singularity.T3StepDerivationAlgebra.stepDerivation
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 6.7.1, part 2, of the handbook. The derivation D_θ of L over K with D_θ(P(θ)) = P'(θ)."
+    - name: Singularity.T3StepDerivationAlgebra.stepDerivation_self
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.1, part 2, of the handbook. D_θ θ = 1."
+    - name: Singularity.T3StepDerivationAlgebra.stepDerivation_apply_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.1, part 2, of the handbook. The kernel of D_θ is K."
+    - name: Singularity.T3StepDerivationAlgebra.eq_smul_stepDerivation
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.1, part 3, of the handbook. Each derivation D of L over K is D(θ) D_θ."
+    - name: Singularity.T3StepDerivationAlgebra.apply_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.1, part 3, of the handbook. The kernel of a derivation D of L over K with D not 0 is K."
+    - name: Singularity.T3StepDerivationAlgebra.exists_pow_eq_smul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.1, part 4, of the handbook. If D is not 0, then D^p = c D with c in K."
+    - name: Singularity.T3StepDerivationAlgebra.stepDerivation_pow_eq_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.1, part 4, of the handbook. D_θ^p = 0."
+    - name: Singularity.T3StepDerivationAlgebra.derivationOfApplyEqZero
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 6.7.1 of the handbook. A derivation of L over a smaller ring that kills K, as a derivation of L over K."
+    - name: Singularity.T3StepDerivationAlgebra.pow_eq_zero_of_apply_eq_one
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 1, of the handbook. If E^p = c E and E t = 1, then E^p = 0."
+    - name: Singularity.T3StepDerivationAlgebra.exists_taylor_of_mem_ideal
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 2, of the handbook. The Taylor formula for E inside an ideal that E maps into itself."
+    - name: Singularity.T3StepDerivationAlgebra.exists_isUnit_apply_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 5, of the handbook. If E^p = 0, E t = 1, t is in the maximal ideal and E ξ is in ξ R, then a unit times ξ is in the kernel of E."
+    - name: Singularity.T3StepDerivationAlgebra.caseOneBasis
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 3, of the handbook. The basis 1, t, ..., t^(p-1) of R over the kernel of E."
+    - name: Singularity.T3StepDerivationAlgebra.pow_eq_self_of_apply_eq_self
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 2, Step 1, of the handbook. If E^p = c E and E y = y with y not 0, then E^p = E."
+    - name: Singularity.T3StepDerivationAlgebra.apply_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 2, Step 1, of the handbook. E(R) is in the maximal ideal."
+    - name: Singularity.T3StepDerivationAlgebra.exists_sub_cast_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 2, Step 3, of the handbook. The residue of E(ξ)/ξ is in F_p."
+    - name: Singularity.T3StepDerivationAlgebra.exists_isUnit_gradingProj_eq_mul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 2, Step 4, of the handbook. The eigenvector e_a(ξ) is a unit times ξ."
+    - name: Singularity.T3StepDerivationAlgebra.exists_weightSpace_span_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 2, Step 5, of the handbook. There is an eigenvector t' such that the maximal ideal is spanned by t' and the eigenvectors ξ'_i."
+    - name: Singularity.T3StepDerivationAlgebra.apply_caseTwoMonomial_eq_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 2, Step 6, of the handbook. The monomials x_i are in the kernel of E."
+    - name: Singularity.T3StepDerivationAlgebra.linearIndependent_caseTwoValues
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 2, Step 6, of the handbook. The values of the monomials x_i are linearly independent over the integers."
+    - name: Singularity.T3StepDerivationAlgebra.caseOne_normalForm
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, of the handbook, and the research notes on Target T3, A11, link L9. If D(t) generates J_R(D), then E = D/D(t) has J_R(E) = R and E t = 1."
+    - name: Singularity.T3StepDerivationAlgebra.caseTwo_normalForm
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 2, of the handbook, and the research notes on Target T3, A11, link L9. If D(ξ)/ξ generates J_R(D), then E = (ξ/D(ξ)) D has J_R(E) = R and E ξ = ξ."
     - name: Singularity.T3CompletionDegree.pSubring_bot_eq
       kind: theorem
       status: proved
