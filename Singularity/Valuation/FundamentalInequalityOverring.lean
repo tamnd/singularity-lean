@@ -5,12 +5,12 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.GroupTheory.Index
 import Singularity.Valuation.CompositeValuation
-import Singularity.Valuation.FundamentalInequalityIndependent
+import Singularity.Valuation.Extension.FundamentalInequalityIndependent
 
 /-!
 # The fundamental inequality through a common overring
 
-This file proves Volume 3, Theorem 3.1.2 of the handbook (the fundamental inequality `∑ e_i f_i ≤ n`) for several extensions `w_1, ..., w_g` of a valuation of any rank, when the valuation rings `V_i` of the `w_i` lie in one valuation ring `W` of `L` and `V_i ⊔ V_l = W` for `i ≠ l`. So `W` is the smallest valuation ring that contains two of the rings. For `W = L` this is the independent case of `Singularity.Valuation.FundamentalInequalityIndependent`. For `g = 2` there is always such a ring `W`, namely `V_1 ⊔ V_2`, so the fundamental inequality holds for two extensions in each rank.
+This file proves Volume 3, Theorem 3.1.2 of the handbook (the fundamental inequality `∑ e_i f_i ≤ n`) for several extensions `w_1, ..., w_g` of a valuation of any rank, when the valuation rings `V_i` of the `w_i` lie in one valuation ring `W` of `L` and `V_i ⊔ V_l = W` for `i ≠ l`. So `W` is the smallest valuation ring that contains two of the rings. For `W = L` this is the independent case of `Singularity.Valuation.Extension.FundamentalInequalityIndependent`. For `g = 2` there is always such a ring `W`, namely `V_1 ⊔ V_2`, so the fundamental inequality holds for two extensions in each rank.
 
 Mathlib writes valuations multiplicatively, and the value group is the group of units `V.ValueGroupˣ`.
 

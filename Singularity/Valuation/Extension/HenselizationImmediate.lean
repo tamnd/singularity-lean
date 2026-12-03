@@ -5,7 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.FieldTheory.Galois.Profinite
 import Mathlib.FieldTheory.PurelyInseparable.Basic
 import Singularity.Valuation.Chevalley
-import Singularity.Valuation.DecompositionFieldImmediate
+import Singularity.Valuation.Extension.DecompositionFieldImmediate
 import Singularity.Valuation.T1Henselization
 
 /-!

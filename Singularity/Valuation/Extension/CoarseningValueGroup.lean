@@ -2,13 +2,13 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.Coarsening
+import Singularity.Valuation.Extension.Coarsening
 import Mathlib.GroupTheory.QuotientGroup.Basic
 
 /-!
 # The value group of a coarsening
 
-Let `V` be a valuation ring of a field `K`, with valuation `v` and value group `Γ`, and let `Δ` be a convex subgroup of `Γ`. Let `W` be the coarsening of `V` along `Δ`, as in `Singularity.Valuation.Coarsening`. This file proves the last claim of part 1 of Volume 3, Lemma 2.3.2 of the handbook: the value group of `W` is isomorphic to `Γ / Δ`.
+Let `V` be a valuation ring of a field `K`, with valuation `v` and value group `Γ`, and let `Δ` be a convex subgroup of `Γ`. Let `W` be the coarsening of `V` along `Δ`, as in `Singularity.Valuation.Extension.Coarsening`. This file proves the last claim of part 1 of Volume 3, Lemma 2.3.2 of the handbook: the value group of `W` is isomorphic to `Γ / Δ`.
 
 Mathlib writes valuations multiplicatively, and the value group is the group of units `V.ValueGroupˣ`. Since `V ⊆ W`, Mathlib gives a map `ValuationSubring.mapOfLE` from the value group of `V` to the value group of `W`, with `v(x) ↦ w(x)`. We show that its map of unit groups is surjective with kernel `Δ`.
 

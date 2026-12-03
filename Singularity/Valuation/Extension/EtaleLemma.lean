@@ -3,8 +3,8 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.FieldTheory.Normal.Closure
-import Singularity.Valuation.EtaleGeneratorExistence
-import Singularity.Valuation.EtaleGeneratorInertia
+import Singularity.Valuation.Extension.EtaleGeneratorExistence
+import Singularity.Valuation.Extension.EtaleGeneratorInertia
 import Singularity.Valuation.Extension.HenselizationImmediate
 import Singularity.Valuation.T1EtaleLift
 

@@ -33,6 +33,7 @@ The script `scripts/layout.py` checks the rules 1 to 3. The CI job "style, scan 
 | `Singularity/Surface/Examples` | The worked examples: the blowups of the ADE singularities and of other surfaces | Volume 4, Chapters 1 to 3 | S4 |
 | `Singularity/Valuation` | Valuations, extensions, the Abhyankar inequality, key polynomials, local uniformization, and the research targets T1 and T2 | Volumes 3, 5 and 9 | S5, T1, T2 and S9 |
 | `Singularity/Valuation/Abhyankar` | The Abhyankar inequality and the case of equality | Volume 3, Chapter 2, and Volume 5, Chapter 2 | S5 |
+| `Singularity/Valuation/Extension` | Extensions of valuations: the fundamental inequality, the approximation lemma, the coarsening, the defect, the decomposition and inertia fields, the étale generators and the henselization | Volume 3, Chapters 2 and 3, and Volume 5, Lemma 1.3.3 and Example 3.2.1 | S5 |
 | `Singularity/Valuation/Uniformization` | Local uniformization in the classical cases: the local uniformization of Zariski in characteristic zero, the monomial valuations and the Perron algorithm | Volume 5, and two results of Volume 3 | S5 |
 | `Singularity/Valuation/Temkin` | The inseparable local uniformization of Temkin: the steps of degree `p`, the cone argument and the dominant index, the approximation by `p`-th powers, the Artin-Schreier step and the full normalization | Volume 5, Chapter 4 | S5 |
 | `Singularity/Threefold/Polyhedron` | The characteristic polyhedron of Hironaka and the invariants of Cossart and Piltant | Volume 6, Chapter 3, and Volume 7, Section 1.2 | S6 |
@@ -48,5 +49,4 @@ The milestone issues plan these moves in their Part C. A file of a new step goes
 
 | Folder | Topic | Issue |
 | --- | --- | --- |
-| `Singularity/Valuation/Extension` | Extensions of valuations, the fundamental inequality, the decomposition and inertia fields, the henselization | tamnd/singularity#6 |
 | `Singularity/Valuation/KeyPolynomial` | Key polynomials and the MacLane-Vaquie chains | tamnd/singularity#6 |
