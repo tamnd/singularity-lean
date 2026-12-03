@@ -2,14 +2,14 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.MacLaneStep
+import Singularity.Valuation.KeyPolynomial.MacLaneStep
 
 /-!
 # The chain of MacLane
 
-Let `v` be a valuation on a field `K`, and let `ν` be a valuation on `K[X]` that extends `v`. This file iterates the step of MacLane (`Singularity/Valuation/MacLaneStep.lean`). It builds the chain `μ₀ ≤ μ₁ ≤ μ₂ ≤ ⋯ ≤ ν` of part 4 of Theorem 3.3.5 of Volume 3 of the handbook, with `μ₀ = [v; X, ν(X)]` and `μᵢ₊₁ = [μᵢ; φᵢ, ν(φᵢ)]`. It proves the properties of the chain, and the theorem of MacLane: if the value group of `ν` is discrete of rank 1, then `ν` is the limit of the chain.
+Let `v` be a valuation on a field `K`, and let `ν` be a valuation on `K[X]` that extends `v`. This file iterates the step of MacLane (`Singularity/Valuation/KeyPolynomial/MacLaneStep.lean`). It builds the chain `μ₀ ≤ μ₁ ≤ μ₂ ≤ ⋯ ≤ ν` of part 4 of Theorem 3.3.5 of Volume 3 of the handbook, with `μ₀ = [v; X, ν(X)]` and `μᵢ₊₁ = [μᵢ; φᵢ, ν(φᵢ)]`. It proves the properties of the chain, and the theorem of MacLane: if the value group of `ν` is discrete of rank 1, then `ν` is the limit of the chain.
 
-The conventions are those of `Singularity/Valuation/KeyPolynomials.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the handbook is `∀ f, ν f ≤ μ f` here, a large additive value is a small value here, and `∞` is `0`.
+The conventions are those of `Singularity/Valuation/KeyPolynomial/Basic.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the handbook is `∀ f, ν f ≤ μ f` here, a large additive value is a small value here, and `∞` is `0`.
 
 ## The chain
 

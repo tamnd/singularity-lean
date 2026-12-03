@@ -5920,6 +5920,122 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Lemma 1.1.3 of the handbook, the overlap formula. The overlap isomorphism is compatible with the maps from A.'
+    - name: Singularity.Algebra.idealChartTripleEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, in algebraic form. The triple overlap of the charts of f, g, h is the degree 0 part of the Rees algebra localized at the product of f t, g t and h t.'
+    - name: Singularity.Algebra.idealChartTripleEquiv_mapFst
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, in algebraic form. On the overlap of the charts of f and g, the isomorphism of the triple overlap extends the overlap isomorphism to the Rees algebra.'
+    - name: Singularity.Algebra.idealChartTripleEquiv_mapSnd
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, in algebraic form. On the overlap of the charts of f and h, the isomorphism of the triple overlap extends the overlap isomorphism to the Rees algebra.'
+    - name: Singularity.Algebra.idealChartTripleEquiv_overlap₁
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, in algebraic form. The overlap isomorphism of the charts of f and g commutes with the isomorphisms of the triple overlaps to the Rees algebra.'
+    - name: Singularity.Algebra.idealChartOverlapEquiv_cocycle
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, in algebraic form. The cocycle condition. Ring maps of the triple overlaps that extend the overlap isomorphisms compose as the overlap isomorphism of f and h.'
+    - name: Singularity.Algebra.exists_idealChartOverlapEquiv_cocycle
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook, in algebraic form. The overlap isomorphisms extend to ring isomorphisms of the triple overlaps, and these satisfy the cocycle condition.'
+    - name: Singularity.Algebra.coe_algebraMap_reesGrade_zero
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Definition 1.1.1 of the handbook. The image of a in the degree 0 part of the Rees algebra is the constant polynomial a.'
+    - name: Singularity.Algebra.algebraMap_reesGrade_zero_bijective
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Definition 1.1.1 of the handbook. The map from A to the degree 0 part of the Rees algebra is bijective.'
+    - name: Singularity.Algebra.reesGrade_zero_eq_range
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Definition 1.1.1 of the handbook. The degree 0 part of the Rees algebra is the image of A.'
+    - name: Singularity.Algebra.reesGradeZeroEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 4, Definition 1.1.1 of the handbook. The ring isomorphism from A to the degree 0 part of the Rees algebra.'
+    - name: Singularity.Algebra.reesGradeZeroEquiv_apply
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Definition 1.1.1 of the handbook. The isomorphism from A to the degree 0 part is the algebra map.'
+    - name: Singularity.Algebra.reesGradeZeroHom
+      kind: definition
+      status: proved
+      note: 'Volume 4, Definition 1.1.1 of the handbook. The map from A to the degree 0 part of the Rees algebra, as a map of commutative rings.'
+    - name: Singularity.Algebra.isIso_reesGradeZeroHom
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Definition 1.1.1 of the handbook. The map from A to the degree 0 part of the Rees algebra is an isomorphism of commutative rings.'
+    - name: Singularity.Algebra.isIso_specMap_reesGradeZeroHom
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Definition 1.1.1 of the handbook. The map from Spec of the degree 0 part to Spec A is an isomorphism.'
+    - name: Singularity.Algebra.blowupScheme
+      kind: definition
+      status: proved
+      note: 'Volume 4, Definition 1.1.1 of the handbook, for an affine base. The blowup of Spec A along I is Proj of the Rees algebra.'
+    - name: Singularity.Algebra.blowupSchemeToSpec
+      kind: definition
+      status: proved
+      note: 'Volume 4, Definition 1.1.1 of the handbook, for an affine base. The structure map from the blowup to Spec A.'
+    - name: Singularity.Algebra.blowupSchemeChartOpen
+      kind: definition
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3 of the handbook. The open set D+(x t) of the blowup for x in I.'
+    - name: Singularity.Algebra.blowupSchemeChartIso
+      kind: definition
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3, part 2 of the handbook. The open set D+(x t) of the blowup is isomorphic to Spec A[I/x] as a scheme.'
+    - name: Singularity.Algebra.blowupSchemeChartι
+      kind: definition
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3, part 2 of the handbook. The open immersion from Spec A[I/x] to the blowup.'
+    - name: Singularity.Algebra.isOpenImmersion_blowupSchemeChartι
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3, part 2 of the handbook. The chart map from Spec A[I/x] to the blowup is an open immersion.'
+    - name: Singularity.Algebra.blowupSchemeChartIso_inv_ι
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3, part 2 of the handbook. The chart map is the inverse of the isomorphism followed by the inclusion of D+(x t).'
+    - name: Singularity.Algebra.opensRange_blowupSchemeChartι
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3, part 2 of the handbook. The image of the chart map is D+(x t).'
+    - name: Singularity.Algebra.isAffineOpen_blowupSchemeChartOpen
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3, part 2 of the handbook. The open set D+(x t) of the blowup is affine.'
+    - name: Singularity.Algebra.blowupSchemeChartι_toSpec
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3, part 2 of the handbook. The chart map is a map over Spec A.'
+    - name: Singularity.Algebra.irrelevant_reesGrade_le_reesIrrelevant
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3, part 1 of the handbook. The irrelevant ideal of the Rees algebra consists of elements with constant term 0.'
+    - name: Singularity.Algebra.irrelevant_reesGrade_le_span_reesGen
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3, part 1 of the handbook. If I = (x_i), the irrelevant ideal of the Rees algebra is in the ideal generated by the x_i t.'
+    - name: Singularity.Algebra.iSup_blowupSchemeChartOpen_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3, part 1 of the handbook. If I = (x_i), the open sets D+(x_i t) cover the blowup.'
+    - name: Singularity.Algebra.blowupSchemeChartCover
+      kind: definition
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3, parts 1 and 2 of the handbook. If I = (x_i), the affine open cover of the blowup by the schemes Spec A[I/x_i].'
+    - name: Singularity.Algebra.blowupSchemeChartCover_f
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.1.3, parts 1 and 2 of the handbook. The maps of the cover are the chart maps.'
     - name: Singularity.Scheme.exists_isCenter_of_isCenterAlong
       kind: theorem
       status: proved
@@ -13106,6 +13222,7 @@ status:
     - name: Singularity.T2Assembly.T2Hypotheses
       kind: statement
       status: open
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. Lemma 5.4.3 (Perturbation) is proved for a prime p in T2UnionPerturbation. Proposition 3.55.7 part 1 (B1) is proved in T2PBasis. Lemma 3.55.11 (B2) is proved in T2MonomialSection. Lemma 3.55.18 with Proposition 3.55.19 (B3) is reduced in T2CompleteChoice to the named hypothesis SupportChoice (Lemma 3.55.18). Proposition 5.4.10 (B5) is proved for a prime p in T2ChainExists. The others are not proved.'
       note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. Lemma 5.4.3 (Perturbation) is proved for a prime p in T2UnionPerturbation. Proposition 3.55.7 part 1 (B1) is proved in T2PBasis. Lemma 3.55.11 (B2) is proved in T2MonomialSection. Lemma 3.55.18 with Proposition 3.55.19 (B3) is proved for a prime p in T2SupportChoice, with T2CompleteChoice. The others are not proved.'
     - name: Singularity.T2Assembly.exists_valuation_sub_lt
       kind: theorem
@@ -13238,7 +13355,51 @@ status:
     - name: Singularity.T2ChainM.chainM_of_keyChain_of_chainCharts
       kind: theorem
       status: proved
-      note: 'Volume IX, Lemma 5.5.6, Corollary 5.9.4, part 2 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypotheses KeyChain (Lemma 5.5.6 with Lemma 5.13.8, part 1) and ChainCharts (Theorem 5.13.10 without the condition (C3)) give the hypothesis T2Assembly.ChainM. These two hypotheses are not proved, and Target T2 is not proved.'
+      note: 'Volume IX, Lemma 5.5.6, Corollary 5.9.4, part 2 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypotheses KeyChain (Lemma 5.5.6 with Lemma 5.13.8, part 1) and ChainCharts (Theorem 5.13.10 without the condition (C3)) give the hypothesis T2Assembly.ChainM. KeyChain is proved as T2KeyChain.keyChain_holds. ChainCharts is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2KeyChain.mem_of_coeff_normPoly_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.6 of the handbook, the norm, for Target T2. Let H/N be finite and let k have enough roots of unity. The coefficients of the norm of b in the group algebra k[H] over the characters of H/N are supported on N.'
+    - name: Singularity.T2KeyChain.valuation_sub_twist
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.6, fact (gamma) of the proof, for Target T2. A partial sum of the support with the coefficients twisted by constants t_i, with t_i = 1 for i < i_0 and t_{i_0} different from 1, has the value a_{i_0} as distance to w.'
+    - name: Singularity.T2KeyChain.exists_keyPoly
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.6 with Lemma 5.13.8, part 1 of the handbook, for Target T2. For each level J there is a monic polynomial over k[x^{+-1}] of degree (H_J : Gamma) whose value at w lies in a_J H_J.'
+    - name: Singularity.T2KeyChain.keyChain_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.6 with Lemma 5.13.8, part 1 of the handbook, for Target T2 (issue #580, item B12). The hypothesis T2ChainM.KeyChain p r holds for all p and r. ChainCharts is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2KeyChain.chainM_of_chainCharts
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.6 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypothesis T2ChainM.ChainCharts alone gives the hypothesis T2Assembly.ChainM. ChainCharts is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2ChainCharts.exists_leadingTerm_of_mem_laurentRing
+      kind: theorem
+      status: proved
+      note: 'Volume IX, proof of Theorem 5.13.10, the level 0, for Target T2. A nonzero element of k[x^{+-1}] is c x^alpha (1 + F), with c in k nonzero and F a combination of monomials x^d with v(x^d) < 1.'
+    - name: Singularity.T2ChainCharts.IsFullChart
+      kind: definition
+      status: proved
+      note: 'Volume IX, Definition 5.13.9, (C1) to (C4) of the handbook, for Target T2. A chart of level n with the parameter t: the set {t, z_1, ..., z_r} is a part of a regular system of parameters, and Q_n(w) is a unit times a monomial in z times t.'
+    - name: Singularity.T2ChainCharts.ChartStep
+      kind: statement
+      status: open
+      note: 'Volume IX, proof of Theorem 5.13.10, steps (a) to (g) of the handbook, for Target T2 (issue #580, item B12). The full charts of level n give the full charts of level n + 1. Step (d) needs Lemma 5.13.7 and [Mat, Theorems 14.4, 15.1, 17.8, 23.1 and 23.7]. Not proved.'
+    - name: Singularity.T2ChainCharts.hasFullCharts_zero
+      kind: theorem
+      status: proved
+      note: 'Volume IX, proof of Theorem 5.13.10, the level 0 of the handbook, for Target T2 (issue #580, item B12). The full charts of level 0 exist for each finite set Z of nonzero elements of L_0 and each finite set S of values of monomials.'
+    - name: Singularity.T2ChainCharts.chainCharts_of_chartStep
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.13.10 of the handbook, for Target T2 (issue #580, item B12). The level 0 and the hypothesis ChartStep give the hypothesis T2ChainM.ChainCharts by induction on the level. ChartStep is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2ChainCharts.chainM_of_chartStep
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.13.10 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypothesis ChartStep alone gives the hypothesis T2Assembly.ChainM. ChartStep is not proved, and Target T2 is not proved.'
     - name: Singularity.T2SupportSequence.MonomialSum.exists_dominant
       kind: theorem
       status: proved
@@ -13338,12 +13499,12 @@ status:
       note: 'Volume IX, Lemma 5.4.1, part 3 of the handbook, for the group G prime = n0^(-1) G, as used in Proposition 5.4.12, for Target T2. The union base of the monomials psi with psi(u) ^ n0 = phi(u) is algebraically maximal. This is T2DefectStep.RootBaseMaximal without the hypothesis that p is prime. For a prime p it is proved (powerBaseMaximal_of_prime). Not proved for other p.'
     - name: Singularity.T2TameDescent.ConjugateApproximation
       kind: statement
-      status: open
-      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook, over an algebraically maximal base B in the setting of Target T2. The form of T1TameComponent.ConjugateApproximation with a general base. Not proved.'
+      status: proved
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook, over an algebraically maximal base B in the setting of Target T2. The form of T1TameComponent.ConjugateApproximation with a general base. Proved for each p as T2ConjugateSwap.conjugateApproximation_holds.'
     - name: Singularity.T2TameDescent.SwapCoordinate
       kind: statement
-      status: open
-      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0, over an algebraically maximal base B in the setting of Target T2. The form of T1TameComponent.SwapCoordinate with a general base. Not proved.'
+      status: proved
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0, over an algebraically maximal base B in the setting of Target T2. The form of T1TameComponent.SwapCoordinate with a general base. Proved for each p as T2ConjugateSwap.swapCoordinate_holds.'
     - name: Singularity.T2TameDescent.TameComponent
       kind: statement
       status: open
@@ -13371,7 +13532,47 @@ status:
     - name: Singularity.T2TameDescent.tameDescent_of_prime
       kind: theorem
       status: proved
-      note: 'Volume IX, Proposition 5.4.12 of the handbook, for Target T2. For a prime p, ConjugateApproximation and SwapCoordinate give the hypothesis B7 (T2Assembly.TameDescent). The two hypotheses are not proved, and Target T2 is not proved.'
+      note: 'Volume IX, Proposition 5.4.12 of the handbook, for Target T2. For a prime p, ConjugateApproximation and SwapCoordinate give the hypothesis B7 (T2Assembly.TameDescent). The two hypotheses are proved in T2ConjugateSwap. Target T2 is not proved.'
+    - name: Singularity.T2ConjugateSwap.exists_hasseDeriv_le
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.7 of the handbook, the bound over a general algebraically maximal base B, for Target T2. For R with coefficients in B, some a in B has w(R_i(theta)) gamma_a ^ i at most w(R(theta)) for each i.'
+    - name: Singularity.T2ConjugateSwap.exists_eval_sub_le
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.7 of the handbook, the Taylor tail over a general algebraically maximal base B, for Target T2.'
+    - name: Singularity.T2ConjugateSwap.exists_le_of_mem
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.6 of the handbook, in the weak form, for an element t of L outside B, over a general algebraically maximal base B, for Target T2.'
+    - name: Singularity.T2ConjugateSwap.exists_approx
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.8 of the handbook, over a general base B, for Target T2. If B(theta) is dense in L and the value group is archimedean, each element of L is near P(theta) with P over B.'
+    - name: Singularity.T2ConjugateSwap.exists_dominant
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.7 of the handbook, the dominant index over a general base B, for Target T2.'
+    - name: Singularity.T2ConjugateSwap.isCoordinateOver_eval
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0, over a general algebraically maximal base B, for Target T2. P(theta) is a coordinate of L over B, and each bound of the distance of theta is a bound of the distance of P(theta).'
+    - name: Singularity.T2ConjugateSwap.exists_conjugate_approx
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook, over a general algebraically maximal base B, for Target T2, when each henselization is dense and the value group is archimedean.'
+    - name: Singularity.T2ConjugateSwap.swapCoordinate_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, as used in Lemma 5.4.11, for Target T2. The hypothesis T2TameDescent.SwapCoordinate holds for each p.'
+    - name: Singularity.T2ConjugateSwap.conjugateApproximation_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook, as used in Lemma 5.4.11, for Target T2. The hypothesis T2TameDescent.ConjugateApproximation holds for each p.'
+    - name: Singularity.T2ConjugateSwap.tameDescent_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.12 of the handbook, with Lemma 5.4.11, for Target T2. For a prime p, the hypothesis B7 (T2Assembly.TameDescent) holds. Target T2 is not proved.'
     - name: Singularity.T2CompleteChoice.mem_of_isAlgebraicallyMaximalIn
       kind: theorem
       status: proved
@@ -13472,6 +13673,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. The named hypotheses DominanceAtValue, CaseOneDichotomy and CaseTwoOffValue give the hypothesis T2Assembly.DefectStep. These hypotheses are not proved, and Target T2 is not proved.'
+    - name: Singularity.T2ChainExists.exists_root_hom
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.1, part 1, of the handbook. If u to u to the power q is injective on G, then each homomorphism phi from G to the units of an algebraically closed field has a q-th root psi. The units form a divisible group, so the criterion of Baer applies.'
+    - name: Singularity.T2ChainExists.exists_sum_of_mem_sup
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.5 of the handbook, the coset decomposition. If E contains the monomials phi(u) and psi(u) to the power q is phi(u), then each element of E(psi(G)) is a finite sum of e_a psi(a) with e_a in E, over representatives a of distinct cosets of the q-th powers, with the representative 1 in the sum.'
+    - name: Singularity.T2ChainExists.exists_max
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.5 of the handbook. If each nonzero coefficient has the value of a monomial phi(w), then the terms over distinct cosets have distinct values, and the value of the sum is the greatest value of a term.'
+    - name: Singularity.T2ChainExists.isHenselianIn_sup_range
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.45 of the handbook, fact (b), for an arbitrary family. If E is henselian and y_i to the power q is in E for each i, then E(y) is henselian.'
+    - name: Singularity.T2ChainExists.chainExists_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.10, parts 2 and 3, of the handbook, item B5 of issue 580. For each prime p and each r, the hypothesis T2Assembly.ChainExists holds. The proof does not use the radical projection K6. Target T2 is not proved.'
     - name: Singularity.false_of_tie_of_negativeDescent
       kind: theorem
       status: proved
@@ -13656,3 +13877,51 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. CaseOneDichotomy gives the hypothesis T2Assembly.DefectStep. CaseOneDichotomy is not proved, and Target T2 is not proved.'
+    - name: Singularity.T1CaseOneOddDominant.CutValueConstant
+      kind: statement
+      status: open
+      note: 'Volume IX, Corollary 4.2.24 of the handbook in cut form, for Target T1. In the irrational case, the value of each nonzero polynomial G in B[X] is constant and nonzero near theta_0: some U not 0 and some a_0 in B have w(G(a)) = U for each a in B with w(theta_0 - a) <= w(theta_0 - a_0). This is the input hval of T2GoodCentreCut for the base B. A named hypothesis. It is not proved.'
+    - name: Singularity.T1CaseOneOddDominant.RadicalComponentDistance
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemmas A3.15 and A3.16 with Corollary 4.3.11 (1) of the handbook, for Target T1. In the irrational case, let g(theta_0) = wp(theta) - wp(s), y_i^(p^n) = z_i, K_E = B(y), and g = F + wp(sum_a y^a R_a) with R_a in B[X] and F in K_E[X]. If 1 < rho and some w(F(theta_0) - c) with c in K_E is less than rho^p, then for each component y^a R_a with a not 0 some w(C_a(theta_0) - e) with e in K_E is less than rho. This is the input hcomp of T2GoodCentreCut with E = K_E. A named hypothesis. It is not proved.'
+    - name: Singularity.T1CaseOneOddDominant.CutTaylorBound
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.2.26 of the handbook, the lower half, in cut form, for Target T1. In the irrational case, for G in K_E[X] and e in K_E some a_3 in B has w(G^[i](theta_0)) w(theta_0 - a_3)^i < w(G(theta_0) - e) for each 1 <= i <= deg G. This is the input hadm of T2GoodCentreCut with E = K_E. A named hypothesis. It is not proved.'
+    - name: Singularity.T1CaseOneOddDominant.IsCutGoodCentre
+      kind: definition
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Definition 4.3.10 of the handbook. The nonzero values w(b_q) w(t - a)^q of the Frobenius reduced coefficients of f at the centre a are pairwise different.'
+    - name: Singularity.T1CaseOneOddDominant.frobeniusInvariant_map
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. The invariant polynomials G_q of the Frobenius reduction commute with a field homomorphism.'
+    - name: Singularity.T1CaseOneOddDominant.exists_isCutGoodCentre_of_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Definition 4.3.10 with Corollary 4.3.11 (3) of the handbook. For K in L, a cut of distance type and the values of the polynomials over K constant near t (Corollary 4.2.24 in cut form), each f in K[X] has a good centre in the cut form, with the p-th roots in L.'
+    - name: Singularity.T1CaseOneOddDominant.exists_near_of_forall
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a cut with no minimum, finitely many properties that hold near t hold together at a point nearer to t than a given point.'
+    - name: Singularity.T1CaseOneOddDominant.one_lt_endpointWeight_of_cut
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, fact (F2) in the cut form. If M(F) = {1} in the cut form and w(F(t) - F(b)) >= 1 for each b in S, then 1 < w(F''(t)) w(t - b) for each b in S.'
+    - name: Singularity.T1CaseOneOddDominant.exists_isCutLinearlyDominant_of_goodCentre
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1, for lambda not in QGamma. With a good centre for g_0 and the inputs hcomp and hadm over K_E, some c in L and f^0 in B[X] have f^0(theta_0) = wp(theta - c) and M(f^0) = {1} in the cut form. The proof uses kernels 10 and 11 with cut weights over the radical base.'
+    - name: Singularity.T1CaseOneOddDominant.oddDominantRepresentative_of_cutValueConstant
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. CutValueConstant, RadicalComponentDistance and CutTaylorBound give T1CaseOneIrrational.OddDominantRepresentative, with J = 1. The three hypotheses are not proved.'
+    - name: Singularity.T1CaseOneOddDominant.caseOneIrrational_of_cutValueConstant
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. CutValueConstant, RadicalComponentDistance and CutTaylorBound give T1CaseOne.CaseOneIrrational. The three hypotheses are not proved.'
+    - name: Singularity.T1CaseOneOddDominant.localUniformizationDefectOneFinitelyGenerated_of_cutValueConstant
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, CutValueConstant, RadicalComponentDistance, CutTaylorBound and CaseOneRational give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the four hypotheses are not proved.'
