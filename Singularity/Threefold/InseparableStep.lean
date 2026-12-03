@@ -26,7 +26,7 @@ This module collects the files on Steps 2 and 3 of the reduction of Cossart-Pilt
 * `Singularity.Threefold.InseparableStep.Weierstrass`: the Weierstrass form `z ^ p + g` of an equation of degree `p` in characteristic `p` (Volume 6, Theorem 1.2.6 and Proposition 2.2.1).
 * `Singularity.Threefold.InseparableStep.Noether`: the choice of the hypersurface by Noether normalization of a finitely generated domain (Step 2).
 * `Singularity.Threefold.InseparableStep.Generator`: a birational generator `z` of a finite extension, with `R[z] ≅ R[X]/(F)` and `c A ⊆ R[z]` (Step 2).
-* `Singularity.Threefold.InseparableStep.CompleteNoether`: the Noether normalization of a complete local ring ([Mat89, Theorem 29.4], equicharacteristic case) and the birational generator over `K[[X_1, ..., X_d]]`.
+* `Singularity.Threefold.InseparableStep.CompleteNoether`: the Noether normalization of a complete local ring ([Mat89, Theorem 29.4], equicharacteristic case, Volume 6, Theorem 2.2.4) and the birational generator over `K[[X_1, ..., X_d]]` (Volume 6, Corollary 2.2.5).
 * `Singularity.Threefold.InseparableStep.Chart`: the equation `z ^ p + g` after one blowup, at the origin of a chart, for power series (Step 3).
 * `Singularity.Threefold.InseparableStep.Point`: the equation `z ^ p + g` after one blowup, at a `k`-rational point of the exceptional divisor, for power series (Step 3).
 * `Singularity.Threefold.InseparableStep.PointClean`: one cleaning step of `g'` at a `k`-rational point of the exceptional divisor (Step 3).

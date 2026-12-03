@@ -14,7 +14,7 @@ import Singularity.Valuation.LocalUniformizationCurves
 /-!
 # Noether normalization of a complete local ring
 
-This file proves the Noether normalization of a complete local ring in the equicharacteristic case ([Mat89, Theorem 29.4]). It is used in Step 2 of the proof of Volume 6, Proposition 2.2.1 of the handbook.
+This file proves the Noether normalization of a complete local ring in the equicharacteristic case ([Mat89, Theorem 29.4]). This is Volume 6, Theorem 2.2.4 of the handbook, and the file also proves Corollary 2.2.5. Both are used in Step 2 of the proof of Volume 6, Proposition 2.2.1.
 
 Let `(A, m, κ)` be a Noetherian local ring that is complete and separated for the `m`-adic topology. Let `K` be a field with a `K`-algebra structure on `A` such that `K → κ` is surjective. For example, `K` is a coefficient field of `A`. Let `x_1, ..., x_n ∈ A` with `√(x_1, ..., x_n) = m`. The theorem of Cohen (Volume 1, Theorem 4.4.6 of the handbook, `Singularity.Algebra.exists_cohenMap`) gives a map of `K`-algebras `φ : K[[X_1, ..., X_n]] → A` with `φ (X_i) = x_i`. This file proves that `A` is a finite module over `K[[X_1, ..., X_n]]` by `φ`. If `n = dim A`, so that `x_1, ..., x_n` is a system of parameters, then `φ` is also injective.
 
@@ -33,12 +33,12 @@ The ring `S = K[[X_1, ..., X_d]]` is a regular local ring, so it is integrally c
 * `Singularity.mem_smul_top_pi_iff`: `v ∈ J • R^ι` if and only if each coordinate of `v` is in `J`.
 * `Singularity.isPrecomplete_pi`: if `R` is `I`-adically precomplete, then so is `R^ι` for a finite type `ι`.
 * `Singularity.exists_totalDegree_le_sub_mem_pow_succ`: the approximation of `a ∈ A` modulo `m^(N+1)` by a polynomial of total degree at most `N` in the generators of `m`.
-* `Singularity.moduleFinite_mvPowerSeries_of_radical_span_eq` and `Singularity.finite_mvPowerSeries_of_radical_span_eq`: if `√(φ (X_1), ..., φ (X_n)) = m`, then `A` is finite over `K[[X_1, ..., X_n]]`.
+* `Singularity.moduleFinite_mvPowerSeries_of_radical_span_eq` and `Singularity.finite_mvPowerSeries_of_radical_span_eq`: if `√(φ (X_1), ..., φ (X_n)) = m`, then `A` is finite over `K[[X_1, ..., X_n]]`. This is Theorem 2.2.4, part 1.
 * `Singularity.exists_finite_mvPowerSeries_of_radical_span_eq`: for `x_1, ..., x_n` with `√(x_1, ..., x_n) = m` there is a finite map `φ : K[[X_1, ..., X_n]] → A` with `φ (X_i) = x_i`.
-* `Singularity.injective_of_finite_of_ringKrullDim_eq`: a finite map `K[[X_1, ..., X_d]] → A` with `dim A = d` is injective.
+* `Singularity.injective_of_finite_of_ringKrullDim_eq`: a finite map `K[[X_1, ..., X_d]] → A` with `dim A = d` is injective. This is Theorem 2.2.4, part 2.
 * `Singularity.exists_injective_finite_mvPowerSeries`: the Noether normalization of a complete local ring ([Mat89, Theorem 29.4]). If `dim A = d`, then there is an injective finite map `K[[X_1, ..., X_d]] → A` that sends `X_1, ..., X_d` to a system of parameters.
-* `Singularity.isIntegrallyClosed_mvPowerSeries`: `K[[X_1, ..., X_d]]` is integrally closed.
-* `Singularity.exists_birational_generator_mvPowerSeries_of_isSeparable` and `Singularity.exists_birational_generator_mvPowerSeries_of_finrank_eq_prime`: the birational generator of Step 2 of Volume 6, Proposition 2.2.1 for `S = K[[X_1, ..., X_d]] ⊆ A`.
+* `Singularity.isIntegrallyClosed_mvPowerSeries`: `K[[X_1, ..., X_d]]` is integrally closed. This is part of Corollary 2.2.5 (1).
+* `Singularity.exists_birational_generator_mvPowerSeries_of_isSeparable` and `Singularity.exists_birational_generator_mvPowerSeries_of_finrank_eq_prime`: the birational generator of Step 2 of Volume 6, Proposition 2.2.1 for `S = K[[X_1, ..., X_d]] ⊆ A`. This is Corollary 2.2.5 (2) to (4).
 
 ## What is not proved
 
