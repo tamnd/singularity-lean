@@ -251,17 +251,17 @@ theorem unionTieRational_of_unionTameRootChange (h : UnionTameRootChange.{u} p r
   have h1ψ : ∀ u : V.ValueGroupˣ, W.valuation (ψ u : Ω) = 1 → u = 1 := fun _ hu =>
     T2DefectStep.eq_one_of_valuation_root_eq_one hS hφ hψ hu
   have hM := T2DefectStep.isAlgebraicallyMaximalIn_unionBase_of_eq_one hp hS hd h1ψ
-  have := mulArchimedean_of_isT2Setting hS
+  have := T2UnionMaximal.mulArchimedean_of_isT2Setting hS
   have : MulArchimedean W.ValueGroup := T1DominanceInputs.mulArchimedean_of_units
   obtain ⟨cs, hcs⟩ := exists_isTranscendentalPseudoLimit hC hM
   -- Step 1: the index `J = p ^ (e + 1)`.
   obtain ⟨e, he⟩ := exists_pow_of_tie hp hcs hℓ0 (fun a => hglb.1 ⟨a, rfl⟩) f hJ hle heq hβJ
-  set d := p ^ (e + 1) - 1 with hd_def
+  obtain ⟨d, hd_def⟩ : ∃ d, d = p ^ (e + 1) - 1 := ⟨_, rfl⟩
   have hJd : J = d + 1 := by
     have : 1 ≤ p ^ (e + 1) := Nat.one_le_pow _ _ hp.pos
     omega
   have hd0 : 0 < d := by omega
-  have hdp : d.Coprime p := coprime_pow_sub_one hp e
+  have hdp : d.Coprime p := hd_def ▸ coprime_pow_sub_one hp e
   -- Step 2: `ℓ ^ d` is a value of `B`.
   have hℓd : W.valuation (aeval θ₀ (hasseDeriv J f)) * W.valuation ϖ ^ d =
       W.valuation (aeval θ₀ (hasseDeriv 1 f)) :=
@@ -370,12 +370,12 @@ theorem tieRational_of_tameRootChange (h : TameRootChange.{u} p r) : TieRational
   obtain ⟨cs, hcs⟩ := T1DominanceInputs.transcendentalLimit_holds p r k K Ω V W hS z L θ₀ θ hz hC hD
   -- Step 1: the index `J = p ^ (e + 1)`.
   obtain ⟨e, he⟩ := exists_pow_of_tie hp hcs hℓ0 (fun a => hglb.1 ⟨a, rfl⟩) f hJ hle heq hβJ
-  set d := p ^ (e + 1) - 1 with hd_def
+  obtain ⟨d, hd_def⟩ : ∃ d, d = p ^ (e + 1) - 1 := ⟨_, rfl⟩
   have hJd : J = d + 1 := by
     have : 1 ≤ p ^ (e + 1) := Nat.one_le_pow _ _ hp.pos
     omega
   have hd0 : 0 < d := by omega
-  have hdp : d.Coprime p := coprime_pow_sub_one hp e
+  have hdp : d.Coprime p := hd_def ▸ coprime_pow_sub_one hp e
   -- Step 2: `ℓ ^ d` is the value of a quotient of Laurent monomials in `z`.
   have hℓd : W.valuation (aeval θ₀ (hasseDeriv J f)) * W.valuation ϖ ^ d =
       W.valuation (aeval θ₀ (hasseDeriv 1 f)) :=
@@ -393,20 +393,18 @@ theorem tieRational_of_tameRootChange (h : TameRootChange.{u} p r) : TieRational
   have hyfree : HasFreeValues W y := hasFreeValues_of_pow_eq_self hz hy
   have hyz : ∀ m, laurentMonomial y m ^ d = laurentMonomial z m := fun m => by
     simpa using laurentMonomial_pow_eq (RingHom.id Ω) hy m
-  set y₀ := laurentMonomial y m1 / laurentMonomial y mJ with hy₀_def
+  obtain ⟨y₀, hy₀_def⟩ : ∃ y₀, y₀ = laurentMonomial y m1 / laurentMonomial y mJ := ⟨_, rfl⟩
   have hy₀ℓ : W.valuation y₀ = W.valuation ϖ := by
     refine eq_of_pow_eq_pow hd0.ne' ?_
-    have hzJ : W.valuation (laurentMonomial z mJ) ≠ 0 := by
-      rw [← hmJ, ← hbJv]
-      exact hβJ
     rw [← map_pow, hy₀_def, div_pow, hyz, hyz, map_div₀, ← hm1, ← hmJ, ← hb1v, ← hbJv,
-      eq_div_iff hβJ, mul_comm]
-    exact hℓd.symm
+      div_eq_iff hβJ]
+    exact hℓd.symm.trans (mul_comm _ _)
   have hlaurent : ∀ m, laurentMonomial y m ∈ henselization W.valuation (adjoin k (Set.range y)) :=
-    fun m => (isHenselizationIn_henselization W.valuation _).le
-      (prod_mem fun i _ => zpow_mem (subset_adjoin k _ ⟨i, rfl⟩) _)
+    fun m => T1OddPart.laurentMonomial_mem (fun i =>
+      (isHenselizationIn_henselization W.valuation _).le
+        (subset_adjoin k (Set.range y) ⟨i, rfl⟩)) _
   have hy₀B : y₀ ∈ henselization W.valuation (adjoin k (Set.range y)) :=
-    div_mem (hlaurent m1) (hlaurent mJ)
+    hy₀_def ▸ div_mem (hlaurent m1) (hlaurent mJ)
   have hy₀0 : y₀ ≠ 0 := (Valuation.ne_zero_iff _).1 (hy₀ℓ ▸ hℓ0)
   -- Step 4: the tie at a value over `k(y)^h`.
   obtain ⟨L', hLL', hC', hD', hglb'⟩ :=
@@ -419,7 +417,7 @@ theorem tieRational_of_tameRootChange (h : TameRootChange.{u} p r) : TieRational
     rintro _ ⟨i, rfl⟩
     rw [← hy i]
     exact (isHenselizationIn_henselization W.valuation _).le
-      (pow_mem (subset_adjoin k _ ⟨i, rfl⟩) d)
+      (pow_mem (subset_adjoin k (Set.range y) ⟨i, rfl⟩) d)
   let : Algebra (henselization W.valuation (adjoin k (Set.range z)))
       (henselization W.valuation (adjoin k (Set.range y))) := (inclusion hBB').toRingHom.toAlgebra
   have : IsScalarTower (henselization W.valuation (adjoin k (Set.range z)))
@@ -454,8 +452,9 @@ theorem tieRational_of_tameRootChange (h : TameRootChange.{u} p r) : TieRational
   have hγp : W.valuation b' ^ p = W.valuation bJ := hb'v.symm.trans hbJv
   have hγ0 : W.valuation b' ≠ 0 := (Valuation.ne_zero_iff _).2 hb'0
   have hzm : laurentMonomial z m ∈ henselization W.valuation (adjoin k (Set.range z)) :=
-    (isHenselizationIn_henselization W.valuation _).le
-      (prod_mem fun i _ => zpow_mem (subset_adjoin k _ ⟨i, rfl⟩) _)
+    T1OddPart.laurentMonomial_mem (fun i =>
+      (isHenselizationIn_henselization W.valuation _).le
+        (subset_adjoin k (Set.range z) ⟨i, rfl⟩)) _
   have hmem : bJ ^ Nat.gcdA p d * laurentMonomial z m ^ Nat.gcdB p d ∈
       henselization W.valuation (adjoin k (Set.range z)) :=
     mul_mem (zpow_mem hbJ _) (zpow_mem hzm _)
