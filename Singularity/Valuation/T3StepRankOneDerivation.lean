@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Valuation.T3StepCriterion
 import Mathlib.FieldTheory.IntermediateField.Algebraic
 import Mathlib.FieldTheory.Minpoly.Field
+import Mathlib.Data.Nat.Choose.Dvd
 import Mathlib.RingTheory.Derivation.Basic
 
 /-!
