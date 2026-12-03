@@ -15466,3 +15466,31 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box B4. The join is a model, proper and birational over S, X1 and X2, that dominates X1 and X2, with the universal property. This is the conclusion of TwoModelsFour without the condition on the regular centers.'
+    - name: Singularity.T8RegularLocus.isOpen_regularLocus_of_fg
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box B6. The regular locus of a finitely generated k-subalgebra of K is open (Volume 1, Theorem 5.3.3), from Singularity.Algebra.isOpen_regularLocus_of_field over the image of k in K.'
+    - name: Singularity.T8RegularLocus.isOpen_regularLocus_of_isAffineModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box B6. The hypothesis hopen of Singularity.exists_finset_affineModel_regularCenter, in its exact form.'
+    - name: Singularity.T8RegularLocus.exists_finset_affineModel_regularCenter_of_hasLocalUniformization
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, part of box C1. Volume 3, Proposition 4.1.2, in the affine form, with local uniformization as the only hypothesis.'
+    - name: Singularity.T8RegularLocus.isOpen_regularCenterSet
+      kind: theorem
+      status: proved
+    - name: Singularity.T8RegularLocus.setOf_hasRegularCenterOn_eq
+      kind: theorem
+      status: proved
+    - name: Singularity.T8RegularLocus.isOpen_setOf_hasRegularCenterOn
+      kind: theorem
+      status: proved
+    - name: Singularity.T8RegularLocus.isOpen_setOf_hasRegularCenterOn_of_isModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box B6. The set of the points of ZR(K/k) with a regular center on a model of Zariski is open.'
+    - name: Singularity.T8RegularLocus.isOpen_regularLocus_of_isModel
+      kind: theorem
+      status: proved
