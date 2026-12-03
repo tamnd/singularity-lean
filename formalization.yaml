@@ -13909,6 +13909,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Targets T1 and T2. A value grading indexed by G gives a value grading indexed by ULift G.'
+    - name: Singularity.T2RadicalBase.exists_aeval_component_sub_lt_of_radical
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Lemmas A3.15 and A3.16 with Corollary 4.3.11 (1) and (5) of the handbook. Over a base K_E with a graded p-basis and an immediate extension F with a value grading, the components R_g of a descent T^p - T = F_E(t) satisfy the hypothesis hcomp of forall_endpointWeight_pow_le_of_componentDistance_range in T2GoodCentreCut, with the base K_E and the field Omega.'
     - name: Singularity.T2RadicalBase.exists_isFrobeniusDescent_of_radical
       kind: theorem
       status: proved

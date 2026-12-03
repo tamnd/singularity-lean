@@ -18,6 +18,7 @@ Let `B` be the base, let `θ₀` be a coordinate of `L` over `B`, and let `L(θ)
 ## Main results
 
 * `Singularity.T2RadicalBase.isValueGrading_comap`, `isValueGrading_map` and `isValueGrading_ulift`: a value grading moves to a restriction, to the image in `Ω`, and to a lifted index type.
+* `Singularity.T2RadicalBase.exists_aeval_component_sub_lt_of_radical`: the component distance over `K_E` (Lemmas A3.15 and A3.16 with Corollary 4.3.11 (1) and (5)) in the form of the hypothesis `hcomp` of `Singularity.forall_endpointWeight_pow_le_of_componentDistance_range` (`Singularity/Valuation/T2GoodCentreCut.lean`), with the base `K_E`, the field `Ω` and a point of `F`.
 * `Singularity.T2RadicalBase.exists_isFrobeniusDescent_of_radical`: the Frobenius reduction over `K_E` over a general base. Its output is `Singularity.IsFrobeniusDescent` at the greatest lower bound `ℓ`, for the representative `f - (P ^ p - P)` with `P` over the base.
 * `Singularity.T2RadicalBase.exists_isFrobeniusDescent_of_roots`: the same result for a coordinate over an intermediate field `B` with a field of roots `E`.
 * `Singularity.T2RadicalBase.exists_isFrobeniusDescent_of_root`: the same result over the union base of `ψ`, with the union base of `ψ'(u) = ψ(u) ^ (1 / p ^ n)` as the field of roots.
@@ -91,9 +92,47 @@ theorem isValueGrading_ulift {w : Valuation F Γ₀} {V : G → AddSubmonoid F}
   one_mem := hV.one_mem
   mul_mem := hV.mul_mem
   valuation_ne := fun hab hx hy hx0 hy0 h =>
-    hV.valuation_ne (fun h' => hab (ULift.ext _ _ h')) hx hy hx0 hy0 h
+    hV.valuation_ne (fun h' => hab (ULift.down_injective h')) hx hy hx0 hy0 h
 
 end Grading
+
+/-! ### The component distance in the form of `hcomp` -/
+
+section Component
+
+variable {E F Ω G ιE : Type*} [Field E] [Field F] [Field Ω] [Algebra E F] [Algebra F Ω]
+  [Algebra E Ω] [IsScalarTower E F Ω] [Zero G] [Fintype ιE] {W : ValuationSubring Ω} {p : ℕ}
+  [Fact p.Prime]
+
+/-- **The component distance over the radical base** (Volume 9, Lemmas A3.15 and A3.16 with Corollary 4.3.11 (1) and (5) of the handbook). Let `E = K_E` have a graded `p`-basis, let `F ⊇ E` be immediate over `E` for the restriction of the valuation of `Ω`, and let `V` be a value grading of `F` such that each element of `E` is a graded sum. Let `θ` have the degree `0`, let `R_g(t)` have the degree `g ≠ 0` for each `g ∈ S`, and let `T = θ - ∑_{g ∈ S} R_g(t)` satisfy `T ^ p - T = F_E(t)`. Then each `R_g` satisfies the hypothesis `hcomp` of `Singularity.forall_endpointWeight_pow_le_of_componentDistance_range` for the base `E`, the field `Ω` and the point `t`: if some `w(F_E(t) - c)` with `c ∈ E` is less than `ρ ^ p` and `1 < ρ`, then some `w(R_g(t) - e)` with `e ∈ E` is less than `ρ`. The value `ρ` need not be a value of `F`. -/
+theorem exists_aeval_component_sub_lt_of_radical [MulArchimedean W.ValueGroup] [CharP F p]
+    {vE : Valuation E W.ValueGroup} {xE : ιE → E} (hBE : GradedPBasis vE p xE)
+    (hLE : ImmediateOver vE (W.valuation.comap (algebraMap F Ω))) {V : G → AddSubmonoid F}
+    (hV : IsValueGrading (W.valuation.comap (algebraMap F Ω)) V)
+    (hE : ∀ e : E, ∃ U : Finset G, ∃ d : G → E,
+      e = ∑ a ∈ U, d a ∧ ∀ a ∈ U, algebraMap E F (d a) ∈ V a)
+    {t θ : F} (hθ : θ ∈ V 0) {S : Finset G} (hS : (0 : G) ∉ S) {FE : E[X]} {R : G → E[X]}
+    (hR : ∀ g ∈ S, aeval t (R g) ∈ V g)
+    (hg : (θ - ∑ g ∈ S, aeval t (R g)) ^ p - (θ - ∑ g ∈ S, aeval t (R g)) = aeval t FE) :
+    ∀ a ∈ S, ∀ ρ : W.ValueGroup, 1 < ρ →
+      (∃ c : E, W.valuation (aeval (algebraMap F Ω t) FE - algebraMap E Ω c) < ρ ^ p) →
+        ∃ e : E, W.valuation (aeval (algebraMap F Ω t) (R a) - algebraMap E Ω e) < ρ := by
+  intro a ha ρ hρ hc
+  obtain ⟨c, hc⟩ := hc
+  have hc' : ∃ c : E,
+      W.valuation.comap (algebraMap F Ω) (aeval t FE - algebraMap E F c) < ρ ^ p := by
+    refine ⟨c, ?_⟩
+    rw [Valuation.comap_apply, map_sub (algebraMap F Ω), ← aeval_algebraMap_apply,
+      ← IsScalarTower.algebraMap_apply]
+    exact hc
+  obtain ⟨e, he⟩ := exists_valuation_component_sub_lt_of_artinSchreier hBE hLE hV hE hθ hS hR hg
+    hρ hc' ha
+  refine ⟨e, ?_⟩
+  rw [Valuation.comap_apply, map_sub (algebraMap F Ω), ← aeval_algebraMap_apply,
+    ← IsScalarTower.algebraMap_apply] at he
+  exact he
+
+end Component
 
 /-! ### The Frobenius reduction over the radical base -/
 
@@ -138,8 +177,6 @@ theorem exists_isFrobeniusDescent_of_radical [MulArchimedean W.ValueGroup] {v : 
   set tΩ := algebraMap N Ω t with htΩ
   set tF := algebraMap N F t with htFdef
   have htF : algebraMap F Ω tF = tΩ := (IsScalarTower.algebraMap_apply N F Ω t).symm
-  have hFΩ : ∀ P : E[X], algebraMap F Ω (aeval tF P) = aeval tΩ P := fun P => by
-    rw [← aeval_algebraMap_apply, htF]
   have hK0 : ∀ b : K, algebraMap K F b ∈ V 0 := fun b => by
     rw [IsScalarTower.algebraMap_apply K N F]
     exact hV0 _
@@ -189,18 +226,19 @@ theorem exists_isFrobeniusDescent_of_radical [MulArchimedean W.ValueGroup] {v : 
     refine ⟨by rintro _ ⟨e, rfl⟩; exact hℓE e, fun ℓ' h => hglb.2 ?_⟩
     rintro _ ⟨a, rfl⟩
     have h' := h ⟨algebraMap K E a, rfl⟩
+    beta_reduce at h' ⊢
     rwa [← IsScalarTower.algebraMap_apply] at h'
   -- The bound `1 ≤ m` (Corollary 4.3.11 (4)).
   set FE := fE - (r ^ p - r) with hFEdef
   have hm := hTE.one_le_endpointWeight_of_isGLB hglbE FE hF₀ fun b => by
-    rw [hFEdef, map_sub, map_sub, map_pow, hevalE]
+    rw [hFEdef, map_sub (aeval (R := E) tΩ), map_sub (aeval (R := E) tΩ), map_pow, hevalE]
     exact hA36 r b
   -- The graded sum of `E`.
   have hE := exists_gradedSum hV hK0E hyV hspan
   -- The decomposition `r = ∑_a y ^ a B_a`.
   choose β hβ using hspan
   obtain ⟨Bp, hBp⟩ : ∃ Bp : (σ → Fin (p ^ n)) → K[X],
-      Bp = fun a => ∑ k ∈ r.support, monomial k (β (r.coeff k) a) := ⟨_, rfl⟩
+      Bp = fun a => ∑ k ∈ r.support, Polynomial.monomial k (β (r.coeff k) a) := ⟨_, rfl⟩
   have hBc : ∀ a k, (Bp a).coeff k = if k ∈ r.support then β (r.coeff k) a else 0 := by
     intro a k
     simp only [hBp, finsetSum_coeff, coeff_monomial, sum_ite_eq']
@@ -271,21 +309,8 @@ theorem exists_isFrobeniusDescent_of_radical [MulArchimedean W.ValueGroup] {v : 
       rw [hFEdef, map_sub, map_sub, map_pow]
     rw [hFt, hevalF, ← hθ₁, hrF, add_pow_char, sub_pow_char, sub_pow_char]
     ring
-  have hcut : ∀ a ∈ S, ∀ ρ : W.ValueGroup, 1 < ρ →
-      (∃ e : E, W.valuation (aeval tΩ FE - algebraMap E Ω e) < ρ ^ p) →
-        ∃ b : E, W.valuation (aeval tΩ (R a) - algebraMap E Ω b) < ρ := by
-    intro a ha ρ hρ hc
-    obtain ⟨e, he⟩ := hc
-    have hc' : ∃ e : E,
-        W.valuation.comap (algebraMap F Ω) (aeval tF FE - algebraMap E F e) < ρ ^ p := by
-      refine ⟨e, ?_⟩
-      rw [Valuation.comap_apply, map_sub, hFΩ, ← IsScalarTower.algebraMap_apply]
-      exact he
-    obtain ⟨b, hb⟩ := exists_valuation_component_sub_lt_of_artinSchreier hBE hLE hV hE hθ0 hS0
-      hz hg hρ hc' ha
-    refine ⟨b, ?_⟩
-    rw [Valuation.comap_apply, map_sub, hFΩ, ← IsScalarTower.algebraMap_apply] at hb
-    exact hb
+  have hcut := exists_aeval_component_sub_lt_of_radical hBE hLE hV hE hθ0 hS0 hz hg
+  rw [htF] at hcut
   -- The conclusion.
   refine ⟨Bp a₀, G, inferInstance, fun a => (V a).map (algebraMap F Ω), S,
     fun g => (R g).map (algebraMap E Ω), FE.map (algebraMap E Ω),
@@ -436,7 +461,7 @@ theorem exists_isFrobeniusDescent_of_roots {k Ω : Type u} [Field k] {p : ℕ} [
       add_mem ((le_sup_left : L ≤ _) hs₀) (aeval_mem (fun e => hKEP e.2)
         ((le_sup_left : L ≤ _) hθ₀L) P)
     have h := hA _ hPx b b.2
-    rw [hθ₀, hg₀]
+    rw [hθ₀, hg₀, show algebraMap E Ω b = (b : Ω) from rfl]
     convert h using 3
     rw [add_pow_char]
     ring
@@ -718,9 +743,9 @@ theorem exists_radicalComponent_sub_lt {k Ω : Type*} [Field k] [IsAlgClosed k] 
   have hgM : ((⟨_, hθ'M⟩ : M) - ∑ b ∈ S, zc b) ^ p - ((⟨_, hθ'M⟩ : M) - ∑ b ∈ S, zc b) =
       ⟨_, hFM⟩ := by
     apply Subtype.ext
-    simp only [IntermediateField.coe_sub, IntermediateField.coe_pow, IntermediateField.coe_sum]
+    simp only [AddSubgroupClass.coe_sub, SubmonoidClass.coe_pow, AddSubmonoidClass.coe_finsetSum]
     have h := congrArg (eval θ₀) hgF
-    rw [eval_map_algebraMap, hg, eval_add, eval_sub, eval_pow, eval_finset_sum] at h
+    rw [eval_map_algebraMap, hg, eval_add, eval_sub, eval_pow, eval_finsetSum] at h
     have hsum : ∑ b, (radicalComponent y R b).eval θ₀ =
         aeval θ₀ (R 0) + ∑ b ∈ S, (radicalComponent y R b).eval θ₀ := by
       rw [hS, ← add_sum_erase _ _ (mem_univ 0), hzc]
