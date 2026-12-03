@@ -11798,6 +11798,38 @@ status:
       kind: theorem
       status: proved
       note: 'Box D1 of issue #676. In the setting of Target T4 the residue field of V is k.'
+    - name: Singularity.T4PBasis.algebraMap_residueField_surjective_of_forall
+      kind: theorem
+      status: proved
+      note: 'Box D1 of issue #676. Let each element y of F with v y = 1 have d in k with v(y - d) < 1. Then the residue field of V is k.'
+    - name: Singularity.T4RationalField.isFunctionField
+      kind: theorem
+      status: proved
+      note: 'Box F1 of issue #676. The field k(x, z) is a function field over k.'
+    - name: Singularity.T4RationalField.trdeg_eq
+      kind: theorem
+      status: proved
+      note: 'Box F1 of issue #676. If the values of x are linearly independent and z is transcendental over k(x), then trdeg_k k(x, z) = m + 1.'
+    - name: Singularity.T4RationalField.valueEquiv
+      kind: definition
+      status: proved
+      note: 'Box F1 of issue #676, Volume IX, Lemma 3.55.2 of the handbook. Let E contain k(x) and be immediate over k(x). Then a maps to v(x^a) is an isomorphism of Z^m onto the value group of V on E.'
+    - name: Singularity.T4RationalField.ringKrullDim_comap_eq_one
+      kind: theorem
+      status: proved
+      note: 'Box F1 of issue #676. If V has rank one and m >= 1, then the restriction of V to E has dimension one.'
+    - name: Singularity.T4RationalField.algebraMap_residueField_surjective
+      kind: theorem
+      status: proved
+      note: 'Box F1 of issue #676. Let E be immediate over k(x). Then the residue field of the restriction of V to E is k.'
+    - name: Singularity.T4RationalField.hypotheses_of_rationalField
+      kind: theorem
+      status: proved
+      note: 'Box F1 of issue #676. In the setting of RationalFieldM (Volume IX, Theorem 3.47.2 of the handbook), the field k(x, z) is a function field with trdeg m + 1, and the restriction of V to k(x, z) has rank one, residue field k and a finitely generated value group of rational rank m. These are the hypotheses of Target T1 with r = m.'
+    - name: Singularity.T4RationalField.rationalFieldM_of_propertyM
+      kind: theorem
+      status: proved
+      note: 'Bridge for box F2 of issue #676. The statement of Target T1 for the property M, for each r and p prime, gives RationalFieldM p. The statement of Target T1 for the property M is not proved here.'
     - name: Singularity.PropertyMSecondLevel
       kind: statement
       status: open

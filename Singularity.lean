@@ -555,4 +555,5 @@ import Singularity.Valuation.T2SupportChoice
 import Singularity.Valuation.OpenCaseRankOne
 import Singularity.Valuation.T4PBasis
 import Singularity.Valuation.T4Assembly
+import Singularity.Valuation.T4RationalField
 import Singularity.Valuation.T6Coarsening
