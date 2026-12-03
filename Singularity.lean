@@ -654,3 +654,4 @@ import Singularity.Valuation.T0DefectOne
 import Singularity.Valuation.T0GroundField
 import Singularity.Valuation.T6Proof
 import Singularity.Valuation.T6DefectOneCell
+import Singularity.Valuation.T7Tower
