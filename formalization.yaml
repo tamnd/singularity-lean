@@ -14866,6 +14866,30 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Section 7.4, the fact (A1) before Proposition 7.4.15 (Proposition 6.9.5), of the handbook. A finitely generated field F over K, separable over K(t) for a transcendental t, is the fraction field of a smooth K-algebra of finite type, and trdeg_K F = 1."
+    - name: Singularity.T3SeparableBase.isSeparable_of_forall_kaehlerD_eq_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.55.5, part 2, of the handbook, a step. A finite field extension whose universal derivation is zero is separable."
+    - name: Singularity.T3SeparableBase.isSeparable_of_le_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.55.5, part 2, of the handbook, in a relative form. If E is in L, the field is finite over E, and L lies in L^p(E), then each element of L is separable over E."
+    - name: Singularity.T3SeparableBase.relfinrank_closure_insert_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.4.20 (Corollary 6.9.10), of the handbook, a step. If s is not in A and s^p is in A, then [A(s) : A] = p."
+    - name: Singularity.T3SeparableBase.relfinrank_towerField_top_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.4.20 (Corollary 6.9.10), of the handbook, a step. If (x, t0) is algebraically independent, then 0 < [F : E_n] <= c p^n with c = [F : k(x, t0)]."
+    - name: Singularity.T3SeparableBase.two_mul_le_relfinrank_of_forall_ne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.4.20 (Corollary 6.9.10), of the handbook, a step. A bad index n gives [E_n : E_{n+1}] >= 2p."
+    - name: Singularity.T3SeparableBase.exists_isSeparable_towerField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.4.20 (Corollary 6.9.10), the first claim, of the handbook, in the form on E_r = phi_r(F_r). There are r and t in E_r with (x, t) algebraically independent over k and E_r separable over k(x, t)."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
