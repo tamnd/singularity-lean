@@ -70,10 +70,10 @@ theorem height_eq_of_isMaximal_mvPolynomial (k : Type*) [Field k] :
     let e := (MvPolynomial.finSuccEquiv k n).toRingEquiv
     obtain ⟨Q, hQdef⟩ : ∃ Q : Ideal (Polynomial (MvPolynomial (Fin n) k)), Q = Ideal.map e P :=
       ⟨_, rfl⟩
-    haveI hQ : Q.IsMaximal := by rw [hQdef]; exact Ideal.map_isMaximal_of_equiv e (hp := hP)
+    have hQ : Q.IsMaximal := by rw [hQdef]; exact Ideal.map_isMaximal_of_equiv e (hp := hP)
     set p : Ideal (MvPolynomial (Fin n) k) := Q.comap Polynomial.C with hpdef
     have hp : p.IsMaximal := Polynomial.isMaximal_comap_C_of_isJacobsonRing Q
-    haveI : Q.LiesOver p :=
+    have : Q.LiesOver p :=
       ⟨(congrArg (fun f => Ideal.comap f Q) Polynomial.algebraMap_eq).symm⟩
     rw [← e.height_map P, ← hQdef, Polynomial.height_eq_height_add_one p Q,
       height_eq_of_isMaximal_mvPolynomial k n p hp]
@@ -85,13 +85,13 @@ theorem height_eq_of_isIntegral {k R : Type*} [Field k] [CommRing R] [IsDomain R
     (hinj : Function.Injective g) (hint : g.toRingHom.IsIntegral) (M : Ideal R)
     [hM : M.IsMaximal] : M.height = s := by
   letI : Algebra (MvPolynomial (Fin s) k) R := g.toRingHom.toAlgebra
-  haveI : Algebra.IsIntegral (MvPolynomial (Fin s) k) R := ⟨hint⟩
-  haveI : FaithfulSMul (MvPolynomial (Fin s) k) R :=
+  have : Algebra.IsIntegral (MvPolynomial (Fin s) k) R := ⟨hint⟩
+  have : FaithfulSMul (MvPolynomial (Fin s) k) R :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr hinj
-  haveI : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing k R
+  have : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing k R
   set N := M.comap (algebraMap (MvPolynomial (Fin s) k) R) with hNdef
-  haveI hN : N.IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal _ hint M
-  haveI : M.LiesOver N := ⟨rfl⟩
+  have hN : N.IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal _ hint M
+  have : M.LiesOver N := ⟨rfl⟩
   set J := N.map (algebraMap (MvPolynomial (Fin s) k) R) with hJdef
   have hJM : J ≤ M := Ideal.map_le_iff_le_comap.mpr le_rfl
   have hfib : (M.map (Ideal.Quotient.mk J)).height = 0 := by
@@ -100,7 +100,7 @@ theorem height_eq_of_isIntegral {k R : Type*} [Field k] [CommRing R] [IsDomain R
         (by rw [Ideal.mk_ker]; exact hJM)
     rw [Ideal.height_eq_zero_iff]
     refine ⟨⟨hmax.isPrime, bot_le⟩, fun Q hQ hQle => ?_⟩
-    haveI : Q.IsPrime := hQ.1
+    have : Q.IsPrime := hQ.1
     set Q' := Q.comap (Ideal.Quotient.mk J)
     have hQ'M : Q' ≤ M := by
       intro x hx
@@ -117,7 +117,7 @@ theorem height_eq_of_isIntegral {k R : Type*} [Field k] [CommRing R] [IsDomain R
       exact Q.zero_mem
     have hNQ' : N = Q'.comap (algebraMap (MvPolynomial (Fin s) k) R) :=
       hN.eq_of_le (Ideal.IsPrime.ne_top inferInstance) (Ideal.map_le_iff_le_comap.mp hJQ')
-    haveI hQ'max : Q'.IsMaximal :=
+    have hQ'max : Q'.IsMaximal :=
       Ideal.isMaximal_of_isIntegral_of_isMaximal_comap _ hint Q' (hNQ' ▸ hN)
     have hQ'eq : Q' = M := hQ'max.eq_of_le hM.ne_top hQ'M
     rw [← hQ'eq, Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective]
@@ -141,11 +141,11 @@ theorem exists_isTranscendenceBasis_ringKrullDim {k F : Type*} [Field k] [Field 
   have hMc : M.primeCompl = (IsUnit.submonoid A).comap (algebraMap R A) := by
     ext x
     simp [M, Ideal.primeCompl, IsUnit.mem_submonoid_iff, mem_maximalIdeal, mem_nonunits_iff]
-  haveI : IsLocalization.AtPrime A M := by
+  have : IsLocalization.AtPrime A M := by
     unfold IsLocalization.AtPrime
     rw [hMc]
     exact hσ
-  haveI hM : M.IsMaximal := by
+  have hM : M.IsMaximal := by
     rw [Ideal.isMaximal_iff]
     refine ⟨fun h1 => ?_, fun J x hMJ hx hxJ => ?_⟩
     · rw [hMdef, Ideal.mem_comap, map_one] at h1
@@ -166,18 +166,18 @@ theorem exists_isTranscendenceBasis_ringKrullDim {k F : Type*} [Field k] [Field 
   obtain ⟨s, g, hinj, hint⟩ := exists_integral_inj_algHom_of_fg k R
   have hheight := height_eq_of_isIntegral g hinj hint M
   letI : Algebra (MvPolynomial (Fin s) k) R := g.toRingHom.toAlgebra
-  haveI : IsScalarTower k (MvPolynomial (Fin s) k) R :=
+  have : IsScalarTower k (MvPolynomial (Fin s) k) R :=
     IsScalarTower.of_algebraMap_eq fun c => (g.commutes c).symm
-  haveI : Algebra.IsIntegral (MvPolynomial (Fin s) k) R := ⟨hint⟩
-  haveI : FaithfulSMul (MvPolynomial (Fin s) k) R :=
+  have : Algebra.IsIntegral (MvPolynomial (Fin s) k) R := ⟨hint⟩
+  have : FaithfulSMul (MvPolynomial (Fin s) k) R :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr hinj
   have h1 : IsTranscendenceBasis k (algebraMap (MvPolynomial (Fin s) k) R ∘ MvPolynomial.X) :=
     (IsTranscendenceBasis.mvPolynomial (Fin s) k).algebraMap_comp
-  haveI : Algebra.IsAlgebraic R A := IsLocalization.isAlgebraic A M.primeCompl
-  haveI : FaithfulSMul R A := (faithfulSMul_iff_algebraMap_injective _ _).mpr Subtype.val_injective
+  have : Algebra.IsAlgebraic R A := IsLocalization.isAlgebraic A M.primeCompl
+  have : FaithfulSMul R A := (faithfulSMul_iff_algebraMap_injective _ _).mpr Subtype.val_injective
   have h2 := h1.algebraMap_comp (S := R) (A := A)
-  haveI : Algebra.IsAlgebraic A F := IsLocalization.isAlgebraic F (nonZeroDivisors A)
-  haveI : FaithfulSMul A F := (faithfulSMul_iff_algebraMap_injective _ _).mpr Subtype.val_injective
+  have : Algebra.IsAlgebraic A F := IsLocalization.isAlgebraic F (nonZeroDivisors A)
+  have : FaithfulSMul A F := (faithfulSMul_iff_algebraMap_injective _ _).mpr Subtype.val_injective
   have h3 := h2.algebraMap_comp (S := A) (A := F)
   refine ⟨s, _, h3, ?_⟩
   rw [IsLocalization.AtPrime.ringKrullDim_eq_height M A, hheight]
@@ -319,7 +319,7 @@ end Localization
 /-- A subalgebra that contains a subalgebra with the fraction field `F` has the fraction field `F`. -/
 theorem isFractionRing_of_le {k F : Type*} [Field k] [Field F] [Algebra k F]
     {A L : Subalgebra k F} [IsFractionRing A F] (h : A ≤ L) : IsFractionRing L F := by
-  haveI : FaithfulSMul L F :=
+  have : FaithfulSMul L F :=
     (faithfulSMul_iff_algebraMap_injective L F).mpr Subtype.val_injective
   refine IsFractionRing.of_field L F fun z => ?_
   obtain ⟨x, y, -, hxy⟩ := IsFractionRing.div_surjective (A := A) z
@@ -333,9 +333,9 @@ open scoped Classical in
 theorem monomialTransform : MonomialTransform.{u} := by
   intro k F _ _ _ _ V A m η hS hη hdim hres W ρ B θ c hrel hB hW hc0 hsc
   obtain ⟨hreg, hess, hfr, hmem, hdom, hpart⟩ := id hS
-  haveI := hreg
-  haveI := hess
-  haveI := hfr
+  have := hreg
+  have := hess
+  have := hfr
   -- The parameters of `A`.
   set D := Finset.univ.image η with hD
   have hcardD : D.card = m + 1 := by
@@ -404,7 +404,7 @@ theorem monomialTransform : MonomialTransform.{u} := by
     | add x y _ _ hx hy => exact V.add_mem _ _ hx hy
     | mul x y _ _ hx hy => exact V.mul_mem _ _ hx hy
   set L : Subalgebra k F := locSubalgebra V R0 with hL
-  haveI hLloc : IsLocalRing L := isLocalRing_locSubalgebra hR0V
+  have hLloc : IsLocalRing L := isLocalRing_locSubalgebra hR0V
   have hR0L : R0 ≤ L := le_locSubalgebra V R0
   have hGR0 : ∀ g ∈ G, g ∈ R0 := fun g hg => Algebra.subset_adjoin (Finset.mem_coe.mpr hg)
   have hzR0 : ∀ q, z q ∈ R0 := fun q => hGR0 _ (by simp [hG])
@@ -425,7 +425,6 @@ theorem monomialTransform : MonomialTransform.{u} := by
     have hvt : V.valuation (t : F) = 1 := hS.valuation_eq_one_of_isUnit htu
     refine ⟨((⟨a, ha⟩ * t : A) : F), hmapσ _ hat, (t : F), hmapσ _ ht, hvt, ?_⟩
     rw [Subalgebra.coe_mul, mul_div_cancel_right₀ _ (ne_zero_of_valuation_eq_one V hvt)]
-    all_goals rfl
   -- The parameters `ζ` of `A'`.
   have hsL : s ∈ L := hR0L hsR0
   let ζ : Option (Fin m) → L := fun o => o.elim
@@ -577,9 +576,9 @@ theorem monomialTransform : MonomialTransform.{u} := by
     rw [hJmax] at hmem
     exact (mem_maximalIdeal _).mp hmem (hu.mul hbu)
   -- The dimension and the regularity of `A'`.
-  haveI hessL : Algebra.EssFiniteType k L := essFiniteType_locSubalgebra (V := V) G
-  haveI : IsNoetherianRing L := isNoetherianRing_of_essFiniteType k L
-  haveI : IsFractionRing L F := isFractionRing_of_le hAL
+  have hessL : Algebra.EssFiniteType k L := essFiniteType_locSubalgebra (V := V) G
+  have : IsNoetherianRing L := isNoetherianRing_of_essFiniteType k L
+  have : IsFractionRing L F := isFractionRing_of_le hAL
   have hdimL : ringKrullDim L = (m + 1 : ℕ) := by
     rw [← hdim]
     exact (ringKrullDim_eq_of_residue A L hres hresL).symm
