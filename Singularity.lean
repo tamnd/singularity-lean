@@ -316,6 +316,7 @@ import Singularity.Valuation.WeakLogMonomialization
 import Singularity.Valuation.MonomialEndCases
 import Singularity.Valuation.FoliatedMonomial
 import Singularity.Valuation.MonomialNormalForm
+import Singularity.Valuation.T7NormalForm
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof
