@@ -14778,6 +14778,66 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.4 (Lemma 6.11.4), parts 1 and 2 together, of the handbook, for a complete valued field of rank one with a finite p-basis."
+    - name: Singularity.T3RationalSetting.HasRationalValues
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.10 (Lemma 6.11.9) of the handbook, the values of the Setting. The valuation is trivial on k and not trivial, the residue field is k, and the group of values has the rational rank m."
+    - name: Singularity.T3RationalSetting.hasRationalValues_of_isRationalCompleteField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Definition 7.4.8 (Definition 6.11.7) of the handbook. A rational complete field of rational rank m has the values of the Setting."
+    - name: Singularity.T3RationalSetting.rationalRank_eq_of_hasFreeValues
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.1 of the handbook, the rational rank. If x_1, ..., x_m have free values and each value has a positive power in the group that they generate, then the rational rank is m."
+    - name: Singularity.T3RationalSetting.isT2Data_of_dense
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.1, parts 1 and 2 (Lemma 6.11.1), of the handbook, for the case of Lemma 7.4.10. A dense subfield of a complete field with the values of the Setting is in the Setting if it is a function field of transcendence degree m + 1."
+    - name: Singularity.T3RationalSetting.isAnalyticCompletion_of_dense
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.1, parts 1 and 2 (Lemma 6.11.1), of the handbook, for the case of Lemma 7.4.10. If E is dense in the complete field F and [F : F^p] = p ^ (m + 1), then F is a completion of E and d(E) = m + 1."
+    - name: Singularity.T3RationalSetting.isT2Data_adjoin_range
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 1 (Lemma 6.11.9, part 1), of the handbook. For a rational coordinate system zeta of a rational complete field K, the field R = k(zeta) is in the Setting."
+    - name: Singularity.T3RationalSetting.isAnalyticCompletion_adjoin_range
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 1 (Lemma 6.11.9, part 1), of the handbook. K is the completion of R = k(zeta), and d(R) = m + 1."
+    - name: Singularity.T3RationalSetting.isSequentiallyComplete_root
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.1, part 1 (Lemma 6.11.1, part 1), and fact (F1) of the handbook, for L = K(y) with y ^ p = g_0 not in K^p. The field L is complete."
+    - name: Singularity.T3RationalSetting.isAnalyticRegime_root
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.1, part 2 (Lemma 6.11.1, part 2), of the handbook, for L = K(y) with y ^ p = g_0 not in K^p. [L : L^p] = [K : K^p]."
+    - name: Singularity.T3RationalSetting.hasRationalValues_root
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.1, part 2 (Lemma 6.11.1, part 2), of the handbook, for L = K(y) with y ^ p = g_0. The field L has the residue field k and the same rational rank as K."
+    - name: Singularity.T3RationalSetting.denseSubfield_root
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.1, part 1 (Lemma 6.11.1, part 1), of the handbook, for L = K(y). If R is dense in K, then R(y) is dense in L."
+    - name: Singularity.T3RationalSetting.rootField
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 4 (Lemma 6.11.9, part 4), of the handbook. The field R(y) = k(zeta, y) inside L = K(y)."
+    - name: Singularity.T3RationalSetting.trdeg_rootField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 4 (Lemma 6.11.9, part 4), of the handbook. The transcendence degree of R(y) over k is m + 1."
+    - name: Singularity.T3RationalSetting.setting_rootField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.1 (Lemma 6.11.1) for R(g_0^{1/p}) and Lemma 7.4.10, part 4 (Lemma 6.11.9, part 4), of the handbook. R(y) is in the Setting, L = K(y) is its completion, and d(R(y)) = m + 1."
+    - name: Singularity.T3RationalSetting.exists_mem_setting_algEquiv_root
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 4 (Lemma 6.11.9, part 4), of the handbook, in full. There is g_0 in R with v(g_0) = v(g) and g_0 not in K^p such that R(g_0^{1/p}) is in the Setting with the completion K(g_0^{1/p}) and d = m + 1, and K(g^{1/p}) is isomorphic to K(g_0^{1/p}) as valued fields over k."
     - name: Singularity.StepByPthRootProblemFinite
       kind: statement
       status: proved
