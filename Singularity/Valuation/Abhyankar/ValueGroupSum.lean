@@ -2,7 +2,7 @@
 Copyright (c) 2026 Singularity contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Singularity.Valuation.AbhyankarEquality
+import Singularity.Valuation.Abhyankar.Equality
 
 /-!
 # The value group in Lemma 2.2.1
@@ -13,7 +13,7 @@ This file completes the value group part of Volume 3, Lemma 2.2.1 of the handboo
 * `Singularity.linearIndependent_and_disjoint_valueGroup`: the `γ_i` are independent over `ℤ`, and the subgroup that they generate meets the value group of `K` only in `1`.
 * `Singularity.valuation_adjoin_unique`: the integers `a_i` and the value `vL(c)` in a product `vL(c) ∏ γ_i^{a_i}` are unique.
 
-Together these give `Γ_{w_0} = Γ_v ⊕ ℤγ_1 ⊕ ⋯ ⊕ ℤγ_r`. The residue field part is in `Singularity/Valuation/AbhyankarResidue.lean`.
+Together these give `Γ_{w_0} = Γ_v ⊕ ℤγ_1 ⊕ ⋯ ⊕ ℤγ_r`. The residue field part is in `Singularity/Valuation/Abhyankar/Residue.lean`.
 -/
 
 namespace Singularity

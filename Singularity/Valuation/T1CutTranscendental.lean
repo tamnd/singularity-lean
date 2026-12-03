@@ -38,7 +38,7 @@ Let `K` be a field, let `Ω` be an algebraically closed field over `K`, and let 
 ## What is not proved
 
 * `CutValueConstant p r` and `CutTaylorBound p r` are proved for a prime `p` only. The algebraic maximality of the base comes from `Singularity.isAlgebraicallyMaximalIn_henselization_of_isT1Setting`, which needs a prime `p`. The two statements do not assume a defect step. The reductions to `RadicalComponentDistance` hold for each `p`, because a defect step makes `p` prime.
-* `RadicalComponentDistance` and `CaseOneRational` are not proved.
+* `RadicalComponentDistance` is proved in `Singularity/Valuation/T2RadicalBase.lean` (`Singularity.T2RadicalBase.radicalComponentDistance_holds`). `CaseOneRational` is not proved.
 * Target T1 of the milestone S10 is not proved. Local uniformization in characteristic `p` in dimension 4 or more is open. This file does not prove it.
 
 ## References
