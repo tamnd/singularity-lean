@@ -33,6 +33,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Changed
 
+- Move the Abhyankar files to `Singularity/Valuation/Abhyankar` (step C1 of the milestone issue tamnd/singularity#6). `Abhyankar` becomes `Abhyankar/Basic`, and `AbhyankarEquality`, `AbhyankarFiniteGeneration`, `AbhyankarRankOne`, `AbhyankarRationalRank`, `AbhyankarResidue`, `AbhyankarResidueField`, `AbhyankarResidueSeparable`, `AbhyankarValueGroup` and `AbhyankarValueGroupSum` lose the prefix, for example `AbhyankarEquality` becomes `Abhyankar/Equality`. The new root file `Singularity/Valuation/Abhyankar.lean` imports them, and `Singularity.lean` imports the root file. The files `AbhyankarSubfield` and `AbhyankarSubfieldBasis` stay in `Singularity/Valuation`, because files of the track T1 import them. The declaration names, the namespaces and the proofs do not change.
 - Move the key polynomial files to `Singularity/Valuation/KeyPolynomial` (step C3 of the milestone issue tamnd/singularity#6). The files `Augmentation`, `LimitAugmentation`, `LimitKeyPolynomial`, `MacLaneChain`, `MacLaneDiscrete`, `MacLaneStep`, `MacLaneUnique` and `MacLaneVaquie` keep their names, and `KeyPolynomials` becomes `KeyPolynomial/Basic`. The new root file `Singularity/Valuation/KeyPolynomial.lean` imports them, and `Singularity.lean` imports the root file. The declaration names, the namespaces and the proofs do not change.
 
 ## 0.4.111 - 2026-12-02
