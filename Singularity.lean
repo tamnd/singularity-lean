@@ -480,6 +480,7 @@ import Singularity.Valuation.T3ClosurePDegree
 import Singularity.Valuation.T3StepCriterion
 import Singularity.Valuation.T3StepRankOneDerivation
 import Singularity.Valuation.T3StepRankOneNormalForm
+import Singularity.Valuation.T3LogDerivationModule
 import Singularity.Scheme.PatchingChains
 import Singularity.Valuation.T1MonomialChart
 import Singularity.Valuation.T1EtaleLift
