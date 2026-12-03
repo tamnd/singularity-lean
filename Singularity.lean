@@ -472,6 +472,7 @@ import Singularity.Valuation.T3InseparableBase
 import Singularity.Valuation.T3RationalComplete
 import Singularity.Valuation.T3RationalExchange
 import Singularity.Valuation.T3RationalDense
+import Singularity.Valuation.T3RationalHenselian
 import Singularity.Valuation.T3RationalRoot
 import Singularity.Valuation.T3RationalSetting
 import Singularity.Valuation.T3RationalTaylor
