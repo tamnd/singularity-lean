@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove that the rational field $E' = k(x, z)$ of `T4Assembly.RationalFieldM` (Volume 9, Theorem 3.47.2 of the handbook) is in the setting of Target T1 with $r = m$, in `Singularity/Valuation/T4RationalField.lean` (issue #676, box F1 and the bridge for box F2). `T4RationalField.hypotheses_of_rationalField` proves that $E'$ is a function field with $\mathrm{trdeg}_k E' = m + 1$, that $V' = V \cap E'$ has rank one and residue field $k$, and that the value group of $V'$ is finitely generated of rational rank $m$. `T4RationalField.rationalFieldM_of_propertyM` proves `RationalFieldM p` from the statement of Target T1 for the property M, written out for each $r$. `T4PBasis.algebraMap_residueField_surjective_of_forall` is the general form of `T4PBasis.algebraMap_residueField_surjective`. The statement of Target T1 for the property M is not proved here, so `RationalFieldM` is not proved.
+
 ## 0.5.1 - 2026-12-03
 
 ### Added

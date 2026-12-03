@@ -28,7 +28,7 @@ Let `k` be an algebraically closed field of characteristic `p > 0`, let `F` be a
 * `Singularity.T4PBasis.exists_value_eq_of_mem_adjoin` and `Singularity.T4PBasis.exists_sub_algebraMap_lt_one_of_mem_adjoin`: the values and the residues of `K₀`.
 * `Singularity.T4PBasis.exists_value_eq` and `Singularity.T4PBasis.exists_sub_algebraMap_lt_one`: the values and the residues of `F`.
 * `Singularity.T4PBasis.isImmediateOver`: each intermediate field is immediate over `K₀`.
-* `Singularity.T4PBasis.algebraMap_residueField_surjective`: the residue field of `V` is `k`.
+* `Singularity.T4PBasis.algebraMap_residueField_surjective_of_forall` and `Singularity.T4PBasis.algebraMap_residueField_surjective`: the residue field of `V` is `k`.
 * `Singularity.T4PBasis.denseSubfield_of_le_limits`: a field whose closure contains a dense field is dense.
 * `Singularity.T4PBasis.algebraicIndependent_sdiff`: the part `B \ S` of an algebraically independent set `B` is algebraically independent over `k(S)`.
 * `Singularity.T4PBasis.exists_dense_not_mem_adjoin`: the choice of `z` (box E6).
@@ -141,8 +141,9 @@ theorem isImmediateOver (hT : IsCompleteOverFirstLevel k V x t₁) (L : Intermed
   · obtain ⟨d, hd⟩ := exists_sub_algebraMap_lt_one hT hz
     exact ⟨algebraMap k F d, IntermediateField.algebraMap_mem _ d, hd⟩
 
-/-- **The residue field is `k`.** In the setting of Target T4, the map from `k` to the residue field of `V` is surjective. -/
-theorem algebraMap_residueField_surjective (hT : IsCompleteOverFirstLevel k V x t₁) :
+/-- **A residue field equal to `k`.** Let each element `y` of `F` with `v y = 1` have `d ∈ k` with `v(y - d) < 1`. Then the map from `k` to the residue field of `V` is surjective. -/
+theorem algebraMap_residueField_surjective_of_forall
+    (h : ∀ y : F, V.valuation y = 1 → ∃ d : k, V.valuation (y - algebraMap k F d) < 1) :
     Function.Surjective (algebraMap k (ResidueField V)) := by
   intro w
   obtain ⟨z, rfl⟩ := residue_surjective w
@@ -151,7 +152,7 @@ theorem algebraMap_residueField_surjective (hT : IsCompleteOverFirstLevel k V x 
     rw [map_zero, eq_comm, residue_eq_zero_iff, V.valuation_lt_one_iff]
     exact hz1
   have hz1' : V.valuation (z : F) = 1 := le_antisymm (V.valuation_le_one z) (not_lt.mp hz1)
-  obtain ⟨d, hd⟩ := exists_sub_algebraMap_lt_one hT hz1'
+  obtain ⟨d, hd⟩ := h _ hz1'
   refine ⟨d, ?_⟩
   rw [IsScalarTower.algebraMap_apply k V (ResidueField V), ResidueField.algebraMap_eq, eq_comm,
     ← sub_eq_zero, ← map_sub, residue_eq_zero_iff, V.valuation_lt_one_iff]
@@ -162,6 +163,11 @@ theorem algebraMap_residueField_surjective (hT : IsCompleteOverFirstLevel k V x 
     rfl
   rw [hsub]
   exact hd
+
+/-- **The residue field is `k`.** In the setting of Target T4, the map from `k` to the residue field of `V` is surjective. -/
+theorem algebraMap_residueField_surjective (hT : IsCompleteOverFirstLevel k V x t₁) :
+    Function.Surjective (algebraMap k (ResidueField V)) :=
+  algebraMap_residueField_surjective_of_forall fun _ hy => exists_sub_algebraMap_lt_one hT hy
 
 end Values
 
