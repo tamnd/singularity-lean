@@ -11920,8 +11920,8 @@ status:
       note: 'Volume IX, Proposition 3.45.10 of the handbook, for Target T4 (issue #676). If E is dense in K, Y is algebraically independent over E and E has the property M, then E(Y) has the property M. A named statement. It is proved in Singularity.T4CompletionPrinciple.purelyTranscendentalStep_holds.'
     - name: Singularity.T4Assembly.PerturbationInClosure
       kind: statement
-      status: open
-      note: 'Volume IX, Lemmas 3.57.3 and 3.57.4 of the handbook, for Target T4 (issue #676). Let the distance of t1 from k(x) be finite with the witness y0, and let v(z - t1) < v(y0). Then t1 is a limit of elements of k(x, z). A named statement. It is not proved.'
+      status: proved
+      note: 'Volume IX, Lemmas 3.57.3 and 3.57.4 of the handbook, for Target T4 (issue #676). Let the distance of t1 from k(x) be finite with the witness y0, and let v(z - t1) < v(y0). Then t1 is a limit of elements of k(x, z). A named statement. It is proved in Singularity.T4Perturbation.perturbationInClosure_holds.'
     - name: Singularity.T4Assembly.RationalFieldM
       kind: statement
       status: open
@@ -16011,3 +16011,27 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box C1 with models (Volume 9, Theorem 12.4.3, Step 1). Finitely many models, proper and birational over X, give a regular center to each valuation with a center on X, if each of these valuations has local uniformization.'
+    - name: Singularity.T4TaylorBound.exists_valuation_sub_lt_of_isImmediateOver
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T4, issue #676. Volume IX, Lemma 3.57.3, part 2 of the handbook. If k(x, t1) is immediate over K0 = k(x), then no element of K0 is a best approximation of t1.'
+    - name: Singularity.T4TaylorBound.taylorBound
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T4, issue #676, box E3 and box E4. Volume IX, Lemma 3.57.3, part 3 of the handbook. Let v(e) be at most v(t1 - c) for each c in K0 = k(x). Then t1 is transcendental over K0, and v(f^[i](t1)) v(e)^i < v(f(t1)) for each nonzero f over K0 and each i at least 1, in multiplicative notation.'
+    - name: Singularity.T4Perturbation.denseSubfield_monomial_of_infinite_distance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T4, issue #676, box E2. Volume IX, Theorem 3.57.5, Step 4 of the handbook. If the distance of t1 from K0 = k(x) is infinite, then K0 is dense in F.'
+    - name: Singularity.T4Perturbation.exists_valuation_sub_lt_of_near
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T4, issue #676, box E5. Volume IX, Lemmas 3.57.3 and 3.57.4 of the handbook for a perturbation of t1. Let v(e) be at most v(t1 - c) for each c in K0 = k(x), and let v(z - t1) < v(e). Then t1 is a limit of elements of k(x, z).'
+    - name: Singularity.T4Perturbation.denseSubfield_adjoin_of_near
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T4, issue #676, box E5. Volume IX, Lemma 3.57.4 of the handbook for a perturbation of t1. Let v(e) be at most v(t1 - c) for each c in K0 = k(x), and let v(z - t1) < v(e). Then k(x, z) is dense in F. The algebraic independence of (z, x) is not proved, and Target T4 is not proved.'
+    - name: Singularity.T4Perturbation.perturbationInClosure_holds
+      kind: theorem
+      status: proved
+      note: 'Target T4, issue #676. For each p, the named statement T4Assembly.PerturbationInClosure p holds. The proof is T4Perturbation.exists_valuation_sub_lt_of_near with e = y0. The named statement T4Assembly.RationalFieldM is not proved here, and Target T4 is not proved.'
