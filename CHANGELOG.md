@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.8.3 - 2026-12-04
+
 ### Added
 
 - Prove Target T9 (Volume 9, Theorem 3.58.7 of the handbook, Theorem 10.1.1) for a pseudo Cauchy sequence indexed by any totally ordered set $\Lambda$ with no largest element, in `Singularity/Valuation/T9Family.lean` (milestone S13, issue #763). `Singularity.PropertyMPseudoLimitStepFamily` is the statement, and `Singularity.T9Family.propertyMPseudoLimitStepFamily_holds` proves it. In rank one the value group is archimedean, so the sequence has a strictly increasing cofinal subsequence indexed by $\mathbb{N}$ (`T9Family.exists_cofinal_nat`). The sequence is of transcendental type if and only if the subsequence is (`T9Family.isTranscendentalTypeFamily_iff_comp`), by the ball claim of Lemma 10.3.8 (`T9Family.exists_valuation_eval_eq_of_le`). `T9Family.stepOfTranscendentalType` and `T9Family.isTranscendentalTypeFamily_henselization_iff` give the other claims of the theorem for each index set, and `T9Family.tower` and `T9Family.tower_le_henselization` give Corollary 3.58.14, parts 1 and 2. Part 3 of the corollary is proved: the hypothesis on $t_2$ can be checked over the henselization of $E(t_1)$ (`T9Family.tower_hypothesis_henselization_iff`), and it does not follow from the same condition over $E$, with the witness $t_2 = t_1$ (`T9Family.tower_hypothesis_not_of_base`, from `T9Family.not_isTranscendentalTypeFamily_of_mem`). The example of Test 2 (Proposition 3.58.12) is not in Lean.
