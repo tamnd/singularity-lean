@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove box S5a of Target T8 of the milestone S16 (issue #686), in `Singularity/Valuation/T8RemovalModel.lean`. This is Step 5 of the proof of Theorem 12.7.13 of Volume 9 of the handbook in the language of the models of Zariski, in the projective form. `Singularity.T8RemovalModel.removalStepProj_of_model` proves `RemovalStepProj k K`, Step 5 for a model $V_3$ that is the normalization of the projective closure of `Spec k[T]` (`IsProjectiveNormal`), from `WeakPrincipalizationFourModel k K`, weak principalization of the fractional ideal that $T$ generates on the regular open set of $V_2$, extended to a complete normal model. The closure of the locus where this ideal is not principal lies in the closure of the fundamental locus of the map from $V_2$ to $V_3$ (`isInFundamentalClosure_of_isInNonPrincipalClosure`). `Singularity.T8RemovalModel.patchFourAlgClosed_of_kernelsProj` and `Singularity.T8RemovalModel.twoModelsFourAlgClosed_of_kernelsProj` give `PatchFourAlgClosed p` and `TwoModelsFourAlgClosed p` from K1 (`WeakPrincipalizationFour`), the known bridge S5b (`WeakPrincipalizationModelBridge`, not proved here) and K2 with a projective normal model $V_3$ (`KernelTwoFourProj`). Step 5 is no longer a hypothesis. The old statements `RemovalStep`, `PrincipalizationGivesRemoval` and `KernelTwoFour` are not changed.
+
 ## 0.8.1 - 2026-12-04
 
 ### Added

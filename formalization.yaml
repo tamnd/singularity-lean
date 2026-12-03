@@ -16859,6 +16859,82 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box A1n. K1, Step 5 and K2 give TwoModelsFourAlgClosed p, with no other hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8RemovalModel.IsInNonPrincipalClosure
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5a. The center of V on X lies in the closure of the set of the centers on the open set U where the ideal that a finite set F generates is not principal, in the language of models.'
+    - name: Singularity.T8RemovalModel.WeakPrincipalizationFourModel
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box S5a. Weak principalization of a fractional ideal on a regular open set of a complete normal model, extended to a complete normal model, in the language of models. For function fields of dimension 4 over algebraically closed fields it follows from Princ_4^w by the known statement WeakPrincipalizationModelBridge. Princ_4^w is the open kernel K1.'
+    - name: Singularity.T8RemovalModel.WeakPrincipalizationModelBridge
+      kind: statement
+      status: known
+      note: 'Target T8, issue #686, box S5b. Princ_4^w(k) gives WeakPrincipalizationFourModel k K for each function field K of dimension 4 over an algebraically closed field k of characteristic p. Known: the translation of the models of Zariski into schemes, the theorem of Nagata on compactification [Nag62] and the finiteness of the normalization [ZS60]. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.T8RemovalModel.IsProjectiveNormal
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5a. The model Y is the normalization of the projective closure of Spec k[T], with 1 in T.'
+    - name: Singularity.T8RemovalModel.RemovalStepProj
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box S5a. Step 5 of the proof of Volume 9, Theorem 12.7.13 (RemovalStep) for a projective normal model V_3. The project proves it from WeakPrincipalizationFourModel (removalStepProj_of_model).'
+    - name: Singularity.T8RemovalModel.isPrincipalAtCenter_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5a. The ideal that T generates is principal at a center if and only if a chart of the projective closure of Spec k[T] is contained in the local ring at this center.'
+    - name: Singularity.T8RemovalModel.exists_le_of_isPrincipalAtCenter
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5a. At an integrally closed chart where the ideal that T generates is principal, the map to the normalization of the projective closure of Spec k[T] is defined.'
+    - name: Singularity.T8RemovalModel.isPrincipalAtCenter_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5a. Where the map to the normalization of the projective closure of Spec k[T] is defined, the ideal that T generates is principal.'
+    - name: Singularity.T8RemovalModel.isInFundamentalClosure_of_isInNonPrincipalClosure
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5a. For a projective normal V_3 given by T, the closure of the non-principal locus of T in the open set U of V_2 lies in the closure of the intersection of U with the fundamental locus of V_2 to V_3.'
+    - name: Singularity.T8RemovalModel.removalStepProj_of_model
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5a (Volume 9, Theorem 12.7.13, Step 5). WeakPrincipalizationFourModel k K gives RemovalStepProj k K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8RemovalModel.IsCutkoskyDataProj
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5a. The data of Volume 9, Construction 12.7.11 (IsCutkoskyData), with a projective normal model V_3.'
+    - name: Singularity.T8RemovalModel.fundamentalOn_of_weakPatchingConditionProj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5a (box E5, Volume 9, Theorem 12.7.13, part 2). With RemovalStepProj and a projective normal V_3, the condition (A^w)(N_0) gives Fund_4(N_0), with no hypothesis on completions.'
+    - name: Singularity.T8RemovalModel.KernelTwoProj
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box S5a. The kernel K2 (Volume 9, Conjecture 12.1.10) in the language of models, with a projective normal model V_3. It gives KernelTwo. Open.'
+    - name: Singularity.T8RemovalModel.PrincipalizationGivesRemovalProj
+      kind: statement
+      status: known
+      note: 'Target T8, issue #686, box S5a. Princ_4^w(k) gives RemovalStepProj for each function field of dimension 4 over k. The package proves it only from the known statement Singularity.T8RemovalModel.WeakPrincipalizationModelBridge (principalizationGivesRemovalProj_of_bridge).'
+    - name: Singularity.T8RemovalModel.principalizationGivesRemovalProj_of_bridge
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5a. The bridge S5b (WeakPrincipalizationModelBridge) gives PrincipalizationGivesRemovalProj.'
+    - name: Singularity.T8RemovalModel.KernelTwoFourProj
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box S5a. The kernel K2 in the projective form for all function fields of dimension 4 over algebraically closed fields of characteristic p. It gives KernelTwoFour. Open.'
+    - name: Singularity.T8RemovalModel.fundamentalTheoremInDim_of_kernelTwoProj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5a (Volume 9, Proposition 12.1.12). Princ_4^w, PrincipalizationGivesRemovalProj and K2 in the projective form give Fund_4, with no hypothesis on completions.'
+    - name: Singularity.T8RemovalModel.patchFourAlgClosed_of_kernelsProj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5a (Volume 9, Corollary 12.1.13). Over algebraically closed fields, K1 (WeakPrincipalizationFour), the known bridge S5b (WeakPrincipalizationModelBridge) and K2 in the projective form (KernelTwoFourProj) give PatchFourAlgClosed p. Step 5 is not a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8RemovalModel.twoModelsFourAlgClosed_of_kernelsProj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5a. K1, the bridge S5b and K2 in the projective form give TwoModelsFourAlgClosed p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8FundamentalLocus.IsCompleteModel
       kind: definition
       status: proved
