@@ -435,7 +435,7 @@ theorem hasRegularCharts_zero (hM : IsMonomialData p V g x)
   -- The state.
   obtain ⟨A, D, hA, hadjA, -, hD, hdim⟩ :=
     T2FiniteChainM.exists_isState_of_injective (V := VE) hkE hinj hylt htop
-  rw [Fintype.card_option] at hdim
+  rw [Fintype.card_option, Fintype.card_fin] at hdim
   have hyA : ∀ o, y o ∈ A := fun o => hadjA _ (Algebra.subset_adjoin ⟨o, rfl⟩)
   set zA : Fin r → A := fun l => ⟨uE l, hyA (some l)⟩ with hzAdef
   set tA : A := ⟨tE, hyA none⟩ with htAdef
