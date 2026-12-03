@@ -12178,6 +12178,174 @@ status:
       kind: theorem
       status: proved
       note: The statement of Part T5-R is equivalent to the two case statements together. No case is proved.
+    - name: Singularity.T5Bridge.HasTranscendentalApproximationType
+      kind: definition
+      status: proved
+      note: 'Volume IX, Definition 3.58.2 of the handbook, for Target T5. The values v(t - c) for c in E have no smallest element, and the approximation type of t over E is not algebraic.'
+    - name: Singularity.T5Bridge.IsValueIndependent.algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Box B5 of the plan of Target T5 (issue 678). Elements with independent values are algebraically independent over k.'
+    - name: Singularity.T5Bridge.IsValueIndependent.exists_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Box B5 of the plan of Target T5. Each element of k(x) that is not zero has the value of a Laurent monomial in x.'
+    - name: Singularity.T5Bridge.IsValueIndependent.exists_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Box B5 of the plan of Target T5. Each element of k(x) of value 1 has the residue of a constant in k.'
+    - name: Singularity.T5Bridge.isFunctionField
+      kind: theorem
+      status: proved
+      note: 'Box B1 of the plan of Target T5. In the data of Part T5-R, F is a function field over k.'
+    - name: Singularity.T5Bridge.trdeg_eq
+      kind: theorem
+      status: proved
+      note: 'Box B1 of the plan of Target T5. In the data of Part T5-R, the transcendence degree of F over k is m + 2.'
+    - name: Singularity.T5Bridge.not_isRationalSecondLevel_zero
+      kind: theorem
+      status: proved
+      note: 'Box B3 of the plan of Target T5. For a valuation of rank one, the data of Part T5-R do not hold with m = 0.'
+    - name: Singularity.T5Bridge.pos_of_isRationalSecondLevel
+      kind: theorem
+      status: proved
+      note: 'Box B3 of the plan of Target T5. For a valuation of rank one, the data of Part T5-R give m > 0.'
+    - name: Singularity.T5Bridge.exists_isTranscendentalType
+      kind: theorem
+      status: proved
+      note: 'Box B2 of the plan of Target T5, with Volume IX, Lemma 3.58.4 of the handbook. For a valuation of rank one, an element of transcendental approximation type over E is a limit of a pseudo Cauchy sequence in E of transcendental type, indexed by the natural numbers.'
+    - name: Singularity.T5Bridge.adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Box B2 of the plan of Target T5. In the data of Part T5-R, F = k(x, t1)(t2).'
+    - name: Singularity.T5Bridge.exists_isTranscendentalType_secondLevel
+      kind: theorem
+      status: proved
+      note: 'Box B2 of the plan of Target T5. In the data of Part T5-R, if the approximation type of t2 over k(x, t1) is not algebraic, then t2 is a limit of a pseudo Cauchy sequence in k(x, t1) of transcendental type, indexed by the natural numbers. These are the hypotheses of Target T9.'
+    - name: Singularity.T5Bridge.algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Box B1 of the plan of Target T5. In the data of Part T5-R, the family (x, t1, t2) is algebraically independent over k.'
+    - name: Singularity.T5Bridge.algebraicIndependent_swap
+      kind: theorem
+      status: proved
+      note: 'Box B1 of the plan of Target T5. In the data of Part T5-R, the family (x, t2, t1) is algebraically independent over k.'
+    - name: Singularity.T5Bridge.transcendental_adjoin_range
+      kind: theorem
+      status: proved
+      note: 'Box B1 of the plan of Target T5. In the data of Part T5-R, t2 is transcendental over k(x).'
+    - name: Singularity.T5Bridge.transcendental_swap
+      kind: theorem
+      status: proved
+      note: 'Box B1 of the plan of Target T5. In the data of Part T5-R, t1 is transcendental over k(x, t2).'
+    - name: Singularity.T5Bridge.not_isRationalSecondLevel_one
+      kind: theorem
+      status: proved
+      note: 'Box B4 of the plan of Target T5, with Theorem 9.2.4 of Part 9 of the handbook. For m = 1 the data of Part T5-R do not hold: both distances are infinite.'
+    - name: Singularity.T5Bridge.not_isAlgebraicApproximationType_one
+      kind: theorem
+      status: proved
+      note: 'Box B4 of the plan of Target T5. In the data of Part T5-R with m = 1, the approximation type of t2 over k(x, t1) is not algebraic, since the data do not hold.'
+    - name: Singularity.T5Assembly.HenselianRationalSecondLevel
+      kind: statement
+      status: open
+      note: 'Part T5-HR of Target T5 of the milestone HR3 (box A4). A finite immediate extension L of the henselization N2 of F is the henselization of k(x, t1 prime, t2 prime) for some t1 prime and t2 prime in L. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5Assembly.ExchangeOfLevels
+      kind: statement
+      status: open
+      note: 'Box C1 of the plan of Target T5, with Volume IX, Lemmas 3.57.1 and 3.57.3 of the handbook. If the distance of t1 from k(x) is infinite, then the data of Target T4 hold for (x, t2). Not proved.'
+    - name: Singularity.T5Assembly.DescentByPerturbation
+      kind: statement
+      status: open
+      note: 'Theorem P of the plan of Target T5. If eta in the henselization of F is transcendental over B, F is in the henselization of B(eta), the distance of eta from the algebraic closure of B is finite, and B(eta) has the property M, then F has the property M. Not proved.'
+    - name: Singularity.T5Assembly.ExchangeBasePropertyM
+      kind: statement
+      status: open
+      note: 'Corollaries P prime and P double prime of the plan of Target T5. For an exchange pair (u, v), k(x, u, v) has the property M. Not proved.'
+    - name: Singularity.T5Assembly.SecondLevelExchange
+      kind: statement
+      status: open
+      note: 'The statement SLE of the plan of Target T5. If the approximation type of t2 is algebraic and the distance of t1 from k(x) is finite, then there is an exchange pair. Not proved. The plan marks it as the hardest step.'
+    - name: Singularity.T5Assembly.SecondLevelExchangeOneStep
+      kind: statement
+      status: open
+      note: 'The weak form of SLE (box G7 of the plan of Target T5). If the first Krasner exchange stops, then there is an exchange pair. Not proved.'
+    - name: Singularity.T5Assembly.ApproximateFrobeniusGrading
+      kind: statement
+      status: open
+      note: 'HR3c of the plan of Target T5. The components of a sum of c^p x^a t1^j with c in the henselization of k(x, t1) have values at least the value of the sum, up to a fixed loss. Not proved.'
+    - name: Singularity.T5Assembly.AlgebraicTypeTermination
+      kind: statement
+      status: open
+      note: 'HR4 of the plan of Target T5. If t2 is of algebraic type over the henselization of k(x, t1), then new coordinates t1 prime and t2 prime give N2 as a henselization, with t2 prime dense or of transcendental type. Not proved.'
+    - name: Singularity.T5Assembly.PurelyInseparableSecondLevel
+      kind: statement
+      status: open
+      note: 'HR5 of the plan of Target T5, with Volume IX, Section 3.60 of the handbook. Part T5-HR for purely inseparable extensions of N2. Not proved.'
+    - name: Singularity.T5Assembly.HenselianSkeleton
+      kind: statement
+      status: open
+      note: 'HR1, HR2, HR3a, HR3b, HR3d and HR3e of the plan of Target T5. HR3c, HR4 and HR5 give Part T5-HR. Not proved.'
+    - name: Singularity.T5Assembly.T5TranscendentalHypotheses
+      kind: statement
+      status: open
+      note: 'The hypotheses of the transcendental case of Target T5: Target T9 and Volume IX, Theorem 3.47.2, part 3 of the handbook (Singularity.T4Assembly.RationalFieldM). Not proved.'
+    - name: Singularity.T5Assembly.T5DescentHypotheses
+      kind: statement
+      status: open
+      note: 'The hypotheses of the transcendental case of Target T5, with box C1, Volume IX, Proposition 3.45.10 of the handbook, Theorem P and Corollaries P prime and P double prime. Not proved.'
+    - name: Singularity.T5Assembly.T5Hypotheses
+      kind: statement
+      status: open
+      note: 'The named hypotheses of Target T5. Not proved, and Target T5 is not proved.'
+    - name: Singularity.T5Assembly.hasPropertyM_baseField
+      kind: theorem
+      status: proved
+      note: 'Box D1 of the plan of Target T5, with Volume IX, Theorem 3.47.2, part 3 of the handbook. In the data of Part T5-R, Theorem 3.47.2 gives the property M of k(x, t1) for each distance of t1.'
+    - name: Singularity.T5Assembly.hasPropertyM_of_not_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Cell 1 of the plan of Target T5, with Proposition 9.2.1 of Part 9 of the handbook. If the distance of t1 from k(x) is infinite, then box C1, Volume IX, Theorem 3.47.2, part 3 and Proposition 3.45.10 of the handbook give the property M of F. Target T4 is not used.'
+    - name: Singularity.T5Assembly.hasPropertyM_of_not_hasFiniteDistance_of_completeFirstLevel
+      kind: theorem
+      status: proved
+      note: 'Cell 1 of the plan of Target T5, the second proof. If the distance of t1 from k(x) is infinite, then box C1 and Target T4 with s = 2 give the property M of F.'
+    - name: Singularity.T5Assembly.hasPropertyM_of_not_isAlgebraicApproximationType
+      kind: theorem
+      status: proved
+      note: 'Cells 1 and 2 of the plan of Target T5, Volume IX, Corollary 3.59.11 of the handbook. If the approximation type of t2 is not algebraic, then box D1, box B2 and Target T9 give the property M of F, for each distance of t1.'
+    - name: Singularity.T5Assembly.hasPropertyM_of_isExchangePair
+      kind: theorem
+      status: proved
+      note: 'Cells 3 and 4 of the plan of Target T5. An exchange pair gives the property M of F, by Theorem P, or by Volume IX, Lemma 3.45.8 of the handbook if the pair is in F.'
+    - name: Singularity.T5Assembly.propertyMSecondLevelTranscendental_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Box A2 of the plan of Target T5 in a conditional form. The hypotheses of the transcendental case give the statement of Part T5-R in the case of transcendental type. Target T5 is not proved.'
+    - name: Singularity.T5Assembly.hasPropertyM_of_eq_one
+      kind: theorem
+      status: proved
+      note: 'Box A5 of the plan of Target T5, with Theorem 9.2.4 of Part 9 of the handbook. For m = 1 the data of Part T5-R do not hold, so the property M holds with no hypothesis.'
+    - name: Singularity.T5Assembly.propertyMSecondLevelAlgebraic_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Box A3 of the plan of Target T5 in a conditional form. The hypotheses of the descent and SLE give the statement of Part T5-R in the case of algebraic type. Target T5 is not proved.'
+    - name: Singularity.T5Assembly.propertyMSecondLevel_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Box A1 of the plan of Target T5 in a conditional form. The named hypotheses give Part T5-R. Target T5 is not proved.'
+    - name: Singularity.T5Assembly.secondLevelExchangeOneStep_of_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'SLE gives its weak form.'
+    - name: Singularity.T5Assembly.hasPropertyM_of_oneStepCase
+      kind: theorem
+      status: proved
+      note: 'Box G7 of the plan of Target T5 in a conditional form. If the first Krasner exchange stops, the hypotheses of the descent and the weak form of SLE give the property M. Target T5 is not proved.'
+    - name: Singularity.T5Assembly.henselianRationalSecondLevel_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Box A4 of the plan of Target T5 in a conditional form. The named hypotheses give Part T5-HR. Target T5 is not proved.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved

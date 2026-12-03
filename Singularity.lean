@@ -555,6 +555,8 @@ import Singularity.Valuation.T4Assembly
 import Singularity.Valuation.T4TaylorBound
 import Singularity.Valuation.T4Perturbation
 import Singularity.Valuation.T4RationalField
+import Singularity.Valuation.T5Bridge
+import Singularity.Valuation.T5Assembly
 import Singularity.Valuation.T6Coarsening
 import Singularity.Valuation.PolynomialState
 import Singularity.Valuation.CompletionPrinciple
