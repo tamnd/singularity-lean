@@ -11401,7 +11401,7 @@ status:
     - name: Singularity.RankOneReductionInDim
       kind: statement
       status: known
-      note: The reduction to rank 1. Local uniformization for the valuations of rank 1 in each transcendence degree at most n gives local uniformization in transcendence degree n. This is a theorem of Novacoski and Spivakovsky (2014), but the exact hypotheses of the paper are not checked against this form. This is a definition of a proposition. The package does not prove it.
+      note: The reduction to rank 1. Local uniformization for the valuations of rank 1 in each transcendence degree at most n gives local uniformization in transcendence degree n. This is a theorem of Novacoski and Spivakovsky (2014), but the exact hypotheses of the paper are not checked against this form. This is a definition of a proposition. The package does not yet prove it. Box B5 of issue #687 proves it from Volume 9, Proposition 3.43.8 of the handbook, and this work is in progress.
     - name: Singularity.LocalUniformizationRankOneAlgebraicInDim
       kind: statement
       status: open
@@ -11456,12 +11456,12 @@ status:
       note: A finitely generated value group of rational rank r is isomorphic to Fin r → ℤ as a module over ℤ. The value group has no torsion because it is totally ordered.
     - name: Singularity.LocalUniformizationDefectOneFinitelyGenerated
       kind: statement
-      status: open
-      note: Target T1 of the milestone HR1. Local uniformization for the valuations of rank 1 with residue field k and a finitely generated value group of rational rank r, of a function field of transcendence degree r + 1 over an algebraically closed field k of characteristic p. This is a definition of a proposition, not an axiom. It is open for r at least 3 and p prime. Knaf and Kuhlmann (2009) prove the complete case only.
+      status: proved
+      note: Target T1 of the milestone HR1. Local uniformization for the valuations of rank 1 with residue field k and a finitely generated value group of rational rank r, of a function field of transcendence degree r + 1 over an algebraically closed field k of characteristic p. This is a definition of a proposition, not an axiom. For a prime p it is proved by T1Proof.localUniformizationDefectOneFinitelyGenerated_holds (issue #667).
     - name: Singularity.LocalUniformizationDefectOneFinitelyGeneratedFour
       kind: statement
-      status: open
-      note: Target T1 in dimension 4, that is for r equal to 3. This is a definition of a proposition, not an axiom. It is open for p prime.
+      status: proved
+      note: Target T1 in dimension 4, that is for r equal to 3. This is a definition of a proposition, not an axiom. For a prime p it is proved by T1Proof.localUniformizationDefectOneFinitelyGeneratedFour_holds (issue #667).
     - name: Singularity.localUniformizationDefectOneFinitelyGenerated_of_defectOneCell
       kind: theorem
       status: proved
@@ -15132,3 +15132,111 @@ status:
     - name: Singularity.T8Models.twoModelsFour_conclusion_of_isRegularModel
       kind: theorem
       status: proved
+    - name: Singularity.IsCompleteCase
+      kind: definition
+      status: proved
+      note: 'Target T6, issue #687, box B0. The complete case of Volume 9, Theorem 2.7.7 of the handbook. There is an intermediate field F0 of K/k that is dense in K for the valuation, and the restriction of the valuation to F0 is an Abhyankar valuation. A dense subfield has the value group and the residue field of K, so the condition is rationalRank V + residueTrdeg k V = trdeg_k F0.'
+    - name: Singularity.isCompleteCase_of_isAbhyankarValuation
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. An Abhyankar valuation is in the complete case, with the subfield K.'
+    - name: Singularity.LocalUniformizationAlgClosedInDim
+      kind: statement
+      status: open
+      note: 'Target T6, issue #687, box B0. Local uniformization in transcendence degree n over the algebraically closed fields of characteristic p. This is a definition of a proposition, not an axiom. It is open for n at least 4 and p prime.'
+    - name: Singularity.LocalUniformizationCellAlgClosed
+      kind: statement
+      status: open
+      note: 'Target T6, issue #687, box B0. The cell (r, s) over the algebraically closed fields of characteristic p. This is a definition of a proposition, not an axiom. The status of each cell of dimension 4 is in Volume 9, Section 2.7 of the handbook. The cells (2, 2) and (1, 3) are open, and the cell (3, 1) is open because of the kernel K2.'
+    - name: Singularity.LocalUniformizationCompleteCase
+      kind: statement
+      status: known
+      note: 'Target T6, issue #687, box B0. Source: Knaf and Kuhlmann, Every place admits local uniformization in a finite extension of the function field, Adv. Math. 221 (2009), Theorem 1.5 (Volume 9, Theorem 2.7.7 of the handbook). Over an algebraically closed field of characteristic p, a valuation in the complete case has local uniformization. This is cited. The package does not prove it.'
+    - name: Singularity.LocalUniformizationAbhyankarInseparable
+      kind: statement
+      status: known
+      note: 'Target T6, issue #687, box B0. Source: Cutkosky, Local uniformization of Abhyankar valuations, Michigan Math. J. 71 (2022), Theorem 1.1. Each Abhyankar valuation of a function field over a field k has local uniformization, with no condition on the residue field. This is cited. The package does not prove it.'
+    - name: Singularity.LocalUniformizationDefectOneNotFinitelyGenerated
+      kind: statement
+      status: open
+      note: 'Target T6, issue #687, box B0. The kernel K2 (Volume 9, Conjecture 2.7.11 of the handbook). The cell (r, 1) over an algebraically closed field, for the valuations with a value group that is not finitely generated. This is a definition of a proposition, not an axiom. It is open for r equal to 3 and p prime.'
+    - name: Singularity.LocalUniformizationNotCompleteCell
+      kind: statement
+      status: open
+      note: 'Target T6, issue #687, box B0. The kernel K3 (Volume 9, Conjecture 2.7.12 of the handbook). The cell (r, s) over an algebraically closed field, for the valuations that are not in the complete case. This is a definition of a proposition, not an axiom. It is open for r at most 2, r + s equal to 4 and p prime.'
+    - name: Singularity.LocalUniformizationOfAlgClosedFour
+      kind: statement
+      status: open
+      note: 'Target T6, issue #687, box B0. The ground field (Volume 9, Remark 3.43.13 of the handbook). For each prime p, local uniformization in transcendence degree 4 over the algebraically closed fields of characteristic p gives it over all fields of characteristic p. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T6CellTableFour
+      kind: structure
+      status: open
+      note: 'Target T6, issue #687, box B0. The table of the cells of dimension 4. The fields two (Lipman), three (Cossart and Piltant) and complete (Knaf and Kuhlmann 2009, Theorem 1.5) are cited. The fields k2 and k3 (the kernels K2 and K3) are open.'
+    - name: Singularity.LocalUniformizationAlgClosedInDim.of_localUniformizationInDim
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. Local uniformization over all fields gives it over the algebraically closed fields.'
+    - name: Singularity.LocalUniformizationCellAlgClosed.of_cell
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. A cell over all fields gives the cell over the algebraically closed fields.'
+    - name: Singularity.localUniformizationCellAlgClosed_of_algClosedInDim
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. Local uniformization in transcendence degree r + s over the algebraically closed fields gives the cell (r, s) over them.'
+    - name: Singularity.localUniformizationCellAlgClosed_zero_left
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. The cell (0, s) over an algebraically closed field is empty, so its statement is true.'
+    - name: Singularity.localUniformizationDefectOneFinitelyGenerated_of_cellAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. The cell (r, 1) over an algebraically closed field gives the statement of Target T1.'
+    - name: Singularity.LocalUniformizationDefectOneNotFinitelyGenerated.of_cellAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. The cell (r, 1) over an algebraically closed field gives the kernel K2.'
+    - name: Singularity.LocalUniformizationNotCompleteCell.of_cellAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. The cell (r, s) over an algebraically closed field gives the kernel K3.'
+    - name: Singularity.localUniformizationCellAlgClosed_defectOne
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. Target T1 and the kernel K2 give the cell (r, 1) over an algebraically closed field. The theorem does not prove K2.'
+    - name: Singularity.localUniformizationCellAlgClosed_of_completeCase
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. The complete case and the kernel K3 give the cell (r, s) over an algebraically closed field. The theorem does not prove the complete case or K3.'
+    - name: Singularity.localUniformizationCellAlgClosed_abhyankar_of_completeCase
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. The complete case gives the Abhyankar cell (n, 0) over an algebraically closed field. The theorem does not prove the cited complete case.'
+    - name: Singularity.localUniformizationCellAlgClosed_abhyankar_of_localUniformization_abhyankar
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. The theorem of Knaf and Kuhlmann (2005) gives the Abhyankar cell (n, 0) over an algebraically closed field. The residue field is algebraic over a perfect field, so it is separable. The theorem does not prove the cited statement.'
+    - name: Singularity.localUniformization_abhyankar_of_abhyankarInseparable
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. The theorem of Cutkosky gives the theorem of Knaf and Kuhlmann (2005).'
+    - name: Singularity.localUniformizationAbhyankarCell_of_abhyankarInseparable
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. The theorem of Cutkosky gives the Abhyankar cell (n, 0) over each field of characteristic p. The theorem does not prove the cited statement.'
+    - name: Singularity.localUniformizationAlgClosedInDim_of_cells
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. The reduction to rank 1 over each algebraically closed field (RankOneReductionOverField), local uniformization in each lower transcendence degree and the cells over the algebraically closed fields give local uniformization in transcendence degree n over the algebraically closed fields. The theorem proves only the case split.'
+    - name: Singularity.localUniformizationCellAlgClosed_four_of_cellTable
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. The table and Target T1 in dimension 4 give the four cells of dimension 4 over an algebraically closed field. The table has open fields.'
+    - name: Singularity.localUniformizationAlgClosedFour_of_cellTable_of_arrows
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. The table, the reduction to rank 1 over each algebraically closed field (a named hypothesis) and Target T1 in dimension 4 (a named hypothesis, proved in T1Proof) give local uniformization in transcendence degree 4 over the algebraically closed fields. The table has the open fields k2 and k3, so local uniformization in dimension 4 is not proved.'
+    - name: Singularity.localUniformizationFour_of_cellTable_of_arrows
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B0. The hypotheses of localUniformizationAlgClosedFour_of_cellTable_of_arrows and the open ground field statement LocalUniformizationOfAlgClosedFour give LocalUniformizationFour. Local uniformization in dimension 4 is not proved.'
