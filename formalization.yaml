@@ -12094,6 +12094,10 @@ status:
       kind: statement
       status: open
       note: Target T3 of the milestone HR2, the wild part, for local uniformization. The hypotheses of LocalUniformizationTameCorankOne, with the condition that no r elements of the value group are independent modulo p, that is dim Γ/pΓ < r. This is a definition of a proposition, not an axiom. It is open, and no method is known to us. For r = 1, local uniformization is a theorem of Abhyankar.
+    - name: Singularity.PropertyMWildCorankOne
+      kind: statement
+      status: open
+      note: Target T3 of the milestone HR2, the wild part, for the property M (issue #673). The hypotheses of LocalUniformizationWildCorankOne, with the conclusion that K has the property M. This is a definition of a proposition, not an axiom. It is open for r ≥ 3. T3Assembly.propertyMWildCorankOne_of_hypotheses proves it from named hypotheses.
     - name: Singularity.localUniformizationTameCorankOne_of_defectOneCell
       kind: theorem
       status: proved
@@ -12110,6 +12114,10 @@ status:
       kind: theorem
       status: proved
       note: The statements of Target T2 and Target T3 for local uniformization together give local uniformization for each valuation of rank 1 with residue field k and rational rank r, with no condition on Γ/pΓ. This is the cell (r, 1) restricted to an algebraically closed field k and residue field k. The theorem does not prove Target T2 or Target T3.
+    - name: Singularity.propertyM_of_tame_of_wild
+      kind: theorem
+      status: proved
+      note: The statements of Target T2 and Target T3 for the property M together give the property M for each valuation of rank 1 with residue field k and rational rank r, with no condition on Γ/pΓ. The theorem does not prove Target T2 or Target T3.
     - name: Singularity.krasner_of_valuation_invariant
       kind: theorem
       status: proved
@@ -15878,3 +15886,59 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T9, issue #677, boxes E5 and E6. Volume IX, Theorem 3.58.7, Steps 4 and 5 of the handbook. The quotients a(t) / b(t) are monomials of the polynomial state and are totally ordered by divisibility.'
+    - name: Singularity.T3Assembly.HasRationalHenselianSubfield
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 3.50.7, part 3, of the handbook, for Target T3 (issue #673). The condition HR(K): there are x_1, ..., x_r, t in K, with x_i not zero and values that are linearly independent, such that K is in the henselization of k(x, t) in an algebraic closure. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T3Assembly.IsAnalyticCompletion
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 6.1.3 of the handbook, the case d = r + 1, for Target T3 (issue #673). There is a completion L of K for a valuation with values in the nonnegative reals that restricts to V, with [L : L^p] = p^(r + 1). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T3Assembly.T3Hypotheses
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 3.50.7, Theorem 3.47.2, Theorem 6.8.3 and Theorem 6.11.10, part 4, of the handbook, for Target T3 (issue #673). The four named hypotheses of the assembly: RationalM (Theorem 3.47.2, part 3, in case (a), that is Theorem 7.5.30), HRSmall (Theorem 6.8.3, that is Theorem 7.3.12, the case d at most r), stepByPthRoot (the statement (UP), StepByPthRootProblem p r, open for r at least 3), and HRLargeOfStep (Theorem 6.11.10, part 4, that is Theorem 7.4.27, part 4, with Theorem 6.9.9, the case d = r + 1). None of them is proved in Lean.'
+    - name: Singularity.T3Assembly.not_finite_of_wild
+      kind: theorem
+      status: proved
+      note: 'For Target T3 (issue #673). If no r elements of the value group are independent modulo p and the rational rank is r, then the value group is not finitely generated.'
+    - name: Singularity.T3Assembly.prime_of_wild
+      kind: theorem
+      status: proved
+      note: 'For Target T3 (issue #673). If k has the characteristic p, the rational rank is r and no r elements of the value group are independent modulo p, then p is a prime. In characteristic 0 there are r values that are linearly independent over the integers.'
+    - name: Singularity.T3Assembly.hasPropertyM_of_le_henselization
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.45.8 and Proposition 3.50.7 of the handbook, for Target T3 (issue #673, items B1.1 and B1.3). If K is in the henselization of E = k(x, t) and E has the property M, then K has the property M. The proof uses T2Assembly.finite_separable_dense_of_le_henselization and T2Transfer.hasPropertyM_of_denseSubfield.'
+    - name: Singularity.T3Assembly.hasLocalUniformization_of_le_henselization
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 3.50.7 of the handbook, for Target T3 (issue #673, items B1.1 and B1.2). If K is in the henselization of E = k(x, t) and the restriction of V to E has local uniformization, then V has local uniformization. The proof uses T2Assembly.finite_separable_dense_of_le_henselization and T1EtaleLift.hasLocalUniformization_of_denseSubfield.'
+    - name: Singularity.T3Assembly.hrWild_of_hrSmall_of_hrLarge
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 6.11.10, part 4, of the handbook, the case split, for Target T3 (issue #673). HR in the case d at most r and in the case d = r + 1 give HR for each field of the wild case.'
+    - name: Singularity.T3Assembly.hasPropertyM_of_hasRationalHenselianSubfield
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 3.50.7, the step from part 3 to part 1, of the handbook, for Target T3 (issue #673). For a prime p, if the value group is not finitely generated, then RationalM and HR(K) give the property M of K. The proof uses hasPropertyM_of_le_henselization (Theorem 5.10.3).'
+    - name: Singularity.T3Assembly.propertyMWildCorankOne_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Problem 6.1.2 and Proposition 3.50.7 of the handbook, for Target T3 (issue #673). The named hypotheses T3Hypotheses p r give PropertyMWildCorankOne p r. Target T3 is not proved: the hypotheses are not proved, and (UP) is open for r at least 3.'
+    - name: Singularity.T3Assembly.localUniformizationWildCorankOne_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook, for Target T3 (issue #673). The named hypotheses T3Hypotheses p r give LocalUniformizationWildCorankOne p r. Target T3 is not proved: the hypotheses are not proved, and (UP) is open for r at least 3.'
+    - name: Singularity.T3Assembly.localUniformization_of_pDegree_le
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 6.8.3, Proposition 3.50.7 and Lemma 3.45.6 of the handbook, for Target T3 (issue #673). RationalM and HRSmall give the property M and local uniformization for each field of the wild case with d at most r. This case does not use (UP). The two hypotheses are not proved.'
+    - name: Singularity.T3Assembly.localUniformization_of_t2Hypotheses_of_t3Hypotheses
+      kind: theorem
+      status: proved
+      note: 'For Targets T2 and T3 (issues #580 and #673). The statement of Target T1, T2Hypotheses p r and T3Hypotheses p r give local uniformization for each valuation of rank 1 with residue field k and rational rank r. For a prime p, T1Proof.localUniformizationDefectOneFinitelyGenerated_holds gives the statement of Target T1. Targets T2 and T3 are not proved.'
+    - name: Singularity.T3Assembly.propertyM_of_t2Hypotheses_of_t3Hypotheses
+      kind: theorem
+      status: proved
+      note: 'For Targets T2 and T3 (issues #580 and #673). T2Hypotheses p r and T3Hypotheses p r give the property M for each valuation of rank 1 with residue field k and rational rank r. Targets T2 and T3 are not proved.'
