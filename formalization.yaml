@@ -13781,6 +13781,38 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T2, Volume IX, Theorem 5.3.8 of the handbook, Case 1. UnionFrobeniusDescentRational and UnionTieRational give UnionCaseOneRational. The two hypotheses are not proved, and Target T2 is not proved.'
+    - name: Singularity.T2TieRational.exists_root_hom
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Lemma 5.4.1, part 1, of the handbook, for a root of order d. A homomorphism from a group with injective d-th power map into the units of an algebraically closed field has a d-th root. The proof uses the criterion of Baer.'
+    - name: Singularity.T2TieRational.eq_zpow_mul_zpow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Lemma 4.3.3 of the handbook, in Bezout form. If p and d are coprime, then gamma = (gamma^p)^a (gamma^d)^b.'
+    - name: Singularity.T2TieRational.exists_eq_pow_of_coprime
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Lemma 4.3.3 of the handbook. If p and d are coprime and gamma^p and gamma^d are values of a base B, then gamma^p is the p-th power of a value of B.'
+    - name: Singularity.T2TieRational.exists_pow_of_tie
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Lemma 4.2.27 of the handbook, at a lower bound of the distance. The index J of a tie with the index 1 is a power p^(e+1).'
+    - name: Singularity.T2TieRational.UnionTameRootChange
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.3.1 (1) and Lemma 4.3.4 of the handbook, for the root base of (n0 d)^(-1) G with d prime to p, for Target T2. The coordinate, the defect step and the greatest lower bound of the distance move to the root base. A named hypothesis. It is not proved.'
+    - name: Singularity.T2TieRational.TameRootChange
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 4.3.1 (1) and Lemma 4.3.4 of the handbook, for the roots y_i^d = z_i with d prime to p, for Target T1. The coordinate, the defect step and the greatest lower bound of the distance move to k(y)^h. A named hypothesis. It is not proved.'
+    - name: Singularity.T2TieRational.unionTieRational_of_unionTameRootChange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2, Volume IX, Theorem 5.3.7 of the handbook with Step 0 of Theorem 4.4.2. UnionTameRootChange gives T2CaseOneRational.UnionTieRational. The hypothesis is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2TieRational.tieRational_of_tameRootChange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T1, Volume IX, Theorem 4.4.2 of the handbook with Step 0. TameRootChange gives T2CaseOneRational.TieRational. The hypothesis is not proved, and Target T1 is not proved.'
     - name: Singularity.CutEventually
       kind: definition
       status: proved

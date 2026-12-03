@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Reduce the named hypotheses `TieRational` and `UnionTieRational` of `Singularity/Valuation/T2CaseOneRational.lean` (Volume 9, Theorem 4.4.2 and Theorem 5.3.7 in the top form, in the rational case off the values) to the tame base change of Step 0, in `Singularity/Valuation/T2TieRational.lean` (issues #580 and #509). Lemma 4.2.27 gives $J = p^{e+1}$ (`exists_pow_of_tie`), so $d = J - 1$ is prime to $p$ and $\ell^d$ is a value of the base. The root base of $(n_0 d)^{-1}G$ (`exists_root_hom`, by Baer's criterion), or the roots $y_i^d = z_i$ for Target T1, makes $\ell$ a value, and the tie theorem at a value (`T2DominanceAtValue.exists_valuation_eq_pow_of_tie`, `T1OddPart.tieValue_holds`) gives a $p$-th power over the new base. Lemma 4.3.3 in Bezout form (`eq_zpow_mul_zpow`) brings it back to the base. `unionTieRational_of_unionTameRootChange` and `tieRational_of_tameRootChange` give the two hypotheses from the named hypotheses `UnionTameRootChange` and `TameRootChange` (Lemma 4.3.1 (1) and Lemma 4.3.4 for the root bases). These are not proved, and Targets T1 and T2 are not proved.
+
 ## 0.4.112 - 2026-12-03
 
 ### Added
