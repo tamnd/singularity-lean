@@ -15610,3 +15610,39 @@ status:
     - name: Singularity.T8RegularLocus.isOpen_regularLocus_of_isModel
       kind: theorem
       status: proved
+    - name: Singularity.PropertyMDefectOneFinitelyGenerated
+      kind: statement
+      status: proved
+      note: 'Target T1 for the property M, issue #509, box A4. The hypotheses of LocalUniformizationDefectOneFinitelyGenerated, with the conclusion that K has the property M for V. This is a definition of a proposition, not an axiom. It is proved for a prime p in Singularity.T1PropertyM.propertyMDefectOneFinitelyGenerated_holds. The case p = 0 is not proved. Target T4 (issue #676) uses it.'
+    - name: Singularity.PropertyMDefectOneFinitelyGeneratedFour
+      kind: statement
+      status: proved
+      note: 'Target T1 for the property M in dimension 4, that is for r equal to 3. This is a definition of a proposition, not an axiom. It is proved for a prime p in Singularity.T1PropertyM.propertyMDefectOneFinitelyGeneratedFour_holds. The case p = 0 is not proved.'
+    - name: Singularity.T1PropertyM.descentHypotheses_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 for the property M, issue #509. For a prime p, the eight hypotheses T1DescentAssembly.DescentHypotheses p r of the descent hold. The proof is the proof of T1Proof.localUniformizationDefectOneFinitelyGenerated_holds, one step before the end.'
+    - name: Singularity.T1PropertyM.transcendental_henselization_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 for the property M. If z_1, ..., z_n, theta are algebraically independent over k, then theta is transcendental over the henselization k(z)^h, because k(z)^h is algebraic over k(z).'
+    - name: Singularity.T1PropertyM.unionBase_eq_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 for the property M, Volume IX, Section 5.4 of the handbook, the case G = Gamma. If the values of x_1, ..., x_r are a basis of the value group, then the union base h(k(phi(G))) of the monomials phi is the henselian monomial base k(x)^h.'
+    - name: Singularity.T1PropertyM.exists_coordinate_of_finite_distance
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 for the property M, Volume IX, Theorem 4.6.15, part 1 of the handbook, the first step. If the values of x are a basis and t has a finite distance to k(x), then there is s in K that is a coordinate of K^h over k(x)^h. The proof uses the chain, the defect steps, the tame descent, the density and the perturbation of Target T1.'
+    - name: Singularity.T1PropertyM.exists_support_of_isValueBasis
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1 for the property M, Volume IX, Corollary 5.9.4, part 1 of the handbook, the case G = Gamma. If the values of x are a basis, then there is w in K such that x, w are algebraically independent, K is in k(x, w)^h, and w has a support over the union base. The proof uses the descent of Target T1 and not T2Assembly.DefectStep.'
+    - name: Singularity.T1PropertyM.propertyMDefectOneFinitelyGenerated_holds
+      kind: theorem
+      status: proved
+      note: 'Target T1 for the property M, issue #509. For a prime p and each r, PropertyMDefectOneFinitelyGenerated p r holds. The proof uses the descent of Target T1 to get an element w with a support over k(x)^h, then T2FiniteChainM.finiteChainM_holds_of_prime and T2Transfer.transfer_holds. It does not use T2Assembly.DefectStep. Target T4 (issue #676) uses this result. The axioms are propext, Classical.choice and Quot.sound. A reader outside the project has not checked the result.'
+    - name: Singularity.T1PropertyM.propertyMDefectOneFinitelyGeneratedFour_holds
+      kind: theorem
+      status: proved
+      note: 'Target T1 for the property M in dimension 4, issue #509. For a prime p, PropertyMDefectOneFinitelyGeneratedFour p holds. This is the case r = 3 of T1PropertyM.propertyMDefectOneFinitelyGenerated_holds. Target T4 (issue #676) uses this result.'

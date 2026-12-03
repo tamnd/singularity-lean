@@ -526,6 +526,7 @@ import Singularity.Valuation.T1RationalFrobenius
 import Singularity.Valuation.T2TieRational
 import Singularity.Valuation.T2TameRootChange
 import Singularity.Valuation.T1Proof
+import Singularity.Valuation.T1PropertyM
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
