@@ -600,6 +600,7 @@ import Singularity.Valuation.T8PrincipalGenerator
 import Singularity.Valuation.T8ModelScheme
 import Singularity.Valuation.T8ModelGlue
 import Singularity.Valuation.T8ModelSchemeGlue
+import Singularity.Valuation.T8ModelSchemeData
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction
