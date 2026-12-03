@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Valuation.T2DominanceAtValue
 import Singularity.Valuation.T2CaseOneRational
 import Singularity.Valuation.T1CaseOneOddDominant
+import Singularity.Valuation.T1CutTranscendental
 
 /-!
 # The Frobenius reduction over the radical base off the values
@@ -26,6 +27,8 @@ Let `B` be the base, let `θ₀` be a coordinate of `L` over `B`, and let `L(θ)
 * `Singularity.T2RadicalBase.unionCaseOneRational_of_tie`: `UnionTieRational p r` implies `UnionCaseOneRational p r`.
 * `Singularity.T2RadicalBase.exists_radicalComponent_sub_lt`: the distance of a component over `K_E = B(y)` in the setting of Target T1 (Lemmas A3.15 and A3.16 with Corollary 4.3.11 (1) and (5)).
 * `Singularity.T2RadicalBase.radicalComponentDistance_holds`: the hypothesis `Singularity.T1CaseOneOddDominant.RadicalComponentDistance p r` of Target T1 holds.
+* `Singularity.T2RadicalBase.caseOneIrrational_holds`: the hypothesis `Singularity.T1CaseOne.CaseOneIrrational p r` of Target T1 holds, with `CutValueConstant` and `CutTaylorBound` from `Singularity/Valuation/T1CutTranscendental.lean`.
+* `Singularity.T2RadicalBase.localUniformizationDefectOneFinitelyGenerated_of_caseOneRational`: for a prime `p`, `Singularity.T1CaseOne.CaseOneRational p r` alone gives the statement of Target T1.
 
 ## The proof
 
@@ -42,7 +45,7 @@ None of these steps needs `ℓ` in the value group of the base. The pseudo Cauch
 ## What is not proved
 
 * `UnionTieRational p r` is not proved here. It is Theorem 5.3.7 of the handbook (the tie theorem in the rational case off the values, in its top form). So `UnionCaseOneRational p r` and `Singularity.T2DefectStep.CaseOneDichotomy p r` stay open.
-* The hypotheses `CutValueConstant` and `CutTaylorBound` of `Singularity/Valuation/T1CaseOneOddDominant.lean` are not proved here.
+* The hypotheses `CutValueConstant` and `CutTaylorBound` of `Singularity/Valuation/T1CaseOneOddDominant.lean` are not proved here. They are proved in `Singularity/Valuation/T1CutTranscendental.lean`. `Singularity.T1CaseOne.CaseOneRational p r` is not proved.
 * `Singularity.T2CaseOneRational.FrobeniusDescentRational p r` for Target T1 is not proved here. The same proof applies with the field of roots `B(y)` of Target T1 in place of the union base of `ψ'`.
 * Target T1 and Target T2 of the milestone S10 are not proved. Local uniformization in characteristic `p` in dimension 4 or more is open. This file does not prove it.
 
@@ -778,6 +781,18 @@ theorem radicalComponentDistance_holds (p r : ℕ) : RadicalComponentDistance.{u
   exact exists_radicalComponent_sub_lt rfl hz hC hD
     (T1DominanceInputs.baseValues_holds p r k K Ω V W hS z L θ₀ θ hz hC hD) hs hg hn hy R F hF
     hgF ha hρ hc
+
+/-- **The irrational case of Case 1 for Target T1** (Volume 9, Theorem 4.4.4 of the handbook, the proof, Case 1, for `λ ∉ ℚΓ`). The named hypothesis `Singularity.T1CaseOne.CaseOneIrrational p r` holds. The proof is `Singularity.T1CutTranscendental.caseOneIrrational_of_radicalComponentDistance` with `radicalComponentDistance_holds`. -/
+theorem caseOneIrrational_holds (p r : ℕ) : T1CaseOne.CaseOneIrrational.{u} p r :=
+  T1CutTranscendental.caseOneIrrational_of_radicalComponentDistance
+    (radicalComponentDistance_holds p r)
+
+/-- **Target T1 from the rational case.** For a prime `p`, the named hypothesis `Singularity.T1CaseOne.CaseOneRational p r` alone gives the statement of Target T1 for the rational rank `r` (`Singularity.LocalUniformizationDefectOneFinitelyGenerated`). This is not a proof of Target T1, because `CaseOneRational p r` is not proved. -/
+theorem localUniformizationDefectOneFinitelyGenerated_of_caseOneRational (p r : ℕ)
+    [Fact p.Prime] (hR : T1CaseOne.CaseOneRational.{u} p r) :
+    LocalUniformizationDefectOneFinitelyGenerated.{u} p r :=
+  T1CutTranscendental.localUniformizationDefectOneFinitelyGenerated_of_radicalComponentDistance p r
+    (radicalComponentDistance_holds p r) hR
 
 end ComponentDistance
 
