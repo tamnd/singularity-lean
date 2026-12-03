@@ -12610,6 +12610,62 @@ status:
       kind: theorem
       status: proved
       note: 'Box A4 of the plan of Target T5 in a conditional form. The named hypotheses give Part T5-HR. Target T5 is not proved.'
+    - name: Singularity.T5AssemblyDischarged.descentByPerturbation_of_t5Perturb
+      kind: theorem
+      status: proved
+      note: 'Box E7 of the plan of Target T5. The form of Theorem P in T5Perturb, with F and B as intermediate fields of Omega, gives the form T5Assembly.DescentByPerturbation, with F as a type. There is no gap between the two forms.'
+    - name: Singularity.T5AssemblyDischarged.descentByPerturbation_of_perturbationSeparable
+      kind: theorem
+      status: proved
+      note: 'Box E7 of the plan of Target T5. The named statement T5Perturb.PerturbationSeparable (Step 2 of the proof of Lemma P4) gives T5Assembly.DescentByPerturbation. PerturbationSeparable is not proved.'
+    - name: Singularity.T5AssemblyDischarged.T5DescentOpenHypotheses
+      kind: statement
+      status: open
+      note: 'The open hypotheses of the descent of Target T5: Volume IX, Theorem 3.47.2, part 3 of the handbook (Singularity.T4Assembly.RationalFieldM), box C1, T5Perturb.PerturbationSeparable and Corollaries P prime and P double prime. Target T9 and Proposition 3.45.10 are proved, so they are not in the list. Not proved.'
+    - name: Singularity.T5AssemblyDischarged.T5OpenHypotheses
+      kind: statement
+      status: open
+      note: 'The open hypotheses of Target T5: the open hypotheses of the descent, SLE, HR3c, HR4, HR5 and the skeleton of T5-HR. Not proved, and Target T5 is not proved.'
+    - name: Singularity.T5AssemblyDischarged.t5TranscendentalHypotheses_of_rationalFieldM
+      kind: theorem
+      status: proved
+      note: 'Target T9 is proved, so Volume IX, Theorem 3.47.2, part 3 of the handbook gives the hypotheses of the transcendental case of Target T5. Theorem 3.47.2 is not proved.'
+    - name: Singularity.T5AssemblyDischarged.T5DescentOpenHypotheses.toT5DescentHypotheses
+      kind: theorem
+      status: proved
+      note: 'The open hypotheses of the descent give the hypotheses of the descent of T5Assembly. Target T9 and Proposition 3.45.10 are proved, and T5Perturb.PerturbationSeparable gives Theorem P.'
+    - name: Singularity.T5AssemblyDischarged.T5OpenHypotheses.toT5Hypotheses
+      kind: theorem
+      status: proved
+      note: 'The open hypotheses of Target T5 give the named hypotheses of T5Assembly.'
+    - name: Singularity.T5AssemblyDischarged.hasPropertyM_of_not_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Cell 1 of the plan of Target T5. If the distance of t1 from k(x) is infinite, then box C1 and Volume IX, Theorem 3.47.2, part 3 of the handbook give the property M of F. Proposition 3.45.10 is proved, so it is not a hypothesis.'
+    - name: Singularity.T5AssemblyDischarged.propertyMSecondLevelTranscendental_of_rationalFieldM
+      kind: theorem
+      status: proved
+      note: 'Box A2 of the plan of Target T5 in a conditional form. Target T9 is proved, so Volume IX, Theorem 3.47.2, part 3 of the handbook alone gives the statement of Part T5-R in the case of transcendental type. Theorem 3.47.2 is not proved.'
+    - name: Singularity.T5AssemblyDischarged.hasPropertyM_of_isExchangePair
+      kind: theorem
+      status: proved
+      note: 'Cells 3 and 4 of the plan of Target T5. The open hypotheses of the descent and an exchange pair give the property M of F. Target T5 is not proved.'
+    - name: Singularity.T5AssemblyDischarged.propertyMSecondLevelAlgebraic_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Box A3 of the plan of Target T5 in a conditional form. The open hypotheses of the descent and SLE give the statement of Part T5-R in the case of algebraic type. Target T5 is not proved.'
+    - name: Singularity.T5AssemblyDischarged.propertyMSecondLevel_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Box A1 of the plan of Target T5 in a conditional form. The open hypotheses give Part T5-R, with no hypothesis for Target T9, Proposition 3.45.10 or Theorem P. Target T5 is not proved.'
+    - name: Singularity.T5AssemblyDischarged.hasPropertyM_of_oneStepCase
+      kind: theorem
+      status: proved
+      note: 'Box G7 of the plan of Target T5 in a conditional form. If the first Krasner exchange stops, the open hypotheses of the descent and the weak form of SLE give the property M. Target T5 is not proved.'
+    - name: Singularity.T5AssemblyDischarged.henselianRationalSecondLevel_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Box A4 of the plan of Target T5 in a conditional form. The open hypotheses give Part T5-HR. Target T5 is not proved.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved

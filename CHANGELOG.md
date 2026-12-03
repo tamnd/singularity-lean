@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Remove the proved hypotheses from the assembly of Target T5 (milestone S13, issue #678), in `Singularity/Valuation/T5AssemblyDischarged.lean`. Target T9 (`T9Assembly.propertyMPseudoLimitStep_holds`) and Proposition 3.45.10 (`T4CompletionPrinciple.purelyTranscendentalStep_holds`) are proved, so they are not hypotheses of the new main theorems. The form of Theorem P in `T5Perturb` gives the form `T5Assembly.DescentByPerturbation p` of the assembly (`T5AssemblyDischarged.descentByPerturbation_of_t5Perturb`), so the named statement `T5Perturb.PerturbationSeparable` gives it (`T5AssemblyDischarged.descentByPerturbation_of_perturbationSeparable`). `T5AssemblyDischarged.propertyMSecondLevel_of_hypotheses` and `T5AssemblyDischarged.henselianRationalSecondLevel_of_hypotheses` give Part T5-R and Part T5-HR from `T5AssemblyDischarged.T5OpenHypotheses p`: Theorem 3.47.2 (`T4Assembly.RationalFieldM`), box C1, `T5Perturb.PerturbationSeparable`, Corollaries P' and P'', SLE, HR3c, HR4, HR5 and the skeleton of T5-HR. The case of transcendental type needs only Theorem 3.47.2 (`T5AssemblyDischarged.propertyMSecondLevelTranscendental_of_rationalFieldM`). These hypotheses are not proved, and Target T5 is not proved.
+
 ## 0.7.4 - 2026-12-04
 
 ### Added
