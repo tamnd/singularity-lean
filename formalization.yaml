@@ -13646,6 +13646,54 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.3.9, Steps 1 to 3 of the proof (Lemma 6.8.1), of the handbook. A p-basis (c_i) of N with c_i in F can be changed to a p-basis (c_i w_i^p) of N whose values are linearly independent over Q, when the value group has at least d values that are linearly independent over Q."
+    - name: Singularity.T3ClosureAction.isometryGroup
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook. The group G of the automorphisms of the algebraic closure of K in Ω over K that keep the valuation, with the topology of pointwise convergence. By Lemma 7.3.3, part 1, it is Aut(K̃ | K^h)."
+    - name: Singularity.T3ClosureAction.instMulSemiringActionFieldClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.3, part 2 (Lemma 6.6.2, part 2), of the handbook. A group that acts on A by automorphisms that keep the valuation acts on the closure of A by the continuous extensions."
+    - name: Singularity.T3ClosureAction.orbitContinuous_fieldClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.3, part 3 (Lemma 6.6.2, part 3), of the handbook. If the stabilizers of the points of A are open, then the orbit maps on the closure of A are continuous."
+    - name: Singularity.T3ClosureAction.instCompactSpaceIsometryGroup
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook. The group G of the automorphisms of K̃ over K that keep the valuation is compact."
+    - name: Singularity.T3ClosureAction.finite_stabilizer_ne_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.4, Step 0 of the proof (Theorem 6.6.3), of the handbook. Lemma 7.3.1 for the action of G on the closure C of K̃."
+    - name: Singularity.T3DenseGenerator.CompleteIsHenselian
+      kind: statement
+      status: known
+      note: "Volume 9, Section 7.2, the quoted fact (F2), of the handbook, from Section 3.45, facts (a) and (b), and [Kuh-book]. A complete valued field of rank one is henselian. This is a definition of a proposition. The package does not prove it."
+    - name: Singularity.T3DenseGenerator.valuation_algEquiv_apply
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.4, Step C of the proof of part 2 (Theorem 6.6.3), of the handbook. Over a henselian subfield E of Ω, each automorphism of the algebraic closure of E in Ω over E keeps the valuation."
+    - name: Singularity.T3DenseGenerator.exists_smul_ne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.4, Steps B to E of the proof of part 2 (Theorem 6.6.3), of the handbook. Over a henselian D that contains K, an element y of C that is separable over D and not in D is moved by some element of G that fixes C ∩ D."
+    - name: Singularity.T3DenseGenerator.exists_finite_forall_isApprox
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.4, parts 1 and 2 (Theorem 6.6.3), of the handbook, with the quoted fact (F2). For all but finitely many λ in k, t' = a + λ t gives a p-basis insert t' B, F is separable over k(B, t'), and k(B, t') is dense in F."
+    - name: Singularity.T3DenseGenerator.mem_henselizationOver_of_isApprox
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.45.11 of the handbook, in the form of the proof of part 3 of Theorem 7.3.4. An element that is separable over a subfield E of Ω and approximated by E lies in the henselization of E in Ω."
+    - name: Singularity.T3DenseGenerator.exists_finite_forall_mem_henselizationOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.4 (Theorem 6.6.3), parts 1 to 3, of the handbook, with the quoted fact (F2). For all but finitely many λ in k, t' = a + λ t has the properties of parts 1 and 2, and F lies in the henselization of k(B, t') in Ω."
+    - name: Singularity.T3IsometryGroup.mem_isometryGroup_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.3, part 1 (Lemma 6.6.2, part 1), of the handbook. An automorphism of K̃ over K keeps the valuation if and only if it fixes each point of the henselization K^h of K in Ω."
     - name: Singularity.T3CompletionDegree.pSubring_bot_eq
       kind: theorem
       status: proved
