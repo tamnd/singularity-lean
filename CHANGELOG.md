@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the gluing step of box S5b of Target T8 of the milestone S16 (issue #686) in `Singularity/Valuation/T8BridgeGlue.lean`. This is Lemma 12.14.10 and Steps 1 and 2 of Proposition 12.14.11 of Volume 9 of the handbook, in the language of models. `Singularity.T8BridgeGlue.exists_complementModel` shows that the complement of the closure $Z$ of the non-principal locus of $F$ is a model, and `isModel_glue` shows that a model over $U$ that is an isomorphism outside $Z$, glued with this complement, is a model that dominates $X$. With the named statement `NagataCompactification`, `weakPrincipalizationFourModel_conclusion_of_glue` gives the conclusion of `WeakPrincipalizationFourModel` from a weak principalization over $U$.
+
 ## 0.8.6 - 2026-12-04
 
 ### Added
