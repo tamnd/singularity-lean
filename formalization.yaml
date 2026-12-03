@@ -18257,6 +18257,66 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T9, issue #677, box F3. Volume IX, Corollary 3.58.14, part 2 of the handbook. If moreover K is a function field with a valuation of rank one and K lies in the henselization of E(t1, t2), then K has the property M and local uniformization.'
+    - name: Singularity.IsPseudoCauchyFamily
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Definition 3.58.1, part 1, and Definition 10.3.3 of the handbook. A pseudo Cauchy sequence indexed by a totally ordered set Lambda.'
+    - name: Singularity.IsPseudoLimitFamily
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Definition 10.3.3, part 2 of the handbook. A limit of a pseudo Cauchy sequence indexed by Lambda.'
+    - name: Singularity.IsTranscendentalTypeFamily
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Definition 3.58.1, part 3 of the handbook. A pseudo Cauchy sequence indexed by Lambda is of transcendental type: for each polynomial f, the value of f at c rho is constant from some index on.'
+    - name: Singularity.PropertyMPseudoLimitStepFamily
+      kind: statement
+      status: proved
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Theorem 3.58.7 of the handbook (Theorem 10.1.1). The statement of Target T9 for a pseudo Cauchy sequence indexed by any totally ordered set with no largest element. Proved by Singularity.T9Family.propertyMPseudoLimitStepFamily_holds.'
+    - name: Singularity.T9Family.exists_cofinal_nat
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Lemma 10.3.8, part 2 of the handbook. If the value group is archimedean, a pseudo Cauchy sequence indexed by Lambda with a limit has a strictly increasing cofinal map from the natural numbers to Lambda.'
+    - name: Singularity.T9Family.exists_valuation_eval_eq_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Lemma 3.58.4, part 1, and Lemma 10.3.8, part 1 of the handbook. The ball claim: for a limit t of a pseudo Cauchy sequence of transcendental type and a polynomial f, each a close enough to t has v(f(a)) = v(f(t)).'
+    - name: Singularity.T9Family.isTranscendentalTypeFamily_iff_comp
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #763. A pseudo Cauchy sequence indexed by Lambda with a limit is of transcendental type if and only if its cofinal subsequence indexed by the natural numbers is of transcendental type.'
+    - name: Singularity.T9Family.not_isTranscendentalTypeFamily_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Lemma 10.3.8, part 1 and Corollary 3.58.14, part 3 of the handbook. A pseudo Cauchy sequence in E with a limit in E is not of transcendental type.'
+    - name: Singularity.T9Family.isTranscendentalTypeFamily_henselization_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Lemma 3.58.5, part 3 and Theorem 3.58.7 of the handbook for each index set. In rank one, a pseudo Cauchy sequence in E with a limit is of transcendental type over E if and only if it is of transcendental type over the henselization of E.'
+    - name: Singularity.T9Family.propertyMPseudoLimitStepFamily_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Theorem 3.58.7 of the handbook (Theorem 10.1.1). Target T9 for a pseudo Cauchy sequence indexed by any totally ordered set with no largest element, with no hypothesis.'
+    - name: Singularity.T9Family.stepOfTranscendentalType
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Theorem 3.58.7 of the handbook for each index set. In rank one, if E has the property M and t is a limit of a pseudo Cauchy sequence in E of transcendental type, then E(t) has the property M, t is transcendental over E, and E(t)|E is immediate.'
+    - name: Singularity.T9Family.tower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Corollary 3.58.14, part 1 of the handbook for each index set. In rank one, the fields E(t1) and E(t1, t2) have the property M, E(t1, t2)|E is immediate, and t1, t2 are algebraically independent over E.'
+    - name: Singularity.T9Family.tower_le_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Corollary 3.58.14, part 2 of the handbook for each index set. If K is a function field with a valuation of rank one and K lies in the henselization of E(t1, t2), then K has the property M and local uniformization.'
+    - name: Singularity.T9Family.tower_hypothesis_henselization_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Corollary 3.58.14, part 3, first sentence of the handbook. The hypothesis on t2 over E(t1) can be checked over the henselization of E(t1).'
+    - name: Singularity.T9Family.tower_hypothesis_not_of_base
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Corollary 3.58.14, part 3, second sentence of the handbook. With t2 = t1, the element t2 is a limit of a pseudo Cauchy sequence in E of transcendental type, but of no such sequence in E(t1).'
     - name: Singularity.T9Rules.isState_dividesIn_of_div_mem
       kind: theorem
       status: proved
