@@ -34,7 +34,7 @@ The module proves only the combinatorial lemma. The valuation-theoretic statemen
 
 ## References
 
-* Volume 5, Chapter 4 of the handbook, the section on the cone argument.
+* Volume 5, Section 4.5 of the handbook, Lemma 4.5.13 (the cone lemma).
 -/
 
 namespace Singularity

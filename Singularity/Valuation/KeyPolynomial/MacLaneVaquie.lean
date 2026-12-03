@@ -9,6 +9,8 @@ import Singularity.Valuation.KeyPolynomial.LimitKeyPolynomial
 
 This file builds the chain of MacLane-Vaquié [Vaq07] with ordinary and limit augmentations, for a valuation `ν` on `K[X]` with any value group. It continues `Singularity/Valuation/KeyPolynomial/MacLaneChain.lean` (ordinary steps only), `Singularity/Valuation/KeyPolynomial/LimitKeyPolynomial.lean` (one limit step) and `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean` (the case of a discrete value group of rank 1).
 
+The file proves results of Volume 3, Section 3.3 of the handbook (the subsection on the chain with limit steps): Definitions 3.3.37 and 3.3.41, Lemmas 3.3.38 to 3.3.40, 3.3.45 and 3.3.48 to 3.3.50, Proposition 3.3.42, and Theorems 3.3.43, 3.3.44, 3.3.46, 3.3.51 and 3.3.52. Theorems 3.3.46 and 3.3.52 are part 4 of Theorem 3.3.5.
+
 The conventions are those of `Singularity/Valuation/KeyPolynomial/Basic.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the additive notation of the handbook is `∀ f, ν f ≤ μ f` here, and the value `∞` is `0`.
 
 A step of MacLane-Vaquié towards `ν` (`MacLaneVaquieStep ν μ μ'`) is one of two kinds. An ordinary step is `μ' = [μ; φ, ν(φ)]`, where `φ` is a monic polynomial of least degree with `μ(φ) < ν(φ)` in additive notation. A limit step is `μ' = [μ_∞; φ, ν(φ)]`, where `(μᵢ)` is a continuous family of augmentations of `μ` below `ν`, and `φ` is a limit key polynomial of degree larger than the degree of the family.

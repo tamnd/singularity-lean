@@ -6716,6 +6716,126 @@ status:
       kind: definition
       status: proved
       note: 'Volume 8, Proposition 2.4.3 of the handbook, part 2, as schemes. The open set D+(t2 t) is Spec Q with Q a node over R.'
+    - name: Singularity.Algebra.map_span_range_eq_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. If one generator maps to x and x divides the images of all generators, the image ideal is (x).'
+    - name: Singularity.Algebra.radical_span_singleton_eq_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. Two principal ideals (a) and (b) have the same radical if b divides a and a divides b squared.'
+    - name: Singularity.Algebra.NodeFamilyRing
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The node B[x, y]/(xy - h) of a family over B.'
+    - name: Singularity.Algebra.nodeFamilyX_rel
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The relation xy = h in the node of a family.'
+    - name: Singularity.Algebra.nodeFamilyPoly_monic
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The polynomial Y^2 + XY - h over B[X] is monic in Y.'
+    - name: Singularity.Algebra.nodeFamilyAdjoinRootEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The node of a family is B[X][Y]/(Y^2 + XY - h), by x to Y and y to Y + X.'
+    - name: Singularity.Algebra.nodeFamilyRing_free
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The node of a family is a free B-module.'
+    - name: Singularity.Algebra.nodeFamilyRing_flat
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The node of a family is flat over B.'
+    - name: Singularity.Algebra.nodeBlowupQBaseHom
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The map from the new base R[t, s] to the ring Q of the charts t1 and t2.'
+    - name: Singularity.Algebra.nodeBlowupQFamilyEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ring Q of the charts t1 and t2 is the node of a family over the new base R[t, s] with h = s c.'
+    - name: Singularity.Algebra.nodeBlowupQFamilyEquiv_symm_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The isomorphism of Q with the node of a family is a map over the new base.'
+    - name: Singularity.Algebra.nodeBlowupQBaseHom_flat
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ring Q of the charts t1 and t2 is flat over the new base.'
+    - name: Singularity.Algebra.nodeBlowupQ_free
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ring Q of the charts t1 and t2 is a free R-module.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartT_flat
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The open set D+(t1 t) of the blowup is flat over the new base.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartT₂_flat
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The open set D+(t2 t) of the blowup is flat over the new base.'
+    - name: Singularity.Algebra.nodeBlowupChart_free
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The four ring charts of the blowup of the node are free R-modules.'
+    - name: Singularity.Algebra.nodeBlowupSchemeToBase
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The structure map of the blowup of the node to Spec R.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartι_toBase
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. Each chart followed by the map to Spec R is Spec of the algebra map of the ring chart.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartU_smooth
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The open set D+(u t) of the blowup is smooth over Spec R.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartV_smooth
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The open set D+(v t) of the blowup is smooth over Spec R.'
+    - name: Singularity.Algebra.nodeBlowupSchemeToBase_flat
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The blowup of the node is flat over Spec R.'
+    - name: Singularity.Algebra.nodeBlowupUBackHom_map_center
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart u the center generates the principal ideal (u), so the exceptional locus is cut out by one equation.'
+    - name: Singularity.Algebra.nodeBlowupVBackHom_map_center
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart v the center generates the principal ideal (v).'
+    - name: Singularity.Algebra.nodeBlowupTBackHom_map_center
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart t1 the center generates the principal ideal (t).'
+    - name: Singularity.Algebra.nodeBlowupT₂BackHom_map_center
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart t2 the center generates the principal ideal (t).'
+    - name: Singularity.Algebra.nodeBlowupZIdeal
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ideal (t1 t2 d) of the closed set Z.'
+    - name: Singularity.Algebra.nodeBlowupUBackHom_map_Z
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart u the inverse image of Z is u s1 s2 d = 0, up to the radical.'
+    - name: Singularity.Algebra.nodeBlowupVBackHom_map_Z
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart v the inverse image of Z is v s1 s2 d = 0, up to the radical.'
+    - name: Singularity.Algebra.nodeBlowupTBackHom_map_Z
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart t1 the inverse image of Z is t s d = 0, up to the radical.'
+    - name: Singularity.Algebra.nodeBlowupT₂BackHom_map_Z
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart t2 the inverse image of Z is t s d = 0, up to the radical.'
     - name: Singularity.Algebra.exceptionalLocus
       kind: definition
       status: proved
@@ -16219,6 +16339,30 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box A1. The same inputs give TwoModelsFourAlgClosed p.'
+    - name: Singularity.T8AssemblyNoCompletion.isNormalCompletion_normalization_of_complete
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box A1n. The normalization of a complete model is a normal completion of the model, with no compactification.'
+    - name: Singularity.T8AssemblyNoCompletion.fundamentalOn_of_weakPatchingCondition'
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box A1n (box E5, Volume 9, Theorem 12.7.13, part 2). With RemovalStep, the condition (A^w)(N_0) gives Fund_4(N_0), with no hypothesis on completions. The normal completion of the join of V_4 and V_3 is its normalization.'
+    - name: Singularity.T8AssemblyNoCompletion.fundamentalTheoremInDim_of_kernelTwo'
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box A1n (Volume 9, Proposition 12.1.12). Princ_4^w, PrincipalizationGivesRemoval and K2 give Fund_4, with no hypothesis on completions.'
+    - name: Singularity.T8AssemblyNoCompletion.twoModelsFourAlgClosed_of_fundamentalTheoremInDim''
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box A1n. Fund_4 gives TwoModelsFour p over algebraically closed fields, with no other hypothesis. The theorem of Nagata is not used: Fund_4 is applied once more for the normal completion of each chart of the two models.'
+    - name: Singularity.T8AssemblyNoCompletion.patchFourAlgClosed_of_kernels'
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box A1n (Volume 9, Corollary 12.1.13). Over algebraically closed fields, K1 (WeakPrincipalizationFour), Step 5 (PrincipalizationGivesRemoval) and K2 (KernelTwoFour) give PatchFourAlgClosed p, with no other hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8AssemblyNoCompletion.twoModelsFourAlgClosed_of_kernels'
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box A1n. K1, Step 5 and K2 give TwoModelsFourAlgClosed p, with no other hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8FundamentalLocus.IsCompleteModel
       kind: definition
       status: proved
@@ -16991,6 +17135,60 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box C1 with models (Volume 9, Theorem 12.4.3, Step 1). Finitely many models, proper and birational over X, give a regular center to each valuation with a center on X, if each of these valuations has local uniformization.'
+    - name: Singularity.T8CompactnessIdeal.IsPrincipalAtCenter
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box C2. A finite set F of K generates a principal ideal at the center of V on the chart A: some nonzero f in F has g / f in the local ring of A at the center for each g in F.'
+    - name: Singularity.T8CompactnessIdeal.ne_zero_and_inv_mem_of_not_mem_valuationCenter
+      kind: theorem
+      status: proved
+    - name: Singularity.T8CompactnessIdeal.not_mem_valuationCenter_of_inv_mem
+      kind: theorem
+      status: proved
+    - name: Singularity.T8CompactnessIdeal.injective_algebraMap_localization
+      kind: theorem
+      status: proved
+    - name: Singularity.T8CompactnessIdeal.div_mem_centerLocalRing_of_dvd
+      kind: theorem
+      status: proved
+    - name: Singularity.T8CompactnessIdeal.dvd_of_div_mem_centerLocalRing
+      kind: theorem
+      status: proved
+    - name: Singularity.T8CompactnessIdeal.isInvertibleAt_of_isPrincipalAtCenter
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C2. If F generates a principal ideal at the center of V on the chart A, then the ideal F A_P of the local ring at the center is invertible (IsInvertibleAt).'
+    - name: Singularity.T8CompactnessIdeal.isOpen_setOf_isPrincipalAtCenter
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C2. The valuations at whose center on a chart a finite set generates a principal ideal are an open subset of the Zariski-Riemann space.'
+    - name: Singularity.T8CompactnessIdeal.regularPrincipalCenterSet
+      kind: definition
+      status: proved
+    - name: Singularity.T8CompactnessIdeal.isOpen_regularPrincipalCenterSet
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C2. The valuations with a regular center on a chart, at which a finite set generates a principal ideal, are an open subset of the Zariski-Riemann space.'
+    - name: Singularity.T8CompactnessIdeal.exists_regular_isPrincipalAtCenter
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C2. Embedded local uniformization of one valuation gives an affine model with a regular center at which a given finite set with a nonzero element generates a principal ideal.'
+    - name: Singularity.T8CompactnessIdeal.IsNonzeroIdealOn
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box C2. A nonzero ideal sheaf on a model, given by a finite set of generators on each chart.'
+    - name: Singularity.T8CompactnessIdeal.exists_finset_regularPrincipalCenter_of_isModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C2 (Volume 9, Proposition 2.9.2, part 2, with affine models). Finitely many affine models over charts of a model X give a regular center to each valuation with a center on X, and the ideal is principal at this center, if each of these valuations has embedded local uniformization.'
+    - name: Singularity.T8CompactnessIdeal.exists_finset_isProperBirational_isPrincipalAtCenter
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C2 with models (Volume 9, Proposition 2.9.2, part 2). Finitely many models, proper and birational over X, give a regular center to each valuation with a center on X, at which the ideal is principal, if each of these valuations has embedded local uniformization.'
+    - name: Singularity.T8CompactnessIdeal.exists_finset_isProperBirational_isInvertibleAt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C2 with models (Volume 9, Proposition 2.9.2, part 2). The same as exists_finset_isProperBirational_isPrincipalAtCenter, with the conclusion that the ideal is invertible at the center (IsInvertibleAt).'
     - name: Singularity.T4TaylorBound.exists_valuation_sub_lt_of_isImmediateOver
       kind: theorem
       status: proved
