@@ -3815,6 +3815,50 @@ status:
       kind: theorem
       status: proved
       note: 'Volume V, Item 1.3.3 of the handbook. A finite field extension is not a finite union of proper subalgebras.'
+    - name: Singularity.exists_algEquiv_apply_mem_iff_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The Galois group of an infinite Galois extension acts transitively on the extensions of a valuation ring, by compactness of the Krull topology.'
+    - name: Singularity.exists_mem_decompositionSubgroup_algebraMap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Each element of the decomposition group of a normal subextension lifts to the decomposition group of the top field.'
+    - name: Singularity.algebraMap_mem_fixedField_decompositionSubgroup_iff
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. An element of a normal subextension is fixed by its decomposition group if and only if it is fixed by the decomposition group of the top field.'
+    - name: Singularity.exists_valuation_algebraMap_eq_of_mem_henselizationOver
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The henselization has the value group of the base, so e equals 1.'
+    - name: Singularity.exists_valuation_sub_lt_one_of_mem_henselizationOver
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The henselization has the residue field of the base, so f equals 1.'
+    - name: Singularity.mem_henselizationOver_iff
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. An element of a Galois extension is in the henselization if and only if it is in the decomposition field.'
+    - name: Singularity.henselizationOver_inf_eq
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The henselization meets a Galois extension in the decomposition field.'
+    - name: Singularity.valuation_algebraMap_coeff_zero_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Over a henselian field, the norm of a separable element has the value of the element to the power of its degree.'
+    - name: Singularity.mem_iff_mem_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Over a henselian field, two valuation rings with the same restriction agree on each algebraic element.'
+    - name: Singularity.eq_comap_of_henselianLocalRing
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Over a henselian field, each extension of the valuation ring to an algebraic extension is the restriction of the given one.'
+    - name: Singularity.existsUnique_comap_eq_of_henselianLocalRing
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Over a henselian field, an algebraic extension has exactly one valuation ring over the base.'
     - name: Singularity.ContinuousFamily.IsLimitKeyPolynomial.muDvd_iff_of_forall_eq
       kind: theorem
       status: proved
@@ -13883,16 +13927,16 @@ status:
       note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. CaseOneDichotomy gives the hypothesis T2Assembly.DefectStep. CaseOneDichotomy is not proved, and Target T2 is not proved.'
     - name: Singularity.T1CaseOneOddDominant.CutValueConstant
       kind: statement
-      status: open
-      note: 'Volume IX, Corollary 4.2.24 of the handbook in cut form, for Target T1. In the irrational case, the value of each nonzero polynomial G in B[X] is constant and nonzero near theta_0: some U not 0 and some a_0 in B have w(G(a)) = U for each a in B with w(theta_0 - a) <= w(theta_0 - a_0). This is the input hval of T2GoodCentreCut for the base B. A named hypothesis. It is not proved.'
+      status: proved
+      note: 'Volume IX, Corollary 4.2.24 of the handbook in cut form, for Target T1. In the irrational case, the value of each nonzero polynomial G in B[X] is constant and nonzero near theta_0. Proved for a prime p by T1CutTranscendental.cutValueConstant_holds.'
     - name: Singularity.T1CaseOneOddDominant.RadicalComponentDistance
       kind: statement
       status: open
       note: 'Volume IX, Lemmas A3.15 and A3.16 with Corollary 4.3.11 (1) of the handbook, for Target T1. In the irrational case, let g(theta_0) = wp(theta) - wp(s), y_i^(p^n) = z_i, K_E = B(y), and g = F + wp(sum_a y^a R_a) with R_a in B[X] and F in K_E[X]. If 1 < rho and some w(F(theta_0) - c) with c in K_E is less than rho^p, then for each component y^a R_a with a not 0 some w(C_a(theta_0) - e) with e in K_E is less than rho. This is the input hcomp of T2GoodCentreCut with E = K_E. A named hypothesis. It is not proved.'
     - name: Singularity.T1CaseOneOddDominant.CutTaylorBound
       kind: statement
-      status: open
-      note: 'Volume IX, Lemma 4.2.26 of the handbook, the lower half, in cut form, for Target T1. In the irrational case, for G in K_E[X] and e in K_E some a_3 in B has w(G^[i](theta_0)) w(theta_0 - a_3)^i < w(G(theta_0) - e) for each 1 <= i <= deg G. This is the input hadm of T2GoodCentreCut with E = K_E. A named hypothesis. It is not proved.'
+      status: proved
+      note: 'Volume IX, Lemma 4.2.26 of the handbook, the lower half, in cut form, for Target T1. In the irrational case, for G in K_E[X] and e in K_E some a_3 in B has w(G^[i](theta_0)) w(theta_0 - a_3)^i < w(G(theta_0) - e) for each 1 <= i <= deg G. Proved for a prime p by T1CutTranscendental.cutTaylorBound_holds.'
     - name: Singularity.T1CaseOneOddDominant.IsCutGoodCentre
       kind: definition
       status: proved
@@ -13929,3 +13973,43 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. For a prime p, CutValueConstant, RadicalComponentDistance, CutTaylorBound and CaseOneRational give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the four hypotheses are not proved.'
+    - name: Singularity.transcendental_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Kaplansky. If K is algebraically maximal in Omega and no value u(t - b) with b in K is the smallest, then t is transcendental over K.'
+    - name: Singularity.exists_valuation_sub_le_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. Under the same hypotheses no root of a nonzero polynomial over K is a limit of the cut.'
+    - name: Singularity.cutEventually_valuation_eval_eq_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Corollary 4.2.24 of the handbook in cut form over a general algebraically maximal base: the value of each nonzero P in K[X] is constant and nonzero near t.'
+    - name: Singularity.exists_valuation_hasseDeriv_mul_pow_lt_of_cutEventually
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. If the value of P is constant and nonzero near t, then near t each Taylor term u(P^[i](t)) u(t - a)^i with i >= 1 is less than u(P(t)).'
+    - name: Singularity.exists_valuation_hasseDeriv_mul_pow_lt_sub_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.2.26 of the handbook, the lower half, in cut form, for the polynomials G and the elements e whose p^n-th powers lie in an algebraically maximal base.'
+    - name: Singularity.T1CutTranscendental.cutValueConstant_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, CutValueConstant p r holds.'
+    - name: Singularity.T1CutTranscendental.cutTaylorBound_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, CutTaylorBound p r holds.'
+    - name: Singularity.T1CutTranscendental.oddDominantRepresentative_of_radicalComponentDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. RadicalComponentDistance p r gives OddDominantRepresentative p r. RadicalComponentDistance is not proved.'
+    - name: Singularity.T1CutTranscendental.caseOneIrrational_of_radicalComponentDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. RadicalComponentDistance p r gives CaseOneIrrational p r. RadicalComponentDistance is not proved.'
+    - name: Singularity.T1CutTranscendental.localUniformizationDefectOneFinitelyGenerated_of_radicalComponentDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. For a prime p, RadicalComponentDistance and CaseOneRational give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the two hypotheses are not proved.'
