@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Reduce the hypothesis `FrobeniusDescentRational` of `Singularity/Valuation/T2CaseOneRational.lean` for Target T1 (issue #509) to one named hypothesis, in `Singularity/Valuation/T1FrobeniusDescentRational.lean` (Volume 9, Definition 4.3.10 and Corollary 4.3.11 (1) to (5), and Theorem 4.4.4, the proof, Case 1). The named hypothesis `RadicalFrobeniusDescent` is the Frobenius reduction over the radical base $K_E = B(y)$, in the form of `exists_isFrobeniusDescent_of_roots` of `T2RadicalBase`, which is not merged. `transcendental_of_not_isGLB` shows that $\theta_0$ is transcendental over $B$ in the rational case, and `isCoordinateOver_of_isCoordinate` makes $\theta_0$ a coordinate over $B$. `frobeniusDescentRational_of_radical` proves all the inputs over $K_E$ from merged results. `caseOneRational_of_radical` gives `CaseOneRational` from `RadicalFrobeniusDescent` and `TieRational`. These two hypotheses are not proved, and Target T1 is not proved.
+
 ## 0.4.112 - 2026-12-03
 
 ### Added

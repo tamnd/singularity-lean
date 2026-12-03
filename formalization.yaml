@@ -13897,3 +13897,23 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. For a prime p, CutValueConstant, RadicalComponentDistance, CutTaylorBound and CaseOneRational give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the four hypotheses are not proved.'
+    - name: Singularity.T1FrobeniusDescentRational.isCoordinateOver_of_isCoordinate
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. A coordinate theta_0 of L over B = k(z)^h that is transcendental over B is a coordinate of L over the intermediate field B in the sense of T2Assembly.IsCoordinateOver.'
+    - name: Singularity.T1FrobeniusDescentRational.transcendental_of_not_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1. If the greatest lower bound of the values w(theta_0 - b) with b in B is not zero and is not a value of B, then theta_0 is transcendental over B. The proof uses the best approximation over the algebraically maximal base B.'
+    - name: Singularity.T1FrobeniusDescentRational.RadicalFrobeniusDescent
+      kind: statement
+      status: open
+      note: 'Volume IX, Definition 4.3.10 and Corollary 4.3.11 (1) to (5) of the handbook, for Target T1. For a coordinate theta_0 of L over a base B, a defect step L(theta)/L, a radical base E with y_i^(p^n) = u_i and graded p-bases of B and E, E algebraically maximal, and the greatest lower bound w(varpi) of w(theta_0 - b) with b in B, some c in L and g in B[X] have g(theta_0) = wp(theta - c) and the Frobenius descent at w(varpi). This is the statement of exists_isFrobeniusDescent_of_roots in Singularity/Valuation/T2RadicalBase.lean, which is not merged. A named hypothesis. It is not proved.'
+    - name: Singularity.T1FrobeniusDescentRational.frobeniusDescentRational_of_radical
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. RadicalFrobeniusDescent gives T2CaseOneRational.FrobeniusDescentRational. All the inputs over the radical base K_E = B(y) are proved from merged results. RadicalFrobeniusDescent is not proved.'
+    - name: Singularity.T1FrobeniusDescentRational.caseOneRational_of_radical
+      kind: theorem
+      status: proved
+      note: 'Part of the proof of Target T1. RadicalFrobeniusDescent and T2CaseOneRational.TieRational give T1CaseOne.CaseOneRational. The two hypotheses are not proved, and Target T1 is not proved.'
