@@ -87,7 +87,6 @@ import Singularity.Algebra.AmChart
 import Singularity.Algebra.AmChartType
 import Singularity.Algebra.RegularIntegrallyClosed
 import Singularity.Algebra.QuadraticTransform
-import Singularity.Algebra.CurveOnSurface
 import Singularity.Algebra.MvHasse
 import Singularity.Algebra.DerivationIdealPow
 import Singularity.Algebra.DerivationLocalPow
@@ -306,6 +305,7 @@ import Singularity.Valuation.InseparableStepPointExtension
 import Singularity.Valuation.InseparableStepWeierstrass
 import Singularity.Valuation.InseparableStepNoether
 import Singularity.Valuation.InseparableStepGenerator
+import Singularity.Threefold.InseparableStep
 import Singularity.Valuation.T1MonomialPBasis
 import Singularity.Valuation.T1ComponentDistance
 import Singularity.Valuation.T1GradedSum
@@ -399,6 +399,7 @@ import Singularity.Alteration.CrossRatio
 import Singularity.Alteration.InseparableQuotient
 import Singularity.Algebra.Hypersurface
 import Singularity.Algebra.GluingRegular
+import Singularity.Algebra.T6DimensionFormula
 import Singularity.Algebra.Frobenius
 import Singularity.Algebra.FlatLocal
 import Singularity.Algebra.ArtinRees
@@ -421,12 +422,7 @@ import Singularity.Algebra.DifferentialOperator
 import Singularity.Algebra.MvHasseDiffOp
 import Singularity.Surface.Examples
 import Singularity.Surface.Lipman
-import Singularity.Surface.BlowupCurveLength
-import Singularity.Surface.BlowupCurveDelta
-import Singularity.Surface.BlowupCurveMultiplicity
-import Singularity.Surface.BlowupCurveContactChart
-import Singularity.Surface.BlowupCurveOtherPairs
-import Singularity.Surface.BlowupCurveSncCount
+import Singularity.Surface.Embedded
 import Singularity.Example.CurveNormalization
 import Singularity.Example.CuspOrder
 import Singularity.Example.ImperfectField
@@ -451,6 +447,8 @@ import Singularity.Valuation.PurelyInseparableStepStatement
 import Singularity.Valuation.PropertyM
 import Singularity.Valuation.PropertyMLocalUniformization
 import Singularity.Valuation.TranscendentalDistance
+import Singularity.Valuation.T9Kaplansky
+import Singularity.Valuation.T9TaylorBound
 import Singularity.Valuation.TranscendenceDefectTwo
 import Singularity.Valuation.KrasnerValuation
 import Singularity.Valuation.T1HenselExtension
@@ -481,6 +479,7 @@ import Singularity.Valuation.NormOrthogonal
 import Singularity.Valuation.UniformGain
 import Singularity.Valuation.TranslationCoefficients
 import Singularity.Valuation.StepByPthRoot
+import Singularity.Valuation.T3StepCriterion
 import Singularity.Scheme.PatchingChains
 import Singularity.Valuation.T1MonomialChart
 import Singularity.Valuation.T1EtaleLift
@@ -555,3 +554,7 @@ import Singularity.Valuation.T2CompleteChoice
 import Singularity.Valuation.T2ChainExists
 import Singularity.Valuation.T2SupportChoice
 import Singularity.Valuation.OpenCaseRankOne
+import Singularity.Valuation.T4PBasis
+import Singularity.Valuation.T4Assembly
+import Singularity.Valuation.T4RationalField
+import Singularity.Valuation.T6Coarsening

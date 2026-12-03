@@ -24,13 +24,19 @@ jobs:
         with:
           persist-credentials: false
       - name: add swap space
-        # The full build and the export of the record use more memory than the hosted runner has. Without more swap, the runner can lose contact with the server and the job fails with no log.
+        # The full build and the export of the record use more memory than the hosted runner has. Without more swap, the runner can lose contact with the server and the job fails with no log. The size is 16 GB, or less when the disk has less free space.
         run: |
-          sudo fallocate -l 8G /swapfile-build
-          sudo chmod 600 /swapfile-build
-          sudo mkswap /swapfile-build
-          sudo swapon /swapfile-build
+          free_gb=$(df --output=avail -BG / | tail -1 | tr -dc '0-9')
+          size=$((free_gb - 12))
+          if [ "$size" -gt 16 ]; then size=16; fi
+          if [ "$size" -ge 2 ]; then
+            sudo fallocate -l "${size}G" /swapfile-build
+            sudo chmod 600 /swapfile-build
+            sudo mkswap /swapfile-build
+            sudo swapon /swapfile-build
+          fi
           free -h
+          df -h /
       - name: install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
@@ -39,7 +45,8 @@ jobs:
       - name: get the Mathlib cache
         run: lake exe cache get
       - name: build
-        run: lake build
+        # nice keeps some CPU time free for the runner process, so that it can keep contact with the server during the build.
+        run: nice -n 10 lake build
       - name: write the record of the build
         env:
           COMMIT: ${{ github.sha }}

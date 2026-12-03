@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Surface.BlowupCurveMultiplicity
+import Singularity.Surface.Embedded.Multiplicity
 
 /-!
 # The count of the blowups that give normal crossings
@@ -25,7 +25,7 @@ The local rules of a blowup at a point `Q = (r, L)` are these.
 
 ## What is not proved
 
-The geometric input is a hypothesis. The rules of Steps 3 and 4 above are assumed for the blowup map. The local algebra behind each rule is proved in the chart model in `Singularity/Surface/BlowupCurveContactChart.lean` and `Singularity/Surface/BlowupCurveOtherPairs.lean`, but the facts that the blowup is an isomorphism away from `Q`, that the strict transforms meet `E` only at the points found in the two charts, and that the points of the two charts glue to the points of `E ≅ ℙ^1_k` are not proved. The model does not check that a point with `r` components has `r(r - 1)/2` pairs. The facts that `u, v` form a regular system of parameters and that `R/(v)` is a discrete valuation ring are hypotheses of the chart lemmas. The conclusion that the reduced total transform `D_n` has simple normal crossings in the sense of Definition 3.1.2 is not proved as a statement on schemes.
+The geometric input is a hypothesis. The rules of Steps 3 and 4 above are assumed for the blowup map. The local algebra behind each rule is proved in the chart model in `Singularity/Surface/Embedded/ContactChart.lean` and `Singularity/Surface/Embedded/OtherPairs.lean`, but the facts that the blowup is an isomorphism away from `Q`, that the strict transforms meet `E` only at the points found in the two charts, and that the points of the two charts glue to the points of `E ≅ ℙ^1_k` are not proved. The model does not check that a point with `r` components has `r(r - 1)/2` pairs. The facts that `u, v` form a regular system of parameters and that `R/(v)` is a discrete valuation ring are hypotheses of the chart lemmas. The conclusion that the reduced total transform `D_n` has simple normal crossings in the sense of Definition 3.1.2 is not proved as a statement on schemes.
 
 ## References
 

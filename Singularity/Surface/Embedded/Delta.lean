@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Surface.BlowupCurveLength
+import Singularity.Surface.Embedded.Length
 import Singularity.Surface.Lipman.Cores
 
 /-!
@@ -25,7 +25,7 @@ A chain of blowups over `P` gives a chain of submodules `N 0 ≤ N 1 ≤ ... ≤
 
 ## What is not proved
 
-The scheme statements are not proved. The chart facts of Lemma 3.1.7, part 3 (the identification `O'/uO' = k[T]/(f_m(1, T))`, the fact that `u` is a nonzerodivisor on `O'` and `u^(m-1) O' = 𝔪^(m-1) O`) are hypotheses, as in `Singularity/Surface/BlowupCurveLength.lean`. The decomposition `ℓ(Õ/O') = ∑_Q δ_Q(C')` over the points `Q` of the semilocal ring `O'` is not proved, so `ℓ(M/O')` stands for this sum. The fact that `δ = 0` exactly at the regular points, and that the length of `Õ/O` is finite, are not proved. Part 4 of Lemma 3.1.7 and part 2 of Theorem 3.1.8 are not proved.
+The scheme statements are not proved. The chart facts of Lemma 3.1.7, part 3 (the identification `O'/uO' = k[T]/(f_m(1, T))`, the fact that `u` is a nonzerodivisor on `O'` and `u^(m-1) O' = 𝔪^(m-1) O`) are hypotheses, as in `Singularity/Surface/Embedded/Length.lean`. The decomposition `ℓ(Õ/O') = ∑_Q δ_Q(C')` over the points `Q` of the semilocal ring `O'` is not proved, so `ℓ(M/O')` stands for this sum. The fact that `δ = 0` exactly at the regular points, and that the length of `Õ/O` is finite, are not proved. Part 4 of Lemma 3.1.7 and part 2 of Theorem 3.1.8 are not proved.
 
 ## References
 

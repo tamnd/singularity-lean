@@ -251,7 +251,7 @@ theorem isUnit_iff_valuation_eq_one (x : locSubalgebra V R) :
   · rintro ⟨u, rfl⟩
     have h : ((u : locSubalgebra V R) : F) * ((u⁻¹ : (locSubalgebra V R)ˣ) : F) = 1 := by
       rw [← Subalgebra.coe_mul, u.mul_inv, Subalgebra.coe_one]
-    exact T2Transfer.valuation_eq_one_of_mul_eq_one (mem_of_mem_locSubalgebra hRV u.1.2)
+    exact valuation_eq_one_of_mul_eq_one (mem_of_mem_locSubalgebra hRV u.1.2)
       (mem_of_mem_locSubalgebra hRV u⁻¹.1.2) h
   · intro hx
     obtain ⟨a, ha, b, hb, hvb, hxab⟩ := x.2
