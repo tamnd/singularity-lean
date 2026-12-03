@@ -76,7 +76,7 @@ theorem comap_specIdealSheaf (φ : R →+* S) (J : Ideal R) :
     (specIdealSheaf J).comap (Spec.map (CommRingCat.ofHom φ)) = specIdealSheaf (J.map φ) := by
   rw [specIdealSheaf, comap_ofIdealTop_of_isAffine, Ideal.map_map, specIdealSheaf, Ideal.map_map]
   congr 2
-  rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, ← Scheme.ΓSpecIso_inv_naturality]
+  rw [← CommRingCat.hom_comp, ← Scheme.ΓSpecIso_inv_naturality]
   rfl
 
 end Affine
