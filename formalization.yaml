@@ -15468,6 +15468,38 @@ status:
       kind: theorem
       status: proved
       note: 'Target T2, issue #580. For each p other than 0 and each r, PropertyMTameCorankOne p r holds. If p is not prime, no field has the characteristic p.'
+    - name: Singularity.mem_of_isImmediateWithin_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, case p = 0. The trace lemma in residue characteristic 0. Let K be a henselian subfield of Ω of characteristic 0, and let each positive integer have value 1. If β is algebraic over K and K(β) is immediate over K, then β is in K. The mean of the conjugates is a best approximation.'
+    - name: Singularity.isAlgebraicallyMaximalIn_of_isHenselianIn_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, case p = 0, Volume V, Lemma 4.5.5 of the handbook in residue characteristic 0. A henselian intermediate field of Ω of residue characteristic 0 is algebraically maximal in Ω.'
+    - name: Singularity.T2CharZeroMaximal.monomialAlgebraicallyMaximal_zero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, Volume IX, Section 3.55, fact (M1) of the handbook, for p = 0. T1CompleteCase.MonomialAlgebraicallyMaximal 0 r holds.'
+    - name: Singularity.T2CharZeroMaximal.unionBaseMaximal_zero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, Volume IX, Lemma 5.4.1, part 3 of the handbook, for p = 0. T2Perturbation.UnionBaseMaximal 0 r holds.'
+    - name: Singularity.T2CharZeroMaximal.powerBaseMaximal_zero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, Volume IX, Lemma 5.4.1, part 3 of the handbook, for p = 0. T2TameDescent.PowerBaseMaximal 0 r holds.'
+    - name: Singularity.T2CharZeroMaximal.finiteChainM_zero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, Volume IX, Proposition 5.9.2 of the handbook, for p = 0. The field finiteChainM of T2Assembly.T2Hypotheses 0 r holds.'
+    - name: Singularity.T2CharZeroMaximal.perturbation_zero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, Volume IX, Lemma 5.4.3 of the handbook, for p = 0. The field perturb of T2Assembly.T2Hypotheses 0 r holds.'
+    - name: Singularity.T2CharZeroMaximal.tameDescent_zero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, Volume IX, Proposition 5.4.12 of the handbook, for p = 0. The field tame of T2Assembly.T2Hypotheses 0 r holds.'
     - name: Singularity.T6Coarsening.IsSmallestNontrivialConvexSubgroup
       kind: definition
       status: proved
