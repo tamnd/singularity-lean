@@ -424,13 +424,9 @@ import Singularity.Algebra.LocalPolynomialCompletion
 import Singularity.Algebra.DifferentialOperator
 import Singularity.Algebra.MvHasseDiffOp
 import Singularity.Surface.Examples
-import Singularity.Surface.BlowupRationalCore
-import Singularity.Surface.LipmanCores
-import Singularity.Surface.NormalRationalCores
+import Singularity.Surface.Lipman
 import Singularity.Surface.IdealChart
 import Singularity.Surface.IdealChartUniversal
-import Singularity.Surface.LipmanRational
-import Singularity.Surface.LipmanResolution
 import Singularity.Surface.BlowupCurveLength
 import Singularity.Surface.BlowupCurveDelta
 import Singularity.Surface.BlowupCurveMultiplicity
@@ -438,7 +434,6 @@ import Singularity.Surface.BlowupCurveContactChart
 import Singularity.Surface.BlowupCurveOtherPairs
 import Singularity.Surface.BlowupChartAway
 import Singularity.Surface.BlowupCurveSncCount
-import Singularity.Surface.IsolatedSingular
 import Singularity.Surface.OriginChart
 import Singularity.Example.CurveNormalization
 import Singularity.Example.CuspOrder
