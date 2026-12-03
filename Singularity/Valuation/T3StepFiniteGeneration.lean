@@ -13,7 +13,7 @@ import Singularity.Valuation.T7ClassClosure
 /-!
 # The step by a `p`-th root when the value group is finitely generated
 
-This file is part of the Lean work on Target T3 (milestone S11, issue #673). It proves the statement (UP_m) of the step by a `p`-th root, `Singularity.StepByPthRootStatement`, for each `m` in the case where the value group is finitely generated. This is Proposition 7.4.11 of Volume 9 of the handbook in the case `Γ ≅ ℤ ^ m` (Proposition 6.12.1, part 2, in the numbering of Chapter 6). The open case of (UP_m) is the case of a value group that is not finitely generated (Corollary 6.12.2, part 2).
+This file is part of the Lean work on Target T3 (milestone S11, issue #673). It proves the statement (UP_m) of the step by a `p`-th root, `Singularity.StepByPthRootStatement`, for each `m` in the case where the value group is finitely generated. This is Proposition 6.12.1, part 2, of Volume 9 of the handbook in the case `Γ ≅ ℤ ^ m`. Chapter 7 does not restate this proposition. The open case of (UP_m) is the case of a value group that is not finitely generated (Corollary 6.12.2, part 2).
 
 ## Main definitions
 
@@ -31,7 +31,7 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673). It 
 
 The proof follows the proof of Proposition 6.12.1, part 2, in the handbook, but it does not use Theorem 7.4.9 (Theorem 6.11.8) as a whole.
 
-1. Let `ζ` be a rational coordinate system of `F` and let `s` not be a `p`-th power. The field `F` is complete, so `ζ` is a `p`-basis (Lemma 7.4.10, part 1, `Singularity.IsRationalCoordinateSystem.isPBasisFamily`). By Lemma 7.4.10, parts 2 to 4 (Lemma 6.11.9), there are `g₀ ∈ k(ζ)` and an automorphism `φ` of the valued field `F` over `k` with `φ s = g₀` (`Singularity.T3RationalComplete.exists_mem_algEquiv_apply_eq`). An automorphism keeps the good elements (Proposition 6.11.11, part 1). So it is sufficient to show that `g₀` is good.
+1. Let `ζ` be a rational coordinate system of `F` and let `s` not be a `p`-th power. The field `F` is complete, so `ζ` is a `p`-basis (Lemma 7.4.10, part 1, `Singularity.IsRationalCoordinateSystem.isPBasisFamily`). By Lemma 7.4.10, parts 2 to 4 (Lemma 6.11.9), there are `g₀ ∈ k(ζ)` and an automorphism `φ` of the valued field `F` over `k` with `φ s = g₀` (`Singularity.T3RationalComplete.exists_mem_algEquiv_apply_eq`). An automorphism keeps the good elements (Proposition 7.4.28, part 1, which is Proposition 6.11.11, part 1). So it is sufficient to show that `g₀` is good.
 2. Let `K = k(ζ_0 ^ p, ..., ζ_m ^ p, g₀)`. Each `c ∈ k(ζ)` has `c ^ p ∈ k(ζ ^ p)`, because `k` is perfect. So `K` is a function field of transcendence degree `m + 1`, and `K` is dense in `F^p(g₀)`: each element of `F^p(g₀)` is a polynomial in `g₀` with coefficients in `F^p`, and `k(ζ)^p` is dense in `F^p`.
 3. The restriction of `v` to `K` has rank 1, residue field `k`, a finitely generated value group (a subgroup of the value group of `F`) and rational rank `m`. So `K` is in the setting of Target T1. The proof of Target T1 (`Singularity.T1PropertyM.exists_support_of_isValueBasis`) gives `w` and `x` with `K ⊆ k(x, w)^h`. Lemma 4.5.1 of the handbook gives that `k(x, w)` is dense in `K` (`Singularity.T2Assembly.finite_separable_dense_of_le_henselization`). This is the step HR(R') of the handbook, with the Chapter 4 route.
 4. Density is transitive, so `k(x, w)` is dense in `F^p(g₀)`. The values of `x` are free. So `(w, x)` is a rational coordinate system of `F^p(g₀)`, and `g₀` is good.
@@ -45,7 +45,7 @@ The proof follows the proof of Proposition 6.12.1, part 2, in the handbook, but 
 
 ## References
 
-* The handbook, Volume 9, Section 7.4: Lemma 7.4.10 (parts 1 to 4) and Proposition 7.4.11, part 2. Section 6.11 and Section 6.12: Lemma 6.11.9, Proposition 6.11.11, part 1, and Proposition 6.12.1, part 2.
+* The handbook, Volume 9, Section 7.4: Lemma 7.4.10 (parts 1 to 4) and Proposition 7.4.28, part 1. Section 6.11 and Section 6.12: Lemma 6.11.9, Proposition 6.11.11, part 1, and Proposition 6.12.1, part 2.
 * The handbook, Volume 9, Section 4.5: Lemma 4.5.1, and Part 4, the proof of Target T1.
 -/
 
@@ -88,7 +88,7 @@ theorem exists_dense_of_isT1Data (hT : IsT1Data r k K V) :
     (fun _ _ hz hy => exists_valuation_sub_lt hS _ hz hy)
   exact ⟨w, x, hind, hx, hden⟩
 
-/-- **HR in the setting of Target T1.** Volume 9, Theorem 4.2.1 of the handbook, in the form of Theorem 7.4.9, part 1 (Theorem 6.11.8, part 1). Let `K` be in the setting of Target T1 with rational rank `r`, and let `W` be a valuation subring of the algebraic closure of `K` with `W ∩ K = V`. Then `K` has the property HR of Target T3 (`Singularity.T3Assembly.HasRationalHenselianSubfield`). -/
+/-- **HR in the setting of Target T1.** Volume 9, Theorem 4.1.1 of the handbook, in the form of Theorem 7.4.9, part 1 (Theorem 6.11.8, part 1). Let `K` be in the setting of Target T1 with rational rank `r`, and let `W` be a valuation subring of the algebraic closure of `K` with `W ∩ K = V`. Then `K` has the property HR of Target T3 (`Singularity.T3Assembly.HasRationalHenselianSubfield`). -/
 theorem hasRationalHenselianSubfield_of_isT1Data (hT : IsT1Data r k K V)
     {W : ValuationSubring (AlgebraicClosure K)} (hW : W.comap (algebraMap K (AlgebraicClosure K)) = V) :
     HasRationalHenselianSubfield r k K V W := by
@@ -165,10 +165,9 @@ theorem residue_surjective_restrictSubring {K : IntermediateField k F}
 /-- **The value of a Laurent monomial.** For elements `x` of `K`, the value of the Laurent monomial `x ^ a` is the product of the powers `v (x i) ^ a i`. -/
 theorem valuation_coe_laurentMonomial {K : IntermediateField k F} {n : ℕ} (x : Fin n → K)
     (a : Fin n → ℤ) : v ((laurentMonomial x a : K) : F) = ∏ i, v (x i : F) ^ a i := by
-  rw [laurentMonomial, ← map_prod v (fun i => ((x i ^ a i : K) : F)) Finset.univ |>.symm.trans ?_]
-  · exact Finset.prod_congr rfl fun i _ => by rw [IntermediateField.coe_zpow, map_zpow₀]
-  · congr 1
-    exact (map_prod (algebraMap K F) (fun i => x i ^ a i) Finset.univ)
+  change v (algebraMap K F (∏ i, x i ^ a i)) = _
+  rw [map_prod, map_prod]
+  exact Finset.prod_congr rfl fun i _ => by rw [map_zpow₀, map_zpow₀]; try rfl
 
 /-- **The free values in `K`.** The values of elements `x` of `K` are free for the restriction of `v` if and only if `∏ v (x i) ^ a i = 1` only for `a = 0`. -/
 theorem hasFreeValues_restrictSubring_iff {K : IntermediateField k F} {n : ℕ} (x : Fin n → K) :
@@ -178,7 +177,7 @@ theorem hasFreeValues_restrictSubring_iff {K : IntermediateField k F} {n : ℕ} 
       ∏ i, v (x i : F) ^ a i = 1 := fun a => by
     rw [← map_one (restrictSubring v K).valuation, restrictSubring_eq_iff, OneMemClass.coe_one,
       map_one, valuation_coe_laurentMonomial]
-  exact forall_congr' fun a => imp_congr_left (h a)
+  exact ⟨fun H a ha => H a ((h a).mpr ha), fun H a ha => H a ((h a).mp ha)⟩
 
 /-- **The rational rank of the restriction.** Let the values of `x_1, ..., x_n ∈ K` be free, and let each value of `K` have a positive power that is the value of a Laurent monomial in `x`. Then the rational rank of the restriction of `v` to `K` is `n`. -/
 theorem rationalRank_restrictSubring {K : IntermediateField k F} {n : ℕ} {x : Fin n → K}
@@ -221,6 +220,7 @@ theorem rationalRank_restrictSubring {K : IntermediateField k F} {n : ℕ} {x : 
   rw [rationalRank_eq_rank_int]
   exact le_antisymm hle hge
 
+open scoped algebraAdjoinAdjoin in
 /-- **The transcendence degree of a purely inseparable extension of a rational field.** Let `y_1, ..., y_n ∈ K` be algebraically independent over `k`, and let `z ^ p ∈ k(y)` for each `z ∈ K`. Then `trdeg_k K = n`. -/
 theorem trdeg_eq_of_pow_mem {p : ℕ} [hp : Fact p.Prime] {K : IntermediateField k F} {n : ℕ}
     {y : Fin n → K} (hy : AlgebraicIndependent k y)
@@ -248,9 +248,9 @@ variable {F : Type*} [Field F] {v : Valuation F ℝ≥0}
 theorem approxSubfield_le {K L : Subfield F} (h : K ≤ approxSubfield v L) :
     approxSubfield v K ≤ approxSubfield v L := by
   intro z hz
-  refine (mem_approxSubfield v).mpr fun y hy => ?_
-  obtain ⟨c, hc, hzc⟩ := (mem_approxSubfield v).mp hz y hy
-  obtain ⟨d, hd, hcd⟩ := (mem_approxSubfield v).mp (h hc) y hy
+  refine mem_approxSubfield.mpr fun y hy => ?_
+  obtain ⟨c, hc, hzc⟩ := mem_approxSubfield.mp hz y hy
+  obtain ⟨d, hd, hcd⟩ := mem_approxSubfield.mp (h hc) y hy
   refine ⟨d, hd, ?_⟩
   have hsplit : z - d = (z - c) + (c - d) := by ring
   rw [hsplit]
@@ -309,13 +309,15 @@ theorem exists_valuation_lt_one {m : ℕ} {ζ : Fin (m + 1) → F} (hm : 0 < m)
     exact h0 ((Valuation.zero_iff v).mpr (pow_eq_zero_iff hp.out.ne_zero |>.mp h'))
   rcases lt_or_gt_of_ne h1 with hlt | hgt
   · refine ⟨⟨ζ i₀.succ ^ p, hK _⟩, hq0, ?_⟩
+    show v (ζ i₀.succ ^ p) < 1
     rw [map_pow]
     exact pow_lt_one₀ (zero_le _) hlt hp.out.ne_zero
   · refine ⟨(⟨ζ i₀.succ ^ p, hK _⟩ : K)⁻¹, inv_ne_zero hq0, ?_⟩
-    rw [IntermediateField.coe_inv, map_inv₀, map_pow]
+    show v ((ζ i₀.succ ^ p)⁻¹) < 1
+    rw [map_inv₀, map_pow]
     exact inv_lt_one_of_one_lt₀ (one_lt_pow₀ hgt hp.out.ne_zero)
 
-/-- **The elements of `k(ζ)` are good** (Volume 9, Proposition 7.4.11, part 2, of the handbook, the case `Γ ≅ ℤ ^ m`; Proposition 6.12.1, part 2). Let `ζ` be a rational coordinate system of `F` such that each value has a positive power that is the value of a Laurent monomial in `ζ_1, ..., ζ_m`. Let the residue field be `k`, and let the value group of `F` be finitely generated. Then each `g ∈ k(ζ)` that is not a `p`-th power is good. The field `F` does not need to be complete. -/
+/-- **The elements of `k(ζ)` are good** (Volume 9, Proposition 6.12.1, part 2, of the handbook, the case `Γ ≅ ℤ ^ m`). Let `ζ` be a rational coordinate system of `F` such that each value has a positive power that is the value of a Laurent monomial in `ζ_1, ..., ζ_m`. Let the residue field be `k`, and let the value group of `F` be finitely generated. Then each `g ∈ k(ζ)` that is not a `p`-th power is good. The field `F` does not need to be complete. -/
 theorem isGoodElement_of_mem_adjoin {m : ℕ} {ζ : Fin (m + 1) → F} (hm : 0 < m)
     (hk : ∀ c : k, c ≠ 0 → v (algebraMap k F c) = 1)
     (hres : ∀ x : F, v x = 1 → ∃ c : k, v (x - algebraMap k F c) < 1)
@@ -411,7 +413,7 @@ theorem isGoodElement_of_mem_adjoin {m : ℕ} {ζ : Fin (m + 1) → F} (hm : 0 <
         rw [IntermediateField.adjoin_map, ← Set.range_comp]
         rfl
       rw [← hmap] at hz
-      obtain ⟨w, hw, hwz⟩ := (IntermediateField.mem_map _).mp hz
+      obtain ⟨w, hw, hwz⟩ := IntermediateField.mem_map.mp hz
       have : w = z ^ p := Subtype.ext hwz
       rwa [← this]
     · refine rationalRank_restrictSubring hx0 hxfree fun z hz => ?_
@@ -433,13 +435,14 @@ theorem isGoodElement_of_mem_adjoin {m : ℕ} {ζ : Fin (m + 1) → F} (hm : 0 <
     rw [IntermediateField.adjoin_map, hrange]
   have hLK : IntermediateField.adjoin k (Set.range ζ') ≤ K := by
     rw [← hmapL]
-    rintro _ ⟨c, -, rfl⟩
+    intro z hz
+    obtain ⟨c, -, rfl⟩ := IntermediateField.mem_map.mp hz
     exact c.2
   have hLE : L ≤ E := fun z hz => hKE (hLK hz)
   -- `k(x, w)` is dense in `F^p(g)`
   have hKL : K.toSubfield ≤ approxSubfield v L := by
     intro z hz
-    refine (mem_approxSubfield v).mpr fun t ht => ?_
+    refine mem_approxSubfield.mpr fun t ht => ?_
     have hvt : 0 < v t := by
       rw [pos_iff_ne_zero, Valuation.ne_zero_iff]
       exact ht
@@ -448,7 +451,7 @@ theorem isGoodElement_of_mem_adjoin {m : ℕ} {ζ : Fin (m + 1) → F} (hm : 0 <
     rw [restrictSubring_lt_iff, IntermediateField.coe_pow, map_pow] at hzc
     refine ⟨c, ?_, hzc.trans hn⟩
     rw [hL_def, IntermediateField.mem_toSubfield, ← hmapL]
-    exact ⟨c, hc, rfl⟩
+    exact IntermediateField.mem_map.mpr ⟨c, hc, rfl⟩
   have hEL : E ≤ approxSubfield v L := hEK.trans (approxSubfield_le hKL)
   -- the rational coordinate system `(w, x)` of `F^p(g)`
   refine ⟨hgp, ζ', hLE, ?_, ?_, ?_, denseSubfield_of_le_approxSubfield hLE hEL⟩
@@ -477,7 +480,7 @@ variable {p : ℕ} {k F : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field F
 
 /-- **Sequential completeness gives completeness.** Let `v` be a valuation of rank one with values in `ℝ≥0`. If each Cauchy sequence for `v` has a limit, then `F` is complete for the uniform structure of `v`. -/
 theorem completeSpace_of_isSequentiallyComplete [Valued F ℝ≥0]
-    (h : IsSequentiallyComplete (Valued.v : Valuation F ℝ≥0)) : CompleteSpace F := by
+    [(Valued.v : Valuation F ℝ≥0).IsNontrivial] (h : IsSequentiallyComplete (Valued.v : Valuation F ℝ≥0)) : CompleteSpace F := by
   let := T3CompletionDegree.rankOne (Valued.v : Valuation F ℝ≥0)
   let := Valued.toNormedField F ℝ≥0
   refine Metric.complete_of_cauchySeq_tendsto fun a ha => ?_
@@ -493,7 +496,7 @@ theorem completeSpace_of_isSequentiallyComplete [Valued F ℝ≥0]
   rw [dist_eq_norm, T3CompletionDegree.norm_eq]
   exact Real.lt_toNNReal_iff_coe_lt.mp (hN n hn)
 
-/-- **(UP_m) when the value group is finitely generated** (Volume 9, Proposition 7.4.11, part 2, of the handbook, the case `Γ ≅ ℤ ^ m`; Proposition 6.12.1, part 2). Let `F` be a rational complete field of rational rank `m` in the analytic regime, and let the value group of `v` be finitely generated. Then each element of `F` that is not a `p`-th power is good. By Lemma 7.4.10 (Lemma 6.11.9) an automorphism of the valued field maps `s` into `k(ζ)`, and `isGoodElement_of_mem_adjoin` applies. -/
+/-- **(UP_m) when the value group is finitely generated** (Volume 9, Proposition 6.12.1, part 2, of the handbook, the case `Γ ≅ ℤ ^ m`). Let `F` be a rational complete field of rational rank `m` in the analytic regime, and let the value group of `v` be finitely generated. Then each element of `F` that is not a `p`-th power is good. By Lemma 7.4.10 (Lemma 6.11.9) an automorphism of the valued field maps `s` into `k(ζ)`, and `isGoodElement_of_mem_adjoin` applies. -/
 theorem stepByPthRootStatement_of_finite [hp : Fact p.Prime] {m : ℕ}
     (hfin : Module.Finite ℤ (Additive v.valuationSubring.ValueGroupˣ)) :
     StepByPthRootStatement k p v m := by
@@ -533,7 +536,7 @@ end Step
 end T3StepFiniteGeneration
 
 variable (p m : ℕ) in
-/-- **(UP_m) for a finitely generated value group.** The statement `Singularity.StepByPthRootProblem p m` for the valuations whose value group is finitely generated: for a prime `p`, each algebraically closed field `k` of characteristic `p`, and each field `F` over `k` with a valuation `v` with values in `ℝ≥0` whose value group is finitely generated, the statement (UP_m) holds for `(F, v)`. This is the case `Γ ≅ ℤ ^ m` of Proposition 7.4.11, part 2, of Volume 9 of the handbook (Proposition 6.12.1, part 2). -/
+/-- **(UP_m) for a finitely generated value group.** The statement `Singularity.StepByPthRootProblem p m` for the valuations whose value group is finitely generated: for a prime `p`, each algebraically closed field `k` of characteristic `p`, and each field `F` over `k` with a valuation `v` with values in `ℝ≥0` whose value group is finitely generated, the statement (UP_m) holds for `(F, v)`. This is the case `Γ ≅ ℤ ^ m` of Proposition 6.12.1, part 2, of Volume 9 of the handbook. -/
 def StepByPthRootProblemFinite : Prop :=
   p.Prime → ∀ (k F : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     (v : Valuation F ℝ≥0), Module.Finite ℤ (Additive v.valuationSubring.ValueGroupˣ) →
