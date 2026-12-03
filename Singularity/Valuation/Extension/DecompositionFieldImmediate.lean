@@ -16,6 +16,8 @@ Volume 5, Lemma 1.3.3 of the handbook ([CP19, Lemma 4.3]) and the defect of Volu
 
 (c) The value group of `W ∩ F^Z` is the value group of `W ∩ F` (`e = 1`). For `x ∈ F^Z`, there is an exponent `k` such that `y = x z^k` has `w(σ y) ≠ w(y)` for each `σ ∉ D`. A Newton polygon argument on the minimal polynomial of `y` gives two consecutive coefficients whose quotient has the value `w(y) = w(x)`.
 
+In the handbook, the transitivity of (a) is Theorem 3.4.4 of Volume 3, Section 3.4 (for finite degree), the Newton polygon step of (c) is Lemma 3.4.7, and (a), (b) and (c) are parts 1, 2 and 3 of Theorem 3.4.8.
+
 ## Main results
 
 * `Singularity.exists_mem_smul_eq_of_comap_fixedField_eq`: a subgroup `H` acts transitively on the extensions to `L` of a valuation subring of `L^H`.

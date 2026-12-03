@@ -8,6 +8,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 - Prove box A1 of Target T8 of the milestone S16 (issue #686) in `Singularity/Valuation/T8Assembly.lean`. Over algebraically closed fields, the kernels K1 and K2, Step 5 (`PrincipalizationGivesRemoval`) and the known statements `CompleteNormalCompletion` and `ModelRestriction` give `PatchFourAlgClosed p` (`patchFourAlgClosed_of_kernels`, Volume 9, Corollary 12.1.13).
 
+### Changed
+
+- Complete the module docstrings of the folders `Abhyankar`, `Extension`, `KeyPolynomial`, `Uniformization` and `Temkin` of `Singularity/Valuation` (step C6 of the milestone issue tamnd/singularity#6). Each file now has a "Main results" list and names its handbook section. The change is in docstrings only.
+
 ## 0.7.1 - 2026-12-03
 
 ### Added

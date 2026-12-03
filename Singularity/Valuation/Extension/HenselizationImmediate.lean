@@ -11,13 +11,15 @@ import Singularity.Valuation.T1Henselization
 /-!
 # The henselization is immediate
 
-Volume 3, Chapter 3 of the handbook defines the henselization of a valued field as a decomposition field, and Volume 5, Lemma 1.3.3 ([CP19, Lemma 4.3]) uses it. Let `Ω` be a separably closed field, let `F` be a field with an `F`-algebra structure on `Ω`, let `W` be a valuation subring of `Ω`, let `S` be the separable closure of `F` in `Ω`, and let `H = Singularity.henselizationOver W` be the fixed field of the decomposition group `D` of `W ∩ S` in `Gal(S/F)`. This file proves three facts.
+Volume 3, Section 3.4 of the handbook (Definition 3.4.9) defines the henselization of a valued field as a decomposition field, and Volume 5, Lemma 1.3.3 ([CP19, Lemma 4.3]) uses it. Let `Ω` be a separably closed field, let `F` be a field with an `F`-algebra structure on `Ω`, let `W` be a valuation subring of `Ω`, let `S` be the separable closure of `F` in `Ω`, and let `H = Singularity.henselizationOver W` be the fixed field of the decomposition group `D` of `W ∩ S` in `Gal(S/F)`. This file proves three facts.
 
 (a) `H` is immediate over `F`: each element of `H` has the value of an element of `F` (`e = 1`), and each element of `H ∩ W` is congruent modulo the maximal ideal of `W` to an element of `F ∩ W` (`f = 1`). For a finite Galois extension `L/F` the facts hold for the decomposition field of `W ∩ L` by `Singularity.DecompositionFieldImmediate`. Let `x ∈ H`, and let `M ⊆ S` be a finite Galois extension of `F` that contains `x`. Then `x` is in the decomposition field of `W ∩ M`, because each element of the decomposition group of `W ∩ M` lifts to an element of `D`. The lift uses `AlgEquiv.liftNormal` and the transitivity of `Gal(S/M)` on the extensions of `W ∩ M` to `S`. This transitivity follows from the finite case by the compactness of `Gal(S/M)` in the Krull topology.
 
 (b) For a finite Galois extension `L/F` inside `Ω`, the decomposition field of `W ∩ L` is `H ∩ L`. This is the restriction argument of (a) in both directions.
 
 (c) If the valuation ring `W ∩ F` is henselian, then each algebraic extension `K/F` inside `Ω` has exactly one valuation ring over `W ∩ F`, namely `W ∩ K`. Let `V` be a valuation ring of `K` over `W ∩ F`, and let `W'` be an extension of `V` to `Ω` (the theorem of Chevalley). Let `x` be separable over `F`. The conjugates of `x` over the henselian field `F` have the value of `x` for `W` and for `W'`, so the constant coefficient `c₀` of the minimal polynomial of `x` has `w(c₀) = w(x)^n` and `w'(c₀) = w'(x)^n`. As `w` and `w'` agree on `F`, `x ∈ W ↔ x ∈ W'`. For an arbitrary `x ∈ K`, a power `x^(q^n)` with `q` the exponential characteristic is separable over `F`.
+
+In the handbook, (a) and (b) are parts 2 and 1 of Theorem 3.4.11 of Volume 3, Section 3.4, with Theorem 3.4.4 for each degree and Proposition 3.4.5 as steps, and (c) is Theorem 3.4.12.
 
 ## Main results
 

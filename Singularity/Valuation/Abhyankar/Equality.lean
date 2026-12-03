@@ -13,14 +13,18 @@ an extension of valued fields. Let `x_1, ..., x_r` be units of `L` with values t
 over `ℤ` modulo the value group of `K`, and let `y_1, ..., y_s` be elements of the valuation ring of
 `L` with residues that are algebraically independent over the residue field of `K`.
 
-* `exists_valuation_aeval_sumElim_eq`: each nonzero polynomial over `K` in the `x_i` and the `y_j`
+## Main results
+
+* `Singularity.exists_valuation_aeval_sumElim_eq`: each nonzero polynomial over `K` in the `x_i` and the `y_j`
   has the value of a term `c x^a` with `c ∈ Kˣ`.
-* `exists_valuation_eq_of_mem_adjoin`: each nonzero element `z` of `K_0 = K(x, y)` has the value
+* `Singularity.exists_valuation_eq_of_mem_adjoin`: each nonzero element `z` of `K_0 = K(x, y)` has the value
   of a quotient `c x^a / x^b` with `c ∈ Kˣ`. So the value group of `K_0` is contained in
   `Γ_v + ∑ ℤ w(x_i)`.
 
+## What is not proved
+
 The handbook also proves that the sum is direct and that the residue field of `K_0` is
-`Kv(ȳ_1, ..., ȳ_s)`. These two claims are not in this file.
+`Kv(ȳ_1, ..., ȳ_s)`. These two claims are not in this file. They are in `Singularity/Valuation/Abhyankar/ValueGroupSum.lean` and `Singularity/Valuation/Abhyankar/Residue.lean`.
 -/
 
 namespace Singularity

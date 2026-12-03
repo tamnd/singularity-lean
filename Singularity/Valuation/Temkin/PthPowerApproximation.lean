@@ -37,7 +37,7 @@ For the improvement lemma, put `u = (f - h^p)/a^p`. Then `v(u) = 1`, and by `hre
 
 ## References
 
-* Volume 5, Chapter 4 of the handbook.
+* Volume 5, Section 4.6 of the handbook: Definition 4.6.2 (the set `A(f)`), Lemma 4.6.3 (the improvement lemma) and Theorem 4.6.6 (the dichotomy).
 * F.-V. Kuhlmann, A classification of Artin-Schreier defect extensions and characterizations of defectless fields, Illinois J. Math. 54 (2010).
 -/
 

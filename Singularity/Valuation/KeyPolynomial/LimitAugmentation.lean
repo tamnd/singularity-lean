@@ -9,6 +9,8 @@ import Singularity.Valuation.KeyPolynomial.MacLaneUnique
 
 This file constructs the limit augmentation of Vaquié [Vaq07] for a continuous family of augmented valuations of constant degree. It continues `Singularity/Valuation/KeyPolynomial/MacLaneChain.lean`, where the chain of MacLane is built by ordinary augmentations only.
 
+The file proves results of Volume 3, Section 3.3 of the handbook (the subsection on continuous families and limit augmentations): Definitions 3.3.20, 3.3.22, 3.3.25 and 3.3.28, Lemmas 3.3.21, 3.3.23 and 3.3.27, Propositions 3.3.24 and 3.3.26, and Theorem 3.3.29.
+
 The conventions are those of `Singularity/Valuation/KeyPolynomial/Basic.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the additive notation of the handbook is `∀ f, ν f ≤ μ f` here, the value `∞` is `0`, and a supremum of additive values is an infimum here.
 
 A continuous family (`ContinuousFamily μ ι`) is a family of augmentations `μᵢ = [μ; φᵢ, γᵢ]` of one valuation `μ` on `K[X]`, indexed by a totally ordered set `ι`. The `φᵢ` are key polynomials for `μ` of one degree `d`, with `γᵢ < μ φᵢ`. In additive notation, `γᵢ > μ(φᵢ)`, the values `γᵢ` increase strictly, and `μ(φⱼ - φᵢ) ≥ γᵢ` for `i < j`. Then `μᵢ = [μ; φⱼ, γᵢ]` for `i ≤ j`, and the family increases: `μᵢ ≤ μⱼ` in additive notation. In [Vaq07] and [HMOS22] the index set is well ordered without a last element. The file only needs a total order. The results on the limit use `[Nonempty ι]` and `[NoMaxOrder ι]`.
