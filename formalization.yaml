@@ -15503,6 +15503,54 @@ status:
     - name: Singularity.T8Models.twoModelsFour_conclusion_of_isRegularModel
       kind: theorem
       status: proved
+    - name: Singularity.T8Reductions.CompleteNormalCompletion
+      kind: statement
+      status: known
+      note: 'Target T8, issue #686, box E8. Each model of Zariski X has a normal completion: a complete normal model that is the normalization of a compactification of X. Known: the theorem of Nagata on compactification [Nag62] and the finiteness of the normalization [ZS60].'
+    - name: Singularity.T8Reductions.ModelRestriction
+      kind: statement
+      status: known
+      note: 'Target T8, issue #686, box E8. The open set of a model W above a model S, where the rational map W to S is defined, is a model that is proper and birational over S. Known: the domain of definition of a rational map is open [EGA I, Proposition 7.2.1].'
+    - name: Singularity.T8Reductions.isRegularModel_of_forall
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. A separated model is regular if each valuation with a center on it has a regular center on it (theorem of Chevalley).'
+    - name: Singularity.T8Reductions.isCompleteNormalModel_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. A complete normal model is a model whose charts are integrally closed, such that each valuation of K/k has a center on it.'
+    - name: Singularity.T8Reductions.exists_finset_of_isModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E8, the compactness step. If each valuation with a center on a model M has LU^-, then finitely many affine models carry a regular center of each of these valuations. The proof uses that ZR(K/A) is quasi-compact (Volume 3, Theorem 1.5.3).'
+    - name: Singularity.T8Reductions.patchFour_conclusion_of_fundamentalPair
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E8 (Volume 9, Proposition 12.1.7) for one function field. The conclusion of Fund_n, normal completions and the restriction of models give the conclusion of PatchFour for each model M whose valuations have LU^-.'
+    - name: Singularity.T8Reductions.PatchFourAlgClosed
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686. PatchFour p over algebraically closed fields, the target of the assembly A1. Open for each prime p.'
+    - name: Singularity.T8Reductions.TwoModelsFourAlgClosed
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686. TwoModelsFour p over algebraically closed fields. Open for each prime p.'
+    - name: Singularity.T8Reductions.patchFourAlgClosed_of_fundamentalTheoremInDim
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E8 (Volume 9, Proposition 12.1.7). Fund_4 gives PatchFour p over algebraically closed fields, with the known statements CompleteNormalCompletion and ModelRestriction. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Reductions.twoModelsFourAlgClosed_of_fundamentalTheoremInDim
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Fund_4 gives TwoModelsFour p over algebraically closed fields, with the known statements CompleteNormalCompletion and ModelRestriction.'
+    - name: Singularity.T8Reductions.fundamentalPair_conclusion_of_twoModelsFour_conclusion
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. The converse: for two complete normal models that dominate a common model, the conclusion of TwoModelsFour gives the conclusion of Fund_n, with normal completions.'
+    - name: Singularity.T8Reductions.exists_regular_of_weakLocalUniformization_fundamental
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E3. LU_4^- and Fund_4 give a regular complete normal model that dominates a given complete normal model, with normal completions.'
     - name: Singularity.IsCompleteCase
       kind: definition
       status: proved
