@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T4TaylorBound
+import Singularity.Valuation.T4Assembly
 
 /-!
 # The perturbation inside the completion
@@ -16,7 +17,9 @@ Let `k` be an algebraically closed field of characteristic `p > 0`, let `F` be a
 ## Main results
 
 * `Singularity.T4Perturbation.denseSubfield_monomial_of_infinite_distance`: if `λ = ∞`, that is, `t₁` is a limit of elements of `K₀`, then `K₀` is dense in `F`.
-* `Singularity.T4Perturbation.denseSubfield_adjoin_of_near`: let `e ∈ F` have `v(e) ≤ v(t₁ - c)` for each `c ∈ K₀`, and let `z ∈ F` have `v(z - t₁) < v(e)`. In additive notation, `ν(e) ≥ λ` and `ν(z - t₁) > ν(e)`. Then `k(x, z)` is dense in `F`.
+* `Singularity.T4Perturbation.exists_valuation_sub_lt_of_near`: let `e ∈ F` have `v(e) ≤ v(t₁ - c)` for each `c ∈ K₀`, and let `z ∈ F` have `v(z - t₁) < v(e)`. In additive notation, `ν(e) ≥ λ` and `ν(z - t₁) > ν(e)`. Then `t₁` is a limit of elements of `k(x, z)`.
+* `Singularity.T4Perturbation.denseSubfield_adjoin_of_near`: with the same hypotheses, `k(x, z)` is dense in `F`.
+* `Singularity.T4Perturbation.perturbationInClosure_holds`: the named statement `Singularity.T4Assembly.PerturbationInClosure p` holds for each `p`.
 
 ## The proof
 
@@ -36,7 +39,7 @@ The hypothesis on `z` is stated with an element `e`. The handbook writes `ν(z -
 ## What is not proved
 
 * The file does not prove the algebraic independence of `(z, x)` over `k` (Lemma 3.57.4, first claim).
-* The file does not prove the choice of `z` outside `F^p(x)` (Lemma 3.57.2) or the rest of Theorem 3.57.5. Target T4 is not proved here.
+* The file does not prove the named statements `CompletionPrinciple` and `RationalFieldM` of `Singularity.T4Assembly`. The file `Singularity.Valuation.T4CompletionPrinciple` proves `CompletionPrinciple`. Target T4 is not proved here.
 
 ## References
 
@@ -44,6 +47,8 @@ The hypothesis on `z` is stated with an element `e`. The handbook writes `ν(z -
 -/
 
 open Finset Polynomial IntermediateField
+
+universe u
 
 namespace Singularity
 
@@ -207,13 +212,13 @@ theorem exists_mem_valuation_sub_mul_lt {K₀ C : IntermediateField k F} (hKC : 
     valuation_div_sub_div_mul_lt V.valuation hr0 hs0 hA hB hde⟩
 
 open T4TaylorBound in
-/-- **The perturbation inside the completion** (Volume 9, Lemma 3.57.4 of the handbook, for a perturbation of `t₁`, as in Theorem 3.57.5, Step 5). Let `(x, t₁)` be the data of Target T4. Let `e ∈ F` have `v(e) ≤ v(t₁ - c)` for each `c ∈ K₀ = k(x)`, and let `z ∈ F` have `v(z - t₁) < v(e)`. In additive notation, `ν(e) ≥ λ` and `ν(z - t₁) > ν(e)`, where `λ` is the distance of `t₁` from `K₀`. Then `k(x, z)` is dense in `F`. -/
-theorem denseSubfield_adjoin_of_near (p : ℕ) [Fact p.Prime] [IsAlgClosed k] [CharP k p]
+/-- **The perturbation inside the closure** (Volume 9, Lemma 3.57.3 and Lemma 3.57.4 of the handbook, for a perturbation of `t₁`). Let `(x, t₁)` be the data of Target T4. Let `e ∈ F` have `v(e) ≤ v(t₁ - c)` for each `c ∈ K₀ = k(x)`, and let `z ∈ F` have `v(z - t₁) < v(e)`. In additive notation, `ν(e) ≥ λ` and `ν(z - t₁) > ν(e)`, where `λ` is the distance of `t₁` from `K₀`. Then `t₁` is a limit of elements of `k(x, z)`: for each `y ≠ 0` some `c ∈ k(x, z)` has `v(t₁ - c) < v(y)`. The proof is the Newton iteration in the closure of `k(x, z)`. -/
+theorem exists_valuation_sub_lt_of_near (p : ℕ) [Fact p.Prime] [IsAlgClosed k] [CharP k p]
     (hk : ∀ a : k, algebraMap k F a ∈ V) (hV : ringKrullDim V = 1) {x : Fin m → F} {t₁ : F}
     (hd : IsCompleteOverFirstLevel k V x t₁) {e z : F}
     (he : ∀ c ∈ adjoin k (Set.range x), V.valuation e ≤ V.valuation (t₁ - c))
     (hz : V.valuation (z - t₁) < V.valuation e) :
-    DenseSubfield V.valuation (adjoin k (insert z (Set.range x))).toSubfield := by
+    ∀ y : F, y ≠ 0 → ∃ c ∈ adjoin k (insert z (Set.range x)), V.valuation (t₁ - c) < V.valuation y := by
   classical
   set K₀ := adjoin k (Set.range x) with hK₀
   set E := adjoin k (insert z (Set.range x)) with hE
@@ -296,29 +301,43 @@ theorem denseSubfield_adjoin_of_near (p : ℕ) [Fact p.Prime] [IsAlgClosed k] [C
         _ = (V.valuation q ^ 2 ^ n) ^ 2 * V.valuation e * V.valuation e := by
           rw [mul_pow, pow_two (V.valuation e), mul_assoc]
   -- The element `t₁` is a limit of elements of `E`.
-  have ht₁ : t₁ ∈ C := by
-    refine (mem_closure_iff V E).2 fun y hy => ?_
-    obtain ⟨N, hN⟩ := exists_valuation_pow_lt_of_ringKrullDim_eq_one V hV hq (div_ne_zero hy he0)
-    obtain ⟨u, hu, hle⟩ := hiter N
-    obtain ⟨c, hc, huc⟩ := (mem_closure_iff V E).1 hu y hy
-    refine ⟨c, hc, ?_⟩
-    have h1 : V.valuation (u - t₁) < V.valuation y :=
-      calc V.valuation (u - t₁) ≤ V.valuation q ^ 2 ^ N * V.valuation e := hle
-        _ ≤ V.valuation q ^ N * V.valuation e :=
-          mul_le_mul_left (pow_le_pow_right_of_le_one' hq.le (Nat.lt_two_pow_self (n := N)).le) _
-        _ < V.valuation (y / e) * V.valuation e := mul_lt_mul_of_pos_right hN hve0
-        _ = V.valuation y := by rw [← map_mul, div_mul_cancel₀ _ he0]
-    have h : t₁ - c = (u - c) - (u - t₁) := by ring
-    rw [h]
-    exact V.valuation.map_sub_lt huc h1
-  -- The closure of `E` contains `L`, and `L` is dense.
+  intro y hy
+  obtain ⟨N, hN⟩ := exists_valuation_pow_lt_of_ringKrullDim_eq_one V hV hq (div_ne_zero hy he0)
+  obtain ⟨u, hu, hle⟩ := hiter N
+  obtain ⟨c, hc, huc⟩ := (mem_closure_iff V E).1 hu y hy
+  refine ⟨c, hc, ?_⟩
+  have h1 : V.valuation (u - t₁) < V.valuation y :=
+    calc V.valuation (u - t₁) ≤ V.valuation q ^ 2 ^ N * V.valuation e := hle
+      _ ≤ V.valuation q ^ N * V.valuation e :=
+        mul_le_mul_left (pow_le_pow_right_of_le_one' hq.le (Nat.lt_two_pow_self (n := N)).le) _
+      _ < V.valuation (y / e) * V.valuation e := mul_lt_mul_of_pos_right hN hve0
+      _ = V.valuation y := by rw [← map_mul, div_mul_cancel₀ _ he0]
+  have h : t₁ - c = (u - c) - (u - t₁) := by ring
+  rw [h]
+  exact V.valuation.map_sub_lt huc h1
+
+/-- **The perturbation inside the completion** (Volume 9, Lemma 3.57.4 of the handbook, for a perturbation of `t₁`, as in Theorem 3.57.5, Step 5). Let `(x, t₁)` be the data of Target T4. Let `e ∈ F` have `v(e) ≤ v(t₁ - c)` for each `c ∈ K₀ = k(x)`, and let `z ∈ F` have `v(z - t₁) < v(e)`. Then `k(x, z)` is dense in `F`. The closure of `k(x, z)` contains `t₁` (`exists_valuation_sub_lt_of_near`) and `x`, so it contains `L = k(x, t₁)`, and `L` is dense in `F`. -/
+theorem denseSubfield_adjoin_of_near (p : ℕ) [Fact p.Prime] [IsAlgClosed k] [CharP k p]
+    (hk : ∀ a : k, algebraMap k F a ∈ V) (hV : ringKrullDim V = 1) {x : Fin m → F} {t₁ : F}
+    (hd : IsCompleteOverFirstLevel k V x t₁) {e z : F}
+    (he : ∀ c ∈ adjoin k (Set.range x), V.valuation e ≤ V.valuation (t₁ - c))
+    (hz : V.valuation (z - t₁) < V.valuation e) :
+    DenseSubfield V.valuation (adjoin k (insert z (Set.range x))).toSubfield := by
   refine denseSubfield_of_le_closure V hd.2.2 ?_
   rw [adjoin_le_iff]
   rintro s (rfl | ⟨i, rfl⟩)
-  · exact ht₁
-  · exact hKC (subset_adjoin k _ ⟨i, rfl⟩)
+  · exact (mem_closure_iff V _).2 (exists_valuation_sub_lt_of_near V p hk hV hd he hz)
+  · exact le_closure V _ (subset_adjoin k _ (Set.mem_insert_of_mem _ ⟨i, rfl⟩))
 
 end Field
+
+/-! ### The named statement of the assembly -/
+
+/-- **The named statement `PerturbationInClosure` holds** (Volume 9, Lemma 3.57.3 and Lemma 3.57.4 of the handbook). This is `exists_valuation_sub_lt_of_near` with `e = y₀`. The hypothesis that `F` is a function field is not used. -/
+theorem perturbationInClosure_holds (p : ℕ) : T4Assembly.PerturbationInClosure.{u} p := by
+  intro hp k F _ _ _ _ _ _ V hk hV m x t₁ hd y₀ _ he z hz
+  have := Fact.mk hp
+  exact exists_valuation_sub_lt_of_near V p hk hV hd he hz
 
 end T4Perturbation
 

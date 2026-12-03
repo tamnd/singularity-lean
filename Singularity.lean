@@ -551,11 +551,11 @@ import Singularity.Valuation.T2SupportChoice
 import Singularity.Valuation.T9Rules
 import Singularity.Valuation.T9Steps
 import Singularity.Valuation.T9Assembly
-import Singularity.Valuation.T4TaylorBound
-import Singularity.Valuation.T4Perturbation
 import Singularity.Valuation.OpenCaseRankOne
 import Singularity.Valuation.T4PBasis
 import Singularity.Valuation.T4Assembly
+import Singularity.Valuation.T4TaylorBound
+import Singularity.Valuation.T4Perturbation
 import Singularity.Valuation.T4RationalField
 import Singularity.Valuation.T6Coarsening
 import Singularity.Valuation.PolynomialState
