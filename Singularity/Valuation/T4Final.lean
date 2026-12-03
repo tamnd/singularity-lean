@@ -8,11 +8,12 @@ import Singularity.Valuation.T4Perturbation
 import Singularity.Valuation.T4RationalField
 import Singularity.Valuation.T4HenselianRational
 import Singularity.Valuation.T1PropertyM
+import Singularity.Valuation.T4ClosureForm
 
 /-!
 # Target T4 with no hypothesis
 
-This file is Level 7 of the Lean work on Target T4 of the milestone S12 (issue #676), the complete case over the first level. It proves boxes A1, A2 and A5 of the issue. Let `k` be an algebraically closed field of characteristic `p`, let `F` be a function field over `k`, and let `V` be a valuation of `F/k` of rank one. Let `x ∈ F ^ m` and `t₁ ∈ F` satisfy the hypotheses of Target T4 (`Singularity.IsCompleteOverFirstLevel k V x t₁`). Then `F` has the property M, `V` has local uniformization, and `F` is henselian rational. The Lean statements are in `Singularity/Valuation/TranscendenceDefectTwo.lean` and `Singularity/Valuation/T4Assembly.lean`.
+This file is Level 7 of the Lean work on Target T4 of the milestone S12 (issue #676), the complete case over the first level. It proves boxes A1, A2, A4 and A5 of the issue. Let `k` be an algebraically closed field of characteristic `p`, let `F` be a function field over `k`, and let `V` be a valuation of `F/k` of rank one. Let `x ∈ F ^ m` and `t₁ ∈ F` satisfy the hypotheses of Target T4 (`Singularity.IsCompleteOverFirstLevel k V x t₁`). Then `F` has the property M, `V` has local uniformization, and `F` is henselian rational. The Lean statements are in `Singularity/Valuation/TranscendenceDefectTwo.lean` and `Singularity/Valuation/T4Assembly.lean`.
 
 ## Main results
 
@@ -21,6 +22,7 @@ This file is Level 7 of the Lean work on Target T4 of the milestone S12 (issue #
 * `Singularity.T4Final.propertyMCompleteFirstLevel_holds`: Target T4 with the conclusion M (Volume 9, Theorem 3.57.5 of the handbook).
 * `Singularity.T4Final.localUniformizationCompleteFirstLevel_holds`: Target T4 with the conclusion local uniformization (Volume 9, Corollary 3.57.6 of the handbook).
 * `Singularity.T4Final.henselianRationalCompleteFirstLevel_holds`: Target T4 with the conclusion henselian rationality (Volume 9, Theorem 3.57.5, the first part).
+* `Singularity.T4Final.propertyMCompleteFirstLevelClosure_holds`, `Singularity.T4Final.localUniformizationCompleteFirstLevelClosure_holds` and `Singularity.T4Final.henselianRationalCompleteFirstLevelClosure_holds`: Target T4 in the closure form, with `t₁` in a valued field `Ω` over `F` (Volume 9, Theorem 8.1.2 of the handbook, box A4 of the issue).
 * `Singularity.T4Final.propertyM_dimFour` and `Singularity.T4Final.localUniformization_dimFour`: Target T4 in transcendence degree 4 (box A5 of the issue).
 
 ## The proof
@@ -35,7 +37,7 @@ This file only puts merged results together.
 
 ## The scope of the result
 
-* The Lean statement takes `t₁ ∈ F`. The handbook takes `t₁` in the completion of `F`. The Lean statement is the case `t₁ ∈ F` of the handbook statement. The form with `t₁` in the completion is box A4 of the issue, and this file does not prove it.
+* The statements of `Singularity/Valuation/TranscendenceDefectTwo.lean` take `t₁ ∈ F`. The handbook takes `t₁` in the completion of `F`. The closure form of `Singularity/Valuation/T4ClosureForm.lean` takes `t₁` in a valued field `Ω` over `F`, with `F` in the closure of `k(x, t₁)`. This covers the handbook statement. This file proves both forms.
 * Target T4 is one case of local uniformization in characteristic `p`. Local uniformization in characteristic `p` in dimension 4 or more in general is not proved here. Resolution of singularities in characteristic `p` in dimension 4 or more is not proved here.
 * `#print axioms` of the main theorems shows only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -95,6 +97,22 @@ theorem localUniformization_dimFour (p : ℕ) (hp : p.Prime) (k F : Type u) [Fie
     HasLocalUniformization k V :=
   localUniformizationCompleteFirstLevel_holds p hp k F hF V hk hV m s x t₁ hm hs
     (by rw [hms]; exact_mod_cast htr) hd
+
+/-- **Target T4 in the closure form, the property M** (Volume 9, Theorem 8.1.2 of the handbook, box A4 of the issue). The element `t₁` lies in a valued field `Ω` over `F`, and `F` lies in the closure of `k(x, t₁)`. Then `F` has the property M. -/
+theorem propertyMCompleteFirstLevelClosure_holds (p : ℕ) :
+    T4ClosureForm.PropertyMCompleteFirstLevelClosure.{u} p :=
+  T4ClosureForm.propertyMCompleteFirstLevelClosure_of_rationalFieldM (rationalFieldM_holds p)
+
+/-- **Target T4 in the closure form, local uniformization** (Volume 9, Corollary 8.1.3 of the handbook, box A4 of the issue). The hypotheses are those of `Singularity.T4Final.propertyMCompleteFirstLevelClosure_holds`. The conclusion is that `V` has local uniformization. -/
+theorem localUniformizationCompleteFirstLevelClosure_holds (p : ℕ) :
+    T4ClosureForm.LocalUniformizationCompleteFirstLevelClosure.{u} p :=
+  T4ClosureForm.localUniformizationCompleteFirstLevelClosure_of_rationalFieldM
+    (rationalFieldM_holds p)
+
+/-- **Target T4 in the closure form, the henselian rationality** (Volume 9, Theorem 8.1.2 of the handbook, box A4 of the issue). This is `Singularity.T4ClosureForm.henselianRationalCompleteFirstLevelClosure_holds`. -/
+theorem henselianRationalCompleteFirstLevelClosure_holds (p : ℕ) :
+    T4ClosureForm.HenselianRationalCompleteFirstLevelClosure.{u} p :=
+  T4ClosureForm.henselianRationalCompleteFirstLevelClosure_holds p
 
 end T4Final
 
