@@ -12974,6 +12974,46 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Remark 7.2.20 (Remark 6.8.15) of the handbook. If [F : F^p] = p ^ (m + 1) and some element of F is a p-th power in the completion but not in F, then d is at most m."
+    - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.7.6, part 4 (Lemma 6.13.2, part 4), of the handbook, the first step. In characteristic p, D^p (a b) = a D^p b + D^p a b for a derivation D."
+    - name: Singularity.T3StepRankOne.powChar
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.7.6, part 4 (Lemma 6.13.2, part 4), of the handbook. In characteristic p, the p-th power D^p of a derivation D is a derivation."
+    - name: Singularity.T3StepRankOne.apply_eq_zero_of_pow_eq_mul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.7.6, part 5 (Lemma 6.13.2, part 5), of the handbook. If D is a nonzero derivation of a domain and D^n = κ D, then D κ = 0."
+    - name: Singularity.T3StepRankOne.finrank_adjoin
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 6.13 of the handbook, the proof of fact (P5). If c is not a p-th power, then [F^p(c) : F^p] = p."
+    - name: Singularity.T3StepRankOne.pthPowerAdjoin_eq_of_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 6.13, fact (P5), restated in Section 7.7, of the handbook. If c is not a p-th power and c' in F^p(c) is not a p-th power, then F^p(c') = F^p(c)."
+    - name: Singularity.T3StepRankOne.apply_eq_zero_iff_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.7.6, part 3 (Lemma 6.13.2, part 3), and Lemma 6.12.15, part 1, for m = 1, of the handbook. If [F : F^p] = p ^ 2, c is not a p-th power and D is a nonzero derivation with D c = 0, then the kernel of D is F^p(c)."
+    - name: Singularity.T3StepRankOne.exists_eq_mul_of_apply_eq_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.7.6, part 2 (Lemma 6.13.2, part 2), of the handbook, over the field. If [F : F^p] = p ^ 2, c is not a p-th power, D is nonzero and D c = D' c = 0, then D' = κ D for some κ in F."
+    - name: Singularity.T3StepRankOne.exists_pow_eq_mul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.7.6, parts 4 and 5 (Lemma 6.13.2, parts 4 and 5), of the handbook, over the field. If [F : F^p] = p ^ 2, c is not a p-th power, D is nonzero and D c = 0, then D^p = κ D with D κ = 0."
+    - name: Singularity.T3StepRankOne.isGoodElement_iff_of_derivation
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.7 of the handbook, the main idea before Lemma 7.7.5. If [F : F^p] = p ^ 2 and a nonzero derivation kills c and y, which are not p-th powers, then c is good if and only if y is good."
+    - name: Singularity.T3StepRankOne.isGoodElement_of_derivation_coordinate
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.7.7, part 1 (Theorem 6.13.3, part 1), of the handbook, the last claim, over the field. If [F : F^p] = p ^ 2 and a nonzero derivation kills c and an entry of a rational coordinate system that is not a p-th power, then c is good."
     - name: Singularity.WeakPatching
       kind: definition
       status: proved
