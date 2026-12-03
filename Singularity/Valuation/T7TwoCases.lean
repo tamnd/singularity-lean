@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
+import Mathlib.GroupTheory.ArchimedeanDensely
 import Singularity.Threefold.InseparableStep.PurelyInseparableStepStatement
 import Singularity.Valuation.Extension.Defect
 import Singularity.Valuation.T1HenselizationDense
@@ -67,7 +68,7 @@ theorem hasBestPthPowerApproximation_comap_iff (p : ℕ) (V : ValuationSubring �
       ∃ h : F, ∀ h' : F, V.valuation (φ a - φ h ^ p) ≤ V.valuation (φ a - φ h' ^ p) := by
   unfold HasBestPthPowerApproximation
   refine exists_congr fun h => forall_congr' fun h' => ?_
-  rw [T1DescentAssembly.valuation_le_iff_of_comap_eq rfl, map_sub, map_sub, map_pow, map_pow]
+  rw [T1DescentAssembly.valuation_le_iff_of_comap_eq rfl, φ.map_sub, φ.map_sub, φ.map_pow, φ.map_pow]
 
 /-- **Case R for a subfield.** Let `K` be a subfield of `Ω` and `a ∈ K`. Then `a` is in case R for the restriction of `V` to `K` if and only if there is `h ∈ K` with `v(a - h ^ p) ≤ v(a - h' ^ p)` for each `h' ∈ K`. -/
 theorem hasBestPthPowerApproximation_subtype_iff {p : ℕ} {V : ValuationSubring Ω}
@@ -101,7 +102,8 @@ theorem isIntegral_of_pow_eq (ha : a ∈ K) (hθ : θ ^ p = a) : IsIntegral K θ
 /-- Each element of `K(θ)` lies in `K[θ]`, if `θ ^ p ∈ K`. -/
 theorem mem_algebra_adjoin_of_pow_eq (ha : a ∈ K) (hθ : θ ^ p = a) {y : Ω}
     (hy : y ∈ IntermediateField.adjoin K {θ}) : y ∈ Algebra.adjoin K {θ} := by
-  rw [← IntermediateField.adjoin_simple_toSubalgebra_of_integral (isIntegral_of_pow_eq ha hθ)]
+  rw [← IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic
+    (isIntegral_of_pow_eq ha hθ).isAlgebraic]
   exact hy
 
 /-- **The degree of the step** (Lemma 11.3.1, part 1). If `θ ^ p = a ∈ K` and `a` is not a `p`-th power in `K`, then `[K(θ) : K] = p`. -/
@@ -128,6 +130,7 @@ section CaseD
 variable {Ω : Type*} [Field Ω] {V : ValuationSubring Ω} {p : ℕ} [Fact p.Prime] [CharP Ω p]
   {K : Subfield Ω} {a θ : Ω}
 
+omit [Fact p.Prime] [CharP Ω p] in
 /-- In case D the element `a` is not a `p`-th power in `K`. -/
 theorem pow_ne_of_not_hasBestPthPowerApproximation (ha : a ∈ K)
     (hD : ¬ HasBestPthPowerApproximation p (V.comap K.subtype) ⟨a, ha⟩) :
@@ -269,7 +272,9 @@ theorem ramificationIndex_adjoin_eq_of_hasBestPthPowerApproximation
       simp [T, toMul_nsmul, hpow]
     · rw [Ne, QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf]
       rintro ⟨x, hx, hxT⟩
-      exact hnot ⟨x, hx⟩ (by simpa [T] using hxT.symm)
+      refine hnot ⟨x, hx⟩ ?_
+      show V.valuation (θ - h) = V.valuation x
+      simpa [T] using hxT.symm
   have hdvd : p ∣ Valuation.ramificationIndex V K L := by
     rw [Valuation.ramificationIndex, AddSubgroup.relIndex, AddSubgroup.index, ← hq]
     exact addOrderOf_dvd_natCard q
@@ -287,8 +292,8 @@ theorem ramificationIndex_adjoin_eq_of_hasBestPthPowerApproximation
   rw [he] at hineq
   have h1 : Valuation.residueDegree V K L ≤ 1 := by
     by_contra hlt
-    push_neg at hlt
-    have := Nat.mul_lt_mul_of_pos_left hlt hp.pos
+    have h2 := Nat.mul_le_mul_left p (show 2 ≤ Valuation.residueDegree V K L by omega)
+    have := hp.pos
     omega
   omega
 
@@ -386,13 +391,14 @@ theorem mem_of_mem_henselization_of_pow_mem (W : ValuationSubring Ω) (F : Inter
   rw [← hc]
   exact c.2
 
-variable [IsAlgClosed Ω] (W : ValuationSubring Ω) [MulArchimedean W.ValueGroup]
-  (F : IntermediateField k Ω) {a : Ω}
+variable [IsAlgClosed Ω] (W : ValuationSubring Ω) (F : IntermediateField k Ω) {a : Ω}
 
 /-- The field `F` is in its henselization. -/
 theorem toSubfield_le_henselization :
     F.toSubfield ≤ (henselization W.valuation F).toSubfield :=
   (isHenselizationIn_henselization W.valuation F).le
+
+variable [MulArchimedean W.ValueGroup]
 
 /-- **B2.4: case D passes to the henselization** (Volume 9, Lemma 2.8.7, Steps 1 to 3). Let `Ω` be algebraically closed, let the value group of `W` be archimedean, and let `F^h` be the henselization of the intermediate field `F` of `Ω/k`. If `a ∈ F` is in case D over `F`, then `a` is in case D over `F^h`: the set `{v(a - g ^ p) : g ∈ F^h}` has no largest element in additive notation. -/
 theorem not_hasBestPthPowerApproximation_henselization (ha : a ∈ F)
@@ -443,11 +449,12 @@ theorem defect_henselization_adjoin_eq (ha : a ∈ F)
       Valuation.defect W (henselization W.valuation F).toSubfield
         (IntermediateField.adjoin (henselization W.valuation F).toSubfield {θ}).toSubfield = p := by
   have hDh := not_hasBestPthPowerApproximation_henselization W F ha hD
-  have hpow := pow_ne_of_not_hasBestPthPowerApproximation _ hDh
-  exact ⟨hpow, relfinrank_adjoin_eq_of_pow_eq _ hθ hpow,
-    ramificationIndex_adjoin_eq_one_of_not_hasBestPthPowerApproximation _ hθ hDh,
-    residueDegree_adjoin_eq_one_of_not_hasBestPthPowerApproximation _ hθ hDh,
-    defect_adjoin_eq_of_not_hasBestPthPowerApproximation _ hθ hDh⟩
+  have ha' := toSubfield_le_henselization W F ha
+  have hpow := pow_ne_of_not_hasBestPthPowerApproximation ha' hDh
+  exact ⟨hpow, relfinrank_adjoin_eq_of_pow_eq ha' hθ hpow,
+    ramificationIndex_adjoin_eq_one_of_not_hasBestPthPowerApproximation ha' hθ hDh,
+    residueDegree_adjoin_eq_one_of_not_hasBestPthPowerApproximation ha' hθ hDh,
+    defect_adjoin_eq_of_not_hasBestPthPowerApproximation ha' hθ hDh⟩
 
 end Henselization
 
