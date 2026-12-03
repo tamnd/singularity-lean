@@ -548,3 +548,5 @@ import Singularity.Valuation.T2CompleteChoice
 import Singularity.Valuation.T2ChainExists
 import Singularity.Valuation.T2SupportChoice
 import Singularity.Valuation.OpenCaseRankOne
+import Singularity.Valuation.T4PBasis
+import Singularity.Valuation.T4Assembly
