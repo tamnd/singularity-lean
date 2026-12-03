@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.5.3 - 2026-12-03
+
 ### Added
 
 - Prove box B4 of Target T6 (issue #687) in `Singularity/Valuation/T6Gluing.lean`: Volume 9, Lemma 3.43.5 of the handbook, the gluing lemma, with the valuation and the blowup chart. Let `V ⊆ V₁` be valuation rings of `K`, and let `A ⊆ V` be an affine model with centers `𝔭` of `V` and `q` of `V₁`. If `A_q` is regular and `A_𝔭/q A_𝔭` is regular, then the chart `A' = A[y_1/a, ..., y_r/a]` is an affine model in `V`, the local ring of `A'` at the center of `V` is regular, and the local ring of `A'` at the center of `V₁` is isomorphic to `A_q` (`T6Gluing.exists_isRegularLocalRing_of_gluing`). Step 1 is `T6Gluing.valuation_div_lt_one`, and Step 5 is `T6Gluing.bijective_localRingHom_of_forall_exists`. Steps 2 to 4 use `Singularity.Algebra.isRegularLocalRing_of_gluing_span`. `T6Gluing.hasRegularCenter_of_gluing` gives the regular center for Step (iii) of the proof of Proposition 3.43.8 (box B5). Proposition 3.43.8 itself is not proved here.
