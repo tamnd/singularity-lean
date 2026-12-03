@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T1PropertyM
-import Singularity.Valuation.T3RationalExchange
+import Singularity.Valuation.T3RationalDense
 import Singularity.Valuation.T3StepCriterion
 import Singularity.Valuation.T3InseparableBase
 import Singularity.Valuation.T4RationalField
@@ -478,24 +478,6 @@ section Step
 variable {p : ℕ} {k F : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
   {v : Valuation F ℝ≥0}
 
-/-- **Sequential completeness gives completeness.** Let `v` be a valuation of rank one with values in `ℝ≥0`. If each Cauchy sequence for `v` has a limit, then `F` is complete for the uniform structure of `v`. -/
-theorem completeSpace_of_isSequentiallyComplete [Valued F ℝ≥0]
-    [(Valued.v : Valuation F ℝ≥0).IsNontrivial] (h : IsSequentiallyComplete (Valued.v : Valuation F ℝ≥0)) : CompleteSpace F := by
-  let := T3CompletionDegree.rankOne (Valued.v : Valuation F ℝ≥0)
-  let := Valued.toNormedField F ℝ≥0
-  refine Metric.complete_of_cauchySeq_tendsto fun a ha => ?_
-  obtain ⟨x, hx⟩ := h a fun ε hε => by
-    obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.mp ha (ε : ℝ) (by exact_mod_cast hε)
-    refine ⟨N, fun i j hi hj => ?_⟩
-    have h' := hN i hi j hj
-    rw [dist_eq_norm, T3CompletionDegree.norm_eq] at h'
-    exact_mod_cast h'
-  refine ⟨x, Metric.tendsto_atTop.mpr fun ε hε => ?_⟩
-  obtain ⟨N, hN⟩ := hx (Real.toNNReal ε) (Real.toNNReal_pos.mpr hε)
-  refine ⟨N, fun n hn => ?_⟩
-  rw [dist_eq_norm, T3CompletionDegree.norm_eq]
-  exact Real.lt_toNNReal_iff_coe_lt.mp (hN n hn)
-
 /-- **(UP_m) when the value group is finitely generated** (Volume 9, Proposition 6.12.1, part 2, of the handbook, the case `Γ ≅ ℤ ^ m`). Let `F` be a rational complete field of rational rank `m` in the analytic regime, and let the value group of `v` be finitely generated. Then each element of `F` that is not a `p`-th power is good. By Lemma 7.4.10 (Lemma 6.11.9) an automorphism of the valued field maps `s` into `k(ζ)`, and `isGoodElement_of_mem_adjoin` applies. -/
 theorem stepByPthRootStatement_of_finite [hp : Fact p.Prime] {m : ℕ}
     (hfin : Module.Finite ℤ (Additive v.valuationSubring.ValueGroupˣ)) :
@@ -505,7 +487,7 @@ theorem stepByPthRootStatement_of_finite [hp : Fact p.Prime] {m : ℕ}
   have : CharP F p := charP_of_injective_algebraMap (algebraMap k F).injective p
   letI : Valued F ℝ≥0 := Valued.mk' v
   have : (Valued.v : Valuation F ℝ≥0).IsNontrivial := ⟨⟨x₀, hx₀0, hx₀1⟩⟩
-  have : CompleteSpace F := completeSpace_of_isSequentiallyComplete hcomp
+  have : CompleteSpace F := T3RationalDense.completeSpace_of_isSequentiallyComplete hcomp
   -- `m ≥ 1`, since the valuation is not trivial
   have hm : 0 < m := by
     rcases Nat.eq_zero_or_pos m with h0 | h0
