@@ -14382,6 +14382,46 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.22, part 3 (Proposition 6.9.12, part 3), of the handbook, the last claim. If HR(F) holds with (y, t), then HR(F^{p^n}(y)) holds with (y, t ^ p ^ n) for each n."
+    - name: Singularity.T3QuotedInputs.IsLimit
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook, the closure of a subfield of Omega. The element y is a limit of elements of A: for each z != 0 some a in A has v(y - a) < v(z)."
+    - name: Singularity.T3QuotedInputs.IsClosedField
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. A subfield of Omega that contains each limit of its elements."
+    - name: Singularity.T3QuotedInputs.IsSeqComplete
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. Each Cauchy sequence of Omega has a limit."
+    - name: Singularity.T3QuotedInputs.isLimit_of_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. Each element of A is a limit of elements of A."
+    - name: Singularity.T3QuotedInputs.IsLimit.mono
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. A limit of elements of A is a limit of elements of each larger set."
+    - name: Singularity.T3QuotedInputs.TemkinSplitDisc
+      kind: statement
+      status: open
+      note: "Volume 9, Theorem 7.4.13 (Theorem 6.9.2, [Tem13, Theorem 3.2.6]) of the handbook with the facts (A1) to (A6), in the field form of Steps 1 and 3 of the proof of Proposition 7.4.15. A named statement, not proved."
+    - name: Singularity.T3QuotedInputs.KnafKuhlmannTrivialBase
+      kind: statement
+      status: open
+      note: "Volume 9, Theorem 7.4.14 (Theorem 6.9.4, [KK05, Theorem 3.4]) of the handbook over a trivially valued algebraically closed base, in the form of the proof of Lemma 7.4.17. A named statement, not proved."
+    - name: Singularity.T3QuotedInputs.IsAnalyticBound
+      kind: definition
+      status: proved
+      note: "Volume 9, Definition 3.52.3 with Lemma 3.52.4 of the handbook. The values of c are a bound for (zeta, nu): the Taylor map has coefficients with v(coeff) * prod v(c_i)^alpha_i <= v(g)."
+    - name: Singularity.T3QuotedInputs.PerturbationOfGenerators
+      kind: statement
+      status: open
+      note: "Volume 9, Theorem 3.52.6 of the handbook, the perturbation of generators. A named statement, not proved."
+    - name: Singularity.T3QuotedInputs.T3SplitDiscHypotheses
+      kind: statement
+      status: open
+      note: "Volume 9, Section 7.4 (Section 6.9) of the handbook. The three quoted inputs of the split disc, Theorems 7.4.13, 7.4.14 and 3.52.6, as named fields."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved

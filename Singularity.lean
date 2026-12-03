@@ -481,6 +481,7 @@ import Singularity.Valuation.T3SeparableTower
 import Singularity.Valuation.T3AxSenTate
 import Singularity.Valuation.T3ClosurePDegree
 import Singularity.Valuation.T3FrobeniusLink
+import Singularity.Valuation.T3QuotedInputs
 import Singularity.Valuation.T3StepCriterion
 import Singularity.Valuation.T3StepFiniteGeneration
 import Singularity.Valuation.T3StepRankOneDerivation
