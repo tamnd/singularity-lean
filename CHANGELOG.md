@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.5.4 - 2026-12-03
+
 ### Added
 
 - Assemble Target T0 of the milestone S17 (issue #702) from named statements, in `Singularity/Valuation/T0Statements.lean`, `Singularity/Valuation/T0Induction.lean` and `Singularity/Valuation/T0Assembly.lean` (boxes A1, A3, A4, B0, B1, B2 and B6). `T0Assembly.resolutionDimFourCharP_of_kernels` proves `ResolutionDimFourCharP` from the structure `T0Statements.T0KernelsFour` with no other hypothesis, and `T0Assembly.resolutionInDim_of_kernels` proves `ResolutionInDim p n` from `T0Statements.T0KernelsInDim p n` for each $n$. Each field of the structures is cited, a target with its milestone, or an open kernel. `T0Statements.t0KernelsFour_iff` shows that `T0KernelsFour` is the two layers `LocalUniformizationFour` and `resolution_of_localUniformization_four` with the cited theorems in transcendence degree 2 and 3. `T0Statements.PatchInDim p n` is the patching statement in dimension $n$. `T0Induction.localUniformizationInDim_le_of_cells` gives local uniformization in each transcendence degree $m \le n$ by strong induction on $m$. The consequences are the regular alterations and the core problem P1 in dimension 4. The kernels K2, K3, G and P are open, so T0 with no hypothesis is not proved.
