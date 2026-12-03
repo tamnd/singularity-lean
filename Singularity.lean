@@ -278,20 +278,12 @@ import Singularity.Valuation.KeyPolynomial
 import Singularity.Valuation.MixedRadixValue
 import Singularity.Valuation.MixedRadixBasis
 import Singularity.Valuation.LocalUniformizationCurves
-import Singularity.Valuation.LocalUniformizationDivisorial
+import Singularity.Valuation.Uniformization
 import Singularity.Valuation.LatticeLemma
 import Singularity.Valuation.LatticeLemmaOrdered
 import Singularity.Valuation.LocalUniformizationMonomial
-import Singularity.Valuation.MonomialGroundField
-import Singularity.Valuation.PerronStep
-import Singularity.Valuation.PerronAlgorithm
-import Singularity.Valuation.PerronCoordinates
-import Singularity.Valuation.PerronMatrix
-import Singularity.Valuation.UniformizationCores
-import Singularity.Valuation.PerronMonomial
 import Singularity.Valuation.MonomialValuationConstruction
 import Singularity.Valuation.LexMonomialValuation
-import Singularity.Valuation.MonomialNegativeWeights
 import Singularity.Valuation.LocalUniformizationTrdegTwo
 import Singularity.Valuation.DegreePSteps
 import Singularity.Valuation.InseparableStepEquation
@@ -325,7 +317,6 @@ import Singularity.Valuation.T1ZeroDistanceData
 import Singularity.Valuation.EtaleRegular
 import Singularity.Valuation.EtaleGenerator
 import Singularity.Valuation.EtaleGeneratorExistence
-import Singularity.Valuation.MonomialFiniteExtension
 import Singularity.Valuation.DegreePTowers
 import Singularity.Valuation.T1TowerPGroup
 import Singularity.Valuation.T1DescentGrading
@@ -474,7 +465,6 @@ import Singularity.Valuation.OpenCaseResidueAlgebraic
 import Singularity.Valuation.MonomialInseparableStepProof
 import Singularity.Valuation.FrobeniusDescentAllFields
 import Singularity.Valuation.OpenCaseNonAbhyankar
-import Singularity.Valuation.LocalUniformizationTrdegTwoHard
 import Singularity.Valuation.DefectOneFinitelyGenerated
 import Singularity.Valuation.TameCorankOne
 import Singularity.Valuation.PurelyInseparableStepStatement
