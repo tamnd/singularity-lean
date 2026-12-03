@@ -17,7 +17,7 @@ import Mathlib.Tactic.LinearCombination
 
 This file proves two facts of Volume 4, Chapter 3 of the handbook (the embedded resolution of a curve on a surface) on the local rings of the chart `B = R[𝔪/x]` of the blowup of a regular local ring `R` of dimension `2` at its closed point. The first fact is Lemma 3.1.7, part 4: the strict transform of a curve of order `m` has order at most `m` at each point of the exceptional curve `E`. The second fact is Step 3 of the proof of Theorem 3.1.8: the contact of two components goes down by `1`.
 
-Let `𝔪 = (x, y)` and let `Q` be a prime of `B` with `x ∈ Q`, that is, a point of `E` in the chart of `x`. Let `C = B_Q` be the local ring at `Q`. The ring `B` is the ring `Singularity.idealChart (maximalIdeal R) x` of the chart `Spec R[𝔪/x]` of the blowup scheme.
+Let `𝔪 = (x, y)` and let `Q` be a prime of `B` with `x ∈ Q`, that is, a point of `E` in the chart of `x`. Let `C = B_Q` be the local ring at `Q`. The theorems on the contact hold for every localization `C` of `B` at `Q`. The ring `B` is the ring `Singularity.idealChart (maximalIdeal R) x` of the chart `Spec R[𝔪/x]` of the blowup scheme.
 
 ## Main results
 
@@ -117,13 +117,6 @@ theorem algebraMap_notMem_maximalIdeal_pow_of_totalDegree_le {B : Type*} [CommRi
 end Degree
 
 variable {R : Type u} [CommRing R]
-
-/-- The local ring `B_Q` of the chart `B = R[𝔪/x]` at a prime `Q` is a commutative ring. Instance search does not find this instance when it forms a quotient of `B_Q`, so this file adds it as a local instance. -/
-noncomputable def commRingLocalizationAtPrimeBlowupChart [IsLocalRing R] (x : R)
-    (Q : Ideal (blowupChart R x)) [Q.IsPrime] : CommRing (Localization.AtPrime Q) :=
-  inferInstance
-
-attribute [local instance] commRingLocalizationAtPrimeBlowupChart
 
 /-! ### Strict transforms in the chart -/
 
@@ -271,14 +264,16 @@ private theorem mul_sub_eq_of_unit_aux {A : Type*} [CommRing A] {a c s t r r' α
     (α - β * (r * ρ)) * t = s * (r * ρ - c) := by
   linear_combination hα - (r * ρ) * hβ + hc - r * hρ
 
-/-- Let `𝔪 = (x, y)`, `t = y/x`, and let `Q` be a prime of `B = R[𝔪/x]` with `x, t ∈ Q`. Then the map `R → B_Q/(t)` is surjective. -/
+/-- Let `𝔪 = (x, y)`, `t = y/x`, and let `Q` be a prime of `B = R[𝔪/x]` with `x, t ∈ Q`, and let `C` be a localization of `B` at `Q`. Then the map `R → C/(t)` is surjective. -/
 theorem algebraMap_quotient_span_atPrime_surjective {x y : R}
     (hg : maximalIdeal R = span (Set.range (Fin.cons x (fun _ : Fin 1 => y) : Fin (1 + 1) → R)))
     (hy : y ∈ maximalIdeal R) (Q : Ideal (blowupChart R x)) [Q.IsPrime]
+    (C : Type*) [CommRing C] [Algebra (blowupChart R x) C]
+    [IsLocalization.AtPrime C Q] [Algebra R C] [IsScalarTower R (blowupChart R x) C]
     (hxQ : algebraMap R (blowupChart R x) x ∈ Q)
     (htQ : (⟨_, div_mem_blowupChart hy⟩ : blowupChart R x) ∈ Q) :
-    Function.Surjective (algebraMap R (Localization.AtPrime Q ⧸
-      span {(algebraMap (blowupChart R x) (Localization.AtPrime Q)
+    Function.Surjective (algebraMap R (C ⧸
+      span {(algebraMap (blowupChart R x) C
         ⟨_, div_mem_blowupChart hy⟩)})) := by
   have hS := algebraMap_quotient_span_div_surjective hg hy
   intro w
@@ -293,30 +288,32 @@ theorem algebraMap_quotient_span_atPrime_surjective {x y : R}
   obtain ⟨ρ, hρ⟩ := hr'.exists_right_inv
   refine ⟨r * ρ, ?_⟩
   rw [← Ideal.Quotient.mk_algebraMap, Ideal.Quotient.eq,
-    ← Ideal.unit_mul_mem_iff_mem _ (IsLocalization.map_units (Localization.AtPrime Q) s),
-    IsScalarTower.algebraMap_apply R (blowupChart R x) (Localization.AtPrime Q)]
-  refine Ideal.mem_span_singleton'.mpr ⟨algebraMap (blowupChart R x) (Localization.AtPrime Q)
+    ← Ideal.unit_mul_mem_iff_mem _ (IsLocalization.map_units C s),
+    IsScalarTower.algebraMap_apply R (blowupChart R x) C]
+  refine Ideal.mem_span_singleton'.mpr ⟨algebraMap (blowupChart R x) C
     (α - β * algebraMap R (blowupChart R x) (r * ρ)), ?_⟩
-  have hα' := congrArg (algebraMap (blowupChart R x) (Localization.AtPrime Q)) hα
-  have hβ' := congrArg (algebraMap (blowupChart R x) (Localization.AtPrime Q)) hβ
+  have hα' := congrArg (algebraMap (blowupChart R x) C) hα
+  have hβ' := congrArg (algebraMap (blowupChart R x) C) hβ
   rw [map_mul, map_sub] at hα' hβ'
-  have hρ' : algebraMap (blowupChart R x) (Localization.AtPrime Q)
+  have hρ' : algebraMap (blowupChart R x) C
       (algebraMap R (blowupChart R x) r') *
-      algebraMap (blowupChart R x) (Localization.AtPrime Q)
+      algebraMap (blowupChart R x) C
         (algebraMap R (blowupChart R x) ρ) = 1 := by
     rw [← map_mul, ← map_mul, hρ, map_one, map_one]
   simp only [map_sub, map_mul]
   exact mul_sub_eq_of_unit_aux hc hα' hβ' hρ'
 
-/-- Let `𝔪 = (x, y)`, `t = y/x`, and let `Q` be a prime of `B = R[𝔪/x]` with `x, t ∈ Q`. If `R` and `R/(y)` are domains and `x ∉ (y)`, then the kernel of `R → B_Q/(t)` is `(y)`. -/
+/-- Let `𝔪 = (x, y)`, `t = y/x`, and let `Q` be a prime of `B = R[𝔪/x]` with `x, t ∈ Q`, and let `C` be a localization of `B` at `Q`. If `R` and `R/(y)` are domains and `x ∉ (y)`, then the kernel of `R → C/(t)` is `(y)`. -/
 theorem ker_algebraMap_quotient_span_atPrime [IsDomain R] {x y : R}
     (hg : maximalIdeal R = span (Set.range (Fin.cons x (fun _ : Fin 1 => y) : Fin (1 + 1) → R)))
     (hy : y ∈ maximalIdeal R) [IsDomain (R ⧸ span {y})]
     (hxy : Ideal.Quotient.mk (span {y}) x ≠ 0) (Q : Ideal (blowupChart R x)) [Q.IsPrime]
+    (C : Type*) [CommRing C] [Algebra (blowupChart R x) C]
+    [IsLocalization.AtPrime C Q] [Algebra R C] [IsScalarTower R (blowupChart R x) C]
     (hxQ : algebraMap R (blowupChart R x) x ∈ Q)
     (htQ : (⟨_, div_mem_blowupChart hy⟩ : blowupChart R x) ∈ Q) :
-    RingHom.ker (algebraMap R (Localization.AtPrime Q ⧸
-      span {(algebraMap (blowupChart R x) (Localization.AtPrime Q)
+    RingHom.ker (algebraMap R (C ⧸
+      span {(algebraMap (blowupChart R x) C
         ⟨_, div_mem_blowupChart hy⟩)})) = span {y} := by
   have hx : x ∈ maximalIdeal R := by
     rw [hg]
@@ -327,7 +324,7 @@ theorem ker_algebraMap_quotient_span_atPrime [IsDomain R] {x y : R}
   apply le_antisymm
   · intro r hr
     rw [RingHom.mem_ker, ← Ideal.Quotient.mk_algebraMap, Ideal.Quotient.eq_zero_iff_mem,
-      IsScalarTower.algebraMap_apply R (blowupChart R x) (Localization.AtPrime Q)] at hr
+      IsScalarTower.algebraMap_apply R (blowupChart R x) C] at hr
     obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp hr
     obtain ⟨⟨a, s⟩, hcs⟩ := IsLocalization.surj Q.primeCompl c
     dsimp only at hcs
@@ -335,7 +332,7 @@ theorem ker_algebraMap_quotient_span_atPrime [IsDomain R] {x y : R}
       (Ideal.mem_primeCompl_iff.mp s.2)
     obtain ⟨ρ, hρ⟩ := hr'.exists_right_inv
     have h1 : a * ⟨_, div_mem_blowupChart hy⟩ = s * algebraMap R (blowupChart R x) r := by
-      apply IsLocalization.injective (Localization.AtPrime Q)
+      apply IsLocalization.injective C
         (Ideal.primeCompl_le_nonZeroDivisors Q)
       rw [map_mul, map_mul, ← hcs, ← hc]
       ring
@@ -350,7 +347,7 @@ theorem ker_algebraMap_quotient_span_atPrime [IsDomain R] {x y : R}
     exact Ideal.mul_mem_right _ _ h3
   · rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker,
       ← Ideal.Quotient.mk_algebraMap, Ideal.Quotient.eq_zero_iff_mem,
-      IsScalarTower.algebraMap_apply R (blowupChart R x) (Localization.AtPrime Q),
+      IsScalarTower.algebraMap_apply R (blowupChart R x) C,
       algebraMap_eq_mul_div hy, map_mul]
     exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
 
@@ -541,15 +538,17 @@ theorem div_pow_notMem_maximalIdeal_atPrime_pow_succ (hd : ringKrullDim R = 2) {
     rw [hFB] at h3
     exact h3
 
-/-- **The contact goes down by `1` on the local ring of the blowup** (Volume 4, Theorem 3.1.8, Step 3 of the proof, in the handbook). Let `R` be a regular local ring of dimension `2` with `𝔪 = (x, y)`. Let `t = y/x` and let `Q` be a prime of the chart `B = R[𝔪/x]` with `x, t ∈ Q`, that is, the point where the strict transform `V(t)` of `V(y)` meets the exceptional curve. Let `C = B_Q`. Then for each `b ∈ 𝔪`, `ℓ_C(C/(t, b/x)) + 1 = ℓ_R(R/(y, b))`. -/
+/-- **The contact goes down by `1` on the local ring of the blowup** (Volume 4, Theorem 3.1.8, Step 3 of the proof, in the handbook). Let `R` be a regular local ring of dimension `2` with `𝔪 = (x, y)`. Let `t = y/x` and let `Q` be a prime of the chart `B = R[𝔪/x]` with `x, t ∈ Q`, that is, the point where the strict transform `V(t)` of `V(y)` meets the exceptional curve. Let `C` be a localization of `B` at `Q`, for example `B_Q`. Then for each `b ∈ 𝔪`, `ℓ_C(C/(t, b/x)) + 1 = ℓ_R(R/(y, b))`. -/
 theorem blowupChart_atPrime_contact_add_one (hd : ringKrullDim R = 2) {x y : R}
     (hg : maximalIdeal R = span {x, y}) (hy : y ∈ maximalIdeal R) (Q : Ideal (blowupChart R x))
-    [Q.IsPrime] (hxQ : algebraMap R (blowupChart R x) x ∈ Q)
+    [Q.IsPrime] (C : Type*) [CommRing C] [Algebra (blowupChart R x) C]
+    [IsLocalization.AtPrime C Q] [Algebra R C] [IsScalarTower R (blowupChart R x) C]
+    (hxQ : algebraMap R (blowupChart R x) x ∈ Q)
     (htQ : (⟨_, div_mem_blowupChart hy⟩ : blowupChart R x) ∈ Q) {b : R}
     (hb : b ∈ maximalIdeal R) :
-    Module.length (Localization.AtPrime Q) (Localization.AtPrime Q ⧸
-      (span {(algebraMap (blowupChart R x) (Localization.AtPrime Q) ⟨_, div_mem_blowupChart hy⟩)} ⊔
-        span {(algebraMap (blowupChart R x) (Localization.AtPrime Q)
+    Module.length C (C ⧸
+      (span {(algebraMap (blowupChart R x) C ⟨_, div_mem_blowupChart hy⟩)} ⊔
+        span {(algebraMap (blowupChart R x) C
           ⟨_, div_mem_blowupChart hb⟩)})) + 1 =
       Module.length R (R ⧸ (span {y} ⊔ span {b})) := by
   have hg' := maximalIdeal_eq_span_range_cons hg
@@ -559,20 +558,20 @@ theorem blowupChart_atPrime_contact_add_one (hd : ringKrullDim R = 2) {x y : R}
   have := isDomain_of_isRegularLocalRing (R ⧸ span {y})
   have := (isRegularLocalRing_iff_isDiscreteValuationRing hdim).mp hreg
   have hu := irreducible_mk_quotient_span_right_of_dim_two hd hg
-  have hsurj : Function.Surjective (Algebra.ofId R (Localization.AtPrime Q ⧸
-      span {(algebraMap (blowupChart R x) (Localization.AtPrime Q)
+  have hsurj : Function.Surjective (Algebra.ofId R (C ⧸
+      span {(algebraMap (blowupChart R x) C
         ⟨_, div_mem_blowupChart hy⟩)})) :=
-    algebraMap_quotient_span_atPrime_surjective hg' hy Q hxQ htQ
-  have hker : RingHom.ker (Algebra.ofId R (Localization.AtPrime Q ⧸
-      span {(algebraMap (blowupChart R x) (Localization.AtPrime Q)
+    algebraMap_quotient_span_atPrime_surjective hg' hy Q C hxQ htQ
+  have hker : RingHom.ker (Algebra.ofId R (C ⧸
+      span {(algebraMap (blowupChart R x) C
         ⟨_, div_mem_blowupChart hy⟩)})) = span {y} :=
-    ker_algebraMap_quotient_span_atPrime hg' hy hu.ne_zero Q hxQ htQ
+    ker_algebraMap_quotient_span_atPrime hg' hy hu.ne_zero Q C hxQ htQ
   refine length_quotient_sup_span_add_one_of_algEquiv
     ((Ideal.quotientKerAlgEquivOfSurjective hsurj).symm.trans
       (Ideal.quotientEquivAlgOfEq R hker)) hu ?_
-  rw [IsScalarTower.algebraMap_apply R (blowupChart R x) (Localization.AtPrime Q) b,
+  rw [IsScalarTower.algebraMap_apply R (blowupChart R x) C b,
     algebraMap_eq_mul_div hb, map_mul,
-    ← IsScalarTower.algebraMap_apply R (blowupChart R x) (Localization.AtPrime Q) x]
+    ← IsScalarTower.algebraMap_apply R (blowupChart R x) C x]
 
 end DimTwo
 
