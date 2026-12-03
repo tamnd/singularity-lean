@@ -584,6 +584,7 @@ import Singularity.Valuation.T8AssemblyNoCompletion
 import Singularity.Valuation.T8Bookkeeping
 import Singularity.Valuation.T8FundamentalLocus
 import Singularity.Valuation.T8TwoModelsSurface
+import Singularity.Valuation.T8Example
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction

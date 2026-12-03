@@ -16583,6 +16583,154 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box D3. ResolutionOfSurfaces gives TwoModelsInDim p 2 for each p.'
+    - name: Singularity.T8Example.FunctionField
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). The function field k(x, y) of the affine plane, in which the charts of the example are subalgebras.'
+    - name: Singularity.T8Example.cx
+      kind: definition
+      status: proved
+    - name: Singularity.T8Example.cy
+      kind: definition
+      status: proved
+    - name: Singularity.T8Example.r
+      kind: definition
+      status: proved
+    - name: Singularity.T8Example.tp
+      kind: definition
+      status: proved
+    - name: Singularity.T8Example.r₁
+      kind: definition
+      status: proved
+    - name: Singularity.T8Example.cx_ne_zero
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Example.cy_ne_zero
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Example.cx_sub_one_ne_zero
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Example.range_pair
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Example.mem_adjoin_pair_left
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Example.mem_adjoin_pair_right
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Example.algebraicIndependent_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). Two elements u, v of k(x, y) with x, y in k[u, v] are algebraically independent over k.'
+    - name: Singularity.T8Example.pairEquiv
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). If x, y are in k[u, v], then k[u, v] is isomorphic to the polynomial ring in two variables over k.'
+    - name: Singularity.T8Example.chart_of_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). A chart k[S] of k(x, y) with k[S] = k[u, v] and x, y in k[u, v] is a polynomial ring in two variables and a regular ring.'
+    - name: Singularity.T8Example.mem_adjoin_of_eq
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Example.adjoin_eq_pair
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Example.blowupOrigin_chartX
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). The chart k[x, y/x] of the blowup of O, which is the chart y = xs of X1 near O, is a polynomial ring and regular.'
+    - name: Singularity.T8Example.blowupOrigin_chartY
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). The chart k[y, r] with r = x/y of the blowup of O, which is the chart x = yr of X1 near O, is a polynomial ring and regular.'
+    - name: Singularity.T8Example.modelOne_chartNearR
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). The chart k[y, u] with x - 1 = y^3 u of X1 near R is a polynomial ring and regular.'
+    - name: Singularity.T8Example.blowupR_chartX
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). The chart k[x - 1, y/(x - 1)] of the blowup of R, which is X2 near R, is a polynomial ring and regular.'
+    - name: Singularity.T8Example.blowupR_chartY
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). The chart k[y, (x - 1)/y] of the blowup of R, which is X2 near R, is a polynomial ring and regular.'
+    - name: Singularity.T8Example.modelTwo_chartNearO
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). The chart k[y, x/y^3] of X2 near O is a polynomial ring and regular.'
+    - name: Singularity.T8Example.join_chartS
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). The chart of the join over the chart y = xs of X1 is the graph k[x, s, x^2 s^3] = k[x, s], a polynomial ring, so it is regular.'
+    - name: Singularity.T8Example.join_chartT
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). The chart k[y, r, r/y^2] of the join over the chart x = yr of X1 is the polynomial ring k[y, r/y^2], so it is regular.'
+    - name: Singularity.T8Example.blowup_chartB
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). Chart (b) of the blowup of y^2 = rt'' at its origin is the polynomial ring k[r, y/r], so it is regular in each characteristic.'
+    - name: Singularity.T8Example.blowup_chartC
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). Chart (c) of the blowup of y^2 = rt'' at its origin is the polynomial ring k[t'', y/t''], so it is regular in each characteristic.'
+    - name: Singularity.T8Example.r₁_ne_zero
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Example.blowup_chartA_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). Chart (a) of the blowup of y^2 = rt'' at its origin is k[y, r1, r1^-1] with r1 = r/y.'
+    - name: Singularity.T8Example.chartA_poly
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Example.chartA_le
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Example.chartAAlgebra
+      kind: definition
+      status: proved
+    - name: Singularity.T8Example.r₁A
+      kind: definition
+      status: proved
+    - name: Singularity.T8Example.exists_mul_pow_mem
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Example.isLocalization_chartA
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). Chart (a) k[y, r1, r1^-1] is the localization of the polynomial ring k[y, r1] at r1.'
+    - name: Singularity.T8Example.blowup_chartA
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). Chart (a) of the blowup of y^2 = rt'' at its origin is a regular ring in each characteristic.'
+    - name: Singularity.T8Example.ne_zero_iff_of_mul_eq_pow
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Example.isRegularLocalRing_modelChart_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). The surface X0 X1 = X2^3, which is the singular chart of X1 near R and of X2 near O, is regular at a point with coordinates in k if and only if the point is not the origin.'
+    - name: Singularity.T8Example.not_isRegularLocalRing_modelChart_origin
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). The points s1 and s2: the surface X0 X1 = X2^3 is not regular at the origin.'
+    - name: Singularity.T8Example.isRegularLocalRing_joinChart_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). The chart y^2 = rt'' of the join is regular at a point with coordinates in k if and only if the point is not the origin, in each characteristic.'
+    - name: Singularity.T8Example.not_isRegularLocalRing_joinChart_origin
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). The point gamma of the join: the surface y^2 = rt'' is not regular at the origin.'
+    - name: Singularity.T8Example.join_coordinates
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). In k(x, y), x = yr, t'' = y^2/r and y^2 = rt''. So gamma maps to the regular point q of X1 and to the singular point s2 of X2.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
