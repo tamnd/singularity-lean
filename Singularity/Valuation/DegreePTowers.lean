@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.DegreePSteps
-import Singularity.Valuation.MonomialGroundField
+import Singularity.Valuation.Uniformization.MonomialGroundField
 import Mathlib.GroupTheory.IndexNormal
 import Mathlib.GroupTheory.Sylow
 import Mathlib.FieldTheory.Galois.Basic

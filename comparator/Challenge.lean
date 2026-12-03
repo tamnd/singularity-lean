@@ -85,7 +85,7 @@ import Mathlib.RingTheory.Valuation.RamificationGroup
 /-!
 # The challenge of the comparator
 
-This file is the challenge of `lake comparator` (spec 14, row Q4). It states again, with `sorry`, the theorems of the package that prove a statement of `Singularity/Statements/`. It imports the statement files, and the Mathlib files that `Singularity/Valuation/Abhyankar/Basic.lean`, `Singularity/Valuation/ZariskiRiemann.lean`, `Singularity/Valuation/KeyPolynomial/Basic.lean`, `Singularity/Threefold/Polyhedron/Basic.lean`, `Singularity/Invariant/Order.lean`, `Singularity/Invariant/Residual.lean`, `Singularity/Invariant/RigidLayer.lean`, `Singularity/Invariant/LogJacobian.lean`, `Singularity/Invariant/Newton.lean`, `Singularity/Invariant/FrobeniusNewton.lean`, `Singularity/Algebra/MvHasse.lean` and `Singularity/Alteration/Basic.lean`, `Singularity/Valuation/LatticeLemma.lean`, `Singularity/Valuation/LatticeLemmaOrdered.lean`, `Singularity/Valuation/LocalUniformizationMonomial.lean`, `Singularity/Valuation/MonomialGroundField.lean`, `Singularity/Valuation/EtaleRegular.lean`, `Singularity/Valuation/EtaleGenerator.lean`, `Singularity/Valuation/EtaleGeneratorExistence.lean`, `Singularity/Valuation/MonomialFiniteExtension.lean`, `Singularity/Valuation/DegreePTowers.lean`, `Singularity/Valuation/InertiaField.lean` and `Singularity/Valuation/AbhyankarSubfield.lean` import. A statement that uses a definition of the package states this definition again, with the same name and the same body. The file `comparator.json` names these theorems, and the comparator checks that the theorems of the same names in `Singularity` have the same types, use only the permitted axioms, and are accepted by the kernel.
+This file is the challenge of `lake comparator` (spec 14, row Q4). It states again, with `sorry`, the theorems of the package that prove a statement of `Singularity/Statements/`. It imports the statement files, and the Mathlib files that `Singularity/Valuation/Abhyankar/Basic.lean`, `Singularity/Valuation/ZariskiRiemann.lean`, `Singularity/Valuation/KeyPolynomial/Basic.lean`, `Singularity/Threefold/Polyhedron/Basic.lean`, `Singularity/Invariant/Order.lean`, `Singularity/Invariant/Residual.lean`, `Singularity/Invariant/RigidLayer.lean`, `Singularity/Invariant/LogJacobian.lean`, `Singularity/Invariant/Newton.lean`, `Singularity/Invariant/FrobeniusNewton.lean`, `Singularity/Algebra/MvHasse.lean` and `Singularity/Alteration/Basic.lean`, `Singularity/Valuation/LatticeLemma.lean`, `Singularity/Valuation/LatticeLemmaOrdered.lean`, `Singularity/Valuation/LocalUniformizationMonomial.lean`, `Singularity/Valuation/Uniformization/MonomialGroundField.lean`, `Singularity/Valuation/EtaleRegular.lean`, `Singularity/Valuation/EtaleGenerator.lean`, `Singularity/Valuation/EtaleGeneratorExistence.lean`, `Singularity/Valuation/Uniformization/MonomialFiniteExtension.lean`, `Singularity/Valuation/DegreePTowers.lean`, `Singularity/Valuation/InertiaField.lean` and `Singularity/Valuation/AbhyankarSubfield.lean` import. A statement that uses a definition of the package states this definition again, with the same name and the same body. The file `comparator.json` names these theorems, and the comparator checks that the theorems of the same names in `Singularity` have the same types, use only the permitted axioms, and are accepted by the kernel.
 
 This file is not part of the library `Singularity`, and no module of the library imports it. Do not change a statement here without the same change in the proof.
 -/
@@ -229,23 +229,23 @@ open IsLocalRing
 
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
-/-- `Singularity/Valuation/LocalUniformizationDivisorial.lean`: a valuation ring that is essentially of finite type over `k` has local uniformization. -/
+/-- `Singularity/Valuation/Uniformization/Divisorial.lean`: a valuation ring that is essentially of finite type over `k` has local uniformization. -/
 theorem hasLocalUniformization_of_essFiniteType (V : ValuationSubring K) [Algebra k V]
     [IsScalarTower k V K] [Algebra.EssFiniteType k V] : HasLocalUniformization k V := sorry
 
-/-- `Singularity/Valuation/LocalUniformizationDivisorial.lean`: if `trdeg_k K ≤ trdeg_k κ_V + 1`, then `V` is essentially of finite type over `k`. -/
+/-- `Singularity/Valuation/Uniformization/Divisorial.lean`: if `trdeg_k K ≤ trdeg_k κ_V + 1`, then `V` is essentially of finite type over `k`. -/
 theorem essFiniteType_of_trdeg_le_trdeg_residueField_add_one (hK : IsFunctionField k K)
     (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K]
     (htr : Algebra.trdeg k K ≤ Algebra.trdeg k (ResidueField V) + 1) :
     Algebra.EssFiniteType k V := sorry
 
-/-- `Singularity/Valuation/LocalUniformizationDivisorial.lean`: if `trdeg_k K ≤ trdeg_k κ_V + 1`, then `V` has local uniformization. -/
+/-- `Singularity/Valuation/Uniformization/Divisorial.lean`: if `trdeg_k K ≤ trdeg_k κ_V + 1`, then `V` has local uniformization. -/
 theorem hasLocalUniformization_of_trdeg_le_trdeg_residueField_add_one (hK : IsFunctionField k K)
     (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K]
     (htr : Algebra.trdeg k K ≤ Algebra.trdeg k (ResidueField V) + 1) :
     HasLocalUniformization k V := sorry
 
-/-- `Singularity/Valuation/LocalUniformizationDivisorial.lean`: each divisorial valuation has local uniformization. -/
+/-- `Singularity/Valuation/Uniformization/Divisorial.lean`: each divisorial valuation has local uniformization. -/
 theorem hasLocalUniformization_of_divisorial (hK : IsFunctionField k K)
     (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K]
     (hdiv : Algebra.trdeg k (ResidueField V) + 1 = Algebra.trdeg k K) :
@@ -346,24 +346,24 @@ open IsLocalRing
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
-/-- `Singularity/Valuation/MonomialGroundField.lean`: local uniformization over a finitely generated subfield `F ⊆ V` gives local uniformization over `k`. -/
+/-- `Singularity/Valuation/Uniformization/MonomialGroundField.lean`: local uniformization over a finitely generated subfield `F ⊆ V` gives local uniformization over `k`. -/
 theorem HasLocalUniformization.of_intermediateField {V : ValuationSubring K}
     {F : IntermediateField k K} (hF : F.FG) (hFV : ∀ c ∈ F, c ∈ V)
     (h : HasLocalUniformization F V) : HasLocalUniformization k V := sorry
 
-/-- `Singularity/Valuation/MonomialGroundField.lean`: elements of `V` with algebraically independent residues are algebraically independent. -/
+/-- `Singularity/Valuation/Uniformization/MonomialGroundField.lean`: elements of `V` with algebraically independent residues are algebraically independent. -/
 theorem algebraicIndependent_of_residue {V : ValuationSubring K} [Algebra k V]
     [IsScalarTower k V K] {κ : Type*} {y : κ → V}
     (hy : AlgebraicIndependent k fun i => residue V (y i)) :
     AlgebraicIndependent k fun i => (y i : K) := sorry
 
-/-- `Singularity/Valuation/MonomialGroundField.lean`: if `y_1, ..., y_m ∈ V` have algebraically independent residues, then `k(y_1, ..., y_m) ⊆ V`. -/
+/-- `Singularity/Valuation/Uniformization/MonomialGroundField.lean`: if `y_1, ..., y_m ∈ V` have algebraically independent residues, then `k(y_1, ..., y_m) ⊆ V`. -/
 theorem mem_of_mem_adjoin_residue {V : ValuationSubring K} [Algebra k V]
     [IsScalarTower k V K] {κ : Type*} {y : κ → V}
     (hy : AlgebraicIndependent k fun i => residue V (y i)) {c : K}
     (hc : c ∈ IntermediateField.adjoin k (Set.range fun i => (y i : K))) : c ∈ V := sorry
 
-/-- `Singularity/Valuation/MonomialGroundField.lean`: if `y_1, ..., y_m` are algebraically independent and `k(y_1, ..., y_m) ⊆ V`, then their residues are algebraically independent. -/
+/-- `Singularity/Valuation/Uniformization/MonomialGroundField.lean`: if `y_1, ..., y_m` are algebraically independent and `k(y_1, ..., y_m) ⊆ V`, then their residues are algebraically independent. -/
 theorem algebraicIndependent_residue {V : ValuationSubring K} [Algebra k V]
     [IsScalarTower k V K] {κ : Type*} {y : κ → K} (hy : AlgebraicIndependent k y)
     (hyV : ∀ c ∈ IntermediateField.adjoin k (Set.range y), c ∈ V) :
@@ -372,25 +372,25 @@ theorem algebraicIndependent_residue {V : ValuationSubring K} [Algebra k V]
 
 variable {ι : Type*} [Fintype ι]
 
-/-- `Singularity/Valuation/MonomialGroundField.lean`: each element of the value group of a monomial valuation is the value of exactly one Laurent monomial. -/
+/-- `Singularity/Valuation/Uniformization/MonomialGroundField.lean`: each element of the value group of a monomial valuation is the value of exactly one Laurent monomial. -/
 theorem IsMonomialValuation.existsUnique_valuation_eq {V : ValuationSubring K} [Algebra k V]
     [IsScalarTower k V K] {x : ι → K} (hV : IsMonomialValuation k V x) (γ : V.ValueGroupˣ) :
     ∃! a : ι → ℤ, V.valuation (laurentMonomial x a) = γ := sorry
 
-/-- `Singularity/Valuation/MonomialGroundField.lean`: the residue field of a monomial valuation is `k`. -/
+/-- `Singularity/Valuation/Uniformization/MonomialGroundField.lean`: the residue field of a monomial valuation is `k`. -/
 theorem IsMonomialValuation.algebraMap_residueField_bijective {V : ValuationSubring K}
     [Algebra k V] [IsScalarTower k V K] {x : ι → K} (hV : IsMonomialValuation k V x) :
     Function.Bijective (algebraMap k (ResidueField V)) := sorry
 
 variable {V : ValuationSubring K} [Algebra k V] [IsScalarTower k V K] {κ : Type*} [Fintype κ]
 
-/-- `Singularity/Valuation/MonomialGroundField.lean`: a monomial valuation over `k(y)` that is trivial on `k(y)` has local uniformization over `k`. -/
+/-- `Singularity/Valuation/Uniformization/MonomialGroundField.lean`: a monomial valuation over `k(y)` that is trivial on `k(y)` has local uniformization over `k`. -/
 theorem hasLocalUniformization_of_isMonomialValuation_adjoin {V : ValuationSubring K}
     {y : κ → K} {x : ι → K} (hyV : ∀ c ∈ IntermediateField.adjoin k (Set.range y), c ∈ V)
     (hV : IsMonomialValuation (IntermediateField.adjoin k (Set.range y)) V x) :
     HasLocalUniformization k V := sorry
 
-/-- `Singularity/Valuation/MonomialGroundField.lean`: a monomial valuation over `k(y)` that is trivial on `k(y)` is an Abhyankar valuation of `K/k`. -/
+/-- `Singularity/Valuation/Uniformization/MonomialGroundField.lean`: a monomial valuation over `k(y)` that is trivial on `k(y)` is an Abhyankar valuation of `K/k`. -/
 theorem IsMonomialValuation.isAbhyankarValuation_adjoin {y : κ → K} {x : ι → K}
     (hy : AlgebraicIndependent k y)
     (hyV : ∀ c ∈ IntermediateField.adjoin k (Set.range y), c ∈ V)
@@ -398,7 +398,7 @@ theorem IsMonomialValuation.isAbhyankarValuation_adjoin {y : κ → K} {x : ι �
     IsAbhyankarValuation k V := sorry
 
 omit [Fintype κ] in
-/-- `Singularity/Valuation/MonomialGroundField.lean`: the residue field of a monomial valuation over `k(y)` that is trivial on `k(y)` is generated over `k` by the residues of the `y_i`. -/
+/-- `Singularity/Valuation/Uniformization/MonomialGroundField.lean`: the residue field of a monomial valuation over `k(y)` that is trivial on `k(y)` is generated over `k` by the residues of the `y_i`. -/
 theorem IsMonomialValuation.adjoin_residue_eq_top {y : κ → K} {x : ι → K}
     (hyV : ∀ c ∈ IntermediateField.adjoin k (Set.range y), c ∈ V)
     (hV : IsMonomialValuation (IntermediateField.adjoin k (Set.range y)) V x) :
@@ -480,7 +480,7 @@ theorem exists_isEtaleGenerator_of_finrank_residueField_eq {K₀ : IntermediateF
       Module.finrank K₀ K) :
     Algebra.IsSeparable K₀ K ∧ ∃ z, IsEtaleGenerator K₀ v.valuationSubring z := sorry
 
-/-- `Singularity/Valuation/MonomialFiniteExtension.lean`: if the residue extension is separable of degree `[K : K₀]`, then local uniformization lifts from `v₀` to `v` (Lemma 1.3.3 and Theorem 1.3.4, the case of one extension). -/
+/-- `Singularity/Valuation/Uniformization/MonomialFiniteExtension.lean`: if the residue extension is separable of degree `[K : K₀]`, then local uniformization lifts from `v₀` to `v` (Lemma 1.3.3 and Theorem 1.3.4, the case of one extension). -/
 theorem hasLocalUniformization_of_finrank_residueField_eq {K₀ : IntermediateField k K}
     {Γ₀ Γ : Type*} [LinearOrderedCommGroupWithZero Γ₀] [LinearOrderedCommGroupWithZero Γ]
     (v₀ : Valuation K₀ Γ₀) (v : Valuation K Γ) [v₀.HasExtension v] [FiniteDimensional K₀ K]
@@ -490,7 +490,7 @@ theorem hasLocalUniformization_of_finrank_residueField_eq {K₀ : IntermediateFi
     (h : HasLocalUniformization k v₀.valuationSubring) :
     HasLocalUniformization k v.valuationSubring := sorry
 
-/-- `Singularity/Valuation/MonomialFiniteExtension.lean`: local uniformization over a subfield `K₀` with a monomial valuation over `k(y)`, in the case without ramification, defect and splitting (Theorem 2.2.1 in this case). -/
+/-- `Singularity/Valuation/Uniformization/MonomialFiniteExtension.lean`: local uniformization over a subfield `K₀` with a monomial valuation over `k(y)`, in the case without ramification, defect and splitting (Theorem 2.2.1 in this case). -/
 theorem hasLocalUniformization_of_monomial_of_finrank_residueField_eq
     {K₀ : IntermediateField k K}
     {Γ₀ Γ : Type*} [LinearOrderedCommGroupWithZero Γ₀] [LinearOrderedCommGroupWithZero Γ]
@@ -503,7 +503,7 @@ theorem hasLocalUniformization_of_monomial_of_finrank_residueField_eq
     (hV : IsMonomialValuation (IntermediateField.adjoin k (Set.range y)) v₀.valuationSubring x) :
     HasLocalUniformization k v.valuationSubring := sorry
 
-/-- `Singularity/Valuation/MonomialFiniteExtension.lean`: the same for a monomial valuation of `K₀` over `k`. -/
+/-- `Singularity/Valuation/Uniformization/MonomialFiniteExtension.lean`: the same for a monomial valuation of `K₀` over `k`. -/
 theorem hasLocalUniformization_of_isMonomialValuation_of_finrank_residueField_eq
     {K₀ : IntermediateField k K}
     {Γ₀ Γ : Type*} [LinearOrderedCommGroupWithZero Γ₀] [LinearOrderedCommGroupWithZero Γ]

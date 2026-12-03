@@ -4,7 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Statements.LocalUniformization
 import Singularity.Valuation.Abhyankar.ResidueField
-import Singularity.Valuation.LocalUniformizationDivisorial
+import Singularity.Valuation.Uniformization.Divisorial
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.FieldTheory.KummerPolynomial
 import Mathlib.FieldTheory.Minpoly.Field
