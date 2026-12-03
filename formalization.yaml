@@ -14101,3 +14101,27 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. For a prime p, RadicalComponentDistance and CaseOneRational give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the two hypotheses are not proved.'
+    - name: Singularity.T1RationalFrobenius.isCoordinateOver_of_isCoordinate
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T1. A coordinate over k(z)^h that is transcendental over k(z)^h is a coordinate over the intermediate field k(z)^h in the sense of T2Assembly.IsCoordinateOver.'
+    - name: Singularity.T1RationalFrobenius.transcendental_of_not_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T1 (Kaplansky, Theorem 3). If the greatest lower bound of the values w(theta0 - b) with b in an algebraically maximal base B is not a value of B, then theta0 is transcendental over B.'
+    - name: Singularity.T1RationalFrobenius.frobeniusDescentRational_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T1, Volume IX, Definition 4.3.10, Corollary 4.3.11 and Theorem 4.4.4, Case 1, of the handbook. The named hypothesis T2CaseOneRational.FrobeniusDescentRational p r holds. The proof uses T2RadicalBase.exists_isFrobeniusDescent_of_roots with the field of roots B(y), y_i^(p^n) = z_i.'
+    - name: Singularity.T1RationalFrobenius.caseOneRational_of_tieRational
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T1, Volume IX, Theorem 4.4.4 of the handbook, Case 1. TieRational p r gives T1CaseOne.CaseOneRational p r. TieRational is not proved.'
+    - name: Singularity.T1RationalFrobenius.caseOneRational_of_tameRootChange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T1, Volume IX, Theorem 4.4.4 of the handbook, Case 1. TameRootChange p r gives T1CaseOne.CaseOneRational p r. TameRootChange is not proved.'
+    - name: Singularity.T1RationalFrobenius.localUniformizationDefectOneFinitelyGenerated_of_tameRootChange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T1. For a prime p, TameRootChange p r gives LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: TameRootChange is not proved.'
