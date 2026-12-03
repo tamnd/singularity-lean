@@ -25,7 +25,7 @@ The valuations are multiplicative, as in the rest of the repository. Thus the mi
 
 ## Main results
 
-* `Singularity.valuation_sum_eq_sup`: if the nonzero terms of a finite sum have pairwise distinct values, then the value of the sum is the largest value of a term. This is a `Finset.sup` form of `Singularity.exists_mem_valuation_sum_eq_of_ne` of `Singularity/Valuation/PthRootRamified.lean`. The file does not import that module, so that it depends only on Mathlib.
+* `Singularity.valuation_sum_eq_sup`: if the nonzero terms of a finite sum have pairwise distinct values, then the value of the sum is the largest value of a term. This is a `Finset.sup` form of `Singularity.exists_mem_valuation_sum_eq_of_ne` of `Singularity/Valuation/Temkin/PthRootRamified.lean`. The file does not import that module, so that it depends only on Mathlib.
 * `Singularity.mul_pow_ne_mul_pow`: the values `h * γ ^ j` for `h ∈ H` and `j < e` are pairwise distinct.
 * `Singularity.valuation_sum_mul_pow_eq_sup` and `Singularity.zeroOrMem_valuation_sum_mul_pow`: the value of `∑_{j < e} aⱼ Q ^ j` and the group that contains it.
 * `Singularity.mixedRadix_injOn`: the map from the box `∏ [0, eₗ)` to `Γ₀ˣ ⧸ H` is injective.

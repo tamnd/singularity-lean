@@ -1,0 +1,29 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Surface.Embedded.CurveOnSurface
+import Singularity.Surface.Embedded.Length
+import Singularity.Surface.Embedded.Delta
+import Singularity.Surface.Embedded.Multiplicity
+import Singularity.Surface.Embedded.ContactChart
+import Singularity.Surface.Embedded.OtherPairs
+import Singularity.Surface.Embedded.SncCount
+import Singularity.Surface.Embedded.ContactDrop
+
+/-!
+# The embedded resolution of a curve on a regular surface
+
+This module collects the files on the embedded resolution of curves on regular surfaces, Volume 4, Chapter 3 of the handbook. They prove the algebra of the blowup of a point of a curve (Lemma 3.1.7), the decrease of the delta invariant (Theorem 3.1.8, part 1, and Corollary 3.1.9), and the steps that give normal crossings (Theorem 3.1.8, part 2).
+
+## Files
+
+* `Singularity.Surface.Embedded.CurveOnSurface`: a regular curve on a regular surface is given by one equation, and the blowup of a regular local ring along a regular subvariety of codimension 1 is the identity.
+* `Singularity.Surface.Embedded.Length`: the lengths `ℓ(O'/uO') = m` and `ℓ(O'/O) = m(m-1)/2` in the blowup of a point of a curve (Lemma 3.1.7, part 3).
+* `Singularity.Surface.Embedded.Delta`: the delta invariant under the blowup of a point of a curve (Lemma 3.1.7, part 5), and the counts of Theorem 3.1.8, part 1 and Corollary 3.1.9.
+* `Singularity.Surface.Embedded.Multiplicity`: the multiplicity of the strict transform of a curve (Lemma 3.1.7, part 4), and the contacts of the components in the algebra of Theorem 3.1.8, part 2.
+* `Singularity.Surface.Embedded.ContactChart`: the contact of two components in the chart of a blowup (Theorem 3.1.8, part 2, Step 3).
+* `Singularity.Surface.Embedded.OtherPairs`: the other pairs of components in the chart of a blowup (Theorem 3.1.8, part 2, Steps 3 and 4).
+* `Singularity.Surface.Embedded.SncCount`: the count of the blowups that give normal crossings (Theorem 3.1.8, part 2, Steps 3 and 4).
+* `Singularity.Surface.Embedded.ContactDrop`: the order of the strict transform (Lemma 3.1.7, part 4) and the drop of the contact (Theorem 3.1.8, part 2, Step 3) on the local rings of the chart `R[𝔪/x]` of the blowup of a regular local ring of dimension 2.
+-/

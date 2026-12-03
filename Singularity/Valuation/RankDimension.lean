@@ -5,7 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.Algebra.Order.Group.Units
 import Mathlib.RingTheory.KrullDimension.Basic
 import Mathlib.RingTheory.Valuation.ValuationSubring
-import Singularity.Valuation.Abhyankar
+import Singularity.Valuation.Abhyankar.Basic
 import Singularity.Valuation.ConvexSubgroup
 
 /-!

@@ -37,6 +37,7 @@ The file defines two notions of Section 4.5 of the handbook (Volume 9).
 * `Singularity.T1DescentAssembly.t1Descent_of_hypotheses`: the hypotheses give `T1Descent p r`.
 * `Singularity.T1DescentAssembly.localUniformizationDefectOneFinitelyGenerated_of_hypotheses`: the hypotheses give the statement of Target T1.
 * `Singularity.T1DescentAssembly.exists_chart_of_le_henselization`: step 5 of the proof.
+* `Singularity.T1DescentAssembly.isSeparable_of_le_henselization` and `Singularity.T1DescentAssembly.denseSubfield_of_le_henselization`: if `K ⊆ E^h`, then `K/E` is separable and `E` is dense in `K`.
 * `Singularity.T1DescentAssembly.hasTaylorPoints_of_dense`: an element that is a limit of elements of a subfield has Taylor points over it.
 * `Singularity.T1DescentAssembly.exists_coordinate_of_chain`: the induction on the chain of defect steps.
 
@@ -536,6 +537,42 @@ theorem map_adjoin_insert_range {k K Ω : Type*} [Field k] [Field K] [Algebra k 
 variable {k K Ω : Type*} [Field k] [Field K] [Algebra k K] [Field Ω] [IsAlgClosed Ω]
   [Algebra K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
 
+/-- **A field `E` with `K ⊆ E^h` is separable below `K`** (Volume 9, Theorem 4.6.15, part 1 of the handbook). Let `E` be an intermediate field of `K/k`, and let `K ⊆ E^h` in `Ω`. Then `K/E` is separable, because the henselization of `E` is in the separable closure of `E`. -/
+theorem isSeparable_of_le_henselization {W : ValuationSubring Ω} {E : IntermediateField k K}
+    (hle : (IsScalarTower.toAlgHom k K Ω).fieldRange ≤
+      henselization W.valuation (E.map (IsScalarTower.toAlgHom k K Ω))) :
+    Algebra.IsSeparable E K := by
+  set ι := IsScalarTower.toAlgHom k K Ω with hι
+  have hXle : henselization W.valuation (E.map ι) ≤
+      (henselizationOver (F := E) W.valuation.valuationSubring).restrictScalars k := by
+    refine (isHenselizationIn_henselization W.valuation (E.map ι)).le_of_isHenselianIn _
+      (henselianLocalRing_henselizationOver (F := E) W.valuation.valuationSubring) ?_
+    intro z hz
+    obtain ⟨e, he, rfl⟩ := (IntermediateField.mem_map _).1 hz
+    exact (henselizationOver (F := E) W.valuation.valuationSubring).algebraMap_mem ⟨e, he⟩
+  exact ⟨fun a => by
+    have h1 : algebraMap K Ω a ∈ separableClosure E Ω :=
+      henselizationOver_le_separableClosure (F := E) W.valuation.valuationSubring
+        (hXle (hle (AlgHom.mem_fieldRange.2 ⟨a, rfl⟩)))
+    exact _root_.IsSeparable.of_algHom (f := IsScalarTower.toAlgHom E K Ω) (h := h1)⟩
+
+/-- **A field `E` with `K ⊆ E^h` is dense in `K`** (Volume 9, Lemma 4.5.1 of the handbook). Let `W ∩ K = V`, let `E` be an intermediate field of `K/k` with `K ⊆ E^h`, and let `E` be dense in `E^h`. Then `E` is dense in `K` for `V`. -/
+theorem denseSubfield_of_le_henselization {V : ValuationSubring K} {W : ValuationSubring Ω}
+    (hVW : W.comap (algebraMap K Ω) = V) {E : IntermediateField k K}
+    (hle : (IsScalarTower.toAlgHom k K Ω).fieldRange ≤
+      henselization W.valuation (E.map (IsScalarTower.toAlgHom k K Ω)))
+    (hdense : ∀ z y : Ω, z ∈ henselization W.valuation (E.map (IsScalarTower.toAlgHom k K Ω)) →
+      y ≠ 0 → ∃ c ∈ E.map (IsScalarTower.toAlgHom k K Ω), W.valuation (z - c) < W.valuation y) :
+    DenseSubfield V.valuation E.toSubfield := by
+  intro z y hy
+  have hy' : algebraMap K Ω y ≠ 0 := (map_ne_zero_iff _ (algebraMap K Ω).injective).2 hy
+  obtain ⟨c', hc', hlt⟩ := hdense (algebraMap K Ω z) (algebraMap K Ω y)
+    (hle (AlgHom.mem_fieldRange.2 ⟨z, rfl⟩)) hy'
+  obtain ⟨c, hc, rfl⟩ := (IntermediateField.mem_map _).1 hc'
+  refine ⟨c, hc, ?_⟩
+  rw [valuation_lt_iff_of_comap_eq hVW, map_sub]
+  exact hlt
+
 /-- **The field `E = k(x, s)`** (Volume 9, Theorem 4.6.15, part 1 of the handbook, and Proposition 3.55.3, part 2). Let `W ∩ K = V`, and let the values of `x_1, ..., x_n` be a basis of the value group of `V`. Let `x, s` be algebraically independent over `k`, let `K ⊆ E^h` for `E = k(x, s)`, let `E` be dense in `E^h` (Lemma 4.5.1), and let `s` have Taylor points over `k(x)`. Then `K/E` is finite and separable, `E` is dense in `K`, and `(x, s)` is rational chart data for the restriction of `V` to `E`. These are the properties in `Singularity.T1LocalUniformization.T1Descent`. -/
 theorem exists_chart_of_le_henselization {V : ValuationSubring K} {W : ValuationSubring Ω}
     (hVW : W.comap (algebraMap K Ω) = V) (hK : IsFunctionField k K) {n : ℕ} {x : Fin n → K}
@@ -557,18 +594,7 @@ theorem exists_chart_of_le_henselization {V : ValuationSubring K} {W : Valuation
   let xE : Fin n → E := fun i => ⟨x i, subset_adjoin k _ (Set.mem_insert_of_mem _ ⟨i, rfl⟩)⟩
   let tE : E := ⟨s, subset_adjoin k _ (Set.mem_insert s _)⟩
   -- The separability: the henselization of `E` is separable over `E`.
-  have hXle : henselization W.valuation (E.map ι) ≤
-      (henselizationOver (F := E) W.valuation.valuationSubring).restrictScalars k := by
-    refine (isHenselizationIn_henselization W.valuation (E.map ι)).le_of_isHenselianIn _
-      (henselianLocalRing_henselizationOver (F := E) W.valuation.valuationSubring) ?_
-    intro z hz
-    obtain ⟨e, he, rfl⟩ := (IntermediateField.mem_map _).1 hz
-    exact (henselizationOver (F := E) W.valuation.valuationSubring).algebraMap_mem ⟨e, he⟩
-  have hsep : Algebra.IsSeparable E K := ⟨fun a => by
-    have h1 : algebraMap K Ω a ∈ separableClosure E Ω :=
-      henselizationOver_le_separableClosure (F := E) W.valuation.valuationSubring
-        (hXle (hle (AlgHom.mem_fieldRange.2 ⟨a, rfl⟩)))
-    exact _root_.IsSeparable.of_algHom (f := IsScalarTower.toAlgHom E K Ω) (h := h1)⟩
+  have hsep : Algebra.IsSeparable E K := isSeparable_of_le_henselization hle
   -- The finiteness: `K` is finitely generated over `k`, and so over `E`.
   have hfin : FiniteDimensional E K := by
     obtain ⟨S, hS⟩ := hK
@@ -583,15 +609,8 @@ theorem exists_chart_of_le_henselization {V : ValuationSubring K} {W : Valuation
     rw [htop] at this
     exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
   -- The density of `E` in `K`.
-  have hden : DenseSubfield V.valuation E.toSubfield := by
-    intro z y hy
-    have hy' : algebraMap K Ω y ≠ 0 := (map_ne_zero_iff _ (algebraMap K Ω).injective).2 hy
-    obtain ⟨c', hc', hlt⟩ := hdense (algebraMap K Ω z) (algebraMap K Ω y)
-      (hle (AlgHom.mem_fieldRange.2 ⟨z, rfl⟩)) hy'
-    obtain ⟨c, hc, rfl⟩ := (IntermediateField.mem_map _).1 hc'
-    refine ⟨c, hc, ?_⟩
-    rw [valuation_lt_iff_of_comap_eq hVW, map_sub]
-    exact hlt
+  have hden : DenseSubfield V.valuation E.toSubfield :=
+    denseSubfield_of_le_henselization hVW hle hdense
   -- The image of a Laurent monomial in `E`.
   have hlm : ∀ a, algebraMap E K (laurentMonomial xE a) = laurentMonomial x a :=
     fun a => map_laurentMonomial (algebraMap E K) xE a

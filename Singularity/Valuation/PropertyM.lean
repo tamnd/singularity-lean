@@ -16,7 +16,7 @@ Let `F` be a field that is finitely generated over `k`, and let `ν` be a valuat
 
 Target T9: let `(F, ν)` be a valued function field over `k` of rank one, let `E` be a field with `k ⊆ E ⊆ F`, and let `t ∈ F` be a limit of a pseudo Cauchy sequence in `E` of transcendental type. If `E` has the property M, then `E(t)` has the property M.
 
-The property M is a definition. Target T9 is a `Prop`. It is proved in the handbook (Volume 9, Theorem 3.58.7), and it is not proved in Lean. It is not an axiom, and no theorem of the library assumes it. Nothing in this file proves local uniformization.
+The property M is a definition. Target T9 is a `Prop`. It is proved in the handbook (Volume 9, Theorem 3.58.7), and in Lean as `Singularity.T9Assembly.propertyMPseudoLimitStep_holds` in `Singularity/Valuation/T9Assembly.lean`. It is not an axiom, and no theorem of the library assumes it. Nothing in this file proves local uniformization.
 
 ## Main definitions
 
@@ -60,8 +60,8 @@ The handbook takes a field `E(t)` inside a valued function field `F` of rank one
 
 ## What is not proved
 
-* Target T9 (`Singularity.PropertyMPseudoLimitStep`) is a statement. It is proved in the handbook (Volume 9, Theorem 3.58.7), and it is not proved in Lean.
-* The file does not prove that the property M gives local uniformization (Volume 9, Lemma 3.45.6 of the handbook). There is no relation in Lean between `Singularity.HasPropertyM` and `Singularity.HasLocalUniformization`.
+* Target T9 (`Singularity.PropertyMPseudoLimitStep`) is a statement, and this file does not prove it. It is proved in the handbook (Volume 9, Theorem 3.58.7), and in Lean as `Singularity.T9Assembly.propertyMPseudoLimitStep_holds`.
+* The file does not prove that the property M gives local uniformization (Volume 9, Lemma 3.45.6 of the handbook). This is `Singularity.hasLocalUniformization_of_hasPropertyM` in `Singularity/Valuation/PropertyMLocalUniformization.lean`.
 * The file does not prove that the Lean form of Target T9 implies the handbook form for a subfield `E(t)` of `F`, and it does not prove that a pseudo Cauchy sequence of rank one has a cofinal subsequence indexed by `ℕ`.
 * The file does not prove that a field has the property M.
 
@@ -181,7 +181,7 @@ section Statement
 
 /-- **The statement of Target T9 of the milestone HR3** (Volume 9, Theorem 3.58.7 of the handbook). Let `k ⊆ E ⊆ F` be fields, let `F` be finitely generated over `k`, and let `W` be a valuation subring of `F` of rank one that contains `k`. Let `t ∈ F` with `F = E(t)`, and let `t` be a limit of a pseudo Cauchy sequence `c` in `E`, indexed by `ℕ`, of transcendental type. If `E` has the property M for the restriction of `W`, then `F` has the property M for `W`.
 
-This is a definition of a proposition, not an axiom. It is proved in the handbook, and it is not proved in Lean. The docstring of the file explains why the index set is `ℕ` and why `F = E(t)`. -/
+This is a definition of a proposition, not an axiom. It is proved in the handbook, and in Lean as `Singularity.T9Assembly.propertyMPseudoLimitStep_holds`. The docstring of the file explains why the index set is `ℕ` and why `F = E(t)`. -/
 def PropertyMPseudoLimitStep : Prop :=
   ∀ (k E F : Type u) [Field k] [Field E] [Field F] [Algebra k E] [Algebra k F] [Algebra E F]
     [IsScalarTower k E F], IsFunctionField k F → ∀ W : ValuationSubring F,

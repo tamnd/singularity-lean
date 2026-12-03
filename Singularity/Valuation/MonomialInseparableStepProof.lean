@@ -260,7 +260,7 @@ variable (p n : ℕ) (k : Type v) [Field k]
 open scoped Classical in
 /-- **The toric case of the monomial step of degree `p`**, for extensions of transcendence degree `n` over `k` (Volume 5, Lemma 4.3.12 of the handbook). Let `E'/E` be a purely inseparable extension of degree `p`, where `E` is an extension of `k` with `trdeg_k E = n`. Let `W` be a valuation subring of `E'`, and let `A ⊆ W ∩ E` be an affine model of `E/k` such that the local ring `T_A` at the centre of `W ∩ E` is regular. Let `s` be a regular system of parameters of `T_A`, let `x₀ ∈ s`, and let `r x < p` for `x ∈ s \ {x₀}`, with `r x ≠ 0` for at least one `x ∈ s \ {x₀}`. Let `z ∈ E'` with `z ∉ E` and `z ^ p = x₀ * ∏ x ∈ s \ {x₀}, x ^ r x`. Then `W` has a regular centre on an affine model of `E'/k` that contains the image of `A`.
 
-The handbook proves it by a toric chart in `E'`. For a prime `p`, the library proves it as `Singularity.toricInseparableStep_of_toricChartRegular hp (Singularity.toricChartRegular_of_prime hp)` (`Singularity/Valuation/ToricChartRegularProof.lean`). -/
+The handbook proves it by a toric chart in `E'`. For a prime `p`, the library proves it in `Singularity.toricInseparableStep_of_prime` (`Singularity/Valuation/ToricChartRegularProof.lean`). -/
 def ToricInseparableStep : Prop :=
   ∀ (E E' : Type u) [Field E] [Field E'] [Algebra k E] [Algebra k E'] [Algebra E E']
     [IsScalarTower k E E'], Algebra.trdeg k E = n → finrank E E' = p → IsPurelyInseparable E E' →
@@ -279,7 +279,7 @@ def ToricInseparableStep : Prop :=
 open scoped Classical in
 /-- **The toric case of the monomial step for an algebraic residue field.** This is `ToricInseparableStep p n k` for the valuations `W` with a residue field that is algebraic over `k` only.
 
-For a prime `p`, the library proves it from `Singularity.toricChartRegularResidueAlgebraic_of_prime` (`Singularity/Valuation/ToricChartRegularProof.lean`). -/
+For a prime `p`, the library proves it in `Singularity.toricInseparableStepResidueAlgebraic_of_prime` (`Singularity/Valuation/ToricChartRegularProof.lean`). -/
 def ToricInseparableStepResidueAlgebraic : Prop :=
   ∀ (E E' : Type u) [Field E] [Field E'] [Algebra k E] [Algebra k E'] [Algebra E E']
     [IsScalarTower k E E'], Algebra.trdeg k E = n → finrank E E' = p → IsPurelyInseparable E E' →

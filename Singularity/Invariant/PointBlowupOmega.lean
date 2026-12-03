@@ -3,8 +3,8 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Invariant.OriginChartIota
-import Singularity.Invariant.CossartPiltantOmegaBounds
-import Singularity.Invariant.MohBound
+import Singularity.Threefold.Polyhedron.CossartPiltantOmegaBounds
+import Singularity.Threefold.Moh.Bound
 
 /-!
 # Corollary 4.3.2 for point blowups, and cores of Theorems 3.2.6 and 3.2.7

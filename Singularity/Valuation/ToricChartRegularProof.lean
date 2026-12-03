@@ -9,7 +9,7 @@ import Singularity.Algebra.ToricQuotientRegular
 /-!
 # Steps 7 and 8 of the toric step: the local ring of the toric chart is regular
 
-This file proves `Singularity.ToricChartRegular p n k` for each prime `p` (Steps 4b to 8 of Volume 5, Lemma 4.3.12 of the handbook). With it, the hypothesis `hchart` of `Singularity.resolutionDimFourCharP_of_problemW_toricChart` is a theorem, and so is the monomial step of degree `p` (Volume 5, Theorem 4.3.14 of the handbook), `MonomialInseparableStep p n k` for each prime `p`.
+This file is part of the milestone of Target T7 (tamnd/singularity-lean#685, item B4.3). It proves `Singularity.ToricChartRegular p n k` for each prime `p` (Steps 4b to 8 of Volume 5, Lemma 4.3.12 of the handbook). With it, the hypothesis `hchart` of `Singularity.resolutionDimFourCharP_of_problemW_toricChart` is a theorem, and so is the monomial step of degree `p` (Volume 5, Theorem 4.3.14 of the handbook), `MonomialInseparableStep p n k` for each prime `p`.
 
 ## The proof
 
@@ -24,6 +24,7 @@ The map `Φ` gives a surjective map `D → T_q`, where `T` is the image of `Φ` 
 * `Singularity.isRegularLocalRing_centerSubring_eval₂Hom`: the abstract form of Steps 4b to 8.
 * `Singularity.toricChartRegularAt_of_finrank_prime`: `ToricChartRegularAt p W A` when `A ⊆ W ∩ E`, `p` is prime and `[E' : E] = p`.
 * `Singularity.toricChartRegular_of_prime`, `Singularity.toricChartRegularResidueAlgebraic_of_prime`.
+* `Singularity.toricInseparableStep_of_prime`, `Singularity.toricInseparableStepResidueAlgebraic_of_prime`: the toric step of degree `p` (Lemma 4.3.12 of Volume 5) for each prime `p`, with no hypothesis.
 * `Singularity.monomialInseparableStep_of_prime`, `Singularity.monomialInseparableStepResidueAlgebraic_of_prime`: the monomial step of degree `p` (Theorem 4.3.14 of Volume 5) for each prime `p`.
 * `Singularity.resolutionDimFourCharP_of_problemW_toricChartProof`: the reduction of `Singularity.resolutionDimFourCharP_of_problemW_toricChart` without the hypothesis `hchart`.
 
@@ -531,17 +532,26 @@ theorem toricChartRegularResidueAlgebraic_of_prime (hp : p.Prime) :
     ToricChartRegularResidueAlgebraic.{u} p n k :=
   fun _ _ _ _ _ _ _ _ _ hfin _ _ _ _ hAV _ _ => toricChartRegularAt_of_finrank_prime hAV hp hfin
 
+/-- **The toric step of degree `p`** (Volume 5, Lemma 4.3.12 of the handbook): `ToricInseparableStep p n k` holds for each prime `p`. Steps 1 to 4 and Step 9 are `Singularity.toricInseparableStep_of_toricChartRegular`, and Steps 4b to 8 are `Singularity.toricChartRegular_of_prime`. -/
+theorem toricInseparableStep_of_prime (hp : p.Prime) : ToricInseparableStep.{u} p n k :=
+  toricInseparableStep_of_toricChartRegular hp (toricChartRegular_of_prime hp)
+
+/-- **The toric step of degree `p` for an algebraic residue field**: `ToricInseparableStepResidueAlgebraic p n k` holds for each prime `p`. -/
+theorem toricInseparableStepResidueAlgebraic_of_prime (hp : p.Prime) :
+    ToricInseparableStepResidueAlgebraic.{u} p n k :=
+  toricInseparableStepResidueAlgebraic_of_toricChartRegular hp
+    (toricChartRegularResidueAlgebraic_of_prime hp)
+
 /-- **The monomial step of degree `p`** (Volume 5, Theorem 4.3.14 of the handbook): `MonomialInseparableStep p n k` holds for each prime `p` and each field `k` of characteristic `p`. -/
 theorem monomialInseparableStep_of_prime [hp : Fact p.Prime] [CharP k p] :
     MonomialInseparableStep.{u} p n k :=
-  monomialInseparableStep_of_toricInseparableStep
-    (toricInseparableStep_of_toricChartRegular hp.out (toricChartRegular_of_prime hp.out))
+  monomialInseparableStep_of_toricInseparableStep (toricInseparableStep_of_prime hp.out)
 
-/-- **The monomial step of degree `p` for an algebraic residue field**: `MonomialInseparableStepResidueAlgebraic p n k` holds for each prime `p` and each field `k` of characteristic `p`. -/
+/-- **The monomial step of degree `p` for an algebraic residue field**: `MonomialInseparableStepResidueAlgebraic p n k` holds for each prime `p` and each field `k` of characteristic `p`. It follows from `Singularity.toricInseparableStepResidueAlgebraic_of_prime` by `Singularity.monomialInseparableStepResidueAlgebraic_iff_toric`. -/
 theorem monomialInseparableStepResidueAlgebraic_of_prime [hp : Fact p.Prime] [CharP k p] :
     MonomialInseparableStepResidueAlgebraic.{u} p n k :=
-  monomialInseparableStepResidueAlgebraic_of_toricChartRegular
-    (toricChartRegularResidueAlgebraic_of_prime hp.out)
+  monomialInseparableStepResidueAlgebraic_iff_toric.2
+    (toricInseparableStepResidueAlgebraic_of_prime hp.out)
 
 end Hypothesis
 

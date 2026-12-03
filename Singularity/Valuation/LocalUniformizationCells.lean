@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.Abhyankar
+import Singularity.Valuation.Abhyankar.Basic
 import Singularity.Valuation.ResidueTranscendenceReduction
 
 /-!
@@ -53,7 +53,7 @@ This file proves only the case split. It does not prove local uniformization in 
 
 * The cells `(3, 1)`, `(2, 2)` and `(1, 3)` of dimension 4 have transcendence defect `s ≥ 1`. In positive characteristic they are open problems. Some subclasses are known, for example the complete case of Knaf and Kuhlmann (2009) and the discrete valuations of rank 1 with residue field `k`, but these subclasses are not the cells.
 * The cell `(4, 0)` is the Abhyankar case. Knaf and Kuhlmann [KK05] prove it when the residue field is separable over `k` (`localUniformization_abhyankar`), for example over a perfect field. The cell of this file asks for each field `k` of characteristic `p`, and the theorem of [KK05] is not in Lean. So the cell `(4, 0)` is a hypothesis here.
-* The reduction to rank 1 (`Singularity.RankOneReductionInDim`) is a theorem of the literature (Novacoski and Spivakovsky [NS14]). It is not proved in Lean, and it is a named hypothesis. This file does not check that the hypotheses of [NS14] match this form exactly: [NS14] work with a class of local rings, and the ground field and the form of local uniformization in [NS14] can differ from those of `LocalUniformizationInDim`.
+* The reduction to rank 1 (`Singularity.RankOneReductionInDim`) is a theorem of the literature (Novacoski and Spivakovsky [NS14]). Boxes B5 and A1 of the milestone S15 (#687) prove it from Volume 9, Proposition 3.43.8 of the handbook (`Singularity.T6RankReduction.rankOneReductionInDim_holds`). That file imports this one, so in this file it is still a named hypothesis. This file does not check that the hypotheses of [NS14] match this form exactly: [NS14] work with a class of local rings, and the ground field and the form of local uniformization in [NS14] can differ from those of `LocalUniformizationInDim`.
 * The theorems of Lipman and of Cossart and Piltant in transcendence degree 2 and 3 are hypotheses in dimension 4.
 * The reduction to an algebraic residue field is the proved theorem `Singularity.hasLocalUniformization_of_trdeg_le_trdeg_residueField_add`. The inequality `1 ≤ r ≤ n` is proved here, with the proved inequality of Abhyankar. These two steps are not hypotheses.
 
@@ -160,7 +160,7 @@ def LocalUniformizationRankOneInDim (p n : ℕ) : Prop :=
 
 /-- **The reduction to rank 1 in transcendence degree `n`** over fields of characteristic `p`: if local uniformization holds for the valuations of rank 1 in each transcendence degree `m ≤ n`, then it holds for all valuations in transcendence degree `n`.
 
-This is a theorem of the literature (Novacoski and Spivakovsky [NS14]). It is not proved in Lean. The main theorem of this file takes it as a named hypothesis. The file does not check that the exact hypotheses of [NS14] match this form. -/
+This is a theorem of the literature (Novacoski and Spivakovsky [NS14]). Boxes B5 and A1 of the milestone S15 (#687) prove it from Volume 9, Proposition 3.43.8 of the handbook: see `Singularity.T6RankReduction.rankOneReductionInDim_holds`. That file imports this one, so the main theorem of this file still takes it as a named hypothesis. The file does not check that the exact hypotheses of [NS14] match this form. -/
 def RankOneReductionInDim (p n : ℕ) : Prop :=
   (∀ m ≤ n, LocalUniformizationRankOneInDim.{u} p m) → LocalUniformizationInDim.{u} p n
 

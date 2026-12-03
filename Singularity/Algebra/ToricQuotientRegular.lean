@@ -2,13 +2,18 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Mathlib
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RamificationInertia.Ramification
+import Mathlib.RingTheory.RegularLocalRing.Polynomial
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.Smooth.Flat
 import Singularity.Algebra.Regular
 
 /-!
 # The toric step: the quotient of a polynomial local ring by the binomials is regular
 
-This file proves Steps 4b to 6 of the toric step (Volume 5, Lemma 4.3.12 of the handbook) for a general Noetherian local ring. The hypotheses below make `R` a regular local ring. Let `R` be a Noetherian local ring of dimension `d`, and let `x_1, ..., x_d` generate the maximal ideal `m` of `R`. Let `P = R[Y_1, ..., Y_d]`, let `c_i ∈ ℕ ^ d`, and let `Q` be a prime of `P` with `Q ∩ R = m` and `g_i = x_i - Y ^ (c_i) ∈ Q`. Then the ring `D = P_Q / (g_1, ..., g_d)` is a regular local ring (`Singularity.Algebra.isRegularLocalRing_quotient_binomials`).
+This file is part of the milestone of Target T7 (tamnd/singularity-lean#685, item B4.3). It proves Steps 4b to 6 of the toric step (Volume 5, Lemma 4.3.12 of the handbook) for a general Noetherian local ring. The hypotheses below make `R` a regular local ring. Let `R` be a Noetherian local ring of dimension `d`, and let `x_1, ..., x_d` generate the maximal ideal `m` of `R`. Let `P = R[Y_1, ..., Y_d]`, let `c_i ∈ ℕ ^ d`, and let `Q` be a prime of `P` with `Q ∩ R = m` and `g_i = x_i - Y ^ (c_i) ∈ Q`. Then the ring `D = P_Q / (g_1, ..., g_d)` is a regular local ring (`Singularity.Algebra.isRegularLocalRing_quotient_binomials`).
 
 ## The proof
 

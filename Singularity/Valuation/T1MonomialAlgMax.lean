@@ -26,6 +26,8 @@ This file is part of the Lean proof of Target T1 (milestone S10). The file `Sing
 * `Singularity.mulArchimedean_of_comap_eq`: an algebraic extension keeps an archimedean value group.
 * `Singularity.exists_valuation_aeval_eq_dominant`: each polynomial in `y` has the value of its dominant monomial (Section 3.53).
 * `Singularity.isAlgebraicallyMaximalIn_henselization_of_hasFreeValues`: the general form of fact (M1). For `y ∈ Ω` algebraically independent over `k` with values that are linearly independent over `ℤ`, the henselization of `k(y)` is algebraically maximal.
+* `Singularity.algebraicIndependent_of_valuation_laurentMonomial`: elements with free values are algebraically independent (Section 3.53).
+* `Singularity.isAlgebraicallyMaximalIn_henselization_of_comap_eq`: fact (M1) for a value basis of a valuation of rank 1, with any transcendence degree. Target T6 uses it for the Abhyankar cell.
 * `Singularity.isAlgebraicallyMaximalIn_henselization_of_isT1Setting`: the same in the setting of Target T1. This is the statement of the hypothesis `MonomialBaseMaximal p r` of the perturbation lemma.
 * `Singularity.monomialAlgebraicallyMaximal_holds`: fact (M1) in the form `MonomialAlgebraicallyMaximal p r`, for a prime `p`.
 * `Singularity.completeCase_of_henselizationDense`: `HenselizationDense p r` gives `CompleteCase p r`, for a prime `p`.
@@ -574,6 +576,17 @@ theorem exists_valuation_aeval_eq_dominant (hy : ∀ i, y i ≠ 0)
       exact lt_of_le_of_ne (hmax d' hd'.1) fun h => hd'.2 (hinj _ _ h)
   rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq', hsum, hterm d hd]
 
+/-- **Free values give algebraic independence** (Volume 9, Section 3.53 of the handbook). Let the nonzero constants have value 1, and let the Laurent monomials in `y` have distinct values. Then `y_1, ..., y_n` are algebraically independent over `k`. A polynomial `f ≠ 0` has the value of its dominant monomial, and this value is not 0. -/
+theorem algebraicIndependent_of_valuation_laurentMonomial (hy : ∀ i, y i ≠ 0)
+    (hk : ∀ c : k, c ≠ 0 → U.valuation (algebraMap k L c) = 1)
+    (hind : ∀ a : Fin n → ℤ, U.valuation (laurentMonomial y a) = 1 → a = 0) :
+    AlgebraicIndependent k y := by
+  refine algebraicIndependent_iff_injective_aeval.2 ((injective_iff_map_eq_zero _).2 fun f hf => ?_)
+  by_contra hf0
+  obtain ⟨d, -, -, hd⟩ := exists_valuation_aeval_eq_dominant U hy hk hind hf0
+  rw [hf, map_zero, eq_comm, Valuation.zero_iff] at hd
+  exact laurentMonomial_ne_zero hy _ hd
+
 end Dominant
 
 /-! ### The value group of `V` -/
@@ -838,38 +851,45 @@ theorem isAlgebraicallyMaximalIn_henselization_of_isT1Setting (p : ℕ) [Fact p.
   exact isAlgebraicallyMaximalIn_henselization_of_hasFreeValues p
     (fun _ hc => valuation_algebraMap_eq_one_of_isT1Setting hS hc) hz hfree
 
-/-- **The henselization of `k(x)` is algebraically maximal** (Volume 9, Section 3.55, fact (M1) of the handbook). In the setting of Target T1, let `k` have characteristic `p > 0`, and let `x` be a value basis of `V`. Then the henselization of `B = k(x)` in `Ω` is algebraically maximal. The images `y` of `x` in `Ω` have values that are linearly independent over `ℤ`. By the dominant monomial, they are algebraically independent over `k`. -/
-theorem isAlgebraicallyMaximalIn_henselization_of_isValueBasis (p : ℕ) [Fact p.Prime] [CharP k p]
-    (hS : IsT1Setting r k K Ω V W) {x : Fin r → K} (hx : IsValueBasis V x) :
+/-- **The henselization of `k(x)` is algebraically maximal, for a valuation of rank 1** (Volume 9, Section 3.55, fact (M1), and Proposition 13.7.3, and Volume 5, Corollary 4.5.6 of the handbook). Let `k` have characteristic `p > 0`, let `Ω` be algebraic over `K`, and let `W ∩ K = V`. Let `V` have dimension 1 and rational rank `r`, and let `x` be a value basis of `V`. Then the henselization of `B = k(x)` in `Ω` is algebraically maximal. The images `y` of `x` in `Ω` have values that are linearly independent over `ℤ`. By the dominant monomial, they are algebraically independent over `k`. The transcendence degree of `K` over `k` is not used. -/
+theorem isAlgebraicallyMaximalIn_henselization_of_comap_eq (p : ℕ) [Fact p.Prime] [CharP k p]
+    (hcomap : W.comap (algebraMap K Ω) = V) (hdim : ringKrullDim V = 1)
+    (hr : rationalRank V = r) {x : Fin r → K} (hx : IsValueBasis V x) :
     IsAlgebraicallyMaximalIn
       (henselization W.valuation ((adjoin k (Set.range x)).map (IsScalarTower.toAlgHom k K Ω)))
       W.valuation := by
   classical
-  have hcomap := hS.comap_eq
+  have : MulArchimedean W.ValueGroupˣ :=
+    have := mulArchimedean_of_ringKrullDim_eq_one V hr hdim
+    mulArchimedean_of_comap_eq V hcomap
   set y : Fin r → Ω := fun i => algebraMap K Ω (x i) with hy
   have hy0 : ∀ i, y i ≠ 0 := fun i => (_root_.map_ne_zero _).2 (hx.ne_zero i)
   have hly : ∀ a, laurentMonomial y a = algebraMap K Ω (laurentMonomial x a) := fun a =>
     (map_laurentMonomial (algebraMap K Ω) x a).symm
-  have hk : ∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1 := fun _ hc =>
-    valuation_algebraMap_eq_one_of_isT1Setting hS hc
+  have hk : ∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1 := fun _ hc => by
+    rw [IsScalarTower.algebraMap_apply k K Ω, ← valuation_eq_one_iff_of_comap_eq hcomap]
+    exact MonomialValuation.valuation_algebraMap_eq_one (V := V) hc
   have hind : HasFreeValues W y := by
     intro a ha
     refine hx.independent a ?_
     rwa [hly, ← valuation_eq_one_iff_of_comap_eq hcomap] at ha
-  have hinj : Function.Injective (MvPolynomial.aeval (R := k) y) := by
-    rw [injective_iff_map_eq_zero]
-    intro f hf
-    by_contra hf0
-    obtain ⟨d, -, -, hd⟩ := exists_valuation_aeval_eq_dominant W hy0 hk hind hf0
-    rw [hf, map_zero, eq_comm, Valuation.zero_iff] at hd
-    exact laurentMonomial_ne_zero hy0 _ hd
-  have hindy : AlgebraicIndependent k y := algebraicIndependent_iff_injective_aeval.2 hinj
+  have hindy : AlgebraicIndependent k y :=
+    algebraicIndependent_of_valuation_laurentMonomial W hy0 hk hind
   have hB : (adjoin k (Set.range x)).map (IsScalarTower.toAlgHom k K Ω) =
       adjoin k (Set.range y) := by
     rw [adjoin_map, ← Set.range_comp]
     rfl
   rw [hB]
-  exact isAlgebraicallyMaximalIn_henselization_of_isT1Setting p hS hindy hind
+  exact isAlgebraicallyMaximalIn_henselization_of_hasFreeValues p hk hindy hind
+
+/-- **The henselization of `k(x)` is algebraically maximal** (Volume 9, Section 3.55, fact (M1) of the handbook). In the setting of Target T1, let `k` have characteristic `p > 0`, and let `x` be a value basis of `V`. Then the henselization of `B = k(x)` in `Ω` is algebraically maximal. This is `Singularity.isAlgebraicallyMaximalIn_henselization_of_comap_eq`. -/
+theorem isAlgebraicallyMaximalIn_henselization_of_isValueBasis (p : ℕ) [Fact p.Prime] [CharP k p]
+    (hS : IsT1Setting r k K Ω V W) {x : Fin r → K} (hx : IsValueBasis V x) :
+    IsAlgebraicallyMaximalIn
+      (henselization W.valuation ((adjoin k (Set.range x)).map (IsScalarTower.toAlgHom k K Ω)))
+      W.valuation :=
+  isAlgebraicallyMaximalIn_henselization_of_comap_eq p hS.comap_eq hS.data.ringKrullDim_eq
+    hS.data.rationalRank_eq hx
 
 /-- **Fact (M1) of Section 3.55** (Volume 9 of the handbook). For a prime `p`, the hypothesis `Singularity.T1CompleteCase.MonomialAlgebraicallyMaximal p r` holds. -/
 theorem monomialAlgebraicallyMaximal_holds (p r : ℕ) [Fact p.Prime] :
