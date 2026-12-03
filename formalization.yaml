@@ -20013,3 +20013,47 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7, issue #685, box B1.4. The restriction of W to L^q has the rational rank of W, and its value group is finitely generated if and only if the value group of W is finitely generated.'
+    - name: Singularity.IsGoodRing
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. Volume IX, Definition 3.50.1 of the handbook. A good ring of K: a regular local k-subalgebra, essentially of finite type, with fraction field K and dominated by V, with a regular system of parameters (x_1, ..., x_m, t) such that the values of x_1, ..., x_m are linearly independent.'
+    - name: Singularity.IsGoodRing.isState
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. The parameters x_1, ..., x_m of a good ring give a state.'
+    - name: Singularity.IsGoodRing.coe_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. The parameters x_1, ..., x_m of a good ring are not zero.'
+    - name: Singularity.IsGoodRing.hasFreeValues
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. The values of the parameters x_1, ..., x_m of a good ring are linearly independent.'
+    - name: Singularity.GoodRingMonomialOfPropertyM
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T7 (issue #685), Level 7. Volume IX, Lemma 3.50.6 of the handbook for A = k. The property M gives a good ring on which each element of a finite set Z is a monomial in x times a unit. A named statement, not an axiom. The handbook proof uses Lemmas 3.50.2 and 3.50.3, and these are not in Lean.'
+    - name: Singularity.PropertyMOfGoodRing
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T7 (issue #685), Level 7. Volume IX, Proposition 3.50.7 of the handbook, statement 2 gives statement 1: a good ring gives the property M. It follows from RationalM and GoodRingLeHenselization (T7RamifiedStep.propertyMOfGoodRing_of_rationalM).'
+    - name: Singularity.GoodRingLeHenselization
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T7 (issue #685), Level 7. Volume IX, Proposition 3.50.5 of the handbook, the embedding: if A is a good ring of K with parameters (x, t), then K lies in the henselization of k(x, t). A named statement, not an axiom. The handbook proof uses the completion, flatness, etale algebras and henselian local rings, and these are not in Lean.'
+    - name: Singularity.T7RamifiedStep.exists_isGoodRing_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. Volume IX, Lemma 3.50.10 of the handbook, Steps 2 to 5, for each prime l: if A is a good ring of K with parameters (x, t), u is a unit of A, z^l = u x^a and l does not divide all a_i, then K[z] has a good ring with parameters (x'', t) that contains A. The proof uses the toric chart and the dimension formula in place of Lemma 3.50.3.'
+    - name: Singularity.T7RamifiedStep.propertyMRamifiedRadicalStep_of_goodRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. GoodRingMonomialOfPropertyM and PropertyMOfGoodRing give PropertyMRamifiedRadicalStep (Lemma 3.50.10 for l = p with Proposition 3.50.7). Conditional on the two open statements.'
+    - name: Singularity.T7RamifiedStep.propertyMOfGoodRing_of_rationalM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. Volume IX, Proposition 3.50.7 of the handbook, statement 2 gives statement 1: RationalM and GoodRingLeHenselization give PropertyMOfGoodRing. For a finitely generated value group the proof uses Target T1 and no input. Conditional on the two open statements.'
+    - name: Singularity.T7RamifiedStep.propertyMRamifiedRadicalStep_of_rationalM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. GoodRingMonomialOfPropertyM, RationalM and GoodRingLeHenselization give PropertyMRamifiedRadicalStep. Conditional on the three open statements. The axioms are propext, Classical.choice and Quot.sound.'
