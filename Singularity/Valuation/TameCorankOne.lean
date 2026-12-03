@@ -58,7 +58,7 @@ The theorem `Singularity.localUniformization_of_tame_of_wild` states its conclus
 
 This file does not prove local uniformization or the property M for any valuation. The definitions `Singularity.LocalUniformizationTameCorankOne`, `Singularity.PropertyMTameCorankOne`, `Singularity.LocalUniformizationWildCorankOne` and `Singularity.PropertyMWildCorankOne` are statements. They are not theorems of the library.
 
-* The proof of the statements of Target T2 is not in this file. For a prime `p` it is in `Singularity/Valuation/T2Proof.lean`. The case `p = 0` is not proved in Lean. Target T3 is open.
+* The proof of the statements of Target T2 is not in this file. For a prime `p` it is in `Singularity/Valuation/T2Proof.lean`, and for `p = 0` and each `p` it is in `Singularity/Valuation/T2CharZero.lean` (`Singularity.T2CharZero.localUniformizationTameCorankOne_all` and `Singularity.T2CharZero.propertyMTameCorankOne_all`). Target T3 is open.
 * The file does not prove the inequality `dim_{F_p} Γ/pΓ ≤ r`.
 * The file does not prove the equivalent form of the condition with elements `x_1, ..., x_r` of `K`.
 * The file keeps the two statements of Target T2 separate, and also the two statements of Target T3. The property M gives local uniformization (`Singularity.hasLocalUniformization_of_hasPropertyM` in `Singularity/Valuation/PropertyMLocalUniformization.lean`), but this file does not use it.

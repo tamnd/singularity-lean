@@ -535,6 +535,8 @@ import Singularity.Valuation.T2MonomialTransform
 import Singularity.Valuation.T2Proof
 import Singularity.Valuation.T2CharZeroMaximal
 import Singularity.Valuation.T2CharZeroComplete
+import Singularity.Valuation.T2CharZeroChain
+import Singularity.Valuation.T2CharZero
 import Singularity.Valuation.T2SupportSequence
 import Singularity.Valuation.T2TieOddDistance
 import Singularity.Valuation.T2RationalSubfield
