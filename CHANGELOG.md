@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.1 - 2026-12-04
+
 ### Added
 
 - Prove boxes B6 and A2 of Target T7 (issue #685) in `Singularity/Valuation/T7MonomialJacobianOne.lean`. `Singularity.monomialJacobianInDim_one` proves `MJ(1, k)` (Volume 9, Proposition 2.8.14 of the handbook) for a perfect field $k$ of characteristic $p$, with no hypothesis, and `Singularity.IsInT7Class.monomialJacobian_one` proves `MJ(F, V)` for each pair of the class $C(1, k)$. The proof uses box B1: the class goes down to each subfield of finite index, and the local ring $T_A$ at the center has dimension one and residue field $k$. `Singularity.localUniformizationPthRootStep_one` proves the statement `LocalUniformizationPthRootStep p 1` of Target T7 for a prime $p$. The theorems `Singularity.monomialJacobian_of_forall_exists_coordinate` and `Singularity.monomialJacobian_of_forall_ringKrullDim_eq_one` now ask their hypothesis only for the fields $M$ with $[F : M] < \infty$. Before this change the hypothesis was false at $M = k$.
