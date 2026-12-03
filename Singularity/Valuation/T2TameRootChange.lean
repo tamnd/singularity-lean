@@ -77,7 +77,9 @@ theorem exists_valuation_sub_ne (hd : 0 < d) (hψ : ∀ u, ψ' u ^ d = ψ u)
   obtain ⟨S, e, heF, h1S, hrep, rfl⟩ := exists_sum_of_mem_sup hψF hd hψ hz
   refine ⟨e 1, heF 1, fun u hu => ?_⟩
   have hsum : ∑ a ∈ S, e a * (ψ' a : Ω) - e 1 = ∑ a ∈ S.erase 1, e a * (ψ' a : Ω) := by
-    rw [← Finset.add_sum_erase S _ h1S, map_one, Units.val_one, mul_one, add_sub_cancel_left]
+    have h := Finset.add_sum_erase S (fun a => e a * (ψ' a : Ω)) h1S
+    simp only [map_one, Units.val_one, mul_one] at h
+    rw [← h, add_sub_cancel_left]
   rw [hsum] at hu
   have hψu0 : W.valuation (ψ u : Ω) ≠ 0 := (Valuation.ne_zero_iff _).2 (ψ u).ne_zero
   rcases (S.erase 1).eq_empty_or_nonempty with hE | hE
@@ -182,9 +184,7 @@ theorem le_valuation_sub (hd : 0 < d) (hψ : ∀ u, ψ' u ^ d = ψ u)
   have hyc := hy c hc
   by_cases h0 : θ₀ - c = 0
   · rw [h0, map_zero] at hyc
-    have hy0 : y = 0 := le_antisymm hyc zero_le
-    rw [hy0]
-    exact zero_le
+    exact hyc.trans zero_le'
   obtain ⟨u, hu⟩ := hLv _ (sub_mem hθ₀ (hBL hc)) h0
   have hdist : W.valuation (θ₀ - c) ≠ W.valuation (-(b' - c)) := by
     rw [Valuation.map_neg]
@@ -234,8 +234,8 @@ theorem transcendental_of_le_sup (hd : 0 < d) (hψ : ∀ u, ψ' u ^ d = ψ u)
   haveI : IsScalarTower B' (adjoin B (Set.range fun u => (ψ' u : Ω))) Ω :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
   have h2 : IsAlgebraic (adjoin B (Set.range fun u => (ψ' u : Ω))) θ₀ :=
-    halg.extendScalars fun a b hab => Subtype.ext (congrArg Subtype.val hab)
-  exact h (h2.restrictScalars (R := B))
+    halg.extendScalars (algebraMap B' _).injective
+  exact h (IsAlgebraic.restrictScalars B h2)
 
 end Distance
 
@@ -364,25 +364,6 @@ theorem unionTameRootChange_holds : UnionTameRootChange.{u} p r := by
   · exact le_valuation_sub hd0 hψ'u h1ψ' hψB hBv hBL hLv' hB'Y hθ₀L hy hb
   · exact isGLB_of_le_sup hd0 hψ'u h1ψ' hψB hBv hBL hLv' hBB' hB'Y hθ₀L hglb
 
-/-- The henselization of `F^h(θ)` is the henselization of `F(θ)`. -/
-theorem henselization_sup_eq {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω]
-    (W : ValuationSubring Ω) (S : Set Ω) (θ : Ω) :
-    henselization W.valuation (henselization W.valuation (adjoin k S) ⊔ adjoin k {θ}) =
-      henselization W.valuation (adjoin k (insert θ S)) := by
-  apply le_antisymm
-  · refine (isHenselizationIn_henselization _ _).le_of_isHenselianIn _
-      (isHenselizationIn_henselization _ _).isHenselianIn (sup_le ?_ ?_)
-    · exact (isHenselizationIn_henselization _ _).mono (adjoin.mono k _ _ (Set.subset_insert θ S))
-        (isHenselizationIn_henselization _ _)
-    · exact adjoin_simple_le_iff.2 ((isHenselizationIn_henselization W.valuation _).le
-        (subset_adjoin k _ (Set.mem_insert θ S)))
-  · refine (isHenselizationIn_henselization _ _).mono ?_ (isHenselizationIn_henselization _ _)
-    rw [adjoin_le_iff]
-    rintro z (rfl | hz)
-    · exact (le_sup_right : adjoin k {z} ≤ _) (mem_adjoin_simple_self k z)
-    · exact (le_sup_left : henselization W.valuation (adjoin k S) ≤ _)
-        ((isHenselizationIn_henselization W.valuation _).le (subset_adjoin k S hz))
-
 /-- **The tame base change over the T1 base** (Volume 9, Lemma 4.3.1 (1) and Lemma 4.3.4 of the handbook, for the roots `y_i ^ d = z_i`). The named hypothesis `Singularity.T2TieRational.TameRootChange p r` holds. The field `L'` is `k(y, θ₀)^h`. The proof applies `tameRootChange_core` to the Laurent monomials in `z` and in `y`. -/
 theorem tameRootChange_holds : TameRootChange.{u} p r := by
   intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS z L θ₀ θ hz hC hD ϖ _ hglb d hd0 _ y hy
@@ -396,7 +377,8 @@ theorem tameRootChange_holds : TameRootChange.{u} p r := by
   have hψ'u : ∀ u, ψ' u ^ d = ψ u := fun u => Units.ext (by
     rw [Units.val_pow_eq_pow_val, hψ'def, hψdef, T1OddPart.coe_monomialHom,
       T1OddPart.coe_monomialHom]
-    simpa using laurentMonomial_pow_eq (RingHom.id Ω) hy (Multiplicative.toAdd u))
+    have e := laurentMonomial_pow_eq (RingHom.id Ω) hy (Multiplicative.toAdd u)
+    rwa [RingHom.id_apply] at e)
   have h1ψ' : ∀ u, W.valuation (ψ' u : Ω) = 1 → u = 1 := fun u hu => by
     rw [hψ'def, T1OddPart.coe_monomialHom] at hu
     exact Multiplicative.toAdd.injective ((hyfree _ hu).trans toAdd_one.symm)
