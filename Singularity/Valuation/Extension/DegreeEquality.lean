@@ -66,13 +66,13 @@ theorem ValuationSubring.finrank_add_finrank_le_finrank {V V' : ValuationSubring
       ∃ r : E', algebraMap E' (ResidueField V') r = residue V' ⟨algebraMap K L c, hc⟩) :
     finrank E (ResidueField V) + finrank E' (ResidueField V') ≤ finrank K L := by
   letI iF : ∀ b : Bool, Field (cond b E' E) := fun b =>
-    match b with
-    | true => inferInstanceAs (Field E')
-    | false => inferInstanceAs (Field E)
-  letI iA : ∀ b : Bool, Algebra (cond b E' E) (ResidueField (cond b V' V)) := fun b =>
-    match b with
-    | true => inferInstanceAs (Algebra E' (ResidueField V'))
-    | false => inferInstanceAs (Algebra E (ResidueField V))
+    Bool.rec (motive := fun b => Field (cond b E' E)) ‹Field E› ‹Field E'› b
+  letI iA : ∀ b : Bool,
+      Algebra (cond b E' E) (ResidueField (cond b V' V : ValuationSubring L)) := fun b =>
+    Bool.rec
+      (motive := fun b => Algebra (cond b E' E) (ResidueField (cond b V' V : ValuationSubring L)))
+      ‹Algebra E (ResidueField V)›
+      ‹Algebra E' (ResidueField V')› b
   have hinj : Function.Injective fun b : Bool => cond b V' V := by
     intro a b hab
     cases a <;> cases b
@@ -89,8 +89,9 @@ theorem ValuationSubring.finrank_add_finrank_le_finrank {V V' : ValuationSubring
       (cond i V' V).comap (algebraMap K L) = (cond l V' V).comap (algebraMap K L) :=
     fun i l => (h0 i).trans (h0 l).symm
   have hF : ∀ (l : Bool) (c : K) (hc : algebraMap K L c ∈ cond l V' V),
-      ∃ r : cond l E' E, algebraMap (cond l E' E) (ResidueField (cond l V' V)) r =
-        residue (cond l V' V) ⟨algebraMap K L c, hc⟩ := by
+      ∃ r : cond l E' E,
+        algebraMap (cond l E' E) (ResidueField (cond l V' V : ValuationSubring L)) r =
+          residue (cond l V' V : ValuationSubring L) ⟨algebraMap K L c, hc⟩ := by
     intro l
     cases l
     · exact hE
@@ -100,9 +101,7 @@ theorem ValuationSubring.finrank_add_finrank_le_finrank {V V' : ValuationSubring
   have h1 : ∀ l : Bool,
       Nat.card ((cond l V' V).ValueGroupˣ ⧸ (⊤ : Subgroup (cond l V' V).ValueGroupˣ)) = 1 :=
     fun _ => Subgroup.index_top
-  have hV : Nat.card (V.ValueGroupˣ ⧸ (⊤ : Subgroup V.ValueGroupˣ)) = 1 := Subgroup.index_top
-  have hV' : Nat.card (V'.ValueGroupˣ ⧸ (⊤ : Subgroup V'.ValueGroupˣ)) = 1 := Subgroup.index_top
-  simp only [Fintype.sum_bool, h1, hV, hV', cond_true, cond_false, one_mul] at h
+  simp only [Fintype.sum_bool, h1, Bool.cond_true, Bool.cond_false, one_mul] at h
   rw [add_comm]
   exact h
 
