@@ -16,7 +16,7 @@ This file is part of Level 5 of the milestone of Target T7 (tamnd/singularity-le
 
 ## The setting
 
-The log Jacobian ideal `J_D(f)` of the handbook uses the derivations `∂_{z_j}` dual to a family of coordinates `z` of a regular local ring `R`. The library has it as `Singularity.derivLogJacobian D x Δ f` for a family of coordinates `Singularity.IsCoordinateFamily p D x` (`Singularity/Valuation/T7NormalForm.lean`). The library does not construct a family of coordinates for each regular local ring that is essentially of finite type over `k`. This is the open statement `Singularity.RegularParametersArePBasis`. So the statement `Singularity.HasMonomialLogJacobian p f` asks for a family of coordinates whose values are a regular system of parameters, a set `Δ` of indices (the normal crossings divisor) and exponents `α` with `J_Δ(f) = x^α R`.
+The log Jacobian ideal `J_D(f)` of the handbook uses the derivations `∂_{z_j}` dual to a family of coordinates `z` of a regular local ring `R`. The library has it as `Singularity.derivLogJacobian D x Δ f` for a family of coordinates `Singularity.IsCoordinateFamily p D x` (`Singularity/Valuation/T7NormalForm.lean`). The library does not construct a family of coordinates for each regular local ring that is essentially of finite type over `k`. This is the statement `Singularity.RegularParametersArePBasis`, which `Singularity/Valuation/T7RegularPBasis.lean` proves. So the statement `Singularity.HasMonomialLogJacobian p f` asks for a family of coordinates whose values are a regular system of parameters, a set `Δ` of indices (the normal crossings divisor) and exponents `α` with `J_Δ(f) = x^α R`.
 
 The derivations are derivations over `ℤ`. If `k` is perfect of characteristic `p`, a derivation `δ` over `ℤ` is `k`-linear: each `c ∈ k` is `e ^ p`, so `δ c = p e ^ (p - 1) δ e = 0`. So for the class of Target T7 this is the same as the `k`-derivations of the handbook.
 
@@ -48,7 +48,7 @@ For Proposition 2.8.13, let `s ⊆ V` be finite. The theorem of Temkin and the F
 
 ## What is not proved
 
-* The file does not construct the coordinate of `T_A` in dimension one. It needs that `T_A` has dimension `n = 1` (Volume 9, Lemma 2.8.2, part 3, box B1.3 of Level 1) and a `p`-basis of `T_A` (`Singularity.RegularParametersArePBasis` in dimension one). So `MJ(1, k)` is proved for the pairs where the coordinate exists, and for the local ring of the affine line at a point.
+* The file does not construct the coordinate of `T_A` in dimension one. It needs that `T_A` has dimension `n = 1` (Volume 9, Lemma 2.8.2, part 3, box B1.3 of Level 1) and a `p`-basis of `T_A`. `Singularity/Valuation/T7RegularPBasis.lean` gives the `p`-basis (`Singularity.monomialJacobian_of_forall_ringKrullDim_eq_one`). So `MJ(1, k)` is proved for the pairs where `T_A` has dimension one and residue field `k`, and for the local ring of the affine line at a point.
 * `MJ(n, k)` for `n ≥ 2` is not proved. It is open for `n ≥ 4` (Problem 2.8.16).
 * The theorem of Temkin (`Singularity.localUniformization_inseparable`) is an explicit hypothesis of Proposition 2.8.13. The library does not prove it.
 

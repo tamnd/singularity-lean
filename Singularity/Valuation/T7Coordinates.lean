@@ -23,9 +23,9 @@ This file constructs families of coordinates (`Singularity.IsCoordinateFamily` o
 * `Singularity.isCoordinateFamily_localization_mvPolynomial` and `Singularity.normalForm_localization_mvPolynomial`: the family of coordinates and Proposition 2.8.10 of Volume 9 of the handbook for each local localization of `k[x]` that is a domain.
 * `Singularity.isCoordinateFamily_originLocalRing`, `Singularity.normalForm_originLocalRing` and `Singularity.isMonomialModPow_originLocalRing`: the family of coordinates, the forms (A) and (B), and the monomial form modulo `p`-th powers for the local ring of `k[x]` at the origin.
 
-## The open statement
+## The statement on regular parameters
 
-`Singularity.RegularParametersArePBasis` states that a regular system of parameters of a regular local ring essentially of finite type over a perfect field `k`, with residue field `k`, is a `p`-basis. The usual proof uses the theorem of Kunz, which is not in Mathlib. This statement is not proved here. `Singularity.RegularParametersArePBasis.isMonomialModPow` gives the normal form from it.
+`Singularity.RegularParametersArePBasis` states that a regular system of parameters of a regular local ring essentially of finite type over a perfect field `k`, with residue field `k`, is a `p`-basis. The proof uses the theorem of Kunz. It is `Singularity.regularParametersArePBasis` in `Singularity/Valuation/T7RegularPBasis.lean`. `Singularity.RegularParametersArePBasis.isMonomialModPow` gives the normal form from it.
 
 ## The proof
 
@@ -450,9 +450,9 @@ end Origin
 
 section RegularParameters
 
-/-- **The regular parameters are a `p`-basis** (an open statement). Let `k` be a perfect field of characteristic `p`, and let `R` be a regular local ring that is essentially of finite type over `k`, with residue field `k`. Then each regular system of parameters `z_1, …, z_n` of `R` is a `p`-basis of `R`. That is, each element of `R` is `∑_c g_c ^ p z^c` over `c ∈ {0, …, p - 1}^n`, with unique `g_c ^ p`.
+/-- **The regular parameters are a `p`-basis** (the statement). Let `k` be a perfect field of characteristic `p`, and let `R` be a regular local ring that is essentially of finite type over `k`, with residue field `k`. Then each regular system of parameters `z_1, …, z_n` of `R` is a `p`-basis of `R`. That is, each element of `R` is `∑_c g_c ^ p z^c` over `c ∈ {0, …, p - 1}^n`, with unique `g_c ^ p`.
 
-The usual proof: `R` is finite over `R^p` because `k` is perfect and `R` is essentially of finite type, the monomials `z^c` generate `R` over `R^p` by Nakayama's lemma, and `R` is free of rank `p^n` over `R^p` by the theorem of Kunz. The theorem of Kunz is not in Mathlib, so this statement stays open here. With this statement, `RegularParametersArePBasis.exists_isCoordinateFamily` gives a family of coordinates and `RegularParametersArePBasis.isMonomialModPow` gives the normal form. For the local ring at the origin and its standard parameters, `isRingPBasis_originCoord` proves the conclusion. -/
+The usual proof: `R` is finite over `R^p` because `k` is perfect and `R` is essentially of finite type, the monomials `z^c` generate `R` over `R^p` by Nakayama's lemma, and `R` is free of rank `p^n` over `R^p` by the theorem of Kunz. The statement is proved in `Singularity/Valuation/T7RegularPBasis.lean` (`Singularity.regularParametersArePBasis`), with the theorem of Kunz of `Singularity/Algebra/KunzRegular.lean`. With this statement, `RegularParametersArePBasis.exists_isCoordinateFamily` gives a family of coordinates and `RegularParametersArePBasis.isMonomialModPow` gives the normal form. For the local ring at the origin and its standard parameters, `isRingPBasis_originCoord` proves the conclusion. -/
 def RegularParametersArePBasis (p : ℕ) [Fact p.Prime] (k : Type u) [Field k] [CharP k p]
     [PerfectRing k p] : Prop :=
   ∀ (R : Type v) [CommRing R] [IsRegularLocalRing R] [Algebra k R] [Algebra.EssFiniteType k R]
@@ -465,7 +465,7 @@ variable {p : ℕ} [Fact p.Prime] {k : Type u} [Field k] [CharP k p] [PerfectRin
   {R : Type v} [CommRing R] [IsRegularLocalRing R] [Algebra k R] [Algebra.EssFiniteType k R]
   [CharP R p] [DecidableEq R]
 
-/-- **The regular parameters give a family of coordinates**, under the open statement `RegularParametersArePBasis`. -/
+/-- **The regular parameters give a family of coordinates**, under the statement `RegularParametersArePBasis`. -/
 theorem RegularParametersArePBasis.exists_isCoordinateFamily
     (h : RegularParametersArePBasis.{u, v} p k) (hres : Function.Bijective (algebraMap k (ResidueField R)))
     {n : ℕ} {z : Fin n → R} (hz : Function.Injective z)
@@ -473,7 +473,7 @@ theorem RegularParametersArePBasis.exists_isCoordinateFamily
     ∃ D : Fin n → Derivation k R R, IsCoordinateFamily p D z :=
   ⟨_, (h R hres n z hz hs).isCoordinateFamily (exists_pow_eq_algebraMap p)⟩
 
-/-- **Proposition 2.8.10, the last claim, for a regular local ring** (Volume 9 of the handbook), under the open statement `RegularParametersArePBasis`. Let `R` be a regular local domain that is essentially of finite type over a perfect field `k`, with residue field `k`, and let `z` be a regular system of parameters. Then there are derivations `D` such that `D` and `z` are a family of coordinates, and each `f` with `J_D(f) = z^α R` is monomial modulo `p`-th powers. -/
+/-- **Proposition 2.8.10, the last claim, for a regular local ring** (Volume 9 of the handbook), under the statement `RegularParametersArePBasis`. Let `R` be a regular local domain that is essentially of finite type over a perfect field `k`, with residue field `k`, and let `z` be a regular system of parameters. Then there are derivations `D` such that `D` and `z` are a family of coordinates, and each `f` with `J_D(f) = z^α R` is monomial modulo `p`-th powers. -/
 theorem RegularParametersArePBasis.isMonomialModPow [IsDomain R]
     (h : RegularParametersArePBasis.{u, v} p k) (hres : Function.Bijective (algebraMap k (ResidueField R)))
     {n : ℕ} {z : Fin n → R} (hz : Function.Injective z)
