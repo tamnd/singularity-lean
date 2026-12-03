@@ -8,7 +8,7 @@ import Singularity.Valuation.T1SubCaseTwoB
 /-!
 # Case 2 of the dominant index theorem over the union base for Target T2
 
-This file is a step to Target T2 of the milestone HR2 (issue #580, item B6). It proves the named hypothesis `Singularity.T2DefectStep.CaseTwoOffValue` of `Singularity/Valuation/T2DefectStep.lean`. This is Case 2 of the dominant index theorem over a union base (Volume 9, Theorem 5.3.8 of the handbook, the proof, Case 2 with Sub-cases 2a and 2b), over the union base `B = h(k(ψ(G)))` of `G' = n₀⁻¹G`, where `ψ(u) ^ n₀ = φ(u)`. The file also proves the graded `p`-basis of the union base (Lemma 4.2.18 for the base `B`) and the inputs of the tie theorem over `B` (Theorem 5.7.15, part 1, and Theorem 5.7.9, Step 2). The hypotheses `DominanceAtValue` and `CaseOneDichotomy` stay open.
+This file is a step to Target T2 of the milestone HR2 (issue #580, item B6). It proves the named hypothesis `Singularity.T2DefectStep.CaseTwoOffValue` of `Singularity/Valuation/T2DefectStep.lean`. This is Case 2 of the dominant index theorem over a union base (Volume 9, Theorem 5.3.8 of the handbook, the proof, Case 2 with Sub-cases 2a and 2b), over the union base `B = h(k(ψ(G)))` of `G' = n₀⁻¹G`, where `ψ(u) ^ n₀ = φ(u)`. The file also proves the graded `p`-basis of the union base (Lemma 4.2.18 for the base `B`) and the inputs of the tie theorem over `B` (Theorem 5.7.15, part 1, and Theorem 5.7.9, Step 2). The hypothesis `DominanceAtValue` is proved in `Singularity/Valuation/T2DominanceAtValue.lean`. The hypothesis `CaseOneDichotomy` stays open.
 
 ## Main results
 
@@ -35,7 +35,7 @@ Step 0 of Theorem 5.7.9 changes the base to `G_λ = G' + ℤλ`, where `λ` is t
 
 ## What is not proved
 
-* `DominanceAtValue` (Theorem 5.3.8 for `λ ∈ G'`, kernel 13 in Target T1) is not proved here. The Target T1 proof (`Singularity/Valuation/T1DominanceAtValue.lean`, `Singularity/Valuation/T1TieValue.lean`, `Singularity/Valuation/T1TieRootObstruction.lean`, `Singularity/Valuation/T1OddPart.lean`) uses the Laurent monomials of `k(z)` with free values in the radical grading of `L(θ, y)` with `y_i ^ (p ^ n) = z_i`. Over the union base we can take as the field of roots the union base of the map `u ↦ ψ(u) ^ (1 / p ^ n)`. This is a map of groups, because the Frobenius map of `Ω` is bijective. `gradedPBasis_unionBase` and `Singularity.T2DefectStep.isAlgebraicallyMaximalIn_unionBase_of_eq_one` apply to it. The radical grading of `L(θ, y)`, the tie value (Theorem 5.3.7 from `TieOddPartObstruction`) and the application of kernel 13 are not ported.
+* `DominanceAtValue` (Theorem 5.3.8 for `λ ∈ G'`, kernel 13 in Target T1) is not proved here. It is proved in `Singularity/Valuation/T2DominanceAtValue.lean`, with the union base of the map `u ↦ ψ(u) ^ (1 / p ^ n)` as the field of roots.
 * `CaseOneDichotomy` is not proved here.
 * Target T2 is not proved here. Local uniformization in characteristic `p` in dimension 4 or more is open, and this file does not prove it.
 

@@ -3,20 +3,20 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.Data.Int.Interval
-import Singularity.Valuation.LimitKeyPolynomial
+import Singularity.Valuation.KeyPolynomial.LimitKeyPolynomial
 
 /-!
 # Part 4 of MacLane-Vaquié for a discrete valuation of rank 1
 
 Let `v` be a valuation on a field `K`, and let `ν` be a valuation on `K[X]` that extends `v`. Assume that the values of `ν` are discrete of rank 1: for `c ≠ 0` and each `d`, only finitely many values of `ν` lie between `c` and `d` (`hdisc`). This holds if `ν` takes values in `ℤᵐ⁰`, that is, if the additive values are in `ℤ ∪ {∞}` (`Singularity.finite_Icc_inter_range_int`). This file proves the form of part 4 of Theorem 3.3.5 of Volume 3 of the handbook that MacLane proved for this case [Mac36]. The chain of ordinary augmentations is finite and ends with `ν`, or `ν` is its limit, and the limit augmentations of Vaquié [Vaq07] give nothing new.
 
-`Singularity/Valuation/MacLaneChain.lean` proves that `ν` is the limit of the chain of MacLane (`Singularity.macLaneChain_eventually_eq`). This file adds three results.
+`Singularity/Valuation/KeyPolynomial/MacLaneChain.lean` proves that `ν` is the limit of the chain of MacLane (`Singularity.macLaneChain_eventually_eq`). This file adds three results.
 
 1. The values of `ν` on the key polynomials of the chain. Let the chain be infinite, and let the degrees of the key polynomials `φᵢ` be bounded. This is the case if `ν` has a nonzero support. Then `ν(φᵢ)` tends to `∞` in additive notation. This is the precise point where the discreteness enters: from some index on, the `φᵢ` have one degree, and then the values `ν(φᵢ)` increase strictly in additive notation. A strictly increasing sequence of values of `ν` is not bounded.
 2. Continuous families. Let `μᵢ = [μ; φᵢ, γᵢ]` be a continuous family of augmentations of one degree (`Singularity.ContinuousFamily`), with `μᵢ ≤ ν` for each `i` in additive notation, with `ν = μ` in degree less than the degree of the family, and with values `γᵢ` that are values of `ν`. In the construction of Vaquié, `γᵢ = ν(φᵢ)`. Then each `f` with `ν(f) ≠ ∞` is stable, and `μᵢ(f) = ν(f)` for `i` large. So `ν` is the limit of the family on these polynomials. The values `γᵢ` tend to `∞`. If `ν` has support `0`, then each polynomial is stable, and the family has no limit key polynomial.
 3. The limit step. Let `φ` be a limit key polynomial for such a family. Then `ν(φ) = ∞`. The only value `γ` that is admissible for the limit augmentation `[μ_∞; φ, γ]` is `γ = ∞`, and this limit augmentation is `ν`. Thus a limit step can only be the last step, and it ends with `ν`.
 
-The conventions are those of `Singularity/Valuation/KeyPolynomials.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the handbook is `∀ f, ν f ≤ μ f` here, a large additive value is a small value here, and `∞` is `0`.
+The conventions are those of `Singularity/Valuation/KeyPolynomial/Basic.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the handbook is `∀ f, ν f ≤ μ f` here, a large additive value is a small value here, and `∞` is `0`.
 
 ## The proof
 

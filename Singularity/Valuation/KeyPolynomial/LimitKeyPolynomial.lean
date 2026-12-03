@@ -2,17 +2,17 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.LimitAugmentation
+import Singularity.Valuation.KeyPolynomial.LimitAugmentation
 
 /-!
 # The limit key polynomial is a key polynomial for the limit augmentation
 
-This file continues `Singularity/Valuation/LimitAugmentation.lean`. Let `μᵢ = [μ; φᵢ, γᵢ]` be a continuous family of one degree `d` (`ContinuousFamily μ ι`), let `φ` be a limit key polynomial (`ContinuousFamily.IsLimitKeyPolynomial`), and let `w = [μ_∞; φ, γ]` be the limit augmentation with `γ ≤ μᵢ φ` for each `i`. The file proves two results.
+This file continues `Singularity/Valuation/KeyPolynomial/LimitAugmentation.lean`. Let `μᵢ = [μ; φᵢ, γᵢ]` be a continuous family of one degree `d` (`ContinuousFamily μ ι`), let `φ` be a limit key polynomial (`ContinuousFamily.IsLimitKeyPolynomial`), and let `w = [μ_∞; φ, γ]` be the limit augmentation with `γ ≤ μᵢ φ` for each `i`. The file proves two results.
 
 1. The polynomial `φ` is a key polynomial for `w` in the sense of `KeyPolynomial` (Definition 3.3.3 of Volume 3 of the handbook). That is, `φ` is monic, `w`-irreducible and `w`-minimal. This needs no hypothesis beyond the hypotheses that make `w` a valuation.
 2. Let `μᵢ ≤ ν` for each `i` in additive notation, and let `ν` agree with `μ` in degree less than `d`. Then `w = [μ_∞; φ, ν(φ)]` agrees with `ν` on the polynomials of degree at most `deg φ` if and only if `φ` has the largest `ν`-value (in additive notation) among the monic polynomials of degree `deg φ`. Thus the claim "`w` and `ν` agree in degree `≤ deg φ`" is false for an arbitrary limit key polynomial. It is true for a limit key polynomial of largest `ν`-value. Each monic polynomial `ψ` of degree `deg φ` with `ν(ψ) ≥ ν(φ)` in additive notation is again a limit key polynomial. So if the largest value is attained, it is attained by a limit key polynomial.
 
-The conventions are those of `Singularity/Valuation/KeyPolynomials.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the additive notation of the handbook is `∀ f, ν f ≤ μ f` here, and "the largest additive value" is "the smallest value" here.
+The conventions are those of `Singularity/Valuation/KeyPolynomial/Basic.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the additive notation of the handbook is `∀ f, ν f ≤ μ f` here, and "the largest additive value" is "the smallest value" here.
 
 ## The proof
 

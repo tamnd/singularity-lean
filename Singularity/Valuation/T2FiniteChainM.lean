@@ -61,13 +61,14 @@ section State
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F] {V : ValuationSubring F}
 
-/-- **The chart at the origin.** Let `y_1, ..., y_n` be algebraically independent over `k` with values less than 1, and let `F = k(y)`. Let `A` be the localization of `k[y]` at the center of `V`, and let `D = {y_1, ..., y_n}`. Then `(A, D)` is a state of `F` for `V`. Each product `u y^a` with a unit `u` of `A` and `a ∈ ℤ^n` is a monomial of `(A, D)`. -/
+/-- **The chart at the origin.** Let `y_1, ..., y_n` be algebraically independent over `k` with values less than 1, and let `F = k(y)`. Let `A` be the localization of `k[y]` at the center of `V`, and let `D = {y_1, ..., y_n}`. Then `(A, D)` is a state of `F` for `V`. Each product `u y^a` with a unit `u` of `A` and `a ∈ ℤ^n` is a monomial of `(A, D)`, and the elements of `D` are the `y_i`. -/
 theorem exists_isState_of_injective {σ : Type*} [Fintype σ] [Nonempty σ] (hk : ∀ c : k, algebraMap k F c ∈ V)
     {y : σ → F} (hinj : Function.Injective (MvPolynomial.aeval (R := k) y))
     (hy : ∀ i, V.valuation (y i) < 1) (htop : IntermediateField.adjoin k (Set.range y) = ⊤) :
     ∃ (A : Subalgebra k F) (D : Finset A), IsState V A D ∧
       (∀ z ∈ Algebra.adjoin k (Set.range y), z ∈ A) ∧
-      ∀ (u : A), IsUnit u → ∀ n : σ → ℤ, IsMonomial A D ((u : F) * ∏ i, y i ^ n i) := by
+      (∀ (u : A), IsUnit u → ∀ n : σ → ℤ, IsMonomial A D ((u : F) * ∏ i, y i ^ n i)) ∧
+      ∀ d : A, d ∈ D ↔ ∃ i, (d : F) = y i := by
   classical
   set φ : MvPolynomial σ k →+* F := (MvPolynomial.aeval (R := k) y).toRingHom with hφ
   have hφinj : Function.Injective φ := hinj
@@ -190,7 +191,10 @@ theorem exists_isState_of_injective {σ : Type*} [Fintype σ] [Nonempty σ] (hk 
     change (a : F) * (a : F)⁻¹ = 1
     exact mul_inv_cancel₀ ha0
   refine ⟨A, Finset.univ.image ι, ⟨hreg, hfin, hfrac, fun a => hAV a a.2, hdom, hpart⟩,
-    hadjA, fun u hu n => ⟨u, hu, fun a => n (Function.invFun ι a), ?_⟩⟩
+    hadjA, fun u hu n => ⟨u, hu, fun a => n (Function.invFun ι a), ?_⟩, fun d => ?_⟩
+  swap
+  · simp only [Finset.mem_image, Finset.mem_univ, true_and]
+    exact ⟨fun ⟨i, hi⟩ => ⟨i, hi ▸ hι i⟩, fun ⟨i, hi⟩ => ⟨i, Subtype.ext ((hι i).trans hi.symm)⟩⟩
   rw [Finset.prod_image fun i _ i' _ h => hιinj h]
   refine congrArg _ (Finset.prod_congr rfl fun i _ => ?_)
   rw [hι]
@@ -989,7 +993,7 @@ theorem hasPropertyM_of_isAlgebraicallyMaximalIn (hcomap : W.comap (algebraMap K
     rwa [show t' = t from Subtype.ext heq] at ht'
   have hinj := injective_aeval_of_adjoin_eq_top hzEind htop
   -- The state.
-  obtain ⟨A, D, hA, hadjA, hmonoA⟩ := exists_isState_of_injective (V := VE) hkE hinj hylt htop
+  obtain ⟨A, D, hA, hadjA, hmonoA, -⟩ := exists_isState_of_injective (V := VE) hkE hinj hylt htop
   have hyA : ∀ o, y o ∈ A := fun o => hadjA _ (Algebra.subset_adjoin ⟨o, rfl⟩)
   have hTA : TE ∈ A := by
     have h4 : TE = y none + algebraMap k E (c n) := (sub_add_cancel _ _).symm

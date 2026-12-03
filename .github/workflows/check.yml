@@ -28,6 +28,8 @@ jobs:
         run: python3 scripts/style.py
       - name: escape hatches
         run: sh scripts/scan.sh
+      - name: library layout
+        run: python3 scripts/layout.py
       - name: statement hashes
         run: sha256sum --check --strict manifests/statements.sha256
 
