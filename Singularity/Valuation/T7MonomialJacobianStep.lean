@@ -20,7 +20,7 @@ The proof combines two results. The normal form (`Singularity.IsCoordinateFamily
 * `Singularity.hasRegularCenter_of_derivLogJacobian_eq_span`: Corollary 2.8.11 for a family of coordinates of `R` whose values are a regular system of parameters and whose residue classes are `p`-th powers.
 * `Singularity.hasRegularCenter_of_derivLogJacobian_eq_span_of_residue`: the same statement with the hypothesis of the handbook on the residue field: `k` is perfect and the residue field of `R` is `k`.
 * `Singularity.hasRegularCenter_of_derivLogJacobian_eq_span_mvPolynomial`: Corollary 2.8.11 with no hypothesis on the coordinates, for the field of fractions `E` of `k[x_i : i ∈ σ]` over a perfect field `k`, the model `k[x]` and a valuation centered at the origin. Then `R = k[x]_{(x)}`, and each family of derivations dual to `x` is a family of coordinates. `Singularity.exists_derivation_dual_mvPolynomial` gives such a family.
-* `Singularity.RegularParametersArePBasis.hasRegularCenter_of_derivLogJacobian_eq_span`: Corollary 2.8.11 for each regular system of parameters, from the open statement `Singularity.RegularParametersArePBasis` of `Singularity/Valuation/T7Coordinates.lean`.
+* `Singularity.RegularParametersArePBasis.hasRegularCenter_of_derivLogJacobian_eq_span`: Corollary 2.8.11 for each regular system of parameters, from the statement `Singularity.RegularParametersArePBasis` of `Singularity/Valuation/T7Coordinates.lean`. `Singularity/Valuation/T7RegularPBasis.lean` proves that statement and gives the theorem with no hypothesis.
 * `Singularity.isLocalization_centerSubring`: the local ring `T_A` at the center is a localization of `A`.
 * `Singularity.isPurelyInseparable_of_finrank_eq_prime`: an extension of degree `p` with an element `θ ∉ E` such that `θ ^ p ∈ E` is purely inseparable. So the statements above do not assume that `E'/E` is purely inseparable.
 
@@ -28,7 +28,7 @@ The file also removes the hypothesis `MonomialInseparableStepRankOne` from the t
 
 ## What is not proved
 
-* For a general regular local ring that is essentially of finite type over a perfect field, the family of coordinates is a hypothesis. It exists if `Singularity.RegularParametersArePBasis` holds, and that statement is open in the library (the theorem of Kunz is not in Mathlib).
+* For a general regular local ring that is essentially of finite type over a perfect field, the family of coordinates is a hypothesis here. It exists by `Singularity.RegularParametersArePBasis`, which `Singularity/Valuation/T7RegularPBasis.lean` proves.
 * The statement MJ of Section 11.6 of the textbook, that the log Jacobian ideal becomes monomial on some model, is not proved. It is open for `n ≥ 4`.
 
 ## References
@@ -207,7 +207,7 @@ theorem hasRegularCenter_of_derivLogJacobian_eq_span_of_residue [PerfectRing k p
   obtain ⟨b, rfl⟩ := surjective_frobenius k p a
   exact ⟨algebraMap k _ b, by rw [frobenius_def, map_pow]⟩
 
-/-- **Corollary 2.8.11 for each regular system of parameters, from the open statement `RegularParametersArePBasis`** (Volume 9 of the handbook). Let `k` be perfect, and let the residue field of the regular local ring `R = T_A` be `k`. Let `z` be a regular system of parameters of `R`. Assume `Singularity.RegularParametersArePBasis`. Then there are derivations `D` such that `D` and `z` are a family of coordinates, and for each `θ ∈ E' \ E` with `θ ^ p = f ∈ R` and `J_D(f) = z^α R`, `W` has a regular center on an affine model of `E'/k` that contains `A`. -/
+/-- **Corollary 2.8.11 for each regular system of parameters, from the statement `RegularParametersArePBasis`** (Volume 9 of the handbook). Let `k` be perfect, and let the residue field of the regular local ring `R = T_A` be `k`. Let `z` be a regular system of parameters of `R`. Assume `Singularity.RegularParametersArePBasis`. Then there are derivations `D` such that `D` and `z` are a family of coordinates, and for each `θ ∈ E' \ E` with `θ ^ p = f ∈ R` and `J_D(f) = z^α R`, `W` has a regular center on an affine model of `E'/k` that contains `A`. -/
 theorem RegularParametersArePBasis.hasRegularCenter_of_derivLogJacobian_eq_span
     [PerfectRing k p] (h : RegularParametersArePBasis.{v, u} p k) (hfin : finrank E E' = p)
     (W : ValuationSubring E') {A : Subalgebra k E} (hAV : ∀ a ∈ A, a ∈ W.comap (algebraMap E E'))

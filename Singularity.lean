@@ -36,6 +36,7 @@ import Singularity.Algebra.PIndependence
 import Singularity.Algebra.PBasisDifferentials
 import Singularity.Algebra.PBasisExistence
 import Singularity.Algebra.PBasisRing
+import Singularity.Algebra.RegularPBasis
 import Singularity.Algebra.PBasisSeparable
 import Singularity.Algebra.SeparatingBasis
 import Singularity.Algebra.RegularSequence
@@ -321,6 +322,7 @@ import Singularity.Valuation.T7MonomialJacobian
 import Singularity.Valuation.T7TwoCases
 import Singularity.Valuation.T7MonomialJacobianStep
 import Singularity.Valuation.T7PropertyMStep
+import Singularity.Valuation.T7RegularPBasis
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof

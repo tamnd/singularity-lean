@@ -18086,7 +18086,7 @@ status:
     - name: Singularity.IsCoordinateFamily
       kind: definition
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), Level 3. A family of coordinates x of characteristic p with dual derivations D. The derivations satisfy D_i x_j = 1 if i = j and 0 if not, they commute, their p-th powers are zero, and an element that all D_i kill is a p-th power. These are the facts of Volume V, Lemma 4.4.1 and (F1) of the handbook. T7Coordinates.lean constructs such a family for the polynomial ring over a perfect field and for each of its localizations. For a regular local ring over a perfect field the family comes from the open statement RegularParametersArePBasis.'
+      note: 'Part of the work on Target T7 (issue #685), Level 3. A family of coordinates x of characteristic p with dual derivations D. The derivations satisfy D_i x_j = 1 if i = j and 0 if not, they commute, their p-th powers are zero, and an element that all D_i kill is a p-th power. These are the facts of Volume V, Lemma 4.4.1 and (F1) of the handbook. T7Coordinates.lean constructs such a family for the polynomial ring over a perfect field and for each of its localizations. For a regular local ring over a perfect field the family comes from the statement RegularParametersArePBasis, which Singularity.regularParametersArePBasis proves.'
     - name: Singularity.residualDerivLogJacobian
       kind: definition
       status: proved
@@ -19003,12 +19003,52 @@ status:
       note: 'Part of the work on Target T7 (issue #685), item B3.1. Volume IX, Proposition 2.8.10 of the handbook, the last claim, for the local ring of k[x] at the origin, with k a perfect field. If J_D(f) = x^alpha R, then f is monomial modulo p-th powers.'
     - name: Singularity.RegularParametersArePBasis
       kind: statement
-      status: open
-      note: 'Part of the work on Target T7 (issue #685), item B3.1. A regular system of parameters of a regular local ring essentially of finite type over a perfect field k, with residue field k, is a p-basis. This is a definition of a proposition, not an axiom. The usual proof uses the theorem of Kunz, which is not in Mathlib. It is open here.'
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. A regular system of parameters of a regular local ring essentially of finite type over a perfect field k, with residue field k, is a p-basis. This is a definition of a proposition, not an axiom. It is proved by Singularity.regularParametersArePBasis, with the theorem of Kunz.'
     - name: Singularity.RegularParametersArePBasis.isMonomialModPow
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), item B3.1. The statement RegularParametersArePBasis gives a family of coordinates for a regular system of parameters and the monomial form of Volume IX, Proposition 2.8.10 of the handbook. RegularParametersArePBasis is a hypothesis.'
+    - name: Singularity.Algebra.isWeaklyRegular_ofFn_of_span_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. A regular system of parameters of a regular local ring is a weakly regular sequence.'
+    - name: Singularity.Algebra.eq_zero_of_monomialSum_mem_span_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. Let z be a regular system of parameters of a regular local ring R that contains a field k. A sum of the monomials z^c, 0 <= c_i < p, with coefficients in k lies in the ideal (z_1^p, ..., z_n^p) only if all the coefficients are zero.'
+    - name: Singularity.Algebra.exists_mem_frobeniusAdjoin_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. Let R be a noetherian local ring with residue field k, and let z generate the maximal ideal. Each element of R is a sum of the elements a^p z^c modulo the ideal (z_1^p, ..., z_n^p).'
+    - name: Singularity.Algebra.finite_frobeniusPushforward
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. A ring essentially of finite type over a perfect field is finite over its subring of p-th powers.'
+    - name: Singularity.Algebra.isRingPBasis_of_isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. Let R be a regular local ring essentially of finite type over a perfect field k, with residue field k. Then each regular system of parameters of R is a p-basis. The proof uses Nakayama and the theorem of Kunz.'
+    - name: Singularity.regularParametersArePBasis
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. The statement RegularParametersArePBasis holds.'
+    - name: Singularity.exists_isCoordinateFamily_of_isRegularSystemOfParameters
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. A regular system of parameters of a regular local ring essentially of finite type over a perfect field k, with residue field k, has derivations that make it a family of coordinates.'
+    - name: Singularity.isMonomialModPow_of_isRegularSystemOfParameters
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. Volume IX, Proposition 2.8.10 of the handbook, the last claim, for a regular local domain essentially of finite type over a perfect field k, with residue field k, and each regular system of parameters. No hypothesis on coordinates.'
+    - name: Singularity.hasRegularCenter_of_derivLogJacobian_eq_span_of_isRegularSystemOfParameters
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B4.4. Volume IX, Corollary 2.8.11 of the handbook for each regular system of parameters of R, with k perfect and residue field k. No hypothesis on coordinates.'
+    - name: Singularity.monomialJacobian_of_forall_ringKrullDim_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box B6. Volume IX, Proposition 2.8.14 of the handbook: MJ(F, nu) holds if the local ring T_A at the center of each regular affine model A has dimension one and residue field k. The statement on T_A (box B1.3) is a hypothesis.'
     - name: Singularity.T5Perturb.aeval_add_eq_sum_hasseDeriv
       kind: theorem
       status: proved
@@ -19128,7 +19168,7 @@ status:
     - name: Singularity.RegularParametersArePBasis.hasRegularCenter_of_derivLogJacobian_eq_span
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), item B4.4. Volume IX, Corollary 2.8.11 of the handbook for each regular system of parameters of R, with k perfect and residue field k. The open statement RegularParametersArePBasis is a hypothesis.'
+      note: 'Part of the work on Target T7 (issue #685), item B4.4. Volume IX, Corollary 2.8.11 of the handbook for each regular system of parameters of R, with k perfect and residue field k. The statement RegularParametersArePBasis is a hypothesis. Singularity.regularParametersArePBasis proves it.'
     - name: Singularity.hasRegularCenter_of_derivLogJacobian_eq_span_mvPolynomial
       kind: theorem
       status: proved
