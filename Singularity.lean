@@ -94,6 +94,7 @@ import Singularity.Algebra.DerivationSeparable
 import Singularity.Algebra.DerivationGradings
 import Singularity.Algebra.DerivationCoefficients
 import Singularity.Algebra.QuadraticTransformFactor
+import Singularity.Algebra.QuadraticFactorization
 import Singularity.Algebra.IntersectionNumber
 import Singularity.Algebra.PartialDerivCharP
 import Singularity.Algebra.PurelyInseparableSurface
