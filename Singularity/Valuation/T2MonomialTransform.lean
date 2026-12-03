@@ -425,7 +425,7 @@ theorem monomialTransform : MonomialTransform.{u} := by
     have hvt : V.valuation (t : F) = 1 := hS.valuation_eq_one_of_isUnit htu
     refine ⟨((⟨a, ha⟩ * t : A) : F), hmapσ _ hat, (t : F), hmapσ _ ht, hvt, ?_⟩
     rw [Subalgebra.coe_mul, mul_div_cancel_right₀ _ (ne_zero_of_valuation_eq_one V hvt)]
-    rfl
+    all_goals rfl
   -- The parameters `ζ` of `A'`.
   have hsL : s ∈ L := hR0L hsR0
   let ζ : Option (Fin m) → L := fun o => o.elim
@@ -466,6 +466,7 @@ theorem monomialTransform : MonomialTransform.{u} := by
         refine ⟨c', ?_⟩
         have h1 := hJzJ (hmaxJz _ ((mem_maximalIdeal _).mpr hc'))
         convert h1 using 1
+        all_goals exact Subtype.ext (by simp)
       · obtain ⟨q, -, rfl⟩ := Finset.mem_image.mp hg'
         refine ⟨0, ?_⟩
         rw [map_zero, sub_zero]
@@ -486,25 +487,27 @@ theorem monomialTransform : MonomialTransform.{u} := by
     | algebraMap c' =>
       refine ⟨c', ?_⟩
       convert J.zero_mem using 1
-      exact sub_eq_zero.mpr (Subtype.ext (by simp))
+      all_goals exact sub_eq_zero.mpr (Subtype.ext (by simp))
     | add x y hx hy ihx ihy =>
       obtain ⟨c1, h1⟩ := ihx
       obtain ⟨c2, h2⟩ := ihy
       refine ⟨c1 + c2, ?_⟩
       convert J.add_mem h1 h2 using 1
-      apply Subtype.ext
-      simp only [Subalgebra.coe_sub, Subalgebra.coe_add, Subalgebra.coe_algebraMap, map_add]
-      ring
+      all_goals
+        apply Subtype.ext
+        simp only [Subalgebra.coe_sub, Subalgebra.coe_add, Subalgebra.coe_algebraMap, map_add]
+        ring
     | mul x y hx hy ihx ihy =>
       obtain ⟨c1, h1⟩ := ihx
       obtain ⟨c2, h2⟩ := ihy
       refine ⟨c1 * c2, ?_⟩
       convert J.add_mem (J.mul_mem_right ⟨y, hR0L hy⟩ h1) (J.mul_mem_left (algebraMap k L c1) h2)
         using 1
-      apply Subtype.ext
-      simp only [Subalgebra.coe_sub, Subalgebra.coe_add, Subalgebra.coe_mul,
-        Subalgebra.coe_algebraMap, map_mul]
-      ring
+      all_goals
+        apply Subtype.ext
+        simp only [Subalgebra.coe_sub, Subalgebra.coe_add, Subalgebra.coe_mul,
+          Subalgebra.coe_algebraMap, map_mul]
+        ring
   -- The ideal `J` is the maximal ideal of `A'`.
   have hζmax : ∀ o, ζ o ∈ maximalIdeal L := by
     intro o
@@ -585,7 +588,7 @@ theorem monomialTransform : MonomialTransform.{u} := by
     exact hJmax
   have hcardle : (Finset.univ.image ζ).card ≤ m + 1 := by
     refine Finset.card_image_le.trans ?_
-    rw [Finset.card_univ, Fintype.card_option, Fintype.card_fin]
+    simp
   obtain ⟨hpartL, hcardL⟩ := isPart_of_span_eq hdimL hspanL hcardle
   have hζinj : Function.Injective ζ := by
     have h1 : (Finset.univ.image ζ).card = (Finset.univ : Finset (Option (Fin m))).card := by
