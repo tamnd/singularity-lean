@@ -350,7 +350,8 @@ variable {p r : ℕ} {k K Ω : Type*} [Field k] [IsAlgClosed k] [CharP k p] [Fie
   {W : ValuationSubring Ω} {g : Fin r → Additive V.ValueGroupˣ} {x : Fin r → K}
   {ψ ψ' : V.ValueGroupˣ →* Ωˣ} {n : ℕ}
 
-omit [IsAlgClosed k] [IsScalarTower k K Ω] [IsScalarTower k V K] in
+set_option maxHeartbeats 1600000 in
+omit [IsScalarTower k K Ω] [IsScalarTower k V K] in
 /-- **The union base of the roots is the radical base.** Let a monomial `ψ(u)` of value `1` have `u = 1`, and let `ψ'(u) ^ (p ^ n) = ψ(u)`. Then the union base of `ψ'` is `B(ψ'(g))`, with `B` the union base of `ψ`. The union base of `ψ'` lies in `B(ψ'(G))` (`Singularity.T2DominanceAtValue.unionBase_le_sup`), so the `p ^ n`-th power of each of its elements lies in `B`. Each element of `B` is a box sum for the monomials `ψ(g)` (`Singularity.isBoxSum_of_gradedPBasis`), so each element of the union base of `ψ'` is a sum `∑_a c_a ψ'(g) ^ a` with `c_a ∈ B` (`Singularity.exists_sum_algebraMap_mul_prod`). -/
 theorem unionBase_eq_sup [Fact p.Prime] (hS : IsT2Setting r k K Ω V W)
     (hd : IsMonomialData p V g x) (h1 : ∀ u : V.ValueGroupˣ, W.valuation (ψ u : Ω) = 1 → u = 1)
@@ -390,7 +391,8 @@ theorem unionBase_eq_sup [Fact p.Prime] (hS : IsT2Setting r k K Ω V W)
     rw [map_mul, map_prod]
     refine mul_mem ((le_sup_left : unionBase k W ψ ≤ _) (β a).2) (prod_mem fun i _ => ?_)
     rw [map_pow]
-    exact pow_mem ((le_sup_right : adjoin k _ ≤ _) (subset_adjoin k _ ⟨i, rfl⟩)) _
+    exact pow_mem ((le_sup_right : adjoin k _ ≤ _)
+      (subset_adjoin k (Set.range fun i => monomial ψ' (g i)) ⟨i, rfl⟩)) _
   · rintro _ ⟨i, rfl⟩
     exact mem_unionBase ψ' _
 
@@ -404,8 +406,8 @@ set_option maxHeartbeats 1600000 in
 /-- **The distance of a component over a field of roots** (Volume 9, Lemmas A3.15 and A3.16, with Corollary 4.3.11 (1) and (5), over a general base). Let `θ₀` be a coordinate of `L` over a base `B`, let `L(θ)/L` be a defect step, and let `f ∈ B[X]` with `f(θ₀) = ℘(θ) - ℘(s)` for some `s ∈ L`. Let `y_i ^ (p ^ n) = u_i ∈ B`, and let `E = B(y)` have a graded `p`-basis of monomials in `y`. Let each value of `B` be the `p ^ n`-th power of a value of `E`, let each element of `Ω` of value `1` be near an element of `E`, and let the values `w(c y ^ a)` with `c ∈ B` separate the exponents `a`. Let `f = F + ℘(∑_a y ^ a R_a)` with `R_a ∈ B[X]` and `F ∈ E[X]`. Let `1 < ρ`, and let some `w(F(θ₀) - c)` with `c ∈ E` be less than `ρ ^ p`. Then for each `a ≠ 0`, some `w(y ^ a R_a(θ₀) - e)` with `e ∈ E` is less than `ρ`.
 
 The proof is the proof of `Singularity.T2RadicalBase.exists_radicalComponent_sub_lt` for Target T1. The value grading of `M = L(θ, y)` comes from the separation of the values (`Singularity.T2DominanceAtValue.isValueGrading_radicalGrading_of_ne`), and the immediate extension `M / E` comes from the values and the residues of `E`, as in `Singularity.T2RadicalBase.exists_isFrobeniusDescent_of_roots`. -/
-theorem exists_radicalComponent_sub_lt_of_roots {k Ω : Type*} [Field k] {p : ℕ} [CharP k p]
-    [Field Ω] [Algebra k Ω] {W : ValuationSubring Ω} [MulArchimedean W.ValueGroup]
+theorem exists_radicalComponent_sub_lt_of_roots {k Ω : Type u} [Field k] {p : ℕ} [CharP k p]
+    [Field Ω] [IsAlgClosed Ω] [Algebra k Ω] {W : ValuationSubring Ω} [MulArchimedean W.ValueGroup]
     {L B E : IntermediateField k Ω} {θ₀ θ : Ω} (hC : IsCoordinateOver W B L θ₀)
     (hD : IsDefectStep p k W L θ) {r n : ℕ} {u y : Fin r → Ω} (hu : ∀ i, u i ∈ B)
     (hy : ∀ i, y i ^ p ^ n = u i) (hEdef : B ⊔ adjoin k (Set.range y) = E)
@@ -660,7 +662,8 @@ theorem unionCaseOneIrrational_of_cutValueConstant (hV : UnionCutValueConstant.{
   -- The radical base is the union base of `ψ'`.
   have hE := unionBase_eq_sup hS hd h1 hψ'
   have hmax : IsAlgebraicallyMaximalIn
-      (unionBase k W ψ ⊔ adjoin k (Set.range fun i => monomial ψ' (g i))) W.valuation := by
+      (unionBase k W ψ ⊔ adjoin k (Set.range fun i => monomial ψ' (g i)) : IntermediateField k Ω)
+      W.valuation := by
     rw [← hE]
     exact T2DefectStep.isAlgebraicallyMaximalIn_unionBase_of_eq_one hp hS hd h1'
   have hvalE : ∀ b ∈ unionBase k W ψ, b ≠ 0 →
