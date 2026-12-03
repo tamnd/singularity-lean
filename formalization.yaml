@@ -13594,6 +13594,38 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.3.9, Steps 1 to 3 of the proof (Lemma 6.8.1), of the handbook. A p-basis (c_i) of N with c_i in F can be changed to a p-basis (c_i w_i^p) of N whose values are linearly independent over Q, when the value group has at least d values that are linearly independent over Q."
+    - name: Singularity.T3ClosureAction.approxClosure
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook. The closure of a subfield A of Ω, the set of the elements that A approximates. It is a subfield."
+    - name: Singularity.T3ClosureAction.isSequentiallyComplete_approxClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook. If Ω is sequentially complete, then so is the closure of a subfield."
+    - name: Singularity.T3ClosureAction.instMulSemiringActionFieldClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.3, part 2 (Lemma 6.6.2), of the handbook. A group that acts on A by automorphisms that keep the valuation acts on the closure of A in the complete field Ω by the continuous extensions."
+    - name: Singularity.T3ClosureAction.valuation_smul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.3, part 2 (Lemma 6.6.2), of the handbook. The continuous extension of σ keeps the valuation."
+    - name: Singularity.T3ClosureAction.orbitContinuous_fieldClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.3, part 3 (Lemma 6.6.2), of the handbook. If the stabilizers of the points of A are open, then the orbit maps of the points of the closure of A are continuous."
+    - name: Singularity.T3ClosureAction.isometryGroup
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook. The group G of the automorphisms of the algebraic closure of K in Ω over K that keep the valuation, with the topology of pointwise convergence."
+    - name: Singularity.T3ClosureAction.instCompactSpaceIsometryGroup
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook. The group G is compact."
+    - name: Singularity.T3ClosureAction.finite_stabilizer_ne_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.4, Step 0 of the proof (Theorem 6.6.3), with Lemma 7.3.1 (Lemma 6.6.1) and Lemma 7.3.3 (Lemma 6.6.2), of the handbook. The stabilizer lemma holds for the action of G on the closure C of the algebraic closure of K."
     - name: Singularity.T3CompletionDegree.pSubring_bot_eq
       kind: theorem
       status: proved
