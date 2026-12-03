@@ -614,6 +614,7 @@ import Singularity.Valuation.T8ModelSchemeSeparated
 import Singularity.Valuation.T8ModelSchemeProper
 import Singularity.Valuation.T8ModelSchemeNormal
 import Singularity.Valuation.T8PrincipalPoles
+import Singularity.Valuation.T8TraceIdeal
 import Singularity.Valuation.T8RemovalModel
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
