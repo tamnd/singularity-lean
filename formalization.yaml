@@ -14274,6 +14274,146 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 6.7.4, Case 2, of the handbook, and the research notes on Target T3, A11, link L9. If D(ξ)/ξ generates J_R(D), then E = (ξ/D(ξ)) D has J_R(E) = R and E ξ = ξ."
+    - name: Singularity.T3MinorDerivation.sum_smul_apply
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2. A sum of multiples of derivations is evaluated termwise."
+    - name: Singularity.T3MinorDerivation.sum_smul_apply_basis
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2. The value of a sum of multiples of the dual derivations at a p-basis element is its coefficient."
+    - name: Singularity.T3MinorDerivation.minorMatrix
+      kind: definition
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (b). The matrix M = (d_l c_i) with m rows and m + 1 columns."
+    - name: Singularity.T3MinorDerivation.minorCoeff
+      kind: definition
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (b). The signed minor (-1)^l det M^(l)."
+    - name: Singularity.T3MinorDerivation.minorDerivation
+      kind: definition
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (b). The minor derivation D' = Σ_l (-1)^l det M^(l) d_l."
+    - name: Singularity.T3MinorDerivation.borderedMatrix
+      kind: definition
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (b). The square matrix with the first row (d_l f)_l and the other rows M."
+    - name: Singularity.T3MinorDerivation.borderedMatrix_zero
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2. The first row of the bordered matrix."
+    - name: Singularity.T3MinorDerivation.borderedMatrix_succ
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2. The other rows of the bordered matrix."
+    - name: Singularity.T3MinorDerivation.minorDerivation_apply
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (b). D'(f) is the determinant of the bordered matrix."
+    - name: Singularity.T3MinorDerivation.minorDerivation_apply_eq_zero
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (b). D'(c_i) = 0."
+    - name: Singularity.T3MinorDerivation.minorDerivation_apply_basis
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (b). D'(ζ_l) = (-1)^l det M^(l)."
+    - name: Singularity.T3MinorDerivation.apply_mem_adjoin
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2. A derivation that maps each ζ_j into k[ζ] maps k[ζ] into k[ζ]."
+    - name: Singularity.T3MinorDerivation.det_mem
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2. The determinant of a matrix with entries in a subalgebra is in the subalgebra."
+    - name: Singularity.T3MinorDerivation.minorDerivation_apply_mem_adjoin
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (b). If each c_i is in k[ζ], then each D'(ζ_l) is in k[ζ]."
+    - name: Singularity.T3MinorDerivation.minorDerivation_map_adjoin
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (b). If each c_i is in k[ζ], then D' maps k[ζ] into k[ζ]."
+    - name: Singularity.T3MinorDerivation.minorDerivation_apply_ne_zero
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (c). D'(b) ≠ 0 for an element b that extends c to a p-basis."
+    - name: Singularity.T3MinorDerivation.minorDerivation_ne_zero
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (c). D' ≠ 0."
+    - name: Singularity.T3MinorDerivation.exists_insert_isPBasis
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (c). A p-independent family c_1, ..., c_m extends to a p-basis c_1, ..., c_m, b."
+    - name: Singularity.T3MinorDerivation.derivationsKilling
+      kind: definition
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (c). The derivations of K over k that kill each c_i, as a subspace over K."
+    - name: Singularity.T3MinorDerivation.mem_derivationsKilling
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2. The membership in the subspace of derivations that kill c."
+    - name: Singularity.T3MinorDerivation.eq_smul_of_apply_eq_zero
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (c). A derivation that kills c is determined by its value at b."
+    - name: Singularity.T3MinorDerivation.apply_ne_zero_of_ne_zero
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (c). A nonzero derivation that kills c is nonzero at b."
+    - name: Singularity.T3MinorDerivation.derivationsKilling_eq_span
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (c). The derivations that kill c are the multiples of D'."
+    - name: Singularity.T3MinorDerivation.finrank_derivationsKilling
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (c). The derivations that kill c form a line over K."
+    - name: Singularity.T3MinorDerivation.stepField
+      kind: definition
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (d). The field E_0 = L(c_1, ..., c_m) with L = k K^p."
+    - name: Singularity.T3MinorDerivation.mem_stepField
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (d). Each c_i is in E_0."
+    - name: Singularity.T3MinorDerivation.pow_mem_stepField
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (d). K^p ⊆ E_0."
+    - name: Singularity.T3MinorDerivation.isPStep_stepField
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (d). [K : E_0] = p and K^p ⊆ E_0, so E_0 ⊆ K is in the setting of Volume 9, Lemma 6.7.1, part 4, of the handbook (Chapter 7 has no restatement of Section 6.7)."
+    - name: Singularity.T3MinorDerivation.apply_eq_zero_of_mem_stepField
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (d). A derivation that kills c kills E_0."
+    - name: Singularity.T3MinorDerivation.derivationOverStepField
+      kind: definition
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (d). A derivation that kills c as a derivation of K over E_0."
+    - name: Singularity.T3MinorDerivation.derivationOverStepField_apply
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (d). The values of the derivation over E_0."
+    - name: Singularity.T3MinorDerivation.derivationOverStepField_ne_zero
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (d). The derivation over E_0 is nonzero if D is nonzero."
+    - name: Singularity.T3MinorDerivation.pow_derivationOverStepField_apply
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (d). The powers of the derivation over E_0."
+    - name: Singularity.T3MinorDerivation.apply_eq_zero_iff_mem_stepField
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (d). A nonzero derivation that kills c has the kernel E_0."
+    - name: Singularity.T3MinorDerivation.exists_pow_eq_smul
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L2, part (d), and Volume 9, Lemma 6.7.1, part 4, of the handbook (Chapter 7 has no restatement of Section 6.7). If D ≠ 0 kills c, then D^p = κ D with κ in E_0."
     - name: Singularity.T3CompletionDegree.pSubring_bot_eq
       kind: theorem
       status: proved
