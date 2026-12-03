@@ -594,6 +594,8 @@ import Singularity.Valuation.T5AssemblyDischarged
 import Singularity.Valuation.T4Final
 import Singularity.Valuation.T5Transcendental
 import Singularity.Valuation.T5ExchangeOfLevels
+import Singularity.Valuation.T5ExchangeBase
+import Singularity.Valuation.T5Descent
 import Singularity.Valuation.T8Statements
 import Singularity.Valuation.T8Models
 import Singularity.Valuation.T6Statements

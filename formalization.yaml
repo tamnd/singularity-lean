@@ -12684,8 +12684,8 @@ status:
       note: 'Theorem P of the plan of Target T5. If eta in the henselization of F is transcendental over B, F is in the henselization of B(eta), the distance of eta from the algebraic closure of B is finite, and B(eta) has the property M, then F has the property M. Not proved.'
     - name: Singularity.T5Assembly.ExchangeBasePropertyM
       kind: statement
-      status: open
-      note: 'Corollaries P prime and P double prime of the plan of Target T5. For an exchange pair (u, v), k(x, u, v) has the property M. Not proved.'
+      status: proved
+      note: 'Corollaries P prime and P double prime of the plan of Target T5. For an exchange pair (u, v), k(x, u, v) has the property M. It is proved for each p in Singularity.T5ExchangeBase.exchangeBasePropertyM_holds.'
     - name: Singularity.T5Assembly.SecondLevelExchange
       kind: statement
       status: open
@@ -12716,8 +12716,8 @@ status:
       note: 'The hypotheses of the transcendental case of Target T5: Target T9 and Volume IX, Theorem 3.47.2, part 3 of the handbook (Singularity.T4Assembly.RationalFieldM). It is proved for each p in Singularity.T5Transcendental.t5TranscendentalHypotheses_holds.'
     - name: Singularity.T5Assembly.T5DescentHypotheses
       kind: statement
-      status: open
-      note: 'The hypotheses of the transcendental case of Target T5, with box C1, Volume IX, Proposition 3.45.10 of the handbook, Theorem P and Corollaries P prime and P double prime. Not proved.'
+      status: proved
+      note: 'The hypotheses of the transcendental case of Target T5, with box C1, Volume IX, Proposition 3.45.10 of the handbook, Theorem P and Corollaries P prime and P double prime. It is proved for each p in Singularity.T5Descent.t5DescentHypotheses_holds.'
     - name: Singularity.T5Assembly.T5Hypotheses
       kind: statement
       status: open
@@ -12780,8 +12780,8 @@ status:
       note: 'Box E7 of the plan of Target T5. The named statement T5Perturb.PerturbationSeparable (Step 2 of the proof of Lemma P4) gives T5Assembly.DescentByPerturbation. PerturbationSeparable is proved as T5PerturbSeparable.perturbationSeparable_holds.'
     - name: Singularity.T5AssemblyDischarged.T5DescentOpenHypotheses
       kind: statement
-      status: open
-      note: 'The open hypotheses of the descent of Target T5: Volume IX, Theorem 3.47.2, part 3 of the handbook (Singularity.T4Assembly.RationalFieldM), box C1, T5Perturb.PerturbationSeparable and Corollaries P prime and P double prime. Target T9 and Proposition 3.45.10 are proved, so they are not in the list. T5Perturb.PerturbationSeparable is proved (T5PerturbSeparable.perturbationSeparable_holds), but it is still a field of this structure. Not proved.'
+      status: proved
+      note: 'The open hypotheses of the descent of Target T5: Volume IX, Theorem 3.47.2, part 3 of the handbook (Singularity.T4Assembly.RationalFieldM), box C1, T5Perturb.PerturbationSeparable and Corollaries P prime and P double prime. Target T9 and Proposition 3.45.10 are proved, so they are not in the list. T5Perturb.PerturbationSeparable is proved (T5PerturbSeparable.perturbationSeparable_holds), but it is still a field of this structure. It is proved for each p in Singularity.T5Descent.t5DescentOpenHypotheses_holds.'
     - name: Singularity.T5AssemblyDischarged.T5OpenHypotheses
       kind: statement
       status: open
@@ -12836,8 +12836,8 @@ status:
       note: 'Target T5, issue #678, box A2 of the plan. PropertyMSecondLevelTranscendental p holds for each p (Volume 9, Corollary 3.59.11 of the handbook).'
     - name: Singularity.T5Transcendental.T5DescentRemainingHypotheses
       kind: statement
-      status: open
-      note: 'Target T5, issue #678. The two hypotheses of the descent that are not proved: the exchange of the levels (box C1) and Corollaries P prime and P double prime. Not proved.'
+      status: proved
+      note: 'Target T5, issue #678. The two hypotheses of the descent that are not proved in T5Transcendental: the exchange of the levels (box C1) and Corollaries P prime and P double prime. Both are proved (Singularity.T5ExchangeOfLevels.exchangeOfLevels_holds and Singularity.T5ExchangeBase.exchangeBasePropertyM_holds), and Singularity.T5Descent.t5DescentRemainingHypotheses_holds gives the structure.'
     - name: Singularity.T5Transcendental.T5DescentRemainingHypotheses.toT5DescentOpenHypotheses
       kind: theorem
       status: proved
@@ -12886,6 +12886,94 @@ status:
       kind: theorem
       status: proved
       note: 'Box A3 of the plan of Target T5 in a conditional form. Corollaries P prime and P double prime and SLE give the statement of Part T5-R in the case of algebraic type. Target T5 is not proved.'
+    - name: Singularity.T5ExchangeBase.isImmediateOver_trans
+      kind: theorem
+      status: proved
+      note: 'An immediate extension of an immediate extension is immediate.'
+    - name: Singularity.T5ExchangeBase.isImmediateOver_of_forall_approx
+      kind: theorem
+      status: proved
+      note: 'If L/E is immediate and each element of C is a limit of elements of L, then C/E is immediate.'
+    - name: Singularity.T5ExchangeBase.valuation_ne_one
+      kind: theorem
+      status: proved
+      note: 'If the values of x are independent, then the value of each x i is not 1.'
+    - name: Singularity.T5ExchangeBase.isValueIndependent_of_comp
+      kind: theorem
+      status: proved
+      note: 'Independent values come back under a map of valued fields.'
+    - name: Singularity.T5ExchangeBase.not_hasFiniteDistance_of_map
+      kind: theorem
+      status: proved
+      note: 'An infinite distance comes back under a map of valued fields.'
+    - name: Singularity.T5ExchangeBase.hasTranscendentalApproximationType_of_map
+      kind: theorem
+      status: proved
+      note: 'A transcendental approximation type comes back under a map of valued fields.'
+    - name: Singularity.T5ExchangeBase.isGoodOver_of_map
+      kind: theorem
+      status: proved
+      note: 'A good element comes back under a map of valued fields.'
+    - name: Singularity.T5ExchangeBase.algebraicIndependent_swap'
+      kind: theorem
+      status: proved
+      note: 'The first two elements of an algebraically independent family can be exchanged.'
+    - name: Singularity.T5ExchangeBase.transcendental_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'The exchange in a transcendence basis. If (t2, t1, X) is algebraically independent and t1, t2 are algebraic over k[v, U, X], then U is transcendental over k[X].'
+    - name: Singularity.T5ExchangeBase.algebraicIndependent_exchange
+      kind: theorem
+      status: proved
+      note: 'If (t2, t1, X) is algebraically independent, t1 and t2 are algebraic over k[v, U, X] and v is transcendental over k[U, X], then (v, U, X) is algebraically independent.'
+    - name: Singularity.T5ExchangeBase.isAlgebraic_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'An element of the henselization of E is algebraic over E.'
+    - name: Singularity.T5ExchangeBase.ringKrullDim_comap_eq_one
+      kind: theorem
+      status: proved
+      note: 'If the value group of W is archimedean and K has an element q not 0 with w(q) < 1, then W ∩ K has dimension 1.'
+    - name: Singularity.T5ExchangeBase.hasPropertyM_of_isGoodOver
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. The property M of K from one good element h over k(x, g), by Target T4 if h is dense and by Theorem 3.47.2 and Target T9 if the approximation type is transcendental.'
+    - name: Singularity.T5ExchangeBase.hasPropertyM_of_exchange
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. The property M of K = k(x, u, v) from the data inside K of an exchange pair.'
+    - name: Singularity.T5ExchangeBase.hasPropertyM_baseIn_sup
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678, Corollary P prime. For an exchange pair (u, v), k(x, u, v) has the property M as a subfield of Omega.'
+    - name: Singularity.T5ExchangeBase.exchangeBasePropertyM_holds
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678, Corollaries P prime and P double prime. T5Assembly.ExchangeBasePropertyM p holds for each p (Volume 9, Theorem 3.47.2, Theorem 3.58.7 and Theorem 3.59.14 of the handbook).'
+    - name: Singularity.T5Descent.t5DescentRemainingHypotheses_holds
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. T5Transcendental.T5DescentRemainingHypotheses p holds for each p, from box C1 and Corollaries P prime and P double prime.'
+    - name: Singularity.T5Descent.t5DescentOpenHypotheses_holds
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. T5AssemblyDischarged.T5DescentOpenHypotheses p holds for each p.'
+    - name: Singularity.T5Descent.t5DescentHypotheses_holds
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. T5Assembly.T5DescentHypotheses p holds for each p. All the hypotheses of the descent are proved.'
+    - name: Singularity.T5Descent.propertyMSecondLevelAlgebraic_of_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. Box A3 in a conditional form. The second level exchange alone gives PropertyMSecondLevelAlgebraic p. This is not a proof of box A3: the second level exchange is not proved.'
+    - name: Singularity.T5Descent.propertyMSecondLevel_of_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. Box A1 in a conditional form. The second level exchange alone gives PropertyMSecondLevel p, because the case of transcendental type is proved. This is not a proof of Part T5-R: the second level exchange is not proved.'
+    - name: Singularity.T5Descent.hasPropertyM_of_oneStepCase
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. Box G7 in a conditional form. The weak form of the second level exchange alone gives the property M in the class where the first exchange stops. This is not a proof of box G7.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved
