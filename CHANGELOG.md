@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the part of Volume 4, Theorem 3.1.8 of the handbook on the points of the exceptional curve, in `Singularity/Surface/Blowup/ExceptionalPoints.lean` (step B5.1 of tamnd/singularity#5). The points of the charts of the blowup glue to the points of $E$ (`Singularity.Algebra.exceptionalLocus_eq_union_of_span_pair`), and the blowup follows the rules of Steps 3 and 4 (`Singularity.Algebra.exceptionalLocus_inter_strictLocus_subset_blowupSchemeChartOpen`, `Singularity.Algebra.exceptionalLocus_inter_strictLocus_inter_strictLocus`, `Singularity.Algebra.exceptionalLocus_inter_strictLocus_eq_singleton`). The statements are on points, since Mathlib can not yet express $E \cong \mathbb{P}^1_\kappa$.
+
 ## 0.5.0 - 2026-12-03
 
 ### Added
