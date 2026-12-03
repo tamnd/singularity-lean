@@ -518,6 +518,7 @@ import Singularity.Valuation.T2TameRootChange
 import Singularity.Valuation.T1Proof
 import Singularity.Valuation.T1PropertyM
 import Singularity.Valuation.T3Assembly
+import Singularity.Valuation.T3PrimitiveElement
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
