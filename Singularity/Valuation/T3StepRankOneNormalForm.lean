@@ -50,7 +50,7 @@ theorem smul_pow_apply {E : Derivation R A A} {γ : A} (hγ : E γ = 0) (n : ℕ
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ', Module.End.mul_apply, ih, pow_succ', Module.End.mul_apply]
+    rw [pow_succ', Module.End.mul_apply, ih, pow_succ' E.toLinearMap n, Module.End.mul_apply]
     simp only [Derivation.coeFn_coe, Derivation.smul_apply,
       Derivation.leibniz, Derivation.leibniz_pow, hγ, smul_eq_mul, nsmul_eq_mul, mul_zero,
       add_zero]
@@ -101,13 +101,13 @@ theorem pow_mem_weightSpace {E : Derivation R A A} {i : ZMod p} {y : A}
     exact mul_mem_weightSpace E ih hy
 
 /-- **The monomial in the kernel.** Volume 9, Theorem 7.7.7, part 2 (Theorem 6.13.3, part 2), of the handbook, the identity `E_1(M) = 0`. Let `E y_1 = λ_1 y_1` and `E y_2 = λ_2 y_2` with `λ_1, λ_2 ∈ F_p`. Let `n_1 ≡ λ_2` and `n_2 ≡ -λ_1` modulo `p`. Then `E (y_1 ^ n_1 y_2 ^ n_2) = 0`. -/
-theorem apply_pow_mul_pow_eq_zero {E : Derivation R A A} {λ₁ λ₂ : ZMod p} {y₁ y₂ : A}
-    (h₁ : E y₁ = (ZMod.cast λ₁ : A) * y₁) (h₂ : E y₂ = (ZMod.cast λ₂ : A) * y₂) {n₁ n₂ : ℕ}
-    (hn₁ : (n₁ : ZMod p) = λ₂) (hn₂ : (n₂ : ZMod p) = -λ₁) : E (y₁ ^ n₁ * y₂ ^ n₂) = 0 := by
-  have hmem := mul_mem_weightSpace E (pow_mem_weightSpace (i := λ₁) h₁ n₁)
-    (pow_mem_weightSpace (i := λ₂) h₂ n₂)
+theorem apply_pow_mul_pow_eq_zero {E : Derivation R A A} {μ₁ μ₂ : ZMod p} {y₁ y₂ : A}
+    (h₁ : E y₁ = (ZMod.cast μ₁ : A) * y₁) (h₂ : E y₂ = (ZMod.cast μ₂ : A) * y₂) {n₁ n₂ : ℕ}
+    (hn₁ : (n₁ : ZMod p) = μ₂) (hn₂ : (n₂ : ZMod p) = -μ₁) : E (y₁ ^ n₁ * y₂ ^ n₂) = 0 := by
+  have hmem := mul_mem_weightSpace E (pow_mem_weightSpace (i := μ₁) h₁ n₁)
+    (pow_mem_weightSpace (i := μ₂) h₂ n₂)
   rw [hn₁, hn₂, mem_weightSpace] at hmem
-  rw [hmem, show λ₂ * λ₁ + -λ₁ * λ₂ = 0 by ring, ZMod.cast_zero, zero_mul]
+  rw [hmem, show μ₂ * μ₁ + -μ₁ * μ₂ = 0 by ring, ZMod.cast_zero, zero_mul]
 
 /-- **The eigen-coordinate is close to the given element.** Volume 9, Theorem 7.7.7, part 2 (Theorem 6.13.3, part 2), of the handbook, the class of `y_r`. Let `E^p = E`, let `I` be an ideal with `E(I) ⊆ I`, and let `E f - λ f ∈ I`. Then the projection `y = π_λ f` satisfies `y - f ∈ I`. With `I = 𝔪²`, the classes of `y` and `f` in `𝔪/𝔪²` are equal. -/
 theorem gradingProj_sub_mem (E : Derivation R A A) {I : Ideal A} (hI : ∀ a ∈ I, E a ∈ I)
@@ -203,9 +203,9 @@ theorem exists_mem_pthPowerAdjoin_of_isUnit (hF : IsAnalyticRegime F p 1) {c : F
 /-- **The monomial decides `c` in case (N).** Volume 9, Theorem 7.7.7, part 2 (Theorem 6.13.3, part 2), of the handbook, the claims `E_1(M) = 0` and `F^p(M) = F^p(c)`, over the field. Let `[F : F^p] = p ^ 2`, let `c` be an element that is not a `p`-th power, and let `E ≠ 0` be a derivation with `E c = 0`. Let `γ ≠ 0`, and let `y_1, y_2` be eigenvectors of `γ E` with eigenvalues `λ_1, λ_2 ∈ F_p`. Let `n_1 ≡ λ_2` and `n_2 ≡ -λ_1` modulo `p`, and let `M = y_1 ^ n_1 y_2 ^ n_2` be an element that is not a `p`-th power. Then `c` is good if and only if `M` is good. -/
 theorem isGoodElement_iff_monomial (hF : IsAnalyticRegime F p 1) {m : ℕ} {c : F}
     (hc : ∀ b : F, b ^ p ≠ c) {E : Derivation R F F} (hE : E ≠ 0) (hEc : E c = 0) {γ : F}
-    (hγ : γ ≠ 0) {λ₁ λ₂ : ZMod p} {y₁ y₂ : F} (h₁ : (γ • E) y₁ = (ZMod.cast λ₁ : F) * y₁)
-    (h₂ : (γ • E) y₂ = (ZMod.cast λ₂ : F) * y₂) {n₁ n₂ : ℕ} (hn₁ : (n₁ : ZMod p) = λ₂)
-    (hn₂ : (n₂ : ZMod p) = -λ₁) (hM : ∀ b : F, b ^ p ≠ y₁ ^ n₁ * y₂ ^ n₂) :
+    (hγ : γ ≠ 0) {μ₁ μ₂ : ZMod p} {y₁ y₂ : F} (h₁ : (γ • E) y₁ = (ZMod.cast μ₁ : F) * y₁)
+    (h₂ : (γ • E) y₂ = (ZMod.cast μ₂ : F) * y₂) {n₁ n₂ : ℕ} (hn₁ : (n₁ : ZMod p) = μ₂)
+    (hn₂ : (n₂ : ZMod p) = -μ₁) (hM : ∀ b : F, b ^ p ≠ y₁ ^ n₁ * y₂ ^ n₂) :
     IsGoodElement k v p m c ↔ IsGoodElement k v p m (y₁ ^ n₁ * y₂ ^ n₂) := by
   have hD : γ • E ≠ 0 := by
     intro h
