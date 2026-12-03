@@ -65,11 +65,11 @@ open T1DescentAssembly T2Assembly T3Assembly T3RationalComplete T3StepCriterion
 
 section HR
 
-variable {p r : ℕ} [hp : Fact p.Prime] {k K : Type u} [Field k] [IsAlgClosed k] [CharP k p]
+variable {r : ℕ} {k K : Type u} [Field k] [IsAlgClosed k]
   [Field K] [Algebra k K] {V : ValuationSubring K} [Algebra k V] [IsScalarTower k V K]
 
 /-- **A dense rational subfield in the setting of Target T1.** Volume 9, Theorem 7.4.2, part 1 (Theorem 6.11.2, part 1), of the handbook, with the Chapter 4 route for HR. Let `K` be in the setting of Target T1 with rational rank `r`. Then there are `w` and `x_1, ..., x_r` in `K` such that `w, x` are algebraically independent over `k`, the values of `x` are a basis of the value group, and `k(x, w)` is dense in `K`. The proof is the proof of `Singularity.T1PropertyM.propertyMDefectOneFinitelyGenerated_holds` up to Lemma 4.5.1. -/
-theorem exists_dense_of_isT1Data (hT : IsT1Data r k K V) :
+theorem exists_dense_of_isT1Data (p : ℕ) [Fact p.Prime] [CharP k p] (hT : IsT1Data r k K V) :
     ∃ (w : K) (x : Fin r → K), AlgebraicIndependent k (fun o : Option (Fin r) => o.elim w x) ∧
       IsValueBasis V x ∧ DenseSubfield V.valuation (adjoin k (insert w (Set.range x))).toSubfield := by
   obtain ⟨W, hW⟩ := Singularity.ValuationSubring.exists_comap_eq (L := AlgebraicClosure K) V
@@ -89,7 +89,8 @@ theorem exists_dense_of_isT1Data (hT : IsT1Data r k K V) :
   exact ⟨w, x, hind, hx, hden⟩
 
 /-- **HR in the setting of Target T1.** Volume 9, Theorem 4.1.1 of the handbook, in the form of Theorem 7.4.9, part 1 (Theorem 6.11.8, part 1). Let `K` be in the setting of Target T1 with rational rank `r`, and let `W` be a valuation subring of the algebraic closure of `K` with `W ∩ K = V`. Then `K` has the property HR of Target T3 (`Singularity.T3Assembly.HasRationalHenselianSubfield`). -/
-theorem hasRationalHenselianSubfield_of_isT1Data (hT : IsT1Data r k K V)
+theorem hasRationalHenselianSubfield_of_isT1Data (p : ℕ) [Fact p.Prime] [CharP k p]
+    (hT : IsT1Data r k K V)
     {W : ValuationSubring (AlgebraicClosure K)} (hW : W.comap (algebraMap K (AlgebraicClosure K)) = V) :
     HasRationalHenselianSubfield r k K V W := by
   have hS : IsT2Setting r k K (AlgebraicClosure K) V W :=
@@ -114,7 +115,7 @@ section Restriction
 variable {k F : Type*} [Field k] [Field F] [Algebra k F] (v : Valuation F ℝ≥0)
 
 /-- **The valuation subring of a subfield.** For an intermediate field `K` of `F/k`, the valuation subring of `K` of the restriction of `v`. -/
-abbrev restrictSubring (K : IntermediateField k F) : ValuationSubring K :=
+noncomputable abbrev restrictSubring (K : IntermediateField k F) : ValuationSubring K :=
   v.valuationSubring.comap (algebraMap K F)
 
 variable {v}
@@ -123,13 +124,13 @@ variable {v}
 theorem restrictSubring_lt_iff {K : IntermediateField k F} (a b : K) :
     (restrictSubring v K).valuation a < (restrictSubring v K).valuation b ↔ v a < v b :=
   (T4RationalField.valuation_comap_lt_iff a b).trans
-    (Valuation.isEquiv_valuation_valuationSubring v).lt_iff_lt.symm
+    (Valuation.IsEquiv.lt_iff_lt (Valuation.isEquiv_valuation_valuationSubring v)).symm
 
 /-- The values of the restriction are equal if and only if the values of `v` are equal. -/
 theorem restrictSubring_eq_iff {K : IntermediateField k F} (a b : K) :
     (restrictSubring v K).valuation a = (restrictSubring v K).valuation b ↔ v a = v b :=
   (T4RationalField.valuation_comap_eq_iff a b).trans
-    (Valuation.isEquiv_valuation_valuationSubring v).val_eq.symm
+    (Valuation.IsEquiv.eq_iff (Valuation.isEquiv_valuation_valuationSubring v)).symm
 
 /-- **The restriction has rank 1.** If some `q ∈ K` has `0 < v q < 1`, then the valuation ring of the restriction of `v` to `K` has dimension one. The values are in `ℝ≥0`, so the powers of a value less than `1` go to `0`. -/
 theorem ringKrullDim_restrictSubring {K : IntermediateField k F} {q : K} (hq0 : q ≠ 0)
@@ -207,16 +208,26 @@ theorem rationalRank_restrictSubring {K : IntermediateField k F} {n : ℕ} {x : 
       have h1 : T3InseparableBase.addValue V (u ^ (e : ℤ)) =
           T3InseparableBase.addValue V (∏ i, Units.mk0 (x i) (hx0 i) ^ a i) := by
         refine hval _ _ ?_
-        push_cast
-        rw [map_zpow₀, zpow_natCast, ha, map_prod]
-        exact Finset.prod_congr rfl fun i _ => by rw [map_zpow₀]
+        change v (algebraMap K F ((u ^ (e : ℤ) : Kˣ) : K)) =
+          v (algebraMap K F ((∏ i, Units.mk0 (x i) (hx0 i) ^ a i : Kˣ) : K))
+        simp only [Units.val_zpow_eq_zpow_val, Units.coe_prod, Units.val_mk0, map_zpow₀, map_prod,
+          zpow_natCast, Units.val_pow_eq_pow_val, map_pow]
+        exact ha
+      have hprod : ∀ t : Finset (Fin n), T3InseparableBase.addValue V
+          (∏ i ∈ t, Units.mk0 (x i) (hx0 i) ^ a i) = ∑ i ∈ t, a i • s i := by
+        intro t
+        induction t using Finset.induction_on with
+        | empty => rw [Finset.prod_empty, Finset.sum_empty, T3InseparableBase.addValue_one]
+        | @insert j t hj ih =>
+          rw [Finset.prod_insert hj, Finset.sum_insert hj, T3InseparableBase.addValue_mul, ih,
+            T3InseparableBase.addValue_zpow]
       rw [← T3InseparableBase.addValue_zpow, h1]
-      simp [s, T3InseparableBase.addValue, map_prod, ofMul_prod]
+      exact hprod Finset.univ
     rw [hmon]
     exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
   have hge : (n : Cardinal) ≤ Module.rank ℤ (Additive V.ValueGroupˣ) := by
-    have := hs.cardinal_le_rank
-    rwa [Cardinal.mk_fin] at this
+    have := hs.cardinal_lift_le_rank
+    rwa [Cardinal.mk_fin, Cardinal.lift_natCast, Cardinal.lift_uzero] at this
   rw [rationalRank_eq_rank_int]
   exact le_antisymm hle hge
 
@@ -263,7 +274,7 @@ end Density
 section Frobenius
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F] {p : ℕ} [hp : Fact p.Prime] [CharP F p]
-  [PerfectRing k p]
+  [CharP k p] [PerfectRing k p]
 
 /-- **The `p`-th powers of `k(ζ)`.** Let `k` be perfect. For `c ∈ k(ζ)`, the element `c ^ p` is in `k(ζ ^ p)`. This is the argument of `Singularity.T3StepCriterion.isGoodElement_coordinate`. -/
 theorem pow_mem_adjoin_pow {ι : Type*} (ζ : ι → F) {c : F}
@@ -291,6 +302,7 @@ section Good
 variable {p : ℕ} [hp : Fact p.Prime] {k F : Type u} [Field k] [IsAlgClosed k] [CharP k p]
   [Field F] [Algebra k F] {v : Valuation F ℝ≥0}
 
+omit [IsAlgClosed k] [CharP k p] in
 /-- **An element of value less than `1` in `k(ζ ^ p)`.** -/
 theorem exists_valuation_lt_one {m : ℕ} {ζ : Fin (m + 1) → F} (hm : 0 < m)
     (hζ : IsRationalCoordinateSystem k v ⊤ ζ) (K : IntermediateField k F)
@@ -311,7 +323,7 @@ theorem exists_valuation_lt_one {m : ℕ} {ζ : Fin (m + 1) → F} (hm : 0 < m)
   · refine ⟨⟨ζ i₀.succ ^ p, hK _⟩, hq0, ?_⟩
     show v (ζ i₀.succ ^ p) < 1
     rw [map_pow]
-    exact pow_lt_one₀ (zero_le _) hlt hp.out.ne_zero
+    exact pow_lt_one₀ zero_le hlt hp.out.ne_zero
   · refine ⟨(⟨ζ i₀.succ ^ p, hK _⟩ : K)⁻¹, inv_ne_zero hq0, ?_⟩
     show v ((ζ i₀.succ ^ p)⁻¹) < 1
     rw [map_inv₀, map_pow]
@@ -338,11 +350,12 @@ theorem isGoodElement_of_mem_adjoin {m : ℕ} {ζ : Fin (m + 1) → F} (hm : 0 <
   have hKR : K ≤ R := by
     refine IntermediateField.adjoin_le_iff.mpr (Set.insert_subset_iff.mpr ⟨hg, ?_⟩)
     rintro _ ⟨i, rfl⟩
-    exact R.pow_mem (IntermediateField.subset_adjoin k _ ⟨i, rfl⟩) p
+    exact pow_mem (IntermediateField.subset_adjoin k (Set.range ζ) (Set.mem_range_self i)) p
   have hpowK : ∀ c ∈ R, c ^ p ∈ IntermediateField.adjoin k (Set.range ζp) :=
     fun c hc => pow_mem_adjoin_pow ζ hc
   have hζpK' : IntermediateField.adjoin k (Set.range ζp) ≤ K :=
-    IntermediateField.adjoin_mono _ _ _ (Set.subset_insert _ _)
+    IntermediateField.adjoin_le_iff.mpr fun z hz =>
+      IntermediateField.subset_adjoin k _ (Set.mem_insert_of_mem _ hz)
   -- `K ⊆ F^p(g)`
   have hKE : K.toSubfield ≤ E := by
     rw [hK_def, IntermediateField.adjoin_toSubfield]
@@ -413,7 +426,7 @@ theorem isGoodElement_of_mem_adjoin {m : ℕ} {ζ : Fin (m + 1) → F} (hm : 0 <
         rw [IntermediateField.adjoin_map, ← Set.range_comp]
         rfl
       rw [← hmap] at hz
-      obtain ⟨w, hw, hwz⟩ := IntermediateField.mem_map.mp hz
+      obtain ⟨w, hw, hwz⟩ := (IntermediateField.mem_map _).mp hz
       have : w = z ^ p := Subtype.ext hwz
       rwa [← this]
     · refine rationalRank_restrictSubring hx0 hxfree fun z hz => ?_
@@ -424,7 +437,7 @@ theorem isGoodElement_of_mem_adjoin {m : ℕ} {ζ : Fin (m + 1) → F} (hm : 0 <
       refine Finset.prod_congr rfl fun i _ => ?_
       rw [hxval, ← zpow_natCast, ← zpow_natCast, ← zpow_mul, ← zpow_mul, mul_comm]
   -- HR for `K`
-  obtain ⟨w, x', hind, hx', hden⟩ := exists_dense_of_isT1Data (p := p) hT
+  obtain ⟨w, x', hind, hx', hden⟩ := exists_dense_of_isT1Data p hT
   set ζ' : Fin (m + 1) → F := Fin.cons (w : F) (fun i => (x' i : F)) with hζ'_def
   set L := (IntermediateField.adjoin k (Set.range ζ')).toSubfield with hL_def
   have hrange : (K.val : K → F) '' insert w (Set.range x') = Set.range ζ' := by
@@ -436,7 +449,7 @@ theorem isGoodElement_of_mem_adjoin {m : ℕ} {ζ : Fin (m + 1) → F} (hm : 0 <
   have hLK : IntermediateField.adjoin k (Set.range ζ') ≤ K := by
     rw [← hmapL]
     intro z hz
-    obtain ⟨c, -, rfl⟩ := IntermediateField.mem_map.mp hz
+    obtain ⟨c, -, rfl⟩ := (IntermediateField.mem_map _).mp hz
     exact c.2
   have hLE : L ≤ E := fun z hz => hKE (hLK hz)
   -- `k(x, w)` is dense in `F^p(g)`
@@ -451,7 +464,7 @@ theorem isGoodElement_of_mem_adjoin {m : ℕ} {ζ : Fin (m + 1) → F} (hm : 0 <
     rw [restrictSubring_lt_iff, IntermediateField.coe_pow, map_pow] at hzc
     refine ⟨c, ?_, hzc.trans hn⟩
     rw [hL_def, IntermediateField.mem_toSubfield, ← hmapL]
-    exact IntermediateField.mem_map.mpr ⟨c, hc, rfl⟩
+    exact (IntermediateField.mem_map _).mpr ⟨c, hc, rfl⟩
   have hEL : E ≤ approxSubfield v L := hEK.trans (approxSubfield_le hKL)
   -- the rational coordinate system `(w, x)` of `F^p(g)`
   refine ⟨hgp, ζ', hLE, ?_, ?_, ?_, denseSubfield_of_le_approxSubfield hLE hEL⟩
@@ -485,7 +498,7 @@ theorem stepByPthRootStatement_of_finite [hp : Fact p.Prime] {m : ℕ}
   intro hRC hdeg s hs
   obtain ⟨hk, ⟨x₀, hx₀0, hx₀1⟩, hcomp, hres, ζ, hζ, htor⟩ := hRC
   have : CharP F p := charP_of_injective_algebraMap (algebraMap k F).injective p
-  letI : Valued F ℝ≥0 := Valued.mk' v
+  let : Valued F ℝ≥0 := Valued.mk' v
   have : (Valued.v : Valuation F ℝ≥0).IsNontrivial := ⟨⟨x₀, hx₀0, hx₀1⟩⟩
   have : CompleteSpace F := T3RationalDense.completeSpace_of_isSequentiallyComplete hcomp
   -- `m ≥ 1`, since the valuation is not trivial
@@ -494,7 +507,7 @@ theorem stepByPthRootStatement_of_finite [hp : Fact p.Prime] {m : ℕ}
     · subst h0
       obtain ⟨n, hn, a, ha⟩ := htor x₀ ((Valuation.ne_zero_iff v).mp hx₀0)
       rw [Finset.univ_eq_empty, Finset.prod_empty] at ha
-      exact absurd ((pow_eq_one_iff_of_ne_zero hn.ne').mp ha) hx₀1
+      exact absurd ((T3StepCriterion.pow_eq_one_iff_of_ne_zero hn.ne').mp ha) hx₀1
     · exact h0
   have hpb : IsPBasisFamily p ζ := hζ.isPBasisFamily k hdeg
   have hs' : s ∉ pthPowers F p := fun h => by
