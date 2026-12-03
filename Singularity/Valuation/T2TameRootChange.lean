@@ -184,7 +184,7 @@ theorem le_valuation_sub (hd : 0 < d) (hψ : ∀ u, ψ' u ^ d = ψ u)
   have hyc := hy c hc
   by_cases h0 : θ₀ - c = 0
   · rw [h0, map_zero] at hyc
-    exact hyc.trans zero_le'
+    exact hyc.trans zero_le
   obtain ⟨u, hu⟩ := hLv _ (sub_mem hθ₀ (hBL hc)) h0
   have hdist : W.valuation (θ₀ - c) ≠ W.valuation (-(b' - c)) := by
     rw [Valuation.map_neg]
@@ -230,8 +230,8 @@ theorem transcendental_of_le_sup (hd : 0 < d) (hψ : ∀ u, ψ' u ^ d = ψ u)
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
-  letI : Algebra B' (adjoin B (Set.range fun u => (ψ' u : Ω))) := f.toAlgebra
-  haveI : IsScalarTower B' (adjoin B (Set.range fun u => (ψ' u : Ω))) Ω :=
+  let _ : Algebra B' (adjoin B (Set.range fun u => (ψ' u : Ω))) := f.toAlgebra
+  have : IsScalarTower B' (adjoin B (Set.range fun u => (ψ' u : Ω))) Ω :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
   have h2 : IsAlgebraic (adjoin B (Set.range fun u => (ψ' u : Ω))) θ₀ :=
     halg.extendScalars (algebraMap B' _).injective
@@ -387,11 +387,13 @@ theorem tameRootChange_holds : TameRootChange.{u} p r := by
   have hψB : ∀ u, (ψ u : Ω) ∈ B := fun u => by
     rw [hψdef, T1OddPart.coe_monomialHom]
     exact T1OddPart.laurentMonomial_mem (fun i =>
-      (isHenselizationIn_henselization W.valuation _).le (subset_adjoin k _ ⟨i, rfl⟩)) _
+      (isHenselizationIn_henselization W.valuation _).le
+        (subset_adjoin k _ (Set.mem_range_self i))) _
   have hψ'B' : ∀ u, (ψ' u : Ω) ∈ B' := fun u => by
     rw [hψ'def, T1OddPart.coe_monomialHom]
     exact T1OddPart.laurentMonomial_mem (fun i =>
-      (isHenselizationIn_henselization W.valuation _).le (subset_adjoin k _ ⟨i, rfl⟩)) _
+      (isHenselizationIn_henselization W.valuation _).le
+        (subset_adjoin k _ (Set.mem_range_self i))) _
   have hBv : ∀ b ∈ B, b ≠ 0 → ∃ u, W.valuation (ψ u : Ω) = W.valuation b := by
     intro b hb hb0
     obtain ⟨m, hm⟩ :=
@@ -458,7 +460,8 @@ theorem tameRootChange_holds : TameRootChange.{u} p r := by
     · show IsAlgebraic _ (z i)
       rw [← hy i]
       exact T1ChainTameDescent.isAlgebraic_of_mem
-        (pow_mem (Algebra.subset_adjoin ⟨some i, rfl⟩) d)
+        (pow_mem (Algebra.subset_adjoin
+          (Set.mem_range_self (f := fun o : Option (Fin r) => o.elim θ₀ y) (some i))) d)
   obtain ⟨w, hw0, hw⟩ := hC.distance
   refine ⟨L', hLL', ⟨hind, rfl, hval, hres, ⟨w, hw0, fun b hb => ?_⟩⟩, hD', ?_⟩
   · exact le_valuation_sub hd0 hψ'u h1ψ' hψB hBv hBL hLv' hB'Y hθ₀L hw hb
