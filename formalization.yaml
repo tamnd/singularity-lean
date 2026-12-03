@@ -14566,6 +14566,38 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.4 (Lemma 6.11.4), parts 1 and 2 together, of the handbook, for a complete valued field of rank one with a finite p-basis."
+    - name: Singularity.StepByPthRootProblemFinite
+      kind: statement
+      status: proved
+      note: "StepByPthRootProblem p m for the valuations whose value group is finitely generated. This is the case of a value group isomorphic to Z^m of Proposition 6.12.1, part 2, of Volume 9 of the handbook. This is a definition of a proposition. T3StepFiniteGeneration.stepByPthRootProblemFinite_holds proves it."
+    - name: Singularity.T3StepFiniteGeneration.exists_dense_of_isT1Data
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 1 (Theorem 6.11.2, part 1), of the handbook with the Chapter 4 route for HR. In the setting of Target T1 with rational rank r, there are w and x_1, ..., x_r with (w, x) algebraically independent over k, the values of x a basis of the value group, and k(x, w) dense in K."
+    - name: Singularity.T3StepFiniteGeneration.hasRationalHenselianSubfield_of_isT1Data
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 4.1.1 of the handbook in the form of Theorem 7.4.9, part 1 (Theorem 6.11.8, part 1). In the setting of Target T1, K has the property HR of Target T3."
+    - name: Singularity.T3StepFiniteGeneration.rationalRank_restrictSubring
+      kind: theorem
+      status: proved
+      note: "If the values of x_1, ..., x_n in an intermediate field K are free and each value of K has a positive power that is the value of a Laurent monomial in x, then the rational rank of the restriction of v to K is n."
+    - name: Singularity.T3StepFiniteGeneration.trdeg_eq_of_pow_mem
+      kind: theorem
+      status: proved
+      note: "If y_1, ..., y_n in K are algebraically independent over k and z ^ p is in k(y) for each z in K, then the transcendence degree of K over k is n."
+    - name: Singularity.T3StepFiniteGeneration.isGoodElement_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 6.12.1, part 2, of the handbook, for a finitely generated value group and an element of k(zeta). If zeta is a rational coordinate system of F, the residue field is k and the value group is finitely generated, then each g in k(zeta) that is not a p-th power is good. F does not need to be complete. The proof applies the proof of Target T1 to the function field k(zeta^p, g)."
+    - name: Singularity.T3StepFiniteGeneration.stepByPthRootStatement_of_finite
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 6.12.1, part 2, of the handbook, the case of a value group isomorphic to Z^m. (UP_m) holds for a valued field whose value group is finitely generated. Lemma 7.4.10 (Lemma 6.11.9) moves s into k(zeta), and isGoodElement_of_mem_adjoin applies."
+    - name: Singularity.T3StepFiniteGeneration.stepByPthRootProblemFinite_holds
+      kind: theorem
+      status: proved
+      note: "StepByPthRootProblemFinite p m holds for each p and each m: (UP_m) holds when the value group is finitely generated. The case of a value group that is not finitely generated (Corollary 6.12.2, part 2) is open for m >= 3."
     - name: Singularity.WeakPatching
       kind: definition
       status: proved
