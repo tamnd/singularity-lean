@@ -54,15 +54,15 @@ The statements over an algebraically closed field have the same form as `LocalUn
 
 The complete case asks for an intermediate field `F₀` of `K/k` that is dense in `K` for the valuation (`Singularity.DenseSubfield`). Then `K` lies in the completion of `F₀`. A dense subfield has the same value group and the same residue field as `K`, so the restriction of `V` to `F₀` is an Abhyankar valuation if and only if the rational rank plus the residue transcendence degree of `V` is `trdeg_k F₀`. The definition uses this equation. Then it does not need an algebra structure on the restriction of `V` to `F₀`. [KK09, Theorem 1.5] also asks that the value group of `F₀` has no torsion and that the residue field of `F₀` is separable over `k`. The first condition holds for each valuation. The second condition holds because `k` is algebraically closed, so it is perfect.
 
-Arrow (a) is the hypothesis `RankOneReductionOverField k 4` for each algebraically closed field `k` of characteristic `p`. The form `Singularity.RankOneReductionInDim` asks for local uniformization of rank 1 over each field of characteristic `p`, and the table gives the cells only over an algebraically closed field. So the main theorem uses the form over a fixed field `k`. Volume 9, Proposition 3.43.8 of the handbook proves arrow (a) on paper. Boxes B5 and A1 of #687 prove the form `Singularity.RankOneReductionInDim` in Lean (`Singularity.T6RankReduction.rankOneReductionInDim_holds`). The proof uses local uniformization over other fields, so it does not give the form over a fixed field `k`.
+Arrow (a) is the hypothesis `RankOneReductionOverField k 4` for each algebraically closed field `k` of characteristic `p`. The form `Singularity.RankOneReductionInDim` asks for local uniformization of rank 1 over each field of characteristic `p`, and the table gives the cells only over an algebraically closed field. So the main theorem uses the form over a fixed field `k`. Volume 9, Proposition 3.43.8 of the handbook proves arrow (a) on paper. Boxes B5 and A1 of #687 prove the form `Singularity.RankOneReductionInDim` in Lean (`Singularity.T6RankReduction.rankOneReductionInDim_holds`). The proof uses local uniformization in lower transcendence degree over other fields, for example over the residue field of a coarsening. In transcendence degree 4 these lower degrees are the cited theorems of Lipman and of Cossart and Piltant, which are fields of the table. So box A7 of #687 proves the form over a fixed field `k` from them (`Singularity.T6Proof.rankOneReductionOverField_of_lt`), and the main theorems of `Singularity/Valuation/T6Proof.lean` do not have this hypothesis.
 
 ## What is not proved
 
 * Local uniformization in characteristic `p` and dimension 4 is open. The main theorems are conditional. They do not prove it.
 * The kernels K2 and K3 and the ground field statement are open problems. They are fields or hypotheses of the main theorems.
 * The complete case [KK09, Theorem 1.5], the theorem of Cutkosky [Cut20], the theorem of Lipman in transcendence degree 2 and the theorem of Cossart and Piltant in transcendence degree 3 are cited. They are not proved in Lean. The file does not check that the hypotheses of [KK09] and [Cut20] match the form of `HasLocalUniformization` exactly.
-* Arrow (a), the reduction to rank 1 over a field, is a hypothesis. Boxes B5 and A1 of #687 prove the form `Singularity.RankOneReductionInDim` (`Singularity.T6RankReduction.rankOneReductionInDim_holds`), but not the form over a fixed field.
-* Target T1 is a hypothesis of the main theorems. It is proved in `Singularity/Valuation/T1Proof.lean` (`Singularity.T1Proof.localUniformizationDefectOneFinitelyGeneratedFour_holds`). This file does not import that proof. Box A6 of #687 removes the hypothesis.
+* Arrow (a), the reduction to rank 1 over a field, is a hypothesis in this file. Boxes B5 and A1 of #687 prove the form `Singularity.RankOneReductionInDim` (`Singularity.T6RankReduction.rankOneReductionInDim_holds`). Box A7 proves the form over a fixed field from local uniformization in lower transcendence degree (`Singularity.T6Proof.rankOneReductionOverField_of_lt`).
+* Target T1 is a hypothesis of the main theorems. It is proved in `Singularity/Valuation/T1Proof.lean` (`Singularity.T1Proof.localUniformizationDefectOneFinitelyGeneratedFour_holds`). This file does not import that proof. The main theorems of `Singularity/Valuation/T6Proof.lean` (box A7) do not have this hypothesis.
 
 ## References
 
@@ -278,7 +278,7 @@ variable {p n : ℕ}
 
 /-- **Local uniformization in transcendence degree `n` over the algebraically closed fields, from the cells, with named hypotheses.** Assume these statements.
 
-* (a) `hred`: the reduction to rank 1 over each algebraically closed field `k` of characteristic `p` in transcendence degree `n` (`Singularity.RankOneReductionOverField`, cited from [NS14], not proved in Lean in this form over a fixed field).
+* (a) `hred`: the reduction to rank 1 over each algebraically closed field `k` of characteristic `p` in transcendence degree `n` (`Singularity.RankOneReductionOverField`, cited from [NS14]). `Singularity.T6Proof.rankOneReductionOverField_of_lt` proves it from `hlow`, and `Singularity.T6Proof.localUniformizationAlgClosedInDim_of_lt_of_cells` is this theorem without `hred`.
 * (b) `hlow`: local uniformization in each transcendence degree `m < n` over all fields of characteristic `p`. The proved reduction to an algebraic residue field (`Singularity.hasLocalUniformization_of_residueTrdeg_ne_zero`) uses it.
 * (c) `hcell`: each cell `(r, s)` with `r + s = n` and `1 ≤ r` over the algebraically closed fields of characteristic `p`.
 
@@ -320,8 +320,8 @@ theorem localUniformizationCellAlgClosed_four_of_cellTable (h : T6CellTableFour.
 
 /-- **Local uniformization in dimension 4 over the algebraically closed fields, from the table and two named arrows.** Assume the table `Singularity.T6CellTableFour`. Assume also, for each prime `p`, these statements.
 
-* `hred`: arrow (a), the reduction to rank 1 in transcendence degree 4 over each algebraically closed field of characteristic `p` (`Singularity.RankOneReductionOverField`). Boxes B5 and A1 of #687 prove the form `Singularity.RankOneReductionInDim`, but not this form over a fixed field.
-* `hT1`: Target T1 in dimension 4 (`Singularity.LocalUniformizationDefectOneFinitelyGeneratedFour`). It is proved in `Singularity/Valuation/T1Proof.lean`, and box A6 of #687 removes this hypothesis.
+* `hred`: arrow (a), the reduction to rank 1 in transcendence degree 4 over each algebraically closed field of characteristic `p` (`Singularity.RankOneReductionOverField`). Box A7 of #687 proves it from the fields `two` and `three` of the table (`Singularity.T6Proof.rankOneReductionOverField_four`).
+* `hT1`: Target T1 in dimension 4 (`Singularity.LocalUniformizationDefectOneFinitelyGeneratedFour`). It is proved in `Singularity/Valuation/T1Proof.lean`. `Singularity.T6Proof.localUniformizationAlgClosedFour_of_cellTable` is this theorem without `hred` and `hT1`.
 
 Then local uniformization holds in transcendence degree 4 over the algebraically closed fields of each characteristic `p`. The table has the open fields K2 and K3, so this theorem does not prove local uniformization in dimension 4. -/
 theorem localUniformizationAlgClosedFour_of_cellTable_of_arrows (h : T6CellTableFour.{u})

@@ -623,3 +623,4 @@ import Singularity.Valuation.ToricChartRegularProof
 import Singularity.Valuation.T6PerfectCell
 import Singularity.Valuation.T0DefectOne
 import Singularity.Valuation.T0GroundField
+import Singularity.Valuation.T6Proof
