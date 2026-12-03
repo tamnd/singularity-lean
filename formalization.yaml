@@ -19692,7 +19692,7 @@ status:
     - name: Singularity.MonomialJacobianInDim
       kind: statement
       status: open
-      note: 'Part of the work on Target T7 (issue #685), Level 5. The statement MJ(n, k) of Volume IX, Definition 2.8.12 of the handbook: MJ(F, nu) for each function field F/k of transcendence degree n and each valuation of rank 1 with residue field k. This is a definition of a proposition, not an axiom. It is open for n at least 4.'
+      note: 'Part of the work on Target T7 (issue #685), Level 5. The statement MJ(n, k) of Volume IX, Definition 2.8.12 of the handbook: MJ(F, nu) for each pair (F, nu) in the class C(n, k) (Singularity.IsInT7Class): F/k is a function field of transcendence degree n and nu has rank 1 and residue field k. This is a definition of a proposition, not an axiom. It is open for n at least 4.'
     - name: Singularity.IsCoordinateFamily.monomialJacobian_dim_one
       kind: theorem
       status: proved
@@ -19845,3 +19845,91 @@ status:
       kind: theorem
       status: proved
       note: 'Target T6, issue #687, box B9. Target T2 (LocalUniformizationTameCorankOne) and Target T3 (LocalUniformizationWildCorankOne) give the kernel K2. The proof uses localUniformization_of_tame_of_wild. The theorem does not prove Target T2 or Target T3, and Target T3 is open.'
+    - name: Singularity.IsInT7Class
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1. The class C(n, k): K/k is a function field of transcendence degree n, the valuation subring V has rank 1 and its residue field is k.'
+    - name: Singularity.T7ClassGeneral.valueSubgroup
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.2. The values of the nonzero elements of a subfield K in the value group of a valuation subring W of L.'
+    - name: Singularity.T7ClassGeneral.valueGroupEquiv
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.2. The value group of the restriction of W to K is isomorphic to the group of the values of K.'
+    - name: Singularity.T7ClassGeneral.card_quotient_valueSubgroup_le_finrank
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.2. For a finite extension L/K, the index of the values of K in the value group of W is at most [L : K].'
+    - name: Singularity.T7ClassGeneral.exists_injective_valueGroup_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.2. For a finite extension L/K, the value group of W embeds in the value group of the restriction of W to K, by a power map.'
+    - name: Singularity.T7ClassGeneral.rationalRank_comap_eq_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.2. For a finite extension L/K, W and its restriction to K have the same rational rank.'
+    - name: Singularity.T7ClassGeneral.module_finite_valueGroup_comap_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.2. For a finite extension L/K, the value group of the restriction of W to K is finitely generated if and only if the value group of W is finitely generated.'
+    - name: Singularity.T7ClassGeneral.ringKrullDim_eq_one_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.1. For a finite extension L/K, if the restriction of W to K has rank 1, then W has rank 1.'
+    - name: Singularity.T7ClassGeneral.ringKrullDim_comap_eq_one_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.1. For a finite extension L/K, if W has rank 1, then its restriction to K has rank 1.'
+    - name: Singularity.T7ClassGeneral.surjective_algebraMap_residueField_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.1. For an algebraically closed field k and a finite extension L/K, if the residue field of the restriction of W to K is k, then the residue field of W is k.'
+    - name: Singularity.T7ClassGeneral.surjective_algebraMap_residueField_comap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.1. If the residue field of W is k, then the residue field of its restriction to each subfield K over k is k.'
+    - name: Singularity.T7ClassGeneral.isFunctionField_of_isScalarTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.1. A subfield of a function field over k that contains k is a function field over k.'
+    - name: Singularity.IsInT7Class.of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, boxes B1.1 and B1.2, Volume IX, Lemma 2.8.2 of the handbook. For an algebraically closed field k, the class C(n, k) goes up to a finite extension.'
+    - name: Singularity.IsInT7Class.comap_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, boxes B1.1 and B1.2, Volume IX, Lemma 2.8.2 of the handbook. The class C(n, k) goes down to a subfield of finite index.'
+    - name: Singularity.IsInT7Class.rationalRank_eq_and_index_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.2. For a finite extension L/K, the rational rank is the same, the index of the values is at most [L : K], and a finitely generated value group passes both ways.'
+    - name: Singularity.T7ClassGeneral.surjective_algebraMap_residueField_of_forall_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.3, Volume IX, Lemma 2.8.2, part 3, of the handbook. A local ring over k with image in V has residue field k if V has residue field k.'
+    - name: Singularity.T7ClassGeneral.ringKrullDim_eq_of_forall_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.3, Volume IX, Lemma 2.8.2, part 3, of the handbook. A local domain essentially of finite type over k with fraction field M and image in V has dimension trdeg_k M, if V has residue field k.'
+    - name: Singularity.IsInT7Class.localDomain
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.3, Volume IX, Lemma 2.8.2, part 3, of the handbook. For (M, V) in C(n, k), a local domain essentially of finite type over k with fraction field M and image in V has residue field k and dimension n.'
+    - name: Singularity.T7ClassGeneral.frobeniusField
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.4. The field L^q of the q-th powers, q = p^e, as an intermediate field of L/k for a perfect field k.'
+    - name: Singularity.T7ClassGeneral.valueSubgroup_frobeniusField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.4, Volume IX, Proposition 2.8.4, part 2, of the handbook. The values of L^q are the q-th powers of the values of L.'
+    - name: Singularity.IsInT7Class.frobeniusField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.4, Volume IX, Proposition 2.8.4, part 2, of the handbook. For a perfect field k, if (L, W) is in C(n, k), then L^q with the restriction of W is in C(n, k).'
+    - name: Singularity.IsInT7Class.rationalRank_frobeniusField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B1.4. The restriction of W to L^q has the rational rank of W, and its value group is finitely generated if and only if the value group of W is finitely generated.'
