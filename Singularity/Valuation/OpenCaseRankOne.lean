@@ -123,7 +123,7 @@ def FoliatedLogMonomializationRankOne : Prop :=
     ∀ V : ValuationSubring E, IsResidueAlgebraic k V → IsBelowAbhyankar k V → ringKrullDim V = 1 →
       FoliatedLogMonomializationAlong p k V
 
-/-- **The monomial step for the valuations of rank 1 of the route.** This is `MonomialInseparableStepResidueAlgebraic p n k` for the valuations `W` with a rational rank less than `n` and rank 1 only. It is weaker than `MonomialInseparableStepResidueAlgebraic p n k` (`Singularity.monomialInseparableStepRankOne_of_residueAlgebraic`). The library does not prove it. -/
+/-- **The monomial step for the valuations of rank 1 of the route.** This is `MonomialInseparableStepResidueAlgebraic p n k` for the valuations `W` with a rational rank less than `n` and rank 1 only. It is weaker than `MonomialInseparableStepResidueAlgebraic p n k` (`Singularity.monomialInseparableStepRankOne_of_residueAlgebraic`). So it holds for each prime `p` and each field `k` of characteristic `p`, by `Singularity.monomialInseparableStepResidueAlgebraic_of_prime`. -/
 def MonomialInseparableStepRankOne : Prop :=
   ∀ (E E' : Type u) [Field E] [Field E'] [Algebra k E] [Algebra k E'] [Algebra E E']
     [IsScalarTower k E E'], Algebra.trdeg k E = n → finrank E E' = p → IsPurelyInseparable E E' →

@@ -576,4 +576,6 @@ import Singularity.Valuation.T8Bookkeeping
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction
+import Singularity.Algebra.ToricQuotientRegular
+import Singularity.Valuation.ToricChartRegularProof
 import Singularity.Valuation.T6PerfectCell

@@ -23,10 +23,10 @@ The toric step has nine steps. Steps 1 to 3 (the lattice, the order and the basi
 
 ## Main definitions
 
-* `Singularity.ToricInseparableStep` and `Singularity.ToricInseparableStepResidueAlgebraic`: the toric case of the monomial step of degree `p`. These are hypotheses. They are equivalent to the monomial step.
+* `Singularity.ToricInseparableStep` and `Singularity.ToricInseparableStepResidueAlgebraic`: the toric case of the monomial step of degree `p`. They are equivalent to the monomial step.
 * `Singularity.toricValuationHom`: the map `ℓ = w ∘ χ` of Step 1 of the toric step.
 * `Singularity.ToricChartRegularAt`: the conclusion of Steps 5 to 8 for one valuation and one model.
-* `Singularity.ToricChartRegular` and `Singularity.ToricChartRegularResidueAlgebraic`: Steps 5 to 8 of the toric step. These are hypotheses.
+* `Singularity.ToricChartRegular` and `Singularity.ToricChartRegularResidueAlgebraic`: Steps 5 to 8 of the toric step. `Singularity/Valuation/ToricChartRegularProof.lean` proves them for each prime `p`.
 
 ## Main results
 
@@ -43,7 +43,7 @@ The toric step has nine steps. Steps 1 to 3 (the lattice, the order and the basi
 
 ## What is not proved
 
-This file does not prove Steps 5 to 8 of the toric step: that the local ring of `T = R[U_1, ..., U_d]` at the centre of `W` is regular. So `ToricChartRegularResidueAlgebraic p 4 k` is still a hypothesis, and so are `ToricInseparableStepResidueAlgebraic p 4 k` and `MonomialInseparableStepResidueAlgebraic p 4 k`. This file does not prove resolution in dimension 4.
+This file does not prove Steps 5 to 8 of the toric step: that the local ring of `T = R[U_1, ..., U_d]` at the centre of `W` is regular. The file `Singularity/Valuation/ToricChartRegularProof.lean` proves them for each prime `p` (`Singularity.toricChartRegular_of_prime`), and with them `MonomialInseparableStep p n k` (`Singularity.monomialInseparableStep_of_prime`). This file does not prove resolution in dimension 4.
 
 ## References
 
@@ -260,7 +260,7 @@ variable (p n : ℕ) (k : Type v) [Field k]
 open scoped Classical in
 /-- **The toric case of the monomial step of degree `p`**, for extensions of transcendence degree `n` over `k` (Volume 5, Lemma 4.3.12 of the handbook). Let `E'/E` be a purely inseparable extension of degree `p`, where `E` is an extension of `k` with `trdeg_k E = n`. Let `W` be a valuation subring of `E'`, and let `A ⊆ W ∩ E` be an affine model of `E/k` such that the local ring `T_A` at the centre of `W ∩ E` is regular. Let `s` be a regular system of parameters of `T_A`, let `x₀ ∈ s`, and let `r x < p` for `x ∈ s \ {x₀}`, with `r x ≠ 0` for at least one `x ∈ s \ {x₀}`. Let `z ∈ E'` with `z ∉ E` and `z ^ p = x₀ * ∏ x ∈ s \ {x₀}, x ^ r x`. Then `W` has a regular centre on an affine model of `E'/k` that contains the image of `A`.
 
-This is an explicit hypothesis. The library does not prove it. The handbook proves it by a toric chart in `E'`. -/
+The handbook proves it by a toric chart in `E'`. For a prime `p`, the library proves it in `Singularity.toricInseparableStep_of_prime` (`Singularity/Valuation/ToricChartRegularProof.lean`). -/
 def ToricInseparableStep : Prop :=
   ∀ (E E' : Type u) [Field E] [Field E'] [Algebra k E] [Algebra k E'] [Algebra E E']
     [IsScalarTower k E E'], Algebra.trdeg k E = n → finrank E E' = p → IsPurelyInseparable E E' →
@@ -279,7 +279,7 @@ def ToricInseparableStep : Prop :=
 open scoped Classical in
 /-- **The toric case of the monomial step for an algebraic residue field.** This is `ToricInseparableStep p n k` for the valuations `W` with a residue field that is algebraic over `k` only.
 
-This is an explicit hypothesis. The library does not prove it. -/
+For a prime `p`, the library proves it in `Singularity.toricInseparableStepResidueAlgebraic_of_prime` (`Singularity/Valuation/ToricChartRegularProof.lean`). -/
 def ToricInseparableStepResidueAlgebraic : Prop :=
   ∀ (E E' : Type u) [Field E] [Field E'] [Algebra k E] [Algebra k E'] [Algebra E E']
     [IsScalarTower k E E'], Algebra.trdeg k E = n → finrank E E' = p → IsPurelyInseparable E E' →
@@ -298,7 +298,7 @@ def ToricInseparableStepResidueAlgebraic : Prop :=
 open scoped Classical in
 /-- **Steps 5 to 8 of the toric step** (Volume 5, Lemma 4.3.12 of the handbook): the local ring of the toric chart is regular. Take the setting of `Singularity.ToricInseparableStep`: `trdeg_k E = n`, `E'/E` is purely inseparable of degree `p`, `A ⊆ W ∩ E` is an affine model of `E/k`, and `T_A` is a regular local ring. Then `ToricChartRegularAt p W A` holds. In words: for each regular system of parameters `x` of `T_A`, each relation `z ^ p = x z₀ * ∏ j ≠ z₀, x j ^ r j` with `z ∉ E` and `r j < p`, and each basis `B` of `ℤ ^ d` with the properties that Steps 1 to 3 give (`Singularity.exists_toric_chart_valuationSubring`), the ring `T = T_A[U_1, ..., U_d]` has a regular local ring at the centre of `W`.
 
-This is an explicit hypothesis. The library does not prove it. The handbook proves it in Steps 4 to 8 of Lemma 4.3.12. There the local ring of `T` is the quotient of a regular local ring of `T_A[Y_1, ..., Y_d]` by the binomials `x_i - Y ^ (c_i)`, and these binomials are part of a regular system of parameters. -/
+The handbook proves it in Steps 4 to 8 of Lemma 4.3.12. There the local ring of `T` is the quotient of a regular local ring of `T_A[Y_1, ..., Y_d]` by the binomials `x_i - Y ^ (c_i)`, and these binomials are part of a regular system of parameters. The library proves it for each prime `p` in `Singularity.toricChartRegular_of_prime` (`Singularity/Valuation/ToricChartRegularProof.lean`). The Lean proof shows that the quotient is regular by a count of generators and a bound on the dimension. -/
 def ToricChartRegular : Prop :=
   ∀ (E E' : Type u) [Field E] [Field E'] [Algebra k E] [Algebra k E'] [Algebra E E']
     [IsScalarTower k E E'], Algebra.trdeg k E = n → finrank E E' = p → IsPurelyInseparable E E' →
@@ -310,7 +310,7 @@ def ToricChartRegular : Prop :=
 open scoped Classical in
 /-- **Steps 5 to 8 of the toric step for an algebraic residue field.** This is `ToricChartRegular p n k` for the valuations `W` with a residue field that is algebraic over `k` only.
 
-This is an explicit hypothesis. The library does not prove it. -/
+The library proves it for each prime `p` in `Singularity.toricChartRegularResidueAlgebraic_of_prime` (`Singularity/Valuation/ToricChartRegularProof.lean`). -/
 def ToricChartRegularResidueAlgebraic : Prop :=
   ∀ (E E' : Type u) [Field E] [Field E'] [Algebra k E] [Algebra k E'] [Algebra E E']
     [IsScalarTower k E E'], Algebra.trdeg k E = n → finrank E E' = p → IsPurelyInseparable E E' →
