@@ -13586,6 +13586,82 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.7.7, part 2 (Theorem 6.13.3, part 2), of the handbook, the claim F^p(M) = F^p(c), over the field. If [F : F^p] = p ^ 2, E c = 0 and y_1, y_2 are eigenvectors of γ E, then c is good if and only if the monomial M = y_1 ^ n_1 y_2 ^ n_2 is good, when M is not a p-th power."
+    - name: Singularity.T3RationalComplete.mon
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. The monomial, the product of the powers of the entries of a finite family."
+    - name: Singularity.T3RationalComplete.pmon
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. The p-monomial, a monomial with exponents less than p."
+    - name: Singularity.T3RationalComplete.mon_eq_pow_mul_pmon
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. Division with remainder in the exponents: a monomial is the p-th power of a monomial times a p-monomial."
+    - name: Singularity.T3RationalComplete.valuation_prod_sub_prod_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. Finite products of close elements are close, with the same relative bound at most 1."
+    - name: Singularity.T3RationalComplete.exists_lim
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. In a complete valued field of rank one, a sequence whose steps are below a geometric sequence with ratio less than 1 has a limit at the same distance."
+    - name: Singularity.T3RationalComplete.IsPBasisFamily
+      kind: definition
+      status: proved
+      note: "Volume 9, (R2) and Lemma 7.4.4 of the handbook. A finite family is a p-basis: its p-monomials are linearly independent over K^p and span K."
+    - name: Singularity.T3RationalComplete.IsPBasisFamily.coeff
+      kind: definition
+      status: proved
+      note: "Volume 9, (R2) of the handbook. The coefficients c of the expansion g = sum of c(b) ^ p times the p-monomials along a p-basis."
+    - name: Singularity.T3RationalComplete.IsPBasisFamily.coeff_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, (R2) of the handbook. The expansion along a p-basis is unique."
+    - name: Singularity.T3RationalComplete.taylorStep
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 7.4.5 (Theorem 6.11.5) of the handbook, the construction of the file. The additive map g to the sum of psi(c(b)) ^ p times the p-monomials in W. An automorphism that maps the p-basis to W is a fixed point."
+    - name: Singularity.T3RationalComplete.taylorIter
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 7.4.5 (Theorem 6.11.5) of the handbook. The iterates of the Taylor step from the identity."
+    - name: Singularity.T3RationalComplete.taylorStep_sub_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.5 (Theorem 6.11.5) of the handbook. The Taylor step maps a relative distance E to Kc * E ^ p."
+    - name: Singularity.T3RationalComplete.TaylorData
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 7.4.5 (Theorem 6.11.5) of the handbook. The hypotheses of the construction: a constant Kc of Lemma 7.4.4, part 1, a rate Kc ^ 2 * (Kc * eta) ^ (p - 1) less than 1, and v(delta i) at most eta * v(zeta i)."
+    - name: Singularity.T3RationalComplete.TaylorData.exists_limit
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.5 (Theorem 6.11.5) of the handbook. In a complete field of rank one the Taylor iterates converge to an additive map."
+    - name: Singularity.T3RationalComplete.TaylorData.phi_mul_mon
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.5 (Theorem 6.11.5) of the handbook. The limit maps c * zeta ^ g to phi(c) * (zeta + delta) ^ g."
+    - name: Singularity.T3RationalComplete.TaylorData.phi_mul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.5 (Theorem 6.11.5) of the handbook. The limit is multiplicative."
+    - name: Singularity.T3RationalComplete.TaylorData.phi_surjective
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.5 (Theorem 6.11.5) of the handbook. The limit is surjective, through the series of the handbook."
+    - name: Singularity.T3RationalComplete.TaylorData.exists_ringEquiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.5 (Theorem 6.11.5) of the handbook, for given constants. A ring automorphism that maps zeta i to zeta i + delta i, keeps the values, moves each g by at most Kc * eta * v(g) and fixes each set of iterated p-th powers."
+    - name: Singularity.T3RationalComplete.exists_coeff_bound
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.4, part 1 (Lemma 6.11.4, part 1), of the handbook. Each term of the expansion along a finite p-basis has value at most Kc * v(g)."
+    - name: Singularity.T3RationalComplete.exists_algEquiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.5 (Theorem 6.11.5) of the handbook, with the condition Kc ^ 2 * (Kc * eta) ^ (p - 1) < 1 in place of v(delta i) > C i. An automorphism over a perfect field k that maps zeta i to zeta i + delta i, keeps the values, moves each g by at most Kc * eta * v(g), and is a homeomorphism."
     - name: Singularity.WeakPatching
       kind: definition
       status: proved
