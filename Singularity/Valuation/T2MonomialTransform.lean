@@ -383,7 +383,7 @@ theorem monomialTransform : MonomialTransform.{u} := by
     have h1 : s = (s - algebraMap k F c) + algebraMap k F c := by ring
     rw [h1, Valuation.map_add_eq_of_lt_right _ (by rw [hvc c hc0]; exact hsc), hvc c hc0]
   -- The ring `R_0` and the ring `A'`.
-  obtain ⟨σ, hσ⟩ := Algebra.essFiniteType_iff.mp hess
+  obtain ⟨σ, hσ⟩ := (Algebra.essFiniteType_iff k A).mp hess
   set G : Finset F := σ.image (fun a : A => (a : F)) ∪ Finset.univ.image z ∪ {s, s⁻¹} with hG
   set R0 : Subalgebra k F := Algebra.adjoin k (G : Set F) with hR0
   have hGV : ∀ g ∈ G, g ∈ V := by
