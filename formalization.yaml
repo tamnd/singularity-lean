@@ -16010,7 +16010,7 @@ status:
     - name: Singularity.IsCoordinateFamily
       kind: definition
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), Level 3. A family of coordinates x of characteristic p with dual derivations D. The derivations satisfy D_i x_j = 1 if i = j and 0 if not, they commute, their p-th powers are zero, and an element that all D_i kill is a p-th power. These are the facts of Volume V, Lemma 4.4.1 and (F1) of the handbook. The library does not construct such a family for a regular local ring over a perfect field.'
+      note: 'Part of the work on Target T7 (issue #685), Level 3. A family of coordinates x of characteristic p with dual derivations D. The derivations satisfy D_i x_j = 1 if i = j and 0 if not, they commute, their p-th powers are zero, and an element that all D_i kill is a p-th power. These are the facts of Volume V, Lemma 4.4.1 and (F1) of the handbook. T7Coordinates.lean constructs such a family for the polynomial ring over a perfect field and for each of its localizations. For a regular local ring over a perfect field the family comes from the open statement RegularParametersArePBasis.'
     - name: Singularity.residualDerivLogJacobian
       kind: definition
       status: proved
@@ -16547,3 +16547,79 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 3.45.17 of the handbook, for Target T9 (issue #677). Monomials and divisibility in R_E give monomials and divisibility in R prime: a set totally ordered by divisibility in R_E is totally ordered by divisibility in R prime.'
+    - name: Singularity.frobeniusAdjoin
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. The subring of the sums of g_c^p x^c over c in {0, ..., p - 1}^n.'
+    - name: Singularity.IsRingPBasis
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. The family x is a p-basis of the ring: each element is a sum of g_c^p x^c with unique g_c^p (Volume I, Definition 6.2.1 of the handbook for a ring).'
+    - name: Singularity.IsRingPBasis.derivation
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. The derivation of a p-basis with D_i x_j = 1 if i = j and 0 if not (Volume I, Theorem 6.2.3 of the handbook, the existence half, for a ring).'
+    - name: Singularity.IsRingPBasis.derivation_coord
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. The derivations of a p-basis are dual to the p-basis.'
+    - name: Singularity.isCoordinateFamily_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. D and x are a family of coordinates if and only if D_i x_j = 1 if i = j and 0 if not, and each element is a sum of g_c^p x^c.'
+    - name: Singularity.IsCoordinateFamily.isRingPBasis
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. A family of coordinates is a p-basis of the ring. The ring need not be reduced.'
+    - name: Singularity.IsRingPBasis.isCoordinateFamily
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. A p-basis gives a family of coordinates if each element of k maps to a p-th power (Volume V, Lemma 4.4.1 of the handbook, for a ring).'
+    - name: Singularity.IsCoordinateFamily.exists_pow_eq_residue
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. If the coordinates are in the maximal ideal of a local ring, then each residue class is a p-th power.'
+    - name: Singularity.isCoordinateFamily_mvPolynomial_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. For a perfect ring k of characteristic p, the partial derivatives and the elements x_i - a_i are a family of coordinates of k[x_1, ..., x_n].'
+    - name: Singularity.localizationDerivation
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. The extension of a derivation to a localization, through the isomorphism of Kaehler differentials for a formally etale map.'
+    - name: Singularity.IsCoordinateFamily.localization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. A family of coordinates extends to each localization.'
+    - name: Singularity.normalForm_localization_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. Volume IX, Proposition 2.8.10 of the handbook, the forms (A) and (B), for each local localization of k[x] that is a domain, with k a perfect field. There is no hypothesis on coordinates or on the residue field.'
+    - name: Singularity.charP_atPrime_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. The local ring k[x]_P of k[x] at a prime P has characteristic p.'
+    - name: Singularity.isCoordinateFamily_atPrime_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. For a perfect field k and a prime P of k[x_1, ..., x_n], the partial derivatives and the elements x_i - a_i are a family of coordinates of the local ring k[x]_P. This is the setting of Section 11.4 of the handbook.'
+    - name: Singularity.isRingPBasis_atPrime_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. For a perfect field k and a prime P of k[x_1, ..., x_n], the variables are a p-basis of the local ring k[x]_P.'
+    - name: Singularity.normalForm_originLocalRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. Volume IX, Proposition 2.8.10 of the handbook, the forms (A) and (B), for the local ring of k[x] at the origin, with k a perfect field.'
+    - name: Singularity.isMonomialModPow_originLocalRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. Volume IX, Proposition 2.8.10 of the handbook, the last claim, for the local ring of k[x] at the origin, with k a perfect field. If J_D(f) = x^alpha R, then f is monomial modulo p-th powers.'
+    - name: Singularity.RegularParametersArePBasis
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. A regular system of parameters of a regular local ring essentially of finite type over a perfect field k, with residue field k, is a p-basis. This is a definition of a proposition, not an axiom. The usual proof uses the theorem of Kunz, which is not in Mathlib. It is open here.'
+    - name: Singularity.RegularParametersArePBasis.isMonomialModPow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. The statement RegularParametersArePBasis gives a family of coordinates for a regular system of parameters and the monomial form of Volume IX, Proposition 2.8.10 of the handbook. RegularParametersArePBasis is a hypothesis.'
