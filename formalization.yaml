@@ -13494,6 +13494,26 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Remark 7.2.20 (Remark 6.8.15) of the handbook. If [F : F^p] = p ^ (m + 1) and some element of F is a p-th power in the completion but not in F, then d is at most m."
+    - name: Singularity.T3InseparableBase.hasFreeValues_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. The values of units z_1, ..., z_n are free if and only if they are linearly independent over the integers in the additive value group."
+    - name: Singularity.T3InseparableBase.exists_hasFreeValues_snoc
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.23, part 1 (Proposition 6.9.13), of the handbook, the step that changes the values. If V has rational rank m, n < m values are free and c is not 0, then some w not 0 makes the values of z_1, ..., z_n, c w ^ p free."
+    - name: Singularity.T3InseparableBase.IsAdmissibleWith
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook, before Lemma 7.4.21. The family z is admissible with t: the z_i are not 0, their values are free, and (z, t) is a p-basis of K."
+    - name: Singularity.T3InseparableBase.exists_admissible_of_finrank_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.23, part 1 (Proposition 6.9.13), of the handbook. If [K : K^p] = p ^ (m + 1), V has rational rank m and K^p is in F with [K : F] = p, then F = K^p(z) for some z in F with free values, and z is admissible with each t not in F."
+    - name: Singularity.T3InseparableBase.exists_isAdmissibleWith
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.23, part 2, of the handbook. If [K : K^p] = p ^ (m + 1) and V has rational rank m, then K has an admissible family."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
