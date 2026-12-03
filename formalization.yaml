@@ -18323,6 +18323,42 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b. If the stalk at x is the local ring of a chart A at the center of V, then V dominates the stalk at a point w over x, which contains this local ring and equals it over the open set where the map is an isomorphism.'
+    - name: Singularity.T8ModelSchemeCenter.stalkValue_modelFunctionFieldEquiv
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b (Volume 9, Proposition 12.14.5, part 1). The values in K of the stalks of the scheme of a model through the function field are the values from the charts, for each chart.'
+    - name: Singularity.T8ModelSchemeCenter.modelFunctionFieldEquiv_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The isomorphism of the function field of the scheme of a model with K does not depend on the chart.'
+    - name: Singularity.T8ModelSchemeCenter.range_stalkValue
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b (Volume 9, Proposition 12.14.5, part 1). The image in K of the stalk of the scheme of a model at a point is the local ring of the point.'
+    - name: Singularity.T8ModelSchemeCenter.modelCenter
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The center of a valuation V on the scheme of a model: the image of the prime of a chart A in V at the center of V.'
+    - name: Singularity.T8ModelSchemeCenter.range_stalkValue_modelCenter
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b (Volume 9, Proposition 12.14.5, part 1). The stalk at the center of V is the local ring of A at the center of V. This is the hypothesis of exists_center_of_universallyClosed.'
+    - name: Singularity.T8ModelSchemeCenter.exists_center_modelCenter
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Centers lift along a universally closed K-map to the scheme of a model.'
+    - name: Singularity.T8ModelSchemeCenter.eq_modelCenter_of_dominates
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b (Volume 9, Proposition 12.14.5, part 1). If V dominates the stalk at a point of a chart A, then A is in V and the point is the center of V.'
+    - name: Singularity.T8ModelSchemeCenter.dominates_iff_exists_eq_modelCenter
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. V dominates the stalk at a point if and only if the point is the center of V on a chart in V.'
+    - name: Singularity.T8ModelSchemeCenter.hasCenterOn_iff_exists_dominates
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A valuation has a center on a model if and only if it dominates the stalk at a point of the scheme of the model.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
