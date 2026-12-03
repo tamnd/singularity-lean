@@ -12382,6 +12382,78 @@ status:
       kind: statement
       status: open
       note: "Target T3 of the milestone HR2 in the form of Problem 6.11.13 of Volume 9 of the handbook. StepByPthRootStatement for each prime p, each algebraically closed field k of characteristic p, each field F over k and each valuation of F with values in the nonnegative reals. Problem 6.11.13 is this statement for m >= 3, and it is open. For m = 1 and m = 2 the handbook has it only through quoted theorems (Remark 6.11.14, part 2), and these cases are not in Lean. This is a definition of a proposition, not an axiom. The relation to LocalUniformizationWildCorankOne (Theorem 6.11.10) is not proved."
+    - name: Singularity.T3StepCriterion.frobeniusToBase
+      kind: definition
+      status: proved
+      note: "If u ^ p is in F for each u in the extension L, the map u to u ^ p from L to F. It is an injective ring homomorphism."
+    - name: Singularity.T3StepCriterion.frobeniusAdjoinEquiv
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 6.11 of the handbook, the Frobenius isomorphism. If y ^ p = s and F(y) = L, then u to u ^ p is an isomorphism of fields from L onto F^p(s)."
+    - name: Singularity.T3StepCriterion.isRationalCoordinateSystem_frobenius_iff
+      kind: theorem
+      status: proved
+      note: "A family is a rational coordinate system of F(s^{1/p}) for w if and only if its image under the Frobenius isomorphism is a rational coordinate system of F^p(s) for v. The values change by the power p."
+    - name: Singularity.T3StepCriterion.isGoodElement_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 6.11 of the handbook, the definition of the set S. If L = F(y) with y ^ p = s and w extends v, then IsGoodElement (the form with F^p(s)) holds if and only if s is not a p-th power and L has a rational coordinate system for w with the same m."
+    - name: Singularity.T3StepCriterion.extensionValuation
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 6.11 of the handbook, fact (P2). If u ^ p is in F for each u in L, then u to v(u ^ p) ^ (1/p) is a valuation of L with values in the nonnegative reals that extends v."
+    - name: Singularity.T3StepCriterion.eq_extensionValuation
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 6.11 of the handbook, fact (P2), the uniqueness. Each valuation of L with values in the nonnegative reals that extends v is extensionValuation."
+    - name: Singularity.T3StepCriterion.isGoodElement_iff_adjoinRoot
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 6.11 of the handbook, the set S, with the model F[X]/(X ^ p - s) of F(s^{1/p})."
+    - name: Singularity.T3StepCriterion.stepByPthRootStatement_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 6.11 of the handbook. StepByPthRootStatement is equivalent to the statement (UP) in the form of the handbook, with each field L = F(y), y ^ p = s, and each valuation of L that extends v."
+    - name: Singularity.T3StepCriterion.adjoin_eq_adjoin_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 6.11.11, part 3, of the handbook, the first claim. If y ^ p = s and y' ^ p = s', then F(y) = F(y') if and only if F^p(s) = F^p(s')."
+    - name: Singularity.T3StepCriterion.isGoodElement_map_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 6.11.11, part 1, of the handbook, for an isomorphism of valued fields over k. The values can change by a power n with n not 0."
+    - name: Singularity.T3StepCriterion.isGoodElement_algEquiv_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 6.11.11, part 1, of the handbook. An automorphism of F over k that keeps v keeps the set S."
+    - name: Singularity.T3StepCriterion.approxSubfield
+      kind: definition
+      status: proved
+      note: "The subfield of the limits of the elements of a subfield K for v."
+    - name: Singularity.T3StepCriterion.isGoodElement_coordinate
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 6.11.11, part 4, of the handbook. An entry of a rational coordinate system of F that is not a p-th power is good. The handbook gets this hypothesis from Lemma 6.11.9, part 1, which needs completeness."
+    - name: Singularity.T3StepCriterion.isGoodElement_of_pthPowerAdjoin_eq_coordinate
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 6.11 of the handbook, the sufficient condition after Problem 6.11.13. If F^p(sigma s) = F^p(zeta j) for an automorphism sigma that keeps v and a rational coordinate system zeta, then s is good."
+    - name: Singularity.T3StepCriterion.valuation_sub_pow_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.11.12, part 2, of the handbook, without the claim that s is in S. If v(s - b ^ p) is not a p-th power of a value, then b gives the smallest value of v(s - b' ^ p)."
+    - name: Singularity.T3StepCriterion.exists_valuation_sub_pow_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.11.12, part 3, of the handbook. If the residue field is the perfect field k and v(s - b ^ p) = v(a) ^ p with a not 0, then a better b' exists."
+    - name: Singularity.T3StepCriterion.forall_valuation_sub_pow_le_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.11.12, parts 2 to 4, of the handbook, without the claim that s is in S. If s is not a p-th power, then b gives the smallest value of v(s - b' ^ p) if and only if v(s - b ^ p) is not a p-th power of a value."
+    - name: Singularity.T3StepCriterion.relIndex_valueGroup_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 6.12.1, part 1, of the handbook. If u ^ p is in F for each u in L, w extends v and the index of the value groups is finite, then the index of the p-th powers is the same for the two value groups."
     - name: Singularity.WeakPatching
       kind: definition
       status: proved
