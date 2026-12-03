@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.8.7 - 2026-12-04
+
 ### Added
 
 - Prove (UP_m), the step by a $p$-th root of Target T3 (milestone S11, issue #673), for each $m$ when the value group is finitely generated, in `Singularity/Valuation/T3StepFiniteGeneration.lean`. This is Volume 9, Proposition 6.12.1, part 2, of the handbook in the case $\Gamma \cong \mathbb{Z}^m$. `Singularity.T3StepFiniteGeneration.stepByPthRootProblemFinite_holds` proves `Singularity.StepByPthRootProblemFinite p m`. The proof of Target T1 applies to the function field $k(\zeta^p, g)$, which is dense in $F^p(g)$ (`Singularity.T3StepFiniteGeneration.isGoodElement_of_mem_adjoin`), and Lemma 7.4.10 (Lemma 6.11.9) moves each element that is not a $p$-th power into $k(\zeta)$. `Singularity.T3StepFiniteGeneration.exists_dense_of_isT1Data` gives HR in the setting of Target T1. (UP_m) for a value group that is not finitely generated is not proved.
