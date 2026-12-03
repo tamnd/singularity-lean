@@ -15416,3 +15416,81 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 3, Volume IX, Proposition 2.8.10 of the handbook, the last claim. If the coordinates are a regular system of parameters, each residue class is a p-th power and J_D(f) = x^alpha R, then f is monomial modulo p-th powers. Corollary 2.8.11 is not proved.'
+    - name: Singularity.T8Join.centerLocalSubalgebra
+      kind: definition
+      status: proved
+    - name: Singularity.T8Join.centerLocalRing_mono
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Join.sup_subset_centerLocalRing
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Join.sup_subset_valuationSubring
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Join.isAffineModel_sup
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Join.join
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box B4. The join of two models of Zariski: the set of the composita A1 ⊔ A2 of a chart of X1 and a chart of X2 (Volume 9, Section 2.9, Setup).'
+    - name: Singularity.T8Join.isModel_join
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box B4. The join of two models is a model: nonempty, finite, affine charts, separated.'
+    - name: Singularity.T8Join.modelDominates_join_left
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Join.modelDominates_join_right
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Join.hasCenterOn_join_iff
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Join.isProperBirational_join
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box B4. If X1 and X2 are proper and birational over S, then the join is proper and birational over S.'
+    - name: Singularity.T8Join.isProperBirational_join_left
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Join.isProperBirational_join_right
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Join.modelDominates_join_of_modelDominates
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box B4. The universal property of the join: a model that dominates X1 and X2 dominates the join.'
+    - name: Singularity.T8Join.exists_join
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box B4. The join is a model, proper and birational over S, X1 and X2, that dominates X1 and X2, with the universal property. This is the conclusion of TwoModelsFour without the condition on the regular centers.'
+    - name: Singularity.T8RegularLocus.isOpen_regularLocus_of_fg
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box B6. The regular locus of a finitely generated k-subalgebra of K is open (Volume 1, Theorem 5.3.3), from Singularity.Algebra.isOpen_regularLocus_of_field over the image of k in K.'
+    - name: Singularity.T8RegularLocus.isOpen_regularLocus_of_isAffineModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box B6. The hypothesis hopen of Singularity.exists_finset_affineModel_regularCenter, in its exact form.'
+    - name: Singularity.T8RegularLocus.exists_finset_affineModel_regularCenter_of_hasLocalUniformization
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, part of box C1. Volume 3, Proposition 4.1.2, in the affine form, with local uniformization as the only hypothesis.'
+    - name: Singularity.T8RegularLocus.isOpen_regularCenterSet
+      kind: theorem
+      status: proved
+    - name: Singularity.T8RegularLocus.setOf_hasRegularCenterOn_eq
+      kind: theorem
+      status: proved
+    - name: Singularity.T8RegularLocus.isOpen_setOf_hasRegularCenterOn
+      kind: theorem
+      status: proved
+    - name: Singularity.T8RegularLocus.isOpen_setOf_hasRegularCenterOn_of_isModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box B6. The set of the points of ZR(K/k) with a regular center on a model of Zariski is open.'
+    - name: Singularity.T8RegularLocus.isOpen_regularLocus_of_isModel
+      kind: theorem
+      status: proved
