@@ -390,6 +390,7 @@ theorem hasLocalUniformization_of_four_le (hn : 4 ≤ n)
     (regularCenterPthRootStep_of_four_le hn h4 h5) hV
 
 omit [IsAlgClosed k] in
+include hp in
 /-- **The end theorem of Target T7 for `n ≤ 3`.** Let `p` be a prime, let `k` be a field of characteristic `p`, let `n ≤ 3`, and let `(F, V)` be in the class `C(n, k)`. The cited theorems of Lipman (`Singularity.LocalUniformizationTrdegTwo`) and of Cossart and Piltant (`Singularity.localUniformization_three`) give local uniformization of `V` over `k` (`Singularity.localUniformizationInDim_lt_four`). The theorem of Temkin is not used. -/
 theorem hasLocalUniformization_of_le_three (hn : n ≤ 3) (htwo : LocalUniformizationTrdegTwo.{u})
     (hthree : localUniformization_three.{u}) (hV : IsInT7Class k n V) :
