@@ -14090,6 +14090,58 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.13 (Corollary 6.8.10), of the handbook. If F is in C_z for a family z of m elements of F, then the closure of F has a p-degree at most p ^ m, that is d is at most m."
+    - name: Singularity.T3FrobeniusLink.HRWith
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook, in the form of Lemma 7.4.12, part 3 (Lemma 6.9.1, part 3). HR(L) with (y, t): L contains y and t, the y_i are not 0, their values are linearly independent over Q, and L lies in the henselization of k(y, t) in Omega."
+    - name: Singularity.T3FrobeniusLink.mem_henselization_iff_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.12, part 2 (Lemma 6.9.1, part 2), of the handbook, the general step. A ring automorphism psi of Omega that keeps the valuation ring and maps E onto E' maps the henselization of E onto the henselization of E'."
+    - name: Singularity.T3FrobeniusLink.isHenselianIn_iff_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.12, part 2 (Lemma 6.9.1, part 2), of the handbook, the second claim. A field A is henselian if and only if its image under the Frobenius map phi_n is henselian."
+    - name: Singularity.T3FrobeniusLink.mem_henselization_iff_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.12, part 2 (Lemma 6.9.1, part 2), of the handbook, the third claim. phi_n(h(E)) = h(phi_n(E)) for the Frobenius map phi_n(u) = u ^ p ^ n."
+    - name: Singularity.T3FrobeniusLink.mem_adjoin_iff_pow_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.12, part 1 (Lemma 6.9.1, part 1), of the handbook, the key step. For a perfect field k, the Frobenius map phi_n carries k(S) onto k(S ^ {p ^ n})."
+    - name: Singularity.T3FrobeniusLink.hrWith_frobenius_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.12, part 4 (Lemma 6.9.1, part 4), of the handbook. HR(L) holds with (y, t) if and only if HR(phi_n(L)) holds with (phi_n(y), phi_n(t))."
+    - name: Singularity.T3FrobeniusLink.map_closure_eq_towerField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.12, part 1 (Lemma 6.9.1, part 1), of the handbook, the second claim. The Frobenius map phi_n carries F_n = F(x^{1/p^n}) onto E_n = F^{p^n}(x)."
+    - name: Singularity.T3FrobeniusLink.hrWith_closure_iff_towerField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.12, part 4 (Lemma 6.9.1, part 4), of the handbook, the last claim. HR(F_n) holds with (y, t) if and only if HR(E_n) holds with (y ^ p ^ n, t ^ p ^ n)."
+    - name: Singularity.T3FrobeniusLink.hrWith_link
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.22, part 1 (Proposition 6.9.12, part 1), of the handbook. Let F | k(x) be separable, sigma in E_n, and let HR(E_{n+1}) hold with (y, sigma ^ p). Then sigma is not in E_{n+1}, E_n = E_{n+1}(sigma), and HR(E_n) holds with (y, sigma)."
+    - name: Singularity.T3FrobeniusLink.hrWith_of_hrWith_towerField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.22, part 2 (Proposition 6.9.12, part 2), of the handbook. Let F | k(x) be separable. If HR(E_n) holds with (y, c ^ p ^ n), then HR(F) holds with (y, c)."
+    - name: Singularity.T3FrobeniusLink.isSeparatingWith_of_hrWith
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.22, part 3 (Proposition 6.9.12, part 3), of the handbook, the first claim. If trdeg_k F = m + 1 and HR(F) holds with (y, t), then F | k(y) is separable with t."
+    - name: Singularity.T3FrobeniusLink.isPBasis_of_hrWith
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.22, part 3 (Proposition 6.9.12, part 3), of the handbook, the claim on the p-basis. If trdeg_k F = m + 1 and HR(F) holds with (y, t), then (y, t) is a p-basis of F."
+    - name: Singularity.T3FrobeniusLink.hrWith_towerField_of_hrWith
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.22, part 3 (Proposition 6.9.12, part 3), of the handbook, the last claim. If HR(F) holds with (y, t), then HR(F^{p^n}(y)) holds with (y, t ^ p ^ n) for each n."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
