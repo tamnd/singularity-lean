@@ -13918,6 +13918,38 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.5.19, case (A), of the handbook, the last part. An infinite admissible sequence gives a value group that is not finitely generated."
+    - name: Singularity.T3CaseAInfinite.LimitStepFacts
+      kind: structure
+      status: known
+      note: "Volume 9, the proof of Lemma 7.5.21 of the handbook. The named hypothesis for [Nar21, Proposition 3.5], Theorem 7.5.13 ([NN]) and [Kuh10, Theorem 1.1]: a limit key polynomial of degree D gives an extension of the valuation with ramification index D and no growth of the residue field. It is a structure, not an axiom."
+    - name: Singularity.T3CaseAInfinite.map_eq_augmentedValuationFun
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.16, part 3, of the handbook, for an expansion in Q_l. If the exponents of the nonzero terms are in distinct classes modulo e_l, then the value of f is its value for the augmentation [w; Q_l, nu(Q_l)]."
+    - name: Singularity.T3CaseAInfinite.isLevel_succ
+      kind: theorem
+      status: proved
+      note: "Volume 9, the proof of Proposition 7.5.19 of the handbook. The step of the elementary chain from the level l to the level l + 1."
+    - name: Singularity.T3CaseAInfinite.completeFamily_forall_isStable
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.21 of the handbook. In case (P) of Proposition 7.5.19, the complete family of the degree d_{l+1} has no limit key polynomial."
+    - name: Singularity.T3CaseAInfinite.valueGroup_le_grp_of_idx_eq_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.19, case (V), of the handbook. The value group lies in Gamma_{l+1}."
+    - name: Singularity.T3CaseAInfinite.valueGroup_le_grp_of_not_exists
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.19, case (P), of the handbook. The value group lies in Gamma_l."
+    - name: Singularity.T3CaseAInfinite.exists_isAdmissible_of_not_fg
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.22, part 1 gives part 2, of the handbook. A value group that is not finitely generated gives an infinite admissible sequence."
+    - name: Singularity.T3CaseAInfinite.not_fg_valueGroup_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.22, parts 1 and 2, of the handbook. The value group is not finitely generated if and only if there is an infinite admissible sequence."
     - name: Singularity.T3LogDerivationModule.logModule
       kind: definition
       status: proved

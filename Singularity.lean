@@ -491,6 +491,7 @@ import Singularity.Valuation.T3LogDerivationModule
 import Singularity.Valuation.T3ToricChart
 import Singularity.Valuation.T3AdmissibleSequence
 import Singularity.Valuation.T3IndexChain
+import Singularity.Valuation.T3CaseAInfinite
 import Singularity.Scheme.PatchingChains
 import Singularity.Valuation.T1MonomialChart
 import Singularity.Valuation.T1EtaleLift
