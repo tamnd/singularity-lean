@@ -2,19 +2,19 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Algebra.ReesAwayOverlap
+import Singularity.Surface.Blowup.ReesAwayOverlap
 import Mathlib.Tactic.Ring
 
 /-!
 # The overlap isomorphisms of the charts of the blowup satisfy the cocycle condition
 
-This file proves the cocycle condition for the overlap isomorphisms of Volume 4, Lemma 1.1.3 of the handbook (the formula `(∗)` after the lemma), in algebraic form. The same algebra gives the gluing data of the four charts of the node in Volume 8, Proposition 2.4.3. Let `A` be a commutative ring, let `I` be an ideal of `A` and let `f, g, h ∈ I`. Let `B_f = A[I/f]` be the chart of `Singularity.idealChart`. The file `Singularity/Algebra/ReesAwayOverlap.lean` gives the overlap isomorphism `φ_{fg} : (B_f)_{g/f} ≃ (B_g)_{f/g}`. The triple overlap `D₊(f t) ∩ D₊(g t) ∩ D₊(h t)` is `Spec T_f` in the chart of `f`, with `T_f = (B_f)_{(g/f)(h/f)}`. The ring `T_f` is a localization of `(B_f)_{g/f}` and of `(B_f)_{h/f}`. We prove that `φ_{fg}` extends to a unique map `T_f → T_g`, and that these extensions satisfy `ψ_{gh} ∘ ψ_{fg} = ψ_{fh}`. We do not need that `f`, `g` or `h` is a nonzerodivisor.
+This file proves the cocycle condition for the overlap isomorphisms of Volume 4, Lemma 1.1.3 of the handbook (the formula `(∗)` after the lemma), in algebraic form. The same algebra gives the gluing data of the four charts of the node in Volume 8, Proposition 2.4.3. Let `A` be a commutative ring, let `I` be an ideal of `A` and let `f, g, h ∈ I`. Let `B_f = A[I/f]` be the chart of `Singularity.idealChart`. The file `Singularity/Surface/Blowup/ReesAwayOverlap.lean` gives the overlap isomorphism `φ_{fg} : (B_f)_{g/f} ≃ (B_g)_{f/g}`. The triple overlap `D₊(f t) ∩ D₊(g t) ∩ D₊(h t)` is `Spec T_f` in the chart of `f`, with `T_f = (B_f)_{(g/f)(h/f)}`. The ring `T_f` is a localization of `(B_f)_{g/f}` and of `(B_f)_{h/f}`. We prove that `φ_{fg}` extends to a unique map `T_f → T_g`, and that these extensions satisfy `ψ_{gh} ∘ ψ_{fg} = ψ_{fh}`. We do not need that `f`, `g` or `h` is a nonzerodivisor.
 
 ## Main results
 
 * `Singularity.Algebra.idealChartTripleMapFst` and `Singularity.Algebra.idealChartTripleMapSnd`: the maps `(B_f)_{g/f} → T_f` and `(B_f)_{h/f} → T_f`.
 * `Singularity.Algebra.idealChartTripleEquiv`: the ring isomorphism `T_f ≃ S_(y)` for `y = (f t)(g t)(h t)`, from `HomogeneousLocalization.Away.isLocalization_mul` of Mathlib.
-* `Singularity.Algebra.idealChartTripleEquiv_mapFst` and `Singularity.Algebra.idealChartTripleEquiv_mapSnd`: on `(B_f)_{g/f}` this isomorphism is the isomorphism `(B_f)_{g/f} ≃ S_(x)` of `Singularity/Algebra/ReesAwayOverlap.lean`, followed by the map `S_(x) → S_(y)`.
+* `Singularity.Algebra.idealChartTripleEquiv_mapFst` and `Singularity.Algebra.idealChartTripleEquiv_mapSnd`: on `(B_f)_{g/f}` this isomorphism is the isomorphism `(B_f)_{g/f} ≃ S_(x)` of `Singularity/Surface/Blowup/ReesAwayOverlap.lean`, followed by the map `S_(x) → S_(y)`.
 * `Singularity.Algebra.idealChartTripleEquiv_overlap₁` and the two others: the overlap isomorphisms commute with the isomorphisms to `S_(y)`.
 * `Singularity.Algebra.idealChartOverlapEquiv_cocycle`: **the cocycle condition**. If `ψ₁ : T_f → T_g`, `ψ₂ : T_g → T_h` and `ψ₃ : T_f → T_h` are ring maps that extend `φ_{fg}`, `φ_{gh}` and `φ_{fh}`, then `ψ₂ ∘ ψ₁ = ψ₃`.
 * `Singularity.Algebra.exists_idealChartOverlapEquiv_cocycle`: such extensions exist, they are ring isomorphisms, and `ψ₁` followed by `ψ₂` is `ψ₃`.

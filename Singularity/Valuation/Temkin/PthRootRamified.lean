@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.PthRootImmediate
+import Singularity.Valuation.Temkin.PthRootImmediate
 
 /-!
 # A `p`-th root with a best approximation gives a ramified extension

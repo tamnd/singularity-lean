@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T2Assembly
+import Singularity.Valuation.PropertyMLocalUniformization
 
 /-!
 # The transfer of the property M along a dense finite separable extension
@@ -50,58 +51,14 @@ namespace T2Transfer
 
 universe u
 
-/-! ### The rules of states -/
+/-! ### The rules of states
+
+The rules (U) and (C) of the states are in `Singularity/Valuation/PropertyMLocalUniformization.lean`. -/
 
 section Rules
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F] {V : ValuationSubring F}
   {A : Subalgebra k F} {D : Finset A}
-
-/-- Two elements of `V` with product `1` have value `1`. -/
-theorem valuation_eq_one_of_mul_eq_one {x y : F} (hx : x ∈ V) (hy : y ∈ V) (h : x * y = 1) :
-    V.valuation x = 1 := by
-  have hx1 := (V.valuation_le_one_iff x).mpr hx
-  have hy1 := (V.valuation_le_one_iff y).mpr hy
-  have hm : V.valuation x * V.valuation y = 1 := by rw [← map_mul, h, map_one]
-  refine le_antisymm hx1 (not_lt.mp fun hlt => ?_)
-  have h2 : V.valuation x * V.valuation y ≤ V.valuation x * 1 := mul_le_mul' le_rfl hy1
-  rw [hm, mul_one] at h2
-  exact absurd (h2.trans_lt hlt) (lt_irrefl 1)
-
-/-- The ring of a state lies in `V`. -/
-theorem _root_.Singularity.IsState.mem (h : IsState V A D) {x : F} (hx : x ∈ A) : x ∈ V := by
-  obtain ⟨_, -, -, hAV, -, -⟩ := h
-  exact hAV ⟨x, hx⟩
-
-/-- **Rule (U).** An element of value 1 of the ring of a state is a unit of the ring. -/
-theorem _root_.Singularity.IsState.isUnit_of_valuation_eq_one (h : IsState V A D) {a : A}
-    (ha : V.valuation (a : F) = 1) : IsUnit a := by
-  obtain ⟨_, -, -, -, hdom, -⟩ := h
-  by_contra hu
-  exact absurd ha (hdom a hu).ne
-
-/-- The inverse of an element of value 1 of the ring of a state is in the ring. -/
-theorem _root_.Singularity.IsState.inv_mem (h : IsState V A D) {x : F} (hx : x ∈ A) (hx1 : V.valuation x = 1) :
-    x⁻¹ ∈ A := by
-  obtain ⟨w, hw⟩ := (h.isUnit_of_valuation_eq_one (a := ⟨x, hx⟩) hx1).exists_right_inv
-  have hxw : x * (w : F) = 1 := congrArg Subtype.val hw
-  rw [inv_eq_of_mul_eq_one_right hxw]
-  exact w.2
-
-/-- **Rule (C).** Let `x ∈ V` be nonzero, and let `x` and `1` be comparable by divisibility in the ring `A` of a state. Then `x ∈ A`. -/
-theorem _root_.Singularity.IsState.mem_of_dividesIn (h : IsState V A D) {x : F} (hxV : x ∈ V) (hx0 : x ≠ 0)
-    (hdiv : DividesIn A x 1 ∨ DividesIn A 1 x) : x ∈ A := by
-  rcases hdiv with hd | hd
-  · have hinv : x⁻¹ ∈ A := by
-      have hd' : 1 / x ∈ A := hd
-      rwa [one_div] at hd'
-    have hx1 : V.valuation x = 1 :=
-      valuation_eq_one_of_mul_eq_one hxV (h.mem hinv) (mul_inv_cancel₀ hx0)
-    have hinv1 : V.valuation x⁻¹ = 1 := by rw [map_inv₀, hx1, inv_one]
-    have := h.inv_mem hinv hinv1
-    rwa [inv_inv] at this
-  · have hd' : x / 1 ∈ A := hd
-    rwa [div_one] at hd'
 
 /-- The elements of a part of a regular system of parameters are not zero. -/
 theorem ne_zero_of_isPart {S : Type*} [CommRing S] [IsLocalRing S] [IsNoetherianRing S]

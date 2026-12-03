@@ -2,13 +2,13 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Surface.BlowupCurveContactChart
+import Singularity.Surface.Embedded.ContactChart
 import Mathlib.Tactic.LinearCombination
 
 /-!
 # The other pairs of components in the chart of a blowup
 
-This file proves more of Steps 3 and 4 of the proof of Volume 4, Theorem 3.1.8, part 2 of the handbook, in the chart model `B = R[T]/(u T - v)` of `Singularity/Surface/BlowupCurveContactChart.lean`, with `t` the root. The file `BlowupCurveContactChart.lean` treats a pair of components with the same tangent line. Here we treat the other cases at the center `Q` of the blowup.
+This file proves more of Steps 3 and 4 of the proof of Volume 4, Theorem 3.1.8, part 2 of the handbook, in the chart model `B = R[T]/(u T - v)` of `Singularity/Surface/Embedded/ContactChart.lean`, with `t` the root. The file `ContactChart.lean` treats a pair of components with the same tangent line. Here we treat the other cases at the center `Q` of the blowup.
 
 Let `R` be a local ring with maximal ideal `𝔪 = (u, v)`. A component through `Q` has a local equation `a = c u + d v + q` with `q ∈ 𝔪^2`. In `B` we have `a = u a'` with `a' = c + d t + u z`, the equation of the strict transform. The exceptional curve is `E = V(u)`.
 
@@ -32,7 +32,7 @@ Let `R` be a local ring with maximal ideal `𝔪 = (u, v)`. A component through 
 
 ## What is not proved
 
-The scheme statements are not proved. The facts that the blowup is covered by the two charts `R[v/u]` and `R[u/v]`, that the strict transform of `V(a)` is `V(a')`, that the points of `E` in the two charts glue to `E ≅ ℙ^1_k`, and that the blowup is an isomorphism away from `Q` (so the pairs that do not pass through `Q` do not change) are not in this file. The fact that `u, v` are independent modulo `𝔪^2` when they form a regular system of parameters is a hypothesis. The count of Steps 3 and 4 from these local rules is in `Singularity/Surface/BlowupCurveSncCount.lean`, and the conclusion that the reduced total transform `D_n` has simple normal crossings in the sense of Definition 3.1.2 is not proved as a statement on schemes.
+The scheme statements are not proved. The facts that the blowup is covered by the two charts `R[v/u]` and `R[u/v]`, that the strict transform of `V(a)` is `V(a')`, that the points of `E` in the two charts glue to `E ≅ ℙ^1_k`, and that the blowup is an isomorphism away from `Q` (so the pairs that do not pass through `Q` do not change) are not in this file. The fact that `u, v` are independent modulo `𝔪^2` when they form a regular system of parameters is a hypothesis. The count of Steps 3 and 4 from these local rules is in `Singularity/Surface/Embedded/SncCount.lean`, and the conclusion that the reduced total transform `D_n` has simple normal crossings in the sense of Definition 3.1.2 is not proved as a statement on schemes.
 
 ## References
 

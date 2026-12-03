@@ -2,12 +2,12 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Surface.LipmanCores
+import Singularity.Surface.Lipman.Cores
 
 /-!
 # The degree on `P^1` by transition functions: sums and principal divisors
 
-This file proves parts 1 and 3 of Volume 4, Lemma 2.3.9 of the handbook in the model of `Singularity/Surface/LipmanCores.lean`. In that model a line bundle on `P^1_κ` with the charts `Spec κ[T]` and `Spec κ[T⁻¹]` is given by a transition function `c T^d` with `c ≠ 0`, and `d` is its degree (`Singularity.IsPOneTransition`).
+This file proves parts 1 and 3 of Volume 4, Lemma 2.3.9 of the handbook in the model of `Singularity/Surface/Lipman/Cores.lean`. In that model a line bundle on `P^1_κ` with the charts `Spec κ[T]` and `Spec κ[T⁻¹]` is given by a transition function `c T^d` with `c ≠ 0`, and `d` is its degree (`Singularity.IsPOneTransition`).
 
 Part 1 says `(D + D') · C = D · C + D' · C`. The handbook proof uses `O(D + D') ≅ O(D) ⊗ O(D')`. The tensor product of two line bundles has the product of the transition functions, and the degrees add. Part 3 says `div(g) · C = 0`. The handbook proof uses `O(div(g)) ≅ O_V`. The restriction to `C` is trivial, so after a change of the two trivializations its transition function is `1`, of degree `0`.
 

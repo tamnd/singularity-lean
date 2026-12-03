@@ -61,7 +61,7 @@ The handbook takes a field `E(t)` inside a valued function field `F` of rank one
 ## What is not proved
 
 * Target T9 (`Singularity.PropertyMPseudoLimitStep`) is a statement. It is proved in the handbook (Volume 9, Theorem 3.58.7), and it is not proved in Lean.
-* The file does not prove that the property M gives local uniformization (Volume 9, Lemma 3.45.6 of the handbook). There is no relation in Lean between `Singularity.HasPropertyM` and `Singularity.HasLocalUniformization`.
+* The file does not prove that the property M gives local uniformization (Volume 9, Lemma 3.45.6 of the handbook). This is `Singularity.hasLocalUniformization_of_hasPropertyM` in `Singularity/Valuation/PropertyMLocalUniformization.lean`.
 * The file does not prove that the Lean form of Target T9 implies the handbook form for a subfield `E(t)` of `F`, and it does not prove that a pseudo Cauchy sequence of rank one has a cofinal subsequence indexed by `ℕ`.
 * The file does not prove that a field has the property M.
 

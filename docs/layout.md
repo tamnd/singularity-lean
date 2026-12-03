@@ -26,9 +26,14 @@ The script `scripts/layout.py` checks the rules 1 to 3. The CI job "style, scan 
 | `Singularity/Invariant` | The invariants of resolution: order, log-Jacobian, the residual order | Volumes 2, 6 and 7 | S3, S6 and S7 |
 | `Singularity/Example` | Computed examples of the handbook | Volumes 1 and 4 | S3 and S4 |
 | `Singularity/Surface` | Surfaces: blowups, the embedded resolution of curves, the theorem of Lipman, the ADE examples | Volume 4 | S4 |
+| `Singularity/Surface/Blowup` | The blowup of an ideal: the Rees algebra, its charts, and the blowup as `Proj` | Volume 4, Section 1.1 | S4 |
+| `Singularity/Surface/Lipman` | The theorem of Lipman and rational singularities | Volume 4, Chapter 2, and steps of Chapters 1 and 3 | S4 |
+| `Singularity/Surface/Embedded` | The embedded resolution of a curve on a regular surface: the blowup of a point of a curve, the delta invariant, and the steps to normal crossings | Volume 4, Chapter 3 | S4 |
+| `Singularity/Surface/Examples` | The worked examples: the blowups of the ADE singularities and of other surfaces | Volume 4, Chapters 1 to 3 | S4 |
 | `Singularity/Valuation` | Valuations, extensions, the Abhyankar inequality, key polynomials, local uniformization, and the research targets T1 and T2 | Volumes 3, 5 and 9 | S5, T1, T2 and S9 |
 | `Singularity/Valuation/Abhyankar` | The Abhyankar inequality and the case of equality | Volume 3, Chapter 2, and Volume 5, Chapter 2 | S5 |
 | `Singularity/Valuation/Uniformization` | Local uniformization in the classical cases: the local uniformization of Zariski in characteristic zero, the monomial valuations and the Perron algorithm | Volume 5, and two results of Volume 3 | S5 |
+| `Singularity/Valuation/Temkin` | The inseparable local uniformization of Temkin: the steps of degree `p`, the cone argument, the Artin-Schreier step and the full normalization | Volume 5, Chapter 4 | S5 |
 | `Singularity/Threefold/Polyhedron` | The characteristic polyhedron of Hironaka and the invariants of Cossart and Piltant | Volume 6, Chapter 3 | S6 |
 | `Singularity/Threefold/Moh` | The bound of Moh and the order of the equations z^p + g | Volume 6 | S6 |
 | `Singularity/Alteration` | The theorem of de Jong | Volume 8 | S8 |
@@ -41,12 +46,7 @@ The milestone issues plan these moves in their Part C. A file of a new step goes
 
 | Folder | Topic | Issue |
 | --- | --- | --- |
-| `Singularity/Surface/Blowup` | The blowup of an ideal: the Rees algebra, its charts, and the blowup as `Proj` | tamnd/singularity#5 |
-| `Singularity/Surface/Embedded` | The embedded resolution of a curve on a regular surface | tamnd/singularity#5 |
 | `Singularity/Surface/Regular` | The regular points of surfaces | tamnd/singularity#5 |
-| `Singularity/Surface/Lipman` | The theorem of Lipman and rational singularities | tamnd/singularity#5 |
-| `Singularity/Surface/Examples` | The blowups of the ADE singularities and of the other examples | tamnd/singularity#5 |
 | `Singularity/Valuation/Extension` | Extensions of valuations, the fundamental inequality, the decomposition and inertia fields, the henselization | tamnd/singularity#6 |
 | `Singularity/Valuation/KeyPolynomial` | Key polynomials and the MacLane-Vaquie chains | tamnd/singularity#6 |
-| `Singularity/Valuation/Temkin` | The inseparable local uniformization of Temkin | tamnd/singularity#6 |
 | `Singularity/Threefold/InseparableStep` | The reduction to z^p + g and the order after one blowup | tamnd/singularity#7 |
