@@ -19692,7 +19692,7 @@ status:
     - name: Singularity.MonomialJacobianInDim
       kind: statement
       status: open
-      note: 'Part of the work on Target T7 (issue #685), Level 5. The statement MJ(n, k) of Volume IX, Definition 2.8.12 of the handbook: MJ(F, nu) for each pair (F, nu) in the class C(n, k) (Singularity.IsInT7Class): F/k is a function field of transcendence degree n and nu has rank 1 and residue field k. This is a definition of a proposition, not an axiom. It is open for n at least 4.'
+      note: 'Part of the work on Target T7 (issue #685), Level 5. The statement MJ(n, k) of Volume IX, Definition 2.8.12 of the handbook: MJ(F, nu) for each function field F/k of transcendence degree n and each valuation of rank 1 with residue field k. This is a definition of a proposition, not an axiom. It is open for n at least 4.'
     - name: Singularity.IsCoordinateFamily.monomialJacobian_dim_one
       kind: theorem
       status: proved

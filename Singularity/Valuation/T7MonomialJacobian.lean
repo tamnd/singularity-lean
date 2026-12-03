@@ -6,7 +6,6 @@ import Mathlib.Algebra.CharP.Subring
 import Mathlib.FieldTheory.FinTrdeg
 import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 import Singularity.Valuation.T7Coordinates
-import Singularity.Valuation.T7ClassGeneral
 import Singularity.Valuation.RegularCenterTowers
 import Singularity.Valuation.ToricChartRegularProof
 
@@ -21,7 +20,7 @@ The log Jacobian ideal `J_D(f)` of the handbook uses the derivations `∂_{z_j}`
 
 The derivations are derivations over `ℤ`. If `k` is perfect of characteristic `p`, a derivation `δ` over `ℤ` is `k`-linear: each `c ∈ k` is `e ^ p`, so `δ c = p e ^ (p - 1) δ e = 0`. So for the class of Target T7 this is the same as the `k`-derivations of the handbook.
 
-The local ring at the center of `ν` on an affine model `A` is the subring `T_A` of `Singularity.centerSubring`. The statement `Singularity.MonomialJacobian p k V` is `MJ(F, ν)` for the valuation subring `V` of `F`. A field `M` with `k ⊆ M ⊆ F` and `[F : M] < ∞` is a field `M` with maps `k → M → F` that commute, and the valuation of `M` is the restriction of `V`. The statement `Singularity.MonomialJacobianInDim p n k` is `MJ(n, k)`: `MJ(F, ν)` for each function field `F/k` of transcendence degree `n` and each valuation `ν` of `F/k` of rank one with residue field `k`. The class `C(n, k)` of Level 1 is `Singularity.IsInT7Class` (`Singularity/Valuation/T7ClassGeneral.lean`), and `MJ(n, k)` uses it.
+The local ring at the center of `ν` on an affine model `A` is the subring `T_A` of `Singularity.centerSubring`. The statement `Singularity.MonomialJacobian p k V` is `MJ(F, ν)` for the valuation subring `V` of `F`. A field `M` with `k ⊆ M ⊆ F` and `[F : M] < ∞` is a field `M` with maps `k → M → F` that commute, and the valuation of `M` is the restriction of `V`. The statement `Singularity.MonomialJacobianInDim p n k` is `MJ(n, k)`: `MJ(F, ν)` for each function field `F/k` of transcendence degree `n` and each valuation `ν` of `F/k` of rank one with residue field `k`. The class `C(n, k)` of Level 1 is `Singularity.IsInT7Class` in `Singularity/Valuation/T7ClassGeneral.lean`. This file does not import it, so the conditions of the class are written out.
 
 ## Main definitions
 
@@ -91,12 +90,14 @@ def MonomialJacobian (p : ℕ) (k : Type v) [Field k] {F : Type u} [Field F] [Al
                 ∃ f' : centerSubring (V.comap (algebraMap M F)) A'.toSubring,
                   (f' : M) = f ∧ HasMonomialLogJacobian p f'
 
-/-- **The monomial Jacobian statement `MJ(n, k)`** (Volume 9, Definition 2.8.12 of the handbook). For each function field `F/k` of transcendence degree `n` and each valuation `V` of `F/k` of rank one whose residue field is `k`, the statement `MJ(F, V)` holds (`Singularity.MonomialJacobian`). The conditions on `F` and `V` are the class `Singularity.IsInT7Class k n V`. The class `C(n, k)` of the handbook also asks that `k` is algebraically closed of characteristic `p`. The theorems that use this statement assume it.
+/-- **The monomial Jacobian statement `MJ(n, k)`** (Volume 9, Definition 2.8.12 of the handbook). For each function field `F/k` of transcendence degree `n` and each valuation `V` of `F/k` of rank one whose residue field is `k`, the statement `MJ(F, V)` holds (`Singularity.MonomialJacobian`). The class `C(n, k)` of the handbook also asks that `k` is algebraically closed of characteristic `p`. The theorems that use this statement assume it.
 
 This is a definition of a proposition, not an axiom. It is open for `n ≥ 4`. -/
 def MonomialJacobianInDim (p n : ℕ) (k : Type v) [Field k] : Prop :=
-  ∀ (F : Type u) [Field F] [Algebra k F] (V : ValuationSubring F) [Algebra k V]
-    [IsScalarTower k V F], IsInT7Class k n V → MonomialJacobian p k V
+  ∀ (F : Type u) [Field F] [Algebra k F], IsFunctionField k F → Algebra.trdeg k F = n →
+    ∀ (V : ValuationSubring F) [Algebra k V] [IsScalarTower k V F],
+      ringKrullDim V = 1 → Function.Surjective (algebraMap k (ResidueField V)) →
+        MonomialJacobian p k V
 
 end Statement
 
