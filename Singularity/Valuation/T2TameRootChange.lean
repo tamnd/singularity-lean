@@ -9,7 +9,7 @@ import Singularity.Valuation.T1ChainTameDescent
 /-!
 # The tame root change of the base
 
-This file is a step to Target T2 of the milestone HR2 (issue #580, hypothesis B6) and to Target T1 (issue #509). It proves the named hypotheses `Singularity.T2TieRational.UnionTameRootChange` and `Singularity.T2TieRational.TameRootChange` of `Singularity/Valuation/T2TieRational.lean`. These are Volume 9, Lemma 4.3.1, part 1, and Lemma 4.3.4 of the handbook, for the base that we get when we adjoin the `d`-th roots of all the monomials.
+This file is a step to Target T2 of the milestone HR2 (issue #580) and to Target T1 (issue #509). It proves the named hypotheses `Singularity.T2TieRational.UnionTameRootChange` and `Singularity.T2TieRational.TameRootChange` of `Singularity/Valuation/T2TieRational.lean`. These are Volume 9, Lemma 4.3.1, part 1, and Lemma 4.3.4 of the handbook, for the base that we get when we adjoin the `d`-th roots of all the monomials.
 
 ## The setting
 
