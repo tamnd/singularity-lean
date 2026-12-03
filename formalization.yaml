@@ -6160,6 +6160,102 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Lemma 1.1.3, part 3 and Theorem 1.1.2, part 1 of the handbook, for an affine base. If I = (x_i), each point of the blowup lies in a chart Spec A[I/x_i] where the exceptional ideal sheaf is the ideal sheaf of (x_i) and x_i is a nonzerodivisor.'
+    - name: Singularity.isRegularScheme_spec_of_isRegularRing
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 1 of the handbook. The spectrum of a regular ring is a regular scheme.'
+    - name: Singularity.Algebra.exists_mem_blowupSchemeChartOpen
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 1 of the handbook, for an affine base. If I = (x_i), each point of the blowup lies in one of the open sets D+(x_i t).'
+    - name: Singularity.Algebra.isRegularScheme_blowupScheme_of_span
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 1 of the handbook, for an affine base. If I = (x_i) and each chart A[I/x_i] is a regular ring, the blowup is a regular scheme.'
+    - name: Singularity.Algebra.span_maximalIdeal_diff_sq
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 1 of the handbook. In a Noetherian local ring the elements of m outside m^2 generate m.'
+    - name: Singularity.Algebra.idealChart_maximalIdeal_eq_blowupChart
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 1 of the handbook. The chart idealChart m x is the chart blowupChart R x.'
+    - name: Singularity.Algebra.isRegularRing_idealChart_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 1 of the handbook. For x in m outside m^2 the chart R[m/x] of a regular local ring is a regular ring.'
+    - name: Singularity.Algebra.isRegularScheme_blowupScheme_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 1 of the handbook, for the base Spec R. The blowup of a regular local ring at its maximal ideal is a regular scheme.'
+    - name: Singularity.Algebra.reesExceptionalIdeal
+      kind: definition
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook. The ideal I S of the Rees algebra S, whose quotient is the homogeneous coordinate ring of the exceptional divisor.'
+    - name: Singularity.Algebra.coeff_mem_pow_succ_of_mem_reesExceptionalIdeal
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook. The coefficient of t^n of an element of I S is in I^(n+1).'
+    - name: Singularity.Algebra.aeval_monomial_one_monomial
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook. The value of a monomial at the elements g_i t of A[t].'
+    - name: Singularity.Algebra.coeff_aeval_monomial_one
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook. The coefficient of t^n of F(g_0 t, ..., g_d t) is the value at g of the homogeneous part of degree n of F.'
+    - name: Singularity.Algebra.reesAeval
+      kind: definition
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook. The map of A-algebras from A[X_i] to the Rees algebra that sends X_i to g_i t.'
+    - name: Singularity.Algebra.coe_reesAeval
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook. The image of F in A[t] is F(g_0 t, ..., g_d t).'
+    - name: Singularity.Algebra.reesAeval_surjective
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook. If I = (g_i), the elements g_i t generate the Rees algebra.'
+    - name: Singularity.Algebra.coeff_mem_maximalIdeal_of_reesAeval_mem
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook. If F(g t) is in m S for a regular system of parameters g, each coefficient of F is in m.'
+    - name: Singularity.Algebra.mem_maximalIdeal_of_span_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook. If m = (g_0, ..., g_d), each g_i is in m.'
+    - name: Singularity.Algebra.reesExceptionalHom
+      kind: definition
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook. The map from R[X_0, ..., X_d] to S / m S that sends X_i to the class of g_i t.'
+    - name: Singularity.Algebra.ker_reesExceptionalHom
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook. The kernel of R[X_0, ..., X_d] to S / m S is the kernel of the reduction to the residue field.'
+    - name: Singularity.Algebra.reesExceptionalHom_surjective
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook. If m = (g_0, ..., g_d), the map from R[X_0, ..., X_d] to S / m S is surjective.'
+    - name: Singularity.Algebra.reesExceptionalEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook, in algebraic form. For a regular local ring of dimension d + 1, S / m S is the polynomial ring over the residue field in d + 1 variables.'
+    - name: Singularity.Algebra.reesExceptionalEquiv_mk_reesDegOne
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook. The isomorphism sends the class of g_i t to X_i.'
+    - name: Singularity.Algebra.exists_fin_span_eq_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook. The maximal ideal of a regular local ring of dimension d is generated by d elements.'
+    - name: Singularity.Algebra.idealChartMaximalQuotientEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, part 2 of the handbook. On the chart of x, R[m/x] / (x) is a polynomial ring over the residue field.'
+    - name: Singularity.Algebra.blowupScheme_maximalIdeal_of_dim_two
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.1.7, parts 1 and 2 of the handbook, for the base Spec R of a regular local ring of dimension 2. The blowup is regular and S / m S is the polynomial ring in two variables over the residue field. The isomorphism of schemes E = P^1 is not proved.'
     - name: Singularity.Scheme.exists_isCenter_of_isCenterAlong
       kind: theorem
       status: proved
