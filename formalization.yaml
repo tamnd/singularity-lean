@@ -20057,3 +20057,87 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. GoodRingMonomialOfPropertyM, RationalM and GoodRingLeHenselization give PropertyMRamifiedRadicalStep. Conditional on the three open statements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LocalUniformizationPthRootStepOn
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 0. The statement LocalUniformizationPthRootStep p n for the pairs (K, V) with a given property C K V. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.LocalUniformizationPthRootStepCellOne
+      kind: statement
+      status: open
+      note: 'Target T7 in the cell 1, issue #685, Level 0, Volume IX, Definition 11.1.4 of the handbook: the statement LocalUniformizationPthRootStep p n when n is at most 3. It follows from the cited theorems of Lipman and of Cossart and Piltant (T7Assembly.localUniformizationPthRootStepCellOne_of_cited).'
+    - name: Singularity.LocalUniformizationPthRootStepCellTwo
+      kind: statement
+      status: proved
+      note: 'Target T7 in the cell 2, issue #685, Level 0: n at least 4 and the rational rank of V is n (s = 0). Proved for a prime p by T7Assembly.localUniformizationPthRootStepCellTwo_holds.'
+    - name: Singularity.LocalUniformizationPthRootStepCellThree
+      kind: statement
+      status: proved
+      note: 'Target T7 in the cell 3, issue #685, Level 0: n at least 4, r + 1 = n for the rational rank r of V (s = 1), and a finitely generated value group. Proved for a prime p by T7Assembly.localUniformizationPthRootStepCellThree_holds, from A1.'
+    - name: Singularity.LocalUniformizationPthRootStepCellFour
+      kind: statement
+      status: open
+      note: 'Target T7 in the cell 4, issue #685, Level 0: n at least 4, r + 1 = n for the rational rank r of V (s = 1), and a value group that is not finitely generated. Open. The kernel K2 gives it (T7Assembly.localUniformizationPthRootStepCellFour_of_notFinitelyGenerated).'
+    - name: Singularity.LocalUniformizationPthRootStepCellFive
+      kind: statement
+      status: open
+      note: 'Target T7 in the cell 5, issue #685, Level 0: n at least 4 and r + 2 at most n for the rational rank r of V (s at least 2). Open. The cells (r, s) with s at least 2 over the algebraically closed fields give it (T7Assembly.localUniformizationPthRootStepCellFive_of_cells).'
+    - name: Singularity.T7Hypotheses
+      kind: structure
+      status: open
+      note: 'Target T7, issue #685, Level 0 and box A3. The fields trdegTwo (Lipman, Volume V, Proposition 3.1.2) and three (Cossart and Piltant) are cited. The fields cellFour and cellFive (Target T7 in the cells 4 and 5) are open. The cells 2 and 3 are proved, so they are not fields.'
+    - name: Singularity.T7Assembly.localUniformizationPthRootStepOn_of_pthRootStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 0. Target T7 gives Target T7 on each class of pairs.'
+    - name: Singularity.T7Assembly.localUniformizationPthRootStep_of_cells
+      kind: theorem
+      status: proved
+      note: 'Target T7, issue #685, Level 0, the cell split. The five cell statements give LocalUniformizationPthRootStep p n. Each pair lies in a cell, because the rational rank r is a natural number with r at most n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Assembly.localUniformizationPthRootStep_iff_cells
+      kind: theorem
+      status: proved
+      note: 'Target T7, issue #685, Level 0. LocalUniformizationPthRootStep p n holds if and only if the five cell statements hold.'
+    - name: Singularity.T7Assembly.hasLocalUniformization_of_step
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Volume IX, Corollary 11.2.7 of the handbook. After the step L = K(z), the pair (L, W) is a function field of transcendence degree n with rank 1, residue field k and the rational rank of V, and a finitely generated value group of W gives one of V. So local uniformization of the pairs of the cell gives local uniformization of W.'
+    - name: Singularity.T7Assembly.localUniformizationPthRootStepCellOne_of_cited
+      kind: theorem
+      status: proved
+      note: 'Target T7, issue #685, box A3, Volume IX, Theorem 11.7.3 of the handbook. For a prime p, the cited theorems LocalUniformizationTrdegTwo and localUniformization_three give Target T7 in the cell 1.'
+    - name: Singularity.T7Assembly.localUniformizationPthRootStepCellTwo_of_localUniformization_abhyankar
+      kind: theorem
+      status: proved
+      note: 'Target T7, issue #685, box A3, Volume IX, Theorem 11.7.4 of the handbook. For a prime p, the cited theorem of Knaf and Kuhlmann (localUniformization_abhyankar) gives Target T7 in the cell 2.'
+    - name: Singularity.T7Assembly.localUniformizationPthRootStepCellTwo_holds
+      kind: theorem
+      status: proved
+      note: 'Target T7, issue #685, box A3. For a prime p, Target T7 holds in the cell 2 with no hypothesis, from localUniformizationCellAlgClosed_abhyankar_holds (Volume IX, Theorem 13.7.5 of the handbook). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Assembly.exists_eq_add_one_of_rationalRank_add_one_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685. If trdeg_k K = n and rationalRank V + 1 = n for a valuation of rank 1, then n = r + 1 and rationalRank V = r for a natural number r.'
+    - name: Singularity.T7Assembly.localUniformizationPthRootStepCellThree_holds
+      kind: theorem
+      status: proved
+      note: 'Target T7, issue #685, box A1 in the form of the cell 3. For a prime p, Target T7 holds in the cell 3 with no hypothesis, from T7ClassClosure.localUniformizationPthRootStepFinitelyGenerated_holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Assembly.localUniformizationPthRootStepCellFour_of_notFinitelyGenerated
+      kind: theorem
+      status: proved
+      note: 'Target T7, issue #685. For a prime p, the open kernel K2 (LocalUniformizationDefectOneNotFinitelyGenerated p (n - 1)) gives Target T7 in the cell 4. The kernel K2 is not proved.'
+    - name: Singularity.T7Assembly.localUniformizationPthRootStepCellFive_of_cells
+      kind: theorem
+      status: proved
+      note: 'Target T7, issue #685. For a prime p, the open cells LocalUniformizationCellAlgClosed p r s with r + s = n and s at least 2 give Target T7 in the cell 5. These cells are not proved.'
+    - name: Singularity.T7Assembly.localUniformizationPthRootStep_of_t7Hypotheses
+      kind: theorem
+      status: proved
+      note: 'Target T7, issue #685, Level 0. For a prime p, T7Hypotheses p n gives LocalUniformizationPthRootStep p n. The cells 4 and 5 and the two cited theorems are the hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Assembly.localUniformizationPthRootStep_of_four_le
+      kind: theorem
+      status: proved
+      note: 'Target T7, issue #685, Level 0. For a prime p and n at least 4, the open cells 4 and 5 give LocalUniformizationPthRootStep p n, with no cited theorem.'
+    - name: Singularity.T7Assembly.localUniformizationPthRootStep_of_le_three
+      kind: theorem
+      status: proved
+      note: 'Target T7, issue #685, box A3, Volume IX, Corollary 11.7.6 of the handbook for the cell 1. For a prime p and n at most 3, the cited theorems of Lipman and of Cossart and Piltant give LocalUniformizationPthRootStep p n.'
