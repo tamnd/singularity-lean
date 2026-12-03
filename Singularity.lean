@@ -580,6 +580,7 @@ import Singularity.Valuation.T2DefectStep
 import Singularity.Valuation.T2CaseOneRational
 import Singularity.Valuation.T2GoodCentreCut
 import Singularity.Valuation.T1CaseOneOddDominant
+import Singularity.Valuation.T1CutTranscendental
 import Singularity.Valuation.T2Dominance
 import Singularity.Valuation.T2DominanceAtValue
 import Singularity.Valuation.T2UnionPerturbation
