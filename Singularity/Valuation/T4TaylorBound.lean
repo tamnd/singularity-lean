@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.KaplanskyAlgebraic
+import Singularity.Valuation.T1HenselizationDense
 import Singularity.Valuation.T1MonomialAlgMax
 import Singularity.Valuation.TaylorDominantIndex
 import Singularity.Valuation.TranscendenceDefectTwo
@@ -74,7 +75,9 @@ theorem exists_valuation_hasseDeriv_lt
   have := approxFilter_neBot hnb
   have hd0 : ∀ a, d a ≠ 0 := fun a h => by
     obtain ⟨a', ha'⟩ := hnb a
-    exact not_lt.2 zero_le (h ▸ ha')
+    have h' : d a' < d a := ha'
+    rw [h] at h'
+    exact lt_irrefl _ (h'.trans_le zero_le)
   set n := f.natDegree
   set c : ℕ → Γ₁ := fun j => u (aeval α (hasseDeriv j f)) with hc
   have hK := eventually_valuation_eval₂_eq_of_hasseDeriv (v := u.comap (algebraMap K Ω)) u
@@ -125,13 +128,13 @@ theorem exists_valuation_hasseDeriv_lt
   rw [← hdom]
   exact hlt0
 
-/-- **No root is a limit** (Volume 9, Lemma 3.57.3, part 2 of the handbook). Let `K` be dense in a field `H` that is algebraically maximal in `Ω`. Let `α` have no best approximation in `K`, and let `e ≠ 0` have `u(e) ≤ u(α - a)` for each `a ∈ K`. Then for each root `γ ∈ Ω` of a nonzero polynomial over `K` some `a ∈ K` has `u(α - a) ≤ u(γ - α)`.
+/-- **No root is a limit** (Volume 9, Lemma 3.57.3, part 2 of the handbook). Let `K` be dense in a field `H` that is algebraically maximal in `Ω`. Let `α` have no best approximation in `K`, and let `e` have `u(e) ≤ u(α - a)` for each `a ∈ K`. Then for each root `γ ∈ Ω` of a nonzero polynomial over `K` some `a ∈ K` has `u(α - a) ≤ u(γ - α)`.
 
 Otherwise `γ` has a best approximation `b ∈ H`, and `u(γ - b) < u(α - a)` for each `a`. An element `a ∈ K` with `u(b - a) < u(e)` gives `u(γ - a) < u(α - a) = u(γ - a)`. -/
 theorem exists_valuation_le_of_aeval_eq_zero [IsAlgClosed Ω] {H : Type*} [Field H] [Algebra H Ω]
     (ψ : K →+* H) (hψ : ∀ a, algebraMap H Ω (ψ a) = algebraMap K Ω a)
     (hmax : IsAlgebraicallyMaximalIn H u)
-    {e : Ω} (he : e ≠ 0)
+    {e : Ω}
     (hdense : ∀ b : H, ∃ a : K, u (algebraMap H Ω b - algebraMap K Ω a) < u e)
     (hnb : ∀ b : K, ∃ a : K, u (α - algebraMap K Ω a) < u (α - algebraMap K Ω b))
     (hfin : ∀ a : K, u e ≤ u (α - algebraMap K Ω a))
@@ -159,11 +162,11 @@ theorem exists_valuation_le_of_aeval_eq_zero [IsAlgClosed Ω] {H : Type*} [Field
   rw [hγa] at hlt
   exact lt_irrefl _ hlt
 
-/-- **The Taylor bound over an algebraically maximal field.** Let `K` be dense in a field `H` that is algebraically maximal in `Ω`. Let `α` have no best approximation in `K`, and let `e ≠ 0` have `u(e) ≤ u(α - a)` for each `a ∈ K`. Then `α` is transcendental over `K`, and for each nonzero `f` over `K` and each `1 ≤ j ≤ deg f` we have `u(f^{[j]}(α)) u(e)^j < u(f(α))`. -/
+/-- **The Taylor bound over an algebraically maximal field.** Let `K` be dense in a field `H` that is algebraically maximal in `Ω`. Let `α` have no best approximation in `K`, and let `e` have `u(e) ≤ u(α - a)` for each `a ∈ K`. Then `α` is transcendental over `K`, and for each nonzero `f` over `K` and each `1 ≤ j ≤ deg f` we have `u(f^{[j]}(α)) u(e)^j < u(f(α))`. -/
 theorem taylor_of_isAlgebraicallyMaximalIn [IsAlgClosed Ω] {H : Type*} [Field H] [Algebra H Ω]
     (ψ : K →+* H) (hψ : ∀ a, algebraMap H Ω (ψ a) = algebraMap K Ω a)
     (hmax : IsAlgebraicallyMaximalIn H u)
-    {e : Ω} (he : e ≠ 0)
+    {e : Ω}
     (hdense : ∀ b : H, ∃ a : K, u (algebraMap H Ω b - algebraMap K Ω a) < u e)
     (hnb : ∀ b : K, ∃ a : K, u (α - algebraMap K Ω a) < u (α - algebraMap K Ω b))
     (hfin : ∀ a : K, u e ≤ u (α - algebraMap K Ω a)) :
@@ -171,7 +174,7 @@ theorem taylor_of_isAlgebraicallyMaximalIn [IsAlgClosed Ω] {H : Type*} [Field H
       ∀ f : K[X], f ≠ 0 → ∀ j ∈ Icc 1 f.natDegree,
         u (aeval α (hasseDeriv j f)) * u e ^ j < u (aeval α f) := by
   have hroot := fun (P : K[X]) (hP : P ≠ 0) (γ : Ω) (hγ : aeval γ P = 0) =>
-    exists_valuation_le_of_aeval_eq_zero u ψ hψ hmax he hdense hnb hfin hP hγ
+    exists_valuation_le_of_aeval_eq_zero u ψ hψ hmax hdense hnb hfin hP hγ
   have htr : ∀ f : K[X], f ≠ 0 → aeval α f ≠ 0 := fun f hf h => by
     obtain ⟨a, ha⟩ := hroot f hf α h
     obtain ⟨a', ha'⟩ := hnb a
@@ -185,7 +188,7 @@ theorem taylor_of_isAlgebraicallyMaximalIn [IsAlgClosed Ω] {H : Type*} [Field H
   obtain ⟨a, ha⟩ := exists_valuation_hasseDeriv_lt u hnb hconst (htr f hf)
   intro j hj
   refine lt_of_le_of_lt ?_ (ha j hj)
-  exact mul_le_mul_left' (pow_le_pow_left' (hfin a) j) _
+  exact mul_le_mul_right (pow_le_pow_left' (hfin a) j) _
 
 end Abstract
 
@@ -215,9 +218,9 @@ theorem mulArchimedean_of_forall_pow_lt (W : ValuationSubring Ω)
       exact inv_lt_one_of_one_lt₀ hh
     obtain ⟨n, hn⟩ := harch a b ha1 hb0
     refine ⟨n, ?_⟩
-    rw [ha, hb, ← inv_pow] at hn
+    rw [ha, hb, inv_pow] at hn
     exact (inv_lt_inv₀ (zero_lt_iff.2 (pow_ne_zero n hh0)) (zero_lt_iff.2 hg)).1 hn |>.le
-  exact Units.mulArchimedean_iff.2 this
+  infer_instance
 
 end Archimedean
 
@@ -264,7 +267,7 @@ theorem valuation_algebraMap_eq_one (hk : ∀ a : k, algebraMap k F a ∈ V) {c 
   refine le_antisymm h1 ?_
   calc (1 : V.ValueGroup) = V.valuation (algebraMap k F c) * V.valuation (algebraMap k F c⁻¹) :=
         hmul.symm
-    _ ≤ V.valuation (algebraMap k F c) * 1 := mul_le_mul_left' h2 _
+    _ ≤ V.valuation (algebraMap k F c) * 1 := mul_le_mul_right h2 _
     _ = V.valuation (algebraMap k F c) := mul_one _
 
 open T1DescentAssembly in
@@ -313,7 +316,7 @@ theorem taylorBound (p : ℕ) [Fact p.Prime] [IsAlgClosed k] [CharP k p]
     rfl
   have hmemB : ∀ a : K₀, algebraMap F Ω a ∈ B := fun a => by
     rw [← hBmap]
-    exact IntermediateField.mem_map.2 ⟨a, a.2, rfl⟩
+    exact (IntermediateField.mem_map _).2 ⟨a, a.2, rfl⟩
   have hmemH : ∀ a : K₀, algebraMap F Ω a ∈ H := fun a =>
     (isHenselizationIn_henselization W.valuation B).le (hmemB a)
   have hK₀Ω : ∀ a : K₀, algebraMap K₀ Ω a = algebraMap F Ω a := fun a =>
@@ -328,7 +331,7 @@ theorem taylorBound (p : ℕ) [Fact p.Prime] [IsAlgClosed k] [CharP k p]
       W.valuation eΩ := fun b => by
     obtain ⟨c, hc, hlt⟩ := exists_valuation_sub_lt_of_mem_henselization W harch B b.2 heΩ
     rw [← hBmap] at hc
-    obtain ⟨a, ha, rfl⟩ := IntermediateField.mem_map.1 hc
+    obtain ⟨a, ha, rfl⟩ := (IntermediateField.mem_map _).1 hc
     exact ⟨⟨a, ha⟩, by rw [hK₀Ω]; exact hlt⟩
   set α := algebraMap F Ω t₁
   have hsub : ∀ a : K₀, α - algebraMap K₀ Ω a = algebraMap F Ω (t₁ - a) := fun a => by
@@ -342,7 +345,7 @@ theorem taylorBound (p : ℕ) [Fact p.Prime] [IsAlgClosed k] [CharP k p]
   have hfinΩ : ∀ a : K₀, W.valuation eΩ ≤ W.valuation (α - algebraMap K₀ Ω a) := fun a => by
     rw [hsub, ← valuation_le_iff_of_comap_eq hW]
     exact hfin a a.2
-  obtain ⟨htr, hbound⟩ := taylor_of_isAlgebraicallyMaximalIn W.valuation ψ hψΩ hmax heΩ hdense
+  obtain ⟨htr, hbound⟩ := taylor_of_isAlgebraicallyMaximalIn W.valuation ψ hψΩ hmax hdense
     hnbΩ hfinΩ
   have haeval : ∀ f : K₀[X], aeval α f = algebraMap F Ω (aeval t₁ f) := fun f =>
     aeval_algebraMap_apply Ω t₁ f
@@ -352,8 +355,8 @@ theorem taylorBound (p : ℕ) [Fact p.Prime] [IsAlgClosed k] [CharP k p]
   refine ⟨htrF, fun f hf i hi => ?_⟩
   by_cases hin : i ≤ f.natDegree
   · have h := hbound f hf i (mem_Icc.2 ⟨hi, hin⟩)
-    rw [haeval, haeval, show eΩ = algebraMap F Ω e from rfl, ← map_pow, ← map_mul,
-      ← valuation_lt_iff_of_comap_eq hW] at h
+    rw [haeval, haeval, show eΩ = algebraMap F Ω e from rfl, ← map_pow, ← map_mul, ← map_pow,
+      ← map_mul, ← valuation_lt_iff_of_comap_eq hW] at h
     rw [← map_pow, ← map_mul]
     exact h
   · rw [hasseDeriv_eq_zero_of_lt_natDegree f i (not_le.1 hin), map_zero, map_zero, zero_mul]

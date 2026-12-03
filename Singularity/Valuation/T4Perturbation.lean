@@ -192,7 +192,7 @@ theorem denseSubfield_monomial_of_infinite_distance {x : Fin m → F} {t₁ : F}
 theorem exists_eq_div_of_mem_adjoin_insert {S : Set F} {t c : F}
     (hc : c ∈ adjoin k (insert t S)) : ∃ r s : (adjoin k S)[X], c = aeval t r / aeval t s := by
   rw [Set.insert_eq, Set.union_comm, ← adjoin_adjoin_left, mem_restrictScalars] at hc
-  exact (mem_adjoin_simple_iff _).1 hc
+  exact (mem_adjoin_simple_iff _ _).1 hc
 
 /-- **The estimate for `σ`.** Let `K₀ ≤ C`, and let the Taylor bound hold at `t₁` with the element `e`. Let `c = r(t₁) / s(t₁) ≠ 0` with `r, s` over `K₀`. Let `u ∈ C` with `u ≠ t₁` and `v(u - t₁) ≤ v(e)`. Then `σ_u(c) = r(u) / s(u)` lies in `C`, and `v(σ_u(c) - c) v(e) < v(c) v(u - t₁)`. -/
 theorem exists_mem_valuation_sub_mul_lt {K₀ C : IntermediateField k F} (hKC : K₀ ≤ C)
@@ -223,7 +223,7 @@ theorem exists_valuation_sub_lt_of_near (p : ℕ) [Fact p.Prime] [IsAlgClosed k]
   set K₀ := adjoin k (Set.range x) with hK₀
   set E := adjoin k (insert z (Set.range x)) with hE
   set C := (valuationClosure E V).restrictScalars k with hC
-  have hve : V.valuation e ≠ 0 := (zero_le'.trans_lt hz).ne'
+  have hve : V.valuation e ≠ 0 := (zero_le.trans_lt hz).ne'
   have he0 : e ≠ 0 := (V.valuation.ne_zero_iff).1 hve
   have hve0 : 0 < V.valuation e := zero_lt_iff.2 hve
   -- The Taylor bound at `t₁`.
@@ -233,7 +233,7 @@ theorem exists_valuation_sub_lt_of_near (p : ℕ) [Fact p.Prime] [IsAlgClosed k]
       intro h0
       have h := he a ha
       rw [h0, map_zero] at h
-      exact hve (le_antisymm h zero_le')
+      exact hve (le_antisymm h zero_le)
     exact exists_valuation_sub_lt_of_isImmediateOver V hd.2.1 ha hne
   obtain ⟨-, htay⟩ := taylorBound V p hk hV hd.1 hnb he0 he
   have hEC : E ≤ C := le_closure V E
@@ -243,7 +243,7 @@ theorem exists_valuation_sub_lt_of_near (p : ℕ) [Fact p.Prime] [IsAlgClosed k]
       ∃ u' ∈ C, V.valuation (u' - t₁) * V.valuation e ≤ V.valuation (u - t₁) ^ 2 := by
     intro u hu hue
     by_cases hd0 : u - t₁ = 0
-    · exact ⟨u, hu, by rw [hd0, map_zero, zero_mul]; exact zero_le'⟩
+    · exact ⟨u, hu, by rw [hd0, map_zero, zero_mul]; exact zero_le⟩
     have hvd : V.valuation (u - t₁) ≠ 0 := (V.valuation.ne_zero_iff).2 hd0
     obtain ⟨c, hcL, hdc⟩ := hd.2.2 (u - t₁) ((u - t₁) ^ 2 / e)
       (div_ne_zero (pow_ne_zero 2 hd0) he0)
