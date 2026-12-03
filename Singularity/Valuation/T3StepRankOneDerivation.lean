@@ -63,7 +63,7 @@ theorem derivation_pow_apply_mul (n : ℕ) (a b : A) :
     rw [← Nat.choose_symm_of_eq_add hij.symm, ← nsmul_add, map_nsmul, pow_succ', pow_succ',
       Module.End.mul_apply, Module.End.mul_apply]
     congr 1
-    simp only [Derivation.toLinearMap_eq_coe, Derivation.coeFn_coe, Derivation.leibniz,
+    simp only [Derivation.coeFn_coe, Derivation.leibniz,
       smul_eq_mul]
     ring
 
@@ -84,7 +84,7 @@ theorem derivation_pow_char_apply_mul (p : ℕ) [hp : Fact p.Prime] [CharP A p] 
       refine lt_of_le_of_ne (hij ▸ Nat.le_add_right i j) fun hip => hne.2 ?_
       have hj : j = 0 := by omega
       rw [hip, hj]
-    have hdvd : p ∣ p.choose i := hp.out.dvd_choose_self hi0 hip
+    have hdvd : p ∣ p.choose i := Nat.Prime.dvd_choose_self hp.out hi0 hip
     rw [nsmul_eq_mul, (CharP.cast_eq_zero_iff A p _).mpr hdvd, zero_mul]
   · intro h
     exact absurd (mem_antidiagonal.mpr (zero_add p)) h
@@ -107,11 +107,11 @@ theorem apply_eq_zero_of_pow_eq_mul [IsDomain A] {D : Derivation R A A} (hD : D 
     {κ : A} (hκ : ∀ h, (D.toLinearMap ^ n) h = κ * D h) : D κ = 0 := by
   obtain ⟨t, ht⟩ : ∃ t, D t ≠ 0 := by
     by_contra H
-    push_neg at H
+    push Not at H
     exact hD (Derivation.ext fun a => by rw [H a, Derivation.zero_apply])
   have h1 : (D.toLinearMap ^ (n + 1)) t = D κ * D t + κ * D (D t) := by
     rw [pow_succ', Module.End.mul_apply, hκ]
-    simp only [Derivation.toLinearMap_eq_coe, Derivation.coeFn_coe, Derivation.leibniz,
+    simp only [Derivation.coeFn_coe, Derivation.leibniz,
       smul_eq_mul]
     ring
   have h2 : (D.toLinearMap ^ (n + 1)) t = κ * D (D t) := by
@@ -128,6 +128,7 @@ section Kernel
 
 variable {F : Type*} [Field F] {p : ℕ} [hp : Fact p.Prime] [CharP F p]
 
+omit hp [CharP F p] in
 /-- **The field `F^p(c)` over `F^p`.** The field `F^p(c)` is the intermediate field of `F` over `F^p` that `c` generates. -/
 theorem adjoin_toSubfield (c : F) :
     (IntermediateField.adjoin (pthPowers F p) {c}).toSubfield = pthPowerAdjoin p c := by
@@ -145,10 +146,12 @@ theorem adjoin_toSubfield (c : F) :
     · rintro _ ⟨x, rfl⟩
       exact Subfield.subset_closure (Or.inl ⟨⟨x ^ p, pow_mem_pthPowers p x⟩, rfl⟩)
 
+omit hp [CharP F p] in
 theorem mem_adjoin_iff {c h : F} :
     h ∈ IntermediateField.adjoin (pthPowers F p) {c} ↔ h ∈ pthPowerAdjoin p c := by
   rw [← adjoin_toSubfield, IntermediateField.mem_toSubfield]
 
+omit [CharP F p] in
 /-- **The element `c` is integral over `F^p`.** It is a root of `X ^ p - c ^ p`. -/
 theorem isIntegral_pthPowers (c : F) : IsIntegral (pthPowers F p) c := by
   refine ⟨X ^ p - C ⟨c ^ p, pow_mem_pthPowers p c⟩, monic_X_pow_sub_C _ hp.out.ne_zero, ?_⟩
@@ -208,7 +211,6 @@ def derivationKer {R : Type*} [CommRing R] [Algebra R F] (D : Derivation R F F) 
     simp only [Set.mem_ofPred_eq] at *
     rw [D.leibniz_inv, hx, smul_zero]
 
-omit [CharP F p] in
 @[simp]
 theorem mem_derivationKer {R : Type*} [CommRing R] [Algebra R F] {D : Derivation R F F} {h : F} :
     h ∈ derivationKer (p := p) D ↔ D h = 0 :=
@@ -262,7 +264,7 @@ theorem exists_eq_mul_of_apply_eq_zero (hF : IsAnalyticRegime F p 1) {c : F}
     (hD'c : D' c = 0) : ∃ κ : F, ∀ h, D' h = κ * D h := by
   obtain ⟨t, ht⟩ : ∃ t, D t ≠ 0 := by
     by_contra H
-    push_neg at H
+    push Not at H
     exact hD (Derivation.ext fun a => by rw [H a, Derivation.zero_apply])
   refine ⟨D' t / D t, fun h => ?_⟩
   set D'' : Derivation R F F := D' - (D' t / D t) • D with hD''
