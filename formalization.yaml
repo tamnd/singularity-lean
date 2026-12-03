@@ -17875,6 +17875,90 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b. The relative compactification, with the conclusion that W0 has its local rings in the new model.'
+    - name: Singularity.T8ModelSchemeMaps.gluedValues
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The values in K on the stalks of the scheme glued from finitely generated charts.'
+    - name: Singularity.T8ModelSchemeMaps.isKMap_chartι
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The charts of a glued scheme keep the values in K on the stalks.'
+    - name: Singularity.T8ModelSchemeMaps.gluedValues_injective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The values in K on the stalks of a glued scheme are injective.'
+    - name: Singularity.T8ModelSchemeMaps.modelValues
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The values in K on the stalks of the scheme of a model.'
+    - name: Singularity.T8ModelSchemeMaps.isKMap_modelChartι
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The charts of the scheme of a model keep the values in K on the stalks.'
+    - name: Singularity.T8ModelSchemeMaps.isKMap_of_cover
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A map of schemes keeps the values in K if it does so on an open cover.'
+    - name: Singularity.T8ModelSchemeMaps.mem_overlap_sup_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A prime P of B is in the overlap of B with B ⊔ A if and only if A ⊆ B_P.'
+    - name: Singularity.T8ModelSchemeMaps.domMap
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. On the primes P of B with A ⊆ B_P, the map to Spec A.'
+    - name: Singularity.T8ModelSchemeMaps.isKMap_domMap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The local map to a chart keeps the values in K.'
+    - name: Singularity.T8ModelSchemeMaps.exists_le_localSubalgebra
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If W dominates M, then each local ring of a chart of W contains a chart of M.'
+    - name: Singularity.T8ModelSchemeMaps.domMap_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Two local maps to charts of M agree on their overlap in the scheme of W.'
+    - name: Singularity.T8ModelSchemeMaps.domCover
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. For a domination of M by W, the open cover of the scheme of W by the open sets of the local maps.'
+    - name: Singularity.T8ModelSchemeMaps.modelMap
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Proposition 12.14.5, part 4: if W dominates M, the map from the scheme of W to the scheme of M.'
+    - name: Singularity.T8ModelSchemeMaps.isKMap_modelMap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Proposition 12.14.5, part 4: the map of the schemes of two models keeps the values in K.'
+    - name: Singularity.T8ModelSchemeMaps.modelMap_modelToSpec
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The map of the schemes of two models is a map over Spec k.'
+    - name: Singularity.T8ModelSchemeMaps.modelMap_overlap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. On the overlap of a chart D of W with a chart C of M, the map of the schemes is the gluing isomorphism of D and C.'
+    - name: Singularity.T8ModelSchemeMaps.modelDominates_of_hasLocalRingsIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If each local ring of U is a local ring of M, then U dominates M.'
+    - name: Singularity.T8ModelSchemeMaps.exists_mem_overlap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If each local ring of U is a local ring of M, then each prime of a chart D of U is in the overlap of D with a chart of M.'
+    - name: Singularity.T8ModelSchemeMaps.modelLocalRing_modelMap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Proposition 12.14.5, part 3: if each local ring of U is a local ring of M, then the map of the schemes keeps the local rings.'
+    - name: Singularity.T8ModelSchemeMaps.isOpenImmersion_of_injective_of_local
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A map of schemes that is one to one and locally an open immersion is an open immersion.'
+    - name: Singularity.T8ModelSchemeMaps.isOpenImmersion_modelMap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Proposition 12.14.5, part 3: if each local ring of U is a local ring of M, then the map of the schemes is an open immersion.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
