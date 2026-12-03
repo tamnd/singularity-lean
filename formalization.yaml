@@ -17863,6 +17863,18 @@ status:
       kind: definition
       status: proved
       note: 'Target T8, issue #686, box S5b. The trace ideal sheaf on the scheme of a model.'
+    - name: Singularity.T8RelativeNagata.centerLocalRing_join_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If W0 lies in the model Y and dominates the model X, then the join of Y and X has the same local ring as W0 at each valuation that contains a chart of each.'
+    - name: Singularity.T8RelativeNagata.exists_relativeCompletion
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b (Volume 9, Proposition 12.14.11). With the theorem of Nagata, a model with integrally closed charts that dominates a complete normal model X has a complete normal model over X with the same local rings above it. The proof takes the join with X and normalizes it.'
+    - name: Singularity.T8RelativeNagata.exists_relativeCompletion_hasLocalRingsIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The relative compactification, with the conclusion that W0 has its local rings in the new model.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
