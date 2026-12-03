@@ -13562,6 +13562,38 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.3.4, part 1 (Theorem 6.6.3, part 1), of the handbook. For F finitely generated over k and a p-basis insert t B, for all λ in k but at most one, insert (a + λ t) B is a p-basis of F and F is separable algebraic over k(B, a + λ t)."
+    - name: Singularity.T3ActionClosure.IsApprox
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook. The element y is approximated by the set D if each real γ > 0 has some y₀ in D with v (y - y₀) < γ, that is, dist(y, D) = ∞."
+    - name: Singularity.T3ActionClosure.eq_of_isApprox
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.3, part 2, the uniqueness (Lemma 6.6.2), and Step E of the proof of Theorem 7.3.4 (Theorem 6.6.3), of the handbook. Two isometries that agree on D agree at each point that D approximates."
+    - name: Singularity.T3ActionClosure.smul_eq_of_isApprox
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.3, part 4 (Lemma 6.6.2), of the handbook. An element of G that keeps the valuation and fixes each point of D fixes each point that D approximates."
+    - name: Singularity.T3ActionClosure.orbitContinuous_of_isApprox
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.3, part 3 (Lemma 6.6.2), of the handbook. If the elements of G keep the valuation and the stabilizer of each point of D is a neighbourhood of 1, then the orbit map of each point that D approximates is continuous."
+    - name: Singularity.T3ActionClosure.finite_stabilizer_ne_of_isApprox
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.4, Step 0 of the proof (Theorem 6.6.3), with Lemma 7.3.1 (Lemma 6.6.1), of the handbook. The stabilizer lemma holds for a compact group that keeps the valuation, fixes K₀, and has open stabilizers of the points of D, when t and a are approximated by D."
+    - name: Singularity.T3PBasisValues.isPBasis_of_adjoin_eq_top_of_card_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.9, Step 1 of the proof (Lemma 6.8.1), of the handbook. If L(B) = K with L = k K^p and B has at most as many elements as a p-basis of K over k, then B is a p-basis of K over k."
+    - name: Singularity.T3PBasisValues.isPBasis_image_mul_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.9, Step 1 of the proof (Lemma 6.8.1), and Lemma 7.3.10, Step 2 of the proof of part 1 (Lemma 6.8.2), of the handbook. If an injective family (c_i) is a p-basis and each w_i is nonzero, then (c_i w_i^p) is a p-basis."
+    - name: Singularity.T3PBasisValues.exists_isPBasis_linearIndependent
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.9, Steps 1 to 3 of the proof (Lemma 6.8.1), of the handbook. A p-basis (c_i) of N with c_i in F can be changed to a p-basis (c_i w_i^p) of N whose values are linearly independent over Q, when the value group has at least d values that are linearly independent over Q."
     - name: Singularity.T3CompletionDegree.pSubring_bot_eq
       kind: theorem
       status: proved
