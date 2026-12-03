@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Prove box A1 of Target T8 of the milestone S16 (issue #686) in `Singularity/Valuation/T8Assembly.lean`. Over algebraically closed fields, the kernels K1 and K2, Step 5 (`PrincipalizationGivesRemoval`) and the known statements `CompleteNormalCompletion` and `ModelRestriction` give `PatchFourAlgClosed p` (`patchFourAlgClosed_of_kernels`, Volume 9, Corollary 12.1.13).
+- Prove the stabilizer lemma and part 1 of the primitive element theorem by approximation for box B4 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3PrimitiveElement.lean`. `Singularity.T3PrimitiveElement.finite_stabilizer_ne` is Volume 9, Lemma 7.3.1 (Lemma 6.6.1) of the handbook: for a compact group that acts on a valued field with continuous orbit maps and fixes `K₀`, and a simple zero `(t, a)` of `f ∈ K₀[T, Y]` in `Y`, only finitely many `λ` in a subfield `k ⊆ K₀` with trivial valuation have `Stab(a + λ t) ≠ Stab(t) ∩ Stab(a)`. `finite_stabilizer_ne_of_continuousSMul` gives it for a continuous action map on a field of rank one. `Singularity.T3PrimitiveElement.exists_forall_ne_isPBasis` is Theorem 7.3.4, part 1 (Theorem 6.6.3, part 1): if `(x, t)` is a `p`-basis, then for all `λ` but at most one, `(x, a + λ t)` is a `p`-basis and `F` is separable over `k(x, a + λ t)`.
 
 ## 0.7.1 - 2026-12-03
 

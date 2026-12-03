@@ -12910,6 +12910,38 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 6.11.11, part 6, the second claim, of the handbook. If v(s' - s) is less than such a bound ε, then v(s' - b ^ p) = v(s - b ^ p) for each b."
+    - name: Singularity.T3PrimitiveElement.OrbitContinuous
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.3.1 (Lemma 6.6.1) of the handbook, the continuity that its proof uses. For each σ₀ in G and each real γ > 0, each σ near σ₀ has v(σ y - σ₀ y) < γ."
+    - name: Singularity.T3PrimitiveElement.exists_valuation_sub_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.1, Step 2 of the proof (Lemma 6.6.1), of the handbook, the Taylor bound. If f(t, a) = 0, then there are c and M with v(λ c₀₁ - c) at most M v(ε) whenever ε is not 0, v(ε) and v(λ) are at most 1 and f(t + ε, a - λ ε) = 0. Here c₀₁ is the derivative of f in Y at (t, a)."
+    - name: Singularity.T3PrimitiveElement.finite_stabilizer_ne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.1 (Lemma 6.6.1) of the handbook, the stabilizer lemma. A compact group G acts on L by field automorphisms, the orbit maps of t and a are continuous, G fixes K₀, and v is trivial on k ⊆ K₀. If f in K₀[T, Y] has f(t, a) = 0 and a derivative in Y at (t, a) that is not 0, then only finitely many λ in k have Stab(a + λ t) different from Stab(t) ∩ Stab(a)."
+    - name: Singularity.T3PrimitiveElement.exists_stabilizer_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.1 (Lemma 6.6.1) of the handbook, for an infinite field k. Some λ in k has Stab(a + λ t) = Stab(t) ∩ Stab(a)."
+    - name: Singularity.T3PrimitiveElement.finite_stabilizer_ne_of_continuousSMul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.1 (Lemma 6.6.1) of the handbook, as stated there. The stabilizer lemma for a valued field of rank one and a compact group with a continuous action map G × L → L."
+    - name: Singularity.T3PrimitiveElement.subsingleton_mem_adjoin
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.4, proof of part 1 (Theorem 6.6.3), of the handbook. If insert t B is a p-basis of F over k with t not in B, then at most one λ in k has a + λ t in L(B), with L = k F^p."
+    - name: Singularity.T3PrimitiveElement.isPBasis_insert
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.4, part 1 (Theorem 6.6.3, part 1), of the handbook. If insert t B is a p-basis of F over k with t not in B, and t' is not in L(B) with L = k F^p, then insert t' B is a p-basis of F over k."
+    - name: Singularity.T3PrimitiveElement.exists_forall_ne_isPBasis
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.4, part 1 (Theorem 6.6.3, part 1), of the handbook. For F finitely generated over k and a p-basis insert t B, for all λ in k but at most one, insert (a + λ t) B is a p-basis of F and F is separable algebraic over k(B, a + λ t)."
     - name: Singularity.T3CompletionDegree.pSubring_bot_eq
       kind: theorem
       status: proved
