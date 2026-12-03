@@ -12242,6 +12242,10 @@ status:
       kind: theorem
       status: proved
       note: 'Box F1 of issue #676. If V has rank one and m >= 1, then the restriction of V to E has dimension one.'
+    - name: Singularity.T4RationalField.ringKrullDim_eq_one_of_mulArchimedean
+      kind: theorem
+      status: proved
+      note: 'Box F1 of issue #676, Volume 3, Lemma 1.2.6 and Corollary 1.2.4 of the handbook. A valuation ring with an archimedean value group that is not trivial has dimension one. The general form of the rank step of ringKrullDim_comap_eq_one.'
     - name: Singularity.T4RationalField.algebraMap_residueField_surjective
       kind: theorem
       status: proved
@@ -12270,6 +12274,94 @@ status:
       kind: theorem
       status: proved
       note: 'Box A3 of issue #676, Volume IX, Theorem 3.57.5 of the handbook, the first part, with Step 3 of the proof. PerturbationInClosure p gives HenselianRationalCompleteFirstLevel p. PerturbationInClosure is not proved here.'
+    - name: Singularity.T4ClosureForm.IsCompleteOverFirstLevelIn
+      kind: definition
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Definition 8.1.1 of the handbook. The data of Target T4 in the closure form: t1 lies in a field Omega over F with a valuation ring W, the values of x are linearly independent over Q, k(x, t1) is immediate over k(x), F lies in the closure of k(x, t1) in Omega, and t1 lies in the closure of F in Omega.'
+    - name: Singularity.T4ClosureForm.PropertyMCompleteFirstLevelClosure
+      kind: statement
+      status: open
+      note: 'Box A4 of issue #676, Volume 9, Theorem 8.1.2, part 4, of the handbook. Target T4 in the closure form with the conclusion M. A named statement. It is equivalent to PropertyMCompleteFirstLevel, and it follows from T4Assembly.RationalFieldM. It is not proved without a hypothesis.'
+    - name: Singularity.T4ClosureForm.LocalUniformizationCompleteFirstLevelClosure
+      kind: statement
+      status: open
+      note: 'Box A4 of issue #676, Volume 9, Theorem 8.1.2, part 4, of the handbook. Target T4 in the closure form with the conclusion local uniformization. A named statement. It is equivalent to LocalUniformizationCompleteFirstLevel, and it follows from T4Assembly.RationalFieldM. It is not proved without a hypothesis.'
+    - name: Singularity.T4ClosureForm.HenselianRationalCompleteFirstLevelClosure
+      kind: statement
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Theorem 8.1.2, part 3, of the handbook. The henselian rationality of F in the closure form, with the henselization in an algebraically closed field Omega prime over F. A named statement. It is equivalent to T4Assembly.HenselianRationalCompleteFirstLevel, and henselianRationalCompleteFirstLevelClosure_holds proves it.'
+    - name: Singularity.T4ClosureForm.PerturbationInClosureExt
+      kind: statement
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Theorem 8.7.3 of the handbook, and Lemmas 3.57.3 and 3.57.4, for t1 in a field Omega over F. Let the distance of t1 from k(x) be finite with a witness y0 in F, and let v(z - t1) < v(y0) with z in F. Then t1 is a limit of elements of k(x, z) at the values of F. A named statement. perturbationInClosureExt_holds proves it.'
+    - name: Singularity.T4ClosureForm.isCompleteOverFirstLevelIn_self
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, proof of Corollary 8.1.3 of the handbook. The data with t1 in F are data of the closure form with Omega = F and W = V.'
+    - name: Singularity.T4ClosureForm.propertyMCompleteFirstLevel_of_closure
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Corollary 8.1.3 of the handbook. PropertyMCompleteFirstLevelClosure p gives PropertyMCompleteFirstLevel p.'
+    - name: Singularity.T4ClosureForm.localUniformizationCompleteFirstLevel_of_closure
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Corollary 8.1.3 of the handbook. LocalUniformizationCompleteFirstLevelClosure p gives LocalUniformizationCompleteFirstLevel p.'
+    - name: Singularity.T4ClosureForm.henselianRationalCompleteFirstLevel_of_closure
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Corollary 8.1.3 of the handbook. HenselianRationalCompleteFirstLevelClosure p gives T4Assembly.HenselianRationalCompleteFirstLevel p.'
+    - name: Singularity.T4ClosureForm.ringKrullDim_closureValuation
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676. The closure M of F in Omega has rank one for the restriction of W, if V has rank one and some q in M has 0 < w(q) < 1. Each nonzero element of M has the value of an element of F.'
+    - name: Singularity.T4ClosureForm.isCompleteOverFirstLevel_closure
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676. The data of the closure form give the data of Target T4 in the closure M of F in Omega, with t1 in M.'
+    - name: Singularity.T4ClosureForm.exists_isCompleteOverFirstLevel
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Remark 8.1.4 of the handbook. If PerturbationInClosureExt p holds, then the data of the closure form give the data of Target T4 for some a in F. PerturbationInClosureExt holds by perturbationInClosureExt_holds.'
+    - name: Singularity.T4ClosureForm.propertyMCompleteFirstLevelClosure_of_perturbation
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Remark 8.1.4 of the handbook. PerturbationInClosureExt p and PropertyMCompleteFirstLevel p give PropertyMCompleteFirstLevelClosure p.'
+    - name: Singularity.T4ClosureForm.localUniformizationCompleteFirstLevelClosure_of_perturbation
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Remark 8.1.4 of the handbook. PerturbationInClosureExt p and LocalUniformizationCompleteFirstLevel p give LocalUniformizationCompleteFirstLevelClosure p.'
+    - name: Singularity.T4ClosureForm.henselianRationalCompleteFirstLevelClosure_of_perturbation
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Remark 8.1.4 of the handbook. PerturbationInClosureExt p and T4Assembly.HenselianRationalCompleteFirstLevel p give HenselianRationalCompleteFirstLevelClosure p.'
+    - name: Singularity.T4ClosureForm.propertyMCompleteFirstLevelClosure_iff
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Remark 8.1.4 of the handbook. The two forms of Target T4 with the conclusion M are equivalent.'
+    - name: Singularity.T4ClosureForm.localUniformizationCompleteFirstLevelClosure_iff
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Remark 8.1.4 of the handbook. The two forms of Target T4 with the conclusion local uniformization are equivalent.'
+    - name: Singularity.T4ClosureForm.henselianRationalCompleteFirstLevelClosure_iff
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Remark 8.1.4 of the handbook. The two forms of the henselian rationality are equivalent.'
+    - name: Singularity.T4ClosureForm.perturbationInClosureExt_holds
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Theorem 8.7.3 of the handbook. PerturbationInClosureExt p holds. The proof applies T4Perturbation.exists_valuation_sub_lt_of_near to the closure of F in Omega.'
+    - name: Singularity.T4ClosureForm.propertyMCompleteFirstLevelClosure_of_rationalFieldM
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Theorem 8.1.2, part 4, of the handbook. T4Assembly.RationalFieldM p gives PropertyMCompleteFirstLevelClosure p. RationalFieldM is not proved here.'
+    - name: Singularity.T4ClosureForm.localUniformizationCompleteFirstLevelClosure_of_rationalFieldM
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Theorem 8.1.2, part 4, of the handbook. T4Assembly.RationalFieldM p gives LocalUniformizationCompleteFirstLevelClosure p. RationalFieldM is not proved here.'
+    - name: Singularity.T4ClosureForm.henselianRationalCompleteFirstLevelClosure_holds
+      kind: theorem
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Theorem 8.1.2, part 3, of the handbook. HenselianRationalCompleteFirstLevelClosure p holds.'
     - name: Singularity.PropertyMSecondLevel
       kind: statement
       status: open
