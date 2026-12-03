@@ -46,7 +46,7 @@ In the completion `F̂` the last condition holds for each `t₁`.
 
 ## What is not proved
 
-* The file does not prove `Singularity.T4Assembly.RationalFieldM`. So `PropertyMCompleteFirstLevelClosure` and `LocalUniformizationCompleteFirstLevelClosure` are not proved here without a hypothesis.
+* The file does not prove `Singularity.T4Assembly.RationalFieldM`. `Singularity/Valuation/T4Final.lean` proves it, and it proves `PropertyMCompleteFirstLevelClosure` and `LocalUniformizationCompleteFirstLevelClosure` with no hypothesis.
 
 ## References
 
