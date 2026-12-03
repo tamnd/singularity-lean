@@ -13845,7 +13845,7 @@ status:
     - name: Singularity.T3PthPowerDistance.mem_fieldClosure_of_isApprox_adjoin
       kind: theorem
       status: proved
-      note: "Volume 9, Proposition 7.3.7, Steps 2 to 4 of the proof (Proposition 6.6.5), of the handbook, for the algebraic closure K̃ of K in Ω. If K̃(u^p) approximates u, then u is in the closure of K̃. Step 1 is not proved."
+      note: "Volume 9, Proposition 7.3.7, Steps 2 to 4 of the proof (Proposition 6.6.5), of the handbook, for the algebraic closure K̃ of K in Ω. If K̃(u^p) approximates u, then u is in the closure of K̃. Step 1 is Singularity.T3PBasisClosure.mem_topologicalClosure_adjoin_pow."
     - name: Singularity.T3PBasisExchange.exists_isPBasis_add_mul
       kind: theorem
       status: proved
@@ -13906,6 +13906,42 @@ status:
       kind: theorem
       status: proved
       note: "Research notes on Target T3, link L8. If J_R(D) = R g with g not 0, then J_R(g⁻¹ D) = R."
+    - name: Singularity.T3PBasisClosure.pMonomialIn
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The p-monomial of a finite set B ⊆ L of elements of Ω, as an element of the subfield L."
+    - name: Singularity.T3PBasisClosure.IsPBasisIn
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. A finite set B of elements of Ω is a p-basis of the subfield L of Ω if B ⊆ L and the p-monomials in B are a basis of L over L^p."
+    - name: Singularity.T3PBasisClosure.isPBasisIn_of_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.2.3, part 1, of the handbook. If C ≤ L are subfields with L finite over C and a finite set B ⊆ C is a p-basis of L, then B is a p-basis of C."
+    - name: Singularity.T3PBasisClosure.valuation_le_one_of_isIntegral
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook. If each element of a subfield A has a value at most 1, then each element integral over A has a value at most 1."
+    - name: Singularity.T3PBasisClosure.exists_mem_of_isIntegral
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook. If F is algebraic over A and the valuation of F is not trivial, then the valuation of A is not trivial."
+    - name: Singularity.T3PBasisClosure.isClosed_closure_union
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2, fact (F1), of the handbook. If D is a closed subfield of the complete field Ω with a valuation that is not trivial and T is a finite set of elements integral over D, then D(T) is closed."
+    - name: Singularity.T3PBasisClosure.pow_mem_topologicalClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.3.7, Step 1 of the proof (Proposition 6.6.5), of the handbook. If y is in the closure of K(u), then y^p is in the closure of K(u^p)."
+    - name: Singularity.T3PBasisClosure.mem_topologicalClosure_adjoin_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.3.7, Step 1 of the proof (Proposition 6.6.5), of the handbook. If a subset B of {x_1, ..., x_m} is a p-basis of the closure of F, then each u ∈ F that is transcendental over K = k(x) is in the closure of K(u^p)."
+    - name: Singularity.T3PBasisClosure.topologicalClosure_subset_closure_algClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.3.7 (Proposition 6.6.5) of the handbook. If a subset B of {x_1, ..., x_m} is a p-basis of the closure of F, then the closure of F is in the closure of the algebraic closure of K = k(x) in Ω. The conditions of the Setting are hypotheses: F is finitely generated over k, algebraic over K(u) for each u transcendental over K, and Ω has the values and residues of the algebraic closure of K."
     - name: Singularity.T3CompletionDegree.pSubring_bot_eq
       kind: theorem
       status: proved

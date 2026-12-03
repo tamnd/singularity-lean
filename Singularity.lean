@@ -550,6 +550,7 @@ import Singularity.Valuation.T3DenseGenerator
 import Singularity.Valuation.T3IsometryGroup
 import Singularity.Valuation.T3PthPowerDistance
 import Singularity.Valuation.T3PBasisExchange
+import Singularity.Valuation.T3PBasisClosure
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
