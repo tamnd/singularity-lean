@@ -13375,6 +13375,30 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 5.5.6 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypothesis T2ChainM.ChainCharts alone gives the hypothesis T2Assembly.ChainM. ChainCharts is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2ChainCharts.exists_leadingTerm_of_mem_laurentRing
+      kind: theorem
+      status: proved
+      note: 'Volume IX, proof of Theorem 5.13.10, the level 0, for Target T2. A nonzero element of k[x^{+-1}] is c x^alpha (1 + F), with c in k nonzero and F a combination of monomials x^d with v(x^d) < 1.'
+    - name: Singularity.T2ChainCharts.IsFullChart
+      kind: definition
+      status: proved
+      note: 'Volume IX, Definition 5.13.9, (C1) to (C4) of the handbook, for Target T2. A chart of level n with the parameter t: the set {t, z_1, ..., z_r} is a part of a regular system of parameters, and Q_n(w) is a unit times a monomial in z times t.'
+    - name: Singularity.T2ChainCharts.ChartStep
+      kind: statement
+      status: open
+      note: 'Volume IX, proof of Theorem 5.13.10, steps (a) to (g) of the handbook, for Target T2 (issue #580, item B12). The full charts of level n give the full charts of level n + 1. Step (d) needs Lemma 5.13.7 and [Mat, Theorems 14.4, 15.1, 17.8, 23.1 and 23.7]. Not proved.'
+    - name: Singularity.T2ChainCharts.hasFullCharts_zero
+      kind: theorem
+      status: proved
+      note: 'Volume IX, proof of Theorem 5.13.10, the level 0 of the handbook, for Target T2 (issue #580, item B12). The full charts of level 0 exist for each finite set Z of nonzero elements of L_0 and each finite set S of values of monomials.'
+    - name: Singularity.T2ChainCharts.chainCharts_of_chartStep
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.13.10 of the handbook, for Target T2 (issue #580, item B12). The level 0 and the hypothesis ChartStep give the hypothesis T2ChainM.ChainCharts by induction on the level. ChartStep is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2ChainCharts.chainM_of_chartStep
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.13.10 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypothesis ChartStep alone gives the hypothesis T2Assembly.ChainM. ChartStep is not proved, and Target T2 is not proved.'
     - name: Singularity.T2SupportSequence.MonomialSum.exists_dominant
       kind: theorem
       status: proved
