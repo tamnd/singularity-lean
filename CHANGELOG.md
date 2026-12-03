@@ -4,6 +4,11 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove that the scheme of a model is normal if and only if the model is normal, a step of box S5b of Target T8 of the milestone S16 (issue #686), in `Singularity/Valuation/T8ModelSchemeNormal.lean`. This is the normal case of part 2 of Proposition 12.14.5 of Volume 9 of the handbook. Mathlib has no normal schemes, so `IsNormalScheme` asks that each stalk is an integrally closed domain, and `IsNormalModel` asks that each chart is integrally closed. `Singularity.T8ModelSchemeNormal.isNormalScheme_modelScheme_iff` is the main result. With the complete case, `isCompleteNormalModel_iff_isProper_and_isNormalScheme` shows that a model is a complete normal model if and only if its scheme is proper over $k$ and normal.
+- Prove Corollary 12.14.9 of Volume 9 of the handbook for a finite set $F \subseteq K$ with poles, a step of box S5b of Target T8 of the milestone S16 (issue #686), in `Singularity/Valuation/T8PrincipalPoles.lean`. `Singularity.T8PrincipalPoles.isPrincipalAtCenter_iff_isInvertibleAt_mul`: for a chart $A \subseteq \mathcal{O}_\nu$ and a nonzero $d \in A$ with $dF \subseteq A$, the set $F$ is principal at the center of $\nu$ if and only if the ideal $dFA_\nu$ is invertible. The proof reduces to the case $d = 1$. `exists_ne_zero_mul_mem` gives such a $d$ when $K$ is the fraction field of $A$.
+
 ## 0.8.3 - 2026-12-04
 
 ### Added
