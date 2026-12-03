@@ -28,7 +28,7 @@ For Proposition 7.3.7, assume that `E` does not approximate `u`, and let `γ` bo
 ## The scope
 
 * The pseudo Cauchy sequences are indexed by `ℕ`. In the handbook the index set is a well ordered set without a largest element. The valuation takes values in `ℝ≥0`, so a sequence is enough for Proposition 7.3.7, and Step 3 builds a sequence directly. So this file does not use Lemma 3.58.4.
-* Step 1 of the proof of Proposition 7.3.7 shows that `k(x, u^p)` approximates `u`. It uses Lemma 6.2.3, part 1, and the quoted fact (F1). This file does not prove Step 1, so it does not prove Proposition 7.3.7.
+* Step 1 of the proof of Proposition 7.3.7 shows that `k(x, u^p)` approximates `u`. It uses Lemma 6.2.3, part 1, and the quoted fact (F1). Step 1 and Proposition 7.3.7 are in `Singularity/Valuation/T3PBasisClosure.lean`.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it, and it does not prove a part of a proof of it.
 
 ## References

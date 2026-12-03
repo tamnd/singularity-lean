@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove Lemma 6.2.3, part 1, and Proposition 7.3.7 (Proposition 6.6.5) of Volume 9 of the handbook for box B4 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3PBasisClosure.lean`. `Singularity.T3PBasisClosure.isPBasisIn_of_le` is Lemma 6.2.3, part 1: if $L$ is finite over $C$, a $p$-basis of $L$ in $C$ is a $p$-basis of $C$. `Singularity.T3PBasisClosure.isClosed_closure_union` is fact (F1): a finite extension of a closed subfield of $\Omega$ is closed. `Singularity.T3PBasisClosure.mem_topologicalClosure_adjoin_pow` is Step 1 of the proof of Proposition 7.3.7, and `Singularity.T3PBasisClosure.topologicalClosure_subset_closure_algClosure` is Proposition 7.3.7: if a subset of $x$ is a $p$-basis of $\hat F$, then $\hat F \subseteq C_x$. The conditions of the Setting enter as hypotheses.
+
 ## 0.8.7 - 2026-12-04
 
 ### Added
