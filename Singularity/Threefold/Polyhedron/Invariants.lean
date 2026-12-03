@@ -2,8 +2,8 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Invariant.ProjPolyhedronWeight
-import Singularity.Invariant.CharacteristicPolyhedronClean
+import Singularity.Threefold.Polyhedron.ProjPolyhedronWeight
+import Singularity.Threefold.Polyhedron.Clean
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Algebra.CharP.Lemmas
 
@@ -11,7 +11,7 @@ import Mathlib.Algebra.CharP.Lemmas
 # Initial forms and the invariants delta and epsilon of Cossart and Piltant
 
 This file proves parts of Volume 6 of the handbook. The setting is the one of
-`Singularity.Invariant.CharacteristicPolyhedron`. Here `f` is a polynomial of degree `m` in `z`
+`Singularity.Threefold.Polyhedron.Basic`. Here `f` is a polynomial of degree `m` in `z`
 over `k[[x_i : i ∈ σ]]`, and `Δ(f; x; z)` is `projPolyhedron f`.
 
 ## Main definitions and results
