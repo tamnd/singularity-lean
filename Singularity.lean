@@ -346,7 +346,7 @@ import Singularity.Valuation.FactorialSeries
 import Singularity.Valuation.FactorialArc
 import Singularity.Valuation.QuadraticSequence
 import Singularity.Valuation.ConeLemma
-import Singularity.Valuation.ConeRelationsFinite
+import Singularity.Valuation.Temkin
 import Singularity.Valuation.TaylorDominantIndex
 import Singularity.Valuation.DominantIndexPower
 import Singularity.Valuation.DominantIndexLimit
@@ -361,7 +361,6 @@ import Singularity.Valuation.ExtensionComparable
 import Singularity.Valuation.FundamentalInequality
 import Singularity.Valuation.AffineModelLocalization
 import Singularity.Valuation.ArtinSchreier
-import Singularity.Valuation.ArtinSchreierClass
 import Singularity.Valuation.ArtinSchreierValue
 import Singularity.Valuation.RankOneArchimedean
 import Singularity.Valuation.ApproximationRankOne
@@ -381,13 +380,8 @@ import Singularity.Valuation.InftyPlace
 import Singularity.Valuation.QuadraticExtension
 import Singularity.Valuation.PthPowerApproximation
 import Singularity.Valuation.PthPowerApproximationExample
-import Singularity.Valuation.PthRootImmediate
-import Singularity.Valuation.PthRootRamified
-import Singularity.Valuation.PthRootExtension
 import Singularity.Valuation.PthPowerNormalization
-import Singularity.Valuation.FullNormalizationExamples
 import Singularity.Valuation.MonomialPBasisValues
-import Singularity.Valuation.PthRootDerivativeZero
 import Singularity.Valuation.ArtinSchreierReducedForm
 import Singularity.Valuation.ArtinSchreierPeeling
 import Singularity.Valuation.ArtinSchreierDistance
@@ -455,7 +449,6 @@ import Singularity.Example.BlowupCharts
 import Singularity.Portfolio.Mixed
 import Singularity.Valuation.DenseSubfield
 import Singularity.Valuation.ValueCosets
-import Singularity.Valuation.ArtinSchreierRamified
 import Singularity.Valuation.OneUnitDeterminant
 import Singularity.Valuation.LinearSwap
 import Singularity.Valuation.DerivationDistance
