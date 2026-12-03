@@ -13745,6 +13745,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Targets T1 and T2, Volume IX, Lemma 4.3.3 of the handbook, in Bezout form. If p and d are coprime, then gamma = (gamma^p)^a (gamma^d)^b.'
+    - name: Singularity.T2TieRational.exists_eq_pow_of_coprime
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Targets T1 and T2, Volume IX, Lemma 4.3.3 of the handbook. If p and d are coprime and gamma^p and gamma^d are values of a base B, then gamma^p is the p-th power of a value of B.'
     - name: Singularity.T2TieRational.exists_pow_of_tie
       kind: theorem
       status: proved

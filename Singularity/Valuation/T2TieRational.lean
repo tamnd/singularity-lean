@@ -28,6 +28,8 @@ Let `θ₀` be a coordinate of `L` over the base `B`, and let `L(θ)/L` be an Ar
 * `exists_root_hom`: a homomorphism `ψ : G → Ωˣ` from a torsion-free commutative group into the units of an algebraically closed field has a `d`-th root `ψ'` with `ψ'(u) ^ d = ψ(u)`. The proof uses Baer's criterion: the group `Ωˣ` is divisible.
 * `exists_pow_of_tie`: Lemma 4.2.27 at a lower bound `ℓ` of the distance. The index `J` is a power `p ^ (e + 1)` of `p`.
 * `eq_zpow_mul_zpow`: if `p` and `d` are coprime, then `γ = (γ ^ p) ^ a (γ ^ d) ^ b` for integers `a` and `b`. This is Lemma 4.3.3 of the handbook in the form that the proof uses.
+* `exists_eq_pow_of_coprime`: the descent of Lemma 4.3.3 to a base `B`. If `γ ^ p` and `γ ^ d` are values of `B`, then `γ ^ p` is the `p`-th power of a value of `B`.
+* `exists_map_of_le`: a polynomial over `B ≤ B'` read over `B'`, with the same values of its Hasse derivatives.
 
 ## The proof
 
@@ -254,7 +256,6 @@ section Main
 
 variable {p r : ℕ}
 
-set_option maxHeartbeats 1600000 in
 /-- **The tie theorem in the rational case for Target T2** (Volume 9, Theorem 5.3.7 of the handbook, in the top form, with Step 0 of Theorem 4.4.2). `UnionTameRootChange p r` implies `Singularity.T2CaseOneRational.UnionTieRational p r`. The root base of `(n₀ d)⁻¹G` with `d = J - 1` makes the distance a value, and the tie theorem at a value over it gives the conclusion. Lemma 4.3.3 brings the value back to `B`. -/
 theorem unionTieRational_of_unionTameRootChange (h : UnionTameRootChange.{u} p r) :
     UnionTieRational.{u} p r := by
@@ -360,7 +361,6 @@ theorem unionTieRational_of_unionTameRootChange (h : UnionTameRootChange.{u} p r
   have hγ0 : W.valuation b' ≠ 0 := (Valuation.ne_zero_iff _).2 hb'0
   exact exists_eq_pow_of_coprime hdp.symm hγ0 hbJ (mem_unionBase ψ u) hγp hγd hb'v
 
-set_option maxHeartbeats 1600000 in
 /-- **The tie theorem in the rational case for Target T1** (Volume 9, Theorem 4.4.2 of the handbook, in the top form, with Step 0). `TameRootChange p r` implies `Singularity.T2CaseOneRational.TieRational p r`. The proof is the proof of `unionTieRational_of_unionTameRootChange` with the roots `y_i ^ d = z_i` and the tie theorem at a value of Target T1 (`Singularity.T1OddPart.tieValue_holds`). -/
 theorem tieRational_of_tameRootChange (h : TameRootChange.{u} p r) : TieRational.{u} p r := by
   intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS z L θ₀ θ hz hC hD _ ϖ hϖ0 hglb c hc f hf
