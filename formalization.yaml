@@ -19265,3 +19265,15 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, second part. Volume IX, Proposition 11.8.6 of the handbook (Proposition 2.8.18) for the property M: if the values of u_1, ..., u_r generate the value group of F, then the step over E = k(u, x) is in case D, and F has the property M and local uniformization. The good ring of the handbook statement is not in Lean. The proof uses Target T1 in place of Volume V, Theorem 4.8.6.'
+    - name: Singularity.T6DefectOneCell.localUniformizationDefectOneFinitelyGeneratedFour_holds
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A6. For each prime p, LocalUniformizationDefectOneFinitelyGeneratedFour p holds. This is the hypothesis hT1 of localUniformizationAlgClosedFour_of_cellTable_of_arrows. The proof is T1Proof.localUniformizationDefectOneFinitelyGeneratedFour_holds.'
+    - name: Singularity.T6DefectOneCell.localUniformizationCellAlgClosed_defectOne_of_notFinitelyGenerated
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B9. For a prime p, the kernel K2 gives the cell (r, 1) over an algebraically closed field. The finitely generated part is Target T1, which is proved. The theorem does not prove K2.'
+    - name: Singularity.T6DefectOneCell.localUniformizationDefectOneNotFinitelyGenerated_of_tame_of_wild
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B9. Target T2 (LocalUniformizationTameCorankOne) and Target T3 (LocalUniformizationWildCorankOne) give the kernel K2. The proof uses localUniformization_of_tame_of_wild. The theorem does not prove Target T2 or Target T3, and Target T3 is open.'
