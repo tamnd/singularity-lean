@@ -16011,6 +16011,62 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box D1 (Volume 9, Section 2.9, Exercise 1). The fundamental locus of a birational map from a normal model to a complete model has codimension at least 2: a point whose local ring has dimension at most 1 is not in it.'
+    - name: Singularity.T8TwoModelsSurface.ModelResolutionInDim
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box D3. Resolution in dimension n for the models of Zariski: each model of a function field of transcendence degree n over a field of characteristic p has a regular model that is proper and birational over it. For n = 4 it is ModelResolutionFour p.'
+    - name: Singularity.T8TwoModelsSurface.TwoModelsInDim
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box D3. The problem on two models in dimension n for the models of Zariski. For n = 4 it is TwoModelsFour p (Volume 9, Conjecture 2.9.9).'
+    - name: Singularity.T8TwoModelsSurface.ResolutionOfSurfaces
+      kind: statement
+      status: known
+      note: 'Target T8, issue #686, box D3. Source: J. Lipman, Desingularization of two-dimensional schemes, Annals of Mathematics 107 (1978) (Volume 4, Theorem 2.1.2 of the handbook). Resolution of surfaces for the models of Zariski over each field: ModelResolutionInDim p 2 for each p. This is cited. The package does not prove it, and it does not prove the link from schemes to the models of Zariski.'
+    - name: Singularity.T8TwoModelsSurface.modelResolutionInDim_four_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D3. ModelResolutionInDim p 4 is ModelResolutionFour p.'
+    - name: Singularity.T8TwoModelsSurface.twoModelsInDim_four_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D3. TwoModelsInDim p 4 is TwoModelsFour p.'
+    - name: Singularity.T8TwoModelsSurface.exists_twoModels_of_resolution_join
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D3. If the join of X1 and X2 has a resolution, then the resolution is a regular solution of the problem on two models for X1 and X2 over S.'
+    - name: Singularity.T8TwoModelsSurface.isProperBirational_of_isCompleteModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D3. A complete model is proper and birational over each model that it dominates.'
+    - name: Singularity.T8TwoModelsSurface.exists_isRegularModel_of_isCompleteModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D3. If the join of two complete models has a resolution, then a regular complete model is proper and birational over both models.'
+    - name: Singularity.T8TwoModelsSurface.twoModelsInDim_of_modelResolutionInDim
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D3. Volume 9, Proposition 2.9.11, first part, in each dimension: ModelResolutionInDim p n gives TwoModelsInDim p n.'
+    - name: Singularity.T8TwoModelsSurface.modelResolutionInDim_of_twoModelsInDim
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D3. TwoModelsInDim p n gives ModelResolutionInDim p n if local uniformization holds in dimension n (Theorem 12.4.3).'
+    - name: Singularity.T8TwoModelsSurface.modelResolutionInDim_iff_twoModelsInDim
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D3. ModelResolutionInDim p n and TwoModelsInDim p n are equivalent if local uniformization holds in dimension n.'
+    - name: Singularity.T8TwoModelsSurface.exists_twoModels_of_resolutionOfSurfaces
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D3 (Volume 9, Section 2.9, Exercise 5). For a function field of transcendence degree 2 over any field, ResolutionOfSurfaces gives a regular solution of the problem on two models: resolve the join.'
+    - name: Singularity.T8TwoModelsSurface.exists_isRegularModel_of_resolutionOfSurfaces
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D3. For a function field of transcendence degree 2 over any field, ResolutionOfSurfaces gives a regular complete model that is proper and birational over two given complete models.'
+    - name: Singularity.T8TwoModelsSurface.twoModelsTwo_of_resolutionOfSurfaces
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D3. ResolutionOfSurfaces gives TwoModelsInDim p 2 for each p.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
