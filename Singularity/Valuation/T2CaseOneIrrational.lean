@@ -379,7 +379,6 @@ variable {p r : ℕ} {k K Ω : Type*} [Field k] [IsAlgClosed k] [CharP k p] [Fie
   {W : ValuationSubring Ω} {g : Fin r → Additive V.ValueGroupˣ} {x : Fin r → K}
   {ψ ψ' : V.ValueGroupˣ →* Ωˣ} {n : ℕ}
 
-omit [IsScalarTower k K Ω] [IsScalarTower k V K] in
 /-- **The union base of the roots is the radical base.** Let a monomial `ψ(u)` of value `1` have `u = 1`, and let `ψ'(u) ^ (p ^ n) = ψ(u)`. Then the union base of `ψ'` is `B(ψ'(g))`, with `B` the union base of `ψ`. The union base of `ψ'` lies in `B(ψ'(G))` (`Singularity.T2DominanceAtValue.unionBase_le_sup`), so the `p ^ n`-th power of each of its elements lies in `B`. Then `le_sup_adjoin_of_gradedPBasis` applies with the graded `p`-basis of `Singularity.T2Dominance.gradedPBasis_unionBase`. -/
 theorem unionBase_eq_sup [Fact p.Prime] (hS : IsT2Setting r k K Ω V W)
     (hd : IsMonomialData p V g x) (h1 : ∀ u : V.ValueGroupˣ, W.valuation (ψ u : Ω) = 1 → u = 1)
