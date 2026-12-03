@@ -1309,20 +1309,20 @@ def moh_bound : Prop :=
 
 variable {σ k : Type*} [Field k] [DecidableEq σ] [DecidableEq k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
-/-- `Singularity/Invariant/MohBound.lean`: Moh's bound, the residual order goes up by at most `p^(e-1)`. -/
+/-- `Singularity/Threefold/Moh/Bound.lean`: Moh's bound, the residual order goes up by at most `p^(e-1)`. -/
 theorem residualOrderAlong_pointChart_le (Δ : Finset σ) (j : σ) (t : σ → k) {e : ℕ}
     {F F' : MvPolynomial σ k} (hF : IsClean (p ^ e) F) (hord : ((p ^ e : ℕ) : ℕ∞) ≤ ord F)
     (hπ : pointChart j t F = X j ^ p ^ e * F') :
     residualOrderAlong (blowupDivisor Δ j t) (p ^ e) F' ≤
       residualOrderAlong Δ (p ^ e) F + ((p ^ (e - 1) : ℕ) : ℕ∞) := sorry
 
-/-- `Singularity/Invariant/MohBound.lean`: if `q ∤ ord F`, the residual order does not go up. -/
+/-- `Singularity/Threefold/Moh/Bound.lean`: if `q ∤ ord F`, the residual order does not go up. -/
 theorem residualOrderAlong_pointChart_le_of_not_dvd (Δ : Finset σ) (j : σ) (t : σ → k) {e m : ℕ}
     {F F' : MvPolynomial σ k} (hF : IsClean (p ^ e) F) (hord : ((p ^ e : ℕ) : ℕ∞) ≤ ord F)
     (hm : ord F = m) (hdvd : ¬ p ^ e ∣ m) (hπ : pointChart j t F = X j ^ p ^ e * F') :
     residualOrderAlong (blowupDivisor Δ j t) (p ^ e) F' ≤ residualOrderAlong Δ (p ^ e) F := sorry
 
-/-- `Singularity/Invariant/MohBound.lean`: the proposition `moh_bound` holds. -/
+/-- `Singularity/Threefold/Moh/Bound.lean`: the proposition `moh_bound` holds. -/
 theorem moh_bound_holds : moh_bound := sorry
 
 end Moh
@@ -2115,7 +2115,7 @@ section Chart
 
 variable {σ k : Type*} [Field k] [DecidableEq σ] [DecidableEq k]
 
-/-- `Singularity/Invariant/MohBound.lean`: the exponents of the factors `x_l` of `π(x^r)` for
+/-- `Singularity/Threefold/Moh/Bound.lean`: the exponents of the factors `x_l` of `π(x^r)` for
 `l ≠ j` with `t_l = 0`. -/
 noncomputable def chartExponent (j : σ) (t : σ → k) (r : σ →₀ ℕ) : σ →₀ ℕ :=
   r.filter fun l => l ≠ j ∧ t l = 0

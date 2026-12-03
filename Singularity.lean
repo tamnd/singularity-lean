@@ -140,7 +140,7 @@ import Singularity.Bridge.FormalConjectures
 import Singularity.Invariant.Order
 import Singularity.Invariant.MonomialPart
 import Singularity.Invariant.MonomialPartFamily
-import Singularity.Invariant.PurelyInseparableOrder
+import Singularity.Threefold.Moh
 import Singularity.Invariant.ClassicalCoefficientIdeal
 import Singularity.Invariant.OrderAlong
 import Singularity.Invariant.Newton
@@ -153,7 +153,6 @@ import Singularity.Invariant.DerivTransformChart
 import Singularity.Invariant.CenterChartDeriv
 import Singularity.Invariant.Directrix
 import Singularity.Threefold.Polyhedron
-import Singularity.Invariant.MohBound
 import Singularity.Invariant.RigidLayer
 import Singularity.Invariant.LogJacobian
 import Singularity.Invariant.FrobeniusNewton
@@ -563,12 +562,14 @@ import Singularity.Valuation.T2RadicalBase
 import Singularity.Valuation.T1RationalFrobenius
 import Singularity.Valuation.T2TieRational
 import Singularity.Valuation.T2TameRootChange
+import Singularity.Valuation.T1Proof
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
 import Singularity.Valuation.T2ChainM
 import Singularity.Valuation.T2KeyChain
 import Singularity.Valuation.T2ChainCharts
+import Singularity.Valuation.T2ChartStep
 import Singularity.Valuation.T2SupportSequence
 import Singularity.Valuation.T2TieOddDistance
 import Singularity.Valuation.T2RationalSubfield

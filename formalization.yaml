@@ -3859,6 +3859,50 @@ status:
       kind: theorem
       status: proved
       note: 'Volume V, Item 1.3.3 of the handbook. Over a henselian field, an algebraic extension has exactly one valuation ring over the base.'
+    - name: Singularity.valuation_aeval_lt_one_of_forall_coeff
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. A polynomial with coefficients in the maximal ideal takes values in the maximal ideal on the valuation ring.'
+    - name: Singularity.valuation_aeval_eq_one_of_forall_approx
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Over a field with the residue field of the base, a polynomial of small degree with a unit coefficient takes a unit value at the residue generator.'
+    - name: Singularity.exists_valuation_aeval_eq_of_forall_approx
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Over a field with the residue field of the base, the value of a polynomial of small degree at the residue generator is the largest value of a coefficient.'
+    - name: Singularity.minpoly_natDegree_eq_and_valuation_derivative_eq_one
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Over a field with the residue field of the base, the minimal polynomial of the residue generator has integral coefficients and a unit derivative.'
+    - name: Singularity.exists_residue_generator
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. A lift of a primitive element of a separable residue extension, with a monic lift of its minimal polynomial.'
+    - name: Singularity.exists_generator_of_finrank_adjoin_henselizationOver_le
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. If the degree over the henselization is at most the residue degree, then a lift of a residue generator generates the extension over the henselization with a unit derivative.'
+    - name: Singularity.isSeparable_of_finrank_adjoin_henselizationOver_le
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. If the degree over the henselization is at most the residue degree and the residue extension is separable, then the extension is separable.'
+    - name: Singularity.restrict_le_inertiaField_of_finrank_adjoin_henselizationOver_le
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. If the degree over the henselization is at most the residue degree, then the extension lies in the inertia field of each finite Galois extension that contains it.'
+    - name: Singularity.isGalois_normalClosure_of_isSepClosed
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The normal closure of a finite separable extension in a separably closed field is Galois.'
+    - name: Singularity.exists_etaleGenerator_of_finrank_adjoin_henselizationOver_le
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The etale lemma: if the degree over the henselization is at most the residue degree and the residue extension is separable, then the extension has an etale generator.'
+    - name: Singularity.hasLocalUniformization_of_finrank_adjoin_henselizationOver_le
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Under the hypotheses of the etale lemma, local uniformization goes up from the base to the extension.'
     - name: Singularity.ContinuousFamily.IsLimitKeyPolynomial.muDvd_iff_of_forall_eq
       kind: theorem
       status: proved
@@ -13480,6 +13524,22 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 5.13.10 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypothesis ChartStep alone gives the hypothesis T2Assembly.ChainM. ChartStep is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2ChartStep.MonomialTransform
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemma 5.13.7 of the handbook, for Target T2 (issue #580, item B12). A monomial transform of a regular local ring with the residue field k, given by a basis of Laurent monomials and a monomial with a nonzero residue c, is dominated by a regular local ring of the same dimension. The handbook proves it with flatness and [Mat, Theorems 14.4, 15.1, 17.8, 23.1 and 23.7]. These results are not in the project, and the lemma is not proved.'
+    - name: Singularity.T2ChartStep.hasRegularCharts_succ
+      kind: theorem
+      status: proved
+      note: 'Volume IX, proof of Theorem 5.13.10, steps (a) to (g) of the handbook, for Target T2 (issue #580, item B12). The hypothesis MonomialTransform and the full charts of level n with a ring of dimension r + 1 give such charts of level n + 1.'
+    - name: Singularity.T2ChartStep.chartStep_of_monomialTransform
+      kind: theorem
+      status: proved
+      note: 'Volume IX, proof of Theorem 5.13.10 of the handbook, for Target T2 (issue #580, item B12). The hypothesis MonomialTransform (Lemma 5.13.7) alone gives the hypothesis T2ChainCharts.ChartStep. MonomialTransform is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2ChartStep.chainM_of_monomialTransform
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.13.10 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypothesis MonomialTransform alone gives the hypothesis T2Assembly.ChainM. MonomialTransform is not proved, and Target T2 is not proved.'
     - name: Singularity.T2SupportSequence.MonomialSum.exists_dominant
       kind: theorem
       status: proved
@@ -14233,3 +14293,11 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T1. For a prime p, TameRootChange p r gives LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: TameRootChange is not proved.'
+    - name: Singularity.T1Proof.localUniformizationDefectOneFinitelyGenerated_holds
+      kind: theorem
+      status: proved
+      note: 'Target T1, issue #509. For a prime p and each r, LocalUniformizationDefectOneFinitelyGenerated p r holds. The proof is T1RationalFrobenius.localUniformizationDefectOneFinitelyGenerated_of_tameRootChange with T2TameRootChange.tameRootChange_holds. The axioms are propext, Classical.choice and Quot.sound. A reader outside the project has not checked the result.'
+    - name: Singularity.T1Proof.localUniformizationDefectOneFinitelyGeneratedFour_holds
+      kind: theorem
+      status: proved
+      note: 'Target T1 in dimension 4, issue #509. For a prime p, LocalUniformizationDefectOneFinitelyGeneratedFour p holds. This is the case r = 3 of T1Proof.localUniformizationDefectOneFinitelyGenerated_holds.'
