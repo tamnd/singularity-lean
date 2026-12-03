@@ -16035,3 +16035,59 @@ status:
       kind: theorem
       status: proved
       note: 'Target T4, issue #676. For each p, the named statement T4Assembly.PerturbationInClosure p holds. The proof is T4Perturbation.exists_valuation_sub_lt_of_near with e = y0. The named statement T4Assembly.RationalFieldM is not proved here, and Target T4 is not proved.'
+    - name: Singularity.T8Bookkeeping.coe_centerSubring_eq_centerLocalRing
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Bookkeeping.isRegularLocalRing_of_hasRegularCenterOn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. If a valuation has a regular center on a model, then the local ring of each chart that it contains at its center is regular.'
+    - name: Singularity.T8Bookkeeping.isRegularModel_of_forall_hasRegularCenterOn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. A model is regular if each valuation with a center on it has a regular center on it (each prime of a chart is the center of a valuation, Volume 3, Corollary 1.3.3).'
+    - name: Singularity.T8Bookkeeping.exists_forall_hasRegularCenterOn_of_finset
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C3. The induction of Volume 9, Theorem 12.4.3, Steps 2 to 5, with the problem on two models over X as the hypothesis.'
+    - name: Singularity.T8Bookkeeping.exists_isRegularModel_of_twoModels
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C3. Volume 9, Proposition 2.9.10 in each dimension, with local uniformization and the problem on two models over X as the hypotheses.'
+    - name: Singularity.T8Bookkeeping.patchFour_of_twoModelsFour
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C3. Volume 9, Proposition 2.9.10 (Theorem 12.4.3): TwoModelsFour p gives PatchFour p, with no other hypothesis.'
+    - name: Singularity.T8Bookkeeping.patchFourEmbedded_of_twoModelsFour
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Bookkeeping.ModelResolutionFour
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686. Resolution in dimension 4 for the models of Zariski: each model of a function field of transcendence degree 4 over a field of characteristic p has a regular model that is proper and birational over it. Open for each prime p.'
+    - name: Singularity.T8Bookkeeping.twoModelsFour_of_modelResolutionFour
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C4. Volume 9, Proposition 2.9.11: ModelResolutionFour p gives TwoModelsFour p, with no other hypothesis (the join of box B4).'
+    - name: Singularity.T8Bookkeeping.patchFour_of_modelResolutionFour
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Bookkeeping.modelResolutionFour_of_patchFour
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Bookkeeping.modelResolutionFour_of_twoModelsFour
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C4. TwoModelsFour p gives ModelResolutionFour p if local uniformization holds in dimension 4 (by box C3).'
+    - name: Singularity.T8Bookkeeping.modelResolutionFour_iff_twoModelsFour
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C4. ModelResolutionFour p and TwoModelsFour p are equivalent if local uniformization holds in dimension 4.'
+    - name: Singularity.T8Bookkeeping.ModelResolutionBridge
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box C6. The link from schemes to the models of Zariski: ResolutionInDim p 4 gives ModelResolutionFour p for each p. The library does not prove it.'
+    - name: Singularity.T8Bookkeeping.charZero_of_resolutionInDim
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C6. Volume 9, Remark 2.9.12: ResolutionInDim 0 4 (Hironaka, resolutionInDim_charZero in the package base) and ModelResolutionBridge give ModelResolutionFour 0, TwoModelsFour 0, PatchFour 0 and PatchFourEmbedded 0.'
