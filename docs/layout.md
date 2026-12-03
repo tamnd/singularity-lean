@@ -40,6 +40,7 @@ The script `scripts/layout.py` checks the rules 1 to 3. The CI job "style, scan 
 | `Singularity/Threefold/InseparableStep` | The reduction of a purely inseparable step to z^p + g, the order after one blowup, and the statement of Target T7 | Volume 6, Section 2.2, and Volume 9, Section 2.8 | S6 |
 | `Singularity/Alteration` | The theorem of de Jong | Volume 8 | S8 |
 | `Singularity/Alteration/NodeBlowup` | The node and the charts of its blowup | Volume 8, Chapter 2 | S8 |
+| `Singularity/Alteration/Moduli` | The moduli of stable curves as a named hypothesis | Volume 8, Section 2.2 | S8 |
 | `Singularity/Portfolio` | Results of the research notes that have no handbook number yet | Research notes | S7 |
 
 ## Planned folders

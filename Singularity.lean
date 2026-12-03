@@ -11,6 +11,7 @@ import Singularity.Algebra.RegularComponent
 import Singularity.Algebra.RegularParameter
 import Singularity.Algebra.MonomialParameter
 import Singularity.Alteration.NodeBlowup
+import Singularity.Alteration.Moduli
 import Singularity.Surface.Blowup
 import Singularity.Surface.Regular
 import Singularity.Algebra.CofinalChains
