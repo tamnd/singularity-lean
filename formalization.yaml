@@ -16855,7 +16855,7 @@ status:
     - name: Singularity.T6RankReduction.rankOneReductionInDim_holds
       kind: theorem
       status: proved
-      note: 'Target T6, issue #687, boxes B5 and A1. RankOneReductionInDim p n holds for each p and n. The axioms are propext, Classical.choice and Quot.sound. The form RankOneReductionOverField of T6Statements is not proved here.'
+      note: 'Target T6, issue #687, boxes B5 and A1. RankOneReductionInDim p n holds for each p and n. The axioms are propext, Classical.choice and Quot.sound. The form RankOneReductionOverField of T6Statements is not proved here. Box A7 proves it over each field of characteristic p from local uniformization in lower transcendence degree (T6Proof.rankOneReductionOverField_of_lt).'
     - name: Singularity.T6RankReduction.localUniformizationInDim_iff_rankOneAlgebraic
       kind: theorem
       status: proved
@@ -17979,6 +17979,54 @@ status:
       kind: theorem
       status: proved
       note: 'Target T6, issue #687, box A4. localUniformization_abhyankar (cited) gives LocalUniformizationCellPerfect p n 0. Volume 9, Chapter 13 of the handbook (the cell (4, 0) over a perfect field). The axioms are propext, Classical.choice and Quot.sound. The cited theorem is not proved.'
+    - name: Singularity.T6Proof.rankOneReductionOverField_of_lt
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A7. Volume 9, Proposition 3.43.8 of the handbook over one fixed field. Local uniformization in each transcendence degree m < n over all fields of characteristic p gives RankOneReductionOverField k n for each field k of characteristic p.'
+    - name: Singularity.T6Proof.rankOneReductionOverField_four
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A7. For a prime p, LocalUniformizationTrdegTwo and localUniformization_three (both cited) give RankOneReductionOverField k 4 for each field k of characteristic p.'
+    - name: Singularity.T6Proof.localUniformizationAlgClosedInDim_of_lt_of_cells
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A7. The form of localUniformizationAlgClosedInDim_of_cells without the hypothesis hred: local uniformization in each lower transcendence degree and the cells over the algebraically closed fields give local uniformization in transcendence degree n over the algebraically closed fields.'
+    - name: Singularity.T6Proof.localUniformizationInDim_of_lt_of_cells
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A7. The form of localUniformizationInDim_of_cells without the hypothesis hred, from T6RankReduction.rankOneReductionInDim_holds.'
+    - name: Singularity.T6Proof.localUniformizationFour_of_fourCells
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A7. The form of localUniformizationFour_of_cells without the hypothesis hred. LocalUniformizationTrdegTwo, localUniformization_three (both cited) and the four cells (4, 0), (3, 1), (2, 2) and (1, 3) over all fields of characteristic p give LocalUniformizationFour. The cells over all fields are open, so local uniformization in dimension 4 is not proved.'
+    - name: Singularity.T6Proof.localUniformizationCellAlgClosed_four_zero
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A7, the table of Volume 9, Section 13.10 of the handbook. The cell (4, 0) over an algebraically closed field of prime characteristic is proved with no hypothesis (localUniformizationCellAlgClosed_abhyankar_holds).'
+    - name: Singularity.T6Proof.localUniformizationCellAlgClosed_three_one
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A7, the table of Volume 9, Section 13.10 of the handbook. The cell (3, 1) over an algebraically closed field of prime characteristic follows from the open kernel K2 (LocalUniformizationDefectOneNotFinitelyGenerated p 3). The finitely generated part is Target T1, proved by T1Proof.localUniformizationDefectOneFinitelyGeneratedFour_holds.'
+    - name: Singularity.T6Proof.localUniformizationCellAlgClosed_two_two
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A7, the table of Volume 9, Section 13.10 of the handbook. The cell (2, 2) over an algebraically closed field follows from the cited complete case (Knaf and Kuhlmann 2009, Theorem 1.5) and the open kernel K3 for (2, 2).'
+    - name: Singularity.T6Proof.localUniformizationCellAlgClosed_one_three
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A7, the table of Volume 9, Section 13.10 of the handbook. The cell (1, 3) over an algebraically closed field follows from the cited complete case (Knaf and Kuhlmann 2009, Theorem 1.5) and the open kernel K3 for (1, 3).'
+    - name: Singularity.T6Proof.localUniformizationCellAlgClosed_of_cellTable
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A7. For a prime p, the table T6CellTableFour gives the four cells of dimension 4 over the algebraically closed fields of characteristic p, with no hypothesis for Target T1. The table has the open fields k2 and k3.'
+    - name: Singularity.T6Proof.localUniformizationAlgClosedFour_of_cellTable
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A7, Volume 9, Section 13.10 of the handbook. The table T6CellTableFour gives local uniformization in transcendence degree 4 over the algebraically closed fields of each prime characteristic. There is no hypothesis for the reduction to rank 1 or for Target T1. The table has the cited fields two, three and complete and the open fields k2 and k3 (the kernels K2 and K3), so local uniformization in dimension 4 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T6Proof.localUniformizationFour_of_cellTable
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A7, Volume 9, Section 13.10 of the handbook. The table T6CellTableFour and the open ground field statement LocalUniformizationOfAlgClosedFour give LocalUniformizationFour. The table and the ground field statement have open parts, so local uniformization in dimension 4 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.exists_quadraticTransform_chain
       kind: theorem
       status: proved
