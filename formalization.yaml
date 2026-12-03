@@ -18129,3 +18129,67 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), box A4, Volume IX, Proposition 2.8.13 of the handbook. Let k be a perfect field of characteristic p, let F/k be a function field and let nu be a valuation of F/k. The theorem of Temkin and MJ(F, nu) give local uniformization of nu. The theorem of Temkin is an explicit hypothesis.'
+    - name: Singularity.T7ClassClosure.exists_injective_valueGroup_comap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, item B1.2. The value group of the restriction of a valuation subring W to a subfield is a subgroup of the value group of W.'
+    - name: Singularity.T7ClassClosure.module_finite_valueGroup_comap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, item B1.2. If the value group of W is finitely generated, then the value group of the restriction of W to a subfield is finitely generated.'
+    - name: Singularity.T7ClassClosure.isFunctionField_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, item B1.1. A finite extension of a function field over k is a function field over k.'
+    - name: Singularity.T7ClassClosure.descent
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7, issue #685. The map of rings L to K, y to y^(p^e), when y^(p^e) is in K for each y in L.'
+    - name: Singularity.T7ClassClosure.algebraMap_descent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685. The descent map sends y to y^(p^e).'
+    - name: Singularity.T7ClassClosure.eq_comap_descent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685. The valuation subring W over V is the inverse image of V under the descent map.'
+    - name: Singularity.T7ClassClosure.isPurelyInseparable_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685. If y^(p^e) is in K for each y in L, then L/K is purely inseparable.'
+    - name: Singularity.T7ClassClosure.ringKrullDim_eq_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, item B1.1, Volume IX, Proposition 2.8.4 of the handbook. If L^(p^e) is in K and W is over V, then W and V have the same Krull dimension.'
+    - name: Singularity.T7ClassClosure.rationalRank_eq_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, item B1.2, Volume IX, Proposition 2.8.4 of the handbook. If L^(p^e) is in K and W is over V, then W and V have the same rational rank.'
+    - name: Singularity.T7ClassClosure.module_finite_valueGroup_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, item B1.2, Volume IX, Proposition 2.8.4 of the handbook. If L^(p^e) is in K, W is over V and the value group of V is finitely generated, then the value group of W is finitely generated.'
+    - name: Singularity.T7ClassClosure.surjective_algebraMap_residueField_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, item B1.1, Volume IX, Proposition 2.8.4 of the handbook. If k is algebraically closed, L^(p^e) is in K, W is over V and V has residue field k, then W has residue field k.'
+    - name: Singularity.T7ClassClosure.pow_mem_fieldRange_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685. If L = K[z] with z^p in K, then y^p is in K for each y in L.'
+    - name: Singularity.T7ClassClosure.finiteDimensional_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685. If L = K[z] with z^p in K and p is not 0, then L/K is finite.'
+    - name: Singularity.LocalUniformizationPthRootStepFinitelyGenerated
+      kind: statement
+      status: proved
+      note: 'Target T7 in cell 3, issue #685. The statement LocalUniformizationPthRootStep p (r + 1) for the valuations with a finitely generated value group of rational rank r. Proved for a prime p by T7ClassClosure.localUniformizationPthRootStep_finitelyGeneratedCorankOne.'
+    - name: Singularity.T7ClassClosure.localUniformizationPthRootStep_finitelyGeneratedCorankOne
+      kind: theorem
+      status: proved
+      note: 'Target T7 in cell 3, issue #685, item A1. For a prime p and each r, LocalUniformizationPthRootStepFinitelyGenerated p r holds. The proof applies T1Proof.localUniformizationDefectOneFinitelyGenerated_holds to the extension W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ClassClosure.localUniformizationPthRootStepFinitelyGenerated_holds
+      kind: theorem
+      status: proved
+      note: 'Target T7 in cell 3, issue #685. The same result as T7ClassClosure.localUniformizationPthRootStep_finitelyGeneratedCorankOne.'

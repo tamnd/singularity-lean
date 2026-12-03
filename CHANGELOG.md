@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove Target T7 in cell 3 (issue #685, item A1, and the part of item B1 that the step needs), in `Singularity/Valuation/T7ClassClosure.lean` (Volume 9, Lemma 2.8.2 and Proposition 2.8.4 of the handbook). Let `L/K` be a finite extension with `y ^ (p ^ e) ∈ K` for each `y ∈ L`, and let `W` be a valuation subring of `L` over `V`. Then `L` is a function field (`T7ClassClosure.isFunctionField_of_finiteDimensional`), `W` has the Krull dimension of `V` (`T7ClassClosure.ringKrullDim_eq_of_pow_mem`), residue field `k` (`T7ClassClosure.surjective_algebraMap_residueField_of_pow_mem`) and the rational rank of `V` (`T7ClassClosure.rationalRank_eq_of_pow_mem`), and a finitely generated value group of `V` gives a finitely generated value group of `W` (`T7ClassClosure.module_finite_valueGroup_of_pow_mem`). With Target T1, `T7ClassClosure.localUniformizationPthRootStep_finitelyGeneratedCorankOne` proves `LocalUniformizationPthRootStepFinitelyGenerated p r` for a prime `p`: the statement of Target T7 for a valuation with a finitely generated value group of rational rank `r` on a function field of transcendence degree `r + 1`. The axioms are `propext`, `Classical.choice` and `Quot.sound`. A general finite extension, a subfield of finite index, the index bound and the items B1.3 and B1.4 are not proved. Target T7 outside cell 3 is not proved.
+
 ## 0.8.0 - 2026-12-04
 
 ### Added

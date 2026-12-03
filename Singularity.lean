@@ -521,6 +521,7 @@ import Singularity.Valuation.T1RationalFrobenius
 import Singularity.Valuation.T2TieRational
 import Singularity.Valuation.T2TameRootChange
 import Singularity.Valuation.T1Proof
+import Singularity.Valuation.T7ClassClosure
 import Singularity.Valuation.T1PropertyM
 import Singularity.Valuation.T3Assembly
 import Singularity.Valuation.T3PrimitiveElement
