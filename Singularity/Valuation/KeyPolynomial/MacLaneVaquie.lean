@@ -2,14 +2,14 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.LimitKeyPolynomial
+import Singularity.Valuation.KeyPolynomial.LimitKeyPolynomial
 
 /-!
 # The chain of MacLane-Vaquié with limit steps
 
-This file builds the chain of MacLane-Vaquié [Vaq07] with ordinary and limit augmentations, for a valuation `ν` on `K[X]` with any value group. It continues `Singularity/Valuation/MacLaneChain.lean` (ordinary steps only), `Singularity/Valuation/LimitKeyPolynomial.lean` (one limit step) and `Singularity/Valuation/MacLaneDiscrete.lean` (the case of a discrete value group of rank 1).
+This file builds the chain of MacLane-Vaquié [Vaq07] with ordinary and limit augmentations, for a valuation `ν` on `K[X]` with any value group. It continues `Singularity/Valuation/KeyPolynomial/MacLaneChain.lean` (ordinary steps only), `Singularity/Valuation/KeyPolynomial/LimitKeyPolynomial.lean` (one limit step) and `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean` (the case of a discrete value group of rank 1).
 
-The conventions are those of `Singularity/Valuation/KeyPolynomials.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the additive notation of the handbook is `∀ f, ν f ≤ μ f` here, and the value `∞` is `0`.
+The conventions are those of `Singularity/Valuation/KeyPolynomial/Basic.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the additive notation of the handbook is `∀ f, ν f ≤ μ f` here, and the value `∞` is `0`.
 
 A step of MacLane-Vaquié towards `ν` (`MacLaneVaquieStep ν μ μ'`) is one of two kinds. An ordinary step is `μ' = [μ; φ, ν(φ)]`, where `φ` is a monic polynomial of least degree with `μ(φ) < ν(φ)` in additive notation. A limit step is `μ' = [μ_∞; φ, ν(φ)]`, where `(μᵢ)` is a continuous family of augmentations of `μ` below `ν`, and `φ` is a limit key polynomial of degree larger than the degree of the family.
 
