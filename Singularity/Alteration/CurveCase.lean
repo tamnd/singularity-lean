@@ -74,7 +74,8 @@ theorem isSncAt_maximalIdeal (hdim : ringKrullDim R ≤ 1) (h0 : maximalIdeal R 
     rw [Finset.card_eq_zero] at h
     apply h0
     rw [← hs.1, h, Finset.coe_empty, Ideal.span_empty]
-  obtain ⟨x, rfl⟩ := Finset.card_eq_one.mp (by omega)
+  have hcard : s.card = 1 := by omega
+  obtain ⟨x, rfl⟩ := Finset.card_eq_one.mp hcard
   exact ⟨{x}, hs, {x}, subset_rfl, by rw [Finset.prod_singleton, ← hs.1, Finset.coe_singleton]⟩
 
 /-- In a regular local ring of dimension at most 1, a nonzero radical ideal is the ideal of a divisor with strict normal crossings. -/
@@ -112,14 +113,14 @@ theorem isSncDivisor_vanishingIdeal {Y : Scheme.{u}} [IsIntegral Y] (hreg : IsRe
     intro h
     rw [Scheme.IdealSheafData.vanishingIdeal_ideal] at h
     have hcl := PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure (U.2.fromSpec ⁻¹' (T : Set Y))
-    rw [h, PrimeSpectrum.zeroLocus_bot,
-      (T.isClosed.preimage U.2.fromSpec.continuous).closure_eq] at hcl
+    rw [h, PrimeSpectrum.zeroLocus_bot] at hcl
+    have hTc : IsClosed (U.2.fromSpec ⁻¹' (T : Set Y)) :=
+      T.isClosed.preimage U.2.fromSpec.continuous
     have hsub : (U.1 : Set Y) ⊆ T := by
       intro x hx
       rw [← U.2.range_fromSpec] at hx
       obtain ⟨q, rfl⟩ := hx
-      have hq : q ∈ U.2.fromSpec ⁻¹' (T : Set Y) := hcl ▸ Set.mem_univ q
-      exact hq
+      exact hTc.closure_subset (Set.eq_univ_iff_forall.mp hcl.symm q)
     have hU : Dense (U.1 : Set Y) := U.1.isOpen.dense ⟨z, hzU⟩
     apply hT
     refine Set.eq_univ_of_univ_subset ?_
@@ -138,7 +139,7 @@ theorem isSncDivisor_vanishingIdeal {Y : Scheme.{u}} [IsIntegral Y] (hreg : IsRe
     intro h
     have hmem := Ideal.mem_map_of_mem (Y.presheaf.germ U.1 z hzU).hom haI
     rw [← hJdef, h, Ideal.mem_bot] at hmem
-    exact ha0 (germ_injective_of_isIntegral z hzU
+    exact ha0 (germ_injective_of_isIntegral Y z hzU
       (hmem.trans (map_zero (Y.presheaf.germ U.1 z hzU).hom).symm))
   have hle : J ≤ stalkIdeal (Scheme.IdealSheafData.vanishingIdeal T) z :=
     map_ideal_le_stalkIdeal _ U hzU
