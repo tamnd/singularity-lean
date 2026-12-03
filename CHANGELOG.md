@@ -19,6 +19,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Changed
 
+- Name the handbook items in the module docstrings of the folders `Singularity/Threefold/InseparableStep`, `Singularity/Threefold/Moh` and `Singularity/Threefold/Polyhedron` (tamnd/singularity#7, step C4). The docstrings now cite Volume 6, Theorem 2.2.4 and Corollary 2.2.5, Volume 6, Definition 3.1.1, Lemmas 3.1.4 and 3.1.10, Volume 7, Propositions 1.2.6 and 1.2.7, and Volume 7, Theorem 1.4.1 (the bound of Moh). They list the main results by declaration name, and they no longer say that the choice of a vertex weight and the Noether normalization of a complete local ring are not proved. The README rows and `docs/layout.md` follow. No declaration changes.
 - Fix the docs of `LocalUniformizationDefectOneFinitelyGenerated` and `LocalUniformizationDefectOneFinitelyGeneratedFour` (issue #687, box B10). They said that the statements are open, but `Singularity/Valuation/T1Proof.lean` (#667) proves them for a prime `p`. The doc of `RankOneReductionInDim` said only that it is not proved. It now says that box B5 of #687 proves it and that this work is in progress.
 
 ## 0.5.1 - 2026-12-03

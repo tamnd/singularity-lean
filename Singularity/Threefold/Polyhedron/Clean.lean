@@ -10,33 +10,26 @@ import Mathlib.Algebra.CharP.Algebra
 /-!
 # The characteristic polyhedron of a purely inseparable equation
 
-Let `k` be a commutative ring of exponential characteristic `p`, let `q = p ^ e`, and let `F` be a
-power series in `x = (x_i)_{i ∈ σ}`. This file computes the characteristic polyhedron of Hironaka
-for the polynomial `f = z^q + F(x)` in `z`, when `F` is clean: no monomial of `F` is a `q`-th
-power, that is, no exponent of `F` lies in `q ℕ^σ`.
+Let `k` be a commutative ring of exponential characteristic `p`, let `q = p ^ e`, and let `F` be a power series in `x = (x_i)_{i ∈ σ}`. This file computes the characteristic polyhedron of Hironaka for the polynomial `f = z^q + F(x)` in `z`, when `F` is clean: no monomial of `F` is a `q`-th power, that is, no exponent of `F` lies in `q ℕ^σ`.
 
-The reason is short. A change of coordinate `z ↦ z + φ(x)` with `φ(0) = 0` sends `f` to
-`z^q + (φ^q + F)`, because the binomial coefficients of `(z + φ)^q` in the middle vanish in
-exponential characteristic `p`. Every exponent of `φ^q` lies in `q ℕ^σ`, so the change does not
-touch the monomials of a clean `F`. The projected polyhedron can only grow, and the coordinate
-`z` already attains the characteristic polyhedron.
+The file proves Volume 7, Proposition 1.2.7 of the handbook. For these equations it gives the converse of Volume 7, Proposition 1.2.6 (3). In Volume 6, Section 3.1, it gives Lemma 3.1.10 (1) for a polynomial `F` and Lemma 3.1.10 (3).
+
+The reason is short. A change of coordinate `z ↦ z + φ(x)` with `φ(0) = 0` sends `f` to `z^q + (φ^q + F)`, because the binomial coefficients of `(z + φ)^q` in the middle vanish in exponential characteristic `p`. Every exponent of `φ^q` lies in `q ℕ^σ`, so the change does not touch the monomials of a clean `F`. The projected polyhedron can only grow, and the coordinate `z` already attains the characteristic polyhedron.
 
 ## Main results
 
 * `coeff_pow_expChar_pow_eq_zero`: the exponents of `φ^(p^e)` lie in `p^e ℕ^σ`.
-* `taylor_X_pow_add_C`: `(z + φ)^q + F = z^q + (φ^q + F)`.
+* `taylor_X_pow_add_C`: `(z + φ)^q + F = z^q + (φ^q + F)`. This is Volume 6, Lemma 3.1.10 (3), and the first claim of Volume 7, Proposition 1.2.7 (1).
 * `projPoints_X_pow_add_C`: the points of `z^n + G` are the exponents of `G` divided by `n`.
-* `charPolyhedron_X_pow_add_C_of_clean`: for clean `F`, `Δ(f; x) = Δ(f; x; z)`. This is the
-  converse direction of the vertex criterion in this special case.
-* `projPolyhedron_X_pow_add_C_coe`: for a polynomial `F`, `Δ(z^n + F; x; z) = (1/n) N(F)`.
-* `charPolyhedron_X_pow_add_C_eq_smul_newtonPolyhedron`: for a clean polynomial `F`, the
-  characteristic polyhedron of `z^q + F` is `(1/q) N(F)`.
-* `not_isSolvableVertex_of_clean`: no vertex `v ≠ 0` of `Δ(z^q + F; x; z)` is solvable.
+* `projPolyhedron_subset_taylor_of_clean`: for clean `F`, `Δ(f; x; z) ⊆ Δ(f(z + φ); x; z)`, Volume 7, Proposition 1.2.7 (1).
+* `charPolyhedron_X_pow_add_C_of_clean`: for clean `F`, `Δ(f; x) = Δ(f; x; z)`, Volume 7, Proposition 1.2.7 (2). This is the converse direction of the vertex criterion in this special case.
+* `projPolyhedron_X_pow_add_C_coe`: for a polynomial `F`, `Δ(z^n + F; x; z) = (1/n) N(F)`. This is Volume 6, Lemma 3.1.10 (1), for a polynomial.
+* `charPolyhedron_X_pow_add_C_eq_smul_newtonPolyhedron`: for a clean polynomial `F`, the characteristic polyhedron of `z^q + F` is `(1/q) N(F)`, Volume 7, Proposition 1.2.7 (4).
+* `not_isSolvableVertex_of_clean`: no vertex `v ≠ 0` of `Δ(z^q + F; x; z)` is solvable, Volume 7, Proposition 1.2.7 (3).
 
 ## References
 
-* [Hir67] H. Hironaka, *Characteristic polyhedra of singularities*, J. Math. Kyoto Univ. 7
-  (1967), 251-293.
+* [Hir67] H. Hironaka, *Characteristic polyhedra of singularities*, J. Math. Kyoto Univ. 7 (1967), 251-293.
 -/
 
 open Polynomial Pointwise

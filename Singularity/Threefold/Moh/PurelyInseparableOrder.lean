@@ -10,24 +10,20 @@ import Mathlib.Algebra.CharP.Lemmas
 /-!
 # The equations `z^p + g`: derivative, translation and order
 
-This file proves Volume 6, Lemma 2.3.2 of the handbook in part. It proves the algebraic core of
-the lemma, for polynomials over a commutative ring `R` of prime characteristic `p`, in variables
-indexed by a type `σ` with a distinguished variable `z : σ`. Let `h = z^p + G`, where `G` does not
-involve `z`.
+This file proves the algebraic part of Volume 6, Lemma 2.3.2 of the handbook (Section 2.3, the equations `z^p + g(x, y, w)`). It works with polynomials over a commutative ring `R` of prime characteristic `p`, in variables indexed by a type `σ` with a distinguished variable `z : σ`. Let `h = z^p + G`, where `G` does not involve `z`.
 
-* `pderiv_X_pow_add_self`: `∂h/∂z = 0`.
-* `pderiv_X_pow_add`: `∂h/∂x_i = ∂G/∂x_i` for each variable `x_i`.
-* `shift_X_pow_add`: the translate of `h` by a point `a` is `z^p + (G(x + a) + a_z^p)`. This uses
-  `(z + c)^p = z^p + c^p`.
-* `notMem_vars_shift_add_C`: the second summand `G(x + a) + a_z^p` does not involve `z`.
-* `ord_X_pow_add_of_notMem_vars`: the order of `z^p + G` is `min(p, ord G)`.
-* `ord_shift_X_pow_add`, `ord_shift_X_pow_add_le`, `le_ord_shift_X_pow_add_iff`: the order of `h`
-  at the point `a` is `min(p, ord (G(x + a) + a_z^p))`. So it is at most `p`, and it equals `p`
-  if and only if `G(x + a) + a_z^p` has order at least `p`.
+## Main results
 
-Not proved here: the identification of the order at a point with the multiplicity of the
-hypersurface (Section 1.2), and the Jacobian criterion that gives the first claim of the lemma on
-the singular locus. The file proves only the derivative identities that feed into that criterion.
+* `Singularity.PurelyInseparableEquation.pderiv_X_pow_add_self`: `∂h/∂z = 0`.
+* `Singularity.PurelyInseparableEquation.pderiv_X_pow_add`: `∂h/∂x_i = ∂G/∂x_i` for each variable `x_i`.
+* `Singularity.PurelyInseparableEquation.shift_X_pow_add`: the translate of `h` by a point `a` is `z^p + (G(x + a) + a_z^p)`. This uses `(z + c)^p = z^p + c^p`.
+* `Singularity.PurelyInseparableEquation.notMem_vars_shift_add_C`: the second summand `G(x + a) + a_z^p` does not involve `z`.
+* `Singularity.PurelyInseparableEquation.ord_X_pow_add_of_notMem_vars`: the order of `z^p + G` is `min(p, ord G)`.
+* `Singularity.PurelyInseparableEquation.ord_shift_X_pow_add`, `Singularity.PurelyInseparableEquation.ord_shift_X_pow_add_le`, `Singularity.PurelyInseparableEquation.le_ord_shift_X_pow_add_iff`, `Singularity.PurelyInseparableEquation.ord_shift_X_pow_add_eq_iff`: the order of `h` at the point `a` is `min(p, ord (G(x + a) + a_z^p))`. So it is at most `p`, and it equals `p` if and only if `G(x + a) + a_z^p` has order at least `p`.
+
+## What is not proved
+
+The file does not identify the order at a point with the multiplicity of the hypersurface (Volume 6, Section 1.2). It does not prove the Jacobian criterion, which gives the first claim of Lemma 2.3.2 on the singular locus. The file proves only the derivative identities that this criterion uses.
 -/
 
 open MvPolynomial

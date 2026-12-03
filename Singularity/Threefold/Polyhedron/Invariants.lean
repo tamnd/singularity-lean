@@ -10,60 +10,33 @@ import Mathlib.Algebra.CharP.Lemmas
 /-!
 # Initial forms and the invariants delta and epsilon of Cossart and Piltant
 
-This file proves parts of Volume 6 of the handbook. The setting is the one of
-`Singularity.Threefold.Polyhedron.Basic`. Here `f` is a polynomial of degree `m` in `z`
-over `k[[x_i : i ∈ σ]]`, and `Δ(f; x; z)` is `projPolyhedron f`.
+This file proves parts of Volume 6 of the handbook: Definition 3.1.3 of Section 3.1, Definitions 3.2.1 and 3.2.3 and Proposition 3.2.2 of Section 3.2, and the computations of Example 1.2.7 and Example 4.1.1. The setting is the one of `Singularity.Threefold.Polyhedron.Basic`. Here `f` is a polynomial of degree `m` in `z` over `k[[x_i : i ∈ σ]]`, and `Δ(f; x; z)` is `projPolyhedron f`.
 
 ## Main definitions and results
 
 * `weightPart`: the part `[g]_c` of a power series `g` of `w`-weight exactly `c`.
-* `weightPart_mul`: the product rule `[g g']_(c + d) = [g]_c [g']_d` for `c ≤ μ_w(g)` and
-  `d ≤ μ_w(g')`.
+* `weightPart_mul`: the product rule `[g g']_(c + d) = [g]_c [g']_d` for `c ≤ μ_w(g)` and `d ≤ μ_w(g')`.
 * `polyDelta`: the number `δ_w(f) = inf {|x|_w : x ∈ Δ(f; x; z)}`.
 * `weightInitialForm`: the initial form `in_w f` of Volume 6, Definition 3.1.3.
 * `initialFormAt_isHomogeneous`: `in_w f` is homogeneous of degree `m δ` if `z` has degree `δ`.
-* `coeff_weightInitialForm_of_isUniqueMinimizer`: if `v` is the only point of `Δ(f; x; z)` where
-  `|·|_w` is minimal, then `in_w f = z^m + ∑_i c_i x^(i v) z^(m-i)`. So `in_w f` does not depend
-  on `w`, and it is the initial polynomial `vertexPoly f v` of the repository.
-* `isSolvableVertex_iff_weightInitialForm`: the vertex `v` is solvable in the sense of the
-  repository if and only if `in_w f = (z + c x^v)^m`, as in Definition 3.1.3.
-* `IsMinimalCoord`, `charDelta`: minimal coordinates and the invariant `δ(x)` of
-  Definition 3.2.1. The lemmas `charDelta_eq_polyDelta` and `charDelta_taylor` give the formula
-  of Definition 3.2.1 and the independence of the choice of `z`.
-* `isGreatest_polyDelta_taylor`: Proposition 3.2.2 (1), the maximum formula over the
-  translations `z ↦ z + φ`.
-* `polyDelta_pos_iff_of_isMinimalCoord`: the algebraic core of Proposition 3.2.2 (2). For minimal
-  coordinates, `δ(x) > 0` if and only if `h mod m_S` is `(z + c)^m` for some `c ∈ k`.
-* `one_le_polyDelta_iff_order`: the algebraic core of Proposition 3.2.2 (3). We have `δ ≥ 1` if
-  and only if each monomial `x^a z^d` of `h` has `|a| + d ≥ m`.
+* `coeff_weightInitialForm_of_isUniqueMinimizer`: if `v` is the only point of `Δ(f; x; z)` where `|·|_w` is minimal, then `in_w f = z^m + ∑_i c_i x^(i v) z^(m-i)`. So `in_w f` does not depend on `w`, and it is the initial polynomial `vertexPoly f v` of the repository.
+* `isSolvableVertex_iff_weightInitialForm`: the vertex `v` is solvable in the sense of the repository if and only if `in_w f = (z + c x^v)^m`, as in Definition 3.1.3.
+* `IsMinimalCoord`, `charDelta`: minimal coordinates and the invariant `δ(x)` of Definition 3.2.1. The lemmas `charDelta_eq_polyDelta` and `charDelta_taylor` give the formula of Definition 3.2.1 and the independence of the choice of `z`.
+* `isGreatest_polyDelta_taylor`: Proposition 3.2.2 (1), the maximum formula over the translations `z ↦ z + φ`.
+* `polyDelta_pos_iff_of_isMinimalCoord`: the algebraic core of Proposition 3.2.2 (2). For minimal coordinates, `δ(x) > 0` if and only if `h mod m_S` is `(z + c)^m` for some `c ∈ k`.
+* `one_le_polyDelta_iff_order`: the algebraic core of Proposition 3.2.2 (3). We have `δ ≥ 1` if and only if each monomial `x^a z^d` of `h` has `|a| + d ≥ m`.
 * `divisorDelta`, `residualEpsilon`, `residualEpsilon_nonneg`: Definition 3.2.3 and `ε(x) ≥ 0`.
-* `ex411_*`: Example 4.1.1. The coordinates are minimal, and `δ = (p + 1)/p`, `d_1 = d_2 = 0`,
-  `ε = p + 1`, and the initial form is `U_1^p U_3` with `∂/∂U_3 ≠ 0`. The first blowup is a ring
-  identity, and at the new point `δ = (p + 2)/p`, `d_1 = 0`, `d_2 = 1/p`, `ε = p + 1`, with the
-  initial form `U_1^p U_2 U_3`.
-* `ex127_*`: Example 1.2.7. The partial derivatives of `h = z^2 + x^3 + y^3 + w^3`, and its
-  singular points (all partial derivatives and `h` vanish) when `2, 3 ≠ 0`, in characteristic 3,
-  and in characteristic 2. In characteristic 3, `h = z^2 + (x + y + w)^3`, and `h` does not change
-  under a translation by a point of the plane `x + y + w = 0`.
+* `ex411_*`: Example 4.1.1. The coordinates are minimal, and `δ = (p + 1)/p`, `d_1 = d_2 = 0`, `ε = p + 1`, and the initial form is `U_1^p U_3` with `∂/∂U_3 ≠ 0`. The first blowup is a ring identity, and at the new point `δ = (p + 2)/p`, `d_1 = 0`, `d_2 = 1/p`, `ε = p + 1`, with the initial form `U_1^p U_2 U_3`.
+* `ex127_*`: Example 1.2.7. The partial derivatives of `h = z^2 + x^3 + y^3 + w^3`, and its singular points (all partial derivatives and `h` vanish) when `2, 3 ≠ 0`, in characteristic 3, and in characteristic 2. In characteristic 3, `h = z^2 + (x + y + w)^3`, and `h` does not change under a translation by a point of the plane `x + y + w = 0`.
 
 ## What is not proved
 
-* Definition 3.1.3: the existence of a weight `w` for which a given vertex is the only minimum
-  point is not proved. It is a hypothesis of the vertex results.
-* Definition 3.2.1 and Proposition 3.2.2: the existence of minimal coordinates (the theorem of
-  Hironaka) is not proved. The independence of the regular system of parameters `u` is not
-  proved. The translation between the fiber `η⁻¹(m_S)` and the polynomial `h mod m_S`, and
-  between the multiplicity at `(m_S, z)` and the monomials of `h`, is not formalized. Only the
-  statements about `δ` and the coefficients are proved.
-* Definition 3.2.3: the identification of `d_j` with `δ` at the generic point of a component of
-  the divisor is not proved.
-* Example 4.1.1: the invariant `ω` is not defined here. We prove only the facts on the initial
-  form and its derivative that give `ω`. The locus of multiplicity `p`, the arc, and the formula
-  for `h_r` with `r ≥ 2` are not formalized.
-* Corollary 4.3.2 is not formalized. It rests on Theorem 3.2.6, which has no proof in the
-  handbook or in Lean.
-* Example 1.2.7: the Jacobian criterion and the resolution by the coefficient ideal are not
-  formalized. Singular points are defined by the vanishing of `h` and of its partial derivatives.
+* Definition 3.1.3: the existence of a weight `w` for which a given vertex is the only minimum point is a hypothesis of the vertex results of this file. The file `Singularity.Threefold.Polyhedron.VertexWeight` proves it (`Singularity.exists_pos_isUniqueMinimizer_of_mem_extremePoints_projPolyhedron`).
+* Definition 3.2.1 and Proposition 3.2.2: the existence of minimal coordinates (the theorem of Hironaka) is not proved. The independence of the regular system of parameters `u` is not proved. The translation between the fiber `η⁻¹(m_S)` and the polynomial `h mod m_S`, and between the multiplicity at `(m_S, z)` and the monomials of `h`, is not formalized. Only the statements about `δ` and the coefficients are proved.
+* Definition 3.2.3: the identification of `d_j` with `δ` at the generic point of a component of the divisor is not proved.
+* Example 4.1.1: the invariant `ω` is not defined here. The file `Singularity.Threefold.Polyhedron.CossartPiltantOmega` defines it for polynomials (`Singularity.cpOmega`). We prove only the facts on the initial form and its derivative that give `ω`. The locus of multiplicity `p`, the arc, and the formula for `h_r` with `r ≥ 2` are not formalized.
+* Corollary 4.3.2 is not formalized. It rests on Theorem 3.2.6, which has no proof in the handbook or in Lean.
+* Example 1.2.7: the Jacobian criterion and the resolution by the coefficient ideal are not formalized. Singular points are defined by the vanishing of `h` and of its partial derivatives.
 -/
 
 open Polynomial Pointwise
