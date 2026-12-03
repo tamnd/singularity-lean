@@ -12,7 +12,7 @@ import Singularity.Algebra.RegularParameter
 import Singularity.Algebra.MonomialParameter
 import Singularity.Alteration.NodeBlowup
 import Singularity.Surface.Blowup
-import Singularity.Algebra.SurfaceRegularExamples
+import Singularity.Surface.Regular
 import Singularity.Algebra.CofinalChains
 import Singularity.Algebra.FrobeniusLocalization
 import Singularity.Algebra.FrobeniusBasis
@@ -396,9 +396,6 @@ import Singularity.Algebra.Completion
 import Singularity.Algebra.Hensel
 import Singularity.Algebra.Equicharacteristic
 import Singularity.Algebra.HypersurfaceHeight
-import Singularity.Algebra.SurfacePointRegular
-import Singularity.Algebra.RationalPointRegular
-import Singularity.Algebra.AnSurfaceRegular
 import Singularity.Algebra.CohenMap
 import Singularity.Algebra.CohenQuotient
 import Singularity.Algebra.CohenRegular
