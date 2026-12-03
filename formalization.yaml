@@ -18217,6 +18217,98 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, box A4. T0KernelsFour gives the core problem P1 in dimension 4 for each prime p.'
+    - name: Singularity.T0DefectOne.hasLocalUniformization_of_finite
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B3. For a prime p, a valuation of the cell (r, 1) over an algebraically closed field of characteristic p with a finitely generated value group has local uniformization. This is Target T1 (T1Proof.localUniformizationDefectOneFinitelyGenerated_holds), with no other hypothesis.'
+    - name: Singularity.T0DefectOne.localUniformizationCellAlgClosed_defectOne_of_notFinitelyGenerated
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B4. For a prime p, kernel K2 (LocalUniformizationDefectOneNotFinitelyGenerated p r) gives the cell (r, 1) over the algebraically closed fields of characteristic p, with Target T1 for the finitely generated part.'
+    - name: Singularity.T0DefectOne.localUniformizationCellAlgClosed_defectOne_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B4. Volume 9, Proposition 14.4.4 of the handbook. For a prime p, the cell (r, 1) over the algebraically closed fields holds if and only if kernel K2 holds.'
+    - name: Singularity.T0DefectOne.localUniformizationWildCorankOne_of_cellAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B4. The cell (r, 1) over the algebraically closed fields gives Target T3 (LocalUniformizationWildCorankOne p r).'
+    - name: Singularity.T0DefectOne.localUniformizationWildCorankOne_of_notFinitelyGenerated
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B4. Kernel K2 gives Target T3: a wild value group is not finitely generated (T3Assembly.not_finite_of_wild), so Target T3 is a part of kernel K2.'
+    - name: Singularity.T0DefectOne.localUniformizationCellAlgClosed_defectOne_of_wild
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B4. For a prime p, Target T3 gives the cell (r, 1) over the algebraically closed fields, with Target T2 (T2Proof.localUniformizationTameCorankOne_holds) for the tame part.'
+    - name: Singularity.T0DefectOne.localUniformizationCellAlgClosed_defectOne_iff_wild
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B4. For a prime p, the cell (r, 1) over the algebraically closed fields holds if and only if Target T3 holds.'
+    - name: Singularity.T0DefectOne.localUniformizationDefectOneNotFinitelyGenerated_iff_wild
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B4. For a prime p, kernel K2 holds if and only if Target T3 holds. The open part of kernel K2 is Target T3.'
+    - name: Singularity.T0GroundField.rankOneReductionOverField_four
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. Volume 9, Proposition 3.43.8 of the handbook. For a prime p and a field k of characteristic p, LocalUniformizationTrdegTwo and localUniformization_three give RankOneReductionOverField k 4 (arrow (a) of Target T6 over a fixed field), by T6RankReduction.hasLocalUniformization_of_ringKrullDim_eq_one_imp.'
+    - name: Singularity.T0GroundField.localUniformizationCellAlgClosed_four_of_kernels
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B4. For a prime p, Target T3 for r = 3 and the cells (2, 2) and (1, 3) over the algebraically closed fields give each cell (r, 4 - r) with 1 <= r over them. The cell (4, 0) is localUniformizationCellAlgClosed_abhyankar_holds.'
+    - name: Singularity.T0GroundField.localUniformizationAlgClosedInDim_four_of_kernels
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. The cited theorems in transcendence degree 2 and 3, Target T3 for r = 3 and the cells (2, 2) and (1, 3) over the algebraically closed fields give LocalUniformizationAlgClosedInDim p 4.'
+    - name: Singularity.T0GroundField.localUniformizationInDim_iff_algClosed_and_ground
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B5. Volume 9, Proposition 14.5.4 of the handbook. LocalUniformizationInDim p n holds if and only if LocalUniformizationAlgClosedInDim p n and the change of the ground field in transcendence degree n hold.'
+    - name: Singularity.T0GroundField.localUniformizationCell_of_algClosedInDim_of_ground
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B5. For r + s = n, local uniformization in transcendence degree n over the algebraically closed fields, with the change of the ground field, gives the cell (r, s) over each field of characteristic p.'
+    - name: Singularity.T0GroundField.localUniformizationCell_four_of_kernels
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B5. The hypotheses of localUniformizationAlgClosedInDim_four_of_kernels with kernel G (LocalUniformizationOfAlgClosedFour, Target T6 item C3) give each cell (r, s) with r + s = 4 over each field of characteristic p.'
+    - name: Singularity.T0GroundField.T0KernelsFourSharp
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702, boxes B3 to B5. The hypotheses of T0KernelsFour with the parts proved on main taken out. Fields: twoDim, LocalUniformizationTrdegTwo (cited, Lipman); threeDim, localUniformization_three (cited, Cossart and Piltant); k2, LocalUniformizationWildCorankOne p 3, Target T3, the wild part of kernel K2 (open, issue #673); cell22 and cell13, LocalUniformizationCellAlgClosed p 2 2 and p 1 3 (open, kernel K3); ground, LocalUniformizationOfAlgClosedFour (open, kernel G, issue #687 item C3); patch, resolution_of_localUniformization_four (open, kernel P, issue #686). The reduction to rank 1 (rankOneReductionOverField_four), the cell (4, 0) and the parts of Targets T1 and T2 are proved, so they are not fields. This is a structure in Prop, not an axiom.'
+    - name: Singularity.T0GroundField.T0KernelsFourSharp.localUniformizationAlgClosedFour
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0KernelsFourSharp gives LocalUniformizationAlgClosedInDim p 4 for each prime p.'
+    - name: Singularity.T0GroundField.T0KernelsFourSharp.localUniformizationFour
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0KernelsFourSharp gives LocalUniformizationFour, with kernel G.'
+    - name: Singularity.T0GroundField.T0KernelsFourSharp.cell
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B5. T0KernelsFourSharp gives each cell (r, s) with r + s = 4 over each field of characteristic p, for each prime p.'
+    - name: Singularity.T0GroundField.T0KernelsFourSharp.toKernelsFour
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0KernelsFourSharp gives T0KernelsFour.'
+    - name: Singularity.T0GroundField.T0KernelsFourSharp.of_kernelsFour
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0KernelsFour gives T0KernelsFourSharp.'
+    - name: Singularity.T0GroundField.T0KernelsFourSharp.of_cellTable
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. The table T6CellTableFour of Target T6, with kernel G and the patching statement, gives T0KernelsFourSharp. Arrow (a) is not a hypothesis.'
+    - name: Singularity.T0GroundField.t0KernelsFourSharp_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0KernelsFourSharp holds if and only if T0KernelsFour holds.'
+    - name: Singularity.T0GroundField.resolutionDimFourCharP_of_sharpKernels
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0KernelsFourSharp gives ResolutionDimFourCharP. The axioms are propext, Classical.choice and Quot.sound. The fields k2, cell22, cell13, ground and patch are open, so T0 with no hypothesis is not proved.'
     - name: Singularity.T9Assembly.TaylorBound
       kind: statement
       status: proved
