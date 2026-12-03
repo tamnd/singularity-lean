@@ -18491,6 +18491,54 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b. With the theorem of Nagata, a weak principalization of F over U that is an isomorphism outside Z gives the conclusion of WeakPrincipalizationFourModel over X.'
+    - name: Singularity.T8SchemeCharts.chart
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The chart of a nonempty open set U of an integral scheme X: the image of the sections over U in the function field K.'
+    - name: Singularity.T8SchemeCharts.isAffineModel_chart
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The chart of an affine open set of an integral scheme locally of finite type over k is finitely generated over k, with fraction field K.'
+    - name: Singularity.T8SchemeCharts.stalkSubalgebra_chartι
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The local ring in K of the point of a prime P of the chart of an affine open set is the localization of the chart at P.'
+    - name: Singularity.T8SchemeCharts.chartι_center_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If X is separated over k, then the centers of a valuation ring on two charts are one point of X.'
+    - name: Singularity.T8SchemeCharts.stalkSubalgebra_injective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If X is separated over k, then a point of X is determined by its local ring in K (Volume 9, Proposition 12.2.15, part 2).'
+    - name: Singularity.T8SchemeCharts.schemeModel
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The charts of the nonempty members of a set of open sets of X.'
+    - name: Singularity.T8SchemeCharts.isModel_schemeModel_of_isFiniteAffineCover
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The charts of a finite cover of a variety by affine open sets form a Zariski model (Volume 9, Proposition 12.2.15, part 1, and Proposition 12.14.3, part 3).'
+    - name: Singularity.T8SchemeCharts.exists_isModel_schemeModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. An integral scheme that is locally of finite type, quasi-compact and separated over k has a Zariski model made of the charts of a finite affine cover.'
+    - name: Singularity.T8SchemeCharts.localRings_schemeModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The local rings of the model of a finite affine cover are the local rings of the points of X (Volume 9, Proposition 12.2.15, part 2).'
+    - name: Singularity.T8SchemeCharts.isRegularModel_schemeModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If X is regular, then the model of a finite affine cover is regular.'
+    - name: Singularity.T8SchemeCharts.isNormalModel_schemeModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If X is normal, then the model of a finite affine cover is normal (Volume 9, Proposition 12.2.15, part 4).'
+    - name: Singularity.T8SchemeCharts.isCompleteModel_schemeModel_of_isProper
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If X is proper over k, then the model of a finite affine cover is complete (Volume 9, Proposition 12.2.15, part 3).'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
