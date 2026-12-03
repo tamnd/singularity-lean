@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.8.6 - 2026-12-04
+
 ### Added
 
 - Prove Corollaries P' and P'' of the plan of Target T5 (milestone S13, issue #678, Volume 9, Theorem 3.47.2, Theorem 3.58.7 and Theorem 3.59.14 of the handbook), in `Singularity/Valuation/T5ExchangeBase.lean`. `T5ExchangeBase.exchangeBasePropertyM_holds` proves `T5Assembly.ExchangeBasePropertyM p` for each $p$: for an exchange pair $(u, v)$, the field $k(x, u, v)$ has the property M, and so does $k(x, u, v_0)$ if $v = \iota v_0$. The proof uses Target T4 if the good element is dense, and Theorem 3.47.2 with Target T9 if its approximation type is transcendental. The second level exchange is still open.
