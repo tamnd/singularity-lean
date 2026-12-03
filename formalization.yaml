@@ -15280,3 +15280,15 @@ status:
       kind: theorem
       status: proved
       note: 'Target T6, issue #687, box B0. The hypotheses of localUniformizationAlgClosedFour_of_cellTable_of_arrows and the open ground field statement LocalUniformizationOfAlgClosedFour give LocalUniformizationFour. Local uniformization in dimension 4 is not proved.'
+    - name: Singularity.Algebra.exists_quadraticTransform_chain
+      kind: theorem
+      status: proved
+      note: 'Target T8, box D2 of issue #686, Volume IX, Theorem 12.5.4 of the handbook. Let A <= T be local subrings of a field K that are regular local rings of dimension 2, with K the fraction field of A. Then T is reached from A by a finite sequence of quadratic transforms (Relation.ReflTransGen IsQuadraticTransform A T). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_isQuadraticTransform_of_ne
+      kind: theorem
+      status: proved
+      note: 'Target T8, box D2 of issue #686, Volume IX, Lemma 12.5.3 of the handbook. If A is not T, then a quadratic transform B of A in the direction of T is a regular local ring of dimension 2 that T dominates.'
+    - name: Singularity.Algebra.uniqueFactorizationMonoid_of_ringKrullDim_eq_two
+      kind: theorem
+      status: proved
+      note: 'A regular local ring of dimension 2 is a unique factorization domain. Part of the work on Target T8.'
