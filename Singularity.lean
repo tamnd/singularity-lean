@@ -591,6 +591,7 @@ import Singularity.Valuation.T8FundamentalLocus
 import Singularity.Valuation.T8TwoModelsSurface
 import Singularity.Valuation.T8Example
 import Singularity.Valuation.T8PrincipalGenerator
+import Singularity.Valuation.T8ModelScheme
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction

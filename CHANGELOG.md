@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the affine part of the dictionary between models and schemes, a step of box S5b of Target T8 of the milestone S16 (issue #686), in `Singularity/Valuation/T8ModelScheme.lean`. Let $A \subseteq V$ be a chart. The stalk of $\operatorname{Spec} A$ at the center of $V$ is isomorphic to the local ring of $A$ at the center (`Singularity.T8ModelScheme.isLocalization_centerLocalSubalgebra`, `Singularity.T8ModelScheme.stalkCenterEquivCenterLocalSubalgebra`), so one is regular if and only if the other is (`Singularity.T8ModelScheme.isRegularLocalRing_stalk_centerPoint_iff`). Each point of $\operatorname{Spec} A$ is a center (`Singularity.T8ModelScheme.exists_centerPoint_eq`), so $\operatorname{Spec} A$ is regular if and only if each center local ring of $A$ is regular (`Singularity.T8ModelScheme.isRegularScheme_spec_iff_forall_valuation`). If $A$ is finitely generated over $k$, then $\operatorname{Spec} A$ is a variety over $k$ (`Singularity.T8ModelScheme.isVariety_structureMorphism`).
+
 ## 0.7.5 - 2026-12-04
 
 ### Added

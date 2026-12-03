@@ -17019,6 +17019,30 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b. A finite set F in a chart A generates a principal ideal at the center of V if and only if the ideal F A_P of the local ring at the center is invertible.'
+    - name: Singularity.T8ModelScheme.isLocalization_centerLocalSubalgebra
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The local ring of a chart A at the center of a valuation V that contains A, as a subalgebra of K, is the localization of A at the center m_V ∩ A.'
+    - name: Singularity.T8ModelScheme.stalkCenterEquivCenterLocalSubalgebra
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The stalk of Spec A at the center of V is isomorphic to the local ring of A at the center of V, the ring of fractions a / s in K with s a unit of V.'
+    - name: Singularity.T8ModelScheme.isRegularLocalRing_stalk_centerPoint_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The stalk of Spec A at the center of V is a regular local ring if and only if the localization of A at the center is a regular local ring.'
+    - name: Singularity.T8ModelScheme.exists_centerPoint_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Each point of Spec A is the center of a valuation subring of K that contains A.'
+    - name: Singularity.T8ModelScheme.isRegularScheme_spec_iff_forall_valuation
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Spec A is a regular scheme if and only if the local ring of A at the center of each valuation that contains A is regular.'
+    - name: Singularity.T8ModelScheme.isVariety_structureMorphism
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If A is finitely generated over k, then Spec A is a variety over k: it is reduced, and Spec A to Spec k is locally of finite type, quasi-compact and separated.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
