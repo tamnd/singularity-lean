@@ -56,7 +56,7 @@ The proof of E7 follows the proof of Theorem P. The value group is archimedean, 
 
 ## What is not proved
 
-* `PerturbationSeparable` (Step 2 of the proof of Lemma P4) is not proved. The proof in the handbook extends the Hasse derivative `∂^[1]` from `B(η)` to the completion, with the bound of E2, and this is not in Lean. So E5 and E7 are proved from this named statement only.
+* `PerturbationSeparable` (Step 2 of the proof of Lemma P4) is not proved in this file. The file `Singularity/Valuation/T5PerturbSeparable.lean` proves it (`Singularity.T5PerturbSeparable.perturbationSeparable_holds`), so E5 and E7 hold with no hypothesis there.
 * E1 and E2 are proved for polynomials `G ∈ B[X]`. The Taylor map on the field `B(η)` and the bound of E2 for rational functions are not formalized. The proofs of E4, E5 and E7 do not use them.
 * E3 is stated for a pseudo Cauchy sequence indexed by `ℕ`, as in `Singularity.IsPseudoCauchySeq`.
 
@@ -614,7 +614,7 @@ end Relative
 
 /-- **The separability of `η` over `K(η')`** (Step 2 of the proof of Lemma P4 of the handbook). Let `Ω` be algebraically closed with an archimedean value group, let `w(y) ≤ w(η - a)` for each `a` algebraic over `K`, let `w(η' - η) < w(y)` and let `η' ∈ K(η)^h`. Then `η` is separable over `K(η')`.
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean. The proof in the handbook extends the Hasse derivative `∂^[1]` of `K(η)` to `K(η)^h` with the bound of Lemma P2, and uses `∂^[1](η') ≠ 0`. -/
+This is a definition of a proposition, not an axiom. It is proved in `Singularity.T5PerturbSeparable.perturbationSeparable_holds`. -/
 def PerturbationSeparable : Prop :=
   ∀ (K Ω : Type u) [Field K] [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] (W : ValuationSubring Ω),
     (∀ e y : Ω, W.valuation e < 1 → y ≠ 0 → ∃ n : ℕ, W.valuation e ^ n < W.valuation y) →

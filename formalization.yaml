@@ -12777,11 +12777,11 @@ status:
     - name: Singularity.T5AssemblyDischarged.descentByPerturbation_of_perturbationSeparable
       kind: theorem
       status: proved
-      note: 'Box E7 of the plan of Target T5. The named statement T5Perturb.PerturbationSeparable (Step 2 of the proof of Lemma P4) gives T5Assembly.DescentByPerturbation. PerturbationSeparable is not proved.'
+      note: 'Box E7 of the plan of Target T5. The named statement T5Perturb.PerturbationSeparable (Step 2 of the proof of Lemma P4) gives T5Assembly.DescentByPerturbation. PerturbationSeparable is proved as T5PerturbSeparable.perturbationSeparable_holds.'
     - name: Singularity.T5AssemblyDischarged.T5DescentOpenHypotheses
       kind: statement
       status: open
-      note: 'The open hypotheses of the descent of Target T5: Volume IX, Theorem 3.47.2, part 3 of the handbook (Singularity.T4Assembly.RationalFieldM), box C1, T5Perturb.PerturbationSeparable and Corollaries P prime and P double prime. Target T9 and Proposition 3.45.10 are proved, so they are not in the list. Not proved.'
+      note: 'The open hypotheses of the descent of Target T5: Volume IX, Theorem 3.47.2, part 3 of the handbook (Singularity.T4Assembly.RationalFieldM), box C1, T5Perturb.PerturbationSeparable and Corollaries P prime and P double prime. Target T9 and Proposition 3.45.10 are proved, so they are not in the list. T5Perturb.PerturbationSeparable is proved (T5PerturbSeparable.perturbationSeparable_holds), but it is still a field of this structure. Not proved.'
     - name: Singularity.T5AssemblyDischarged.T5OpenHypotheses
       kind: statement
       status: open
@@ -18495,12 +18495,12 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Level 6, box E5, Lemma P4 of Section 9.4 of the handbook, with an archimedean value group. If v(eta'' - eta) > v(y), eta'' is in h(B(eta)) and eta is separable over B(eta''), then h(B(eta'')) = h(B(eta)).'
     - name: Singularity.T5Perturb.PerturbationSeparable
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Level 6, Step 2 of the proof of Lemma P4 of Section 9.4 of the handbook. Under the hypotheses of Lemma P4, eta is separable over B(eta''). A named statement, not an axiom. The proof in the handbook extends the Hasse derivative D^1 to h(B(eta)) with the bound of Lemma P2, and this is not in Lean.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, Step 2 of the proof of Lemma P4 of Section 9.4 of the handbook. Under the hypotheses of Lemma P4, eta is separable over B(eta''). A definition of a proposition, not an axiom. Proved as T5PerturbSeparable.perturbationSeparable_holds (box E7), with the bound of Lemma P2 for one derivative on polynomials and a degree count over B(eta^p, eta''^p).'
     - name: Singularity.T5Perturb.RelativePerturbation
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Level 6, box E5, Lemma P4 of Section 9.4 of the handbook, the relative form of Volume 9, Theorem 3.52.6. If v(eta'' - eta) is more than the distance of eta from the algebraic closure of B and eta'' is in h(B(eta)), then h(B(eta'')) = h(B(eta)). A named statement. It follows from PerturbationSeparable.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E5, Lemma P4 of Section 9.4 of the handbook, the relative form of Volume 9, Theorem 3.52.6. If v(eta'' - eta) is more than the distance of eta from the algebraic closure of B and eta'' is in h(B(eta)), then h(B(eta'')) = h(B(eta)). A named statement. Proved as T5PerturbSeparable.relativePerturbation_holds.'
     - name: Singularity.T5Perturb.relativePerturbation_of_perturbationSeparable
       kind: theorem
       status: proved
@@ -18511,8 +18511,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Level 6, box E6, Lemma P5 of Section 9.4 of the handbook. The property M is invariant under a k-isomorphism of fields that maps one valuation ring onto the other.'
     - name: Singularity.T5Perturb.DescentByPerturbation
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7, Theorem P of Section 9.4 of the handbook. Let F be a function field over k with a valuation of rank 1, let B be a subfield of F over k, let eta be in F^h with F in h(B(eta)), and let the distance of eta from the algebraic closure of B be finite. If B(eta) has the property M, then F has the property M. A named statement. It follows from PerturbationSeparable.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7, Theorem P of Section 9.4 of the handbook. Let F be a function field over k with a valuation of rank 1, let B be a subfield of F over k, let eta be in F^h with F in h(B(eta)), and let the distance of eta from the algebraic closure of B be finite. If B(eta) has the property M, then F has the property M. A named statement. Proved as T5PerturbSeparable.descentByPerturbation_holds.'
     - name: Singularity.T5Perturb.descentByPerturbation_of_relativePerturbation
       kind: theorem
       status: proved
@@ -18521,6 +18521,58 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. PerturbationSeparable gives DescentByPerturbation. Theorem P is proved from this named statement only.'
+    - name: Singularity.T5PerturbSeparable.isSeparable_of_mem_adjoin_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. Let E have the prime characteristic p, and let x be integral over E with x in E(x^p). Then x is separable over E.'
+    - name: Singularity.T5PerturbSeparable.pow_mem_adjoin_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. The Frobenius maps K(eta) into K(eta^p).'
+    - name: Singularity.T5PerturbSeparable.frobeniusAdjoin
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. The Frobenius as a ring homomorphism from K(eta) to K(eta^p).'
+    - name: Singularity.T5PerturbSeparable.isSeparable_pow_adjoin_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. If eta'' is separable over K(eta), then eta''^p is separable over K(eta^p).'
+    - name: Singularity.T5PerturbSeparable.valuation_le_valuation_sub_of_mem_adjoin_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. In the prime characteristic p, if the distance of eta from the algebraic closure of K is at most v(y), then v(eta - r) <= v(y) for each r in K(eta^p). The proof uses Lemma P2 for one derivative of X C(X^p) - A(X^p).'
+    - name: Singularity.T5PerturbSeparable.valuation_le_valuation_sub_of_mem_henselization_adjoin_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. The same bound for each element of the henselization of K(eta^p), with an archimedean value group.'
+    - name: Singularity.T5PerturbSeparable.pow_mem_henselization_adjoin_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. If eta'' is in h(K(eta)), then eta''^p is in h(K(eta^p)), by the Krasner step.'
+    - name: Singularity.T5PerturbSeparable.isAlgebraic_adjoin_of_isAlgebraic_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. The exchange: if eta'' is transcendental over K and algebraic over K(eta), then eta is algebraic over K(eta'').'
+    - name: Singularity.T5PerturbSeparable.isSeparable_of_charP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. Step 2 of the proof of Lemma P4 of Section 9.4 of the handbook in the prime characteristic p, for eta integral over K(eta'').'
+    - name: Singularity.T5PerturbSeparable.perturbationSeparable_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. The named statement T5Perturb.PerturbationSeparable holds, with no hypothesis.'
+    - name: Singularity.T5PerturbSeparable.relativePerturbation_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. Lemma P4 of Section 9.4 of the handbook (box E5) holds, with no hypothesis.'
+    - name: Singularity.T5PerturbSeparable.descentByPerturbation_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. Theorem P of Section 9.4 of the handbook holds, with no hypothesis.'
+    - name: Singularity.T5PerturbSeparable.assembly_descentByPerturbation_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. The hypothesis T5Assembly.DescentByPerturbation p of the assembly of Target T5 holds, with no hypothesis.'
     - name: Singularity.hasRegularCenter_of_derivLogJacobian_eq_span
       kind: theorem
       status: proved
