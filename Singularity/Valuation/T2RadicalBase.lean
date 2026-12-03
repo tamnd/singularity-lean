@@ -142,7 +142,7 @@ variable {K Ω G : Type u} {N E F σ ι ιE Γ₁ : Type*} [Field K] [Field N] [
   [Field Ω] [Algebra K N] [Algebra N F] [Algebra K F] [IsScalarTower K N F] [Algebra K E]
   [Algebra E F] [IsScalarTower K E F] [Algebra F Ω] [Algebra K Ω] [Algebra E Ω] [Algebra N Ω]
   [IsScalarTower K F Ω] [IsScalarTower E F Ω] [IsScalarTower N F Ω] [IsScalarTower K E Ω]
-  [IsScalarTower K N Ω] [Zero G] [Fintype σ] [DecidableEq σ] [Fintype ι] [Fintype ιE]
+  [Zero G] [Fintype σ] [DecidableEq σ] [Fintype ι] [Fintype ιE]
   [LinearOrderedCommGroupWithZero Γ₁] {W : ValuationSubring Ω} {p : ℕ} [Fact p.Prime]
   [CharP K p]
 
