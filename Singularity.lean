@@ -495,6 +495,7 @@ import Singularity.Valuation.T3IndexChain
 import Singularity.Valuation.T3CaseAInfinite
 import Singularity.Valuation.T3StepDerivationAlgebra
 import Singularity.Valuation.T3MinorDerivation
+import Singularity.Valuation.T3PolynomialLine
 import Singularity.Scheme.PatchingChains
 import Singularity.Valuation.T1MonomialChart
 import Singularity.Valuation.T1EtaleLift
