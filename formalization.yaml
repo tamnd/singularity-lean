@@ -13554,6 +13554,22 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.23, part 2, of the handbook. If [K : K^p] = p ^ (m + 1) and V has rational rank m, then K has an admissible family."
+    - name: Singularity.T3InseparableBase.towerField
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook, the notation before Lemma 7.4.12. The field E_n = K^{p^n}(x) of the tower of K for x."
+    - name: Singularity.T3InseparableBase.closure_map_frobenius_union_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.21, part 1 (Lemma 6.9.11), of the handbook, the first equality. The field that E_n^p and x generate is E_{n+1}."
+    - name: Singularity.T3InseparableBase.relfinrank_towerField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.21 (Lemma 6.9.11), of the handbook, the degrees. If K = K^p(x, t) and [K : K^p] = p ^ (m + 1), then [E_{n+1} : E_n^p] = p ^ m and [E_n : E_{n+1}] = p."
+    - name: Singularity.T3InseparableBase.towerField_link
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.21, parts 1 and 2 (Lemma 6.9.11), of the handbook, for z admissible with t. [E_{n+1} : E_n^p] = p ^ m, [E_n : E_{n+1}] = p, [E_n : E_n^p] = p ^ (m + 1), t ^ p ^ n is not in E_{n+1}, E_n = E_{n+1}(t ^ p ^ n) and E_n = E_n^p(z, t ^ p ^ n)."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
