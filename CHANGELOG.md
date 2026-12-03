@@ -12,6 +12,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Fixed
 
 - The job "lake build and the axioms" keeps one CPU free for the runner process. The build runs under `taskset` on all CPUs but the last one. The main build of commit 041e831 failed with "The hosted runner lost communication with the server" after 55 minutes, with the swap space of #692 in place.
+
 ## 0.8.0 - 2026-12-04
 
 ### Added
