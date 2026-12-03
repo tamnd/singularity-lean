@@ -521,7 +521,6 @@ variable {φ : K →+ K} (hφ : IsTaylorLimit hζ Kc η δ φ)
 
 include hφ
 
-omit hT in
 /-- **The limit moves each element only a little.** `v (φ g - g) ≤ Kc * η * v g`. -/
 theorem phi_sub_le (g : K) : Valued.v (φ g - g) ≤ Kc * η * Valued.v g := by
   have h := hφ 0 g
