@@ -7,7 +7,7 @@ import Singularity.Valuation.T1CutTranscendental
 import Singularity.Valuation.T2CaseOneRational
 import Singularity.Valuation.T2DominanceAtValue
 import Singularity.Valuation.T2RadicalBase
-import Singularity.Valuation.T2TameRootChange
+import Singularity.Valuation.T2TieRational
 
 /-!
 # The irrational case of Case 1 for Target T2
@@ -775,15 +775,6 @@ theorem unionCaseOneIrrational_holds (p r : ℕ) :
   exact unionCaseOneIrrational_of_cutValueConstant (unionCutValueConstant_holds p r)
     (unionRadicalComponentDistance_holds p r) (unionCutTaylorBound_holds p r) k K Ω V W hS g x φ
     n₀ ψ L θ₀ θ hd hφ hn₀ hcop hψ hC hD hirr
-
-/-- **The dichotomy of Case 1 for Target T2** (Volume 9, Theorem 5.3.8 of the handbook, the proof, Case 1). The named hypothesis `Singularity.T2DefectStep.CaseOneDichotomy p r` holds. The irrational case is `unionCaseOneIrrational_holds`. The rational case is `Singularity.T2RadicalBase.unionCaseOneRational_of_tie` with the tie theorem `Singularity.T2TameRootChange.unionTieRational_holds`. The proof is `Singularity.T2CaseOneRational.caseOneDichotomy_of_unionCases`. -/
-theorem caseOneDichotomy_holds (p r : ℕ) : T2DefectStep.CaseOneDichotomy.{u} p r :=
-  T2CaseOneRational.caseOneDichotomy_of_unionCases (unionCaseOneIrrational_holds p r)
-    (T2RadicalBase.unionCaseOneRational_of_tie T2TameRootChange.unionTieRational_holds)
-
-/-- **Proposition 5.4.9 for Target T2** (Volume 9 of the handbook). The named hypothesis `Singularity.T2Assembly.DefectStep p r` holds, by `caseOneDichotomy_holds` and `Singularity.T2DominanceAtValue.defectStep_of_caseOne`. -/
-theorem defectStep_holds (p r : ℕ) : T2Assembly.DefectStep.{u} p r :=
-  T2DominanceAtValue.defectStep_of_caseOne (caseOneDichotomy_holds p r)
 
 end Main
 
