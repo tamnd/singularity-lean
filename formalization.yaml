@@ -13694,6 +13694,42 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.3.3, part 1 (Lemma 6.6.2, part 1), of the handbook. An automorphism of K̃ over K keeps the valuation if and only if it fixes each point of the henselization K^h of K in Ω."
+    - name: Singularity.T3PthPowerDistance.exists_eq_div
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.6, Step 1 of the proof (Lemma 6.6.4), of the handbook. Each element r of E(u^p) is f(u^p)/h(u^p) with h(u^p) not 0."
+    - name: Singularity.T3PthPowerDistance.hasseDeriv_one_sub_expand
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.6, Step 2 of the proof (Lemma 6.6.4), of the handbook. In characteristic p the first Hasse derivative of X h(X^p) - f(X^p) is h(X^p)."
+    - name: Singularity.T3PthPowerDistance.exists_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.6 (Lemma 6.6.4), of the handbook. For a pseudo Cauchy sequence (c n) in E of transcendental type with the limit u, each r in E(u^p) has ν(u - r) < ν(u - c n) for all large n."
+    - name: Singularity.T3PthPowerDistance.exists_valuation_sub_lt_valuation
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.3.7, Step 2 of the proof (Proposition 6.6.5), of the handbook. If E has the value group and the residue field of Ω, then each y not 0 in Ω has c in E with ν(y - c) > ν(y)."
+    - name: Singularity.T3PthPowerDistance.exists_isTranscendentalPseudoLimit
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.3.7, Step 3 of the proof (Proposition 6.6.5), of the handbook. If E is algebraically closed and the set ν(u - E) has no largest element, then there is a pseudo Cauchy sequence in E of transcendental type with the limit u."
+    - name: Singularity.T3PthPowerDistance.isApprox_of_isApprox_adjoin
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.3.7, Steps 2 to 4 of the proof (Proposition 6.6.5), of the handbook. If E is algebraically closed with the value group and the residue field of Ω, and E(u^p) approximates u, then E approximates u."
+    - name: Singularity.T3PthPowerDistance.mem_fieldClosure_of_isApprox_adjoin
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.3.7, Steps 2 to 4 of the proof (Proposition 6.6.5), of the handbook, for the algebraic closure K̃ of K in Ω. If K̃(u^p) approximates u, then u is in the closure of K̃. Step 1 is not proved."
+    - name: Singularity.T3PBasisExchange.exists_isPBasis_add_mul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.10, Steps 3 to 5 of the proof of part 1 (Lemma 6.8.2), of the handbook, one exchange. If insert t B is a p-basis and ν(t) > ν(a), then insert (a + λ t) B is a p-basis with ν(a + λ t) = ν(a) for λ = 0 or λ = 1."
+    - name: Singularity.T3PBasisExchange.exists_isPBasis_add_mul_family
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.10, Steps 3 to 5 of the proof of part 1 (Lemma 6.8.2), of the handbook, without differentials. A p-basis B ∪ {z_i} with ν(z_i) > ν(y_i) changes to a p-basis B ∪ {y_i + λ_i z_i} with ν(y_i + λ_i z_i) = ν(y_i)."
     - name: Singularity.T3CompletionDegree.pSubring_bot_eq
       kind: theorem
       status: proved
