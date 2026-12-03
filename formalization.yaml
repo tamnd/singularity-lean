@@ -12676,8 +12676,8 @@ status:
       note: 'Part T5-HR of Target T5 of the milestone HR3 (box A4). A finite immediate extension L of the henselization N2 of F is the henselization of k(x, t1 prime, t2 prime) for some t1 prime and t2 prime in L. This is a definition of a proposition, not an axiom. It is open.'
     - name: Singularity.T5Assembly.ExchangeOfLevels
       kind: statement
-      status: open
-      note: 'Box C1 of the plan of Target T5, with Volume IX, Lemmas 3.57.1 and 3.57.3 of the handbook. If the distance of t1 from k(x) is infinite, then the data of Target T4 hold for (x, t2). Not proved.'
+      status: proved
+      note: 'Box C1 of the plan of Target T5, with Volume IX, Lemmas 3.57.1 and 3.57.3 of the handbook. If the distance of t1 from k(x) is infinite, then the data of Target T4 hold for (x, t2). It is proved for each p in Singularity.T5ExchangeOfLevels.exchangeOfLevels_holds.'
     - name: Singularity.T5Assembly.DescentByPerturbation
       kind: statement
       status: open
@@ -12850,6 +12850,42 @@ status:
       kind: theorem
       status: proved
       note: 'Box A3 of the plan of Target T5 in a conditional form. The remaining hypotheses of the descent and SLE give the statement of Part T5-R in the case of algebraic type. Target T5 is not proved.'
+    - name: Singularity.T5ExchangeOfLevels.limits_mono
+      kind: theorem
+      status: proved
+      note: 'The closure is monotone. If E is in E prime, then each limit in F of elements of E is a limit of elements of E prime.'
+    - name: Singularity.T5ExchangeOfLevels.not_hasFiniteDistance_iff
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.57.1, part 4, and Lemma 3.57.3, part 1, of the handbook, for the closure in F. The distance of t from E is infinite if and only if t is a limit of elements of E.'
+    - name: Singularity.T5ExchangeOfLevels.adjoin_insert_le_limits
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.57.3, part 1, of the handbook. If the distance of t from k(S) is infinite, then k(S, t) is in the closure of k(S).'
+    - name: Singularity.T5ExchangeOfLevels.isImmediateOver_trans
+      kind: theorem
+      status: proved
+      note: 'If E/K and L/E are immediate, then L/K is immediate.'
+    - name: Singularity.T5ExchangeOfLevels.isImmediateOver_mono
+      kind: theorem
+      status: proved
+      note: 'If L/K is immediate and L prime is in L, then L prime/K is immediate.'
+    - name: Singularity.T5ExchangeOfLevels.isCompleteOverFirstLevel_of_not_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Box C1 of the plan of Target T5. In the data of Part T5-R, if the distance of t1 from k(x) is infinite, then the data of Target T4 hold for (x, t2): k(x, t2) is immediate over k(x) and dense in F.'
+    - name: Singularity.T5ExchangeOfLevels.exchangeOfLevels_holds
+      kind: theorem
+      status: proved
+      note: 'Box C1 of the plan of Target T5, issue #678. The statement T5Assembly.ExchangeOfLevels p holds for each p (Volume IX, Lemmas 3.57.1 and 3.57.3 of the handbook).'
+    - name: Singularity.T5ExchangeOfLevels.hasPropertyM_of_not_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Cell 1 of the plan of Target T5. In the data of Part T5-R, if the distance of t1 from k(x) is infinite, then F has the property M. No hypothesis.'
+    - name: Singularity.T5ExchangeOfLevels.propertyMSecondLevelAlgebraic_of_exchangeBase
+      kind: theorem
+      status: proved
+      note: 'Box A3 of the plan of Target T5 in a conditional form. Corollaries P prime and P double prime and SLE give the statement of Part T5-R in the case of algebraic type. Target T5 is not proved.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved
