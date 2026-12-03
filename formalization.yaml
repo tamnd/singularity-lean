@@ -13758,6 +13758,22 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.12, part 5 (Lemma 6.9.1, part 5), of the handbook, the claim on E_n. If F | k(x) is separable with t, then (x, t ^ p ^ n) is algebraically independent over k, k(x, t ^ p ^ n) lies in E_n, and E_n is separable over k(x, t ^ p ^ n)."
+    - name: Singularity.T3AxSenTate.IsHenselianIn
+      kind: definition
+      status: proved
+      note: "A subfield H of a valued field Omega is henselian in this form: conjugate elements over H in Omega have the same value. It is the property of a henselian field that Volume 9, Proposition 7.2.11 (Proposition 6.8.8), of the handbook uses."
+    - name: Singularity.T3AxSenTate.exists_valuation_sub_le_two_mul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.10 (Lemma 6.8.7), of the handbook, the almost trace. If the conjugates of alpha over a perfect field F are near alpha, then some element of F is near alpha."
+    - name: Singularity.T3AxSenTate.isConjRoot_of_isConjRoot
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.2.11 (Proposition 6.8.8), of the handbook, the step that replaces Step 1. Two elements of the algebraic closure of K that are conjugate over a field that contains the algebraic closure of K in H are conjugate over H."
+    - name: Singularity.T3AxSenTate.subset_closure_rootSet
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.2.11 (Proposition 6.8.8), of the handbook, a form of the theorem of Ax, Sen and Tate in characteristic p. If H is henselian and in the closure of the algebraic closure of K, then H is in the closure of the perfect closure of the algebraic closure of K in H."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
