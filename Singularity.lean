@@ -577,6 +577,7 @@ import Singularity.Valuation.T0Assembly
 import Singularity.Valuation.T6CompleteCase
 import Singularity.Valuation.T8Compactness
 import Singularity.Valuation.T8Completion
+import Singularity.Valuation.T8CompactnessIdeal
 import Singularity.Valuation.T8Bookkeeping
 import Singularity.Valuation.T8FundamentalLocus
 import Singularity.Valuation.T8TwoModelsSurface

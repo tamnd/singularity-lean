@@ -16963,6 +16963,60 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box C1 with models (Volume 9, Theorem 12.4.3, Step 1). Finitely many models, proper and birational over X, give a regular center to each valuation with a center on X, if each of these valuations has local uniformization.'
+    - name: Singularity.T8CompactnessIdeal.IsPrincipalAtCenter
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box C2. A finite set F of K generates a principal ideal at the center of V on the chart A: some nonzero f in F has g / f in the local ring of A at the center for each g in F.'
+    - name: Singularity.T8CompactnessIdeal.ne_zero_and_inv_mem_of_not_mem_valuationCenter
+      kind: theorem
+      status: proved
+    - name: Singularity.T8CompactnessIdeal.not_mem_valuationCenter_of_inv_mem
+      kind: theorem
+      status: proved
+    - name: Singularity.T8CompactnessIdeal.injective_algebraMap_localization
+      kind: theorem
+      status: proved
+    - name: Singularity.T8CompactnessIdeal.div_mem_centerLocalRing_of_dvd
+      kind: theorem
+      status: proved
+    - name: Singularity.T8CompactnessIdeal.dvd_of_div_mem_centerLocalRing
+      kind: theorem
+      status: proved
+    - name: Singularity.T8CompactnessIdeal.isInvertibleAt_of_isPrincipalAtCenter
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C2. If F generates a principal ideal at the center of V on the chart A, then the ideal F A_P of the local ring at the center is invertible (IsInvertibleAt).'
+    - name: Singularity.T8CompactnessIdeal.isOpen_setOf_isPrincipalAtCenter
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C2. The valuations at whose center on a chart a finite set generates a principal ideal are an open subset of the Zariski-Riemann space.'
+    - name: Singularity.T8CompactnessIdeal.regularPrincipalCenterSet
+      kind: definition
+      status: proved
+    - name: Singularity.T8CompactnessIdeal.isOpen_regularPrincipalCenterSet
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C2. The valuations with a regular center on a chart, at which a finite set generates a principal ideal, are an open subset of the Zariski-Riemann space.'
+    - name: Singularity.T8CompactnessIdeal.exists_regular_isPrincipalAtCenter
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C2. Embedded local uniformization of one valuation gives an affine model with a regular center at which a given finite set with a nonzero element generates a principal ideal.'
+    - name: Singularity.T8CompactnessIdeal.IsNonzeroIdealOn
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box C2. A nonzero ideal sheaf on a model, given by a finite set of generators on each chart.'
+    - name: Singularity.T8CompactnessIdeal.exists_finset_regularPrincipalCenter_of_isModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C2 (Volume 9, Proposition 2.9.2, part 2, with affine models). Finitely many affine models over charts of a model X give a regular center to each valuation with a center on X, and the ideal is principal at this center, if each of these valuations has embedded local uniformization.'
+    - name: Singularity.T8CompactnessIdeal.exists_finset_isProperBirational_isPrincipalAtCenter
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C2 with models (Volume 9, Proposition 2.9.2, part 2). Finitely many models, proper and birational over X, give a regular center to each valuation with a center on X, at which the ideal is principal, if each of these valuations has embedded local uniformization.'
+    - name: Singularity.T8CompactnessIdeal.exists_finset_isProperBirational_isInvertibleAt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C2 with models (Volume 9, Proposition 2.9.2, part 2). The same as exists_finset_isProperBirational_isPrincipalAtCenter, with the conclusion that the ideal is invertible at the center (IsInvertibleAt).'
     - name: Singularity.T4TaylorBound.exists_valuation_sub_lt_of_isImmediateOver
       kind: theorem
       status: proved
