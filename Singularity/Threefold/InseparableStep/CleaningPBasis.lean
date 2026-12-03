@@ -322,20 +322,19 @@ theorem FrobeniusProjection.nonempty : Nonempty (FrobeniusProjection k p e) := b
     rw [LinearMap.ker_eq_bot, Algebra.coe_linearMap]
     exact (algebraMap F k).injective
   obtain ⟨g, hg⟩ := LinearMap.exists_leftInverse_of_injective (Algebra.linearMap F k) hinj
-  refine ⟨{ proj := { toFun := fun c => ((g c : F) : k), map_zero' := ?_, map_add' := ?_ },
-    proj_pow := ?_, exists_pow_eq := ?_ }⟩
-  · simp only [map_zero, ZeroMemClass.coe_zero]
-  · intro x y
-    simp only [map_add, AddMemClass.coe_add]
-  · intro c
+  let π : k →+ k :=
+    { toFun := fun c => ((g c : F) : k)
+      map_zero' := by simp only [map_zero, ZeroMemClass.coe_zero]
+      map_add' := fun x y => by simp only [map_add, AddMemClass.coe_add] }
+  refine ⟨⟨π, fun c => ?_, fun c => ?_⟩⟩
+  · show ((g (c ^ p ^ e) : F) : k) = c ^ p ^ e
     have hc : c ^ p ^ e ∈ F := RingHom.mem_fieldRange.mpr ⟨c, rfl⟩
     have h1 := LinearMap.congr_fun hg ⟨c ^ p ^ e, hc⟩
     rw [LinearMap.comp_apply, LinearMap.id_apply] at h1
     have h3 : ((g (Algebra.linearMap F k ⟨c ^ p ^ e, hc⟩) : F) : k) = c ^ p ^ e := by
       rw [h1]
     exact h3
-  · intro c
-    obtain ⟨b, hb⟩ := RingHom.mem_fieldRange.mp (g c).2
+  · obtain ⟨b, hb⟩ := RingHom.mem_fieldRange.mp (g c).2
     exact ⟨b, hb⟩
 
 /-- **The cleaning over each field (Volume 6, Theorem 2.3.7).** Over each field of characteristic exponent `p` there is a Frobenius projection `π` such that each power series `g` has a `φ` with `g + φ ^ (p ^ e)` clean for `π`. -/
