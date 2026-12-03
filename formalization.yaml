@@ -15942,3 +15942,49 @@ status:
       kind: theorem
       status: proved
       note: 'For Targets T2 and T3 (issues #580 and #673). T2Hypotheses p r and T3Hypotheses p r give the property M for each valuation of rank 1 with residue field k and rational rank r. Targets T2 and T3 are not proved.'
+    - name: Singularity.T8Compactness.inclusion
+      kind: definition
+      status: proved
+    - name: Singularity.T8Compactness.continuous_inclusion
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Compactness.isCompact_setOf_forall_mem
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Compactness.isCompact_setOf_hasCenterOn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C1. The valuations with a center on a finite set of charts are a compact subset of the Zariski-Riemann space (Volume 3, Theorem 1.5.3, restricted to the model).'
+    - name: Singularity.T8Compactness.algebraMap_mem_of_hasCenterOn
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Compactness.exists_finset_regularCenter_of_isModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C1 (Volume 9, Proposition 2.9.10, first step). Finitely many affine models over charts of a model X give a regular center to each valuation with a center on X, if each of these valuations has local uniformization. No other hypothesis.'
+    - name: Singularity.T8Compactness.projectiveChart
+      kind: definition
+      status: proved
+    - name: Singularity.T8Compactness.extendModel
+      kind: definition
+      status: proved
+    - name: Singularity.T8Compactness.div_mem_projectiveChart
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Compactness.projectiveChart_insert_one
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Compactness.isModel_extendModel
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Compactness.isProperBirational_extendModel
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Compactness.exists_isProperBirational_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. An affine model over a chart of a model X is a chart of a model that is proper and birational over X (Volume 9, Theorem 12.3.9, the join with a projective closure, with explicit charts).'
+    - name: Singularity.T8Compactness.exists_finset_isProperBirational_hasRegularCenterOn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C1 with models (Volume 9, Theorem 12.4.3, Step 1). Finitely many models, proper and birational over X, give a regular center to each valuation with a center on X, if each of these valuations has local uniformization.'
