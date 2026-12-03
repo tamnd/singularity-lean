@@ -7092,6 +7092,38 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 8, Lemma 2.3.1 of the handbook, without the generically etale part.'
+    - name: Singularity.eq_maximalIdeal_of_isRadical
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 1.2.3 of the handbook, the local step. A nonzero proper radical ideal of a regular local ring of dimension at most 1 is the maximal ideal.'
+    - name: Singularity.isSncAt_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 1.2.3 of the handbook, the local step. The maximal ideal of a regular local ring of dimension 1 is the ideal of a divisor with strict normal crossings.'
+    - name: Singularity.isSncAt_of_isRadical
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 1.2.3 of the handbook, the local step. A nonzero radical ideal of a regular local ring of dimension at most 1 has strict normal crossings.'
+    - name: Singularity.isSncDivisor_vanishingIdeal
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Definition 1.1.10 of the handbook, the remark after Lemma 1.1.11. On an integral regular scheme of local dimension at most 1, the reduced divisor of a closed set that is not everything has strict normal crossings.'
+    - name: Singularity.Curves.ringKrullDim_stalk_normalization_le
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 1.2.3 of the handbook. The local rings of the normalization of an integral curve have dimension at most 1.'
+    - name: Singularity.exists_alteration_isSncDivisor_of_dim_le_one
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 1.2.3 of the handbook, without the compactification. The normalization of an integral curve is a finite alteration with a regular source on which the inverse image of Z is a divisor with strict normal crossings.'
+    - name: Singularity.deJongSolution_of_dim_le_one
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 1.2.3 of the handbook, for a proper curve. The normalization is a solution of the theorem of de Jong.'
+    - name: Singularity.regularAlterationInDim_one
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 1.2.3 of the handbook. Each integral curve over a field has a regular alteration, in each characteristic.'
     - name: Singularity.exists_eq_biUnion_of_subset_iUnion
       kind: theorem
       status: proved

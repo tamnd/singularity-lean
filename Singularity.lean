@@ -379,6 +379,7 @@ import Singularity.Alteration.AlgebraicCores
 import Singularity.Alteration.NodeCores
 import Singularity.Alteration.CrossRatio
 import Singularity.Alteration.InseparableQuotient
+import Singularity.Alteration.CurveCase
 import Singularity.Algebra.Hypersurface
 import Singularity.Algebra.GluingRegular
 import Singularity.Algebra.T6DimensionFormula
