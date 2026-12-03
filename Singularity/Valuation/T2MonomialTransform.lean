@@ -84,7 +84,7 @@ theorem height_eq_of_isIntegral {k R : Type*} [Field k] [CommRing R] [IsDomain R
     [Algebra.FiniteType k R] {s : ℕ} (g : MvPolynomial (Fin s) k →ₐ[k] R)
     (hinj : Function.Injective g) (hint : g.toRingHom.IsIntegral) (M : Ideal R)
     [hM : M.IsMaximal] : M.height = s := by
-  letI : Algebra (MvPolynomial (Fin s) k) R := g.toRingHom.toAlgebra
+  let _ : Algebra (MvPolynomial (Fin s) k) R := g.toRingHom.toAlgebra
   have : Algebra.IsIntegral (MvPolynomial (Fin s) k) R := ⟨hint⟩
   have : FaithfulSMul (MvPolynomial (Fin s) k) R :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr hinj
@@ -165,7 +165,7 @@ theorem exists_isTranscendenceBasis_ringKrullDim {k F : Type*} [Field k] [Field 
       exact J.sub_mem (J.mul_mem_left _ hxJ) (hMJ (M.mul_mem_left _ hxc))
   obtain ⟨s, g, hinj, hint⟩ := exists_integral_inj_algHom_of_fg k R
   have hheight := height_eq_of_isIntegral g hinj hint M
-  letI : Algebra (MvPolynomial (Fin s) k) R := g.toRingHom.toAlgebra
+  let _ : Algebra (MvPolynomial (Fin s) k) R := g.toRingHom.toAlgebra
   have : IsScalarTower k (MvPolynomial (Fin s) k) R :=
     IsScalarTower.of_algebraMap_eq fun c => (g.commutes c).symm
   have : Algebra.IsIntegral (MvPolynomial (Fin s) k) R := ⟨hint⟩
