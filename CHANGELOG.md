@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.8.2 - 2026-12-04
+
 ### Added
 
 - Prove Theorem 1.2.2, part 1, Lemma 1.2.3 and Theorem 1.2.4 of Volume 4 of the handbook for schemes (step B6.1 of tamnd/singularity#5), in `Singularity/Surface/Lipman/NormalSurface.lean`. `Singularity.isFinite_normalization_of_locallyOfFiniteType` shows that the normalization of an integral locally Noetherian scheme that is locally of finite type over a field is a finite morphism. `Singularity.finite_isClosed_of_ringKrullDim_stalk_eq_two` shows that a closed subset of a Noetherian scheme whose local rings have dimension 2 is a finite set of closed points. `Singularity.finite_isClosed_compl_regularLocus` shows that the singular locus of a normal Noetherian scheme of dimension at most 2 is a finite set of closed points when the regular locus is open. The case of excellent schemes, schemes with several components, the normality of the normalization and the openness of the regular locus of an excellent surface are not proved.
