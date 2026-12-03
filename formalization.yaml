@@ -16139,3 +16139,31 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box C6. Volume 9, Remark 2.9.12: ResolutionInDim 0 4 (Hironaka, resolutionInDim_charZero in the package base) and ModelResolutionBridge give ModelResolutionFour 0, TwoModelsFour 0, PatchFour 0 and PatchFourEmbedded 0.'
+    - name: Singularity.PolynomialRegular.isRegularSystemOfParameters_union_X
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.45.17 of the handbook, the algebra for one variable, for Target T9 (issue #677, box D1). For a Noetherian local ring R and a regular system of parameters s of R, the images of s and X are a regular system of parameters of the localization B of R[X] at (m, X), and dim B = dim R + 1.'
+    - name: Singularity.PolynomialRegular.isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.45.17 of the handbook, for one variable. If R is a regular local ring, then the localization of R[X] at (m, X) is a regular local ring.'
+    - name: Singularity.PolynomialRegular.ringKrullDim_eq
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.45.17 of the handbook, for one variable. If R is a regular local ring, then the localization of R[X] at (m, X) has dimension dim R + 1.'
+    - name: Singularity.T9PolynomialState.isLocalization
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.45.17 of the handbook, for one variable, for Target T9 (issue #677, box D2). If S[X] to F, f to f(t), is injective, the values of S lie in W, the non-units of S and t have value less than 1, then the ring R prime of the quotients p(t)/q(t) with value of q(t) equal to 1 is the localization of S[X] at (m, X).'
+    - name: Singularity.T9PolynomialState.isState_extension
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.45.17 of the handbook, for one variable, for Target T9 (issue #677, boxes D2 to D4). For a regular local ring S, essentially of finite type over k, with an injective map S[X] to F, f to f(t), that generates F, the pair (R prime, D) is a state of F. The construction applies again to R prime, so the case of several variables can follow by induction. That induction is not in Lean.'
+    - name: Singularity.T9PolynomialState.exists_isState_polynomial_regular
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.45.17 of the handbook, for one variable, and Step 3 of the proof of Theorem 3.58.7, for Target T9 (issue #677, Level 3, boxes D1 to D4). It adds the dimension and the regular system of parameters to PolynomialState.exists_isState_polynomial of box C1 of issue #676. For a state (R_E, D_E) of E and t transcendental over E with value less than 1 and F = E(t), the ring R prime = R_E[t] localized at (m, t) gives a state (R prime, D_E) of F with dim R prime = dim R_E + 1, R_E in R prime, t in R prime, the units of R_E as units, the elements as quotients p(t)/q(t) with q(0) a unit, and 1 + t r a unit for r in R prime. T9Assembly.propertyMPseudoLimitStep_holds proves Target T9 with the form without the dimension and does not use this theorem.'
+    - name: Singularity.T9PolynomialState.isTotallyOrderedByDivisibility_map
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.45.17 of the handbook, for Target T9 (issue #677). Monomials and divisibility in R_E give monomials and divisibility in R prime: a set totally ordered by divisibility in R_E is totally ordered by divisibility in R prime.'
