@@ -468,6 +468,7 @@ import Singularity.Valuation.T3CompletionPBasis
 import Singularity.Valuation.T3InseparableBase
 import Singularity.Valuation.T3RationalComplete
 import Singularity.Valuation.T3RationalExchange
+import Singularity.Valuation.T3RationalDense
 import Singularity.Valuation.T3PDegreeAtMostM
 import Singularity.Valuation.T3SeparableTower
 import Singularity.Valuation.T3StepCriterion
