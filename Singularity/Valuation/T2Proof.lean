@@ -27,6 +27,7 @@ This file is part of the Lean work on Target T2 of the milestone HR2 (issue #580
 * `Singularity.T2Proof.t2Hypotheses_holds`: for a prime `p` and each `r`, the fourteen named hypotheses `Singularity.T2Assembly.T2Hypotheses p r` hold.
 * `Singularity.T2Proof.localUniformizationTameCorankOne_holds`: for a prime `p` and each `r`, the statement `LocalUniformizationTameCorankOne p r` holds.
 * `Singularity.T2Proof.propertyMTameCorankOne_holds`: for a prime `p` and each `r`, the statement `PropertyMTameCorankOne p r` holds.
+* `Singularity.T2Proof.localUniformizationTameCorankOne_of_propertyMTameCorankOne`: for each `p` and `r`, the statement for the property M gives the statement for local uniformization.
 * `Singularity.T2Proof.localUniformizationTameCorankOne_of_ne_zero` and `Singularity.T2Proof.propertyMTameCorankOne_of_ne_zero`: the same two statements for each `p ≠ 0`, with no condition that `p` is prime.
 
 ## The proof
@@ -47,6 +48,8 @@ This file only puts merged results together. `Singularity.T2Assembly.localUnifor
 * `chainM` (Lemma 5.5.6 and Proposition 5.5.8): `Singularity.T2MonomialTransform.chainM_holds`.
 * `finiteChainM` (Proposition 5.9.2 and Lemma 5.9.3): `Singularity.T2FiniteChainM.finiteChainM_holds_of_prime`.
 * `transfer` (Theorem 5.10.3): `Singularity.T2Transfer.transfer_holds`.
+
+The property M gives local uniformization (`Singularity.hasLocalUniformization_of_hasPropertyM`, Volume 9, Lemma 3.45.6). So `PropertyMTameCorankOne p r` gives `LocalUniformizationTameCorankOne p r` for each `p`, with no use of Target T1. This is the theorem `localUniformizationTameCorankOne_of_propertyMTameCorankOne`.
 
 A field `k` with `CharP k p` has `p = 0` or `p` prime (`CharP.char_is_prime_or_zero`). So for `p ≠ 0` with `p` not prime, there is no such field, and the two statements hold with no proof work. This gives the versions for `p ≠ 0`.
 
@@ -94,6 +97,12 @@ theorem localUniformizationTameCorankOne_holds (p r : ℕ) [Fact p.Prime] :
 theorem propertyMTameCorankOne_holds (p r : ℕ) [Fact p.Prime] :
     PropertyMTameCorankOne.{u} p r :=
   T2Assembly.propertyMTameCorankOne_of_hypotheses (t2Hypotheses_holds p r)
+
+/-- **The property M gives local uniformization in Target T2.** For each `p` and `r`, the statement `Singularity.PropertyMTameCorankOne p r` gives `Singularity.LocalUniformizationTameCorankOne p r`. The proof is `Singularity.hasLocalUniformization_of_hasPropertyM` (Volume 9, Lemma 3.45.6). It does not use Target T1, so it also applies for `p = 0`. -/
+theorem localUniformizationTameCorankOne_of_propertyMTameCorankOne {p r : ℕ}
+    (h : PropertyMTameCorankOne.{u} p r) : LocalUniformizationTameCorankOne.{u} p r := by
+  intro k K _ _ _ _ _ hK htr V _ _ hV hres hr hg
+  exact hasLocalUniformization_of_hasPropertyM (h k K hK htr V hV hres hr hg)
 
 /-- **Target T2 for local uniformization, for `p ≠ 0`.** For each `p ≠ 0` and each `r`, the statement `Singularity.LocalUniformizationTameCorankOne p r` holds. If `p` is prime, this is `localUniformizationTameCorankOne_holds`. If not, no field has the characteristic `p` (`CharP.char_is_prime_or_zero`). -/
 theorem localUniformizationTameCorankOne_of_ne_zero (p r : ℕ) (hp : p ≠ 0) :

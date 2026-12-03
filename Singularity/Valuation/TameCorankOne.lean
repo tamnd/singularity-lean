@@ -11,7 +11,7 @@ import Singularity.Valuation.PropertyM
 
 This file states Target T2 and Target T3 of the milestone HR2 as definitions of type `Prop`. Let `k` be an algebraically closed field of characteristic `p`, let `K/k` be a function field of transcendence degree `r + 1`, and let `V` be a valuation of `K/k` of rank 1 with residue field `k` and rational rank `r`. Then the transcendence defect of `V` is 1. Let `Γ` be the value group of `V` in additive notation. The group `Γ` has no torsion and its rational rank is `r`, so `dim_{F_p} Γ/pΓ ≤ r`. This file does not prove this inequality. Target T2 (the tame part) asks that `V` has local uniformization and that `K` has the property M when `dim_{F_p} Γ/pΓ = r`. Target T3 (the wild part) asks for the same conclusion when `dim_{F_p} Γ/pΓ < r`. This file states the local uniformization part of Target T3 only.
 
-Target T2 has a written proof in the project. This proof has readings inside the project only. It is not in Lean, and it is not published. Target T3 is open, and no method is known to us. For `r = 1`, that is for surfaces, local uniformization is a theorem of Abhyankar [Abh56]. The definitions of this file are propositions. They are not axioms, and no theorem of the library assumes them. Nothing in this file proves local uniformization or the property M.
+Target T2 has a written proof in the project. This proof has readings inside the project only, and it is not published. For a prime `p`, the two statements of Target T2 of this file are proved in Lean in `Singularity/Valuation/T2Proof.lean`. This is a result of this project, and no reader outside the project has checked it. Target T3 is open, and no method is known to us. For `r = 1`, that is for surfaces, local uniformization is a theorem of Abhyankar [Abh56]. The definitions of this file are propositions. They are not axioms, and no theorem of the library assumes them. Nothing in this file proves local uniformization or the property M.
 
 The file proves only easy relations around the statements. For an isomorphism `e : G ≃ ℤ ^ r`, the images under `e⁻¹` of the standard basis vectors are independent modulo `p`, and a group in which each element is divisible by `p` has no family that is independent modulo `p`. If a subgroup `H` of `G` contains `d G` for an integer `d` prime to `p`, then `pG ∩ H = pH` (this is in `Singularity/Valuation/PrimeToPLattice.lean`), and independence modulo `p` in `H` gives independence modulo `p` in `G`. This is the algebraic core of the statement on the value group in Volume 9, Chapter 4 of the handbook. If `Γ` is finitely generated, then `Γ` is isomorphic to `ℤ ^ r` and `dim_{F_p} Γ/pΓ = r`, so Target T2 gives Target T1 of the milestone HR1. The cell `(r, 1)` of `Singularity.LocalUniformizationDefectOneCell` gives the local uniformization part of Target T2 and Target T3. The two parts together give local uniformization for each valuation of the class, with no condition on `Γ/pΓ`.
 
@@ -54,9 +54,9 @@ The theorem `Singularity.localUniformization_of_tame_of_wild` states its conclus
 
 ## What is not proved
 
-This file does not prove local uniformization or the property M for any valuation. The definitions `Singularity.LocalUniformizationTameCorankOne`, `Singularity.PropertyMTameCorankOne` and `Singularity.LocalUniformizationWildCorankOne` are statements. They are not theorems of the library.
+This file does not prove local uniformization or the property M for any valuation. The definitions `Singularity.LocalUniformizationTameCorankOne`, `Singularity.PropertyMTameCorankOne` and `Singularity.LocalUniformizationWildCorankOne` are statements, and this file does not prove them.
 
-* The proof of Target T2 is not in Lean. Target T3 is open.
+* The proof of the statements of Target T2 is not in this file. For a prime `p` it is in `Singularity/Valuation/T2Proof.lean`. The case `p = 0` is not proved in Lean. Target T3 is open.
 * The file does not prove the inequality `dim_{F_p} Γ/pΓ ≤ r`.
 * The file does not prove the equivalent form of the condition with elements `x_1, ..., x_r` of `K`.
 * The file keeps the two statements of Target T2 separate. The property M gives local uniformization (`Singularity.hasLocalUniformization_of_hasPropertyM` in `Singularity/Valuation/PropertyMLocalUniformization.lean`), but this file does not use it.
@@ -137,7 +137,7 @@ section Statements
 
 /-- **The statement of Target T2 of the milestone HR2, for local uniformization**, for the rational rank `r`: let `k` be an algebraically closed field with `CharP k p`, let `K` be a function field over `k` with `trdeg_k K = r + 1`, and let `V` be a valuation of `K/k` of rank 1 (`dim V = 1`) with residue field `k` (the map from `k` to the residue field is surjective) and with rational rank `r`. Let `r` elements of the value group be independent modulo `p`, that is `dim_{F_p} Γ/pΓ ≥ r`. Then `V` has local uniformization.
 
-This is the tame part of the transcendence defect 1. This is a definition of a proposition, not an axiom. It has a written proof in the project that is not in Lean and not published. It gives Target T1 (`Singularity.localUniformizationDefectOneFinitelyGenerated_of_tameCorankOne`). -/
+This is the tame part of the transcendence defect 1. This is a definition of a proposition, not an axiom. It has a written proof in the project that is not published. For a prime `p` it is proved in Lean (`Singularity.T2Proof.localUniformizationTameCorankOne_holds`). It gives Target T1 (`Singularity.localUniformizationDefectOneFinitelyGenerated_of_tameCorankOne`). -/
 def LocalUniformizationTameCorankOne (p r : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = (r + 1 : ℕ) →
@@ -147,7 +147,7 @@ def LocalUniformizationTameCorankOne (p r : ℕ) : Prop :=
             (∃ g : Fin r → Additive V.ValueGroupˣ, IsIndependentModP p g) →
               HasLocalUniformization k V
 
-/-- **The statement of Target T2 of the milestone HR2, for the property M**: the hypotheses of `Singularity.LocalUniformizationTameCorankOne`, with the conclusion that `K` has the property M for `V` (`Singularity.HasPropertyM`). This is a definition of a proposition, not an axiom. It has a written proof in the project that is not in Lean and not published. -/
+/-- **The statement of Target T2 of the milestone HR2, for the property M**: the hypotheses of `Singularity.LocalUniformizationTameCorankOne`, with the conclusion that `K` has the property M for `V` (`Singularity.HasPropertyM`). This is a definition of a proposition, not an axiom. It has a written proof in the project that is not published. For a prime `p` it is proved in Lean (`Singularity.T2Proof.propertyMTameCorankOne_holds`). -/
 def PropertyMTameCorankOne (p r : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = (r + 1 : ℕ) →

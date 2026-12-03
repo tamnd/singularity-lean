@@ -9,7 +9,7 @@ import Singularity.Valuation.TameCorankOne
 /-!
 # The assembly of Target T2 from named hypotheses
 
-This file is a step to Target T2 of the milestone HR2 (issue #580). It proves the statements `Singularity.LocalUniformizationTameCorankOne p r` and `Singularity.PropertyMTameCorankOne p r` from a small set of named hypotheses of type `Prop`. Each hypothesis is one statement of the handbook, Volume 9, Chapter 5 and Section 3.55, cited by its number. The reduction is fully proved. The hypotheses are not proved, so Target T2 is not proved here.
+This file is a step to Target T2 of the milestone HR2 (issue #580). It proves the statements `Singularity.LocalUniformizationTameCorankOne p r` and `Singularity.PropertyMTameCorankOne p r` from a small set of named hypotheses of type `Prop`. Each hypothesis is one statement of the handbook, Volume 9, Chapter 5 and Section 3.55, cited by its number. The reduction is fully proved. This file does not prove the hypotheses. For a prime `p`, each hypothesis is proved in another module, and `Singularity/Valuation/T2Proof.lean` puts them together.
 
 The proof follows Theorem 5.1.1 of the handbook in the form of Corollary 5.10.5. Let `G` be the value group of `V`.
 
@@ -52,8 +52,8 @@ The proof follows Theorem 5.1.1 of the handbook in the form of Corollary 5.10.5.
 
 ## What is not proved
 
-* None of the fourteen hypotheses of `T2Hypotheses` is proved here. Target T2 is not proved here.
-* The file does not prove Lemma 3.45.6 (M gives local uniformization). For this reason the local uniformization in the case of a finitely generated value group comes from Target T1, and `ChainM` gives local uniformization of `E'` with the property M.
+* This file does not prove the fourteen hypotheses of `T2Hypotheses`. For a prime `p` they are proved in other modules, and `Singularity.T2Proof.t2Hypotheses_holds` collects them. For `p = 0`, six of them are not proved in Lean.
+* The file does not use Lemma 3.45.6 (M gives local uniformization, `Singularity.hasLocalUniformization_of_hasPropertyM`). For this reason the local uniformization in the case of a finitely generated value group comes from Target T1, and `ChainM` gives local uniformization of `E'` with the property M.
 * Partial Lean results for the hypotheses: `Singularity.CoherentMonomials.exists_monoidHom_of_isIndependentModP` (Lemma 3.55.11 for a henselian valuation ring with a separably closed residue field, used for `MonomialSection`), the kernels of `Singularity.Valuation.T2DistanceKernel` and of the modules of Target T1 (used for `DefectStep`), and `Singularity.T1PBasisExists.exists_isPBasis_superset_of_perfectField` (used for `PBasisExists`). This file does not use them.
 
 ## References
@@ -617,7 +617,7 @@ end Chain
 
 /-- **The local uniformization of Target T2 from the hypotheses** (Volume 9, Theorem 5.1.1 and Corollary 5.10.5 of the handbook). The fourteen named hypotheses `T2Hypotheses p r` and the statement of Target T1 give `Singularity.LocalUniformizationTameCorankOne p r`.
 
-The proof takes an algebraic closure `Ω` of `K` and an extension `W` of `V` to `Ω`. If the value group is finitely generated, then the statement of Target T1 applies. If not, then the proof takes `x_i` with the values `g_i`, the monomials `φ` (`MonomialSection`), and `w` of `exists_rationalSubfield`. `ChainM` gives local uniformization of `E' = k(x, w)`, and `Singularity.T1EtaleLift.hasLocalUniformization_of_denseSubfield` lifts it to `K`. This is not a proof of Target T2: the hypotheses are not proved. -/
+The proof takes an algebraic closure `Ω` of `K` and an extension `W` of `V` to `Ω`. If the value group is finitely generated, then the statement of Target T1 applies. If not, then the proof takes `x_i` with the values `g_i`, the monomials `φ` (`MonomialSection`), and `w` of `exists_rationalSubfield`. `ChainM` gives local uniformization of `E' = k(x, w)`, and `Singularity.T1EtaleLift.hasLocalUniformization_of_denseSubfield` lifts it to `K`. This file does not prove the hypotheses. For a prime `p`, `Singularity.T2Proof` proves them. -/
 theorem localUniformizationTameCorankOne_of_hypotheses {p r : ℕ} (h : T2Hypotheses.{u} p r)
     (h1 : LocalUniformizationDefectOneFinitelyGenerated.{u} p r) :
     LocalUniformizationTameCorankOne.{u} p r := by
@@ -639,7 +639,7 @@ theorem localUniformizationTameCorankOne_of_hypotheses {p r : ℕ} (h : T2Hypoth
       (fun _ _ hz hy => exists_valuation_sub_lt hS _ hz hy)
     exact T1EtaleLift.hasLocalUniformization_of_denseSubfield hden hLU
 
-/-- **The local uniformization of Target T2 from the hypotheses of Target T2 and Target T1.** The fourteen named hypotheses `T2Hypotheses p r` and the eight named hypotheses `Singularity.T1DescentAssembly.DescentHypotheses p r` give `Singularity.LocalUniformizationTameCorankOne p r`. This is not a proof of Target T2: the hypotheses are not proved. -/
+/-- **The local uniformization of Target T2 from the hypotheses of Target T2 and Target T1.** The fourteen named hypotheses `T2Hypotheses p r` and the eight named hypotheses `Singularity.T1DescentAssembly.DescentHypotheses p r` give `Singularity.LocalUniformizationTameCorankOne p r`. This file does not prove the hypotheses. For a prime `p`, `Singularity.T2Proof` proves them. -/
 theorem localUniformizationTameCorankOne_of_descentHypotheses {p r : ℕ}
     (h : T2Hypotheses.{u} p r) (h1 : DescentHypotheses.{u} p r) :
     LocalUniformizationTameCorankOne.{u} p r :=
@@ -648,7 +648,7 @@ theorem localUniformizationTameCorankOne_of_descentHypotheses {p r : ℕ}
 
 /-- **The property M of Target T2 from the hypotheses** (Volume 9, Theorem 5.1.1 and Corollary 5.10.5 of the handbook). The fourteen named hypotheses `T2Hypotheses p r` give `Singularity.PropertyMTameCorankOne p r`.
 
-The proof takes an algebraic closure `Ω` of `K` and an extension `W` of `V` to `Ω`. If the value group is finitely generated, then it takes `x` whose values are a basis of the value group (`exists_isMonomialData_isValueBasis`), and `FiniteChainM` gives the property M of `E' = k(x, w)`. If not, then it takes `x_i` with the values `g_i`, and `ChainM` gives the property M of `E'`. In both cases `w` comes from `exists_rationalSubfield`, and `Transfer` gives the property M of `K`. This is not a proof of Target T2: the hypotheses are not proved. -/
+The proof takes an algebraic closure `Ω` of `K` and an extension `W` of `V` to `Ω`. If the value group is finitely generated, then it takes `x` whose values are a basis of the value group (`exists_isMonomialData_isValueBasis`), and `FiniteChainM` gives the property M of `E' = k(x, w)`. If not, then it takes `x_i` with the values `g_i`, and `ChainM` gives the property M of `E'`. In both cases `w` comes from `exists_rationalSubfield`, and `Transfer` gives the property M of `K`. This file does not prove the hypotheses. For a prime `p`, `Singularity.T2Proof` proves them. -/
 theorem propertyMTameCorankOne_of_hypotheses {p r : ℕ} (h : T2Hypotheses.{u} p r) :
     PropertyMTameCorankOne.{u} p r := by
   intro k K _ _ _ _ _ hK htr V _ _ hV hres hr hg
