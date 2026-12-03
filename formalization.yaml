@@ -13942,6 +13942,50 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.3.7 (Proposition 6.6.5) of the handbook. If a subset B of {x_1, ..., x_m} is a p-basis of the closure of F, then the closure of F is in the closure of the algebraic closure of K = k(x) in Ω. The conditions of the Setting are hypotheses: F is finitely generated over k, algebraic over K(u) for each u transcendental over K, and Ω has the values and residues of the algebraic closure of K."
+    - name: Singularity.T3ToricChart.IsConeBasis
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.5.26 (Lemma 3.47.4 and Lemma 3.50.2) of the handbook, the conclusion. A basis (β, r) of M with r a basis of ker w, w(β_j) > 0 linearly independent over ℚ, b(a) ≥ 0 for a in W and w(a) = Σ b_j(a) w(β_j)."
+    - name: Singularity.T3ToricChart.IsConeBasis.exists_pos
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.26, part 3, of the handbook. If a is in W and w(a) > 0, then some coordinate b_j(a) is positive."
+    - name: Singularity.T3ToricChart.exists_isConeBasis
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.26 (Lemma 3.47.4 and Lemma 3.50.2) of the handbook, the cone lemma. For w : M → ℝ, a basis r of ker w and a finite set W with w ≥ 0 on W, there is a cone basis. The proof uses the lattice lemma of Volume 5 (Lemma 2.1.4) for the image of w."
+    - name: Singularity.T3ToricChart.finrank_range_add_card
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.26 of the handbook. The rank of the image of w plus the rank of ker w is the rank of M."
+    - name: Singularity.T3ToricChart.exists_basis_ker_weight
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.24 (Lemma 3.47.3) of the handbook. For the weight of the data (D1), the vectors r_l = e_l ε_{m+l} - exp(M_l) form a basis of ker w. The facts of (D1) enter as hypotheses."
+    - name: Singularity.T3ToricChart.range_weight
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.24 (Lemma 3.47.3) of the handbook, the last claim. The image of w is the group Γ_n that the ν(u_i) and the γ_j generate."
+    - name: Singularity.T3ToricChart.finrank_range_weight
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.24 (Lemma 3.47.3) of the handbook, the last claim. The image of w has rank m, so q = m in Lemma 7.5.26."
+    - name: Singularity.T3ToricChart.ev_eq_prod
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.27, part 3 (Proposition 3.47.5), of the handbook, the first claim. ev(X^a) = x^{b(a)} z^{θ(a)}."
+    - name: Singularity.T3ToricChart.ev_mem_of_nonneg
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.27, part 3 (Proposition 3.47.5), of the handbook. If the x_j are in R, the z_l are units of R and b(a) ≥ 0, then ev(X^a) is in R."
+    - name: Singularity.T3ToricChart.exists_ev_eq_mul_of_pos
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.27, part 3 (Proposition 3.47.5), of the handbook, the last claim. If b(a) ≥ 0 and b_j(a) > 0, then ev(X^a) = x_j y with y in R."
+    - name: Singularity.T3ToricChart.exists_sum_eq_mul_unit
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.28 (Lemma 3.47.6) of the handbook. In a local ring R with the x_j in the maximal ideal and the z_l units, g = Σ c_a ev(X^a) is c_{a_0} ev(X^{a_0}) times a unit of R."
     - name: Singularity.T3CompletionDegree.pSubring_bot_eq
       kind: theorem
       status: proved
