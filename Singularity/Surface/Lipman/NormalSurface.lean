@@ -18,6 +18,8 @@ import Mathlib.Order.KrullDimension
 /-!
 # Normal surfaces as schemes
 
+Handbook: Volume 4, Section 1.2 (Normal surfaces).
+
 Volume 4, Section 1.2 of the handbook needs two facts for the process of Lipman. The normalization of a surface is finite (Theorem 1.2.2), and a normal surface has only finitely many singular points (Lemma 1.2.3 and Theorem 1.2.4). The file `Singularity/Surface/Lipman/IsolatedSingular.lean` proves the second fact for an affine scheme `Spec R`. This file proves both facts for schemes, in the cases that Mathlib supports.
 
 The normalization of an integral scheme `X` is the relative normalization of `X` in its function field `K(X)`. In Mathlib this is `(X.fromSpecStalk (genericPoint X)).normalization`, the relative normalization of the morphism `Spec K(X) → X`. Over an affine open set `U` it is `Spec` of the integral closure of `Γ(X, U)` in `K(X)`.
