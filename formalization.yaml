@@ -11752,12 +11752,12 @@ status:
       note: Target T4 of the milestone HR3 with the conclusion local uniformization (Volume 9, Corollary 3.57.6 of the handbook), for t1 in F. This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean.
     - name: Singularity.T4Assembly.CompletionPrinciple
       kind: statement
-      status: open
-      note: 'Volume IX, Theorem 3.45.12 of the handbook, for Target T4 (issue #676). If E is dense in K, Y is algebraically independent over E, K is finite and separable over E(Y) and E has the property M, then K has the property M. A named statement. It follows from PurelyTranscendentalStep and the transfer of Theorem 5.10.3.'
+      status: proved
+      note: 'Volume IX, Theorem 3.45.12 of the handbook, for Target T4 (issue #676). If E is dense in K, Y is algebraically independent over E, K is finite and separable over E(Y) and E has the property M, then K has the property M. A named statement. It follows from PurelyTranscendentalStep and the transfer of Theorem 5.10.3. It is proved in Singularity.T4CompletionPrinciple.completionPrinciple_holds.'
     - name: Singularity.T4Assembly.PurelyTranscendentalStep
       kind: statement
-      status: open
-      note: 'Volume IX, Proposition 3.45.10 of the handbook, for Target T4 (issue #676). If E is dense in K, Y is algebraically independent over E and E has the property M, then E(Y) has the property M. A named statement. It is not proved.'
+      status: proved
+      note: 'Volume IX, Proposition 3.45.10 of the handbook, for Target T4 (issue #676). If E is dense in K, Y is algebraically independent over E and E has the property M, then E(Y) has the property M. A named statement. It is proved in Singularity.T4CompletionPrinciple.purelyTranscendentalStep_holds.'
     - name: Singularity.T4Assembly.PerturbationInClosure
       kind: statement
       status: open
@@ -11777,11 +11777,43 @@ status:
     - name: Singularity.T4Assembly.propertyMCompleteFirstLevel_of_hypotheses
       kind: theorem
       status: proved
-      note: 'Target T4 of the milestone S12 (issue #676), Volume IX, Theorem 3.57.5 and Corollary 3.57.6 of the handbook. The three named statements CompletionPrinciple, PerturbationInClosure and RationalFieldM give PropertyMCompleteFirstLevel p. They are not proved, and Target T4 is not proved.'
+      note: 'Target T4 of the milestone S12 (issue #676), Volume IX, Theorem 3.57.5 and Corollary 3.57.6 of the handbook. The three named statements CompletionPrinciple, PerturbationInClosure and RationalFieldM give PropertyMCompleteFirstLevel p. CompletionPrinciple is proved in T4CompletionPrinciple. PerturbationInClosure and RationalFieldM are not proved, and Target T4 is not proved.'
     - name: Singularity.T4Assembly.localUniformizationCompleteFirstLevel_of_hypotheses
       kind: theorem
       status: proved
       note: 'Target T4 of the milestone S12 (issue #676), Volume IX, Corollary 3.57.6 of the handbook. The three named statements give LocalUniformizationCompleteFirstLevel p, with Lemma 3.45.6 (hasLocalUniformization_of_hasPropertyM). Target T4 is not proved.'
+    - name: Singularity.IsState.mono
+      kind: theorem
+      status: proved
+      note: 'A state stays a state when some of its parameters are removed.'
+    - name: Singularity.PolynomialState.exists_isState_polynomial
+      kind: theorem
+      status: proved
+      note: 'Box C1 of issue #676, Volume IX, Lemma 3.45.17 of the handbook for one variable. If t is transcendental over E, L = E(t), w(t) < 1 and (A, D) is a state of E, then the localization of A[t] at the center of W gives a state (R, D with t) of L with A in R.'
+    - name: Singularity.CompletionPrinciple.exists_taylor_center
+      kind: theorem
+      status: proved
+      note: 'Box C2 of issue #676, Volume IX, Lemma 3.45.9 of the handbook for one variable. For y transcendental over a dense E and a finite set Z of nonzero polynomials there are c and mu in E with w((y - c)/mu) < 1, w(g(y)) = w(g(c)) and w(g_n(c) mu^n) at most w(g(c)) for g in Z. The proof does not use rank one.'
+    - name: Singularity.CompletionPrinciple.hasPropertyM_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Box C3 of issue #676, Volume IX, Proposition 3.45.10 of the handbook for one variable. If E is dense in L = E(y) with y transcendental over E and E has the property M, then L has the property M.'
+    - name: Singularity.CompletionPrinciple.hasPropertyM_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Box C3 of issue #676 for subfields of K. If F is dense in K, x is transcendental over F and F has the property M, then F(x) has the property M.'
+    - name: Singularity.hasPropertyM_adjoin_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Box C4 of issue #676, Volume IX, Proposition 3.45.10 of the handbook. If E is dense in K, Y is finite and algebraically independent over E and E has the property M, then E(Y) has the property M. The proof does not use rank one or that K is a function field.'
+    - name: Singularity.T4CompletionPrinciple.purelyTranscendentalStep_holds
+      kind: theorem
+      status: proved
+      note: 'Box C5 of issue #676, Volume IX, Proposition 3.45.10 of the handbook. The named statement T4Assembly.PurelyTranscendentalStep p holds for each p.'
+    - name: Singularity.T4CompletionPrinciple.completionPrinciple_holds
+      kind: theorem
+      status: proved
+      note: 'Box C5 of issue #676, Volume IX, Theorem 3.45.12 of the handbook. The named statement T4Assembly.CompletionPrinciple p holds for each p. PerturbationInClosure and RationalFieldM are not proved, and Target T4 is not proved.'
     - name: Singularity.T4PBasis.exists_dense_not_mem_adjoin
       kind: theorem
       status: proved
