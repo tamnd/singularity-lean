@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.AbhyankarResidueField
+import Singularity.Valuation.Abhyankar.ResidueField
 import Mathlib.FieldTheory.TranscendentalSeparable
 
 /-!
@@ -31,7 +31,7 @@ The other properties of `K₀` (algebraic independence, `[K : K₀]` finite, `v�
 
 ## What is not proved
 
-The file does not prove `Singularity.localUniformization_abhyankar`. It does not state the separability of `Kv` over the residue field of `v₀` as an algebra over that residue field. It states the separability over `k(ȳ)` and the fact that the residues of `K₀ ∩ V` lie in `k(ȳ)`. The file `Singularity/Valuation/AbhyankarResidueSeparable.lean` deduces the separability over the residue field of `v₀`. The rest of the proof of Theorem 2.2.1 needs that the defect of `K/K₀` is 1 and that `v` is the only extension of `v₀` to `K`, or the henselization in place of the second fact. The defect is 1 by the generalized stability theorem of Kuhlmann (Volume 5, Theorem 2.2.2). The henselization and this theorem are not in the library.
+The file does not prove `Singularity.localUniformization_abhyankar`. It does not state the separability of `Kv` over the residue field of `v₀` as an algebra over that residue field. It states the separability over `k(ȳ)` and the fact that the residues of `K₀ ∩ V` lie in `k(ȳ)`. The file `Singularity/Valuation/Abhyankar/ResidueSeparable.lean` deduces the separability over the residue field of `v₀`. The rest of the proof of Theorem 2.2.1 needs that the defect of `K/K₀` is 1 and that `v` is the only extension of `v₀` to `K`, or the henselization in place of the second fact. The defect is 1 by the generalized stability theorem of Kuhlmann (Volume 5, Theorem 2.2.2). The henselization and this theorem are not in the library.
 
 ## References
 

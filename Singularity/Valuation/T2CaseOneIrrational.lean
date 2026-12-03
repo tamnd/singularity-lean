@@ -7,12 +7,12 @@ import Singularity.Valuation.T1CutTranscendental
 import Singularity.Valuation.T2CaseOneRational
 import Singularity.Valuation.T2DominanceAtValue
 import Singularity.Valuation.T2RadicalBase
-import Singularity.Valuation.T2TieRational
+import Singularity.Valuation.T2TameRootChange
 
 /-!
 # The irrational case of Case 1 for Target T2
 
-This file is part of the Lean work on Target T2 (issue #580) of the milestone S10. It proves the hypothesis `Singularity.T2CaseOneRational.UnionCaseOneIrrational` (Volume 9, Theorem 5.3.8 of the handbook, the proof, Case 1 with Theorem 5.3.7, when the distance `λ` is not in `QG'`). The proof uses three statements over the union base: the values near `θ₀` (Corollary 4.2.24 in cut form), the distance of a component (Lemmas A3.15 and A3.16) and the Taylor weights near `θ₀` (Lemma 4.2.26, the lower half). These are the statements of `Singularity/Valuation/T1CaseOneOddDominant.lean` for Target T1, with the union base in the place of `k(z)^h`. This file proves all three. Then it gives `Singularity.T2Assembly.DefectStep p r` from the tie theorem of the rational case alone.
+This file is part of the Lean work on Target T2 (issue #580) of the milestone S10. It proves the hypothesis `Singularity.T2CaseOneRational.UnionCaseOneIrrational` (Volume 9, Theorem 5.3.8 of the handbook, the proof, Case 1 with Theorem 5.3.7, when the distance `λ` is not in `QG'`). The proof uses three statements over the union base: the values near `θ₀` (Corollary 4.2.24 in cut form), the distance of a component (Lemmas A3.15 and A3.16) and the Taylor weights near `θ₀` (Lemma 4.2.26, the lower half). These are the statements of `Singularity/Valuation/T1CaseOneOddDominant.lean` for Target T1, with the union base in the place of `k(z)^h`. This file proves all three. With the rational case of `Singularity/Valuation/T2RadicalBase.lean` and `Singularity/Valuation/T2TameRootChange.lean`, it gives `Singularity.T2DefectStep.CaseOneDichotomy p r` and `Singularity.T2Assembly.DefectStep p r`.
 
 ## The setting
 
@@ -40,12 +40,12 @@ Let `B` be the union base of `ψ`, with `ψ(u) ^ n₀ = φ(u)`, in an algebraica
 * `unionCaseOneIrrational_of_cutValueConstant`: `UnionCutValueConstant p r`, `UnionRadicalComponentDistance p r` and `UnionCutTaylorBound p r` imply `Singularity.T2CaseOneRational.UnionCaseOneIrrational p r`.
 * `unionCutValueConstant_holds`, `unionCutTaylorBound_holds`, `unionRadicalComponentDistance_holds`: the three statements hold.
 * `unionCaseOneIrrational_holds`: `Singularity.T2CaseOneRational.UnionCaseOneIrrational p r` holds.
-* `defectStep_of_unionTieRational`: `Singularity.T2CaseOneRational.UnionTieRational p r` implies `Singularity.T2Assembly.DefectStep p r`.
-* `defectStep_of_unionTameRootChange`: `Singularity.T2TieRational.UnionTameRootChange p r` implies `Singularity.T2Assembly.DefectStep p r`.
+* `caseOneDichotomy_holds`: `Singularity.T2DefectStep.CaseOneDichotomy p r` holds.
+* `defectStep_holds`: `Singularity.T2Assembly.DefectStep p r` holds.
 
 ## What is not proved
 
-* `Singularity.T2CaseOneRational.UnionTieRational` and `Singularity.T2TieRational.UnionTameRootChange` are not proved here.
+* The other named hypotheses of `Singularity/Valuation/T2Assembly.lean` are not proved here.
 * Target T2 of the milestone S10 is not proved. This file does not prove it.
 
 ## References
@@ -771,17 +771,14 @@ theorem unionCaseOneIrrational_holds (p r : ℕ) :
     (unionRadicalComponentDistance_holds p r) (unionCutTaylorBound_holds p r) k K Ω V W hS g x φ
     n₀ ψ L θ₀ θ hd hφ hn₀ hcop hψ hC hD hirr
 
-/-- **Proposition 5.4.9 from the tie theorem** (Volume 9 of the handbook, in the setting of Target T2). `Singularity.T2CaseOneRational.UnionTieRational p r` implies `Singularity.T2Assembly.DefectStep p r`. The irrational case is `unionCaseOneIrrational_holds`, and the rational case is `Singularity.T2RadicalBase.unionCaseOneRational_of_tie`. The proof is `Singularity.T2CaseOneRational.caseOneDichotomy_of_unionCases` and `Singularity.T2DominanceAtValue.defectStep_of_caseOne`. `UnionTieRational p r` is not proved here, so Target T2 is not proved here. -/
-theorem defectStep_of_unionTieRational (hTie : T2CaseOneRational.UnionTieRational.{u} p r) :
-    T2Assembly.DefectStep.{u} p r :=
-  T2DominanceAtValue.defectStep_of_caseOne
-    (T2CaseOneRational.caseOneDichotomy_of_unionCases (unionCaseOneIrrational_holds p r)
-      (T2RadicalBase.unionCaseOneRational_of_tie hTie))
+/-- **The dichotomy of Case 1 for Target T2** (Volume 9, Theorem 5.3.8 of the handbook, the proof, Case 1). The named hypothesis `Singularity.T2DefectStep.CaseOneDichotomy p r` holds. The irrational case is `unionCaseOneIrrational_holds`. The rational case is `Singularity.T2RadicalBase.unionCaseOneRational_of_tie` with the tie theorem `Singularity.T2TameRootChange.unionTieRational_holds`. The proof is `Singularity.T2CaseOneRational.caseOneDichotomy_of_unionCases`. -/
+theorem caseOneDichotomy_holds (p r : ℕ) : T2DefectStep.CaseOneDichotomy.{u} p r :=
+  T2CaseOneRational.caseOneDichotomy_of_unionCases (unionCaseOneIrrational_holds p r)
+    (T2RadicalBase.unionCaseOneRational_of_tie T2TameRootChange.unionTieRational_holds)
 
-/-- **Proposition 5.4.9 from the tame root change** (Volume 9 of the handbook, in the setting of Target T2). `Singularity.T2TieRational.UnionTameRootChange p r` implies `Singularity.T2Assembly.DefectStep p r`, by `Singularity.T2TieRational.unionTieRational_of_unionTameRootChange` and `defectStep_of_unionTieRational`. `UnionTameRootChange p r` is not proved here, so Target T2 is not proved here. -/
-theorem defectStep_of_unionTameRootChange
-    (h : T2TieRational.UnionTameRootChange.{u} p r) : T2Assembly.DefectStep.{u} p r :=
-  defectStep_of_unionTieRational (T2TieRational.unionTieRational_of_unionTameRootChange h)
+/-- **Proposition 5.4.9 for Target T2** (Volume 9 of the handbook). The named hypothesis `Singularity.T2Assembly.DefectStep p r` holds, by `caseOneDichotomy_holds` and `Singularity.T2DominanceAtValue.defectStep_of_caseOne`. -/
+theorem defectStep_holds (p r : ℕ) : T2Assembly.DefectStep.{u} p r :=
+  T2DominanceAtValue.defectStep_of_caseOne (caseOneDichotomy_holds p r)
 
 end Main
 

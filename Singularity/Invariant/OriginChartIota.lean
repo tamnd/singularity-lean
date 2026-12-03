@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Invariant.OriginChartResidualOrder
-import Singularity.Invariant.CharacteristicPolyhedronClean
+import Singularity.Threefold.Polyhedron.Clean
 
 /-!
 # The invariant `ι` at the origin of a chart
@@ -45,7 +45,7 @@ Let `k` have exponential characteristic `p`, let `g` be clean with `ord g ≥ p`
 (`charPolyhedron_originTransform_eq_projPolyhedron`). It is `(1/p) N(g')`
 (`charPolyhedron_originTransform`). The proof is the one of the handbook: `g'` is clean
 (`OriginRuns.isClean_originTransform`), and Volume 7, Proposition 1.2.7 applies to it. The
-polyhedra are the ones of `Singularity/Invariant/CharacteristicPolyhedron.lean`, for `h'` as a
+polyhedra are the ones of `Singularity/Threefold/Polyhedron/Basic.lean`, for `h'` as a
 polynomial in `Z'` over the power series ring.
 
 ## Main definitions
