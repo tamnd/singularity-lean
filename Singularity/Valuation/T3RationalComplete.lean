@@ -121,7 +121,7 @@ variable {K : Type*} [CommRing K] (v : Valuation K ℝ≥0) {η : ℝ≥0}
 theorem valuation_le_of_sub_le (hη : η ≤ 1) {a b : K} (h : v (a - b) ≤ η * v b) : v a ≤ v b :=
   calc v a = v (a - b + b) := by rw [sub_add_cancel]
     _ ≤ max (v (a - b)) (v b) := v.map_add _ _
-    _ ≤ v b := max_le (h.trans (mul_le_of_le_one_left (zero_le _) hη)) le_rfl
+    _ ≤ v b := max_le (h.trans (mul_le_of_le_one_left zero_le hη)) le_rfl
 
 /-- **Products of close elements are close.** If `a` is close to `b` and `a'` is close to `b'`, with the relative bound `η ≤ 1`, then `a * a'` is close to `b * b'` with the same bound. -/
 theorem valuation_mul_sub_mul_le (hη : η ≤ 1) {a b a' b' : K} (h : v (a - b) ≤ η * v b)
@@ -134,7 +134,7 @@ theorem valuation_mul_sub_mul_le (hη : η ≤ 1) {a b a' b' : K} (h : v (a - b)
     calc v a * v (a' - b') ≤ v b * (η * v b') := mul_le_mul' ha h'
       _ = η * (v b * v b') := by ring
   · rw [map_mul]
-    calc v (a - b) * v b' ≤ η * v b * v b' := mul_le_mul_right' h _
+    calc v (a - b) * v b' ≤ η * v b * v b' := mul_le_mul_left h _
       _ = η * (v b * v b') := by ring
 
 /-- **Powers of close elements are close.** -/
@@ -171,11 +171,11 @@ section Geometric
 /-- **The step of the bounds.** If `A * L ^ (p - 1) ≤ q ≤ 1`, then `A * (L * q ^ n) ^ p ≤ L * q ^ (n + 1)`. -/
 theorem bound_step {p : ℕ} (hp : p ≠ 0) {A L q : ℝ≥0} (hq : A * L ^ (p - 1) ≤ q) (hq1 : q ≤ 1)
     (n : ℕ) : A * (L * q ^ n) ^ p ≤ L * q ^ (n + 1) := by
-  have hqn : (q ^ n) ^ p ≤ q ^ n := pow_le_of_le_one (zero_le _) (pow_le_one₀ (zero_le _) hq1) hp
+  have hqn : (q ^ n) ^ p ≤ q ^ n := pow_le_of_le_one zero_le (pow_le_one₀ zero_le hq1) hp
   calc A * (L * q ^ n) ^ p = A * L ^ (p - 1) * L * (q ^ n) ^ p := by
         rw [mul_pow, ← pow_sub_one_mul hp L]
         ring
-    _ ≤ q * L * q ^ n := mul_le_mul' (mul_le_mul_right' hq L) hqn
+    _ ≤ q * L * q ^ n := mul_le_mul' (mul_le_mul_left hq L) hqn
     _ = L * q ^ (n + 1) := by ring
 
 /-- **A number below a geometric sequence is `0`.** -/
@@ -183,7 +183,7 @@ theorem eq_zero_of_le_geometric {a C q : ℝ≥0} (hq : q < 1) (h : ∀ n : ℕ,
     a = 0 := by
   have ht : Tendsto (fun n : ℕ => C * q ^ n) atTop (𝓝 0) := by
     simpa using (NNReal.tendsto_pow_atTop_nhds_zero_of_lt_one hq).const_mul C
-  exact le_antisymm (ge_of_tendsto' ht h) (zero_le _)
+  exact le_antisymm (ge_of_tendsto' ht h) zero_le
 
 variable {K : Type*} [Field K] [Valued K ℝ≥0]
 
@@ -212,7 +212,7 @@ theorem exists_lim [CompleteSpace K] [(Valued.v : Valuation K ℝ≥0).IsNontriv
       rw [e]
       refine Valuation.map_add_le _ ?_ ih
       exact (hu (n + k)).trans
-        (mul_le_mul_left' (pow_le_pow_of_le_one (zero_le _) hq.le (Nat.le_add_right n k)) B)
+        (mul_le_mul_right (pow_le_pow_of_le_one zero_le hq.le (Nat.le_add_right n k)) B)
   have hc : CauchySeq u := by
     refine cauchySeq_of_le_geometric (q : ℝ) (B : ℝ) (by exact_mod_cast hq) fun n => ?_
     rw [hdist, Valuation.map_sub_swap]
@@ -351,7 +351,8 @@ theorem taylorStep_sum (W : ι → K) (ψ : K →+ K) {J : Type*} (s : Finset J)
     (b : J → ι → Fin p) :
     taylorStep hζ W ψ (∑ j ∈ s, f j ^ p * pmon p ζ (b j)) =
       ∑ j ∈ s, ψ (f j) ^ p * pmon p W (b j) := by
-  simp only [taylorStep_apply, hζ.coeff_sum, map_sum]
+  rw [taylorStep_apply, hζ.coeff_sum]
+  simp only [map_sum]
   exact (sum_pow_mul_pmon_fiber s (fun j => ψ (f j)) b W).symm
 
 /-- **The Taylor step of a `p`-th power.** -/
@@ -388,10 +389,10 @@ theorem taylorStep_sub_le {W : ι → K} {Kc E : ℝ≥0}
   rw [← sub_mul, ← sub_pow_char, map_mul, map_pow]
   calc Valued.v (ψ (hζ.coeff g β) - ψ' (hζ.coeff g β)) ^ p * Valued.v (pmon p W β)
       ≤ (E * Valued.v (hζ.coeff g β)) ^ p * Valued.v (pmon p ζ β) :=
-        mul_le_mul' (pow_le_pow_left₀ (zero_le _) (h _) p) (hW β)
+        mul_le_mul' (pow_le_pow_left₀ zero_le (h _) p) (hW β)
     _ = E ^ p * Valued.v (hζ.coeff g β ^ p * pmon p ζ β) := by
         rw [map_mul, map_pow, mul_pow, mul_assoc]
-    _ ≤ E ^ p * (Kc * Valued.v g) := mul_le_mul_left' (hKc g β) _
+    _ ≤ E ^ p * (Kc * Valued.v g) := mul_le_mul_right (hKc g β) _
     _ = Kc * E ^ p * Valued.v g := by ring
 
 /-- **The first Taylor step is close to the identity.** If `v (pmon p W β - pmon p ζ β) ≤ η * v (pmon p ζ β)` for each `β`, then `v (Ψ id g - g) ≤ Kc * η * v g`. -/
@@ -407,9 +408,9 @@ theorem taylorStep_id_sub_le {W : ι → K} {Kc η : ℝ≥0}
   refine (Valued.v : Valuation K ℝ≥0).map_sum_le fun β _ => ?_
   rw [map_mul]
   calc Valued.v (hζ.coeff g β ^ p) * Valued.v (pmon p W β - pmon p ζ β)
-      ≤ Valued.v (hζ.coeff g β ^ p) * (η * Valued.v (pmon p ζ β)) := mul_le_mul_left' (hW β) _
+      ≤ Valued.v (hζ.coeff g β ^ p) * (η * Valued.v (pmon p ζ β)) := mul_le_mul_right (hW β) _
     _ = η * Valued.v (hζ.coeff g β ^ p * pmon p ζ β) := by rw [map_mul]; ring
-    _ ≤ η * (Kc * Valued.v g) := mul_le_mul_left' (hKc g β) _
+    _ ≤ η * (Kc * Valued.v g) := mul_le_mul_right (hKc g β) _
     _ = Kc * η * Valued.v g := by ring
 
 variable (p) in
@@ -437,7 +438,7 @@ include hT
 
 theorem lt_one : Kc * η < 1 := by
   by_contra h
-  push_neg at h
+  push Not at h
   have h1 : 1 ≤ (Kc * η) ^ (p - 1) := one_le_pow₀ h
   have h2 : 1 ≤ Kc ^ 2 := one_le_pow₀ hT.one_le
   have h3 : (1 : ℝ≥0) ≤ taylorRate p Kc η :=
@@ -446,7 +447,7 @@ theorem lt_one : Kc * η < 1 := by
   exact (not_le.mpr hT.rate_lt) h3
 
 theorem eta_le : η ≤ Kc * η :=
-  le_mul_of_one_le_left (zero_le _) hT.one_le
+  le_mul_of_one_le_left zero_le hT.one_le
 
 theorem eta_le_one : η ≤ 1 :=
   hT.eta_le.trans hT.lt_one.le
@@ -454,8 +455,8 @@ theorem eta_le_one : η ≤ 1 :=
 theorem rate_ge : Kc * (Kc * η) ^ (p - 1) ≤ taylorRate p Kc η := by
   have h : Kc ≤ Kc ^ 2 := by
     rw [sq]
-    exact le_mul_of_one_le_left (zero_le _) hT.one_le
-  exact mul_le_mul_right' h _
+    exact le_mul_of_one_le_left zero_le hT.one_le
+  exact mul_le_mul_left h _
 
 theorem mon_sub (γ : ι → ℕ) :
     Valued.v (mon (ζ + δ) γ - mon ζ γ) ≤ η * Valued.v (mon ζ γ) :=
@@ -483,7 +484,7 @@ theorem iter_succ_sub_le (n : ℕ) (g : K) :
     calc _ ≤ Kc * (Kc * η * taylorRate p Kc η ^ n) ^ p * Valued.v g :=
           taylorStep_sub_le hζ hT.coeff_le hT.pmon_le ih g
       _ ≤ Kc * η * taylorRate p Kc η ^ (n + 1) * Valued.v g :=
-          mul_le_mul_right' (bound_step hp.out.ne_zero hT.rate_ge hT.rate_lt.le n) _
+          mul_le_mul_left (bound_step hp.out.ne_zero hT.rate_ge hT.rate_lt.le n) _
 
 /-- **The iterates converge.** In a complete field of rank one there is an additive limit `φ` of the iterates. -/
 theorem exists_limit [CompleteSpace K] [(Valued.v : Valuation K ℝ≥0).IsNontrivial] :
@@ -505,12 +506,12 @@ theorem exists_limit [CompleteSpace K] [(Valued.v : Valuation K ℝ≥0).IsNontr
       rw [map_add]
       ring
     rw [e]
-    have b : ∀ x, Valued.v x ≤ max (Valued.v g) (Valued.v h) →
+    have b : ∀ x : K, Valued.v x ≤ max (Valued.v g) (Valued.v h) →
         Kc * η * taylorRate p Kc η ^ n * Valued.v x ≤
           Kc * η * max (Valued.v g) (Valued.v h) * taylorRate p Kc η ^ n := fun x hx =>
-      (mul_le_mul_left' hx _).trans (le_of_eq (by ring))
-    refine (Valuation.map_sub _ _ _).trans
-      (max_le ((Valuation.map_sub _ _ _).trans (max_le ?_ ?_)) ?_)
+      (mul_le_mul_right hx _).trans (le_of_eq (by ring))
+    refine ((Valued.v : Valuation K ℝ≥0).map_sub _ _).trans
+      (max_le (((Valued.v : Valuation K ℝ≥0).map_sub _ _).trans (max_le ?_ ?_)) ?_)
     · exact (hf' n _).trans (b _ ((Valued.v : Valuation K ℝ≥0).map_add g h))
     · exact (hf' n _).trans (b _ (le_max_left _ _))
     · exact (hf' n _).trans (b _ (le_max_right _ _))
@@ -520,6 +521,7 @@ variable {φ : K →+ K} (hφ : IsTaylorLimit hζ Kc η δ φ)
 
 include hφ
 
+omit hT in
 /-- **The limit moves each element only a little.** `v (φ g - g) ≤ Kc * η * v g`. -/
 theorem phi_sub_le (g : K) : Valued.v (φ g - g) ≤ Kc * η * Valued.v g := by
   have h := hφ 0 g
@@ -536,7 +538,7 @@ theorem step_eq (g : K) : taylorStep hζ (ζ + δ) φ g = φ g := by
   have h1 : Valued.v (taylorStep hζ (ζ + δ) φ g - taylorIter hζ (ζ + δ) (n + 1) g) ≤
       Kc * η * taylorRate p Kc η ^ (n + 1) * Valued.v g :=
     (taylorStep_sub_le hζ hT.coeff_le hT.pmon_le (hφ n) g).trans
-      (mul_le_mul_right' (bound_step hp.out.ne_zero hT.rate_ge hT.rate_lt.le n) _)
+      (mul_le_mul_left (bound_step hp.out.ne_zero hT.rate_ge hT.rate_lt.le n) _)
   have h2 := hφ (n + 1) g
   have e : taylorStep hζ (ζ + δ) φ g - φ g =
       (taylorStep hζ (ζ + δ) φ g - taylorIter hζ (ζ + δ) (n + 1) g) -
@@ -578,15 +580,15 @@ theorem mul_mon_sub_le (n : ℕ) : ∀ c γ, Valued.v (φ (c * mon ζ γ) - φ c
     have e : φ (c * mon ζ γ) - φ c * mon (ζ + δ) γ = (φ (c * mon ζ γ) - c * mon ζ γ) -
         (φ c - c) * mon (ζ + δ) γ - c * (mon (ζ + δ) γ - mon ζ γ) := by ring
     rw [e, pow_zero, mul_one]
-    refine (Valuation.map_sub _ _ _).trans
-      (max_le ((Valuation.map_sub _ _ _).trans (max_le ?_ ?_)) ?_)
+    refine ((Valued.v : Valuation K ℝ≥0).map_sub _ _).trans
+      (max_le (((Valued.v : Valuation K ℝ≥0).map_sub _ _).trans (max_le ?_ ?_)) ?_)
     · exact (hT.phi_sub_le hφ _).trans (le_of_eq (by rw [map_mul]; ring))
     · rw [map_mul]
       exact mul_le_mul' (hT.phi_sub_le hφ c) (hT.mon_le γ)
     · rw [map_mul]
       calc Valued.v c * Valued.v (mon (ζ + δ) γ - mon ζ γ)
           ≤ Valued.v c * (Kc * η * Valued.v (mon ζ γ)) :=
-            mul_le_mul_left' ((hT.mon_sub γ).trans (mul_le_mul_right' hT.eta_le _)) _
+            mul_le_mul_right ((hT.mon_sub γ).trans (mul_le_mul_left hT.eta_le _)) _
         _ = _ := by ring
   | succ n ih =>
     intro c γ
@@ -614,7 +616,7 @@ theorem mul_mon_sub_le (n : ℕ) : ∀ c γ, Valued.v (φ (c * mon ζ γ) - φ c
     calc _ ≤ (Kc * η * taylorRate p Kc η ^ n * Valued.v (hζ.coeff c α) *
             Valued.v (mon ζ (divP p (pexp α + γ)))) ^ p *
               Valued.v (pmon p ζ (modP (pexp α + γ))) :=
-          mul_le_mul' (pow_le_pow_left₀ (zero_le _) (ih _ _) p) (hT.pmon_le _)
+          mul_le_mul' (pow_le_pow_left₀ zero_le (ih _ _) p) (hT.pmon_le _)
       _ = (Kc * η * taylorRate p Kc η ^ n) ^ p * Valued.v (hζ.coeff c α) ^ p *
             (Valued.v (mon ζ (divP p (pexp α + γ))) ^ p *
               Valued.v (pmon p ζ (modP (pexp α + γ)))) := by ring
@@ -623,9 +625,9 @@ theorem mul_mon_sub_le (n : ℕ) : ∀ c γ, Valued.v (φ (c * mon ζ γ) - φ c
           rw [← hv, map_mul, map_pow]
           ring
       _ ≤ (Kc * η * taylorRate p Kc η ^ n) ^ p * (Kc * Valued.v c) * Valued.v (mon ζ γ) :=
-          mul_le_mul_right' (mul_le_mul_left' (hT.coeff_le c α) _) _
+          mul_le_mul_left (mul_le_mul_right (hT.coeff_le c α) _) _
       _ = Kc * (Kc * η * taylorRate p Kc η ^ n) ^ p * Valued.v c * Valued.v (mon ζ γ) := by ring
-      _ ≤ _ := mul_le_mul_right' (mul_le_mul_right'
+      _ ≤ _ := mul_le_mul_left (mul_le_mul_left
           (bound_step hp.out.ne_zero hT.rate_ge hT.rate_lt.le n) _) _
 
 /-- **The limit maps monomials in `ζ` to monomials in `ζ + δ`.** `φ (c * ζ ^ γ) = φ c * (ζ + δ) ^ γ`. -/
@@ -648,13 +650,13 @@ theorem mul_sub_le (n : ℕ) : ∀ x y, Valued.v (φ (x * y) - φ x * φ y) ≤
     have e : φ (x * y) - φ x * φ y =
         (φ (x * y) - x * y) - (φ x - x) * φ y - x * (φ y - y) := by ring
     rw [e, pow_zero, mul_one]
-    refine (Valuation.map_sub _ _ _).trans
-      (max_le ((Valuation.map_sub _ _ _).trans (max_le ?_ ?_)) ?_)
+    refine ((Valued.v : Valuation K ℝ≥0).map_sub _ _).trans
+      (max_le (((Valued.v : Valuation K ℝ≥0).map_sub _ _).trans (max_le ?_ ?_)) ?_)
     · exact (hT.phi_sub_le hφ _).trans (le_of_eq (by rw [map_mul]; ring))
     · rw [map_mul]
       exact mul_le_mul' (hT.phi_sub_le hφ x) (hT.phi_le hφ y)
     · rw [map_mul]
-      exact (mul_le_mul_left' (hT.phi_sub_le hφ y) _).trans (le_of_eq (by ring))
+      exact (mul_le_mul_right (hT.phi_sub_le hφ y) _).trans (le_of_eq (by ring))
   | succ n ih =>
     intro x y
     have hxy : x * y = ∑ α, ∑ β, (hζ.coeff x α * hζ.coeff y β) ^ p * mon ζ (pexp α + pexp β) := by
@@ -680,20 +682,20 @@ theorem mul_sub_le (n : ℕ) : ∀ x y, Valued.v (φ (x * y) - φ x * φ y) ≤
     rw [key]
     refine (Valued.v : Valuation K ℝ≥0).map_sum_le fun α _ =>
       (Valued.v : Valuation K ℝ≥0).map_sum_le fun β _ => ?_
-    rw [map_mul, map_pow, map_mul]
+    rw [Valuation.map_mul, Valuation.map_pow, Valuation.map_mul]
     calc _ ≤ (Kc * η * taylorRate p Kc η ^ n * Valued.v (hζ.coeff x α) *
             Valued.v (hζ.coeff y β)) ^ p *
               (Valued.v (pmon p ζ α) * Valued.v (pmon p ζ β)) :=
-          mul_le_mul' (pow_le_pow_left₀ (zero_le _) (ih _ _) p)
+          mul_le_mul' (pow_le_pow_left₀ zero_le (ih _ _) p)
             (mul_le_mul' (hT.pmon_le α) (hT.pmon_le β))
       _ = (Kc * η * taylorRate p Kc η ^ n) ^ p * (Valued.v (hζ.coeff x α ^ p * pmon p ζ α) *
             Valued.v (hζ.coeff y β ^ p * pmon p ζ β)) := by
           simp only [map_mul, map_pow]
           ring
       _ ≤ (Kc * η * taylorRate p Kc η ^ n) ^ p * ((Kc * Valued.v x) * (Kc * Valued.v y)) :=
-          mul_le_mul_left' (mul_le_mul' (hT.coeff_le x α) (hT.coeff_le y β)) _
+          mul_le_mul_right (mul_le_mul' (hT.coeff_le x α) (hT.coeff_le y β)) _
       _ = Kc ^ 2 * (Kc * η * taylorRate p Kc η ^ n) ^ p * Valued.v x * Valued.v y := by ring
-      _ ≤ _ := mul_le_mul_right' (mul_le_mul_right'
+      _ ≤ _ := mul_le_mul_left (mul_le_mul_left
           (bound_step (A := Kc ^ 2) (L := Kc * η) (q := taylorRate p Kc η) hp.out.ne_zero le_rfl
             hT.rate_lt.le n) _) _
 
@@ -723,7 +725,7 @@ theorem phi_surjective [CompleteSpace K] [(Valued.v : Valuation K ℝ≥0).IsNon
     | succ j ih =>
       rw [husucc, Valuation.map_sub_swap, pow_succ]
       calc _ ≤ Kc * η * Valued.v (u j) := hT.phi_sub_le hφ _
-        _ ≤ Kc * η * (Valued.v y * (Kc * η) ^ j) := mul_le_mul_left' ih _
+        _ ≤ Kc * η * (Valued.v y * (Kc * η) ^ j) := mul_le_mul_right ih _
         _ = _ := by ring
   let s : ℕ → K := fun n => ∑ j ∈ Finset.range n, u j
   have hs : ∀ n, φ (s n) = y - u n := by
@@ -772,14 +774,16 @@ theorem exists_coeff_bound [CompleteSpace K]
     have h0 := hC (fun β => hζ.coeff g β ^ p) (fun β => pow_mem_pthPowers p _) β
     rwa [← hζ.coeff_spec g] at h0
   have hM : Valued.v (pmon p ζ β) ≤ ∑ β, Valued.v (pmon p ζ β) :=
-    Finset.single_le_sum (fun i _ => zero_le _) (Finset.mem_univ β)
+    Finset.single_le_sum (f := fun β => Valued.v (pmon p ζ β)) (fun i _ => zero_le)
+      (Finset.mem_univ β)
   rw [map_mul]
   calc Valued.v (hζ.coeff g β ^ p) * Valued.v (pmon p ζ β)
       ≤ (C * Valued.v g) * ∑ β, Valued.v (pmon p ζ β) := mul_le_mul' h hM
     _ = (C * ∑ β, Valued.v (pmon p ζ β)) * Valued.v g := by ring
     _ ≤ max 1 (C * ∑ β, Valued.v (pmon p ζ β)) * Valued.v g :=
-        mul_le_mul_right' (le_max_right _ _) _
+        mul_le_mul_left (le_max_right _ _) _
 
+include hζ in
 /-- **Automorphisms of a complete field.** Volume 9, Theorem 7.4.5 of the handbook (Theorem 6.11.5). Let `K` be a complete valued field of rank one and characteristic `p` with a finite `p`-basis `ζ`, and let `k` be a perfect field with an algebra map into `K`. There is a constant `Kc ≥ 1` with the following property. Let `η` satisfy `Kc ^ 2 * (Kc * η) ^ (p - 1) < 1`, and let `v (δ i) ≤ η * v (ζ i)` for each `i`. Then there is an automorphism `φ` of `K` over `k` with `φ (ζ i) = ζ i + δ i` for each `i`. It keeps the values, `v (φ g - g) ≤ Kc * η * v g` for each `g`, and `φ` and its inverse are continuous. -/
 theorem exists_algEquiv (k : Type*) [Field k] [ExpChar k p] [PerfectRing k p] [Algebra k K]
     [CompleteSpace K] [(Valued.v : Valuation K ℝ≥0).IsNontrivial] :
