@@ -14857,3 +14857,35 @@ status:
       kind: theorem
       status: proved
       note: 'Target T1 in dimension 4, issue #509. For a prime p, LocalUniformizationDefectOneFinitelyGeneratedFour p holds. This is the case r = 3 of T1Proof.localUniformizationDefectOneFinitelyGenerated_holds.'
+    - name: Singularity.T6Coarsening.IsSmallestNontrivialConvexSubgroup
+      kind: definition
+      status: proved
+      note: 'Target T6, issue #687, box B2. The subgroup is the smallest convex subgroup that is not trivial. Volume 9, proof of Proposition 3.43.8 of the handbook.'
+    - name: Singularity.T6Coarsening.IsSmallestNontrivialConvexSubgroup.mulArchimedean
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B2. The smallest nontrivial convex subgroup is archimedean. Volume 9, proof of Proposition 3.43.8, with Volume 3, Lemma 1.2.6 of the handbook.'
+    - name: Singularity.T6Coarsening.exists_isSmallestNontrivialConvexSubgroup_of_two_le_ringKrullDim
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B2. If trdeg_k K is finite and V has rank at least 2, then the rank is at most trdeg_k K, and the value group has a smallest nontrivial convex subgroup, which is not the whole group and is archimedean. Volume 9, proof of Proposition 3.43.8, with Volume 3, Corollary 2.1.6 and Lemma 1.2.6 of the handbook.'
+    - name: Singularity.T6Coarsening.exists_pow_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687. Let w have value in an archimedean subgroup H, below 1. For a finite set of elements of the coarsening along H, there is N with c w^N in V for each c. Volume 9, Step (i) of the proof of Proposition 3.43.8 of the handbook.'
+    - name: Singularity.T6Coarsening.reductionOfLE_coarsening_ne_top
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B3. For a nontrivial convex subgroup H, the image of V in the residue field of the coarsening along H is not the whole field. Volume 9, proof of Proposition 3.43.8 of the handbook.'
+    - name: Singularity.T6Coarsening.valuation_algebraMap_reductionOfLE_coarsening
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B3. The residue valuation on the residue field of the coarsening is trivial on k. Volume 9, proof of Proposition 3.43.8 of the handbook.'
+    - name: Singularity.T6Coarsening.residueTrdeg_coarsening_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B3. For a nontrivial convex subgroup H, the residue field of the coarsening along H is not algebraic over k. Volume 9, proof of Proposition 3.43.8 of the handbook.'
+    - name: Singularity.T6Coarsening.hasLocalUniformization_coarsening
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B3. If local uniformization holds in each transcendence degree m < n, then the coarsening along a nontrivial convex subgroup has local uniformization. Volume 9, proof of Proposition 3.43.8, with Lemma 3.43.4 of the handbook. Proposition 3.43.8 itself is not proved here.'
