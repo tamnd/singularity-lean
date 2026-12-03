@@ -41,7 +41,7 @@ Let `L/K` be a finite extension, let `W` be a valuation subring of `L` and let `
 * `Singularity.IsInT7Class.of_finiteDimensional`: **Proposition 11.2.6.** The class goes up to a finite extension.
 * `Singularity.IsInT7Class.comap_of_finiteDimensional`: **Proposition 11.2.5, part 1.** The class goes down to a subfield of finite index.
 * `Singularity.T7ClassGeneral.surjective_algebraMap_residueField_of_forall_mem` and `Singularity.T7ClassGeneral.ringKrullDim_eq_of_forall_mem`: **Proposition 11.2.5, part 4 (B1.3).** Let `R ⊆ V` be a local domain essentially of finite type over `k` with fraction field `K`. If the residue field of `V` is `k`, then the residue field of `R` is `k`, and `dim R = trdeg_k K`.
-* `Singularity.IsInT7Class.frobeniusField`: **Proposition 11.2.9, part 2 (B1.4).** If `(L, W)` is in the class and `k` is perfect, then `(L ^ q, W ∩ L ^ q)` is in the class.
+* `Singularity.IsInT7Class.frobenius`: **Proposition 11.2.9, part 2 (B1.4).** If `(L, W)` is in the class and `k` is perfect, then `(L ^ q, W ∩ L ^ q)` is in the class.
 * `Singularity.T7ClassGeneral.valueSubgroup_frobeniusField`: the values of `L ^ q` are the `q`-th powers of the values of `L`, that is `Γ_{L ^ q} = q Γ_L`.
 
 ## The proof
@@ -246,10 +246,10 @@ theorem mulArchimedean_valueGroup_of_finiteDimensional [FiniteDimensional K L]
   rw [map_one] at hb1
   obtain ⟨n, hn⟩ := exists_valuation_pow_lt_of_ringKrullDim_eq_one W' hV hb1
     (b := (a : K)⁻¹) (inv_ne_zero a.ne_zero)
-  rw [← map_pow, T1DescentAssembly.valuation_lt_iff_of_comap_eq (A := W) rfl, map_pow, map_inv₀,
-    map_inv₀, map_inv₀, hav, hbv, ← Units.val_inv_eq_inv_val, ← Units.val_inv_eq_inv_val,
-    ← Units.val_pow_eq_pow_val, Units.val_lt_val, inv_pow, inv_lt_inv_iff, ← pow_mul,
-    mul_comm, pow_mul] at hn
+  rw [← map_pow, T1DescentAssembly.valuation_lt_iff_of_comap_eq (A := W) rfl] at hn
+  simp only [map_pow, map_inv₀, hav, hbv] at hn
+  rw [← Units.val_inv_eq_inv_val, ← Units.val_inv_eq_inv_val, ← Units.val_pow_eq_pow_val,
+    Units.val_lt_val, inv_pow, inv_lt_inv_iff, ← pow_mul, mul_comm, pow_mul] at hn
   exact ⟨n, (pow_le_pow_iff_left he.ne').1 hn.le⟩
 
 /-- **The rank 1 goes up to a finite extension** (Volume 9, Lemma 2.8.2 of the handbook, Proposition 11.2.6, part 1, of the textbook, box B1.1). Let `L/K` be finite. If `W ∩ K` has rank 1, then `W` has rank 1. Its value group is archimedean (`mulArchimedean_valueGroup_of_finiteDimensional`), and it contains the value group of `W ∩ K`, which is not trivial. -/
@@ -335,12 +335,12 @@ variable {k M F : Type*} [Field k] [Field M] [Field F] [Algebra k M] [Algebra k 
 
 /-- **A subfield of a function field is a function field** (Volume 9, Lemma 2.8.2 of the handbook, Lemma 11.2.1, part 1, and Exercise 4 of Section 11.2 of the textbook). Let `k ⊆ M ⊆ F`, where `F/k` is a function field. Then `M/k` is a function field. The image of `M` is an intermediate field of `F/k` (`Singularity.T6CompleteCase.isFunctionField_of_isFunctionField`). -/
 theorem isFunctionField_of_isScalarTower (hF : IsFunctionField k F) : IsFunctionField k M := by
-  have hE := T6CompleteCase.isFunctionField_of_isFunctionField hF
-    (IsScalarTower.toAlgHom k M F).fieldRange
+  set f := IsScalarTower.toAlgHom k M F
+  have hE := T6CompleteCase.isFunctionField_of_isFunctionField hF f.fieldRange
   rw [IsFunctionField, IntermediateField.fg_top_iff] at hE ⊢
-  exact Algebra.EssFiniteType.of_surjective
-    (AlgEquiv.ofInjectiveField (IsScalarTower.toAlgHom k M F)).symm.toAlgHom
-    (AlgEquiv.ofInjectiveField (IsScalarTower.toAlgHom k M F)).symm.surjective
+  let g : M ≃ₐ[k] f.fieldRange := (AlgEquiv.ofInjectiveField f).trans
+    (Subalgebra.equivOfEq _ _ (AlgHom.fieldRange_toSubalgebra f).symm)
+  exact Algebra.EssFiniteType.of_surjective g.symm.toAlgHom g.symm.surjective
 
 end FunctionField
 
@@ -417,7 +417,11 @@ theorem surjective_algebraMap_residueField_of_forall_mem (hRV : ∀ r : R, algeb
   have h1' : V.valuation (algebraMap R M u * algebraMap R M (u⁻¹ : Rˣ)) = 1 := by
     rw [← map_mul, Units.mul_inv, map_one, map_one]
   rw [map_mul] at h1'
-  exact (lt_irrefl (1 : V.ValueGroup)) (h1' ▸ (mul_le_of_le_one_right' hb).trans_lt ha)
+  have hlt : (1 : V.ValueGroup) < 1 :=
+    calc (1 : V.ValueGroup) = _ := h1'.symm
+      _ ≤ V.valuation (algebraMap R M u) := mul_le_of_le_one_right' hb
+      _ < 1 := ha
+  exact lt_irrefl _ hlt
 
 /-- **The dimension of a local domain below `V`** (Volume 9, Lemma 2.8.2, part 3, of the handbook, Proposition 11.2.5, part 4, of the textbook, box B1.3). Let `R` be a local domain essentially of finite type over `k`, with fraction field `M`, and with image in `V`. If the residue field of `V` is `k` and `trdeg_k M = n`, then `dim R = n`. The residue field of `R` is `k` (`surjective_algebraMap_residueField_of_forall_mem`), and the dimension formula D1 (`Singularity.Algebra.ringKrullDim_add_trdeg_residueField`) gives `dim R + 0 = n`. -/
 theorem ringKrullDim_eq_of_forall_mem [IsDomain R] [Algebra.EssFiniteType k R] [IsFractionRing R M]
@@ -429,7 +433,7 @@ theorem ringKrullDim_eq_of_forall_mem [IsDomain R] [Algebra.EssFiniteType k R] [
     obtain ⟨c, rfl⟩ := hsurj x
     exact isAlgebraic_algebraMap c⟩
   have h := Algebra.ringKrullDim_add_trdeg_residueField k (R := R) M
-  rw [Algebra.trdeg_eq_zero, hn] at h
+  rw [trdeg_eq_zero, hn] at h
   simpa using h
 
 end LocalDomain
@@ -461,8 +465,9 @@ variable (k L : Type*) [Field k] [Field L] [Algebra k L] (p e : ℕ) [ExpChar k 
 def frobeniusField : IntermediateField k L :=
   (iterateFrobenius L p e).fieldRange.toIntermediateField fun c => by
     refine ⟨algebraMap k L ((iterateFrobeniusEquiv k p e).symm c), ?_⟩
-    rw [iterateFrobenius_def, ← map_pow, ← iterateFrobeniusEquiv_apply,
-      RingEquiv.apply_symm_apply]
+    have h := (iterateFrobeniusEquiv k p e).apply_symm_apply c
+    rw [iterateFrobeniusEquiv_def] at h
+    rw [iterateFrobenius_def, ← map_pow, h]
 
 variable {k L p e} in
 /-- The elements of `L ^ q` are the `q`-th powers. -/
@@ -507,31 +512,37 @@ variable {k : Type*} [Field k] {L : Type u} [Field L] [Algebra k L] {p e : ℕ} 
   [IsScalarTower k W L]
 
 /-- **The Frobenius map keeps the class** (Volume 9, Proposition 2.8.4, part 2, of the handbook, Proposition 11.2.9, part 2, of the textbook, box B1.4). Let `k` be perfect of exponential characteristic `p`, let `q = p ^ e`, and let `(L, W)` be in the class `C(n, k)`. Then the field `L ^ q` with the restriction of `W` is in the class `C(n, k)`. The extension `L / L ^ q` is purely inseparable, so `Singularity.T7ClassClosure` gives the rank 1, and it is algebraic, so the transcendence degree does not change. -/
-theorem frobeniusField [Algebra k (W.comap (algebraMap (frobeniusField k L p e) L))]
-    [IsScalarTower k (W.comap (algebraMap (frobeniusField k L p e) L)) (frobeniusField k L p e)]
+theorem frobenius [Algebra k (W.comap (algebraMap (frobeniusField k L p e) L))]
+    [IsScalarTower k (W.comap (algebraMap (frobeniusField k L p e) L))
+      (frobeniusField k L p e)]
     (h : IsInT7Class k n W) :
     IsInT7Class k n (W.comap (algebraMap (frobeniusField k L p e) L)) := by
-  set K₀ := frobeniusField k L p e
-  have : ExpChar K₀ p := expChar_of_injective_algebraMap (algebraMap K₀ L).injective p
+  have : ExpChar (frobeniusField k L p e) p :=
+    expChar_of_injective_algebraMap (algebraMap k (frobeniusField k L p e)).injective p
   have hq := pow_mem_fieldRange_frobeniusField k L p e
-  have : IsPurelyInseparable K₀ L := T7ClassClosure.isPurelyInseparable_of_pow_mem hq
-  refine
-    { isFunctionField := T6CompleteCase.isFunctionField_of_isFunctionField h.isFunctionField K₀
-      trdeg_eq := ?_
-      ringKrullDim_eq := (T7ClassClosure.ringKrullDim_eq_of_pow_mem hq rfl).symm.trans
-        h.ringKrullDim_eq
-      surjective_algebraMap_residueField :=
-        surjective_algebraMap_residueField_comap W h.surjective_algebraMap_residueField }
-  rw [← h.trdeg_eq, ← trdeg_add_eq k K₀ (A := L), Algebra.trdeg_eq_zero (R := K₀) (A := L),
-    add_zero]
+  have : IsPurelyInseparable (frobeniusField k L p e) L :=
+    T7ClassClosure.isPurelyInseparable_of_pow_mem hq
+  have h1 : IsFunctionField k (frobeniusField k L p e) :=
+    T6CompleteCase.isFunctionField_of_isFunctionField h.isFunctionField _
+  have h2 : Algebra.trdeg k (frobeniusField k L p e) = n := by
+    rw [← h.trdeg_eq, ← trdeg_add_eq k (frobeniusField k L p e) (A := L),
+      trdeg_eq_zero (R := frobeniusField k L p e) (A := L), add_zero]
+  have h3 : ringKrullDim (W.comap (algebraMap (frobeniusField k L p e) L)) = 1 :=
+    (T7ClassClosure.ringKrullDim_eq_of_pow_mem hq rfl).symm.trans h.ringKrullDim_eq
+  have h4 := surjective_algebraMap_residueField_comap (K := frobeniusField k L p e) W
+    h.surjective_algebraMap_residueField
+  exact ⟨h1, h2, h3, h4⟩
 
+omit [Algebra k W] [IsScalarTower k W L] in
 /-- **The Frobenius map keeps the value group** (Volume 9, Proposition 2.8.4, part 2, of the handbook, Proposition 11.2.9, part 2, of the textbook, box B1.4). The restriction of `W` to `L ^ q` has the rational rank of `W`, and its value group is finitely generated if and only if the value group of `W` is finitely generated. -/
 theorem rationalRank_frobeniusField :
-    rationalRank (W.comap (algebraMap (frobeniusField k L p e) L)) = rationalRank W ∧
-      (Module.Finite ℤ (Additive (W.comap (algebraMap (frobeniusField k L p e) L)).ValueGroupˣ) ↔
+    rationalRank (W.comap (algebraMap (frobeniusField k L p e) L)) =
+        rationalRank W ∧
+      (Module.Finite ℤ
+          (Additive (W.comap (algebraMap (frobeniusField k L p e) L)).ValueGroupˣ) ↔
         Module.Finite ℤ (Additive W.ValueGroupˣ)) := by
-  set K₀ := frobeniusField k L p e
-  have : ExpChar K₀ p := expChar_of_injective_algebraMap (algebraMap K₀ L).injective p
+  have : ExpChar (frobeniusField k L p e) p :=
+    expChar_of_injective_algebraMap (algebraMap k (frobeniusField k L p e)).injective p
   have hq := pow_mem_fieldRange_frobeniusField k L p e
   exact ⟨(T7ClassClosure.rationalRank_eq_of_pow_mem hq rfl).symm,
     ⟨T7ClassClosure.module_finite_valueGroup_of_pow_mem hq rfl,

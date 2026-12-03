@@ -19925,7 +19925,7 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7, issue #685, box B1.4, Volume IX, Proposition 2.8.4, part 2, of the handbook. The values of L^q are the q-th powers of the values of L.'
-    - name: Singularity.IsInT7Class.frobeniusField
+    - name: Singularity.IsInT7Class.frobenius
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7, issue #685, box B1.4, Volume IX, Proposition 2.8.4, part 2, of the handbook. For a perfect field k, if (L, W) is in C(n, k), then L^q with the restriction of W is in C(n, k).'
