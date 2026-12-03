@@ -16907,6 +16907,26 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). At each prime q that contains X2^2 - X0 X1, the chart y^2 = rt'' of the join is regular if and only if q is not the ideal of the origin. So the singular locus of the chart is the point gamma.'
+    - name: Singularity.T8PrincipalGenerator.exists_mem_associated_of_span_eq_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. In a local ring, if a nonempty finite set F generates the principal ideal (g), then g and some element of F are associated.'
+    - name: Singularity.T8PrincipalGenerator.exists_mem_span_singleton_eq_of_isPrincipal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. In a local ring, if a nonempty finite set F generates a principal ideal, then one element of F generates it.'
+    - name: Singularity.T8PrincipalGenerator.exists_mem_span_singleton_eq_of_isInvertibleAt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. In a local ring, if a finite set F generates an invertible ideal (IsInvertibleAt), then one element of F generates it, and this element is a nonzerodivisor.'
+    - name: Singularity.T8PrincipalGenerator.isPrincipalAtCenter_of_isInvertibleAt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If the ideal F A_P of the local ring at the center of V on the chart A is invertible (IsInvertibleAt), then F generates a principal ideal at the center (IsPrincipalAtCenter). This is the converse of isInvertibleAt_of_isPrincipalAtCenter.'
+    - name: Singularity.T8PrincipalGenerator.isPrincipalAtCenter_iff_isInvertibleAt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A finite set F in a chart A generates a principal ideal at the center of V if and only if the ideal F A_P of the local ring at the center is invertible.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
