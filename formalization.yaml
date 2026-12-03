@@ -12614,6 +12614,46 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 6.12.1, part 1, of the handbook. If u ^ p is in F for each u in L, w extends v and the index of the value groups is finite, then the index of the p-th powers is the same for the two value groups."
+    - name: Singularity.T3CompletionDegree.pDegree
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The p-degree [F : F^p] of a field F, as the dimension of F over the subfield pthPowers F p. It is 0 if the dimension is infinite."
+    - name: Singularity.T3CompletionDegree.isClosed_pthPowers
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.2, part 1, of the handbook. In a complete valued field of rank one and characteristic p, the subfield K^p is closed."
+    - name: Singularity.T3CompletionDegree.closure_image_pthPowers
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. For a valued field F of rank one and characteristic p, the closure in the completion of the image of F^p is the subfield of p-th powers of the completion. So F^p is dense in it, and it is closed."
+    - name: Singularity.T3CompletionDegree.isClosed_submodule
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, fact (F1). In a complete valued field K of rank one and characteristic p, each subspace of finite dimension over K^p is closed."
+    - name: Singularity.T3CompletionDegree.span_image_eq_top
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.2, part 2, of the handbook. If f maps E into a complete field K with a dense image and a finite set spans E over E^p, then its image spans K over K^p."
+    - name: Singularity.T3CompletionDegree.pDegree_completion_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3, parts 1 and 2 (Lemma 6.1.3), of the handbook. If F has finite p-degree, then the completion has finite p-degree, and its p-degree is at most that of F."
+    - name: Singularity.T3CompletionDegree.exists_valuation_coeff_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.7, of the handbook, the equivalence of norms in its proof. For a finite family that is linearly independent over K^p in a complete field K, the values of the coordinates are at most C times the value of the vector."
+    - name: Singularity.T3CompletionDegree.exists_valuation_sub_pow_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.7 (Lemma 6.8.4), of the handbook, in multiplicative form. There is C such that for each c in M and y in K some m in M has v(c - m ^ p) at most C times v(c - y ^ p)."
+    - name: Singularity.T3CompletionDegree.exists_pos_le_valuation_sub_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.11.12, part 1, and Proposition 6.11.11, part 6, the first claim, of the handbook. If s is not a p-th power in a complete field K of rank one, then there is a positive ε with ε at most v(s - b ^ p) for each b."
+    - name: Singularity.T3CompletionDegree.valuation_sub_pow_eq_of_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 6.11.11, part 6, the second claim, of the handbook. If v(s' - s) is less than such a bound ε, then v(s' - b ^ p) = v(s - b ^ p) for each b."
     - name: Singularity.WeakPatching
       kind: definition
       status: proved

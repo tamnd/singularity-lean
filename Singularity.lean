@@ -471,6 +471,7 @@ import Singularity.Valuation.NormOrthogonal
 import Singularity.Valuation.UniformGain
 import Singularity.Valuation.TranslationCoefficients
 import Singularity.Valuation.StepByPthRoot
+import Singularity.Valuation.T3CompletionDegree
 import Singularity.Valuation.T3StepCriterion
 import Singularity.Scheme.PatchingChains
 import Singularity.Valuation.T1MonomialChart
