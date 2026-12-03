@@ -12584,8 +12584,8 @@ status:
       note: Part T5-R of Target T5 when the approximation type of t2 over k(x, t1) is algebraic. This is a definition of a proposition, not an axiom. It is open.
     - name: Singularity.PropertyMSecondLevelTranscendental
       kind: statement
-      status: open
-      note: Part T5-R of Target T5 when the approximation type of t2 over k(x, t1) is not algebraic, the case of Target T9. This is a definition of a proposition, not an axiom. The reduction to Target T9 is not in Lean.
+      status: proved
+      note: Part T5-R of Target T5 when the approximation type of t2 over k(x, t1) is not algebraic, the case of Target T9. This is a definition of a proposition, not an axiom. It is proved for each p in Singularity.T5Transcendental.propertyMSecondLevelTranscendental_holds.
     - name: Singularity.propertyMSecondLevel_of_cases
       kind: theorem
       status: proved
@@ -12712,8 +12712,8 @@ status:
       note: 'HR1, HR2, HR3a, HR3b, HR3d and HR3e of the plan of Target T5. HR3c, HR4 and HR5 give Part T5-HR. Not proved.'
     - name: Singularity.T5Assembly.T5TranscendentalHypotheses
       kind: statement
-      status: open
-      note: 'The hypotheses of the transcendental case of Target T5: Target T9 and Volume IX, Theorem 3.47.2, part 3 of the handbook (Singularity.T4Assembly.RationalFieldM). Not proved.'
+      status: proved
+      note: 'The hypotheses of the transcendental case of Target T5: Target T9 and Volume IX, Theorem 3.47.2, part 3 of the handbook (Singularity.T4Assembly.RationalFieldM). It is proved for each p in Singularity.T5Transcendental.t5TranscendentalHypotheses_holds.'
     - name: Singularity.T5Assembly.T5DescentHypotheses
       kind: statement
       status: open
@@ -12826,6 +12826,30 @@ status:
       kind: theorem
       status: proved
       note: 'Box A4 of the plan of Target T5 in a conditional form. The open hypotheses give Part T5-HR. Target T5 is not proved.'
+    - name: Singularity.T5Transcendental.t5TranscendentalHypotheses_holds
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. T5Assembly.T5TranscendentalHypotheses p holds for each p, from Target T9 and T4Final.rationalFieldM_holds.'
+    - name: Singularity.T5Transcendental.propertyMSecondLevelTranscendental_holds
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678, box A2 of the plan. PropertyMSecondLevelTranscendental p holds for each p (Volume 9, Corollary 3.59.11 of the handbook).'
+    - name: Singularity.T5Transcendental.T5DescentRemainingHypotheses
+      kind: statement
+      status: open
+      note: 'Target T5, issue #678. The two hypotheses of the descent that are not proved: the exchange of the levels (box C1) and Corollaries P prime and P double prime. Not proved.'
+    - name: Singularity.T5Transcendental.T5DescentRemainingHypotheses.toT5DescentOpenHypotheses
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. The remaining hypotheses give T5AssemblyDischarged.T5DescentOpenHypotheses p, because Theorem 3.47.2 and the separability are proved.'
+    - name: Singularity.T5Transcendental.hasPropertyM_of_not_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Cell 1 of the plan of Target T5. If the distance of t1 from k(x) is infinite, then box C1 alone gives the property M of F.'
+    - name: Singularity.T5Transcendental.propertyMSecondLevelAlgebraic_of_remaining
+      kind: theorem
+      status: proved
+      note: 'Box A3 of the plan of Target T5 in a conditional form. The remaining hypotheses of the descent and SLE give the statement of Part T5-R in the case of algebraic type. Target T5 is not proved.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved
