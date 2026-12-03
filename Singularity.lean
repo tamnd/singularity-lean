@@ -565,6 +565,7 @@ import Singularity.Valuation.T3PthPowerDistance
 import Singularity.Valuation.T3PBasisExchange
 import Singularity.Valuation.T3PBasisClosure
 import Singularity.Valuation.T3PBasisChoice
+import Singularity.Valuation.T3CompletionEmbedding
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
