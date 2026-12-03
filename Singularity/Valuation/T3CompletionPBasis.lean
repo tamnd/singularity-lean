@@ -9,7 +9,7 @@ import Singularity.Valuation.TameCorankOne
 /-!
 # The `p`-basis of the completion and the bound `s ≤ d`
 
-This file is part of the Lean work on Target T3 (milestone S11, issue #673), step B3 of the proof tree. It continues `Singularity/Valuation/T3CompletionDegree.lean`. It proves Lemma 7.2.3 of Volume 9 of the handbook (Lemma 6.1.3) in full: the `p`-basis of `F` generates the completion `F̂` over `F̂^p`, a maximal `p`-independent subfamily of it is a `p`-basis of `F̂`, and `s ≤ d ≤ m + 1`.
+This file is part of the Lean work on Target T3 (milestone S11, issue #673), step B3 of the proof tree. It continues `Singularity/Valuation/T3CompletionDegree.lean`. It proves Lemma 7.2.3 of Volume 9 of the handbook (Lemma 6.1.3) in full: the `p`-basis of `F` generates the completion `F̂` over `F̂^p`, a maximal `p`-independent subfamily of it is a `p`-basis of `F̂`, and `s ≤ d ≤ m + 1`. It also proves Remark 7.2.20 (Remark 6.8.15) and the first step of Corollary 7.2.18, items 1 and 5 (Corollary 6.8.14).
 
 The valuations take values in `ℝ≥0`, as in `Singularity/Valuation/T3CompletionDegree.lean`. The `p`-monomials, the `p`-independent sets and the `p`-bases are those of `Singularity/Algebra/PBasis.lean` and `Singularity/Algebra/PIndependence.lean`, over the prime field `⊥ : Subfield K`. Then the ring `L = k K^p` of these files is `K^p` (`pSubring_bot_eq`). The integer `s` is the dimension of `Γ/pΓ` over `F_p`. The condition `s ≥ n` is the existence of `n` values that are independent modulo `p` (`Singularity.IsIndependentModP`), as in `Singularity/Valuation/TameCorankOne.lean`.
 
@@ -30,6 +30,8 @@ The valuations take values in `ℝ≥0`, as in `Singularity/Valuation/T3Completi
 * `Singularity.T3CompletionDegree.valueGroup_completion`: the completion `F̂` has the value group of `F` (fact (F4), second claim).
 * `Singularity.T3CompletionDegree.card_le_of_pDegree_completion_eq`: Lemma 7.2.3, part 3 (`s ≤ d`). If `[F̂ : F̂^p] = p ^ d` and `n` values of `F` are independent modulo `p`, then `n ≤ d`.
 * `Singularity.T3CompletionDegree.exists_pDegree_completion_eq_pow`: Lemma 7.2.3 in one statement. In the analytic regime `[F : F^p] = p ^ (m + 1)`, there is `d` with `[F̂ : F̂^p] = p ^ d`, `d ≤ m + 1`, and `n ≤ d` for each family of `n` values of `F` that are independent modulo `p`.
+* `Singularity.T3CompletionDegree.pDegree_completion_eq_iff_linearIndependent` and `Singularity.T3CompletionDegree.isAnalyticRegime_completion_iff`: Corollary 7.2.18, the first step of the proof that items 1 and 5 are equivalent (Corollary 6.8.14). If `[F : F^p] = p ^ (m + 1)`, then `d = m + 1` if and only if a basis of `F` over `F^p` stays linearly independent over `F̂^p`, that is, `F` and `F̂^p` are linearly disjoint over `F^p`.
+* `Singularity.T3CompletionDegree.exists_pDegree_completion_eq_pow_le_of_mem`: Remark 7.2.20 (Remark 6.8.15). If `F ∩ F̂^p ≠ F^p`, then `d ≤ m`.
 
 ## The proof
 
@@ -41,12 +43,13 @@ For `s ≤ d`, let `x_1, ..., x_n` be elements whose values are independent modu
 
 * The handbook states Lemma 7.2.3 for a field `F` of the Setting (Definition 7.1.1), and it gets `[F : F^p] = p ^ (m + 1)` from the quoted fact (F3). Here the hypothesis is the analytic regime `[F : F^p] = p ^ (m + 1)` (`IsAnalyticRegime F p m`), or the existence of a finite `p`-basis. The function field and the residue field do not enter.
 * The fundamental inequality (F4) is used only in the form `p ^ n ≤ [K : K^p]` for `n` values that are independent modulo `p`. This form is proved here. The general inequality `[L : K] ≥ e f` is not proved here.
-* Theorem 7.2.15 (Theorem 6.8.12), Corollaries 7.2.16 and 7.2.18 (Corollaries 6.8.13 and 6.8.14) are not proved here. They need the analytic bounds of Section 3.52, henselizations in a completion of an algebraic closure, and Theorem 7.2.12.
+* Theorem 7.2.15 (Theorem 6.8.12) and Corollary 7.2.16 (Corollary 6.8.13) are not proved here. They need the analytic bounds of Section 3.52, henselizations in a completion of an algebraic closure, and Theorem 7.2.12.
+* Of Corollary 7.2.18 (Corollary 6.8.14), only the first step of the proof that items 1 and 5 are equivalent is proved here. Items 2, 3 and 4 need Theorem 7.3.12, Corollary 7.2.13 and Theorem 7.2.15. The rest of item 5 needs the Frobenius map of an algebraically closed field that contains `F̂`, and the separability criterion of MacLane for extensions that are not algebraic.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it, and it does not prove a part of a proof of it.
 
 ## References
 
-* The handbook, Volume 9, Section 7.2: Lemma 7.2.2, parts 2 and 3, and Lemma 7.2.3 (Lemma 6.1.3), with the quoted fact (F4).
+* The handbook, Volume 9, Section 7.2: Lemma 7.2.2, parts 2 and 3, Lemma 7.2.3 (Lemma 6.1.3), with the quoted fact (F4), Corollary 7.2.18 (Corollary 6.8.14) and Remark 7.2.20 (Remark 6.8.15).
 * The handbook, Volume 1, Definition 6.2.1 and Lemma 6.2.2 (the `p`-bases).
 -/
 
@@ -426,6 +429,81 @@ theorem exists_pDegree_completion_eq_pow {m : ℕ} (h : IsAnalyticRegime F p m) 
   exact card_le_of_pDegree_completion_eq hdeg hg
 
 end CompletionValueGroup
+
+section LinearDisjoint
+
+variable {F : Type*} [Field F] [Valued F ℝ≥0] [(Valued.v : Valuation F ℝ≥0).IsNontrivial]
+  {p : ℕ} [hp : Fact p.Prime] [CharP F p]
+
+/-- **The `p`-degree of the completion and linear disjointness.** Volume 9, Corollary 7.2.18, the first step of the proof that items 1 and 5 are equivalent, of the handbook (Corollary 6.8.14). Let `F` be a valued field of rank one and characteristic `p`, and let `b` be a finite basis of `F` over `F^p`. Then `[F̂ : F̂^p] = [F : F^p]` if and only if the image of `b` in `F̂` is linearly independent over `F̂^p`. This is the basis form of the statement that `F` and `F̂^p` are linearly disjoint over `F^p`. -/
+theorem pDegree_completion_eq_iff_linearIndependent {ι : Type*} [Fintype ι]
+    (b : Basis ι (pthPowers F p) F) :
+    pDegree (UniformSpace.Completion F) p = pDegree F p ↔
+      LinearIndependent (pthPowers (UniformSpace.Completion F) p)
+        (fun i => ((b i : F) : UniformSpace.Completion F)) := by
+  have hspan : Submodule.span (pthPowers (UniformSpace.Completion F) p)
+      (Set.range fun i => ((b i : F) : UniformSpace.Completion F)) = ⊤ := by
+    have h := span_image_eq_top (UniformSpace.Completion.coeRingHom (α := F))
+      UniformSpace.Completion.denseRange_coe (Set.finite_range b) b.span_eq
+    have hf : ⇑(UniformSpace.Completion.coeRingHom (α := F)) =
+        ((↑) : F → UniformSpace.Completion F) :=
+      rfl
+    rw [hf, ← Set.range_comp] at h
+    exact h
+  rw [linearIndependent_iff_card_eq_finrank_span, Set.finrank, hspan, finrank_top,
+    ← Module.finrank_eq_card_basis b]
+  exact eq_comm
+
+/-- **The analytic regime for the completion and linear disjointness.** Volume 9, Corollary 7.2.18, items 1 and 5, the first step, of the handbook (Corollary 6.8.14). Let `[F : F^p] = p ^ (m + 1)` and let `b` be a finite basis of `F` over `F^p`. Then `d = m + 1` if and only if the image of `b` in `F̂` is linearly independent over `F̂^p`, that is, if and only if `F` and `F̂^p` are linearly disjoint over `F^p`. -/
+theorem isAnalyticRegime_completion_iff {m : ℕ} (h : IsAnalyticRegime F p m) {ι : Type*}
+    [Fintype ι] (b : Basis ι (pthPowers F p) F) :
+    IsAnalyticRegime (UniformSpace.Completion F) p m ↔
+      LinearIndependent (pthPowers (UniformSpace.Completion F) p)
+        (fun i => ((b i : F) : UniformSpace.Completion F)) := by
+  rw [isAnalyticRegime_iff, ← pDegree_completion_eq_iff_linearIndependent b,
+    (isAnalyticRegime_iff p m).mp h]
+
+/-- **A `p`-th power of the completion that is not a `p`-th power of `F`.** Volume 9, Remark 7.2.20 of the handbook (Remark 6.8.15). Let `F` be a valued field of rank one and characteristic `p` with `[F : F^p] = p ^ (m + 1)`. If some `u ∈ F` is not in `F^p` but is in `F̂^p`, that is `F ∩ F̂^p ≠ F^p`, then `[F̂ : F̂^p] = p ^ d` with `d ≤ m`. -/
+theorem exists_pDegree_completion_eq_pow_le_of_mem {m : ℕ} (h : IsAnalyticRegime F p m) {u : F}
+    (hu : u ∉ pthPowers F p)
+    (hu' : (u : UniformSpace.Completion F) ∈ pthPowers (UniformSpace.Completion F) p) :
+    ∃ d ≤ m, pDegree (UniformSpace.Completion F) p = p ^ d := by
+  classical
+  obtain ⟨d, hd, hdeg, -⟩ := exists_pDegree_completion_eq_pow h
+  have hF : pDegree F p = p ^ (m + 1) := h
+  have : FiniteDimensional (pthPowers F p) F :=
+    Module.finite_of_finrank_pos (h.symm ▸ pow_pos hp.out.pos _)
+  have h1u : (1 : F) ≠ u := fun h1 => hu (h1 ▸ one_mem _)
+  have hs : LinearIndepOn (pthPowers F p) id ({1, u} : Set F) := by
+    refine linearIndepOn_id_pair one_ne_zero fun a ha => hu ?_
+    rw [← ha, Subfield.smul_def, smul_eq_mul, mul_one]
+    exact a.2
+  have : Fintype (hs.extend (Set.subset_univ _)) :=
+    FiniteDimensional.fintypeBasisIndex (Basis.extend hs)
+  have hind : ¬LinearIndependent (pthPowers (UniformSpace.Completion F) p)
+      (fun i => ((Basis.extend hs i : F) : UniformSpace.Completion F)) := by
+    intro hli
+    have h1 : (1 : F) ∈ hs.extend (Set.subset_univ _) := Basis.subset_extend hs (by simp)
+    have h2 : u ∈ hs.extend (Set.subset_univ _) := Basis.subset_extend hs (by simp)
+    have hne : (⟨1, h1⟩ : hs.extend (Set.subset_univ _)) ≠ ⟨u, h2⟩ :=
+      fun h => h1u (congrArg Subtype.val h)
+    rw [linearIndependent_iff'] at hli
+    have key := hli {⟨1, h1⟩, ⟨u, h2⟩}
+      (fun i => if i = ⟨1, h1⟩ then ⟨_, hu'⟩ else -1) ?_ ⟨u, h2⟩ (by simp)
+    · simp only [hne.symm, ↓reduceIte] at key
+      exact neg_ne_zero.mpr one_ne_zero key
+    · simp only [Finset.sum_pair hne, hne.symm, ↓reduceIte, Basis.extend_apply_self,
+        Subfield.smul_def, smul_eq_mul]
+      rw [UniformSpace.Completion.coe_one, mul_one, Subfield.coe_neg, OneMemClass.coe_one,
+        neg_one_mul, add_neg_cancel]
+  have hne : pDegree (UniformSpace.Completion F) p ≠ pDegree F p := fun he =>
+    hind ((pDegree_completion_eq_iff_linearIndependent _).mp he)
+  refine ⟨d, ?_, hdeg⟩
+  by_contra hdm
+  have hd' : d = m + 1 := by omega
+  exact hne (by rw [hdeg, hF, hd'])
+
+end LinearDisjoint
 
 end T3CompletionDegree
 
