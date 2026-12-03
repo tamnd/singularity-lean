@@ -15969,6 +15969,58 @@ status:
       kind: theorem
       status: proved
       note: 'Target T9 of the milestone S13, issue #677. Volume IX, Theorem 3.58.7 of the handbook. PropertyMPseudoLimitStep holds. This is propertyMPseudoLimitStep_of_hypotheses with taylorBound_holds and polynomialStateExists_holds.'
+    - name: Singularity.T9Assembly.hasPropertyM_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box A3. Volume IX, Theorem 3.58.7 of the handbook, Steps 1 to 5. TaylorBound and PolynomialStateExists give the property M of F = E(t), with no condition that F is a function field or that the valuation has rank one.'
+    - name: Singularity.T9Assembly.hasPropertyM_of_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box A3. Volume IX, Theorem 3.58.7 of the handbook. If E has the property M and t is a limit of a pseudo Cauchy sequence in E of transcendental type with F = E(t), then F has the property M. There is no condition that F is a function field or that the valuation has rank one.'
+    - name: Singularity.T9Immediate.exists_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box F1. Volume IX, Lemma 3.58.4, part 3 of the handbook. For a limit t of a pseudo Cauchy sequence in E of transcendental type, each nonzero z in E(t) has a in E with v(z - a) < v(z).'
+    - name: Singularity.T9Immediate.isImmediateWithin_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box F1. Volume IX, Lemma 3.58.4, part 3 and Theorem 3.58.7 of the handbook. For a limit t of a pseudo Cauchy sequence in E of transcendental type, the extension E(t)|E is immediate.'
+    - name: Singularity.T9Henselization.isTranscendentalPseudoLimit_of_dense
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box F2. Volume IX, Lemma 3.58.5, part 3 of the handbook. Let H be algebraic over E with E dense in H. A pseudo Cauchy sequence in E of transcendental type with the limit t is of transcendental type as a sequence in H.'
+    - name: Singularity.T9Henselization.isTranscendentalType_iff_of_dense
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box F2. Volume IX, Lemma 3.58.5, part 3 of the handbook. Let H be algebraic over E with E dense in H. A pseudo Cauchy sequence in E with the limit t is of transcendental type over E if and only if it is of transcendental type over H.'
+    - name: Singularity.T9Henselization.isTranscendentalType_henselization_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box F2. Volume IX, Lemma 3.58.5, part 3 and Theorem 3.58.7 of the handbook. In rank one, a pseudo Cauchy sequence in E with the limit t is of transcendental type over E if and only if it is of transcendental type over the henselization of E.'
+    - name: Singularity.T9Subfield.hasPropertyM_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box A3. Volume IX, Theorem 3.58.7 of the handbook for a subfield. If E has the property M for the restriction of W and t in F is a limit of a pseudo Cauchy sequence in E of transcendental type, then the intermediate field E(t) of F/E has the property M for the restriction of W.'
+    - name: Singularity.IsImmediateWithin.trans
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box F3. A tower of immediate extensions is immediate.'
+    - name: Singularity.T9Tower.hasPropertyM_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box F3. Volume IX, Theorem 3.58.7 of the handbook for an intermediate field E of K/k. If E has the property M and t is a limit of a pseudo Cauchy sequence in E of transcendental type, then k(E with t) has the property M.'
+    - name: Singularity.T9Tower.hasPropertyM_of_le_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box F3. Volume IX, Lemmas 3.45.8 and 3.45.6 of the handbook, in the form used by Corollary 3.58.14, part 2. Let K be a function field with a valuation of rank one, and let K lie in the henselization of a subfield F with the property M. Then K has the property M and local uniformization.'
+    - name: Singularity.T9Tower.tower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box F3. Volume IX, Corollary 3.58.14, part 1 of the handbook. For a tower E, E(t1), E(t1, t2) of steps of transcendental type over a base with the property M, the fields E(t1) and E(t1, t2) have the property M, E(t1, t2)|E is immediate, and t1, t2 are algebraically independent over E.'
+    - name: Singularity.T9Tower.tower_le_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9, issue #677, box F3. Volume IX, Corollary 3.58.14, part 2 of the handbook. If moreover K is a function field with a valuation of rank one and K lies in the henselization of E(t1, t2), then K has the property M and local uniformization.'
     - name: Singularity.T9Rules.isState_dividesIn_of_div_mem
       kind: theorem
       status: proved

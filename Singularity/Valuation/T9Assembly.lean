@@ -16,9 +16,11 @@ This file is part of the Lean work on Target T9 (milestone S13, issue #677). It 
 
 ## Main results
 
+* `Singularity.T9Assembly.hasPropertyM_of_hypotheses`: `TaylorBound` and `PolynomialStateExists` give the step for each `F = E(t)`, with no condition that `F` is a function field or that the valuation has rank one.
 * `Singularity.T9Assembly.propertyMPseudoLimitStep_of_hypotheses`: `TaylorBound` and `PolynomialStateExists` give `Singularity.PropertyMPseudoLimitStep`.
 * `Singularity.T9Assembly.taylorBound_holds`: `TaylorBound` holds. This is `Singularity.T9TaylorBound.exists_taylorBound`.
 * `Singularity.T9Assembly.polynomialStateExists_holds`: `PolynomialStateExists` holds. This is `Singularity.PolynomialState.exists_isState_polynomial`, with `D' = D ∪ {t'}`.
+* `Singularity.T9Assembly.hasPropertyM_of_isPseudoLimit`: the general form of the step, with no hypothesis.
 * `Singularity.T9Assembly.propertyMPseudoLimitStep_holds`: Target T9 holds.
 
 ## The proof
@@ -34,7 +36,7 @@ This is the proof of Theorem 3.58.7 of the handbook, Steps 1 to 5.
 
 ## What is not proved
 
-* The file does not prove the other claims of Theorem 3.58.7 (`E(t)|E` is immediate, and the comparison with the henselization).
+* The file does not prove the other claims of Theorem 3.58.7. The claim that `E(t)|E` is immediate is in `T9Immediate.lean`, the comparison with the henselization is in `T9Henselization.lean`, the form for a subfield is in `T9Subfield.lean`, and Corollary 3.58.14 is in `T9Tower.lean`.
 
 ## References
 
@@ -84,10 +86,14 @@ def PolynomialStateExists : Prop :=
           (∀ a ∈ R, algebraMap E F a ∈ R') ∧ t' ∈ R' ∧
           ∀ x ∈ D, ∃ y ∈ D', (y : F) = algebraMap E F x
 
-/-- **Target T9 from the two named hypotheses** (Volume 9, Theorem 3.58.7 of the handbook). The Taylor bound (`TaylorBound`, Lemma 3.58.6) and the polynomial state (`PolynomialStateExists`, Lemma 3.45.17 for `s = 1`) give `Singularity.PropertyMPseudoLimitStep`. The proof does not use that `F` is a function field, that `W` has rank one, or that `W` contains the image of `k`. -/
-theorem propertyMPseudoLimitStep_of_hypotheses (h₁ : TaylorBound.{u})
-    (h₂ : PolynomialStateExists.{u}) : PropertyMPseudoLimitStep.{u} := by
-  intro k E F _ _ _ _ _ _ _ _ W _ _ t c hadj hcs hlim htt hM
+/-- **The step from the two named hypotheses, in the general form.** Let `k ⊆ E ⊆ F` be fields, let `W` be a valuation subring of `F`, and let `t ∈ F` with `F = E(t)` be a limit of a pseudo Cauchy sequence `c` in `E` of transcendental type. If `E` has the property M for the restriction of `W`, then `F` has the property M. The proof uses the Taylor bound (`TaylorBound`, Lemma 3.58.6) and the polynomial state (`PolynomialStateExists`, Lemma 3.45.17 for `s = 1`). It does not use that `F` is a function field, that `W` has rank one, or that `W` contains the image of `k`. -/
+theorem hasPropertyM_of_hypotheses (h₁ : TaylorBound.{u}) (h₂ : PolynomialStateExists.{u})
+    {k E F : Type u} [Field k] [Field E] [Field F] [Algebra k E] [Algebra k F] [Algebra E F]
+    [IsScalarTower k E F] (W : ValuationSubring F) (t : F) (c : ℕ → E)
+    (hadj : IntermediateField.adjoin E {t} = ⊤)
+    (hcs : IsPseudoCauchySeq W (fun n => algebraMap E F (c n)))
+    (hlim : IsPseudoLimit W (fun n => algebraMap E F (c n)) t) (htt : IsTranscendentalType W c)
+    (hM : HasPropertyM k (W.comap (algebraMap E F))) : HasPropertyM k W := by
   classical
   refine T2Transfer.hasPropertyM_of_forall_finset fun S hS => ?_
   -- Each element of `F = E(t)` is a quotient of two polynomials in `t`.
@@ -159,6 +165,12 @@ theorem propertyMPseudoLimitStep_of_hypotheses (h₁ : TaylorBound.{u})
     num den (fun s _ => hnd s) hnumZ hdenZ hprodZ
   exact ⟨R', D', hF, hmonoS, hordS⟩
 
+/-- **Target T9 from the two named hypotheses** (Volume 9, Theorem 3.58.7 of the handbook). The Taylor bound (`TaylorBound`, Lemma 3.58.6) and the polynomial state (`PolynomialStateExists`, Lemma 3.45.17 for `s = 1`) give `Singularity.PropertyMPseudoLimitStep`. This is `hasPropertyM_of_hypotheses`. -/
+theorem propertyMPseudoLimitStep_of_hypotheses (h₁ : TaylorBound.{u})
+    (h₂ : PolynomialStateExists.{u}) : PropertyMPseudoLimitStep.{u} := by
+  intro k E F _ _ _ _ _ _ _ _ W _ _ t c hadj hcs hlim htt hM
+  exact hasPropertyM_of_hypotheses h₁ h₂ W t c hadj hcs hlim htt hM
+
 /-! ### The two hypotheses hold -/
 
 /-- **The Taylor bound holds** (Volume 9, Lemma 3.58.6 of the handbook). This is `Singularity.T9TaylorBound.exists_taylorBound` for the indices `ρ₀ < ρ₀ + 1`. -/
@@ -184,6 +196,16 @@ theorem polynomialStateExists_holds : PolynomialStateExists.{u} := by
     ⟨ι x, Finset.mem_insert_of_mem (Finset.mem_image_of_mem ι hx), hι x⟩⟩
   rw [← hι ⟨a, ha⟩]
   exact (ι ⟨a, ha⟩).2
+
+/-- **The step of transcendental type, in the general form** (Volume 9, Theorem 3.58.7 of the handbook). Let `k ⊆ E ⊆ F` be fields, let `W` be a valuation subring of `F`, and let `t ∈ F` with `F = E(t)` be a limit of a pseudo Cauchy sequence `c` in `E` of transcendental type. If `E` has the property M for the restriction of `W`, then `F` has the property M. Here `F` need not be a function field, and `W` need not have rank one. -/
+theorem hasPropertyM_of_isPseudoLimit {k E F : Type u} [Field k] [Field E] [Field F]
+    [Algebra k E] [Algebra k F] [Algebra E F] [IsScalarTower k E F] (W : ValuationSubring F)
+    (t : F) (c : ℕ → E) (hadj : IntermediateField.adjoin E {t} = ⊤)
+    (hcs : IsPseudoCauchySeq W (fun n => algebraMap E F (c n)))
+    (hlim : IsPseudoLimit W (fun n => algebraMap E F (c n)) t) (htt : IsTranscendentalType W c)
+    (hM : HasPropertyM k (W.comap (algebraMap E F))) : HasPropertyM k W :=
+  hasPropertyM_of_hypotheses taylorBound_holds polynomialStateExists_holds W t c hadj hcs hlim htt
+    hM
 
 /-- **Target T9** (Volume 9, Theorem 3.58.7 of the handbook). `Singularity.PropertyMPseudoLimitStep` holds. -/
 theorem propertyMPseudoLimitStep_holds : PropertyMPseudoLimitStep.{u} :=

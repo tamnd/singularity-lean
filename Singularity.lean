@@ -553,6 +553,10 @@ import Singularity.Valuation.T2SupportChoice
 import Singularity.Valuation.T9Rules
 import Singularity.Valuation.T9Steps
 import Singularity.Valuation.T9Assembly
+import Singularity.Valuation.T9Immediate
+import Singularity.Valuation.T9Henselization
+import Singularity.Valuation.T9Subfield
+import Singularity.Valuation.T9Tower
 import Singularity.Valuation.OpenCaseRankOne
 import Singularity.Valuation.T4PBasis
 import Singularity.Valuation.T4Assembly
