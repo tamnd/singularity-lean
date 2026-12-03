@@ -16107,6 +16107,38 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686. Fund_4 gives TwoModelsFour p over algebraically closed fields, with the known statements CompleteNormalCompletion and ModelRestriction.'
+    - name: Singularity.T8Completion.modelRestriction
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9. ModelRestriction k K holds for each field extension K/k. The open set of W above S is covered by finitely many basic open sets of charts of W, by the compactness of ZR(K/k).'
+    - name: Singularity.T8Completion.isCompleteNormalModel_normalization
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9. The normalization of a complete model is a complete normal model, by the finiteness of the integral closure [ZS60].'
+    - name: Singularity.T8Completion.exists_isNormalCompletion_singleton
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9. An affine model has a normal completion: the normalization of its projective closure.'
+    - name: Singularity.T8Completion.exists_completion_of_isModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9. Each model M has a complete normal model that maps to M above M. These are the first two conditions of a normal completion.'
+    - name: Singularity.T8Completion.NagataCompactification
+      kind: statement
+      status: known
+      note: 'Target T8, issue #686, box E9. Each model of Zariski is a set of charts of a complete model. Known: the theorem of Nagata on compactification [Nag62], [Con07, Theorem 4.1].'
+    - name: Singularity.T8Completion.completeNormalCompletion_of_nagataCompactification
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9. The theorem of Nagata gives CompleteNormalCompletion k K.'
+    - name: Singularity.T8Completion.patchFourAlgClosed_of_fundamentalTheoremInDim'
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, boxes E8 and E9 (Volume 9, Proposition 12.1.7). Fund_4 gives PatchFour p over algebraically closed fields, with no other hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Completion.twoModelsFourAlgClosed_of_fundamentalTheoremInDim'
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9. Fund_4 gives TwoModelsFour p over algebraically closed fields, with the known statement NagataCompactification.'
     - name: Singularity.T8Reductions.fundamentalPair_conclusion_of_twoModelsFour_conclusion
       kind: theorem
       status: proved
