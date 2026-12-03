@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Algebra.ReesAwayChart
+import Singularity.Surface.Blowup.ReesAwayChart
 
 /-!
 # Two charts of the blowup agree on their overlap
@@ -12,7 +12,7 @@ This file proves the algebraic form of the formula `(∗)` after Volume 4, Lemma
 ## Main results
 
 * `Singularity.Algebra.idealChartDiv`: the element `g/f` of the chart `A[I/f]`, for `g ∈ I`.
-* `Singularity.Algebra.reesAwayEquivIdealChart_isLocalizationElem`: the isomorphism `S_(f t) ≃ A[I/f]` of `Singularity/Algebra/ReesAwayChart.lean` sends `(g t)/(f t)` to `g/f`.
+* `Singularity.Algebra.reesAwayEquivIdealChart_isLocalizationElem`: the isomorphism `S_(f t) ≃ A[I/f]` of `Singularity/Surface/Blowup/ReesAwayChart.lean` sends `(g t)/(f t)` to `g/f`.
 * `Singularity.Algebra.idealChartAwayMulEquiv`: the ring isomorphism `(A[I/f])_{g/f} ≃ S_(x)` for `x = (f t)(g t)`, from `HomogeneousLocalization.Away.isLocalization_mul` of Mathlib.
 * `Singularity.Algebra.idealChartAwayMulEquiv_algebraMap`: it sends the image of `a ∈ A` to the image of `a`.
 * `Singularity.Algebra.idealChartOverlapEquiv`: the ring isomorphism `(A[I/f])_{g/f} ≃ (A[I/g])_{f/g}`.
@@ -24,7 +24,7 @@ Let `S = ⊕ I^n t^n` be the Rees algebra and let `x = (f t)(g t)`. Mathlib prov
 
 ## What is not proved
 
-We do not construct `Proj S` or the blowup as a scheme. So we do not prove that `D₊(f t) ∩ D₊(g t)` is `Spec (B_f)_{g/f}`, and we do not glue the charts. The cocycle condition for three charts, in algebraic form, is in `Singularity/Algebra/ReesAwayCocycle.lean`. The isomorphism is not given by a formula on the elements of `B_f`, other than its compatibility with `A`.
+We do not construct `Proj S` or the blowup as a scheme. So we do not prove that `D₊(f t) ∩ D₊(g t)` is `Spec (B_f)_{g/f}`, and we do not glue the charts. The cocycle condition for three charts, in algebraic form, is in `Singularity/Surface/Blowup/ReesAwayCocycle.lean`. The isomorphism is not given by a formula on the elements of `B_f`, other than its compatibility with `A`.
 
 ## References
 
