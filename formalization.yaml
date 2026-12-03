@@ -12016,12 +12016,12 @@ status:
       note: The data of Part T5-R of Target T5 of the milestone HR3. The values of x are independent, t1 is transcendental and immediate over k(x), t2 is transcendental over k(x, t1) with a finite distance, F is immediate over k(x, t1), and F = k(x, t1, t2).
     - name: Singularity.PropertyMCompleteFirstLevel
       kind: statement
-      status: known
-      note: Target T4 of the milestone HR3 with the conclusion M (Volume 9, Theorem 3.57.5 of the handbook), for t1 in F. This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean.
+      status: proved
+      note: Target T4 of the milestone HR3 with the conclusion M (Volume 9, Theorem 3.57.5 of the handbook), for t1 in F. This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean. Proved for each p in Singularity.T4RationalFieldProof.propertyMCompleteFirstLevel_holds (box A1).
     - name: Singularity.LocalUniformizationCompleteFirstLevel
       kind: statement
-      status: known
-      note: Target T4 of the milestone HR3 with the conclusion local uniformization (Volume 9, Corollary 3.57.6 of the handbook), for t1 in F. This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean.
+      status: proved
+      note: Target T4 of the milestone HR3 with the conclusion local uniformization (Volume 9, Corollary 3.57.6 of the handbook), for t1 in F. This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean. Proved for each p in Singularity.T4RationalFieldProof.localUniformizationCompleteFirstLevel_holds (box A2).
     - name: Singularity.T4Assembly.CompletionPrinciple
       kind: statement
       status: proved
@@ -12036,12 +12036,32 @@ status:
       note: 'Volume IX, Lemmas 3.57.3 and 3.57.4 of the handbook, for Target T4 (issue #676). Let the distance of t1 from k(x) be finite with the witness y0, and let v(z - t1) < v(y0). Then t1 is a limit of elements of k(x, z). A named statement. It is proved in Singularity.T4Perturbation.perturbationInClosure_holds.'
     - name: Singularity.T4Assembly.RationalFieldM
       kind: statement
-      status: open
-      note: 'Volume IX, Theorem 3.47.2 of the handbook, for Target T4 (issue #676). Let z be transcendental over k(x) with k(x, z) immediate over k(x). Then k(x, z) has the property M. A named statement. It is not proved.'
+      status: proved
+      note: 'Volume IX, Theorem 3.47.2 of the handbook, for Target T4 (issue #676). Let z be transcendental over k(x) with k(x, z) immediate over k(x). Then k(x, z) has the property M. A named statement. It is not proved. Proved for each p in Singularity.T4RationalFieldProof.rationalFieldM_holds (box F2).'
+    - name: Singularity.T4RationalFieldProof.rationalFieldM_holds
+      kind: theorem
+      status: proved
+      note: 'Target T4, issue #676, box F2. RationalFieldM p holds for each p, from T4RationalField.rationalFieldM_of_propertyM and T1PropertyM.propertyMDefectOneFinitelyGenerated_holds.'
+    - name: Singularity.T4RationalFieldProof.t4Hypotheses_holds
+      kind: theorem
+      status: proved
+      note: 'Target T4, issue #676. The three named statements of T4Hypotheses p hold for each p.'
+    - name: Singularity.T4RationalFieldProof.propertyMCompleteFirstLevel_holds
+      kind: theorem
+      status: proved
+      note: 'Target T4, issue #676, box A1. PropertyMCompleteFirstLevel p holds for each p (Volume 9, Theorem 3.57.5 of the handbook).'
+    - name: Singularity.T4RationalFieldProof.localUniformizationCompleteFirstLevel_holds
+      kind: theorem
+      status: proved
+      note: 'Target T4, issue #676, box A2. LocalUniformizationCompleteFirstLevel p holds for each p (Volume 9, Corollary 3.57.6 of the handbook).'
+    - name: Singularity.T4RationalFieldProof.henselianRationalCompleteFirstLevel_holds
+      kind: theorem
+      status: proved
+      note: 'Target T4, issue #676, box A3. HenselianRationalCompleteFirstLevel p holds for each p (Volume 9, Theorem 3.57.5 of the handbook, the first part).'
     - name: Singularity.T4Assembly.HenselianRationalCompleteFirstLevel
       kind: statement
-      status: open
-      note: 'Volume IX, Theorem 3.57.5 of the handbook, the first part, for Target T4 (issue #676). In the setting of Target T4 there is a p-basis B of F such that F lies in the henselization of k(B) in an algebraically closed field over F. It follows from PerturbationInClosure by Singularity.T4HenselianRational.henselianRationalCompleteFirstLevel_of_perturbation. PerturbationInClosure is not proved, so the statement is open in Lean.'
+      status: proved
+      note: 'Volume IX, Theorem 3.57.5 of the handbook, the first part, for Target T4 (issue #676). In the setting of Target T4 there is a p-basis B of F such that F lies in the henselization of k(B) in an algebraically closed field over F. It follows from PerturbationInClosure by Singularity.T4HenselianRational.henselianRationalCompleteFirstLevel_of_perturbation. PerturbationInClosure is not proved, so the statement is open in Lean. Proved for each p in Singularity.T4RationalFieldProof.henselianRationalCompleteFirstLevel_holds (box A3).'
     - name: Singularity.T4Assembly.completionPrinciple_of_purelyTranscendentalStep
       kind: theorem
       status: proved
