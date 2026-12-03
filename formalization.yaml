@@ -19107,6 +19107,34 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b. The relative compactification, with the conclusion that W0 has its local rings in the new model.'
+    - name: Singularity.T8Nagata.QuasiDominates
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L1. The model W quasi-dominates the model X: at each valuation with a center on both, each chart of X lies in the local ring of W. This is the closed graph condition of Vojta, Lemma 2.2.'
+    - name: Singularity.T8Nagata.quasiDominates_of_modelDominates
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L1. A domination of models is a quasi-domination.'
+    - name: Singularity.T8Nagata.QuasiDominates.of_hasLocalRingsIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L1. Vojta, Lemma 2.2 (b): quasi-domination goes down to open submodels of the source.'
+    - name: Singularity.T8Nagata.QuasiDominates.of_modelDominates_left
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L1. Vojta, Lemma 2.2 (d): quasi-domination goes up along a domination of the source.'
+    - name: Singularity.T8Nagata.quasiDominates_of_hasLocalRingsIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L1. A model with its local rings in a model M and the model M quasi-dominate each other.'
+    - name: Singularity.T8Nagata.isModel_union_of_quasiDominates
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L1. Vojta, Lemma 2.7: two models that quasi-dominate each other glue to the model W union X.'
+    - name: Singularity.T8Nagata.nagata_of_hasLocalRingsIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L1. The union trick: if a model X has its local rings in a complete model M, then X union M is a complete model that contains X.'
     - name: Singularity.T8ModelSchemeMaps.gluedValues
       kind: definition
       status: proved
