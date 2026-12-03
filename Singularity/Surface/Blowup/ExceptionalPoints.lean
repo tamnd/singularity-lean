@@ -9,6 +9,8 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # The points of the exceptional curve and the rules of the blowup
 
+Handbook: Volume 4, Section 3.1 (Embedded resolution and history).
+
 This file proves the part of Volume 4, Theorem 3.1.8 of the handbook that is about points: the points of the two charts of the blowup of a point glue to the points of the exceptional curve `E`, and the blowup follows the rules of Steps 3 and 4 of the proof. Let `A` be a commutative ring, let `I` be an ideal of `A`, and let `π : Proj S → Spec A` be the blowup of `Spec A` along `I` (`Singularity.Algebra.blowupScheme`). We work with sets of points of the scheme `Proj S`, through the charts `Spec A[I/x] → Proj S` of `Singularity.Algebra.blowupSchemeChartι`.
 
 ## Main results

@@ -17,7 +17,7 @@ import Singularity.Surface.Examples.CuspPairBlowup
 /-!
 # The worked examples of surfaces
 
-This module collects the worked examples of Volume 4 of the handbook. They are the blowups of the ADE singularities and of other surfaces, and the embedded resolution of a plane curve. Most files prove the algebraic steps of an example: the equations of the charts, the singular points of the charts, and the regularity of the charts.
+This module collects the worked examples of Volume 4, Chapters 1 to 3 of the handbook (Sections 1.2, 2.3 and 3.1). They are the blowups of the ADE singularities and of other surfaces, and the embedded resolution of a plane curve. Most files prove the algebraic steps of an example: the equations of the charts, the singular points of the charts, and the regularity of the charts.
 
 ## Files
 

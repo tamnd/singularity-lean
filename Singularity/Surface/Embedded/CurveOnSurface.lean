@@ -7,11 +7,15 @@ import Singularity.Surface.Blowup.Chart
 /-!
 # The blowup of a regular curve on a regular surface
 
+Handbook: Volume 4, Section 1.1 (Blowups).
+
 Let `(R, 𝔪)` be a regular local ring and let `P` be an ideal such that `R / P` is a regular local
 ring with `dim R / P + 1 = dim R`. This file proves that `P = (x)` for an element
 `x ∈ 𝔪 \ 𝔪²` ([Mat89, Theorem 14.2], Stacks tag 00NQ). The case `dim R = 2` and
 `dim R / P = 1` is the local form of a regular curve on a regular surface. Then it proves that
 the blowup of `R` along `P` does not change `R`: the chart `R[P/x]` is `R`.
+
+This is Volume 4, Theorem 1.1.11 of the handbook, and Corollary 1.1.12 on one chart.
 
 ## Main results
 

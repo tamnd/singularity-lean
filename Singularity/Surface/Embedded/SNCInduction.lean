@@ -14,6 +14,8 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # The induction of Steps 3 and 4 of the embedded resolution of a curve
 
+Handbook: Volume 4, Section 3.1 (Embedded resolution and history).
+
 This file proves the induction of Volume 4, Theorem 3.1.8, Steps 3 and 4 of the handbook, on local rings. A curve germ on a regular surface germ is a regular local ring `R` of dimension `2` and a finite list of components `a₁, ..., a_r` with multiplicities `e₁, ..., e_r`. Each component has order `1`, that is, `aᵢ ∈ 𝔪 \ 𝔪²`, and two components have finite contact `ℓ(R/(aᵢ, aⱼ))`. The total transform of the curve is `∏ aᵢ^eᵢ`. The germ has simple normal crossings when it has at most one component, or two components `a, b` with `𝔪 = (a, b)`.
 
 Let `𝔪 = (x, y)`, let `B = R[𝔪/x]` be the chart of the blowup, and let `Q` be a maximal ideal of `B` with `x ∈ Q`, that is, a closed point of the exceptional curve `E` in the chart of `x`. The points of `E` in the chart of `y` are the same construction with `x` and `y` exchanged. The blowup germ at `Q` is the local ring `C = B_Q` with the components `x` (the exceptional curve, with multiplicity `∑ eᵢ`) and the strict transforms `aᵢ/x` that lie in `Q` (with multiplicity `eᵢ`). The strict transforms that do not lie in `Q` are units of `C`.

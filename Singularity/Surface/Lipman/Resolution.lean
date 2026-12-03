@@ -10,8 +10,12 @@ import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 /-!
 # The theorem of Lipman: the algebraic steps
 
+Handbook: Volume 4, Section 2.2 (The theorem of Lipman).
+
 This file proves the algebraic and numerical steps of two results of Volume 4, Section 2.2 of
 the handbook (the theorem of Lipman). The scheme theory around these steps is not formalised.
+
+## Main results
 
 Proposition 2.2.2 (a resolution forces a finite normalization), the affine step. Let `R` be a
 Noetherian ring and let `K` be an `R`-algebra that is a field.
@@ -35,7 +39,9 @@ Proposition 2.2.6, parts 2 and 3, the numerical steps.
 * `Singularity.Lipman.exists_forall_subsingleton_of_length_le`: part 3 for modules. If moreover
   `ℓ(H i) ≤ N` for each `i`, then there is `i₀` with `Q i = 0` for each `i ≥ i₀`.
 
-Not proved. In Proposition 2.2.2: that `Y` is integral and normal with function field `K`, the
+## What is not proved
+
+In Proposition 2.2.2: that `Y` is integral and normal with function field `K`, the
 finiteness of `Γ(π⁻¹(Spec R), O_Y)` for proper `π`, and the description of this ring as an
 intersection of local rings. In Proposition 2.2.6: part 1, the identification of the modules
 with `H^1(X_i, O_{X_i})` and `H^0(X_i, R^1 g_{i*} O_{X_{i+1}})`, the exact sequence from the

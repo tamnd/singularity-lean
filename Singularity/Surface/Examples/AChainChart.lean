@@ -10,18 +10,26 @@ import Mathlib.Tactic.Ring
 /-!
 # The charts of the resolution of the singularity `A_{m-1}`
 
+Handbook: Volume 4, Section 2.3 (Examples in characteristic p).
+
 Let `X_m = V(xy - z^m)`. Volume 4, Proposition 2.3.10, part 1 of the handbook covers the resolution of `X_m` with `m` charts `U_i = Spec k[s_i, t_i]`, for `0 ≤ i ≤ m - 1`. On `U_i` the map to `X_m` is
 
 `x = s_i^(m-i) t_i^(m-1-i)`, `y = s_i^i t_i^(i+1)`, `z = s_i t_i`.
 
 This file proves the algebraic identities of part 1.
 
+## Main results
+
 * `Singularity.aChain_chart_mul`: the formulas of `U_i` satisfy `xy = z^m`.
 * `Singularity.aChainChart` and `Singularity.aChainChart_equation`: the map of `k`-algebras `k[x, y, z] → k[s, t]` of the chart `U_i` sends `xy - z^m` to `0`. `Singularity.aChainChartQuot` is the induced map from `k[x, y, z]/(xy - z^m)`.
 * `Singularity.aChain_chart_s_mul` and `Singularity.aChain_chart_t_mul`: `s_i y = z^(i+1)` and `t_i z^i = y`. These are the equations `s_i = z^(i+1)/y` and `t_i = y/z^i` without the division.
 * `Singularity.aChain_glue_x`, `Singularity.aChain_glue_y` and `Singularity.aChain_glue_z`: the gluing. Let `1 ≤ i ≤ m - 1`, let `t_i` be a unit with inverse `u`, and put `s_{i-1} = u` and `t_{i-1} = s_i t_i^2`. Then the formulas of `U_{i-1}` give the same `x`, `y` and `z` as the formulas of `U_i`.
 
-The identities hold in each commutative ring. The file does not prove that the charts cover the resolution, and it does not prove parts 2 to 5.
+The identities hold in each commutative ring.
+
+## What is not proved
+
+The file does not prove that the charts cover the resolution, and it does not prove parts 2 to 5.
 -/
 
 open MvPolynomial

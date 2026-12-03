@@ -7,6 +7,8 @@ import Singularity.Surface.Regular.RationalPoint
 /-!
 # The rational points of the surface `xy = z^n`
 
+Handbook: Volume 4, Section 2.3 (Examples in characteristic p).
+
 This file proves the claim of Volume 4, Proposition 2.3.2, part 1 of the handbook on the singular points of `X_n = V(xy - z^n)`, for the rational points. Let `k` be a field and let `n ≥ 1`. Let `x = (a, b, c)` be a point of `X_n` with coordinates in `k`. Then `X_n` is regular at `x` if and only if `a ≠ 0`, `b ≠ 0` or `n = 1`. Thus `X_n` is regular at each rational point other than the origin, and it is regular at the origin if and only if `n = 1`. The variables are `x = X 0`, `y = X 1` and `z = X 2`.
 
 The proof uses `Singularity.Algebra.isRegularLocalRing_quotient_localization_pointIdeal_iff` (Volume 4, Lemma 2.3.1 at a rational point). The partial derivatives of `F = xy - z^n` are `y`, `x` and `-n z^(n-1)`. If `a = b = 0`, then `c^n = ab = 0`, so `c = 0`, and the last derivative vanishes at the origin if and only if `n ≠ 1`.

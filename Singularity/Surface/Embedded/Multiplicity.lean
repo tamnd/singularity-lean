@@ -8,6 +8,8 @@ import Mathlib.RingTheory.LocalRing.Length
 /-!
 # The multiplicity of the strict transform of a curve, and the contacts of the components
 
+Handbook: Volume 4, Section 3.1 (Embedded resolution and history).
+
 This file proves Volume 4, Lemma 3.1.7, part 4 of the handbook, in a length form, and the algebraic steps of the proof of Theorem 3.1.8, part 2.
 
 Lemma 3.1.7, part 4 says that each point `Q` of the strict transform `C'` over `P` has multiplicity at most `m`. The proof in the handbook works in the local ring `A = 𝒪_{S',Q}`. The ring `A/(u)` is the local ring of the exceptional curve `E` at `Q`, a discrete valuation ring. Let `f'` be the local equation of `C'` at `Q`, with `f' ∈ 𝔪_Q^μ`. The image of `f'` in `A/(u)` lies in the `μ`-th power of its maximal ideal, so `μ ≤ ℓ(A/(u, f'))`. By part 3, the sum of these lengths over all points `Q` is `ℓ(O'/uO') = m`.

@@ -9,6 +9,8 @@ import Singularity.Algebra.HypersurfaceHeight
 /-!
 # The local ring of a hypersurface at a closed point
 
+Handbook: Volume 4, Section 2.3 (Examples in characteristic p).
+
 This file proves Volume 4, Lemma 2.3.1 of the handbook, for `n` variables. Let `k` be a field, let `F ∈ k[x_1, ..., x_n]` be nonzero, and let `M` be a maximal ideal of `k[x_1, ..., x_n]` with `F ∈ M`. Let `R` be the localization of `k[x_1, ..., x_n]` at `M`, and let `O = R/(F)`. This is the local ring of `X = V(F)` at the closed point of `M`. Then `dim O + 1 = n`, and `O` is regular if and only if `F ∉ M²`. For `n = 3`, the ring `O` has dimension 2.
 
 The ring `k[x_1, ..., x_n]` is a regular ring by Mathlib, so `R` is a regular local ring. The dimension of `R` is the height of `M`, and this height is `n` by `Singularity.height_isMaximal_mvPolynomial`. The ideal `M²` is `M`-primary, because its radical is the maximal ideal `M`. Thus the contraction of `(M R)²` to `k[x_1, ..., x_n]` is `M²`. The result then follows from `Singularity.Algebra.isRegularLocalRing_quotient_iff` (Volume 1, Proposition 1.2.10 of the handbook).

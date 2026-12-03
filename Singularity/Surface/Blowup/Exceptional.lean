@@ -9,6 +9,8 @@ import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 /-!
 # The exceptional ideal sheaf of the blowup of an affine scheme
 
+Handbook: Volume 4, Section 1.1 (Blowups).
+
 Let `A` be a commutative ring, let `I` be an ideal of `A` and let `X = Proj S` be the blowup of `Spec A` along `I` (`Singularity.Algebra.blowupScheme`). This file defines the inverse image of `I` on `X` as an ideal sheaf, with the pullback of ideal sheaves of Mathlib, and it proves that this ideal sheaf is locally principal. On the chart `Spec A[I/x]` of `x ∈ I` it is the ideal sheaf of the principal ideal `(x)`, and `x` is a nonzerodivisor of `A[I/x]`. This is the exceptional divisor `E` of Volume 4, Lemma 1.1.3, part 3 and Theorem 1.1.2, part 1 of the handbook, for an affine base.
 
 The proof has two steps. First, for a map of affine schemes `Spec B → Spec A` given by `φ : A → B`, the pullback of the ideal sheaf of an ideal `J` of `A` is the ideal sheaf of `J B`. We prove this with the Galois connection between the pullback and the pushforward of ideal sheaves of Mathlib. Second, the chart `Spec A[I/x] → X` followed by the structure map `X → Spec A` is `Spec` of `A → A[I/x]` (`Singularity.Algebra.blowupSchemeChartι_toSpec`), and `I A[I/x] = (x)` (`Singularity.map_idealChart_eq_span`).
