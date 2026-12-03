@@ -44,8 +44,8 @@ For Lemma 7.2.7, the coordinates in a basis of a space of finite dimension over 
 
 ## The scope
 
-* The file proves Lemma 7.2.2, parts 1 and 2, Lemma 7.2.3, parts 1 and 2, in the form of a bound for `[F̂ : F̂^p]`, and Lemma 7.2.7. The statement of Lemma 7.2.3, part 2, on the maximal `p`-independent subfamilies follows from Lemma 7.2.2, part 3, which the repository has in `Singularity/Algebra/PIndependence.lean` in the language of `pSubring`. The link between `pSubring (ZMod p) p` and `pthPowers` is not in this file.
-* Lemma 7.2.3, part 3 (`s ≤ d`), needs the fundamental inequality for `F̂ / F̂^p`. It is not proved here.
+* The file proves Lemma 7.2.2, parts 1 and 2, Lemma 7.2.3, parts 1 and 2, in the form of a bound for `[F̂ : F̂^p]`, and Lemma 7.2.7. The statement of Lemma 7.2.3, part 2, on the maximal `p`-independent subfamilies follows from Lemma 7.2.2, part 3, which the repository has in `Singularity/Algebra/PIndependence.lean` in the language of `pSubring`. `Singularity/Valuation/T3CompletionPBasis.lean` gives the link between `pSubring` and `pthPowers` and proves this statement.
+* Lemma 7.2.3, part 3 (`s ≤ d`), needs the fundamental inequality for `F̂ / F̂^p`. `Singularity/Valuation/T3CompletionPBasis.lean` proves it.
 * Lemma 7.2.1 of the handbook is a statement on the value group in the wild case. It is not proved here. The file proves the facts on `F̂` that the task lists under Lemma 6.1.1.
 * Lemma 7.2.8, Theorem 7.2.9, Proposition 7.2.11, Theorems 7.2.15 and 7.2.16 and Corollary 7.2.18 are not proved. They need the perfect closure with its valuation, its completion, henselizations and infinite Galois theory.
 * Proposition 6.11.11, part 2, is proved only in its first claim, that `𝔽^p` is closed (`isClosed_pthPowers`). The claims on the automorphisms of `𝔽` and the openness of `𝒮` are not proved. Proposition 6.11.11, part 5, needs Proposition 3.50.7 and Lemma 3.50.10 and is not proved. Proposition 6.11.11, part 6, and Lemma 6.11.12, part 1, are proved with a positive bound `ε` in place of the constant `C_s` of the handbook.

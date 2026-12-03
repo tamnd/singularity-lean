@@ -12850,6 +12850,58 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 6.11.11, part 6, the second claim, of the handbook. If v(s' - s) is less than such a bound ε, then v(s' - b ^ p) = v(s - b ^ p) for each b."
+    - name: Singularity.T3CompletionDegree.pSubring_bot_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. For the prime field k of a field K of characteristic p, the ring k K^p of Singularity/Algebra/PBasis.lean is the subfield K^p. So the p-bases over the prime field are the p-bases of Section 7.2."
+    - name: Singularity.T3CompletionDegree.isPBasis_of_maximal
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.2, part 3, the last claim, of the handbook. If the p-monomials of a finite set B span K over K^p, then each maximal p-independent subset of B is a p-basis of K."
+    - name: Singularity.T3CompletionDegree.exists_isPBasis_subset
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.2, part 3, of the handbook. If the p-monomials of a finite set B span K over K^p, then a subset C of B is a p-basis and [K : K^p] = p ^ |C|."
+    - name: Singularity.T3CompletionDegree.pDegree_eq_pow_card_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.2, part 3, of the handbook. If the p-monomials of a finite set B span K over K^p, then [K : K^p] = p ^ |B| if and only if B is p-independent."
+    - name: Singularity.T3CompletionDegree.span_pMonomial_image_eq_top
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.2, part 2, of the handbook, for the p-monomials. If f maps E into a complete field K with a dense image and E = E^p(B), then K = K^p(f B)."
+    - name: Singularity.T3CompletionDegree.pBasis_completion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3, parts 1 and 2 (Lemma 6.1.3), of the handbook. The image of a p-basis B of F generates the completion over its p-th powers, a subset of it is a p-basis of the completion, and the p-degree of the completion is p ^ |B| if and only if B is p-independent in the completion."
+    - name: Singularity.T3CompletionDegree.card_pBasis_eq_of_isAnalyticRegime
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3, part 1, of the handbook. If [F : F^p] = p ^ (m + 1), then each finite p-basis of F has m + 1 elements."
+    - name: Singularity.T3CompletionDegree.valueGroup
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The value group of a valued field with values in the nonnegative reals, as a subgroup of the units."
+    - name: Singularity.T3CompletionDegree.valueGroup_completion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2, fact (F4), second claim, of the handbook. The completion has the value group of F."
+    - name: Singularity.T3CompletionDegree.linearIndependent_monomial_of_isIndependentModP
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2, fact (F4), of the handbook, for K / K^p. If the values of x_1, ..., x_n are independent modulo p, then the p ^ n monomials x^alpha with exponents less than p are linearly independent over K^p."
+    - name: Singularity.T3CompletionDegree.pow_card_le_pDegree
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3, part 3, of the handbook, for one field. If n values of K are independent modulo p, then p ^ n is at most [K : K^p]."
+    - name: Singularity.T3CompletionDegree.card_le_of_pDegree_completion_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3, part 3 (Lemma 6.1.3), of the handbook. If [F^ : F^^p] = p ^ d and n values of F are independent modulo p, then n is at most d. This is s at most d."
+    - name: Singularity.T3CompletionDegree.exists_pDegree_completion_eq_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3 (Lemma 6.1.3) of the handbook. If [F : F^p] = p ^ (m + 1), then [F^ : F^^p] = p ^ d with d at most m + 1, and n is at most d for each n values of F that are independent modulo p."
     - name: Singularity.WeakPatching
       kind: definition
       status: proved
