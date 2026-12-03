@@ -15089,6 +15089,42 @@ status:
       kind: theorem
       status: proved
       note: 'Target T6, issue #687, box B3. If local uniformization holds in each transcendence degree m < n, then the coarsening along a nontrivial convex subgroup has local uniformization. Volume 9, proof of Proposition 3.43.8, with Lemma 3.43.4 of the handbook. Proposition 3.43.8 itself is not proved here.'
+    - name: Singularity.T6Gluing.exists_mul_mem_span_of_isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B4. If A_q is regular and r = ht q, then there are y_1, ..., y_r in q and a not in q with a q in (y_1, ..., y_r). Volume 9, proof of Lemma 3.43.5 of the handbook.'
+    - name: Singularity.T6Gluing.valuation_div_lt_one
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B4. Step 1 of Lemma 3.43.5 of Volume 9 of the handbook. If V is in V_1, nu_1(y) > 0 and nu_1(a) = 0, then nu(y/a) > 0.'
+    - name: Singularity.T6Gluing.chart
+      kind: definition
+      status: proved
+      note: 'Target T6, issue #687, box B4. The chart A[f_1, ..., f_r] of a blowup as a k-subalgebra of K. Volume 9, proof of Lemma 3.43.5 of the handbook.'
+    - name: Singularity.T6Gluing.isAffineModel_chart
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B4. The chart of an affine model is an affine model. Volume 9, proof of Lemma 3.43.5 of the handbook.'
+    - name: Singularity.T6Gluing.exists_sub_mem_span_chart
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B4. Each element of the chart A[f] is congruent to an element of A modulo (f). Volume 9, Step 2 of the proof of Lemma 3.43.5 of the handbook.'
+    - name: Singularity.T6Gluing.exists_mul_pow_eq_chart
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B4. If f_i a is in A for each i, then each element b of the chart has b a^n in A for some n. Volume 9, Step 5 of the proof of Lemma 3.43.5 of the handbook.'
+    - name: Singularity.T6Gluing.bijective_localRingHom_of_forall_exists
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B4. Step 5 of Lemma 3.43.5 of Volume 9 of the handbook. If each element of A'' has the form c/a^n with c in A and a not in q, then the map from A_q to the local ring of A'' at q'' is bijective.'
+    - name: Singularity.T6Gluing.exists_isRegularLocalRing_of_gluing
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B4. Volume 9, Lemma 3.43.5 of the handbook, the gluing lemma, for an affine model A in V and a coarsening V_1 of V. If A_q and A_p/q A_p are regular, then a chart A'' of A is an affine model in V with a regular local ring at the center of V, and its local ring at the center of V_1 is A_q.'
+    - name: Singularity.T6Gluing.hasRegularCenter_of_gluing
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B4. The gluing lemma as a regular center for each subset of A, the form for Step (iii) of the proof of Proposition 3.43.8 of Volume 9 of the handbook (box B5). Proposition 3.43.8 itself is not proved here.'
     - name: Singularity.T9Kaplansky.aeval_eq_sum_hasseDeriv
       kind: theorem
       status: proved
