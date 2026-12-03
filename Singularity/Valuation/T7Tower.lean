@@ -69,7 +69,7 @@ def RegularCenterPthRootStep (p n : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = n →
       ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],
-        ringKrullDim V = 1 → Function.Surjective (algebraMap k (ResidueField V)) →
+        ringKrullDim V = 1 → Function.Surjective (algebraMap k (IsLocalRing.ResidueField V)) →
           ∀ a : K, (∀ b : K, b ^ p ≠ a) →
             ∀ (L : Type u) [Field L] [Algebra K L] [Algebra k L] [IsScalarTower k K L] (z : L),
               z ^ p = algebraMap K L a → Algebra.adjoin K {z} = ⊤ →
@@ -85,6 +85,7 @@ section Exercise
 theorem localUniformizationPthRootStep_of_regularCenterPthRootStep (p n : ℕ) [hp : Fact p.Prime]
     (h : RegularCenterPthRootStep.{u} p n) : LocalUniformizationPthRootStep.{u} p n := by
   classical
+  unfold RegularCenterPthRootStep at h
   intro k K _ _ _ _ _ hK htr V _ _ hV hres hLU a ha L _ _ _ _ z hz hL W hW t ht
   have : ExpChar k p := ExpChar.prime hp.out
   have : ExpChar L p := expChar_of_injective_algebraMap (algebraMap k L).injective p
@@ -96,9 +97,9 @@ theorem localUniformizationPthRootStep_of_regularCenterPthRootStep (p n : ℕ) [
     rw [← hW, ValuationSubring.mem_comap, hc y]
     exact pow_mem (ht y hy) _
   have h1 := h k K hK htr V hV hres a ha L z hz hL W hW _ (hLU _ hsV)
-  have h2 := h1.union_of_pow_mem t fun y hy =>
-    ⟨p ^ 1, pow_ne_zero _ hp.out.ne_zero, c y, Finset.mem_coe.2 (Finset.mem_image_of_mem c hy),
-      hc y⟩
+  have h2 := h1.union_of_pow_mem t fun y hy => by
+    refine ⟨p ^ 1, pow_ne_zero _ hp.out.ne_zero, ?_⟩
+    exact ⟨c y, Finset.mem_coe.2 (Finset.mem_image_of_mem c hy), hc y⟩
   exact h2.mono Set.subset_union_right
 
 end Exercise
@@ -123,32 +124,17 @@ noncomputable abbrev comapAlgebra (K : Type*) [Field K] [Algebra k K] [Algebra K
   ((algebraMap k K).codRestrict _ (algebraMap_mem_comap_of_isScalarTower (V := V))).toAlgebra
 
 /-- **A step of degree `p` is a step `z ^ p = a`.** Let `M/K` be purely inseparable of degree `p` in characteristic `p`. Then `M = K[θ]` with `θ ^ p = a ∈ K`, and `a` is not a `p`-th power in `K`. -/
-theorem exists_adjoin_eq_top_not_pow_of_finrank_eq {p : ℕ} [hp : Fact p.Prime] {K M : Type*} [Field K] [Field M] [Algebra K M]
-    [CharP K p] [IsPurelyInseparable K M] (hfin : finrank K M = p) :
+theorem exists_adjoin_eq_top_not_pow_of_finrank_eq {p : ℕ} [hp : Fact p.Prime] {K M : Type*}
+    [Field K] [Field M] [Algebra K M] [CharP K p] [IsPurelyInseparable K M]
+    (hfin : finrank K M = p) :
     ∃ (a : K) (θ : M), (∀ b : K, b ^ p ≠ a) ∧ θ ^ p = algebraMap K M a ∧
       Algebra.adjoin K {θ} = ⊤ := by
   have : FiniteDimensional K M := Module.finite_of_finrank_pos (by rw [hfin]; exact hp.out.pos)
   have : CharP M p := charP_of_injective_algebraMap (algebraMap K M).injective p
   have : ExpChar M p := ExpChar.prime hp.out
-  obtain ⟨-, θ, a, -, -, hθ, hθK, htop, -⟩ := exists_adjoin_eq_top_of_finrank_eq_prime p ⊥ hfin
+  obtain ⟨-, θ, a, -, -, hθ, hθK, htop, -⟩ := exists_adjoin_eq_top_of_finrank_eq_prime p ⊤ hfin
   refine ⟨a, θ, fun b hb => not_exists_pow_eq_of_pow_eq hθK hθ.symm ⟨b, hb⟩, hθ, ?_⟩
   exact (adjoin_simple_eq_top_iff_of_isAlgebraic (Algebra.IsAlgebraic.isAlgebraic θ)).1 htop
-
-/-- Local uniformization moves along a bijection `K → F`. -/
-theorem hasLocalUniformization_of_bot_eq_top {K : Type*} [Field K] [Algebra k K] [Algebra K F]
-    [IsScalarTower k K F] (hbot : (⊥ : IntermediateField K F) = ⊤)
-    (h : HasLocalUniformization k (V.comap (algebraMap K F))) : HasLocalUniformization k V := by
-  classical
-  have hsurj : Function.Surjective (algebraMap K F) := fun x => by
-    have hx : x ∈ (⊥ : IntermediateField K F) := hbot ▸ IntermediateField.mem_top
-    exact IntermediateField.mem_bot.1 hx
-  choose g hg using hsurj
-  intro t ht
-  have h1 := hasRegularCenter_of_bot_eq_top hbot V (h (t.image g) fun x hx => by
-    obtain ⟨y, hy, rfl⟩ := Finset.mem_image.1 hx
-    rw [ValuationSubring.mem_comap, hg]
-    exact ht y hy)
-  refine h1.mono fun y hy => ⟨g y, Finset.mem_coe.2 (Finset.mem_image_of_mem g hy), hg y⟩
 
 end Helpers
 
@@ -171,13 +157,14 @@ theorem IsInT7Class.hasRegularCenter_step_of_regularCenterPthRootStep
     [IsPurelyInseparable K M] (hfin : finrank K M = p) {s : Finset K}
     (h : HasRegularCenter k (V.comap (algebraMap K F)) (s : Set K)) :
     HasRegularCenter k (V.comap (algebraMap M F)) (algebraMap K M '' (s : Set K)) := by
-  letI := comapAlgebra (V := V) K
+  let _ := comapAlgebra (k := k) (V := V) K
   have : IsScalarTower k (V.comap (algebraMap K F)) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have hK : IsInT7Class k n (V.comap (algebraMap K F)) := hV.comap_of_finiteDimensional rfl
   have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   obtain ⟨a, θ, ha, hθ, hadj⟩ := exists_adjoin_eq_top_not_pow_of_finrank_eq (p := p) hfin
   have hW : (V.comap (algebraMap M F)).comap (algebraMap K M) = V.comap (algebraMap K F) := by
     rw [ValuationSubring.comap_comap, ← IsScalarTower.algebraMap_eq]
+  unfold RegularCenterPthRootStep at hstep
   exact hstep k K hK.isFunctionField hK.trdeg_eq _ hK.ringKrullDim_eq
     hK.surjective_algebraMap_residueField a ha M θ hθ hadj _ hW s h
 
@@ -220,6 +207,7 @@ theorem IsInT7Class.hasRegularCenter_of_regularCenterPthRootStep
     funext fun x => (IsScalarTower.algebraMap_apply K M F x).symm
   rwa [Finset.coe_image, Set.image_image, hcomp] at h'
 
+open scoped Classical in
 /-- **Theorem 2.8.3, parts 1 to 3, and Proposition 2.8.4, part 1: the tower stays in the class.** Let `k` be algebraically closed of characteristic `p`, let `(F, V)` be in the class `C(n, k)`, and let `s ⊆ V` be finite. Assume the theorem of Temkin (`Singularity.localUniformization_inseparable`), an explicit hypothesis that the library does not prove. Then there are `N` and a field `K₀` between `k` and `F` with these properties, where `q = p ^ N`.
 
 1. `y ^ q ∈ K₀` for each `y ∈ F`, and `F/K₀` is finite and purely inseparable.
@@ -237,7 +225,8 @@ theorem IsInT7Class.exists_pthRoot_tower (htem : localUniformization_inseparable
       (∃ (r : ℕ) (E : ℕ → IntermediateField K₀ F) (θ : ℕ → F), E 0 = ⊥ ∧ E r = ⊤ ∧
         ∀ i < r, IsInseparableStep p V (E i) (E (i + 1)) (θ i)) ∧
       ∀ (M : IntermediateField K₀ F) [Algebra k (V.comap (algebraMap M F))]
-        [IsScalarTower k (V.comap (algebraMap M F)) M], IsInT7Class k n (V.comap (algebraMap M F)) := by
+        [IsScalarTower k (V.comap (algebraMap M F)) M],
+          IsInT7Class k n (V.comap (algebraMap M F)) := by
   classical
   obtain ⟨L, _, _, _, _, hfin, hpi, W, hWV, h⟩ := htem k F hV.isFunctionField V s hs
   obtain ⟨N, K₀, hK₀, h₀⟩ := exists_intermediateField_hasRegularCenter_of_isPurelyInseparable p h
@@ -284,7 +273,7 @@ theorem IsInT7Class.hasLocalUniformization_of_localUniformizationPthRootStep
   | _ d ih =>
   intro K _ _ _ _ _ _ hd h
   by_cases hbot : (⊥ : IntermediateField K F) = ⊤
-  · exact hasLocalUniformization_of_bot_eq_top hbot h
+  · exact hasLocalUniformization_of_bot_eq_top hbot V h
   have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   obtain ⟨r, E, θ, hE0, hEr, hstepE⟩ := exists_purelyInseparable_tower_from (K := K) p V ⊥
   have hr : r ≠ 0 := by
@@ -298,12 +287,13 @@ theorem IsInT7Class.hasLocalUniformization_of_localUniformizationPthRootStep
     rw [← hd, ← Module.finrank_mul_finrank K M F, hM]
     exact lt_mul_of_one_lt_left Module.finrank_pos hp.out.one_lt
   refine ih _ hlt M rfl ?_
-  letI := comapAlgebra (V := V) K
+  let _ := comapAlgebra (k := k) (V := V) K
   have : IsScalarTower k (V.comap (algebraMap K F)) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have hK : IsInT7Class k n (V.comap (algebraMap K F)) := hV.comap_of_finiteDimensional rfl
   obtain ⟨a, z, ha, hz, hadj⟩ := exists_adjoin_eq_top_not_pow_of_finrank_eq (p := p) hM
   have hW : (V.comap (algebraMap M F)).comap (algebraMap K M) = V.comap (algebraMap K F) := by
     rw [ValuationSubring.comap_comap, ← IsScalarTower.algebraMap_eq]
+  unfold LocalUniformizationPthRootStep at hstep
   exact hstep k K hK.isFunctionField hK.trdeg_eq _ hK.ringKrullDim_eq
     hK.surjective_algebraMap_residueField h a ha M z hz hadj _ hW
 
@@ -312,7 +302,8 @@ theorem hasLocalUniformization_of_monomialJacobianInDim
     (htem : localUniformization_inseparable.{u}) (hMJ : MonomialJacobianInDim.{u, u} p n k)
     (hV : IsInT7Class k n V) : HasLocalUniformization k V :=
   hasLocalUniformization_of_monomialJacobian p V htem hV.isFunctionField
-    (hMJ F hV.isFunctionField hV.trdeg_eq V hV.ringKrullDim_eq hV.surjective_algebraMap_residueField)
+    (hMJ F hV.isFunctionField hV.trdeg_eq V hV.ringKrullDim_eq
+      hV.surjective_algebraMap_residueField)
 
 end Tower
 
