@@ -641,6 +641,8 @@ import Singularity.Valuation.T8BridgeProper
 import Singularity.Valuation.T8ModelSchemeCenter
 import Singularity.Valuation.T8BridgeGlue
 import Singularity.Valuation.T8SchemeCharts
+import Singularity.Valuation.T8BridgeModel
+import Singularity.Valuation.T8Bridge
 import Singularity.Valuation.T8RemovalModel
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
