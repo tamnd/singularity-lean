@@ -8,6 +8,7 @@ import Singularity.Valuation.Extension.Coarsening
 import Singularity.Valuation.Extension.CoarseningValueGroup
 import Singularity.Valuation.Extension.DecompositionFieldImmediate
 import Singularity.Valuation.Extension.Defect
+import Singularity.Valuation.Extension.DegreeEquality
 import Singularity.Valuation.Extension.EtaleGeneratorExistence
 import Singularity.Valuation.Extension.EtaleGeneratorInertia
 import Singularity.Valuation.Extension.EtaleLemma
@@ -33,6 +34,7 @@ This module collects the files on extensions of valuations of Volume 3, Chapter 
 * `Singularity.Valuation.Extension.CoarseningValueGroup`: Volume 3, Lemma 2.3.2, part 1. The value group of the coarsening along a convex subgroup `H` is isomorphic to `Γ / H`.
 * `Singularity.Valuation.Extension.DecompositionFieldImmediate`: Volume 3, Section 3.2 and Volume 5, Lemma 1.3.3. `W` is the only extension of `W ∩ F^Z` to `L`, and in the Galois case `W ∩ F^Z` has the residue field and the value group of `W ∩ F`.
 * `Singularity.Valuation.Extension.Defect`: Volume 3, Definition 3.2.1 and Volume 5, Section 1.3. The ramification index `e`, the residue degree `f` and the defect `d = n / (e f)` of a finite extension of subfields of a valued field, the inequality `e f ≤ n`, the tower laws, and `d = 1` if and only if `n = e f`.
+* `Singularity.Valuation.Extension.DegreeEquality`: Volume 3, Theorem 3.1.2 and Volume 5, Proposition 2.2.9. The fundamental inequality for two extensions, and the degree equality `[Kv : K_0v_0] = [K : K_0]` if and only if `e = 1`, `d = 1` and `[H(K) : H] = [K : F]`. If the degree equality holds, the extension of the valuation is unique. The hypothesis `d = 1` is explicit, because the stability theorem is not proved.
 * `Singularity.Valuation.Extension.EtaleGeneratorExistence`: Volume 5, Lemma 1.3.3, part 2, in the case of one extension. If the residue extension is separable of degree `[K : K₀]`, then `K/K₀` has an étale generator.
 * `Singularity.Valuation.Extension.EtaleGeneratorInertia`: Volume 5, Lemma 1.3.3, part 2, in its Galois form. A subfield of the inertia field has an étale generator, and local uniformization goes up from `W ∩ F` to `W ∩ K`.
 * `Singularity.Valuation.Extension.EtaleLemma`: Volume 5, Lemma 1.3.3. The étale lemma from the henselization: if the residue extension is separable and `[H(K) : H] ≤ f` for the henselization `H`, then `K/F` has an étale generator, and local uniformization goes up from `W ∩ F` to `W ∩ K`.
