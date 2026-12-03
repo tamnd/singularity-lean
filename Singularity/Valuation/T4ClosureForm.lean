@@ -56,7 +56,7 @@ In the completion `F̂` the last condition holds for each `t₁`.
 * Volume 3, Section 1.2 of the handbook (Corollary 1.2.4 and Lemma 1.2.6).
 -/
 
-open IntermediateField T1DescentAssembly
+open IntermediateField Singularity.T1DescentAssembly
 
 universe u
 
@@ -152,12 +152,13 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F] {V : ValuationSubring F
 
 /-- The restriction of `V` to `F` along the identity is `V`. -/
 theorem comap_algebraMap_self (V : ValuationSubring F) : V.comap (algebraMap F F) = V :=
-  ValuationSubring.ext fun _ => Iff.rfl
+  ValuationSubring.ext _ _ fun _ => Iff.rfl
 
 /-- **The data with `t₁ ∈ F` are data of the closure form** (Volume 9, proof of Corollary 8.1.3 of the handbook), with `Ω = F` and `W = V`. -/
 theorem isCompleteOverFirstLevelIn_self (hT : IsCompleteOverFirstLevel k V x t₁) :
     IsCompleteOverFirstLevelIn k V V x t₁ :=
   ⟨hT.1, hT.2.1, hT.2.2, fun y hy => ⟨t₁, by
+    show V.valuation (t₁ - t₁) < V.valuation y
     rw [sub_self, map_zero]
     exact zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hy)⟩⟩
 
@@ -309,6 +310,7 @@ theorem exists_valuation_eq {u : Ω} (hu : u ∈ closureField k F W) (hu0 : u �
   refine ⟨a, (Valuation.map_eq_of_sub_lt _ ?_).symm⟩
   rwa [Valuation.map_sub_swap]
 
+variable (k F) in
 /-- The embedding of `F` in its closure in `Ω`. -/
 noncomputable def toClosure : F →ₐ[k] closureField k F W where
   toRingHom := (algebraMap F Ω).codRestrict (closureField k F W) (algebraMap_mem_closureField W)
@@ -316,28 +318,29 @@ noncomputable def toClosure : F →ₐ[k] closureField k F W where
 
 /-- The embedding of `F` in its closure is the map `F → Ω`. -/
 @[simp]
-theorem coe_toClosure (a : F) : (toClosure W a : Ω) = algebraMap F Ω a :=
+theorem coe_toClosure (a : F) : (toClosure k F W a : Ω) = algebraMap F Ω a :=
   rfl
 
+variable (k F) in
 /-- **The valuation ring of the closure of `F`**: the restriction `W ∩ M` of `W` to the closure `M` of `F`. -/
 noncomputable def closureValuation : ValuationSubring (closureField k F W) :=
   W.comap ((closureField k F W).val : closureField k F W →+* Ω)
 
 /-- The comparison of values in the closure of `F` and in `Ω`. -/
 theorem closureValuation_lt_iff (a b : closureField k F W) :
-    (closureValuation W).valuation a < (closureValuation W).valuation b ↔
+    (closureValuation k F W).valuation a < (closureValuation k F W).valuation b ↔
       W.valuation (a : Ω) < W.valuation (b : Ω) :=
   valuation_lt_iff_of_comap_eq rfl a b
 
 /-- The comparison of values in the closure of `F` and in `Ω`. -/
 theorem closureValuation_le_iff (a b : closureField k F W) :
-    (closureValuation W).valuation a ≤ (closureValuation W).valuation b ↔
+    (closureValuation k F W).valuation a ≤ (closureValuation k F W).valuation b ↔
       W.valuation (a : Ω) ≤ W.valuation (b : Ω) :=
   valuation_le_iff_of_comap_eq rfl a b
 
 /-- The comparison of values in the closure of `F` and in `Ω`. -/
 theorem closureValuation_eq_iff (a b : closureField k F W) :
-    (closureValuation W).valuation a = (closureValuation W).valuation b ↔
+    (closureValuation k F W).valuation a = (closureValuation k F W).valuation b ↔
       W.valuation (a : Ω) = W.valuation (b : Ω) :=
   valuation_eq_iff_of_comap_eq rfl a b
 
@@ -345,13 +348,13 @@ variable {V : ValuationSubring F}
 
 /-- **The restriction of `W ∩ M` to `F` is `V`.** -/
 theorem comap_closureValuation (hW : W.comap (algebraMap F Ω) = V) :
-    (closureValuation W).comap (toClosure W : F →+* closureField k F W) = V := by
+    (closureValuation k F W).comap (toClosure k F W : F →+* closureField k F W) = V := by
   subst hW
-  exact ValuationSubring.ext fun _ => Iff.rfl
+  exact ValuationSubring.ext _ _ fun _ => Iff.rfl
 
 /-- **Each nonzero element of the closure `M` of `F` has the value of a nonzero element of `F`.** So `M` has the value group of `F`. -/
 theorem exists_closureValuation_eq {u : closureField k F W} (hu : u ≠ 0) :
-    ∃ a : F, a ≠ 0 ∧ (closureValuation W).valuation u = (closureValuation W).valuation (toClosure W a) := by
+    ∃ a : F, a ≠ 0 ∧ (closureValuation k F W).valuation u = (closureValuation k F W).valuation (toClosure k F W a) := by
   have hu0 : (u : Ω) ≠ 0 := fun h => hu (Subtype.ext h)
   obtain ⟨a, ha⟩ := exists_valuation_eq W u.2 hu0
   refine ⟨a, ?_, (closureValuation_eq_iff W _ _).2 ha⟩
@@ -362,7 +365,7 @@ theorem exists_closureValuation_eq {u : closureField k F W} (hu : u ≠ 0) :
 /-- The closure of `F` has the residue field `k` for `W ∩ M` if `k ⊆ V`: the field `k` lies in `W ∩ M`. -/
 theorem algebraMap_mem_closureValuation (hW : W.comap (algebraMap F Ω) = V)
     (hk : ∀ a : k, algebraMap k F a ∈ V) (a : k) :
-    algebraMap k (closureField k F W) a ∈ closureValuation W := by
+    algebraMap k (closureField k F W) a ∈ closureValuation k F W := by
   have h := hk a
   rw [← hW, ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply] at h
   exact h
@@ -370,8 +373,8 @@ theorem algebraMap_mem_closureValuation (hW : W.comap (algebraMap F Ω) = V)
 /-- **The closure of `F` has rank one** (Volume 3, Lemma 1.2.6 and Corollary 1.2.4 of the handbook). Each nonzero element of the closure `M` has the value of an element of `F`, and `V` has rank one. So the value group of `W ∩ M` is archimedean. An element `q ≠ 0` with `w(q) < 1` shows that it is not trivial. -/
 theorem ringKrullDim_closureValuation (hW : W.comap (algebraMap F Ω) = V)
     (hV : ringKrullDim V = 1) {q : closureField k F W} (hq0 : q ≠ 0)
-    (hq1 : (closureValuation W).valuation q < 1) : ringKrullDim (closureValuation W) = 1 := by
-  have hM := comap_closureValuation W hW
+    (hq1 : (closureValuation k F W).valuation q < 1) : ringKrullDim (closureValuation k F W) = 1 := by
+  have hM := comap_closureValuation (k := k) W hW
   refine ringKrullDim_eq_one_of_forall_pow_lt _ (fun e y he hy => ?_) hq0 hq1
   by_cases he0 : e = 0
   · refine ⟨1, ?_⟩
@@ -399,14 +402,14 @@ theorem mem_closureField (hT : IsCompleteOverFirstLevelIn k V W x t₁) :
 
 /-- The image of `k(x) ⊆ M` in `Ω` is `k(x) ⊆ Ω`. -/
 theorem map_val_adjoin_range (x : Fin m → F) :
-    (adjoin k (Set.range (toClosure W ∘ x))).map (closureField k F W).val =
+    (adjoin k (Set.range (toClosure k F W ∘ x))).map (closureField k F W).val =
       adjoin k (Set.range (algebraMap F Ω ∘ x)) := by
   rw [map_adjoin_range]
   rfl
 
 /-- The image of `k(x, t) ⊆ M` in `Ω` is `k(x, t) ⊆ Ω`. -/
 theorem map_val_adjoin_insert (t : closureField k F W) (x : Fin m → F) :
-    (adjoin k (insert t (Set.range (toClosure W ∘ x)))).map (closureField k F W).val =
+    (adjoin k (insert t (Set.range (toClosure k F W ∘ x)))).map (closureField k F W).val =
       adjoin k (insert (t : Ω) (Set.range (algebraMap F Ω ∘ x))) := by
   rw [map_adjoin_insert]
   rfl
@@ -414,10 +417,10 @@ theorem map_val_adjoin_insert (t : closureField k F W) (x : Fin m → F) :
 /-- **The data of Target T4 in the closure `M` of `F`.** Let `(Ω, W, x, t₁)` be the data of the closure form. Then `t₁ ∈ M`, and `(M, x, t₁)` has the data of Target T4 for `W ∩ M`. -/
 theorem isCompleteOverFirstLevel_closure (hW : W.comap (algebraMap F Ω) = V)
     (hT : IsCompleteOverFirstLevelIn k V W x t₁) :
-    IsCompleteOverFirstLevel k (closureValuation W) (toClosure W ∘ x)
+    IsCompleteOverFirstLevel k (closureValuation k F W) (toClosure k F W ∘ x)
       ⟨t₁, mem_closureField W hT⟩ := by
   refine ⟨isValueIndependent_comp (comap_closureValuation W hW) hT.1, ?_, ?_⟩
-  · refine (isImmediateOver_map_iff (VA := closureValuation W) (VB := W)
+  · refine (isImmediateOver_map_iff (VA := closureValuation k F W) (VB := W)
       (f := (closureField k F W).val) rfl _ _).1 ?_
     rw [map_val_adjoin_range, map_val_adjoin_insert]
     exact hT.2.1
@@ -448,33 +451,46 @@ variable {k F Ω : Type*} [Field k] [Field F] [Algebra k F] [Field Ω] [Algebra 
 
 /-- **The data of Target T4 for an element of `F` near `t₁`** (Volume 9, Remark 8.1.4 of the handbook). Let `(Ω, W, x, t₁)` be the data of the closure form, and let `a ∈ F` be such that `t₁` is a limit of elements of `k(x, a)` at the values of `F`. Then `(F, x, a)` has the data of Target T4. The field `k(x, a)` is dense in the closure `M` of `F`, because its closure contains `x` and `t₁` (`Singularity.T4PBasis.denseSubfield_of_forall`), and `M` is immediate over `k(x)` (`Singularity.T4PBasis.isImmediateOver`). -/
 theorem isCompleteOverFirstLevel_of_forall (hW : W.comap (algebraMap F Ω) = V)
-    (hT : IsCompleteOverFirstLevelIn k V W x t₁) {a : F}
+    (hk : ∀ a : k, algebraMap k F a ∈ V) (hT : IsCompleteOverFirstLevelIn k V W x t₁) {a : F}
     (ha : ∀ y : F, y ≠ 0 → ∃ c ∈ adjoin k (insert (algebraMap F Ω a)
       (Set.range (algebraMap F Ω ∘ x))), W.valuation (t₁ - c) < W.valuation (algebraMap F Ω y)) :
     IsCompleteOverFirstLevel k V x a := by
-  have hM := comap_closureValuation W hW
+  have hM := comap_closureValuation (k := k) W hW
   have hTM := isCompleteOverFirstLevel_closure W hW hT
-  have hD : DenseSubfield (closureValuation W).valuation
-      (adjoin k (insert (toClosure W a) (Set.range (toClosure W ∘ x)))).toSubfield := by
+  have hD : DenseSubfield (closureValuation k F W).valuation
+      (adjoin k (insert (toClosure k F W a) (Set.range (toClosure k F W ∘ x)))).toSubfield := by
     refine T4PBasis.denseSubfield_of_forall hTM ?_ fun y hy => ?_
     · rintro _ ⟨i, rfl⟩
       exact subset_adjoin k _ (Set.mem_insert_of_mem _ ⟨i, rfl⟩)
     · obtain ⟨b, hb0, hb⟩ := exists_closureValuation_eq W hy
       obtain ⟨c, hc, hlt⟩ := ha b hb0
-      have hc' : c ∈ (adjoin k (insert (toClosure W a) (Set.range (toClosure W ∘ x)))).map
+      have hc' : c ∈ (adjoin k (insert (toClosure k F W a) (Set.range (toClosure k F W ∘ x)))).map
           (closureField k F W).val := by
         rw [map_val_adjoin_insert]
         exact hc
-      obtain ⟨c, hc, rfl⟩ := hc'
-      refine ⟨c, hc, ?_⟩
+      obtain ⟨c', hc'', rfl⟩ := hc'
+      refine ⟨c', hc'', ?_⟩
       rw [hb, closureValuation_lt_iff]
       exact hlt
+  have hkM : ∀ b : k, algebraMap k (closureField k F W) b ∈ closureValuation k F W := fun b => by
+    have h : algebraMap F Ω (algebraMap k F b) ∈ W := by
+      have := hk b
+      rw [← hW] at this
+      exact this
+    rw [closureValuation, ValuationSubring.mem_comap]
+    convert h using 1
+    exact IsScalarTower.algebraMap_apply k F Ω b
+  let _ : Algebra k (closureValuation k F W) :=
+    ((algebraMap k (closureField k F W)).codRestrict (closureValuation k F W).toSubring
+      hkM).toAlgebra
+  have _ : IsScalarTower k (closureValuation k F W) (closureField k F W) :=
+    IsScalarTower.of_algebraMap_eq fun _ => rfl
   refine ⟨hT.1, ?_, ?_⟩
   · rw [← isImmediateOver_map_iff hM, map_adjoin_range, map_adjoin_insert]
     exact T4PBasis.isImmediateOver hTM _
   · refine denseSubfield_of_map hM fun z y hy => ?_
     rw [map_adjoin_insert]
-    exact hD (toClosure W z) (toClosure W y) ((map_ne_zero _).2 hy)
+    exact hD (toClosure k F W z) (toClosure k F W y) ((map_ne_zero _).2 hy)
 
 end Field
 
@@ -489,10 +505,10 @@ theorem exists_isCompleteOverFirstLevel (hpert : PerturbationInClosureExt.{u} p)
       W.valuation (algebraMap F Ω y₀) ≤ W.valuation (t₁ - c)
   · obtain ⟨y₀, hy₀, he⟩ := hfin
     obtain ⟨a, ha⟩ := hT.2.2.2 (algebraMap F Ω y₀) ((map_ne_zero _).2 hy₀)
-    refine ⟨a, isCompleteOverFirstLevel_of_forall W hW hT ?_⟩
+    refine ⟨a, isCompleteOverFirstLevel_of_forall W hW hk hT ?_⟩
     exact hpert hp k F Ω V hk hV W hW m x t₁ hT y₀ hy₀ he a (by rwa [Valuation.map_sub_swap])
   · push_neg at hfin
-    refine ⟨0, isCompleteOverFirstLevel_of_forall W hW hT fun y hy => ?_⟩
+    refine ⟨0, isCompleteOverFirstLevel_of_forall W hW hk hT fun y hy => ?_⟩
     obtain ⟨c, hc, hlt⟩ := hfin y hy
     exact ⟨c, adjoin.mono k _ _ (Set.subset_insert _ _) hc, hlt⟩
 
@@ -533,28 +549,28 @@ theorem perturbationInClosureExt_holds (p : ℕ) : PerturbationInClosureExt.{u} 
     exact zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 ((map_ne_zero _).2 hy))
   set t : closureField k F W := ⟨t₁, mem_closureField W hT⟩ with ht
   have hTM := isCompleteOverFirstLevel_closure W hW hT
-  have hy₀' : toClosure W y₀ ≠ 0 := (map_ne_zero _).2 hy₀
-  have hq0 : (t - toClosure W z) / toClosure W y₀ ≠ 0 :=
+  have hy₀' : toClosure k F W y₀ ≠ 0 := (map_ne_zero _).2 hy₀
+  have hq0 : (t - toClosure k F W z) / toClosure k F W y₀ ≠ 0 :=
     div_ne_zero (sub_ne_zero.2 fun h => hzt (congrArg Subtype.val h).symm) hy₀'
-  have hz' : (closureValuation W).valuation (toClosure W z - t) <
-      (closureValuation W).valuation (toClosure W y₀) :=
+  have hz' : (closureValuation k F W).valuation (toClosure k F W z - t) <
+      (closureValuation k F W).valuation (toClosure k F W y₀) :=
     (closureValuation_lt_iff W _ _).2 hz
-  have hq1 : (closureValuation W).valuation ((t - toClosure W z) / toClosure W y₀) < 1 := by
+  have hq1 : (closureValuation k F W).valuation ((t - toClosure k F W z) / toClosure k F W y₀) < 1 := by
     rw [map_div₀, div_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hy₀')),
       Valuation.map_sub_swap]
     exact hz'
-  have he' : ∀ c ∈ adjoin k (Set.range (toClosure W ∘ x)),
-      (closureValuation W).valuation (toClosure W y₀) ≤ (closureValuation W).valuation (t - c) := by
+  have he' : ∀ c ∈ adjoin k (Set.range (toClosure k F W ∘ x)),
+      (closureValuation k F W).valuation (toClosure k F W y₀) ≤ (closureValuation k F W).valuation (t - c) := by
     intro c hc
     rw [closureValuation_le_iff]
     refine he _ ?_
-    rw [← map_val_adjoin_range W x]
+    rw [← map_val_adjoin_range (k := k) W x]
     exact ⟨c, hc, rfl⟩
-  obtain ⟨c, hc, hlt⟩ := T4Perturbation.exists_valuation_sub_lt_of_near (closureValuation W) p
+  obtain ⟨c, hc, hlt⟩ := T4Perturbation.exists_valuation_sub_lt_of_near (closureValuation k F W) p
     (algebraMap_mem_closureValuation W hW hk) (ringKrullDim_closureValuation W hW hV hq0 hq1) hTM
-    he' hz' (toClosure W y) ((map_ne_zero _).2 hy)
+    he' hz' (toClosure k F W y) ((map_ne_zero _).2 hy)
   refine ⟨c, ?_, (closureValuation_lt_iff W _ _).1 hlt⟩
-  have hc' : (c : Ω) ∈ (adjoin k (insert (toClosure W z) (Set.range (toClosure W ∘ x)))).map
+  have hc' : (c : Ω) ∈ (adjoin k (insert (toClosure k F W z) (Set.range (toClosure k F W ∘ x)))).map
       (closureField k F W).val := ⟨c, hc, rfl⟩
   rw [map_val_adjoin_insert] at hc'
   exact hc'
