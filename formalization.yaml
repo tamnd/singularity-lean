@@ -18359,6 +18359,34 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b. A valuation has a center on a model if and only if it dominates the stalk at a point of the scheme of the model.'
+    - name: Singularity.T8BridgeGlue.not_isPrincipalAtCenter_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The locus of a chart where a finite set F of fractions is not principal is closed. It is cut out by a sum of products of ideals of denominators.'
+    - name: Singularity.T8BridgeGlue.isInNonPrincipalClosure_iff_of_generic
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The closure Z of the non-principal locus is the set of the specializations of finitely many generic points, the minimal primes of the ideal of the locus.'
+    - name: Singularity.T8BridgeGlue.exists_finset_basicOpen
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The complement of Z is open. On each chart C of the model X, finitely many basic open sets D(s) cover the complement of Z.'
+    - name: Singularity.T8BridgeGlue.exists_complementModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b (Volume 9, Lemma 12.14.10). The open set X minus Z is a model with integrally closed charts and its local rings in X. A valuation has a center on it if and only if it has a center on X outside Z.'
+    - name: Singularity.T8BridgeGlue.isModel_glue
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b (Volume 9, Proposition 12.14.11, Step 2). A model over U that is an isomorphism outside Z, glued with X minus Z, is a model with integrally closed charts that dominates X and has the local rings of X outside Z.'
+    - name: Singularity.T8BridgeGlue.exists_completion_glue
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b (Volume 9, Proposition 12.14.11). With the theorem of Nagata, the gluing has a complete normal model over X with the local rings of the model over U above it and the local rings of X outside Z.'
+    - name: Singularity.T8BridgeGlue.weakPrincipalizationFourModel_conclusion_of_glue
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. With the theorem of Nagata, a weak principalization of F over U that is an isomorphism outside Z gives the conclusion of WeakPrincipalizationFourModel over X.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
