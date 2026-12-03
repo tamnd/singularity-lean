@@ -476,6 +476,7 @@ import Singularity.Valuation.T3RationalHenselian
 import Singularity.Valuation.T3RationalRoot
 import Singularity.Valuation.T3RationalSetting
 import Singularity.Valuation.T3RationalTaylor
+import Singularity.Valuation.T3RationalTaylorBasis
 import Singularity.Valuation.T3PDegreeAtMostM
 import Singularity.Valuation.T3SeparableTower
 import Singularity.Valuation.T3AxSenTate

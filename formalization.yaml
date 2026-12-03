@@ -14842,6 +14842,58 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.4 (Lemma 6.11.4), parts 1 and 2 together, of the handbook, for a complete valued field of rank one with a finite p-basis."
+    - name: Singularity.T3RationalTaylor.exists_pow_eq_of_mem_pthPowers_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook, a step. In characteristic p, an element of K^(p^r) is a p^r-th power."
+    - name: Singularity.T3RationalTaylor.digitEquiv
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook, a step. The bijection (gamma, beta) to beta + p gamma between pairs of exponents and the exponents less than p^(r+1)."
+    - name: Singularity.T3RationalTaylor.powMon
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook. The monomial zeta^delta for an exponent delta less than p^r."
+    - name: Singularity.T3RationalTaylor.exists_expansion_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook, the spanning. Each g in K is a sum of c_delta^(p^r) zeta^delta over the exponents delta less than p^r."
+    - name: Singularity.T3RationalTaylor.eq_zero_of_sum_powMon_eq_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook, the uniqueness of the expansion."
+    - name: Singularity.T3RationalTaylor.linearIndependent_powMon
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook. The monomials zeta^delta with delta less than p^r are linearly independent over K^(p^r)."
+    - name: Singularity.T3RationalTaylor.mem_span_powMon
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook. The monomials zeta^delta with delta less than p^r span K over K^(p^r)."
+    - name: Singularity.T3RationalTaylor.basisPowMon
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook. The monomials zeta^delta with delta less than p^r are a basis of K over K^(p^r)."
+    - name: Singularity.T3RationalTaylor.finrank_pthPowers_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook. The degree of K over K^(p^r) is (p^r)^n for a p-basis of n elements."
+    - name: Singularity.T3RationalTaylor.hasse_pow_pow_eq_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 4 (Lemma 6.11.3, part 4), of the handbook, a step. The Hasse derivative of b^(p^r) of a nonzero order alpha less than p^r is zero."
+    - name: Singularity.T3RationalTaylor.hasse_pow_pow_mul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 4 (Lemma 6.11.3, part 4), of the handbook. For alpha less than p^r, the Hasse derivative of b^(p^r) g is b^(p^r) times the Hasse derivative of g."
+    - name: Singularity.T3RationalTaylor.hasse_smul_of_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 4 (Lemma 6.11.3, part 4), of the handbook. For alpha less than p^r, the Hasse derivative commutes with the multiplication by K^(p^r)."
+    - name: Singularity.T3RationalTaylor.hasseLinearMap
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.3, part 4 (Lemma 6.11.3, part 4), of the handbook. For alpha less than p^r, the Hasse derivative is a linear map over K^(p^r)."
     - name: Singularity.T3RationalSetting.HasRationalValues
       kind: definition
       status: proved
