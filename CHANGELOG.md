@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.6.0 - 2026-12-03
+
 ### Added
 
 - Prove boxes E3 and E8 of Target T8 of the milestone S16 (issue #686), in `Singularity/Valuation/T8Reductions.lean`. Over an algebraically closed field, `Fund_4` and local uniformization for the valuations with a center on a model give the conclusion of `PatchFour` (`patchFourAlgClosed_of_fundamentalTheoremInDim`, Volume 9, Proposition 12.1.7 of the handbook), with the compactness step proved and the gap between models and complete normal models in two known statements, `CompleteNormalCompletion` and `ModelRestriction`. `Fund_4` gives `TwoModelsFour` over algebraically closed fields. The file also proves box E3 (`LU_4^-` and `Fund_4` give a regular complete normal model).
