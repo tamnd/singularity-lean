@@ -35,7 +35,7 @@ For box A2, let `L = K[z]` with `z ^ p = a ∈ K`. Then `L/K` is finite, so `L/k
 * The textbook, Section 11.6: Definition 11.6.1 and Proposition 11.6.3.
 -/
 
-open IsLocalRing T7ClassClosure
+open IsLocalRing Singularity.T7ClassClosure
 
 universe u v
 
@@ -98,7 +98,6 @@ theorem localUniformizationPthRootStep_one (p : ℕ) [hp : Fact p.Prime] :
   let : Algebra k W := ((algebraMap k L).codRestrict W hkW).toAlgebra
   have : IsScalarTower k W L := IsScalarTower.of_algebraMap_eq fun _ => rfl
   refine hasLocalUniformization_of_trdeg_le_one (isFunctionField_of_finiteDimensional hK) ?_ W
-  rw [trdeg_eq_of_finiteDimensional (K := K), htr]
-  exact le_rfl
+  exact_mod_cast ((trdeg_eq_of_finiteDimensional (K := K)).trans htr).le
 
 end Singularity
