@@ -15991,6 +15991,26 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box A1. The same inputs give TwoModelsFourAlgClosed p.'
+    - name: Singularity.T8FundamentalLocus.IsCompleteModel
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box D1. A complete model of Zariski: a model on which each valuation of K/k has a center. The model need not be normal.'
+    - name: Singularity.T8FundamentalLocus.IsInFundamentalLocus
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box D1. The point (C, P) of a model lies in the fundamental locus of X to Y: no chart of Y is contained in the local ring C_P.'
+    - name: Singularity.T8FundamentalLocus.valuationRing_of_ringKrullDim_le_one
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D1. A noetherian local domain of Krull dimension at most 1 that is integrally closed is a valuation ring.'
+    - name: Singularity.T8FundamentalLocus.isDefinedAt_of_ringKrullDim_le_one
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D1 (Volume 9, Section 2.9, Exercise 1), in the language of valuations. If the local ring of a normal model X at the center of V has dimension at most 1, then the map from X to a complete model Y is defined at the center of V.'
+    - name: Singularity.T8FundamentalLocus.not_isInFundamentalLocus_of_ringKrullDim_le_one
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D1 (Volume 9, Section 2.9, Exercise 1). The fundamental locus of a birational map from a normal model to a complete model has codimension at least 2: a point whose local ring has dimension at most 1 is not in it.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
