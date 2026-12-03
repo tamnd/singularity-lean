@@ -16987,3 +16987,31 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), item B4.4. This is resolutionDimFourCharP_of_problemW_rankOneReduction_fund4 without the hypothesis hmono. The other hypotheses are not proved, and this does not prove resolution in dimension 4.'
+    - name: Singularity.HasMonomialLogJacobian
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 5. The log Jacobian ideal of f is a monomial: there are a family of coordinates whose values are a regular system of parameters, a set Delta of indices and exponents alpha with J_Delta(f) = x^alpha R. This is the conclusion of Volume IX, Definition 2.8.12 of the handbook.'
+    - name: Singularity.MonomialJacobian
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T7 (issue #685), Level 5. The monomial Jacobian statement MJ(F, nu) of Volume IX, Definition 2.8.12 of the handbook. For each field M with k in M in F and [F : M] finite, each regular affine model A along nu and each f in A that is not a p-th power, there is a regular model A'' that contains A on which the log Jacobian ideal of f is a monomial. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.MonomialJacobianInDim
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T7 (issue #685), Level 5. The statement MJ(n, k) of Volume IX, Definition 2.8.12 of the handbook: MJ(F, nu) for each function field F/k of transcendence degree n and each valuation of rank 1 with residue field k. This is a definition of a proposition, not an axiom. It is open for n at least 4.'
+    - name: Singularity.IsCoordinateFamily.monomialJacobian_dim_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box B6, Volume IX, Proposition 2.8.14 of the handbook. In a noetherian local domain of characteristic p with one coordinate x that generates the maximal ideal, each f that is not a p-th power has J_x(f) = x^m R with m at least 1 and p not dividing m, and f = B^p + u x^m with a unit u. So case (A) of the normal form holds.'
+    - name: Singularity.monomialJacobian_dim_one_originLocalRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box B6. Volume IX, Proposition 2.8.14 of the handbook for the local ring k[x]_(x) of the affine line at the origin over a perfect field k, with no hypothesis.'
+    - name: Singularity.monomialJacobian_of_forall_exists_coordinate
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box B6. MJ(F, nu) in dimension one: if the local ring T_A of each regular affine model A along nu has one coordinate that generates its maximal ideal, then MJ(F, nu) holds with A'' = A.'
+    - name: Singularity.hasLocalUniformization_of_monomialJacobian
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box A4, Volume IX, Proposition 2.8.13 of the handbook. Let k be a perfect field of characteristic p, let F/k be a function field and let nu be a valuation of F/k. The theorem of Temkin and MJ(F, nu) give local uniformization of nu. The theorem of Temkin is an explicit hypothesis.'
