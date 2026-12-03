@@ -4,7 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.DegreePSteps
 import Singularity.Valuation.UniformizationCorollaries
-import Singularity.Valuation.PthRootRamified
+import Singularity.Valuation.Temkin.PthRootRamified
 
 /-!
 # The equation `z ^ p + g` of a purely inseparable step

@@ -2,9 +2,9 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Surface.IdealChart
-import Singularity.Surface.LipmanCores
-import Singularity.Surface.LipmanResolution
+import Singularity.Surface.Blowup.IdealChart
+import Singularity.Surface.Lipman.Cores
+import Singularity.Surface.Lipman.Resolution
 import Singularity.Algebra.RegularLocus
 import Singularity.Valuation.LocalUniformizationCurves
 import Mathlib.RingTheory.Localization.LocalizationLocalization
@@ -64,7 +64,7 @@ Not proved. In Corollary 1.2.5: the finiteness of the normalization of `Bl_S X` 
 that an excellent ring is a Nagata ring), the excellence of `Bl_S X` and of `X_1`, the dimension
 inequality that gives `dim Bl_S X ≤ 2`, the properness of `X_1 → X`, and the gluing of the
 charts into a statement on schemes. Theorem 1.2.4, which gives that `S` is finite, is proved
-in `Singularity.Surface.IsolatedSingular` for affine schemes. In Definition 2.1.3: the
+in `Singularity.Surface.Lipman.IsolatedSingular` for affine schemes. In Definition 2.1.3: the
 hypotheses that `A` is excellent, normal, local and of dimension `2` are not part of the Lean
 definition, since excellence is not in Mathlib. We do not prove that our condition agrees with
 `R^1 f_* O_Y = 0` for the derived functor `R^1 f_*`, and we do not prove any vanishing of `H^1`.

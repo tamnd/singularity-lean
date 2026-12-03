@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Surface.Blowup.Regular
-import Singularity.Algebra.ReesAwayOverlap
+import Singularity.Surface.Blowup.ReesAwayOverlap
 import Mathlib.Tactic.LinearCombination
 
 /-!

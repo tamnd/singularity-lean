@@ -4,14 +4,14 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
-import Singularity.Valuation.RegularCenterTowers
+import Singularity.Valuation.PropertyMLocalUniformization
 
 /-!
 # The chain of the support gives the property M (hypothesis B12 of Target T2)
 
 This file is a step to Target T2 of the milestone HR2 (issue #580). It reduces the hypothesis `Singularity.T2Assembly.ChainM` (field `chainM` of `Singularity.T2Assembly.T2Hypotheses`, item B12) to two smaller named hypotheses. This is Volume 9, Lemma 5.5.6, Proposition 5.5.8 and Corollary 5.9.4, part 2 of the handbook, in the form of Theorem 5.13.11, part 3. Let the value group `G` not be finitely generated, let `w, x_1, ..., x_r` be algebraically independent over `k`, and let the support of `w` generate `G` with the values of `x`. Then the field `E' = k(x, w)` has the property M and local uniformization for the restriction of `V`.
 
-The file also proves Lemma 3.45.6 of the handbook: the property M gives local uniformization (`hasLocalUniformization_of_hasPropertyM`). Before this file, the library had no relation in Lean between `Singularity.HasPropertyM` and `Singularity.HasLocalUniformization`.
+The file uses Lemma 3.45.6 of the handbook: the property M gives local uniformization (`Singularity.hasLocalUniformization_of_hasPropertyM`). This lemma was first proved in this file. It is now in `Singularity/Valuation/PropertyMLocalUniformization.lean`, because it is a general result.
 
 ## The proof
 
@@ -21,7 +21,7 @@ Write `v` for the valuation and `L_0 = k[x_1^{±1}, ..., x_r^{±1}]`.
 2. **The charts** (Theorem 5.13.10, without the condition (C3)). In Setting C, let `n` be a level, let `Z` be a finite set of nonzero polynomials over `L_0` of degree less than `deg Q_{n + 1}`, and let `S` be a finite set of elements of `Γ_n` that are at least `0`. Then there is a chart (`IsChart`): a state `(A, z)` of `E'` with parameters `z_1, ..., z_r`, whose values `ζ_i` are a basis of `Γ_n`, such that each `f(w)` with `f ∈ Z` is a unit of `A` times a Laurent monomial in `z`, and each element of `S` is a combination of the `ζ_i` with coefficients in `ℕ`. This step is the named hypothesis `ChainCharts`.
 3. **The states from the charts** (Theorem 5.13.11, part 1). Each nonzero element of `E'` is a quotient `F(w) / G(w)` of two polynomials over `L_0` (`Singularity.T2FiniteChainM.exists_eq_div`). Take a level `n` above the degrees of all these polynomials. A first chart gives the values of the elements of the set. A second chart for the same polynomials, with the nonnegative differences of these values in `S`, makes each element a monomial and orders the set by divisibility (`chainStates_of_chainCharts`). This gives the named hypothesis `ChainStates`.
 4. **The property M from the states** (Lemma 5.9.3). This is `Singularity.T2Transfer.hasPropertyM_of_forall_finset`.
-5. **Local uniformization from the property M** (Lemma 3.45.6). Let `s` be a finite subset of `V`. The property M gives a state `(A, D)` in which the nonzero elements of `s` and `1` are totally ordered by divisibility. Rule (C) puts each nonzero element of `s` in `A`. The ring `A` is essentially of finite type over `k`, so it is the localization of a finitely generated subalgebra `B ⊆ A` at the center of `V`. The model `B` is affine, and its local ring at the center is `A`, which is regular.
+5. **Local uniformization from the property M** (Lemma 3.45.6). This is `Singularity.hasLocalUniformization_of_hasPropertyM` in `Singularity/Valuation/PropertyMLocalUniformization.lean`.
 
 ## Main definitions
 
@@ -35,15 +35,13 @@ Write `v` for the valuation and `L_0 = k[x_1^{±1}, ..., x_r^{±1}]`.
 
 ## Main results
 
-* `Singularity.T2ChainM.hasRegularCenter_of_isState`: the ring of a state is the local ring of an affine model at a regular center.
-* `Singularity.T2ChainM.hasLocalUniformization_of_hasPropertyM`: the property M gives local uniformization (Lemma 3.45.6).
 * `Singularity.T2ChainM.chainStates_of_chainCharts`: the charts give the states (Theorem 5.13.11, part 1).
 * `Singularity.T2ChainM.chainM_of_keyChain_of_chainStates`: the hypotheses `KeyChain` and `ChainStates` give the hypothesis B12.
 * `Singularity.T2ChainM.chainM_of_keyChain_of_chainCharts`: the hypotheses `KeyChain` and `ChainCharts` give the hypothesis B12.
 
 ## Comparison with the handbook
 
-The handbook gets M(`E'`) from Proposition 5.5.8, and Remark 5.13.13 replaces this citation by Theorem 5.13.11, part 3. The file follows Theorem 5.13.11. The groups `Γ_l` of the handbook start at `l = 0` and the polynomials `Q_l` start at `l = 1`. In Lean the polynomial `Q l` is `Q_{l + 1}`, the value `γ l` is `γ_{l + 1}`, and `chainLevel V g γ l` is `Γ_l`. The proof of Lemma 3.45.6 here uses the rule (C) of Section 3.45, and it takes the finitely generated model from the definition of a ring essentially of finite type.
+The handbook gets M(`E'`) from Proposition 5.5.8, and Remark 5.13.13 replaces this citation by Theorem 5.13.11, part 3. The file follows Theorem 5.13.11. The groups `Γ_l` of the handbook start at `l = 0` and the polynomials `Q_l` start at `l = 1`. In Lean the polynomial `Q l` is `Q_{l + 1}`, the value `γ l` is `γ_{l + 1}`, and `chainLevel V g γ l` is `Γ_l`.
 
 ## What is not proved
 
@@ -67,97 +65,6 @@ open T2Assembly T2Transfer
 namespace T2ChainM
 
 universe u
-
-/-! ### The property M gives local uniformization -/
-
-section Uniformization
-
-variable {k F : Type*} [Field k] [Field F] [Algebra k F] {V : ValuationSubring F}
-
-/-- **The ring of a state is a regular center.** Let `(A, D)` be a state of `F` for `V`, and let `s` be a finite subset of `A`. Then `V` has a regular center on an affine model of `F` that contains `s`. The ring `A` is the localization at the center of `V` of a finitely generated subalgebra `B ⊆ A`, and `B` is the model. -/
-theorem hasRegularCenter_of_isState {A : Subalgebra k F} {D : Finset A} (h : IsState V A D)
-    (s : Finset F) (hs : ∀ x ∈ s, x ∈ A) : HasRegularCenter k V (s : Set F) := by
-  have hAV : ∀ x ∈ A, x ∈ V := fun x hx => h.mem hx
-  have h' := h
-  obtain ⟨hreg, hfin, hfrac, -, -, -⟩ := h'
-  obtain ⟨σ, hσ⟩ := (Algebra.essFiniteType_iff k A).mp hfin
-  set B : Subalgebra k F := (Algebra.adjoin k (σ : Set A)).map A.val with hB
-  have hBA : B ≤ A := by
-    rintro _ ⟨y, -, rfl⟩
-    exact y.2
-  have hBV : ∀ x ∈ B, x ∈ V := fun x hx => hAV x (hBA hx)
-  have hBfg : B.FG := (Subalgebra.fg_adjoin_finset σ).map A.val
-  -- Each element of `A` is a quotient `b / t` with `b, t ∈ B` and `v(t) = 1`.
-  have hquot : ∀ y ∈ A, ∃ b ∈ B, ∃ t ∈ B, V.valuation t = 1 ∧ y * t = b := by
-    intro y hy
-    obtain ⟨t, ht, htu, hyt⟩ := hσ ⟨y, hy⟩
-    obtain ⟨u, hu⟩ := htu.exists_right_inv
-    have htu' : (t : F) * (u : F) = 1 := congrArg Subtype.val hu
-    exact ⟨A.val (⟨y, hy⟩ * t), ⟨_, hyt, rfl⟩, A.val t, ⟨t, ht, rfl⟩,
-      valuation_eq_one_of_mul_eq_one (hAV _ t.2) (hAV _ u.2) htu', rfl⟩
-  have hne : ∀ t : F, V.valuation t = 1 → t ≠ 0 := fun t ht h0 => by
-    rw [h0, map_zero] at ht
-    exact zero_ne_one ht
-  -- The local ring of `B` at the center of `V` is `A`.
-  have hT : centerSubring V B.toSubring = A.toSubring := by
-    ext z
-    constructor
-    · intro hz
-      obtain ⟨b, hb, c, hc, hc1, hzc⟩ := mem_centerSubring.mp hz
-      have hcinv : c⁻¹ ∈ A := h.inv_mem (hBA hc) hc1
-      have hz' : z = b * c⁻¹ := by rw [← hzc, mul_assoc, mul_inv_cancel₀ (hne c hc1), mul_one]
-      rw [hz']
-      exact A.toSubring.mul_mem (hBA hb) hcinv
-    · intro hz
-      obtain ⟨b, hb, t, ht, ht1, hyt⟩ := hquot z hz
-      exact mem_centerSubring.mpr ⟨b, hb, t, ht, ht1, hyt⟩
-  have hfracB : IsFractionRing B F := by
-    refine IsFractionRing.of_field B F fun z => ?_
-    obtain ⟨a, b, -, rfl⟩ := IsFractionRing.div_surjective (A := A) z
-    obtain ⟨a', ha', t, ht, ht1, hat⟩ := hquot a a.2
-    obtain ⟨b', hb', t', ht', ht1', hbt⟩ := hquot b b.2
-    refine ⟨⟨a' * t', B.mul_mem ha' ht'⟩, ⟨b' * t, B.mul_mem hb' ht⟩, ?_⟩
-    show (a : F) / (b : F) = a' * t' / (b' * t)
-    rw [← hat, ← hbt, show (a : F) * t * t' = a * (t * t') by ring,
-      show (b : F) * t' * t = b * (t * t') by ring,
-      mul_div_mul_right _ _ (mul_ne_zero (hne t ht1) (hne t' ht1'))]
-  let e : A ≃+* A.toSubring :=
-    { toFun := fun a => ⟨a, a.2⟩
-      invFun := fun a => ⟨a, a.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl }
-  have hregB : IsRegularLocalRing (centerSubring V B.toSubring) :=
-    IsRegularLocalRing.of_ringEquiv (e.trans (RingEquiv.subringCongr hT.symm))
-  have hres := hasRegularCenter_union_of_mem_centerSubring (S := ∅) hBV ⟨hBfg, hfracB⟩
-    (Set.empty_subset _) hregB s fun x hx => by
-      rw [hT]
-      exact hs x hx
-  rwa [Set.empty_union] at hres
-
-/-- **The property M gives local uniformization** (Volume 9, Lemma 3.45.6 of the handbook). If `F` has the property M for `V`, then `V` has local uniformization. Let `s` be a finite subset of `V`. The property M gives a state `(A, D)` in which the nonzero elements of `s` and `1` are totally ordered by divisibility. Then rule (C) puts `s` in `A`, and `hasRegularCenter_of_isState` gives the regular center. -/
-theorem hasLocalUniformization_of_hasPropertyM (hM : HasPropertyM k V) :
-    HasLocalUniformization k V := by
-  classical
-  intro s hs
-  obtain ⟨⟨A₀, D₀, h₀⟩, hM⟩ := hM
-  set S : Finset F := insert 1 (s.filter (· ≠ 0)) with hS
-  have hS0 : ∀ x ∈ S, x ≠ 0 := by
-    intro x hx
-    rcases Finset.mem_insert.mp hx with rfl | hx
-    · exact one_ne_zero
-    · exact (Finset.mem_filter.mp hx).2
-  obtain ⟨A, D, ⟨hA, -, -⟩, -, hord⟩ := hM A₀ D₀ h₀ S hS0
-  refine hasRegularCenter_of_isState hA s fun x hx => ?_
-  by_cases hx0 : x = 0
-  · rw [hx0]
-    exact zero_mem A
-  · exact hA.mem_of_dividesIn (hs x hx) hx0
-      (hord x (Finset.mem_insert_of_mem (Finset.mem_filter.mpr ⟨hx, hx0⟩)) 1
-        (Finset.mem_insert_self _ _))
-
-end Uniformization
 
 /-! ### Setting C -/
 

@@ -11458,6 +11458,22 @@ status:
       kind: theorem
       status: proved
       note: If a field has the property M, then it has a state.
+    - name: Singularity.IsState.mem_of_dividesIn
+      kind: theorem
+      status: proved
+      note: 'Rule (C) of Volume IX, Definition 3.45.2 of the handbook. A nonzero element of V that is comparable with 1 by divisibility in the ring of a state is in the ring. Moved from T2Transfer for Target T4 (issue #676, box B1).'
+    - name: Singularity.IsState.subset_of_isTotallyOrderedByDivisibility
+      kind: theorem
+      status: proved
+      note: 'Volume IX, proof of Lemma 3.45.6 of the handbook, for Target T4 (issue #676, box B1). If the nonzero elements of a finite subset Z of V and 1 are totally ordered by divisibility in the ring of a state, then Z lies in the ring.'
+    - name: Singularity.hasRegularCenter_of_isState
+      kind: theorem
+      status: proved
+      note: 'Volume IX, proof of Lemma 3.45.6 of the handbook, for Target T4 (issue #676, box B2). The ring of a state is the local ring of an affine model at a regular center, so a finite set in the ring of a state has a regular center. Moved from T2ChainM.'
+    - name: Singularity.hasLocalUniformization_of_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.45.6 of the handbook, for Target T4 (issue #676, box B3). The property M gives local uniformization, with no other hypothesis. Moved from T2ChainM, where it was proved for Target T2.'
     - name: Singularity.IsPseudoCauchySeq
       kind: definition
       status: proved
@@ -13820,14 +13836,6 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 5.9.2 of the handbook, for Target T2. The hypothesis T2Assembly.FiniteChainM p r holds for each p, given fact (M1) in characteristic 0 (T1CompleteCase.MonomialAlgebraicallyMaximal 0 r). This is one of the fourteen hypotheses of T2Assembly.T2Hypotheses. Target T2 is not proved.'
-    - name: Singularity.T2ChainM.hasRegularCenter_of_isState
-      kind: theorem
-      status: proved
-      note: 'Volume IX, Section 3.45 of the handbook, for Target T2. The ring of a state is the local ring of an affine model at a regular center, so a finite set in the ring of a state has a regular center.'
-    - name: Singularity.T2ChainM.hasLocalUniformization_of_hasPropertyM
-      kind: theorem
-      status: proved
-      note: 'Volume IX, Lemma 3.45.6 of the handbook, for Target T2. The property M gives local uniformization.'
     - name: Singularity.T2ChainM.IsKeyChain.le_natDegree
       kind: theorem
       status: proved

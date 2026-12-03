@@ -4,7 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Algebra.BigOperators.Intervals
-import Singularity.Valuation.ArtinSchreierRamified
+import Singularity.Valuation.Temkin.ArtinSchreierRamified
 
 /-!
 # The normal form of an Artin-Schreier class
@@ -15,9 +15,9 @@ The valuations are multiplicative, as in the other files of the repository: `v :
 
 Some statements of this kind are already in the repository, and this file reuses them.
 
-* `Singularity.sub_pow_sub_self_eq` (in `Singularity.Valuation.ArtinSchreierRamified`): in characteristic `p`, `℘(a - b) = ℘(a) - ℘(b)`.
+* `Singularity.sub_pow_sub_self_eq` (in `Singularity.Valuation.Temkin.ArtinSchreierRamified`): in characteristic `p`, `℘(a - b) = ℘(a) - ℘(b)`.
 * `Singularity.valuation_pow_sub_self_of_one_lt` and `Singularity.valuation_pow_sub_self_le_one` (in `Singularity.Valuation.ArtinSchreierValue`): if `v(d) > 1` and `p ≥ 2`, then `v(℘(d)) = v(d)^p`, and if `v(d) ≤ 1`, then `v(℘(d)) ≤ 1`.
-* `Singularity.valuation_sub_pow_sub_self_eq_max` and `Singularity.valuation_le_valuation_sub_pow_sub_self` (in `Singularity.Valuation.ArtinSchreierRamified`): the best representative in the form `ρ - ℘(c)`.
+* `Singularity.valuation_sub_pow_sub_self_eq_max` and `Singularity.valuation_le_valuation_sub_pow_sub_self` (in `Singularity.Valuation.Temkin.ArtinSchreierRamified`): the best representative in the form `ρ - ℘(c)`.
 * `Singularity.valuation_pow_eq_of_one_lt_valuation_pow_sub_self` (in `Singularity.Valuation.ArtinSchreierValue`): if `v(℘(η)) > 1` and `p ≥ 2`, then `v(η)^p = v(℘(η))`.
 * `Singularity.valuation_sub_pow_sub_self_eq_pow` (in `Singularity.Valuation.ArtinSchreierDistance`): if `℘(θ) = a`, `w` extends `v` and `w(θ - c) > 1`, then `v(a - ℘(c)) = w(θ - c)^p`. Here the hypothesis is on `v(ρ)` and not on `w(θ - c)`.
 
