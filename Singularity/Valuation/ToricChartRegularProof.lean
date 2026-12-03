@@ -132,8 +132,8 @@ theorem exists_sub_mem_span_toricParamVec {p : ℕ} (hp : 0 < p) (r : Fin n → 
     ext j
     by_cases hj : j = z₀
     · subst hj
-      simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul,
-        nsmul_eq_mul, mul_one]
+      simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, Pi.single_eq_same]
+      simp only [smul_eq_mul, nsmul_eq_mul, mul_one]
       rw [Int.emod_def]
       ring
     · simp [Pi.single_eq_of_ne hj]
@@ -179,7 +179,7 @@ theorem exists_add_nsmul_sum_eq_toricExponent {p : ℕ} (hp : 0 < p) (r : Fin n 
   apply Nat.cast_injective (R := ℤ)
   have hl := congrFun hvec l
   simp only [ha, Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hl
-  simp only [Finsupp.coe_add, Finsupp.coe_smul, Finsupp.coe_finset_sum, Pi.add_apply,
+  simp only [Finsupp.coe_add, Finsupp.coe_smul, Finsupp.coe_finsetSum, Pi.add_apply,
     Pi.smul_apply, Finset.sum_apply, smul_eq_mul, toricExponent_apply, Nat.cast_add,
     Nat.cast_mul, Nat.cast_sum]
   rw [Int.toNat_of_nonneg (hz l)]
@@ -203,7 +203,7 @@ theorem linearIndependent_pow_of_finrank_prime {p : ℕ} (hp : p.Prime) (hfin : 
   have hint : IsIntegral E z := IsIntegral.of_finite E z
   have hdvd : (minpoly E z).natDegree ∣ p := by
     rw [← IntermediateField.adjoin.finrank hint, ← hfin]
-    exact ⟨_, (Module.finrank_mul_finrank E IntermediateField.adjoin E {z} E').symm⟩
+    exact ⟨_, (Module.finrank_mul_finrank E (IntermediateField.adjoin E {z}) E').symm⟩
   have hnd : (minpoly E z).natDegree = p := by
     rcases (Nat.dvd_prime hp).1 hdvd with h | h
     · exact absurd (minpoly.natDegree_eq_one_iff.1 h) hz
@@ -213,6 +213,125 @@ theorem linearIndependent_pow_of_finrank_prime {p : ℕ} (hp : p.Prime) (hfin : 
 end Independence
 
 section Abstract
+
+/-- **The injectivity step** (Step 8 of the toric step), for an abstract regular local ring `D`. Let `π : R[Y_1, ..., Y_d] → D` and `Φ : R[Y_1, ..., Y_d] → T` be ring maps, let `j : T → S` be injective and let `ψ : D → S` be surjective with `ψ ∘ π = j ∘ Φ`. Assume that `π(x_i) = π(Y ^ (c_i))`, `Φ(x_i) ≠ 0`, the lattice condition of `Singularity.exists_pow_mul_eq_sum_of_binomial`, that `1, ζ, ..., ζ ^ (p - 1)` are linearly independent over `R` with `ζ = Φ(Y ^ (c_z))`, and that each element of `D` is a fraction of the form `π(f) / π(s)`. Then `ψ` is bijective, so `S` is a regular local ring. -/
+theorem isRegularLocalRing_of_binomials_aux {R T D S : Type*} [CommRing R] [CommRing T]
+    [IsDomain T] [CommRing D] [IsRegularLocalRing D] [CommRing S] {d p : ℕ}
+    (Φ : MvPolynomial (Fin d) R →+* T) (π : MvPolynomial (Fin d) R →+* D)
+    (j : T →+* S) (hj : Function.Injective j) (ψ : D →+* S) (hψs : Function.Surjective ψ)
+    (hψπ : ∀ f, ψ (π f) = j (Φ f)) (x : Fin d → R) (c : Fin d → Fin d →₀ ℕ)
+    (cz : Fin d →₀ ℕ) (hπ : ∀ i, π (C (x i)) = π (monomial (c i) 1))
+    (hx0 : ∀ i, Φ (C (x i)) ≠ 0)
+    (hlat : ∀ s : Fin d →₀ ℕ, ∃ (N k : ℕ) (m : Fin d → ℕ), k < p ∧
+      s + N • ∑ i, c i = k • cz + ∑ i, m i • c i)
+    (hlin : ∀ a : Fin p → R,
+      ∑ k : Fin p, Φ (C (a k)) * Φ (monomial cz 1) ^ (k : ℕ) = 0 → ∀ k, a k = 0)
+    (hD : ∀ w : D, ∃ f s, IsUnit (π s) ∧ w * π s = π f) :
+    IsRegularLocalRing S := by
+  classical
+  have : IsDomain D := Algebra.isDomain_of_isRegularLocalRing D
+  have hinj : Function.Injective ψ := by
+    refine (injective_iff_map_eq_zero ψ).2 fun w hw => ?_
+    obtain ⟨f, s, hs, hws⟩ := hD w
+    have hΦf : Φ f = 0 := by
+      apply hj
+      rw [← hψπ, ← hws, map_mul, hw, zero_mul, map_zero]
+    obtain ⟨N, a, hNa⟩ := exists_pow_mul_eq_sum_of_binomial π x c cz hπ hlat f
+    have ha0 : ∀ k, a k = 0 := by
+      apply hlin
+      apply hj
+      have := congrArg ψ hNa
+      simp only [map_mul, map_pow, map_sum, hψπ, hΦf, map_zero, mul_zero] at this
+      rw [map_zero, map_sum]
+      simp only [map_mul, map_pow]
+      exact this.symm
+    have hπf : π f = 0 := by
+      have hne : π (C (∏ i, x i)) ≠ 0 := by
+        intro h0
+        have h1 := congrArg ψ h0
+        rw [hψπ, map_zero, ← map_zero j] at h1
+        have h2 := hj h1
+        rw [map_prod, map_prod] at h2
+        exact Finset.prod_ne_zero_iff.2 (fun i _ => hx0 i) h2
+      simp only [ha0, map_zero, zero_mul, Finset.sum_const_zero] at hNa
+      exact (mul_eq_zero.1 hNa).resolve_left (pow_ne_zero _ hne)
+    rw [hπf] at hws
+    exact hs.mul_left_eq_zero.1 hws
+  exact IsRegularLocalRing.of_ringEquiv (RingEquiv.ofBijective ψ ⟨hinj, hψs⟩)
+
+/-- **Steps 4b to 8 for a surjective map.** Let `R` be a regular local ring of dimension `d` with a regular system of parameters `x_1, ..., x_d`, let `Φ : R[Y_1, ..., Y_d] → T` be surjective onto a domain `T`, let `q` be a prime of `T`, and let `Q = Φ⁻¹(q)` with `Q ∩ R = m`. Assume that `Φ(x_i) = Φ(Y ^ (c_i))` and `Φ(x_i) ≠ 0` for each `i`, the lattice condition of `Singularity.exists_pow_mul_eq_sum_of_binomial`, and that `1, ζ, ..., ζ ^ (p - 1)` are linearly independent over `R`, where `ζ = Φ(Y ^ (c_z))`. Then `T_q` is a regular local ring. -/
+theorem isRegularLocalRing_localization_of_binomials {R T : Type*} [CommRing R]
+    [IsRegularLocalRing R] [CommRing T] [IsDomain T] {d p : ℕ}
+    (Φ : MvPolynomial (Fin d) R →+* T) (hΦs : Function.Surjective Φ)
+    (q : Ideal T) [q.IsPrime] (Q : Ideal (MvPolynomial (Fin d) R)) [Q.IsPrime]
+    (hQ : Q = q.comap Φ) (x : Fin d → R)
+    (hx : Ideal.span (Set.range x) = maximalIdeal R) (hd : ringKrullDim R = d)
+    (hQC : Q.comap C = maximalIdeal R) (c : Fin d → Fin d →₀ ℕ) (cz : Fin d →₀ ℕ)
+    (hΦg : ∀ i, Φ (C (x i)) = Φ (monomial (c i) 1)) (hx0 : ∀ i, Φ (C (x i)) ≠ 0)
+    (hlat : ∀ s : Fin d →₀ ℕ, ∃ (N k : ℕ) (m : Fin d → ℕ), k < p ∧
+      s + N • ∑ i, c i = k • cz + ∑ i, m i • c i)
+    (hlin : ∀ a : Fin p → R,
+      ∑ k : Fin p, Φ (C (a k)) * Φ (monomial cz 1) ^ (k : ℕ) = 0 → ∀ k, a k = 0) :
+    IsRegularLocalRing (Localization.AtPrime q) := by
+  classical
+  have hg : ∀ i, C (x i) - monomial (c i) 1 ∈ Q := fun i => by
+    rw [hQ, Ideal.mem_comap, map_sub, hΦg i, sub_self]
+    exact q.zero_mem
+  have hD := Algebra.isRegularLocalRing_quotient_binomials x hx hd c Q hQC hg
+  obtain ⟨I, hI⟩ : ∃ I : Ideal (Localization.AtPrime Q), I = Ideal.span (Set.range fun i =>
+      algebraMap (MvPolynomial (Fin d) R) (Localization.AtPrime Q)
+        (C (x i) - monomial (c i) 1)) := ⟨_, rfl⟩
+  rw [← hI] at hD
+  have hTq : Function.Injective (algebraMap T (Localization.AtPrime q)) :=
+    IsLocalization.injective (M := q.primeCompl) (S := Localization.AtPrime q)
+      (Ideal.primeCompl_le_nonZeroDivisors q)
+  -- the map `L → T_q`
+  obtain ⟨ψL, hψL⟩ : ∃ ψL : Localization.AtPrime Q →+* Localization.AtPrime q,
+      ∀ f, ψL (algebraMap _ _ f) = algebraMap T (Localization.AtPrime q) (Φ f) :=
+    ⟨Localization.localRingHom Q q Φ hQ, fun f => Localization.localRingHom_to_map Q q Φ hQ f⟩
+  have hψI : ∀ a ∈ I, ψL a = 0 := by
+    intro a ha
+    rw [hI] at ha
+    refine Submodule.span_induction ?_ ?_ ?_ ?_ ha
+    · rintro _ ⟨i, rfl⟩
+      rw [hψL, map_sub, hΦg i, sub_self, map_zero]
+    · exact map_zero _
+    · intro a b _ _ ha hb
+      rw [map_add, ha, hb, add_zero]
+    · intro a b _ hb
+      rw [smul_eq_mul, map_mul, hb, mul_zero]
+  have hψmk' : ∀ (f : MvPolynomial (Fin d) R) (s : Q.primeCompl),
+      ψL (IsLocalization.mk' (Localization.AtPrime Q) f s) *
+        algebraMap T (Localization.AtPrime q) (Φ s) =
+        algebraMap T (Localization.AtPrime q) (Φ f) := by
+    intro f s
+    rw [← hψL, ← hψL, ← map_mul, IsLocalization.mk'_spec]
+  -- surjectivity of `D → T_q`
+  have hsurj : Function.Surjective (Ideal.Quotient.lift I ψL hψI) := by
+    intro w
+    obtain ⟨⟨t, s⟩, rfl⟩ := IsLocalization.mk'_surjective q.primeCompl w
+    obtain ⟨f, rfl⟩ := hΦs t
+    obtain ⟨f', hf'⟩ := hΦs (s : T)
+    have hf'Q : f' ∈ Q.primeCompl := by
+      change f' ∉ Q
+      rw [hQ, Ideal.mem_comap, hf']
+      exact s.2
+    refine ⟨Ideal.Quotient.mk I (IsLocalization.mk' _ f ⟨f', hf'Q⟩), ?_⟩
+    rw [Ideal.Quotient.lift_mk, IsLocalization.eq_mk'_iff_mul_eq, ← hf']
+    exact hψmk' f ⟨f', hf'Q⟩
+  refine isRegularLocalRing_of_binomials_aux (D := Localization.AtPrime Q ⧸ I) Φ
+    ((Ideal.Quotient.mk I).comp (algebraMap (MvPolynomial (Fin d) R) (Localization.AtPrime Q)))
+    (algebraMap T (Localization.AtPrime q)) hTq (Ideal.Quotient.lift I ψL hψI) hsurj
+    (fun f => ?_) x c cz (fun i => ?_) hx0 hlat hlin (fun w => ?_)
+  · rw [RingHom.comp_apply, Ideal.Quotient.lift_mk, hψL]
+  · rw [RingHom.comp_apply, RingHom.comp_apply, Ideal.Quotient.eq, ← map_sub, hI]
+    exact Ideal.subset_span ⟨i, rfl⟩
+  · obtain ⟨u, rfl⟩ := Ideal.Quotient.mk_surjective w
+    obtain ⟨⟨f, s⟩, rfl⟩ := IsLocalization.mk'_surjective Q.primeCompl u
+    refine ⟨f, s, ?_, ?_⟩
+    · rw [RingHom.comp_apply]
+      exact (IsLocalization.map_units (Localization.AtPrime Q) s).map _
+    rw [RingHom.comp_apply, ← map_mul, IsLocalization.mk'_spec, RingHom.comp_apply]
 
 variable {K : Type*} [Field K]
 
@@ -229,142 +348,54 @@ theorem isRegularLocalRing_centerSubring_eval₂Hom {R : Type*} [CommRing R] [Is
     (hmax : ∀ r, V.valuation (ι r) < 1 ↔ r ∈ maximalIdeal R) :
     IsRegularLocalRing (centerSubring V (eval₂Hom ι U).range) := by
   classical
-  set Φ0 : MvPolynomial (Fin d) R →+* K := eval₂Hom ι U with hΦ0
-  have hΦC : ∀ r, Φ0 (C r) = ι r := fun r => eval₂Hom_C ι U r
-  have hΦmon : ∀ s : Fin d →₀ ℕ, Φ0 (monomial s 1) = ∏ l, U l ^ s l := by
+  have hΦC : ∀ r, eval₂Hom ι U (C r) = ι r := fun r => eval₂Hom_C ι U r
+  have hΦmon : ∀ s : Fin d →₀ ℕ, eval₂Hom ι U (monomial s 1) = ∏ l, U l ^ s l := by
     intro s
-    rw [hΦ0, coe_eval₂Hom, eval₂_monomial, map_one, one_mul]
+    rw [coe_eval₂Hom, eval₂_monomial, map_one, one_mul]
     exact Finsupp.prod_fintype _ _ fun _ => pow_zero _
-  have hΦg : ∀ i, Φ0 (C (x i) - monomial (c i) 1) = 0 := fun i => by
-    rw [map_sub, hΦC, hΦmon, hU, sub_self]
-  have hΦV : ∀ f, Φ0 f ∈ V := by
+  have hΦV : ∀ f, eval₂Hom ι U f ∈ V := by
     intro f
     induction f using MvPolynomial.induction_on with
     | C a => rw [hΦC]; exact hRV a
-    | add f g hf hg => rw [map_add]; exact V.add_mem hf hg
-    | mul_X f l hf => rw [map_mul, hΦ0, eval₂Hom_X']; exact V.mul_mem hf (hUV l)
+    | add f g hf hg => rw [map_add]; exact V.add_mem _ _ hf hg
+    | mul_X f l hf => rw [map_mul, eval₂Hom_X']; exact V.mul_mem _ _ hf (hUV l)
   -- the ring `T = Φ0(P)` and its centre `q`
-  set φ : Φ0.range →+* K := Φ0.range.subtype with hφ
-  have hφinj : Function.Injective φ := Subtype.val_injective
-  have hV : ∀ y, φ y ∈ V := by
+  have hφinj : Function.Injective (eval₂Hom ι U).range.subtype := Subtype.val_injective
+  have hV : ∀ y, (eval₂Hom ι U).range.subtype y ∈ V := by
     rintro ⟨_, f, rfl⟩
     exact hΦV f
-  refine (Subring.range_subtype Φ0.range) ▸
-    (isRegularLocalRing_localization_iff_of_injective hφinj hV).1 ?_
-  set q : Ideal Φ0.range := (maximalIdeal V).comap (φ.codRestrict V hV) with hq
-  have hmemq : ∀ a, a ∈ q ↔ V.valuation (φ a) < 1 := fun a =>
-    V.valuation_lt_one_iff ⟨φ a, hV a⟩
-  set Φ : MvPolynomial (Fin d) R →+* Φ0.range := Φ0.rangeRestrict with hΦ
-  have hΦφ : ∀ f, φ (Φ f) = Φ0 f := fun f => rfl
-  set Q : Ideal (MvPolynomial (Fin d) R) := q.comap Φ with hQdef
-  have hQ : Q.comap C = maximalIdeal R := by
+  rw [← Subring.range_subtype (eval₂Hom ι U).range,
+    ← isRegularLocalRing_localization_iff_of_injective hφinj hV]
+  have hmemq : ∀ a, a ∈ (maximalIdeal V).comap ((eval₂Hom ι U).range.subtype.codRestrict V hV) ↔
+      V.valuation (a : K) < 1 := fun a =>
+    V.valuation_lt_one_iff ⟨_, hV a⟩
+  obtain ⟨Q, hQ⟩ : ∃ Q : Ideal (MvPolynomial (Fin d) R), Q =
+      ((maximalIdeal V).comap ((eval₂Hom ι U).range.subtype.codRestrict V hV)).comap
+        (eval₂Hom ι U).rangeRestrict := ⟨_, rfl⟩
+  have : Q.IsPrime := by rw [hQ]; infer_instance
+  have hQC : Q.comap C = maximalIdeal R := by
     ext r
-    rw [Ideal.mem_comap, hQdef, Ideal.mem_comap, hmemq, hΦφ, hΦC, hmax]
-  have hg : ∀ i, C (x i) - monomial (c i) 1 ∈ Q := fun i => by
-    rw [hQdef, Ideal.mem_comap]
-    have : Φ (C (x i) - monomial (c i) 1) = 0 := Subtype.ext (hΦg i)
-    rw [this]
-    exact q.zero_mem
-  have hD := Algebra.isRegularLocalRing_quotient_binomials x hx hd c Q hQ hg
-  set I : Ideal (Localization.AtPrime Q) := Ideal.span (Set.range fun i =>
-    algebraMap (MvPolynomial (Fin d) R) (Localization.AtPrime Q)
-      (C (x i) - monomial (c i) 1)) with hI
-  have : IsDomain (Localization.AtPrime Q ⧸ I) :=
-    Algebra.isDomain_of_isRegularLocalRing (Localization.AtPrime Q ⧸ I)
-  -- the map `D → T_q`
-  set ψL : Localization.AtPrime Q →+* Localization.AtPrime q :=
-    Localization.localRingHom Q q Φ rfl with hψL
-  have hψLmap : ∀ f, ψL (algebraMap _ _ f) = algebraMap Φ0.range (Localization.AtPrime q) (Φ f) :=
-    fun f => Localization.localRingHom_to_map Q q Φ rfl f
-  have hψI : ∀ a ∈ I, ψL a = 0 := by
-    intro a ha
-    rw [hI] at ha
-    refine Submodule.span_induction ?_ ?_ ?_ ?_ ha
-    · rintro _ ⟨i, rfl⟩
-      rw [hψLmap, show Φ (C (x i) - monomial (c i) 1) = 0 from Subtype.ext (hΦg i), map_zero]
-    · exact map_zero _
-    · intro a b _ _ ha hb
-      rw [map_add, ha, hb, add_zero]
-    · intro a b _ hb
-      rw [smul_eq_mul, map_mul, hb, mul_zero]
-  set ψ : Localization.AtPrime Q ⧸ I →+* Localization.AtPrime q :=
-    Ideal.Quotient.lift I ψL hψI with hψ
-  have hψπ : ∀ f, ψ (Ideal.Quotient.mk I (algebraMap _ _ f)) =
-      algebraMap Φ0.range (Localization.AtPrime q) (Φ f) := fun f => by
-    rw [hψ, Ideal.Quotient.lift_mk, hψLmap]
-  have hTq : Function.Injective (algebraMap Φ0.range (Localization.AtPrime q)) :=
-    IsLocalization.injective (M := q.primeCompl) (S := Localization.AtPrime q)
-      (Ideal.primeCompl_le_nonZeroDivisors q)
-  -- surjectivity
-  have hsurj : Function.Surjective ψ := by
-    intro w
-    obtain ⟨⟨t, s⟩, rfl⟩ := IsLocalization.mk'_surjective q.primeCompl w
-    obtain ⟨f, hf⟩ := Φ0.rangeRestrict_surjective t
-    obtain ⟨f', hf'⟩ := Φ0.rangeRestrict_surjective (s : Φ0.range)
-    have hf'Q : f' ∈ Q.primeCompl := by
-      change f' ∉ q.comap Φ
-      rw [Ideal.mem_comap, ← hΦ, hf']
-      exact s.2
-    refine ⟨Ideal.Quotient.mk I (IsLocalization.mk' _ f ⟨f', hf'Q⟩), ?_⟩
-    rw [hψ, Ideal.Quotient.lift_mk, hψL, Localization.localRingHom_mk']
-    congr 1
-    · exact hf
-    · exact Subtype.ext hf'
-  -- injectivity
-  have hinj : Function.Injective ψ := by
-    rw [injective_iff_map_eq_zero]
-    intro w hw
-    obtain ⟨u, rfl⟩ := Ideal.Quotient.mk_surjective w
-    obtain ⟨⟨f, s⟩, rfl⟩ := IsLocalization.mk'_surjective Q.primeCompl u
-    -- `Φ f = 0`
-    have hΦf : Φ f = 0 := by
-      rw [hψ, Ideal.Quotient.lift_mk, hψL, Localization.localRingHom_mk',
-        IsLocalization.mk'_eq_zero_iff] at hw
-      obtain ⟨⟨m, hm⟩, hm0⟩ := hw
-      have hm' : m ≠ 0 := fun h => hm (h ▸ q.zero_mem)
-      exact (mul_eq_zero.1 hm0).resolve_left hm'
-    -- the spanning step in `D`
-    set π : MvPolynomial (Fin d) R →+* Localization.AtPrime Q ⧸ I :=
-      (Ideal.Quotient.mk I).comp (algebraMap _ _) with hπdef
-    have hπ : ∀ i, π (C (x i)) = π (monomial (c i) 1) := fun i => by
-      rw [hπdef, RingHom.comp_apply, RingHom.comp_apply, Ideal.Quotient.eq, ← map_sub, hI]
-      exact Ideal.subset_span ⟨i, rfl⟩
-    have hψπ' : ∀ f, ψ (π f) = algebraMap Φ0.range (Localization.AtPrime q) (Φ f) := hψπ
-    obtain ⟨N, a, hNa⟩ := exists_pow_mul_eq_sum_of_binomial π x c cz hπ hlat f
-    have hsum : ∑ k : Fin p, Φ (C (a k)) * Φ (monomial cz 1) ^ (k : ℕ) = 0 := by
-      apply hTq
-      have := congrArg ψ hNa
-      simp only [map_mul, map_pow, map_sum, hψπ', hΦf, mul_zero] at this
-      rw [map_zero, map_sum]
-      simp only [map_mul, map_pow]
-      exact this.symm
-    have ha0 : ∀ k, a k = 0 := by
-      apply hlin
-      have := congrArg φ hsum
-      simp only [map_sum, map_mul, map_pow, hΦφ, hΦC, hΦmon, hz, map_zero] at this
-      exact this
-    have hπf : π f = 0 := by
-      have hne : π (C (∏ i, x i)) ≠ 0 := by
-        intro h0
-        have h1 := congrArg ψ h0
-        rw [hψπ', map_zero] at h1
-        have h2 := congrArg φ (hTq (h1.trans (map_zero _).symm))
-        rw [hΦφ, hΦC, map_prod, map_zero] at h2
-        exact Finset.prod_ne_zero_iff.2 (fun i _ => (map_ne_zero_iff ι hι).2 (hx0 i)) h2
-      simp only [ha0, C_0, map_zero, zero_mul, Finset.sum_const_zero] at hNa
-      exact (mul_eq_zero.1 hNa).resolve_left (pow_ne_zero _ hne)
-    -- the element itself
-    have hunit : IsUnit (Ideal.Quotient.mk I
-        (algebraMap (MvPolynomial (Fin d) R) (Localization.AtPrime Q) s)) :=
-      (IsLocalization.map_units (Localization.AtPrime Q) s).map _
-    have hspec : Ideal.Quotient.mk I (IsLocalization.mk' (Localization.AtPrime Q) f s) *
-        Ideal.Quotient.mk I (algebraMap _ (Localization.AtPrime Q) (s : MvPolynomial (Fin d) R)) =
-        π f := by
-      rw [← map_mul, IsLocalization.mk'_spec]
-      rfl
-    rw [hπf] at hspec
-    exact (hunit.mul_left_eq_zero).1 hspec
-  exact IsRegularLocalRing.of_ringEquiv (RingEquiv.ofBijective ψ ⟨hinj, hsurj⟩)
+    rw [Ideal.mem_comap, hQ, Ideal.mem_comap, hmemq]
+    change V.valuation (eval₂Hom ι U (C r)) < 1 ↔ _
+    rw [hΦC, hmax]
+  refine isRegularLocalRing_localization_of_binomials (eval₂Hom ι U).rangeRestrict
+    (eval₂Hom ι U).rangeRestrict_surjective _ Q hQ x hx hd hQC c cz (fun i => ?_) (fun i => ?_)
+    hlat (fun a ha => hlin a ?_)
+  · apply Subtype.ext
+    change eval₂Hom ι U (C (x i)) = eval₂Hom ι U (monomial (c i) 1)
+    rw [hΦC, hΦmon, hU]
+  · intro h
+    apply hx0 i
+    apply hι
+    have := congrArg Subtype.val h
+    change eval₂Hom ι U (C (x i)) = 0 at this
+    rw [hΦC] at this
+    rw [this, map_zero]
+  · have := congrArg (eval₂Hom ι U).range.subtype ha
+    simp only [map_sum, map_mul, map_pow, map_zero] at this
+    change ∑ k : Fin p, eval₂Hom ι U (C (a k)) * eval₂Hom ι U (monomial cz 1) ^ (k : ℕ) = 0
+      at this
+    simpa only [hΦC, hΦmon, hz] using this
 
 end Abstract
 
@@ -479,7 +510,7 @@ theorem toricChartRegularAt_of_finrank_prime {W : ValuationSubring E'} {A : Suba
         exact Subring.mul_mem _ hf (Subring.subset_closure (Or.inr ⟨l, rfl⟩))
     · rw [Subring.closure_le]
       rintro _ (⟨a, ha, rfl⟩ | ⟨l, rfl⟩)
-      · exact ⟨C ⟨a, ha⟩, eval₂Hom_C ι U _⟩
+      · exact ⟨MvPolynomial.C ⟨a, ha⟩, eval₂Hom_C ι U _⟩
       · exact ⟨X l, eval₂Hom_X' ι U l⟩
   rw [hrange] at hreg
   exact hreg
