@@ -344,57 +344,63 @@ end Core
 
 section RootBase
 
+/-- **A field of roots lies in the radical extension.** Let `B ≤ E` be fields between `k` and `Ω`, and let `B` have a graded `p`-basis of the monomials in `z_1, ..., z_r`. Let `y_i ^ (p ^ n) = z_i`, and let the `p ^ n`-th power of each element of `E` lie in `B`. Then `E ≤ B(y)`. Each element of `B` is a box sum for `z` (`Singularity.isBoxSum_of_gradedPBasis`), so each element of `E` is a sum `∑_a c_a y ^ a` with `c_a ∈ B` (`Singularity.exists_sum_algebraMap_mul_prod`). -/
+theorem le_sup_adjoin_of_gradedPBasis {k Ω : Type*} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p]
+    [Field Ω] [Algebra k Ω] {W : ValuationSubring Ω} {B E : IntermediateField k Ω} (hBE : B ≤ E)
+    {r n : ℕ} {z : Fin r → B} {y : Fin r → Ω} (hyE : ∀ i, y i ∈ E)
+    (hy : ∀ i, y i ^ p ^ n = z i)
+    (hX : GradedPBasis (W.valuation.comap (algebraMap B Ω)) p
+      fun a : Fin r → Fin p => ∏ i, z i ^ (a i : ℕ))
+    (hpow : ∀ e ∈ E, e ^ p ^ n ∈ B) : E ≤ B ⊔ adjoin k (Set.range y) := by
+  classical
+  intro e he
+  let : Algebra B E := (inclusion hBE).toRingHom.toAlgebra
+  have : CharP B p := charP_of_injective_algebraMap (algebraMap k B).injective p
+  let yE : Fin r → E := fun i => ⟨y i, hyE i⟩
+  have hyE' : ∀ i, yE i ^ p ^ n = algebraMap B E (z i) := fun i => Subtype.ext (hy i)
+  have hx : ∀ a : Fin r → Fin p, ∃ d : Fin r → ℕ, ∏ i, z i ^ (a i : ℕ) = ∏ j, z j ^ d j :=
+    fun a => ⟨fun j => a j, rfl⟩
+  have hKbox : ∀ b : B, IsBoxSum (p ^ n) z b := isBoxSum_of_gradedPBasis hX hx n
+  have hEK : ∀ e : E, ∃ b : B, e ^ p ^ n = algebraMap B E b := fun e =>
+    ⟨⟨_, hpow e e.2⟩, Subtype.ext rfl⟩
+  obtain ⟨β, hβ⟩ := exists_sum_algebraMap_mul_prod hyE' hEK hKbox ⟨e, he⟩
+  have h : ((∑ a, algebraMap B E (β a) * ∏ i, yE i ^ (a i : ℕ) : E) : Ω) = e :=
+    congrArg Subtype.val hβ
+  rw [← h, IntermediateField.coe_sum]
+  refine sum_mem fun a _ => ?_
+  rw [IntermediateField.coe_mul, IntermediateField.coe_prod]
+  refine mul_mem ((le_sup_left : B ≤ _) (β a).2) (prod_mem fun i _ => ?_)
+  rw [IntermediateField.coe_pow]
+  exact pow_mem ((le_sup_right : adjoin k _ ≤ _) (subset_adjoin k (Set.range y) ⟨i, rfl⟩)) _
+
 variable {p r : ℕ} {k K Ω : Type*} [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K]
   [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω]
   [IsScalarTower k K Ω] {V : ValuationSubring K} [Algebra k V] [IsScalarTower k V K]
   {W : ValuationSubring Ω} {g : Fin r → Additive V.ValueGroupˣ} {x : Fin r → K}
   {ψ ψ' : V.ValueGroupˣ →* Ωˣ} {n : ℕ}
 
-set_option maxHeartbeats 1600000 in
 omit [IsScalarTower k K Ω] [IsScalarTower k V K] in
-/-- **The union base of the roots is the radical base.** Let a monomial `ψ(u)` of value `1` have `u = 1`, and let `ψ'(u) ^ (p ^ n) = ψ(u)`. Then the union base of `ψ'` is `B(ψ'(g))`, with `B` the union base of `ψ`. The union base of `ψ'` lies in `B(ψ'(G))` (`Singularity.T2DominanceAtValue.unionBase_le_sup`), so the `p ^ n`-th power of each of its elements lies in `B`. Each element of `B` is a box sum for the monomials `ψ(g)` (`Singularity.isBoxSum_of_gradedPBasis`), so each element of the union base of `ψ'` is a sum `∑_a c_a ψ'(g) ^ a` with `c_a ∈ B` (`Singularity.exists_sum_algebraMap_mul_prod`). -/
+/-- **The union base of the roots is the radical base.** Let a monomial `ψ(u)` of value `1` have `u = 1`, and let `ψ'(u) ^ (p ^ n) = ψ(u)`. Then the union base of `ψ'` is `B(ψ'(g))`, with `B` the union base of `ψ`. The union base of `ψ'` lies in `B(ψ'(G))` (`Singularity.T2DominanceAtValue.unionBase_le_sup`), so the `p ^ n`-th power of each of its elements lies in `B`. Then `le_sup_adjoin_of_gradedPBasis` applies with the graded `p`-basis of `Singularity.T2Dominance.gradedPBasis_unionBase`. -/
 theorem unionBase_eq_sup [Fact p.Prime] (hS : IsT2Setting r k K Ω V W)
     (hd : IsMonomialData p V g x) (h1 : ∀ u : V.ValueGroupˣ, W.valuation (ψ u : Ω) = 1 → u = 1)
     (hψ' : ∀ u, (ψ' u : Ω) ^ p ^ n = ψ u) :
     unionBase k W ψ' = unionBase k W ψ ⊔ adjoin k (Set.range fun i => monomial ψ' (g i)) := by
-  classical
   have hp : p.Prime := Fact.out
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
   have : ExpChar Ω p := ExpChar.prime hp
   have hBE : unionBase k W ψ ≤ unionBase k W ψ' := T2DominanceAtValue.unionBase_le_of_pow hψ'
-  refine le_antisymm (fun e he => ?_) (sup_le hBE (adjoin_le_iff.2 ?_))
-  · let : Algebra (unionBase k W ψ) (unionBase k W ψ') := (inclusion hBE).toRingHom.toAlgebra
-    have : CharP (unionBase k W ψ) p :=
-      charP_of_injective_algebraMap (algebraMap k (unionBase k W ψ)).injective p
-    let zB : Fin r → unionBase k W ψ := fun i => unionMonomial k W ψ (g i)
-    let yE : Fin r → unionBase k W ψ' := fun i => unionMonomial k W ψ' (g i)
-    have hyE : ∀ i, yE i ^ p ^ n = algebraMap _ _ (zB i) := fun i =>
-      Subtype.ext (hψ' (Additive.toMul (g i)))
-    have hX := gradedPBasis_unionBase hS hd h1
-      (W.valuation.comap (algebraMap (unionBase k W ψ) Ω)) fun _ _ => Iff.rfl
-    have hx : ∀ a : Fin r → Fin p, ∃ d : Fin r → ℕ, ∏ i, zB i ^ (a i : ℕ) = ∏ j, zB j ^ d j :=
-      fun a => ⟨fun j => a j, rfl⟩
-    have hKbox : ∀ b : unionBase k W ψ, IsBoxSum (p ^ n) zB b := isBoxSum_of_gradedPBasis hX hx n
-    have hTB : ∀ t ∈ Set.range (fun u => (ψ' u : Ω)), t ^ p ^ n ∈ unionBase k W ψ := by
-      rintro _ ⟨u, rfl⟩
-      change (ψ' u : Ω) ^ p ^ n ∈ _
-      rw [hψ' u]
-      exact mem_unionBase ψ u
-    have hEK : ∀ e : unionBase k W ψ', ∃ b : unionBase k W ψ, e ^ p ^ n = algebraMap _ _ b :=
-      fun e => ⟨⟨_, pow_mem_of_mem_sup hTB
-        (T2DominanceAtValue.unionBase_le_sup (pow_pos hp.pos n) hψ' e.2)⟩, Subtype.ext rfl⟩
-    obtain ⟨β, hβ⟩ := exists_sum_algebraMap_mul_prod hyE hEK hKbox ⟨e, he⟩
-    have h : algebraMap (unionBase k W ψ') Ω
-        (∑ a, algebraMap _ _ (β a) * ∏ i, yE i ^ (a i : ℕ)) = e := congrArg Subtype.val hβ
-    rw [← h, map_sum]
-    refine sum_mem fun a _ => ?_
-    rw [map_mul, map_prod]
-    refine mul_mem ((le_sup_left : unionBase k W ψ ≤ _) (β a).2) (prod_mem fun i _ => ?_)
-    rw [map_pow]
-    exact pow_mem ((le_sup_right : adjoin k _ ≤ _)
-      (subset_adjoin k (Set.range fun i => monomial ψ' (g i)) ⟨i, rfl⟩)) _
-  · rintro _ ⟨i, rfl⟩
-    exact mem_unionBase ψ' _
+  have hTB : ∀ t ∈ Set.range (fun u => (ψ' u : Ω)), t ^ p ^ n ∈ unionBase k W ψ := by
+    rintro _ ⟨u, rfl⟩
+    change (ψ' u : Ω) ^ p ^ n ∈ _
+    rw [hψ' u]
+    exact mem_unionBase ψ u
+  refine le_antisymm (le_sup_adjoin_of_gradedPBasis hBE (z := fun i => unionMonomial k W ψ (g i))
+    (fun i => mem_unionBase ψ' _) (fun i => hψ' (Additive.toMul (g i)))
+    (gradedPBasis_unionBase hS hd h1 _ fun _ _ => Iff.rfl)
+    fun e he => pow_mem_of_mem_sup hTB (T2DominanceAtValue.unionBase_le_sup (pow_pos hp.pos n) hψ' he))
+    (sup_le hBE (adjoin_le_iff.2 ?_))
+  rintro _ ⟨i, rfl⟩
+  exact mem_unionBase ψ' _
 
 end RootBase
 

@@ -14077,6 +14077,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T2, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1, for lambda not in QGamma, over a general base B with a graded p-basis and an algebraically maximal radical base K_E = B(y). With a good centre for g_0 and the inputs hcomp and hadm over K_E, some c in L and f in B[X] have f(theta_0) = wp(theta - c) and M(f) = {1} in the cut form.'
+    - name: Singularity.T2CaseOneIrrational.le_sup_adjoin_of_gradedPBasis
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2, over general fields B <= E. If the monomials z^a with a in (Fin p)^r are a graded p-basis of B, y_i^(p^n) = z_i with y_i in E, and e^(p^n) is in B for each e in E, then E <= B(y).'
     - name: Singularity.T2CaseOneIrrational.unionBase_eq_sup
       kind: theorem
       status: proved
