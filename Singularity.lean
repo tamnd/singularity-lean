@@ -87,7 +87,6 @@ import Singularity.Algebra.AmChart
 import Singularity.Algebra.AmChartType
 import Singularity.Algebra.RegularIntegrallyClosed
 import Singularity.Algebra.QuadraticTransform
-import Singularity.Algebra.CurveOnSurface
 import Singularity.Algebra.MvHasse
 import Singularity.Algebra.DerivationIdealPow
 import Singularity.Algebra.DerivationLocalPow
@@ -421,12 +420,7 @@ import Singularity.Algebra.DifferentialOperator
 import Singularity.Algebra.MvHasseDiffOp
 import Singularity.Surface.Examples
 import Singularity.Surface.Lipman
-import Singularity.Surface.BlowupCurveLength
-import Singularity.Surface.BlowupCurveDelta
-import Singularity.Surface.BlowupCurveMultiplicity
-import Singularity.Surface.BlowupCurveContactChart
-import Singularity.Surface.BlowupCurveOtherPairs
-import Singularity.Surface.BlowupCurveSncCount
+import Singularity.Surface.Embedded
 import Singularity.Example.CurveNormalization
 import Singularity.Example.CuspOrder
 import Singularity.Example.ImperfectField
