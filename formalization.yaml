@@ -16167,6 +16167,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 2, box B2.3, Volume IX, Theorem 2.8.6, part 3 of the handbook. With rank one and a perfect residue field, the step is in case R if and only if K(theta)/K is not immediate.'
+    - name: Singularity.hasBestPthPowerApproximation_iff_of_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 2, box B2.3, Volume IX, Theorem 2.8.6, part 3 of the handbook. If K(theta) = K(theta'') with theta^p = a and theta''^p = a'', then a is in case R if and only if a'' is in case R.'
     - name: Singularity.ramificationIndex_adjoin_eq_one_or_eq
       kind: theorem
       status: proved

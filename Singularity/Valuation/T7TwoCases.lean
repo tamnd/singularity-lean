@@ -23,7 +23,7 @@ The statements use the frame of `Singularity/Valuation/Extension/Defect.lean`. L
 * `Singularity.isImmediate_adjoin_of_not_hasBestPthPowerApproximation`: **B2.2**, in case D the step is immediate (Theorem 2.8.6, part 2).
 * `Singularity.ramificationIndex_adjoin_eq_of_hasBestPthPowerApproximation`: in case R, `e = p` and `f = 1` (Theorem 2.8.6, part 1, in the frame of the defect). This uses the fundamental inequality `e f ≤ p` and no rank hypothesis.
 * `Singularity.residueDegree_adjoin_eq_one`: if the residue field of `K` is perfect, then `f = 1` in both cases (Lemma 11.3.4, part 1).
-* `Singularity.hasBestPthPowerApproximation_iff_ramificationIndex_adjoin_eq` and `Singularity.hasBestPthPowerApproximation_iff_not_immediate`: **B2.3**, the step is in case R if and only if `e = p`, if and only if the step is not immediate (Theorem 2.8.6, part 3).
+* `Singularity.hasBestPthPowerApproximation_iff_ramificationIndex_adjoin_eq` and `Singularity.hasBestPthPowerApproximation_iff_not_immediate`: **B2.3**, the step is in case R if and only if `e = p`, if and only if the step is not immediate (Theorem 2.8.6, part 3). So the case does not depend on the choice of `a` (`Singularity.hasBestPthPowerApproximation_iff_of_adjoin_eq`).
 * `Singularity.defect_adjoin_eq_of_not_hasBestPthPowerApproximation`: **B2.4, part 4**, in case D the defect is `p`.
 * `Singularity.mem_of_mem_henselization_of_pow_mem`: an element of the henselization of `F` whose `p`-th power lies in `F` lies in `F` (Lemma 11.3.7, Step 1).
 * `Singularity.not_hasBestPthPowerApproximation_henselization`: **B2.4, Lemma 2.8.7**, case D passes from `F` to its henselization `F^h`.
@@ -347,6 +347,18 @@ theorem hasBestPthPowerApproximation_iff_not_immediate [MulArchimedean V.ValueGr
   · intro hnot
     by_contra hD
     exact hnot (isImmediate_adjoin_of_not_hasBestPthPowerApproximation ha hθ hD)
+
+/-- **B2.3: the case does not depend on the choice of `a`** (Volume 9, Theorem 2.8.6, part 3). Let `θ ^ p = a` and `θ' ^ p = a'` with `a, a' ∈ K` not `p`-th powers in `K`, and let `K(θ) = K(θ')`. Under the hypotheses of `hasBestPthPowerApproximation_iff_not_immediate`, `a` is in case R if and only if `a'` is in case R. -/
+theorem hasBestPthPowerApproximation_iff_of_adjoin_eq [MulArchimedean V.ValueGroup]
+    (hres : ∀ u ∈ K, V.valuation u ≤ 1 → ∃ r ∈ K, V.valuation r ≤ 1 ∧
+      V.valuation (u - r ^ p) < 1)
+    {a' θ' : Ω} (ha : a ∈ K) (hθ : θ ^ p = a) (hf : ∀ b ∈ K, b ^ p ≠ a) (ha' : a' ∈ K)
+    (hθ' : θ' ^ p = a') (hf' : ∀ b ∈ K, b ^ p ≠ a')
+    (heq : IntermediateField.adjoin K {θ} = IntermediateField.adjoin K {θ'}) :
+    HasBestPthPowerApproximation p (V.comap K.subtype) ⟨a, ha⟩ ↔
+      HasBestPthPowerApproximation p (V.comap K.subtype) ⟨a', ha'⟩ := by
+  rw [hasBestPthPowerApproximation_iff_not_immediate hres ha hθ hf,
+    hasBestPthPowerApproximation_iff_not_immediate hres ha' hθ' hf', heq]
 
 /-- **The index `e` is `1` or `p`** (Lemma 11.3.4, part 2). Under the hypotheses of `hasBestPthPowerApproximation_iff_ramificationIndex_adjoin_eq`, `e(K(θ)/K)` is `1` (case D) or `p` (case R). -/
 theorem ramificationIndex_adjoin_eq_one_or_eq [MulArchimedean V.ValueGroup]
