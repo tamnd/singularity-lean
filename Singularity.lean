@@ -338,9 +338,7 @@ import Singularity.Valuation.ConeLemma
 import Singularity.Valuation.Temkin
 import Singularity.Valuation.TaylorDominantIndex
 import Singularity.Valuation.DominantIndexPower
-import Singularity.Valuation.DominantIndexLimit
 import Singularity.Valuation.ImmediateLeadingTerm
-import Singularity.Valuation.TwoLimitsLeastIndex
 import Singularity.Valuation.GradedIndependence
 import Singularity.Valuation.ConvexSubgroup
 import Singularity.Valuation.ValuationProperties
@@ -367,8 +365,6 @@ import Singularity.Valuation.FundamentalInequalityOverring
 import Singularity.Valuation.FundamentalInequalityGeneral
 import Singularity.Valuation.InftyPlace
 import Singularity.Valuation.QuadraticExtension
-import Singularity.Valuation.PthPowerApproximation
-import Singularity.Valuation.PthPowerApproximationExample
 import Singularity.Valuation.PthPowerNormalization
 import Singularity.Valuation.MonomialPBasisValues
 import Singularity.Valuation.ArtinSchreierReducedForm

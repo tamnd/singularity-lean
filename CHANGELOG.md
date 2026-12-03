@@ -12,6 +12,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Changed
 
 - `Singularity.isAlgebraicallyMaximalIn_henselization_of_isValueBasis` is now a corollary of the new `Singularity.isAlgebraicallyMaximalIn_henselization_of_comap_eq`, which does not use the setting of Target T1. The new `Singularity.algebraicIndependent_of_valuation_laurentMonomial` is the step on algebraic independence. `Singularity.T1DescentAssembly.exists_chart_of_le_henselization` now uses the new lemmas `Singularity.T1DescentAssembly.isSeparable_of_le_henselization` and `Singularity.T1DescentAssembly.denseSubfield_of_le_henselization`. The statements of the old results do not change.
+- Move four more files of Volume 5, Chapter 4 to `Singularity/Valuation/Temkin` (step C5.1 of the milestone issue tamnd/singularity#6). The files `DominantIndexLimit`, `TwoLimitsLeastIndex`, `PthPowerApproximation` and `PthPowerApproximationExample` keep their names. The root file `Singularity/Valuation/Temkin.lean` imports them, and `Singularity.lean` no longer imports them directly. The declaration names, the namespaces and the proofs do not change.
 
 ## 0.5.6 - 2026-12-03
 
