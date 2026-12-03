@@ -85,7 +85,7 @@ import Mathlib.RingTheory.Valuation.RamificationGroup
 /-!
 # The challenge of the comparator
 
-This file is the challenge of `lake comparator` (spec 14, row Q4). It states again, with `sorry`, the theorems of the package that prove a statement of `Singularity/Statements/`. It imports the statement files, and the Mathlib files that `Singularity/Valuation/Abhyankar.lean`, `Singularity/Valuation/ZariskiRiemann.lean`, `Singularity/Valuation/KeyPolynomials.lean`, `Singularity/Invariant/CharacteristicPolyhedron.lean`, `Singularity/Invariant/Order.lean`, `Singularity/Invariant/Residual.lean`, `Singularity/Invariant/RigidLayer.lean`, `Singularity/Invariant/LogJacobian.lean`, `Singularity/Invariant/Newton.lean`, `Singularity/Invariant/FrobeniusNewton.lean`, `Singularity/Algebra/MvHasse.lean` and `Singularity/Alteration/Basic.lean`, `Singularity/Valuation/LatticeLemma.lean`, `Singularity/Valuation/LatticeLemmaOrdered.lean`, `Singularity/Valuation/LocalUniformizationMonomial.lean`, `Singularity/Valuation/MonomialGroundField.lean`, `Singularity/Valuation/EtaleRegular.lean`, `Singularity/Valuation/EtaleGenerator.lean`, `Singularity/Valuation/EtaleGeneratorExistence.lean`, `Singularity/Valuation/MonomialFiniteExtension.lean`, `Singularity/Valuation/DegreePTowers.lean`, `Singularity/Valuation/InertiaField.lean` and `Singularity/Valuation/AbhyankarSubfield.lean` import. A statement that uses a definition of the package states this definition again, with the same name and the same body. The file `comparator.json` names these theorems, and the comparator checks that the theorems of the same names in `Singularity` have the same types, use only the permitted axioms, and are accepted by the kernel.
+This file is the challenge of `lake comparator` (spec 14, row Q4). It states again, with `sorry`, the theorems of the package that prove a statement of `Singularity/Statements/`. It imports the statement files, and the Mathlib files that `Singularity/Valuation/Abhyankar.lean`, `Singularity/Valuation/ZariskiRiemann.lean`, `Singularity/Valuation/KeyPolynomial/Basic.lean`, `Singularity/Invariant/CharacteristicPolyhedron.lean`, `Singularity/Invariant/Order.lean`, `Singularity/Invariant/Residual.lean`, `Singularity/Invariant/RigidLayer.lean`, `Singularity/Invariant/LogJacobian.lean`, `Singularity/Invariant/Newton.lean`, `Singularity/Invariant/FrobeniusNewton.lean`, `Singularity/Algebra/MvHasse.lean` and `Singularity/Alteration/Basic.lean`, `Singularity/Valuation/LatticeLemma.lean`, `Singularity/Valuation/LatticeLemmaOrdered.lean`, `Singularity/Valuation/LocalUniformizationMonomial.lean`, `Singularity/Valuation/MonomialGroundField.lean`, `Singularity/Valuation/EtaleRegular.lean`, `Singularity/Valuation/EtaleGenerator.lean`, `Singularity/Valuation/EtaleGeneratorExistence.lean`, `Singularity/Valuation/MonomialFiniteExtension.lean`, `Singularity/Valuation/DegreePTowers.lean`, `Singularity/Valuation/InertiaField.lean` and `Singularity/Valuation/AbhyankarSubfield.lean` import. A statement that uses a definition of the package states this definition again, with the same name and the same body. The file `comparator.json` names these theorems, and the comparator checks that the theorems of the same names in `Singularity` have the same types, use only the permitted axioms, and are accepted by the kernel.
 
 This file is not part of the library `Singularity`, and no module of the library imports it. Do not change a statement here without the same change in the proof.
 -/
@@ -607,23 +607,23 @@ section Equiv
 
 variable (μ : Valuation K[X] Γ₀)
 
-/-- `Singularity/Valuation/KeyPolynomials.lean`: `f` and `g` are `μ`-equivalent, that is `μ (f - g) < μ f`. -/
+/-- `Singularity/Valuation/KeyPolynomial/Basic.lean`: `f` and `g` are `μ`-equivalent, that is `μ (f - g) < μ f`. -/
 def MuEquiv (f g : K[X]) : Prop :=
   μ (f - g) < μ f
 
-/-- `Singularity/Valuation/KeyPolynomials.lean`: `φ` `μ`-divides `f`. -/
+/-- `Singularity/Valuation/KeyPolynomial/Basic.lean`: `φ` `μ`-divides `f`. -/
 def MuDvd (φ f : K[X]) : Prop :=
   ∃ h : K[X], MuEquiv μ f (φ * h)
 
-/-- `Singularity/Valuation/KeyPolynomials.lean`: `φ` is `μ`-irreducible. -/
+/-- `Singularity/Valuation/KeyPolynomial/Basic.lean`: `φ` is `μ`-irreducible. -/
 def IsMuIrreducible (φ : K[X]) : Prop :=
   ¬ MuDvd μ φ 1 ∧ ∀ f g : K[X], MuDvd μ φ (f * g) → MuDvd μ φ f ∨ MuDvd μ φ g
 
-/-- `Singularity/Valuation/KeyPolynomials.lean`: `φ` is `μ`-minimal. -/
+/-- `Singularity/Valuation/KeyPolynomial/Basic.lean`: `φ` is `μ`-minimal. -/
 def IsMuMinimal (φ : K[X]) : Prop :=
   ∀ f : K[X], f ≠ 0 → MuDvd μ φ f → φ.natDegree ≤ f.natDegree
 
-/-- `Singularity/Valuation/KeyPolynomials.lean`: a key polynomial for `μ` (Definition 3.3.3 of Volume 3 of the handbook, node SG0000000Z). -/
+/-- `Singularity/Valuation/KeyPolynomial/Basic.lean`: a key polynomial for `μ` (Definition 3.3.3 of Volume 3 of the handbook, node SG0000000Z). -/
 structure KeyPolynomial (φ : K[X]) : Prop where
   monic : φ.Monic
   isMuIrreducible : IsMuIrreducible μ φ
@@ -631,7 +631,7 @@ structure KeyPolynomial (φ : K[X]) : Prop where
 
 variable {μ}
 
-/-- `Singularity/Valuation/KeyPolynomials.lean`: a key polynomial has positive degree. -/
+/-- `Singularity/Valuation/KeyPolynomial/Basic.lean`: a key polynomial has positive degree. -/
 theorem KeyPolynomial.natDegree_pos {φ : K[X]} (hφ : KeyPolynomial μ φ) : 0 < φ.natDegree :=
   sorry
 
@@ -641,18 +641,18 @@ section Monomial
 
 variable (v : Valuation K Γ₀) (γ : Γ₀)
 
-/-- `Singularity/Valuation/KeyPolynomials.lean`: the monomial valuation `[v; X, γ]` as a function. -/
+/-- `Singularity/Valuation/KeyPolynomial/Basic.lean`: the monomial valuation `[v; X, γ]` as a function. -/
 noncomputable def monomialValuationFun (f : K[X]) : Γ₀ :=
   f.support.sup fun i => v (f.coeff i) * γ ^ i
 
 variable {v γ}
 
-/-- `Singularity/Valuation/KeyPolynomials.lean`: Lemma 3.3.2, the monomial valuation is multiplicative. -/
+/-- `Singularity/Valuation/KeyPolynomial/Basic.lean`: Lemma 3.3.2, the monomial valuation is multiplicative. -/
 theorem monomialValuationFun_mul (f g : K[X]) :
     monomialValuationFun v γ (f * g) =
       monomialValuationFun v γ f * monomialValuationFun v γ g := sorry
 
-/-- `Singularity/Valuation/KeyPolynomials.lean`: `X` is a key polynomial for a valuation with the values of `[v; X, γ]`. -/
+/-- `Singularity/Valuation/KeyPolynomial/Basic.lean`: `X` is a key polynomial for a valuation with the values of `[v; X, γ]`. -/
 theorem keyPolynomial_X_of_forall_eq {μ : Valuation K[X] Γ₀}
     (hμ : ∀ f, μ f = monomialValuationFun v γ f) : KeyPolynomial μ X := sorry
 
@@ -662,13 +662,13 @@ section Expansion
 
 variable (φ : K[X])
 
-/-- `Singularity/Valuation/KeyPolynomials.lean`: the coefficient `aⱼ` of the `φ`-expansion of `f`. -/
+/-- `Singularity/Valuation/KeyPolynomial/Basic.lean`: the coefficient `aⱼ` of the `φ`-expansion of `f`. -/
 noncomputable def expansionCoeff (f : K[X]) (j : ℕ) : K[X] :=
   ((fun g => g /ₘ φ)^[j] f) %ₘ φ
 
 variable {φ}
 
-/-- `Singularity/Valuation/KeyPolynomials.lean`: the `φ`-expansion `f = ∑ aⱼ φ ^ j`. -/
+/-- `Singularity/Valuation/KeyPolynomial/Basic.lean`: the `φ`-expansion `f = ∑ aⱼ φ ^ j`. -/
 theorem eq_sum_expansionCoeff (hφ : φ.Monic) (hd : 0 < φ.natDegree) (f : K[X]) :
     f = ∑ j ∈ Finset.range (f.natDegree + 1), expansionCoeff φ f j * φ ^ j := sorry
 
@@ -678,27 +678,27 @@ section Augmented
 
 variable (μ : Valuation K[X] Γ₀) (φ : K[X]) (γ : Γ₀)
 
-/-- `Singularity/Valuation/KeyPolynomials.lean`: the augmented valuation `[μ; φ, γ]` as a function. -/
+/-- `Singularity/Valuation/KeyPolynomial/Basic.lean`: the augmented valuation `[μ; φ, γ]` as a function. -/
 noncomputable def augmentedValuationFun (f : K[X]) : Γ₀ :=
   (Finset.range (f.natDegree + 1)).sup fun j => μ (expansionCoeff φ f j) * γ ^ j
 
 variable {μ φ γ}
 
-/-- `Singularity/Valuation/Augmentation.lean`: `φ` is `μ`-minimal if and only if `μ` is equal to the augmentation `[μ; φ, μ φ]`. -/
+/-- `Singularity/Valuation/KeyPolynomial/Augmentation.lean`: `φ` is `μ`-minimal if and only if `μ` is equal to the augmentation `[μ; φ, μ φ]`. -/
 theorem isMuMinimal_iff (hφ : φ.Monic) (hd : 0 < φ.natDegree) :
     IsMuMinimal μ φ ↔ ∀ f, μ f = augmentedValuationFun μ φ (μ φ) f := sorry
 
-/-- `Singularity/Valuation/Augmentation.lean`: for `γ ≤ μ φ`, the augmented value of `f` is at most `μ f`. This is `μ ≤ [μ; φ, γ]` in additive notation (Theorem 3.3.5 (2)). -/
+/-- `Singularity/Valuation/KeyPolynomial/Augmentation.lean`: for `γ ≤ μ φ`, the augmented value of `f` is at most `μ f`. This is `μ ≤ [μ; φ, γ]` in additive notation (Theorem 3.3.5 (2)). -/
 theorem IsMuMinimal.augmentedValuationFun_le (hφ : φ.Monic) (hd : 0 < φ.natDegree)
     (hmin : IsMuMinimal μ φ) (hγ : γ ≤ μ φ) (f : K[X]) :
     augmentedValuationFun μ φ γ f ≤ μ f := sorry
 
-/-- `Singularity/Valuation/Augmentation.lean`: Theorem 3.3.5 (1) of MacLane-Vaquié, the augmented valuation is multiplicative. -/
+/-- `Singularity/Valuation/KeyPolynomial/Augmentation.lean`: Theorem 3.3.5 (1) of MacLane-Vaquié, the augmented valuation is multiplicative. -/
 theorem KeyPolynomial.augmentedValuationFun_mul (hφ : KeyPolynomial μ φ) (hγ : γ ≤ μ φ)
     (f g : K[X]) : augmentedValuationFun μ φ γ (f * g) =
       augmentedValuationFun μ φ γ f * augmentedValuationFun μ φ γ g := sorry
 
-/-- `Singularity/Valuation/Augmentation.lean`: Theorem 3.3.5 (3) of MacLane-Vaquié, first claim. A key polynomial `φ` for `μ` is a key polynomial for each valuation with the values of the augmentation `[μ; φ, γ]`. -/
+/-- `Singularity/Valuation/KeyPolynomial/Augmentation.lean`: Theorem 3.3.5 (3) of MacLane-Vaquié, first claim. A key polynomial `φ` for `μ` is a key polynomial for each valuation with the values of the augmentation `[μ; φ, γ]`. -/
 theorem KeyPolynomial.keyPolynomial_of_forall_eq (hφ : KeyPolynomial μ φ)
     {ν : Valuation K[X] Γ₀} (hν : ∀ f, ν f = augmentedValuationFun μ φ γ f) :
     KeyPolynomial ν φ := sorry
@@ -707,29 +707,29 @@ end Augmented
 
 section MacLaneStep
 
-/-- `Singularity/Valuation/MacLaneStep.lean`: under the hypotheses of the step of MacLane, `φ` `μ`-divides `f` if and only if `ν f < μ f`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneStep.lean`: under the hypotheses of the step of MacLane, `φ` `μ`-divides `f` if and only if `ν f < μ f`. -/
 theorem muDvd_iff_map_lt {μ ν : Valuation K[X] Γ₀} {φ : K[X]} (hle : ∀ f, ν f ≤ μ f)
     (hφ : φ.Monic) (hlt : ν φ < μ φ) (hlow : ∀ f : K[X], f.degree < φ.degree → ν f = μ f)
     {f : K[X]} :
     MuDvd μ φ f ↔ ν f < μ f := sorry
 
-/-- `Singularity/Valuation/MacLaneStep.lean`: the step of MacLane-Vaquié, part (a). A monic `φ` of least degree with `μ(φ) < ν(φ)` in additive notation is a key polynomial for `μ`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneStep.lean`: the step of MacLane-Vaquié, part (a). A monic `φ` of least degree with `μ(φ) < ν(φ)` in additive notation is a key polynomial for `μ`. -/
 theorem keyPolynomial_of_map_lt {μ ν : Valuation K[X] Γ₀} {φ : K[X]} (hle : ∀ f, ν f ≤ μ f)
     (hφ : φ.Monic) (hlt : ν φ < μ φ) (hlow : ∀ f : K[X], f.degree < φ.degree → ν f = μ f) :
     KeyPolynomial μ φ := sorry
 
-/-- `Singularity/Valuation/MacLaneStep.lean`: the step of MacLane-Vaquié, part (b). The augmentation `[μ; φ, ν(φ)]` is at most `ν` in additive notation. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneStep.lean`: the step of MacLane-Vaquié, part (b). The augmentation `[μ; φ, ν(φ)]` is at most `ν` in additive notation. -/
 theorem map_le_augmentedValuationFun_of_map_eq {μ ν : Valuation K[X] Γ₀} {φ : K[X]}
     (hφ : φ.Monic) (hd : 0 < φ.natDegree) (hlow : ∀ f : K[X], f.degree < φ.degree → ν f = μ f)
     (f : K[X]) :
     ν f ≤ augmentedValuationFun μ φ (ν φ) f := sorry
 
-/-- `Singularity/Valuation/MacLaneStep.lean`: a monic `φ` of least degree with `μ(φ) < ν(φ)` in additive notation exists if `μ ≠ ν`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneStep.lean`: a monic `φ` of least degree with `μ(φ) < ν(φ)` in additive notation exists if `μ ≠ ν`. -/
 theorem exists_monic_map_lt {μ ν : Valuation K[X] Γ₀} (hC : ∀ c, ν (C c) = μ (C c))
     (hle : ∀ f, ν f ≤ μ f) (hne : μ ≠ ν) : ∃ φ : K[X], φ.Monic ∧ ν φ < μ φ ∧
       ∀ f : K[X], f.degree < φ.degree → ν f = μ f := sorry
 
-/-- `Singularity/Valuation/MacLaneStep.lean`: the first step of the chain of MacLane, `[v; X, ν(X)] ≤ ν` in additive notation. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneStep.lean`: the first step of the chain of MacLane, `[v; X, ν(X)] ≤ ν` in additive notation. -/
 theorem map_le_monomialValuationFun {v : Valuation K Γ₀} {ν : Valuation K[X] Γ₀}
     (hν : ∀ a, ν (C a) = v a) (f : K[X]) : ν f ≤ monomialValuationFun v (ν X) f := sorry
 
@@ -737,26 +737,26 @@ end MacLaneStep
 
 section MacLaneChain
 
-/-- `Singularity/Valuation/MacLaneChain.lean`: under the hypotheses of the step of MacLane, the augmentation `[μ; φ, ν φ]` changes the value of `f` if and only if `ν f < μ f`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneChain.lean`: under the hypotheses of the step of MacLane, the augmentation `[μ; φ, ν φ]` changes the value of `f` if and only if `ν f < μ f`. -/
 theorem augmentedValuationFun_lt_iff_map_lt {μ ν : Valuation K[X] Γ₀} {φ : K[X]}
     (hle : ∀ f, ν f ≤ μ f) (hφ : φ.Monic)
     (hlt : ν φ < μ φ) (hlow : ∀ f : K[X], f.degree < φ.degree → ν f = μ f) (f : K[X]) :
     augmentedValuationFun μ φ (ν φ) f < μ f ↔ ν f < μ f := sorry
 
-/-- `Singularity/Valuation/MacLaneChain.lean`: the next key polynomial of the chain of MacLane has degree at least the degree of `φ`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneChain.lean`: the next key polynomial of the chain of MacLane has degree at least the degree of `φ`. -/
 theorem natDegree_le_of_map_lt_augmentedValuationFun {μ ν : Valuation K[X] Γ₀} {φ ψ : K[X]}
     (hφ : φ.Monic) (hd : 0 < φ.natDegree)
     (hlow : ∀ f : K[X], f.degree < φ.degree → ν f = μ f)
     (hlt : ν ψ < augmentedValuationFun μ φ (ν φ) ψ) : φ.natDegree ≤ ψ.natDegree := sorry
 
-/-- `Singularity/Valuation/MacLaneChain.lean`: if the next key polynomial `ψ` of the chain of MacLane has the same degree as `φ`, then `ν(φ) < ν(ψ)` in additive notation. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneChain.lean`: if the next key polynomial `ψ` of the chain of MacLane has the same degree as `φ`, then `ν(φ) < ν(ψ)` in additive notation. -/
 theorem map_lt_map_of_natDegree_eq {μ ν : Valuation K[X] Γ₀} {φ ψ : K[X]}
     (hφ : φ.Monic) (hd : 0 < φ.natDegree)
     (hlow : ∀ f : K[X], f.degree < φ.degree → ν f = μ f) (hψ : ψ.Monic)
     (hdeg : ψ.natDegree = φ.natDegree) (hlt : ν ψ < augmentedValuationFun μ φ (ν φ) ψ) :
     ν ψ < ν φ := sorry
 
-/-- `Singularity/Valuation/MacLaneChain.lean`: the limit principle of MacLane for a value group of `ν` that is discrete of rank 1. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneChain.lean`: the limit principle of MacLane for a value group of `ν` that is discrete of rank 1. -/
 theorem eventually_le_of_succ_lt {ν : Valuation K[X] Γ₀}
     (hdisc : ∀ c d : Γ₀, c ≠ 0 → (Set.Icc c d ∩ Set.range ν).Finite)
     {μ : ℕ → Valuation K[X] Γ₀} (hsucc : ∀ n f, μ (n + 1) f ≤ μ n f)
@@ -764,7 +764,7 @@ theorem eventually_le_of_succ_lt {ν : Valuation K[X] Γ₀}
     (f : K[X]) {c : Γ₀} (hc : c ≠ 0) (hfc : ν f ≤ c) :
     ∃ N, ∀ n, N ≤ n → μ n f ≤ c := sorry
 
-/-- `Singularity/Valuation/MacLaneChain.lean`: the limit principle of MacLane. The values `μₙ f` reach `ν f` if `ν f ≠ 0`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneChain.lean`: the limit principle of MacLane. The values `μₙ f` reach `ν f` if `ν f ≠ 0`. -/
 theorem eventually_eq_of_succ_lt {ν : Valuation K[X] Γ₀}
     (hdisc : ∀ c d : Γ₀, c ≠ 0 → (Set.Icc c d ∩ Set.range ν).Finite)
     {μ : ℕ → Valuation K[X] Γ₀} (hle : ∀ n f, ν f ≤ μ n f) (hsucc : ∀ n f, μ (n + 1) f ≤ μ n f)
@@ -772,13 +772,13 @@ theorem eventually_eq_of_succ_lt {ν : Valuation K[X] Γ₀}
     (f : K[X]) (hf : ν f ≠ 0) :
     ∃ N, ∀ n, N ≤ n → μ n f = ν f := sorry
 
-/-- `Singularity/Valuation/MacLaneDiscrete.lean`: a strictly decreasing family of values of `ν`, indexed by a nonempty totally ordered set without a largest element and bounded below by `c ≠ 0`, does not exist if the values of `ν` are discrete of rank 1. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean`: a strictly decreasing family of values of `ν`, indexed by a nonempty totally ordered set without a largest element and bounded below by `c ≠ 0`, does not exist if the values of `ν` are discrete of rank 1. -/
 theorem false_of_strictAnti_of_noMaxOrder {ν : Valuation K[X] Γ₀}
     (hdisc : ∀ c d : Γ₀, c ≠ 0 → (Set.Icc c d ∩ Set.range ν).Finite)
     {ι : Type*} [LinearOrder ι] [Nonempty ι] [NoMaxOrder ι] {s : ι → Γ₀} (hs : StrictAnti s)
     {c : Γ₀} (hc : c ≠ 0) (hcs : ∀ i, c ≤ s i) (hr : ∀ i, s i ∈ Set.range ν) : False := sorry
 
-/-- `Singularity/Valuation/MacLaneDiscrete.lean`: the hypothesis of discreteness holds for a valuation with values in `ℤᵐ⁰`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean`: the hypothesis of discreteness holds for a valuation with values in `ℤᵐ⁰`. -/
 theorem finite_Icc_inter_range_int (ν : Valuation K[X] (WithZero (Multiplicative ℤ)))
     (c d : WithZero (Multiplicative ℤ)) (hc : c ≠ 0) : (Set.Icc c d ∩ Set.range ν).Finite :=
   sorry
@@ -787,35 +787,35 @@ end MacLaneChain
 
 section MacLaneUnique
 
-/-- `Singularity/Valuation/MacLaneUnique.lean`: two monic polynomials of least degree with `μ(f) < ν(f)` in additive notation have the same degree. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneUnique.lean`: two monic polynomials of least degree with `μ(f) < ν(f)` in additive notation have the same degree. -/
 theorem natDegree_eq_of_map_lt {μ ν : Valuation K[X] Γ₀} {φ ψ : K[X]} (hlt : ν φ < μ φ)
     (hlow : ∀ f : K[X], f.degree < φ.degree → ν f = μ f) (hψlt : ν ψ < μ ψ)
     (hψlow : ∀ f : K[X], f.degree < ψ.degree → ν f = μ f) : ψ.natDegree = φ.natDegree := sorry
 
-/-- `Singularity/Valuation/MacLaneUnique.lean`: a monic `ψ` of the degree of `φ` has `μ(ψ) < ν(ψ)` in additive notation if and only if `ψ` is `μ`-equivalent to `φ`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneUnique.lean`: a monic `ψ` of the degree of `φ` has `μ(ψ) < ν(ψ)` in additive notation if and only if `ψ` is `μ`-equivalent to `φ`. -/
 theorem muEquiv_iff_map_lt {μ ν : Valuation K[X] Γ₀} {φ ψ : K[X]} (hφ : φ.Monic)
     (hlt : ν φ < μ φ) (hlow : ∀ f : K[X], f.degree < φ.degree → ν f = μ f) (hψ : ψ.Monic)
     (hdeg : ψ.natDegree = φ.natDegree) : MuEquiv μ φ ψ ↔ ν ψ < μ ψ := sorry
 
-/-- `Singularity/Valuation/MacLaneUnique.lean`: if `ν(ψ) ≤ ν(φ)` in additive notation, then `μ(ψ - φ) ≥ ν(ψ)`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneUnique.lean`: if `ν(ψ) ≤ ν(φ)` in additive notation, then `μ(ψ - φ) ≥ ν(ψ)`. -/
 theorem map_sub_le_of_map_le {μ ν : Valuation K[X] Γ₀} {φ ψ : K[X]} (hφ : φ.Monic)
     (hlow : ∀ f : K[X], f.degree < φ.degree → ν f = μ f) (hψ : ψ.Monic)
     (hdeg : ψ.natDegree = φ.natDegree) (hν : ν φ ≤ ν ψ) : μ (ψ - φ) ≤ ν ψ := sorry
 
-/-- `Singularity/Valuation/MacLaneUnique.lean`: key polynomials `φ` and `ψ` of the same degree with `μ(ψ - φ) ≥ γ` in additive notation give the same augmentation. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneUnique.lean`: key polynomials `φ` and `ψ` of the same degree with `μ(ψ - φ) ≥ γ` in additive notation give the same augmentation. -/
 theorem KeyPolynomial.augmentedValuationFun_eq_of_map_sub_le {μ : Valuation K[X] Γ₀}
     {φ ψ : K[X]} {γ : Γ₀} (hφ : KeyPolynomial μ φ) (hψ : KeyPolynomial μ ψ)
     (hdeg : ψ.natDegree = φ.natDegree) (hγφ : γ ≤ μ φ) (hγψ : γ ≤ μ ψ) (h : μ (ψ - φ) ≤ γ)
     (f : K[X]) : augmentedValuationFun μ φ γ f = augmentedValuationFun μ ψ γ f := sorry
 
-/-- `Singularity/Valuation/MacLaneUnique.lean`: if `μ(ψ) < ν(ψ) ≤ ν(φ)` in additive notation, then `[μ; ψ, ν(ψ)] ≤ [μ; φ, ν(φ)]`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneUnique.lean`: if `μ(ψ) < ν(ψ) ≤ ν(φ)` in additive notation, then `[μ; ψ, ν(ψ)] ≤ [μ; φ, ν(φ)]`. -/
 theorem augmentedValuationFun_le_of_map_le {μ ν : Valuation K[X] Γ₀} {φ ψ : K[X]}
     (hle : ∀ f, ν f ≤ μ f) (hφ : φ.Monic)
     (hlt : ν φ < μ φ) (hlow : ∀ f : K[X], f.degree < φ.degree → ν f = μ f) (hψ : ψ.Monic)
     (hdeg : ψ.natDegree = φ.natDegree) (hψlt : ν ψ < μ ψ) (hν : ν φ ≤ ν ψ) (f : K[X]) :
     augmentedValuationFun μ φ (ν φ) f ≤ augmentedValuationFun μ ψ (ν ψ) f := sorry
 
-/-- `Singularity/Valuation/MacLaneUnique.lean`: Theorem 3.3.5 (3), the graded algebra in elementwise form. The terms of least value of the `φ`-expansion of `f` give the initial form of `f`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneUnique.lean`: Theorem 3.3.5 (3), the graded algebra in elementwise form. The terms of least value of the `φ`-expansion of `f` give the initial form of `f`. -/
 theorem KeyPolynomial.augmentedValuationFun_sub_sum_filter_lt {μ : Valuation K[X] Γ₀}
     {φ : K[X]} {γ : Γ₀} (hφ : KeyPolynomial μ φ)
     (hγ : γ ≤ μ φ) {f : K[X]} (hf : augmentedValuationFun μ φ γ f ≠ 0) :
@@ -827,7 +827,7 @@ end MacLaneUnique
 
 section LimitAugmentation
 
-/-- `Singularity/Valuation/LimitAugmentation.lean`: a continuous family of augmented valuations `μᵢ = [μ; φᵢ, γᵢ]` of constant degree (Vaquié, [Vaq07]). -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitAugmentation.lean`: a continuous family of augmented valuations `μᵢ = [μ; φᵢ, γᵢ]` of constant degree (Vaquié, [Vaq07]). -/
 structure ContinuousFamily (μ : Valuation K[X] Γ₀) (ι : Type*) [LinearOrder ι] where
   /-- The key polynomial `φᵢ`. -/
   key : ι → K[X]
@@ -843,28 +843,28 @@ namespace ContinuousFamily
 
 variable {μ : Valuation K[X] Γ₀} {ι : Type*} [LinearOrder ι] (F : ContinuousFamily μ ι)
 
-/-- `Singularity/Valuation/LimitAugmentation.lean`: the polynomial `f` is stable for the family if the value `μᵢ f` is constant for `i` large. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitAugmentation.lean`: the polynomial `f` is stable for the family if the value `μᵢ f` is constant for `i` large. -/
 def IsStable (f : K[X]) : Prop :=
   ∃ i, ∀ j, i ≤ j → augmentedValuationFun μ (F.key j) (F.value j) f =
     augmentedValuationFun μ (F.key i) (F.value i) f
 
 open Classical in
-/-- `Singularity/Valuation/LimitAugmentation.lean`: the limit `μ_∞ f`, the eventual value of `μᵢ f` for a stable `f`, and `0` otherwise. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitAugmentation.lean`: the limit `μ_∞ f`, the eventual value of `μᵢ f` for a stable `f`, and `0` otherwise. -/
 noncomputable def stableValue (f : K[X]) : Γ₀ :=
   if h : F.IsStable f then augmentedValuationFun μ (F.key h.choose) (F.value h.choose) f else 0
 
-/-- `Singularity/Valuation/LimitAugmentation.lean`: a limit key polynomial, a monic polynomial of least degree among the polynomials that are not stable. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitAugmentation.lean`: a limit key polynomial, a monic polynomial of least degree among the polynomials that are not stable. -/
 structure IsLimitKeyPolynomial (φ : K[X]) : Prop where
   monic : φ.Monic
   not_isStable : ¬ F.IsStable φ
   natDegree_le : ∀ f, ¬ F.IsStable f → φ.natDegree ≤ f.natDegree
 
-/-- `Singularity/Valuation/LimitAugmentation.lean`: `φ` divides `f` in the limit. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitAugmentation.lean`: `φ` divides `f` in the limit. -/
 def LimitDvd (φ f : K[X]) : Prop :=
   ∃ i, ∀ j, i ≤ j → ∃ h : K[X], augmentedValuationFun μ (F.key j) (F.value j) (f - φ * h) <
     augmentedValuationFun μ (F.key j) (F.value j) f
 
-/-- `Singularity/Valuation/LimitAugmentation.lean`: the limit augmentation `[μ_∞; φ, γ]` as a function. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitAugmentation.lean`: the limit augmentation `[μ_∞; φ, γ]` as a function. -/
 noncomputable def limitAugmentedValuationFun (φ : K[X]) (γ : Γ₀) (f : K[X]) : Γ₀ :=
   (Finset.range (f.natDegree + 1)).sup fun j => F.stableValue (expansionCoeff φ f j) * γ ^ j
 
@@ -872,13 +872,13 @@ section Stable
 
 variable {F}
 
-/-- `Singularity/Valuation/LimitAugmentation.lean`: if `μᵢ ≤ ν` for each `i` in additive notation and `ν` agrees with `μ` in degree less than `d`, then the limit value of a stable polynomial is its value for `ν`. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitAugmentation.lean`: if `μᵢ ≤ ν` for each `i` in additive notation and `ν` agrees with `μ` in degree less than `d`, then the limit value of a stable polynomial is its value for `ν`. -/
 theorem stableValue_eq_of_isStable [NoMaxOrder ι] {ν : Valuation K[X] Γ₀}
     (hν : ∀ i f, ν f ≤ augmentedValuationFun μ (F.key i) (F.value i) f)
     (hlow : ∀ i (a : K[X]), a.degree < (F.key i).degree → ν a = μ a) {f : K[X]}
     (hf : F.IsStable f) : F.stableValue f = ν f := sorry
 
-/-- `Singularity/Valuation/LimitAugmentation.lean`: under the same hypotheses, some polynomial is not stable if and only if the family does not reach `ν`. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitAugmentation.lean`: under the same hypotheses, some polynomial is not stable if and only if the family does not reach `ν`. -/
 theorem exists_not_isStable_iff [NoMaxOrder ι] {ν : Valuation K[X] Γ₀}
     (hν : ∀ i f, ν f ≤ augmentedValuationFun μ (F.key i) (F.value i) f)
     (hlow : ∀ i (a : K[X]), a.degree < (F.key i).degree → ν a = μ a) :
@@ -891,7 +891,7 @@ section LimitKey
 
 variable {F}
 
-/-- `Singularity/Valuation/LimitAugmentation.lean`: if some polynomial is not stable, then a limit key polynomial exists. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitAugmentation.lean`: if some polynomial is not stable, then a limit key polynomial exists. -/
 theorem exists_isLimitKeyPolynomial [Nonempty ι] (h : ∃ f, ¬ F.IsStable f) :
     ∃ φ, F.IsLimitKeyPolynomial φ := sorry
 
@@ -902,7 +902,7 @@ include hφ
 
 variable [Nonempty ι] [NoMaxOrder ι]
 
-/-- `Singularity/Valuation/LimitAugmentation.lean`: a limit key polynomial divides `f` in the limit if and only if `f` is not stable. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitAugmentation.lean`: a limit key polynomial divides `f` in the limit if and only if `f` is not stable. -/
 theorem limitDvd_iff {f : K[X]} : F.LimitDvd φ f ↔ ¬ F.IsStable f := sorry
 
 end IsLimitKeyPolynomial
@@ -918,14 +918,14 @@ namespace IsLimitKeyPolynomial
 variable (hφ : F.IsLimitKeyPolynomial φ)
 include hφ
 
-/-- `Singularity/Valuation/LimitAugmentation.lean`: the limit augmentation satisfies the ultrametric inequality. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitAugmentation.lean`: the limit augmentation satisfies the ultrametric inequality. -/
 theorem limitAugmentedValuationFun_add_le_max (f g : K[X]) :
     F.limitAugmentedValuationFun φ γ (f + g) ≤
       max (F.limitAugmentedValuationFun φ γ f) (F.limitAugmentedValuationFun φ γ g) := sorry
 
 variable [NoMaxOrder ι]
 
-/-- `Singularity/Valuation/LimitAugmentation.lean`: the limit augmentation is multiplicative for `γ ≥ μᵢ(φ)` for each `i` in additive notation. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitAugmentation.lean`: the limit augmentation is multiplicative for `γ ≥ μᵢ(φ)` for each `i` in additive notation. -/
 theorem limitAugmentedValuationFun_mul
     (hγ : ∀ i, γ ≤ augmentedValuationFun μ (F.key i) (F.value i) φ) (f g : K[X]) :
     F.limitAugmentedValuationFun φ γ (f * g) =
@@ -940,13 +940,13 @@ namespace IsLimitKeyPolynomial
 variable (hφ : F.IsLimitKeyPolynomial φ)
 include hφ
 
-/-- `Singularity/Valuation/LimitAugmentation.lean`: `μᵢ ≤ [μ_∞; φ, γ]` for each `i` in additive notation. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitAugmentation.lean`: `μᵢ ≤ [μ_∞; φ, γ]` for each `i` in additive notation. -/
 theorem limitAugmentedValuationFun_le
     (hγ : ∀ i, γ ≤ augmentedValuationFun μ (F.key i) (F.value i) φ) (i : ι) (f : K[X]) :
     F.limitAugmentedValuationFun φ γ f ≤ augmentedValuationFun μ (F.key i) (F.value i) f :=
   sorry
 
-/-- `Singularity/Valuation/LimitAugmentation.lean`: `[μ_∞; φ, γ] ≤ ν` in additive notation for `γ ≤ ν(φ)`. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitAugmentation.lean`: `[μ_∞; φ, γ] ≤ ν` in additive notation for `γ ≤ ν(φ)`. -/
 theorem map_le_limitAugmentedValuationFun {ν : Valuation K[X] Γ₀}
     (hν : ∀ i f, ν f ≤ augmentedValuationFun μ (F.key i) (F.value i) f)
     (hlow : ∀ i (a : K[X]), a.degree < (F.key i).degree → ν a = μ a) (hγ : ν φ ≤ γ)
@@ -966,12 +966,12 @@ variable [Nonempty ι] [NoMaxOrder ι] (hφ : F.IsLimitKeyPolynomial φ)
 include hφ
 
 omit [NoMaxOrder ι] in
-/-- `Singularity/Valuation/LimitKeyPolynomial.lean`: for a valuation `w` with the values of the limit augmentation `[μ_∞; φ, γ]`, the limit key polynomial `φ` `w`-divides `f` if and only if `μ_∞ (f %ₘ φ) < w f`. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitKeyPolynomial.lean`: for a valuation `w` with the values of the limit augmentation `[μ_∞; φ, γ]`, the limit key polynomial `φ` `w`-divides `f` if and only if `μ_∞ (f %ₘ φ) < w f`. -/
 theorem muDvd_iff_of_forall_eq {w : Valuation K[X] Γ₀}
     (hw : ∀ f, w f = F.limitAugmentedValuationFun φ γ f) {f : K[X]} :
     MuDvd w φ f ↔ F.stableValue (f %ₘ φ) < w f := sorry
 
-/-- `Singularity/Valuation/LimitKeyPolynomial.lean`: a limit key polynomial is a key polynomial for each valuation with the values of the limit augmentation `[μ_∞; φ, γ]`. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitKeyPolynomial.lean`: a limit key polynomial is a key polynomial for each valuation with the values of the limit augmentation `[μ_∞; φ, γ]`. -/
 theorem keyPolynomial_of_forall_eq {w : Valuation K[X] Γ₀}
     (hw : ∀ f, w f = F.limitAugmentedValuationFun φ γ f) : KeyPolynomial w φ := sorry
 
@@ -980,30 +980,30 @@ variable {ν : Valuation K[X] Γ₀}
   (hlow : ∀ i (a : K[X]), a.degree < (F.key i).degree → ν a = μ a)
 
 include hν hlow in
-/-- `Singularity/Valuation/LimitKeyPolynomial.lean`: a monic polynomial of the degree of `φ` with a value at least `ν(φ)` in additive notation is a limit key polynomial. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitKeyPolynomial.lean`: a monic polynomial of the degree of `φ` with a value at least `ν(φ)` in additive notation is a limit key polynomial. -/
 theorem of_map_le {ψ : K[X]} (hψ : ψ.Monic) (hdeg : ψ.natDegree = φ.natDegree)
     (hle : ν ψ ≤ ν φ) : F.IsLimitKeyPolynomial ψ := sorry
 
 include hν hlow in
-/-- `Singularity/Valuation/LimitKeyPolynomial.lean`: if `φ` has the largest `ν`-value among the monic polynomials of its degree, then `[μ_∞; φ, ν(φ)]` agrees with `ν` in degree at most `deg φ`. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitKeyPolynomial.lean`: if `φ` has the largest `ν`-value among the monic polynomials of its degree, then `[μ_∞; φ, ν(φ)]` agrees with `ν` in degree at most `deg φ`. -/
 theorem limitAugmentedValuationFun_eq_of_natDegree_le
     (hopt : ∀ ψ : K[X], ψ.Monic → ψ.natDegree = φ.natDegree → ν φ ≤ ν ψ) {f : K[X]}
     (hf : f.natDegree ≤ φ.natDegree) : F.limitAugmentedValuationFun φ (ν φ) f = ν f := sorry
 
 omit [NoMaxOrder ι] in
-/-- `Singularity/Valuation/LimitKeyPolynomial.lean`: the converse. If `[μ_∞; φ, ν(φ)]` agrees with `ν` in degree at most `deg φ`, then `φ` has the largest `ν`-value among the monic polynomials of its degree. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitKeyPolynomial.lean`: the converse. If `[μ_∞; φ, ν(φ)]` agrees with `ν` in degree at most `deg φ`, then `φ` has the largest `ν`-value among the monic polynomials of its degree. -/
 theorem map_le_of_forall_eq
     (h : ∀ f : K[X], f.natDegree ≤ φ.natDegree → F.limitAugmentedValuationFun φ (ν φ) f = ν f)
     {ψ : K[X]} (hψ : ψ.Monic) (hdeg : ψ.natDegree = φ.natDegree) : ν φ ≤ ν ψ := sorry
 
 include hν hlow in
-/-- `Singularity/Valuation/LimitKeyPolynomial.lean`: `[μ_∞; φ, ν(φ)]` agrees with `ν` in degree at most `deg φ` if and only if `φ` has the largest `ν`-value among the monic polynomials of its degree. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitKeyPolynomial.lean`: `[μ_∞; φ, ν(φ)]` agrees with `ν` in degree at most `deg φ` if and only if `φ` has the largest `ν`-value among the monic polynomials of its degree. -/
 theorem forall_limitAugmentedValuationFun_eq_iff :
     (∀ f : K[X], f.natDegree ≤ φ.natDegree → F.limitAugmentedValuationFun φ (ν φ) f = ν f) ↔
       ∀ ψ : K[X], ψ.Monic → ψ.natDegree = φ.natDegree → ν φ ≤ ν ψ := sorry
 
 include hν hlow in
-/-- `Singularity/Valuation/LimitKeyPolynomial.lean`: the limit step of MacLane-Vaquié for a limit key polynomial of largest `ν`-value in its degree. -/
+/-- `Singularity/Valuation/KeyPolynomial/LimitKeyPolynomial.lean`: the limit step of MacLane-Vaquié for a limit key polynomial of largest `ν`-value in its degree. -/
 theorem limitStep
     (hopt : ∀ ψ : K[X], ψ.Monic → ψ.natDegree = φ.natDegree → ν φ ≤ ν ψ) :
     ∃ w : Valuation K[X] Γ₀, (∀ f, w f = F.limitAugmentedValuationFun φ (ν φ) f) ∧
@@ -1022,7 +1022,7 @@ variable (hlow : ∀ i (a : K[X]), a.degree < (F.key i).degree → ν a = μ a)
   (hval : ∀ i, F.value i ∈ Set.range ν)
 include hlow hval
 
-/-- `Singularity/Valuation/MacLaneDiscrete.lean`: each value `μᵢ f` of a continuous family is a value of `ν`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean`: each value `μᵢ f` of a continuous family is a value of `ν`. -/
 theorem val_mem_range (i : ι) (f : K[X]) :
     augmentedValuationFun μ (F.key i) (F.value i) f ∈ Set.range ν := sorry
 
@@ -1031,20 +1031,20 @@ variable [Nonempty ι] [NoMaxOrder ι]
 include hdisc
 
 omit hlow in
-/-- `Singularity/Valuation/MacLaneDiscrete.lean`: in the discrete case of rank 1, the values `γᵢ` tend to `∞` in additive notation. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean`: in the discrete case of rank 1, the values `γᵢ` tend to `∞` in additive notation. -/
 theorem eventually_value_lt {c : Γ₀} (hc : c ≠ 0) : ∃ i, ∀ j, i ≤ j → F.value j < c := sorry
 
-/-- `Singularity/Valuation/MacLaneDiscrete.lean`: in the discrete case of rank 1, if `φ` is unstable and `γ ≤ μᵢ φ` for each `i`, then `γ = 0`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean`: in the discrete case of rank 1, if `φ` is unstable and `γ ≤ μᵢ φ` for each `i`, then `γ = 0`. -/
 theorem eq_zero_of_not_isStable {φ : K[X]} (hφ : ¬ F.IsStable φ) {γ : Γ₀}
     (hγ : ∀ i, γ ≤ augmentedValuationFun μ (F.key i) (F.value i) φ) : γ = 0 := sorry
 
 variable (hν : ∀ i f, ν f ≤ augmentedValuationFun μ (F.key i) (F.value i) f)
 include hν
 
-/-- `Singularity/Valuation/MacLaneDiscrete.lean`: in the discrete case of rank 1, each `f` with `ν f ≠ 0` is stable. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean`: in the discrete case of rank 1, each `f` with `ν f ≠ 0` is stable. -/
 theorem isStable_of_map_ne_zero {f : K[X]} (hf : ν f ≠ 0) : F.IsStable f := sorry
 
-/-- `Singularity/Valuation/MacLaneDiscrete.lean`: in the discrete case of rank 1, `μᵢ f = ν f` for all large `i` if `ν f ≠ 0`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean`: in the discrete case of rank 1, `μᵢ f = ν f` for all large `i` if `ν f ≠ 0`. -/
 theorem eventually_val_eq_of_map_ne_zero {f : K[X]} (hf : ν f ≠ 0) :
     ∃ i, ∀ j, i ≤ j → augmentedValuationFun μ (F.key j) (F.value j) f = ν f := sorry
 
@@ -1053,13 +1053,13 @@ section Support
 variable (hsupp : ∀ f, ν f = 0 → f = 0)
 include hsupp
 
-/-- `Singularity/Valuation/MacLaneDiscrete.lean`: in the discrete case of rank 1 with support `0`, each polynomial is stable. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean`: in the discrete case of rank 1 with support `0`, each polynomial is stable. -/
 theorem isStable_of_supp_eq_bot (f : K[X]) : F.IsStable f := sorry
 
-/-- `Singularity/Valuation/MacLaneDiscrete.lean`: in the discrete case of rank 1 with support `0`, the limit `μ_∞` is `ν`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean`: in the discrete case of rank 1 with support `0`, the limit `μ_∞` is `ν`. -/
 theorem stableValue_eq_of_supp_eq_bot (f : K[X]) : F.stableValue f = ν f := sorry
 
-/-- `Singularity/Valuation/MacLaneDiscrete.lean`: in the discrete case of rank 1 with support `0`, there is no limit key polynomial. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean`: in the discrete case of rank 1 with support `0`, there is no limit key polynomial. -/
 theorem not_isLimitKeyPolynomial (φ : K[X]) : ¬ F.IsLimitKeyPolynomial φ := sorry
 
 end Support
@@ -1069,19 +1069,19 @@ namespace IsLimitKeyPolynomial
 variable {φ : K[X]} (hφ : F.IsLimitKeyPolynomial φ)
 include hφ
 
-/-- `Singularity/Valuation/MacLaneDiscrete.lean`: in the discrete case of rank 1, a limit key polynomial `φ` has `ν φ = 0`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean`: in the discrete case of rank 1, a limit key polynomial `φ` has `ν φ = 0`. -/
 theorem map_eq_zero : ν φ = 0 := sorry
 
 omit hν in
-/-- `Singularity/Valuation/MacLaneDiscrete.lean`: in the discrete case of rank 1, the only admissible value of the limit augmentation is `γ = 0`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean`: in the discrete case of rank 1, the only admissible value of the limit augmentation is `γ = 0`. -/
 theorem eq_zero_of_le {γ : Γ₀} (hγ : ∀ i, γ ≤ augmentedValuationFun μ (F.key i) (F.value i) φ) :
     γ = 0 := sorry
 
-/-- `Singularity/Valuation/MacLaneDiscrete.lean`: in the discrete case of rank 1, `[μ_∞; φ, ν(φ)]` takes the values of `ν`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean`: in the discrete case of rank 1, `[μ_∞; φ, ν(φ)]` takes the values of `ν`. -/
 theorem limitAugmentedValuationFun_eq (f : K[X]) : F.limitAugmentedValuationFun φ (ν φ) f = ν f :=
   sorry
 
-/-- `Singularity/Valuation/MacLaneDiscrete.lean`: in the discrete case of rank 1, each limit augmentation `[μ_∞; φ, γ]` takes the values of `ν`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneDiscrete.lean`: in the discrete case of rank 1, each limit augmentation `[μ_∞; φ, γ]` takes the values of `ν`. -/
 theorem limitAugmentedValuationFun_eq_of_le {γ : Γ₀}
     (hγ : ∀ i, γ ≤ augmentedValuationFun μ (F.key i) (F.value i) φ) (f : K[X]) :
     F.limitAugmentedValuationFun φ γ f = ν f := sorry
@@ -1104,7 +1104,7 @@ open Polynomial
 
 variable {K : Type*} [Field K] {Γ₀ : Type uV} [LinearOrderedCommGroupWithZero Γ₀]
 
-/-- `Singularity/Valuation/MacLaneVaquie.lean`: a step of MacLane-Vaquié towards `ν`, an ordinary augmentation or a limit augmentation of a continuous family below `ν` with a limit key polynomial of larger degree. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneVaquie.lean`: a step of MacLane-Vaquié towards `ν`, an ordinary augmentation or a limit augmentation of a continuous family below `ν` with a limit key polynomial of larger degree. -/
 inductive MacLaneVaquieStep (ν μ μ' : Valuation K[X] Γ₀) : Prop
   | augment (φ : K[X]) (hle : ∀ f, ν f ≤ μ f) (hφ : φ.Monic) (hlt : ν φ < μ φ)
       (hlow : ∀ f : K[X], f.degree < φ.degree → ν f = μ f)
@@ -1115,7 +1115,7 @@ inductive MacLaneVaquieStep (ν μ μ' : Valuation K[X] Γ₀) : Prop
       (hφ : F.IsLimitKeyPolynomial φ) (hdeg : ∀ i, (F.key i).natDegree < φ.natDegree)
       (h : ∀ f, μ' f = F.limitAugmentedValuationFun φ (ν φ) f)
 
-/-- `Singularity/Valuation/MacLaneVaquie.lean`: one round of the chain of MacLane-Vaquié in degree `d`. One step makes `w` agree with `ν` in degree at most `d`, or `ν` is the limit of a continuous family over `w`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneVaquie.lean`: one round of the chain of MacLane-Vaquié in degree `d`. One step makes `w` agree with `ν` in degree at most `d`, or `ν` is the limit of a continuous family over `w`. -/
 theorem exists_macLaneVaquieStep_or_forall_isStable {ν w : Valuation K[X] Γ₀}
     (hC : ∀ c, ν (C c) = w (C c)) (hle : ∀ f, ν f ≤ w f) (hne : w ≠ ν) :
     ∃ d : ℕ, (∀ f : K[X], f.natDegree < d → w f = ν f) ∧
@@ -1128,7 +1128,7 @@ theorem exists_macLaneVaquieStep_or_forall_isStable {ν w : Valuation K[X] Γ₀
           (∀ i (a : K[X]), a.degree < (F.key i).degree → ν a = w a) ∧
           ∀ f, F.IsStable f ∧ F.stableValue f = ν f) := sorry
 
-/-- `Singularity/Valuation/MacLaneVaquie.lean`: the chain of MacLane-Vaquié. Either `ν` is the limit of a chain `wₙ` of steps with `wₙ = ν` in degree at most `n`, or `ν` is the limit of a continuous family over a valuation of the chain. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneVaquie.lean`: the chain of MacLane-Vaquié. Either `ν` is the limit of a chain `wₙ` of steps with `wₙ = ν` in degree at most `n`, or `ν` is the limit of a continuous family over a valuation of the chain. -/
 theorem exists_macLaneVaquie_seq_or_forall_isStable {ν w₀ : Valuation K[X] Γ₀}
     (hC : ∀ c, ν (C c) = w₀ (C c)) (hle : ∀ f, ν f ≤ w₀ f) :
     (∃ w : ℕ → Valuation K[X] Γ₀, w 0 = w₀ ∧
@@ -1141,23 +1141,23 @@ theorem exists_macLaneVaquie_seq_or_forall_isStable {ν w₀ : Valuation K[X] Γ
           (∀ i (a : K[X]), a.degree < (F.key i).degree → ν a = μ a) ∧
           ∀ f, F.IsStable f ∧ F.stableValue f = ν f := sorry
 
-/-- `Singularity/Valuation/MacLaneVaquie.lean`: part 4 of the theorem of MacLane-Vaquié for a valuation with nonzero support. Finitely many steps lead from `w₀` to `ν`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneVaquie.lean`: part 4 of the theorem of MacLane-Vaquié for a valuation with nonzero support. Finitely many steps lead from `w₀` to `ν`. -/
 theorem reflTransGen_macLaneVaquieStep_of_map_eq_zero {ν w₀ : Valuation K[X] Γ₀}
     (hC : ∀ c, ν (C c) = w₀ (C c)) (hle : ∀ f, ν f ≤ w₀ f) {F : K[X]} (hF : F ≠ 0)
     (hF0 : ν F = 0) : Relation.ReflTransGen (MacLaneVaquieStep ν) w₀ ν := sorry
 
-/-- `Singularity/Valuation/MacLaneVaquie.lean`: part 4 of the theorem of MacLane-Vaquié for a valuation with a monic `ν`-minimal polynomial of positive degree. Finitely many steps lead from `w₀` to `ν`. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneVaquie.lean`: part 4 of the theorem of MacLane-Vaquié for a valuation with a monic `ν`-minimal polynomial of positive degree. Finitely many steps lead from `w₀` to `ν`. -/
 theorem reflTransGen_macLaneVaquieStep_of_isMuMinimal {ν w₀ : Valuation K[X] Γ₀}
     (hC : ∀ c, ν (C c) = w₀ (C c)) (hle : ∀ f, ν f ≤ w₀ f) {φ : K[X]} (hm : φ.Monic)
     (hd : 0 < φ.natDegree) (hmin : IsMuMinimal ν φ) :
     Relation.ReflTransGen (MacLaneVaquieStep ν) w₀ ν := sorry
 
-/-- `Singularity/Valuation/MacLaneVaquie.lean`: the criterion for a finite chain of MacLane-Vaquié. For `w₀ ≠ ν`, finitely many steps lead from `w₀` to `ν` if and only if `ν` has a key polynomial. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneVaquie.lean`: the criterion for a finite chain of MacLane-Vaquié. For `w₀ ≠ ν`, finitely many steps lead from `w₀` to `ν` if and only if `ν` has a key polynomial. -/
 theorem reflTransGen_macLaneVaquieStep_iff_exists_keyPolynomial {ν w₀ : Valuation K[X] Γ₀}
     (hC : ∀ c, ν (C c) = w₀ (C c)) (hle : ∀ f, ν f ≤ w₀ f) (hne : w₀ ≠ ν) :
     Relation.ReflTransGen (MacLaneVaquieStep ν) w₀ ν ↔ ∃ φ, KeyPolynomial ν φ := sorry
 
-/-- `Singularity/Valuation/MacLaneVaquie.lean`: part 4 of the theorem of MacLane-Vaquié with three cases. A finite chain reaches `ν`, or `ν` has no key polynomial and `ν` is the limit of an infinite chain or of a continuous family over a valuation of the chain. -/
+/-- `Singularity/Valuation/KeyPolynomial/MacLaneVaquie.lean`: part 4 of the theorem of MacLane-Vaquié with three cases. A finite chain reaches `ν`, or `ν` has no key polynomial and `ν` is the limit of an infinite chain or of a continuous family over a valuation of the chain. -/
 theorem reflTransGen_macLaneVaquieStep_or_forall_not_keyPolynomial {ν w₀ : Valuation K[X] Γ₀}
     (hC : ∀ c, ν (C c) = w₀ (C c)) (hle : ∀ f, ν f ≤ w₀ f) :
     Relation.ReflTransGen (MacLaneVaquieStep ν) w₀ ν ∨

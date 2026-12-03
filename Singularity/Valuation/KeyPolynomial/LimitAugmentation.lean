@@ -2,14 +2,14 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.MacLaneUnique
+import Singularity.Valuation.KeyPolynomial.MacLaneUnique
 
 /-!
 # The limit augmentation of Vaquié for a continuous family
 
-This file constructs the limit augmentation of Vaquié [Vaq07] for a continuous family of augmented valuations of constant degree. It continues `Singularity/Valuation/MacLaneChain.lean`, where the chain of MacLane is built by ordinary augmentations only.
+This file constructs the limit augmentation of Vaquié [Vaq07] for a continuous family of augmented valuations of constant degree. It continues `Singularity/Valuation/KeyPolynomial/MacLaneChain.lean`, where the chain of MacLane is built by ordinary augmentations only.
 
-The conventions are those of `Singularity/Valuation/KeyPolynomials.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the additive notation of the handbook is `∀ f, ν f ≤ μ f` here, the value `∞` is `0`, and a supremum of additive values is an infimum here.
+The conventions are those of `Singularity/Valuation/KeyPolynomial/Basic.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the additive notation of the handbook is `∀ f, ν f ≤ μ f` here, the value `∞` is `0`, and a supremum of additive values is an infimum here.
 
 A continuous family (`ContinuousFamily μ ι`) is a family of augmentations `μᵢ = [μ; φᵢ, γᵢ]` of one valuation `μ` on `K[X]`, indexed by a totally ordered set `ι`. The `φᵢ` are key polynomials for `μ` of one degree `d`, with `γᵢ < μ φᵢ`. In additive notation, `γᵢ > μ(φᵢ)`, the values `γᵢ` increase strictly, and `μ(φⱼ - φᵢ) ≥ γᵢ` for `i < j`. Then `μᵢ = [μ; φⱼ, γᵢ]` for `i ≤ j`, and the family increases: `μᵢ ≤ μⱼ` in additive notation. In [Vaq07] and [HMOS22] the index set is well ordered without a last element. The file only needs a total order. The results on the limit use `[Nonempty ι]` and `[NoMaxOrder ι]`.
 
