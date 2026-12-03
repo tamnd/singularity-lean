@@ -76,7 +76,7 @@ def WeakLogMonomialization : Prop :=
 
 /-- **The monomial step of degree `p`**, for extensions of transcendence degree `n` over `k`. Let `E'/E` be a purely inseparable extension of degree `p`, where `E` is an extension of `k` with `trdeg_k E = n`. Let `W` be a valuation subring of `E'`, and let `A ⊆ W ∩ E` be an affine model of `E/k` such that the local ring `T_A` at the centre of `W ∩ E` is regular. Let `θ ∈ E'` with `θ ∉ E`, and let `f ∈ T_A` with `θ ^ p = f`. If `f` is monomial modulo `p`-th powers in `T_A`, then `W` has a regular centre on an affine model of `E'/k` that contains the image of `A`.
 
-This is an explicit hypothesis. The library does not prove it. Volume 5, Chapter 4 of the handbook proves it by a toric argument. -/
+Volume 5, Chapter 4 of the handbook proves it by a toric argument. The library proves it for each prime `p` and each field `k` of characteristic `p` in `Singularity.monomialInseparableStep_of_prime` (`Singularity/Valuation/ToricChartRegularProof.lean`). -/
 def MonomialInseparableStep : Prop :=
   ∀ (E E' : Type u) [Field E] [Field E'] [Algebra k E] [Algebra k E'] [Algebra E E']
     [IsScalarTower k E E'], Algebra.trdeg k E = n → finrank E E' = p → IsPurelyInseparable E E' →

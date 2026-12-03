@@ -120,7 +120,7 @@ def FoliatedLogMonomializationResidueAlgebraic : Prop :=
 
 /-- **The monomial step for an algebraic residue field.** This is `MonomialInseparableStep p n k` for the valuations `W` with a residue field that is algebraic over `k` only.
 
-This is a hypothesis. The library does not prove it. It is weaker than `MonomialInseparableStep p n k`. -/
+It is weaker than `MonomialInseparableStep p n k`. The library proves it for each prime `p` and each field `k` of characteristic `p` in `Singularity.monomialInseparableStepResidueAlgebraic_of_prime` (`Singularity/Valuation/ToricChartRegularProof.lean`). -/
 def MonomialInseparableStepResidueAlgebraic : Prop :=
   ∀ (E E' : Type u) [Field E] [Field E'] [Algebra k E] [Algebra k E'] [Algebra E E']
     [IsScalarTower k E E'], Algebra.trdeg k E = n → finrank E E' = p → IsPurelyInseparable E E' →
