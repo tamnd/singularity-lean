@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.5.2 - 2026-12-03
+
 ### Added
 
 - Prove the local factorization theorem of Zariski and Abhyankar for Target T8 (issue #686, box D2), in `Singularity/Algebra/QuadraticFactorization.lean` (Volume 9, Lemma 12.5.3 and Theorem 12.5.4 of the handbook). Let `A ≤ T` be local subrings of a field `K` that are regular local rings of dimension 2, with `K` the fraction field of `A`. Then `Singularity.Algebra.exists_quadraticTransform_chain` proves `Relation.ReflTransGen IsQuadraticTransform A T`: `T` is reached from `A` by a finite sequence of quadratic transforms. The first step is `exists_isQuadraticTransform_of_ne`: if `A ≠ T`, then `y/x ∈ T` or `x/y ∈ T` for `𝔪_A = (x, y)` (`exists_mul_eq_of_not_surjective`), and the quadratic transform of `A` at `𝔫_T` is a regular local ring of dimension 2 that `T` dominates. A regular local ring of dimension 2 is a unique factorization domain (`uniqueFactorizationMonoid_of_ringKrullDim_eq_two`). The proof follows [HS06, Theorem 14.5.2], with an induction on the orders of denominators. It does not use the theorem of Zariski on quasi-finite algebras or the valuations of the handbook proof.
