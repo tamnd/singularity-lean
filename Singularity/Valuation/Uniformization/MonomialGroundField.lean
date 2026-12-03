@@ -328,13 +328,12 @@ namespace MonomialValuation
 
 variable {ι : Type*} [Fintype ι] {V : ValuationSubring K} [Algebra k V] [IsScalarTower k V K]
 
-/-- Let `V` be a monomial valuation in `x_1, ..., x_n`, and let `z ≠ 0`. Then `z (1 + G) = c x^a (1 + F)` with `c ∈ k` nonzero and `v(F) < 1`, `v(G) < 1`. -/
-theorem exists_eq_mul_one_add {x : ι → K} (hV : IsMonomialValuation k V x) {z : K} (hz0 : z ≠ 0) :
+/-- Let the values of the nonzero elements `x_1, ..., x_n` be linearly independent over `ℤ`, and let `z ≠ 0` lie in `k(x)`. Then `z (1 + G) = c x^a (1 + F)` with `c ∈ k` nonzero and `v(F) < 1`, `v(G) < 1`. -/
+theorem exists_eq_mul_one_add_of_mem {x : ι → K} (hx0 : ∀ i, x i ≠ 0)
+    (hind : ∀ a : ι → ℤ, V.valuation (laurentMonomial x a) = 1 → a = 0) {z : K}
+    (hzK : z ∈ IntermediateField.adjoin k (Set.range x)) (hz0 : z ≠ 0) :
     ∃ (c : k) (a : ι → ℤ) (F G : K), c ≠ 0 ∧ V.valuation F < 1 ∧ V.valuation G < 1 ∧
       z * (1 + G) = algebraMap k K c * laurentMonomial x a * (1 + F) := by
-  have hzK : z ∈ IntermediateField.adjoin k (Set.range x) := by
-    rw [hV.adjoin_eq_top]
-    exact IntermediateField.mem_top
   obtain ⟨f₀, hf₀, g₀, hg₀, hfg⟩ := IntermediateField.mem_adjoin_iff_div.mp hzK
   rw [Algebra.adjoin_range_eq_range_aeval] at hf₀ hg₀
   obtain ⟨P, rfl⟩ := hf₀
@@ -348,17 +347,24 @@ theorem exists_eq_mul_one_add {x : ι → K} (hV : IsMonomialValuation k V x) {z
     rintro rfl
     rw [map_zero, div_zero] at hfg
     exact hz0 hfg
-  obtain ⟨c, α, -, F, hc, hPe, -, -, hF⟩ := exists_leadingTerm hV.ne_zero hV.independent hP
-  obtain ⟨d, β, -, G, hd, hQe, -, -, hG⟩ := exists_leadingTerm hV.ne_zero hV.independent hQ
+  obtain ⟨c, α, -, F, hc, hPe, -, -, hF⟩ := exists_leadingTerm hx0 hind hP
+  obtain ⟨d, β, -, G, hd, hQe, -, -, hG⟩ := exists_leadingTerm hx0 hind hQ
   have hG1 : V.valuation (1 + G) = 1 := Valuation.map_one_add_of_lt _ hG
   have hG0 : 1 + G ≠ 0 := fun h0 => by
     rw [h0, map_zero] at hG1
     exact zero_ne_one hG1
-  have hxβ : laurentMonomial x β ≠ 0 := laurentMonomial_ne_zero hV.ne_zero β
+  have hxβ : laurentMonomial x β ≠ 0 := laurentMonomial_ne_zero hx0 β
   have hd' : algebraMap k K d ≠ 0 := (map_ne_zero _).mpr hd
   refine ⟨c / d, α - β, F, G, div_ne_zero hc hd, hF, hG, ?_⟩
-  rw [hfg, hPe, hQe, laurentMonomial_sub hV.ne_zero, map_div₀]
+  rw [hfg, hPe, hQe, laurentMonomial_sub hx0, map_div₀]
   field_simp
+
+/-- Let `V` be a monomial valuation in `x_1, ..., x_n`, and let `z ≠ 0`. Then `z (1 + G) = c x^a (1 + F)` with `c ∈ k` nonzero and `v(F) < 1`, `v(G) < 1`. -/
+theorem exists_eq_mul_one_add {x : ι → K} (hV : IsMonomialValuation k V x) {z : K} (hz0 : z ≠ 0) :
+    ∃ (c : k) (a : ι → ℤ) (F G : K), c ≠ 0 ∧ V.valuation F < 1 ∧ V.valuation G < 1 ∧
+      z * (1 + G) = algebraMap k K c * laurentMonomial x a * (1 + F) :=
+  exists_eq_mul_one_add_of_mem hV.ne_zero hV.independent
+    (by rw [hV.adjoin_eq_top]; exact IntermediateField.mem_top) hz0
 
 /-- Let `V` be a monomial valuation in `x_1, ..., x_n`. Each nonzero `z` has the value of a Laurent monomial `x^a`. -/
 theorem exists_valuation_eq {x : ι → K} (hV : IsMonomialValuation k V x) {z : K} (hz0 : z ≠ 0) :

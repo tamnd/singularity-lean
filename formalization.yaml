@@ -11694,6 +11694,54 @@ status:
       kind: statement
       status: known
       note: Target T4 of the milestone HR3 with the conclusion local uniformization (Volume 9, Corollary 3.57.6 of the handbook), for t1 in F. This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean.
+    - name: Singularity.T4Assembly.CompletionPrinciple
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 3.45.12 of the handbook, for Target T4 (issue #676). If E is dense in K, Y is algebraically independent over E, K is finite and separable over E(Y) and E has the property M, then K has the property M. A named statement. It follows from PurelyTranscendentalStep and the transfer of Theorem 5.10.3.'
+    - name: Singularity.T4Assembly.PurelyTranscendentalStep
+      kind: statement
+      status: open
+      note: 'Volume IX, Proposition 3.45.10 of the handbook, for Target T4 (issue #676). If E is dense in K, Y is algebraically independent over E and E has the property M, then E(Y) has the property M. A named statement. It is not proved.'
+    - name: Singularity.T4Assembly.PerturbationInClosure
+      kind: statement
+      status: open
+      note: 'Volume IX, Lemmas 3.57.3 and 3.57.4 of the handbook, for Target T4 (issue #676). Let the distance of t1 from k(x) be finite with the witness y0, and let v(z - t1) < v(y0). Then t1 is a limit of elements of k(x, z). A named statement. It is not proved.'
+    - name: Singularity.T4Assembly.RationalFieldM
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 3.47.2 of the handbook, for Target T4 (issue #676). Let z be transcendental over k(x) with k(x, z) immediate over k(x). Then k(x, z) has the property M. A named statement. It is not proved.'
+    - name: Singularity.T4Assembly.HenselianRationalCompleteFirstLevel
+      kind: statement
+      status: open
+      note: 'Volume IX, Theorem 3.57.5 of the handbook, the first part, for Target T4 (issue #676). In the setting of Target T4 there is a p-basis B of F such that F lies in the henselization of k(B) in an algebraically closed field over F. It is open in Lean.'
+    - name: Singularity.T4Assembly.completionPrinciple_of_purelyTranscendentalStep
+      kind: theorem
+      status: proved
+      note: 'Volume IX, proof of Theorem 3.45.12 of the handbook. PurelyTranscendentalStep p and the transfer T2Transfer.transfer_holds give CompletionPrinciple p.'
+    - name: Singularity.T4Assembly.propertyMCompleteFirstLevel_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Target T4 of the milestone S12 (issue #676), Volume IX, Theorem 3.57.5 and Corollary 3.57.6 of the handbook. The three named statements CompletionPrinciple, PerturbationInClosure and RationalFieldM give PropertyMCompleteFirstLevel p. They are not proved, and Target T4 is not proved.'
+    - name: Singularity.T4Assembly.localUniformizationCompleteFirstLevel_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Target T4 of the milestone S12 (issue #676), Volume IX, Corollary 3.57.6 of the handbook. The three named statements give LocalUniformizationCompleteFirstLevel p, with Lemma 3.45.6 (hasLocalUniformization_of_hasPropertyM). Target T4 is not proved.'
+    - name: Singularity.T4PBasis.exists_dense_not_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Box E6 of issue #676, Steps 4 and 5 of the proof of Volume IX, Theorem 3.57.5 of the handbook. From the perturbation there is z not in F^p(x) such that k(x, z) is dense in F.'
+    - name: Singularity.T4PBasis.exists_completion_data
+      kind: theorem
+      status: proved
+      note: 'Boxes D2 to D4 of issue #676, Volume IX, Lemma 3.57.2 and Step 3 of the proof of Theorem 3.57.5 of the handbook. For z not in F^p(x), z is transcendental over k(x), and the rest Y of a p-basis through (x, z) is algebraically independent over k(x, z) with F finite and separable over k(x, z)(Y).'
+    - name: Singularity.T4PBasis.isImmediateOver
+      kind: theorem
+      status: proved
+      note: 'Box D1 of issue #676, Volume IX, Lemma 3.55.2 of the handbook. In the setting of Target T4 each intermediate field of F/k is immediate over k(x).'
+    - name: Singularity.T4PBasis.algebraMap_residueField_surjective
+      kind: theorem
+      status: proved
+      note: 'Box D1 of issue #676. In the setting of Target T4 the residue field of V is k.'
     - name: Singularity.PropertyMSecondLevel
       kind: statement
       status: open
