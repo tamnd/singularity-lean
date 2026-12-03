@@ -51,7 +51,7 @@ The descent (`isCoordinateOver_of_component`) is the proof of `Singularity.T1Cha
 
 ## What is not proved
 
-* `ConjugateApproximation` and `SwapCoordinate` are not proved here. `PowerBaseMaximal` is proved only for a prime `p`.
+* `ConjugateApproximation` and `SwapCoordinate` are not proved here. The file `Singularity/Valuation/T2ConjugateSwap.lean` proves them for each `p` (`Singularity.T2ConjugateSwap.conjugateApproximation_holds` and `Singularity.T2ConjugateSwap.swapCoordinate_holds`), and `Singularity.T2ConjugateSwap.tameDescent_holds` gives `Singularity.T2Assembly.TameDescent p r` for each prime `p`. `PowerBaseMaximal` is proved only for a prime `p`.
 * The other hypotheses of `Singularity.T2Assembly.T2Hypotheses` are not proved here. Target T2 is not proved here.
 
 ## References
