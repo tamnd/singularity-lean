@@ -3903,6 +3903,82 @@ status:
       kind: theorem
       status: proved
       note: 'Volume V, Item 1.3.3 of the handbook. Under the hypotheses of the etale lemma, local uniformization goes up from the base to the extension.'
+    - name: Singularity.Valuation.ramificationIndex
+      kind: definition
+      status: proved
+      note: 'Volume III, Definition 3.2.1 of the handbook. The ramification index e of subfields K and L of a valued field: the index of the value group of K in the value group of L.'
+    - name: Singularity.Valuation.residueDegree
+      kind: definition
+      status: proved
+      note: 'Volume III, Definition 3.2.1 of the handbook. The residue degree f of subfields K and L of a valued field: the degree of the residue field of L over the residue field of K.'
+    - name: Singularity.Valuation.defect
+      kind: definition
+      status: proved
+      note: 'Volume III, Definition 3.2.1 of the handbook. The defect d of subfields K and L of a valued field: the rational number [L : K] / (e f).'
+    - name: Singularity.Valuation.residueSubfield_mono
+      kind: theorem
+      status: proved
+      note: 'Volume III, Definition 3.2.1 of the handbook. The residue field of a subfield grows with the subfield.'
+    - name: Singularity.Valuation.mem_residueSubfield_iff
+      kind: theorem
+      status: proved
+      note: 'Volume III, Definition 3.2.1 of the handbook. Each element of the residue field of a subfield K is the residue of an element of K in the valuation ring.'
+    - name: Singularity.Valuation.linearIndependent_residue
+      kind: theorem
+      status: proved
+      note: 'Volume III, Lemma 2.1.2 of the handbook. Residues that are independent in the residue field of L over the residue field of K are independent in the residue field of the valuation.'
+    - name: Singularity.Valuation.card_mul_card_le_relfinrank
+      kind: theorem
+      status: proved
+      note: 'Volume III, Lemma 2.1.2 of the handbook. Elements with values in distinct classes, times elements with independent residues, are at most [L : K] in number.'
+    - name: Singularity.Valuation.ramificationIndex_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Volume III, Corollary 2.1.3 of the handbook. The ramification index of a finite extension of subfields is finite.'
+    - name: Singularity.Valuation.finiteDimensional_residueSubfield
+      kind: theorem
+      status: proved
+      note: 'Volume III, Corollary 2.1.3 of the handbook. The residue extension of a finite extension of subfields is finite.'
+    - name: Singularity.Valuation.residueDegree_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Volume III, Corollary 2.1.3 of the handbook. The residue degree of a finite extension of subfields is finite.'
+    - name: Singularity.Valuation.ramificationIndex_mul_residueDegree_le
+      kind: theorem
+      status: proved
+      note: 'Volume III, Corollary 2.1.3 of the handbook. The fundamental inequality e f at most n for a finite extension of subfields.'
+    - name: Singularity.Valuation.ramificationIndex_mul_ramificationIndex
+      kind: theorem
+      status: proved
+      note: 'Volume III, Definition 3.2.1 of the handbook. The ramification index is multiplicative in towers.'
+    - name: Singularity.Valuation.residueDegree_mul_residueDegree
+      kind: theorem
+      status: proved
+      note: 'Volume III, Definition 3.2.1 of the handbook. The residue degree is multiplicative in towers.'
+    - name: Singularity.Valuation.defect_mul_defect
+      kind: theorem
+      status: proved
+      note: 'Volume III, Definition 3.2.1 of the handbook. The defect is multiplicative in towers.'
+    - name: Singularity.Valuation.ramificationIndex_mul_residueDegree_mul_defect
+      kind: theorem
+      status: proved
+      note: 'Volume III, Definition 3.2.1 of the handbook. The degree formula e f d = n for a finite extension of subfields.'
+    - name: Singularity.Valuation.one_le_defect
+      kind: theorem
+      status: proved
+      note: 'Volume III, Definition 3.2.1 of the handbook. The defect of a finite extension of subfields is at least 1.'
+    - name: Singularity.Valuation.defect_eq_one_iff
+      kind: theorem
+      status: proved
+      note: 'Volume III, Definition 3.2.1 of the handbook. The defect of a finite extension of subfields is 1 if and only if n = e f.'
+    - name: Singularity.Valuation.defect_self
+      kind: theorem
+      status: proved
+      note: 'Volume III, Definition 3.2.1 of the handbook. The trivial extension has defect 1.'
+    - name: Singularity.Valuation.isDefectlessIn_iff
+      kind: theorem
+      status: proved
+      note: 'Volume V, Section 1.3 and Volume III, Definition 3.2.1 of the handbook. A subfield is defectless in the sense of UnionLevels.IsDefectlessIn if and only if each finite extension has defect 1.'
     - name: Singularity.ContinuousFamily.IsLimitKeyPolynomial.muDvd_iff_of_forall_eq
       kind: theorem
       status: proved
