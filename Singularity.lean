@@ -399,6 +399,7 @@ import Singularity.Alteration.CrossRatio
 import Singularity.Alteration.InseparableQuotient
 import Singularity.Algebra.Hypersurface
 import Singularity.Algebra.GluingRegular
+import Singularity.Algebra.T6DimensionFormula
 import Singularity.Algebra.Frobenius
 import Singularity.Algebra.FlatLocal
 import Singularity.Algebra.ArtinRees
