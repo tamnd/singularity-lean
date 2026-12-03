@@ -14003,8 +14003,8 @@ status:
       note: 'Volume IX, Theorem 5.3.8 of the handbook, with Theorem 5.3.7, over the union base of G prime, for Target T2. If the distance of the coordinate to the base is a value of the base, then a representative is strictly linearly dominant at it. Proved as T2DominanceAtValue.dominanceAtValue_holds.'
     - name: Singularity.T2DefectStep.CaseOneDichotomy
       kind: statement
-      status: open
-      note: 'Volume IX, Theorem 5.3.8 of the handbook, the reduction, the components and Case 1 with Theorem 5.3.7, off the values, over the union base of G prime, for Target T2. Some representative has the dominant index 1 or the distance at least 0, in point form. Not proved.'
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, the reduction, the components and Case 1 with Theorem 5.3.7, off the values, over the union base of G prime, for Target T2. Some representative has the dominant index 1 or the distance at least 0, in point form. Proved by T2CaseOneIrrational.caseOneDichotomy_holds.'
     - name: Singularity.T2DefectStep.CaseTwoOffValue
       kind: statement
       status: proved
@@ -14067,12 +14067,12 @@ status:
       note: 'Part of the work on Target T1, Volume IX, Theorem 4.4.4 of the handbook, Case 1. FrobeniusDescentRational and TieRational give T1CaseOne.CaseOneRational. The two hypotheses are not proved, and Target T1 is not proved.'
     - name: Singularity.T2CaseOneRational.UnionCaseOneIrrational
       kind: statement
-      status: open
-      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 1, for lambda not in QG prime, over the union base, for Target T2. A named hypothesis. It is not proved.'
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 1, for lambda not in QG prime, over the union base, for Target T2. Proved by T2CaseOneIrrational.unionCaseOneIrrational_holds.'
     - name: Singularity.T2CaseOneRational.UnionCaseOneRational
       kind: statement
-      status: open
-      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 1 with Theorem 5.3.7, for lambda in QG prime and not in G prime, over the union base, for Target T2, in the limit form. A named hypothesis. unionCaseOneRational_of_frobeniusDescent reduces it to two named hypotheses.'
+      status: proved
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, Case 1 with Theorem 5.3.7, for lambda in QG prime and not in G prime, over the union base, for Target T2, in the limit form. Proved by T2RadicalBase.unionCaseOneRational_of_tie with T2TameRootChange.unionTieRational_holds.'
     - name: Singularity.T2CaseOneRational.caseOneDichotomy_of_unionCases
       kind: theorem
       status: proved
@@ -14232,11 +14232,11 @@ status:
     - name: Singularity.T2Dominance.dominanceOffValue_of_caseOne
       kind: theorem
       status: proved
-      note: 'Volume IX, Theorem 5.3.8 of the handbook, off the values, for Target T2. CaseOneDichotomy gives DominanceOffValue. CaseOneDichotomy is not proved.'
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, off the values, for Target T2. CaseOneDichotomy gives DominanceOffValue. CaseOneDichotomy is proved as T2CaseOneIrrational.caseOneDichotomy_holds.'
     - name: Singularity.T2Dominance.defectStep_of_caseOne_of_dominanceAtValue
       kind: theorem
       status: proved
-      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. DominanceAtValue and CaseOneDichotomy give the hypothesis T2Assembly.DefectStep. DominanceAtValue is proved as T2DominanceAtValue.dominanceAtValue_holds. CaseOneDichotomy is not proved, and Target T2 is not proved.'
+      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. DominanceAtValue and CaseOneDichotomy give the hypothesis T2Assembly.DefectStep. DominanceAtValue is proved as T2DominanceAtValue.dominanceAtValue_holds. CaseOneDichotomy is proved as T2CaseOneIrrational.caseOneDichotomy_holds. Target T2 is not proved.'
     - name: Singularity.T2DominanceAtValue.exists_isLinearlyDominant_of_roots
       kind: theorem
       status: proved
@@ -14272,7 +14272,7 @@ status:
     - name: Singularity.T2DominanceAtValue.defectStep_of_caseOne
       kind: theorem
       status: proved
-      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. CaseOneDichotomy gives the hypothesis T2Assembly.DefectStep. CaseOneDichotomy is not proved, and Target T2 is not proved.'
+      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. CaseOneDichotomy gives the hypothesis T2Assembly.DefectStep. CaseOneDichotomy is proved as T2CaseOneIrrational.caseOneDichotomy_holds, so DefectStep holds (T2CaseOneIrrational.defectStep_holds). Target T2 is not proved.'
     - name: Singularity.T1CaseOneOddDominant.CutValueConstant
       kind: statement
       status: proved
@@ -14321,6 +14321,66 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the proof of Target T1. For a prime p, CutValueConstant, RadicalComponentDistance, CutTaylorBound and CaseOneRational give LocalUniformizationDefectOneFinitelyGenerated p r. This is not a proof of Target T1: the four hypotheses are not proved.'
+    - name: Singularity.T2CaseOneIrrational.UnionCutValueConstant
+      kind: statement
+      status: proved
+      note: 'Volume IX, Corollary 4.2.24 of the handbook in cut form, over the union base B of G prime, for Target T2. In the irrational case, the value of each nonzero polynomial G in B[X] is constant and nonzero near theta_0. This is T1CaseOneOddDominant.CutValueConstant with the union base in the place of k(z)^h. Proved for a prime p by T2CaseOneIrrational.unionCutValueConstant_holds.'
+    - name: Singularity.T2CaseOneIrrational.UnionRadicalComponentDistance
+      kind: statement
+      status: proved
+      note: 'Volume IX, Lemmas A3.15 and A3.16 with Corollary 4.3.11 (1) of the handbook, over the union base B of G prime, for Target T2, with y_i^(p^n) = psi(g_i) and K_E = B(y). This is T1CaseOneOddDominant.RadicalComponentDistance with the union base in the place of k(z)^h. Proved by T2CaseOneIrrational.unionRadicalComponentDistance_holds.'
+    - name: Singularity.T2CaseOneIrrational.UnionCutTaylorBound
+      kind: statement
+      status: proved
+      note: 'Volume IX, Lemma 4.2.26 of the handbook, the lower half, in cut form, over the union base B of G prime, for Target T2, with y_i^(p^n) = psi(g_i) and K_E = B(y). This is T1CaseOneOddDominant.CutTaylorBound with the union base in the place of k(z)^h. Proved for a prime p by T2CaseOneIrrational.unionCutTaylorBound_holds.'
+    - name: Singularity.T2CaseOneIrrational.aeval_hasseDeriv_mul_pow_lt_of_isCutLinearlyDominant
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2, over a general field. If M(f) = {1} in the cut form, then f_1(t) is not 0, and for each j >= 2 some a in K has w(f_j(t)) w(t - a)^(j - 1) < w(f_1(t)).'
+    - name: Singularity.T2CaseOneIrrational.exists_isCutLinearlyDominant_of_roots
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2, Volume IX, Theorem 4.4.4 of the handbook, the proof, Case 1, for lambda not in QGamma, over a general base B with a graded p-basis and an algebraically maximal radical base K_E = B(y). With a good centre for g_0 and the inputs hcomp and hadm over K_E, some c in L and f in B[X] have f(theta_0) = wp(theta - c) and M(f) = {1} in the cut form.'
+    - name: Singularity.T2CaseOneIrrational.le_sup_adjoin_of_gradedPBasis
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2, over general fields B <= E. If the monomials z^a with a in (Fin p)^r are a graded p-basis of B, y_i^(p^n) = z_i with y_i in E, and e^(p^n) is in B for each e in E, then E <= B(y).'
+    - name: Singularity.T2CaseOneIrrational.unionBase_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2. If psi prime(u)^(p^n) = psi(u), then the union base of psi prime is B(psi prime(g)), with B the union base of psi.'
+    - name: Singularity.T2CaseOneIrrational.unionCaseOneIrrational_of_cutValueConstant
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2, Volume IX, Theorem 5.3.8 of the handbook, Case 1, for lambda not in QG prime. UnionCutValueConstant, UnionRadicalComponentDistance and UnionCutTaylorBound give T2CaseOneRational.UnionCaseOneIrrational.'
+    - name: Singularity.T2CaseOneIrrational.exists_radicalComponent_sub_lt_of_roots
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2, Volume IX, Lemmas A3.15 and A3.16 of the handbook, over a general base B with a graded p-basis, roots y_i^(p^n) = u_i and K_E = B(y). If the values w(c y^a) separate the exponents a, then each component C_a with a nonzero has some w(C_a(theta_0) - e) with e in K_E less than rho.'
+    - name: Singularity.T2CaseOneIrrational.unionCutValueConstant_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2. For a prime p, UnionCutValueConstant p r holds. The union base is algebraically maximal, and the Kaplansky result of T1CutTranscendental applies.'
+    - name: Singularity.T2CaseOneIrrational.unionCutTaylorBound_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2. For a prime p, UnionCutTaylorBound p r holds. The p^n-th powers of K_E lie in the union base, which is algebraically maximal.'
+    - name: Singularity.T2CaseOneIrrational.unionRadicalComponentDistance_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2. UnionRadicalComponentDistance p r holds. K_E is the union base of the roots psi prime, and the radical grading of K_E is a value grading.'
+    - name: Singularity.T2CaseOneIrrational.unionCaseOneIrrational_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2, Volume IX, Theorem 5.3.8 of the handbook, Case 1, for lambda not in QG prime. T2CaseOneRational.UnionCaseOneIrrational p r holds.'
+    - name: Singularity.T2CaseOneIrrational.caseOneDichotomy_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2, Volume IX, Theorem 5.3.8 of the handbook, Case 1. T2DefectStep.CaseOneDichotomy p r holds, from unionCaseOneIrrational_holds and the rational case.'
+    - name: Singularity.T2CaseOneIrrational.defectStep_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T2, Volume IX, Proposition 5.4.9 of the handbook. The hypothesis T2Assembly.DefectStep p r holds. The other hypotheses of T2Hypotheses are not proved here, and Target T2 is not proved.'
     - name: Singularity.T2RadicalBase.isValueGrading_comap
       kind: theorem
       status: proved

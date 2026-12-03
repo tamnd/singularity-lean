@@ -547,6 +547,7 @@ import Singularity.Valuation.T1CaseOneOddDominant
 import Singularity.Valuation.T1CutTranscendental
 import Singularity.Valuation.T2Dominance
 import Singularity.Valuation.T2DominanceAtValue
+import Singularity.Valuation.T2CaseOneIrrational
 import Singularity.Valuation.T2RadicalBase
 import Singularity.Valuation.T1RationalFrobenius
 import Singularity.Valuation.T2TieRational
