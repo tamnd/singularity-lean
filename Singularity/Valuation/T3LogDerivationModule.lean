@@ -56,6 +56,8 @@ namespace T3LogDerivationModule
 
 open Submodule
 
+open scoped Pointwise
+
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
 section Defs
@@ -116,8 +118,6 @@ end LogDer
 
 variable (R : Subalgebra k K) (D : Derivation k K K)
 
-theorem smul_def' (r : R) (v : K) : r • v = (r : K) * v := rfl
-
 /-- For a Laurent monomial `u` in `ρ`, the quotient `D u / u` is in `Λ_D`. -/
 theorem logDer_mem_logLambda {κ : Type*} (ρ : κ → Kˣ) {u : Kˣ}
     (hu : u ∈ Subgroup.closure (Set.range ρ)) : D u / (u : K) ∈ logLambda R D ρ :=
@@ -129,7 +129,11 @@ theorem apply_mem_logLambda {κ : Type*} (ρ : κ → Kˣ) {u : Kˣ}
     (hu : u ∈ Subgroup.closure (Set.range ρ)) (huR : (u : K) ∈ R) :
     D u ∈ logLambda R D ρ := by
   have h := (logLambda R D ρ).smul_mem ⟨u, huR⟩ (logDer_mem_logLambda R D ρ hu)
-  rwa [smul_def', mul_div_cancel₀ _ u.ne_zero] at h
+  have e : (⟨u, huR⟩ : R) • (D u / (u : K)) = D u := by
+    have := u.ne_zero
+    change (u : K) * (D u / (u : K)) = D u
+    field_simp
+  rwa [e] at h
 
 /-- `Λ_D = 0` if and only if `D` kills each `ρ l`. -/
 theorem logLambda_eq_bot_iff {κ : Type*} (ρ : κ → Kˣ) :
@@ -140,6 +144,7 @@ theorem logLambda_eq_bot_iff {κ : Type*} (ρ : κ → Kˣ) :
     have := h _ ⟨l, rfl⟩
     rwa [div_eq_zero_iff, or_iff_left (ρ l).ne_zero] at this
   · rintro h _ ⟨l, rfl⟩
+    show D (ρ l : K) / (ρ l : K) = 0
     rw [h l, zero_div]
 
 /-! ### Lemma 6.7.3, part 2 -/
@@ -184,7 +189,11 @@ theorem apply_mem_logModule {ι : Type*} (x : ι → R) (hx : ∀ j, (x j : K) �
   · exact subset_span ⟨none, rfl⟩
   · have h := (logModule R D (fun j => (x j : K)) t).smul_mem (x j)
       (subset_span ⟨some j, rfl⟩)
-    rwa [smul_def', logGen, Option.elim_some, mul_div_cancel₀ _ (hx j)] at h
+    have e : x j • logGen D (fun j => (x j : K)) t (some j) = D (x j) := by
+      have := hx j
+      change (x j : K) * (D (x j) / (x j : K)) = D (x j)
+      field_simp
+    rwa [e] at h
 
 /-! ### Lemma 6.7.3, parts 4 and 5 -/
 
@@ -198,7 +207,8 @@ theorem logGen_smul {ι : Type*} (f : K) (x : ι → K) (t : K) :
 /-- **Lemma 6.7.3, part 4.** `J_R(f D) = f J_R(D)`. -/
 theorem logModule_smul {ι : Type*} (f : K) (x : ι → K) (t : K) :
     logModule R (f • D) x t = f • logModule R D x t := by
-  rw [logModule, logModule, logGen_smul, ← span_smul, Set.range_smul]
+  rw [logModule, logModule, logGen_smul, ← span_smul,
+    show f • logGen D x t = fun o => f • logGen D x t o from rfl, Set.range_smul]
 
 /-- `Λ_{f D} = f Λ_D`. -/
 theorem logLambda_smul {κ : Type*} (f : K) (ρ : κ → Kˣ) :
@@ -221,18 +231,24 @@ theorem exists_span_range_eq_span_singleton [IsLocalRing R] {ι : Type*} [Finite
   · obtain ⟨i⟩ := ‹Nonempty ι›
     refine ⟨i, ?_⟩
     rw [hg, ← ha i, hg0, smul_zero]
-  obtain ⟨c, hc⟩ := (mem_span_range_iff_exists_fun R).mp
-    (hg ▸ mem_span_singleton_self g : g ∈ span R (Set.range v))
+  have hgm : g ∈ span R (Set.range v) := by
+    rw [hg]
+    exact mem_span_singleton_self g
+  obtain ⟨c, hc⟩ := (mem_span_range_iff_exists_fun R).mp hgm
   have hsum : ∑ i, c i * a i = 1 := by
-    have h1 : (∑ i, c i * a i) • g = (1 : R) • g := by
-      rw [one_smul, Finset.sum_smul, ← hc]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [mul_smul, ha]
-    rw [smul_def', smul_def'] at h1
-    exact Subtype.ext (mul_right_cancel₀ hg0 h1)
+    have h1 : (∑ i, c i * a i) • g = g := by
+      calc (∑ i, c i * a i) • g = ∑ i, c i • v i := by
+            rw [Finset.sum_smul]
+            refine Finset.sum_congr rfl fun i _ => ?_
+            rw [mul_smul, ha]
+        _ = g := hc
+    have h2 : ((∑ i, c i * a i : R) : K) * g = 1 * g := by
+      rw [one_mul]
+      exact h1
+    exact Subtype.ext (by simpa using mul_right_cancel₀ hg0 h2)
   have hunit : ∃ i, IsUnit (c i * a i) := by
     by_contra h
-    push_neg at h
+    rw [not_exists] at h
     have hm : ∑ i, c i * a i ∈ IsLocalRing.maximalIdeal R :=
       Ideal.sum_mem _ fun i _ => (IsLocalRing.mem_maximalIdeal _).mpr (h i)
     rw [hsum] at hm
@@ -253,9 +269,10 @@ theorem span_range_eq_span_singleton_of_total {ι : Type*} [Finite ι] [Nonempty
     | empty => exact absurd hs Finset.not_nonempty_empty
     | insert a s ha ih =>
       rcases s.eq_empty_or_nonempty with rfl | hne
-      · exact ⟨a, by simp, fun i hi => by
-          rw [Finset.mem_singleton.mp (by simpa using hi)]
-          exact mem_span_singleton_self _⟩
+      · refine ⟨a, Finset.mem_insert_self a ∅, fun i hi => ?_⟩
+        have hia : i = a := by simpa using hi
+        rw [hia]
+        exact mem_span_singleton_self _
       obtain ⟨j, hj, hjs⟩ := ih hne
       rcases hv a j with h | h
       · refine ⟨j, Finset.mem_insert_of_mem hj, fun i hi => ?_⟩
@@ -283,7 +300,7 @@ theorem logModule_eq_span_sup_logLambda {ι κ : Type*} (x : ι → Kˣ) (t : K)
     logModule R D (fun j => (x j : K)) t = span R {D t} ⊔ logLambda R D ρ := by
   set J := logModule R D (fun j => (x j : K)) t
   apply le_antisymm
-  · rw [logModule, span_le]
+  · refine span_le.mpr ?_
     rintro _ ⟨o, rfl⟩
     cases o with
     | none => exact mem_sup_left (mem_span_singleton_self _)
@@ -294,12 +311,14 @@ theorem logModule_eq_span_sup_logLambda {ι κ : Type*} (x : ι → Kˣ) (t : K)
     obtain ⟨w, hw, v, hvR, hviR, hl⟩ := hii l
     have hsplit : D (ρ l) / (ρ l : K) = D w / (w : K) + D v / (v : K) := by
       rw [← toAdd_logDer, hl, map_mul, toAdd_mul, toAdd_logDer, toAdd_logDer]
-    rw [SetLike.mem_coe, hsplit]
+    show D (ρ l : K) / (ρ l : K) ∈ J
+    rw [hsplit]
     refine add_mem ?_ ?_
     · exact logDer_mem_of_mem_closure D x J.toAddSubgroup
         (fun j => subset_span ⟨some j, rfl⟩) hw
-    · have h := J.smul_mem ⟨_, hviR⟩ (hDR ⟨v, hvR⟩)
-      rwa [smul_def', Units.val_inv_eq_inv_val, inv_mul_eq_div] at h
+    · rw [Units.val_inv_eq_inv_val] at hviR
+      have h : (v : K)⁻¹ * D v ∈ J := J.smul_mem (⟨(v : K)⁻¹, hviR⟩ : R) (hDR ⟨v, hvR⟩)
+      rwa [inv_mul_eq_div] at h
 
 /-- **Lemma A11.4, first claim.** If `t` is a constant of `k` plus a `k`-combination of Laurent monomials in `ρ` that lie in `R`, then `D t ∈ Λ_D`. -/
 theorem apply_mem_logLambda_of_mem_span {κ : Type*} (ρ : κ → Kˣ) (t : K) (c : k)
@@ -308,18 +327,13 @@ theorem apply_mem_logLambda_of_mem_span {κ : Type*} (ρ : κ → Kˣ) (t : K) (
     D t ∈ logLambda R D ρ := by
   have hD : D t = D (t - algebraMap k K c) := by
     rw [D.map_sub, D.map_algebraMap, sub_zero]
-  rw [hD]
-  induction ht using Submodule.span_induction with
-  | mem μ hμ =>
-    obtain ⟨hμR, u, hu, rfl⟩ := hμ
+  have key : span k {μ : K | μ ∈ R ∧ ∃ u ∈ Subgroup.closure (Set.range ρ), (u : K) = μ} ≤
+      ((logLambda R D ρ).restrictScalars k).comap (D : K →ₗ[k] K) := by
+    rw [span_le]
+    rintro μ ⟨hμR, u, hu, rfl⟩
     exact apply_mem_logLambda R D ρ hu hμR
-  | zero => simp
-  | add a b _ _ ha hb =>
-    rw [D.map_add]
-    exact add_mem ha hb
-  | smul a b _ hb =>
-    rw [D.map_smul]
-    exact (logLambda R D ρ).smul_of_tower_mem a hb
+  rw [hD]
+  exact key ht
 
 /-- **Lemma A11.4.** Under the hypotheses of Lemma A9.6, if `t` is a constant of `k` plus a `k`-combination of Laurent monomials in `ρ` that lie in `R`, then `J_R(D) = Λ_D`. -/
 theorem logModule_eq_logLambda {ι κ : Type*} (x : ι → Kˣ) (t : K) (ρ : κ → Kˣ) (c : k)
@@ -340,14 +354,14 @@ theorem logModule_eq_logLambda {ι κ : Type*} (x : ι → Kˣ) (t : K) (ρ : κ
 def kerField : IntermediateField k K where
   carrier := {a | D a = 0}
   mul_mem' {a b} ha hb := by
-    simp only [Set.mem_setOf_eq] at ha hb ⊢
+    simp only [Set.mem_ofPred_eq] at ha hb ⊢
     rw [D.leibniz, ha, hb, smul_zero, smul_zero, add_zero]
   add_mem' {a b} ha hb := by
-    simp only [Set.mem_setOf_eq] at ha hb ⊢
+    simp only [Set.mem_ofPred_eq] at ha hb ⊢
     rw [D.map_add, ha, hb, add_zero]
   algebraMap_mem' c := D.map_algebraMap c
   inv_mem' a ha := by
-    simp only [Set.mem_setOf_eq] at ha ⊢
+    simp only [Set.mem_ofPred_eq] at ha ⊢
     rw [D.leibniz_inv, ha, smul_zero]
 
 /-- A `k`-derivation that kills the `X j` kills the field `k(X)`. -/
