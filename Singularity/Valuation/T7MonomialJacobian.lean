@@ -75,7 +75,7 @@ def HasMonomialLogJacobian (p : ℕ) {R : Type*} [CommRing R] [IsLocalRing R] (f
       ∃ (Δ : Finset (Fin m)) (α : Fin m → ℕ),
         derivLogJacobian D x Δ f = Ideal.span {∏ i ∈ Δ, x i ^ α i}
 
-/-- **The monomial Jacobian statement `MJ(F, ν)`** (Volume 9, Definition 2.8.12 of the handbook, Definition 11.6.1 of the textbook). Let `V` be a valuation subring of the field `F` over `k`. Let `M` be an intermediate field of `F/k` with `[F : M] < ∞`, let `A ⊆ V ∩ M` be an affine model of `M/k` whose local ring `T_A` at the center of `V ∩ M` is regular, and let `f ∈ A` not be a `p`-th power in `M`. Then there is an affine model `A'` of `M/k` with `A ⊆ A' ⊆ V ∩ M` whose local ring `T_{A'}` at the center is regular, such that the log Jacobian ideal of `f` in `T_{A'}` is a monomial (`Singularity.HasMonomialLogJacobian`).
+/-- **The monomial Jacobian statement `MJ(F, ν)`** (Volume 9, Definition 2.8.12 of the handbook, Definition 11.6.1 of the textbook). Let `V` be a valuation subring of the field `F` over `k`. Let `M` be a field with `k ⊆ M ⊆ F` and `[F : M] < ∞`, let `A ⊆ V ∩ M` be an affine model of `M/k` whose local ring `T_A` at the center of `V ∩ M` is regular, and let `f ∈ A` not be a `p`-th power in `M`. Then there is an affine model `A'` of `M/k` with `A ⊆ A' ⊆ V ∩ M` whose local ring `T_{A'}` at the center is regular, such that the log Jacobian ideal of `f` in `T_{A'}` is a monomial (`Singularity.HasMonomialLogJacobian`).
 
 This is a definition of a proposition, not an axiom. -/
 def MonomialJacobian (p : ℕ) (k : Type v) [Field k] {F : Type u} [Field F] [Algebra k F]
