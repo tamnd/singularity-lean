@@ -140,7 +140,7 @@ import Singularity.Bridge.FormalConjectures
 import Singularity.Invariant.Order
 import Singularity.Invariant.MonomialPart
 import Singularity.Invariant.MonomialPartFamily
-import Singularity.Invariant.PurelyInseparableOrder
+import Singularity.Threefold.Moh
 import Singularity.Invariant.ClassicalCoefficientIdeal
 import Singularity.Invariant.OrderAlong
 import Singularity.Invariant.Newton
@@ -153,7 +153,6 @@ import Singularity.Invariant.DerivTransformChart
 import Singularity.Invariant.CenterChartDeriv
 import Singularity.Invariant.Directrix
 import Singularity.Threefold.Polyhedron
-import Singularity.Invariant.MohBound
 import Singularity.Invariant.RigidLayer
 import Singularity.Invariant.LogJacobian
 import Singularity.Invariant.FrobeniusNewton
@@ -279,20 +278,12 @@ import Singularity.Valuation.KeyPolynomial
 import Singularity.Valuation.MixedRadixValue
 import Singularity.Valuation.MixedRadixBasis
 import Singularity.Valuation.LocalUniformizationCurves
-import Singularity.Valuation.LocalUniformizationDivisorial
+import Singularity.Valuation.Uniformization
 import Singularity.Valuation.LatticeLemma
 import Singularity.Valuation.LatticeLemmaOrdered
 import Singularity.Valuation.LocalUniformizationMonomial
-import Singularity.Valuation.MonomialGroundField
-import Singularity.Valuation.PerronStep
-import Singularity.Valuation.PerronAlgorithm
-import Singularity.Valuation.PerronCoordinates
-import Singularity.Valuation.PerronMatrix
-import Singularity.Valuation.UniformizationCores
-import Singularity.Valuation.PerronMonomial
 import Singularity.Valuation.MonomialValuationConstruction
 import Singularity.Valuation.LexMonomialValuation
-import Singularity.Valuation.MonomialNegativeWeights
 import Singularity.Valuation.LocalUniformizationTrdegTwo
 import Singularity.Valuation.DegreePSteps
 import Singularity.Valuation.InseparableStepEquation
@@ -326,7 +317,6 @@ import Singularity.Valuation.T1ZeroDistanceData
 import Singularity.Valuation.EtaleRegular
 import Singularity.Valuation.EtaleGenerator
 import Singularity.Valuation.EtaleGeneratorExistence
-import Singularity.Valuation.MonomialFiniteExtension
 import Singularity.Valuation.DegreePTowers
 import Singularity.Valuation.T1TowerPGroup
 import Singularity.Valuation.T1DescentGrading
@@ -475,7 +465,6 @@ import Singularity.Valuation.OpenCaseResidueAlgebraic
 import Singularity.Valuation.MonomialInseparableStepProof
 import Singularity.Valuation.FrobeniusDescentAllFields
 import Singularity.Valuation.OpenCaseNonAbhyankar
-import Singularity.Valuation.LocalUniformizationTrdegTwoHard
 import Singularity.Valuation.DefectOneFinitelyGenerated
 import Singularity.Valuation.TameCorankOne
 import Singularity.Valuation.PurelyInseparableStepStatement
@@ -558,10 +547,12 @@ import Singularity.Valuation.T1CaseOneOddDominant
 import Singularity.Valuation.T1CutTranscendental
 import Singularity.Valuation.T2Dominance
 import Singularity.Valuation.T2DominanceAtValue
+import Singularity.Valuation.T2CaseOneIrrational
 import Singularity.Valuation.T2RadicalBase
 import Singularity.Valuation.T1RationalFrobenius
 import Singularity.Valuation.T2TieRational
 import Singularity.Valuation.T2TameRootChange
+import Singularity.Valuation.T1Proof
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM

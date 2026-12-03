@@ -4,7 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Algebra.MultiplicityRegular
 import Singularity.Surface.Examples.CubicConeBlowup
-import Singularity.Valuation.UniformizationCores
+import Singularity.Valuation.Uniformization.Cores
 
 /-!
 # The lengths in the blowup of a point of a curve

@@ -4,7 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.Algebra.MvPolynomial.Eval
-import Singularity.Valuation.PerronAlgorithm
+import Singularity.Valuation.Uniformization.PerronAlgorithm
 
 /-!
 # Monomialization of a polynomial by the Perron algorithm

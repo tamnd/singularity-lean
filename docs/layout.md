@@ -23,11 +23,14 @@ The script `scripts/layout.py` checks the rules 1 to 3. The CI job "style, scan 
 | `Singularity/Curves` | Curves: normalization and resolution in dimension 1 | Volume 1 | S2 |
 | `Singularity/Algebra` | Commutative algebra: regular rings, Cohen structure, excellence, Frobenius, multiplicity, derivations | Volume 1 | S1 to S3 |
 | `Singularity/Scheme` | Schemes: dimension, regular locus, patching | Volume 1 | S2 and S3 |
-| `Singularity/Invariant` | The invariants of resolution: order, log-Jacobian, the characteristic polyhedron, Moh's bound | Volumes 2, 6 and 7 | S3, S6 and S7 |
+| `Singularity/Invariant` | The invariants of resolution: order, log-Jacobian, the residual order | Volumes 2, 6 and 7 | S3, S6 and S7 |
 | `Singularity/Example` | Computed examples of the handbook | Volumes 1 and 4 | S3 and S4 |
 | `Singularity/Surface` | Surfaces: blowups, the embedded resolution of curves, the theorem of Lipman, the ADE examples | Volume 4 | S4 |
 | `Singularity/Valuation` | Valuations, extensions, the Abhyankar inequality, key polynomials, local uniformization, and the research targets T1 and T2 | Volumes 3, 5 and 9 | S5, T1, T2 and S9 |
 | `Singularity/Valuation/Abhyankar` | The Abhyankar inequality and the case of equality | Volume 3, Chapter 2, and Volume 5, Chapter 2 | S5 |
+| `Singularity/Valuation/Uniformization` | Local uniformization in the classical cases: the local uniformization of Zariski in characteristic zero, the monomial valuations and the Perron algorithm | Volume 5, and two results of Volume 3 | S5 |
+| `Singularity/Threefold/Polyhedron` | The characteristic polyhedron of Hironaka and the invariants of Cossart and Piltant | Volume 6, Chapter 3 | S6 |
+| `Singularity/Threefold/Moh` | The bound of Moh and the order of the equations z^p + g | Volume 6 | S6 |
 | `Singularity/Alteration` | The theorem of de Jong | Volume 8 | S8 |
 | `Singularity/Alteration/NodeBlowup` | The node and the charts of its blowup | Volume 8, Chapter 2 | S8 |
 | `Singularity/Portfolio` | Results of the research notes that have no handbook number yet | Research notes | S7 |
@@ -45,8 +48,5 @@ The milestone issues plan these moves in their Part C. A file of a new step goes
 | `Singularity/Surface/Examples` | The blowups of the ADE singularities and of the other examples | tamnd/singularity#5 |
 | `Singularity/Valuation/Extension` | Extensions of valuations, the fundamental inequality, the decomposition and inertia fields, the henselization | tamnd/singularity#6 |
 | `Singularity/Valuation/KeyPolynomial` | Key polynomials and the MacLane-Vaquie chains | tamnd/singularity#6 |
-| `Singularity/Valuation/Uniformization` | Local uniformization in the classical cases | tamnd/singularity#6 |
 | `Singularity/Valuation/Temkin` | The inseparable local uniformization of Temkin | tamnd/singularity#6 |
 | `Singularity/Threefold/InseparableStep` | The reduction to z^p + g and the order after one blowup | tamnd/singularity#7 |
-| `Singularity/Threefold/Polyhedron` | The characteristic polyhedron and the invariants of Cossart and Piltant | tamnd/singularity#7 |
-| `Singularity/Threefold/Moh` | The bound of Moh | tamnd/singularity#7 |

@@ -37,7 +37,7 @@ of `f` along `E` is `ord G`. This is `residualOrderAlong Δ q F`.
 
 The file also defines the chart of a point blowup [HP19a, §2] as a ring map on polynomials, and
 states Moh's bound for one blowup as a proposition, `moh_bound`. The bound is proved in
-`Singularity/Invariant/MohBound.lean` (`moh_bound_holds`).
+`Singularity/Threefold/Moh/Bound.lean` (`moh_bound_holds`).
 
 ## Main definitions
 
@@ -459,7 +459,7 @@ end Equation
 
 /-! ### Moh's bound -/
 
-/-- **Moh's bound** for one blowup. It is proved in `Singularity/Invariant/MohBound.lean`
+/-- **Moh's bound** for one blowup. It is proved in `Singularity/Threefold/Moh/Bound.lean`
 (`moh_bound_holds`).
 
 Let `k` be an algebraically closed field of characteristic `p`, let `q = p^e` with `e ≥ 1`, and
