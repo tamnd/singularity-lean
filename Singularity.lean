@@ -628,6 +628,7 @@ import Singularity.Valuation.T8PrincipalPoles
 import Singularity.Valuation.T8TraceIdeal
 import Singularity.Valuation.T8RelativeNagata
 import Singularity.Valuation.T8BridgeScheme
+import Singularity.Valuation.T8BridgeProper
 import Singularity.Valuation.T8RemovalModel
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps

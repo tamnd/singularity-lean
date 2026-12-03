@@ -18215,6 +18215,26 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b (Volume 9, Theorem 12.14.14, Steps 1 to 3). K1 gives an integral regular scheme W over the scheme of a regular model, with function field K, such that F is principal in each stalk of W.'
+    - name: Singularity.T8BridgeProper.Dominates
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A valuation ring V of K dominates a ring map to K: the image is in V, and nonunits go to the maximal ideal of V.'
+    - name: Singularity.T8BridgeProper.map_genericPoint_of_isKMap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A map of integral schemes that is the identity in K on the stalks sends the generic point to the generic point.'
+    - name: Singularity.T8BridgeProper.exists_dominates_of_universallyClosed
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b (Volume 9, Proposition 12.14.11). Along a universally closed map that is the identity in K, a valuation ring that dominates the stalk at x dominates the stalk at a point over x. The proof is the valuative criterion.'
+    - name: Singularity.T8BridgeProper.range_stalkValue_eq_of_isIso
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b (Volume 9, Theorem 12.14.14). Over an open set where the map is an isomorphism, the stalks at w and at its image are the same subring of K.'
+    - name: Singularity.T8BridgeProper.exists_center_of_universallyClosed
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If the stalk at x is the local ring of a chart A at the center of V, then V dominates the stalk at a point w over x, which contains this local ring and equals it over the open set where the map is an isomorphism.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved

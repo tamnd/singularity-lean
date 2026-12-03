@@ -42,7 +42,7 @@ So K1 applied to the trace ideal sheaf gives exactly what the model form asks.
 
 The trace ideal is defined for a ring map `φ : A → K`, not only for a subalgebra of `K`. The sections of a scheme map to the function field by a germ map, not by an inclusion. The ideal on an affine open `U` that does not contain the generic point is `⊤`. Such a `U` is empty, its ring of sections is zero, and each of its ideals is `⊤`. The ideal sheaf is an `IdealSheafData` exactly: the ideals are compatible with the basic opens by fact 2.
 
-Fact 4 at the stalks asks for a map `σ` that is the identity in `K` on the stalks. A dominant map of integral schemes that is the identity on the function fields is such a map, but this file does not prove it.
+Fact 4 at the stalks asks for a map `σ` that is the identity in `K` on the stalks. A map of integral schemes that is the identity in `K` at the generic point is such a map, by `Singularity.T8BridgeScheme.isKMap_of_genericPoint`.
 
 ## References
 
