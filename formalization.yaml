@@ -3859,6 +3859,50 @@ status:
       kind: theorem
       status: proved
       note: 'Volume V, Item 1.3.3 of the handbook. Over a henselian field, an algebraic extension has exactly one valuation ring over the base.'
+    - name: Singularity.valuation_aeval_lt_one_of_forall_coeff
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. A polynomial with coefficients in the maximal ideal takes values in the maximal ideal on the valuation ring.'
+    - name: Singularity.valuation_aeval_eq_one_of_forall_approx
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Over a field with the residue field of the base, a polynomial of small degree with a unit coefficient takes a unit value at the residue generator.'
+    - name: Singularity.exists_valuation_aeval_eq_of_forall_approx
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Over a field with the residue field of the base, the value of a polynomial of small degree at the residue generator is the largest value of a coefficient.'
+    - name: Singularity.minpoly_natDegree_eq_and_valuation_derivative_eq_one
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Over a field with the residue field of the base, the minimal polynomial of the residue generator has integral coefficients and a unit derivative.'
+    - name: Singularity.exists_residue_generator
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. A lift of a primitive element of a separable residue extension, with a monic lift of its minimal polynomial.'
+    - name: Singularity.exists_generator_of_finrank_adjoin_henselizationOver_le
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. If the degree over the henselization is at most the residue degree, then a lift of a residue generator generates the extension over the henselization with a unit derivative.'
+    - name: Singularity.isSeparable_of_finrank_adjoin_henselizationOver_le
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. If the degree over the henselization is at most the residue degree and the residue extension is separable, then the extension is separable.'
+    - name: Singularity.restrict_le_inertiaField_of_finrank_adjoin_henselizationOver_le
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. If the degree over the henselization is at most the residue degree, then the extension lies in the inertia field of each finite Galois extension that contains it.'
+    - name: Singularity.isGalois_normalClosure_of_isSepClosed
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The normal closure of a finite separable extension in a separably closed field is Galois.'
+    - name: Singularity.exists_etaleGenerator_of_finrank_adjoin_henselizationOver_le
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. The etale lemma: if the degree over the henselization is at most the residue degree and the residue extension is separable, then the extension has an etale generator.'
+    - name: Singularity.hasLocalUniformization_of_finrank_adjoin_henselizationOver_le
+      kind: theorem
+      status: proved
+      note: 'Volume V, Item 1.3.3 of the handbook. Under the hypotheses of the etale lemma, local uniformization goes up from the base to the extension.'
     - name: Singularity.ContinuousFamily.IsLimitKeyPolynomial.muDvd_iff_of_forall_eq
       kind: theorem
       status: proved
