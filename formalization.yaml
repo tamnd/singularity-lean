@@ -17171,6 +17171,50 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b. For two charts A and B of a model, the overlap of A with B is open in Spec A.'
+    - name: Singularity.T8ModelSchemeGlue.stalkEquiv
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The stalk of Spec A at a prime P is isomorphic to the local ring A_P in K.'
+    - name: Singularity.T8ModelSchemeGlue.stalkEquiv_stalkMap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Let A be contained in C. Under the maps to K, the stalk map of Spec C to Spec A at a prime R of C is the inclusion of A_P in C_R, where P is the contraction of R.'
+    - name: Singularity.T8ModelSchemeGlue.isIso_stalkMap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Let A be contained in C and let R be a prime in the overlap of C with A. Then the stalk map of Spec C to Spec A at R is an isomorphism.'
+    - name: Singularity.T8ModelSchemeGlue.isOpenImmersion_ι_comp
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Let A be contained in C, with A and C finitely generated over k. On an open set of Spec C inside the overlap of C with A, the map to Spec A is an open immersion.'
+    - name: Singularity.T8ModelSchemeGlue.image_under_overlap_inter
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Let A be contained in C and C be contained in the join of A and B. Then the contraction to A maps the overlap of C with A and with B onto the overlap of A with B.'
+    - name: Singularity.T8ModelSchemeGlue.overlapOpens
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The overlap of A with B as an open set of Spec A, for charts A and B finitely generated over k.'
+    - name: Singularity.T8ModelSchemeGlue.overlapIso
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The overlap of A with B and the overlap of B with A are isomorphic as schemes. The isomorphism goes through an open set of the spectrum of the join of A and B.'
+    - name: Singularity.T8ModelSchemeGlue.overlapIso_hom_ι
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The isomorphism of the overlaps, followed by the inclusion into Spec B, factors through the spectrum of the join of A and B.'
+    - name: Singularity.T8ModelSchemeGlue.overlapIso_hom_apply
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. On points, the isomorphism of the overlaps is the map that sends P to its contraction Q to B, with A_P = B_Q.'
+    - name: Singularity.T8ModelSchemeGlue.overlapIso_stalkMap_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. On stalks, the isomorphism of the overlaps is the identity of A_P = B_Q in K.'
+    - name: Singularity.T8ModelSchemeGlue.overlapIso_self_hom
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The isomorphism of the overlap of A with itself is the identity.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
