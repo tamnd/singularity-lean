@@ -13662,6 +13662,42 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.5 (Theorem 6.11.5) of the handbook, with the condition Kc ^ 2 * (Kc * eta) ^ (p - 1) < 1 in place of v(delta i) > C i. An automorphism over a perfect field k that maps zeta i to zeta i + delta i, keeps the values, moves each g by at most Kc * eta * v(g), and is a homeomorphism."
+    - name: Singularity.T3RationalComplete.pspan
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.10 (Lemma 6.11.9) of the handbook. The span over K^p of the p-monomials of a finite family with the support in a set s of indices. It is closed under products and contains K^p(w i : i in s)."
+    - name: Singularity.T3RationalComplete.finrank_adjoin_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 2 (Lemma 6.11.9, part 2), of the handbook. For a field E between K^p and K and x not in E, the degree [E(x) : E] is p."
+    - name: Singularity.T3RationalComplete.IsPBasisFamily.exists_not_mem_adjoin
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 2 (Lemma 6.11.9, part 2), of the handbook. If g is not in K^p, then g is not in M_j = K^p(zeta_i : i /= j) for some j."
+    - name: Singularity.T3RationalComplete.IsPBasisFamily.update
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 2 (Lemma 6.11.9, part 2), of the handbook. If g is not in M_j, then the family with zeta j replaced by g is a p-basis."
+    - name: Singularity.T3RationalComplete.isPBasisFamily_of_dense
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 1 (Lemma 6.11.9, part 1), and Corollary 7.4.7 (Corollary 6.11.6), the first claim, of the handbook. In a complete field of rank one with [K : K^p] = p ^ n, a family of n elements zeta with k(zeta) dense is a p-basis."
+    - name: Singularity.IsRationalCoordinateSystem.isPBasisFamily
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 1 (Lemma 6.11.9, part 1), of the handbook. A rational coordinate system of a complete field of rank one in the analytic regime is a p-basis."
+    - name: Singularity.T3RationalComplete.exists_algEquiv_apply_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 3 (Lemma 6.11.9, part 3), of the handbook, the automorphism. For g not in M_j, each g' close enough to g is phi(g) for an automorphism phi over k that keeps the values, and g' is not in K^p."
+    - name: Singularity.T3RationalComplete.exists_mem_algEquiv_apply_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 4 (Lemma 6.11.9, part 4), of the handbook, for a complete field. For a dense subfield R, some g_0 in R with v(g_0) = v(g) and g_0 not in K^p is phi(g) for an automorphism phi over k that keeps the values."
+    - name: Singularity.T3RationalComplete.exists_dense_algEquiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.4.7 (Corollary 6.11.6) of the handbook, for a complete field, without the last step HR(F). For a dense subfield R there are zeta'_i in R with v(zeta'_i) = v(zeta_i) and k(zeta') dense, and an automorphism over k that keeps the values maps zeta to zeta'."
     - name: Singularity.WeakPatching
       kind: definition
       status: proved

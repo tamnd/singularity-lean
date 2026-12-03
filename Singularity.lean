@@ -464,6 +464,7 @@ import Singularity.Valuation.T3CompletionDegree
 import Singularity.Valuation.T3CompletionPBasis
 import Singularity.Valuation.T3InseparableBase
 import Singularity.Valuation.T3RationalComplete
+import Singularity.Valuation.T3RationalExchange
 import Singularity.Valuation.T3StepCriterion
 import Singularity.Valuation.T3StepRankOneDerivation
 import Singularity.Valuation.T3StepRankOneNormalForm
