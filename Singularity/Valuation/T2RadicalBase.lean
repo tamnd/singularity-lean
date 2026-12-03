@@ -4,11 +4,12 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T2DominanceAtValue
 import Singularity.Valuation.T2CaseOneRational
+import Singularity.Valuation.T1CaseOneOddDominant
 
 /-!
 # The Frobenius reduction over the radical base off the values
 
-This file is part of the Lean work on Target T2 (issue #580) and Target T1 (issue #509) of the milestone S10. It proves the named hypothesis `Singularity.T2CaseOneRational.UnionFrobeniusDescentRational p r` of `Singularity/Valuation/T2CaseOneRational.lean`. This is the Frobenius reduction over the radical base `K_E` at a good centre (Volume 9, Definition 4.3.10 and Corollary 4.3.11 (1) to (5) of the handbook) in the rational case of Case 1, where the distance `λ = w(ϖ)` need not be a value of the base. With `Singularity.T2CaseOneRational.unionCaseOneRational_of_frobeniusDescent`, the tie theorem in its top form (`UnionTieRational p r`) alone gives `UnionCaseOneRational p r`.
+This file is part of the Lean work on Target T2 (issue #580) and Target T1 (issue #509) of the milestone S10. It proves the named hypothesis `Singularity.T2CaseOneRational.UnionFrobeniusDescentRational p r` of `Singularity/Valuation/T2CaseOneRational.lean`, and the named hypothesis `Singularity.T1CaseOneOddDominant.RadicalComponentDistance p r` of `Singularity/Valuation/T1CaseOneOddDominant.lean`. This is the Frobenius reduction over the radical base `K_E` at a good centre (Volume 9, Definition 4.3.10 and Corollary 4.3.11 (1) to (5) of the handbook) in the rational case of Case 1, where the distance `λ = w(ϖ)` need not be a value of the base. With `Singularity.T2CaseOneRational.unionCaseOneRational_of_frobeniusDescent`, the tie theorem in its top form (`UnionTieRational p r`) alone gives `UnionCaseOneRational p r`.
 
 ## The setting
 
@@ -22,6 +23,8 @@ Let `B` be the base, let `θ₀` be a coordinate of `L` over `B`, and let `L(θ)
 * `Singularity.T2RadicalBase.exists_isFrobeniusDescent_of_root`: the same result over the union base of `ψ`, with the union base of `ψ'(u) = ψ(u) ^ (1 / p ^ n)` as the field of roots.
 * `Singularity.T2RadicalBase.unionFrobeniusDescentRational_holds`: the hypothesis `UnionFrobeniusDescentRational p r` holds.
 * `Singularity.T2RadicalBase.unionCaseOneRational_of_tie`: `UnionTieRational p r` implies `UnionCaseOneRational p r`.
+* `Singularity.T2RadicalBase.exists_radicalComponent_sub_lt`: the distance of a component over `K_E = B(y)` in the setting of Target T1 (Lemmas A3.15 and A3.16 with Corollary 4.3.11 (1) and (5)).
+* `Singularity.T2RadicalBase.radicalComponentDistance_holds`: the hypothesis `Singularity.T1CaseOneOddDominant.RadicalComponentDistance p r` of Target T1 holds.
 
 ## The proof
 
@@ -38,6 +41,7 @@ None of these steps needs `ℓ` in the value group of the base. The pseudo Cauch
 ## What is not proved
 
 * `UnionTieRational p r` is not proved here. It is Theorem 5.3.7 of the handbook (the tie theorem in the rational case off the values, in its top form). So `UnionCaseOneRational p r` and `Singularity.T2DefectStep.CaseOneDichotomy p r` stay open.
+* The hypotheses `CutValueConstant` and `CutTaylorBound` of `Singularity/Valuation/T1CaseOneOddDominant.lean` are not proved here.
 * `Singularity.T2CaseOneRational.FrobeniusDescentRational p r` for Target T1 is not proved here. The same proof applies with the field of roots `B(y)` of Target T1 in place of the union base of `ψ'`.
 * Target T1 and Target T2 of the milestone S10 are not proved. Local uniformization in characteristic `p` in dimension 4 or more is open. This file does not prove it.
 
@@ -554,5 +558,202 @@ theorem unionCaseOneRational_of_tie {p r : ℕ} (hT : T2CaseOneRational.UnionTie
     (unionFrobeniusDescentRational_holds p r) hT
 
 end Main
+
+/-! ### The distance of a component over the radical base for Target T1 -/
+
+section ComponentDistance
+
+open T1CaseOneOddDominant
+
+set_option maxHeartbeats 1600000 in
+/-- **The distance of a component over `K_E`** (Volume 9, Lemmas A3.15 and A3.16, with Corollary 4.3.11 (1) and (5), in the setting of Target T1). Let `θ₀` be a coordinate of `L` over `B = k(z)^h`, let `L(θ)/L` be a defect step, and let `g ∈ B[X]` with `g(θ₀) = ℘(θ) - ℘(s)` for some `s ∈ L`. Let `y_i ^ (p ^ n) = z_i` with `n ≥ 1`, and let `K_E = B(y)`. Let `g = F + ℘(∑_a y ^ a R_a)` with `R_a ∈ B[X]` and `F ∈ K_E[X]`. Let `1 < ρ`, and let some `w(F(θ₀) - c)` with `c ∈ K_E` be less than `ρ ^ p`. Then for each `a ≠ 0`, some `w(y ^ a R_a(θ₀) - e)` with `e ∈ K_E` is less than `ρ`.
+
+The proof. In `M = L(θ, y)` with the radical grading, let `θ' = θ - s - R_0(θ₀)` of degree `0` and `z_a = y ^ a R_a(θ₀)` of degree `a`. Then `℘(θ' - ∑_{a ≠ 0} z_a) = F(θ₀)`. The field `K_E` has a graded `p`-basis, `M` is immediate over `K_E`, and Lemmas A3.15 and A3.16 (`Singularity.exists_valuation_component_sub_lt_of_artinSchreier`) give the bound. -/
+theorem exists_radicalComponent_sub_lt {k Ω : Type*} [Field k] [IsAlgClosed k] {p : ℕ}
+    [CharP k p] [Field Ω] [IsAlgClosed Ω] [Algebra k Ω] {W : ValuationSubring Ω}
+    [MulArchimedean W.ValueGroup] {r : ℕ} {z : Fin r → Ω} {L B : IntermediateField k Ω}
+    {θ₀ θ : Ω} (hBdef : henselization W.valuation (adjoin k (Set.range z)) = B)
+    (hz : HasFreeValues W z) (hC : IsCoordinate k W z L θ₀) (hD : IsDefectStep p k W L θ)
+    (h1 : ∀ b ∈ B, b ≠ 0 → ∃ m : Fin r → ℤ, W.valuation b = W.valuation (laurentMonomial z m))
+    {s : Ω} (hs : s ∈ L) {g : B[X]} (hg : aeval θ₀ g = (θ ^ p - θ) - (s ^ p - s)) {n : ℕ}
+    (hn1 : 1 ≤ n) {y : Fin r → Ω} (hy : ∀ i, y i ^ p ^ n = z i)
+    (R : (Fin r → Fin (p ^ n)) → B[X]) (F : Polynomial Ω)
+    (hF : ∀ j, F.coeff j ∈ B ⊔ adjoin k (Set.range y))
+    (hgF : g.map (algebraMap B Ω) =
+      F + ((∑ a, radicalComponent y R a) ^ p - ∑ a, radicalComponent y R a))
+    {a : Fin r → Fin (p ^ n)} (ha : ∃ l, (a l : ℕ) ≠ 0) {ρ : W.ValueGroup} (hρ : 1 < ρ)
+    (hc : ∃ c ∈ B ⊔ adjoin k (Set.range y), W.valuation (F.eval θ₀ - c) < ρ ^ p) :
+    ∃ e ∈ B ⊔ adjoin k (Set.range y), W.valuation ((radicalComponent y R a).eval θ₀ - e) < ρ := by
+  classical
+  -- The characteristic.
+  have hp : p.Prime := T1DefectStep.prime_of_isDefectStep hD
+  have : Fact p.Prime := ⟨hp⟩
+  have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
+  have : CharP B p := charP_of_injective_algebraMap (algebraMap k B).injective p
+  have : NeZero (p ^ n) := ⟨pow_ne_zero n hp.ne_zero⟩
+  have hz0 : ∀ i, z i ≠ 0 := fun i => hC.algebraicIndependent.ne_zero (some i)
+  -- The base, the coordinate and the defect step.
+  have hBL : B ≤ L := hBdef ▸ T1DefectStep.base_le_of_isCoordinate hC
+  have hzB : ∀ i, z i ∈ B := fun i => hBdef ▸ T1DefectStep.mem_base i
+  have hvalθ := T1DefectStep.value_of_isDefectStep hC hD
+  have hresθ := T1DefectStep.residue_of_isDefectStep hC hD
+  rw [hBdef] at hvalθ hresθ
+  have hθ₀L : θ₀ ∈ L := hC.mem
+  -- The fields.
+  obtain ⟨Lθ, hLθ⟩ : ∃ Lθ : IntermediateField k Ω, L ⊔ adjoin k {θ} = Lθ := ⟨_, rfl⟩
+  obtain ⟨M, hM⟩ : ∃ M : IntermediateField k Ω, Lθ ⊔ adjoin k (Set.range y) = M := ⟨_, rfl⟩
+  obtain ⟨KE, hKE⟩ : ∃ KE : IntermediateField k Ω, B ⊔ adjoin k (Set.range y) = KE := ⟨_, rfl⟩
+  have hLLθ : L ≤ Lθ := hLθ ▸ le_sup_left
+  have hθLθ : θ ∈ Lθ := hLθ ▸ (le_sup_right : adjoin k {θ} ≤ _) (subset_adjoin k _ rfl)
+  have hLθM : Lθ ≤ M := hM ▸ le_sup_left
+  have hBKE : B ≤ KE := hKE ▸ le_sup_left
+  have hyKE : ∀ i, y i ∈ KE := fun i =>
+    hKE ▸ (le_sup_right : adjoin k (Set.range y) ≤ _) (subset_adjoin k _ ⟨i, rfl⟩)
+  have hKEM : KE ≤ M := hKE ▸ hM ▸ sup_le_sup_right (hBL.trans hLLθ) _
+  have hBLθ : B ≤ Lθ := hBL.trans hLLθ
+  -- The algebras.
+  let : Algebra B M := (inclusion (hBLθ.trans hLθM)).toRingHom.toAlgebra
+  let : Algebra B KE := (inclusion hBKE).toRingHom.toAlgebra
+  let : Algebra KE M := (inclusion hKEM).toRingHom.toAlgebra
+  have : IsScalarTower B KE M := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : IsScalarTower B M Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : IsScalarTower KE M Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : IsScalarTower B KE Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : CharP KE p := charP_of_injective_algebraMap (algebraMap k KE).injective p
+  have : CharP M p := charP_of_injective_algebraMap (algebraMap k M).injective p
+  -- The valuations.
+  let wM := W.valuation.comap (algebraMap M Ω)
+  let vE := wM.comap (algebraMap KE M)
+  -- The elements.
+  let zB : Fin r → B := fun i => ⟨z i, hzB i⟩
+  let yE : Fin r → KE := fun i => ⟨y i, hyKE i⟩
+  have hyE : ∀ i, yE i ^ p ^ n = algebraMap B KE (zB i) := fun i => Subtype.ext (hy i)
+  -- The graded `p`-basis of `B`.
+  have hB : GradedPBasis (W.valuation.comap (algebraMap B Ω)) p
+      fun a : Fin r → Fin p => ∏ i, zB i ^ (a i : ℕ) :=
+    gradedPBasis_henselization hBdef hz hz0
+      (hC.algebraicIndependent.comp _ (Option.some_injective _)) h1 (fun _ => rfl) _
+      fun _ _ => Iff.rfl
+  have hx : ∀ a : Fin r → Fin p, ∃ d : Fin r → ℕ, ∏ i, zB i ^ (a i : ℕ) = ∏ j, zB j ^ d j :=
+    fun a => ⟨fun j => a j, rfl⟩
+  have hKbox : ∀ b : B, IsBoxSum (p ^ n) zB b := isBoxSum_of_gradedPBasis hB hx n
+  have hroot : ∀ b : B, ∃ d : KE, d ^ p ^ n = algebraMap B KE b :=
+    exists_pow_eq_algebraMap_of_isBoxSum hyE hKbox
+  have hEK : ∀ e : KE, ∃ b : B, e ^ p ^ n = algebraMap B KE b := by
+    intro e
+    have he : (e : Ω) ∈ B ⊔ adjoin k (Set.range y) := hKE ▸ e.2
+    have h := pow_mem_of_mem_sup (p := p) (n := n) (S := B) (T := Set.range y)
+      (by rintro _ ⟨i, rfl⟩; rw [hy i]; exact hzB i) he
+    exact ⟨⟨_, h⟩, Subtype.ext rfl⟩
+  -- The values of `L(θ)`, `K_E` and `M`.
+  have hLθval : ∀ c ∈ Lθ, c ≠ 0 → ∃ m, W.valuation c = W.valuation (laurentMonomial z m) := by
+    intro c hc hc0
+    obtain ⟨b, hb, hcb⟩ := hvalθ c (hLθ ▸ hc) hc0
+    have hb0 : b ≠ 0 := by
+      rintro rfl
+      rw [map_zero, Valuation.zero_iff] at hcb
+      exact hc0 hcb
+    obtain ⟨m, hm⟩ := h1 b hb hb0
+    exact ⟨m, hcb.trans hm⟩
+  have hMpow : ∀ e ∈ M, e ^ p ^ n ∈ Lθ := fun e he =>
+    pow_mem_of_mem_sup (by rintro _ ⟨i, rfl⟩; rw [hy i]; exact hBLθ (hzB i)) (hM ▸ he)
+  have hKEpow : ∀ e ∈ KE, e ^ p ^ n ∈ B := fun e he =>
+    pow_mem_of_mem_sup (by rintro _ ⟨i, rfl⟩; rw [hy i]; exact hzB i) (hKE ▸ he)
+  have hvalM : ∀ e ∈ M, e ≠ 0 → ∃ m, W.valuation e = W.valuation (laurentMonomial y m) :=
+    fun e he he0 => exists_valuation_eq_of_pow_mem hp.ne_zero hy hLθval (hMpow e he) he0
+  have hvalKE : ∀ e ∈ KE, e ≠ 0 → ∃ m, W.valuation e = W.valuation (laurentMonomial y m) :=
+    fun e he he0 => exists_valuation_eq_of_pow_mem hp.ne_zero hy h1 (hKEpow e he) he0
+  have hlmKE : ∀ m, laurentMonomial y m ∈ KE := fun m =>
+    prod_mem fun i _ => zpow_mem (hyKE i) _
+  -- The graded `p`-basis of `K_E` (Corollary 4.3.11 (1)).
+  have hyE0 : ∀ i, yE i ≠ 0 := fun i h0 => hz0 i (by
+    rw [← hy i, show y i = 0 from congrArg Subtype.val h0, zero_pow (NeZero.ne _)])
+  have hBE : GradedPBasis vE p fun a : Fin r → Fin p => ∏ i, yE i ^ (a i : ℕ) :=
+    gradedPBasis_radical hn1 hyE hEK hKbox (hasFreeValues_of_pow_eq_self hz hy) hyE0
+      (fun s hs => hvalKE s s.2 fun h0 => hs (Subtype.ext h0)) vE fun _ _ => Iff.rfl
+  -- The immediate extension `M / K_E` (Corollary 4.3.11 (1)).
+  have hLE : ImmediateOver vE wM := by
+    refine immediateOver_of_values wM (fun _ _ => Iff.rfl) (fun u hu => ?_) fun u hu => ?_
+    · obtain ⟨m, hm⟩ := hvalM u u.2 fun h0 => hu (Subtype.ext h0)
+      exact ⟨⟨_, hlmKE m⟩, hm⟩
+    · obtain ⟨d, hd, h⟩ := exists_valuation_sub_lt_one_of_pow_mem (S := Lθ) (B := B) (E := KE)
+        (fun c hc hc1 => hresθ c (hLθ ▸ hc) hc1)
+        (fun b hb => by
+          obtain ⟨d, hd⟩ := hroot ⟨b, hb⟩
+          exact ⟨d, d.2, congrArg Subtype.val hd⟩)
+        (hMpow u u.2) hu
+      exact ⟨⟨d, hd⟩, h⟩
+  -- The value grading (Corollary 4.3.11 (1)).
+  have hV : IsValueGrading wM (radicalGrading (q := p ^ n) Lθ M y) :=
+    isValueGrading_comap (algebraMap M Ω)
+      (isValueGrading_radicalGrading (q := p ^ n) (F := M) hz hz0 hy hLθval)
+  have hK0 : ∀ c : B, algebraMap KE M (algebraMap B KE c) ∈
+      radicalGrading (q := p ^ n) Lθ M y 0 := fun c => ⟨c, hBLθ c.2, by simp; rfl⟩
+  have hyV : ∀ a : Fin r → Fin (p ^ n), algebraMap KE M (∏ i, yE i ^ (a i : ℕ)) ∈
+      radicalGrading (q := p ^ n) Lθ M y (id a) := fun a => ⟨1, one_mem _, by simp [yE]; rfl⟩
+  have hE := exists_gradedSum hV hK0 hyV (exists_sum_algebraMap_mul_prod hyE hEK hKbox)
+  -- The components in `M`.
+  have hRL : ∀ b, aeval θ₀ (R b) ∈ L := fun b => aeval_mem (fun e => hBL e.2) hθ₀L (R b)
+  have hcompM : ∀ b, (radicalComponent y R b).eval θ₀ ∈ M := fun b => by
+    rw [radicalComponent, eval_mul, eval_C, eval_map_algebraMap]
+    exact mul_mem (prod_mem fun i _ => pow_mem (hKEM (hyKE i)) _) (hLθM (hLLθ (hRL b)))
+  let zc : (Fin r → Fin (p ^ n)) → M := fun b => ⟨_, hcompM b⟩
+  have hzc : ∀ b, (radicalComponent y R b).eval θ₀ = (∏ i, y i ^ (b i : ℕ)) * aeval θ₀ (R b) :=
+    fun b => by rw [radicalComponent, eval_mul, eval_C, eval_map_algebraMap]
+  obtain ⟨S, hS⟩ : ∃ S : Finset (Fin r → Fin (p ^ n)), S = univ.erase 0 := ⟨_, rfl⟩
+  have hS0 : (0 : Fin r → Fin (p ^ n)) ∉ S := by
+    rw [hS]
+    exact notMem_erase 0 _
+  have hzV : ∀ b ∈ S, zc b ∈ radicalGrading (q := p ^ n) Lθ M y b := fun b _ =>
+    ⟨_, hLLθ (hRL b), by change (radicalComponent y R b).eval θ₀ = _; rw [hzc, mul_comm]⟩
+  -- The root `θ' = θ - s - R_0(θ₀)` of degree `0`.
+  have hθ'M : θ - s - aeval θ₀ (R 0) ∈ M :=
+    hLθM (sub_mem (sub_mem hθLθ (hLLθ hs)) (hLLθ (hRL 0)))
+  have hθ'0 : (⟨_, hθ'M⟩ : M) ∈ radicalGrading (q := p ^ n) Lθ M y 0 :=
+    ⟨_, sub_mem (sub_mem hθLθ (hLLθ hs)) (hLLθ (hRL 0)), by simp⟩
+  -- The value `F(θ₀)` in `M`.
+  have hFM : F.eval θ₀ ∈ M := by
+    rw [eval_eq_sum_range]
+    exact sum_mem fun j _ => mul_mem (hKEM (hKE ▸ hF j)) (pow_mem (hLθM (hLLθ hθ₀L)) _)
+  have hgM : ((⟨_, hθ'M⟩ : M) - ∑ b ∈ S, zc b) ^ p - ((⟨_, hθ'M⟩ : M) - ∑ b ∈ S, zc b) =
+      ⟨_, hFM⟩ := by
+    apply Subtype.ext
+    simp only [IntermediateField.coe_sub, IntermediateField.coe_pow, IntermediateField.coe_sum]
+    have h := congrArg (eval θ₀) hgF
+    rw [eval_map_algebraMap, hg, eval_add, eval_sub, eval_pow, eval_finset_sum] at h
+    have hsum : ∑ b, (radicalComponent y R b).eval θ₀ =
+        aeval θ₀ (R 0) + ∑ b ∈ S, (radicalComponent y R b).eval θ₀ := by
+      rw [hS, ← add_sum_erase _ _ (mem_univ 0), hzc]
+      simp only [Pi.zero_apply, Fin.val_zero, pow_zero, prod_const_one, one_mul]
+    rw [hsum] at h
+    change (θ - s - aeval θ₀ (R 0) - ∑ b ∈ S, (radicalComponent y R b).eval θ₀) ^ p -
+      (θ - s - aeval θ₀ (R 0) - ∑ b ∈ S, (radicalComponent y R b).eval θ₀) = F.eval θ₀
+    rw [add_pow_char] at h
+    rw [sub_pow_char, sub_pow_char, sub_pow_char]
+    linear_combination h
+  -- Lemmas A3.15 and A3.16.
+  have ha0 : a ∈ S := by
+    rw [hS]
+    refine mem_erase.2 ⟨fun h0 => ?_, mem_univ _⟩
+    obtain ⟨l, hl⟩ := ha
+    exact hl (by rw [h0]; rfl)
+  obtain ⟨c, hc, hcρ⟩ := hc
+  obtain ⟨e, he⟩ := exists_valuation_component_sub_lt_of_artinSchreier (w := wM) hBE hLE hV hE
+    hθ'0 hS0 hzV hgM hρ ⟨⟨c, hKE ▸ hc⟩, hcρ⟩ ha0
+  exact ⟨e, hKE ▸ e.2, he⟩
+
+/-- **The distance of a component holds** (Volume 9, Lemmas A3.15 and A3.16 with Corollary 4.3.11 (1) and (5), for Target T1). The named hypothesis `Singularity.T1CaseOneOddDominant.RadicalComponentDistance p r` holds. The values of `B` are `Singularity.T1DominanceInputs.baseValues_holds`, and the value group is archimedean (`Singularity.T1DominanceInputs.archimedeanValues_holds`). For `n = 0` each exponent `a` is `0`, and the statement is empty. The hypothesis that the distance is not in the value group is not used. -/
+theorem radicalComponentDistance_holds (p r : ℕ) : RadicalComponentDistance.{u} p r := by
+  intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS z L θ₀ θ hz hC hD _ s hs g hg n y hy R F hF
+    hgF a ha ρ hρ hc
+  have := T1DominanceInputs.archimedeanValues_holds p r k K Ω V W hS z L θ₀ θ hz hC hD
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · obtain ⟨l, hl⟩ := ha
+    exact absurd (Nat.lt_one_iff.1 (by simpa using (a l).isLt)) hl
+  exact exists_radicalComponent_sub_lt rfl hz hC hD
+    (T1DominanceInputs.baseValues_holds p r k K Ω V W hS z L θ₀ θ hz hC hD) hs hg hn hy R F hF
+    hgF ha hρ hc
+
+end ComponentDistance
 
 end Singularity.T2RadicalBase

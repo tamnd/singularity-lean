@@ -589,6 +589,7 @@ import Singularity.Valuation.T2GoodCentreCut
 import Singularity.Valuation.T1CaseOneOddDominant
 import Singularity.Valuation.T2Dominance
 import Singularity.Valuation.T2DominanceAtValue
+import Singularity.Valuation.T2RadicalBase
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
