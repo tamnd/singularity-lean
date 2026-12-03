@@ -12716,8 +12716,8 @@ status:
       note: 'The hypotheses of the transcendental case of Target T5: Target T9 and Volume IX, Theorem 3.47.2, part 3 of the handbook (Singularity.T4Assembly.RationalFieldM). It is proved for each p in Singularity.T5Transcendental.t5TranscendentalHypotheses_holds.'
     - name: Singularity.T5Assembly.T5DescentHypotheses
       kind: statement
-      status: open
-      note: 'The hypotheses of the transcendental case of Target T5, with box C1, Volume IX, Proposition 3.45.10 of the handbook, Theorem P and Corollaries P prime and P double prime. Not proved.'
+      status: proved
+      note: 'The hypotheses of the transcendental case of Target T5, with box C1, Volume IX, Proposition 3.45.10 of the handbook, Theorem P and Corollaries P prime and P double prime. It is proved for each p in Singularity.T5Descent.t5DescentHypotheses_holds.'
     - name: Singularity.T5Assembly.T5Hypotheses
       kind: statement
       status: open
@@ -12780,8 +12780,8 @@ status:
       note: 'Box E7 of the plan of Target T5. The named statement T5Perturb.PerturbationSeparable (Step 2 of the proof of Lemma P4) gives T5Assembly.DescentByPerturbation. PerturbationSeparable is proved as T5PerturbSeparable.perturbationSeparable_holds.'
     - name: Singularity.T5AssemblyDischarged.T5DescentOpenHypotheses
       kind: statement
-      status: open
-      note: 'The open hypotheses of the descent of Target T5: Volume IX, Theorem 3.47.2, part 3 of the handbook (Singularity.T4Assembly.RationalFieldM), box C1, T5Perturb.PerturbationSeparable and Corollaries P prime and P double prime. Target T9 and Proposition 3.45.10 are proved, so they are not in the list. T5Perturb.PerturbationSeparable is proved (T5PerturbSeparable.perturbationSeparable_holds), but it is still a field of this structure. Not proved.'
+      status: proved
+      note: 'The open hypotheses of the descent of Target T5: Volume IX, Theorem 3.47.2, part 3 of the handbook (Singularity.T4Assembly.RationalFieldM), box C1, T5Perturb.PerturbationSeparable and Corollaries P prime and P double prime. Target T9 and Proposition 3.45.10 are proved, so they are not in the list. T5Perturb.PerturbationSeparable is proved (T5PerturbSeparable.perturbationSeparable_holds), but it is still a field of this structure. It is proved for each p in Singularity.T5Descent.t5DescentOpenHypotheses_holds.'
     - name: Singularity.T5AssemblyDischarged.T5OpenHypotheses
       kind: statement
       status: open
@@ -12836,8 +12836,8 @@ status:
       note: 'Target T5, issue #678, box A2 of the plan. PropertyMSecondLevelTranscendental p holds for each p (Volume 9, Corollary 3.59.11 of the handbook).'
     - name: Singularity.T5Transcendental.T5DescentRemainingHypotheses
       kind: statement
-      status: open
-      note: 'Target T5, issue #678. The two hypotheses of the descent that are not proved in T5Transcendental: the exchange of the levels (box C1) and Corollaries P prime and P double prime. Corollaries P prime and P double prime are proved in Singularity.T5ExchangeBase.exchangeBasePropertyM_holds. The exchange of the levels is not proved, so the structure is open.'
+      status: proved
+      note: 'Target T5, issue #678. The two hypotheses of the descent that are not proved in T5Transcendental: the exchange of the levels (box C1) and Corollaries P prime and P double prime. Both are proved (Singularity.T5ExchangeOfLevels.exchangeOfLevels_holds and Singularity.T5ExchangeBase.exchangeBasePropertyM_holds), and Singularity.T5Descent.t5DescentRemainingHypotheses_holds gives the structure.'
     - name: Singularity.T5Transcendental.T5DescentRemainingHypotheses.toT5DescentOpenHypotheses
       kind: theorem
       status: proved
@@ -12950,6 +12950,30 @@ status:
       kind: theorem
       status: proved
       note: 'Target T5, issue #678, Corollaries P prime and P double prime. T5Assembly.ExchangeBasePropertyM p holds for each p (Volume 9, Theorem 3.47.2, Theorem 3.58.7 and Theorem 3.59.14 of the handbook).'
+    - name: Singularity.T5Descent.t5DescentRemainingHypotheses_holds
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. T5Transcendental.T5DescentRemainingHypotheses p holds for each p, from box C1 and Corollaries P prime and P double prime.'
+    - name: Singularity.T5Descent.t5DescentOpenHypotheses_holds
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. T5AssemblyDischarged.T5DescentOpenHypotheses p holds for each p.'
+    - name: Singularity.T5Descent.t5DescentHypotheses_holds
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. T5Assembly.T5DescentHypotheses p holds for each p. All the hypotheses of the descent are proved.'
+    - name: Singularity.T5Descent.propertyMSecondLevelAlgebraic_of_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. Box A3 in a conditional form. The second level exchange alone gives PropertyMSecondLevelAlgebraic p. This is not a proof of box A3: the second level exchange is not proved.'
+    - name: Singularity.T5Descent.propertyMSecondLevel_of_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. Box A1 in a conditional form. The second level exchange alone gives PropertyMSecondLevel p, because the case of transcendental type is proved. This is not a proof of Part T5-R: the second level exchange is not proved.'
+    - name: Singularity.T5Descent.hasPropertyM_of_oneStepCase
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. Box G7 in a conditional form. The weak form of the second level exchange alone gives the property M in the class where the first exchange stops. This is not a proof of box G7.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved

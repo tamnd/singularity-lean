@@ -27,7 +27,7 @@ Let `(x, t₁, t₂)` be the data of Part T5-R for `V`, and let `(u, v)` be an e
 
 ## What is not proved
 
-* The exchange of the levels (`Singularity.T5Assembly.ExchangeOfLevels`) and the second level exchange (`Singularity.T5Assembly.SecondLevelExchange`) are not proved here. So the case of algebraic type and Target T5 are not proved here.
+* The second level exchange (`Singularity.T5Assembly.SecondLevelExchange`) is not proved here. So the case of algebraic type and Target T5 are not proved here. The exchange of the levels is proved in `Singularity.T5ExchangeOfLevels.exchangeOfLevels_holds`, and `Singularity.T5Descent` puts the two results together.
 * Part T5-HR of Target T5 is not proved here.
 
 ## References
