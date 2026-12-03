@@ -16,6 +16,8 @@ import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 This file proves two results of Volume 3, Section 3.1 of the handbook.
 
+## Main results
+
 Theorem 3.1.2 (fundamental inequality), in the case of primes of a finite extension of rings.
 
 * `sum_ramificationIdx_mul_inertiaDeg_le_finrank`: let `S` be a finite flat algebra over a

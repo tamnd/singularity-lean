@@ -19,9 +19,11 @@ import Mathlib.RingTheory.Valuation.ValuationSubring
 /-!
 # Algebraic cores of results of Volume 5, Chapters 1 to 4
 
-This file proves algebraic cores of several results of Volume 5 of the handbook.
+This file proves algebraic cores of several results of Volume 5 of the handbook. The main results are listed below by the section of Volume 5 that they serve. Each list says which parts of the handbook results are not proved here.
 
-## Section 1.2, the quadratic sequence
+## Main results
+
+### Section 1.2, the quadratic sequence
 
 * `Singularity.length_ker_eq_length_quotient_range`: for an endomorphism of a module of finite
   length, the kernel and the cokernel have the same length. This is a step of the proof of
@@ -43,7 +45,7 @@ The second half of Lemma 1.2.3 (the Chinese remainder theorem for the branches a
 `W / hW` over `C`) and the geometric parts of Lemma 1.2.4 and Proposition 1.2.5 (the charts, the
 strict transforms and the branches) are not proved here.
 
-## Section 1.3, étale generators
+### Section 1.3, étale generators
 
 * `Singularity.valuation_eq_one_of_isAlgebraic`: if a valuation subring `V` of `K` contains `k`,
   then each nonzero element of `K` that is algebraic over `k` has valuation `1`. This is the step
@@ -52,14 +54,14 @@ strict transforms and the branches) are not proved here.
 Theorem 1.3.5 and the rest of Corollary 1.3.6 are not proved here. They need the henselization,
 the defect and the Abhyankar inequality.
 
-## Section 2.3, the Perron algorithm
+### Section 2.3, the Perron algorithm
 
 * `Singularity.Perron.transpose_runMatrix_eq_prod`: the matrix `C = A_lᵀ` of Proposition 2.3.10,
   part 3, is the product of the elementary matrices `1 + E_{ji}` of the steps. The other parts of
   Proposition 2.3.10 are in `Singularity.Valuation.Uniformization.PerronMatrix`, and the algebraic part of
   Corollary 2.3.11 is in `Singularity.Valuation.Uniformization.PerronCoordinates`.
 
-## Section 3.2, Example 3.2.1
+### Section 3.2, Example 3.2.1
 
 * `Singularity.minpoly_eq_X_pow_sub_C_of_pow_eq`, `Singularity.finrank_adjoin_of_pow_eq`: in
   characteristic `p`, if `y^p ∈ F` and `y ∉ F`, then `X^p - y^p` is the minimal polynomial of `y`
@@ -71,7 +73,7 @@ the defect and the Abhyankar inequality.
 
 The model `K = k(x, y)`, the fact `y ∉ k(x, y^p)`, and parts 2 and 4 are not proved here.
 
-## Section 4.2, the open case
+### Section 4.2, the open case
 
 * `Singularity.isHomeomorph_comap_integralClosure`: Proposition 4.2.1, the homeomorphism
   part. Let `A` be integrally closed with fraction field `K`, and let `L / K` be purely
