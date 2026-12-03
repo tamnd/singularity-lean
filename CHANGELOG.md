@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+- Prove Lemmas 7.5.24 and 7.5.26, Proposition 7.5.27, part 3, and Lemma 7.5.28 of Volume 9 of the handbook (Lemmas 3.47.3, 3.47.4 and 3.47.6 and Proposition 3.47.5), the lattice, the cone and the monomials of the toric chart, for box D6 of the plan for (UP_m) with a value group that is not finitely generated (Target T3, milestone S11, issue #673), in `Singularity/Valuation/T3ToricChart.lean`. `Singularity.T3ToricChart.exists_isConeBasis` gives a basis $(\beta, r)$ of $M$ with $w(\beta_j) > 0$ linearly independent over $\mathbb{Q}$ and $b(a) \ge 0$ on $W$. `exists_basis_ker_weight` proves that the vectors $r_l = e_l \varepsilon_{m+l} - \exp(M_l)$ form a basis of $\ker w$, and `finrank_range_weight` that the image of $w$ has rank $m$. `ev_eq_prod`, `ev_mem_of_nonneg` and `exists_ev_eq_mul_of_pos` give the monomials $x^{b(a)} z^{\theta(a)}$, and `exists_sum_eq_mul_unit` gives $g = c_{a_0} x^{b(a_0)} v$ with a unit $v$. The data (D1) enter as hypotheses, since admissible sequences (box D4) are not in Lean yet. Parts 1 and 2 of Proposition 7.5.27 (regularity and dimension) are not proved.
+
 ## 0.8.8 - 2026-12-04
 
 ### Added
