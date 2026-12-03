@@ -92,6 +92,10 @@ status:
       kind: statement
       status: known
       note: The theorem of Cossart-Piltant, local uniformization in transcendence degree 3 in characteristic p > 0 (node SG0000001F). This is a definition of a proposition. The package does not prove it.
+    - name: Singularity.LocalUniformizationTrdegTwo
+      kind: statement
+      status: known
+      note: 'The theorem of Lipman in transcendence degree 2 (Volume 5, Proposition 3.1.2 of the handbook): each valuation of a function field of transcendence degree 2 over any field has local uniformization. It is the field twoDim of T0Statements.T0KernelsFour (issue #702). This is a definition of a proposition. The package does not prove it.'
     - name: Singularity.LocalUniformizationFour
       kind: statement
       status: open
@@ -15662,3 +15666,87 @@ status:
       kind: theorem
       status: proved
       note: 'Target T1 for the property M in dimension 4, issue #509. For a prime p, PropertyMDefectOneFinitelyGeneratedFour p holds. This is the case r = 3 of T1PropertyM.propertyMDefectOneFinitelyGenerated_holds. Target T4 (issue #676) uses this result.'
+    - name: Singularity.T0Statements.PatchInDim
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702, box B6. The patching statement in dimension n: local uniformization in each transcendence degree m <= n over fields of characteristic p gives ResolutionInDim p n. For n = 4 and p prime it is resolution_of_localUniformization_four at p (Target T8, issue #686). Open for each n >= 4 and p prime. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T0Statements.resolution_of_localUniformization_four_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B6. resolution_of_localUniformization_four holds if and only if PatchInDim p 4 holds for each prime p.'
+    - name: Singularity.T0Statements.T0KernelsInDim
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702, box B0. The named statements of the assembly in dimension n for one p: local uniformization in transcendence degree 2 and 3 (cited), the reduction to rank 1 in each transcendence degree m with 4 <= m <= n (cited, Novacoski and Spivakovsky), the cells (r, s) with r + s = m, 1 <= r and 4 <= m <= n (open kernels) and PatchInDim p n (open). This is a structure in Prop, not an axiom.'
+    - name: Singularity.T0Statements.T0KernelsFour
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702, box B0. The named statements of Target T0. Fields: twoDim, LocalUniformizationTrdegTwo (cited, Lipman); threeDim, localUniformization_three (cited, Cossart and Piltant); rankOne, RankOneReductionInDim p 4 (cited, Novacoski and Spivakovsky, until issue #687 proves it); cell40, the cell (4, 0) (cited from Knaf and Kuhlmann for a separable residue field, the rest is kernel G, issue #687); cell31, the cell (3, 1) (open, kernels K2 and G, issues #580, #673 and #687; the finitely generated part over an algebraically closed field is Target T1, proved); cell22 and cell13, the cells (2, 2) and (1, 3) (open, kernel K3, issues #676, #678, #677 and #685); patch, resolution_of_localUniformization_four (open, kernel P, Target T8, issue #686). This is a structure in Prop, not an axiom.'
+    - name: Singularity.T0Statements.T0KernelsFour.localUniformizationFour
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. The fields of T0KernelsFour other than patch give LocalUniformizationFour, by localUniformizationFour_of_cells.'
+    - name: Singularity.T0Statements.T0KernelsFour.of_layers
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B0. LocalUniformizationTrdegTwo, localUniformization_three, LocalUniformizationFour and resolution_of_localUniformization_four give T0KernelsFour, so the structure is not stronger than the two layers.'
+    - name: Singularity.T0Statements.T0KernelsFour.toInDim
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0KernelsFour gives T0KernelsInDim p 4 for each prime p.'
+    - name: Singularity.T0Statements.t0KernelsFour_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B0. T0KernelsFour holds if and only if LocalUniformizationTrdegTwo, localUniformization_three, LocalUniformizationFour and resolution_of_localUniformization_four hold.'
+    - name: Singularity.T0Statements.T0KernelsInDim.of_layers
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B0. Local uniformization in transcendence degree 2, 3 and each m with 4 <= m <= n, with PatchInDim p n, gives T0KernelsInDim p n.'
+    - name: Singularity.T0Induction.localUniformizationInDim_le_of_cells_of_lt
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B1. Local uniformization below b, and the reduction to rank 1 and the cells in each transcendence degree m with b <= m <= n, give local uniformization in each transcendence degree m <= n, by strong induction on m.'
+    - name: Singularity.T0Induction.localUniformizationInDim_le_of_cells
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B1. The reduction to rank 1 and the cells in each transcendence degree m <= n give local uniformization in each transcendence degree m <= n.'
+    - name: Singularity.T0Induction.localUniformizationInDim_lt_four_of
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. Local uniformization in transcendence degree 2 and 3 at p gives it in each transcendence degree less than 4.'
+    - name: Singularity.T0Induction.localUniformizationInDim_le_three
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B2. For a prime p, LocalUniformizationTrdegTwo and localUniformization_three give local uniformization in each transcendence degree m <= 3.'
+    - name: Singularity.T0Induction.localUniformizationInDim_le_of_kernels
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0KernelsInDim p n gives local uniformization in each transcendence degree m <= n.'
+    - name: Singularity.T0Induction.t0KernelsInDim_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box B0. T0KernelsInDim p n holds if and only if local uniformization holds in transcendence degree 2, 3 and each m with 4 <= m <= n, and PatchInDim p n holds.'
+    - name: Singularity.T0Assembly.resolutionInDim_of_kernels
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box A3. T0KernelsInDim p n gives ResolutionInDim p n, for each p and n. The axioms are propext, Classical.choice and Quot.sound. The fields of T0KernelsInDim are not proved.'
+    - name: Singularity.T0Assembly.resolutionDimFourCharP_of_kernels
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box A1. T0KernelsFour gives ResolutionDimFourCharP with no other hypothesis. The axioms are propext, Classical.choice and Quot.sound. The kernels K2, K3, G and P are open, so T0 with no hypothesis (box A2) is not proved.'
+    - name: Singularity.T0Assembly.regularAlterationInDim_of_kernels
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box A4. T0KernelsInDim p n gives RegularAlterationInDim p n.'
+    - name: Singularity.T0Assembly.regularAlterationInDimFour_of_kernels
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box A4. T0KernelsFour gives RegularAlterationInDim p 4 for each prime p.'
+    - name: Singularity.T0Assembly.purelyInseparableHypersurfaceResolution_of_kernels
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box A4. For p not 0, T0KernelsInDim p n gives the core problem P1 in dimension n.'
+    - name: Singularity.T0Assembly.purelyInseparableHypersurfaceResolution_four_of_kernels
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, box A4. T0KernelsFour gives the core problem P1 in dimension 4 for each prime p.'

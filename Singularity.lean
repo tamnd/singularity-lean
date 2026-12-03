@@ -561,3 +561,6 @@ import Singularity.Valuation.T6Statements
 import Singularity.Valuation.T6Gluing
 import Singularity.Valuation.T8Join
 import Singularity.Valuation.T8RegularLocus
+import Singularity.Valuation.T0Statements
+import Singularity.Valuation.T0Induction
+import Singularity.Valuation.T0Assembly
