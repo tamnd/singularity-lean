@@ -11925,7 +11925,7 @@ status:
     - name: Singularity.T4Assembly.HenselianRationalCompleteFirstLevel
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 3.57.5 of the handbook, the first part, for Target T4 (issue #676). In the setting of Target T4 there is a p-basis B of F such that F lies in the henselization of k(B) in an algebraically closed field over F. It is open in Lean.'
+      note: 'Volume IX, Theorem 3.57.5 of the handbook, the first part, for Target T4 (issue #676). In the setting of Target T4 there is a p-basis B of F such that F lies in the henselization of k(B) in an algebraically closed field over F. It follows from PerturbationInClosure by Singularity.T4HenselianRational.henselianRationalCompleteFirstLevel_of_perturbation. PerturbationInClosure is not proved, so the statement is open in Lean.'
     - name: Singularity.T4Assembly.completionPrinciple_of_purelyTranscendentalStep
       kind: theorem
       status: proved
@@ -12018,6 +12018,22 @@ status:
       kind: theorem
       status: proved
       note: 'Bridge for box F2 of issue #676. The statement of Target T1 for the property M, for each r and p prime, gives RationalFieldM p. The statement of Target T1 for the property M is not proved here.'
+    - name: Singularity.mem_of_isSeparable_of_forall_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Box A3 of issue #676, Volume IX, Section 3.45, fact (c) of the handbook. Let N be a henselian intermediate field of Omega/E, and let alpha be separable over E and a limit of elements of E. Then alpha lies in N.'
+    - name: Singularity.mem_henselization_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Box A3 of issue #676. An element of Omega that is separable over E and a limit of elements of E lies in the henselization of E in Omega.'
+    - name: Singularity.T4HenselianRational.exists_isPBasis_insert
+      kind: theorem
+      status: proved
+      note: 'Box A3 of issue #676, Volume IX, Lemma 3.57.2 of the handbook. In the setting of Target T4, for z not in F^p(x) there is a p-basis of F that contains z and x.'
+    - name: Singularity.T4HenselianRational.henselianRationalCompleteFirstLevel_of_perturbation
+      kind: theorem
+      status: proved
+      note: 'Box A3 of issue #676, Volume IX, Theorem 3.57.5 of the handbook, the first part, with Step 3 of the proof. PerturbationInClosure p gives HenselianRationalCompleteFirstLevel p. PerturbationInClosure is not proved here.'
     - name: Singularity.PropertyMSecondLevel
       kind: statement
       status: open
