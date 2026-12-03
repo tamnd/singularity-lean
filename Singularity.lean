@@ -439,6 +439,7 @@ import Singularity.Valuation.T9Kaplansky
 import Singularity.Valuation.T9TaylorBound
 import Singularity.Algebra.PolynomialRegular
 import Singularity.Valuation.T9PolynomialState
+import Singularity.Valuation.T5Perturb
 import Singularity.Valuation.TranscendenceDefectTwo
 import Singularity.Valuation.KrasnerValuation
 import Singularity.Valuation.T1HenselExtension
