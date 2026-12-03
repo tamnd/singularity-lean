@@ -45,8 +45,14 @@ jobs:
       - name: get the Mathlib cache
         run: lake exe cache get
       - name: build
-        # nice keeps some CPU time free for the runner process, so that it can keep contact with the server during the build.
-        run: nice -n 10 lake build
+        # The runner process must keep contact with the server during the build. nice gives the build a low priority, and taskset keeps the build off the last CPU, so that one CPU is always free for the runner.
+        run: |
+          last=$(($(nproc) - 1))
+          if [ "$last" -ge 1 ]; then
+            nice -n 10 taskset -c "0-$((last - 1))" lake build
+          else
+            nice -n 10 lake build
+          fi
       - name: write the record of the build
         env:
           COMMIT: ${{ github.sha }}
