@@ -54,7 +54,7 @@ theorem exists_trdeg_eq_of_isAffineModel {A : Subalgebra k E} (hA : IsAffineMode
   have : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).mp hA.1
   have : IsFractionRing A E := hA.2
   have : Algebra.EssFiniteType A E :=
-    Algebra.EssFiniteType.of_isLocalization (nonZeroDivisors A)
+    Algebra.EssFiniteType.of_isLocalization E (nonZeroDivisors A)
   have : Algebra.EssFiniteType k E := Algebra.EssFiniteType.comp k A E
   exact Cardinal.lt_aleph0.1 (trdeg_lt_aleph0 k E)
 
@@ -118,25 +118,29 @@ theorem isLocalization_centerSubring {B : Type*} [CommRing B] {V : ValuationSubr
   · rw [hinj hab]
 
 /-- **The local ring at the center of an affine model is essentially of finite type.** -/
-theorem essFiniteType_centerSubring {V : ValuationSubring K} {A : Subalgebra k K}
-    (hAV : ∀ a ∈ A, a ∈ V) (hA : A.FG) :
+theorem essFiniteType_centerSubring {V : ValuationSubring K} {A : Subalgebra k K} (hA : A.FG) :
     Algebra.EssFiniteType k (centerSubring V A.toSubring) := by
-  set T := centerSubring V A.toSubring
-  letI : Algebra A T :=
-    ((A.val : A →+* K).codRestrict T fun a => le_centerSubring A.toSubring a.2).toAlgebra
-  have : IsScalarTower k A T := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let : Algebra A (centerSubring V A.toSubring) :=
+    ((A.val : A →+* K).codRestrict _ fun a => le_centerSubring A.toSubring a.2).toAlgebra
+  have : IsScalarTower k A (centerSubring V A.toSubring) :=
+    IsScalarTower.of_algebraMap_eq fun _ => rfl
   let M : Submonoid A :=
     { carrier := {a | V.valuation (a : K) = 1}
       mul_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, Subalgebra.coe_mul, map_mul] at ha hb ⊢
-        rw [ha, hb, one_mul]
-      one_mem' := by simp }
-  have : IsLocalization M T :=
-    isLocalization_centerSubring (fun a b h => Subtype.ext (congrArg Subtype.val h))
-      (fun z hz => ⟨⟨z, hz⟩, rfl⟩) M fun _ => Iff.rfl
+        change V.valuation ((a : K) * b) = 1
+        rw [map_mul, ha, hb, one_mul]
+      one_mem' := by
+        change V.valuation ((1 : A) : K) = 1
+        rw [OneMemClass.coe_one, map_one] }
+  have : IsLocalization M (centerSubring V A.toSubring) :=
+    isLocalization_centerSubring (B := A) (V := V) (A := A.toSubring)
+      (fun a b h => Subtype.ext (congrArg (fun t : centerSubring V A.toSubring => (t : K)) h))
+      (fun z hz => ⟨⟨z, hz⟩, rfl⟩) M
+      fun _ => Iff.rfl
   have : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).mp hA
-  have : Algebra.EssFiniteType A T := Algebra.EssFiniteType.of_isLocalization M
-  exact Algebra.EssFiniteType.comp k A T
+  have : Algebra.EssFiniteType A (centerSubring V A.toSubring) :=
+    Algebra.EssFiniteType.of_isLocalization _ M
+  exact Algebra.EssFiniteType.comp k A (centerSubring V A.toSubring)
 
 end CenterSubring
 
@@ -157,7 +161,7 @@ theorem hasRegularCenter_of_derivLogJacobian_eq_span (hfin : finrank E E' = p)
     {f : centerSubring (W.comap (algebraMap E E')) A.toSubring}
     (hf : algebraMap E E' (f : E) = θ ^ p) {S ι : Type*} [CommRing S]
     [Algebra S (centerSubring (W.comap (algebraMap E E')) A.toSubring)] [Fintype ι]
-    [DecidableEq ι]
+    [DecidableEq ι] [DecidableEq (centerSubring (W.comap (algebraMap E E')) A.toSubring)]
     {D : ι → Derivation S (centerSubring (W.comap (algebraMap E E')) A.toSubring)
       (centerSubring (W.comap (algebraMap E E')) A.toSubring)}
     {x : ι → centerSubring (W.comap (algebraMap E E')) A.toSubring}
@@ -189,7 +193,7 @@ theorem hasRegularCenter_of_derivLogJacobian_eq_span_of_residue [PerfectRing k p
     {f : centerSubring (W.comap (algebraMap E E')) A.toSubring}
     (hf : algebraMap E E' (f : E) = θ ^ p) {S ι : Type*} [CommRing S]
     [Algebra S (centerSubring (W.comap (algebraMap E E')) A.toSubring)] [Fintype ι]
-    [DecidableEq ι]
+    [DecidableEq ι] [DecidableEq (centerSubring (W.comap (algebraMap E E')) A.toSubring)]
     {D : ι → Derivation S (centerSubring (W.comap (algebraMap E E')) A.toSubring)
       (centerSubring (W.comap (algebraMap E E')) A.toSubring)}
     {x : ι → centerSubring (W.comap (algebraMap E E')) A.toSubring}
@@ -209,6 +213,7 @@ theorem RegularParametersArePBasis.hasRegularCenter_of_derivLogJacobian_eq_span
     (W : ValuationSubring E') {A : Subalgebra k E} (hAV : ∀ a ∈ A, a ∈ W.comap (algebraMap E E'))
     (hA : IsAffineModel A)
     [IsRegularLocalRing (centerSubring (W.comap (algebraMap E E')) A.toSubring)]
+    [DecidableEq (centerSubring (W.comap (algebraMap E E')) A.toSubring)]
     (hκ : Function.Bijective
       (algebraMap k (ResidueField (centerSubring (W.comap (algebraMap E E')) A.toSubring))))
     {n : ℕ} {z : Fin n → centerSubring (W.comap (algebraMap E E')) A.toSubring}
@@ -222,7 +227,7 @@ theorem RegularParametersArePBasis.hasRegularCenter_of_derivLogJacobian_eq_span
               derivLogJacobian D z Δ f = Ideal.span {∏ i ∈ Δ, z i ^ α i} →
                 HasRegularCenter k W (algebraMap E E' '' (A : Set E)) := by
   classical
-  have := essFiniteType_centerSubring hAV hA.1
+  have := essFiniteType_centerSubring (V := W.comap (algebraMap E E')) hA.1
   have : CharP (centerSubring (W.comap (algebraMap E E')) A.toSubring) p :=
     charP_of_injective_algebraMap (algebraMap k _).injective p
   obtain ⟨D, hc, -⟩ := h.isMonomialModPow hκ hz hs
@@ -234,9 +239,9 @@ end Corollary
 
 section Polynomial
 
-open MvPolynomial Singularity.Algebra
+open MvPolynomial
 
-variable {σ : Type*} {k E : Type*} [Field k] [Field E] [Algebra k E]
+variable {σ : Type*} {k : Type v} {E : Type u} [Field k] [Field E] [Algebra k E]
   [Algebra (MvPolynomial σ k) E] [IsScalarTower k (MvPolynomial σ k) E]
 
 variable (σ k E) in
@@ -252,7 +257,7 @@ theorem algebraMap_mem_mvPolynomialModel (g : MvPolynomial σ k) :
 theorem isAffineModel_mvPolynomialModel [Finite σ] [IsFractionRing (MvPolynomial σ k) E] :
     IsAffineModel (mvPolynomialModel σ k E) := by
   refine ⟨?_, ?_⟩
-  · rw [mvPolynomialModel, AlgHom.range_eq_map]
+  · rw [mvPolynomialModel, ← Algebra.map_top]
     exact (Algebra.FiniteType.out (R := k) (A := MvPolynomial σ k)).map _
   · have : FaithfulSMul (mvPolynomialModel σ k E) E :=
       (faithfulSMul_iff_algebraMap_injective _ E).mpr Subtype.val_injective
@@ -262,72 +267,87 @@ theorem isAffineModel_mvPolynomialModel [Finite σ] [IsFractionRing (MvPolynomia
 
 variable {V : ValuationSubring E}
 
+variable (σ k V) in
 /-- The map from `k[x]` to the local ring `T` of `k[x]` at the center of `V`. -/
-private noncomputable abbrev polyToCenter
-    (hV : ∀ g : MvPolynomial σ k, algebraMap (MvPolynomial σ k) E g ∈ V) :
+noncomputable abbrev polyToCenter :
     MvPolynomial σ k →+* centerSubring V (mvPolynomialModel σ k E).toSubring :=
   (algebraMap (MvPolynomial σ k) E).codRestrict _ fun g =>
     le_centerSubring _ (algebraMap_mem_mvPolynomialModel g)
 
+omit [Algebra k E] [IsScalarTower k (MvPolynomial σ k) E] in
 /-- **The center at the origin.** Let `k[x] ⊆ V` and `v(x_i) < 1` for each `i`. Then a polynomial `g` has `v(g) = 1` if and only if `g` is not in the ideal `(x)` of the origin. -/
 theorem valuation_eq_one_iff_notMem_originIdeal
     (hV : ∀ g : MvPolynomial σ k, algebraMap (MvPolynomial σ k) E g ∈ V)
     (hx : ∀ i, V.valuation (algebraMap (MvPolynomial σ k) E (X i)) < 1) (g : MvPolynomial σ k) :
-    V.valuation (algebraMap (MvPolynomial σ k) E g) = 1 ↔ g ∉ originIdeal σ k := by
+    V.valuation (algebraMap (MvPolynomial σ k) E g) = 1 ↔ g ∉ Algebra.originIdeal σ k := by
   let ψ : MvPolynomial σ k →+* V := (algebraMap (MvPolynomial σ k) E).codRestrict V hV
   let I : Ideal (MvPolynomial σ k) := (maximalIdeal V).comap ψ
   have hI : ∀ g, g ∈ I ↔ V.valuation (algebraMap (MvPolynomial σ k) E g) < 1 := fun g =>
     V.valuation_lt_one_iff (ψ g)
-  have hle : originIdeal σ k ≤ I := by
-    rw [originIdeal_eq_span, Ideal.span_le]
+  have hle : Algebra.originIdeal σ k ≤ I := by
+    rw [Algebra.originIdeal_eq_span, Ideal.span_le]
     rintro _ ⟨i, rfl⟩
     exact (hI _).2 (hx i)
   have hne : I ≠ ⊤ := by
     rw [Ne, Ideal.eq_top_iff_one, hI, map_one, map_one]
     exact lt_irrefl 1
-  have heq : originIdeal σ k = I := (originIdeal_isMaximal σ k).eq_of_le hne hle
+  have heq : Algebra.originIdeal σ k = I :=
+    (Algebra.originIdeal_isMaximal σ k).eq_of_le hne hle
   rw [heq, hI, not_lt]
   exact ⟨fun h => h.ge, fun h => le_antisymm (V.valuation_le_one ⟨_, hV g⟩) h⟩
 
 variable [IsFractionRing (MvPolynomial σ k) E]
 
-/-- **The local ring at the origin is a localization of `k[x]`.** -/
+/-- **The local ring at the origin is a localization of `k[x]`.** Let `k[x] ⊆ V` and `v(x_i) < 1` for each `i`. Then the local ring `T` of `k[x]` at the center of `V` is the localization `k[x]_{(x)}`. -/
 theorem isLocalization_centerSubring_mvPolynomial
     (hV : ∀ g : MvPolynomial σ k, algebraMap (MvPolynomial σ k) E g ∈ V)
-    (hx : ∀ i, V.valuation (algebraMap (MvPolynomial σ k) E (X i)) < 1) :
-    letI := (polyToCenter hV).toAlgebra
-    IsLocalization (originIdeal σ k).primeCompl
-      (centerSubring V (mvPolynomialModel σ k E).toSubring) := by
-  letI := (polyToCenter hV).toAlgebra
-  refine isLocalization_centerSubring (fun a b h => IsFractionRing.injective (MvPolynomial σ k) E
-    (congrArg Subtype.val h)) (fun z hz => ?_) _ fun g =>
-      (valuation_eq_one_iff_notMem_originIdeal hV hx g).symm
-  obtain ⟨g, rfl⟩ := hz
-  exact ⟨g, rfl⟩
-
-variable [Fintype σ] [DecidableEq σ] {p : ℕ} [Fact p.Prime] [CharP k p] [PerfectRing k p]
-
-/-- **The derivations `∂/∂x_i` of the local ring at the origin.** Let `k[x] ⊆ V` and `v(x_i) < 1` for each `i`. Then there are `k`-derivations `D_i` of `T = k[x]_{(x)}` with `D_i x_j = δ_{ij}`. -/
-theorem exists_derivation_dual_mvPolynomial
-    (hV : ∀ g : MvPolynomial σ k, algebraMap (MvPolynomial σ k) E g ∈ V)
     (hx : ∀ i, V.valuation (algebraMap (MvPolynomial σ k) E (X i)) < 1)
-    (x : σ → centerSubring V (mvPolynomialModel σ k E).toSubring)
-    (hxX : ∀ i, (x i : E) = algebraMap (MvPolynomial σ k) E (X i)) :
-    ∃ D : σ → Derivation k (centerSubring V (mvPolynomialModel σ k E).toSubring)
-        (centerSubring V (mvPolynomialModel σ k E).toSubring),
-      ∀ i j, D i (x j) = if i = j then 1 else 0 := by
-  letI := (polyToCenter hV).toAlgebra
-  have : IsScalarTower k (MvPolynomial σ k) (centerSubring V (mvPolynomialModel σ k E).toSubring) :=
-    IsScalarTower.of_algebraMap_eq fun c => Subtype.ext (IsScalarTower.algebraMap_apply k _ E c)
-  have := isLocalization_centerSubring_mvPolynomial hV hx
-  have hxa : ∀ j, x j = algebraMap (MvPolynomial σ k) _ (X j) := fun j => Subtype.ext (hxX j)
-  refine ⟨fun i => localizationDerivation (originIdeal σ k).primeCompl (pderiv i), fun i j => ?_⟩
-  rw [hxa, localizationDerivation_algebraMap, pderiv_X, Pi.single_apply]
-  split_ifs with h1 h2 h2
-  · exact map_one _
-  · exact absurd h1.symm h2
-  · exact absurd h2.symm h1
-  · exact map_zero _
+    [Algebra (MvPolynomial σ k) (centerSubring V (mvPolynomialModel σ k E).toSubring)]
+    (hT : ∀ g, (algebraMap (MvPolynomial σ k)
+      (centerSubring V (mvPolynomialModel σ k E).toSubring) g : E) =
+        algebraMap (MvPolynomial σ k) E g) :
+    IsLocalization (Algebra.originIdeal σ k).primeCompl
+      (centerSubring V (mvPolynomialModel σ k E).toSubring) := by
+  refine isLocalization_centerSubring (fun a b h => IsFractionRing.injective (MvPolynomial σ k) E
+    ?_) (fun z hz => ?_) _ fun g => ?_
+  · have h' := congrArg Subtype.val h
+    rwa [hT, hT] at h'
+  · obtain ⟨g, rfl⟩ := hz
+    exact ⟨g, hT g⟩
+  · rw [hT]
+    exact (valuation_eq_one_iff_notMem_originIdeal hV hx g).symm
+
+/-- The isomorphism of `k[x]_{(x)}` with the local ring of `k[x]` at the center of `V`. -/
+private noncomputable def originEquiv
+    (hV : ∀ g : MvPolynomial σ k, algebraMap (MvPolynomial σ k) E g ∈ V)
+    (hx : ∀ i, V.valuation (algebraMap (MvPolynomial σ k) E (X i)) < 1) :
+    Algebra.OriginLocalRing σ k ≃+* centerSubring V (mvPolynomialModel σ k E).toSubring :=
+  letI := (polyToCenter σ k V).toAlgebra
+  haveI := isLocalization_centerSubring_mvPolynomial hV hx fun _ => rfl
+  (IsLocalization.algEquiv (Algebra.originIdeal σ k).primeCompl (Algebra.OriginLocalRing σ k)
+    (centerSubring V (mvPolynomialModel σ k E).toSubring)).toRingEquiv
+
+private theorem coe_originEquiv_algebraMap
+    (hV : ∀ g : MvPolynomial σ k, algebraMap (MvPolynomial σ k) E g ∈ V)
+    (hx : ∀ i, V.valuation (algebraMap (MvPolynomial σ k) E (X i)) < 1) (g : MvPolynomial σ k) :
+    (originEquiv hV hx (algebraMap (MvPolynomial σ k) (Algebra.OriginLocalRing σ k) g) : E) =
+      algebraMap (MvPolynomial σ k) E g := by
+  let := (polyToCenter σ k V).toAlgebra
+  have := isLocalization_centerSubring_mvPolynomial hV hx fun _ => rfl
+  exact congrArg Subtype.val (AlgEquiv.commutes (IsLocalization.algEquiv
+    (Algebra.originIdeal σ k).primeCompl (Algebra.OriginLocalRing σ k)
+    (centerSubring V (mvPolynomialModel σ k E).toSubring)) g)
+
+variable [Fintype σ]
+
+/-- **The local ring at the origin is regular.** -/
+theorem isRegularLocalRing_centerSubring_mvPolynomial
+    (hV : ∀ g : MvPolynomial σ k, algebraMap (MvPolynomial σ k) E g ∈ V)
+    (hx : ∀ i, V.valuation (algebraMap (MvPolynomial σ k) E (X i)) < 1) :
+    IsRegularLocalRing (centerSubring V (mvPolynomialModel σ k E).toSubring) :=
+  have : IsRegularLocalRing (Algebra.OriginLocalRing σ k) :=
+    Algebra.isRegularLocalRing_originLocalRing σ k
+  IsRegularLocalRing.of_ringEquiv (originEquiv hV hx)
 
 /-- A ring isomorphism of local rings maps a regular system of parameters to a regular system of parameters. -/
 theorem IsRegularSystemOfParameters.image_ringEquiv {R T : Type*} [CommRing R] [CommRing T]
@@ -337,10 +357,78 @@ theorem IsRegularSystemOfParameters.image_ringEquiv {R T : Type*} [CommRing R] [
   · rw [Finset.coe_image, ← Ideal.map_span, hs.1, map_ringEquiv_maximalIdeal]
   · rw [Finset.card_image_of_injective _ e.injective, ← ringKrullDim_eq_of_ringEquiv e, hs.2]
 
+/-- **The variables are a regular system of parameters at the origin.** -/
+theorem isRegularSystemOfParameters_centerSubring_mvPolynomial
+    [IsLocalRing (centerSubring V (mvPolynomialModel σ k E).toSubring)]
+    [DecidableEq (centerSubring V (mvPolynomialModel σ k E).toSubring)]
+    (hV : ∀ g : MvPolynomial σ k, algebraMap (MvPolynomial σ k) E g ∈ V)
+    (hx : ∀ i, V.valuation (algebraMap (MvPolynomial σ k) E (X i)) < 1)
+    (x : σ → centerSubring V (mvPolynomialModel σ k E).toSubring)
+    (hxX : ∀ i, (x i : E) = algebraMap (MvPolynomial σ k) E (X i)) :
+    IsRegularSystemOfParameters (univ.image x) := by
+  classical
+  have h := (Algebra.isRegularSystemOfParameters_X σ k).image_ringEquiv (originEquiv hV hx)
+  rwa [Finset.image_image, show (originEquiv hV hx ∘ fun i : σ =>
+      algebraMap (MvPolynomial σ k) (Algebra.OriginLocalRing σ k) (X i)) = x from
+    funext fun i => Subtype.ext ((coe_originEquiv_algebraMap hV hx _).trans (hxX i).symm)] at h
+
+omit [Algebra k E] [IsScalarTower k (MvPolynomial σ k) E] [Fintype σ] in
+theorem injective_of_coe_eq_X {x : σ → E} (hxX : ∀ i, x i = algebraMap (MvPolynomial σ k) E (X i)) :
+    Function.Injective x := fun i j h => by
+  rw [hxX, hxX] at h
+  exact X_injective (IsFractionRing.injective (MvPolynomial σ k) E h)
+
+variable [DecidableEq σ] {p : ℕ} [Fact p.Prime] [CharP k p] [PerfectRing k p]
+
+/-- **The variables are a family of coordinates at the origin.** Let `k` be a perfect field of characteristic `p`, let `k[x] ⊆ V` and `v(x_i) < 1` for each `i`. Then each family of derivations `D_i` of the local ring `T = k[x]_{(x)}` with `D_i x_j = δ_{ij}` is a family of coordinates with the variables. -/
+theorem isCoordinateFamily_centerSubring_mvPolynomial
+    (hV : ∀ g : MvPolynomial σ k, algebraMap (MvPolynomial σ k) E g ∈ V)
+    (hx : ∀ i, V.valuation (algebraMap (MvPolynomial σ k) E (X i)) < 1) {S : Type*} [CommRing S]
+    [Algebra S (centerSubring V (mvPolynomialModel σ k E).toSubring)]
+    {D : σ → Derivation S (centerSubring V (mvPolynomialModel σ k E).toSubring)
+      (centerSubring V (mvPolynomialModel σ k E).toSubring)}
+    {x : σ → centerSubring V (mvPolynomialModel σ k E).toSubring}
+    (hxX : ∀ i, (x i : E) = algebraMap (MvPolynomial σ k) E (X i))
+    (hD : ∀ i j, D i (x j) = if i = j then 1 else 0) : IsCoordinateFamily p D x := by
+  let := (polyToCenter σ k V).toAlgebra
+  have := isLocalization_centerSubring_mvPolynomial hV hx fun _ => rfl
+  have : CharP (centerSubring V (mvPolynomialModel σ k E).toSubring) p :=
+    charP_of_injective_algebraMap (algebraMap k _).injective p
+  refine isCoordinateFamily_of_forall_mem hD fun g => ?_
+  have h := mem_frobeniusAdjoin_of_isLocalization (Algebra.originIdeal σ k).primeCompl
+    (mem_frobeniusAdjoin_X σ k p) g
+  rwa [show (fun i => algebraMap (MvPolynomial σ k)
+      (centerSubring V (mvPolynomialModel σ k E).toSubring) (X i)) = x from
+    funext fun j => Subtype.ext (hxX j).symm] at h
+
+omit [Fintype σ] in
+/-- **The derivations `∂/∂x_i` of the local ring at the origin.** Let `k[x] ⊆ V` and `v(x_i) < 1` for each `i`. Then there are `k`-derivations `D_i` of `T = k[x]_{(x)}` with `D_i x_j = δ_{ij}`. -/
+theorem exists_derivation_dual_mvPolynomial
+    (hV : ∀ g : MvPolynomial σ k, algebraMap (MvPolynomial σ k) E g ∈ V)
+    (hx : ∀ i, V.valuation (algebraMap (MvPolynomial σ k) E (X i)) < 1)
+    (x : σ → centerSubring V (mvPolynomialModel σ k E).toSubring)
+    (hxX : ∀ i, (x i : E) = algebraMap (MvPolynomial σ k) E (X i)) :
+    ∃ D : σ → Derivation k (centerSubring V (mvPolynomialModel σ k E).toSubring)
+        (centerSubring V (mvPolynomialModel σ k E).toSubring),
+      ∀ i j, D i (x j) = if i = j then 1 else 0 := by
+  let := (polyToCenter σ k V).toAlgebra
+  have : IsScalarTower k (MvPolynomial σ k) (centerSubring V (mvPolynomialModel σ k E).toSubring) :=
+    IsScalarTower.of_algebraMap_eq fun c => Subtype.ext (IsScalarTower.algebraMap_apply k _ E c)
+  have := isLocalization_centerSubring_mvPolynomial hV hx fun _ => rfl
+  have hxa : ∀ j, x j = algebraMap (MvPolynomial σ k) _ (X j) := fun j => Subtype.ext (hxX j)
+  refine ⟨fun i => localizationDerivation (Algebra.originIdeal σ k).primeCompl (pderiv i),
+    fun i j => ?_⟩
+  rw [hxa, localizationDerivation_algebraMap, pderiv_X, Pi.single_apply]
+  split_ifs with h1 h2 h2
+  · exact map_one _
+  · exact absurd h1.symm h2
+  · exact absurd h2.symm h1
+  · exact map_zero _
+
 /-- **Corollary 2.8.11 for the polynomial ring, with no hypothesis on the coordinates** (Volume 9 of the handbook). Let `k` be a perfect field of characteristic `p`, and let `E` be the field of fractions of `k[x_i : i ∈ σ]`. Let `E'/E` be an extension of degree `p`, and let `W` be a valuation subring of `E'` such that `v = W ∩ E` contains `k[x]` and has its center at the origin: `v(x_i) < 1` for each `i`. Then `R = T_{k[x]}` is the local ring `k[x]_{(x)}`, and it is regular. Let `D_i` be derivations of `R` with `D_i x_j = δ_{ij}` (`Singularity.exists_derivation_dual_mvPolynomial`). Let `θ ∈ E' \ E` with `θ ^ p = f ∈ R`. If `J_D(f) = x^α R` for a set `Δ` of indices, then `W` has a regular center on an affine model of `E'/k` that contains `k[x]`.
 
 Each `k`-rational center of `v` on `k[x]` is the origin after a translation of the variables. The derivations can be over any base ring `S`. -/
-theorem hasRegularCenter_of_derivLogJacobian_eq_span_mvPolynomial {E' : Type*} [Field E']
+theorem hasRegularCenter_of_derivLogJacobian_eq_span_mvPolynomial {E' : Type u} [Field E']
     [Algebra k E'] [Algebra E E'] [IsScalarTower k E E'] (hfin : finrank E E' = p)
     (W : ValuationSubring E')
     (hW : ∀ g : MvPolynomial σ k,
@@ -359,37 +447,19 @@ theorem hasRegularCenter_of_derivLogJacobian_eq_span_mvPolynomial {E' : Type*} [
     {Δ : Finset σ} {α : σ → ℕ} (hJ : derivLogJacobian D x Δ f = Ideal.span {∏ i ∈ Δ, x i ^ α i}) :
     HasRegularCenter k W (algebraMap E E' '' (mvPolynomialModel σ k E : Set E)) := by
   classical
-  set R := centerSubring (W.comap (algebraMap E E')) (mvPolynomialModel σ k E).toSubring
-  letI := (polyToCenter hW).toAlgebra
-  have hloc := isLocalization_centerSubring_mvPolynomial hW hx
-  have : CharP R p := charP_of_injective_algebraMap (algebraMap k R).injective p
-  have hxa : ∀ j, x j = algebraMap (MvPolynomial σ k) R (X j) := fun j => Subtype.ext (hxX j)
-  -- The coordinates
-  have hc : IsCoordinateFamily p D x := by
-    refine isCoordinateFamily_of_forall_mem hD fun g => ?_
-    have h := mem_frobeniusAdjoin_of_isLocalization (originIdeal σ k).primeCompl
-      (mem_frobeniusAdjoin_X σ k p) g
-    rwa [show (fun i => algebraMap (MvPolynomial σ k) R (X i)) = x from funext fun j => (hxa j).symm]
-      at h
-  -- The isomorphism with the local ring at the origin
-  let e : OriginLocalRing σ k ≃+* R :=
-    (IsLocalization.algEquiv (originIdeal σ k).primeCompl (OriginLocalRing σ k) R).toRingEquiv
-  have he : ∀ i, e (originCoord σ k i) = x i := fun i => by
-    rw [hxa]
-    exact AlgEquiv.commutes _ (X i)
-  have : IsRegularLocalRing (OriginLocalRing σ k) := isRegularLocalRing_originLocalRing σ k
-  have : IsRegularLocalRing R := IsRegularLocalRing.of_ringEquiv e
-  have hs : IsRegularSystemOfParameters (univ.image x) := by
-    have h := (isRegularSystemOfParameters_X σ k).image_ringEquiv e
-    rwa [Finset.image_image, show e ∘ _ = x from funext he] at h
-  have hxinj : Function.Injective x := fun i j h => by
-    rw [← he, ← he] at h
-    exact algebraMap_X_injective σ k (e.injective h)
-  have hmax : ∀ i, x i ∈ maximalIdeal R := fun i => hs.1 ▸ Ideal.subset_span (by simp)
-  exact hasRegularCenter_of_derivLogJacobian_eq_span hfin W (fun a ha => by
-      obtain ⟨g, rfl⟩ := ha
-      exact hW g) isAffineModel_mvPolynomialModel hθ hf hc (hc.exists_pow_eq_residue hmax) hs
-    hxinj hJ
+  have := isRegularLocalRing_centerSubring_mvPolynomial hW hx
+  have : CharP (centerSubring (W.comap (algebraMap E E')) (mvPolynomialModel σ k E).toSubring) p :=
+    charP_of_injective_algebraMap (algebraMap k _).injective p
+  have hc := isCoordinateFamily_centerSubring_mvPolynomial (p := p) hW hx hxX hD
+  have hs := isRegularSystemOfParameters_centerSubring_mvPolynomial hW hx x hxX
+  have hxinj : Function.Injective x :=
+    fun i j h => injective_of_coe_eq_X (k := k) hxX (congrArg Subtype.val h)
+  have hmax : ∀ i, x i ∈ maximalIdeal _ := fun i => hs.1 ▸ Ideal.subset_span (by simp)
+  have hAV : ∀ a ∈ mvPolynomialModel σ k E, a ∈ W.comap (algebraMap E E') := by
+    rintro _ ⟨g, rfl⟩
+    exact hW g
+  exact hasRegularCenter_of_derivLogJacobian_eq_span hfin W hAV isAffineModel_mvPolynomialModel hθ
+    hf hc (hc.exists_pow_eq_residue hmax) hs hxinj hJ
 
 end Polynomial
 
