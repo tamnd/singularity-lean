@@ -70,21 +70,22 @@ theorem exists_bound_eval (q : L[X]) : ∃ M : ℝ≥0, ∀ e : L, v e ≤ 1 →
   refine v.map_sum_le fun i hi => ?_
   rw [map_mul, map_pow]
   calc v (q.coeff i) * v e ^ i ≤ v (q.coeff i) :=
-        mul_le_of_le_one_right (zero_le _) (pow_le_one₀ (zero_le _) he)
-    _ ≤ _ := Finset.single_le_sum (fun j _ => zero_le (v (q.coeff j))) hi
+        mul_le_of_le_one_right zero_le (pow_le_one₀ zero_le he)
+    _ ≤ _ := Finset.single_le_sum (f := fun j => v (q.coeff j)) (fun j _ => zero_le)
+        hi
 
 /-- **A bound on the unit ball in two variables.** A polynomial `Q(T, Y)` over `L` has bounded values `Q(e, z)` on the set of `(e, z)` with `v e ≤ 1` and `v z ≤ 1`. -/
 theorem exists_bound_evalEval (Q : L[X][X]) :
     ∃ M : ℝ≥0, ∀ e z : L, v e ≤ 1 → v z ≤ 1 → v (Q.evalEval e z) ≤ M := by
   choose M hM using fun i => exists_bound_eval v (Q.coeff i)
   refine ⟨∑ i ∈ Q.support, M i, fun e z he hz => ?_⟩
-  rw [evalEval, eval_eq_sum, Polynomial.sum_def, eval_finset_sum]
+  rw [evalEval, eval_eq_sum (p := Q), Polynomial.sum_def, eval_finsetSum]
   refine v.map_sum_le fun i hi => ?_
   rw [eval_mul, eval_pow, eval_C, map_mul, map_pow]
   calc v ((Q.coeff i).eval e) * v z ^ i ≤ v ((Q.coeff i).eval e) :=
-        mul_le_of_le_one_right (zero_le _) (pow_le_one₀ (zero_le _) hz)
+        mul_le_of_le_one_right zero_le (pow_le_one₀ zero_le hz)
     _ ≤ M i := hM i e he
-    _ ≤ _ := Finset.single_le_sum (fun j _ => zero_le (M j)) hi
+    _ ≤ _ := Finset.single_le_sum (fun j _ => zero_le) hi
 
 end Bounds
 
@@ -125,7 +126,7 @@ theorem exists_valuation_sub_le (t a : L) (f : L[X][X]) (hf0 : f.evalEval t a = 
   obtain ⟨R, hR⟩ : X ^ 2 ∣ P - C p0 - X * C p1 := by
     rw [X_pow_dvd_iff]
     intro d hd
-    interval_cases d <;> simp [p0, p1, coeff_X_mul_zero]
+    interval_cases d <;> simp [p0, p1]
   have hp0 : p0.coeff 0 = 0 := by
     have h := evalEval_shift t a 0 0 f
     rw [zero_add, zero_add, hf0, ← hP] at h
@@ -159,16 +160,16 @@ theorem exists_valuation_sub_le (t a : L) (f : L[X][X]) (hf0 : f.evalEval t a = 
     apply mul_left_cancel₀ he
     linear_combination E1 + E2 + e * E3 + (-(l * e)) * E4
   rw [key, map_mul, mul_comm]
-  refine mul_le_mul_of_nonneg_right ?_ (zero_le _)
+  refine mul_le_mul_of_nonneg_right ?_ zero_le
   have h1 : v (A₁.eval e) ≤ M₁ + M₂ + M₃ :=
     (hM₁ e hve).trans (le_add_right (le_add_right le_rfl))
   have h2 : v (l * B.eval e) ≤ M₁ + M₂ + M₃ := by
     rw [map_mul]
-    exact (mul_le_of_le_one_left (zero_le _) hvl).trans
+    exact (mul_le_of_le_one_left zero_le hvl).trans
       ((hM₂ e hve).trans (le_add_right (le_add_left le_rfl)))
   have h3 : v (l ^ 2 * R.evalEval e (-(l * e))) ≤ M₁ + M₂ + M₃ := by
     rw [map_mul, map_pow]
-    exact (mul_le_of_le_one_left (zero_le _) (pow_le_one₀ (zero_le _) hvl)).trans
+    exact (mul_le_of_le_one_left zero_le (pow_le_one₀ zero_le hvl)).trans
       ((hM₃ e (-(l * e)) hve hvz).trans (le_add_left le_rfl))
   exact v.map_add_le (v.map_sub_le h1 h2) h3
 
@@ -219,7 +220,7 @@ theorem eq_of_valuation_mul_sub_lt (k : Subfield L) (hk : ∀ c ∈ k, c ≠ 0 �
     rw [e]
     exact v.map_sub_lt h h'
   rw [map_mul] at h2
-  exact lt_of_mul_lt_mul_right (by rwa [one_mul]) (zero_le (v c))
+  exact lt_of_mul_lt_mul_right (by rwa [one_mul]) zero_le
 
 /-- If `v` is trivial on `k`, then `v λ ≤ 1` for each `λ ∈ k`. -/
 theorem valuation_le_one_of_mem (k : Subfield L) (hk : ∀ c ∈ k, c ≠ 0 → v c = 1) {l : L}
@@ -241,7 +242,7 @@ theorem exists_witness (k : Subfield L) (hk : ∀ σ : G, ∀ c ∈ k, σ • c 
     intro σ hσ
     rw [Subgroup.mem_inf, MulAction.mem_stabilizer_iff, MulAction.mem_stabilizer_iff] at hσ
     rw [MulAction.mem_stabilizer_iff, hfix, hσ.1, hσ.2]
-  obtain ⟨σ, hσ, hσH⟩ := SetLike.exists_of_lt (lt_of_le_of_ne hle (Ne.symm hne))
+  obtain ⟨σ, hσ, hσH⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hle (Ne.symm hne))
   rw [MulAction.mem_stabilizer_iff, hfix] at hσ
   have h : σ • a - a = -(l * (σ • t - t)) := by linear_combination hσ
   refine ⟨σ, fun h0 => hσH ?_, h⟩
@@ -259,14 +260,14 @@ theorem exists_subsingleton_near (k : Subfield L) (hk : ∀ c ∈ k, c ≠ 0 →
   obtain ⟨c, M, hM⟩ := exists_valuation_sub_le v t a f hf0
   set c₁ := (derivative f).evalEval t a
   have hc₁ : 0 < v c₁ := (v.pos_iff).mpr hf1
-  have hM1 : 0 < M + 1 := add_pos_of_nonneg_of_pos (zero_le _) one_pos
+  have hM1 : 0 < M + 1 := add_pos_of_nonneg_of_pos zero_le one_pos
   refine ⟨min 1 (v c₁ / (M + 1)), lt_min one_pos (div_pos hc₁ hM1), min_le_left _ _, ?_⟩
   have hnear : ∀ l, l ∈ k → ∀ e : L, e ≠ 0 → v e < min 1 (v c₁ / (M + 1)) →
       f.evalEval (e + t) (-(l * e) + a) = 0 → v (l * c₁ - c) < v c₁ := by
     intro l hl e he hve hroot
     have hve1 : v e ≤ 1 := (hve.trans_le (min_le_left _ _)).le
     calc v (l * c₁ - c) ≤ M * v e := hM e l he hve1 (valuation_le_one_of_mem k hk hl) hroot
-      _ ≤ (M + 1) * v e := mul_le_mul_of_nonneg_right (le_add_right le_rfl) (zero_le _)
+      _ ≤ (M + 1) * v e := mul_le_mul_of_nonneg_right (le_add_right le_rfl) zero_le
       _ < (M + 1) * (v c₁ / (M + 1)) :=
           mul_lt_mul_of_pos_left (hve.trans_le (min_le_right _ _)) hM1
       _ = v c₁ := by field_simp
@@ -302,13 +303,12 @@ theorem finite_stabilizer_ne [TopologicalSpace G] [CompactSpace G] (K₀ k : Sub
   by_cases hsmall : v (τ • t - t) < δ
   · exact Or.inl ⟨hl, _, hε, hsmall, hroot⟩
   · right
-    push_neg at hsmall
+    rw [not_lt] at hsmall
     obtain ⟨σ, hσT, hτσ⟩ := Set.mem_iUnion₂.mp (hT (Set.mem_univ τ))
     refine Set.mem_iUnion₂.mpr ⟨σ, hσT, hl, ?_⟩
     obtain ⟨h1, h2⟩ := hτσ
     have hσ : δ ≤ v (σ • t - t) := by
-      by_contra hlt
-      push_neg at hlt
+      refine not_lt.mp fun hlt => ?_
       have hrσ : r σ = δ := max_eq_right hlt.le
       have e : τ • t - t = (τ • t - σ • t) + (σ • t - t) := by ring
       have : v (τ • t - t) < δ := by
@@ -322,7 +322,7 @@ theorem finite_stabilizer_ne [TopologicalSpace G] [CompactSpace G] (K₀ k : Sub
     rw [e]
     refine v.map_sub_lt ?_ h2
     rw [Valuation.map_neg, map_mul]
-    exact (mul_le_of_le_one_left (zero_le _) (valuation_le_one_of_mem k hk hl)).trans_lt h1
+    exact (mul_le_of_le_one_left zero_le (valuation_le_one_of_mem k hk hl)).trans_lt h1
 
 /-- **A good value of `λ`.** In the stabilizer lemma (Volume 9, Lemma 7.3.1 of the handbook, which is Lemma 6.6.1), let `k` be infinite. Then some `λ ∈ k` has `Stab(a + λ t) = Stab(t) ∩ Stab(a)`. -/
 theorem exists_stabilizer_eq [TopologicalSpace G] [CompactSpace G] (K₀ k : Subfield L)
@@ -333,7 +333,7 @@ theorem exists_stabilizer_eq [TopologicalSpace G] [CompactSpace G] (K₀ k : Sub
     ∃ l ∈ k, MulAction.stabilizer G (a + l * t) =
       MulAction.stabilizer G t ⊓ MulAction.stabilizer G a := by
   obtain ⟨l, hl, hl'⟩ :=
-    (hkinf.diff (finite_stabilizer_ne v K₀ k hkK₀ hK₀ hk t a ht ha f hf hf0 hf1)).nonempty
+    (hkinf.sdiff (finite_stabilizer_ne v K₀ k hkK₀ hK₀ hk t a ht ha f hf hf0 hf1)).nonempty
   refine ⟨l, hl, ?_⟩
   by_contra h
   exact hl' ⟨hl, h⟩
@@ -351,10 +351,12 @@ theorem orbitContinuous_of_continuousSMul [Valued L ℝ≥0]
   have hball : {x : L | Valued.v (x - σ₀ • y) < γ} ∈ 𝓝 (σ₀ • y) := by
     rw [Valued.mem_nhds]
     refine ⟨Units.mk0 ((Valued.v : Valuation L ℝ≥0).restrict (w ^ n))
-      ((Valuation.restrict_pos_iff (v := (Valued.v : Valuation L ℝ≥0)) _).mpr (pos_iff_ne_zero.mpr hu)).ne', ?_⟩
+      ((Valuation.restrict_pos_iff (v := (Valued.v : Valuation L ℝ≥0)) _).mpr
+        (pos_iff_ne_zero.mpr hu)).ne', ?_⟩
     intro x hx
-    have hx' : Valued.v (x - σ₀ • y) < Valued.v (w ^ n) :=
-      Valuation.restrict_lt_iff.mp (by simpa only [Set.mem_setOf_eq, Units.val_mk0] using hx)
+    have hx' : Valued.v (x - σ₀ • y) < Valued.v (w ^ n) := by
+      rw [← Valuation.restrict_lt_iff]
+      simpa using hx
     rw [map_pow] at hx'
     exact hx'.trans hn
   exact ((continuous_id.smul continuous_const).tendsto σ₀).eventually hball
@@ -440,10 +442,8 @@ theorem isPBasis_insert {B : Finset F} {t t' : F} (htB : t ∉ B) (hB : IsPBasis
     apply IntermediateField.eq_of_le_of_finrank_eq le_top
     rw [hE', IntermediateField.finrank_top', hF]
   refine ⟨hind, ?_⟩
-  rw [span_pMonomial_eq, ← adjoin_toSubalgebra_pSubring]
-  intro x _
-  rw [htop]
-  exact IntermediateField.mem_top
+  rw [span_pMonomial_eq, ← adjoin_toSubalgebra_pSubring, htop]
+  simp
 
 /-- **The separability** (Volume 9, Theorem 7.3.4, part 1, which is Theorem 6.6.3, part 1, of the handbook). Let `F` be finitely generated over `k`, let `insert t B` be a `p`-basis of `F` over `k` with `t ∉ B`, and let `t' ∉ L(B)` with `L = k F^p`. Then `F` is separable algebraic over `k(B, t')`. This uses Lemma 3.55.5, part 2 (`Singularity.T1PBasisExists.isSeparable_adjoin_of_isPBasis`). -/
 theorem isSeparable_adjoin_insert [Algebra.EssFiniteType k F] {B : Finset F} {t t' : F}
