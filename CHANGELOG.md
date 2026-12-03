@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the henselian rationality of $F$ for Target T4 from the perturbation (issue #676, box A3), in `Singularity/Valuation/T4HenselianRational.lean` (Volume 9, Theorem 3.57.5 of the handbook, the first part, with Step 3 of the proof). `T4HenselianRational.henselianRationalCompleteFirstLevel_of_perturbation` proves `T4Assembly.HenselianRationalCompleteFirstLevel p` from `T4Assembly.PerturbationInClosure p`. The field $k(B)$ of a $p$-basis $B$ through $(x, z)$ is dense in $F$, and $F$ is separable over $k(B)$. `mem_henselization_of_isSeparable` puts each separable limit of elements of a field $E$ in the henselization of $E$, by Krasner's lemma (`mem_of_isSeparable_of_forall_valuation_sub_lt`). `PerturbationInClosure` is not proved, so `HenselianRationalCompleteFirstLevel` is not proved without a hypothesis.
+
 ## 0.5.3 - 2026-12-03
 
 ### Added
