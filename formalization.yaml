@@ -16623,3 +16623,59 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), item B3.1. The statement RegularParametersArePBasis gives a family of coordinates for a regular system of parameters and the monomial form of Volume IX, Proposition 2.8.10 of the handbook. RegularParametersArePBasis is a hypothesis.'
+    - name: Singularity.T5Perturb.aeval_add_eq_sum_hasseDeriv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E1. The Taylor formula G(eta + z) = sum over l of (D^l G)(eta) z^l with the Hasse derivatives D^l, for G in B[X].'
+    - name: Singularity.T5Perturb.valuation_aeval_hasseDeriv_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E2, Lemma P2 of Section 9.4 of the handbook, for polynomials. If the distance of eta from the algebraic closure of B is at most v(y), then v((D^l G)(eta)) >= v(G(eta)) - l v(y) for G in B[X].'
+    - name: Singularity.T5Perturb.exists_valuation_sub_lt_of_isTranscendentalType
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E3, Lemma P1 of Section 9.4 of the handbook. For a limit t of a pseudo Cauchy sequence c in L of transcendental type and a algebraic over L there is n with v(t - c n) > v(t - a). So the distance of t from the algebraic closure of L is the distance from L.'
+    - name: Singularity.T5Perturb.perturbationEquiv
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E4. For eta and eta'' transcendental over B, the B-isomorphism B(eta) to B(eta'') that maps eta to eta''.'
+    - name: Singularity.T5Perturb.valuation_perturbationEquiv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E4, Lemma P3 of Section 9.4 of the handbook. If v(eta'' - eta) > v(y) and the distance of eta from the algebraic closure of B is at most v(y), then perturbationEquiv keeps the valuation.'
+    - name: Singularity.T5Perturb.valuation_perturbationEquiv_sub_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E4, Lemma P3 of Section 9.4 of the handbook. Under the same hypotheses, v(phi x - x) >= v(x) + v(eta'' - eta) - v(y) for x in B(eta).'
+    - name: Singularity.T5Perturb.henselization_adjoin_eq_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E5, Lemma P4 of Section 9.4 of the handbook, with an archimedean value group. If v(eta'' - eta) > v(y), eta'' is in h(B(eta)) and eta is separable over B(eta''), then h(B(eta'')) = h(B(eta)).'
+    - name: Singularity.T5Perturb.PerturbationSeparable
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Level 6, Step 2 of the proof of Lemma P4 of Section 9.4 of the handbook. Under the hypotheses of Lemma P4, eta is separable over B(eta''). A named statement, not an axiom. The proof in the handbook extends the Hasse derivative D^1 to h(B(eta)) with the bound of Lemma P2, and this is not in Lean.'
+    - name: Singularity.T5Perturb.RelativePerturbation
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E5, Lemma P4 of Section 9.4 of the handbook, the relative form of Volume 9, Theorem 3.52.6. If v(eta'' - eta) is more than the distance of eta from the algebraic closure of B and eta'' is in h(B(eta)), then h(B(eta'')) = h(B(eta)). A named statement. It follows from PerturbationSeparable.'
+    - name: Singularity.T5Perturb.relativePerturbation_of_perturbationSeparable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E5. PerturbationSeparable gives RelativePerturbation.'
+    - name: Singularity.T5Perturb.hasPropertyM_of_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E6, Lemma P5 of Section 9.4 of the handbook. The property M is invariant under a k-isomorphism of fields that maps one valuation ring onto the other.'
+    - name: Singularity.T5Perturb.DescentByPerturbation
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7, Theorem P of Section 9.4 of the handbook. Let F be a function field over k with a valuation of rank 1, let B be a subfield of F over k, let eta be in F^h with F in h(B(eta)), and let the distance of eta from the algebraic closure of B be finite. If B(eta) has the property M, then F has the property M. A named statement. It follows from PerturbationSeparable.'
+    - name: Singularity.T5Perturb.descentByPerturbation_of_relativePerturbation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7, the proof of Theorem P of Section 9.4 of the handbook. RelativePerturbation gives DescentByPerturbation, by Lemma P3, Lemma P5 and the transfer of the property M of Volume 9, Theorem 5.10.3.'
+    - name: Singularity.T5Perturb.descentByPerturbation_of_perturbationSeparable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 6, box E7. PerturbationSeparable gives DescentByPerturbation. Theorem P is proved from this named statement only.'
