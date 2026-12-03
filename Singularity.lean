@@ -449,6 +449,7 @@ import Singularity.Valuation.DefectOneFinitelyGenerated
 import Singularity.Valuation.TameCorankOne
 import Singularity.Valuation.PurelyInseparableStepStatement
 import Singularity.Valuation.PropertyM
+import Singularity.Valuation.PropertyMLocalUniformization
 import Singularity.Valuation.TranscendentalDistance
 import Singularity.Valuation.TranscendenceDefectTwo
 import Singularity.Valuation.KrasnerValuation

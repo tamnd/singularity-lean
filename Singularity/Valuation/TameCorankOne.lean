@@ -59,7 +59,7 @@ This file does not prove local uniformization or the property M for any valuatio
 * The proof of Target T2 is not in Lean. Target T3 is open.
 * The file does not prove the inequality `dim_{F_p} Γ/pΓ ≤ r`.
 * The file does not prove the equivalent form of the condition with elements `x_1, ..., x_r` of `K`.
-* There is no relation in Lean between `Singularity.HasPropertyM` and `Singularity.HasLocalUniformization`, so the two statements of Target T2 are separate.
+* The file keeps the two statements of Target T2 separate. The property M gives local uniformization (`Singularity.hasLocalUniformization_of_hasPropertyM` in `Singularity/Valuation/PropertyMLocalUniformization.lean`), but this file does not use it.
 * The file does not prove that the cell `(r, 1)` follows from Target T2 and Target T3. The cell also contains fields `k` that are not algebraically closed.
 * The file does not prove that the class of Target T2 or of Target T3 contains a valuation for a given `r`.
 
