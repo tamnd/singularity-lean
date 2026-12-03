@@ -16139,6 +16139,54 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), item B4.3. This is resolutionDimFourCharP_of_problemW_toricChart without the hypothesis hchart. The other hypotheses are not proved, and this does not prove resolution in dimension 4.'
+    - name: Singularity.hasBestPthPowerApproximation_subtype_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 2, box B2.3. For a subfield K of a field with a valuation subring V, case R for the restriction of V to K holds if and only if some h in K gives the smallest value v(a - h^p).'
+    - name: Singularity.relfinrank_adjoin_eq_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 2, Volume IX, Lemma 11.3.1, part 1 of the handbook. If theta^p = a is in K and a is not a p-th power in K, then [K(theta) : K] = p.'
+    - name: Singularity.isImmediate_adjoin_of_not_hasBestPthPowerApproximation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 2, box B2.2, Volume IX, Theorem 2.8.6, part 2 of the handbook. If the value group is archimedean and the step is in case D, then e = 1 and f = 1 for K(theta)/K. The residue field need not be perfect.'
+    - name: Singularity.ramificationIndex_adjoin_eq_of_hasBestPthPowerApproximation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 2, box B2.3, Volume IX, Theorem 2.8.6, parts 1 and 3 of the handbook. If the residue field of K is perfect and the step is in case R, then e = p and f = 1. The proof uses the fundamental inequality e f <= p. There is no rank hypothesis.'
+    - name: Singularity.residueDegree_adjoin_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 2, Volume IX, Lemma 11.3.4, part 1 of the handbook. If the residue field of K is perfect, then f = 1 for K(theta)/K in both cases.'
+    - name: Singularity.hasBestPthPowerApproximation_iff_ramificationIndex_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 2, box B2.3, Volume IX, Theorem 2.8.6, part 3 of the handbook. With rank one and a perfect residue field, the step is in case R if and only if e = p.'
+    - name: Singularity.hasBestPthPowerApproximation_iff_not_immediate
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 2, box B2.3, Volume IX, Theorem 2.8.6, part 3 of the handbook. With rank one and a perfect residue field, the step is in case R if and only if K(theta)/K is not immediate.'
+    - name: Singularity.ramificationIndex_adjoin_eq_one_or_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 2, Volume IX, Lemma 11.3.4, part 2 of the handbook. With rank one and a perfect residue field, e is 1 or p.'
+    - name: Singularity.defect_adjoin_eq_of_not_hasBestPthPowerApproximation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 2, box B2.4, Volume IX, Theorem 2.8.6, part 4 of the handbook. If the value group is archimedean and the step is in case D, then the defect of K(theta)/K is p. No henselian hypothesis is needed, since V meet K(theta) is the only extension of V meet K.'
+    - name: Singularity.mem_of_mem_henselization_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 2, box B2.4, Volume IX, Lemma 11.3.7, Step 1 of the handbook. If z is in the henselization of F and z^p is in F, then z is in F.'
+    - name: Singularity.not_hasBestPthPowerApproximation_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 2, box B2.4, Volume IX, Lemma 2.8.7 of the handbook. In an algebraically closed field with an archimedean value group, case D over F gives case D over the henselization of F.'
+    - name: Singularity.defect_henselization_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 2, box B2.4, Volume IX, Lemma 2.8.7 of the handbook. In case D over F, the step F^h(theta)/F^h over the henselization has degree p, is immediate and has defect p. Target T7 is not proved.'
     - name: Singularity.T8Join.centerLocalSubalgebra
       kind: definition
       status: proved
