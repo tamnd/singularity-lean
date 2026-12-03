@@ -68,16 +68,14 @@ theorem height_eq_of_isMaximal_mvPolynomial (k : Type*) [Field k] :
     simpa using h0
   | n + 1, P, hP => by
     let e := (MvPolynomial.finSuccEquiv k n).toRingEquiv
-    set Q := P.map (e : MvPolynomial (Fin (n + 1)) k →+* Polynomial (MvPolynomial (Fin n) k))
-    haveI hQ : Q.IsMaximal := Ideal.map_isMaximal_of_equiv e
-    set p := Q.under (MvPolynomial (Fin n) k)
-    have hp : p.IsMaximal := by
-      have h1 : p = Q.comap Polynomial.C := by
-        rw [Ideal.under, Polynomial.algebraMap_eq]
-      rw [h1]
-      exact Polynomial.isMaximal_comap_C_of_isJacobsonRing Q
-    haveI : Q.LiesOver p := ⟨rfl⟩
-    rw [← e.height_map P, Polynomial.height_eq_height_add_one p Q,
+    obtain ⟨Q, hQdef⟩ : ∃ Q : Ideal (Polynomial (MvPolynomial (Fin n) k)), Q = Ideal.map e P :=
+      ⟨_, rfl⟩
+    haveI hQ : Q.IsMaximal := by rw [hQdef]; exact Ideal.map_isMaximal_of_equiv e (hp := hP)
+    set p : Ideal (MvPolynomial (Fin n) k) := Q.comap Polynomial.C with hpdef
+    have hp : p.IsMaximal := Polynomial.isMaximal_comap_C_of_isJacobsonRing Q
+    haveI : Q.LiesOver p :=
+      ⟨(congrArg (fun f => Ideal.comap f Q) Polynomial.algebraMap_eq).symm⟩
+    rw [← e.height_map P, ← hQdef, Polynomial.height_eq_height_add_one p Q,
       height_eq_of_isMaximal_mvPolynomial k n p hp]
     norm_cast
 
@@ -107,7 +105,7 @@ theorem height_eq_of_isIntegral {k R : Type*} [Field k] [CommRing R] [IsDomain R
     have hQ'M : Q' ≤ M := by
       intro x hx
       have h1 : Ideal.Quotient.mk J x ∈ M.map (Ideal.Quotient.mk J) := hQle hx
-      rwa [Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective] at h1 ⊢
+      rw [Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective] at h1
       obtain ⟨y, hy, hyx⟩ := h1
       rw [Ideal.Quotient.eq] at hyx
       have := M.sub_mem hy (hJM hyx)
@@ -262,7 +260,7 @@ theorem isUnit_iff_valuation_eq_one (x : locSubalgebra V R) :
       have h1 : a = (x : F) * b := by rw [hxab, div_mul_cancel₀ _ hb0]
       rw [h1, map_mul, hx, hvb, one_mul]
     have ha0 : a ≠ 0 := ne_zero_of_valuation_eq_one V hva
-    refine isUnit_of_mul_eq_one x ⟨b / a, b, hb, a, ha, hva, rfl⟩ (Subtype.ext ?_)
+    refine IsUnit.of_mul_eq_one (a := x) ⟨b / a, b, hb, a, ha, hva, rfl⟩ (Subtype.ext ?_)
     change (x : F) * (b / a) = 1
     rw [hxab]
     field_simp
@@ -306,7 +304,7 @@ theorem essFiniteType_locSubalgebra (G : Finset F) :
   obtain ⟨a, ha, b, hb, hvb, hxab⟩ := x.2
   have hb0 : b ≠ 0 := ne_zero_of_valuation_eq_one V hvb
   refine ⟨⟨b, le_locSubalgebra V R hb⟩, hsub b hb, ?_, ?_⟩
-  · refine isUnit_of_mul_eq_one _ ⟨1 / b, 1, R.one_mem, b, hb, hvb, rfl⟩ (Subtype.ext ?_)
+  · refine IsUnit.of_mul_eq_one ⟨1 / b, 1, R.one_mem, b, hb, hvb, rfl⟩ (Subtype.ext ?_)
     change b * (1 / b) = 1
     field_simp
   · have h1 : x * ⟨b, le_locSubalgebra V R hb⟩ = ⟨a, le_locSubalgebra V R ha⟩ := by
@@ -349,8 +347,7 @@ theorem monomialTransform : MonomialTransform.{u} := by
     intro o ho
     have h0 : η o = 0 := Subtype.ext ho
     have h0D : (0 : A) ∈ D := h0 ▸ Finset.mem_image_of_mem η (Finset.mem_univ o)
-    have hspan' : Ideal.span ((D.erase 0 ∪ ∅ : Finset A) : Set A) = maximalIdeal A := by
-      rw [Finset.union_empty]
+    have hspan' : Ideal.span ((D.erase 0 : Finset A) : Set A) = maximalIdeal A := by
       apply le_antisymm
       · rw [← hspanD]
         exact Ideal.span_mono (Finset.coe_subset.mpr (Finset.erase_subset _ _))
@@ -360,10 +357,14 @@ theorem monomialTransform : MonomialTransform.{u} := by
         · rw [hd0]
           exact Ideal.zero_mem _
         · exact Ideal.subset_span (Finset.mem_coe.mpr (Finset.mem_erase.mpr ⟨hd0, hd⟩))
+    have h1 : (maximalIdeal A).spanFinrank ≤ (D.erase 0).card := by
+      rw [← hspan']
+      exact (Submodule.spanFinrank_span_le_ncard_of_finite (D.erase 0).finite_toSet).trans_eq
+        (Set.ncard_coe_finset _)
+    have h2 := ringKrullDim_le_spanFinrank_maximalIdeal A
+    rw [hdim] at h2
+    have h3 : m + 1 ≤ (maximalIdeal A).spanFinrank := by exact_mod_cast h2
     have hc := Finset.card_erase_of_mem h0D
-    obtain ⟨-, -, hcard, -⟩ := isRegularSystemOfParameters_union_of_card_le (D := m + 1)
-      (le_of_eq hdim.symm) hspan' (by rw [Finset.card_empty, hc, hcardD]; omega)
-    rw [Finset.card_empty, hc, hcardD] at hcard
     omega
   -- The monomials.
   set e : Option (Fin m) → F := fun o => (η o : F) with he_def
