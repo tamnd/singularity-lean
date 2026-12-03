@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.5.1 - 2026-12-03
+
 ### Added
 
 - Prove the named hypothesis `MonomialTransform` of `Singularity/Valuation/T2ChartStep.lean` for Target T2 (issue #580, item B12), in `Singularity/Valuation/T2MonomialTransform.lean` (Volume 9, Lemma 5.13.7). The new ring is the localization of `k[A, z', s, s⁻¹]` at the elements of value 1. The proof uses the dimension formula for local rings of finite type over a field (Noether normalization, going down and transcendence bases) in place of flatness. So `chainM_holds` proves the hypothesis B12 `ChainM p r`. Target T2 is not proved.
