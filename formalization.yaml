@@ -6716,6 +6716,126 @@ status:
       kind: definition
       status: proved
       note: 'Volume 8, Proposition 2.4.3 of the handbook, part 2, as schemes. The open set D+(t2 t) is Spec Q with Q a node over R.'
+    - name: Singularity.Algebra.map_span_range_eq_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. If one generator maps to x and x divides the images of all generators, the image ideal is (x).'
+    - name: Singularity.Algebra.radical_span_singleton_eq_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. Two principal ideals (a) and (b) have the same radical if b divides a and a divides b squared.'
+    - name: Singularity.Algebra.NodeFamilyRing
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The node B[x, y]/(xy - h) of a family over B.'
+    - name: Singularity.Algebra.nodeFamilyX_rel
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The relation xy = h in the node of a family.'
+    - name: Singularity.Algebra.nodeFamilyPoly_monic
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The polynomial Y^2 + XY - h over B[X] is monic in Y.'
+    - name: Singularity.Algebra.nodeFamilyAdjoinRootEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The node of a family is B[X][Y]/(Y^2 + XY - h), by x to Y and y to Y + X.'
+    - name: Singularity.Algebra.nodeFamilyRing_free
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The node of a family is a free B-module.'
+    - name: Singularity.Algebra.nodeFamilyRing_flat
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The node of a family is flat over B.'
+    - name: Singularity.Algebra.nodeBlowupQBaseHom
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The map from the new base R[t, s] to the ring Q of the charts t1 and t2.'
+    - name: Singularity.Algebra.nodeBlowupQFamilyEquiv
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ring Q of the charts t1 and t2 is the node of a family over the new base R[t, s] with h = s c.'
+    - name: Singularity.Algebra.nodeBlowupQFamilyEquiv_symm_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The isomorphism of Q with the node of a family is a map over the new base.'
+    - name: Singularity.Algebra.nodeBlowupQBaseHom_flat
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ring Q of the charts t1 and t2 is flat over the new base.'
+    - name: Singularity.Algebra.nodeBlowupQ_free
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ring Q of the charts t1 and t2 is a free R-module.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartT_flat
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The open set D+(t1 t) of the blowup is flat over the new base.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartT₂_flat
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The open set D+(t2 t) of the blowup is flat over the new base.'
+    - name: Singularity.Algebra.nodeBlowupChart_free
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The four ring charts of the blowup of the node are free R-modules.'
+    - name: Singularity.Algebra.nodeBlowupSchemeToBase
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The structure map of the blowup of the node to Spec R.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartι_toBase
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. Each chart followed by the map to Spec R is Spec of the algebra map of the ring chart.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartU_smooth
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The open set D+(u t) of the blowup is smooth over Spec R.'
+    - name: Singularity.Algebra.nodeBlowupSchemeChartV_smooth
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The open set D+(v t) of the blowup is smooth over Spec R.'
+    - name: Singularity.Algebra.nodeBlowupSchemeToBase_flat
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The blowup of the node is flat over Spec R.'
+    - name: Singularity.Algebra.nodeBlowupUBackHom_map_center
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart u the center generates the principal ideal (u), so the exceptional locus is cut out by one equation.'
+    - name: Singularity.Algebra.nodeBlowupVBackHom_map_center
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart v the center generates the principal ideal (v).'
+    - name: Singularity.Algebra.nodeBlowupTBackHom_map_center
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart t1 the center generates the principal ideal (t).'
+    - name: Singularity.Algebra.nodeBlowupT₂BackHom_map_center
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart t2 the center generates the principal ideal (t).'
+    - name: Singularity.Algebra.nodeBlowupZIdeal
+      kind: definition
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. The ideal (t1 t2 d) of the closed set Z.'
+    - name: Singularity.Algebra.nodeBlowupUBackHom_map_Z
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart u the inverse image of Z is u s1 s2 d = 0, up to the radical.'
+    - name: Singularity.Algebra.nodeBlowupVBackHom_map_Z
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart v the inverse image of Z is v s1 s2 d = 0, up to the radical.'
+    - name: Singularity.Algebra.nodeBlowupTBackHom_map_Z
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart t1 the inverse image of Z is t s d = 0, up to the radical.'
+    - name: Singularity.Algebra.nodeBlowupT₂BackHom_map_Z
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 2.4.3 of the handbook. In the chart t2 the inverse image of Z is t s d = 0, up to the radical.'
     - name: Singularity.Algebra.exceptionalLocus
       kind: definition
       status: proved
