@@ -216,7 +216,7 @@ section Frobenius
 variable {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω] {p : ℕ} [ExpChar Ω p]
 
 /-- **The `p ^ n`-th power of a polynomial value.** Let the `p ^ n`-th power of each coefficient of `P ∈ Ω[X]` lie in `K`. Then some `H ∈ K[X]` has `H(s) = P(s) ^ (p ^ n)` for each `s ∈ Ω`. -/
-theorem exists_aeval_eq_eval_pow {n : ℕ} (P : Ω[X])
+theorem exists_aeval_eq_eval_pow {n : ℕ} (P : Polynomial Ω)
     (hP : ∀ j, ∃ b : K, P.coeff j ^ p ^ n = algebraMap K Ω b) :
     ∃ H : K[X], ∀ s : Ω, aeval s H = P.eval s ^ p ^ n := by
   classical
@@ -233,7 +233,7 @@ variable [IsAlgClosed Ω] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
 theorem exists_valuation_hasseDeriv_mul_pow_lt_of_isAlgebraicallyMaximalIn
     (hK : IsAlgebraicallyMaximalIn K u)
     (hno : ∀ b : K, ∃ a : K, u (t - algebraMap K Ω a) < u (t - algebraMap K Ω b)) {n : ℕ}
-    (P : Ω[X]) (hP : ∀ j, ∃ b : K, P.coeff j ^ p ^ n = algebraMap K Ω b) :
+    (P : Polynomial Ω) (hP : ∀ j, ∃ b : K, P.coeff j ^ p ^ n = algebraMap K Ω b) :
     ∃ a : K, ∀ i ∈ Icc 1 P.natDegree,
       u ((hasseDeriv i P).eval t) * u (t - algebraMap K Ω a) ^ i < u (P.eval t) := by
   have hq : p ^ n ≠ 0 := pow_ne_zero _ (expChar_ne_zero Ω p)
@@ -264,7 +264,7 @@ theorem exists_valuation_hasseDeriv_mul_pow_lt_of_isAlgebraicallyMaximalIn
 theorem exists_valuation_hasseDeriv_mul_pow_lt_sub_of_isAlgebraicallyMaximalIn
     (hK : IsAlgebraicallyMaximalIn K u)
     (hno : ∀ b : K, ∃ a : K, u (t - algebraMap K Ω a) < u (t - algebraMap K Ω b)) {n : ℕ}
-    (G : Ω[X]) (hG : ∀ j, ∃ b : K, G.coeff j ^ p ^ n = algebraMap K Ω b) (e : Ω)
+    (G : Polynomial Ω) (hG : ∀ j, ∃ b : K, G.coeff j ^ p ^ n = algebraMap K Ω b) (e : Ω)
     (he : ∃ b : K, e ^ p ^ n = algebraMap K Ω b) :
     ∃ a : K, ∀ i ∈ Icc 1 G.natDegree,
       u ((hasseDeriv i G).eval t) * u (t - algebraMap K Ω a) ^ i < u (G.eval t - e) := by
@@ -281,7 +281,8 @@ theorem exists_valuation_hasseDeriv_mul_pow_lt_sub_of_isAlgebraicallyMaximalIn
     (G - C e) hc
   refine ⟨a, fun i hi => ?_⟩
   have h := ha i (by rwa [natDegree_sub_C])
-  rwa [map_sub, hasseDeriv_C _ (mem_Icc.1 hi).1, sub_zero, eval_sub, eval_C] at h
+  have h0 : hasseDeriv i (C e) = 0 := hasseDeriv_C (k := i) e (mem_Icc.1 hi).1
+  rwa [map_sub, h0, sub_zero, eval_sub, eval_C] at h
 
 end Frobenius
 
