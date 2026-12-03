@@ -170,9 +170,9 @@ theorem exists_cofinal_nat [NoMaxOrder Λ] [Nonempty Λ] [MulArchimedean V.Value
     (fun ρ => by
       obtain ⟨σ, hσ⟩ := exists_gt ρ
       exact ⟨σ, hanti hσ⟩)
-  refine ⟨d, fun m n hmn => hanti.lt_iff_lt.mp (hd hmn), fun ρ => ?_⟩
+  refine ⟨d, fun m n hmn => hanti.lt_iff_gt.mp (hd hmn), fun ρ => ?_⟩
   obtain ⟨n, hn⟩ := hcof ρ
-  exact ⟨n, hanti.lt_iff_lt.mp hn⟩
+  exact ⟨n, hanti.lt_iff_gt.mp hn⟩
 
 /-- **The subsequence is pseudo Cauchy.** For a pseudo Cauchy family `c` and a strictly increasing `e : ℕ → Λ`, the sequence `c ∘ e` is pseudo Cauchy. -/
 theorem isPseudoCauchySeq_comp {x : Λ → F} (hcs : IsPseudoCauchyFamily V x) {e : ℕ → Λ}
@@ -205,13 +205,15 @@ theorem exists_valuation_eval_eq_of_le {c : ℕ → E} (h : IsTranscendentalPseu
   rw [← aeval_algebraMap_apply_eq_algebraMap_eval,
     T9Kaplansky.aeval_eq_sum_hasseDeriv f t (algebraMap E F a), Finset.sum_range_succ']
   simp only [hasseDeriv_zero, LinearMap.id_apply, pow_zero, mul_one]
-  refine Valuation.map_add_eq_of_lt_left _ ?_
+  refine Valuation.map_add_eq_of_lt_right _ ?_
   refine Valuation.map_sum_lt _ (h.valuation_aeval_ne_zero hf) fun i _ => ?_
   rw [Valuation.map_mul, Valuation.map_pow, Valuation.map_sub_swap]
   calc W.valuation (aeval t (hasseDeriv (i + 1) f)) *
         W.valuation (t - algebraMap E F a) ^ (i + 1)
       ≤ W.valuation (aeval t (hasseDeriv (i + 1) f)) *
-        W.valuation (t - algebraMap E F (c N)) ^ (i + 1) := by gcongr
+        W.valuation (t - algebraMap E F (c N)) ^ (i + 1) := by
+        gcongr
+        exact zero_le
     _ < W.valuation (aeval t f) := hlt (i + 1) (by omega)
 
 variable {Λ : Type*} [LinearOrder Λ]
@@ -332,7 +334,7 @@ theorem isTranscendentalTypeFamily_henselization_iff [IsAlgClosed Ω] [NoMaxOrde
     obtain ⟨e, he, hcof, h⟩ := exists_isTranscendentalPseudoLimit hcs hlim htt
     have hH := (T9Henselization.isTranscendentalType_henselization_iff W hdim h.pseudoCauchy
       h.pseudoLimit).mp h.transcendentalType
-    refine isTranscendentalTypeFamily_of_comp (E := H) ?_ ?_ he hH
+    refine isTranscendentalTypeFamily_of_comp (E := H) (t := t) ?_ ?_ he hH
     · simpa only [hmap] using hcs
     · simpa only [hmap] using hlim
   · intro htt f
@@ -469,6 +471,7 @@ theorem tower_hypothesis_henselization_iff {E₁ Ω : Type*} [Field E₁] [Field
         (fun ρ => algebraMap E₁ (henselizationOver (F := E₁) W) (c₂ ρ)) :=
   isTranscendentalTypeFamily_henselization_iff W hdim hcs hlim
 
+omit [NoMaxOrder Λ₁] in
 /-- **The hypothesis on `t₂` does not follow from the same condition over `E`** (Volume 9, Corollary 3.58.14, part 3, second sentence, and Corollary 10.7.7, part 3). Let `t₁ ∈ K` be a limit of a pseudo Cauchy family `c₁` in `E` of transcendental type. Take `t₂ = t₁`. Then `t₂` is a limit of a pseudo Cauchy family in `E` of transcendental type, namely `c₁`. But no pseudo Cauchy family in `E(t₁) = k(E ∪ {t₁})` of transcendental type, with any index set with no largest element, has the limit `t₂`, because `t₂ ∈ E(t₁)` (`not_isTranscendentalTypeFamily_of_mem`). -/
 theorem tower_hypothesis_not_of_base {E : IntermediateField k K} {t₁ : K} {c₁ : Λ₁ → E}
     (hcs₁ : IsPseudoCauchyFamily V (fun ρ => algebraMap E K (c₁ ρ)))
