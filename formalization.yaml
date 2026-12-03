@@ -15350,6 +15350,34 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.16, part 2 (Corollary 6.8.13, part 2), of the handbook, for d = r + 1. If K is in F' and F' is in the henselization of K, and HR(F') holds, then HR(K) holds."
+    - name: Singularity.T3RationalGenerators.IsHenselianGeneratingFamily
+      kind: definition
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 1 (Corollary 6.8.13, part 1), of the handbook. A family zeta_0, ..., zeta_r in Omega, algebraically independent over k, with h(k(zeta)) equal to the henselization of K, such that zeta_1, ..., zeta_r are not zero and have free values."
+    - name: Singularity.T3RationalGenerators.insert_range_succ
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The range of a family on Fin (r + 1) is its entry at 0 together with the range of the other entries."
+    - name: Singularity.T3RationalGenerators.IsHenselianGeneratingFamily.mem_henselization
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 1 (Corollary 6.8.13, part 1), of the handbook. Each entry of a generating family lies in the henselization of K."
+    - name: Singularity.T3RationalGenerators.hasRationalHenselianSubfield_of_isHenselianGeneratingFamily
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 1 (Corollary 6.8.13, part 1), of the handbook, the claim HR(K), for d = r + 1. If the henselization of K has a generating family, then HR(K) holds."
+    - name: Singularity.T3RationalGenerators.hasPropertyM_of_isHenselianGeneratingFamily
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 1 (Corollary 6.8.13, part 1), of the handbook, the claim M(K), for d = r + 1, with the named hypothesis RationalM for Proposition 3.50.7."
+    - name: Singularity.T3RationalGenerators.exists_isHenselianGeneratingFamily
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 3 (Corollary 6.8.13, part 3), of the handbook, the converse. If HR(K) holds with x and t, then (t, x_1, ..., x_r) is a generating family of the henselization of K."
+    - name: Singularity.T3RationalGenerators.hasRationalHenselianSubfield_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 3 (Corollary 6.8.13, part 3), of the handbook, for d = r + 1. HR(K) holds if and only if the henselization of K has a generating family."
     - name: Singularity.T3RationalRoot.pthPowerAdjoinEquiv
       kind: definition
       status: proved
