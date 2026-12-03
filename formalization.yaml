@@ -15631,6 +15631,50 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box E3. LU_4^- and Fund_4 give a regular complete normal model that dominates a given complete normal model, with normal completions.'
+    - name: Singularity.T8FundamentalRoute.WeakPatchingCondition
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box E5. The condition (A^w)(N_0) of Volume 9, Definition 12.7.12, in the language of the models of Zariski.'
+    - name: Singularity.T8FundamentalRoute.RemovalStep
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box E5. Step 5 of the proof of Volume 9, Theorem 12.7.13: the removal of the fundamental locus over a regular open set. Open: the handbook derives it from Princ_4^w, which is the open kernel K1.'
+    - name: Singularity.T8FundamentalRoute.fundamentalOn_of_weakPatchingCondition
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E5 (Volume 9, Theorem 12.7.13, part 2). With normal completions and RemovalStep, the condition (A^w)(N_0) gives Fund_4(N_0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FundamentalRoute.KernelTwo
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686. The kernel K2 (Volume 9, Conjecture 12.1.10) in the language of models. Open.'
+    - name: Singularity.T8FundamentalRoute.PrincipalizationGivesRemoval
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686. Princ_4^w(k) gives RemovalStep for each function field of dimension 4 over k. The handbook proves it, but the proof is not in a journal and the translation of models into schemes is not formalized, so it is open here.'
+    - name: Singularity.T8FundamentalRoute.KernelTwoFour
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686. The kernel K2 for all function fields of dimension 4 over algebraically closed fields of characteristic p. Open.'
+    - name: Singularity.T8FundamentalRoute.fundamentalTheoremInDim_of_kernelTwo
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686 (Volume 9, Proposition 12.1.12). Princ_4^w, PrincipalizationGivesRemoval and K2 give Fund_4, with normal completions.'
+    - name: Singularity.T8FundamentalRoute.weakPrincipalizationFour_of_embeddedResolution_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E6. Theorem 3.29.11 of Volume 9 applies over each algebraically closed field, so Emb_3^bd,iso(k) gives Princ_4^w(k). Theorem 3.29.11 is a hypothesis.'
+    - name: Singularity.T8FundamentalRoute.patchFourAlgClosed_of_embeddedResolution
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686 (Volume 9, Corollary 12.7.31, part 2). Theorem 3.29.11, Emb_3^bd,iso, PrincipalizationGivesRemoval and K2 give PatchFour p over algebraically closed fields, with the known statements CompleteNormalCompletion and ModelRestriction.'
+    - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E7 (Volume 9, Proposition 12.7.18). For two complete normal models and finitely many divisorial valuations, a complete normal model dominates both, and each of the valuations is its local ring at its center. Only normal completions are used.'
+    - name: Singularity.T8FundamentalRoute.fundamentalOn_of_divisorial
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E7. Fund_4(N_0) holds for each finite set N_0 of divisorial valuations, with normal completions.'
     - name: Singularity.IsCompleteCase
       kind: definition
       status: proved
