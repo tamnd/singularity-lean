@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.8.5 - 2026-12-04
+
 ### Added
 
 - Prove boxes B9 and A6 of Target T6 of the milestone S15 (issue #687) in `Singularity/Valuation/T6DefectOneCell.lean`. Over an algebraically closed field, the cell $(3, 1)$ with a finitely generated value group is Target T1, which is proved. `T6DefectOneCell.localUniformizationDefectOneFinitelyGeneratedFour_holds` proves the hypothesis `hT1` of the main theorems of `Singularity/Valuation/T6Statements.lean` for each prime $p$. `T6DefectOneCell.localUniformizationCellAlgClosed_defectOne_of_wild` gives the cell $(r, 1)$ from Target T3 alone, because Targets T1 and T2 are proved. `T6DefectOneCell.localUniformizationCellAlgClosed_defectOne_of_notFinitelyGenerated` gives the cell $(r, 1)$ from the kernel K2 alone, and `T6DefectOneCell.localUniformizationDefectOneNotFinitelyGenerated_of_tame_of_wild` gives K2 from Target T2 and Target T3. K2 is not proved, and local uniformization in dimension 4 is not proved.
