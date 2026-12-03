@@ -14550,6 +14550,22 @@ status:
       kind: statement
       status: open
       note: "Volume 9, Section 7.4 (Section 6.9) of the handbook. The three quoted inputs of the split disc, Theorems 7.4.13, 7.4.14 and 3.52.6, as named fields."
+    - name: Singularity.T3CurveFacts.formallySmooth_of_isSeparable
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4, the fact (A1) (Proposition 6.9.5), of the handbook, a step. If t is transcendental over K and F is separable over K(t), then F is formally smooth over K."
+    - name: Singularity.T3CurveFacts.isFractionRing_adjoin_of_eq_top
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4, the fact (A1), of the handbook, a step. If s generates F as a field over K, then F is the fraction field of K[s]."
+    - name: Singularity.T3CurveFacts.trdeg_eq_one
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4, the fact (A1), of the handbook, a step. If t is transcendental over K and F is separable over K(t), then trdeg_K F = 1."
+    - name: Singularity.T3CurveFacts.exists_smooth_model
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4, the fact (A1) before Proposition 7.4.15 (Proposition 6.9.5), of the handbook. A finitely generated field F over K, separable over K(t) for a transcendental t, is the fraction field of a smooth K-algebra of finite type, and trdeg_K F = 1."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
