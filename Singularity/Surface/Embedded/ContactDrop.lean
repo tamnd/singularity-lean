@@ -80,7 +80,7 @@ theorem algebraMap_notMem_maximalIdeal_pow_of_totalDegree_le {B : Type*} [CommRi
     (hQ : RingHom.ker φ ≤ Q) {g : B} (hg0 : φ g ≠ 0) {n : ℕ} (hgn : (φ g).totalDegree ≤ n) :
     algebraMap B (Localization.AtPrime Q) g ∉
       maximalIdeal (Localization.AtPrime Q) ^ (n + 1) := by
-  haveI : IsPrincipalIdealRing (MvPolynomial (Fin 1) K) :=
+  have : IsPrincipalIdealRing (MvPolynomial (Fin 1) K) :=
     IsPrincipalIdealRing.of_surjective (uniqueAlgEquiv K (Fin 1)).symm.toRingHom
       (uniqueAlgEquiv K (Fin 1)).symm.surjective
   rw [← Localization.AtPrime.map_eq_maximalIdeal, ← Ideal.map_pow,
@@ -89,7 +89,7 @@ theorem algebraMap_notMem_maximalIdeal_pow_of_totalDegree_le {B : Type*} [CommRi
   have hcomap : Ideal.comap φ (Q.map φ) = Q := by
     rw [Ideal.comap_map_of_surjective φ hφ, ← RingHom.ker_eq_comap_bot]
     exact sup_eq_left.mpr hQ
-  haveI hq : (Q.map φ).IsPrime := Ideal.map_isPrime_of_surjective hφ hQ
+  have hq : (Q.map φ).IsPrime := Ideal.map_isPrime_of_surjective hφ hQ
   have hs' : φ s ∉ Q.map φ := fun h => by
     have h' : s ∈ Ideal.comap φ (Q.map φ) := h
     rw [hcomap] at h'
@@ -98,7 +98,7 @@ theorem algebraMap_notMem_maximalIdeal_pow_of_totalDegree_le {B : Type*} [CommRi
     rw [← map_mul, ← Ideal.map_pow]
     exact Ideal.mem_map_of_mem φ hsg
   obtain ⟨p, hp⟩ : ∃ p, Ideal.span {p} = Q.map φ :=
-    ⟨_, Submodule.span_singleton_generator _⟩
+    ⟨_, Submodule.IsPrincipal.span_singleton_generator (Q.map φ)⟩
   rw [← hp, Ideal.span_singleton_pow, Ideal.mem_span_singleton] at hmem
   rw [← hp] at hs' hq
   by_cases hp0 : p = 0
@@ -111,12 +111,19 @@ theorem algebraMap_notMem_maximalIdeal_pow_of_totalDegree_le {B : Type*} [CommRi
     have hns : ¬p ∣ φ s := fun h => hs' (Ideal.mem_span_singleton.mpr h)
     have h1 := totalDegree_le_of_dvd_of_isDomain (hpp.pow_dvd_of_dvd_mul_left (n + 1) hns hmem) hg0
     rw [totalDegree_pow_of_ne_zero hp0] at h1
-    have h2 := one_le_totalDegree_of_not_isUnit hp0 hpp.not_unit
+    have h2 := one_le_totalDegree_of_not_isUnit hp0 hpp.not_isUnit
     nlinarith
 
 end Degree
 
 variable {R : Type u} [CommRing R]
+
+/-- The local ring `B_Q` of the chart `B = R[𝔪/x]` at a prime `Q` is a commutative ring. Instance search does not find this instance when it forms a quotient of `B_Q`, so this file adds it as a local instance. -/
+noncomputable def commRingLocalizationAtPrimeBlowupChart [IsLocalRing R] (x : R)
+    (Q : Ideal (blowupChart R x)) [Q.IsPrime] : CommRing (Localization.AtPrime Q) :=
+  inferInstance
+
+attribute [local instance] commRingLocalizationAtPrimeBlowupChart
 
 /-! ### Strict transforms in the chart -/
 
@@ -271,8 +278,8 @@ theorem algebraMap_quotient_span_atPrime_surjective {x y : R}
     (hxQ : algebraMap R (blowupChart R x) x ∈ Q)
     (htQ : (⟨_, div_mem_blowupChart hy⟩ : blowupChart R x) ∈ Q) :
     Function.Surjective (algebraMap R (Localization.AtPrime Q ⧸
-      span {algebraMap (blowupChart R x) (Localization.AtPrime Q)
-        ⟨_, div_mem_blowupChart hy⟩})) := by
+      span {(algebraMap (blowupChart R x) (Localization.AtPrime Q)
+        ⟨_, div_mem_blowupChart hy⟩)})) := by
   have hS := algebraMap_quotient_span_div_surjective hg hy
   intro w
   obtain ⟨c, rfl⟩ := Ideal.Quotient.mk_surjective w
@@ -309,13 +316,13 @@ theorem ker_algebraMap_quotient_span_atPrime [IsDomain R] {x y : R}
     (hxQ : algebraMap R (blowupChart R x) x ∈ Q)
     (htQ : (⟨_, div_mem_blowupChart hy⟩ : blowupChart R x) ∈ Q) :
     RingHom.ker (algebraMap R (Localization.AtPrime Q ⧸
-      span {algebraMap (blowupChart R x) (Localization.AtPrime Q)
-        ⟨_, div_mem_blowupChart hy⟩})) = span {y} := by
+      span {(algebraMap (blowupChart R x) (Localization.AtPrime Q)
+        ⟨_, div_mem_blowupChart hy⟩)})) = span {y} := by
   have hx : x ∈ maximalIdeal R := by
     rw [hg]
     exact Ideal.subset_span ⟨0, rfl⟩
   have hx0 : x ≠ 0 := fun h => hxy (by rw [h, map_zero])
-  haveI := isDomain_blowupChart hx0
+  have := isDomain_blowupChart hx0
   have hS := algebraMap_quotient_span_div_surjective hg hy
   apply le_antisymm
   · intro r hr
@@ -371,7 +378,7 @@ theorem length_quotient_sup_span_eq_of_algEquiv {t : S} {v : A}
     ← Module.length_eq_of_surjective (S := A) hS, ← Module.length_eq_of_surjective (S := A) hD]
   exact (Ideal.quotientEquivAlg (span {Ideal.Quotient.mk (span {t}) z})
     (span {e (Ideal.Quotient.mk (span {t}) z)}) e
-    (by rw [Ideal.map_span, Set.image_singleton] <;> rfl)).toLinearEquiv.length_eq
+    (by rw [Ideal.map_span, Set.image_singleton]; rfl)).toLinearEquiv.length_eq
 
 /-- **The contact goes down by `1`**, abstract form. Let `e : S/(t) ≅ A/(v)` be an isomorphism of `A`-algebras, where `A/(v)` is a discrete valuation ring with uniformizer `u`. Let `b = u b'` in `S`. Then `ℓ_S(S/(t, b')) + 1 = ℓ_A(A/(v, b))` (Volume 4, Theorem 3.1.8, Step 3 of the proof, in the handbook). -/
 theorem length_quotient_sup_span_add_one_of_algEquiv {t : S} {v : A}
@@ -434,8 +441,8 @@ theorem irreducible_mk_quotient_span_right_of_dim_two (hd : ringKrullDim R = 2) 
     (hg : maximalIdeal R = span {x, y}) : Irreducible (Ideal.Quotient.mk (span {y}) x) := by
   obtain ⟨hreg, hdim⟩ := quotient_span_right_of_dim_two hd hg
   have := hreg
-  haveI := isDomain_of_isRegularLocalRing (R ⧸ span {y})
-  haveI := (isRegularLocalRing_iff_isDiscreteValuationRing hdim).mp hreg
+  have := isDomain_of_isRegularLocalRing (R ⧸ span {y})
+  have := (isRegularLocalRing_iff_isDiscreteValuationRing hdim).mp hreg
   rw [IsDiscreteValuationRing.irreducible_iff_uniformizer, maximalIdeal_quotient_eq_map, hg,
     Ideal.map_span, Set.image_pair, Ideal.Quotient.mk_singleton_self, Set.pair_comm,
     Ideal.span_insert_zero]
@@ -484,7 +491,7 @@ theorem div_pow_notMem_maximalIdeal_atPrime_pow_succ (hd : ringKrullDim R = 2) {
     have h0 := notMem_maximalIdeal_sq_of_span hd' hg' 0
     rw [Fin.cons_zero, h] at h0
     exact h0 (Ideal.zero_mem _)
-  haveI := isDomain_of_isRegularLocalRing R
+  have := isDomain_of_isRegularLocalRing R
   obtain ⟨e, he⟩ : ∃ e, e = blowupChartQuotientEquiv hd' hg' := ⟨_, rfl⟩
   obtain ⟨F, hF, hFa⟩ := exists_totalDegree_le_aeval_eq hg' hf
   have hFB : blowupChartAeval x hy F = ⟨_, div_pow_mem_blowupChart n hf⟩ :=
@@ -526,9 +533,13 @@ theorem div_pow_notMem_maximalIdeal_atPrime_pow_succ (hd : ringKrullDim R = 2) {
       exact Ideal.mul_mem_mul (Ideal.pow_mem_pow hx (n + 1)) hb
     exact hfn (mem_pow_of_pow_mul_mem_pow_add_of_span hd' hg' (k := n + 1) (n := k)
       (by rw [Fin.cons_zero]; exact hv'))
-  · change (e (Ideal.Quotient.mk _ ⟨_, div_pow_mem_blowupChart n hf⟩)).totalDegree ≤ n
-    rw [← hFB, he, blowupChartQuotientEquiv_mk_blowupChartAeval]
-    exact (totalDegree_le_of_support_subset (support_map_subset _ _)).trans hF
+  · have h3 : (e (Ideal.Quotient.mk _ (blowupChartAeval x hy F))).totalDegree ≤ n := by
+      rw [he, blowupChartQuotientEquiv_mk_blowupChartAeval]
+      have h4 : (MvPolynomial.map (residue R) F).totalDegree ≤ F.totalDegree :=
+        Finset.sup_mono (support_map_subset (residue R) F)
+      exact h4.trans hF
+    rw [hFB] at h3
+    exact h3
 
 /-- **The contact goes down by `1` on the local ring of the blowup** (Volume 4, Theorem 3.1.8, Step 3 of the proof, in the handbook). Let `R` be a regular local ring of dimension `2` with `𝔪 = (x, y)`. Let `t = y/x` and let `Q` be a prime of the chart `B = R[𝔪/x]` with `x, t ∈ Q`, that is, the point where the strict transform `V(t)` of `V(y)` meets the exceptional curve. Let `C = B_Q`. Then for each `b ∈ 𝔪`, `ℓ_C(C/(t, b/x)) + 1 = ℓ_R(R/(y, b))`. -/
 theorem blowupChart_atPrime_contact_add_one (hd : ringKrullDim R = 2) {x y : R}
@@ -537,24 +548,24 @@ theorem blowupChart_atPrime_contact_add_one (hd : ringKrullDim R = 2) {x y : R}
     (htQ : (⟨_, div_mem_blowupChart hy⟩ : blowupChart R x) ∈ Q) {b : R}
     (hb : b ∈ maximalIdeal R) :
     Module.length (Localization.AtPrime Q) (Localization.AtPrime Q ⧸
-      (span {algebraMap (blowupChart R x) (Localization.AtPrime Q) ⟨_, div_mem_blowupChart hy⟩} ⊔
-        span {algebraMap (blowupChart R x) (Localization.AtPrime Q)
-          ⟨_, div_mem_blowupChart hb⟩})) + 1 =
+      (span {(algebraMap (blowupChart R x) (Localization.AtPrime Q) ⟨_, div_mem_blowupChart hy⟩)} ⊔
+        span {(algebraMap (blowupChart R x) (Localization.AtPrime Q)
+          ⟨_, div_mem_blowupChart hb⟩)})) + 1 =
       Module.length R (R ⧸ (span {y} ⊔ span {b})) := by
   have hg' := maximalIdeal_eq_span_range_cons hg
-  haveI := isDomain_of_isRegularLocalRing R
+  have := isDomain_of_isRegularLocalRing R
   obtain ⟨hreg, hdim⟩ := quotient_span_right_of_dim_two hd hg
   have := hreg
-  haveI := isDomain_of_isRegularLocalRing (R ⧸ span {y})
-  haveI := (isRegularLocalRing_iff_isDiscreteValuationRing hdim).mp hreg
+  have := isDomain_of_isRegularLocalRing (R ⧸ span {y})
+  have := (isRegularLocalRing_iff_isDiscreteValuationRing hdim).mp hreg
   have hu := irreducible_mk_quotient_span_right_of_dim_two hd hg
   have hsurj : Function.Surjective (Algebra.ofId R (Localization.AtPrime Q ⧸
-      span {algebraMap (blowupChart R x) (Localization.AtPrime Q)
-        ⟨_, div_mem_blowupChart hy⟩})) :=
+      span {(algebraMap (blowupChart R x) (Localization.AtPrime Q)
+        ⟨_, div_mem_blowupChart hy⟩)})) :=
     algebraMap_quotient_span_atPrime_surjective hg' hy Q hxQ htQ
   have hker : RingHom.ker (Algebra.ofId R (Localization.AtPrime Q ⧸
-      span {algebraMap (blowupChart R x) (Localization.AtPrime Q)
-        ⟨_, div_mem_blowupChart hy⟩})) = span {y} :=
+      span {(algebraMap (blowupChart R x) (Localization.AtPrime Q)
+        ⟨_, div_mem_blowupChart hy⟩)})) = span {y} :=
     ker_algebraMap_quotient_span_atPrime hg' hy hu.ne_zero Q hxQ htQ
   refine length_quotient_sup_span_add_one_of_algEquiv
     ((Ideal.quotientKerAlgEquivOfSurjective hsurj).symm.trans
