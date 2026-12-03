@@ -13702,10 +13702,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.3.4, Step 0 of the proof (Theorem 6.6.3), of the handbook. Lemma 7.3.1 for the action of G on the closure C of K̃."
-    - name: Singularity.T3DenseGenerator.CompleteIsHenselian
-      kind: statement
-      status: known
-      note: "Volume 9, Section 7.2, the quoted fact (F2), of the handbook, from Section 3.45, facts (a) and (b), and [Kuh-book]. A complete valued field of rank one is henselian. This is a definition of a proposition. The package does not prove it."
+    - name: Singularity.T3DenseGenerator.valuation_eq_of_isConjRoot_of_isApprox
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2, fact (F2), of the handbook, in the form that Step C of the proof of Theorem 7.3.4 (Theorem 6.6.3) uses. A closed subfield D of a sequentially complete field Ω is henselian: two conjugate elements over D in Ω have the same value. The proof uses the spectral norm (Singularity.T3ClosurePDegree.isHenselianIn_of_isClosed)."
     - name: Singularity.T3DenseGenerator.valuation_algEquiv_apply
       kind: theorem
       status: proved
@@ -13713,11 +13713,11 @@ status:
     - name: Singularity.T3DenseGenerator.exists_smul_ne
       kind: theorem
       status: proved
-      note: "Volume 9, Theorem 7.3.4, Steps B to E of the proof of part 2 (Theorem 6.6.3), of the handbook. Over a henselian D that contains K, an element y of C that is separable over D and not in D is moved by some element of G that fixes C ∩ D."
+      note: "Volume 9, Theorem 7.3.4, Steps B to E of the proof of part 2 (Theorem 6.6.3), of the handbook. Over a henselian D that contains K (conjugate elements over D have the same value), an element y of C that is separable over D and not in D is moved by some element of G that fixes C ∩ D."
     - name: Singularity.T3DenseGenerator.exists_finite_forall_isApprox
       kind: theorem
       status: proved
-      note: "Volume 9, Theorem 7.3.4, parts 1 and 2 (Theorem 6.6.3), of the handbook, with the quoted fact (F2). For all but finitely many λ in k, t' = a + λ t gives a p-basis insert t' B, F is separable over k(B, t'), and k(B, t') is dense in F."
+      note: "Volume 9, Theorem 7.3.4, parts 1 and 2 (Theorem 6.6.3), of the handbook, with no named hypothesis. For all but finitely many λ in k, t' = a + λ t gives a p-basis insert t' B, F is separable over k(B, t'), and k(B, t') is dense in F."
     - name: Singularity.T3DenseGenerator.mem_henselizationOver_of_isApprox
       kind: theorem
       status: proved
@@ -13725,7 +13725,7 @@ status:
     - name: Singularity.T3DenseGenerator.exists_finite_forall_mem_henselizationOver
       kind: theorem
       status: proved
-      note: "Volume 9, Theorem 7.3.4 (Theorem 6.6.3), parts 1 to 3, of the handbook, with the quoted fact (F2). For all but finitely many λ in k, t' = a + λ t has the properties of parts 1 and 2, and F lies in the henselization of k(B, t') in Ω."
+      note: "Volume 9, Theorem 7.3.4 (Theorem 6.6.3), parts 1 to 3, of the handbook, with no named hypothesis. For all but finitely many λ in k, t' = a + λ t has the properties of parts 1 and 2, and F lies in the henselization of k(B, t') in Ω."
     - name: Singularity.T3IsometryGroup.mem_isometryGroup_iff
       kind: theorem
       status: proved

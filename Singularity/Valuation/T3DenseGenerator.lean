@@ -5,26 +5,26 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.FieldTheory.PurelyInseparable.Basic
 import Singularity.Valuation.T1Henselization
 import Singularity.Valuation.T3ClosureAction
+import Singularity.Valuation.T3ClosurePDegree
 
 /-!
 # The dense generator
 
 This file is part of the Lean work on Target T3 (milestone S11, issue #673), box B4 of the proof tree. It proves Steps B to E of the proof of part 2 of Theorem 7.3.4 of Volume 9 of the handbook (Theorem 6.6.3, part 2), and the step that ends the proof.
 
-## Main definitions
-
-* `Singularity.T3DenseGenerator.CompleteIsHenselian`: the quoted fact (F2) of Section 7.2 of the handbook. A complete valued field of rank one is henselian.
-
 ## Main results
 
 * `Singularity.T3DenseGenerator.valuation_algEquiv_apply`: Step C. Over a henselian subfield `D` of the algebraically closed field `Ω`, each automorphism of the algebraic closure `D̃` of `D` in `Ω` over `D` keeps the valuation.
 * `Singularity.T3DenseGenerator.exists_smul_ne`: Steps B to E. Let `D` be a henselian subfield of `Ω` that contains `K`, and let `y ∈ C` be separable over `D` with `y ∉ D`. Then some `σ ∈ G` has `σ̂ z = z` for each `z ∈ C ∩ D` and `σ̂ y ≠ y`.
 * `Singularity.T3DenseGenerator.mem_of_forall_smul_eq`: the end of the proof of part 2. If `t' ∈ C ∩ D`, `y ∈ C` is separable over `D`, and each `σ ∈ G` with `σ̂ t' = t'` has `σ̂ y = y`, then `y ∈ D`.
-* `Singularity.T3DenseGenerator.henselianLocalRing_of_isApprox`: a subfield of `Ω` that is closed is henselian, by (F2).
+* `Singularity.T3DenseGenerator.valuation_eq_of_isConjRoot_of_isApprox`: fact (F2). A closed subfield `D` of the sequentially complete field `Ω` is henselian: two conjugate elements over `D` have the same value.
+* `Singularity.T3DenseGenerator.exists_finite_forall_mem_henselizationOver`: Theorem 7.3.4, parts 1 to 3 (Theorem 6.6.3), with no named hypothesis.
 
 ## The proof
 
-Let `y ∉ D`. The element `y` is separable over `D`, so it has a conjugate `y'' ≠ y` over `D`, and some automorphism `τ` of `D̃` over `D` maps `y` to `y''` (Step B). Over the henselian field `D` conjugate elements have the same values (`Singularity.valuation_aeval_eq_of_isConjRoot`), so `τ` keeps the valuation on the separable elements of `D̃`. A `p^n`-th power of each element of `D̃` is separable over `D`, so `τ` keeps the valuation on `D̃` (Step C). The field `K̃` lies in `D̃`, and `τ` maps it onto itself, so the restriction `σ` of `τ` lies in `G` (Step D). The maps `σ̂` and `τ` keep the valuation and agree on `K̃`, so they agree on `C ∩ D̃` (Step E). So `σ̂` fixes `C ∩ D` and moves `y`.
+Let `y ∉ D`. The element `y` is separable over `D`, so it has a conjugate `y'' ≠ y` over `D`, and some automorphism `τ` of `D̃` over `D` maps `y` to `y''` (Step B). Over the henselian field `D` conjugate elements have the same values, and `τ z` is a conjugate of `z`, so `τ` keeps the valuation on `D̃` (Step C). The field `K̃` lies in `D̃`, and `τ` maps it onto itself, so the restriction `σ` of `τ` lies in `G` (Step D). The maps `σ̂` and `τ` keep the valuation and agree on `K̃`, so they agree on `C ∩ D̃` (Step E). So `σ̂` fixes `C ∩ D` and moves `y`.
+
+Here a field `D` is henselian when two conjugate elements over `D` in `Ω` have the same value, as in `Singularity.T3AxSenTate.IsHenselianIn`. The field `D` of the proof is the closure of `k(B, t')`, so it is closed, and fact (F2) says that it is henselian. If the valuation of `D` is not trivial, then `D` is a complete normed field, and the norm of `Ω` on the algebraic closure of `D` is the spectral norm, which depends only on the minimal polynomial (`Singularity.T3ClosurePDegree.isHenselianIn_of_isClosed`). If the valuation of `D` is trivial, then each nonzero element that is integral over `D` has the value `1`. For a field whose valuation ring is a henselian local ring, Step C is `Singularity.T3DenseGenerator.valuation_algEquiv_apply`: then conjugate separable elements have the same values (`Singularity.valuation_aeval_eq_of_isConjRoot`), and a `p^n`-th power of each element of `D̃` is separable over `D`.
 
 ## The scope
 
@@ -34,15 +34,13 @@ Let `y ∉ D`. The element `y` is separable over `D`, so it has a conjugate `y''
 
 ## References
 
-* The handbook, Volume 9, Section 7.2, the quoted fact (F2), and Section 7.3, Theorem 7.3.4, proof of part 2 (Theorem 6.6.3).
-* The handbook, Volume 9, Section 3.45, facts (a) and (b), and [Kuh-book] for (F2).
+* The handbook, Volume 9, Section 7.2, fact (F2), and Section 7.3, Theorem 7.3.4, proof of part 2 (Theorem 6.6.3).
+* S. Bosch, U. Güntzer, R. Remmert, Non-Archimedean Analysis, Theorem 3.2.1/2 (the spectral norm), for (F2).
 -/
 
 open scoped NNReal Polynomial
 
 open Polynomial IntermediateField
-
-universe u
 
 namespace Singularity
 
@@ -50,16 +48,11 @@ namespace T3DenseGenerator
 
 open T3ActionClosure T3ClosureAction
 
-/-- **The quoted fact (F2)** (Volume 9, Section 7.2 of the handbook). A complete valued field of rank one is henselian. The handbook quotes it from Section 3.45, facts (a) and (b), of the handbook and from the book of Kuhlmann [Kuh-book]. Here a field is complete if each Cauchy sequence has a limit, and the valuation ring is henselian. -/
-def CompleteIsHenselian : Prop :=
-  ∀ (N : Type u) [Field N] (w : Valuation N ℝ≥0), IsSequentiallyComplete w →
-    HenselianLocalRing w.valuationSubring
-
 /-! ### Closed subfields are henselian -/
 
 section Closed
 
-variable {Ω : Type u} [Field Ω] (v : Valuation Ω ℝ≥0) {K : Type*} [Field K] [Algebra K Ω]
+variable {Ω : Type*} [Field Ω] (v : Valuation Ω ℝ≥0) {K : Type*} [Field K] [Algebra K Ω]
 
 /-- **A closed subfield is complete.** -/
 theorem isSequentiallyComplete_of_isApprox (hv : IsSequentiallyComplete v) (D : IntermediateField K Ω)
@@ -76,18 +69,90 @@ theorem isSequentiallyComplete_of_isApprox (hv : IsSequentiallyComplete v) (D : 
   obtain ⟨N, hN⟩ := hx ε hε
   exact ⟨N, fun i hi => by simpa using hN i hi⟩
 
-/-- **A closed subfield is henselian** (Volume 9, Theorem 7.3.4, Step C of the proof of part 2, which is Theorem 6.6.3, of the handbook, with the quoted fact (F2)). -/
-theorem henselianLocalRing_of_isApprox (hF2 : CompleteIsHenselian.{u})
-    (hv : IsSequentiallyComplete v) (D : IntermediateField K Ω)
-    (hD : ∀ y, IsApprox v (D : Set Ω) y → y ∈ D) :
-    HenselianLocalRing (v.valuationSubring.comap (algebraMap D Ω)) := by
-  have h := hF2 D (v.comap (algebraMap D Ω)) (isSequentiallyComplete_of_isApprox v hv D hD)
-  have e : (v.comap (algebraMap D Ω)).valuationSubring =
-      v.valuationSubring.comap (algebraMap D Ω) := by
-    ext c
-    simp only [ValuationSubring.mem_comap, Valuation.mem_valuationSubring_iff,
-      Valuation.comap_apply]
-  rwa [e] at h
+omit [Field K] [Algebra K Ω] in
+/-- **Sequential completeness gives a complete space.** Let `Ω` be a valued field with values in `ℝ≥0` and a valuation that is not trivial. If each Cauchy sequence for the valuation has a limit, then `Ω` is a complete uniform space. -/
+theorem completeSpace_of_isSequentiallyComplete {Ω : Type*} [Field Ω] [Valued Ω ℝ≥0]
+    [(Valued.v : Valuation Ω ℝ≥0).IsNontrivial]
+    (hv : IsSequentiallyComplete (Valued.v : Valuation Ω ℝ≥0)) : CompleteSpace Ω := by
+  let := T3CompletionDegree.rankOne (Valued.v : Valuation Ω ℝ≥0)
+  let := Valued.toNormedField Ω ℝ≥0
+  refine Metric.complete_of_cauchySeq_tendsto fun a ha => ?_
+  obtain ⟨x, hx⟩ := hv a fun ε hε => by
+    obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.1 ha ε (by exact_mod_cast hε)
+    refine ⟨N, fun i j hi hj => ?_⟩
+    have h := hN i hi j hj
+    rw [dist_eq_norm, T3CompletionDegree.norm_eq] at h
+    exact_mod_cast h
+  refine ⟨x, Metric.tendsto_atTop.2 fun ε hε => ?_⟩
+  obtain ⟨N, hN⟩ := hx ⟨ε, hε.le⟩ hε
+  refine ⟨N, fun i hi => ?_⟩
+  rw [dist_eq_norm, T3CompletionDegree.norm_eq]
+  exact_mod_cast hN i hi
+
+/-- **Integral elements over a field with small values.** Let the values on `D` be at most `1`. Then each element of `Ω` that is integral over `D` has a value at most `1`. -/
+theorem valuation_le_one_of_isIntegral {D : IntermediateField K Ω} (hD1 : ∀ d ∈ D, v d ≤ 1)
+    {x : Ω} (hx : IsIntegral D x) : v x ≤ 1 := by
+  obtain ⟨f, hm, hf⟩ := hx
+  by_contra! h
+  by_cases hn : f.natDegree = 0
+  · rw [Polynomial.natDegree_eq_zero] at hn
+    obtain ⟨c, rfl⟩ := hn
+    have hc : c = 1 := by rwa [Polynomial.Monic, leadingCoeff_C] at hm
+    simp [hc] at hf
+  simp only [Polynomial.eval₂_eq_sum_range, Finset.sum_range_succ, hm.coeff_natDegree, map_one,
+    one_mul, add_eq_zero_iff_eq_neg] at hf
+  apply_fun v at hf
+  simp only [Valuation.map_neg, map_pow] at hf
+  refine absurd hf (ne_of_lt (v.map_sum_lt ?_ ?_))
+  · simp [hn, (h.trans' zero_lt_one).ne']
+  · simp only [Finset.mem_range, map_mul, map_pow]
+    intro i hi
+    exact mul_lt_of_le_one_of_lt (hD1 _ (f.coeff i).2) (pow_lt_pow_right₀ h hi)
+
+/-- **Conjugates over a field with small values.** Let the values on `D` be at most `1`. Then two conjugate elements over `D` have the same value. Each nonzero integral element `x` has a value `1`, because `x` and `x⁻¹` are integral. -/
+theorem valuation_eq_of_isConjRoot_of_le_one {D : IntermediateField K Ω} (hD1 : ∀ d ∈ D, v d ≤ 1)
+    {x y : Ω} (hx : IsIntegral D x) (hxy : IsConjRoot D x y) : v y = v x := by
+  have hy : IsIntegral D y := hxy.isIntegral hx
+  have h1 : ∀ z : Ω, IsIntegral D z → z ≠ 0 → v z = 1 := by
+    intro z hz hz0
+    have hz' : IsIntegral D z⁻¹ := hz.inv
+    have a := valuation_le_one_of_isIntegral v hD1 hz
+    have b := valuation_le_one_of_isIntegral v hD1 hz'
+    rw [map_inv₀] at b
+    have hpos : 0 < v z := v.pos_iff.2 hz0
+    exact le_antisymm a ((inv_le_one₀ hpos).1 b)
+  by_cases hx0 : x = 0
+  · subst hx0
+    have h := hxy.aeval_eq_zero
+    rw [minpoly.zero, aeval_X] at h
+    rw [h]
+  · have hy0 : y ≠ 0 := by
+      rintro rfl
+      have h := hxy.symm.aeval_eq_zero
+      rw [minpoly.zero, aeval_X] at h
+      exact hx0 h
+    rw [h1 x hx hx0, h1 y hy hy0]
+
+/-- **A closed subfield is henselian** (Volume 9, Theorem 7.3.4, Step C of the proof of part 2, which is Theorem 6.6.3, of the handbook, with fact (F2) of Section 7.2). Let `Ω` be sequentially complete, and let `D` be a closed subfield. Then two conjugate elements over `D` have the same value. If the valuation of `D` is not trivial, this is `Singularity.T3ClosurePDegree.isHenselianIn_of_isClosed`, the spectral norm argument. If it is trivial, each nonzero element that is integral over `D` has the value `1`. -/
+theorem valuation_eq_of_isConjRoot_of_isApprox (hv : IsSequentiallyComplete v)
+    (D : IntermediateField K Ω) (hD : ∀ y, IsApprox v (D : Set Ω) y → y ∈ D) {x y : Ω}
+    (hx : IsIntegral D x) (hxy : IsConjRoot D x y) : v y = v x := by
+  by_cases hDv : ∃ d ∈ D, v d ≠ 0 ∧ v d ≠ 1
+  · let : Valued Ω ℝ≥0 := Valued.mk' v
+    have : (Valued.v : Valuation Ω ℝ≥0).IsNontrivial := by
+      obtain ⟨d, -, h0, h1⟩ := hDv
+      exact ⟨⟨d, h0, h1⟩⟩
+    have : CompleteSpace Ω := completeSpace_of_isSequentiallyComplete hv
+    have hc : IsClosed ((D.toSubfield : Subfield Ω) : Set Ω) := by
+      refine isClosed_of_closure_subset fun z hz => hD z fun γ hγ => ?_
+      exact T3PDegreeAtMostM.mem_closure_iff_valuation.1 hz γ hγ
+    exact T3ClosurePDegree.isHenselianIn_of_isClosed hc hDv x y hx hxy
+  · push Not at hDv
+    refine valuation_eq_of_isConjRoot_of_le_one v (fun d hd => ?_) hx hxy
+    by_cases h0 : v d = 0
+    · rw [h0]
+      exact zero_le_one
+    · exact (hDv d hd h0).le
 
 end Closed
 
@@ -124,6 +189,17 @@ theorem valuation_algEquiv_apply (τ : algebraicClosure E Ω ≃ₐ[E] algebraic
   rw [hs, map_pow, IntermediateField.coe_pow, IntermediateField.coe_pow, map_pow, map_pow] at h1
   exact (pow_left_inj₀ zero_le zero_le (pow_ne_zero n (expChar_pos S q).ne')).1 h1
 
+omit [IsAlgClosed Ω] [HenselianLocalRing (v.valuationSubring.comap (algebraMap E Ω))] in
+/-- **Step C, for a field whose conjugates have equal values** (Volume 9, Theorem 7.3.4, Step C of the proof of part 2, which is Theorem 6.6.3, of the handbook). Let two conjugate elements over `E` in `Ω` have the same value. Then each automorphism `τ` of the algebraic closure of `E` in `Ω` over `E` keeps the valuation, because `τ z` is a conjugate of `z`. -/
+theorem valuation_algEquiv_apply_of_isConjRoot
+    (hE : ∀ x y : Ω, IsIntegral E x → IsConjRoot E x y → v y = v x)
+    (τ : algebraicClosure E Ω ≃ₐ[E] algebraicClosure E Ω) (z : algebraicClosure E Ω) :
+    v (τ z : Ω) = v (z : Ω) := by
+  have hconj : IsConjRoot E ((algebraicClosure E Ω).val z) ((algebraicClosure E Ω).val (τ z)) :=
+    (isConjRoot_algHom_iff_of_injective (f := (algebraicClosure E Ω).val)
+      (algebraicClosure E Ω).val.injective).2 (isConjRoot_of_algEquiv z τ)
+  exact hE _ _ (mem_algebraicClosure_iff'.1 z.2) hconj
+
 end StepC
 
 /-! ### Steps B to E -/
@@ -135,7 +211,7 @@ variable {K : Subfield Ω}
 
 /-- **Steps B to E** (Volume 9, Theorem 7.3.4, Steps B to E of the proof of part 2, which is Theorem 6.6.3, of the handbook). Let `Ω` be algebraically closed and sequentially complete, let `C` be the closure of the algebraic closure `K̃` of `K` in `Ω`, and let `G` act on `C`. Let `D ⊇ K` be a subfield of `Ω` whose valuation ring is henselian, and let `y ∈ C` be separable over `D` with `y ∉ D`. Then some `σ ∈ G` has `σ̂ z = z` for each `z ∈ C ∩ D`, and `σ̂ y ≠ y`. -/
 theorem exists_smul_ne (D : IntermediateField K Ω)
-    [HenselianLocalRing (v.valuationSubring.comap (algebraMap D Ω))]
+    (hD : ∀ x y : Ω, IsIntegral D x → IsConjRoot D x y → v y = v x)
     (y : fieldClosure v (algebraicClosure K Ω)) (hyD : (y : Ω) ∉ D)
     (hsep : IsSeparable D (y : Ω)) :
     ∃ σ : isometryGroup v K, (∀ z : fieldClosure v (algebraicClosure K Ω), (z : Ω) ∈ D →
@@ -161,7 +237,7 @@ theorem exists_smul_ne (D : IntermediateField K Ω)
   obtain ⟨τ, hτ⟩ := minpoly.exists_algEquiv_of_root' (K := D)
     (Algebra.IsAlgebraic.isAlgebraic yL) hev
   -- Step C: `τ` keeps the valuation.
-  have hτv : ∀ z : L, v (τ z : Ω) = v (z : Ω) := valuation_algEquiv_apply v τ
+  have hτv : ∀ z : L, v (τ z : Ω) = v (z : Ω) := valuation_algEquiv_apply_of_isConjRoot v hD τ
   -- Step D: `τ` maps `K̃` onto itself, so its restriction `σ` lies in `G`.
   have hAL : ∀ w : A, (w : Ω) ∈ L := fun w =>
     mem_algebraicClosure_iff.2 ((mem_algebraicClosure_iff.1 w.2).tower_top D)
@@ -236,12 +312,12 @@ theorem exists_smul_ne (D : IntermediateField K Ω)
 
 /-- **The end of the proof of part 2** (Volume 9, Theorem 7.3.4, proof of part 2, which is Theorem 6.6.3, of the handbook). Let `D ⊇ K` be a subfield of `Ω` whose valuation ring is henselian, let `t' ∈ C ∩ D`, and let `y ∈ C` be separable over `D`. If each `σ ∈ G` with `σ̂ t' = t'` has `σ̂ y = y`, then `y ∈ D`. -/
 theorem mem_of_forall_smul_eq (D : IntermediateField K Ω)
-    [HenselianLocalRing (v.valuationSubring.comap (algebraMap D Ω))]
+    (hD : ∀ x y : Ω, IsIntegral D x → IsConjRoot D x y → v y = v x)
     (t' y : fieldClosure v (algebraicClosure K Ω)) (ht' : (t' : Ω) ∈ D)
     (hsep : IsSeparable D (y : Ω))
     (hfix : ∀ σ : isometryGroup v K, σ • t' = t' → σ • y = y) : (y : Ω) ∈ D := by
   by_contra hyD
-  obtain ⟨σ, h1, h2⟩ := exists_smul_ne v D y hyD hsep
+  obtain ⟨σ, h1, h2⟩ := exists_smul_ne v D hD y hyD hsep
   exact h2 (hfix σ (h1 t' ht'))
 
 end Steps
@@ -285,7 +361,7 @@ section Assembly
 
 open T3PrimitiveElement Singularity.Algebra
 
-variable {k F : Type*} [Field k] [Field F] [Algebra k F] {Ω : Type u} [Field Ω] [Algebra F Ω]
+variable {k F : Type*} [Field k] [Field F] [Algebra k F] {Ω : Type*} [Field Ω] [Algebra F Ω]
   [Algebra k Ω] [IsScalarTower k F Ω]
 
 /-- The image in `Ω` of a subfield `S` of `F`. -/
@@ -350,8 +426,8 @@ theorem exists_poly {M : Type*} [Field M] (ψ : F →+* M) (K₀ : Subfield M) (
 variable [IsAlgClosed Ω] (v : Valuation Ω ℝ≥0) [Fact (IsSequentiallyComplete v)]
 variable {p : ℕ} [Fact p.Prime] [CharP F p] [DecidableEq F] [Algebra.EssFiniteType k F]
 
-/-- **Theorem 7.3.4, parts 1 and 2** (Volume 9 of the handbook, which is Theorem 6.6.3, parts 1 and 2). Let `Ω` be algebraically closed and sequentially complete, and let `F` be a field between `k` and `Ω`, finitely generated over `k`. Let `v` be trivial on `k`. Let `insert t B` be a `p`-basis of `F` over `k` with `t ∉ B`, let `F = k(B, t, a)`, and put `K = k(B)`. Assume that `F ⊆ C`, the closure of the algebraic closure `K̃` of `K` in `Ω`. Then there is a finite set `Λ ⊆ k` such that for each `λ ∈ k \ Λ` the element `t' = a + λ t` has these properties: `insert t' B` is a `p`-basis of `F`, `F` is separable over `k(B, t')`, and `k(B, t')` is dense in `F`. The proof uses the quoted fact (F2). -/
-theorem exists_finite_forall_isApprox (hF2 : CompleteIsHenselian.{u}) (hk : ∀ c : k, c ≠ 0 → v (algebraMap k Ω c) = 1)
+/-- **Theorem 7.3.4, parts 1 and 2** (Volume 9 of the handbook, which is Theorem 6.6.3, parts 1 and 2). Let `Ω` be algebraically closed and sequentially complete, and let `F` be a field between `k` and `Ω`, finitely generated over `k`. Let `v` be trivial on `k`. Let `insert t B` be a `p`-basis of `F` over `k` with `t ∉ B`, let `F = k(B, t, a)`, and put `K = k(B)`. Assume that `F ⊆ C`, the closure of the algebraic closure `K̃` of `K` in `Ω`. Then there is a finite set `Λ ⊆ k` such that for each `λ ∈ k \ Λ` the element `t' = a + λ t` has these properties: `insert t' B` is a `p`-basis of `F`, `F` is separable over `k(B, t')`, and `k(B, t')` is dense in `F`. Fact (F2) of Section 7.2 enters through `Singularity.T3DenseGenerator.valuation_eq_of_isConjRoot_of_isApprox`. -/
+theorem exists_finite_forall_isApprox (hk : ∀ c : k, c ≠ 0 → v (algebraMap k Ω c) = 1)
     {B : Finset F} {t : F} (htB : t ∉ B) (hB : IsPBasis k p (insert t B)) (a : F)
     (hgen : IntermediateField.adjoin k (insert a (insert t (B : Set F))) = ⊤)
     (hC : ∀ y : F, algebraMap F Ω y ∈
@@ -425,8 +501,8 @@ theorem exists_finite_forall_isApprox (hF2 : CompleteIsHenselian.{u}) (hk : ∀ 
   set D : IntermediateField K Ω := D₀.toIntermediateField hKD₀
   have hDc : ∀ z, IsApprox v (D : Set Ω) z → z ∈ D := fun z hz =>
     mem_approxClosure_of_isApprox v hz
-  have : HenselianLocalRing (v.valuationSubring.comap (algebraMap D Ω)) :=
-    henselianLocalRing_of_isApprox v hF2 (Fact.out) D hDc
+  have hDh : ∀ x z : Ω, IsIntegral D x → IsConjRoot D x z → v z = v x := fun x z hx hxz =>
+    valuation_eq_of_isConjRoot_of_isApprox v Fact.out D hDc hx hxz
   have ht'D : ((ψ t' : C) : Ω) ∈ D :=
     le_approxClosure v _ (algebraMap_mem_imageField (IntermediateField.subset_adjoin k _
       (by rw [Finset.coe_insert]; exact Set.mem_insert _ _)))
@@ -460,7 +536,7 @@ theorem exists_finite_forall_isApprox (hF2 : CompleteIsHenselian.{u}) (hk : ∀ 
       · exact hK₀ σ _ (hK'K₀ _ (IntermediateField.subset_adjoin k _ hz))
     rw [hgen] at hle
     exact hle (IntermediateField.mem_top (x := y))
-  exact mem_of_forall_smul_eq v D (ψ t') (ψ y) ht'D hsepy hfix
+  exact mem_of_forall_smul_eq v D hDh (ψ t') (ψ y) ht'D hsepy hfix
 
 end Assembly
 
@@ -502,7 +578,7 @@ section Part3
 
 open T3PrimitiveElement Singularity.Algebra
 
-variable {k F : Type*} [Field k] [Field F] [Algebra k F] {Ω : Type u} [Field Ω] [Algebra F Ω]
+variable {k F : Type*} [Field k] [Field F] [Algebra k F] {Ω : Type*} [Field Ω] [Algebra F Ω]
   [Algebra k Ω] [IsScalarTower k F Ω]
 
 /-- The image of an element that is separable over a subfield `S` of `F` is separable over each subfield of `Ω` that contains the image of `S`. -/
@@ -522,9 +598,8 @@ theorem isSeparable_algebraMap {S : IntermediateField k F} [Algebra.IsSeparable 
 variable [IsAlgClosed Ω] (v : Valuation Ω ℝ≥0) [Fact (IsSequentiallyComplete v)]
 variable {p : ℕ} [Fact p.Prime] [CharP F p] [DecidableEq F] [Algebra.EssFiniteType k F]
 
-/-- **Theorem 7.3.4** (Volume 9 of the handbook, which is Theorem 6.6.3). Use the hypotheses of `Singularity.T3DenseGenerator.exists_finite_forall_isApprox`. Then there is a finite set `Λ ⊆ k` such that for each `λ ∈ k \ Λ` the element `t' = a + λ t` has the properties of parts 1 and 2, and also part 3: the field `F` goes into the henselization `k(B, t')^h` of `k(B, t')` in `Ω`. The map `F → k(B, t')^h` is the map `F → Ω`, so it is the identity on `k(B, t')` and it respects the valuations. The proof uses the quoted fact (F2). -/
-theorem exists_finite_forall_mem_henselizationOver (hF2 : CompleteIsHenselian.{u})
-    (hk : ∀ c : k, c ≠ 0 → v (algebraMap k Ω c) = 1)
+/-- **Theorem 7.3.4** (Volume 9 of the handbook, which is Theorem 6.6.3). Use the hypotheses of `Singularity.T3DenseGenerator.exists_finite_forall_isApprox`. Then there is a finite set `Λ ⊆ k` such that for each `λ ∈ k \ Λ` the element `t' = a + λ t` has the properties of parts 1 and 2, and also part 3: the field `F` goes into the henselization `k(B, t')^h` of `k(B, t')` in `Ω`. The map `F → k(B, t')^h` is the map `F → Ω`, so it is the identity on `k(B, t')` and it respects the valuations. Fact (F2) of Section 7.2 enters through `Singularity.T3DenseGenerator.valuation_eq_of_isConjRoot_of_isApprox`. -/
+theorem exists_finite_forall_mem_henselizationOver (hk : ∀ c : k, c ≠ 0 → v (algebraMap k Ω c) = 1)
     {B : Finset F} {t : F} (htB : t ∉ B) (hB : IsPBasis k p (insert t B)) (a : F)
     (hgen : IntermediateField.adjoin k (insert a (insert t (B : Set F))) = ⊤)
     (hC : ∀ y : F, algebraMap F Ω y ∈
@@ -537,7 +612,7 @@ theorem exists_finite_forall_mem_henselizationOver (hF2 : CompleteIsHenselian.{u
         ((insert (a + algebraMap k F l * t) B : Finset F) : Set F)) : Set Ω) (algebraMap F Ω y)) ∧
       ∀ y : F, algebraMap F Ω y ∈ henselizationOver (F := imageField (Ω := Ω) (IntermediateField.adjoin k
         ((insert (a + algebraMap k F l * t) B : Finset F) : Set F))) v.valuationSubring := by
-  obtain ⟨Λ, hΛ, h⟩ := exists_finite_forall_isApprox v hF2 hk htB hB a hgen hC
+  obtain ⟨Λ, hΛ, h⟩ := exists_finite_forall_isApprox v hk htB hB a hgen hC
   refine ⟨Λ, hΛ, fun l hl => ?_⟩
   obtain ⟨hpb, hsep, happrox⟩ := h l hl
   refine ⟨hpb, hsep, happrox, fun y => ?_⟩
