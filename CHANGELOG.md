@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.7.0 - 2026-12-03
+
 ### Added
 
 - Prove the two cases of one purely inseparable step for Level 2 of Target T7 (issue #685, boxes B2.2, B2.3 and B2.4), in `Singularity/Valuation/T7TwoCases.lean` (Volume 9, Theorem 2.8.6, parts 2 to 4, and Lemma 2.8.7 of the handbook). In case D the step $K(\theta)/K$ is immediate (`Singularity.isImmediate_adjoin_of_not_hasBestPthPowerApproximation`) and its defect is $p$ (`Singularity.defect_adjoin_eq_of_not_hasBestPthPowerApproximation`). In case R with a perfect residue field, $e = p$ and $f = 1$ (`Singularity.ramificationIndex_adjoin_eq_of_hasBestPthPowerApproximation`). So case R holds if and only if the step is not immediate (`Singularity.hasBestPthPowerApproximation_iff_not_immediate`). Case D passes to the henselization (`Singularity.not_hasBestPthPowerApproximation_henselization`, `Singularity.defect_henselization_adjoin_eq`). Target T7 is not proved.
