@@ -8,8 +8,8 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.RingTheory.Algebraic.Integral
 import Mathlib.Tactic.Ring
-import Singularity.Valuation.ApproximationIncomparable
-import Singularity.Valuation.RamificationResidueBound
+import Singularity.Valuation.Extension.ApproximationIncomparable
+import Singularity.Valuation.Extension.RamificationResidueBound
 
 /-!
 # The fundamental inequality for several extensions in rank 1

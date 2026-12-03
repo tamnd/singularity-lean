@@ -17,6 +17,11 @@ Mathlib writes valuations multiplicatively, so `w(x) < 0` of the handbook is `1 
 The statement is `exists_approx_one_of_valuation`. Let `x ∈ L` with `1 < w_i(x)` and `w_j(x) < 1` for each `j ≠ i`. Then for each family of nonzero values `γ_j` there is `u ∈ L` with `w_i(u - 1) < γ_i` and `w_j(u) < γ_j` for each `j ≠ i`. The proof follows the handbook, with `u = x^m / (1 + x^m)` for a large `m`.
 
 The file does not prove the first part of Lemma 3.1.5, the existence of `x`. So the hypothesis on `x` stays in the statement.
+
+## Main results
+
+* `Singularity.exists_approx_one_of_valuation`: Volume 3, Lemma 3.1.5 (2) of the handbook, from part (1).
+* `Singularity.exists_forall_inv_lt_pow` and `Singularity.exists_forall_pow_lt`: the bounds on powers in an archimedean value group that the proof uses.
 -/
 
 namespace Singularity

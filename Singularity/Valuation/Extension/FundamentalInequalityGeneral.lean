@@ -7,11 +7,11 @@ import Singularity.Valuation.FundamentalInequalityOverring
 /-!
 # The fundamental inequality for finitely many extensions in each rank
 
-This file proves Volume 3, Theorem 3.1.2 of the handbook (the fundamental inequality `∑ e_l f_l ≤ n`) in full: for finitely many distinct valuation rings `V_1, ..., V_g` of a finite extension `L/K` with the same intersection with `K`, in each rank and for each `g`. The earlier files prove the cases where the rings are pairwise independent (`Singularity.Valuation.FundamentalInequalityIndependent`) and where all the pairwise joins are one ring `W` (`Singularity.Valuation.FundamentalInequalityOverring`). Here the joins can be different.
+This file proves Volume 3, Theorem 3.1.2 of the handbook (the fundamental inequality `∑ e_l f_l ≤ n`) in full: for finitely many distinct valuation rings `V_1, ..., V_g` of a finite extension `L/K` with the same intersection with `K`, in each rank and for each `g`. The earlier files prove the cases where the rings are pairwise independent (`Singularity.Valuation.Extension.FundamentalInequalityIndependent`) and where all the pairwise joins are one ring `W` (`Singularity.Valuation.FundamentalInequalityOverring`). Here the joins can be different.
 
 Mathlib writes valuations multiplicatively, and the value group is the group of units `V.ValueGroupˣ`.
 
-The proof is an induction on the number `g` of rings, in the general form with subgroups `H_l` and fields `F_l` of `Singularity.Valuation.FundamentalInequalityIndependent`.
+The proof is an induction on the number `g` of rings, in the general form with subgroups `H_l` and fields `F_l` of `Singularity.Valuation.Extension.FundamentalInequalityIndependent`.
 
 1. The valuation rings of `L` that contain a valuation ring form a chain (`ValuationSubring.le_total_of_le`). So the relation `V_i ⊔ V_l ≠ L` is transitive (`ValuationSubring.sup_ne_top_of_sup_ne_top`). If no `V_l` is `L`, the rings fall into classes, and the joins `T_a` of the classes are proper and pairwise independent (`ValuationSubring.exists_le_ne_top_sup_eq_top`).
 2. The independent case holds also when the rings `T_a` have different intersections with `K`, if one valuation ring `O` of `K` lies in each of these intersections. The proof of linear independence takes the coefficient with the largest value at `O` (`ValuationSubring.linearIndependent_sigma_of_valuation_of_le_comap`).

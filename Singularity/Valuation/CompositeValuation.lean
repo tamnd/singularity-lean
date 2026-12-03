@@ -5,7 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.Valuation.ValuationSubring
-import Singularity.Valuation.CoarseningValueGroup
+import Singularity.Valuation.Extension.CoarseningValueGroup
 
 /-!
 # Composite valuations

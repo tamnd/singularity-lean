@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.RamificationResidueBound
+import Singularity.Valuation.Extension.RamificationResidueBound
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.Finiteness.Cardinality
 
@@ -13,7 +13,7 @@ This file proves Volume 3, Proposition 3.2.3 of the handbook in the form with `e
 
 The file `Singularity.Valuation.DefectlessDistance` proves this claim when the families `x_i` and `y_j` of the proof are given as hypotheses. Here we choose them from `e` and `f`, as in the handbook. We take `x_1 = 1` for the coset of the values of `K`, and one element with a value in each other coset. We extend `1` to a basis of the residue field over the residue field of `K`, and we lift this basis to `V` with `y_1 = 1`.
 
-As in `Singularity.Valuation.RamificationResidueBound`, the values of `K` are given by a subgroup `H` of the units of the value group that contains them, and the residue field of `K` is given by a field `F` with a map to the residue field of `V` whose image contains the residues of `K ∩ V`.
+As in `Singularity.Valuation.Extension.RamificationResidueBound`, the values of `K` are given by a subgroup `H` of the units of the value group that contains them, and the residue field of `K` is given by a field `F` with a map to the residue field of `V` whose image contains the residues of `K ∩ V`.
 
 ## Main results
 

@@ -2,12 +2,12 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.FundamentalInequalitySeveral
+import Singularity.Valuation.Extension.FundamentalInequalitySeveral
 
 /-!
 # The fundamental inequality for independent extensions in each rank
 
-This file proves Volume 3, Theorem 3.1.2 of the handbook (the fundamental inequality `∑ e_i f_i ≤ n`) for several extensions `w_1, ..., w_g` of a valuation of any rank, when the valuation rings `V_i` of the `w_i` are pairwise independent. Two valuation rings `V_i` and `V_l` of `L` are independent if the only valuation ring of `L` that contains both is `L`. In Lean this is `V_i ⊔ V_l = ⊤`. Valuation rings with archimedean value groups that are incomparable are independent (`ValuationSubring.sup_eq_top_of_mulArchimedean`), so the result contains the case of rank 1 of `Singularity.Valuation.FundamentalInequalitySeveral`.
+This file proves Volume 3, Theorem 3.1.2 of the handbook (the fundamental inequality `∑ e_i f_i ≤ n`) for several extensions `w_1, ..., w_g` of a valuation of any rank, when the valuation rings `V_i` of the `w_i` are pairwise independent. Two valuation rings `V_i` and `V_l` of `L` are independent if the only valuation ring of `L` that contains both is `L`. In Lean this is `V_i ⊔ V_l = ⊤`. Valuation rings with archimedean value groups that are incomparable are independent (`ValuationSubring.sup_eq_top_of_mulArchimedean`), so the result contains the case of rank 1 of `Singularity.Valuation.Extension.FundamentalInequalitySeveral`.
 
 Mathlib writes valuations multiplicatively. So a large additive value is a small multiplicative value.
 

@@ -6,7 +6,7 @@ import Mathlib.Data.Finset.Card
 import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
-import Singularity.Valuation.ApproximationRankOne
+import Singularity.Valuation.Extension.ApproximationRankOne
 import Singularity.Valuation.ExtensionComparable
 
 /-!
