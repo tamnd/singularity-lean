@@ -17647,6 +17647,38 @@ status:
       kind: definition
       status: proved
       note: 'Target T8, issue #686, box S5b. The function field of the scheme of a model is isomorphic to K.'
+    - name: Singularity.T8ModelSchemeProper.exists_valuationSubring
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Let π be a map from a local subring O of K to a field L such that each z with π z nonzero is a unit of O, and let R be a valuation ring of L. A valuation ring W of K contains the preimage of R. Each z in O and W has π z in R, and the kernel of π is in the maximal ideal of W.'
+    - name: Singularity.T8ModelSchemeProper.exists_valuationSubring_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. If the kernel of π is in the maximal ideal of a valuation ring W, then a valuation ring that contains W and O has no nonzero element of the kernel of π as a unit.'
+    - name: Singularity.T8ModelSchemeProper.exists_chart_le_localSubalgebra
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. For a chart A of a complete model, a prime P of A and a map π from A_P to a field with values over a valuation ring R, there is a chart A2 of the model with A2 in A_P and π of A2 in R.'
+    - name: Singularity.T8ModelSchemeProper.valuativeCriterion_existence_modelToSpec
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The existence part of the valuative criterion holds for the map of the scheme of a complete model to Spec k.'
+    - name: Singularity.T8ModelSchemeProper.universallyClosed_modelToSpec
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The scheme of a complete model is universally closed over k.'
+    - name: Singularity.T8ModelSchemeProper.isProper_modelToSpec
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The scheme of a complete model is proper over k (Volume 9, Proposition 12.14.5, part 2).'
+    - name: Singularity.T8ModelSchemeProper.isCompleteModel_of_universallyClosed
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A model whose scheme is universally closed over k is complete.'
+    - name: Singularity.T8ModelSchemeProper.isProper_modelToSpec_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The scheme of a model is proper over k if and only if the model is complete.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
