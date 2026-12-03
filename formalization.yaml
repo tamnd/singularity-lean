@@ -1135,7 +1135,67 @@ status:
     - name: Singularity.deJongAlteration
       kind: statement
       status: known
-      note: The theorem of de Jong [dJ96, Theorem 4.1] (node SG0000001K), with a compactification that is proper over k where de Jong has projective, and without the generically étale part over a perfect field. This is a definition of a proposition. The package does not prove it, and it has no named hypothesis for the moduli of stable curves (Q-08).
+      note: The theorem of de Jong [dJ96, Theorem 4.1] (node SG0000001K), with a compactification that is proper over k where de Jong has projective, and without the generically étale part over a perfect field. This is a definition of a proposition. The package does not prove it. The named hypothesis for the moduli of stable curves (Q-08) is Singularity.StableCurveModuli.
+    - name: Singularity.StableCurveModuli
+      kind: structure
+      status: known
+      note: 'Volume 8, Section 2.2, Hypothesis 2.2.5 of the handbook (node SG0000004J, open question Q-08). The named hypothesis for the moduli of stable pointed curves: the class of stable curves as data, the properties of the class that the proof of the theorem of de Jong uses, and the extension of a smooth pointed curve to a stable curve after a generically étale alteration. It is true by Deligne and Mumford, Knudsen and de Jong. It has no moduli stack, no level structure, no projectivity and no genus. The package does not construct a term.'
+    - name: Singularity.IsGenericallyEtale
+      kind: definition
+      status: proved
+      note: 'Volume 8, Definition 1.1.3 of the handbook. A morphism that is finite and étale over a nonempty open set of the target.'
+    - name: Singularity.IsGenericallyEtale.id
+      kind: theorem
+      status: proved
+      note: 'The identity of an integral scheme is generically étale.'
+    - name: Singularity.AtMostTwoComponents
+      kind: definition
+      status: proved
+      note: 'Volume 8, Section 2.2 of the handbook (step B3.1 of tamnd/singularity#9). At most two irreducible components of a scheme pass through each point.'
+    - name: Singularity.IsSmoothPointedCurve
+      kind: definition
+      status: proved
+      note: 'Volume 8, Hypothesis 2.2.5 of the handbook, the input curve. A smooth proper curve with geometrically connected fibres and sections with disjoint images.'
+    - name: Singularity.StableCurveModuli.section_apply_ne
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Section 2.2 of the handbook (step B3.1 of tamnd/singularity#9). Two different sections of a stable curve meet each fibre in two different points.'
+    - name: Singularity.StableCurveModuli.injective_section_apply
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Section 2.2 of the handbook (step B3.1 of tamnd/singularity#9). The marked points of a fibre of a stable curve are distinct, as Lemma 2.4.1 uses.'
+    - name: Singularity.StableCurveModuli.surjective
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Section 2.2 of the handbook (step B3.1 of tamnd/singularity#9). A stable curve is surjective.'
+    - name: Singularity.StableCurveModuli.isSeparated
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Section 2.2 of the handbook (step B3.1 of tamnd/singularity#9). A stable curve is separated.'
+    - name: Singularity.StableCurveModuli.connectedSpace_fiber
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Section 2.2 of the handbook (step B3.1 of tamnd/singularity#9). The fibres of a stable curve are connected.'
+    - name: Singularity.StableCurveModuli.isReduced_fiber
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Section 2.2 of the handbook (step B3.1 of tamnd/singularity#9). The fibres of a stable curve are reduced.'
+    - name: Singularity.StableCurveModuli.atMostTwoComponents_fiber
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Section 2.2 of the handbook (step B3.1 of tamnd/singularity#9). At most two irreducible components of a fibre of a stable curve pass through each point.'
+    - name: Singularity.StableCurveModuli.exists_isStable_of_isPullback
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Section 2.2 of the handbook (step B3.1 of tamnd/singularity#9). The base change of a stable curve along a pullback square is a stable curve with the induced sections.'
+    - name: Singularity.StableCurveModuli.exists_isStable_pullback
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Section 2.2 of the handbook (step B3.1 of tamnd/singularity#9). The pullback of a stable curve along a morphism of the base is a stable curve.'
+    - name: Singularity.StableCurveModuli.exists_isStable_restrict
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Section 2.2 of the handbook (step B3.1 of tamnd/singularity#9). The restriction of a stable curve to an open set of the base is a stable curve.'
     - name: Singularity.regularAlterationInDim_of_deJongAlteration
       kind: theorem
       status: proved
