@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the extension to $K(g^{1/p})$ in Lemma 7.4.10 of Volume 9 of the handbook (Lemma 6.11.9, parts 3 and 4), for Target T3 (issue #673, box B6), in `Singularity/Valuation/T3RationalRoot.lean`. `Singularity.T3RationalRoot.rootEquiv` extends an isomorphism $\varphi : F \to F'$ to an isomorphism $F(s^{1/p}) \to F'(\varphi(s)^{1/p})$ that maps the root to the root and respects the valuations (`valuation_rootEquiv`). `exists_algEquiv_apply_eq_root` is Lemma 7.4.10, part 3, in full, and `exists_mem_algEquiv_root` gives $g_0$ in a dense subfield with $K(g^{1/p}) \cong K(g_0^{1/p})$ as valued fields over $k$. `adjoinRootEquiv` is the same isomorphism for the models $K[X]/(X^p - g)$. The claims of part 4 that $R(g_0^{1/p})$ is in the Setting are not proved.
+
 ## 0.8.4 - 2026-12-04
 
 ### Added
