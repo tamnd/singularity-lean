@@ -570,3 +570,4 @@ import Singularity.Valuation.T0Statements
 import Singularity.Valuation.T0Induction
 import Singularity.Valuation.T0Assembly
 import Singularity.Valuation.T6CompleteCase
+import Singularity.Valuation.T8Compactness
