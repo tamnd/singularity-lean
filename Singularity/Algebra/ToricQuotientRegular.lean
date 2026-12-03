@@ -219,104 +219,95 @@ theorem linearIndependent_cotangent_X [Q.IsPrime] (hmQ : m.map (C : R →+* MvPo
   rw [← ha j, residue_eq_zero_iff]
   exact (Ideal.unit_mul_mem_iff_mem _ hbu).1 hfj'
 
-/-- **Generators of the maximal ideal of `F` in `Q`** (Step 5 of the toric step). There is a finite set `G ⊆ Q` that contains each variable `Y_j ∈ Q`, such that the images of `G` generate the maximal ideal of `F = (P / m P)_{Q'}` and `G` has at most `dim (𝔪_F / 𝔪_F ^ 2)` elements. The proof extends the linearly independent family of `Singularity.Algebra.linearIndependent_cotangent_X` to a basis of the cotangent space and applies Nakayama's lemma. -/
+/-- **Generators of the maximal ideal from a linearly independent family** (Nakayama's lemma). Let `F` be a Noetherian local ring, let `φ : A → F` be a map, and let `Q ⊆ A` be a set such that `φ` maps `Q` into the maximal ideal of `F` and each element of the maximal ideal is a multiple of an element of `φ(Q)`. Let `y : ι → Q` have linearly independent classes in the cotangent space. Then there is a finite set `G ⊆ Q` that contains each `y i`, such that `φ(G)` generates the maximal ideal and `G` has at most `dim (𝔪_F / 𝔪_F ^ 2)` elements. -/
+theorem exists_generators_of_linearIndependent {F A : Type*} [CommRing F] [IsLocalRing F]
+    [IsNoetherianRing F] (φ : A → F) (Q : Set A) (hφ : ∀ a ∈ Q, φ a ∈ maximalIdeal F)
+    (hgen : ∀ e ∈ maximalIdeal F, ∃ q ∈ Q, ∃ u : F, e = u * φ q)
+    {ι : Type*} (y : ι → A) (hyQ : ∀ i, y i ∈ Q)
+    (hli : LinearIndependent (ResidueField F)
+      fun i => (maximalIdeal F).toCotangent ⟨φ (y i), hφ _ (hyQ i)⟩) :
+    ∃ G : Set A, G.Finite ∧ G ⊆ Q ∧ (∀ i, y i ∈ G) ∧ Ideal.span (φ '' G) = maximalIdeal F ∧
+      G.ncard ≤ Module.finrank (ResidueField F) (CotangentSpace F) := by
+  classical
+  let yF : ι → maximalIdeal F := fun i => ⟨φ (y i), hφ _ (hyQ i)⟩
+  have hyinj : Function.Injective yF :=
+    Function.Injective.of_comp (f := (maximalIdeal F).toCotangent) (g := yF) hli.injective
+  have hs0 : LinearIndepOn (ResidueField F) (maximalIdeal F).toCotangent (Set.range yF) :=
+    (linearIndepOn_range_iff hyinj _).2 hli
+  let T : Set (maximalIdeal F) := {e | ∃ q ∈ Q, φ q = (e : F)}
+  have hst : Set.range yF ⊆ T := by
+    rintro _ ⟨i, rfl⟩
+    exact ⟨y i, hyQ i, rfl⟩
+  obtain ⟨b, hbt, hsb, hspan, hbli⟩ := exists_linearIndepOn_extension hs0 hst
+  -- the elements of `T` span `𝔪_F`
+  have htop : Submodule.span F T = ⊤ := by
+    rw [eq_top_iff]
+    rintro ⟨e, he⟩ -
+    obtain ⟨q, hq, u, rfl⟩ := hgen e he
+    have heq : (⟨u * φ q, he⟩ : maximalIdeal F) = u • (⟨φ q, hφ q hq⟩ : maximalIdeal F) :=
+      Subtype.ext rfl
+    rw [heq]
+    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨q, hq, rfl⟩)
+  have htop' := (CotangentSpace.span_image_eq_top_iff (R := F)).2 htop
+  have hbspan : Submodule.span (ResidueField F) ((maximalIdeal F).toCotangent '' b) = ⊤ :=
+    eq_top_iff.2 (htop'.symm.le.trans (Submodule.span_le.2 hspan))
+  have hb' := (CotangentSpace.span_image_eq_top_iff (R := F)).1 hbspan
+  have hbideal : Ideal.span (Subtype.val '' b) = maximalIdeal F := by
+    have := congrArg (Submodule.map (maximalIdeal F).subtype) hb'
+    rw [Submodule.map_span, Submodule.map_subtype_top] at this
+    exact this
+  have hbfin : b.Finite := Set.finite_coe_iff.1 hbli.linearIndependent.finite_of_isNoetherian
+  have hbcard : b.ncard = Module.finrank (ResidueField F) (CotangentSpace F) := by
+    rw [← hbli.injOn.ncard_image, ← finrank_span_set_eq_ncard hbli.id_image, hbspan,
+      finrank_top]
+  -- a preimage in `Q` of each element of `b`, equal to `y i` on `yF i`
+  have hex : ∀ e : b, ∃ a, a ∈ Q ∧ φ a = (e : F) ∧ ∀ i, yF i = e → a = y i := by
+    rintro ⟨e, he⟩
+    by_cases h : ∃ i, yF i = e
+    · obtain ⟨i, rfl⟩ := h
+      exact ⟨y i, hyQ i, rfl, fun j hj => by rw [hyinj hj]⟩
+    · obtain ⟨q, hq, hqe⟩ := hbt he
+      exact ⟨q, hq, hqe, fun i hi => absurd ⟨i, hi⟩ h⟩
+  choose pre hpreQ hpreφ hprey using hex
+  have : Finite b := hbfin.to_subtype
+  refine ⟨Set.range pre, Set.finite_range pre, ?_, ?_, ?_, ?_⟩
+  · rintro _ ⟨e, rfl⟩
+    exact hpreQ e
+  · intro i
+    exact ⟨⟨yF i, hsb ⟨i, rfl⟩⟩, hprey _ i rfl⟩
+  · have hcomp : φ ∘ pre = fun e : b => ((e : maximalIdeal F) : F) := funext hpreφ
+    rw [Set.image_eq_range] at hbideal
+    rw [← Set.range_comp, hcomp]
+    exact hbideal
+  · rw [← hbcard, ← Nat.card_coe_set_eq, ← Nat.card_coe_set_eq]
+    exact Finite.card_range_le pre
+
+/-- **Generators of the maximal ideal of `F` in `Q`** (Step 5 of the toric step). There is a finite set `G ⊆ Q` that contains each variable `Y_j ∈ Q`, such that the images of `G` generate the maximal ideal of `F = (P / m P)_{Q'}` and `G` has at most `dim (𝔪_F / 𝔪_F ^ 2)` elements. The proof extends the linearly independent family of `Singularity.Algebra.linearIndependent_cotangent_X` to a basis of the cotangent space and applies Nakayama's lemma (`Singularity.Algebra.exists_generators_of_linearIndependent`). -/
 theorem exists_generators_toricModMap [Q.IsPrime] (hmQ : m.map (C : R →+* MvPolynomial σ R) ≤ Q)
     [(toricPrimeMod m Q).IsPrime] [IsNoetherianRing (Localization.AtPrime (toricPrimeMod m Q))] :
     ∃ G : Set (MvPolynomial σ R), G.Finite ∧ G ⊆ Q ∧ (∀ j, X j ∈ Q → X j ∈ G) ∧
       Ideal.span (toricModMap m Q '' G) = maximalIdeal (Localization.AtPrime (toricPrimeMod m Q)) ∧
       G.ncard ≤ Module.finrank (ResidueField (Localization.AtPrime (toricPrimeMod m Q)))
         (CotangentSpace (Localization.AtPrime (toricPrimeMod m Q))) := by
-  classical
-  have hli := linearIndependent_cotangent_X (m := m) (Q := Q) hmQ
-  have hyinj : Function.Injective (fun j : {j : σ // X j ∈ Q} =>
-      (⟨toricModMap m Q (X j.1), (toricModMap_mem_maximalIdeal_iff hmQ _).2 j.2⟩ :
-        maximalIdeal (Localization.AtPrime (toricPrimeMod m Q)))) :=
-    Function.Injective.of_comp
-      (f := (maximalIdeal (Localization.AtPrime (toricPrimeMod m Q))).toCotangent) hli.injective
-  have hs0 := (linearIndepOn_range_iff hyinj
-    (maximalIdeal (Localization.AtPrime (toricPrimeMod m Q))).toCotangent).2 hli
-  have hst : Set.range (fun j : {j : σ // X j ∈ Q} =>
-      (⟨toricModMap m Q (X j.1), (toricModMap_mem_maximalIdeal_iff hmQ _).2 j.2⟩ :
-        maximalIdeal (Localization.AtPrime (toricPrimeMod m Q)))) ⊆
-      {e | ∃ q ∈ Q, toricModMap m Q q = (e : Localization.AtPrime (toricPrimeMod m Q))} := by
-    rintro _ ⟨j, rfl⟩
-    exact ⟨X j.1, j.2, rfl⟩
-  obtain ⟨b, hbt, hsb, hspan, hbli⟩ := exists_linearIndepOn_extension hs0 hst
-  -- the elements of `Q` span `𝔪_F`
-  have htop : Submodule.span (Localization.AtPrime (toricPrimeMod m Q))
-      {e : maximalIdeal (Localization.AtPrime (toricPrimeMod m Q)) |
-        ∃ q ∈ Q, toricModMap m Q q = (e : Localization.AtPrime (toricPrimeMod m Q))} = ⊤ := by
-    rw [eq_top_iff]
-    rintro ⟨e, he⟩ -
-    have he' := he
-    rw [← Localization.AtPrime.map_eq_maximalIdeal] at he'
+  have hgen : ∀ e ∈ maximalIdeal (Localization.AtPrime (toricPrimeMod m Q)),
+      ∃ q ∈ (Q : Set (MvPolynomial σ R)), ∃ u, e = u * toricModMap m Q q := by
+    intro e he
+    rw [← Localization.AtPrime.map_eq_maximalIdeal] at he
     obtain ⟨⟨⟨q', hq'⟩, c⟩, hqc⟩ := (IsLocalization.mem_map_algebraMap_iff
-      (toricPrimeMod m Q).primeCompl (Localization.AtPrime (toricPrimeMod m Q))).1 he'
+      (toricPrimeMod m Q).primeCompl (Localization.AtPrime (toricPrimeMod m Q))).1 he
     obtain ⟨q, hq, rfl⟩ := (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).1 hq'
-    have hqc' : e * algebraMap _ (Localization.AtPrime (toricPrimeMod m Q))
-        (c : MvPolynomial σ R ⧸ m.map (C : R →+* MvPolynomial σ R)) = toricModMap m Q q := hqc
     have hu : IsUnit (algebraMap _ (Localization.AtPrime (toricPrimeMod m Q))
         (c : MvPolynomial σ R ⧸ m.map (C : R →+* MvPolynomial σ R))) :=
       IsLocalization.map_units _ c
-    have heq : (⟨e, he⟩ : maximalIdeal (Localization.AtPrime (toricPrimeMod m Q))) =
-        (hu.unit⁻¹ : (Localization.AtPrime (toricPrimeMod m Q))ˣ).val •
-          (⟨toricModMap m Q q, (toricModMap_mem_maximalIdeal_iff hmQ q).2 hq⟩ :
-            maximalIdeal (Localization.AtPrime (toricPrimeMod m Q))) := by
-      apply Subtype.ext
-      simp only [Submodule.coe_smul, smul_eq_mul]
-      rw [← hqc', mul_comm e, ← mul_assoc, IsUnit.val_inv_mul, one_mul]
-    rw [heq]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨q, hq, rfl⟩)
-  have htop' := (CotangentSpace.span_image_eq_top_iff).2 htop
-  have hbspan : Submodule.span (ResidueField (Localization.AtPrime (toricPrimeMod m Q)))
-      ((maximalIdeal (Localization.AtPrime (toricPrimeMod m Q))).toCotangent '' b) = ⊤ :=
-    eq_top_iff.2 (htop'.symm.le.trans (Submodule.span_le.2 hspan))
-  have hb' := (CotangentSpace.span_image_eq_top_iff).1 hbspan
-  have hbideal : Ideal.span (Subtype.val '' b) =
-      maximalIdeal (Localization.AtPrime (toricPrimeMod m Q)) := by
-    have := congrArg (Submodule.map (maximalIdeal (Localization.AtPrime (toricPrimeMod m Q))).subtype) hb'
-    rw [Submodule.map_span, Submodule.map_subtype_top] at this
-    exact this
-  have hbfin : b.Finite := Set.finite_coe_iff.1 hbli.linearIndependent.finite_of_isNoetherian
-  have hbcard : b.ncard = Module.finrank (ResidueField (Localization.AtPrime (toricPrimeMod m Q)))
-      (CotangentSpace (Localization.AtPrime (toricPrimeMod m Q))) := by
-    rw [← Set.ncard_image_of_injOn hbli.injOn, ← finrank_span_set_eq_ncard hbli.id_image, hbspan,
-      finrank_top]
-    all_goals rfl
-  -- a preimage in `Q` of each element of `b`, equal to `Y_j` on the image of `Y_j`
-  let pre : maximalIdeal (Localization.AtPrime (toricPrimeMod m Q)) → MvPolynomial σ R := fun e =>
-    if h : ∃ j : σ, X j ∈ Q ∧ toricModMap m Q (X j) = (e : Localization.AtPrime (toricPrimeMod m Q))
-    then X h.choose
-    else if h' : ∃ q ∈ Q, toricModMap m Q q = (e : Localization.AtPrime (toricPrimeMod m Q))
-    then h'.choose else 0
-  have hpre : ∀ e ∈ b, pre e ∈ Q ∧ toricModMap m Q (pre e) = e := by
-    intro e he
-    obtain ⟨q, hq, hqe⟩ := hbt he
-    by_cases h : ∃ j : σ, X j ∈ Q ∧
-        toricModMap m Q (X j) = (e : Localization.AtPrime (toricPrimeMod m Q))
-    · dsimp only [pre]
-      rw [dif_pos h]
-      exact h.choose_spec
-    · have h' : ∃ q ∈ Q, toricModMap m Q q = (e : Localization.AtPrime (toricPrimeMod m Q)) :=
-        ⟨q, hq, hqe⟩
-      dsimp only [pre]
-      rw [dif_neg h, dif_pos h']
-      exact h'.choose_spec
-  refine ⟨pre '' b, hbfin.image pre, ?_, ?_, ?_, ?_⟩
-  · rintro _ ⟨e, he, rfl⟩
-    exact (hpre e he).1
-  · intro j hj
-    refine ⟨⟨toricModMap m Q (X j), (toricModMap_mem_maximalIdeal_iff hmQ _).2 hj⟩,
-      hsb ⟨⟨j, hj⟩, rfl⟩, ?_⟩
-    have h : ∃ j' : σ, X j' ∈ Q ∧ toricModMap m Q (X j') = toricModMap m Q (X j) := ⟨j, hj, rfl⟩
-    dsimp only [pre]
-    rw [dif_pos h]
-    have hc := h.choose_spec
-    exact congrArg X (congrArg Subtype.val
-      (@hyinj ⟨h.choose, hc.1⟩ ⟨j, hj⟩ (Subtype.ext hc.2)))
-  · rw [Set.image_image, Set.image_congr fun e he => (hpre e he).2]
-    exact hbideal
-  · exact (Set.ncard_image_le hbfin).trans hbcard.le
+    refine ⟨q, hq, (hu.unit⁻¹ : (Localization.AtPrime (toricPrimeMod m Q))ˣ).val, ?_⟩
+    have hqc' : e * algebraMap _ (Localization.AtPrime (toricPrimeMod m Q))
+        (c : MvPolynomial σ R ⧸ m.map (C : R →+* MvPolynomial σ R)) = toricModMap m Q q := hqc
+    rw [← hqc', mul_comm e, ← mul_assoc, IsUnit.val_inv_mul, one_mul]
+  obtain ⟨G, hGfin, hGQ, hXG, hGspan, hGcard⟩ := exists_generators_of_linearIndependent
+    (toricModMap m Q) (Q : Set (MvPolynomial σ R))
+    (fun a ha => (toricModMap_mem_maximalIdeal_iff hmQ a).2 ha) hgen
+    (fun j : {j : σ // X j ∈ Q} => X j.1) (fun j => j.2) (linearIndependent_cotangent_X hmQ)
+  exact ⟨G, hGfin, hGQ, fun j hj => hXG ⟨j, hj⟩, hGspan, hGcard⟩
 
 /-- **Generators of the maximal ideal of `P_Q`** (Step 5 of the toric step). If `X0` generates `m P` and the images of `G ⊆ Q` generate the maximal ideal of `F = (P / m P)_{Q'}`, then the images of `X0 ∪ G` generate the maximal ideal of `P_Q`. -/
 theorem span_algebraMap_union_eq_maximalIdeal [Q.IsPrime]
@@ -433,7 +424,7 @@ theorem isRegularLocalRing_quotient_binomials {R : Type*} [CommRing R] [IsLocalR
     rintro _ ⟨i, rfl⟩
     rw [SetLike.mem_coe, IsLocalization.AtPrime.to_map_mem_maximal_iff _ Q]
     exact hg i
-  haveI : IsLocalRing (Localization.AtPrime Q ⧸ I) := isLocalRing_quotient_of_le_maximalIdeal hgm
+  have : IsLocalRing (Localization.AtPrime Q ⧸ I) := isLocalRing_quotient_of_le_maximalIdeal hgm
   -- each `Y ^ (c_i)` is in the ideal that `G` generates
   have hmono : ∀ i, (monomial (c i) (1 : R) : MvPolynomial (Fin d) R) ∈ Ideal.span G := by
     intro i
@@ -452,16 +443,16 @@ theorem isRegularLocalRing_quotient_binomials {R : Type*} [CommRing R] [IsLocalR
       exact Nat.one_le_iff_ne_zero.2 (Finsupp.mem_support_iff.1 hj)
     have heq : (monomial (c i) (1 : R) : MvPolynomial (Fin d) R) =
         X j * monomial (c i - Finsupp.single j 1) 1 := by
-      rw [X, monomial_mul, one_mul, add_tsub_cancel_of_le hle]
+      rw [X, monomial_mul_monomial, one_mul, add_tsub_cancel_of_le hle]
     rw [heq]
     exact Ideal.mul_mem_right _ _ (Ideal.subset_span (hXG j hXj))
   -- the maximal ideal of `D`
-  have hxD : ∀ i, Ideal.Quotient.mk I (algebraMap _ (Localization.AtPrime Q) (C (x i))) ∈
+  have hxD : ∀ i, Ideal.Quotient.mk I (algebraMap (MvPolynomial (Fin d) R) (Localization.AtPrime Q) (C (x i))) ∈
       Ideal.span ((Ideal.Quotient.mk I).comp
         (algebraMap (MvPolynomial (Fin d) R) (Localization.AtPrime Q)) '' G) := by
     intro i
-    have h1 : Ideal.Quotient.mk I (algebraMap _ (Localization.AtPrime Q) (C (x i))) =
-        Ideal.Quotient.mk I (algebraMap _ (Localization.AtPrime Q) (monomial (c i) 1)) := by
+    have h1 : Ideal.Quotient.mk I (algebraMap (MvPolynomial (Fin d) R) (Localization.AtPrime Q) (C (x i))) =
+        Ideal.Quotient.mk I (algebraMap (MvPolynomial (Fin d) R) (Localization.AtPrime Q) (monomial (c i) 1)) := by
       rw [Ideal.Quotient.eq, ← map_sub, hI]
       exact Ideal.subset_span ⟨i, rfl⟩
     rw [h1, ← Ideal.map_span]
@@ -521,7 +512,7 @@ theorem isRegularLocalRing_quotient_binomials {R : Type*} [CommRing R] [IsLocalR
       | coe k =>
         have : d + h ≤ k + d := by exact_mod_cast h1
         exact_mod_cast (by omega : h ≤ k)
-  exact IsRegularLocalRing.of_spanFinrank_maximalIdeal_le (le_trans (by exact_mod_cast hspan) hdimD)
+  exact IsRegularLocalRing.of_spanFinrank_maximalIdeal_le _ (le_trans (by exact_mod_cast hspan) hdimD)
 
 end Main
 

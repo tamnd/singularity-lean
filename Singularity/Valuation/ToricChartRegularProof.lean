@@ -71,8 +71,8 @@ theorem exists_pow_mul_eq_sum_of_binomial (π : MvPolynomial (Fin d) R →+* S) 
       exact Finset.prod_congr rfl fun i _ => by rw [map_pow, hπ]
     have h2 : (∏ i, monomial (c i) (1 : R) ^ N) * monomial s r =
         C r * monomial cz 1 ^ k * ∏ i, monomial (c i) 1 ^ m i := by
-      rw [hN, hm, monomial_mul, one_mul, add_comm (N • _) s, hs]
-      simp only [monomial_pow, one_pow, C_mul_monomial, monomial_mul, mul_one]
+      rw [hN, hm, monomial_mul_monomial, one_mul, add_comm (N • _) s, hs]
+      simp only [monomial_pow, one_pow, C_mul_monomial, monomial_mul_monomial, mul_one]
     rw [h1, ← map_mul, h2]
     simp only [map_mul, map_pow, map_prod, hπ]
     ring
