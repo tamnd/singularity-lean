@@ -11,6 +11,7 @@ import Singularity.Threefold.InseparableStep.CompleteNoether
 import Singularity.Threefold.InseparableStep.Chart
 import Singularity.Threefold.InseparableStep.Point
 import Singularity.Threefold.InseparableStep.PointClean
+import Singularity.Threefold.InseparableStep.CleaningPBasis
 import Singularity.Threefold.InseparableStep.PointExtension
 import Singularity.Threefold.InseparableStep.PurelyInseparableStepStatement
 
@@ -30,6 +31,7 @@ This module collects the files on Steps 2 and 3 of the reduction of Cossart-Pilt
 * `Singularity.Threefold.InseparableStep.Chart`: the equation `z ^ p + g` after one blowup, at the origin of a chart, for power series (Step 3).
 * `Singularity.Threefold.InseparableStep.Point`: the equation `z ^ p + g` after one blowup, at a `k`-rational point of the exceptional divisor, for power series (Step 3).
 * `Singularity.Threefold.InseparableStep.PointClean`: one cleaning step of `g'` at a `k`-rational point of the exceptional divisor (Step 3).
+* `Singularity.Threefold.InseparableStep.CleaningPBasis`: the cleaning of `z ^ p + g` over an imperfect field with a Frobenius projection, for example the coordinate on the monomial `1` of a finite `p`-basis (Volume 6, Theorem 2.3.7).
 * `Singularity.Threefold.InseparableStep.PointExtension`: the equation `z ^ p + g` at a closed point of the exceptional divisor with a larger residue field (Step 3).
 * `Singularity.Threefold.InseparableStep.PurelyInseparableStepStatement`: the statement of Target T7 of the milestone HR4, one purely inseparable step of degree `p`, and its cases R and D.
 
