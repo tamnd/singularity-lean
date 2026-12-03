@@ -14414,6 +14414,78 @@ status:
       kind: theorem
       status: proved
       note: "Research notes on Target T3, A11, link L2, part (d), and Volume 9, Lemma 6.7.1, part 4, of the handbook (Chapter 7 has no restatement of Section 6.7). If D ≠ 0 kills c, then D^p = κ D with κ in E_0."
+    - name: Singularity.T3PolynomialLine.mon_map
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7. A ring automorphism maps the monomial of a family to the monomial of the image family."
+    - name: Singularity.T3PolynomialLine.pmon_map
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7. A ring automorphism maps the p-monomial of a family to the p-monomial of the image family."
+    - name: Singularity.T3PolynomialLine.mon_pow_mul
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7. The monomial of the family u_i^p ξ_i is a p-th power times the monomial of ξ."
+    - name: Singularity.T3PolynomialLine.mon_ne_zero
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7. The monomial of a family of nonzero elements is nonzero."
+    - name: Singularity.T3RationalComplete.IsPBasisFamily.finrank_eq
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7. The degree [K : K^p] is the number of the p-monomials of a p-basis."
+    - name: Singularity.T3RationalComplete.IsPBasisFamily.of_span
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7. A family of the size of a p-basis whose p-monomials span K over K^p is a p-basis."
+    - name: Singularity.T3RationalComplete.IsPBasisFamily.map
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Theorem A7.5. The image of a p-basis under an automorphism of K is a p-basis."
+    - name: Singularity.T3RationalComplete.IsPBasisFamily.pow_mul
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 2. A p-basis with each member multiplied by a nonzero p-th power is a p-basis."
+    - name: Singularity.T3PolynomialLine.image_range_algebraMap
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Theorem A7.5. A ring automorphism of K maps K^p onto K^p."
+    - name: Singularity.T3PolynomialLine.map_adjoin
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Theorem A7.5. A ring automorphism of K maps K^p(S) onto K^p(φ(S))."
+    - name: Singularity.T3PolynomialLine.mem_adjoin_map_iff
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Theorem A7.5. The membership in K^p(φ(S)) under an automorphism φ of K."
+    - name: Singularity.T3PolynomialLine.adjoin_image_pow_mul
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 2. K^p(u_i^p r_i) = K^p(r_i) for nonzero u_i."
+    - name: Singularity.T3PolynomialLine.exists_algEquiv_slots
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Theorem A7.5, and Volume 9, Theorem 7.4.5 (Theorem 6.11.5) of the handbook. A family close to a p-basis on a set of slots is its image under an automorphism over k that keeps the values and fixes the other slots."
+    - name: Singularity.T3PolynomialLine.exists_mem_algEquiv_slots
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Theorem A7.5. The same with each new member in a given dense subfield."
+    - name: Singularity.T3PolynomialLine.exists_polynomial_algEquiv
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 2. If k(ζ) is dense, then the new members can be taken in the ring k[ζ]."
+    - name: Singularity.T3PolynomialLine.isRationalCompleteField_map_iff
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.7, the rationality claim. An automorphism over k that keeps the values maps a rational complete field onto a rational complete field, and conversely."
+    - name: Singularity.T3PolynomialLine.exists_polynomial_line
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L1. The field K^p(ξ_i : i ∈ s) moves to a field K^p(c'_i : i ∈ s) with each c'_i in k[ζ], and one field is rational if and only if the other is rational."
+    - name: Singularity.T3PolynomialLine.exists_polynomial_line_of_isRationalCoordinateSystem
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L1. The same for a rational coordinate system ζ of K."
     - name: Singularity.T3CompletionDegree.pSubring_bot_eq
       kind: theorem
       status: proved
