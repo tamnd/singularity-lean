@@ -281,8 +281,6 @@ import Singularity.Valuation.MonomialValuationConstruction
 import Singularity.Valuation.LexMonomialValuation
 import Singularity.Valuation.LocalUniformizationTrdegTwo
 import Singularity.Valuation.DegreePSteps
-import Singularity.Valuation.InseparableStepEquation
-import Singularity.Valuation.InseparableStepClean
 import Singularity.Valuation.GradedPBasis
 import Singularity.Valuation.ArtinSchreierTruncation
 import Singularity.Valuation.T1DistanceFrobenius
@@ -298,13 +296,6 @@ import Singularity.Valuation.T1HahnRepresentative
 import Singularity.Valuation.T1ApproximationType
 import Singularity.Valuation.T1TieLink
 import Singularity.Valuation.T1TameBaseChange
-import Singularity.Valuation.InseparableStepChart
-import Singularity.Valuation.InseparableStepPoint
-import Singularity.Valuation.InseparableStepPointClean
-import Singularity.Valuation.InseparableStepPointExtension
-import Singularity.Valuation.InseparableStepWeierstrass
-import Singularity.Valuation.InseparableStepNoether
-import Singularity.Valuation.InseparableStepGenerator
 import Singularity.Threefold.InseparableStep
 import Singularity.Valuation.T1MonomialPBasis
 import Singularity.Valuation.T1ComponentDistance
@@ -443,7 +434,6 @@ import Singularity.Valuation.FrobeniusDescentAllFields
 import Singularity.Valuation.OpenCaseNonAbhyankar
 import Singularity.Valuation.DefectOneFinitelyGenerated
 import Singularity.Valuation.TameCorankOne
-import Singularity.Valuation.PurelyInseparableStepStatement
 import Singularity.Valuation.PropertyM
 import Singularity.Valuation.PropertyMLocalUniformization
 import Singularity.Valuation.TranscendentalDistance

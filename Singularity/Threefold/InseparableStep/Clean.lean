@@ -32,7 +32,7 @@ The key fact is that the Frobenius is a ring map in characteristic `p`. So `(∑
 
 ## What is not proved
 
-The reduction itself (Volume 6, Proposition 2.2.1) is not proved. This file does not prove Theorem 1.2.6 of Volume 6, the passage from a regular local ring `S` to its completion `k[[x, y, w]]`, or the patching. The bound on the order of `g` after one blowup at the origin of a chart is in `Singularity/Valuation/InseparableStepChart.lean`. The bound at the other points of the exceptional divisor is not proved for power series.
+The reduction itself (Volume 6, Proposition 2.2.1) is not proved. This file does not prove Theorem 1.2.6 of Volume 6, the passage from a regular local ring `S` to its completion `k[[x, y, w]]`, or the patching. The bound on the order of `g` after one blowup at the origin of a chart is in `Singularity/Threefold/InseparableStep/Chart.lean`. The bound at the other points of the exceptional divisor is not proved for power series.
 
 ## References
 
