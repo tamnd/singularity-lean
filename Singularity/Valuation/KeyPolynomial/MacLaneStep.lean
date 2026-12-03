@@ -2,14 +2,14 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.Augmentation
+import Singularity.Valuation.KeyPolynomial.Augmentation
 
 /-!
 # The step of MacLane
 
 Let `μ` and `ν` be valuations on `K[X]` with `μ ≤ ν` in the additive notation of the handbook, and let `φ` be a monic polynomial of least degree with `μ(φ) < ν(φ)`. This file proves that `φ` is a key polynomial for `μ`, and that the augmented valuation `μ' = [μ; φ, ν(φ)]` satisfies `μ ≤ μ' ≤ ν`. Also `μ'` agrees with `ν` on the polynomials of degree less than the degree of `φ`, and `μ'(φ) = ν(φ)`. This is the step of the theorem of MacLane-Vaquié that builds the chain of part 4 of Theorem 3.3.5 of Volume 3 of the handbook (Lemma 3.3.9). The file also proves the first step of the chain: if `ν` extends `v`, then the monomial valuation `[v; X, ν(X)]` is at most `ν`.
 
-The conventions are those of `Singularity/Valuation/KeyPolynomials.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the handbook is `∀ f, ν f ≤ μ f` here, and `μ(φ) < ν(φ)` is `ν φ < μ φ`.
+The conventions are those of `Singularity/Valuation/KeyPolynomial/Basic.lean`. The valuations are multiplicative. Thus `μ ≤ ν` in the handbook is `∀ f, ν f ≤ μ f` here, and `μ(φ) < ν(φ)` is `ν φ < μ φ`.
 
 ## The hypotheses
 

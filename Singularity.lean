@@ -287,15 +287,7 @@ import Singularity.Valuation.RamificationResidueOne
 import Singularity.Valuation.DefectlessBestApproximation
 import Singularity.Valuation.RatFuncPlaces
 import Singularity.Valuation.OstrowskiCases
-import Singularity.Valuation.KeyPolynomials
-import Singularity.Valuation.Augmentation
-import Singularity.Valuation.MacLaneStep
-import Singularity.Valuation.MacLaneChain
-import Singularity.Valuation.MacLaneUnique
-import Singularity.Valuation.LimitAugmentation
-import Singularity.Valuation.LimitKeyPolynomial
-import Singularity.Valuation.MacLaneDiscrete
-import Singularity.Valuation.MacLaneVaquie
+import Singularity.Valuation.KeyPolynomial
 import Singularity.Valuation.MixedRadixValue
 import Singularity.Valuation.MixedRadixBasis
 import Singularity.Valuation.LocalUniformizationCurves
