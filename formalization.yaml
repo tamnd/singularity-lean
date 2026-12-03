@@ -14028,11 +14028,11 @@ status:
     - name: Singularity.T2Dominance.dominanceOffValue_of_caseOne
       kind: theorem
       status: proved
-      note: 'Volume IX, Theorem 5.3.8 of the handbook, off the values, for Target T2. CaseOneDichotomy gives DominanceOffValue. CaseOneDichotomy is not proved.'
+      note: 'Volume IX, Theorem 5.3.8 of the handbook, off the values, for Target T2. CaseOneDichotomy gives DominanceOffValue. CaseOneDichotomy is proved as T2CaseOneIrrational.caseOneDichotomy_holds.'
     - name: Singularity.T2Dominance.defectStep_of_caseOne_of_dominanceAtValue
       kind: theorem
       status: proved
-      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. DominanceAtValue and CaseOneDichotomy give the hypothesis T2Assembly.DefectStep. DominanceAtValue is proved as T2DominanceAtValue.dominanceAtValue_holds. CaseOneDichotomy is not proved, and Target T2 is not proved.'
+      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. DominanceAtValue and CaseOneDichotomy give the hypothesis T2Assembly.DefectStep. DominanceAtValue is proved as T2DominanceAtValue.dominanceAtValue_holds. CaseOneDichotomy is proved as T2CaseOneIrrational.caseOneDichotomy_holds. Target T2 is not proved.'
     - name: Singularity.T2DominanceAtValue.exists_isLinearlyDominant_of_roots
       kind: theorem
       status: proved
@@ -14068,7 +14068,7 @@ status:
     - name: Singularity.T2DominanceAtValue.defectStep_of_caseOne
       kind: theorem
       status: proved
-      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. CaseOneDichotomy gives the hypothesis T2Assembly.DefectStep. CaseOneDichotomy is not proved, and Target T2 is not proved.'
+      note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. CaseOneDichotomy gives the hypothesis T2Assembly.DefectStep. CaseOneDichotomy is proved as T2CaseOneIrrational.caseOneDichotomy_holds, so DefectStep holds (T2CaseOneIrrational.defectStep_holds). Target T2 is not proved.'
     - name: Singularity.T1CaseOneOddDominant.CutValueConstant
       kind: statement
       status: proved
