@@ -14082,6 +14082,42 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.9, part 2 (Theorem 6.11.8, part 2), of the handbook. If the completions are isomorphic over k by a map that scales the values, then HR(K) holds if and only if HR(K') holds."
+    - name: Singularity.T3RationalRoot.pthPowerAdjoinEquiv
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 3 (Lemma 6.11.9, part 3), of the handbook. The restriction of an isomorphism phi : F -> F' to an isomorphism F^p(s) -> F'^p(phi s)."
+    - name: Singularity.T3RationalRoot.rootEquiv
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 3 (Lemma 6.11.9, part 3), of the handbook. For L = F(y) with y ^ p = s and L' = F'(y') with y' ^ p = phi s, the isomorphism L -> L' made of u -> u ^ p, phi and the inverse of u -> u ^ p."
+    - name: Singularity.T3RationalRoot.rootEquiv_algebraMap
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 3 (Lemma 6.11.9, part 3), of the handbook. The isomorphism rootEquiv extends phi."
+    - name: Singularity.T3RationalRoot.rootEquiv_root
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 3 (Lemma 6.11.9, part 3), of the handbook. The isomorphism rootEquiv maps y to y'."
+    - name: Singularity.T3RationalRoot.valuation_rootEquiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 3 (Lemma 6.11.9, part 3), of the handbook. If v' o phi = v and w, w' extend v, v', then w' o rootEquiv = w."
+    - name: Singularity.T3RationalRoot.exists_algEquiv_root
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 3 (Lemma 6.11.9, part 3), of the handbook, the last claim. An automorphism phi over k that keeps the values extends to an isomorphism of valued fields F(s^{1/p}) -> F((phi s)^{1/p}) over k that maps the root to the root."
+    - name: Singularity.T3RationalRoot.adjoinRootEquiv
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 3 (Lemma 6.11.9, part 3), of the handbook. The isomorphism F[X]/(X ^ p - s) -> F[X]/(X ^ p - phi s) of rootEquiv for the models."
+    - name: Singularity.T3RationalRoot.exists_algEquiv_apply_eq_root
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 3 (Lemma 6.11.9, part 3), of the handbook. For g not in M_j, each g' close enough to g is phi(g) for an automorphism phi over k that keeps the values, g' is not in K^p, and phi extends to an isomorphism of valued fields K(g^{1/p}) -> K(g'^{1/p}) over k."
+    - name: Singularity.T3RationalRoot.exists_mem_algEquiv_root
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 4 (Lemma 6.11.9, part 4), of the handbook, the last claim. For a dense subfield R there is g_0 in R with v(g_0) = v(g), g_0 not in K^p, and K(g^{1/p}) isomorphic to K(g_0^{1/p}) as valued fields over k."
     - name: Singularity.WeakPatching
       kind: definition
       status: proved
