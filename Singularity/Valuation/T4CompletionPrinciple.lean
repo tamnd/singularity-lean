@@ -23,7 +23,7 @@ The proof does not use that `k` is algebraically closed, the characteristic, the
 
 ## What is not proved
 
-* The other two named statements of `Singularity.T4Assembly.T4Hypotheses`, `PerturbationInClosure` and `RationalFieldM`, are not proved here. So Target T4 is not proved here.
+* The other two named statements of `Singularity.T4Assembly.T4Hypotheses`, `PerturbationInClosure` and `RationalFieldM`, are not proved here. `Singularity.T4Perturbation.perturbationInClosure_holds` and `Singularity.T4Final.rationalFieldM_holds` prove them. `Singularity/Valuation/T4Final.lean` proves Target T4 with no hypothesis.
 
 ## References
 

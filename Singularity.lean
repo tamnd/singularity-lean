@@ -568,6 +568,7 @@ import Singularity.Valuation.T4CompletionPrinciple
 import Singularity.Valuation.T4HenselianRational
 import Singularity.Valuation.T4ClosureForm
 import Singularity.Valuation.T5AssemblyDischarged
+import Singularity.Valuation.T4Final
 import Singularity.Valuation.T8Statements
 import Singularity.Valuation.T8Models
 import Singularity.Valuation.T6Statements

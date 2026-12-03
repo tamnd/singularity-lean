@@ -39,7 +39,7 @@ The handbook proves part 3 of Lemma 3.57.3 with the pseudo Cauchy sequences of L
 ## What is not proved
 
 * The file does not prove the analytic bound of Definition 3.52.3 for the coordinates `xᵢ`. The perturbation of `T4Perturbation` changes only `t₁`, so it needs only the bound for `t₁`.
-* Target T4 is not proved here.
+* Target T4 is not proved here. `Singularity/Valuation/T4Final.lean` proves it.
 
 ## References
 

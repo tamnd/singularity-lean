@@ -33,7 +33,7 @@ Let `k` be an algebraically closed field, let `V` be a valuation ring of rank on
 
 ## What is not proved
 
-* The file does not prove the property M of Target T1. The theorem `rationalFieldM_of_propertyM` takes it as a hypothesis, written out in the form of `Singularity.PropertyMDefectOneFinitelyGenerated p r` for each `r`, under the hypothesis that `p` is prime. So `RationalFieldM` is not proved here.
+* The file does not prove the property M of Target T1. The theorem `rationalFieldM_of_propertyM` takes it as a hypothesis, written out in the form of `Singularity.PropertyMDefectOneFinitelyGenerated p r` for each `r`, under the hypothesis that `p` is prime. So `RationalFieldM` is not proved here. `Singularity.T1PropertyM.propertyMDefectOneFinitelyGenerated_holds` proves the property M of Target T1, and `Singularity.T4Final.rationalFieldM_holds` uses it to prove `RationalFieldM`.
 * The handbook proves Theorem 3.47.2 for each field of Setting RF (Definition 3.46.1), also when the value group of `E'` is not finitely generated. The named statement `RationalFieldM` takes `E'` immediate over `K₀`. Then the value group is `ℤ ^ m`, and Target T1 applies. The file does not treat the other cases of Setting RF.
 
 ## References
