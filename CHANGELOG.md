@@ -7,6 +7,11 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Prove box E9 of Target T8 of the milestone S16 (issue #686), in `Singularity/Valuation/T8Completion.lean`. `Singularity.T8Completion.modelRestriction` proves `ModelRestriction k K` for each field extension, with no hypothesis. `Singularity.T8Completion.exists_isNormalCompletion_singleton` gives a normal completion of an affine model, and `Singularity.T8Completion.exists_completion_of_isModel` gives the part of a normal completion of a model that box E8 uses. So `Singularity.T8Completion.patchFourAlgClosed_of_fundamentalTheoremInDim'` proves that `Fund_4` gives `PatchFour` over algebraically closed fields, with no other hypothesis. The full `CompleteNormalCompletion k K` follows from the theorem of Nagata on compactification, which is the named statement `Singularity.T8Completion.NagataCompactification` (`completeNormalCompletion_of_nagataCompactification`).
+- Prove the fields `complete` and `change` of `T2Assembly.T2Hypotheses 0 r` (Target T2, issue #580, Volume 9, Lemma 3.55.18, Proposition 3.55.19 and Theorem 5.5.3, step 2 of the proof), in `Singularity/Valuation/T2CharZeroComplete.lean`: `T2CharZeroComplete.supportStep_zero`, `T2CharZeroComplete.supportChoice_zero`, `T2CharZeroComplete.completeChoice_zero` and `T2CharZeroComplete.monomialChange_zero`. The step of Lemma 3.55.18 changes `t` to `t + c z` in place of `t + c z^p`. The field `chain` for `p = 0` is not proved in Lean.
+
+### Changed
+
+- The results of `Singularity/Valuation/T2SupportChoice.lean`, `Singularity/Valuation/T2CompleteChoice.lean` and `Singularity/Valuation/T2SupportFiniteIndex.lean` no longer need a prime `p`. They take the algebraic maximality of the union base as a hypothesis (`hAM`, or `T2Perturbation.UnionBaseMaximal p r`). The new `T2SupportChoice.exists_supportStep` is the step of Lemma 3.55.18 with an exponent `q` in place of `p`. The new `T2SupportFiniteIndex.supportFiniteIndex_of_unionBaseMaximal` and `T2SupportFiniteIndex.monomialChange_of_unionBaseMaximal` give `SupportFiniteIndex p r` and `MonomialChange p r` for each `p`. The theorems `supportStep_holds`, `supportChoice_holds`, `completeChoice_holds` and `supportFiniteIndex_holds` for a prime `p` keep their statements.
 
 ## 0.7.2 - 2026-12-03
 

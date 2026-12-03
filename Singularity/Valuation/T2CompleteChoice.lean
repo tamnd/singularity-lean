@@ -6,6 +6,7 @@ import Singularity.Valuation.T1CompleteCase
 import Singularity.Valuation.T2RationalSubfield
 import Singularity.Valuation.T2SupportSequence
 import Singularity.Valuation.T2UnionMaximal
+import Singularity.Valuation.T2UnionPerturbation
 
 /-!
 # The complete case of Target T2
@@ -22,7 +23,7 @@ The setting is that of Section 5.4 of the handbook, in the form of `Singularity.
 * `le_henselization_of_le_limits`: the same argument in the setting of Target T2, with the union base as `B` and `H = K^h`. Let `K/E` be separable, let `E ⊆ F`, let each element of `F` be a limit of elements of `B`, and let `B ⊆ h(F)`. Then `K ⊆ h(F)`.
 * `mem_limits_of_completeCase` (Proposition 3.55.16): let `t` be a limit of elements of `B` with `K/k(x, t)` separable. Then each element of `K` is a limit of elements of `B`, that is, `K ⊆ C`.
 * `le_henselization_of_closure_eq_top` (Proposition 3.55.19, item B3.2 of issue #580): let `t'` be a limit of elements of `B` with `K/k(x, t')` separable, and let the support of `t'` generate the value group with the values of `x`. Then `K ⊆ h(k(x, t'))`.
-* `completeChoice_of_supportChoice`: for a prime `p`, the named hypothesis `SupportChoice p r` gives `CompleteChoice p r`.
+* `completeChoice_of_supportChoice`: the named hypotheses `Singularity.T2Perturbation.UnionBaseMaximal p r` and `SupportChoice p r` give `CompleteChoice p r`, for each `p`.
 
 ## The proof
 
@@ -241,9 +242,10 @@ theorem exists_mem_unionBase_valuation_sub_lt_one (hS : IsT2Setting r k K Ω V W
   obtain ⟨e, he⟩ := exists_valuation_sub_lt_one_of_isT2Setting hS hu.le
   exact ⟨_, IntermediateField.algebraMap_mem _ e, he⟩
 
-/-- **The Krasner argument over the union base** (Volume 9, Lemma 3.55.2 of the handbook, for `B` the union base and `M = K^h`). In the setting of Section 5.4, let `p` be prime, let `K/E` be separable, let `E ⊆ F ⊆ K^h`, let each element of `F` be a limit of elements of the union base `B`, and let `B ⊆ h(F)`. Then `K ⊆ h(F)`. The union base is algebraically maximal (kernel K1), and `mem_of_isAlgebraicallyMaximalIn` applies with `N = h(F)` and `H = K^h`. -/
-theorem le_henselization_of_le_limits (hp : p.Prime) (hS : IsT2Setting r k K Ω V W)
-    (hM : IsMonomialData p V g x) (hφ : IsMonomialMap k K V W g x φ)
+/-- **The Krasner argument over the union base** (Volume 9, Lemma 3.55.2 of the handbook, for `B` the union base and `M = K^h`). In the setting of Section 5.4, let the union base `B` be algebraically maximal, let `K/E` be separable, let `E ⊆ F ⊆ K^h`, let each element of `F` be a limit of elements of the union base `B`, and let `B ⊆ h(F)`. Then `K ⊆ h(F)`. The union base is algebraically maximal (kernel K1), and `mem_of_isAlgebraicallyMaximalIn` applies with `N = h(F)` and `H = K^h`. -/
+theorem le_henselization_of_le_limits (hS : IsT2Setting r k K Ω V W)
+    (hφ : IsMonomialMap k K V W g x φ)
+    (hAM : IsAlgebraicallyMaximalIn (unionBase k W φ) W.valuation)
     {E : IntermediateField k K} (hsep : Algebra.IsSeparable E K) {F : IntermediateField k Ω}
     (hEF : E.map (IsScalarTower.toAlgHom k K Ω) ≤ F)
     (hFH : F ≤ henselization W.valuation (IsScalarTower.toAlgHom k K Ω).fieldRange)
@@ -272,12 +274,13 @@ theorem le_henselization_of_le_limits (hp : p.Prime) (hS : IsT2Setting r k K Ω 
   refine mem_of_isAlgebraicallyMaximalIn hN.isHenselianIn hBF hNH (fun z hz s hs => ?_)
     (fun u hu hu0 => exists_mem_unionBase_valuation_eq hS hφ hu hu0)
     (fun u _ hu1 => exists_mem_unionBase_valuation_sub_lt_one hS hu1)
-    (isAlgebraicallyMaximalIn_unionBase hp hS hM hφ) (hH.le hαK) hαsep
+    hAM (hH.le hαK) hαsep
   exact mem_limits_iff_forall.1 (henselization_le_limits hS hFB hz) s hs
 
-/-- **The complete case over the union base** (Volume 9, Proposition 3.55.16 of the handbook). In the setting of Section 5.4, let `p` be prime, let `t ∈ K` be a limit of elements of the union base `B`, and let `K/k(x, t)` be separable. Then each element of `K` is a limit of elements of `B`. So `K ⊆ C` in the notation of the handbook. The proof takes `F = B(x, t)` in `le_henselization_of_le_limits`. Then `K ⊆ h(F)`, and each element of `h(F)` is a limit of elements of `B` (`henselization_le_limits`). The algebraic independence of `x, t` is not used. -/
-theorem mem_limits_of_completeCase (hp : p.Prime) (hS : IsT2Setting r k K Ω V W)
-    (hM : IsMonomialData p V g x) (hφ : IsMonomialMap k K V W g x φ) {t : K}
+/-- **The complete case over the union base** (Volume 9, Proposition 3.55.16 of the handbook). In the setting of Section 5.4, let the union base `B` be algebraically maximal, let `t ∈ K` be a limit of elements of the union base `B`, and let `K/k(x, t)` be separable. Then each element of `K` is a limit of elements of `B`. So `K ⊆ C` in the notation of the handbook. The proof takes `F = B(x, t)` in `le_henselization_of_le_limits`. Then `K ⊆ h(F)`, and each element of `h(F)` is a limit of elements of `B` (`henselization_le_limits`). The algebraic independence of `x, t` is not used. -/
+theorem mem_limits_of_completeCase (hS : IsT2Setting r k K Ω V W)
+    (hφ : IsMonomialMap k K V W g x φ)
+    (hAM : IsAlgebraicallyMaximalIn (unionBase k W φ) W.valuation) {t : K}
     (hsep : Algebra.IsSeparable (adjoin k (insert t (Set.range x))) K)
     (hlim : ∀ y : Ω, y ≠ 0 →
       ∃ b ∈ unionBase k W φ, W.valuation (algebraMap K Ω t - b) < W.valuation y) (z : K) :
@@ -291,14 +294,15 @@ theorem mem_limits_of_completeCase (hp : p.Prime) (hS : IsT2Setting r k K Ω V W
     exact (isHenselizationIn_henselization W.valuation _).le (AlgHom.mem_fieldRange.2 ⟨a, rfl⟩)
   have hFB : F ≤ limits W.valuation (unionBase k W φ) :=
     sup_le (le_limits _ _) (map_adjoin_le_limits hφ hlim)
-  have hle := le_henselization_of_le_limits hp hS hM hφ hsep (F := F) le_sup_right
+  have hle := le_henselization_of_le_limits hS hφ hAM hsep (F := F) le_sup_right
     (sup_le (unionBase_le_henselization hφ) hEK) hFB
     (le_sup_left.trans (isHenselizationIn_henselization W.valuation F).le)
   exact henselization_le_limits hS hFB (hle (AlgHom.mem_fieldRange.2 ⟨z, rfl⟩))
 
-/-- **The tame complete case** (Volume 9, Proposition 3.55.19 of the handbook, item B3.2 of issue #580). In the setting of Section 5.4, let `p` be prime, let `t' ∈ K` be a limit of elements of the union base `B`, let `K/k(x, t')` be separable, and let `t'` have a support `(a, c)` that generates the value group with the values of `x`. Then `K ⊆ h(k(x, t'))`. The field `E = h(k(x, t'))` contains the monomials `x^{a_n}` of the support (`Singularity.T2RationalSubfield.monomial_mem_of_isSupport`, Lemma 3.55.17, part 1), so it contains each monomial (`Singularity.T2RationalSubfield.monomial_mem_of_closure_eq_top`). Since `E` is henselian, it contains `B`. Then `le_henselization_of_le_limits` applies with `F = k(x, t')`. -/
-theorem le_henselization_of_closure_eq_top (hp : p.Prime) (hS : IsT2Setting r k K Ω V W)
-    (hM : IsMonomialData p V g x) (hφ : IsMonomialMap k K V W g x φ) {t' : K}
+/-- **The tame complete case** (Volume 9, Proposition 3.55.19 of the handbook, item B3.2 of issue #580). In the setting of Section 5.4, let the union base `B` be algebraically maximal, let `t' ∈ K` be a limit of elements of the union base `B`, let `K/k(x, t')` be separable, and let `t'` have a support `(a, c)` that generates the value group with the values of `x`. Then `K ⊆ h(k(x, t'))`. The field `E = h(k(x, t'))` contains the monomials `x^{a_n}` of the support (`Singularity.T2RationalSubfield.monomial_mem_of_isSupport`, Lemma 3.55.17, part 1), so it contains each monomial (`Singularity.T2RationalSubfield.monomial_mem_of_closure_eq_top`). Since `E` is henselian, it contains `B`. Then `le_henselization_of_le_limits` applies with `F = k(x, t')`. -/
+theorem le_henselization_of_closure_eq_top (hS : IsT2Setting r k K Ω V W)
+    (hM : IsMonomialData p V g x) (hφ : IsMonomialMap k K V W g x φ)
+    (hAM : IsAlgebraicallyMaximalIn (unionBase k W φ) W.valuation) {t' : K}
     (hsep : Algebra.IsSeparable (adjoin k (insert t' (Set.range x))) K)
     (hlim : ∀ y : Ω, y ≠ 0 →
       ∃ b ∈ unionBase k W φ, W.valuation (algebraMap K Ω t' - b) < W.valuation y)
@@ -325,7 +329,7 @@ theorem le_henselization_of_closure_eq_top (hp : p.Prime) (hS : IsT2Setting r k 
     intro y hy
     obtain ⟨b, -, rfl⟩ := (IntermediateField.mem_map _).1 hy
     exact (isHenselizationIn_henselization W.valuation _).le (AlgHom.mem_fieldRange.2 ⟨b, rfl⟩)
-  exact le_henselization_of_le_limits hp hS hM hφ hsep le_rfl hFH (map_adjoin_le_limits hφ hlim)
+  exact le_henselization_of_le_limits hS hφ hAM hsep le_rfl hFH (map_adjoin_le_limits hφ hlim)
     hBF
 
 end Setting
@@ -351,16 +355,17 @@ def SupportChoice (p r : ℕ) : Prop :=
           ∀ (a : ℕ → V.ValueGroupˣ) (c : ℕ → k), IsSupport k W φ (algebraMap K Ω t') a c →
             Subgroup.closure (Set.range (fun i => Additive.toMul (g i)) ∪ Set.range a) = ⊤
 
-/-- **The complete case from the choice of `t'`** (Volume 9, Lemma 3.55.18 and the first part of the proof of Proposition 3.55.19 of the handbook, with Theorem 5.8.3, part 1). For a prime `p`, the named hypothesis `SupportChoice p r` gives the hypothesis `Singularity.T2Assembly.CompleteChoice p r`. Proposition 3.55.16 (`mem_limits_of_completeCase`) gives `K ⊆ C`, so the element `t'` of `SupportChoice` is a limit of elements of `B`. It has a support (`Singularity.T2SupportSequence.completeSupport_holds`), and `le_henselization_of_closure_eq_top` (Proposition 3.55.19) gives `K ⊆ h(k(x, t'))`. -/
-theorem completeChoice_of_supportChoice (p r : ℕ) [hp : Fact p.Prime]
+/-- **The complete case from the choice of `t'`** (Volume 9, Lemma 3.55.18 and the first part of the proof of Proposition 3.55.19 of the handbook, with Theorem 5.8.3, part 1). Let the union base be algebraically maximal (`Singularity.T2Perturbation.UnionBaseMaximal p r`). Then the named hypothesis `SupportChoice p r` gives the hypothesis `Singularity.T2Assembly.CompleteChoice p r`. Proposition 3.55.16 (`mem_limits_of_completeCase`) gives `K ⊆ C`, so the element `t'` of `SupportChoice` is a limit of elements of `B`. It has a support (`Singularity.T2SupportSequence.completeSupport_holds`), and `le_henselization_of_closure_eq_top` (Proposition 3.55.19) gives `K ⊆ h(k(x, t'))`. -/
+theorem completeChoice_of_supportChoice {p r : ℕ} (hU : T2Perturbation.UnionBaseMaximal.{u} p r)
     (h : SupportChoice.{u} p r) : CompleteChoice.{u} p r := by
   intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS g x φ t hM hφ hind hsep hlim
-  have hC := mem_limits_of_completeCase hp.out hS hM hφ hsep hlim
+  have hAM := hU k K Ω V W hS g x φ hM hφ
+  have hC := mem_limits_of_completeCase hS hφ hAM hsep hlim
   obtain ⟨t', hind', hsep', htop⟩ := h k K Ω V W hS g x φ t hM hφ hind hsep hC
   have hlim' := mem_limits_iff_forall.1 (hC t')
   obtain ⟨a, c, hs⟩ :=
     T2SupportSequence.completeSupport_holds p r k K Ω V W hS g x φ t' hM hφ hind' hlim'
-  exact ⟨t', hind', le_henselization_of_closure_eq_top hp.out hS hM hφ hsep' hlim' hs
+  exact ⟨t', hind', le_henselization_of_closure_eq_top hS hM hφ hAM hsep' hlim' hs
     (htop a c hs), hlim', htop⟩
 
 end Hypothesis

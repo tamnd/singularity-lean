@@ -14998,7 +14998,7 @@ status:
     - name: Singularity.T2SupportFiniteIndex.exists_valuation_eq_of_mem_adjoin_insert
       kind: theorem
       status: proved
-      note: 'Volume IX, Lemma 5.5.2, part 2, one inclusion, of the handbook, for Target T2. Let H contain the support of s. Each nonzero element of k[s, x^H] has its value in H. The proof uses the best approximation over the union base B (kernel K1).'
+      note: 'Volume IX, Lemma 5.5.2, part 2, one inclusion, of the handbook, for Target T2. The union base B is algebraically maximal (hypothesis hAM). This holds for p prime and for p = 0. Let H contain the support of s. Each nonzero element of k[s, x^H] has its value in H. The proof uses the best approximation over the union base B (kernel K1).'
     - name: Singularity.T2SupportFiniteIndex.supportFiniteIndex_holds
       kind: theorem
       status: proved
@@ -15095,15 +15095,15 @@ status:
     - name: Singularity.T2CompleteChoice.le_henselization_of_le_limits
       kind: theorem
       status: proved
-      note: 'Volume IX, Lemma 3.55.2 of the handbook for the union base B and M = K^h, for Target T2 and a prime p. Let K/E be separable, E in F in K^h, each element of F a limit of elements of B, and B in h(F). Then K is in h(F).'
+      note: 'Volume IX, Lemma 3.55.2 of the handbook for the union base B and M = K^h, for Target T2. The union base B is algebraically maximal (hypothesis hAM). This holds for p prime and for p = 0. Let K/E be separable, E in F in K^h, each element of F a limit of elements of B, and B in h(F). Then K is in h(F).'
     - name: Singularity.T2CompleteChoice.mem_limits_of_completeCase
       kind: theorem
       status: proved
-      note: 'Volume IX, Proposition 3.55.16 of the handbook, for Target T2 and a prime p. If t is a limit of elements of the union base B and K/k(x, t) is separable, then each element of K is a limit of elements of B.'
+      note: 'Volume IX, Proposition 3.55.16 of the handbook, for Target T2. The union base B is algebraically maximal (hypothesis hAM). This holds for p prime and for p = 0. If t is a limit of elements of B and K/k(x, t) is separable, then each element of K is a limit of elements of B.'
     - name: Singularity.T2CompleteChoice.le_henselization_of_closure_eq_top
       kind: theorem
       status: proved
-      note: 'Volume IX, Proposition 3.55.19 of the handbook, item B3.2 of issue 580, for Target T2 and a prime p. If t is a limit of elements of B, K/k(x, t) is separable and the support of t generates the value group with the values of x, then K is in h(k(x, t)).'
+      note: 'Volume IX, Proposition 3.55.19 of the handbook, item B3.2 of issue 580, for Target T2. The union base B is algebraically maximal (hypothesis hAM). This holds for p prime and for p = 0. If t is a limit of elements of B, K/k(x, t) is separable and the support of t generates the value group with the values of x, then K is in h(k(x, t)).'
     - name: Singularity.T2CompleteChoice.SupportChoice
       kind: statement
       status: proved
@@ -15111,7 +15111,7 @@ status:
     - name: Singularity.T2CompleteChoice.completeChoice_of_supportChoice
       kind: theorem
       status: proved
-      note: 'Volume IX, Lemma 3.55.18 and Proposition 3.55.19 of the handbook, with Theorem 5.8.3, part 1, for Target T2 and a prime p. The hypothesis SupportChoice gives the hypothesis T2Assembly.CompleteChoice. SupportChoice is proved for p prime in T2SupportChoice. Target T2 is not proved.'
+      note: 'Volume IX, Lemma 3.55.18 and Proposition 3.55.19 of the handbook, with Theorem 5.8.3, part 1, for Target T2 and each p. The hypotheses T2Perturbation.UnionBaseMaximal p r and SupportChoice give the hypothesis T2Assembly.CompleteChoice. SupportChoice is proved for p prime in T2SupportChoice and for p = 0 in T2CharZeroComplete.'
     - name: Singularity.T2SupportChoice.isSupport_unique
       kind: theorem
       status: proved
@@ -15119,7 +15119,7 @@ status:
     - name: Singularity.T2SupportChoice.index_le_finrank
       kind: theorem
       status: proved
-      note: 'Volume IX, Lemma 3.55.17, part 2, of the handbook, with the fundamental inequality, for Target T2 and a prime p. If x, s are algebraically independent and s has a support, then K/k(x, s) is finite and the index of the group of the support is at most [K : k(x, s)].'
+      note: 'Volume IX, Lemma 3.55.17, part 2, of the handbook, with the fundamental inequality, for Target T2. The union base B is algebraically maximal (hypothesis hAM). This holds for p prime and for p = 0. If x, s are algebraically independent and s has a support, then K/k(x, s) is finite and the index of the group of the support is at most [K : k(x, s)].'
     - name: Singularity.T2SupportChoice.coeff_add
       kind: theorem
       status: proved
@@ -15143,7 +15143,7 @@ status:
     - name: Singularity.T2SupportChoice.supportChoice_of_supportStep
       kind: theorem
       status: proved
-      note: 'Volume IX, Lemma 3.55.18, step 1 of the proof, of the handbook, for Target T2 and a prime p. SupportStep gives T2CompleteChoice.SupportChoice by induction on the index of the group of the support.'
+      note: 'Volume IX, Lemma 3.55.18, step 1 of the proof, of the handbook, for Target T2 and each p. T2Perturbation.UnionBaseMaximal p r and SupportStep give T2CompleteChoice.SupportChoice by induction on the index of the group of the support.'
     - name: Singularity.T2SupportChoice.supportStep_holds
       kind: theorem
       status: proved
@@ -15732,6 +15732,34 @@ status:
       kind: theorem
       status: proved
       note: 'Target T2, issue #580, Volume IX, Proposition 5.4.12 of the handbook, for p = 0. The field tame of T2Assembly.T2Hypotheses 0 r holds.'
+    - name: Singularity.T2SupportChoice.exists_supportStep
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 3.55.18, steps 2 to 4 of the proof, of the handbook, for Target T2, with an exponent q in place of p. If the union base is algebraically maximal, a value outside a subgroup H containing the values of x stays outside H after the power q, and the change t + c z^q keeps K separable over k(x, t + c z^q), then the step of SupportStep holds. supportStep_holds is the case q = p for p prime.'
+    - name: Singularity.T2SupportFiniteIndex.supportFiniteIndex_of_unionBaseMaximal
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.5.2, part 3, of the handbook, for Target T2 and each p. T2Perturbation.UnionBaseMaximal p r gives the hypothesis T2RationalSubfield.SupportFiniteIndex p r.'
+    - name: Singularity.T2SupportFiniteIndex.monomialChange_of_unionBaseMaximal
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.5.3, step 2 of the proof, of the handbook, for Target T2 and each p. T2Perturbation.UnionBaseMaximal p r gives the field change (T2Assembly.MonomialChange p r) of T2Assembly.T2Hypotheses p r.'
+    - name: Singularity.T2CharZeroComplete.supportStep_zero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, Volume IX, Lemma 3.55.18, steps 2 to 4 of the proof, of the handbook, for p = 0. T2SupportChoice.SupportStep 0 r holds. This is T2SupportChoice.exists_supportStep with q = 1.'
+    - name: Singularity.T2CharZeroComplete.supportChoice_zero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, Volume IX, Lemma 3.55.18 of the handbook, for p = 0. T2CompleteChoice.SupportChoice 0 r holds.'
+    - name: Singularity.T2CharZeroComplete.completeChoice_zero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, Volume IX, Lemma 3.55.18 and Proposition 3.55.19 of the handbook, for p = 0. The field complete of T2Assembly.T2Hypotheses 0 r holds.'
+    - name: Singularity.T2CharZeroComplete.monomialChange_zero
+      kind: theorem
+      status: proved
+      note: 'Target T2, issue #580, Volume IX, Theorem 5.5.3, step 2 of the proof, of the handbook, for p = 0. The field change of T2Assembly.T2Hypotheses 0 r holds.'
     - name: Singularity.T6Coarsening.IsSmallestNontrivialConvexSubgroup
       kind: definition
       status: proved
