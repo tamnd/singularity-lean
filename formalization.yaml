@@ -17959,6 +17959,38 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b. Proposition 12.14.5, part 3: if each local ring of U is a local ring of M, then the map of the schemes is an open immersion.'
+    - name: Singularity.T8BridgeScheme.topologicalKrullDim_modelScheme
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The scheme of a model of K/k has dimension trdeg_k K. The proof computes it on one chart.'
+    - name: Singularity.T8BridgeScheme.exists_isWeakPrincipalization
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b (Volume 9, Theorem 12.14.14, Step 1). K1 gives a weak principalization of the trace ideal sheaf on the scheme of a regular model with trdeg_k K at most 4.'
+    - name: Singularity.T8BridgeScheme.isKMap_of_genericPoint
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A map of integral schemes that is the identity in K on the stalk at the generic point is the identity in K on all stalks.'
+    - name: Singularity.T8BridgeScheme.isIntegral_of_isIso_over
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b. A regular scheme with a map to an integral scheme that is an isomorphism over a nonempty open set with dense preimage is integral.'
+    - name: Singularity.T8BridgeScheme.functionFieldEquivOfIsIso
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box S5b. The isomorphism of the function field of the source with K, through the stalk map at the generic point.'
+    - name: Singularity.T8BridgeScheme.isKMap_functionFieldEquivOfIsIso
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b (Volume 9, Theorem 12.14.14, Step 2). A map that is an isomorphism over an open set with dense preimage is the identity in K on all stalks.'
+    - name: Singularity.T8BridgeScheme.exists_functionFieldEquiv_of_isWeakPrincipalization
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b (Volume 9, Corollary 12.14.17). For a weak principalization of the trace ideal sheaf, F is principal in each stalk of the source.'
+    - name: Singularity.T8BridgeScheme.exists_integral_weakPrincipalization
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box S5b (Volume 9, Theorem 12.14.14, Steps 1 to 3). K1 gives an integral regular scheme W over the scheme of a regular model, with function field K, such that F is principal in each stalk of W.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
