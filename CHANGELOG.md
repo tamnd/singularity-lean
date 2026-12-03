@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Fixed
+
+- Fix the docstrings of `Singularity/Valuation/PropertyM.lean` that said that Target T9 is not proved in Lean. They now point to `Singularity.T9Assembly.propertyMPseudoLimitStep_holds`.
+
 ## 0.5.4 - 2026-12-03
 
 ### Added
