@@ -37,12 +37,12 @@ The singular points. The chart `y³ = x₁ t` of `X₁` near `R` and the chart `
 
 * `isRegularLocalRing_modelChart_iff`, `not_isRegularLocalRing_modelChart_origin`: at a point of `X₀ X₁ = X₂³` with coordinates in `k`, the surface is regular if and only if the point is not the origin. So `s₁` and `s₂` are the only singular points with coordinates in `k`.
 * `isRegularLocalRing_joinChart_iff`, `not_isRegularLocalRing_joinChart_origin`: the same for `Γ₀`. So `γ` is the only singular point of `Γ₀` with coordinates in `k`.
+* `isRegularLocalRing_modelChart_iff_ne`, `isRegularLocalRing_joinChart_iff_ne`: at each prime `q` of `k[X₀, X₁, X₂]` that contains the equation, the surface is regular at `q` if and only if `q` is not the ideal of the origin. This includes the closed points with a larger residue field and the points of dimension `1` and `2`. So the singular locus of each of these charts is the origin. The proof uses a partial derivative as a derivation (`isRegularLocalRing_anSurface_of_notMem`).
 * `join_coordinates`: `x = y r`, `t' = y² / r` and `y² = r t'` in `K`. Thus `γ` maps to the origin `q` of the chart `k[y, r]` of `X₁`, which is regular (`blowupOrigin_chartY`), and to `s₂`, because the coordinates `x = y r`, `y` and `t = t'` of `X₂` vanish at `γ`.
 
 ## What is not proved
 
-* The identification of the charts with quotients of polynomial rings is not proved. For example, the chart `k[x₁, y, y³/x₁]` of `X₁` is isomorphic to `k[x₁, y, t]/(x₁ t - y³)`, by the rule at the start of Example 12.5.10. Here the singular points are proved for the quotient rings.
-* The singular points are proved at the points with coordinates in `k`, by the criterion with partial derivatives (`Singularity.Algebra.isRegularLocalRing_quotient_localization_pointIdeal_iff`). The closed points with a larger residue field are not treated.
+* The identification of the charts with quotients of polynomial rings is not proved. For example, the chart `k[x₁, y, y³/x₁]` of `X₁` is isomorphic to `k[x₁, y, t]/(x₁ t - y³)`, by the rule at the start of Example 12.5.10. Here the singular points and the singular loci are proved for the quotient rings.
 * The schemes `X₁`, `X₂`, `Γ` and `Y`, the gluing of the charts, the morphisms between the models and the centers of the valuations are not formalized. The theorems here are the computations in the rings of the charts.
 
 ## References
@@ -553,6 +553,88 @@ theorem not_isRegularLocalRing_joinChart_origin :
       Ideal.span {(algebraMap (MvPolynomial (Fin 3) k)
         (Localization.AtPrime (pointIdeal (0 : Fin 3 → k))) (X 2 ^ 2 - X 0 * X 1))}) := fun h =>
   (isRegularLocalRing_joinChart_iff 0 (by simp) |>.mp h) rfl
+
+/-- The partial derivative of `X₀ X₁ - X₂ⁿ` in `X₀` is `X₁`. -/
+theorem pderiv_zero_anSurface (n : ℕ) :
+    pderiv 0 (X 0 * X 1 - X 2 ^ n : MvPolynomial (Fin 3) k) = X 1 := by
+  rw [map_sub, Derivation.leibniz, pderiv_X_self, pderiv_X_of_ne (by decide : (1 : Fin 3) ≠ 0),
+    Singularity.Algebra.pderiv_X_pow_of_ne (by decide : (2 : Fin 3) ≠ 0), smul_zero, smul_eq_mul,
+    mul_one, zero_add, sub_zero]
+
+/-- The partial derivative of `X₀ X₁ - X₂ⁿ` in `X₁` is `X₀`. -/
+theorem pderiv_one_anSurface (n : ℕ) :
+    pderiv 1 (X 0 * X 1 - X 2 ^ n : MvPolynomial (Fin 3) k) = X 0 := by
+  rw [map_sub, Derivation.leibniz, pderiv_X_self, pderiv_X_of_ne (by decide : (0 : Fin 3) ≠ 1),
+    Singularity.Algebra.pderiv_X_pow_of_ne (by decide : (2 : Fin 3) ≠ 1), smul_zero, smul_eq_mul,
+    mul_one, add_zero, sub_zero]
+
+/-- Let `q` be a prime of `k[X₀, X₁, X₂]` that contains `F = X₀ X₁ - X₂ⁿ`. If `X₀ ∉ q` or `X₁ ∉ q`, then the surface `F = 0` is regular at `q`. The proof uses the derivation `∂/∂X₁` or `∂/∂X₀` (`Singularity.Algebra.isRegularLocalRing_quotient_of_derivation`). The prime `q` can be each prime, not only the ideal of a point with coordinates in `k`. -/
+theorem isRegularLocalRing_anSurface_of_notMem (n : ℕ) (q : Ideal (MvPolynomial (Fin 3) k))
+    [q.IsPrime] (hF : X 0 * X 1 - X 2 ^ n ∈ q) (hq : X 0 ∉ q ∨ X 1 ∉ q) :
+    IsRegularLocalRing (Localization.AtPrime q ⧸
+      Ideal.span {(algebraMap (MvPolynomial (Fin 3) k) (Localization.AtPrime q)
+        (X 0 * X 1 - X 2 ^ n))}) := by
+  have key : ∀ i : Fin 3, pderiv i (X 0 * X 1 - X 2 ^ n : MvPolynomial (Fin 3) k) ∉ q →
+      IsRegularLocalRing (Localization.AtPrime q ⧸
+        Ideal.span {(algebraMap (MvPolynomial (Fin 3) k) (Localization.AtPrime q)
+          (X 0 * X 1 - X 2 ^ n))}) := by
+    intro i hi
+    have h := Singularity.Algebra.isRegularLocalRing_quotient_of_derivation (pderiv i) q hF hi
+    rwa [Ideal.map_span, Set.image_singleton] at h
+  rcases hq with h | h
+  · exact key 1 (by rwa [pderiv_one_anSurface])
+  · exact key 0 (by rwa [pderiv_zero_anSurface])
+
+/-- Let `q` be a prime of `k[X₀, X₁, X₂]` that contains `X₀ X₁ - X₂ⁿ`. If `X₀ ∈ q` and `X₁ ∈ q`, then `X₂ ∈ q`, so `q` is the ideal of the origin. -/
+theorem notMem_or_notMem_of_ne_pointIdeal (n : ℕ) (q : Ideal (MvPolynomial (Fin 3) k))
+    [hq : q.IsPrime] (hF : X 0 * X 1 - X 2 ^ n ∈ q) (hne : q ≠ pointIdeal 0) :
+    X 0 ∉ q ∨ X 1 ∉ q := by
+  by_contra hcon
+  simp only [not_or, not_not] at hcon
+  obtain ⟨h0, h1⟩ := hcon
+  have h2 : X 2 ∈ q := by
+    have h := q.sub_mem (q.mul_mem_right (X 1) h0) hF
+    rw [sub_sub_cancel] at h
+    exact hq.mem_of_pow_mem n h
+  apply hne
+  have hle : pointIdeal (0 : Fin 3 → k) ≤ q := by
+    rw [pointIdeal, Ideal.span_le]
+    rintro _ ⟨i, rfl⟩
+    simp only [Pi.zero_apply, map_zero, sub_zero, SetLike.mem_coe]
+    fin_cases i
+    · exact h0
+    · exact h1
+    · exact h2
+  exact (Ideal.IsMaximal.eq_of_le inferInstance hq.ne_top hle).symm
+
+/-- The singular charts of `X₁` and `X₂` at each prime. Let `q` be a prime of `k[X₀, X₁, X₂]` that contains `X₀ X₁ - X₂³`. Then the surface `X₀ X₁ = X₂³` is regular at `q` if and only if `q` is not the ideal of the origin. So the singular locus of the chart is the point `s₁` (for `X₁`) or `s₂` (for `X₂`), also at the closed points with a larger residue field and at the points of dimension `1` and `2`. -/
+theorem isRegularLocalRing_modelChart_iff_ne (q : Ideal (MvPolynomial (Fin 3) k)) [q.IsPrime]
+    (hF : X 0 * X 1 - X 2 ^ 3 ∈ q) :
+    IsRegularLocalRing (Localization.AtPrime q ⧸
+      Ideal.span {(algebraMap (MvPolynomial (Fin 3) k) (Localization.AtPrime q)
+        (X 0 * X 1 - X 2 ^ 3))}) ↔ q ≠ pointIdeal 0 := by
+  constructor
+  · rintro h rfl
+    exact not_isRegularLocalRing_modelChart_origin h
+  · intro hne
+    exact isRegularLocalRing_anSurface_of_notMem 3 q hF
+      (notMem_or_notMem_of_ne_pointIdeal 3 q hF hne)
+
+/-- The chart `Γ₀` of the join at each prime. Let `q` be a prime of `k[X₀, X₁, X₂]` that contains `X₂² - X₀ X₁`. Then the surface `X₂² = X₀ X₁` is regular at `q` if and only if `q` is not the ideal of the origin. So the singular locus of `Γ₀` is the point `γ`. -/
+theorem isRegularLocalRing_joinChart_iff_ne (q : Ideal (MvPolynomial (Fin 3) k)) [q.IsPrime]
+    (hF : X 2 ^ 2 - X 0 * X 1 ∈ q) :
+    IsRegularLocalRing (Localization.AtPrime q ⧸
+      Ideal.span {(algebraMap (MvPolynomial (Fin 3) k) (Localization.AtPrime q)
+        (X 2 ^ 2 - X 0 * X 1))}) ↔ q ≠ pointIdeal 0 := by
+  constructor
+  · rintro h rfl
+    exact not_isRegularLocalRing_joinChart_origin h
+  · intro hne
+    have h : (X 2 ^ 2 - X 0 * X 1 : MvPolynomial (Fin 3) k) = -(X 0 * X 1 - X 2 ^ 2) := by ring
+    rw [h, neg_mem_iff] at hF
+    rw [h, map_neg, Ideal.span_singleton_neg]
+    exact isRegularLocalRing_anSurface_of_notMem 2 q hF
+      (notMem_or_notMem_of_ne_pointIdeal 2 q hF hne)
 
 variable (k) in
 /-- The coordinates of the join `Γ` near `γ`. In `k(x, y)` we have `x = y r`, `t' = y² / r` and `y² = r t'`. The element `t'` is also the coordinate `t = y³ / x` of `X₂`. So at `γ`, where `y = r = t' = 0`, the coordinates `x`, `y`, `t` of `X₂` vanish, and `γ` maps to `s₂`. Also `γ` maps to the origin `q` of the chart `k[y, r]` of `X₁`, which is regular by `blowupOrigin_chartY`. -/

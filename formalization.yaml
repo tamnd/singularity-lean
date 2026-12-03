@@ -16731,6 +16731,30 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). In k(x, y), x = yr, t'' = y^2/r and y^2 = rt''. So gamma maps to the regular point q of X1 and to the singular point s2 of X2.'
+    - name: Singularity.T8Example.pderiv_zero_anSurface
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). The partial derivative of X0 X1 - X2^n in X0 is X1.'
+    - name: Singularity.T8Example.pderiv_one_anSurface
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). The partial derivative of X0 X1 - X2^n in X1 is X0.'
+    - name: Singularity.T8Example.isRegularLocalRing_anSurface_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). Let q be a prime of k[X0, X1, X2] that contains X0 X1 - X2^n. If X0 or X1 is not in q, the surface X0 X1 = X2^n is regular at q. The proof uses a partial derivative as a derivation.'
+    - name: Singularity.T8Example.notMem_or_notMem_of_ne_pointIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). A prime of k[X0, X1, X2] that contains X0 X1 - X2^n and is not the ideal of the origin does not contain X0 or does not contain X1.'
+    - name: Singularity.T8Example.isRegularLocalRing_modelChart_iff_ne
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). At each prime q that contains X0 X1 - X2^3, the surface X0 X1 = X2^3 is regular if and only if q is not the ideal of the origin. So the singular locus of the singular charts of X1 and X2 is the point s1 or s2.'
+    - name: Singularity.T8Example.isRegularLocalRing_joinChart_iff_ne
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box D4 (Volume 9, Example 2.9.13). At each prime q that contains X2^2 - X0 X1, the chart y^2 = rt'' of the join is regular if and only if q is not the ideal of the origin. So the singular locus of the chart is the point gamma.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved
