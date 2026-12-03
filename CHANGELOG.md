@@ -12,6 +12,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Changed
 
 - Move the characteristic polyhedron files to `Singularity/Threefold/Polyhedron` (step C2 of the milestone issue tamnd/singularity#7). `CharacteristicPolyhedron` becomes `Polyhedron/Basic`, `CharacteristicPolyhedronClean` becomes `Polyhedron/Clean`, `CharacteristicPolyhedronExamples` becomes `Polyhedron/Examples` and `PolyhedronInvariants` becomes `Polyhedron/Invariants`. The files `ProjPolyhedronWeight`, `VertexWeight`, `CossartPiltantOmega` and `CossartPiltantOmegaBounds` keep their names. The new root file `Singularity/Threefold/Polyhedron.lean` imports them, and `Singularity.lean` imports the root file. The declaration names, the namespaces and the proofs do not change.
+- Move the worked examples of Volume 4 to `Singularity/Surface/Examples` (step C5 of the milestone issue tamnd/singularity#5). The files `AChainChart`, `AnBlowupChart`, `CubicConeBlowup`, `CuspPairBlowup`, `DFourBlowup`, `EEightChart`, `ESixBlowup`, `InseparableBlowup`, `POneTransitionDegree`, `QuarticNormalization` and `WhitneyUmbrella` keep their names. The new root file `Singularity/Surface/Examples.lean` imports them, and `Singularity.lean` imports the root file. The declaration names, the namespaces and the proofs do not change.
 
 ## 0.4.112 - 2026-12-03
 
