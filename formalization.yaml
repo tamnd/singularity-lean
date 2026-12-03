@@ -13942,6 +13942,106 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.4.7 (Corollary 6.11.6) of the handbook, for a complete field, without the last step HR(F). For a dense subfield R there are zeta'_i in R with v(zeta'_i) = v(zeta_i) and k(zeta') dense, and an automorphism over k that keeps the values maps zeta to zeta'."
+    - name: Singularity.T3RationalDense.completeSpace_of_isSequentiallyComplete
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. A valued field of rank one in which each Cauchy sequence has a limit is complete for the uniform structure of the valuation."
+    - name: Singularity.T3RationalDense.denseSubfield_mono
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. A subfield that contains a dense subfield is dense."
+    - name: Singularity.T3RationalDense.denseSubfield_map
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 1 (Theorem 6.11.2, part 1), of the handbook, the transitivity of density. If E is dense in K and K is dense in L, then the image of E is dense in L."
+    - name: Singularity.T3RationalDense.denseSubfield_of_map
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.45.5, part 3, of the handbook, in the form of Corollary 7.4.7 (Corollary 6.11.6). If the image of E is dense in L, then E is dense in K."
+    - name: Singularity.T3RationalDense.denseSubfield_adjoin_comp
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 1 (Theorem 6.11.2, part 1), of the handbook, the last claim. If k(zeta) is dense in K, then it is dense in the completion."
+    - name: Singularity.T3RationalDense.denseSubfield_of_le_henselization
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 1 (Theorem 6.11.2, part 1), of the handbook. If K lies in the henselization of E = k(x, t), then E is dense in K."
+    - name: Singularity.T3RationalDense.isSeparable_adjoin_of_span
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 2 (Theorem 6.11.2, part 2), of the handbook, the separability. If the p-monomials of zeta span K over K^p, then K is separable over k(zeta)."
+    - name: Singularity.T3RationalDense.finrank_pthPowers
+      kind: theorem
+      status: proved
+      note: "Volume 9, fact (F3) of Section 7.2 of the handbook. For a function field K of transcendence degree n over a perfect field, [K : K^p] = p ^ n."
+    - name: Singularity.T3RationalDense.linearIndependent_pmon_of_map
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 2 (Theorem 6.11.2, part 2), of the handbook. Linear independence of the p-monomials comes back from an extension."
+    - name: Singularity.T3RationalDense.isPBasisFamily_of_map
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 2 (Theorem 6.11.2, part 2), of the handbook. A p-basis of the completion with p ^ n monomials is a p-basis of K if [K : K^p] = p ^ n."
+    - name: Singularity.T3RationalDense.isPBasisFamily_of_denseSubfield
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 2 (Theorem 6.11.2, part 2), of the handbook, the first claim, for a complete field of rank one over K."
+    - name: Singularity.T3RationalDense.exists_valuation_lt_one
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. A valuation subring of dimension 1 has an element of value less than 1."
+    - name: Singularity.T3RationalDense.isSeparable_map
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 2 (Theorem 6.11.2, part 2), of the handbook. Separability over E passes to the image of E in Omega."
+    - name: Singularity.T3RationalDense.isPBasisFamily_of_isAnalyticCompletion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 2 (Theorem 6.11.2, part 2), of the handbook, the first claim. If k(zeta) is dense in K for r + 1 elements zeta, then zeta is a p-basis of K."
+    - name: Singularity.T3RationalDense.isSeparable_of_dense
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 2 (Theorem 6.11.2, part 2), of the handbook, the second claim. K is separable over a dense k(zeta)."
+    - name: Singularity.T3RationalDense.algebraicIndependent_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.9, part 1 (Theorem 6.11.8, part 1), of the handbook, the first step. If K is algebraic over k(zeta) for r + 1 elements, then zeta is algebraically independent."
+    - name: Singularity.T3RationalDense.exists_pow_valuation_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.9, part 1 (Theorem 6.11.8, part 1), of the handbook, the value group. Each value has a power that is the value of a Laurent monomial in x."
+    - name: Singularity.T3RationalDense.hasRationalHenselianSubfield_of_dense
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 2 (Theorem 6.11.2, part 2), of the handbook. If the values of x are independent and k(x, t) is dense in K, then HR(K) holds."
+    - name: Singularity.T3RationalDense.hasRationalHenselianSubfield_iff_exists_dense
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 3 (Theorem 6.11.2, part 3), of the handbook, in the case d = r + 1. HR(K) holds if and only if some k(x, t) with independent values of x is dense in K."
+    - name: Singularity.T3RationalDense.hasRationalHenselianSubfield_of_dense_completion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.4.7 (Corollary 6.11.6) of the handbook, the last step HR(F). A dense k(T, X) in the completion gives HR(K)."
+    - name: Singularity.T3RationalDense.hasRationalHenselianSubfield_iff_isRationalCompleteField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.9, part 1 (Theorem 6.11.8, part 1), of the handbook. HR(K) holds if and only if the completion is a rational complete field of rational rank r."
+    - name: Singularity.T3RationalDense.denseSubfield_comap_top_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. A subfield is dense if and only if its trace on the subfield top is dense in top."
+    - name: Singularity.T3RationalDense.rpow_zpow_comm
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. For t in the nonnegative reals, (t ^ c) ^ a = (t ^ a) ^ c."
+    - name: Singularity.T3RationalDense.isRationalCompleteField_of_algEquiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, the remark after Definition 7.4.8 (Definition 6.11.7) of the handbook. An isomorphism over k that scales the values maps a rational complete field to a rational complete field."
+    - name: Singularity.T3RationalDense.hasRationalHenselianSubfield_iff_of_algEquiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.9, part 2 (Theorem 6.11.8, part 2), of the handbook. If the completions are isomorphic over k by a map that scales the values, then HR(K) holds if and only if HR(K') holds."
     - name: Singularity.WeakPatching
       kind: definition
       status: proved

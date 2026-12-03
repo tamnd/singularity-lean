@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove Theorem 7.4.2 of Volume 9 of the handbook (Theorem 6.11.2) in the case $d = r + 1$, the last step HR($F$) of Corollary 7.4.7 (Corollary 6.11.6), and Theorem 7.4.9 (Theorem 6.11.8), for Target T3 (issue #673, box B6), in `Singularity/Valuation/T3RationalDense.lean`. `denseSubfield_of_le_henselization`: if HR($K$) holds with $x$ and $t$, then $k(x, t)$ is dense in $K$. `hasRationalHenselianSubfield_of_dense`: if $[\hat K : \hat K^p] = p^{r+1}$, the values of $x_1, \dots, x_r$ are independent and $k(x, t)$ is dense in $K$, then $(t, x)$ is a $p$-basis of $K$, $K$ is separable over $k(x, t)$, and HR($K$) holds. `hasRationalHenselianSubfield_of_dense_completion`: a dense $k(T, X)$ in $\hat K$ gives HR($K$). `hasRationalHenselianSubfield_iff_isRationalCompleteField`: HR($K$) holds if and only if $\hat K$ is a rational complete field of rational rank $r$. `hasRationalHenselianSubfield_iff_of_algEquiv`: an isomorphism of the completions over $k$ that scales the values keeps HR. The extension to $K(g^{1/p})$ in Lemma 7.4.10 and Lemma 7.4.4, part 2, are not proved.
+
 ## 0.8.2 - 2026-12-04
 
 ### Added
