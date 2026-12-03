@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.7.4 - 2026-12-04
+
 ### Added
 
 - Prove the induction of Volume 4, Theorem 3.1.8, part 2, Steps 3 and 4 of the handbook on local rings, in `Singularity/Surface/Embedded/SNCInduction.lean` (step B5.2b of tamnd/singularity#5). A curve germ on a regular surface germ is `Singularity.Algebra.SurfaceGerm`: a regular local ring of dimension 2 with components of order 1 and multiplicities. The invariant $\mu$ goes down strictly under the blowup at each closed point of the exceptional curve when the germ does not have simple normal crossings (`SurfaceGerm.measure_blowup_lt`). By well-founded induction (`SurfaceGerm.wellFounded_isBlowupOf`, `SurfaceGerm.sncWithin_measure`), every chain of blowups reaches simple normal crossings after at most $\mu$ steps (`SurfaceGerm.exists_isSNC_of_chain`), and the total transform is then a unit times $a^e b^f$ with $\mathfrak m = (a, b)$, or simpler (`SurfaceGerm.exists_ringHom_total_of_chain`, `SurfaceGerm.total_eq_of_isSNC`). The identification of the local rings with the stalks of the blowup scheme and Steps 1 and 2 are not proved.
