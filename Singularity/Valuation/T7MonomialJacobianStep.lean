@@ -56,7 +56,7 @@ theorem exists_trdeg_eq_of_isAffineModel {A : Subalgebra k E} (hA : IsAffineMode
   have : Algebra.EssFiniteType A E :=
     Algebra.EssFiniteType.of_isLocalization (nonZeroDivisors A)
   have : Algebra.EssFiniteType k E := Algebra.EssFiniteType.comp k A E
-  exact Cardinal.lt_aleph0.1 (Algebra.trdeg_lt_aleph0 (R := k) (A := E))
+  exact Cardinal.lt_aleph0.1 (trdeg_lt_aleph0 k E)
 
 /-- **A step of prime degree with a `p`-th root is purely inseparable.** Let `E'/E` have prime degree `p` in characteristic `p`, and let `θ ∈ E'` with `θ ∉ E` and `θ ^ p ∈ E`. Then `E' = E(θ)`, and `E'/E` is purely inseparable. -/
 theorem isPurelyInseparable_of_finrank_eq_prime {p : ℕ} [hp : Fact p.Prime] [CharP E p]
@@ -75,8 +75,8 @@ theorem isPurelyInseparable_of_finrank_eq_prime {p : ℕ} [hp : Fact p.Prime] [C
         (by rw [h1, IntermediateField.finrank_top', hfin])
   have hpi : IsPurelyInseparable E E⟮θ⟯ :=
     (isPurelyInseparable_adjoin_simple_iff_pow_mem E E' p).2 ⟨1, by simpa using hθp⟩
-  rw [htop] at hpi
-  exact IsPurelyInseparable.of_algEquiv (IntermediateField.topEquiv (F := E) (E := E'))
+  have : IsPurelyInseparable E (⊤ : IntermediateField E E') := htop ▸ hpi
+  exact (IntermediateField.topEquiv (F := E) (E := E')).isPurelyInseparable
 
 end Field
 

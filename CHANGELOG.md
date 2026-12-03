@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove the step from a monomial log Jacobian ideal for Level 4 of Target T7 (issue #685, item B4.4), in `Singularity/Valuation/T7MonomialJacobianStep.lean`. This is Volume 9, Corollary 2.8.11 of the handbook. Let $E'/E$ have degree $p$, let $\theta \in E' \setminus E$ with $\theta^p = f \in R$, and let $J_D(f) = x^\alpha R$ for a family of coordinates of the regular local ring $R$ at the center. Then the valuation has a regular center on an affine model of $E'/k$ (`Singularity.hasRegularCenter_of_derivLogJacobian_eq_span`). For $k[x]$ over a perfect field with the center at the origin, there is no hypothesis on coordinates (`Singularity.hasRegularCenter_of_derivLogJacobian_eq_span_mvPolynomial`). For a general regular local ring the family comes from the open statement `Singularity.RegularParametersArePBasis`. The file also proves `Singularity.monomialInseparableStepRankOne_of_prime` and gives the theorems of `Singularity/Valuation/OpenCaseRankOne.lean` without the hypothesis `MonomialInseparableStepRankOne`, with the suffix `_of_prime`.
 - Prove box A1 of Target T8 of the milestone S16 (issue #686) in `Singularity/Valuation/T8Assembly.lean`. Over algebraically closed fields, the kernels K1 and K2, Step 5 (`PrincipalizationGivesRemoval`) and the known statements `CompleteNormalCompletion` and `ModelRestriction` give `PatchFourAlgClosed p` (`patchFourAlgClosed_of_kernels`, Volume 9, Corollary 12.1.13).
 
 ## 0.7.1 - 2026-12-03
