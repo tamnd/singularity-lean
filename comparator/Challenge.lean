@@ -85,7 +85,7 @@ import Mathlib.RingTheory.Valuation.RamificationGroup
 /-!
 # The challenge of the comparator
 
-This file is the challenge of `lake comparator` (spec 14, row Q4). It states again, with `sorry`, the theorems of the package that prove a statement of `Singularity/Statements/`. It imports the statement files, and the Mathlib files that `Singularity/Valuation/Abhyankar/Basic.lean`, `Singularity/Valuation/ZariskiRiemann.lean`, `Singularity/Valuation/KeyPolynomial/Basic.lean`, `Singularity/Invariant/CharacteristicPolyhedron.lean`, `Singularity/Invariant/Order.lean`, `Singularity/Invariant/Residual.lean`, `Singularity/Invariant/RigidLayer.lean`, `Singularity/Invariant/LogJacobian.lean`, `Singularity/Invariant/Newton.lean`, `Singularity/Invariant/FrobeniusNewton.lean`, `Singularity/Algebra/MvHasse.lean` and `Singularity/Alteration/Basic.lean`, `Singularity/Valuation/LatticeLemma.lean`, `Singularity/Valuation/LatticeLemmaOrdered.lean`, `Singularity/Valuation/LocalUniformizationMonomial.lean`, `Singularity/Valuation/MonomialGroundField.lean`, `Singularity/Valuation/EtaleRegular.lean`, `Singularity/Valuation/EtaleGenerator.lean`, `Singularity/Valuation/EtaleGeneratorExistence.lean`, `Singularity/Valuation/MonomialFiniteExtension.lean`, `Singularity/Valuation/DegreePTowers.lean`, `Singularity/Valuation/InertiaField.lean` and `Singularity/Valuation/AbhyankarSubfield.lean` import. A statement that uses a definition of the package states this definition again, with the same name and the same body. The file `comparator.json` names these theorems, and the comparator checks that the theorems of the same names in `Singularity` have the same types, use only the permitted axioms, and are accepted by the kernel.
+This file is the challenge of `lake comparator` (spec 14, row Q4). It states again, with `sorry`, the theorems of the package that prove a statement of `Singularity/Statements/`. It imports the statement files, and the Mathlib files that `Singularity/Valuation/Abhyankar/Basic.lean`, `Singularity/Valuation/ZariskiRiemann.lean`, `Singularity/Valuation/KeyPolynomial/Basic.lean`, `Singularity/Threefold/Polyhedron/Basic.lean`, `Singularity/Invariant/Order.lean`, `Singularity/Invariant/Residual.lean`, `Singularity/Invariant/RigidLayer.lean`, `Singularity/Invariant/LogJacobian.lean`, `Singularity/Invariant/Newton.lean`, `Singularity/Invariant/FrobeniusNewton.lean`, `Singularity/Algebra/MvHasse.lean` and `Singularity/Alteration/Basic.lean`, `Singularity/Valuation/LatticeLemma.lean`, `Singularity/Valuation/LatticeLemmaOrdered.lean`, `Singularity/Valuation/LocalUniformizationMonomial.lean`, `Singularity/Valuation/MonomialGroundField.lean`, `Singularity/Valuation/EtaleRegular.lean`, `Singularity/Valuation/EtaleGenerator.lean`, `Singularity/Valuation/EtaleGeneratorExistence.lean`, `Singularity/Valuation/MonomialFiniteExtension.lean`, `Singularity/Valuation/DegreePTowers.lean`, `Singularity/Valuation/InertiaField.lean` and `Singularity/Valuation/AbhyankarSubfield.lean` import. A statement that uses a definition of the package states this definition again, with the same name and the same body. The file `comparator.json` names these theorems, and the comparator checks that the theorems of the same names in `Singularity` have the same types, use only the permitted axioms, and are accepted by the kernel.
 
 This file is not part of the library `Singularity`, and no module of the library imports it. Do not change a statement here without the same change in the proof.
 -/
@@ -1187,7 +1187,7 @@ noncomputable def expToReal {σ : Type*} : (σ →₀ ℕ) →+ (σ → ℝ) whe
 /-- `Singularity/Invariant/Newton.lean`: the positive orthant of `σ → ℝ`. -/
 def orthant (σ : Type*) : Set (σ → ℝ) := {v | ∀ i, 0 ≤ v i}
 
-/-- `Singularity/Invariant/CharacteristicPolyhedron.lean`: the translation formula for a polynomial in `z`. -/
+/-- `Singularity/Threefold/Polyhedron/Basic.lean`: the translation formula for a polynomial in `z`. -/
 theorem coeff_taylor_eq_sum {A : Type*} [CommSemiring A] (f : A[X]) (h : A) (d : ℕ) :
     (taylor h f).coeff d =
       ∑ e ∈ Finset.range (f.natDegree + 1), (e.choose d : A) * f.coeff e * h ^ (e - d) := sorry
@@ -1198,31 +1198,31 @@ section Semiring
 
 variable [CommSemiring k]
 
-/-- `Singularity/Invariant/CharacteristicPolyhedron.lean`: the points `α / i` of `f`. -/
+/-- `Singularity/Threefold/Polyhedron/Basic.lean`: the points `α / i` of `f`. -/
 def projPoints (f : (MvPowerSeries σ k)[X]) : Set (σ → ℝ) :=
   {u | ∃ i : ℕ, 1 ≤ i ∧ i ≤ f.natDegree ∧ ∃ α : σ →₀ ℕ,
     MvPowerSeries.coeff α (f.coeff (f.natDegree - i)) ≠ 0 ∧ u = (i : ℝ)⁻¹ • expToReal α}
 
-/-- `Singularity/Invariant/CharacteristicPolyhedron.lean`: the projected Newton polyhedron `Δ(f; x; z)`. -/
+/-- `Singularity/Threefold/Polyhedron/Basic.lean`: the projected Newton polyhedron `Δ(f; x; z)`. -/
 noncomputable def projPolyhedron (f : (MvPowerSeries σ k)[X]) : Set (σ → ℝ) :=
   convexHull ℝ (projPoints f) + orthant σ
 
-/-- `Singularity/Invariant/CharacteristicPolyhedron.lean`: the initial polynomial of `f` at `v`. -/
+/-- `Singularity/Threefold/Polyhedron/Basic.lean`: the initial polynomial of `f` at `v`. -/
 noncomputable def vertexPoly (f : (MvPowerSeries σ k)[X]) (v : σ →₀ ℕ) : k[X] :=
   ∑ d ∈ Finset.range (f.natDegree + 1),
     Polynomial.monomial d (MvPowerSeries.coeff ((f.natDegree - d) • v) (f.coeff d))
 
-/-- `Singularity/Invariant/CharacteristicPolyhedron.lean`: the characteristic polyhedron `Δ(f; x)`. -/
+/-- `Singularity/Threefold/Polyhedron/Basic.lean`: the characteristic polyhedron `Δ(f; x)`. -/
 noncomputable def charPolyhedron (f : (MvPowerSeries σ k)[X]) : Set (σ → ℝ) :=
   ⋂ φ : MvPowerSeries σ k, ⋂ (_ : MvPowerSeries.constantCoeff φ = 0),
     projPolyhedron (taylor φ f)
 
-/-- `Singularity/Invariant/CharacteristicPolyhedron.lean`: the translation `z ↦ z + c x^β` moves `Δ(f; x; z)` into the convex hull of `Δ(f; x; z)` and `β + ℝ_{≥0}^σ`. -/
+/-- `Singularity/Threefold/Polyhedron/Basic.lean`: the translation `z ↦ z + c x^β` moves `Δ(f; x; z)` into the convex hull of `Δ(f; x; z)` and `β + ℝ_{≥0}^σ`. -/
 theorem projPolyhedron_taylor_monomial_subset (f : (MvPowerSeries σ k)[X]) (β : σ →₀ ℕ) (c : k) :
     projPolyhedron (taylor (MvPowerSeries.monomial β c) f) ⊆
       convexHull ℝ (projPolyhedron f ∪ ({expToReal β} + orthant σ)) := sorry
 
-/-- `Singularity/Invariant/CharacteristicPolyhedron.lean`: the initial polynomial at `v` of `f(z + c x^v)` is the shift by `c` of the initial polynomial of `f` at `v`. -/
+/-- `Singularity/Threefold/Polyhedron/Basic.lean`: the initial polynomial at `v` of `f(z + c x^v)` is the shift by `c` of the initial polynomial of `f` at `v`. -/
 theorem vertexPoly_taylor_monomial (f : (MvPowerSeries σ k)[X]) (v : σ →₀ ℕ) (c : k) :
     vertexPoly (taylor (MvPowerSeries.monomial v c) f) v = taylor c (vertexPoly f v) := sorry
 
@@ -1232,17 +1232,17 @@ section Ring
 
 variable [CommRing k]
 
-/-- `Singularity/Invariant/CharacteristicPolyhedron.lean`: the vertex `v` is solvable with the constant `c`. -/
+/-- `Singularity/Threefold/Polyhedron/Basic.lean`: the vertex `v` is solvable with the constant `c`. -/
 def IsSolvableVertex (f : (MvPowerSeries σ k)[X]) (v : σ →₀ ℕ) (c : k) : Prop :=
   vertexPoly f v = (X + C c) ^ f.natDegree
 
-/-- `Singularity/Invariant/CharacteristicPolyhedron.lean`: the translation `z ↦ z - c x^v` at a solvable vertex `v` makes `Δ(f; x; z)` smaller. -/
+/-- `Singularity/Threefold/Polyhedron/Basic.lean`: the translation `z ↦ z - c x^v` at a solvable vertex `v` makes `Δ(f; x; z)` smaller. -/
 theorem projPolyhedron_taylor_ssubset_of_isSolvable {f : (MvPowerSeries σ k)[X]} {v : σ →₀ ℕ}
     {c : k} (hv : expToReal v ∈ (projPolyhedron f).extremePoints ℝ)
     (hs : IsSolvableVertex f v c) :
     projPolyhedron (taylor (MvPowerSeries.monomial v (-c)) f) ⊂ projPolyhedron f := sorry
 
-/-- `Singularity/Invariant/CharacteristicPolyhedron.lean`: one direction of the vertex criterion of Hironaka. -/
+/-- `Singularity/Threefold/Polyhedron/Basic.lean`: one direction of the vertex criterion of Hironaka. -/
 theorem not_isSolvableVertex_of_charPolyhedron_eq {f : (MvPowerSeries σ k)[X]} {v : σ →₀ ℕ}
     (h : charPolyhedron f = projPolyhedron f) (hv0 : v ≠ 0)
     (hv : expToReal v ∈ (projPolyhedron f).extremePoints ℝ) (c : k) :
@@ -1338,35 +1338,35 @@ noncomputable def newtonPolyhedron {R : Type*} [CommSemiring R] (f : MvPolynomia
     Set (σ → ℝ) :=
   convexHull ℝ (expToReal '' (f.support : Set (σ →₀ ℕ))) + orthant σ
 
-/-- `Singularity/Invariant/CharacteristicPolyhedronClean.lean`: for a polynomial `F`, `Δ(z^n + F; x; z) = (1/n) N(F)`. -/
+/-- `Singularity/Threefold/Polyhedron/Clean.lean`: for a polynomial `F`, `Δ(z^n + F; x; z) = (1/n) N(F)`. -/
 theorem projPolyhedron_X_pow_add_C_coe [CommSemiring k] [Nontrivial k] {n : ℕ} (hn : 1 ≤ n)
     (F : MvPolynomial σ k) :
     projPolyhedron (X ^ n + C (F : MvPowerSeries σ k)) = (n : ℝ)⁻¹ • newtonPolyhedron F := sorry
 
 variable [CommRing k] (p : ℕ) [ExpChar k p]
 
-/-- `Singularity/Invariant/CharacteristicPolyhedronClean.lean`: every exponent of `φ^(p^e)` lies in `p^e ℕ^σ`. -/
+/-- `Singularity/Threefold/Polyhedron/Clean.lean`: every exponent of `φ^(p^e)` lies in `p^e ℕ^σ`. -/
 theorem coeff_pow_expChar_pow_eq_zero (e : ℕ) (φ : MvPowerSeries σ k) {d : σ →₀ ℕ}
     (hd : ¬ ∀ i, p ^ e ∣ d i) : MvPowerSeries.coeff d (φ ^ p ^ e) = 0 := sorry
 
-/-- `Singularity/Invariant/CharacteristicPolyhedronClean.lean`: `(z + φ)^q + F = z^q + (φ^q + F)` for `q = p^e`. -/
+/-- `Singularity/Threefold/Polyhedron/Clean.lean`: `(z + φ)^q + F = z^q + (φ^q + F)` for `q = p^e`. -/
 theorem taylor_X_pow_add_C (e : ℕ) (φ F : MvPowerSeries σ k) :
     taylor φ (X ^ p ^ e + C F) = X ^ p ^ e + C (φ ^ p ^ e + F) := sorry
 
 variable [Nontrivial k]
 
-/-- `Singularity/Invariant/CharacteristicPolyhedronClean.lean`: for clean `F`, the coordinate `z` attains the characteristic polyhedron of `z^q + F`. -/
+/-- `Singularity/Threefold/Polyhedron/Clean.lean`: for clean `F`, the coordinate `z` attains the characteristic polyhedron of `z^q + F`. -/
 theorem charPolyhedron_X_pow_add_C_of_clean (e : ℕ) {F : MvPowerSeries σ k}
     (hF : ∀ α, MvPowerSeries.coeff α F ≠ 0 → ¬ ∀ i, p ^ e ∣ α i) :
     charPolyhedron (X ^ p ^ e + C F) = projPolyhedron (X ^ p ^ e + C F) := sorry
 
-/-- `Singularity/Invariant/CharacteristicPolyhedronClean.lean`: for a clean polynomial `F`, the characteristic polyhedron of `z^q + F` is `(1/q) N(F)`. -/
+/-- `Singularity/Threefold/Polyhedron/Clean.lean`: for a clean polynomial `F`, the characteristic polyhedron of `z^q + F` is `(1/q) N(F)`. -/
 theorem charPolyhedron_X_pow_add_C_eq_smul_newtonPolyhedron (e : ℕ) {F : MvPolynomial σ k}
     (hF : IsClean (p ^ e) F) :
     charPolyhedron (X ^ p ^ e + C (F : MvPowerSeries σ k)) =
       ((p ^ e : ℕ) : ℝ)⁻¹ • newtonPolyhedron F := sorry
 
-/-- `Singularity/Invariant/CharacteristicPolyhedronClean.lean`: for clean `F`, no vertex `v ≠ 0` of `Δ(z^q + F; x; z)` is solvable. -/
+/-- `Singularity/Threefold/Polyhedron/Clean.lean`: for clean `F`, no vertex `v ≠ 0` of `Δ(z^q + F; x; z)` is solvable. -/
 theorem not_isSolvableVertex_of_clean (e : ℕ) {F : MvPowerSeries σ k}
     (hF : ∀ α, MvPowerSeries.coeff α F ≠ 0 → ¬ ∀ i, p ^ e ∣ α i) {v : σ →₀ ℕ} (hv0 : v ≠ 0)
     (hv : expToReal v ∈ (projPolyhedron (X ^ p ^ e + C F)).extremePoints ℝ) (c : k) :
@@ -2572,19 +2572,19 @@ section Def
 variable {σ k : Type*} [CommSemiring k]
 
 open Classical in
-/-- `Singularity/Invariant/CossartPiltantOmega.lean`: the invariant `ω` of Cossart and Piltant,
+/-- `Singularity/Threefold/Polyhedron/CossartPiltantOmega.lean`: the invariant `ω` of Cossart and Piltant,
 Volume 6, Definition 3.2.5 of the handbook. -/
 noncomputable def cpOmega (Δ : Finset σ) (g : MvPolynomial σ k) : ℕ∞ :=
   if ∃ j ∉ Δ, pderiv j (homogeneousComponent (ord g).toNat g) ≠ 0 then
     ord (residualFactor Δ g) - 1
   else ord (residualFactor Δ g)
 
-/-- `Singularity/Invariant/CossartPiltantOmega.lean`: the first case of Definition 3.2.5. -/
+/-- `Singularity/Threefold/Polyhedron/CossartPiltantOmega.lean`: the first case of Definition 3.2.5. -/
 theorem cpOmega_of_exists {Δ : Finset σ} {g : MvPolynomial σ k}
     (h : ∃ j ∉ Δ, pderiv j (homogeneousComponent (ord g).toNat g) ≠ 0) :
     cpOmega Δ g = ord (residualFactor Δ g) - 1 := sorry
 
-/-- `Singularity/Invariant/CossartPiltantOmega.lean`: the second case of Definition 3.2.5. -/
+/-- `Singularity/Threefold/Polyhedron/CossartPiltantOmega.lean`: the second case of Definition 3.2.5. -/
 theorem cpOmega_of_forall {Δ : Finset σ} {g : MvPolynomial σ k}
     (h : ∀ j ∉ Δ, pderiv j (homogeneousComponent (ord g).toNat g) = 0) :
     cpOmega Δ g = ord (residualFactor Δ g) := sorry
@@ -2595,7 +2595,7 @@ section Main
 
 variable {σ k : Type*} [Field k] (p : ℕ) [CharP k p] {Δ : Finset σ} {g : MvPolynomial σ k}
 
-/-- `Singularity/Invariant/CossartPiltantOmega.lean`: Proposition 3.6.1 of Volume 7, Section 3.6
+/-- `Singularity/Threefold/Polyhedron/CossartPiltantOmega.lean`: Proposition 3.6.1 of Volume 7, Section 3.6
 of the handbook, `ω = ρ` for a clean `g ≠ 0`. -/
 theorem cpOmega_eq_logJacobianOrder (hg : g ≠ 0) (hc : IsClean p g) :
     cpOmega Δ g = logJacobianOrder Δ g := sorry
@@ -2607,7 +2607,7 @@ section PointBlowup
 variable {σ k : Type*} [Field k] [DecidableEq σ] [DecidableEq k] [Fintype σ] (p : ℕ) [CharP k p]
   {Δ : Finset σ} {j : σ} {t : σ → k} {g g' : MvPolynomial σ k}
 
-/-- `Singularity/Invariant/CossartPiltantOmega.lean`: Corollary 3.6.2 of Volume 7, Section 3.6 of
+/-- `Singularity/Threefold/Polyhedron/CossartPiltantOmega.lean`: Corollary 3.6.2 of Volume 7, Section 3.6 of
 the handbook, `ω` does not go up under a point blowup. -/
 theorem cpOmega_cleanPart_le (hg : g ≠ 0) (hc : IsClean p g) (hord : (p : ℕ∞) ≤ ord g)
     (h : pointChart j t g = X j ^ p * g') :
@@ -2620,7 +2620,7 @@ section CenterBlowup
 variable {σ k : Type*} [Field k] [DecidableEq σ] [DecidableEq k] (p : ℕ) [CharP k p]
   {Δ S : Finset σ} {j : σ} {t : σ → k} {g g' : MvPolynomial σ k}
 
-/-- `Singularity/Invariant/CossartPiltantOmega.lean`: Corollary 3.6.3 of Volume 7, Section 3.6 of
+/-- `Singularity/Threefold/Polyhedron/CossartPiltantOmega.lean`: Corollary 3.6.3 of Volume 7, Section 3.6 of
 the handbook, `ω` does not go up under the blowup of a regular center with (H1) and (H2). -/
 theorem cpOmega_cleanPart_le_center (hc : IsClean p g) (hj : j ∈ S)
     (hgS : g ∈ Ideal.span (X '' (S : Set σ)) ^ p) (h : centerChart S j t g = X j ^ p * g')
@@ -2634,16 +2634,16 @@ theorem cpOmega_cleanPart_le_center (hc : IsClean p g) (hj : j ∈ S)
 
 end CenterBlowup
 
-/-- `Singularity/Invariant/CossartPiltantOmega.lean`: Example 3.6.4, `ω(g) = 2`. -/
+/-- `Singularity/Threefold/Polyhedron/CossartPiltantOmega.lean`: Example 3.6.4, `ω(g) = 2`. -/
 theorem centerExample_cpOmega :
     cpOmega {2} (X 1 ^ 2 * X 2 + X 1 ^ 3 : MvPolynomial (Fin 3) (ZMod 2)) = 2 := sorry
 
-/-- `Singularity/Invariant/CossartPiltantOmega.lean`: Example 3.6.4, `ω(g'_c) = 3`. -/
+/-- `Singularity/Threefold/Polyhedron/CossartPiltantOmega.lean`: Example 3.6.4, `ω(g'_c) = 3`. -/
 theorem centerExample_cpOmega_cleanPart :
     cpOmega (centerDivisor ({2} : Finset (Fin 3)) {0, 1} 0 (0 : Fin 3 → ZMod 2))
       (cleanPart 2 (X 1 ^ 2 * X 2 + X 0 * X 1 ^ 3 : MvPolynomial (Fin 3) (ZMod 2))) = 3 := sorry
 
-/-- `Singularity/Invariant/CossartPiltantOmega.lean`: Example 3.6.4, `ω` goes up from `2` to `3`. -/
+/-- `Singularity/Threefold/Polyhedron/CossartPiltantOmega.lean`: Example 3.6.4, `ω` goes up from `2` to `3`. -/
 theorem centerExample_cpOmega_lt :
     cpOmega {2} (X 1 ^ 2 * X 2 + X 1 ^ 3 : MvPolynomial (Fin 3) (ZMod 2)) <
       cpOmega (centerDivisor ({2} : Finset (Fin 3)) {0, 1} 0 (0 : Fin 3 → ZMod 2))

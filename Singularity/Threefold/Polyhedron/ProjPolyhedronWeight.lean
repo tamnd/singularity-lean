@@ -2,13 +2,13 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Invariant.CharacteristicPolyhedron
+import Singularity.Threefold.Polyhedron.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 /-!
 # The vertices and the weighted minimum of the polyhedron of Hironaka
 
-This file proves Volume 6, Lemma 3.1.2 (1), (2) and (3) of the handbook for the projected polyhedron `Δ(f; x; z)` of `Singularity.Invariant.CharacteristicPolyhedron`. Here `f` is a polynomial of degree `m` in `z` over `k[[x_i : i ∈ σ]]`.
+This file proves Volume 6, Lemma 3.1.2 (1), (2) and (3) of the handbook for the projected polyhedron `Δ(f; x; z)` of `Singularity.Threefold.Polyhedron.Basic`. Here `f` is a polynomial of degree `m` in `z` over `k[[x_i : i ∈ σ]]`.
 
 ## Main results
 

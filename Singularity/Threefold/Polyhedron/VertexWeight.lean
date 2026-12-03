@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Invariant.PolyhedronInvariants
+import Singularity.Threefold.Polyhedron.Invariants
 import Mathlib.Analysis.Convex.Join
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
@@ -11,7 +11,7 @@ import Mathlib.Data.Finsupp.PWO
 /-!
 # A weight that selects a vertex of the projected polyhedron
 
-This file proves the existence statement in Volume 6, Definition 3.1.3 of the handbook. Let `y` be a vertex of the projected Newton polyhedron `Δ(h; u; X)`. Then there is `α ∈ ℝ_{>0}^n` such that `y` is the only point of `Δ(h; u; X)` where `|·|_α` is minimal. The polyhedron is `projPolyhedron f` of `Singularity.Invariant.CharacteristicPolyhedron`, and the weight `|x|_w = ∑_j w_j x_j` is `linWeight w`.
+This file proves the existence statement in Volume 6, Definition 3.1.3 of the handbook. Let `y` be a vertex of the projected Newton polyhedron `Δ(h; u; X)`. Then there is `α ∈ ℝ_{>0}^n` such that `y` is the only point of `Δ(h; u; X)` where `|·|_α` is minimal. The polyhedron is `projPolyhedron f` of `Singularity.Threefold.Polyhedron.Basic`, and the weight `|x|_w = ∑_j w_j x_j` is `linWeight w`.
 
 The set of the points `α / i` can be infinite, because a power series can have infinitely many monomials. By the lemma of Dickson, the exponents of the monomials of each coefficient have only finitely many minimal elements. Each other exponent is the sum of a minimal one and an element of `ℕ^σ`. So the polyhedron is `conv(F) + ℝ_{≥0}^σ` for a finite set `F` of points `α / i`.
 

@@ -152,13 +152,8 @@ import Singularity.Invariant.MaxOrderChart
 import Singularity.Invariant.DerivTransformChart
 import Singularity.Invariant.CenterChartDeriv
 import Singularity.Invariant.Directrix
-import Singularity.Invariant.CharacteristicPolyhedron
-import Singularity.Invariant.ProjPolyhedronWeight
+import Singularity.Threefold.Polyhedron
 import Singularity.Invariant.MohBound
-import Singularity.Invariant.CharacteristicPolyhedronClean
-import Singularity.Invariant.PolyhedronInvariants
-import Singularity.Invariant.VertexWeight
-import Singularity.Invariant.CharacteristicPolyhedronExamples
 import Singularity.Invariant.RigidLayer
 import Singularity.Invariant.LogJacobian
 import Singularity.Invariant.FrobeniusNewton
@@ -180,8 +175,6 @@ import Singularity.Invariant.LogJacobianCriterion
 import Singularity.Invariant.LogJacobianCriterionTransversal
 import Singularity.Invariant.LogJacobianCriterionField
 import Singularity.Invariant.LogJacobianCriterionOrigin
-import Singularity.Invariant.CossartPiltantOmega
-import Singularity.Invariant.CossartPiltantOmegaBounds
 import Singularity.Invariant.IotaIndexOrder
 import Singularity.Invariant.IotaInduction
 import Singularity.Invariant.LogJacobianNearPoint
