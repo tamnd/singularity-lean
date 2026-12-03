@@ -72,7 +72,7 @@ theorem idealChartLiftHom_algebraMap (φ : R →+* T) (hI : I.map φ ≤ Ideal.s
 theorem idealChartLiftHom_ext (φ : R →+* T) (hf : φ f ∈ nonZeroDivisors T)
     {g₁ g₂ : idealChart I f →+* T} (h₁ : ∀ a, g₁ (algebraMap R (idealChart I f) a) = φ a)
     (h₂ : ∀ a, g₂ (algebraMap R (idealChart I f) a) = φ a) : g₁ = g₂ := by
-  letI : Algebra R T := φ.toAlgebra
+  let _ : Algebra R T := φ.toAlgebra
   have h := algHom_idealChart_ext (I := I) (f := f) (T := T) hf ⟨g₁, h₁⟩ ⟨g₂, h₂⟩
   ext b
   exact congrArg (fun g : idealChart I f →ₐ[R] T => g b) h
@@ -122,8 +122,7 @@ theorem X_mem_maximalIdeal_series (i : σ) :
 theorem seriesX_ne_zero [DecidableEq σ] (i : σ) : (MvPowerSeries.X i : MvPowerSeries σ F) ≠ 0 := by
   intro h
   have h1 := congrArg (MvPowerSeries.coeff (Finsupp.single i 1)) h
-  rw [MvPowerSeries.coeff_X, if_pos rfl, map_zero] at h1
-  exact one_ne_zero h1
+  simp [MvPowerSeries.coeff_X] at h1
 
 theorem maximalIdeal_pow_le_seriesOrderIdeal (r : ℕ) :
     maximalIdeal (MvPowerSeries σ F) ^ r ≤ seriesOrderIdeal σ F r := by
@@ -131,7 +130,7 @@ theorem maximalIdeal_pow_le_seriesOrderIdeal (r : ℕ) :
   | zero =>
     intro f _
     rw [mem_seriesOrderIdeal, Nat.cast_zero]
-    exact zero_le _
+    exact zero_le
   | succ r ih =>
     rw [pow_succ, Nat.cast_succ]
     refine le_trans (Ideal.mul_mono ih ?_) (seriesOrderIdeal_mul_le _ _)
@@ -417,6 +416,7 @@ theorem blowupModelStalkMap_toStalk (j : σ) (t : σ → K) (a : MvPowerSeries �
 
 /-! ### The transform and its order -/
 
+omit [Fintype σ] [DecidableEq σ] in
 /-- If `g ∈ m ^ p`, then `g = x_j ^ p b` for an element `b` of the chart: the transform of `g`. -/
 theorem exists_algebraMap_X_pow_mul_eq (j : σ) {p : ℕ} {g : MvPowerSeries σ k}
     (hg : g ∈ maximalIdeal (MvPowerSeries σ k) ^ p) :
@@ -528,7 +528,8 @@ theorem X_mem_map_blowupModelPoint (j : σ) (t : σ → K) {i : σ} (h : i ≠ j
       Polynomial.eval₂_X, Polynomial.eval₂_C, add_sub_cancel_right]
   have hcc : (MvPowerSeries.constantCoeff (σ := σ) (R := K)).comp MvPowerSeries.C =
       RingHom.id K :=
-    RingHom.ext fun c => MvPowerSeries.constantCoeff_C c
+    RingHom.ext fun c => by
+      rw [RingHom.comp_apply, MvPowerSeries.constantCoeff_C, RingHom.id_apply]
   have hw : MvPowerSeries.constantCoeff (Polynomial.eval₂ MvPowerSeries.C
       (MvPowerSeries.X i + MvPowerSeries.C (t i)) q) = q.eval (t i) := by
     rw [Polynomial.hom_eval₂, map_add, MvPowerSeries.constantCoeff_X,
