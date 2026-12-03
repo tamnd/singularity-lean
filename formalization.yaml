@@ -15951,6 +15951,14 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686 (Volume 9, Corollary 12.7.31, part 2). Theorem 3.29.11, Emb_3^bd,iso, PrincipalizationGivesRemoval and K2 give PatchFour p over algebraically closed fields, with the known statements CompleteNormalCompletion and ModelRestriction.'
+    - name: Singularity.T8Assembly.patchFourAlgClosed_of_kernels
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box A1 (Volume 9, Corollary 12.1.13). Over algebraically closed fields, K1 (WeakPrincipalizationFour), Step 5 (PrincipalizationGivesRemoval), K2 (KernelTwoFour) and the known statements CompleteNormalCompletion and ModelRestriction give PatchFourAlgClosed p.'
+    - name: Singularity.T8Assembly.twoModelsFourAlgClosed_of_kernels
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box A1. The same inputs give TwoModelsFourAlgClosed p.'
     - name: Singularity.T8FundamentalRoute.exists_divisorial_centers
       kind: theorem
       status: proved

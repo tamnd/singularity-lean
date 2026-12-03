@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove box A1 of Target T8 of the milestone S16 (issue #686) in `Singularity/Valuation/T8Assembly.lean`. Over algebraically closed fields, the kernels K1 and K2, Step 5 (`PrincipalizationGivesRemoval`) and the known statements `CompleteNormalCompletion` and `ModelRestriction` give `PatchFourAlgClosed p` (`patchFourAlgClosed_of_kernels`, Volume 9, Corollary 12.1.13).
+
 ## 0.7.1 - 2026-12-03
 
 ### Added
