@@ -6,9 +6,9 @@ import Singularity.Valuation.T3CompletionPBasis
 import Singularity.Valuation.T1DescentAssembly
 
 /-!
-# The inseparable base change: every step of degree `p` is a link
+# The inseparable base change: the links of the tower
 
-This file is part of the Lean work on Target T3 (milestone S11, issue #673), box B8 of the proof tree. Box B8 is the purely inseparable base change of Volume 9, Section 6.9 of the handbook, which Section 7.4 restates with full proofs (Lemma 7.4.12 to Proposition 7.4.25). This file proves Proposition 7.4.23 (Proposition 6.9.13): each purely inseparable step of degree `p` of a field in the Setting is the top link of a tower, and each field in the Setting has an admissible family.
+This file is part of the Lean work on Target T3 (milestone S11, issue #673), box B8 of the proof tree. Box B8 is the purely inseparable base change of Volume 9, Section 6.9 of the handbook, which Section 7.4 restates with full proofs (Lemma 7.4.12 to Proposition 7.4.25). This file proves Proposition 7.4.23 (Proposition 6.9.13): each purely inseparable step of degree `p` of a field in the Setting is the top link of a tower, and each field in the Setting has an admissible family. It also proves Lemma 7.4.21 (Lemma 6.9.11) for an admissible family: the degrees and the generators of each link of the tower.
 
 Let `K` be a field of characteristic `p` with `[K : K^p] = p ^ (m + 1)`, and let `V` be a valuation subring of `K` of rational rank `m`. In the handbook `K` is the field `F'` of Proposition 7.4.23. A family `z_1, ..., z_m` is admissible with `t` if the `z_i` are not zero, their values are linearly independent, and `(z, t)` is a `p`-basis of `K`.
 
@@ -16,6 +16,8 @@ Let `K` be a field of characteristic `p` with `[K : K^p] = p ^ (m + 1)`, and let
 
 * `Singularity.T3InseparableBase.IsAdmissibleWith V p z t`: the family `z` is admissible for `K` with `t` (Section 7.4, before Lemma 7.4.21).
 * `Singularity.T3InseparableBase.addValue V`: the value of a unit of `K` in the value group of `V`, in additive notation.
+* `Singularity.T3InseparableBase.powField p n`: the field `K^{p^n}` of the `p ^ n`-th powers.
+* `Singularity.T3InseparableBase.towerField p x n`: the field `E_n = K^{p^n}(x)` of the tower of `K` for `x`.
 
 ## Main results
 
@@ -25,6 +27,9 @@ Let `K` be a field of characteristic `p` with `[K : K^p] = p ^ (m + 1)`, and let
 * `Singularity.T3InseparableBase.exists_admissible_of_finrank_eq`: Proposition 7.4.23, part 1 (Proposition 6.9.13). Let `K^p ⊆ F ⊆ K` with `[K : F] = p`. Then there is `z ∈ F ^ m` with free values such that `F = K^p(z)`, and `z` is admissible with each `t ∈ K ∖ F`.
 * `Singularity.T3InseparableBase.closure_algebraMap_union_eq`: the same field is `k(z).K^p` for a perfect field `k` of constants.
 * `Singularity.T3InseparableBase.exists_isAdmissibleWith`: Proposition 7.4.23, part 2. Each field with `[K : K^p] = p ^ (m + 1)` and a valuation of rational rank `m` has an admissible family.
+* `Singularity.T3InseparableBase.closure_map_frobenius_union_eq`: Lemma 7.4.21, part 1, the equality `E_n^p(x) = E_{n+1}`.
+* `Singularity.T3InseparableBase.relfinrank_towerField`: Lemma 7.4.21, the degrees `[E_{n+1} : E_n^p] = p ^ m` and `[E_n : E_{n+1}] = p`, for `K = K^p(x, t)` with `[K : K^p] = p ^ (m + 1)`.
+* `Singularity.T3InseparableBase.towerField_link`: Lemma 7.4.21 (Lemma 6.9.11) for an admissible family `z` with `t`. The degrees of the link, `t ^ p ^ n ∉ E_{n+1}`, `E_n = E_{n+1}(t ^ p ^ n)` and `E_n = E_n^p(z, t ^ p ^ n)`.
 
 ## The proof
 
@@ -34,17 +39,20 @@ The choice of `w` uses the values. Let `N` be the span over `ℤ` of the values 
 
 For `t ∉ F` the degree `[L(z, t) : L]` is `p ^ (m + 1) = [K : L]`. So `(z, t)` is `p`-independent and generates `K` over `L`, that is, it is a `p`-basis. For part 2, take a `p`-basis `C` of `K` and one `ζ ∈ C`, and put `F = L(C ∖ {ζ})`. Then `[K : F] = p`, and part 1 applies.
 
+For Lemma 7.4.21, let `K = K^p(x, t)` and `[K : K^p] = p ^ (m + 1)`. The map `a ↦ a ^ p ^ n` carries `K^p` onto `K^{p^{n+1}}`, so `[K^{p^n} : K^{p^{n+1}}] = [K : K^p]` and `[K : K^{p^{n+1}}] = p ^ ((m + 1) (n + 1))`. Put `P = E_n^p`. The chain `K^{p^{n+1}} ⊆ P ⊆ E_{n+1} ⊆ E_n ⊆ K` has steps that adjoin `m` elements with `p ^ n`-th power in the field below, `m` elements with `p`-th power in it, the element `t ^ p ^ n`, and the element `t`. So the degrees are at most `p ^ (n m)`, `p ^ m`, `p` and `p ^ n`. Their product is the full degree, so each bound is an equality.
+
 ## The scope
 
 * The handbook states Proposition 7.4.23 for a field `F'` in the Setting (Definition 7.1.1). Here the hypotheses are only the two facts that the proof uses: `[K : K^p] = p ^ (m + 1)`, which is fact (F3) in the Setting, and the rational rank `m` of the valuation. The function field, the residue field and the rank one do not enter.
-* The fields `E_j` of the tower are not defined in this file. In the notation of Section 7.4, the field `F = K^p(z)` is the field `E_1` of the tower of `K` for `z`, and `K` is `E_0`.
-* The other results of Section 7.4 on the base change (Lemma 7.4.12 to Proposition 7.4.22, Example 7.4.24 and Proposition 7.4.25) are not proved in this file.
+* In the notation of Section 7.4, the field `F = K^p(z)` of Proposition 7.4.23 is the field `E_1` of the tower of `K` for `z`, and `K` is `E_0`. The handbook index `j` of Lemma 7.4.21 is `n + 1` here.
+* Lemma 7.4.21 is proved for an admissible family, that is for `K = K^p(x, t)`, as in part 2. The handbook proves part 1 for each separable extension `F | K` through fact (F3) for curves and Lemma 7.4.12, part 5. These are not proved in this file. The `p`-basis claim of part 2 is stated by its two halves, the degree `[E_n : E_n^p] = p ^ (m + 1)` and the generators `E_n = E_n^p(x, t ^ p ^ n)` (Lemma 7.2.2, part 3).
+* The other results of Section 7.4 on the base change (Lemma 7.4.12 to Proposition 7.4.20, Proposition 7.4.22, Example 7.4.24 and Proposition 7.4.25) are not proved in this file.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it, and it does not prove a part of a proof of it.
 
 ## References
 
-* The handbook, Volume 9, Section 7.4: the definition of an admissible family before Lemma 7.4.21, Proposition 7.4.23 (Proposition 6.9.13), and the facts (R1) and (F3).
-* The handbook, Volume 9, Section 6.9: Proposition 6.9.13.
+* The handbook, Volume 9, Section 7.4: the fields `E_n` before Lemma 7.4.12, the definition of an admissible family before Lemma 7.4.21, Lemma 7.4.21 (Lemma 6.9.11), Proposition 7.4.23 (Proposition 6.9.13), and the facts (R1) and (F3).
+* The handbook, Volume 9, Section 6.9: Lemma 6.9.11 and Proposition 6.9.13.
 * The handbook, Volume 9, Lemma 7.2.2, part 3, and Volume 1, Lemma 6.2.2 (the `p`-bases).
 -/
 
@@ -460,6 +468,433 @@ theorem exists_isAdmissibleWith {m : ℕ} (hK : pDegree K p = p ^ (m + 1))
   exact ⟨z, t, hadm t ht⟩
 
 end Link
+
+/-! ### The tower of `K` for `x` -/
+
+section Tower
+
+open Polynomial
+
+variable {K : Type*} [Field K] {p : ℕ} [hp : Fact p.Prime] [CharP K p]
+
+variable (p) in
+/-- **The field `K^{p^n}`.** The field of the `p ^ n`-th powers of the elements of `K`. It is the image of the map `a ↦ a ^ p ^ n`. -/
+def powField (n : ℕ) : Subfield K :=
+  (iterateFrobenius K p n).fieldRange
+
+/-- The elements of `K^{p^n}` are the `p ^ n`-th powers. -/
+theorem mem_powField {n : ℕ} {a : K} : a ∈ powField p n ↔ ∃ b : K, b ^ p ^ n = a :=
+  RingHom.mem_fieldRange
+
+/-- Each `p ^ n`-th power lies in `K^{p^n}`. -/
+theorem pow_mem_powField (n : ℕ) (b : K) : b ^ p ^ n ∈ powField p n :=
+  mem_powField.2 ⟨b, rfl⟩
+
+/-- The field `K^{p^0}` is `K`. -/
+theorem powField_zero : powField (K := K) p 0 = ⊤ :=
+  eq_top_iff.2 fun a _ => mem_powField.2 ⟨a, by rw [pow_zero, pow_one]⟩
+
+/-- The fields `K^{p^n}` decrease. -/
+theorem powField_succ_le (n : ℕ) : powField (K := K) p (n + 1) ≤ powField p n := by
+  intro a ha
+  obtain ⟨b, rfl⟩ := mem_powField.1 ha
+  exact mem_powField.2 ⟨b ^ p, by rw [← pow_mul, ← pow_succ']⟩
+
+/-- The elements of `K^p` are the `p`-th powers. -/
+theorem mem_pthPowers_iff {a : K} : a ∈ pthPowers K p ↔ ∃ b : K, b ^ p = a := by
+  rw [← SetLike.mem_coe, coe_pthPowers_eq_range]
+  exact Set.mem_range
+
+/-- The `p ^ n`-th power of an element of `K^p` lies in `K^{p^{n+1}}`. -/
+theorem pow_mem_powField_of_mem_pthPowers (n : ℕ) {c : K} (hc : c ∈ pthPowers K p) :
+    c ^ p ^ n ∈ powField p (n + 1) := by
+  obtain ⟨d, rfl⟩ := mem_pthPowers_iff.1 hc
+  exact mem_powField.2 ⟨d, by rw [← pow_mul, ← pow_succ']⟩
+
+/-- The map `a ↦ a ^ p ^ n` carries `K^p` onto `K^{p^{n+1}}`. -/
+theorem map_pthPowers (n : ℕ) :
+    (pthPowers K p).map (iterateFrobenius K p n) = powField p (n + 1) := by
+  ext a
+  rw [Subfield.mem_map, mem_powField]
+  constructor
+  · rintro ⟨c, hc, rfl⟩
+    obtain ⟨d, rfl⟩ := mem_pthPowers_iff.1 hc
+    exact ⟨d, by rw [iterateFrobenius_def, ← pow_mul, ← pow_succ']⟩
+  · rintro ⟨d, rfl⟩
+    exact ⟨d ^ p, pow_mem_pthPowers p d, by rw [iterateFrobenius_def, ← pow_mul, ← pow_succ']⟩
+
+/-- **The degree of one step of the powers.** The degree `[K^{p^n} : K^{p^{n+1}}]` is the `p`-degree `[K : K^p]`. The map `a ↦ a ^ p ^ n` is an isomorphism from `K` onto `K^{p^n}` that carries `K^p` onto `K^{p^{n+1}}`. -/
+theorem relfinrank_powField_succ (n : ℕ) :
+    (powField (K := K) p (n + 1)).relfinrank (powField p n) = pDegree K p := by
+  rw [← map_pthPowers, powField, RingHom.fieldRange_eq_map, Subfield.relfinrank_map_map,
+    Subfield.relfinrank_top_right]
+  rfl
+
+/-- **The degree `[K : K^{p^n}]`.** It is `[K : K^p] ^ n`. -/
+theorem relfinrank_powField_top (n : ℕ) :
+    (powField (K := K) p n).relfinrank ⊤ = pDegree K p ^ n := by
+  induction n with
+  | zero => rw [powField_zero, Subfield.relfinrank_self, pow_zero]
+  | succ n ih =>
+    rw [← Subfield.relfinrank_mul_relfinrank (powField_succ_le n) le_top, relfinrank_powField_succ,
+      ih, pow_succ']
+
+/-- **A field that contains `K^{p^{n+1}}` contains `K^{p^n}`.** Let `K = K^p(S)`. If a subfield `T` contains `K^{p^{n+1}}` and the `p ^ n`-th powers of the elements of `S`, then `T` contains `K^{p^n}`. The map `a ↦ a ^ p ^ n` carries `K = K^p(S)` onto `K^{p^n}`. -/
+theorem powField_le_of_closure_eq_top {S : Set K}
+    (hS : Subfield.closure ((pthPowers K p : Set K) ∪ S) = ⊤) (n : ℕ) {T : Subfield K}
+    (hT : powField p (n + 1) ≤ T) (hST : ∀ s ∈ S, s ^ p ^ n ∈ T) : powField p n ≤ T := by
+  intro a ha
+  obtain ⟨b, rfl⟩ := mem_powField.1 ha
+  have hb : b ∈ Subfield.closure ((pthPowers K p : Set K) ∪ S) := hS ▸ Subfield.mem_top b
+  have h1 : iterateFrobenius K p n b ∈
+      (Subfield.closure ((pthPowers K p : Set K) ∪ S)).map (iterateFrobenius K p n) :=
+    Subfield.mem_map.2 ⟨b, hb, rfl⟩
+  rw [RingHom.map_field_closure] at h1
+  refine Subfield.closure_le.2 ?_ h1
+  rintro _ ⟨c, hc | hc, rfl⟩
+  · exact hT (pow_mem_powField_of_mem_pthPowers n hc)
+  · exact hST c hc
+
+/-- **The generators stay generators over `K^{p^n}`.** If `K = K^p(S)`, then `K = K^{p^n}(S)` for each `n`. -/
+theorem closure_powField_union_eq_top {S : Set K}
+    (hS : Subfield.closure ((pthPowers K p : Set K) ∪ S) = ⊤) (n : ℕ) :
+    Subfield.closure (((powField p n : Subfield K) : Set K) ∪ S) = ⊤ := by
+  induction n with
+  | zero =>
+    rw [powField_zero]
+    exact eq_top_iff.2 fun a _ => Subfield.subset_closure (Or.inl (Subfield.mem_top a))
+  | succ n ih =>
+    rw [eq_top_iff, ← ih]
+    refine Subfield.closure_le.2 (Set.union_subset ?_ (Set.subset_union_right.trans Subfield.subset_closure))
+    exact powField_le_of_closure_eq_top hS n
+      (T := Subfield.closure (((powField p (n + 1) : Subfield K) : Set K) ∪ S))
+      (fun a ha => Subfield.subset_closure (Or.inl ha)) fun s hs =>
+        pow_mem (show s ∈ Subfield.closure (((powField p (n + 1) : Subfield K) : Set K) ∪ S) from
+          Subfield.subset_closure (Or.inr hs)) _
+
+/-! ### Degrees of simple steps -/
+
+/-- **A root of an element has a small degree.** Let `A` be a subfield of `K`, let `q > 0`, and let `s ^ q ∈ A`. Then `[A(s) : A] ≤ q`. -/
+theorem relfinrank_closure_insert_le {A : Subfield K} {s : K} {q : ℕ} (hq : 0 < q)
+    (hs : s ^ q ∈ A) : A.relfinrank (Subfield.closure (insert s (A : Set K))) ≤ q := by
+  have hle : A ≤ Subfield.closure (insert s (A : Set K)) :=
+    fun a ha => Subfield.subset_closure (Set.mem_insert_of_mem _ ha)
+  rw [Subfield.relfinrank_eq_finrank_of_le hle]
+  have hr : Set.range (algebraMap A K) = (A : Set K) := by
+    ext a
+    exact ⟨fun ⟨b, hb⟩ => hb ▸ b.2, fun ha => ⟨⟨a, ha⟩, rfl⟩⟩
+  have heq : Subfield.extendScalars hle = IntermediateField.adjoin A {s} := by
+    apply IntermediateField.toSubfield_injective
+    rw [Subfield.extendScalars_toSubfield, IntermediateField.adjoin_toSubfield, hr,
+      Set.union_singleton]
+  rw [heq]
+  have hP : aeval s (X ^ q - C (⟨s ^ q, hs⟩ : A)) = 0 := by
+    rw [map_sub, map_pow, aeval_X, aeval_C]
+    exact sub_eq_zero.2 rfl
+  have hint : IsIntegral A s := ⟨X ^ q - C ⟨s ^ q, hs⟩, monic_X_pow_sub_C _ hq.ne', by
+    rw [← aeval_def]; exact hP⟩
+  rw [IntermediateField.adjoin.finrank hint]
+  calc (minpoly A s).natDegree ≤ (X ^ q - C (⟨s ^ q, hs⟩ : A)).natDegree :=
+        natDegree_le_of_dvd (minpoly.dvd A s hP) (X_pow_sub_C_ne_zero hq _)
+    _ = q := natDegree_X_pow_sub_C
+
+/-- **Roots of elements give a small degree.** Let `A` be a subfield of `K`, let `q > 0`, and let `S` be a finite set with `s ^ q ∈ A` for each `s ∈ S`. Then `[A(S) : A] ≤ q ^ |S|`. -/
+theorem relfinrank_closure_union_le {A : Subfield K} {q : ℕ} (hq : 0 < q) (S : Finset K)
+    (hS : ∀ s ∈ S, s ^ q ∈ A) :
+    A.relfinrank (Subfield.closure ((A : Set K) ∪ S)) ≤ q ^ S.card := by
+  classical
+  induction S using Finset.induction_on with
+  | empty =>
+    rw [Finset.coe_empty, Set.union_empty, Subfield.closure_eq, Subfield.relfinrank_self,
+      Finset.card_empty, pow_zero]
+  | insert s S hsS ih =>
+    set B := Subfield.closure ((A : Set K) ∪ S) with hB
+    have hAB : A ≤ B := fun a ha => Subfield.subset_closure (Or.inl ha)
+    have hBC : Subfield.closure ((A : Set K) ∪ ((insert s S : Finset K) : Set K)) =
+        Subfield.closure (insert s (B : Set K)) := by
+      rw [Finset.coe_insert]
+      refine le_antisymm (Subfield.closure_le.2 ?_) (Subfield.closure_le.2 ?_)
+      · rintro a (ha | rfl | ha)
+        · exact Subfield.subset_closure (Set.mem_insert_of_mem _ (hAB ha))
+        · exact Subfield.subset_closure (Set.mem_insert _ _)
+        · exact Subfield.subset_closure
+            (Set.mem_insert_of_mem _ (Subfield.subset_closure (Or.inr ha)))
+      · rintro a (rfl | ha)
+        · exact Subfield.subset_closure (Or.inr (Set.mem_insert _ _))
+        · exact Subfield.closure_mono
+            (Set.union_subset_union_right _ (Set.subset_insert _ _)) ha
+    have hle : B ≤ Subfield.closure (insert s (B : Set K)) :=
+      fun a ha => Subfield.subset_closure (Set.mem_insert_of_mem _ ha)
+    rw [hBC, ← Subfield.relfinrank_mul_relfinrank hAB hle, Finset.card_insert_of_notMem hsS,
+      pow_succ]
+    exact Nat.mul_le_mul (ih fun s' h => hS s' (Finset.mem_insert_of_mem h))
+      (relfinrank_closure_insert_le hq (hAB (hS s (Finset.mem_insert_self s S))))
+
+/-- If `a ≤ A`, `b ≤ B` and `a b = A B > 0`, then `a = A` and `b = B`. -/
+theorem eq_and_eq_of_mul_eq {a b A B : ℕ} (ha : a ≤ A) (hb : b ≤ B) (h : a * b = A * B)
+    (hpos : 0 < A * B) : a = A ∧ b = B := by
+  have ha0 : 0 < a := by
+    rcases Nat.eq_zero_or_pos a with h0 | h0
+    · rw [h0, zero_mul] at h; omega
+    · exact h0
+  have hb0 : 0 < b := by
+    rcases Nat.eq_zero_or_pos b with h0 | h0
+    · rw [h0, mul_zero] at h; omega
+    · exact h0
+  constructor
+  · by_contra hne
+    have hlt : a < A := lt_of_le_of_ne ha hne
+    nlinarith
+  · by_contra hne
+    have hlt : b < B := lt_of_le_of_ne hb hne
+    nlinarith
+
+/-! ### The links of the tower -/
+
+variable (p) in
+/-- **The field `E_n` of the tower** (Volume 9, Section 7.4 of the handbook, before Lemma 7.4.12). For `x ∈ K ^ m` and `n ≥ 0`, the field `E_n = K^{p^n}(x)` that `K^{p^n}` and `x` generate. Here `E_0 = K`, and the fields decrease. -/
+def towerField {m : ℕ} (x : Fin m → K) (n : ℕ) : Subfield K :=
+  Subfield.closure (((powField p n : Subfield K) : Set K) ∪ Set.range x)
+
+variable {m : ℕ} {x : Fin m → K}
+
+/-- The field `E_0` is `K`. -/
+theorem towerField_zero : towerField p x 0 = ⊤ := by
+  rw [towerField, powField_zero]
+  exact eq_top_iff.2 fun a _ => Subfield.subset_closure (Or.inl (Subfield.mem_top a))
+
+/-- The field `K^{p^n}` lies in `E_n`. -/
+theorem powField_le_towerField (n : ℕ) : powField p n ≤ towerField p x n :=
+  fun _ ha => Subfield.subset_closure (Or.inl ha)
+
+/-- The elements `x_i` lie in `E_n`. -/
+theorem mem_towerField (n : ℕ) (i : Fin m) : x i ∈ towerField p x n :=
+  Subfield.subset_closure (Or.inr ⟨i, rfl⟩)
+
+/-- The fields `E_n` decrease: `E_{n+1} ⊆ E_n`. -/
+theorem towerField_succ_le (n : ℕ) : towerField p x (n + 1) ≤ towerField p x n :=
+  Subfield.closure_mono (Set.union_subset_union_left _ (powField_succ_le n))
+
+/-- **`E_n^p(x) = E_{n+1}`** (Volume 9, Lemma 7.4.21, part 1, of the handbook, the first equality). The field that the `p`-th powers of `E_n` and `x` generate is `E_{n+1}`. Here `E_n^p` is the image of `E_n` under the Frobenius map. -/
+theorem closure_map_frobenius_union_eq (n : ℕ) :
+    Subfield.closure (((towerField p x n).map (frobenius K p) : Set K) ∪ Set.range x) =
+      towerField p x (n + 1) := by
+  have hmap : (towerField p x n).map (frobenius K p) ≤ towerField p x (n + 1) := by
+    rw [towerField, RingHom.map_field_closure]
+    refine Subfield.closure_le.2 ?_
+    rintro _ ⟨a, ha | ⟨i, rfl⟩, rfl⟩
+    · obtain ⟨b, rfl⟩ := mem_powField.1 ha
+      rw [frobenius_def, ← pow_mul, ← pow_succ]
+      exact powField_le_towerField _ (pow_mem_powField _ b)
+    · rw [frobenius_def]
+      exact pow_mem (mem_towerField _ i) _
+  refine le_antisymm (Subfield.closure_le.2 (Set.union_subset hmap ?_)) (Subfield.closure_le.2 ?_)
+  · rintro _ ⟨i, rfl⟩
+    exact mem_towerField _ i
+  · rintro a (ha | ha)
+    · obtain ⟨b, rfl⟩ := mem_powField.1 ha
+      refine Subfield.subset_closure (Or.inl (Subfield.mem_map.2 ⟨b ^ p ^ n,
+        powField_le_towerField _ (pow_mem_powField n b), ?_⟩))
+      rw [frobenius_def, ← pow_mul, ← pow_succ]
+    · exact Subfield.subset_closure (Or.inr ha)
+
+variable {t : K}
+
+/-- **`E_n = E_{n+1}(t^{p^n})`** (Volume 9, Lemma 7.4.21, part 2, of the handbook, the generators). Let `K = K^p(x, t)`. Then `E_n` is the field that `E_{n+1}` and `t ^ p ^ n` generate. -/
+theorem towerField_eq_closure_insert
+    (hgen : Subfield.closure ((pthPowers K p : Set K) ∪ insert t (Set.range x)) = ⊤) (n : ℕ) :
+    towerField p x n = Subfield.closure (insert (t ^ p ^ n) (towerField p x (n + 1) : Set K)) := by
+  refine le_antisymm (Subfield.closure_le.2 (Set.union_subset ?_ ?_)) (Subfield.closure_le.2 ?_)
+  · refine powField_le_of_closure_eq_top hgen n
+      (fun a ha => Subfield.subset_closure (Set.mem_insert_of_mem _ (powField_le_towerField _ ha)))
+      ?_
+    rintro s (rfl | ⟨i, rfl⟩)
+    · exact Subfield.subset_closure (Set.mem_insert _ _)
+    · exact pow_mem (Subfield.subset_closure (Set.mem_insert_of_mem _ (mem_towerField _ i))) _
+  · rintro _ ⟨i, rfl⟩
+    exact Subfield.subset_closure (Set.mem_insert_of_mem _ (mem_towerField _ i))
+  · rintro a (rfl | ha)
+    · exact powField_le_towerField _ (pow_mem_powField n t)
+    · exact towerField_succ_le n ha
+
+/-- **The degrees of one link** (Volume 9, Lemma 7.4.21 of the handbook, the degrees). Let `K = K^p(x, t)` with `[K : K^p] = p ^ (m + 1)`, and let `n ≥ 0`. Put `P = E_n^p`, the image of `E_n` under the Frobenius map. Then `[E_{n+1} : P] = p ^ m` and `[E_n : E_{n+1}] = p`. -/
+theorem relfinrank_towerField
+    (hgen : Subfield.closure ((pthPowers K p : Set K) ∪ insert t (Set.range x)) = ⊤)
+    (hK : pDegree K p = p ^ (m + 1)) (n : ℕ) :
+    ((towerField p x n).map (frobenius K p)).relfinrank (towerField p x (n + 1)) = p ^ m ∧
+      (towerField p x (n + 1)).relfinrank (towerField p x n) = p := by
+  classical
+  set L := powField (K := K) p (n + 1) with hL
+  set P := (towerField p x n).map (frobenius K p) with hP
+  set E1 := towerField p x (n + 1) with hE1
+  set E0 := towerField p x n with hE0
+  have hp0 : 0 < p := hp.out.pos
+  -- The field `P` is `L(x^p)`.
+  set S1 : Finset K := Finset.univ.image fun i => x i ^ p
+  set S2 : Finset K := Finset.univ.image x
+  have hLP : L ≤ P := by
+    intro a ha
+    obtain ⟨b, rfl⟩ := mem_powField.1 ha
+    refine Subfield.mem_map.2 ⟨b ^ p ^ n, powField_le_towerField _ (pow_mem_powField n b), ?_⟩
+    rw [frobenius_def, ← pow_mul, ← pow_succ]
+  have hP_eq : P = Subfield.closure ((L : Set K) ∪ S1) := by
+    refine le_antisymm ?_ (Subfield.closure_le.2 (Set.union_subset hLP ?_))
+    · rw [hP, hE0, towerField, RingHom.map_field_closure]
+      refine Subfield.closure_le.2 ?_
+      rintro _ ⟨a, ha | ⟨i, rfl⟩, rfl⟩
+      · obtain ⟨b, rfl⟩ := mem_powField.1 ha
+        refine Subfield.subset_closure (Or.inl ?_)
+        rw [frobenius_def, ← pow_mul, ← pow_succ]
+        exact pow_mem_powField _ b
+      · refine Subfield.subset_closure (Or.inr ?_)
+        rw [frobenius_def]
+        simp [S1]
+    · intro a ha
+      simp only [S1, Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at ha
+      obtain ⟨i, rfl⟩ := ha
+      exact Subfield.mem_map.2 ⟨x i, mem_towerField _ i, frobenius_def _ _⟩
+  have hPE1 : P ≤ E1 := by
+    rw [hP_eq]
+    refine Subfield.closure_le.2 (Set.union_subset (powField_le_towerField _) ?_)
+    intro a ha
+    simp only [S1, Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at ha
+    obtain ⟨i, rfl⟩ := ha
+    exact pow_mem (mem_towerField _ i) _
+  have hE1_eq : E1 = Subfield.closure ((P : Set K) ∪ S2) := by
+    refine le_antisymm (Subfield.closure_le.2 (Set.union_subset ?_ ?_))
+      (Subfield.closure_le.2 (Set.union_subset hPE1 ?_))
+    · exact fun a ha => Subfield.subset_closure (Or.inl (hLP ha))
+    · rintro _ ⟨i, rfl⟩
+      exact Subfield.subset_closure (Or.inr (by simp [S2]))
+    · intro a ha
+      simp only [S2, Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at ha
+      obtain ⟨i, rfl⟩ := ha
+      exact mem_towerField _ i
+  have hE1E0 : E1 ≤ E0 := towerField_succ_le n
+  have hE0_eq : E0 = Subfield.closure (insert (t ^ p ^ n) (E1 : Set K)) :=
+    towerField_eq_closure_insert hgen n
+  have htop : (⊤ : Subfield K) = Subfield.closure (insert t (E0 : Set K)) := by
+    rw [eq_comm, eq_top_iff, ← closure_powField_union_eq_top hgen n]
+    refine Subfield.closure_le.2 (Set.union_subset ?_ ?_)
+    · exact fun a ha => Subfield.subset_closure (Set.mem_insert_of_mem _ (powField_le_towerField _ ha))
+    · rintro _ (rfl | ⟨i, rfl⟩)
+      · exact Subfield.subset_closure (Set.mem_insert _ _)
+      · exact Subfield.subset_closure (Set.mem_insert_of_mem _ (mem_towerField _ i))
+  -- The four bounds.
+  have h1 : L.relfinrank P ≤ (p ^ n) ^ m := by
+    rw [hP_eq]
+    refine (relfinrank_closure_union_le (pow_pos hp0 n) S1 ?_).trans
+      (Nat.pow_le_pow_right (pow_pos hp0 n) ((Finset.card_image_le).trans (by simp)))
+    intro s hs
+    simp only [S1, Finset.mem_image, Finset.mem_univ, true_and] at hs
+    obtain ⟨i, rfl⟩ := hs
+    rw [← pow_mul, ← pow_succ']
+    exact pow_mem_powField _ _
+  have h2 : P.relfinrank E1 ≤ p ^ m := by
+    rw [hE1_eq]
+    refine (relfinrank_closure_union_le hp0 S2 ?_).trans
+      (Nat.pow_le_pow_right hp0 ((Finset.card_image_le).trans (by simp)))
+    intro s hs
+    simp only [S2, Finset.mem_image, Finset.mem_univ, true_and] at hs
+    obtain ⟨i, rfl⟩ := hs
+    rw [hP_eq]
+    exact Subfield.subset_closure (Or.inr (by simp [S1]))
+  have h3 : E1.relfinrank E0 ≤ p := by
+    rw [hE0_eq]
+    refine relfinrank_closure_insert_le hp0 ?_
+    rw [← pow_mul, ← pow_succ]
+    exact powField_le_towerField _ (pow_mem_powField _ t)
+  have h4 : E0.relfinrank ⊤ ≤ p ^ n := by
+    rw [htop]
+    exact relfinrank_closure_insert_le (pow_pos hp0 n) (powField_le_towerField _ (pow_mem_powField n t))
+  have htot : L.relfinrank P * P.relfinrank E1 * E1.relfinrank E0 * E0.relfinrank ⊤ =
+      (p ^ n) ^ m * p ^ m * p * p ^ n := by
+    rw [Subfield.relfinrank_mul_relfinrank hLP hPE1, Subfield.relfinrank_mul_relfinrank
+      (hLP.trans hPE1) hE1E0, Subfield.relfinrank_mul_relfinrank ((hLP.trans hPE1).trans hE1E0)
+      le_top, hL, relfinrank_powField_top, hK]
+    ring
+  have hpos : 0 < (p ^ n) ^ m * p ^ m * p * p ^ n := by positivity
+  obtain ⟨h123, -⟩ := eq_and_eq_of_mul_eq (Nat.mul_le_mul (Nat.mul_le_mul h1 h2) h3) h4 htot hpos
+  obtain ⟨h12, h3'⟩ := eq_and_eq_of_mul_eq (Nat.mul_le_mul h1 h2) h3 h123
+    (by positivity)
+  obtain ⟨-, h2'⟩ := eq_and_eq_of_mul_eq h1 h2 h12 (by positivity)
+  exact ⟨h2', h3'⟩
+
+/-- **The generators of an admissible family** (Volume 9, Section 7.4 of the handbook, after Lemma 7.4.21). If `z` is admissible with `t`, then `K = K^p(z, t)`. -/
+theorem closure_pthPowers_union_eq_top {V : ValuationSubring K} {z : Fin m → K}
+    (h : IsAdmissibleWith V p z t) :
+    Subfield.closure ((pthPowers K p : Set K) ∪ insert t (Set.range z)) = ⊤ := by
+  classical
+  have h2 := h.2.2.2.2
+  rw [span_pMonomial_eq, ← adjoin_toSubalgebra_pSubring] at h2
+  have htop : adjoin (pSubring (K := K) (⊥ : Subfield K) p)
+      ((insert t (Finset.univ.image z) : Finset K) : Set K) = ⊤ := by
+    apply IntermediateField.toSubalgebra_injective
+    rw [IntermediateField.top_toSubalgebra]
+    exact eq_top_iff.2 fun a _ => h2 Submodule.mem_top
+  have h3 := congrArg IntermediateField.toSubfield htop
+  rw [adjoin_toSubfield, range_algebraMap_pSubring, IntermediateField.top_toSubfield] at h3
+  simpa only [Finset.coe_insert, Finset.coe_image, Finset.coe_univ, Set.image_univ] using h3
+
+/-- **The `p`-degree of a field with an admissible family.** If `z ∈ K ^ m` is admissible with `t`, then `[K : K^p] = p ^ (m + 1)`. -/
+theorem pDegree_eq_of_isAdmissibleWith {V : ValuationSubring K} {z : Fin m → K}
+    (h : IsAdmissibleWith V p z t) : pDegree K p = p ^ (m + 1) := by
+  classical
+  have hinj := h.2.2.1
+  have ht : t ∉ Finset.univ.image z := by
+    simp only [Finset.mem_image, Finset.mem_univ, true_and, not_exists]
+    intro i hi
+    have h0 : (Fin.cons t z : Fin (m + 1) → K) 0 = (Fin.cons t z : Fin (m + 1) → K) i.succ := by
+      rw [Fin.cons_zero, Fin.cons_succ, hi]
+    exact Fin.succ_ne_zero i (hinj h0).symm
+  have hz : Function.Injective z := fun a b hab =>
+    Fin.succ_injective _ (hinj (by simpa using hab))
+  rw [pDegree_eq_of_isPBasis h.2.2.2, Finset.card_insert_of_notMem ht,
+    Finset.card_image_of_injective _ hz, Finset.card_univ, Fintype.card_fin]
+
+/-- **The links of the tower** (Volume 9, Lemma 7.4.21 of the handbook, the degrees of part 1 and part 2 [Lemma 6.9.11]). Let `z ∈ K ^ m` be admissible with `t`, let `n ≥ 0`, and let `P = E_n^p` be the image of `E_n` under the Frobenius map. Then:
+
+* `[E_{n+1} : P] = p ^ m`, `[E_n : E_{n+1}] = p` and `[E_n : P] = p ^ (m + 1)`;
+* `t ^ p ^ n ∉ E_{n+1}` and `E_n = E_{n+1}(t ^ p ^ n)`;
+* `E_n = P(z, t ^ p ^ n)`.
+
+The last two claims and `[E_n : P] = p ^ (m + 1)` together say that `(z, t ^ p ^ n)` is a `p`-basis of `E_n` (Volume 9, Lemma 7.2.2, part 3, of the handbook). Here the handbook index `j` is `n + 1`. -/
+theorem towerField_link {V : ValuationSubring K} {z : Fin m → K}
+    (h : IsAdmissibleWith V p z t) (n : ℕ) :
+    ((towerField p z n).map (frobenius K p)).relfinrank (towerField p z (n + 1)) = p ^ m ∧
+      (towerField p z (n + 1)).relfinrank (towerField p z n) = p ∧
+      ((towerField p z n).map (frobenius K p)).relfinrank (towerField p z n) = p ^ (m + 1) ∧
+      t ^ p ^ n ∉ towerField p z (n + 1) ∧
+      towerField p z n =
+        Subfield.closure (insert (t ^ p ^ n) (towerField p z (n + 1) : Set K)) ∧
+      towerField p z n = Subfield.closure
+        (((towerField p z n).map (frobenius K p) : Set K) ∪ insert (t ^ p ^ n) (Set.range z)) := by
+  have hgen := closure_pthPowers_union_eq_top h
+  obtain ⟨h1, h2⟩ := relfinrank_towerField hgen (pDegree_eq_of_isAdmissibleWith h) n
+  have hE0 := towerField_eq_closure_insert hgen n
+  have hE1 := (closure_map_frobenius_union_eq (p := p) (x := z) n).symm
+  have hPE1 : (towerField p z n).map (frobenius K p) ≤ towerField p z (n + 1) := by
+    rw [hE1]
+    exact fun a ha => Subfield.subset_closure (Or.inl ha)
+  refine ⟨h1, h2, ?_, ?_, hE0, ?_⟩
+  · rw [← Subfield.relfinrank_mul_relfinrank hPE1 (towerField_succ_le n), h1, h2, pow_succ]
+  · intro hmem
+    have heq : towerField p z n = towerField p z (n + 1) := by
+      rw [hE0, Set.insert_eq_of_mem hmem, Subfield.closure_eq]
+    rw [heq, Subfield.relfinrank_self] at h2
+    exact hp.out.one_lt.ne h2
+  · refine le_antisymm ?_ (Subfield.closure_le.2 (Set.union_subset
+      (hPE1.trans (towerField_succ_le n)) ?_))
+    · conv_lhs => rw [hE0]
+      refine Subfield.closure_le.2 (Set.insert_subset ?_ ?_)
+      · exact Subfield.subset_closure (Or.inr (Set.mem_insert _ _))
+      · rw [hE1]
+        exact Subfield.closure_mono (Set.union_subset_union_right _ (Set.subset_insert _ _))
+    · rintro _ (rfl | ⟨i, rfl⟩)
+      · exact powField_le_towerField _ (pow_mem_powField n t)
+      · exact mem_towerField _ i
+
+end Tower
 
 end T3InseparableBase
 
