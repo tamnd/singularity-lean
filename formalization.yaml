@@ -12188,12 +12188,12 @@ status:
       note: The data of Part T5-R of Target T5 of the milestone HR3. The values of x are independent, t1 is transcendental and immediate over k(x), t2 is transcendental over k(x, t1) with a finite distance, F is immediate over k(x, t1), and F = k(x, t1, t2).
     - name: Singularity.PropertyMCompleteFirstLevel
       kind: statement
-      status: known
-      note: Target T4 of the milestone HR3 with the conclusion M (Volume 9, Theorem 3.57.5 of the handbook), for t1 in F. This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean.
+      status: proved
+      note: Target T4 of the milestone HR3 with the conclusion M (Volume 9, Theorem 3.57.5 of the handbook), for t1 in F. This is a definition of a proposition, not an axiom. It is proved for each p by T4Final.propertyMCompleteFirstLevel_holds (issue #676). The handbook takes t1 in the completion of F. That form is box A4 of issue #676, and it is not proved here.
     - name: Singularity.LocalUniformizationCompleteFirstLevel
       kind: statement
-      status: known
-      note: Target T4 of the milestone HR3 with the conclusion local uniformization (Volume 9, Corollary 3.57.6 of the handbook), for t1 in F. This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean.
+      status: proved
+      note: Target T4 of the milestone HR3 with the conclusion local uniformization (Volume 9, Corollary 3.57.6 of the handbook), for t1 in F. This is a definition of a proposition, not an axiom. It is proved for each p by T4Final.localUniformizationCompleteFirstLevel_holds (issue #676). The handbook takes t1 in the completion of F. That form is box A4 of issue #676, and it is not proved here.
     - name: Singularity.T4Assembly.CompletionPrinciple
       kind: statement
       status: proved
@@ -12208,12 +12208,12 @@ status:
       note: 'Volume IX, Lemmas 3.57.3 and 3.57.4 of the handbook, for Target T4 (issue #676). Let the distance of t1 from k(x) be finite with the witness y0, and let v(z - t1) < v(y0). Then t1 is a limit of elements of k(x, z). A named statement. It is proved in Singularity.T4Perturbation.perturbationInClosure_holds.'
     - name: Singularity.T4Assembly.RationalFieldM
       kind: statement
-      status: open
-      note: 'Volume IX, Theorem 3.47.2 of the handbook, for Target T4 (issue #676). Let z be transcendental over k(x) with k(x, z) immediate over k(x). Then k(x, z) has the property M. A named statement. It is not proved.'
+      status: proved
+      note: 'Volume IX, Theorem 3.47.2 of the handbook, for Target T4 (issue #676). Let z be transcendental over k(x) with k(x, z) immediate over k(x). Then k(x, z) has the property M. A named statement. It is proved in Singularity.T4Final.rationalFieldM_holds, from T4RationalField.rationalFieldM_of_propertyM and T1PropertyM.propertyMDefectOneFinitelyGenerated_holds.'
     - name: Singularity.T4Assembly.HenselianRationalCompleteFirstLevel
       kind: statement
-      status: open
-      note: 'Volume IX, Theorem 3.57.5 of the handbook, the first part, for Target T4 (issue #676). In the setting of Target T4 there is a p-basis B of F such that F lies in the henselization of k(B) in an algebraically closed field over F. It follows from PerturbationInClosure by Singularity.T4HenselianRational.henselianRationalCompleteFirstLevel_of_perturbation. PerturbationInClosure is not proved, so the statement is open in Lean.'
+      status: proved
+      note: 'Volume IX, Theorem 3.57.5 of the handbook, the first part, for Target T4 (issue #676). In the setting of Target T4 there is a p-basis B of F such that F lies in the henselization of k(B) in an algebraically closed field over F. It follows from PerturbationInClosure by Singularity.T4HenselianRational.henselianRationalCompleteFirstLevel_of_perturbation. It is proved in Singularity.T4Final.henselianRationalCompleteFirstLevel_holds.'
     - name: Singularity.T4Assembly.completionPrinciple_of_purelyTranscendentalStep
       kind: theorem
       status: proved
@@ -12221,11 +12221,11 @@ status:
     - name: Singularity.T4Assembly.propertyMCompleteFirstLevel_of_hypotheses
       kind: theorem
       status: proved
-      note: 'Target T4 of the milestone S12 (issue #676), Volume IX, Theorem 3.57.5 and Corollary 3.57.6 of the handbook. The three named statements CompletionPrinciple, PerturbationInClosure and RationalFieldM give PropertyMCompleteFirstLevel p. CompletionPrinciple is proved in T4CompletionPrinciple. PerturbationInClosure and RationalFieldM are not proved, and Target T4 is not proved.'
+      note: 'Target T4 of the milestone S12 (issue #676), Volume IX, Theorem 3.57.5 and Corollary 3.57.6 of the handbook. The three named statements CompletionPrinciple, PerturbationInClosure and RationalFieldM give PropertyMCompleteFirstLevel p. The three named statements are proved in T4CompletionPrinciple, T4Perturbation and T4Final. Target T4 is proved in T4Final.propertyMCompleteFirstLevel_holds.'
     - name: Singularity.T4Assembly.localUniformizationCompleteFirstLevel_of_hypotheses
       kind: theorem
       status: proved
-      note: 'Target T4 of the milestone S12 (issue #676), Volume IX, Corollary 3.57.6 of the handbook. The three named statements give LocalUniformizationCompleteFirstLevel p, with Lemma 3.45.6 (hasLocalUniformization_of_hasPropertyM). Target T4 is not proved.'
+      note: 'Target T4 of the milestone S12 (issue #676), Volume IX, Corollary 3.57.6 of the handbook. The three named statements give LocalUniformizationCompleteFirstLevel p, with Lemma 3.45.6 (hasLocalUniformization_of_hasPropertyM). Target T4 is proved in T4Final.localUniformizationCompleteFirstLevel_holds.'
     - name: Singularity.IsState.mono
       kind: theorem
       status: proved
@@ -12257,7 +12257,7 @@ status:
     - name: Singularity.T4CompletionPrinciple.completionPrinciple_holds
       kind: theorem
       status: proved
-      note: 'Box C5 of issue #676, Volume IX, Theorem 3.45.12 of the handbook. The named statement T4Assembly.CompletionPrinciple p holds for each p. PerturbationInClosure and RationalFieldM are not proved, and Target T4 is not proved.'
+      note: 'Box C5 of issue #676, Volume IX, Theorem 3.45.12 of the handbook. The named statement T4Assembly.CompletionPrinciple p holds for each p. T4Final proves Target T4 with it.'
     - name: Singularity.T4PBasis.exists_dense_not_mem_adjoin
       kind: theorem
       status: proved
@@ -12309,7 +12309,7 @@ status:
     - name: Singularity.T4RationalField.rationalFieldM_of_propertyM
       kind: theorem
       status: proved
-      note: 'Bridge for box F2 of issue #676. The statement of Target T1 for the property M, for each r and p prime, gives RationalFieldM p. The statement of Target T1 for the property M is not proved here.'
+      note: 'Bridge for box F2 of issue #676. The statement of Target T1 for the property M, for each r and p prime, gives RationalFieldM p. The statement of Target T1 for the property M is not proved here. It is proved in T1PropertyM, and T4Final.rationalFieldM_holds uses it.'
     - name: Singularity.mem_of_isSeparable_of_forall_valuation_sub_lt
       kind: theorem
       status: proved
@@ -12325,19 +12325,19 @@ status:
     - name: Singularity.T4HenselianRational.henselianRationalCompleteFirstLevel_of_perturbation
       kind: theorem
       status: proved
-      note: 'Box A3 of issue #676, Volume IX, Theorem 3.57.5 of the handbook, the first part, with Step 3 of the proof. PerturbationInClosure p gives HenselianRationalCompleteFirstLevel p. PerturbationInClosure is not proved here.'
+      note: 'Box A3 of issue #676, Volume IX, Theorem 3.57.5 of the handbook, the first part, with Step 3 of the proof. PerturbationInClosure p gives HenselianRationalCompleteFirstLevel p. PerturbationInClosure is not proved here. It is proved in T4Perturbation, and T4Final.henselianRationalCompleteFirstLevel_holds uses it.'
     - name: Singularity.T4ClosureForm.IsCompleteOverFirstLevelIn
       kind: definition
       status: proved
       note: 'Box A4 of issue #676, Volume 9, Definition 8.1.1 of the handbook. The data of Target T4 in the closure form: t1 lies in a field Omega over F with a valuation ring W, the values of x are linearly independent over Q, k(x, t1) is immediate over k(x), F lies in the closure of k(x, t1) in Omega, and t1 lies in the closure of F in Omega.'
     - name: Singularity.T4ClosureForm.PropertyMCompleteFirstLevelClosure
       kind: statement
-      status: open
-      note: 'Box A4 of issue #676, Volume 9, Theorem 8.1.2, part 4, of the handbook. Target T4 in the closure form with the conclusion M. A named statement. It is equivalent to PropertyMCompleteFirstLevel, and it follows from T4Assembly.RationalFieldM. It is not proved without a hypothesis.'
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Theorem 8.1.2, part 4, of the handbook. Target T4 in the closure form with the conclusion M. A named statement. It is equivalent to PropertyMCompleteFirstLevel, and it follows from T4Assembly.RationalFieldM. It is proved in T4Final.propertyMCompleteFirstLevelClosure_holds.'
     - name: Singularity.T4ClosureForm.LocalUniformizationCompleteFirstLevelClosure
       kind: statement
-      status: open
-      note: 'Box A4 of issue #676, Volume 9, Theorem 8.1.2, part 4, of the handbook. Target T4 in the closure form with the conclusion local uniformization. A named statement. It is equivalent to LocalUniformizationCompleteFirstLevel, and it follows from T4Assembly.RationalFieldM. It is not proved without a hypothesis.'
+      status: proved
+      note: 'Box A4 of issue #676, Volume 9, Theorem 8.1.2, part 4, of the handbook. Target T4 in the closure form with the conclusion local uniformization. A named statement. It is equivalent to LocalUniformizationCompleteFirstLevel, and it follows from T4Assembly.RationalFieldM. It is proved in T4Final.localUniformizationCompleteFirstLevelClosure_holds.'
     - name: Singularity.T4ClosureForm.HenselianRationalCompleteFirstLevelClosure
       kind: statement
       status: proved
@@ -12414,6 +12414,46 @@ status:
       kind: theorem
       status: proved
       note: 'Box A4 of issue #676, Volume 9, Theorem 8.1.2, part 3, of the handbook. HenselianRationalCompleteFirstLevelClosure p holds.'
+    - name: Singularity.T4Final.rationalFieldM_holds
+      kind: theorem
+      status: proved
+      note: 'Box F2 of issue #676, Volume IX, Theorem 3.47.2 of the handbook. RationalFieldM p holds for each p. The proof is T4RationalField.rationalFieldM_of_propertyM with T1PropertyM.propertyMDefectOneFinitelyGenerated_holds.'
+    - name: Singularity.T4Final.hypotheses_holds
+      kind: theorem
+      status: proved
+      note: 'Issue #676. The three named statements of T4Assembly.T4Hypotheses p hold for each p: CompletionPrinciple, PerturbationInClosure and RationalFieldM.'
+    - name: Singularity.T4Final.propertyMCompleteFirstLevel_holds
+      kind: theorem
+      status: proved
+      note: 'Target T4 of the milestone S12, issue #676, box A1. Volume IX, Theorem 3.57.5 of the handbook. PropertyMCompleteFirstLevel p holds for each p, with no hypothesis. The statement takes t1 in F. The axioms are propext, Classical.choice and Quot.sound. A reader outside the project has not checked the result.'
+    - name: Singularity.T4Final.localUniformizationCompleteFirstLevel_holds
+      kind: theorem
+      status: proved
+      note: 'Target T4 of the milestone S12, issue #676, box A2. Volume IX, Corollary 3.57.6 of the handbook. LocalUniformizationCompleteFirstLevel p holds for each p, with no hypothesis. The statement takes t1 in F. The axioms are propext, Classical.choice and Quot.sound. A reader outside the project has not checked the result.'
+    - name: Singularity.T4Final.henselianRationalCompleteFirstLevel_holds
+      kind: theorem
+      status: proved
+      note: 'Target T4 of the milestone S12, issue #676, box A3. Volume IX, Theorem 3.57.5 of the handbook, the first part. HenselianRationalCompleteFirstLevel p holds for each p. The proof is T4HenselianRational.henselianRationalCompleteFirstLevel_of_perturbation with T4Perturbation.perturbationInClosure_holds.'
+    - name: Singularity.T4Final.propertyM_dimFour
+      kind: theorem
+      status: proved
+      note: 'Target T4 in dimension 4, issue #676, box A5. If trdeg_k F = 4 = m + s with m and s at least 1, and x and t1 satisfy the hypotheses of Target T4, then F has the property M. Local uniformization in characteristic p in dimension 4 in general is not proved.'
+    - name: Singularity.T4Final.localUniformization_dimFour
+      kind: theorem
+      status: proved
+      note: 'Target T4 in dimension 4, issue #676, box A5. In the setting of T4Final.propertyM_dimFour, V has local uniformization. Local uniformization in characteristic p in dimension 4 in general is not proved.'
+    - name: Singularity.T4Final.propertyMCompleteFirstLevelClosure_holds
+      kind: theorem
+      status: proved
+      note: 'Target T4 in the closure form, issue #676, box A4. Volume 9, Theorem 8.1.2 of the handbook. PropertyMCompleteFirstLevelClosure p holds for each p, with no hypothesis. The proof is T4ClosureForm.propertyMCompleteFirstLevelClosure_of_rationalFieldM with rationalFieldM_holds.'
+    - name: Singularity.T4Final.localUniformizationCompleteFirstLevelClosure_holds
+      kind: theorem
+      status: proved
+      note: 'Target T4 in the closure form, issue #676, box A4. Volume 9, Corollary 8.1.3 of the handbook. LocalUniformizationCompleteFirstLevelClosure p holds for each p, with no hypothesis.'
+    - name: Singularity.T4Final.henselianRationalCompleteFirstLevelClosure_holds
+      kind: theorem
+      status: proved
+      note: 'Target T4 in the closure form, issue #676, box A4. Volume 9, Theorem 8.1.2 of the handbook. HenselianRationalCompleteFirstLevelClosure p holds for each p. The proof is T4ClosureForm.henselianRationalCompleteFirstLevelClosure_holds.'
     - name: Singularity.PropertyMSecondLevel
       kind: statement
       status: open
@@ -12729,7 +12769,7 @@ status:
     - name: Singularity.mem_range_of_valuation_invariant
       kind: theorem
       status: proved
-      note: The dense form of Krasner's lemma, the algebraic core of the Krasner step of Volume 9, Lemma 3.45.11 of the handbook, used for Target T4 of the milestone HR3. If v is kept by the K-automorphisms of the normal extension L, x is separable over K and for each y not zero there is c in K with v(x - c) < v y, then x is in K. Lemma 3.45.11 and Target T4 are not proved.
+      note: The dense form of Krasner's lemma, the algebraic core of the Krasner step of Volume 9, Lemma 3.45.11 of the handbook, used for Target T4 of the milestone HR3. If v is kept by the K-automorphisms of the normal extension L, x is separable over K and for each y not zero there is c in K with v(x - c) < v y, then x is in K. Lemma 3.45.11 is not proved. Target T4 is proved in T4Final.
     - name: Singularity.perfectRing_of_finiteDimensional
       kind: theorem
       status: proved
@@ -17732,11 +17772,11 @@ status:
     - name: Singularity.T4Perturbation.denseSubfield_adjoin_of_near
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T4, issue #676, box E5. Volume IX, Lemma 3.57.4 of the handbook for a perturbation of t1. Let v(e) be at most v(t1 - c) for each c in K0 = k(x), and let v(z - t1) < v(e). Then k(x, z) is dense in F. The algebraic independence of (z, x) is not proved, and Target T4 is not proved.'
+      note: 'Part of the work on Target T4, issue #676, box E5. Volume IX, Lemma 3.57.4 of the handbook for a perturbation of t1. Let v(e) be at most v(t1 - c) for each c in K0 = k(x), and let v(z - t1) < v(e). Then k(x, z) is dense in F. The algebraic independence of (z, x) is not proved. Target T4 is proved in T4Final.'
     - name: Singularity.T4Perturbation.perturbationInClosure_holds
       kind: theorem
       status: proved
-      note: 'Target T4, issue #676. For each p, the named statement T4Assembly.PerturbationInClosure p holds. The proof is T4Perturbation.exists_valuation_sub_lt_of_near with e = y0. The named statement T4Assembly.RationalFieldM is not proved here, and Target T4 is not proved.'
+      note: 'Target T4, issue #676. For each p, the named statement T4Assembly.PerturbationInClosure p holds. The proof is T4Perturbation.exists_valuation_sub_lt_of_near with e = y0. The named statement T4Assembly.RationalFieldM is not proved here. T4Final proves it, and T4Final proves Target T4.'
     - name: Singularity.T8Bookkeeping.coe_centerSubring_eq_centerLocalRing
       kind: theorem
       status: proved
