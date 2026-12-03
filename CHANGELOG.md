@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.5.6 - 2026-12-03
+
 ### Added
 
 - Prove the Lean statements of Target T2 (issue #580) for a prime `p`, in `Singularity/Valuation/T2Proof.lean`. `T2Proof.t2Hypotheses_holds` proves the fourteen named hypotheses `T2Assembly.T2Hypotheses p r`, with `T2MonomialTransform.chainM_holds` for the field `ChainM`. `T2Proof.localUniformizationTameCorankOne_holds` and `T2Proof.propertyMTameCorankOne_holds` prove `LocalUniformizationTameCorankOne p r` and `PropertyMTameCorankOne p r` for each `r`. The versions `T2Proof.localUniformizationTameCorankOne_of_ne_zero` and `T2Proof.propertyMTameCorankOne_of_ne_zero` need only `p ≠ 0`. `T2Proof.localUniformizationTameCorankOne_of_propertyMTameCorankOne` gives the first statement from the second for each `p`, with no use of Target T1. The axioms are `propext`, `Classical.choice` and `Quot.sound`. The case `p = 0` is not proved in Lean. The module docs of `TameCorankOne`, `T2Assembly` and `T2Dominance` now say where the hypotheses are proved. Local uniformization of all valuations in characteristic `p` in dimension 4 or more is not proved.
