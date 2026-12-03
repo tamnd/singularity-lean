@@ -20248,7 +20248,7 @@ status:
     - name: Singularity.monomialJacobian_of_forall_ringKrullDim_eq_one
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), box B6. Volume IX, Proposition 2.8.14 of the handbook: MJ(F, nu) holds if the local ring T_A at the center of each regular affine model A has dimension one and residue field k. The statement on T_A (box B1.3) is a hypothesis.'
+      note: 'Part of the work on Target T7 (issue #685), box B6. Volume IX, Proposition 2.8.14 of the handbook: MJ(F, nu) holds if the local ring T_A at the center of each regular affine model A of each M with [F : M] finite has dimension one and residue field k. Singularity.monomialJacobianInDim_one proves this hypothesis for the class C(1, k).'
     - name: Singularity.T5Perturb.aeval_add_eq_sum_hasseDeriv
       kind: theorem
       status: proved
@@ -20420,7 +20420,7 @@ status:
     - name: Singularity.monomialJacobian_of_forall_exists_coordinate
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), box B6. MJ(F, nu) in dimension one: if the local ring T_A of each regular affine model A along nu has one coordinate that generates its maximal ideal, then MJ(F, nu) holds with A'' = A.'
+      note: 'Part of the work on Target T7 (issue #685), box B6. MJ(F, nu) in dimension one: if the local ring T_A of each regular affine model A along nu of each M with [F : M] finite has one coordinate that generates its maximal ideal, then MJ(F, nu) holds with A'' = A.'
     - name: Singularity.hasLocalUniformization_of_monomialJacobian
       kind: theorem
       status: proved
@@ -20925,3 +20925,19 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7, issue #685, Level 8, box A6. The end theorem for n at most 3: the cited theorems LocalUniformizationTrdegTwo and localUniformization_three give local uniformization for each pair of C(n, k), without the theorem of Temkin. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsInT7Class.monomialJacobian_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B6, Volume IX, Proposition 2.8.14 of the handbook. For a perfect field k of characteristic p and (F, V) in C(1, k), MJ(F, V) holds with A'' = A. The local ring T_A has dimension one and residue field k by box B1.3.'
+    - name: Singularity.monomialJacobianInDim_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B6, Volume IX, Proposition 2.8.14 of the handbook. MJ(1, k) holds for a perfect field k of characteristic p, with no hypothesis.'
+    - name: Singularity.monomialJacobianInDim_one_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box B6. MJ(1, k) holds for an algebraically closed field k of characteristic p.'
+    - name: Singularity.localUniformizationPthRootStep_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, box A2. The statement LocalUniformizationPthRootStep p 1 holds for a prime p. The field L = K[z] is a function field of transcendence degree one, and each valuation of such a field has local uniformization.'
