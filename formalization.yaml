@@ -20561,3 +20561,119 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7, issue #685, Level 5. Volume IX, Corollary 2.8.15 of the handbook for the pairs of C(n, k): the theorem of Temkin and MJ(n, k) (both hypotheses) give local uniformization of each pair of C(n, k). Part 1 for all valuations of dimension 4 also needs Theorem 2.7.5, which is not in Lean.'
+    - name: Singularity.RegularCenterPthRootStepOn
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. Target T7 with a regular center (RegularCenterPthRootStep p n) for the pairs (K, V) with a given property C K V. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.RegularCenterPthRootStepCellOne
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. T7^rc in the cell 1 (n at most 3), Volume IX, Definitions 11.1.3 and 11.1.4 of the handbook. It follows from the cited theorems of Lipman and of Cossart and Piltant (T7Proof.regularCenterPthRootStepCellOne_of_cited).'
+    - name: Singularity.RegularCenterPthRootStepCellTwo
+      kind: statement
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. T7^rc in the cell 2: n at least 4 and the rational rank of V is n (s = 0). Proved for a prime p by T7Proof.regularCenterPthRootStepCellTwo_holds.'
+    - name: Singularity.RegularCenterPthRootStepCellThree
+      kind: statement
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. T7^rc in the cell 3: n at least 4, r + 1 = n (s = 1) and a finitely generated value group. Proved for a prime p by T7Proof.regularCenterPthRootStepCellThree_holds, from Target T1.'
+    - name: Singularity.RegularCenterPthRootStepCellFour
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. T7^rc in the cell 4: n at least 4, r + 1 = n (s = 1) and a value group that is not finitely generated. Open (box C2). An input of the end theorems. The kernel K2 gives it (T7Proof.regularCenterPthRootStepCellFour_of_notFinitelyGenerated).'
+    - name: Singularity.RegularCenterPthRootStepCellFive
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. T7^rc in the cell 5: n at least 4 and r + 2 at most n (s at least 2). Open (box C1). An input of the end theorems. The cells (r, s) with s at least 2 give it (T7Proof.regularCenterPthRootStepCellFive_of_cells).'
+    - name: Singularity.T7RCHypotheses
+      kind: structure
+      status: open
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. The fields trdegTwo (Lipman) and three (Cossart and Piltant) are cited. The fields cellFour and cellFive (T7^rc in the cells 4 and 5, boxes C2 and C1) are open. The cells 2 and 3 are proved, so they are not fields.'
+    - name: Singularity.T7RCHypotheses.of_le_three
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. For n at most 3 the cells 4 and 5 are empty, so the cited theorems give T7RCHypotheses p n.'
+    - name: Singularity.T7Proof.regularCenterPthRootStepOn_of_regularCenterPthRootStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. T7^rc gives T7^rc on each class of pairs.'
+    - name: Singularity.T7Proof.cell_cases
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. Volume IX, Definition 11.1.4 of the handbook: each pair of rank 1 with trdeg n lies in one of the five cells.'
+    - name: Singularity.T7Proof.regularCenterPthRootStep_of_cells
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. The cell split for T7^rc: the five cell statements give RegularCenterPthRootStep p n.'
+    - name: Singularity.T7Proof.regularCenterPthRootStep_iff_cells
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. RegularCenterPthRootStep p n holds if and only if the five cell statements hold.'
+    - name: Singularity.T7Proof.hasRegularCenter_image_of_hasLocalUniformization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. Volume IX, Theorem 11.1.8, part 2, of the handbook: local uniformization of W gives a regular center of W that contains each finite set s with a regular center of V.'
+    - name: Singularity.T7Proof.regularCenterPthRootStepCellOne_of_cited
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. For a prime p, the cited theorems LocalUniformizationTrdegTwo and localUniformization_three give T7^rc in the cell 1.'
+    - name: Singularity.T7Proof.regularCenterPthRootStepCellTwo_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. For a prime p, T7^rc holds in the cell 2 with no hypothesis, from localUniformizationCellAlgClosed_abhyankar_holds (Volume IX, Theorem 13.7.5). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Proof.regularCenterPthRootStepCellThree_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. For a prime p, T7^rc holds in the cell 3 with no hypothesis, from Target T1 (T1Proof.localUniformizationDefectOneFinitelyGenerated_holds). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Proof.regularCenterPthRootStepCellFour_of_notFinitelyGenerated
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. For a prime p, the open kernel K2 (LocalUniformizationDefectOneNotFinitelyGenerated p (n - 1)) gives T7^rc in the cell 4.'
+    - name: Singularity.T7Proof.regularCenterPthRootStepCellFive_of_cells
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. For a prime p, the open cells LocalUniformizationCellAlgClosed p r s with r + s = n and s at least 2 give T7^rc in the cell 5.'
+    - name: Singularity.T7Proof.regularCenterPthRootStepCellFour_of_le_three
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. The cell 4 is empty for n at most 3.'
+    - name: Singularity.T7Proof.regularCenterPthRootStepCellFive_of_le_three
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. The cell 5 is empty for n at most 3.'
+    - name: Singularity.T7Proof.regularCenterPthRootStepCellOne_of_four_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. The cell 1 is empty for n at least 4.'
+    - name: Singularity.T7Proof.regularCenterPthRootStep_of_t7RCHypotheses
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. For a prime p, T7RCHypotheses p n gives RegularCenterPthRootStep p n.'
+    - name: Singularity.T7Proof.regularCenterPthRootStep_of_four_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. For a prime p and n at least 4, T7^rc in the cells 4 and 5 gives RegularCenterPthRootStep p n, with no cited theorem.'
+    - name: Singularity.T7Proof.regularCenterPthRootStep_of_le_three
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. For a prime p and n at most 3, the cited theorems give RegularCenterPthRootStep p n.'
+    - name: Singularity.T7Proof.localUniformizationPthRootStep_of_t7RCHypotheses
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. Volume IX, Exercise 11.1.2: T7RCHypotheses p n gives LocalUniformizationPthRootStep p n.'
+    - name: Singularity.T7Proof.localUniformizationPthRootStep_of_four_le'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. For n at least 4, T7^rc in the cells 4 and 5 gives LocalUniformizationPthRootStep p n.'
+    - name: Singularity.T7Proof.hasLocalUniformization_of_t7RCHypotheses
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. The end theorem. Volume IX, Theorem 11.1.8, part 1: the theorem of Temkin (localUniformization_inseparable, cited, box C5) and T7RCHypotheses p n (Lipman and Cossart and Piltant cited, T7^rc in the cells 4 and 5 open) give local uniformization for each pair of C(n, k). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Proof.hasLocalUniformization_of_four_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. The end theorem for n at least 4: the theorem of Temkin (cited, box C5), RegularCenterPthRootStepCellFour p n (open, box C2) and RegularCenterPthRootStepCellFive p n (open, box C1) give local uniformization for each pair of C(n, k). No other input. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Proof.hasLocalUniformization_of_le_three
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. The end theorem for n at most 3: the cited theorems LocalUniformizationTrdegTwo and localUniformization_three give local uniformization for each pair of C(n, k), without the theorem of Temkin. The axioms are propext, Classical.choice and Quot.sound.'

@@ -320,8 +320,9 @@ end T7Proof
 open T7Proof
 
 /-- **`T7RCHypotheses` for `n ≤ 3` from the cited theorems.** For `n ≤ 3` the cells 4 and 5 are empty, so the theorems of Lipman and of Cossart and Piltant give `T7RCHypotheses p n`. -/
-theorem T7RCHypotheses.of_le_three {p n : ℕ} (hn : n ≤ 3) (htwo : LocalUniformizationTrdegTwo.{u})
-    (hthree : localUniformization_three.{u}) : T7RCHypotheses.{u} p n :=
+theorem T7RCHypotheses.of_le_three {p n : ℕ} (hn : n ≤ 3)
+    (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u}) :
+    T7RCHypotheses.{u} p n :=
   ⟨htwo, hthree, regularCenterPthRootStepCellFour_of_le_three hn,
     regularCenterPthRootStepCellFive_of_le_three hn⟩
 
