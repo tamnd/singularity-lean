@@ -9692,6 +9692,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Theorem 1.2.4 of the handbook, for an affine scheme. The singular locus is a finite set of closed points of height 2. The case of an excellent surface is not proved.'
+    - name: Singularity.isFinite_fromNormalization_of_finite
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.2.2 of the handbook, the reduction step. The relative normalization is finite when the integral closure over each affine open set is a finite module.'
+    - name: Singularity.finite_integralClosure_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.2.2 of the handbook, the transport step. The integral closure of a domain in a ring isomorphic to its fraction field is finite when the normalization is finite.'
+    - name: Singularity.finite_integralClosure_fromSpecStalk_genericPoint
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.2.2 of the handbook, the affine step. For an integral scheme of finite type over a field, the integral closure of the sections over an affine open set in the function field is finite.'
+    - name: Singularity.isFinite_normalization_of_locallyOfFiniteType
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.2.2, part 1, of the handbook, for an integral scheme. The normalization of an integral locally Noetherian scheme locally of finite type over a field is finite.'
+    - name: Singularity.finite_isClosed_of_ringKrullDim_stalk_eq_two
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 1.2.3 of the handbook, for schemes. A closed subset of a Noetherian scheme whose local rings have dimension 2 is a finite set of closed points.'
+    - name: Singularity.ringKrullDim_stalk_eq_two_of_notMem_regularLocus
+      kind: theorem
+      status: proved
+      note: 'Volume 4, proof of Theorem 1.2.4 of the handbook, for schemes. A local ring of dimension at most 2 that is an integrally closed domain and not regular has dimension 2.'
+    - name: Singularity.finite_isClosed_compl_regularLocus
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.2.4 of the handbook, for schemes. If Reg(X) is open, the singular locus of a normal Noetherian scheme of dimension at most 2 is a finite set of closed points. The openness of Reg(X) for excellent surfaces is not proved.'
     - name: Singularity.cuspPair_inter
       kind: theorem
       status: proved
