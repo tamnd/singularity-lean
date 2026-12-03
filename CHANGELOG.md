@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Prove parts 3 and 4 of Proposition 12.14.5 of the handbook, a step of box S5b of Target T8 of the milestone S16 (issue #686), in `Singularity/Valuation/T8ModelSchemeMaps.lean`. If a model $W$ dominates a model $M$, the local maps to the charts of $M$ glue to a map from the scheme of $W$ to the scheme of $M$ (`Singularity.T8ModelSchemeMaps.modelMap`). It keeps the values in $K$ on the stalks (`isKMap_modelMap`) and is a map over $\operatorname{Spec} k$ (`modelMap_modelToSpec`). If each local ring of $W$ is a local ring of $M$, the map keeps the local rings (`modelLocalRing_modelMap`) and is an open immersion (`isOpenImmersion_modelMap`). The uniqueness of such maps is not proved.
+- Prove the scheme side of box S5b of Target T8 of the milestone S16 (issue #686) in `Singularity/Valuation/T8BridgeScheme.lean`. These are Steps 1 to 3 of Theorem 12.14.14 and Corollary 12.14.17 of Volume 9 of the handbook. `Singularity.T8BridgeScheme.exists_integral_weakPrincipalization` applies K1 to the trace ideal sheaf on the scheme of a regular model with $\operatorname{trdeg}_k K \le 4$. It gives an integral regular scheme $W$ with function field $K$, a map to the model that is the identity in $K$ on all stalks, and $F$ principal in each stalk of $W$.
 
 ## 0.8.5 - 2026-12-04
 
