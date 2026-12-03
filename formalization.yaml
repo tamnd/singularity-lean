@@ -13222,6 +13222,7 @@ status:
     - name: Singularity.T2Assembly.T2Hypotheses
       kind: statement
       status: open
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. Lemma 5.4.3 (Perturbation) is proved for a prime p in T2UnionPerturbation. Proposition 3.55.7 part 1 (B1) is proved in T2PBasis. Lemma 3.55.11 (B2) is proved in T2MonomialSection. Lemma 3.55.18 with Proposition 3.55.19 (B3) is reduced in T2CompleteChoice to the named hypothesis SupportChoice (Lemma 3.55.18). Proposition 5.4.10 (B5) is proved for a prime p in T2ChainExists. The others are not proved.'
       note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. Theorem 5.10.3 (Transfer) is proved in T2Transfer. Lemma 3.55.15 part 4 (B4) and Lemma 5.5.1 part 2 (B8) are proved in T2SupportSequence. Lemma 5.4.3 (Perturbation) is proved for a prime p in T2UnionPerturbation. Proposition 3.55.7 part 1 (B1) is proved in T2PBasis. Lemma 3.55.11 (B2) is proved in T2MonomialSection. Lemma 3.55.18 with Proposition 3.55.19 (B3) is proved for a prime p in T2SupportChoice, with T2CompleteChoice. The others are not proved.'
     - name: Singularity.T2Assembly.exists_valuation_sub_lt
       kind: theorem
@@ -13498,12 +13499,12 @@ status:
       note: 'Volume IX, Lemma 5.4.1, part 3 of the handbook, for the group G prime = n0^(-1) G, as used in Proposition 5.4.12, for Target T2. The union base of the monomials psi with psi(u) ^ n0 = phi(u) is algebraically maximal. This is T2DefectStep.RootBaseMaximal without the hypothesis that p is prime. For a prime p it is proved (powerBaseMaximal_of_prime). Not proved for other p.'
     - name: Singularity.T2TameDescent.ConjugateApproximation
       kind: statement
-      status: open
-      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook, over an algebraically maximal base B in the setting of Target T2. The form of T1TameComponent.ConjugateApproximation with a general base. Not proved.'
+      status: proved
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook, over an algebraically maximal base B in the setting of Target T2. The form of T1TameComponent.ConjugateApproximation with a general base. Proved for each p as T2ConjugateSwap.conjugateApproximation_holds.'
     - name: Singularity.T2TameDescent.SwapCoordinate
       kind: statement
-      status: open
-      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0, over an algebraically maximal base B in the setting of Target T2. The form of T1TameComponent.SwapCoordinate with a general base. Not proved.'
+      status: proved
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0, over an algebraically maximal base B in the setting of Target T2. The form of T1TameComponent.SwapCoordinate with a general base. Proved for each p as T2ConjugateSwap.swapCoordinate_holds.'
     - name: Singularity.T2TameDescent.TameComponent
       kind: statement
       status: open
@@ -13531,7 +13532,47 @@ status:
     - name: Singularity.T2TameDescent.tameDescent_of_prime
       kind: theorem
       status: proved
-      note: 'Volume IX, Proposition 5.4.12 of the handbook, for Target T2. For a prime p, ConjugateApproximation and SwapCoordinate give the hypothesis B7 (T2Assembly.TameDescent). The two hypotheses are not proved, and Target T2 is not proved.'
+      note: 'Volume IX, Proposition 5.4.12 of the handbook, for Target T2. For a prime p, ConjugateApproximation and SwapCoordinate give the hypothesis B7 (T2Assembly.TameDescent). The two hypotheses are proved in T2ConjugateSwap. Target T2 is not proved.'
+    - name: Singularity.T2ConjugateSwap.exists_hasseDeriv_le
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.7 of the handbook, the bound over a general algebraically maximal base B, for Target T2. For R with coefficients in B, some a in B has w(R_i(theta)) gamma_a ^ i at most w(R(theta)) for each i.'
+    - name: Singularity.T2ConjugateSwap.exists_eval_sub_le
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.7 of the handbook, the Taylor tail over a general algebraically maximal base B, for Target T2.'
+    - name: Singularity.T2ConjugateSwap.exists_le_of_mem
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.6 of the handbook, in the weak form, for an element t of L outside B, over a general algebraically maximal base B, for Target T2.'
+    - name: Singularity.T2ConjugateSwap.exists_approx
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.8 of the handbook, over a general base B, for Target T2. If B(theta) is dense in L and the value group is archimedean, each element of L is near P(theta) with P over B.'
+    - name: Singularity.T2ConjugateSwap.exists_dominant
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.7 of the handbook, the dominant index over a general base B, for Target T2.'
+    - name: Singularity.T2ConjugateSwap.isCoordinateOver_eval
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, for beta_1 = 0, over a general algebraically maximal base B, for Target T2. P(theta) is a coordinate of L over B, and each bound of the distance of theta is a bound of the distance of P(theta).'
+    - name: Singularity.T2ConjugateSwap.exists_conjugate_approx
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook, over a general algebraically maximal base B, for Target T2, when each henselization is dense and the value group is archimedean.'
+    - name: Singularity.T2ConjugateSwap.swapCoordinate_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 4.5.10 of the handbook, as used in Lemma 5.4.11, for Target T2. The hypothesis T2TameDescent.SwapCoordinate holds for each p.'
+    - name: Singularity.T2ConjugateSwap.conjugateApproximation_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemmas 4.5.8 and 4.5.11 of the handbook, as used in Lemma 5.4.11, for Target T2. The hypothesis T2TameDescent.ConjugateApproximation holds for each p.'
+    - name: Singularity.T2ConjugateSwap.tameDescent_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.12 of the handbook, with Lemma 5.4.11, for Target T2. For a prime p, the hypothesis B7 (T2Assembly.TameDescent) holds. Target T2 is not proved.'
     - name: Singularity.T2CompleteChoice.mem_of_isAlgebraicallyMaximalIn
       kind: theorem
       status: proved
@@ -13632,6 +13673,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 5.4.9 of the handbook, for Target T2. The named hypotheses DominanceAtValue, CaseOneDichotomy and CaseTwoOffValue give the hypothesis T2Assembly.DefectStep. These hypotheses are not proved, and Target T2 is not proved.'
+    - name: Singularity.T2ChainExists.exists_root_hom
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.1, part 1, of the handbook. If u to u to the power q is injective on G, then each homomorphism phi from G to the units of an algebraically closed field has a q-th root psi. The units form a divisible group, so the criterion of Baer applies.'
+    - name: Singularity.T2ChainExists.exists_sum_of_mem_sup
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.5 of the handbook, the coset decomposition. If E contains the monomials phi(u) and psi(u) to the power q is phi(u), then each element of E(psi(G)) is a finite sum of e_a psi(a) with e_a in E, over representatives a of distinct cosets of the q-th powers, with the representative 1 in the sum.'
+    - name: Singularity.T2ChainExists.exists_max
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.4.5 of the handbook. If each nonzero coefficient has the value of a monomial phi(w), then the terms over distinct cosets have distinct values, and the value of the sum is the greatest value of a term.'
+    - name: Singularity.T2ChainExists.isHenselianIn_sup_range
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Section 3.45 of the handbook, fact (b), for an arbitrary family. If E is henselian and y_i to the power q is in E for each i, then E(y) is henselian.'
+    - name: Singularity.T2ChainExists.chainExists_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Proposition 5.4.10, parts 2 and 3, of the handbook, item B5 of issue 580. For each prime p and each r, the hypothesis T2Assembly.ChainExists holds. The proof does not use the radical projection K6. Target T2 is not proved.'
     - name: Singularity.false_of_tie_of_negativeDescent
       kind: theorem
       status: proved
