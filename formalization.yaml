@@ -13014,6 +13014,38 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.7.7, part 1 (Theorem 6.13.3, part 1), of the handbook, the last claim, over the field. If [F : F^p] = p ^ 2 and a nonzero derivation kills c and an entry of a rational coordinate system that is not a p-th power, then c is good."
+    - name: Singularity.T3StepRankOne.apply_eq_zero_of_pow_mul_eq_one
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.7.7, part 2 (Theorem 6.13.3, part 2), of the handbook, the claim E(γ) = 0. In characteristic p, if γ ^ (p - 1) κ = 1 and E κ = 0, then E γ = 0."
+    - name: Singularity.T3StepRankOne.smul_pow_eq_self
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.7.7, part 2 (Theorem 6.13.3, part 2), of the handbook, the identity E_1^p = E_1. If E^p = κ E, E κ = 0 and γ ^ (p - 1) κ = 1, then (γ E)^p = γ E."
+    - name: Singularity.T3StepRankOne.apply_pow_mul_pow_eq_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.7.7, part 2 (Theorem 6.13.3, part 2), of the handbook, the identity E_1(M) = 0. If E y_1 = λ_1 y_1, E y_2 = λ_2 y_2, n_1 = λ_2 and n_2 = -λ_1 modulo p, then E kills y_1 ^ n_1 y_2 ^ n_2."
+    - name: Singularity.T3StepRankOne.gradingProj_sub_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.7.7, part 2 (Theorem 6.13.3, part 2), of the handbook, the class of y_r. If E^p = E, E(I) is in I and E f - λ f is in I, then the eigenprojection of f is congruent to f modulo I."
+    - name: Singularity.T3StepRankOne.exists_apply_eq_zero_of_isUnit
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.7.7, part 1 (Theorem 6.13.3, part 1), of the handbook, the construction of y. If u E x = 1 and (u E)^p = 0 on a stable subalgebra B, then each y_0 in B is y + x z with y, z in B and E y = 0."
+    - name: Singularity.T3StepRankOne.inv_smul_pow_eq_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.7.7, part 1 (Theorem 6.13.3, part 1), of the handbook, the identity E'^p = 0. If [F : F^p] = p ^ 2, c is not a p-th power, E c = 0 and E x is not 0, then ((E x)^(-1) E)^p = 0."
+    - name: Singularity.T3StepRankOne.exists_mem_pthPowerAdjoin_of_isUnit
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.7.7, part 1 (Theorem 6.13.3, part 1), of the handbook, over the field. If [F : F^p] = p ^ 2, E c = 0, and x, (E x)^(-1) are in a stable subalgebra B, then each y_0 in B is y + x z with E y = 0 and y in F^p(c)."
+    - name: Singularity.T3StepRankOne.isGoodElement_iff_monomial
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.7.7, part 2 (Theorem 6.13.3, part 2), of the handbook, the claim F^p(M) = F^p(c), over the field. If [F : F^p] = p ^ 2, E c = 0 and y_1, y_2 are eigenvectors of γ E, then c is good if and only if the monomial M = y_1 ^ n_1 y_2 ^ n_2 is good, when M is not a p-th power."
     - name: Singularity.WeakPatching
       kind: definition
       status: proved
