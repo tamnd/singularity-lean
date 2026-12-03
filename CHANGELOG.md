@@ -40,6 +40,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Changed
 
+- Complete the module docstrings of `Singularity/Alteration` and its folders `NodeBlowup` and `Moduli` (step C4 of the milestone issue tamnd/singularity#9). Each file now names its handbook section and has a "Main results" list, and the root files name the handbook section of each file. The docstring of `Singularity/Alteration/Moduli/StableCurves.lean` now uses the numbers of Volume 8, Hypothesis 2.2.11 and Corollary 2.2.13.
 - The results of `Singularity/Valuation/T2SupportChoice.lean`, `Singularity/Valuation/T2CompleteChoice.lean` and `Singularity/Valuation/T2SupportFiniteIndex.lean` no longer need a prime `p`. They take the algebraic maximality of the union base as a hypothesis (`hAM`, or `T2Perturbation.UnionBaseMaximal p r`). The new `T2SupportChoice.exists_supportStep` is the step of Lemma 3.55.18 with an exponent `q` in place of `p`. The new `T2SupportFiniteIndex.supportFiniteIndex_of_unionBaseMaximal` and `T2SupportFiniteIndex.monomialChange_of_unionBaseMaximal` give `SupportFiniteIndex p r` and `MonomialChange p r` for each `p`. The theorems `supportStep_holds`, `supportChoice_holds`, `completeChoice_holds` and `supportFiniteIndex_holds` for a prime `p` keep their statements.
 
 ## 0.7.3 - 2026-12-04
