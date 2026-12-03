@@ -578,3 +578,4 @@ import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction
 import Singularity.Algebra.ToricQuotientRegular
 import Singularity.Valuation.ToricChartRegularProof
+import Singularity.Valuation.T6PerfectCell

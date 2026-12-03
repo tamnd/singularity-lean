@@ -15963,6 +15963,38 @@ status:
       kind: theorem
       status: proved
       note: 'Target T6, issue #687, box B0. The hypotheses of localUniformizationAlgClosedFour_of_cellTable_of_arrows and the open ground field statement LocalUniformizationOfAlgClosedFour give LocalUniformizationFour. Local uniformization in dimension 4 is not proved.'
+    - name: Singularity.isSeparable_residueField_of_residueTrdeg_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B7. Over a perfect field k, an algebraic residue field is separable over k. Volume 9, Chapter 13 of the handbook.'
+    - name: Singularity.isSeparablyGenerated_residueField_of_residueTrdeg_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B7. Over a perfect field k, an algebraic residue field is separably generated over k. This is the hypothesis on the residue field of localUniformization_abhyankar. Volume 9, Chapter 13 of the handbook.'
+    - name: Singularity.finiteDimensional_residueField_of_cell
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B7. Over each field k, the residue field of a valuation of the cell (n, 0) is finite over k. The valuation is an Abhyankar valuation, so its residue field is finitely generated (Volume 3, Corollary 2.2.4 of the handbook).'
+    - name: Singularity.LocalUniformizationCellPerfect
+      kind: statement
+      status: open
+      note: 'Target T6, issue #687, box A4. The cell (r, s) over the perfect fields of characteristic p. Source: Volume 9, Section 2.7 of the handbook. This is a definition of a proposition, not an axiom. The cell (n, 0) follows from the cited theorem of Knaf and Kuhlmann. The cells of dimension 4 with s at least 1 are open.'
+    - name: Singularity.LocalUniformizationCellPerfect.of_cell
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687. The cell over all fields gives the cell over the perfect fields.'
+    - name: Singularity.LocalUniformizationCellAlgClosed.of_cellPerfect
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687. The cell over the perfect fields gives the cell over the algebraically closed fields.'
+    - name: Singularity.hasLocalUniformization_of_cell_of_perfectField
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A4. Over a perfect field, localUniformization_abhyankar (cited, Knaf and Kuhlmann 2005) gives local uniformization of each valuation of the cell (n, 0). Volume 9, Chapter 13 of the handbook. The cited theorem is not proved.'
+    - name: Singularity.localUniformizationCellPerfect_abhyankar_of_localUniformization_abhyankar
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A4. localUniformization_abhyankar (cited) gives LocalUniformizationCellPerfect p n 0. Volume 9, Chapter 13 of the handbook (the cell (4, 0) over a perfect field). The axioms are propext, Classical.choice and Quot.sound. The cited theorem is not proved.'
     - name: Singularity.Algebra.exists_quadraticTransform_chain
       kind: theorem
       status: proved
