@@ -557,3 +557,6 @@ import Singularity.Valuation.T4PBasis
 import Singularity.Valuation.T4Assembly
 import Singularity.Valuation.T4RationalField
 import Singularity.Valuation.T6Coarsening
+import Singularity.Valuation.PolynomialState
+import Singularity.Valuation.CompletionPrinciple
+import Singularity.Valuation.T4CompletionPrinciple
