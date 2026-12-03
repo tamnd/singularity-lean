@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Invariant.CharacteristicPolyhedronExamples
+import Singularity.Threefold.Polyhedron.Examples
 import Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
 import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.Algebra.Field.ZMod

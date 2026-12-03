@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.Abhyankar
+import Singularity.Valuation.Abhyankar.Basic
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 
@@ -20,7 +20,7 @@ The proof follows the handbook. A nonzero polynomial `F` in `x` and `y` is `c x^
 * `Singularity.residue_mem_adjoin_of_hasExtension`: the residue of each element of `K_0` in the valuation ring is in `Kv(ȳ)`.
 * `Singularity.residueIntermediateField_adjoin_eq`: the residues of `K_0` form the field `Kv(ȳ)`.
 
-The absolute form for a function field over a trivially valued field is in `Singularity/Valuation/AbhyankarResidueField.lean`.
+The absolute form for a function field over a trivially valued field is in `Singularity/Valuation/Abhyankar/ResidueField.lean`.
 -/
 
 namespace Singularity

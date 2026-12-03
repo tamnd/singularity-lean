@@ -1,0 +1,35 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Surface.Examples.WhitneyUmbrella
+import Singularity.Surface.Examples.AnBlowupChart
+import Singularity.Surface.Examples.InseparableBlowup
+import Singularity.Surface.Examples.QuarticNormalization
+import Singularity.Surface.Examples.POneTransitionDegree
+import Singularity.Surface.Examples.AChainChart
+import Singularity.Surface.Examples.DFourBlowup
+import Singularity.Surface.Examples.ESixBlowup
+import Singularity.Surface.Examples.EEightChart
+import Singularity.Surface.Examples.CubicConeBlowup
+import Singularity.Surface.Examples.CuspPairBlowup
+
+/-!
+# The worked examples of surfaces
+
+This module collects the worked examples of Volume 4 of the handbook. They are the blowups of the ADE singularities and of other surfaces, and the embedded resolution of a plane curve. Most files prove the algebraic steps of an example: the equations of the charts, the singular points of the charts, and the regularity of the charts.
+
+## Files
+
+* `Singularity.Surface.Examples.WhitneyUmbrella`: the Whitney umbrella `x^2 = y^2 z`, its normalization (Example 1.2.7, part 2) and its blowup (Example 3.1.6, parts 2 and 3).
+* `Singularity.Surface.Examples.AnBlowupChart`: the three charts of the blowup of `xy = z^n` at the origin (Proposition 2.3.2, part 2).
+* `Singularity.Surface.Examples.InseparableBlowup`: the blowup of `z^p = x^(p+1) + y^(p+1)` in characteristic `p` and its `p + 1` singular points (Example 2.3.5).
+* `Singularity.Surface.Examples.QuarticNormalization`: the blowup of `z^2 = x^4 + y^4`, which is not normal, and its regular normalization (Example 2.3.6).
+* `Singularity.Surface.Examples.POneTransitionDegree`: the degree of a line bundle on `P^1` by transition functions, sums and principal divisors (Lemma 2.3.9, parts 1 and 3).
+* `Singularity.Surface.Examples.AChainChart`: the charts of the resolution of the singularity `A_{m-1}` (Proposition 2.3.10, part 1).
+* `Singularity.Surface.Examples.DFourBlowup`: the blowup of the singularity `D_4` (Example 2.3.11, parts 1 and 2).
+* `Singularity.Surface.Examples.ESixBlowup`: the blowup of the singularity `E_6` (Example 2.3.12, part 2).
+* `Singularity.Surface.Examples.EEightChart`: the blowup of `z^2 + x^3 + y^5` in characteristic `2`, `3` and `5` (Example 2.3.13, part 2).
+* `Singularity.Surface.Examples.CubicConeBlowup`: the cone over a plane cubic (Example 2.3.14) and the blowup of a point of a curve (Lemma 3.1.7).
+* `Singularity.Surface.Examples.CuspPairBlowup`: the embedded resolution of the two cusps `y^2 = x^3` and `y^2 = x^5` (Example 3.1.10, parts 1, 2 and 4).
+-/
