@@ -8,13 +8,13 @@ import Singularity.Algebra.Regular
 /-!
 # The toric step: the quotient of a polynomial local ring by the binomials is regular
 
-This file proves Steps 4b to 6 of the toric step (Volume 5, Lemma 4.3.12 of the handbook) for a general Noetherian local ring. Let `R` be a Noetherian local ring of dimension `d`, and let `x_1, ..., x_d` generate the maximal ideal `m` of `R`. Let `P = R[Y_1, ..., Y_d]`, let `c_i ∈ ℕ ^ d`, and let `Q` be a prime of `P` with `Q ∩ R = m` and `g_i = x_i - Y ^ (c_i) ∈ Q`. Then the ring `D = P_Q / (g_1, ..., g_d)` is a regular local ring (`Singularity.Algebra.isRegularLocalRing_quotient_binomials`).
+This file proves Steps 4b to 6 of the toric step (Volume 5, Lemma 4.3.12 of the handbook) for a general Noetherian local ring. The hypotheses below make `R` a regular local ring. Let `R` be a Noetherian local ring of dimension `d`, and let `x_1, ..., x_d` generate the maximal ideal `m` of `R`. Let `P = R[Y_1, ..., Y_d]`, let `c_i ∈ ℕ ^ d`, and let `Q` be a prime of `P` with `Q ∩ R = m` and `g_i = x_i - Y ^ (c_i) ∈ Q`. Then the ring `D = P_Q / (g_1, ..., g_d)` is a regular local ring (`Singularity.Algebra.isRegularLocalRing_quotient_binomials`).
 
 ## The proof
 
 Put `P' = P / m P` and `Q' = Q / m P`. The ring `P'` is a polynomial ring over the field `R / m`, so it is a regular ring, and `F = P'_{Q'}` is a regular local ring of dimension `h = ht Q'`. The going-down formula gives `ht Q = d + h`.
 
-Let `J` be the set of the `j` with `Y_j ∈ Q`. The classes of the `Y_j` with `j ∈ J` in the cotangent space of `F` are linearly independent (`Singularity.Algebra.linearIndependent_cotangent_X`). The proof applies the derivation `∂ / ∂ Y_j`: it maps `Q ^ 2` into `Q` and `m P` into `Q`. Extend this family to a basis of the cotangent space with elements of `Q`. By Nakayama's lemma these `h` elements generate the maximal ideal of `F`, and with the `x_i` they generate the maximal ideal of `P_Q`.
+Let `J` be the set of the `j` with `Y_j ∈ Q`. The classes of the `Y_j` with `j ∈ J` in the cotangent space of `F` are linearly independent (`Singularity.Algebra.linearIndependent_cotangent_X`). The proof applies the derivation `∂ / ∂ Y_j`: it maps `Q ^ 2` into `Q` and `m P` into `m P`, which is in `Q`. Extend this family to a basis of the cotangent space with elements of `Q`. By Nakayama's lemma these `h` elements generate the maximal ideal of `F`, and with the `x_i` they generate the maximal ideal of `P_Q`.
 
 In `D` each `x_i` is equal to `Y ^ (c_i)`. Since `Y ^ (c_i) ∈ Q` and `Q` is prime, there is a `j ∈ J` with `c_i j > 0`. So the maximal ideal of `D` has at most `h` generators. Krull's height theorem gives `dim P_Q ≤ dim D + d`, so `dim D ≥ h`. Thus `D` is regular.
 

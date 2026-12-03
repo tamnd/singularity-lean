@@ -522,11 +522,11 @@ section Hypothesis
 
 variable {p n : ℕ} {k : Type v} [Field k]
 
-/-- **Steps 5 to 8 of the toric step** (Volume 5, Lemma 4.3.12 of the handbook): `ToricChartRegular p n k` holds for each prime `p`. -/
+/-- **Steps 4b to 8 of the toric step** (Volume 5, Lemma 4.3.12 of the handbook): `ToricChartRegular p n k` holds for each prime `p`. -/
 theorem toricChartRegular_of_prime (hp : p.Prime) : ToricChartRegular.{u} p n k :=
   fun _ _ _ _ _ _ _ _ _ hfin _ _ _ hAV _ _ => toricChartRegularAt_of_finrank_prime hAV hp hfin
 
-/-- **Steps 5 to 8 of the toric step for an algebraic residue field**: `ToricChartRegularResidueAlgebraic p n k` holds for each prime `p`. -/
+/-- **Steps 4b to 8 of the toric step for an algebraic residue field**: `ToricChartRegularResidueAlgebraic p n k` holds for each prime `p`. -/
 theorem toricChartRegularResidueAlgebraic_of_prime (hp : p.Prime) :
     ToricChartRegularResidueAlgebraic.{u} p n k :=
   fun _ _ _ _ _ _ _ _ _ hfin _ _ _ _ hAV _ _ => toricChartRegularAt_of_finrank_prime hAV hp hfin
