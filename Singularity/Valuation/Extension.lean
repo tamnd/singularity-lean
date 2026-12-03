@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Valuation.Extension.Defect
 import Singularity.Valuation.Extension.EtaleLemma
 import Singularity.Valuation.Extension.HenselizationImmediate
 
@@ -12,6 +13,7 @@ This module collects the files on extensions of valuations of Volume 3, Chapter 
 
 ## Files
 
+* `Singularity.Valuation.Extension.Defect`: Volume 3, Definition 3.2.1 and Volume 5, Section 1.3. The ramification index `e`, the residue degree `f` and the defect `d = n / (e f)` of a finite extension of subfields of a valued field, the inequality `e f ≤ n`, the tower laws, and `d = 1` if and only if `n = e f`.
 * `Singularity.Valuation.Extension.EtaleLemma`: Volume 5, Lemma 1.3.3. The étale lemma from the henselization: if the residue extension is separable and `[H(K) : H] ≤ f` for the henselization `H`, then `K/F` has an étale generator, and local uniformization goes up from `W ∩ F` to `W ∩ K`.
 * `Singularity.Valuation.Extension.HenselizationImmediate`: Volume 3, Chapter 3 and Volume 5, Lemma 1.3.3. The henselization is immediate, it meets each Galois extension in the decomposition field, and an algebraic extension of a henselian field has exactly one valuation ring over the base.
 
