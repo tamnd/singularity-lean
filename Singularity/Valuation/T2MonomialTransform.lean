@@ -401,8 +401,8 @@ theorem monomialTransform : MonomialTransform.{u} := by
     induction hx using Algebra.adjoin_induction with
     | mem g hg => exact hGV g (Finset.mem_coe.mp hg)
     | algebraMap c' => exact hmem (algebraMap k A c')
-    | add x y _ _ hx hy => exact V.add_mem hx hy
-    | mul x y _ _ hx hy => exact V.mul_mem hx hy
+    | add x y _ _ hx hy => exact V.add_mem _ _ hx hy
+    | mul x y _ _ hx hy => exact V.mul_mem _ _ hx hy
   set L : Subalgebra k F := locSubalgebra V R0 with hL
   haveI hLloc : IsLocalRing L := isLocalRing_locSubalgebra hR0V
   have hR0L : R0 ≤ L := le_locSubalgebra V R0
@@ -577,7 +577,7 @@ theorem monomialTransform : MonomialTransform.{u} := by
     rw [hJmax] at hmem
     exact (mem_maximalIdeal _).mp hmem (hu.mul hbu)
   -- The dimension and the regularity of `A'`.
-  haveI hessL : Algebra.EssFiniteType k L := essFiniteType_locSubalgebra V G
+  haveI hessL : Algebra.EssFiniteType k L := essFiniteType_locSubalgebra (V := V) G
   haveI : IsNoetherianRing L := isNoetherianRing_of_essFiniteType k L
   haveI : IsFractionRing L F := isFractionRing_of_le hAL
   have hdimL : ringKrullDim L = (m + 1 : ℕ) := by
@@ -595,7 +595,7 @@ theorem monomialTransform : MonomialTransform.{u} := by
       rw [hcardL, Finset.card_univ, Fintype.card_option, Fintype.card_fin]
     have h2 := Finset.card_image_iff.mp h1
     rw [Finset.coe_univ] at h2
-    exact Set.injective_iff_injOn_univ.mpr h2
+    exact Set.injOn_univ.mp h2
   have hregL : IsRegularLocalRing L := by
     refine IsRegularLocalRing.of_spanFinrank_maximalIdeal_le L ?_
     rw [hdimL, ← hspanL]
