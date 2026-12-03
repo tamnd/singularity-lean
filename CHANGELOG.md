@@ -10,6 +10,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Changed
 
+- The build workflow adds 8 GB of swap space before the build. Full builds on main and on pull requests failed when the hosted runner lost contact with the server during `lake build`, which is the sign of a runner with no free memory.
+
 - Move the Lipman files to `Singularity/Surface/Lipman` (step C4 of the milestone issue tamnd/singularity#5). `LipmanCores` becomes `Lipman/Cores`, `LipmanRational` becomes `Lipman/Rational` and `LipmanResolution` becomes `Lipman/Resolution`. The files `NormalRationalCores`, `BlowupRationalCore` and `IsolatedSingular` keep their names. The new root file `Singularity/Surface/Lipman.lean` imports them, and `Singularity.lean` imports the root file. The declaration names, the namespaces and the proofs do not change.
 
 ## 0.5.0 - 2026-12-03
