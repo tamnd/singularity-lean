@@ -11612,8 +11612,8 @@ status:
       note: Local uniformization in transcendence degree n over fields of characteristic p, for the valuations of rank 1. This is a definition of a proposition, not an axiom. It is open for n equal to 4 and p prime.
     - name: Singularity.RankOneReductionInDim
       kind: statement
-      status: known
-      note: The reduction to rank 1. Local uniformization for the valuations of rank 1 in each transcendence degree at most n gives local uniformization in transcendence degree n. This is a theorem of Novacoski and Spivakovsky (2014), but the exact hypotheses of the paper are not checked against this form. This is a definition of a proposition. The package does not yet prove it. Box B5 of issue #687 proves it from Volume 9, Proposition 3.43.8 of the handbook, and this work is in progress.
+      status: proved
+      note: The reduction to rank 1. Local uniformization for the valuations of rank 1 in each transcendence degree at most n gives local uniformization in transcendence degree n. This is a theorem of Novacoski and Spivakovsky (2014), but the exact hypotheses of the paper are not checked against this form. This is a definition of a proposition. Proved as T6RankReduction.rankOneReductionInDim_holds (issue #687, boxes B5 and A1), from Volume 9, Proposition 3.43.8 of the handbook.
     - name: Singularity.LocalUniformizationRankOneAlgebraicInDim
       kind: statement
       status: open
@@ -15512,6 +15512,62 @@ status:
       kind: theorem
       status: proved
       note: 'Target T6, issue #687, box A5. Singularity.LocalUniformizationCompleteCase p gives local uniformization for a valuation with value group Z and residue field algebraic over an algebraically closed k. Volume 9, Proposition 2.7.9, part 3 of the handbook.'
+    - name: Singularity.T6RankReduction.nonempty_ringEquiv_quotient_ker
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B5. For a surjection phi from A onto a domain B and a prime Q of B with P the inverse image of Q, the ring A_P modulo (ker phi) A_P is isomorphic to B_Q.'
+    - name: Singularity.T6RankReduction.isRegularLocalRing_center_iff_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B5. For models A in A'''' in A[1/a] in a coarsening V_1 with v_1(a) = 1, the local ring of A at the center of V_1 is regular if and only if the local ring of A'''' is regular.'
+    - name: Singularity.T6RankReduction.exists_isRegularLocalRing_center_coarsening
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B5. Step (i) of the proof of Proposition 3.43.8 of Volume 9 of the handbook. If the coarsening V_1 has local uniformization, then each finite subset of V lies in an affine model A_1 in V with a regular local ring at the center of V_1.'
+    - name: Singularity.T6RankReduction.exists_common_denominator
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B5. Finitely many fractions rho(x)/rho(x'''') with rho(x'''') not 0 have a common denominator rho(y).'
+    - name: Singularity.T6RankReduction.residueAlgHom
+      kind: definition
+      status: proved
+      note: 'Target T6, issue #687, box B5. The k-algebra map from a subalgebra A of the coarsening V_1 to the residue field of V_1.'
+    - name: Singularity.T6RankReduction.residueAlgHom_apply
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B5. The value of residueAlgHom at a is the residue of a.'
+    - name: Singularity.T6RankReduction.exists_regular_quotient
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B5. Step (ii) of the proof of Proposition 3.43.8 of Volume 9 of the handbook. If the residue field of V_1 has transcendence degree less than n and local uniformization holds below n, then an affine model A_1 in V lies in an affine model A_2 in V such that the local ring of A_2 at the center of V modulo the center of V_1 is regular. A regular local ring of A_1 at the center of V_1 stays regular for A_2.'
+    - name: Singularity.T6RankReduction.hasLocalUniformization_of_two_le_ringKrullDim
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box B5. Volume 9, Proposition 3.43.8 of the handbook. If local uniformization holds in each transcendence degree less than n, then each valuation of rank at least 2 of a function field of transcendence degree n has local uniformization.'
+    - name: Singularity.T6RankReduction.hasLocalUniformization_of_ringKrullDim_eq_one_imp
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, box A1. If local uniformization holds in each transcendence degree less than n, then local uniformization of a valuation V of rank 1 gives local uniformization of V for each V. A valuation ring of dimension 0 is the field K.'
+    - name: Singularity.T6RankReduction.rankOneReductionInDim_holds
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687, boxes B5 and A1. RankOneReductionInDim p n holds for each p and n. The axioms are propext, Classical.choice and Quot.sound. The form RankOneReductionOverField of T6Statements is not proved here.'
+    - name: Singularity.T6RankReduction.localUniformizationInDim_iff_rankOneAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687. Volume 9, Theorem 3.43.9 of the handbook. If local uniformization holds in each transcendence degree less than n, then local uniformization in transcendence degree n is equivalent to LocalUniformizationRankOneAlgebraicInDim p n.'
+    - name: Singularity.T6RankReduction.forall_localUniformizationInDim_iff
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687. Volume 9, Corollary 3.43.11 of the handbook. Local uniformization in characteristic p holds in each transcendence degree if and only if LocalUniformizationRankOneAlgebraicInDim p n holds for each n at least 1. The core case is not proved.'
+    - name: Singularity.T6RankReduction.hasLocalUniformization_of_two_le_ringKrullDim_four
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687. Volume 9, Corollary 3.43.10 of the handbook, for rank at least 2. With LocalUniformizationTrdegTwo and localUniformization_three as hypotheses, each valuation of rank at least 2 of a function field of transcendence degree 4 in characteristic p prime has local uniformization.'
+    - name: Singularity.T6RankReduction.localUniformizationInDim_four_iff
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687. Volume 9, Corollary 3.43.10 of the handbook. With LocalUniformizationTrdegTwo and localUniformization_three as hypotheses, local uniformization in characteristic p prime and transcendence degree 4 is equivalent to LocalUniformizationRankOneAlgebraicInDim p 4. The core case in dimension 4 stays open.'
     - name: Singularity.T9Kaplansky.aeval_eq_sum_hasseDeriv
       kind: theorem
       status: proved
