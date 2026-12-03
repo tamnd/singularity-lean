@@ -325,7 +325,7 @@ theorem unionTieRational_of_unionTameRootChange (h : UnionTameRootChange.{u} p r
     T2DefectStep.eq_one_of_valuation_root_eq_one hS hφ hψ'φ hu
   have hM' := T2DefectStep.isAlgebraicallyMaximalIn_unionBase_of_eq_one hp hS hd h1ψ'
   obtain ⟨cs', hcs'⟩ := exists_isTranscendentalPseudoLimit hC' hM'
-  have hobs' := oddPart_rootBase hS hd hφ (Nat.mul_pos hn₀ hd0) (Nat.Coprime.mul hcop hdp) hψ'φ
+  have hobs' := oddPart_rootBase hS hd hφ (Nat.mul_pos hn₀ hd0) (Nat.Coprime.mul_left hcop hdp) hψ'φ
     (T2Perturbation.IsCoordinateOver.base_le hC') hC'.value
   obtain ⟨f', hf'j, hf'0⟩ := exists_map_of_le hBB' f θ₀
   have hf' : aeval θ₀ f' = (θ ^ p - θ) - (c ^ p - c) := by
