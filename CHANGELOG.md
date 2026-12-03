@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.7.3 - 2026-12-04
+
 ### Added
 
 - Prove box E9 of Target T8 of the milestone S16 (issue #686), in `Singularity/Valuation/T8Completion.lean`. `Singularity.T8Completion.modelRestriction` proves `ModelRestriction k K` for each field extension, with no hypothesis. `Singularity.T8Completion.exists_isNormalCompletion_singleton` gives a normal completion of an affine model, and `Singularity.T8Completion.exists_completion_of_isModel` gives the part of a normal completion of a model that box E8 uses. So `Singularity.T8Completion.patchFourAlgClosed_of_fundamentalTheoremInDim'` proves that `Fund_4` gives `PatchFour` over algebraically closed fields, with no other hypothesis. The full `CompleteNormalCompletion k K` follows from the theorem of Nagata on compactification, which is the named statement `Singularity.T8Completion.NagataCompactification` (`completeNormalCompletion_of_nagataCompactification`).
