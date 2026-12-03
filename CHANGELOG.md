@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Connect the three settings of the proof of Theorem 7.3.12 (Theorem 6.8.3) of Volume 9 of the handbook for box B4 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3CompletionEmbedding.lean`. `Singularity.T3CompletionEmbedding.completionEquiv` identifies the completion $\hat F$ with the closure of $F$ in a complete field $\Omega$. `Singularity.T3CompletionEmbedding.isPBasisIn_topologicalClosure` moves a $p$-basis of $\hat F$ to this closure, and `Singularity.T3CompletionEmbedding.mem_fieldClosure_algebraicClosure_iff` and `Singularity.T3CompletionEmbedding.imageField_adjoin_eq_genField` identify the fields of Theorem 7.3.4 with those of Proposition 7.3.7.
+
 ## 0.9.1 - 2026-12-04
 
 ### Added

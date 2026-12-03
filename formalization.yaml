@@ -14150,6 +14150,94 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.3.10, part 2 (Lemma 6.6.6), of the handbook. If the values of y_1, ..., y_d are independent modulo p, then x in part 1 can have x_i = y_i w_i^p for i < d, so the classes of the values modulo p do not change. The bound d <= m is a hypothesis."
+    - name: Singularity.T3CompletionEmbedding.isUniformInducing_of_valuation_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. A ring map between valued fields with values in the nonnegative reals that keeps the values is a uniform embedding."
+    - name: Singularity.T3CompletionEmbedding.completionHom
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The map from the completion of F to a complete field Omega that extends a uniform embedding of F."
+    - name: Singularity.T3CompletionEmbedding.completionHom_coe
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The map of the completion extends the map of F."
+    - name: Singularity.T3CompletionEmbedding.completionHom_comp_coe
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The map of the completion composed with the map of F into its completion is the map of F."
+    - name: Singularity.T3CompletionEmbedding.isUniformInducing_completionHom
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The map of the completion is a uniform embedding."
+    - name: Singularity.T3CompletionEmbedding.range_completionHom
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The image of the completion of F in Omega is the closure of the image of F."
+    - name: Singularity.T3CompletionEmbedding.fieldRange_completionHom
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The image of the completion of F in Omega is the closure of the image of F, as a subfield."
+    - name: Singularity.T3CompletionEmbedding.completionHom_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The map of the completion takes values in the closure of the image of F."
+    - name: Singularity.T3CompletionEmbedding.completionEquiv
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The completion of F is isomorphic to the closure of the image of F in Omega."
+    - name: Singularity.T3CompletionEmbedding.coe_completionEquiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The isomorphism of the completion with the closure is the map of the completion."
+    - name: Singularity.T3CompletionEmbedding.pDegree_eq_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. Isomorphic fields have the same p-degree."
+    - name: Singularity.T3CompletionEmbedding.isPBasis_of_isPIndependent
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. A p-independent finite set B with [K : K^p] = p ^ |B| is a p-basis."
+    - name: Singularity.T3CompletionEmbedding.isPBasis_image_ringEquiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. An isomorphism of fields maps a p-basis to a p-basis."
+    - name: Singularity.T3CompletionEmbedding.isPBasisIn_image_val
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. A p-basis of a subfield L of Omega, as a field, is a p-basis of L in the sense of IsPBasisIn."
+    - name: Singularity.T3CompletionEmbedding.isPBasisIn_topologicalClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.12, the proof (Theorem 6.8.3), of the handbook. A p-basis of the completion of F maps to a p-basis of the closure of F in Omega, as Proposition 7.3.7 needs."
+    - name: Singularity.T3CompletionEmbedding.pSubring_eq_bot
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. If k is perfect, then the ring k K^p is the ring K^p."
+    - name: Singularity.T3CompletionEmbedding.isPBasis_iff_bot
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. If k is perfect, then a finite set is a p-basis over k if and only if it is a p-basis over the prime field."
+    - name: Singularity.T3CompletionEmbedding.isSequentiallyComplete_of_completeSpace
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. A complete valued field is sequentially complete."
+    - name: Singularity.T3CompletionEmbedding.mem_fieldClosure_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.4 of the handbook. The closure fieldClosure of the image of a field is its topological closure in Omega."
+    - name: Singularity.T3CompletionEmbedding.mem_fieldClosure_algebraicClosure_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.4 and Proposition 7.3.7 of the handbook. The closure of the algebraic closure of K in Omega is the field C of Proposition 7.3.7."
+    - name: Singularity.T3CompletionEmbedding.imageField_adjoin
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.4 of the handbook. The image in Omega of the field k(S) is the subfield that the images of k and S generate."
+    - name: Singularity.T3CompletionEmbedding.imageField_adjoin_eq_genField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.4 and Proposition 7.3.7 of the handbook. The image in Omega of the field k(x) is the field genField of Proposition 7.3.7."
     - name: Singularity.T3IndexChain.relfinrank_closure_insert_eq
       kind: theorem
       status: proved
