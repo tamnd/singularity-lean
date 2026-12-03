@@ -23,7 +23,7 @@ Then the file removes the hypothesis `RegularParametersArePBasis` from the theor
 
 ## What is not proved
 
-* The statement that `T_A` has dimension one and residue field `k` for the pairs of the class `C(1, k)` (Volume 9, Lemma 2.8.2, part 3, box B1.3) is a hypothesis of `Singularity.monomialJacobian_of_forall_ringKrullDim_eq_one`.
+* The statement that `T_A` has dimension one and residue field `k` for the pairs of the class `C(1, k)` (Volume 9, Lemma 2.8.2, part 3, box B1.3) is a hypothesis of `Singularity.monomialJacobian_of_forall_ringKrullDim_eq_one`. `Singularity/Valuation/T7MonomialJacobianOne.lean` proves it and gives `MJ(1, k)`.
 
 ## References
 
@@ -107,12 +107,12 @@ section Pair
 variable (p : ℕ) [Fact p.Prime] (k : Type v) [Field k] [CharP k p] [PerfectRing k p]
   {F : Type u} [Field F] [Algebra k F]
 
-/-- **`MJ(F, ν)` in dimension one** (Volume 9, Proposition 2.8.14 of the handbook, Proposition 11.6.3 of the textbook). Let `k` be a perfect field of characteristic `p`, and let `V` be a valuation subring of `F`. Assume that for each intermediate field `M` of `F/k` and each affine model `A ⊆ V ∩ M` of `M/k` whose local ring `T_A` at the center is regular, `T_A` has dimension one and residue field `k`. Then `MJ(F, V)` holds, with `A' = A`.
+/-- **`MJ(F, ν)` in dimension one** (Volume 9, Proposition 2.8.14 of the handbook, Proposition 11.6.3 of the textbook). Let `k` be a perfect field of characteristic `p`, and let `V` be a valuation subring of `F`. Assume that for each intermediate field `M` of `F/k` with `[F : M] < ∞` and each affine model `A ⊆ V ∩ M` of `M/k` whose local ring `T_A` at the center is regular, `T_A` has dimension one and residue field `k`. Then `MJ(F, V)` holds, with `A' = A`.
 
 A generator `x` of the maximal ideal of `T_A` is a regular system of parameters, so it is a `p`-basis (`Singularity.regularParametersArePBasis`). The derivation `∂_x` of the `p`-basis and `x` are a family of coordinates, and `Singularity.monomialJacobian_of_forall_exists_coordinate` applies. -/
 theorem monomialJacobian_of_forall_ringKrullDim_eq_one (V : ValuationSubring F)
-    (hdim : ∀ (M : Type u) [Field M] [Algebra k M] [Algebra M F] [IsScalarTower k M F]
-      (A : Subalgebra k M),
+    (hdim : ∀ (M : Type u) [Field M] [Algebra k M] [Algebra M F] [IsScalarTower k M F],
+      FiniteDimensional M F → ∀ A : Subalgebra k M,
       (∀ a ∈ A, a ∈ V.comap (algebraMap M F)) → IsAffineModel A →
         ∀ [IsRegularLocalRing (centerSubring (V.comap (algebraMap M F)) A.toSubring)],
           ringKrullDim (centerSubring (V.comap (algebraMap M F)) A.toSubring) = 1 ∧
@@ -121,8 +121,8 @@ theorem monomialJacobian_of_forall_ringKrullDim_eq_one (V : ValuationSubring F)
     MonomialJacobian p k V := by
   classical
   refine monomialJacobian_of_forall_exists_coordinate p k V ?_
-  intro M _ _ _ _ A hAV hA _
-  obtain ⟨hd, hκ⟩ := hdim M A hAV hA
+  intro M _ _ _ _ hfin A hAV hA _
+  obtain ⟨hd, hκ⟩ := hdim M hfin A hAV hA
   set T := centerSubring (V.comap (algebraMap M F)) A.toSubring
   have := essFiniteType_centerSubring (V := V.comap (algebraMap M F)) hA.1
   have : CharP T p := charP_of_injective_algebraMap (algebraMap k T).injective p

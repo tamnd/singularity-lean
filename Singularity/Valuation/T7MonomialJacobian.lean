@@ -48,7 +48,7 @@ For Proposition 2.8.13, let `s ⊆ V` be finite. The theorem of Temkin and the F
 
 ## What is not proved
 
-* The file does not construct the coordinate of `T_A` in dimension one. It needs that `T_A` has dimension `n = 1` (Volume 9, Lemma 2.8.2, part 3, box B1.3 of Level 1) and a `p`-basis of `T_A`. `Singularity/Valuation/T7RegularPBasis.lean` gives the `p`-basis (`Singularity.monomialJacobian_of_forall_ringKrullDim_eq_one`). So `MJ(1, k)` is proved for the pairs where `T_A` has dimension one and residue field `k`, and for the local ring of the affine line at a point.
+* The file does not construct the coordinate of `T_A` in dimension one. It needs that `T_A` has dimension `n = 1` (Volume 9, Lemma 2.8.2, part 3, box B1.3 of Level 1) and a `p`-basis of `T_A`. `Singularity/Valuation/T7RegularPBasis.lean` gives the `p`-basis (`Singularity.monomialJacobian_of_forall_ringKrullDim_eq_one`). `Singularity/Valuation/T7MonomialJacobianOne.lean` proves that `T_A` has dimension one and residue field `k` for the pairs of the class `C(1, k)`, so `MJ(1, k)` holds (`Singularity.monomialJacobianInDim_one`).
 * `MJ(n, k)` for `n ≥ 2` is not proved. It is open for `n ≥ 4` (Problem 2.8.16).
 * The theorem of Temkin (`Singularity.localUniformization_inseparable`) is an explicit hypothesis of Proposition 2.8.13. The library does not prove it.
 
@@ -254,12 +254,12 @@ section Pair
 
 variable (p : ℕ) (k : Type v) [Field k] {F : Type u} [Field F] [Algebra k F]
 
-/-- **`MJ(F, ν)` in dimension one** (Volume 9, Proposition 2.8.14 of the handbook, Proposition 11.6.3 of the textbook). Let `V` be a valuation subring of `F`. Assume that for each intermediate field `M` of `F/k` and each affine model `A ⊆ V ∩ M` of `M/k` whose local ring `T_A` at the center is regular, `T_A` has a family of coordinates of one element `x` that generates its maximal ideal. Then `MJ(F, V)` holds, with `A' = A`.
+/-- **`MJ(F, ν)` in dimension one** (Volume 9, Proposition 2.8.14 of the handbook, Proposition 11.6.3 of the textbook). Let `V` be a valuation subring of `F`. Assume that for each intermediate field `M` of `F/k` with `[F : M] < ∞` and each affine model `A ⊆ V ∩ M` of `M/k` whose local ring `T_A` at the center is regular, `T_A` has a family of coordinates of one element `x` that generates its maximal ideal. Then `MJ(F, V)` holds, with `A' = A`.
 
 In the handbook the hypothesis holds for the pairs of the class `C(1, k)`: `T_A` is a regular local ring of dimension one with residue field `k` (Lemma 2.8.2, part 3), so it is a discrete valuation ring, and a parameter `x` with the derivation `∂_x` is a family of coordinates (Volume 5, Lemma 4.4.1). The library proves this for the local ring of the affine line at a point (`Singularity.monomialJacobian_dim_one_originLocalRing`). -/
 theorem monomialJacobian_of_forall_exists_coordinate (V : ValuationSubring F)
-    (hcoord : ∀ (M : Type u) [Field M] [Algebra k M] [Algebra M F] [IsScalarTower k M F]
-      (A : Subalgebra k M),
+    (hcoord : ∀ (M : Type u) [Field M] [Algebra k M] [Algebra M F] [IsScalarTower k M F],
+      FiniteDimensional M F → ∀ A : Subalgebra k M,
       (∀ a ∈ A, a ∈ V.comap (algebraMap M F)) → IsAffineModel A →
         ∀ [IsRegularLocalRing (centerSubring (V.comap (algebraMap M F)) A.toSubring)],
           ∃ (D : Fin 1 → Derivation ℤ (centerSubring (V.comap (algebraMap M F)) A.toSubring)
@@ -269,8 +269,8 @@ theorem monomialJacobian_of_forall_exists_coordinate (V : ValuationSubring F)
               maximalIdeal (centerSubring (V.comap (algebraMap M F)) A.toSubring) =
                 Ideal.span {x 0}) :
     MonomialJacobian p k V := by
-  intro M _ _ _ _ _ A hAV hA hreg f hfA hf
-  obtain ⟨D, x, hc, hm⟩ := hcoord M A hAV hA
+  intro M _ _ _ _ hfin A hAV hA hreg f hfA hf
+  obtain ⟨D, x, hc, hm⟩ := hcoord M hfin A hAV hA
   set T := centerSubring (V.comap (algebraMap M F)) A.toSubring
   refine ⟨A, le_rfl, hAV, hA, hreg, ⟨f, le_centerSubring A.toSubring hfA⟩, rfl, ?_⟩
   refine hc.hasMonomialLogJacobian_of_unique hm fun ⟨g, hg⟩ => hf ⟨g, ?_⟩
