@@ -9,11 +9,13 @@ import Singularity.Statements.Embedded
 /-!
 # The theorem of de Jong
 
-This file states the theorem of de Jong on regular alterations [dJ96, Theorem 4.1], Theorem 1.2.1 of Volume 8 of the handbook (node SG0000001K). The statement `deJongAlteration` is a definition of a proposition. This file does not prove it.
+This file states the theorem of de Jong on regular alterations [dJ96, Theorem 4.1], Volume 8, Section 1.2, Theorem 1.2.1 of the handbook (node SG0000001K). The statement `deJongAlteration` is a definition of a proposition. This file does not prove it.
+
+## Main results
 
 The file also states the weak form in a fixed dimension and characteristic, `RegularAlterationInDim p n`: each integral variety of dimension at most `n` over a field of characteristic `p` has a regular alteration. It proves two implications.
 
-1. `regularAlterationInDim_of_deJongAlteration`: the theorem of de Jong implies the weak form in each dimension and characteristic. Take the empty closed set. The source of the alteration is open in a regular scheme, so it is regular.
+1. `regularAlterationInDim_of_deJongAlteration`: the theorem of de Jong implies the weak form in each dimension and characteristic. Take the empty closed set. The source of the alteration is open in a regular scheme, so it is regular. This is Volume 8, Corollary 1.2.2 for an integral variety, without the quasi-projective part.
 2. `regularAlterationInDim_of_integralResolutionInDim`: resolution of integral varieties in dimension `n` implies the weak form in dimension `n`, because a resolution of an integral variety is a regular alteration (`Singularity.IsResolution.isAlteration`). The same holds with `ResolutionInDim` (`regularAlterationInDim_of_resolutionInDim`).
 
 ## The moduli of stable curves

@@ -9,13 +9,17 @@ import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 /-!
 # The quotient of a Galois alteration
 
-This file proves the algebraic steps of parts 1, 2 and 3 of Volume 8, Proposition 3.1.4 of the handbook. Let `A` be a normal domain with field of fractions `K`.
+This file proves the algebraic steps of parts 1, 2 and 3 of Volume 8, Section 3.1, Proposition 3.1.4 of the handbook. Let `A` be a normal domain with field of fractions `K`.
+
+## Main results
 
 * Let `L'/K` be an extension. Each `K`-automorphism of `L'` maps an element that is integral over `A` to an element that is integral over `A` (`isIntegral_algEquiv_apply`). So the group acts on the integral closure `B` of `A` in `L'`.
 * For a subgroup `H` of the `K`-automorphisms of `L'`, an element of `L'` is in `B` and fixed by `H` if and only if it is in the fixed field `L'^H` and integral over `A` (`mem_integralClosure_and_fixed_iff`). So `B^H` is the integral closure of `A` in `L'^H`.
 * Let `M/K` be purely inseparable, of exponential characteristic `q`. If `b ∈ M` is integral over `A`, then `b^(q^n) ∈ A` for some `n` (`exists_algebraMap_eq_pow_of_isPurelyInseparable`).
 * Let `R → S` be a ring map such that each element of `S` has a power with a positive exponent in the image of `R`. Then two primes of `S` with the same inverse image in `R` are equal (`eq_of_comap_eq_of_forall_exists_pow`).
 * So, for the integral closure `A_M` of `A` in `M`, the map `Spec A_M → Spec A` is injective (`eq_of_comap_eq_integralClosure`).
+
+## What is not proved
 
 The surjectivity of `Spec A_M → Spec A`, the claim on the residue fields, the claim that the map is a universal homeomorphism, and the gluing to schemes are not proved.
 -/

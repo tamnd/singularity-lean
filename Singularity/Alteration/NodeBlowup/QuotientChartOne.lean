@@ -9,31 +9,24 @@ import Mathlib.RingTheory.Ideal.Span
 /-!
 # The first chart of the blowup of a node family
 
-This file gives an algebraic part of Proposition 2.1.5 of Volume 8, Section 2.1 of the handbook.
+This file gives an algebraic part of Volume 8, Section 2.1, Proposition 2.1.5 of the handbook.
 
-Let `k` be a commutative ring. Let `σ` be a type of variables `t i`. There is one more variable
-`t₁`. Let `g` be a polynomial in `t₁` and the `t i`. We use `Option σ` for these variables:
-`none` is `t₁` and `some i` is `t i`. The ring `P` is `k[u, v, t₁, t] / (u v - t₁ g)`.
+Let `k` be a commutative ring. Let `σ` be a type of variables `t i`. There is one more variable `t₁`. Let `g` be a polynomial in `t₁` and the `t i`. We use `Option σ` for these variables: `none` is `t₁` and `some i` is `t i`. The ring `P` is `k[u, v, t₁, t] / (u v - t₁ g)`.
 
-The first chart of the blowup of `(u, t₁)` adds the variable `s = t₁ / u`. In this chart we have
-`t₁ = u s`, and the strict transform of `u v - t₁ g` is `v - s g(u s, t)`. Thus we use the ring
-`k[u, v, s, t₁, t] / J` with `J = (t₁ - u s, v - s g)`.
+The first chart of the blowup of `(u, t₁)` adds the variable `s = t₁ / u`. In this chart we have `t₁ = u s`, and the strict transform of `u v - t₁ g` is `v - s g(u s, t)`. Thus we use the ring `k[u, v, s, t₁, t] / J` with `J = (t₁ - u s, v - s g)`.
 
-## Main declarations
+## Main results
 
-* `NodeChartVar σ`: the variables `u, v, s, t₁, t i`.
-* `NodeChartSmallVar σ`: the variables `u, s, t i`.
-* `nodeChartIdeal g`: the ideal `J = (t₁ - u s, v - s g)`.
-* `nodeChart_relation_mem`: the node relation `u v - t₁ g` is in `J`.
-* `nodeChartFromNode g`: the algebra map from `P[s]` to `k[u, v, s, t₁, t] / J`.
-* `nodeChartEquiv g`: the algebra isomorphism from `k[u, v, s, t₁, t] / J` to the polynomial
-  ring `k[u, s, t]`. It sends `t₁` to `u s` and `v` to `s g(u s, t)`.
+* `Singularity.Algebra.NodeChartVar σ`: the variables `u, v, s, t₁, t i`.
+* `Singularity.Algebra.NodeChartSmallVar σ`: the variables `u, s, t i`.
+* `Singularity.Algebra.nodeChartIdeal g`: the ideal `J = (t₁ - u s, v - s g)`.
+* `Singularity.Algebra.nodeChart_relation_mem`: the node relation `u v - t₁ g` is in `J`.
+* `Singularity.Algebra.nodeChartFromNode g`: the algebra map from `P[s]` to `k[u, v, s, t₁, t] / J`.
+* `Singularity.Algebra.nodeChartEquiv g`: the algebra isomorphism from `k[u, v, s, t₁, t] / J` to the polynomial ring `k[u, s, t]`. It sends `t₁` to `u s` and `v` to `s g(u s, t)`.
 
-## Gaps
+## What is not proved
 
-We do not prove that `k[u, v, s, t₁, t] / J` is the chart `P[t₁ / u]` of the blowup. For this
-step, we must show that `J` is the ideal of `P[s] / (t₁ - u s)` modulo the `u`-torsion. The
-handbook uses a dimension argument for this step. We also do not treat the second chart.
+We do not prove that `k[u, v, s, t₁, t] / J` is the chart `P[t₁ / u]` of the blowup. For this step, we must show that `J` is the ideal of `P[s] / (t₁ - u s)` modulo the `u`-torsion. The handbook uses a dimension argument for this step. The second chart is in `Singularity/Alteration/NodeBlowup/QuotientChartTwo.lean`.
 -/
 
 namespace Singularity.Algebra

@@ -7,8 +7,10 @@ import Mathlib
 /-!
 # The algebraic core of the dimension criterion for alterations
 
-This file proves Volume 8, Lemma 1.1.4 of the handbook in part. It proves the two algebraic
+This file proves Volume 8, Section 1.1, Lemma 1.1.4 of the handbook in part. It proves the two algebraic
 steps of the proof. It does not prove the scheme statement.
+
+## Main results
 
 1. `Singularity.finiteDimensional_iff_trdeg_eq`: let `k ⊆ K ⊆ L` be fields, with `L` finitely
    generated as a field over `K`, and with `trdeg_k K` finite. Then `L` is finite over `K` if
@@ -21,6 +23,8 @@ steps of the proof. It does not prove the scheme statement.
 3. `Singularity.isAlgebraic_of_isFractionRing`: if `A → B` is injective and `Frac B` is
    algebraic over `Frac A`, then each element of `B` is algebraic over `A`. So the hypothesis
    of the second result holds in the setting of the handbook.
+
+## What is not proved
 
 The passage from these algebraic facts to schemes is not in this file: the equality of the
 dimension of an integral variety with the transcendence degree of its function field, and the

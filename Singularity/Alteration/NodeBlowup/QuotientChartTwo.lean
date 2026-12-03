@@ -7,35 +7,27 @@ import Singularity.Alteration.NodeBlowup.QuotientChartOne
 /-!
 # The second chart of the blowup of a node family
 
-This file gives an algebraic part of Proposition 2.1.5 of Volume 8, Section 2.1 of the handbook.
-We use the notation of `Singularity.Alteration.NodeBlowup.QuotientChartOne`. The ring `P` is
-`k[u, v, t₁, t] / (u v - t₁ g)`.
+This file gives an algebraic part of Volume 8, Section 2.1, Proposition 2.1.5 of the handbook. We use the notation of `Singularity.Alteration.NodeBlowup.QuotientChartOne`. The ring `P` is `k[u, v, t₁, t] / (u v - t₁ g)`.
 
-The second chart of the blowup of `(u, t₁)` adds the variable `s = u / t₁`. The handbook calls
-this variable `u'`. In this chart we have `u = t₁ s`, and the strict transform of `u v - t₁ g` is
-`s v - g`. Thus we use the ring `k[u, v, s, t₁, t] / J₂` with `J₂ = (u - t₁ s, s v - g)`. We have
+The second chart of the blowup of `(u, t₁)` adds the variable `s = u / t₁`. The handbook calls this variable `u'`. In this chart we have `u = t₁ s`, and the strict transform of `u v - t₁ g` is `s v - g`. Thus we use the ring `k[u, v, s, t₁, t] / J₂` with `J₂ = (u - t₁ s, s v - g)`. We have
 
   `u v - t₁ g = v (u - t₁ s) + t₁ (s v - g)`,
 
 so the node relation is in `J₂`.
 
-## Main declarations
+## Main results
 
-* `NodeChartTwoSmallVar σ`: the variables `s, v, t₁, t i` of the ring `C₂`.
-* `nodeChartTwoSmallIdeal g`: the ideal `(s v - g)` of `k[s, v, t₁, t]`.
-* `nodeChartTwoIdeal g`: the ideal `J₂ = (u - t₁ s, s v - g)`.
-* `nodeChartTwo_relation_mem`: the node relation `u v - t₁ g` is in `J₂`.
-* `nodeChartTwoFromNode g`: the algebra map from `P[s]` to `k[u, v, s, t₁, t] / J₂`.
-* `nodeChartTwoEquiv g`: the algebra isomorphism from `k[u, v, s, t₁, t] / J₂` to
-  `C₂ = k[s, v, t₁, t] / (s v - g)`. It sends `u` to `t₁ s`.
-* `nodeChartTwoNodeMap g`: the composite algebra map from `P[s]` to `C₂`.
+* `Singularity.Algebra.NodeChartTwoSmallVar σ`: the variables `s, v, t₁, t i` of the ring `C₂`.
+* `Singularity.Algebra.nodeChartTwoSmallIdeal g`: the ideal `(s v - g)` of `k[s, v, t₁, t]`.
+* `Singularity.Algebra.nodeChartTwoIdeal g`: the ideal `J₂ = (u - t₁ s, s v - g)`.
+* `Singularity.Algebra.nodeChartTwo_relation_mem`: the node relation `u v - t₁ g` is in `J₂`.
+* `Singularity.Algebra.nodeChartTwoFromNode g`: the algebra map from `P[s]` to `k[u, v, s, t₁, t] / J₂`.
+* `Singularity.Algebra.nodeChartTwoEquiv g`: the algebra isomorphism from `k[u, v, s, t₁, t] / J₂` to `C₂ = k[s, v, t₁, t] / (s v - g)`. It sends `u` to `t₁ s`.
+* `Singularity.Algebra.nodeChartTwoNodeMap g`: the composite algebra map from `P[s]` to `C₂`.
 
-## Gaps
+## What is not proved
 
-We do not prove that `k[u, v, s, t₁, t] / J₂` is the chart `P[u / t₁]` of the blowup. For this
-step, we must show that `J₂` is the ideal of `P[s] / (u - t₁ s)` modulo the `t₁`-torsion. The
-handbook uses a dimension argument for this step. We do not prove that `C₂` is a domain, and we do
-not prove that the two charts cover the blowup.
+We do not prove that `k[u, v, s, t₁, t] / J₂` is the chart `P[u / t₁]` of the blowup. For this step, we must show that `J₂` is the ideal of `P[s] / (u - t₁ s)` modulo the `t₁`-torsion. The handbook uses a dimension argument for this step. We do not prove that `C₂` is a domain, and we do not prove that the two charts cover the blowup.
 -/
 
 namespace Singularity.Algebra

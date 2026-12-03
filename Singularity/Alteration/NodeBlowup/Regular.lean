@@ -10,14 +10,20 @@ import Singularity.Algebra.MonomialParameter
 /-!
 # The node over a regular local ring
 
-This file proves Volume 8, Lemma 2.1.3 of the handbook, with the regularity of `A[[u, v]]` as a hypothesis. Let `(A, 𝔪_A)` be a local ring, let `h ∈ 𝔪_A`, and let `B = A[[u, v]] / (uv - h)`. If `A[[u, v]]` is a regular local ring, then `B` is a regular local ring if and only if `h ∉ 𝔪_A²`.
+This file proves Volume 8, Section 2.1, Lemma 2.1.3 and Corollary 2.1.4 of the handbook, with the regularity of `A[[u, v]]` as a hypothesis. Let `(A, 𝔪_A)` be a local ring, let `h ∈ 𝔪_A`, and let `B = A[[u, v]] / (uv - h)`. If `A[[u, v]]` is a regular local ring, then `B` is a regular local ring if and only if `h ∉ 𝔪_A²`.
+
+## Main results
 
 * `Singularity.Algebra.isRegularLocalRing_quotient_span_singleton_iff`: let `(P, 𝔫)` be a regular local ring and let `f ∈ 𝔫` be nonzero. Then `P / (f)` is regular if and only if `f ∉ 𝔫²`. If `f ∈ 𝔫²`, the maximal ideal of `P / (f)` needs as many generators as `𝔫`, but the dimension goes down by 1.
 * `Singularity.Algebra.X_mul_X_sub_C_mem_sq_iff`: in `A[[u, v]]`, the element `uv - h` is in `𝔫²` if and only if `h ∈ 𝔪_A²`. The proof applies the constant coefficient map.
 * `Singularity.Algebra.isRegularLocalRing_quotient_X_mul_X_sub_C_iff`: Lemma 2.1.3.
 * `Singularity.Algebra.isRegularLocalRing_quotient_X_mul_X_sub_C_monomial_iff`: Corollary 2.1.4 for `h = ε t₁^n₁ ⋯ t_r^n_r`.
 
-The power series are in a type `σ` of variables, and `u` and `v` are `X i` and `X j`. The fact that `A[[u, v]]` is a regular local ring of dimension `dim A + 2` when `A` is regular [Mat89, Theorem 19.5] is not in Lean, so the last two theorems take it as a hypothesis.
+The power series are in a type `σ` of variables, and `u` and `v` are `X i` and `X j`. The last theorem uses `Singularity.Algebra.iff_sum_eq_one_of_iff_notMem_sq` of `Singularity/Algebra/MonomialParameter.lean`, the part of Corollary 2.1.4 on `𝔪²`.
+
+## What is not proved
+
+The fact that `A[[u, v]]` is a regular local ring of dimension `dim A + 2` when `A` is regular [Mat89, Theorem 19.5] is not in Lean, so the last two theorems take it as a hypothesis.
 -/
 
 open IsLocalRing Ideal

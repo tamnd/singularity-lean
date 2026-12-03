@@ -11,14 +11,15 @@ import Mathlib.FieldTheory.Separable
 /-!
 # The cross-ratio, and general position over an infinite field
 
-This file proves algebraic cores of Example 2.2.3 and Lemmas 2.3.3 and 2.3.4 of Volume 8 of the
-handbook, and the easy direction of Remark 2.1.4 of Volume 4.
+This file proves algebraic cores of Volume 8, Section 2.2, Example 2.2.3 and Section 2.3, Lemmas 2.3.3 and 2.3.4 of the handbook, and the easy direction of Volume 4, Section 2.1, Remark 2.1.4. The handbook names the results on the cross-ratio in the Lean line of Volume 8, Hypothesis 2.2.5.
 
 A point of the projective line over a field `K` is given by a nonzero vector `p : Fin 2 → K`,
 up to a nonzero scalar. Two vectors give the same point if and only if their bracket
 `p 0 * q 1 - p 1 * q 0` is `0`. The point `z` of `K` is `![z, 1]`, and `∞` is `![1, 0]`.
 
-Example 2.2.3 (four points on a line).
+## Main results
+
+### Example 2.2.3 (four points on a line)
 
 * `Singularity.p1Bracket`: the bracket `[p, q]` of two vectors of `K²`.
 * `Singularity.crossRatio`: the cross-ratio `[d, a][b, c] / ([b, a][d, c])` of four points. It
@@ -47,7 +48,7 @@ Example 2.2.3 (four points on a line).
 The scheme part of Example 2.2.3 is not proved: the blowup `X` of `P¹ × P¹` in three points, its
 fibres, and the stability and flatness of `X → P¹` are not constructed in Lean.
 
-Lemmas 2.3.3 and 2.3.4 (general position), the counting cores.
+### Lemmas 2.3.3 and 2.3.4 (general position), the counting cores
 
 * `Singularity.exists_forall_notMem_of_ne_top`: over an infinite field, a vector space is not a
   finite union of proper subspaces.
@@ -68,7 +69,7 @@ The geometry of Lemmas 2.3.3 and 2.3.4 is not proved: the projections `X → P^d
 point, the fibration in curves, the Bertini statements (B) and the dimension count for
 hyperplanes are not in Lean.
 
-Remark 2.1.4 of Volume 4 (one resolution or all normal modifications).
+### Volume 4, Remark 2.1.4 (one resolution or all normal modifications)
 
 * `Singularity.r1PushforwardVanishes_of_hasRationalSingularities` and
   `Singularity.r1PushforwardVanishes_of_isRationalSingularity`: if `X` (or `Spec A`) has rational

@@ -12,10 +12,9 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 /-!
 # The reductions of the proof of the theorem of de Jong
 
-This file proves parts of Volume 8, Lemmas 2.3.1, 2.3.2 and 2.3.5, and the algebraic cores of
-Proposition 2.4.2 and Proposition 2.4.4 of the handbook. It follows [dJ96, 4.3 to 4.27].
+This file proves parts of Volume 8, Section 2.3, Lemmas 2.3.1, 2.3.2 and 2.3.5, and the algebraic cores of Section 2.4, Proposition 2.4.2 and Proposition 2.4.4 of the handbook. It follows [dJ96, 4.3 to 4.27].
 
-## Main declarations
+## Main results
 
 * `DeJongSolution k X f Z`: the conclusion of Theorem 1.2.1 for one pair `(X, Z)`, in the form
   of `Singularity.deJongAlteration`. The lemma `deJongAlteration_iff` says that the theorem is
