@@ -11,6 +11,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Changed
 
+- Move the Moh bound files to `Singularity/Threefold/Moh` (step C3 of the milestone issue tamnd/singularity#7). `MohBound` becomes `Moh/Bound`, and `PurelyInseparableOrder` keeps its name. The new root file `Singularity/Threefold/Moh.lean` imports them, and `Singularity.lean` imports the root file. The table of folders in `docs/layout.md` now lists `Singularity/Threefold/Polyhedron` and `Singularity/Threefold/Moh`. The declaration names, the namespaces and the proofs do not change.
 - Move the characteristic polyhedron files to `Singularity/Threefold/Polyhedron` (step C2 of the milestone issue tamnd/singularity#7). `CharacteristicPolyhedron` becomes `Polyhedron/Basic`, `CharacteristicPolyhedronClean` becomes `Polyhedron/Clean`, `CharacteristicPolyhedronExamples` becomes `Polyhedron/Examples` and `PolyhedronInvariants` becomes `Polyhedron/Invariants`. The files `ProjPolyhedronWeight`, `VertexWeight`, `CossartPiltantOmega` and `CossartPiltantOmegaBounds` keep their names. The new root file `Singularity/Threefold/Polyhedron.lean` imports them, and `Singularity.lean` imports the root file. The declaration names, the namespaces and the proofs do not change.
 
 ## 0.4.112 - 2026-12-03

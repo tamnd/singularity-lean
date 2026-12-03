@@ -140,7 +140,7 @@ import Singularity.Bridge.FormalConjectures
 import Singularity.Invariant.Order
 import Singularity.Invariant.MonomialPart
 import Singularity.Invariant.MonomialPartFamily
-import Singularity.Invariant.PurelyInseparableOrder
+import Singularity.Threefold.Moh
 import Singularity.Invariant.ClassicalCoefficientIdeal
 import Singularity.Invariant.OrderAlong
 import Singularity.Invariant.Newton
@@ -153,7 +153,6 @@ import Singularity.Invariant.DerivTransformChart
 import Singularity.Invariant.CenterChartDeriv
 import Singularity.Invariant.Directrix
 import Singularity.Threefold.Polyhedron
-import Singularity.Invariant.MohBound
 import Singularity.Invariant.RigidLayer
 import Singularity.Invariant.LogJacobian
 import Singularity.Invariant.FrobeniusNewton
