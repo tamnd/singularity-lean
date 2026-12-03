@@ -13854,6 +13854,58 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.3.10, Steps 3 to 5 of the proof of part 1 (Lemma 6.8.2), of the handbook, without differentials. A p-basis B ∪ {z_i} with ν(z_i) > ν(y_i) changes to a p-basis B ∪ {y_i + λ_i z_i} with ν(y_i + λ_i z_i) = ν(y_i)."
+    - name: Singularity.T3LogDerivationModule.logModule
+      kind: definition
+      status: proved
+      note: "Volume 9, Definition 6.7.2 of the handbook. The module J_R(D): the R-submodule of K spanned by D(t) and the quotients D(x_j)/x_j."
+    - name: Singularity.T3LogDerivationModule.logLambda
+      kind: definition
+      status: proved
+      note: "Research notes on Target T3, A11, link L5. The module Λ_D: the R-submodule of K spanned by the quotients D(ρ_l)/ρ_l."
+    - name: Singularity.T3LogDerivationModule.logDer_mem_logLambda
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, proof of Lemma A11.4. For a Laurent monomial u in ρ, the quotient D(u)/u is in Λ_D."
+    - name: Singularity.T3LogDerivationModule.apply_mem_span_of_le_jacobson
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.3, part 2, of the handbook, in the form of Nakayama's lemma. If the ideal spanned by Y is in the Jacobson radical, each element of R is a constant modulo this ideal, and the R-span of D(R) is finitely generated, then D(R) is in the R-span of the D(y)."
+    - name: Singularity.T3LogDerivationModule.apply_mem_logModule
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.3, part 2, of the handbook. D(R) ⊆ J_R(D) when the ideal spanned by t and the x_j is in the Jacobson radical, R has residue field k and the R-span of D(R) is finitely generated."
+    - name: Singularity.T3LogDerivationModule.logModule_smul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.3, part 4, of the handbook. J_R(f D) = f J_R(D)."
+    - name: Singularity.T3LogDerivationModule.exists_span_range_eq_span_singleton
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.3, part 5, of the handbook. In a local ring, if the span of a finite family is principal, then one member of the family spans it."
+    - name: Singularity.T3LogDerivationModule.span_range_eq_span_singleton_of_total
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L5, part 3, abstract part. A finite family that is totally ordered by divisibility spans a principal module."
+    - name: Singularity.T3LogDerivationModule.logModule_eq_span_sup_logLambda
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, Lemma A9.6. If each x_j is a Laurent monomial in ρ and each ρ_l is a Laurent monomial in x times a unit of R, then J_R(D) = R D(t) + Λ_D."
+    - name: Singularity.T3LogDerivationModule.apply_mem_logLambda_of_mem_span
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, Lemma A11.4, first claim. If t is a constant plus a k-combination of Laurent monomials in ρ that lie in R, then D(t) is in Λ_D."
+    - name: Singularity.T3LogDerivationModule.logModule_eq_logLambda
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, Lemma A11.4. Under the hypotheses of Lemma A9.6 and with t as in the first claim, J_R(D) = Λ_D."
+    - name: Singularity.T3LogDerivationModule.logLambda_ne_bot
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, Lemma A11.5. If ρ contains the X_j and T - c with c in k(X), and (T, X) is a p-basis of K over k, then Λ_D is not 0 for D not 0."
+    - name: Singularity.T3LogDerivationModule.logModule_inv_smul_eq
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, link L8. If J_R(D) = R g with g not 0, then J_R(g⁻¹ D) = R."
     - name: Singularity.T3CompletionDegree.pSubring_bot_eq
       kind: theorem
       status: proved
