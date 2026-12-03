@@ -24,7 +24,7 @@ In the reduction of Cossart and Piltant (Volume 6, Proposition 2.2.1 of the hand
 ## What is not proved
 
 * Theorem 1.2.6 of Volume 6 [CP19, Theorem 1.5] itself.
-* The choice of the regular local ring `S` of dimension 3 (Noether normalization of a complete local domain, [Mat, Theorem 29.4]) and the passage from `S` to its completion. This file starts from a complete local ring `A` and a power series `G` with the stated properties. It does not show that `A` is regular, and it does not compare the singularities of `A[z]/(z ^ p + c)` and of the original scheme.
+* The choice of the regular local ring `S` of dimension 3 (Noether normalization of a complete local domain, [Mat, Theorem 29.4]) and the passage from `S` to its completion. This file starts from a complete local ring `A` and a power series `G` with the stated properties. It does not show that `A` is regular, and it does not compare the singularities of `A[z]/(z ^ p + c)` and of the original scheme. The Noether normalization of a complete local ring with a coefficient field (Volume 6, Theorem 2.2.4) is in `Singularity.Threefold.InseparableStep.CompleteNoether`.
 * The order of `c`, the patching, and the Galois case 2 of Theorem 1.2.6.
 
 ## References

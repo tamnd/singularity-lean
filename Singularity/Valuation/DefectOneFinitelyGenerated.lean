@@ -7,7 +7,7 @@ import Singularity.Valuation.LocalUniformizationCells
 /-!
 # The statement of Target T1: defect 1 with a finitely generated value group
 
-This file states Target T1 of the milestone HR1 as a definition of type `Prop`. Let `k` be an algebraically closed field of characteristic `p`, let `K/k` be a function field of transcendence degree `r + 1`, and let `V` be a valuation of `K/k` of rank 1 with residue field `k` and a value group that is isomorphic to `ℤ ^ r`. Then the rational rank of `V` is `r` and the transcendence defect is 1. Target T1 asks that `V` has local uniformization. The statement is open for `r + 1 ≥ 4` and `p` prime. The definition is a `Prop`. It is not an axiom, and no theorem of the library assumes it. Nothing in this file proves local uniformization.
+This file states Target T1 of the milestone HR1 as a definition of type `Prop`. Let `k` be an algebraically closed field of characteristic `p`, let `K/k` be a function field of transcendence degree `r + 1`, and let `V` be a valuation of `K/k` of rank 1 with residue field `k` and a value group that is isomorphic to `ℤ ^ r`. Then the rational rank of `V` is `r` and the transcendence defect is 1. Target T1 asks that `V` has local uniformization. The definition is a `Prop`. It is not an axiom. Nothing in this file proves local uniformization. For each prime `p` and each `r`, the statement is proved in `Singularity/Valuation/T1Proof.lean` (`Singularity.T1Proof.localUniformizationDefectOneFinitelyGenerated_holds`, #667).
 
 The file proves only easy relations around the statement. The cell `(r, 1)` of `Singularity.LocalUniformizationDefectOneCell` implies the statement, so Target T1 is a sub-case of the cell `(r, 1)`. A finitely generated value group of rational rank `r` is isomorphic to `ℤ ^ r`. For an algebraically closed field `k`, the residue field is `k` if and only if it is algebraic over `k`.
 
@@ -40,10 +40,10 @@ The value group is finitely generated when `Module.Finite ℤ (Additive V.ValueG
 
 ## What is not proved
 
-This file does not prove local uniformization for any valuation. Target T1 is open in positive characteristic for transcendence degree 4 or more. The definition `Singularity.LocalUniformizationDefectOneFinitelyGenerated` is a statement. It is not a theorem of the library.
+This file does not prove local uniformization for any valuation. The definition `Singularity.LocalUniformizationDefectOneFinitelyGenerated` is a statement. The proof for a prime `p` is in `Singularity/Valuation/T1Proof.lean` (#667). That proof covers only the valuations of Target T1. Local uniformization of all valuations in positive characteristic and transcendence degree 4 or more is open.
 
 * The literature knows a subclass. Assume that `K` lies in the completion of a subfield `K₀` such that the restriction of the valuation to `K₀` is an Abhyankar valuation. In this complete case Knaf and Kuhlmann [KK09, Theorem 1.5] prove local uniformization. This theorem is not in Lean.
-* The other valuations of Target T1, where `K` does not lie in such a completion, are not known for transcendence degree 4 or more.
+* The other valuations of Target T1, where `K` does not lie in such a completion, are covered by the proof of `Singularity/Valuation/T1Proof.lean`. They are not covered by [KK09].
 * The file does not prove that the class of Target T1 contains a valuation for a given `r`.
 * The file does not prove that the cell `(r, 1)` follows from Target T1. The cell also contains valuations whose value group is not finitely generated, and fields `k` that are not algebraically closed.
 
@@ -93,7 +93,7 @@ section Statements
 
 /-- **The statement of Target T1 of the milestone HR1**, for the rational rank `r`: let `k` be an algebraically closed field with `CharP k p`, let `K` be a function field over `k` with `trdeg_k K = r + 1`, and let `V` be a valuation of `K/k` of rank 1 (`dim V = 1`) with residue field `k` (the map from `k` to the residue field is surjective), with a finitely generated value group and with rational rank `r`. Then `V` has local uniformization.
 
-A finitely generated value group of rational rank `r` is isomorphic to `ℤ ^ r` (`Singularity.nonempty_valueGroup_linearEquiv_fin`), so the transcendence defect of `V` is 1. This is a definition of a proposition, not an axiom. It is open for `r ≥ 3` and `p` prime. The cell `(r, 1)` implies it (`Singularity.localUniformizationDefectOneFinitelyGenerated_of_defectOneCell`). -/
+A finitely generated value group of rational rank `r` is isomorphic to `ℤ ^ r` (`Singularity.nonempty_valueGroup_linearEquiv_fin`), so the transcendence defect of `V` is 1. This is a definition of a proposition, not an axiom. For a prime `p` it is proved in `Singularity/Valuation/T1Proof.lean` (`Singularity.T1Proof.localUniformizationDefectOneFinitelyGenerated_holds`, #667). The cell `(r, 1)` implies it (`Singularity.localUniformizationDefectOneFinitelyGenerated_of_defectOneCell`). -/
 def LocalUniformizationDefectOneFinitelyGenerated (p r : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = (r + 1 : ℕ) →
@@ -102,7 +102,7 @@ def LocalUniformizationDefectOneFinitelyGenerated (p r : ℕ) : Prop :=
           Module.Finite ℤ (Additive V.ValueGroupˣ) → rationalRank V = r →
             HasLocalUniformization k V
 
-/-- **The statement of Target T1 in dimension 4**: the statement `Singularity.LocalUniformizationDefectOneFinitelyGenerated` for `r = 3`. The function field has transcendence degree 4 and the value group is isomorphic to `ℤ ^ 3`. This is a definition of a proposition, not an axiom. It is open for `p` prime. -/
+/-- **The statement of Target T1 in dimension 4**: the statement `Singularity.LocalUniformizationDefectOneFinitelyGenerated` for `r = 3`. The function field has transcendence degree 4 and the value group is isomorphic to `ℤ ^ 3`. This is a definition of a proposition, not an axiom. For a prime `p` it is proved in `Singularity/Valuation/T1Proof.lean` (`Singularity.T1Proof.localUniformizationDefectOneFinitelyGeneratedFour_holds`, #667). -/
 def LocalUniformizationDefectOneFinitelyGeneratedFour (p : ℕ) : Prop :=
   LocalUniformizationDefectOneFinitelyGenerated.{u} p 3
 

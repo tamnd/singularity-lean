@@ -11,33 +11,17 @@ import Mathlib.Algebra.Field.ZMod
 /-!
 # Tschirnhausen, purely inseparable equations, and the examples of Section 3.1
 
-This file proves algebraic parts of Section 3.1 of Volume 6 of the handbook. The setting is the
-one of `Singularity.charPolyhedron`: a polynomial `f` in `z` over `k[[x]]`.
+This file proves algebraic parts of Volume 6, Section 3.1 of the handbook: Corollary 3.1.6, Lemma 3.1.10 (2) and Examples 3.1.7, 3.1.8, 3.1.9 and 3.1.11. The setting is the one of `Singularity.charPolyhedron`: a polynomial `f` in `z` over `k[[x]]`.
 
 ## Main results
 
-* Corollary 3.1.6, the first two claims. Let `f` be monic of degree `m ≥ 1`, and let `m` be a unit
-  in `k`. After `z ↦ z - f_{m-1}/m`, the coefficient of `z^(m-1)` is `0`
-  (`coeff_pred_taylor_tschirnhausen`), and then no vertex is solvable
-  (`not_isSolvableVertex_of_coeff_pred_eq_zero`, `tschirnhausen_not_isSolvableVertex`). The last
-  claim of the corollary, that the polyhedron is then the characteristic polyhedron, uses the hard
-  direction of Theorem 3.1.5(2). It is not proved here.
-* Lemma 3.1.10(2). In characteristic `p`, the vertex `v` of `z^p + F` is solvable with the constant
-  `c` exactly when the coefficient of `x^(p v)` in `F` is `c^p`
-  (`isSolvableVertex_X_pow_add_C_iff`).
-  Part 3 of the lemma is `taylor_X_pow_add_C`.
-* A criterion (`charPolyhedron_X_pow_add_C_of_forall`): if no `φ^p` can cancel a monomial of `F`,
-  then `z` attains the characteristic polyhedron of `z^p + F`. This is the direct argument at the
-  end of Example 3.1.11.
-* Example 3.1.7: in characteristic `2`, `z ↦ z + x` sends `z^2 + x^2 + y^3` to `z^2 + y^3`, and
-  the characteristic polyhedron is `(0, 3/2) + ℝ_{≥0}^2`.
-* Example 3.1.8: the identity `θ^2 (1 + x^2) = x^2` for `θ (1 + x) = x` in characteristic `2`, and
-  the one step translation.
-* Example 3.1.9: the expansions of `(z + 6)^3 - 54` and `(z - 3)^3 - 54` and the `3`-adic orders of
-  their coefficients.
-* Example 3.1.11: for `F = t x^p + y^(p+1)` with `t` not a `p`-th power, the vertex `(1, 0)` is not
-  solvable, and `z` attains the characteristic polyhedron. The element `t = X` of `𝔽_p(X)` is not a
-  `p`-th power.
+* Corollary 3.1.6, the first two claims. Let `f` be monic of degree `m ≥ 1`, and let `m` be a unit in `k`. After `z ↦ z - f_{m-1}/m`, the coefficient of `z^(m-1)` is `0` (`coeff_pred_taylor_tschirnhausen`), and then no vertex is solvable (`not_isSolvableVertex_of_coeff_pred_eq_zero`, `tschirnhausen_not_isSolvableVertex`). The last claim of the corollary, that the polyhedron is then the characteristic polyhedron, uses the hard direction of Theorem 3.1.5 (2). It is not proved here.
+* Lemma 3.1.10 (2). In characteristic `p`, the vertex `v` of `z^p + F` is solvable with the constant `c` exactly when the coefficient of `x^(p v)` in `F` is `c^p` (`isSolvableVertex_X_pow_add_C_iff`). Part 3 of the lemma is `taylor_X_pow_add_C`.
+* A criterion (`charPolyhedron_X_pow_add_C_of_forall`): if no `φ^p` can cancel a monomial of `F`, then `z` attains the characteristic polyhedron of `z^p + F`. This is the direct argument at the end of Example 3.1.11.
+* Example 3.1.7: in characteristic `2`, `z ↦ z + x` sends `z^2 + x^2 + y^3` to `z^2 + y^3` (`taylor_example_3_1_7`), and the characteristic polyhedron is `(0, 3/2) + ℝ_{≥0}^2` (`charPolyhedron_example_3_1_7`, `charPolyhedron_example_3_1_7_eq`).
+* Example 3.1.8: the identity `θ^2 (1 + x^2) = x^2` for `θ (1 + x) = x` in characteristic `2` (`sq_mul_one_add_sq_of_mul_one_add`), and the one step translation.
+* Example 3.1.9: the expansions of `(z + 6)^3 - 54` and `(z - 3)^3 - 54` (`example_3_1_9_expand`, `example_3_1_9_expand'`) and the `3`-adic orders of their coefficients (`example_3_1_9_orders`, `example_3_1_9_min`).
+* Example 3.1.11: for `F = t x^p + y^(p+1)` with `t` not a `p`-th power, the vertex `(1, 0)` is not solvable (`not_isSolvableVertex_imperfect`), and `z` attains the characteristic polyhedron (`charPolyhedron_imperfect`). The element `t = X` of `𝔽_p(X)` is not a `p`-th power (`ratFunc_pow_ne_X`). The theorem `example_3_1_11` gives the example over `𝔽_p(X)`.
 -/
 
 open Polynomial Pointwise

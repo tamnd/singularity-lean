@@ -9,7 +9,7 @@ import Singularity.Valuation.PropertyM
 /-!
 # The statements of Target T2 and Target T3: the tame part and the wild part of corank one
 
-This file states Target T2 and Target T3 of the milestone HR2 as definitions of type `Prop`. Let `k` be an algebraically closed field of characteristic `p`, let `K/k` be a function field of transcendence degree `r + 1`, and let `V` be a valuation of `K/k` of rank 1 with residue field `k` and rational rank `r`. Then the transcendence defect of `V` is 1. Let `Γ` be the value group of `V` in additive notation. The group `Γ` has no torsion and its rational rank is `r`, so `dim_{F_p} Γ/pΓ ≤ r`. This file does not prove this inequality. Target T2 (the tame part) asks that `V` has local uniformization and that `K` has the property M when `dim_{F_p} Γ/pΓ = r`. Target T3 (the wild part) asks for the same conclusion when `dim_{F_p} Γ/pΓ < r`. This file states the local uniformization part of Target T3 only.
+This file states Target T2 and Target T3 of the milestone HR2 as definitions of type `Prop`. Let `k` be an algebraically closed field of characteristic `p`, let `K/k` be a function field of transcendence degree `r + 1`, and let `V` be a valuation of `K/k` of rank 1 with residue field `k` and rational rank `r`. Then the transcendence defect of `V` is 1. Let `Γ` be the value group of `V` in additive notation. The group `Γ` has no torsion and its rational rank is `r`, so `dim_{F_p} Γ/pΓ ≤ r`. This file does not prove this inequality. Target T2 (the tame part) asks that `V` has local uniformization and that `K` has the property M when `dim_{F_p} Γ/pΓ = r`. Target T3 (the wild part) asks for the same conclusion when `dim_{F_p} Γ/pΓ < r`. Target T3 is stated in two parts, for local uniformization and for the property M. The milestone issue of Target T3 is #673.
 
 Target T2 has a written proof in the project. This proof has readings inside the project only, and it is not published. For a prime `p`, the two statements of Target T2 of this file are proved in Lean in `Singularity/Valuation/T2Proof.lean`. This is a result of this project, and no reader outside the project has checked it. Target T3 is open, and no method is known to us. For `r = 1`, that is for surfaces, local uniformization is a theorem of Abhyankar [Abh56]. The definitions of this file are propositions. They are not axioms, and no theorem of the library assumes them. Nothing in this file proves local uniformization or the property M.
 
@@ -21,6 +21,7 @@ The file proves only easy relations around the statements. For an isomorphism `e
 * `Singularity.LocalUniformizationTameCorankOne`: the statement of Target T2 for local uniformization.
 * `Singularity.PropertyMTameCorankOne`: the statement of Target T2 for the property M.
 * `Singularity.LocalUniformizationWildCorankOne`: the statement of Target T3 for local uniformization.
+* `Singularity.PropertyMWildCorankOne`: the statement of Target T3 for the property M.
 
 ## Main results
 
@@ -31,6 +32,7 @@ The file proves only easy relations around the statements. For an isomorphism `e
 * `Singularity.localUniformizationWildCorankOne_of_defectOneCell`: the cell `(r, 1)` gives the statement of Target T3.
 * `Singularity.localUniformizationDefectOneFinitelyGenerated_of_tameCorankOne`: the statement of Target T2 for local uniformization gives the statement of Target T1.
 * `Singularity.localUniformization_of_tame_of_wild`: the statements of Target T2 and Target T3 for local uniformization together give local uniformization for each valuation of the class.
+* `Singularity.propertyM_of_tame_of_wild`: the statements of Target T2 and Target T3 for the property M together give the property M for each valuation of the class.
 
 ## The proof
 
@@ -54,12 +56,12 @@ The theorem `Singularity.localUniformization_of_tame_of_wild` states its conclus
 
 ## What is not proved
 
-This file does not prove local uniformization or the property M for any valuation. The definitions `Singularity.LocalUniformizationTameCorankOne`, `Singularity.PropertyMTameCorankOne` and `Singularity.LocalUniformizationWildCorankOne` are statements, and this file does not prove them.
+This file does not prove local uniformization or the property M for any valuation. The definitions `Singularity.LocalUniformizationTameCorankOne`, `Singularity.PropertyMTameCorankOne`, `Singularity.LocalUniformizationWildCorankOne` and `Singularity.PropertyMWildCorankOne` are statements. They are not theorems of the library.
 
 * The proof of the statements of Target T2 is not in this file. For a prime `p` it is in `Singularity/Valuation/T2Proof.lean`. The case `p = 0` is not proved in Lean. Target T3 is open.
 * The file does not prove the inequality `dim_{F_p} Γ/pΓ ≤ r`.
 * The file does not prove the equivalent form of the condition with elements `x_1, ..., x_r` of `K`.
-* The file keeps the two statements of Target T2 separate. The property M gives local uniformization (`Singularity.hasLocalUniformization_of_hasPropertyM` in `Singularity/Valuation/PropertyMLocalUniformization.lean`), but this file does not use it.
+* The file keeps the two statements of Target T2 separate, and also the two statements of Target T3. The property M gives local uniformization (`Singularity.hasLocalUniformization_of_hasPropertyM` in `Singularity/Valuation/PropertyMLocalUniformization.lean`), but this file does not use it.
 * The file does not prove that the cell `(r, 1)` follows from Target T2 and Target T3. The cell also contains fields `k` that are not algebraically closed.
 * The file does not prove that the class of Target T2 or of Target T3 contains a valuation for a given `r`.
 
@@ -169,6 +171,16 @@ def LocalUniformizationWildCorankOne (p r : ℕ) : Prop :=
             (¬ ∃ g : Fin r → Additive V.ValueGroupˣ, IsIndependentModP p g) →
               HasLocalUniformization k V
 
+/-- **The statement of Target T3 of the milestone HR2, for the property M**: the hypotheses of `Singularity.LocalUniformizationWildCorankOne`, with the conclusion that `K` has the property M for `V` (`Singularity.HasPropertyM`). This is a definition of a proposition, not an axiom. It is open. The reduction to named hypotheses is in `Singularity/Valuation/T3Assembly.lean` (milestone issue #673). -/
+def PropertyMWildCorankOne (p r : ℕ) : Prop :=
+  ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
+    IsFunctionField k K → Algebra.trdeg k K = (r + 1 : ℕ) →
+      ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],
+        ringKrullDim V = 1 → Function.Surjective (algebraMap k (ResidueField V)) →
+          rationalRank V = r →
+            (¬ ∃ g : Fin r → Additive V.ValueGroupˣ, IsIndependentModP p g) →
+              HasPropertyM k V
+
 end Statements
 
 section Relations
@@ -205,6 +217,19 @@ theorem localUniformization_of_tame_of_wild (hT : LocalUniformizationTameCorankO
         ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],
           ringKrullDim V = 1 → Function.Surjective (algebraMap k (ResidueField V)) →
             rationalRank V = r → HasLocalUniformization k V := by
+  intro k K _ _ _ _ _ hK htr V _ _ hV hres hr
+  by_cases hg : ∃ g : Fin r → Additive V.ValueGroupˣ, IsIndependentModP p g
+  · exact hT k K hK htr V hV hres hr hg
+  · exact hW k K hK htr V hV hres hr hg
+
+/-- **Target T2 and Target T3 together give the property M for the class.** If the statements of Target T2 and Target T3 for the property M hold, then `K` has the property M for each valuation `V` of rank 1 with residue field `k` and rational rank `r`, of a function field of transcendence degree `r + 1` over an algebraically closed field `k` of characteristic `p`. There is no condition on `Γ/pΓ`. The theorem does not prove Target T2 or Target T3. -/
+theorem propertyM_of_tame_of_wild (hT : PropertyMTameCorankOne.{u} p r)
+    (hW : PropertyMWildCorankOne.{u} p r) :
+    ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
+      IsFunctionField k K → Algebra.trdeg k K = (r + 1 : ℕ) →
+        ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],
+          ringKrullDim V = 1 → Function.Surjective (algebraMap k (ResidueField V)) →
+            rationalRank V = r → HasPropertyM k V := by
   intro k K _ _ _ _ _ hK htr V _ _ hV hres hr
   by_cases hg : ∃ g : Fin r → Additive V.ValueGroupˣ, IsIndependentModP p g
   · exact hT k K hK htr V hV hres hr hg

@@ -2,13 +2,13 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.InseparableStepPointClean
+import Singularity.Threefold.InseparableStep.PointClean
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
 
 /-!
 # The equation `z ^ p + g` at a closed point of the exceptional divisor with a larger residue field
 
-In Step 3 of the reduction of Cossart and Piltant (Volume 6, Proposition 2.2.1 of the handbook), a purely inseparable step is an equation `z ^ p + g` with `g` in `k[[x, y, w]]`. The files `Singularity.Valuation.InseparableStepPoint` and `Singularity.Valuation.InseparableStepPointClean` blow up the origin and treat the `k`-rational points of the exceptional divisor. This file treats the closed points of the exceptional divisor whose residue field `k'` is an extension of `k`, by a base change of the coefficients from `k` to `k'`.
+In Step 3 of the reduction of Cossart and Piltant (Volume 6, Proposition 2.2.1 of the handbook), a purely inseparable step is an equation `z ^ p + g` with `g` in `k[[x, y, w]]`. The files `Singularity.Threefold.InseparableStep.Point` and `Singularity.Threefold.InseparableStep.PointClean` blow up the origin and treat the `k`-rational points of the exceptional divisor. This file treats the closed points of the exceptional divisor whose residue field `k'` is an extension of `k`, by a base change of the coefficients from `k` to `k'`.
 
 The model. A closed point `P` of the exceptional divisor in the `x_j`-chart is the kernel of a surjective `k`-algebra map from `k[x_i / x_j : i ≠ j]` to its residue field `k'`, a finite extension of `k`. This map sends `x_i / x_j` to an element `t_i` of `k'`. In this file the point `P` is represented by the family `t : σ → k'` (the value `t_j` is not used). After the base change from `k` to `k'`, the point `t` is a `k'`-rational point of the exceptional divisor over `k'`, and `P` is the image of `t`. The series `g` becomes its image `g_{k'}` in `k'[[x]]` under the map of coefficients (`MvPowerSeries.map`). So the transform of `g` at the point `t` over `k'` is `seriesPointTransform p j t g_{k'}`, and the results for rational points apply over `k'`.
 

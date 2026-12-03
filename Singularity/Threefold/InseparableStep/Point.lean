@@ -3,13 +3,13 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Invariant.OrderBlowup
-import Singularity.Valuation.InseparableStepChart
+import Singularity.Threefold.InseparableStep.Chart
 import Mathlib.RingTheory.MvPowerSeries.Trunc
 
 /-!
 # The equation `z ^ p + g` at a rational point of the exceptional divisor, for power series
 
-In Step 3 of the reduction of Cossart and Piltant (Volume 6, Proposition 2.2.1 of the handbook), a purely inseparable step is an equation `z ^ p + g` with `g` in the completion `k[[x, y, w]]` of a regular local ring. The file `Singularity.Valuation.InseparableStepChart` treats this equation after one blowup of the origin, at the origin of the `x_j`-chart. This file treats the other `k`-rational points of the exceptional divisor in the `x_j`-chart.
+In Step 3 of the reduction of Cossart and Piltant (Volume 6, Proposition 2.2.1 of the handbook), a purely inseparable step is an equation `z ^ p + g` with `g` in the completion `k[[x, y, w]]` of a regular local ring. The file `Singularity.Threefold.InseparableStep.Chart` treats this equation after one blowup of the origin, at the origin of the `x_j`-chart. This file treats the other `k`-rational points of the exceptional divisor in the `x_j`-chart.
 
 Let `t : σ → k`. The point of the `x_j`-chart with `x_j = 0` and `x_i / x_j = t_i` for `i ≠ j` is a `k`-rational point of the exceptional divisor. In coordinates centred at this point, the chart is the substitution `x_j ↦ x_j` and `x_i ↦ x_j (x_i + t_i)` for `i ≠ j`. The translation `x_i ↦ x_i + t_i` alone does not act on power series, because it sends `x_i ^ n` to a series with the constant term `t_i ^ n` for each `n`. But the image `x_j (x_i + t_i)` has no constant term. So the composite is a substitution of power series (`MvPowerSeries.substAlgHom`), and on polynomials it is the polynomial chart `Singularity.pointChart j t`. For `t = 0` it is the origin of the chart.
 
@@ -36,7 +36,7 @@ The bound on the order. Let `ord g = m`. Let `q` be the polynomial truncation of
 
 ## What is not proved
 
-The file treats only the `k`-rational points of the exceptional divisor. A closed point of the exceptional divisor whose residue field is a proper finite extension of `k` is not a translate of the origin by constants of `k`, and the bound at such a point is not proved. The reduction itself (Volume 6, Proposition 2.2.1) is not proved. The file does not prove that `g'` is clean when `g` is clean. The translation can create terms with exponents in `p ℕ ^ σ`, so a new cleaning step is necessary. The file `Singularity.Valuation.InseparableStepPointClean` proves that one cleaning step gives a clean series with the same bound on the order, over a perfect field. The file also does not prove Theorem 1.2.6 of Volume 6, the choice of the regular local ring `S` and the passage to its completion, or that the multiplicity of the equation is the order.
+The file treats only the `k`-rational points of the exceptional divisor. A closed point of the exceptional divisor whose residue field is a proper finite extension of `k` is not a translate of the origin by constants of `k`, and the bound at such a point is not proved. The reduction itself (Volume 6, Proposition 2.2.1) is not proved. The file does not prove that `g'` is clean when `g` is clean. The translation can create terms with exponents in `p ℕ ^ σ`, so a new cleaning step is necessary. The file `Singularity.Threefold.InseparableStep.PointClean` proves that one cleaning step gives a clean series with the same bound on the order, over a perfect field. The file also does not prove Theorem 1.2.6 of Volume 6, the choice of the regular local ring `S` and the passage to its completion, or that the multiplicity of the equation is the order.
 
 ## References
 
