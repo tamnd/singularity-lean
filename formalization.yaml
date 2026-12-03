@@ -13990,8 +13990,8 @@ status:
       note: 'Volume IX, Theorem 5.13.10 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypothesis ChartStep alone gives the hypothesis T2Assembly.ChainM. ChartStep is not proved, and Target T2 is not proved.'
     - name: Singularity.T2ChartStep.MonomialTransform
       kind: statement
-      status: open
-      note: 'Volume IX, Lemma 5.13.7 of the handbook, for Target T2 (issue #580, item B12). A monomial transform of a regular local ring with the residue field k, given by a basis of Laurent monomials and a monomial with a nonzero residue c, is dominated by a regular local ring of the same dimension. The handbook proves it with flatness and [Mat, Theorems 14.4, 15.1, 17.8, 23.1 and 23.7]. These results are not in the project, and the lemma is not proved.'
+      status: proved
+      note: 'Volume IX, Lemma 5.13.7 of the handbook, for Target T2 (issue #580, item B12). A monomial transform of a regular local ring with the residue field k, given by a basis of Laurent monomials and a monomial with a nonzero residue c, is dominated by a regular local ring of the same dimension. The handbook proves it with flatness and [Mat, Theorems 14.4, 15.1, 17.8, 23.1 and 23.7]. The project proves it in T2MonomialTransform.monomialTransform with the dimension formula in place of flatness.'
     - name: Singularity.T2ChartStep.hasRegularCharts_succ
       kind: theorem
       status: proved
@@ -14004,6 +14004,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 5.13.10 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypothesis MonomialTransform alone gives the hypothesis T2Assembly.ChainM. MonomialTransform is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2MonomialTransform.height_eq_of_isMaximal_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Step of Volume IX, Lemma 5.13.7 of the handbook, for Target T2 (issue #580, item B12). Each maximal ideal of a polynomial ring in n variables over a field has the height n.'
+    - name: Singularity.T2MonomialTransform.height_eq_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Step of Volume IX, Lemma 5.13.7 of the handbook, for Target T2 (issue #580, item B12). For a Noether normalization of a domain of finite type over a field in s variables, each maximal ideal has the height s.'
+    - name: Singularity.T2MonomialTransform.ringKrullDim_eq_of_residue
+      kind: theorem
+      status: proved
+      note: 'The dimension formula [Mat, Theorem 5.6], in the form that Volume IX, Lemma 5.13.7 of the handbook needs, for Target T2 (issue #580, item B12). Two local k-subalgebras of F, essentially of finite type over k, with the fraction field F and the residue field k, have the same dimension.'
+    - name: Singularity.T2MonomialTransform.monomialTransform
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Lemma 5.13.7 of the handbook, for Target T2 (issue #580, item B12). The named hypothesis T2ChartStep.MonomialTransform holds. The new ring is the localization of k[A, z, s, 1/s] at the elements of value 1, and the dimension formula gives its dimension.'
+    - name: Singularity.T2MonomialTransform.chainM_holds
+      kind: theorem
+      status: proved
+      note: 'Volume IX, Theorem 5.13.10 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypothesis T2Assembly.ChainM holds. Target T2 is not proved.'
     - name: Singularity.T2SupportSequence.MonomialSum.exists_dominant
       kind: theorem
       status: proved
