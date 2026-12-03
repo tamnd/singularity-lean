@@ -11,18 +11,18 @@ import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 /-!
 # Alterations
 
-This file defines an alteration of an integral scheme, as in [dJ96, 2.20] and Definition 1.1.1 of Volume 8 of the handbook. It proves three basic facts: the identity is an alteration, a composite of two alterations is an alteration, and a proper morphism of integral schemes that is an isomorphism over a nonempty open set is an alteration. A resolution of an integral scheme in the sense of `Singularity.IsResolution` is of this kind, so it is an alteration.
+This file defines an alteration of an integral scheme, as in [dJ96, 2.20] and Volume 8, Section 1.1, Definition 1.1.1 of the handbook. It proves three basic facts: the identity is an alteration, a composite of two alterations is an alteration, and a proper morphism of integral schemes that is an isomorphism over a nonempty open set is an alteration. A resolution of an integral scheme in the sense of `Singularity.IsResolution` is of this kind, so it is an alteration.
 
 The proof for the composite needs the generic fibre. Let `f : X' ⟶ X` be an alteration that is finite over the nonempty open set `U`. A dominant morphism of irreducible schemes maps the generic point to the generic point. The fibre of the finite morphism `f⁻¹(U) ⟶ U` over the generic point of `X` is discrete, and the generic point of `X'` specializes to each point of this fibre. A discrete space is T1, so the generic fibre is the generic point of `X'` alone (`IsAlteration.eq_genericPoint`). Now let `g : X'' ⟶ X'` be an alteration that is finite over `U'`. The image under `f` of the closed set `X' \ U'` is closed, because `f` is proper, and it does not contain the generic point of `X`. Over the complement `V` of this image in `U`, both `f` and `g` are finite, so `g ≫ f` is finite over `V`.
 
 ## Main results
 
-* `Singularity.IsAlteration`: the definition.
-* `Singularity.IsAlteration.eq_genericPoint`: the fibre of an alteration over the generic point is the generic point alone.
+* `Singularity.IsAlteration`: the definition (Definition 1.1.1).
+* `Singularity.IsAlteration.eq_genericPoint`: the fibre of an alteration over the generic point is the generic point alone (part of Lemma 1.1.2).
 * `Singularity.IsAlteration.id`: the identity of an integral scheme is an alteration.
-* `Singularity.IsAlteration.comp`: a composite of two alterations is an alteration.
+* `Singularity.IsAlteration.comp`: a composite of two alterations is an alteration (part of Lemma 1.1.6).
 * `Singularity.IsAlteration.of_isIso_restrict`: a proper morphism of integral schemes that is an isomorphism over a nonempty open set is an alteration.
-* `Singularity.IsResolution.isIntegral` and `Singularity.IsResolution.isAlteration`: a resolution of an integral scheme has an integral source, and it is an alteration.
+* `Singularity.IsResolution.isIntegral` and `Singularity.IsResolution.isAlteration`: a resolution of an integral scheme has an integral source, and it is an alteration (part 1 of Lemma 1.1.15, without the degree).
 -/
 
 open AlgebraicGeometry CategoryTheory Topology

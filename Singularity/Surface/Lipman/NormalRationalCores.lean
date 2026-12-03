@@ -17,9 +17,12 @@ import Mathlib.Algebra.Category.Ring.Limits
 /-!
 # One round of the process of Lipman, and rational singularities
 
+Handbook: Volume 4, Sections 1.2 (Normal surfaces), 2.1 (Rational singularities) and 2.2 (The theorem of Lipman).
+
 This file proves algebraic cores of Corollary 1.2.5 and Remark 2.2.3 of Volume 4 of the
-handbook. It also gives Definition 2.1.3 of Volume 4 in Lean. The main declarations are as
-follows.
+handbook. It also gives Definition 2.1.3 of Volume 4 in Lean.
+
+## Main results
 
 Corollary 1.2.5 (one round of the process), the affine steps.
 
@@ -60,7 +63,9 @@ Remark 2.2.3 (a ring with an infinite normalization has no resolution), the affi
   with an infinite normalization in `K`. Then no subalgebra of `K` that is integrally closed in
   `K` is a finite `R`-module. With Proposition 2.2.2 this is the claim of the remark.
 
-Not proved. In Corollary 1.2.5: the finiteness of the normalization of `Bl_S X` (this needs
+## What is not proved
+
+In Corollary 1.2.5: the finiteness of the normalization of `Bl_S X` (this needs
 that an excellent ring is a Nagata ring), the excellence of `Bl_S X` and of `X_1`, the dimension
 inequality that gives `dim Bl_S X ≤ 2`, the properness of `X_1 → X`, and the gluing of the
 charts into a statement on schemes. Theorem 1.2.4, which gives that `S` is finite, is proved

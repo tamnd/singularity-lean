@@ -11,11 +11,17 @@ import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 /-!
 # The singular points of a normal surface
 
+Handbook: Volume 4, Section 1.2 (Normal surfaces).
+
 Volume 4, Lemma 1.2.3 and Theorem 1.2.4 of the handbook show that the singular points of a normal Noetherian scheme of dimension at most 2 form a finite set of closed points, if the regular locus is open. This file proves both results for an affine scheme `Spec R`.
+
+## Main results
 
 * `Singularity.finite_isMaximal_of_height_eq_two`: let `R` be a Noetherian ring and let `Z` be a closed subset of `Spec R` such that each `z ∈ Z` has height 2. Then `Z` is finite and each point of `Z` is a closed point. The bound `dim R ≤ 2` of the handbook is not necessary for this.
 * `Singularity.height_eq_two_of_notMem_regularLocus`: let `R` be Noetherian with `dim R ≤ 2`. If `R_p` is an integrally closed domain and not regular, then `p` has height 2.
 * `Singularity.finite_isMaximal_compl_regularLocus`: let `R` be Noetherian with `dim R ≤ 2`, let each `R_p` be an integrally closed domain, and let `Reg(R)` be open. Then `Sing(R)` is a finite set of closed points, and each of them has height 2.
+
+## What is not proved
 
 The file proves the results for affine schemes only. It does not prove the last claim of Theorem 1.2.4, that the result holds for each normal excellent surface, since this needs the openness of the regular locus of an excellent ring.
 -/

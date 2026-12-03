@@ -10,12 +10,18 @@ import Mathlib.Tactic.FinCases
 /-!
 # The `x`-chart of the blowup of `A^3` at the origin
 
+Handbook: Volume 4, Section 1.1 (Blowups).
+
 Let `k` be a domain, let `F ∈ k[x, y, z]`, and let `m` be the least degree of a monomial of `F`. Volume 4, Lemma 1.1.6 of the handbook computes the strict transform of `V(F)` in the `x`-chart `y = x y_1`, `z = x z_1` of the blowup of `A^3` at the origin. This file proves the algebraic part of the lemma. The variables `x, y, z` and `x, y_1, z_1` are the variables `X 0, X 1, X 2` of `MvPolynomial (Fin 3) k`.
+
+## Main results
 
 * `Singularity.originXChart`: the substitution `F ↦ F(x, x y_1, x z_1)`. It is injective (`Singularity.originXChart_injective`), since it becomes the inclusion of `k[x, y, z]` in its field of fractions after `y_1 ↦ y/x`, `z_1 ↦ z/x`.
 * `Singularity.originXChart_of_isHomogeneous`: for `P` homogeneous of degree `d`, `P(x, x y_1, x z_1) = x^d P(1, y_1, z_1)`.
 * `Singularity.originXChart_eq_pow_mul_originStrict`, `Singularity.originRestrict_originStrict` and `Singularity.not_X_dvd_originStrict`: Lemma 1.1.6. Let `F_m ≠ 0` be the homogeneous part of degree `m` of `F`, and let the parts of lower degree be `0`. Then `F(x, x y_1, x z_1) = x^m F'` with `F' = originStrict F m`, `F'(0, y_1, z_1) = F_m(1, y_1, z_1)`, and `x` does not divide `F'`.
 * `Singularity.exists_originXChart_eq_pow_mul`: the three claims together.
+
+## What is not proved
 
 The file does not prove that the chart `R[I/x]` is the polynomial ring `k[x, y_1, z_1]`, and it does not prove the claims on the strict transform and the exceptional divisor as schemes.
 -/

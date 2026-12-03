@@ -15,13 +15,13 @@ import Mathlib.FieldTheory.IsAlgClosed.Basic
 /-!
 # The moduli of stable curves as a named hypothesis
 
-This file states the input from the moduli of stable curves that the proof of the theorem of de Jong uses. It is Volume 8, Section 2.2 of the handbook, in the form of Hypothesis 2.2.5 (node SG0000004J), and it answers the open question Q-08 of the project. This is step B3.1 of the milestone issue tamnd/singularity#9.
+This file states the input from the moduli of stable curves that the proof of the theorem of de Jong uses. It is Volume 8, Section 2.2, Hypothesis 2.2.11 of the handbook, the Lean form of the moduli of stable curves. Its field `extension` is a weaker form of Hypothesis 2.2.5 (node SG0000004J). The file answers the open question Q-08 of the project. This is step B3.1 of the milestone issue tamnd/singularity#9.
 
 The named hypothesis is the structure `Singularity.StableCurveModuli`. It is a structure and not an axiom. A theorem that needs the moduli takes a term `M : StableCurveModuli` as an argument. This file does not construct such a term, and it does not prove the theorem of de Jong.
 
 ## The fields
 
-The structure has one piece of data and eleven properties.
+The structure has one piece of data and eleven properties. The properties are the parts 1 to 7 of Hypothesis 2.2.11.
 
 * `IsStable f σ`: the class of stable `n`-pointed curves `f : C ⟶ S` with sections `σ i` (Volume 8, Definition 2.2.1). Mathlib has no curves with ordinary double points, so the structure does not define this class. It holds the class as data, and the next fields give the properties of the class that the proof uses.
 * `flat`, `isProper`, `locallyOfFinitePresentation`: a stable curve is flat, proper and locally of finite presentation (Definition 2.1.1).
@@ -30,11 +30,11 @@ The structure has one piece of data and eleven properties.
 * `section_comp`, `disjoint`: the `σ i` are sections, and their images are disjoint (Definition 2.2.1). The proof of Lemma 2.4.1 needs three distinct marked points on each fibre.
 * `exists_smooth_open`: there is an open set `V` of `C` over which `f` is smooth of relative dimension 1, that contains the images of the sections and that is dense in each fibre. So the marked points lie in the smooth locus, and the smooth locus is dense in each fibre (property (b) of Section 2.4).
 * `isStable_of_isPullback`: the class is stable under base change, with the pulled back sections. Section 2.3 keeps property (vi)(g) after each alteration of the base in this way (Lemma 2.3.5).
-* `extension`: Hypothesis 2.2.5. Let `Y` be an integral variety over an algebraically closed field `k`, let `U` be a nonempty open set of `Y`, and let `(C → U, σ₁, ..., σₙ)` with `n ≥ 3` be a smooth proper curve with geometrically connected fibres and disjoint sections (`IsSmoothPointedCurve`). Then there are a generically étale alteration `ψ : Y' ⟶ Y`, a nonempty open set `U'` of `Y'` over `U`, and a stable `n`-pointed curve over `Y'` whose restriction to `U'` is the pullback of `C`, with the pulled back sections. This is the only field that uses the moduli space. Step 6 of Section 2.3 uses it.
+* `extension`: part 7 of Hypothesis 2.2.11, a weaker form of Hypothesis 2.2.5. Let `Y` be an integral variety over an algebraically closed field `k`, let `U` be a nonempty open set of `Y`, and let `(C → U, σ₁, ..., σₙ)` with `n ≥ 3` be a smooth proper curve with geometrically connected fibres and disjoint sections (`IsSmoothPointedCurve`). Then there are a generically étale alteration `ψ : Y' ⟶ Y`, a nonempty open set `U'` of `Y'` over `U`, and a stable `n`-pointed curve over `Y'` whose restriction to `U'` is the pullback of `C`, with the pulled back sections. This is the only field that uses the moduli space. Step 6 of Section 2.3 uses it.
 
 ## What is weaker than the real theorem
 
-The fields are true for the stable curves of Definition 2.2.1, by [DM69], [Knu83, Theorem 2.7] and [dJ96, 2.24 and 4.17]. The structure is weaker than these results in the following points.
+The fields are true for the stable curves of Definition 2.2.1, by [DM69], [Knu83, Theorem 2.7] and [dJ96, 2.24 and 4.17]. This is Volume 8, Proposition 2.2.12, which is not in Lean, because Lean has no definition of a stable curve. The structure is weaker than these results in the following points.
 
 * The structure does not state Theorem 2.2.2 (the proper smooth algebraic stack of stable curves) or Hypothesis 2.2.4 (the projective moduli scheme with a level structure). Mathlib has no algebraic stacks, no Jacobians and no level structures. The structure states only the consequence that Section 2.3 uses, as Volume 8, Chapter 4 proposes.
 * The class `IsStable` is data, and the structure knows only the properties above. The local form `uv = h` at a node (Proposition 2.1.2), the stability condition on the components of genus 0 and 1, and the genus are not fields. The step of Section 2.4 that blows up the nodes needs the local form, and a later step will add it when the library has the local rings that it needs. The uniqueness of the stable model (used in Example 2.2.7) is not a field, because the proof does not use it.
@@ -46,11 +46,11 @@ The fields are true for the stable curves of Definition 2.2.1, by [DM69], [Knu83
 * `Singularity.IsGenericallyEtale`: a morphism that is finite and étale over a nonempty open set (Volume 8, Definition 1.1.3), and `Singularity.IsGenericallyEtale.id`.
 * `Singularity.AtMostTwoComponents`: at most two irreducible components pass through each point.
 * `Singularity.IsSmoothPointedCurve`: a smooth proper curve with geometrically connected fibres and disjoint sections.
-* `Singularity.StableCurveModuli`: the named hypothesis.
-* `Singularity.StableCurveModuli.section_apply_ne` and `Singularity.StableCurveModuli.injective_section_apply`: the marked points of a fibre are distinct.
+* `Singularity.StableCurveModuli`: the named hypothesis, Hypothesis 2.2.11.
+* `Singularity.StableCurveModuli.section_apply_ne` and `Singularity.StableCurveModuli.injective_section_apply`: the marked points of a fibre are distinct (Corollary 2.2.13).
 * `Singularity.StableCurveModuli.surjective` and `Singularity.StableCurveModuli.isSeparated`: a stable curve is surjective and separated.
-* `Singularity.StableCurveModuli.connectedSpace_fiber`, `Singularity.StableCurveModuli.isReduced_fiber` and `Singularity.StableCurveModuli.atMostTwoComponents_fiber`: the fibres are connected and reduced, and at most two components pass through each point of a fibre.
-* `Singularity.StableCurveModuli.exists_isStable_of_isPullback`, `Singularity.StableCurveModuli.exists_isStable_pullback` and `Singularity.StableCurveModuli.exists_isStable_restrict`: the base change of a stable curve, and its restriction to an open set of the base, is a stable curve with the induced sections.
+* `Singularity.StableCurveModuli.connectedSpace_fiber`, `Singularity.StableCurveModuli.isReduced_fiber` and `Singularity.StableCurveModuli.atMostTwoComponents_fiber`: the fibres are connected and reduced, and at most two components pass through each point of a fibre (Corollary 2.2.13).
+* `Singularity.StableCurveModuli.exists_isStable_of_isPullback`, `Singularity.StableCurveModuli.exists_isStable_pullback` and `Singularity.StableCurveModuli.exists_isStable_restrict`: the base change of a stable curve, and its restriction to an open set of the base, is a stable curve with the induced sections. The restriction is the last part of Corollary 2.2.13.
 
 ## References
 

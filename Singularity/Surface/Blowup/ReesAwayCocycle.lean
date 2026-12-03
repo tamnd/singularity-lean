@@ -8,6 +8,8 @@ import Mathlib.Tactic.Ring
 /-!
 # The overlap isomorphisms of the charts of the blowup satisfy the cocycle condition
 
+Handbook: Volume 4, Section 1.1 (Blowups); Volume 8, Section 2.4 (The extension of the family and the end of the proof).
+
 This file proves the cocycle condition for the overlap isomorphisms of Volume 4, Lemma 1.1.3 of the handbook (the formula `(∗)` after the lemma), in algebraic form. The same algebra gives the gluing data of the four charts of the node in Volume 8, Proposition 2.4.3. Let `A` be a commutative ring, let `I` be an ideal of `A` and let `f, g, h ∈ I`. Let `B_f = A[I/f]` be the chart of `Singularity.idealChart`. The file `Singularity/Surface/Blowup/ReesAwayOverlap.lean` gives the overlap isomorphism `φ_{fg} : (B_f)_{g/f} ≃ (B_g)_{f/g}`. The triple overlap `D₊(f t) ∩ D₊(g t) ∩ D₊(h t)` is `Spec T_f` in the chart of `f`, with `T_f = (B_f)_{(g/f)(h/f)}`. The ring `T_f` is a localization of `(B_f)_{g/f}` and of `(B_f)_{h/f}`. We prove that `φ_{fg}` extends to a unique map `T_f → T_g`, and that these extensions satisfy `ψ_{gh} ∘ ψ_{fg} = ψ_{fh}`. We do not need that `f`, `g` or `h` is a nonzerodivisor.
 
 ## Main results

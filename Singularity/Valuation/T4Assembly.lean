@@ -10,7 +10,7 @@ import Singularity.Valuation.T1Henselization
 /-!
 # The assembly of Target T4
 
-This file is a step to Target T4 of the milestone S12 (issue #676), the complete case over the first level (Volume 9, Theorem 3.57.5 and Corollary 3.57.6 of the handbook). It proves Target T4 in the form `Singularity.PropertyMCompleteFirstLevel p` and `Singularity.LocalUniformizationCompleteFirstLevel p` of `Singularity/Valuation/TranscendenceDefectTwo.lean`, where `t₁ ∈ F`, from three named statements of the handbook. These are the boxes A1 to A3 (Level 0) and the use of the boxes D1 to D4 and E6 (Level 3) of issue #676. The file also states the first part of Theorem 3.57.5, the henselian rationality of `F`, as an open statement.
+This file is a step to Target T4 of the milestone S12 (issue #676), the complete case over the first level (Volume 9, Theorem 3.57.5 and Corollary 3.57.6 of the handbook). It proves Target T4 in the form `Singularity.PropertyMCompleteFirstLevel p` and `Singularity.LocalUniformizationCompleteFirstLevel p` of `Singularity/Valuation/TranscendenceDefectTwo.lean`, where `t₁ ∈ F`, from three named statements of the handbook. These are the boxes A1 to A3 (Level 0) and the use of the boxes D1 to D4 and E6 (Level 3) of issue #676. The file also states the first part of Theorem 3.57.5, the henselian rationality of `F`. Other modules prove the three named statements and the henselian rationality, and `Singularity/Valuation/T4Final.lean` puts them together. So Target T4 is proved in Lean with no hypothesis, in the form with `t₁ ∈ F`.
 
 Let `k` be an algebraically closed field of characteristic `p > 0`, let `F` be a function field over `k` with `trdeg_k F = m + s`, `m ≥ 1` and `s ≥ 1`, and let `V` be a valuation of `F/k` of rank one. Let `x ∈ F ^ m` have values that are linearly independent, let `K₀ = k(x)`, and let `t₁ ∈ F` be immediate over `K₀` with `k(x, t₁)` dense in `F`.
 
@@ -38,7 +38,7 @@ The statement `CompletionPrinciple` follows from the transfer `Singularity.T2Ass
 
 * `Singularity.T4Assembly.CompletionPrinciple`, `Singularity.T4Assembly.PurelyTranscendentalStep`, `Singularity.T4Assembly.PerturbationInClosure` and `Singularity.T4Assembly.RationalFieldM`: the named statements.
 * `Singularity.T4Assembly.T4Hypotheses`: the three named statements that the assembly uses.
-* `Singularity.T4Assembly.HenselianRationalCompleteFirstLevel`: the henselian rationality of `F` (Theorem 3.57.5, the first part). It is open in Lean.
+* `Singularity.T4Assembly.HenselianRationalCompleteFirstLevel`: the henselian rationality of `F` (Theorem 3.57.5, the first part). `Singularity.T4Final.henselianRationalCompleteFirstLevel_holds` proves it.
 
 ## Main results
 
@@ -46,12 +46,20 @@ The statement `CompletionPrinciple` follows from the transfer `Singularity.T2Ass
 * `Singularity.T4Assembly.propertyMCompleteFirstLevel_of_hypotheses`: Target T4 with the conclusion M from `T4Hypotheses p`.
 * `Singularity.T4Assembly.localUniformizationCompleteFirstLevel_of_hypotheses`: Target T4 with the conclusion local uniformization from `T4Hypotheses p`.
 
+## Where the named statements are proved
+
+This file does not prove the named statements. Other modules prove them.
+
+* `PurelyTranscendentalStep` (Proposition 3.45.10) is `Singularity.T4CompletionPrinciple.purelyTranscendentalStep_holds`.
+* `CompletionPrinciple` (Theorem 3.45.12) is `Singularity.T4CompletionPrinciple.completionPrinciple_holds`.
+* `PerturbationInClosure` (Lemmas 3.57.3 and 3.57.4) is `Singularity.T4Perturbation.perturbationInClosure_holds`.
+* `RationalFieldM` (Theorem 3.47.2) is `Singularity.T4Final.rationalFieldM_holds`. It uses `Singularity.T4RationalField.rationalFieldM_of_propertyM` and the property M of Target T1 (`Singularity.T1PropertyM.propertyMDefectOneFinitelyGenerated_holds`).
+* `HenselianRationalCompleteFirstLevel` is `Singularity.T4Final.henselianRationalCompleteFirstLevel_holds`. It uses `Singularity.T4HenselianRational.henselianRationalCompleteFirstLevel_of_perturbation` with `PerturbationInClosure`.
+* `Singularity.T4Final.propertyMCompleteFirstLevel_holds` and `Singularity.T4Final.localUniformizationCompleteFirstLevel_holds` prove Target T4 with no hypothesis.
+
 ## What is not proved
 
-* The three named statements of `T4Hypotheses` are not proved here. So Target T4 is not proved here.
-* `PurelyTranscendentalStep` (Proposition 3.45.10) is not proved here.
-* `HenselianRationalCompleteFirstLevel` (the henselian rationality of `F`) is open in Lean. The file does not prove it.
-* The file takes `t₁ ∈ F`, as `Singularity.PropertyMCompleteFirstLevel` does. The handbook takes `t₁` in the completion of `F`.
+* The file takes `t₁ ∈ F`, as `Singularity.PropertyMCompleteFirstLevel` does. The handbook takes `t₁` in the completion of `F`. The form with `t₁` in the completion is box A4 of issue #676, and it is not proved here.
 
 ## References
 
@@ -70,7 +78,7 @@ namespace T4Assembly
 
 /-- **The completion principle** (Volume 9, Theorem 3.45.12 of the handbook). Let `K` be a function field over `k`, and let `V` have rank one and residue field `k`. Let `E` be dense in `K`, let `Y ⊆ K` be algebraically independent over `E`, and let `K` be finite and separable over `E(Y) = k(E ∪ Y)`. If `E` has the property M for `V ∩ E`, then `K` has the property M for `V`.
 
-This is a definition of a proposition, not an axiom. It is open in Lean. It follows from `PurelyTranscendentalStep` and the transfer of Theorem 5.10.3 (`completionPrinciple_of_purelyTranscendentalStep`). -/
+This is a definition of a proposition, not an axiom. It follows from `PurelyTranscendentalStep` and the transfer of Theorem 5.10.3 (`completionPrinciple_of_purelyTranscendentalStep`). `Singularity.T4CompletionPrinciple.completionPrinciple_holds` proves it. -/
 def CompletionPrinciple (p : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K]
     (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],
@@ -84,7 +92,7 @@ def CompletionPrinciple (p : ℕ) : Prop :=
 
 /-- **The purely transcendental step** (Volume 9, Proposition 3.45.10 of the handbook). Let `K` be a function field over `k`, and let `V` have rank one. Let `E` be dense in `K`, and let `Y ⊆ K` be algebraically independent over `E`. If `E` has the property M for `V ∩ E`, then `E(Y) = k(E ∪ Y)` has the property M for `V ∩ E(Y)`.
 
-This is a definition of a proposition, not an axiom. It is open in Lean. -/
+This is a definition of a proposition, not an axiom. `Singularity.T4CompletionPrinciple.purelyTranscendentalStep_holds` proves it. -/
 def PurelyTranscendentalStep (p : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K]
     (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],
@@ -97,7 +105,7 @@ def PurelyTranscendentalStep (p : ℕ) : Prop :=
 
 /-- **The perturbation inside the closure** (Volume 9, Lemmas 3.57.3 and 3.57.4 of the handbook). In the setting of Target T4, let the distance of `t₁` from `K₀ = k(x)` be finite with the witness `y₀ ≠ 0`: `v y₀ ≤ v(t₁ - c)` for each `c ∈ K₀`. Let `z ∈ F` with `v(z - t₁) < v y₀`. Then `t₁` is a limit of elements of `k(x, z)`: for each `y ≠ 0` there is `c ∈ k(x, z)` with `v(t₁ - c) < v y`.
 
-In additive notation the hypothesis on `z` is `ν(z - t₁) > ν(y₀) ≥ λ`, where `λ` is the distance of `t₁` from `K₀`. So the hypothesis of Lemma 3.57.4 holds. This is a definition of a proposition, not an axiom. It is open in Lean. -/
+In additive notation the hypothesis on `z` is `ν(z - t₁) > ν(y₀) ≥ λ`, where `λ` is the distance of `t₁` from `K₀`. So the hypothesis of Lemma 3.57.4 holds. This is a definition of a proposition, not an axiom. `Singularity.T4Perturbation.perturbationInClosure_holds` proves it. -/
 def PerturbationInClosure (p : ℕ) : Prop :=
   p.Prime → ∀ (k F : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F],
     IsFunctionField k F → ∀ V : ValuationSubring F, (∀ a : k, algebraMap k F a ∈ V) →
@@ -110,7 +118,7 @@ def PerturbationInClosure (p : ℕ) : Prop :=
 
 /-- **The property M for the rational field `k(x, z)`** (Volume 9, Theorem 3.47.2 of the handbook). Let `p` be prime, let `k` be an algebraically closed field with `CharP k p`, and let `V` be a valuation of `F/k` of rank one. Let `m ≥ 1`, let `x ∈ F ^ m` have values that are linearly independent, let `z ∈ F` be transcendental over `K₀ = k(x)`, and let `E' = k(x, z)` be immediate over `K₀`. Then `E'` has the property M for `V ∩ E'`.
 
-This is a definition of a proposition, not an axiom. It is open in Lean. It is the case `F = E'` of a rational function field `k(x, z)` over a monomial base, as in `Singularity.PropertyMDefectOneFinitelyGenerated`. -/
+This is a definition of a proposition, not an axiom. `Singularity.T4Final.rationalFieldM_holds` proves it. It is the case `F = E'` of a rational function field `k(x, z)` over a monomial base, as in `Singularity.PropertyMDefectOneFinitelyGenerated`. -/
 def RationalFieldM (p : ℕ) : Prop :=
   p.Prime → ∀ (k F : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     (V : ValuationSubring F), (∀ a : k, algebraMap k F a ∈ V) → ringKrullDim V = 1 →
@@ -121,7 +129,7 @@ def RationalFieldM (p : ℕ) : Prop :=
           HasPropertyM k
             (V.comap (algebraMap (IntermediateField.adjoin k (insert z (Set.range x))) F))
 
-/-- **The hypotheses of Target T4.** The three named statements of the handbook that the assembly uses. None of them is proved here. -/
+/-- **The hypotheses of Target T4.** The three named statements of the handbook that the assembly uses. This file does not prove them. `Singularity.T4Final.hypotheses_holds` proves them. -/
 structure T4Hypotheses (p : ℕ) : Prop where
   /-- Theorem 3.45.12. -/
   completion : CompletionPrinciple.{u} p
@@ -132,7 +140,7 @@ structure T4Hypotheses (p : ℕ) : Prop where
 
 /-- **The henselian rationality of `F`** (Volume 9, Theorem 3.57.5 of the handbook, the first part). In the setting of Target T4, let `Ω` be an algebraically closed field that contains `F`, with a valuation `W` that extends `V`. Then there is a `p`-basis `B` of `F` such that `F` lies in the henselization of `k(B)` in `Ω`.
 
-This is a definition of a proposition, not an axiom. It is open in Lean. The henselization is `Singularity.henselization` of `Singularity/Valuation/T1Henselization.lean`. -/
+This is a definition of a proposition, not an axiom. `Singularity.T4Final.henselianRationalCompleteFirstLevel_holds` proves it. The henselization is `Singularity.henselization` of `Singularity/Valuation/T1Henselization.lean`. -/
 def HenselianRationalCompleteFirstLevel (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra k Ω] [IsScalarTower k F Ω],

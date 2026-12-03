@@ -14,7 +14,7 @@ This file states Target T4 and Part T5-R of Target T5 of the milestone HR3 as de
 
 Let `k` be an algebraically closed field of characteristic `p > 0`, let `F` be a function field over `k`, and let `V` be a valuation of `F/k` of rank one. Let `x₁, ..., xₘ ∈ F` have values that are linearly independent over `ℚ`, and let `K₀ = k(x)`. Let `t₁ ∈ F` be immediate over `K₀`, that is, the extension `k(x, t₁)/K₀` keeps the value group and the residue field.
 
-Target T4 (the complete case over the first level, Volume 9, Theorem 3.57.5 and Corollary 3.57.6 of the handbook): if `k(x, t₁)` is dense in `F` and `trdeg_k F = m + s` with `s ≥ 1`, then `F` has the property M, and `V` has local uniformization. A proof is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean.
+Target T4 (the complete case over the first level, Volume 9, Theorem 3.57.5 and Corollary 3.57.6 of the handbook): if `k(x, t₁)` is dense in `F` and `trdeg_k F = m + s` with `s ≥ 1`, then `F` has the property M, and `V` has local uniformization. A proof is in the handbook, with a line by line check inside the project and no outside reading. `Singularity/Valuation/T4Final.lean` proves it in Lean, in the form with `t₁ ∈ F`.
 
 Part T5-R of Target T5 (the closure of the second level): let `F = k(x, t₁, t₂)` be a rational function field, let `t₂` be immediate over `k(x, t₁)`, and let the distance of `t₂` from `k(x, t₁)` be finite. Then `F` has the property M. This statement is open. The file also states the two cases of Part T5-R: the approximation type of `t₂` over `k(x, t₁)` is algebraic, or it is not. Target T9 (`Singularity.PropertyMPseudoLimitStep`) is the step of transcendental type.
 
@@ -62,8 +62,8 @@ In rank one, an approximation type is transcendental over `E` if and only if it 
 
 ## What is not proved
 
-* Target T4 (`Singularity.PropertyMCompleteFirstLevel` and `Singularity.LocalUniformizationCompleteFirstLevel`) is a statement. A proof is in the handbook (Volume 9, Theorem 3.57.5 and Corollary 3.57.6), with a line by line check inside the project and no outside reading. It is not in Lean. The proof uses Sections 3.45, 3.46, 3.47 and 3.52 of the handbook. Lemma 3.45.6 is in Lean, and most of the other parts are not. `Singularity/Valuation/T4Assembly.lean` proves Target T4 from three named statements.
-* The first part of Target T4, henselian rationality of `F`, is not stated in this file. It is the open statement `Singularity.T4Assembly.HenselianRationalCompleteFirstLevel` of `Singularity/Valuation/T4Assembly.lean`. Part T5-HR of Target T5 (each finite immediate extension of `k(x, t₁, t₂)^h` is of the form `k(x, t₁', t₂')^h`) is not stated.
+* This file does not prove Target T4 (`Singularity.PropertyMCompleteFirstLevel` and `Singularity.LocalUniformizationCompleteFirstLevel`). A proof is in the handbook (Volume 9, Theorem 3.57.5 and Corollary 3.57.6), with a line by line check inside the project and no outside reading. `Singularity/Valuation/T4Assembly.lean` proves Target T4 from three named statements, and other modules prove these statements. `Singularity.T4Final.propertyMCompleteFirstLevel_holds` and `Singularity.T4Final.localUniformizationCompleteFirstLevel_holds` prove Target T4 with no hypothesis.
+* The first part of Target T4, henselian rationality of `F`, is not stated in this file. It is the statement `Singularity.T4Assembly.HenselianRationalCompleteFirstLevel` of `Singularity/Valuation/T4Assembly.lean`, and `Singularity.T4Final.henselianRationalCompleteFirstLevel_holds` proves it. Part T5-HR of Target T5 (each finite immediate extension of `k(x, t₁, t₂)^h` is of the form `k(x, t₁', t₂')^h`) is not stated.
 * The wider form of Target T4, where only `t₂` lies in the completion of `k(x, t₁)` (Volume 9, Theorem 3.57.8 of the handbook), is not stated. The file does not state Target T4 with `t₁` in the completion of `F`.
 * Part T5-R (`Singularity.PropertyMSecondLevel`) is open, and its case of algebraic type (`Singularity.PropertyMSecondLevelAlgebraic`) is open. The file does not prove them.
 * The file does not prove that the case of transcendental type follows from Target T9 and Theorem 3.47.2 of the handbook.
@@ -136,7 +136,7 @@ section Statements
 
 /-- **The statement of Target T4 of the milestone HR3, the property M** (Volume 9, Theorem 3.57.5 and Corollary 3.57.6 of the handbook). Let `p` be prime, let `k` be an algebraically closed field with `CharP k p`, let `F` be a function field over `k`, and let `V` be a valuation of `F/k` of rank one. Let `m ≥ 1`, `s ≥ 1` and `trdeg_k F = m + s`. Let `x ∈ F ^ m` have values that are linearly independent over `ℚ`, and let `t₁ ∈ F` be immediate over `k(x)` with `k(x, t₁)` dense in `F`. Then `F` has the property M.
 
-This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean. The handbook takes `t₁` in the completion of `F`, and this statement is the case `t₁ ∈ F`. -/
+This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. `Singularity.T4Final.propertyMCompleteFirstLevel_holds` proves it in Lean. The handbook takes `t₁` in the completion of `F`, and this statement is the case `t₁ ∈ F`. -/
 def PropertyMCompleteFirstLevel (p : ℕ) : Prop :=
   p.Prime → ∀ (k F : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F],
     IsFunctionField k F → ∀ V : ValuationSubring F, (∀ a : k, algebraMap k F a ∈ V) →
@@ -146,7 +146,7 @@ def PropertyMCompleteFirstLevel (p : ℕ) : Prop :=
 
 /-- **The statement of Target T4 of the milestone HR3, local uniformization** (Volume 9, Corollary 3.57.6 of the handbook). The hypotheses are those of `Singularity.PropertyMCompleteFirstLevel`. The conclusion is that `V` has local uniformization.
 
-This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. It is not in Lean. The property M gives local uniformization (Lemma 3.45.6, `Singularity.hasLocalUniformization_of_hasPropertyM`), so `Singularity.PropertyMCompleteFirstLevel` gives this statement. -/
+This is a definition of a proposition, not an axiom. A proof is in the handbook, with a line by line check inside the project and no outside reading. `Singularity.T4Final.localUniformizationCompleteFirstLevel_holds` proves it in Lean. The property M gives local uniformization (Lemma 3.45.6, `Singularity.hasLocalUniformization_of_hasPropertyM`), so `Singularity.PropertyMCompleteFirstLevel` gives this statement. -/
 def LocalUniformizationCompleteFirstLevel (p : ℕ) : Prop :=
   p.Prime → ∀ (k F : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F],
     IsFunctionField k F → ∀ V : ValuationSubring F, (∀ a : k, algebraMap k F a ∈ V) →

@@ -13,7 +13,11 @@ import Mathlib.Tactic.Ring
 /-!
 # The cone over a plane cubic, and the blowup of a point of a curve
 
+Handbook: Volume 4, Sections 2.3 (Examples in characteristic p) and 3.1 (Embedded resolution and history).
+
 This file proves algebraic steps of two results of Volume 4 of the handbook.
+
+## Main results
 
 Example 2.3.14 (the cone over a plane cubic). Let `F_1 = x^3 + y^3 + z^3` and, for
 characteristic `3`, let `F_2 = y^2 z - x^3 - x z^2`.
@@ -55,7 +59,9 @@ Lemma 3.1.7 (the blowup of a point of a curve on a smooth surface), parts 1, 2 a
 * `Singularity.blowupCurve_length_count`: part 3, the count `m(m-1) - (1 + ... + (m-1)) =
   1 + ... + (m-1)`, together with `1 + ... + (m-1) = m(m-1)/2`.
 
-Not proved. In Example 2.3.14: the cohomology `H^1(C, O_C)`, the regularity and normality of the
+## What is not proved
+
+In Example 2.3.14: the cohomology `H^1(C, O_C)`, the regularity and normality of the
 schemes, the gluing of the charts, the identification of the conormal sheaf with `O_C(1)`, and
 part 4. In Lemma 3.1.7: the scheme statements, the inclusions `O ⊆ O' ⊆ Õ`, the lengths of the
 modules, parts 4 and 5. Theorem 3.1.8 and Corollary 3.1.9 are not proved.

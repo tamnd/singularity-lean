@@ -8,6 +8,8 @@ import Singularity.Surface.Lipman.Cores
 /-!
 # The delta invariant under the blowup of a point of a curve
 
+Handbook: Volume 4, Section 3.1 (Embedded resolution and history).
+
 This file proves the length form of Volume 4, Lemma 3.1.7, part 5 of the handbook, and it uses it to prove the count of Theorem 3.1.8, part 1, and of Corollary 3.1.9 without Lemma 3.1.7, part 5 as a hypothesis.
 
 Let `R` be a regular local ring of dimension `2`, let `O = R/(f)` be the local ring of the curve, let `O'` be the ring of the chart of the blowup and let `Õ` be the normalization. The handbook proves `O ⊆ O' ⊆ Õ` and `δ_P(C) = ℓ(Õ/O) = ℓ(O'/O) + ℓ(Õ/O') = m(m-1)/2 + ℓ(Õ/O')`. Here `M` is an `R`-module (in the handbook `M = Õ`), and `O`, `O'` are submodules of `M`. All lengths are over `R`. Since `R → O` is surjective, a length over `O` is the same as the length over `R`.

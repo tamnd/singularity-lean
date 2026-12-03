@@ -9,6 +9,8 @@ import Singularity.Valuation.Uniformization.Cores
 /-!
 # The lengths in the blowup of a point of a curve
 
+Handbook: Volume 4, Section 3.1 (Embedded resolution and history).
+
 This file proves the length claims of Volume 4, Lemma 3.1.7, part 3 of the handbook, in a module form. Let `R` be a regular local ring of dimension `2` with maximal ideal `𝔪`, let `f ∈ 𝔪^m`, let `O = R/(f)` and let `O'` be the ring of the chart of the blowup. The handbook proves `ℓ(O'/uO') = m` and `ℓ(O'/O) = m(m-1)/2`.
 
 The proof follows the handbook. The ring `O'/uO'` is `k[T]/(g)` with `g = f_m(1, T)` of degree `m`. It is killed by `𝔪`, so its length over `R` is its dimension over `k`. Since `u` is a nonzerodivisor on `O'`, each quotient `u^i O'/u^(i+1) O'` is isomorphic to `O'/uO'`, and `ℓ(O'/u^(m-1) O') = (m - 1) m`. The module `u^(m-1) O'` is `𝔪^(m-1) O`, and `O/𝔪^(m-1) O = R/𝔪^(m-1)` has length `1 + 2 + ... + (m - 1)`. The difference is `ℓ(O'/O) = m(m-1)/2`.

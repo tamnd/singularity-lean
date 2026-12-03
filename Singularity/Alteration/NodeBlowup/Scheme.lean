@@ -7,7 +7,7 @@ import Singularity.Surface.Blowup.Proj
 /-!
 # The blowup of the node as a scheme
 
-This file proves the scheme part of Volume 8, Proposition 2.4.3 of the handbook that does not use the family: the blowup of the node along `I = (u, v, t₁, t₂)` is the scheme `Proj S` of the Rees algebra `S = ⊕ I^n t^n`, and its four charts `D₊(x t)` are the schemes `Spec P[I/x]`. Here `P = R[u, v, t₁, t₂] / (u v - t₁ t₂ c)` is the ring `NodeBlowupRing c` of `Singularity/Alteration/NodeBlowup/FirstCharts.lean`.
+This file proves the scheme part of Volume 8, Section 2.4, Proposition 2.4.3 of the handbook that does not use the family: the blowup of the node along `I = (u, v, t₁, t₂)` is the scheme `Proj S` of the Rees algebra `S = ⊕ I^n t^n`, and its four charts `D₊(x t)` are the schemes `Spec P[I/x]`. Here `P = R[u, v, t₁, t₂] / (u v - t₁ t₂ c)` is the ring `NodeBlowupRing c` of `Singularity/Alteration/NodeBlowup/FirstCharts.lean`.
 
 We specialize the file `Singularity/Surface/Blowup/Proj.lean` to the ideal `I = nodeBlowupCenter c`. For `x ∈ {u, v, t₁, t₂}`, Mathlib gives `D₊(x t) ≅ Spec S_(x t)`, and the ring isomorphism `nodeBlowupAwayEquiv` of `Singularity/Surface/Blowup/ReesAwayChart.lean` gives `S_(x t) ≃ P[I/x]`. The theorems `nodeBlowupChartU_eq_idealChart` and the three others of `Singularity/Alteration/NodeBlowup/Cover.lean` identify `P[I/x]` with the ring charts `nodeBlowupChartU c`, `nodeBlowupChartV c`, `nodeBlowupChartT c` and `nodeBlowupChartT₂ c` of the node files. The ring isomorphisms of these files then give `D₊(u t) ≅ Spec R[u, t₁', t₂']`, `D₊(v t) ≅ Spec R[v, t₁', t₂']`, and `D₊(t₁ t) ≅ Spec Q` and `D₊(t₂ t) ≅ Spec Q` with `Q = R[u', v', t, t'] / (u' v' - t' c)`. In the chart `t₁` the variable `t` of `Q` goes to `t₁`, and in the chart `t₂` it goes to `t₂`.
 
@@ -26,7 +26,7 @@ We specialize the file `Singularity/Surface/Blowup/Proj.lean` to the ideal `I = 
 
 ## What is not proved
 
-We do not prove that the blowup is a semistable family over the base. This is the rest of Volume 8, Proposition 2.4.3, step B2.2 of tamnd/singularity#9. We do not identify `P` with the ring `k[u, v, t₁, ..., t_m] / (u v - t₁ ⋯ t_μ)` of the handbook; this is the regrouping of the variables in `Singularity/Alteration/NodeBlowup/FirstCharts.lean`. We do not prove the statements on the gluing of the charts beyond the fact that they are open subschemes of one scheme `Proj S`.
+This file does not treat the blowup over the base. The file `Singularity/Alteration/NodeBlowup/Family.lean` proves the local form over the base (step B2.2 of tamnd/singularity#9). We do not identify `P` with the ring `k[u, v, t₁, ..., t_m] / (u v - t₁ ⋯ t_μ)` of the handbook; this is the regrouping of the variables in `Singularity/Alteration/NodeBlowup/FirstCharts.lean`. We do not prove the statements on the gluing of the charts beyond the fact that they are open subschemes of one scheme `Proj S`.
 
 ## References
 

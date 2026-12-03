@@ -8,6 +8,8 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # The other pairs of components in the chart of a blowup
 
+Handbook: Volume 4, Section 3.1 (Embedded resolution and history).
+
 This file proves more of Steps 3 and 4 of the proof of Volume 4, Theorem 3.1.8, part 2 of the handbook, in the chart model `B = R[T]/(u T - v)` of `Singularity/Surface/Embedded/ContactChart.lean`, with `t` the root. The file `ContactChart.lean` treats a pair of components with the same tangent line. Here we treat the other cases at the center `Q` of the blowup.
 
 Let `R` be a local ring with maximal ideal `𝔪 = (u, v)`. A component through `Q` has a local equation `a = c u + d v + q` with `q ∈ 𝔪^2`. In `B` we have `a = u a'` with `a' = c + d t + u z`, the equation of the strict transform. The exceptional curve is `E = V(u)`.

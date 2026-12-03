@@ -9,13 +9,21 @@ import Mathlib.Tactic.Ring
 /-!
 # The three charts of the blowup of `xy = z^n`
 
+Handbook: Volume 4, Section 2.3 (Examples in characteristic p).
+
 Let `F = xy - z^n` with `n ≥ 2`, and let `X'` be the blowup of `X_n = V(F)` at the origin. Volume 4, Proposition 2.3.2, part 2 of the handbook computes the three charts of `X'` with Lemma 1.1.6. This file proves the algebraic part of this computation.
+
+## Main results
 
 * `Singularity.an_xChart`, `Singularity.an_yChart` and `Singularity.an_zChart`: the substitutions of the three charts. In the `x`-chart, `F(x, x y_1, x z_1) = x^2 (y_1 - x^(n-2) z_1^n)`. In the `y`-chart, `F(y x_1, y, y z_1) = y^2 (x_1 - y^(n-2) z_1^n)`. In the `z`-chart, `F(z x_1, z y_1, z) = z^2 (x_1 y_1 - z^(n-2))`, which is the equation of `X_{n-2}` for `n ≥ 3`.
 * `Singularity.an_not_X_dvd_xChart`: in `k[x, y_1, z_1]`, the variable `x` does not divide `y_1 - x^(n-2) z_1^n`. So the strict transform in the `x`-chart is `V(y_1 - x^(n-2) z_1^n)`, as in Lemma 1.1.6.
 * `Singularity.anXChartEquiv`: the strict transform in the `x`-chart is isomorphic to `A^2`. Its ring is `k[x, z_1][y_1]/(y_1 - x^(n-2) z_1^n)`, and it is isomorphic to `k[x, z_1]`. This is the isomorphism of Mathlib for the quotient by `Y - c`.
 
-The identities hold in each commutative ring. The file does not prove parts 1, 3 and 4 of the proposition.
+The identities hold in each commutative ring.
+
+## What is not proved
+
+The file does not prove parts 1, 3 and 4 of the proposition.
 -/
 
 open MvPolynomial

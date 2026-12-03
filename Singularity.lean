@@ -320,6 +320,7 @@ import Singularity.Valuation.T7Coordinates
 import Singularity.Valuation.T7MonomialJacobian
 import Singularity.Valuation.T7TwoCases
 import Singularity.Valuation.T7MonomialJacobianStep
+import Singularity.Valuation.T7PropertyMStep
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof
@@ -379,6 +380,7 @@ import Singularity.Alteration.AlgebraicCores
 import Singularity.Alteration.NodeCores
 import Singularity.Alteration.CrossRatio
 import Singularity.Alteration.InseparableQuotient
+import Singularity.Alteration.CurveCase
 import Singularity.Algebra.Hypersurface
 import Singularity.Algebra.GluingRegular
 import Singularity.Algebra.T6DimensionFormula
@@ -430,6 +432,7 @@ import Singularity.Valuation.T9TaylorBound
 import Singularity.Algebra.PolynomialRegular
 import Singularity.Valuation.T9PolynomialState
 import Singularity.Valuation.T5Perturb
+import Singularity.Valuation.T5PerturbSeparable
 import Singularity.Valuation.TranscendenceDefectTwo
 import Singularity.Valuation.KrasnerValuation
 import Singularity.Valuation.T1HenselExtension
@@ -462,6 +465,13 @@ import Singularity.Valuation.TranslationCoefficients
 import Singularity.Valuation.StepByPthRoot
 import Singularity.Valuation.T3CompletionDegree
 import Singularity.Valuation.T3CompletionPBasis
+import Singularity.Valuation.T3InseparableBase
+import Singularity.Valuation.T3RationalComplete
+import Singularity.Valuation.T3RationalExchange
+import Singularity.Valuation.T3RationalDense
+import Singularity.Valuation.T3PDegreeAtMostM
+import Singularity.Valuation.T3SeparableTower
+import Singularity.Valuation.T3AxSenTate
 import Singularity.Valuation.T3StepCriterion
 import Singularity.Valuation.T3StepRankOneDerivation
 import Singularity.Valuation.T3StepRankOneNormalForm
@@ -518,9 +528,12 @@ import Singularity.Valuation.T1RationalFrobenius
 import Singularity.Valuation.T2TieRational
 import Singularity.Valuation.T2TameRootChange
 import Singularity.Valuation.T1Proof
+import Singularity.Valuation.T7ClassClosure
 import Singularity.Valuation.T1PropertyM
 import Singularity.Valuation.T3Assembly
 import Singularity.Valuation.T3PrimitiveElement
+import Singularity.Valuation.T3ActionClosure
+import Singularity.Valuation.T3PBasisValues
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
@@ -531,6 +544,9 @@ import Singularity.Valuation.T2ChartStep
 import Singularity.Valuation.T2MonomialTransform
 import Singularity.Valuation.T2Proof
 import Singularity.Valuation.T2CharZeroMaximal
+import Singularity.Valuation.T2CharZeroComplete
+import Singularity.Valuation.T2CharZeroChain
+import Singularity.Valuation.T2CharZero
 import Singularity.Valuation.T2SupportSequence
 import Singularity.Valuation.T2TieOddDistance
 import Singularity.Valuation.T2RationalSubfield
@@ -563,6 +579,9 @@ import Singularity.Valuation.PolynomialState
 import Singularity.Valuation.CompletionPrinciple
 import Singularity.Valuation.T4CompletionPrinciple
 import Singularity.Valuation.T4HenselianRational
+import Singularity.Valuation.T4ClosureForm
+import Singularity.Valuation.T5AssemblyDischarged
+import Singularity.Valuation.T4Final
 import Singularity.Valuation.T8Statements
 import Singularity.Valuation.T8Models
 import Singularity.Valuation.T6Statements
@@ -583,6 +602,15 @@ import Singularity.Valuation.T8AssemblyNoCompletion
 import Singularity.Valuation.T8Bookkeeping
 import Singularity.Valuation.T8FundamentalLocus
 import Singularity.Valuation.T8TwoModelsSurface
+import Singularity.Valuation.T8Example
+import Singularity.Valuation.T8PrincipalGenerator
+import Singularity.Valuation.T8ModelScheme
+import Singularity.Valuation.T8ModelGlue
+import Singularity.Valuation.T8ModelSchemeGlue
+import Singularity.Valuation.T8ModelSchemeData
+import Singularity.Valuation.T8ModelSchemeSeparated
+import Singularity.Valuation.T8ModelSchemeProper
+import Singularity.Valuation.T8RemovalModel
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction

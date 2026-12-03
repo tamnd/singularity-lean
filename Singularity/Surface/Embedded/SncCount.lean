@@ -7,6 +7,8 @@ import Singularity.Surface.Embedded.Multiplicity
 /-!
 # The count of the blowups that give normal crossings
 
+Handbook: Volume 4, Section 3.1 (Embedded resolution and history).
+
 This file proves the combinatorial part of Steps 3 and 4 of the proof of Volume 4, Theorem 3.1.8, part 2 of the handbook. It shows that the local rules of a blowup lower `τ` or the number of triple points, and that a finite configuration reaches the normal crossings state after finitely many blowups.
 
 We model the singular points of the reduced total transform `D` by a finite multiset of points. A point `P = (r, L)` has `r` components of `D` through it, and `L` is the multiset of the contacts `ℓ_P = ℓ(𝒪_P/(a, b))` of the pairs of components through `P`. The count `τ` is the sum of `ℓ - 1` over all pairs at all points, and the number of triple points is the number of points with `r ≥ 3`. Then `τ = 0` and no triple points means that each point has at most two components and each pair has contact at most `1`.

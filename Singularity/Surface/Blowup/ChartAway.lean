@@ -10,6 +10,8 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # A chart of the blowup is an isomorphism away from the center
 
+Handbook: Volume 4, Sections 1.1 (Blowups) and 3.1 (Embedded resolution and history).
+
 This file proves the algebraic part of the claim "the blowup is an isomorphism away from the center" on one chart. This claim is used in Step 1 and Step 3 of the proof of Volume 4, Theorem 3.1.8 of the handbook ("the blowup is an isomorphism away from `P`", "the pairs that do not pass through `Q` do not change"), and it is part 2 of Volume 4, Theorem 1.1.2 on one chart.
 
 Let `R` be a commutative ring and let `u, v ∈ R`. The chart of the blowup of `(u, v)` in the model of `Singularity/Surface/Embedded/ContactChart.lean` is `B = R[T]/(u T - v)`, with `t` the root. The open set `D(u)` of `Spec R` does not meet the center `V(u, v)`. Its inverse image in the chart is `D(u) ⊆ Spec B`. We prove that `B[1/u] ≅ R[1/u]` as `R`-algebras, with `t ↦ v/u`. We do not need any hypothesis on `u` and `v`.

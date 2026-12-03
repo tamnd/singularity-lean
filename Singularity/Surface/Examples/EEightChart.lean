@@ -11,13 +11,21 @@ import Mathlib.Tactic.NormNum
 /-!
 # The blowup of `z^2 + x^3 + y^5` in characteristic `2`, `3` and `5`
 
+Handbook: Volume 4, Section 2.3 (Examples in characteristic p).
+
 Let `F = z^2 + x^3 + y^5`. Volume 4, Example 2.3.13 of the handbook computes the blowup of `X = V(F)` at the origin in characteristic `p ∈ {2, 3, 5}`. This file proves the algebraic steps of part 2.
+
+## Main results
 
 * `Singularity.eEight_xChart`, `Singularity.eEight_yChart` and `Singularity.eEight_zChart`: the three charts of the blowup at the origin. In the `x`-chart, `F = x^2 H` with `H = z_1^2 + x + x^3 y_1^5`, and in the `y`-chart, `F = y^2 (z_1^2 + y x_1^3 + y^3)`.
 * `Singularity.eEight_xChart_regular`: if `2 = 0`, `3 = 0` or `5 = 0` in `R`, then `H` and its partial derivatives `1 + 3 x^2 y_1^5`, `5 x^3 y_1^4` and `2 z_1` generate the unit ideal. Thus the `x`-chart is regular. The three cases are `Singularity.eEight_xChart_regular_two`, `Singularity.eEight_xChart_regular_three` and `Singularity.eEight_xChart_regular_five`.
 * `Singularity.eEight_yChart_exceptional`: on the exceptional curve `y = 0` of the `y`-chart, the equation and its derivative `x_1^3 + 3 y^2` in `y` vanish only at `x_1 = z_1 = 0`. So the origin `Q` of the `y`-chart is the only singular point there.
 
-The identities hold in each commutative ring. The file does not prove part 1, the normality of the blowup, or the claim that `Q` is singular.
+The identities hold in each commutative ring.
+
+## What is not proved
+
+The file does not prove part 1, the normality of the blowup, or the claim that `Q` is singular.
 -/
 
 namespace Singularity

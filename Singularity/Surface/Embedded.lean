@@ -10,6 +10,8 @@ import Singularity.Surface.Embedded.ContactChart
 import Singularity.Surface.Embedded.OtherPairs
 import Singularity.Surface.Embedded.SncCount
 import Singularity.Surface.Embedded.ContactDrop
+import Singularity.Surface.Embedded.SNCInduction
+import Singularity.Surface.Embedded.StalkSNC
 
 /-!
 # The embedded resolution of a curve on a regular surface
@@ -26,4 +28,6 @@ This module collects the files on the embedded resolution of curves on regular s
 * `Singularity.Surface.Embedded.OtherPairs`: the other pairs of components in the chart of a blowup (Theorem 3.1.8, part 2, Steps 3 and 4).
 * `Singularity.Surface.Embedded.SncCount`: the count of the blowups that give normal crossings (Theorem 3.1.8, part 2, Steps 3 and 4).
 * `Singularity.Surface.Embedded.ContactDrop`: the order of the strict transform (Lemma 3.1.7, part 4) and the drop of the contact (Theorem 3.1.8, part 2, Step 3) on the local rings of the chart `R[𝔪/x]` of the blowup of a regular local ring of dimension 2.
+* `Singularity.Surface.Embedded.SNCInduction`: the induction of Theorem 3.1.8, part 2, Steps 3 and 4 on local rings: the invariant of a curve germ goes down strictly under the blowup of a closed point, and after finitely many blowups the total transform has simple normal crossings.
+* `Singularity.Surface.Embedded.StalkSNC`: the local rings of B5.2b are the stalks of the blowup scheme at the closed points of the exceptional curve, and along a chain of such blowups the reduced curve reaches the condition of node SG0000000V (Theorem 3.1.8, part 2, and Definition 3.1.2).
 -/

@@ -8,9 +8,13 @@ import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 /-!
 # Rational singularities: the algebraic steps
 
+Handbook: Volume 4, Section 2.1 (Rational singularities).
+
 This file proves the commutative algebra steps of four results of Volume 4, Section 2.1 of
 the handbook (Lipman's proof, rational singularities). The scheme theory around these steps is
 not formalised here.
+
+## Main results
 
 * `Singularity.Lipman.subalgebra_eq_bot_of_finite`: Lemma 2.1.2, part 1, affine step. Let `R` be
   an integrally closed domain with field of fractions `K`. A subalgebra of `K` that is a finite
@@ -27,9 +31,11 @@ not formalised here.
   be an `A`-algebra and let `R/I` and `R/J` have `A`-length 1. Then `R/(I + J)` has `A`-length
   at most 1.
 
-Not proved: the statements about schemes, normal modifications, cohomology, direct images and
-the Leray spectral sequence. In particular the passage from the exact sequence of rings to the
-exact sequence of sheaves and to `H^0` in Corollary 2.1.10 is not proved. Theorem 2.1.6 (the
+## What is not proved
+
+The statements about schemes, normal modifications, cohomology, direct images and the Leray
+spectral sequence are not proved. In particular the passage from the exact sequence of rings to
+the exact sequence of sheaves and to `H^0` in Corollary 2.1.10 is not proved. Theorem 2.1.6 (the
 bound of Lipman) is not proved.
 -/
 

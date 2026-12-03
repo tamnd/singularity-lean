@@ -36,8 +36,8 @@ Let `k` be an algebraically closed field of characteristic `p > 0`, let `F` be a
 
 ## What is not proved
 
-* The file does not prove the perturbation of Lemmas 3.57.3 and 3.57.4 of the handbook. The theorem `Singularity.T4PBasis.exists_dense_not_mem_adjoin` takes it as a hypothesis. The named statement is `Singularity.T4Assembly.PerturbationInClosure`.
-* The file does not prove the property M or local uniformization. Target T4 is in `Singularity/Valuation/T4Assembly.lean`.
+* The file does not prove the perturbation of Lemmas 3.57.3 and 3.57.4 of the handbook. The theorem `Singularity.T4PBasis.exists_dense_not_mem_adjoin` takes it as a hypothesis. The named statement is `Singularity.T4Assembly.PerturbationInClosure`, and `Singularity.T4Perturbation.perturbationInClosure_holds` proves it.
+* The file does not prove the property M or local uniformization. Target T4 is in `Singularity/Valuation/T4Assembly.lean` and `Singularity/Valuation/T4Final.lean`.
 
 ## References
 

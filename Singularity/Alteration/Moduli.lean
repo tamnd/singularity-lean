@@ -11,5 +11,5 @@ This module collects the files on the moduli of stable curves of Volume 8, Secti
 
 ## Files
 
-* `Singularity.Alteration.Moduli.StableCurves`: Volume 8, Section 2.2, Hypothesis 2.2.5. The structure `Singularity.StableCurveModuli` is the named hypothesis for the moduli of stable pointed curves (open question Q-08), with its first consequences.
+* `Singularity.Alteration.Moduli.StableCurves`: Volume 8, Section 2.2, Hypothesis 2.2.11 and Corollary 2.2.13. The structure `Singularity.StableCurveModuli` is the named hypothesis for the moduli of stable pointed curves (open question Q-08), with its first consequences. Its field `extension` is a weaker form of Hypothesis 2.2.5.
 -/

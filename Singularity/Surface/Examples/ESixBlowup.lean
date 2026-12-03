@@ -11,7 +11,11 @@ import Mathlib.Tactic.NormNum
 /-!
 # The blowup of the singularity `E_6`
 
+Handbook: Volume 4, Section 2.3 (Examples in characteristic p).
+
 Let `F = z^2 + x^3 + y^4`. Volume 4, Example 2.3.12 of the handbook resolves `X = V(F)` in characteristic not `2`, with the dual graph `E_6`. This file proves the algebraic steps of part 2.
+
+## Main results
 
 * `Singularity.eSix_xChart`, `Singularity.eSix_yChart` and `Singularity.eSix_zChart`: the three charts of the blowup at the origin. In the `y`-chart, `F = y^2 H` with `H = z_1^2 + y^2 + y x_1^3`.
 * `Singularity.eSix_xChart_regular`: in the `x`-chart, `G = z_1^2 + x + x^2 y_1^4`, `G_x = 1 + 2 x y_1^4` and `G_{z_1} = 2 z_1` generate the unit ideal, in each commutative ring. Thus the `x`-chart is regular.
@@ -20,7 +24,11 @@ Let `F = z^2 + x^3 + y^4`. Volume 4, Example 2.3.12 of the handbook resolves `X 
 * `Singularity.eSix_complete_square_inverse`: the inverse map `x_1 = ζ c`, `z_1 = (a - b) / (2ι)`, `y = (a + b)/2 - ζ^3 c^3 / 2`.
 * `Singularity.eSix_exceptional_curve`: on `E_0`, where `y = z_1 = 0`, `a = b = c^3`.
 
-The identities hold in each commutative ring. The file does not prove the claims on normality, part 3, or the self-intersections.
+The identities hold in each commutative ring.
+
+## What is not proved
+
+The file does not prove the claims on normality, part 3, or the self-intersections.
 -/
 
 namespace Singularity
