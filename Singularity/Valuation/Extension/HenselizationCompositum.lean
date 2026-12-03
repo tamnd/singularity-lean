@@ -208,6 +208,7 @@ theorem relfinrank_henselizationOver (K : IntermediateField F Ω) [Algebra.IsAlg
     ← bot_toSubfield_eq (henselizationOver (F := F) W)]
   exact IntermediateField.relfinrank_bot_left _
 
+omit [IsAlgClosed Ω] in
 /-- If `K/F` is finite, then `H(K)/H` is finite. -/
 theorem finiteDimensional_adjoin_henselizationOver (K : IntermediateField F Ω)
     [FiniteDimensional F K] :
@@ -395,7 +396,6 @@ theorem finrank_residueField_eq_residueDegree (K : IntermediateField F Ω) :
     comapResidueFieldMap W K (algebraMap _ _ (residue _ a))
   rw [ResidueField.algebraMap_residue, comapResidueFieldMap_residue, comapResidueFieldMap_residue]
   congr 1
-  exact Subtype.ext (IsScalarTower.algebraMap_apply F K Ω (a : F))
 
 end ResidueDegree
 
