@@ -473,6 +473,7 @@ import Singularity.Valuation.T3RationalRoot
 import Singularity.Valuation.T3PDegreeAtMostM
 import Singularity.Valuation.T3SeparableTower
 import Singularity.Valuation.T3AxSenTate
+import Singularity.Valuation.T3ClosurePDegree
 import Singularity.Valuation.T3StepCriterion
 import Singularity.Valuation.T3StepRankOneDerivation
 import Singularity.Valuation.T3StepRankOneNormalForm
