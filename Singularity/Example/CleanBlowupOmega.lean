@@ -5,7 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Example.CleanBlowupExamples
 import Singularity.Example.CleanBlowupExample436
 import Singularity.Invariant.OriginChartIota
-import Singularity.Invariant.CossartPiltantOmegaBounds
+import Singularity.Threefold.Polyhedron.CossartPiltantOmegaBounds
 import Singularity.Invariant.LogJacobianDirectrix
 
 /-!

@@ -1,0 +1,17 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Valuation.Extension.HenselizationImmediate
+
+/-!
+# Extensions of valuations
+
+This module collects the files on extensions of valuations of Volume 3, Chapter 3 of the handbook: the fundamental inequality, the decomposition and inertia fields, and the henselization. The milestone issue tamnd/singularity#6 plans this folder.
+
+## Files
+
+* `Singularity.Valuation.Extension.HenselizationImmediate`: Volume 3, Chapter 3 and Volume 5, Lemma 1.3.3. The henselization is immediate, it meets each Galois extension in the decomposition field, and an algebraic extension of a henselian field has exactly one valuation ring over the base.
+
+The older files on this topic are still in `Singularity/Valuation`. A refactor PR moves them.
+-/

@@ -27,6 +27,7 @@ The script `scripts/layout.py` checks the rules 1 to 3. The CI job "style, scan 
 | `Singularity/Example` | Computed examples of the handbook | Volumes 1 and 4 | S3 and S4 |
 | `Singularity/Surface` | Surfaces: blowups, the embedded resolution of curves, the theorem of Lipman, the ADE examples | Volume 4 | S4 |
 | `Singularity/Valuation` | Valuations, extensions, the Abhyankar inequality, key polynomials, local uniformization, and the research targets T1 and T2 | Volumes 3, 5 and 9 | S5, T1, T2 and S9 |
+| `Singularity/Valuation/Abhyankar` | The Abhyankar inequality and the case of equality | Volume 3, Chapter 2, and Volume 5, Chapter 2 | S5 |
 | `Singularity/Alteration` | The theorem of de Jong | Volume 8 | S8 |
 | `Singularity/Alteration/NodeBlowup` | The node and the charts of its blowup | Volume 8, Chapter 2 | S8 |
 | `Singularity/Portfolio` | Results of the research notes that have no handbook number yet | Research notes | S7 |
@@ -42,7 +43,6 @@ The milestone issues plan these moves in their Part C. A file of a new step goes
 | `Singularity/Surface/Regular` | The regular points of surfaces | tamnd/singularity#5 |
 | `Singularity/Surface/Lipman` | The theorem of Lipman and rational singularities | tamnd/singularity#5 |
 | `Singularity/Surface/Examples` | The blowups of the ADE singularities and of the other examples | tamnd/singularity#5 |
-| `Singularity/Valuation/Abhyankar` | The Abhyankar inequality and the case of equality | tamnd/singularity#6 |
 | `Singularity/Valuation/Extension` | Extensions of valuations, the fundamental inequality, the decomposition and inertia fields, the henselization | tamnd/singularity#6 |
 | `Singularity/Valuation/KeyPolynomial` | Key polynomials and the MacLane-Vaquie chains | tamnd/singularity#6 |
 | `Singularity/Valuation/Uniformization` | Local uniformization in the classical cases | tamnd/singularity#6 |

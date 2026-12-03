@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Surface.IdealChart
-import Singularity.Surface.WhitneyUmbrella
+import Singularity.Surface.Examples.WhitneyUmbrella
 import Mathlib.RingTheory.ReesAlgebra
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.Algebra.Polynomial.Reverse
