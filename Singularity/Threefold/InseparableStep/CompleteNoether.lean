@@ -8,7 +8,7 @@ import Singularity.Algebra.CohenRegular
 import Singularity.Algebra.CompletionCores
 import Singularity.Algebra.CompleteUniversallyCatenary
 import Singularity.Algebra.RegularIntegrallyClosed
-import Singularity.Valuation.InseparableStepGenerator
+import Singularity.Threefold.InseparableStep.Generator
 import Singularity.Valuation.LocalUniformizationCurves
 
 /-!
@@ -26,7 +26,7 @@ The proof of finiteness has three steps.
 
 For injectivity, let `f ≠ 0` be in the kernel of `φ`. Then `A` is finite over `K[[X]] / (f)`, so `dim A ≤ dim K[[X]] / (f) < dim K[[X]] ≤ n = dim A`, a contradiction.
 
-The ring `S = K[[X_1, ..., X_d]]` is a regular local ring, so it is integrally closed (`Singularity.Algebra.isIntegrallyClosed_of_isRegularLocalRing`). So the results of `Singularity.Valuation.InseparableStepGenerator` apply to the finite extension `S ⊆ A`: there is `z ∈ A` with `Frac A = Frac S (z)` and `S[z] ≅ S[Z] / (F)` for a monic polynomial `F` of degree `[Frac A : Frac S]`. In the purely inseparable case of degree `p`, each `z ∈ A` with `z ∉ Frac S` has this property, with `F = Z^p - c`.
+The ring `S = K[[X_1, ..., X_d]]` is a regular local ring, so it is integrally closed (`Singularity.Algebra.isIntegrallyClosed_of_isRegularLocalRing`). So the results of `Singularity.Threefold.InseparableStep.Generator` apply to the finite extension `S ⊆ A`: there is `z ∈ A` with `Frac A = Frac S (z)` and `S[z] ≅ S[Z] / (F)` for a monic polynomial `F` of degree `[Frac A : Frac S]`. In the purely inseparable case of degree `p`, each `z ∈ A` with `z ∉ Frac S` has this property, with `F = Z^p - c`.
 
 ## Main results
 

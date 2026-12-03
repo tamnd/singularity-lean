@@ -4,13 +4,13 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Invariant.Directrix
 import Singularity.Threefold.Moh.Bound
-import Singularity.Valuation.InseparableStepPoint
+import Singularity.Threefold.InseparableStep.Point
 import Mathlib.Algebra.MvPolynomial.Expand
 
 /-!
 # The cleaning of `g'` at a rational point of the exceptional divisor
 
-In Step 3 of the reduction of Cossart and Piltant (Volume 6, Proposition 2.2.1 of the handbook), a purely inseparable step is an equation `z ^ q + g` with `q = p ^ e`, `g` clean and `ord g = m ≥ q`. The file `Singularity.Valuation.InseparableStepPoint` blows up the origin and looks at a `k`-rational point `t` of the exceptional divisor in the `x_j`-chart. There the equation becomes `x_j ^ q (z' ^ q + g')` (`Singularity.seriesPointChart_X_pow_add_C_eq`), and `ord g' ≤ 2 m - q`. At the origin of the chart `g'` is clean (`Singularity.isSeriesClean_seriesOriginTransform`). At the other points the translation `x_i ↦ x_j (x_i + t_i)` can create terms with all exponents in `q ℕ ^ σ`, so `g'` need not be clean. This file proves that one cleaning step `z' ↦ z' + φ` makes `g'` clean and keeps the bound `2 m - q` on the order.
+In Step 3 of the reduction of Cossart and Piltant (Volume 6, Proposition 2.2.1 of the handbook), a purely inseparable step is an equation `z ^ q + g` with `q = p ^ e`, `g` clean and `ord g = m ≥ q`. The file `Singularity.Threefold.InseparableStep.Point` blows up the origin and looks at a `k`-rational point `t` of the exceptional divisor in the `x_j`-chart. There the equation becomes `x_j ^ q (z' ^ q + g')` (`Singularity.seriesPointChart_X_pow_add_C_eq`), and `ord g' ≤ 2 m - q`. At the origin of the chart `g'` is clean (`Singularity.isSeriesClean_seriesOriginTransform`). At the other points the translation `x_i ↦ x_j (x_i + t_i)` can create terms with all exponents in `q ℕ ^ σ`, so `g'` need not be clean. This file proves that one cleaning step `z' ↦ z' + φ` makes `g'` clean and keeps the bound `2 m - q` on the order.
 
 The cleaning removes the terms of `g'` with exponents in `q ℕ ^ σ` (`Singularity.exists_add_pow_eq_seriesCleanPart`). So the task is to find a term of `g'` of degree at most `2 m - q` whose exponent is not in `q ℕ ^ σ`. Let `g_m` be the part of `g` of degree `m`, and let `ρ` be the substitution `x_j ↦ 1`, `x_i ↦ x_i + t_i` (`Singularity.chartRest`). Then `g' = x_j ^ (m - q) ρ(g_m) + x_j ^ (m - q + 1) (…)`, and `ρ(g_m)` is a nonzero polynomial without `x_j` and of degree at most `m`. Take a term `c x ^ d` of `ρ(g_m)` with `d` not in `q ℕ ^ σ` when `q ∣ m`, or any term when `q ∤ m`. Then `c x ^ d x_j ^ (m - q)` is a term of `g'` of degree at most `2 m - q`, and its exponent is not in `q ℕ ^ σ`.
 
