@@ -14050,6 +14050,74 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.5.28 (Lemma 3.47.6) of the handbook. In a local ring R with the x_j in the maximal ideal and the z_l units, g = Σ c_a ev(X^a) is c_{a_0} ev(X^{a_0}) times a unit of R."
+    - name: Singularity.T3PBasisChoice.linearIndependent_of_map
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. If f maps K into K' and the family f(g_i) is linearly independent over K'^p, then g is linearly independent over K^p."
+    - name: Singularity.T3PBasisChoice.isPIndependent_of_image
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. If the image of a finite set B under a ring homomorphism is p-independent, then B is p-independent."
+    - name: Singularity.T3PBasisChoice.ne_zero_of_mem_isPBasis
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. An element of a p-basis is not 0."
+    - name: Singularity.T3PBasisChoice.isPIndependent_image_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. If x is injective and the monomials x^alpha are linearly independent over K^p, then the image of x is p-independent."
+    - name: Singularity.T3PBasisChoice.logValue
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook. The additive value log v(x) of an element x of F."
+    - name: Singularity.T3PBasisChoice.logValue_mul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook. The additive value of a product of nonzero elements is the sum of the additive values."
+    - name: Singularity.T3PBasisChoice.logValueGroup
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook. The additive values of the nonzero elements of F, as a subgroup of the real numbers."
+    - name: Singularity.T3PBasisChoice.valuation_le_one_of_bot
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook. In characteristic p each element of the prime field has a value at most 1."
+    - name: Singularity.T3PBasisChoice.exists_valuation_mul_pow_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.10, Step 2 of the proof of part 1, of the handbook. For a and b nonzero there is w nonzero with v(a w^p) < v(b)."
+    - name: Singularity.T3PBasisChoice.exists_completion_family
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3, part 2 (Lemma 6.1.3), of the handbook, as a family. If [F^ : F^^p] = p ^ d, then some pairwise different nonzero c_1, ..., c_d in F form a p-basis of F^."
+    - name: Singularity.T3PBasisChoice.exists_linearIndependent_mul_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.9, Steps 1 to 3, and Lemma 7.3.10, Step 1 of the proof of part 1 (Lemmas 6.8.1 and 6.8.2), of the handbook. There are nonzero w_i with the values of c_i w_i^p for i < d and of w_i^p for d <= i < m linearly independent over Q."
+    - name: Singularity.T3PBasisChoice.exists_isPBasis_completion_linearIndependent
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.9 (Lemma 6.8.1) of the handbook. If [F^ : F^^p] = p ^ d and m >= d values of F are linearly independent over Q, then some b_1, ..., b_d in F form a p-basis of F^ with values that are linearly independent over Q."
+    - name: Singularity.T3PBasisChoice.exists_isPBasis_insert_of_isPBasis_completion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.10, Steps 2 to 5 of the proof of part 1 (Lemma 6.8.2), of the handbook. If y_1, ..., y_d form a p-basis of F^, then there are x and t with x_i = y_i for i < d, v(x_i) = v(y_i) for all i, and x_1, ..., x_m, t a p-basis of F."
+    - name: Singularity.T3PBasisChoice.injective_of_card_insert
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.10 of the handbook. If insert t (image x) has m + 1 elements, then x is injective and t is not in the image of x."
+    - name: Singularity.T3PBasisChoice.exists_good_family
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.10, part 1 (Lemma 6.8.2), of the handbook. If [F : F^p] = p ^ (m + 1), [F^ : F^^p] = p ^ d with d <= m, and m values are linearly independent over Q, then there are x and t with values of x linearly independent over Q, x_1, ..., x_m, t a p-basis of F, and x_1, ..., x_d a p-basis of F^. The bound d <= m is a hypothesis."
+    - name: Singularity.T3PBasisChoice.isPBasis_completion_of_isIndependentModP
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.10, part 2, first step of the proof (Lemma 6.6.6), of the handbook. If [F^ : F^^p] = p ^ d and the values of y_1, ..., y_d are independent modulo p, then y_1, ..., y_d form a p-basis of F^, by fact (F4)."
+    - name: Singularity.T3PBasisChoice.exists_good_family_of_isIndependentModP
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.3.10, part 2 (Lemma 6.6.6), of the handbook. If the values of y_1, ..., y_d are independent modulo p, then x in part 1 can have x_i = y_i w_i^p for i < d, so the classes of the values modulo p do not change. The bound d <= m is a hypothesis."
     - name: Singularity.T3CompletionDegree.pSubring_bot_eq
       kind: theorem
       status: proved

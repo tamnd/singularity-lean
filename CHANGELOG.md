@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove Lemma 7.3.9 (Lemma 6.8.1) and Lemma 7.3.10, parts 1 and 2 (Lemmas 6.8.2 and 6.6.6), of Volume 9 of the handbook for box B4 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3PBasisChoice.lean`. `Singularity.T3PBasisChoice.exists_isPBasis_completion_linearIndependent` is Lemma 7.3.9: some $b_1, \dots, b_d \in F$ form a $p$-basis of $\hat F$, and their values are linearly independent over $\mathbb{Q}$. `Singularity.T3PBasisChoice.exists_good_family` is Lemma 7.3.10, part 1, and `Singularity.T3PBasisChoice.exists_good_family_of_isIndependentModP` is part 2. The rational rank and the bound $d \le m$ are hypotheses.
+
 ## 0.9.0 - 2026-12-04
 
 ### Added
