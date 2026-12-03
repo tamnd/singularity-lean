@@ -29,6 +29,7 @@ Let `K` be a field of characteristic `p` with `[K : K^p] = p ^ (m + 1)`, and let
 * `Singularity.T3InseparableBase.exists_isAdmissibleWith`: Proposition 7.4.23, part 2. Each field with `[K : K^p] = p ^ (m + 1)` and a valuation of rational rank `m` has an admissible family.
 * `Singularity.T3InseparableBase.closure_map_frobenius_union_eq`: Lemma 7.4.21, part 1, the equality `E_n^p(x) = E_{n+1}`.
 * `Singularity.T3InseparableBase.relfinrank_towerField`: Lemma 7.4.21, the degrees `[E_{n+1} : E_n^p] = p ^ m` and `[E_n : E_{n+1}] = p`, for `K = K^p(x, t)` with `[K : K^p] = p ^ (m + 1)`.
+* `Singularity.T3InseparableBase.towerField_link_of_closure_eq_top`: Lemma 7.4.21 (Lemma 6.9.11) for each `p`-basis `(z, t)` of `K`, with no condition on the values.
 * `Singularity.T3InseparableBase.towerField_link`: Lemma 7.4.21 (Lemma 6.9.11) for an admissible family `z` with `t`. The degrees of the link, `t ^ p ^ n ∉ E_{n+1}`, `E_n = E_{n+1}(t ^ p ^ n)` and `E_n = E_n^p(z, t ^ p ^ n)`.
 
 ## The proof
@@ -45,8 +46,8 @@ For Lemma 7.4.21, let `K = K^p(x, t)` and `[K : K^p] = p ^ (m + 1)`. The map `a 
 
 * The handbook states Proposition 7.4.23 for a field `F'` in the Setting (Definition 7.1.1). Here the hypotheses are only the two facts that the proof uses: `[K : K^p] = p ^ (m + 1)`, which is fact (F3) in the Setting, and the rational rank `m` of the valuation. The function field, the residue field and the rank one do not enter.
 * In the notation of Section 7.4, the field `F = K^p(z)` of Proposition 7.4.23 is the field `E_1` of the tower of `K` for `z`, and `K` is `E_0`. The handbook index `j` of Lemma 7.4.21 is `n + 1` here.
-* Lemma 7.4.21 is proved for an admissible family, that is for `K = K^p(x, t)`, as in part 2. The handbook proves part 1 for each separable extension `F | K` through fact (F3) for curves and Lemma 7.4.12, part 5. These are not proved in this file. The `p`-basis claim of part 2 is stated by its two halves, the degree `[E_n : E_n^p] = p ^ (m + 1)` and the generators `E_n = E_n^p(x, t ^ p ^ n)` (Lemma 7.2.2, part 3).
-* The other results of Section 7.4 on the base change (Lemma 7.4.12 to Proposition 7.4.20, Proposition 7.4.22, Example 7.4.24 and Proposition 7.4.25) are not proved in this file.
+* Lemma 7.4.21 is proved for an admissible family, that is for `K = K^p(x, t)`, as in part 2. The handbook proves part 1 for each separable extension `F | K` through fact (F3) and Lemma 7.4.12, part 5. The file `Singularity/Valuation/T3SeparableTower.lean` proves this form. The `p`-basis claim of part 2 is stated by its two halves, the degree `[E_n : E_n^p] = p ^ (m + 1)` and the generators `E_n = E_n^p(x, t ^ p ^ n)` (Lemma 7.2.2, part 3).
+* The other results of Section 7.4 on the base change (Lemma 7.4.12 to Proposition 7.4.20, Proposition 7.4.22, Example 7.4.24 and Proposition 7.4.25) are not proved in this file. The file `Singularity/Valuation/T3SeparableTower.lean` proves part 5 of Lemma 7.4.12.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it, and it does not prove a part of a proof of it.
 
 ## References
@@ -820,12 +821,12 @@ theorem relfinrank_towerField
   obtain ⟨-, h2'⟩ := eq_and_eq_of_mul_eq h1 h2 h12 (by positivity)
   exact ⟨h2', h3'⟩
 
-/-- **The generators of an admissible family** (Volume 9, Section 7.4 of the handbook, after Lemma 7.4.21). If `z` is admissible with `t`, then `K = K^p(z, t)`. -/
-theorem closure_pthPowers_union_eq_top {V : ValuationSubring K} {z : Fin m → K}
-    (h : IsAdmissibleWith V p z t) :
+/-- **The generators of a `p`-basis.** If `insert t z` is a `p`-basis of `K`, then `K = K^p(z, t)`. -/
+theorem closure_pthPowers_union_eq_top_of_isPBasis [DecidableEq K] {z : Fin m → K}
+    (hB : IsPBasis (⊥ : Subfield K) p (insert t (Finset.univ.image z))) :
     Subfield.closure ((pthPowers K p : Set K) ∪ insert t (Set.range z)) = ⊤ := by
   classical
-  have h2 := h.2.2.2.2
+  have h2 := hB.2
   rw [span_pMonomial_eq, ← adjoin_toSubalgebra_pSubring] at h2
   have htop : adjoin (pSubring (K := K) (⊥ : Subfield K) p)
       ((insert t (Finset.univ.image z) : Finset K) : Set K) = ⊤ := by
@@ -835,6 +836,13 @@ theorem closure_pthPowers_union_eq_top {V : ValuationSubring K} {z : Fin m → K
   have h3 := congrArg IntermediateField.toSubfield htop
   rw [adjoin_toSubfield, range_algebraMap_pSubring, IntermediateField.top_toSubfield] at h3
   simpa only [Finset.coe_insert, Finset.coe_image, Finset.coe_univ, Set.image_univ] using h3
+
+/-- **The generators of an admissible family** (Volume 9, Section 7.4 of the handbook, after Lemma 7.4.21). If `z` is admissible with `t`, then `K = K^p(z, t)`. -/
+theorem closure_pthPowers_union_eq_top {V : ValuationSubring K} {z : Fin m → K}
+    (h : IsAdmissibleWith V p z t) :
+    Subfield.closure ((pthPowers K p : Set K) ∪ insert t (Set.range z)) = ⊤ := by
+  classical
+  exact closure_pthPowers_union_eq_top_of_isPBasis h.2.2.2
 
 /-- **The `p`-degree of a field with an admissible family.** If `z ∈ K ^ m` is admissible with `t`, then `[K : K^p] = p ^ (m + 1)`. -/
 theorem pDegree_eq_of_isAdmissibleWith {V : ValuationSubring K} {z : Fin m → K}
@@ -852,15 +860,16 @@ theorem pDegree_eq_of_isAdmissibleWith {V : ValuationSubring K} {z : Fin m → K
   rw [pDegree_eq_of_isPBasis h.2.2.2, Finset.card_insert_of_notMem ht,
     Finset.card_image_of_injective _ hz, Finset.card_univ, Fintype.card_fin]
 
-/-- **The links of the tower** (Volume 9, Lemma 7.4.21 of the handbook, the degrees of part 1 and part 2 [Lemma 6.9.11]). Let `z ∈ K ^ m` be admissible with `t`, let `n ≥ 0`, and let `P = E_n^p` be the image of `E_n` under the Frobenius map. Then:
+/-- **The links of the tower for a `p`-basis** (Volume 9, Lemma 7.4.21 of the handbook [Lemma 6.9.11]). Let `K = K^p(z, t)` with `[K : K^p] = p ^ (m + 1)`, that is, `(z, t)` is a `p`-basis of `K`. Let `n ≥ 0`, and let `P = E_n^p` be the image of `E_n` under the Frobenius map. Then:
 
 * `[E_{n+1} : P] = p ^ m`, `[E_n : E_{n+1}] = p` and `[E_n : P] = p ^ (m + 1)`;
 * `t ^ p ^ n ∉ E_{n+1}` and `E_n = E_{n+1}(t ^ p ^ n)`;
 * `E_n = P(z, t ^ p ^ n)`.
 
-The last two claims and `[E_n : P] = p ^ (m + 1)` together say that `(z, t ^ p ^ n)` is a `p`-basis of `E_n` (Volume 9, Lemma 7.2.2, part 3, of the handbook). Here the handbook index `j` is `n + 1`. -/
-theorem towerField_link {V : ValuationSubring K} {z : Fin m → K}
-    (h : IsAdmissibleWith V p z t) (n : ℕ) :
+The values of `z` do not enter. Here the handbook index `j` is `n + 1`. -/
+theorem towerField_link_of_closure_eq_top {z : Fin m → K}
+    (hgen : Subfield.closure ((pthPowers K p : Set K) ∪ insert t (Set.range z)) = ⊤)
+    (hK : pDegree K p = p ^ (m + 1)) (n : ℕ) :
     ((towerField p z n).map (frobenius K p)).relfinrank (towerField p z (n + 1)) = p ^ m ∧
       (towerField p z (n + 1)).relfinrank (towerField p z n) = p ∧
       ((towerField p z n).map (frobenius K p)).relfinrank (towerField p z n) = p ^ (m + 1) ∧
@@ -869,8 +878,7 @@ theorem towerField_link {V : ValuationSubring K} {z : Fin m → K}
         Subfield.closure (insert (t ^ p ^ n) (towerField p z (n + 1) : Set K)) ∧
       towerField p z n = Subfield.closure
         (((towerField p z n).map (frobenius K p) : Set K) ∪ insert (t ^ p ^ n) (Set.range z)) := by
-  have hgen := closure_pthPowers_union_eq_top h
-  obtain ⟨h1, h2⟩ := relfinrank_towerField hgen (pDegree_eq_of_isAdmissibleWith h) n
+  obtain ⟨h1, h2⟩ := relfinrank_towerField hgen hK n
   have hE0 := towerField_eq_closure_insert hgen n
   have hE1 := (closure_map_frobenius_union_eq (p := p) (x := z) n).symm
   have hPE1 : (towerField p z n).map (frobenius K p) ≤ towerField p z (n + 1) := by
@@ -893,6 +901,26 @@ theorem towerField_link {V : ValuationSubring K} {z : Fin m → K}
     · rintro _ (rfl | ⟨i, rfl⟩)
       · exact powField_le_towerField _ (pow_mem_powField n t)
       · exact mem_towerField _ i
+
+/-- **The links of the tower** (Volume 9, Lemma 7.4.21 of the handbook, the degrees of part 1 and part 2 [Lemma 6.9.11]). Let `z ∈ K ^ m` be admissible with `t`, let `n ≥ 0`, and let `P = E_n^p` be the image of `E_n` under the Frobenius map. Then:
+
+* `[E_{n+1} : P] = p ^ m`, `[E_n : E_{n+1}] = p` and `[E_n : P] = p ^ (m + 1)`;
+* `t ^ p ^ n ∉ E_{n+1}` and `E_n = E_{n+1}(t ^ p ^ n)`;
+* `E_n = P(z, t ^ p ^ n)`.
+
+The last two claims and `[E_n : P] = p ^ (m + 1)` together say that `(z, t ^ p ^ n)` is a `p`-basis of `E_n` (Volume 9, Lemma 7.2.2, part 3, of the handbook). Here the handbook index `j` is `n + 1`. -/
+theorem towerField_link {V : ValuationSubring K} {z : Fin m → K}
+    (h : IsAdmissibleWith V p z t) (n : ℕ) :
+    ((towerField p z n).map (frobenius K p)).relfinrank (towerField p z (n + 1)) = p ^ m ∧
+      (towerField p z (n + 1)).relfinrank (towerField p z n) = p ∧
+      ((towerField p z n).map (frobenius K p)).relfinrank (towerField p z n) = p ^ (m + 1) ∧
+      t ^ p ^ n ∉ towerField p z (n + 1) ∧
+      towerField p z n =
+        Subfield.closure (insert (t ^ p ^ n) (towerField p z (n + 1) : Set K)) ∧
+      towerField p z n = Subfield.closure
+        (((towerField p z n).map (frobenius K p) : Set K) ∪ insert (t ^ p ^ n) (Set.range z)) :=
+  towerField_link_of_closure_eq_top (closure_pthPowers_union_eq_top h)
+    (pDegree_eq_of_isAdmissibleWith h) n
 
 end Tower
 

@@ -13678,6 +13678,26 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.2.9 (Theorem 6.8.6), of the handbook. A closed field N between M and the completion of the perfect closure of M has a finite p-degree, at most the p-degree of M."
+    - name: Singularity.T3InseparableBase.towerField_link_of_closure_eq_top
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.21 (Lemma 6.9.11), of the handbook, for each p-basis (z, t) of K. [E_{n+1} : E_n^p] = p ^ m, [E_n : E_{n+1}] = p, [E_n : E_n^p] = p ^ (m + 1), t ^ p ^ n is not in E_{n+1}, E_n = E_{n+1}(t ^ p ^ n) and E_n = E_n^p(z, t ^ p ^ n)."
+    - name: Singularity.T3SeparableTower.IsSeparatingWith
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook, before Lemma 7.4.12. The extension F | k(x) is separable with t: the family (x, t) is algebraically independent over k, and F is separable algebraic over k(x, t)."
+    - name: Singularity.T3SeparableTower.IsSeparatingWith.isPBasis
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.21, part 1 (Lemma 6.9.11), of the handbook, the first step, with fact (F3) and Lemma 6.2.2. If k is perfect and F | k(x) is separable with t, then (x, t) is a p-basis of F."
+    - name: Singularity.T3SeparableTower.IsSeparatingWith.towerField_link
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.21, part 1 (Lemma 6.9.11), of the handbook, for each separable F | k(x), with the claims of part 2 on the generator. E_n^p(x) = E_{n+1}, [E_{n+1} : E_n^p] = p ^ m, [E_n : E_{n+1}] = p, [E_n : E_n^p] = p ^ (m + 1), t ^ p ^ n is not in E_{n+1} and E_n = E_{n+1}(t ^ p ^ n)."
+    - name: Singularity.T3SeparableTower.IsSeparatingWith.towerField_isSeparable
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.12, part 5 (Lemma 6.9.1, part 5), of the handbook, the claim on E_n. If F | k(x) is separable with t, then (x, t ^ p ^ n) is algebraically independent over k, k(x, t ^ p ^ n) lies in E_n, and E_n is separable over k(x, t ^ p ^ n)."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
