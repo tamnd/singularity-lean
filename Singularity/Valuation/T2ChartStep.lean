@@ -558,7 +558,7 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F] {V : ValuationSubring F
 theorem _root_.Singularity.IsState.valuation_eq_one_of_isUnit (h : IsState V A D) {u : A}
     (hu : IsUnit u) : V.valuation (u : F) = 1 := by
   obtain ⟨u', hu'⟩ := hu.exists_right_inv
-  exact T2Transfer.valuation_eq_one_of_mul_eq_one (h.mem u.2) (h.mem u'.2)
+  exact valuation_eq_one_of_mul_eq_one (h.mem u.2) (h.mem u'.2)
     (congrArg Subtype.val hu')
 
 /-- A nonunit of the ring of a state has value less than 1. -/
