@@ -25,7 +25,7 @@ Let `k` be an algebraically closed field of characteristic `p > 0`, let `F` be a
 
 ## What is not proved
 
-* The file does not prove `PerturbationInClosure p` (Lemmas 3.57.3 and 3.57.4). So it does not prove `HenselianRationalCompleteFirstLevel p` without a hypothesis.
+* The file does not prove `PerturbationInClosure p` (Lemmas 3.57.3 and 3.57.4). So it does not prove `HenselianRationalCompleteFirstLevel p` without a hypothesis. `Singularity.T4Perturbation.perturbationInClosure_holds` proves `PerturbationInClosure p`, and `Singularity.T4Final.henselianRationalCompleteFirstLevel_holds` proves `HenselianRationalCompleteFirstLevel p` with no hypothesis.
 
 ## References
 

@@ -39,7 +39,7 @@ The hypothesis on `z` is stated with an element `e`. The handbook writes `ν(z -
 ## What is not proved
 
 * The file does not prove the algebraic independence of `(z, x)` over `k` (Lemma 3.57.4, first claim).
-* The file does not prove the named statements `CompletionPrinciple` and `RationalFieldM` of `Singularity.T4Assembly`. The file `Singularity.Valuation.T4CompletionPrinciple` proves `CompletionPrinciple`. Target T4 is not proved here.
+* The file does not prove the named statements `CompletionPrinciple` and `RationalFieldM` of `Singularity.T4Assembly`. The file `Singularity.Valuation.T4CompletionPrinciple` proves `CompletionPrinciple`, and `Singularity.T4Final.rationalFieldM_holds` proves `RationalFieldM`. `Singularity/Valuation/T4Final.lean` proves Target T4 with no hypothesis.
 
 ## References
 

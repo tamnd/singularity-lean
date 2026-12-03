@@ -462,6 +462,9 @@ import Singularity.Valuation.TranslationCoefficients
 import Singularity.Valuation.StepByPthRoot
 import Singularity.Valuation.T3CompletionDegree
 import Singularity.Valuation.T3CompletionPBasis
+import Singularity.Valuation.T3InseparableBase
+import Singularity.Valuation.T3RationalComplete
+import Singularity.Valuation.T3RationalExchange
 import Singularity.Valuation.T3StepCriterion
 import Singularity.Valuation.T3StepRankOneDerivation
 import Singularity.Valuation.T3StepRankOneNormalForm
@@ -565,6 +568,9 @@ import Singularity.Valuation.PolynomialState
 import Singularity.Valuation.CompletionPrinciple
 import Singularity.Valuation.T4CompletionPrinciple
 import Singularity.Valuation.T4HenselianRational
+import Singularity.Valuation.T4ClosureForm
+import Singularity.Valuation.T5AssemblyDischarged
+import Singularity.Valuation.T4Final
 import Singularity.Valuation.T8Statements
 import Singularity.Valuation.T8Models
 import Singularity.Valuation.T6Statements
@@ -585,6 +591,9 @@ import Singularity.Valuation.T8AssemblyNoCompletion
 import Singularity.Valuation.T8Bookkeeping
 import Singularity.Valuation.T8FundamentalLocus
 import Singularity.Valuation.T8TwoModelsSurface
+import Singularity.Valuation.T8Example
+import Singularity.Valuation.T8PrincipalGenerator
+import Singularity.Valuation.T8ModelScheme
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction

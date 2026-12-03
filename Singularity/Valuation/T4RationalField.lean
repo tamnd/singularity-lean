@@ -33,7 +33,7 @@ Let `k` be an algebraically closed field, let `V` be a valuation ring of rank on
 
 ## What is not proved
 
-* The file does not prove the property M of Target T1. The theorem `rationalFieldM_of_propertyM` takes it as a hypothesis, written out in the form of `Singularity.PropertyMDefectOneFinitelyGenerated p r` for each `r`, under the hypothesis that `p` is prime. So `RationalFieldM` is not proved here.
+* The file does not prove the property M of Target T1. The theorem `rationalFieldM_of_propertyM` takes it as a hypothesis, written out in the form of `Singularity.PropertyMDefectOneFinitelyGenerated p r` for each `r`, under the hypothesis that `p` is prime. So `RationalFieldM` is not proved here. `Singularity.T1PropertyM.propertyMDefectOneFinitelyGenerated_holds` proves the property M of Target T1, and `Singularity.T4Final.rationalFieldM_holds` uses it to prove `RationalFieldM`.
 * The handbook proves Theorem 3.47.2 for each field of Setting RF (Definition 3.46.1), also when the value group of `E'` is not finitely generated. The named statement `RationalFieldM` takes `E'` immediate over `K₀`. Then the value group is `ℤ ^ m`, and Target T1 applies. The file does not treat the other cases of Setting RF.
 
 ## References
@@ -96,6 +96,34 @@ theorem trdeg_eq (hx : IsValueIndependent V x)
   simp
 
 end Field
+
+/-! ### Rank one -/
+
+section RankOne
+
+/-- **A valuation ring with an archimedean value group has dimension one**, if the value group is not trivial. The only convex subgroups are `1` and the group (Volume 3, Lemma 1.2.6 of the handbook), and the dimension is `2 - 1 = 1` (Volume 3, Corollary 1.2.4). -/
+theorem ringKrullDim_eq_one_of_mulArchimedean {L : Type*} [Field L] (B : ValuationSubring L)
+    [MulArchimedean B.ValueGroupˣ] [Nontrivial B.ValueGroupˣ] : ringKrullDim B = 1 := by
+  obtain ⟨hbt, hH⟩ := (rankOne_iff_mulArchimedean (G := B.ValueGroupˣ)).2 inferInstance
+  classical
+  let e : {H : Subgroup B.ValueGroupˣ // IsConvexSubgroup H} ≃ Bool :=
+    { toFun := fun H => decide (H.1 = ⊤)
+      invFun := fun b => if b then ⟨⊤, isConvexSubgroup_top⟩ else ⟨⊥, isConvexSubgroup_bot⟩
+      left_inv := fun H => by
+        rcases hH H.1 H.2 with h | h
+        · obtain ⟨H, hc⟩ := H
+          subst h
+          simp [hbt]
+        · obtain ⟨H, hc⟩ := H
+          subst h
+          simp
+      right_inv := fun b => by cases b <;> simp [hbt] }
+  have : Finite {H : Subgroup B.ValueGroupˣ // IsConvexSubgroup H} := Finite.of_equiv _ e.symm
+  rw [ringKrullDim_eq_natCard_convexSubgroup_sub_one, Nat.card_congr e, Nat.card_eq_fintype_card,
+    Fintype.card_bool]
+  rfl
+
+end RankOne
 
 /-! ### The restriction of `V` to a field over `k(x)` -/
 
@@ -252,26 +280,7 @@ theorem ringKrullDim_comap_eq_one (hV : ringKrullDim V = 1) (hx : IsValueIndepen
     ringKrullDim (V.comap (algebraMap E F)) = 1 := by
   have := nontrivial_comap hx h₀ hm
   have := mulArchimedean_comap (E := E) hV
-  obtain ⟨hbt, hH⟩ := (rankOne_iff_mulArchimedean (G := (V.comap (algebraMap E F)).ValueGroupˣ)).2
-    inferInstance
-  classical
-  let e : {H : Subgroup (V.comap (algebraMap E F)).ValueGroupˣ // IsConvexSubgroup H} ≃ Bool :=
-    { toFun := fun H => decide (H.1 = ⊤)
-      invFun := fun b => if b then ⟨⊤, isConvexSubgroup_top⟩ else ⟨⊥, isConvexSubgroup_bot⟩
-      left_inv := fun H => by
-        rcases hH H.1 H.2 with h | h
-        · obtain ⟨H, hc⟩ := H
-          subst h
-          simp [hbt]
-        · obtain ⟨H, hc⟩ := H
-          subst h
-          simp
-      right_inv := fun b => by cases b <;> simp [hbt] }
-  have : Finite {H : Subgroup (V.comap (algebraMap E F)).ValueGroupˣ // IsConvexSubgroup H} :=
-    Finite.of_equiv _ e.symm
-  rw [ringKrullDim_eq_natCard_convexSubgroup_sub_one, Nat.card_congr e, Nat.card_eq_fintype_card,
-    Fintype.card_bool]
-  rfl
+  exact ringKrullDim_eq_one_of_mulArchimedean _
 
 /-- **The residue field of `V ∩ E` is `k`.** Let `y ∈ E` have `v y = 1`. Then `E` is immediate over `k(x)`, so there is `c ∈ k(x)` with `v(y - c) < 1`, and the residue of `c` is in `k` (`Singularity.T4PBasis.exists_sub_algebraMap_lt_one_of_mem_adjoin`). -/
 theorem algebraMap_residueField_surjective [Algebra k (V.comap (algebraMap E F))]
