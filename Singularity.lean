@@ -14,6 +14,7 @@ import Singularity.Alteration.NodeBlowup
 import Singularity.Algebra.ReesAwayChart
 import Singularity.Algebra.ReesAwayOverlap
 import Singularity.Algebra.ReesAwayCocycle
+import Singularity.Surface.Blowup
 import Singularity.Algebra.SurfaceRegularExamples
 import Singularity.Algebra.CofinalChains
 import Singularity.Algebra.FrobeniusLocalization
@@ -286,15 +287,7 @@ import Singularity.Valuation.RamificationResidueOne
 import Singularity.Valuation.DefectlessBestApproximation
 import Singularity.Valuation.RatFuncPlaces
 import Singularity.Valuation.OstrowskiCases
-import Singularity.Valuation.KeyPolynomials
-import Singularity.Valuation.Augmentation
-import Singularity.Valuation.MacLaneStep
-import Singularity.Valuation.MacLaneChain
-import Singularity.Valuation.MacLaneUnique
-import Singularity.Valuation.LimitAugmentation
-import Singularity.Valuation.LimitKeyPolynomial
-import Singularity.Valuation.MacLaneDiscrete
-import Singularity.Valuation.MacLaneVaquie
+import Singularity.Valuation.KeyPolynomial
 import Singularity.Valuation.MixedRadixValue
 import Singularity.Valuation.MixedRadixBasis
 import Singularity.Valuation.LocalUniformizationCurves
@@ -594,6 +587,7 @@ import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
 import Singularity.Valuation.T2ChainM
 import Singularity.Valuation.T2KeyChain
+import Singularity.Valuation.T2ChainCharts
 import Singularity.Valuation.T2SupportSequence
 import Singularity.Valuation.T2TieOddDistance
 import Singularity.Valuation.T2RationalSubfield
