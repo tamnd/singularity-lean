@@ -15061,3 +15061,74 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T9 (issue #677), Level 2. The Taylor bound with the indices hidden: there are c0 and mu in E with IsTaylorCenter W t Z c0 mu.'
+    - name: Singularity.T8Statements.PatchFour
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686. Conjecture 2.9.7 of Volume 9 of the handbook (Patch_4, Form 1, node SG0000001J) for one integral variety, over the models of Zariski: if each valuation with a center on a model of a function field of transcendence degree 4 over a field of characteristic p has local uniformization, then a regular model is proper and birational over it. Open for each prime p.'
+    - name: Singularity.T8Statements.PatchFourEmbedded
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686. Conjecture 2.9.8 of Volume 9 of the handbook (Patch_4, Form 2): PatchFour with the embedded form of local uniformization as the hypothesis. Open for each prime p.'
+    - name: Singularity.T8Statements.TwoModelsFour
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686. Conjecture 2.9.9 of Volume 9 of the handbook (E_4, the problem on two models) over the models of Zariski. Open for each prime p.'
+    - name: Singularity.T8Statements.hasLocalUniformization_of_hasEmbeddedLocalUniformization
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box B2. The embedded form of local uniformization (Definition 2.9.1, part 3, of Volume 9) gives HasLocalUniformization, by the case q = 0.'
+    - name: Singularity.T8Statements.patchFourEmbedded_of_patchFour
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box C5. Form 1 of Patch_4 gives Form 2.'
+    - name: Singularity.T8Statements.isModel_singleton
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Statements.exists_isModel
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Statements.isProperBirational_refl
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Statements.hasRegularCenterOn_of_isRegularModel
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Statements.patchFour_conclusion_of_isRegularModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box B3. The conclusion of PatchFour holds for a regular model, with X'' = X.'
+    - name: Singularity.T8Statements.twoModelsFour_conclusion_self
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Statements.hasRegularCenterOn_of_patchFour_conclusion
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Models.centerLocalRing_subset_of_subset
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Models.centerLocalRing_subset_valuationSubring
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Models.centerLocalRing_eq_of_isModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box B5. The center of a valuation on a model of Zariski is unique (Volume 3, Proposition 1.4.3).'
+    - name: Singularity.T8Models.exists_center_of_modelDominates
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Models.centerLocalRing_subset_of_modelDominates
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box B5. A domination of models maps the center of a valuation to the center (Volume 9, proof of Proposition 2.9.10, second paragraph).'
+    - name: Singularity.T8Models.hasCenterOn_of_modelDominates
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Models.modelDominates_trans
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Models.isProperBirational_trans
+      kind: theorem
+      status: proved
+    - name: Singularity.T8Models.twoModelsFour_conclusion_of_isRegularModel
+      kind: theorem
+      status: proved
