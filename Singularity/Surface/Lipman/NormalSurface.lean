@@ -106,8 +106,9 @@ theorem finite_integralClosure_fromSpecStalk_genericPoint (X : Scheme.{u}) [IsIn
     intro y _
     have hy : (X.fromSpecStalk (genericPoint X)) y ∈ Set.range (X.fromSpecStalk (genericPoint X)) :=
       ⟨y, rfl⟩
-    rw [Scheme.range_fromSpecStalk, Set.mem_setOf_eq] at hy
-    exact Specializes.mem_open hy U.isOpen hη
+    rw [Scheme.range_fromSpecStalk, Set.mem_ofPred_eq] at hy
+    have hyU : (X.fromSpecStalk (genericPoint X)) y ∈ (U : Set X) := hy.mem_open U.isOpen hη
+    exact hyU
   -- The ring `Γ(X, U)` is of finite type over `k`.
   let φ : k →+* Γ(X, U) := (p.appLE ⊤ U le_top).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom
   have hφ : φ.FiniteType := by
@@ -155,7 +156,7 @@ theorem finite_isClosed_of_ringKrullDim_stalk_eq_two {X : Scheme.{u}} [IsNoether
     Z.Finite ∧ ∀ z ∈ Z, IsClosed ({z} : Set X) := by
   have hco : ∀ z ∈ Z, coheight z = 2 := fun z hz => by
     have h := (ringKrullDim_stalk_eq_coheight z).symm.trans (h2 z hz)
-    exact_mod_cast h
+    exact (WithBot.coe_eq_ofNat 2 _).mp h
   have hcl : ∀ z ∈ Z, IsClosed ({z} : Set X) := by
     intro z hz
     refine closure_subset_iff_isClosed.mp fun w hw => ?_
@@ -185,7 +186,7 @@ theorem ringKrullDim_stalk_eq_two_of_notMem_regularLocus {X : Scheme.{u}} [IsLoc
     ringKrullDim (X.presheaf.stalk x) = 2 := by
   have hle := (ringKrullDim_stalk_le_topologicalKrullDim x).trans hdim
   rw [ringKrullDim_stalk_eq_coheight] at hle ⊢
-  have hc : coheight x ≤ 2 := by exact_mod_cast hle
+  have hc : coheight x ≤ 2 := WithBot.coe_le_coe.mp (hle.trans_eq (WithBot.coe_ofNat 2).symm)
   have htop : coheight x ≠ ⊤ := ne_top_of_le_ne_top (ENat.ofNat_ne_top 2) hc
   obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp htop
   rw [← hn] at hc ⊢
