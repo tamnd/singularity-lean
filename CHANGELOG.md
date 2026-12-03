@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove box A1n of Target T8 of the milestone S16 (issue #686), in `Singularity/Valuation/T8AssemblyNoCompletion.lean`. `Singularity.T8AssemblyNoCompletion.patchFourAlgClosed_of_kernels'` and `Singularity.T8AssemblyNoCompletion.twoModelsFourAlgClosed_of_kernels'` give `PatchFourAlgClosed p` and `TwoModelsFourAlgClosed p` from K1 (`WeakPrincipalizationFour`), Step 5 (`PrincipalizationGivesRemoval`) and K2 (`KernelTwoFour`), with no other hypothesis. The hypotheses `CompleteNormalCompletion` and `ModelRestriction` of box A1 are removed. Box E5 uses normal completions only for the join of two complete normal models, and the normalization of a complete model is a normal completion of it (`fundamentalOn_of_weakPatchingCondition'`, `fundamentalTheoremInDim_of_kernelTwo'`). The bridge to `TwoModelsFour` does not need the theorem of Nagata: `Fund_4` is applied once more for the normal completion of each chart of the two models (`twoModelsFourAlgClosed_of_fundamentalTheoremInDim''`).
+
 ## 0.7.3 - 2026-12-04
 
 ### Added

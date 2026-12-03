@@ -16191,6 +16191,30 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box A1. The same inputs give TwoModelsFourAlgClosed p.'
+    - name: Singularity.T8AssemblyNoCompletion.isNormalCompletion_normalization_of_complete
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box A1n. The normalization of a complete model is a normal completion of the model, with no compactification.'
+    - name: Singularity.T8AssemblyNoCompletion.fundamentalOn_of_weakPatchingCondition'
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box A1n (box E5, Volume 9, Theorem 12.7.13, part 2). With RemovalStep, the condition (A^w)(N_0) gives Fund_4(N_0), with no hypothesis on completions. The normal completion of the join of V_4 and V_3 is its normalization.'
+    - name: Singularity.T8AssemblyNoCompletion.fundamentalTheoremInDim_of_kernelTwo'
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box A1n (Volume 9, Proposition 12.1.12). Princ_4^w, PrincipalizationGivesRemoval and K2 give Fund_4, with no hypothesis on completions.'
+    - name: Singularity.T8AssemblyNoCompletion.twoModelsFourAlgClosed_of_fundamentalTheoremInDim''
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box A1n. Fund_4 gives TwoModelsFour p over algebraically closed fields, with no other hypothesis. The theorem of Nagata is not used: Fund_4 is applied once more for the normal completion of each chart of the two models.'
+    - name: Singularity.T8AssemblyNoCompletion.patchFourAlgClosed_of_kernels'
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box A1n (Volume 9, Corollary 12.1.13). Over algebraically closed fields, K1 (WeakPrincipalizationFour), Step 5 (PrincipalizationGivesRemoval) and K2 (KernelTwoFour) give PatchFourAlgClosed p, with no other hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8AssemblyNoCompletion.twoModelsFourAlgClosed_of_kernels'
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box A1n. K1, Step 5 and K2 give TwoModelsFourAlgClosed p, with no other hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8FundamentalLocus.IsCompleteModel
       kind: definition
       status: proved
