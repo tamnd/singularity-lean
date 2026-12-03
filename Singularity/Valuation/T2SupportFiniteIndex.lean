@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T2RationalSubfield
 import Singularity.Valuation.T2UnionMaximal
+import Singularity.Valuation.T2UnionPerturbation
 
 /-!
 # The group of the support has finite index
@@ -21,7 +22,9 @@ The setting is that of Section 5.4 of the handbook, in the form of `Singularity.
 * `exists_valuation_eval_eq`: let each root of a polynomial `f` over `Ω` have a best approximation in `B`. Then `v(f(s)) = v(f(s_n))` for some `n`.
 * `exists_valuation_eq_of_mem_adjoin`: a nonzero `k`-linear combination of monomials `x^u` with `u ∈ H` has the value of one of them.
 * `exists_valuation_eq_of_mem_adjoin_insert`: let `H` contain the support of `s`. Then each nonzero element of `k[s, x^H]` has its value in `H`. This is a part of Lemma 5.5.2, part 2.
+* `supportFiniteIndex_of_unionBaseMaximal`: the algebraic maximality of the union base (`Singularity.T2Perturbation.UnionBaseMaximal p r`) gives the hypothesis `SupportFiniteIndex p r`, for each `p` (Lemma 5.5.2, part 3).
 * `supportFiniteIndex_holds`: the hypothesis `SupportFiniteIndex p r` holds for `p` prime (Lemma 5.5.2, part 3).
+* `monomialChange_of_unionBaseMaximal`: `UnionBaseMaximal p r` gives the hypothesis `MonomialChange p r`, for each `p`.
 * `monomialChange_holds`: the hypothesis `MonomialChange p r` holds for `p` prime (Theorem 5.5.3, step 2 of the proof).
 
 ## The choices
@@ -203,9 +206,10 @@ theorem exists_valuation_eq_of_mem_adjoin (hS : IsT2Setting r k K Ω V W)
       _ = m0 := hfb m0 hm0
   rw [hsum, hterm m0 hm0]
 
-/-- **The values of `k[s, x^H]`** (Volume 9, Lemma 5.5.2, part 2, of the handbook, one inclusion). Let `θ` have the support `(a, c)` over the union base `B` with each `a_n ∈ H`. Then each nonzero element of `k[θ, x^H]` has the value of a monomial `x^u` with `u ∈ H`. Write the element as `f(θ)` with the coefficients of `f` in `R = k[x^H]`. Each root of `f` is algebraic over `B`, so it has a best approximation in `B` (kernel K1). So `v(f(θ)) = v(f(s_n))` for some `n` (`exists_valuation_eval_eq`), and `f(s_n)` lies in `R`. -/
-theorem exists_valuation_eq_of_mem_adjoin_insert (hp : p.Prime) (hS : IsT2Setting r k K Ω V W)
-    (hd : IsMonomialData p V g x) (hφ : IsMonomialMap k K V W g x φ) {θ : Ω}
+/-- **The values of `k[s, x^H]`** (Volume 9, Lemma 5.5.2, part 2, of the handbook, one inclusion). Let `θ` have the support `(a, c)` over the union base `B` with each `a_n ∈ H`. Let the union base `B` be algebraically maximal. Then each nonzero element of `k[θ, x^H]` has the value of a monomial `x^u` with `u ∈ H`. Write the element as `f(θ)` with the coefficients of `f` in `R = k[x^H]`. Each root of `f` is algebraic over `B`, so it has a best approximation in `B` (kernel K1). So `v(f(θ)) = v(f(s_n))` for some `n` (`exists_valuation_eval_eq`), and `f(s_n)` lies in `R`. -/
+theorem exists_valuation_eq_of_mem_adjoin_insert (hS : IsT2Setting r k K Ω V W)
+    (hφ : IsMonomialMap k K V W g x φ)
+    (hAM : IsAlgebraicallyMaximalIn (unionBase k W φ) W.valuation) {θ : Ω}
     {a : ℕ → V.ValueGroupˣ} {c : ℕ → k} (hs : IsSupport k W φ θ a c)
     {H : Subgroup V.ValueGroupˣ} (ha : ∀ n, a n ∈ H) {z : Ω}
     (hz : z ∈ Algebra.adjoin k (insert θ ((fun u => (φ u : Ω)) '' (H : Set V.ValueGroupˣ))))
@@ -234,7 +238,7 @@ theorem exists_valuation_eq_of_mem_adjoin_insert (hp : p.Prime) (hS : IsT2Settin
       refine ⟨qB, fun h => hf0 (by rw [← hqB, h, Polynomial.map_zero]), ?_⟩
       rw [aeval_def, ← eval_map, hqB]
       exact (mem_roots hf0).1 hβ
-    obtain ⟨b, hb⟩ := exists_bestApprox_unionBase hp hS hd hφ β halg
+    obtain ⟨b, hb⟩ := exists_bestApprox_of_isAlgebraicallyMaximalIn W.valuation hAM halg
     exact ⟨b, b.2, fun b' hb' => hb ⟨b', hb'⟩⟩
   obtain ⟨n, hn⟩ := exists_valuation_eval_eq hs hroots
   have hsR : partialSum φ a c n ∈ R := by
@@ -256,9 +260,11 @@ end Setting
 
 /-! ### The hypotheses `SupportFiniteIndex` and `MonomialChange` -/
 
-/-- **The finite index of the group of the support** (Volume 9, Lemma 5.5.2, part 3, of the handbook). The hypothesis `Singularity.T2RationalSubfield.SupportFiniteIndex p r` holds for `p` prime. Let `F = k(x, s) ⊆ K`. Each nonzero element of `F` is a quotient of two nonzero elements of `k[s, x^{G_s}]`, so its value lies in `G_s` (`exists_valuation_eq_of_mem_adjoin_insert`). The elements `x, s` are a transcendence basis of `K/k`, so `K/F` is finite. The bound `e ≤ n` gives that the value group of `F` has finite index in `G`, and so `G_s` has finite index. -/
-theorem supportFiniteIndex_holds (p r : ℕ) [hp : Fact p.Prime] : SupportFiniteIndex.{u} p r := by
+/-- **The finite index of the group of the support** (Volume 9, Lemma 5.5.2, part 3, of the handbook). Let the union base be algebraically maximal (`Singularity.T2Perturbation.UnionBaseMaximal p r`). Then the hypothesis `Singularity.T2RationalSubfield.SupportFiniteIndex p r` holds, for each `p`. Let `F = k(x, s) ⊆ K`. Each nonzero element of `F` is a quotient of two nonzero elements of `k[s, x^{G_s}]`, so its value lies in `G_s` (`exists_valuation_eq_of_mem_adjoin_insert`). The elements `x, s` are a transcendence basis of `K/k`, so `K/F` is finite. The bound `e ≤ n` gives that the value group of `F` has finite index in `G`, and so `G_s` has finite index. -/
+theorem supportFiniteIndex_of_unionBaseMaximal {p r : ℕ}
+    (hU : T2Perturbation.UnionBaseMaximal.{u} p r) : SupportFiniteIndex.{u} p r := by
   intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS g x φ s a c hM hφ hC hs
+  have hAM := hU k K Ω V W hS g x φ hM hφ
   set H := Subgroup.closure (Set.range (fun i => Additive.toMul (g i)) ∪ Set.range a) with hH
   set ι := IsScalarTower.toAlgHom k K Ω with hι
   set y : Option (Fin r) → K := fun o => o.elim s x with hy
@@ -305,9 +311,9 @@ theorem supportFiniteIndex_holds (p r : ℕ) [hp : Fact p.Prime] : SupportFinite
       rintro rfl
       exact hιz (by rw [hdiv, div_zero])
     obtain ⟨u₁, hu₁, hv₁⟩ :=
-      exists_valuation_eq_of_mem_adjoin_insert hp.out hS hM hφ hs ha hr₁ hr₁0
+      exists_valuation_eq_of_mem_adjoin_insert hS hφ hAM hs ha hr₁ hr₁0
     obtain ⟨u₂, hu₂, hv₂⟩ :=
-      exists_valuation_eq_of_mem_adjoin_insert hp.out hS hM hφ hs ha hr₂ hr₂0
+      exists_valuation_eq_of_mem_adjoin_insert hS hφ hAM hs ha hr₂ hr₂0
     refine ⟨u₁ * u₂⁻¹, H.mul_mem hu₁ (H.inv_mem hu₂), ?_⟩
     obtain ⟨b, hb⟩ := V.valuation_surjective ((u₁ * u₂⁻¹ : V.ValueGroupˣ) : V.ValueGroup)
     rw [← hb, valuation_eq_iff_of_comap_eq hS.comap_eq, ← hφ.valuation_eq _ b hb]
@@ -339,6 +345,15 @@ theorem supportFiniteIndex_holds (p r : ℕ) [hp : Fact p.Prime] : SupportFinite
   have hdvd := AddSubgroup.index_dvd_of_le hle
   rw [Subgroup.index_toAddSubgroup, h0] at hdvd
   exact Nat.eq_zero_of_zero_dvd hdvd
+
+/-- **The finite index of the group of the support for a prime `p`** (Volume 9, Lemma 5.5.2, part 3, of the handbook). This is `supportFiniteIndex_of_unionBaseMaximal` with `Singularity.T2UnionPerturbation.unionBaseMaximal_holds`. -/
+theorem supportFiniteIndex_holds (p r : ℕ) [Fact p.Prime] : SupportFiniteIndex.{u} p r :=
+  supportFiniteIndex_of_unionBaseMaximal (T2UnionPerturbation.unionBaseMaximal_holds p r)
+
+/-- **The change by monomials from the algebraic maximality of the union base** (Volume 9, Theorem 5.5.3, step 2 of the proof, of the handbook). The named hypothesis `Singularity.T2Perturbation.UnionBaseMaximal p r` gives the hypothesis `Singularity.T2Assembly.MonomialChange p r`, for each `p`. -/
+theorem monomialChange_of_unionBaseMaximal {p r : ℕ}
+    (hU : T2Perturbation.UnionBaseMaximal.{u} p r) : MonomialChange.{u} p r :=
+  monomialChange_of_supportFiniteIndex (supportFiniteIndex_of_unionBaseMaximal hU)
 
 /-- **The change by monomials** (Volume 9, Theorem 5.5.3, step 2 of the proof, of the handbook). The hypothesis `Singularity.T2Assembly.MonomialChange p r` holds for `p` prime. It follows from `supportFiniteIndex_holds` and `Singularity.T2RationalSubfield.monomialChange_of_supportFiniteIndex`. -/
 theorem monomialChange_holds (p r : ℕ) [Fact p.Prime] : MonomialChange.{u} p r :=
