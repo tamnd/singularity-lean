@@ -10,12 +10,12 @@ import Mathlib.Data.Finset.Max
 import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
-import Singularity.Valuation.PerronStep
+import Singularity.Valuation.Uniformization.PerronStep
 
 /-!
 # The Perron algorithm with elementary steps
 
-Let `w : ι → ℝ` be a weight with `w i > 0` for each `i`, and assume that the entries of `w` are linearly independent over `ℤ`. Let `D : ι → ℤ` be an exponent with value `∑ i, D i * w i > 0`. The Perron algorithm finds a run of valid steps (see `Singularity.Valuation.PerronStep`) such that the exponent after the run has all entries `≥ 0`. In geometry: after a finite sequence of blowups of strata of codimension 2, each followed by the localization at the center of the valuation, the Laurent monomial `x^D` becomes a monomial.
+Let `w : ι → ℝ` be a weight with `w i > 0` for each `i`, and assume that the entries of `w` are linearly independent over `ℤ`. Let `D : ι → ℤ` be an exponent with value `∑ i, D i * w i > 0`. The Perron algorithm finds a run of valid steps (see `Singularity.Valuation.Uniformization.PerronStep`) such that the exponent after the run has all entries `≥ 0`. In geometry: after a finite sequence of blowups of strata of codimension 2, each followed by the localization at the center of the valuation, the Laurent monomial `x^D` becomes a monomial.
 
 Two corollaries follow. One run can make all the exponents of a finite set nonnegative. And if `B` has a smaller value than `C`, then after a valid run, `x^B` divides `x^C`. For a finite set of monomials, the monomial of least value divides all the others after a valid run, so a monomial ideal becomes principal.
 
@@ -31,7 +31,7 @@ The proof is an induction on `ν`. For a fixed `ν`, the steps (b1) and (b2) do 
 
 ## Main definitions
 
-This file has no public definitions. It uses the steps and runs of `Singularity.Valuation.PerronStep`. The private definitions `posSet`, `negPart`, `Good` and `measure` give the data of the inner induction.
+This file has no public definitions. It uses the steps and runs of `Singularity.Valuation.Uniformization.PerronStep`. The private definitions `posSet`, `negPart`, `Good` and `measure` give the data of the inner induction.
 
 ## Main results
 

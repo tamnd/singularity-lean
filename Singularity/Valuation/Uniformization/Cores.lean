@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.PerronMatrix
+import Singularity.Valuation.Uniformization.PerronMatrix
 import Mathlib.Algebra.CharP.Reduced
 import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.Algebra.Polynomial.Reverse
@@ -56,8 +56,8 @@ the defect and the Abhyankar inequality.
 
 * `Singularity.Perron.transpose_runMatrix_eq_prod`: the matrix `C = A_lᵀ` of Proposition 2.3.10,
   part 3, is the product of the elementary matrices `1 + E_{ji}` of the steps. The other parts of
-  Proposition 2.3.10 are in `Singularity.Valuation.PerronMatrix`, and the algebraic part of
-  Corollary 2.3.11 is in `Singularity.Valuation.PerronCoordinates`.
+  Proposition 2.3.10 are in `Singularity.Valuation.Uniformization.PerronMatrix`, and the algebraic part of
+  Corollary 2.3.11 is in `Singularity.Valuation.Uniformization.PerronCoordinates`.
 
 ## Section 3.2, Example 3.2.1
 

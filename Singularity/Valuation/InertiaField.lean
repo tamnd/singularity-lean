@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.DegreePTowers
-import Singularity.Valuation.MonomialFiniteExtension
+import Singularity.Valuation.Uniformization.MonomialFiniteExtension
 import Mathlib.FieldTheory.PurelyInseparable.Basic
 import Mathlib.RingTheory.Invariant.Galois
 import Mathlib.RingTheory.Valuation.RamificationGroup

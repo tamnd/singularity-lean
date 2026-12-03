@@ -5,12 +5,12 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Basic.NNReal.Basic
 import Singularity.Valuation.LocalUniformizationMonomial
-import Singularity.Valuation.PerronAlgorithm
+import Singularity.Valuation.Uniformization.PerronAlgorithm
 
 /-!
 # Monomial charts by blowups
 
-Let `K` be a field, and let `x : ι → K` be nonzero elements. A step `s = (i, j)` of the Perron algorithm (see `Singularity.Valuation.PerronStep`) gives new coordinates: `x_j` becomes `x_j / x_i`, and the other coordinates do not change. This is the chart `x_j = x_i x_j'` of the blowup of `V(x_i, x_j)`. The Laurent monomial `x^D` is the Laurent monomial of the new coordinates with the exponent after the step. So the old coordinates are monomials in the new coordinates with exponents in `ℕ`, and the ring of the new chart contains the ring of the old chart.
+Let `K` be a field, and let `x : ι → K` be nonzero elements. A step `s = (i, j)` of the Perron algorithm (see `Singularity.Valuation.Uniformization.PerronStep`) gives new coordinates: `x_j` becomes `x_j / x_i`, and the other coordinates do not change. This is the chart `x_j = x_i x_j'` of the blowup of `V(x_i, x_j)`. The Laurent monomial `x^D` is the Laurent monomial of the new coordinates with the exponent after the step. So the old coordinates are monomials in the new coordinates with exponents in `ℕ`, and the ring of the new chart contains the ring of the old chart.
 
 Let `V` be a valuation ring of `K`, and let `γ` be a real weight such that `v(x^a) ≤ 1` if and only if `a · γ ≥ 0`. For a strictly monotone homomorphism `φ` from the value group to `ℝ≥0`, the weight `γ_i = -log φ(v(x_i))` has this property. Then the weight after a valid run has the same property for the new coordinates. If `V` is a monomial valuation in `x`, then it is a monomial valuation in the new coordinates.
 

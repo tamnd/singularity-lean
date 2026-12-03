@@ -5,12 +5,12 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.Data.Matrix.Basis
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Transvection
-import Singularity.Valuation.PerronAlgorithm
+import Singularity.Valuation.Uniformization.PerronAlgorithm
 
 /-!
 # The matrix of a run of the Perron algorithm
 
-Let `ι` be a finite index set. A step `s = (i, j)` of the Perron algorithm (see `Singularity.Valuation.PerronStep`) replaces the entry `i` of an exponent `D` by `D i + D j`. This map is linear. Its matrix is the elementary matrix `1 + e_{ij}`, the transvection with the entry `1` at the position `(i, j)`. The matrix of a run is the product of the matrices of its steps, in the reverse order. It is an integer matrix with entries `≥ 0` and determinant `1`.
+Let `ι` be a finite index set. A step `s = (i, j)` of the Perron algorithm (see `Singularity.Valuation.Uniformization.PerronStep`) replaces the entry `i` of an exponent `D` by `D i + D j`. This map is linear. Its matrix is the elementary matrix `1 + e_{ij}`, the transvection with the entry `1` at the position `(i, j)`. The matrix of a run is the product of the matrices of its steps, in the reverse order. It is an integer matrix with entries `≥ 0` and determinant `1`.
 
 Let `A` be the matrix of a valid run for the weight `γ`, and let `γ'` be the weight after the run. The value of an exponent does not change, so `γ = Aᵀ γ'`. Let `B` be the inverse of `Aᵀ` over `ℤ`. Then the rows of `B` have the values `γ' i > 0`, and an exponent `a` has the coefficients `a ᵥ* Aᵀ = A *ᵥ a` in the basis of the rows of `B`. With the Perron algorithm, this gives a second proof of the lattice lemma for positive real weights (`Singularity.latticeLemma_real_of_pos`), with one more property: the matrix `C = Aᵀ` has entries `≥ 0`.
 
