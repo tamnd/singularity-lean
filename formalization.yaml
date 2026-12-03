@@ -14118,6 +14118,34 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.3.10, part 2 (Lemma 6.6.6), of the handbook. If the values of y_1, ..., y_d are independent modulo p, then x in part 1 can have x_i = y_i w_i^p for i < d, so the classes of the values modulo p do not change. The bound d <= m is a hypothesis."
+    - name: Singularity.T3IndexChain.relfinrank_closure_insert_eq
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, R4, proof of Proposition R4.8. If a is not in E and a^p is in E, then [E(a) : E] = p."
+    - name: Singularity.T3IndexChain.exists_chain
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, R4, Proposition R4.8, and Volume 9, Remark 6.9.17, of the handbook. If E ≤ L, L^p ⊆ E and [L : E] is finite, then [L : E] = p^r and there is a chain L = E_0 ⊇ ... ⊇ E_r = E with [E_{s-1} : E_s] = p and E_{s-1}^p ⊆ E_s."
+    - name: Singularity.T3IndexChain.pDegree_eq_of_le_of_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.2.1, of the handbook, in the form of link L11 of A11. If E ≤ K ≤ L and [L : E] is finite, then [K : K^p] = [L : L^p]."
+    - name: Singularity.T3IndexChain.pDegree_top
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The p-degree of the subfield ⊤ of G is the p-degree of G."
+    - name: Singularity.T3IndexChain.exists_chain_of_isAnalyticRegime
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L11, with Proposition R4.8 and Volume 9, Lemma 6.2.1. For G of the analytic regime and G^p ⊆ E, there is a chain of index p steps from G down to E with r ≤ m + 1 steps, and each field of the chain is of the analytic regime."
+    - name: Singularity.T3IndexChain.not_fg_of_pow_mem
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L11, the sandwich lemma. In a commutative group with no p-torsion, if x^p is in H for each x in Γ and Γ is not finitely generated, then H is not finitely generated."
+    - name: Singularity.T3IndexChain.not_fg_valueGroup_comap
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L11. If the value group of v on G is not finitely generated and G^p ⊆ K, then the value group of the restriction of v to K is not finitely generated."
     - name: Singularity.T3CompletionDegree.pSubring_bot_eq
       kind: theorem
       status: proved
