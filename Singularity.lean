@@ -320,6 +320,7 @@ import Singularity.Valuation.T7Coordinates
 import Singularity.Valuation.T7MonomialJacobian
 import Singularity.Valuation.T7TwoCases
 import Singularity.Valuation.T7MonomialJacobianStep
+import Singularity.Valuation.T7PropertyMStep
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof
