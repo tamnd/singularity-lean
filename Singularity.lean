@@ -11,9 +11,6 @@ import Singularity.Algebra.RegularComponent
 import Singularity.Algebra.RegularParameter
 import Singularity.Algebra.MonomialParameter
 import Singularity.Alteration.NodeBlowup
-import Singularity.Algebra.ReesAwayChart
-import Singularity.Algebra.ReesAwayOverlap
-import Singularity.Algebra.ReesAwayCocycle
 import Singularity.Surface.Blowup
 import Singularity.Algebra.SurfaceRegularExamples
 import Singularity.Algebra.CofinalChains
@@ -89,7 +86,6 @@ import Singularity.Algebra.Example1819
 import Singularity.Algebra.AmChart
 import Singularity.Algebra.AmChartType
 import Singularity.Algebra.RegularIntegrallyClosed
-import Singularity.Algebra.BlowupChart
 import Singularity.Algebra.QuadraticTransform
 import Singularity.Algebra.CurveOnSurface
 import Singularity.Algebra.MvHasse
@@ -425,16 +421,12 @@ import Singularity.Algebra.DifferentialOperator
 import Singularity.Algebra.MvHasseDiffOp
 import Singularity.Surface.Examples
 import Singularity.Surface.Lipman
-import Singularity.Surface.IdealChart
-import Singularity.Surface.IdealChartUniversal
 import Singularity.Surface.BlowupCurveLength
 import Singularity.Surface.BlowupCurveDelta
 import Singularity.Surface.BlowupCurveMultiplicity
 import Singularity.Surface.BlowupCurveContactChart
 import Singularity.Surface.BlowupCurveOtherPairs
-import Singularity.Surface.BlowupChartAway
 import Singularity.Surface.BlowupCurveSncCount
-import Singularity.Surface.OriginChart
 import Singularity.Example.CurveNormalization
 import Singularity.Example.CuspOrder
 import Singularity.Example.ImperfectField
