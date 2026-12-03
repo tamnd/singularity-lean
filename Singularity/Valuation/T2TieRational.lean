@@ -179,6 +179,34 @@ theorem mul_pow_eq_of_tie {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
 
 end Index
 
+/-! ### Two steps over a subfield -/
+
+section Base
+
+/-- A polynomial over a field `B ≤ B'` is a polynomial over `B'` with the same values and the same values of its Hasse derivatives at each point. -/
+theorem exists_map_of_le {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω]
+    {B B' : IntermediateField k Ω} (h : B ≤ B') (f : B[X]) (t : Ω) :
+    ∃ f' : B'[X], (∀ j, aeval t (hasseDeriv j f') = aeval t (hasseDeriv j f)) ∧
+      aeval t f' = aeval t f := by
+  have hc : (algebraMap B' Ω).comp (inclusion h).toRingHom = algebraMap B Ω :=
+    RingHom.ext fun _ => rfl
+  refine ⟨f.map (inclusion h).toRingHom, fun j => ?_, ?_⟩
+  · rw [hasseDeriv_map, aeval_def, aeval_def, eval₂_map, hc]
+  · rw [aeval_def, aeval_def, eval₂_map, hc]
+
+/-- **The descent to the base** (Volume 9, Lemma 4.3.3 of the handbook). Let `p` and `d` be coprime, let `γ = w(b') ≠ 0`, and let `γ ^ p` and `γ ^ d` be the values of `b_J` and `m` in `B`. If `β = γ ^ p`, then `β` is the `p`-th power of a value of `B`. -/
+theorem exists_eq_pow_of_coprime {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω]
+    {W : ValuationSubring Ω} {B : IntermediateField k Ω} {p d : ℕ} (hpd : p.Coprime d)
+    {β : W.ValueGroup} {b' bJ m : Ω} (hb'0 : W.valuation b' ≠ 0) (hbJ : bJ ∈ B) (hm : m ∈ B)
+    (hp : W.valuation b' ^ p = W.valuation bJ) (hd : W.valuation b' ^ d = W.valuation m)
+    (hβ : β = W.valuation b' ^ p) : ∃ y : B, β = W.valuation (algebraMap B Ω y) ^ p := by
+  refine ⟨⟨_, mul_mem (zpow_mem hbJ (Nat.gcdA p d)) (zpow_mem hm (Nat.gcdB p d))⟩, ?_⟩
+  change β = W.valuation (bJ ^ Nat.gcdA p d * m ^ Nat.gcdB p d) ^ p
+  rw [map_mul, map_zpow₀, map_zpow₀, ← hp, ← hd, ← eq_zpow_mul_zpow hb'0 hpd]
+  exact hβ
+
+end Base
+
 /-! ### The named hypotheses -/
 
 section Hypotheses
@@ -299,14 +327,9 @@ theorem unionTieRational_of_unionTameRootChange (h : UnionTameRootChange.{u} p r
   obtain ⟨cs', hcs'⟩ := exists_isTranscendentalPseudoLimit hC' hM'
   have hobs' := oddPart_rootBase hS hd hφ (Nat.mul_pos hn₀ hd0) (Nat.Coprime.mul hcop hdp) hψ'φ
     (T2Perturbation.IsCoordinateOver.base_le hC') hC'.value
-  let : Algebra (unionBase k W ψ) (unionBase k W ψ') := (inclusion hBB').toRingHom.toAlgebra
-  have : IsScalarTower (unionBase k W ψ) (unionBase k W ψ') Ω :=
-    IsScalarTower.of_algebraMap_eq fun _ => rfl
-  set f' : (unionBase k W ψ')[X] := f.map (algebraMap (unionBase k W ψ) (unionBase k W ψ'))
-  have hf'j : ∀ j, aeval θ₀ (hasseDeriv j f') = aeval θ₀ (hasseDeriv j f) := fun j => by
-    rw [hasseDeriv_map, aeval_map_algebraMap]
+  obtain ⟨f', hf'j, hf'0⟩ := exists_map_of_le hBB' f θ₀
   have hf' : aeval θ₀ f' = (θ ^ p - θ) - (c ^ p - c) := by
-    rw [aeval_map_algebraMap, hf, sub_pow_char]
+    rw [hf'0, hf, sub_pow_char]
     ring
   have hglb'' : IsGLB (Set.range fun b : unionBase k W ψ' => W.valuation (θ₀ - algebraMap _ Ω b))
       (W.valuation (ψ' u₀ : Ω)) := hy₀ℓ ▸ hglb'
@@ -335,13 +358,7 @@ theorem unionTieRational_of_unionTameRootChange (h : UnionTameRootChange.{u} p r
     rw [← hu, ← map_pow, hψ']
   have hγp : W.valuation b' ^ p = W.valuation bJ := hb'v.symm.trans hbJv
   have hγ0 : W.valuation b' ≠ 0 := (Valuation.ne_zero_iff _).2 hb'0
-  have hmem : bJ ^ Nat.gcdA p d * (ψ u : Ω) ^ Nat.gcdB p d ∈ unionBase k W ψ :=
-    mul_mem (zpow_mem hbJ _) (zpow_mem (mem_unionBase ψ u) _)
-  refine ⟨⟨_, hmem⟩, ?_⟩
-  change W.valuation (aeval θ₀ (hasseDeriv J f)) =
-    W.valuation (bJ ^ Nat.gcdA p d * (ψ u : Ω) ^ Nat.gcdB p d) ^ p
-  rw [map_mul, map_zpow₀, map_zpow₀, ← hγp, ← hγd, ← eq_zpow_mul_zpow hγ0 hdp.symm]
-  exact hb'v
+  exact exists_eq_pow_of_coprime hdp.symm hγ0 hbJ (mem_unionBase ψ u) hγp hγd hb'v
 
 set_option maxHeartbeats 1600000 in
 /-- **The tie theorem in the rational case for Target T1** (Volume 9, Theorem 4.4.2 of the handbook, in the top form, with Step 0). `TameRootChange p r` implies `Singularity.T2CaseOneRational.TieRational p r`. The proof is the proof of `unionTieRational_of_unionTameRootChange` with the roots `y_i ^ d = z_i` and the tie theorem at a value of Target T1 (`Singularity.T1OddPart.tieValue_holds`). -/
@@ -418,16 +435,9 @@ theorem tieRational_of_tameRootChange (h : TameRootChange.{u} p r) : TieRational
     rw [← hy i]
     exact (isHenselizationIn_henselization W.valuation _).le
       (pow_mem (subset_adjoin k (Set.range y) ⟨i, rfl⟩) d)
-  let : Algebra (henselization W.valuation (adjoin k (Set.range z)))
-      (henselization W.valuation (adjoin k (Set.range y))) := (inclusion hBB').toRingHom.toAlgebra
-  have : IsScalarTower (henselization W.valuation (adjoin k (Set.range z)))
-      (henselization W.valuation (adjoin k (Set.range y))) Ω :=
-    IsScalarTower.of_algebraMap_eq fun _ => rfl
-  set f' : (henselization W.valuation (adjoin k (Set.range y)))[X] := f.map (algebraMap _ _)
-  have hf'j : ∀ j, aeval θ₀ (hasseDeriv j f') = aeval θ₀ (hasseDeriv j f) := fun j => by
-    rw [hasseDeriv_map, aeval_map_algebraMap]
+  obtain ⟨f', hf'j, hf'0⟩ := exists_map_of_le hBB' f θ₀
   have hf' : aeval θ₀ f' = (θ ^ p - θ) - (c ^ p - c) := by
-    rw [aeval_map_algebraMap, hf, sub_pow_char]
+    rw [hf'0, hf, sub_pow_char]
     ring
   have hglb'' : IsGLB (Set.range fun b : henselization W.valuation (adjoin k (Set.range y)) =>
       W.valuation (θ₀ - algebraMap _ Ω b)) (W.valuation y₀) := hy₀ℓ ▸ hglb'
@@ -455,14 +465,7 @@ theorem tieRational_of_tameRootChange (h : TameRootChange.{u} p r) : TieRational
     T1OddPart.laurentMonomial_mem (fun i =>
       (isHenselizationIn_henselization W.valuation _).le
         (subset_adjoin k (Set.range z) ⟨i, rfl⟩)) _
-  have hmem : bJ ^ Nat.gcdA p d * laurentMonomial z m ^ Nat.gcdB p d ∈
-      henselization W.valuation (adjoin k (Set.range z)) :=
-    mul_mem (zpow_mem hbJ _) (zpow_mem hzm _)
-  refine ⟨⟨_, hmem⟩, ?_⟩
-  change W.valuation (aeval θ₀ (hasseDeriv J f)) =
-    W.valuation (bJ ^ Nat.gcdA p d * laurentMonomial z m ^ Nat.gcdB p d) ^ p
-  rw [map_mul, map_zpow₀, map_zpow₀, ← hγp, ← hγd, ← eq_zpow_mul_zpow hγ0 hdp.symm]
-  exact hb'v
+  exact exists_eq_pow_of_coprime hdp.symm hγ0 hbJ hzm hγp hγd hb'v
 
 end Main
 
