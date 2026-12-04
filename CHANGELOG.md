@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.14 - 2026-12-04
+
 ### Added
 
 - Formalize the parts of box H7 of Target T5 (milestone S13, issue #678) that are true, the Frobenius reduction, the telescoping and the swap at the second level, in `Singularity/Valuation/T5FrobeniusReduction.lean`. `Singularity.T5FrobeniusReduction.isHenselizationIn_henselTwo` and `isHenselizationIn_sup_of_dominant` prove Proposition 9.6.10, part 2, of Part 9 of the handbook: if $f \in N_1[X]$ has $M(f) = \{1\}$ at $t_2$, then $N_2 = h(k(x, t_1, f(t_2)))$ and $N_2(\theta) = h(k(x, t_1, \theta'))$. `isHenselizationIn_sup_of_isHenselizationIn` proves Theorem 9.28.27, (a) implies (b). `frobeniusBase` is the Frobenius base $N^{1/q}$, and `exists_isLinearlyDominant_frobeniusBase`, `mem_of_frobeniusReduction` and `mem_of_frobeniusReduction_secondLevel` prove the Frobenius reduction (Lemma 4.3.9 of Volume 9) and the swap over $N_1^{1/q}$. `GeneratorStepSecondLevel` states the widened question of Definition 9.28.26 for one Artin-Schreier step, and `exists_isHenselizationIn_of_generatorStep` proves that it gives T5-HR for the step. The fixed pair form of box H7 (Question 9.6.11) is false by Theorem 9.28.23. The descent from $N_1^{1/q}$ to $N_1$ (Question 9.6.18), `GeneratorStepSecondLevel`, box H7 and Target T5 are not proved.
