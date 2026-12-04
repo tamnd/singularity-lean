@@ -17826,6 +17826,86 @@ status:
       kind: theorem
       status: proved
       note: "The evaluation of a polynomial over H0 after the inclusion of H0 in H."
+    - name: Singularity.T3SeparableCoordinate.isSeparable_of_not_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, Step B, and Remark 7.4.49, change 3 (c), of the handbook. Let K' <= L, let t in L be transcendental over K', let L be separable over K'(t), and let L lie in the field that K' and a finite set G in L generate. Let Y in L with Y not in N' = L^p K' be transcendental over K'. Then L is separable over K'(Y)."
+    - name: Singularity.T3SeparableCoordinate.not_mem_powClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Remark 7.4.49, change 3 (a), of the handbook. If t is transcendental over K' and L is separable over K'(t), then t is not in N' = L^p K'."
+    - name: Singularity.T3SeparableCoordinate.closure_insert_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Remark 7.4.49, change 3 (a), of the handbook. If K' <= L, t in L and L is separable over K'(t), then L = N'(t)."
+    - name: Singularity.T3SeparableCoordinate.relfinrank_powClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Remark 7.4.49, change 3 (a), of the handbook. Under the hypotheses of not_mem_powClosure, with K' <= L and t in L, the degree [L : N'] is p."
+    - name: Singularity.T3SeparableCoordinate.closure_insert_eq_of_not_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Remark 7.4.49, change 3 (c), of the handbook. If Y in L and Y is not in N', then L = N'(Y)."
+    - name: Singularity.T3SeparableCoordinate.add_mul_not_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, Step B, of the handbook. If t is not in N, Y1 in N and b in N is nonzero, then Y1 + b t is not in N."
+    - name: Singularity.T3SeparableCoordinate.isSeparable_of_le_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.55.5, part 2, of the handbook, in a relative form. A subfield L that contains E, lies in a finite extension of E and lies in the field that L^p and E generate is separable over E."
+    - name: Singularity.T3SeparableCoordinate.le_closure_insert
+      kind: theorem
+      status: proved
+      note: "Volume 9, Remark 7.4.49, change 3 (a), of the handbook. L lies in N'(t)."
+    - name: Singularity.T3SeparableCoordinate.mem_range_of_isSeparable
+      kind: theorem
+      status: proved
+      note: "An element x that is separable over A with x^p in A lies in A."
+    - name: Singularity.T3SeparableCoordinate.not_mem_adjoin_pow
+      kind: theorem
+      status: proved
+      note: "An element t that is transcendental over R is not in R(t^p)."
+    - name: Singularity.T3SeparableCoordinate.isSeparable_pow
+      kind: theorem
+      status: proved
+      note: "If c is separable over R(t), then c^p is separable over R(t^p)."
+    - name: Singularity.T3SeparableCoordinate.pow_mem_adjoin_pow
+      kind: theorem
+      status: proved
+      note: "If a lies in R(t), then a^p lies in R(t^p)."
+    - name: Singularity.T3SeparableCoordinate.mem_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: "A subfield that contains R and t contains R(t)."
+    - name: Singularity.T3SeparableCoordinate.powClosure_le
+      kind: theorem
+      status: proved
+      note: "If K' <= L, then N' = L^p K' <= L."
+    - name: Singularity.T3SeparableCoordinate.le_powClosure
+      kind: theorem
+      status: proved
+      note: "K' <= N' = L^p K'."
+    - name: Singularity.T3SeparableCoordinate.pow_mem_powClosure
+      kind: theorem
+      status: proved
+      note: "For c in L, c^p lies in N' = L^p K'."
+    - name: Singularity.T3SeparableCoordinate.isAlgebraic_adjoin_of_exchange
+      kind: theorem
+      status: proved
+      note: "The exchange property. If Y is transcendental over R and algebraic over R(t), then each element that is algebraic over R(t) is algebraic over R(Y)."
+    - name: Singularity.T3SeparableCoordinate.isSeparable_of_forall_exists
+      kind: theorem
+      status: proved
+      note: "If each element of A has the same image in Omega as an element of B, then each element that is separable over A is separable over B."
+    - name: Singularity.T3SeparableCoordinate.isSeparable_of_ringHom
+      kind: theorem
+      status: proved
+      note: "Separability along a homomorphism A -> B that is compatible with a ring map of Omega."
+    - name: Singularity.T3SeparableCoordinate.powClosure
+      kind: definition
+      status: proved
+      note: "Volume 9, Remark 7.4.49, change 3, of the handbook. The field N' = L^p K' that the p-th powers of L and the field K' generate."
     - name: Singularity.T3SplitCriterion.mem_of_isSplitOver
       kind: theorem
       status: proved
