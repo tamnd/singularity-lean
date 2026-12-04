@@ -15450,6 +15450,18 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 3.52.1, part 1, with fact (F2) of the handbook. The henselization of F lies in each closed field E with F contained in E, if the valuation is not trivial on F. This is used in Step 2 of Proposition 7.4.18 (Proposition 6.9.8) and in Proposition 7.4.25."
+    - name: Singularity.T3Krasner.mem_adjoin_of_isHenselianIn
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 3.45, fact (c), of the handbook, Krasner's lemma. Over a subfield H of an algebraically closed valued field with equal values of conjugates, if alpha is separable over H, beta is algebraic over H and v(alpha - beta) < v(alpha - alpha') for each conjugate alpha' /= alpha, then alpha lies in H(beta)."
+    - name: Singularity.T3Krasner.adjoin_eq_adjoin_of_isHenselianIn
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18, Step 1 (Proposition 6.9.8, Step 1), of the handbook. Under the hypotheses of Krasner's lemma, if the degree of beta over H is at most the degree of alpha, then H(alpha) = H(beta)."
+    - name: Singularity.T3Krasner.adjoin_eq_adjoin_of_isClosed
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18, Step 1, of the handbook, for a closed subfield H of a complete algebraically closed field, by fact (F2)."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
