@@ -16038,6 +16038,18 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, the proof of Theorem 3.52.6 of the handbook. If each zeta'_i lies in h(k(zeta)), then h(k(zeta')) is contained in h(k(zeta))."
+    - name: Singularity.T3PerturbRigid.valuation_div_sub_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, the proof of Theorem 3.52.6 of the handbook, a first order bound. If c is an analytic bound for zeta and v(u_i) <= r v(c_i) with r <= 1, then v(g(zeta + u) - g(zeta)) <= r v(g(zeta)) for each g in k(zeta)."
+    - name: Singularity.T3PerturbRigid.valuation_algHom_apply
+      kind: theorem
+      status: proved
+      note: "Volume 9, the proof of Theorem 3.52.6 of the handbook. An embedding over a henselian field keeps the values of separable elements."
+    - name: Singularity.T3PerturbRigid.mem_henselization_of_isSeparable
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 3.52.6, the rigidity step, of the handbook. If each zeta_j is separable over M = h(k(zeta')), then each zeta_j lies in M."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved

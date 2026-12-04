@@ -603,6 +603,7 @@ import Singularity.Valuation.T3CaseDAtMostM
 import Singularity.Valuation.T3NoInseparableDefect
 import Singularity.Valuation.T3WeightGroup
 import Singularity.Valuation.T3PerturbIndependent
+import Singularity.Valuation.T3PerturbRigid
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
