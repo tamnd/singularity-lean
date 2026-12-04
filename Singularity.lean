@@ -686,6 +686,7 @@ import Singularity.Valuation.T5SettingSKrasner
 import Singularity.Valuation.T5SettingSDescent
 import Singularity.Valuation.T5HRPolynomial
 import Singularity.Valuation.T5SecondLevelType
+import Singularity.Valuation.T5FrobeniusReduction
 import Singularity.Valuation.T5OddClasses
 import Singularity.Valuation.T5DominantCounterexample
 import Singularity.Valuation.T5TameSecondLevel

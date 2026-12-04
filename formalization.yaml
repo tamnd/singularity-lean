@@ -24733,6 +24733,86 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Section 5. TameDescentSecondLevel and HRAB_t give box A4. This is not a proof of box A4: the two hypotheses are open.'
+    - name: Singularity.T5FrobeniusReduction.dominance_of_isLinearlyDominant
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Strict linear dominance at the value l gives the point form of M(g) = {1}: g_1(t) is not 0 and w(g_j(t)) l^(j - 1) < w(g_1(t)) for j at least 2.'
+    - name: Singularity.T5FrobeniusReduction.aeval_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Let N be in E, let f be over N and let t be in E. Then f(t) is in E.'
+    - name: Singularity.T5FrobeniusReduction.mem_of_aeval_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Volume 9, Lemma 4.5.10 of the handbook over an intermediate base N. Let E contain N and be henselian, and let f over N have M(f) = {1} at t. If f(t) is in E, then t is in E.'
+    - name: Singularity.T5FrobeniusReduction.sup_adjoin_eq_of_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. If theta0 - theta is in N, then N(theta0) = N(theta).'
+    - name: Singularity.T5FrobeniusReduction.isHenselizationIn_sup_of_isHenselizationIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Part 9, Theorem 9.28.27 of the handbook, (a) implies (b). If N is the henselization of k(S, u, z), theta' ^ p - theta' = u and theta' - theta is in N, then N(theta) is the henselization of k(S, theta', z).'
+    - name: Singularity.T5FrobeniusReduction.frobeniusBase
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Volume 9, Section 4.3 of the handbook. The Frobenius base N^(1/q) = {u : u^q in N} with q = p^e, as an intermediate field.'
+    - name: Singularity.T5FrobeniusReduction.le_frobeniusBase
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. The field N is in its Frobenius base N^(1/q).'
+    - name: Singularity.T5FrobeniusReduction.isAlgebraic_of_mem_frobeniusBase
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Each element of the Frobenius base N^(1/q) is algebraic over N.'
+    - name: Singularity.T5FrobeniusReduction.exists_isLinearlyDominant_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Volume 9, Lemma 4.3.9 of the handbook over K = N^(1/q), the telescoping. If the Taylor coefficients of f at the centres are in N and deg f < p^(e + 1), then f - P(r) has M = {1} for some r over K, unless the class of f has a constant representative.'
+    - name: Singularity.T5FrobeniusReduction.exists_isLinearlyDominant_frobeniusBase
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Volume 9, Lemma 4.3.9 of the handbook. For a sequence of transcendental type in N and f over N with deg f < p^(e + 1), the Frobenius reduction over N^(1/q) gives r with M(f - P(r)) = {1}, unless the class has a constant representative over N^(1/q).'
+    - name: Singularity.T5FrobeniusReduction.mem_of_frobeniusReduction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Volume 9, Lemma 4.3.9 and Lemma 4.5.10 of the handbook. With theta^p - theta = f(t), either the class of f has a constant representative over N^(1/q), or there is r over N^(1/q) such that each henselian field that contains N^(1/q) and theta - r(t) contains t.'
+    - name: Singularity.T5FrobeniusReduction.fieldRange_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. In the data of Part T5-R, a field that contains the images of x, t1 and t2 contains the image of F.'
+    - name: Singularity.T5FrobeniusReduction.isHenselizationIn_henselTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Part 9, Proposition 9.6.10, part 2, of the handbook. If f over N1 has M(f) = {1} at t2, then N2 is the henselization of k(x, t1, f(t2)): f(t2) is a generator of N2 with the partner t1.'
+    - name: Singularity.T5FrobeniusReduction.isHenselizationIn_sup_of_dominant
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Part 9, Proposition 9.6.10, part 2, of the handbook. If f over N1 has M(f) = {1} at t2, theta' ^ p - theta' = f(t2) and theta' - theta is in N2, then N2(theta) is the henselization of k(x, t1, theta').'
+    - name: Singularity.T5FrobeniusReduction.exists_isHenselizationIn_of_dominant
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. The conclusion of T5-HR for the step N2(theta) when the class has a representative f(t2) with f over N1 and M(f) = {1}.'
+    - name: Singularity.T5FrobeniusReduction.isHenselizationIn_sup_of_isLinearlyDominant
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. The form of isHenselizationIn_sup_of_dominant with IsLinearlyDominant.'
+    - name: Singularity.T5FrobeniusReduction.mem_of_frobeniusReduction_secondLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Volume 9, Lemma 4.3.9 and Lemma 4.5.10 of the handbook at the second level, over the Frobenius base N1^(1/q). The descent from N1^(1/q) to N1 (Question 9.6.18) is not proved.'
+    - name: Singularity.T5FrobeniusReduction.GeneratorStepSecondLevel
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Part 9, Definition 9.28.26 and Theorem 9.28.27 (b) of the handbook, the widened question for one Artin-Schreier defect step over N2: N2(theta) is the henselization of k(x, z, theta') with z in N2 and theta' - theta in N2. The fixed pair form (Question 9.6.11) is false by Theorem 9.28.23. Box H6 enters only in the descent of Question 9.6.18. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5FrobeniusReduction.exists_isHenselizationIn_of_generatorStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. GeneratorStepSecondLevel gives the conclusion of T5-HR for each Artin-Schreier defect step over N2. This is not a proof of T5-HR: the hypothesis is open, and chains and the purely inseparable part are not treated.'
+    - name: Singularity.T5FrobeniusReduction.exists_generator_of_dominant
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Part 9, Theorem 9.28.27, item 1, of the handbook. The conclusion of GeneratorStepSecondLevel holds with z = t1 for each step whose class has a representative f(t2) with f over N1 and M(f) = {1}.'
     - name: Singularity.T5OddClasses.OddClasses
       kind: definition
       status: proved
