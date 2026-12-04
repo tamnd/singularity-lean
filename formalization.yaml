@@ -22777,3 +22777,51 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box E9n, file L12 (Vojta, arXiv 0706.1907). The piece M_A of the proof of Theorem 4.1: X together with the complement in Y of the closure of the bad locus of A is a model that contains X.'
+    - name: Singularity.T8Nagata.spanIn
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L8 (Vojta, arXiv 0706.1907). The ideal that a finite set generates in a ring R inside K, as a subset of K.'
+    - name: Singularity.T8Nagata.zero_mem_spanIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L8 (Vojta, arXiv 0706.1907). Zero is in the ideal that a finite set generates in a ring.'
+    - name: Singularity.T8Nagata.add_mem_spanIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L8 (Vojta, arXiv 0706.1907). The ideal that a finite set generates in a ring is closed under sums.'
+    - name: Singularity.T8Nagata.mul_mem_spanIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L8 (Vojta, arXiv 0706.1907). The ideal that a finite set generates in a ring R is closed under products with the elements of R.'
+    - name: Singularity.T8Nagata.mem_spanIn_of_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L8 (Vojta, arXiv 0706.1907). Each element of a finite set is in the ideal that the set generates in a ring.'
+    - name: Singularity.T8Nagata.spanIn_mono
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L8 (Vojta, arXiv 0706.1907). The ideal that a finite set generates grows with the ring.'
+    - name: Singularity.T8Nagata.hasCenterOn_of_centerSpecializes
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L8 (Vojta, arXiv 0706.1907). If the center of V is on an open submodel and is a specialization of the center of mu, then mu has a center on the submodel.'
+    - name: Singularity.T8Nagata.separatingIdeal
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L8 (Vojta, arXiv 0706.1907). The ideal of a chart C of the elements that are in the ideal f_C (C sup D) of the ring C sup D for each chart D of a second model Z. This is condition (iii) of Vojta, Lemma 1.7.'
+    - name: Singularity.T8Nagata.mem_separatingIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L8 (Vojta, arXiv 0706.1907). The membership condition of the separating ideal.'
+    - name: Singularity.T8Nagata.exists_mul_mem_separatingIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L8 (Vojta, arXiv 0706.1907). The separating ideals of two charts agree at the center of a valuation: an element of one becomes an element of the other after a product with a unit at the center.'
+    - name: Singularity.T8Nagata.exists_not_lt_one_mem_spanIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L8 (Vojta, arXiv 0706.1907). At a center on the open submodel, the ideal f_C (C sup D) contains an element of C that is a unit at the center, if the closure does not meet the second model on the open submodel.'
+    - name: Singularity.T8Nagata.exists_separatingIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L8 (Vojta, arXiv 0706.1907). Vojta, Lemma 1.7. A blowup of X along an ideal sheaf that is principal on the open submodel separates the closure of a closed set of the submodel from a second model that it does not meet on the submodel.'
