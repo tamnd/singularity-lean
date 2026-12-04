@@ -503,6 +503,7 @@ import Singularity.Valuation.T3FiniteConstants
 import Singularity.Valuation.T3KrasnerStep
 import Singularity.Valuation.T3Hyperplane
 import Singularity.Valuation.T3FiniteExtensionHR
+import Singularity.Valuation.T3BaseChangeHR
 import Singularity.Valuation.T3StepCriterion
 import Singularity.Valuation.T3GoodElementBall
 import Singularity.Valuation.T3StepFiniteGeneration

@@ -15842,6 +15842,54 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.18 (Proposition 6.9.8) of the handbook, with the named hypothesis KnafKuhlmannTrivialBase (Theorem 7.4.14) through Lemma 7.4.17. There are T' in B with nu(T' - T) > rho, a field F' finite over F_n in h(F_n), and y in F'^m with free values, such that k(y, T') <= F' <= h(k(y, T')) = h(F_n)."
+    - name: Singularity.T3BaseChangeHR.isLimit_iff_mem_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5) of the handbook, a transfer step. For the valuation ring of nu, y is a limit of elements of A if and only if y lies in the closure of A."
+    - name: Singularity.T3BaseChangeHR.isSeqComplete
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5) of the handbook, a transfer step. A complete field is sequentially complete for the valuation ring of its valuation."
+    - name: Singularity.T3BaseChangeHR.algebraicIndependent_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the count of transcendence degrees. If kappa has N elements and is algebraically independent over k, and each kappa_j is algebraic over k(zeta) with at most N elements in zeta, then zeta is algebraically independent over k."
+    - name: Singularity.T3BaseChangeHR.henselization_le_closureField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.1, part 1, with fact (F2), of the handbook, as in the proof of Theorem 7.4.19 (Theorem 6.9.9). The henselization of L in Omega lies in the closure of L."
+    - name: Singularity.T3BaseChangeHR.hrWith_of_le_henselization
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the perturbation step of the case d = m + 1, with the named hypothesis PerturbationOfGenerators (Theorem 3.52.6). If L <= h(k(y, T')) with y in h(L)^m, then some y' in L^m gives HR(L) with (y', T') and HR(phi_n(L)) with (phi_n(y'), phi_n(T'))."
+    - name: Singularity.T3BaseChangeHR.fieldFn
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 (Section 6.9) of the handbook. The field F_n = F(u) for u_i^(p^n) = x_i."
+    - name: Singularity.T3BaseChangeHR.fieldEn
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 (Section 6.9) of the handbook. The field E_n = K.F^(p^n) = F^(p^n)(x)."
+    - name: Singularity.T3BaseChangeHR.map_fieldFn
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.12 (Lemma 6.9.1) of the handbook. The Frobenius map phi_n carries F_n onto E_n."
+    - name: Singularity.T3BaseChangeHR.algebraicIndependent_pairFamily_root
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.12, part 5 (Lemma 6.9.1, part 5), of the handbook. If (x, t) is algebraically independent over k, then so is (u, t)."
+    - name: Singularity.T3BaseChangeHR.isSeparable_fieldFn
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.12, part 5 (Lemma 6.9.1, part 5), of the handbook. If F is separable over k(x, t), then F_n is separable over k(u, t)."
+    - name: Singularity.T3BaseChangeHR.pDegree_closure_fieldFn
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.12, part 1 (Lemma 6.9.1, part 1), of the handbook. The closures of F_n and F have the same p-degree."
+    - name: Singularity.T3BaseChangeHR.hrWith_fieldFn_of_coordinate
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1 from the data of Proposition 7.4.15, with the named hypotheses KnafKuhlmannTrivialBase and PerturbationOfGenerators. For a field B with F <= B <= F_n whose closure contains T, there are y in F_n^m and T' in B with HR(F_n) for (y, T') and HR(E_n) for (y^(p^n), T'^(p^n))."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
