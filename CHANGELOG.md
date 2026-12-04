@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.16 - 2026-12-04
+
 ### Added
 
 - Prove the named hypothesis `AbhyankarDefectless` (Volume 9, Corollary 5.12.4, part 1, of the handbook) for a valuation of rank one and in characteristic 0, for box L2 of the plan for Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3MonomialBaseDefectless.lean`. `Singularity.T3MonomialBaseDefectless.isDefectlessIn_of_mulArchimedean` is Theorem 5.11.9, part 1: in characteristic $p > 0$ and rank one, $h_\Omega(k(z))$ is defectless when the values of $z$ are free. `isDefectlessIn_of_charZero` is the case of characteristic 0, with no condition on the rank. `abhyankarDefectless_of_higherRank` reduces `AbhyankarDefectless` to the smaller named hypothesis `AbhyankarDefectlessHigherRank` (characteristic $p > 0$ and a value group that is not archimedean), and `knafKuhlmannTrivialBase_of_higherRank` gives the quoted input `KnafKuhlmannTrivialBase` from it.
