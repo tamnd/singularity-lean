@@ -14798,6 +14798,38 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 3.55.6, part 4, of the handbook. If G has no torsion, each finitely generated subgroup of G of rational rank m is free over Z of rank m."
+    - name: Singularity.NonFGStepDownStatement
+      kind: definition
+      status: proved
+      note: "Research notes on Target T3, A11, Theorem A11.1, Part I, for subfields of one field. If L is rational complete of rational rank m, in the analytic regime, with a value group that is not finitely generated, and E ⊆ L with L^p ⊆ E and [L : E] = p, then E is rational complete of rational rank m. A definition of a proposition, not proved."
+    - name: Singularity.NonFGStepDownProblem
+      kind: definition
+      status: proved
+      note: "Research notes on Target T3, A11, Theorem A11.1, Part I, for each p, k and valued field. The goal of box D12. A definition of a proposition, not proved."
+    - name: Singularity.T3NonFGChain.isRationalCompleteField_of_chain
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L11, with Proposition R4.8 and Volume 9, Lemma 6.2.1. If Part I holds for F and the value group of F is not finitely generated, then each field E over k with F^p ⊆ E is rational complete of rational rank m."
+    - name: Singularity.T3NonFGChain.algebraMap_mem_pthPowerAdjoin
+      kind: theorem
+      status: proved
+      note: "If k is algebraically closed, the image of k is in F^p(s)."
+    - name: Singularity.T3NonFGChain.isGoodElement_of_not_fg
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, Theorem A11.1. If Part I holds for F and the value group of F is not finitely generated, then each s that is not a p-th power is good."
+    - name: Singularity.T3NonFGChain.module_finite_of_fg_valueGroup
+      kind: theorem
+      status: proved
+      note: "If the value group v(F^×) in R≥0^× is finitely generated, then the value group of the valuation ring of v is a finite module over Z."
+    - name: Singularity.T3NonFGChain.stepByPthRootStatement_of_not_fg
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 6.11 of the handbook, the statement (UP_m), for a value group that is not finitely generated, from Part I of Theorem A11.1 of the research notes."
+    - name: Singularity.T3NonFGChain.stepByPthRootProblem_of_nonFGStepDownProblem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 6.11 of the handbook, the statement (UP_m), from Part I of Theorem A11.1 of the research notes and Proposition 6.12.1, part 2, for a finitely generated value group."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved
