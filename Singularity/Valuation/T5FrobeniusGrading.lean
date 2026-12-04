@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T5AssemblyDischarged
+import Singularity.Valuation.T5Termination
 import Singularity.Valuation.T4TaylorBound
 import Singularity.Valuation.MonomialPBasisValues
 
@@ -24,6 +25,7 @@ The handbook has the statement as Proposition 9.6.13 for `q = p` and `a = 0`, af
 * `Singularity.T5FrobeniusGrading.valuation_le_of_mem_henselization`: the grading for a family in `N₁`.
 * `Singularity.T5FrobeniusGrading.approximateFrobeniusGrading_holds`: the statement `Singularity.T5Assembly.ApproximateFrobeniusGrading p`, for each `p`.
 * `Singularity.T5FrobeniusGrading.T5OpenHypotheses`, `propertyMSecondLevel_of_hypotheses` and `henselianRationalSecondLevel_of_hypotheses`: the main theorems of `Singularity.T5AssemblyDischarged` with no hypothesis for the grading.
+* `Singularity.T5FrobeniusGrading.t5Hypotheses_of_secondLevelExchange`, `t5OpenHypotheses_of_secondLevelExchange` and `henselianRationalSecondLevel_of_secondLevelExchange`: the main theorems of `Singularity.T5Termination` with no hypothesis for the grading. So T5-HR follows from SLE, HR5 and the skeleton.
 
 ## The proof
 
@@ -89,7 +91,7 @@ theorem hasseDeriv_expand {i : ℕ} (hi0 : 0 < i) (hip : i < p) (f : R[X]) :
 /-- In characteristic `p`, the Hasse derivative of order `0 < i < p` of `c f^p` is zero. -/
 theorem hasseDeriv_C_mul_pow {i : ℕ} (hi0 : 0 < i) (hip : i < p) (c : R) (f : R[X]) :
     hasseDeriv i (C c * f ^ p) = 0 := by
-  haveI : ExpChar R p := ExpChar.prime Fact.out
+  have : ExpChar R p := ExpChar.prime Fact.out
   rw [← map_frobenius_expand p f, map_expand, C_mul', map_smul, hasseDeriv_expand p hi0 hip,
     smul_zero]
 
@@ -99,16 +101,16 @@ theorem hasseDeriv_mul_of_forall {l : ℕ} {f : R[X]}
     (hf : ∀ i, 0 < i → i ≤ l → hasseDeriv i f = 0) (g : R[X]) :
     hasseDeriv l (f * g) = f * hasseDeriv l g := by
   rw [hasseDeriv_mul, Finset.sum_eq_single (0, l)]
-  · rw [hasseDeriv_zero']
+  · simp only [hasseDeriv_zero']
   · rintro ⟨i, j⟩ hij hne
-    rw [mem_antidiagonal] at hij
+    have hij' : i + j = l := Finset.HasAntidiagonal.mem_antidiagonal.1 hij
     have hi : 0 < i := Nat.pos_of_ne_zero fun h0 => hne (by
       subst h0
-      rw [zero_add] at hij
-      rw [hij])
-    rw [hf i hi (by omega), zero_mul]
+      rw [zero_add] at hij'
+      rw [hij'])
+    simp only [hf i hi (by omega), zero_mul]
   · intro h
-    exact absurd (mem_antidiagonal.2 (zero_add l)) h
+    exact (h (Finset.HasAntidiagonal.mem_antidiagonal.2 (zero_add l))).elim
 
 /-- **The Hasse derivatives of the sum.** Let `P = ∑_{a, j} c_a P_{a,j}^p X^j` with `j < p`. Then for `l < p` the value of `P^{[l]}` at `t` is `∑_j binom(j, l) G_j(t) t^(j - l)` with `G_j = ∑_a c_a P_{a,j}^p`. -/
 theorem aeval_hasseDeriv_sum {ι A : Type*} [Fintype ι] [CommRing A] [Algebra R A] (t : A)
@@ -139,7 +141,7 @@ variable {F : Type*} [Field F] (V : ValuationSubring F)
 /-- **The descending induction** (Step 4 of the proof of Theorem H6.5 of the research note). Let `ρ ≤ 1`, and let each sum `S_l = ∑_j binom(j, l) β_j` with `l < p` have `v(S_l) ρ^l ≤ G`. Then each `β_l` has `v(β_l) ρ^(p - 1) ≤ G`. The top term is `β_{p-1} = S_{p-1}`, and `β_l = S_l - ∑_{j > l} binom(j, l) β_j`. -/
 theorem valuation_mul_pow_le_of_choose {p : ℕ} (β : Fin p → F) {ρ G : V.ValueGroup}
     (hρ : ρ ≤ 1)
-    (h : ∀ l : Fin p, V.valuation (∑ j, ((j : ℕ).choose l : F) * β j) * ρ ^ (l : ℕ) ≤ G) :
+    (h : ∀ l : Fin p, V.valuation (∑ j : Fin p, ((j : ℕ).choose l : F) * β j) * ρ ^ (l : ℕ) ≤ G) :
     ∀ l : Fin p, V.valuation (β l) * ρ ^ (p - 1) ≤ G := by
   classical
   intro l
@@ -147,40 +149,39 @@ theorem valuation_mul_pow_le_of_choose {p : ℕ} (β : Fin p → F) {ρ G : V.Va
   induction n using Nat.strong_induction_on generalizing l with
   | _ n ih =>
   have hl := l.isLt
-  set S := ∑ j, ((j : ℕ).choose l : F) * β j with hS
-  set T := ∑ j ∈ univ.erase l, ((j : ℕ).choose l : F) * β j with hT
+  set S := ∑ j : Fin p, ((j : ℕ).choose l : F) * β j with hS
+  set T := ∑ j ∈ univ.erase l, ((j : ℕ).choose (l : ℕ) : F) * β j with hT
   have hsplit : β l = S - T := by
-    rw [hS, hT, ← Finset.add_sum_erase _ _ (mem_univ l), Nat.choose_self, Nat.cast_one, one_mul,
-      add_sub_cancel_right]
+    rw [hS, hT, ← Finset.add_sum_erase _ _ (mem_univ l)]
+    simp
   have hρl : ρ ^ (p - 1) ≤ ρ ^ (l : ℕ) := pow_le_pow_right_of_le_one' hρ (by omega)
-  have h1 : V.valuation S * ρ ^ (p - 1) ≤ G := le_trans (by gcongr) (h l)
+  have h1 : V.valuation S * ρ ^ (p - 1) ≤ G := le_trans (mul_le_mul_right hρl _) (h l)
   have h2 : V.valuation T * ρ ^ (p - 1) ≤ G := by
     rcases eq_or_ne (ρ ^ (p - 1)) 0 with h0 | h0
     · rw [h0, mul_zero]
-      exact zero_le'
+      exact zero_le
     rw [← le_div_iff₀ (zero_lt_iff.2 h0)]
     refine Valuation.map_sum_le _ fun j hj => ?_
     rw [le_div_iff₀ (zero_lt_iff.2 h0)]
     have hjl : j ≠ l := Finset.ne_of_mem_erase hj
-    rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hjl) with hlt | hgt
+    have hjp := j.isLt
+    rcases lt_or_gt_of_ne (Fin.val_injective.ne hjl) with hlt | hgt
     · rw [Nat.choose_eq_zero_of_lt hlt, Nat.cast_zero, zero_mul, map_zero, zero_mul]
-      exact zero_le'
+      exact zero_le
     · have hj' := ih (p - 1 - (j : ℕ)) (by omega) j rfl
-      refine le_trans ?_ hj'
+      refine le_trans (mul_le_mul_left ?_ _) hj'
       rw [map_mul]
-      gcongr
       calc V.valuation ((j : ℕ).choose l : F) * V.valuation (β j)
-          ≤ 1 * V.valuation (β j) := by
-            gcongr
-            exact (V.valuation_le_one_iff _).2 (natCast_mem V _)
+          ≤ 1 * V.valuation (β j) :=
+            mul_le_mul_left ((V.valuation_le_one_iff _).2 (_root_.natCast_mem V _)) _
         _ = V.valuation (β j) := one_mul _
   rw [hsplit]
   have hsub := V.valuation.map_sub S T
   rcases max_choice (V.valuation S) (V.valuation T) with hm | hm
   · rw [hm] at hsub
-    exact le_trans (by gcongr) h1
+    exact le_trans (mul_le_mul_left hsub _) h1
   · rw [hm] at hsub
-    exact le_trans (by gcongr) h2
+    exact le_trans (mul_le_mul_left hsub _) h2
 
 end Descend
 
@@ -203,8 +204,8 @@ theorem valuation_le_of_polynomial (hk : ∀ a : k, algebraMap k F a ∈ V) (hV 
       V.valuation (∑ a, ∑ j' : Fin p, aeval t₁ (P a j') ^ p * (∏ i, x i ^ (a i : ℕ)) *
         t₁ ^ (j' : ℕ)) := by
   classical
-  set K₀ := adjoin k (Set.range x) with hK₀
-  haveI : CharP K₀ p := charP_of_injective_algebraMap (algebraMap k K₀).injective p
+  have : CharP (adjoin k (Set.range x)) p :=
+    charP_of_injective_algebraMap (algebraMap k (adjoin k (Set.range x))).injective p
   -- `t₁ ≠ 0` and `v(e / t₁) ≤ 1`
   have hev : V.valuation e ≤ V.valuation t₁ := by
     simpa using hfin 0 (zero_mem _)
@@ -216,11 +217,12 @@ theorem valuation_le_of_polynomial (hk : ∀ a : k, algebraMap k F a ∈ V) (hV 
     rw [map_div₀, div_le_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 ht0))]
     exact hev
   -- the polynomial
-  set cK : (Fin m → Fin p) → K₀ := fun a =>
-    ∏ i, (⟨x i, subset_adjoin k _ ⟨i, rfl⟩⟩ : K₀) ^ (a i : ℕ) with hcK
-  have hcKF : ∀ a, algebraMap K₀ F (cK a) = ∏ i, x i ^ (a i : ℕ) := fun a => by
-    simp [hcK, map_prod, map_pow]
-  set Pol : K₀[X] := ∑ a, ∑ j : Fin p, C (cK a) * P a j ^ p * X ^ (j : ℕ) with hPol
+  set cK : (Fin m → Fin p) → (adjoin k (Set.range x)) := fun a =>
+    ∏ i, (⟨x i, subset_adjoin k _ ⟨i, rfl⟩⟩ : (adjoin k (Set.range x))) ^ (a i : ℕ) with hcK
+  have hcKF : ∀ a, algebraMap (adjoin k (Set.range x)) F (cK a) = ∏ i, x i ^ (a i : ℕ) :=
+    fun a => by simp [hcK, map_prod]
+  set Pol : (adjoin k (Set.range x))[X] :=
+    ∑ a, ∑ j : Fin p, C (cK a) * P a j ^ p * X ^ (j : ℕ) with hPol
   set g := ∑ a, ∑ j' : Fin p, aeval t₁ (P a j') ^ p * (∏ i, x i ^ (a i : ℕ)) * t₁ ^ (j' : ℕ)
     with hg
   set γ : Fin p → F := fun j => ∑ a, aeval t₁ (P a j) ^ p * ∏ i, x i ^ (a i : ℕ) with hγ
@@ -244,16 +246,16 @@ theorem valuation_le_of_polynomial (hk : ∀ a : k, algebraMap k F a ∈ V) (hV 
     intro l
     by_cases hP0 : Pol = 0
     · rw [hP0, map_zero, map_zero, map_zero, zero_mul]
-      exact zero_le'
+      exact zero_le
     rcases Nat.eq_zero_or_pos (l : ℕ) with hl | hl
     · rw [hl, hasseDeriv_zero', pow_zero, mul_one, hPolg]
     · rw [← hPolg]
       exact le_of_lt (htay.2 Pol hP0 l hl)
   -- the descending induction
-  have hS : ∀ l : Fin p, V.valuation (∑ j, ((j : ℕ).choose l : F) * (γ j * t₁ ^ (j : ℕ))) *
+  have hS : ∀ l : Fin p, V.valuation (∑ j : Fin p, ((j : ℕ).choose l : F) * (γ j * t₁ ^ (j : ℕ))) *
       V.valuation (e / t₁) ^ (l : ℕ) ≤ V.valuation g := by
     intro l
-    have hsum : ∑ j, ((j : ℕ).choose l : F) * (γ j * t₁ ^ (j : ℕ)) =
+    have hsum : ∑ j : Fin p, ((j : ℕ).choose l : F) * (γ j * t₁ ^ (j : ℕ)) =
         t₁ ^ (l : ℕ) * aeval t₁ (hasseDeriv l Pol) := by
       rw [hD, Finset.mul_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
@@ -267,11 +269,12 @@ theorem valuation_le_of_polynomial (hk : ∀ a : k, algebraMap k F a ∈ V) (hV 
         V.valuation (aeval t₁ (hasseDeriv l Pol)) * V.valuation e ^ (l : ℕ) := by
       rw [← map_pow, ← map_mul, ← map_pow, ← map_mul]
       congr 1
-      field_simp
+      rw [mul_comm (t₁ ^ (l : ℕ)) _, mul_assoc, ← mul_pow, mul_div_cancel₀ e ht0]
     rw [hsum, hval]
     exact hT l
   exact valuation_mul_pow_le_of_choose V (fun j => γ j * t₁ ^ (j : ℕ)) hρ hS j
 
+omit [IsAlgClosed k] in
 /-- Each element of `k(x, t₁)` is `r(t₁) / s(t₁)` with polynomials `r, s` over `k(x)` and `s(t₁) ≠ 0`. -/
 theorem exists_mul_eq_aeval {c : F} (hc : c ∈ adjoin k (insert t₁ (Set.range x))) :
     ∃ r s : (adjoin k (Set.range x))[X], aeval t₁ s ≠ 0 ∧ c * aeval t₁ s = aeval t₁ r := by
@@ -285,7 +288,7 @@ theorem exists_mul_eq_aeval {c : F} (hc : c ∈ adjoin k (insert t₁ (Set.range
     rw [hrs, hs, div_zero, zero_mul, map_zero]
   · exact ⟨r, s, hs, by rw [hrs, div_mul_cancel₀ _ hs]⟩
 
-omit [Fact p.Prime] [IsAlgClosed k] [CharP k p] in
+omit [IsAlgClosed k] [CharP k p] in
 /-- **The grading by `x`** (Volume 9, Lemma 4.3.5, part 1, and Lemma 9.6.12, part 2). Let each nonzero element of `F` have the value of a Laurent monomial in `x`, and let these values be free. Then each term of `∑_a b_a^p x^a` has a value at most the value of the sum. -/
 theorem valuation_pow_mul_le_sum (hx0 : ∀ i, x i ≠ 0)
     (hgen : ∀ y : F, y ≠ 0 → ∃ n : Fin m → ℤ, V.valuation y = ∏ i, V.valuation (x i) ^ n i)
@@ -294,6 +297,7 @@ theorem valuation_pow_mul_le_sum (hx0 : ∀ i, x i ≠ 0)
     (b : (Fin m → Fin p) → F) (a : Fin m → Fin p) :
     V.valuation (b a ^ p * ∏ i, x i ^ (a i : ℕ)) ≤
       V.valuation (∑ a', b a' ^ p * ∏ i, x i ^ (a' i : ℕ)) := by
+  have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   have hne := valuation_monomial_mul_pow_ne (p := p) V.valuation x hx0 hgen hinj
   rw [valuation_sum_eq_sup' V.valuation Finset.univ_nonempty]
   · exact Finset.le_sup' (fun a' => V.valuation (b a' ^ p * ∏ i, x i ^ (a' i : ℕ))) (mem_univ a)
@@ -361,10 +365,13 @@ theorem valuation_le_of_mem_adjoin (hk : ∀ a : k, algebraMap k F a ∈ V) (hV 
   set g := ∑ a', ∑ j' : Fin p, c a' j' ^ p * (∏ i, x i ^ (a' i : ℕ)) * t₁ ^ (j' : ℕ) with hg
   have hxgr : V.valuation (c a j ^ p * (∏ i, x i ^ (a i : ℕ)) * t₁ ^ (j : ℕ)) ≤
       V.valuation ((∑ a', c a' j ^ p * ∏ i, x i ^ (a' i : ℕ)) * t₁ ^ (j : ℕ)) := by
-    rw [map_mul, map_mul]
-    gcongr
-    exact valuation_pow_mul_le_sum p hx.1 hgen hinj (fun a' => c a' j) a
-  refine le_trans (by gcongr) ?_
+    calc V.valuation (c a j ^ p * (∏ i, x i ^ (a i : ℕ)) * t₁ ^ (j : ℕ))
+        = V.valuation (c a j ^ p * ∏ i, x i ^ (a i : ℕ)) * V.valuation (t₁ ^ (j : ℕ)) :=
+          map_mul _ _ _
+      _ ≤ V.valuation (∑ a', c a' j ^ p * ∏ i, x i ^ (a' i : ℕ)) * V.valuation (t₁ ^ (j : ℕ)) :=
+          mul_le_mul_left (valuation_pow_mul_le_sum p hx.1 hgen hinj (fun a' => c a' j) a) _
+      _ = _ := (map_mul _ _ _).symm
+  refine le_trans (mul_le_mul_left hxgr _) ?_
   -- clearing the denominators
   have hrs : ∀ q : (Fin m → Fin p) × Fin p, ∃ r s : K₀[X], aeval t₁ s ≠ 0 ∧
       c q.1 q.2 * aeval t₁ s = aeval t₁ r := fun q => exists_mul_eq_aeval (hc q.1 q.2)
@@ -381,7 +388,7 @@ theorem valuation_le_of_mem_adjoin (hk : ∀ a : k, algebraMap k F a ∈ V) (hV 
   simp only [hPc, mul_pow] at key
   have e1 : (∑ a', h ^ p * c a' j ^ p * ∏ i, x i ^ (a' i : ℕ)) * t₁ ^ (j : ℕ) =
       h ^ p * ((∑ a', c a' j ^ p * ∏ i, x i ^ (a' i : ℕ)) * t₁ ^ (j : ℕ)) := by
-    rw [Finset.mul_sum, Finset.sum_mul, Finset.sum_mul]
+    simp only [Finset.sum_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun a' _ => ?_
     ring
   have e2 : ∑ a', ∑ j' : Fin p, h ^ p * c a' j' ^ p * (∏ i, x i ^ (a' i : ℕ)) * t₁ ^ (j' : ℕ) =
@@ -391,8 +398,9 @@ theorem valuation_le_of_mem_adjoin (hk : ∀ a : k, algebraMap k F a ∈ V) (hV 
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun j' _ => ?_
     ring
-  rw [e1, e2, map_mul, map_mul, mul_assoc] at key
-  have hv0 : 0 < V.valuation (h ^ p) := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 (pow_ne_zero _ hh0))
+  rw [e1, e2, map_mul V.valuation (h ^ p), map_mul V.valuation (h ^ p), mul_assoc] at key
+  have hv0 : 0 < V.valuation (h ^ p) :=
+    zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 (pow_ne_zero _ hh0))
   exact le_of_mul_le_mul_left key hv0
 
 end Field
@@ -420,7 +428,7 @@ theorem valuation_le_of_mem_henselization (hW : W.comap (algebraMap F Ω) = V)
       W.valuation (∑ a', ∑ j' : Fin p, c a' j' ^ p * (∏ i, algebraMap F Ω (x i) ^ (a' i : ℕ)) *
         algebraMap F Ω t₁ ^ (j' : ℕ)) := by
   classical
-  haveI : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
+  have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
   set ι := algebraMap F Ω with hι
   set y₀ : Ω := (ι e / ι t₁) ^ (p - 1) with hy₀
   have hyF : y₀ = ι ((e / t₁) ^ (p - 1)) := by
@@ -436,10 +444,13 @@ theorem valuation_le_of_mem_henselization (hW : W.comap (algebraMap F Ω) = V)
     rw [hyF]
     exact (map_ne_zero ι).2 (pow_ne_zero _ (div_ne_zero he ht0))
   have hy1 : W.valuation y₀ ≤ 1 := by
-    rw [hyF, ← map_one ι, ← valuation_le_iff_of_comap_eq hW, map_pow, map_one]
-    refine pow_le_one' ?_ _
-    rw [map_div₀, div_le_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 ht0))]
-    exact hev
+    have h1 : V.valuation ((e / t₁) ^ (p - 1)) ≤ V.valuation 1 := by
+      rw [map_pow, map_one]
+      refine pow_le_one' ?_ _
+      rw [map_div₀, div_le_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 ht0))]
+      exact hev
+    rw [valuation_le_iff_of_comap_eq hW, map_one, map_one, ← hyF] at h1
+    exact h1
   set X : (Fin m → Fin p) → Fin p → Ω := fun a j =>
     (∏ i, ι (x i) ^ (a i : ℕ)) * ι t₁ ^ (j : ℕ) with hX
   have hX0 : ∀ a j, X a j ≠ 0 := by
@@ -455,7 +466,7 @@ theorem valuation_le_of_mem_henselization (hW : W.comap (algebraMap F Ω) = V)
   have hu0 : u₀ ≠ 0 := by
     intro h0
     rw [h0, map_zero, zero_mul] at hlt
-    exact not_lt_of_le zero_le' hlt
+    exact lt_irrefl _ (lt_of_le_of_lt zero_le hlt)
   set r := u₀ * y₀ with hr
   have hr0 : r ≠ 0 := mul_ne_zero hu0 hy0
   have hwr0 : W.valuation r ≠ 0 := (Valuation.ne_zero_iff _).2 hr0
@@ -484,14 +495,17 @@ theorem valuation_le_of_mem_henselization (hW : W.comap (algebraMap F Ω) = V)
         < W.valuation (s a j) ^ p * W.valuation (X a j) := by
           have hX : 0 < W.valuation (X a j) := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 (hX0 a j))
           refine mul_lt_mul_of_pos_right ?_ hX
-          exact pow_lt_pow_left₀ (hdlt a j) zero_le' (Fact.out : p.Prime).ne_zero
+          exact pow_lt_pow_left₀ (hdlt a j) zero_le (Fact.out : p.Prime).ne_zero
       _ = W.valuation r := by
           rw [← map_pow, hs a j, ← map_mul, div_mul_cancel₀ _ (hX0 a j)]
   -- the new sum and the new component come from `F`
   set g₀ : F := ∑ a', ∑ j' : Fin p, d a' j' ^ p * (∏ i, x i ^ (a' i : ℕ)) * t₁ ^ (j' : ℕ) with hg₀
   set u₁ : F := d a j ^ p * (∏ i, x i ^ (a i : ℕ)) * t₁ ^ (j : ℕ) with hu₁
-  have hE := valuation_le_of_mem_adjoin p hk hV hd he hfin d hdE a j
-  rw [← map_pow, ← map_mul, valuation_le_iff_of_comap_eq hW, map_mul, ← hyF] at hE
+  have hE : W.valuation (ι u₁) * W.valuation y₀ ≤ W.valuation (ι g₀) := by
+    have h := valuation_le_of_mem_adjoin p hk hV hd he hfin d hdE a j
+    rw [← map_pow, ← map_mul, valuation_le_iff_of_comap_eq hW] at h
+    rw [← map_mul, hyF, ← map_mul]
+    exact h
   have hιg₀ : ι g₀ = ∑ a', ∑ j' : Fin p, ι (d a' j') ^ p * X a' j' := by
     simp only [hg₀, hX, map_sum, map_mul, map_pow, map_prod]
     refine Finset.sum_congr rfl fun a' _ => Finset.sum_congr rfl fun j' _ => ?_
@@ -528,11 +542,11 @@ theorem valuation_le_of_mem_henselization (hW : W.comap (algebraMap F Ω) = V)
       _ = W.valuation u₀ := mul_one _
   have hwu : W.valuation (ι u₁) = W.valuation u₀ := by
     refine Valuation.map_eq_of_sub_lt _ ?_
-    rw [hιu₁, hu₀X, ← sub_mul]
-    have h := herr a j
-    rw [← W.valuation.map_neg, neg_mul, neg_sub] at h
-    exact lt_of_lt_of_le (by rwa [← neg_sub, neg_mul, W.valuation.map_neg, neg_sub,
-      W.valuation.map_neg] at h) hru
+    have h : ι u₁ - u₀ = -((c a j ^ p - ι (d a j) ^ p) * X a j) := by
+      rw [hιu₁, hu₀X]
+      ring
+    rw [h, Valuation.map_neg]
+    exact lt_of_lt_of_le (herr a j) hru
   -- the contradiction
   have : W.valuation r < W.valuation r := by
     calc W.valuation r = W.valuation (ι u₁) * W.valuation y₀ := by rw [hwu, hr, map_mul]
@@ -547,8 +561,8 @@ end Henselization
 /-- **The approximate Frobenius grading holds** (HR3c of the plan, box H6, Theorem H6.5 of the research note, Proposition 9.6.13 of the handbook for `q = p` and `a = 0`). For each `p`, `Singularity.T5Assembly.ApproximateFrobeniusGrading p` holds, with the witness `y₀ = (e / t₁)^(p - 1)`, where `e` is the element of `Singularity.HasFiniteDistance`. -/
 theorem approximateFrobeniusGrading_holds (p : ℕ) :
     T5Assembly.ApproximateFrobeniusGrading.{u} p := by
-  intro hp k F Ω _ _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hd hlam
-  haveI : Fact p.Prime := ⟨hp⟩
+  intro hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hd hlam
+  have : Fact p.Prime := ⟨hp⟩
   obtain ⟨e, he, hfin⟩ := hlam
   have ht0 : t₁ ≠ 0 := by
     intro h0
@@ -556,7 +570,7 @@ theorem approximateFrobeniusGrading_holds (p : ℕ) :
     rw [h0, sub_zero, map_zero, le_zero_iff, Valuation.zero_iff] at h
     exact he h
   refine ⟨(algebraMap F Ω e / algebraMap F Ω t₁) ^ (p - 1), ?_, ?_⟩
-  · exact pow_ne_zero _ (div_ne_zero ((map_ne_zero _).2 he) ((map_ne_zero _).2 ht0))
+  · exact pow_ne_zero _ (div_ne_zero ((_root_.map_ne_zero _).2 he) ((_root_.map_ne_zero _).2 ht0))
   · intro c hc a j
     exact valuation_le_of_mem_henselization p hW hk hV hd he hfin c hc a j
 
@@ -604,6 +618,26 @@ theorem propertyMSecondLevel_of_hypotheses (h : T5OpenHypotheses.{u} p) :
 theorem henselianRationalSecondLevel_of_hypotheses (h : T5OpenHypotheses.{u} p) :
     T5Assembly.HenselianRationalSecondLevel.{u} p :=
   T5AssemblyDischarged.henselianRationalSecondLevel_of_hypotheses h.toT5OpenHypotheses
+
+/-- **The hypotheses of Target T5 from SLE, HR5 and the skeleton.** The form of `Singularity.T5Termination.t5Hypotheses_of_secondLevelExchange` with no hypothesis for the grading. -/
+theorem t5Hypotheses_of_secondLevelExchange (hE : T5Assembly.SecondLevelExchange.{u} p)
+    (hI : T5Assembly.PurelyInseparableSecondLevel.{u} p)
+    (hS : T5Assembly.HenselianSkeleton.{u} p) : T5Assembly.T5Hypotheses.{u} p :=
+  T5Termination.t5Hypotheses_of_secondLevelExchange hE (approximateFrobeniusGrading_holds p) hI hS
+
+/-- **The open hypotheses of Target T5 from SLE, HR5 and the skeleton.** The form of `Singularity.T5Termination.t5OpenHypotheses_of_secondLevelExchange` with no hypothesis for the grading. -/
+theorem t5OpenHypotheses_of_secondLevelExchange (hE : T5Assembly.SecondLevelExchange.{u} p)
+    (hI : T5Assembly.PurelyInseparableSecondLevel.{u} p)
+    (hS : T5Assembly.HenselianSkeleton.{u} p) : T5AssemblyDischarged.T5OpenHypotheses.{u} p :=
+  T5Termination.t5OpenHypotheses_of_secondLevelExchange hE (approximateFrobeniusGrading_holds p)
+    hI hS
+
+/-- **The statement T5-HR from SLE, HR5 and the skeleton** (box A4 of the plan in a conditional form). The form of `Singularity.T5Termination.henselianRationalSecondLevel_of_secondLevelExchange` with no hypothesis for the grading. This is not a proof of T5-HR: SLE, HR5 and the skeleton are not proved. -/
+theorem henselianRationalSecondLevel_of_secondLevelExchange
+    (hE : T5Assembly.SecondLevelExchange.{u} p) (hI : T5Assembly.PurelyInseparableSecondLevel.{u} p)
+    (hS : T5Assembly.HenselianSkeleton.{u} p) : T5Assembly.HenselianRationalSecondLevel.{u} p :=
+  T5Termination.henselianRationalSecondLevel_of_secondLevelExchange hE
+    (approximateFrobeniusGrading_holds p) hI hS
 
 end Main
 

@@ -13090,6 +13090,18 @@ status:
       kind: theorem
       status: proved
       note: 'Box A4 of the plan of Target T5 in a conditional form, with no hypothesis for HR3c. Target T5 is not proved.'
+    - name: Singularity.T5FrobeniusGrading.t5Hypotheses_of_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. SLE, HR5 and the skeleton of T5-HR give T5Assembly.T5Hypotheses p, because the descent hypotheses, HR4 (from SLE) and HR3c are proved. Target T5 is not proved.'
+    - name: Singularity.T5FrobeniusGrading.t5OpenHypotheses_of_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. SLE, HR5 and the skeleton of T5-HR give T5AssemblyDischarged.T5OpenHypotheses p. Target T5 is not proved.'
+    - name: Singularity.T5FrobeniusGrading.henselianRationalSecondLevel_of_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Box A4 of the plan of Target T5 in a conditional form. SLE, HR5 and the skeleton of T5-HR give T5-HR, with no hypothesis for HR3c and HR4. This is not a proof of T5-HR.'
     - name: Singularity.T5OneStep.mem_of_krasner_of_isHenselianIn
       kind: theorem
       status: proved
