@@ -5,6 +5,7 @@ import Singularity.Statements.Embedded
 import Singularity.Statements.LocalUniformization
 import Singularity.Statements.Fundamental
 import Singularity.Statements.Principalization
+import Singularity.Statements.PrincipalizationQP
 import Singularity.Algebra.Regular
 import Singularity.Algebra.RegularSystem
 import Singularity.Algebra.RegularComponent
@@ -713,6 +714,7 @@ import Singularity.Valuation.T8NagataPieces
 import Singularity.Valuation.T8NagataSeparate
 import Singularity.Valuation.T8NagataExtend
 import Singularity.Valuation.T8KernelTwoTrivial
+import Singularity.Valuation.T8KernelsQP
 import Singularity.Valuation.T8NagataDeligne
 import Singularity.Valuation.T8NagataSeparated
 import Singularity.Valuation.T8ProjectiveModels

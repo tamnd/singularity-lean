@@ -13,6 +13,8 @@ The theorems `T8Completion.patchFour_conclusion_of_fundamentalPair'`, `T8Removal
 
 The box K5 of #686 asks for the step from `PatchFourAlgClosed p` to `PatchFour p`. The statement `PatchFourOfAlgClosed p` is this step. The kernels over every field and the theorem of Nagata give it, because they give `PatchFour p` with no hypothesis on the algebraically closed fields.
 
+The theorems of this file use the kernel K2 in the form `T8RemovalModel.KernelTwoProj`, with complete models `V_0` and `V_1`. This form implies `RegChow_4` (#900), so it asks for more than the handbook. The file `Singularity/Valuation/T8KernelsQP.lean` gives the faithful form: `T8KernelsQP.patchFour_of_kernelsQP_allFields` and `T8KernelsQP.patchFourAlgClosed_of_kernelsQP` prove Target T8 from K1 in the form `WeakPrincipalizationFourQP` (Definition 12.7.10), K2 in the form `T8KernelsQP.KernelTwoProjective` (Conjecture 12.8.19) and the projective bridge, with no theorem of Nagata.
+
 The theorem of Nagata over every field is known ([Nag62], [Con07, Theorem 4.1]). Box E9n of #686 proves it in Lean for models of Zariski, after P. Vojta, *Nagata's embedding theorem*, arXiv 0706.1907. Here it is the named hypothesis `NagataCompactificationFourAllFields p`.
 
 ## Main definitions

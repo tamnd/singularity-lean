@@ -135,7 +135,7 @@ status:
     - name: Singularity.WeakPrincipalizationFour
       kind: statement
       status: open
-      note: Weak principalization of ideals on regular 4-folds, Princ_4^w (Definition 85.1 of research note 85), over a given field.
+      note: 'Weak principalization of ideals on regular 4-folds, Princ_4^w (Definition 85.1 of research note 85), over a given field. This is not the handbook form of the kernel K1: U is any separated scheme of finite type of dimension at most 4, and the output is only proper. The handbook form (Volume 9, Definition 12.7.10) is Singularity.WeakPrincipalizationFourQP.'
     - name: Singularity.EmbeddedResolutionThreefoldBoundaryIso
       kind: statement
       status: open
@@ -148,6 +148,26 @@ status:
       kind: statement
       status: known
       note: "Theorem 3.29.12 (Theorem 95.9): over each field, Emb_3^bd implies Princ_4^vw. This is a definition of a proposition. The package does not prove it."
+    - name: Singularity.projStructureMap
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, kernel K1. The structure morphism Proj A to Spec k of an N-graded k-algebra A.'
+    - name: Singularity.IsQuasiProjectiveOver
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, kernel K1. A scheme over k is quasi-projective over k: it has an immersion over k into Proj A, for an N-graded k-algebra A of finite type.'
+    - name: Singularity.WeakPrincipalizationFourQP
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, kernel K1 in the handbook form (Volume 9, Definition 12.7.10, part 1). On a regular scheme of dimension 4 that is quasi-projective over the field k, each ideal sheaf with no interior in its support has a weak principalization by a scheme that is quasi-projective over k, so the morphism is projective. Theorem 12.7.13 and Conjecture 12.8.19 use this form. Open.'
+    - name: Singularity.WeakPrincipalizationFourQPAllFields
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, kernel K1. WeakPrincipalizationFourQP over every field of characteristic p. Open.'
+    - name: Singularity.weakPrincipalizationQP_of_embeddedResolution
+      kind: statement
+      status: known
+      note: 'Target T8, issue #686 (Volume 9, Theorem 12.7.29, from Theorem 3.29.11). Over an infinite perfect field, Emb_3^bd,iso implies WeakPrincipalizationFourQP. This is a definition of a proposition. The package does not prove it.'
     - name: Singularity.Fidelity.fundamental_self
       kind: theorem
       status: proved
@@ -23589,3 +23609,95 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box E9n, file L10 (Vojta, arXiv 0706.1907). Vojta, Proposition 2.8, for a finite family of models with a common open submodel X.'
+    - name: Singularity.T8KernelsQP.WeakPrincipalizationFourModelProj
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, kernel K1 (Volume 9, Definition 12.7.10). The model form of K1 with a projective normal model X and a projective normal output W. Open.'
+    - name: Singularity.T8KernelsQP.WeakPrincipalizationProjBridge
+      kind: statement
+      status: known
+      note: 'Target T8, issue #686, the projective bridge (Volume 9, Lemmas 12.7.6, 12.7.7 and 12.7.9). WeakPrincipalizationFourQP k gives WeakPrincipalizationFourModelProj k K. Known: an admissible projective modification over a regular open set of a projective model extends to a projective modification of the model [Har77, II.7.10]. No theorem of Nagata. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.T8KernelsQP.RemovalStepProjective
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686 (Volume 9, Theorem 12.7.13, Step 5). Step 5 with projective normal models V_2, V_3 and V_4. The project proves it from WeakPrincipalizationFourModelProj (removalStepProjective_of_model).'
+    - name: Singularity.T8KernelsQP.IsCutkoskyDataProjective
+      kind: structure
+      status: proved
+      note: 'Target T8, issue #686 (Volume 9, Construction 12.7.11). The data IsCutkoskyData with projective normal models V_2 and V_3.'
+    - name: Singularity.T8KernelsQP.KernelTwoProjective
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, kernel K2 in the handbook form (Volume 9, Conjecture 12.8.19) over one field. For projective normal models V_0 and V_1 there are projective normal models V_2 and V_3 as in Construction 12.7.11 that satisfy (A^w). Unlike KernelTwoProj, it does not ask for RegChow_4. Open.'
+    - name: Singularity.T8KernelsQP.FundamentalPairProjective
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, Fund_4 in the handbook form (Volume 9, Definition 12.6.1) over one field: projective normal inputs and a projective normal output. Open.'
+    - name: Singularity.T8KernelsQP.removalStepProjective_of_model
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686 (Volume 9, Theorem 12.7.13, Step 5). WeakPrincipalizationFourModelProj k K gives RemovalStepProjective k K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelsQP.removalStepProjective_of_kernelOne
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686 (Volume 9, Theorem 12.7.13, Step 5). K1 over k (WeakPrincipalizationFourQP) and the projective bridge give RemovalStepProjective k K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelsQP.fundamentalOn_of_weakPatchingConditionProjective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E5 (Volume 9, Theorem 12.7.13, part 2). With RemovalStepProjective and projective V_2 and V_3, the condition (A^w)(N_0) gives Fund_4(N_0) with a projective normal output. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelsQP.fundamentalPairProjective_of_kernelTwoProjective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E5 (Volume 9, Proposition 12.1.12). RemovalStepProjective and KernelTwoProjective give FundamentalPairProjective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelsQP.kernelTwoProjective_of_fundamentalPairProjective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686 (Volume 9, Proposition 3.67.3, part 2). FundamentalPairProjective gives KernelTwoProjective by the trivial pair V_2 = V_3 = W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelsQP.kernelTwoProjective_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. With RemovalStepProjective, KernelTwoProjective is equivalent to FundamentalPairProjective (Volume 9, Definition 12.6.1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelsQP.fundamentalPairProjective_of_fundamentalPairProj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. FundamentalPairProj (complete inputs) gives FundamentalPairProjective (projective inputs). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelsQP.exists_regularOn_finset_proj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E8 (Volume 9, Proposition 12.1.7). FundamentalPairProjective, applied once for each member of a finite set of affine models, inside projective normal models. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelsQP.patchFour_conclusion_of_fundamentalPairProjective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E8 (Volume 9, Proposition 12.1.7). FundamentalPairProjective gives the conclusion of PatchFour for each model whose valuations have LU^-, over one arbitrary field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelsQP.patchFour_conclusion_of_kernelsQP
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686 (Volume 9, Theorem 12.7.13 and Proposition 12.1.7). Over an arbitrary field k, WeakPrincipalizationFourQP k, the projective bridge and KernelTwoProjective k K give the conclusion of PatchFour for each model whose valuations have local uniformization. No theorem of Nagata. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelsQP.KernelTwoFourProjectiveAllFields
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, kernel K2. KernelTwoProjective for each function field of dimension 4 over every field of characteristic p. Open.'
+    - name: Singularity.T8KernelsQP.KernelTwoFourProjective
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Conjecture 12.8.19). KernelTwoProjective for each function field of dimension 4 over every algebraically closed field of characteristic p. Open.'
+    - name: Singularity.T8KernelsQP.WeakPrincipalizationProjBridgeFour
+      kind: statement
+      status: known
+      note: 'Target T8, issue #686, the projective bridge for each function field of dimension 4 over every field of characteristic p. Known. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.T8KernelsQP.kernelTwoFourProjective_of_allFields
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. KernelTwoFourProjectiveAllFields gives KernelTwoFourProjective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelsQP.patchFour_of_kernelsQP_allFields
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. K1 (WeakPrincipalizationFourQPAllFields), the projective bridge and K2 (KernelTwoFourProjectiveAllFields) over every field of characteristic p give PatchFour p, with no descent from the algebraic closure and no theorem of Nagata. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelsQP.patchFourAlgClosed_of_kernelsQP
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686 (Volume 9, Corollary 12.7.31, part 2). K1, the projective bridge and K2 (KernelTwoFourProjective) over the algebraically closed fields of characteristic p give PatchFourAlgClosed p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelsQP.patchFourOfAlgClosed_of_kernelsQP_allFields
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K5. K1, the projective bridge and K2 over every field of characteristic p give PatchFourOfAlgClosed p. The axioms are propext, Classical.choice and Quot.sound.'
