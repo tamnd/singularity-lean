@@ -526,6 +526,7 @@ import Singularity.Valuation.T3PBasisBridge
 import Singularity.Valuation.T3ChartReindex
 import Singularity.Valuation.T3SettingRF
 import Singularity.Valuation.T3StepCompletion
+import Singularity.Valuation.T3GoodRingStepForm
 import Singularity.Valuation.T3CaseAInfinite
 import Singularity.Valuation.T3StepDerivationAlgebra
 import Singularity.Valuation.T3MinorDerivation
