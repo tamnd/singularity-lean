@@ -12692,8 +12692,8 @@ status:
       note: 'The statement SLE of the plan of Target T5. If the approximation type of t2 is algebraic and the distance of t1 from k(x) is finite, then there is an exchange pair. Not proved. The plan marks it as the hardest step.'
     - name: Singularity.T5Assembly.SecondLevelExchangeOneStep
       kind: statement
-      status: open
-      note: 'The weak form of SLE (box G7 of the plan of Target T5). If the first Krasner exchange stops, then there is an exchange pair. Not proved.'
+      status: proved
+      note: 'The weak form of SLE (box G7 of the plan of Target T5). If the first Krasner exchange stops, then there is an exchange pair. It is proved for each p in Singularity.T5OneStep.secondLevelExchangeOneStep_holds, with the pair (t2, eta).'
     - name: Singularity.T5Assembly.ApproximateFrobeniusGrading
       kind: statement
       status: open
@@ -12994,6 +12994,38 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 2, box C3. The case split on the distance of t1 from k(x): in the data of Part T5-R the property M of F follows from the case of a finite distance alone, because cell 1 is proved.'
+    - name: Singularity.T5OneStep.mem_of_krasner_of_isHenselianIn
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678, box G3 (Volume 9, Theorem 3.59.14, part 1). Krasner lemma over a henselian intermediate field E of an algebraically closed field. If eta is a root of a separable polynomial g over a subfield of E, and y in E is nearer to eta than each other root of g, then eta is in E.'
+    - name: Singularity.T5OneStep.baseIn_le_fieldRange
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. The field k(x, u) in Omega is in the image of F.'
+    - name: Singularity.T5OneStep.algebraMap_mem_baseIn
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. The image of u is in k(x, u).'
+    - name: Singularity.T5OneStep.algebraMap_apply_mem_baseIn
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. The image of x i is in k(x, u).'
+    - name: Singularity.T5OneStep.fieldRange_le_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. If F = k(x, t1, t2) and the image of t1 is in k(x, eta), then the image of F is in k(x, t2, eta).'
+    - name: Singularity.T5OneStep.isExchangePair_of_isOneStepCase
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678, box G7. If F = k(x, t1, t2) and the first Krasner exchange stops at eta, then (t2, eta) is an exchange pair. Krasner lemma over the henselization of F gives that eta is in the henselization of F.'
+    - name: Singularity.T5OneStep.secondLevelExchangeOneStep_holds
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678, box G7. T5Assembly.SecondLevelExchangeOneStep p holds for each p.'
+    - name: Singularity.T5OneStep.hasPropertyM_of_oneStepCase_holds
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678, box G7. In the data of Part T5-R with t2 of algebraic type, if the first Krasner exchange stops at some eta, then F has the property M. No hypothesis. The second level exchange (box G8) is not proved.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved
