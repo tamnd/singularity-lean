@@ -16138,6 +16138,14 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.2.15 (Theorem 6.8.12) of the handbook, the first part. Let F = k(x) with k perfect, let zeta be algebraically independent over k with zeta_j in the closure of F and F algebraic over k(zeta). If zeta has an analytic bound c with c_i nonzero and the valuation has rank one, then the closure of F has the p-degree p^(m+1). No named hypotheses."
+    - name: Singularity.T3PerturbDischarged.hrWith_fieldFn_of_temkin
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1. HR(F_n) and HR(E_n) for each large n, with the named hypotheses TemkinSplitDisc and KnafKuhlmannTrivialBase. PerturbationOfGenerators is discharged by T3PerturbGenerators.perturbationOfGenerators_holds."
+    - name: Singularity.T3PerturbDischarged.hr_tfae
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook. The three statements are equivalent, with the named hypothesis KnafKuhlmannTrivialBase. PerturbationOfGenerators is discharged by T3PerturbGenerators.perturbationOfGenerators_holds."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
