@@ -26357,3 +26357,95 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 6.7.4 of the handbook, Case 2, Step 5, the hypothesis. In a noetherian local ring of dimension m + 1 with maximal ideal (t, ξ_1, ..., ξ_m), t is not in (ξ) + m^2."
+    - name: Singularity.LocalUniformizationNotCompleteFour
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T7 (issue #685), box C1. Volume IX, Conjecture 2.7.12 for n = 4: the kernel K3 in the cells (r, s) with r + s = 4 and r <= 2.'
+    - name: Singularity.RegularCenterPthRootStepCellFiveFour
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T7 (issue #685), box C1. Volume IX, Problem 11.9.6: T7^rc in the cell 5 for n = 4.'
+    - name: Singularity.GoodRingTowerBase
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Problem 11.9.8: a good ring of the field K_0 of the tower of Temkin for a wild pair. The Lean form asks it for each field K_0 with F^q in K_0 and a regular center that contains s^q.'
+    - name: Singularity.GoodRingPthRootStepDefect
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Problem 11.9.9: a wild field with a good ring keeps a good ring across a step of case D.'
+    - name: Singularity.PropertyMPthRootStepWild
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Definition 11.8.2 and Theorem 11.8.7: the form M of Target T7 for the wild fields.'
+    - name: Singularity.T7OpenProblems.exists_goodRing_of_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Lemma 3.50.6: in the class C(m + 1, k) with rational rank m, the property M gives a good ring.'
+    - name: Singularity.T7OpenProblems.exists_goodRing_iff_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Proposition 3.50.7 and Lemma 3.50.6: a good ring is the property M. Conditional on the open statement RationalM.'
+    - name: Singularity.T7OpenProblems.hasPropertyM_of_propertyMWildCorankOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. The tame case (Target T2, proved) and PropertyMWildCorankOne give the property M in the class C(m + 1, k) with rational rank m. Conditional on the open statement PropertyMWildCorankOne.'
+    - name: Singularity.T7OpenProblems.hasRegularCenter_of_regularCenterPthRootStepOn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C1. Volume IX, Theorem 2.8.3, part 4, for the pairs with a property C that holds on each subfield of finite index. Conditional on T7^rc for these pairs.'
+    - name: Singularity.T7OpenProblems.hasLocalUniformization_of_regularCenterPthRootStepOn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C1. Volume IX, Theorem 11.1.8, part 1, for the pairs with a property C that holds on each subfield of finite index. Conditional on the cited theorem of Temkin and on T7^rc for these pairs.'
+    - name: Singularity.T7OpenProblems.hasPropertyM_of_propertyMPthRootStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Proposition 11.8.5, part 3: the form M of Target T7 moves the property M up a finite purely inseparable tower in the class. Conditional on the open statement PropertyMPthRootStep.'
+    - name: Singularity.T7OpenProblems.localUniformizationCellAlgClosed_of_regularCenterPthRootStepCellFive
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C1. Volume IX, Theorem 11.1.8, part 3, for the cell 5: T7^rc in the cell 5 gives local uniformization in the cells (r, s) with s >= 2. Conditional on the cited theorem of Temkin and the open cell 5.'
+    - name: Singularity.T7OpenProblems.regularCenterPthRootStepCellFive_iff_cells
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C1. Volume IX, Theorem 11.1.8, part 3, for the cell 5 and n >= 4: T7^rc in the cell 5 is equivalent to local uniformization in the cells (r, s) with s >= 2. Conditional on the cited theorem of Temkin.'
+    - name: Singularity.T7OpenProblems.regularCenterPthRootStepCellFiveFour_of_completeCase
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C1. Volume IX, Theorem 11.9.3, part 3, the if direction: the complete case and K3 give Problem 11.9.6. Conditional on the cited complete case and the open K3.'
+    - name: Singularity.T7OpenProblems.localUniformizationNotCompleteFour_of_regularCenterPthRootStepCellFiveFour
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C1. Volume IX, Theorem 11.9.3, part 3, the only if direction: Problem 11.9.6 gives K3. Conditional on the cited theorem of Temkin and the open Problem 11.9.6.'
+    - name: Singularity.T7OpenProblems.regularCenterPthRootStepCellFiveFour_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C1. Volume IX, Theorem 11.9.3, part 3: Problem 11.9.6 is equivalent to K3 for n = 4. Conditional on the cited theorem of Temkin and the cited complete case.'
+    - name: Singularity.T7OpenProblems.goodRingTowerBase_of_propertyMWildCorankOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. PropertyMWildCorankOne gives Problem 11.9.8. Conditional on the open statement PropertyMWildCorankOne.'
+    - name: Singularity.T7OpenProblems.propertyMWildCorankOne_of_goodRingTowerBase
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Proposition 11.8.5, part 3: Problem 11.9.8 gives PropertyMWildCorankOne. Conditional on the open statements RationalM and PropertyMPthRootStep and the cited theorem of Temkin.'
+    - name: Singularity.T7OpenProblems.goodRingTowerBase_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. Problem 11.9.8 is equivalent to PropertyMWildCorankOne. Conditional on the open statements RationalM and PropertyMPthRootStep and the cited theorem of Temkin.'
+    - name: Singularity.T7OpenProblems.propertyMPthRootStepWild_of_propertyMPthRootStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. The form M of Target T7 gives its form for the wild fields.'
+    - name: Singularity.T7OpenProblems.goodRingPthRootStepDefect_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Theorem 11.8.7: Problem 11.9.9 is equivalent to the form M of Target T7 for the wild fields. Conditional on the open statement RationalM.'
+    - name: Singularity.T7OpenProblems.propertyMPthRootStepWild_of_goodRingPthRootStepDefect
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Theorem 11.8.7: Problem 11.9.9 gives the form M of Target T7 for the wild fields. Conditional on the open statement RationalM and the open Problem 11.9.9.'
+    - name: Singularity.T7OpenProblems.goodRingPthRootStepDefect_of_propertyMWildCorankOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. PropertyMWildCorankOne gives Problem 11.9.9. Conditional on the open statement PropertyMWildCorankOne.'
