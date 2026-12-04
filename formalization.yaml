@@ -23353,3 +23353,63 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box E9n, file L11 (Vojta, arXiv 0706.1907). Models that contain X up to local rings, one for each chart of X, such that each valuation over k has a center on one of them. These are the pieces of file L12 for the blowups of exists_admissible_cover.'
+    - name: Singularity.T5Termination.hasTranscendentalApproximationType_iff_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. A ring isomorphism E to E prime that keeps the order of the values v(t - c) and the equality of the values keeps the transcendental approximation type.'
+    - name: Singularity.T5Termination.hasTranscendentalApproximationType_map_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Let VB meet A in VA. The approximation type of a over E is transcendental if and only if the approximation type of f(a) over f(E) is transcendental.'
+    - name: Singularity.T5Termination.isGoodOver_map
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Let Omega be algebraic over F with W meeting F in V. If a is dense or of transcendental type over E, then its image is dense or of transcendental type over the image of E.'
+    - name: Singularity.T5Termination.hasTranscendentalApproximationType_henselization_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Volume 9, Lemma 3.58.5, part 2 of the handbook. In rank one, the approximation type of t over B is transcendental if and only if it is transcendental over the henselization h(B).'
+    - name: Singularity.T5Termination.isGoodOver_henselization_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Lemma H8.2. In rank one, t is dense or of transcendental type over B if and only if it is so over the henselization h(B).'
+    - name: Singularity.T5Termination.isAlgebraicApproximationType_henselization_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Proposition H8.4, part 1. In the data of Part T5-R in rank one, the approximation type of t2 over N1 is algebraic if and only if it is algebraic over k(x, t1). So the hypothesis of HR4 is the hypothesis of SLE.'
+    - name: Singularity.T5Termination.exists_termination_of_isExchangePair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. An exchange pair (u, v) gives the conclusion of HR4, with (t1 prime, t2 prime) = (u, v) in case (a) and (v, u - v) in case (b).'
+    - name: Singularity.T5Termination.algebraicTypeTermination_of_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Proposition H8.5. T5Assembly.SecondLevelExchange p gives T5Assembly.AlgebraicTypeTermination p. This is not a proof of HR4: SLE is not proved.'
+    - name: Singularity.T5Termination.t5Hypotheses_of_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. SLE, the approximate Frobenius grading, the purely inseparable step and the skeleton give T5Assembly.T5Hypotheses p, with no hypothesis HR4.'
+    - name: Singularity.T5Termination.t5OpenHypotheses_of_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. SLE, the approximate Frobenius grading, the purely inseparable step and the skeleton give T5AssemblyDischarged.T5OpenHypotheses p, with no hypothesis HR4.'
+    - name: Singularity.T5Termination.henselianRationalSecondLevel_of_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Box A4 in a conditional form. SLE, the approximate Frobenius grading, the purely inseparable step and the skeleton give HenselianRationalSecondLevel p, with no hypothesis HR4. This is not a proof of Part T5-HR: the hypotheses are open.'
+    - name: Singularity.T5Termination.IsGeneratingGoodPair
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Volume 9, Section 9.1 of the handbook. A good pair (u, v) of elements of F that generates F, that is F = k(x, u, v). The data in cell 3 have such a pair, the data in cell 4 do not.'
+    - name: Singularity.T5Termination.exists_termination_of_isGeneratingGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Proposition H8.4, part 2. A good pair that generates F gives the conclusion of HR4 (cell 3).'
+    - name: Singularity.T5Termination.AlgebraicTypeTerminationCellFour
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. The statement (G) of Proposition H8.4, part 3: HR4 for the data of Part T5-R in cell 4. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5Termination.algebraicTypeTermination_iff_cellFour
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Proposition H8.4, part 3. HR4 holds if and only if it holds on cell 4.'
