@@ -13922,6 +13922,62 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.33, part 1 of the handbook, side 2. In the data of Target T5, if c_2 is in K_0 and v(t_2 - c_2) is not 1, then there is N such that each tower from t_2 - c_2 that ends in F^h has less than N moves.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.35 of the handbook. A tower of affine isoclinic additive moves: for each n the step from s_n - c_n to s_(n+1) is an isoclinic additive move with A_n(s_(n+1)) = s_n - c_n.'
+    - name: Singularity.T5AffineTower.isAffineIsoclinicTower_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.35 of the handbook. An affine tower with all constants 0 is an infinite tower IsInfiniteIsoclinicTower, and conversely.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.shift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.35 of the handbook. The shifted sequence n -> s_(n+m) is an affine tower again.'
+    - name: Singularity.T5AffineTower.valuation_le_one_of_sub_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.35, condition (H2), of the handbook. If all elements of k lie in W and v(c - gamma) is at most b with b at most 1 and gamma in k, then v(c) is at most 1.'
+    - name: Singularity.T5AffineTower.exists_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Lemma 9.1.2, part 2, of the handbook. In the data of Target T5, each element z of F^h with v(z) at most 1 has alpha in k with v(z - alpha) less than 1.'
+    - name: Singularity.T5AffineTower.valuation_le_of_sub_pow_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.13.1, proof of part 2, of the handbook, in valuation form. In the data of Target T5, if d_n in F^h has v(d_n) less than 1 and v(d_n - d_(n+1)^(p^(e_n))) at most b, then v(d_n) is at most b, by condition (V1).'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.valuation_le_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.35, part 1, of the handbook. In the data of Target T5, an affine tower in F^h with v(c_n) at most 1 for all n has v(s_n) at most 1 for each n.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.exists_residue
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.35, part 2, of the handbook. In the data of Target T5, for an affine tower in F^h with coefficients of value at most b < 1 and constants within b of k, there are alpha_n in k with v(s_n - alpha_n) at most b.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.exists_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.35, proof of part 3, of the handbook. In the data of Target T5, for an affine tower in F^h under (H1) and (H2), for each j there are y_n in K_0 with v(s_n - y_n) at most b^(j+1).'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.not_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.35, part 3, of the handbook. In the data of Target T5, for an affine tower in F^h under (H1) and (H2), the distance of s_0 from K_0 is not finite. Box G8 and Target T5 stay open.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.not_hasFiniteDistance_of_slope_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.35, part 3, of the handbook. The same as not_hasFiniteDistance, with slopes at most b < 1 in place of the bound on the coefficients.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.ne_sub_of_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.36 of the handbook. If t has a finite distance from a field M that contains K_0 and c_0 is in K_0, then no affine tower under (H1) and (H2) starts at t - c_0.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.ne_sub_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.36 of the handbook, side 1. If t_1 has a finite distance from K_0 and c_0 is in K_0, then no affine tower under (H1) and (H2) starts at t_1 - c_0.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.ne_sub_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.36 of the handbook, side 2. If t_2 has a finite distance from E and c_0 is in K_0, then no affine tower under (H1) and (H2) starts at t_2 - c_0.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved
