@@ -30,7 +30,7 @@ There is nothing to prove. The file gives the statements. The proofs that use th
 * In `TemkinSplitDisc` the field `\hat K_n` is the field of the `a ∈ Ω` with `a ^ p ^ n ∈ \hat K`, and `\hat F_n` is the field that `\hat F` and `\hat K_n` generate. In the handbook `\hat K_n = \hat K(u)` and `\hat F_n = \hat F(u)` with `u = x ^ (1 / p ^ n)`. By Lemma 7.4.12, part 1, `φ_n(\hat K_n) = \hat K`, so the two forms agree.
 * `KnafKuhlmannTrivialBase` keeps only the parts of [KK05, Theorem 3.4] that Lemma 7.4.17 uses: the base field is `k` with the trivial valuation, the residue field of `Ω` is `k`, and the conclusion keeps the values of the transcendence basis and the inclusion in the henselization. The part a) of the theorem says more: the values of the basis generate the value group. The part c) with the text after Theorem 2.6.5 of the handbook gives the henselization, because the residue field is algebraically closed.
 * `PerturbationOfGenerators` takes the henselization `L = k(ζ)^h` inside an algebraically closed field `Ω`, and it takes the bound in the values of elements `c_i` of `Ω`. The real numbers `C_i` of Definition 3.52.3 are the values `ν(c_i)`. A larger bound is again a bound, and the value group of `Ω` is dense in `ℝ`, so this loses nothing for the uses in Section 7.4. By Lemma 3.52.4 it is enough to check the bound on `k(ζ)`, and `IsAnalyticBound` does so. The Hasse derivatives are the coefficients of the Taylor map `T : k(ζ) → k(ζ)[[Z]]` with `T(ζ_i) = ζ_i + Z_i`.
-* Theorem 3.52.6 is a result of the project with a written proof. Its proof is not in Lean.
+* Theorem 3.52.6 is a result of the project with a written proof. It is proved in Lean as `T3PerturbGenerators.perturbationOfGenerators_holds`.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it, and it does not prove a part of a proof of it.
 
 ## References
@@ -145,7 +145,7 @@ end Bound
 
 In the handbook the conclusion is `h_L(k(ζ')) = L`. The field `L` is henselian, so `h_L(k(ζ')) = h_Ω(k(ζ'))` by Lemma 7.4.12, part 2 (Lemma 3.52.1, part 1).
 
-Status of the source: a result of the project with a written proof (Section 3.52). The proof is new and not in a journal. It is not proved in Lean. -/
+Status of the source: a result of the project with a written proof (Section 3.52). The proof is new and not in a journal. It is proved in Lean as `T3PerturbGenerators.perturbationOfGenerators_holds`. -/
 def PerturbationOfGenerators : Prop :=
   ∀ (k Ω : Type u) [Field k] [Field Ω] [IsAlgClosed Ω] [Algebra k Ω] (W : ValuationSubring Ω),
     ringKrullDim W = 1 → ∀ (n : ℕ) (ζ c ζ' : Fin (n + 1) → Ω), AlgebraicIndependent k ζ →

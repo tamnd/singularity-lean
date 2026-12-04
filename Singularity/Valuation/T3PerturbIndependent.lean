@@ -24,7 +24,7 @@ This is the proof of Lemma 3.52.5, part 3, of the handbook, read on the polynomi
 
 ## The scope
 
-* The second claim of Theorem 3.52.6, `h(k(ζ')) = h(k(ζ))`, is not proved here. The proof of the handbook needs the bound on the henselization `L` (Lemma 3.52.4, through the completion of `E`), the derivations `∂^[e_j]` on `L` and the Newton iteration of Step 1. So `T3QuotedInputs.PerturbationOfGenerators` stays a named hypothesis.
+* The second claim of Theorem 3.52.6, `h(k(ζ')) = h(k(ζ))`, is not proved here. The proof of the handbook needs the bound on the henselization `L` (Lemma 3.52.4, through the completion of `E`), the derivations `∂^[e_j]` on `L` and the Newton iteration of Step 1. `T3PerturbRigid` and `T3PerturbGenerators` prove it by another route.
 * The valuation ring `W` can have any rank here. The rank one hypothesis of Theorem 3.52.6 is not used for the first claim.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it.
 

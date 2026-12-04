@@ -30,7 +30,7 @@ The value group has rank one, so `E = k(ζ)` is dense in `L` (`Singularity.exist
 
 ## The scope
 
-* The separability of each `ζ_j` over `M` is a hypothesis here. In characteristic zero it is automatic. The remaining steps of Theorem 3.52.6 are not proved here, so `T3QuotedInputs.PerturbationOfGenerators` stays a named hypothesis.
+* The separability of each `ζ_j` over `M` is a hypothesis here. In characteristic zero it is automatic. `T3PerturbGenerators` proves the separability and Theorem 3.52.6.
 * The bound is used only on `E = k(ζ)`, through `T3QuotedInputs.IsAnalyticBound`. No completion and no bound on `L` are used.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it.
 
