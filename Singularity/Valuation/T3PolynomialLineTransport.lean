@@ -13,7 +13,7 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 
 ## Main definitions
 
-* `toPth E hE`: an intermediate field `E` over `k` with `K^p ⊆ E`, as an intermediate field over `K^p`.
+* `T3RationalComplete.toPth E hE`: an intermediate field `E` over `k` with `K^p ⊆ E`, as an intermediate field over `K^p`.
 * `conjDerivation φ D'`: the derivation `D = φ⁻¹ ∘ D' ∘ φ` of Corollary A7.6, part 4.
 * `IsDescentElement k v p m c`: the set `𝒜(F)` of Definition R4.4 of the research note R4. The element `c` is not a `p`-th power, and `F^p(c) = F^p(ζ_j)` for a rational coordinate system `ζ` of `F` and an index `j`.
 
@@ -22,7 +22,7 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 * `T3RationalComplete.IsPBasisFamily.mem_adjoin_iff_coeff`: `x ∈ K^p(ξ_i : i ∈ s)` if and only if the coefficients of `x` at the exponents with support outside `s` are `0`.
 * `T3RationalComplete.IsPBasisFamily.exists_adjoin_eq`: Step 1 of Theorem A7.5. Each field `E` with `K^p ⊆ E` is `K^p(ξ'_i : i ∈ s)` for a `p`-basis `ξ'` that agrees with the given `p`-basis outside `s`.
 * `T3RationalComplete.IsPBasisFamily.finrank_adjoin_compl`: `[K : K^p(ξ_i : i ≠ j)] = p`.
-* `T3RationalComplete.IsPBasisFamily.exists_adjoin_compl_eq`, `exists_adjoin_compl_eq_of_finrank_eq`: Corollary A7.6, part 1. Each field `E` with `K^p ⊆ E` and `[K : E] = p` is `K^p(ξ'_i : i ≠ j)` for a `p`-basis `ξ'`.
+* `T3RationalComplete.IsPBasisFamily.exists_adjoin_compl_eq`, `T3RationalComplete.exists_adjoin_compl_eq_of_finrank_eq`: Corollary A7.6, part 1. Each field `E` with `K^p ⊆ E` and `[K : E] = p` is `K^p(ξ'_i : i ≠ j)` for a `p`-basis `ξ'`.
 * `approxSubfield_adjoin_eq`: Corollary A7.7, the closure claim. If `k(ζ)` is dense in `K` and `w` is a `p`-basis, then `K^p(w_i : i ∈ s)` is the closure of `k(ζ^p, w_i : i ∈ s)`.
 * `IsRationalCoordinateSystem.map_algEquiv`: an isomorphism of valued fields over `k` maps a rational coordinate system to a rational coordinate system.
 * `isDescentElement_algEquiv_iff`, `isDescentElement_map_iff`: Corollary A7.7, the claim on `𝒜`. The condition `c ∈ 𝒜(E)` moves to `E' = φ(E)`.
@@ -298,6 +298,7 @@ theorem approxSubfield_le_adjoin (w : ι → K) (s : Set ι) :
   calc ((Valued.v (z - c) : ℝ≥0) : ℝ) < (Valued.v y : ℝ≥0) := by exact_mod_cast hzc
     _ < ε := Real.lt_toNNReal_iff_coe_lt.mp hy
 
+omit [CompleteSpace K] in
 /-- **The field `k(ζ^p, w_i : i ∈ s)` is dense in `K^p(w_i : i ∈ s)`.** Let `k(ζ)` be dense in `K` and let `w` be a `p`-basis. Each element of `K^p(w_i : i ∈ s)` is a limit of elements of `k(ζ_l^p, w_i : i ∈ s)`. -/
 theorem adjoin_le_approxSubfield (k : Type*) [Field k] [CharP k p] [PerfectRing k p]
     [Algebra k K] {κ : Type*} {ζ : κ → K}
@@ -332,7 +333,7 @@ theorem adjoin_le_approxSubfield (k : Type*) [Field k] [CharP k p] [PerfectRing 
       rw [map_mul, map_pow]
       calc Valued.v (hw.coeff e β - h) ^ p * Valued.v (pmon p w β)
           ≤ Valued.v (hw.coeff e β - h) * Valued.v (pmon p w β) :=
-            mul_le_mul_left (pow_le_of_le_one zero_le h1.le hp.out.ne_zero) _
+            mul_le_mul_of_nonneg_right (pow_le_of_le_one zero_le h1.le hp.out.ne_zero) zero_le
         _ < Valued.v y / Valued.v (pmon p w β) * Valued.v (pmon p w β) :=
             mul_lt_mul_of_pos_right h2 hP'
         _ = Valued.v y := div_mul_cancel₀ _ hP
@@ -351,7 +352,7 @@ theorem adjoin_le_approxSubfield (k : Type*) [Field k] [CharP k p] [PerfectRing 
       · rw [pmon_def]
         refine prod_mem fun i _ => ?_
         by_cases hi : i ∈ s
-        · exact pow_mem (IntermediateField.subset_adjoin _ _ (Or.inr ⟨i, hi, rfl⟩)) _
+        · exact pow_mem (IntermediateField.subset_adjoin k _ (Set.mem_union_right _ (Set.mem_image_of_mem w hi))) _
         · rw [hβ' i hi, pow_zero]
           exact one_mem _
   · have hsum : e - ∑ β, h β ^ p * pmon p w β = ∑ β, (hw.coeff e β - h β) ^ p * pmon p w β := by
@@ -360,7 +361,7 @@ theorem adjoin_le_approxSubfield (k : Type*) [Field k] [CharP k p] [PerfectRing 
       refine Finset.sum_congr rfl fun β _ => ?_
       rw [sub_pow_char, sub_mul]
     rw [hsum]
-    exact Valuation.map_sum_lt _ hy fun β _ => hhlt β
+    exact Valuation.map_sum_lt _ ((Valuation.ne_zero_iff _).mpr hy) fun β _ => hhlt β
 
 /-- **Corollary A7.7, the closure claim.** Research note A7, Corollary A7.7. Let `K` be a complete valued field of rank one and characteristic `p`, let `k` be a perfect field with an algebra map into `K` such that `k(ζ)` is dense in `K`, and let `w` be a `p`-basis of `K`. Then `K^p(w_i : i ∈ s)` is the closure of the field `k(ζ_l^p, w_i : i ∈ s)`. -/
 theorem approxSubfield_adjoin_eq (k : Type*) [Field k] [CharP k p] [PerfectRing k p]
@@ -371,12 +372,12 @@ theorem approxSubfield_adjoin_eq (k : Type*) [Field k] [CharP k p] [PerfectRing 
     approxSubfield (Valued.v : Valuation K ℝ≥0)
         (IntermediateField.adjoin k (Set.range (fun l => ζ l ^ p) ∪ w '' s)).toSubfield =
       (IntermediateField.adjoin (pthPowers K p) (w '' s)).toSubfield := by
-  haveI : ExpChar k p := ExpChar.prime hp.out
+  have : ExpChar k p := ExpChar.prime hp.out
   set E' := (IntermediateField.adjoin (pthPowers K p) (w '' s)).toSubfield
   have hR : (IntermediateField.adjoin k (Set.range (fun l => ζ l ^ p) ∪ w '' s)).toSubfield ≤
       E' := by
     rw [IntermediateField.adjoin_toSubfield, Subfield.closure_le]
-    rintro _ ((⟨c, rfl⟩ | ⟨l, rfl⟩) | ⟨i, hi, rfl⟩)
+    rintro _ (⟨c, rfl⟩ | ⟨l, rfl⟩ | ⟨i, hi, rfl⟩)
     · have hc : algebraMap k K c = algebraMap k K ((frobeniusEquiv k p).symm c) ^ p := by
         rw [← map_pow, frobeniusEquiv_symm_pow_p]
       rw [hc]
@@ -596,7 +597,7 @@ theorem exists_polynomial_transport (k : Type*) [Field k] [CharP k p] [PerfectRi
               IsDescentElement k ((Valued.v : Valuation K ℝ≥0).comap (algebraMap E' K)) p n
                 (σ c) := by
   classical
-  haveI : ExpChar k p := ExpChar.prime hp.out
+  have : ExpChar k p := ExpChar.prime hp.out
   obtain ⟨c', hc', φ, -, hv, hmem, hb⟩ := exists_polynomial_algEquiv k hξ s hd
   set w := s.piecewise c' ξ
   have himg : w '' s = c' '' s := Set.image_congr fun i hi => Set.piecewise_eq_of_mem _ _ _ hi
@@ -702,7 +703,7 @@ theorem exists_polynomial_line_of_isRationalCoordinateSystem_of_finrank_eq (k : 
               IsDescentElement k ((Valued.v : Valuation K ℝ≥0).comap (algebraMap E K)) p n c ↔
                 IsDescentElement k ((Valued.v : Valuation K ℝ≥0).comap (algebraMap E' K)) p n
                   (σ c) := by
-  haveI : ExpChar k p := ExpChar.prime hp.out
+  have : ExpChar k p := ExpChar.prime hp.out
   have hd : DenseSubfield (Valued.v : Valuation K ℝ≥0)
       (IntermediateField.adjoin k (Set.range ζ)).toSubfield := fun z y hy => by
     obtain ⟨c, hc, h⟩ := hζ.2.2.2.2 ⟨z, trivial⟩ ⟨y, trivial⟩
