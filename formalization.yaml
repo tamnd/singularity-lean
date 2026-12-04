@@ -15638,6 +15638,18 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.9, part 1, of the handbook and link L9 of the research note A11: HR(E_0) if and only if the closure E' of E_0 is a rational complete field of rational rank m."
+    - name: Singularity.GoodRingStepStatement
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 6.7.4 of the handbook, in the form of box D12: a good ring, a step K/F of degree p and a derivation that kills F with J_R(D) = R give HR(F). A statement; box D8 proves it."
+    - name: Singularity.T3GoodRingStepForm.GoodRingStepInput
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 6.7.4 of the handbook: the input data of the theorem (good ring, parameters, derivation) in one structure."
+    - name: Singularity.T3GoodRingStepForm.GoodRingStepInput.hasRationalHenselianSubfield
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4 of the handbook: the statement applied to its input data gives HR(F)."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved
