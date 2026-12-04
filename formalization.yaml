@@ -15950,6 +15950,82 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.9, part 1, of the handbook (Theorem 6.11.8, part 1, of Chapter 6), link L9 for a subfield F of k(zeta) with k(zeta)^p in F: HR(F) gives that the closure of F in G is a rational complete field of rational rank m, when the closure contains G^p."
+    - name: Singularity.T3DensityRoute.pow_mem_of_mem_closure_insert
+      kind: theorem
+      status: proved
+      note: "Volume 9, the proof of Lemma 7.12.20 of the handbook, and the research notes of package C, C13.16, for Target T3, box D13. If θ^p is in H_0, then c^p is in H_0 for each c in H_0(θ)."
+    - name: Singularity.T3DensityRoute.isClosed_submodule_of_isClosed
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.12.18, part 2, of the handbook, for Target T3, box D13. Over a closed subfield H of a complete field G of rank one, each subspace of G of finite dimension over H is closed."
+    - name: Singularity.T3DensityRoute.continuous_coord_of_isClosed
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.12.18, part 2, of the handbook, for Target T3, box D13. Over a closed subfield H of a complete field G of rank one, the coordinates of a finite basis of a subspace of G are continuous."
+    - name: Singularity.T3DensityRoute.relfinrank_topologicalClosure_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, the degree count in the proof of Lemma 7.12.20 of the handbook, and Theorem 9 of the research notes of package C (C13.16), for Target T3, box D13. If G is complete of rank one and characteristic p, θ^p is in H_0, H_0(θ) is dense in G and the closure C of H_0 is not G, then [G : C] = p. It uses Lemma 7.12.18, part 3, in the form of fact (F1) of Section 7.2."
+    - name: Singularity.T3DensityRoute.topologicalClosure_eq_of_dense_adjoin_pthRoot
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.12.20 of the handbook (the completion descent), and Theorem 9 of the research notes of package C (C13.16), for Target T3, box D13. If G is complete of rank one and characteristic p, E' is a closed subfield with E' ≠ G, H_0 ⊆ E', θ^p is in H_0 and H_0(θ) is dense in G, then the closure of H_0 is E'."
+    - name: Singularity.T3DensityRoute.relfinrank_eq_of_dense_adjoin_pthRoot
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.12.20 of the handbook, and the research notes of package C, C13.16, for Target T3, box D13. In the situation of Lemma 7.12.20, [G : E'] = p."
+    - name: Singularity.T3DensityRoute.denseSubfield_comap_of_dense_adjoin_pthRoot
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.12.20 of the handbook, the first claim, for Target T3, box D13. In the situation of Lemma 7.12.20, H_0 is dense in E'."
+    - name: Singularity.T3DensityRoute.algebraicIndependent_of_dense_of_pDegree
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.12.21 and Lemma 7.4.10, part 1, of the handbook, and Theorem 10 of the research notes of package C (C13.19), for Target T3, box D13. If k is perfect, K is complete of rank one and characteristic p with [K : K^p] = p^n, and k(w_1, ..., w_n) is dense in K, then w is algebraically independent over k and a p-basis of K. It uses fact (F3) of Section 7.2."
+    - name: Singularity.T3DensityRoute.algebraicIndependent_of_dense_of_pDegree_of_isClosed
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.12.21 of the handbook for a closed subfield, as Step 0 of the proof of Theorem 7.12.22 uses it, and Theorem 10 of the research notes of package C (C13.19), for Target T3, box D13. Lemma 7.12.21 for a closed intermediate field E' of a complete field G of rank one."
+    - name: Singularity.T3DensityRoute.isRationalCompleteField_of_dense_of_pDegree
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.12.21, Step 0 of the proof of Theorem 7.12.22 and Definition 6.11.7 of the handbook, and Theorem 10 of the research notes of package C (C13.19), for Target T3, box D13. With the conditions of Definition 6.11.7 on the residue field and the values as hypotheses, density of k(w) and [K : K^p] = p^(m+1) make K a rational complete field over w."
+    - name: Singularity.T3DensityRoute.valuation_le_of_mem_span
+      kind: theorem
+      status: proved
+      note: "Volume 9, Step 2 of the proof of Lemma 7.12.19 of the handbook, and the research notes of package C, C13.15, for Target T3, box D13. If v ≤ 1 on R and v(u_i) ≤ q, then v ≤ q on the ideal (u)."
+    - name: Singularity.T3DensityRoute.valuation_le_pow_of_mem_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Step 2 of the proof of Lemma 7.12.19 of the handbook, and the research notes of package C, C13.15, for Target T3, box D13. If v ≤ 1 on R and v(u_i) ≤ q, then v ≤ q^N on (u)^N."
+    - name: Singularity.T3DensityRoute.exists_sub_mem_pow_succ
+      kind: theorem
+      status: proved
+      note: "Volume 9, Step 1 of the proof of Lemma 7.12.19 of the handbook, and the research notes of package C, C13.15, for Target T3, box D13. Each element of (u)^N is congruent modulo (u)^(N+1) to an element of R in k_0(u)."
+    - name: Singularity.T3DensityRoute.exists_sub_mem_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Step 1 of the proof of Lemma 7.12.19 of the handbook, and the research notes of package C, C13.15, for Target T3, box D13. Each element of R is congruent modulo (u)^N to an element of R in k_0(u)."
+    - name: Singularity.T3DensityRoute.denseSubfield_closure_of_span
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.12.19 of the handbook in a general form, and Theorem 8 of the research notes of package C (C13.15), for Target T3, box D13. If F = Frac R, v ≤ 1 on R, v(u_i) < 1 and R = k_0 + (u) in the sense of congruences, then k_0(u) is dense in F."
+    - name: Singularity.T3DensityRoute.denseSubfield_of_maximalIdeal_span
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.12.19 of the handbook, and Theorem 8 of the research notes of package C (C13.15), for Target T3, box D13. If R is a local subring of F with F = Frac R, v ≤ 1 on R, v < 1 on m_R, m_R = (u_1, ..., u_n) and k → R/m_R surjective, then k(u) is dense in F. R need not be noetherian."
+    - name: Singularity.T3DensityRoute.apply_mem_span_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: "Volume 9, the proof of Lemma 6.7.3, part 2, of the handbook, for Target T3, box D13. For a finite set σ in R and a in k[σ], D(a) is in the R-span of D(σ)."
+    - name: Singularity.T3DensityRoute.span_range_apply_fg
+      kind: theorem
+      status: proved
+      note: "Volume 9, the proof of Lemma 6.7.3, part 2, of the handbook, for Target T3, box D13. If R is essentially of finite type over k, the R-span of D(R) is finitely generated. This is the hypothesis hfg of T3LogDerivationModule.apply_mem_logModule."
+    - name: Singularity.T3DensityRoute.apply_mem_logModule_of_essFiniteType
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.3, part 2, of the handbook, for Target T3, box D13. D(R) ⊆ J_R(D) for R essentially of finite type over k, when the ideal spanned by t and the x_j is in the Jacobson radical and R has residue field k."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved
