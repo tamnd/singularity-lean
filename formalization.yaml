@@ -14530,6 +14530,38 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.3.4 and Proposition 7.3.7 of the handbook. The image in Omega of the field k(x) is the field genField of Proposition 7.3.7."
+    - name: Singularity.T3CaseDAtMostM.algebraicIndependent_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook, the facts on K. If k has the value 1 and the values of x_1, ..., x_m are linearly independent over Q, then x is algebraically independent over k."
+    - name: Singularity.T3CaseDAtMostM.isIntegral_closure_insert
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.3.7 and Theorem 7.3.12 of the handbook. If trdeg_k F <= m + 1, x in F^m is algebraically independent and u is not algebraic over k(x), then F is algebraic over k(x, u) in Omega."
+    - name: Singularity.T3CaseDAtMostM.exists_mem_algebraicClosure_valuation_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.12 of the handbook, with fact (F6). If the rational rank of F is m and x has m values that are linearly independent over Q, then each value of Omega that has a power in the value group of F is the value of an element that is algebraic over k(x)."
+    - name: Singularity.T3CaseDAtMostM.forall_mem_fieldClosure_of_good_family
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.12 (Theorem 6.8.3) of the handbook, the first part of the proof. If the values of x are linearly independent over Q and x_1, ..., x_d is a p-basis of F^, then F is in C_x, by Proposition 7.3.7."
+    - name: Singularity.T3CaseDAtMostM.exists_good_x
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.12 (Theorem 6.8.3) of the handbook, the first part. If d <= m, there are x and t with values of x linearly independent over Q, (x, t) a p-basis of F, and F in C_x."
+    - name: Singularity.T3CaseDAtMostM.IsHRFamily
+      kind: definition
+      status: statement
+      note: "Volume 9, Theorems 7.3.4 and 7.3.12 of the handbook. For each p-basis (x, t) and each a with F = k(x, t, a), all but finitely many l in k give t' = a + l t with (x, t') a p-basis, F | k(x, t') separable, k(x, t') dense in F and F in k(x, t')^h."
+    - name: Singularity.T3CaseDAtMostM.isHRFamily_of_forall_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.12 (Theorem 6.8.3) of the handbook, the second part, from Theorem 7.3.4. If F is in C_x, then x gives the coordinates of HR(F)."
+    - name: Singularity.T3CaseDAtMostM.caseDAtMostM
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.12 (Theorem 6.8.3) of the handbook, the case d <= m. In the Setting with [F^ : F^^p] = p ^ d and d <= m, there is x with values linearly independent over Q, a p-basis (x, t) of F, F in C_x, and x gives the coordinates of HR(F)."
     - name: Singularity.T3IndexChain.relfinrank_closure_insert_eq
       kind: theorem
       status: proved
