@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.15 - 2026-12-04
+
 ### Added
 
 - Prove Proposition 9.5.35 and Corollary 9.5.36 of Volume 9 of the handbook for box G8 of Target T5 (milestone S13, issue #678), in `Singularity/Valuation/T5AffineTower.lean`. `T5AffineTower.IsAffineIsoclinicTower` is an infinite tower of isoclinic additive moves with a constant at each move, $A_n(s_{n+1}) = s_n - c_n$. In the data of Target T5, let the tower lie in $F^h$, let the coefficients lie in $K_0$ and have $\nu(a_{n,i}) \ge \beta > 0$ (H1), and let each constant lie in $K_0$ and have $\nu(c_n - \gamma_n) \ge \beta$ for some $\gamma_n \in k$ (H2). Then `T5AffineTower.IsAffineIsoclinicTower.valuation_le_one` proves $\nu(s_n) \ge 0$, `T5AffineTower.IsAffineIsoclinicTower.exists_residue` proves $\nu(s_n - \alpha_n) \ge \beta$ for residues $\alpha_n \in k$, and `T5AffineTower.IsAffineIsoclinicTower.not_hasFiniteDistance` proves $\operatorname{dist}(s_0, K_0) = \infty$. `T5AffineTower.IsAffineIsoclinicTower.ne_sub_one` and `T5AffineTower.IsAffineIsoclinicTower.ne_sub_two` show that for $\lambda_1 < \infty$ or $\lambda_2 < \infty$ no such tower starts at $t_1 - c$ or $t_2 - c$ with $c \in K_0$. This extends Theorem 9.5.32, part 4, and Corollary 9.5.33, part 2, to a constant at each move. It covers point 1 of Remark 9.5.34 only for constants within $\beta$ of $k$. The moves of the alternating exchange are not shown to be such moves, and box G8, Target T5 and $\mathrm{Res}(p, 4)$ stay open.
