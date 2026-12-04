@@ -68,8 +68,8 @@ theorem laurentMonomial_mem {ι : Type*} [Fintype ι] {A : Subalgebra k L} (x : 
   rw [← Int.toNat_of_nonneg (ha i), zpow_natCast]
   exact Subalgebra.pow_mem A (x i).2 _
 
-/-- **The leading term.** Let `B` be the ring of a state of `W`. Let `ψ = ∑_{i ∈ s} T_i` be a sum of nonzero terms with distinct values, and suppose that each quotient `T_i / T_j` of value at most 1 lies in `B`. Then there are `i₀ ∈ s` and `e ∈ B` of value 1 with `ψ = T_{i₀} e`. -/
-theorem exists_sum_eq_mul {B : Subalgebra k L} {D : Finset B} (hB : IsState W B D)
+/-- **The leading term.** Let `B` be a subalgebra of `L`. Let `ψ = ∑_{i ∈ s} T_i` be a sum of nonzero terms with distinct values, and suppose that each quotient `T_i / T_j` of value at most 1 lies in `B`. Then there are `i₀ ∈ s` and `e ∈ B` of value 1 with `ψ = T_{i₀} e`. -/
+theorem exists_sum_eq_mul {B : Subalgebra k L}
     {ι : Type*} {s : Finset ι} (hs : s.Nonempty) {T : ι → L} (hT0 : ∀ i ∈ s, T i ≠ 0)
     (hTv : ∀ i ∈ s, ∀ j ∈ s, W.valuation (T i) = W.valuation (T j) → i = j)
     (hTB : ∀ i ∈ s, ∀ j ∈ s, W.valuation (T i / T j) ≤ 1 → T i / T j ∈ B) :
@@ -108,7 +108,7 @@ theorem exists_eq_sum_pow {p : ℕ} (hp : p ≠ 0) {g : K} {z : L} (hz : z ^ p =
     ∃ c : ℕ → K, y = ∑ i ∈ Finset.range p, algebraMap K L (c i) * z ^ i := by
   have hy : y ∈ Algebra.adjoin K {z} := hL ▸ Algebra.mem_top
   rw [Algebra.adjoin_singleton_eq_range_aeval] at hy
-  obtain ⟨P, rfl⟩ := AlgHom.mem_range.mp hy
+  obtain ⟨P, rfl⟩ := (AlgHom.mem_range _).mp hy
   have hq : (X ^ p - C g : K[X]).Monic := monic_X_pow_sub_C g hp
   have hqdeg : (X ^ p - C g : K[X]).natDegree = p := natDegree_X_pow_sub_C
   have hq1 : (X ^ p - C g : K[X]) ≠ 1 := fun h => by
@@ -156,7 +156,7 @@ theorem eq_of_valuation_eq (hW : W.comap (algebraMap K L) = V) {p : ℕ} (hp : p
               map_zpow₀]
     have h1 : W.valuation (algebraMap K L (g / b ^ p)) = 1 := by
       rw [map_div₀, map_div₀, div_eq_one_iff_eq, ← hz, map_pow, map_pow, map_pow, hγb]
-      rw [map_ne_zero, map_ne_zero]
+      rw [_root_.map_ne_zero, _root_.map_ne_zero]
       exact pow_ne_zero _ hb0
     rw [T7RamifiedStep.valuation_map_eq_one_iff hW, map_div₀, div_eq_one_iff_eq, map_pow] at h1
     · exact hg b h1
@@ -226,7 +226,7 @@ theorem exists_isGoodRing_isUnitMonomial {k K L : Type u} [Field k] [IsAlgClosed
   obtain ⟨w, b, hw, hcb, -⟩ := hZ c (Finset.mem_insert_of_mem hc)
   obtain ⟨w', hw'⟩ := hw.exists_right_inv
   have hunit : IsUnit (⟨algebraMap K L w, hAL w w.2⟩ : A') := by
-    refine isUnit_of_mul_eq_one _ ⟨algebraMap K L w', hAL w' w'.2⟩ (Subtype.ext ?_)
+    refine IsUnit.of_mul_eq_one ⟨algebraMap K L w', hAL w' w'.2⟩ (Subtype.ext ?_)
     show algebraMap K L (w : K) * algebraMap K L (w' : K) = 1
     rw [← map_mul, ← Subalgebra.coe_mul, hw', Subalgebra.coe_one, map_one]
   rw [hcb, map_mul, T7RamifiedStep.map_laurentMonomial]
@@ -258,6 +258,8 @@ theorem hasPropertyM_of_pow_eq {k K L : Type u} [Field k] [IsAlgClosed k] [Field
   obtain ⟨A, x, t, hA, hzA, hCA⟩ := exists_isGoodRing_isUnitMonomial hp htr hres hr hM hW htrL hg
     hz hL (C := C) fun c hc => (Finset.mem_filter.mp hc).2
   have hx0 := hA.coe_ne_zero
+  have hAst := hA.isState
+  have hAfree := hA.hasFreeValues
   obtain ⟨_, -, -, -, -, hinj, -, -, -⟩ := hA
   -- The terms `c_i z ^ i` of each element of `L`.
   let I : L → Finset ℕ := fun y => (Finset.range p).filter fun i => c y i ≠ 0
@@ -269,7 +271,7 @@ theorem hasPropertyM_of_pow_eq {k K L : Type u} [Field k] [IsAlgClosed k] [Field
     refine Finset.sum_congr rfl fun i _ => ?_
     by_cases h : c y i = 0 <;> simp [T, h]
   have hT0 : ∀ y, ∀ i ∈ I y, T y i ≠ 0 := fun y i hi =>
-    mul_ne_zero ((map_ne_zero _).mpr (Finset.mem_filter.mp hi).2) (pow_ne_zero _ hz0)
+    mul_ne_zero ((_root_.map_ne_zero _).mpr (Finset.mem_filter.mp hi).2) (pow_ne_zero _ hz0)
   have hTm : ∀ y ∈ S, ∀ i ∈ I y, IsUnitMonomial A (fun l => (x l : L)) (T y i) := by
     intro y hy i hi
     obtain ⟨hip, hci⟩ := Finset.mem_filter.mp hi
@@ -300,7 +302,7 @@ theorem hasPropertyM_of_pow_eq {k K L : Type u} [Field k] [IsAlgClosed k] [Field
       exact (h𝒯m a ha).div hx0 (h𝒯m b hb)
   -- Lemma 3.50.6 over the state of `A`.
   obtain ⟨B, x', t', hB, -, hZB⟩ := T7GoodRing.exists_isGoodRing_of_isState htrL hresW hrW
-    hA.isState hx0 hA.hasFreeValues (Z := Z) (by
+    hAst hx0 hAfree (Z := Z) (by
       intro w hw
       rcases Finset.mem_union.mp hw with hw | hw
       · exact (hZm w hw).isMonomial hinj
@@ -320,7 +322,7 @@ theorem hasPropertyM_of_pow_eq {k K L : Type u} [Field k] [IsAlgClosed k] [Field
       intro h
       apply hS y hy
       rw [hTsum y, h, Finset.sum_empty]
-    obtain ⟨i₀, hi₀, e, he, hev, hye⟩ := exists_sum_eq_mul hBst hI (hT0 y) (hTv y)
+    obtain ⟨i₀, hi₀, e, he, hev, hye⟩ := exists_sum_eq_mul hI (hT0 y) (hTv y)
       fun i hi j hj hv => hZB1 _ (hquot _ (hT𝒯 y hy i hi) _ (hT𝒯 y hy j hj)) hv
     exact ⟨T y i₀, hT𝒯 y hy i₀ hi₀, e, he, hev, (hTsum y).trans hye⟩
   refine ⟨B, _, hBst, fun y hy => ?_, fun y hy y' hy' => ?_⟩
