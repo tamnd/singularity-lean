@@ -96,7 +96,7 @@ theorem sumPow_subset_closure (S : Set ℝ) :
 
 theorem isPWO_iUnion_sumPow {S : Set ℝ} (hS : S.IsPWO) (h0 : S ⊆ Ioi 0) :
     (⋃ m, sumPow S m).IsPWO :=
-  (hS.addSubmonoid_closure fun x hx => le_of_lt (h0 hx)).mono
+  (hS.addSubmonoid_closure fun _ hx => le_of_lt (h0 hx)).mono
     (Set.iUnion_subset fun m => sumPow_subset_closure S m)
 
 theorem sumPow_subset_Ici {S : Set ℝ} {δ : ℝ} (hS : S ⊆ Ici δ) :
@@ -601,8 +601,8 @@ variable {k : Type*} [Field k]
 theorem support_one_subset : (1 : HahnSeries ℝ k).support ⊆ {0} := by
   intro g hg
   by_contra h
-  rw [mem_support, coeff_one, if_neg h] at hg
-  exact hg rfl
+  rw [Set.mem_singleton_iff] at h
+  simp [mem_support, coeff_one, h] at hg
 
 theorem order_mem_support {x : HahnSeries ℝ k} (hx : x ≠ 0) : x.order ∈ x.support :=
   (mem_support _ _).2 fun h => hx (coeff_order_eq_zero.1 h)
@@ -758,12 +758,12 @@ theorem KD_le_subfield {P : Set ℝ → Prop} (hP : IsSupportClass P) (Δ : AddS
   · exact hP.mono support_single_subset (hΔ g hg)
 
 theorem KD_le_HD (Δ : AddSubgroup ℝ) : KD k Δ ≤ HD k Δ :=
-  KD_le_subfield _ Δ fun g hg => Set.singleton_subset_iff.2 hg
+  KD_le_subfield _ Δ fun _ hg => Set.singleton_subset_iff.2 hg
 
 /-- **Lemma 9.23.16, part 1.** Each element of `K_Δ` has only finitely many support points below
 each real bound. This holds for every subgroup `Δ`. -/
 theorem KD_le_LF (Δ : AddSubgroup ℝ) : KD k Δ ≤ LF k :=
-  KD_le_subfield _ Δ fun g _ R => (Set.finite_singleton g).inter_of_left _
+  KD_le_subfield _ Δ fun g _ _ => (Set.finite_singleton g).inter_of_left _
 
 theorem isLocFin_support_of_mem_KD {Δ : AddSubgroup ℝ} {x : HahnSeries ℝ k} (hx : x ∈ KD k Δ) :
     IsLocFin x.support :=
@@ -829,7 +829,7 @@ theorem ySupp_inter_Iio_finite {α : ℝ} (hα : α < 0) : (ySupp ∩ Iio α).Fi
   rintro _ ⟨⟨n, rfl⟩, hn⟩
   refine ⟨n, ?_, rfl⟩
   by_contra h
-  simp only [Set.mem_setOf_eq, not_lt] at h
+  simp only [Set.mem_ofPred_eq, not_lt] at h
   have := hK (n + 1) (by omega)
   simp only [mem_Iio] at hn
   linarith
@@ -912,28 +912,27 @@ theorem isAccPt_mem_of_isInClosure_BD {Γ : AddSubgroup ℝ} (hΓ : Gamma0 ≤ �
 /-! ### The Artin-Schreier map `φ(x) = x² + x` -/
 
 /-- The Artin-Schreier map `φ(x) = x² + x` of the handbook. -/
-def phi (x : HahnSeries ℝ k) : HahnSeries ℝ k := x ^ 2 + x
+noncomputable def phi (x : HahnSeries ℝ k) : HahnSeries ℝ k := x ^ 2 + x
 
 theorem phi_mem {F : Subfield (HahnSeries ℝ k)} {x : HahnSeries ℝ k} (hx : x ∈ F) : phi x ∈ F :=
   add_mem (pow_mem hx 2) hx
 
-variable [CharP k 2]
 
-theorem two_eq_zero_hahn : (2 : HahnSeries ℝ k) = 0 := by
+theorem two_eq_zero_hahn [CharP k 2] : (2 : HahnSeries ℝ k) = 0 := by
   have h : (2 : HahnSeries ℝ k) = C (2 : k) := by rw [map_ofNat]
-  rw [h, CharTwo.two_eq_zero, map_zero]
+  rw [h, CharTwo.two_eq_zero (R := k), map_zero]
 
-theorem phi_add (x y : HahnSeries ℝ k) : phi (x + y) = phi x + phi y := by
+theorem phi_add [CharP k 2] (x y : HahnSeries ℝ k) : phi (x + y) = phi x + phi y := by
   unfold phi
   linear_combination (x * y) * two_eq_zero_hahn
 
-theorem phi_sub (x y : HahnSeries ℝ k) : phi (x - y) = phi x - phi y := by
+theorem phi_sub [CharP k 2] (x y : HahnSeries ℝ k) : phi (x - y) = phi x - phi y := by
   unfold phi
   linear_combination (y ^ 2 - x * y) * two_eq_zero_hahn
 
 /-- In characteristic `2`, the coefficient of `x²` at `g` is the square of the coefficient of `x`
 at `g/2`. -/
-theorem coeff_sq (x : HahnSeries ℝ k) (g : ℝ) : (x ^ 2).coeff g = x.coeff (g / 2) ^ 2 := by
+theorem coeff_sq [CharP k 2] (x : HahnSeries ℝ k) (g : ℝ) : (x ^ 2).coeff g = x.coeff (g / 2) ^ 2 := by
   rw [sq, sq, coeff_mul,
     ← Finset.sum_filter_add_sum_filter_not _ (fun p : ℝ × ℝ => p.1 = p.2)]
   have h1 : ∑ p ∈ (Finset.antidiagonal x.isPWO_support x.isPWO_support g).filter
@@ -941,7 +940,7 @@ theorem coeff_sq (x : HahnSeries ℝ k) (g : ℝ) : (x ^ 2).coeff g = x.coeff (g
     refine Finset.sum_involution (fun p _ => p.swap) ?_ ?_ ?_ ?_
     · intro p _
       simp only [Prod.fst_swap, Prod.snd_swap]
-      rw [mul_comm (x.coeff p.2), ← two_mul, CharTwo.two_eq_zero, zero_mul]
+      rw [mul_comm (x.coeff p.2), ← two_mul, CharTwo.two_eq_zero (R := k), zero_mul]
     · intro p hp _ h
       rw [Finset.mem_filter] at hp
       have := congrArg Prod.fst h
@@ -964,15 +963,15 @@ theorem coeff_sq (x : HahnSeries ℝ k) (g : ℝ) : (x ^ 2).coeff g = x.coeff (g
       by_contra hc
       apply hn
       simp only [Finset.mem_filter, Finset.mem_antidiagonal, mem_support]
-      exact ⟨⟨left_ne_zero_of_mul hc, left_ne_zero_of_mul hc, by ring⟩, rfl⟩
+      exact ⟨⟨left_ne_zero_of_mul hc, left_ne_zero_of_mul hc, by ring⟩, trivial⟩
   rw [h1, h2, add_zero]
 
-theorem mem_support_sq {x : HahnSeries ℝ k} {g : ℝ} :
+theorem mem_support_sq [CharP k 2] {x : HahnSeries ℝ k} {g : ℝ} :
     g ∈ (x ^ 2).support ↔ g / 2 ∈ x.support := by
   rw [mem_support, mem_support, coeff_sq]
   exact pow_ne_zero_iff two_ne_zero
 
-theorem support_sq (x : HahnSeries ℝ k) : (x ^ 2).support = (fun g => 2 * g) '' x.support := by
+theorem support_sq [CharP k 2] (x : HahnSeries ℝ k) : (x ^ 2).support = (fun g => 2 * g) '' x.support := by
   ext g
   rw [mem_support_sq]
   constructor
@@ -982,17 +981,17 @@ theorem support_sq (x : HahnSeries ℝ k) : (x ^ 2).support = (fun g => 2 * g) '
     rwa [show 2 * h / 2 = h by ring]
 
 /-- The support of `φ(x)` lies in `2 supp(x) ∪ supp(x)`. -/
-theorem support_phi_subset (x : HahnSeries ℝ k) :
+theorem support_phi_subset [CharP k 2] (x : HahnSeries ℝ k) :
     (phi x).support ⊆ (fun g => 2 * g) '' x.support ∪ x.support := by
   rw [← support_sq]
   exact support_add_subset _ _
 
-theorem coeff_phi (x : HahnSeries ℝ k) (g : ℝ) :
+theorem coeff_phi [CharP k 2] (x : HahnSeries ℝ k) (g : ℝ) :
     (phi x).coeff g = x.coeff (g / 2) ^ 2 + x.coeff g := by
   rw [phi, coeff_add, coeff_sq]
 
 /-- If `ν(x) < 0`, then `ν(φ(x)) = 2ν(x)`. -/
-theorem orderTop_phi_of_neg {x : HahnSeries ℝ k} (hx : x ≠ 0) (h : x.order < 0) :
+theorem orderTop_phi_of_neg [CharP k 2] {x : HahnSeries ℝ k} (hx : x ≠ 0) (h : x.order < 0) :
     (phi x).orderTop = ((2 * x.order : ℝ) : WithTop ℝ) := by
   apply orderTop_eq_of_le
   · rw [mem_support, coeff_phi, show 2 * x.order / 2 = x.order by ring,
@@ -1020,7 +1019,7 @@ theorem twoPowFamily_apply (o : HahnSeries ℝ k) (ho : 0 < o.orderTop) (j : ℕ
     twoPowFamily o ho j = o ^ (2 ^ j) := rfl
 
 /-- `y = ∑_j o^{2^j}` solves `φ(y) = o` (proof of Theorem 9.31.6). -/
-theorem phi_hsum_twoPowFamily (o : HahnSeries ℝ k) (ho : 0 < o.orderTop) :
+theorem phi_hsum_twoPowFamily [CharP k 2] (o : HahnSeries ℝ k) (ho : 0 < o.orderTop) :
     phi (twoPowFamily o ho).hsum = o := by
   ext g
   have hA := (twoPowFamily o ho).finite_co_support g
@@ -1041,14 +1040,14 @@ theorem phi_hsum_twoPowFamily (o : HahnSeries ℝ k) (ho : 0 < o.orderTop) :
   have e3 : ∀ j, (twoPowFamily o ho j).coeff (g / 2) ^ 2 = (twoPowFamily o ho (j + 1)).coeff g := by
     intro j
     rw [twoPowFamily_apply, twoPowFamily_apply, ← coeff_sq, ← pow_mul, pow_succ]
-  rw [coeff_phi, e2, sum_pow_char, e1, Finset.sum_range_succ']
+  rw [coeff_phi, e2, sum_pow_char, e1, Finset.sum_range_succ' _ (N + 1)]
   simp_rw [e3]
-  rw [twoPowFamily_apply, pow_zero, pow_one, ← add_assoc, ← two_mul, CharTwo.two_eq_zero,
-    zero_mul, zero_add]
+  rw [← add_assoc, ← two_mul, CharTwo.two_eq_zero (R := k), zero_mul, zero_add,
+    twoPowFamily_apply, pow_zero, pow_one]
 
 /-- **The fact at the start of the proof of Theorem 9.31.6.** If `o ∈ H_Δ` and `ν(o) > 0`, then
 `o ∈ φ(H_Δ)`. -/
-theorem exists_phi_eq_of_orderTop_pos {Δ : AddSubgroup ℝ} {o : HahnSeries ℝ k}
+theorem exists_phi_eq_of_orderTop_pos [CharP k 2] {Δ : AddSubgroup ℝ} {o : HahnSeries ℝ k}
     (hoΔ : o ∈ HD k Δ) (ho : 0 < o.orderTop) : ∃ y ∈ HD k Δ, phi y = o := by
   refine ⟨(twoPowFamily o ho).hsum, ?_, phi_hsum_twoPowFamily o ho⟩
   rw [mem_HD]
@@ -1062,9 +1061,9 @@ theorem orderTop_sub_C_pos {o : HahnSeries ℝ k} (ho : 0 ≤ o.orderTop) :
     intro g hg
     rw [coeff_sub, C_apply, coeff_single]
     rcases hg.lt_or_eq with hlt | rfl
-    · rw [if_neg hlt.ne, sub_zero]
+    · simp only [hlt.ne, ↓reduceIte, sub_zero]
       exact coeff_eq_zero_of_lt_orderTop (lt_of_lt_of_le (by exact_mod_cast hlt) ho)
-    · rw [if_pos rfl, sub_self]
+    · simp
   by_contra hle
   push_neg at hle
   have hz : o - C (o.coeff 0) ≠ 0 := by
@@ -1076,16 +1075,20 @@ theorem orderTop_sub_C_pos {o : HahnSeries ℝ k} (ho : 0 ≤ o.orderTop) :
 
 /-- **The inclusion `O_{B_Δ} ⊆ φ(H_Δ)` of the proof of Theorem 9.31.6.** For `k` algebraically
 closed, each `o ∈ H_Δ` with `ν(o) ≥ 0` lies in `φ(H_Δ)`. -/
-theorem exists_phi_eq_of_orderTop_nonneg [IsAlgClosed k] {Δ : AddSubgroup ℝ}
+theorem exists_phi_eq_of_orderTop_nonneg [CharP k 2] [IsAlgClosed k] {Δ : AddSubgroup ℝ}
     {o : HahnSeries ℝ k} (hoΔ : o ∈ HD k Δ) (ho : 0 ≤ o.orderTop) :
     ∃ y ∈ HD k Δ, phi y = o := by
+  have hdeg : (Polynomial.X ^ 2 + Polynomial.X - Polynomial.C (o.coeff 0) : Polynomial k).degree =
+      2 := by
+    compute_degree!
   obtain ⟨x0, hx0⟩ := IsAlgClosed.exists_root
-    (Polynomial.X ^ 2 + Polynomial.X - Polynomial.C (o.coeff 0)) (by
-      rw [show (Polynomial.X ^ 2 + Polynomial.X - Polynomial.C (o.coeff 0)).degree = 2 by
-        compute_degree!]
-      decide)
+    (Polynomial.X ^ 2 + Polynomial.X - Polynomial.C (o.coeff 0) : Polynomial k)
+    (by rw [hdeg]; exact_mod_cast (two_ne_zero : (2 : ℕ) ≠ 0))
   have hx0' : x0 ^ 2 + x0 = o.coeff 0 := by
-    simpa [sub_eq_zero] using hx0
+    have := hx0.eq_zero
+    simp only [Polynomial.eval_sub, Polynomial.eval_add, Polynomial.eval_pow, Polynomial.eval_X,
+      Polynomial.eval_C] at this
+    exact sub_eq_zero.1 this
   have hC : ∀ a : k, C a ∈ HD k Δ := fun a => KD_le_HD Δ (C_mem_KD a)
   obtain ⟨y, hy, hphi⟩ :=
     exists_phi_eq_of_orderTop_pos (sub_mem hoΔ (hC _)) (orderTop_sub_C_pos ho)
@@ -1164,7 +1167,7 @@ def RemovalLemmaPoly (Δ : AddSubgroup ℝ) : Prop :=
     c ∈ phi '' (BD k Δ : Set (HahnSeries ℝ k)) + valRing (BD k Δ)
 
 /-- The inclusion `⊇` of Theorem 9.31.6, for `k` algebraically closed and `Γ₀ ⊆ Δ`. -/
-theorem removal_supset [IsAlgClosed k] {Δ : AddSubgroup ℝ} (hΔ : Gamma0 ≤ Δ) :
+theorem removal_supset [CharP k 2] [IsAlgClosed k] {Δ : AddSubgroup ℝ} (hΔ : Gamma0 ≤ Δ) :
     phi '' (BD k Δ : Set (HahnSeries ℝ k)) + valRing (BD k Δ) ⊆
       phi '' (HD k Δ : Set (HahnSeries ℝ k)) ∩ (BD k Δ : Set (HahnSeries ℝ k)) := by
   rintro _ ⟨_, ⟨b, hb, rfl⟩, o, ⟨ho, ho0⟩, rfl⟩
@@ -1173,7 +1176,7 @@ theorem removal_supset [IsAlgClosed k] {Δ : AddSubgroup ℝ} (hΔ : Gamma0 ≤ 
 
 /-- **Theorem 9.31.6 from Corollary 9.31.3.** The proof of the handbook: by Lemma 9.31.5 with
 `R = 0`, `c = P + o` with `P ∈ K_Δ[Y]` and `ν(o) > 0`. -/
-theorem removalLemma_of_poly [IsAlgClosed k] {Δ : AddSubgroup ℝ} (hΔ : Gamma0 ≤ Δ)
+theorem removalLemma_of_poly [CharP k 2] [IsAlgClosed k] {Δ : AddSubgroup ℝ} (hΔ : Gamma0 ≤ Δ)
     (h : RemovalLemmaPoly k Δ) : RemovalLemma k Δ := by
   refine Set.Subset.antisymm ?_ (removal_supset hΔ)
   rintro _ ⟨⟨x, hx, rfl⟩, hc⟩
@@ -1186,7 +1189,8 @@ theorem removalLemma_of_poly [IsAlgClosed k] {Δ : AddSubgroup ℝ} (hΔ : Gamma
   obtain ⟨_, ⟨b, hb, rfl⟩, o, ⟨ho, ho0⟩, hbo⟩ := h P hP hPphi
   refine ⟨phi b, ⟨b, hb, rfl⟩, o + (phi x - P), ⟨add_mem ho hdB, ?_⟩, ?_⟩
   · exact (le_min ho0 hd0.le).trans min_orderTop_le_orderTop_add
-  · rw [← add_assoc, hbo]
+  · show phi b + (o + (phi x - P)) = phi x
+    rw [← add_assoc, hbo]
     ring
 
 variable (k) in
@@ -1194,7 +1198,7 @@ variable (k) in
 def RemovalLemmaAllOdd : Prop := ∀ Δ : AddSubgroup ℝ, IsOddIndex Δ → RemovalLemma k Δ
 
 /-- Theorem 9.31.6 for every `Δ` of odd index, from Corollary 9.31.3 for every such `Δ`. -/
-theorem removalLemmaAllOdd_of_poly [IsAlgClosed k]
+theorem removalLemmaAllOdd_of_poly [CharP k 2] [IsAlgClosed k]
     (h : ∀ Δ : AddSubgroup ℝ, IsOddIndex Δ → RemovalLemmaPoly k Δ) : RemovalLemmaAllOdd k :=
   fun Δ hΔ => removalLemma_of_poly hΔ.1 (h Δ hΔ)
 
