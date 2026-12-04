@@ -674,6 +674,7 @@ import Singularity.Valuation.T5ExchangeBase
 import Singularity.Valuation.T5Descent
 import Singularity.Valuation.T5CellOne
 import Singularity.Valuation.T5DimThree
+import Singularity.Valuation.T5FrobeniusGrading
 import Singularity.Valuation.T5OneStep
 import Singularity.Valuation.T5SettingS
 import Singularity.Valuation.T5SettingSRoot

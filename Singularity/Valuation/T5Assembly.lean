@@ -226,7 +226,7 @@ def SecondLevelExchangeOneStep (p : ℕ) : Prop :=
 
 /-- **The approximate Frobenius grading** (HR3c of the plan, box H6). In the data of Part T5-R with `λ₁ < ∞`, let `N₁` be the henselization of `k(x, t₁)` in `Ω`. There is `y₀ ≠ 0` such that for each family `c_{a,j}` in `N₁`, indexed by `a ∈ {0, ..., p - 1} ^ m` and `0 ≤ j < p`, each component `c_{a,j}^p x^a t₁^j` of the sum `g = ∑ c_{a,j}^p x^a t₁^j` has `v(c_{a,j}^p x^a t₁^j) · v(y₀) ≤ v(g)`.
 
-The plan marks it hard. -/
+It is proved for each `p` in `Singularity.T5FrobeniusGrading.approximateFrobeniusGrading_holds`, with the witness `y₀ = (e / t₁)^(p - 1)`. -/
 def ApproximateFrobeniusGrading (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
