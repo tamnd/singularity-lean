@@ -616,6 +616,7 @@ import Singularity.Valuation.T9Henselization
 import Singularity.Valuation.T9Subfield
 import Singularity.Valuation.T9Tower
 import Singularity.Valuation.T9Family
+import Singularity.Valuation.T9ApproximationType
 import Singularity.Valuation.OpenCaseRankOne
 import Singularity.Valuation.T4PBasis
 import Singularity.Valuation.T4Assembly
@@ -637,6 +638,7 @@ import Singularity.Valuation.T5ExchangeOfLevels
 import Singularity.Valuation.T5ExchangeBase
 import Singularity.Valuation.T5Descent
 import Singularity.Valuation.T5CellOne
+import Singularity.Valuation.T5DimThree
 import Singularity.Valuation.T5OneStep
 import Singularity.Valuation.T5SettingS
 import Singularity.Valuation.T5SettingSRoot
