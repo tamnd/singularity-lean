@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.2 - 2026-12-04
+
 ### Added
 
 - Prove boxes C2 and C3 of Target T5 and the proof of cell 1 from Target T4 (milestone S13, issue #678, box C1), in `Singularity/Valuation/T5CellOne.lean`. `T5CellOne.not_hasFiniteDistance_of_eq_one` proves that $m = 1$ gives an infinite distance of $t_1$ from $k(x)$ (Lemma 9.2.2 of Part 9 of the handbook). `T5CellOne.hasPropertyM_of_hasFiniteDistance_imp` is the case split on $\lambda_1$: M($F$) follows from the case $\lambda_1 < \infty$ alone. `T5CellOne.hasPropertyM_of_not_hasFiniteDistance_of_completeFirstLevel` proves cell 1 from Target T4. Target T5 is not proved.
