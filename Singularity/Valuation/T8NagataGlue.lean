@@ -182,9 +182,9 @@ theorem exists_lift_admissible {X₁' X₂ X₂' U : Set (Subalgebra k K)}
     rw [centerLocalRing_eq_of_isModel hX₁' hD hC hDV hCV]
     exact (centerLocalRing_mono V le_sup_left).antisymm (centerLocalRing_subset_of_subset
       (sup_subset_centerLocalRing (Fidelity.centerLocalRing_subset V C) (hq V B hB C hC hBV hCV)))
-  | step h hI hprin ih =>
+  | @step X₂'' I h hI hprin ih =>
     obtain ⟨X₁'', hX₁'', hinv⟩ := ih
-    have hUX₂' : ∀ V : ValuationSubring K, HasCenterOn V U → HasCenterOn V _ := by
+    have hUX₂' : ∀ V : ValuationSubring K, HasCenterOn V U → HasCenterOn V X₂'' := by
       rintro V ⟨D, hD, hDV⟩
       obtain ⟨C, hC, hCV, -⟩ := hUX₂ D hD V hDV
       exact h.hasCenterOn_iff.mpr ⟨C, hC, hCV⟩
