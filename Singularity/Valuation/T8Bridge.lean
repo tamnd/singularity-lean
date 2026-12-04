@@ -65,7 +65,7 @@ section Bridge
 
 /-- The theorem of Nagata on compactification (`T8Completion.NagataCompactification`) for each function field of dimension 4 over each algebraically closed field of characteristic `p`.
 
-This is a known theorem ([Nag62], [Con07, Theorem 4.1]), and not a gap in the proof. The project does not prove it in Lean. It is a hypothesis of the theorems below. -/
+This is a known theorem ([Nag62], [Con07, Theorem 4.1]). Box E9n proves it in Lean for models of Zariski, after P. Vojta, arXiv 0706.1907 (`T8BridgeNagataFree.nagataCompactificationFour`). The theorems below take it as a hypothesis, and `T8BridgeNagataFree` gives their forms with no hypothesis of Nagata. -/
 def NagataCompactificationFour (p : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = 4 → NagataCompactification k K
