@@ -625,6 +625,7 @@ import Singularity.Valuation.T3HRSmall
 import Singularity.Valuation.T3DAtMostMCriterion
 import Singularity.Algebra.MacLaneCriterion
 import Singularity.Valuation.T3CompletionSeparable
+import Singularity.Valuation.T3DenseRationalAll
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
