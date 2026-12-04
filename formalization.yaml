@@ -23429,6 +23429,78 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box H2. TameDescentSecondLevel and HenselianRationalAfterBaseChange give Part T5-HR. This is not a proof of Part T5-HR: the two hypotheses are open.'
+    - name: Singularity.T5SecondLevelType.eventually_valuation_sub_eq_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Proposition Q.1. Let c be a pseudo Cauchy sequence in K of transcendental type with a limit. For each alpha algebraic over K, the values v(c n - alpha) are constant from some index on.'
+    - name: Singularity.T5SecondLevelType.isTranscendentalPseudoLimit_inclusion
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Proposition Q.1. Let N be in B, and let B be algebraic over N. A pseudo Cauchy sequence in N of transcendental type is of transcendental type in B.'
+    - name: Singularity.T5SecondLevelType.exists_isTranscendentalPseudoLimit_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Proposition Q.1. In the data of Part T5-R in rank one with t2 of transcendental type over k(x, t1), t2 is the limit of a pseudo Cauchy sequence of transcendental type in each field B that contains N1 and is algebraic over N1.'
+    - name: Singularity.T5SecondLevelType.exists_isTranscendentalPseudoLimit_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Proposition Q.1 and Proposition 9.6.7, part 3 of the handbook. For roots y_i^d = x_i with d > 0, t2 is the limit of a pseudo Cauchy sequence of transcendental type in N1(y).'
+    - name: Singularity.T5SecondLevelType.exists_valuation_sub_lt_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Proposition Q.1. For each a algebraic over N1(y) there is b in N1(y) with v(t2 - b) < v(t2 - a).'
+    - name: Singularity.T5SecondLevelType.isLeast_one_of_natDegree_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Proposition Q.12, part 3. Let 0 < deg f < p. Then the index 1 is the only index where the weight of the Hasse derivatives along a sequence of transcendental type has its least value: M(f) = {1}.'
+    - name: Singularity.T5SecondLevelType.isLeast_one_of_natDegree_lt_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Proposition Q.12, part 3, over N1(y). Let B contain N1 and be algebraic over N1, and let f over B have 0 < deg f < p. Then M(f) = {1}.'
+    - name: Singularity.T5SecondLevelType.exists_eq_pow_of_isMin_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Proposition Q.12, part 2, over N1(y). Over each field B that contains N1 and is algebraic over N1, each index where the weight has its least value is a power of p.'
+    - name: Singularity.T5SecondLevelType.sub_artinSchreier_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Lemma Q.15. Let theta^p - theta = g and q = p^e. Then g - (c''''^p - c'''') = ((theta - c)^p - (theta - c))^q with c'''' = c^q - the sum of g^(p^i) for i < e.'
+    - name: Singularity.T5SecondLevelType.exists_mem_sub_artinSchreier_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Lemma Q.15. With g in B and c^q in B, the element c'''' is in B.'
+    - name: Singularity.T5SecondLevelType.exists_mem_sub_artinSchreier_eq_pow_of_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Corollary Q.15'' in the self contained form of the referee. Let B be henselian, b^q in B and v(((theta - c)^p - (theta - c)) - b) < 1. Then g - (c''''^p - c'''') = b^q for some c'''' in B.'
+    - name: Singularity.T5SecondLevelType.exists_mem_henselTwo_sub_artinSchreier_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Corollary Q.15'' at the second level. With B = N2 and b^q in N1, the Artin-Schreier class of g has the representative b^q in N1.'
+    - name: Singularity.T5SecondLevelType.IsTypeCoordinateOver
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Section 5, repair R3 of the referee. A coordinate T of L over B, together with the algebraic point condition: for each a algebraic over B there is b in B with v(T - b) < v(T - a).'
+    - name: Singularity.T5SecondLevelType.isHenselizationIn_of_isCoordinateOver
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Section 5. For roots y_i^n0 = x_i, a coordinate T of M over h(k(x, s))(y) makes M the henselization of k(y, s, T).'
+    - name: Singularity.T5SecondLevelType.HenselianRationalAfterBaseChangeType
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Section 5, the statement HRAB_t with the repairs R1 to R3 of the referee. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5SecondLevelType.henselianRationalAfterBaseChange_of_type
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Section 5. HRAB_t implies HenselianRationalAfterBaseChange.'
+    - name: Singularity.T5SecondLevelType.tameDescentSecondLevel_of_henselianRationalSecondLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Section 5. Box A4 (HenselianRationalSecondLevel) implies TameDescentSecondLevel. This is not a proof of box H2: box A4 is open.'
+    - name: Singularity.T5SecondLevelType.henselianRationalSecondLevel_of_type
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Section 5. TameDescentSecondLevel and HRAB_t give box A4. This is not a proof of box A4: the two hypotheses are open.'
     - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
       kind: theorem
       status: proved
