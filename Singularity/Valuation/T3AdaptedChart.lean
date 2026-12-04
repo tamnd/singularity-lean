@@ -18,7 +18,7 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 * `Singularity.T3AdaptedChart.span_eq_bot_or_eq_span_monomial`: link L5, part 3, in the chart. Let `q_l` be finite `k`-combinations of monomials `ev(X^a)` with distinct values in each `q_l`, and let `W` contain the differences of the exponents that have a value `≥ 0`. Then the `R`-span of the `q_l` is `0` or `x^δ R` with `δ ∈ ℤ^m`. The proof uses Lemma 7.5.28 (`Singularity.T3ToricChart.exists_sum_eq_mul_unit`).
 * `Singularity.T3AdaptedChart.logModule_eq_span_monomial`: A9.7, part 2, and the link L8. In the chart adapted to `D'`, `J_R(D') = 0` or `J_R(D') = x^δ R`, and in the second case `J_R(x^{-δ} D') = R`.
 * `Singularity.T3AdaptedChart.exists_expansion_div`: Lemma 7.5.18 for the quotients of A9.7. If `f ∈ L_0[y]` has degree `< d_{n+2}`, then `f / ρ_l` is a finite `k`-combination of monomials `ev(X^a)` with distinct values.
-* `Singularity.T3AdaptedChart.exists_adapted_chart`: the chart of A9.7 adapted to `D'` (link L4). From an admissible sequence and a derivation `D'` whose quotients `D'(ρ_l) / ρ_l` are finite sums of box monomials, the chart of `Singularity.T3ToricChartData.exists_isToricChartData` with `W` built from `D'` has `J_R(D) = Λ_D` for each `D`, and `J_R(D') = 0` or `J_R(D') = x^δ R`. `Singularity.T3AdaptedChart.exists_adapted_chart_of_lifts` is the same result when each numerator `D'(ρ_l)` is a polynomial in `L_0[y]` of degree `< d_{n+2}`.
+* `Singularity.T3AdaptedChart.exists_adapted_chart`: the chart of A9.7 adapted to `D'` (link L4). From an admissible sequence and a derivation `D'` whose quotients `D'(ρ_l) / ρ_l` are finite sums of box monomials, the chart of `Singularity.T3ToricChartData.exists_isToricChartData` with `W` built from `D'` has `J_R(D) = Λ_D` for each `D`, and `J_R(D') = 0` or `J_R(D') = x^δ R`. The theorem also gives the cone basis `B` of Lemma 7.5.26, which `Singularity.T3ChartGoodRing.hasFreeValues_chartX_evOf` needs for the values of the parameters. `Singularity.T3AdaptedChart.exists_adapted_chart_of_lifts` is the same result when each numerator `D'(ρ_l)` is a polynomial in `L_0[y]` of degree `< d_{n+2}`.
 * `Singularity.T3AdaptedChart.exists_adapted_chart_principal`: A9.7 and the links L4 to L8 at a level `i` with `d_i > C`. If `D' ≠ 0` raises the `y`-degree of the polynomials of `L_0[y]` by at most `C`, and `y` and the `u_i` form a `p`-basis of `E` over `k`, then the chart adapted to `D'` has `J_R(D) = Λ_D` for each `D`, `J_R(D') = x^δ R` (Lemma A11.5 excludes `0`) and `J_R(x^{-δ} D') = R`.
 
 ## The proof
@@ -385,6 +385,8 @@ theorem exists_adapted_chart {θ : Γ₀ →*₀ NNReal} (hθ : StrictMono θ) (
       (∀ l, v (evOf g (Multiplicative.ofAdd (mexp l)) : E) = ν (Q l ^ idx ν Q l)) ∧
       IsToricChartData v (chartX B (evOf g)) (chartZ B (evOf g)) c
         (algebraMap K[X] E ψ / (evOf g (Multiplicative.ofAdd (mexp (Fin.last n))) : E)) ∧
+      (∃ W : Set (ι ⊕ Fin (n + 1) → ℤ),
+        IsConeBasis (dataWeight θ v g) (relVec (fun l => idx ν Q l) mexp) W B) ∧
       (∀ D : Derivation k E E,
         logModule (chartRing v (toricAlgebra k (chartX B (evOf g)) (chartZ B (evOf g)))) D
             (chartX B (evOf g))
@@ -420,7 +422,7 @@ theorem exists_adapted_chart {θ : Γ₀ →*₀ NNReal} (hθ : StrictMono θ) (
       Finset.mem_product.mpr ⟨Finset.mem_biUnion.mpr ⟨l, Finset.mem_univ _, ha⟩,
         Finset.mem_biUnion.mpr ⟨l', Finset.mem_univ _, hb⟩⟩, rfl⟩, hab⟩))
   have : Nonempty (ι ⊕ Fin (n + 1)) := ⟨Sum.inr 0⟩
-  exact ⟨mexp, c, B, hvM, h, fun D => logModule_eq_logLambda_chart h D g hev hρ _ ht,
+  exact ⟨mexp, c, B, hvM, h, ⟨_, hB⟩, fun D => logModule_eq_logLambda_chart h D g hev hρ _ ht,
     logModule_eq_span_monomial h hB D' g hev hρ _ ht Exp cf hq hinj hWc⟩
 
 /-- **The expansion of a quotient.** Lemma 7.5.18 of Volume 9 (Lemma 3.47.2) for the quotients of A9.7. If `f ∈ L_0[y]` has degree `< d_{n+2}`, then `f / ρ_l` is a finite `k`-combination of monomials `ev(X^a)` with distinct values. Here `f` stands for a numerator `D'(ρ_l)`. -/
@@ -496,6 +498,8 @@ theorem exists_adapted_chart_of_lifts {θ : Γ₀ →*₀ NNReal} (hθ : StrictM
       (∀ l, v (evOf g (Multiplicative.ofAdd (mexp l)) : E) = ν (Q l ^ idx ν Q l)) ∧
       IsToricChartData v (chartX B (evOf g)) (chartZ B (evOf g)) c
         (algebraMap K[X] E ψ / (evOf g (Multiplicative.ofAdd (mexp (Fin.last n))) : E)) ∧
+      (∃ W : Set (ι ⊕ Fin (n + 1) → ℤ),
+        IsConeBasis (dataWeight θ v g) (relVec (fun l => idx ν Q l) mexp) W B) ∧
       (∀ D : Derivation k E E,
         logModule (chartRing v (toricAlgebra k (chartX B (evOf g)) (chartZ B (evOf g)))) D
             (chartX B (evOf g))
@@ -593,6 +597,8 @@ theorem exists_adapted_chart_principal {θ : Γ₀ →*₀ NNReal} (hθ : Strict
       (∀ l, v (evOf g (Multiplicative.ofAdd (mexp l)) : E) = ν (Q l ^ idx ν Q l)) ∧
       IsToricChartData v (chartX B (evOf g)) (chartZ B (evOf g)) c
         (algebraMap K[X] E ψ / (evOf g (Multiplicative.ofAdd (mexp (Fin.last n))) : E)) ∧
+      (∃ W : Set (ι ⊕ Fin (n + 1) → ℤ),
+        IsConeBasis (dataWeight θ v g) (relVec (fun l => idx ν Q l) mexp) W B) ∧
       (∀ D : Derivation k E E,
         logModule (chartRing v (toricAlgebra k (chartX B (evOf g)) (chartZ B (evOf g)))) D
             (chartX B (evOf g))
@@ -639,7 +645,7 @@ theorem exists_adapted_chart_principal {θ : Γ₀ →*₀ NNReal} (hθ : Strict
     calc f'.natDegree ≤ deg ν Q n + C₀ := by omega
       _ < 2 * deg ν Q n := by omega
       _ ≤ idx ν Q n * deg ν Q n := Nat.mul_le_mul_right _ h2
-  obtain ⟨mexp, c, B, hvM, h, hJ, hprin⟩ := exists_adapted_chart_of_lifts hθ hrf hu hv hQ hgu
+  obtain ⟨mexp, c, B, hvM, h, hBc, hJ, hprin⟩ := exists_adapted_chart_of_lifts hθ hrf hu hv hQ hgu
     hgQ hψ hψd hψv L hLspan huL hQL hψL D' hD'
   rcases hprin with h0 | ⟨δ, h1, h2⟩
   · -- link L7 (Lemma A11.5): `Λ_{D'} ≠ 0`
@@ -665,7 +671,7 @@ theorem exists_adapted_chart_principal {θ : Γ₀ →*₀ NNReal} (hθ : Strict
       rw [map_add, C_neg, map_neg, sub_neg_eq_add]
     · rw [← hJ D']
       exact h0
-  · exact ⟨mexp, c, B, δ, hvM, h, hJ, h1, h2⟩
+  · exact ⟨mexp, c, B, δ, hvM, h, hBc, hJ, h1, h2⟩
 
 end Adapted
 

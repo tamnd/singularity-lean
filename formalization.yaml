@@ -15233,7 +15233,7 @@ status:
     - name: Singularity.T3AdaptedChart.exists_adapted_chart
       kind: theorem
       status: proved
-      note: "Research note A9.7 and A11, links L4 and L5. The toric chart of Proposition 7.5.27 of Volume 9 with the set W built from the expansions of the quotients D'(ρ_l)/ρ_l has J_R(D) = Λ_D for each D, and J_R(D') is 0 or x^δ R."
+      note: "Research note A9.7 and A11, links L4 and L5. The toric chart of Proposition 7.5.27 of Volume 9 with the set W built from the expansions of the quotients D'(ρ_l)/ρ_l has J_R(D) = Λ_D for each D, and J_R(D') is 0 or x^δ R. It also gives the cone basis B of Lemma 7.5.26."
     - name: Singularity.T3AdaptedChart.exists_adapted_chart_of_lifts
       kind: theorem
       status: proved
