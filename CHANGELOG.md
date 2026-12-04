@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.11 - 2026-12-04
+
 ### Added
 
 - Build the toric chart of Proposition 7.5.27 of Volume 9 of the handbook (Proposition 3.47.5) from an admissible sequence of key polynomials, for box D6 of the plan for (UP_m) with a value group that is not finitely generated (Target T3, milestone S11, issue #673), in `Singularity/Valuation/T3ToricChartData.lean`. `Singularity.T3ToricChartData.exists_isToricChartData` uses Lemma 7.5.18 for the relations $z_l - c_l \in (t, x)A'$ and Lemma 7.5.26 for the cone basis, and gives the data `IsToricChartData` with $x_j = ev(X^{\beta_j})$, $z_l = ev(X^{r_l})$ and $t = \psi / M_n$. The rank one of the valuation enters as an order embedding of the value group into the positive reals. Lemma 7.5.20 (proved in rank one in `Singularity.T3RFKeyChain.exists_isCaseA_coeff_mem`) enters as the hypothesis that the coefficients of the $Q_j$ and of $\psi$ lie in $L_0$. There is no named hypothesis.
