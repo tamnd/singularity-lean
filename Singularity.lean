@@ -505,6 +505,7 @@ import Singularity.Valuation.T3Hyperplane
 import Singularity.Valuation.T3FiniteExtensionHR
 import Singularity.Valuation.T3BaseChangeHR
 import Singularity.Valuation.T3BaseChangeSplit
+import Singularity.Valuation.T3HRCriterionSplit
 import Singularity.Valuation.T3StepCriterion
 import Singularity.Valuation.T3GoodElementBall
 import Singularity.Valuation.T3StepFiniteGeneration

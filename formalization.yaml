@@ -15994,6 +15994,26 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1, with the named hypotheses TemkinSplitDisc, KnafKuhlmannTrivialBase and PerturbationOfGenerators. There is n_0 such that HR(F_n) and HR(E_n) hold for each n >= n_0."
+    - name: Singularity.T3HRCriterionSplit.IsAdmissible
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook, before Proposition 7.4.25 (Proposition 6.9.14). The family x is nonzero with free values, and F is separable over k(x, t)."
+    - name: Singularity.T3HRCriterionSplit.CondG
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook, before Proposition 7.4.25 (Proposition 6.9.14). The condition (G_n)(x): the closure of F_n is the closure of l(T) with l finite and separable over the closure of K_n and T in the closure of F."
+    - name: Singularity.T3HRCriterionSplit.condG_zero_of_hrWith
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook, statement 1 gives statement 3. It uses fact (F2)."
+    - name: Singularity.T3HRCriterionSplit.hrWith_of_condG
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook, statement 2 gives statement 1, with the named hypotheses KnafKuhlmannTrivialBase and PerturbationOfGenerators."
+    - name: Singularity.T3HRCriterionSplit.hr_tfae
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook. The three statements are equivalent, with the named hypotheses KnafKuhlmannTrivialBase and PerturbationOfGenerators."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
