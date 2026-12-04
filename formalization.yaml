@@ -26309,3 +26309,39 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The comparison of the two constants of the Taylor form of the test: Lambda_2 < Lambda(N) if and only if some j != 1 has q_j + j mu < q_1 + mu.'
+    - name: Singularity.T3GoodRingStep.hasRationalHenselianSubfield_of_isGoodRing
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4 of the handbook, Steps 4 to 8, with Proposition 7.5.34 and Lemma 7.5.7, box D8 of Target T3 (issue #673). A good ring R for a valuation of rank 1 and a derivation D that kills F with J_R(D) = R give HR(F) for a step K/F of degree p."
+    - name: Singularity.T3GoodRingStep.goodRingStepStatement
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4 of the handbook, in the form of box D12 of Target T3 (issue #673). Box D8 proves the statement GoodRingStepStatement p m."
+    - name: Singularity.T3GoodRingStep.caseOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4 of the handbook, Case 1. A derivation E with E(R) in R, E ξ_i in ξ_i R and E t = 1 gives HR(F)."
+    - name: Singularity.T3GoodRingStep.caseTwo
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4 of the handbook, Case 2. A derivation E with E(R) in R, E ξ_i in ξ_i R, E ξ_(i_1) = ξ_(i_1) and E t in the maximal ideal gives HR(F)."
+    - name: Singularity.T3GoodRingStep.isSeparable_and_limit_of_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4 of the handbook, Case 1, Step 6, and Case 2, Steps 7 and 8, in one form. Each element of F is separable over E and a limit of elements of E."
+    - name: Singularity.T3GoodRingStep.hasRationalHenselianSubfield_of_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.7 of the handbook, the direction to HR, by Krasner's lemma."
+    - name: Singularity.T3GoodRingStep.denseSubfield_of_span_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.34 of the handbook, the density part. The parameters of a local ring with residue field k generate a dense subfield for a valuation of rank 1."
+    - name: Singularity.T3GoodRingStep.fg_span_range_apply
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.3 of the handbook, the finiteness hypothesis. For R essentially of finite type over k, the R-span of D(R) is finitely generated."
+    - name: Singularity.T3GoodRingStep.notMem_span_range_sup_sq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4 of the handbook, Case 2, Step 5, the hypothesis. In a noetherian local ring of dimension m + 1 with maximal ideal (t, ξ_1, ..., ξ_m), t is not in (ξ) + m^2."
