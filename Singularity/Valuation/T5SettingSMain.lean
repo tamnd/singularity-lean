@@ -98,7 +98,8 @@ theorem transcendental_of_aeval_eq (P : (adjoin K (Set.range x))[X]) (hP : aeval
 /-- **The polynomial `P(X) - t₁`.** Let `K₀ ≤ E`, let `P` be a polynomial over `K₀`, and let `t₁ ∈ E`. Then the polynomial `P(X) - t₁` over `E` has the value `P(y) - t₁` at each `y ∈ Ω`. -/
 theorem aeval_map_sub_C {K₀ E : IntermediateField K Ω} (h : K₀ ≤ E) (P : K₀[X]) (ht₁ : t₁ ∈ E)
     (y : Ω) : aeval y (P.map (inclusion h).toRingHom - C ⟨t₁, ht₁⟩) = aeval y P - t₁ := by
-  rw [map_sub, T5SettingS.aeval_map_inclusion, aeval_C] <;> rfl
+  rw [map_sub, T5SettingS.aeval_map_inclusion, aeval_C]
+  rfl
 
 end Field
 
