@@ -15194,6 +15194,58 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.3.12 (Theorem 6.8.3) of the handbook, with fact (F6). The named statement HRSmall p r of Target T3 holds if CompletionIsAlgClosed holds."
+    - name: Singularity.T3CompletionRegime.valuation_eval_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), a step. If the coefficients of h have value at most e, the degree of h is at most n, M >= 1 and v(z) <= M, then v(h(z)) <= e M^n. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.valuation_le_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), a step. A root of a monic polynomial with coefficients of value at most M, with M >= 1, has value at most M. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.exists_mem_roots_pow_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), a step. For a monic split polynomial G of degree n > 0 and each x, some root a of G has v(x - a)^n <= v(G(x)). No named hypotheses."
+    - name: Singularity.T3CompletionRegime.valuation_eval_le_of_mem_roots
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), a step. For a monic split polynomial G of degree n, a root a of G and v(x - b) <= M for each root b, with M >= 1, v(G(x)) <= v(x - a) M^n. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.exists_monic_splits_near
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), a step. A monic polynomial over the completion of an algebraically closed field L is near a monic polynomial of the same degree with coefficients in L, which splits. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.isAlgClosed_completion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), the part on completions, quoted from [Kuh-book]. The completion of an algebraically closed field with a valuation of rank one with values in NNReal is algebraically closed. The proof is a root approximation and does not use the characteristic. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.completionIsAlgClosed
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), the part on completions. The named statement Singularity.T3HRSmall.CompletionIsAlgClosed holds. This is the content of box B6e of issue #673. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.exists_valuation_lt_of_lt_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, a step. For a ring map f that keeps the order of the values and each e > 0, some z != 0 has v(z) < e and v(f z) < e. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.isUniformInducing_of_lt_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, a step. A ring map between valued fields of rank one that keeps the order of the values is a uniform embedding. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.pDegree_completion_of_isAnalyticCompletion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3 (Lemma 6.1.3) of the handbook, the case d = r + 1. If IsAnalyticCompletion p r V holds, then the completion of K has p-degree p^(r+1). No named hypotheses."
+    - name: Singularity.T3CompletionRegime.isAnalyticCompletion_of_pDegree_completion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3 (Lemma 6.1.3) of the handbook, the case d = r + 1. If the completion of K has p-degree p^(r+1), then it is a witness of IsAnalyticCompletion p r V. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.isAnalyticCompletion_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3 (Lemma 6.1.3) of the handbook, the case d = r + 1. IsAnalyticCompletion p r V holds if and only if the completion of K has p-degree p^(r+1). No named hypotheses."
+    - name: Singularity.T3CompletionRegime.pDegree_closure_of_isAnalyticCompletion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3 (Lemma 6.1.3) of the handbook, the case d = r + 1, for the closure. If IsAnalyticCompletion p r V holds and phi maps K into a complete field Omega and keeps the values, then the closure of phi(K) in Omega has p-degree p^(r+1). No named hypotheses."
     - name: Singularity.T3IndexChain.relfinrank_closure_insert_eq
       kind: theorem
       status: proved
