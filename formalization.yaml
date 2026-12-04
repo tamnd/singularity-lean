@@ -15074,6 +15074,30 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Section 6.11 of the handbook, the statement (UP_m), from Part I of Theorem A11.1 of the research notes and Proposition 6.12.1, part 2, for a finitely generated value group."
+    - name: Singularity.T3StepFieldOver.stepFieldOver
+      kind: definition
+      status: proved
+      note: "Research notes A11, link L2: the field E_0 = K^p(c_1, ..., c_m) as an intermediate field over k, for Theorem 6.7.4 of Volume 9 of the handbook."
+    - name: Singularity.T3StepFieldOver.finrank_stepFieldOver
+      kind: theorem
+      status: proved
+      note: "The degree [K : E_0] is the same over k and over k K^p, for Lemma 6.7.1 of Volume 9 of the handbook."
+    - name: Singularity.T3StepFieldOver.isPStep_stepFieldOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.1 and Theorem 6.7.4 of the handbook: K^p is in E_0 and [K : E_0] = p, with E_0 a field over k."
+    - name: Singularity.T3StepFieldOver.apply_eq_zero_of_mem_stepFieldOver
+      kind: theorem
+      status: proved
+      note: "Research notes A11, link L2: a derivation that kills c kills E_0."
+    - name: Singularity.T3StepFieldOver.minorDerivation_apply_eq_zero_of_mem
+      kind: theorem
+      status: proved
+      note: "Research notes A11, link L2: the minor derivation kills E_0, for Theorem 6.7.4 of Volume 9 of the handbook."
+    - name: Singularity.T3StepFieldOver.smul_apply_eq_zero_of_mem
+      kind: theorem
+      status: proved
+      note: "Research notes A11, link L8: each multiple of a derivation that kills F kills F."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved
