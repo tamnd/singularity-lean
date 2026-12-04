@@ -510,6 +510,7 @@ import Singularity.Valuation.T3MinorDerivation
 import Singularity.Valuation.T3PolynomialLine
 import Singularity.Valuation.T3StepKernelRing
 import Singularity.Valuation.T3RFChain
+import Singularity.Valuation.T3KeyPolynomials
 import Singularity.Scheme.PatchingChains
 import Singularity.Valuation.T1MonomialChart
 import Singularity.Valuation.T1EtaleLift
