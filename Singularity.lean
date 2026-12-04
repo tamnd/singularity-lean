@@ -687,6 +687,7 @@ import Singularity.Valuation.T8NagataIdealOps
 import Singularity.Valuation.T8NagataClosed
 import Singularity.Valuation.T8NagataGeneric
 import Singularity.Valuation.T8NagataTwist
+import Singularity.Valuation.T8NagataPieces
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction

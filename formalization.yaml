@@ -22589,3 +22589,39 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box E9n, file L6 (Vojta, arXiv 0706.1907). Off the zero locus of J, the twisted ideal and insert 1 S generate the same ideal at the center.'
+    - name: Singularity.T8Nagata.centerSpecializes_self
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L12 (Vojta, arXiv 0706.1907). The center of a valuation on a model is a specialization of itself.'
+    - name: Singularity.T8Nagata.CenterSpecializes.trans
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L12 (Vojta, arXiv 0706.1907). The specialization of centers on a model is transitive.'
+    - name: Singularity.T8Nagata.CenterSpecializes.of_modelDominates
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L12 (Vojta, arXiv 0706.1907). A domination maps a specialization of centers to a specialization of centers.'
+    - name: Singularity.T8Nagata.subset_centerLocalRing_join
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L12 (Vojta, arXiv 0706.1907). The join of Y and X and a chart A of X are separated.'
+    - name: Singularity.T8Nagata.badLocus_join_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L12 (Vojta, arXiv 0706.1907). The bad locus of A on the join of Y and X is the part of the bad locus of A on X with a center on Y.'
+    - name: Singularity.T8Nagata.exists_generic_isInClosure_badLocus
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L12 (Vojta, arXiv 0706.1907). The closure in Y of the bad locus of a chart A of X is the closure of the centers of finitely many valuations that are not K.'
+    - name: Singularity.T8Nagata.exists_complementModel_isInClosure_badLocus
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L12 (Vojta, arXiv 0706.1907). The complement in Y of the closure of the bad locus of a chart A of X is an open submodel of Y.'
+    - name: Singularity.T8Nagata.quasiDominates_complementModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L12 (Vojta, arXiv 0706.1907). If Spec A is open in Y, then X quasi-dominates the complement in Y of the closure of the bad locus of A.'
+    - name: Singularity.T8Nagata.exists_piece
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L12 (Vojta, arXiv 0706.1907). The piece M_A of the proof of Theorem 4.1: X together with the complement in Y of the closure of the bad locus of A is a model that contains X.'
