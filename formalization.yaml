@@ -15730,6 +15730,42 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.18, Step 6 (Proposition 6.9.8), with Lemma 3.52.1, part 4, of the handbook. If E_1 <= E_2, E_2 is separable over E_1 and E_2 lies in the closure of E_1, then E_2 <= h(E_1) and h(E_2) = h(E_1)."
+    - name: Singularity.T3Hyperplane.relfinrank_towerField_one
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18, Step 3 (Proposition 6.9.8), with fact (F3) and Lemma 6.2.2, of the handbook. If M' is separable over k(u) with t, then the field N = M'^p(u) has [M' : N] = p."
+    - name: Singularity.T3Hyperplane.not_mem_towerField_one
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18, Step 3 (Proposition 6.9.8), of the handbook. If M' is separable over k(u) with t, then t is not in N = M'^p(u)."
+    - name: Singularity.T3Hyperplane.not_mem_add_pow_mul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18, Step 3 (Proposition 6.9.8), of the handbook. If T'_0 is in N, q is not in N and a is not 0, then T'_0 + a^(pe) q is not in N."
+    - name: Singularity.T3Hyperplane.closure_insert_eq_top
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18, Step 4 (Proposition 6.9.8), of the handbook. If T' is not in N = M'^p(u), then N(T') = M'."
+    - name: Singularity.T3Hyperplane.closure_pthPowers_union_eq_top
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18, Step 4 (Proposition 6.9.8), of the handbook. If T' is not in N = M'^p(u), then M' = M'^p(u, T')."
+    - name: Singularity.T3Hyperplane.isPBasis_of_not_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18, Step 4 (Proposition 6.9.8), with Lemma 7.3.9, Step 1, of the handbook. If T' is not in N = M'^p(u), then (u, T') is a p-basis of M'."
+    - name: Singularity.T3Hyperplane.isSeparatingWith_of_not_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18, Step 4 (Proposition 6.9.8), with Lemma 3.55.5, part 2, of the handbook. If M' is finitely generated over k and T' is not in N = M'^p(u), then M' is separable over k(u) with T'."
+    - name: Singularity.T3Hyperplane.isSeparable_map
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18, Step 4 (Proposition 6.9.8), of the handbook, a transfer step. If a is separable over R, then the image of a in Omega is separable over the image of R."
+    - name: Singularity.T3Hyperplane.exists_isSeparable_adjoin
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18, Steps 3 and 4 (Proposition 6.9.8), of the handbook. For a finitely generated intermediate field M' of Omega over k that is separable over k(u) with t, one of T'_0 and T'_0 + a^(pe) t is an element T' such that (u, T') is algebraically independent over k and M' is separable over k(u, T')."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
