@@ -261,6 +261,7 @@ import Singularity.Fidelity.LocalUniformization
 import Singularity.Fidelity.Fundamental
 import Singularity.Fidelity.Principalization
 import Singularity.Scheme.Embedded
+import Singularity.Scheme.BlowupSequence
 import Singularity.Valuation.Abhyankar
 import Singularity.Valuation.ZariskiRiemann
 import Singularity.Valuation.SchemeCenter
