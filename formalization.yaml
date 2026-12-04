@@ -22981,3 +22981,79 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box E9n, file L8 (Vojta, arXiv 0706.1907). Vojta, Lemma 1.7. A blowup of X along an ideal sheaf that is principal on the open submodel separates the closure of a closed set of the submodel from a second model that it does not meet on the submodel.'
+    - name: Singularity.T8KernelTwoTrivial.isRegularLocalRing_valuationCenter_top
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). The center of the trivial valuation on a chart is the zero ideal, and its local ring is a field, thus a regular local ring.'
+    - name: Singularity.T8KernelTwoTrivial.exists_finset_regularLocus
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). On a chart C of a complete normal model, finitely many nonzero elements s of C give the regular locus: the center of V is regular if and only if V contains the inverse of one of them. No perfect field is necessary.'
+    - name: Singularity.T8KernelTwoTrivial.exists_regularLocusModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). The regular locus of a complete normal model W is an open submodel U of W. U is a regular model, and each valuation with a regular center on W has a center on U. No perfect field is necessary.'
+    - name: Singularity.T8KernelTwoTrivial.isDefinedAt_self
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). Each valuation is defined at the pair (W, W).'
+    - name: Singularity.T8KernelTwoTrivial.not_isInFundamentalClosure_self
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). No valuation is in the fundamental closure of the pair (W, W).'
+    - name: Singularity.T8KernelTwoTrivial.isCutkoskyData_self
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). The trivial pair V2 = V3 = W is Cutkosky data when W is complete, normal, dominates V0 and V1, and keeps their regular centers.'
+    - name: Singularity.T8KernelTwoTrivial.weakPatchingCondition_self
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). The trivial pair V2 = V3 = W satisfies the weak patching condition (A^w) when W keeps the regular centers of V0.'
+    - name: Singularity.T8KernelTwoTrivial.FundamentalPairProj
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). Fund_4 in the projective form: FundamentalPair with a projective normal model W.'
+    - name: Singularity.T8KernelTwoTrivial.RegularProjectiveChow
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). Each complete normal model X is dominated by a projective normal model Y such that each valuation with a regular center on X has a regular center on Y.'
+    - name: Singularity.T8KernelTwoTrivial.fundamentalPair_of_fundamentalPairProj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). The projective form of Fund_4 gives Fund_4.'
+    - name: Singularity.T8KernelTwoTrivial.kernelTwo_of_fundamentalPair
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). Fund_4 gives K2 with the trivial pair V2 = V3 = W.'
+    - name: Singularity.T8KernelTwoTrivial.kernelTwoProj_of_fundamentalPairProj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). The projective form of Fund_4 gives K2 in the projective form with the trivial pair.'
+    - name: Singularity.T8KernelTwoTrivial.kernelTwo_iff_fundamentalPair
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). Under Step 5 (RemovalStep), K2 is equivalent to Fund_4.'
+    - name: Singularity.T8KernelTwoTrivial.regularProjectiveChow_of_kernelTwoProj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). K2 in the projective form gives RegularProjectiveChow.'
+    - name: Singularity.T8KernelTwoTrivial.fundamentalPairProj_of_fundamentalPair
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). Fund_4 and RegularProjectiveChow give the projective form of Fund_4.'
+    - name: Singularity.T8KernelTwoTrivial.kernelTwoProj_iff_fundamentalPairProj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). Under Step 5 in the projective form (RemovalStepProj), K2 in the projective form is equivalent to the projective form of Fund_4.'
+    - name: Singularity.T8KernelTwoTrivial.kernelTwoProj_iff_fundamentalPair_and_regularProjectiveChow
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). Under RemovalStepProj, K2 in the projective form is equivalent to Fund_4 together with RegularProjectiveChow.'
+    - name: Singularity.T8KernelTwoTrivial.RegularProjectiveChowFour
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). RegChow_4: RegularProjectiveChow for each function field of dimension 4 over an algebraically closed field of characteristic p. As far as known, it is open in characteristic p. No theorem on the T8 route takes it as a hypothesis. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.T8KernelTwoTrivial.regularProjectiveChowFour_of_kernelTwoFourProj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). KernelTwoFourProj p gives RegChow_4 for p. The axioms are propext, Classical.choice and Quot.sound.'
