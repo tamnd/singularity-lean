@@ -25941,6 +25941,62 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Lemma P4.15, part 2 (b), the distance formula nu(x - zeta) = min(nu(x), nu(zeta)) for x in H, when p nu(zeta) = nu(z) is not in p nu(H).'
+    - name: Singularity.T5FrameNormalization.classValSet
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question, with the repairs of its referee report. The values nu(e) of the elements e of the class [A] = A + P(L). The supremum s_A of the class is its least upper bound.'
+    - name: Singularity.T5FrameNormalization.IsImmediate
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question. The fact (Imm) for an immediate extension L/B: each e in L that is not in B has nu(e) < nu(e - b) for some b in B. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5FrameNormalization.minWeight_add_artinSchreier_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question. The dominant core: if w_1(F) = mu_F < 0, then mu_P <= mu_F for each P = F + P(G).'
+    - name: Singularity.T5FrameNormalization.isLUB_frameSup_of_weight_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question. Proposition P4.2, part 3, for a representative with the dominant index 1: in a frame, if f in B[X] has w_1(f) = mu_f < 0, then D_B(f(W)) = mu_f, and it is attained at f(W).'
+    - name: Singularity.T5FrameNormalization.isLUB_classValSet
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question, with the repairs of its referee report. Proposition P5.7: for a normalization (c0, f1) of the class [A] in the frame (h(K0), N1, t1), s_A = mu_A, and dist(zeta, N1) = dist(zeta, h(K0)). This answers Question 9.28.43 of the handbook. Lemma 9.28.42, part 1, and Lemma 9.28.1, part 3, are named hypotheses.'
+    - name: Singularity.T5FrameNormalization.minWeight_eq_of_normalizations
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question. Proposition P5.7, the independence: two normalizations of the same class give the same number mu_A.'
+    - name: Singularity.T5FrameNormalization.val_lt_and_isLUB_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question, with the repairs of its referee report. Proposition P5.8: if (R'') of Proposition 9.28.47 of the handbook fails, then each e in [Y] is not in B2 and has nu(e) < dist(e, B2) <= mu_A. The fact (Imm) for N2/B2 is a named hypothesis.'
+    - name: Singularity.T5FrameNormalization.not_exists_val_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question. Proposition P5.8: if (R'') fails, then no element of [Y] has the value mu_A.'
+    - name: Singularity.T5FrameNormalization.resR_empty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question. Propositions P5.7 and P5.8: if (R'') fails, then each element of [Y] has a value less than s_A, so the case (Res-r) of Proposition 9.28.47 of the handbook is empty, and s_Y = s_A or s_Y < s_A.'
+    - name: Singularity.T5FrameNormalization.not_value_of_attained
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question. Theorem P5.4, part 0: if dist(eta, B) = delta is finite and attained, then delta is not a value of B, and p delta is a value of B that is not in p Gamma. The residue condition on the elements algebraic over B is a named hypothesis.'
+    - name: Singularity.T5FrameNormalization.frameSup_of_le_of_attained
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question, with the repairs of its referee report. Theorem P5.4, part 2: if delta is attained at b0, tau = p(delta + lambda) < 0 and tau <= kappa, then D_B(g) = tau, attained at F_b0(W), with mu(F_b0) = tau and p in M(F_b0). The exclusion of a t-coordinate is not formalized.'
+    - name: Singularity.T5FrameNormalization.frameSup_eq_min_of_attained
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question. Theorem P5.4: if delta is attained and tau < 0, then D_B(g) = min(kappa, tau), and it is attained.'
+    - name: Singularity.T5FrameNormalization.exists_dominant_of_nonneg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question. Lemma P5.4a, part 1: if tau >= 0 and kappa < 0, then [g] contains F_b(W) with M(F_b) = {1} and mu(F_b) = kappa.'
+    - name: Singularity.T5FrameNormalization.meets_of_pos
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question. Lemma P5.4a, part 2: if tau > 0 and kappa > 0, then [g] meets B. Hensel for the Artin-Schreier map on L is a named hypothesis.'
     - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
       kind: theorem
       status: proved
