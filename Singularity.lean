@@ -679,6 +679,7 @@ import Singularity.Valuation.T8RemovalModel
 import Singularity.Valuation.T8NagataQdom
 import Singularity.Valuation.T8NagataBlowup
 import Singularity.Valuation.T8NagataIdealOps
+import Singularity.Valuation.T8NagataClosed
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction
