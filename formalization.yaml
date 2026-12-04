@@ -21557,3 +21557,83 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7. Volume IX, Theorem 11.8.7 of the handbook: given RationalM, the form M of Target T7 is equivalent to the statement in case D. Conditional on the open statement RationalM.'
+    - name: Singularity.T8Nagata.div_mem_centerLocalRing
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). An element of the local ring at the center that is a unit of V is a unit of the local ring.'
+    - name: Singularity.T8Nagata.exists_div_mem_of_finset
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). A finite set with a nonzero element has a nonzero element g of the largest value, so s/g is in V for each s of the set.'
+    - name: Singularity.T8Nagata.spanAt
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). The ideal that a finite set generates in the local ring of a chart at the center of a valuation, as a subset of K.'
+    - name: Singularity.T8Nagata.mem_spanAt_of_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). Each element of a finite set is in the ideal that the set generates.'
+    - name: Singularity.T8Nagata.div_mem_centerLocalRing_of_mem_spanAt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). If s/g is in the local ring of D for each generator s, then x/g is in it for each x of the ideal.'
+    - name: Singularity.T8Nagata.IsIdealSheaf
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). An ideal sheaf on a model of Zariski, given by finite sets of generators chart by chart that agree at the local rings. It can be fractional.'
+    - name: Singularity.T8Nagata.isIdealSheaf_const
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). A constant finite set with a nonzero element is an ideal sheaf on each model.'
+    - name: Singularity.T8Nagata.blowupModel
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). The blowup of a model along an ideal sheaf: the charts C joined with k[h/g : h in I C], for g in I C not zero.'
+    - name: Singularity.T8Nagata.mem_blowupModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). The charts of the blowup.'
+    - name: Singularity.T8Nagata.exists_le_of_mem_blowupModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). Each chart of the blowup contains a chart of the model.'
+    - name: Singularity.T8Nagata.extendModel_eq_blowupModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). The model extendModel X R is the blowup of X along the constant ideal sheaf R.'
+    - name: Singularity.T8Nagata.isPrincipalAtCenter_sup_projectiveChart
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). The ideal is principal on each chart of the blowup (the exceptional divisor).'
+    - name: Singularity.T8Nagata.isModel_blowupModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). The blowup of a model along an ideal sheaf is a model. The proof of separatedness uses that the ideal sheaf agrees at the local rings.'
+    - name: Singularity.T8Nagata.isProperBirational_blowupModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). The blowup of a model along an ideal sheaf is proper and birational over the model.'
+    - name: Singularity.T8Nagata.hasCenterOn_blowupModel_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). A valuation has a center on the blowup if and only if it has a center on the model.'
+    - name: Singularity.T8Nagata.centerLocalRing_blowupModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). The local ring of the blowup at the center of V, for a generator of minimal value.'
+    - name: Singularity.T8Nagata.centerLocalRing_blowupModel_eq_of_min
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). The local ring of the blowup at the center of V does not depend on the choice of the generator of minimal value.'
+    - name: Singularity.T8Nagata.hasLocalRingsIn_blowupModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). If the ideal sheaf is principal at the centers of the valuations with a center on U, then the blowup does not change U.'
+    - name: Singularity.T8Nagata.modelDominates_blowupModel_projModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). Vojta, Lemma 2.3: the blowup along a finite set S dominates the projective closure of Spec k[S].'
+    - name: Singularity.T8Nagata.isPrincipalAtCenter_insert_one
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). Vojta, Lemma 2.3: the ideal that insert 1 T generates is principal, with the generator 1, where the elements of T are regular.'
