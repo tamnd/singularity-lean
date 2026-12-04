@@ -42,7 +42,7 @@ There is nothing to prove. The file gives the statements. The proofs that use th
 * The handbook, Volume 9, Section 6.9: Theorems 6.9.2 and 6.9.4, Proposition 6.9.5 and Lemma 6.9.7.
 * The handbook, Volume 9, Section 3.52: Definition 3.52.3, Lemma 3.52.4 and Theorem 3.52.6.
 * [Tem13] M. Temkin, Inseparable local uniformization, J. Algebra 373 (2013), 65-119, Theorem 3.2.6 (arXiv:0804.1554, p. 42).
-* The handbook, Volume 9, Section 5.11 (Theorem 5.11.8) and Section 5.12 (Theorem 5.12.3 and Corollary 5.12.4).
+* The handbook, Volume 9, Section 5.11 (Theorem 5.11.9) and Section 5.12 (Theorem 5.12.3 and Corollary 5.12.4).
 * [Kuh10] F.-V. Kuhlmann, Elimination of ramification I: the generalized stability theorem, Trans. Amer. Math. Soc. 362 (2010), Theorem 1.1.
 * [KK05] H. Knaf and F.-V. Kuhlmann, Abhyankar places admit local uniformization in any characteristic, Ann. Sci. École Norm. Sup. (4) 38 (2005), 833-846, Theorem 3.4.
 -/
@@ -131,13 +131,13 @@ def KnafKuhlmannTrivialBase : Prop :=
         HasFreeValues W x ∧
         ∀ a ∈ F, a ∈ henselization W.valuation (adjoin k (Set.range x))
 
-/-- **The henselization of an Abhyankar base is defectless** (Volume 9, Corollary 5.12.4, part 1, of the handbook, with Theorem 5.11.8 and Theorem 5.12.3, and [Kuh10, Theorem 1.1] in the Abhyankar case).
+/-- **The henselization of an Abhyankar base is defectless** (Volume 9, Corollary 5.12.4, part 1, of the handbook, with Theorem 5.11.9 and Theorem 5.12.3, and [Kuh10, Theorem 1.1] in the Abhyankar case).
 
 Let `k` be algebraically closed, and let `Ω` be algebraically closed with a valuation ring `W` that is trivial on `k` and has the residue field `k`. Let `z_1, ..., z_m ∈ Ω` be nonzero with values that are linearly independent over `ℤ` (`HasFreeValues`). Then the henselization `B = h_Ω(k(z))` is defectless: each field `E` with `B ⊆ E ⊆ Ω` and `E` finite over `B` has `[E : B] = (Γ_E : Γ_B) [κ_E : κ_B]` (`Singularity.UnionLevels.IsDefectlessIn`).
 
-The field `k(z)` is a valued function field over `k` without transcendence defect: its transcendence degree is `m`, the rational rank of its value group is `m`, and its residue field is `k`. The trivially valued field `k` is defectless. So [Kuh10, Theorem 1.1] says that `k(z)` is a defectless field, and then its henselization is defectless. The values of `z` are free, so `z` is algebraically independent over `k` (`Singularity.algebraicIndependent_of_valuation_laurentMonomial`). For a valuation of rank one and `k` of characteristic `p > 0` this is Corollary 5.12.4, part 1, which the handbook proves without [Kuh10] from Theorem 5.11.8. In characteristic `0` the residue field has characteristic `0`, and each valued field of residue characteristic `0` is defectless.
+The field `k(z)` is a valued function field over `k` without transcendence defect: its transcendence degree is `m`, the rational rank of its value group is `m`, and its residue field is `k`. The trivially valued field `k` is defectless. So [Kuh10, Theorem 1.1] says that `k(z)` is a defectless field, and then its henselization is defectless. The values of `z` are free, so `z` is algebraically independent over `k` (`Singularity.algebraicIndependent_of_valuation_laurentMonomial`). For a valuation of rank one and `k` of characteristic `p > 0` this is Corollary 5.12.4, part 1, which the handbook proves without [Kuh10] from Theorem 5.11.9. In characteristic `0` the residue field has characteristic `0`, and each valued field of residue characteristic `0` is defectless.
 
-Box L1 of issue #673 uses the same statement for the limit step of `LimitStepFacts`.
+Box L1 of issue #673 uses the same statement for the limit step of `LimitStepFacts` (`Singularity.T3LimitStepRF.henselizationDefect_eq_one_of_abhyankarDefectless`).
 
 Status of the source: quoted from [Kuh10, Theorem 1.1]. The handbook has a second proof for rank one in Sections 5.11 and 5.12, which only the writer has read. It is not proved in Lean. -/
 def AbhyankarDefectless : Prop :=

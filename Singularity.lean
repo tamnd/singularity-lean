@@ -547,6 +547,7 @@ import Singularity.Valuation.T3RFChain
 import Singularity.Valuation.T3KeyPolynomials
 import Singularity.Valuation.T3RFKeyChain
 import Singularity.Valuation.T3RationalMProof
+import Singularity.Valuation.T3LimitStepRF
 import Singularity.Valuation.T3PolynomialLineTransport
 import Singularity.Valuation.T3PowerSeriesLine
 import Singularity.Valuation.T3LineIdeal

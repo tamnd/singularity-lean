@@ -28,7 +28,7 @@ Let `E = k(x, t)` with `K/E` finite, as in `RationalM`. The data `IsT2Data` give
 
 ## The scope of the result
 
-* The named hypothesis `LimitStepFactsRF` is the quoted input of Lemma 7.5.21: [Nar21, Proposition 3.5], Theorem 7.5.13 ([NN, Section 7]) and the theorem of Kuhlmann [Kuh10, Theorem 1.1] (Theorem 7.5.11). It is not proved here. It does not mention the property M.
+* The named hypothesis `LimitStepFactsRF` is the quoted input of Lemma 7.5.21: [Nar21, Proposition 3.5], Theorem 7.5.13 ([NN, Section 7]) and the theorem of Kuhlmann [Kuh10, Theorem 1.1] (Theorem 7.5.11). It is not proved here. It does not mention the property M. `Singularity.T3LimitStepRF.limitStepFactsRF_of_defectless` proves it by Lemma 7.5.45, with a defectless henselization (Corollary 5.12.4, part 1) as the only named hypothesis.
 * The proof does not use the premise `p.Prime` of `RationalM`, and it does not use the characteristic of `k`.
 * `#print axioms rationalM_of_limitStepFactsRF` shows only `propext`, `Classical.choice` and `Quot.sound`.
 
