@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove link L1 of box D12 of the plan for (UP_m) with a value group that is not finitely generated (Target T3, milestone S11, issue #673) from the data of `NonFGStepDownAbsStatement`, in `Singularity/Valuation/T3NonFGLineInput.lean`. `T3NonFGLineInput.completeSpace_of_isRationalCompleteField` gives `CompleteSpace` from the sequential completeness of a rational complete field, and `T3NonFGLineInput.isPBasisFamily_of_isAnalyticRegime` shows that in the analytic regime a rational coordinate system is a $p$-basis. `T3NonFGLineInput.exists_polynomial_line_of_nonFGStepDownAbs` gives a rational coordinate system $\zeta$ that is a $p$-basis and the output `IsPolynomialLine` of link L1 for $\zeta$ and $E$. The results use no named hypothesis.
+
 ## 0.9.17 - 2026-12-05
 
 ### Added
