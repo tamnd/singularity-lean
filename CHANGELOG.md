@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove Krasner's lemma (Section 3.45, fact (c)) of Volume 9 of the handbook in the form of Step 1 of Proposition 7.4.18 (Proposition 6.9.8), for box B8 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3Krasner.lean`. `Singularity.T3Krasner.mem_adjoin_of_isHenselianIn` gives `α ∈ H(β)` over a henselian subfield `H` when `α` is separable and `β` is closer to `α` than each other conjugate, `adjoin_eq_adjoin_of_isHenselianIn` gives `H(α) = H(β)` when the degree of `β` is at most the degree of `α`, and `mem_adjoin_of_isClosed` and `adjoin_eq_adjoin_of_isClosed` give the same over a closed subfield by fact (F2).
 - Prove fact (F2) of Section 7.2 of Volume 9 of the handbook (Section 6.8), a complete field of rank one is henselian, in the form of the henselization, for box B8 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3HenselComplete.lean`. `Singularity.T3HenselComplete.isHenselianIn_iff_henselianLocalRing` shows that equal values of conjugates over a subfield is the same as a henselian valuation ring, `henselianLocalRing_of_isClosed` and `isHenselianIn_of_isClosed` give fact (F2) for a closed subfield of a complete algebraically closed field, and `henselization_le_of_isClosed` gives Lemma 3.52.1, part 1, for a closed field.
 
 ## 0.9.5 - 2026-12-04
