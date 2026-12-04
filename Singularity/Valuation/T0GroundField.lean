@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Valuation.T0Assembly
 import Singularity.Valuation.T0DefectOne
 import Singularity.Valuation.T6AbhyankarCell
+import Singularity.Valuation.T6Proof
 import Singularity.Valuation.T6RankReduction
 
 /-!
@@ -14,13 +15,13 @@ This file is Level 3 of the Lean work on Target T0 (milestone S17, issue #702), 
 
 Box B5 passes from the cells over the algebraically closed fields to the cells over each field of characteristic `p`. The change of the ground field is kernel G, the statement `Singularity.LocalUniformizationOfAlgClosedFour` of Target T6 (milestone #687, item C3). It is open. The cells over the algebraically closed fields, with the reduction to rank 1 over them, give local uniformization in dimension 4 over the algebraically closed fields (`Singularity.localUniformizationAlgClosedInDim_of_cells`). Kernel G then gives it over each field, and so it gives each cell over each field.
 
-The reduction to rank 1 is not a hypothesis. Over a fixed field `k` of characteristic `p` in transcendence degree 4 (`Singularity.RankOneReductionOverField k 4`, arrow (a) of Target T6), it follows from the cited theorems in transcendence degree 2 and 3 and Proposition 3.43.8 of Volume 9 of the handbook, proved on main (`Singularity.T6RankReduction.hasLocalUniformization_of_ringKrullDim_eq_one_imp`). This is `rankOneReductionOverField_four`.
+The reduction to rank 1 is not a hypothesis. Over a fixed field `k` of characteristic `p` in transcendence degree 4 (`Singularity.RankOneReductionOverField k 4`, arrow (a) of Target T6), it follows from the cited theorems in transcendence degree 2 and 3 and Proposition 3.43.8 of Volume 9 of the handbook, proved on main (`Singularity.T6RankReduction.hasLocalUniformization_of_ringKrullDim_eq_one_imp`). This is `Singularity.T6Proof.rankOneReductionOverField_four` (box A7 of Target T6).
 
 ## The sharp kernels
 
 The structure `T0KernelsFourSharp` has the hypotheses of `Singularity.T0Statements.T0KernelsFour` with the parts that are proved on main taken out.
 
-* The reduction to rank 1 is not a field (`rankOneReductionOverField_four`).
+* The reduction to rank 1 is not a field (`Singularity.T6Proof.rankOneReductionOverField_four`).
 * The cell `(4, 0)` is not a field. Over the algebraically closed fields it is proved on main (`Singularity.localUniformizationCellAlgClosed_abhyankar_holds`), and kernel G gives it over each field.
 * The field for the cell `(3, 1)` is Target T3 only (`Singularity.LocalUniformizationWildCorankOne p 3`). The part with a finitely generated value group is Target T1, and the tame part is Target T2. Both are proved on main (`Singularity/Valuation/T0DefectOne.lean`). Target T3 is a part of kernel K2, and for a prime `p` it is equal to kernel K2 (`Singularity.T0DefectOne.localUniformizationDefectOneNotFinitelyGenerated_iff_wild`).
 * The fields for the cells `(2, 2)` and `(1, 3)` are over the algebraically closed fields only.
@@ -30,7 +31,6 @@ The structure holds if and only if `T0KernelsFour` holds (`t0KernelsFourSharp_if
 
 ## Main results
 
-* `rankOneReductionOverField_four`: arrow (a) of Target T6 over each field of characteristic `p` in transcendence degree 4, from the cited theorems in transcendence degree 2 and 3.
 * `localUniformizationCellAlgClosed_four_of_kernels`: Target T3 and the cells `(2, 2)` and `(1, 3)` over the algebraically closed fields give each cell `(r, 4 - r)` with `1 ≤ r` over them.
 * `localUniformizationAlgClosedInDim_four_of_kernels`: with the cited theorems in transcendence degree 2 and 3, they give local uniformization in dimension 4 over the algebraically closed fields.
 * `localUniformizationCell_of_algClosedInDim_of_ground`, `localUniformizationCell_four_of_kernels`: each cell over each field from kernel G (box B5).
@@ -56,14 +56,7 @@ open T0Statements T0DefectOne
 
 variable {p : ℕ}
 
-/-- **Arrow (a) of Target T6 in transcendence degree 4 over a fixed field** (Volume 9, Proposition 3.43.8 of the handbook). Let `p` be a prime and let `k` be a field of characteristic `p`. Assume the cited theorems in transcendence degree 2 and 3. Then `Singularity.RankOneReductionOverField k 4` holds. They give local uniformization in each transcendence degree less than 4 over each field of characteristic `p` (`Singularity.localUniformizationInDim_lt_four`), and `Singularity.T6RankReduction.hasLocalUniformization_of_ringKrullDim_eq_one_imp` reduces a valuation of a function field of transcendence degree 4 over `k` to the case of rank 1. -/
-theorem rankOneReductionOverField_four (hp : p.Prime) (htwo : LocalUniformizationTrdegTwo.{u})
-    (hthree : localUniformization_three.{u}) (k : Type u) [Field k] [CharP k p] :
-    RankOneReductionOverField.{u} k 4 := fun hrk K _ _ hK htr V _ _ =>
-  T6RankReduction.hasLocalUniformization_of_ringKrullDim_eq_one_imp
-    (localUniformizationInDim_lt_four p hp htwo hthree) hK htr V (hrk K hK htr.le V)
-
-/-- **The cells of dimension 4 over the algebraically closed fields** (box B4 of #702). Let `p` be a prime. Target T3 in the cell `(3, 1)` and the cells `(2, 2)` and `(1, 3)` over the algebraically closed fields give each cell `(r, s)` with `r + s = 4` and `1 ≤ r` over them. The cell `(4, 0)` is `Singularity.localUniformizationCellAlgClosed_abhyankar_holds`, and the cell `(3, 1)` is `Singularity.T0DefectOne.localUniformizationCellAlgClosed_defectOne_of_wild`. -/
+/-- **The cells of dimension 4 over the algebraically closed fields** (box B4 of #702). Let `p` be a prime. Target T3 in the cell `(3, 1)` and the cells `(2, 2)` and `(1, 3)` over the algebraically closed fields give each cell `(r, s)` with `r + s = 4` and `1 ≤ r` over them. The cell `(4, 0)` is `Singularity.localUniformizationCellAlgClosed_abhyankar_holds`, and the cell `(3, 1)` is `Singularity.T6DefectOneCell.localUniformizationCellAlgClosed_defectOne_of_wild`. -/
 theorem localUniformizationCellAlgClosed_four_of_kernels (hp : p.Prime)
     (hwild : LocalUniformizationWildCorankOne.{u} p 3)
     (h22 : LocalUniformizationCellAlgClosed.{u} p 2 2)
@@ -76,10 +69,10 @@ theorem localUniformizationCellAlgClosed_four_of_kernels (hp : p.Prime)
   interval_cases r
   · exact h13
   · exact h22
-  · exact localUniformizationCellAlgClosed_defectOne_of_wild hp hwild
+  · exact T6DefectOneCell.localUniformizationCellAlgClosed_defectOne_of_wild hp hwild
   · exact localUniformizationCellAlgClosed_abhyankar_holds p 4
 
-/-- **Local uniformization in dimension 4 over the algebraically closed fields from the kernels.** Let `p` be a prime. Assume the cited theorems in transcendence degree 2 and 3, Target T3 for `r = 3`, and the cells `(2, 2)` and `(1, 3)` over the algebraically closed fields. Then local uniformization holds in transcendence degree 4 over the algebraically closed fields of characteristic `p`. The reduction to rank 1 is `rankOneReductionOverField_four`. -/
+/-- **Local uniformization in dimension 4 over the algebraically closed fields from the kernels.** Let `p` be a prime. Assume the cited theorems in transcendence degree 2 and 3, Target T3 for `r = 3`, and the cells `(2, 2)` and `(1, 3)` over the algebraically closed fields. Then local uniformization holds in transcendence degree 4 over the algebraically closed fields of characteristic `p`. The reduction to rank 1 is `Singularity.T6Proof.rankOneReductionOverField_four`. -/
 theorem localUniformizationAlgClosedInDim_four_of_kernels (hp : p.Prime)
     (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u})
     (hwild : LocalUniformizationWildCorankOne.{u} p 3)
@@ -87,7 +80,7 @@ theorem localUniformizationAlgClosedInDim_four_of_kernels (hp : p.Prime)
     (h13 : LocalUniformizationCellAlgClosed.{u} p 1 3) :
     LocalUniformizationAlgClosedInDim.{u} p 4 :=
   localUniformizationAlgClosedInDim_of_cells
-    (fun k _ _ _ => rankOneReductionOverField_four hp htwo hthree k)
+    (fun k _ _ _ => T6Proof.rankOneReductionOverField_four htwo hthree hp k)
     (localUniformizationInDim_lt_four p hp htwo hthree)
     (localUniformizationCellAlgClosed_four_of_kernels hp hwild h22 h13)
 
@@ -117,7 +110,7 @@ theorem localUniformizationCell_four_of_kernels (hp : p.Prime)
   localUniformizationCell_of_algClosedInDim_of_ground hrs
     (localUniformizationAlgClosedInDim_four_of_kernels hp htwo hthree hwild h22 h13) (hG p hp)
 
-/-- **The sharp kernels of Target T0** (issue #702, boxes B3 to B5). The hypotheses of `Singularity.T0Statements.T0KernelsFour`, with the parts that are proved on main taken out. The reduction to rank 1 is proved (`rankOneReductionOverField_four`), the cell `(4, 0)` is proved over the algebraically closed fields, and Targets T1 and T2 are proved. So the cells are over the algebraically closed fields and the field for the cell `(3, 1)` is Target T3 only. The change of the ground field is the one field `ground`. The structure holds if and only if `T0KernelsFour` holds (`t0KernelsFourSharp_iff`). Some fields are open, so the structure is not proved. -/
+/-- **The sharp kernels of Target T0** (issue #702, boxes B3 to B5). The hypotheses of `Singularity.T0Statements.T0KernelsFour`, with the parts that are proved on main taken out. The reduction to rank 1 is proved (`Singularity.T6Proof.rankOneReductionOverField_four`), the cell `(4, 0)` is proved over the algebraically closed fields, and Targets T1 and T2 are proved. So the cells are over the algebraically closed fields and the field for the cell `(3, 1)` is Target T3 only. The change of the ground field is the one field `ground`. The structure holds if and only if `T0KernelsFour` holds (`t0KernelsFourSharp_iff`). Some fields are open, so the structure is not proved. -/
 structure T0KernelsFourSharp : Prop where
   /-- Cited. The theorem of Lipman in transcendence degree 2 (Volume 5, Proposition 3.1.2 of the handbook, `Singularity.LocalUniformizationTrdegTwo`). It is not proved in Lean. -/
   twoDim : LocalUniformizationTrdegTwo.{u}
@@ -167,7 +160,7 @@ theorem of_kernelsFour (h : T0KernelsFour.{u}) : T0KernelsFourSharp.{u} where
   ground p hp _ := h.localUniformizationFour p hp
   patch := h.patch
 
-/-- **The table of Target T6 gives the sharp kernels.** The table `Singularity.T6CellTableFour`, with kernel G and the patching statement, gives `T0KernelsFourSharp`. Kernel K2 of the table gives Target T3 (`Singularity.T0DefectOne.localUniformizationWildCorankOne_of_notFinitelyGenerated`), and the complete case with kernel K3 gives the cells `(2, 2)` and `(1, 3)` over the algebraically closed fields. Arrow (a) is not needed (`rankOneReductionOverField_four`). -/
+/-- **The table of Target T6 gives the sharp kernels.** The table `Singularity.T6CellTableFour`, with kernel G and the patching statement, gives `T0KernelsFourSharp`. Kernel K2 of the table gives Target T3 (`Singularity.T0DefectOne.localUniformizationWildCorankOne_of_notFinitelyGenerated`), and the complete case with kernel K3 gives the cells `(2, 2)` and `(1, 3)` over the algebraically closed fields. Arrow (a) is not needed (`Singularity.T6Proof.rankOneReductionOverField_four`). -/
 theorem of_cellTable (h : T6CellTableFour.{u}) (hG : LocalUniformizationOfAlgClosedFour.{u})
     (hP : resolution_of_localUniformization_four.{u}) : T0KernelsFourSharp.{u} where
   twoDim := h.two
