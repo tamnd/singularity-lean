@@ -12716,8 +12716,8 @@ status:
       note: 'The weak form of SLE (box G7 of the plan of Target T5). If the first Krasner exchange stops, then there is an exchange pair. It is proved for each p in Singularity.T5OneStep.secondLevelExchangeOneStep_holds, with the pair (t2, eta).'
     - name: Singularity.T5Assembly.ApproximateFrobeniusGrading
       kind: statement
-      status: open
-      note: 'HR3c of the plan of Target T5. The components of a sum of c^p x^a t1^j with c in the henselization of k(x, t1) have values at least the value of the sum, up to a fixed loss. Not proved.'
+      status: proved
+      note: 'HR3c of the plan of Target T5. The components of a sum of c^p x^a t1^j with c in the henselization of k(x, t1) have values at least the value of the sum, up to a fixed loss. It is proved for each p in Singularity.T5FrobeniusGrading.approximateFrobeniusGrading_holds.'
     - name: Singularity.T5Assembly.AlgebraicTypeTermination
       kind: statement
       status: open
@@ -13042,6 +13042,54 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box A7 from box A1 in a conditional form. Part T5-R gives local uniformization of F. This is not a proof of local uniformization: Part T5-R is open.'
+    - name: Singularity.T5FrobeniusGrading.hasseDeriv_expand
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678, box H6. In characteristic p the Hasse derivatives of order 0 < i < p of a polynomial in X^p are zero.'
+    - name: Singularity.T5FrobeniusGrading.valuation_mul_pow_le_of_choose
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678, box H6, the descending induction. If each sum of binom(j, l) beta_j has v(S_l) rho^l at most G and rho is at most 1, then each beta_l has v(beta_l) rho^(p - 1) at most G.'
+    - name: Singularity.T5FrobeniusGrading.valuation_le_of_polynomial
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678, box H6. The grading in the direction of t1 for values at t1 of polynomials over k(x), from the Taylor bound (Volume 9, Lemma 3.57.3, part 3).'
+    - name: Singularity.T5FrobeniusGrading.valuation_pow_mul_le_sum
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678, box H6 (Volume 9, Lemma 4.3.5, part 1, and Part 9, Lemma 9.6.12, part 2). Each term of a sum of b_a^p x^a has a value at most the value of the sum.'
+    - name: Singularity.T5FrobeniusGrading.valuation_le_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678, box H6. The approximate Frobenius grading with the coefficients in k(x, t1) and the loss v(e / t1)^(p - 1).'
+    - name: Singularity.T5FrobeniusGrading.valuation_le_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678, box H6. The approximate Frobenius grading with the coefficients in the henselization of k(x, t1), by the density of k(x, t1) in rank one.'
+    - name: Singularity.T5FrobeniusGrading.approximateFrobeniusGrading_holds
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678, box H6 (HR3c, Part 9, Proposition 9.6.13 of the handbook for q = p and a = 0). T5Assembly.ApproximateFrobeniusGrading p holds for each p, with the witness (e / t1)^(p - 1).'
+    - name: Singularity.T5FrobeniusGrading.henselianRationalSecondLevel_of_skeleton
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. The skeleton of T5-HR, HR4 and HR5 give T5-HR, because HR3c is proved. This is not a proof of T5-HR.'
+    - name: Singularity.T5FrobeniusGrading.T5OpenHypotheses
+      kind: statement
+      status: open
+      note: 'The open hypotheses of Target T5 with HR3c removed: the open hypotheses of the descent, SLE, HR4, HR5 and the skeleton of T5-HR. Not proved, and Target T5 is not proved.'
+    - name: Singularity.T5FrobeniusGrading.T5OpenHypotheses.toT5OpenHypotheses
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. The open hypotheses with HR3c removed give T5AssemblyDischarged.T5OpenHypotheses, because HR3c is proved.'
+    - name: Singularity.T5FrobeniusGrading.propertyMSecondLevel_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Box A1 of the plan of Target T5 in a conditional form, with no hypothesis for HR3c. Target T5 is not proved.'
+    - name: Singularity.T5FrobeniusGrading.henselianRationalSecondLevel_of_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Box A4 of the plan of Target T5 in a conditional form, with no hypothesis for HR3c. Target T5 is not proved.'
     - name: Singularity.T5OneStep.mem_of_krasner_of_isHenselianIn
       kind: theorem
       status: proved
