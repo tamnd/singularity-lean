@@ -20697,14 +20697,6 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, box A4. T0KernelsFour gives the core problem P1 in dimension 4 for each prime p.'
-    - name: Singularity.T0DefectOne.hasLocalUniformization_of_finite
-      kind: theorem
-      status: proved
-      note: 'Target T0, issue #702, box B3. For a prime p, a valuation of the cell (r, 1) over an algebraically closed field of characteristic p with a finitely generated value group has local uniformization. This is Target T1 (T1Proof.localUniformizationDefectOneFinitelyGenerated_holds), with no other hypothesis.'
-    - name: Singularity.T0DefectOne.localUniformizationCellAlgClosed_defectOne_of_notFinitelyGenerated
-      kind: theorem
-      status: proved
-      note: 'Target T0, issue #702, box B4. For a prime p, kernel K2 (LocalUniformizationDefectOneNotFinitelyGenerated p r) gives the cell (r, 1) over the algebraically closed fields of characteristic p, with Target T1 for the finitely generated part.'
     - name: Singularity.T0DefectOne.localUniformizationCellAlgClosed_defectOne_iff
       kind: theorem
       status: proved
@@ -20717,10 +20709,6 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, box B4. Kernel K2 gives Target T3: a wild value group is not finitely generated (T3Assembly.not_finite_of_wild), so Target T3 is a part of kernel K2.'
-    - name: Singularity.T0DefectOne.localUniformizationCellAlgClosed_defectOne_of_wild
-      kind: theorem
-      status: proved
-      note: 'Target T0, issue #702, box B4. For a prime p, Target T3 gives the cell (r, 1) over the algebraically closed fields, with Target T2 (T2Proof.localUniformizationTameCorankOne_holds) for the tame part.'
     - name: Singularity.T0DefectOne.localUniformizationCellAlgClosed_defectOne_iff_wild
       kind: theorem
       status: proved
@@ -20729,10 +20717,6 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, box B4. For a prime p, kernel K2 holds if and only if Target T3 holds. The open part of kernel K2 is Target T3.'
-    - name: Singularity.T0GroundField.rankOneReductionOverField_four
-      kind: theorem
-      status: proved
-      note: 'Target T0, issue #702. Volume 9, Proposition 3.43.8 of the handbook. For a prime p and a field k of characteristic p, LocalUniformizationTrdegTwo and localUniformization_three give RankOneReductionOverField k 4 (arrow (a) of Target T6 over a fixed field), by T6RankReduction.hasLocalUniformization_of_ringKrullDim_eq_one_imp.'
     - name: Singularity.T0GroundField.localUniformizationCellAlgClosed_four_of_kernels
       kind: theorem
       status: proved
