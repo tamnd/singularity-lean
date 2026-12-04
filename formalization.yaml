@@ -15938,6 +15938,18 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.9, part 1, of the handbook (Theorem 6.11.8, part 1, of Chapter 6), link L9: HR(F) for a function field F of transcendence degree m + 1 with K^p in F gives that the closure E' of F in G is a rational complete field of rational rank m, when E' contains G^p."
+    - name: Singularity.T3StepFunctionField.isFunctionField_of_le_adjoin
+      kind: theorem
+      status: proved
+      note: "An intermediate field of k(zeta)/k, for finitely many zeta, is a function field over k."
+    - name: Singularity.T3StepFunctionField.trdeg_of_pow_mem
+      kind: theorem
+      status: proved
+      note: "If zeta_1, ..., zeta_n are algebraically independent over k and k(zeta)^p is in F, then the transcendence degree of F over k is n."
+    - name: Singularity.T3StepFunctionField.isRationalCompleteField_closureField_of_hasRationalHenselianSubfield
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.9, part 1, of the handbook (Theorem 6.11.8, part 1, of Chapter 6), link L9 for a subfield F of k(zeta) with k(zeta)^p in F: HR(F) gives that the closure of F in G is a rational complete field of rational rank m, when the closure contains G^p."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved
