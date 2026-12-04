@@ -14862,6 +14862,26 @@ status:
       kind: theorem
       status: proved
       note: "Research note A7, Corollary A7.6, part 4, for A = k[[ζ]], with the hypothesis D'(ζ_l) in k[ζ]. The derivation D' maps k[[ζ]] into itself by continuity."
+    - name: Singularity.T3LineIdeal.lineIdeal
+      kind: definition
+      status: proved
+      note: "Research note A1, the conventions. The module J_A(D), the A-submodule of K that D(T), D(X_1)/X_1, ..., D(X_m)/X_m generate, with A = k[[ω]]."
+    - name: Singularity.T3LineIdeal.IsPrincipalFor
+      kind: definition
+      status: proved
+      note: "J is principal for (Der_E(K), ω): ω is a positive rational coordinate system and J_{k[[ω]]}(D) is principal for some D ≠ 0 that kills E."
+    - name: Singularity.T3LineIdeal.isPrincipal_lineIdeal_smul_iff
+      kind: theorem
+      status: proved
+      note: "Research note A1, Lemma A1.1, part 3. For f ≠ 0, J_A(f D) is principal if and only if J_A(D) is principal."
+    - name: Singularity.T3LineIdeal.isPrincipal_lineIdeal_conj_iff
+      kind: theorem
+      status: proved
+      note: "Research note A1, Lemma A1.3, part 3. For ψ = φ⁻¹ and D = ψ D' φ, J_{k[[ψ ∘ ω]]}(D) = ψ(J_{k[[ω]]}(D')), so one is principal if and only if the other is."
+    - name: Singularity.T3LineIdeal.forall_isPrincipalFor_iff
+      kind: theorem
+      status: proved
+      note: "Research note A7, Corollary A7.7, (i) ⇔ (ii). J is principal for each line Der_E(K) with K^p ⊆ E and [K : E] = p if and only if this holds for the fields E' = K^p(c'_1, ..., c'_m) with c'_i in k[ζ]."
     - name: Singularity.T3MinorDerivation.sum_smul_apply
       kind: theorem
       status: proved
