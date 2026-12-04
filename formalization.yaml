@@ -15686,6 +15686,58 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.3.22 with Proposition 7.3.18 of the handbook. The named statement HRSmall p r of Target T3 holds with no hypothesis."
+    - name: Singularity.T3CompletionRegime.valuation_eval_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), a step. If the coefficients of h have value at most e, the degree of h is at most n, M >= 1 and v(z) <= M, then v(h(z)) <= e M^n. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.valuation_le_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), a step. A root of a monic polynomial with coefficients of value at most M, with M >= 1, has value at most M. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.exists_mem_roots_pow_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), a step. For a monic split polynomial G of degree n > 0 and each x, some root a of G has v(x - a)^n <= v(G(x)). No named hypotheses."
+    - name: Singularity.T3CompletionRegime.valuation_eval_le_of_mem_roots
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), a step. For a monic split polynomial G of degree n, a root a of G and v(x - b) <= M for each root b, with M >= 1, v(G(x)) <= v(x - a) M^n. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.exists_monic_splits_near
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), a step. A monic polynomial over the completion of an algebraically closed field L is near a monic polynomial of the same degree with coefficients in L, which splits. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.isAlgClosed_completion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), the part on completions, quoted from [Kuh-book]. The completion of an algebraically closed field with a valuation of rank one with values in NNReal is algebraically closed. The proof is a root approximation and does not use the characteristic. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.completionIsAlgClosed
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), the part on completions. The named statement Singularity.T3HRSmall.CompletionIsAlgClosed holds. This is the content of box B6e of issue #673. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.exists_valuation_lt_of_lt_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, a step. For a ring map f that keeps the order of the values and each e > 0, some z != 0 has v(z) < e and v(f z) < e. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.isUniformInducing_of_lt_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, a step. A ring map between valued fields of rank one that keeps the order of the values is a uniform embedding. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.pDegree_completion_of_isAnalyticCompletion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3 (Lemma 6.1.3) of the handbook, the case d = r + 1. If IsAnalyticCompletion p r V holds, then the completion of K has p-degree p^(r+1). No named hypotheses."
+    - name: Singularity.T3CompletionRegime.isAnalyticCompletion_of_pDegree_completion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3 (Lemma 6.1.3) of the handbook, the case d = r + 1. If the completion of K has p-degree p^(r+1), then it is a witness of IsAnalyticCompletion p r V. No named hypotheses."
+    - name: Singularity.T3CompletionRegime.isAnalyticCompletion_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3 (Lemma 6.1.3) of the handbook, the case d = r + 1. IsAnalyticCompletion p r V holds if and only if the completion of K has p-degree p^(r+1). No named hypotheses."
+    - name: Singularity.T3CompletionRegime.pDegree_closure_of_isAnalyticCompletion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3 (Lemma 6.1.3) of the handbook, the case d = r + 1, for the closure. If IsAnalyticCompletion p r V holds and phi maps K into a complete field Omega and keeps the values, then the closure of phi(K) in Omega has p-degree p^(r+1). No named hypotheses."
     - name: Singularity.T3IndexChain.relfinrank_closure_insert_eq
       kind: theorem
       status: proved
@@ -18066,6 +18118,46 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.27, part 2, of the handbook, in the form with the Frobenius map. Assume (UP_m) with m > 0. If [L : L^p] = [L^ : L^^p] = p^(m+1), the closure L^ has a rational coordinate system and g in L is not a p-th power in L, then the closure of L^p(g) has a rational coordinate system. The proof uses Theorem 7.4.9, part 1, and Lemma 7.4.1, part 3. The statement (UP_m) is a hypothesis of the theorem, as in the handbook."
+    - name: Singularity.T3HRLargeProof.pDegree_map
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. An injective map of fields keeps the p-degree of a subfield. No named hypotheses."
+    - name: Singularity.T3HRLargeProof.topologicalClosure_map_iterateFrobenius
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.12, part 1, of the handbook, a step. In an algebraically closed valued field, the closure of C^(p^n) is the image of the closure of C under u -> u^(p^n). No named hypotheses."
+    - name: Singularity.T3HRLargeProof.fieldEn_eq_map_towerField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook, before Lemma 7.4.12. The field F^(p^n)(x) in Omega is the image of the field E_n = K^(p^n)(z) of K. No named hypotheses."
+    - name: Singularity.T3HRLargeProof.map_map_frobenius
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. The Frobenius map commutes with the image of a subfield under a map of fields. No named hypotheses."
+    - name: Singularity.T3HRLargeProof.exists_isDenseCoordinates_descent
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.27, part 4, of the handbook, the induction step, with Lemma 7.4.21 and Lemma 7.4.12, part 4. Assume (UP_m) with m > 0. If each closure of phi(E_j) has the p-degree p^(m+1) and the closure of phi(E_N) has a rational coordinate system, then the closure of phi(K) has one. The statement (UP_m) is a hypothesis of the theorem, as in the handbook."
+    - name: Singularity.T3HRLargeProof.exists_isDenseCoordinates_of_temkin
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.27, part 4, of the handbook (Theorem 6.11.10, part 4), in a complete algebraically closed field, with Theorem 7.4.19. The closure of the image of K has a rational coordinate system. The corrected theorem of Temkin (TemkinSplitDiscOver), the theorem of Knaf and Kuhlmann (KnafKuhlmannTrivialBase) and (UP_m) are hypotheses."
+    - name: Singularity.T3HRLargeProof.hasRationalHenselianSubfield_of_isAnalyticCompletion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.27, part 4, of the handbook, with Theorem 7.4.19, Proposition 7.4.23, part 2, Lemma 7.2.3, Proposition 7.3.18 and Corollary 7.4.7. In the setting of Target T3 with d = r + 1 and r > 0, HR(K) holds. The corrected theorem of Temkin (TemkinSplitDiscOver), the theorem of Knaf and Kuhlmann and (UP_r) are hypotheses."
+    - name: Singularity.T3HRLargeProof.hrLargeOfStep_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.27, part 4, of the handbook (Theorem 6.11.10, part 4). The named statement HRLargeOfStep p r from TemkinSplitDiscOver p and KnafKuhlmannTrivialBase. These two quoted theorems are the named hypotheses."
+    - name: Singularity.T3HRLargeProof.hrLargeOfStep_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.27, part 4, of the handbook, in the form of box B7c. The named statement HRLargeOfStep p r from TemkinSplitDisc p and KnafKuhlmannTrivialBase, through temkinSplitDiscOver_of_temkinSplitDisc. TemkinSplitDisc is false as stated, so hrLargeOfStep_of_temkinOver is the useful form."
+    - name: Singularity.T3HRLargeProof.hrLargeOfStep_of_abhyankarDefectless
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.27, part 4, of the handbook, with Theorem 7.4.14 and Corollary 5.12.4, part 1. The named statement HRLargeOfStep p r from TemkinSplitDiscOver p and AbhyankarDefectless. These are the named hypotheses."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved

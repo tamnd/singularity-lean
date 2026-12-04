@@ -639,12 +639,14 @@ import Singularity.Valuation.T3PerturbDischarged
 import Singularity.Valuation.T3RankOneDim
 import Singularity.Valuation.T3HRSmall
 import Singularity.Valuation.T3CompletionAlgClosed
+import Singularity.Valuation.T3CompletionRegime
 import Singularity.Valuation.T3DAtMostMCriterion
 import Singularity.Algebra.MacLaneCriterion
 import Singularity.Valuation.T3CompletionSeparable
 import Singularity.Valuation.T3DenseRationalAll
 import Singularity.Valuation.T3CompletionPPowers
 import Singularity.Valuation.T3StepUpLink
+import Singularity.Valuation.T3HRLargeProof
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
