@@ -15370,6 +15370,14 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.3.12 (Theorem 6.8.3) of the handbook, with fact (F6). The named statement HRSmall p r of Target T3 holds if CompletionIsAlgClosed holds."
+    - name: Singularity.T3DenseRationalAll.hasRationalHenselianSubfield_iff_exists_dense
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 3 (Theorem 6.11.2, part 3), of the handbook, for each d, with fact (F6). HR(K) holds if and only if there are x_1, ..., x_r with free values and t in K such that k(x, t) is dense in K."
+    - name: Singularity.T3DenseRationalAll.hasRationalHenselianSubfield_of_le_henselization
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 2 (Corollary 6.8.13, part 2), and Exercise 6 of Section 7.2 of the handbook, for each d, with fact (F6). If K is in F' and F' is in the henselization of K, and HR(F') holds, then HR(K) holds."
     - name: Singularity.T3IndexChain.relfinrank_closure_insert_eq
       kind: theorem
       status: proved
