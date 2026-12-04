@@ -26313,6 +26313,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 6.7.4 of the handbook, Steps 4 to 8, with Proposition 7.5.34 and Lemma 7.5.7, box D8 of Target T3 (issue #673). A good ring R for a valuation of rank 1 and a derivation D that kills F with J_R(D) = R give HR(F) for a step K/F of degree p."
+    - name: Singularity.T3GoodRingStep.goodRingStepStatement
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4 of the handbook, in the form of box D12 of Target T3 (issue #673). Box D8 proves the statement GoodRingStepStatement p m."
     - name: Singularity.T3GoodRingStep.caseOne
       kind: theorem
       status: proved

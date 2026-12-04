@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Valuation.T7GoodRing
 import Singularity.Valuation.T3RationalDense
 import Singularity.Valuation.T3StepDerivationAlgebra
+import Singularity.Valuation.T3GoodRingStepForm
 
 /-!
 # From a good ring to HR
@@ -14,6 +15,7 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 ## Main results
 
 * `Singularity.T3GoodRingStep.hasRationalHenselianSubfield_of_isGoodRing`: Theorem 6.7.4. Let `V` have rank 1 and residue field `k`, let `R` be a good ring (`Singularity.IsGoodRing`, the output of box D1 and of Theorem 7.5.33) with parameters `ξ_1, ..., ξ_m` and `t`, let `K/F` be a step of degree `p`, and let `D` be a derivation of `K` that kills `F` with `J_R(D) = R` (the output of box D7). Then HR(`F`) holds (`Singularity.HasRationalHenselianSubfield`).
+* `Singularity.T3GoodRingStep.goodRingStepStatement`: Theorem 6.7.4 in the form `Singularity.GoodRingStepStatement p m` that box D12 uses.
 * `Singularity.T3GoodRingStep.caseOne` and `Singularity.T3GoodRingStep.caseTwo`: the two cases of Theorem 6.7.4 for a derivation in normal form.
 * `Singularity.T3GoodRingStep.isSeparable_and_limit_of_le`: the descent lemma. It replaces Case 1, Step 6, and Case 2, Steps 7 and 8.
 * `Singularity.T3GoodRingStep.hasRationalHenselianSubfield_of_le`: Lemma 7.5.7, the direction to HR, by Krasner's lemma.
@@ -44,6 +46,8 @@ The descent lemma does not use the ring `R ∩ F` of Case 1, Step 4, and it does
 -/
 
 open IntermediateField IsLocalRing Polynomial
+
+universe u
 
 namespace Singularity
 
@@ -811,6 +815,12 @@ theorem hasRationalHenselianSubfield_of_isGoodRing (hW : W.comap (algebraMap K �
         ⟨b, hbm, hb⟩
 
 end GoodRing
+
+/-- **Theorem 6.7.4 in the form of box D12.** Volume 9, Theorem 6.7.4 of the handbook. This proves the statement `Singularity.GoodRingStepStatement p m` that box D12 uses. -/
+theorem goodRingStepStatement (p m : ℕ) : GoodRingStepStatement.{u} p m := by
+  intro hp k K Ω _ _ _ _ _ _ _ _ _ V W _ _ F hW hV hres R ξ t hA hF D hDF hJ
+  have : Fact p.Prime := ⟨hp⟩
+  exact hasRationalHenselianSubfield_of_isGoodRing hW hV hres hA hF D hDF hJ
 
 end T3GoodRingStep
 
