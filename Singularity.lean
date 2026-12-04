@@ -786,6 +786,7 @@ import Singularity.Valuation.T8NagataSeparate
 import Singularity.Valuation.T8NagataExtend
 import Singularity.Valuation.T8KernelTwoTrivial
 import Singularity.Valuation.T8KernelsQP
+import Singularity.Valuation.T8KernelTwoMethod
 import Singularity.Valuation.T8KernelOneCore
 import Singularity.Valuation.T8FiniteFundamental
 import Singularity.Valuation.T8LUReg

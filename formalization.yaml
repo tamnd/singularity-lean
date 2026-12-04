@@ -27045,6 +27045,50 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box K5. K1, the projective bridge and K2 over every field of characteristic p give PatchFourOfAlgClosed p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelTwoMethod.IsIsoAtCenter
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, K2 in method form (Volume 9, Section 12.19). Two models have the same local ring at the center of a valuation. For all valuations with a regular center on M, it says that M'' -> M is an isomorphism over the regular locus of M.'
+    - name: Singularity.T8KernelTwoMethod.CutkoskyDataExistsProjective
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, K2 in method form (Volume 9, Section 12.19). Each pair of projective normal models V_0 and V_1 has projective data V_2 and V_3 as in Construction 12.7.11. In the handbook it follows from K1; in Lean it follows from FundamentalPairProjective (cutkoskyDataExistsProjective_of_fundamentalPairProjective). This is a definition of a proposition.'
+    - name: Singularity.T8KernelTwoMethod.KernelTwoMethodS
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, K2 in method form (Volume 9, Section 12.19). K2 in method form with the control (S), for all projective data, in the form corrected by the referee: the repair V_2'' -> V_2 is an isomorphism over the regular locus of V_2, and V_3'' -> V_3 is an isomorphism at the centers of the valuations with a regular center on V_1 at which V_2'' -> V_2 is one. V_0 and V_1 are projective normal models. Open. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.T8KernelTwoMethod.KernelTwoMethodW
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, K2 in method form (Volume 9, Section 12.19). K2 in method form with the control (W): the repair only preserves the regular loci of V_2 and V_3. It follows from FundamentalPairProjective (kernelTwoMethodW_of_fundamentalPairProjective). This is a definition of a proposition.'
+    - name: Singularity.T8KernelTwoMethod.RegularPreservingLULocal
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, K2 in method form (Volume 9, Section 12.19). LU^reg_loc(omega): one open neighbourhood of omega in ZR(K/k), made of valuations with a regular center on a projective normal model M_1, is made regular by one regular-preserving modification of each projective normal model. This is a definition of a proposition.'
+    - name: Singularity.T8KernelTwoMethod.kernelTwoProjective_of_kernelTwoMethodS
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, K2 in method form (Volume 9, Section 12.19). CutkoskyDataExistsProjective and KernelTwoMethodS give KernelTwoProjective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelTwoMethod.fundamentalPairProjective_of_kernelTwoMethodS
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, K2 in method form (Volume 9, Section 12.19). CutkoskyDataExistsProjective, RemovalStepProjective and KernelTwoMethodS give FundamentalPairProjective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelTwoMethod.cutkoskyDataExistsProjective_of_fundamentalPairProjective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, K2 in method form (Volume 9, Section 12.19). FundamentalPairProjective gives CutkoskyDataExistsProjective through the trivial pair. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelTwoMethod.kernelTwoMethodW_of_fundamentalPairProjective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, K2 in method form (Volume 9, Section 12.19). The W-form collapses: FundamentalPairProjective gives KernelTwoMethodW through the trivial pair, with no use of K1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelTwoMethod.kernelTwoMethodW_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, K2 in method form (Volume 9, Section 12.19). With CutkoskyDataExistsProjective and RemovalStepProjective, KernelTwoMethodW is equivalent to FundamentalPairProjective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelTwoMethod.regularPreservingLULocal_of_fundamentalPairProjective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, K2 in method form (Volume 9, Section 12.19). FundamentalPairProjective gives RegularPreservingLULocal for each valuation with a regular center on a projective normal model. One direction of the theorem that Fund_4 is local on the Zariski-Riemann space. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8FiniteFundamental.IsProjectiveNormalModel
       kind: definition
       status: proved
