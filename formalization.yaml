@@ -24533,6 +24533,74 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Proposition P.15, part 2. For F = P^phi(S^q), the value of the Hasse derivative of order qi of F at r is the q-th power of the value of the Hasse derivative of order i of P at r.'
+    - name: Singularity.T5DominantCounterexample.IsRep
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Lemma P2.3. The representatives R of a step g: f has coefficients in N1 and f(t2) is in g + P(N2). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5DominantCounterexample.exists_eq_add_artinSchreier_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Lemma P2.3. Each representative of g = D + e(t2) is D + e + P(h) + F with all the weights of F positive, from Lemma 9.6.9 and the bound (W1) as hypotheses.'
+    - name: Singularity.T5DominantCounterexample.nonconst_minWeight_le_not_mem_dominantSet_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Theorem P2.4, part 1, the core. For f = D + kappa w^p + P(h) + F with nu(kappa) not in p Gamma, f is nonconstant, mu_f is at most mu_0, and 1 is not in M(f).'
+    - name: Singularity.T5DominantCounterexample.nonconst_minWeight_le_dominantSet_ne_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Theorem P2.4, part 2, the core. For f = D + kappa_1 (X - b_1) + kappa (X - b_1)^p + P(h) + F with nu(kappa) not in p Gamma, f is nonconstant, mu_f is at most mu_0, and M(f) is not {1}.'
+    - name: Singularity.T5DominantCounterexample.no_rep_second_kind_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Theorem P2.4, part 1 (Theorem 9.28.23 of the handbook). For g = D + kappa w(t2)^p with nu(kappa) not in p Gamma, no representative of g is constant or has the dominant set {1}, the maximum mu_0 is attained, and (P1) fails at the maximizer.'
+    - name: Singularity.T5DominantCounterexample.no_rep_second_kind_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Theorem P2.4, part 2 (Theorem 9.28.23 of the handbook). For the second family, no representative of g is constant or has the dominant set {1}, the maximum mu_0 is attained, and (P2) fails at the maximizer, with M(f0) = {1, p}.'
+    - name: Singularity.T5DominantCounterexample.alt1_of_pos_minWeight
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Proposition P2.13, the main step. A representative with mu_f > 0 gives a constant representative.'
+    - name: Singularity.T5DominantCounterexample.alt1_iff_and_dichotomy
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Proposition P2.13. Alt1 holds if and only if some representative has mu_f equal to top, and either Alt1 holds or each representative has mu_f at most 0.'
+    - name: Singularity.T5DominantCounterexample.IsDefectClass
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Proposition P2.1. A defect class [D]_B: each element of the class has a value greater than 1 that is a p-th power of a value of B. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5DominantCounterexample.ramified_add_of_isDefectClass
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Proposition P2.1, part 1. For a defect class [D]_B and kappa with nu(kappa) not in p Gamma below the classes of D, the class [kappa + D]_B is ramified with the attained supremum nu(kappa).'
+    - name: Singularity.T5DominantCounterexample.not_mem_odd_of_isDefectClass
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Proposition P2.1, part 2. For a defect class [D]_B and an odd kappa, the class [kappa + D]_B has no odd element.'
+    - name: Singularity.T5DominantCounterexample.oddRamifiedClasses_iff_oddClasses
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Proposition P2.1. Over a henselian base with an algebraically closed residue field, (Odd*) is equivalent to (Odd).'
+    - name: Singularity.T5DominantCounterexample.IsGen
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Definition P2.8a. Gen(N): the elements y of N with a partner z in N such that N = h(E0(y, z)). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5DominantCounterexample.meetsGen_iff_isExchangedGen
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Theorem P2.8, (a) if and only if (b). For a step N(theta)/N of degree p, the class [g]_N meets Gen(N) if and only if N(theta) = h(E0(theta', z)) with theta' - theta and z in N.'
+    - name: Singularity.T5DominantCounterexample.meetsGen_iff_alt3
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Theorem P2.8, (a) if and only if (c). The class [g]_N meets Gen(N) if and only if (Alt3) holds.'
+    - name: Singularity.T5DominantCounterexample.isGen_and_sup_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Proposition P2.9. Let N1 = h(E0(T1)), N2 = h(E0(T1, T2)) and g = D + E with D in N1 and E in h(E0(T2)). If N1 = h(E0(D - P(c))) for some c in N1, then g - P(c) lies in Gen(N2) with the partner T2, and N2(theta) = h(E0(theta - c, T2)).'
+    - name: Singularity.T5DominantCounterexample.exists_gen_of_chain
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Lemma P2.10. Condition (a) along a chain of steps of degree p gives generators L_i = h(E0(s1, s2)) for each field of the chain.'
     - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
       kind: theorem
       status: proved
