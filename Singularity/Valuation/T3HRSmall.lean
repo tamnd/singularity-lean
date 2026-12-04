@@ -379,7 +379,7 @@ theorem hasRationalHenselianSubfield_of_not_isAnalyticCompletion
       rw [map_zero] at hzy
       exact ((Valuation.ne_zero_iff _).2 hy) hzy.symm
     obtain ⟨n, hn, c, hc⟩ :=
-      exists_pow_valuation_eq_algebraMap (w := wΩ) hz0 (Algebra.IsAlgebraic.isAlgebraic z)
+      exists_pow_valuation_eq_algebraMap (w := wΩ) hz0 (Algebra.IsAlgebraic.isAlgebraic (R := K) z)
     refine ⟨n, hn, c, ?_⟩
     rw [← hzy, ← map_pow]
     exact hc
