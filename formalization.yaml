@@ -16913,7 +16913,51 @@ status:
     - name: Singularity.T3CompletionSeparable.le_of_not_isTranscendentalSeparable
       kind: theorem
       status: proved
-      note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, item 5 gives item 1 with separability in the sense of Mathlib. The converse needs the direction (1) to (2) of the criterion of MacLane (Stacks Tag 030W), which is not in Mathlib. No named hypotheses."
+      note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, item 5 gives item 1 with separability in the sense of Mathlib. No named hypotheses."
+    - name: Singularity.T3CompletionSeparable.not_isTranscendentalSeparable_of_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, item 1 gives item 5 with separability in the sense of Mathlib. If d <= m, then the completion is not separable over F in the sense of Mathlib. Uses the criterion of MacLane, (1) to (2). No named hypotheses."
+    - name: Singularity.T3CompletionSeparable.le_iff_not_isTranscendentalSeparable
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, items 1 and 5 with separability in the sense of Mathlib. d <= m if and only if the completion is not separable over F. No named hypotheses."
+    - name: Singularity.Algebra.MacLaneCriterion.coeff_pow_smul
+      kind: theorem
+      status: proved
+      note: "In characteristic p, the coefficient of X^(p a) in P^p is the p-th power of the coefficient of X^a in P."
+    - name: Singularity.Algebra.MacLaneCriterion.exists_finset_linearIndependent
+      kind: theorem
+      status: proved
+      note: "A finite subset of a vector space contains a linearly independent subset with the same span."
+    - name: Singularity.Algebra.MacLaneCriterion.exists_mul_mem_adjoin
+      kind: theorem
+      status: proved
+      note: "Each element x of K(S) has a multiple x s in K[S] with s in K[S] not zero."
+    - name: Singularity.Algebra.MacLaneCriterion.preservesPIndep_adjoin
+      kind: theorem
+      status: proved
+      note: "A purely transcendental extension K(S) of K keeps p-independence: a finite subset of K that is linearly independent over K^p stays linearly independent over K(S)^p."
+    - name: Singularity.Algebra.MacLaneCriterion.preservesPIndep_of_linearIndependent_pow
+      kind: theorem
+      status: proved
+      note: "If the p-th powers of free finite subsets of L are free over K, then p-independence over K stays over L."
+    - name: Singularity.Algebra.MacLaneCriterion.PreservesPIndep.trans
+      kind: theorem
+      status: proved
+      note: "p-independence that stays goes up a tower of fields."
+    - name: Singularity.Algebra.MacLaneCriterion.linearIndependent_pow_of_preservesPIndep
+      kind: theorem
+      status: proved
+      note: "If p-independence over K stays over L, then the p-th powers of a finite family of L that is free over K are free over K."
+    - name: Singularity.Algebra.MacLaneCriterion.linearIndependent_pow_of_isTranscendentalSeparable
+      kind: theorem
+      status: proved
+      note: "The criterion of MacLane (Stacks Tag 030W), (1) to (2), for families. If L is separable over K in the sense of Mathlib, then the p-th powers of a finite family of L that is free over K are free over K. Not in Mathlib."
+    - name: Singularity.Algebra.MacLaneCriterion.linearIndepOn_pow_of_isTranscendentalSeparable
+      kind: theorem
+      status: proved
+      note: "The criterion of MacLane (Stacks Tag 030W), (1) to (2), for finite subsets. This is the hypothesis H of Mathlib/FieldTheory/SeparablyGenerated.lean."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved

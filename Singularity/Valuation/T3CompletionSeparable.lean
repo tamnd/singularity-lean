@@ -4,11 +4,12 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T3CompletionPBasis
 import Mathlib.FieldTheory.TranscendentalSeparable
+import Singularity.Algebra.MacLaneCriterion
 
 /-!
 # The completion and the separability criterion of MacLane
 
-This file is part of the Lean work on Target T3 (milestone S11, issue #673), box B3 of the proof tree. It proves a part of item 5 of Corollary 7.2.18 of Volume 9 of the handbook (Corollary 6.8.14). Let `F` be a valued field of rank one and characteristic `p` with `[F : F^p] = p ^ (m + 1)`, and let `[F̂ : F̂^p] = p ^ d`. Item 5 says that `d ≤ m` if and only if `F̂ | F` is not separable.
+This file is part of the Lean work on Target T3 (milestone S11, issue #673), box B3 of the proof tree. It proves item 5 of Corollary 7.2.18 of Volume 9 of the handbook (Corollary 6.8.14). Let `F` be a valued field of rank one and characteristic `p` with `[F : F^p] = p ^ (m + 1)`, and let `[F̂ : F̂^p] = p ^ d`. Item 5 says that `d ≤ m` if and only if `F̂ | F` is not separable.
 
 The condition of MacLane for `F̂ | F` is this: if a finite subset `s` of `F̂` is linearly independent over `F`, then the set of the `p`-th powers of the elements of `s` is linearly independent over `F`. This is the condition that `F̂` and `F^{1/p}` are linearly disjoint over `F`, and it is the hypothesis `H` of the Mathlib file `Mathlib/FieldTheory/SeparablyGenerated.lean`.
 
@@ -20,6 +21,8 @@ The condition of MacLane for `F̂ | F` is this: if a finite subset `s` of `F̂` 
 * `Singularity.T3CompletionSeparable.le_iff_not_linearIndepOn_pow`: items 1 and 5 of Corollary 7.2.18, with the condition of MacLane as the meaning of "separable". `d ≤ m` if and only if the condition of MacLane does not hold.
 * `Singularity.T3CompletionSeparable.isTranscendentalSeparable_of_isAnalyticRegime`: if `d = m + 1`, then `F̂ | F` is separable in the sense of Mathlib (`Algebra.IsTranscendentalSeparable`): each finitely generated subextension has a separating transcendence basis.
 * `Singularity.T3CompletionSeparable.le_of_not_isTranscendentalSeparable`: item 5 gives item 1 in the sense of Mathlib. If `F̂ | F` is not separable, then `d ≤ m`.
+* `Singularity.T3CompletionSeparable.not_isTranscendentalSeparable_of_le`: item 1 gives item 5 in the sense of Mathlib. If `d ≤ m`, then `F̂ | F` is not separable.
+* `Singularity.T3CompletionSeparable.le_iff_not_isTranscendentalSeparable`: items 1 and 5 of Corollary 7.2.18 in the sense of Mathlib. `d ≤ m` if and only if `F̂ | F` is not separable.
 
 ## The proof
 
@@ -29,12 +32,12 @@ Let `b` be linearly independent over `F̂^p`, let `y_1, ..., y_n ∈ F̂` be lin
 
 Conversely, let the condition of MacLane hold, and let `∑ y_j^p b_j = 0` with `y_j ∈ F̂`. Choose a subset `e` of the `y_j` that is a basis of their span over `F`, and write `y_j = ∑ a_{jt} e_t`. Then `∑_t (∑_j a_{jt}^p b_j) e_t^p = 0`. The `e_t^p` are linearly independent over `F`, so `∑_j a_{jt}^p b_j = 0` for each `t`. The `b_j` are linearly independent over `F^p`, so each `a_{jt}` is `0`, and each `y_j` is `0`.
 
-If the condition of MacLane holds for `F̂ | F`, then it holds for each subextension. Mathlib proves that a finitely generated extension with this condition has a separating transcendence basis (`exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow_of_essFiniteType`, Stacks Tag 030W, (2) ⇒ (1)).
+If the condition of MacLane holds for `F̂ | F`, then it holds for each subextension. Mathlib proves that a finitely generated extension with this condition has a separating transcendence basis (`exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow_of_essFiniteType`, Stacks Tag 030W, (2) ⇒ (1)). The file `Singularity/Algebra/MacLaneCriterion.lean` proves the direction (1) ⇒ (2): if `F̂ | F` is separable in the sense of Mathlib, then the condition of MacLane holds.
 
 ## The scope
 
 * The handbook calls `F̂ | F` separable when `F̂` and `F^{1/p}` are linearly disjoint over `F`. This is the condition of MacLane, so `le_iff_not_linearIndepOn_pow` is items 1 and 5 in this sense.
-* Mathlib calls `F̂ | F` separable when each finitely generated subextension has a separating transcendence basis. Here only one direction of item 5 is proved in this sense: if `d = m + 1`, then `F̂ | F` is separable. The other direction needs the other half of the criterion of MacLane: a finitely generated extension with a separating transcendence basis satisfies the condition of MacLane (Stacks Tag 030W, (1) ⇒ (2)). This half is not in Mathlib, and it is not proved here.
+* Mathlib calls `F̂ | F` separable when each finitely generated subextension has a separating transcendence basis. The two meanings agree by the criterion of MacLane (Stacks Tag 030W), so `le_iff_not_isTranscendentalSeparable` is items 1 and 5 in the sense of Mathlib.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it.
 
 ## References
@@ -209,6 +212,20 @@ theorem le_of_not_isTranscendentalSeparable {m d : ℕ} (h : IsAnalyticRegime F 
   rw [isAnalyticRegime_iff, hd]
   congr 1
   omega
+
+/-- **Item 1 gives item 5 of Corollary 7.2.18** (Volume 9 of the handbook, which is Corollary 6.8.14), with separability in the sense of Mathlib. Let `F` be a valued field of rank one and characteristic `p` with `[F : F^p] = p ^ (m + 1)`, and let `[F̂ : F̂^p] = p ^ d`. If `d ≤ m`, then `F̂ | F` is not separable: some finitely generated subextension has no separating transcendence basis. -/
+theorem not_isTranscendentalSeparable_of_le {m d : ℕ} (h : IsAnalyticRegime F p m)
+    (hd : pDegree (UniformSpace.Completion F) p = p ^ d) (hdm : d ≤ m) :
+    ¬ Algebra.IsTranscendentalSeparable F (UniformSpace.Completion F) := by
+  intro hs
+  exact (le_iff_not_linearIndepOn_pow h hd).1 hdm fun s =>
+    Algebra.MacLaneCriterion.linearIndepOn_pow_of_isTranscendentalSeparable s
+
+/-- **Items 1 and 5 of Corollary 7.2.18 in the sense of Mathlib** (Volume 9 of the handbook, which is Corollary 6.8.14). Let `F` be a valued field of rank one and characteristic `p` with `[F : F^p] = p ^ (m + 1)`, and let `[F̂ : F̂^p] = p ^ d`. Then `d ≤ m` if and only if `F̂ | F` is not separable in the sense of Mathlib. -/
+theorem le_iff_not_isTranscendentalSeparable {m d : ℕ} (h : IsAnalyticRegime F p m)
+    (hd : pDegree (UniformSpace.Completion F) p = p ^ d) :
+    d ≤ m ↔ ¬ Algebra.IsTranscendentalSeparable F (UniformSpace.Completion F) :=
+  ⟨not_isTranscendentalSeparable_of_le h hd, le_of_not_isTranscendentalSeparable h hd⟩
 
 end T3CompletionSeparable
 
