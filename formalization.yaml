@@ -16458,6 +16458,46 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook, without the hypotheses PerturbationOfGenerators and ringKrullDim W = 1. The named hypothesis is KnafKuhlmannTrivialBase."
+    - name: Singularity.T3DAtMostMCriterion.pDegree_completion_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. If F maps to Omega and the map keeps the values, then the completion of F and the closure of the image of F in Omega have the same p-degree. No named hypotheses."
+    - name: Singularity.T3DAtMostMCriterion.exists_pow_eq_of_mem_fieldRange
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The image in Omega of a perfect field is perfect. No named hypotheses."
+    - name: Singularity.T3DAtMostMCriterion.fieldRange_le_fieldRange
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The image of k in Omega lies in the image of F. No named hypotheses."
+    - name: Singularity.T3DAtMostMCriterion.exists_mem_fieldRange
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The valuation of the image of F in Omega is not trivial. No named hypotheses."
+    - name: Singularity.T3DAtMostMCriterion.le_of_forall_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, item 3 gives item 1. If F is in C_z for a family z of m elements of F, then d is at most m. This is Corollary 7.2.13 for the image of F in Omega. No named hypotheses."
+    - name: Singularity.T3DAtMostMCriterion.tfae
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, items 1, 2 and 3. In the Setting, d at most m, the existence of x in F^m with values linearly independent over Q and F in C_x, and the existence of z in F^m with F in C_z are equivalent. No named hypotheses."
+    - name: Singularity.T3DAtMostMCriterion.exists_genField_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. If F is finitely generated over k, then its image in Omega is k(x) for a finite family x. No named hypotheses."
+    - name: Singularity.T3DAtMostMCriterion.pDegree_completion_eq_iff_isAnalyticBound
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.2.15 (Theorem 6.8.12) of the handbook, both parts, for F finitely generated over a perfect field k. The completion of F has p-degree p^(m+1) if and only if zeta has an analytic bound. No named hypotheses."
+    - name: Singularity.T3DAtMostMCriterion.le_iff_not_isAnalyticBound
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, items 1 and 4. d is at most m if and only if zeta has no analytic bound. No named hypotheses."
+    - name: Singularity.T3DAtMostMCriterion.isAnalyticBound_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, item 4. Two admissible families zeta and zeta' have an analytic bound together, so the two forms of item 4 agree. No named hypotheses."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
