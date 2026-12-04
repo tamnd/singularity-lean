@@ -519,6 +519,7 @@ import Singularity.Valuation.T3AdmissibleSequence
 import Singularity.Valuation.T3IndexChain
 import Singularity.Valuation.T3BasicFacts
 import Singularity.Valuation.T3NonFGChain
+import Singularity.Valuation.T3StepFieldOver
 import Singularity.Valuation.T3CaseAInfinite
 import Singularity.Valuation.T3StepDerivationAlgebra
 import Singularity.Valuation.T3MinorDerivation
