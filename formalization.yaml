@@ -15122,6 +15122,38 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Section 6.11 of the handbook, the statement (UP_m), from Part I of Theorem A11.1 of the research notes for one valued field."
+    - name: Singularity.T3PBasisBridge.mem_pSubring_iff
+      kind: theorem
+      status: proved
+      note: "Volume 1, Section 6.2 of the handbook: for k perfect, k K^p and K^p have the same elements."
+    - name: Singularity.T3PBasisBridge.linearIndependent_pSubring_iff
+      kind: theorem
+      status: proved
+      note: "Linear independence over k K^p and over K^p agree for k perfect."
+    - name: Singularity.T3PBasisBridge.mem_span_pSubring_iff
+      kind: theorem
+      status: proved
+      note: "Spans over k K^p and over K^p agree for k perfect."
+    - name: Singularity.T3PBasisBridge.pmon_eq_pMonomial
+      kind: theorem
+      status: proved
+      note: "The p-monomials of an injective family are the p-monomials of its image, Definition 6.2.1 of Volume 1 of the handbook."
+    - name: Singularity.T3PBasisBridge.isPIndependent_image_iff
+      kind: theorem
+      status: proved
+      note: "Volume 1, Definition 6.2.1 of the handbook: the image of an injective family is p-independent if and only if its p-monomials are linearly independent over K^p."
+    - name: Singularity.T3PBasisBridge.isPBasis_image_iff
+      kind: theorem
+      status: proved
+      note: "Volume 1, Definition 6.2.1, and Volume 9, (R2) and Lemma 7.4.4 of the handbook: the two forms of a finite p-basis agree."
+    - name: Singularity.T3PBasisBridge.linearIndependent_pmon_comp
+      kind: theorem
+      status: proved
+      note: "Volume 1, Lemma 6.2.2 of the handbook: a subfamily of a p-independent family is p-independent."
+    - name: Singularity.T3PBasisBridge.isPIndependent_image_comp
+      kind: theorem
+      status: proved
+      note: "A subfamily of a p-basis in the form IsPBasisFamily is p-independent in the form of Definition 6.2.1 of Volume 1 of the handbook."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved
