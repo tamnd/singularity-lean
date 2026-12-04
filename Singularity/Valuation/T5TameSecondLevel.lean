@@ -41,7 +41,7 @@ Box H1 is `Singularity.T2TameRootChange.tameRootChange_core` with `B = N₂` and
 
 * The tame descent at the second level (box H2, `TameDescentSecondLevel`) is open. The handbook marks it open (Volume 9, Section 9.6, the summary table, Remark 9.6.8 and Question 9.6.11). The base `N₁(y)` is not a henselian monomial base, and the proof of Proposition 4.6.2 uses such a base. This file states it as a named hypothesis of type `Prop`. It is not an axiom.
 * The statement `HenselianRationalAfterBaseChange` (T5-HR for `L(y)` over `k(y)`) is open. It needs the dominant index theorem at the second level (Question 9.6.11) and the induction of Proposition 4.5.12, step (f).
-* The file does not prove that the transcendental approximation type of `t₂` over `N₁` stays transcendental over `N₁(y)` (the last claim of Proposition 9.6.7, part 3). It does not prove that `(y, t₁, t₂)` are data of Part T5-R in `Ω`.
+* The last claim of Proposition 9.6.7, part 3 (the transcendental approximation type of `t₂` over `N₁` stays transcendental over `N₁(y)`) is proved in pseudo Cauchy form in `Singularity/Valuation/T5SecondLevelType.lean` (`Singularity.T5SecondLevelType.exists_isTranscendentalPseudoLimit_sup`, Question 9.6.11, Q.1). This file does not prove that `(y, t₁, t₂)` are data of Part T5-R in `Ω`.
 * T5-HR (`Singularity.T5Assembly.HenselianRationalSecondLevel`) is not proved here, and Target T5 is not proved here.
 
 ## References
