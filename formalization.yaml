@@ -23649,6 +23649,70 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Section 5. TameDescentSecondLevel and HRAB_t give box A4. This is not a proof of box A4: the two hypotheses are open.'
+    - name: Singularity.T5OddClasses.OddClasses
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Definition P.4. The condition (Odd): each Artin-Schreier class a + P(B) with a in B contains an odd element. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5OddClasses.OddRamifiedClasses
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Definition P.4. The condition (Odd*): each ramified Artin-Schreier class contains an odd element. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5OddClasses.OddDominantData
+      kind: structure
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Theorem P.9, part 3, in the abstract form. The hypothesis (H_odd) on a representative together with the structural conditions on B, L and T.'
+    - name: Singularity.T5OddClasses.OddDominantData.dichotomy
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Lemma P.8. For a1 = Phi(T - b1) + Delta with a small Delta, the class a1 + P(B) either has a value outside pGamma_L or has no element of value at most 1.'
+    - name: Singularity.T5OddClasses.OddDominantData.sub_artinSchreier_not_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Theorem P.9, the main step. Under (H_odd) the class a1 + P(B) has no odd element. This generalizes Lemma X of Section 4.4 of the handbook from M(f) = {J} to (H_odd).'
+    - name: Singularity.T5OddClasses.OddDominantData.isPowValue_of_oddRamifiedClasses
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Theorem P.9, part 1. Under (Odd*) the class of a representative with (H_odd) is a defect class.'
+    - name: Singularity.T5OddClasses.OddDominantData.false_of_oddClasses_of_eval
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Theorem P.9, part 2. Under (Odd) no representative satisfies (H_odd).'
+    - name: Singularity.T5OddClasses.OddDominantData.of_secondLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Theorem P.9 at the second level. The structural conditions of OddDominantData for B = N1, L = N2(theta) and T = t2, from the algebraic point test of Lemma 9.6.1, part 3.'
+    - name: Singularity.T5OddClasses.exists_eval_eq_add_addPoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Lemma P.7, part 2. The expansion f(T) = f(b1) + Phi(T - b1) + Delta with a small Delta for b1 near T.'
+    - name: Singularity.T5OddClasses.exists_artinSchreier_eq_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Lemma P.1, part 1. Over a henselian base with an algebraically closed residue field, each element of value at most 1 is in P(B).'
+    - name: Singularity.T5OddClasses.exists_valuation_sub_artinSchreier_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Lemma P.1, part 2. An element of value in pGamma and greater than 1 has a smaller value after a change in its class.'
+    - name: Singularity.T5OddClasses.oddClasses_of_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Proposition P.5, with Lemma 3.54.10, parts 1 and 2, as the hypothesis. A henselian base whose elements are finite sums of monomials plus an element of value at most 1 has (Odd).'
+    - name: Singularity.T5OddClasses.lt_ev_peel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Lemma P.6, pointwise. Peeling the even index p^(b+1) gives a new term of weight mu / p > mu.'
+    - name: Singularity.T5OddClasses.sup_adjoin_eq_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Proposition P.12. If P(theta + c) = u T1 + v with u nonzero, u and v in h(E0) and c in h(E0(T1)), then N2(theta) = h(E0(theta + c)). No type hypothesis on T1 is used.'
+    - name: Singularity.T5OddClasses.exists_artinSchreier_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Proposition P.15, part 1. The class of g over N^(1/q) is the inverse image of the class of g over N under u to u^q.'
+    - name: Singularity.T5OddClasses.valuation_hasseDeriv_expand_map_iterateFrobenius
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Proposition P.15, part 2. For F = P^phi(S^q), the value of the Hasse derivative of order qi of F at r is the q-th power of the value of the Hasse derivative of order i of P at r.'
     - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
       kind: theorem
       status: proved
