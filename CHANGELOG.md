@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove Theorem 6.7.4, Case 1, Step 4, of Volume 9 of the handbook, the ring $S = R \cap F$, for box D2 of the plan for (UP_m) with a value group that is not finitely generated (Target T3, milestone S11, issue #673), in `Singularity/Valuation/T3StepKernelRing.lean`. `Singularity.T3StepKernelRing.kerRing` is the ring $S = R \cap F$ for a local $k$-subalgebra $R$ of $K$ and an intermediate field $F$ with $K^p \subseteq F$. `kerRing.isLocalRing`, `surjective_algebraMap_residueField_kerRing` and `dominates_kerRing` prove that $S$ is local, with the residue field $k$, and dominated by the valuation. `essFiniteType_kerRing` proves that $S$ is essentially of finite type over the perfect field $k$, through the finite $R^p$-module $R$. `exists_eq_div_kerRing` gives the fraction field $F$, and `ringKrullDim_kerRing` proves $\dim S = \dim R$ through the order isomorphism `primeSpectrumOrderIso` of the prime spectra. `caseOne_step_four` collects the results. The results use no quoted literature and no named hypothesis.
+
 ## 0.9.3 - 2026-12-04
 
 ### Added

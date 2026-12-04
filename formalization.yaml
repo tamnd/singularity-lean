@@ -14502,6 +14502,74 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 6.7.4, Case 2, of the handbook, and the research notes on Target T3, A11, link L9. If D(ξ)/ξ generates J_R(D), then E = (ξ/D(ξ)) D has J_R(E) = R and E ξ = ξ."
+    - name: Singularity.T3StepKernelRing.kerRing
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. The ring S = R ∩ F for a k-subalgebra R of K and an intermediate field F."
+    - name: Singularity.T3StepKernelRing.isUnit_kerRing_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. An element of S is a unit of S if and only if it is a unit of R."
+    - name: Singularity.T3StepKernelRing.kerRing.isLocalRing
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. If R is local, then S = R ∩ F is local."
+    - name: Singularity.T3StepKernelRing.mem_maximalIdeal_kerRing_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. The maximal ideal of S is S ∩ m_R."
+    - name: Singularity.T3StepKernelRing.surjective_algebraMap_residueField_kerRing
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. If the residue field of R is k, then the residue field of S is k."
+    - name: Singularity.T3StepKernelRing.dominates_kerRing
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. If a valuation dominates R, then it dominates S."
+    - name: Singularity.T3StepKernelRing.powSubalgebra
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. The k-subalgebra R^p of the p-th powers of the elements of R, for a perfect field k."
+    - name: Singularity.T3StepKernelRing.frobeniusEquiv
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. The Frobenius isomorphism of R onto R^p."
+    - name: Singularity.T3StepKernelRing.exists_finset_adjoin_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. R is generated over R^p by a finite set of integral elements, so R is a finite R^p-module."
+    - name: Singularity.T3StepKernelRing.fg_kerSubmodule
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. S is a finitely generated R^p-module."
+    - name: Singularity.T3StepKernelRing.essFiniteType_kerRing
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. S is essentially of finite type over k."
+    - name: Singularity.T3StepKernelRing.isNoetherianRing_kerRing
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. S is noetherian."
+    - name: Singularity.T3StepKernelRing.exists_eq_div_kerRing
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. If K is the fraction field of R, then each element of F is a quotient of two elements of S."
+    - name: Singularity.T3StepKernelRing.primeSpectrumOrderIso
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. If B ⊆ A and a^p ∈ B for each a ∈ A, then the prime spectra of A and B are isomorphic as ordered sets."
+    - name: Singularity.T3StepKernelRing.ringKrullDim_eq_of_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. If B ⊆ A and a^p ∈ B for each a ∈ A, then dim B = dim A."
+    - name: Singularity.T3StepKernelRing.ringKrullDim_kerRing
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. dim S = dim R."
+    - name: Singularity.T3StepKernelRing.caseOne_step_four
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4, Case 1, Step 4, of the handbook. S = R ∩ F is local, essentially of finite type and noetherian, with the residue field k, the maximal ideal S ∩ m_R, the fraction field F and dim S = dim R."
     - name: Singularity.T3MinorDerivation.sum_smul_apply
       kind: theorem
       status: proved

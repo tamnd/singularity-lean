@@ -59,7 +59,7 @@ Case 2. The proof of Step 3 is the recursion of the handbook: `P_0 = 1`, `P_(n+1
 
 ## The scope of the result
 
-* The valuation, the good ring and the henselization are not in this file. Steps 4 and 5 of Case 1 (the ring `S = R ∩ F` is regular) and Steps 7 and 8 of Case 2 (the count of degrees) are not proved here. They are box D8 of the plan.
+* The valuation, the good ring and the henselization are not in this file. Step 4 of Case 1 (the ring `S = R ∩ F` is local, essentially of finite type, with the residue field `k` and the dimension of `R`) is in `Singularity/Valuation/T3StepKernelRing.lean`. The regularity of `S` and Steps 7 and 8 of Case 2 (the count of degrees) are not proved here. They are box D8 of the plan.
 * The hypothesis `t ∉ (ξ') + 𝔪_R^2` of Step 5 of Case 2 holds when `(ξ, t)` is a regular system of parameters. The file does not prove this.
 * Lemma 6.7.1 is proved in full. The results use no quoted literature and no named hypothesis.
 * `#print axioms` of the main results shows only `propext`, `Classical.choice` and `Quot.sound`.
