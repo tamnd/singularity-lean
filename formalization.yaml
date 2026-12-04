@@ -15098,6 +15098,22 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.4.20 (Corollary 6.9.10), the first claim, of the handbook, in the form on E_r = phi_r(F_r). There are r and t in E_r with (x, t) algebraically independent over k and E_r separable over k(x, t)."
+    - name: Singularity.T3AbhyankarSubfield.hasFreeValues_of_pow_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.17 (Lemma 6.9.7), of the handbook, a step. If u_i ^ N = x_i and x has free values, then u has free values."
+    - name: Singularity.T3AbhyankarSubfield.fg_restrictScalars
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.17 (Lemma 6.9.7), of the handbook, a step. A field that is finite over k(u) is finitely generated over k."
+    - name: Singularity.T3AbhyankarSubfield.trdeg_restrictScalars
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.17 (Lemma 6.9.7), of the handbook, a step. If u is algebraically independent over k, a field that is finite over k(u) has the transcendence degree m over k."
+    - name: Singularity.T3AbhyankarSubfield.exists_free_basis_henselization
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.17 (Lemma 6.9.7), of the handbook, from the theorem of Knaf and Kuhlmann (Theorem 7.4.14) as the named statement KnafKuhlmannTrivialBase. A field l0 that is finite over K_n = k(u) contains y in l0^m, algebraically independent over k with free values, such that l0 lies in the henselization of k(y)."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
