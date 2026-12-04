@@ -23661,6 +23661,30 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.5.30 (Theorem 3.47.2, parts 3 and 4, in case (a)), of the handbook, for Target T3, box B2. In rank one, a value group that is not finitely generated gives M and local uniformization of k(x, w). It uses the named hypothesis T3CaseAInfinite.LimitStepFacts."
+    - name: Singularity.T3RationalMProof.LimitStepFactsRF
+      kind: definition
+      status: known
+      note: "Volume 9, Lemma 7.5.21 and Theorems 7.5.11 and 7.5.13, with Definition 7.5.9, of the handbook, for Target T3, box R1. The named hypothesis T3CaseAInfinite.LimitStepFacts ([Nar21, Proposition 3.5], [NN, Section 7], [Kuh10, Theorem 1.1]) for each valuation of Setting RF. It is a definition, not an axiom."
+    - name: Singularity.T3RationalMProof.mem_valueGroup_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.5.30, of the handbook, for Target T3, box R1. The value of a nonzero element of E = k(x, w) is in the value group of the valuation of Setting RF."
+    - name: Singularity.T3RationalMProof.pow_mem_valueGroup
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.5.36, the step from part 3 to part 1, of the handbook, for Target T3, box R1. If K is finite of degree n over E = k(x, w), then the n! power of each value of K is a value of E."
+    - name: Singularity.T3RationalMProof.not_fg_valueGroup
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.5.36, the step from part 3 to part 1, of the handbook, for Target T3, box R1. If K is finite over E = k(x, w) and the value group of K is not finitely generated, then the value group of E is not finitely generated."
+    - name: Singularity.T3RationalMProof.algebraicIndependent_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.5.30, of the handbook, for Target T3, box R1. If trdeg K = r + 1 and K is finite over k(x, t), then t, x_1, ..., x_r are algebraically independent over k."
+    - name: Singularity.T3RationalMProof.rationalM_of_limitStepFactsRF
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.5.30 (Theorem 3.47.2, part 3, in case (a)), of the handbook, for Target T3, box R1. The named hypothesis T3Assembly.RationalM p r from LimitStepFactsRF r."
     - name: Singularity.T8Nagata.pow_mem_spanAt_pow
       kind: theorem
       status: proved
