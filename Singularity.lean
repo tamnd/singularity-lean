@@ -535,6 +535,7 @@ import Singularity.Valuation.T3StepFunctionField
 import Singularity.Valuation.T3DensityRoute
 import Singularity.Valuation.T3ChartGoodRing
 import Singularity.Valuation.T3ChartStepInput
+import Singularity.Valuation.T3ChartDegreeBound
 import Singularity.Valuation.MonomialFiniteExtAlgMax
 import Singularity.Valuation.T3MonomialBaseDefectless
 import Singularity.Valuation.T3CaseAInfinite
