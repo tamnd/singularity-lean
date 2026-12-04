@@ -17794,6 +17794,38 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.18, Step 1 (Proposition 6.9.8, Step 1), of the handbook. If K^ is a closed subfield with a valuation that is not trivial, K_0 is dense in K^ and b is separable over K^, then there is beta, separable over K_0, with K^(beta) = K^(b), such that the closure of K_0(beta) is K^(b)."
+    - name: Singularity.T3CompletedFiniteDescent.mem_of_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, Steps A and C, of the handbook, Krasner's lemma with the conjugates over a smaller field. Let H0 <= H with H closed in Omega and with a value that is not 0 or 1, let alpha be separable over H0, and let beta in H be closer to alpha than each other root of the minimal polynomial of alpha over H0. Then alpha lies in H."
+    - name: Singularity.T3CompletedFiniteDescent.exists_mem_of_mem_closure_iUnion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, Step C, and Remark 7.4.49 of the handbook, the finite descent. Let H 0 <= H 1 <= ... be closed subfields of Omega, with a value on H 0 that is not 0 or 1. If alpha is separable over H 0 and a limit of elements of the union, then alpha lies in H N for some N."
+    - name: Singularity.T3CompletedFiniteDescent.mem_and_mem_of_add_mul_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, Step A, of the handbook, the absorption of the field of constants. Let b be separable over H0 and c in H0 nonzero with v(c Y) smaller than the distance from b to its other conjugates over H0. Then each closed field H that contains H0 and b + c Y contains b and Y."
+    - name: Singularity.T3CompletedFiniteDescent.exists_mem_ne_zero_valuation_mul_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, Step A, of the handbook, the small factor a^e. If H0 has a value that is not 0 or 1, then for each Y and each kappa > 0 some nonzero c in H0 has v(c Y) < kappa."
+    - name: Singularity.T3CompletedFiniteDescent.exists_pos_le_valuation_sub_root
+      kind: theorem
+      status: proved
+      note: "The least distance from alpha to the other roots of its minimal polynomial over H is positive."
+    - name: Singularity.T3CompletedFiniteDescent.aeval_minpoly_eq_zero_of_isConjRoot
+      kind: theorem
+      status: proved
+      note: "For H0 <= H, each conjugate of alpha over H is a root of the minimal polynomial of alpha over H0."
+    - name: Singularity.T3CompletedFiniteDescent.isSeparable_of_le
+      kind: theorem
+      status: proved
+      note: "For H0 <= H, an element that is separable over H0 is separable over H."
+    - name: Singularity.T3CompletedFiniteDescent.aeval_map_inclusion
+      kind: theorem
+      status: proved
+      note: "The evaluation of a polynomial over H0 after the inclusion of H0 in H."
     - name: Singularity.T3SplitCriterion.mem_of_isSplitOver
       kind: theorem
       status: proved
