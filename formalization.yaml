@@ -24961,6 +24961,58 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.5.30 (Theorem 3.47.2, part 3, in case (a)), of the handbook, for Target T3, box R1. The named hypothesis T3Assembly.RationalM p r from LimitStepFactsRF r."
+    - name: Singularity.T3LimitStepRF.exists_approx
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.45, part 1, of the handbook, for Target T3, box L1. A polynomial with coefficients that are limits of elements of K has approximations over K of the same degree bound."
+    - name: Singularity.T3LimitStepRF.LimitData
+      kind: structure
+      status: proved
+      note: "Volume 9, Lemma 7.5.45, of the handbook, for Target T3, box L1. The setting of LimitStepFacts: a continuous family below a valuation with support 0 and a limit key polynomial."
+    - name: Singularity.T3LimitStepRF.LimitData.val0_apply
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.45, part 2, of the handbook, for Target T3, box L1. The limit augmentation [mu_infinity; phi, 0] takes the value nu(f mod phi) at f."
+    - name: Singularity.T3LimitStepRF.LimitData.supp_val0
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.45, part 2, of the handbook, for Target T3, box L1. The limit augmentation [mu_infinity; phi, 0] has support (phi)."
+    - name: Singularity.T3LimitStepRF.LimitData.irreducible
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.45, part 2, of the handbook, for Target T3, box L1. A limit key polynomial of a family below a valuation with support 0 is irreducible."
+    - name: Singularity.T3LimitStepRF.LimitData.valQ_mk_of_degree_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.45, part 2, of the handbook, for Target T3, box L1. The valuation w of K[X]/(phi) takes the value nu(g) at g(theta) for deg g < deg phi."
+    - name: Singularity.T3LimitStepRF.LimitData.false_of_map_eq_mul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.45, part 1, of the handbook, for Target T3, box L1. A limit key polynomial has no factorization into factors of smaller degree with coefficients that are limits of elements of K."
+    - name: Singularity.T3LimitStepRF.exists_valuation_pow_lt_of_algebraic
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 4.5.1, of the handbook, for Target T3, box L1. An archimedean value group stays archimedean in an algebraic extension."
+    - name: Singularity.T3LimitStepRF.relIndex_eq_of_defectless
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.45, parts 3 and 4, and Volume 3, Definition 3.2.1, of the handbook, for Target T3, box L1. In rank one, with a defectless henselization of K, the index of Gamma_0 in the group of the limit values in degree less than deg phi is deg phi."
+    - name: Singularity.T3LimitStepRF.limitStepFacts_of_defectless
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.45, part 4, and Lemma 7.5.21, part 1, of the handbook, for Target T3, box L1. The named hypothesis T3CaseAInfinite.LimitStepFacts from an archimedean value group of the constants and a defectless henselization."
+    - name: Singularity.T3LimitStepRF.henselizationDefect_eq_one_of_abhyankarDefectless
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 5.12.4, part 1, of the handbook, for Target T3, box L1. The bridge from the named hypothesis T3QuotedInputs.AbhyankarDefectless: each finite extension of k(x) in an algebraic closure with a valuation compatible with V has defect 1."
+    - name: Singularity.T3LimitStepRF.limitStepFactsRF_of_defectless
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.45 and Corollary 5.12.4, part 1, with Definition 7.5.9, of the handbook, for Target T3, box L1. LimitStepFactsRF r from AbhyankarDefectless, without [Nar21] and [NN]."
+    - name: Singularity.T3LimitStepRF.rationalM_of_defectlessRF
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.5.30 (Theorem 3.47.2, part 3, in case (a)), with Lemma 7.5.45, of the handbook, for Target T3, box L1. The named hypothesis T3Assembly.RationalM p r from AbhyankarDefectless."
     - name: Singularity.T8Nagata.pow_mem_spanAt_pow
       kind: theorem
       status: proved
