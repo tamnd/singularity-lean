@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the local algebra of the kernel K1 of Target T8 (milestone S16, issue #686) from the research note on the core of K1, with the corrections of its referee report, in `Singularity/Valuation/T8KernelOneCore.lean`. `T8KernelOneCore.subset_invertibleLocus_of_isIso_over` is Proposition O, part 2: if $I \mathcal{O}_W$ is invertible and $\sigma \colon W \to U$ is an isomorphism over an open set $O$, then $I$ is invertible on $O$. `T8KernelOneCore.not_isInvertibleAt_span_pair` is Lemma 12.16.5, part 2: two relatively prime elements of the maximal ideal of a local ring do not generate an invertible ideal, with no domain or UFD hypothesis. `T8KernelOneCore.exists_prime_ne_maximal_of_span_pair` is Proposition O, part 1, the algebraic core: in a Noetherian local ring of dimension at least 3, two elements of the maximal ideal lie in a prime other than the maximal ideal. The note stated it without the hypothesis that $f$ and $g$ lie in the maximal ideal, which is false for $f = 1$. State the log form of K1, `WeakPrincipalizationFourQPLog` (Conjecture 12.16.37 of the note), and Theorem C, `weakPrincipalizationFourQP_of_log` (Theorem 12.16.38), against `WeakPrincipalizationFourQP`, with quasi-projectivity and dimension exactly 4, in `Singularity/Statements/PrincipalizationQP.lean`. `K1^log` is open, Theorem C is proved in the note but not in Lean, and K1 stays open.
+
 ## 0.9.15 - 2026-12-04
 
 ### Added
