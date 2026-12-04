@@ -23821,3 +23821,71 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box K5. K1, the projective bridge and K2 over every field of characteristic p give PatchFourOfAlgClosed p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5DerivationBound.forall_valuation_derivation_le_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The constant of L(theta). If each polynomial over L of degree less than the dimension of a power basis with the generator theta splits over L, a constant B is valid for a derivation D on L(theta) if and only if it is valid on L and on the elements theta - c, c in L. In additive notation C_D(L(theta)) = max(C_D(L), T).'
+    - name: Singularity.T5DerivationBound.valuation_derivation_multiset_prod_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The logarithmic derivative of a finite product: if v(D x) <= B v(x) for each factor x, the same bound holds for the product.'
+    - name: Singularity.T5DerivationBound.valuation_derivation_le_max
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. A constant B0 on L and a constant T on the elements theta - c give the constant max B0 T on L(theta).'
+    - name: Singularity.T5DerivationBound.derivation_sub_pow_add_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. For theta^p - theta = a in characteristic p, D(a - c^p + c) = -D(theta - c).'
+    - name: Singularity.T5DerivationBound.forall_valuation_derivation_le_of_jump
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The jump bound in multiplicative form on the field: with the conclusion of the derivation test for dependence as a hypothesis, max(B0, B0 delta^(p - 1)) is valid on L(theta). In additive notation C_D(L(theta)) <= C_D(L) + (p - 1)|d|.'
+    - name: Singularity.T5DerivationBound.sub_le_mul_abs
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. A jump bounds the dependence: with the conclusion of the derivation test for dependence as a hypothesis, C1 - C0 <= (p - 1)|d| for d = dist(theta, L). The proof needs no limit.'
+    - name: Singularity.T5DerivationBound.ne_zero_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. A jump C0 < C1 of the best constant along an Artin-Schreier step forces d != 0, that is, a dependent step.'
+    - name: Singularity.T5DerivationBound.sub_le_mul_abs_of_le_of_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The sharper form of the jump bound of the referee: the distance over L_X = L(x^(1/p^infinity)) bounds the jump over L.'
+    - name: Singularity.T5DerivationBound.sub_le_mul_sum_abs
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The telescoping of the step bounds along a chain: C(L_n) - C(L_0) <= (p - 1) times the sum of the |d_i|.'
+    - name: Singularity.T5DerivationBound.exists_isDependent_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. A rise of the constant along a chain forces a dependent step, for a named predicate IsDependent of the steps.'
+    - name: Singularity.T5DerivationBound.exists_isDependent_of_rise
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. With the monotonicity of the constants: a field L inside the top of a chain with C(L) > C(L_0) forces a dependent step of the chain.'
+    - name: Singularity.T5DerivationBound.levelLimit
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The limit of p^l (D_l - delta) for a sequence D_l of distances on the Frobenius levels of a gap-step base.'
+    - name: Singularity.T5DerivationBound.levelLimit_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. If D_l = delta + d / p^l for all large l, the limit of p^l (D_l - delta) is d, so d depends on the base only.'
+    - name: Singularity.T5DerivationBound.le_of_forall_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The monotonicity of the number d of a gap-step base: D_l <= D''_l for each l gives d <= d''.'
+    - name: Singularity.T5DerivationBound.exists_eventually_unique_min
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The last step of the Taylor form of the test: for finitely many affine functions with distinct slopes, one index gives the minimum at mu and is the only index with the minimum for each gamma < mu near mu.'
+    - name: Singularity.T5DerivationBound.tendsto_inf'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The minimum of finitely many affine functions with distinct slopes tends to its value at mu as gamma increases to mu.'
+    - name: Singularity.T5DerivationBound.lt_iff_of_eq_inf'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The comparison of the two constants of the Taylor form of the test: Lambda_2 < Lambda(N) if and only if some j != 1 has q_j + j mu < q_1 + mu.'
