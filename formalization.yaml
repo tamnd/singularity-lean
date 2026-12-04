@@ -14782,6 +14782,130 @@ status:
       kind: theorem
       status: proved
       note: "Research notes on Target T3, A11, link L1. The same for a rational coordinate system ζ of K."
+    - name: Singularity.T3RationalComplete.pmon_mem_adjoin_image
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Theorem A7.5, Step 1. A p-monomial with the support in s is in K^p(w_i : i ∈ s)."
+    - name: Singularity.T3RationalComplete.IsPBasisFamily.mem_adjoin_iff_coeff
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Theorem A7.5, Step 1. x is in K^p(ξ_i : i ∈ s) if and only if its coefficients at the exponents with support outside s are 0."
+    - name: Singularity.T3RationalComplete.IsPBasisFamily.adjoin_univ_eq_top
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Theorem A7.5, Step 1. The field of a whole p-basis is K."
+    - name: Singularity.T3RationalComplete.IsPBasisFamily.exists_not_mem_adjoin_compl
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.10, part 2, of the handbook, for a set of slots. If g is not in K^p(ξ_i : i ∈ s), then g is not in K^p(ξ_i : i ≠ j) for some j outside s."
+    - name: Singularity.T3RationalComplete.IsPBasisFamily.exists_adjoin_eq
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Theorem A7.5, Step 1. Each field E with K^p ⊆ E is K^p(ξ'_i : i ∈ s) for a p-basis ξ' that agrees with ξ outside s."
+    - name: Singularity.T3RationalComplete.IsPBasisFamily.finrank_adjoin_compl
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 1. [K : K^p(ξ_i : i ≠ j)] = p."
+    - name: Singularity.T3RationalComplete.IsPBasisFamily.exists_adjoin_compl_eq
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 1. Each field E with K^p ⊆ E and [K : E] = p is K^p(ξ'_i : i ≠ j) for a p-basis ξ'."
+    - name: Singularity.T3RationalComplete.toPth
+      kind: definition
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 1. An intermediate field over k that contains K^p, as an intermediate field over K^p."
+    - name: Singularity.T3RationalComplete.mem_toPth
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 1. The members of toPth E are the members of E."
+    - name: Singularity.T3RationalComplete.finrank_toPth
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 1. The degree [K : E] does not depend on the base field of E."
+    - name: Singularity.T3RationalComplete.exists_adjoin_compl_eq_of_finrank_eq
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 1, for an intermediate field over k."
+    - name: Singularity.T3PolynomialLine.approxSubfield_le_adjoin
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.7. The field K^p(w_i : i ∈ s) is closed."
+    - name: Singularity.T3PolynomialLine.adjoin_le_approxSubfield
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.7. The field k(ζ^p, w_i : i ∈ s) is dense in K^p(w_i : i ∈ s)."
+    - name: Singularity.T3PolynomialLine.approxSubfield_adjoin_eq
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.7, the closure claim. K^p(w_i : i ∈ s) is the closure of k(ζ^p, w_i : i ∈ s)."
+    - name: Singularity.IsRationalCoordinateSystem.map_algEquiv
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.7. An isomorphism of valued fields over k maps a rational coordinate system to a rational coordinate system."
+    - name: Singularity.T3PolynomialLine.pthPowerAdjoin_map
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.7. A ring isomorphism maps F^p(c) onto F'^p(σ c)."
+    - name: Singularity.T3PolynomialLine.IsDescentElement
+      kind: definition
+      status: proved
+      note: "Research notes on Target T3, R4, Definition R4.4. The set 𝒜(F)."
+    - name: Singularity.T3PolynomialLine.IsDescentElement.map_algEquiv
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, R4, the proof of Lemma R4.6, part 2. An isomorphism of valued fields over k maps 𝒜(L) into 𝒜(L')."
+    - name: Singularity.T3PolynomialLine.isDescentElement_algEquiv_iff
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, R4, the proof of Lemma R4.6, part 2. The set 𝒜 is invariant under an isomorphism of valued fields over k."
+    - name: Singularity.T3PolynomialLine.isDescentElement_map_iff
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.7, the claim on 𝒜. The condition c ∈ 𝒜(E) moves to E' = φ(E)."
+    - name: Singularity.T3PolynomialLine.conjDerivation
+      kind: definition
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 4. The derivation D = φ⁻¹ ∘ D' ∘ φ."
+    - name: Singularity.T3PolynomialLine.conjDerivation_apply
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 4. The value of the conjugate derivation."
+    - name: Singularity.T3PolynomialLine.conjDerivation_ne_zero_iff
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 4. D ≠ 0 if and only if D' ≠ 0."
+    - name: Singularity.T3PolynomialLine.conjDerivation_apply_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 4. D kills E if and only if D' kills φ(E)."
+    - name: Singularity.T3PolynomialLine.mem_adjoin_symm_comp_iff
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 4. k[φ⁻¹ ∘ ζ] = φ⁻¹(k[ζ])."
+    - name: Singularity.T3PolynomialLine.conjDerivation_mem_adjoin
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 4. If D' keeps k[ζ], then D keeps k[φ⁻¹ ∘ ζ]."
+    - name: Singularity.T3PolynomialLine.exists_conj_line
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, part 4, with the ring k[ζ] in the place of k[[ζ]]."
+    - name: Singularity.T3PolynomialLine.exists_polynomial_transport
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L1, with the closure, the rationality and the set 𝒜 of Corollary A7.7, for E = K^p(ξ_i : i ∈ s)."
+    - name: Singularity.T3PolynomialLine.exists_polynomial_line_of_pow_mem
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Theorem A7.5, Step 1, and A11, link L1, for each field E with K^p ⊆ E."
+    - name: Singularity.T3PolynomialLine.exists_polynomial_line_of_finrank_eq
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A7, Corollary A7.6, parts 1 and 2, and Corollary A7.7, and A11, link L1, for a field E with [K : E] = p."
+    - name: Singularity.T3PolynomialLine.exists_polynomial_line_of_isRationalCoordinateSystem_of_finrank_eq
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L1. The same for a rational coordinate system ζ of K and [K : E] = p."
     - name: Singularity.T3CompletionDegree.pSubring_bot_eq
       kind: theorem
       status: proved
