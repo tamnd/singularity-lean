@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Prove the perturbation step of Theorem 7.4.19 (Theorem 6.9.9) of Volume 9 of the handbook for box B8 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3PerturbStep.lean`. `Singularity.T3PerturbStep.hrWith_of_perturbation` moves the generators `y` of Proposition 7.4.18 into `F_n` with the quoted perturbation of generators `PerturbationOfGenerators` (Theorem 3.52.6), when `(T', y)` has an analytic bound, and gives HR($F_n$). `hrWith_map_of_perturbation` gives HR($E_n$). `exists_hrWith_of_exists_hrWith_map` is the case $d \le m$, from HR($E_n$), which is the conclusion of Theorem 7.3.12. The analytic bound of the case $d = m + 1$ (from Theorem 7.2.15) and Proposition 7.4.18 are not proved.
+- Prove the second claim of Corollary 7.4.20 (Corollary 6.9.10) of Volume 9 of the handbook from the conclusion of Theorem 7.4.19 for $E_r$, for box B8 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3TowerShift.lean`. `Singularity.T3TowerShift.closure_map_iterateFrobenius_union_eq` proves $K.E_r^{p^n} = E_{r+n}$, `exists_hrWith_closure_iff` proves that HR($F_n$) holds if and only if HR($E_n$) holds, and `hrWith_of_hrWith_shift` gives HR($F_N$) and HR($E_N$) for each $N \ge r + n_0$ when HR($K.E_r^{p^n}$) holds for each $n \ge n_0$. Theorem 7.4.19 itself is not proved.
 
 ## 0.9.4 - 2026-12-04
 
