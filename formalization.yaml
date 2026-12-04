@@ -15489,7 +15489,7 @@ status:
     - name: Singularity.T3HRSmall.CompletionIsAlgClosed
       kind: definition
       status: statement
-      note: "Volume 9, Section 7.2 of the handbook, fact (F6), the part on completions, a quoted result [Kuh-book]. The completion of an algebraically closed valued field of rank one is algebraically closed. This is a definition of a proposition, not an axiom."
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), the part on completions, a quoted result [Kuh-book]. The completion of an algebraically closed valued field of rank one is algebraically closed. This is a definition of a proposition, not an axiom. Singularity.T3CompletionAlgClosed.completionIsAlgClosed_holds proves it (Proposition 7.3.18)."
     - name: Singularity.T3HRSmall.linearIndependent_logValue_iff
       kind: theorem
       status: proved
@@ -15534,6 +15534,22 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.16, part 2 (Corollary 6.8.13, part 2), and Exercise 6 of Section 7.2 of the handbook, for each d, with fact (F6). If K is in F' and F' is in the henselization of K, and HR(F') holds, then HR(K) holds."
+    - name: Singularity.T3CompletionAlgClosed.norm_eval_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.3.18 of the handbook, a step of the proof. If p has degree at most n and each coefficient has a norm at most eps, then the norm of p(x) is at most (n + 1) eps max(|x|, 1) ^ n."
+    - name: Singularity.T3CompletionAlgClosed.isAlgClosed_of_denseRange
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.3.18 of the handbook, for normed fields. A complete normed field with an ultrametric norm and an algebraically closed dense subfield is algebraically closed, in each characteristic."
+    - name: Singularity.T3CompletionAlgClosed.completionIsAlgClosed_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.3.18 of the handbook, the last claim of fact (F6) of Section 7.2. The completion of an algebraically closed valued field of rank one is algebraically closed. This proves the named hypothesis CompletionIsAlgClosed."
+    - name: Singularity.T3CompletionAlgClosed.hrSmall_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.22 with Proposition 7.3.18 of the handbook. The named statement HRSmall p r of Target T3 holds with no hypothesis."
     - name: Singularity.T3IndexChain.relfinrank_closure_insert_eq
       kind: theorem
       status: proved

@@ -180,7 +180,7 @@ theorem denseSubfield_completion :
 
 end Completion
 
-/-- **Fact (F6), the part on completions** (Volume 9, Section 7.2 of the handbook, fact (F6), quoted from [Kuh-book], F.-V. Kuhlmann, Valuation Theory, book in preparation). "If a valued field of rank one is algebraically closed, then so is its completion." Here a valued field of rank one is a field `L` with a valuation with values in `ℝ≥0` that is not trivial, and the completion is `UniformSpace.Completion L` with the valuation `Valued.valuedCompletion`. The library proves this only in characteristic 0 (`IsAlgClosed.of_denseRange`), so it is a named hypothesis here. -/
+/-- **Fact (F6), the part on completions** (Volume 9, Section 7.2 of the handbook, fact (F6), quoted from [Kuh-book], F.-V. Kuhlmann, Valuation Theory, book in preparation). "If a valued field of rank one is algebraically closed, then so is its completion." Here a valued field of rank one is a field `L` with a valuation with values in `ℝ≥0` that is not trivial, and the completion is `UniformSpace.Completion L` with the valuation `Valued.valuedCompletion`. The library proves this only in characteristic 0 (`IsAlgClosed.of_denseRange`), so it is a named hypothesis here. `Singularity.T3CompletionAlgClosed.completionIsAlgClosed_holds` proves it in each characteristic (Proposition 7.3.18). -/
 def CompletionIsAlgClosed : Prop :=
   ∀ (L : Type u) [Field L] [IsAlgClosed L] [Valued L ℝ≥0],
     (Valued.v : Valuation L ℝ≥0).IsNontrivial → IsAlgClosed (UniformSpace.Completion L)
