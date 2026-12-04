@@ -23409,3 +23409,59 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Proposition H8.4, part 3. HR4 holds if and only if it holds on cell 4.'
+    - name: Singularity.T8ProjectiveModels.normalizationChart_mono
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, projective form of the Fund_4 route (handbook Volume 9, Definition 12.6.1). The normalization of a chart grows with the chart.'
+    - name: Singularity.T8ProjectiveModels.mem_normalizationChart_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, projective form of the Fund_4 route (handbook Volume 9, Definition 12.6.1). The normalization of a chart is integrally closed in K.'
+    - name: Singularity.T8ProjectiveModels.mem_centerLocalRing_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, projective form of the Fund_4 route (handbook Volume 9, Definition 12.6.1). If a chart B in V is integrally closed in K, then its local ring at the center of V is integrally closed in K.'
+    - name: Singularity.T8ProjectiveModels.normalizationChart_subset_centerLocalRing_normalizationChart
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, projective form of the Fund_4 route (handbook Volume 9, Definition 12.6.1). If a chart C is in the local ring of the normalization of Q at the center of V, then so is the normalization of C. No hypothesis on the fraction field of Q is necessary.'
+    - name: Singularity.T8ProjectiveModels.projectiveChart_mul
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, projective form of the Fund_4 route (handbook Volume 9, Definition 12.6.1). The Segre lemma for charts: for t in T and t prime in T prime, both not zero, the chart of the product set for t t prime is the compositum of the charts for t and for t prime.'
+    - name: Singularity.T8ProjectiveModels.projModel_mul
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, projective form of the Fund_4 route (handbook Volume 9, Definition 12.6.1). The Segre lemma for models: the projective closure of Spec k[T T prime] is the join of the projective closures of Spec k[T] and Spec k[T prime].'
+    - name: Singularity.T8ProjectiveModels.isProjectiveNormal_normalization_projModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, projective form of the Fund_4 route (handbook Volume 9, Definition 12.6.1). The normalization of the projective closure of Spec k[T] is projective normal for T, if 1 is in T.'
+    - name: Singularity.T8ProjectiveModels.isProjectiveNormal_normalization_join
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, projective form of the Fund_4 route (handbook Volume 9, Definition 12.6.1). The normalization of the join of two projective models is projective normal for the product set. The two models need not be normal.'
+    - name: Singularity.T8ProjectiveModels.exists_projModel_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, projective form of the Fund_4 route (handbook Volume 9, Definition 12.6.1). Each affine model k[s] is a chart of the projective closure of Spec k[s with 1], and this projective closure is a model.'
+    - name: Singularity.T8ProjectiveModels.exists_complete_of_finite_proj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, projective form of the Fund_4 route (handbook Volume 9, Definition 12.6.1). The complete model of exists_complete_of_finite can be the projective closure of Spec k[T] for one finite set T with 1 in T.'
+    - name: Singularity.T8ProjectiveModels.exists_completion_of_isModel_proj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, projective form of the Fund_4 route (handbook Volume 9, Definition 12.6.1). Each model M has a complete normal model that is projective normal and that maps to M above M.'
+    - name: Singularity.T8ProjectiveModels.exists_isNormalCompletion_singleton_proj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, projective form of the Fund_4 route (handbook Volume 9, Definition 12.6.1). An affine model has a normal completion that is projective normal.'
+    - name: Singularity.T8ProjectiveModels.IsQuasiProjectiveModel
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, projective form of the Fund_4 route (handbook Volume 9, Definition 12.6.1). The model W is quasi-projective: it has its local rings in a complete normal model that is projective normal.'
+    - name: Singularity.T8ProjectiveModels.isQuasiProjectiveModel_of_isProjectiveNormal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, projective form of the Fund_4 route (handbook Volume 9, Definition 12.6.1). A complete normal model that is projective normal is quasi-projective.'
