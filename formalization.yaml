@@ -15150,6 +15150,26 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5), of the handbook, from the theorem of Temkin (Theorem 7.4.13) with the facts (A1) to (A6) as the named statement TemkinSplitDisc. For each large n there are a field l, finite and separable over hat K_n, and a coordinate T, transcendental over l, with hat F_n the closure of l(T) and dist(T, tilde l) finite."
+    - name: Singularity.T3PerturbStep.hasFreeValues_of_valuation_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9), of the handbook, a step. If v(y'_i) = v(y_i) for each i and y has free values, then y' has free values."
+    - name: Singularity.T3PerturbStep.exists_close
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9), of the handbook, a step, fact (F5). A nonzero limit y of elements of A has an element a of A with v(a - y) below v(c) and v(y)."
+    - name: Singularity.T3PerturbStep.hrWith_of_perturbation
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9), the case d = m + 1, the step after Proposition 7.4.18, of the handbook, from the perturbation of generators (Theorem 3.52.6) as the named statement PerturbationOfGenerators. If (T', y) has an analytic bound and each y_i is a limit of elements of L, then HR(L) holds with (y', T') for some y' in L^m. The analytic bound is a hypothesis."
+    - name: Singularity.T3PerturbStep.hrWith_map_of_perturbation
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9), the case d = m + 1, of the handbook, with Lemma 7.4.12, part 4. In the situation of hrWith_of_perturbation, HR(phi_n(L)) holds with (phi_n(y'), phi_n(T')). For L = F_n this is HR(E_n)."
+    - name: Singularity.T3PerturbStep.exists_hrWith_of_exists_hrWith_map
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9), the case d at most m, of the handbook. HR(phi_n(L)) gives HR(L). For L = F_n this is the step from HR(E_n), the conclusion of Theorem 7.3.12, to HR(F_n)."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
