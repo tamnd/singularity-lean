@@ -13986,6 +13986,66 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.36 of the handbook, side 2. If t_2 has a finite distance from E and c_0 is in K_0, then no affine tower under (H1) and (H2) starts at t_2 - c_0.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicMove.slope_lt_valuation_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.38, part 1, of the handbook. After an isoclinic additive move from s to s'' over the henselian field L with the slope kappa, each d in L has kappa < v(s'' - d).'
+    - name: Singularity.T5Isoclinic.IsIsoclinicMove.valuation_sub_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.38, part 1, of the handbook. After an isoclinic additive move from s to s'' over L, each d in L has v(s - A(d)) = v(s'' - d)^q with q = p^e.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicMove.hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.38, part 1, of the handbook. After an isoclinic additive move from s to s'' over L, the distance of s'' from each field M contained in L is finite.'
+    - name: Singularity.T5Data.zpow_le_of_zpow_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.40, the case m = 1, of the handbook. In a linearly ordered group with zero, if g is not 0, g < 1 and g^n < 1 with n an integer, then g^n is at most g.'
+    - name: Singularity.T5Data.exists_lt_one_forall_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.40, the case K'' = K_0 and m = 1, of the handbook. In the data of Target T5 with m = 1, there is b < 1 such that each c in K_0 with v(c) < 1 has v(c) at most b. The values of K_0 are the integer powers of v(x_0), and v(x_0) is not 1.'
+    - name: Singularity.T5Data.exists_valuation_sub_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.40, proof of part 1, of the handbook. In the data of Target T5, let K'' be an intermediate field in K_0, let b bound the values below 1 of K'', and let c in K'' have v(c) at most 1. Then there is gamma in k with v(c - gamma) at most b.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.exists_valuation_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.38, part 2, of the handbook, in the form of single elements. For an affine tower with K_0 in L_n and the coefficients and the constant of the move n in K_0, each d in K_0 gives d'' = c_n + A_n(d) in K_0 with v(s_n - d'') = v(s_(n+1) - d)^(q_n).'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.slope_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.38, part 3, of the handbook. In the data of Target T5, for an affine tower in F^h with constants of value at most 1, each slope is less than 1.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.valuation_coeff_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.38, part 3, of the handbook. In the data of Target T5, for an affine tower in F^h with constants of value at most 1, each coefficient has a value less than 1.'
+    - name: Singularity.T5AffineTower.not_isAffineIsoclinicTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.39, part 1, of the handbook. In the data of Target T5 with K_0 in L_0, there is no affine tower in F^h under (H1) and (H2) with coefficients and constants in K_0.'
+    - name: Singularity.T5AffineTower.not_isAffineIsoclinicTower_of_discrete
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.40, part 1, of the handbook. In the data of Target T5, let K'' be an intermediate field in K_0 with b < 1 such that each y in K'' with v(y) < 1 has v(y) at most b, and let K_0 be in L_0. Then there is no affine tower in F^h with coefficients and constants in K'' and constants of value at most 1.'
+    - name: Singularity.T5IsoclinicLimit.not_isInfiniteIsoclinicTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.39, part 1, of the handbook. In the data of Target T5 with K_0 in L_0, there is no infinite tower of isoclinic additive moves in F^h with coefficients in K_0 of value at most b < 1.'
+    - name: Singularity.T5IsoclinicLimit.not_isInfiniteIsoclinicTower_of_slope_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.39, part 2, of the handbook, in the form of one side. In the data of Target T5 with K_0 in L_0, there is no infinite tower of isoclinic additive moves in F^h with coefficients in K_0 and slopes at most b < 1.'
+    - name: Singularity.T5IsoclinicLimit.not_isInfiniteIsoclinicTower_of_discrete
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.40, part 2, of the handbook, in the form of one side. In the data of Target T5, let K'' be an intermediate field in K_0 with discrete values below 1, and let K_0 be in L_0. Then there is no infinite tower of isoclinic additive moves in F^h with coefficients in K''.'
+    - name: Singularity.T5AffineTower.not_isAffineIsoclinicTower_of_fin_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.40, part 1, with K'' = K_0, of the handbook. In the data of Target T5 with m = 1 and K_0 in L_0, there is no affine tower in F^h with coefficients and constants in K_0 and constants of value at most 1.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved
