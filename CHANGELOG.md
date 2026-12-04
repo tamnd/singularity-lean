@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.9 - 2026-12-04
+
 ### Added
 
 - Prove Theorem 7.4.19 (Theorem 6.9.9) of Volume 9 of the handbook in the case `d = m + 1`, from the data of Proposition 7.4.15, HR after a purely inseparable extension of the base, for box B8 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3BaseChangeHR.lean`. `Singularity.T3BaseChangeHR.hrWith_fieldFn_of_coordinate` gives `y ∈ F_n^m` and `T'` in a given field `B` with `F ⊆ B ⊆ F_n` such that HR(`F_n`) holds with `(y, T')` and HR(`E_n`) holds with `(y ^ p ^ n, T' ^ p ^ n)`. The theorem of Knaf and Kuhlmann and the perturbation of generators enter as the named hypotheses `KnafKuhlmannTrivialBase` and `PerturbationOfGenerators`. `hrWith_of_le_henselization` is the perturbation step, and `map_fieldFn`, `isSeparable_fieldFn` and `pDegree_closure_fieldFn` are parts 1 and 5 of Lemma 7.4.12 (Lemma 6.9.1) for `F_n = F(u)`.
