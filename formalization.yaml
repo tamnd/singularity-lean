@@ -12994,6 +12994,34 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 2, box C3. The case split on the distance of t1 from k(x): in the data of Part T5-R the property M of F follows from the case of a finite distance alone, because cell 1 is proved.'
+    - name: Singularity.T5DimThree.IsImmediateSecondLevel
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A5. The data of Part T5-R with no condition on the distance of t2 from k(x, t1) (Part 9, Definition 9.1.1 of the handbook).'
+    - name: Singularity.T5DimThree.denseSubfield_base
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A5, Part 9, Theorem 9.2.4, part 1 of the handbook. For m = 1 both distances are infinite, so k(x) is dense in F.'
+    - name: Singularity.T5DimThree.propertyMDimThree_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A5, Part 9, Theorem 9.2.4, part 4 of the handbook (dimension three). For m = 1, F = k(x1, t1, t2) has the property M, with no condition on the distance of t2 and no hypothesis of Target T5. The proof uses cell 1 and Target T4.'
+    - name: Singularity.T5DimThree.propertyMSecondLevelDimThree_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A5. PropertyMSecondLevel p for m = 1 holds for each p.'
+    - name: Singularity.T5DimThree.localUniformizationSecondLevelTranscendental_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A7 from box A2, Volume IX, Lemma 3.45.6 of the handbook. In the data of Part T5-R, if the approximation type of t2 over k(x, t1) is not algebraic, then V has local uniformization.'
+    - name: Singularity.T5DimThree.localUniformizationDimThree_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A7 from box A5, Part 9, Theorem 9.2.4 and Volume IX, Lemma 3.45.6 of the handbook. For m = 1, V has local uniformization.'
+    - name: Singularity.T5DimThree.localUniformizationSecondLevel_of_propertyMSecondLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A7 from box A1 in a conditional form. Part T5-R gives local uniformization of F. This is not a proof of local uniformization: Part T5-R is open.'
     - name: Singularity.T5OneStep.mem_of_krasner_of_isHenselianIn
       kind: theorem
       status: proved
@@ -20841,6 +20869,18 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T9, issue #677, box F2. Volume IX, Lemma 3.58.5, part 3 and Theorem 3.58.7 of the handbook. In rank one, a pseudo Cauchy sequence in E with the limit t is of transcendental type over E if and only if it is of transcendental type over the henselization of E.'
+    - name: Singularity.T9ApproximationType.range_valuation_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box D4, Volume IX, Lemma 3.58.5, part 1 of the handbook. Let H be an algebraic extension of E in which E is dense, and let t not be in H. Then the sets of values v(t - c) with c in E and with c in H are the same.'
+    - name: Singularity.T9ApproximationType.hasTranscendentalApproximationType_iff_of_dense
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box D4, Volume IX, Lemma 3.58.5, part 2 of the handbook. For a valuation with an archimedean value group and an algebraic extension H of E in which E is dense, the approximation type of t is transcendental over E if and only if it is transcendental over H.'
+    - name: Singularity.T9ApproximationType.hasTranscendentalApproximationType_henselization_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box D4, Volume IX, Lemma 3.58.5, parts 1 and 2 of the handbook. In an algebraically closed field with a valuation of rank one, the approximation type of t over E is transcendental if and only if the approximation type of t over the henselization of E is transcendental.'
     - name: Singularity.T9Subfield.hasPropertyM_adjoin
       kind: theorem
       status: proved
