@@ -35,6 +35,7 @@ Write `v` for the valuation and `L_0 = k[x_1^{±1}, ..., x_r^{±1}]`.
 
 ## Main results
 
+* `Singularity.T2ChainM.exists_state_of_charts`: the charts of one chain give its states (Theorem 5.13.11, part 1).
 * `Singularity.T2ChainM.chainStates_of_chainCharts`: the charts give the states (Theorem 5.13.11, part 1).
 * `Singularity.T2ChainM.chainM_of_keyChain_of_chainStates`: the hypotheses `KeyChain` and `ChainStates` give the hypothesis B12.
 * `Singularity.T2ChainM.chainM_of_keyChain_of_chainCharts`: the hypotheses `KeyChain` and `ChainCharts` give the hypothesis B12.
@@ -324,12 +325,25 @@ def ChainCharts (p r : ℕ) : Prop :=
 
 section States
 
-/-- **The states of a chain from the charts** (Volume 9, Theorem 5.13.11, part 1 of the handbook). The charts of Theorem 5.13.10 (`ChainCharts`) give the hypothesis `ChainStates`.
+/-- **The states of one chain from its charts** (Volume 9, Theorem 5.13.11, part 1 of the handbook). Let `Q` be a chain in Setting C, and assume that each level `n` has a chart for each `(Z, S)` as in `ChainCharts`. Then for each finite set `S` of nonzero elements of `E' = k(x, w)` there is a state `(A, D)` of `E'` such that each element of `S` is a monomial of `(A, D)` and `S` is totally ordered by divisibility in `A`. The lemma asks for no condition on the characteristic and no monomial data.
 
 The proof. Each `σ` of the finite set `Σ` is `F_σ(w) / G_σ(w)` with `F_σ, G_σ ∈ k[x][y]` (`Singularity.T2FiniteChainM.exists_eq_div`). Choose `n` such that `deg Q_n` is larger than the degrees of all `F_σ` and `G_σ` (`IsKeyChain.le_natDegree`). A first chart of level `n` for the set `Z` of the `F_σ` and `G_σ` shows that the values of `Σ` lie in `Γ_n`. A second chart for `Z` and the set of the quotients `v(σ) / v(τ) ≤ 1` gives the state. Each `σ` is a unit times a monomial `z^{b_σ}`. If `v(σ) ≤ v(τ)`, then `v(σ / τ) = ζ^c` with `c ∈ ℕ^r`, the independence of `ζ` gives `b_σ - b_τ = c`, and so `σ / τ ∈ A`. -/
-theorem chainStates_of_chainCharts {p r : ℕ} (hC : ChainCharts.{u} p r) : ChainStates.{u} p r := by
+theorem exists_state_of_charts {k K : Type*} [Field k] [Field K] [Algebra k K] {r : ℕ}
+    {V : ValuationSubring K} {g : Fin r → Additive V.ValueGroupˣ} {x : Fin r → K} {w : K}
+    {Q : ℕ → K[X]} {γ : ℕ → V.ValueGroupˣ} (hQ : IsKeyChain k V g x w Q γ)
+    (hC : ∀ (n : ℕ) (Z : Finset K[X]) (S : Finset V.ValueGroupˣ),
+      (∀ f ∈ Z, f ≠ 0 ∧ (∀ i, f.coeff i ∈ laurentRing k x) ∧ f.natDegree < (Q n).natDegree) →
+      (∀ s ∈ S, s ∈ chainLevel V g γ n ∧ (s : V.ValueGroup) ≤ 1) →
+      ∃ (A : Subalgebra k (IntermediateField.adjoin k (insert w (Set.range x))))
+        (z : Fin r → A) (ζ : Fin r → V.ValueGroupˣ),
+        IsChart V (IntermediateField.adjoin k (insert w (Set.range x))) w (chainLevel V g γ n) Z S
+          A z ζ)
+    (S : Finset (IntermediateField.adjoin k (insert w (Set.range x)))) (hS : ∀ s ∈ S, s ≠ 0) :
+    ∃ (A : Subalgebra k (IntermediateField.adjoin k (insert w (Set.range x)))) (D : Finset A),
+      IsState (V.comap (algebraMap (IntermediateField.adjoin k (insert w (Set.range x))) K))
+        A D ∧ (∀ s ∈ S, IsMonomial A D s) ∧ IsTotallyOrderedByDivisibility A S := by
   classical
-  intro k K _ _ _ _ _ V _ _ hdata g x w Q γ hM hind hQ
+  revert S hS
   set E := IntermediateField.adjoin k (insert w (Set.range x)) with hE
   intro S hS
   -- Each element of `S` is a quotient of two polynomials in `L_0[w]`.
@@ -370,7 +384,7 @@ theorem chainStates_of_chainCharts {p r : ℕ} (hC : ChainCharts.{u} p r) : Chai
     have h2 := hQ.le_natDegree n
     omega
   -- A first chart: the values of `Z` lie in `Γ_n`.
-  obtain ⟨A₁, z₁, ζ₁, hc₁⟩ := hC k K V hdata g x w Q γ hM hind hQ n Z ∅ hZ' (by simp)
+  obtain ⟨A₁, z₁, ζ₁, hc₁⟩ := hC n Z ∅ hZ' (by simp)
   have hvalZ : ∀ f ∈ Z, ∃ μ ∈ chainLevel V g γ n, (μ : V.ValueGroup) = V.valuation (f.eval w) := by
     intro f hf
     obtain ⟨u, b, hu, hfu⟩ := hc₁.monomial f hf
@@ -396,7 +410,7 @@ theorem chainStates_of_chainCharts {p r : ℕ} (hC : ChainCharts.{u} p r) : Chai
     obtain ⟨⟨q, hq, rfl⟩, hle⟩ := hρ
     rw [Finset.mem_product] at hq
     exact ⟨mul_mem (hνlevel _ hq.2) (inv_mem (hνlevel _ hq.1)), hle⟩
-  obtain ⟨A, z, ζ, hc⟩ := hC k K V hdata g x w Q γ hM hind hQ n Z T hZ' hT
+  obtain ⟨A, z, ζ, hc⟩ := hC n Z T hZ' hT
   -- Each element of `S` is a unit times a monomial in `z`.
   choose! uZ bZ huZ hZeq using hc.monomial
   have hrep : ∀ s ∈ S, ∃ (v : A) (β : Fin r → ℤ), IsUnit v ∧ s = (v : E) * ∏ i, (z i : E) ^ β i := by
@@ -436,6 +450,11 @@ theorem chainStates_of_chainCharts {p r : ℕ} (hC : ChainCharts.{u} p r) : Chai
   · rcases le_total (V.valuation (s' : K)) (V.valuation (s : K)) with h | h
     · exact Or.inl (hdiv s hs s' hs' h)
     · exact Or.inr (hdiv s' hs' s hs h)
+
+/-- **The states of a chain from the charts** (Volume 9, Theorem 5.13.11, part 1 of the handbook). The charts of Theorem 5.13.10 (`ChainCharts`) give the hypothesis `ChainStates`. This is `exists_state_of_charts` for each chain. -/
+theorem chainStates_of_chainCharts {p r : ℕ} (hC : ChainCharts.{u} p r) : ChainStates.{u} p r := by
+  intro k K _ _ _ _ _ V _ _ hdata g x w Q γ hM hind hQ
+  exact exists_state_of_charts hQ (hC k K V hdata g x w Q γ hM hind hQ)
 
 end States
 

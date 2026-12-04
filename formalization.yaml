@@ -22061,3 +22061,59 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). A tower for U is a tower for each U2 whose valuations with a center have a center on U.'
+    - name: Singularity.T3RFChain.isMonomialData_zero_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.5.30 in case (a) (Theorem 3.47.2, part 3), of the handbook, for Target T3, box B2.1. IsMonomialData 0 V g x holds if and only if the values of x are g and the values of x are free."
+    - name: Singularity.T3RFChain.exists_isMonomialData_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.5.30 in case (a) (Theorem 3.47.2, part 3), of the handbook, for Target T3, box B2.1. Nonzero elements with free values have monomial data for the number 0."
+    - name: Singularity.T3RFChain.isMonomialData_zero_of
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 5.13, of the handbook, for Target T3, box B2.1. Monomial data for p = 0 or p at least 2 give monomial data for 0."
+    - name: Singularity.T3RFChain.ChainStates
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 5.13.11, part 1, as used in Theorem 7.5.30 (Theorem 3.47.2, part 3), of the handbook, for Target T3, box B2.1. The states of a chain in Setting C, with IsMonomialData 0, a residue field equal to k and no condition on the characteristic."
+    - name: Singularity.T3RFChain.ChainCharts
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 5.13.10, part 1, without (C3), the role of Proposition 7.5.29 (Proposition 3.47.7), of the handbook, for Target T3, box B2.1. The charts of a chain at each level, with IsMonomialData 0 and no condition on the characteristic."
+    - name: Singularity.T3RFChain.ChartStep
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 5.13.10, the step of the proof, of the handbook, for Target T3, box B2.1. The full charts of level n give the full charts of level n + 1, with IsMonomialData 0 and no condition on the characteristic."
+    - name: Singularity.T3RFChain.chainCharts_of_chartStep
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 5.13.10, part 1, of the handbook, for Target T3, box B2.1. ChartStep gives ChainCharts, by induction from the level 0."
+    - name: Singularity.T3RFChain.chainStates_of_chainCharts
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 5.13.11, part 1, of the handbook, for Target T3, box B2.1. ChainCharts gives ChainStates."
+    - name: Singularity.T3RFChain.hasPropertyM_of_chainStates
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 5.13.11, part 3, Lemma 5.9.3 and Lemma 7.5.3 (Lemma 3.45.6), of the handbook, for Target T3, box B2.1. ChainStates gives the property M and local uniformization of k(x, w) for each chain."
+    - name: Singularity.T3RFChain.t2ChartStep_of_chartStep
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 5.13, of the handbook, for Target T3, box B2.1. The step of T3RFChain gives T2ChainCharts.ChartStep p r for each p."
+    - name: Singularity.T3RFChain.t2ChainCharts_of_chainCharts
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 5.13, of the handbook, for Target T3, box B2.1. The charts of T3RFChain give T2ChainM.ChainCharts p r for each p."
+    - name: Singularity.T3RFChain.t2ChainStates_of_chainStates
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 5.13, of the handbook, for Target T3, box B2.1. The states of T3RFChain give T2ChainM.ChainStates p r for each p."
+    - name: Singularity.T2ChainCharts.hasRegularCharts_zero_of
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 5.13.10, the level 0, of the handbook, for Targets T2 and T3. The regular charts of level 0 exist for monomial data for each p that is 0 or at least 2, with no condition on the characteristic of k."
+    - name: Singularity.T2ChainM.exists_state_of_charts
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 5.13.11, part 1, of the handbook, for Targets T2 and T3. The charts of one chain at each level give, for each finite set of nonzero elements of k(x, w), a state in which each element is a monomial and the set is totally ordered by divisibility."
