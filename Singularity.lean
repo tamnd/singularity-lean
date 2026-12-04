@@ -718,6 +718,7 @@ import Singularity.Valuation.T5AdditiveTower
 import Singularity.Valuation.T5Data
 import Singularity.Valuation.T5IsoclinicLimit
 import Singularity.Valuation.T5AffineTower
+import Singularity.Valuation.T5DiscreteTower
 import Singularity.Valuation.T8Statements
 import Singularity.Valuation.T8Models
 import Singularity.Valuation.T6Statements
