@@ -23945,6 +23945,246 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box K5. K1, the projective bridge and K2 over every field of characteristic p give PatchFourOfAlgClosed p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.IsProjectiveNormalModel
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. A complete normal model that is projective normal for a finite set T. The input and output models of FundamentalPairProjective.'
+    - name: Singularity.T8FiniteFundamental.FundamentalOnProjective
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Fund_4(N_0) for a pair (M_0, M_1) of models with a projective normal output W (Section 1.1 of the note, Volume 9, Section 3.67).'
+    - name: Singularity.T8FiniteFundamental.SimultaneousOn
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Sim(N_0; M) of Section 3 of the note: a projective normal model W that dominates M, on which each member of N_0 with a center on M has a regular center.'
+    - name: Singularity.T8FiniteFundamental.Simultaneous
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Sim(N_0) of Section 3 of the note: Sim(N_0; M) for each projective normal model M.'
+    - name: Singularity.T8FiniteFundamental.HasSimultaneousRegularCenter
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. One affine model A for all members of N_0, with the set S V in the local ring of A at the center of V, and this local ring regular. The form with separate sets of Section 5.1, item 1, of the note.'
+    - name: Singularity.T8FiniteFundamental.HasSimultaneousLocalUniformization
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. SimLU(N_0) of the note, in the form with separate sets (Section 5.1, item 2).'
+    - name: Singularity.T8FiniteFundamental.CommonAffineChart
+      kind: statement
+      status: known
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Lemma 3.2 of the note, the common affine chart of a projective normal model for finitely many centers [Liu, Proposition 3.3.36]. Known. The referee report finds the proof correct. This is a definition of a proposition. The package does not prove it. Only the step from Sim(N_0) to SimLU(N_0) uses it.'
+    - name: Singularity.T8FiniteFundamental.RegularPreservingLUOn
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. LU^reg of V over M (Proposition 3.13 of the note): a projective normal model W that dominates M, on which V has a regular center and each regular center on M stays regular.'
+    - name: Singularity.T8FiniteFundamental.RegularPreservingLU
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. LU^reg of V (Proposition 3.13 and Problem 4.2 of the note): RegularPreservingLUOn V M for each projective normal model M.'
+    - name: Singularity.T8FiniteFundamental.SimultaneousRankOne
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Theorem 3.29 of the note: over an algebraically closed field, each finite set of valuations of rank 1 and rational rank 4 of a function field of transcendence degree 4 has SimLU. The note proves it with the fix of the referee report to Lemma 3.26. The handbook section is to come (Volume 9, Section 3.67, open item 6). Open in the library.'
+    - name: Singularity.T8FiniteFundamental.isProjectiveNormalModel_normalization_join
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. The normalized join of two projective normal models is a projective normal model. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.modelDominates_normalization_join
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. The normalized join of two complete normal models dominates their join. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.modelDominates_normalization
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. A complete normal model that dominates a model J dominates the normalization of J. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.algebraMap_mem_of_hasRegularCenterOn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. A valuation with a regular center on a model contains k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.FundamentalOnProjective.mono
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. FundamentalOnProjective for N_0 gives it for each smaller set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.FundamentalOnProjective.fundamentalOn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. FundamentalOnProjective gives T8FundamentalRoute.FundamentalOn. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.fundamentalPairProjective_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. FundamentalPairProjective is FundamentalOnProjective for all valuations and each pair of projective normal models. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.fundamentalOnProjective_of_simultaneousOn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Proposition 3.1 of the note, first direction: Sim(N_0; M) for the normalized join M of M_0 and M_1 gives Fund_4(N_0) for (M_0, M_1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.simultaneousOn_of_fundamentalOnProjective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Proposition 3.1 of the note, second direction: Fund_4(N_0) for (M_0, M_1) gives Sim(N_0; M) for the normalized join M, when each member of N_0 has a regular center on M_0 or on M_1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.fundamentalOnProjective_iff_simultaneousOn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Proposition 3.1 of the note: Fund_4(N_0) for (M_0, M_1) is equivalent to Sim(N_0; M) for the normalized join M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.simultaneous_empty
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Sim of the empty set holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.Simultaneous.mono
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Sim(N_0) gives Sim for each smaller set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.fundamentalOnProjective_of_simultaneous
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Theorem 3.3 of the note, 2 gives 3 (Fund_4 part): Sim(N_0) gives Fund_4(N_0) for each pair of projective normal models. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.simultaneousOn_of_hasSimultaneousLocalUniformization
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Theorem 3.3 of the note, 1 gives 2, over one projective normal model M. No use of Lemma 3.2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.simultaneous_of_hasSimultaneousLocalUniformization
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Theorem 3.3 of the note, 1 gives 2: SimLU(N_0) gives Sim(N_0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.fundamentalOnProjective_of_hasSimultaneousLocalUniformization
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Theorem 3.3 of the note, 1 gives 3 (Fund_4 part): SimLU(N_0) gives Fund_4(N_0) for each pair of projective normal models. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.exists_isAffineModel_subset
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. For a valuation V that contains k and a finite set s in V, an affine model B with s in B and B in V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.exists_isProjectiveNormalModel_above
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. For finitely many affine models B V, a projective normal model M such that each B V in V is in the local ring at the center of V of each chart of each model that dominates M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.hasLocalUniformization_of_simultaneous
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Theorem 3.3 of the note, 2 gives 3 (LU part): Sim(N_0) gives local uniformization for each member of N_0 that contains k. No use of Lemma 3.2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.hasSimultaneousLocalUniformization_of_simultaneous
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Theorem 3.3 of the note, 2 gives 1: with CommonAffineChart (Lemma 3.2), Sim(N_0) gives SimLU(N_0) for a finite set N_0 of valuations that contain k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.hasSimultaneousLocalUniformization_singleton_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. SimLU of one valuation is local uniformization of the valuation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.simultaneous_singleton_of_hasLocalUniformization
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Local uniformization of V gives Sim of the set with the one member V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.simultaneous_insert
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Sim(N_0), Sim of V, and Fund_4(insert V N_0) for all pairs give Sim(insert V N_0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.simultaneous_of_forall
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Theorem 3.3 of the note, 3 gives 2: local uniformization of each member of a finite set N_0 and Fund_4(N_0) for all pairs give Sim(N_0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.simultaneous_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Theorem 3.3 of the note, 2 is equivalent to 3, for a finite set of valuations that contain k. No use of Lemma 3.2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.hasSimultaneousLocalUniformization_iff_simultaneous
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Theorem 3.3 of the note, 1 is equivalent to 2, with CommonAffineChart (Lemma 3.2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.simultaneous_pair_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Corollary 3.4 of the note: for two valuations with local uniformization, Sim of the pair is equivalent to Fund_4 of the pair for each mixed pair of projective normal models. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.valuationCenter_le_valuationCenter_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. If V is in V'', the center of V'' on A is in the center of V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.isRegularLocalRing_atPrime_congr
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Regularity of the localization at a prime depends only on the prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.isRegularLocalRing_atPrime_comap_of_localization
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Regularity of a local ring of a localization gives regularity of the local ring at the contracted prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.isRegularLocalRing_valuationCenter_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Proposition 3.6 of the note, the local step [KK05, Lemma 6.1]: a regular center of V gives a regular center of each coarsening V'' on the same affine model (theorem of Serre). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.hasRegularCenterOn_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Proposition 3.6 of the note on a model: a regular center of V gives a regular center of each coarsening V''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.centerLocalRing_subset_centerLocalRing_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. If V is in V'', the local ring of A at the center of V is in the local ring at the center of V''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.mem_centerLocalRing_of_inv_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. If V is in V'', x is in V'' and the inverse of x is in the local ring of A at the center of V, then x is in the local ring of A at the center of V''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.Simultaneous.insert_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Proposition 3.6 of the note for Sim: a coarsening of a member of N_0 is free. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.simultaneous_insert_iff_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Proposition 3.6 of the note for Sim: Sim(insert V'' N_0) is equivalent to Sim(N_0) for a coarsening V'' of a member of N_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.HasSimultaneousLocalUniformization.mono
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. SimLU(N_0) gives SimLU for each smaller set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.HasSimultaneousLocalUniformization.insert_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Proposition 3.6 of the note for SimLU: a coarsening of a member of N_0 is free. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.hasSimultaneousLocalUniformization_insert_iff_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Proposition 3.6 of the note for SimLU: SimLU(insert V'' N_0) is equivalent to SimLU(N_0) for a coarsening V'' of a member of N_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.hasLocalUniformization_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Proposition 3.6 of the note for local uniformization: local uniformization of V gives it for each coarsening of V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.Simultaneous.insert_divisorial
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Proposition 3.7 of the note: a divisorial valuation is free, Sim(N_0) gives Sim(insert d N_0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.simultaneous_pair_divisorial
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Proposition 3.7 of the note: a divisorial valuation and a valuation with local uniformization have Sim of the pair. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.Simultaneous.insert_of_regularPreservingLU
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Theorem 3.14 of the note, the step: Sim(N_0) and LU^reg of V give Sim(insert V N_0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.Simultaneous.union_of_regularPreservingLU
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Theorem 3.14 of the note, the induction: Sim(N_0) and LU^reg of each member of a finite set N_1 give Sim of the union. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.simultaneous_of_regularPreservingLU
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Theorem 3.14 of the note: local uniformization of V_1 and LU^reg of each member of a finite set N_0 give Sim(insert V_1 N_0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.regularPreservingLUOn_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Proposition 3.15 of the note, part 2: LU^reg of V over M is equivalent to Fund_4(N_M with V) for (M, M_1) with a projective normal model M_1 on which V has a regular center. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.regularPreservingLUOn_of_fundamentalOnProjective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Proposition 3.15 of the note, part 1: a regular center of V on M_1 and Fund_4 for (M, M_1) give LU^reg of V over M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.regularPreservingLU_of_fundamentalPairProjective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Proposition 3.15 of the note: FundamentalPairProjective and local uniformization of V give LU^reg of V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.simultaneous_of_fundamentalPairProjective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Propositions 3.14 and 3.15 of the note: FundamentalPairProjective and local uniformization of each member of a finite set N_0 give Sim(N_0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FiniteFundamental.simultaneous_of_simultaneousRankOne
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Theorem 3.29 of the note with Theorem 3.3: SimultaneousRankOne gives Sim(N_0) for a finite set of valuations of rank 1 and rational rank 4. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5DerivationBound.forall_valuation_derivation_le_iff
       kind: theorem
       status: proved
