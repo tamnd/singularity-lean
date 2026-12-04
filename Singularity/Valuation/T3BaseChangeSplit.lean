@@ -12,7 +12,8 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 
 ## Main results
 
-* `Singularity.T3BaseChangeSplit.hrWith_fieldFn_of_temkin`: Theorem 7.4.19 (Theorem 6.9.9), the case `d = m + 1`.
+* `Singularity.T3BaseChangeSplit.hrWith_fieldFn_of_temkinOver`: Theorem 7.4.19 (Theorem 6.9.9), the case `d = m + 1`, from the corrected statement `TemkinSplitDiscOver`.
+* `Singularity.T3BaseChangeSplit.hrWith_fieldFn_of_temkin`: the same from `TemkinSplitDisc`, which is false as stated.
 * `Singularity.T3BaseChangeSplit.exists_not_isLimit`: `F ⊄ C_x` if `d = m + 1`, by Corollary 7.2.13 (Corollary 6.8.10).
 * `Singularity.T3BaseChangeSplit.coe_hatK`: the field `\hat K_n` of `T3SplitDisc` is the closure of `K_n = k(u)`.
 * `Singularity.T3BaseChangeSplit.exists_primitive`: the theorem of the primitive element for `l = \hat K_n(B)`.
@@ -20,11 +21,11 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 
 ## The proof
 
-The proof follows the case `d = m + 1` of the proof of Theorem 7.4.19. Corollary 7.2.13 gives `F ⊄ C_x` (`exists_not_isLimit`). Proposition 7.4.15 (`T3SplitDisc.exists_splitDisc`) gives `n₀`, and for `n ≥ n₀` a finite set `B` and a coordinate `T` with `\hat F_n` the closure of `l(T)`, where `l = \hat K_n(B)`. The theorem of the primitive element gives `l = \hat K_n(b)` (`exists_primitive`), and `T` has a finite distance `ρ` to the algebraic closure of `l` (`exists_distance`). The field `\hat K_n` is the closure of `k(u)` (`coe_hatK`), and the closure of `l(T)` is the closure of `F_n`. Then `T3BaseChangeHR.hrWith_fieldFn_of_coordinate` with `B = F_n` gives HR(`F_n`) and HR(`E_n`). It contains Proposition 7.4.18, Theorem 7.2.15, the perturbation of generators and Lemma 7.4.12, part 4.
+The proof follows the case `d = m + 1` of the proof of Theorem 7.4.19. Corollary 7.2.13 gives `F ⊄ C_x` (`exists_not_isLimit`). Proposition 7.4.15 (`T3SplitDisc.exists_splitDisc_over`, with `k ⊆ K = k(x)`) gives `n₀`, and for `n ≥ n₀` a finite set `B` and a coordinate `T` with `\hat F_n` the closure of `l(T)`, where `l = \hat K_n(B)`. The theorem of the primitive element gives `l = \hat K_n(b)` (`exists_primitive`), and `T` has a finite distance `ρ` to the algebraic closure of `l` (`exists_distance`). The field `\hat K_n` is the closure of `k(u)` (`coe_hatK`), and the closure of `l(T)` is the closure of `F_n`. Then `T3BaseChangeHR.hrWith_fieldFn_of_coordinate` with `B = F_n` gives HR(`F_n`) and HR(`E_n`). It contains Proposition 7.4.18, Theorem 7.2.15, the perturbation of generators and Lemma 7.4.12, part 4.
 
 ## The scope
 
-* The theorem of Temkin in the field form enters as the named hypothesis `T3QuotedInputs.TemkinSplitDisc`, through Proposition 7.4.15. The theorem of Knaf and Kuhlmann enters as `T3QuotedInputs.KnafKuhlmannTrivialBase`, through Proposition 7.4.18. The perturbation of generators, Theorem 3.52.6, enters as `T3QuotedInputs.PerturbationOfGenerators`. They are quoted from [Tem13, Theorem 3.2.6], [KK05, Theorem 3.4] and Section 3.52.
+* The theorem of Temkin in the field form enters as the named hypothesis `T3QuotedInputs.TemkinSplitDiscOver`, through Proposition 7.4.15. The older theorem takes `T3QuotedInputs.TemkinSplitDisc`, which is false as stated. The theorem of Knaf and Kuhlmann enters as `T3QuotedInputs.KnafKuhlmannTrivialBase`, through Proposition 7.4.18. The perturbation of generators, Theorem 3.52.6, enters as `T3QuotedInputs.PerturbationOfGenerators`. They are quoted from [Tem13, Theorem 3.2.6], [KK05, Theorem 3.4] and Section 3.52.
 * The Setting enters as hypotheses: `F` is an intermediate field of `Ω | k` that is finitely generated over `k`, the valuation is trivial on `k` with the residue field `k`, the valuation ring of `Ω` has the Krull dimension 1, and each value of `F` has a power in the value group of `K = k(x)`. The last condition holds when the rational rank of `Γ_F` is `m`.
 * The case `d ≤ m` of Theorem 7.4.19 is not in this file. It uses Theorem 7.3.12 (`T3CaseDAtMostM.caseDAtMostM`), which is stated for an abstract valued field `F`, and not for a subfield of `Ω`.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it, and it does not prove a part of a proof of it.
@@ -233,8 +234,9 @@ theorem exists_not_isLimit {F : IntermediateField k Ω} {x : Fin m → Ω} (hxF 
   exact absurd hle (not_le.2 (Nat.pow_lt_pow_right hp.out.one_lt (Nat.lt_succ_self m)))
 
 include hp in
-/-- **Theorem 7.4.19, the case `d = m + 1`** (Volume 9 of the handbook, which is Theorem 6.9.9). Assume the theorem of Temkin in the field form, the theorem of Knaf and Kuhlmann and the perturbation of generators. Let `F` be finitely generated over `k` with `d = m + 1`, let `x ∈ F^m` be nonzero with values that are linearly independent over `ℚ`, let `F` be separable over `k(x, t)`, and let each value of `F` have a power in the values of `K = k(x)`. Then there is `n₀` such that for each `n ≥ n₀` and each `u` with `u_i ^ p ^ n = x_i` there are `y ∈ F_n^m` and `T' ∈ F_n` such that HR(`F_n`) holds with `(y, T')` and HR(`E_n`) holds with `(y ^ p ^ n, T' ^ p ^ n)`. -/
-theorem hrWith_fieldFn_of_temkin (hT : TemkinSplitDisc.{u} p) (hKK : KnafKuhlmannTrivialBase.{u})
+/-- **Theorem 7.4.19, the case `d = m + 1`, over `k`** (Volume 9 of the handbook, which is Theorem 6.9.9). Assume the corrected theorem of Temkin in the field form (`TemkinSplitDiscOver`), the theorem of Knaf and Kuhlmann and the perturbation of generators. Let `F` be finitely generated over `k` with `d = m + 1`, let `x ∈ F^m` be nonzero with values that are linearly independent over `ℚ`, let `F` be separable over `k(x, t)`, and let each value of `F` have a power in the values of `K = k(x)`. Then there is `n₀` such that for each `n ≥ n₀` and each `u` with `u_i ^ p ^ n = x_i` there are `y ∈ F_n^m` and `T' ∈ F_n` such that HR(`F_n`) holds with `(y, T')` and HR(`E_n`) holds with `(y ^ p ^ n, T' ^ p ^ n)`. -/
+theorem hrWith_fieldFn_of_temkinOver (hT : TemkinSplitDiscOver.{u} p)
+    (hKK : KnafKuhlmannTrivialBase.{u})
     (hP : PerturbationOfGenerators.{u})
     (hW : ringKrullDim (Valued.v : Valuation Ω ℝ≥0).valuationSubring = 1) (hm : 0 < m)
     (hk : ∀ c : k, c ≠ 0 →
@@ -288,8 +290,8 @@ theorem hrWith_fieldFn_of_temkin (hT : TemkinSplitDisc.{u} p) (hKK : KnafKuhlman
     obtain ⟨a, ha, h⟩ := exists_not_isLimit (k := k) (p := p) hxF hFv hd
     exact ⟨a, ha, h⟩
   have hc : IsSeqComplete W := isSeqComplete
-  obtain ⟨n₀, hn₀⟩ := exists_splitDisc (k := k) (Ω := Ω) hT hp.out W hW hc hk hres hKKc hKcFc
-    hFFc hKd hFd hKcl hFcl hFKfg htF htK hsepK htorc hFC
+  obtain ⟨n₀, hn₀⟩ := exists_splitDisc_over (k := k) (Ω := Ω) hT hp.out W hW hc hk hres
+    (fun c => hkK c.2) hKKc hKcFc hFFc hKd hFd hKcl hFcl hFKfg htF htK hsepK htorc hFC
   refine ⟨n₀, fun n hn u hu => ?_⟩
   obtain ⟨B, T, hB, hlle, hTm, hlim, -, hnl⟩ := hn₀ n hn
   set L₀ := hatK Kc p n
@@ -338,6 +340,31 @@ theorem hrWith_fieldFn_of_temkin (hT : TemkinSplitDisc.{u} p) (hKK : KnafKuhlman
     htF hind hsep hd n hu hL₀ hb hl hρ0 (fun c hc => hρ c hc) hlT (B := Fn)
     (fun z hz => subset_fieldFn F u hz) le_rfl (hhatF hTm)
   exact ⟨y, T', h1, h2⟩
+
+include hp in
+/-- **Theorem 7.4.19, the case `d = m + 1`** (Volume 9 of the handbook, which is Theorem 6.9.9). Assume the theorem of Temkin in the field form (`TemkinSplitDisc`, which is false as stated; see `hrWith_fieldFn_of_temkinOver` for the corrected form), the theorem of Knaf and Kuhlmann and the perturbation of generators. Let `F` be finitely generated over `k` with `d = m + 1`, let `x ∈ F^m` be nonzero with values that are linearly independent over `ℚ`, let `F` be separable over `k(x, t)`, and let each value of `F` have a power in the values of `K = k(x)`. Then there is `n₀` such that for each `n ≥ n₀` and each `u` with `u_i ^ p ^ n = x_i` there are `y ∈ F_n^m` and `T' ∈ F_n` such that HR(`F_n`) holds with `(y, T')` and HR(`E_n`) holds with `(y ^ p ^ n, T' ^ p ^ n)`. -/
+theorem hrWith_fieldFn_of_temkin (hT : TemkinSplitDisc.{u} p) (hKK : KnafKuhlmannTrivialBase.{u})
+    (hP : PerturbationOfGenerators.{u})
+    (hW : ringKrullDim (Valued.v : Valuation Ω ℝ≥0).valuationSubring = 1) (hm : 0 < m)
+    (hk : ∀ c : k, c ≠ 0 →
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ (Valued.v : Valuation Ω ℝ≥0).valuationSubring, ∃ c : k,
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a - algebraMap k Ω c) < 1)
+    {F : IntermediateField k Ω} (hFfg : F.FG) {x : Fin m → Ω} (hxF : ∀ i, x i ∈ F)
+    (hx0 : ∀ i, x i ≠ 0) (hx : HasFreeValues (Valued.v : Valuation Ω ℝ≥0).valuationSubring x)
+    {t : Ω} (htF : t ∈ F) (hind : AlgebraicIndependent k (pairFamily x t))
+    (hsep : ∀ z ∈ F, IsSeparable (adjoin k (insert t (Set.range x))) z)
+    (htor : ∀ a ∈ F, a ≠ 0 → ∃ N : ℕ, 0 < N ∧ ∃ b ∈ genField k x,
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a ^ N) =
+        (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation b)
+    (hd : pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) :
+    ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ u : Fin m → Ω, (∀ i, u i ^ p ^ n = x i) →
+      ∃ (y : Fin m → Ω) (T' : Ω),
+        HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring (fieldFn k F u).toSubfield y T' ∧
+        HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring (fieldEn p F x n)
+          (fun i => y i ^ p ^ n) (T' ^ p ^ n) :=
+  hrWith_fieldFn_of_temkinOver (temkinSplitDiscOver_of_temkinSplitDisc hT) hKK hP hW hm hk hres
+    hFfg hxF hx0 hx htF hind hsep htor hd
 
 end Main
 

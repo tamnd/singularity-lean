@@ -18,6 +18,8 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 ## Main results
 
 * `Singularity.T3SplitDisc.exists_splitDisc`: Proposition 7.4.15. Let `F | K` be separable, and let `F ⊄ C_x`. Then there is `n₀` such that for each `n ≥ n₀` there are a field `l = \hat K_n(B)` with `\hat K_n ⊆ l ⊆ \hat F_n`, finite and separable over `\hat K_n`, and `T ∈ \hat F_n`, transcendental over `l`, such that `\hat F_n` is the closure of `l(T)` and `dist(T, \tilde l) < ∞`.
+* `Singularity.T3SplitDisc.exists_splitDisc_over`: Proposition 7.4.15 from the corrected statement `TemkinSplitDiscOver`, for `K` that contains `k`. The statement `TemkinSplitDisc` is false as stated, so `exists_splitDisc` has a false hypothesis.
+* `Singularity.T3SplitDisc.exists_splitDisc_of_temkinConclusion`: Steps 2 and 4 of the proof, from the conclusion of the theorem of Temkin.
 * `Singularity.T3SplitDisc.isLimit_of_isIntegral`: let `A` be an algebraically closed subfield. An element that is algebraic over a field in the closure of `A` lies in the closure of `A`. So the closure of `A` is algebraically closed.
 * `Singularity.T3SplitDisc.transcendental_and_not_isLimit`: Step 4 of the proof of Proposition 7.4.15.
 
@@ -32,7 +34,7 @@ Step 4: let `C` be the closure of the algebraic closure `\tilde K` of `K` in `Ω
 * The fields follow `TemkinSplitDisc`. The field `\hat K_n` is the field of the `a ∈ Ω` with `a ^ p ^ n ∈ \hat K`, and `\hat F_n` is the field that `\hat F` and `\hat K_n` generate. By Lemma 7.4.12, part 1, these are the fields `\hat K(u)` and `\hat F(u)` of the handbook when `K = k(x)` and `u = x ^ {1 / p ^ n}`. The proof does not use that `K = k(x)`.
 * The field `l` is `\hat K_n(B)` for a finite set `B` of elements that are separable over `\hat K_n`. So it is finite and separable over `\hat K_n`.
 * The condition `dist(T, \tilde l) < ∞` is the statement that `T` is not a limit of elements of `\tilde l`. The condition `F ⊄ C_x` is the statement that some element of `F` is not a limit of elements of `\tilde K`.
-* Steps 1 and 3 of the proof are the field form of the theorem of Temkin with the facts (A1) to (A6). They are the named statement `TemkinSplitDisc`, which is not proved.
+* Steps 1 and 3 of the proof are the field form of the theorem of Temkin with the facts (A1) to (A6). They are the named statement `TemkinSplitDiscOver`, which is not proved. The older statement `TemkinSplitDisc` does not ask that `K` contains `k`, and it is false.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it, and it does not prove a part of a proof of it.
 
 ## References
@@ -284,21 +286,20 @@ end Fields
 
 /-! ### Proposition 7.4.15 -/
 
-/-- **The split disc** (Volume 9, Proposition 7.4.15 of the handbook, which is Proposition 6.9.5). Assume the theorem of Temkin in the field form, `TemkinSplitDisc p`, with its hypotheses: `k` and `Ω` are algebraically closed of characteristic `p`, `Ω` is complete for a valuation ring `W` of rank one that is trivial on `k` and has the residue field `k`, `K` is dense in the closed field `\hat K`, `F` is dense in the closed field `\hat F`, `F | K` is a separable function field of one variable, and `\hat F / \hat K` is transcendentally immediate. Assume that `F ⊄ C_x`: some element of `F` is not a limit of elements of the algebraic closure `\tilde K` of `K` in `Ω`.
-
-Then there is `n₀` with this property. For each `n ≥ n₀` there are a finite set `B ⊆ \hat F_n` of elements that are separable over `\hat K_n` and an element `T ∈ \hat F_n` such that, for `l = \hat K_n(B)`: `l ⊆ \hat F_n`, each element of `\hat F_n` is a limit of elements of `l(T)`, `T` is transcendental over `l`, and `T` is not a limit of elements that are algebraic over `l`, that is, `dist(T, \tilde l) < ∞`. -/
-theorem exists_splitDisc {p : ℕ} (hT : TemkinSplitDisc.{u} p) (hp : p.Prime) {k Ω : Type u}
-    [Field k] [IsAlgClosed k] [CharP k p] [Field Ω] [IsAlgClosed Ω] [ExpChar Ω p] [Algebra k Ω]
-    (W : ValuationSubring Ω) (hW : ringKrullDim W = 1) (hc : IsSeqComplete W)
-    (hk : ∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1)
-    (hres : ∀ a ∈ W, ∃ c : k, W.valuation (a - algebraMap k Ω c) < 1)
-    {K Kc Fc : Subfield Ω} {F : IntermediateField K Ω} {t : Ω}
-    (hKKc : K ≤ Kc) (hKcFc : Kc ≤ Fc) (hFFc : ∀ a ∈ F, a ∈ Fc)
-    (hKd : ∀ y ∈ Kc, IsLimit W K y) (hFd : ∀ y ∈ Fc, IsLimit W F y)
-    (hKcl : IsClosedField W Kc) (hFcl : IsClosedField W Fc)
-    (hFfg : F.FG) (htF : t ∈ F) (ht : Transcendental K t) (hsep : ∀ a ∈ F, IsSeparable K⟮t⟯ a)
-    (htor : ∀ a ∈ Fc, a ≠ 0 → ∃ n : ℕ, 0 < n ∧ ∃ b ∈ Kc, W.valuation (a ^ n) = W.valuation b)
-    (hFC : ∃ a ∈ F, ¬ IsLimit W {z | IsAlgebraic K z} a) :
+/-- The step of the proof of Proposition 7.4.15 of the handbook after the theorem of Temkin. From the conclusion of `TemkinSplitDisc` or `TemkinSplitDiscOver` for these fields, and from `F ⊄ C_x`, it gets the conclusion of `exists_splitDisc`. -/
+theorem exists_splitDisc_of_temkinConclusion {p : ℕ} (hp : p.Prime) {Ω : Type*} [Field Ω]
+    [IsAlgClosed Ω] [ExpChar Ω p] (W : ValuationSubring Ω) {K Kc Fc : Subfield Ω}
+    {F : IntermediateField K Ω} (hFFc : ∀ a ∈ F, a ∈ Fc) (hKd : ∀ y ∈ Kc, IsLimit W K y)
+    (hFC : ∃ a ∈ F, ¬ IsLimit W {z | IsAlgebraic K z} a)
+    (hS : ∃ S : Finset Ω, (∀ a ∈ S, ∃ e : ℕ, a ^ p ^ e ∈ Kc) ∧
+      ∀ n : ℕ, (∀ a ∈ S, a ^ p ^ n ∈ Kc) →
+        ∃ (B : Finset Ω) (T : Ω),
+          (∀ b ∈ B, b ∈ Subfield.closure ((Fc : Set Ω) ∪ Kc.comap (iterateFrobenius Ω p n)) ∧
+            IsSeparable (Kc.comap (iterateFrobenius Ω p n)) b) ∧
+          T ∈ Subfield.closure ((Fc : Set Ω) ∪ Kc.comap (iterateFrobenius Ω p n)) ∧
+          ∀ y ∈ Subfield.closure ((Fc : Set Ω) ∪ Kc.comap (iterateFrobenius Ω p n)),
+            IsLimit W (Subfield.closure
+              (insert T ((Kc.comap (iterateFrobenius Ω p n) : Set Ω) ∪ B))) y) :
     ∃ n₀ : ℕ, ∀ n ≥ n₀, ∃ (B : Finset Ω) (T : Ω),
       (∀ b ∈ B, b ∈ hatF Fc Kc p n ∧ IsSeparable (hatK Kc p n) b) ∧
       Subfield.closure ((hatK Kc p n : Set Ω) ∪ B) ≤ hatF Fc Kc p n ∧
@@ -307,8 +308,7 @@ theorem exists_splitDisc {p : ℕ} (hT : TemkinSplitDisc.{u} p) (hp : p.Prime) {
         IsLimit W (Subfield.closure (insert T ((hatK Kc p n : Set Ω) ∪ B))) y) ∧
       Transcendental (Subfield.closure ((hatK Kc p n : Set Ω) ∪ B)) T ∧
       ¬ IsLimit W {z | IsAlgebraic (Subfield.closure ((hatK Kc p n : Set Ω) ∪ B)) z} T := by
-  obtain ⟨S, hSe, hconc⟩ := hT hp k Ω W hW hc hk hres K Kc Fc F t hKKc hKcFc hFFc hKd hFd hKcl
-    hFcl hFfg htF ht hsep htor
+  obtain ⟨S, hSe, hconc⟩ := hS
   choose e he using hSe
   refine ⟨S.attach.sup fun a => e a.1 a.2, fun n hn => ?_⟩
   have hn' : ∀ a ∈ S, a ^ p ^ n ∈ Kc := by
@@ -340,6 +340,62 @@ theorem exists_splitDisc {p : ℕ} (hT : TemkinSplitDisc.{u} p) (hp : p.Prime) {
   rintro w (hw | hw)
   · exact Subfield.subset_closure (Or.inr hw)
   · exact (hB w hw).1
+
+
+/-- **The split disc** (Volume 9, Proposition 7.4.15 of the handbook, which is Proposition 6.9.5). Assume the theorem of Temkin in the field form, `TemkinSplitDisc p`, with its hypotheses: `k` and `Ω` are algebraically closed of characteristic `p`, `Ω` is complete for a valuation ring `W` of rank one that is trivial on `k` and has the residue field `k`, `K` is dense in the closed field `\hat K`, `F` is dense in the closed field `\hat F`, `F | K` is a separable function field of one variable, and `\hat F / \hat K` is transcendentally immediate. Assume that `F ⊄ C_x`: some element of `F` is not a limit of elements of the algebraic closure `\tilde K` of `K` in `Ω`.
+
+Then there is `n₀` with this property. For each `n ≥ n₀` there are a finite set `B ⊆ \hat F_n` of elements that are separable over `\hat K_n` and an element `T ∈ \hat F_n` such that, for `l = \hat K_n(B)`: `l ⊆ \hat F_n`, each element of `\hat F_n` is a limit of elements of `l(T)`, `T` is transcendental over `l`, and `T` is not a limit of elements that are algebraic over `l`, that is, `dist(T, \tilde l) < ∞`. -/
+theorem exists_splitDisc {p : ℕ} (hT : TemkinSplitDisc.{u} p) (hp : p.Prime) {k Ω : Type u}
+    [Field k] [IsAlgClosed k] [CharP k p] [Field Ω] [IsAlgClosed Ω] [ExpChar Ω p] [Algebra k Ω]
+    (W : ValuationSubring Ω) (hW : ringKrullDim W = 1) (hc : IsSeqComplete W)
+    (hk : ∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ W, ∃ c : k, W.valuation (a - algebraMap k Ω c) < 1)
+    {K Kc Fc : Subfield Ω} {F : IntermediateField K Ω} {t : Ω}
+    (hKKc : K ≤ Kc) (hKcFc : Kc ≤ Fc) (hFFc : ∀ a ∈ F, a ∈ Fc)
+    (hKd : ∀ y ∈ Kc, IsLimit W K y) (hFd : ∀ y ∈ Fc, IsLimit W F y)
+    (hKcl : IsClosedField W Kc) (hFcl : IsClosedField W Fc)
+    (hFfg : F.FG) (htF : t ∈ F) (ht : Transcendental K t) (hsep : ∀ a ∈ F, IsSeparable K⟮t⟯ a)
+    (htor : ∀ a ∈ Fc, a ≠ 0 → ∃ n : ℕ, 0 < n ∧ ∃ b ∈ Kc, W.valuation (a ^ n) = W.valuation b)
+    (hFC : ∃ a ∈ F, ¬ IsLimit W {z | IsAlgebraic K z} a) :
+    ∃ n₀ : ℕ, ∀ n ≥ n₀, ∃ (B : Finset Ω) (T : Ω),
+      (∀ b ∈ B, b ∈ hatF Fc Kc p n ∧ IsSeparable (hatK Kc p n) b) ∧
+      Subfield.closure ((hatK Kc p n : Set Ω) ∪ B) ≤ hatF Fc Kc p n ∧
+      T ∈ hatF Fc Kc p n ∧
+      (∀ y ∈ hatF Fc Kc p n,
+        IsLimit W (Subfield.closure (insert T ((hatK Kc p n : Set Ω) ∪ B))) y) ∧
+      Transcendental (Subfield.closure ((hatK Kc p n : Set Ω) ∪ B)) T ∧
+      ¬ IsLimit W {z | IsAlgebraic (Subfield.closure ((hatK Kc p n : Set Ω) ∪ B)) z} T := by
+  exact exists_splitDisc_of_temkinConclusion hp W hFFc hKd hFC
+    (hT hp k Ω W hW hc hk hres K Kc Fc F t hKKc hKcFc hFFc hKd hFd hKcl hFcl hFfg htF ht hsep htor)
+
+/-- **The split disc, over `k`** (Volume 9, Proposition 7.4.15 of the handbook, which is Proposition 6.9.5). This is `exists_splitDisc` with the corrected theorem of Temkin, `TemkinSplitDiscOver p`, and the hypothesis that `K` contains `k`. Assume `TemkinSplitDiscOver p` with its hypotheses: `k` and `Ω` are algebraically closed of characteristic `p`, `Ω` is complete for a valuation ring `W` of rank one that is trivial on `k` and has the residue field `k`, `K` is dense in the closed field `\hat K`, `F` is dense in the closed field `\hat F`, `F | K` is a separable function field of one variable, and `\hat F / \hat K` is transcendentally immediate. Assume that `F ⊄ C_x`: some element of `F` is not a limit of elements of the algebraic closure `\tilde K` of `K` in `Ω`.
+
+Then there is `n₀` with this property. For each `n ≥ n₀` there are a finite set `B ⊆ \hat F_n` of elements that are separable over `\hat K_n` and an element `T ∈ \hat F_n` such that, for `l = \hat K_n(B)`: `l ⊆ \hat F_n`, each element of `\hat F_n` is a limit of elements of `l(T)`, `T` is transcendental over `l`, and `T` is not a limit of elements that are algebraic over `l`, that is, `dist(T, \tilde l) < ∞`. -/
+theorem exists_splitDisc_over {p : ℕ} (hT : TemkinSplitDiscOver.{u} p) (hp : p.Prime)
+    {k Ω : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field Ω] [IsAlgClosed Ω] [ExpChar Ω p]
+    [Algebra k Ω]
+    (W : ValuationSubring Ω) (hW : ringKrullDim W = 1) (hc : IsSeqComplete W)
+    (hk : ∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ W, ∃ c : k, W.valuation (a - algebraMap k Ω c) < 1)
+    {K Kc Fc : Subfield Ω} {F : IntermediateField K Ω} {t : Ω}
+    (hkK : ∀ c : k, algebraMap k Ω c ∈ K)
+    (hKKc : K ≤ Kc) (hKcFc : Kc ≤ Fc) (hFFc : ∀ a ∈ F, a ∈ Fc)
+    (hKd : ∀ y ∈ Kc, IsLimit W K y) (hFd : ∀ y ∈ Fc, IsLimit W F y)
+    (hKcl : IsClosedField W Kc) (hFcl : IsClosedField W Fc)
+    (hFfg : F.FG) (htF : t ∈ F) (ht : Transcendental K t) (hsep : ∀ a ∈ F, IsSeparable K⟮t⟯ a)
+    (htor : ∀ a ∈ Fc, a ≠ 0 → ∃ n : ℕ, 0 < n ∧ ∃ b ∈ Kc, W.valuation (a ^ n) = W.valuation b)
+    (hFC : ∃ a ∈ F, ¬ IsLimit W {z | IsAlgebraic K z} a) :
+    ∃ n₀ : ℕ, ∀ n ≥ n₀, ∃ (B : Finset Ω) (T : Ω),
+      (∀ b ∈ B, b ∈ hatF Fc Kc p n ∧ IsSeparable (hatK Kc p n) b) ∧
+      Subfield.closure ((hatK Kc p n : Set Ω) ∪ B) ≤ hatF Fc Kc p n ∧
+      T ∈ hatF Fc Kc p n ∧
+      (∀ y ∈ hatF Fc Kc p n,
+        IsLimit W (Subfield.closure (insert T ((hatK Kc p n : Set Ω) ∪ B))) y) ∧
+      Transcendental (Subfield.closure ((hatK Kc p n : Set Ω) ∪ B)) T ∧
+      ¬ IsLimit W {z | IsAlgebraic (Subfield.closure ((hatK Kc p n : Set Ω) ∪ B)) z} T := by
+  exact exists_splitDisc_of_temkinConclusion hp W hFFc hKd hFC
+    (hT hp k Ω W hW hc hk hres K Kc Fc F t hkK hKKc hKcFc hFFc hKd hFd hKcl hFcl hFfg htF ht hsep
+      htor hFC)
 
 end T3SplitDisc
 

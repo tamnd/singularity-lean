@@ -17213,7 +17213,15 @@ status:
     - name: Singularity.T3QuotedInputs.TemkinSplitDisc
       kind: statement
       status: open
-      note: "Volume 9, Theorem 7.4.13 (Theorem 6.9.2, [Tem13, Theorem 3.2.6]) of the handbook with the facts (A1) to (A6), in the field form of Steps 1 and 3 of the proof of Proposition 7.4.15. A named statement, not proved."
+      note: "Volume 9, Theorem 7.4.13 (Theorem 6.9.2, [Tem13, Theorem 3.2.6]) of the handbook with the facts (A1) to (A6), in the field form of Steps 1 and 3 of the proof of Proposition 7.4.15. A named statement, not proved. It is false as stated, because it does not ask that K contains k (https://github.com/tamnd/singularity-lean/issues/673#issuecomment-7414550529). The corrected statement is TemkinSplitDiscOver."
+    - name: Singularity.T3QuotedInputs.TemkinSplitDiscOver
+      kind: statement
+      status: open
+      note: "Volume 9, Theorem 7.4.13 (Theorem 6.9.2, [Tem13, Theorem 3.2.6]) of the handbook with the facts (A1) to (A6), in the field form of Steps 1 and 3 of the proof of Proposition 7.4.15, for Target T3, box K1. It is TemkinSplitDisc with the hypotheses that K contains k and that F is not in C_x. A named statement, not proved. It is the field temkin of T3SplitDiscHypotheses."
+    - name: Singularity.T3QuotedInputs.temkinSplitDiscOver_of_temkinSplitDisc
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook, for Target T3, box K1. TemkinSplitDisc implies TemkinSplitDiscOver, which has more hypotheses."
     - name: Singularity.T3QuotedInputs.IsAlgApprox
       kind: definition
       status: proved
@@ -17386,6 +17394,14 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5), of the handbook, from the theorem of Temkin (Theorem 7.4.13) with the facts (A1) to (A6) as the named statement TemkinSplitDisc. For each large n there are a field l, finite and separable over hat K_n, and a coordinate T, transcendental over l, with hat F_n the closure of l(T) and dist(T, tilde l) finite."
+    - name: Singularity.T3SplitDisc.exists_splitDisc_of_temkinConclusion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5), Steps 2 and 4, of the handbook. From the conclusion of the theorem of Temkin in the field form and F not in C_x, the conclusion of exists_splitDisc."
+    - name: Singularity.T3SplitDisc.exists_splitDisc_over
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5), of the handbook, from the corrected named statement TemkinSplitDiscOver, for K that contains k. For each large n there are a field l, finite and separable over hat K_n, and a coordinate T, transcendental over l, with hat F_n the closure of l(T) and dist(T, tilde l) finite."
     - name: Singularity.T3PerturbStep.hasFreeValues_of_valuation_eq
       kind: theorem
       status: proved
@@ -17718,6 +17734,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1, with the named hypotheses TemkinSplitDisc, KnafKuhlmannTrivialBase and PerturbationOfGenerators. There is n_0 such that HR(F_n) and HR(E_n) hold for each n >= n_0."
+    - name: Singularity.T3BaseChangeSplit.hrWith_fieldFn_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1, with the named hypotheses TemkinSplitDiscOver, KnafKuhlmannTrivialBase and PerturbationOfGenerators. There is n_0 such that HR(F_n) and HR(E_n) hold for each n >= n_0."
     - name: Singularity.T3HRCriterionSplit.IsAdmissible
       kind: definition
       status: proved
@@ -17842,6 +17862,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1. HR(F_n) and HR(E_n) for each large n, with the named hypotheses TemkinSplitDisc and KnafKuhlmannTrivialBase. PerturbationOfGenerators is discharged by T3PerturbGenerators.perturbationOfGenerators_holds."
+    - name: Singularity.T3PerturbDischarged.hrWith_fieldFn_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1, with the named hypotheses TemkinSplitDiscOver and KnafKuhlmannTrivialBase. There is n_0 such that HR(F_n) and HR(E_n) hold for each n >= n_0."
     - name: Singularity.T3PerturbDischarged.hr_tfae
       kind: theorem
       status: proved
@@ -17862,6 +17886,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1, without the hypotheses PerturbationOfGenerators and ringKrullDim W = 1. The named hypotheses are TemkinSplitDisc and KnafKuhlmannTrivialBase."
+    - name: Singularity.T3RankOneDim.hrWith_fieldFn_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1, with the named hypotheses TemkinSplitDiscOver and KnafKuhlmannTrivialBase, without the hypotheses PerturbationOfGenerators and ringKrullDim W = 1. There is n_0 such that HR(F_n) and HR(E_n) hold for each n >= n_0."
     - name: Singularity.T3RankOneDim.hr_tfae
       kind: theorem
       status: proved
