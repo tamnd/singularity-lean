@@ -187,6 +187,90 @@ theorem laurentMonomial_eq_mul_prod_erase [DecidableEq ι] (x : ι → K) (a : �
 
 end Monomials
 
+/-! ### Units times Laurent monomials -/
+
+section UnitMonomials
+
+variable {k L : Type*} [Field k] [Field L] [Algebra k L] {ι : Type*} [Fintype ι]
+  {A : Subalgebra k L} {x : ι → L}
+
+/-- The element `y` of `L` is a unit of `A` times a Laurent monomial in `x`: `y = w x ^ e` with `w ∈ Aˣ` and `e ∈ ℤ ^ ι`. -/
+def IsUnitMonomial (A : Subalgebra k L) (x : ι → L) (y : L) : Prop :=
+  ∃ (w : Aˣ) (e : ι → ℤ), y = ((w : A) : L) * laurentMonomial x e
+
+/-- The image in `L` of a power of a unit of `A` is the power of the image. -/
+theorem coe_units_zpow (w : Aˣ) (n : ℤ) : (((w ^ n : Aˣ) : A) : L) = ((w : A) : L) ^ n := by
+  have h : ((Units.map (A.val : A →* L) (w ^ n) : Lˣ) : L) =
+      ((Units.map (A.val : A →* L) w : Lˣ) : L) ^ n := by
+    rw [map_zpow, Units.val_zpow_eq_zpow_val]
+  simpa using h
+
+theorem IsUnitMonomial.of_isUnit {w : A} (hw : IsUnit w) : IsUnitMonomial A x (w : L) :=
+  ⟨hw.unit, 0, by rw [laurentMonomial_zero, mul_one, IsUnit.unit_spec]⟩
+
+theorem IsUnitMonomial.one : IsUnitMonomial A x 1 := by
+  simpa using IsUnitMonomial.of_isUnit (A := A) (x := x) isUnit_one
+
+theorem IsUnitMonomial.single [DecidableEq ι] (i : ι) : IsUnitMonomial A x (x i) :=
+  ⟨1, Pi.single i 1, by rw [laurentMonomial_single, Units.val_one, OneMemClass.coe_one, one_mul]⟩
+
+theorem IsUnitMonomial.mul (hx : ∀ i, x i ≠ 0) {y y' : L} (h : IsUnitMonomial A x y)
+    (h' : IsUnitMonomial A x y') : IsUnitMonomial A x (y * y') := by
+  obtain ⟨w, e, rfl⟩ := h
+  obtain ⟨w', e', rfl⟩ := h'
+  refine ⟨w * w', e + e', ?_⟩
+  rw [laurentMonomial_add hx, Units.val_mul, Subalgebra.coe_mul]
+  ring
+
+theorem IsUnitMonomial.zpow {y : L} (h : IsUnitMonomial A x y) (n : ℤ) :
+    IsUnitMonomial A x (y ^ n) := by
+  obtain ⟨w, e, rfl⟩ := h
+  refine ⟨w ^ n, n • e, ?_⟩
+  rw [laurentMonomial_zsmul, mul_zpow, coe_units_zpow]
+
+theorem IsUnitMonomial.pow {y : L} (h : IsUnitMonomial A x y) (n : ℕ) :
+    IsUnitMonomial A x (y ^ n) := by
+  simpa using h.zpow n
+
+theorem IsUnitMonomial.inv {y : L} (h : IsUnitMonomial A x y) : IsUnitMonomial A x y⁻¹ := by
+  simpa using h.zpow (-1)
+
+theorem IsUnitMonomial.div (hx : ∀ i, x i ≠ 0) {y y' : L} (h : IsUnitMonomial A x y)
+    (h' : IsUnitMonomial A x y') : IsUnitMonomial A x (y / y') := by
+  rw [div_eq_mul_inv]
+  exact h.mul hx h'.inv
+
+theorem IsUnitMonomial.prod (hx : ∀ i, x i ≠ 0) {κ : Type*} (s : Finset κ) {y : κ → L}
+    (h : ∀ j ∈ s, IsUnitMonomial A x (y j)) : IsUnitMonomial A x (∏ j ∈ s, y j) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => rw [Finset.prod_empty]; exact IsUnitMonomial.one
+  | insert j s hj ih =>
+    rw [Finset.prod_insert hj]
+    exact (h j (Finset.mem_insert_self j s)).mul hx
+      (ih fun j' hj' => h j' (Finset.mem_insert_of_mem hj'))
+
+/-- A Laurent monomial in elements of the form `w x ^ e` has this form. -/
+theorem IsUnitMonomial.laurentMonomial_of (hx : ∀ i, x i ≠ 0) {κ : Type*} [Fintype κ] {y : κ → L}
+    (h : ∀ j, IsUnitMonomial A x (y j)) (a : κ → ℤ) :
+    IsUnitMonomial A x (Singularity.laurentMonomial y a) :=
+  IsUnitMonomial.prod hx Finset.univ fun j _ => (h j).zpow (a j)
+
+open scoped Classical in
+/-- Let `ξ` be injective. An element `w ξ ^ e` is a monomial of `(A, D)` for the set `D` of the `ξ_i`. -/
+theorem IsUnitMonomial.isMonomial {ξ : ι → A} (hξ : Function.Injective ξ) {y : L}
+    (h : IsUnitMonomial A (fun i => (ξ i : L)) y) : IsMonomial A (Finset.univ.image ξ) y := by
+  obtain ⟨w, e, rfl⟩ := h
+  refine ⟨w, w.isUnit, fun d => ∑ i, if ξ i = d then e i else 0, ?_⟩
+  rw [Finset.prod_image fun i _ j _ hij => hξ hij, Singularity.laurentMonomial]
+  congr 1
+  refine Finset.prod_congr rfl fun j _ => ?_
+  congr 1
+  simp_rw [hξ.eq_iff]
+  rw [Finset.sum_ite_eq' Finset.univ j e, if_pos (Finset.mem_univ j)]
+
+end UnitMonomials
+
 /-! ### Values over a field extension -/
 
 section Values
@@ -228,7 +312,9 @@ theorem exists_isGoodRing_of_pow_eq {V : ValuationSubring K} [Algebra k V] [IsSc
     (hz : z ^ ℓ = algebraMap K L ((u : K) * laurentMonomial (fun i => (x i : K)) a))
     (hL : Algebra.adjoin K {z} = ⊤) :
     ∃ (A' : Subalgebra k L) (x' : Fin m → A') (t' : A'), IsGoodRing W A' x' t' ∧
-      (t' : L) = algebraMap K L t ∧ ∀ y ∈ A, algebraMap K L y ∈ A' := by
+      (t' : L) = algebraMap K L t ∧ (∀ y ∈ A, algebraMap K L y ∈ A') ∧
+      (∀ i, IsUnitMonomial A' (fun l => (x' l : L)) (algebraMap K L (x i : K))) ∧
+      IsUnitMonomial A' (fun l => (x' l : L)) z := by
   have hst := hA.isState
   have hx0 : ∀ i, (x i : K) ≠ 0 := hA.coe_ne_zero
   obtain ⟨hreg, hess, hfr, hmem, hdom, -, -, hrsp, hind⟩ := hA
@@ -284,13 +370,13 @@ theorem exists_isGoodRing_of_pow_eq {V : ValuationSubring K} [Algebra k V] [IsSc
     rcases eq_or_ne i j₀ with rfl | h
     · simp [xt]
     · simp [xt, Function.update_of_ne h]
-  have hxtx : ∀ i, ∃ w : A, x i = w * xt i := by
+  have hxtx : ∀ i, ∃ w : A, IsUnit w ∧ x i = w * xt i := by
     intro i
     rcases eq_or_ne i j₀ with rfl | h
-    · refine ⟨(hu.unit⁻¹ : Aˣ) ^ bn, ?_⟩
+    · refine ⟨(hu.unit⁻¹ : Aˣ) ^ bn, (Units.isUnit _).pow bn, ?_⟩
       rw [hxt_def, Function.update_self, ← mul_assoc, ← mul_pow, IsUnit.val_inv_mul, one_pow,
         one_mul]
-    · exact ⟨1, by rw [one_mul, hxt_def, Function.update_of_ne h]⟩
+    · exact ⟨1, isUnit_one, by rw [one_mul, hxt_def, Function.update_of_ne h]⟩
   have hvxt : ∀ i, V.valuation (xt i : K) < 1 := by
     intro i
     have h1 : (xt i : K) = (fun i => (xt i : K)) i := rfl
@@ -478,7 +564,7 @@ theorem exists_isGoodRing_of_pow_eq {V : ValuationSubring K} [Algebra k V] [IsSc
       rcases hd with rfl | hd
       · exact Ideal.subset_span ⟨none, rfl⟩
       · obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hd
-        obtain ⟨w, hw⟩ := hxtx i
+        obtain ⟨w, -, hw⟩ := hxtx i
         rw [hw, map_mul]
         exact J.mul_mem_left _ (hxtJ i)
     exact hle (Ideal.mem_map_of_mem _ hy)
@@ -597,6 +683,16 @@ theorem exists_isGoodRing_of_pow_eq {V : ValuationSubring K} [Algebra k V] [IsSc
     exact (mem_maximalIdeal _).mp hmemJ (hy.mul ha2u)
   have hessL : Algebra.EssFiniteType k A' := essFiniteType_locSubalgebra (V := W) G
   have : IsNoetherianRing A' := isNoetherianRing_of_essFiniteType k A'
+  -- The element `z` from `z₁`.
+  have hzbn : z ^ bn = z₁ * algebraMap K L (laurentMonomial (fun i => (x i : K)) q) := by
+    rw [map_laurentMonomial, hz₁_def, mul_assoc, ← laurentMonomial_add hX0, neg_add_cancel,
+      laurentMonomial_zero, mul_one]
+  have hzeq : z = (z ^ bn) ^ a j₀ *
+      algebraMap K L (((u : K) * laurentMonomial (fun i => (x i : K)) a) ^ c) := by
+    rw [map_zpow₀, ← hz]
+    calc z = z ^ ((bn : ℤ) * a j₀ + c * ℓ) := by rw [hbn, hbc, zpow_one]
+      _ = (z ^ bn) ^ a j₀ * (z ^ ℓ) ^ c := by
+        rw [zpow_add₀ hz0, zpow_mul, mul_comm c, zpow_mul, zpow_natCast, zpow_natCast]
   -- The fraction field of `A'` is `L`.
   have hfrL : IsFractionRing A' L := by
     set F0 : Subfield L := Subfield.closure (A' : Set L) with hF0
@@ -610,19 +706,10 @@ theorem exists_isGoodRing_of_pow_eq {V : ValuationSubring K} [Algebra k V] [IsSc
       rw [hz₁U]
       exact F0.prod_mem fun l _ => F0.pow_mem (hA'F _ (hR0A' (hUR0 l))) _
     have hzbF : z ^ bn ∈ F0 := by
-      have h1 : z ^ bn = z₁ * algebraMap K L (laurentMonomial (fun i => (x i : K)) q) := by
-        rw [map_laurentMonomial, hz₁_def, mul_assoc, ← laurentMonomial_add hX0, neg_add_cancel,
-          laurentMonomial_zero, mul_one]
-      rw [h1]
+      rw [hzbn]
       exact F0.mul_mem hz₁F (hKF _)
     have hzF : z ∈ F0 := by
-      have h1 : z = (z ^ bn) ^ a j₀ *
-          algebraMap K L (((u : K) * laurentMonomial (fun i => (x i : K)) a) ^ c) := by
-        rw [map_zpow₀, ← hz]
-        calc z = z ^ ((bn : ℤ) * a j₀ + c * ℓ) := by rw [hbn, hbc, zpow_one]
-          _ = (z ^ bn) ^ a j₀ * (z ^ ℓ) ^ c := by
-            rw [zpow_add₀ hz0, zpow_mul, mul_comm c, zpow_mul, zpow_natCast, zpow_natCast]
-      rw [h1]
+      rw [hzeq]
       exact F0.mul_mem (F0.zpow_mem hzbF _) (hKF _)
     have hall : ∀ y : L, y ∈ F0 := by
       intro y
@@ -676,10 +763,32 @@ theorem exists_isGoodRing_of_pow_eq {V : ValuationSubring K} [Algebra k V] [IsSc
       cases o with
       | none => exact Or.inl rfl
       | some l => exact Or.inr ⟨l, Finset.mem_univ _, rfl⟩
+  -- The elements `x_i` and `z` are units times monomials in `U`.
+  have hxmono : ∀ i, IsUnitMonomial A' U (algebraMap K L (x i : K)) := by
+    intro i
+    obtain ⟨w, hw, hwx⟩ := hxtx i
+    refine ⟨(hw.map φ).unit, C i, ?_⟩
+    rw [IsUnit.unit_spec, hφ, hwx, Subalgebra.coe_mul, map_mul]
+    congr 1
+    exact congrFun hXtC i
+  have hXmono : ∀ a' : Fin m → ℤ,
+      IsUnitMonomial A' U (algebraMap K L (laurentMonomial (fun i => (x i : K)) a')) := by
+    intro a'
+    rw [map_laurentMonomial]
+    exact IsUnitMonomial.laurentMonomial_of hU0 hxmono a'
+  have hz₁mono : IsUnitMonomial A' U z₁ :=
+    ⟨1, fun l => (cz l : ℤ), by
+      rw [hz₁U, Units.val_one, OneMemClass.coe_one, one_mul, laurentMonomial]
+      simp only [zpow_natCast]⟩
+  have humono : IsUnitMonomial A' U (algebraMap K L (u : K)) :=
+    IsUnitMonomial.of_isUnit (x := U) (hu.map φ)
+  have hzmono : IsUnitMonomial A' U z := by
+    rw [hzeq, hzbn, map_zpow₀, map_mul]
+    exact ((hz₁mono.mul hU0 (hXmono q)).zpow _).mul hU0 ((humono.mul hU0 (hXmono a)).zpow _)
   refine ⟨A', fun l => ζ (some l), ζ none, ⟨hregL, hessL, hfrL,
     fun y => mem_of_mem_locSubalgebra hR0W y.2, fun y hy => lt_of_le_of_ne (valuation_le_one_of_locSubalgebra hR0W y)
       (fun h => hy ((hunit y).mpr h)), hζinj.comp (Option.some_injective _), ?_, ?_,
-    fun b' hb' => hUind b' hb'⟩, rfl, hAL⟩
+    fun b' hb' => hUind b' hb'⟩, rfl, hAL, hxmono, hzmono⟩
   · rintro ⟨l, hl⟩
     exact Option.some_ne_none l (hζinj hl)
   · rw [hins]
@@ -721,7 +830,7 @@ theorem propertyMRamifiedRadicalStep_of_goodRing (p r : ℕ) [hp : Fact p.Prime]
   let : Algebra k W := ((algebraMap k L).codRestrict W hkW).toAlgebra
   have : IsScalarTower k W L := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have htrL : Algebra.trdeg k L = (r + 1 : ℕ) := (trdeg_eq_of_finiteDimensional (K := K)).trans htr
-  obtain ⟨A', x', t', hA', -, -⟩ :=
+  obtain ⟨A', x', t', hA', -, -, -, -⟩ :=
     exists_isGoodRing_of_pow_eq hres hW htrL hA hp.out hu ha (by rw [← hga]; exact hz) hL
   exact h₂ k L (T7ClassClosure.isFunctionField_of_finiteDimensional hK) htrL W
     ((T7ClassClosure.ringKrullDim_eq_of_pow_mem hq hW).trans hV)
