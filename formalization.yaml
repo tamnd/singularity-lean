@@ -16982,6 +16982,30 @@ status:
       kind: statement
       status: open
       note: "Volume 9, Theorem 7.4.13 (Theorem 6.9.2, [Tem13, Theorem 3.2.6]) of the handbook with the facts (A1) to (A6), in the field form of Steps 1 and 3 of the proof of Proposition 7.4.15. A named statement, not proved."
+    - name: Singularity.T3QuotedInputs.IsAlgApprox
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook, [Tem13, Section 2.1], for Target T3, box K1. Each nonzero x in K has an alpha algebraic over k with v(x - alpha) < v(x). For closed k this says that K is transcendentally immediate over k (E = F = 0)."
+    - name: Singularity.T3QuotedInputs.ResidueAlgClosed
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook, for Target T3, box K1. The residue field of k is algebraically closed: each x algebraic over k with v(x) <= 1 has c in k with v(x - c) < 1."
+    - name: Singularity.T3QuotedInputs.IsTameClosed
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook, for Target T3, box K1. The algebraic closure of k has the value group and the residue field of k, so k = k^tr for perfect closed k."
+    - name: Singularity.T3QuotedInputs.IsSplitOver
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook, [Tem13, Section 3.1], for Target T3, box K1. The field K is k-split: the distance from each T in K to k is at most its distance to the algebraic closure of k."
+    - name: Singularity.T3QuotedInputs.IsOneDimTypeFour
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook, [Tem13, Section 3.2] and [Tem3, Section 6.2], for Target T3, box K1. The field K contains k, is finite over the closure of k(z) for some z that is not in the closure of the algebraic closure of k, and is transcendentally immediate over k (IsAlgApprox). So K is one-dimensional of type 4 in the sense of Temkin."
+    - name: Singularity.T3QuotedInputs.TemkinTypeFourSplit
+      kind: statement
+      status: known
+      note: "Volume 9, Section 7.4 of the handbook, [Tem13, Theorem 3.2.3], in field form, for Target T3, box K1. Over a perfect, closed and not trivially valued subfield k of Omega with an algebraically closed residue field, a closed one-dimensional field K of type 4 is the closure of k(B)(T) for a finite set B of elements of K that are algebraic over k and an element T of K. A special case of the published theorem. It is a definition, not an axiom."
     - name: Singularity.T3QuotedInputs.KnafKuhlmannTrivialBase
       kind: statement
       status: open
