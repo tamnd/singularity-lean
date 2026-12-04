@@ -17498,6 +17498,78 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.18, Step 1 (Proposition 6.9.8, Step 1), of the handbook. If K^ is a closed subfield with a valuation that is not trivial, K_0 is dense in K^ and b is separable over K^, then there is beta, separable over K_0, with K^(beta) = K^(b), such that the closure of K_0(beta) is K^(b)."
+    - name: Singularity.T3SplitCriterion.mem_of_isSplitOver
+      kind: theorem
+      status: proved
+      note: "Route C report, Corollary 3.6, the easy direction ([Tem13, Corollary 3.1.11]). If k is closed and K is split over k, then each element of K that is algebraic over k lies in k."
+    - name: Singularity.T3SplitCriterion.valuation_sub_le_of_isConjRoot
+      kind: theorem
+      status: proved
+      note: "Route C report, Lemma 3.1 and fact (E1). If conjugates over F have equal values, then a conjugate alpha' of alpha has v(alpha' - alpha) <= v(alpha - c) for each c in F."
+    - name: Singularity.T3SplitCriterion.isConjRoot_of_isScalarTower
+      kind: theorem
+      status: proved
+      note: "Route C report, Part 2. For F contained in F', a conjugate over F' of an element integral over F is a conjugate over F."
+    - name: Singularity.T3SplitCriterion.exists_valuation_sub_le_mul
+      kind: theorem
+      status: proved
+      note: "Route C report, Proposition 3.4, and Volume 9, Lemma 7.2.10 (Lemma 6.8.7) of the handbook, the almost trace of Ax with a factor l > 1 in place of 2. If F is perfect and each conjugate beta of alpha has v(beta - alpha) <= delta, then some a in F has v(alpha - a) <= l delta."
+    - name: Singularity.T3SplitCriterion.exists_one_lt_mul_lt
+      kind: theorem
+      status: proved
+      note: "If delta < epsilon in the nonnegative reals, then some l > 1 has l delta < epsilon."
+    - name: Singularity.T3SplitCriterion.exists_valuation_sub_lt_of_forall_isConjRoot
+      kind: theorem
+      status: proved
+      note: "Route C report, Proposition 3.4, and [Tem13, Proposition 3.1.7], the hard direction. Over a perfect field F with equal values of conjugates, if each conjugate of alpha is at distance at most delta from alpha, then the distance from alpha to F is at most delta."
+    - name: Singularity.T3SplitCriterion.exists_isConjRoot_dist_eq
+      kind: theorem
+      status: proved
+      note: "Route C report, Proposition 3.4, and [Tem13, Proposition 3.1.7], in each degree. Over a perfect field F with equal values of conjugates, the distance from alpha to F is attained by v(alpha' - alpha) for a conjugate alpha' of alpha."
+    - name: Singularity.T3SplitCriterion.valuation_algEquiv_apply
+      kind: theorem
+      status: proved
+      note: "Route C report, fact (E1). If conjugates over F have equal values, each automorphism of an integral intermediate field over F keeps the values."
+    - name: Singularity.T3SplitCriterion.dist_eq_of_isGalois_of_finrank_prime
+      kind: theorem
+      status: proved
+      note: "Route C report, Lemma 3.3, and [Tem13, Lemma 3.1.6] in the exact characteristic p form. If F is perfect with equal values of conjugates and F(alpha) | F is Galois of prime degree, then each automorphism sigma /= 1 has v(sigma alpha - alpha) = dist(alpha, F)."
+    - name: Singularity.T3SplitCriterion.distSubgroup
+      kind: definition
+      status: proved
+      note: "Route C report, Lemma 3.5, the group H of the automorphisms sigma of the algebraic closure of a henselian field F over F with v(sigma a - a) <= delta."
+    - name: Singularity.T3SplitCriterion.mem_distSubgroup_iff
+      kind: theorem
+      status: proved
+      note: "Route C report, Lemma 3.5. The membership in the group H."
+    - name: Singularity.T3SplitCriterion.fixedField_distSubgroup_le
+      kind: theorem
+      status: proved
+      note: "Route C report, Lemma 3.5, part (i), first half. The fixed field of H lies in F(a)."
+    - name: Singularity.T3SplitCriterion.exists_mem_fixedField_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: "Route C report, Lemma 3.5, part (ii), the Galois lemma. For a perfect henselian field F, the fixed field F' of H has dist(a, F') <= delta. The proof uses infinite Galois theory."
+    - name: Singularity.T3SplitCriterion.exists_mem_inf_valuation_sub_le
+      kind: theorem
+      status: proved
+      note: "Route C report, Theorem 3.7, and Volume 9, Proposition 7.2.11 (Proposition 6.8.8) of the handbook, the theorem of Ax and Sen at one point. For K <= H with K perfect and H henselian, u in H and alpha algebraic over K, some a in the intersection of the algebraic closure of K with H has v(u - a) <= l v(u - alpha) for each l > 1."
+    - name: Singularity.T3SplitCriterion.isLimit_inf_of_isLimit
+      kind: theorem
+      status: proved
+      note: "Route C report, Theorem 3.7, and [Tem13, Remark 3.1.12(i)]. For k <= K with k perfect, K closed and a valuation not trivial on k, a limit in K of elements algebraic over k is a limit of elements of the intersection of k^a with K."
+    - name: Singularity.T3SplitCriterion.isLimit_inf_algClosure
+      kind: theorem
+      status: proved
+      note: "Route C report, Theorem 3.7, and [Tem13, Remark 3.1.12(i)], the theorem of Ax and Sen in the dense form. If K is closed and lies in the closure of k^a, then the intersection of k^a with K is dense in K."
+    - name: Singularity.T3SplitCriterion.isSplitOver_iff
+      kind: theorem
+      status: proved
+      note: "Route C report, Corollary 3.6, and [Tem13, Corollary 3.1.11]. For closed fields k <= K with k perfect and a valuation not trivial on k, K is split over k if and only if k is algebraically closed in K."
+    - name: Singularity.T3SplitCriterion.mem_limitField_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: "Route C report, Corollary 3.8. For k <= K with k perfect, K closed and a valuation not trivial on k, the closure of the intersection of k^a with K is algebraically closed in K."
     - name: Singularity.T3KrasnerStep.mem_range_of_isApprox
       kind: theorem
       status: proved
