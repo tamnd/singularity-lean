@@ -91,7 +91,7 @@ theorem centerLocalRing_sup_projectiveChart_eq_of_spanAt_eq {V : ValuationSubrin
         (by rw [inv_div]; exact hgf)
       rwa [div_div_div_cancel_right₀ hg0] at h1
     exact hle
-  exact (key h hg hf hg0 hf0 hgV hfV).antisymm (key h.symm hf hg hf0 hg0 hfV hgV)
+  exact (key h.symm hf hg hf0 hg0 hfV hgV).antisymm (key h hg hf hg0 hf0 hgV hfV)
 
 end LocalRing
 
@@ -141,7 +141,7 @@ theorem exists_lift_step {X₁' X₁'' X₂' U : Set (Subalgebra k K)} (hX₁'' 
     intro V D hD B hB hDV hBV
     have hDBV := sup_subset_valuationSubring hDV hBV
     rw [hJeq V D hD (D ⊔ B) (sup_mem_join hD hB) hDV hDBV,
-      ← spanAt_congr (hloc V D hD B hB hDV hBV) (I B)]
+      spanAt_congr (hloc V D hD B hB hDV hBV) (I B)]
     obtain ⟨h1, h2⟩ := spanAt_pullbackIdeal hI hB le_sup_right hDBV
     exact (spanAt_subset subset_rfl h2).antisymm (spanAt_subset subset_rfl h1)
   refine ⟨J, hJ, fun V hVU D hD hDV => ?_, ?_⟩
