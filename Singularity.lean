@@ -503,6 +503,7 @@ import Singularity.Valuation.T3HenselComplete
 import Singularity.Valuation.T3Krasner
 import Singularity.Valuation.T3MoveCoordinate
 import Singularity.Valuation.T3FiniteConstants
+import Singularity.Valuation.T3CompletedFiniteDescent
 import Singularity.Valuation.T3SplitCriterion
 import Singularity.Valuation.T3KrasnerStep
 import Singularity.Valuation.T3Hyperplane
