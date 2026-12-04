@@ -21829,3 +21829,147 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box E9n, file L2 (Vojta, arXiv 0706.1907). Vojta, Lemma 2.3: the ideal that insert 1 T generates is principal, with the generator 1, where the elements of T are regular.'
+    - name: Singularity.T8Nagata.zero_mem_spanAt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The element 0 is in the ideal that a finite set generates at the center.'
+    - name: Singularity.T8Nagata.add_mem_spanAt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The ideal that a finite set generates at the center is closed under sums.'
+    - name: Singularity.T8Nagata.mul_mem_spanAt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The ideal that a finite set generates at the center is closed under the products with the elements of the local ring.'
+    - name: Singularity.T8Nagata.sum_mem_spanAt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The ideal that a finite set generates at the center is closed under finite sums.'
+    - name: Singularity.T8Nagata.spanAt_subset
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). If each generator of S is in the ideal that T generates on a chart with a larger local ring, then the ideal of S is in the ideal of T.'
+    - name: Singularity.T8Nagata.spanAt_mono
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The ideal that a finite set generates at the center grows with the chart.'
+    - name: Singularity.T8Nagata.spanAt_mono_right
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The ideal that a finite set generates at the center grows with the set.'
+    - name: Singularity.T8Nagata.mul_mem_spanAt_mul
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). A product of elements of the ideals of S and T is in the ideal of the product set S * T.'
+    - name: Singularity.T8Nagata.IsPrincipalAtCenter.mono
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). An ideal that is principal at the center on a chart is principal on each larger chart.'
+    - name: Singularity.T8Nagata.IsPrincipalAtCenter.mul
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The product of two ideals that are principal at the center is principal.'
+    - name: Singularity.T8Nagata.isPrincipalAtCenter_one
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The ideal {1} is principal at the center of each valuation.'
+    - name: Singularity.T8Nagata.isPrincipalAtCenter_prod
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). A finite product of ideals that are principal at the center is principal.'
+    - name: Singularity.T8Nagata.isIdealSheaf_mul
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The product of two ideal sheaves, chart by chart, is an ideal sheaf.'
+    - name: Singularity.T8Nagata.isIdealSheaf_prod
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). A finite product of ideal sheaves, chart by chart, is an ideal sheaf.'
+    - name: Singularity.T8Nagata.isIdealSheaf_union
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The sum of two ideal sheaves, chart by chart, is an ideal sheaf.'
+    - name: Singularity.T8Nagata.isIdealSheaf_biUnion
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). A finite sum of ideal sheaves, chart by chart, is an ideal sheaf, if the family is not empty.'
+    - name: Singularity.T8Nagata.pullbackIdeal
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The pullback of an ideal sheaf on X to a chart D: the generators on a chosen chart of X contained in D.'
+    - name: Singularity.T8Nagata.exists_pullbackIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The pullback of an ideal sheaf to a chart that contains a chart of X is its value on a chart of X contained in the chart.'
+    - name: Singularity.T8Nagata.spanAt_pullbackIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The pullback does not depend on the choice of the chart of X, up to the ideal that it generates at the center.'
+    - name: Singularity.T8Nagata.isIdealSheaf_pullbackIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The pullback of an ideal sheaf to a set of charts that contain charts of X is an ideal sheaf.'
+    - name: Singularity.T8Nagata.isPrincipalAtCenter_pullbackIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The pullback of an ideal sheaf that is principal at the center is principal at the center.'
+    - name: Singularity.T8Nagata.modelDominates_blowupModel_pullbackIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). The blowup along the pullback of an ideal sheaf dominates the blowup along the ideal sheaf.'
+    - name: Singularity.T8Nagata.hasLocalRingsIn_join_of_quasiDominates
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). If W quasi-dominates X, then the join of W and X is an open submodel of W.'
+    - name: Singularity.T8Nagata.hasLocalRingsIn_join_left_of_modelDominates
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). If W dominates X, then W has its local rings in the join of W and X.'
+    - name: Singularity.T8Nagata.hasLocalRingsIn_join_of_modelDominates
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). If W dominates the model X, then W and the join of W and X have the same local rings.'
+    - name: Singularity.T8Nagata.modelDominates_blowupModel_mul
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). Vojta, Lemma 1.4: the blowup along the product I J dominates the blowup along I.'
+    - name: Singularity.T8Nagata.modelDominates_blowupModel_mul_right
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). Vojta, Lemma 1.4: the blowup along the product I J dominates the blowup along J.'
+    - name: Singularity.T8Nagata.modelDominates_blowupModel_prod
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). Vojta, Lemma 1.4: the blowup along a finite product of ideal sheaves dominates the blowup along each factor.'
+    - name: Singularity.T8Nagata.IsAdmissibleBlowup
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). A tower of blowups along ideal sheaves that are principal at the centers of the valuations with a center on a submodel U (a U-admissible blowup of Vojta).'
+    - name: Singularity.T8Nagata.IsAdmissibleBlowup.single
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). A single U-admissible blowup is a tower.'
+    - name: Singularity.T8Nagata.IsAdmissibleBlowup.isModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). A tower of blowups of a model is a model.'
+    - name: Singularity.T8Nagata.IsAdmissibleBlowup.isProperBirational
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). A tower of blowups is proper and birational over the base.'
+    - name: Singularity.T8Nagata.IsAdmissibleBlowup.hasCenterOn_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). A valuation has a center on a tower of blowups if and only if it has a center on the base.'
+    - name: Singularity.T8Nagata.IsAdmissibleBlowup.hasLocalRingsIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). A tower of U-admissible blowups does not change U.'
+    - name: Singularity.T8Nagata.IsAdmissibleBlowup.trans
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). A tower over a tower is a tower.'
+    - name: Singularity.T8Nagata.IsAdmissibleBlowup.mono
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L3 (Vojta, arXiv 0706.1907). A tower for U is a tower for each U2 whose valuations with a center have a center on U.'
