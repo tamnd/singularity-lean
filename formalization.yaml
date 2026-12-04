@@ -24788,7 +24788,7 @@ status:
     - name: Singularity.T5FrobeniusReduction.isHenselizationIn_sup_of_isHenselizationIn
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Part 9, Theorem 9.28.27 of the handbook, (a) implies (b). If N is the henselization of k(S, u, z), theta' ^ p - theta' = u and theta' - theta is in N, then N(theta) is the henselization of k(S, theta', z).'
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Part 9, Theorem 9.28.27 of the handbook, (a) implies (b). If N is the henselization of k(S, u, z), theta'' ^ p - theta'' = u and theta'' - theta is in N, then N(theta) is the henselization of k(S, theta'', z).'
     - name: Singularity.T5FrobeniusReduction.frobeniusBase
       kind: definition
       status: proved
@@ -24824,7 +24824,7 @@ status:
     - name: Singularity.T5FrobeniusReduction.isHenselizationIn_sup_of_dominant
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Part 9, Proposition 9.6.10, part 2, of the handbook. If f over N1 has M(f) = {1} at t2, theta' ^ p - theta' = f(t2) and theta' - theta is in N2, then N2(theta) is the henselization of k(x, t1, theta').'
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Part 9, Proposition 9.6.10, part 2, of the handbook. If f over N1 has M(f) = {1} at t2, theta'' ^ p - theta'' = f(t2) and theta'' - theta is in N2, then N2(theta) is the henselization of k(x, t1, theta'').'
     - name: Singularity.T5FrobeniusReduction.exists_isHenselizationIn_of_dominant
       kind: theorem
       status: proved
@@ -24840,7 +24840,7 @@ status:
     - name: Singularity.T5FrobeniusReduction.GeneratorStepSecondLevel
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Part 9, Definition 9.28.26 and Theorem 9.28.27 (b) of the handbook, the widened question for one Artin-Schreier defect step over N2: N2(theta) is the henselization of k(x, z, theta') with z in N2 and theta' - theta in N2. The fixed pair form (Question 9.6.11) is false by Theorem 9.28.23. Box H6 enters only in the descent of Question 9.6.18. This is a definition of a proposition, not an axiom. It is open.'
+      note: 'Part of the work on Target T5 (issue #678), box H7 of Part T5-HR. Part 9, Definition 9.28.26 and Theorem 9.28.27 (b) of the handbook, the widened question for one Artin-Schreier defect step over N2: N2(theta) is the henselization of k(x, z, theta'') with z in N2 and theta'' - theta in N2. The fixed pair form (Question 9.6.11) is false by Theorem 9.28.23. Box H6 enters only in the descent of Question 9.6.18. This is a definition of a proposition, not an axiom. It is open.'
     - name: Singularity.T5FrobeniusReduction.exists_isHenselizationIn_of_generatorStep
       kind: theorem
       status: proved
