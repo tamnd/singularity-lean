@@ -114,7 +114,7 @@ theorem mem_centerLocalRing_of_isIntegral {V : ValuationSubring K} {B : Subalgeb
   obtain ⟨hm0, hmv⟩ := hunit m hm
   refine ⟨(m : K) * x, hmxB, m, m.2, hm0, ?_, ?_⟩
   · rw [← V.valuation_le_one_iff, map_inv₀, hmv, inv_one]
-  · exact mul_div_cancel_left₀ x hm0
+  · exact (mul_div_cancel_left₀ x hm0).symm
 
 /-- Let `ñQ ⊆ V` be the normalization of a chart `Q`. If a chart `C` lies in the local ring of `ñQ` at the center of `V`, then so does the normalization of `C`. Unlike `T8Completion.normalizationChart_subset_centerLocalRing`, this needs no hypothesis on the fraction field of `Q`. -/
 theorem normalizationChart_subset_centerLocalRing_normalizationChart {V : ValuationSubring K}
@@ -178,7 +178,7 @@ theorem isProjectiveNormal_normalization_projModel {T : Finset K} (h1 : (1 : K) 
   refine ⟨h1, fun V => ⟨?_, ?_⟩⟩
   · rintro _ ⟨C, hC, rfl⟩ -
     exact ⟨C, hC, fun x hx => Fidelity.centerLocalRing_subset V _ (le_normalizationChart C hx)⟩
-  · intro C hC -
+  · rintro C hC -
     exact ⟨C, hC, fun x hx => Fidelity.centerLocalRing_subset V C hx⟩
 
 /-- **The normalization of the join of two projective models is projective.** If `Y` is projective normal for `T` and `Z` is projective normal for `T'`, then the normalization of the join of `Y` and `Z` is projective normal for `T T'`. The proof uses only the two clauses of `IsProjectiveNormal`, so `Y` and `Z` need not be normal. -/
