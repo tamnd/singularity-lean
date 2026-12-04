@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.7 - 2026-12-04
+
 ### Added
 
 - Prove Lemma A1.1, part 3, Lemma A1.3, part 3, and Corollary A7.7, (i) ⇔ (ii), of the research notes A1 and A7, for box D9 of the plan for (UP_m) with a value group that is not finitely generated, for Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3LineIdeal.lean`. `Singularity.T3LineIdeal.lineIdeal` is the module $J_A(D)$ over $A = k[[\omega]]$. `isPrincipal_lineIdeal_conj_iff` moves $J$ with an automorphism that keeps the values, and `forall_isPrincipalFor_iff` reduces the principal condition on $J$ for all lines $\mathrm{Der}_E(K)$ with $[K : E] = p$ to the lines with $E' = K^p(c'_1, \dots, c'_m)$ and $c'_i \in k[\zeta]$. No named hypothesis.
