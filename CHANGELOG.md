@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.3 - 2026-12-04
+
 ### Added
 
 - Prove box G7 of Target T5 (milestone S13, issue #678, Volume 9, Theorem 3.59.14, part 1 of the handbook), in `Singularity/Valuation/T5OneStep.lean`. `T5OneStep.secondLevelExchangeOneStep_holds` proves `T5Assembly.SecondLevelExchangeOneStep p` for each $p$: if the first Krasner exchange stops at $\eta$ (`T5Assembly.IsOneStepCase`), then $(t_2, \eta)$ is an exchange pair. `T5OneStep.mem_of_krasner_of_isHenselianIn` is Krasner's lemma over a henselian intermediate field of an algebraically closed field, and it gives that $\eta$ is in the henselization of $F$. `T5OneStep.hasPropertyM_of_oneStepCase_holds` gives M($F$) in this class with no hypothesis. The second level exchange (box G8) and Part T5-HR are still open.
