@@ -13326,6 +13326,174 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G4, Volume IX, Theorem 3.59.14, part 4 of the handbook. In the data of Part T5-R, for eta in the henselization N_2 of F with P(eta) = t_1 for P over k(x): k(x, t_1)(eta) = k(x, eta) and M(k(x, eta)), with no other hypothesis. Boxes G5, G6 and G8, Part T5-HR and Target T5 are not proved.'
+    - name: Singularity.T5Isoclinic.additivePoly
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.5.30 of the handbook. The additive polynomial X^(p^e) + a_(e-1) X^(p^(e-1)) + ... + a_0 X; only the values a_i with i < e are used.'
+    - name: Singularity.T5Isoclinic.eval_additivePoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.5.30 of the handbook. The value of the additive polynomial at z is z^(p^e) + sum a_i z^(p^i).'
+    - name: Singularity.T5Isoclinic.additivePoly_congr
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.5.30 of the handbook. The additive polynomial depends only on the coefficients a_i with i < e.'
+    - name: Singularity.T5Isoclinic.map_additivePoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.5.30 of the handbook. The image of the additive polynomial under a ring map is the additive polynomial of the images of the coefficients.'
+    - name: Singularity.T5Isoclinic.eval_zero_additivePoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.5.30 of the handbook. For p not 0 the additive polynomial has the root 0.'
+    - name: Singularity.T5Isoclinic.degree_sum_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.5.30 of the handbook. For p > 1 the lower terms of the additive polynomial have a degree less than p^e.'
+    - name: Singularity.T5Isoclinic.monic_additivePoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.5.30 of the handbook. For p > 1 the additive polynomial is monic.'
+    - name: Singularity.T5Isoclinic.natDegree_additivePoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.5.30 of the handbook. For p > 1 the additive polynomial has the degree p^e.'
+    - name: Singularity.T5Isoclinic.coeff_additivePoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.5.30 of the handbook. For p > 1 and i < e the coefficient of X^(p^i) is a_i.'
+    - name: Singularity.T5Isoclinic.eval_add_additivePoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.5.30 of the handbook. In characteristic p the additive polynomial is additive: A(y + z) = A(y) + A(z).'
+    - name: Singularity.T5Isoclinic.eval_sub_additivePoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.5.30 of the handbook. In characteristic p, A(y - z) = A(y) - A(z).'
+    - name: Singularity.T5Isoclinic.derivative_additivePoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.5.30 of the handbook. In characteristic p with e at least 1, the derivative of the additive polynomial is the constant a_0.'
+    - name: Singularity.T5Isoclinic.separable_additivePoly_sub_C
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.5.30 of the handbook. In characteristic p with e at least 1 and a_0 not 0, the polynomial A - c is separable for each c.'
+    - name: Singularity.T5Isoclinic.separable_additivePoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.5.30 of the handbook. In characteristic p with e at least 1 and a_0 not 0, the additive polynomial is separable.'
+    - name: Singularity.T5Isoclinic.pow_left_inj_of_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32 of the handbook. In a linearly ordered commutative group with zero, x^m = y^m with m not 0 gives x = y.'
+    - name: Singularity.T5Isoclinic.valuation_multiset_sum_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Lemma 9.5.31, part 1 of the handbook. The value of a finite sum is at most g if the value of each term is at most g.'
+    - name: Singularity.T5Isoclinic.valuation_multiset_prod_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Lemma 9.5.31, part 1 of the handbook. The value of a finite product of factors that are 0 or of value kappa is at most kappa to the number of the factors.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicAdditive
+      kind: structure
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.5.30 of the handbook. An isoclinic additive polynomial over the intermediate field L with the slope kappa: e at least 1, the coefficients in L, a_0 not 0, and each nonzero root of value kappa.'
+    - name: Singularity.T5Isoclinic.HasNoBestApprox
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Lemma 9.5.31, part 2 of the handbook. The element s has no best approximation in L: for each y in L there is y'' in L with v(s - y'') < v(s - y).'
+    - name: Singularity.T5Isoclinic.hasNoBestApprox_of_isImmediateOver
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Lemma 9.5.31, part 2 of the handbook. If L'' is immediate over L (IsImmediateOver), s is in L'' and s is not in L, then s has no best approximation in L.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicAdditive.eq_zero_or_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Lemma 9.5.31, part 1 of the handbook. Each root of an isoclinic additive polynomial is 0 or has the value kappa.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicAdditive.valuation_coeff_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Lemma 9.5.31, part 1 of the handbook. For an isoclinic additive polynomial of degree q with the slope kappa, v(a_0) = kappa^(q - 1), that is nu(a_0) = (q - 1) kappa.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicAdditive.slope_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Lemma 9.5.31, part 1 of the handbook. The slope of an isoclinic additive polynomial is not 0 in multiplicative notation, that is it is a real number.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicAdditive.valuation_coeff_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Lemma 9.5.31, part 1 of the handbook. For i < e, v(a_i) is at most kappa^(q - p^i), that is nu(a_i) is at least (q - p^i) kappa.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicAdditive.valuation_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Lemma 9.5.31, part 3 of the handbook. If kappa < v(s), that is nu(s) < kappa, then v(A(s)) = v(s)^q, that is nu(A(s)) = q nu(s).'
+    - name: Singularity.T5Isoclinic.IsIsoclinicAdditive.slope_lt_valuation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Lemma 9.5.31, part 2 of the handbook. Over a henselian intermediate field L, if A(s) is in L, s is not in L and s has no best approximation in L, then kappa < v(s), that is nu(s) < kappa. The proof uses Krasner''s lemma (T5OneStep.mem_of_krasner_of_isHenselianIn).'
+    - name: Singularity.T5Isoclinic.IsIsoclinicAdditive.slope_lt_valuation_of_isImmediateOver
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Lemma 9.5.31, part 2 of the handbook. The same as slope_lt_valuation, with an immediate extension L'' of L that contains s.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicMove
+      kind: structure
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Section 9.5 of the handbook, before Theorem 9.5.32. An isoclinic additive move from s to s'' over a henselian intermediate field L: A(s'') = s with A isoclinic additive over L, s in L, s'' not in L, and s'' with no best approximation in L.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicMove.slope_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Lemma 9.5.31, part 2 of the handbook. After an isoclinic additive move, kappa < v(s'').'
+    - name: Singularity.T5Isoclinic.IsIsoclinicMove.valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Lemma 9.5.31, part 3 of the handbook. After an isoclinic additive move, v(s) = v(s'')^(p^e).'
+    - name: Singularity.T5Isoclinic.IsIsoclinicTower
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32 of the handbook. A tower of r isoclinic additive moves from s_n to s_(n+1) over the henselian intermediate fields L_n.'
+    - name: Singularity.T5Isoclinic.exists_pow_iff_of_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 2 of the handbook. If g = g''^(p^E), then g is a p^(j + E)-th power of a value of M if and only if g'' is a p^j-th power of a value of M.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicTower.slope_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 1 of the handbook. Along a tower, kappa_n < v(s_(n+1)), that is nu(s_(n+1)) < kappa_n.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicTower.valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 1 of the handbook. Along a tower, v(s_n) = v(s_(n+1))^(p^(e_n)).'
+    - name: Singularity.T5Isoclinic.IsIsoclinicTower.valuation_zero_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 1 of the handbook. Along a tower, v(s_0) = v(s_n)^(p^(e_0 + ... + e_(n-1))) for each n at most r, that is nu(s_0) = q_1 ... q_n nu(s_n).'
+    - name: Singularity.T5Isoclinic.IsIsoclinicTower.ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 1 of the handbook. A tower with at least one move has s_0 not 0.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicTower.exists_pow_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 2 of the handbook. The value v(s_0) is a p^(j + e_0 + ... + e_(n-1))-th power of a value of M if and only if v(s_n) is a p^j-th power of a value of M. So the p-order goes down by e_n at each move.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicTower.le_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 2 of the handbook. The number r of moves is at most e_0 + ... + e_(r-1).'
+    - name: Singularity.T5Isoclinic.IsIsoclinicTower.sum_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 2 of the handbook. If M contains s_r and v(s_0) is not a p^N-th power of a value of M, then e_0 + ... + e_(r-1) < N.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicTower.length_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 2 of the handbook. If M contains s_r and v(s_0) is not a p^N-th power of a value of M, then r < N. Lemma 9.1.2 is not in Lean, so the hypothesis is not proved in the data of Target T5, and box G8 stays open.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicTower.valuation_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 3 of the handbook. If v(s_0) = 1, that is nu(s_0) = 0, then v(s_n) = 1 for each n at most r.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicTower.slope_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 3 of the handbook. If v(s_0) = 1, then kappa_n < 1 for each n < r, that is kappa_n > 0 in additive notation.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved
