@@ -32,10 +32,10 @@ So for each element `s` of `K \ K^p` the ball of radius `ε` about `s` lies in t
 
 ## The scope
 
-* Part 5 of Proposition 7.4.28 (Proposition 6.11.11, part 5) is not proved. It needs Proposition 3.50.7, Lemma 3.50.10 and Theorem 7.4.9.
+* Part 5 of Proposition 7.4.28 (Proposition 6.11.11, part 5) is in `T3GoodElementRamified`, with the hypothesis `Singularity.T3Assembly.RationalM`.
 * Parts 1, 3 and 4 are in `T3StepCriterion`. Lemma 7.4.29, parts 2 to 4, are in `T3StepCriterion` too, without the claim `s ∈ S` of part 2, which needs part 5.
 * The set `S` of the handbook uses the field `K(s^{1/p})`. The repository uses `K^p(s)` (`IsGoodElement`). The two forms agree by `T3StepCriterion.isGoodElement_iff`.
-* Theorem 7.4.27 (Theorem 6.11.10) is not proved. Its statement needs HR and the setting of Section 6.8 together with the completion, and its proof needs Theorem 7.4.19 and (UP).
+* Theorem 7.4.27, part 3 (Theorem 6.11.10, part 3), is in `T3GoodElementRamified`. This file does not prove the other parts of Theorem 7.4.27.
 * (UP), Problem 6.11.13, is open for each `m ≥ 3`. Nothing in this file is a step of a proof of the open problem.
 
 ## References
