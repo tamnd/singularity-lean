@@ -15442,6 +15442,46 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.2.15 (Theorem 6.8.12), of the handbook, the claim that each Λ_i is finite when d = m + 1. If [F̂ : F̂^p] = p^(m+1) and F is algebraic over k(ζ) with ζ in F̂, then for each i there is ε > 0 with ε ≤ v(ζ_i - a) for each a algebraic over k(ζ_j : j ≠ i). The proof uses Theorem 7.2.12 (Singularity.T3ClosurePDegree.finiteDimensional_and_pDegree_closure_le). The claim that Λ is a bound is not proved."
+    - name: Singularity.T3OneVariableBound.IsWeightedBounded
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 3.52.8 of the handbook, in multiplicative form. A polynomial h satisfies the condition if w(h_l) ε^l ≤ w(h_0) for each l, that is, its weighted norm is at least the value of its constant term."
+    - name: Singularity.T3OneVariableBound.isWeightedBounded_C
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.8 of the handbook. The constants satisfy the weighted condition."
+    - name: Singularity.T3OneVariableBound.isWeightedBounded_X_add_C
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.9 of the handbook. If ε ≤ w(b), then X + C b satisfies the weighted condition."
+    - name: Singularity.T3OneVariableBound.IsWeightedBounded.mul
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.8, part 1, of the handbook, in the form that Lemma 3.52.9 uses. The weighted condition is closed under products."
+    - name: Singularity.T3OneVariableBound.isWeightedBounded_multiset_prod
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.8, part 1, of the handbook. A finite product of polynomials that satisfy the weighted condition satisfies it."
+    - name: Singularity.T3OneVariableBound.isWeightedBounded_taylor
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.9 of the handbook, for polynomials. Over an algebraically closed field, if ε ≤ w(ζ - a) for each root a of f, then f(X + ζ) satisfies the weighted condition."
+    - name: Singularity.T3OneVariableBound.valuation_coeff_taylor_mul_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.9 of the handbook, for polynomials. The coefficients of f(X + ζ) satisfy w(coeff l) ε^l ≤ w(f(ζ))."
+    - name: Singularity.T3OneVariableBound.valuation_hasseDeriv_eval_mul_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.9 of the handbook, for polynomials. If ε ≤ w(ζ - a) for each root a of f, then w((hasseDeriv l f)(ζ)) ε^l ≤ w(f(ζ)) for each l."
+    - name: Singularity.T3OneVariableBound.valuation_hasseDeriv_eval_mul_le_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.9 of the handbook, for polynomials. The same bound when the coefficients of f lie in a subfield K that is algebraically closed in Ω and ε ≤ w(ζ - a) for each a in K."
+    - name: Singularity.T3OneVariableBound.exists_pos_valuation_hasseDeriv_eval_mul_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.2.15 (Theorem 6.8.12) and Lemma 3.52.9 of the handbook, for the polynomials in ζ_i. If [F̂ : F̂^p] = p^(m+1), then there is ε > 0 such that v((hasseDeriv l f)(ζ_i)) ε^l ≤ v(f(ζ_i)) for each l and each f with coefficients algebraic over k(ζ_j : j ≠ i). The extension to quotients and Lemma 3.52.10 are not proved."
     - name: Singularity.T3RationalGenerators.IsHenselianGeneratingFamily
       kind: definition
       status: proved

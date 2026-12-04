@@ -475,6 +475,7 @@ import Singularity.Valuation.T3RationalExchange
 import Singularity.Valuation.T3RationalDense
 import Singularity.Valuation.T3RationalHenselian
 import Singularity.Valuation.T3AnalyticBound
+import Singularity.Valuation.T3OneVariableBound
 import Singularity.Valuation.T3RationalGenerators
 import Singularity.Valuation.T3RationalRoot
 import Singularity.Valuation.T3RationalSetting
