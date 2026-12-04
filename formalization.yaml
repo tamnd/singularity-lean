@@ -13142,6 +13142,42 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G6, Volume IX, Corollary 9.4.9 of the handbook. In the data of Part T5-R and Setting S in its main case, with g separable, the condition (K), t2 - eta dense or of transcendental type over k(x, eta), and a finite distance of eta from the algebraic closure of k(x, t2), M(F) holds.'
+    - name: Singularity.T5HRPolynomial.exists_valuation_div_sub_aeval_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, box H4, Volume IX, Lemma 4.2.29 of the handbook. Let the value group be archimedean and let t be a limit of a pseudo Cauchy sequence in K of transcendental type. For P, Q over K and y not 0 there is a polynomial g over K with v(P(t)/Q(t) - g(t)) < v(y).'
+    - name: Singularity.T5HRPolynomial.exists_valuation_sub_aeval_lt_of_isValuationLimit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, box H4, Volume IX, Lemma 4.2.29 of the handbook. Let the value group be archimedean and let t be a limit of a pseudo Cauchy sequence in K of transcendental type. Each limit u of elements of K(t) is a limit of polynomials g(t) with g over K.'
+    - name: Singularity.T5HRPolynomial.exists_isTranscendentalPseudoLimit_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, boxes H4 and H5, Volume IX, Lemma 3.58.5, part 3 of the handbook. In the data of Part T5-R in rank one with t2 of transcendental type, the image of t2 is a limit of a pseudo Cauchy sequence of transcendental type in the henselization N1 of k(x, t1).'
+    - name: Singularity.T5HRPolynomial.exists_valuation_sub_aeval_lt_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, box H4, Part 9, Lemma 9.6.9 of the handbook (the first part). In the data of Part T5-R in rank one with t2 of transcendental type, each element u of the henselization N2 of F is a limit of polynomials f(t2) with f over N1.'
+    - name: Singularity.T5HRPolynomial.exists_sub_pow_sub_self_eq_aeval
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, box H4, Part 9, Lemma 9.6.9 of the handbook (the second part), with Hensel lemma 4.2.19. In the data of Part T5-R in rank one with t2 of transcendental type, for each g in N2 there are s in N2 and f over N1 with g - (s^p - s) = f(t2).'
+    - name: Singularity.T5HRPolynomial.hasseDeriv_pow_ne_zero_and_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, box H5, Volume IX, Lemma 4.2.27 of the handbook at the second level. For h over N1 and j = p^e j1 with p not dividing j1, j1 > 1 and h_j not 0, the Hasse derivative h_{p^e} is not 0, and the term of index j is smaller than the term of index p^e near the endpoint.'
+    - name: Singularity.T5HRPolynomial.endpointWeight_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, box H5, Volume IX, Lemma 4.2.27 of the handbook at the second level. At each lower bound of the distance of t2 from N1, the weight of an index j is smaller than the weight of each index i < j with p not dividing C(j, i).'
+    - name: Singularity.T5HRPolynomial.exists_eq_pow_of_isMin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, box H5, Volume IX, Lemma 4.2.27 of the handbook at the second level. For h over N1, the set M(h) of the indices where the additive weight with the distance has its least value contains only powers of p.'
+    - name: Singularity.T5HRPolynomial.exists_pow_dominant_index
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, box H5, Volume IX, Lemmas 4.2.26 and 4.2.27 of the handbook at the second level. For h over N1 of degree at least 1, near the endpoint the dominant index of the Taylor expansion of h at t2 is a power of p.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved

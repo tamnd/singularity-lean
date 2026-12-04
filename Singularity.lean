@@ -649,6 +649,7 @@ import Singularity.Valuation.T5SettingS
 import Singularity.Valuation.T5SettingSRoot
 import Singularity.Valuation.T5SettingSKrasner
 import Singularity.Valuation.T5SettingSDescent
+import Singularity.Valuation.T5HRPolynomial
 import Singularity.Valuation.T8Statements
 import Singularity.Valuation.T8Models
 import Singularity.Valuation.T6Statements
