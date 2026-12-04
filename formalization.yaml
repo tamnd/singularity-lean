@@ -16046,6 +16046,30 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.5.27 and Definition 3.50.1 of the handbook, link L5: the toric chart ring is a good ring with the parameters x_1, ..., x_m and t."
+    - name: Singularity.MonomialFiniteExtAlgMax.isAlgebraic_adjoin_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: "The exchange property: if w_1, ..., w_m are algebraically independent and algebraic over k(z_1, ..., z_m), then each element algebraic over k(z) is algebraic over k(w)."
+    - name: Singularity.MonomialFiniteExtAlgMax.henselianLocalRing_henselization
+      kind: theorem
+      status: proved
+      note: "The henselization h_Omega(K) is henselian, in the form of a subfield."
+    - name: Singularity.MonomialFiniteExtAlgMax.valueGroup_henselization_le
+      kind: theorem
+      status: proved
+      note: "Volume 3, Theorem 3.4.11, of the handbook: the henselization h_Omega(K) has the value group of K."
+    - name: Singularity.MonomialFiniteExtAlgMax.isAlgebraic_of_le_henselization
+      kind: theorem
+      status: proved
+      note: "A finite extension of h_Omega(K) is algebraic over K."
+    - name: Singularity.MonomialFiniteExtAlgMax.exists_eq_henselization
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 5.11.6, of the handbook: a finite extension F of h_Omega(k(z)), with z of free values, is h_Omega(k(w)) for some w in F with free values, if the fields h_Omega(k(w)) are algebraically maximal."
+    - name: Singularity.MonomialFiniteExtAlgMax.isAlgebraicallyMaximalIn_of_le_henselization
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 5.11.9, part 1, the first half of its proof, with Proposition 5.11.6 and Lemma 5.11.1, part 2, of the handbook: in characteristic p > 0 and rank one, each finite extension of h_Omega(k(z)) is algebraically maximal."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved
