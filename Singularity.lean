@@ -515,6 +515,7 @@ import Singularity.Valuation.T3LogDerivationModule
 import Singularity.Valuation.T3ToricChart
 import Singularity.Valuation.T3ToricChartRegular
 import Singularity.Valuation.T3ToricChartData
+import Singularity.Valuation.T3AdaptedChart
 import Singularity.Valuation.T3AdmissibleSequence
 import Singularity.Valuation.T3IndexChain
 import Singularity.Valuation.T3BasicFacts
