@@ -16529,7 +16529,11 @@ status:
     - name: Singularity.T3QuotedInputs.KnafKuhlmannTrivialBase
       kind: statement
       status: open
-      note: "Volume 9, Theorem 7.4.14 (Theorem 6.9.4, [KK05, Theorem 3.4]) of the handbook over a trivially valued algebraically closed base, in the form of the proof of Lemma 7.4.17. A named statement, not proved."
+      note: "Volume 9, Theorem 7.4.14 (Theorem 6.9.4, [KK05, Theorem 3.4]) of the handbook over a trivially valued algebraically closed base, in the form of the proof of Lemma 7.4.17. A named statement. T3KnafKuhlmannFromStability.knafKuhlmannTrivialBase_of_abhyankarDefectless proves it from the named hypothesis AbhyankarDefectless (issue #673, box L3)."
+    - name: Singularity.T3QuotedInputs.AbhyankarDefectless
+      kind: definition
+      status: known
+      note: "Volume 9, Corollary 5.12.4, part 1, with Theorems 5.11.8 and 5.12.3, of the handbook, and [Kuh10, Theorem 1.1] in the Abhyankar case, for Target T3, box L3. The henselization of k(z) is defectless when the values of z are free. It is a definition, not an axiom."
     - name: Singularity.T3QuotedInputs.IsAnalyticBound
       kind: definition
       status: proved
@@ -16598,6 +16602,42 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.17 (Lemma 6.9.7), of the handbook, from the theorem of Knaf and Kuhlmann (Theorem 7.4.14) as the named statement KnafKuhlmannTrivialBase. A field l0 that is finite over K_n = k(u) contains y in l0^m, algebraically independent over k with free values, such that l0 lies in the henselization of k(y)."
+    - name: Singularity.T3KnafKuhlmannFromStability.exists_basis_of_nsmul_mem_span
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.14 (Theorem 6.9.4), of the handbook, a step, for Target T3, box L3. A subgroup G of a torsion free abelian group with rho elements that are linearly independent over Z, and with n G in their span for some n != 0, has a basis of rho elements."
+    - name: Singularity.T3KnafKuhlmannFromStability.addValue
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 7.4.14, of the handbook, a step, for Target T3, box L3. The value of a nonzero element, written additively."
+    - name: Singularity.T3KnafKuhlmannFromStability.addValue_laurentMonomial
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.14, of the handbook, a step, for Target T3, box L3. The value of the Laurent monomial z^a is the sum of a_i v(z_i)."
+    - name: Singularity.T3KnafKuhlmannFromStability.hasFreeValues_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.14, of the handbook, a step, for Target T3, box L3. The values of z are free if and only if they are linearly independent over Z."
+    - name: Singularity.T3KnafKuhlmannFromStability.mem_span_of_mem_valueGroup_adjoin
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 3.53 and Theorem 7.4.14, of the handbook, for Target T3, box L3. When the values of z are free, each value of k(z) is in the group that the values v(z_i) generate."
+    - name: Singularity.T3KnafKuhlmannFromStability.isIntegral_of_trdeg
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.14, of the handbook, a step, for Target T3, box L3. If F has transcendence degree rho and x_1, ..., x_rho in F are algebraically independent, then F is algebraic over k(x)."
+    - name: Singularity.T3KnafKuhlmannFromStability.exists_valueBasis
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.14, of the handbook, the first half of the proof, for Target T3, box L3. A finitely generated F of transcendence degree rho with rho free values has y_1, ..., y_rho with free values such that the value group of F is the value group of k(y)."
+    - name: Singularity.T3KnafKuhlmannFromStability.le_henselization_of_isDefectlessIn
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.14, of the handbook, the second half of the proof, for Target T3, box L3. If F is algebraic over K, has the value group of K and the residue field k, and the henselization of K is defectless, then F lies in the henselization of K."
+    - name: Singularity.T3KnafKuhlmannFromStability.knafKuhlmannTrivialBase_of_abhyankarDefectless
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.14 (Theorem 6.9.4, [KK05, Theorem 3.4]), of the handbook, for Target T3, box L3. The quoted input T3QuotedInputs.KnafKuhlmannTrivialBase from the named hypothesis T3QuotedInputs.AbhyankarDefectless (Corollary 5.12.4, part 1, [Kuh10, Theorem 1.1])."
     - name: Singularity.T3SplitDisc.valuation_mul_lt
       kind: theorem
       status: proved
