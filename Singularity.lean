@@ -490,6 +490,7 @@ import Singularity.Valuation.T3QuotedInputs
 import Singularity.Valuation.T3CurveFacts
 import Singularity.Valuation.T3SeparableBase
 import Singularity.Valuation.T3AbhyankarSubfield
+import Singularity.Valuation.T3SplitDisc
 import Singularity.Valuation.T3StepCriterion
 import Singularity.Valuation.T3GoodElementBall
 import Singularity.Valuation.T3StepFiniteGeneration
