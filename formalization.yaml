@@ -24401,6 +24401,170 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box K2/Fund_4, research note on Fund_4 for finitely many valuations. Theorem 3.29 of the note with Theorem 3.3: SimultaneousRankOne gives Sim(N_0) for a finite set of valuations of rank 1 and rational rank 4. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.CenterSpecializes
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. The center of U on the chart C is in the closure Z(V) of the center of V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.HasLUIsoOn
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Definition 1.2 of the note over one model: a projective normal model W over M with a regular center of V, and the same local ring on W for each valuation with a center outside Z_M(V). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.HasLUIso
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Definition 1.2 of the note: LU^iso of V over each projective normal model. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.IsRankOneAbhyankar
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. V is an Abhyankar valuation of K/k of rank 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.LUIsoRankOneAbhyankar
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Theorem 3.8 of the note: over an algebraically closed field of any characteristic, each Abhyankar valuation of rank 1 of a function field has LU^iso. The referee report finds the proof correct. Open in the library.'
+    - name: Singularity.T8LUReg.isRegularLocalRing_atPrime_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. If P is in Q and A_Q is regular, then A_P is regular. The step Z_M(v) in Sing M of Lemma 1.3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.not_centerSpecializes
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Lemma 1.3 of the note: a valuation with a regular center on a chart has its center outside Z_M(V) when V has no regular center on M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.regularPreservingLUOn_of_hasLUIsoOn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Lemma 1.3 of the note over one model: LU^iso gives LU^reg. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.regularPreservingLU_of_hasLUIso
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Lemma 1.3 of the note: LU^iso gives RegularPreservingLU of T8FiniteFundamental. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.algebraMap_mem_of_regularPreservingLU
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. A valuation with LU^reg contains k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.hasLocalUniformization_of_regularPreservingLU
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Lemma 1.3 of the note, second claim: LU^reg gives local uniformization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.hasLocalUniformization_of_hasLUIso
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Lemma 1.3 of the note: LU^iso gives local uniformization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.algebraMap_mem_of_isRankOneAbhyankar
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. An Abhyankar valuation of rank 1 contains k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.Simultaneous.union_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Proposition 3.6 of the research note on Fund_4 for a set of coarsenings that can be infinite: Sim(N_0) gives Sim(N_0 with N_2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.simultaneous_of_regularPreservingLU_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Theorem 3.10 of the note, the form with LU^reg: local uniformization of v_0, LU^reg of a finite set N_1 and coarsenings N_2 give Sim of the union. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.simultaneous_of_luIsoRankOneAbhyankar
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Theorem 3.10 of the note from the open statement LUIsoRankOneAbhyankar (Theorem 3.8): Sim for one valuation with local uniformization, finitely many Abhyankar valuations of rank 1 and coarsenings. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.simultaneous_of_luIsoRankOneAbhyankar_of_isAbhyankarValuation
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Theorem 3.10 of the note with an Abhyankar valuation v_0, from Theorem 3.8 and the named statement localUniformization_abhyankar of Knaf and Kuhlmann. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.fundamentalOnProjective_of_luIsoRankOneAbhyankar
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Theorem 3.10 of the note: Fund_4 for each pair of projective normal models, from Theorem 3.8. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.hasSimultaneousLocalUniformization_of_luIsoRankOneAbhyankar
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Theorem 3.10 of the note with the fix of the referee report: SimLU for a finite set, from Theorem 3.8 and CommonAffineChart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ValueSemigroupBasis.Absorbs
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.1. The element s absorbs the group into the submonoid S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ValueSemigroupBasis.exists_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.1. Each element of the group is a difference of two elements of a generating submonoid. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ValueSemigroupBasis.Absorbs.add
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.1. An absorbing element plus an element of S absorbs. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ValueSemigroupBasis.exists_absorbs
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.1. Step 1: a generating submonoid of a free abelian group of finite rank contains an absorbing element. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ValueSemigroupBasis.exists_absorbs_coord_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.1. Step 2: an absorbing element with all coordinates not zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ValueSemigroupBasis.exists_basis_add_smul
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.1. Step 4: the elements f_i + c_i s form a basis when the sum of c_i z_i is 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ValueSemigroupBasis.exists_basis_mem_of_closure_eq_top
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.1. A submonoid that generates a free abelian group of finite rank at least 2 contains a basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ValueSemigroupBasis.not_exists_basis_mem_closure_two_three
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.1. The rank condition is necessary: the submonoid of Z generated by 2 and 3 contains no basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ValueSemigroupBasis.valueSemigroup
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.1. The value semigroup of a subring A of K for a valuation V, in the additive value group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ValueSemigroupBasis.closure_valueSemigroup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.1. The value semigroup of a ring with fraction field K generates the value group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ValueSemigroupBasis.exists_basis_mem_valueSemigroup
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.1. Lemma 3.1: the value semigroup contains a basis of a finitely generated value group of rank at least 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ValueSemigroupBasis.exists_basis_mem_valueSemigroup_of_rationalRank
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.1. Lemma 3.1 with the rank given as rationalRank. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ParametersPrescribedValues.ringKrullDim_quotient_anti
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.2. A larger ideal gives a quotient of smaller dimension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ParametersPrescribedValues.ringKrullDim_quotient_sup_add_one_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.2. If x is in no minimal prime of J, then dim R/(J + (x)) + 1 is at most dim R/J. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ParametersPrescribedValues.ringKrullDim_quotient_nonpos
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.2. If the maximal ideal is a minimal prime of J, then dim R/J is at most 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ParametersPrescribedValues.leIdeal
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.2. The ideal of the elements of value at most beta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ParametersPrescribedValues.ltIdeal
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.2. The ideal of the elements of value less than beta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ParametersPrescribedValues.maximalIdeal_le_of_leIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.2. The ideal of value at most beta is primary to the maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ParametersPrescribedValues.mem_maximalIdeal_of_lt_one
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.2. An element of value less than 1 is in the maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ParametersPrescribedValues.exists_mem_eq_of_not_mem_minimalPrimes
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.2. Prime avoidance with a prescribed value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ParametersPrescribedValues.exists_values_eq_ringKrullDim_quotient_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.2. Lemma 3.2 for r at least dim R elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ParametersPrescribedValues.exists_parameters_with_values
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg, Lemma 3.2. Lemma 3.2: a system of parameters with prescribed values of a noetherian local ring dominated by a valuation of rank 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5DerivationBound.forall_valuation_derivation_le_iff
       kind: theorem
       status: proved
