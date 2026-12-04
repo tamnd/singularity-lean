@@ -14782,6 +14782,22 @@ status:
       kind: theorem
       status: proved
       note: "Research notes on Target T3, A11, link L11. If the value group of v on G is not finitely generated and G^p ⊆ K, then the value group of the restriction of v to K is not finitely generated."
+    - name: Singularity.T3BasicFacts.pDegree_eq_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.2.1, of the handbook, for an abstract finite extension, one of the basic facts H5 of A11. If L is finite over C, then [L : L^p] = [C : C^p]."
+    - name: Singularity.T3BasicFacts.isAnalyticRegime_iff_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.2.1, of the handbook, in the form of the analytic regime. If L is finite over C, then L is of the analytic regime for m if and only if C is."
+    - name: Singularity.T3BasicFacts.nonempty_basis_of_fg
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.55.6, part 4, of the handbook, one of the basic facts H5 of A11. If G has no torsion, each finitely generated subgroup of G of rational rank m has a basis over Z with m elements."
+    - name: Singularity.T3BasicFacts.free_and_finrank_eq_of_fg
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.55.6, part 4, of the handbook. If G has no torsion, each finitely generated subgroup of G of rational rank m is free over Z of rank m."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved
