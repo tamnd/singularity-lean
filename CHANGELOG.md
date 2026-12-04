@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.18 - 2026-12-05
+
 ### Added
 
 - Remove the named hypothesis `AbhyankarDefectlessHigherRank` from the path of Target T3, for box L2 of the plan for Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3RankOneDefectless.lean`. Target T3 uses `AbhyankarDefectless` (Volume 9, Corollary 5.12.4, part 1, of the handbook) only at valuation rings with an archimedean value group: in box L1 at an extension of a valuation of dimension 1, and in boxes L3 and B7c at the valuation with values in $\mathbb{R}_{\ge 0}$. The new statements `Singularity.T3QuotedInputs.AbhyankarDefectlessRankOne` and `KnafKuhlmannTrivialBaseRankOne` are these forms in rank one, and the consumers have new forms `_rankOne` in `T3AbhyankarSubfield`, `T3FiniteExtensionHR`, `T3BaseChangeHR`, `T3HRCriterionSplit`, `T3BaseChangeSplit`, `T3PerturbDischarged`, `T3RankOneDim` and `T3HRLargeProof`. The old statements do not change. `Singularity.T3RankOneDefectless.abhyankarDefectlessRankOne_holds`, `knafKuhlmannTrivialBaseRankOne_holds`, `limitStepFactsRF_holds` and `rationalM_holds` hold with no hypothesis, and `rationalM_holds` is the field `rationalM` of `T3Hypotheses`. `hrWith_fieldFn_of_temkinOver_holds` (Theorem 7.4.19) and `hrLargeOfStep_of_temkinOver_holds` (Theorem 7.4.27, part 4) have the corrected theorem of Temkin `TemkinSplitDiscOver` as their only named hypothesis, and `hr_tfae_holds` (Proposition 7.4.25) has no named hypothesis.
