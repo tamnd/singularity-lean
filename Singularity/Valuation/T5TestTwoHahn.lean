@@ -593,4 +593,507 @@ theorem cluster_block_span_le (x : ℕ → ℕ) {G : ℝ} (hG : 0 ≤ G) {s i j 
   gcongr
   omega
 
+/-! ### Hahn series: support subfields -/
+
+section Hahn
+
+variable {k : Type*} [Field k]
+
+theorem support_one_subset : (1 : HahnSeries ℝ k).support ⊆ {0} := by
+  intro g hg
+  by_contra h
+  rw [mem_support, coeff_one, if_neg h] at hg
+  exact hg rfl
+
+theorem order_mem_support {x : HahnSeries ℝ k} (hx : x ≠ 0) : x.order ∈ x.support :=
+  (mem_support _ _).2 fun h => hx (coeff_order_eq_zero.1 h)
+
+theorem coeff_eq_zero_of_lt_order_of_ne {x : HahnSeries ℝ k} (hx : x ≠ 0) {g : ℝ}
+    (hg : g < x.order) : x.coeff g = 0 :=
+  coeff_eq_zero_of_lt_orderTop (by rw [← order_eq_orderTop_of_ne_zero hx]; exact_mod_cast hg)
+
+theorem support_pow_subset (z : HahnSeries ℝ k) : ∀ n, (z ^ n).support ⊆ sumPow z.support n
+  | 0 => by
+    rw [pow_zero]
+    exact support_one_subset
+  | n + 1 => by
+    rw [pow_succ]
+    exact support_mul_subset.trans (Set.add_subset_add (support_pow_subset z n) le_rfl)
+
+theorem pos_of_mem_support {z : HahnSeries ℝ k} (hz : 0 < z.orderTop) {g : ℝ}
+    (hg : g ∈ z.support) : 0 < g := by
+  have := orderTop_le_of_coeff_ne_zero ((mem_support _ _).1 hg)
+  exact_mod_cast hz.trans_le this
+
+/-- The support of an inverse, through the geometric series (proof of Lemma 9.21.6). -/
+theorem support_inv_subset {x : HahnSeries ℝ k} (hx : x ≠ 0) :
+    x⁻¹.support ⊆ {-x.order} + ⋃ m, sumPow (({-x.order} + x.support) ∩ Ioi 0) m := by
+  have hpos : 0 < (1 - single (-x.order) (x.leadingCoeff)⁻¹ * x).orderTop :=
+    unit_aux x (inv_mul_cancel₀ (leadingCoeff_ne_zero.mpr hx)) _ (neg_add_cancel x.order)
+  have h := SummableFamily.one_sub_self_mul_hsum_powers hpos
+  rw [sub_sub_cancel] at h
+  have hinv : x⁻¹ = single (-x.order) (x.leadingCoeff)⁻¹ *
+      (SummableFamily.powers (1 - single (-x.order) (x.leadingCoeff)⁻¹ * x)).hsum := by
+    apply inv_eq_of_mul_eq_one_right
+    rw [← mul_assoc, mul_comm x, h]
+  have hzs : (1 - single (-x.order) (x.leadingCoeff)⁻¹ * x).support ⊆
+      ({-x.order} + x.support) ∩ Ioi 0 := by
+    intro g hg
+    refine ⟨?_, pos_of_mem_support hpos hg⟩
+    rcases support_sub_subset _ _ hg with h1 | h1
+    · have h2 := pos_of_mem_support hpos hg
+      rw [show g = 0 from support_one_subset h1] at h2
+      exact absurd h2 (lt_irrefl 0)
+    · exact Set.add_subset_add support_single_subset le_rfl (support_mul_subset h1)
+  rw [hinv]
+  refine support_mul_subset.trans (Set.add_subset_add support_single_subset ?_)
+  refine SummableFamily.support_hsum_subset.trans (Set.iUnion_mono fun n => ?_)
+  rw [SummableFamily.powers_of_orderTop_pos hpos]
+  exact (support_pow_subset _ n).trans (sumPow_mono hzs n)
+
+namespace IsSupportClass
+
+variable {P : Set ℝ → Prop}
+
+theorem inv (hP : IsSupportClass P) {x : HahnSeries ℝ k} (hx : P x.support) :
+    P x⁻¹.support := by
+  by_cases h0 : x = 0
+  · rw [h0, inv_zero, support_zero]
+    exact hP.empty
+  have hg := hP.neg_single (order_mem_support h0) hx
+  have h1 : P ({-x.order} + x.support) := hP.add (isPWO_singleton _) x.isPWO_support hg hx
+  have hS : (({-x.order} + x.support) ∩ Ioi 0).IsPWO :=
+    ((isPWO_singleton _).add x.isPWO_support).mono Set.inter_subset_left
+  have h2 := hP.iUnion_sumPow hS Set.inter_subset_right (hP.mono Set.inter_subset_left h1)
+  exact hP.mono (support_inv_subset h0)
+    (hP.add (isPWO_singleton _) (isPWO_iUnion_sumPow hS Set.inter_subset_right) hg h2)
+
+/-- The subfield of the Hahn series whose support lies in the class `P`. -/
+def subfield (hP : IsSupportClass P) (k : Type*) [Field k] : Subfield (HahnSeries ℝ k) where
+  carrier := {x | P x.support}
+  mul_mem' {x y} hx hy :=
+    hP.mono support_mul_subset (hP.add x.isPWO_support y.isPWO_support hx hy)
+  one_mem' := hP.mono support_one_subset hP.zero
+  add_mem' {x y} hx hy := hP.mono (support_add_subset x y) (hP.union hx hy)
+  zero_mem' := by
+    show P (0 : HahnSeries ℝ k).support
+    rw [support_zero]
+    exact hP.empty
+  neg_mem' {x} hx := by
+    show P (-x).support
+    rw [support_neg]
+    exact hx
+  inv_mem' x hx := hP.inv hx
+
+theorem mem_subfield (hP : IsSupportClass P) {x : HahnSeries ℝ k} :
+    x ∈ hP.subfield k ↔ P x.support := Iff.rfl
+
+end IsSupportClass
+
+/-- `e` lies in the closure of `F`: for each real `R` some `b ∈ F` has `ν(e - b) > R`. -/
+def IsInClosure (F : Subfield (HahnSeries ℝ k)) (e : HahnSeries ℝ k) : Prop :=
+  ∀ R : ℝ, ∃ b ∈ F, (R : WithTop ℝ) < (e - b).orderTop
+
+theorem isInClosure_of_mem {F : Subfield (HahnSeries ℝ k)} {e : HahnSeries ℝ k} (he : e ∈ F) :
+    IsInClosure F e := fun R => ⟨e, he, by simp⟩
+
+theorem coeff_eq_of_lt_orderTop_sub {e b : HahnSeries ℝ k} {R : ℝ}
+    (h : (R : WithTop ℝ) < (e - b).orderTop) {g : ℝ} (hg : g < R) : e.coeff g = b.coeff g := by
+  have := coeff_eq_zero_of_lt_orderTop (lt_trans (WithTop.coe_lt_coe.2 hg) h)
+  rw [coeff_sub] at this
+  exact sub_eq_zero.1 this
+
+/-- An element of the closure of a subfield of supports in the class `P` has its support in `P`.
+This is the last step of the proof of Lemma 9.21.6, and Lemma 9.23.16, part 2. -/
+theorem IsSupportClass.of_isInClosure {P : Set ℝ → Prop} (hP : IsSupportClass P)
+    {F : Subfield (HahnSeries ℝ k)} (hF : F ≤ hP.subfield k) {e : HahnSeries ℝ k}
+    (he : IsInClosure F e) : P e.support := by
+  refine hP.of_inter_Iio fun R => ?_
+  obtain ⟨b, hb, hR⟩ := he R
+  refine ⟨b.support, hF hb, ?_⟩
+  rintro g ⟨hg, hgR⟩
+  rw [mem_support] at hg ⊢
+  rwa [← coeff_eq_of_lt_orderTop_sub hR hgR]
+
+/-! ### The fields `H_Δ`, `K_Δ`, `B_Δ` and the element `Y` -/
+
+variable (k) in
+/-- The Hahn field `H_Δ = k((u^Δ))`: the series with support in `Δ`. -/
+noncomputable def HD (Δ : AddSubgroup ℝ) : Subfield (HahnSeries ℝ k) :=
+  (isSupportClass_subset Δ).subfield k
+
+variable (k) in
+/-- The series with only finitely many support points below each bound. -/
+noncomputable def LF : Subfield (HahnSeries ℝ k) := isSupportClass_locFin.subfield k
+
+variable (k) in
+/-- The series with a good support (proof of Lemma 9.21.6). -/
+noncomputable def goodSub (Γ : AddSubgroup ℝ) : Subfield (HahnSeries ℝ k) :=
+  (isSupportClass_good Γ).subfield k
+
+theorem mem_HD {Δ : AddSubgroup ℝ} {x : HahnSeries ℝ k} : x ∈ HD k Δ ↔ x.support ⊆ Δ := Iff.rfl
+
+variable (k) in
+/-- The field `K_Δ = k(u^g : g ∈ Δ)`. -/
+noncomputable def KD (Δ : AddSubgroup ℝ) : Subfield (HahnSeries ℝ k) :=
+  Subfield.closure (Set.range (C : k →+* HahnSeries ℝ k) ∪
+    (fun g => single g (1 : k)) '' (Δ : Set ℝ))
+
+theorem C_mem_KD {Δ : AddSubgroup ℝ} (a : k) : C a ∈ KD k Δ :=
+  Subfield.subset_closure (Or.inl ⟨a, rfl⟩)
+
+theorem single_one_mem_KD {Δ : AddSubgroup ℝ} {g : ℝ} (hg : g ∈ Δ) : single g (1 : k) ∈ KD k Δ :=
+  Subfield.subset_closure (Or.inr ⟨g, hg, rfl⟩)
+
+theorem single_mem_KD {Δ : AddSubgroup ℝ} {g : ℝ} (hg : g ∈ Δ) (a : k) : single g a ∈ KD k Δ := by
+  have : single g a = C a * single g (1 : k) := by
+    rw [C_apply, single_mul_single, zero_add, mul_one]
+  rw [this]
+  exact mul_mem (C_mem_KD a) (single_one_mem_KD hg)
+
+theorem KD_le_subfield {P : Set ℝ → Prop} (hP : IsSupportClass P) (Δ : AddSubgroup ℝ)
+    (hΔ : ∀ g ∈ Δ, P {g}) : KD k Δ ≤ hP.subfield k := by
+  rw [KD, Subfield.closure_le]
+  rintro _ (⟨a, rfl⟩ | ⟨g, hg, rfl⟩)
+  · exact hP.mono (by rw [C_apply]; exact support_single_subset) hP.zero
+  · exact hP.mono support_single_subset (hΔ g hg)
+
+theorem KD_le_HD (Δ : AddSubgroup ℝ) : KD k Δ ≤ HD k Δ :=
+  KD_le_subfield _ Δ fun g hg => Set.singleton_subset_iff.2 hg
+
+/-- **Lemma 9.23.16, part 1.** Each element of `K_Δ` has only finitely many support points below
+each real bound. This holds for every subgroup `Δ`. -/
+theorem KD_le_LF (Δ : AddSubgroup ℝ) : KD k Δ ≤ LF k :=
+  KD_le_subfield _ Δ fun g _ R => (Set.finite_singleton g).inter_of_left _
+
+theorem isLocFin_support_of_mem_KD {Δ : AddSubgroup ℝ} {x : HahnSeries ℝ k} (hx : x ∈ KD k Δ) :
+    IsLocFin x.support :=
+  KD_le_LF Δ hx
+
+/-- **Lemma 9.23.16, part 2, the first claim.** An element of the closure of `K_Δ` agrees below
+each real bound with an element of `K_Δ`. -/
+theorem eqOn_lt_of_isInClosure_KD {Δ : AddSubgroup ℝ} {e : HahnSeries ℝ k}
+    (he : IsInClosure (KD k Δ) e) (R : ℝ) :
+    ∃ b ∈ KD k Δ, ∀ g < R, e.coeff g = b.coeff g := by
+  obtain ⟨b, hb, hR⟩ := he R
+  exact ⟨b, hb, fun g hg => coeff_eq_of_lt_orderTop_sub hR hg⟩
+
+/-- **Lemma 9.23.16, part 2, the second claim.** An element of the closure of `K_Δ` has only
+finitely many support points below each bound. -/
+theorem isLocFin_support_of_isInClosure_KD {Δ : AddSubgroup ℝ} {e : HahnSeries ℝ k}
+    (he : IsInClosure (KD k Δ) e) : IsLocFin e.support :=
+  isSupportClass_locFin.of_isInClosure (KD_le_LF Δ) he
+
+theorem KD_le_goodSub (Γ : AddSubgroup ℝ) : KD k Γ ≤ goodSub k Γ :=
+  KD_le_subfield _ Γ fun g hg => ⟨Set.singleton_subset_iff.2 hg, fun α hα =>
+    absurd hα (not_isLeftAcc_of_finite (Set.finite_singleton g) α)⟩
+
+/-- The support `{-λⁿ : n ≥ 1}` of `Y`. -/
+def ySupp : Set ℝ := Set.range fun n : ℕ => -lam ^ (n + 1)
+
+theorem ySupp_monotone : Monotone fun n : ℕ => -lam ^ (n + 1) :=
+  fun _ _ h => neg_le_neg (lam_pow_le_lam_pow (by omega))
+
+theorem isPWO_ySupp : ySupp.IsPWO := by
+  rw [ySupp, ← Set.image_univ]
+  exact (Set.isPWO_of_wellQuasiOrderedLE _).image_of_monotone ySupp_monotone
+
+variable (k) in
+/-- The element `Y = u₁⁻¹w = ∑_{n ≥ 1} u^{-λⁿ}` of Sections 9.22 and 9.23. -/
+noncomputable def Y : HahnSeries ℝ k where
+  coeff := ySupp.indicator fun _ => (1 : k)
+  isPWO_support' := isPWO_ySupp.mono Set.support_indicator_subset
+
+theorem coeff_Y (g : ℝ) : (Y k).coeff g = ySupp.indicator (fun _ => (1 : k)) g := rfl
+
+theorem support_Y : (Y k).support = ySupp := by
+  ext g
+  rw [mem_support, coeff_Y]
+  by_cases h : g ∈ ySupp <;> simp [h]
+
+/-- `ν(Y) = -λ`. -/
+theorem orderTop_Y : (Y k).orderTop = ((-lam : ℝ) : WithTop ℝ) := by
+  apply orderTop_eq_of_le
+  · rw [support_Y]
+    exact ⟨0, by simp⟩
+  · rw [support_Y]
+    rintro _ ⟨n, rfl⟩
+    exact neg_le_neg (by simpa using lam_pow_le_lam_pow (Nat.succ_pos n))
+
+theorem ySupp_subset_gamma0 : ySupp ⊆ (Gamma0 : Set ℝ) := by
+  rintro _ ⟨n, rfl⟩
+  exact Gamma0.neg_mem (lam_pow_mem_gamma0 _)
+
+theorem ySupp_inter_Iio_finite {α : ℝ} (hα : α < 0) : (ySupp ∩ Iio α).Finite := by
+  obtain ⟨K, hK⟩ := exists_lam_pow_lt (show 0 < -α by linarith)
+  refine ((Set.finite_lt_nat K).image fun n : ℕ => -lam ^ (n + 1)).subset ?_
+  rintro _ ⟨⟨n, rfl⟩, hn⟩
+  refine ⟨n, ?_, rfl⟩
+  by_contra h
+  simp only [Set.mem_setOf_eq, not_lt] at h
+  have := hK (n + 1) (by omega)
+  simp only [mem_Iio] at hn
+  linarith
+
+/-- The support of `Y` has the single accumulation point `0`. -/
+theorem isGood_ySupp {Γ : AddSubgroup ℝ} (hΓ : Gamma0 ≤ Γ) : IsGood Γ ySupp := by
+  refine ⟨ySupp_subset_gamma0.trans hΓ, fun α hα => ?_⟩
+  rcases lt_trichotomy α 0 with h | rfl | h
+  · exact absurd (fun ε hε => by
+      obtain ⟨z, hz, h1, h2⟩ := hα ε hε
+      exact ⟨z, ⟨hz, h2⟩, h1, h2⟩ : IsLeftAcc (ySupp ∩ Iio α) α)
+      (not_isLeftAcc_of_finite (ySupp_inter_Iio_finite h) α)
+  · exact Γ.zero_mem
+  · obtain ⟨z, ⟨n, rfl⟩, h1, _⟩ := hα α h
+    have := lam_pow_pos (n + 1)
+    linarith
+
+variable (k) in
+/-- The field `B_Δ = K_Δ(Y)`. -/
+noncomputable def BD (Δ : AddSubgroup ℝ) : Subfield (HahnSeries ℝ k) :=
+  Subfield.closure (insert (Y k) (KD k Δ : Set (HahnSeries ℝ k)))
+
+variable (k) in
+/-- The ring `K_Δ[Y]`. -/
+noncomputable def polyD (Δ : AddSubgroup ℝ) : Subring (HahnSeries ℝ k) :=
+  Subring.closure (insert (Y k) (KD k Δ : Set (HahnSeries ℝ k)))
+
+theorem Y_mem_BD (Δ : AddSubgroup ℝ) : Y k ∈ BD k Δ :=
+  Subfield.subset_closure (Set.mem_insert _ _)
+
+theorem KD_le_BD (Δ : AddSubgroup ℝ) : KD k Δ ≤ BD k Δ :=
+  fun _ hx => Subfield.subset_closure (Set.mem_insert_of_mem _ hx)
+
+theorem Y_mem_polyD (Δ : AddSubgroup ℝ) : Y k ∈ polyD k Δ :=
+  Subring.subset_closure (Set.mem_insert _ _)
+
+theorem mem_polyD_of_mem_KD {Δ : AddSubgroup ℝ} {x : HahnSeries ℝ k} (hx : x ∈ KD k Δ) :
+    x ∈ polyD k Δ :=
+  Subring.subset_closure (Set.mem_insert_of_mem _ hx)
+
+theorem mem_BD_of_mem_polyD {Δ : AddSubgroup ℝ} {x : HahnSeries ℝ k} (hx : x ∈ polyD k Δ) :
+    x ∈ BD k Δ :=
+  Subfield.subring_closure_le _ hx
+
+theorem BD_le_subfield {P : Set ℝ → Prop} (hP : IsSupportClass P) {Δ : AddSubgroup ℝ}
+    (hK : KD k Δ ≤ hP.subfield k) (hY : P (Y k).support) : BD k Δ ≤ hP.subfield k := by
+  rw [BD, Subfield.closure_le]
+  exact Set.insert_subset hY hK
+
+theorem BD_le_HD {Δ : AddSubgroup ℝ} (hΔ : Gamma0 ≤ Δ) : BD k Δ ≤ HD k Δ :=
+  BD_le_subfield _ (KD_le_HD Δ) (by
+    show (Y k).support ⊆ Δ
+    rw [support_Y]
+    exact ySupp_subset_gamma0.trans hΔ)
+
+theorem BD_le_goodSub {Γ : AddSubgroup ℝ} (hΓ : Gamma0 ≤ Γ) : BD k Γ ≤ goodSub k Γ :=
+  BD_le_subfield _ (KD_le_goodSub Γ) (by
+    show IsGood Γ (Y k).support
+    rw [support_Y]
+    exact isGood_ySupp hΓ)
+
+/-- **Lemma 9.21.6, for `B_Γ`.** Each element of `B_Γ` has a good support. -/
+theorem isGood_support_of_mem_BD {Γ : AddSubgroup ℝ} (hΓ : Gamma0 ≤ Γ) {b : HahnSeries ℝ k}
+    (hb : b ∈ BD k Γ) : IsGood Γ b.support :=
+  BD_le_goodSub hΓ hb
+
+/-- **Lemma 9.21.6, for the closure of `B_Γ`.** Each element of the closure of `B_Γ` has a good
+support. -/
+theorem isGood_support_of_isInClosure_BD {Γ : AddSubgroup ℝ} (hΓ : Gamma0 ≤ Γ)
+    {e : HahnSeries ℝ k} (he : IsInClosure (BD k Γ) e) : IsGood Γ e.support :=
+  (isSupportClass_good Γ).of_isInClosure (BD_le_goodSub hΓ) he
+
+/-- **Lemma 9.21.6.** Each accumulation point of the support of an element of the closure of
+`B_Γ` lies in `Γ`. -/
+theorem isAccPt_mem_of_isInClosure_BD {Γ : AddSubgroup ℝ} (hΓ : Gamma0 ≤ Γ)
+    {e : HahnSeries ℝ k} (he : IsInClosure (BD k Γ) e) {α : ℝ} (hα : IsAccPt e.support α) :
+    α ∈ Γ :=
+  (isGood_support_of_isInClosure_BD hΓ he).2 α hα.isLeftAcc
+
+/-! ### The Artin-Schreier map `φ(x) = x² + x` -/
+
+/-- The Artin-Schreier map `φ(x) = x² + x` of the handbook. -/
+def phi (x : HahnSeries ℝ k) : HahnSeries ℝ k := x ^ 2 + x
+
+theorem phi_mem {F : Subfield (HahnSeries ℝ k)} {x : HahnSeries ℝ k} (hx : x ∈ F) : phi x ∈ F :=
+  add_mem (pow_mem hx 2) hx
+
+variable [CharP k 2]
+
+theorem two_eq_zero_hahn : (2 : HahnSeries ℝ k) = 0 := by
+  have h : (2 : HahnSeries ℝ k) = C (2 : k) := by rw [map_ofNat]
+  rw [h, CharTwo.two_eq_zero, map_zero]
+
+theorem phi_add (x y : HahnSeries ℝ k) : phi (x + y) = phi x + phi y := by
+  unfold phi
+  linear_combination (x * y) * two_eq_zero_hahn
+
+theorem phi_sub (x y : HahnSeries ℝ k) : phi (x - y) = phi x - phi y := by
+  unfold phi
+  linear_combination (y ^ 2 - x * y) * two_eq_zero_hahn
+
+/-- In characteristic `2`, the coefficient of `x²` at `g` is the square of the coefficient of `x`
+at `g/2`. -/
+theorem coeff_sq (x : HahnSeries ℝ k) (g : ℝ) : (x ^ 2).coeff g = x.coeff (g / 2) ^ 2 := by
+  rw [sq, sq, coeff_mul,
+    ← Finset.sum_filter_add_sum_filter_not _ (fun p : ℝ × ℝ => p.1 = p.2)]
+  have h1 : ∑ p ∈ (antidiagonal x.isPWO_support x.isPWO_support g).filter
+      (fun p : ℝ × ℝ => ¬p.1 = p.2), x.coeff p.1 * x.coeff p.2 = 0 := by
+    refine Finset.sum_involution (fun p _ => p.swap) ?_ ?_ ?_ ?_
+    · intro p _
+      simp only [Prod.fst_swap, Prod.snd_swap]
+      rw [mul_comm (x.coeff p.2), ← two_mul, CharTwo.two_eq_zero, zero_mul]
+    · intro p hp _ h
+      rw [Finset.mem_filter] at hp
+      have := congrArg Prod.fst h
+      simp only [Prod.fst_swap] at this
+      exact hp.2 this.symm
+    · intro p hp
+      simp only [Finset.mem_filter, mem_antidiagonal, Prod.fst_swap, Prod.snd_swap] at hp ⊢
+      exact ⟨⟨hp.1.2.1, hp.1.1, by rw [add_comm]; exact hp.1.2.2⟩, fun h => hp.2 h.symm⟩
+    · intro p _
+      exact Prod.swap_swap p
+  have h2 : ∑ p ∈ (antidiagonal x.isPWO_support x.isPWO_support g).filter
+      (fun p : ℝ × ℝ => p.1 = p.2), x.coeff p.1 * x.coeff p.2 =
+      x.coeff (g / 2) * x.coeff (g / 2) := by
+    rw [Finset.sum_eq_single (g / 2, g / 2)]
+    · intro p hp hne
+      simp only [Finset.mem_filter, mem_antidiagonal] at hp
+      obtain ⟨⟨_, _, h⟩, he⟩ := hp
+      exact absurd (Prod.ext (show p.1 = g / 2 by linarith) (show p.2 = g / 2 by linarith)) hne
+    · intro hn
+      by_contra hc
+      apply hn
+      simp only [Finset.mem_filter, mem_antidiagonal, mem_support]
+      exact ⟨⟨left_ne_zero_of_mul hc, left_ne_zero_of_mul hc, by ring⟩, rfl⟩
+  rw [h1, h2, add_zero]
+
+theorem mem_support_sq {x : HahnSeries ℝ k} {g : ℝ} :
+    g ∈ (x ^ 2).support ↔ g / 2 ∈ x.support := by
+  rw [mem_support, mem_support, coeff_sq]
+  exact pow_ne_zero_iff two_ne_zero
+
+theorem support_sq (x : HahnSeries ℝ k) : (x ^ 2).support = (fun g => 2 * g) '' x.support := by
+  ext g
+  rw [mem_support_sq]
+  constructor
+  · intro h
+    exact ⟨g / 2, h, by ring⟩
+  · rintro ⟨h, hh, rfl⟩
+    rwa [show 2 * h / 2 = h by ring]
+
+/-- The support of `φ(x)` lies in `2 supp(x) ∪ supp(x)`. -/
+theorem support_phi_subset (x : HahnSeries ℝ k) :
+    (phi x).support ⊆ (fun g => 2 * g) '' x.support ∪ x.support := by
+  rw [← support_sq]
+  exact support_add_subset _ _
+
+theorem coeff_phi (x : HahnSeries ℝ k) (g : ℝ) :
+    (phi x).coeff g = x.coeff (g / 2) ^ 2 + x.coeff g := by
+  rw [phi, coeff_add, coeff_sq]
+
+/-- If `ν(x) < 0`, then `ν(φ(x)) = 2ν(x)`. -/
+theorem orderTop_phi_of_neg {x : HahnSeries ℝ k} (hx : x ≠ 0) (h : x.order < 0) :
+    (phi x).orderTop = ((2 * x.order : ℝ) : WithTop ℝ) := by
+  apply orderTop_eq_of_le
+  · rw [mem_support, coeff_phi, show 2 * x.order / 2 = x.order by ring,
+      coeff_eq_zero_of_lt_order_of_ne hx (by linarith : 2 * x.order < x.order), add_zero]
+    exact pow_ne_zero 2 fun h0 => hx (coeff_order_eq_zero.1 h0)
+  · intro g' hg'
+    by_contra hlt
+    push_neg at hlt
+    rw [mem_support, coeff_phi, coeff_eq_zero_of_lt_order_of_ne hx (by linarith : g' / 2 < x.order),
+      coeff_eq_zero_of_lt_order_of_ne hx (by linarith : g' < x.order)] at hg'
+    simp at hg'
+
+/-- The summable family `(o^{2^j})_{j ≥ 0}` for `ν(o) > 0`. -/
+noncomputable def twoPowFamily (o : HahnSeries ℝ k) (ho : 0 < o.orderTop) :
+    SummableFamily ℝ k ℕ where
+  toFun j := o ^ (2 ^ j)
+  isPWO_iUnion_support' :=
+    (SummableFamily.isPWO_iUnion_support_powers (zero_le_orderTop_iff.mp ho.le)).mono
+      (Set.iUnion_subset fun j => Set.subset_iUnion (fun n => (o ^ n).support) (2 ^ j))
+  finite_co_support' g :=
+    ((SummableFamily.pow_finite_co_support ho g).preimage
+      (Nat.pow_right_injective le_rfl).injOn).subset fun _ hj => hj
+
+theorem twoPowFamily_apply (o : HahnSeries ℝ k) (ho : 0 < o.orderTop) (j : ℕ) :
+    twoPowFamily o ho j = o ^ (2 ^ j) := rfl
+
+/-- `y = ∑_j o^{2^j}` solves `φ(y) = o` (proof of Theorem 9.31.6). -/
+theorem phi_hsum_twoPowFamily (o : HahnSeries ℝ k) (ho : 0 < o.orderTop) :
+    phi (twoPowFamily o ho).hsum = o := by
+  ext g
+  have hA := (twoPowFamily o ho).finite_co_support g
+  have hB := (twoPowFamily o ho).finite_co_support (g / 2)
+  obtain ⟨N, hN⟩ := (hA.union hB).bddAbove
+  have e1 : (twoPowFamily o ho).hsum.coeff g =
+      ∑ j ∈ Finset.range (N + 1 + 1), (twoPowFamily o ho j).coeff g := by
+    refine SummableFamily.coeff_hsum_eq_sum_of_subset fun j hj => ?_
+    have := hN (Or.inl hj)
+    simp only [Finset.coe_range, mem_Iio]
+    omega
+  have e2 : (twoPowFamily o ho).hsum.coeff (g / 2) =
+      ∑ j ∈ Finset.range (N + 1), (twoPowFamily o ho j).coeff (g / 2) := by
+    refine SummableFamily.coeff_hsum_eq_sum_of_subset fun j hj => ?_
+    have := hN (Or.inr hj)
+    simp only [Finset.coe_range, mem_Iio]
+    omega
+  have e3 : ∀ j, (twoPowFamily o ho j).coeff (g / 2) ^ 2 = (twoPowFamily o ho (j + 1)).coeff g := by
+    intro j
+    rw [twoPowFamily_apply, twoPowFamily_apply, ← coeff_sq, ← pow_mul, pow_succ]
+  rw [coeff_phi, e2, sum_pow_char, e1, Finset.sum_range_succ']
+  simp_rw [e3]
+  rw [twoPowFamily_apply, pow_zero, pow_one, ← add_assoc, ← two_mul, CharTwo.two_eq_zero,
+    zero_mul, zero_add]
+
+/-- **The fact at the start of the proof of Theorem 9.31.6.** If `o ∈ H_Δ` and `ν(o) > 0`, then
+`o ∈ φ(H_Δ)`. -/
+theorem exists_phi_eq_of_orderTop_pos {Δ : AddSubgroup ℝ} {o : HahnSeries ℝ k}
+    (hoΔ : o ∈ HD k Δ) (ho : 0 < o.orderTop) : ∃ y ∈ HD k Δ, phi y = o := by
+  refine ⟨(twoPowFamily o ho).hsum, ?_, phi_hsum_twoPowFamily o ho⟩
+  rw [mem_HD]
+  refine SummableFamily.support_hsum_subset.trans (Set.iUnion_subset fun j => ?_)
+  rw [twoPowFamily_apply, ← mem_HD]
+  exact pow_mem hoΔ _
+
+theorem orderTop_sub_C_pos {o : HahnSeries ℝ k} (ho : 0 ≤ o.orderTop) :
+    0 < (o - C (o.coeff 0)).orderTop := by
+  have hc : ∀ g : ℝ, g ≤ 0 → (o - C (o.coeff 0)).coeff g = 0 := by
+    intro g hg
+    rw [coeff_sub, C_apply, coeff_single]
+    rcases hg.lt_or_eq with hlt | rfl
+    · rw [if_neg hlt.ne, sub_zero]
+      exact coeff_eq_zero_of_lt_orderTop (lt_of_lt_of_le (by exact_mod_cast hlt) ho)
+    · rw [if_pos rfl, sub_self]
+  by_contra hle
+  push_neg at hle
+  have hz : o - C (o.coeff 0) ≠ 0 := by
+    intro h
+    rw [h, orderTop_zero] at hle
+    simp at hle
+  rw [← order_eq_orderTop_of_ne_zero hz] at hle
+  exact hz (coeff_order_eq_zero.1 (hc _ (by exact_mod_cast hle)))
+
+/-- **The inclusion `O_{B_Δ} ⊆ φ(H_Δ)` of the proof of Theorem 9.31.6.** For `k` algebraically
+closed, each `o ∈ H_Δ` with `ν(o) ≥ 0` lies in `φ(H_Δ)`. -/
+theorem exists_phi_eq_of_orderTop_nonneg [IsAlgClosed k] {Δ : AddSubgroup ℝ}
+    {o : HahnSeries ℝ k} (hoΔ : o ∈ HD k Δ) (ho : 0 ≤ o.orderTop) :
+    ∃ y ∈ HD k Δ, phi y = o := by
+  obtain ⟨x0, hx0⟩ := IsAlgClosed.exists_root
+    (Polynomial.X ^ 2 + Polynomial.X - Polynomial.C (o.coeff 0)) (by
+      rw [show (Polynomial.X ^ 2 + Polynomial.X - Polynomial.C (o.coeff 0)).degree = 2 by
+        compute_degree!]
+      decide)
+  have hx0' : x0 ^ 2 + x0 = o.coeff 0 := by
+    simpa [sub_eq_zero] using hx0
+  have hC : ∀ a : k, C a ∈ HD k Δ := fun a => KD_le_HD Δ (C_mem_KD a)
+  obtain ⟨y, hy, hphi⟩ :=
+    exists_phi_eq_of_orderTop_pos (sub_mem hoΔ (hC _)) (orderTop_sub_C_pos ho)
+  refine ⟨C x0 + y, add_mem (hC x0) hy, ?_⟩
+  rw [phi_add, hphi, phi, ← map_pow, ← map_add, hx0']
+  ring
+
+end Hahn
+
 end Singularity.T5TestTwoHahn
