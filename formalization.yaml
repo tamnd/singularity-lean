@@ -18034,6 +18034,62 @@ status:
       kind: theorem
       status: proved
       note: "Route C report, Corollary 3.8. For k <= K with k perfect, K closed and a valuation not trivial on k, the closure of the intersection of k^a with K is algebraically closed in K."
+    - name: Singularity.T3SplitCoordinate.IsSplitAt
+      kind: definition
+      status: proved
+      note: "Volume 9, Definition 7.4.35, part 3, of the handbook, in multiplicative notation: W is split over l at the distance D. Each c algebraic over l has D < v(W - c), and the values v(W - c) with c in l come arbitrarily close to D."
+    - name: Singularity.T3SplitCoordinate.IsSplitAt.unique
+      kind: theorem
+      status: proved
+      note: "The distance of a split coordinate is unique."
+    - name: Singularity.T3SplitCoordinate.IsSplitAt.close_stable
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.40, part 1, of the handbook: the values of a polynomial over l are stable near a split coordinate."
+    - name: Singularity.T3SplitCoordinate.IsSplitAt.taylor
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.40, part 2, of the handbook: the Taylor value of a polynomial at a split coordinate."
+    - name: Singularity.T3SplitCoordinate.IsSplitAt.mul_pow_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.40, part 2, of the handbook: the distance of f(W) to l is beta_J D^J."
+    - name: Singularity.T3SplitCoordinate.IsSplitAt.exists_aeval_lt_of_mem_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.40, part 3, of the handbook: the polynomials in a split coordinate W are dense in the closure of l(W)."
+    - name: Singularity.T3SplitCoordinate.exists_affine_of_mem_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.40, parts 4 and 5, of the handbook, for two split coordinates at the same distance: there are a, b in l with v(a) = 1 and v(W' - (a W + b)) < D."
+    - name: Singularity.T3SplitCoordinate.IsSplitAt.of_close
+      kind: theorem
+      status: proved
+      note: "An element closer than D to a split coordinate is split at the same distance."
+    - name: Singularity.T3SplitCoordinate.IsSplitAt.mul_add
+      kind: theorem
+      status: proved
+      note: "An affine change a W + b of a split coordinate is split at the distance v(a) D."
+    - name: Singularity.T3SplitCoordinate.gaussNorm_le_absV_eval
+      kind: theorem
+      status: proved
+      note: "The lemma of Gauss at a point, with the Gauss norm of Mathlib, for Step 4 of the proof of Lemma 7.4.36 of Volume 9 of the handbook."
+    - name: Singularity.T3SplitCoordinate.valuation_sub_ne_of_isAlgApprox
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.36, Step 4, of the handbook: no element algebraic over l attains the radius of a coordinate."
+    - name: Singularity.T3SplitCoordinate.exists_radius
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.36 of the handbook: the radius of a coordinate of a one-dimensional field of type 4 is positive, and no element algebraic over l attains it."
+    - name: Singularity.T3SplitCoordinate.exists_isSplitAt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.38, part 2, of the handbook: each coordinate of a one-dimensional field of type 4 that is split over l is split at some distance."
+    - name: Singularity.T3SplitCoordinate.exists_isSplitAt_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.38 of the handbook, parts 1 and 2: for l perfect and closed, L closed, a valuation not trivial on l and l algebraically closed in L, each coordinate is split. Part 1 is T3SplitCriterion.isSplitOver_iff, from [Tem13, Proposition 3.1.7]."
     - name: Singularity.T3OrthogonalPerturb.valuation_eq_of_near
       kind: theorem
       status: proved
