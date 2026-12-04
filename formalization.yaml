@@ -20251,6 +20251,46 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b (Volume 9, Corollary 12.1.13). Over algebraically closed fields, K1, K2 in the projective form and NagataCompactificationFour give TwoModelsFourAlgClosed p, with no bridge hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8AnyField.patchFour_conclusion_of_kernelsProj_of_nagata
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K5 (research note k5, Theorems A and B; Volume 9, Proposition 12.1.7 and Theorem 12.7.13). Over an arbitrary field k, WeakPrincipalizationFour k, KernelTwoProj k K and NagataCompactification k K give the conclusion of PatchFour for each model whose valuations have local uniformization, with no condition that k is algebraically closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8AnyField.WeakPrincipalizationFourAllFields
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box K5. The kernel K1 (WeakPrincipalizationFour) over every field of characteristic p. Open.'
+    - name: Singularity.T8AnyField.KernelTwoFourProjAllFields
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box K5. The kernel K2 in the projective form for each function field of dimension 4 over every field of characteristic p. Open.'
+    - name: Singularity.T8AnyField.NagataCompactificationFourAllFields
+      kind: statement
+      status: known
+      note: 'Target T8, issue #686, box K5 and box E9n. NagataCompactification for each function field of dimension 4 over every field of characteristic p. Known: the theorem of Nagata on compactification [Nag62], [Con07, Theorem 4.1]. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.T8AnyField.weakPrincipalizationFour_algClosed_of_allFields
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K5. K1 over every field of characteristic p gives K1 over the algebraically closed fields of characteristic p.'
+    - name: Singularity.T8AnyField.kernelTwoFourProj_of_allFields
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K5. KernelTwoFourProjAllFields p gives KernelTwoFourProj p.'
+    - name: Singularity.T8AnyField.nagataCompactificationFour_of_allFields
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K5. NagataCompactificationFourAllFields p gives NagataCompactificationFour p.'
+    - name: Singularity.T8AnyField.patchFour_of_kernelsProj_of_nagata_allFields
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K5 (research note k5, Corollary A+B). K1 and K2 in the projective form over every field of characteristic p and NagataCompactificationFourAllFields p give PatchFour p, with no descent from the algebraic closure. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8AnyField.PatchFourOfAlgClosed
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box K5 (Volume 9, Conjecture 12.13.2, in the language of models). PatchFourAlgClosed p gives PatchFour p. Open as a descent statement. The theorem patchFourOfAlgClosed_of_kernelsProj_of_nagata_allFields gives it from the kernels over every field.'
+    - name: Singularity.T8AnyField.patchFourOfAlgClosed_of_kernelsProj_of_nagata_allFields
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box K5. K1 and K2 in the projective form over every field of characteristic p and NagataCompactificationFourAllFields p give PatchFourOfAlgClosed p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8SchemeCharts.chart
       kind: definition
       status: proved
