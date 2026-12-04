@@ -26605,6 +26605,174 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Exercise 1 of Section 9.31: lambda^k < 1/14 if and only if k >= 3.'
+    - name: Singularity.T5TestTwoHahn.sumPow
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The sumset mS of m copies of a set S of exponents.'
+    - name: Singularity.T5TestTwoHahn.IsAccPt
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. An accumulation point of a set of exponents: the limit of a strictly increasing sequence in the set.'
+    - name: Singularity.T5TestTwoHahn.IsGood
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. A set X of exponents in Gamma whose accumulation points from the left all lie in Gamma.'
+    - name: Singularity.T5TestTwoHahn.IsLocFin
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. A set of exponents with only finitely many points below each real bound.'
+    - name: Singularity.T5TestTwoHahn.isGood_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The main step of the proof of Lemma 9.21.6: the sumset of two good well-ordered sets is good.'
+    - name: Singularity.T5TestTwoHahn.IsSupportClass
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The closure properties of a class of support sets that the proof of Lemma 9.21.6 uses.'
+    - name: Singularity.T5TestTwoHahn.IsSupportClass.subfield
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The subfield of the Hahn field of the series whose support lies in a support class.'
+    - name: Singularity.T5TestTwoHahn.IsSupportClass.of_isInClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. An element of the closure of a subfield of a support class has a support in the class (last step of Lemma 9.21.6 and Lemma 9.23.16, part 2).'
+    - name: Singularity.T5TestTwoHahn.support_inv_subset
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The support of the inverse of a Hahn series, through the geometric series.'
+    - name: Singularity.T5TestTwoHahn.cluster_core
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The norm argument in Z[sqrt 2] of the proof of Lemma 9.22.10, part 1, in a general form.'
+    - name: Singularity.T5TestTwoHahn.clusterBound
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The bound G0 = log(s2^D(s2^D + C)) / log(1/lambda) of Lemma 9.22.10, without the factor d^2.'
+    - name: Singularity.T5TestTwoHahn.cluster_lemma
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.22.10, part 1 (cluster lemma). The factor d^2 is not needed, as the round 26 referee notes.'
+    - name: Singularity.T5TestTwoHahn.cluster_block_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.22.10, part 2: the terms between two large gaps sum to 0.'
+    - name: Singularity.T5TestTwoHahn.cluster_block_span_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.22.10, part 2: a block with no large gap has span at most (s - 1)G0.'
+    - name: Singularity.T5TestTwoHahn.HD
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The Hahn field H_Delta = k((u^Delta)) as a subfield of HahnSeries R k.'
+    - name: Singularity.T5TestTwoHahn.KD
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The field K_Delta = k(u^g : g in Delta).'
+    - name: Singularity.T5TestTwoHahn.Y
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The element Y = sum over n >= 1 of u^(-lambda^n).'
+    - name: Singularity.T5TestTwoHahn.orderTop_Y
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The value of Y is -lambda.'
+    - name: Singularity.T5TestTwoHahn.BD
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The field B_Delta = K_Delta(Y).'
+    - name: Singularity.T5TestTwoHahn.polyD
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The ring K_Delta[Y].'
+    - name: Singularity.T5TestTwoHahn.IsInClosure
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. An element in the closure of a subfield for the valuation.'
+    - name: Singularity.T5TestTwoHahn.isGood_support_of_mem_BD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.21.6 for the elements of B_Gamma.'
+    - name: Singularity.T5TestTwoHahn.isAccPt_mem_of_isInClosure_BD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.21.6: each accumulation point of the support of an element of the closure of B_Gamma lies in Gamma.'
+    - name: Singularity.T5TestTwoHahn.KD_le_LF
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.23.16, part 1: each element of K_Delta has only finitely many support points below each bound.'
+    - name: Singularity.T5TestTwoHahn.eqOn_lt_of_isInClosure_KD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.23.16, part 2, first claim: an element of the closure of K_Delta agrees below each bound with an element of K_Delta.'
+    - name: Singularity.T5TestTwoHahn.isLocFin_support_of_isInClosure_KD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.23.16, part 2, second claim.'
+    - name: Singularity.T5TestTwoHahn.phi
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The Artin-Schreier map phi(x) = x^2 + x.'
+    - name: Singularity.T5TestTwoHahn.coeff_sq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. In characteristic 2, the coefficient of x^2 at g is the square of the coefficient of x at g/2.'
+    - name: Singularity.T5TestTwoHahn.support_phi_subset
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The support of phi(x) lies in 2 supp(x) union supp(x).'
+    - name: Singularity.T5TestTwoHahn.orderTop_phi_of_neg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. If nu(x) < 0, then nu(phi(x)) = 2 nu(x).'
+    - name: Singularity.T5TestTwoHahn.exists_phi_eq_of_orderTop_pos
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The fact at the start of the proof of Theorem 9.31.6: if nu(o) > 0, then o = phi(y) with y = sum of o^(2^j) in H_Delta.'
+    - name: Singularity.T5TestTwoHahn.exists_phi_eq_of_orderTop_nonneg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. For k algebraically closed, each o in H_Delta with nu(o) >= 0 lies in phi(H_Delta).'
+    - name: Singularity.T5TestTwoHahn.sub_poly_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The identity c - P_N = c(-rho)^N of the proof of Lemma 9.31.5.'
+    - name: Singularity.T5TestTwoHahn.exists_poly_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.31.5: the polynomials K_Delta[Y] are dense in B_Delta.'
+    - name: Singularity.T5TestTwoHahn.RemovalLemma
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for one Delta, as a Prop: phi(H_Delta) meet B_Delta = phi(B_Delta) + O_(B_Delta).'
+    - name: Singularity.T5TestTwoHahn.RemovalLemmaPoly
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Corollary 9.31.3 for one Delta (the removal lemma in every degree). Not proved: it needs Theorem 9.31.2 and the reduction loop of Section 9.23.'
+    - name: Singularity.T5TestTwoHahn.removal_supset
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The inclusion of phi(B_Delta) + O_(B_Delta) in phi(H_Delta) meet B_Delta, for k algebraically closed.'
+    - name: Singularity.T5TestTwoHahn.removalLemma_of_poly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 from Corollary 9.31.3, as in the handbook.'
+    - name: Singularity.T5TestTwoHahn.removalLemmaAllOdd_of_poly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for every Delta of odd index, from Corollary 9.31.3 for every such Delta.'
+    - name: Singularity.T5TestTwoHahn.RemovalLemmaStatement
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 (the removal lemma on B_Delta) for every algebraically closed k of characteristic 2 and every Delta of odd index. Not proved: it needs Corollary 9.31.3.'
+    - name: Singularity.T5TestTwoHahn.AlgMaxItemFive
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Item 5 of Theorem 9.21.16 as a Prop: each element of H that is algebraic over B lies in the closure of B.'
+    - name: Singularity.T5TestTwoHahn.AlgMaxStatement
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Corollary 9.31.7 (L is algebraically maximal), in the form of item 5 of Theorem 9.21.16. Not proved: it needs Theorem 9.31.6, Proposition 9.22.7 and Theorem 9.21.16.'
     - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
       kind: theorem
       status: proved
