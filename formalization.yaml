@@ -13686,6 +13686,50 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 6.12.1, part 1, of the handbook. If u ^ p is in F for each u in L, w extends v and the index of the value groups is finite, then the index of the p-th powers is the same for the two value groups."
+    - name: Singularity.T3GoodElementBall.isOpen_of_forall_exists_ball
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. A set of a complete valued field of rank one that contains a ball about each of its points is open."
+    - name: Singularity.T3GoodElementBall.exists_ball_algEquiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.28, parts 2 and 6 (Proposition 6.11.11, parts 2 and 6), of the handbook, the first claims, with one radius. For a finite p-basis of K and s not in K^p, there is a radius e > 0 with e at most v(s - b ^ p) for each b, such that each s' with v(s' - s) < e is the image of s by an automorphism of the valued field K over k."
+    - name: Singularity.T3GoodElementBall.exists_ball_isGoodElement_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.28, parts 2 and 6 (Proposition 6.11.11, parts 2 and 6), of the handbook. With the same radius, each s' near s is not a p-th power, is good if and only if s is good, and has v(s' - b ^ p) = v(s - b ^ p) for each b."
+    - name: Singularity.T3GoodElementBall.algEquiv_apply_not_mem_pthPowers
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.28, part 2, of the handbook. An automorphism maps an element outside K^p to an element outside K^p."
+    - name: Singularity.T3GoodElementBall.isOpen_algEquiv_orbit
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.28, part 2 (Proposition 6.11.11, part 2), of the handbook. The orbit of an element outside K^p under the automorphisms of the valued field K over k is open."
+    - name: Singularity.T3GoodElementBall.isOpen_setOf_isGoodElement
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.28, part 2 (Proposition 6.11.11, part 2), of the handbook. The set of the good elements is open in K."
+    - name: Singularity.T3GoodElementBall.isOpen_setOf_not_isGoodElement
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.28, part 2 (Proposition 6.11.11, part 2), of the handbook. The set of the elements that are not p-th powers and not good is open in K."
+    - name: Singularity.T3GoodElementBall.isClopen_setOf_isGoodElement
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.28, part 2 (Proposition 6.11.11, part 2), of the handbook, the last claim. The set of the good elements is open and closed in the subspace K minus K^p."
+    - name: Singularity.T3GoodElementBall.exists_ball_isGoodElement_iff_of_coordinate
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.28, parts 2 and 6 (Proposition 6.11.11, parts 2 and 6), of the handbook, for a rational coordinate system in the analytic regime."
+    - name: Singularity.T3GoodElementBall.exists_ball_algEquiv_of_coordinate
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.28, part 2 (Proposition 6.11.11, part 2), of the handbook, the ball of automorphisms, for a rational coordinate system in the analytic regime."
+    - name: Singularity.T3GoodElementBall.isClopen_setOf_isGoodElement_of_coordinate
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.28, part 2 (Proposition 6.11.11, part 2), of the handbook, the last claim, for a rational coordinate system in the analytic regime."
     - name: Singularity.T3CompletionDegree.pDegree
       kind: definition
       status: proved

@@ -487,6 +487,7 @@ import Singularity.Valuation.T3QuotedInputs
 import Singularity.Valuation.T3CurveFacts
 import Singularity.Valuation.T3SeparableBase
 import Singularity.Valuation.T3StepCriterion
+import Singularity.Valuation.T3GoodElementBall
 import Singularity.Valuation.T3StepFiniteGeneration
 import Singularity.Valuation.T3StepRankOneDerivation
 import Singularity.Valuation.T3StepRankOneNormalForm
