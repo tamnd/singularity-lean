@@ -466,8 +466,8 @@ theorem exists_valuation_ne_of_hasFreeValues (hm : 0 < m) {F : IntermediateField
       ((Valuation.isEquiv_valuation_valuationSubring _).eq_one_iff_eq_one.1 h)⟩
 
 include hp in
-/-- **HR(`F_n`) and HR(`E_n`) from a coordinate** (Volume 9, Theorem 7.4.19 of the handbook, which is Theorem 6.9.9, the case `d = m + 1` from the data of Proposition 7.4.15). Assume the theorem of Knaf and Kuhlmann and the perturbation of generators. Let `F` be finitely generated over `k`, with `d = m + 1`, and let `F | k(x)` be separable with `t`. Let `u_i ^ p ^ n = x_i`, let `K̂_n` be the closure of `k(u)`, let `l = K̂_n(b)` with `b` separable over `K̂_n`, and let `T` have the finite distance `ρ` to the algebraic closure of `l`, such that `F̂_n` is the closure of `l(T)`. Let `B` be a field with `F ⊆ B ⊆ F_n` such that `T` lies in the closure of `B`. Then there are `y ∈ F_n^m` and `T' ∈ B` such that HR(`F_n`) holds with `(y, T')` and HR(`E_n`) holds with `(φ_n(y), φ_n(T'))`. The proof is Proposition 7.4.18 for `B`, Theorem 7.2.15 and the perturbation of generators. This is the remark after Theorem 7.4.19, which Proposition 7.4.25 uses with `B = F`. -/
-theorem hrWith_fieldFn_of_coordinate (hKK : KnafKuhlmannTrivialBase.{u})
+/-- **HR(`F_n`) and HR(`E_n`) from a coordinate, from the form in rank one of the theorem of Knaf and Kuhlmann** (Volume 9, Theorem 7.4.19 of the handbook, which is Theorem 6.9.9, the case `d = m + 1` from the data of Proposition 7.4.15). This is `hrWith_fieldFn_of_coordinate` with `KnafKuhlmannTrivialBaseRankOne` in place of `KnafKuhlmannTrivialBase`. -/
+theorem hrWith_fieldFn_of_coordinate_rankOne (hKK : KnafKuhlmannTrivialBaseRankOne.{u})
     (hP : PerturbationOfGenerators.{u})
     (hW : ringKrullDim (Valued.v : Valuation Ω ℝ≥0).valuationSubring = 1) (hm : 0 < m)
     (hk : ∀ c : k, c ≠ 0 →
@@ -494,7 +494,7 @@ theorem hrWith_fieldFn_of_coordinate (hKK : KnafKuhlmannTrivialBase.{u})
   set Fn := fieldFn k F u
   have hindu := algebraicIndependent_pairFamily_root n hind hu
   obtain ⟨T', hT'B, -, F', -, hF'H, y, hyF', -, hy0, hy, -, -, heq⟩ :=
-    exists_finite_extension_hr hKK hm hk hres hx0 hx n hu (fg_fieldFn hFfg u)
+    exists_finite_extension_hr_rankOne hKK hm hk hres hx0 hx n hu (fg_fieldFn hFfg u)
       (mem_fieldFn F u) hindu (isSeparable_fieldFn n hsep hu) hBF
       (fun i => hFB (hxF i)) (hFB htF) hKc hb hl hρ0 hρ hlT hTB
   have hFnv : ∃ a ∈ Fn, v a ≠ 0 ∧ v a ≠ 1 :=
@@ -519,6 +519,34 @@ theorem hrWith_fieldFn_of_coordinate (hKK : KnafKuhlmannTrivialBase.{u})
     (fun i => hF'H (hyF' i)) hy0 hy hindζ hLH n
   rw [map_fieldFn F n hu] at h2
   exact ⟨y', T', hT'B, h1, h2⟩
+
+include hp in
+/-- **HR(`F_n`) and HR(`E_n`) from a coordinate** (Volume 9, Theorem 7.4.19 of the handbook, which is Theorem 6.9.9, the case `d = m + 1` from the data of Proposition 7.4.15). Assume the theorem of Knaf and Kuhlmann and the perturbation of generators. Let `F` be finitely generated over `k`, with `d = m + 1`, and let `F | k(x)` be separable with `t`. Let `u_i ^ p ^ n = x_i`, let `K̂_n` be the closure of `k(u)`, let `l = K̂_n(b)` with `b` separable over `K̂_n`, and let `T` have the finite distance `ρ` to the algebraic closure of `l`, such that `F̂_n` is the closure of `l(T)`. Let `B` be a field with `F ⊆ B ⊆ F_n` such that `T` lies in the closure of `B`. Then there are `y ∈ F_n^m` and `T' ∈ B` such that HR(`F_n`) holds with `(y, T')` and HR(`E_n`) holds with `(φ_n(y), φ_n(T'))`. The proof is Proposition 7.4.18 for `B`, Theorem 7.2.15 and the perturbation of generators. This is the remark after Theorem 7.4.19, which Proposition 7.4.25 uses with `B = F`. -/
+theorem hrWith_fieldFn_of_coordinate (hKK : KnafKuhlmannTrivialBase.{u})
+    (hP : PerturbationOfGenerators.{u})
+    (hW : ringKrullDim (Valued.v : Valuation Ω ℝ≥0).valuationSubring = 1) (hm : 0 < m)
+    (hk : ∀ c : k, c ≠ 0 →
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ (Valued.v : Valuation Ω ℝ≥0).valuationSubring, ∃ c : k,
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a - algebraMap k Ω c) < 1)
+    {F : IntermediateField k Ω} (hFfg : F.FG) {x : Fin m → Ω} (hxF : ∀ i, x i ∈ F)
+    (hx0 : ∀ i, x i ≠ 0) (hx : HasFreeValues (Valued.v : Valuation Ω ℝ≥0).valuationSubring x)
+    {t : Ω} (htF : t ∈ F) (hind : AlgebraicIndependent k (pairFamily x t))
+    (hsep : ∀ z ∈ F, IsSeparable (adjoin k (insert t (Set.range x))) z)
+    (hd : pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) (n : ℕ) {u : Fin m → Ω}
+    (hu : ∀ i, u i ^ p ^ n = x i) {Kc l : Subfield Ω}
+    (hKc : (Kc : Set Ω) = closure (adjoin k (Set.range u) : Set Ω)) {b : Ω}
+    (hb : IsSeparable Kc b) (hl : (l : Set Ω) = (Kc⟮b⟯ : Set Ω)) {T : Ω} {ρ : ℝ≥0}
+    (hρ0 : 0 < ρ) (hρ : ∀ c : Ω, IsAlgebraic l c → ρ ≤ Valued.v (T - c))
+    (hlT : closure (l⟮T⟯ : Set Ω) = closure (fieldFn k F u : Set Ω))
+    {B : IntermediateField k Ω} (hFB : F ≤ B) (hBF : B ≤ fieldFn k F u)
+    (hTB : T ∈ closure (B : Set Ω)) :
+    ∃ y : Fin m → Ω, ∃ T' ∈ B,
+      HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring (fieldFn k F u).toSubfield y T' ∧
+      HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring (fieldEn p F x n)
+        (fun i => y i ^ p ^ n) (T' ^ p ^ n) :=
+  hrWith_fieldFn_of_coordinate_rankOne hKK.rankOne hP hW hm hk hres hFfg hxF hx0 hx htF hind hsep hd
+    n hu hKc hb hl hρ0 hρ hlT hFB hBF hTB
 
 end Prop7418
 

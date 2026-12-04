@@ -241,8 +241,9 @@ theorem condG_zero_of_hrWith (hm : 0 < m)
     exact closure_mono hLl h2
 
 include hp in
-/-- **Statement 2 gives statement 1** (Volume 9, Proposition 7.4.25 of the handbook, which is Proposition 6.9.14). Assume the theorem of Knaf and Kuhlmann and the perturbation of generators, and let the Setting hold with `d = m + 1`. If `x` is an admissible family of `F` with `t` and (G`_n`)(`x`) holds, then HR(`F`) holds with `(y, T')` for some `y` and some `T' ∈ F`. -/
-theorem hrWith_of_condG (hKK : KnafKuhlmannTrivialBase.{u}) (hP : PerturbationOfGenerators.{u})
+/-- **Statement 2 gives statement 1, from the form in rank one of the theorem of Knaf and Kuhlmann** (Volume 9, Proposition 7.4.25 of the handbook, which is Proposition 6.9.14). This is `hrWith_of_condG` with `KnafKuhlmannTrivialBaseRankOne` in place of `KnafKuhlmannTrivialBase`. -/
+theorem hrWith_of_condG_rankOne (hKK : KnafKuhlmannTrivialBaseRankOne.{u})
+    (hP : PerturbationOfGenerators.{u})
     (hW : ringKrullDim (Valued.v : Valuation Ω ℝ≥0).valuationSubring = 1) (hm : 0 < m)
     (hk : ∀ c : k, c ≠ 0 →
       (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (algebraMap k Ω c) = 1)
@@ -322,7 +323,7 @@ theorem hrWith_of_condG (hKK : KnafKuhlmannTrivialBase.{u}) (hP : PerturbationOf
   rw [hlc] at h4
   obtain ⟨ρ, hρ0, hρ⟩ := exists_distance h4.2
   -- Proposition 7.4.18 with `B = F` and Theorem 7.4.19 give HR(`F_n`) with `T' ∈ F`.
-  obtain ⟨y, T', hT'F, h1, -⟩ := hrWith_fieldFn_of_coordinate hKK hP hW hm hk hres hFfg
+  obtain ⟨y, T', hT'F, h1, -⟩ := hrWith_fieldFn_of_coordinate_rankOne hKK hP hW hm hk hres hFfg
     hx.mem_x hx.ne_zero hx.hasFreeValues hx.mem_t hx.algebraicIndependent hx.isSeparable hd n hu
     hKc hb hl hρ0 (fun c hc => hρ c hc) hlT (B := F) le_rfl
     (fun z hz => subset_fieldFn F u hz) hTF
@@ -346,8 +347,24 @@ theorem hrWith_of_condG (hKK : KnafKuhlmannTrivialBase.{u}) (hP : PerturbationOf
   exact ⟨fun i => y'' i, T', hT'F, h⟩
 
 include hp in
-/-- **Proposition 7.4.25, a criterion for HR(`F`)** (Volume 9 of the handbook, which is Proposition 6.9.14). Assume the theorem of Knaf and Kuhlmann and the perturbation of generators, and let the Setting hold with `m > 0` and `d = m + 1`. These statements are equivalent: (1) HR(`F`) holds; (2) (G`_n`)(`x`) holds for some admissible family `x` with some `t` and some `n ≥ 0`; (3) (G`_0`)(`x`) holds for some admissible family `x` with some `t`. -/
-theorem hr_tfae (hKK : KnafKuhlmannTrivialBase.{u}) (hP : PerturbationOfGenerators.{u})
+/-- **Statement 2 gives statement 1** (Volume 9, Proposition 7.4.25 of the handbook, which is Proposition 6.9.14). Assume the theorem of Knaf and Kuhlmann and the perturbation of generators, and let the Setting hold with `d = m + 1`. If `x` is an admissible family of `F` with `t` and (G`_n`)(`x`) holds, then HR(`F`) holds with `(y, T')` for some `y` and some `T' ∈ F`. -/
+theorem hrWith_of_condG (hKK : KnafKuhlmannTrivialBase.{u}) (hP : PerturbationOfGenerators.{u})
+    (hW : ringKrullDim (Valued.v : Valuation Ω ℝ≥0).valuationSubring = 1) (hm : 0 < m)
+    (hk : ∀ c : k, c ≠ 0 →
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ (Valued.v : Valuation Ω ℝ≥0).valuationSubring, ∃ c : k,
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a - algebraMap k Ω c) < 1)
+    {F : IntermediateField k Ω} (hFfg : F.FG)
+    (hd : pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) {x : Fin m → Ω} {t : Ω}
+    (hx : IsAdmissible k F x t) {n : ℕ} (hG : CondG p F x n) :
+    ∃ y : Fin m → Ω, ∃ T' ∈ F,
+      HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring F.toSubfield y T' :=
+  hrWith_of_condG_rankOne hKK.rankOne hP hW hm hk hres hFfg hd hx hG
+
+include hp in
+/-- **Proposition 7.4.25, from the form in rank one of the theorem of Knaf and Kuhlmann** (Volume 9 of the handbook, which is Proposition 6.9.14). This is `hr_tfae` with `KnafKuhlmannTrivialBaseRankOne` in place of `KnafKuhlmannTrivialBase`. -/
+theorem hr_tfae_rankOne (hKK : KnafKuhlmannTrivialBaseRankOne.{u})
+    (hP : PerturbationOfGenerators.{u})
     (hW : ringKrullDim (Valued.v : Valuation Ω ℝ≥0).valuationSubring = 1) (hm : 0 < m)
     (hk : ∀ c : k, c ≠ 0 →
       (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (algebraMap k Ω c) = 1)
@@ -363,9 +380,26 @@ theorem hr_tfae (hKK : KnafKuhlmannTrivialBase.{u}) (hP : PerturbationOfGenerato
   tfae_have 1 → 3 := fun ⟨y, t, h⟩ => ⟨y, t, condG_zero_of_hrWith hm hk hd h⟩
   tfae_have 3 → 2 := fun ⟨x, t, h⟩ => ⟨x, t, 0, h⟩
   tfae_have 2 → 1 := fun ⟨x, t, n, hx, hG⟩ =>
-    let ⟨y, T', _, h⟩ := hrWith_of_condG hKK hP hW hm hk hres hFfg hd hx hG
+    let ⟨y, T', _, h⟩ := hrWith_of_condG_rankOne hKK hP hW hm hk hres hFfg hd hx hG
     ⟨y, T', h⟩
   tfae_finish
+
+include hp in
+/-- **Proposition 7.4.25, a criterion for HR(`F`)** (Volume 9 of the handbook, which is Proposition 6.9.14). Assume the theorem of Knaf and Kuhlmann and the perturbation of generators, and let the Setting hold with `m > 0` and `d = m + 1`. These statements are equivalent: (1) HR(`F`) holds; (2) (G`_n`)(`x`) holds for some admissible family `x` with some `t` and some `n ≥ 0`; (3) (G`_0`)(`x`) holds for some admissible family `x` with some `t`. -/
+theorem hr_tfae (hKK : KnafKuhlmannTrivialBase.{u}) (hP : PerturbationOfGenerators.{u})
+    (hW : ringKrullDim (Valued.v : Valuation Ω ℝ≥0).valuationSubring = 1) (hm : 0 < m)
+    (hk : ∀ c : k, c ≠ 0 →
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ (Valued.v : Valuation Ω ℝ≥0).valuationSubring, ∃ c : k,
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a - algebraMap k Ω c) < 1)
+    {F : IntermediateField k Ω} (hFfg : F.FG)
+    (hd : pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) :
+    List.TFAE
+      [∃ (y : Fin m → Ω) (t : Ω),
+          HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring F.toSubfield y t,
+        ∃ (x : Fin m → Ω) (t : Ω) (n : ℕ), IsAdmissible k F x t ∧ CondG p F x n,
+        ∃ (x : Fin m → Ω) (t : Ω), IsAdmissible k F x t ∧ CondG p F x 0] :=
+  hr_tfae_rankOne hKK.rankOne hP hW hm hk hres hFfg hd
 
 end Main
 

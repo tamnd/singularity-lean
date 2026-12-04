@@ -24,7 +24,9 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 * `isIntegral_of_trdeg`: if `F` has the transcendence degree `ρ` over `k` and `x_1, ..., x_ρ ∈ F` are algebraically independent, then each element of `F` is algebraic over `k(x)`.
 * `exists_valueBasis`: Theorem 7.4.14 without the henselization. If `F` is finitely generated of transcendence degree `ρ` over `k` and has `ρ` elements with free values, then it has `y_1, ..., y_ρ` with free values that generate the value group of `F`.
 * `le_henselization_of_isDefectlessIn`: if `K ⊆ F`, `F` is algebraic over `K`, the value group of `F` is the value group of `K`, and the henselization of `K` is defectless, then `F` is in the henselization of `K`.
+* `exists_free_basis_of_isDefectlessIn`: the conclusion of Theorem 7.4.14 for one valuation ring `W`, when the henselization of `k(z)` is defectless for each `z` with free values.
 * `knafKuhlmannTrivialBase_of_abhyankarDefectless`: `AbhyankarDefectless → KnafKuhlmannTrivialBase`.
+* `knafKuhlmannTrivialBaseRankOne_of_abhyankarDefectlessRankOne`: the same for a valuation with an archimedean value group, `AbhyankarDefectlessRankOne → KnafKuhlmannTrivialBaseRankOne`.
 
 ## The proof
 
@@ -342,13 +344,19 @@ end Fields
 
 /-! ### The theorem of Knaf and Kuhlmann -/
 
-/-- **The theorem of Knaf and Kuhlmann from the stability theorem** (Volume 9, Theorem 7.4.14 of the handbook, [KK05, Theorem 3.4], from Corollary 5.12.4, part 1, and [Kuh10, Theorem 1.1]). The named hypothesis `AbhyankarDefectless` gives the quoted input `KnafKuhlmannTrivialBase`.
+/-- **The conclusion of Theorem 7.4.14 for one valuation ring** (Volume 9, Theorem 7.4.14 of the handbook, [KK05, Theorem 3.4], from Corollary 5.12.4, part 1). Let `W` be trivial on `k` with the residue field `k`, and let the henselization `h_Ω(k(z))` be defectless for each `z` with free values. Let `F` be finitely generated over `k`, of transcendence degree `ρ`, with `ρ` elements with free values. Then `F` has a transcendence basis `x` with free values such that `F ⊆ h_Ω(k(x))`.
 
-Let `F = k(T)` have the transcendence degree `ρ` and `ρ` elements with free values. `exists_valueBasis` gives `y_1, ..., y_ρ ∈ F` with free values and `Γ_F = Γ_{k(y)}`. The elements `y_i` are algebraically independent, so `F` is algebraic over `k(y)`. `AbhyankarDefectless` says that `h_Ω(k(y))` is defectless, and `le_henselization_of_isDefectlessIn` gives `F ⊆ h_Ω(k(y))`. -/
-theorem knafKuhlmannTrivialBase_of_abhyankarDefectless (hAD : AbhyankarDefectless.{u}) :
-    KnafKuhlmannTrivialBase.{u} := by
-  unfold KnafKuhlmannTrivialBase
-  intro k Ω _ _ _ _ _ W hk hres F ρ hFG htr hz
+Let `F = k(T)`. `exists_valueBasis` gives `y_1, ..., y_ρ ∈ F` with free values and `Γ_F = Γ_{k(y)}`. The elements `y_i` are algebraically independent, so `F` is algebraic over `k(y)`. The henselization `h_Ω(k(y))` is defectless, and `le_henselization_of_isDefectlessIn` gives `F ⊆ h_Ω(k(y))`. -/
+theorem exists_free_basis_of_isDefectlessIn {k Ω : Type*} [Field k] [Field Ω] [IsAlgClosed Ω]
+    [Algebra k Ω] {W : ValuationSubring Ω}
+    (hk : ∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ W, ∃ c : k, W.valuation (a - algebraMap k Ω c) < 1)
+    (hdef : ∀ (m : ℕ) (z : Fin m → Ω), (∀ i, z i ≠ 0) → HasFreeValues W z →
+      UnionLevels.IsDefectlessIn W (henselization W.valuation (adjoin k (Set.range z))).toSubfield)
+    {F : IntermediateField k Ω} {ρ : ℕ} (hFG : F.FG) (htr : Algebra.trdeg k F = ρ)
+    (hz : ∃ z : Fin ρ → Ω, (∀ i, z i ∈ F) ∧ (∀ i, z i ≠ 0) ∧ HasFreeValues W z) :
+    ∃ x : Fin ρ → Ω, (∀ i, x i ∈ F) ∧ AlgebraicIndependent k x ∧ (∀ i, x i ≠ 0) ∧
+      HasFreeValues W x ∧ ∀ a ∈ F, a ∈ henselization W.valuation (adjoin k (Set.range x)) := by
   obtain ⟨z, hzF, hz0, hzfree⟩ := hz
   obtain ⟨T, hT⟩ := hFG
   obtain ⟨y, hyF, hy0, hyfree, hΓ⟩ := exists_valueBasis hk hT htr hzF hz0 hzfree
@@ -361,9 +369,22 @@ theorem knafKuhlmannTrivialBase_of_abhyankarDefectless (hAD : AbhyankarDefectles
     rw [← hT]
     exact fun s hs => subset_adjoin k (T : Set Ω) hs
   have hle := le_henselization_of_isDefectlessIn hres hT hKF
-    (fun s hs => isIntegral_of_trdeg htr hyF hyind (hTF s hs)) hΓ
-    (hAD k Ω W hk hres ρ y hy0 hyfree)
+    (fun s hs => isIntegral_of_trdeg htr hyF hyind (hTF s hs)) hΓ (hdef ρ y hy0 hyfree)
   exact ⟨y, hyF, hyind, hy0, hyfree, fun a ha => hle ha⟩
+
+/-- **The theorem of Knaf and Kuhlmann from the stability theorem** (Volume 9, Theorem 7.4.14 of the handbook, [KK05, Theorem 3.4], from Corollary 5.12.4, part 1, and [Kuh10, Theorem 1.1]). The named hypothesis `AbhyankarDefectless` gives the quoted input `KnafKuhlmannTrivialBase`.
+
+Let `F = k(T)` have the transcendence degree `ρ` and `ρ` elements with free values. `exists_valueBasis` gives `y_1, ..., y_ρ ∈ F` with free values and `Γ_F = Γ_{k(y)}`. The elements `y_i` are algebraically independent, so `F` is algebraic over `k(y)`. `AbhyankarDefectless` says that `h_Ω(k(y))` is defectless, and `le_henselization_of_isDefectlessIn` gives `F ⊆ h_Ω(k(y))`. -/
+theorem knafKuhlmannTrivialBase_of_abhyankarDefectless (hAD : AbhyankarDefectless.{u}) :
+    KnafKuhlmannTrivialBase.{u} := by
+  intro k Ω _ _ _ _ _ W hk hres F ρ hFG htr hz
+  exact exists_free_basis_of_isDefectlessIn hk hres (hAD k Ω W hk hres) hFG htr hz
+
+/-- **The theorem of Knaf and Kuhlmann in rank one** (Volume 9, Theorem 7.4.14 of the handbook, [KK05, Theorem 3.4], from Corollary 5.12.4, part 1). The statement `AbhyankarDefectlessRankOne` gives `KnafKuhlmannTrivialBaseRankOne`. The proof is the proof of `knafKuhlmannTrivialBase_of_abhyankarDefectless`, at a valuation ring with an archimedean value group. -/
+theorem knafKuhlmannTrivialBaseRankOne_of_abhyankarDefectlessRankOne
+    (hAD : AbhyankarDefectlessRankOne.{u}) : KnafKuhlmannTrivialBaseRankOne.{u} := by
+  intro k Ω _ _ _ _ _ W hW hk hres F ρ hFG htr hz
+  exact exists_free_basis_of_isDefectlessIn hk hres (hAD k Ω W hW hk hres) hFG htr hz
 
 end T3KnafKuhlmannFromStability
 

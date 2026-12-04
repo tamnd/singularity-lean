@@ -37,6 +37,7 @@ Let `F` be a continuous family of augmentations of `μ` below `ν`, let `ν` agr
 * `Singularity.T3LimitStepRF.LimitData.supp_val0` and `Singularity.T3LimitStepRF.LimitData.irreducible`: the support `(φ)` and the irreducibility of `φ`.
 * `Singularity.T3LimitStepRF.LimitData.false_of_map_eq_mul`: `φ` has no factorization into factors of smaller degree with coefficients that are limits of elements of `K`.
 * `Singularity.T3LimitStepRF.relIndex_eq_of_defectless` and `Singularity.T3LimitStepRF.limitStepFacts_of_defectless`: `LimitStepFacts ν` for a valuation `ν` with an archimedean value group and a defectless henselization of the constants.
+* `Singularity.T3LimitStepRF.henselizationDefect_eq_one_of_isDefectlessIn`: a defectless henselization of `k(z)` at one valuation ring `W` gives the defect `1` for each finite extension of `k(x)` in an algebraic closure.
 * `Singularity.T3LimitStepRF.henselizationDefect_eq_one_of_abhyankarDefectless`: `AbhyankarDefectless` gives the defect `1` for each finite extension of `k(x)` in an algebraic closure.
 * `Singularity.T3LimitStepRF.limitStepFactsRF_of_defectless`: `AbhyankarDefectless` gives `LimitStepFactsRF r`.
 * `Singularity.T3LimitStepRF.rationalM_of_defectlessRF`: `AbhyankarDefectless` gives `RationalM p r`.
@@ -589,16 +590,19 @@ end Main
 
 section RF
 
-/-- **The bridge to `AbhyankarDefectless`** (Volume 9, Corollary 5.12.4, part 1, of the handbook). Let `k` be algebraically closed, let `V` be a valuation ring of `K` over `k` with the residue field `k`, let `x_1, ..., x_r ∈ K` be nonzero with free values, and let `K_0 = k(x)`, given as an intermediate field `K₀` of `K` that contains each `x_i` and is in `k(x)`. Let `Ω` be an algebraic closure of `K_0` with a valuation ring `W` that is compatible with `V` on `K_0`. Then the named hypothesis `Singularity.T3QuotedInputs.AbhyankarDefectless` gives the defect `1` for each finite extension `L` of `K_0` in `Ω`.
-
-The valuation of `W` is trivial on `k`, and its residue field is `k`, since `Ω` is algebraic over `K_0` (`Singularity.ResidueSurjective.exists_sub_lt_one_of_isAlgebraic`). The images `z_i` of the `x_i` in `Ω` have free values. So `AbhyankarDefectless` says that the henselization of `k(z)` in `Ω` is defectless. The field `k(z)` is the image of `K_0` in `Ω`, so this henselization is the henselization of `K_0` (`Singularity.henselizationOver_toSubfield_eq`), and the defect of `L` is `1` (`Singularity.Valuation.isDefectlessIn_iff`). -/
-theorem henselizationDefect_eq_one_of_abhyankarDefectless (hA : AbhyankarDefectless.{u})
+/-- **The bridge to a defectless henselization at one valuation ring** (Volume 9, Corollary 5.12.4, part 1, of the handbook). This is the proof of `henselizationDefect_eq_one_of_abhyankarDefectless`, with the conclusion of `Singularity.T3QuotedInputs.AbhyankarDefectless` assumed only at the given `k`, `Ω` and `W`. Let `k` be algebraically closed, let `V` be a valuation ring of `K` over `k` with the residue field `k`, let `x_1, ..., x_r ∈ K` be nonzero with free values, and let `K_0 = k(x)`, given as an intermediate field `K₀` of `K` that contains each `x_i` and is in `k(x)`. Let `Ω` be an algebraic closure of `K_0` with a valuation ring `W` that is compatible with `V` on `K_0`. If the henselization of `k(z)` in `Ω` is defectless for each family `z` of nonzero elements with free values, then the defect of each finite extension `L` of `K_0` in `Ω` is `1`. -/
+theorem henselizationDefect_eq_one_of_isDefectlessIn
     {k K : Type u} [Field k] [IsAlgClosed k] [Field K] [Algebra k K] {V : ValuationSubring K}
     [Algebra k V] [IsScalarTower k V K]
     (hres : Function.Surjective (algebraMap k (IsLocalRing.ResidueField V))) {r : ℕ}
     {x : Fin r → K} (hx : ∀ i, x i ≠ 0) (hfree : HasFreeValues V x) (K₀ : IntermediateField k K)
     (hxK : ∀ i, x i ∈ K₀) (hK₀ : K₀ ≤ adjoin k (Set.range x)) {Ω : Type u} [Field Ω]
     [IsAlgClosed Ω] [Algebra K₀ Ω] [Algebra.IsAlgebraic K₀ Ω] (W : ValuationSubring Ω)
+    (hAW : ∀ [Algebra k Ω], (∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1) →
+      (∀ a ∈ W, ∃ c : k, W.valuation (a - algebraMap k Ω c) < 1) →
+      ∀ (m : ℕ) (z : Fin m → Ω), (∀ i, z i ≠ 0) → HasFreeValues W z →
+        UnionLevels.IsDefectlessIn W
+          (henselization W.valuation (adjoin k (Set.range z))).toSubfield)
     (hcmp : ∀ a b : K₀, W.valuation (algebraMap K₀ Ω a) ≤ W.valuation (algebraMap K₀ Ω b) ↔
       V.valuation (a : K) ≤ V.valuation (b : K))
     (L : IntermediateField K₀ Ω) [FiniteDimensional K₀ L] :
@@ -663,7 +667,7 @@ theorem henselizationDefect_eq_one_of_abhyankarDefectless (hA : AbhyankarDefectl
       map_laurentMonomial (algebraMap K₀ K) x' a
     rw [h1, hW1, h2] at ha
     exact ha
-  have hB := hA k Ω W hk hresW r z hz0 hzfree
+  have hB := hAW hk hresW r z hz0 hzfree
   -- the field `k(z)` is the image of `K₀`
   have hadj : adjoin k (Set.range z) = (IsScalarTower.toAlgHom k K₀ Ω).fieldRange := by
     apply le_antisymm
@@ -724,6 +728,22 @@ theorem henselizationDefect_eq_one_of_abhyankarDefectless (hA : AbhyankarDefectl
   exact Valuation.isDefectlessIn_iff.1 hB _
     (fun _ hy => henselizationOver_le_restrictScalars W L hy)
     (relfinrank_henselizationOver_ne_zero W L)
+
+/-- **The bridge to `AbhyankarDefectless`** (Volume 9, Corollary 5.12.4, part 1, of the handbook). Let `k` be algebraically closed, let `V` be a valuation ring of `K` over `k` with the residue field `k`, let `x_1, ..., x_r ∈ K` be nonzero with free values, and let `K_0 = k(x)`, given as an intermediate field `K₀` of `K` that contains each `x_i` and is in `k(x)`. Let `Ω` be an algebraic closure of `K_0` with a valuation ring `W` that is compatible with `V` on `K_0`. Then the named hypothesis `Singularity.T3QuotedInputs.AbhyankarDefectless` gives the defect `1` for each finite extension `L` of `K_0` in `Ω`.
+
+The valuation of `W` is trivial on `k`, and its residue field is `k`, since `Ω` is algebraic over `K_0` (`Singularity.ResidueSurjective.exists_sub_lt_one_of_isAlgebraic`). The images `z_i` of the `x_i` in `Ω` have free values. So `AbhyankarDefectless` says that the henselization of `k(z)` in `Ω` is defectless. The field `k(z)` is the image of `K_0` in `Ω`, so this henselization is the henselization of `K_0` (`Singularity.henselizationOver_toSubfield_eq`), and the defect of `L` is `1` (`Singularity.Valuation.isDefectlessIn_iff`). -/
+theorem henselizationDefect_eq_one_of_abhyankarDefectless (hA : AbhyankarDefectless.{u})
+    {k K : Type u} [Field k] [IsAlgClosed k] [Field K] [Algebra k K] {V : ValuationSubring K}
+    [Algebra k V] [IsScalarTower k V K]
+    (hres : Function.Surjective (algebraMap k (IsLocalRing.ResidueField V))) {r : ℕ}
+    {x : Fin r → K} (hx : ∀ i, x i ≠ 0) (hfree : HasFreeValues V x) (K₀ : IntermediateField k K)
+    (hxK : ∀ i, x i ∈ K₀) (hK₀ : K₀ ≤ adjoin k (Set.range x)) {Ω : Type u} [Field Ω]
+    [IsAlgClosed Ω] [Algebra K₀ Ω] [Algebra.IsAlgebraic K₀ Ω] (W : ValuationSubring Ω)
+    (hcmp : ∀ a b : K₀, W.valuation (algebraMap K₀ Ω a) ≤ W.valuation (algebraMap K₀ Ω b) ↔
+      V.valuation (a : K) ≤ V.valuation (b : K))
+    (L : IntermediateField K₀ Ω) [FiniteDimensional K₀ L] :
+    henselizationDefect W L = 1 :=
+  henselizationDefect_eq_one_of_isDefectlessIn hres hx hfree K₀ hxK hK₀ W (hA k Ω W) hcmp L
 
 /-- **`LimitStepFactsRF` from a defectless henselization** (Volume 9, Lemma 7.5.45 and Corollary 5.12.4, part 1, of the handbook, with Definition 7.5.9). The named hypothesis `Singularity.T3QuotedInputs.AbhyankarDefectless` gives `Singularity.T3RationalMProof.LimitStepFactsRF r`. The value group of `V` is archimedean since `V` has dimension `1`. The valuation of `K_0 = k(x)` is trivial on `k`, since `k` is in `V`, and the values of `x_1, ..., x_r` are free (`henselizationDefect_eq_one_of_abhyankarDefectless`). -/
 theorem limitStepFactsRF_of_defectless {r : ℕ} (hA : AbhyankarDefectless.{u}) :

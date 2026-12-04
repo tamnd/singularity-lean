@@ -17,7 +17,9 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 
 * `Singularity.T3FiniteExtensionHR.henselization_valuationSubring`: the henselization for the valuation of the valuation ring of `ν` is the henselization for `ν`.
 * `Singularity.T3FiniteExtensionHR.exists_pow_mul_lt`: the number `e` of Step 3, with `ν(a^{pe} q) > ρ`.
+* `Singularity.T3FiniteExtensionHR.mulArchimedean_valuationSubring`: a valuation with values in `ℝ≥0` has an archimedean value group.
 * `Singularity.T3FiniteExtensionHR.exists_finite_extension_hr`: Proposition 7.4.18.
+* `Singularity.T3FiniteExtensionHR.exists_finite_extension_hr_rankOne`: Proposition 7.4.18 from `KnafKuhlmannTrivialBaseRankOne`.
 
 ## The proof
 
@@ -25,7 +27,7 @@ Step 1 is `T3FiniteConstants.exists_finite_constants`: it gives `β`, separable 
 
 ## The scope
 
-* The theorem of Knaf and Kuhlmann enters as the named hypothesis `T3QuotedInputs.KnafKuhlmannTrivialBase`, through Lemma 7.4.17. It is quoted from [KK05, Theorem 3.4].
+* The theorem of Knaf and Kuhlmann enters as the named hypothesis `T3QuotedInputs.KnafKuhlmannTrivialBase`, through Lemma 7.4.17. It is quoted from [KK05, Theorem 3.4]. The theorem `exists_finite_extension_hr_rankOne` takes only its form in rank one, `T3QuotedInputs.KnafKuhlmannTrivialBaseRankOne`, which `T3RankOneDefectless.lean` proves.
 * The field `F_n` is an intermediate field `Fn` of `Ω | k` with these properties: it is finitely generated over `k`, it contains `u`, it contains a field `B` that contains `x` and `t`, the family `(u, t)` is algebraically independent over `k`, and each element of `F_n` is separable over `k(u, t)`. For `F_n = F(u)` the last property is Lemma 7.4.12, part 5.
 * The field `l` is `K̂_n(b)` with `b` separable over `K̂_n`. By the theorem of the primitive element, each field that is finite and separable over `K̂_n` has this form.
 * The field `F'` is given as an intermediate field of `Ω | F_n` that is finite over `F_n`. The statement "HR(`F'`) holds with `(y, T')`" is the chain `k(y, T') ⊆ F' ⊆ h_Ω(k(y, T'))`. The step from this chain to an embedding of `F'` in `k(y, T')^h` is Lemma 7.4.12, part 3, and is not in this file.
@@ -72,12 +74,30 @@ theorem exists_pow_mul_lt {a q ρ : ℝ≥0} (ha : a < 1) (hρ : 0 < ρ) {p : �
   exact mul_le_mul (pow_le_pow_of_le_one zero_le ha.le (Nat.le_mul_of_pos_left N hp))
     (le_add_of_nonneg_right zero_le_one) zero_le zero_le
 
+/-- **A valuation with values in `ℝ≥0` has an archimedean value group.** The value group of the valuation ring of `v` has the order of the values of `v` (`Valuation.isEquiv_valuation_valuationSubring`), and `ℝ≥0` is archimedean. The valuation can be trivial. -/
+theorem mulArchimedean_valuationSubring {K : Type*} [Field K] (v : Valuation K ℝ≥0) :
+    MulArchimedean v.valuationSubring.ValueGroupˣ := by
+  have he := Valuation.isEquiv_valuation_valuationSubring v
+  refine ⟨fun g h hh => ?_⟩
+  obtain ⟨a, ha⟩ := v.valuationSubring.valuation_surjective (g : v.valuationSubring.ValueGroup)
+  obtain ⟨b, hb⟩ := v.valuationSubring.valuation_surjective (h : v.valuationSubring.ValueGroup)
+  have hb1 : v 1 < v b := by
+    rw [he.lt_iff_lt, map_one, hb, ← Units.val_one, Units.val_lt_val]
+    exact hh
+  rw [map_one] at hb1
+  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (v a) hb1
+  have hle : v a ≤ v (b ^ n) := by
+    rw [map_pow]
+    exact hn.le
+  rw [he.le_iff_le, map_pow, ha, hb, ← Units.val_pow_eq_pow_val, Units.val_le_val] at hle
+  exact ⟨n, hle⟩
+
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] [Valued Ω ℝ≥0] [IsAlgClosed Ω]
   [CompleteSpace Ω] [(Valued.v : Valuation Ω ℝ≥0).IsNontrivial] [IsAlgClosed k]
   {p : ℕ} [hp : Fact p.Prime] [CharP k p] {m : ℕ}
 
-/-- **HR for a finite extension of `F_n`** (Volume 9, Proposition 7.4.18 of the handbook, which is Proposition 6.9.8). Assume the theorem of Knaf and Kuhlmann `KnafKuhlmannTrivialBase`. Let the valuation be trivial on `k` with the residue field `k`, let `x ∈ Ω^m` be nonzero with free values, `m ≥ 1`, and let `u_i ^ p ^ n = x_i`. Let `F_n` be finitely generated over `k`, with `u ∈ F_n`, with `(u, t)` algebraically independent over `k` and `F_n` separable over `k(u, t)`. Let `B ⊆ F_n` contain `x` and `t`. Let `K̂_n` be the closure of `K_n = k(u)`, let `l = K̂_n(b)` with `b` separable over `K̂_n`, and let `ρ ≤ v (T - c)` for each `c` algebraic over `l`, with `0 < ρ`. Let `F̂_n` be the closure of `l(T)`, and let `T` lie in the closure of `B`. Then there are `T' ∈ B` with `v (T' - T) < ρ`, a field `F'` finite over `F_n` with `F' ⊆ h(F_n)`, and `y ∈ F'^m`, algebraically independent over `k`, nonzero with free values, such that `k(y, T') ⊆ F' ⊆ h(k(y, T')) = h(F_n)`. -/
-theorem exists_finite_extension_hr (hKK : KnafKuhlmannTrivialBase.{u}) (hm : 0 < m)
+/-- **HR for a finite extension of `F_n`, from the form in rank one of the theorem of Knaf and Kuhlmann** (Volume 9, Proposition 7.4.18 of the handbook, which is Proposition 6.9.8). This is `exists_finite_extension_hr` with `KnafKuhlmannTrivialBaseRankOne` in place of `KnafKuhlmannTrivialBase`. The valuation has values in `ℝ≥0`, so its value group is archimedean (`mulArchimedean_valuationSubring`), and Lemma 7.4.17 needs the theorem of Knaf and Kuhlmann only in this case. -/
+theorem exists_finite_extension_hr_rankOne (hKK : KnafKuhlmannTrivialBaseRankOne.{u}) (hm : 0 < m)
     (hk : ∀ c : k, c ≠ 0 →
       (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (algebraMap k Ω c) = 1)
     (hres : ∀ a ∈ (Valued.v : Valuation Ω ℝ≥0).valuationSubring, ∃ c : k,
@@ -254,9 +274,10 @@ theorem exists_finite_extension_hr (hKK : KnafKuhlmannTrivialBase.{u}) (hm : 0 <
   -- Step 7: the generators `y`.
   have : FiniteDimensional (adjoin k (Set.range u)) (adjoin (adjoin k (Set.range u)) {β}) :=
     adjoin.finiteDimensional hβKn.isIntegral
+  have := mulArchimedean_valuationSubring v
   obtain ⟨y, hyl, hyind, hy0, hyf, hyh⟩ :=
-    T3AbhyankarSubfield.exists_free_basis_henselization hKK v.valuationSubring hk hres hx0 hx
-      hp.out.ne_zero n hu (adjoin (adjoin k (Set.range u)) {β})
+    T3AbhyankarSubfield.exists_free_basis_henselization_rankOne hKK v.valuationSubring hk hres
+      hx0 hx hp.out.ne_zero n hu (adjoin (adjoin k (Set.range u)) {β})
   have hl₀ : (adjoin (adjoin k (Set.range u)) {β}).restrictScalars k =
       adjoin k (Set.range u ∪ {β}) := adjoin_adjoin_left _ _ _
   have hyM : ∀ i, y i ∈ M := fun i => by
@@ -297,6 +318,34 @@ theorem exists_finite_extension_hr (hKK : KnafKuhlmannTrivialBase.{u}) (hm : 0 <
   · rw [← hM']
     exact hM'M.trans hhM.le
   · rw [← hhM, ← hhM'M, hhM']
+
+/-- **HR for a finite extension of `F_n`** (Volume 9, Proposition 7.4.18 of the handbook, which is Proposition 6.9.8). Assume the theorem of Knaf and Kuhlmann `KnafKuhlmannTrivialBase`. Let the valuation be trivial on `k` with the residue field `k`, let `x ∈ Ω^m` be nonzero with free values, `m ≥ 1`, and let `u_i ^ p ^ n = x_i`. Let `F_n` be finitely generated over `k`, with `u ∈ F_n`, with `(u, t)` algebraically independent over `k` and `F_n` separable over `k(u, t)`. Let `B ⊆ F_n` contain `x` and `t`. Let `K̂_n` be the closure of `K_n = k(u)`, let `l = K̂_n(b)` with `b` separable over `K̂_n`, and let `ρ ≤ v (T - c)` for each `c` algebraic over `l`, with `0 < ρ`. Let `F̂_n` be the closure of `l(T)`, and let `T` lie in the closure of `B`. Then there are `T' ∈ B` with `v (T' - T) < ρ`, a field `F'` finite over `F_n` with `F' ⊆ h(F_n)`, and `y ∈ F'^m`, algebraically independent over `k`, nonzero with free values, such that `k(y, T') ⊆ F' ⊆ h(k(y, T')) = h(F_n)`. -/
+theorem exists_finite_extension_hr (hKK : KnafKuhlmannTrivialBase.{u}) (hm : 0 < m)
+    (hk : ∀ c : k, c ≠ 0 →
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ (Valued.v : Valuation Ω ℝ≥0).valuationSubring, ∃ c : k,
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a - algebraMap k Ω c) < 1)
+    {x u : Fin m → Ω} (hx0 : ∀ i, x i ≠ 0)
+    (hx : HasFreeValues (Valued.v : Valuation Ω ℝ≥0).valuationSubring x) (n : ℕ)
+    (hu : ∀ i, u i ^ p ^ n = x i) {Fn B : IntermediateField k Ω} (hfg : Fn.FG)
+    (huF : ∀ i, u i ∈ Fn) {t : Ω} (hind : AlgebraicIndependent k (pairFamily u t))
+    (hsep : ∀ z ∈ Fn, IsSeparable (adjoin k (insert t (Set.range u))) z) (hBF : B ≤ Fn)
+    (hxB : ∀ i, x i ∈ B) (htB : t ∈ B) {Kc l : Subfield Ω}
+    (hKc : (Kc : Set Ω) = closure (adjoin k (Set.range u) : Set Ω)) {b : Ω}
+    (hb : IsSeparable Kc b) (hl : (l : Set Ω) = (Kc⟮b⟯ : Set Ω)) {T : Ω} {ρ : ℝ≥0}
+    (hρ0 : 0 < ρ) (hρ : ∀ c : Ω, IsAlgebraic l c → ρ ≤ Valued.v (T - c))
+    (hlT : closure (l⟮T⟯ : Set Ω) = closure (Fn : Set Ω)) (hTB : T ∈ closure (B : Set Ω)) :
+    ∃ T' ∈ B, Valued.v (T' - T) < ρ ∧ ∃ F' : IntermediateField Fn Ω, FiniteDimensional Fn F' ∧
+      F'.restrictScalars k ≤ henselization (Valued.v : Valuation Ω ℝ≥0) Fn ∧
+      ∃ y : Fin m → Ω, (∀ i, y i ∈ F') ∧ AlgebraicIndependent k y ∧ (∀ i, y i ≠ 0) ∧
+        HasFreeValues (Valued.v : Valuation Ω ℝ≥0).valuationSubring y ∧
+        adjoin k (insert T' (Set.range y)) ≤ F'.restrictScalars k ∧
+        F'.restrictScalars k ≤
+          henselization (Valued.v : Valuation Ω ℝ≥0) (adjoin k (insert T' (Set.range y))) ∧
+        henselization (Valued.v : Valuation Ω ℝ≥0) (adjoin k (insert T' (Set.range y))) =
+          henselization (Valued.v : Valuation Ω ℝ≥0) Fn :=
+  exists_finite_extension_hr_rankOne hKK.rankOne hm hk hres hx0 hx n hu hfg huF hind hsep hBF hxB
+    htB hKc hb hl hρ0 hρ hlT hTB
 
 end T3FiniteExtensionHR
 

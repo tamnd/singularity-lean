@@ -23,6 +23,7 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 * `Singularity.T3HRLargeProof.hrLargeOfStep_of_temkinOver`: the named statement `HRLargeOfStep p r` from `TemkinSplitDiscOver p` and `KnafKuhlmannTrivialBase`.
 * `Singularity.T3HRLargeProof.hrLargeOfStep_holds`: the same statement from `TemkinSplitDisc p` and `KnafKuhlmannTrivialBase`, through `temkinSplitDiscOver_of_temkinSplitDisc`. This is the form of box B7c.
 * `Singularity.T3HRLargeProof.hrLargeOfStep_of_abhyankarDefectless`: the same statement from `TemkinSplitDiscOver p` and `AbhyankarDefectless`.
+* `Singularity.T3HRLargeProof.hrLargeOfStep_of_temkinOver_rankOne`: the same statement from `TemkinSplitDiscOver p` and the form in rank one `KnafKuhlmannTrivialBaseRankOne` of the theorem of Knaf and Kuhlmann. `T3RankOneDefectless.lean` proves this form, so `HRLargeOfStep p r` needs only `TemkinSplitDiscOver p`.
 
 ## The proof
 
@@ -218,11 +219,9 @@ variable {Ω : Type u} [Field Ω] [Valued Ω ℝ≥0] [CompleteSpace Ω] [IsAlgC
   [(Valued.v : Valuation Ω ℝ≥0).IsNontrivial] {p : ℕ} [hp : Fact p.Prime] [CharP Ω p]
   {k : Subfield Ω} [IsAlgClosed k] {m : ℕ} {K : Type*} [Field K] [CharP K p]
 
-/-- **Theorem 7.4.27, part 4, in a complete field** (Volume 9 of the handbook, which is Theorem 6.11.10, part 4, with Theorem 7.4.19). Assume the corrected theorem of Temkin (`TemkinSplitDiscOver`), the theorem of Knaf and Kuhlmann and (UP`_m`) with `m > 0`. Let the values of `k` be `1`, let `k` be the residue field of `Ω`, and let no `m + 1` nonzero elements of `Ω` have free values. Let `φ : K → Ω` be a map of fields, and let its image `F` contain `k` and be finitely generated over `k`, with `[F̂ : F̂^p] = p ^ (m + 1)`. Let `(z, t)` with `z ∈ K ^ m` generate `K` over `K^p`, with `[K : K^p] = p ^ (m + 1)`, nonzero `z_i`, free values of `φ (z_i)` and the conditions of Theorem 7.4.19 on `(φ (z), φ (t))`. Then the closure of `F` has a rational coordinate system.
-
-Theorem 7.4.19 gives HR(`E_n`) for some `n`, so the closure of `φ (E_n)` has a rational coordinate system. `exists_isDenseCoordinates_descent` carries it down to `E_0 = K`. -/
-theorem exists_isDenseCoordinates_of_temkin (hT : TemkinSplitDiscOver.{u} p)
-    (hKK : KnafKuhlmannTrivialBase.{u}) (hUP : StepByPthRootProblem.{u} p m) (hm : 0 < m)
+/-- **Theorem 7.4.27, part 4, in a complete field, from the form in rank one of the theorem of Knaf and Kuhlmann** (Volume 9 of the handbook, which is Theorem 6.11.10, part 4, with Theorem 7.4.19). This is `exists_isDenseCoordinates_of_temkin` with `KnafKuhlmannTrivialBaseRankOne` in place of `KnafKuhlmannTrivialBase`. The valuation of `Ω` has values in `ℝ≥0`, so the form in rank one is sufficient. -/
+theorem exists_isDenseCoordinates_of_temkin_rankOne (hT : TemkinSplitDiscOver.{u} p)
+    (hKK : KnafKuhlmannTrivialBaseRankOne.{u}) (hUP : StepByPthRootProblem.{u} p m) (hm : 0 < m)
     (hk : ∀ c : k, c ≠ 0 → Valued.v (c : Ω) = 1)
     (hres : ∀ a : Ω, Valued.v a = 1 → ∃ c : k, Valued.v (a - c) < 1)
     (hrank : ∀ e : Fin (m + 1) → Ω, (∀ i, e i ≠ 0) →
@@ -262,8 +261,8 @@ theorem exists_isDenseCoordinates_of_temkin (hT : TemkinSplitDiscOver.{u} p)
       exact (Valuation.isEquiv_iff_val_lt_one.mp hequiv).mp hlt
     · obtain ⟨c, hc⟩ := hres a heq
       exact ⟨c, (Valuation.isEquiv_iff_val_lt_one.mp hequiv).mp hc⟩
-  obtain ⟨n₀, hn₀⟩ := T3RankOneDim.hrWith_fieldFn_of_temkinOver hT hKK hm hkS hresS hFfg hxF hx0 hfree
-    (hmemF t) hind hsep htor hd
+  obtain ⟨n₀, hn₀⟩ := T3RankOneDim.hrWith_fieldFn_of_temkinOver_rankOne hT hKK hm hkS hresS hFfg hxF hx0
+    hfree (hmemF t) hind hsep htor hd
   have hroot : ∀ j : ℕ, ∀ i, ((iterateFrobeniusEquiv Ω p j).symm (x i)) ^ p ^ j = x i :=
     fun j i => by rw [← T3FrobeniusLink.frobeniusEquiv_apply, RingEquiv.apply_symm_apply]
   have hEn : ∀ j, fieldEn p F x j = (towerField p z j).map φ :=
@@ -322,6 +321,30 @@ theorem exists_isDenseCoordinates_of_temkin (hT : TemkinSplitDiscOver.{u} p)
           (hequiv.eq_one_iff_eq_one.1 h)⟩
     exact henselization_le_closureField hLv h1
 
+/-- **Theorem 7.4.27, part 4, in a complete field** (Volume 9 of the handbook, which is Theorem 6.11.10, part 4, with Theorem 7.4.19). Assume the corrected theorem of Temkin (`TemkinSplitDiscOver`), the theorem of Knaf and Kuhlmann and (UP`_m`) with `m > 0`. Let the values of `k` be `1`, let `k` be the residue field of `Ω`, and let no `m + 1` nonzero elements of `Ω` have free values. Let `φ : K → Ω` be a map of fields, and let its image `F` contain `k` and be finitely generated over `k`, with `[F̂ : F̂^p] = p ^ (m + 1)`. Let `(z, t)` with `z ∈ K ^ m` generate `K` over `K^p`, with `[K : K^p] = p ^ (m + 1)`, nonzero `z_i`, free values of `φ (z_i)` and the conditions of Theorem 7.4.19 on `(φ (z), φ (t))`. Then the closure of `F` has a rational coordinate system.
+
+Theorem 7.4.19 gives HR(`E_n`) for some `n`, so the closure of `φ (E_n)` has a rational coordinate system. `exists_isDenseCoordinates_descent` carries it down to `E_0 = K`. -/
+theorem exists_isDenseCoordinates_of_temkin (hT : TemkinSplitDiscOver.{u} p)
+    (hKK : KnafKuhlmannTrivialBase.{u}) (hUP : StepByPthRootProblem.{u} p m) (hm : 0 < m)
+    (hk : ∀ c : k, c ≠ 0 → Valued.v (c : Ω) = 1)
+    (hres : ∀ a : Ω, Valued.v a = 1 → ∃ c : k, Valued.v (a - c) < 1)
+    (hrank : ∀ e : Fin (m + 1) → Ω, (∀ i, e i ≠ 0) →
+      ∃ a : Fin (m + 1) → ℤ, a ≠ 0 ∧ ∏ i, Valued.v (e i) ^ a i = 1)
+    (φ : K →+* Ω) {F : IntermediateField k Ω} (hF : F.toSubfield = φ.fieldRange) (hFfg : F.FG)
+    {z : Fin m → K} {t : K}
+    (hgen : Subfield.closure ((pthPowers K p : Set K) ∪ insert t (Set.range z)) = ⊤)
+    (hK : pDegree K p = p ^ (m + 1)) (hz0 : ∀ i, z i ≠ 0)
+    (hfree : HasFreeValues (Valued.v : Valuation Ω ℝ≥0).valuationSubring fun i => φ (z i))
+    (hind : AlgebraicIndependent k (pairFamily (fun i => φ (z i)) (φ t)))
+    (hsep : ∀ a ∈ F, IsSeparable (adjoin k (insert (φ t) (Set.range fun i => φ (z i)))) a)
+    (htor : ∀ a ∈ F, a ≠ 0 → ∃ N : ℕ, 0 < N ∧ ∃ b ∈ genField k (fun i => φ (z i)),
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a ^ N) =
+        (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation b)
+    (hd : pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) :
+    ∃ ζ : Fin (m + 1) → Ω, IsDenseCoordinates k φ.fieldRange.topologicalClosure ζ :=
+  exists_isDenseCoordinates_of_temkin_rankOne hT hKK.rankOne hUP hm hk hres hrank φ hF hFfg hgen hK hz0
+    hfree hind hsep htor hd
+
 end Complete
 
 /-! ### HR(`K`) in the case `d = r + 1` -/
@@ -335,9 +358,9 @@ variable {p r : ℕ} [hp : Fact p.Prime] {k K Ω : Type u} [Field k] [IsAlgClose
   [Algebra k Ω] [IsScalarTower k K Ω] {V : ValuationSubring K} [Algebra k V]
   [IsScalarTower k V K] {W : ValuationSubring Ω}
 
-/-- **HR in the case `d = r + 1`** (Volume 9, Theorem 7.4.27, part 4, of the handbook, which is Theorem 6.11.10, part 4, with Theorem 7.4.19 and Lemma 7.2.3). Assume the corrected theorem of Temkin (`TemkinSplitDiscOver`), the theorem of Knaf and Kuhlmann and (UP`_r`) with `r > 0`. In the setting of Target T3, let the `p`-degree of the completion of `K` be `p ^ (r + 1)`. Then HR(`K`) holds. The proof is in the module docstring. -/
-theorem hasRationalHenselianSubfield_of_isAnalyticCompletion (hT : TemkinSplitDiscOver.{u} p)
-    (hKK : KnafKuhlmannTrivialBase.{u}) (hUP : StepByPthRootProblem.{u} p r) (hr : 0 < r)
+/-- **HR in the case `d = r + 1`, from the form in rank one of the theorem of Knaf and Kuhlmann** (Volume 9, Theorem 7.4.27, part 4, of the handbook, which is Theorem 6.11.10, part 4, with Theorem 7.4.19 and Lemma 7.2.3). This is `hasRationalHenselianSubfield_of_isAnalyticCompletion` with `KnafKuhlmannTrivialBaseRankOne` in place of `KnafKuhlmannTrivialBase`. The proof uses the theorem of Knaf and Kuhlmann only at a valuation with values in `ℝ≥0`. -/
+theorem hasRationalHenselianSubfield_of_isAnalyticCompletion_rankOne (hT : TemkinSplitDiscOver.{u} p)
+    (hKK : KnafKuhlmannTrivialBaseRankOne.{u}) (hUP : StepByPthRootProblem.{u} p r) (hr : 0 < r)
     (hS : IsT2Setting r k K Ω V W) (hL : IsAnalyticCompletion p r V) :
     HasRationalHenselianSubfield r k K V W := by
   classical
@@ -570,8 +593,8 @@ theorem hasRationalHenselianSubfield_of_isAnalyticCompletion (hT : TemkinSplitDi
       refine Finset.prod_congr rfl fun i _ => ?_
       rw [map_zpow₀, zpow_mul, zpow_natCast, hz' i]
   -- Step 7: Theorem 7.4.27, part 4, in `Ω'`.
-  obtain ⟨ζ, hζ⟩ := exists_isDenseCoordinates_of_temkin hT hKK hUP hr hk' hres' hrank φ hF hFfg
-    hgen hm hz0 hfree hind hsep htor hdC
+  obtain ⟨ζ, hζ⟩ := exists_isDenseCoordinates_of_temkin_rankOne hT hKK hUP hr hk' hres' hrank φ hF
+    hFfg hgen hm hz0 hfree hind hsep htor hdC
   -- Step 8: the closure `C` of `K` in `Ω'` and Corollary 7.4.7.
   set C := φ.fieldRange.topologicalClosure with hCdef
   have hφC : ∀ y, φ y ∈ C := fun y =>
@@ -631,6 +654,13 @@ theorem hasRationalHenselianSubfield_of_isAnalyticCompletion (hT : TemkinSplitDi
   obtain ⟨d', hd'', rfl⟩ := hd'
   exact ⟨d', hd'', hlt⟩
 
+/-- **HR in the case `d = r + 1`** (Volume 9, Theorem 7.4.27, part 4, of the handbook, which is Theorem 6.11.10, part 4, with Theorem 7.4.19 and Lemma 7.2.3). Assume the corrected theorem of Temkin (`TemkinSplitDiscOver`), the theorem of Knaf and Kuhlmann and (UP`_r`) with `r > 0`. In the setting of Target T3, let the `p`-degree of the completion of `K` be `p ^ (r + 1)`. Then HR(`K`) holds. The proof is in the module docstring. -/
+theorem hasRationalHenselianSubfield_of_isAnalyticCompletion (hT : TemkinSplitDiscOver.{u} p)
+    (hKK : KnafKuhlmannTrivialBase.{u}) (hUP : StepByPthRootProblem.{u} p r) (hr : 0 < r)
+    (hS : IsT2Setting r k K Ω V W) (hL : IsAnalyticCompletion p r V) :
+    HasRationalHenselianSubfield r k K V W :=
+  hasRationalHenselianSubfield_of_isAnalyticCompletion_rankOne hT hKK.rankOne hUP hr hS hL
+
 end HR
 
 /-! ### The named statement `HRLargeOfStep` -/
@@ -643,6 +673,15 @@ theorem hrLargeOfStep_of_temkinOver {p r : ℕ} (hT : TemkinSplitDiscOver.{u} p)
   rcases Nat.eq_zero_or_pos r with rfl | hr
   · exact (hwild ⟨Fin.elim0, fun c h _ i => i.elim0⟩).elim
   · exact hasRationalHenselianSubfield_of_isAnalyticCompletion hT hKK hUP hr hS hL
+
+/-- **The named statement `HRLargeOfStep` from the form in rank one of the theorem of Knaf and Kuhlmann** (Volume 9, Theorem 7.4.27, part 4, of the handbook, with Theorem 7.4.19). This is `hrLargeOfStep_of_temkinOver` with `KnafKuhlmannTrivialBaseRankOne` in place of `KnafKuhlmannTrivialBase`. The theorem `Singularity.T3RankOneDefectless.hrLargeOfStep_of_temkinOver_holds` removes this hypothesis. -/
+theorem hrLargeOfStep_of_temkinOver_rankOne {p r : ℕ} (hT : TemkinSplitDiscOver.{u} p)
+    (hKK : KnafKuhlmannTrivialBaseRankOne.{u}) : HRLargeOfStep.{u} p r := by
+  intro hUP k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS hwild hL
+  have : Fact p.Prime := ⟨prime_of_wild k V hS.data.rationalRank_eq hwild⟩
+  rcases Nat.eq_zero_or_pos r with rfl | hr
+  · exact (hwild ⟨Fin.elim0, fun c h _ i => i.elim0⟩).elim
+  · exact hasRationalHenselianSubfield_of_isAnalyticCompletion_rankOne hT hKK hUP hr hS hL
 
 /-- **The named statement `HRLargeOfStep` in the form of box B7c** (Volume 9, Theorem 7.4.27, part 4, of the handbook). The statement `TemkinSplitDisc p` and the theorem of Knaf and Kuhlmann give `Singularity.T3Assembly.HRLargeOfStep p r`. `T3QuotedInputs.temkinSplitDiscOver_of_temkinSplitDisc` gives the corrected statement `TemkinSplitDiscOver p`. The statement `TemkinSplitDisc` is false as stated, so use `hrLargeOfStep_of_temkinOver`. -/
 theorem hrLargeOfStep_holds {p r : ℕ} (hT : TemkinSplitDisc.{u} p)
