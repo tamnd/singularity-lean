@@ -290,7 +290,8 @@ theorem isHRFamily_of_forall_mem [Algebra.EssFiniteType k F] {m : ℕ}
   exact exists_finite_forall_mem_henselizationOver Valued.v hkΩ ht hpb a hgen hC
 
 /-- **`F ⊆ C_x` for a good family** (Volume 9 of the handbook, the first part of the proof of Theorem 7.3.12, which is Theorem 6.8.3). Let `(F, ν)` be in the Setting, and let `x ∈ F^m` have values that are linearly independent over `ℚ`, such that `x_1, ..., x_d` is a `p`-basis of `F̂`. Then `F ⊆ C_x`, the closure of the algebraic closure of `k(x)` in `Ω`. The proof applies Proposition 7.3.7 in `Ω`. -/
-theorem forall_mem_fieldClosure_of_good_family {m d : ℕ} (hdm : d ≤ m)
+theorem forall_mem_fieldClosure_of_good_family [DecidableEq (UniformSpace.Completion F)] {m d : ℕ}
+    (hdm : d ≤ m)
     (hv : ∀ y : F, Valued.v (algebraMap F Ω y) = Valued.v y)
     (hk : ∀ c : k, c ≠ 0 → Valued.v (algebraMap k F c) = 1)
     (hfg : ∃ T : Finset F, IntermediateField.adjoin k (T : Set F) = ⊤)
@@ -378,6 +379,7 @@ theorem exists_good_x {m d : ℕ} (hv : ∀ y : F, Valued.v (algebraMap F Ω y) 
       ∀ y : F, algebraMap F Ω y ∈ fieldClosure (Valued.v : Valuation Ω ℝ≥0)
         (algebraicClosure (imageField (Ω := Ω)
           (IntermediateField.adjoin k ((Finset.univ.image x : Finset F) : Set F))) Ω) := by
+  classical
   obtain ⟨x, t, hli, hinj, ht, hpb, hpbN⟩ := exists_good_family hm hd hdm hrk
   exact ⟨x, t, hli, hinj, ht, hpb, forall_mem_fieldClosure_of_good_family hdm hv hk hfg htrdeg
     hrank hΩval hΩres hli hpbN⟩
