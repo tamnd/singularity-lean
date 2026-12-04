@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove file L10 of the plan for box E9n of Target T8 (issue #686), the theorem of Nagata for models of Zariski, in `Singularity/Valuation/T8NagataGlue.lean`: Corollary 2.5 (the lemma of Chow) and Proposition 2.8 (the gluing) of Vojta (arXiv 0706.1907). `Singularity.T8Nagata.exists_lift_admissible` lifts a tower of blowups of $X_2$ to a model $X_1'$ that quasi-dominates $X_2$: the lift has, at each common center, the local ring of the compositum of the charts of $X_1'$ and of the tower. Each step pulls the ideal back to the join and extends it with Lemma 1.2 (`exists_lift_step`). `exists_complete_chart_quasiDominates` gives, for a chart $A$ of a model $X$, a complete model with the open submodel $\operatorname{Spec} A$ that quasi-dominates $X$, from the theorem of Deligne applied to the projective closure of $\operatorname{Spec} A$. `exists_glue_two` glues two models with a common open submodel up to blowups, and `exists_glue` does the same for a finite family.
+
 ## 0.9.8 - 2026-12-04
 
 ### Added

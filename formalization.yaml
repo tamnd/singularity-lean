@@ -23517,3 +23517,31 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box E4. K6 at p gives the gluing core C2 at p.'
+    - name: Singularity.T8Nagata.centerLocalRing_sup_eq_of_centerLocalRing_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L10 (Vojta, arXiv 0706.1907). If two charts have the same local ring at the center of V, then their composita with a subalgebra P have the same local ring there.'
+    - name: Singularity.T8Nagata.centerLocalRing_sup_projectiveChart_eq_of_spanAt_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L10 (Vojta, arXiv 0706.1907). Two finite sets that generate the same ideal at the center of V give blowup charts with the same local ring there.'
+    - name: Singularity.T8Nagata.exists_lift_step
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L10 (Vojta, arXiv 0706.1907). One step of the lift of a tower of blowups along a quasi-domination, with Vojta, Lemma 1.2.'
+    - name: Singularity.T8Nagata.exists_lift_admissible
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L10 (Vojta, arXiv 0706.1907). The lift of a tower of blowups of X₂ to a model that quasi-dominates X₂: the lift has the local rings of the composita of the charts.'
+    - name: Singularity.T8Nagata.exists_complete_chart_quasiDominates
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L10 (Vojta, arXiv 0706.1907). Vojta, Corollary 2.5 (the lemma of Chow): for a chart A of a model X, a complete model with the open submodel Spec A quasi-dominates X.'
+    - name: Singularity.T8Nagata.exists_glue_two
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L10 (Vojta, arXiv 0706.1907). Vojta, Proposition 2.8: two models M₁ and M₂ with a common open submodel X glue, up to blowups, to a model with the open submodel X and with the centers of M₁ and M₂.'
+    - name: Singularity.T8Nagata.exists_glue
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L10 (Vojta, arXiv 0706.1907). Vojta, Proposition 2.8, for a finite family of models with a common open submodel X.'
