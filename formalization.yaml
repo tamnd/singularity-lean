@@ -16422,6 +16422,38 @@ status:
       kind: theorem
       status: proved
       note: "Research notes A11, link L1, from the data of Part I of Theorem A11.1 (NonFGStepDownAbsStatement), for box D12 of Target T3."
+    - name: Singularity.T3CoordinateStep.coord
+      kind: definition
+      status: proved
+      note: "The coordinate zeta_i as an element of K_0 = k(zeta)."
+    - name: Singularity.T3CoordinateStep.adjoin_range_coord
+      kind: theorem
+      status: proved
+      note: "The coordinates zeta_0, ..., zeta_m generate K_0 = k(zeta) over k."
+    - name: Singularity.T3CoordinateStep.isPBasis_coord
+      kind: theorem
+      status: proved
+      note: "Volume 1, Proposition 6.2.5 of the handbook: the coordinates are a p-basis of the purely transcendental field K_0 = k(zeta)."
+    - name: Singularity.T3CoordinateStep.injective_of_linearIndependent_pmon
+      kind: theorem
+      status: proved
+      note: "The entries of a p-independent family are distinct."
+    - name: Singularity.T3CoordinateStep.valueGroup_rfValuation_eq_top
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.10 of the handbook: if K = k(x, w), then the value group of nu = rfValuation k V x w is the full value group of V."
+    - name: Singularity.T3CoordinateStep.fg_valueGroup_of_fg_units
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.45.5, part 2, of the handbook: a dense subfield with a finitely generated value group gives a finitely generated value group of G."
+    - name: Singularity.T3CoordinateStep.stepCoord
+      kind: definition
+      status: proved
+      note: "The elements w_i with i != j of link L1 as a family of K_0 = k(zeta)."
+    - name: Singularity.T3CoordinateStep.hasRationalHenselianSubfield_stepFieldOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4 in Setting RF with Lemma 7.4.10, part 1, of the handbook, research note A11, links L2 to L8: for a rational coordinate system zeta of G with a value group that is not finitely generated and the p-basis w of link L1, the step field E_0 = k K_0^p(w_i : i != j) of K_0 = k(zeta) has HR. Named hypothesis LimitStepFactsRF of Lemma 7.5.21 (allowed by issue #673)."
     - name: Singularity.MonomialFiniteExtAlgMax.isAlgebraic_adjoin_of_isAlgebraic
       kind: theorem
       status: proved
