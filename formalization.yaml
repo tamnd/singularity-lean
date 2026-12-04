@@ -16362,6 +16362,26 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook. The three statements are equivalent, with the named hypothesis KnafKuhlmannTrivialBase. PerturbationOfGenerators is discharged by T3PerturbGenerators.perturbationOfGenerators_holds."
+    - name: Singularity.T3RankOneDim.ringKrullDim_valuationSubring_eq_one
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.1 of the handbook, the Setting. The valuation ring of a valuation with values in the nonnegative reals that is not trivial has Krull dimension one. No named hypotheses."
+    - name: Singularity.T3RankOneDim.pDegree_genField_closure_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.2.14 (Proposition 6.8.11) of the handbook, without the hypothesis ringKrullDim W = 1. No named hypotheses."
+    - name: Singularity.T3RankOneDim.pDegree_closure_eq_of_isAnalyticBound
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.2.15 (Theorem 6.8.12) of the handbook, the first part, without the hypothesis ringKrullDim W = 1. No named hypotheses."
+    - name: Singularity.T3RankOneDim.hrWith_fieldFn_of_temkin
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1, without the hypotheses PerturbationOfGenerators and ringKrullDim W = 1. The named hypotheses are TemkinSplitDisc and KnafKuhlmannTrivialBase."
+    - name: Singularity.T3RankOneDim.hr_tfae
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook, without the hypotheses PerturbationOfGenerators and ringKrullDim W = 1. The named hypothesis is KnafKuhlmannTrivialBase."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved

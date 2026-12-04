@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove that a valuation with values in `ℝ≥0` that is not trivial has a valuation ring of dimension one, and state Proposition 7.2.14, Theorem 7.2.15 (the first part), Theorem 7.4.19 (the case `d = m + 1`) and Proposition 7.4.25 of Volume 9 of the handbook without the hypothesis `ringKrullDim W = 1`, for boxes B3 and B8 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3RankOneDim.lean`. `Singularity.T3RankOneDim.ringKrullDim_valuationSubring_eq_one` gives `ringKrullDim W = 1`.
+
 ## 0.9.12 - 2026-12-04
 
 ### Added
