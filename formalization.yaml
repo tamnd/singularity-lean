@@ -14562,6 +14562,26 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.3.12 (Theorem 6.8.3) of the handbook, the case d <= m. In the Setting with [F^ : F^^p] = p ^ d and d <= m, there is x with values linearly independent over Q, a p-basis (x, t) of F, F in C_x, and x gives the coordinates of HR(F)."
+    - name: Singularity.T3NoInseparableDefect.card_le_rank_of_isIndependentModP
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.55.6, part 1, of the handbook. If G has no torsion and g_1, ..., g_r are independent modulo p, then r <= rank G."
+    - name: Singularity.T3NoInseparableDefect.linearIndependent_logValue_of_isIndependentModP
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.55.6, part 1, of the handbook, for the value group of F. If the values of y_1, ..., y_r are independent modulo p, then their additive values are linearly independent over Q."
+    - name: Singularity.T3NoInseparableDefect.card_le_of_isIndependentModP
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.55.6, part 1, of the handbook, the bound s <= m. If no m + 1 values of F are linearly independent over Q, then each family of values that is independent modulo p has at most m elements."
+    - name: Singularity.T3NoInseparableDefect.noInseparableDefect
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.3.13 (Theorem 6.6.7) of the handbook. In the Setting with d = s, there is x as in Theorem 7.3.12 with x_i = y_i w_i^p for i <= d, where the classes of the values of y are a basis of the value group modulo p, F is in C_x, and x gives the coordinates of HR(F)."
+    - name: Singularity.T3NoInseparableDefect.perfectCompletion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.3.13 (Theorem 6.6.7) of the handbook, the last claim. If the completion of F is perfect, then s = d = 0 and HR(F) holds."
     - name: Singularity.T3IndexChain.relfinrank_closure_insert_eq
       kind: theorem
       status: proved
