@@ -14046,6 +14046,82 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.40, part 1, with K'' = K_0, of the handbook. In the data of Target T5 with m = 1 and K_0 in L_0, there is no affine tower in F^h with coefficients and constants in K_0 and constants of value at most 1.'
+    - name: Singularity.T5Isoclinic.HasNoBestApprox.sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, proof of part 1, of the handbook. If s has no best approximation in L and d is in L, then s - d has no best approximation in L.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicMove.sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, part 1, of the handbook. If there is an isoclinic additive move from s to s'' over L with the polynomial A and d is in L, then there is a move from s - A(d) to s'' - d over L with the same polynomial and slope.'
+    - name: Singularity.T5AffineTower.shiftConst
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, part 1, of the handbook. The constant c''_n = c_n + A_n(d_(n+1)) - d_n of the shift of an affine tower by d, with the index of the Lean tower.'
+    - name: Singularity.T5AffineTower.shiftConst_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, part 1, of the handbook. If c_n, the coefficients of A_n, d_n and d_(n+1) lie in M, then the constant of the shift lies in M.'
+    - name: Singularity.T5AffineTower.image_valuation_sub_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, part 1, of the handbook. For d in M, the values v(z - d - y) with y in M are the values v(z - y) with y in M. So a shift does not change the distance to M.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, part 1, of the handbook. If s is an affine tower and d_(n+1) is in L_n for each n, then n -> s_n - d_n is an affine tower with the same fields, polynomials and slopes, and with the constants shiftConst.'
+    - name: Singularity.T5AffineTower.sub_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, part 1, of the handbook. If z is in F^h and d is in K_0, then z - d is in F^h.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.hasNoBestApprox_baseField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, proof, of the handbook. In the data of Target T5, for an affine tower in F^h with K_0 in L_n, the generator s_(n+1) has no best approximation in K_0.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.exists_valuation_sub_lt_one_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, proof of part 2, of the handbook. For an affine tower with K_0 in each L_n and coefficients and constants in K_0, a positive distance of s_N from K_0 gives a positive distance of s_n from K_0 for each n at most N.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.valuation_sub_le_one_of_shiftConst
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, proof of part 2, and part 3, of the handbook. In the data of Target T5, if the shift by d_n in K_0 has constants of value at most 1 from the index n_1 on, then v(s_n - d_n) is at most 1 for each n at least n_1.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.valuation_shiftConst_le_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, proof of part 2, (e) gives (a), of the handbook. If d_n in K_0 has v(s_n - d_n) at most 1 for each n, then the shift by d has constants of value at most 1.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.tfae
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, part 2, of the handbook. In the data of Target T5, for an affine tower in F^h with K_0 in each L_n and coefficients and constants in K_0, the conditions (a) to (e) on shifts with constants of value at most 1 and on positive distances to K_0 are equivalent.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.exists_valuation_sub_le_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.38, proof of part 2, of the handbook. For an affine tower with K_0 in each L_n and coefficients and constants in K_0, and b < 1, a bound v(s_(n+j) - y) at most b with y in K_0 gives y'' in K_0 with v(s_n - y'') at most b^(j+1).'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.exists_forall_lt_valuation_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.38, part 2, and Proposition 9.5.41, part 3, of the handbook. In the data of Target T5, for an affine tower with K_0 in each L_n and coefficients and constants in K_0, for each b < 1 there is N with b < v(s_n - y) for each n at least N and each y in K_0.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.exists_lt_valuation_coeff_or_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.39, part 3, of the handbook. In the data of Target T5, for an affine tower in F^h with K_0 in L_0 and coefficients and constants in K_0, and for rho_n in k, each b < 1 has a coefficient or a difference c_n - rho_n with a value above b.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.exists_residue_const
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.39, part 3, of the handbook. In the data of Target T5, for an affine tower in F^h with K_0 in L_0, coefficients and constants in K_0 and constants of value at most 1, there are residues rho_n in k of c_n, the coefficients have values less than 1, and the infimum of the additive values of the coefficients and of the differences c_n - rho_n is 0.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.slope_lt_one_of_shiftConst
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, part 3, of the handbook. In the data of Target T5, if the shift by d_n in K_0 has constants of value at most 1, then each slope is less than 1.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.exists_residue_shiftConst
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, part 3, of the handbook. In the data of Target T5, a shift with constants of value at most 1 satisfies Corollary 9.5.39, part 3.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.exists_one_lt_valuation_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, part 4, of the handbook. In the data of Target T5, if condition (c) fails, then there is n_0 at least 1 with 1 < v(s_n - y) for each n at least n_0 and each y in K_0, and each shift by elements of K_0 has infinitely many constants of value above 1.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved
