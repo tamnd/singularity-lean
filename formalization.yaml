@@ -16282,6 +16282,18 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.5.19, case (A), of the handbook: an infinite admissible sequence has a level n with C < d_n."
+    - name: Singularity.T3RFChartStep.hasFreeValues_comp_equiv
+      kind: theorem
+      status: proved
+      note: "Free values of a family stay free along a change of the indices."
+    - name: Singularity.T3RFChartStep.eq_of_basis
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.27 of the handbook: a basis of Z^(m+n) indexed by Fin f + Fin n has f = m, so the chart has m parameters."
+    - name: Singularity.T3RFChartStep.hasRationalHenselianSubfield_of_settingRF
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4 with Proposition 7.5.22 and Proposition 7.5.27 of the handbook, research note A11, links L2 to L9: in Setting RF with a value group that is not finitely generated, a step K/F of degree p with a derivation D' that kills F gives HR(F). Named hypothesis LimitStepFacts of Lemma 7.5.21 (allowed by issue #673)."
     - name: Singularity.MonomialFiniteExtAlgMax.isAlgebraic_adjoin_of_isAlgebraic
       kind: theorem
       status: proved
