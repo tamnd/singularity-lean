@@ -499,6 +499,7 @@ import Singularity.Valuation.T3HenselComplete
 import Singularity.Valuation.T3Krasner
 import Singularity.Valuation.T3MoveCoordinate
 import Singularity.Valuation.T3FiniteConstants
+import Singularity.Valuation.T3KrasnerStep
 import Singularity.Valuation.T3StepCriterion
 import Singularity.Valuation.T3GoodElementBall
 import Singularity.Valuation.T3StepFiniteGeneration

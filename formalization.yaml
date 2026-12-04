@@ -15698,6 +15698,38 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.18, Step 1 (Proposition 6.9.8, Step 1), of the handbook. If K^ is a closed subfield with a valuation that is not trivial, K_0 is dense in K^ and b is separable over K^, then there is beta, separable over K_0, with K^(beta) = K^(b), such that the closure of K_0(beta) is K^(b)."
+    - name: Singularity.T3KrasnerStep.mem_range_of_isApprox
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.45.11 of the handbook, the Krasner step over a henselian field. If the valuation ring of E is a henselian local ring and y is separable over E and approximated by E, then y lies in E."
+    - name: Singularity.T3KrasnerStep.mem_of_isHenselianIn_of_isApprox
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.45.11 of the handbook, for a henselian intermediate field H. If y is separable over a field E contained in H and approximated by H, then y lies in H."
+    - name: Singularity.T3KrasnerStep.mem_henselization_of_isApprox
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.45.11 of the handbook (the Krasner step), in the form for henselizations in Omega. If y is separable over F and approximated by F, then y lies in the henselization h(F) of F in Omega."
+    - name: Singularity.T3KrasnerStep.henselization_eq_self
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.1, part 0, of the handbook. A henselian field is its own henselization in Omega."
+    - name: Singularity.T3KrasnerStep.henselization_eq_of_le_of_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.1, part 2, of the handbook. If E_1 <= E_2 <= h(E_1), then h(E_2) = h(E_1)."
+    - name: Singularity.T3KrasnerStep.henselization_eq_of_isApprox
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.1, part 4, with Lemma 3.45.11, of the handbook. If E_1 <= E_2 and each element of E_2 is separable over E_1 and approximated by E_1, then h(E_2) = h(E_1)."
+    - name: Singularity.T3KrasnerStep.le_henselization_of_subset_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18, Step 2 (Proposition 6.9.8), with Lemma 3.45.11, of the handbook. If E <= F, each element of L is separable over E and L lies in the closure of F, then L lies in h(F)."
+    - name: Singularity.T3KrasnerStep.henselization_eq_of_subset_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18, Step 6 (Proposition 6.9.8), with Lemma 3.52.1, part 4, of the handbook. If E_1 <= E_2, E_2 is separable over E_1 and E_2 lies in the closure of E_1, then E_2 <= h(E_1) and h(E_2) = h(E_1)."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
