@@ -16026,6 +16026,18 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 6.7.3, part 2, of the handbook, for Target T3, box D13. D(R) ⊆ J_R(D) for R essentially of finite type over k, when the ideal spanned by t and the x_j is in the Jacobson radical and R has residue field k."
+    - name: Singularity.T3ChartGoodRing.hasFreeValues_chartX
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.27, part 3, and Lemma 7.5.26 of the handbook: for a cone basis, the values of the parameters x_j = ev(X^beta_j) are linearly independent."
+    - name: Singularity.T3ChartGoodRing.hasFreeValues_chartX_evOf
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.27, part 3, of the handbook: the values of the parameters of the chart of the data (D1) are linearly independent."
+    - name: Singularity.T3ChartGoodRing.isGoodRing
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.27 and Definition 3.50.1 of the handbook, link L5: the toric chart ring is a good ring with the parameters x_1, ..., x_m and t."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved

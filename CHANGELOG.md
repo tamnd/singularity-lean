@@ -3,6 +3,7 @@
 All changes that a user can see are in this file. The format follows Keep a Changelog, and the versions follow Semantic Versioning.
 
 ## Unreleased
+- Prove that the toric chart of Proposition 7.5.27 of Volume 9 is a good ring in the sense of Definition 3.50.1, gap G1 of box D12 of the plan for (UP_m) with a value group that is not finitely generated (Target T3, milestone S11, issue #673), in `Singularity/Valuation/T3ChartGoodRing.lean`. For a cone basis the values of the parameters are linearly independent (`hasFreeValues_chartX`, `hasFreeValues_chartX_evOf`), and the chart ring of `IsToricChartData` is a good ring with the parameters $x_1, \dots, x_m$ and $t$ (`isGoodRing`), the form that Theorem 6.7.4 takes.
 
 ### Added
 
