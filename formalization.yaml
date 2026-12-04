@@ -15426,6 +15426,42 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Definition 7.5.9, Lemma 7.5.10 and Proposition 7.5.27 of the handbook: the hypotheses of Setting RF of the toric chart for k(x, w)."
+    - name: Singularity.T3StepCompletion.closureField
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook: the closure E' of an intermediate field E of G, the elements of G that E approximates."
+    - name: Singularity.T3StepCompletion.isSequentiallyComplete_closureField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook: the closure of a subfield of a complete field is complete."
+    - name: Singularity.T3StepCompletion.denseSubfield_closureField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook: E is dense in its closure E'."
+    - name: Singularity.T3StepCompletion.hasRationalValues_of_pow_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook: the values of the Setting of rational rank m pass from G to a field that contains G^p."
+    - name: Singularity.T3StepCompletion.isAnalyticRegime_of_pow_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.2.1 of the handbook: if [G : G^p] = p^(m+1) and G^p is in E, then [E : E^p] = p^(m+1)."
+    - name: Singularity.T3StepCompletion.isT2Setting_of_dense
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.1, parts 1 and 2, of the handbook (Lemma 6.11.1): a dense function field of transcendence degree m + 1 is in the setting IsT2Setting."
+    - name: Singularity.T3StepCompletion.hasRationalHenselianSubfield_iff_of_dense
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.9, part 1, of the handbook (Theorem 6.11.8, part 1): HR(E) for a dense subfield E of a complete field F if and only if F is a rational complete field."
+    - name: Singularity.T3StepCompletion.exists_comap_eq_algebraicClosure
+      kind: theorem
+      status: proved
+      note: "An algebraic closure of E has a valuation subring over V."
+    - name: Singularity.T3StepCompletion.hasRationalHenselianSubfield_iff_closureField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.9, part 1, of the handbook and link L9 of the research note A11: HR(E_0) if and only if the closure E' of E_0 is a rational complete field of rational rank m."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved
