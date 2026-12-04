@@ -23173,3 +23173,15 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box H2. TameDescentSecondLevel and HenselianRationalAfterBaseChange give Part T5-HR. This is not a proof of Part T5-HR: the two hypotheses are open.'
+    - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L9 (Vojta, arXiv 0706.1907). If U has its local rings in the model Y, then U together with a chart B of Y is separated: B is in the local ring of each chart of U at the center of a valuation that contains both.'
+    - name: Singularity.T8Nagata.subset_centerLocalRing_sup_projectiveChart
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L9 (Vojta, arXiv 0706.1907). At a chart of a blowup where the ideal generates the same ideal as insert 1 S, the elements of S are in the local ring at the center. This is the extension of the map to Spec k[S] of Vojta, Lemma 2.3.'
+    - name: Singularity.T8Nagata.exists_admissible_quasiDominates
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L9 (Vojta, arXiv 0706.1907). Vojta, Theorem 2.4 (Deligne), for an open immersion: if U is an open submodel of the models X and Y, then a tower of blowups of X that does not change U quasi-dominates Y.'
