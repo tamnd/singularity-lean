@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the algebra of Step B of Theorem 7.4.47, part 2, in the form of Remark 7.4.49, change 3, of Volume 9 of the handbook, for box K1 of Target T3 (milestone S11, issue #673), second module, in `Singularity/Valuation/T3SeparableCoordinate.lean`. `T3SeparableCoordinate.powClosure p K' L` is the field $N' = L^pK'$. `not_mem_powClosure`, `closure_insert_eq` and `relfinrank_powClosure` prove part (a): $t \notin N'$, $L = N'(t)$ and $[L : N'] = p$. `closure_insert_eq_of_not_mem` gives $L = N'(Y)$ for each $Y \in L$ with $Y \notin N'$, and `isSeparable_of_not_mem` proves part (c): $L$ is separable over $K'(Y)$. `add_mul_not_mem` is the change $Y = Y_1 + bt$ of Step B. `isAlgebraic_adjoin_of_exchange` is the exchange property, and `isSeparable_of_forall_exists` moves separability to a larger field.
+
 ## 0.9.18 - 2026-12-05
 
 ### Added
