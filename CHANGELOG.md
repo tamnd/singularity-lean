@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove Proposition 7.4.28, part 2, of Volume 9 of the handbook (Proposition 6.11.11, part 2), and part 6 in the form of a ball of automorphisms, for Target T3 (issue #673, box B7), in `Singularity/Valuation/T3GoodElementBall.lean`. `Singularity.T3GoodElementBall.exists_ball_algEquiv` gives, for a finite $p$-basis of a complete field $K$ of rank one and $s \notin K^p$, a radius $\varepsilon > 0$ with $\varepsilon \le v(s - b^p)$ for each $b$, such that each $s'$ with $v(s' - s) < \varepsilon$ is $\varphi(s)$ for an automorphism $\varphi$ of the valued field $K$ over $k$. `exists_ball_isGoodElement_iff` shows that such $s'$ are good exactly when $s$ is good. `isClopen_setOf_isGoodElement` shows that the set of the good elements is open and closed in $K \setminus K^p$. Part 5 and Theorem 7.4.27 are not proved.
+
 ## 0.9.2 - 2026-12-04
 
 ### Added
