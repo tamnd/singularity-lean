@@ -16126,6 +16126,18 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.2.14 (Proposition 6.8.11) of the handbook. If zeta = (zeta_0, ..., zeta_n) is algebraically independent over a perfect field k, the valuation has rank one and is not trivial on E = k(zeta), and zeta has an analytic bound c with c_i nonzero, then the closure of E has the p-degree p^(n+1). No named hypotheses."
+    - name: Singularity.T3BoundedPDegree.exists_mem_of_isIntegral
+      kind: theorem
+      status: proved
+      note: "Volume 9, the proof of Theorem 7.2.15 (Theorem 6.8.12) of the handbook. If each element of F is integral over E and the valuation of F is not trivial, then the valuation of E is not trivial."
+    - name: Singularity.T3BoundedPDegree.topologicalClosure_eq_closure_union
+      kind: theorem
+      status: proved
+      note: "Volume 9, the proof of Theorem 7.2.15 (Theorem 6.8.12) of the handbook, with fact (F1). Let F = k(x), and let each x_j be integral over E with k <= E <= the closure of F. If the valuation of E is not trivial, then the closure of F is the closure of E with the x_j adjoined."
+    - name: Singularity.T3BoundedPDegree.pDegree_closure_eq_of_isAnalyticBound
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.2.15 (Theorem 6.8.12) of the handbook, the first part. Let F = k(x) with k perfect, let zeta be algebraically independent over k with zeta_j in the closure of F and F algebraic over k(zeta). If zeta has an analytic bound c with c_i nonzero and the valuation has rank one, then the closure of F has the p-degree p^(m+1). No named hypotheses."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
