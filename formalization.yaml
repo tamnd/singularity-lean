@@ -22709,6 +22709,54 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box E9n, file L5 (Vojta, arXiv 0706.1907). For two points of an open submodel, a specialization on the submodel is the same as a specialization on the model.'
+    - name: Singularity.T8Nagata.spanAt_congr
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L7 (Vojta, arXiv 0706.1907). The ideal that a finite set generates at a center depends on the chart only through its local ring.'
+    - name: Singularity.T8Nagata.mul_mem_spanAt_of_mem_submoduleSpan
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L7 (Vojta, arXiv 0706.1907). If x is in the C-submodule of K that S generates and a is in the local ring of C at the center of V, then a x is in the ideal of S at the center of V.'
+    - name: Singularity.T8Nagata.mem_spanAt_of_mul_mem_span
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L7 (Vojta, arXiv 0706.1907). If w is in C, w is a unit of V and w x is in the C-submodule of K that S generates, then x is in the ideal of S at the center of V.'
+    - name: Singularity.T8Nagata.mem_spanAt_of_pow_mul_mem_span
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L7 (Vojta, arXiv 0706.1907). If u and s are in C and are units of V, and s^N (u x) is in the C-submodule of K that S generates, then x is in the ideal of S at the center of V.'
+    - name: Singularity.T8Nagata.exists_mul_mem_span_of_mem_spanAt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L7 (Vojta, arXiv 0706.1907). An element of the ideal of S at the center of V, times some w in C that is a unit of V, is in the C-submodule of K that S generates.'
+    - name: Singularity.T8Nagata.exists_unit_forall_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L7 (Vojta, arXiv 0706.1907). A finitely generated subalgebra in the local ring of C at the center of V is in each valuation that contains C and 1/s, for some s in C that is a unit of V.'
+    - name: Singularity.T8Nagata.exists_pow_mul_mem_spanAt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L7 (Vojta, arXiv 0706.1907). The quasi-coherence step: if a is in the ideal of T at each center where s is a unit, then s^N a is in the ideal of T at each center, for some N.'
+    - name: Singularity.T8Nagata.centerLocalRing_eq_of_hasLocalRingsIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L7 (Vojta, arXiv 0706.1907). If W has its local rings in the model X, then a chart of X and a chart of W have the same local ring at each common center.'
+    - name: Singularity.T8Nagata.exists_extension_idealSheaf_of_bound
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L7 (Vojta, arXiv 0706.1907). Vojta, Lemma 1.2, with a bound: an ideal sheaf on an open submodel W of X, bounded by a finite set B, extends to an ideal sheaf on X with values in the submodules that B generates.'
+    - name: Singularity.T8Nagata.exists_extension_idealSheaf
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L7 (Vojta, arXiv 0706.1907). Vojta, Lemma 1.2: an ideal sheaf on an open submodel W of X with generators in the charts extends to an ideal sheaf on X with generators in the charts.'
+    - name: Singularity.T8Nagata.exists_extension_idealSheaf_frac
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L7 (Vojta, arXiv 0706.1907). Vojta, Lemma 1.2, for a fractional ideal sheaf: an ideal sheaf on an open submodel W of X extends to an ideal sheaf on X.'
+    - name: Singularity.T8Nagata.isPrincipalAtCenter_of_spanAt_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L7 (Vojta, arXiv 0706.1907). If two finite sets generate the same ideal at a center with the same local ring and one ideal is principal, then the other is principal with a generator in its own set.'
     - name: Singularity.T3RFKeyChain.rfValuation
       kind: definition
       status: proved
