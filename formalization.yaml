@@ -18034,6 +18034,122 @@ status:
       kind: theorem
       status: proved
       note: "Route C report, Corollary 3.8. For k <= K with k perfect, K closed and a valuation not trivial on k, the closure of the intersection of k^a with K is algebraically closed in K."
+    - name: Singularity.T3OrthogonalPerturb.valuation_eq_of_near
+      kind: theorem
+      status: proved
+      note: "If v(x' - x) <= e v(x) with e < 1, then v(x') = v(x)."
+    - name: Singularity.T3OrthogonalPerturb.near_mul
+      kind: theorem
+      status: proved
+      note: "The relation v(x' - x) <= e v(x) with e < 1 is stable under products."
+    - name: Singularity.T3OrthogonalPerturb.near_inv
+      kind: theorem
+      status: proved
+      note: "The relation v(x' - x) <= e v(x) with e < 1 is stable under inverses."
+    - name: Singularity.T3OrthogonalPerturb.near_multiset_prod
+      kind: theorem
+      status: proved
+      note: "The relation v(x' - x) <= e v(x) with e < 1 is stable under finite products."
+    - name: Singularity.T3OrthogonalPerturb.exists_ne_of_near
+      kind: theorem
+      status: proved
+      note: "If each a in A has b in B with v(b - a) <= e v(a), e < 1, and the valuation is not trivial on A, then it is not trivial on B."
+    - name: Singularity.T3OrthogonalPerturb.near_aeval
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.27 of the handbook, the step with the roots ([Tem3, Lemma 6.3.2]). If v(z' - z) <= e v(z - gamma) for each gamma algebraic over F, with e < 1, then v(P(z') - P(z)) <= e v(P(z)) for each polynomial P over F."
+    - name: Singularity.T3OrthogonalPerturb.transcendental_of_le_dist
+      kind: theorem
+      status: proved
+      note: "A point at a positive distance from F^a is transcendental over F."
+    - name: Singularity.T3OrthogonalPerturb.le_dist_of_near
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.27, the claim that the distance to F^a is kept under a small perturbation."
+    - name: Singularity.T3OrthogonalPerturb.exists_isometry_of_lt_dist
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.27 of the handbook, route C report, Lemma 1.14, [Tem3, Lemma 6.3.2]. If r > 0 is at most the distance from z to F^a and v(z' - z) <= e r with e < 1, there is an isomorphism F(z) to F(z') over F that sends z to z', keeps the values and moves each x by at most e v(x)."
+    - name: Singularity.T3OrthogonalPerturb.coe_adjoin_simple
+      kind: theorem
+      status: proved
+      note: "The field F(z) as a set is the subfield of Omega that F and z generate."
+    - name: Singularity.T3OrthogonalPerturb.exists_near_of_lt_dist
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.27, the extension of the isometry to the closures of F(z) and F(z')."
+    - name: Singularity.T3OrthogonalPerturb.subfield_smul_eq
+      kind: theorem
+      status: proved
+      note: "The scalar product of a subfield on Omega is the product in Omega."
+    - name: Singularity.T3OrthogonalPerturb.mem_span_of_le
+      kind: theorem
+      status: proved
+      note: "A span over a smaller subfield is in the span over a larger subfield."
+    - name: Singularity.T3OrthogonalPerturb.mem_of_mem_span
+      kind: theorem
+      status: proved
+      note: "The span over A of a subset of a field L that contains A is in L."
+    - name: Singularity.T3OrthogonalPerturb.finiteDimensional_of_subset_span
+      kind: theorem
+      status: proved
+      note: "A finite spanning family gives a finite degree, at most the number of elements of the family."
+    - name: Singularity.T3OrthogonalPerturb.exists_span_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: "A finite degree gives a spanning family with finrank elements."
+    - name: Singularity.T3OrthogonalPerturb.finiteDimensional_of_le
+      kind: theorem
+      status: proved
+      note: "If A <= B <= L and L has a finite degree over A, then L has a finite degree over B."
+    - name: Singularity.T3OrthogonalPerturb.finiteDimensional_trans
+      kind: theorem
+      status: proved
+      note: "The tower of finite degrees for subfields A <= B <= L."
+    - name: Singularity.T3OrthogonalPerturb.isClosed_submodule
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.26, part 2, fact (O6) of the route C report. Over a closed subfield with a valuation that is not trivial, each subspace of Omega of finite dimension is closed."
+    - name: Singularity.T3OrthogonalPerturb.exists_orthogonal_basis
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.26, part 1, [BGR, Proposition 2.6.1/3]. Over a closed subfield A with a valuation that is not trivial and for l > 1, each finite family has an l-orthogonal basis of its span over A."
+    - name: Singularity.T3OrthogonalPerturb.finrank_le_of_near
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.28, one inequality ([Tem3, Lemma 6.3.3]). If closed B <= L is near the closed A <= L and [L : A] is finite, then [L : B] is finite and [L : B] <= [L : A]."
+    - name: Singularity.T3OrthogonalPerturb.finrank_eq_of_near
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.28 of the handbook, route C report, Lemma 1.16, [Tem3, Lemma 6.3.3]. Two closed subfields A, B <= L that are near each other with a factor e < 1 have the same degree [L : A] = [L : B] when one of them is finite."
+    - name: Singularity.T3OrthogonalPerturb.le_dist_of_lt
+      kind: theorem
+      status: proved
+      note: "The distance to F^a is kept under a perturbation that is smaller than the distance."
+    - name: Singularity.T3OrthogonalPerturb.finrank_adjoinClosure_eq_of_lt_dist
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemmas 7.13.27 and 7.13.28 together. If v(z' - z) is smaller than the distance from z to F^a, then L has the same degree over the closures of F(z) and of F(z')."
+    - name: Singularity.T3OrthogonalPerturb.isAlgebraic_of_ringHom
+      kind: theorem
+      status: proved
+      note: "An element algebraic over R is algebraic over S along an injective ring map R to S that is compatible with the maps to Omega."
+    - name: Singularity.T3OrthogonalPerturb.isAlgebraic_of_le
+      kind: theorem
+      status: proved
+      note: "An element algebraic over a subfield R is algebraic over each larger subfield S."
+    - name: Singularity.T3OrthogonalPerturb.isAlgebraic_toSubfield_iff
+      kind: theorem
+      status: proved
+      note: "An element is algebraic over an intermediate field E if and only if it is algebraic over E.toSubfield."
+    - name: Singularity.T3OrthogonalPerturb.isAlgebraic_of_exchange
+      kind: theorem
+      status: proved
+      note: "The exchange property: if x' is transcendental over k and algebraic over k(y), then y is algebraic over k(x')."
+    - name: Singularity.T3OrthogonalPerturb.finiteDimensional_over_closure_adjoin
+      kind: theorem
+      status: proved
+      note: "Route C report, Corollary 1.17, [Tem3, Corollary 6.3.4]. In characteristic p, with a valuation that is not trivial on k, if L contains the closure of k(y) with a finite degree over it, and x in L has a positive distance to k^a, then L has a finite degree over the closure of k(x)."
     - name: Singularity.T3KrasnerStep.mem_range_of_isApprox
       kind: theorem
       status: proved
