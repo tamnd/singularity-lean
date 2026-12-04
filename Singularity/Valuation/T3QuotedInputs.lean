@@ -3,12 +3,13 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T3FrobeniusLink
+import Singularity.Valuation.T2UnionLevels
 import Mathlib.RingTheory.MvPowerSeries.Basic
 
 /-!
 # The quoted inputs of the split disc
 
-This file is part of the Lean work on Target T3 (milestone S11, issue #673), box B8 of the proof tree. It states the three results that Section 7.4 of Volume 9 of the handbook takes from outside the section for Proposition 7.4.15 (Proposition 6.9.5), Lemma 7.4.17 (Lemma 6.9.7) and Theorem 7.4.19 (Theorem 6.9.9). Each result is a definition of a proposition, not an axiom. The structure `T3SplitDiscHypotheses` collects them as named fields, in the same way as `Singularity.T3Assembly.T3Hypotheses`.
+This file is part of the Lean work on Target T3 (milestone S11, issue #673), box B8 of the proof tree. It states the three results that Section 7.4 of Volume 9 of the handbook takes from outside the section for Proposition 7.4.15 (Proposition 6.9.5), Lemma 7.4.17 (Lemma 6.9.7) and Theorem 7.4.19 (Theorem 6.9.9). Each result is a definition of a proposition, not an axiom. The file also states `AbhyankarDefectless`, the defectless henselization of an Abhyankar base (box L3 of issue #673). It is the input from which `T3KnafKuhlmannFromStability.lean` proves `KnafKuhlmannTrivialBase`. The structure `T3SplitDiscHypotheses` collects them as named fields, in the same way as `Singularity.T3Assembly.T3Hypotheses`.
 
 ## Main definitions
 
@@ -16,6 +17,7 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 * `Singularity.T3QuotedInputs.IsClosedField W A` and `Singularity.T3QuotedInputs.IsSeqComplete W`: a closed subfield, and a sequentially complete field `Ω`.
 * `Singularity.T3QuotedInputs.TemkinSplitDisc p`: the theorem of Temkin [Tem13, Theorem 3.2.6] (Theorem 7.4.13, which is Theorem 6.9.2), in the field form that Steps 1 to 3 of the proof of Proposition 7.4.15 take from it with the facts (A1) to (A6).
 * `Singularity.T3QuotedInputs.KnafKuhlmannTrivialBase`: the theorem of Knaf and Kuhlmann [KK05, Theorem 3.4] (Theorem 7.4.14, which is Theorem 6.9.4), for a trivially valued algebraically closed base field, in the form that the proof of Lemma 7.4.17 uses.
+* `Singularity.T3QuotedInputs.AbhyankarDefectless`: the generalized stability theorem of Kuhlmann [Kuh10, Theorem 1.1] in the Abhyankar case over a trivially valued algebraically closed base field: the henselization of `k(z)` is defectless when the values of `z` are free (Corollary 5.12.4, part 1, for a valuation of rank one). The file `T3KnafKuhlmannFromStability.lean` proves `KnafKuhlmannTrivialBase` from it.
 * `Singularity.T3QuotedInputs.IsAnalyticBound k W ζ c`: the family `ζ` is analytically bounded with a bound given by the values of `c` (Definition 3.52.3).
 * `Singularity.T3QuotedInputs.PerturbationOfGenerators`: the perturbation of generators, Theorem 3.52.6.
 * `Singularity.T3QuotedInputs.T3SplitDiscHypotheses p`: the three named hypotheses.
@@ -30,6 +32,7 @@ There is nothing to prove. The file gives the statements. The proofs that use th
 * In `TemkinSplitDisc` the field `\hat K_n` is the field of the `a ∈ Ω` with `a ^ p ^ n ∈ \hat K`, and `\hat F_n` is the field that `\hat F` and `\hat K_n` generate. In the handbook `\hat K_n = \hat K(u)` and `\hat F_n = \hat F(u)` with `u = x ^ (1 / p ^ n)`. By Lemma 7.4.12, part 1, `φ_n(\hat K_n) = \hat K`, so the two forms agree.
 * `KnafKuhlmannTrivialBase` keeps only the parts of [KK05, Theorem 3.4] that Lemma 7.4.17 uses: the base field is `k` with the trivial valuation, the residue field of `Ω` is `k`, and the conclusion keeps the values of the transcendence basis and the inclusion in the henselization. The part a) of the theorem says more: the values of the basis generate the value group. The part c) with the text after Theorem 2.6.5 of the handbook gives the henselization, because the residue field is algebraically closed.
 * `PerturbationOfGenerators` takes the henselization `L = k(ζ)^h` inside an algebraically closed field `Ω`, and it takes the bound in the values of elements `c_i` of `Ω`. The real numbers `C_i` of Definition 3.52.3 are the values `ν(c_i)`. A larger bound is again a bound, and the value group of `Ω` is dense in `ℝ`, so this loses nothing for the uses in Section 7.4. By Lemma 3.52.4 it is enough to check the bound on `k(ζ)`, and `IsAnalyticBound` does so. The Hasse derivatives are the coefficients of the Taylor map `T : k(ζ) → k(ζ)[[Z]]` with `T(ζ_i) = ζ_i + Z_i`.
+* `AbhyankarDefectless` uses the form `Singularity.UnionLevels.IsDefectlessIn` of defectlessness: each finite extension `E` of `B = h_Ω(k(z))` inside `Ω` has `[E : B] = e f`, with the value groups and the residue fields of the restrictions of `W`. The field `B` is henselian, so the restriction of `W` is the only extension of the valuation of `B` to `E`, and this is the usual defectlessness.
 * Theorem 3.52.6 is a result of the project with a written proof. It is proved in Lean as `T3PerturbGenerators.perturbationOfGenerators_holds`.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it, and it does not prove a part of a proof of it.
 
@@ -39,6 +42,8 @@ There is nothing to prove. The file gives the statements. The proofs that use th
 * The handbook, Volume 9, Section 6.9: Theorems 6.9.2 and 6.9.4, Proposition 6.9.5 and Lemma 6.9.7.
 * The handbook, Volume 9, Section 3.52: Definition 3.52.3, Lemma 3.52.4 and Theorem 3.52.6.
 * [Tem13] M. Temkin, Inseparable local uniformization, J. Algebra 373 (2013), 65-119, Theorem 3.2.6 (arXiv:0804.1554, p. 42).
+* The handbook, Volume 9, Section 5.11 (Theorem 5.11.8) and Section 5.12 (Theorem 5.12.3 and Corollary 5.12.4).
+* [Kuh10] F.-V. Kuhlmann, Elimination of ramification I: the generalized stability theorem, Trans. Amer. Math. Soc. 362 (2010), Theorem 1.1.
 * [KK05] H. Knaf and F.-V. Kuhlmann, Abhyankar places admit local uniformization in any characteristic, Ann. Sci. École Norm. Sup. (4) 38 (2005), 833-846, Theorem 3.4.
 -/
 
@@ -125,6 +130,22 @@ def KnafKuhlmannTrivialBase : Prop :=
       ∃ x : Fin ρ → Ω, (∀ i, x i ∈ F) ∧ AlgebraicIndependent k x ∧ (∀ i, x i ≠ 0) ∧
         HasFreeValues W x ∧
         ∀ a ∈ F, a ∈ henselization W.valuation (adjoin k (Set.range x))
+
+/-- **The henselization of an Abhyankar base is defectless** (Volume 9, Corollary 5.12.4, part 1, of the handbook, with Theorem 5.11.8 and Theorem 5.12.3, and [Kuh10, Theorem 1.1] in the Abhyankar case).
+
+Let `k` be algebraically closed, and let `Ω` be algebraically closed with a valuation ring `W` that is trivial on `k` and has the residue field `k`. Let `z_1, ..., z_m ∈ Ω` be nonzero with values that are linearly independent over `ℤ` (`HasFreeValues`). Then the henselization `B = h_Ω(k(z))` is defectless: each field `E` with `B ⊆ E ⊆ Ω` and `E` finite over `B` has `[E : B] = (Γ_E : Γ_B) [κ_E : κ_B]` (`Singularity.UnionLevels.IsDefectlessIn`).
+
+The field `k(z)` is a valued function field over `k` without transcendence defect: its transcendence degree is `m`, the rational rank of its value group is `m`, and its residue field is `k`. The trivially valued field `k` is defectless. So [Kuh10, Theorem 1.1] says that `k(z)` is a defectless field, and then its henselization is defectless. The values of `z` are free, so `z` is algebraically independent over `k` (`Singularity.algebraicIndependent_of_valuation_laurentMonomial`). For a valuation of rank one and `k` of characteristic `p > 0` this is Corollary 5.12.4, part 1, which the handbook proves without [Kuh10] from Theorem 5.11.8. In characteristic `0` the residue field has characteristic `0`, and each valued field of residue characteristic `0` is defectless.
+
+Box L1 of issue #673 uses the same statement for the limit step of `LimitStepFacts`.
+
+Status of the source: quoted from [Kuh10, Theorem 1.1]. The handbook has a second proof for rank one in Sections 5.11 and 5.12, which only the writer has read. It is not proved in Lean. -/
+def AbhyankarDefectless : Prop :=
+  ∀ (k Ω : Type u) [Field k] [IsAlgClosed k] [Field Ω] [IsAlgClosed Ω] [Algebra k Ω]
+    (W : ValuationSubring Ω), (∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1) →
+    (∀ a ∈ W, ∃ c : k, W.valuation (a - algebraMap k Ω c) < 1) →
+    ∀ (m : ℕ) (z : Fin m → Ω), (∀ i, z i ≠ 0) → HasFreeValues W z →
+      UnionLevels.IsDefectlessIn W (henselization W.valuation (adjoin k (Set.range z))).toSubfield
 
 section Bound
 
