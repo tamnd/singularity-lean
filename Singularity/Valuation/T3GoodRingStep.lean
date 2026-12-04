@@ -230,7 +230,7 @@ theorem isSeparable_and_limit_of_le (V : ValuationSubring L) {F E E' : Intermedi
     refine ⟨c ^ p, hE'p c hc, ?_⟩
     rw [← sub_pow_char, map_pow]
     calc V.valuation (b - c) ^ p ≤ V.valuation (b - c) :=
-          pow_le_of_le_one zero_le (hbc.le.trans hy'1) hp.out.ne_zero
+          pow_le_of_le_one zero_le' (hbc.le.trans hy'1) hp.out.ne_zero
       _ < V.valuation y' := hbc
       _ ≤ V.valuation y := hy'y
   -- The degree count: `F ⊆ M`.
@@ -427,6 +427,366 @@ theorem hasRationalHenselianSubfield_of_descent [Algebra F Ω] [IsScalarTower F 
     fun a ha => (h a ha).2
 
 end Cases
+
+/-! ### Theorem 6.7.4: the good ring -/
+
+section GoodRing
+
+variable {k K : Type*} [Field k] [Field K] [Algebra k K] {V : ValuationSubring K} {m : ℕ}
+
+/-- The parameters of a good ring generate its maximal ideal. -/
+theorem span_eq_maximalIdeal {R : Subalgebra k K} [IsLocalRing R] {ξ : Fin m → R} {t : R}
+    (hA : IsGoodRing V R ξ t) : Ideal.span (insert t (Set.range ξ)) = maximalIdeal R := by
+  classical
+  obtain ⟨-, -, -, -, -, -, -, hrsp, -⟩ := id hA
+  have h := hrsp.1
+  rwa [Finset.coe_insert, Finset.coe_image, Finset.coe_univ, Set.image_univ] at h
+
+/-- A good ring with `m` parameters `ξ` and the parameter `t` has dimension `m + 1`. -/
+theorem ringKrullDim_eq {R : Subalgebra k K} {ξ : Fin m → R} {t : R}
+    (hA : IsGoodRing V R ξ t) : ringKrullDim R = ((m + 1 : ℕ) : WithBot ℕ∞) := by
+  classical
+  obtain ⟨hreg, -, -, -, -, hinj, htx, hrsp, -⟩ := id hA
+  have h := hrsp.2
+  have hcard : (insert t (Finset.univ.image ξ)).card = m + 1 := by
+    rw [Finset.card_insert_of_notMem, Finset.card_image_of_injective _ hinj, Finset.card_univ,
+      Fintype.card_fin]
+    simpa using htx
+  rw [← h, hcard]
+
+/-- **The derivation maps `R` into `R`.** If `J_R(E) = R`, then `E(R) ⊆ J_R(E) = R`. -/
+theorem apply_mem_of_logModule_eq {R : Subalgebra k K} [IsLocalRing R]
+    [Algebra.EssFiniteType k R] {ξ : Fin m → R} {t : R} (hξ : ∀ i, (ξ i : K) ≠ 0)
+    (hm : Ideal.span (insert t (Set.range ξ)) = maximalIdeal R)
+    (hres : ∀ y : R, ∃ c : k, y - algebraMap k R c ∈ maximalIdeal R) (E : Derivation k K K)
+    (hJ : logModule R E (fun i => (ξ i : K)) t = Submodule.span R {1}) :
+    ∀ f ∈ R, E f ∈ R := by
+  intro f hf
+  have h := apply_mem_logModule R E ξ hξ t (hm ▸ maximalIdeal_le_jacobson _)
+    (by rw [hm]; exact hres) (fg_span_range_apply R E) ⟨f, hf⟩
+  rw [hJ] at h
+  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp h
+  change E f ∈ R
+  rw [← ha]
+  change (a : K) * 1 ∈ R
+  rw [mul_one]
+  exact a.2
+
+/-- **The parameters are eigenvectors up to `R`.** If `J_R(E) = R`, then `E ξ_i = r_i ξ_i` with `r_i ∈ R`. -/
+theorem exists_apply_eq_mul {R : Subalgebra k K} {ξ : Fin m → R} {t : K}
+    (hξ : ∀ i, (ξ i : K) ≠ 0) (E : Derivation k K K)
+    (hJ : logModule R E (fun i => (ξ i : K)) t = Submodule.span R {1}) (i : Fin m) :
+    ∃ r : R, E (ξ i) = r * ξ i := by
+  obtain ⟨r, hr⟩ := exists_eq_logGen_of_logModule_eq R hJ (some i)
+  refine ⟨r, ?_⟩
+  change (r : K) = E (ξ i) / ξ i at hr
+  rw [hr, div_mul_cancel₀ _ (hξ i)]
+
+variable {p : ℕ} [hp : Fact p.Prime] [CharP K p] {F : IntermediateField k K}
+  {Ω : Type*} [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
+  {W : ValuationSubring Ω} [Algebra F Ω] [IsScalarTower F K Ω] [IsScalarTower k F Ω]
+
+/-- **Theorem 6.7.4, Case 1.** Volume 9, Theorem 6.7.4 of the handbook, Case 1, Steps 1 to 6. Let `R` be a good ring with parameters `ξ` and `t`, let `K/F` be a step of degree `p`, and let `E` be a derivation of `K` that kills `F`, with `E(R) ⊆ R`, `E ξ_i ∈ ξ_i R` and `E t = 1`. Then HR(`F`) holds.
+
+Then `E ^ p = 0`, and there are units `w_i` with `E (ξ_i w_i) = 0`. So `ξ'_i = ξ_i w_i ∈ F`. The field `E_1 = k(t, ξ')` is dense in `K`, and `K/E_1` is separable (Proposition 7.5.34). The descent lemma, with `E = k(t ^ p, ξ')` and `s = t`, gives HR(`F`). -/
+theorem caseOne (hW : W.comap (algebraMap K Ω) = V) (hV : ringKrullDim V = 1)
+    {R : Subalgebra k K} [IsLocalRing R] {ξ : Fin m → R} {t : R}
+    (hres : ∀ y : R, ∃ c : k, y - algebraMap k R c ∈ maximalIdeal R) (hA : IsGoodRing V R ξ t)
+    (hF : IsPStep F K p) (E : Derivation k K K) (hEF : ∀ c ∈ F, E c = 0)
+    (hER : ∀ f ∈ R, E f ∈ R) (hEξ : ∀ i, ∃ r : R, E (ξ i) = r * ξ i) (hEt : E t = 1) :
+    HasRationalHenselianSubfield m k F (V.comap (algebraMap F K)) W := by
+  classical
+  obtain ⟨hreg, hess, hfr, hmem, hdom, hinj, htx, hrsp, hfree⟩ := id hA
+  have := hess
+  have := hfr
+  have hm := span_eq_maximalIdeal hA
+  set ER := restrictDerivation R E hER
+  have hθ : E (t : K) ≠ 0 := by
+    rw [hEt]
+    exact one_ne_zero
+  obtain ⟨c, hc⟩ := exists_pow_apply_eq_mul hF E hEF hθ
+  have hpow : E.toLinearMap ^ p = 0 := pow_eq_zero_of_apply_eq_one E hc hEt
+  have hpowR : ER.toLinearMap ^ p = 0 := LinearMap.ext fun f => Subtype.ext (by
+    rw [coe_pow_restrictDerivation_apply, hpow]
+    rfl)
+  have htR : ER t = 1 := Subtype.ext hEt
+  have htm : t ∈ maximalIdeal R := by
+    rw [← hm]
+    exact Ideal.subset_span (Set.mem_insert _ _)
+  have hξ : ∀ i, ER (ξ i) ∈ Ideal.span {ξ i} := fun i => by
+    obtain ⟨r, hr⟩ := hEξ i
+    exact Ideal.mem_span_singleton'.mpr ⟨r, Subtype.ext hr.symm⟩
+  choose w hwu hw1 hw0 using fun i => exists_isUnit_apply_mul_eq_zero ER hpowR htR htm (hξ i)
+  set ξ' : Fin m → R := fun i => ξ i * w i
+  have hξ'F : ∀ i, (ξ' i : K) ∈ F := fun i =>
+    mem_of_apply_eq_zero hF E hEF hθ (congrArg Subtype.val (hw0 i))
+  have hval : ∀ i, V.valuation (ξ' i : K) = V.valuation (ξ i : K) := fun i => by
+    change V.valuation ((ξ i : K) * (w i : K)) = _
+    rw [map_mul, hA.isState.valuation_eq_one_of_isUnit (hwu i), mul_one]
+  have hfree' : HasFreeValues V (fun i => (ξ' i : K)) :=
+    hasFreeValues_of_valuation_eq hA.hasFreeValues hval
+  have hx0 : ∀ i, (ξ' i : K) ≠ 0 := fun i => by
+    change (ξ i : K) * (w i : K) ≠ 0
+    exact mul_ne_zero (hA.coe_ne_zero i) (by simpa using (hwu i).ne_zero)
+  have hm' : Ideal.span (insert t (Set.range ξ')) = maximalIdeal R := by
+    rw [span_insert_range_mul_eq t ξ w hwu, hm]
+  set S : Finset R := insert t (Finset.univ.image ξ')
+  have hS : Ideal.span (S : Set R) = maximalIdeal R := by
+    rw [Finset.coe_insert, Finset.coe_image, Finset.coe_univ, Set.image_univ, hm']
+  set E1 := adjoin k (insert (t : K) (Set.range fun i => (ξ' i : K)))
+  have hSE : ∀ s ∈ S, (s : K) ∈ E1 := by
+    intro s hs
+    rcases Finset.mem_insert.mp hs with rfl | hs
+    · exact subset_adjoin k _ (Set.mem_insert _ _)
+    · obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hs
+      exact subset_adjoin k _ (Set.mem_insert_of_mem _ ⟨i, rfl⟩)
+  have hlt : ∀ s ∈ S, V.valuation (s : K) < 1 := fun s hs => by
+    refine hdom s fun hu => ?_
+    have hsm : s ∈ maximalIdeal R := by
+      rw [← hS]
+      exact Ideal.subset_span hs
+    exact (mem_maximalIdeal _).mp hsm hu
+  have : Algebra.IsSeparable E1 K := T7GoodRing.isSeparable_of_span_eq hres hS E1 hSE
+  have hd := denseSubfield_of_span_eq hV hmem hres ⟨t, Finset.mem_insert_self _ _⟩ hS hlt E1 hSE
+  have htpF : (t : K) ^ p ∈ F := mem_of_apply_eq_zero hF E hEF hθ (apply_pow_char_eq_zero E _)
+  have hsF : (t : K) ∉ F := fun h => hθ (hEF _ h)
+  refine hasRationalHenselianSubfield_of_descent hW hF hξ'F htpF hx0 hfree' hsF E1 ?_ ?_ hd
+  · refine adjoin_le_iff.mpr (Set.insert_subset (subset_adjoin k _ (Set.mem_insert _ _)) ?_)
+    rintro _ ⟨i, rfl⟩
+    exact subset_adjoin k _ (Set.mem_insert_of_mem _
+      (subset_adjoin k _ (Set.mem_insert_of_mem _ ⟨i, rfl⟩)))
+  · have hle : E1 ≤ powPreimage p (adjoin k (insert ((t : K) ^ p)
+        (Set.range fun i => (ξ' i : K)))) := by
+      refine adjoin_le_iff.mpr (Set.insert_subset
+        (mem_powPreimage.mpr (subset_adjoin k _ (Set.mem_insert _ _))) ?_)
+      rintro _ ⟨i, rfl⟩
+      exact mem_powPreimage.mpr (pow_mem (subset_adjoin k _ (Set.mem_insert_of_mem _ ⟨i, rfl⟩)) p)
+    exact fun c hc => mem_powPreimage.mp (hle hc)
+
+/-- **Theorem 6.7.4, Case 2.** Volume 9, Theorem 6.7.4 of the handbook, Case 2, Steps 1 to 8. Let `R` be a good ring with parameters `ξ` and `t`, let `K/F` be a step of degree `p`, and let `E` be a derivation of `K` that kills `F`, with `E(R) ⊆ R`, `E ξ_i ∈ ξ_i R`, `E ξ_(i_1) = ξ_(i_1)` and `E t ∈ m_R`. Then HR(`F`) holds.
+
+Then `E ^ p = E`, and the eigenvectors `ξ'_i = e_(a_i)(ξ_i) = ξ_i w_i` and `t'` with `m_R = (t', ξ')` exist (Steps 3 to 5). The monomials `x_i = caseTwoMonomial ξ' a i_1 i` and `t* = t' s ^ (-a_0)`, with `s = ξ'_(i_1)`, are in `F`, and their values are free. The field `E_1 = k(t', ξ')` is dense in `K`, and `K/E_1` is separable. The descent lemma, with `E = k(t*, x)` and `s`, gives HR(`F`). -/
+theorem caseTwo (hW : W.comap (algebraMap K Ω) = V) (hV : ringKrullDim V = 1)
+    {R : Subalgebra k K} [IsLocalRing R] {ξ : Fin m → R} {t : R}
+    (hres : ∀ y : R, ∃ c : k, y - algebraMap k R c ∈ maximalIdeal R) (hA : IsGoodRing V R ξ t)
+    (hF : IsPStep F K p) (E : Derivation k K K) (hEF : ∀ c ∈ F, E c = 0)
+    (hER : ∀ f ∈ R, E f ∈ R) (hEξ : ∀ i, ∃ r : R, E (ξ i) = r * ξ i) (i₁ : Fin m)
+    (hE1 : E (ξ i₁) = ξ i₁) (hEt : ∃ b ∈ maximalIdeal R, (b : K) = E t) :
+    HasRationalHenselianSubfield m k F (V.comap (algebraMap F K)) W := by
+  classical
+  obtain ⟨hreg, hess, hfr, hmem, hdom, hinj, htx, hrsp, hfree⟩ := id hA
+  have := hess
+  have := hfr
+  have : IsNoetherianRing R := T2MonomialTransform.isNoetherianRing_of_essFiniteType k R
+  have : CharP R p := (algebraMap R K).charP (IsFractionRing.injective R K) p
+  have hm := span_eq_maximalIdeal hA
+  have hξ0 : ∀ i, (ξ i : K) ≠ 0 := hA.coe_ne_zero
+  set ER := restrictDerivation R E hER
+  have hθ : E (ξ i₁ : K) ≠ 0 := by
+    rw [hE1]
+    exact hξ0 i₁
+  obtain ⟨c, hc⟩ := exists_pow_apply_eq_mul hF E hEF hθ
+  have hpow : E.toLinearMap ^ p = E.toLinearMap := pow_eq_self_of_apply_eq_self E hc hE1 (hξ0 i₁)
+  have hpowR : ER.toLinearMap ^ p = ER.toLinearMap := LinearMap.ext fun f => Subtype.ext (by
+    rw [coe_pow_restrictDerivation_apply, hpow]
+    rfl)
+  choose r hr using hEξ
+  have hu : ∀ i, ER (ξ i) = r i * ξ i := fun i => Subtype.ext (hr i)
+  have hξ : ∀ i, ER (ξ i) ∈ Ideal.span {ξ i} := fun i =>
+    Ideal.mem_span_singleton'.mpr ⟨r i, (hu i).symm⟩
+  have hb : ER t ∈ maximalIdeal R := by
+    obtain ⟨b, hbm, hbE⟩ := hEt
+    have : ER t = b := Subtype.ext hbE.symm
+    rw [this]
+    exact hbm
+  have hEm : ∀ f ∈ maximalIdeal R, ER f ∈ maximalIdeal R := fun f hf =>
+    apply_mem_maximalIdeal_of_mem ER ξ t hm.symm hξ hb hf
+  have hER' : ∀ f, ER f ∈ maximalIdeal R := apply_mem_maximalIdeal ER hres hEm
+  have hr1 : r i₁ = 1 := by
+    have h1 : (r i₁ : K) * ξ i₁ = 1 * ξ i₁ := by rw [← hr, hE1, one_mul]
+    exact Subtype.ext (mul_right_cancel₀ (hξ0 i₁) h1)
+  have hne : ∀ i, ξ i ≠ 0 := fun i h => hξ0 i (by rw [h]; rfl)
+  choose a₁ ha₁ using fun i => exists_sub_cast_mem_maximalIdeal ER hpowR hres hER' (hne i) (hu i)
+  set a : Fin m → ZMod p := fun i => if i = i₁ then 1 else a₁ i
+  have ha1 : a i₁ = 1 := if_pos rfl
+  have hcast : ∀ i, r i - (ZMod.cast (a i) : R) ∈ maximalIdeal R := by
+    intro i
+    by_cases hi : i = i₁
+    · subst hi
+      rw [ha1, ZMod.cast_one', hr1, sub_self]
+      exact zero_mem _
+    · change r i - (ZMod.cast (if i = i₁ then 1 else a₁ i) : R) ∈ maximalIdeal R
+      rw [if_neg hi]
+      exact ha₁ i
+  choose w hwu hw using fun i => exists_isUnit_gradingProj_eq_mul ER hER' (hu i) (hcast i)
+  set ξ' : Fin m → R := fun i => ξ i * w i
+  have hξ'w : ∀ i, ξ' i ∈ weightSpace ER (a i) := fun i => by
+    change ξ i * w i ∈ _
+    rw [← hw i]
+    exact gradingProj_mem ER hpowR (a i) (ξ i)
+  have hm' : maximalIdeal R = Ideal.span (insert t (Set.range ξ')) := by
+    rw [span_insert_range_mul_eq t ξ w hwu, hm]
+  have hnot := notMem_span_range_sup_sq ξ' t hm'.symm (ringKrullDim_eq hA)
+  obtain ⟨a₀, t', ht'w, hm''⟩ := exists_weightSpace_span_eq ER hpowR hEm ξ' t hm' hnot
+  -- The values and the field elements.
+  have hval : ∀ i, V.valuation (ξ' i : K) = V.valuation (ξ i : K) := fun i => by
+    change V.valuation ((ξ i : K) * (w i : K)) = _
+    rw [map_mul, hA.isState.valuation_eq_one_of_isUnit (hwu i), mul_one]
+  have hξ'0 : ∀ i, (ξ' i : K) ≠ 0 := fun i => by
+    change (ξ i : K) * (w i : K) ≠ 0
+    exact mul_ne_zero (hξ0 i) (by simpa using (hwu i).ne_zero)
+  have hfree' : HasFreeValues V (fun i => (ξ' i : K)) :=
+    hasFreeValues_of_valuation_eq hA.hasFreeValues hval
+  set s : K := ξ' i₁
+  have hs0 : s ≠ 0 := hξ'0 i₁
+  have hs1 : ER (ξ' i₁) = ξ' i₁ := by
+    have h := hξ'w i₁
+    rw [mem_weightSpace, ha1, ZMod.cast_one', one_mul] at h
+    exact h
+  have hEs : E s = s := congrArg Subtype.val hs1
+  set x : Fin m → R := caseTwoMonomial ξ' a i₁
+  set ts : R := t' * ξ' i₁ ^ (-a₀).val
+  have hxF : ∀ i, (x i : K) ∈ F := fun i =>
+    mem_of_apply_eq_zero hF E hEF hθ (congrArg Subtype.val (apply_caseTwoMonomial_eq_zero ER hξ'w ha1 i))
+  have htsF : (ts : K) ∈ F :=
+    mem_of_apply_eq_zero hF E hEF hθ (congrArg Subtype.val (apply_mul_pow_val_neg_eq_zero ER ht'w (by rw [← ha1]; exact hξ'w i₁)))
+  have hsF : s ∉ F := fun h => hs0 (by rw [← hEs]; exact hEF _ h)
+  have hxK : ∀ i, (x i : K) = if i = i₁ then s ^ p else (ξ' i : K) * s ^ (-a i).val := by
+    intro i
+    change ((if i = i₁ then ξ' i₁ ^ p else ξ' i * ξ' i₁ ^ (-a i).val : R) : K) = _
+    split_ifs <;> simp [s]
+  have htsK : (ts : K) = (t' : K) * s ^ (-a₀).val := by simp [ts, s]
+  have hx0 : ∀ i, (x i : K) ≠ 0 := fun i => by
+    rw [hxK]
+    split_ifs
+    · exact pow_ne_zero _ hs0
+    · exact mul_ne_zero (hξ'0 i) (pow_ne_zero _ hs0)
+  -- The values of the monomials are free.
+  have hfreex : HasFreeValues V (fun i => (x i : K)) := by
+    rw [T3InseparableBase.hasFreeValues_iff' hx0]
+    rw [T3InseparableBase.hasFreeValues_iff' hξ'0] at hfree'
+    have h := linearIndependent_caseTwoValues hfree' i₁ (fun i => ((-a i).val : ℤ))
+      (q := (p : ℤ)) (by exact_mod_cast hp.out.ne_zero)
+    convert h using 2 with i
+    split_ifs with hi
+    · have e : Units.mk0 (x i : K) (hx0 i) = Units.mk0 s hs0 ^ p := by
+        ext
+        rw [hxK, if_pos hi]
+        rfl
+      rw [e, T3InseparableBase.addValue_pow, natCast_zsmul]
+    · have e : Units.mk0 (x i : K) (hx0 i) =
+          Units.mk0 (ξ' i : K) (hξ'0 i) * Units.mk0 s hs0 ^ (-a i).val := by
+        ext
+        rw [hxK, if_neg hi]
+        rfl
+      rw [e, T3InseparableBase.addValue_mul, T3InseparableBase.addValue_pow, natCast_zsmul]
+  -- The fields.
+  set S : Finset R := insert t' (Finset.univ.image ξ')
+  have hS : Ideal.span (S : Set R) = maximalIdeal R := by
+    rw [Finset.coe_insert, Finset.coe_image, Finset.coe_univ, Set.image_univ, hm'']
+  set E1 := adjoin k (insert (t' : K) (Set.range fun i => (ξ' i : K)))
+  have hSE : ∀ s ∈ S, (s : K) ∈ E1 := by
+    intro s hs
+    rcases Finset.mem_insert.mp hs with rfl | hs
+    · exact subset_adjoin k _ (Set.mem_insert _ _)
+    · obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hs
+      exact subset_adjoin k _ (Set.mem_insert_of_mem _ ⟨i, rfl⟩)
+  have hlt : ∀ s ∈ S, V.valuation (s : K) < 1 := fun s hs => by
+    refine hdom s fun hu => ?_
+    have hsm : s ∈ maximalIdeal R := by
+      rw [← hS]
+      exact Ideal.subset_span hs
+    exact (mem_maximalIdeal _).mp hsm hu
+  have : Algebra.IsSeparable E1 K := T7GoodRing.isSeparable_of_span_eq hres hS E1 hSE
+  have hd := denseSubfield_of_span_eq hV hmem hres ⟨t', Finset.mem_insert_self _ _⟩ hS hlt E1 hSE
+  set E0 := adjoin k (insert (ts : K) (Set.range fun i => (x i : K)))
+  have hxE0 : ∀ i, (x i : K) ∈ E0 := fun i => subset_adjoin k _ (Set.mem_insert_of_mem _ ⟨i, rfl⟩)
+  have htsE0 : (ts : K) ∈ E0 := subset_adjoin k _ (Set.mem_insert _ _)
+  have hx1 : (x i₁ : K) = s ^ p := by rw [hxK, if_pos rfl]
+  -- Each `ξ'_i` and `t'` is a monomial of `E0` divided by a power of `s`.
+  have hmono : ∀ y ∈ insert (t' : K) (Set.range fun i => (ξ' i : K)),
+      y = s ∨ ∃ n : ℕ, y * s ^ n ∈ E0 := by
+    rintro y (rfl | ⟨i, rfl⟩)
+    · exact Or.inr ⟨(-a₀).val, htsK ▸ htsE0⟩
+    · by_cases hi : i = i₁
+      · subst hi
+        exact Or.inl rfl
+      · refine Or.inr ⟨(-a i).val, ?_⟩
+        have := hxE0 i
+        rwa [hxK, if_neg hi] at this
+  refine hasRationalHenselianSubfield_of_descent hW hF hxF htsF hx0 hfreex hsF E1 ?_ ?_ hd
+  · refine adjoin_le_iff.mpr fun y hy => ?_
+    set Z := adjoin k (insert s (E0 : Set K))
+    have hsZ : s ∈ Z := subset_adjoin k _ (Set.mem_insert _ _)
+    rcases hmono y hy with rfl | ⟨n, hn⟩
+    · exact hsZ
+    · have hyZ : y * s ^ n ∈ Z := subset_adjoin k _ (Set.mem_insert_of_mem _ hn)
+      have e : y = y * s ^ n * (s ^ n)⁻¹ := by
+        rw [mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ hs0), mul_one]
+      rw [e]
+      exact mul_mem hyZ (inv_mem (pow_mem hsZ n))
+  · have hle : E1 ≤ powPreimage p E0 := by
+      refine adjoin_le_iff.mpr fun y hy => ?_
+      rw [SetLike.mem_coe, mem_powPreimage]
+      rcases hmono y hy with rfl | ⟨n, hn⟩
+      · rw [← hx1]
+        exact hxE0 i₁
+      · have e : y ^ p = (y * s ^ n) ^ p * ((x i₁ : K) ^ n)⁻¹ := by
+          rw [hx1, mul_pow, ← pow_mul, ← pow_mul, mul_comm n p, mul_assoc,
+            mul_inv_cancel₀ (pow_ne_zero _ (pow_ne_zero _ hs0)), mul_one]
+        rw [e]
+        exact mul_mem (pow_mem hn p) (inv_mem (pow_mem (hxE0 i₁) n))
+    exact fun c hc => mem_powPreimage.mp (hle hc)
+
+/-- **Theorem 6.7.4: from a good ring to HR.** Volume 9, Theorem 6.7.4 of the handbook, with Proposition 7.5.34 and Lemma 7.5.7 (the main route, Steps 4 to 8). Let `V` have rank 1, with residue field `k`, and let `W` extend `V` to `Ω`. Let `R` be a good ring for `V` with parameters `ξ_1, ..., ξ_m` and `t`. Let `K/F` be a step of degree `p`, and let `D` be a derivation of `K` that kills `F`, with `J_R(D) = R`. Then HR(`F`) holds: there are `x_1, ..., x_m, t ∈ F` with free values such that `F` lies in the henselization of `k(x, t)`.
+
+The derivation maps `R` into `R` (Lemma 6.7.3). If `D t` generates `J_R(D)`, then Case 1 applies to `E = D / D t`. If not, some `D ξ_(i_1) / ξ_(i_1)` generates `J_R(D)`, and Case 2 applies to `E = (ξ_(i_1) / D ξ_(i_1)) D`. -/
+theorem hasRationalHenselianSubfield_of_isGoodRing (hW : W.comap (algebraMap K Ω) = V)
+    (hV : ringKrullDim V = 1) [Algebra k V] [IsScalarTower k V K]
+    (hres : Function.Surjective (algebraMap k (ResidueField V))) {R : Subalgebra k K}
+    {ξ : Fin m → R} {t : R} (hA : IsGoodRing V R ξ t) (hF : IsPStep F K p)
+    (D : Derivation k K K) (hDF : ∀ c ∈ F, D c = 0)
+    (hJ : logModule R D (fun i => (ξ i : K)) t = Submodule.span R {1}) :
+    HasRationalHenselianSubfield m k F (V.comap (algebraMap F K)) W := by
+  classical
+  obtain ⟨hreg, hess, hfr, -, -, -, -, -, -⟩ := id hA
+  have := hreg
+  have := hess
+  have hresR := T7GoodRing.IsGoodRing.exists_sub_mem_maximalIdeal hres hA
+  have hm := span_eq_maximalIdeal hA
+  have hξ0 : ∀ i, (ξ i : K) ≠ 0 := hA.coe_ne_zero
+  have hsmul : ∀ f : K, ∀ c ∈ F, (f • D) c = 0 := fun f c hc => by
+    rw [Derivation.smul_apply, hDF c hc, smul_zero]
+  have hone : (Submodule.span R {(1 : K)}) ≠ ⊥ := by
+    rw [Ne, Submodule.span_singleton_eq_bot]
+    exact one_ne_zero
+  by_cases hcase : logModule R D (fun i => (ξ i : K)) t = Submodule.span R {D t}
+  · have ht0 : D t ≠ 0 := by
+      intro h
+      rw [h, Submodule.span_singleton_eq_bot.mpr rfl, hJ] at hcase
+      exact hone hcase
+    obtain ⟨hJ1, hEt⟩ := caseOne_normalForm R D _ _ hcase ht0
+    exact caseOne hW hV hresR hA hF _ (hsmul _)
+      (apply_mem_of_logModule_eq hξ0 hm hresR _ hJ1) (exists_apply_eq_mul hξ0 _ hJ1) hEt
+  · obtain ⟨o, ho⟩ := exists_span_range_eq_span_singleton (R := R)
+      (logGen D (fun i => (ξ i : K)) t) hJ
+    cases o with
+    | none => exact (hcase ho).elim
+    | some i₁ =>
+      change logModule R D (fun i => (ξ i : K)) t =
+        Submodule.span R {D (ξ i₁) / ξ i₁} at ho
+      have hD1 : D (ξ i₁) ≠ 0 := by
+        intro h
+        rw [h, zero_div, Submodule.span_singleton_eq_bot.mpr rfl, hJ] at ho
+        exact hone ho
+      obtain ⟨hJ1, hE1⟩ := caseTwo_normalForm R D _ _ (hξ0 i₁) hD1 ho
+      obtain ⟨b, hbm, hb⟩ := caseTwo_apply_mem_maximalIdeal R D _ _
+        (div_ne_zero (hξ0 i₁) hD1) hJ1 hcase
+      exact caseTwo hW hV hresR hA hF _ (hsmul _)
+        (apply_mem_of_logModule_eq hξ0 hm hresR _ hJ1) (exists_apply_eq_mul hξ0 _ hJ1) i₁ hE1
+        ⟨b, hbm, hb⟩
+
+end GoodRing
 
 end T3GoodRingStep
 
