@@ -18,7 +18,7 @@ The setting is the setting of Section 3.50 of the handbook with `m = r`: `k` is 
 
 * `Singularity.PropertyMPthRootStep`: the form M of Target T7 (Definition 11.8.2 of the handbook).
 * `Singularity.PropertyMPthRootStepRamified` and `Singularity.PropertyMPthRootStepDefect`: the form M of Target T7 in case R and in case D. The statement in case D is Problem 2.8.19 of the handbook in the form M (Theorem 11.8.7, statement 2).
-* `Singularity.PropertyMRamifiedRadicalStep`: the ramified radical step `z ^ p = g` with `ν(g) ∉ pΓ` keeps the property M. This is Lemma 3.50.10 of the handbook for `ℓ = p`, with Proposition 3.50.7 to pass between good rings and the property M. It is a named statement and it is open in Lean.
+* `Singularity.PropertyMRamifiedRadicalStep`: the ramified radical step `z ^ p = g` with `ν(g) ∉ pΓ` keeps the property M. This is Lemma 3.50.10 of the handbook for `ℓ = p`, with Proposition 3.50.7 to pass between good rings and the property M. It is a named statement. `Singularity.T7RadicalStepM.propertyMRamifiedRadicalStep` proves it with no hypothesis.
 * `Singularity.PropertyMPthRootStepFinitelyGenerated`: the form M of Target T7 when the value group of `V` is finitely generated (cell 3 of the milestone).
 
 ## Main results
@@ -38,7 +38,7 @@ The rational base. Let the values of `u_1, ..., u_r` generate the value group of
 
 ## What is not proved
 
-* `PropertyMRamifiedRadicalStep` (Lemma 3.50.10 with Proposition 3.50.7) is open in Lean. Its proof in the handbook uses Lemma 3.50.6 (good rings from M), the chart of Lemma 3.50.3, the cone of Lemma 3.50.2 and Proposition 3.50.5 (a good ring lies over a rational base). So case R keeps the property M only from this named statement.
+* This file proves case R only from the named statement `PropertyMRamifiedRadicalStep` (Lemma 3.50.10 with Proposition 3.50.7). The module `Singularity.Valuation.T7RadicalStepM` proves that statement with no hypothesis, so case R keeps the property M with no hypothesis (`Singularity.T7RadicalStepM.propertyMPthRootStepRamified`).
 * Good rings (Definition 3.50.1) are not defined in Lean. So the parts of Propositions 2.8.17 and 2.8.18 on good rings are not in Lean: case R keeps a good ring, the Frobenius twist of a good ring (Proposition 2.8.17, parts 1 and 2), and a good ring of the field above in Proposition 2.8.18. Proposition 3.50.7 (M is the same as a good ring) is not in Lean.
 * The proof of Proposition 2.8.18 in the handbook uses Volume 5, Theorem 4.8.6. The Lean proof uses Target T1 in place of it, as Theorem 11.7.5 of the handbook does. The Lean statement does not ask that `u, x` are algebraically independent, that the values of `u` are linearly independent, or that `F = E(θ)`.
 * The form M of Target T7 in case D for a value group that is not finitely generated (Problem 2.8.19) is open. It is open for the wild fields of cell 4 with `r ≥ 3`.

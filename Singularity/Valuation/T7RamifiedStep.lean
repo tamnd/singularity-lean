@@ -29,7 +29,7 @@ The setting is the setting of Section 3.50 of the handbook: `k` is an algebraica
 
 ## Main results
 
-* `Singularity.T7RamifiedStep.exists_isGoodRing_of_pow_eq`: the chart of Lemma 3.50.10, Steps 2 to 5. Let `A` be a good ring of `K` with parameters `(x, t)`, let `u` be a unit of `A`, and let `z ^ ℓ = u x ^ a` with a prime `ℓ` that does not divide all `a_i`. If `L = K[z]`, then `L` has a good ring with the parameters `(x', t)`. The ring contains `A`.
+* `Singularity.T7RamifiedStep.exists_isGoodRing_of_pow_eq`: the chart of Lemma 3.50.10, Steps 2 to 5. Let `A` be a good ring of `K` with parameters `(x, t)`, let `u` be a unit of `A`, and let `z ^ ℓ = u x ^ a` with a prime `ℓ` that does not divide all `a_i`. If `L = K[z]`, then `L` has a good ring with the parameters `(x', t)`. The ring contains `A`, and `z` and each `x_i` are a unit times a Laurent monomial in `x'` (`Singularity.T7RamifiedStep.IsUnitMonomial`).
 * `Singularity.T7RamifiedStep.propertyMRamifiedRadicalStep_of_goodRing`: `PropertyMRamifiedRadicalStep p r` follows from `GoodRingMonomialOfPropertyM p r` and `PropertyMOfGoodRing p r` (Lemma 3.50.10 for `ℓ = p`, with Proposition 3.50.7).
 * `Singularity.T7RamifiedStep.propertyMOfGoodRing_of_rationalM`: `PropertyMOfGoodRing p m` follows from `Singularity.T3Assembly.RationalM p m` (Theorem 3.47.2 in case (a)) and `GoodRingLeHenselization p m` (Proposition 3.50.5). For a finitely generated value group, Target T1 gives the property M with no input.
 * `Singularity.T7RamifiedStep.propertyMRamifiedRadicalStep_of_rationalM`: `PropertyMRamifiedRadicalStep p r` follows from `GoodRingMonomialOfPropertyM p r`, `RationalM p r` and `GoodRingLeHenselization p r`.
@@ -48,7 +48,7 @@ The handbook proves Step 5 with Lemma 3.50.3. The Lean proof uses the dimension 
 
 ## What is not proved
 
-* `GoodRingMonomialOfPropertyM` (Lemma 3.50.6), `GoodRingLeHenselization` (Proposition 3.50.5) and `Singularity.T3Assembly.RationalM` (Theorem 3.47.2 in case (a), Theorem 7.5.30) are open in Lean. They are named statements, not axioms. The proof of Lemma 3.50.6 in the handbook uses the cone of Lemma 3.50.2 and the chart of Lemma 3.50.3. The proof of Proposition 3.50.5 uses the completion, flatness, étale algebras and the lifting property of henselian local rings. Theorem 3.47.2 uses the stability theorem of Kuhlmann. So `PropertyMRamifiedRadicalStep` is proved only from these three statements, and boxes A5 and B7 of #685 stay open.
+* `GoodRingMonomialOfPropertyM` (Lemma 3.50.6), `GoodRingLeHenselization` (Proposition 3.50.5) and `Singularity.T3Assembly.RationalM` (Theorem 3.47.2 in case (a), Theorem 7.5.30) are named statements, not axioms. `Singularity.Valuation.T7GoodRing` proves the first two. `RationalM` is proved only from the quoted input `LimitStepFactsRF` (`Singularity.Valuation.T3RationalMProof`). So this file proves `PropertyMRamifiedRadicalStep` only from these three statements. The module `Singularity.Valuation.T7RadicalStepM` proves it with no hypothesis, and does not use Proposition 3.50.7.
 * For `m = 0` the setting is empty, because a valuation of rank 1 has a rational rank of at least 1. The two named statements are stated for each `m`.
 
 ## References
@@ -200,10 +200,9 @@ def IsUnitMonomial (A : Subalgebra k L) (x : ι → L) (y : L) : Prop :=
 
 /-- The image in `L` of a power of a unit of `A` is the power of the image. -/
 theorem coe_units_zpow (w : Aˣ) (n : ℤ) : (((w ^ n : Aˣ) : A) : L) = ((w : A) : L) ^ n := by
-  have h : ((Units.map (A.val : A →* L) (w ^ n) : Lˣ) : L) =
-      ((Units.map (A.val : A →* L) w : Lˣ) : L) ^ n := by
-    rw [map_zpow, Units.val_zpow_eq_zpow_val]
-  simpa using h
+  have h := congrArg Units.val (map_zpow (Units.map (A.val : A →* L)) w n)
+  rw [Units.val_zpow_eq_zpow_val, Units.coe_map, Units.coe_map] at h
+  exact h
 
 theorem IsUnitMonomial.of_isUnit {w : A} (hw : IsUnit w) : IsUnitMonomial A x (w : L) :=
   ⟨hw.unit, 0, by rw [laurentMonomial_zero, mul_one, IsUnit.unit_spec]⟩
@@ -267,7 +266,7 @@ theorem IsUnitMonomial.isMonomial {ξ : ι → A} (hξ : Function.Injective ξ) 
   refine Finset.prod_congr rfl fun j _ => ?_
   congr 1
   simp_rw [hξ.eq_iff]
-  rw [Finset.sum_ite_eq' Finset.univ j e, if_pos (Finset.mem_univ j)]
+  simp
 
 end UnitMonomials
 

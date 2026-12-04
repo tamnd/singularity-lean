@@ -20,7 +20,9 @@ This module serves Target T7 of issue #685 (boxes A5, B7 and Level 7). It proves
 * `goodRingLeHenselization` proves the named statement `Singularity.GoodRingLeHenselization` (Proposition 3.50.5): a good ring of `K` with parameters `(x, t)` puts `K` in the henselization of `k(x, t)`.
 * `goodRingMonomialOfPropertyM` proves the named statement `Singularity.GoodRingMonomialOfPropertyM` (Lemma 3.50.6 for `A = k`): the property M gives a good ring on which each element of a finite set is a unit times a monomial.
 
-So the ramified radical step `Singularity.PropertyMRamifiedRadicalStep` (box B7), case R of the step of Target T7 (box A5, first part) and Theorem 11.8.7 need only the open named statement `Singularity.T3Assembly.RationalM` (`propertyMRamifiedRadicalStep`, `propertyMPthRootStepRamified` and `propertyMPthRootStep_iff_defect`).
+* `exists_isGoodRing_of_isState` is Lemma 3.50.6 over a given state: if each element of a finite set is a monomial of a state `(A₁, D₁)`, then a good ring `A ⊇ A₁` makes each of them a unit times a monomial. `Singularity.Valuation.T7RadicalStepM` uses it.
+
+So the ramified radical step `Singularity.PropertyMRamifiedRadicalStep` (box B7), case R of the step of Target T7 (box A5, first part) and Theorem 11.8.7 follow from the named statement `Singularity.T3Assembly.RationalM` (`propertyMRamifiedRadicalStep`, `propertyMPthRootStepRamified` and `propertyMPthRootStep_iff_defect`). The module `Singularity.Valuation.T7RadicalStepM` proves them with no hypothesis.
 -/
 
 open IsLocalRing Polynomial
