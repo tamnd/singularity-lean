@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Formalize the parts of the research note on `LU^reg` (local uniformization that keeps the regular locus regular) that are provable now, as its referee report checks them, for Target T8 (milestone S16, issue #686) and Section 12.18 of Volume 9 of the handbook. In `Singularity/Valuation/Uniformization/ValueSemigroupBasis.lean`, `Singularity.ValueSemigroupBasis.exists_basis_mem_of_closure_eq_top` proves Lemma 3.1 in the form of the referee report: a submonoid that generates a free abelian group of finite rank at least 2 contains a basis. `exists_basis_mem_valueSemigroup` is the form for the value semigroup of a ring with fraction field `K`, and `not_exists_basis_mem_closure_two_three` shows that the rank condition is necessary. In `Singularity/Valuation/Uniformization/ParametersPrescribedValues.lean`, `Singularity.ParametersPrescribedValues.exists_parameters_with_values` proves Lemma 3.2: a noetherian local ring dominated by a valuation of rank 1 has a system of parameters with prescribed values. The ring need not be a domain. In `Singularity/Valuation/T8LUReg.lean`, `Singularity.T8LUReg.HasLUIso` states `LU^iso` (Definition 1.2), and `regularPreservingLU_of_hasLUIso` and `hasLocalUniformization_of_regularPreservingLU` prove Lemma 1.3. Theorem 3.8 (Abhyankar valuations of rank 1 have `LU^iso`) is the open named statement `LUIsoRankOneAbhyankar`. `simultaneous_of_luIsoRankOneAbhyankar` proves Theorem 3.10 from it: `Sim` for one valuation with local uniformization, finitely many Abhyankar valuations of rank 1 and their coarsenings. `fundamentalOnProjective_of_luIsoRankOneAbhyankar` gives `Fund_4`, and `hasSimultaneousLocalUniformization_of_luIsoRankOneAbhyankar` gives `SimLU` with the fix of the referee report. Theorem 3.8, `Fund_4` and Target T8 are not proved.
+
 ## 0.9.11 - 2026-12-04
 
 ### Added

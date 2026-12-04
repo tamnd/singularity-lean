@@ -728,6 +728,7 @@ import Singularity.Valuation.T8NagataExtend
 import Singularity.Valuation.T8KernelTwoTrivial
 import Singularity.Valuation.T8KernelsQP
 import Singularity.Valuation.T8FiniteFundamental
+import Singularity.Valuation.T8LUReg
 import Singularity.Valuation.T8NagataDeligne
 import Singularity.Valuation.T8NagataSeparated
 import Singularity.Valuation.T8ProjectiveModels
