@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Valuation.T3CompletionDegree
 import Singularity.Valuation.T3PolynomialLine
 import Singularity.Valuation.T3StepFiniteGeneration
 
@@ -57,9 +58,7 @@ open Module
 
 namespace Singularity
 
-namespace T3PolynomialLine
-
-open T3RationalComplete T3StepCriterion
+namespace T3RationalComplete
 
 /-! ### Step 1 of Theorem A7.5 -/
 
@@ -68,18 +67,18 @@ section Relative
 variable {K : Type*} [Field K] {p : ℕ} [hp : Fact p.Prime] [CharP K p] {ι : Type*} [Fintype ι]
   [DecidableEq ι]
 
-omit [CharP K p] [DecidableEq ι] in
+omit hp [CharP K p] [DecidableEq ι] in
 /-- **A `p`-monomial with the support in `s`.** If `β i = 0` for each `i ∉ s`, then `w^β ∈ K^p(w_i : i ∈ s)`. -/
-theorem pmon_mem_adjoin (w : ι → K) (s : Set ι) {β : ι → Fin p} (hβ : ∀ i ∉ s, pexp β i = 0) :
+theorem pmon_mem_adjoin_image (w : ι → K) (s : Set ι) {β : ι → Fin p} (hβ : ∀ i ∉ s, pexp β i = 0) :
     pmon p w β ∈ IntermediateField.adjoin (pthPowers K p) (w '' s) := by
   rw [pmon_def]
   refine prod_mem fun i _ => ?_
   by_cases hi : i ∈ s
-  · exact pow_mem (IntermediateField.subset_adjoin _ _ ⟨i, hi, rfl⟩) _
+  · exact pow_mem (IntermediateField.subset_adjoin _ _ (Set.mem_image_of_mem w hi)) _
   · rw [hβ i hi, pow_zero]
     exact one_mem _
 
-namespace _root_.Singularity.T3RationalComplete.IsPBasisFamily
+namespace IsPBasisFamily
 
 variable {ξ : ι → K} (hξ : IsPBasisFamily p ξ)
 
@@ -97,7 +96,7 @@ theorem mem_adjoin_iff_coeff (s : Set ι) (x : K) :
     refine sum_mem fun β _ => ?_
     by_cases hβ : ∀ i ∉ s, pexp β i = 0
     · exact mul_mem (IntermediateField.algebraMap_mem _
-        (⟨hξ.coeff x β ^ p, pow_mem_pthPowers p _⟩ : pthPowers K p)) (pmon_mem_adjoin ξ s hβ)
+        (⟨hξ.coeff x β ^ p, pow_mem_pthPowers p _⟩ : pthPowers K p)) (pmon_mem_adjoin_image ξ s hβ)
     · obtain ⟨i, hi, hβi⟩ : ∃ i, i ∉ s ∧ pexp β i ≠ 0 := by
         by_contra h'
         push Not at h'
@@ -148,7 +147,7 @@ theorem exists_adjoin_eq (E : IntermediateField (pthPowers K p) K) :
       exact hmem i hi
     by_cases hle : E ≤ IntermediateField.adjoin (pthPowers K p) (ξ' '' s)
     · exact ⟨ξ', hξ', s, fun i hi => hfix i hi, le_antisymm hle hle'⟩
-    obtain ⟨g, hgE, hg⟩ := SetLike.not_le_iff_exists.mp hle
+    obtain ⟨g, hgE, hg⟩ := IsConcreteLE.not_le_iff_exists.mp hle
     obtain ⟨j, hj, hgj⟩ := hξ'.exists_not_mem_adjoin_compl hg
     have hj' : j ∉ s := fun h => hj (Finset.mem_coe.mpr h)
     refine ih (Function.update ξ' j g) (insert j s) (hξ'.update j hgj) (fun i hi => ?_)
@@ -219,7 +218,7 @@ theorem exists_adjoin_compl_eq {E : IntermediateField (pthPowers K p) K} (hE : f
     (Set.image_mono fun l hl (h : l = j) => hj (h ▸ hl))) ?_⟩
   exact IntermediateField.adjoin.mono _ _ _ (Set.image_mono fun l (hl : l ≠ j) => hs l hl)
 
-end _root_.Singularity.T3RationalComplete.IsPBasisFamily
+end IsPBasisFamily
 
 /-- **A field over `k` that contains `K^p`, as a field over `K^p`.** -/
 def toPth {k : Type*} [Field k] [Algebra k K] (E : IntermediateField k K)
@@ -257,6 +256,12 @@ theorem exists_adjoin_compl_eq_of_finrank_eq {k : Type*} [Field k] [Algebra k K]
 
 end Relative
 
+end T3RationalComplete
+
+namespace T3PolynomialLine
+
+open T3RationalComplete T3StepCriterion
+
 /-! ### The closure claim of Corollary A7.7 -/
 
 section Closure
@@ -277,7 +282,7 @@ theorem approxSubfield_le_adjoin (w : ι → K) (s : Set ι) :
         (IntermediateField.adjoin (pthPowers K p) (w '' s)).toSubalgebra.toSubmodule := by
       refine Submodule.span_le.mpr ?_
       rintro _ ⟨β, hβ, rfl⟩
-      exact pmon_mem_adjoin w s hβ
+      exact pmon_mem_adjoin_image w s hβ
     exact hle
   have hfin : FiniteDimensional (pthPowers K p) (pspan p w s) :=
     FiniteDimensional.span_of_finite (pthPowers K p) (Set.toFinite _)
@@ -448,8 +453,8 @@ theorem IsDescentElement.map_algEquiv (σ : L ≃ₐ[k] L') (hσ : ∀ x, w' (σ
   obtain ⟨hc, ζ, hζ, j, hj⟩ := h
   refine ⟨fun b hb => hc (σ.symm b) ?_, σ ∘ ζ, hζ.map_algEquiv σ hσ, j, ?_⟩
   · rw [← map_pow, hb, AlgEquiv.symm_apply_apply]
-  · have h1 := congrArg (fun S : Subfield L => S.map (σ.toRingEquiv : L →+* L')) hj
-    simp only at h1
+  · have h1 : (pthPowerAdjoin p c).map (σ.toRingEquiv : L →+* L') =
+        (pthPowerAdjoin p (ζ j)).map (σ.toRingEquiv : L →+* L') := by rw [hj]
     rw [pthPowerAdjoin_map, pthPowerAdjoin_map] at h1
     exact h1
 
@@ -508,10 +513,11 @@ theorem conjDerivation_apply_eq_zero_iff (E : IntermediateField k K) :
     (∀ e ∈ E, conjDerivation φ D' e = 0) ↔ ∀ e ∈ E.map (φ : K →ₐ[k] K), D' e = 0 := by
   constructor
   · intro h e he
-    obtain ⟨x, hx, rfl⟩ := IntermediateField.mem_map.mp he
+    rw [IntermediateField.mem_map] at he
+    obtain ⟨x, hx, rfl⟩ := he
     exact (map_eq_zero_iff _ φ.symm.injective).mp (h x hx)
   · intro h e he
-    rw [conjDerivation_apply, h _ (IntermediateField.mem_map.mpr ⟨e, he, rfl⟩), map_zero]
+    rw [conjDerivation_apply, h (φ e) ⟨e, he, rfl⟩, map_zero]
 
 /-- **The ring `k[φ⁻¹ ∘ ζ]`.** `x ∈ k[φ⁻¹ ∘ ζ]` if and only if `φ x ∈ k[ζ]`. So `k[φ⁻¹ ∘ ζ] = φ⁻¹(k[ζ])`. -/
 theorem mem_adjoin_symm_comp_iff {ι : Type*} (ζ : ι → K) (x : K) :
