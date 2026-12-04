@@ -14,6 +14,7 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 
 * `Singularity.T3BaseChangeSplit.hrWith_fieldFn_of_temkinOver`: Theorem 7.4.19 (Theorem 6.9.9), the case `d = m + 1`, from the corrected statement `TemkinSplitDiscOver`.
 * `Singularity.T3BaseChangeSplit.hrWith_fieldFn_of_temkin`: the same from `TemkinSplitDisc`, which is false as stated.
+* `Singularity.T3BaseChangeSplit.hrWith_fieldFn_of_temkinOver_rankOne`: the same from `TemkinSplitDiscOver` and the form in rank one `KnafKuhlmannTrivialBaseRankOne` of the theorem of Knaf and Kuhlmann.
 * `Singularity.T3BaseChangeSplit.exists_not_isLimit`: `F ⊄ C_x` if `d = m + 1`, by Corollary 7.2.13 (Corollary 6.8.10).
 * `Singularity.T3BaseChangeSplit.coe_hatK`: the field `\hat K_n` of `T3SplitDisc` is the closure of `K_n = k(u)`.
 * `Singularity.T3BaseChangeSplit.exists_primitive`: the theorem of the primitive element for `l = \hat K_n(B)`.
@@ -234,10 +235,9 @@ theorem exists_not_isLimit {F : IntermediateField k Ω} {x : Fin m → Ω} (hxF 
   exact absurd hle (not_le.2 (Nat.pow_lt_pow_right hp.out.one_lt (Nat.lt_succ_self m)))
 
 include hp in
-/-- **Theorem 7.4.19, the case `d = m + 1`, over `k`** (Volume 9 of the handbook, which is Theorem 6.9.9). Assume the corrected theorem of Temkin in the field form (`TemkinSplitDiscOver`), the theorem of Knaf and Kuhlmann and the perturbation of generators. Let `F` be finitely generated over `k` with `d = m + 1`, let `x ∈ F^m` be nonzero with values that are linearly independent over `ℚ`, let `F` be separable over `k(x, t)`, and let each value of `F` have a power in the values of `K = k(x)`. Then there is `n₀` such that for each `n ≥ n₀` and each `u` with `u_i ^ p ^ n = x_i` there are `y ∈ F_n^m` and `T' ∈ F_n` such that HR(`F_n`) holds with `(y, T')` and HR(`E_n`) holds with `(y ^ p ^ n, T' ^ p ^ n)`. -/
-theorem hrWith_fieldFn_of_temkinOver (hT : TemkinSplitDiscOver.{u} p)
-    (hKK : KnafKuhlmannTrivialBase.{u})
-    (hP : PerturbationOfGenerators.{u})
+/-- **Theorem 7.4.19, the case `d = m + 1`, over `k`, from the form in rank one of the theorem of Knaf and Kuhlmann** (Volume 9 of the handbook, which is Theorem 6.9.9). This is `hrWith_fieldFn_of_temkinOver` with `KnafKuhlmannTrivialBaseRankOne` in place of `KnafKuhlmannTrivialBase`. The valuation has values in `ℝ≥0`, so the form in rank one is sufficient. -/
+theorem hrWith_fieldFn_of_temkinOver_rankOne (hT : TemkinSplitDiscOver.{u} p)
+    (hKK : KnafKuhlmannTrivialBaseRankOne.{u}) (hP : PerturbationOfGenerators.{u})
     (hW : ringKrullDim (Valued.v : Valuation Ω ℝ≥0).valuationSubring = 1) (hm : 0 < m)
     (hk : ∀ c : k, c ≠ 0 →
       (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (algebraMap k Ω c) = 1)
@@ -336,10 +336,36 @@ theorem hrWith_fieldFn_of_temkinOver (hT : TemkinSplitDiscOver.{u} p)
     · exact closure_minimal (hlT1.trans hhatF) isClosed_closure
     · refine closure_minimal (fun z hz => ?_) isClosed_closure
       exact closure_mono hlT2 (isLimit_iff_mem_closure.1 (hlim z (hFnF hz)))
-  obtain ⟨y, T', -, h1, h2⟩ := hrWith_fieldFn_of_coordinate hKK hP hW hm hk hres hFfg hxF hx0 hx
-    htF hind hsep hd n hu hL₀ hb hl hρ0 (fun c hc => hρ c hc) hlT (B := Fn)
+  obtain ⟨y, T', -, h1, h2⟩ := hrWith_fieldFn_of_coordinate_rankOne hKK hP hW hm hk hres hFfg hxF
+    hx0 hx htF hind hsep hd n hu hL₀ hb hl hρ0 (fun c hc => hρ c hc) hlT (B := Fn)
     (fun z hz => subset_fieldFn F u hz) le_rfl (hhatF hTm)
   exact ⟨y, T', h1, h2⟩
+
+include hp in
+/-- **Theorem 7.4.19, the case `d = m + 1`, over `k`** (Volume 9 of the handbook, which is Theorem 6.9.9). Assume the corrected theorem of Temkin in the field form (`TemkinSplitDiscOver`), the theorem of Knaf and Kuhlmann and the perturbation of generators. Let `F` be finitely generated over `k` with `d = m + 1`, let `x ∈ F^m` be nonzero with values that are linearly independent over `ℚ`, let `F` be separable over `k(x, t)`, and let each value of `F` have a power in the values of `K = k(x)`. Then there is `n₀` such that for each `n ≥ n₀` and each `u` with `u_i ^ p ^ n = x_i` there are `y ∈ F_n^m` and `T' ∈ F_n` such that HR(`F_n`) holds with `(y, T')` and HR(`E_n`) holds with `(y ^ p ^ n, T' ^ p ^ n)`. -/
+theorem hrWith_fieldFn_of_temkinOver (hT : TemkinSplitDiscOver.{u} p)
+    (hKK : KnafKuhlmannTrivialBase.{u})
+    (hP : PerturbationOfGenerators.{u})
+    (hW : ringKrullDim (Valued.v : Valuation Ω ℝ≥0).valuationSubring = 1) (hm : 0 < m)
+    (hk : ∀ c : k, c ≠ 0 →
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ (Valued.v : Valuation Ω ℝ≥0).valuationSubring, ∃ c : k,
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a - algebraMap k Ω c) < 1)
+    {F : IntermediateField k Ω} (hFfg : F.FG) {x : Fin m → Ω} (hxF : ∀ i, x i ∈ F)
+    (hx0 : ∀ i, x i ≠ 0) (hx : HasFreeValues (Valued.v : Valuation Ω ℝ≥0).valuationSubring x)
+    {t : Ω} (htF : t ∈ F) (hind : AlgebraicIndependent k (pairFamily x t))
+    (hsep : ∀ z ∈ F, IsSeparable (adjoin k (insert t (Set.range x))) z)
+    (htor : ∀ a ∈ F, a ≠ 0 → ∃ N : ℕ, 0 < N ∧ ∃ b ∈ genField k x,
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a ^ N) =
+        (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation b)
+    (hd : pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) :
+    ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ u : Fin m → Ω, (∀ i, u i ^ p ^ n = x i) →
+      ∃ (y : Fin m → Ω) (T' : Ω),
+        HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring (fieldFn k F u).toSubfield y T' ∧
+        HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring (fieldEn p F x n)
+          (fun i => y i ^ p ^ n) (T' ^ p ^ n) :=
+  hrWith_fieldFn_of_temkinOver_rankOne hT hKK.rankOne hP hW hm hk hres hFfg hxF hx0 hx htF hind
+    hsep htor hd
 
 include hp in
 /-- **Theorem 7.4.19, the case `d = m + 1`** (Volume 9 of the handbook, which is Theorem 6.9.9). Assume the theorem of Temkin in the field form (`TemkinSplitDisc`, which is false as stated; see `hrWith_fieldFn_of_temkinOver` for the corrected form), the theorem of Knaf and Kuhlmann and the perturbation of generators. Let `F` be finitely generated over `k` with `d = m + 1`, let `x ∈ F^m` be nonzero with values that are linearly independent over `ℚ`, let `F` be separable over `k(x, t)`, and let each value of `F` have a power in the values of `K = k(x)`. Then there is `n₀` such that for each `n ≥ n₀` and each `u` with `u_i ^ p ^ n = x_i` there are `y ∈ F_n^m` and `T' ∈ F_n` such that HR(`F_n`) holds with `(y, T')` and HR(`E_n`) holds with `(y ^ p ^ n, T' ^ p ^ n)`. -/

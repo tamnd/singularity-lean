@@ -650,6 +650,7 @@ import Singularity.Valuation.T3DenseRationalAll
 import Singularity.Valuation.T3CompletionPPowers
 import Singularity.Valuation.T3StepUpLink
 import Singularity.Valuation.T3HRLargeProof
+import Singularity.Valuation.T3RankOneDefectless
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM

@@ -16506,6 +16506,126 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.14 ([KK05, Theorem 3.4]) of the handbook: the quoted input T3QuotedInputs.KnafKuhlmannTrivialBase from AbhyankarDefectlessHigherRank."
+    - name: Singularity.T3QuotedInputs.AbhyankarDefectlessRankOne
+      kind: definition
+      status: proved
+      note: "Volume 9, Corollary 5.12.4, part 1, of the handbook, in rank one: the statement of AbhyankarDefectless for a valuation ring W with an archimedean value group. Target T3 uses AbhyankarDefectless only in this form (issue #673, box L2). It is a definition, not an axiom. T3RankOneDefectless.abhyankarDefectlessRankOne_holds proves it."
+    - name: Singularity.T3QuotedInputs.AbhyankarDefectless.rankOne
+      kind: theorem
+      status: proved
+      note: "AbhyankarDefectless gives AbhyankarDefectlessRankOne."
+    - name: Singularity.T3QuotedInputs.KnafKuhlmannTrivialBaseRankOne
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 7.4.14 ([KK05, Theorem 3.4]) of the handbook, in rank one: the statement of KnafKuhlmannTrivialBase for a valuation ring W with an archimedean value group. It is a definition, not an axiom. T3RankOneDefectless.knafKuhlmannTrivialBaseRankOne_holds proves it."
+    - name: Singularity.T3QuotedInputs.KnafKuhlmannTrivialBase.rankOne
+      kind: theorem
+      status: proved
+      note: "KnafKuhlmannTrivialBase gives KnafKuhlmannTrivialBaseRankOne."
+    - name: Singularity.T3KnafKuhlmannFromStability.exists_free_basis_of_isDefectlessIn
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.14 ([KK05, Theorem 3.4]) of the handbook at one valuation ring W: if the henselization of k(z) is defectless for each z with free values, then a finitely generated field F has a basis with free values and F lies in its henselization."
+    - name: Singularity.T3KnafKuhlmannFromStability.knafKuhlmannTrivialBaseRankOne_of_abhyankarDefectlessRankOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.14 ([KK05, Theorem 3.4]) of the handbook, in rank one: KnafKuhlmannTrivialBaseRankOne from AbhyankarDefectlessRankOne."
+    - name: Singularity.T3AbhyankarSubfield.exists_free_basis_henselization_rankOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.17 (Lemma 6.9.7) of the handbook, the step with Theorem 7.4.14, from KnafKuhlmannTrivialBaseRankOne at a valuation ring with an archimedean value group."
+    - name: Singularity.T3FiniteExtensionHR.mulArchimedean_valuationSubring
+      kind: theorem
+      status: proved
+      note: "The valuation ring of a valuation with values in the nonnegative reals has an archimedean value group."
+    - name: Singularity.T3FiniteExtensionHR.exists_finite_extension_hr_rankOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.17 (Lemma 6.9.7) of the handbook, from KnafKuhlmannTrivialBaseRankOne."
+    - name: Singularity.T3BaseChangeHR.hrWith_fieldFn_of_coordinate_rankOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18 and Theorem 7.4.19 of the handbook, from KnafKuhlmannTrivialBaseRankOne."
+    - name: Singularity.T3HRCriterionSplit.hrWith_of_condG_rankOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook, statement 2 gives statement 1, from KnafKuhlmannTrivialBaseRankOne."
+    - name: Singularity.T3HRCriterionSplit.hr_tfae_rankOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook, from KnafKuhlmannTrivialBaseRankOne."
+    - name: Singularity.T3BaseChangeSplit.hrWith_fieldFn_of_temkinOver_rankOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1, from TemkinSplitDiscOver and KnafKuhlmannTrivialBaseRankOne."
+    - name: Singularity.T3PerturbDischarged.hrWith_fieldFn_of_temkinOver_rankOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1, from TemkinSplitDiscOver and KnafKuhlmannTrivialBaseRankOne."
+    - name: Singularity.T3PerturbDischarged.hr_tfae_rankOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook, from KnafKuhlmannTrivialBaseRankOne."
+    - name: Singularity.T3RankOneDim.hrWith_fieldFn_of_temkinOver_rankOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1, from TemkinSplitDiscOver and KnafKuhlmannTrivialBaseRankOne, with no hypothesis on the dimension."
+    - name: Singularity.T3RankOneDim.hr_tfae_rankOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook, from KnafKuhlmannTrivialBaseRankOne, with no hypothesis on the dimension."
+    - name: Singularity.T3LimitStepRF.henselizationDefect_eq_one_of_isDefectlessIn
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 5.12.4, part 1, of the handbook, at one valuation ring W: a defectless henselization of k(z) gives the defect 1 for each finite extension of k(x) in an algebraic closure."
+    - name: Singularity.T3RankOneDefectless.abhyankarDefectlessRankOne_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 5.12.4, part 1, with Theorem 5.11.9, part 1, and Remark 5.11.8, of the handbook: AbhyankarDefectlessRankOne with no hypothesis (issue #673, box L2)."
+    - name: Singularity.T3RankOneDefectless.knafKuhlmannTrivialBaseRankOne_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.14 ([KK05, Theorem 3.4]) of the handbook, in rank one: KnafKuhlmannTrivialBaseRankOne with no hypothesis."
+    - name: Singularity.T3RankOneDefectless.mulArchimedean_of_compatible
+      kind: theorem
+      status: proved
+      note: "Volume 9, Definition 7.5.9 of the handbook: a valuation ring of an algebraic extension of K_0 that is compatible with a valuation ring of dimension 1 has an archimedean value group."
+    - name: Singularity.T3RankOneDefectless.henselizationDefect_eq_one_of_rankOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 5.12.4, part 1, of the handbook: the bridge of box L1 with the condition ringKrullDim V = 1 and no named hypothesis."
+    - name: Singularity.T3RankOneDefectless.limitStepFactsRF_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.45 and Corollary 5.12.4, part 1, of the handbook, with Definition 7.5.9: LimitStepFactsRF r with no hypothesis."
+    - name: Singularity.T3RankOneDefectless.rationalM_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.5.30 of the handbook, with Lemma 7.5.45 and Corollary 5.12.4, part 1: the field rationalM of T3Assembly.T3Hypotheses with no hypothesis."
+    - name: Singularity.T3RankOneDefectless.hrWith_fieldFn_of_temkinOver_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1, with TemkinSplitDiscOver as the only named hypothesis."
+    - name: Singularity.T3RankOneDefectless.hr_tfae_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook, with no named hypothesis."
+    - name: Singularity.T3RankOneDefectless.hrLargeOfStep_of_temkinOver_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.27, part 4 (Theorem 6.11.10, part 4), of the handbook: the named statement T3Assembly.HRLargeOfStep p r with TemkinSplitDiscOver p as the only named hypothesis (issue #673, boxes L2 and B7c)."
+    - name: Singularity.T3HRLargeProof.exists_isDenseCoordinates_of_temkin_rankOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.27, part 4, of the handbook, in a complete field, from TemkinSplitDiscOver and KnafKuhlmannTrivialBaseRankOne."
+    - name: Singularity.T3HRLargeProof.hasRationalHenselianSubfield_of_isAnalyticCompletion_rankOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.27, part 4, of the handbook: HR(K) in the case d = r + 1, from TemkinSplitDiscOver and KnafKuhlmannTrivialBaseRankOne."
+    - name: Singularity.T3HRLargeProof.hrLargeOfStep_of_temkinOver_rankOne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.27, part 4, of the handbook: HRLargeOfStep p r from TemkinSplitDiscOver and KnafKuhlmannTrivialBaseRankOne."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved

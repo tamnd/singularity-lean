@@ -19,6 +19,7 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 * `Singularity.T3RankOneDim.hrWith_fieldFn_of_temkin`: Theorem 7.4.19, the case `d = m + 1`, without the hypothesis `ringKrullDim W = 1`.
 * `Singularity.T3RankOneDim.hrWith_fieldFn_of_temkinOver`: the same with the corrected statement `TemkinSplitDiscOver`. The statement `TemkinSplitDisc` is false as stated.
 * `Singularity.T3RankOneDim.hr_tfae`: Proposition 7.4.25, without the hypothesis `ringKrullDim W = 1`.
+* `Singularity.T3RankOneDim.hrWith_fieldFn_of_temkinOver_rankOne` and `Singularity.T3RankOneDim.hr_tfae_rankOne`: the same two results with the form in rank one `KnafKuhlmannTrivialBaseRankOne` of the theorem of Knaf and Kuhlmann. `T3RankOneDefectless.lean` proves this form.
 
 ## The proof
 
@@ -121,6 +122,29 @@ variable {Ω : Type u} [Field Ω] [Valued Ω ℝ≥0] [IsAlgClosed Ω] [Complete
   [(Valued.v : Valuation Ω ℝ≥0).IsNontrivial] {p : ℕ} [hp : Fact p.Prime] [CharP Ω p]
   {k : Subfield Ω} [IsAlgClosed k] {m : ℕ}
 
+/-- **Theorem 7.4.19, the case `d = m + 1`, over `k`, from the form in rank one of the theorem of Knaf and Kuhlmann** (Volume 9 of the handbook, which is Theorem 6.9.9). This is `hrWith_fieldFn_of_temkinOver` with `KnafKuhlmannTrivialBaseRankOne` in place of `KnafKuhlmannTrivialBase`. The theorem `Singularity.T3RankOneDefectless.hrWith_fieldFn_of_temkinOver_holds` removes this hypothesis. -/
+theorem hrWith_fieldFn_of_temkinOver_rankOne (hT : TemkinSplitDiscOver.{u} p)
+    (hKK : KnafKuhlmannTrivialBaseRankOne.{u}) (hm : 0 < m)
+    (hk : ∀ c : k, c ≠ 0 →
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ (Valued.v : Valuation Ω ℝ≥0).valuationSubring, ∃ c : k,
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a - algebraMap k Ω c) < 1)
+    {F : IntermediateField k Ω} (hFfg : F.FG) {x : Fin m → Ω} (hxF : ∀ i, x i ∈ F)
+    (hx0 : ∀ i, x i ≠ 0) (hx : HasFreeValues (Valued.v : Valuation Ω ℝ≥0).valuationSubring x)
+    {t : Ω} (htF : t ∈ F) (hind : AlgebraicIndependent k (pairFamily x t))
+    (hsep : ∀ z ∈ F, IsSeparable (adjoin k (insert t (Set.range x))) z)
+    (htor : ∀ a ∈ F, a ≠ 0 → ∃ N : ℕ, 0 < N ∧ ∃ b ∈ genField k x,
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a ^ N) =
+        (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation b)
+    (hd : pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) :
+    ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ u : Fin m → Ω, (∀ i, u i ^ p ^ n = x i) →
+      ∃ (y : Fin m → Ω) (T' : Ω),
+        HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring (fieldFn k F u).toSubfield y T' ∧
+        HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring (fieldEn p F x n)
+          (fun i => y i ^ p ^ n) (T' ^ p ^ n) :=
+  T3PerturbDischarged.hrWith_fieldFn_of_temkinOver_rankOne hT hKK
+    (ringKrullDim_valuationSubring_eq_one _) hm hk hres hFfg hxF hx0 hx htF hind hsep htor hd
+
 /-- **Theorem 7.4.19, the case `d = m + 1`** (Volume 9 of the handbook, which is Theorem 6.9.9). This is `T3PerturbDischarged.hrWith_fieldFn_of_temkin` without the hypothesis `ringKrullDim W = 1`, which holds by `ringKrullDim_valuationSubring_eq_one`. The theorem of Temkin and the theorem of Knaf and Kuhlmann are the named hypotheses. -/
 theorem hrWith_fieldFn_of_temkin (hT : TemkinSplitDisc.{u} p) (hKK : KnafKuhlmannTrivialBase.{u})
     (hm : 0 < m)
@@ -143,6 +167,22 @@ theorem hrWith_fieldFn_of_temkin (hT : TemkinSplitDisc.{u} p) (hKK : KnafKuhlman
           (fun i => y i ^ p ^ n) (T' ^ p ^ n) :=
   T3PerturbDischarged.hrWith_fieldFn_of_temkin hT hKK (ringKrullDim_valuationSubring_eq_one _) hm
     hk hres hFfg hxF hx0 hx htF hind hsep htor hd
+
+/-- **Proposition 7.4.25, from the form in rank one of the theorem of Knaf and Kuhlmann** (Volume 9 of the handbook, which is Proposition 6.9.14). This is `hr_tfae` with `KnafKuhlmannTrivialBaseRankOne` in place of `KnafKuhlmannTrivialBase`. The theorem `Singularity.T3RankOneDefectless.hr_tfae_holds` removes this hypothesis. -/
+theorem hr_tfae_rankOne (hKK : KnafKuhlmannTrivialBaseRankOne.{u}) (hm : 0 < m)
+    (hk : ∀ c : k, c ≠ 0 →
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ (Valued.v : Valuation Ω ℝ≥0).valuationSubring, ∃ c : k,
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a - algebraMap k Ω c) < 1)
+    {F : IntermediateField k Ω} (hFfg : F.FG)
+    (hd : pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) :
+    List.TFAE
+      [∃ (y : Fin m → Ω) (t : Ω),
+          HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring F.toSubfield y t,
+        ∃ (x : Fin m → Ω) (t : Ω) (n : ℕ), IsAdmissible k F x t ∧ CondG p F x n,
+        ∃ (x : Fin m → Ω) (t : Ω), IsAdmissible k F x t ∧ CondG p F x 0] :=
+  T3PerturbDischarged.hr_tfae_rankOne hKK (ringKrullDim_valuationSubring_eq_one _) hm hk hres
+    hFfg hd
 
 /-- **Theorem 7.4.19, the case `d = m + 1`, over `k`** (Volume 9 of the handbook, which is Theorem 6.9.9). This is `T3PerturbDischarged.hrWith_fieldFn_of_temkinOver` without the hypothesis `ringKrullDim W = 1`, which holds by `ringKrullDim_valuationSubring_eq_one`. The corrected theorem of Temkin (`TemkinSplitDiscOver`) and the theorem of Knaf and Kuhlmann are the named hypotheses. -/
 theorem hrWith_fieldFn_of_temkinOver (hT : TemkinSplitDiscOver.{u} p)
@@ -181,7 +221,7 @@ theorem hr_tfae (hKK : KnafKuhlmannTrivialBase.{u}) (hm : 0 < m)
           HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring F.toSubfield y t,
         ∃ (x : Fin m → Ω) (t : Ω) (n : ℕ), IsAdmissible k F x t ∧ CondG p F x n,
         ∃ (x : Fin m → Ω) (t : Ω), IsAdmissible k F x t ∧ CondG p F x 0] :=
-  T3PerturbDischarged.hr_tfae hKK (ringKrullDim_valuationSubring_eq_one _) hm hk hres hFfg hd
+  hr_tfae_rankOne hKK.rankOne hm hk hres hFfg hd
 
 end Main
 

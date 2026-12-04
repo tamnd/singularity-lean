@@ -22,6 +22,7 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 * `Singularity.T3QuotedInputs.TemkinTypeFourSplit p`: the theorem of Temkin [Tem13, Theorem 3.2.3] in field form: over a perfect, complete and not trivially valued field `k` with an algebraically closed residue field, a one-dimensional field `K` of type 4 is the closure of `l(T)` for a field `l` that is finite over `k` (box K1 of issue #673).
 * `Singularity.T3QuotedInputs.KnafKuhlmannTrivialBase`: the theorem of Knaf and Kuhlmann [KK05, Theorem 3.4] (Theorem 7.4.14, which is Theorem 6.9.4), for a trivially valued algebraically closed base field, in the form that the proof of Lemma 7.4.17 uses.
 * `Singularity.T3QuotedInputs.AbhyankarDefectless`: the generalized stability theorem of Kuhlmann [Kuh10, Theorem 1.1] in the Abhyankar case over a trivially valued algebraically closed base field: the henselization of `k(z)` is defectless when the values of `z` are free (Corollary 5.12.4, part 1, for a valuation of rank one). The file `T3KnafKuhlmannFromStability.lean` proves `KnafKuhlmannTrivialBase` from it.
+* `Singularity.T3QuotedInputs.AbhyankarDefectlessRankOne` and `Singularity.T3QuotedInputs.KnafKuhlmannTrivialBaseRankOne`: the same two statements for a valuation with an archimedean value group. Target T3 uses them only in this case, and `T3RankOneDefectless.lean` proves both without a hypothesis.
 * `Singularity.T3QuotedInputs.IsAnalyticBound k W ζ c`: the family `ζ` is analytically bounded with a bound given by the values of `c` (Definition 3.52.3).
 * `Singularity.T3QuotedInputs.PerturbationOfGenerators`: the perturbation of generators, Theorem 3.52.6.
 * `Singularity.T3QuotedInputs.T3SplitDiscHypotheses p`: the three named hypotheses.
@@ -256,6 +257,47 @@ def AbhyankarDefectless : Prop :=
     (∀ a ∈ W, ∃ c : k, W.valuation (a - algebraMap k Ω c) < 1) →
     ∀ (m : ℕ) (z : Fin m → Ω), (∀ i, z i ≠ 0) → HasFreeValues W z →
       UnionLevels.IsDefectlessIn W (henselization W.valuation (adjoin k (Set.range z))).toSubfield
+
+/-- **The henselization of an Abhyankar base is defectless, in rank one** (Volume 9, Corollary 5.12.4, part 1, of the handbook, with Theorem 5.11.9, part 1). This is the statement of `AbhyankarDefectless` with one more condition: the value group of `W` is archimedean (`MulArchimedean`), that is, the valuation has rank one or is trivial.
+
+Target T3 uses `AbhyankarDefectless` only at valuation rings of this kind. Box L1 uses it at an extension to an algebraic closure of a valuation of rank one, and box L3 uses it at the valuation of Lemma 7.4.17, which has values in `ℝ≥0`.
+
+Status of the source: proved in Lean as `Singularity.T3RankOneDefectless.abhyankarDefectlessRankOne_holds`, from Theorem 5.11.9, part 1, and Remark 5.11.8 of the handbook. -/
+def AbhyankarDefectlessRankOne : Prop :=
+  ∀ (k Ω : Type u) [Field k] [IsAlgClosed k] [Field Ω] [IsAlgClosed Ω] [Algebra k Ω]
+    (W : ValuationSubring Ω), MulArchimedean W.ValueGroupˣ →
+    (∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1) →
+    (∀ a ∈ W, ∃ c : k, W.valuation (a - algebraMap k Ω c) < 1) →
+    ∀ (m : ℕ) (z : Fin m → Ω), (∀ i, z i ≠ 0) → HasFreeValues W z →
+      UnionLevels.IsDefectlessIn W (henselization W.valuation (adjoin k (Set.range z))).toSubfield
+
+/-- `AbhyankarDefectless` gives its form in rank one. -/
+theorem AbhyankarDefectless.rankOne (h : AbhyankarDefectless.{u}) :
+    AbhyankarDefectlessRankOne.{u} := by
+  intro k Ω _ _ _ _ _ W _
+  exact h k Ω W
+
+/-- **The theorem of Knaf and Kuhlmann over a trivially valued base, in rank one** (Volume 9, Theorem 7.4.14 of the handbook, [KK05, Theorem 3.4], in the form that the proof of Lemma 7.4.17 uses). This is the statement of `KnafKuhlmannTrivialBase` with one more condition: the value group of `W` is archimedean (`MulArchimedean`), that is, the valuation has rank one or is trivial.
+
+The proof of Lemma 7.4.17 uses `KnafKuhlmannTrivialBase` only at the valuation of `Ω` with values in `ℝ≥0`, so this form is sufficient for Target T3.
+
+Status of the source: proved in Lean as `Singularity.T3RankOneDefectless.knafKuhlmannTrivialBaseRankOne_holds`, from `AbhyankarDefectlessRankOne` by the proof of Theorem J13.2 of the research notes of the project. -/
+def KnafKuhlmannTrivialBaseRankOne : Prop :=
+  ∀ (k Ω : Type u) [Field k] [IsAlgClosed k] [Field Ω] [IsAlgClosed Ω] [Algebra k Ω]
+    (W : ValuationSubring Ω), MulArchimedean W.ValueGroupˣ →
+    (∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1) →
+    (∀ a ∈ W, ∃ c : k, W.valuation (a - algebraMap k Ω c) < 1) →
+    ∀ (F : IntermediateField k Ω) (ρ : ℕ), F.FG → Algebra.trdeg k F = ρ →
+      (∃ z : Fin ρ → Ω, (∀ i, z i ∈ F) ∧ (∀ i, z i ≠ 0) ∧ HasFreeValues W z) →
+      ∃ x : Fin ρ → Ω, (∀ i, x i ∈ F) ∧ AlgebraicIndependent k x ∧ (∀ i, x i ≠ 0) ∧
+        HasFreeValues W x ∧
+        ∀ a ∈ F, a ∈ henselization W.valuation (adjoin k (Set.range x))
+
+/-- `KnafKuhlmannTrivialBase` gives its form in rank one. -/
+theorem KnafKuhlmannTrivialBase.rankOne (h : KnafKuhlmannTrivialBase.{u}) :
+    KnafKuhlmannTrivialBaseRankOne.{u} := by
+  intro k Ω _ _ _ _ _ W _
+  exact h k Ω W
 
 section Bound
 
