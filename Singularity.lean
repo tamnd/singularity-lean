@@ -525,6 +525,7 @@ import Singularity.Valuation.T3RFKeyChain
 import Singularity.Valuation.T3PolynomialLineTransport
 import Singularity.Valuation.T3PowerSeriesLine
 import Singularity.Valuation.T3LineIdeal
+import Singularity.Valuation.T3FrobeniusField
 import Singularity.Scheme.PatchingChains
 import Singularity.Valuation.T1MonomialChart
 import Singularity.Valuation.T1EtaleLift

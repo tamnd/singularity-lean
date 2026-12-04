@@ -23409,3 +23409,39 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Proposition H8.4, part 3. HR4 holds if and only if it holds on cell 4.'
+    - name: Singularity.T3FrobeniusField.rootEquiv
+      kind: definition
+      status: proved
+      note: "Research notes on Target T3, A11, link L10. If G^p ⊆ F and each element of F is a p-th power in G, then u ↦ u^p is an isomorphism of rings from G onto F."
+    - name: Singularity.T3FrobeniusField.isRationalCompleteField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 6.12.16 of the handbook, the converse half, and research notes on Target T3, A11, link L10. If F with v is a rational complete field of rational rank m, then so is G = F^{1/p} with the valuation w that extends v."
+    - name: Singularity.T3FrobeniusField.isAnalyticRegime_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 6.11 of the handbook. The analytic regime [F : F^p] = p^(m+1) is invariant under isomorphisms of rings."
+    - name: Singularity.T3FrobeniusField.isAnalyticRegime
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L10. G = F^{1/p} is of the analytic regime when F is."
+    - name: Singularity.T3FrobeniusField.mem_valueGroup_iff
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L10. The value group of G = F^{1/p} is (1/p) Γ_F: g is in Γ_G if and only if g^p is in Γ_F."
+    - name: Singularity.T3FrobeniusField.not_fg_valueGroup
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L10. The value group of G = F^{1/p} is not finitely generated when Γ_F is not."
+    - name: Singularity.T3FrobeniusField.exists_frobeniusField
+      kind: theorem
+      status: proved
+      note: "Research notes on Target T3, A11, link L10. The field G = F^{1/p} with the valuation w = v^{1/p} exists: it is F with the embedding a ↦ a^p."
+    - name: Singularity.T3FrobeniusField.frobeniusField_spec
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 6.12.16 of the handbook, the converse half, and research notes on Target T3, A11, link L10. G = F^{1/p} is rational complete of rational rank m, of the analytic regime, and its value group is not finitely generated."
+    - name: Singularity.T3FrobeniusField.exists_frobeniusField_spec
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 6.12.16 of the handbook, the converse half, and research notes on Target T3, A11, link L10, in one statement: the field G = F^{1/p} exists and has the three properties."
