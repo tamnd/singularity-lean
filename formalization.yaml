@@ -15382,6 +15382,50 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.5.27 of the handbook (Proposition 3.47.5 of Chapter 3) with the parameters indexed by Fin m."
+    - name: Singularity.T3SettingRF.monomialHom
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.5.10 of the handbook (Lemma 3.46.2): the Laurent monomials x^a of K_0 = k(x) as a map from Z^r to the units of K_0."
+    - name: Singularity.T3SettingRF.coe_monomialHom
+      kind: theorem
+      status: proved
+      note: "The monomial x^a of K_0 is the Laurent monomial x^a of K."
+    - name: Singularity.T3SettingRF.isMonomialBasis
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.10 of the handbook (Lemma 3.46.2): the Laurent monomials have distinct values and fill the values of K_0."
+    - name: Singularity.T3SettingRF.constGroup_fg_of_isValueIndependent
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.10 of the handbook: the group Gamma_0 of Setting RF is finitely generated."
+    - name: Singularity.T3SettingRF.rfAlgebra
+      kind: definition
+      status: proved
+      note: "Volume 9, Definition 7.5.9 of the handbook (Definition 3.46.1): the algebra map K_0[X] to K, f to f(w)."
+    - name: Singularity.T3SettingRF.isScalarTower_rfAlgebra
+      kind: theorem
+      status: proved
+      note: "The map K_0[X] to K is a map over k."
+    - name: Singularity.T3SettingRF.valuation_algebraMap_rfAlgebra
+      kind: theorem
+      status: proved
+      note: "Volume 9, Definition 7.5.9 of the handbook: the map K_0[X] to K keeps the values of Setting RF."
+    - name: Singularity.T3SettingRF.laurentSubalgebra
+      kind: definition
+      status: proved
+      note: "Volume 9, Section 7.5 of the handbook: the ring L_0 = k[x^(+-1)] as a subalgebra of K_0."
+    - name: Singularity.T3SettingRF.mem_span_of_mem_laurentSubalgebra
+      kind: theorem
+      status: proved
+      note: "The ring L_0 is in the k-span of the Laurent monomials."
+    - name: Singularity.T3SettingRF.mem_laurentSubalgebra_of_mem_laurentRing
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.20 of the handbook: an element of K_0 in k[x^(+-1)] of K lies in L_0."
+    - name: Singularity.T3SettingRF.settingRF
+      kind: theorem
+      status: proved
+      note: "Volume 9, Definition 7.5.9, Lemma 7.5.10 and Proposition 7.5.27 of the handbook: the hypotheses of Setting RF of the toric chart for k(x, w)."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved
@@ -24588,7 +24632,7 @@ status:
     - name: Singularity.T5DominantCounterexample.meetsGen_iff_isExchangedGen
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Theorem P2.8, (a) if and only if (b). For a step N(theta)/N of degree p, the class [g]_N meets Gen(N) if and only if N(theta) = h(E0(theta', z)) with theta' - theta and z in N.'
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Theorem P2.8, (a) if and only if (b). For a step N(theta)/N of degree p, the class [g]_N meets Gen(N) if and only if N(theta) = h(E0(theta'', z)) with theta'' - theta and z in N.'
     - name: Singularity.T5DominantCounterexample.meetsGen_iff_alt3
       kind: theorem
       status: proved
