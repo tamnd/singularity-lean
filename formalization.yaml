@@ -15750,6 +15750,102 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 6.7.4 of the handbook: the statement applied to its input data gives HR(F)."
+    - name: Singularity.DefectlessOfAlgMaxFinite.le_toSubfield
+      kind: theorem
+      status: proved
+      note: "An intermediate field of Omega over a subfield A contains A."
+    - name: Singularity.DefectlessOfAlgMaxFinite.relfinrank_toSubfield
+      kind: theorem
+      status: proved
+      note: "The degree of an intermediate field M over A as subfields of Omega is [M : A]."
+    - name: Singularity.DefectlessOfAlgMaxFinite.DegreeBound
+      kind: definition
+      status: proved
+      note: "A function on pairs of subfields that is multiplicative in towers and nonzero and at most the degree on finite steps."
+    - name: Singularity.DefectlessOfAlgMaxFinite.DegreeBound.eq_one
+      kind: theorem
+      status: proved
+      note: "A bound for the degree is 1 on a trivial step."
+    - name: Singularity.DefectlessOfAlgMaxFinite.DegreeBound.eq_trans
+      kind: theorem
+      status: proved
+      note: "If a bound for the degree is the degree on the two steps of a tower, it is the degree on the tower."
+    - name: Singularity.DefectlessOfAlgMaxFinite.DegreeBound.eq_of_le
+      kind: theorem
+      status: proved
+      note: "If a bound for the degree is the degree on a tower, it is the degree on the two steps."
+    - name: Singularity.DefectlessOfAlgMaxFinite.PrimeStep
+      kind: definition
+      status: proved
+      note: "A class of subfields closed under finite extensions, and a bound for the degree that is the degree on each step of prime degree above the class."
+    - name: Singularity.DefectlessOfAlgMaxFinite.fixSub
+      kind: definition
+      status: proved
+      note: "The fixed field of a subgroup of the Galois group of M/A, as a subfield of Omega."
+    - name: Singularity.DefectlessOfAlgMaxFinite.le_fixSub
+      kind: theorem
+      status: proved
+      note: "A fixed field contains the base A."
+    - name: Singularity.DefectlessOfAlgMaxFinite.fixSub_le
+      kind: theorem
+      status: proved
+      note: "A fixed field is contained in M."
+    - name: Singularity.DefectlessOfAlgMaxFinite.fixSub_anti
+      kind: theorem
+      status: proved
+      note: "A larger subgroup has a smaller fixed field."
+    - name: Singularity.DefectlessOfAlgMaxFinite.relfinrank_fixSub
+      kind: theorem
+      status: proved
+      note: "Galois theory: [M : Fix H] is the order of H."
+    - name: Singularity.DefectlessOfAlgMaxFinite.fixSub_bot
+      kind: theorem
+      status: proved
+      note: "The fixed field of the trivial subgroup is M."
+    - name: Singularity.DefectlessOfAlgMaxFinite.exists_subgroup_eq_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, fact (V5) of Section 6.23 of the handbook: a chain of subgroups of orders 1, q, q^2, ... gives fixed fields with steps of degree q, so the bound is q^j on the step Fix H to M."
+    - name: Singularity.DefectlessOfAlgMaxFinite.eq_relfinrank_of_isGalois
+      kind: theorem
+      status: proved
+      note: "Volume 9, Remark 5.11.8, step (b), of the handbook: a bound for the degree that is the degree on steps of prime degree is the degree on a finite Galois extension."
+    - name: Singularity.DefectlessOfAlgMaxFinite.eq_relfinrank_of_pow_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Remark 5.11.8, step (c), of the handbook: the same for a finite purely inseparable extension, a chain of steps of degree p."
+    - name: Singularity.DefectlessOfAlgMaxFinite.eq_relfinrank_of_finite
+      kind: theorem
+      status: proved
+      note: "Volume 9, Remark 5.11.8, step (d), of the handbook: the same for each finite extension in an algebraically closed field, by the separable closure and its normal closure."
+    - name: Singularity.DefectlessOfAlgMaxFinite.degreeBound_relIndex
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 4.2.10 of the handbook: the ramification index is a bound for the degree."
+    - name: Singularity.DefectlessOfAlgMaxFinite.henselianLocalRing_of_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 4.2.11, part 4, of the handbook: a finite extension of a henselian field in Omega is henselian."
+    - name: Singularity.DefectlessOfAlgMaxFinite.exists_valuation_eq_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Remark 5.11.8, step (a), of the handbook: over a henselian field F with [F' : F] = q, each value of F' times q is a value of F."
+    - name: Singularity.DefectlessOfAlgMaxFinite.relIndex_eq_of_not_le
+      kind: theorem
+      status: proved
+      note: "Over a henselian field, a step of prime degree q with new values has the index q."
+    - name: Singularity.DefectlessOfAlgMaxFinite.relIndex_eq_of_prime
+      kind: theorem
+      status: proved
+      note: "Volume 9, Remark 5.11.8, step (a), of the handbook: over an algebraically maximal henselian field with the residue field of Omega, a step of prime degree q has the index q."
+    - name: Singularity.DefectlessOfAlgMaxFinite.residueSubfield_eq
+      kind: theorem
+      status: proved
+      note: "The residue field does not grow if each element of value 1 of Omega is congruent to an element of the base."
+    - name: Singularity.DefectlessOfAlgMaxFinite.isDefectlessIn_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 5.11.7, part 2, of the handbook in the form of Remark 5.11.8, when the residue field does not grow: a henselian field whose finite extensions are algebraically maximal is defectless."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved
