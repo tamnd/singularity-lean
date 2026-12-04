@@ -709,6 +709,7 @@ import Singularity.Valuation.T8NagataSeparate
 import Singularity.Valuation.T8NagataExtend
 import Singularity.Valuation.T8KernelTwoTrivial
 import Singularity.Valuation.T8NagataDeligne
+import Singularity.Valuation.T8NagataSeparated
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction

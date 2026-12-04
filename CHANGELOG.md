@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove file L11 of the plan for box E9n of Target T8 (issue #686), the theorem of Nagata for models of Zariski, in `Singularity/Valuation/T8NagataSeparated.lean`: Lemmas 3.2 and 3.3 of Vojta (arXiv 0706.1907). `Singularity.T8Nagata.exists_model_not_isInClosure_badLocus` is Lemma 3.3: for complete models $Y_A$ that contain the charts $A$ of a model $X$ as open submodels, the blowup of the join of the $Y_A$ along the sum of the ideals of the closures of the bad loci is a complete model on which each valuation over $k$ is outside the closure of the bad locus of some chart (Lemma 1.1). `exists_admissibleBlowup_not_isInClosure` is Lemma 3.2, from Lemma 1.7. `exists_admissible_cover` gives blowups $Y'_A$ of the $Y_A$ that do not change $\operatorname{Spec} A$, such that each valuation over $k$ is outside the closure of the bad locus of $A$ in $Y'_A$ for some $A$. `exists_admissible_cover_models` adds the properties of $Y'_A$ that the pieces of file L12 need, and `exists_pieces_cover` gives the pieces $M_A$, which contain $X$ up to local rings and cover all the valuations over $k$.
+
 ## 0.9.7 - 2026-12-04
 
 ### Added

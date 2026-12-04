@@ -23265,3 +23265,23 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box E9n, file L9 (Vojta, arXiv 0706.1907). Vojta, Theorem 2.4 (Deligne), for an open immersion: if U is an open submodel of the models X and Y, then a tower of blowups of X that does not change U quasi-dominates Y.'
+    - name: Singularity.T8Nagata.exists_admissibleBlowup_not_isInClosure
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L11 (Vojta, arXiv 0706.1907). Vojta, Lemma 3.2. A complete model Y that quasi-dominates X has a blowup that does not change Spec A, such that no valuation with a center on a second model Z is in the closure in the blowup of the bad locus of A, if no such valuation is in the bad locus.'
+    - name: Singularity.T8Nagata.exists_model_not_isInClosure_badLocus
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L11 (Vojta, arXiv 0706.1907). Vojta, Lemma 3.3. For complete models Y A that contain the charts A of X as open submodels, there is a complete model on which each valuation over k is outside the closure of the bad locus of some chart A.'
+    - name: Singularity.T8Nagata.exists_admissible_cover
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L11 (Vojta, arXiv 0706.1907). Blowups Y prime A of the complete models Y A that do not change Spec A, such that each valuation over k is outside the closure in Y prime A of the bad locus of some chart A of X.'
+    - name: Singularity.T8Nagata.exists_admissible_cover_models
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L11 (Vojta, arXiv 0706.1907). The blowups of exists_admissible_cover are complete models that contain Spec A as an open submodel and quasi-dominate X.'
+    - name: Singularity.T8Nagata.exists_pieces_cover
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L11 (Vojta, arXiv 0706.1907). Models that contain X up to local rings, one for each chart of X, such that each valuation over k has a center on one of them. These are the pieces of file L12 for the blowups of exists_admissible_cover.'
