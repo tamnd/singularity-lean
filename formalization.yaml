@@ -13093,11 +13093,95 @@ status:
     - name: Singularity.T5SettingS.OstrowskiImmediate
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski, from [Kuh-book]). An immediate simple extension of a henselian field has a degree that is a power of p. A named hypothesis, not an axiom. It is not proved.'
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski, from [Kuh-book]). An immediate simple extension of a henselian field has a degree that is a power of p. A named hypothesis, not an axiom. It is not proved. Singularity.T5Ostrowski.ostrowskiImmediate_of_charZero proves it when the residue field has characteristic 0, and Singularity.T5Ostrowski.ostrowskiImmediate_of_dvdCase reduces it to the open statement Singularity.T5Ostrowski.OstrowskiDvdCase.'
     - name: Singularity.T5SettingS.SettingS.exists_eq_prime_pow
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. In Setting S, with the named hypothesis OstrowskiImmediate, d = p^e with e at least 1, so E^h(eta)/E^h is a defect extension.'
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. In Setting S, with the named hypothesis OstrowskiImmediate, d = p^e with e at least 1, so E^h(eta)/E^h is a defect extension. The form with no hypothesis is Singularity.T5Ostrowski.SettingS.exists_eq_prime_pow_holds.'
+    - name: Singularity.T5Ostrowski.valuation_le_sum_of_ne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. A lemma on values: if the nonzero values of the terms of a finite sum are different, then the value of each term is at most the value of the sum.'
+    - name: Singularity.T5Ostrowski.mul_pow_le_valuation_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. If v(f k) = b k * x^k for each k in s and these values are different, then b k * x^k is at most the value of the sum.'
+    - name: Singularity.T5Ostrowski.valuation_multiset_sum_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). If each element of a multiset has a value at most r, then the value of the sum is at most r.'
+    - name: Singularity.T5Ostrowski.eventually_mul_pow_ne_of_strictAnti
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. For a strictly decreasing sequence gamma of nonzero values and k different from l, the values b * gamma n ^ k and c * gamma n ^ l are eventually different.'
+    - name: Singularity.T5Ostrowski.eventually_pairwise_mul_pow_ne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. For a strictly decreasing sequence gamma of nonzero values and a finite set of indices, the values b k * gamma n ^ k are eventually pairwise different.'
+    - name: Singularity.T5Ostrowski.aeval_sub_aeval_eq_sum_hasseDeriv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. The Taylor formula with Hasse derivatives: f(y) - f(x) is the sum over k from 1 to N of (hasseDeriv k f)(x) (y - x)^k, for N at least the degree of f.'
+    - name: Singularity.T5Ostrowski.multiset_sum_map_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). The sum of the elements a - b over a multiset is the sum of the multiset minus card times b.'
+    - name: Singularity.T5Ostrowski.valuation_natCast_eq_one_of_residue
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). If the natural number n is not zero in the residue field of W, then the value of n is 1.'
+    - name: Singularity.T5Ostrowski.natCast_ne_zero_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). If n is not zero and the characteristic exponent of a field k does not divide n, then n is not zero in k.'
+    - name: Singularity.T5Ostrowski.exists_choose_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. If d is at least 2 and is not a power of the characteristic exponent of a field k, then there is i with 0 < i < d such that the binomial coefficient C(d, i) is not zero in k. From the theorem of Lucas (Singularity.exists_pow_lt_not_dvd_choose).'
+    - name: Singularity.T5Ostrowski.exists_best_approximation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). Let W in H be henselian and let x be integral over H of degree m with v(m) = 1. Then the mean of the conjugates of x over H is an element a of H with v(x - a) at most v(x - b) for each b in H.'
+    - name: Singularity.T5Ostrowski.mem_of_best_approximation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). If H(x)/H is immediate and x has a best approximation in H, then x is in H.'
+    - name: Singularity.T5Ostrowski.mem_of_valuation_natDegree_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). If H is henselian, H(x)/H is immediate and the degree m of x over H has v(m) = 1, then x is in H.'
+    - name: Singularity.T5Ostrowski.natDegree_minpoly_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski), the case of a degree prime to p. If H is henselian, H(x)/H is immediate and the characteristic exponent of the residue field does not divide the degree of x over H, then the degree is 1.'
+    - name: Singularity.T5Ostrowski.ostrowskiImmediate_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). If the residue field of W has characteristic 0, then T5SettingS.OstrowskiImmediate 1 K W holds.'
+    - name: Singularity.T5Ostrowski.OstrowskiDvdCase
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski), the case where the residue characteristic divides the degree. If H is henselian, H(x)/H is immediate and the characteristic exponent p of the residue field divides the degree of x over H, then the degree is a power of p. A named statement, not an axiom. It is not proved.'
+    - name: Singularity.T5Ostrowski.ostrowskiImmediate_of_dvdCase
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). OstrowskiDvdCase K W gives T5SettingS.OstrowskiImmediate p K W with p the characteristic exponent of the residue field. The case of a degree prime to p is natDegree_minpoly_eq_one.'
+    - name: Singularity.T5Ostrowski.SettingS.exists_eventually_valuation_hasseDeriv_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. In Setting S, for k at least 1 the value of the Hasse derivative of g of order k over the henselization along c is eventually constant (from part 2).'
+    - name: Singularity.T5Ostrowski.SettingS.aeval_hasseDeriv_natDegree
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. In Setting S, the Hasse derivative of g of order d is the constant 1.'
+    - name: Singularity.T5Ostrowski.SettingS.valuation_choose_ne_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. In Setting S, v(C(d, i)) is not 1 for 0 < i < d. The argument of Kaplansky on the Hasse derivatives, with part 5.'
+    - name: Singularity.T5Ostrowski.SettingS.exists_eq_prime_pow_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. In Setting S, d = p^e with e at least 1 and p the characteristic exponent of the residue field, with no hypothesis. This is T5SettingS.SettingS.exists_eq_prime_pow without the hypothesis OstrowskiImmediate.'
     - name: Singularity.T5SettingS.mem_henselization_of_krasner
       kind: theorem
       status: proved

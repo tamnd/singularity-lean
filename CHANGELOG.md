@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove Proposition 3.59.4, part 6, of Volume 9 of the handbook with no hypothesis, and the theorem of Ostrowski (Volume 3, Theorem 3.1.4) for a degree prime to the residue characteristic, for box G2 of Level 7 of Target T5 (milestone S13, issue #678), in `Singularity/Valuation/T5Ostrowski.lean`. `Singularity.T5Ostrowski.SettingS.exists_eq_prime_pow_holds` shows that in Setting S, $d = p^e$ with $e \ge 1$ and $p$ the characteristic exponent of the residue field. The proof is the argument of Kaplansky on the Hasse derivatives (`SettingS.valuation_choose_ne_one`: $v(\binom{d}{i}) \ne 1$ for $0 < i < d$) with the theorem of Lucas, and it does not use `T5SettingS.OstrowskiImmediate`. `exists_best_approximation` shows that the mean of the conjugates is a best approximation when $v(m) = 1$, and `mem_of_best_approximation` shows that an immediate extension has no best approximation. So `natDegree_minpoly_eq_one` gives the theorem of Ostrowski when $p$ does not divide the degree, and `ostrowskiImmediate_of_charZero` gives `OstrowskiImmediate 1 K W` when the residue field has characteristic $0$. `ostrowskiImmediate_of_dvdCase` reduces `OstrowskiImmediate` to the open named statement `OstrowskiDvdCase`, the case where $p$ is prime and divides the degree. `OstrowskiImmediate` stays open for a residue field of prime characteristic, and Target T5 is not proved.
+
 ## 0.9.9 - 2026-12-04
 
 ### Added
