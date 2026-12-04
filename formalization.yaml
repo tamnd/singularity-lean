@@ -16522,6 +16522,34 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, item 4. Two admissible families zeta and zeta' have an analytic bound together, so the two forms of item 4 agree. No named hypotheses."
+    - name: Singularity.T3CompletionSeparable.algebraMap_completion_apply
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The map from F to its completion is the inclusion. No named hypotheses."
+    - name: Singularity.T3CompletionSeparable.linearIndependent_pow_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, items 1 and 5. If a basis of F over F^p stays linearly independent over the p-th powers of the completion, then the completion satisfies the condition of MacLane over F. No named hypotheses."
+    - name: Singularity.T3CompletionSeparable.linearIndependent_of_forall_linearIndepOn_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, items 1 and 5. If the completion satisfies the condition of MacLane over F, then a basis of F over F^p stays linearly independent over the p-th powers of the completion. No named hypotheses."
+    - name: Singularity.T3CompletionSeparable.isAnalyticRegime_completion_iff_linearIndepOn_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, items 1 and 5. If [F : F^p] = p^(m+1), then d = m + 1 if and only if the completion satisfies the condition of MacLane over F. No named hypotheses."
+    - name: Singularity.T3CompletionSeparable.le_iff_not_linearIndepOn_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, items 1 and 5, with separability in the sense of MacLane. d is at most m if and only if the completion does not satisfy the condition of MacLane over F. No named hypotheses."
+    - name: Singularity.T3CompletionSeparable.isTranscendentalSeparable_of_isAnalyticRegime
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, items 1 and 5, one direction. If d = m + 1, then the completion is separable over F in the sense of Mathlib (Algebra.IsTranscendentalSeparable). No named hypotheses."
+    - name: Singularity.T3CompletionSeparable.le_of_not_isTranscendentalSeparable
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, item 5 gives item 1 with separability in the sense of Mathlib. The converse needs the direction (1) to (2) of the criterion of MacLane (Stacks Tag 030W), which is not in Mathlib. No named hypotheses."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
