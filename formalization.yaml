@@ -25668,7 +25668,7 @@ status:
     - name: Singularity.T5FrameSuprema.isLUB_frameSup_of_isFrame
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Proposition P4.2, part 3, in a frame. If (B, L, V) is a frame with lambda' < 0, then the frame supremum of [V] is lambda', and it is attained.'
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Proposition P4.2, part 3, in a frame. If (B, L, V) is a frame with lambda'' < 0, then the frame supremum of [V] is lambda'', and it is attained.'
     - name: Singularity.T5FrameSuprema.frameSup_of_lt
       kind: theorem
       status: proved
