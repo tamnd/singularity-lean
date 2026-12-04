@@ -15974,6 +15974,26 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1 from the data of Proposition 7.4.15, with the named hypotheses KnafKuhlmannTrivialBase and PerturbationOfGenerators. For a field B with F <= B <= F_n whose closure contains T, there are y in F_n^m and T' in B with HR(F_n) for (y, T') and HR(E_n) for (y^(p^n), T'^(p^n))."
+    - name: Singularity.T3BaseChangeSplit.exists_primitive
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18, Step 1 (Proposition 6.9.8, Step 1), of the handbook. If B is finite and separable over L_0, then L_0(B) = L_0(b) for some b that is separable over L_0."
+    - name: Singularity.T3BaseChangeSplit.exists_distance
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5) of the handbook. If T is not a limit of elements of A, then there is rho > 0 with rho <= nu(T - c) for each c in A."
+    - name: Singularity.T3BaseChangeSplit.coe_hatK
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 (Section 6.9) of the handbook, before Lemma 7.4.12 (Lemma 6.9.1). For u_i^(p^n) = x_i, the field of the a with a^(p^n) in the closure of K = k(x) is the closure of k(u)."
+    - name: Singularity.T3BaseChangeSplit.exists_not_isLimit
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, with Corollary 7.2.13 (Corollary 6.8.10). If d = m + 1, then F is not in C_x."
+    - name: Singularity.T3BaseChangeSplit.hrWith_fieldFn_of_temkin
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1, with the named hypotheses TemkinSplitDisc, KnafKuhlmannTrivialBase and PerturbationOfGenerators. There is n_0 such that HR(F_n) and HR(E_n) hold for each n >= n_0."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
