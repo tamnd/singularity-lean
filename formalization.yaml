@@ -15186,6 +15186,14 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.4.20 (Corollary 6.9.10), the second claim, of the handbook, from the conclusion of Theorem 7.4.19 for E_r as an explicit hypothesis. If HR(K.E_r^(p^n)) holds for each n at least n0, then HR(F_N) and HR(E_N) hold for each N at least r + n0."
+    - name: Singularity.T3HRCriterion.hrWith_of_hrWith_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14), the end of the step from statement 2 to statement 1, of the handbook. If F is separable over k(x) with t, u_i^(p^n) = x_i, and HR(F(u)) holds with (y', T') and T' in F, then HR(F) holds with (y'', T') for some y'' in F^m with y''_i = y'_i^(p^n)."
+    - name: Singularity.T3HRCriterion.hrWith_of_perturbation_tower
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14), the step from statement 2 to statement 1, of the handbook, after Proposition 7.4.18 with B = F. From the output of Proposition 7.4.18 as data, an analytic bound as an explicit hypothesis and the quoted perturbation of generators (Theorem 3.52.6) as a named hypothesis, HR(F) holds."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
