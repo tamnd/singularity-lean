@@ -14162,6 +14162,62 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.41, part 4, of the handbook. In the data of Target T5, if condition (c) fails, then there is n_0 at least 1 with 1 < v(s_n - y) for each n at least n_0 and each y in K_0, and each shift by elements of K_0 has infinitely many constants of value above 1.'
+    - name: Singularity.T5ExactDistance.pow_card_lt_prod
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.43, proof of part 2, of the handbook. If g < f(i) for each i in a nonempty multiset S, then g ^ card S is less than the product of the values f(i) over S.'
+    - name: Singularity.T5ExactDistance.exists_forall_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.43, proof of part 2, of the handbook. If each point of a finite multiset S has an element d of M with v(s - d) < v(s - b), then one element d of M has v(s - d) < v(s - b) for each b in S.'
+    - name: Singularity.T5ExactDistance.isAlgebraic_of_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.43, proof of part 2, of the handbook. If e is at least 1, a_0 is not 0, the coefficients of the additive polynomial A lie in M, y is in M and A(b) = y, then b is algebraic over M.'
+    - name: Singularity.T5ExactDistance.forall_exists_valuation_sub_lt_of_isTranscendentalPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.43, part 1, second claim, of the handbook. If t is a limit of a pseudo Cauchy sequence in M of transcendental type, then each b algebraic over M has an element d of M with v(t - d) < v(t - b). This is the algebraic point condition.'
+    - name: Singularity.T5ExactDistance.exists_lt_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.53, proof, of the handbook. If the values are real and b > 1, then each value g has N with g < b ^ N.'
+    - name: Singularity.T5ExactDistance.isGLB_one_of_lowerBounds_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.53, proof, of the handbook. If the values are real, z has a finite distance from M, q is at least 2 and the values v(z - y) and v(z - y) ^ q with y in M have the same lower bounds, then 1 is the greatest lower bound of the values v(z - y). That is, D = qD gives D = 0.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicMove.exists_valuation_sub_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.43, part 2, of the handbook. For a move from s to s'' with the polynomial A of degree q, coefficients in M and the algebraic point condition for s'' over M, each y in M has d in M with v(s'' - d) ^ q < v(s - y). The algebraic point condition is a hypothesis.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicMove.lowerBounds_image_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.43, part 2, of the handbook. For an affine move from u - c to h over L with M in L, the coefficients and c in M and the algebraic point condition for h over M, the values v(u - y) and the values v(h - d) ^ q with y, d in M have the same lower bounds. That is, dist(u, M) = q dist(h, M).'
+    - name: Singularity.T5Isoclinic.IsIsoclinicMove.isGLB_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.53, core, of the handbook. If the values are real, there is an affine move from u - c to h as in lowerBounds_image_eq, and u and h have the same distances to M, then 1 is the greatest lower bound of the values v(u - d) with d in M. That is, the common distance is 0. The same distances are a hypothesis.'
+    - name: Singularity.T5Isoclinic.IsIsoclinicMove.not_isIsoclinicMove_of_not_isGLB
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.53 of the handbook, in the contrapositive form of the core. If the distance of u from M is not 0, h has the same distances to M as u and h satisfies the algebraic point condition, then there is no affine move from u - c to h with coefficients and constant in M.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.exists_valuation_sub_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.43, part 2, of the handbook. For the step n of an affine tower with coefficients and constant in M and the algebraic point condition for s_(n+1) over M, each y in M has d in M with v(s_(n+1) - d) ^ q_n < v(s_n - y).'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.lowerBounds_image_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.43, part 2, of the handbook. For the step n of an affine tower with M in L_n, coefficients and constant in M and the algebraic point condition for s_(n+1) over M, the values v(s_n - y) and v(s_(n+1) - d) ^ q_n with y, d in M have the same lower bounds. That is, mu_n = q_n mu_(n+1) with the index of the Lean tower.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.isGLB_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.43, part 2, of the handbook. Under the hypotheses of lowerBounds_image_eq, the values v(s_n - y) and the values v(s_(n+1) - d) ^ q_n have the same greatest lower bounds.'
+    - name: Singularity.T5AffineTower.IsAffineIsoclinicTower.isGLB_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.53, core, of the handbook, for the step n of an affine tower. If the values are real and s_n and s_(n+1) have the same distances to M, then 1 is the greatest lower bound of the values v(s_n - d) with d in M.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved
