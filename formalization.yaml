@@ -25257,6 +25257,62 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box E4. K6 at p gives the gluing core C2 at p.'
+    - name: Singularity.T8KernelSix.LocalStrongResolutionOverModificationFour
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box E4, research note on the cores of K6, Definition 3.0, part 1. C1^+ at p: with the hypotheses of K6, a proper modification Z of the spectrum of the local ring of a normal integral variety of dimension 4 at a closed point, an isomorphism over the regular locus and regular off the closed fibre, has a resolution. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T8KernelSix.StrongResolutionProperSingularFour
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box E4, research note on the cores of K6, Definition 3.0, part 3. C1^cpt at p: with the hypotheses of K6, each integral variety of dimension 4 whose singular locus is proper over the field has a resolution. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T8KernelSix.StrongResolutionIsolatedFour
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box E4, research note on the cores of K6, Theorem 3.4. C1^iso at p: with the hypotheses of K6, each integral variety of dimension 4 with finitely many singular points has a resolution. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T8KernelSix.ResolutionAwayFromProperSetFour
+      kind: definition
+      status: known
+      note: 'Target T8, issue #686, box E4, research note on the cores of K6, Theorem 3.1, and Volume 9, Theorem 12.10.11, which rests on [CP19, Theorem 1.1]. Each integral variety of dimension 4 over k has a modification Z of dimension 4, an isomorphism over the regular locus, whose singular locus lies in a closed subscheme proper over k. The conclusion topologicalKrullDim Z = 4 is the fix of the referee report. It is a named hypothesis, not an axiom, and is not proved in the library.'
+    - name: Singularity.T8KernelSix.FiniteSingularModificationFour
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box E4, research note on the cores of K6, Theorem 3.4. The statement Q over k: each integral variety of dimension 4 has a modification of dimension 4, an isomorphism over the regular locus, with finitely many singular points. The conclusion topologicalKrullDim Z = 4 is the fix of the referee report. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T8KernelSix.KernelSixIffLocalStrongResolutionOverModificationFour
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box E4, research note on the cores of K6, Theorem 3.1. K6 at p holds if and only if C1^+ at p holds. The note proves it given Theorem 12.10.11, and the referee report finds the proof correct. The proof needs spreading out and the Nagata compactification. Open in the library.'
+    - name: Singularity.T8KernelSix.KernelSixIffIsolatedAndFiniteFour
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box E4, research note on the cores of K6, Theorem 3.4. K6 at p holds if and only if C1^iso at p and Q over each algebraically closed field of characteristic p hold. The direction from C1^iso and Q to K6 is kernelSix_of_strongResolutionIsolatedFour. Open in the library.'
+    - name: Singularity.T8KernelSix.preimage_subset_regularLocus
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E4. If a morphism is an isomorphism over an open set of regular points, the points over that set are regular.'
+    - name: Singularity.T8KernelSix.isResolution_comp_of_isIso_restrict
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E4. A resolution of Z composed with a proper morphism Z to X of integral schemes that is an isomorphism over the regular locus of X is a resolution of X. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelSix.strongResolutionProperSingularFour_of_kernelSix
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E4, research note on the cores of K6, Theorem 3.1. K6 at p gives C1^cpt at p.'
+    - name: Singularity.T8KernelSix.kernelSix_of_strongResolutionProperSingularFour
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E4, research note on the cores of K6, Theorem 3.1. C1^cpt at p and ResolutionAwayFromProperSetFour (Theorem 12.10.11, a hypothesis) over each algebraically closed field of characteristic p give K6 at p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelSix.kernelSix_iff_strongResolutionProperSingularFour
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E4, research note on the cores of K6, Theorem 3.1. With ResolutionAwayFromProperSetFour as a hypothesis, K6 at p holds if and only if C1^cpt at p holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelSix.strongResolutionIsolatedFour_of_kernelSix
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E4, research note on the cores of K6, Theorem 3.4. K6 at p gives C1^iso at p.'
+    - name: Singularity.T8KernelSix.kernelSix_of_strongResolutionIsolatedFour
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E4, research note on the cores of K6, Theorem 3.4. C1^iso at p and Q, under the hypotheses of K6, give K6 at p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8Nagata.centerLocalRing_sup_eq_of_centerLocalRing_eq
       kind: theorem
       status: proved
