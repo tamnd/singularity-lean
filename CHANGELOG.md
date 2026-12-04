@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- State the theorem of Temkin on fields of type 4 for box K1 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3QuotedInputs.lean`. `Singularity.T3QuotedInputs.IsOneDimTypeFour W k K` says that `K` is one-dimensional over `k` and of type 4 in the sense of Temkin [Tem13, Section 3.2], with `IsAlgApprox W k K` for the condition that `K` is transcendentally immediate over `k`. `Singularity.T3QuotedInputs.TemkinTypeFourSplit p` is [Tem13, Theorem 3.2.3] in field form: over a perfect, closed and not trivially valued subfield `k` of `Ω` with an algebraically closed residue field (`ResidueAlgClosed`), a closed one-dimensional field `K` of type 4 is the closure of `k(B)(T)` for a finite set `B ⊆ K` of elements that are algebraic over `k` and an element `T ∈ K`. The file also defines `IsTameClosed` and `IsSplitOver` ([Tem13, Section 3.1]) for the later boxes. The docstrings quote the theorem and the definitions of Temkin, and they show that the statement is a special case of the published theorem. It is a definition of a proposition, not an axiom, and it is not proved. The handbook text for this reduction is Volume 9, Section 7.4.
+
 ## 0.9.16 - 2026-12-04
 
 ### Added
