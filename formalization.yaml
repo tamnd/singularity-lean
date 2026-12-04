@@ -22405,6 +22405,58 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). Vojta, Lemma 1.1: on the blowup along a sum of ideal sheaves, each point has a neighbourhood that does not meet the inverse image of Z(I_i) minus Z(J) for some i.'
+    - name: Singularity.T8Nagata.badLocus
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L5 (Vojta, arXiv 0706.1907). The bad locus of an affine model B on a model X: the valuations with a center on X that do not contain B.'
+    - name: Singularity.T8Nagata.not_badLocus_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L5 (Vojta, arXiv 0706.1907). A valuation with a center on X is not in the bad locus of B if and only if it contains B.'
+    - name: Singularity.T8Nagata.ne_top_of_badLocus
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L5 (Vojta, arXiv 0706.1907). A valuation in the bad locus is not all of K.'
+    - name: Singularity.T8Nagata.commonDenIdeal
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L5 (Vojta, arXiv 0706.1907). The ideal of a chart C of the common denominators of a finite set S: the elements a of C with a s in C for each s in S.'
+    - name: Singularity.T8Nagata.mem_commonDenIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L5 (Vojta, arXiv 0706.1907). The elements of the ideal commonDenIdeal.'
+    - name: Singularity.T8Nagata.mem_centerLocalRing_of_not_le_commonDenIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L5 (Vojta, arXiv 0706.1907). If the ideal of the common denominators of S is not in the center, then S lies in the local ring of the chart at the center.'
+    - name: Singularity.T8Nagata.not_le_commonDenIdeal_of_mem_centerLocalRing
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L5 (Vojta, arXiv 0706.1907). If S lies in the local ring of the chart at the center, then the ideal of the common denominators of S is not in the center.'
+    - name: Singularity.T8Nagata.not_forall_mem_iff_le_commonDenIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L5 (Vojta, arXiv 0706.1907). The bad locus is closed in each chart: a valuation does not contain B = k[S] if and only if its center contains the ideal of the common denominators of S.'
+    - name: Singularity.T8Nagata.centerSpecializes_iff_valuationCenter_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L5 (Vojta, arXiv 0706.1907). A specialization of centers on a model is an inclusion of the centers on one chart.'
+    - name: Singularity.T8Nagata.exists_generic_ideal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L5 (Vojta, arXiv 0706.1907). The zero set of an ideal of an affine chart has finitely many generic points, the centers of valuations at the minimal primes.'
+    - name: Singularity.T8Nagata.exists_generic_badLocus
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L5 (Vojta, arXiv 0706.1907). The bad locus of an affine model B on a model U, with U and B separated, is the closure of the centers of finitely many valuations that are not K.'
+    - name: Singularity.T8Nagata.centerSpecializes_of_hasLocalRingsIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L5 (Vojta, arXiv 0706.1907). A specialization of centers on an open submodel is a specialization on the model.'
+    - name: Singularity.T8Nagata.centerSpecializes_iff_of_hasLocalRingsIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L5 (Vojta, arXiv 0706.1907). For two points of an open submodel, a specialization on the submodel is the same as a specialization on the model.'
     - name: Singularity.T3RFKeyChain.rfValuation
       kind: definition
       status: proved
