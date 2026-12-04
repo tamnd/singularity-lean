@@ -354,13 +354,15 @@ theorem hasRationalHenselianSubfield_of_not_isAnalyticCompletion
   -- Step 2: the field `Ω'`.
   have : IsAlgClosed (UniformSpace.Completion Ω) := hF6 Ω inferInstance
   have : UniformContinuousConstSMul K Ω := ⟨fun c => by
-    simpa only [Algebra.smul_def, smul_eq_mul] using
-      (uniformContinuous_const_smul (algebraMap K Ω c) : UniformContinuous fun y : Ω =>
-        algebraMap K Ω c • y)⟩
+    have h : (fun y : Ω => c • y) = fun y : Ω => algebraMap K Ω c • y :=
+      funext fun y => (Algebra.smul_def c y).trans (smul_eq_mul _ _).symm
+    rw [h]
+    exact uniformContinuous_const_smul _⟩
   have : UniformContinuousConstSMul k Ω := ⟨fun c => by
-    simpa only [Algebra.smul_def, smul_eq_mul] using
-      (uniformContinuous_const_smul (algebraMap k Ω c) : UniformContinuous fun y : Ω =>
-        algebraMap k Ω c • y)⟩
+    have h : (fun y : Ω => c • y) = fun y : Ω => algebraMap k Ω c • y :=
+      funext fun y => (Algebra.smul_def c y).trans (smul_eq_mul _ _).symm
+    rw [h]
+    exact uniformContinuous_const_smul _⟩
   have hv : ∀ y : K, Valued.v (algebraMap K (UniformSpace.Completion Ω) y) = Valued.v y :=
     fun y => Valued.valuedCompletion_apply (algebraMap K Ω y)
   have hres : ResidueSurjective wΩ ((algebraMap K Ω).comp (algebraMap k K)) :=
