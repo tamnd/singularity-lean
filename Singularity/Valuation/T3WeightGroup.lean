@@ -23,7 +23,7 @@ The weights are written in multiplicative notation: `ε_i = e ^ (-c_i)`, and the
 
 * The lemma is elementary. The handbook uses part 3 in the proofs of Lemmas 3.52.9 and 3.52.11. In Lean the proof of Lemma 3.52.10 (`T3DistanceBound.isAnalyticBound_of_distance`) uses parts 1 and 2 on quotients of polynomials directly.
 * The norm `‖S‖` of the handbook can be `-∞`. Here only the inequalities `‖S‖ ≥ μ(s_0)` are used, so the norm itself is not defined.
-* Theorem 3.52.6 (the perturbation of generators) is not proved here. It stays the named hypothesis `T3QuotedInputs.PerturbationOfGenerators`.
+* Theorem 3.52.6 (the perturbation of generators) is not proved here. `T3PerturbGenerators` proves it.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it.
 
 ## References
