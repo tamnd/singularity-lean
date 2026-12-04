@@ -3,13 +3,14 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T8NagataExtend
+import Singularity.Valuation.T8NagataDeligne
 
 /-!
 # Chow's lemma and the gluing of two compactifications
 
 This file is part of the work on Target T8, box E9n of milestone S16 (#686): the proof of the theorem of Nagata for models of Zariski, after P. Vojta, *Nagata's embedding theorem*, arXiv 0706.1907. It proves Corollary 2.5 (the lemma of Chow) and Proposition 2.8 (the gluing of two compactifications) of Vojta in the language of models. File L10 of the plan of box E9n.
 
-Both results use the theorem of Deligne in the form of Vojta, Theorem 2.4, for an open immersion (file L9 of the plan): let `U` be an open submodel of the models `X` and `Y`. Then a tower of blowups `X'` of `X` that does not change `U` quasi-dominates `Y`. In this file, this statement is an explicit hypothesis `hD` of the theorems with the suffix `_of_deligne`.
+Both results use the theorem of Deligne in the form of Vojta, Theorem 2.4, for an open immersion (file L9 of the plan): let `U` be an open submodel of the models `X` and `Y`. Then a tower of blowups `X'` of `X` that does not change `U` quasi-dominates `Y`. This is `exists_admissible_quasiDominates`.
 
 * The lemma of Chow. Let `A` be a chart of a model `X`, with `A = k[s]`. The projective closure `projModel k (insert 1 s)` is a complete model that has `A` as a chart. The theorem of Deligne with `U = {A}` gives a tower of blowups of the projective closure that quasi-dominates `X`. The tower is complete, because a blowup is proper.
 * The lift of a tower. Let `X₁'` quasi-dominate `X₂`, and let `X₂'` be a tower of blowups of `X₂`. Then a tower `X₁''` of blowups of `X₁'` has, at each valuation `V` with a center on `X₁''` and on `X₂'`, the local ring of the compositum `C ⊔ B` of the charts `C` of `X₁'` and `B` of `X₂'` (`exists_lift_admissible`). In the language of schemes, `X₁''` is the closure of the graph of `X₁' ⇢ X₂'`. The proof is an induction on the tower. At each step, pull the ideal sheaf back to the join of `X₁''` and the tower of `X₂`, which is an open submodel of `X₁''`. Then extend it to `X₁''` with Vojta, Lemma 1.2 (`exists_extension_idealSheaf_frac`), and blow up. The two blowups have the same local ring at `V`, because the two ideals are equal at the center of `V`.
@@ -18,9 +19,9 @@ Both results use the theorem of Deligne in the form of Vojta, Theorem 2.4, for a
 ## Main results
 
 * `exists_lift_admissible`: the lift of a tower of blowups along a quasi-domination.
-* `exists_complete_chart_quasiDominates_of_deligne`: Vojta, Corollary 2.5.
-* `exists_glue_two_of_deligne`: Vojta, Proposition 2.8.
-* `exists_glue_of_deligne`: Vojta, Proposition 2.8, for a finite family of models.
+* `exists_complete_chart_quasiDominates`: Vojta, Corollary 2.5.
+* `exists_glue_two`: Vojta, Proposition 2.8.
+* `exists_glue`: Vojta, Proposition 2.8, for a finite family of models.
 
 ## References
 
@@ -193,7 +194,7 @@ theorem exists_lift_admissible {X₁' X₂ X₂' U : Set (Subalgebra k K)}
 
 end Lift
 
-/-! ### The lemma of Chow and the gluing, from the theorem of Deligne -/
+/-! ### The lemma of Chow and the gluing -/
 
 section Glue
 
@@ -202,12 +203,8 @@ private theorem hasLocalRingsIn_of_subset' {Y W : Set (Subalgebra k K)} (h : Y �
     HasLocalRingsIn Y W :=
   fun D hD _ hDV => ⟨D, h hD, hDV, rfl⟩
 
-/-- **Vojta, Corollary 2.5 (the lemma of Chow), from the theorem of Deligne.** Let `A` be a chart of the model `X`. Then there is a complete model `Y` that has `Spec A` as an open submodel and that quasi-dominates `X`. Write `A = k[s]`. The projective closure `P = projModel k (insert 1 s)` is a complete model with the chart `A`. The theorem of Deligne `hD`, with `U = {A}`, gives a tower `Y` of blowups of `P` that does not change `A` and that quasi-dominates `X`. Each valuation over `k` has a center on `P`, so it has a center on `Y`. -/
-private theorem exists_complete_chart_quasiDominates_of_deligne
-    (hD : ∀ X U Y : Set (Subalgebra k K), IsModel k X → IsModel k U → IsModel k Y →
-      HasLocalRingsIn U X → HasLocalRingsIn U Y →
-        ∃ X' : Set (Subalgebra k K), IsAdmissibleBlowup U X X' ∧ QuasiDominates X' Y)
-    {X : Set (Subalgebra k K)} (hX : IsModel k X) {A : Subalgebra k K} (hA : A ∈ X) :
+/-- **Vojta, Corollary 2.5 (the lemma of Chow).** Let `A` be a chart of the model `X`. Then there is a complete model `Y` that has `Spec A` as an open submodel and that quasi-dominates `X`. Write `A = k[s]`. The projective closure `P = projModel k (insert 1 s)` is a complete model with the chart `A`. The theorem of Deligne (`exists_admissible_quasiDominates`), with `U = {A}`, gives a tower `Y` of blowups of `P` that does not change `A` and that quasi-dominates `X`. Each valuation over `k` has a center on `P`, so it has a center on `Y`. -/
+theorem exists_complete_chart_quasiDominates {X : Set (Subalgebra k K)} (hX : IsModel k X) {A : Subalgebra k K} (hA : A ∈ X) :
     ∃ Y : Set (Subalgebra k K), IsModel k Y ∧ HasLocalRingsIn {A} Y ∧ QuasiDominates Y X ∧
       ∀ V : ValuationSubring K, (∀ c : k, algebraMap k K c ∈ V) → HasCenterOn V Y := by
   classical
@@ -222,26 +219,22 @@ private theorem exists_complete_chart_quasiDominates_of_deligne
     exact Algebra.adjoin_mono (Set.subset_insert _ _)
   have hAP' : HasLocalRingsIn {A} (projModel k (insert 1 s)) :=
     hasLocalRingsIn_of_subset' (Set.singleton_subset_iff.mpr hAP)
-  obtain ⟨Y, hY, hYX⟩ := hD _ _ X hP (isModel_singleton hAa) hX hAP'
+  obtain ⟨Y, hY, hYX⟩ := exists_admissible_quasiDominates hP (isModel_singleton hAa) hX hAP'
     (hasLocalRingsIn_of_subset' (Set.singleton_subset_iff.mpr hA))
   exact ⟨Y, hY.isModel hP, hY.hasLocalRingsIn hAP', hYX,
     fun V hV => hY.hasCenterOn_iff.mpr (hasCenterOn_projModel h1 hV)⟩
 
-/-- **Vojta, Proposition 2.8, from the theorem of Deligne.** Let `X` be an open submodel of the models `M₁` and `M₂`. Then there is a model `M` with the open submodel `X` such that each valuation with a center on `M₁` or on `M₂` has a center on `M`.
+/-- **Vojta, Proposition 2.8.** Let `X` be an open submodel of the models `M₁` and `M₂`. Then there is a model `M` with the open submodel `X` such that each valuation with a center on `M₁` or on `M₂` has a center on `M`.
 
-The theorem of Deligne `hD` gives a tower `X₁'` of `M₁` that quasi-dominates `M₂`, and a tower `X₂'` of `M₂` that quasi-dominates `M₁`. Lift the tower `X₂'` to `X₁'` and the tower `X₁'` to `X₂'` (`exists_lift_admissible`). At a valuation `V` with a center on the two lifts, both lifts have the local ring of the compositum of the charts of `X₁'` and `X₂'` at `V`. Thus they quasi-dominate each other, and their union `M` is a model (Vojta, Lemma 2.7). Towers do not change `X`, and they are proper. -/
-private theorem exists_glue_two_of_deligne
-    (hD : ∀ X U Y : Set (Subalgebra k K), IsModel k X → IsModel k U → IsModel k Y →
-      HasLocalRingsIn U X → HasLocalRingsIn U Y →
-        ∃ X' : Set (Subalgebra k K), IsAdmissibleBlowup U X X' ∧ QuasiDominates X' Y)
-    {X M₁ M₂ : Set (Subalgebra k K)} (hX : IsModel k X)
+The theorem of Deligne (`exists_admissible_quasiDominates`) gives a tower `X₁'` of `M₁` that quasi-dominates `M₂`, and a tower `X₂'` of `M₂` that quasi-dominates `M₁`. Lift the tower `X₂'` to `X₁'` and the tower `X₁'` to `X₂'` (`exists_lift_admissible`). At a valuation `V` with a center on the two lifts, both lifts have the local ring of the compositum of the charts of `X₁'` and `X₂'` at `V`. Thus they quasi-dominate each other, and their union `M` is a model (Vojta, Lemma 2.7). Towers do not change `X`, and they are proper. -/
+theorem exists_glue_two {X M₁ M₂ : Set (Subalgebra k K)} (hX : IsModel k X)
     (hM₁ : IsModel k M₁) (hM₂ : IsModel k M₂) (h₁ : HasLocalRingsIn X M₁)
     (h₂ : HasLocalRingsIn X M₂) :
     ∃ M : Set (Subalgebra k K), IsModel k M ∧ HasLocalRingsIn X M ∧
       (∀ V : ValuationSubring K, HasCenterOn V M₁ → HasCenterOn V M) ∧
       ∀ V : ValuationSubring K, HasCenterOn V M₂ → HasCenterOn V M := by
-  obtain ⟨X₁', hX₁', hq₁⟩ := hD M₁ X M₂ hM₁ hX hM₂ h₁ h₂
-  obtain ⟨X₂', hX₂', hq₂⟩ := hD M₂ X M₁ hM₂ hX hM₁ h₂ h₁
+  obtain ⟨X₁', hX₁', hq₁⟩ := exists_admissible_quasiDominates hM₁ hX hM₂ h₁ h₂
+  obtain ⟨X₂', hX₂', hq₂⟩ := exists_admissible_quasiDominates hM₂ hX hM₁ h₂ h₁
   have hm₁ := hX₁'.isModel hM₁
   have hm₂ := hX₂'.isModel hM₂
   obtain ⟨X₁'', hX₁'', hinv₁⟩ := exists_lift_admissible hm₁ hM₂ hq₁ h₂ hX₂'
@@ -270,12 +263,8 @@ private theorem exists_glue_two_of_deligne
   · obtain ⟨A, hA, hAV⟩ := ht₂.hasCenterOn_iff.mpr hV
     exact ⟨A, Or.inr hA, hAV⟩
 
-/-- **Vojta, Proposition 2.8, for a finite family, from the theorem of Deligne.** Let `X` be an open submodel of the models `M i` for `i ∈ s`. Then there is a model `N` with the open submodel `X` such that each valuation with a center on some `M i` has a center on `N`. The proof is an induction on `s` with `exists_glue_two_of_deligne`. For `s = ∅`, take `N = X`. -/
-private theorem exists_glue_of_deligne
-    (hD : ∀ X U Y : Set (Subalgebra k K), IsModel k X → IsModel k U → IsModel k Y →
-      HasLocalRingsIn U X → HasLocalRingsIn U Y →
-        ∃ X' : Set (Subalgebra k K), IsAdmissibleBlowup U X X' ∧ QuasiDominates X' Y)
-    {X : Set (Subalgebra k K)} (hX : IsModel k X) {ι : Type*}
+/-- **Vojta, Proposition 2.8, for a finite family.** Let `X` be an open submodel of the models `M i` for `i ∈ s`. Then there is a model `N` with the open submodel `X` such that each valuation with a center on some `M i` has a center on `N`. The proof is an induction on `s` with `exists_glue_two`. For `s = ∅`, take `N = X`. -/
+theorem exists_glue {X : Set (Subalgebra k K)} (hX : IsModel k X) {ι : Type*}
     (s : Finset ι) (M : ι → Set (Subalgebra k K)) (hM : ∀ i ∈ s, IsModel k (M i))
     (hXM : ∀ i ∈ s, HasLocalRingsIn X (M i)) :
     ∃ N : Set (Subalgebra k K), IsModel k N ∧ HasLocalRingsIn X N ∧
@@ -291,7 +280,7 @@ private theorem exists_glue_of_deligne
     intro hM hXM
     obtain ⟨N, hN, hXN, hNc⟩ := ih (fun j hj => hM j (Finset.mem_insert_of_mem hj))
       (fun j hj => hXM j (Finset.mem_insert_of_mem hj))
-    obtain ⟨N', hN', hXN', hc₁, hc₂⟩ := exists_glue_two_of_deligne hD hX hN
+    obtain ⟨N', hN', hXN', hc₁, hc₂⟩ := exists_glue_two hX hN
       (hM i (Finset.mem_insert_self i s)) hXN (hXM i (Finset.mem_insert_self i s))
     refine ⟨N', hN', hXN', fun j hj V hV => ?_⟩
     rcases Finset.mem_insert.mp hj with rfl | hj
