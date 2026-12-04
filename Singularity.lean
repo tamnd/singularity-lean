@@ -639,6 +639,7 @@ import Singularity.Valuation.T3PerturbDischarged
 import Singularity.Valuation.T3RankOneDim
 import Singularity.Valuation.T3HRSmall
 import Singularity.Valuation.T3CompletionAlgClosed
+import Singularity.Valuation.T3CompletionRegime
 import Singularity.Valuation.T3DAtMostMCriterion
 import Singularity.Algebra.MacLaneCriterion
 import Singularity.Valuation.T3CompletionSeparable
