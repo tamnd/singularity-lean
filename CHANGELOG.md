@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.12 - 2026-12-04
+
 ### Added
 
 - Formalize Definition 9.5.30, Lemma 9.5.31 and Theorem 9.5.32, parts 1 to 3, of Volume 9 of the handbook, the towers of isoclinic additive moves, for block (a) of box G8 of Target T5 (milestone S13, issue #678), in `Singularity/Valuation/T5Isoclinic.lean`. `T5Isoclinic.IsIsoclinicAdditive` is an isoclinic additive polynomial with the slope $\kappa$. `T5Isoclinic.IsIsoclinicAdditive.valuation_coeff_zero` and `T5Isoclinic.IsIsoclinicAdditive.valuation_coeff_le` give the values of the coefficients. `T5Isoclinic.IsIsoclinicAdditive.slope_lt_valuation` proves $\nu(s) < \kappa$ over a henselian field by Krasner's lemma, and `T5Isoclinic.IsIsoclinicAdditive.valuation_eval_eq` proves $\nu(A(s)) = q\nu(s)$. `T5Isoclinic.IsIsoclinicTower` is a tower of isoclinic additive moves, with the value formula, the decrease of the $p$-order and the bound on the number of moves (`T5Isoclinic.IsIsoclinicTower.length_lt`), and the case $\nu(s_0) = 0$. Lemma 9.1.2, part 4 of Theorem 9.5.32 and Corollary 9.5.33 are not formalized, and the general termination of box G8 stays open.
