@@ -15114,6 +15114,42 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.17 (Lemma 6.9.7), of the handbook, from the theorem of Knaf and Kuhlmann (Theorem 7.4.14) as the named statement KnafKuhlmannTrivialBase. A field l0 that is finite over K_n = k(u) contains y in l0^m, algebraically independent over k with free values, such that l0 lies in the henselization of k(y)."
+    - name: Singularity.T3SplitDisc.valuation_mul_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5), of the handbook, a step. If v(w) < v(z / u) with u nonzero, then v(w u) < v(z)."
+    - name: Singularity.T3SplitDisc.isLimit_trans
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5), of the handbook, a step. A limit of limits of elements of A is a limit of elements of A."
+    - name: Singularity.T3SplitDisc.limitField
+      kind: definition
+      status: proved
+      note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5), of the handbook. The subfield of the limits of the elements of a subfield A, that is, the closure of A."
+    - name: Singularity.T3SplitDisc.isLimit_of_isIntegral
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5), Step 4, of the handbook. Let A be algebraically closed. An element that is algebraic over a field in the closure of A lies in the closure of A."
+    - name: Singularity.T3SplitDisc.hatK
+      kind: definition
+      status: proved
+      note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5), of the handbook. The field hat K_n of the a in Omega with a ^ p ^ n in hat K."
+    - name: Singularity.T3SplitDisc.hatF
+      kind: definition
+      status: proved
+      note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5), of the handbook. The field hat F_n that hat F and hat K_n generate."
+    - name: Singularity.T3SplitDisc.isLimit_of_mem_hatK
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5), Step 4, of the handbook. Each element of hat K_n is a limit of elements that are algebraic over K."
+    - name: Singularity.T3SplitDisc.transcendental_and_not_isLimit
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5), Step 4, of the handbook. If F is not in C_x, then the coordinate T is transcendental over l and dist(T, tilde l) is finite."
+    - name: Singularity.T3SplitDisc.exists_splitDisc
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5), of the handbook, from the theorem of Temkin (Theorem 7.4.13) with the facts (A1) to (A6) as the named statement TemkinSplitDisc. For each large n there are a field l, finite and separable over hat K_n, and a coordinate T, transcendental over l, with hat F_n the closure of l(T) and dist(T, tilde l) finite."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
