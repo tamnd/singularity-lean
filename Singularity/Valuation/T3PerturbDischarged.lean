@@ -13,6 +13,7 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 ## Main results
 
 * `Singularity.T3PerturbDischarged.hrWith_fieldFn_of_temkin`: Theorem 7.4.19, the case `d = m + 1`, with the theorem of Temkin and the theorem of Knaf and Kuhlmann as the named hypotheses.
+* `Singularity.T3PerturbDischarged.hrWith_fieldFn_of_temkinOver`: the same with the corrected statement `TemkinSplitDiscOver`. The statement `TemkinSplitDisc` is false as stated.
 * `Singularity.T3PerturbDischarged.hr_tfae`: Proposition 7.4.25, with the theorem of Knaf and Kuhlmann as the named hypothesis.
 
 ## The proof
@@ -21,7 +22,7 @@ Each result is the result of `T3BaseChangeSplit` or `T3HRCriterionSplit` with `T
 
 ## The scope
 
-* The theorem of Temkin (`T3QuotedInputs.TemkinSplitDisc`) and the theorem of Knaf and Kuhlmann (`T3QuotedInputs.KnafKuhlmannTrivialBase`) stay named hypotheses. They are quoted from [Tem13, Theorem 3.2.6] and [KK05, Theorem 3.4].
+* The theorem of Temkin (`T3QuotedInputs.TemkinSplitDiscOver`, or the older `T3QuotedInputs.TemkinSplitDisc`, which is false as stated) and the theorem of Knaf and Kuhlmann (`T3QuotedInputs.KnafKuhlmannTrivialBase`) stay named hypotheses. They are quoted from [Tem13, Theorem 3.2.6] and [KK05, Theorem 3.4].
 * The hypothesis `ringKrullDim W = 1` says that the valuation has rank one. It is a hypothesis of the Setting.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it.
 
@@ -69,6 +70,31 @@ theorem hrWith_fieldFn_of_temkin (hT : TemkinSplitDisc.{u} p) (hKK : KnafKuhlman
           (fun i => y i ^ p ^ n) (T' ^ p ^ n) :=
   T3BaseChangeSplit.hrWith_fieldFn_of_temkin hT hKK T3PerturbGenerators.perturbationOfGenerators_holds
     hW hm hk hres hFfg hxF hx0 hx htF hind hsep htor hd
+
+/-- **Theorem 7.4.19, the case `d = m + 1`, over `k`** (Volume 9 of the handbook, which is Theorem 6.9.9). Assume the corrected theorem of Temkin in the field form (`TemkinSplitDiscOver`) and the theorem of Knaf and Kuhlmann. Let `F` be finitely generated over `k` with `d = m + 1`, let `x ∈ F^m` be nonzero with values that are linearly independent over `ℚ`, let `F` be separable over `k(x, t)`, and let each value of `F` have a power in the values of `K = k(x)`. Then there is `n₀` such that for each `n ≥ n₀` and each `u` with `u_i ^ p ^ n = x_i` there are `y ∈ F_n^m` and `T' ∈ F_n` such that HR(`F_n`) holds with `(y, T')` and HR(`E_n`) holds with `(y ^ p ^ n, T' ^ p ^ n)`. This is `T3BaseChangeSplit.hrWith_fieldFn_of_temkinOver` with Theorem 3.52.6 (`T3PerturbGenerators.perturbationOfGenerators_holds`). -/
+theorem hrWith_fieldFn_of_temkinOver (hT : TemkinSplitDiscOver.{u} p)
+    (hKK : KnafKuhlmannTrivialBase.{u})
+    (hW : ringKrullDim (Valued.v : Valuation Ω ℝ≥0).valuationSubring = 1) (hm : 0 < m)
+    (hk : ∀ c : k, c ≠ 0 →
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ (Valued.v : Valuation Ω ℝ≥0).valuationSubring, ∃ c : k,
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a - algebraMap k Ω c) < 1)
+    {F : IntermediateField k Ω} (hFfg : F.FG) {x : Fin m → Ω} (hxF : ∀ i, x i ∈ F)
+    (hx0 : ∀ i, x i ≠ 0) (hx : HasFreeValues (Valued.v : Valuation Ω ℝ≥0).valuationSubring x)
+    {t : Ω} (htF : t ∈ F) (hind : AlgebraicIndependent k (pairFamily x t))
+    (hsep : ∀ z ∈ F, IsSeparable (adjoin k (insert t (Set.range x))) z)
+    (htor : ∀ a ∈ F, a ≠ 0 → ∃ N : ℕ, 0 < N ∧ ∃ b ∈ genField k x,
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a ^ N) =
+        (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation b)
+    (hd : pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) :
+    ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ u : Fin m → Ω, (∀ i, u i ^ p ^ n = x i) →
+      ∃ (y : Fin m → Ω) (T' : Ω),
+        HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring (fieldFn k F u).toSubfield y T' ∧
+        HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring (fieldEn p F x n)
+          (fun i => y i ^ p ^ n) (T' ^ p ^ n) :=
+  T3BaseChangeSplit.hrWith_fieldFn_of_temkinOver hT hKK
+    T3PerturbGenerators.perturbationOfGenerators_holds hW hm hk hres hFfg hxF hx0 hx htF hind hsep
+    htor hd
 
 /-- **Proposition 7.4.25, a criterion for HR(`F`)** (Volume 9 of the handbook, which is Proposition 6.9.14). Assume the theorem of Knaf and Kuhlmann, and let the Setting hold with `m > 0` and `d = m + 1`. These statements are equivalent: (1) HR(`F`) holds; (2) (G`_n`)(`x`) holds for some admissible family `x` with some `t` and some `n ≥ 0`; (3) (G`_0`)(`x`) holds for some admissible family `x` with some `t`. This is `T3HRCriterionSplit.hr_tfae` with Theorem 3.52.6 (`T3PerturbGenerators.perturbationOfGenerators_holds`). -/
 theorem hr_tfae (hKK : KnafKuhlmannTrivialBase.{u})

@@ -15,7 +15,8 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 
 * `Singularity.T3QuotedInputs.IsLimit W A y`: the element `y` of `Ω` is a limit of elements of the set `A` for the valuation ring `W`.
 * `Singularity.T3QuotedInputs.IsClosedField W A` and `Singularity.T3QuotedInputs.IsSeqComplete W`: a closed subfield, and a sequentially complete field `Ω`.
-* `Singularity.T3QuotedInputs.TemkinSplitDisc p`: the theorem of Temkin [Tem13, Theorem 3.2.6] (Theorem 7.4.13, which is Theorem 6.9.2), in the field form that Steps 1 to 3 of the proof of Proposition 7.4.15 take from it with the facts (A1) to (A6).
+* `Singularity.T3QuotedInputs.TemkinSplitDisc p`: the theorem of Temkin [Tem13, Theorem 3.2.6] (Theorem 7.4.13, which is Theorem 6.9.2), in the field form that Steps 1 to 3 of the proof of Proposition 7.4.15 take from it with the facts (A1) to (A6). It does not ask that `K` contains `k`, and it is false as stated.
+* `Singularity.T3QuotedInputs.TemkinSplitDiscOver p`: the corrected field form. It asks that `K` contains `k` and that `F ⊄ C_x`. The field `temkin` of `T3SplitDiscHypotheses` is this statement.
 * `Singularity.T3QuotedInputs.IsAlgApprox W k K`, `ResidueAlgClosed W k`, `IsTameClosed W k` and `IsSplitOver W k K`: the field `K` is transcendentally immediate over `k`, the residue field of `k` is algebraically closed, the field `k` has the value group and the residue field of `k^a`, and the field `K` is `k`-split [Tem13, Section 3.1] (box K1 of issue #673).
 * `Singularity.T3QuotedInputs.IsOneDimTypeFour W k K`: the field `K` is one-dimensional of type 4 over `k` in the sense of Temkin [Tem13, Section 3.2] (box K1 of issue #673).
 * `Singularity.T3QuotedInputs.TemkinTypeFourSplit p`: the theorem of Temkin [Tem13, Theorem 3.2.3] in field form: over a perfect, complete and not trivially valued field `k` with an algebraically closed residue field, a one-dimensional field `K` of type 4 is the closure of `l(T)` for a field `l` that is finite over `k` (box K1 of issue #673).
@@ -27,16 +28,16 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 
 ## The proof
 
-There is nothing to prove. The file gives the statements. The proofs that use them are in the files of box B8.
+The file gives the statements. The only proof is `temkinSplitDiscOver_of_temkinSplitDisc`: the statement with more hypotheses follows from the statement with fewer hypotheses. The proofs that use the statements are in the files of box B8.
 
 ## The scope
 
-* The library has no analytic curves, no rig-smooth spaces and no completed residue fields of points. So Theorem 7.4.13 cannot be stated in its own words. `TemkinSplitDisc` is its field form. It is the result of Steps 1 and 3 of the proof of Proposition 7.4.15: the theorem of Temkin, applied to the identity of the curve `C` of (A2) at the point `x_ν` of (A3), and read in the fields with the facts (A1) to (A6). The hypothesis also contains the facts (A1) to (A6), since the field form cannot be split into the theorem and the facts without analytic curves. Step 2 (the field `k'` lies in `\hat K_n`) is not in the hypothesis: the conclusion is given for each `n` such that the generators `S` of `k'` have `p ^ n`-th powers in `\hat K`.
+* The library has no analytic curves, no rig-smooth spaces and no completed residue fields of points. So Theorem 7.4.13 cannot be stated in its own words. `TemkinSplitDiscOver` is its field form. It is the result of Steps 1 and 3 of the proof of Proposition 7.4.15: the theorem of Temkin, applied to the identity of the curve `C` of (A2) at the point `x_ν` of (A3), and read in the fields with the facts (A1) to (A6). The hypothesis also contains the facts (A1) to (A6), since the field form cannot be split into the theorem and the facts without analytic curves. Step 2 (the field `k'` lies in `\hat K_n`) is not in the hypothesis: the conclusion is given for each `n` such that the generators `S` of `k'` have `p ^ n`-th powers in `\hat K`.
 * In `TemkinSplitDisc` the field `\hat K_n` is the field of the `a ∈ Ω` with `a ^ p ^ n ∈ \hat K`, and `\hat F_n` is the field that `\hat F` and `\hat K_n` generate. In the handbook `\hat K_n = \hat K(u)` and `\hat F_n = \hat F(u)` with `u = x ^ (1 / p ^ n)`. By Lemma 7.4.12, part 1, `φ_n(\hat K_n) = \hat K`, so the two forms agree.
 * `KnafKuhlmannTrivialBase` keeps only the parts of [KK05, Theorem 3.4] that Lemma 7.4.17 uses: the base field is `k` with the trivial valuation, the residue field of `Ω` is `k`, and the conclusion keeps the values of the transcendence basis and the inclusion in the henselization. The part a) of the theorem says more: the values of the basis generate the value group. The part c) with the text after Theorem 2.6.5 of the handbook gives the henselization, because the residue field is algebraically closed.
 * `PerturbationOfGenerators` takes the henselization `L = k(ζ)^h` inside an algebraically closed field `Ω`, and it takes the bound in the values of elements `c_i` of `Ω`. The real numbers `C_i` of Definition 3.52.3 are the values `ν(c_i)`. A larger bound is again a bound, and the value group of `Ω` is dense in `ℝ`, so this loses nothing for the uses in Section 7.4. By Lemma 3.52.4 it is enough to check the bound on `k(ζ)`, and `IsAnalyticBound` does so. The Hasse derivatives are the coefficients of the Taylor map `T : k(ζ) → k(ζ)[[Z]]` with `T(ζ_i) = ζ_i + Z_i`.
 * `AbhyankarDefectless` uses the form `Singularity.UnionLevels.IsDefectlessIn` of defectlessness: each finite extension `E` of `B = h_Ω(k(z))` inside `Ω` has `[E : B] = e f`, with the value groups and the residue fields of the restrictions of `W`. The field `B` is henselian, so the restriction of `W` is the only extension of the valuation of `B` to `E`, and this is the usual defectlessness.
-* `TemkinTypeFourSplit` is a special case of [Tem13, Theorem 3.2.3]. Its docstring quotes the theorem and the definitions of Temkin, and it shows that its hypotheses give the hypotheses of the theorem. It also asks that the residue field of `k` is algebraically closed, which the theorem does not ask. Box K1 of issue #673 plans to prove `TemkinSplitDisc` from it. That proof is not in this file.
+* `TemkinTypeFourSplit` is a special case of [Tem13, Theorem 3.2.3]. Its docstring quotes the theorem and the definitions of Temkin, and it shows that its hypotheses give the hypotheses of the theorem. It also asks that the residue field of `k` is algebraically closed, which the theorem does not ask. Box K1 of issue #673 plans to prove `TemkinSplitDiscOver` from it. That proof is not in this file.
 * Theorem 3.52.6 is a result of the project with a written proof. It is proved in Lean as `T3PerturbGenerators.perturbationOfGenerators_holds`.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it, and it does not prove a part of a proof of it.
 
@@ -164,7 +165,9 @@ Let `k` be algebraically closed of characteristic `p`, and let `Ω` be algebraic
 
 In the handbook, `l = l' ⊗_{k'} \hat K_n` is the field of constants of the split disc over `\hat K_n` (facts (A4) and (A5)), and `T` is the coordinate at the point over `x_ν` (fact (A6)).
 
-Status of the source: Theorem 7.4.13 is quoted from [Tem13, p. 42]. A reader of the project compared the quote with the paper. The facts (A1) to (A6) are standard facts on analytic curves over complete fields. The handbook does not prove them and did not check them against a textbook. The library has no analytic curves, so the facts (A2) to (A6) cannot be stated in Lean, and this field form contains them. It is not proved in Lean. -/
+Status of the source: Theorem 7.4.13 is quoted from [Tem13, p. 42]. A reader of the project compared the quote with the paper. The facts (A1) to (A6) are standard facts on analytic curves over complete fields. The handbook does not prove them and did not check them against a textbook. The library has no analytic curves, so the facts (A2) to (A6) cannot be stated in Lean, and this field form contains them. It is not proved in Lean.
+
+**This statement is false as stated.** Its hypotheses do not ask that `K` contains `k`. Take `K = \hat K = F_p` and a function field `F = \hat F ⊆ k` of genus 1 over `F_p`. All values on `k` are `1`, so all the hypotheses hold, but the conclusion makes `F` rational over `F_p`. See https://github.com/tamnd/singularity-lean/issues/673#issuecomment-7414550529. The corrected statement is `TemkinSplitDiscOver`, and `temkinSplitDiscOver_of_temkinSplitDisc` shows that this statement implies it. -/
 def TemkinSplitDisc (p : ℕ) : Prop :=
   p.Prime → ∀ (k Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field Ω] [IsAlgClosed Ω]
     [ExpChar Ω p] [Algebra k Ω] (W : ValuationSubring Ω), ringKrullDim W = 1 → IsSeqComplete W →
@@ -185,6 +188,41 @@ def TemkinSplitDisc (p : ℕ) : Prop :=
             ∀ y ∈ Subfield.closure ((Fc : Set Ω) ∪ Kc.comap (iterateFrobenius Ω p n)),
               IsLimit W (Subfield.closure
                 (insert T ((Kc.comap (iterateFrobenius Ω p n) : Set Ω) ∪ B))) y
+
+/-- **The theorem of Temkin in the field form, over `k`** (Volume 9, Theorem 7.4.13 of the handbook, which is Theorem 6.9.2, [Tem13, Theorem 3.2.6], with the facts (A1) to (A6) of Section 7.4, as Steps 1 and 3 of the proof of Proposition 7.4.15 use them).
+
+This is `TemkinSplitDisc` with two more hypotheses. The field `K` contains `k`, and some element of `F` is not a limit of elements of `Ω` that are algebraic over `K`, so `F ⊄ C_x` (the hypothesis of Proposition 7.4.15). In the handbook `K = k(x)`, so the first hypothesis holds, and Proposition 7.4.15 asks for the second one. `TemkinSplitDisc` without the first hypothesis is false, see its docstring.
+
+Status of the source: as for `TemkinSplitDisc`. Box K1 of issue #673 plans to prove it from `TemkinTypeFourSplit`. It is not proved in Lean. -/
+def TemkinSplitDiscOver (p : ℕ) : Prop :=
+  p.Prime → ∀ (k Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field Ω] [IsAlgClosed Ω]
+    [ExpChar Ω p] [Algebra k Ω] (W : ValuationSubring Ω), ringKrullDim W = 1 → IsSeqComplete W →
+    (∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1) →
+    (∀ a ∈ W, ∃ c : k, W.valuation (a - algebraMap k Ω c) < 1) →
+    ∀ (K Kc Fc : Subfield Ω) (F : IntermediateField K Ω) (t : Ω),
+      (∀ c : k, algebraMap k Ω c ∈ K) →
+      K ≤ Kc → Kc ≤ Fc → (∀ a ∈ F, a ∈ Fc) →
+      (∀ y ∈ Kc, IsLimit W K y) → (∀ y ∈ Fc, IsLimit W F y) →
+      IsClosedField W Kc → IsClosedField W Fc →
+      F.FG → t ∈ F → Transcendental K t → (∀ a ∈ F, IsSeparable K⟮t⟯ a) →
+      (∀ a ∈ Fc, a ≠ 0 → ∃ n : ℕ, 0 < n ∧ ∃ b ∈ Kc, W.valuation (a ^ n) = W.valuation b) →
+      (∃ a ∈ F, ¬ IsLimit W {z | IsAlgebraic K z} a) →
+      ∃ S : Finset Ω, (∀ a ∈ S, ∃ e : ℕ, a ^ p ^ e ∈ Kc) ∧
+        ∀ n : ℕ, (∀ a ∈ S, a ^ p ^ n ∈ Kc) →
+          ∃ (B : Finset Ω) (T : Ω),
+            (∀ b ∈ B, b ∈ Subfield.closure ((Fc : Set Ω) ∪ Kc.comap (iterateFrobenius Ω p n)) ∧
+              IsSeparable (Kc.comap (iterateFrobenius Ω p n)) b) ∧
+            T ∈ Subfield.closure ((Fc : Set Ω) ∪ Kc.comap (iterateFrobenius Ω p n)) ∧
+            ∀ y ∈ Subfield.closure ((Fc : Set Ω) ∪ Kc.comap (iterateFrobenius Ω p n)),
+              IsLimit W (Subfield.closure
+                (insert T ((Kc.comap (iterateFrobenius Ω p n) : Set Ω) ∪ B))) y
+
+/-- The statement `TemkinSplitDisc` implies the corrected statement `TemkinSplitDiscOver`, which has more hypotheses. -/
+theorem temkinSplitDiscOver_of_temkinSplitDisc {p : ℕ} (h : TemkinSplitDisc.{u} p) :
+    TemkinSplitDiscOver.{u} p :=
+  fun hp k Ω _ _ _ _ _ _ _ W hW hc hk hres K Kc Fc F t _ hKKc hKcFc hFFc hKd hFd hKcl hFcl hFfg htF
+    ht hsep htor _ =>
+  h hp k Ω W hW hc hk hres K Kc Fc F t hKKc hKcFc hFFc hKd hFd hKcl hFcl hFfg htF ht hsep htor
 
 /-- **The theorem of Knaf and Kuhlmann over a trivially valued base** (Volume 9, Theorem 7.4.14 of the handbook, which is Theorem 6.9.4 and Theorem 2.6.5, [KK05, Theorem 3.4], with the sentence after Theorem 2.6.5, in the form that the proof of Lemma 7.4.17, which is Lemma 6.9.7, uses).
 
@@ -251,8 +289,8 @@ def PerturbationOfGenerators : Prop :=
 
 /-- **The inputs of the split disc.** The three named statements that Section 7.4 of Volume 9 of the handbook takes from outside the section for Proposition 7.4.15, Lemma 7.4.17 and Theorem 7.4.19. None of them is proved in Lean. -/
 structure T3SplitDiscHypotheses (p : ℕ) : Prop where
-  /-- Volume 9, Theorem 7.4.13, which is Theorem 6.9.2, [Tem13, Theorem 3.2.6], in the field form with the facts (A1) to (A6). Quoted. -/
-  temkin : TemkinSplitDisc.{u} p
+  /-- Volume 9, Theorem 7.4.13, which is Theorem 6.9.2, [Tem13, Theorem 3.2.6], in the field form with the facts (A1) to (A6), over `k` (`TemkinSplitDiscOver`). Quoted. -/
+  temkin : TemkinSplitDiscOver.{u} p
   /-- Volume 9, Theorem 7.4.14, which is Theorem 6.9.4, [KK05, Theorem 3.4], over a trivially valued base. Quoted. -/
   knafKuhlmann : KnafKuhlmannTrivialBase.{u}
   /-- Volume 9, Theorem 3.52.6, the perturbation of generators. A result of the project with a written proof. -/
