@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.8 - 2026-12-04
+
 ### Added
 
 - Prove that the second level exchange gives the termination of the algebraic type, box H8 of Target T5 (milestone S13, issue #678, Part T5-HR), Proposition H8.5 of the research note H8, in `Singularity/Valuation/T5Termination.lean`. `Singularity.T5Termination.algebraicTypeTermination_of_secondLevelExchange` proves that `T5Assembly.SecondLevelExchange p` gives `T5Assembly.AlgebraicTypeTermination p`, and `henselianRationalSecondLevel_of_secondLevelExchange`, `t5Hypotheses_of_secondLevelExchange` and `t5OpenHypotheses_of_secondLevelExchange` are the main assembly with no hypothesis HR4. `isGoodOver_henselization_iff` proves Lemma H8.2: in rank one, an element is dense or of transcendental type over $B$ if and only if it is so over the henselization $h(B)$. `isAlgebraicApproximationType_henselization_iff` proves Proposition H8.4, part 1: in the data of Part T5-R, the approximation type of $t_2$ over $N_1$ is algebraic if and only if it is algebraic over $k(x, t_1)$. `exists_termination_of_isGeneratingGoodPair` and `algebraicTypeTermination_iff_cellFour` prove Proposition H8.4, parts 2 and 3: a good pair that generates $F$ (cell 3) gives the conclusion of HR4, so HR4 is equivalent to the named statement `AlgebraicTypeTerminationCellFour` on cell 4. These are reductions between open statements: SLE, HR4 and Target T5 are not proved.
