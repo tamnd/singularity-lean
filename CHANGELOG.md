@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Prove that a valuation with values in `ℝ≥0` that is not trivial has a valuation ring of dimension one, and state Proposition 7.2.14, Theorem 7.2.15 (the first part), Theorem 7.4.19 (the case `d = m + 1`) and Proposition 7.4.25 of Volume 9 of the handbook without the hypothesis `ringKrullDim W = 1`, for boxes B3 and B8 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3RankOneDim.lean`. `Singularity.T3RankOneDim.ringKrullDim_valuationSubring_eq_one` gives `ringKrullDim W = 1`.
+- Prove the named hypothesis `RationalM` of Target T3 (milestone S11, issue #673, box R1), Theorem 7.5.30 of Volume 9 of the handbook (Theorem 3.47.2, part 3, in case (a)), in `Singularity/Valuation/T3RationalMProof.lean`. `Singularity.T3RationalMProof.rationalM_of_limitStepFactsRF` gives `Singularity.T3Assembly.RationalM p r` from one named hypothesis, `LimitStepFactsRF r`. It states the quoted input `LimitStepFacts` ([Nar21], [NN], [Kuh10]) for the valuations of Setting RF. `not_fg_valueGroup` shows that the value group of `E = k(x, t)` is not finitely generated if `K/E` is finite and the value group of `K` is not finitely generated. `algebraicIndependent_of_finiteDimensional` shows that `t, x_1, ..., x_r` are algebraically independent.
 
 ## 0.9.12 - 2026-12-04
 
