@@ -14922,6 +14922,82 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.3.13 (Theorem 6.6.7) of the handbook, the last claim. If the completion of F is perfect, then s = d = 0 and HR(F) holds."
+    - name: Singularity.T3HRSmall.exists_valuation_nnreal
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, the Setting. If the value group of v is archimedean and v is not trivial, then a valuation w with values in the nonnegative reals has the same order as v."
+    - name: Singularity.T3HRSmall.le_iff_of_lt_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. Two valuations with the same strict order have the same order."
+    - name: Singularity.T3HRSmall.eq_iff_of_lt_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. Two valuations with the same strict order have the same equal values."
+    - name: Singularity.T3HRSmall.isEquiv_of_lt_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. Two valuations with the same strict order are equivalent."
+    - name: Singularity.T3HRSmall.mulArchimedean_of_comap_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, the Setting. If V has dimension 1, then the value group of the extension W of V to Omega is archimedean."
+    - name: Singularity.T3HRSmall.isNontrivial_of_comap_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, the Setting. If V has dimension 1, then the extension W of V to Omega is not trivial."
+    - name: Singularity.T3HRSmall.exists_valuation_sub_coe_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. A valued field with values in the nonnegative reals is dense in its completion."
+    - name: Singularity.T3HRSmall.exists_coe_valuation_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. Each nonzero element of the completion is near an element of the field with the same value."
+    - name: Singularity.T3HRSmall.denseSubfield_completion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The field is a dense subfield of its completion."
+    - name: Singularity.T3HRSmall.CompletionIsAlgClosed
+      kind: definition
+      status: statement
+      note: "Volume 9, Section 7.2 of the handbook, fact (F6), the part on completions, a quoted result [Kuh-book]. The completion of an algebraically closed valued field of rank one is algebraically closed. This is a definition of a proposition, not an axiom."
+    - name: Singularity.T3HRSmall.linearIndependent_logValue_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook. The values of x_1, ..., x_n are free if and only if the logarithms of the values are linearly independent over Q."
+    - name: Singularity.T3HRSmall.ne_zero_of_linearIndependent_logValue
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.3 of the handbook. Elements with logarithms of values that are linearly independent over Q are not zero."
+    - name: Singularity.T3HRSmall.exists_hasFreeValues
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. If the rational rank of V is r, then there are r elements of K with free values."
+    - name: Singularity.T3HRSmall.not_hasFreeValues_succ
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. If the rational rank of V is r, then no r + 1 elements of K have free values."
+    - name: Singularity.T3HRSmall.le_of_not_isAnalyticCompletion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.3 (Lemma 6.1.3) of the handbook. If the completion of K is not analytic of p-degree p ^ (r + 1), then [K^ : K^^p] = p ^ d with d <= r."
+    - name: Singularity.T3HRSmall.residueSurjective_of_isT2Data
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, the Setting. The residue field of V is k."
+    - name: Singularity.T3HRSmall.valuation_algebraMap_eq_one
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook, the Setting. Each nonzero element of k has the value 1."
+    - name: Singularity.T3HRSmall.hasRationalHenselianSubfield_of_not_isAnalyticCompletion
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.12 (Theorem 6.8.3) and Lemma 7.2.3 of the handbook, with fact (F6). In the setting of Target T3, if the completion of K is not analytic of p-degree p ^ (r + 1), then HR(K) holds."
+    - name: Singularity.T3HRSmall.hrSmall
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.12 (Theorem 6.8.3) of the handbook, with fact (F6). The named statement HRSmall p r of Target T3 holds if CompletionIsAlgClosed holds."
     - name: Singularity.T3IndexChain.relfinrank_closure_insert_eq
       kind: theorem
       status: proved
