@@ -23465,3 +23465,55 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, projective form of the Fund_4 route (handbook Volume 9, Definition 12.6.1). A complete normal model that is projective normal is quasi-projective.'
+    - name: Singularity.T8KernelSix.KernelSix
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box E4, kernel K6 (Volume 9, Remark 12.7.5, item 5). With local uniformization in transcendence degree at most 4 and Res_4^pr over the algebraically closed fields of characteristic p, each integral variety of dimension 4 over an algebraically closed field of characteristic p has a resolution (Res_4^iso). This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T8KernelSix.KernelSixAllFields
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box E4, kernel K6 over each field of characteristic p, with Res_4^pr over that field. The relations after Conjecture 12.1.11 of Volume 9 use this form. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T8KernelSix.KernelSixRegularBase
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box E4, K6^reg (research note on K6, Section 1.3). K6 for the integral varieties of dimension 4 that have a proper birational morphism to a regular variety. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T8KernelSix.LocalStrongResolutionFour
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box E4, the local core C1 of K6 (research note on K6, Section 4). The spectrum of the local ring of a normal integral variety of dimension 4 at a closed point has a resolution. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T8KernelSix.StrongResolutionGlueFour
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, box E4, the gluing core C2 of K6 (Glue_4, research note on K6, Section 4). Resolutions on the members of a finite open cover of an integral variety of dimension 4 give a resolution of the variety. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T8KernelSix.exists_resolution_of_integral
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E4 (Volume 9, Proposition 1.3.3). The reduction to integral varieties over one field: if each integral variety of dimension at most n over k has a resolution, then each variety of dimension at most n over k has a resolution. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelSix.reductionToIntegralAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E4. The reduction to integral varieties over the algebraically closed fields of characteristic p gives ResolutionInDimAlgClosed p n.'
+    - name: Singularity.T8KernelSix.kernelSix_of_strongResolutionOfRegularModificationFour
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E4. Box E4 (StrongResolutionOfRegularModificationFour) gives K6 at each prime.'
+    - name: Singularity.T8KernelSix.strongResolutionOfRegularModificationFour_of_kernelSix
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E4 (Volume 9, Proposition 12.7.4 and Remark 12.7.5, item 5). K6 at each prime and ResolutionInDimAlgClosed p 3 at each prime (the theorem of Cossart and Piltant, a hypothesis) give box E4. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelSix.strongResolutionOfRegularModificationFour_iff_kernelSix
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E4 (Volume 9, Proposition 12.7.4 and Remark 12.7.5, item 5). With ResolutionInDimAlgClosed p 3 at each prime as a hypothesis, box E4 holds if and only if K6 holds at each prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelSix.kernelSix_of_kernelSixAllFields
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E4. K6 over each field of characteristic p gives K6 at p.'
+    - name: Singularity.T8KernelSix.kernelSixRegularBase_of_kernelSix
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E4. K6 at p gives K6^reg at p.'
+    - name: Singularity.T8KernelSix.strongResolutionGlueFour_of_kernelSix
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E4. K6 at p gives the gluing core C2 at p.'
