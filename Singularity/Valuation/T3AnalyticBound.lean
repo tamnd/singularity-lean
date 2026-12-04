@@ -103,8 +103,8 @@ theorem mem_closure_of_eval_eq_zero {B : Subfield Ω} (hB : ∀ x : Ω, IsIntegr
     Polynomial.map_mul, map_C]
   rfl
 
-/-- **The algebraic closure is algebraically closed in `Ω`.** Let `K` be a subfield of `Ω`. Each element of `Ω` that is integral over the algebraic closure `K̃` of `K` in `Ω` lies in `K̃`. -/
 omit [Valued Ω ℝ≥0] [(Valued.v : Valuation Ω ℝ≥0).IsNontrivial] [IsAlgClosed Ω] in
+/-- **The algebraic closure is algebraically closed in `Ω`.** Let `K` be a subfield of `Ω`. Each element of `Ω` that is integral over the algebraic closure `K̃` of `K` in `Ω` lies in `K̃`. -/
 theorem mem_algClosure_of_isIntegral {K : Subfield Ω} {x : Ω}
     (hx : IsIntegral (algClosure K) x) : x ∈ algClosure K := by
   have hmem : x ∈ algebraicClosure (algebraicClosure K Ω) Ω := mem_algebraicClosure_iff'.2 hx
