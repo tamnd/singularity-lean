@@ -13026,6 +13026,38 @@ status:
       kind: theorem
       status: proved
       note: 'Target T5, issue #678, box G7. In the data of Part T5-R with t2 of algebraic type, if the first Krasner exchange stops at some eta, then F has the property M. No hypothesis. The second level exchange (box G8) is not proved.'
+    - name: Singularity.T5SettingS.SettingS
+      kind: structure
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G1, Volume IX, Definition 3.59.1 of the handbook. Setting S: t transcendental over E with E(t)/E immediate, a pseudo Cauchy sequence c in E with the limit t and no limit in E, and a monic g of least degree d whose value along c is not eventually constant. The pseudo Cauchy sequence is indexed by the natural numbers.'
+    - name: Singularity.T5SettingS.SettingS.hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G1, Volume IX, Lemma 3.59.2 of the handbook. In Setting S, the breadth of c is bounded below (SettingS.exists_bound), the bounds of the breadth are the bounds of the distance of t from E (SettingS.bound_iff), and the distance of t from E is finite.'
+    - name: Singularity.T5SettingS.SettingS.isPseudoLimit_of_aeval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, parts 1 to 4 of the handbook. In Setting S, each root of g is a limit of c. The proof uses that no element of the henselization is a limit (part 1), that polynomials over the henselization of degree less than d have an eventually constant value (part 2), and that g is irreducible over the henselization (part 3, SettingS.irreducible_mapHenselization).'
+    - name: Singularity.T5SettingS.SettingS.isImmediateOver_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 5 of the handbook. In Setting S, for each root eta of g the extension E^h(eta)/E^h is immediate, and its degree is d (SettingS.finrank_adjoin).'
+    - name: Singularity.T5SettingS.OstrowskiImmediate
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski, from [Kuh-book]). An immediate simple extension of a henselian field has a degree that is a power of p. A named hypothesis, not an axiom. It is not proved.'
+    - name: Singularity.T5SettingS.SettingS.exists_eq_prime_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. In Setting S, with the named hypothesis OstrowskiImmediate, d = p^e with e at least 1, so E^h(eta)/E^h is a defect extension.'
+    - name: Singularity.T5SettingS.mem_henselization_of_krasner
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G3, Volume IX, Theorem 3.59.14, part 1 of the handbook. Krasner lemma: let E be in F with t in F, let g over E be separable with a root eta, and let v(t - eta) be larger than v(eta - eta_j) in additive notation for each root eta_j other than eta. Then eta is in F^h. A corollary of T5OneStep.mem_of_krasner_of_isHenselianIn with y = t.'
+    - name: Singularity.T5SettingS.SettingS.mem_henselization_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G3, Volume IX, Theorem 3.59.14, part 1 of the handbook. In Setting S with g separable and the condition (K), with F = E(t): eta is in F^h and [F(eta) : F] is at most d. Parts 2 to 4 of Theorem 3.59.14 are not proved.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved
