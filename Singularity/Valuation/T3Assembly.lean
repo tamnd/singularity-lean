@@ -114,7 +114,7 @@ def RationalM (p r : ℕ) : Prop :=
         FiniteDimensional (adjoin k (insert t (Set.range x))) K →
           HasPropertyM k (V.comap (algebraMap (adjoin k (insert t (Set.range x))) K))
 
-/-- **HR in the case `d ≤ r`** (Volume 9, Theorem 6.8.3 of the handbook, which is Theorem 7.3.12, with Lemma 6.1.3). In the setting of Target T3, let the `p`-degree of the completion of `K` not be `p ^ (r + 1)`. Then HR(`K`) holds. Theorem 7.3.12 gives `x ∈ K ^ r` with values that are linearly independent over `ℚ` and `t' ∈ K` such that `K` embeds in `k(x, t')^h` over `k(x, t')`. Status: a written proof in the project with no open step (Sections 7.3, 6.6 and 6.8). It is not in Lean. -/
+/-- **HR in the case `d ≤ r`** (Volume 9, Theorem 6.8.3 of the handbook, which is Theorem 7.3.12, with Lemma 6.1.3). In the setting of Target T3, let the `p`-degree of the completion of `K` not be `p ^ (r + 1)`. Then HR(`K`) holds. Theorem 7.3.12 gives `x ∈ K ^ r` with values that are linearly independent over `ℚ` and `t' ∈ K` such that `K` embeds in `k(x, t')^h` over `k(x, t')`. Status: a written proof in the project with no open step (Sections 7.3, 6.6 and 6.8). `Singularity.T3CompletionAlgClosed.hrSmall_holds` proves it in Lean. -/
 def HRSmall (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
