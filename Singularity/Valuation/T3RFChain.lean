@@ -3,12 +3,13 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T2ChainCharts
+import Singularity.Valuation.T2MonomialTransform
 import Singularity.Valuation.T3Assembly
 
 /-!
-# The charts of a chain without monomial data modulo `p` (box B2.1 of Target T3)
+# The charts of a chain without monomial data modulo `p` (boxes B2.1 and B2.4 of Target T3)
 
-This file is part of the Lean work on Target T3 (milestone S11, issue #673), item B2.1 of box B2: the property M of `E = k(x, t)` in case (a) of Theorem 3.47.2 of Volume 9 (Theorem 7.5.30). It states the chain structures of Target T2 in a form without the condition `Singularity.T2Assembly.IsMonomialData p`, which is false in the wild case, and it proves the reductions of Target T2 in this form.
+This file is part of the Lean work on Target T3 (milestone S11, issue #673), items B2.1 and B2.4 of box B2: the property M of `E = k(x, t)` in case (a) of Theorem 3.47.2 of Volume 9 (Theorem 7.5.30). It states the chain structures of Target T2 in a form without the condition `Singularity.T2Assembly.IsMonomialData p`, which is false in the wild case, and it proves the reductions of Target T2 in this form. Item B2.4 proves the step of the charts from Lemma 5.13.7, so the three structures hold, and each chain gives the property M with no named hypothesis.
 
 ## The problem
 
@@ -30,12 +31,14 @@ The structure `Singularity.T2ChainM.IsKeyChain` itself has no condition modulo `
 * `Singularity.T3RFChain.chainCharts_of_chartStep`: `ChartStep` gives `ChainCharts`.
 * `Singularity.T3RFChain.chainStates_of_chainCharts`: `ChainCharts` gives `ChainStates`.
 * `Singularity.T3RFChain.hasPropertyM_of_chainStates`: `ChainStates` gives the property M and local uniformization of `k(x, w)` for each chain.
+* `Singularity.T3RFChain.chartStep_holds`, `Singularity.T3RFChain.chainCharts_holds`, `Singularity.T3RFChain.chainStates_holds`: the three structures hold (item B2.4), from Lemma 5.13.7 (`Singularity.T2MonomialTransform.monomialTransform`).
+* `Singularity.T3RFChain.hasPropertyM_of_isKeyChain`, `Singularity.T3RFChain.hasPropertyM_of_isKeyChain_of_free`: each chain with free values gives the property M and local uniformization of `k(x, w)`, with no named hypothesis.
 * `Singularity.T3RFChain.t2ChartStep_of_chartStep`, `Singularity.T3RFChain.t2ChainCharts_of_chainCharts`, `Singularity.T3RFChain.t2ChainStates_of_chainStates`: the forms of this file give the forms of Target T2 for each `p`.
 
 ## The proof
 
 1. **The level 0** (Theorem 5.13.10, the level 0). The proof of `Singularity.T2ChainCharts.hasRegularCharts_zero` uses the monomial data only through the values `v(x_i) = g_i` and the linear independence of the `g_i` over `ℤ`. The lemma `Singularity.T2ChainCharts.hasRegularCharts_zero_of` states it for each number `p` that is `0` or at least 2, with no `CharP k p`. Here `p = 0`.
-2. **The induction** (Theorem 5.13.10, part 1). The level 0 and `ChartStep` give the full charts at each level.
+2. **The induction** (Theorem 5.13.10, part 1). The level 0 and `ChartStep` give the full charts at each level. The step from level `n` to level `n + 1` is Lemma 5.13.7 (item B2.4).
 3. **The states** (Theorem 5.13.11, part 1). The proof of `Singularity.T2ChainM.chainStates_of_chainCharts` uses no condition on the values of `x`. The lemma `Singularity.T2ChainM.exists_state_of_charts` states it for one chain.
 4. **The property M** (Lemma 5.9.3 and Lemma 3.45.6; Lemma 7.5.3). The states give M(`k(x, w)`) by `Singularity.T2Transfer.hasPropertyM_of_forall_finset`, and M gives local uniformization by `Singularity.hasLocalUniformization_of_hasPropertyM`.
 
@@ -45,7 +48,7 @@ Theorem 3.47.2 (Theorem 7.5.30 in case (a)) gets M(`E`) from the toric chart of 
 
 ## The scope of the result
 
-* `ChartStep` is not proved in this file. It follows from Lemma 5.13.7 (`Singularity.T2ChartStep.MonomialTransform`), which is item B2.4.
+* `ChartStep` is proved in this file (`chartStep_holds`): the step is `Singularity.T2ChartStep.hasRegularCharts_succ` with Lemma 5.13.7, which is `Singularity.T2MonomialTransform.monomialTransform`. Neither uses a condition on the characteristic.
 * The chain in case (a) (Propositions 7.5.19 and 7.5.22 and Lemma 7.5.20; Proposition 3.46.11, Theorem 3.46.15 and Lemma 3.46.12) is not built in this file.
 * `#print axioms` of the main results shows only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -210,6 +213,57 @@ theorem t2ChainStates_of_chainStates {p r : ℕ} (h : ChainStates.{u} r) :
       hM) hind hQ
 
 end T2
+
+/-! ### The step from Lemma 5.13.7 (box B2.4) -/
+
+section Step
+
+/-- **The step of the charts holds, without monomial data modulo `p`** (Volume 9, Theorem 5.13.10, the step from `n` to `n + 1`, with Lemma 5.13.7). Lemma 5.13.7 is `Singularity.T2MonomialTransform.monomialTransform` (`Singularity.T2ChartStep.MonomialTransform`). The proof builds the regular charts at each level: the level 0 is `Singularity.T2ChainCharts.hasRegularCharts_zero_of` with `p = 0`, and the step is `Singularity.T2ChartStep.hasRegularCharts_succ`. Neither uses a condition on the characteristic. -/
+theorem chartStep_holds {r : ℕ} : ChartStep.{u} r := by
+  intro k K _ _ _ _ V _ _ hres g x w Q γ hM hind hQ n _
+  have hall : ∀ n, HasRegularCharts k V g x w Q γ n := by
+    intro n
+    induction n with
+    | zero => exact hasRegularCharts_zero_of (Or.inl rfl) hM hind hQ
+    | succ n ih =>
+      exact T2ChartStep.hasRegularCharts_succ T2MonomialTransform.monomialTransform hres hQ n ih
+  exact (hall (n + 1)).hasFullCharts
+
+/-- **The charts hold, without monomial data modulo `p`** (Volume 9, Theorem 5.13.10, part 1, without (C3)). -/
+theorem chainCharts_holds {r : ℕ} : ChainCharts.{u} r :=
+  chainCharts_of_chartStep chartStep_holds
+
+/-- **The states hold, without monomial data modulo `p`** (Volume 9, Theorem 5.13.11, part 1). -/
+theorem chainStates_holds {r : ℕ} : ChainStates.{u} r :=
+  chainStates_of_chainCharts chainCharts_holds
+
+/-- **The property M from a chain** (Volume 9, Theorem 5.13.11, part 3, the last step of Theorem 7.5.30 in case (a) and of Theorem 3.47.2, part 3). Let `k` be algebraically closed of any characteristic, and let the residue field of `V` be `k`. Let the values `g` of `x_1, ..., x_r` be linearly independent over `ℤ`, let `w, x_1, ..., x_r` be algebraically independent over `k`, and let `Q` be a chain in Setting C for `k(x, w)`. Then `k(x, w)` has the property M and local uniformization for the restriction of `V`. There is no named hypothesis. -/
+theorem hasPropertyM_of_isKeyChain {r : ℕ} {k K : Type u} [Field k] [IsAlgClosed k] [Field K]
+    [Algebra k K] {V : ValuationSubring K} [Algebra k V] [IsScalarTower k V K]
+    (hres : Function.Surjective (algebraMap k (IsLocalRing.ResidueField V)))
+    {g : Fin r → Additive V.ValueGroupˣ} {x : Fin r → K} {w : K} {Q : ℕ → K[X]}
+    {γ : ℕ → V.ValueGroupˣ} (hM : IsMonomialData 0 V g x)
+    (hind : AlgebraicIndependent k (fun o : Option (Fin r) => o.elim w x))
+    (hQ : IsKeyChain k V g x w Q γ) :
+    HasPropertyM k (V.comap (algebraMap (adjoin k (insert w (Set.range x))) K)) ∧
+      HasLocalUniformization k (V.comap (algebraMap (adjoin k (insert w (Set.range x))) K)) :=
+  hasPropertyM_of_chainStates chainStates_holds hres hM hind hQ
+
+/-- **The property M from a chain, with free values** (Volume 9, Theorem 7.5.30 in case (a), Theorem 3.47.2, part 3). The form of `hasPropertyM_of_isKeyChain` with the values `v(x_i) = g_i` and free values (`Singularity.T1DescentAssembly.HasFreeValues`) in place of `IsMonomialData 0`. -/
+theorem hasPropertyM_of_isKeyChain_of_free {r : ℕ} {k K : Type u} [Field k] [IsAlgClosed k]
+    [Field K] [Algebra k K] {V : ValuationSubring K} [Algebra k V] [IsScalarTower k V K]
+    (hres : Function.Surjective (algebraMap k (IsLocalRing.ResidueField V)))
+    {g : Fin r → Additive V.ValueGroupˣ} {x : Fin r → K} {w : K} {Q : ℕ → K[X]}
+    {γ : ℕ → V.ValueGroupˣ}
+    (hv : ∀ i, V.valuation (x i) = ((Additive.toMul (g i) : V.ValueGroupˣ) : V.ValueGroup))
+    (hfree : HasFreeValues V x)
+    (hind : AlgebraicIndependent k (fun o : Option (Fin r) => o.elim w x))
+    (hQ : IsKeyChain k V g x w Q γ) :
+    HasPropertyM k (V.comap (algebraMap (adjoin k (insert w (Set.range x))) K)) ∧
+      HasLocalUniformization k (V.comap (algebraMap (adjoin k (insert w (Set.range x))) K)) :=
+  hasPropertyM_of_isKeyChain hres (isMonomialData_zero_iff.2 ⟨hv, hfree⟩) hind hQ
+
+end Step
 
 end T3RFChain
 
