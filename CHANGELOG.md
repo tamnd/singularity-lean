@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove fact (F2) of Section 7.2 of Volume 9 of the handbook (Section 6.8), a complete field of rank one is henselian, in the form of the henselization, for box B8 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3HenselComplete.lean`. `Singularity.T3HenselComplete.isHenselianIn_iff_henselianLocalRing` shows that equal values of conjugates over a subfield is the same as a henselian valuation ring, `henselianLocalRing_of_isClosed` and `isHenselianIn_of_isClosed` give fact (F2) for a closed subfield of a complete algebraically closed field, and `henselization_le_of_isClosed` gives Lemma 3.52.1, part 1, for a closed field.
+
 ## 0.9.5 - 2026-12-04
 
 ### Added

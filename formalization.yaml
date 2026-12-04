@@ -15434,6 +15434,22 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.2.15 (Theorem 6.8.12) with Lemma 3.52.10 of the handbook. If the closure of F has p-degree p^(m+1) and zeta is algebraically independent over k, then there are nonzero c_i that are an analytic bound for zeta (IsAnalyticBound). This is the hypothesis on c of T3PerturbStep.hrWith_of_perturbation."
+    - name: Singularity.T3HenselComplete.isHenselianIn_iff_henselianLocalRing
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. For a subfield H of an algebraically closed valued field, conjugates over H have the same value if and only if the valuation ring of H is a henselian local ring."
+    - name: Singularity.T3HenselComplete.henselianLocalRing_of_isClosed
+      kind: theorem
+      status: proved
+      note: "Volume 9, fact (F2) of Section 7.2 (Section 6.8) of the handbook. A closed subfield of a complete algebraically closed field with values in the nonnegative reals, with a valuation that is not trivial, has a henselian valuation ring."
+    - name: Singularity.T3HenselComplete.isHenselianIn_of_isClosed
+      kind: theorem
+      status: proved
+      note: "Volume 9, fact (F2) of Section 7.2 of the handbook, for a closed intermediate field, in the form IsHenselianIn of the henselization."
+    - name: Singularity.T3HenselComplete.henselization_le_of_isClosed
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.1, part 1, with fact (F2) of the handbook. The henselization of F lies in each closed field E with F contained in E, if the valuation is not trivial on F. This is used in Step 2 of Proposition 7.4.18 (Proposition 6.9.8) and in Proposition 7.4.25."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved

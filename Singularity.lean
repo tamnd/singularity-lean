@@ -495,6 +495,7 @@ import Singularity.Valuation.T3PerturbStep
 import Singularity.Valuation.T3TowerShift
 import Singularity.Valuation.T3HRCriterion
 import Singularity.Valuation.T3DistanceBound
+import Singularity.Valuation.T3HenselComplete
 import Singularity.Valuation.T3StepCriterion
 import Singularity.Valuation.T3GoodElementBall
 import Singularity.Valuation.T3StepFiniteGeneration
