@@ -15490,6 +15490,18 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.18, Step 1, of the handbook, for a closed subfield H of a complete algebraically closed field, by fact (F2)."
+    - name: Singularity.T3MoveCoordinate.valuation_aeval_sub_mul_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.16 (Lemma 6.9.6) of the handbook, the estimate in its proof. If rho <= v(T - c) for each c algebraic over l and v(T' - T) < rho, then v(f(T') - f(T)) * rho <= v(T' - T) * v(f(T)) for each polynomial f over l."
+    - name: Singularity.T3MoveCoordinate.valuation_sub_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.16 of the handbook, the claim on the distance. v(T' - c) = v(T - c) for each c algebraic over l, so T' has the same distance to the algebraic closure of l."
+    - name: Singularity.T3MoveCoordinate.closure_adjoin_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.16 (Lemma 6.9.6) of the handbook, moving the coordinate. If rho <= v(T - c) for each c algebraic over l, T' lies in the closure of l(T) and v(T' - T) < rho, then the closure of l(T') is the closure of l(T)."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
