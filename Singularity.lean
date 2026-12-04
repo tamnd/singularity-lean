@@ -334,6 +334,7 @@ import Singularity.Valuation.T7RegularPBasis
 import Singularity.Valuation.T7RamifiedStep
 import Singularity.Valuation.T7GoodRing
 import Singularity.Valuation.T7CaseRCited
+import Singularity.Valuation.T7RadicalStepM
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof

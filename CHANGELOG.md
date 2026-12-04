@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the ramified radical step of Target T7 (milestone S14, issue #685, Level 7, boxes A5 and B7) with no hypothesis, in `Singularity/Valuation/T7RadicalStepM.lean`. `Singularity.T7RadicalStepM.propertyMRamifiedRadicalStep` proves `PropertyMRamifiedRadicalStep p r` for each prime `p` (Volume 9, Theorem 11.31.6, part 1, with Proposition 11.31.4). `Singularity.T7RadicalStepM.propertyMPthRootStepRamified` gives case R of the step in the form M, and `Singularity.T7RadicalStepM.propertyMPthRootStep_iff_defect` shows that the form M of Target T7 is equivalent to the statement in case D. Before this change, these results took `RationalM` or the quoted input `LimitStepFactsRF`.
+
 ## 0.10.8 - 2026-12-05
 
 ### Added
