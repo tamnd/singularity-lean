@@ -3,6 +3,7 @@
 All changes that a user can see are in this file. The format follows Keep a Changelog, and the versions follow Semantic Versioning.
 
 ## Unreleased
+- Give the data of Setting RF for $k(x, w)$ in the form that the toric chart of Proposition 7.5.27 of Volume 9 takes, the Setting RF part of gap G5 of box D12 of the plan for (UP_m) with a value group that is not finitely generated (Target T3, milestone S11, issue #673), in `Singularity/Valuation/T3SettingRF.lean`. `Singularity.T3SettingRF.isMonomialBasis` proves Lemma 7.5.10 for the Laurent monomials `monomialHom`, `rfAlgebra` is the map $K_0[X] \to K$, $f \mapsto f(w)$, with `isScalarTower_rfAlgebra` and `valuation_algebraMap_rfAlgebra`, `laurentSubalgebra` is the ring $L_0 = k[x^{\pm 1}]$ of $K_0$, and `settingRF` gives the hypotheses `hrf`, `hu`, `hv`, `hLspan` and `huL` of `T3ToricChartData.exists_isToricChartData` in one statement.
 
 ## 0.9.13 - 2026-12-04
 
