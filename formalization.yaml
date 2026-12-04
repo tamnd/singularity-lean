@@ -27093,6 +27093,110 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, handbook Section 12.18, research note on (MON), Theorem 2.3. The arithmetic core: along the quadratic transforms the values of the two parameters become independent over Z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LexWeights.IsLexChain
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Lemma 3.1. A chain of h + 1 convex subgroups from the group down to 0 with archimedean layers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LexWeights.IsLexWeights
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Lemma 3.1, part 3. Lexicographic weights for a chain: lam i vanishes on Gamma_{i+1} and has the sign of the element on the layer Gamma_i minus Gamma_{i+1}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LexWeights.exists_isLexWeights
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Lemma 3.1, part 3. Lexicographic weights exist for each chain with archimedean layers. The proof uses the Hahn embedding of Mathlib, not the splitting of the note, so no freeness is needed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LexWeights.IsLexWeights.mem_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Lemma 3.1, part 3. ker(lambda_1, ..., lambda_j) = Gamma_j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LexWeights.IsLexWeights.pos_iff_toLex
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Lemma 3.1, part 3. gamma > 0 if and only if lambda(gamma) > 0 lexicographically. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LexWeights.IsLexWeights.strictMono
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Lemma 3.1, part 3. lambda preserves the order. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LexWeights.IsLexWeights.injective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Lemma 3.1, part 3. lambda is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LexWeights.IsLexWeights.pos_and_not_mem_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Lemma 3.1, part 3. The image of gamma in Gamma / Gamma_j is positive if and only if (lambda_1, ..., lambda_j)(gamma) > 0 lexicographically. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LexWeights.exists_lexWeights
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Lemma 3.1, part 3. Lemma 3.1, part 3, in one statement. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.MomentCurve.eventually_pos_of_lowest_coeff_pos
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Section 5.2. A real polynomial with 0 < trailingCoeff is positive on some interval (0, eps_1]. The hypothesis p != 0 of the note is dropped, as the referee report asks. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.MomentCurve.constant_sign_near_zero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Section 5.2. Finitely many nonzero real polynomials have no root on some interval (0, eps_1]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.MomentCurve.exists_pos_of_nonneg
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Section 5.2. For finitely many nonzero real polynomials there is 0 < eps_1 <= eps_0 such that each of them that is nonnegative at eps_1 is positive on (0, eps_1]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.MomentCurve.momentCurve
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Lemma 3.2. The moment curve lambda_1 + eps lambda_2 + ... + eps^{h-1} lambda_h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.MomentCurve.exists_eval_momentPoly_pos_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, statement (*). The moment polynomial is positive on some interval (0, eps_1] if and only if its coefficient vector is positive lexicographically. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.MomentCurve.toLex_pos_of_momentCurve_mem_interior
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Lemma 3.2. If x . d >= 0 on tau and the moment curve lies in the interior of tau on (0, eps_0], then (lambda_j . d)_j > 0 lexicographically. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.CosetPrimeAvoidance.exists_mem_and_le_of_forall_add_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Lemma 3.9 (Kaplansky, Theorem 124). Prime avoidance for cosets: if x + I lies in a finite union of prime ideals P_i, then x is in P_i and I is in P_i for one i. Lemma 3.9 itself is not stated. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.CosetPrimeAvoidance.exists_span_sup_le_of_forall_add_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Lemma 3.9 (Kaplansky, Theorem 124). Prime avoidance for cosets in the form (x) + I in P_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.CosetPrimeAvoidance.exists_add_not_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Lemma 3.9 (Kaplansky, Theorem 124). If (x) + I lies in no P_i, some element of x + I lies in no P_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.CosetPrimeAvoidance.exists_add_not_mem_of_not_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Lemma 3.9 (Kaplansky, Theorem 124). If I lies in no P_i, some element of x + I lies in no P_i. This is the form used in Lemma 3.9. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WeightedBlowupRankFour.dualBasis_dotProduct_rayGen
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Example 3.5. d_k . v_j = delta_{kj} for the dual basis d_k = e_k - t e_4, d_4 = e_4 and the rays e_1, e_2, e_3, (t, t, t, 1) of tau. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WeightedBlowupRankFour.isUnit_det_dualBasis
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Example 3.5. The d_k form a Z-basis of Z^4. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WeightedBlowupRankFour.shift_add_dualBasis_of_ne
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Example 3.5. T^{m + d_k} = T_k for k <= 3, with m = (0, 0, 0, t). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WeightedBlowupRankFour.shift_add_dualBasis_three
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Example 3.5. T^{m + d_4} = T_4^{t+1}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WeightedBlowupRankFour.exists_jGens_le_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Example 3.5. The ideal J_0 of Lemma 3.3 with N = t + 1 is (T_1, T_2, T_3, T_4^t). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WeightedBlowupRankFour.closure_chart_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Example 3.5. The chart of the blowup of J_0 at T^m is k[T^{d_1}, ..., T^{d_4}]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WeightedBlowupRankFour.sub_nsmul_pos
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Example 3.5. The positivity beta_k - t beta_4 > 0 for beta_k > 0 outside a convex subgroup that contains beta_4. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5DerivationBound.forall_valuation_derivation_le_iff
       kind: theorem
       status: proved

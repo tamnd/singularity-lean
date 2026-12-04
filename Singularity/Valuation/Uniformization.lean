@@ -17,6 +17,10 @@ import Singularity.Valuation.Uniformization.ValueSemigroupBasis
 import Singularity.Valuation.Uniformization.ParametersPrescribedValues
 import Singularity.Valuation.Uniformization.PerronTie
 import Singularity.Valuation.Uniformization.GammaChain
+import Singularity.Valuation.Uniformization.LexWeights
+import Singularity.Valuation.Uniformization.MomentCurve
+import Singularity.Valuation.Uniformization.CosetPrimeAvoidance
+import Singularity.Valuation.Uniformization.WeightedBlowupRankFour
 
 /-!
 # Local uniformization in the classical cases
@@ -42,4 +46,8 @@ Some files of the topic stay in `Singularity/Valuation` for now, because files o
 * `Singularity.Valuation.Uniformization.ParametersPrescribedValues`: a noetherian local ring dominated by a valuation of rank 1 has a system of parameters with prescribed values (Lemma 3.2 of the research note on `LU^reg`, Volume 9, Section 12.18, Target T8).
 * `Singularity.Valuation.Uniformization.PerronTie`: the toric step in at most 3 variables. The measure `‖γ‖ = ∑ |D i|` drops at each monoidal transform with a center `(t_i, t_j)`, so the descent ends (Lemma 3.3 of the research note on (MON), Volume 9, Section 12.18, Target T8).
 * `Singularity.Valuation.Uniformization.GammaChain`: the arithmetic core of (MON) in dimension 2. Along the quadratic transforms, the values of the two parameters become independent over `ℤ` (Theorem 2.3 of the research note on (MON), Volume 9, Section 12.18, Target T8).
+* `Singularity.Valuation.Uniformization.LexWeights`: lexicographic weights for an ordered group with a finite chain of convex subgroups with archimedean layers. Real additive forms `λ_1, ..., λ_h` with `ker(λ_1, ..., λ_j) = Γ_j` give an injective order-preserving map to `ℝ^h` with the lexicographic order (Lemma 3.1, part 3, of the research note on `LU^reg` in rank 3 and 4, Volume 9, Section 12.18, Target T8).
+* `Singularity.Valuation.Uniformization.MomentCurve`: positivity along the moment curve `λ_1 + ε λ_2 + ... + ε^{h-1} λ_h`. A real polynomial with a positive lowest coefficient is positive on some `(0, ε_1]`, and a point of the moment curve in the interior of `τ` gives `λ(d) > 0` lexicographically when `x · d ≥ 0` on `τ` (statement (∗) and Lemma 3.2 of the research note on `LU^reg` in rank 3 and 4, Volume 9, Section 12.18, Target T8).
+* `Singularity.Valuation.Uniformization.CosetPrimeAvoidance`: prime avoidance for cosets. If `x + I` lies in a finite union of prime ideals, then `(x) + I` lies in one of them (Kaplansky, Theorem 124, used in Lemma 3.9 of the research note on `LU^reg` in rank 3 and 4, Volume 9, Section 12.18, Target T8).
+* `Singularity.Valuation.Uniformization.WeightedBlowupRankFour`: the exponents of the toric step in rank 4. The dual basis `d_k = e_k - t e_4`, `d_4 = e_4`, the ideal `𝒥_0 = (T_1, T_2, T_3, T_4^t)` and the chart `k[T^{d_1}, ..., T^{d_4}]` (Example 3.5 of the research note on `LU^reg` in rank 3 and 4, Volume 9, Section 12.18, Target T8).
 -/
