@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.6 - 2026-12-04
+
 ### Added
 
 - Prove file L7 of the plan for box E9n of Target T8 (issue #686), the theorem of Nagata for models of Zariski, in `Singularity/Valuation/T8NagataExtend.lean`: Vojta, Lemma 1.2, the extension of an ideal sheaf from an open submodel. `Singularity.T8Nagata.exists_extension_idealSheaf` extends an ideal sheaf with generators in the charts of an open submodel `W` of a model `X` to an ideal sheaf on `X` with generators in the charts and with the same ideal at each center on `W`. `exists_extension_idealSheaf_frac` does the same for a fractional ideal sheaf, and `exists_extension_idealSheaf_of_bound` is the common form. The main step, `exists_pow_mul_mem_spanAt`, is the quasi-coherence of the direct image of the ideal sheaf. `isPrincipalAtCenter_of_spanAt_eq` transfers a principal ideal at a center to the extension. The file follows the direct route of the plan, not the fallback through projective models.
