@@ -611,6 +611,7 @@ import Singularity.Valuation.T3PerturbGenerators
 import Singularity.Valuation.T3BoundedPIndependent
 import Singularity.Valuation.T3BoundedPDegree
 import Singularity.Valuation.T3PerturbDischarged
+import Singularity.Valuation.T3RankOneDim
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
