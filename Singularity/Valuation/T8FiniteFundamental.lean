@@ -25,7 +25,7 @@ The models are the models of Zariski of `Singularity/Valuation/T8Statements.lean
 * `HasSimultaneousRegularCenter k N₀ S`, `HasSimultaneousLocalUniformization k N₀`: `SimLU(N₀)` in the form with separate sets of Section 5.1, item 1, of the note. For each family of finite sets `S V ⊆ V`, there is one affine model `A ⊆ V` for all `V ∈ N₀`, with `S V` in the local ring of `A` at the center of `V`, and this local ring is regular.
 * `CommonAffineChart k K`: Lemma 3.2 of the note (the common affine chart, [Liu, Proposition 3.3.36]). Known mathematics, a named hypothesis.
 * `RegularPreservingLUOn V M`, `RegularPreservingLU k V`: `LU^reg` of Proposition 3.13 of the note, in the language of models.
-* `SimultaneousRankOne`: Theorem 3.29 of the note, for finitely many valuations of rank 1 and rational rank 4. Open in the library.
+* `SimultaneousRankOne`: Theorem 3.29 of the note (Theorem 12.18.27 of Volume 9 of the handbook), for finitely many valuations of rank 1 and rational rank 4. Open in the library.
 
 ## Main results
 
@@ -51,7 +51,7 @@ Corollary 3.5 of the note (Abhyankar valuations with isomorphic value groups) is
 ## References
 
 * The research note `plans/research-fund4-two.md`, Sections 3.1 to 3.4 and 5.1, and its referee report `plans/referee-fund4-two.md`.
-* The handbook, Volume 9: Definition 12.6.1 (`Fund_4`), Conjecture 3.24.3, Section 3.67 ("Finitely many valuations", open item 6).
+* The handbook, Volume 9: Definition 12.6.1 (`Fund_4`), Conjecture 3.24.3, Section 12.18 ("Finite sets of valuations"): Definition 12.18.1, Theorem 12.18.5 and Theorem 12.18.27.
 * [Liu] Q. Liu, *Algebraic geometry and arithmetic curves*, Oxford 2002, Proposition 3.3.36.
 * [KK05] H. Knaf and F.-V. Kuhlmann, *Abhyankar places admit local uniformization in any characteristic*, Ann. Sci. ENS 38 (2005).
 * [ZS60] O. Zariski and P. Samuel, *Commutative algebra, Volume II*, 1960.
@@ -77,7 +77,7 @@ variable (k) in
 def IsProjectiveNormalModel (M : Set (Subalgebra k K)) : Prop :=
   IsCompleteNormalModel k M ∧ ∃ T : Finset K, IsProjectiveNormal k M T
 
-/-- **`Fund_4(N₀)` in the projective form** (Section 1.1 of the note, and Section 3.67 of Volume 9, "Finitely many valuations"). There is a projective normal model `W` that dominates `M₀` and `M₁`, such that each member of `N₀` with a regular center on `M₀` or on `M₁` has a regular center on `W`. This is `T8FundamentalRoute.FundamentalOn` with a projective output. -/
+/-- **`Fund_4(N₀)` in the projective form** (Section 1.1 of the note, and Section 12.18 of Volume 9, "Finite sets of valuations"). There is a projective normal model `W` that dominates `M₀` and `M₁`, such that each member of `N₀` with a regular center on `M₀` or on `M₁` has a regular center on `W`. This is `T8FundamentalRoute.FundamentalOn` with a projective output. -/
 def FundamentalOnProjective (M₀ M₁ : Set (Subalgebra k K)) (N₀ : Set (ValuationSubring K)) :
     Prop :=
   ∃ W : Set (Subalgebra k K), IsProjectiveNormalModel k W ∧ ModelDominates W M₀ ∧
@@ -131,7 +131,7 @@ end Definitions
 
 /-- **Theorem 3.29 of the note (finitely many valuations of rank 1 and rational rank 4).** Let `k` be algebraically closed, of any characteristic, and let `K` be a function field of transcendence degree 4 over `k`. Then each finite set `N₀` of valuations of `K/k` of rank 1 (`dim V = 1`) and rational rank 4 has simultaneous local uniformization. There is no condition on the value groups. By Theorem 3.3 (`simultaneous_of_simultaneousRankOne`), `Sim(N₀)` and `Fund_4(N₀)` follow for each pair of projective normal models.
 
-The note proves this in Section 3.8 from the known results of Lemmas 3.25 to 3.28, with the fix of the referee report to Lemma 3.26 (the henselization in the separable closure). The library does not prove it, so it is open here. The plan to formalize it is item 3 of Section 5.1 of the note. A section on it is to come in the handbook, Volume 9, Section 3.67 (open item 6). -/
+The note proves this in Section 3.8 from the known results of Lemmas 3.25 to 3.28, with the fix of the referee report to Lemma 3.26 (the henselization in the separable closure). The library does not prove it, so it is open here. The plan to formalize it is item 3 of Section 5.1 of the note. The handbook proves it as Theorem 12.18.27 of Volume 9. -/
 def SimultaneousRankOne : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [Field K] [Algebra k K], IsFunctionField k K →
     Algebra.trdeg k K = 4 → ∀ N₀ : Set (ValuationSubring K), N₀.Finite →
