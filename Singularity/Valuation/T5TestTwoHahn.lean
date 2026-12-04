@@ -46,7 +46,7 @@ This file is part of the Lean work on Target T5 (milestone S13, issue #678), Par
 
 namespace Singularity.T5TestTwoHahn
 
-open Set Filter Topology Pointwise HahnSeries Finset
+open Set Filter Topology Pointwise HahnSeries
 open Singularity.T5TestTwoExponents
 
 /-! ### Sets of exponents: sums, accumulation points and good sets -/
@@ -189,7 +189,7 @@ theorem IsLeftAcc.union {X Y : Set ℝ} {α : ℝ} (h : IsLeftAcc (X ∪ Y) α) 
   obtain ⟨z, hz, hz1, hz2⟩ := h (min ε1 ε2) (lt_min hε1 hε2)
   rcases hz with hz | hz
   · exact e1 ⟨z, hz, by linarith [min_le_left ε1 ε2], hz2⟩
-  · exact e2 ⟨z, hz, by linarith [min_le_right ε2 ε1, min_comm ε1 ε2], hz2⟩
+  · exact e2 ⟨z, hz, by linarith [min_le_right ε1 ε2], hz2⟩
 
 theorem not_isLeftAcc_of_finite {X : Set ℝ} (hX : X.Finite) (α : ℝ) : ¬IsLeftAcc X α := by
   intro h
@@ -243,8 +243,8 @@ theorem isGood_add {Γ : AddSubgroup ℝ} {X Y : Set ℝ} (hX : X.IsPWO) (hY : Y
   obtain ⟨h, hh⟩ := hY.exists_monotone_subseq (f := fun n => (p (g n)).2) (fun n => hpY _)
   set u : ℕ → ℝ := fun n => (p (g (h n))).1 with hu_def
   set v : ℕ → ℝ := fun n => (p (g (h n))).2 with hv_def
-  have hum : Monotone u := fun m n hmn => hg _ _ (h.monotone hmn)
-  have hvm : Monotone v := fun m n hmn => hh _ _ hmn
+  have hum : Monotone u := fun m n hmn => hg (h.monotone hmn)
+  have hvm : Monotone v := fun m n hmn => hh hmn
   have huX : ∀ n, u n ∈ X := fun n => hpX _
   have hvY : ∀ n, v n ∈ Y := fun n => hpY _
   have hub : BddAbove (range u) := ⟨α - b, by
@@ -482,7 +482,8 @@ theorem cluster_core {ι : Type*} (lo hi : Finset ι) (c : ι → ℤ) (x : ι �
     rw [this, mul_assoc, ← mul_pow, mul_inv_cancel₀ lam_pos.ne', one_pow, mul_one]
   have h4 : |toR P| * |conjR P| ≤ K * (K + C) * lam ^ (b - a) := by
     calc |toR P| * |conjR P| ≤ (K * lam ^ b) * ((K + C) * lam⁻¹ ^ a) :=
-          mul_le_mul h1 h2 (abs_nonneg _) (by positivity)
+          mul_le_mul h1 h2 (abs_nonneg _)
+            (mul_nonneg hK0 (lam_pow_pos _).le)
       _ = K * (K + C) * (lam ^ b * lam⁻¹ ^ a) := by ring
       _ = K * (K + C) * lam ^ (b - a) := by rw [hpow]
   linarith
@@ -515,7 +516,6 @@ theorem cluster_lemma {s D : ℕ} {C : ℝ} (x : ℕ → ℕ) (c : ℕ → ℤ) 
       _ ≤ K := by
           rw [hK]
           gcongr
-          exact_mod_cast hq.le
   have hKhi : ∑ t ∈ Finset.Ico (q + 1) s, |(c t : ℝ)| ≤ K := by
     calc ∑ t ∈ Finset.Ico (q + 1) s, |(c t : ℝ)| ≤ ∑ t ∈ Finset.Ico (q + 1) s, (2 : ℝ) ^ D :=
           Finset.sum_le_sum fun t ht => hc' t (Finset.mem_Ico.1 ht).2
@@ -537,7 +537,7 @@ theorem cluster_lemma {s D : ℕ} {C : ℝ} (x : ℕ → ℕ) (c : ℕ → ℤ) 
       exact hgap
     rw [clusterBound, div_lt_iff₀ hl, ← Real.log_pow] at hg
     have h2 : K * (K + C) < lam⁻¹ ^ (x (q + 1) - x q) :=
-      (Real.log_lt_log_iff hM (by positivity)).1 hg
+      (Real.log_lt_log_iff hM (pow_pos (inv_pos.2 lam_pos) _)).1 hg
     have h3 : lam⁻¹ ^ (x (q + 1) - x q) * lam ^ (x (q + 1) - x q) = 1 := by
       rw [← mul_pow, inv_mul_cancel₀ lam_pos.ne', one_pow]
     have h4 := mul_lt_mul_of_pos_right h2 (lam_pow_pos (x (q + 1) - x q))
@@ -590,8 +590,7 @@ theorem cluster_block_span_le (x : ℕ → ℕ) {G : ℝ} (hG : 0 ≤ G) {s i j 
     (hj : j < s) (h : ∀ q, i ≤ q → q < j → (x (q + 1) : ℝ) - x q ≤ G) :
     (x j : ℝ) - x i ≤ ((s - 1 : ℕ) : ℝ) * G := by
   refine (cluster_block_span x G hij h).trans ?_
-  gcongr
-  omega
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast (by omega : j - i ≤ s - 1)) hG
 
 /-! ### Hahn series: support subfields -/
 
@@ -937,7 +936,7 @@ at `g/2`. -/
 theorem coeff_sq (x : HahnSeries ℝ k) (g : ℝ) : (x ^ 2).coeff g = x.coeff (g / 2) ^ 2 := by
   rw [sq, sq, coeff_mul,
     ← Finset.sum_filter_add_sum_filter_not _ (fun p : ℝ × ℝ => p.1 = p.2)]
-  have h1 : ∑ p ∈ (antidiagonal x.isPWO_support x.isPWO_support g).filter
+  have h1 : ∑ p ∈ (Finset.antidiagonal x.isPWO_support x.isPWO_support g).filter
       (fun p : ℝ × ℝ => ¬p.1 = p.2), x.coeff p.1 * x.coeff p.2 = 0 := by
     refine Finset.sum_involution (fun p _ => p.swap) ?_ ?_ ?_ ?_
     · intro p _
@@ -949,22 +948,22 @@ theorem coeff_sq (x : HahnSeries ℝ k) (g : ℝ) : (x ^ 2).coeff g = x.coeff (g
       simp only [Prod.fst_swap] at this
       exact hp.2 this.symm
     · intro p hp
-      simp only [Finset.mem_filter, mem_antidiagonal, Prod.fst_swap, Prod.snd_swap] at hp ⊢
+      simp only [Finset.mem_filter, Finset.mem_antidiagonal, Prod.fst_swap, Prod.snd_swap] at hp ⊢
       exact ⟨⟨hp.1.2.1, hp.1.1, by rw [add_comm]; exact hp.1.2.2⟩, fun h => hp.2 h.symm⟩
     · intro p _
       exact Prod.swap_swap p
-  have h2 : ∑ p ∈ (antidiagonal x.isPWO_support x.isPWO_support g).filter
+  have h2 : ∑ p ∈ (Finset.antidiagonal x.isPWO_support x.isPWO_support g).filter
       (fun p : ℝ × ℝ => p.1 = p.2), x.coeff p.1 * x.coeff p.2 =
       x.coeff (g / 2) * x.coeff (g / 2) := by
     rw [Finset.sum_eq_single (g / 2, g / 2)]
     · intro p hp hne
-      simp only [Finset.mem_filter, mem_antidiagonal] at hp
+      simp only [Finset.mem_filter, Finset.mem_antidiagonal] at hp
       obtain ⟨⟨_, _, h⟩, he⟩ := hp
       exact absurd (Prod.ext (show p.1 = g / 2 by linarith) (show p.2 = g / 2 by linarith)) hne
     · intro hn
       by_contra hc
       apply hn
-      simp only [Finset.mem_filter, mem_antidiagonal, mem_support]
+      simp only [Finset.mem_filter, Finset.mem_antidiagonal, mem_support]
       exact ⟨⟨left_ne_zero_of_mul hc, left_ne_zero_of_mul hc, by ring⟩, rfl⟩
   rw [h1, h2, add_zero]
 
@@ -1094,6 +1093,129 @@ theorem exists_phi_eq_of_orderTop_nonneg [IsAlgClosed k] {Δ : AddSubgroup ℝ}
   rw [phi_add, hphi, phi, ← map_pow, ← map_add, hx0']
   ring
 
+/-! ### Lemma 9.31.5: the polynomials are dense in `B_Δ` -/
+
+/-- The identity `c - P_N = c(-ρ)^N` of the proof of Lemma 9.31.5, with `c = f/g`,
+`ρ = a⁻¹g - 1` and `P_N = f a⁻¹ ∑_{j < N} (-ρ)^j`. -/
+theorem sub_poly_eq {f g ainv ρ : HahnSeries ℝ k} (hg : g ≠ 0) (hρ : ρ = ainv * g - 1) (N : ℕ) :
+    f / g - f * ainv * ∑ j ∈ Finset.range N, (-ρ) ^ j = f / g * (-ρ) ^ N := by
+  have e1 : f * ainv = f / g * (ρ + 1) := by
+    rw [hρ, sub_add_cancel, div_eq_mul_inv, mul_comm ainv g, ← mul_assoc, mul_assoc f,
+      inv_mul_cancel₀ hg, mul_one]
+  have hS := geom_sum_mul (-ρ) N
+  linear_combination (-(∑ j ∈ Finset.range N, (-ρ) ^ j)) * e1 + (f / g) * hS
+
+theorem exists_lt_orderTop_mul_pow (c : HahnSeries ℝ k) {z : HahnSeries ℝ k}
+    (hz : 0 < z.orderTop) (R : ℝ) : ∃ N : ℕ, (R : WithTop ℝ) < (c * z ^ N).orderTop := by
+  by_cases hc : c = 0
+  · exact ⟨0, by simp [hc]⟩
+  by_cases hz0 : z = 0
+  · exact ⟨1, by simp [hz0]⟩
+  have hzo : 0 < z.order := by
+    rw [← order_eq_orderTop_of_ne_zero hz0] at hz
+    exact_mod_cast hz
+  obtain ⟨N, hN⟩ := exists_lt_nsmul hzo (R - c.order)
+  refine ⟨N, ?_⟩
+  have hne : c * z ^ N ≠ 0 := mul_ne_zero hc (pow_ne_zero _ hz0)
+  rw [← order_eq_orderTop_of_ne_zero hne, order_mul hc (pow_ne_zero _ hz0), order_pow]
+  exact_mod_cast (by linarith : R < c.order + N • z.order)
+
+/-- **Lemma 9.31.5 (the polynomials are dense in `B_Δ`).** For `Γ₀ ⊆ Δ`, each `c ∈ B_Δ` and each
+real `R`, there is `P ∈ K_Δ[Y]` with `ν(c - P) > R`. -/
+theorem exists_poly_approx {Δ : AddSubgroup ℝ} (hΔ : Gamma0 ≤ Δ) {c : HahnSeries ℝ k}
+    (hc : c ∈ BD k Δ) (R : ℝ) : ∃ P ∈ polyD k Δ, (R : WithTop ℝ) < (c - P).orderTop := by
+  obtain ⟨f, hf, g, hg, rfl⟩ := Subfield.mem_closure_iff.1 hc
+  have hf' : f ∈ polyD k Δ := hf
+  have hg' : g ∈ polyD k Δ := hg
+  by_cases hg0 : g = 0
+  · exact ⟨0, zero_mem _, by simp [hg0]⟩
+  have hgo : g.order ∈ Δ := BD_le_HD hΔ (mem_BD_of_mem_polyD hg') (order_mem_support hg0)
+  have hpos : 0 < (1 - single (-g.order) (g.leadingCoeff)⁻¹ * g).orderTop :=
+    unit_aux g (inv_mul_cancel₀ (leadingCoeff_ne_zero.mpr hg0)) _ (neg_add_cancel g.order)
+  have hρ : 0 < (-(single (-g.order) (g.leadingCoeff)⁻¹ * g - 1)).orderTop := by
+    rwa [neg_sub]
+  have ha : single (-g.order) (g.leadingCoeff)⁻¹ ∈ polyD k Δ :=
+    mem_polyD_of_mem_KD (single_mem_KD (Δ.neg_mem hgo) _)
+  obtain ⟨N, hN⟩ := exists_lt_orderTop_mul_pow (f / g) hρ R
+  refine ⟨f * single (-g.order) (g.leadingCoeff)⁻¹ *
+    ∑ j ∈ Finset.range N, (-(single (-g.order) (g.leadingCoeff)⁻¹ * g - 1)) ^ j, ?_, ?_⟩
+  · exact mul_mem (mul_mem hf' ha) (sum_mem fun j _ =>
+      pow_mem (neg_mem (sub_mem (mul_mem ha hg') (one_mem _))) _)
+  · rwa [sub_poly_eq hg0 rfl N]
+
+/-! ### Theorem 9.31.6 and Corollary 9.31.7 as statements -/
+
+/-- The valuation ring `O_F = {x ∈ F : ν(x) ≥ 0}` of a subfield `F`. -/
+def valRing (F : Subfield (HahnSeries ℝ k)) : Set (HahnSeries ℝ k) :=
+  {x | x ∈ F ∧ 0 ≤ x.orderTop}
+
+variable (k) in
+/-- **Theorem 9.31.6, the statement for one `Δ` (the removal lemma on `B_Δ`).**
+`φ(H_Δ) ∩ B_Δ = φ(B_Δ) + O_{B_Δ}`. -/
+def RemovalLemma (Δ : AddSubgroup ℝ) : Prop :=
+  phi '' (HD k Δ : Set (HahnSeries ℝ k)) ∩ (BD k Δ : Set (HahnSeries ℝ k)) =
+    phi '' (BD k Δ : Set (HahnSeries ℝ k)) + valRing (BD k Δ)
+
+variable (k) in
+/-- **Corollary 9.31.3, the statement for one `Δ` (the removal lemma in every degree).** If
+`c ∈ K_Δ[Y]` lies in `φ(H_Δ)`, then `c ∈ φ(B_Δ) + O_{B_Δ}`. This is not proved here. -/
+def RemovalLemmaPoly (Δ : AddSubgroup ℝ) : Prop :=
+  ∀ c ∈ polyD k Δ, c ∈ phi '' (HD k Δ : Set (HahnSeries ℝ k)) →
+    c ∈ phi '' (BD k Δ : Set (HahnSeries ℝ k)) + valRing (BD k Δ)
+
+/-- The inclusion `⊇` of Theorem 9.31.6, for `k` algebraically closed and `Γ₀ ⊆ Δ`. -/
+theorem removal_supset [IsAlgClosed k] {Δ : AddSubgroup ℝ} (hΔ : Gamma0 ≤ Δ) :
+    phi '' (BD k Δ : Set (HahnSeries ℝ k)) + valRing (BD k Δ) ⊆
+      phi '' (HD k Δ : Set (HahnSeries ℝ k)) ∩ (BD k Δ : Set (HahnSeries ℝ k)) := by
+  rintro _ ⟨_, ⟨b, hb, rfl⟩, o, ⟨ho, ho0⟩, rfl⟩
+  obtain ⟨y, hy, hyo⟩ := exists_phi_eq_of_orderTop_nonneg (BD_le_HD hΔ ho) ho0
+  refine ⟨⟨b + y, add_mem (BD_le_HD hΔ hb) hy, by rw [phi_add, hyo]⟩, add_mem (phi_mem hb) ho⟩
+
+/-- **Theorem 9.31.6 from Corollary 9.31.3.** The proof of the handbook: by Lemma 9.31.5 with
+`R = 0`, `c = P + o` with `P ∈ K_Δ[Y]` and `ν(o) > 0`. -/
+theorem removalLemma_of_poly [IsAlgClosed k] {Δ : AddSubgroup ℝ} (hΔ : Gamma0 ≤ Δ)
+    (h : RemovalLemmaPoly k Δ) : RemovalLemma k Δ := by
+  refine Set.Subset.antisymm ?_ (removal_supset hΔ)
+  rintro _ ⟨⟨x, hx, rfl⟩, hc⟩
+  obtain ⟨P, hP, hR⟩ := exists_poly_approx hΔ hc 0
+  have hdB : phi x - P ∈ BD k Δ := sub_mem hc (mem_BD_of_mem_polyD hP)
+  have hd0 : 0 < (phi x - P).orderTop := by exact_mod_cast hR
+  obtain ⟨y, hy, hyd⟩ := exists_phi_eq_of_orderTop_pos (BD_le_HD hΔ hdB) hd0
+  have hPphi : P ∈ phi '' (HD k Δ : Set (HahnSeries ℝ k)) :=
+    ⟨x - y, sub_mem hx hy, by rw [phi_sub, hyd]; ring⟩
+  obtain ⟨_, ⟨b, hb, rfl⟩, o, ⟨ho, ho0⟩, hbo⟩ := h P hP hPphi
+  refine ⟨phi b, ⟨b, hb, rfl⟩, o + (phi x - P), ⟨add_mem ho hdB, ?_⟩, ?_⟩
+  · exact (le_min ho0 hd0.le).trans min_orderTop_le_orderTop_add
+  · rw [← add_assoc, hbo]
+    ring
+
+variable (k) in
+/-- **The hypothesis of Proposition 9.22.7, part 6.** Theorem 9.31.6 for every `Δ` of odd index. -/
+def RemovalLemmaAllOdd : Prop := ∀ Δ : AddSubgroup ℝ, IsOddIndex Δ → RemovalLemma k Δ
+
+/-- Theorem 9.31.6 for every `Δ` of odd index, from Corollary 9.31.3 for every such `Δ`. -/
+theorem removalLemmaAllOdd_of_poly [IsAlgClosed k]
+    (h : ∀ Δ : AddSubgroup ℝ, IsOddIndex Δ → RemovalLemmaPoly k Δ) : RemovalLemmaAllOdd k :=
+  fun Δ hΔ => removalLemma_of_poly hΔ.1 (h Δ hΔ)
+
+variable (k) in
+/-- **Item 5 of Theorem 9.21.16.** Each element of `H = k((u^{Γ₀}))` that is algebraic over
+`B = B_{Γ₀}` lies in the closure of `B`. -/
+def AlgMaxItemFive : Prop :=
+  ∀ b ∈ HD k Gamma0, IsAlgebraic (BD k Gamma0) b → IsInClosure (BD k Gamma0) b
+
 end Hahn
+
+/-- **Theorem 9.31.6 (the removal lemma on `B_Δ`), the full statement.** For each algebraically
+closed field `k` of characteristic `2` and each `Δ` of odd index,
+`φ(H_Δ) ∩ B_Δ = φ(B_Δ) + O_{B_Δ}`. This is not proved here. -/
+def RemovalLemmaStatement : Prop :=
+  ∀ (k : Type) [Field k] [CharP k 2] [IsAlgClosed k], RemovalLemmaAllOdd k
+
+/-- **Corollary 9.31.7 (`L` is algebraically maximal), in the form of item 5 of Theorem 9.21.16.**
+For each algebraically closed field `k` of characteristic `2`, each element of `H` that is
+algebraic over `B` lies in the closure of `B`. This is not proved here. -/
+def AlgMaxStatement : Prop :=
+  ∀ (k : Type) [Field k] [CharP k 2] [IsAlgClosed k], AlgMaxItemFive k
 
 end Singularity.T5TestTwoHahn
