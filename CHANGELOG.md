@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.17 - 2026-12-05
+
 ### Added
 
 - Prove Theorem 7.4.27, part 4, of Volume 9 of the handbook (Theorem 6.11.10, part 4), for box B7c of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3HRLargeProof.lean`. `Singularity.T3HRLargeProof.exists_isDenseCoordinates_descent` carries a rational coordinate system down the tower $E_n = K^{p^n}(z)$ of Lemma 7.4.21 with Theorem 7.4.27, part 2. `exists_isDenseCoordinates_of_temkin` starts the descent with Theorem 7.4.19. `hrLargeOfStep_of_temkinOver` proves the named statement `Singularity.T3Assembly.HRLargeOfStep p r` from the corrected theorem of Temkin (`TemkinSplitDiscOver p`) and the theorem of Knaf and Kuhlmann (`KnafKuhlmannTrivialBase`) as named hypotheses. `hrLargeOfStep_holds` gives the same statement from `TemkinSplitDisc p`, and `hrLargeOfStep_of_abhyankarDefectless` gives it from `TemkinSplitDiscOver p` and `AbhyankarDefectless`.
