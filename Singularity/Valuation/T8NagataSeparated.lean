@@ -133,7 +133,7 @@ theorem exists_model_not_isInClosure_badLocus {X : Set (Subalgebra k K)} (hX : I
         HasCenterOn V W ∧ ∃ A ∈ X, ¬ IsInClosure V W (badLocus X A) := by
   classical
   obtain ⟨A₀, hA₀⟩ := hX.1
-  set s := hX.2.1.toFinset with hs_def
+  set s := hX.2.1.toFinset
   have hs : ∀ {A}, A ∈ s ↔ A ∈ X := fun {A} => hX.2.1.mem_toFinset
   obtain ⟨W, hW, hWc, hWY⟩ := exists_join_finset (hY A₀ hA₀) (hYc A₀ hA₀) Y s
     (fun A hA => hY A (hs.1 hA)) (fun A hA => hYc A (hs.1 hA))
@@ -194,10 +194,11 @@ theorem exists_admissibleBlowup_not_isInClosure {X Y Z : Set (Subalgebra k K)} (
   refine ⟨blowupModel Y I, IsAdmissibleBlowup.single hI fun V hV C hC hCV => hprin V ?_ C hC hCV,
     hcl⟩
   obtain ⟨A', hA', hA'V⟩ := hV
-  rw [Set.mem_singleton_iff] at hA'
-  subst hA'
+  have hAV : ∀ a : A, (a : K) ∈ V := by
+    rw [Set.mem_singleton_iff] at hA'
+    exact hA' ▸ hA'V
   exact hasCenterOn_join_iff.2
-    ⟨hYc V (T8Reductions.algebraMap_mem_of_hasCenterOn ⟨A', rfl, hA'V⟩), ⟨A', hA, hA'V⟩⟩
+    ⟨hYc V (T8Reductions.algebraMap_mem_of_hasCenterOn (M := X) ⟨A, hA, hAV⟩), ⟨A, hA, hAV⟩⟩
 
 end LemmaThreeTwo
 
