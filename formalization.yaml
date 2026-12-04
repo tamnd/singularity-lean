@@ -16014,6 +16014,18 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook. The three statements are equivalent, with the named hypotheses KnafKuhlmannTrivialBase and PerturbationOfGenerators."
+    - name: Singularity.T3WeightGroup.valuation_coeff_inv_mul_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.8, part 2, of the handbook. If S has a nonzero constant term s_0 and its norm is at least the value of s_0, then the norm of the inverse of S is at least minus the value of s_0."
+    - name: Singularity.T3WeightGroup.weightedSubgroup
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 3.52.8, part 3, of the handbook. For a ring homomorphism T_K from K to K[[Z]] with T_K(g) = g modulo (Z), the units g of K with norm of T_K(g) at least the value of g form a subgroup of the units of K."
+    - name: Singularity.T3WeightGroup.mem_weightedSubgroup_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.8, part 3, of the handbook. The condition of the subgroup, coefficient by coefficient."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
