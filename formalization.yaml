@@ -15050,6 +15050,42 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.5.24, Lemma 7.5.26 and the proof of Proposition 7.5.27 (Lemma 3.47.3, Lemma 3.47.4 and Proposition 3.47.5) of the handbook. An admissible sequence Q_0, ..., Q_n and a monic ψ of degree d_{n+2} with ν(ψ) > e_{n+1} γ_{n+1}, with coefficients in L_0, give exponents exp(M_l), constants c_l, a finite set W ⊇ W_0 and a cone basis B such that x_j = ev(X^{β_j}), z_l = ev(X^{r_l}), c_l and t = ψ / M_n satisfy IsToricChartData, and t + c_n is a k-combination of monomials in A'. Lemma 7.5.20 enters as the hypothesis that the coefficients lie in L_0."
+    - name: Singularity.T3AdaptedChart.fg_span_apply_chartRing
+      kind: theorem
+      status: proved
+      note: "Research note A11, link L5, and Lemma 6.7.3, part 2, of Volume 9 of the handbook. If A' is a k-algebra of finite type, the R-span of D(R) is finitely generated for the chart ring R of A'."
+    - name: Singularity.T3AdaptedChart.apply_mem_logModule_chart
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.7.3, part 2, of the handbook, in the toric chart of Proposition 7.5.27: D(f) ∈ J_R(D) for each f ∈ R."
+    - name: Singularity.T3AdaptedChart.logModule_eq_logLambda_chart
+      kind: theorem
+      status: proved
+      note: "Research note A11, Lemma A11.4 (link L6), in each toric chart of Proposition 7.5.27 of Volume 9 of the handbook: J_R(D) = Λ_D for each derivation D. The hypotheses (i) and (ii) of A9.6 come from Proposition 7.5.27, part 3."
+    - name: Singularity.T3AdaptedChart.span_eq_bot_or_eq_span_monomial
+      kind: theorem
+      status: proved
+      note: "Research note A11, link L5, part 3, with Lemma 7.5.28 of Volume 9 of the handbook. If W contains the differences of the exponents with a value ≥ 0, the R-span of finitely many k-combinations of monomials is 0 or x^δ R."
+    - name: Singularity.T3AdaptedChart.logModule_eq_span_monomial
+      kind: theorem
+      status: proved
+      note: "Research note A9.7, part 2, and A11, link L8. In the chart adapted to D', J_R(D') is 0 or x^δ R, and in the second case J_R(x^{-δ} D') = R."
+    - name: Singularity.T3AdaptedChart.exists_expansion_div
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.5.18 of the handbook, for the quotients of A9.7. If f ∈ L_0[y] has a degree < d_{n+2}, then f / ρ_l is a finite k-combination of monomials ev(X^a) with distinct values."
+    - name: Singularity.T3AdaptedChart.exists_adapted_chart
+      kind: theorem
+      status: proved
+      note: "Research note A9.7 and A11, links L4 and L5. The toric chart of Proposition 7.5.27 of Volume 9 with the set W built from the expansions of the quotients D'(ρ_l)/ρ_l has J_R(D) = Λ_D for each D, and J_R(D') is 0 or x^δ R."
+    - name: Singularity.T3AdaptedChart.exists_adapted_chart_of_lifts
+      kind: theorem
+      status: proved
+      note: "Research note A9.7 and A11, links L4 and L5, when each numerator D'(ρ_l) is a polynomial in L_0[y] of degree < d_{n+2}."
+    - name: Singularity.T3AdaptedChart.exists_adapted_chart_principal
+      kind: theorem
+      status: proved
+      note: "Research note A9.7 and A11, links L4 to L8. At a level i with d_i > C, for D' ≠ 0 that raises the y-degree on L_0[y] by at most C, and a p-basis of y and the u_j, the chart adapted to D' has J_R(D) = Λ_D for each D, J_R(D') = x^δ R and J_R(x^{-δ} D') = R."
     - name: Singularity.T3PBasisChoice.linearIndependent_of_map
       kind: theorem
       status: proved

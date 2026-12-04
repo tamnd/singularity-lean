@@ -3,6 +3,7 @@
 All changes that a user can see are in this file. The format follows Keep a Changelog, and the versions follow Semantic Versioning.
 
 ## Unreleased
+- Prove A9.7 and the links L4 to L8 of the research note A11 for box D7 of the plan for (UP_m) with a value group that is not finitely generated (Target T3, milestone S11, issue #673), the toric chart adapted to a derivation $D'$, in `Singularity/Valuation/T3AdaptedChart.lean`. `Singularity.T3AdaptedChart.fg_span_apply_chartRing`: the span of $D(R)$ is finitely generated. `Singularity.T3AdaptedChart.logModule_eq_logLambda_chart`: Lemma A11.4 in each toric chart, $J_R(D) = \Lambda_D$. `Singularity.T3AdaptedChart.span_eq_bot_or_eq_span_monomial`: link L5, part 3, with Lemma 7.5.28. `Singularity.T3AdaptedChart.exists_adapted_chart_principal`: at a level $i$ with $d_i > C$, the chart adapted to $D' \ne 0$ has $J_R(D') = x^\delta R$ and $J_R(x^{-\delta} D') = R$. The degree bound $C$ of $D'$ enters as the condition that $D'$ raises the $y$-degree of the polynomials of $L_0[y]$ by at most $C$. There is no named hypothesis.
 
 ## 0.9.14 - 2026-12-04
 
