@@ -28121,3 +28121,79 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1 (Proposition O, part 1, the algebraic core). In a Noetherian local ring of dimension at least 3, two elements of the maximal ideal lie in a prime other than the maximal ideal. The referee report adds that f and g lie in the maximal ideal; for f = 1 the statement of the note is false.'
+    - name: Singularity.T8KernelOneCrit.natCast_ne_zero_of_lt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S. In a field of characteristic p, a natural number n with 0 < n < p is not zero.'
+    - name: Singularity.T8KernelOneCrit.five_ne_zero_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S. In a field of characteristic p at least 7, 5 is not zero.'
+    - name: Singularity.T8KernelOneCrit.six_ne_zero_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S. In a field of characteristic p at least 7, 6 is not zero.'
+    - name: Singularity.T8KernelOneCrit.pderiv_gc
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S. The partial derivatives of g_c = (w^2 - y^3)^2 + c w^5 in K[y, w], over each commutative ring.'
+    - name: Singularity.T8KernelOneCrit.pderiv_g0
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S (Item 2 of the research note on Core S). The partial derivatives of g_0 = (w^2 - y^3)^2 + w^5 in K[y, w], over each commutative ring.'
+    - name: Singularity.T8KernelOneCrit.gc_crit_y_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S (Item 4 of the research note on Core S, as corrected by the referee report). In characteristic p at least 7 and for c not zero, a common zero of the partial derivatives of g_c = (w^2 - y^3)^2 + c w^5 has y = 0. False in characteristic 2 and 3.'
+    - name: Singularity.T8KernelOneCrit.gc_crit_w
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S (Item 4 of the research note on Core S, the finite critical set). At a common zero of the partial derivatives of g_c, w^3 (4 + 5 c w) = 0.'
+    - name: Singularity.T8KernelOneCrit.gc_crit_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S (Item 4 of the research note on Core S). For c not zero and p at least 7, the critical points of g_c are (0, 0) and (0, -4/(5c)).'
+    - name: Singularity.T8KernelOneCrit.g0_crit_y_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S (Item 1 of the research note on Core S; Example 12.16.30, part 1, of Volume 9). In characteristic p at least 7, a common zero of the partial derivatives of g_0 = (w^2 - y^3)^2 + w^5 has y = 0.'
+    - name: Singularity.T8KernelOneCrit.cusp_identity
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S (Item 3 of the research note on Core S). The point (t^2, t^3) lies on the cusp w^2 = y^3.'
+    - name: Singularity.T8KernelOneCrit.cusp_crit
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S (Item 4 of the research note on Core S, the case c = 0). The partial derivatives of (w^2 - y^3)^2 vanish on the cusp (t^2, t^3).'
+    - name: Singularity.T8KernelOneCrit.g0_second_crit
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S (Item 3 of the research note on Core S). If 5 is not zero, w = -4/5 is a zero of the w-derivative of g_0 on the line y = 0.'
+    - name: Singularity.T8KernelOneCaseS.affineFourStructureMap
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S. The structure morphism from the affine space A^4_k to Spec k.'
+    - name: Singularity.T8KernelOneCaseS.caseSPoly
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S. The polynomial g_0 = (w^2 - y^3)^2 + w^5 of case (S) (Example 5.2 of the research note on Core S).'
+    - name: Singularity.T8KernelOneCaseS.WeakPrincipalizationTestCaseProduct
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, kernel K1, Core S (Item 5 of the research note on Core S; Corollary 12.16.43, part 1). Over an algebraically closed field of characteristic p, if the critical points of g_0(y, w) lie on y = 0, the ideal (z^p + g_0(y, w), x^a y^b) on A^4_k has a weak principalization with a quasi-projective source. A special case of WeakPrincipalizationFourQP. Proved in the handbook with Theorem 12.16.40, given [CJS20, Theorem 0.3]. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.T8KernelOneCaseS.WeakPrincipalizationCaseS
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, kernel K1, Core S (Item 6 of the research note on Core S; Example 12.16.44, part 2). Over an algebraically closed field of characteristic p, the ideal (z^p + (w^2 - y^3)^2 + w^5, x^a y^b) on A^4_k has a weak principalization with a quasi-projective source. Proved in the handbook given [CJS20, Theorem 0.3]. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.T8KernelOneCaseS.rename_caseSPoly
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S. The renaming y to X 1 and w to X 2 sends g_0 to (X 2^2 - X 1^3)^2 + X 2^5.'
+    - name: Singularity.T8KernelOneCaseS.caseSPoly_crit_y_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S (Example 12.16.44, part 1). In characteristic p at least 7, each common zero in k^2 of the partial derivatives of g_0 = (w^2 - y^3)^2 + w^5, written with MvPolynomial.pderiv and eval, has y = 0.'
+    - name: Singularity.T8KernelOneCaseS.weakPrincipalizationCaseS_of_testCaseProduct
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core S (Item 6 of the research note on Core S). Over an algebraically closed field of characteristic p at least 7, WeakPrincipalizationTestCaseProduct gives WeakPrincipalizationCaseS for all a, b at least 1. Conditional on the open statement WeakPrincipalizationTestCaseProduct, which is an argument and not an axiom.'
