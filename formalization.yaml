@@ -22513,3 +22513,47 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.5.30 (Theorem 3.47.2, parts 3 and 4, in case (a)), of the handbook, for Target T3, box B2. In rank one, a value group that is not finitely generated gives M and local uniformization of k(x, w). It uses the named hypothesis T3CaseAInfinite.LimitStepFacts."
+    - name: Singularity.T8Nagata.pow_mem_spanAt_pow
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L6 (Vojta, arXiv 0706.1907). If each element of I is in the ideal that I2 generates at the center, then each element of I^n is in the ideal that I2^n generates.'
+    - name: Singularity.T8Nagata.exists_mem_pow_span
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L6 (Vojta, arXiv 0706.1907). If I is contained in the chart C, then each element of I^n is in C and in the n-th power of the ideal of C that I generates.'
+    - name: Singularity.T8Nagata.exists_pow_le_denIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L6 (Vojta, arXiv 0706.1907). The pole lemma on one chart: if the generators of I vanish at each center where s is not regular, then a power of the ideal of I is in the ideal of the denominators of s.'
+    - name: Singularity.T8Nagata.exists_pow_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L6 (Vojta, arXiv 0706.1907). The pole lemma of the proof of Theorem 2.4: a power of an ideal sheaf J removes the poles of the elements that are regular off the zero locus of J.'
+    - name: Singularity.T8Nagata.twistIdeal
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L6 (Vojta, arXiv 0706.1907). The twisted ideal insert 1 (J C ^ N * S) on the chart C.'
+    - name: Singularity.T8Nagata.isIdealSheaf_twistIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L6 (Vojta, arXiv 0706.1907). The twisted ideal of an ideal sheaf is an ideal sheaf.'
+    - name: Singularity.T8Nagata.mul_mem_centerLocalRing_of_pow_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L6 (Vojta, arXiv 0706.1907). The conclusion of the pole lemma moves from one chart to another chart with the same local ring.'
+    - name: Singularity.T8Nagata.isPrincipalAtCenter_twistIdeal_of_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L6 (Vojta, arXiv 0706.1907). The twisted ideal is principal with the generator 1 where the products g s are regular.'
+    - name: Singularity.T8Nagata.exists_isPrincipalAtCenter_twistIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L6 (Vojta, arXiv 0706.1907). Under the hypotheses of the pole lemma, the twisted ideal is principal with the generator 1 on the model.'
+    - name: Singularity.T8Nagata.spanAt_twistIdeal_of_exists_unit
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L6 (Vojta, arXiv 0706.1907). Where an element of J C is a unit, the twisted ideal and insert 1 S generate the same ideal at the center.'
+    - name: Singularity.T8Nagata.spanAt_twistIdeal_of_not_isInZeroLocus
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L6 (Vojta, arXiv 0706.1907). Off the zero locus of J, the twisted ideal and insert 1 S generate the same ideal at the center.'
