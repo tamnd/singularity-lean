@@ -16026,6 +16026,18 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 3.52.8, part 3, of the handbook. The condition of the subgroup, coefficient by coefficient."
+    - name: Singularity.T3PerturbIndependent.valuation_aeval_add_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.5, part 3, of the handbook, on the polynomials. If c is an analytic bound for zeta and v(z_i) < v(c_i) for each i, then v(P(zeta + z)) = v(P(zeta)) for each polynomial P with P(zeta) /= 0."
+    - name: Singularity.T3PerturbIndependent.algebraicIndependent_of_isAnalyticBound
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 3.52.6, the first claim, of the handbook. If c is an analytic bound for zeta and v(zeta'_i - zeta_i) < v(c_i) for each i, then zeta' is algebraically independent over k."
+    - name: Singularity.T3PerturbIndependent.henselization_le_of_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, the proof of Theorem 3.52.6 of the handbook. If each zeta'_i lies in h(k(zeta)), then h(k(zeta')) is contained in h(k(zeta))."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
