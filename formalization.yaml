@@ -14786,6 +14786,30 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 6.12.3 and the definition of k[[T, X]] after it. An isomorphism ψ of valued fields over k maps k[[ζ]] onto k[[ψ ∘ ζ]]."
+    - name: Singularity.T3PowerSeriesLine.apply_embedding
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 6.12.3, and research note A7, Corollary A7.6, part 3. For a derivation D with v(D x) ≤ C v(x) and D(ζ_l) = ε(g_l), D(ε f) = ε(Σ_l g_l ∂f/∂Y_l)."
+    - name: Singularity.T3PowerSeriesLine.apply_mem_powerSeriesRing_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: "Research note R4, R4.1, part 3. A bounded derivation with D(ζ_l) in k[ζ] for each l maps k[[ζ]] into itself."
+    - name: Singularity.T3PowerSeriesLine.exists_valuation_apply_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.7, the equivalence of norms. On a complete field of rank one with a finite p-basis, each derivation satisfies v(D x) ≤ C v(x)."
+    - name: Singularity.T3PowerSeriesLine.minorDerivation_mem_powerSeriesRing
+      kind: theorem
+      status: proved
+      note: "Research note A7, Corollary A7.6, part 3, the claim D'(A) ⊆ A for A = k[[ζ]]. The minor derivation of polynomials c'_i in k[ζ] maps k[[ζ]] into itself."
+    - name: Singularity.T3PowerSeriesLine.exists_conj_powerSeries_line
+      kind: theorem
+      status: proved
+      note: "Research note A7, Corollary A7.6, part 4, for A = k[[ζ]]. For ψ = φ⁻¹ and D = ψ D' φ, ψ ∘ ζ is a positive rational coordinate system with k[[ψ ∘ ζ]] = ψ(k[[ζ]]), D ≠ 0 kills E, and D(k[[ψ ∘ ζ]]) ⊆ k[[ψ ∘ ζ]]."
+    - name: Singularity.T3PowerSeriesLine.exists_conj_powerSeries_line_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: "Research note A7, Corollary A7.6, part 4, for A = k[[ζ]], with the hypothesis D'(ζ_l) in k[ζ]. The derivation D' maps k[[ζ]] into itself by continuity."
     - name: Singularity.T3MinorDerivation.sum_smul_apply
       kind: theorem
       status: proved

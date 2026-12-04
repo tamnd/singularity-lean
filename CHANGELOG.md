@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove Corollary A7.6, parts 3 and 4, of the research note A7 for the ring $A = k[[\zeta]]$ of Lemma 6.12.3 of Volume 9 of the handbook, for box D9 of the plan for (UP_m) with a value group that is not finitely generated (Target T3, milestone S11, issue #673), in `Singularity/Valuation/T3PowerSeriesLine.lean`. `Singularity.T3PowerSeriesLine.apply_embedding` proves $D(\varepsilon(f)) = \varepsilon(\sum_l g_l \partial f / \partial Y_l)$ for a bounded derivation $D$ with $D(\zeta_l) = \varepsilon(g_l)$, so `apply_mem_powerSeriesRing_of_mem_adjoin` gives $D(k[[\zeta]]) \subseteq k[[\zeta]]$ when each $D(\zeta_l)$ is in $k[\zeta]$. `exists_valuation_apply_le` proves that each derivation of a complete field of rank one with a finite $p$-basis is bounded. `minorDerivation_mem_powerSeriesRing` is the claim $D'(A) \subseteq A$ of part 3. `exists_conj_powerSeries_line` and `exists_conj_powerSeries_line_of_mem_adjoin` are part 4: for $\psi = \varphi^{-1}$ and $D = \psi D' \varphi$, the family $\psi \circ \zeta$ is a positive rational coordinate system with $k[[\psi \circ \zeta]] = \psi(k[[\zeta]])$, $D \ne 0$ kills $E$, and $D(k[[\psi \circ \zeta]]) \subseteq k[[\psi \circ \zeta]]$. The results use no quoted literature and no named hypothesis.
+
 ## 0.9.6 - 2026-12-04
 
 ### Added
