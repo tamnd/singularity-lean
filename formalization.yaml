@@ -16102,6 +16102,30 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 3.52.6 of the handbook, the perturbation of generators. The named statement PerturbationOfGenerators holds. No named hypotheses."
+    - name: Singularity.T3BoundedPIndependent.relfinrank_closure_eq_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.2.2, part 3, of the handbook, the case of equality. Let T be a finite set of elements t with t^p in A, and let no t in T lie in the field that A and the other elements of T generate. Then [A(T) : A] = p^|T|."
+    - name: Singularity.T3BoundedPIndependent.kerSubfield
+      kind: definition
+      status: proved
+      note: "The kernel of a derivation of a field is a subfield."
+    - name: Singularity.T3BoundedPIndependent.derivation_pow_char
+      kind: theorem
+      status: proved
+      note: "In characteristic p, a derivation is zero on p-th powers."
+    - name: Singularity.T3BoundedPIndependent.mem_adjoin_of_mem_genField
+      kind: theorem
+      status: proved
+      note: "The subfield k(zeta) lies in the intermediate field k(zeta) over k."
+    - name: Singularity.T3BoundedPIndependent.notMem_closure_of_isAnalyticBound
+      kind: theorem
+      status: proved
+      note: "Volume 9, the proof of Proposition 7.2.14 (Proposition 6.8.11) of the handbook. If zeta is algebraically independent over a perfect field k and has an analytic bound c with c_i nonzero, then no zeta_i lies in the field that the p-th powers of the closure of k(zeta) and the zeta_j with j != i generate. The proof uses the separability step of Theorem 3.52.6 and the Hasse derivative of k(zeta). The rank one hypothesis is ringKrullDim W = 1."
+    - name: Singularity.T3BoundedPIndependent.pDegree_closure_eq_of_isAnalyticBound
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.2.14 (Proposition 6.8.11) of the handbook. If zeta = (zeta_0, ..., zeta_n) is algebraically independent over a perfect field k, the valuation has rank one and is not trivial on E = k(zeta), and zeta has an analytic bound c with c_i nonzero, then the closure of E has the p-degree p^(n+1). No named hypotheses."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
