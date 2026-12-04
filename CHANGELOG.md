@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.10 - 2026-12-04
+
 ### Added
 
 - Prove Theorem 3.52.6 (the perturbation of generators) of Volume 9 of the handbook, for box B3 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3PerturbGenerators.lean`. `Singularity.T3PerturbGenerators.perturbationOfGenerators_holds` proves the named statement `T3QuotedInputs.PerturbationOfGenerators`. The separability of `k(ζ')(ζ)` over `k(ζ')` uses the Hasse derivatives of `k(ζ)`, the density of `k(ζ)` in its henselization and the module of Kähler differentials. The users of the statement keep it as a parameter.
