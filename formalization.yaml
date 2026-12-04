@@ -19733,8 +19733,8 @@ status:
       note: 'Target T8, issue #686, box E9. Each model M has a complete normal model that maps to M above M. These are the first two conditions of a normal completion.'
     - name: Singularity.T8Completion.NagataCompactification
       kind: statement
-      status: known
-      note: 'Target T8, issue #686, box E9. Each model of Zariski is a set of charts of a complete model. Known: the theorem of Nagata on compactification [Nag62], [Con07, Theorem 4.1].'
+      status: proved
+      note: 'Target T8, issue #686, box E9. Each model of Zariski is a set of charts of a complete model. The theorem of Nagata on compactification [Nag62], [Con07, Theorem 4.1]. This is a definition of a proposition. Proved as T8Nagata.nagataCompactification (box E9n, file L13, after Vojta, arXiv 0706.1907, Theorem 4.1), with no hypothesis on k or K.'
     - name: Singularity.T8Completion.completeNormalCompletion_of_nagataCompactification
       kind: theorem
       status: proved
@@ -19746,7 +19746,7 @@ status:
     - name: Singularity.T8Completion.twoModelsFourAlgClosed_of_fundamentalTheoremInDim'
       kind: theorem
       status: proved
-      note: 'Target T8, issue #686, box E9. Fund_4 gives TwoModelsFour p over algebraically closed fields, with the known statement NagataCompactification.'
+      note: 'Target T8, issue #686, box E9. Fund_4 gives TwoModelsFour p over algebraically closed fields, with the statement NagataCompactification as a hypothesis. T8BridgeNagataFree.twoModelsFourAlgClosed_of_fundamentalTheoremInDim removes this hypothesis.'
     - name: Singularity.T8Reductions.fundamentalPair_conclusion_of_twoModelsFour_conclusion
       kind: theorem
       status: proved
@@ -19833,8 +19833,8 @@ status:
       note: 'Target T8, issue #686, box S5a. Weak principalization of a fractional ideal on a regular open set of a complete normal model, extended to a complete normal model, in the language of models. For function fields of dimension 4 over algebraically closed fields it follows from Princ_4^w by the known statement WeakPrincipalizationModelBridge. Princ_4^w is the open kernel K1.'
     - name: Singularity.T8RemovalModel.WeakPrincipalizationModelBridge
       kind: statement
-      status: known
-      note: 'Target T8, issue #686, box S5b. Princ_4^w(k) gives WeakPrincipalizationFourModel k K for each function field K of dimension 4 over an algebraically closed field k of characteristic p. Known: the translation of the models of Zariski into schemes, the theorem of Nagata on compactification [Nag62] and the finiteness of the normalization [ZS60]. This is a definition of a proposition. The package proves it from the theorem of Nagata (Singularity.T8Bridge.weakPrincipalizationModelBridge_of_nagata).'
+      status: proved
+      note: 'Target T8, issue #686, box S5b. Princ_4^w(k) gives WeakPrincipalizationFourModel k K for each function field K of dimension 4 over an algebraically closed field k of characteristic p. This is a definition of a proposition. Proved as T8BridgeNagataFree.weakPrincipalizationModelBridge (box E9n, file L14), from the theorem of Nagata (Singularity.T8Bridge.weakPrincipalizationModelBridge_of_nagata and T8Nagata.nagataCompactification).'
     - name: Singularity.T8RemovalModel.IsProjectiveNormal
       kind: definition
       status: proved
@@ -20781,8 +20781,8 @@ status:
       note: 'Target T8, issue #686, box S5b (Volume 9, Theorem 12.14.14). NagataCompactification k K and WeakPrincipalizationFour k give WeakPrincipalizationFourModel k K for trdeg_k K at most 4, with no condition on k or K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8Bridge.NagataCompactificationFour
       kind: statement
-      status: known
-      note: 'Target T8, issue #686, box S5b. NagataCompactification for each function field of dimension 4 over each algebraically closed field of characteristic p. Known: the theorem of Nagata on compactification [Nag62], [Con07, Theorem 4.1]. This is a definition of a proposition. The package does not prove it.'
+      status: proved
+      note: 'Target T8, issue #686, box S5b. NagataCompactification for each function field of dimension 4 over each algebraically closed field of characteristic p. The theorem of Nagata on compactification [Nag62], [Con07, Theorem 4.1]. This is a definition of a proposition. Proved as T8BridgeNagataFree.nagataCompactificationFour (box E9n, file L14).'
     - name: Singularity.T8Bridge.weakPrincipalizationModelBridge_of_nagata
       kind: theorem
       status: proved
@@ -20809,8 +20809,8 @@ status:
       note: 'Target T8, issue #686, box K5. The kernel K2 in the projective form for each function field of dimension 4 over every field of characteristic p. Open.'
     - name: Singularity.T8AnyField.NagataCompactificationFourAllFields
       kind: statement
-      status: known
-      note: 'Target T8, issue #686, box K5 and box E9n. NagataCompactification for each function field of dimension 4 over every field of characteristic p. Known: the theorem of Nagata on compactification [Nag62], [Con07, Theorem 4.1]. This is a definition of a proposition. The package does not prove it.'
+      status: proved
+      note: 'Target T8, issue #686, box K5 and box E9n. NagataCompactification for each function field of dimension 4 over every field of characteristic p. The theorem of Nagata on compactification [Nag62], [Con07, Theorem 4.1]. This is a definition of a proposition. Proved as T8BridgeNagataFree.nagataCompactificationFourAllFields (box E9n, file L14).'
     - name: Singularity.T8AnyField.weakPrincipalizationFour_algClosed_of_allFields
       kind: theorem
       status: proved
@@ -23809,6 +23809,70 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box E9n, file L11 (Vojta, arXiv 0706.1907). Models that contain X up to local rings, one for each chart of X, such that each valuation over k has a center on one of them. These are the pieces of file L12 for the blowups of exists_admissible_cover.'
+    - name: Singularity.T8Nagata.nagataCompactification_of_glue
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L13 (Vojta, arXiv 0706.1907). Vojta, Theorem 4.1, from Corollary 2.5 and Proposition 2.8 as explicit hypotheses: the complete models Y A of the charts, the pieces of exists_pieces_cover, the gluing and the union trick give NagataCompactification k K.'
+    - name: Singularity.T8Nagata.nagataCompactification
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L13 (Vojta, arXiv 0706.1907). The theorem of Nagata for models of Zariski (Vojta, Theorem 4.1): each model of K/k is a set of charts of a complete model. There is no hypothesis on k or K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8BridgeNagataFree.nagataCompactificationFour
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L14. NagataCompactificationFour p is true. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8BridgeNagataFree.nagataCompactificationFourAllFields
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L14. NagataCompactificationFourAllFields p is true. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8BridgeNagataFree.completeNormalCompletion
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L14 (box E9). Each model of K/k has a normal completion, with no hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8BridgeNagataFree.weakPrincipalizationFourModel_of_kernel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L14 (Volume 9, Theorem 12.14.14). WeakPrincipalizationFour k gives WeakPrincipalizationFourModel k K for trdeg_k K at most 4, with no condition on k or K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8BridgeNagataFree.patchFour_conclusion_of_kernelsProj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L14 (research note k5, Theorems A and B). Over an arbitrary field k, WeakPrincipalizationFour k and KernelTwoProj k K give the conclusion of PatchFour for each model whose valuations have local uniformization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8BridgeNagataFree.exists_relativeCompletion
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L14 (Volume 9, Proposition 12.14.11). The relative compactification of T8RelativeNagata.exists_relativeCompletion with no hypothesis of Nagata. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8BridgeNagataFree.exists_relativeCompletion_hasLocalRingsIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L14 (Volume 9, Proposition 12.14.11). The relative compactification with the conclusion HasLocalRingsIn W₀ W, with no hypothesis of Nagata. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8BridgeNagataFree.weakPrincipalizationModelBridge
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L14 (box S5b, Volume 9, Theorem 12.14.14). The bridge WeakPrincipalizationModelBridge p is true. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8BridgeNagataFree.patchFourAlgClosed_of_kernels
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L14 (box S5b, Volume 9, Corollary 12.1.13). Over algebraically closed fields, K1 (WeakPrincipalizationFour) and K2 in the projective form (KernelTwoFourProj) give PatchFourAlgClosed p, with no other hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8BridgeNagataFree.twoModelsFourAlgClosed_of_kernels
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L14 (box S5b, Volume 9, Corollary 12.1.13). Over algebraically closed fields, K1 and K2 in the projective form give TwoModelsFourAlgClosed p, with no other hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8BridgeNagataFree.patchFourAlgClosed_of_fundamentalTheoremInDim
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L14 (box E8, Volume 9, Proposition 12.1.7). Fund_4 gives PatchFourAlgClosed p, with no hypothesis of Nagata. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8BridgeNagataFree.twoModelsFourAlgClosed_of_fundamentalTheoremInDim
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L14 (box E9). Fund_4 gives TwoModelsFourAlgClosed p, with no hypothesis of Nagata. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8BridgeNagataFree.patchFour_of_kernelsProj_allFields
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L14 (box K5, research note k5, Corollary A+B). K1 and K2 in the projective form over every field of characteristic p give PatchFour p, with no other hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8BridgeNagataFree.patchFourOfAlgClosed_of_kernelsProj_allFields
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L14 (box K5). K1 and K2 in the projective form over every field of characteristic p give PatchFourOfAlgClosed p, with no other hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Termination.hasTranscendentalApproximationType_iff_of_ringEquiv
       kind: theorem
       status: proved
