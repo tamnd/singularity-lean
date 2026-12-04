@@ -602,7 +602,7 @@ theorem support_one_subset : (1 : HahnSeries ℝ k).support ⊆ {0} := by
   intro g hg
   by_contra h
   rw [Set.mem_singleton_iff] at h
-  simp [mem_support, coeff_one, h] at hg
+  simp [h] at hg
 
 theorem order_mem_support {x : HahnSeries ℝ k} (hx : x ≠ 0) : x.order ∈ x.support :=
   (mem_support _ _).2 fun h => hx (coeff_order_eq_zero.1 h)
@@ -924,11 +924,11 @@ theorem two_eq_zero_hahn [CharP k 2] : (2 : HahnSeries ℝ k) = 0 := by
 
 theorem phi_add [CharP k 2] (x y : HahnSeries ℝ k) : phi (x + y) = phi x + phi y := by
   unfold phi
-  linear_combination (x * y) * two_eq_zero_hahn
+  linear_combination (x * y) * two_eq_zero_hahn (k := k)
 
 theorem phi_sub [CharP k 2] (x y : HahnSeries ℝ k) : phi (x - y) = phi x - phi y := by
   unfold phi
-  linear_combination (y ^ 2 - x * y) * two_eq_zero_hahn
+  linear_combination (y ^ 2 - x * y) * two_eq_zero_hahn (k := k)
 
 /-- In characteristic `2`, the coefficient of `x²` at `g` is the square of the coefficient of `x`
 at `g/2`. -/
@@ -1189,8 +1189,9 @@ theorem removalLemma_of_poly [CharP k 2] [IsAlgClosed k] {Δ : AddSubgroup ℝ} 
   obtain ⟨_, ⟨b, hb, rfl⟩, o, ⟨ho, ho0⟩, hbo⟩ := h P hP hPphi
   refine ⟨phi b, ⟨b, hb, rfl⟩, o + (phi x - P), ⟨add_mem ho hdB, ?_⟩, ?_⟩
   · exact (le_min ho0 hd0.le).trans min_orderTop_le_orderTop_add
-  · show phi b + (o + (phi x - P)) = phi x
-    rw [← add_assoc, hbo]
+  · have hbo' : phi b + o = P := hbo
+    show phi b + (o + (phi x - P)) = phi x
+    rw [← add_assoc, hbo']
     ring
 
 variable (k) in
