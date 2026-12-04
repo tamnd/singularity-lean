@@ -13178,6 +13178,50 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, box H5, Volume IX, Lemmas 4.2.26 and 4.2.27 of the handbook at the second level. For h over N1 of degree at least 1, near the endpoint the dominant index of the Taylor expansion of h at t2 is a power of p.'
+    - name: Singularity.T5SettingSMain.mem_adjoin_of_aeval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G4, Volume IX, Theorem 3.59.14, part 4 of the handbook. If P(eta) = t_1 for a polynomial P over k(x), then t_1 is in k(x, eta).'
+    - name: Singularity.T5SettingSMain.adjoin_insert_eq_of_aeval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G4, Volume IX, Theorem 3.59.14, part 4 of the handbook. If P(eta) = t_1 for a polynomial P over k(x), then k(x, t_1, eta) = k(x, eta).'
+    - name: Singularity.T5SettingSMain.restrictScalars_adjoin_eq_of_aeval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G4, Volume IX, Theorem 3.59.14, part 4 of the handbook. If P(eta) = t_1 for a polynomial P over k(x), then E(eta) = k(x, eta) for E = k(x, t_1).'
+    - name: Singularity.T5SettingSMain.transcendental_of_aeval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G4, Volume IX, Theorem 3.59.14, part 4 of the handbook. If P(eta) = t_1 for a polynomial P over k(x) and t_1 is transcendental over k(x), then eta is transcendental over k(x).'
+    - name: Singularity.T5SettingSMain.aeval_map_sub_C
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G4, Volume IX, Theorem 3.59.14, part 4 of the handbook. The polynomial P(X) - t_1 over E, with P over a subfield of E, takes the value P(y) - t_1 at each y.'
+    - name: Singularity.T5SettingSMain.isImmediateOver_of_le_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G4, Volume IX, Theorem 3.59.14, part 4 of the handbook. If the value group is archimedean, L is immediate over K_0, and C is in the henselization of L, then C is immediate over K_0. Each element of the henselization is a limit of elements of L (Lemma 4.5.1).'
+    - name: Singularity.T5SettingSMain.ringKrullDim_eq_one_of_isValueIndependent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G4, Volume IX, Theorem 3.59.14, part 4 of the handbook. If the value group is archimedean and the values of x are linearly independent over Q with m positive, then the valuation subring has Krull dimension 1.'
+    - name: Singularity.T5SettingSMain.hasPropertyM_adjoin_of_aeval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G4, Volume IX, Theorem 3.59.14, part 4 of the handbook. With W of rank one over k algebraically closed of characteristic p, the values of x linearly independent over Q, t_1 transcendental over k(x), P(eta) = t_1 for P over k(x), and k(x, eta) immediate over k(x): M(k(x, eta)). This applies Theorem 3.47.2, part 3 (T4Final.rationalFieldM_holds, from Target T1).'
+    - name: Singularity.T5SettingSMain.SettingS.hasPropertyM_adjoin_root_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G4, Volume IX, Theorem 3.59.14, part 4 of the handbook. In Setting S with E = k(x, t_1) immediate over k(x), the values of x linearly independent over Q, t_1 transcendental over k(x), and g = P(X) - t_1 with P over k(x): for a root eta of g in the henselization of F = E(t), E(eta) = k(x, eta) and M(k(x, eta)).'
+    - name: Singularity.T5SettingSMain.SettingS.hasPropertyM_adjoin_root
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G4, Volume IX, Theorem 3.59.14, part 4 of the handbook. The same as SettingS.hasPropertyM_adjoin_root_of_mem_henselization, with g separable and the condition (K) in place of the hypothesis that eta is in the henselization of F (box G3).'
+    - name: Singularity.T5SettingSMain.hasPropertyM_adjoin_root_secondLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G4, Volume IX, Theorem 3.59.14, part 4 of the handbook. In the data of Part T5-R, for eta in the henselization N_2 of F with P(eta) = t_1 for P over k(x): k(x, t_1)(eta) = k(x, eta) and M(k(x, eta)), with no other hypothesis. Boxes G5, G6 and G8, Part T5-HR and Target T5 are not proved.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved
