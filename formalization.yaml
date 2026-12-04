@@ -15350,6 +15350,58 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.16, part 2 (Corollary 6.8.13, part 2), of the handbook, for d = r + 1. If K is in F' and F' is in the henselization of K, and HR(F') holds, then HR(K) holds."
+    - name: Singularity.T3AnalyticBound.mem_closure_iff_valuation
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. An element x of Ω is in the closure of a set s if and only if for each ε > 0 some b in s has v(x - b) < ε."
+    - name: Singularity.T3AnalyticBound.mem_closure_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2, fact (F6), of the handbook, in the form of roots. If a subfield B of Ω contains each element of Ω that is integral over B, then each root of a monic polynomial with coefficients in the closure of B lies in the closure of B. The proof uses the continuity of roots (Lemma 3.55.1, Singularity.T1CompleteCase.exists_root_valuation_sub_lt)."
+    - name: Singularity.T3AnalyticBound.mem_algClosure_of_isIntegral
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The algebraic closure of a subfield K in Ω contains each element of Ω that is integral over it."
+    - name: Singularity.T3AnalyticBound.mem_closure_algClosure_of_isIntegral
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2, fact (F6), of the handbook. The closure of the algebraic closure of a subfield in Ω contains each element of Ω that is integral over it."
+    - name: Singularity.T3AnalyticBound.algClosure_le_topologicalClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2, fact (F6), of the handbook. If K lies in the closure C of the algebraic closure of L in Ω, then the algebraic closure of K in Ω lies in C."
+    - name: Singularity.T3AnalyticBound.exists_pos_le_valuation_sub
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.2.15 (Theorem 6.8.12), of the handbook, the claim that each Λ_i is finite when d = m + 1. If [F̂ : F̂^p] = p^(m+1) and F is algebraic over k(ζ) with ζ in F̂, then for each i there is ε > 0 with ε ≤ v(ζ_i - a) for each a algebraic over k(ζ_j : j ≠ i). The proof uses Theorem 7.2.12 (Singularity.T3ClosurePDegree.finiteDimensional_and_pDegree_closure_le). The claim that Λ is a bound is not proved."
+    - name: Singularity.T3RationalGenerators.IsHenselianGeneratingFamily
+      kind: definition
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 1 (Corollary 6.8.13, part 1), of the handbook. A family zeta_0, ..., zeta_r in Omega, algebraically independent over k, with h(k(zeta)) equal to the henselization of K, such that zeta_1, ..., zeta_r are not zero and have free values."
+    - name: Singularity.T3RationalGenerators.insert_range_succ
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.2 of the handbook. The range of a family on Fin (r + 1) is its entry at 0 together with the range of the other entries."
+    - name: Singularity.T3RationalGenerators.IsHenselianGeneratingFamily.mem_henselization
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 1 (Corollary 6.8.13, part 1), of the handbook. Each entry of a generating family lies in the henselization of K."
+    - name: Singularity.T3RationalGenerators.hasRationalHenselianSubfield_of_isHenselianGeneratingFamily
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 1 (Corollary 6.8.13, part 1), of the handbook, the claim HR(K), for d = r + 1. If the henselization of K has a generating family, then HR(K) holds."
+    - name: Singularity.T3RationalGenerators.hasPropertyM_of_isHenselianGeneratingFamily
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 1 (Corollary 6.8.13, part 1), of the handbook, the claim M(K), for d = r + 1, with the named hypothesis RationalM for Proposition 3.50.7."
+    - name: Singularity.T3RationalGenerators.exists_isHenselianGeneratingFamily
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 3 (Corollary 6.8.13, part 3), of the handbook, the converse. If HR(K) holds with x and t, then (t, x_1, ..., x_r) is a generating family of the henselization of K."
+    - name: Singularity.T3RationalGenerators.hasRationalHenselianSubfield_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 3 (Corollary 6.8.13, part 3), of the handbook, for d = r + 1. HR(K) holds if and only if the henselization of K has a generating family."
     - name: Singularity.T3RationalRoot.pthPowerAdjoinEquiv
       kind: definition
       status: proved
