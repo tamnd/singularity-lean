@@ -33,8 +33,8 @@ For Corollary A7.7 the restriction of `φ` to `E` is an isomorphism of `k`-algeb
 ## The scope of the result
 
 * The constant of Theorem A7.5 is the constant `Kc` of `T3RationalComplete.exists_algEquiv` for the `p`-basis `ξ`. The condition `ν(c'_i - c_i) > C` of A7 is the condition `v (c' i - ξ i) ≤ η * v (ξ i)` with `Kc ^ 2 * (Kc * η) ^ (p - 1) < 1`.
-* The `p`-basis `ξ` that contains the elements `c_i` is a hypothesis. Step 1 of A7.5 and part 1 of A7.6 (each `E` with `[K : E] = p` is `K^p(c)` for `p`-independent `c` that extend to a `p`-basis) are not proved here.
-* The claims of Corollary A7.6, parts 3 and 4, about the minor derivation `D'` and the ring `k[[ζ]]` are not in this file. The minor derivation is box D3 (`Singularity/Valuation/T3MinorDerivation.lean`). The claims of Corollary A7.7 that `E'` is the closure of `k(ζ^p, c')` and that the condition `c ∈ 𝒜(E)` moves to `E'` are not proved here.
+* The `p`-basis `ξ` that contains the elements `c_i` is a hypothesis in this file. Step 1 of A7.5 and part 1 of A7.6 (each `E` with `[K : E] = p` is `K^p(c)` for `p`-independent `c` that extend to a `p`-basis) are in `Singularity/Valuation/T3PolynomialLineTransport.lean`. That file removes the hypothesis.
+* The claims of Corollary A7.6, parts 3 and 4, about the minor derivation `D'` and the ring `k[[ζ]]` are not in this file. The minor derivation is box D3 (`Singularity/Valuation/T3MinorDerivation.lean`). The claims of Corollary A7.7 that `E'` is the closure of `k(ζ^p, c')` and that the condition `c ∈ 𝒜(E)` moves to `E'`, and part 4 of A7.6 for the ring `k[ζ]`, are in `Singularity/Valuation/T3PolynomialLineTransport.lean`.
 * The results use no quoted literature and no named hypothesis. `#print axioms` of the main results shows only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## References
