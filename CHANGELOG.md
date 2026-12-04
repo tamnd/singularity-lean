@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.8 - 2026-12-04
+
 ### Added
 
 - Prove the facts on projective models for the projective form of the Fund_4 route of Target T8 (issue #686, handbook Volume 9, Definition 12.6.1), in `Singularity/Valuation/T8ProjectiveModels.lean`. `Singularity.T8ProjectiveModels.projectiveChart_mul` and `projModel_mul` are the Segre lemma for models: the projective closure of $\operatorname{Spec} k[T T']$ is the join of the projective closures of $\operatorname{Spec} k[T]$ and $\operatorname{Spec} k[T']$. `isProjectiveNormal_normalization_projModel` and `isProjectiveNormal_normalization_join` show that the normalization of a projective closure, and of the join of two projective models, is projective normal. `exists_complete_of_finite_proj`, `exists_completion_of_isModel_proj` and `exists_isNormalCompletion_singleton_proj` give projective completions, and `IsQuasiProjectiveModel` is an open set of a normal projective model. The results hold over each field, with no named hypothesis.
