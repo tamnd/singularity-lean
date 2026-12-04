@@ -26265,6 +26265,162 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question. Lemma P5.4a, part 2: if tau > 0 and kappa > 0, then [g] meets B. Hensel for the Artin-Schreier map on L is a named hypothesis.'
+    - name: Singularity.T5TestTwoExponents.lam
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The number lambda = sqrt 2 - 1 of the Test 2 family.'
+    - name: Singularity.T5TestTwoExponents.lam_sq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. lambda^2 = 1 - 2 lambda.'
+    - name: Singularity.T5TestTwoExponents.lam_pow_succ_sub_lam_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Remark 9.31.11: lambda^(m+1) - lambda^m = -sqrt 2 lambda^(m+1).'
+    - name: Singularity.T5TestTwoExponents.Gamma0
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The group Gamma_0 = Z + Z sqrt 2 inside the reals.'
+    - name: Singularity.T5TestTwoExponents.two
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The subgroup 2 Delta of the reals.'
+    - name: Singularity.T5TestTwoExponents.toR_mem_two_gamma0_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. a + b sqrt 2 lies in 2 Gamma_0 if and only if a and b are even.'
+    - name: Singularity.T5TestTwoExponents.lamZ_pow_parity
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Exercise 5 of Section 9.23: lambda^n = A_n + B_n sqrt 2 with A_n odd and B_n = n modulo 2.'
+    - name: Singularity.T5TestTwoExponents.lam_pow_sub_mem_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Exercise 5 of Section 9.23: lambda^n = 1 + n sqrt 2 modulo 2 Gamma_0.'
+    - name: Singularity.T5TestTwoExponents.lam_zpow_not_mem_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.23.15, part 3: no power lambda^k with k an integer lies in 2 Gamma_0.'
+    - name: Singularity.T5TestTwoExponents.lam_pow_succ_sub_not_mem_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Exercise 5 of Section 9.23: lambda^n and lambda^(n+1) lie in different classes modulo 2 Gamma_0.'
+    - name: Singularity.T5TestTwoExponents.one_sub_lam_pow_mem_two_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Setting of Section 9.21: s_n = 1 - lambda^n lies in 2 Gamma_0 if and only if n is even.'
+    - name: Singularity.T5TestTwoExponents.lam_pow_ne_two_mul_lam_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.23.15, part 3: lambda^n is not 2 lambda^M.'
+    - name: Singularity.T5TestTwoExponents.sqrt_two_mul_lam_zpow_ne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Exercise 6 of Section 9.23 and Remark 9.31.11: sqrt 2 lambda^m is not 2^j lambda^n, by the norm.'
+    - name: Singularity.T5TestTwoExponents.IsOddIndex
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. A subgroup Delta of the reals with Gamma_0 in Delta and an odd index.'
+    - name: Singularity.T5TestTwoExponents.IsOddIndex.mem_gamma0_of_two_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.21.5, part 1: Delta meets (1/2) Gamma_0 in Gamma_0.'
+    - name: Singularity.T5TestTwoExponents.IsOddIndex.two_inf_gamma0
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.21.5, part 1: 2 Delta meets Gamma_0 in 2 Gamma_0.'
+    - name: Singularity.T5TestTwoExponents.IsOddIndex.lam_pow_not_mem_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Setting of Section 9.31: lambda^n is not in 2 Delta.'
+    - name: Singularity.T5TestTwoExponents.IsOddIndex.half_sub_half_mem_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.21.5, part 2: the classes of (a + b sqrt 2)/2 modulo Delta are given by a and b modulo 2.'
+    - name: Singularity.T5TestTwoExponents.IsOddIndex.finite_two_pow_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.21.5, part 3: a nonzero element of Delta lies in 2^j Delta for only finitely many j.'
+    - name: Singularity.T5TestTwoExponents.two_adic_lemma
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.22.11, the 2-adic lemma.'
+    - name: Singularity.T5TestTwoExponents.powSum
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The set Sigma_m of sums of m powers lambda^n with n >= 1.'
+    - name: Singularity.T5TestTwoExponents.powSumLE
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The set Sigma_m^(<= N).'
+    - name: Singularity.T5TestTwoExponents.exists_max_of_subset_powSum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.23.15, part 1: each nonempty subset of Sigma_m has a largest element.'
+    - name: Singularity.T5TestTwoExponents.not_strictMono_of_mem_powSum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.23.15, part 1: Sigma_m has no strictly increasing sequence.'
+    - name: Singularity.T5TestTwoExponents.finite_lam_pow_add_mem_powSumLE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.23.15, part 2: only finitely many M have v + lambda^M in Sigma_m^(<= M - 1).'
+    - name: Singularity.T5TestTwoExponents.exists_bound_of_lt_weightedSum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.22.13, part 1, key step, and the key step of Lemma 9.31.1.'
+    - name: Singularity.T5TestTwoExponents.finite_tuples_of_lt_sum_two_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.22.13, part 1, first claim: finitely many tuples with sum of 2^(a_t) lambda^(m_t) above h.'
+    - name: Singularity.T5TestTwoExponents.finite_coincidences_of_weights
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.31.1 for any weights w_t >= 1.'
+    - name: Singularity.T5TestTwoExponents.finite_coincidences
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.31.1 (finitely many coincidences), with l = sum of 2^(a_t).'
+    - name: Singularity.T5TestTwoExponents.finite_coincidences_bitIndices
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.31.1 with the binary digits of l from Nat.bitIndices.'
+    - name: Singularity.T5TestTwoExponents.finite_coincidences_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Exercise 2 of Section 9.31, second part: the set E_1 of the proof of Theorem 9.31.2 is finite.'
+    - name: Singularity.T5TestTwoExponents.infinite_coincidences_one_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Exercise 2 of Section 9.31, first part: Lemma 9.31.1 fails for l = 1 and A = {0}.'
+    - name: Singularity.T5TestTwoExponents.weightedSum_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.2, Step 1: the bound s <= l lambda^(M+1).'
+    - name: Singularity.T5TestTwoExponents.step_two_bound
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.2, Step 2: h - s > lambda^(M+1) above the index i.'
+    - name: Singularity.T5TestTwoExponents.exists_target_index
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.2, Step 3: the choice of n_* with n_* <= M + 1 + |E|.'
+    - name: Singularity.T5TestTwoExponents.exists_deeper_level
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.2, Step 4: deeper levels M'' with 2 d lambda^(M''+1) < lambda^(n_*) exist.'
+    - name: Singularity.T5TestTwoExponents.step_four_bound
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.2, Step 4: the chain of inequalities.'
+    - name: Singularity.T5TestTwoExponents.lam_pow_four
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Exercise 1 of Section 9.31: lambda^4 = 17 - 12 sqrt 2.'
+    - name: Singularity.T5TestTwoExponents.lam_pow_lt_one_div_fourteen_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Exercise 1 of Section 9.31: lambda^k < 1/14 if and only if k >= 3.'
     - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
       kind: theorem
       status: proved
