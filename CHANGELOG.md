@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.4 - 2026-12-04
+
 ### Added
 
 - Prove Proposition 7.4.15 (Proposition 6.9.5) of Volume 9 of the handbook, the split disc and its coordinate, for box B8 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3SplitDisc.lean`. `Singularity.T3SplitDisc.exists_splitDisc` gives $n_0$ such that for each $n \ge n_0$ there are a field $l$, finite and separable over $\hat K_n$, and $T \in \hat F_n$, transcendental over $l$, with $\hat F_n$ the closure of $l(T)$ and $\operatorname{dist}(T, \tilde l) < \infty$. It uses the quoted theorem of Temkin as the named statement `TemkinSplitDisc`. `isLimit_of_isIntegral` proves that the closure of an algebraically closed field is algebraically closed, which is Step 4 of the proof.
