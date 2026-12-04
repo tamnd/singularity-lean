@@ -123,7 +123,7 @@ def RegularPreservingLUOn (V : ValuationSubring K) (M : Set (Subalgebra k K)) : 
     HasRegularCenterOn V W ∧ ∀ U : ValuationSubring K, HasRegularCenterOn U M → HasRegularCenterOn U W
 
 variable (k) in
-/-- **`LU^reg`** (Proposition 3.13 and Problem 4.2 of the note): `RegularPreservingLUOn V M` for each projective normal model `M`. It is open for each valuation that is not divisorial. -/
+/-- **`LU^reg`** (Proposition 3.13 and Problem 4.2 of the note): `RegularPreservingLUOn V M` for each projective normal model `M`. It holds for the divisorial valuations. For an Abhyankar valuation of rank 1 it is proved in the handbook (Theorem 12.18.43). In Lean it follows for these valuations from the open named statement `Singularity.T8LUReg.LUIsoRankOneAbhyankar` by `Singularity.T8LUReg.regularPreservingLU_of_hasLUIso`. It stays open for the other valuations that are not divisorial. -/
 def RegularPreservingLU (V : ValuationSubring K) : Prop :=
   ∀ M : Set (Subalgebra k K), IsProjectiveNormalModel k M → RegularPreservingLUOn V M
 

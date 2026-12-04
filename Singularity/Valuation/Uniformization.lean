@@ -15,6 +15,8 @@ import Singularity.Valuation.Uniformization.Cores
 import Singularity.Valuation.Uniformization.TrdegTwoHard
 import Singularity.Valuation.Uniformization.ValueSemigroupBasis
 import Singularity.Valuation.Uniformization.ParametersPrescribedValues
+import Singularity.Valuation.Uniformization.PerronTie
+import Singularity.Valuation.Uniformization.GammaChain
 
 /-!
 # Local uniformization in the classical cases
@@ -38,4 +40,6 @@ Some files of the topic stay in `Singularity/Valuation` for now, because files o
 * `Singularity.Valuation.Uniformization.TrdegTwoHard`: the reduction of local uniformization in transcendence degree 2 to the hard rest of the valuations with an algebraic residue field (Volume 5, Proposition 3.1.2).
 * `Singularity.Valuation.Uniformization.ValueSemigroupBasis`: the value semigroup of a ring with fraction field `K` contains a basis of a value group of rank at least 2 (Lemma 3.1 of the research note on `LU^reg`, Volume 9, Section 12.18, Target T8).
 * `Singularity.Valuation.Uniformization.ParametersPrescribedValues`: a noetherian local ring dominated by a valuation of rank 1 has a system of parameters with prescribed values (Lemma 3.2 of the research note on `LU^reg`, Volume 9, Section 12.18, Target T8).
+* `Singularity.Valuation.Uniformization.PerronTie`: the toric step in at most 3 variables. The measure `‖γ‖ = ∑ |D i|` drops at each monoidal transform with a center `(t_i, t_j)`, so the descent ends (Lemma 3.3 of the research note on (MON), Volume 9, Section 12.18, Target T8).
+* `Singularity.Valuation.Uniformization.GammaChain`: the arithmetic core of (MON) in dimension 2. Along the quadratic transforms, the values of the two parameters become independent over `ℤ` (Theorem 2.3 of the research note on (MON), Volume 9, Section 12.18, Target T8).
 -/
