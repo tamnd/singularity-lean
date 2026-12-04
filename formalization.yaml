@@ -15098,6 +15098,30 @@ status:
       kind: theorem
       status: proved
       note: "Research notes A11, link L8: each multiple of a derivation that kills F kills F."
+    - name: Singularity.NonFGStepDownAbsStatement
+      kind: definition
+      status: proved
+      note: "Research notes A11, Theorem A11.1, Part I, for an intermediate field of one valued field G; Definition 7.4.8 and Definition 7.4.26 of Volume 9 of the handbook. A definition of a proposition, not proved."
+    - name: Singularity.NonFGStepDownAbsProblem
+      kind: definition
+      status: proved
+      note: "Research notes A11, Theorem A11.1, Part I, for each valued field G over an algebraically closed field k. A definition of a proposition, not proved."
+    - name: Singularity.T3NonFGAbsolute.finrank_restrict_eq
+      kind: theorem
+      status: proved
+      note: "The degree [L : E] for E seen as an intermediate field of L."
+    - name: Singularity.T3NonFGAbsolute.nonFGStepDownStatement_of_abs
+      kind: theorem
+      status: proved
+      note: "Research notes A11, Theorem A11.1, Part I: the form for one valued field gives the form for subfields of Omega."
+    - name: Singularity.T3NonFGAbsolute.nonFGStepDownProblem_of_abs
+      kind: theorem
+      status: proved
+      note: "Research notes A11, Theorem A11.1, Part I: NonFGStepDownAbsProblem gives NonFGStepDownProblem, the goal of box D12."
+    - name: Singularity.T3NonFGAbsolute.stepByPthRootProblem_of_nonFGStepDownAbsProblem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 6.11 of the handbook, the statement (UP_m), from Part I of Theorem A11.1 of the research notes for one valued field."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved
