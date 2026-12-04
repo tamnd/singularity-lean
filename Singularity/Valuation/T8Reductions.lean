@@ -342,7 +342,9 @@ theorem exists_finset_of_weakLU
 /-! ### The fundamental theorem for one function field -/
 
 variable (k K) in
-/-- The conclusion of `Fund_n` for the function field `K/k`: for two complete normal models `M₀` and `M₁`, there is a complete normal model `W` that dominates `M₀` and `M₁`, such that each valuation with a regular center on `M₀` or on `M₁` has a regular center on `W`. -/
+/-- The conclusion of `Fund_n` for the function field `K/k`: for two complete normal models `M₀` and `M₁`, there is a complete normal model `W` that dominates `M₀` and `M₁`, such that each valuation with a regular center on `M₀` or on `M₁` has a regular center on `W`.
+
+This statement takes complete models `M₀` and `M₁`. Definition 12.6.1 of Volume 9 takes projective normal models `M₀` and `M₁` and gives a projective normal model `W`. The complete form is not known to follow from the projective form and the kernel K1. The faithful form is `T8KernelsQP.FundamentalPairProjective`. -/
 def FundamentalPair : Prop :=
   ∀ M₀ M₁ : Set (Subalgebra k K), IsCompleteNormalModel k M₀ → IsCompleteNormalModel k M₁ →
     ∃ W : Set (Subalgebra k K), IsCompleteNormalModel k W ∧ ModelDominates W M₀ ∧

@@ -239,7 +239,9 @@ theorem fundamentalOn_of_weakPatchingConditionProj (hR : RemovalStepProj k K)
       _ ⊆ centerLocalRing V C := centerLocalRing_subset_of_subset hDC
 
 variable (k K) in
-/-- The kernel K2 (Conjecture 12.1.10 of Volume 9) in the projective form: for each pair of complete normal models `V_0` and `V_1`, there are models `V_2` and `V_3` as in Construction 12.7.11, with `V_3` projective and normal, that satisfy (A^w) for the set of all valuations. This statement is open. -/
+/-- The kernel K2 (Conjecture 12.1.10 of Volume 9) in the projective form: for each pair of complete normal models `V_0` and `V_1`, there are models `V_2` and `V_3` as in Construction 12.7.11, with `V_3` projective and normal, that satisfy (A^w) for the set of all valuations. This statement is open.
+
+This statement takes complete models `V_0` and `V_1`, and not projective ones. With `V_0 = V_1 = X` it implies the statement `RegChow_4` (`T8KernelTwoTrivial.regularProjectiveChow_of_kernelTwoProj`, #900): each complete normal model `X` is dominated by a projective normal model that keeps each regular point of `X` regular. This is open in characteristic `p`, and the handbook K2 does not ask for it. The faithful form of K2 is `T8KernelsQP.KernelTwoProjective`, with projective models `V_0` and `V_1`. -/
 def KernelTwoProj : Prop :=
   ∀ V₀ V₁ : Set (Subalgebra k K), IsCompleteNormalModel k V₀ → IsCompleteNormalModel k V₁ →
     ∃ V₂ V₃ : Set (Subalgebra k K), IsCutkoskyDataProj V₀ V₁ V₂ V₃ ∧
