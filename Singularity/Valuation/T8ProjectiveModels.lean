@@ -62,7 +62,7 @@ theorem normalizationChart_mono {C D : Subalgebra k K} (h : C ≤ D) :
 /-- The normalization of a chart is integrally closed in `K`: an element of `K` that is integral over the normalization of `C` is integral over `C`. -/
 theorem mem_normalizationChart_of_isIntegral {C : Subalgebra k K} {x : K}
     (hx : IsIntegral (normalizationChart C) x) : x ∈ normalizationChart C :=
-  isIntegral_trans (A := integralClosure C K) x hx
+  mem_normalizationChart.mpr (isIntegral_trans (A := integralClosure C K) x hx)
 
 /-- Let `B ⊆ V` be a chart that is integrally closed in `K`. Then the local ring of `B` at the center of `V` is integrally closed in `K`. An equation of integral dependence over the local ring becomes an equation over `B` after a product with a unit `m` of `V` in `B`. -/
 theorem mem_centerLocalRing_of_isIntegral {V : ValuationSubring K} {B : Subalgebra k K}
@@ -86,7 +86,7 @@ theorem mem_centerLocalRing_of_isIntegral {V : ValuationSubring K} {B : Subalgeb
   have hloc : IsLocalization q.primeCompl T := by
     refine (isLocalization_iff q.primeCompl T).mpr
       ⟨fun a => ?_, fun z => ?_, fun {a b} hab => ⟨1, ?_⟩⟩
-    · obtain ⟨ha0, hv⟩ := hunit a a.2
+    · obtain ⟨ha0, hv⟩ := hunit (a : B) a.2
       have hinv : ((a : B) : K)⁻¹ ∈ T := by
         refine ⟨1, B.one_mem, (a : B), (a : B).2, ha0, ?_, (one_div _).symm⟩
         rw [← V.valuation_le_one_iff, map_inv₀, hv, inv_one]
@@ -114,7 +114,7 @@ theorem mem_centerLocalRing_of_isIntegral {V : ValuationSubring K} {B : Subalgeb
   obtain ⟨hm0, hmv⟩ := hunit m hm
   refine ⟨(m : K) * x, hmxB, m, m.2, hm0, ?_, ?_⟩
   · rw [← V.valuation_le_one_iff, map_inv₀, hmv, inv_one]
-  · rw [mul_div_assoc, mul_div_cancel_left₀ x hm0]
+  · exact mul_div_cancel_left₀ x hm0
 
 /-- Let `ñQ ⊆ V` be the normalization of a chart `Q`. If a chart `C` lies in the local ring of `ñQ` at the center of `V`, then so does the normalization of `C`. Unlike `T8Completion.normalizationChart_subset_centerLocalRing`, this needs no hypothesis on the fraction field of `Q`. -/
 theorem normalizationChart_subset_centerLocalRing_normalizationChart {V : ValuationSubring K}
@@ -140,7 +140,7 @@ theorem projectiveChart_mul [DecidableEq K] {T T' : Finset K} {t t' : K} (ht : t
   apply le_antisymm
   · refine Algebra.adjoin_le ?_
     rintro _ ⟨z, hz, rfl⟩
-    obtain ⟨x, hx, x', hx', rfl⟩ := Finset.mem_mul.mp hz
+    obtain ⟨x, hx, x', hx', rfl⟩ := Finset.mem_mul.mp (Finset.mem_coe.mp hz)
     change x * x' / (t * t') ∈ _
     rw [mul_div_mul_comm]
     exact Subalgebra.mul_mem _ (Algebra.mem_sup_left (div_mem_projectiveChart hx t))
@@ -149,11 +149,11 @@ theorem projectiveChart_mul [DecidableEq K] {T T' : Finset K} {t t' : K} (ht : t
     · rintro _ ⟨x, hx, rfl⟩
       change x / t ∈ _
       rw [← mul_div_mul_right x t ht0']
-      exact div_mem_projectiveChart (Finset.mul_mem_mul hx ht') _
+      exact div_mem_projectiveChart (Finset.mul_mem_mul (Finset.mem_coe.mp hx) ht') _
     · rintro _ ⟨x', hx', rfl⟩
       change x' / t' ∈ _
       rw [← mul_div_mul_left x' t' ht0]
-      exact div_mem_projectiveChart (Finset.mul_mem_mul ht hx') _
+      exact div_mem_projectiveChart (Finset.mul_mem_mul ht (Finset.mem_coe.mp hx')) _
 
 /-- **The Segre lemma for models.** The projective closure of `Spec k[T T']` is the join of the projective closures of `Spec k[T]` and `Spec k[T']`. A product `t t'` is not zero if and only if `t` and `t'` are not zero. -/
 theorem projModel_mul [DecidableEq K] {T T' : Finset K} :
