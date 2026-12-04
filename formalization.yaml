@@ -22213,3 +22213,71 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.5.30 (Theorem 3.47.2, part 3), of the handbook, for Target T3, box B2.4. A chain with free values gives the property M and local uniformization of k(x, w)."
+    - name: Singularity.T8Nagata.valuation_mul_lt_one_of_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). If x has value less than 1 and y is in V, then x y has value less than 1.'
+    - name: Singularity.T8Nagata.ne_zero_and_inv_mem_of_not_lt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). An element of V with value not less than 1 is a unit of V.'
+    - name: Singularity.T8Nagata.not_lt_of_inv_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). A unit of V does not have value less than 1.'
+    - name: Singularity.T8Nagata.valuation_prod_lt_one
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). A product of elements of V with one factor of value less than 1 has value less than 1.'
+    - name: Singularity.T8Nagata.valuation_lt_one_of_mem_spanAt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). If the generators have value less than 1, then each element of the ideal they generate at the center has value less than 1.'
+    - name: Singularity.T8Nagata.IsInClosure
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). The center of V on a model is in the closure of the centers of the valuations with a property P: it is a specialization of the center of such a valuation.'
+    - name: Singularity.T8Nagata.IsInZeroLocus
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). The center of V on a model is in the zero locus of an ideal sheaf: on a chart in V, each generator has value less than 1.'
+    - name: Singularity.T8Nagata.isInZeroLocus_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). For an ideal sheaf, the zero locus does not depend on the chart.'
+    - name: Singularity.T8Nagata.centerSpecializes_iff_valuation
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). The center of V is a specialization of the center of mu if and only if mu contains a chart C in V and each element of C that vanishes at mu vanishes at V.'
+    - name: Singularity.T8Nagata.isInClosure_of_modelDominates
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). A domination of models maps the closure in the source into the closure in the target.'
+    - name: Singularity.T8Nagata.closureIdeal
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). The ideal of a chart C of the elements with value less than 1 at each valuation of a finite set that contains C.'
+    - name: Singularity.T8Nagata.mem_closureIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). The elements of the ideal closureIdeal.'
+    - name: Singularity.T8Nagata.mul_mem_spanAt_of_mem_span
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). An element of the ideal that a finite set of a chart generates, times an element of the local ring at the center, is in the ideal that the set generates at the center.'
+    - name: Singularity.T8Nagata.exists_ne_zero_valuation_lt_one
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). A valuation subring that is not K and contains a chart with fraction field K has a nonzero element of the chart with value less than 1.'
+    - name: Singularity.T8Nagata.exists_idealOfClosure
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). The closure of the centers of finitely many valuations that are not K is the zero locus of an ideal sheaf with generators in the charts.'
+    - name: Singularity.T8Nagata.exists_complementModel_zeroLocus
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). The complement of the zero locus of an ideal sheaf with generators in the charts is an open submodel, with the basic open sets as charts.'
+    - name: Singularity.T8Nagata.exists_not_isInClosure_blowupModel_sup
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box E9n, file L4 (Vojta, arXiv 0706.1907). Vojta, Lemma 1.1: on the blowup along a sum of ideal sheaves, each point has a neighbourhood that does not meet the inverse image of Z(I_i) minus Z(J) for some i.'
