@@ -15766,6 +15766,18 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.18, Steps 3 and 4 (Proposition 6.9.8), of the handbook. For a finitely generated intermediate field M' of Omega over k that is separable over k(u) with t, one of T'_0 and T'_0 + a^(pe) t is an element T' such that (u, T') is algebraically independent over k and M' is separable over k(u, T')."
+    - name: Singularity.T3FiniteExtensionHR.henselization_valuationSubring
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18 (Proposition 6.9.8) of the handbook, a transfer step. The henselization for the valuation of the valuation ring of w is the henselization for w."
+    - name: Singularity.T3FiniteExtensionHR.exists_pow_mul_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18, Step 3 (Proposition 6.9.8), of the handbook. If v(a) < 1 and 0 < rho, then v(a)^(pe) v(q) < rho for some e."
+    - name: Singularity.T3FiniteExtensionHR.exists_finite_extension_hr
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18 (Proposition 6.9.8) of the handbook, with the named hypothesis KnafKuhlmannTrivialBase (Theorem 7.4.14) through Lemma 7.4.17. There are T' in B with nu(T' - T) > rho, a field F' finite over F_n in h(F_n), and y in F'^m with free values, such that k(y, T') <= F' <= h(k(y, T')) = h(F_n)."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
