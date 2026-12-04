@@ -12974,6 +12974,26 @@ status:
       kind: theorem
       status: proved
       note: 'Target T5, issue #678. Box G7 in a conditional form. The weak form of the second level exchange alone gives the property M in the class where the first exchange stops. This is not a proof of box G7.'
+    - name: Singularity.T5CellOne.not_hasFiniteDistance_of_zpow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 2, box C2, Part 9, Lemma 9.2.2, part 2 of the handbook. Let V have dimension one, let t have no best approximation in E, and let each value v(t - c) with c in E be an integer power of v(b) with v(b) < 1. Then the distance of t from E is infinite.'
+    - name: Singularity.T5CellOne.not_hasFiniteDistance_of_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 2, box C2, Part 9, Lemma 9.2.2 and Theorem 9.2.4, part 1 of the handbook. For m = 1, if t is not in k(x) and k(x, t) is immediate over k(x), then the distance of t from k(x) is infinite.'
+    - name: Singularity.T5CellOne.denseSubfield_of_not_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 2, box C3, Part 9, Proposition 9.2.1, part 1 of the handbook. In the data of Part T5-R, if the distance of t1 from k(x) is infinite, then k(x, t2) is dense in F. A part of T5ExchangeOfLevels.isCompleteOverFirstLevel_of_not_hasFiniteDistance.'
+    - name: Singularity.T5CellOne.hasPropertyM_of_not_hasFiniteDistance_of_completeFirstLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 2, box C1, Part 9, Proposition 9.2.1, part 5 of the handbook. Cell 1 from Target T4 (T4Final.propertyMCompleteFirstLevel_holds) and T5ExchangeOfLevels.exchangeOfLevels_holds. The proof with no Target T4 is T5ExchangeOfLevels.hasPropertyM_of_not_hasFiniteDistance.'
+    - name: Singularity.T5CellOne.hasPropertyM_of_hasFiniteDistance_imp
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 2, box C3. The case split on the distance of t1 from k(x): in the data of Part T5-R the property M of F follows from the case of a finite distance alone, because cell 1 is proved.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved
