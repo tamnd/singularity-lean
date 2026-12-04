@@ -15214,6 +15214,38 @@ status:
       kind: theorem
       status: proved
       note: "A subfamily of a p-basis in the form IsPBasisFamily is p-independent in the form of Definition 6.2.1 of Volume 1 of the handbook."
+    - name: Singularity.T3ChartReindex.toricAlgebra_comp_equiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.27 of the handbook: the algebra k[x, z, z^-1] does not change under a reindexing of x."
+    - name: Singularity.T3ChartReindex.isToricChartData_comp_equiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.27 of the handbook: the facts of the toric chart hold for the reindexed parameters."
+    - name: Singularity.T3ChartReindex.chartRing_comp_equiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.27 of the handbook: the chart ring does not change under a reindexing of x."
+    - name: Singularity.T3ChartReindex.logModule_comp_equiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Definition 6.7.2 of the handbook: the module J_R(D) does not change under a reindexing of the parameters."
+    - name: Singularity.T3ChartReindex.chartX_reindex
+      kind: theorem
+      status: proved
+      note: "The parameters x_j of a reindexed cone basis."
+    - name: Singularity.T3ChartReindex.chartZ_reindex
+      kind: theorem
+      status: proved
+      note: "The units z_l of a reindexed cone basis."
+    - name: Singularity.T3ChartReindex.finCongrCard
+      kind: definition
+      status: proved
+      note: "The bijection Fin r to Fin m for r = m."
+    - name: Singularity.T3ChartReindex.exists_isToricChartData_fin
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.5.27 of the handbook (Proposition 3.47.5 of Chapter 3) with the parameters indexed by Fin m."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved

@@ -522,6 +522,7 @@ import Singularity.Valuation.T3NonFGChain
 import Singularity.Valuation.T3StepFieldOver
 import Singularity.Valuation.T3NonFGAbsolute
 import Singularity.Valuation.T3PBasisBridge
+import Singularity.Valuation.T3ChartReindex
 import Singularity.Valuation.T3CaseAInfinite
 import Singularity.Valuation.T3StepDerivationAlgebra
 import Singularity.Valuation.T3MinorDerivation
