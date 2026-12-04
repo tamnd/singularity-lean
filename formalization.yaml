@@ -15386,6 +15386,26 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14), the step from statement 2 to statement 1, of the handbook, after Proposition 7.4.18 with B = F. From the output of Proposition 7.4.18 as data, an analytic bound as an explicit hypothesis and the quoted perturbation of generators (Theorem 3.52.6) as a named hypothesis, HR(F) holds."
+    - name: Singularity.T3DistanceBound.coeff_aeval_shift
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 3.52 of the handbook, Hasse derivatives in several variables. The coefficient of Z^alpha in P(s + Z) is the Hasse derivative of order alpha of P at s."
+    - name: Singularity.T3DistanceBound.valuation_aeval_hasse_mul_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.10 of the handbook on the polynomials in zeta, from Lemma 3.52.9 once for each variable. If eps_j is at most v(zeta_j - a) for each a in the algebraic closure of k(zeta_l : l /= j), then v(D^alpha P(zeta)) times the product of eps_j^alpha_j is at most v(P(zeta))."
+    - name: Singularity.T3DistanceBound.IsWeighted.inv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.8, part 2, of the handbook. The inverse of a weighted power series with a nonzero constant term is weighted. Part 1 is IsWeighted.mul."
+    - name: Singularity.T3DistanceBound.isAnalyticBound_of_distance
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 3.52.10 of the handbook. If eps_j is at most v(zeta_j - a) for each a in the algebraic closure of k(zeta_l : l /= j) and v(c_i) is at most eps_i, then c is an analytic bound for zeta (IsAnalyticBound), for each valuation ring whose valuation is equivalent to v."
+    - name: Singularity.T3DistanceBound.exists_isAnalyticBound
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.2.15 (Theorem 6.8.12) with Lemma 3.52.10 of the handbook. If the closure of F has p-degree p^(m+1) and zeta is algebraically independent over k, then there are nonzero c_i that are an analytic bound for zeta (IsAnalyticBound). This is the hypothesis on c of T3PerturbStep.hrWith_of_perturbation."
     - name: Singularity.T3StepRankOne.derivation_pow_char_apply_mul
       kind: theorem
       status: proved
