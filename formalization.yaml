@@ -15846,6 +15846,42 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 5.11.7, part 2, of the handbook in the form of Remark 5.11.8, when the residue field does not grow: a henselian field whose finite extensions are algebraically maximal is defectless."
+    - name: Singularity.T3StepTransport.valuation_eq_one_iff
+      kind: theorem
+      status: proved
+      note: "An element has the value 1 for a valuation subring exactly when it and its inverse are nonzero elements of the ring."
+    - name: Singularity.T3StepTransport.hasRationalHenselianSubfield_of_algEquiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.50.7, part 3, of the handbook: HR passes along an isomorphism over k that keeps the maps to Omega and the valuation subrings."
+    - name: Singularity.T3StepTransport.isFunctionField_of_algEquiv
+      kind: theorem
+      status: proved
+      note: "A function field over k along an isomorphism over k is a function field."
+    - name: Singularity.T3StepTransport.toSubfield_closureField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.9, part 1, of the handbook: for v not trivial, the closure of E is the field of approximations of E of link L1."
+    - name: Singularity.T3StepTransport.closureField_eq_of_toSubfield_eq
+      kind: theorem
+      status: proved
+      note: "An intermediate field with the elements of the field of approximations of E is the closure of E."
+    - name: Singularity.T3StepTransport.isRationalCompleteField_of_toSubfield_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.9, part 1, of the handbook: the rationality of the closure passes to each intermediate field with the same elements."
+    - name: Singularity.T3StepTransport.stepEquiv
+      kind: definition
+      status: proved
+      note: "The isomorphism a to a over k from an intermediate field F of K/k to its image E_0 in the closure of F in G."
+    - name: Singularity.T3StepTransport.coe_stepEquiv
+      kind: theorem
+      status: proved
+      note: "The isomorphism stepEquiv is a to a in G."
+    - name: Singularity.T3StepTransport.isRationalCompleteField_closureField_of_hasRationalHenselianSubfield
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.9, part 1, of the handbook (Theorem 6.11.8, part 1, of Chapter 6), link L9: HR(F) for a function field F of transcendence degree m + 1 with K^p in F gives that the closure E' of F in G is a rational complete field of rational rank m, when E' contains G^p."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved

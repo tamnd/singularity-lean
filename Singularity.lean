@@ -530,6 +530,7 @@ import Singularity.Valuation.T3SettingRF
 import Singularity.Valuation.T3StepCompletion
 import Singularity.Valuation.T3GoodRingStepForm
 import Singularity.Valuation.DefectlessOfAlgMaxFinite
+import Singularity.Valuation.T3StepTransport
 import Singularity.Valuation.T3CaseAInfinite
 import Singularity.Valuation.T3StepDerivationAlgebra
 import Singularity.Valuation.T3MinorDerivation
