@@ -23117,3 +23117,59 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K2 (Volume 9, Proposition 3.67.3, Sections 12.1 and 12.7). KernelTwoFourProj p gives RegChow_4 for p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TameSecondLevel.sup_adjoin_eq_henselization_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H1, Volume 9, Proposition 9.6.7, part 2 of the handbook. For roots y_i^d = x_i with d > 0, N2(y) is the henselization of k(y, t1, t2).'
+    - name: Singularity.T5TameSecondLevel.sup_adjoin_eq_henselization_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H1, Volume 9, Proposition 9.6.7, part 2 of the handbook. For roots y_i^d = x_i with d > 0, N1(y) is the henselization of k(y, t1).'
+    - name: Singularity.T5TameSecondLevel.exists_valuation_eq_of_mem_henselTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H1, Volume 9, Lemma 4.5.4 of the handbook for the base N2. In the data of Part T5-R, each nonzero value of N2 is the value of a Laurent monomial in x.'
+    - name: Singularity.T5TameSecondLevel.exists_valuation_sub_algebraMap_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H1. In the data of Part T5-R, the residue field of the algebraically closed field Omega over F is k.'
+    - name: Singularity.T5TameSecondLevel.exists_valuation_eq_root_of_isImmediateOver
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H1, Volume 9, Proposition 9.6.7, part 2 of the handbook. If L is immediate over N2, then each nonzero value of L(y) is the value of a Laurent monomial in y.'
+    - name: Singularity.T5TameSecondLevel.tameBaseChange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H1, Volume 9, Lemmas 4.3.4 and 4.3.4A of the handbook at the second level. If L is immediate over N2, then L(y) is immediate over N2(y), and each defect step over L gives a defect step over L(y).'
+    - name: Singularity.T5TameSecondLevel.isGLB_first
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H1, Volume 9, Proposition 9.6.7, part 3 of the handbook. The distance of t1 from k(x) is its distance from k(y).'
+    - name: Singularity.T5TameSecondLevel.isGLB_second
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H1, Volume 9, Proposition 9.6.7, part 3 of the handbook. The distance of t2 from N1 is its distance from N1(y).'
+    - name: Singularity.T5TameSecondLevel.hasFiniteDistance_second
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H1, Volume 9, Proposition 9.6.7, part 3 of the handbook. The distance of t2 from N1(y) is finite.'
+    - name: Singularity.T5TameSecondLevel.transcendental_second
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H1, Volume 9, Proposition 9.6.7, part 2 of the handbook. The element t2 is transcendental over N1(y).'
+    - name: Singularity.T5TameSecondLevel.exists_defectStep_tower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H3, Volume 9, Proposition 4.5.14 at the second level and Proposition 9.6.7, part 1 of the handbook. For E finite, separable and immediate over N2, there is a tower of defect steps from N2(y) to E(y) with y_i^n0 = x_i and n0 prime to p.'
+    - name: Singularity.T5TameSecondLevel.TameDescentSecondLevel
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), box H2, Volume 9, Proposition 4.6.2 of the handbook at the second level. If L(y) is the henselization of k(y, s1, s2), then L is the henselization of k(x, t1 prime, t2 prime). This is a definition of a proposition, not an axiom. It is open (Remark 9.6.8 and Question 9.6.11 of the handbook).'
+    - name: Singularity.T5TameSecondLevel.HenselianRationalAfterBaseChange
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Proposition 4.5.14, step (f) at the second level. After a tame base change, L(y) is the henselization of k(y, s1, s2). This is a definition of a proposition, not an axiom. It is open (Question 9.6.11 of the handbook).'
+    - name: Singularity.T5TameSecondLevel.henselianRationalSecondLevel_of_tameDescent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box H2. TameDescentSecondLevel and HenselianRationalAfterBaseChange give Part T5-HR. This is not a proof of Part T5-HR: the two hypotheses are open.'
