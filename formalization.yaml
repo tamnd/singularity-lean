@@ -16086,6 +16086,34 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 5.11.9, part 1, the first half of its proof, with Proposition 5.11.6 and Lemma 5.11.1, part 2, of the handbook: in characteristic p > 0 and rank one, each finite extension of h_Omega(k(z)) is algebraically maximal."
+    - name: Singularity.T3MonomialBaseDefectless.exists_sub_lt_one
+      kind: theorem
+      status: proved
+      note: "The henselization h_Omega(K) has the residue field of W when the residue field of W is k."
+    - name: Singularity.T3MonomialBaseDefectless.isDefectlessIn_of_mulArchimedean
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 5.11.9, part 1, and Corollary 5.12.4, part 1, of the handbook: in characteristic p > 0 and rank one, h_Omega(k(z)) is defectless when the values of z are free. From Proposition 5.11.6 and Lemma 5.11.7, part 2, in the form of Remark 5.11.8."
+    - name: Singularity.T3MonomialBaseDefectless.isDefectlessIn_of_charZero
+      kind: theorem
+      status: proved
+      note: "In characteristic 0, the henselization h_Omega(K) is defectless when the residue field of W is k. From Lemma 5.11.7, part 2, in the form of Remark 5.11.8, and the algebraic maximality of henselian fields of residue characteristic 0."
+    - name: Singularity.T3MonomialBaseDefectless.AbhyankarDefectlessHigherRank
+      kind: definition
+      status: known
+      note: "Volume 9, Corollary 5.12.4, part 1, of the handbook for a value group that is not archimedean, and [Kuh10, Theorem 1.1] in the Abhyankar case, for Target T3, box L2. The case of AbhyankarDefectless with characteristic p > 0 and a value group of rank more than one. It is a definition, not an axiom."
+    - name: Singularity.T3MonomialBaseDefectless.abhyankarDefectless_of_mulArchimedean
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 5.12.4, part 1, of the handbook: the statement of AbhyankarDefectless for an archimedean value group."
+    - name: Singularity.T3MonomialBaseDefectless.abhyankarDefectless_of_higherRank
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 5.12.4, part 1, of the handbook: the named hypothesis T3QuotedInputs.AbhyankarDefectless from AbhyankarDefectlessHigherRank."
+    - name: Singularity.T3MonomialBaseDefectless.knafKuhlmannTrivialBase_of_higherRank
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.14 ([KK05, Theorem 3.4]) of the handbook: the quoted input T3QuotedInputs.KnafKuhlmannTrivialBase from AbhyankarDefectlessHigherRank."
     - name: Singularity.T3StepDerivationAlgebra.IsPStep
       kind: definition
       status: proved
