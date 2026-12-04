@@ -13830,6 +13830,98 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 2 of the handbook. In the data of Target T5, for s_0 in F^h with v(s_0) not 1 there is N such that each tower from s_0 that ends in F^h has less than N moves. Part 4 of Theorem 9.5.32 is not proved, and box G8 stays open.'
+    - name: Singularity.T5IsoclinicLimit.IsInfiniteIsoclinicTower
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 4 of the handbook. An infinite tower of isoclinic additive moves: for each n the step from s_n to s_(n+1) is an isoclinic additive move with A_n(s_(n+1)) = s_n.'
+    - name: Singularity.T5IsoclinicLimit.IsInfiniteIsoclinicTower.isIsoclinicTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 4 of the handbook. The first r moves of an infinite tower form a tower IsIsoclinicTower of length r.'
+    - name: Singularity.T5IsoclinicLimit.IsInfiniteIsoclinicTower.shift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 4 of the handbook. The shifted sequence n -> s_(n+m) is an infinite tower again.'
+    - name: Singularity.T5IsoclinicLimit.exists_pow_of_descent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.13.1, proof of parts 1 and 2 of the handbook, in valuation form. If P(n) gives P(n+1) and v(t_n) = v(t_(n+1))^(p^(e_n)) with e_n at least 1, then v(t_n) is a p^j-th power of a value of M for each j.'
+    - name: Singularity.T5IsoclinicLimit.eq_of_valuation_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.13.1, proof of part 2 of the handbook. If all elements of k lie in W, then two elements of k whose difference has a value less than 1 are equal.'
+    - name: Singularity.T5IsoclinicLimit.eval_additivePoly_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.13.1, proof of part 3 of the handbook. An additive polynomial with coefficients in M maps M to M.'
+    - name: Singularity.T5IsoclinicLimit.valuation_lower_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.13.1, proof of the handbook. If v(a_i) is at most b and v(z) is at most 1, then the lower terms of A(z) have a value at most b v(z).'
+    - name: Singularity.T5IsoclinicLimit.valuation_eval_sub_pow_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.13.1, proof of part 2 of the handbook. If v(a_i) is at most b and v(z) is at most 1, then v(A(z) - z^q) is at most b.'
+    - name: Singularity.T5IsoclinicLimit.valuation_eval_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.13.1, proof of part 3 of the handbook. If v(a_i) is at most b, b is at most 1 and v(z) is at most b, then v(A(z)) is at most b v(z).'
+    - name: Singularity.T5IsoclinicLimit.valuation_coeff_le_of_slope_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, the remark after Theorem 9.5.32 of the handbook. If the slope is at most b and b is at most 1, then each coefficient a_i with i < e has a value at most b, by Lemma 9.5.31, part 1.'
+    - name: Singularity.T5IsoclinicLimit.t₁_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.1.1 of the handbook. The element t_1 lies in the henselization F^h of F.'
+    - name: Singularity.T5IsoclinicLimit.t₂_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Definition 9.1.1 of the handbook. The element t_2 lies in the henselization F^h of F.'
+    - name: Singularity.T5IsoclinicLimit.IsInfiniteIsoclinicTower.valuation_zero_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 4 of the handbook. In the data of Target T5, an infinite tower of isoclinic additive moves in F^h has v(s_0) = 1, by T5Data.exists_length_bound.'
+    - name: Singularity.T5IsoclinicLimit.IsInfiniteIsoclinicTower.valuation_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, parts 3 and 4 of the handbook. In the data of Target T5, an infinite tower of isoclinic additive moves in F^h has v(s_n) = 1 for each n.'
+    - name: Singularity.T5IsoclinicLimit.IsInfiniteIsoclinicTower.exists_residue
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.13.1, part 2 of the handbook, in valuation form. In the data of Target T5, for an infinite tower in F^h with coefficients of value at most b < 1, there are alpha_n in k with v(s_n - alpha_n) at most b.'
+    - name: Singularity.T5IsoclinicLimit.IsInfiniteIsoclinicTower.exists_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.13.1, proof of part 3 of the handbook, in valuation form. In the data of Target T5, for an infinite tower in F^h with coefficients in K_0 of value at most b < 1, for each j there are y_n in K_0 with v(s_n - y_n) at most b^(j+1).'
+    - name: Singularity.T5IsoclinicLimit.IsInfiniteIsoclinicTower.not_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 4 of the handbook. In the data of Target T5, for an infinite tower in F^h with coefficients in K_0 of value at most b < 1, the distance of s_0 from K_0 is not finite. Box G8 and Target T5 stay open.'
+    - name: Singularity.T5IsoclinicLimit.IsInfiniteIsoclinicTower.not_hasFiniteDistance_of_slope_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 4, and the remark after it of the handbook. The same as not_hasFiniteDistance, with slopes at most b < 1 in place of the bound on the coefficients.'
+    - name: Singularity.T5IsoclinicLimit.IsInfiniteIsoclinicTower.ne_sub_of_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.33, part 2 of the handbook, side-wise form. If t has a finite distance from a field M that contains K_0 and c is in K_0, then no infinite tower as in Theorem 9.5.32, part 4, starts at t - c.'
+    - name: Singularity.T5IsoclinicLimit.IsInfiniteIsoclinicTower.ne_sub_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.33, part 2 of the handbook, side 1. If t_1 has a finite distance from K_0 and c_1 is in K_0, then no infinite tower with coefficients in K_0 and slopes at most b < 1 starts at t_1 - c_1. The reduction from the states of Lemma 9.7.3 is not in Lean.'
+    - name: Singularity.T5IsoclinicLimit.IsInfiniteIsoclinicTower.ne_sub_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.33, part 2 of the handbook, side 2. If t_2 has a finite distance from E and c_2 is in K_0, then no infinite tower with coefficients in K_0 and slopes at most b < 1 starts at t_2 - c_2. The reduction from the states of Lemma 9.7.3 is not in Lean.'
+    - name: Singularity.T5IsoclinicLimit.exists_length_bound_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.33, part 1 of the handbook, side 1. In the data of Target T5, if c_1 is in K_0 and v(t_1 - c_1) is not 1, then there is N such that each tower from t_1 - c_1 that ends in F^h has less than N moves.'
+    - name: Singularity.T5IsoclinicLimit.exists_length_bound_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.33, part 1 of the handbook, side 2. In the data of Target T5, if c_2 is in K_0 and v(t_2 - c_2) is not 1, then there is N such that each tower from t_2 - c_2 that ends in F^h has less than N moves.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved
