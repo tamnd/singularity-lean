@@ -23,7 +23,7 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 * `isAnalyticRegime_of_pow_mem`: if `[G : G^p] = p^{m+1}` and `G^p ⊆ E`, then `[E : E^p] = p^{m+1}` (Lemma 6.2.1).
 * `isT2Setting_of_dense`: a dense subfield of transcendence degree `m + 1` of a field with the values of the Setting is in the setting `IsT2Setting` (Lemma 7.4.1, parts 1 and 2).
 * `hasRationalHenselianSubfield_iff_of_dense`: Theorem 7.4.9, part 1, for a dense subfield `E` of a complete field `F`. HR(`E`) holds if and only if `F` is a rational complete field of rational rank `m`.
-* `hasRationalHenselianSubfield_iff_closureField`: the same for `E_0 ⊆ E'` with `G^p ⊆ E_0` in a rational complete field `G`. This is the form that link L9 uses.
+* `hasRationalHenselianSubfield_iff_closureField`: the same for `E_0 ⊆ E'` with `G^p ⊆ E'` in a rational complete field `G`. This is the form that link L9 uses.
 
 ## The proof
 
@@ -188,10 +188,10 @@ universe u
 variable {p m : ℕ} [hp : Fact p.Prime] {k G Ω : Type u} [Field k] [IsAlgClosed k] [CharP k p]
   [Field G] [Algebra k G] [CharP G p] {v : Valuation G ℝ≥0} {E₀ : IntermediateField k G}
 
-/-- **Theorem 7.4.9, part 1, for `E_0` and its closure** (link L9 of the note A11). Let `G` be a complete rational complete field of rational rank `m` with `[G : G^p] = p^{m+1}`, and let `E_0` be an intermediate field with `G^p ⊆ E_0`. Let `E'` be the closure of `E_0`, and let `E_0` (as a subfield of `E'`) be a function field of transcendence degree `m + 1` over `k`, with a valuation subring `V` equivalent to the restriction of `v`. Then HR(`E_0`) holds if and only if `E'` is a rational complete field of rational rank `m`. -/
+/-- **Theorem 7.4.9, part 1, for `E_0` and its closure** (link L9 of the note A11). Let `G` be a complete rational complete field of rational rank `m` with `[G : G^p] = p^{m+1}`, let `E_0` be an intermediate field, and let the closure `E'` of `E_0` contain `G^p`. The field `E_0` itself need not contain `G^p`. Let `E_0` (as a subfield of `E'`) be a function field of transcendence degree `m + 1` over `k`, with a valuation subring `V` equivalent to the restriction of `v`. Then HR(`E_0`) holds if and only if `E'` is a rational complete field of rational rank `m`. -/
 theorem hasRationalHenselianSubfield_iff_closureField
     (hG : IsRationalCompleteField k v m) (hcomp : IsSequentiallyComplete v)
-    (hdeg : IsAnalyticRegime G p m) (hE : ∀ x : G, x ^ p ∈ E₀)
+    (hdeg : IsAnalyticRegime G p m) (hE : ∀ x : G, x ^ p ∈ closureField v E₀)
     {V : ValuationSubring (IntermediateField.restrict (le_closureField (v := v) E₀))}
     [Algebra k V] [IsScalarTower k V (IntermediateField.restrict (le_closureField (v := v) E₀))]
     (hV : ((v.comap (algebraMap (closureField v E₀) G)).comap
@@ -208,12 +208,11 @@ theorem hasRationalHenselianSubfield_iff_closureField
     HasRationalHenselianSubfield m k (IntermediateField.restrict (le_closureField (v := v) E₀))
         V W ↔
       IsRationalCompleteField k (v.comap (algebraMap (closureField v E₀) G)) m := by
-  have hE' : ∀ x : G, x ^ p ∈ closureField v E₀ := fun x => le_closureField E₀ (hE x)
   exact hasRationalHenselianSubfield_iff_of_dense
     (hasRationalValues_of_pow_mem hp.out.ne_zero (hasRationalValues_of_isRationalCompleteField hG)
-      hE')
+      hE)
     (denseSubfield_closureField E₀) hV hfun htr hW (isSequentiallyComplete_closureField hcomp E₀)
-    (isAnalyticRegime_of_pow_mem hdeg hE')
+    (isAnalyticRegime_of_pow_mem hdeg hE)
 
 end Step
 
