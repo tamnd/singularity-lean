@@ -353,16 +353,14 @@ theorem hasRationalHenselianSubfield_of_not_isAnalyticCompletion
   have hm : IsAnalyticRegime K p r := T3RationalDense.finrank_pthPowers (k := k) hD.trdeg
   -- Step 2: the field `Ω'`.
   have : IsAlgClosed (UniformSpace.Completion Ω) := hF6 Ω inferInstance
-  letI : Algebra K (UniformSpace.Completion Ω) :=
-    ((UniformSpace.Completion.coeRingHom : Ω →+* UniformSpace.Completion Ω).comp
-      (algebraMap K Ω)).toAlgebra
-  letI : Algebra k (UniformSpace.Completion Ω) :=
-    ((UniformSpace.Completion.coeRingHom : Ω →+* UniformSpace.Completion Ω).comp
-      (algebraMap k Ω)).toAlgebra
-  have : IsScalarTower k K (UniformSpace.Completion Ω) := IsScalarTower.of_algebraMap_eq fun c => by
-    change ((algebraMap k Ω c : Ω) : UniformSpace.Completion Ω) =
-      ((algebraMap K Ω (algebraMap k K c) : Ω) : UniformSpace.Completion Ω)
-    rw [← IsScalarTower.algebraMap_apply]
+  have : UniformContinuousConstSMul K Ω := ⟨fun c => by
+    simpa only [Algebra.smul_def, smul_eq_mul] using
+      (uniformContinuous_const_smul (algebraMap K Ω c) : UniformContinuous fun y : Ω =>
+        algebraMap K Ω c • y)⟩
+  have : UniformContinuousConstSMul k Ω := ⟨fun c => by
+    simpa only [Algebra.smul_def, smul_eq_mul] using
+      (uniformContinuous_const_smul (algebraMap k Ω c) : UniformContinuous fun y : Ω =>
+        algebraMap k Ω c • y)⟩
   have hv : ∀ y : K, Valued.v (algebraMap K (UniformSpace.Completion Ω) y) = Valued.v y :=
     fun y => Valued.valuedCompletion_apply (algebraMap K Ω y)
   have hres : ResidueSurjective wΩ ((algebraMap K Ω).comp (algebraMap k K)) :=
@@ -470,7 +468,7 @@ end HR
 
 /-- **The named statement `HRSmall` from (F6)** (Volume 9, Theorem 7.3.12 of the handbook, which is Theorem 6.8.3, with Lemma 7.2.3). Fact (F6) of Section 7.2, in the form `CompletionIsAlgClosed`, gives `Singularity.T3Assembly.HRSmall p r` for each `p` and `r`. The wild condition gives that `p` is a prime (`Singularity.T3Assembly.prime_of_wild`), and `hasRationalHenselianSubfield_of_not_isAnalyticCompletion` gives HR(`K`). -/
 theorem hrSmall {p r : ℕ} (hF6 : CompletionIsAlgClosed.{u}) : HRSmall.{u} p r := by
-  intro k K Ω _ _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS hwild hnot
+  intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS hwild hnot
   have : Fact p.Prime := ⟨prime_of_wild k V hS.data.rationalRank_eq hwild⟩
   exact hasRationalHenselianSubfield_of_not_isAnalyticCompletion hF6 hS hnot
 
