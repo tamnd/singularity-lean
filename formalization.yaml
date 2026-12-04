@@ -25625,6 +25625,66 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, second research note on Question 9.6.11 of Volume 9 of the handbook, Lemma P2.10. Condition (a) along a chain of steps of degree p gives generators L_i = h(E0(s1, s2)) for each field of the chain.'
+    - name: Singularity.T5FrameSuprema.IsFrame
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. A frame (B, L, W) with lambda = dist(W, B) (Section 9.26 of the handbook): W is a t-element over B (Definition 9.26.2), with the density of Lemma 4.5.8 (Lemma 9.26.10, part 1) and the distance formula of Proposition 9.26.6 as fields.'
+    - name: Singularity.T5FrameSuprema.frameSupSet
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. The values nu(e - b) with e in the Artin-Schreier class [g] = g + P(L) and b in B. The frame supremum D_B(g) is its least upper bound.'
+    - name: Singularity.T5FrameSuprema.valSet_eq_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Lemma P4.14a, Lemma 3.60.11 of the handbook in a frame. If eta is algebraic over B and dist(eta, B) is finite, then eta is not in L and the values nu(eta - c) with c in L are the values nu(eta - b) with b in B.'
+    - name: Singularity.T5FrameSuprema.val_sub_lt_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Lemma P4.14a. If moreover dist(eta, B) is not attained in B, then nu(eta - c) < dist(eta, B) for each c in L.'
+    - name: Singularity.T5FrameSuprema.isLUB_frameSup_of_isFrame
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Proposition P4.2, part 3, in a frame. If (B, L, V) is a frame with lambda' < 0, then the frame supremum of [V] is lambda', and it is attained.'
+    - name: Singularity.T5FrameSuprema.frameSup_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Theorem P4.14, part 1. If kappa = nu(eta + v) + lambda < tau = p(delta + lambda) < 0, then the frame supremum of [A0 + v W + eta^p W^p] is kappa, it is attained, and the class contains F_b(W) with M(F_b) = {1}.'
+    - name: Singularity.T5FrameSuprema.frameSup_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Theorem P4.14, part 2. If tau <= kappa and delta = dist(eta, B) is not attained, then dist(e, B) < tau for each e in the class, the frame supremum is tau, it is not attained, and no element of the class gives a frame.'
+    - name: Singularity.T5FrameSuprema.frameSup_eq_min
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Theorem P4.14. The frame supremum is min(kappa, tau), and it is attained if and only if kappa < tau.'
+    - name: Singularity.T5FrameSuprema.not_isAttained_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Remark 1 after Theorem P4.14, with the hypotheses that the referee adds. The frame supremum is not attained if and only if p delta + (p - 1) lambda <= nu(eta + v).'
+    - name: Singularity.T5FrameSuprema.isExchangedGenWith_iff_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Corollary P4.18, the decision test. Condition (b) of Theorem 9.28.27 of the handbook holds with the partner z if and only if kappa < tau. Lemma 9.26.10, part 2, and Lemma P4.1, part 2, are named hypotheses.'
+    - name: Singularity.T5FrameSuprema.isExchangedGenWith_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Corollary P4.18, the last sentence. If eta is in B and v + eta is not 0, then (b) of Theorem 9.28.27 of the handbook holds with the partner z.'
+    - name: Singularity.T5FrameSuprema.untwisted_iff_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Proposition P4.19, (a) if and only if (c), Lemma 3.60.25 of the handbook in any frame, for a = A + C s + B s^p not in L^p with C not 0 (the repair of the referee). Proposition P4.11, parts 1 and 3, are named hypotheses.'
+    - name: Singularity.T5FrameSuprema.dominant_iff_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Proposition P4.19, (b) if and only if (c): M(F + G^p) = {1} for some G in B[X] if and only if nu(v) + lambda < p(delta + lambda).'
+    - name: Singularity.T5FrameSuprema.artinSchreier_ne_of_not_isNsmulValue
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Lemma P4.15, part 1, the valuation part: an element z with nu(z) < 0 and nu(z) not in p nu(H) is not in P(H). The existence part, part 2 (a) and the defect conclusions are not formalized.'
+    - name: Singularity.T5FrameSuprema.valuation_sub_eq_min
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fourth research note on the dominant index question, with the repairs of its referee report. Lemma P4.15, part 2 (b), the distance formula nu(x - zeta) = min(nu(x), nu(zeta)) for x in H, when p nu(zeta) = nu(z) is not in p nu(H).'
     - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
       kind: theorem
       status: proved
