@@ -18678,6 +18678,86 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.13.35 of the handbook. With the hypotheses of exists_kummer_generator and Step 4 (Theorem 7.4.41, box K2) as the hypothesis hdesc, K is the closure of k(T) for some T in K."
+    - name: Singularity.T3TypeFourSplit.KummerRegularStatement
+      kind: statement
+      status: known
+      note: "Volume 9, Lemma 7.13.33, part 1, of the handbook, with Lemma 7.4.39. For a base k and a closed field K of type 4 over k with k algebraically closed in K, each Kummer field M over k is algebraically closed in K sup M. The hypothesis hreg of exists_generator. It is a definition, not an axiom."
+    - name: Singularity.T3TypeFourSplit.TypeFourGeneratorStatement
+      kind: statement
+      status: known
+      note: "Volume 9, Theorem 7.13.29 of the handbook, Theorem A of the route C report, [Tem3, Theorem 6.3.1(i)] in the type 4 case. Over a closed, perfect and tame-closed field k', a field L of type 4 that is split over k' is the closure of k'(t) for some t in L. The hypothesis hA of exists_generator. It is a definition, not an axiom."
+    - name: Singularity.T3TypeFourSplit.TameClosedStatement
+      kind: statement
+      status: known
+      note: "Volume 9, Lemma 7.13.32, part 1, of the handbook. The closure k_m of the tame closure of a base k is tame-closed. The hypothesis htame of exists_generator. It is a definition, not an axiom."
+    - name: Singularity.T3TypeFourSplit.TameTypeFourStatement
+      kind: statement
+      status: known
+      note: "Volume 9, Lemma 7.13.33, part 3, of the handbook. K_m is one-dimensional of type 4 over k_m. The hypothesis htype of exists_generator. It is a definition, not an axiom."
+    - name: Singularity.T3TypeFourSplit.TameKummerDescentStatement
+      kind: statement
+      status: known
+      note: "Volume 9, Theorem 7.4.41, part 1, of the handbook, in the Kummer case (Step 4 of Theorem 7.13.35). If K sup M is the closure of M(Y) for a Kummer field M over k, then K is the closure of k(T) for some T in K. The hypothesis hdesc of exists_generator. It is a definition, not an axiom."
+    - name: Singularity.T3TypeFourSplit.TypeFourSplitStatement
+      kind: statement
+      status: known
+      note: "Volume 9, Theorem 7.13.36 of the handbook, Theorem C of the route C report, for a complete valued field Omega with values in the nonnegative reals. It is a definition, not an axiom."
+    - name: Singularity.T3TypeFourSplit.perfectField_of_forall
+      kind: theorem
+      status: proved
+      note: "A subfield k with a p-th root in k of each element of k is a perfect field."
+    - name: Singularity.T3TypeFourSplit.isLimit_algClosure_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36, Step 2, of the handbook. An element that is algebraic over the closure of K meet k^a is a limit of elements of k^a (Krasner)."
+    - name: Singularity.T3TypeFourSplit.exists_pow_eq_of_mem_limitField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36, Step 2, of the handbook. If k is perfect, then the closure of K meet k^a is perfect."
+    - name: Singularity.T3TypeFourSplit.residueAlgClosed_limitField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36, Step 2, of the handbook. If the residue field of k is algebraically closed, then so is the residue field of the closure L of K meet k^a."
+    - name: Singularity.T3TypeFourSplit.isOneDimTypeFour_limitField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36, Step 2, of the handbook. If K is one-dimensional of type 4 over k, then K is one-dimensional of type 4 over the closure of K meet k^a."
+    - name: Singularity.T3TypeFourSplit.exists_finset_of_mem_closure
+      kind: theorem
+      status: proved
+      note: "An element of the field that a set s generates is in the field that a finite part of s generates."
+    - name: Singularity.T3TypeFourSplit.finiteDimensional_of_coord
+      kind: theorem
+      status: proved
+      note: "Volume 9, Definition 7.13.2 of the handbook. A closed field K of type 4 over k has a finite degree over the closure of k(z) for its coordinate z."
+    - name: Singularity.T3TypeFourSplit.exists_finset_of_subset_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36, Step 3, of the handbook, the stabilisation of the degrees, with Lemmas 7.13.27 and 7.13.28 and without [Tem3, Corollary 6.3.4]. If K is the closure of A(T) with A <= K, then K is the closure of k(B)(T) for a finite set B in A."
+    - name: Singularity.T3TypeFourSplit.typeFourSplitStatement_of_parts
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36 of the handbook, Theorem C of the route C report, from the five named hypotheses hreg, hA, htame, htype and hdesc of exists_generator."
+    - name: Singularity.T3TypeFourSplit.mulArchimedean_of_ringKrullDim_eq_one
+      kind: theorem
+      status: proved
+      note: "A valuation ring of Krull dimension 1 has an archimedean value group."
+    - name: Singularity.T3TypeFourSplit.exists_valuation_le_iff
+      kind: theorem
+      status: proved
+      note: "A valuation ring W of Krull dimension 1 is the valuation ring of a valuation with values in the nonnegative reals with the order of the valuation of W."
+    - name: Singularity.T3TypeFourSplit.temkinTypeFourSplit_of_typeFourSplit
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36, Step 4, of the handbook. TemkinTypeFourSplit p from Theorem C for complete valued fields with values in the nonnegative reals."
+    - name: Singularity.T3TypeFourSplit.temkinTypeFourSplit_of_parts
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36 of the handbook, [Tem13, Theorem 3.2.3] with an algebraically closed residue field. TemkinTypeFourSplit p from the five named hypotheses hreg (Lemma 7.13.33, part 1), hA (Theorem 7.13.29), htame (Lemma 7.13.32, part 1), htype (Lemma 7.13.33, part 3) and hdesc (Theorem 7.4.41, part 1)."
+    - name: Singularity.T3TypeFourSplit.temkinSplitDiscOver_of_parts
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, and Theorem 7.13.36 of the handbook. TemkinSplitDiscOver p from the five named hypotheses hreg, hA, htame, htype and hdesc, with temkinSplitDiscOver_of_typeFour."
     - name: Singularity.T3TameClosedField.isAlgApprox_of_le
       kind: theorem
       status: proved
