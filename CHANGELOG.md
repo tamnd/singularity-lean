@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.13 - 2026-12-06
+
+This release adds the Stage β algebra of case (R) of the kernel K1 for Target T8 (handbook Section 12.25): the factorization of F in the second toric structure for every p ≥ 6, the non-degeneracy identity on the degenerate face, and the facts that 6 and 12 are units in characteristic p ≥ 5. It also adds the T5 modules on exchange forms, kind one and the Krasner class.
+
 ### Added
 
 - Add `Singularity/Valuation/T8KernelOneStageBeta.lean` for Target T8 (milestone S16, issue #686), case (R) of the kernel K1, Stage β of the toric principalization of Section 16.6 of the research note on small `b` for Core R, for every `p ≥ 6` as in Section 6.2 of the bypass note. `full_stageBeta` proves the factorization `F_R = b_0^6 u^12 h_R0^(p)` of Lemma 16.10 after the substitution `y = u^2 b_0`, `w = u^3 b_0^2`, `z = t u^2 b_0`. `X_mul_pderiv_face_eq` is the Euler identity of Lemma 16.11: in characteristic `p`, `u ∂_u f = 12 β^2 - 12 f` on the face of the groups `β^2` and `u^{2p-12} t^p (1 + β)^{p-6}`, and `pderiv_u_face_ne_zero` concludes that this face has no singular zero on the torus. `pderiv_w_face_zw`, `pderiv_y_face_zy`, `pderiv_w_caseRBase` and `pderiv_y_caseRBase` are the partial derivatives of Lemma 16.8, and `isUnit_six` and `isUnit_twelve` show that `6` and `12` are units in characteristic `p ≥ 5`.
