@@ -30777,6 +30777,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. The fields k(x, v0)(u - v0) and k(x, u)(v0) of Omega are equal.'
+    - name: Singularity.T5CellThree.closure_or_isDescentDatum_of_isExchangePair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. Volume 9, Proposition 9.46.1, part 2, of the handbook. In the data of Part T5-R with a finite distance of t1, an exchange pair gives the closure form (C) or a datum of Theorem 9.4.6.'
     - name: Singularity.T5CellThree.weakSecondLevelExchange_of_secondLevelExchange
       kind: theorem
       status: proved
@@ -30785,6 +30789,162 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. WSLE gives PropertyMSecondLevelAlgebraic p, with Target T4 in the closure form and Theorem 9.4.6. This is not a proof of the case of algebraic type: WSLE is not proved.'
+    - name: Singularity.T5ClassO.IsInClosure
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Definition 9.8.1 and Lemma 9.8.2, part 3. The field F lies in the closure cl(B): each element of F has an infinite distance from the algebraic closure of B.'
+    - name: Singularity.T5ClassO.IsBiClosed
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Bi-closed data: F lies in cl(t1) and in cl(t2).'
+    - name: Singularity.T5ClassO.HasTauOne
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Definition 9.8.1 in the form of Lemma 9.8.5 and Proposition 9.8.6. tau(F) = 1: F lies in cl(t1) or in cl(t2). Its negation is tau(F) = 2.'
+    - name: Singularity.T5ClassO.IsClassO
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Definition 9.10.15. The class (O): F lies in cell 4, the closure form (C) fails for each t, and F has no datum of Theorem 9.4.6.'
+    - name: Singularity.T5ClassO.IsClassOTwo
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. The class (O2): the fields of (O) with tau(F) = 2.'
+    - name: Singularity.T5ClassO.IsClassOOneBi
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. The class (O1-bi): the fields of (O) with bi-closed data.'
+    - name: Singularity.T5ClassO.IsBiClosed.hasTauOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Bi-closed data have tau(F) = 1.'
+    - name: Singularity.T5ClassO.ClassOEmpty
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. The class (O) is empty. This is a definition of a proposition, not an axiom. It is open. It is equivalent to WSLE.'
+    - name: Singularity.T5ClassO.PropertyMClassO
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. M holds on each field of (O). This is a definition of a proposition, not an axiom. It is open. It is equivalent to cell 4 of the case of algebraic type.'
+    - name: Singularity.T5ClassO.ClassOTwoEmpty
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Question 9.11.18. The class (O2) is empty. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5ClassO.ClassONOne
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. The statement (N1): the data of each field of (O) with tau(F) = 1 are bi-closed. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5ClassO.ClassONTwo
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. The statement (N2): M holds on each field of (O1-bi). This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5ClassO.closure_or_isDescentDatum_of_isGoodOver
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Proposition 9.46.1, part 1 (Step A), for w in F. A good element y over k(x, w) with F in h(k(x, w)(y)) gives the closure form (C) or a datum of Theorem 9.4.6.'
+    - name: Singularity.T5ClassO.not_isExchangePair_of_isClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Proposition 9.46.1, part 3. No field of (O) has an exchange pair.'
+    - name: Singularity.T5ClassO.closure_or_isDescentDatum_of_not_isClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Definition 9.10.15. A field of cell 4 outside (O) has the closure form (C) or a datum of Theorem 9.4.6.'
+    - name: Singularity.T5ClassO.closure_or_isDescentDatum_of_not_isClassO'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Corollary 9.46.2, part 2. WSLE holds at each field of the data with a finite distance of t1 and t2 of algebraic type outside (O), also in cell 3.'
+    - name: Singularity.T5ClassO.hasPropertyM_of_closure_or_isDescentDatum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Theorem 9.10.16, part 1. The closure form (C) or a datum of Theorem 9.4.6 gives M(F).'
+    - name: Singularity.T5ClassO.hasPropertyM_of_not_isClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Theorem 9.10.16, part 1. A field of cell 4 outside (O) has M.'
+    - name: Singularity.T5ClassO.isClassO_of_not_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Corollary 9.46.4, part 1. A field of cell 4 without M lies in (O).'
+    - name: Singularity.T5ClassO.hasFiniteDistance_algebraicClosure_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. The distance from the algebraic closure of B in Omega is the distance from B^ac.'
+    - name: Singularity.T5ClassO.isInClosure_of_not_hasFiniteAlgebraicDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Lemma 9.11.8. If F lies in h(B(eta)) and eta has an infinite distance from B^ac, then F lies in cl(B).'
+    - name: Singularity.T5ClassO.fieldRange_eq_baseIn_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. If F = k(x, s, eta), then the image of F is k(x, s)(eta).'
+    - name: Singularity.T5ClassO.isDescentDatum_of_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. If M(F) holds, F = k(x, s, eta) and eta has a finite distance from k(x, s)^ac, then (k(x, s), eta) is a datum of Theorem 9.4.6.'
+    - name: Singularity.T5ClassO.isInClosure_of_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Corollary 9.46.3, one side, through Corollary 9.11.9, part 1. If F has no datum of Theorem 9.4.6, M(F) holds and F = k(x, s, eta), then F lies in cl(s).'
+    - name: Singularity.T5ClassO.isBiClosed_of_isClassO_of_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Corollary 9.46.3. A field of (O) with M has bi-closed data.'
+    - name: Singularity.T5ClassO.not_isClassOTwo_of_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Corollary 9.46.3 and Remark 9.19.1. A field with M is not in (O2).'
+    - name: Singularity.T5ClassO.not_hasPropertyM_of_isClassO_of_not_isBiClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Corollary 9.46.4, part 2. M fails on each field of (O) whose data are not bi-closed.'
+    - name: Singularity.T5ClassO.not_isClassO_iff_hasPropertyM_of_not_hasTauOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Corollary 9.46.2, part 3. In cell 4 with tau(F) = 2, F is not in (O) if and only if M(F) holds.'
+    - name: Singularity.T5ClassO.not_isClassO_iff_closure_or_isDescentDatum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Corollary 9.46.2, part 3. In cell 4, F is not in (O) if and only if WSLE holds at F.'
+    - name: Singularity.T5ClassO.classOEmpty_of_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Corollary 9.46.2, part 1. SLE gives that (O) is empty. This is not a proof that (O) is empty: SLE is not proved.'
+    - name: Singularity.T5ClassO.classOEmpty_iff_weakSecondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Corollary 9.46.2, part 2. The class (O) is empty if and only if WSLE holds.'
+    - name: Singularity.T5ClassO.propertyMSecondLevelAlgebraicCellFour_iff_propertyMClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Theorem 9.46.5, part 1. Cell 4 of the case of algebraic type holds if and only if M holds on (O).'
+    - name: Singularity.T5ClassO.propertyMSecondLevelAlgebraic_iff_propertyMClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Theorem 9.46.5, part 1. The case of algebraic type holds if and only if M holds on (O).'
+    - name: Singularity.T5ClassO.propertyMSecondLevel_iff_propertyMClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Theorem 9.46.5, part 1. Part T5-R holds if and only if M holds on (O).'
+    - name: Singularity.T5ClassO.propertyMClassO_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Theorem 9.46.5, part 2. M holds on (O) if and only if (O2) is empty, (N1) holds and (N2) holds.'
+    - name: Singularity.T5ClassO.propertyMSecondLevelAlgebraicCellFour_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Theorem 9.46.5. Cell 4 of the case of algebraic type holds if and only if (O2) is empty, (N1) holds and (N2) holds.'
+    - name: Singularity.T5ClassO.propertyMSecondLevel_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Theorem 9.46.5. Part T5-R holds if and only if (O2) is empty, (N1) holds and (N2) holds.'
+    - name: Singularity.T5ClassO.propertyMClassO_of_classOEmpty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Theorem 9.46.5, part 3. If (O) is empty, then M holds on (O).'
+    - name: Singularity.T5ClassO.isClassOOneBi_of_propertyMSecondLevelAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Theorem 9.46.5, part 3. If the case of algebraic type holds, then each field of (O) lies in (O1-bi) and has M.'
     - name: Singularity.T8ProjectiveModels.normalizationChart_mono
       kind: theorem
       status: proved
