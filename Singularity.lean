@@ -881,6 +881,10 @@ import Singularity.Valuation.T8KernelOneCore
 import Singularity.Valuation.T8KernelOneCrit
 import Singularity.Valuation.T8KernelOneCaseS
 import Singularity.Valuation.T8KernelOneCaseR
+import Singularity.Valuation.T8KernelOneRatio
+import Singularity.Valuation.T8KernelOneLevels
+import Singularity.Valuation.T8KernelOneCharts
+import Singularity.Valuation.T8KernelOneTwoSided
 import Singularity.Valuation.T8FiniteFundamental
 import Singularity.Valuation.T8LUReg
 import Singularity.Valuation.T8Uniformity
