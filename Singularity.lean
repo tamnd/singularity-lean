@@ -926,6 +926,7 @@ import Singularity.Valuation.T0GroundRoutes
 import Singularity.Valuation.T0InseparableDescent
 import Singularity.Valuation.T0GaloisDescent
 import Singularity.Valuation.T0TestValuations
+import Singularity.Valuation.T0HenselDescent
 import Singularity.Valuation.T6Proof
 import Singularity.Valuation.T6DefectOneCell
 import Singularity.Valuation.T7Tower

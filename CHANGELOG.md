@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T0HenselDescent.lean` for Target T0 (milestone S17, issue #702). It proves the commutative algebra of Volume 9, Sections 14.15 and 14.17 of the handbook, in an abstract form. `T0HenselDescent.map_comap_eq_of_finite` proves steps 1 and 2 of the proof of Theorem 14.15.6 (Nakayama's lemma), and `tensorProduct_lift_injective` proves the injectivity in step 4 (flat base change). `isRegularLocalRing_iff_of_flat` proves the last claim of Lemma 14.15.2, part 2, for a flat local homomorphism with $\mathfrak m_S R' = \mathfrak m_{R'}$. `not_le_of_radical_eq` and `exists_mem_forall_not_mem` prove Corollary 14.15.7 for an integral extension, and part 1 also avoids the zero ideal, because the handbook does not show that its element is not zero. `le_valuation_sub_of_algEquiv`, `orderTop_twist_sub_le` and `orderTop_twist_pow_sub_le` prove the steps of Lemma 14.17.7, and `one_sub_inv_pow_ne_rat` and `one_sub_inv_pow_ne_real` prove Lemma 14.17.8, part 2. The henselization, the condition (Iso) of Definition 14.15.8 and the Kummer tower are not in Lean. Kernel K3 stays open, and Target T0 is not proved.
+
 ## 0.10.15 - 2026-12-06
 
 This release adds four T5 modules: M along value-transcendental adjunctions (handbook Section 9.84), the exchange field in cell 4 (Section 9.79), purely inseparable approximation (Section 9.80) and the first coordinate on tau = 1 (Section 9.81). At the field F_ex of Theorem 9.71.8, the instance of (TERM) on the class (O) with tau = 1 is now proved equivalent to M(F_ex).
