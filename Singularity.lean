@@ -824,6 +824,8 @@ import Singularity.Valuation.T5StepCriterion
 import Singularity.Valuation.T5SeparableCellTwo
 import Singularity.Valuation.T5MAscent
 import Singularity.Valuation.T5ExchangeCellFour
+import Singularity.Valuation.T5PurelyInseparableApproximation
+import Singularity.Valuation.T5FirstCoordinate
 import Singularity.Valuation.T8Statements
 import Singularity.Valuation.T8Models
 import Singularity.Valuation.T6Statements
