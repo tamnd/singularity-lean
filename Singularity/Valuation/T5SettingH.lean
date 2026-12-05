@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T5FrameClassification
 import Singularity.Valuation.T5RegimeANonempty
+import Singularity.Valuation.T5HenselInClosure
 
 /-!
 # Setting H: the parity split and the odd weight lower bound
@@ -25,14 +26,14 @@ This file is part of the Lean plan of Target T5 (milestone S13, issue #678), Lev
 
 * The exponents are real numbers, and `Γ` is an additive subgroup of `ℝ`. The Hahn field `H = k((x^Γ))` is the subfield `HD k Γ` of `HahnSeries ℝ k`, and `K₀ = k(x^g : g ∈ Γ)` is `KD k Γ`, as in `Singularity.T5TestTwoHahn`. The field `k` is algebraically closed of characteristic `p`. The handbook only needs `k` perfect.
 * Setting H is modelled by the embedding `emb` into the algebraically closed field `Ω` of Section 9.35, with `ν(emb y) = orderTop(y)`. The fields `N₁`, `B₂` and `N₂` are abstract subfields of `Ω` with `K₀ ≤ N₁, B₂ ≤ H`.
-* The coefficients lie in a subfield `C` of the Hahn field with each element in the closure of `K₀`. For `C = h(K₀)` this is Lemma 9.35.19, part 1, the inclusion `h(K₀) ⊆ K̂₀`. In Lean it comes from `HenselizationInClosure k` (Lemma 3.57.1, part 1), which is an open statement of `Singularity.T5RegimeANonempty`. The theorems for `h(K₀)` take it as a hypothesis.
+* The coefficients lie in a subfield `C` of the Hahn field with each element in the closure of `K₀`. For `C = h(K₀)` this is Lemma 9.35.19, part 1, the inclusion `h(K₀) ⊆ K̂₀`. In Lean it comes from Lemma 3.57.1, part 1 (`Singularity.T5HenselInClosure.henselizationInClosure`).
 * The distance `lam₁ = dist(t₁, h(K₀))` enters as the hypothesis `hlam`. In the handbook it is Lemma 9.28.39, part 2 (`dist(t₁, B₂) = dist(t₁, h(K₀))`), for `t₂` it is the condition (H) of Definition 9.28.38, and these are not in Lean.
 * The accumulation point `acc(y)` of Definition 3.54.9 is not defined. The statements use its meaning: `r ≤ acc(y)` means that the support of `y` below `r` is finite.
 
 ## What is not proved
 
 * Target T5 is not proved. No box of issue #678 is closed by this file.
-* Lemma 9.35.19, part 1, is proved only in part. The claims that each `y ∈ H` algebraic over `K₀` lies in `h(K₀)` and that `N₁ ∩ B₂ = h(K₀)` need the algebraic maximality of `h(K₀)` (Section 3.55), and the inclusion `h(K₀) ⊆ K̂₀` is `HenselizationInClosure k`, which is open.
+* Lemma 9.35.19, part 1, is proved only in part. The claims that each `y ∈ H` algebraic over `K₀` lies in `h(K₀)` and that `N₁ ∩ B₂ = h(K₀)` need the algebraic maximality of `h(K₀)` (Section 3.55), and these are not formalized. The inclusion `h(K₀) ⊆ K̂₀` is proved (`hK0_le_H` uses it).
 * Lemma 9.35.19, part 4, is proved only in the form `exists_le_orderTop_sub_iff`. The equalities `λ₁ = acc(t₁)` and `λ₂ = acc(t₂)` also need Lemma 9.28.39 and the condition (H), which are not in Lean.
 * Lemma 9.35.19, part 6 (the nine term family is the set of the elements of degree at most `p` in both frames) is not formalized. It needs the linear disjointness of `N₁` and `B₂` over `h(K₀)` (Lang, Algebra, Chapter VIII, Theorem 4.12).
 * Theorems 9.35.17 and 9.35.18: the attained case needs Lemma 9.35.6 and the ramification of a class, and Theorem 9.35.18 needs Theorem 9.35.4 and Theorem 9.28.27. They are not formalized.
@@ -435,11 +436,17 @@ theorem support_subset_of_isInClosure {y : HahnSeries ℝ k} (hy : IsInClosure (
     y.support ⊆ Γ :=
   (isSupportClass_subset Γ).of_isInClosure (KD_le_HD Γ) hy
 
-/-- **Lemma 9.35.19, part 1, in part.** From Lemma 3.57.1, part 1 (`HenselizationInClosure`), `h(K₀) ≤ H`. -/
-theorem hK0_le_H (S : SettingH k Γ Ω ν) (hHC : HenselizationInClosure k) : S.hK0 ≤ S.H := by
+/-- **Lemma 9.35.19, part 1, in part.** Each element of `h(K₀)` lies in the closure of `K₀` (Lemma 3.57.1, part 1). -/
+theorem isInClosure_of_mem_henselization {y : HahnSeries ℝ k}
+    (hy : y ∈ T5RegimeANonempty.henselization (KD k Γ)) : IsInClosure (KD k Γ) y :=
+  T5HenselInClosure.henselizationInClosure k _ y hy
+
+/-- **Lemma 9.35.19, part 1, in part.** From Lemma 3.57.1, part 1, `h(K₀) ≤ H`. -/
+theorem hK0_le_H (S : SettingH k Γ Ω ν) : S.hK0 ≤ S.H := by
   intro z hz
   obtain ⟨y, hy, rfl⟩ := Subfield.mem_map.1 hz
-  exact Subfield.mem_map.2 ⟨y, support_subset_of_isInClosure (hHC _ y hy), rfl⟩
+  exact Subfield.mem_map.2
+    ⟨y, support_subset_of_isInClosure (isInClosure_of_mem_henselization hy), rfl⟩
 
 /-- **The parity split in Setting H.** For each subfield `N ≤ H` and each `u` of the Hahn field, `ν(u_ev + u_od - c ^ p) = min(ν(u_ev - c ^ p), ν(u_od))` for `c ∈ N`. This is the named proposition `ParitySplit` of `Singularity.T5FrameClassification`. -/
 theorem paritySplit (S : SettingH k Γ Ω ν) {N : Subfield Ω} (hN : N ≤ S.H)
@@ -699,15 +706,15 @@ theorem nsmul_dist_eq_settingH (S : SettingH k Γ Ω ν) (hF₁ : IsFrame ν B�
   nsmul_dist_eq hF₁ hN (hCB hh) (hCB ha) (hCB he) hη hδ₂ hna
     (oddWeightLowerBound_settingH S hK hNH hC ht₁ hlam hh ha he hη)
 
-/-- **Theorem 9.35.20 in Setting H, with the coefficients in `h(K₀)`.** This is `nsmul_dist_eq_settingH` for `C = h(K₀)`, with Lemma 3.57.1, part 1, as the hypothesis `hHC`. -/
-theorem nsmul_dist_eq_hK0 (S : SettingH k Γ Ω ν) (hHC : HenselizationInClosure k)
+/-- **Theorem 9.35.20 in Setting H, with the coefficients in `h(K₀)`.** This is `nsmul_dist_eq_settingH` for `C = h(K₀)`. Lemma 3.57.1, part 1, puts `h(K₀)` inside the closure of `K₀`. -/
+theorem nsmul_dist_eq_hK0 (S : SettingH k Γ Ω ν)
     (hF₁ : IsFrame ν B₂ N₂ t₁ lam₁) (hN : N₁ ≤ N₂) (hK : S.K0 ≤ N₁) (hNH : N₁ ≤ S.H)
     (ht₁ : t₁ ∈ N₁) (hCB : S.hK0 ≤ B₂) (hlam : IsLUB (valSet ν S.hK0 t₁) (lam₁ : WithTop ℝ))
     {h a e η : Ω} (hh : h ∈ S.hK0) (ha : a ∈ S.hK0) (he : e ∈ S.hK0)
     (hη : η ^ p = h + a * t₁ + e * t₁ ^ p) {δ₂ : ℝ}
     (hδ₂ : IsLUB (valSet ν N₁ η) (δ₂ : WithTop ℝ)) (hna : ∀ c ∈ N₁, ν (η - c) ≠ δ₂) :
     a ≠ 0 ∧ p • (δ₂ : WithTop ℝ) = ν a + lam₁ ∧ IsLUB (valSet ν N₂ η) (δ₂ : WithTop ℝ) :=
-  nsmul_dist_eq_settingH S hF₁ hN hK hNH ht₁ (hHC _) hCB hlam hh ha he hη hδ₂ hna
+  nsmul_dist_eq_settingH S hF₁ hN hK hNH ht₁ (fun _ hy => isInClosure_of_mem_henselization hy) hCB hlam hh ha he hη hδ₂ hna
 
 /-- **Theorem 9.35.21 in Setting H.** Let `F₁ = (B₂, N₂, t₁)` and `F₂ = (N₁, N₂, t₂)` be frames with `N₁, B₂ ≤ N₂`, `K₀ ≤ N₁, B₂ ≤ H`, `t₁ ∈ N₁` and `t₂ ∈ B₂`. Let `C ≤ N₁ ⊓ B₂` be a field inside the closure of `K₀` with `lam₁ = dist(t₁, C)` and `lam₂ = dist(t₂, C)`, and take the data of `not_double_unattained` with `h, e, a, h', e', b ∈ C`. If `δ₂ = dist(η₂, N₁)` and `δ₁ = dist(η₁, B₂)` are finite and not attained, then `ξ₂ ≥ χ₂` and `ξ₁ ≥ χ₁` do not both hold. -/
 theorem not_double_unattained_settingH (S : SettingH k Γ Ω ν) (hF₁ : IsFrame ν B₂ N₂ t₁ lam₁)
@@ -732,8 +739,8 @@ theorem not_double_unattained_settingH (S : SettingH k Γ Ω ν) (hF₁ : IsFram
     (oddWeightLowerBound_settingH S hK₁ hN₁H hC ht₁ hlam₁ hh ha he hη₂) hδ₁ hna₁
     (oddWeightLowerBound_settingH S hK₂ hB₂H hC ht₂ hlam₂ hh' hb he' hη₁) hξ₂ hξ₁
 
-/-- **Theorem 9.35.21 in Setting H, with the coefficients in `h(K₀)`.** This is `not_double_unattained_settingH` for `C = h(K₀)`, with Lemma 3.57.1, part 1, as the hypothesis `hHC`. -/
-theorem not_double_unattained_hK0 (S : SettingH k Γ Ω ν) (hHC : HenselizationInClosure k)
+/-- **Theorem 9.35.21 in Setting H, with the coefficients in `h(K₀)`.** This is `not_double_unattained_settingH` for `C = h(K₀)`. Lemma 3.57.1, part 1, puts `h(K₀)` inside the closure of `K₀`. -/
+theorem not_double_unattained_hK0 (S : SettingH k Γ Ω ν)
     (hF₁ : IsFrame ν B₂ N₂ t₁ lam₁) (hF₂ : IsFrame ν N₁ N₂ t₂ lam₂) (hN₁ : N₁ ≤ N₂)
     (hB₂ : B₂ ≤ N₂) (hK₁ : S.K0 ≤ N₁) (hK₂ : S.K0 ≤ B₂) (hN₁H : N₁ ≤ S.H) (hB₂H : B₂ ≤ S.H)
     (ht₁ : t₁ ∈ N₁) (ht₂ : t₂ ∈ B₂) (hCN : S.hK0 ≤ N₁) (hCB : S.hK0 ≤ B₂)
@@ -749,7 +756,7 @@ theorem not_double_unattained_hK0 (S : SettingH k Γ Ω ν) (hHC : Henselization
     (hξ₂ : p • ((δ₂ : WithTop ℝ) + lam₂) ≤ ν (η₂ + (r + c * t₁ + b * t₁ ^ p)) + lam₂)
     (hξ₁ : p • ((δ₁ : WithTop ℝ) + lam₁) ≤ ν (η₁ + (r' + c' * t₂ + a * t₂ ^ p)) + lam₁) :
     False :=
-  not_double_unattained_settingH S hF₁ hF₂ hN₁ hB₂ hK₁ hK₂ hN₁H hB₂H ht₁ ht₂ (hHC _) hCN hCB
+  not_double_unattained_settingH S hF₁ hF₂ hN₁ hB₂ hK₁ hK₂ hN₁H hB₂H ht₁ ht₂ (fun _ hy => isInClosure_of_mem_henselization hy) hCN hCB
     hlam₁ hlam₂ ha hb hh he hr hc hη₂ hh' he' hr' hc' hη₁ hδ₂ hna₂ hδ₁ hna₁ hξ₂ hξ₁
 
 end Theorems

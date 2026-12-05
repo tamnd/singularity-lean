@@ -28573,10 +28573,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. The support split of Lemma 9.35.16 in Setting H: for each subfield N <= H and each u, ParitySplit holds for the even part and the odd part of u. This closes the named proposition ParitySplit in Setting H.'
+    - name: Singularity.T5SettingH.isInClosure_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 1, in part: each element of h(K_0) lies in the closure of K_0, from Lemma 3.57.1, part 1.'
     - name: Singularity.T5SettingH.hK0_le_H
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 1, in part: h(K_0) <= H, from Lemma 3.57.1, part 1 (the open hypothesis HenselizationInClosure).'
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 1, in part: h(K_0) <= H, from Lemma 3.57.1, part 1 (T5HenselInClosure.henselizationInClosure).'
     - name: Singularity.T5SettingH.not_attained_of_isLUB
       kind: theorem
       status: proved
@@ -28620,7 +28624,7 @@ status:
     - name: Singularity.T5SettingH.nsmul_dist_eq_hK0
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Theorem 9.35.20 in Setting H for coefficients in h(K_0), with Lemma 3.57.1, part 1 (HenselizationInClosure), as a hypothesis.'
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Theorem 9.35.20 in Setting H for coefficients in h(K_0). Lemma 3.57.1, part 1, puts h(K_0) inside the closure of K_0.'
     - name: Singularity.T5SettingH.not_double_unattained_settingH
       kind: theorem
       status: proved
@@ -28628,7 +28632,7 @@ status:
     - name: Singularity.T5SettingH.not_double_unattained_hK0
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Theorem 9.35.21 in Setting H for coefficients in h(K_0), with Lemma 3.57.1, part 1 (HenselizationInClosure), as a hypothesis. Theorem 9.35.17 (attained case), Theorem 9.35.18 and Lemma 9.35.19, part 6, are not formalized.'
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Theorem 9.35.21 in Setting H for coefficients in h(K_0). Lemma 3.57.1, part 1, puts h(K_0) inside the closure of K_0. Theorem 9.35.17 (attained case), Theorem 9.35.18 and Lemma 9.35.19, part 6, are not formalized.'
     - name: Singularity.T5TestTwoExponents.lam
       kind: definition
       status: proved
