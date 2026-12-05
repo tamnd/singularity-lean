@@ -328,7 +328,7 @@ theorem ladderField_succ_le (n : ℕ) : ladderField k p S t (n + 1) ≤ ladderFi
   rw [ladderField, IntermediateField.adjoin_le_iff, Set.insert_subset_iff]
   refine ⟨?_, subset_ladderField n⟩
   rw [pow_pow_succ]
-  exact pow_mem _ (pow_mem_ladderField n) p
+  exact pow_mem (pow_mem_ladderField n) p
 
 /-- **The rungs decrease.** The ladder is antitone. -/
 theorem ladderField_antitone : Antitone (ladderField k p S t) :=
@@ -344,8 +344,8 @@ theorem restrictScalars_adjoin_ladderField_succ (n : ℕ) :
       Set.singleton_subset_iff]
     refine ⟨⟨?_, subset_ladderField n⟩, pow_mem_ladderField n⟩
     rw [pow_pow_succ]
-    exact pow_mem _ (pow_mem_ladderField n) p
-  · rw [IntermediateField.adjoin_le_iff, Set.insert_subset_iff]
+    exact pow_mem (pow_mem_ladderField n) p
+  · rw [ladderField, IntermediateField.adjoin_le_iff, Set.insert_subset_iff]
     refine ⟨IntermediateField.subset_adjoin k _ (Or.inr rfl), fun s hs => ?_⟩
     exact IntermediateField.subset_adjoin k _ (Or.inl (Set.mem_insert_of_mem _ hs))
 
@@ -480,7 +480,7 @@ theorem deficit_mem {m e : ℕ} (h1 : m ≤ e) (h2 : e < m + 2) :
 /-- **Equal degrees give equal deficits.** If `[Ĝ : Ĝ^p] = p^e = p^{e'} = [Ĝ' : Ĝ'^p]` with `p > 1`, then `δ(G) = δ(G')` for the same `m`. -/
 theorem deficit_eq_of_pow_eq {p m e e' : ℕ} (hp : 1 < p) (h : p ^ e = p ^ e') :
     deficit m e = deficit m e' := by
-  rw [Nat.pow_right_injective (le_of_lt hp) h]
+  rw [Nat.pow_right_injective hp h]
 
 variable (R : Type*) [Field R] (p : ℕ) [ExpChar R p]
 
@@ -489,7 +489,7 @@ theorem pthPowers_eq_fieldRange : pthPowers R p = (frobenius R p).fieldRange := 
   apply le_antisymm
   · rw [pthPowers, Subfield.closure_le]
     rintro _ ⟨x, rfl⟩
-    exact RingHom.mem_fieldRange.mpr ⟨x, frobenius_def R p x⟩
+    exact RingHom.mem_fieldRange.mpr ⟨x, frobenius_def p x⟩
   · intro y hy
     obtain ⟨x, rfl⟩ := RingHom.mem_fieldRange.mp hy
     rw [frobenius_def]
@@ -502,7 +502,8 @@ noncomputable def frobeniusEquiv : R ≃+* pthPowers R p :=
 
 @[simp]
 theorem coe_frobeniusEquiv (x : R) : (frobeniusEquiv R p x : R) = x ^ p := by
-  simp [frobeniusEquiv, frobenius_def]
+  change frobenius R p x = x ^ p
+  exact frobenius_def p x
 
 /-- **Proposition 9.78.2, part 3: Frobenius keeps the `p`-degree.** `[R^p : R^{p^2}] = [R : R^p]`, with `R^{p^2} = (R^p)^p`. For `R = F̂` this gives `δ(F^p) = δ(F)`. -/
 theorem finrank_pthPowers_pthPowers :
@@ -511,8 +512,11 @@ theorem finrank_pthPowers_pthPowers :
   symm
   refine Algebra.finrank_eq_of_equiv_equiv (frobeniusEquiv (pthPowers R p) p)
     (frobeniusEquiv R p) ?_
-  ext x
-  simp
+  refine RingHom.ext fun x => Subtype.ext ?_
+  change (((frobeniusEquiv (pthPowers R p) p x : pthPowers R p)) : R) =
+    ((frobeniusEquiv R p (x : R) : pthPowers R p) : R)
+  rw [coe_frobeniusEquiv, coe_frobeniusEquiv]
+  rfl
 
 end Deficit
 
@@ -520,8 +524,8 @@ end Deficit
 
 section Krasner
 
-variable {L Ω Γ₀ : Type*} [Field L] [Field Ω] [Algebra L Ω] [LinearOrderedCommGroupWithZero Γ₀]
-  (w : Valuation Ω Γ₀) (L)
+variable {Ω Γ₀ : Type*} [Field Ω] [LinearOrderedCommGroupWithZero Γ₀] (w : Valuation Ω Γ₀)
+  (L : Type*) [Field L] [Algebra L Ω]
 
 /-- **A Krasner approximant** (Volume 9, Definition 9.69.1, of the handbook). The element `a` is closer to `t` than to each of its other conjugates over `L`: `w(t - a) < w(σ a - a)` for each automorphism `σ` of `Ω` over `L` with `σ a ≠ a`, in multiplicative notation. This is `ν(t - a) > κ_L(a)`. -/
 def IsKrasnerApproximant (t a : Ω) : Prop :=
@@ -540,13 +544,10 @@ variable {w L} (p : ℕ) [ExpChar Ω p]
 /-- **Proposition 9.78.4, part 1: separability.** If `a` is separable over `L`, then so is `a^p`. -/
 theorem isSeparable_pow_of_isSeparable {a : Ω} (ha : IsSeparable L a) (n : ℕ) :
     IsSeparable L (a ^ n) := by
-  have h1 : Algebra.IsSeparable L (IntermediateField.adjoin L {a}) :=
-    (isSeparable_adjoin_simple_iff_isSeparable L Ω).mpr ha
-  have hmem : a ^ n ∈ IntermediateField.adjoin L {a} :=
-    pow_mem (IntermediateField.mem_adjoin_simple_self L a) n
-  have h2 : IsSeparable L (⟨a ^ n, hmem⟩ : IntermediateField.adjoin L {a}) :=
-    Algebra.IsSeparable.isSeparable L _
-  exact h2.map (IntermediateField.adjoin L {a}).val (IntermediateField.adjoin L {a}).val.injective
+  have : Algebra.IsSeparable L (IntermediateField.adjoin L {a}) :=
+    (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable L Ω).mpr ha
+  exact IntermediateField.isSeparable_of_mem_isSeparable L Ω
+    (pow_mem (IntermediateField.mem_adjoin_simple_self L a) n)
 
 /-- **Proposition 9.78.4, part 1: conjugates.** `σ(a^p) ≠ a^p` if and only if `σ a ≠ a`. -/
 theorem map_pow_ne_iff (σ : Ω ≃ₐ[L] Ω) (a : Ω) : σ (a ^ p) ≠ a ^ p ↔ σ a ≠ a := by
@@ -567,7 +568,7 @@ theorem isKrasnerApproximant_pow (hp : p ≠ 0) {t a : Ω} (h : IsKrasnerApproxi
     intro h'
     exact hσ (by rw [h'])
   rw [valuation_pow_sub_pow, valuation_pow_sub_pow]
-  exact pow_lt_pow_left₀ (h σ hσ') zero_le' hp
+  exact pow_lt_pow_left₀ (h σ hσ') zero_le hp
 
 /-- **Proposition 9.78.4, part 2.** If `t` is Krasner approximable over `L`, then so is `t^p`. -/
 theorem isKrasnerApproximable_pow (hp : p ≠ 0) {t : Ω} (h : IsKrasnerApproximable w L t) :
@@ -581,7 +582,7 @@ theorem isKrasnerApproximable_pow (hp : p ≠ 0) {t : Ω} (h : IsKrasnerApproxim
   refine ⟨a ^ p, isSeparable_pow_of_isSeparable ha p, ?_, isKrasnerApproximant_pow hp hk⟩
   rw [valuation_pow_sub_pow]
   have h1 : w (t - a) ≤ 1 := (hta.trans_le (min_le_right _ _)).le
-  exact (pow_le_of_le_one zero_le' h1 hp).trans_lt (hta.trans_le (min_le_left _ _))
+  exact (pow_le_of_le_one zero_le h1 hp).trans_lt (hta.trans_le (min_le_left _ _))
 
 /-- **Proposition 9.78.4, part 2, iterated.** If `t` is Krasner approximable over `L`, then so is `t^{p^n}`. -/
 theorem isKrasnerApproximable_pow_pow (hp : p ≠ 0) {t : Ω} (h : IsKrasnerApproximable w L t)
@@ -601,6 +602,7 @@ theorem krasnerTail_eq (hp : p ≠ 0) (t : Ω) :
   rw [pow_succ, pow_mul]
   exact isKrasnerApproximable_pow hp hn
 
+omit [ExpChar Ω p] in
 /-- **Proposition 9.78.4, part 3: the rungs in the Krasner class.** If `t` is transcendental over `L` and `t^{p^n}` is Krasner approximable over `L`, then `t^{p^n}` lies in the Krasner class over `L`. So the rung `P_{i, n}` lies in `𝒦_i` for its data, because its base field `L = L_{t_{3-i}}` is the same. -/
 theorem isKrasnerClass_pow_pow {t : Ω} (ht : Transcendental L t) (n : ℕ) (hp : 0 < p)
     (h : IsKrasnerApproximable w L (t ^ p ^ n)) : IsKrasnerClass w L (t ^ p ^ n) :=
@@ -622,7 +624,7 @@ variable {A C : Type*} [Field A] [Field C] [Algebra A C]
 /-- **A degree `p` extension is simple.** If `[C : A]` is a prime `p` and `t ∉ A`, then `A(t) = C`. -/
 theorem adjoin_simple_eq_top_of_finrank_prime (hC : (Module.finrank A C).Prime) {t : C}
     (ht : t ∉ (⊥ : IntermediateField A C)) : IntermediateField.adjoin A {t} = ⊤ := by
-  haveI : FiniteDimensional A C := Module.finite_of_finrank_pos hC.pos
+  have : FiniteDimensional A C := Module.finite_of_finrank_pos hC.pos
   have hdvd : Module.finrank A (IntermediateField.adjoin A {t}) ∣ Module.finrank A C :=
     ⟨_, (Module.finrank_mul_finrank A (IntermediateField.adjoin A {t}) C).symm⟩
   rcases (Nat.dvd_prime hC).1 hdvd with h1 | hp
@@ -700,10 +702,10 @@ section NoBase
 theorem trdeg_add_one_le {k F : Type*} [Field k] [Field F] [Algebra k F]
     {E : IntermediateField k F} {a : F} (ha : Transcendental E a) :
     Algebra.trdeg k E + 1 ≤ Algebra.trdeg k F := by
-  haveI : Algebra.Transcendental E F := ⟨⟨a, ha⟩⟩
-  rw [← Algebra.trdeg_add_eq k E F]
+  have : Algebra.Transcendental E F := ⟨⟨a, ha⟩⟩
+  rw [← trdeg_add_eq k E (A := F)]
   gcongr
-  exact Cardinal.one_le_iff_pos.mpr (Algebra.trdeg_pos E F)
+  exact Cardinal.one_le_iff_pos.mpr (trdeg_pos E F)
 
 universe u
 
@@ -746,8 +748,8 @@ theorem not_exists_dense_base (hsmall : SmallDenseFieldGivesCoordinates.{u} p)
       have h1 : IntermediateField.adjoin E₁ {(t ^ p ^ j) ^ p} ≤
           IntermediateField.extendScalars (T1CompleteCase.le_limits V.valuation E₁) :=
         IntermediateField.adjoin_simple_le_iff.mpr
-          (IntermediateField.mem_extendScalars.mpr (pow_mem hz p))
-      exact IntermediateField.mem_extendScalars.mp (h1 hy)
+          ((IntermediateField.mem_extendScalars _).mpr (pow_mem hz p))
+      exact (IntermediateField.mem_extendScalars _).mp (h1 hy)
     have htop : ladderField k p S t j ≤ T1CompleteCase.limits V.valuation E₁ := by
       rw [ladderField, IntermediateField.adjoin_le_iff, Set.insert_subset_iff]
       exact ⟨hz, (subset_ladderField (j + 1)).trans (SetLike.coe_subset_coe.mpr hsub)⟩
