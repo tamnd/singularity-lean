@@ -24455,6 +24455,46 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). Lemma 12.7.7 for models with the blowups: the blowup of X along J'' is a model, proper and birational over X, equal to the blowup of U along J over U, and equal to X outside Z.'
+    - name: Singularity.T8ProjNormalChart.awaySubalgebra
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). The subalgebra R[1/w] of K for w in R.'
+    - name: Singularity.T8ProjNormalChart.exists_pow_mul_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). An element integral over R[1/w] becomes integral over R after multiplication by a power of w.'
+    - name: Singularity.T8ProjNormalChart.exists_pow_mul_mem_normalizationChart
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). Let u and t be in T. An element of the normalization of the chart for u, times a power of u/t, is in the normalization of the chart for t.'
+    - name: Singularity.T8ProjNormalChart.isFractionRing_adjoin_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). A subalgebra k[S] whose fraction field contains an affine model has the fraction field K.'
+    - name: Singularity.T8ProjNormalChart.exists_finset_of_subset_centerLocalRing_top
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). A finitely generated subalgebra in the fraction field of N is in the fraction field of a finite subset of N.'
+    - name: Singularity.T8ProjNormalChart.isAffineModel_normalizationChart_projectiveChart
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). The normalization of a chart of a projective normal model is an affine model.'
+    - name: Singularity.T8ProjNormalChart.exists_finset_projectiveChart_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). The normalizations of the charts of the projective closure for T are the charts of the projective closure for a finite set T'' in degree d.'
+    - name: Singularity.T8ProjNormalChart.hasLocalRingsIn_trans
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). The relation HasLocalRingsIn is transitive.'
+    - name: Singularity.T8ProjNormalChart.exists_projModel_hasLocalRingsIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). A complete normal model that is projective normal has the same local rings as the projective closure projModel k T'' of a finite set T''.'
+    - name: Singularity.T8ProjNormalChart.exists_projModel_of_hasLocalRingsIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). An open set of a projective normal model has its local rings in the model projModel k T'' of a finite set T''.'
     - name: Singularity.T8RelativeNagata.centerLocalRing_join_eq
       kind: theorem
       status: proved
