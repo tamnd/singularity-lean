@@ -28676,7 +28676,7 @@ status:
     - name: Singularity.T5TestTwoHahn.AlgMaxStatement
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Corollary 9.31.7 (L is algebraically maximal), in the form of item 5 of Theorem 9.21.16. Not proved: it needs Theorem 9.31.6, Proposition 9.22.7 and Theorem 9.21.16.'
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Corollary 9.31.7 (L is algebraically maximal), in the form of item 5 of Theorem 9.21.16. Not proved. T5TestTwoAlgMax.algMaxStatement_of_reduction proves it from the open statement T5TestTwoAlgMax.AlgMaxReductionStatement (Proposition 9.22.7, part 6, with Theorem 9.21.16).'
     - name: Singularity.T5TestTwoRemoval.mem_KD_of_finite
       kind: theorem
       status: proved
@@ -29005,6 +29005,86 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for each Delta of odd index: the statement RemovalLemmaStatement.'
+    - name: Singularity.T5TestTwoAlgMax.isOddIndex_gamma0
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The group Gamma_0 has odd index in itself.'
+    - name: Singularity.T5TestTwoAlgMax.le_orderTop_of_support
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. If all support points of x are at least a, then nu(x) >= a.'
+    - name: Singularity.T5TestTwoAlgMax.le_orderTop_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. If each term of a finite sum has value at least a, then the sum has value at least a.'
+    - name: Singularity.T5TestTwoAlgMax.orderTop_le_orderTop_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. If nu(z) >= 0 and n >= 1, then nu(z^n) >= nu(z).'
+    - name: Singularity.T5TestTwoAlgMax.exists_lt_orderTop_pow_two_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. If nu(z) > 0, then nu(z^(2^N)) > R for some N.'
+    - name: Singularity.T5TestTwoAlgMax.add_pow_two_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. (x + y)^(2^N) = x^(2^N) + y^(2^N) in characteristic 2.'
+    - name: Singularity.T5TestTwoAlgMax.eq_sum_phi_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. x = sum_(j < N) phi(x)^(2^j) + x^(2^N) in characteristic 2.'
+    - name: Singularity.T5TestTwoAlgMax.orderTop_phi_nonneg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. If nu(z) >= 0, then nu(phi(z)) >= 0.'
+    - name: Singularity.T5TestTwoAlgMax.ArtinSchreierClosed
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The closure of B_Delta is closed under Artin-Schreier roots in H_Delta: if y is in H_Delta and phi(y) is in the closure of B_Delta, then y is in the closure of B_Delta. The closure form of Proposition 9.22.7, part 5, and of item 4 of Theorem 9.21.16.'
+    - name: Singularity.T5TestTwoAlgMax.artinSchreierClosed_of_removalLemma
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for one Delta with Gamma_0 in Delta gives ArtinSchreierClosed.'
+    - name: Singularity.T5TestTwoAlgMax.removalLemma_of_artinSchreierClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. ArtinSchreierClosed gives Theorem 9.31.6 for one Delta, for k algebraically closed.'
+    - name: Singularity.T5TestTwoAlgMax.removalLemma_iff_artinSchreierClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for one Delta holds if and only if ArtinSchreierClosed holds, for k algebraically closed.'
+    - name: Singularity.T5TestTwoAlgMax.artinSchreierClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. ArtinSchreierClosed for each Delta of odd index.'
+    - name: Singularity.T5TestTwoAlgMax.isInClosure_of_phi_mem_BD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Item 5 of Theorem 9.21.16 for Artin-Schreier roots: each y in H with phi(y) in B lies in the closure of B.'
+    - name: Singularity.T5TestTwoAlgMax.AlgMaxReduction
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The open step of Corollary 9.31.7: Theorem 9.31.6 for all Delta of odd index gives item 5 of Theorem 9.21.16. This is Proposition 9.22.7, parts 3, 5 and 6, with Theorem 9.21.16. It needs henselizations, Krasner's lemma, Theorem 9.21.9, Corollary 9.21.10 and Propositions 9.21.11 to 9.21.15, which are not in Mathlib.'
+    - name: Singularity.T5TestTwoAlgMax.AlgMaxReductionStatement
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. AlgMaxReduction for every algebraically closed k of characteristic 2. Not proved.'
+    - name: Singularity.T5TestTwoAlgMax.algMaxItemFive_of_reduction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Item 5 of Theorem 9.21.16 for one k, from AlgMaxReduction and Theorem 9.31.6.'
+    - name: Singularity.T5TestTwoAlgMax.algMaxStatement_of_reduction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Corollary 9.31.7 (AlgMaxStatement) from the open statement AlgMaxReductionStatement.'
+    - name: Singularity.T5TestTwoAlgMax.not_mem_phi_of_deeper_level_finite
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.2, part 1, for finite coefficients: if mu > lambda^(M+1), i >= 3 is odd, E_i has a nonzero coefficient at 0 and h >= (t - i) mu for each term u^h Psi_M^t with t >= 1, then the expansion is not in phi(H_Delta). The terms may have h > 0.'
+    - name: Singularity.T5TestTwoAlgMax.not_mem_phi_of_deeper_level
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.2, part 1 (the deeper level), for coefficients c'_t in K_Delta: under the condition (F-a), c' is not in phi(H_Delta).'
     - name: Singularity.T5ConditionNR.pPow
       kind: definition
       status: proved
