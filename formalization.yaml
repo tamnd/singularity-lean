@@ -32933,3 +32933,51 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686. The kernels K1 and K2 over each field of characteristic p give PatchFour p. The projective bridge and RegularLocalUFD are not hypotheses.'
+    - name: Singularity.T0Open.T0OpenKernelsFour
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702. The fields of T0KernelsFourSharp without k2. Target T3 is proved (T3Main.localUniformizationWildCorankOne_holds). Fields: twoDim, LocalUniformizationTrdegTwo (cited, Lipman); threeDim, localUniformization_three (cited, Cossart and Piltant); cell22 and cell13, LocalUniformizationCellAlgClosed p 2 2 and p 1 3 (open, kernel K3 with the complete case); ground, LocalUniformizationOfAlgClosedFour (open, kernel G, issue #687 item C3); patch, resolution_of_localUniformization_four (open, kernel P, issue #686). This is a structure in Prop, not an axiom.'
+    - name: Singularity.T0Open.T0OpenKernelsFour.toSharp
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0OpenKernelsFour gives T0KernelsFourSharp, by T3KernelTwo.t0KernelsFourSharp_of_kernels.'
+    - name: Singularity.T0Open.T0OpenKernelsFour.of_sharp
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0KernelsFourSharp gives T0OpenKernelsFour.'
+    - name: Singularity.T0Open.t0OpenKernelsFour_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0OpenKernelsFour holds if and only if T0KernelsFourSharp holds.'
+    - name: Singularity.T0Open.t0OpenKernelsFour_iff_kernelsFour
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0OpenKernelsFour holds if and only if T0KernelsFour holds.'
+    - name: Singularity.T0Open.resolutionDimFourCharP_of_openKernels
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0OpenKernelsFour gives ResolutionDimFourCharP. The axioms are propext, Classical.choice and Quot.sound. The fields cell22, cell13, ground and patch are open, so T0 with no hypothesis is not proved.'
+    - name: Singularity.T0Open.T0OpenKernelsFourK3
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702. T0OpenKernelsFour with the cells (2, 2) and (1, 3) split. Fields: twoDim and threeDim (cited); complete, LocalUniformizationCompleteCase p for each prime p (cited, [KK09, Theorem 1.5]); k3_22 and k3_13, LocalUniformizationNotCompleteCell p 2 2 and p 1 3 (open, kernel K3); ground (open, kernel G); patch (open, kernel P). This is a structure in Prop, not an axiom.'
+    - name: Singularity.T0Open.T0OpenKernelsFourK3.toOpenKernels
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0OpenKernelsFourK3 gives T0OpenKernelsFour, by localUniformizationCellAlgClosed_of_completeCase.'
+    - name: Singularity.T0Open.T0OpenKernelsFourK3.of_openKernels
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0OpenKernelsFour and the complete case for each prime p give T0OpenKernelsFourK3.'
+    - name: Singularity.T0Open.T0OpenKernelsFourK3.toSharp
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0OpenKernelsFourK3 gives T0KernelsFourSharp.'
+    - name: Singularity.T0Open.t0OpenKernelsFourK3_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0OpenKernelsFourK3 holds if and only if T0OpenKernelsFour and the complete case for each prime p hold.'
+    - name: Singularity.T0Open.resolutionDimFourCharP_of_openKernelsK3
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. T0OpenKernelsFourK3 gives ResolutionDimFourCharP. The axioms are propext, Classical.choice and Quot.sound. The fields k3_22, k3_13, ground and patch are open, so T0 with no hypothesis is not proved.'
