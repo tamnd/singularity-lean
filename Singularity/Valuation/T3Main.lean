@@ -1,0 +1,99 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Valuation.T3TypeFourGenerator
+import Singularity.Valuation.T3TameKummer
+import Singularity.Valuation.T3Proof
+
+/-!
+# Target T3 with no named hypothesis
+
+This file is the end of the Lean work on Target T3 (milestone S11, issue #673), boxes K3, K4, A4 and A4′ of the proof tree. It proves Target T3 (Volume 9 of the handbook, Theorem 7.1.3 and Section 7.14) with no named hypothesis.
+
+Target T3 is the wild case of corank one. Let `k` be an algebraically closed field of characteristic `p`, let `K/k` be a function field of transcendence degree `r + 1`, and let `V` be a valuation of `K/k` of rank 1 with residue field `k` and rational rank `r`. Let no `r` elements of the value group be independent modulo `p`. Then `V` has local uniformization, and `K` has the property M for `V`. The Lean statements are `Singularity.LocalUniformizationWildCorankOne p r` and `Singularity.PropertyMWildCorankOne p r`.
+
+## Main results
+
+* `Singularity.T3Main.temkinTypeFourSplit_holds`: the field form of the theorem of Temkin, `T3QuotedInputs.TemkinTypeFourSplit p` (Volume 9, Theorem 7.13.36, [Tem13, Theorem 3.2.3] in field form), for each `p`.
+* `Singularity.T3Main.temkinSplitDiscOver_holds`: `T3QuotedInputs.TemkinSplitDiscOver p` (Volume 9, Theorem 7.4.13, [Tem13, Theorem 3.2.6] in field form), for each `p`.
+* `Singularity.T3Main.t3Hypotheses_holds`: the four fields of `T3Assembly.T3Hypotheses p r`.
+* `Singularity.T3Main.localUniformizationWildCorankOne_holds`: Target T3 for local uniformization.
+* `Singularity.T3Main.propertyMWildCorankOne_holds`: Target T3 for the property M.
+* `Singularity.T3Main.localUniformization_rankOne_holds` and `Singularity.T3Main.propertyM_rankOne_holds`: Target T2 and Target T3 together for the cell `(r, 1)` and a prime `p`, with no condition on `Γ/pΓ`.
+
+## The proof
+
+1. Theorem A (Volume 9, Theorem 7.13.29) is `T3TypeFourGenerator.typeFourGeneratorStatement_holds` (#1063, with #1060). It is the hypothesis `hA` of Theorem B.
+2. `T3TameKummer.temkinTypeFourSplit_of_generator` (#1050) gives `TemkinTypeFourSplit p` from Theorem A. It uses Theorem 7.13.36 (`T3TypeFourSplit`, #1043), the hypotheses `htame` and `htype` (`T3TameClosureType`), and the hypotheses `hreg` and `hdesc` (`T3TameKummer`).
+3. `T3TameKummer.temkinSplitDiscOver_of_generator` gives `TemkinSplitDiscOver p` in the same way.
+4. `T3Proof.t3Hypotheses_of_typeFour`, `T3Proof.localUniformizationWildCorankOne_of_typeFour` and `T3Proof.propertyMWildCorankOne_of_typeFour` (#1039, #1042) give Target T3 from `TemkinTypeFourSplit p`. They use (UP_m) for each `m` (`T3StepByPthRootProof.stepByPthRootProblem_holds`, #1035).
+
+All statements use one universe `u`, the universe of the fields `k`, `K` and `Ω`.
+
+## The scope
+
+* `#print axioms` of each theorem of this file shows only `propext`, `Classical.choice` and `Quot.sound`. There is no named hypothesis, no sorry and no new axiom.
+* The definitions `TemkinTypeFourSplit` and `TemkinSplitDiscOver` in `T3QuotedInputs` keep their texts. Their docstrings say that they are quoted from the literature, but this file proves them.
+* The Lean proof of (UP_m) follows the route of Section 7.12 of the handbook (Theorem 7.12.7), and the Lean proof of Theorem A follows Section 7.13 (the route C report). No outside expert has read these routes.
+* Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it.
+
+## References
+
+* The handbook, Volume 9: Problem 6.1.2, Proposition 3.50.7, Theorem 7.1.3, Theorem 7.4.13, Theorem 7.12.7, Theorem 7.13.29, Theorem 7.13.36 and Section 7.14.
+* [Tem3] M. Temkin, Tame distillation and desingularization by p-alterations, Ann. of Math. 186 (2017), arXiv:1508.06255, Theorem 6.3.1.
+* [Tem13] M. Temkin, *Inseparable local uniformization*, J. Algebra 373 (2013), Theorems 3.2.3 and 3.2.6.
+-/
+
+namespace Singularity
+
+namespace T3Main
+
+universe u
+
+open T3QuotedInputs
+
+/-- **The theorem of Temkin in field form** (Volume 9, Theorem 7.13.36 of the handbook, Theorem C of the route C report, and [Tem13, Theorem 3.2.3] in field form). The statement `TemkinTypeFourSplit p` holds for each `p`. This is `T3TameKummer.temkinTypeFourSplit_of_generator` with Theorem A (Theorem 7.13.29, `T3TypeFourGenerator.typeFourGeneratorStatement_holds`). -/
+theorem temkinTypeFourSplit_holds (p : ℕ) : TemkinTypeFourSplit.{u} p :=
+  T3TameKummer.temkinTypeFourSplit_of_generator
+    (T3TypeFourGenerator.typeFourGeneratorStatement_holds p)
+
+/-- **The split disc** (Volume 9, Theorem 7.4.13 and Theorem 7.4.47, part 2, of the handbook, and [Tem13, Theorem 3.2.6] in field form). The statement `TemkinSplitDiscOver p` holds for each `p`. This is `T3TameKummer.temkinSplitDiscOver_of_generator` with Theorem A. -/
+theorem temkinSplitDiscOver_holds (p : ℕ) : TemkinSplitDiscOver.{u} p :=
+  T3TameKummer.temkinSplitDiscOver_of_generator
+    (T3TypeFourGenerator.typeFourGeneratorStatement_holds p)
+
+/-- **The four fields of `T3Hypotheses`** (Volume 9, Theorems 7.5.30, 7.3.12, 7.4.27, part 4, and 7.4.47, and Problem 6.11.13 of the handbook). `T3Assembly.T3Hypotheses p r` holds for each `p` and `r`. -/
+theorem t3Hypotheses_holds (p r : ℕ) : T3Assembly.T3Hypotheses.{u} p r :=
+  T3Proof.t3Hypotheses_of_typeFour (temkinTypeFourSplit_holds p)
+
+/-- **Target T3 for local uniformization** (Volume 9, Theorem 7.1.3, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook). `LocalUniformizationWildCorankOne p r` holds for each `p` and `r`, with no named hypothesis. -/
+theorem localUniformizationWildCorankOne_holds (p r : ℕ) :
+    LocalUniformizationWildCorankOne.{u} p r :=
+  T3Proof.localUniformizationWildCorankOne_of_typeFour (temkinTypeFourSplit_holds p)
+
+/-- **Target T3 for the property M** (Volume 9, Theorem 7.1.3, Problem 6.1.2 and Proposition 3.50.7 of the handbook). `PropertyMWildCorankOne p r` holds for each `p` and `r`, with no named hypothesis. -/
+theorem propertyMWildCorankOne_holds (p r : ℕ) : PropertyMWildCorankOne.{u} p r :=
+  T3Proof.propertyMWildCorankOne_of_typeFour (temkinTypeFourSplit_holds p)
+
+/-- **Local uniformization for the cell `(r, 1)`** (Volume 9, Theorem 5.1.1 and Problem 6.1.2 of the handbook). Let `p` be a prime. Each valuation of rank 1 with residue field `k` and rational rank `r`, of a function field of transcendence degree `r + 1` over an algebraically closed field `k` of characteristic `p`, has local uniformization. There is no condition on `Γ/pΓ`, so this joins Target T2 and Target T3. -/
+theorem localUniformization_rankOne_holds (p r : ℕ) [Fact p.Prime] :
+    ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
+      IsFunctionField k K → Algebra.trdeg k K = (r + 1 : ℕ) →
+        ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],
+          ringKrullDim V = 1 → Function.Surjective (algebraMap k (IsLocalRing.ResidueField V)) →
+            rationalRank V = r → HasLocalUniformization k V :=
+  T3Proof.localUniformization_rankOne_of_typeFour p r (temkinTypeFourSplit_holds p)
+
+/-- **The property M for the cell `(r, 1)`** (Volume 9, Theorem 5.1.1 and Problem 6.1.2 of the handbook). Let `p` be a prime. Each valuation of rank 1 with residue field `k` and rational rank `r`, of a function field of transcendence degree `r + 1` over an algebraically closed field `k` of characteristic `p`, has the property M. There is no condition on `Γ/pΓ`, so this joins Target T2 and Target T3. -/
+theorem propertyM_rankOne_holds (p r : ℕ) [Fact p.Prime] :
+    ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
+      IsFunctionField k K → Algebra.trdeg k K = (r + 1 : ℕ) →
+        ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],
+          ringKrullDim V = 1 → Function.Surjective (algebraMap k (IsLocalRing.ResidueField V)) →
+            rationalRank V = r → HasPropertyM k V :=
+  T3Proof.propertyM_rankOne_of_typeFour p r (temkinTypeFourSplit_holds p)
+
+end T3Main
+
+end Singularity

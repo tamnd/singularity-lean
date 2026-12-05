@@ -674,6 +674,7 @@ import Singularity.Valuation.T3StepUpLink
 import Singularity.Valuation.T3HRLargeProof
 import Singularity.Valuation.T3RankOneDefectless
 import Singularity.Valuation.T3Proof
+import Singularity.Valuation.T3Main
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM

@@ -14356,12 +14356,12 @@ status:
       note: Target T2 of the milestone HR2, the tame part, for the property M. The hypotheses of LocalUniformizationTameCorankOne, with the conclusion that K has the property M. This is a definition of a proposition, not an axiom. It has a written proof in the project that is not published. For a prime p it is proved in Lean (Singularity.T2Proof.propertyMTameCorankOne_holds), and for each p (Singularity.T2CharZero.propertyMTameCorankOne_all).
     - name: Singularity.LocalUniformizationWildCorankOne
       kind: statement
-      status: open
-      note: Target T3 of the milestone HR2, the wild part, for local uniformization. The hypotheses of LocalUniformizationTameCorankOne, with the condition that no r elements of the value group are independent modulo p, that is dim Γ/pΓ < r. This is a definition of a proposition, not an axiom. It is open, and no method is known to us. For r = 1, local uniformization is a theorem of Abhyankar.
+      status: proved
+      note: Target T3 of the milestone HR2, the wild part, for local uniformization. The hypotheses of LocalUniformizationTameCorankOne, with the condition that no r elements of the value group are independent modulo p, that is dim Γ/pΓ < r. This is a definition of a proposition, not an axiom. T3Main.localUniformizationWildCorankOne_holds proves it with no named hypothesis. For r = 1, local uniformization is a theorem of Abhyankar.
     - name: Singularity.PropertyMWildCorankOne
       kind: statement
-      status: open
-      note: Target T3 of the milestone HR2, the wild part, for the property M (issue #673). The hypotheses of LocalUniformizationWildCorankOne, with the conclusion that K has the property M. This is a definition of a proposition, not an axiom. It is open for r ≥ 3. T3Assembly.propertyMWildCorankOne_of_hypotheses proves it from named hypotheses.
+      status: proved
+      note: Target T3 of the milestone HR2, the wild part, for the property M (issue #673). The hypotheses of LocalUniformizationWildCorankOne, with the conclusion that K has the property M. This is a definition of a proposition, not an axiom. T3Assembly.propertyMWildCorankOne_of_hypotheses proves it from named hypotheses, and T3Main.propertyMWildCorankOne_holds proves it with no named hypothesis.
     - name: Singularity.localUniformizationTameCorankOne_of_defectOneCell
       kind: theorem
       status: proved
@@ -16886,6 +16886,34 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 5.1.1 and Problem 6.1.2 of the handbook: for a prime p, the property M for the cell (r, 1) with residue field k from TemkinTypeFourSplit p alone, with Target T2."
+    - name: Singularity.T3Main.temkinTypeFourSplit_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36 of the handbook, Theorem C of the route C report, and [Tem13, Theorem 3.2.3] in field form. TemkinTypeFourSplit p holds for each p, from Theorem A (T3TypeFourGenerator.typeFourGeneratorStatement_holds) and T3TameKummer.temkinTypeFourSplit_of_generator."
+    - name: Singularity.T3Main.temkinSplitDiscOver_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.13 and Theorem 7.4.47, part 2, of the handbook, and [Tem13, Theorem 3.2.6] in field form. TemkinSplitDiscOver p holds for each p."
+    - name: Singularity.T3Main.t3Hypotheses_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorems 7.5.30, 7.3.12, 7.4.27, part 4, and 7.4.47, and Problem 6.11.13 of the handbook. T3Hypotheses p r holds for each p and r."
+    - name: Singularity.T3Main.localUniformizationWildCorankOne_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.1.3, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook. Target T3 for local uniformization, LocalUniformizationWildCorankOne p r, with no named hypothesis."
+    - name: Singularity.T3Main.propertyMWildCorankOne_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.1.3, Problem 6.1.2 and Proposition 3.50.7 of the handbook. Target T3 for the property M, PropertyMWildCorankOne p r, with no named hypothesis."
+    - name: Singularity.T3Main.localUniformization_rankOne_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 5.1.1 and Problem 6.1.2 of the handbook. For a prime p, each valuation of rank 1 with residue field k and rational rank r of a function field of transcendence degree r + 1 over k has local uniformization, with no condition on Gamma/p Gamma and no named hypothesis."
+    - name: Singularity.T3Main.propertyM_rankOne_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 5.1.1 and Problem 6.1.2 of the handbook. For a prime p, each valuation of rank 1 with residue field k and rational rank r of a function field of transcendence degree r + 1 over k has the property M, with no condition on Gamma/p Gamma and no named hypothesis."
     - name: Singularity.T3HRLargeProof.exists_isDenseCoordinates_of_temkin_rankOne
       kind: theorem
       status: proved
@@ -17768,8 +17796,8 @@ status:
       note: "Volume 9, Theorem 7.4.13 (Theorem 6.9.2, [Tem13, Theorem 3.2.6]) of the handbook with the facts (A1) to (A6), in the field form of Steps 1 and 3 of the proof of Proposition 7.4.15. A named statement, not proved. It is false as stated, because it does not ask that K contains k (https://github.com/tamnd/singularity-lean/issues/673#issuecomment-7414550529). The corrected statement is TemkinSplitDiscOver."
     - name: Singularity.T3QuotedInputs.TemkinSplitDiscOver
       kind: statement
-      status: open
-      note: "Volume 9, Theorem 7.4.13 (Theorem 6.9.2, [Tem13, Theorem 3.2.6]) of the handbook with the facts (A1) to (A6), in the field form of Steps 1 and 3 of the proof of Proposition 7.4.15, for Target T3, box K1. It is TemkinSplitDisc with the hypotheses that K contains k and that F is not in C_x. A named statement. T3SplitDiscOfTypeFour.temkinSplitDiscOver_of_typeFour proves it from the named statement TemkinTypeFourSplit (Theorem 7.4.47, part 2, and Remark 7.4.49). It is the field temkin of T3SplitDiscHypotheses."
+      status: proved
+      note: "Volume 9, Theorem 7.4.13 (Theorem 6.9.2, [Tem13, Theorem 3.2.6]) of the handbook with the facts (A1) to (A6), in the field form of Steps 1 and 3 of the proof of Proposition 7.4.15, for Target T3, box K1. It is TemkinSplitDisc with the hypotheses that K contains k and that F is not in C_x. A named statement. T3SplitDiscOfTypeFour.temkinSplitDiscOver_of_typeFour proves it from the named statement TemkinTypeFourSplit (Theorem 7.4.47, part 2, and Remark 7.4.49). It is the field temkin of T3SplitDiscHypotheses. T3Main.temkinSplitDiscOver_holds proves it."
     - name: Singularity.T3QuotedInputs.temkinSplitDiscOver_of_temkinSplitDisc
       kind: theorem
       status: proved
@@ -17796,8 +17824,8 @@ status:
       note: "Volume 9, Section 7.4 of the handbook, [Tem13, Section 3.2] and [Tem3, Section 6.2], for Target T3, box K1. The field K contains k, is finite over the closure of k(z) for some z that is not in the closure of the algebraic closure of k, and is transcendentally immediate over k (IsAlgApprox). So K is one-dimensional of type 4 in the sense of Temkin."
     - name: Singularity.T3QuotedInputs.TemkinTypeFourSplit
       kind: statement
-      status: known
-      note: "Volume 9, Section 7.4 of the handbook, [Tem13, Theorem 3.2.3], in field form, for Target T3, box K1. Over a perfect, closed and not trivially valued subfield k of Omega with an algebraically closed residue field, a closed one-dimensional field K of type 4 is the closure of k(B)(T) for a finite set B of elements of K that are algebraic over k and an element T of K. A special case of the published theorem. It is a definition, not an axiom."
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook, [Tem13, Theorem 3.2.3], in field form, for Target T3, box K1. Over a perfect, closed and not trivially valued subfield k of Omega with an algebraically closed residue field, a closed one-dimensional field K of type 4 is the closure of k(B)(T) for a finite set B of elements of K that are algebraic over k and an element T of K. A special case of the published theorem. It is a definition, not an axiom. T3Main.temkinTypeFourSplit_holds proves it."
     - name: Singularity.T3QuotedInputs.KnafKuhlmannTrivialBase
       kind: statement
       status: open
@@ -25783,8 +25811,8 @@ status:
       note: 'Volume IX, Lemma 6.1.3 of the handbook, the case d = r + 1, for Target T3 (issue #673). There is a completion L of K for a valuation with values in the nonnegative reals that restricts to V, with [L : L^p] = p^(r + 1). This is a definition of a proposition, not an axiom.'
     - name: Singularity.T3Assembly.T3Hypotheses
       kind: statement
-      status: open
-      note: 'Volume IX, Proposition 3.50.7, Theorem 3.47.2, Theorem 6.8.3 and Theorem 6.11.10, part 4, of the handbook, for Target T3 (issue #673). The four named hypotheses of the assembly: RationalM (Theorem 3.47.2, part 3, in case (a), that is Theorem 7.5.30), HRSmall (Theorem 6.8.3, that is Theorem 7.3.12, the case d at most r), stepByPthRoot (the statement (UP), StepByPthRootProblem p r, open for r at least 3), and HRLargeOfStep (Theorem 6.11.10, part 4, that is Theorem 7.4.27, part 4, with Theorem 6.9.9, the case d = r + 1). None of them is proved in Lean.'
+      status: proved
+      note: 'Volume IX, Proposition 3.50.7, Theorem 3.47.2, Theorem 6.8.3 and Theorem 6.11.10, part 4, of the handbook, for Target T3 (issue #673). The four named hypotheses of the assembly: RationalM (Theorem 3.47.2, part 3, in case (a), that is Theorem 7.5.30), HRSmall (Theorem 6.8.3, that is Theorem 7.3.12, the case d at most r), stepByPthRoot (the statement (UP), StepByPthRootProblem p r), and HRLargeOfStep (Theorem 6.11.10, part 4, that is Theorem 7.4.27, part 4, with Theorem 6.9.9, the case d = r + 1). T3Main.t3Hypotheses_holds proves all four.'
     - name: Singularity.T3Assembly.not_finite_of_wild
       kind: theorem
       status: proved
