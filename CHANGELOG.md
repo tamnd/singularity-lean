@@ -6,6 +6,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## 0.10.0 - 2026-12-05
 
+## 0.10.0 - 2026-12-05
+
 Minor release at the end of milestone S11 (issue #673). Target T3 is proved in Lean with no named hypothesis: `Singularity.T3Main.localUniformizationWildCorankOne_holds` and `propertyMWildCorankOne_holds` (#1065). The proof is written in Volume 9, Section 7.14 of the handbook.
 
 ### Added
