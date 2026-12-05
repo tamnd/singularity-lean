@@ -79,6 +79,7 @@ def ExchangeFailsAt (W : ValuationSubring Ω) {m : ℕ} (x : Fin m → F) (y w :
     ¬ MemClosure W (adjoin k (Set.range (algebraMap F Ω ∘ x))) y ∧
       ¬ MemClosure W (adjoin k (insert y (Set.range (algebraMap F Ω ∘ x)))) w
 
+omit [Algebra k F] [IsScalarTower k F Ω] in
 /-- Exchange fails at `(y, w)` if and only if exchange at `(y, w)` is false. -/
 theorem exchangeFailsAt_iff_not {W : ValuationSubring Ω} {m : ℕ} {x : Fin m → F} {y w : Ω} :
     ExchangeFailsAt k W x y w ↔ ¬ ExchangeAt k W x y w := by
@@ -115,12 +116,6 @@ theorem isFirstContinuous_of_not_isDiscontinuous {p : ℕ} {V : ValuationSubring
     {x : Fin m → F} {t₁ t₂ : F} (h : ¬ T5HenselDescent.IsDiscontinuous k p V x t₁ t₂) :
     IsFirstContinuous k p V x t₁ t₂ :=
   not_not.1 fun h' => h (Or.inl h')
-
-/-- On bi-closed data, or more generally if `F ⊆ cl(t₁)`, exchange holds at `(ι t₁, ι t₂)`. -/
-theorem exchangeAt_of_isInClosure {W : ValuationSubring Ω} {m : ℕ} {x : Fin m → F} {t₁ t₂ : F}
-    (h : IsInClosure k F W (baseIn k Ω x t₁)) :
-    ExchangeAt k W x (algebraMap F Ω t₁) (algebraMap F Ω t₂) := fun _ _ =>
-  memClosure_baseIn_iff.1 (h t₂)
 
 end Words
 
@@ -245,6 +240,12 @@ variable {p : ℕ} {k F Ω : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Fiel
   [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
   [IsScalarTower k F Ω] {V : ValuationSubring F} {W : ValuationSubring Ω} {m : ℕ}
   {x : Fin m → F} {t₁ t₂ : F}
+
+omit [IsAlgClosed k] [IsAlgClosed Ω] [Algebra.IsAlgebraic F Ω] in
+/-- On bi-closed data, or more generally if `F ⊆ cl(t₁)`, exchange holds at `(ι t₁, ι t₂)`. -/
+theorem exchangeAt_of_isInClosure (h : IsInClosure k F W (baseIn k Ω x t₁)) :
+    ExchangeAt k W x (algebraMap F Ω t₁) (algebraMap F Ω t₂) := fun _ _ =>
+  memClosure_baseIn_iff.1 (h t₂)
 
 /-- **`t₁ ∉ cl(∅)`** (Volume 9, Proposition 9.8.6 of the handbook). In the data of T5-R with `λ₁ < ∞`, the element `ι t₁` is not in `cl(∅)`. -/
 theorem not_memClosure_base (hp : p.Prime) (hW : W.comap (algebraMap F Ω) = V)

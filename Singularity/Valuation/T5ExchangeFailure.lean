@@ -201,7 +201,8 @@ theorem not_isHenselianGoodPair (hTA : T5HenselDescent.TwoAgainstOne.{u} p)
         · exact isAlgebraic_of_mem (Set.mem_insert_of_mem _ hy)
       have hbσ : IsAlgebraic (adjoin k (insert σ X)) b :=
         isAlgebraic_insert_of_isAlgebraic_insert hσb hσtr'
-      refine hstr (isAlgebraic_of_forall (fun y hy => ?_) (hNalg s (algebraMap_mem_henselization' t₂)))
+      refine hstr (isAlgebraic_of_forall (fun y hy => ?_)
+        (hNalg s (algebraMap_mem_henselization' t₂)))
       rcases hy with hy | hy | hy
       · rw [hy]
         exact hbσ
@@ -280,10 +281,12 @@ theorem isCellFour (hTA : T5HenselDescent.TwoAgainstOne.{u} p)
   ⟨hE.1, hE.2.1, isAlgebraicApproximationType hTA hA4 hp hW hk hV hE,
     not_isGeneratingGoodPair hTA hA4 hp hW hk hV hE⟩
 
+omit [IsAlgClosed k] [IsAlgClosed Ω] [Algebra.IsAlgebraic F Ω] in
 /-- **`τ(F) = 1`** (Volume 9, Theorem 9.71.8, part 6, of the handbook). -/
 theorem hasTauOne (hE : IsExchangeFailureField k V W x t₁ t₂) : HasTauOne k W x t₁ t₂ :=
   Or.inr hE.2.2.2.1
 
+omit [IsAlgClosed k] [IsAlgClosed Ω] [Algebra.IsAlgebraic F Ω] in
 /-- **The data are not bi-closed** (Volume 9, Theorem 9.71.8, part 7, of the handbook). -/
 theorem not_isBiClosed (hE : IsExchangeFailureField k V W x t₁ t₂) : ¬ IsBiClosed k W x t₁ t₂ :=
   fun hb => hE.2.2.1 (hb.1 t₂)
@@ -296,6 +299,7 @@ theorem exchangeFailsAt (hp : p.Prime) (hW : W.comap (algebraMap F Ω) = V)
   ⟨memClosure_baseIn_iff.1 (hE.2.2.2.1 t₁), not_memClosure_base hp hW hk hV hE.1 hE.2.1,
     fun h => hE.2.2.1 (memClosure_baseIn_iff.2 h)⟩
 
+omit [IsAlgClosed k] [IsAlgClosed Ω] [Algebra.IsAlgebraic F Ω] in
 /-- **A field of (O) with the properties is in (O1)** (Volume 9, Corollary 9.71.11, part 3, of the handbook). -/
 theorem isClassOOne_of_isClassO (hE : IsExchangeFailureField k V W x t₁ t₂)
     (hO : IsClassO k V W x t₁ t₂) : IsClassOOne k V W x t₁ t₂ :=
