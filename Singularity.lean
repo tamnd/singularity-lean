@@ -339,6 +339,7 @@ import Singularity.Valuation.T7UnobstructedStep
 import Singularity.Valuation.T7ObstructedCharts
 import Singularity.Valuation.T7StepDerivation
 import Singularity.Valuation.T7LeadingLine
+import Singularity.Valuation.T7NewtonHeight
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof

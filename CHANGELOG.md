@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the core of the termination of the Newton process for case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7NewtonHeight.lean` (Volume 9, Section 11.40). `Singularity.T7NewtonHeight.le_height_of_isLeadingStepPoint` is Lemma 11.40.3: the height of the leading line does not grow under a Newton step or a chain step, and it drops if a(r₀) ≥ 2. `Singularity.T7NewtonHeight.card_filter_le` and `Singularity.T7NewtonHeight.exists_forall_eq_one` are Corollary 11.40.4: at most h₀ steps have a(r₀) ≥ 2. `Singularity.T7NewtonHeight.chainBasis_repr_some` and `Singularity.T7NewtonHeight.chartB_le_of_le` are the exponent part of Lemma 11.40.2, and `Singularity.T7NewtonHeight.eq_sum_add_mul` is Lemma 11.40.5, part 1. The transcendental Lemmas 11.40.6 to 11.40.8 and Theorem 11.40.10 stay open.
+
 ## 0.10.16 - 2026-12-06
 
 ### Added
