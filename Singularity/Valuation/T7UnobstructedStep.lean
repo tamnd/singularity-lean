@@ -413,7 +413,7 @@ theorem exists_isGoodRing_of_pow_eq_param {V : ValuationSubring K} [Algebra k V]
       have heq : (y - algebraMap k A' (ca * cb⁻¹)) * ⟨a2, hR0A' ha2⟩ =
           ((⟨a1, hR0A' ha1⟩ : A') - algebraMap k A' ca) -
             algebraMap k A' (ca * cb⁻¹) * ((⟨a2, hR0A' ha2⟩ : A') - algebraMap k A' cb) := by
-        have hcbL : algebraMap k L cb ≠ 0 := (map_ne_zero _).mpr hcb0
+        have hcbL : algebraMap k L cb ≠ 0 := (_root_.map_ne_zero _).mpr hcb0
         apply Subtype.ext
         simp only [Subalgebra.coe_sub, Subalgebra.coe_mul, Subalgebra.coe_algebraMap, map_mul,
           map_inv₀]
