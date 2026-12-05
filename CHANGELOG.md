@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the chart of a full monomial for the obstructed step of case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7ObstructedCharts.lean` (Volume 9, Section 11.35). `Singularity.T7ObstructedCharts.exists_chart_of_isFullMonomial` is Lemma 11.35.2. `Singularity.T7ObstructedCharts.isUnobstructedStep_of_isFullMonomial` and `Singularity.T7ObstructedCharts.hasPropertyM_of_isFullMonomial` show that a full monomial in $K^p(a) \setminus K^p$ makes the step unobstructed and keeps the property M. `Singularity.T7ObstructedCharts.isUnobstructedStep_iff_exists_isFullMonomial` shows that the unobstructed steps are exactly the steps with a full monomial on a good ring.
+
 ## 0.10.10 - 2026-12-05
 
 ### Added
