@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.7 - 2026-12-05
+
 ### Added
 
 - Add `Singularity/Valuation/T5CaseBField.lean` and `Singularity/Valuation/T5CaseBProof.lean` for Part T5-R of Target T5 (milestone S13, issue #678), Section 9.41 of the handbook. `T5CaseBField` proves Lemma 9.41.1, part 3, except the degree $[L'_\Delta : L_\Delta] = p^r$, and Step 1 of Theorem 9.41.4. `T5CaseBProof` proves Lemma 9.41.1, part 8, and Theorem 9.41.4 (`caseBEveryPrimeStatement : CaseBEveryPrimeStatement p` for every prime `p`). The proof gets the chain of Lemma 9.41.3 by induction on the degree, so it does not use Lemma 9.41.2, which stays open. Target T5 is not proved.
