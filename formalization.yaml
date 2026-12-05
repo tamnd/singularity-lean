@@ -18972,8 +18972,8 @@ status:
       note: "Volume 9, Lemma 7.13.33, part 1, of the handbook, with Lemma 7.4.39. For a base k and a closed field K of type 4 over k with k algebraically closed in K, each Kummer field M over k is algebraically closed in K sup M. The hypothesis hreg of exists_generator. It is a definition, not an axiom."
     - name: Singularity.T3TypeFourSplit.TypeFourGeneratorStatement
       kind: statement
-      status: known
-      note: "Volume 9, Theorem 7.13.29 of the handbook, Theorem A of the route C report, [Tem3, Theorem 6.3.1(i)] in the type 4 case. Over a closed, perfect and tame-closed field k', a field L of type 4 that is split over k' is the closure of k'(t) for some t in L. The hypothesis hA of exists_generator. It is a definition, not an axiom."
+      status: proved
+      note: "Volume 9, Theorem 7.13.29 of the handbook, Theorem A of the route C report, [Tem3, Theorem 6.3.1(i)] in the type 4 case. Over a closed, perfect and tame-closed field k', a field L of type 4 that is split over k' is the closure of k'(t) for some t in L. The hypothesis hA of exists_generator. It is a definition, not an axiom. T3TypeFourGenerator.typeFourGeneratorStatement_holds proves it."
     - name: Singularity.T3TypeFourSplit.TameClosedStatement
       kind: statement
       status: known
@@ -19108,8 +19108,8 @@ status:
       note: "Volume 9, Theorem 7.4.47, part 2, and Theorem 7.13.36 of the handbook. TemkinSplitDiscOver p from the three named hypotheses hreg, hA and hdesc."
     - name: Singularity.T3TypeFourTower.GeneratorStepStatement
       kind: statement
-      status: known
-      note: "Volume 9, Theorem 7.13.29 of the handbook, the claim (*) of its proof, box K3 of issue #673. Let k be perfect and tame-closed, let E contain k, be closed, approximated and split over k, and let t be a split coordinate over k with [E : cl k(t)] = p. Then E is in the closure of k(T) for some T in E. Steps 2 to 6 of the proof prove it. It is a definition, not an axiom."
+      status: proved
+      note: "Volume 9, Theorem 7.13.29 of the handbook, the claim (*) of its proof, box K3 of issue #673. Let k be perfect and tame-closed, let E contain k, be closed, approximated and split over k, and let t be a split coordinate over k with [E : cl k(t)] = p. Then E is in the closure of k(T) for some T in E. Steps 2 to 6 of the proof prove it. It is a definition, not an axiom. T3TypeFourGenerator.generatorStepStatement_holds proves it."
     - name: Singularity.T3TypeFourTower.isAlgApprox_topologicalClosure
       kind: theorem
       status: proved
@@ -19390,6 +19390,26 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.13.25 of the handbook, Proposition 1.13 of the route C report, and the type 4 case of [Tem3, Proposition 6.2.4]. For a perfect k, b in K and (C1), a move by c in K and v(d) < s gives b0 + b1 z with b0, b1 in k."
+    - name: Singularity.T3TypeFourGenerator.le_of_relfinrank_eq_prime
+      kind: theorem
+      status: proved
+      note: "Volume 9, the end of Steps 5 and 6 of the proof of Theorem 7.13.29 of the handbook. If [E : K] = p and beta in E is not in K, then each field N that contains K and beta contains E."
+    - name: Singularity.T3TypeFourGenerator.exists_generator_step
+      kind: theorem
+      status: proved
+      note: "Volume 9, the claim (*) and Steps 2 to 6 of the proof of Theorem 7.13.29 of the handbook, Theorem A of the route C report, and [Tem3, Theorem 6.3.1(i)] in the type 4 case. Let k be perfect and tame-closed, let E contain k, be closed, approximated and split over k, and let t be a split coordinate over k with [E : cl k(t)] = p. Then E is in the closure of k(T) for some T in E."
+    - name: Singularity.T3TypeFourGenerator.generatorStepStatement_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Steps 2 to 6 of the proof of Theorem 7.13.29 of the handbook. The named statement T3TypeFourTower.GeneratorStepStatement p Omega holds."
+    - name: Singularity.T3TypeFourGenerator.exists_generator_of_isSplitOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.29 of the handbook, Theorem A of the route C report, and [Tem3, Theorem 6.3.1(i)] in the type 4 case. Over a closed, perfect and tame-closed field k', a field L of type 4 that is split over k' has an element t such that each element of L is a limit of k'(t). It has the shape of the hypothesis hA of T3TameClosureDescent.exists_kummer_generator."
+    - name: Singularity.T3TypeFourGenerator.typeFourGeneratorStatement_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.29 of the handbook. The named statement T3TypeFourSplit.TypeFourGeneratorStatement p, the hypothesis hA of Theorem B, holds for each p."
     - name: Singularity.T3GaussPoint.isAlgebraic_of_mem_roots_map
       kind: theorem
       status: proved
