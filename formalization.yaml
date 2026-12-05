@@ -16698,6 +16698,54 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.27, part 4 (Theorem 6.11.10, part 4), of the handbook: the named statement T3Assembly.HRLargeOfStep p r with TemkinSplitDiscOver p as the only named hypothesis (issue #673, boxes L2 and B7c)."
+    - name: Singularity.T3Proof.stepByPthRootProblem_of_nonFG
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.12.7 of the handbook, with Proposition 7.12.27 for a finitely generated value group: NonFGStepDownAbsProblem p r gives StepByPthRootProblem p r, that is (UP_r) (issue #673, box A4′)."
+    - name: Singularity.T3Proof.t3Hypotheses_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorems 7.5.30, 7.3.12 and 7.4.27, part 4, and Problem 6.11.13 of the handbook: the four fields of T3Assembly.T3Hypotheses p r from TemkinSplitDiscOver p and StepByPthRootProblem p r (issue #673, box A4′)."
+    - name: Singularity.T3Proof.hrWild_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Problem 6.1.2 and Proposition 3.50.7 of the handbook: HR in the wild case from TemkinSplitDiscOver p and NonFGStepDownAbsProblem p r."
+    - name: Singularity.T3Proof.localUniformizationWildCorankOne_of_temkinOver_of_stepByPthRoot
+      kind: theorem
+      status: proved
+      note: "Volume 9, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook: LocalUniformizationWildCorankOne p r from TemkinSplitDiscOver p and StepByPthRootProblem p r."
+    - name: Singularity.T3Proof.propertyMWildCorankOne_of_temkinOver_of_stepByPthRoot
+      kind: theorem
+      status: proved
+      note: "Volume 9, Problem 6.1.2 and Proposition 3.50.7 of the handbook: PropertyMWildCorankOne p r from TemkinSplitDiscOver p and StepByPthRootProblem p r."
+    - name: Singularity.T3Proof.localUniformizationWildCorankOne_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook, for Target T3 (issue #673, box A4′): LocalUniformizationWildCorankOne p r from the two named hypotheses TemkinSplitDiscOver p (Theorem 7.4.13, boxes K1 to K4) and NonFGStepDownAbsProblem p r (Theorem 7.12.7, part 1, box D12). Target T3 is not proved: the two hypotheses are not proved."
+    - name: Singularity.T3Proof.propertyMWildCorankOne_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Problem 6.1.2 and Proposition 3.50.7 of the handbook, for Target T3 (issue #673, box A4′): PropertyMWildCorankOne p r from the two named hypotheses TemkinSplitDiscOver p (Theorem 7.4.13, boxes K1 to K4) and NonFGStepDownAbsProblem p r (Theorem 7.12.7, part 1, box D12). Target T3 is not proved: the two hypotheses are not proved."
+    - name: Singularity.T3Proof.localUniformization_of_pDegree_le_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.12, Proposition 3.50.7 and Lemma 3.45.6 of the handbook: Target T3 in the case d at most r, the property M and local uniformization, with no hypothesis."
+    - name: Singularity.T3Proof.localUniformization_rankOne_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 5.1.1 and Problem 6.1.2 of the handbook: for a prime p, local uniformization for the cell (r, 1) with residue field k, from TemkinSplitDiscOver p and NonFGStepDownAbsProblem p r, with Target T2 (T2Proof.localUniformizationTameCorankOne_holds)."
+    - name: Singularity.T3Proof.propertyM_rankOne_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 5.1.1 and Problem 6.1.2 of the handbook: for a prime p, the property M for the cell (r, 1) with residue field k, from TemkinSplitDiscOver p and NonFGStepDownAbsProblem p r, with Target T2 (T2Proof.t2Hypotheses_holds)."
+    - name: Singularity.T3Proof.hasRationalHenselianSubfield_iff_exists_dense_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 3 (Theorem 6.11.2, part 3), of the handbook, for each d, with no hypothesis: T3DenseRationalAll with T3CompletionAlgClosed.completionIsAlgClosed_holds in place of the fact (F6)."
+    - name: Singularity.T3Proof.hasRationalHenselianSubfield_of_le_henselization_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 2 (Corollary 6.8.13, part 2), of the handbook, for each d, with no hypothesis: T3DenseRationalAll with T3CompletionAlgClosed.completionIsAlgClosed_holds in place of the fact (F6)."
     - name: Singularity.T3HRLargeProof.exists_isDenseCoordinates_of_temkin_rankOne
       kind: theorem
       status: proved
@@ -17581,7 +17629,7 @@ status:
     - name: Singularity.T3QuotedInputs.TemkinSplitDiscOver
       kind: statement
       status: open
-      note: "Volume 9, Theorem 7.4.13 (Theorem 6.9.2, [Tem13, Theorem 3.2.6]) of the handbook with the facts (A1) to (A6), in the field form of Steps 1 and 3 of the proof of Proposition 7.4.15, for Target T3, box K1. It is TemkinSplitDisc with the hypotheses that K contains k and that F is not in C_x. A named statement, not proved. It is the field temkin of T3SplitDiscHypotheses."
+      note: "Volume 9, Theorem 7.4.13 (Theorem 6.9.2, [Tem13, Theorem 3.2.6]) of the handbook with the facts (A1) to (A6), in the field form of Steps 1 and 3 of the proof of Proposition 7.4.15, for Target T3, box K1. It is TemkinSplitDisc with the hypotheses that K contains k and that F is not in C_x. A named statement. T3SplitDiscOfTypeFour.temkinSplitDiscOver_of_typeFour proves it from the named statement TemkinTypeFourSplit (Theorem 7.4.47, part 2, and Remark 7.4.49). It is the field temkin of T3SplitDiscHypotheses."
     - name: Singularity.T3QuotedInputs.temkinSplitDiscOver_of_temkinSplitDisc
       kind: theorem
       status: proved
@@ -18178,6 +18226,30 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.47, part 2, Steps A, B and C, and Remark 7.4.49 of the handbook. There are n0 and Y in the field that F and K_n0 generate such that F lies in the closure of K_n0(Y)."
+    - name: Singularity.T3SplitDiscOfTypeFour.exists_valuation_valuationSubring_eq
+      kind: theorem
+      status: proved
+      note: "A valuation subring W of dimension 1 is the valuation subring of a valuation w with values in NNReal that is not trivial."
+    - name: Singularity.T3SplitDiscOfTypeFour.completeSpace_of_isSeqComplete
+      kind: theorem
+      status: proved
+      note: "If Omega is sequentially complete for the valuation subring of its valuation, then Omega is complete."
+    - name: Singularity.T3SplitDiscOfTypeFour.exists_pow_pow_eq
+      kind: theorem
+      status: proved
+      note: "If each element of a subfield A has a p-th root in A, then each element of A has a p^e-th root in A."
+    - name: Singularity.T3SplitDiscOfTypeFour.exists_finset_level_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, and Remark 7.4.49 of the handbook. The finite set S of TemkinSplitDiscOver: if a^(p^n) is in the closure of K for each a in S, then K_n0 lies in the field of the c with c^(p^n) in the closure of K."
+    - name: Singularity.T3SplitDiscOfTypeFour.splitDiscOver_of_valued
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, and Remark 7.4.49 of the handbook. The conclusion of TemkinSplitDiscOver for a complete field Omega with a valuation with values in NNReal that is not trivial."
+    - name: Singularity.T3SplitDiscOfTypeFour.temkinSplitDiscOver_of_typeFour
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, and Remark 7.4.49 of the handbook. TemkinTypeFourSplit p implies TemkinSplitDiscOver p."
     - name: Singularity.T3SplitCriterion.mem_of_isSplitOver
       kind: theorem
       status: proved
@@ -18738,6 +18810,94 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.13.35 of the handbook (Theorem B) with hreg and hdesc proved by T3TameKummer. In their place it asks that K is one-dimensional of type 4 over k and that k is algebraically closed in K."
+    - name: Singularity.T3TameKummer.tameKummerDescentStatement_holds
+      kind: theorem
+      status: proved
+      note: "The statement T3TypeFourSplit.TameKummerDescentStatement (the hypothesis hdesc, Theorem 7.4.41, part 1, in the Kummer case) holds."
+    - name: Singularity.T3TameKummer.kummerRegularStatement_holds
+      kind: theorem
+      status: proved
+      note: "The statement T3TypeFourSplit.KummerRegularStatement (the hypothesis hreg, Lemma 7.13.33, part 1, with Lemma 7.4.39, part 2) holds."
+    - name: Singularity.T3TypeFourSplit.KummerRegularStatement
+      kind: statement
+      status: known
+      note: "Volume 9, Lemma 7.13.33, part 1, of the handbook, with Lemma 7.4.39. For a base k and a closed field K of type 4 over k with k algebraically closed in K, each Kummer field M over k is algebraically closed in K sup M. The hypothesis hreg of exists_generator. It is a definition, not an axiom."
+    - name: Singularity.T3TypeFourSplit.TypeFourGeneratorStatement
+      kind: statement
+      status: known
+      note: "Volume 9, Theorem 7.13.29 of the handbook, Theorem A of the route C report, [Tem3, Theorem 6.3.1(i)] in the type 4 case. Over a closed, perfect and tame-closed field k', a field L of type 4 that is split over k' is the closure of k'(t) for some t in L. The hypothesis hA of exists_generator. It is a definition, not an axiom."
+    - name: Singularity.T3TypeFourSplit.TameClosedStatement
+      kind: statement
+      status: known
+      note: "Volume 9, Lemma 7.13.32, part 1, of the handbook. The closure k_m of the tame closure of a base k is tame-closed. The hypothesis htame of exists_generator. It is a definition, not an axiom."
+    - name: Singularity.T3TypeFourSplit.TameTypeFourStatement
+      kind: statement
+      status: known
+      note: "Volume 9, Lemma 7.13.33, part 3, of the handbook. K_m is one-dimensional of type 4 over k_m. The hypothesis htype of exists_generator. It is a definition, not an axiom."
+    - name: Singularity.T3TypeFourSplit.TameKummerDescentStatement
+      kind: statement
+      status: known
+      note: "Volume 9, Theorem 7.4.41, part 1, of the handbook, in the Kummer case (Step 4 of Theorem 7.13.35). If K sup M is the closure of M(Y) for a Kummer field M over k, then K is the closure of k(T) for some T in K. The hypothesis hdesc of exists_generator. It is a definition, not an axiom."
+    - name: Singularity.T3TypeFourSplit.TypeFourSplitStatement
+      kind: statement
+      status: known
+      note: "Volume 9, Theorem 7.13.36 of the handbook, Theorem C of the route C report, for a complete valued field Omega with values in the nonnegative reals. It is a definition, not an axiom."
+    - name: Singularity.T3TypeFourSplit.perfectField_of_forall
+      kind: theorem
+      status: proved
+      note: "A subfield k with a p-th root in k of each element of k is a perfect field."
+    - name: Singularity.T3TypeFourSplit.isLimit_algClosure_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36, Step 2, of the handbook. An element that is algebraic over the closure of K meet k^a is a limit of elements of k^a (Krasner)."
+    - name: Singularity.T3TypeFourSplit.exists_pow_eq_of_mem_limitField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36, Step 2, of the handbook. If k is perfect, then the closure of K meet k^a is perfect."
+    - name: Singularity.T3TypeFourSplit.residueAlgClosed_limitField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36, Step 2, of the handbook. If the residue field of k is algebraically closed, then so is the residue field of the closure L of K meet k^a."
+    - name: Singularity.T3TypeFourSplit.isOneDimTypeFour_limitField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36, Step 2, of the handbook. If K is one-dimensional of type 4 over k, then K is one-dimensional of type 4 over the closure of K meet k^a."
+    - name: Singularity.T3TypeFourSplit.exists_finset_of_mem_closure
+      kind: theorem
+      status: proved
+      note: "An element of the field that a set s generates is in the field that a finite part of s generates."
+    - name: Singularity.T3TypeFourSplit.finiteDimensional_of_coord
+      kind: theorem
+      status: proved
+      note: "Volume 9, Definition 7.13.2 of the handbook. A closed field K of type 4 over k has a finite degree over the closure of k(z) for its coordinate z."
+    - name: Singularity.T3TypeFourSplit.exists_finset_of_subset_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36, Step 3, of the handbook, the stabilisation of the degrees, with Lemmas 7.13.27 and 7.13.28 and without [Tem3, Corollary 6.3.4]. If K is the closure of A(T) with A <= K, then K is the closure of k(B)(T) for a finite set B in A."
+    - name: Singularity.T3TypeFourSplit.typeFourSplitStatement_of_parts
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36 of the handbook, Theorem C of the route C report, from the five named hypotheses hreg, hA, htame, htype and hdesc of exists_generator."
+    - name: Singularity.T3TypeFourSplit.mulArchimedean_of_ringKrullDim_eq_one
+      kind: theorem
+      status: proved
+      note: "A valuation ring of Krull dimension 1 has an archimedean value group."
+    - name: Singularity.T3TypeFourSplit.exists_valuation_le_iff
+      kind: theorem
+      status: proved
+      note: "A valuation ring W of Krull dimension 1 is the valuation ring of a valuation with values in the nonnegative reals with the order of the valuation of W."
+    - name: Singularity.T3TypeFourSplit.temkinTypeFourSplit_of_typeFourSplit
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36, Step 4, of the handbook. TemkinTypeFourSplit p from Theorem C for complete valued fields with values in the nonnegative reals."
+    - name: Singularity.T3TypeFourSplit.temkinTypeFourSplit_of_parts
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36 of the handbook, [Tem13, Theorem 3.2.3] with an algebraically closed residue field. TemkinTypeFourSplit p from the five named hypotheses hreg (Lemma 7.13.33, part 1), hA (Theorem 7.13.29), htame (Lemma 7.13.32, part 1), htype (Lemma 7.13.33, part 3) and hdesc (Theorem 7.4.41, part 1)."
+    - name: Singularity.T3TypeFourSplit.temkinSplitDiscOver_of_parts
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, and Theorem 7.13.36 of the handbook. TemkinSplitDiscOver p from the five named hypotheses hreg, hA, htame, htype and hdesc, with temkinSplitDiscOver_of_typeFour."
     - name: Singularity.T3TameClosedField.isAlgApprox_of_le
       kind: theorem
       status: proved
@@ -23827,6 +23987,34 @@ status:
       kind: definition
       status: proved
       note: 'Target T8, issue #686, box S5b. The trace ideal sheaf on the scheme of a model.'
+    - name: Singularity.T8TraceIdealFactorial.mem_range_of_forall_mul_mem_range
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B1 of the projective bridge. Over a unique factorization domain A with fraction field K, if w b is in A for each element b of a finite family with greatest common divisor 1, then w is in A.'
+    - name: Singularity.T8TraceIdealFactorial.exists_div_mem_and_colon_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B1 of the projective bridge. Over a unique factorization domain, a finite subset F of K with a nonzero element has a nonzero g with F/g in A, and the colon set (A:F) is the set of the z with zg in A.'
+    - name: Singularity.T8TraceIdealFactorial.traceIdeal_eq_span_of_colon_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B1 of the projective bridge. If F/g is in A and the colon set of F is the set of the z with zg in A, then the trace ideal of F is the ideal that F/g generates.'
+    - name: Singularity.T8TraceIdealFactorial.exists_traceIdeal_eq_span
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B1 of the projective bridge. Over a unique factorization domain, the trace ideal of a finite subset F of K with a nonzero element is the ideal that F/g generates, for g a greatest common divisor of F (Volume 9, Lemma 12.7.6).'
+    - name: Singularity.T8TraceIdealFactorial.exists_span_eq_smul_traceIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B1 of the projective bridge. Over a unique factorization domain, the fractional ideal FA is g times the trace ideal of F.'
+    - name: Singularity.T8TraceIdealFactorial.exists_map_traceIdeal_eq_span
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B1 of the projective bridge. If a localization B of a ring A is a unique factorization domain with fraction field K, then the ideal of B that the trace ideal over A generates is the ideal that F/g generates.'
+    - name: Singularity.T8TraceIdealFactorial.projectiveChart_image_div
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B1 of the projective bridge. For g nonzero, the chart of the projective closure of F/g at t/g is the chart of F at t.'
     - name: Singularity.T8RelativeNagata.centerLocalRing_join_eq
       kind: theorem
       status: proved
@@ -29413,3 +29601,55 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, Volume 4, Theorem 1.1.2, part 3 of the handbook, the local step. Under the same hypotheses, there are f in I and s not in p such that the chart R[I/f] has exactly one R-algebra map to B_s.'
+    - name: Singularity.map_ideal_germ_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A2 of the blowup plan. Let U <= V be affine opens that contain z. The germs at z of the sections of an ideal sheaf on V and on U generate the same ideal of the stalk.'
+    - name: Singularity.map_ideal_germ_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A2 of the blowup plan. Two affine opens that contain z give the same ideal of the stalk at z, generated by the germs of the sections of an ideal sheaf.'
+    - name: Singularity.stalkIdeal_eq_map_germ
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A2 of the blowup plan. The stalk of an ideal sheaf at z is generated by the germs of its sections on one affine open that contains z.'
+    - name: Singularity.map_stalkIdeal_specIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A2 of the blowup plan. For a ring map R -> B and an ideal I of R, the ideal of the stalk of Spec B at p generated by the stalk of the ideal sheaf of I is I B_p, through the isomorphism of the stalk with B_p.'
+    - name: Singularity.exists_mem_nonZeroDivisors_map_equiv_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A2 of the blowup plan. An ideal is generated by one nonzerodivisor if and only if its image under a ring isomorphism is generated by one nonzerodivisor.'
+    - name: Singularity.isInvertibleInverseImageAt_spec_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A2 of the blowup plan. Volume 4, Theorem 1.1.2, part 3 of the handbook, the hypothesis at one point. The condition of IsInvertibleInverseImage for Spec B -> Spec R and the ideal sheaf of I holds at p if and only if I B_p = (a) for a nonzerodivisor a of B_p.'
+    - name: Singularity.isInvertibleInverseImage_spec_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A2 of the blowup plan. Volume 4, Theorem 1.1.2, part 3 of the handbook, the hypothesis on an affine scheme. The inverse image of the ideal sheaf of I under Spec B -> Spec R is invertible if and only if I B_p is generated by one nonzerodivisor for each prime p of B.'
+    - name: Singularity.isInvertibleInverseImage_spec_iff'
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A2 of the blowup plan. The same as isInvertibleInverseImage_spec_iff for each morphism g : Spec B -> Spec R, with the ring map Spec.preimage g.'
+    - name: Singularity.isInvertibleInverseImage_spec_algebraMap_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A2 of the blowup plan. The same as isInvertibleInverseImage_spec_iff for an R-algebra B, with I B_p = (a) for a nonzerodivisor a of B_p.'
+    - name: Singularity.exists_mem_away_map_eq_span_singleton_of_isInvertibleInverseImage
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A2 of the blowup plan. Let B be a Noetherian R-algebra and I a finitely generated ideal of R with invertible inverse image on Spec B. At each point p there are f in I and s not in p with I B_s = f B_s and f a nonzerodivisor of B_s.'
+    - name: Singularity.exists_away_existsUnique_algHom_idealChart_of_isInvertibleInverseImage
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A2 of the blowup plan. Volume 4, Theorem 1.1.2, part 3 of the handbook, the local step with the hypothesis of IsBlowup. At each point p of Spec B there are f in I and s not in p such that the chart R[I/f] has exactly one R-algebra map to B_s.'
+    - name: Singularity.isInvertibleInverseImage_spec_idealChart
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A2 of the blowup plan. Volume 4, Lemma 1.1.3, part 3 of the handbook. For x in I, the inverse image of I on Spec R[I/x] is invertible.'
+    - name: Singularity.isInvertibleInverseImage_blowupSchemeChartι
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A2 of the blowup plan. Volume 4, Lemma 1.1.3, part 3 of the handbook. For x in I, the inverse image of I under the chart Spec R[I/x] -> Bl_I Spec R -> Spec R is invertible.'

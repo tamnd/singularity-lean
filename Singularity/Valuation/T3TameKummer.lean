@@ -7,7 +7,7 @@ import Singularity.Valuation.T3TameClosedField
 import Singularity.Valuation.T3OrthogonalPerturb
 import Singularity.Valuation.T3PBasisClosure
 import Singularity.Valuation.T3ClosurePDegree
-import Singularity.Valuation.T3TameClosureDescent
+import Singularity.Valuation.T3TypeFourSplit
 import Mathlib.FieldTheory.Galois.Basic
 
 /-!
@@ -23,6 +23,7 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 * `Singularity.T3TameKummer.exists_generator_of_kummer`: Theorem 7.4.41, part 1, in the Kummer case. If `Ml` lies in the closure of `l(Y)` for some `Y ∈ Ml`, then there is `T ∈ M` such that `M` is the closure of `κ(T)`, and `T` is split over `κ`: `dist(T, κ) = dist(T, κ^a)`. `tameGeneratorDescent_of_finset` is the same conclusion in the form `M ⊆ closure (κ(T))`.
 * `Singularity.T3TameKummer.tameGeneratorDescent_of_kummer`: the same for a Kummer field `T3TameClosureDescent.IsKummerField`, in the form of the hypothesis `hdesc` of `T3TameClosureDescent.exists_generator`. `algClosed_sup_of_isKummerField` is its hypothesis `hreg`.
 * `Singularity.T3TameClosureDescent.exists_generator'`: Theorem 7.13.35 (Theorem B) with `hreg` and `hdesc` proved. In their place it asks that `K` is one-dimensional of type 4 over `k` and that `k` is algebraically closed in `K`.
+* `Singularity.T3TameKummer.tameKummerDescentStatement_holds` and `Singularity.T3TameKummer.kummerRegularStatement_holds`: the statements `T3TypeFourSplit.TameKummerDescentStatement` and `T3TypeFourSplit.KummerRegularStatement` of box K4 hold.
 
 ## The proof
 
@@ -153,7 +154,7 @@ theorem isAlgebraic_comp (B : TameBaseChange κ M l Ml G) (χ : MulChar G Ω) (x
     (h : IsAlgebraic κ (x : Ω)) : IsAlgebraic κ (B.comp χ x : Ω) := by
   refine mem_algebraicClosure_iff.1 ?_
   rw [T3TameBaseChange.TameBaseChange.coe_comp]
-  refine mul_mem (inv_mem (natCast_mem _ _)) (sum_mem fun σ _ => mul_mem (inv_mem ?_) ?_)
+  refine mul_mem (inv_mem (_root_.natCast_mem _ _)) (sum_mem fun σ _ => mul_mem (inv_mem ?_) ?_)
   · exact (algebraicClosure κ Ω).algebraMap_mem ⟨χ σ, B.chi_mem_κ χ σ⟩
   · exact mem_algebraicClosure_iff.2 (isAlgebraic_act B σ x h)
 
@@ -516,6 +517,7 @@ section Descent
 variable [Valued Ω ℝ≥0] [IsAlgClosed Ω] [CompleteSpace Ω] (p : ℕ) [Fact p.Prime] [CharP Ω p]
   {k K : Subfield Ω}
 
+omit [IsAlgClosed Ω] in
 /-- **The field `F(B)` is closed** (fact (F1)). Let `F` be closed with a valuation that is not trivial on `F`, and let `b ^ N ∈ F` for each `b ∈ B`. -/
 theorem isClosed_adjoin [(Valued.v : Valuation Ω ℝ≥0).IsNontrivial] {F : Subfield Ω}
     (hFc : IsClosed (F : Set Ω)) (hFv : ∃ x ∈ F, Valued.v x ≠ 0 ∧ Valued.v x ≠ 1)
@@ -554,7 +556,7 @@ theorem exists_generator_of_kummer [PerfectField k]
     finiteDimensional_adjoin fun b hb => isIntegral_of_pow_mem hN0 (hpowK b hb)
   have : FiniteDimensional k (adjoin k (B : Set Ω)) :=
     finiteDimensional_adjoin fun b hb => isIntegral_of_pow_mem hN0 (hpow b hb)
-  letI : CommGroup (adjoin K (B : Set Ω) ≃ₐ[K] adjoin K (B : Set Ω)) := kummerCommGroup hpowK hμK
+  let : CommGroup (adjoin K (B : Set Ω) ≃ₐ[K] adjoin K (B : Set Ω)) := kummerCommGroup hpowK hμK
   let D := TameBaseChange.ofKummer p hkK hkc hkv hres hKc hcl hN hpow
   have hp := not_dvd_card p hN hpowK hμK
   have hl : IsClosedField (Valued.v : Valuation Ω ℝ≥0).valuationSubring
@@ -606,6 +608,7 @@ theorem tameGeneratorDescent_of_finset [PerfectField k]
   let ⟨T, hTK, h, _⟩ := exists_generator_of_kummer p hk hkv hres hK hT hcl B hN hpow hYM hY
   ⟨T, hTK, h.ge⟩
 
+omit [Valued Ω ℝ≥0] [IsAlgClosed Ω] [CompleteSpace Ω] in
 /-- `K ⊔ k(B) = K(B)` for `k ≤ K`. -/
 theorem sup_closure_union (hkK : k ≤ K) (B : Set Ω) :
     K ⊔ Subfield.closure ((k : Set Ω) ∪ B) = Subfield.closure ((K : Set Ω) ∪ B) := by
@@ -615,6 +618,7 @@ theorem sup_closure_union (hkK : k ≤ K) (B : Set Ω) :
       (fun x hx => le_sup_right (b := Subfield.closure ((k : Set Ω) ∪ B))
         (Subfield.subset_closure (Or.inr hx)))))
 
+omit [IsAlgClosed Ω] [CompleteSpace Ω] in
 /-- The closure of `L(u)` as a set. -/
 theorem coe_adjoinClosure (L : Subfield Ω) (u : Ω) :
     (T3PDegreeAtMostM.adjoinClosure L u : Set Ω) = closure (L⟮u⟯ : Set Ω) := by
@@ -640,7 +644,7 @@ theorem algClosed_sup_of_isKummerField (hkc : IsClosed (k : Set Ω))
   have hμK : ∀ ζ : Ω, ζ ^ N = 1 → ζ ∈ K := fun ζ hζ => hkK (hμ ζ hζ)
   have : FiniteDimensional K (adjoin K (B : Set Ω)) :=
     finiteDimensional_adjoin fun b hb => isIntegral_of_pow_mem hN0.ne' (hpowK b hb)
-  letI : CommGroup (adjoin K (B : Set Ω) ≃ₐ[K] adjoin K (B : Set Ω)) := kummerCommGroup hpowK hμK
+  let : CommGroup (adjoin K (B : Set Ω) ≃ₐ[K] adjoin K (B : Set Ω)) := kummerCommGroup hpowK hμK
   let D := TameBaseChange.ofKummer p hkK hkc hkv hres hKc hcl hN hpow
   intro x hx halg
   rw [sup_closure_union hkK, ← toSubfield_adjoin] at hx
@@ -658,6 +662,7 @@ theorem tameGeneratorDescent_of_kummer (hkc : IsClosed (k : Set Ω))
     (hM : T3TameClosureDescent.IsKummerField p k M) {Y : Ω} (hYM : Y ∈ K ⊔ M)
     (hKM : K ⊔ M = T3PDegreeAtMostM.adjoinClosure M Y) :
     ∃ T ∈ K, K = T3PDegreeAtMostM.adjoinClosure k T := by
+  have : (Valued.v : Valuation Ω ℝ≥0).IsNontrivial := ⟨let ⟨x, _, hx⟩ := hkv; ⟨x, hx⟩⟩
   have : PerfectField k := perfectField_of_forall_pow p hkp
   obtain ⟨N, B, -, hpN, hB, rfl⟩ := hM
   have hN : ¬ p ∣ N := (Nat.Prime.coprime_iff_not_dvd Fact.out).1 hpN
@@ -706,5 +711,25 @@ theorem exists_generator' {Ω : Type*} [Field Ω] [Valued Ω ℝ≥0]
       hres hkp hKc hT hcl hM hYM hKM)
 
 end T3TameClosureDescent
+
+namespace T3TameKummer
+
+open T3TypeFourSplit
+
+universe u
+
+/-- **The hypothesis `hdesc` holds** (Theorem 7.4.41, part 1, in the Kummer case, the step 4 of Theorem 7.13.35). This proves the statement `T3TypeFourSplit.TameKummerDescentStatement` by `tameGeneratorDescent_of_kummer`. -/
+theorem tameKummerDescentStatement_holds (p : ℕ) : TameKummerDescentStatement.{u} p := by
+  intro hp Ω _ _ _ _ _ _ k K hkc hkp hkv hres hKc hT hcl M hM Y hYM hKM
+  have : Fact p.Prime := ⟨hp⟩
+  exact tameGeneratorDescent_of_kummer p hkc hkv hres hkp hKc hT hcl hM hYM hKM
+
+/-- **The hypothesis `hreg` holds** (Lemma 7.13.33, part 1, by Lemma 7.4.39, part 2). This proves the statement `T3TypeFourSplit.KummerRegularStatement` by `algClosed_sup_of_isKummerField`. -/
+theorem kummerRegularStatement_holds (p : ℕ) : KummerRegularStatement.{u} p := by
+  intro hp Ω _ _ _ _ _ _ k K hkc _ hkv hres hKc hT hcl M hM
+  have : Fact p.Prime := ⟨hp⟩
+  exact algClosed_sup_of_isKummerField p hkc hkv hres hT.le hKc hcl hM
+
+end T3TameKummer
 
 end Singularity

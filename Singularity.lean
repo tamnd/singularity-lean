@@ -507,6 +507,7 @@ import Singularity.Valuation.T3CompletedFiniteDescent
 import Singularity.Valuation.T3SeparableCoordinate
 import Singularity.Valuation.T3TypeFourBase
 import Singularity.Valuation.T3TypeFourCoordinate
+import Singularity.Valuation.T3SplitDiscOfTypeFour
 import Singularity.Valuation.T3SplitCriterion
 import Singularity.Valuation.T3SplitCoordinate
 import Singularity.Valuation.T3TameBaseChange
@@ -515,6 +516,7 @@ import Singularity.Valuation.T3TameClosedField
 import Singularity.Valuation.T3GaussPoint
 import Singularity.Valuation.T3OrthogonalPerturb
 import Singularity.Valuation.T3TameClosureDescent
+import Singularity.Valuation.T3TypeFourSplit
 import Singularity.Valuation.T3TameKummer
 import Singularity.Valuation.T3KrasnerStep
 import Singularity.Valuation.T3Hyperplane
@@ -665,6 +667,7 @@ import Singularity.Valuation.T3CompletionPPowers
 import Singularity.Valuation.T3StepUpLink
 import Singularity.Valuation.T3HRLargeProof
 import Singularity.Valuation.T3RankOneDefectless
+import Singularity.Valuation.T3Proof
 import Singularity.Valuation.T2UnionPerturbation
 import Singularity.Valuation.T2Transfer
 import Singularity.Valuation.T2FiniteChainM
@@ -782,6 +785,7 @@ import Singularity.Valuation.T8ModelSchemeMaps
 import Singularity.Valuation.T8ModelSchemeNormal
 import Singularity.Valuation.T8PrincipalPoles
 import Singularity.Valuation.T8TraceIdeal
+import Singularity.Valuation.T8TraceIdealFactorial
 import Singularity.Valuation.T8RelativeNagata
 import Singularity.Valuation.T8BridgeScheme
 import Singularity.Valuation.T8BridgeProper
