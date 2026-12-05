@@ -507,6 +507,7 @@ import Singularity.Valuation.T3CompletedFiniteDescent
 import Singularity.Valuation.T3SeparableCoordinate
 import Singularity.Valuation.T3TypeFourBase
 import Singularity.Valuation.T3TypeFourCoordinate
+import Singularity.Valuation.T3SplitDiscOfTypeFour
 import Singularity.Valuation.T3SplitCriterion
 import Singularity.Valuation.T3SplitCoordinate
 import Singularity.Valuation.T3TameBaseChange
