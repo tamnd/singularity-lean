@@ -797,6 +797,7 @@ import Singularity.Valuation.T8RemovalModel
 import Singularity.Valuation.T8AnyField
 import Singularity.Valuation.T8NagataQdom
 import Singularity.Valuation.T8NagataBlowup
+import Singularity.Valuation.T8BlowupModelScale
 import Singularity.Valuation.T8NagataIdealOps
 import Singularity.Valuation.T8NagataClosed
 import Singularity.Valuation.T8NagataGeneric
