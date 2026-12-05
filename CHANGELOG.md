@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.8 - 2026-12-05
+
 ### Added
 
 - Add `Singularity/Valuation/T0GaloisDescent.lean` for Target T0 (milestone S17, issue #702). It proves elementary lemmas of Volume 9, Section 14.13 of the handbook, the Galois descent. `T0GaloisDescent.decField` is the decomposition field of Definition 14.13.2, and `fix_of_mem_decField` proves step 1 of the proof of Proposition 14.13.3. `center_ne_of_not_mem_decomposition` proves Lemma 14.13.4, part 4, from Proposition 14.13.3, part 1, as a hypothesis. `ideal_eq_map_comap` proves the lemma of Speiser for ideals of $A \otimes_k K$. `centerLocalization_eq_of_le`, `exists_isMinimal`, `chart_le_integer`, `isMinimal_prod` and `chart_prod` prove Lemma 14.13.5, parts 1, 2 and 4. Theorem 14.13.6 is not in Lean. Kernel G stays open, and Target T0 is not proved.
