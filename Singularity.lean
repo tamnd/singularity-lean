@@ -761,6 +761,7 @@ import Singularity.Valuation.T5AffineTower
 import Singularity.Valuation.T5DiscreteTower
 import Singularity.Valuation.T5ShiftTower
 import Singularity.Valuation.T5ExactDistance
+import Singularity.Valuation.T5ExchangeStep
 import Singularity.Valuation.T8Statements
 import Singularity.Valuation.T8Models
 import Singularity.Valuation.T6Statements
