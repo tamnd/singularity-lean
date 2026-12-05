@@ -24723,6 +24723,42 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). The isomorphism for the join of two charts is compatible with the map of Mathlib from the localization at s2 t.'
+    - name: Singularity.T8ProjSchemeModel.chartToProj
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). The open immersion of a chart Spec C of projModel k T in the scheme Proj k[T t] of Mathlib, through the isomorphism of C with the degree 0 part of the localization at s t.'
+    - name: Singularity.T8ProjSchemeModel.chartToProj_projStructureMap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). The open immersion of a chart in Proj k[T t] is a map over Spec k.'
+    - name: Singularity.T8ProjSchemeModel.modelToProj
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). The map from the scheme of projModel k T to Proj k[T t], glued from the open immersions of the charts.'
+    - name: Singularity.T8ProjSchemeModel.modelChartι_modelToProj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). On the chart Spec C, the glued map to Proj k[T t] is the open immersion of the chart.'
+    - name: Singularity.T8ProjSchemeModel.modelToProj_projStructureMap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). The map from the scheme of projModel k T to Proj k[T t] is a map over Spec k.'
+    - name: Singularity.T8ProjSchemeModel.modelToProj_injective
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). The map from the scheme of projModel k T to Proj k[T t] is one to one.'
+    - name: Singularity.T8ProjSchemeModel.isOpenImmersion_modelToProj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). The scheme of projModel k T is an open subscheme of Proj k[T t]: the glued map is an open immersion.'
+    - name: Singularity.T8ProjSchemeModel.isQuasiProjectiveOver_projModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). The scheme of projModel k T is quasi-projective over k.'
+    - name: Singularity.T8ProjSchemeModel.isQuasiProjectiveOver_modelScheme
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B5 of the projective bridge (Volume 9, Definition 12.6.1). The input side of the bridge: the scheme of a model U with its local rings in a projective normal complete model X is quasi-projective over k. The plan statement that X is projModel of some T is read as equality of local rings, see T8ProjNormalChart.'
     - name: Singularity.T8RelativeNagata.centerLocalRing_join_eq
       kind: theorem
       status: proved
