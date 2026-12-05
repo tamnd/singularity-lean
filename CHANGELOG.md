@@ -20,6 +20,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Fixed
 
+- Correct the citations in the docstrings of `Singularity/Valuation/T8Uniformity.lean` for Target T8 (milestone S16, issue #686), so that they name the handbook items of Section 12.19 of Volume 9 (Definition 12.19.10, Definition 12.19.19, Lemma 12.19.20, Theorem 12.19.22 and Proposition 12.19.24). The statements do not change.
 - Correct the handbook numbers in the docstrings of `Singularity/Valuation/T8KernelOneCaseS.lean` for Target T8 (milestone S16, issue #686). `WeakPrincipalizationCaseS` is Example 12.16.44, part 1, of Volume 9 of the handbook, and the critical point lemma is Example 12.16.30, part 1. The statements do not change.
 
 ## 0.9.19 - 2026-12-05

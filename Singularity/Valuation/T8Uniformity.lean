@@ -68,7 +68,7 @@ theorem top_mem_of_isOpen {U : Set (ZariskiRiemann A K)} (hU : IsOpen U) (hne : 
   obtain ⟨W, hW⟩ := hne
   exact mem_of_isOpen_of_le hU hW le_top
 
-/-- **The closed points** (Proposition 4.1 of the note, part 2). A point `V` of `ZR(K/A)` is closed if and only if each point that is contained in `V` is equal to `V`. -/
+/-- **The closed points** (handbook Proposition 12.19.24, part 1, in the order form; Proposition 4.1 of the note, part 1). A point `V` of `ZR(K/A)` is closed if and only if each point that is contained in `V` is equal to `V`. -/
 theorem isClosed_singleton_iff {V : ZariskiRiemann A K} :
     IsClosed ({V} : Set (ZariskiRiemann A K)) ↔
       ∀ W : ZariskiRiemann A K, W.toValuationSubring ≤ V.toValuationSubring → W = V := by
@@ -84,7 +84,7 @@ theorem isClosed_singleton_iff {V : ZariskiRiemann A K} :
     rw [Set.mem_singleton_iff.mp hW]
     exact le_refl V.toValuationSubring
 
-/-- **Each point specializes to a closed point** (Proposition 4.1 of the note, part 3). For each point `V` of `ZR(K/A)` there is a closed point `W` with `W ⊆ V`. The closure of `{V}` is closed and not empty, and the space is compact and `T_0`. -/
+/-- **Each point specializes to a closed point** (handbook Proposition 12.19.24, part 2; Proposition 4.1 of the note, part 2). For each point `V` of `ZR(K/A)` there is a closed point `W` with `W ⊆ V`. The closure of `{V}` is closed and not empty, and the space is compact and `T_0`. -/
 theorem exists_isClosed_singleton_le (V : ZariskiRiemann A K) :
     ∃ W : ZariskiRiemann A K, IsClosed ({W} : Set (ZariskiRiemann A K)) ∧
       W.toValuationSubring ≤ V.toValuationSubring := by
@@ -92,7 +92,7 @@ theorem exists_isClosed_singleton_le (V : ZariskiRiemann A K) :
     isClosed_closure.exists_closed_singleton (Set.singleton_nonempty V).closure
   exact ⟨W, hWc, mem_closure_singleton_iff.mp hW⟩
 
-/-- **An open set that contains all closed points is the whole space** (Proposition 4.1 of the note, part 4). -/
+/-- **An open set that contains all closed points is the whole space** (handbook Proposition 12.19.24, part 3; Proposition 4.1 of the note, part 3). -/
 theorem eq_univ_of_isOpen_of_closedPoints {U : Set (ZariskiRiemann A K)} (hU : IsOpen U)
     (h : ∀ x : ZariskiRiemann A K, IsClosed ({x} : Set _) → x ∈ U) : U = Set.univ := by
   refine Set.eq_univ_of_forall fun V => ?_
@@ -134,7 +134,7 @@ section Patching
 
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
-/-- **`P` for one valuation is `LU^reg`** (Lemma 1.2 of the note, part 1). The two statements are the same up to the order of the clauses. -/
+/-- **`P` for one valuation is `LU^reg`** (the paragraph after Definition 1.1 of the note, and after Definition 12.19.19 of the handbook). The two statements are the same up to the order of the clauses. -/
 theorem patchingOn_singleton_iff (V : ValuationSubring K) :
     PatchingOn k ({V} : Set (ValuationSubring K)) ↔ RegularPreservingLU k V := by
   constructor
@@ -154,7 +154,7 @@ theorem PatchingOn.mono {𝒰 𝒰' : Set (ValuationSubring K)} (h : PatchingOn 
   obtain ⟨W, hW, hd, hp, hr⟩ := h M hM
   exact ⟨W, hW, hd, hp, fun U hU => hr U (hsub hU)⟩
 
-/-- **`P(∅)` holds** (Lemma 1.2 of the note, part 1): take `W = M`. -/
+/-- **`P(∅)` holds** (handbook Lemma 12.19.20, part 3): take `W = M`. -/
 theorem patchingOn_empty : PatchingOn k (∅ : Set (ValuationSubring K)) :=
   fun M hM => ⟨M, hM, Fidelity.modelDominates_refl M, fun _ hU => hU, fun _ hU => hU.elim⟩
 
@@ -205,7 +205,7 @@ theorem exists_patchingOn_of_regularPreservingLULocal {ω : ValuationSubring K}
   obtain ⟨M', h₁, h₂, h₃, h₄, h₅⟩ := hpatch M hM.1 hM.2
   exact ⟨M', ⟨h₁, h₂⟩, h₃, h₄, h₅⟩
 
-/-- **The form of the note of `LU^reg_loc(ω)` is the library form** (Definition 3.10 of the note, Section 12.19 of Volume 9 of the handbook). If a projective normal model exists, then `RegularPreservingLULocal k K ω` holds if and only if `ω` has an open neighbourhood `𝒩` in `ZR(K/k)` with `P(𝒩)`. For the backward direction, apply `P(𝒩)` to the given model and take its output for `M₁`. -/
+/-- **The form of the note of `LU^reg_loc(ω)` is the library form** (Definition 3.10 of the research note on K2 in method form, handbook Definition 12.19.10). If a projective normal model exists, then `RegularPreservingLULocal k K ω` holds if and only if `ω` has an open neighbourhood `𝒩` in `ZR(K/k)` with `P(𝒩)`. For the backward direction, apply `P(𝒩)` to the given model and take its output for `M₁`. -/
 theorem regularPreservingLULocal_iff
     (h₀ : ∃ M : Set (Subalgebra k K), IsProjectiveNormalModel k M) (ω : ValuationSubring K) :
     RegularPreservingLULocal k K ω ↔
@@ -243,7 +243,7 @@ section Generization
 
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
-/-- **A valuation with a regular center contains `k`** (Corollary 3.4 of the note). The chart `B` with `B ⊆ V` is a `k`-subalgebra, so it contains the image of `k`. -/
+/-- **A valuation with a regular center contains `k`** (a direct consequence of the definition of a regular center). The chart `B` with `B ⊆ V` is a `k`-subalgebra, so it contains the image of `k`. -/
 theorem algebraMap_mem_of_hasRegularCenterOn {V : ValuationSubring K}
     {M : Set (Subalgebra k K)} (h : HasRegularCenterOn V M) (c : k) : algebraMap k K c ∈ V := by
   obtain ⟨B, -, hB, -⟩ := h
@@ -324,7 +324,7 @@ end ClosedPoints
 
 /-! ### The rational case: a named statement -/
 
-/-- **The rational case of the Uniformity Lemma, (1) gives (4)** (Theorem 3.5 of the note, the theorem on `k(x_1, ..., x_4)` in Section 12.19 of Volume 9 of the handbook, after Remark 12.19.18). Let `k` be infinite and let `K = k(x_1, ..., x_4)`. If one valuation of `K/k` has `LU^reg_loc`, then `Res^w(K)` holds. This is proved on paper in the handbook, and the referee report on the note checks the proof. It is not an open conjecture. The proof uses the action of the automorphisms of `K/k` on `ZR(K/k)`, which is not in the library, so it is a definition of a proposition here, and the library does not prove it. -/
+/-- **The rational case of the Uniformity Lemma, (1) gives (4)** (Theorem 3.5 of the note, handbook Theorem 12.19.22, the theorem on `k(x_1, ..., x_4)` in Section 12.19 of Volume 9 of the handbook, after Remark 12.19.18). Let `k` be infinite and let `K = k(x_1, ..., x_4)`. If one valuation of `K/k` has `LU^reg_loc`, then `Res^w(K)` holds. This is proved on paper in the handbook, and the referee report on the note checks the proof. It is not an open conjecture. The proof uses the action of the automorphisms of `K/k` on `ZR(K/k)`, which is not in the library, so it is a definition of a proposition here, and the library does not prove it. -/
 def RationalUniformityDichotomy (k : Type u) [Field k] : Prop :=
   Infinite k →
     (∃ ω : ValuationSubring (FractionRing (MvPolynomial (Fin 4) k)),
