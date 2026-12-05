@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.19 - 2026-12-05
+
 ### Added
 
 - Prove (UP_m) for a value group that is not finitely generated, the last step of box D12 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3NonFGAssembly.lean`. `T3NonFGAssembly.nonFGStepDownAbsProblem_holds` proves Part I of Theorem A11.1 of the research notes from link L1 (`T3NonFGLineInput`), HR of the step field of $k(\zeta)$ (`T3CoordinateStep`), link L9 (`T3StepFunctionField`) and the transport between $E$ and its closure $E'$. `T3NonFGAssembly.stepByPthRootProblem_holds` gives `StepByPthRootProblem p m` for each $p$ and $m$ with the finitely generated case. The one named hypothesis is `LimitStepFactsRF` of Lemma 7.5.21, and `T3NonFGAssembly.stepByPthRootProblem_of_abhyankarDefectless` gives the same result from the quoted input `AbhyankarDefectless`.
