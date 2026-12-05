@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove part 1 of Theorem 7.4.47 of Volume 9 of the handbook in the form of Remark 7.4.49, changes 1 and 2, for box K1 of Target T3 (milestone S11, issue #673), third module, in `Singularity/Valuation/T3TypeFourBase.lean`. `T3TypeFourBase.level p K n` is the field $K_n$, `perfHull p K` is the perfect hull $P = \bigcup_n K_n$, `baseField p K` is the closure $\hat P$ of $P$, and `topField p K F` is the closure $\mathbb M$ of $F.P$. `exists_pow_eq_of_mem_baseField` proves that $\hat P$ is perfect. `mem_closureAlg_of_isIntegral` proves that the closure $C_K$ of the algebraic closure of $K$ is algebraically closed. `exists_valuation_ne` is change 1, and `exists_isAlgebraic_lt` is change 2. `isOneDimTypeFour` proves that $\mathbb M$ is one-dimensional of type 4 over $\hat P$, and `residueAlgClosed`, `exists_ne_valuation_ne_one`, `isClosedField_baseField` and `isClosedField_topField` give the other hypotheses of `TemkinTypeFourSplit`. The value group of $\hat P$ is not computed. Steps A, B and C of part 2 are not in this module.
+
 ## 0.9.19 - 2026-12-05
 
 ### Added

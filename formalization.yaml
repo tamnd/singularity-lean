@@ -17986,6 +17986,174 @@ status:
       kind: definition
       status: proved
       note: "Volume 9, Remark 7.4.49, change 3, of the handbook. The field N' = L^p K' that the p-th powers of L and the field K' generate."
+    - name: Singularity.T3TypeFourBase.exists_mem_closure_union
+      kind: theorem
+      status: proved
+      note: "An element of the field that a set S and the union of an increasing sequence of subfields A_n generate lies in the field that S and one A_n generate."
+    - name: Singularity.T3TypeFourBase.level
+      kind: definition
+      status: proved
+      note: "The field K_n of the elements c of Omega with c^(p^n) in K."
+    - name: Singularity.T3TypeFourBase.mem_level
+      kind: theorem
+      status: proved
+      note: "x is in K_n if and only if x^(p^n) is in K."
+    - name: Singularity.T3TypeFourBase.le_level
+      kind: theorem
+      status: proved
+      note: "K is a subfield of K_n."
+    - name: Singularity.T3TypeFourBase.level_mono
+      kind: theorem
+      status: proved
+      note: "The fields K_n increase with n."
+    - name: Singularity.T3TypeFourBase.isAlgebraic_of_mem_level
+      kind: theorem
+      status: proved
+      note: "Each element of K_n is algebraic over K."
+    - name: Singularity.T3TypeFourBase.pow_mem_of_mem_closure_level
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 1, of the handbook. If K <= F and y is in the field that F and K_n generate, then y^(p^n) is in F."
+    - name: Singularity.T3TypeFourBase.perfHull
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 1, of the handbook. The union P of the fields K_n, the perfect hull of K in Omega."
+    - name: Singularity.T3TypeFourBase.mem_perfHull
+      kind: theorem
+      status: proved
+      note: "x is in P if and only if x^(p^n) is in K for some n."
+    - name: Singularity.T3TypeFourBase.level_le_perfHull
+      kind: theorem
+      status: proved
+      note: "Each K_n is a subfield of P."
+    - name: Singularity.T3TypeFourBase.le_perfHull
+      kind: theorem
+      status: proved
+      note: "K is a subfield of P."
+    - name: Singularity.T3TypeFourBase.isAlgebraic_of_mem_perfHull
+      kind: theorem
+      status: proved
+      note: "Each element of P is algebraic over K."
+    - name: Singularity.T3TypeFourBase.exists_pow_eq_of_mem_perfHull
+      kind: theorem
+      status: proved
+      note: "The field P is perfect: each element of P is the p-th power of an element of P."
+    - name: Singularity.T3TypeFourBase.closureAlg
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 1, of the handbook. The closure C_K of the field of the elements of Omega that are algebraic over K."
+    - name: Singularity.T3TypeFourBase.coe_closureAlg
+      kind: theorem
+      status: proved
+      note: "C_K is the closure of the algebraic closure of K in Omega, as a set."
+    - name: Singularity.T3TypeFourBase.mem_closureAlg
+      kind: theorem
+      status: proved
+      note: "x is in C_K if and only if x is in the closure of the algebraic closure of K in Omega."
+    - name: Singularity.T3TypeFourBase.isClosed_closureAlg
+      kind: theorem
+      status: proved
+      note: "C_K is closed."
+    - name: Singularity.T3TypeFourBase.mem_closureAlg_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: "Each element that is algebraic over K is in C_K."
+    - name: Singularity.T3TypeFourBase.le_closureAlg
+      kind: theorem
+      status: proved
+      note: "K is a subfield of C_K."
+    - name: Singularity.T3TypeFourBase.perfHull_le_closureAlg
+      kind: theorem
+      status: proved
+      note: "P is a subfield of C_K."
+    - name: Singularity.T3TypeFourBase.baseField
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 1, and Remark 7.4.49 of the handbook. The closure of P, the base field of the reduction."
+    - name: Singularity.T3TypeFourBase.topField
+      kind: definition
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 1, and Remark 7.4.49 of the handbook. The closure M of the field that F and P generate."
+    - name: Singularity.T3TypeFourBase.le_baseField
+      kind: theorem
+      status: proved
+      note: "K is a subfield of the closure of P."
+    - name: Singularity.T3TypeFourBase.perfHull_le_baseField
+      kind: theorem
+      status: proved
+      note: "P is a subfield of its closure."
+    - name: Singularity.T3TypeFourBase.baseField_le_closureAlg
+      kind: theorem
+      status: proved
+      note: "The closure of P is a subfield of C_K."
+    - name: Singularity.T3TypeFourBase.isClosed_baseField
+      kind: theorem
+      status: proved
+      note: "The closure of P is closed."
+    - name: Singularity.T3TypeFourBase.isClosed_topField
+      kind: theorem
+      status: proved
+      note: "The field M is closed."
+    - name: Singularity.T3TypeFourBase.baseField_le_topField
+      kind: theorem
+      status: proved
+      note: "The closure of P is a subfield of M."
+    - name: Singularity.T3TypeFourBase.mem_topField_of_mem
+      kind: theorem
+      status: proved
+      note: "Each element of F is in M."
+    - name: Singularity.T3TypeFourBase.mem_closureAlg_of_isIntegral
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, of the handbook. The field C_K is algebraically closed in Omega: if L <= C_K and z is integral over L, then z is in C_K."
+    - name: Singularity.T3TypeFourBase.transcendental_of_not_mem
+      kind: theorem
+      status: proved
+      note: "If L <= C_K and z is not in C_K, then z is transcendental over L."
+    - name: Singularity.T3TypeFourBase.exists_pow_eq_of_mem_topologicalClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 1, of the handbook. The closure of a perfect subfield of Omega is perfect."
+    - name: Singularity.T3TypeFourBase.exists_pow_eq_of_mem_baseField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 1, of the handbook. The closure of P is perfect."
+    - name: Singularity.T3TypeFourBase.mem_of_mem_base
+      kind: theorem
+      status: proved
+      note: "An element of K is in the intermediate field F over K."
+    - name: Singularity.T3TypeFourBase.exists_valuation_ne
+      kind: theorem
+      status: proved
+      note: "Volume 9, Remark 7.4.49, change 1, of the handbook. If the residue field of Omega is the residue field of K, the value group of F is torsion over the value group of K, and t in F is transcendental over K, then some element of K has a value that is not 0 or 1."
+    - name: Singularity.T3TypeFourBase.not_mem_closureAlg
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 1, of the handbook. If F is separable over K(t) and F is not a subset of C_K, then t is not in C_K."
+    - name: Singularity.T3TypeFourBase.exists_isAlgebraic_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 1, and Remark 7.4.49, change 2, of the handbook. For each nonzero x in M there is alpha algebraic over K with v(x - alpha) < v(x). So M is transcendentally immediate over the closure of P."
+    - name: Singularity.T3TypeFourBase.isOneDimTypeFour
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 1, and Remark 7.4.49, changes 1 and 2, of the handbook. The field M is one-dimensional of type 4 over the closure of P."
+    - name: Singularity.T3TypeFourBase.residueAlgClosed
+      kind: theorem
+      status: proved
+      note: "Volume 9, Remark 7.4.49, change 2, of the handbook. The residue field of the closure of P is algebraically closed."
+    - name: Singularity.T3TypeFourBase.exists_ne_valuation_ne_one
+      kind: theorem
+      status: proved
+      note: "Volume 9, Remark 7.4.49, change 1, of the handbook. The closure of P is not trivially valued."
+    - name: Singularity.T3TypeFourBase.isClosedField_baseField
+      kind: theorem
+      status: proved
+      note: "The closure of P is a closed field in the form of TemkinTypeFourSplit."
+    - name: Singularity.T3TypeFourBase.isClosedField_topField
+      kind: theorem
+      status: proved
+      note: "The field M is a closed field in the form of TemkinTypeFourSplit."
     - name: Singularity.T3SplitCriterion.mem_of_isSplitOver
       kind: theorem
       status: proved
