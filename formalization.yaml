@@ -16510,6 +16510,30 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 6.7.4 in Setting RF with Lemma 7.4.10, part 1, of the handbook, research note A11, links L2 to L8: for a rational coordinate system zeta of G with a value group that is not finitely generated and the p-basis w of link L1, the step field E_0 = k K_0^p(w_i : i != j) of K_0 = k(zeta) has HR. Named hypothesis LimitStepFactsRF of Lemma 7.5.21 (allowed by issue #673)."
+    - name: Singularity.T3NonFGAssembly.map_stepFieldOver_eq
+      kind: theorem
+      status: proved
+      note: "Research notes A11, links L1 and L9: the image in G of the step field E_0 of k(zeta) is k(zeta^p, w_i : i != j)."
+    - name: Singularity.T3NonFGAssembly.nonFGStepDownAbsStatement_holds
+      kind: theorem
+      status: proved
+      note: "Research notes A11, Theorem A11.1, Part I, for one valued field G, box D12 of Target T3. Named hypothesis LimitStepFactsRF of Lemma 7.5.21 of Volume 9 of the handbook (allowed by issue #673)."
+    - name: Singularity.T3NonFGAssembly.nonFGStepDownAbsProblem_holds
+      kind: theorem
+      status: proved
+      note: "Research notes A11, Theorem A11.1, Part I, for each valued field. Named hypothesis LimitStepFactsRF of Lemma 7.5.21 of Volume 9 of the handbook."
+    - name: Singularity.T3NonFGAssembly.stepByPthRootProblem_of_limitStepFactsRF
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 6.11 of the handbook, the statement (UP_m), from LimitStepFactsRF m, the named hypothesis of Lemma 7.5.21."
+    - name: Singularity.T3NonFGAssembly.stepByPthRootProblem_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 6.11 of the handbook, the statement (UP_m) for each p and m, from LimitStepFactsRF for each m."
+    - name: Singularity.T3NonFGAssembly.stepByPthRootProblem_of_abhyankarDefectless
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 6.11 of the handbook, the statement (UP_m) for each p and m, from the quoted input AbhyankarDefectless [Kuh10, Theorem 1.1]."
     - name: Singularity.MonomialFiniteExtAlgMax.isAlgebraic_adjoin_of_isAlgebraic
       kind: theorem
       status: proved
