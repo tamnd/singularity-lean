@@ -31633,6 +31633,78 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Theorem 9.51.5: the same statements with (SEP) give HenselianSkeleton. The proof does not use the grading or (PURE).'
+    - name: Singularity.T5HenselDescent.TwoAgainstOne
+      kind: statement
+      status: known
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.8.4 of the handbook, a case of [Te, Theorem 3.2.1]. If s1 and s2 lie in cl(u), then s1 lies in cl(s2) or s2 lies in cl(s1). This is a named statement from the literature, not an axiom.'
+    - name: Singularity.T5HenselDescent.AlgebraicTypeTerminationTauTwo
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Definition 9.24.17 and Corollary 9.60.7, part 3, of the handbook. (TERM) on cell 4 for the data with tau = 2. This is a named statement, not an axiom.'
+    - name: Singularity.T5HenselDescent.hasTauOne_of_isInClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.8.5 of the handbook. If F lies in cl(a) for some a, then tau(F) = 1. The proof uses TwoAgainstOne.'
+    - name: Singularity.T5HenselDescent.hasFiniteAlgebraicDistance_of_not_hasTauOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.2 of the handbook. If tau(F) = 2 and F lies in h(K0(a)(b)), then the distance of b from K0(a)^ac is finite. The proof uses TwoAgainstOne.'
+    - name: Singularity.T5HenselDescent.isGoodOver_insert_of_perturbation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.4.3 of the handbook. The perturbation isomorphism moves the goodness of t from k(b, eta) to k(b, eta'').'
+    - name: Singularity.T5HenselDescent.exists_isExchangePair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.60.4, Step 1, with Proposition 9.24.20, of the handbook. When tau(F) = 2, a henselian good pair of N2 gives an exchange pair (s1, t2'') with s1 in F. The proof uses TwoAgainstOne.'
+    - name: Singularity.T5HenselDescent.not_exists_termination_of_isClassOTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.60.7, part 2, of the handbook. No field of (O2) has a henselian good pair. The proof uses TwoAgainstOne.'
+    - name: Singularity.T5HenselDescent.algebraicTypeTerminationTauTwo_of_cellFour
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.60.7 of the handbook. (TERM) on cell 4 gives (TERM) on cell 4 for the data with tau = 2.'
+    - name: Singularity.T5HenselDescent.algebraicTypeTerminationTauTwo_of_algebraicTypeTermination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.60.7 of the handbook. (TERM) gives (TERM) on cell 4 for the data with tau = 2.'
+    - name: Singularity.T5HenselDescent.classOTwoEmpty_of_algebraicTypeTerminationTauTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.60.7, part 3, of the handbook. TwoAgainstOne and (TERM) on the data with tau = 2 give that (O2) is empty.'
+    - name: Singularity.T5HenselDescent.classOTwoEmpty_of_algebraicTypeTermination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.60.7, part 3, of the handbook. TwoAgainstOne and (TERM) give that (O2) is empty.'
+    - name: Singularity.T5HenselDescent.IsDiscontinuous
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.62 and Remark 9.62.2, part 1, of the handbook. The field P1 = K0(t1^p, t2) or P2 = K0(t1, t2^p) is dense in F, that is, d/dt1 or d/dt2 is not continuous.'
+    - name: Singularity.T5HenselDescent.isDiscontinuous_comm
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.62 of the handbook. The condition IsDiscontinuous does not depend on the order of t1 and t2.'
+    - name: Singularity.T5HenselDescent.IsClassOOneBiDisc
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.62 of the handbook. The class (O1-bi, disc).'
+    - name: Singularity.T5HenselDescent.IsClassOOneBiCont
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.62 of the handbook. The class (O1-bi, cont).'
+    - name: Singularity.T5HenselDescent.ClassONTwoDisc
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.62 of the handbook. The statement (N2-disc): M(F) holds on (O1-bi, disc). This is a named statement, not an axiom.'
+    - name: Singularity.T5HenselDescent.ClassONTwoCont
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.62 of the handbook. The statement (N2-cont): M(F) holds on (O1-bi, cont). This is a named statement, not an axiom.'
+    - name: Singularity.T5HenselDescent.classONTwo_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.62.12, part 1, of the handbook. (N2) holds if and only if (N2-disc) and (N2-cont) hold.'
     - name: Singularity.T8ProjectiveModels.normalizationChart_mono
       kind: theorem
       status: proved

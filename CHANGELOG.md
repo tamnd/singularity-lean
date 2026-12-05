@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5HenselDescent.lean` for Target T5 (milestone S13, issue #678), Corollary 9.60.7 and Theorem 9.62.12 of the handbook. `T5HenselDescent.TwoAgainstOne` states Theorem 9.8.4. From it, `T5HenselDescent.exists_isExchangePair` proves Step 1 of Theorem 9.60.4, `T5HenselDescent.not_exists_termination_of_isClassOTwo` proves part 2 of Corollary 9.60.7, and `T5HenselDescent.classOTwoEmpty_of_algebraicTypeTerminationTauTwo` proves part 3: (TERM) on the data with tau = 2 gives that (O2) is empty. `T5HenselDescent.classONTwo_iff` proves part 1 of Theorem 9.62.12: (N2) holds if and only if (N2-disc) and (N2-cont) hold.
+
 ## 0.10.7 - 2026-12-05
 
 ### Added
