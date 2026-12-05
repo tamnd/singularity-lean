@@ -518,6 +518,7 @@ import Singularity.Valuation.T3OrthogonalPerturb
 import Singularity.Valuation.T3TameClosureDescent
 import Singularity.Valuation.T3TypeFourSplit
 import Singularity.Valuation.T3TameKummer
+import Singularity.Valuation.T3TameClosureType
 import Singularity.Valuation.T3KrasnerStep
 import Singularity.Valuation.T3Hyperplane
 import Singularity.Valuation.T3FiniteExtensionHR
@@ -736,10 +737,12 @@ import Singularity.Valuation.T5OddClasses
 import Singularity.Valuation.T5DominantCounterexample
 import Singularity.Valuation.T5FrameSuprema
 import Singularity.Valuation.T5FrameNormalization
+import Singularity.Valuation.T5FrameClassification
 import Singularity.Valuation.T5TestTwoExponents
 import Singularity.Valuation.T5TestTwoHahn
 import Singularity.Valuation.T5TestTwoRemoval
 import Singularity.Valuation.T5ConditionNR
+import Singularity.Valuation.T5RegimeANonempty
 import Singularity.Valuation.T5TameSecondLevel
 import Singularity.Valuation.T5Termination
 import Singularity.Valuation.T5SettingSMain
@@ -798,6 +801,8 @@ import Singularity.Valuation.T8RemovalModel
 import Singularity.Valuation.T8AnyField
 import Singularity.Valuation.T8NagataQdom
 import Singularity.Valuation.T8NagataBlowup
+import Singularity.Valuation.T8BlowupModelScale
+import Singularity.Valuation.T8LemmaSixModel
 import Singularity.Valuation.T8NagataIdealOps
 import Singularity.Valuation.T8NagataClosed
 import Singularity.Valuation.T8NagataGeneric

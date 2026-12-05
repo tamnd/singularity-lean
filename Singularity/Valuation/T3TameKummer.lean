@@ -8,6 +8,7 @@ import Singularity.Valuation.T3OrthogonalPerturb
 import Singularity.Valuation.T3PBasisClosure
 import Singularity.Valuation.T3ClosurePDegree
 import Singularity.Valuation.T3TypeFourSplit
+import Singularity.Valuation.T3TameClosureType
 import Mathlib.FieldTheory.Galois.Basic
 
 /-!
@@ -24,6 +25,7 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 * `Singularity.T3TameKummer.tameGeneratorDescent_of_kummer`: the same for a Kummer field `T3TameClosureDescent.IsKummerField`, in the form of the hypothesis `hdesc` of `T3TameClosureDescent.exists_generator`. `algClosed_sup_of_isKummerField` is its hypothesis `hreg`.
 * `Singularity.T3TameClosureDescent.exists_generator'`: Theorem 7.13.35 (Theorem B) with `hreg` and `hdesc` proved. In their place it asks that `K` is one-dimensional of type 4 over `k` and that `k` is algebraically closed in `K`.
 * `Singularity.T3TameKummer.tameKummerDescentStatement_holds` and `Singularity.T3TameKummer.kummerRegularStatement_holds`: the statements `T3TypeFourSplit.TameKummerDescentStatement` and `T3TypeFourSplit.KummerRegularStatement` of box K4 hold.
+* `Singularity.T3TameKummer.temkinTypeFourSplit_of_generator` and `Singularity.T3TameKummer.temkinSplitDiscOver_of_generator`: `TemkinTypeFourSplit p` and `TemkinSplitDiscOver p` from Theorem A (`T3TypeFourSplit.TypeFourGeneratorStatement p`) alone.
 
 ## The proof
 
@@ -729,6 +731,18 @@ theorem kummerRegularStatement_holds (p : ℕ) : KummerRegularStatement.{u} p :=
   intro hp Ω _ _ _ _ _ _ k K hkc _ hkv hres hKc hT hcl M hM
   have : Fact p.Prime := ⟨hp⟩
   exact algClosed_sup_of_isKummerField p hkc hkv hres hT.le hKc hcl hM
+
+/-- **The theorem of Temkin on fields of type 4 from Theorem A alone** (Volume 9, Theorem 7.13.36 of the handbook, [Tem13, Theorem 3.2.3] with an algebraically closed residue field). This is `T3TameClosureType.temkinTypeFourSplit_of_three_parts` with `hreg` and `hdesc` proved by `kummerRegularStatement_holds` and `tameKummerDescentStatement_holds`. The one named hypothesis left is `hA` (Theorem A, Theorem 7.13.29). -/
+theorem temkinTypeFourSplit_of_generator {p : ℕ} (hA : TypeFourGeneratorStatement.{u} p) :
+    T3QuotedInputs.TemkinTypeFourSplit.{u} p :=
+  T3TameClosureType.temkinTypeFourSplit_of_three_parts (kummerRegularStatement_holds p) hA
+    (tameKummerDescentStatement_holds p)
+
+/-- **The split disc from Theorem A alone** (Volume 9, Theorem 7.4.47, part 2, and Theorem 7.13.36 of the handbook). This is `T3TameClosureType.temkinSplitDiscOver_of_three_parts` with `hreg` and `hdesc` proved. The one named hypothesis left is `hA`. -/
+theorem temkinSplitDiscOver_of_generator {p : ℕ} (hA : TypeFourGeneratorStatement.{u} p) :
+    T3QuotedInputs.TemkinSplitDiscOver.{u} p :=
+  T3TameClosureType.temkinSplitDiscOver_of_three_parts (kummerRegularStatement_holds p) hA
+    (tameKummerDescentStatement_holds p)
 
 end T3TameKummer
 
