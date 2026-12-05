@@ -24803,6 +24803,34 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, step B6 of the projective bridge (charts of Proj in one degree). Each element of the homogeneous localization at a prime that does not contain f is a fraction of two elements of A_(f), with a unit denominator.'
+    - name: Singularity.T8QPChartValues.specMap_awayToSection_awayι
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B6 of the projective bridge (values of the charts of Proj in K). The map Spec of the sections of D+(f) to Proj A is the map awayι after the isomorphism of A_(f) with the sections.'
+    - name: Singularity.T8QPChartValues.pointValue
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, step B6 of the projective bridge (values of the charts of Proj in K). The value map A_(P) to K of a point w of an integral scheme W over Proj A, with P the prime of the image of w.'
+    - name: Singularity.T8QPChartValues.range_pointValue
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B6 of the projective bridge (values of the charts of Proj in K). For a map to Proj A that is surjective on the stalks, the range of the value map of a point is the local ring of W at the point.'
+    - name: Singularity.T8QPChartValues.pointValue_mapId
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B6 of the projective bridge (values of the charts of Proj in K). On a chart D+(f) that contains the image of w, the value map is the value of the sections of D+(f).'
+    - name: Singularity.T8QPChartValues.pointValue_mapId_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B6 of the projective bridge (values of the charts of Proj in K). The values of the elements of A_(f) do not depend on the point.'
+    - name: Singularity.T8QPChartValues.pointValue_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B6 of the projective bridge (values of the charts of Proj in K). For a map over k that is compatible with the function field, the values of the elements of k in A_(f) are their images in K.'
+    - name: Singularity.T8QPChartValues.exists_finset_localRings
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B6 of the projective bridge (values of the charts of Proj in K). For an immersion of W into Proj A over k with A of finite type, there is a finite set T'' in K with 1 in T'' such that each local ring L of W contains a chart k[T''/t] with t in T'' nonzero, and each element of L is a fraction a / b of elements of the chart with 1 / b in L.'
     - name: Singularity.T8RelativeNagata.centerLocalRing_join_eq
       kind: theorem
       status: proved
