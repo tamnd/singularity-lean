@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.2 - 2026-12-05
+
+Patch release. The kernel K2 is proved in Lean (#1087, #1094): `Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`. It follows from Target T2 and Target T3. The cell 4 of Target T7 and the field for K2 of the tables of Targets T6 and T0 are no longer hypotheses. Local uniformization in dimension 4 stays open, because the kernel K3, the ground field statement and the patching statement are open.
+
 ### Added
 
 - Add `Singularity/Valuation/T3KernelTwo.lean` for Target T6 (milestone S15, issue #1087, box B9 of issue #687). `T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds` proves the kernel K2 (Volume 9, Conjecture 2.7.11 of the handbook) for each prime $p$ from Target T2 and Target T3. `localUniformizationCellAlgClosed_defectOne_holds` and `localUniformizationCellAlgClosed_three_one_holds` prove the cell $(r, 1)$ and the cell $(3, 1)$. `t6CellTableFour_of_kernelThree`, `localUniformizationAlgClosedFour_of_kernelThree` and `localUniformizationFour_of_kernelThree` are the main theorems of `T6Proof.lean` without the input `k2`. `localUniformizationPthRootStepCellFour_holds` and `regularCenterPthRootStepCellFour_holds` prove the cell 4 of Target T7 and of T7$^{rc}$, and five theorems give Target T7 from the cell 5 only. `t0KernelsFourSharp_of_kernels` and `resolutionDimFourCharP_of_kernels` remove the field `k2` from Target T0. The notes that said that K2 or Target T3 is open are corrected in the docstrings of T6, T7, T0 and HR2, in `README.md` and in `formalization.yaml`. K2 is proved in Lean. This is a result of this project, and no reader outside the project has checked it. The kernel K3 and the ground field statement are open, so local uniformization in dimension 4 is not proved.
