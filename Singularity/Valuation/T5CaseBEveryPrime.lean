@@ -17,7 +17,7 @@ We work in `M = HahnSeries ℝ k` over a field `k` of characteristic `p`, with t
 * `LPD Γ₀ Δ p Y`: the field `L'_Δ = L_Δ(u^{g/p} : g ∈ Γ₀)`.
 * `H0 Γ₀ p δ` and `H2 Γ₀ p δ`: the conditions (H0) and (H2) of Section 9.33.
 * `CaseBAt L Δ p`: the conclusion of Theorem 9.41.4 for the field `L`. For every `x` with `x^p ∈ L \ L^p` some `d ∈ L` has `ν(x - d) ∉ Δ`.
-* `FarFromLowDegreeStatement p` (**Lemma 9.41.2**, open) and `CaseBEveryPrimeStatement p` (**Theorem 9.41.4**, open).
+* `FarFromLowDegreeStatement p` (**Lemma 9.41.2**, open) and `CaseBEveryPrimeStatement p` (**Theorem 9.41.4**, proved in `Singularity.T5CaseBProof`).
 
 ## Main results
 
@@ -34,8 +34,8 @@ We work in `M = HahnSeries ℝ k` over a field `k` of characteristic `p`, with t
 
 ## What is not proved
 
-* Lemma 9.41.2 is open (`FarFromLowDegreeStatement`). Its proof needs the defect formula for henselian fields and Lemma 9.41.1, part 3.
-* Theorem 9.41.4 is open (`CaseBEveryPrimeStatement`). The steps above are proved. The missing parts are Lemma 9.41.2, the decomposition of `L'_Δ` into components in `L_Δ` (Lemma 9.41.1, part 3) and the series `T_ρ` of Step 1.
+* Lemma 9.41.2 is open (`FarFromLowDegreeStatement`). Its proof needs the defect formula for henselian fields.
+* Theorem 9.41.4 (`CaseBEveryPrimeStatement`) is not proved in this file. `Singularity.T5CaseBProof.caseBEveryPrimeStatement` proves it. That proof gets the chain of Lemma 9.41.3 by induction on the degree, so it does not use Lemma 9.41.2.
 * Corollary 9.41.5, parts 3 to 5, are not linked. Part 3 needs Theorem 9.33.24 and the removal lemma, and part 4 needs Proposition 9.33.40. These are not in Lean.
 * Target T5 is not proved.
 
@@ -381,7 +381,7 @@ def FarFromLowDegreeStatement (p : ℕ) [Fact p.Prime] : Prop :=
       FarFromLowDegree p (LPD k Γ₀ Δ p (ySeries p hδ a))
         (rootSeries hδ (Fact.out : p.Prime).pos a)
 
-/-- **Theorem 9.41.4 (open).** Assume (H0) and (H2), let `p` be prime and let `Δ` be admissible. Then `L_Δ` has Case B: for every `c ∈ L_Δ \ L_Δ^p` some `d ∈ L_Δ` has `ν(c^{1/p} - d) ∉ Δ`. This statement is not proved here. The steps proved above are Lemma 9.41.3 from Lemma 9.41.2, Step 2 and Steps 3 to 5. -/
+/-- **Theorem 9.41.4.** Assume (H0) and (H2), let `p` be prime and let `Δ` be admissible. Then `L_Δ` has Case B: for every `c ∈ L_Δ \ L_Δ^p` some `d ∈ L_Δ` has `ν(c^{1/p} - d) ∉ Δ`. The proof is `Singularity.T5CaseBProof.caseBEveryPrimeStatement`. It does not use Lemma 9.41.2. -/
 def CaseBEveryPrimeStatement (p : ℕ) [Fact p.Prime] : Prop :=
   ∀ (k : Type) [Field k] [CharP k p] [IsAlgClosed k] {ι : Type} [Finite ι]
     (Γ₀ : AddSubgroup ℝ) (_ : Module.Basis ι ℤ Γ₀) {δ : ℕ → ℝ} (hδ : IsExponentSeq Γ₀ δ)
