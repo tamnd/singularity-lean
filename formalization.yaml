@@ -29120,11 +29120,11 @@ status:
     - name: Singularity.T5SettingHAttained.HK0AlgMaximal
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Each y in H algebraic over K_0 lies in h(K_0), from (M1) of Section 3.55. This is a definition of a proposition, not an axiom. It is open.'
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Each y in H algebraic over K_0 lies in h(K_0), from (M1) of Section 3.55. This is a definition of a proposition, not an axiom. T5SettingHAlgMax.hK0AlgMaximal proves it when Gamma has a finite basis over Z. It is false for some Gamma that is not finitely generated.'
     - name: Singularity.T5SettingHAttained.InterAlgOverK0
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Each element of N_1 inf B_2 is algebraic over K_0, from the transcendence degree of K_0(t_1, t_2). This is a definition of a proposition, not an axiom. It is open.'
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Each element of N_1 inf B_2 is algebraic over K_0, from the transcendence degree of K_0(t_1, t_2). This is a definition of a proposition, not an axiom. T5SettingHAlgMax.interAlgOverK0 proves it in Setting H.'
     - name: Singularity.T5SettingHAttained.inf_eq_hK0
       kind: theorem
       status: proved
@@ -29145,6 +29145,46 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 6, from NineTermConverse.'
+    - name: Singularity.T5SettingHAlgMax.exists_coeffs_iff_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. A root of a nonzero polynomial with coefficients in the image of F is algebraic over F.'
+    - name: Singularity.T5SettingHAlgMax.isAlg_trans
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. The transitivity of algebraic elements for subfields A <= B of Omega.'
+    - name: Singularity.T5SettingHAlgMax.isAlg_of_cleared
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. If A <= N, y in N, t is transcendental over N and Phi(t, y) = 0 for a nonzero Phi over A, then y is algebraic over A.'
+    - name: Singularity.T5SettingHAlgMax.isAlg_of_mem_inf
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. If A <= N, t is transcendental over N and B is algebraic over A(t), then N inf B is algebraic over A.'
+    - name: Singularity.T5SettingHAlgMax.henselianLocalRing_of_isHenselian
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. The image in Omega of a henselian subfield of the Hahn field has a henselian valuation ring.'
+    - name: Singularity.T5SettingHAlgMax.mem_henselization_of_isAlg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Fact (M1) of Section 3.55 in Setting H: each z in H algebraic over K_0 lies in the henselization of k(x^b) for a basis b of Gamma.'
+    - name: Singularity.T5SettingHAlgMax.hK0AlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 1: the named proposition HK0AlgMaximal holds when Gamma has a finite basis over Z. It is false for some Gamma that is not finitely generated.'
+    - name: Singularity.T5SettingHAlgMax.isAlg_K0_of_mem_hK0
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Each element of h(K_0) is algebraic over K_0.'
+    - name: Singularity.T5SettingHAlgMax.interAlgOverK0
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 1: the named proposition InterAlgOverK0 holds if h(K_0) <= N_1, t_2 is transcendental over N_1 and B_2 is algebraic over h(K_0)(t_2).'
+    - name: Singularity.T5SettingHAlgMax.inf_eq_hK0_of_basis
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 1: N_1 inf B_2 = h(K_0) without named propositions, when Gamma has a finite basis over Z.'
     - name: Singularity.T5TestTwoExponents.lam
       kind: definition
       status: proved

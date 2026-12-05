@@ -31,7 +31,7 @@ This file is part of the Lean plan of Target T5 (milestone S13, issue #678), Lev
 ## What is not proved
 
 * Target T5 is not proved. No box of issue #678 is closed by this file.
-* `HK0AlgMaximal` (each `y ∈ H` algebraic over `K₀` lies in `h(K₀)`, from (M1) of Section 3.55) and `InterAlgOverK0` (each element of `N₁ ∩ B₂` is algebraic over `K₀`, from the transcendence degree of `K₀(t₁, t₂)`) are named propositions, not proved.
+* `HK0AlgMaximal` (each `y ∈ H` algebraic over `K₀` lies in `h(K₀)`, from (M1) of Section 3.55) and `InterAlgOverK0` (each element of `N₁ ∩ B₂` is algebraic over `K₀`, from the transcendence degree of `K₀(t₁, t₂)`) are named propositions here. `Singularity.T5SettingHAlgMax` proves `HK0AlgMaximal` when `Γ` has a finite basis over `ℤ` and `InterAlgOverK0` in Setting H, and `Singularity.T5SettingHAlgMax.inf_eq_hK0_of_basis` is `inf_eq_hK0` without them. `HK0AlgMaximal` is false for some `Γ` that is not finitely generated.
 * `NineTermConverse`, the converse of Lemma 9.35.19, part 6, is a named proposition. It needs the linear disjointness of `N₁` and `B₂` over `h(K₀)` (Lang, Algebra, Chapter VIII, Theorem 4.12).
 * That `B₂` is algebraic over `h(K₀)(t₂)` is a hypothesis. The transitivity of algebraicity from `h(K₀(t₂))` is not formalized.
 * That `F(W)` with `M(F) = {1}` is a t-coordinate (Lemma 9.26.10, part 2), case (0) of Theorem 9.35.4, and Theorem 9.28.27 are not in Lean. So Theorem 9.35.18 is proved only in its frame part.
