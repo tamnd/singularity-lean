@@ -30325,6 +30325,178 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. Corollary 9.37.17 and item 4 of Example 9.37.18 in characteristic p with no open hypothesis and for each field k: regime (A) for B = K_0(Y) has a member.'
+    - name: Singularity.T5CaseBDistances.IsAdmissible
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Admissible groups (the Setting of Section 9.41): Delta contains Gamma_0, and n Delta lies in Gamma_0 for some n >= 1 prime to p.'
+    - name: Singularity.T5CaseBDistances.IsAdmissible.mem_of_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 1, the main step: if x is in Delta and p x is in Gamma_0, then x is in Gamma_0.'
+    - name: Singularity.T5CaseBDistances.IsAdmissible.div_not_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 1: for g in Gamma_0 outside p Gamma_0, g/p is not in Delta.'
+    - name: Singularity.T5CaseBDistances.orderTop_sum_eq_inf
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The value of a finite sum whose nonzero terms have pairwise different values is the least value of a term.'
+    - name: Singularity.T5CaseBDistances.orderTop_sum_shift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 2: if the shifts a_i lie in pairwise different cosets of Delta and f_i is in H_Delta, then nu(sum u^(a_i) f_i) is the least value a_i + nu(f_i).'
+    - name: Singularity.T5CaseBDistances.exists_orderTop_sum_shift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 2: a nonzero sum has the value a_i + nu(f_i) of a term with f_i nonzero.'
+    - name: Singularity.T5CaseBDistances.eq_zero_of_sum_shift_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 2, the uniqueness: if sum u^(a_i) f_i = 0, then every f_i is 0.'
+    - name: Singularity.T5CaseBDistances.orderTop_add_sub_eq_min
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Formula (33.7): if x_0 - d is in H_Delta and nu(r) = m is not in Delta, then nu(x_0 + r - d) = min(nu(x_0 - d), m).'
+    - name: Singularity.T5CaseBDistances.DistGE
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. D(f) >= D: for every r < D some d in F has nu(f - d) > r.'
+    - name: Singularity.T5CaseBDistances.DistNA
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. D(f) = D, and the distance is not attained.'
+    - name: Singularity.T5CaseBDistances.distNA_of_mem_HD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 4: for K_Delta in F in H_Delta and f in H_Delta, a finite distance D(f) is not attained.'
+    - name: Singularity.T5CaseBDistances.DistNA.mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 5: D(t a) = nu(t) + D(a) for t a nonzero element of F, not attained when D(a) is not attained.'
+    - name: Singularity.T5CaseBDistances.DistNA.add_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 5: D(a + s) = D(a) for s in F.'
+    - name: Singularity.T5CaseBDistances.DistGE.add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 5: D(a + b) >= min(D(a), D(b)).'
+    - name: Singularity.T5CaseBDistances.DistNA.add_distGE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 6 (Lemma 9.34.14): if D(a) is not attained and D(b) > D(a), then D(a + b) = D(a), not attained.'
+    - name: Singularity.T5CaseBDistances.distNA_seqSeries
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 7 (Lemma 9.33.27 without (H0)): a class series with exponents in Delta that increase to alpha outside Delta has the distance alpha to every F between K_Delta and the good series, and it is not attained.'
+    - name: Singularity.T5CaseBDistances.LD
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The field L_Delta, the henselization of B_Delta = K_Delta(Y).'
+    - name: Singularity.T5CaseBDistances.henselization_le_goodSub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. If Y has a good support, then every element of L_Delta has a good support.'
+    - name: Singularity.T5CaseBDistances.distNA_seqSeries_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 7, for F = L_Delta.'
+    - name: Singularity.T5CaseBDistances.exists_orderTop_eq_of_distGE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Step 5 of Theorem 9.41.4 with formula (33.7): if nu(r) = m and D(x_0) > m, then some d in F has nu(x_0 + r - d) = m.'
+    - name: Singularity.T5CaseBEveryPrime.eval_prod_ne_zero_and_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The main step of Lemma 9.41.3 for a monic product: if nu(z - theta) < 0 for each root, then P(z) is not 0 and nu(P(z)) < nu(P''(z)).'
+    - name: Singularity.T5CaseBEveryPrime.orderTop_eval_lt_derivative
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The main step of Lemma 9.41.3: if G splits and every root theta has nu(z - theta) < 0, then nu(G(z)) < nu(G''(z)).'
+    - name: Singularity.T5CaseBEveryPrime.FarFromLowDegree
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The conclusion of Lemma 9.41.2 for a field L'' and an element z: every nonzero polynomial over L'' of degree less than p splits, and every root theta has nu(z - theta) < 0.'
+    - name: Singularity.T5CaseBEveryPrime.hasseDeriv_eval_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.3, the finiteness, from FarFromLowDegree: F^[i](z) is not 0 for i <= deg F < p.'
+    - name: Singularity.T5CaseBEveryPrime.orderTop_hasseDeriv_eval_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.3, the chain, from FarFromLowDegree: nu(F^[i](z)) < nu(F^[i+1](z)) for i < deg F < p.'
+    - name: Singularity.T5CaseBEveryPrime.eval_add_eq_sum_hasseDeriv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Taylor formula F(z + w) = sum_i F^[i](z) w^i.'
+    - name: Singularity.T5CaseBEveryPrime.orderTop_hasseDeriv_eval_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Step 2 of Theorem 9.41.4: if the values kappa_i have gaps at least epsilon and nu(w) > -epsilon, then nu(F^[i](z + w)) = kappa_i.'
+    - name: Singularity.T5CaseBEveryPrime.distNA_component
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Step 4 of Theorem 9.41.4: the distance of the component x_sigma_1, not attained.'
+    - name: Singularity.T5CaseBEveryPrime.distGE_component
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Step 5 of Theorem 9.41.4: the distance of the component x_0 is at least kappa_1.'
+    - name: Singularity.T5CaseBEveryPrime.exists_sub_orderTop_not_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Steps 4 and 5 of Theorem 9.41.4 with formula (33.7): a sum over different cosets of Delta with one component of a small distance that is not attained and the component at 0 of a large distance has nu(x - d) outside Delta for some d in F.'
+    - name: Singularity.T5CaseBEveryPrime.LPD
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The field L''_Delta = L_Delta(u^(g/p) : g in Gamma_0).'
+    - name: Singularity.T5CaseBEveryPrime.H0
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Condition (H0) of Section 9.33: the class 0 does not recur.'
+    - name: Singularity.T5CaseBEveryPrime.H2
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Condition (H2) of Section 9.33: two recurring classes whose difference is not 0 in Gamma_0/p Gamma_0.'
+    - name: Singularity.T5CaseBEveryPrime.exists_recurring_ne_zero_of_H2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. (H2) gives a recurring class that is not 0, the hypothesis of Lemmas 9.41.2 and 9.41.3.'
+    - name: Singularity.T5CaseBEveryPrime.CaseBAt
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The conclusion of Theorem 9.41.4 for a field L: for every x with x^p in L and not a p-th power in L, some d in L has nu(x - d) outside Delta.'
+    - name: Singularity.T5CaseBEveryPrime.FarFromLowDegreeStatement
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.2: Z is far from every element of degree less than p over L''_Delta. Not proved. The proof needs the defect formula for henselian fields and Lemma 9.41.1, part 3.'
+    - name: Singularity.T5CaseBEveryPrime.CaseBEveryPrimeStatement
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Theorem 9.41.4: Case B of Remark 9.33.34 for every prime under (H0) and (H2). Not proved. The steps of the proof are proved in this module; the missing parts are Lemma 9.41.2, Lemma 9.41.1, part 3, and the series T_rho of Step 1.'
+    - name: Singularity.T5CaseBEveryPrime.hasseChain_of_statement
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.3 from Lemma 9.41.2 (FarFromLowDegreeStatement) under (H2).'
+    - name: Singularity.T5CaseBEveryPrime.mem_of_pow_mem_of_caseBAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Corollary 9.41.5, part 2, from Case B: if x is in H_Delta and x^p is in L, then x is in L.'
+    - name: Singularity.T5CaseBEveryPrime.exists_orderTop_not_mem_of_caseBAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Corollary 9.41.5, part 1, from Case B: if y is not in L and y^(p^s) is in L, then L(y) has an element of value outside Delta.'
+    - name: Singularity.T5CaseBEveryPrime.mem_of_pow_mem_of_statement
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Corollary 9.41.5, part 2, from Theorem 9.41.4 (CaseBEveryPrimeStatement).'
+    - name: Singularity.T5CaseBEveryPrime.exists_orderTop_not_mem_of_statement
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Corollary 9.41.5, part 1, from Theorem 9.41.4 (CaseBEveryPrimeStatement): L_Delta has no proper immediate purely inseparable algebraic extension.'
+    - name: Singularity.T5CaseBEveryPrime.noImmediateSqrt_of_caseBAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. For p = 2, Case B at L_Delta = h(B_Delta) gives T5AlgMaxSplit.NoImmediateSqrt (Theorem 9.21.9 for C_Delta).'
     - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
       kind: theorem
       status: proved
