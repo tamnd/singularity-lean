@@ -809,6 +809,7 @@ import Singularity.Valuation.T5FirstLevel
 import Singularity.Valuation.T5ExchangeTauOne
 import Singularity.Valuation.T5CoefficientCriterion
 import Singularity.Valuation.T5FarFirstCoordinate
+import Singularity.Valuation.T5ConditionC
 import Singularity.Valuation.T8Statements
 import Singularity.Valuation.T8Models
 import Singularity.Valuation.T6Statements
