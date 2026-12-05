@@ -578,6 +578,7 @@ import Singularity.Valuation.T3PolynomialLineTransport
 import Singularity.Valuation.T3PowerSeriesLine
 import Singularity.Valuation.T3LineIdeal
 import Singularity.Scheme.PatchingChains
+import Singularity.Scheme.PatchingComponents
 import Singularity.Valuation.T1MonomialChart
 import Singularity.Valuation.T1EtaleLift
 import Singularity.Valuation.T1RationalChart

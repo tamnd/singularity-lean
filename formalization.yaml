@@ -30021,3 +30021,43 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, step A2 of the blowup plan. Volume 4, Lemma 1.1.3, part 3 of the handbook. For x in I, the inverse image of I under the chart Spec R[I/x] -> Bl_I Spec R -> Spec R is invertible.'
+    - name: Singularity.mem_of_closure_singleton_inter_nonempty
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Volume 9, Proposition 12.20.2, part 2, of the handbook (note on K2 through factorization, Proposition 2.2, part 2), in topological form. If the closure of a point meets L and L lies in the open set U, then the point lies in U.'
+    - name: Singularity.closure_diff_inter_eq_empty
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Volume 9, Proposition 12.20.2, part 3, of the handbook (note, Proposition 2.2, part 3), in topological form. If L lies in the open set U, then the closure of A \ U does not meet L.'
+    - name: Singularity.hasBadChain_iff_exists_component
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Volume 9, Theorem 12.20.3 of the handbook (note, Theorem 2.4), the form with bad chains. For an open set A and finitely many closures of points Γ i, there is a bad chain if and only if a point x of Φ ∩ (A \ U) has a connected component in Φ ∩ A whose closure meets L.'
+    - name: Singularity.weakPatching_iff_not_exists_component
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Volume 9, Theorem 12.20.3 of the handbook (note, Theorem 2.4), the chain criterion on the connected components of Φ ∩ A, in topological form, with A open.'
+    - name: Singularity.NoComponentMeets
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686. Claim A of the proof of Theorem 3.24.13 in topological form, Volume 9, Corollary 12.20.4, part 2, of the handbook (note, Corollary 2.6, part 2): no set Γ i meets both L and A.'
+    - name: Singularity.noComponentMeets_iff_inter_eq_empty
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Volume 9, Corollary 12.20.4 of the handbook (note, Corollary 2.6, parts 2 and 3), in topological form. Claim A holds if and only if no point of Φ ∩ A has a closure that meets L.'
+    - name: Singularity.noComponentMeets_iff_exists_isOpen
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Volume 9, Corollary 12.20.4 of the handbook (note, Corollary 2.6, parts 2 and 5), in topological form. Claim A holds if and only if an open set N that contains L does not meet Φ ∩ A.'
+    - name: Singularity.weakPatching_of_noComponentMeets
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Volume 9, Corollary 12.20.4 of the handbook (note, Corollary 2.6, the consequence (A^w)) and Corollary 3.67.5, part 3, in topological form. Claim A gives (A^w) for finitely many closed sets Γ i.'
+    - name: Singularity.noComponentMeets_iff_forall_weakPatching
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Volume 9, Proposition 12.20.5 of the handbook (note, Proposition 2.7), the minimality of Claim A, in topological form. If each Γ i that meets A has a point q of A whose closure does not meet L, then Claim A holds if and only if (A^w) holds for each open set U'' with L ⊆ U'' ⊆ U.'
+    - name: Singularity.Algebra.LocalSubring.eq_of_le_of_isDiscreteValuationRing
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Volume 9, Theorem 12.20.18 of the handbook, Step 4 of the proof for t = 2 (note, Theorem 4.5, Step 4). A discrete valuation ring with fraction field K is equal to each local subring of K that dominates it.'
