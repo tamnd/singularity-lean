@@ -88,7 +88,9 @@ theorem exists_mul_eq_one {V : ValuationSubring K} {x x' : Fin m → K} (hx' : �
         div_self ((V.valuation.ne_zero_iff).2 (laurentMonomial_ne_zero hx' _))]
     exact (sub_eq_zero.1 (hfree _ h1)).symm
   ext j l
-  rw [Matrix.mul_apply_eq_vecMul, Matrix.of_apply, hj j, Matrix.one_apply, Pi.single_apply]
+  rw [Matrix.mul_apply_eq_vecMul]
+  change (b j ᵥ* A) l = _
+  rw [hj j, Matrix.one_apply, Pi.single_apply]
   by_cases hjl : j = l
   · subst hjl
     simp
@@ -286,7 +288,7 @@ theorem exists_unitChange {x : Fin m → F} (hx : ∀ i, x i ≠ 0) (hfree : Has
     rw [hx2, laurentMonomial_mul_pi, ← laurentMonomial_vecMul hx'F c a, map_mul,
       valuation_laurentMonomial_eq_one hu1, one_mul]
   obtain ⟨B, hBA⟩ := exists_mul_eq_one hx'F hfree' hfull hA
-  have hAB : a * B = 1 := Matrix.mul_eq_one_comm.1 hBA
+  have hAB : a * B = 1 := mul_eq_one_comm.1 hBA
   -- Step 3: the change by units.
   let w : Fin m → Aˣ := fun j => ∏ i, u i ^ B j i
   have hwF : ∀ j, (((w j : Aˣ) : A) : F) = laurentMonomial uF (B j) := by
@@ -327,7 +329,8 @@ theorem exists_unitChange {x : Fin m → F} (hx : ∀ i, x i ≠ 0) (hfree : Has
     rw [← hrsp.2, hcard]
   have hcard'' : S''.card + (∅ : Finset A).card ≤ m + 2 := by
     rw [Finset.card_empty, add_zero]
-    have h1 := Finset.card_insert_le t₂ (insert t₁ (Finset.univ.image x''))
+    have h1 : S''.card ≤ (insert t₁ (Finset.univ.image x'')).card + 1 :=
+      Finset.card_insert_le _ _
     have h2 := Finset.card_insert_le t₁ (Finset.univ.image x'')
     have h3 : (Finset.univ.image x'').card ≤ m :=
       (Finset.card_image_le).trans (by rw [Finset.card_univ, Fintype.card_fin])
@@ -376,6 +379,7 @@ theorem adjoin_range_eq_of_unitChange {x : Fin m → F} {A : Subalgebra k F} {x'
   refine le_antisymm (adjoin_le_iff.2 ?_) (adjoin_le_iff.2 ?_)
   · rintro _ ⟨j, rfl⟩
     obtain ⟨b, hb⟩ := h1 j
+    show ((x'' j : A) : F) ∈ _
     rw [hb]
     exact laurentMonomial_mem_adjoin x b
   · rintro _ ⟨i, rfl⟩
