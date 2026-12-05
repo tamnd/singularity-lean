@@ -31309,3 +31309,67 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, step A5 of the blowup plan, part 1. Volume 4, Theorem 1.1.2 of the handbook, over an affine open set. Let X be locally Noetherian and let U be an affine open set of X. The blowup of Spec of the Noetherian ring of sections of X on U along the ideal D(U), followed by the map to X, is a blowup over U. This is step A4 moved to X by isInvertibleInverseImage_comp_fromSpec_iff.'
+    - name: Singularity.blowupGlueProj
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. The morphism from a blowup Y_U over the affine open set U to the open subscheme U.'
+    - name: Singularity.blowupGlueTrans
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. The morphism Y_U -> Y_V over X for affine open sets U in V, by the universal property of the blowup Y_V over V.'
+    - name: Singularity.blowupGlueTrans_refl
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. The morphism Y_U -> Y_U of blowupGlueTrans is the identity, by the uniqueness.'
+    - name: Singularity.blowupGlueTrans_trans
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. The morphisms of blowupGlueTrans are compatible with composition, by the uniqueness.'
+    - name: Singularity.blowupGlueFunctor
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. The blowups over the affine open sets of X as a functor on the affine open sets.'
+    - name: Singularity.blowupGlueTrans_proj
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. The morphisms of blowupGlueTrans commute with the maps to the affine open sets.'
+    - name: Singularity.blowupGlue_isPullback
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. The restriction of the blowup Y_V over V to an affine open set U in V is the blowup Y_U. The pullback of Y_V to U is an open subscheme of Y_V, so it is locally Noetherian, and the universal property of Y_U gives the inverse of the map from Y_U.'
+    - name: Singularity.blowupGlueData
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. The relative gluing datum (Mathlib Scheme.Cover.RelativeGluingData) of the blowups over the affine open sets, over the cover of X by all its affine open sets. The squares of blowupGlue_isPullback are pullback squares, so no cocycle condition is necessary.'
+    - name: Singularity.ι_blowupGlueData_toBase
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. The glued scheme restricted to the piece Y_U is the blowup Y_U over U.'
+    - name: Singularity.blowupGlue_hom_ext_of_affine
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. The uniqueness for the glued scheme on an open set that lies over an affine open set U. The two morphisms factor through Y_U, and the uniqueness of Y_U applies.'
+    - name: Singularity.blowupGlue_hom_ext
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. The uniqueness for the glued scheme: two morphisms T -> Y from a locally Noetherian scheme over X are equal if the inverse image of D on T is invertible. They agree on the preimage of each affine open set of X.'
+    - name: Singularity.isBlowup_blowupGlueData_toBase
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. Volume 4, Theorem 1.1.2 of the handbook, for a locally Noetherian scheme. The blowups over the affine open sets glue to the blowup of X along D. The morphisms from the preimages of the affine open sets glue by the uniqueness.'
+    - name: Singularity.schemeBlowup
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. The blowup of a locally Noetherian scheme X along an ideal sheaf D, glued from the blowups of Spec of the sections of X on the affine open sets U along the ideals D(U).'
+    - name: Singularity.schemeBlowupTo
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. The morphism from the blowup of X along D to X.'
+    - name: Singularity.isBlowup_schemeBlowupTo
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. Volume 4, Theorem 1.1.2 of the handbook, the existence of the blowup. For a locally Noetherian scheme X and an ideal sheaf D on X, schemeBlowupTo D satisfies IsBlowup.'
+    - name: Singularity.exists_isBlowup
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. The blowup of a locally Noetherian scheme along an ideal sheaf exists: there is a morphism f : Y -> X with IsBlowup f D. An ideal sheaf of Mathlib (IdealSheafData) is given by its ideals on the affine open sets, so it is quasi-coherent. Projectivity of the blowup of a quasi-projective variety is not in this step.'

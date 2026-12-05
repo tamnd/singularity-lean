@@ -20,6 +20,7 @@ import Singularity.Surface.Blowup.UniversalChart
 import Singularity.Surface.Blowup.UniversalAffine
 import Singularity.Surface.Blowup.UniversalLocal
 import Singularity.Surface.Blowup.UniversalOpen
+import Singularity.Surface.Blowup.UniversalGlue
 
 /-!
 # The blowup of an ideal
@@ -46,6 +47,7 @@ This module collects the files on the blowup of an ideal of Volume 4, Section 1.
 * `Singularity.Surface.Blowup.UniversalAffine`: Volume 4, Theorem 1.1.2, part 3, for an affine Noetherian scheme `Spec B`. If the inverse image of `I` on `Spec B` is invertible, then each morphism `Spec B ⟶ Spec A` factors through the blowup in exactly one way. The local morphisms of `UniversalChart` glue over a cover of `Spec B` by basic open sets.
 * `Singularity.Surface.Blowup.UniversalLocal`: Volume 4, Theorem 1.1.2, for the base `Spec A` of a Noetherian ring `A`. The blowup `Bl` is locally Noetherian, the inverse image of `I` on `Bl` is invertible, and each morphism from a locally Noetherian scheme with an invertible inverse image of `I` factors through `Bl` in exactly one way. So `Singularity.IsBlowup` holds for `Bl ⟶ Spec A`. The morphisms of `UniversalAffine` glue over an affine open cover.
 * `Singularity.Surface.Blowup.UniversalOpen`: Volume 4, Theorem 1.1.2, on an open set. `Singularity.IsBlowupOver f D U` is the blowup of the open set `U` of `X` along `D`, with the universal property for the morphisms with image in `U`. The restriction of a blowup to the preimage of an open set is the blowup over the open set, and two blowups over `U` are isomorphic over `X`. For a locally Noetherian scheme `X` and an affine open set `U`, the blowup of `Spec Γ(X, U)` along the ideal `D(U)` is the blowup over `U`.
+* `Singularity.Surface.Blowup.UniversalGlue`: Volume 4, Theorem 1.1.2, for a locally Noetherian scheme `X` and an ideal sheaf `D` on `X`. The blowups over the affine open sets of `X` glue to the blowup of `X` along `D` (`Singularity.isBlowup_schemeBlowupTo`, `Singularity.exists_isBlowup`). The gluing is a relative gluing datum over the cover of `X` by all its affine open sets, and the uniqueness gives the maps between the pieces and the universal property.
 
-Part 2 of Theorem 1.1.2, the blowup of a scheme that is not affine as a glued scheme, part 3 of Theorem 1.1.7 and the isomorphism of schemes `E ≅ ℙ¹_κ` are not in this module yet. The statements of Theorem 3.1.8 on `E` are on points of the blowup, not on subschemes.
+Part 2 of Theorem 1.1.2, the blowup of a quasi-projective variety as a quasi-projective variety, part 3 of Theorem 1.1.7 and the isomorphism of schemes `E ≅ ℙ¹_κ` are not in this module yet. The statements of Theorem 3.1.8 on `E` are on points of the blowup, not on subschemes.
 -/
