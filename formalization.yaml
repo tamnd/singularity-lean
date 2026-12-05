@@ -28411,8 +28411,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The henselization h(B), modeled as the smallest henselian subfield of the Hahn series that contains B.'
     - name: Singularity.T5RegimeANonempty.HenselizationInClosure
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Lemma 3.57.1: the henselization h(B) lies in the completion of B. Mathlib has no henselization of a valued field, so this stays a named hypothesis of Corollary 9.37.17.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Lemma 3.57.1: the henselization h(B) lies in the completion of B. Proved as Singularity.T5HenselInClosure.henselizationInClosure.'
     - name: Singularity.T5RegimeANonempty.not_isInClosure_baseField
       kind: theorem
       status: proved
@@ -28469,6 +28469,38 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Example 9.37.18: (NR) holds for delta_n = (6 - 3 sqrt 3)^n with p = 3, so regime (A) is nonempty for this sequence.'
+    - name: Singularity.T5HenselInClosure.closureField
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The closure of a subfield B of the Hahn series, as a subfield (Lemma 3.57.1, part 1).'
+    - name: Singularity.T5HenselInClosure.exists_limit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The Hahn series over the reals are complete: a sequence with nu(x_n - x_m) >= r_m for m <= n, with r_m not bounded above, has a limit L with nu(L - x_n) >= r_n.'
+    - name: Singularity.T5HenselInClosure.isAdicComplete_intRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The valuation ring of a closed subfield C is pi-adically complete for every pi in C with 0 < nu(pi) < infinity.'
+    - name: Singularity.T5HenselInClosure.isHenselian_of_closed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. A closed subfield of the Hahn series is henselian, by IsAdicComplete.henselianRing of Mathlib (Newton iteration).'
+    - name: Singularity.T5HenselInClosure.isHenselian_closureField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Lemma 3.57.1, part 1: the closure of a subfield B is henselian.'
+    - name: Singularity.T5HenselInClosure.henselizationInClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Lemma 3.57.1, part 1: the henselization h(B) lies in the completion of B. This proves HenselizationInClosure.'
+    - name: Singularity.T5HenselInClosure.corollary_9_37_17'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Corollary 9.37.17 with no hypothesis: if Gamma_0 has a finite Z-basis and R = {0}, then Z is not in the completion of L = h(K_0(Y)), and Z is not in L.'
+    - name: Singularity.T5HenselInClosure.corollary_9_37_17_series'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Corollary 9.37.17 for Z = sum_n a_n u^(-delta_n/p) with no hypothesis: Z^p = Y, Z is not in the completion of L = h(K_0(Y)), Z is not in L, and [L(Z) : L] = p.'
     - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
       kind: theorem
       status: proved

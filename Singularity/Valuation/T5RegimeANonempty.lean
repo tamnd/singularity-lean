@@ -21,7 +21,7 @@ As in `Singularity.Valuation.T5ConditionNR`, the value group is a subgroup `Γ�
 * `baseField Γ₀ Y` is the base `B = K₀(Y)`, and `polyRing Γ₀ Y` is the ring `K₀[Y]`.
 * `IsHenselian L`: Hensel's lemma for simple roots holds in the subfield `L` of `HahnSeries ℝ k`.
 * `henselization B` is the least henselian subfield of `HahnSeries ℝ k` that contains `B`. This is the henselization `h(B)` inside the big field.
-* `HenselizationInClosure k` is Lemma 3.57.1, part 1, for the subfields of `HahnSeries ℝ k`: the henselization of a subfield lies in its completion. This is an open statement in Lean (see below).
+* `HenselizationInClosure k` is Lemma 3.57.1, part 1, for the subfields of `HahnSeries ℝ k`: the henselization of a subfield lies in its completion. It is proved in `Singularity.T5HenselInClosure` (`henselizationInClosure`).
 * `seqSeries e he a = ∑ₙ aₙ u^{eₙ}` for a strictly increasing sequence `e`, and `headSum e a N = ∑_{n < N} aₙ u^{eₙ}`.
 * `rootSeries hδ hp a = ∑ₙ aₙ u^{-δₙ/p}` is the element `Z`, and `ySeries hδ a = ∑ₙ aₙ^p u^{-δₙ}` is the element `Y` with `cₙ = aₙ^p`.
 
@@ -38,7 +38,7 @@ As in `Singularity.Valuation.T5ConditionNR`, the value group is a subgroup `Γ�
 ## What is not proved
 
 * Target T5 is not proved, and this file closes no field of (O2).
-* `HenselizationInClosure k` (Lemma 3.57.1, part 1, inside `HahnSeries ℝ k`) is not proved. It needs that the closure of a subfield of `HahnSeries ℝ k` is henselian, that is Hensel's lemma for complete fields of rank one, for subfields of a Hahn field. Mathlib has no henselization of a valued field and no Hensel's lemma in this form. The results on `h(B)` take this statement as a hypothesis. The results on `B` and on every subfield `L` inside the completion of `B` do not need it.
+* `HenselizationInClosure k` (Lemma 3.57.1, part 1, inside `HahnSeries ℝ k`) is not proved in this file. The results on `h(B)` take it as a hypothesis. It is proved in `Singularity.T5HenselInClosure`, which also gives the forms of Corollary 9.37.17 with no hypothesis (`corollary_9_37_17'`, `corollary_9_37_17_series'`). The results on `B` and on every subfield `L` inside the completion of `B` do not need it.
 * Proposition 9.33.30 is proved in the parts that Corollary 9.37.17 uses: `Z^p = Y`, and `X^p - Y` is irreducible over every subfield that contains `Y` and not `Z`. The handbook proves `Z ∉ L_Δ` for every admissible `Δ` with a `p`-basis of `L_Δ` (Lemma 9.33.6, part 1). That argument is not in Lean. Here `Z ∉ h(B)` comes from the stronger fact that `Z` is not in the completion. The extension `L(Z)/L` is immediate because `L(Z)` lies in `H` (value group `Γ₀`, residue field `k`). This is not stated in Lean, since Mathlib has no immediate extensions of valued fields.
 * The members of regime (A): the distance statements are proved, but not that `z = μZ + x` is of algebraic type over `B` (Definition 3.58.2 and Lemma 3.58.4 of Kaplansky's theory), and not the existence of an `x ∈ u^{Ng₁}k[[u^{g₁}]]` that is transcendental over `B(Z)`. Mathlib has no pseudo Cauchy sequences.
 * The coefficients `cₙ` of `Y` are written as `aₙ^p`. For `k` perfect, for instance algebraically closed, every family `(cₙ)` has this form.
@@ -151,7 +151,7 @@ theorem le_henselization (B : Subfield (HahnSeries ℝ k)) : B ≤ henselization
   le_sInf fun _ hL => hL.1
 
 variable (k) in
-/-- **Lemma 3.57.1, part 1, inside `HahnSeries ℝ k` (open in Lean).** The henselization of a subfield `B` lies in the completion of `B`. The valuation has rank one, since its values lie in `ℝ`. -/
+/-- **Lemma 3.57.1, part 1, inside `HahnSeries ℝ k`.** The henselization of a subfield `B` lies in the completion of `B`. The valuation has rank one, since its values lie in `ℝ`. This is proved as `Singularity.T5HenselInClosure.henselizationInClosure`. -/
 def HenselizationInClosure : Prop :=
   ∀ B : Subfield (HahnSeries ℝ k), ∀ x ∈ henselization B, IsInClosure B x
 
