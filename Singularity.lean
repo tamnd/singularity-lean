@@ -337,6 +337,7 @@ import Singularity.Valuation.T7CaseRCited
 import Singularity.Valuation.T7RadicalStepM
 import Singularity.Valuation.T7UnobstructedStep
 import Singularity.Valuation.T7ObstructedCharts
+import Singularity.Valuation.T7StepDerivation
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof

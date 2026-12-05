@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the algebra of the derivation of the step for case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7StepDerivation.lean` (Volume 9, Section 11.38). `Singularity.T7StepDerivation.finrank_derivation_eq_one` shows that the derivations of the step form a line, spanned by a derivation $D$ with $D\theta = 1$ and $D^p = 0$. `Singularity.T7StepDerivation.apply_taylorProj` and `Singularity.T7StepDerivation.taylorProj_sub_mem` are Lemma 11.38.2, part 2, for the Taylor projection. `Singularity.T7StepDerivation.isUnobstructedStep_of_isGoodRing` is Corollary 11.38.5, part 1: if $m$ of the $m + 1$ parameters of a good ring of $L$ lie in $K$, then the step is unobstructed.
+
 ## 0.10.11 - 2026-12-05
 
 This release adds the algebra and the arithmetic of the refereed case (R) of the kernel K1 for Target T8 (handbook Sections 12.16 and 12.22), the modules for Sections 9.63, 9.64 and 9.65 of Target T5, and the charts of the obstructed step of Target T7.

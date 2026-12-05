@@ -28185,6 +28185,114 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. In an obstructed step, no element of K^p(a) that is not a p-th power is a full monomial on a regular local ring along V.'
+    - name: Singularity.T7StepDerivation.isPStep_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. If L = K[z] with z^p = a and a is not a p-th power in K, then L^p is in K and [L : K] = p.'
+    - name: Singularity.T7StepDerivation.not_mem_range_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. If z^p = a and a is not a p-th power in K, then z is not in K.'
+    - name: Singularity.T7StepDerivation.exists_stepDerivation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.38 of the handbook: there is a derivation D of L over K with D z = 1, D^p = 0 and the kernel K, and each derivation of L over K is a multiple of D.'
+    - name: Singularity.T7StepDerivation.finrank_derivation_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The derivations of L over K form a vector space of dimension 1 over L.'
+    - name: Singularity.T7StepDerivation.invFact
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. A natural number that represents 1 / i! modulo p.'
+    - name: Singularity.T7StepDerivation.taylorProj
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.38.2 of the handbook: the Taylor projection pi(s) = sum over i < p of (-y)^i / i! D^i(s).'
+    - name: Singularity.T7StepDerivation.natCast_eq_zmod
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. A natural number and its residue modulo p have the same image in a ring of characteristic p.'
+    - name: Singularity.T7StepDerivation.natCast_invFact_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. For i + 1 < p, the product of (i + 1) and invFact (i + 1) is invFact i in a ring of characteristic p.'
+    - name: Singularity.T7StepDerivation.invFact_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The image of invFact 0 is 1.'
+    - name: Singularity.T7StepDerivation.apply_pow_apply
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. D applied to D^n(s) is D^(n+1)(s).'
+    - name: Singularity.T7StepDerivation.apply_natCast_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. A derivation is linear over the natural numbers.'
+    - name: Singularity.T7StepDerivation.apply_taylorProj
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.38.2, part 2 of the handbook: if D^p = 0 and D y = 1, then D(pi(s)) = 0. No named hypothesis.'
+    - name: Singularity.T7StepDerivation.taylorProj_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.38.2, part 2 of the handbook: pi(s) - s is in the ideal yS.'
+    - name: Singularity.T7StepDerivation.taylorProj_eq_self
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. If D s = 0, then pi(s) = s.'
+    - name: Singularity.T7StepDerivation.taylorProj_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. If D c = 0, then pi(c s) = c pi(s).'
+    - name: Singularity.T7StepDerivation.laurentMonomial_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. A Laurent monomial in the powers y_i^(n_i) is a Laurent monomial in y with the exponents n_i c_i.'
+    - name: Singularity.T7StepDerivation.baseField
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The field K as an intermediate field of L over k.'
+    - name: Singularity.T7StepDerivation.mem_baseField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. An element of L lies in baseField k K L if and only if it lies in the image of K.'
+    - name: Singularity.T7StepDerivation.baseRing
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The ring S meet K as a subalgebra of K, for a subalgebra S of L.'
+    - name: Singularity.T7StepDerivation.mem_baseRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. An element of K lies in baseRing K S if and only if its image lies in S.'
+    - name: Singularity.T7StepDerivation.baseEquiv
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The isomorphism of baseRing K S with the kernel ring kerRing S (baseField k K L).'
+    - name: Singularity.T7StepDerivation.coe_baseEquiv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The image of an element under baseEquiv is its image in L.'
+    - name: Singularity.T7StepDerivation.algebraMap_baseEquiv_symm
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The image in L of the inverse of baseEquiv is the element of the kernel ring.'
+    - name: Singularity.T7StepDerivation.isUnobstructedStep_of_derivation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.38.4 (from 2 to 1) and Proposition 11.38.3, part 2 of the handbook: let S be a regular local ring of L along W with m + 1 parameters Y, where Y_o is in K for o not o_0 and the values of the last m parameters are independent. If a derivation E of S has E^p = 0, E(Y_o_0) = 1 and the kernel S meet K, then S meet K is a good ring of K, Y_o_0^p is of type T on it, and the step is unobstructed. No named hypothesis.'
+    - name: Singularity.T7StepDerivation.mem_of_isRingPBasis
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. A subsemiring that contains the p-th powers and a p-basis is the whole ring.'
+    - name: Singularity.T7StepDerivation.bijective_algebraMap_residueField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. If the residue field of V is the algebraically closed field k, then each local ring of L over k inside W has the residue field k.'
+    - name: Singularity.T7StepDerivation.isUnobstructedStep_of_isGoodRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.38.5, part 1 of the handbook: if S is a good ring of L along W and m of its m + 1 parameters lie in K, then the step is unobstructed. The proof restricts the derivation D to S with the p-basis theorem of Kunz. No named hypothesis.'
     - name: Singularity.T8Nagata.div_mem_centerLocalRing
       kind: theorem
       status: proved

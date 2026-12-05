@@ -488,6 +488,7 @@ theorem bijective_algebraMap_residueField {V : ValuationSubring K} [Algebra k V]
   rw [IsScalarTower.algebraMap_apply k S (ResidueField S)]
   exact Ideal.Quotient.eq.2 h5
 
+omit [CharP K p] in
 open scoped Classical in
 /-- **Corollary 11.38.5, part 1** (Volume 9 of the handbook). Let `k` be algebraically closed of characteristic `p`, let the residue field of `V` be `k`, let `L = K[z]` with `z ^ p = a`, where `a` is not a `p`-th power, and let `W` be a valuation ring of `L` over `V`. Let `S` be a good ring of `L` for `W` with the parameters `(X, T)`. If `m` of the `m + 1` parameters lie in `K`, then the step is unobstructed. The derivation `D` of `L` over `K` with `D θ = 1` for the last parameter `θ` maps `S` into `S`, because the parameters are a `p`-basis of `S` (Kunz). So Theorem 11.38.4 applies. -/
 theorem isUnobstructedStep_of_isGoodRing {V : ValuationSubring K} [Algebra k V]
