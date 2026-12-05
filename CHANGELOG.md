@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.1 - 2026-12-05
+
+Patch release. Step B7 of the plan for the projective bridge of Target T8 is proved (#1092): `Singularity.T8BridgeProj.weakPrincipalizationProjBridge_of_regularLocalUFD` gives the projective bridge from `RegularLocalUFD` for function fields of dimension 4, and `patchFour_of_kernelsQP_allFields_of_regularLocalUFD` gives `PatchFour p` from the kernels K1 and K2 and `RegularLocalUFD`. Box U7 of the plan for the theorem of Auslander and Buchsbaum is proved (#1086). Target T8 is not proved.
+
 ### Added
 
 - Add `Singularity/Valuation/T8ProjTwist.lean` and `Singularity/Valuation/T8BridgeProj.lean`, step B7 of the plan for the projective bridge of Target T8 (milestone S16, issue #686): the assembly of steps B1 to B6 (Volume 9, Section 12.7, Lemmas 12.7.6 and 12.7.7, Step 5 of the proof of Theorem 12.7.13). `Singularity.T8ProjTwist.exists_isScaledAtCenters_const` twists an ideal sheaf on `projModel k T` into a constant ideal, up to a nonzero factor at each center. `Singularity.T8BridgeProj.weakPrincipalizationProjBridge_of_regularLocalUFD` proves `RegularLocalUFD k K → Algebra.trdeg k K = 4 → WeakPrincipalizationProjBridge k K`. The model is the normalization of a projective model `projModel k (T'' * T₂)`. The corollaries `weakPrincipalizationProjBridgeFour_of_regularLocalUFD` and `patchFour_of_kernelsQP_allFields_of_regularLocalUFD` give `WeakPrincipalizationProjBridgeFour p` and `PatchFour p` from `RegularLocalUFD` for function fields of dimension 4, with no bridge hypothesis.
