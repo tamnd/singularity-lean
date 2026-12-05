@@ -18502,6 +18502,110 @@ status:
       kind: theorem
       status: proved
       note: "Route C report, Corollary 1.17, [Tem3, Corollary 6.3.4]. In characteristic p, with a valuation that is not trivial on k, if L contains the closure of k(y) with a finite degree over it, and x in L has a positive distance to k^a, then L has a finite degree over the closure of k(x)."
+    - name: Singularity.T3TameClosureDescent.IsKummerField
+      kind: definition
+      status: proved
+      note: "Volume 9, Definition 7.13.30, part 1, of the handbook. A Kummer field over k is k(S) for a finite set S of nonzero elements with alpha^N in k, where N is prime to p."
+    - name: Singularity.T3TameClosureDescent.tameClosure
+      kind: definition
+      status: proved
+      note: "Volume 9, Definition 7.13.30, part 2, of the handbook. The tame closure k_t of k is the union of the Kummer fields over k."
+    - name: Singularity.T3TameClosureDescent.IsKummerField.sup
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.31, part 3, of the handbook. If M and M' are Kummer fields over k, then M sup M' is a Kummer field over k."
+    - name: Singularity.T3TameClosureDescent.IsKummerField.isAlgebraic_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: "An element that is algebraic over a Kummer field over k is algebraic over k."
+    - name: Singularity.T3TameClosureDescent.mem_tameClosure_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.31, part 3, of the handbook. An element of k_t lies in a Kummer field over k."
+    - name: Singularity.T3TameClosureDescent.exists_mem_sup
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.33, part 2, of the handbook. Each element of K k_t lies in K M for a Kummer field M over k."
+    - name: Singularity.T3TameClosureDescent.natDegree_minpoly_dvd
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.31, part 2, of the handbook. If F contains the N-th roots of unity, alpha is not 0 and alpha^N is in F, then the degree of alpha over F divides N."
+    - name: Singularity.T3TameClosureDescent.relfinrank_closure_dvd
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.31, part 4, of the handbook. If H contains the N-th roots of unity, then the degree of H(S) over H divides N^|S|."
+    - name: Singularity.T3TameClosureDescent.finiteDimensional_of_isKummerField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.31, part 4, and Lemma 7.13.34, part 1, of the handbook. For a base k with an algebraically closed residue field, k <= H, and a Kummer field M over k, the degree of H sup M over H is finite and prime to p."
+    - name: Singularity.T3TameClosureDescent.isClosed_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.13, (F1), of the handbook. A finite extension of a closed field that is not trivially valued is closed."
+    - name: Singularity.T3TameClosureDescent.isClosed_sup
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.33, part 1, of the handbook, the first claim. K_M = K sup M is closed."
+    - name: Singularity.T3TameClosureDescent.IsKummerField.isClosed
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.31, part 2, of the handbook. A Kummer field over a base is closed."
+    - name: Singularity.T3TameClosureDescent.IsKummerField.exists_pow_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.31, part 2, and Lemma 7.13.32, part 1, of the handbook. A Kummer field over a perfect field is perfect."
+    - name: Singularity.T3TameClosureDescent.exists_pow_eq_tameClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.32, part 1, of the handbook. The tame closure of a perfect field is perfect."
+    - name: Singularity.T3TameClosureDescent.exists_pow_eq_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.32, part 1, of the handbook. The closure of a perfect subfield is perfect."
+    - name: Singularity.T3TameClosureDescent.isLimit_of_isAlgebraic_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.32, part 2, of the handbook. If each element of L is a limit of elements algebraic over k, then so is each element algebraic over L."
+    - name: Singularity.T3TameClosureDescent.isSplitOver_sup
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.33, part 1, of the handbook, the last claim. If M is algebraically closed in K sup M (the hypothesis hreg, from Lemma 7.4.39), then K sup M is M-split."
+    - name: Singularity.T3TameClosureDescent.isSplitOver_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.33, part 4, of the handbook. With the hypothesis hreg for each Kummer field, K_m is k_m-split."
+    - name: Singularity.T3TameClosureDescent.proj
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.13.34, part 2, of the handbook. The projection [H' : H]^(-1) Tr from H' to H. The trace takes the place of the average over the Galois group."
+    - name: Singularity.T3TameClosureDescent.proj_eq_self
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.34, part 2, of the handbook. The projection keeps H when the degree is prime to p."
+    - name: Singularity.T3TameClosureDescent.valuation_proj_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.34, part 2, of the handbook. For a closed H and a degree prime to p, v(pi(x)) <= v(x)."
+    - name: Singularity.T3TameClosureDescent.proj_mem_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.34, part 3, of the handbook, the key case. The projection of an element algebraic over k lies in F when F contains the elements of H that are algebraic over k."
+    - name: Singularity.T3TameClosureDescent.proj_mem_closure_insert
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.34, part 3, of the handbook. The projection maps N M' into N."
+    - name: Singularity.T3TameClosureDescent.exists_kummer_generator_of_generator
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.35, Steps 2 and 3, of the handbook. A generator T of K_m over k_m gives a Kummer field M and Y in K sup M such that K sup M is the closure of M(Y). Named hypothesis: hreg (Lemma 7.13.33, part 1)."
+    - name: Singularity.T3TameClosureDescent.exists_kummer_generator
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.35, Steps 1 to 3, of the handbook, Theorem B of the route C report without the last descent. Named hypotheses: hreg (Lemma 7.13.33, part 1), hA (Theorem 7.13.29, Theorem A), htame (Lemma 7.13.32, part 1) and htype (Lemma 7.13.33, part 3)."
+    - name: Singularity.T3TameClosureDescent.exists_generator
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.35 of the handbook. With the hypotheses of exists_kummer_generator and Step 4 (Theorem 7.4.41, box K2) as the hypothesis hdesc, K is the closure of k(T) for some T in K."
     - name: Singularity.T3TameClosedField.isAlgApprox_of_le
       kind: theorem
       status: proved
