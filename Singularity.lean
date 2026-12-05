@@ -817,6 +817,8 @@ import Singularity.Valuation.T5DensePurelyInseparable
 import Singularity.Valuation.T5FrobeniusLadder
 import Singularity.Valuation.T5ExchangeForms
 import Singularity.Valuation.T5ExchangeFailure
+import Singularity.Valuation.T5KindOne
+import Singularity.Valuation.T5KrasnerClass
 import Singularity.Valuation.T8Statements
 import Singularity.Valuation.T8Models
 import Singularity.Valuation.T6Statements
