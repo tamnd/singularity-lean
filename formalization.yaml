@@ -31565,6 +31565,146 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Theorem 9.46.5, part 3. If the case of algebraic type holds, then each field of (O) lies in (O1-bi) and has M.'
+    - name: Singularity.T5Exchange.MemClosure
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Volume 9, Definition 9.8.1 and Lemma 9.8.2, part 3, of the handbook. The element y lies in the closure cl(B) if the distance of y from the algebraic closure of B is infinite.'
+    - name: Singularity.T5Exchange.MemClosure.mono
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. The closure is monotone in B.'
+    - name: Singularity.T5Exchange.not_hasFiniteDistance_of_forall_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. A limit of elements that are dense over D is dense over D.'
+    - name: Singularity.T5Exchange.adjoin_insert_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. The field k(T, a) is k(T) sup k(a).'
+    - name: Singularity.T5Exchange.memClosure_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Volume 9, Lemma 9.8.2, part 1, in the form for a henselization, with Lemma 4.5.1 of the handbook. If each element of L is in cl(B), then each element of h(L) is in cl(B).'
+    - name: Singularity.T5Exchange.not_hasFiniteDistance_of_isGoodOver_of_memClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Box G2. Volume 9, Lemma 9.6.1, part 1, of the handbook. A good element in the closure cl(B) is dense over B.'
+    - name: Singularity.T5Exchange.HasExchange
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Volume 9, Remark 9.55.4, of the handbook. The exchange at a field: for y, w in N2, if y is in cl(w) and not in cl(empty), then w is in cl(y).'
+    - name: Singularity.T5Exchange.ExchangeOnClassO
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Form (EX-O) of the research note on (EX). The exchange holds on each field of the class (O) with tau = 1. The form for all data of Part T5-R with tau = 1 is false (Theorem EX.7 of the note). Under (TERM) and the transitivity of the closure it is equivalent to ClassOTauOneEmpty, so it is a restatement of the goal on tau = 1, not a reduction. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5Exchange.ClassOTauOneEmpty
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. No field of the class (O) has tau = 1. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5Exchange.ClosureAbsorption
+      kind: statement
+      status: known
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Volume 9, Lemma 9.8.2, part 1, of the handbook. In rank one, if c is in cl(B), then cl(B(c)) = cl(B). The handbook proves it from the completeness and the algebraic closedness of the closure. This is a definition of a proposition, not an axiom. It is not in Lean.'
+    - name: Singularity.T5Exchange.hasFiniteDistance_map
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. A finite distance in F gives a finite distance of the images in Omega.'
+    - name: Singularity.T5Exchange.map_adjoin_range
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. The field k(x) in Omega is the image of k(x).'
+    - name: Singularity.T5Exchange.adjoin_range_le_fieldRange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. The field k(x) in Omega lies in the image of F.'
+    - name: Singularity.T5Exchange.adjoin_range_le_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. The field k(x) in Omega lies in N2.'
+    - name: Singularity.T5Exchange.adjoin_insert_le_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. The field k(x, t) in Omega lies in N2 if t does.'
+    - name: Singularity.T5Exchange.algebraMap_mem_henselization'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. The image of an element of F lies in N2.'
+    - name: Singularity.T5Exchange.isImmediateOver_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Volume 9, Lemma 4.5.1, of the handbook. N2 is immediate over k(x).'
+    - name: Singularity.T5Exchange.hasFiniteAlgebraicDistance_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Volume 9, Proposition 9.8.6, of the handbook, for the elements of N2. An element of N2 with a finite distance from K0 is not in cl(empty). The proof uses the algebraic maximality of h(K0), Proposition 9.5.57, part 2, and Lemma P1.'
+    - name: Singularity.T5Exchange.isCompleteOverFirstLevelIn_of_dense_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Volume 9, Lemma 3.57.1 and Corollary 9.4.8, of the handbook. The closure form (C) of Target T4 at an element t of N2 from an element that is dense over k(x, t).'
+    - name: Singularity.T5Exchange.memClosure_of_isInClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Lemma 1.1 of the research note on box G8. If F is in cl(B), then N2 is in cl(B).'
+    - name: Singularity.T5Exchange.memClosure_baseIn_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. The closure cl(t) of t in F is the closure of k(x, t) in Omega.'
+    - name: Singularity.T5Exchange.isInClosure_of_hasExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. One half of box G8, part 1: if F is in cl(s) and the exchange holds, then F is in cl(u), for {s, u} = {t1, t2}.'
+    - name: Singularity.T5Exchange.isBiClosed_of_hasExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Box G8, part 1, at a field. A field of (O) with tau = 1 where the exchange holds has bi-closed data.'
+    - name: Singularity.T5Exchange.memClosure_of_hasExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Box G8, part 2: with F in cl(c), the exchange and the transitivity of the closure, N2 is in cl(t1'') for each t1'' of N2 not in cl(empty).'
+    - name: Singularity.T5Exchange.false_of_hasExchange_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Box G8, part 2, at a field. On a field of (O) with tau = 1, the exchange, the transitivity of the closure and a pair of (TERM) give a contradiction.'
+    - name: Singularity.T5Exchange.classONOne_of_exchangeOnClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Box G8, part 1. ExchangeOnClassO gives (N1). This is not a proof of (N1): ExchangeOnClassO is open.'
+    - name: Singularity.T5Exchange.propertyMSecondLevel_iff_of_exchangeOnClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Box G8, part 1, with Volume 9, Theorem 9.46.5, part 2. Under ExchangeOnClassO, Part T5-R holds if and only if (O2) is empty and (N2) holds.'
+    - name: Singularity.T5Exchange.classOTauOneEmpty_of_exchangeOnClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Box G8, part 2. ExchangeOnClassO, (TERM) on cell 4 and ClosureAbsorption give that no field of (O) has tau = 1.'
+    - name: Singularity.T5Exchange.exchangeOnClassO_of_classOTauOneEmpty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. If no field of (O) has tau = 1, then ExchangeOnClassO holds with no field to check.'
+    - name: Singularity.T5Exchange.exchangeOnClassO_iff_classOTauOneEmpty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Proposition EX.2, part 4, of the research note on (EX). Under (TERM) and ClosureAbsorption, ExchangeOnClassO is equivalent to ClassOTauOneEmpty.'
+    - name: Singularity.T5Exchange.classONOne_of_classOTauOneEmpty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. If no field of (O) has tau = 1, then (N1) holds.'
+    - name: Singularity.T5Exchange.classONTwo_of_classOTauOneEmpty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. If no field of (O) has tau = 1, then (N2) holds.'
+    - name: Singularity.T5Exchange.classOEmpty_of_classOTauOneEmpty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. If (O2) is empty and no field of (O) has tau = 1, then (O) is empty.'
+    - name: Singularity.T5Exchange.propertyMSecondLevel_of_exchangeOnClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Volume 9, Theorem 9.46.5, parts 1 and 3, with box G8, part 2. ExchangeOnClassO, (TERM) on cell 4, ClosureAbsorption and (O2) empty give Part T5-R. This is not a proof of Target T5: ExchangeOnClassO, (TERM) and (O2) empty are open.'
+    - name: Singularity.T5Exchange.propertyMSecondLevel_of_exchangeOnClassO'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. The form of propertyMSecondLevel_of_exchangeOnClassO with the termination AlgebraicTypeTermination.'
     - name: Singularity.T5LambdaTwoInfinite.ClosureCoordinate
       kind: statement
       status: open
