@@ -31783,8 +31783,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. No field of the class (O) has tau = 1. This is a definition of a proposition, not an axiom. It is open.'
     - name: Singularity.T5Exchange.ClosureAbsorption
       kind: statement
-      status: known
-      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Volume 9, Lemma 9.8.2, part 1, of the handbook. In rank one, if c is in cl(B), then cl(B(c)) = cl(B). The handbook proves it from the completeness and the algebraic closedness of the closure. This is a definition of a proposition, not an axiom. It is not in Lean.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Volume 9, Lemma 9.8.2, part 1, of the handbook. In rank one, if c is in cl(B), then cl(B(c)) = cl(B). The handbook proves it from the completeness and the algebraic closedness of the closure. This is a definition of a proposition, not an axiom. It is proved in Singularity.T5ClosureAbsorption.closureAbsorption.'
     - name: Singularity.T5Exchange.hasFiniteDistance_map
       kind: theorem
       status: proved
@@ -31885,6 +31885,70 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. The form of propertyMSecondLevel_of_exchangeOnClassO with the termination AlgebraicTypeTermination.'
+    - name: Singularity.T5ClosureAbsorption.memClosure_iff_mem_limits
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. Lemma 9.8.2, part 3. An element lies in cl(B) if and only if it is a limit of elements of the algebraic closure of B.'
+    - name: Singularity.T5ClosureAbsorption.closureField
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. The closure cl(B) as an intermediate field: the limits of elements of the algebraic closure of B.'
+    - name: Singularity.T5ClosureAbsorption.mem_closureField_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. An element lies in closureField W B if and only if it lies in cl(B).'
+    - name: Singularity.T5ClosureAbsorption.le_closureField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. The field B lies in cl(B).'
+    - name: Singularity.T5ClosureAbsorption.memClosure_of_isAlgebraic_closureField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. Lemma 9.8.2, part 1, first claim, in the form for the field Omega. An element algebraic over cl(B) lies in cl(B). The proof moves the coefficients of the minimal polynomial to the algebraic closure of B and uses the roots there. It does not use the rank or a completeness.'
+    - name: Singularity.T5ClosureAbsorption.memClosure_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. If each element of E lies in cl(B), then each element algebraic over E lies in cl(B).'
+    - name: Singularity.T5ClosureAbsorption.memClosure_of_forall_memClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. Lemma 9.8.2, part 1, second claim. If each element of E lies in cl(B), then cl(E) lies in cl(B).'
+    - name: Singularity.T5ClosureAbsorption.memClosure_of_not_hasFiniteDistance_closureField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. The closure cl(B) is closed in Omega: a limit of elements of cl(B) lies in cl(B).'
+    - name: Singularity.T5ClosureAbsorption.memClosure_of_memClosure_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. If c lies in cl(B) and z lies in cl(B(c)), then z lies in cl(B).'
+    - name: Singularity.T5ClosureAbsorption.closureAbsorption
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. The statement Singularity.T5Exchange.ClosureAbsorption holds. The hypothesis on the rank is not used.'
+    - name: Singularity.T5ClosureAbsorption.memClosure_of_hasExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. Singularity.T5Exchange.memClosure_of_hasExchange without the hypothesis ClosureAbsorption.'
+    - name: Singularity.T5ClosureAbsorption.false_of_hasExchange_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. Box G8, part 2, at a field: Singularity.T5Exchange.false_of_hasExchange_of_termination without the hypothesis ClosureAbsorption.'
+    - name: Singularity.T5ClosureAbsorption.classOTauOneEmpty_of_exchangeOnClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. Box G8, part 2: ExchangeOnClassO and (TERM) on cell 4 give that no field of (O) has tau = 1, without the hypothesis ClosureAbsorption. ExchangeOnClassO and (TERM) are open.'
+    - name: Singularity.T5ClosureAbsorption.exchangeOnClassO_iff_classOTauOneEmpty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. Under (TERM) on cell 4, ExchangeOnClassO holds if and only if no field of (O) has tau = 1, without the hypothesis ClosureAbsorption.'
+    - name: Singularity.T5ClosureAbsorption.propertyMSecondLevel_of_exchangeOnClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. ExchangeOnClassO, (TERM) on cell 4 and (O2) empty give Part T5-R, without the hypothesis ClosureAbsorption. This is not a proof of Target T5: ExchangeOnClassO, (TERM) and (O2) empty are open.'
+    - name: Singularity.T5ClosureAbsorption.propertyMSecondLevel_of_exchangeOnClassO'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. The form of propertyMSecondLevel_of_exchangeOnClassO with the termination AlgebraicTypeTermination.'
     - name: Singularity.T5LambdaTwoInfinite.ClosureCoordinate
       kind: statement
       status: open

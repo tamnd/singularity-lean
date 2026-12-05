@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Prove the ramified radical step of Target T7 (milestone S14, issue #685, Level 7, boxes A5 and B7) with no hypothesis, in `Singularity/Valuation/T7RadicalStepM.lean`. `Singularity.T7RadicalStepM.propertyMRamifiedRadicalStep` proves `PropertyMRamifiedRadicalStep p r` for each prime `p` (Volume 9, Theorem 11.31.6, part 1, with Proposition 11.31.4). `Singularity.T7RadicalStepM.propertyMPthRootStepRamified` gives case R of the step in the form M, and `Singularity.T7RadicalStepM.propertyMPthRootStep_iff_defect` shows that the form M of Target T7 is equivalent to the statement in case D. Before this change, these results took `RationalM` or the quoted input `LimitStepFactsRF`.
+- Add `Singularity/Valuation/T5ClosureAbsorption.lean` for Target T5 (milestone S13, issue #678). It proves Lemma 9.8.2, part 1, of the handbook: the closure $\operatorname{cl}(B)$ is an intermediate field, it is algebraically closed and closed, and it is transitive (`T5ClosureAbsorption.closureAbsorption` proves `T5Exchange.ClosureAbsorption`). The file gives the theorems of `T5Exchange` without this hypothesis: `T5ClosureAbsorption.classOTauOneEmpty_of_exchangeOnClassO`, `T5ClosureAbsorption.exchangeOnClassO_iff_classOTauOneEmpty`, `T5ClosureAbsorption.propertyMSecondLevel_of_exchangeOnClassO` and others. The exchange, (TERM) and "(O2) is empty" stay open, and Target T5 is not proved.
 
 ## 0.10.8 - 2026-12-05
 

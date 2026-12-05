@@ -43,7 +43,7 @@ We fix an algebraically closed field `Ω` that is algebraic over `F`, with a val
 ## What is not proved
 
 * `ExchangeOnClassO` and `ClassOTauOneEmpty` are open. The research note on (EX) shows that the exchange cannot be weakened to a statement on all data of Part T5-R with `τ(F) = 1`.
-* `ClosureAbsorption` (Lemma 9.8.2, part 1) is not in Lean. It needs the completeness and the algebraic closedness of the closure of an algebraically closed field of rank one.
+* `ClosureAbsorption` (Lemma 9.8.2, part 1) is not proved in this file. `Singularity.T5ClosureAbsorption.closureAbsorption` proves it, and `Singularity.T5ClosureAbsorption` gives the theorems of this file without this hypothesis.
 * The statement "(O2) is empty" (`Singularity.T5ClassO.ClassOTwoEmpty`) and (N2) (`Singularity.T5ClassO.ClassONTwo`) are open.
 * The termination (TERM) (`Singularity.T5Termination.AlgebraicTypeTerminationCellFour`) is open.
 * The reduction of the research note through Question 3.59.15 (repair R4) is not in this file: no Lean name states Question 3.59.15.
@@ -172,7 +172,7 @@ def ClassOTauOneEmpty (p : ℕ) : Prop :=
     W.comap (algebraMap F Ω) = V → (∀ a : k, algebraMap k F a ∈ V) → ringKrullDim V = 1 →
       ∀ (m : ℕ) (x : Fin m → F) (t₁ t₂ : F), ¬ (IsClassO k V W x t₁ t₂ ∧ HasTauOne k W x t₁ t₂)
 
-/-- **The transitivity of the closure** (Volume 9, Lemma 9.8.2, part 1, of the handbook). Let the rank of `W` be one. If `c ∈ cl(B)`, then `cl(B(c)) = cl(B)`. This is a definition of a proposition, not an axiom. The handbook proves it: the closure of an algebraically closed field of rank one is complete and algebraically closed. It is not in Lean. -/
+/-- **The transitivity of the closure** (Volume 9, Lemma 9.8.2, part 1, of the handbook). Let the rank of `W` be one. If `c ∈ cl(B)`, then `cl(B(c)) = cl(B)`. This is a definition of a proposition, not an axiom. The handbook proves it: the closure of an algebraically closed field of rank one is complete and algebraically closed. `Singularity.T5ClosureAbsorption.closureAbsorption` proves it in Lean. -/
 def ClosureAbsorption : Prop :=
   ∀ (k Ω : Type u) [Field k] [Field Ω] [IsAlgClosed Ω] [Algebra k Ω] (W : ValuationSubring Ω),
     (∀ e y : Ω, W.valuation e < 1 → y ≠ 0 → ∃ n : ℕ, W.valuation e ^ n < W.valuation y) →
