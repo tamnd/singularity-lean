@@ -26133,6 +26133,130 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, Volume 9, Section 14.9 of the handbook. Lemma 14.9.4, part 3. PropertyMTrdegThreeSubfield (Theorem 3.48.7) gives local uniformization for each valuation of kernel K3 in the class D3. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.constants
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Lemma 14.10.6: the ring of constants B0 = ker E of a derivation E of B. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.flatSections
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Lemma 14.10.6: the B0-submodule V0 = ker D of an additive map D of V with the Leibniz rule over E. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.invFact
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Lemma 14.10.6: the inverse of i! in B, as Ring.inverse. For i < p it is a true inverse when p = 0 in B. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.slice
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Lemma 14.10.6: the slice map P(u) = sum over i < p of (1/i!) (-x)^i D^i(u). This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.coeff_eq_slice
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Lemma 14.10.6: if v = sum of x^j v_j with D v_j = 0, then v_m = (1/m!) P(D^m v). This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.existsUnique_expansion
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Lemma 14.10.6: if p = 0 in B, E x = 1 and D^p = 0, then each v in V is sum over j < p of x^j v_j with unique v_j in V0. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.slice_flat
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Lemma 14.10.6: D(P(u)) = 0 for each u, so P maps V into V0. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.sliceBasis
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Lemma 14.10.6 with V = B: if also E^p = 0, then 1, x, ..., x^(p-1) is a basis of B over B0. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.sliceBasis_apply
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Lemma 14.10.6: the j-th vector of sliceBasis is x^j. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.free_of_slice
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Lemma 14.10.6: B is a free B0-module. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.pow_mem_constants
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Lemma 14.10.6: x^p lies in B0 when p = 0 in B. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.eq_refl_of_fix
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.4: an automorphism of F2 that fixes F and k2 is the identity when F and k2 generate F2. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.eq_refl_of_inertia
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.4, part 1: an automorphism of F2 = F[k2] over F that maps k2 into k2 and acts trivially on A2/q2 for a prime ideal q2 of a stable subring A2 that contains k2 is the identity. The hypothesis that the automorphism fixes q2 is not used. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.eq_refl_of_valuation_inertia
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.4, part 2: the same for the valuation ring of nu2 and its maximal ideal. The inclusion of k2 in the valuation ring is a hypothesis. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.pow_mem_inf
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Lemma 14.10.9, part 1: b^p lies in A = A'' ∩ F for b in A'' when F''^p ⊆ F. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.exists_frac_inf
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Lemma 14.10.9, part 3: each element of F is a fraction of two elements of A = A'' ∩ F. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.prime_eq_of_inf
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Lemma 14.10.9, part 4, first claim: two prime ideals of A'' with the same trace on A are equal. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.exists_localization_inf
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Lemma 14.10.9, part 5: R'' ∩ F lies in R0. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.residueImage
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.11: the image of the valuation ring of nu in the residue field of nu'', a copy of the residue field of nu. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.mem_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.11: if c^p lies in a valuation ring with p ≠ 0, then c lies in it. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.pow_ne_of_inert
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.11, part 1, first claim: in the inert case a is not in F^p. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.minpoly_residue
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.11, part 2: in the inert case the minimal polynomial of the residue of alpha over the residue field of nu is X^p - (residue of a). This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.valuation_sum_eq_one
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.11, part 1, key step: in the inert case nu''(sum of e_j alpha^j) = 0 when e_j lie in the valuation ring of nu and e_m = 1. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.valuation_sum
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.11, part 1, second claim: in the inert case nu''(sum of c_j alpha^j) = min of nu(c_j), in the form with an index m that attains the minimum. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.valuation_sum_eq_sup'
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.11, part 1, second claim, with Finset.sup'' for the multiplicative valuation. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.sum_mem_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.11, part 2: sum of c_j alpha^j with c_j in F lies in the valuation ring of nu'' if and only if each c_j lies in it. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.coeff_unique
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.11, part 2: in the inert case the coefficients c_j in F of sum of c_j alpha^j are unique. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.mem_iff_exists_sum
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.11, part 2: the valuation ring of nu'' is O_nu[alpha]. The hypothesis F'' = F(alpha) is given as hspan. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.exists_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.11, part 2: each value of nu'' is a value of nu, so the value group of nu'' is Gamma. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.exists_residue_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.11, part 2: the residue field of nu'' is generated by the residue of alpha over the residue field of nu. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GroundRoutes.derivation_mem
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.10 of the handbook. Proposition 14.10.11, part 2: a derivation D of F'' with D(F) = 0 and D(alpha) in the valuation ring of nu'' maps this valuation ring into itself. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T9Assembly.TaylorBound
       kind: statement
       status: proved
