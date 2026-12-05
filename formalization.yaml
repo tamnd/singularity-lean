@@ -32241,6 +32241,202 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.59.23, part 4, of the handbook. With a first coordinate, (AM-tame) and (DEG-p), (O2) is empty.'
+    - name: Singularity.T5ExchangeTauOne.isAlgebraic_adjoin_iff_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. An element is algebraic over k(T) if and only if it lies in the closure of T in the algebraic matroid.'
+    - name: Singularity.T5ExchangeTauOne.isAlgebraic_insert_of_isAlgebraic_insert
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. The exchange of algebraic dependence: if a is algebraic over k(T, w) and transcendental over k(T), then w is algebraic over k(T, a).'
+    - name: Singularity.T5ExchangeTauOne.adjoin_insert_sup_comm
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. The field k(T, s)(eta) is the field k(T, eta)(s).'
+    - name: Singularity.T5ExchangeTauOne.adjoin_le_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. The field k(T) lies in k(T, a).'
+    - name: Singularity.T5ExchangeTauOne.memClosure_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. The field B lies in cl(B).'
+    - name: Singularity.T5ExchangeTauOne.memClosure_of_not_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Lemma 9.8.2, part 4. A dense element over B lies in cl(B).'
+    - name: Singularity.T5ExchangeTauOne.forall_mem_insert_memClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. If c lies in cl(B) and k(T) lies in B, then each element of T and c lies in cl(B).'
+    - name: Singularity.T5ExchangeTauOne.memClosure_iff_not_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Lemma 9.66.3. In rank one, a good element over B lies in cl(B) if and only if it is dense over B.'
+    - name: Singularity.T5ExchangeTauOne.memClosure_of_memClosure_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Lemma 9.8.2, part 1, (R4). If each element of T lies in cl(B), then cl(k(T)) lies in cl(B).'
+    - name: Singularity.T5ExchangeTauOne.memClosure_of_memClosure_insert
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. (R4). If c lies in cl(B) and k(T) lies in B, then cl(k(T, c)) lies in cl(B).'
+    - name: Singularity.T5ExchangeTauOne.memClosure_of_isAlgebraic'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. An element algebraic over B lies in cl(B).'
+    - name: Singularity.T5ExchangeTauOne.closureForm
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.13, part 4, without the isometric isomorphism. For y in cl(w) and not in cl(empty): the distance of y from cl(empty) is finite, w is transcendental over K0, there are elements algebraic over K0(w) near y, cl(y) lies in cl(w), and w lies in cl(y) if and only if cl(y) = cl(w).'
+    - name: Singularity.T5ExchangeTauOne.closureForm_of_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.13, part 4, the claims on a. If a is algebraic over K0(w) and nearer to y than the distance of y from cl(empty), then a is not in cl(empty), a is transcendental over K0, and cl(a) = cl(w).'
+    - name: Singularity.T5ExchangeTauOne.IsHenselianPresentation
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. A henselian presentation: t1'' and t2'' lie in N2, and N2 = h(K0(t1'', t2'')).'
+    - name: Singularity.T5ExchangeTauOne.IsHenselianGoodPair
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. A henselian good pair: a henselian presentation such that t2'' is good over h(K0(t1'')).'
+    - name: Singularity.T5ExchangeTauOne.HasPresentationM
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. M(K0(t1'', t2'')) holds.'
+    - name: Singularity.T5ExchangeTauOne.IsBiClosedPresentation
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. The presentation is bi-closed: t1'' lies in cl(t2'') and t2'' lies in cl(t1'').'
+    - name: Singularity.T5ExchangeTauOne.IsKindOne
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.7, the kind (K1): F lies in h(K0(a, b)) for some a, b in F.'
+    - name: Singularity.T5ExchangeTauOne.IsKindTwo
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.7, the kind (K2): not (K1), and N2 has a henselian presentation with M that is not bi-closed.'
+    - name: Singularity.T5ExchangeTauOne.IsKindThree
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.7, the kind (K3): not (K1) or (K2), and N2 has a bi-closed henselian presentation with M.'
+    - name: Singularity.T5ExchangeTauOne.IsKindFour
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.7, the kind (K4): not (K1), and N2 has no henselian presentation with M.'
+    - name: Singularity.T5ExchangeTauOne.isKind_cases
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.7, part 4, the case split. Each field has one of the kinds (K1) to (K4).'
+    - name: Singularity.T5ExchangeTauOne.isKind_exclusive
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.7, part 4. The kinds (K1) to (K4) are exclusive.'
+    - name: Singularity.T5ExchangeTauOne.fieldRange_le_of_isHenselianPresentation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. For a henselian presentation, F lies in h(K0(t1'')(t2'')).'
+    - name: Singularity.T5ExchangeTauOne.fieldRange_le_of_isHenselianPresentation'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. For a henselian presentation, F lies in h(K0(t2'')(t1'')).'
+    - name: Singularity.T5ExchangeTauOne.hasFiniteAlgebraicDistance_iff_not_isInClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Lemma 9.66.4, part 2. In rank one, if eta lies in N2 and F lies in h(B(eta)), then the distance of eta from B^ac is finite if and only if F does not lie in cl(B).'
+    - name: Singularity.T5ExchangeTauOne.descentDatum_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Lemma 9.66.4, part 3. (B, eta) is a datum of Theorem 9.4.6 if and only if M(B(eta)) holds and F does not lie in cl(B).'
+    - name: Singularity.T5ExchangeTauOne.isDescentDatum_of_not_isInClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Lemma 9.66.4, part 3. If M(B(eta)) holds and F does not lie in cl(B), then F has a datum of Theorem 9.4.6.'
+    - name: Singularity.T5ExchangeTauOne.memClosure_or_memClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Lemma 9.66.4, part 1. If tau(F) = 1, s and eta lie in N2 and F lies in h(K0(s)(eta)), then N2 lies in cl(s) or in cl(eta). The proof uses Singularity.T5HenselDescent.TwoAgainstOne as a hypothesis.'
+    - name: Singularity.T5ExchangeTauOne.memClosure_of_hasFiniteAlgebraicDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Lemma 9.66.4, part 2, the last claim. If moreover the distance of eta from K0(s)^ac is finite, then N2 lies in cl(eta). The proof uses TwoAgainstOne as a hypothesis.'
+    - name: Singularity.T5ExchangeTauOne.isKindOne_of_isRationalSecondLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.7, part 1. The data of T5-R have kind (K1).'
+    - name: Singularity.T5ExchangeTauOne.isKindOne_of_isClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.7, part 1. A field of (O) has kind (K1).'
+    - name: Singularity.T5ExchangeTauOne.isCompleteOverFirstLevelIn_of_memClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.9, part 1. For a henselian good pair with t2'' in cl(t1''), the closure form (C) holds at t1''.'
+    - name: Singularity.T5ExchangeTauOne.hasPropertyM_of_memClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.9, part 1. For a henselian good pair with t2'' in cl(t1''), M(F) holds.'
+    - name: Singularity.T5ExchangeTauOne.closure_or_isDescentDatum_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.10. With lambda1 finite, a henselian good pair (w, t2'') with w in F gives (C) or a datum of Theorem 9.4.6. The proof does not use tau(F) = 1.'
+    - name: Singularity.T5ExchangeTauOne.hasPropertyM_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.10. With lambda1 finite, a henselian good pair (w, t2'') with w in F gives M(F).'
+    - name: Singularity.T5ExchangeTauOne.not_memClosure_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.11, part 2, and Proposition 9.66.13, part 1. On (O), for a henselian good pair, t1'' is not in cl(empty) and t2'' is not in cl(t1'').'
+    - name: Singularity.T5ExchangeTauOne.not_isBiClosedPresentation_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.7, part 4, kind (K3). On (O), no henselian good pair is bi-closed.'
+    - name: Singularity.T5ExchangeTauOne.ne_algebraMap_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.11, part 2. On (O), the first element of a henselian good pair does not lie in F. This uses Proposition 9.59.9.'
+    - name: Singularity.T5ExchangeTauOne.memClosure_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.11, part 2, without the claims on M and on (R). On (O) with tau(F) = 1, for a henselian good pair, N2 lies in cl(t2'') and F does not lie in cl(t1''). The proof uses TwoAgainstOne as a hypothesis.'
+    - name: Singularity.T5ExchangeTauOne.exchange_fails_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.13, part 1. On (O) with tau(F) = 1, for a henselian good pair, t1'' lies in cl(t2'') and not in cl(empty), and t2'' is not in cl(t1''). The proof uses TwoAgainstOne as a hypothesis.'
+    - name: Singularity.T5ExchangeTauOne.not_hasExchange_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.13, part 1. On (O) with tau(F) = 1, a henselian good pair breaks the exchange property. The proof uses TwoAgainstOne as a hypothesis.'
+    - name: Singularity.T5ExchangeTauOne.exchange_fails_at_base_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.13, part 2. On (O), if F lies in cl(c) for c in F, then t1'' lies in cl(c) and not in cl(empty), and c is not in cl(t1''). The proof uses TwoAgainstOne as a hypothesis.'
+    - name: Singularity.T5ExchangeTauOne.closure_ssubset_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.13, part 3, without the isometric embedding. cl(t1'') is a proper subset of cl(t2'') = cl(c). The proof uses TwoAgainstOne as a hypothesis.'
+    - name: Singularity.T5ExchangeTauOne.PropertyMClassOTauOne
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. M on the fields of (O) with tau(F) = 1. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeTauOne.propertyMClassOTauOne_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.7, part 2. M on the fields of (O) with tau(F) = 1 holds if and only if (N1) and (N2) hold.'
+    - name: Singularity.T5ExchangeTauOne.classONOne_and_classONTwo_of_propertyMClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.7, part 3. M on (O) gives (N1) and (N2).'
+    - name: Singularity.T5ExchangeTauOne.classOEmpty_of_exchangeOnClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.14, part 2. (EX-O), (TERM) on cell 4 and TwoAgainstOne give that (O) is empty. The three inputs are hypotheses.'
+    - name: Singularity.T5ExchangeTauOne.propertyMSecondLevel_of_exchangeOnClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.14, part 2. (EX-O), (TERM) on cell 4 and TwoAgainstOne give Part T5-R. The three inputs are hypotheses.'
     - name: Singularity.T8ProjectiveModels.normalizationChart_mono
       kind: theorem
       status: proved

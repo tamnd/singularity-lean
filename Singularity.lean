@@ -802,6 +802,7 @@ import Singularity.Valuation.T5LambdaTwoInfinite
 import Singularity.Valuation.T5TermSepHR
 import Singularity.Valuation.T5HenselDescent
 import Singularity.Valuation.T5FirstLevel
+import Singularity.Valuation.T5ExchangeTauOne
 import Singularity.Valuation.T8Statements
 import Singularity.Valuation.T8Models
 import Singularity.Valuation.T6Statements
