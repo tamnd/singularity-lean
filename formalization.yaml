@@ -23719,6 +23719,34 @@ status:
       kind: definition
       status: proved
       note: 'Target T8, issue #686, box S5b. The trace ideal sheaf on the scheme of a model.'
+    - name: Singularity.T8TraceIdealFactorial.mem_range_of_forall_mul_mem_range
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B1 of the projective bridge. Over a unique factorization domain A with fraction field K, if w b is in A for each element b of a finite family with greatest common divisor 1, then w is in A.'
+    - name: Singularity.T8TraceIdealFactorial.exists_div_mem_and_colon_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B1 of the projective bridge. Over a unique factorization domain, a finite subset F of K with a nonzero element has a nonzero g with F/g in A, and the colon set (A:F) is the set of the z with zg in A.'
+    - name: Singularity.T8TraceIdealFactorial.traceIdeal_eq_span_of_colon_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B1 of the projective bridge. If F/g is in A and the colon set of F is the set of the z with zg in A, then the trace ideal of F is the ideal that F/g generates.'
+    - name: Singularity.T8TraceIdealFactorial.exists_traceIdeal_eq_span
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B1 of the projective bridge. Over a unique factorization domain, the trace ideal of a finite subset F of K with a nonzero element is the ideal that F/g generates, for g a greatest common divisor of F (Volume 9, Lemma 12.7.6).'
+    - name: Singularity.T8TraceIdealFactorial.exists_span_eq_smul_traceIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B1 of the projective bridge. Over a unique factorization domain, the fractional ideal FA is g times the trace ideal of F.'
+    - name: Singularity.T8TraceIdealFactorial.exists_map_traceIdeal_eq_span
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B1 of the projective bridge. If a localization B of a ring A is a unique factorization domain with fraction field K, then the ideal of B that the trace ideal over A generates is the ideal that F/g generates.'
+    - name: Singularity.T8TraceIdealFactorial.projectiveChart_image_div
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B1 of the projective bridge. For g nonzero, the chart of the projective closure of F/g at t/g is the chart of F at t.'
     - name: Singularity.T8RelativeNagata.centerLocalRing_join_eq
       kind: theorem
       status: proved

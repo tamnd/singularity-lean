@@ -782,6 +782,7 @@ import Singularity.Valuation.T8ModelSchemeMaps
 import Singularity.Valuation.T8ModelSchemeNormal
 import Singularity.Valuation.T8PrincipalPoles
 import Singularity.Valuation.T8TraceIdeal
+import Singularity.Valuation.T8TraceIdealFactorial
 import Singularity.Valuation.T8RelativeNagata
 import Singularity.Valuation.T8BridgeScheme
 import Singularity.Valuation.T8BridgeProper
