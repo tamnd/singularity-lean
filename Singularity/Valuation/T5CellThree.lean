@@ -26,6 +26,7 @@ The values are in multiplicative notation: a larger additive value is a smaller 
 * `Singularity.T5CellThree.hasTranscendentalApproximationType_of_not_hasFiniteDistance`: Proposition A3.1.
 * `Singularity.T5CellThree.hasFiniteDistance_of_isAlgebraicApproximationType`: cell 1 has no data of algebraic type.
 * `Singularity.T5CellThree.propertyMSecondLevelAlgebraic_iff_cellFour`: the case of algebraic type holds if and only if it holds on cell 4.
+* `Singularity.T5CellThree.closure_or_isDescentDatum_of_isExchangePair`: an exchange pair gives (C) or a datum of Theorem 9.4.6 (Volume 9, Proposition 9.46.1, part 2, of the handbook).
 * `Singularity.T5CellThree.weakSecondLevelExchange_of_secondLevelExchange` and `Singularity.T5CellThree.propertyMSecondLevelAlgebraic_of_weakSecondLevelExchange`: SLE gives WSLE, and WSLE gives the case of algebraic type.
 
 ## What is not proved
@@ -411,13 +412,24 @@ theorem baseIn_sup_sub_eq (x : Fin m → F) (u v₀ : F) :
     show algebraMap F Ω v₀ = IsScalarTower.toAlgHom k F Ω v₀ from rfl, baseIn_sup_eq_map,
     baseIn_sup_eq_map, heqF]
 
+end Weak
+
+/-! ### SLE gives WSLE -/
+
+section Exchange
+
 variable {p : ℕ}
 
-/-- **SLE gives WSLE.** Let `(u, v)` be an exchange pair. If `v ∉ ι F`, then `(k(x, u), v)` is a datum of Theorem 9.4.6, with M(`k(x, u, v)`) from Corollaries 9.4.21 and 9.4.22. If `v = ι v₀` and the good element (`v` over `k(x, u)`, or `ι u - v` over `k(x, v₀)`) is of transcendental type, then the same pair, or `(k(x, v₀), ι u - v)`, is a datum of Theorem 9.4.6 (Lemma 9.4.1). If the good element is dense, then the closure form (C) holds for `ι u`, or for `v`. -/
-theorem weakSecondLevelExchange_of_secondLevelExchange (hE : SecondLevelExchange.{u} p) :
-    WeakSecondLevelExchange.{u} p := by
-  intro hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hd hlam ha
-  obtain ⟨u, v, hpair⟩ := hE hp k F Ω V W hW hk hV m x t₁ t₂ hd hlam ha
+/-- **An exchange pair gives (C) or a datum of Theorem 9.4.6** (Volume 9, Proposition 9.46.1, part 2, of the handbook). In the data of Part T5-R with `λ₁ < ∞`, let `(u, v)` be an exchange pair. If `v ∉ ι F`, then `(k(x, u), v)` is a datum of Theorem 9.4.6, with M(`k(x, u, v)`) from Corollaries 9.4.21 and 9.4.22. If `v = ι v₀` and the good element (`v` over `k(x, u)`, or `ι u - v` over `k(x, v₀)`) is of transcendental type, then the same pair, or `(k(x, v₀), ι u - v)`, is a datum of Theorem 9.4.6 (Lemma 9.4.1). If the good element is dense, then the closure form (C) holds for `ι u`, or for `v`. -/
+theorem closure_or_isDescentDatum_of_isExchangePair {k F Ω : Type u} [Field k] [IsAlgClosed k]
+    [CharP k p] [Field F] [Algebra k F] [Field Ω] [IsAlgClosed Ω] [Algebra F Ω]
+    [Algebra.IsAlgebraic F Ω] [Algebra k Ω] [IsScalarTower k F Ω] {V : ValuationSubring F}
+    {W : ValuationSubring Ω} (hp : p.Prime) (hW : W.comap (algebraMap F Ω) = V)
+    (hk : ∀ a : k, algebraMap k F a ∈ V) (hV : ringKrullDim V = 1) {m : ℕ} {x : Fin m → F}
+    {t₁ t₂ : F} (hd : IsRationalSecondLevel k V x t₁ t₂)
+    (hlam : HasFiniteDistance V (adjoin k (Set.range x)) t₁) {u : F} {v : Ω}
+    (hpair : IsExchangePair k W x u v) :
+    (∃ t : Ω, T4ClosureForm.IsCompleteOverFirstLevelIn k V W x t) ∨ IsDescentDatum k F W := by
   have hbase := (T5Descent.t5DescentHypotheses_holds p).exchangeBase hp k F Ω V W hW hk hV m x
     t₁ t₂ hd hlam u v hpair
   obtain ⟨hvN, -, hle, hgood, hfin⟩ := hpair
@@ -457,6 +469,13 @@ theorem weakSecondLevelExchange_of_secondLevelExchange (hE : SecondLevelExchange
   · -- The element `v` is not in `ι F`: the datum `(k(x, u), v)`.
     exact Or.inr ⟨adjoin k (insert u (Set.range x)), v, hvN, hle, hfin hvF, hbase.1⟩
 
+/-- **SLE gives WSLE.** An exchange pair gives (C) or a datum of Theorem 9.4.6 (`closure_or_isDescentDatum_of_isExchangePair`). -/
+theorem weakSecondLevelExchange_of_secondLevelExchange (hE : SecondLevelExchange.{u} p) :
+    WeakSecondLevelExchange.{u} p := by
+  intro hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hd hlam ha
+  obtain ⟨u, v, hpair⟩ := hE hp k F Ω V W hW hk hV m x t₁ t₂ hd hlam ha
+  exact closure_or_isDescentDatum_of_isExchangePair hp hW hk hV hd hlam hpair
+
 /-- **WSLE gives the case of algebraic type** (box A3 of the plan in a conditional form). The closure form (C) gives M(`F`) by Target T4 (`Singularity.T4Final.propertyMCompleteFirstLevelClosure_holds`), and a datum of Theorem 9.4.6 gives M(`F`) by the descent (`Singularity.T5Descent.t5DescentHypotheses_holds`). Cell 1 has no data of algebraic type (Proposition A3.1). This is not a proof of the case of algebraic type: the statement WSLE is not proved. -/
 theorem propertyMSecondLevelAlgebraic_of_weakSecondLevelExchange
     (hE : WeakSecondLevelExchange.{u} p) : PropertyMSecondLevelAlgebraic.{u} p := by
@@ -473,7 +492,7 @@ theorem propertyMSecondLevelAlgebraic_of_weakSecondLevelExchange
       hV (isFunctionField hd) B η hηN (T5SettingS.transcendental_of_hasFiniteAlgebraicDistance hdist)
       hle hdist hM
 
-end Weak
+end Exchange
 
 end T5CellThree
 
