@@ -27589,6 +27589,102 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for every Delta of odd index (RemovalLemmaStatement) from NegPartReductionStatement.'
+    - name: Singularity.T5ConditionNR.pPow
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The subgroup p^l Gamma_0 = {p^l g : g in Gamma_0} of the reals.'
+    - name: Singularity.T5ConditionNR.IsExponentSeq
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The Setting of Section 9.33: a sequence (delta_n) in Gamma_0 that decreases strictly to 0.'
+    - name: Singularity.T5ConditionNR.IsRecurring
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The Setting of Section 9.33: the class of g modulo p Gamma_0 contains delta_n for infinitely many n.'
+    - name: Singularity.T5ConditionNR.RecurringEqZero
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The set R of recurring classes is {0} (Section 9.33 and Theorem 9.37.16).'
+    - name: Singularity.T5ConditionNR.IsSumOfTerms
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. x is a sum of j >= 1 terms of the sequence (delta_m), with repetition allowed (Theorem 9.37.16).'
+    - name: Singularity.T5ConditionNR.ConditionNR
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Condition (NR) of Section 9.34: for every D >= 1 there are infinitely many n such that delta_n/p is not a sum of between 1 and D terms of the sequence.'
+    - name: Singularity.T5ConditionNR.eq_zero_of_forall_mem_pPow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. If Gamma_0 has a Z-basis and p >= 2, then the intersection of the groups p^l Gamma_0 is 0 (the last step of the proof of Theorem 9.37.16).'
+    - name: Singularity.T5ConditionNR.eventually_mem_pPow_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The normalization of Section 9.33 for R = {0}: if Gamma_0 has a finite Z-basis, then all but finitely many delta_n lie in p Gamma_0.'
+    - name: Singularity.T5ConditionNR.exists_not_isSumOfTerms
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The core of Theorem 9.37.16: under the normalization, for every N_0 there is n >= N_0 such that delta_n/p is not a finite sum of terms of the sequence.'
+    - name: Singularity.T5ConditionNR.theorem_9_37_16
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Theorem 9.37.16: if Gamma_0 has a finite Z-basis, p is prime and R = {0}, then for every N_0 there is n >= N_0 with delta_n/p not a finite sum of terms, these n form an infinite set, and (NR) holds.'
+    - name: Singularity.T5ConditionNR.conditionNR_of_recurringEqZero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Theorem 9.37.16 for Gamma_0 free of finite rank as a Z-module: if R = {0}, then (NR) holds.'
+    - name: Singularity.T5ConditionNR.finite_repSet
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The exponent step of Corollary 9.37.17 for one value of h: only finitely many n in N'' satisfy h + delta_n/p = a sum of at most d terms.'
+    - name: Singularity.T5ConditionNR.finite_rep_of_locFin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The exponent step of Corollary 9.37.17: for A with finitely many points below each bound, only finitely many n in N'' satisfy -delta_n/p = h - (sum of at most d terms) with h in A.'
+    - name: Singularity.T5ConditionNR.finite_coeff_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The support step of Corollary 9.37.17: P = sum of a_j Y^j with locally finite supports of the a_j has a nonzero coefficient at -delta_n/p for only finitely many n in N''.'
+    - name: Singularity.T5ConditionNR.not_orderTop_sub_pos
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The step of Corollary 9.37.17 that replaces finite depth: if N'' is infinite and Z has a nonzero coefficient at every -delta_n/p, then no P in K_0[Y] of this support type has nu(Z - P) > 0. That Z is not in the completion of L needs the density of K_0[Y], which is not in Lean.'
+    - name: Singularity.T5ConditionNR.not_orderTop_sub_pos_of_recurringEqZero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The step of Corollary 9.37.17 under the hypotheses of Theorem 9.37.16.'
+    - name: Singularity.T5ConditionNR.exSeq
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Example 9.37.18: the sequence delta_n = (2 sqrt 2 - 2)^n in Z + Z sqrt 2 with p = 2.'
+    - name: Singularity.T5ConditionNR.exSeq_not_mem_pPow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Example 9.37.18: delta_n is not in 2^(n+1) Gamma_0, so its 2-depth is exactly n.'
+    - name: Singularity.T5ConditionNR.exSeq_recurringEqZero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Example 9.37.18: R = {0} for delta_n = (2 sqrt 2 - 2)^n.'
+    - name: Singularity.T5ConditionNR.exSeq_eventually_mem_pPow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Example 9.37.18: the depth of Proposition 9.33.42 is infinite.'
+    - name: Singularity.T5ConditionNR.exSeq_not_isSumOfTerms
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Exercise 6 of Section 9.37: for every n, delta_n/2 is not a sum of terms delta_m.'
+    - name: Singularity.T5ConditionNR.exSeq_conditionNR
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Example 9.37.18: (NR) holds for delta_n = (2 sqrt 2 - 2)^n.'
+    - name: Singularity.T5ConditionNR.not_halfSeq_conditionNR
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Exercise 7 of Section 9.37: delta_n = 2^(-n) in Z[1/2] with p = 2 has R = {0} and fails (NR).'
+    - name: Singularity.T5ConditionNR.dyadic_no_finite_basis
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Exercise 7 of Section 9.37: Z[1/2] has no finite Z-basis, so Theorem 9.37.16 needs that Gamma_0 is free of finite rank.'
     - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
       kind: theorem
       status: proved
