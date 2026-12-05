@@ -16,7 +16,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Add `Singularity/Valuation/T5FirstLevel.lean` for Target T5 (milestone S13, issue #678), Section 9.59 of the handbook. `T5FirstLevel.not_exists_henselianGoodPair_of_isClassO` proves Proposition 9.59.9, `T5FirstLevel.isAlgMaximal_firstLevel_iff` proves Corollary 9.59.5, part 2, and `T5FirstLevel.not_mem_class_of_isSepAlgMaximal` proves Proposition 9.59.17. `T5FirstLevel.AMTame` and `T5FirstLevel.DegP` state (AM-tame) and (DEG-p), and `T5FirstLevel.hasSecondGenerator_of_amTame_of_degP` proves Theorem 9.59.22, part 2, from them. `T5FirstLevel.classOTwoEmpty_of_amTame_of_degP` proves Corollary 9.59.23, part 4.
 - Add `Singularity/Valuation/T5ExchangeTauOne.lean` for Target T5 (milestone S13, issue #678), Section 9.66 of the handbook. `T5ExchangeTauOne.not_hasExchange_of_isHenselianGoodPair` proves Proposition 9.66.13, part 1: on (O) with tau = 1, a henselian good pair breaks the exchange property. `T5ExchangeTauOne.closureForm` proves the closure form of part 4. The file also proves Lemmas 9.66.3 and 9.66.4, defines the kinds (K1) to (K4) of Proposition 9.66.7, and proves Corollaries 9.66.9, part 1, and 9.66.10. `T5ExchangeTauOne.classOEmpty_of_exchangeOnClassO` proves Corollary 9.66.14, part 2: (EX-O), (TERM) and Theorem 9.8.4 give that (O) is empty.
 
-## 0.10.8 - 2026-12-05
+## 0.10.9 - 2026-12-05
 
 ### Added
 
