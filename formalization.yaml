@@ -552,6 +552,22 @@ status:
       kind: theorem
       status: proved
       note: Let R be a regular local ring, p a prime and u an element whose residue is not a p-th power. Then R[X]/(X^p - u) is a regular local ring. This and the previous entry are the end cases of a purely inseparable step of degree p over a regular centre.
+    - name: Singularity.Algebra.exists_mul_mem_inv_of_isPrincipal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box U5 of the plan for regular local rings. Let I be a nonzero, finitely generated ideal of a domain R, Q a prime ideal and L a localization of R at Q with I L principal. Then there are i in I, c not in Q and u in the inverse fractional ideal of I with i u = c.'
+    - name: Singularity.Algebra.isUnit_coeIdeal_of_forall_isPrincipal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box U5 of the plan for regular local rings. A nonzero, finitely generated ideal I of a domain R such that I R_Q is principal for each maximal ideal Q is a unit in the fractional ideals of R in its fraction field. Mathlib has this only as a TODO (locally free of rank one implies invertible).'
+    - name: Singularity.Algebra.invertible_of_forall_isPrincipal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box U5 of the plan for regular local rings. Such an ideal I is an invertible R-module (Module.Invertible R I).'
+    - name: Singularity.Algebra.Ideal.isPrincipal_of_isStablyFree
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box U6 of the plan for regular local rings. An ideal that is an invertible and stably free module is principal. Uses Module.free_of_isStablyFree_of_invertible of Mathlib.'
     - name: Singularity.abhyankar_inequality
       kind: theorem
       status: proved

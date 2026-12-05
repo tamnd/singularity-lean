@@ -49,6 +49,7 @@ import Singularity.Algebra.FiniteFreeResolution
 import Singularity.Algebra.FiniteFreeResolutionLocalization
 import Singularity.Algebra.StablyFreeResolution
 import Singularity.Algebra.RegularUFDLocal
+import Singularity.Algebra.LocallyPrincipalIdeal
 import Singularity.Algebra.AdjoinRootRegular
 import Singularity.Algebra.RegularLocus
 import Singularity.Algebra.Jacobian
