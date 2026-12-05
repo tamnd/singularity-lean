@@ -513,6 +513,7 @@ import Singularity.Valuation.T3SplitCoordinate
 import Singularity.Valuation.T3TameBaseChange
 import Singularity.Valuation.T3TameDescent
 import Singularity.Valuation.T3TameClosedField
+import Singularity.Valuation.T3CriticalCoset
 import Singularity.Valuation.T3GaussPoint
 import Singularity.Valuation.T3OrthogonalPerturb
 import Singularity.Valuation.T3TameClosureDescent
