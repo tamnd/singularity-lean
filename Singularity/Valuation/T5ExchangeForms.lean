@@ -29,7 +29,7 @@ Each of these statements is a definition of a proposition, not an axiom.
 
 * `exchangeUnrestricted_of_exchangeAll`, `exchangeOnClassO_of_exchangeUnrestricted`, `exchangeClassONOne_of_exchangeOnClassO`, `exchangeHenselianGoodPair_of_exchangeOnClassO` and `exchangeClassONOneCont_of_exchangeClassONOne`: the order of the forms in Definition 9.71.1.
 * `exchangeAt_iff_isInClosure`, `exchangeClassONOne_iff_classOOneBiClosed`, `classOOneBiClosed_of_classONOne` and `exchangeClassONOneCont_iff_classONOneCont`: Proposition 9.71.2, part 1, on (O1).
-* `classONOne_of_exchangeOnClassO'`, `classOTauOneEmpty_of_exchangeOnClassO_of_termination`, `classOEmpty_of_exchangeOnClassO_of_termination` and `propertyMSecondLevel_of_exchangeOnClassO_of_termination`: Proposition 9.71.2, part 2. The termination is used only in the restricted forms (TERM)`_{(O),τ=1}` and (TERM)`_{τ=2}`.
+* `classONOne_of_exchangeOnClassO'`, `classOTauOneEmpty_of_exchangeOnClassO_of_termination`, `classOEmpty_of_exchangeOnClassO_of_termination` and `propertyMSecondLevel_of_exchangeOnClassO_of_termination`: Proposition 9.71.2, part 2. The termination is used only in the restricted forms (TERM)`_{(O),τ=1}` and (TERM)`_{τ=2}`. Here (TERM)`_{(O),τ=1}` is `Singularity.T5KindsTwoToFour.AlgebraicTypeTerminationClassOTauOne`. It is equivalent to the form in `Singularity.T5ClassO` by `Singularity.T5KindsTwoToFour.algebraicTypeTerminationClassOTauOne_iff`.
 * `exchangeHenselianGoodPair_iff`: Proposition 9.71.2, part 3.
 * `exchangeOnClassO_iff_exchangeHenselianGoodPair` and `exchangeOnClassO_iff_classOTauOneEmpty'`: Proposition 9.71.2, part 4.
 * `not_exchangeUnrestricted_of_exchangeFailsAt` and `not_exchangeAll_of_exchangeFailsAt`: Proposition 9.71.2, part 5, from a field of T5-R with `τ = 1` and a failure of exchange at `(ι t₁, ι t₂)`. The field `F_ex` of Theorem 9.71.8 is such a field. See `Singularity.T5ExchangeFailure`.
@@ -341,7 +341,8 @@ theorem classONOne_of_exchangeOnClassO' (h : ExchangeOnClassO.{u} p) : ClassONOn
 
 /-- **Proposition 9.71.2, part 2, second claim** (Volume 9 of the handbook). (EX-O), with (TERM) at each field of (O) with `τ = 1`, gives that (O) has no field with `τ = 1`. -/
 theorem classOTauOneEmpty_of_exchangeOnClassO_of_termination (hEX : ExchangeOnClassO.{u} p)
-    (hT : AlgebraicTypeTerminationClassOTauOne.{u} p) : ClassOTauOneEmpty.{u} p := by
+    (hT : T5KindsTwoToFour.AlgebraicTypeTerminationClassOTauOne.{u} p) :
+    ClassOTauOneEmpty.{u} p := by
   rintro hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ ⟨hO, hτ⟩
   obtain ⟨t₁', t₂', hP⟩ := hT hp k F Ω V W hW hk hV m x t₁ t₂ hO hτ
   exact T5ClosureAbsorption.false_of_hasExchange_of_termination hp hW hk hV hO hτ
@@ -349,7 +350,8 @@ theorem classOTauOneEmpty_of_exchangeOnClassO_of_termination (hEX : ExchangeOnCl
 
 /-- **Proposition 9.71.2, part 2, third claim** (Volume 9 of the handbook, Corollary 9.66.14, part 2, in the form of repair R9 of the referee report). (EX-O), with (TERM) at each field of (O) with `τ = 1` and (TERM) on all data of T5-R with `τ = 2`, gives that (O) is empty. -/
 theorem classOEmpty_of_exchangeOnClassO_of_termination (hTA : T5HenselDescent.TwoAgainstOne.{u} p)
-    (hEX : ExchangeOnClassO.{u} p) (hT : AlgebraicTypeTerminationClassOTauOne.{u} p)
+    (hEX : ExchangeOnClassO.{u} p)
+    (hT : T5KindsTwoToFour.AlgebraicTypeTerminationClassOTauOne.{u} p)
     (hT₂ : T5HenselDescent.AlgebraicTypeTerminationTauTwo.{u} p) : ClassOEmpty.{u} p :=
   classOEmpty_of_classOTauOneEmpty (classOTauOneEmpty_of_exchangeOnClassO_of_termination hEX hT)
     (T5HenselDescent.classOTwoEmpty_of_algebraicTypeTerminationTauTwo hTA hT₂)
@@ -357,7 +359,7 @@ theorem classOEmpty_of_exchangeOnClassO_of_termination (hTA : T5HenselDescent.Tw
 /-- **Proposition 9.71.2, part 2, last claim** (Volume 9 of the handbook). Under the hypotheses of `classOEmpty_of_exchangeOnClassO_of_termination`, Part T5-R holds. -/
 theorem propertyMSecondLevel_of_exchangeOnClassO_of_termination
     (hTA : T5HenselDescent.TwoAgainstOne.{u} p) (hEX : ExchangeOnClassO.{u} p)
-    (hT : AlgebraicTypeTerminationClassOTauOne.{u} p)
+    (hT : T5KindsTwoToFour.AlgebraicTypeTerminationClassOTauOne.{u} p)
     (hT₂ : T5HenselDescent.AlgebraicTypeTerminationTauTwo.{u} p) : PropertyMSecondLevel.{u} p :=
   propertyMSecondLevel_iff_propertyMClassO.2
     (propertyMClassO_of_classOEmpty (classOEmpty_of_exchangeOnClassO_of_termination hTA hEX hT hT₂))
@@ -374,7 +376,8 @@ theorem exchangeHenselianGoodPair_iff (hTA : T5HenselDescent.TwoAgainstOne.{u} p
 
 /-- **Proposition 9.71.2, part 4, a step** (Volume 9 of the handbook). (EX-hgp), with (TERM) at each field of (O) with `τ = 1`, gives that (O) has no field with `τ = 1`. -/
 theorem classOTauOneEmpty_of_exchangeHenselianGoodPair (hTA : T5HenselDescent.TwoAgainstOne.{u} p)
-    (hT : AlgebraicTypeTerminationClassOTauOne.{u} p) (h : ExchangeHenselianGoodPair.{u} p) :
+    (hT : T5KindsTwoToFour.AlgebraicTypeTerminationClassOTauOne.{u} p)
+    (h : ExchangeHenselianGoodPair.{u} p) :
     ClassOTauOneEmpty.{u} p := by
   rintro hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ ⟨hO, hτ⟩
   obtain ⟨t₁', t₂', hP⟩ := hT hp k F Ω V W hW hk hV m x t₁ t₂ hO hτ
@@ -382,13 +385,14 @@ theorem classOTauOneEmpty_of_exchangeHenselianGoodPair (hTA : T5HenselDescent.Tw
 
 /-- **Proposition 9.71.2, part 4, first equivalence** (Volume 9 of the handbook). Under (TERM) at each field of (O) with `τ = 1`, (EX-O) and (EX-hgp) are equivalent. -/
 theorem exchangeOnClassO_iff_exchangeHenselianGoodPair (hTA : T5HenselDescent.TwoAgainstOne.{u} p)
-    (hT : AlgebraicTypeTerminationClassOTauOne.{u} p) :
+    (hT : T5KindsTwoToFour.AlgebraicTypeTerminationClassOTauOne.{u} p) :
     ExchangeOnClassO.{u} p ↔ ExchangeHenselianGoodPair.{u} p :=
   ⟨exchangeHenselianGoodPair_of_exchangeOnClassO, fun h =>
     exchangeOnClassO_of_classOTauOneEmpty (classOTauOneEmpty_of_exchangeHenselianGoodPair hTA hT h)⟩
 
 /-- **Proposition 9.71.2, part 4, second equivalence** (Volume 9 of the handbook). Under (TERM) at each field of (O) with `τ = 1`, (EX-O) holds if and only if (O) has no field with `τ = 1`. -/
-theorem exchangeOnClassO_iff_classOTauOneEmpty' (hT : AlgebraicTypeTerminationClassOTauOne.{u} p) :
+theorem exchangeOnClassO_iff_classOTauOneEmpty'
+    (hT : T5KindsTwoToFour.AlgebraicTypeTerminationClassOTauOne.{u} p) :
     ExchangeOnClassO.{u} p ↔ ClassOTauOneEmpty.{u} p :=
   ⟨fun h => classOTauOneEmpty_of_exchangeOnClassO_of_termination h hT,
     exchangeOnClassO_of_classOTauOneEmpty⟩
