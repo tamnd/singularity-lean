@@ -18,6 +18,7 @@ import Singularity.Surface.Blowup.Regular
 import Singularity.Surface.Blowup.ExceptionalPoints
 import Singularity.Surface.Blowup.UniversalChart
 import Singularity.Surface.Blowup.UniversalAffine
+import Singularity.Surface.Blowup.UniversalLocal
 
 /-!
 # The blowup of an ideal
@@ -42,6 +43,7 @@ This module collects the files on the blowup of an ideal of Volume 4, Section 1.
 * `Singularity.Surface.Blowup.ExceptionalPoints`: Volume 4, Theorem 3.1.8, the points of the exceptional curve `E` and the rules of Steps 3 and 4 of the proof, as statements on points of the blowup. The points of the charts glue to the points of `E`, and for a regular local ring of dimension 2 a regular curve `V(a)` through the center meets `E` at one point.
 * `Singularity.Surface.Blowup.UniversalChart`: Volume 4, Theorem 1.1.2, part 3, on one affine scheme `Spec C` where `I C = f C` for a nonzerodivisor `f` with `f ∈ I`. Each morphism `Spec C ⟶ Bl` over `Spec A` goes into the chart `D₊(f t)`, and there is exactly one such morphism. The proof does not use that the blowup is separated.
 * `Singularity.Surface.Blowup.UniversalAffine`: Volume 4, Theorem 1.1.2, part 3, for an affine Noetherian scheme `Spec B`. If the inverse image of `I` on `Spec B` is invertible, then each morphism `Spec B ⟶ Spec A` factors through the blowup in exactly one way. The local morphisms of `UniversalChart` glue over a cover of `Spec B` by basic open sets.
+* `Singularity.Surface.Blowup.UniversalLocal`: Volume 4, Theorem 1.1.2, for the base `Spec A` of a Noetherian ring `A`. The blowup `Bl` is locally Noetherian, the inverse image of `I` on `Bl` is invertible, and each morphism from a locally Noetherian scheme with an invertible inverse image of `I` factors through `Bl` in exactly one way. So `Singularity.IsBlowup` holds for `Bl ⟶ Spec A`. The morphisms of `UniversalAffine` glue over an affine open cover.
 
 Part 2 of Theorem 1.1.2, part 3 of Theorem 1.1.2 for a scheme that is not affine, part 3 of Theorem 1.1.7 and the isomorphism of schemes `E ≅ ℙ¹_κ` are not in this module yet. The statements of Theorem 3.1.8 on `E` are on points of the blowup, not on subschemes.
 -/
