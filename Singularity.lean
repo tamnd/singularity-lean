@@ -769,6 +769,7 @@ import Singularity.Valuation.T5ArtinSchreierStep
 import Singularity.Valuation.T5QuadraticReduction
 import Singularity.Valuation.T5SettingHAttained
 import Singularity.Valuation.T5SettingHAlgMax
+import Singularity.Valuation.T5RegularDisjoint
 import Singularity.Valuation.T5CaseBDistances
 import Singularity.Valuation.T5CaseBEveryPrime
 import Singularity.Valuation.T5OddDegreeExtension

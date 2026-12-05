@@ -39,8 +39,8 @@ Box H1 is `Singularity.T2TameRootChange.tameRootChange_core` with `B = N₂` and
 
 ## What is not proved
 
-* The tame descent at the second level (box H2, `TameDescentSecondLevel`) is open. The handbook marks it open (Volume 9, Section 9.6, the summary table, Remark 9.6.8 and Question 9.6.11). The base `N₁(y)` is not a henselian monomial base, and the proof of Proposition 4.6.2 uses such a base. This file states it as a named hypothesis of type `Prop`. It is not an axiom.
-* The statement `HenselianRationalAfterBaseChange` (T5-HR for `L(y)` over `k(y)`) is open. It needs the dominant index theorem at the second level (Question 9.6.11) and the induction of Proposition 4.5.12, step (f).
+* The tame descent at the second level (box H2, `TameDescentSecondLevel`) is open in general. It is the tame descent statement of Remark 9.26.16 of the handbook. The handbook proves it over a typed base, that is when a henselian base `B` between `h(K₀)` and `L` is given and `L(y)` has a t-coordinate over `B(y)` (Theorem 9.26.11, Corollaries 9.26.13 and 9.26.14). The general form is open (Remark 9.26.16). The proof of Proposition 4.6.2 uses the henselian monomial base only through the transcendental approximation type of one coordinate (Remark 9.6.8, Lemma 9.26.10). This file states it as a named hypothesis of type `Prop`. It is not an axiom.
+* The statement `HenselianRationalAfterBaseChange` (T5-HR for `L(y)` over `k(y)`, Proposition 9.26.30, part 1) is open. Its proof in Chapter 4 uses the dominant index theorem and the induction of Proposition 4.5.12, step (f). At the second level, the dominant index theorem fails in the form of Question 9.6.11 (Corollary 9.28.25), and the widened form is open (Definition 9.28.26). What remains along this route is Target statement 9.28.34.
 * The last claim of Proposition 9.6.7, part 3 (the transcendental approximation type of `t₂` over `N₁` stays transcendental over `N₁(y)`) is proved in pseudo Cauchy form in `Singularity/Valuation/T5SecondLevelType.lean` (`Singularity.T5SecondLevelType.exists_isTranscendentalPseudoLimit_sup`, Question 9.6.11, Q.1). This file does not prove that `(y, t₁, t₂)` are data of Part T5-R in `Ω`.
 * T5-HR (`Singularity.T5Assembly.HenselianRationalSecondLevel`) is not proved here, and Target T5 is not proved here.
 
@@ -826,7 +826,7 @@ section Descent
 
 /-- **The tame descent at the second level** (box H2; Volume 9, Proposition 4.6.2 of the handbook, with `N₂` in the place of `k(x)^h`). In the data of Part T5-R, let `N₂ ⊆ L` with `L/N₂` finite and immediate. Let `n₀ > 0` be prime to `p`, and let `y_i ^ n₀ = x_i`. If `L(y)` is the henselization of `k(y, s₁, s₂)`, then `L` is the henselization of `k(x, t₁', t₂')` for some `t₁', t₂' ∈ L`.
 
-This is a definition of a proposition, not an axiom. It is open. The handbook marks it open (Volume 9, Section 9.6, the summary table, Remark 9.6.8 and Question 9.6.11): the proof of Proposition 4.6.2 uses a henselian monomial base, and the base `N₁(y)` of the second level is not one. -/
+This is a definition of a proposition, not an axiom. It is open in general: it is the tame descent statement of Remark 9.26.16 of the handbook. The handbook proves it over a typed base, that is when a henselian base `B` between `h(K₀)` and `L` is given and `L(y)` has a t-coordinate over `B(y)` (Theorem 9.26.11, Corollaries 9.26.13 and 9.26.14). The general form is open (Remark 9.26.16). -/
 def TameDescentSecondLevel (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
@@ -845,7 +845,7 @@ def TameDescentSecondLevel (p : ℕ) : Prop :=
 
 /-- **T5-HR after the tame base change** (Volume 9, Proposition 4.5.14, step (f), and Proposition 4.5.12 of the handbook, at the second level). In the data of Part T5-R, let `N₂ ⊆ L` with `L/N₂` finite and immediate. Then there are `n₀ > 0` prime to `p` and roots `y_i ^ n₀ = x_i` such that `L(y)` is the henselization of `k(y, s₁, s₂)` for some `s₁` and `s₂`.
 
-This is a definition of a proposition, not an axiom. It is open: its proof in Chapter 4 uses the dominant index theorem, and the handbook marks this theorem open at the second level (Question 9.6.11). -/
+This is a definition of a proposition, not an axiom. It is open: its proof in Chapter 4 uses the dominant index theorem. At the second level this theorem fails in the form of Question 9.6.11 (Corollary 9.28.25), and the widened form is open (Definition 9.28.26). -/
 def HenselianRationalAfterBaseChange (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]

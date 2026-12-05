@@ -29140,7 +29140,7 @@ status:
     - name: Singularity.T5SettingHAttained.NineTermConverse
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. The converse of Lemma 9.35.19, part 6: an element with both forms is a nine term element. The handbook proves it from the linear disjointness of N_1 and B_2 over h(K_0) (Lang, Algebra, VIII.4.12). This is a definition of a proposition, not an axiom. It is open.'
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. The converse of Lemma 9.35.19, part 6: an element with both forms is a nine term element. The handbook proves it from the linear disjointness of N_1 and B_2 over h(K_0) (Lang, Algebra, VIII.4.12). This is a definition of a proposition, not an axiom. Singularity.T5RegularDisjoint.nineTermConverse_of_algClosed proves it when A is algebraically closed in N_1 and each element of B_2 is separable over A(t_2), and nineTermConverse_settingH proves it in Setting H with the separability of B_2 over h(K_0)(t_2) as a hypothesis.'
     - name: Singularity.T5SettingHAttained.bothForms_iff
       kind: theorem
       status: proved
@@ -29185,6 +29185,38 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 1: N_1 inf B_2 = h(K_0) without named propositions, when Gamma has a finite basis over Z.'
+    - name: Singularity.T5RegularDisjoint.mem_closure_of_isAlg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Special case of Lang, Algebra, VIII.4.12: if A is algebraically closed in N and t is transcendental over N, then A(t) is algebraically closed in N(t).'
+    - name: Singularity.T5RegularDisjoint.natDegree_minpoly_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. If F is algebraically closed in M, then the degree over M of an element integral over F is its degree over F.'
+    - name: Singularity.T5RegularDisjoint.mem_of_sum_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Special case of Lang, Algebra, VIII.4.12: if F is algebraically closed in M, the b_i are separable over F, the w_i in M are linearly independent over F and the sum of the b_i w_i is in M, then each b_i is in F.'
+    - name: Singularity.T5RegularDisjoint.nineTerm_of_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. The projection step of Lemma 9.35.19, part 6: an element with both forms, with the second coefficients in A(t_2), is a nine term element with coefficients in A.'
+    - name: Singularity.T5RegularDisjoint.nineTermConverse_of_algClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. The named proposition NineTermConverse (Lemma 9.35.19, part 6) when A is algebraically closed in N_1, t_1 is transcendental over A, t_2 is transcendental over N_1 and each element of B_2 is separable over A(t_2).'
+    - name: Singularity.T5RegularDisjoint.bothForms_iff_of_algClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 6, without the named proposition NineTermConverse, under the hypotheses of nineTermConverse_of_algClosed.'
+    - name: Singularity.T5RegularDisjoint.nineTermConverse_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. NineTermConverse in Setting H with A = h(K_0), from hK0AlgMaximal. The separability of B_2 over h(K_0)(t_2) is a hypothesis.'
+    - name: Singularity.T5RegularDisjoint.bothForms_iff_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 6, in Setting H without the named proposition NineTermConverse. The separability of B_2 over h(K_0)(t_2) is a hypothesis.'
     - name: Singularity.T5TestTwoExponents.lam
       kind: definition
       status: proved

@@ -31,7 +31,7 @@ This file is part of the Lean plan of Target T5 (milestone S13, issue #678), Lev
 ## What is not proved
 
 * Target T5 is not proved. No box of issue #678 is closed by this file.
-* `NineTermConverse` of `Singularity.T5SettingHAttained` (Lemma 9.35.19, part 6) is not proved. It needs the linear disjointness of `N₁` and `B₂` over `h(K₀)`, which the handbook gets from Lang, Algebra, Chapter VIII, Theorem 4.12 (a regular extension is linearly disjoint from each free extension). Mathlib has `IntermediateField.LinearDisjoint`, but it does not have regular extensions or this theorem. So `NineTermConverse` stays a named proposition.
+* `NineTermConverse` of `Singularity.T5SettingHAttained` (Lemma 9.35.19, part 6) is not proved in this file. The handbook gets it from Lang, Algebra, Chapter VIII, Theorem 4.12 (a regular extension is linearly disjoint from each free extension), which is not in Mathlib. `Singularity.T5RegularDisjoint` proves the special case that the proof uses, and so proves `NineTermConverse` in Setting H when each element of `B₂` is separable over `h(K₀)(t₂)` (`nineTermConverse_settingH`).
 
 ## References
 
