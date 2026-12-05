@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Changed
+
+- Correct two notes on Target T3 (issue #1087). The module docstring of `Singularity/Valuation/StepByPthRoot.lean` no longer says that (UP) is open for each `m ≥ 3` with no other comment. It now says that the literature has no proof and that Section 7.12 of the handbook gives a written proof. The docstring of `HRLarge` in `Singularity/Valuation/T3Assembly.lean` now names `T3Main.t3Hypotheses_holds`, which proves the case `d = r + 1` in Lean. No statement changes.
+
 ## 0.10.2 - 2026-12-05
 
 Patch release. The kernel K2 is proved in Lean (#1087, #1094): `Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`. It follows from Target T2 and Target T3. The cell 4 of Target T7 and the field for K2 of the tables of Targets T6 and T0 are no longer hypotheses. Local uniformization in dimension 4 stays open, because the kernel K3, the ground field statement and the patching statement are open.
