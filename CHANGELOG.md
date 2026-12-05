@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.5 - 2026-12-05
+
 ### Added
 
 - Give the open kernels of Target T0 in dimension $n$ (issue #702) in `Singularity/Valuation/T0OpenInDim.lean`. For a prime $p$, the cells $(r, 0)$ and $(r, 1)$ hold over the algebraically closed fields for each $r$ (`Singularity.T0OpenInDim.localUniformizationCellAlgClosed_of_le_one`), so `Singularity.T0OpenInDim.localUniformizationAlgClosedInDim_of_lt_of_cells_two_le` needs only the cells with $2 \le s$. The new structure `Singularity.T0OpenInDim.T0OpenKernelsInDim p n` has no field for the reduction to rank 1 or for the cells with $s \le 1$. Its cells are over the algebraically closed fields, and kernel G in each transcendence degree from 4 to $n$ is the field `ground`. It is equivalent to `T0KernelsInDim p n` for a prime $p$ (`Singularity.T0OpenInDim.t0OpenKernelsInDim_iff`), and `Singularity.T0OpenInDim.resolutionInDim_of_openKernelsInDim` proves `ResolutionInDim p n` from it. Resolution in dimension $n \ge 4$ is not proved.
