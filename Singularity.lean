@@ -547,6 +547,7 @@ import Singularity.Valuation.T3ChartDegreeBound
 import Singularity.Valuation.T3RFChartStep
 import Singularity.Valuation.T3NonFGLineInput
 import Singularity.Valuation.T3CoordinateStep
+import Singularity.Valuation.T3NonFGAssembly
 import Singularity.Valuation.MonomialFiniteExtAlgMax
 import Singularity.Valuation.T3MonomialBaseDefectless
 import Singularity.Valuation.T3CaseAInfinite
