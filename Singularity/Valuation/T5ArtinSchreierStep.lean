@@ -143,7 +143,9 @@ variable (k) in
 with `z² + p z + q = 0` such that `ν(z - C_Δ)` has no largest element. By Lemma 9.21.3 the last
 condition says that `C_Δ(z)/C_Δ` is immediate. In the handbook this comes from a Sylow `2`-subgroup
 of the Galois group of the normal closure, Proposition 9.21.11 for the fixed field, and a subgroup
-of index `2`. This statement is not proved here. -/
+of index `2`. This statement is not proved here.
+`Singularity.T5OddDegreeExtension.quadraticReduction` proves it for each algebraically closed `k`
+of characteristic `2`. -/
 def QuadraticReduction : Prop :=
   ∀ b ∈ HD k Gamma0, IsSeparable (CD k Gamma0) b → b ∉ CD k Gamma0 →
     ∃ Δ : AddSubgroup ℝ, IsOddIndex Δ ∧

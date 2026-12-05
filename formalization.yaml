@@ -29507,8 +29507,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Item 5 of Theorem 9.21.16 as a Prop: each element of H that is algebraic over B lies in the closure of B.'
     - name: Singularity.T5TestTwoHahn.AlgMaxStatement
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Corollary 9.31.7 (L is algebraically maximal), in the form of item 5 of Theorem 9.21.16. Not proved. T5TestTwoAlgMax.algMaxStatement_of_reduction proves it from the open statement T5TestTwoAlgMax.AlgMaxReductionStatement (Proposition 9.22.7, part 6, with Theorem 9.21.16).'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Corollary 9.31.7 (L is algebraically maximal), in the form of item 5 of Theorem 9.21.16. T5TestTwoAlgMax.algMaxStatement_of_reduction proves it from the open statement T5TestTwoAlgMax.AlgMaxReductionStatement (Proposition 9.22.7, part 6, with Theorem 9.21.16). Proved as Singularity.T5OddDegreeExtension.algMaxStatement.'
     - name: Singularity.T5TestTwoRemoval.mem_KD_of_finite
       kind: theorem
       status: proved
@@ -29971,8 +29971,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.21.10, part 1: if b^(2^n) is in C_Gamma0 and NoImmediateSqrt holds for Gamma_0, then b is in C_Gamma0.'
     - name: Singularity.T5AlgMaxSplit.ArtinSchreierReduction
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.12 with Proposition 9.21.11 and Lemma 9.21.3: each separable algebraic b in H_Gamma0 outside C_Gamma0 gives Delta of odd index and an Artin-Schreier root y over C_Delta with no best approximation in C_Delta. It needs Galois theory of the closure, Sylow subgroups and the tame extensions of odd degree. Not proved. Singularity.T5ArtinSchreierStep.artinSchreierReduction_of_quadraticReduction reduces it to the smaller open statement QuadraticReduction.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.12 with Proposition 9.21.11 and Lemma 9.21.3: each separable algebraic b in H_Gamma0 outside C_Gamma0 gives Delta of odd index and an Artin-Schreier root y over C_Delta with no best approximation in C_Delta. It needs Galois theory of the closure, Sylow subgroups and the tame extensions of odd degree. Singularity.T5ArtinSchreierStep.artinSchreierReduction_of_quadraticReduction reduces it to the smaller open statement QuadraticReduction. Proved for each algebraically closed k of characteristic 2 as Singularity.T5OddDegreeExtension.artinSchreierReduction.'
     - name: Singularity.T5AlgMaxSplit.mem_CD_of_isSeparable
       kind: theorem
       status: proved
@@ -30111,8 +30111,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The conclusion of ArtinSchreierReduction for each b in H_Gamma0 outside C_Gamma0 that is separable of degree 2 over C_Gamma0, with Delta = Gamma_0.'
     - name: Singularity.T5ArtinSchreierStep.QuadraticReduction
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The Sylow part of Proposition 9.21.12 for C_Delta, with Proposition 9.21.11 and Lemma 9.21.3: each separable b in H_Gamma0 outside C_Gamma0 gives Delta of odd index, p and q in C_Delta with p not zero, and a root z of X^2 + p X + q with no best approximation in C_Delta. It needs Galois theory of C_Delta, Sylow subgroups, the tame extensions of odd degree and the fundamental equality. Not proved. Singularity.T5QuadraticReduction.quadraticReduction_of_oddDegreeExtension reduces it to the smaller open statement OddDegreeExtension (Proposition 9.21.11 for C_Gamma0).'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The Sylow part of Proposition 9.21.12 for C_Delta, with Proposition 9.21.11 and Lemma 9.21.3: each separable b in H_Gamma0 outside C_Gamma0 gives Delta of odd index, p and q in C_Delta with p not zero, and a root z of X^2 + p X + q with no best approximation in C_Delta. It needs Galois theory of C_Delta, Sylow subgroups, the tame extensions of odd degree and the fundamental equality. Singularity.T5QuadraticReduction.quadraticReduction_of_oddDegreeExtension reduces it to the smaller open statement OddDegreeExtension (Proposition 9.21.11 for C_Gamma0). Proved for each algebraically closed k of characteristic 2 as Singularity.T5OddDegreeExtension.quadraticReduction.'
     - name: Singularity.T5ArtinSchreierStep.artinSchreierReduction_of_quadraticReduction
       kind: theorem
       status: proved
@@ -30203,8 +30203,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Delta as an intermediate field over C_Gamma0, for Gamma_0 in Delta.'
     - name: Singularity.T5QuadraticReduction.OddDegreeExtension
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.11 for C_Gamma0: each finite extension of odd degree of C_Gamma0 is isomorphic over C_Gamma0 to C_Delta for some Delta of odd index. It needs the defect theory of Section 9.21 (the fundamental equality and tame extensions). Not proved.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.11 for C_Gamma0: each finite extension of odd degree of C_Gamma0 is isomorphic over C_Gamma0 to C_Delta for some Delta of odd index. Proved for each algebraically closed k of characteristic 2 as Singularity.T5OddDegreeExtension.oddDegreeExtension.'
     - name: Singularity.T5QuadraticReduction.quadraticReduction_of_oddDegreeExtension
       kind: theorem
       status: proved
@@ -30213,6 +30213,194 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.31.7 (AlgMaxStatement) from OddDegreeExtension for every algebraically closed k of characteristic 2.'
+    - name: Singularity.T5OddDegreeExtension.restr
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The part of a Hahn series with exponents in a set S.'
+    - name: Singularity.T5OddDegreeExtension.coeff_restr
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The coefficients of the part of x on S.'
+    - name: Singularity.T5OddDegreeExtension.orderTop_le_restr
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The part of x on S has value at least the value of x.'
+    - name: Singularity.T5OddDegreeExtension.QD
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The quotient Delta / Gamma_0.'
+    - name: Singularity.T5OddDegreeExtension.rep
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. A representative in Delta of a class in Delta / Gamma_0.'
+    - name: Singularity.T5OddDegreeExtension.rep_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The representative of a class lies in Delta.'
+    - name: Singularity.T5OddDegreeExtension.mk_eq_mk_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Two elements of Delta have the same class if and only if their difference lies in Gamma_0.'
+    - name: Singularity.T5OddDegreeExtension.eq_mk_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The class of b is q if and only if b minus the representative of q lies in Gamma_0.'
+    - name: Singularity.T5OddDegreeExtension.sub_rep_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. g minus the representative of its class lies in Gamma_0.'
+    - name: Singularity.T5OddDegreeExtension.cls
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The coset of Gamma_0 that is a class of Delta / Gamma_0, as a set of reals.'
+    - name: Singularity.T5OddDegreeExtension.rep_sub_rep_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Two classes are equal if the difference of their representatives lies in Gamma_0.'
+    - name: Singularity.T5OddDegreeExtension.sum_restr
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. A series with support in Delta is the sum of its parts on the cosets of Gamma_0.'
+    - name: Singularity.T5OddDegreeExtension.restr_mul_single
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The part on a coset of a u^r with a in C_Gamma0.'
+    - name: Singularity.T5OddDegreeExtension.HasDecomp
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. x is a sum of a_q u^(r_q) with a_q in C_Gamma0, over the classes q of Delta / Gamma_0.'
+    - name: Singularity.T5OddDegreeExtension.hasDecomp_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each element of the C_Gamma0-algebra generated by the monomials u^g, g in Delta, is such a sum.'
+    - name: Singularity.T5OddDegreeExtension.hasDecomp_of_mem_CD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each element of C_Delta is a sum of a_q u^(r_q) with a_q in C_Gamma0, for Delta of odd index.'
+    - name: Singularity.T5OddDegreeExtension.finite_QD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Delta / Gamma_0 is finite for Delta of odd index.'
+    - name: Singularity.T5OddDegreeExtension.isAlgebraic_CDI
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Delta is algebraic over C_Gamma0 for Delta of odd index.'
+    - name: Singularity.T5OddDegreeExtension.isOddIndex_of_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If n is odd and n Delta lies in Gamma_0, with Gamma_0 in Delta, then Delta has odd index.'
+    - name: Singularity.T5OddDegreeExtension.intVS
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The valuation ring of the order valuation on C_Gamma0.'
+    - name: Singularity.T5OddDegreeExtension.mem_intVS
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. x lies in the valuation ring if and only if its value is at least 0.'
+    - name: Singularity.T5OddDegreeExtension.isUnit_intVS_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The units of the valuation ring are the elements of value 0.'
+    - name: Singularity.T5OddDegreeExtension.mem_maximalIdeal_intVS_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The maximal ideal of the valuation ring is the set of elements of positive value.'
+    - name: Singularity.T5OddDegreeExtension.henselianLocalRing_intVS
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Gamma0 is henselian, in the form of a henselian local ring.'
+    - name: Singularity.T5OddDegreeExtension.natCast_odd_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. In characteristic 2, an odd number is 1.'
+    - name: Singularity.T5OddDegreeExtension.orderTop_sub_C_pos
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If x has value at least 0, then x minus its constant term has positive value.'
+    - name: Singularity.T5OddDegreeExtension.constF
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The constants k in C_Gamma0.'
+    - name: Singularity.T5OddDegreeExtension.valuation_le_one_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. For a valuation ring V over the valuation ring of C_Gamma0, w(c) is at most 1 if and only if the value of c is at least 0.'
+    - name: Singularity.T5OddDegreeExtension.valuation_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. w(c) = 1 if the value of c is 0.'
+    - name: Singularity.T5OddDegreeExtension.valuation_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. w(c) < 1 if the value of c is positive.'
+    - name: Singularity.T5OddDegreeExtension.valuation_eq_of_orderTop_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Elements of C_Gamma0 with the same value have the same value under w.'
+    - name: Singularity.T5OddDegreeExtension.exists_valuation_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The residue field of C_Gamma0 is k: each algebraic x with w(x) at most 1 is congruent to a constant.'
+    - name: Singularity.T5OddDegreeExtension.exists_valuation_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The norm: for x in E there is c in C_Gamma0 with w(c) = w(x)^n, n = [E : C_Gamma0].'
+    - name: Singularity.T5OddDegreeExtension.exists_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Hensel's lemma: if n is odd and w(x)^n = w(s), then s is an n-th power in E.'
+    - name: Singularity.T5OddDegreeExtension.valGroup
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The group of g such that u^(n g) lies in C_Gamma0 and is an n-th power in E.'
+    - name: Singularity.T5OddDegreeExtension.gamma0_le_valGroup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Gamma_0 lies in the group valGroup.'
+    - name: Singularity.T5OddDegreeExtension.mul_mem_of_mem_valGroup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. n g lies in Gamma_0 for g in valGroup.'
+    - name: Singularity.T5OddDegreeExtension.coe_algebraMap_CDI
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The image of s in C_Delta is s as a Hahn series.'
+    - name: Singularity.T5OddDegreeExtension.single_pow_CDI
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. In C_Delta the n-th power of u^g is u^(n g).'
+    - name: Singularity.T5OddDegreeExtension.exists_eq_sum_CDI
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each element of C_Delta is a sum of the elements a_q u^(r_q) with a_q in C_Gamma0.'
+    - name: Singularity.T5OddDegreeExtension.mem_range_of_mem_valGroup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If u^(n g) is an n-th power y^n in E, each map of C_Delta into a field over E sends u^g to mu^i y, which lies in the image of E.'
+    - name: Singularity.T5OddDegreeExtension.nonempty_algHom
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Delta embeds into E over C_Gamma0 when u^(n g) is an n-th power in E for each g in Delta: the n-th roots of unity come from k.'
+    - name: Singularity.T5OddDegreeExtension.surjective_of_odd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each embedding of C_Delta into E over C_Gamma0 is onto, when Delta contains valGroup. The degree of E over the image is odd, so it is 1 in characteristic 2, and Proposition 3.1.6 (Singularity.finrank_eq_one_of_henselian) gives equality.'
+    - name: Singularity.T5OddDegreeExtension.oddDegreeExtension
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.11 for C_Gamma0: OddDegreeExtension k for each algebraically closed k of characteristic 2.'
+    - name: Singularity.T5OddDegreeExtension.quadraticReduction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. QuadraticReduction k (the Sylow part of Proposition 9.21.12) for each algebraically closed k of characteristic 2.'
+    - name: Singularity.T5OddDegreeExtension.artinSchreierReduction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. ArtinSchreierReduction k (Proposition 9.21.12) for each algebraically closed k of characteristic 2.'
+    - name: Singularity.T5OddDegreeExtension.algMaxStatement
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.31.7 (AlgMaxStatement): for each algebraically closed k of characteristic 2, each element of H that is algebraic over B lies in the closure of B.'
     - name: Singularity.T5ConditionNR.pPow
       kind: definition
       status: proved
