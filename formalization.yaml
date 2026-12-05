@@ -27185,6 +27185,82 @@ status:
       kind: statement
       status: open
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Corollary 9.31.7 (L is algebraically maximal), in the form of item 5 of Theorem 9.21.16. Not proved: it needs Theorem 9.31.6, Proposition 9.22.7 and Theorem 9.21.16.'
+    - name: Singularity.T5TestTwoRemoval.mem_KD_of_finite
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. An element of H_Delta with finite support lies in K_Delta.'
+    - name: Singularity.T5TestTwoRemoval.orderTop_nonneg_of_coeff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. If all coefficients below 0 vanish, then nu(x) >= 0.'
+    - name: Singularity.T5TestTwoRemoval.coeff_two_pow_mul_of_ray
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Proposition 9.22.7, part 4, the step along the ray: if phi(y) vanishes at each 2^(j+1) g, then y_(2^j g) = (y_g)^(2^j).'
+    - name: Singularity.T5TestTwoRemoval.coeff_eq_zero_of_ray
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Proposition 9.22.7, part 4, the ray criterion for y: if g < 0 and phi(y) vanishes at each 2^j g with j >= 1, then y_g = 0.'
+    - name: Singularity.T5TestTwoRemoval.coeff_phi_eq_zero_of_ray
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Proposition 9.22.7, part 4, the ray criterion for phi(y) with y in H_Delta and g not in 2 Delta.'
+    - name: Singularity.T5TestTwoRemoval.not_mem_phi_HD_of_ray
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Proposition 9.22.7, part 4, the direction used in Lemmas 9.22.14 and 9.22.15: S_g(c) is not 0 with one nonzero term, so c is not in phi(H_Delta).'
+    - name: Singularity.T5TestTwoRemoval.finite_negSupport_of_phi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.22.8, the key step: for Delta of odd index, if phi(y) has a finite negative part, so has y.'
+    - name: Singularity.T5TestTwoRemoval.mem_phi_BD_add_valRing_of_finite
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.22.8, the consequence: if c in B_Delta meet phi(H_Delta) has a finite negative part, then c is in phi(B_Delta) + O_(B_Delta).'
+    - name: Singularity.T5TestTwoRemoval.psiSupp
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The support of the tail Psi_M of Y, the points -lambda^m with m > M.'
+    - name: Singularity.T5TestTwoRemoval.Psi
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The tail Psi_M of Y, the sum of u^(-lambda^m) over m > M (Section 9.22).'
+    - name: Singularity.T5TestTwoRemoval.neg_two_pow_mul_not_mem_psiSupp
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The points -2^(j+1) lambda^n are not exponents of Psi_M, by Lemma 9.22.11.'
+    - name: Singularity.T5TestTwoRemoval.finite_bad_exponents
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The bound on j and n in the proof of Lemma 9.22.15, part 2.'
+    - name: Singularity.T5TestTwoRemoval.not_mem_phi_HD_of_psi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.22.15, part 2: alpha Psi_M + f + o with alpha not 0, f finite in H_Delta and nu(o) >= 0 is not in phi(H_Delta).'
+    - name: Singularity.T5TestTwoRemoval.mem_phi_BD_add_valRing_of_psi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.22.15, parts 1 and 2: if alpha Psi_M + f + o lies in B_Delta meet phi(H_Delta), then alpha = 0 and it lies in phi(B_Delta) + O_(B_Delta).'
+    - name: Singularity.T5TestTwoRemoval.NegPartReduction
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Each c in K_Delta[Y] meet phi(H_Delta) has a finite negative part after the subtraction of some phi(b) with b in B_Delta. Not proved: it is the output of the reduction loop of Section 9.23 with Theorem 9.31.2.'
+    - name: Singularity.T5TestTwoRemoval.removalLemmaPoly_of_negPartReduction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Corollary 9.31.3 for Delta of odd index from NegPartReduction, by Lemma 9.22.8.'
+    - name: Singularity.T5TestTwoRemoval.removalLemma_of_negPartReduction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for Delta of odd index from NegPartReduction.'
+    - name: Singularity.T5TestTwoRemoval.NegPartReductionStatement
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. NegPartReduction for every algebraically closed k of characteristic 2 and every Delta of odd index. Not proved: it needs Theorem 9.31.2 and the reduction loop of Section 9.23.'
+    - name: Singularity.T5TestTwoRemoval.removalLemmaStatement_of_negPartReduction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for every Delta of odd index (RemovalLemmaStatement) from NegPartReductionStatement.'
     - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
       kind: theorem
       status: proved

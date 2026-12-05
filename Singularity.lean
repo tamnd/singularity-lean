@@ -728,6 +728,7 @@ import Singularity.Valuation.T5FrameSuprema
 import Singularity.Valuation.T5FrameNormalization
 import Singularity.Valuation.T5TestTwoExponents
 import Singularity.Valuation.T5TestTwoHahn
+import Singularity.Valuation.T5TestTwoRemoval
 import Singularity.Valuation.T5TameSecondLevel
 import Singularity.Valuation.T5Termination
 import Singularity.Valuation.T5SettingSMain
