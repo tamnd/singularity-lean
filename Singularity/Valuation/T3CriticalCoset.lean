@@ -41,7 +41,7 @@ For Lemma 7.13.22, the product of the values `v (α - β)` over the roots `β` o
 
 * The handbook, Volume 9, Section 7.13: Lemma 7.13.1, Lemma 7.13.13, Lemma 7.13.14, Proposition 7.13.21 and Lemma 7.13.22.
 * The route C report, Part 1: Proposition 1.9 and Lemma 1.10.
-* [Tem3] M. Temkin, Tame distillation and desingularization by p-alterations, Ann. of Math. 186 (2017), arXiv:1508.06255, Proposition 6.1.4.
+* [Tem3] M. Temkin, Stable modification of relative curves, J. Algebraic Geom. 19 (2010), 603-677, arXiv:0707.3953, Proposition 6.1.4.
 -/
 
 open scoped NNReal Polynomial Topology
