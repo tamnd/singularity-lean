@@ -27557,6 +27557,98 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, fifth research note on the dominant index question. Lemma P5.4a, part 2: if tau > 0 and kappa > 0, then [g] meets B. Hensel for the Artin-Schreier map on L is a named hypothesis.'
+    - name: Singularity.T5FrameClassification.val_eval_lt_minWeight
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. The strict bound (Str): in a frame (B, L, W), each nonconstant Q in B[X] has nu(Q(W)) < mu_Q.'
+    - name: Singularity.T5FrameClassification.val_eval_sub_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Lemma 9.35.2: for U in B[X], c in L and i >= 1 with p not dividing i and w_i(U) finite, nu(U(W) - c^p) < w_i(U).'
+    - name: Singularity.T5FrameClassification.nsmul_le_weight
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Lemma 9.35.2, the distance form: if eta^p = U(W) and N <= L, then p dist(eta, N) <= w_i(U) for each i >= 1 with p not dividing i.'
+    - name: Singularity.T5FrameClassification.val_add_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Theorem 9.35.15, the bound (I): nu(eta + a_1) < nu(b) + p lambda.'
+    - name: Singularity.T5FrameClassification.gamma_nonneg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Theorem 9.35.15, part 1: gamma_1 = nu(a) + lambda_1 - p delta_2 >= 0.'
+    - name: Singularity.T5FrameClassification.gamma_add_pos
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Theorem 9.35.15, part 2 (the gamma criterion): if xi_2 >= chi_2 and xi_1 >= chi_1, then gamma_1 + gamma_2 > 0.'
+    - name: Singularity.T5FrameClassification.not_double_obstruction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Theorem 9.35.15, part 2, with gamma_1 = gamma_2 = 0: the two obstructions do not hold together. This is the step of the proofs of Theorems 9.35.17 and 9.35.21 after the parity count.'
+    - name: Singularity.T5FrameClassification.ParitySplit
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. The support split of Lemma 9.35.16: nu(w + o - c^p) = min(nu(w - c^p), nu(o)) for each c in N. In the Hahn field H of Section 3.60 it holds for the even part w and the odd part o of an element, because c^p has its support in p Gamma. This is not derived here from Setting H. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5FrameClassification.nsmul_dist_eq_min
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Lemma 9.35.16, the value: if eta^p = w + o with the support split, then p dist(eta, N) = min(dist(w, N^p), nu(o)).'
+    - name: Singularity.T5FrameClassification.dist_attained_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Lemma 9.35.16, the attainment: dist(eta, N) is attained if and only if nu(o) < dist(w, N^p) or dist(w, N^p) is attained.'
+    - name: Singularity.T5FrameClassification.nsmul_dist_eq_of_not_attained
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Lemma 9.35.16, the unattained case: dist(w, N^p) <= nu(o), it is not attained, and p dist(eta, N) = dist(w, N^p).'
+    - name: Singularity.T5FrameClassification.OddWeightLowerBound
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. The lower bound of Theorem 9.35.20: kappa <= p delta for a finite distance delta = dist(eta, N) that is not attained. The handbook proves it in Setting H with kappa = nu(a) + lambda_1 from Lemma 9.35.19, which is not in Lean. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5FrameClassification.oddWeightLowerBound_of_parity
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Lemma 9.35.16 gives the lower bound of Theorem 9.35.20: under the support split, kappa <= dist(w, N^p) implies OddWeightLowerBound.'
+    - name: Singularity.T5FrameClassification.nsmul_dist_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Theorem 9.35.20, from its lower bound: if delta_2 = dist(eta, N_1) is finite and not attained and OddWeightLowerBound holds, then a is not 0, p delta_2 = nu(a) + lambda_1 and dist(eta, N_2) = delta_2. The upper bound is Lemma 9.35.2.'
+    - name: Singularity.T5FrameClassification.not_double_unattained
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Theorem 9.35.21, from the lower bounds of Theorem 9.35.20: two unattained distances do not give a double obstruction. This is also the unattained core of Theorem 9.35.17. The attained case of Theorem 9.35.17 and Theorem 9.35.18 are not formalized.'
+    - name: Singularity.T5FrameClassification.weight_lt_weight_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Proposition 9.35.26, part 1: if F^[i+j] is not 0, 0 < j and p does not divide binom(i+j, i), then w_i(F) < w_{i+j}(F).'
+    - name: Singularity.T5FrameClassification.weight_one_lt_weight_natDegree
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Proposition 9.35.26, part 1: w_1(F) < w_d(F) if p does not divide d = deg F and d > 1.'
+    - name: Singularity.T5FrameClassification.mem_dominantSet_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Proposition 9.35.26, part 1: M(F) consists of powers of p.'
+    - name: Singularity.T5FrameClassification.dominantSet_C_mul_X_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Proposition 9.35.26, part 2: M(c X^(p^e m)) = {p^e} for c not 0 and p not dividing m.'
+    - name: Singularity.T5FrameClassification.hasseDeriv_linPoly_pow_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Lemma 9.35.30, part 1, the indices i < p: (F_a^j)^[i] = binom(j, i) C^i F_a^(j - i).'
+    - name: Singularity.T5FrameClassification.hasseDeriv_p_linPoly_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Lemma 9.35.30, part 1, the index p: (F_a^j)^[p] = j B F_a^(j - 1) for j < p.'
+    - name: Singularity.T5FrameClassification.hasseDeriv_sum_pow_mul_linPoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Lemma 9.35.30, part 2: the Hasse derivatives of order 1 and p of F = sum over j < p of G_j^p F_a^j.'
+    - name: Singularity.T5FrameClassification.eval_sum_pow_mul_linPoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Lemma 9.35.30, part 3: F(t_2) = (sum_j G_j(t_2) theta^j)^p, F^[1](t_2) = C (V''_G)^p and F^[p](t_2) = (beta V''_G + U_G)^p.'
     - name: Singularity.T5TestTwoExponents.lam
       kind: definition
       status: proved
