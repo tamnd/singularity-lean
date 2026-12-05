@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.11 - 2026-12-05
+
+This release adds the algebra and the arithmetic of the refereed case (R) of the kernel K1 for Target T8 (handbook Sections 12.16 and 12.22), the modules for Sections 9.63, 9.64 and 9.65 of Target T5, and the charts of the obstructed step of Target T7.
+
 ### Added
 
 - Add `Singularity/Valuation/T5ConditionC.lean` for Target T5 (milestone S13, issue #678), Section 9.65 of the handbook. It defines the six forms of condition (C) of Corollary 9.65.4 (`T5ConditionC.HasSmallDenseFieldIn`, `T5ConditionC.HasConditionCForCoordinates`, `T5ConditionC.ConditionC`, `T5ConditionC.HasDenseSimpleExtension`, `T5ConditionC.HasSmallDenseSubfield` and `T5ConditionC.HasConditionCForIndependent`). `T5ConditionC.conditionC_tfae` proves Corollary 9.65.4, and `T5ConditionC.not_forms_of_not_conditionC`, `T5ConditionC.trdeg_eq_of_denseSubfield` and `T5ConditionC.isClassO_no_small_dense` prove Corollary 9.65.7, parts 1 to 4. `T5ConditionC.conditionC_iff_hasDenseSimpleExtension` and `T5ConditionC.not_hasDenseSimpleExtension_of_isClassO` need no named statement. `T5ConditionC.algebraicIndependent_of_isCoordinates` proves Step 0 of Theorem 9.65.3, `T5ConditionC.det_ne_zero_of_closure_eq_top` proves the algebraic part of Lemma 9.65.1, `T5ConditionC.le_of_isValueIndependent` proves Lemma 9.62.3, part 1, `T5ConditionC.not_forall_lt_of_not_conditionC` proves Proposition 9.65.9, part 1, and `T5ConditionC.denseSubfield_of_mem_henselization` and `T5ConditionC.not_le_closure_of_mem_henselization` prove Proposition 9.65.11, parts 1 and 2. Theorem 9.65.3, part 3 (`T5ConditionC.CoordinatesGiveConditionC`), and the step (i) ⇒ (ii) from [Kuh10] (`T5ConditionC.SmallDenseFieldGivesCoordinates`) are named statements. Theorem 9.65.2 is not proved.
