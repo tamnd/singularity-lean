@@ -33633,6 +33633,158 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.72 of the handbook, the dense purely inseparable step. At full p-degree there is no dense top (the step of Proposition 9.72.3, part 2, that Corollary 9.72.4 uses). Let [G : G^p] = p ^ n and [Ĝ : Ĝ^p] = [G : G^p]. Let E be a dense subfield of G and let z ∈ G with G = E(z) and z ^ p ∈ E. Then z ∈ E. So G is not the top of a dense step.'
+    - name: Singularity.T5FrobeniusLadder.Ladder
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Definition 9.78.1. One ladder: the statements M, (O) and (T) on its rungs and steps, with (T|M), (Y), EXIT and STAY.'
+    - name: Singularity.T5FrobeniusLadder.Ladder.TaylorCriterion
+      kind: statement
+      status: known
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Theorem 9.72.10 on the ladder: (T) at a step gives M of its top. A named hypothesis, not an axiom. The package does not prove it.'
+    - name: Singularity.T5FrobeniusLadder.Ladder.ExitGivesM
+      kind: statement
+      status: known
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.72.13, part 1, on the ladder: a rung outside (O) has M. A named hypothesis, not an axiom. The package does not prove it.'
+    - name: Singularity.T5FrobeniusLadder.Ladder.exit_iff_not_stay
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Theorem 9.78.6, part 1. EXIT holds if and only if STAY fails.'
+    - name: Singularity.T5FrobeniusLadder.Ladder.m_zero_of_t_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Theorem 9.78.6, part 0, on one ladder. (T) at the top step gives M of F, with no M at the base.'
+    - name: Singularity.T5FrobeniusLadder.Ladder.m_of_le_of_steps
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proof of Theorem 9.78.6, part 1. The descending induction along the ladder.'
+    - name: Singularity.T5FrobeniusLadder.Ladder.m_zero_of_least_exit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Theorem 9.78.6, part 1(a). A rung outside (O) and (T|M) or (Y) at the steps below it give M of F.'
+    - name: Singularity.T5FrobeniusLadder.Ladder.m_zero_of_exit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Theorem 9.78.6, part 1(a). EXIT and (T|M) or (Y) at every step give M of F.'
+    - name: Singularity.T5FrobeniusLadder.Ladder.m_zero_of_stay
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Theorem 9.78.6, part 1(b), the induction. Under STAY, M of a rung and (T|M) or (Y) at the steps below it give M of F.'
+    - name: Singularity.T5FrobeniusLadder.Ladder.m_zero_of_krasner
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Corollary 9.78.7, the Krasner entry. The input (N2-K) is a hypothesis.'
+    - name: Singularity.T5FrobeniusLadder.eq_empty_or_eq_setOf_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.4, part 3. A set of indices closed under the successor is empty or a final segment.'
+    - name: Singularity.T5FrobeniusLadder.LadderFamily
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Definition 9.78.1, parts 4 to 6. The ladders of a class of fields, with (T-0), (T|M-lad), (EXIT-all) and (N2-disc).'
+    - name: Singularity.T5FrobeniusLadder.LadderFamily.Section972
+      kind: statement
+      status: known
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Theorem 9.72.10 and Proposition 9.72.13, part 1, on each discontinuous ladder of a field of (O1-bi, disc). A named hypothesis, not an axiom. The package does not prove it.'
+    - name: Singularity.T5FrobeniusLadder.LadderFamily.n2Disc_of_t0
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Theorem 9.78.6, part 0. (T-0) implies (N2-disc). Section972 is a hypothesis.'
+    - name: Singularity.T5FrobeniusLadder.LadderFamily.n2Disc_of_exitAll_of_tmLad
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Theorem 9.78.6, part 2. (EXIT-all) and (T|M-lad) imply (N2-disc). Section972 is a hypothesis.'
+    - name: Singularity.T5FrobeniusLadder.LadderFamily.n2Disc_of_exitAll_of_yLad
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Theorem 9.78.6, part 2. (EXIT-all) and YES on the ladders imply (N2-disc). Section972 is a hypothesis.'
+    - name: Singularity.T5FrobeniusLadder.LadderFamily.n2Disc_iff_of_tmLad
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Theorem 9.78.6, part 3, with (T|M-lad). (N2-disc) holds if and only if M holds on the fields with STAY in each discontinuous direction.'
+    - name: Singularity.T5FrobeniusLadder.LadderFamily.n2Disc_iff_of_yLad
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Theorem 9.78.6, part 3, with YES. (N2-disc) holds if and only if M holds on the fields with STAY in each discontinuous direction.'
+    - name: Singularity.T5FrobeniusLadder.ladderField
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Definition 9.78.1, part 2. The ladder field k(t^(p^n), S).'
+    - name: Singularity.T5FrobeniusLadder.ladderField_antitone
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Definition 9.78.1, part 2. The rungs decrease.'
+    - name: Singularity.T5FrobeniusLadder.restrictScalars_adjoin_ladderField_succ
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Definition 9.78.1, part 2. The top of a ladder step is its base with t^(p^j) adjoined.'
+    - name: Singularity.T5FrobeniusLadder.exists_eq_C_of_forall_mem_adjoin_X_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proof of Proposition 9.78.5, part 1. A rational function in K(X^(p^n)) for each n is a constant.'
+    - name: Singularity.T5FrobeniusLadder.iInf_adjoin_pow_eq_bot
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.5, part 1, for one generator. If t is transcendental over K, the fields K(t^(p^n)) meet in K.'
+    - name: Singularity.T5FrobeniusLadder.iInf_ladderField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.5, part 1. The rungs meet in K_0(t_(3-i)).'
+    - name: Singularity.T5FrobeniusLadder.deficit
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Definition 9.78.1, part 1. The deficit m + 2 - e for [G^ : G^p] = p^e.'
+    - name: Singularity.T5FrobeniusLadder.deficit_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.2, part 1, the arithmetic. The deficit is 1 or 2.'
+    - name: Singularity.T5FrobeniusLadder.frobeniusEquiv
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.2, part 3. Frobenius is an isomorphism of fields from R onto R^p.'
+    - name: Singularity.T5FrobeniusLadder.finrank_pthPowers_pthPowers
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.2, part 3. [R^p : R^(p^2)] = [R : R^p], so Frobenius keeps the deficit.'
+    - name: Singularity.T5FrobeniusLadder.IsKrasnerApproximable
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Definition 9.69.1, part 1, in the form with automorphisms of the algebraically closed field.'
+    - name: Singularity.T5FrobeniusLadder.isSeparable_pow_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.4, part 1. Powers of a separable element are separable.'
+    - name: Singularity.T5FrobeniusLadder.isKrasnerApproximant_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.4, part 1. kappa_L(a^p) = p kappa_L(a), in the form of approximants.'
+    - name: Singularity.T5FrobeniusLadder.isKrasnerApproximable_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.4, part 2. If t is Krasner approximable, so is t^p.'
+    - name: Singularity.T5FrobeniusLadder.krasnerTail_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.4, part 3. The Krasner tail N_i(F) is empty or a final segment.'
+    - name: Singularity.T5FrobeniusLadder.IsKrasnerClass.pow_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.4, part 3. The Krasner class is kept by the powers t^(p^n).'
+    - name: Singularity.T5FrobeniusLadder.mem_adjoin_and_mem_adjoin_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.3, part 3, the algebraic core. In an extension of prime degree generated by t1 and t2, t1 is in A(t2) and t2 is in A(t1) if and only if neither lies in A. Lemma 9.11.11 is not in Lean.'
+    - name: Singularity.T5FrobeniusLadder.not_le_henselization_of_datum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.5, part 2. A datum of Theorem 9.4.6 for a rung is not a datum for F. The fact that F is not in the henselization of the rung is a hypothesis.'
+    - name: Singularity.T5FrobeniusLadder.RungIsDense
+      kind: statement
+      status: known
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.72.13, part 2(a). Each rung is dense in F. A named hypothesis, not an axiom. The package does not prove it.'
+    - name: Singularity.T5FrobeniusLadder.not_exists_dense_base
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.11. When (C) fails, no ladder step has a dense transcendental base of Theorem 9.78.9 that is finitely generated. RungIsDense, CoordinatesGiveConditionC and SmallDenseFieldGivesCoordinates are hypotheses.'
     - name: Singularity.T8ProjectiveModels.normalizationChart_mono
       kind: theorem
       status: proved
