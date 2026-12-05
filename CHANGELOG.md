@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.15 - 2026-12-06
+
+This release adds four T5 modules: M along value-transcendental adjunctions (handbook Section 9.84), the exchange field in cell 4 (Section 9.79), purely inseparable approximation (Section 9.80) and the first coordinate on tau = 1 (Section 9.81). At the field F_ex of Theorem 9.71.8, the instance of (TERM) on the class (O) with tau = 1 is now proved equivalent to M(F_ex).
+
 ### Added
 
 - Add `Singularity/Valuation/T5MAscent.lean` for Target T5 (milestone S13, issue #678), Section 9.84 of the handbook. It proves the algebraic part of Theorem 9.84.1 for one value-transcendental element, Proposition 9.84.6, part 2, and Corollary 9.84.7, part 4, relative to the named statement `ValueTranscendentalAscent` (Theorem 9.84.1, part 2), and Proposition 9.84.8, part 1: for a cyclic value group the choice (d) does not exist and the choice (f) fails for a large `q`.
