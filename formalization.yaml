@@ -18706,6 +18706,154 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.13.35 of the handbook. With the hypotheses of exists_kummer_generator and Step 4 (Theorem 7.4.41, box K2) as the hypothesis hdesc, K is the closure of k(T) for some T in K."
+    - name: Singularity.T3TameKummer.isAlgebraic_of_injective
+      kind: theorem
+      status: proved
+      note: "An element algebraic over R is algebraic over S along an injective ring map R to S that commutes with the maps to Omega."
+    - name: Singularity.T3TameKummer.isAlgebraic_mono
+      kind: theorem
+      status: proved
+      note: "An element algebraic over a subfield R is algebraic over each larger subfield S."
+    - name: Singularity.T3TameKummer.isAlgebraic_trans
+      kind: theorem
+      status: proved
+      note: "If l is algebraic over k, then each element algebraic over l is algebraic over k."
+    - name: Singularity.T3TameKummer.perfectField_of_forall_pow
+      kind: theorem
+      status: proved
+      note: "A subfield of Omega of characteristic p in which each element is a p-th power is perfect."
+    - name: Singularity.T3TameKummer.toSubfield_adjoin
+      kind: theorem
+      status: proved
+      note: "The field F(S) as a subfield of Omega is the subfield that F and S generate."
+    - name: Singularity.T3TameKummer.isIntegral_of_pow_mem
+      kind: theorem
+      status: proved
+      note: "An element with a nonzero power in F is integral over F."
+    - name: Singularity.T3TameKummer.isLimit_mono
+      kind: theorem
+      status: proved
+      note: "A limit of elements of A is a limit of elements of each larger set."
+    - name: Singularity.T3TameKummer.isAlgebraic_act
+      kind: theorem
+      status: proved
+      note: "Each sigma in G maps an element algebraic over kappa to an element algebraic over kappa."
+    - name: Singularity.T3TameKummer.isAlgebraic_comp
+      kind: theorem
+      status: proved
+      note: "Each component x_chi of an element algebraic over kappa is algebraic over kappa."
+    - name: Singularity.T3TameKummer.valuation_comp_le
+      kind: theorem
+      status: proved
+      note: "The component x_chi has v(x_chi) <= v(x) when v(n) = 1."
+    - name: Singularity.T3TameKummer.algClosed_of_tameBaseChange
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 2, of the handbook: l is algebraically closed in Ml."
+    - name: Singularity.T3TameKummer.isAlgApprox_of_tameBaseChange
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 2, of the handbook, the approximation: if M is approximated by elements algebraic over kappa, then Ml is approximated by elements algebraic over l."
+    - name: Singularity.T3TameKummer.isOneDimTypeFour_of_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 2, of the handbook, the type: if K is one-dimensional of type 4 over k, then Ml is one-dimensional of type 4 over l, for l algebraic over k and K <= Ml <= K(B) with B finite and algebraic over l."
+    - name: Singularity.T3TameKummer.exists_root_mul
+      kind: theorem
+      status: proved
+      note: "Each sigma in Gal(K(B) | K) maps b in B to c b with c^N = 1."
+    - name: Singularity.T3TameKummer.exists_algebraMap_mul
+      kind: theorem
+      status: proved
+      note: "The same as an equation in K(B), when the roots of unity of order N lie in K."
+    - name: Singularity.T3TameKummer.algEquiv_ext_of_gen
+      kind: theorem
+      status: proved
+      note: "Two automorphisms of K(B) over K that agree on B are equal."
+    - name: Singularity.T3TameKummer.kummerCommGroup
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 4, the first claim, in the Kummer case: Gal(K(B) | K) is a commutative group."
+    - name: Singularity.T3TameKummer.pow_eq_one
+      kind: theorem
+      status: proved
+      note: "Each sigma in Gal(K(B) | K) has sigma^N = 1."
+    - name: Singularity.T3TameKummer.not_dvd_card
+      kind: theorem
+      status: proved
+      note: "The prime p does not divide the order of Gal(K(B) | K) when p does not divide N."
+    - name: Singularity.T3TameKummer.isGalois
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 1, in the Kummer case: K(B) is a Galois extension of K."
+    - name: Singularity.T3TameKummer.mem_of_forall_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 1, in the Kummer case: the fixed field of Gal(K(B) | K) is K."
+    - name: Singularity.T3TameKummer.valuation_algEquiv
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 3, the first claim, in the Kummer case: each sigma keeps the valuation, since K is closed in the complete field Omega."
+    - name: Singularity.T3TameKummer.mem_adjoin_of_algEquiv
+      kind: theorem
+      status: proved
+      note: "Each sigma maps k(B) into k(B)."
+    - name: Singularity.T3TameKummer.kummerAct
+      kind: definition
+      status: proved
+      note: "The action of Gal(K(B) | K) on K(B) by ring automorphisms."
+    - name: Singularity.T3TameKummer.TameBaseChange.ofKummer
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, parts 1 and 3, of the handbook, in the Kummer case: Gal(K(B) | K) with k <= K, k(B) and K(B) gives the structure T3TameBaseChange.TameBaseChange."
+    - name: Singularity.T3TameKummer.isClosed_adjoin
+      kind: theorem
+      status: proved
+      note: "Fact (F1): F(B) is closed for F closed and b^N in F for each b in B."
+    - name: Singularity.T3TameKummer.exists_generator_of_kummer
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.41, part 1, of the handbook, in the Kummer case, with Lemma 7.4.39 proved: if K(B) lies in the closure of k(B)(Y), then K is the closure of k(T) for some T in K, and T is split over k, so dist(T, k) = dist(T, k^a)."
+    - name: Singularity.T3TameKummer.tameGeneratorDescent_of_finset
+      kind: theorem
+      status: proved
+      note: "The same with the conclusion that K lies in the closure of k(T)."
+    - name: Singularity.T3TameKummer.sup_closure_union
+      kind: theorem
+      status: proved
+      note: "K join k(B) = K(B) for k <= K."
+    - name: Singularity.T3TameKummer.coe_adjoinClosure
+      kind: theorem
+      status: proved
+      note: "The closure of L(u) as a set."
+    - name: Singularity.T3TameKummer.algClosed_sup_of_isKummerField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.33, part 1, of the handbook, by Lemma 7.4.39, part 2: a Kummer field M over k is algebraically closed in K join M. This is the hypothesis hreg of T3TameClosureDescent.exists_generator."
+    - name: Singularity.T3TameKummer.tameGeneratorDescent_of_kummer
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.41, part 1, of the handbook, for a Kummer field M over k, Step 4 of Theorem 7.13.35: if K join M is the closure of M(Y), then K is the closure of k(T) for some T in K. This is the hypothesis hdesc of T3TameClosureDescent.exists_generator."
+    - name: Singularity.T3TameClosureDescent.exists_generator'
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.35 of the handbook (Theorem B) with hreg and hdesc proved by T3TameKummer. In their place it asks that K is one-dimensional of type 4 over k and that k is algebraically closed in K."
+    - name: Singularity.T3TameKummer.tameKummerDescentStatement_holds
+      kind: theorem
+      status: proved
+      note: "The statement T3TypeFourSplit.TameKummerDescentStatement (the hypothesis hdesc, Theorem 7.4.41, part 1, in the Kummer case) holds."
+    - name: Singularity.T3TameKummer.kummerRegularStatement_holds
+      kind: theorem
+      status: proved
+      note: "The statement T3TypeFourSplit.KummerRegularStatement (the hypothesis hreg, Lemma 7.13.33, part 1, with Lemma 7.4.39, part 2) holds."
+    - name: Singularity.T3TameKummer.temkinTypeFourSplit_of_generator
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36 of the handbook. TemkinTypeFourSplit p from the one named hypothesis hA (Theorem A, Theorem 7.13.29). The hypotheses hreg and hdesc are proved."
+    - name: Singularity.T3TameKummer.temkinSplitDiscOver_of_generator
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, and Theorem 7.13.36 of the handbook. TemkinSplitDiscOver p from the one named hypothesis hA."
     - name: Singularity.T3TypeFourSplit.KummerRegularStatement
       kind: statement
       status: known

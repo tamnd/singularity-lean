@@ -42,7 +42,7 @@ Let `κ ≤ M ≤ 𝕄_l` and `κ ≤ l ≤ 𝕄_l` be subfields of `Ω`, and le
 
 ## The scope
 
-* Lemma 7.4.39, parts 1 and 2, and the first claim of part 3 are not proved here. They are facts of Galois theory and the uniqueness of the extension of the valuation to a finite extension of a complete field (F1). The structure `TameBaseChange` takes the claims of parts 1 and 3 that the proofs use, and Theorem 7.4.41 takes the claims of part 2 as the hypotheses `IsOneDimTypeFour` and `IsSplitOver` for `l ≤ 𝕄_l`.
+* Lemma 7.4.39, parts 1 and 2, and the first claim of part 3 are not proved here. They are facts of Galois theory and the uniqueness of the extension of the valuation to a finite extension of a complete field (F1). The structure `TameBaseChange` takes the claims of parts 1 and 3 that the proofs use, and Theorem 7.4.41 takes the claims of part 2 as the hypotheses `IsOneDimTypeFour` and `IsSplitOver` for `l ≤ 𝕄_l`. In the Kummer case `T3TameKummer.TameBaseChange.ofKummer` proves parts 1 and 3, and `T3TameKummer.algClosed_of_tameBaseChange` and `T3TameKummer.isOneDimTypeFour_of_le` prove part 2.
 * The first claim of part 4 (the group `G` is abelian) is quoted in the handbook. Here `G` is a commutative group. `algEquiv_mul_comm_of_kummer` proves the claim in the Kummer case, which is the case of the application.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it, and it does not prove a part of a proof of it.
 
