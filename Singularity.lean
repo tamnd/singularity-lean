@@ -508,6 +508,7 @@ import Singularity.Valuation.T3SeparableCoordinate
 import Singularity.Valuation.T3SplitCriterion
 import Singularity.Valuation.T3SplitCoordinate
 import Singularity.Valuation.T3TameBaseChange
+import Singularity.Valuation.T3TameDescent
 import Singularity.Valuation.T3OrthogonalPerturb
 import Singularity.Valuation.T3KrasnerStep
 import Singularity.Valuation.T3Hyperplane
