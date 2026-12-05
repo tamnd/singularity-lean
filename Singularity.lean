@@ -832,6 +832,8 @@ import Singularity.Valuation.T8ProjSchemeModel
 import Singularity.Algebra.GradedAwayGenerators
 import Singularity.Valuation.T8QPChartValues
 import Singularity.Valuation.T8QPModelOutput
+import Singularity.Valuation.T8ProjTwist
+import Singularity.Valuation.T8BridgeProj
 import Singularity.Valuation.T8NagataIdealOps
 import Singularity.Valuation.T8NagataClosed
 import Singularity.Valuation.T8NagataGeneric

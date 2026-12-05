@@ -24963,6 +24963,46 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, step B6 of the projective bridge (output side). Let W be quasi-projective over k with a universally closed map to the scheme of a model U that is the identity in K on the stalks. Then there is a finite set T'' in K with 1 in T'' such that for each valuation V with a center on U, V has a center on extendModel U T'', and the local ring of extendModel U T'' at the center of V is the local ring of W at a point that V dominates.'
+    - name: Singularity.T8ProjTwist.forall_mem_projectiveChart_of_div_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B7 of the projective bridge. If V contains the chart k[x/s : x in T] and s / t, then V contains the chart k[x/t : x in T].'
+    - name: Singularity.T8ProjTwist.exists_pow_mul_mem_span
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B7 of the projective bridge. For an ideal sheaf J on projModel k T and g in J on the chart of t, a power of t / s times g is in the module that J generates on the chart of s.'
+    - name: Singularity.T8ProjTwist.exists_isScaledAtCenters_const
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B7 of the projective bridge (twist by a power of the hyperplane bundle, Hartshorne II.5.17 and II.7.9). An ideal sheaf on projModel k T with 1 in T is a constant ideal T2 with 1 in T2 up to a nonzero factor at each center.'
+    - name: Singularity.T8BridgeProj.exists_mem_schemeModel_centerLocalRing_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B7 of the projective bridge. If V dominates the stalk at x of a scheme with a finite affine cover S, then a chart of S lies in V and has the stalk at x as its local ring at the center of V.'
+    - name: Singularity.T8BridgeProj.exists_extendModel_principal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B7 of the projective bridge, steps 1 and 2. K1 on the quasi-projective scheme of a regular model U of a function field of dimension 4 gives a finite set T'' with 1 in T'' such that the local rings of extendModel U T'' over U are regular, F is principal in them, and they are the local rings of U where F is principal.'
+    - name: Singularity.T8BridgeProj.centerLocalRing_normalizationChart_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B7 of the projective bridge. If a chart has an integrally closed local ring at the center of V, then the normalization of the chart has the same local ring.'
+    - name: Singularity.T8BridgeProj.isInNonPrincipalClosure_of_hasLocalRingsIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B7 of the projective bridge. The closure of the non-principal locus as seen on Y is in the closure as seen on X when Y has its local rings in X.'
+    - name: Singularity.T8BridgeProj.weakPrincipalizationProjBridge_of_regularLocalUFD
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B7 (Volume 9, Section 12.7, Lemmas 12.7.6 and 12.7.7, Step 5 of the proof of Theorem 12.7.13). RegularLocalUFD k K and trdeg_k K = 4 give WeakPrincipalizationProjBridge k K. The model is the normalization of projModel k (T'' * T2).'
+    - name: Singularity.T8BridgeProj.weakPrincipalizationProjBridgeFour_of_regularLocalUFD
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B7. RegularLocalUFD for each function field of dimension 4 over each field of characteristic p gives WeakPrincipalizationProjBridgeFour p.'
+    - name: Singularity.T8BridgeProj.patchFour_of_kernelsQP_allFields_of_regularLocalUFD
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B7. K1 and K2 over each field of characteristic p and RegularLocalUFD give PatchFour p, with no bridge hypothesis.'
     - name: Singularity.T8RelativeNagata.centerLocalRing_join_eq
       kind: theorem
       status: proved
@@ -30224,7 +30264,7 @@ status:
     - name: Singularity.T8KernelsQP.WeakPrincipalizationProjBridge
       kind: statement
       status: known
-      note: 'Target T8, issue #686, the projective bridge (Volume 9, Lemmas 12.7.6, 12.7.7 and 12.7.9). WeakPrincipalizationFourQP k gives WeakPrincipalizationFourModelProj k K. Known: an admissible projective modification over a regular open set of a projective model extends to a projective modification of the model [Har77, II.7.10]. No theorem of Nagata. This is a definition of a proposition. The package does not prove it.'
+      note: 'Target T8, issue #686, the projective bridge (Volume 9, Lemmas 12.7.6, 12.7.7 and 12.7.9). WeakPrincipalizationFourQP k gives WeakPrincipalizationFourModelProj k K. Known: an admissible projective modification over a regular open set of a projective model extends to a projective modification of the model [Har77, II.7.10]. No theorem of Nagata. This is a definition of a proposition. Singularity.T8BridgeProj.weakPrincipalizationProjBridge_of_regularLocalUFD proves it from RegularLocalUFD k K when trdeg_k K = 4 (step B7).'
     - name: Singularity.T8KernelsQP.RemovalStepProjective
       kind: statement
       status: open
