@@ -18786,6 +18786,66 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.47, part 2, and Theorem 7.13.36 of the handbook. TemkinSplitDiscOver p from the five named hypotheses hreg, hA, htame, htype and hdesc, with temkinSplitDiscOver_of_typeFour."
+    - name: Singularity.T3TameClosureType.exists_valuation_pow_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.32, part 1, of the handbook, with (F4). If conjugates over k have the same value, then each element alpha algebraic over k has v(alpha)^d = v(a) for some d > 0 and a in k."
+    - name: Singularity.T3TameClosureType.exists_pow_pow_eq
+      kind: theorem
+      status: proved
+      note: "In a perfect field each element has a p^e-th root."
+    - name: Singularity.T3TameClosureType.exists_mem_tameClosure_valuation_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.32, part 1, the value group. If k is perfect and v(x)^d = v(a) with a in k, then some nonzero beta in the tame closure k_t has v(beta) = v(x)."
+    - name: Singularity.T3TameClosureType.isTameClosed_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.32, part 1, the first claim. For a closed perfect base k with a valuation that is not trivial on k and an algebraically closed residue field, the closure k_m of the tame closure is tame-closed. The hypothesis htame of exists_kummer_generator."
+    - name: Singularity.T3TameClosureType.exists_isAlgebraic_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.33, part 3, the key step. If K is approximated by the algebraic closure of k and conjugates over K have the same value, then each nonzero x integral over K has alpha algebraic over k with v(x - alpha) < v(x)."
+    - name: Singularity.T3TameClosureType.isAlgApprox_sup
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.33, part 3. If K is closed and approximated by the algebraic closure of k, then so is K sup M for a Kummer field M over k."
+    - name: Singularity.T3TameClosureType.isAlgApprox_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.33, part 3, the first claim. K_m is approximated by the algebraic closure of k_m."
+    - name: Singularity.T3TameClosureType.not_isLimit_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.32, part 2. An element that is not a limit of elements algebraic over k is not a limit of elements algebraic over k_m."
+    - name: Singularity.T3TameClosureType.isOneDimTypeFour_closure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.33, part 3. If K is closed and one-dimensional of type 4 over k, then K_m is one-dimensional of type 4 over k_m. The hypothesis htype of exists_kummer_generator."
+    - name: Singularity.T3TameClosureType.exists_kummer_generator_of_isOneDimTypeFour
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.35, Steps 1 to 3. exists_kummer_generator with htame and htype proved, for K closed and one-dimensional of type 4 over k. The named hypotheses hreg and hA remain."
+    - name: Singularity.T3TameClosureType.exists_generator_of_isOneDimTypeFour
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.35. exists_generator with htame and htype proved, for K closed and one-dimensional of type 4 over k. The named hypotheses hreg, hA and hdesc remain."
+    - name: Singularity.T3TameClosureType.tameClosedStatement_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.32, part 1. The named statement T3TypeFourSplit.TameClosedStatement p holds."
+    - name: Singularity.T3TameClosureType.tameTypeFourStatement_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.33, part 3. The named statement T3TypeFourSplit.TameTypeFourStatement p holds."
+    - name: Singularity.T3TameClosureType.temkinTypeFourSplit_of_three_parts
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36 of the handbook. TemkinTypeFourSplit p from the three named hypotheses hreg (Lemma 7.13.33, part 1), hA (Theorem 7.13.29) and hdesc (Theorem 7.4.41, part 1)."
+    - name: Singularity.T3TameClosureType.temkinSplitDiscOver_of_three_parts
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, and Theorem 7.13.36 of the handbook. TemkinSplitDiscOver p from the three named hypotheses hreg, hA and hdesc."
     - name: Singularity.T3TameClosedField.isAlgApprox_of_le
       kind: theorem
       status: proved
