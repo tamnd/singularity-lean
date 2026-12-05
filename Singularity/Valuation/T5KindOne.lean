@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.T5ExchangeTauOne
+import Singularity.Valuation.T5KindsTwoToFour
 import Singularity.Valuation.T7GoodRing
 import Singularity.Valuation.ToricStepRegular
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
@@ -21,6 +21,7 @@ This module serves Target T5 of issue #678. It formalizes the part of Section 9.
 * `not_hasPropertyM_of_not_isKindOne` and the lemmas after it are Corollary 9.77.3 (M fails off kind (K1)), the first claim and parts 3 and 5, relative to `FullGoodRingOfPropertyM`.
 * `hasPropertyM_iff_isKindOne` is Corollary 9.77.4, part 4, and `isKindOne_iff_not_kinds` is the step of part 2 that uses the case list. Part 4 takes Theorem 9.66.6, part 3 (M on kind (K1) under (N1) and (N2)) as an explicit hypothesis, because Setting G and that theorem are not in Lean.
 * `IsExchangeFailure` and `not_exchange_of_isExchangeFailure` are the abstract form of Lemma 9.77.8 and Proposition 9.77.9, part 1: a pair that breaks the exchange property refutes (EX-G). The facts of Proposition 9.74.5 that give the failure are an explicit hypothesis.
+* `isKindOne_of_isClassOG_of_hasPropertyM`, `not_hasPropertyM_of_isClassOG_of_isKindTwo` and `propertyMKindTwo_iff_kindTwoEmptyClassOG` are Theorem 9.77.2 and Corollary 9.77.3 on the class (O)_G of `Singularity.T5KindsTwoToFour`. The hypotheses of Lemma 11.31.3 (residue field `k`, `m > 0`, a value basis `x`) come from Setting G, and Question 9.74.6 (`T5KindsTwoToFour.PropertyMKindTwo`) has the answer no at each instance. So a positive answer to Question 9.74.6 is the same as (K2-EMPTY) on (O)_G. These are relative to `FullGoodRingOfPropertyM`.
 * `k2Empty_of_dichotomy` is Theorem 9.77.7, part 4, in conditional form: (CT) and FIN₍K2₎ make (K2) empty, given the dichotomy of parts 2 and 3 as hypotheses. Parts 1 to 3 rest on Theorem 9.12.2, Lemma 9.11.11 and [KT18, Lemma 2.4] through Theorem 9.15.17, part 5, and they are not in Lean.
 
 The data of Target T5 for `E' = K₀(t₁, t₂)` (algebraic independence, and `E'` a T5 field of `F`) and the equality `h(E') = F^h` are not formalized. The module does not use `Singularity.T5Termination.AlgebraicTypeTermination`, and it does not use any hypothesis on `τ`.
@@ -627,6 +628,105 @@ theorem k2Empty_of_dichotomy {ι : Type*} {K2 Cont CT FINfail : ι → Prop}
   · exact hFIN i (hdisc i hi hc)
 
 end Dichotomy
+
+/-! ### Setting G and Question 9.74.6 -/
+
+section SettingG
+
+variable {k F : Type*} [Field k] [Field F] [Algebra k F] {V : ValuationSubring F} {m : ℕ}
+  {x : Fin m → F}
+
+/-- **The residue field in Setting G.** Let `V` contain `k`, let the values of `x` be free, and let `F` be immediate over `K₀ = k(x)`. Then the residue field of `V` is `k`. -/
+theorem exists_valuation_sub_lt_of_isImmediateOver (hk : ∀ a : k, algebraMap k F a ∈ V)
+    (hX : IsValueIndependent V x) (hF : IsImmediateOver V (adjoin k (Set.range x)) ⊤) :
+    ∀ y ∈ V, ∃ c : k, V.valuation (y - algebraMap k F c) < 1 := by
+  intro y hy
+  have hy1 : V.valuation y ≤ 1 := (V.valuation_le_one_iff y).2 hy
+  rcases hy1.lt_or_eq with hlt | heq
+  · exact ⟨0, by rwa [map_zero, sub_zero]⟩
+  · obtain ⟨c, hc, hyc⟩ := hF.2 y IntermediateField.mem_top heq
+    have hc1 : V.valuation c = 1 := by
+      have e : c = y + -(y - c) := by ring
+      rw [e, Valuation.map_add_eq_of_lt_left _ (by rwa [Valuation.map_neg, heq]), heq]
+    obtain ⟨a, ha⟩ := T5Bridge.IsValueIndependent.exists_valuation_sub_lt hk hX hc hc1
+    refine ⟨a, ?_⟩
+    have e : y - algebraMap k F a = (y - c) + (c - algebraMap k F a) := by ring
+    rw [e]
+    exact Valuation.map_add_lt _ hyc ha
+
+/-- **The value basis in Setting G.** Let `V` contain `k`, let the values of `x` be free, and let `F` be immediate over `K₀ = k(x)`. Then the values of `x` generate the value group of `V`. -/
+theorem hasFullValues_of_isImmediateOver (hk : ∀ a : k, algebraMap k F a ∈ V)
+    (hX : IsValueIndependent V x) (hF : IsImmediateOver V (adjoin k (Set.range x)) ⊤) :
+    HasFullValues V x := by
+  intro y hy
+  obtain ⟨c, hc, hyc⟩ := hF.1 y IntermediateField.mem_top
+  have hc0 : c ≠ 0 := by
+    rintro rfl
+    rw [map_zero, Valuation.zero_iff] at hyc
+    exact hy hyc
+  obtain ⟨n, hn⟩ := T5Bridge.IsValueIndependent.exists_valuation_eq hk hX hc hc0
+  exact ⟨n, hyc.trans hn⟩
+
+end SettingG
+
+section ClassOG
+
+open T5KindsTwoToFour
+
+variable {p : ℕ} {k F Ω : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
+  [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
+  [IsScalarTower k F Ω] {V : ValuationSubring F} {W : ValuationSubring Ω} {m : ℕ}
+  {x : Fin m → F}
+
+/-- **Theorem 9.77.2, part 1, on (O)_G** (Volume 9 of the handbook). If a pair `(F, x)` of (O)_G has M, then it has kind (K1). The hypotheses of Lemma 11.31.3 come from Setting G: the residue field is `k`, `m > 0`, and the values of `x` form a basis of the value group. This is relative to `FullGoodRingOfPropertyM` (Lemma 11.31.3). -/
+theorem isKindOne_of_isClassOG_of_hasPropertyM (hL : FullGoodRingOfPropertyM.{u} p)
+    (hp : p.Prime) (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
+    (hV : ringKrullDim V = 1) (hO : IsClassOG k V W x) (hM : HasPropertyM k V) :
+    IsKindOne k W x := by
+  obtain ⟨hfg, hX, hF, htr, -⟩ := hO
+  exact isKindOne_of_hasPropertyM hL hp hW hk hV
+    (exists_valuation_sub_lt_of_isImmediateOver hk hX hF) hfg (pos_of_isImmediateOver hk hV hX hF)
+    htr hX.1 hX.2 (hasFullValues_of_isImmediateOver hk hX hF) hM
+
+/-- **Corollary 9.77.3 on (O)_G** (Volume 9 of the handbook). M fails on each pair of (O)_G of kind (K2), (K3) or (K4). For kind (K2) this is the answer no to Question 9.74.6 at each instance. This is relative to `FullGoodRingOfPropertyM` (Lemma 11.31.3). -/
+theorem not_hasPropertyM_of_isClassOG_of_kinds (hL : FullGoodRingOfPropertyM.{u} p)
+    (hp : p.Prime) (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
+    (hV : ringKrullDim V = 1) (hO : IsClassOG k V W x)
+    (h : IsKindTwo k W x ∨ IsKindThree k W x ∨ IsKindFour k W x) : ¬ HasPropertyM k V := by
+  intro hM
+  have h1 := isKindOne_of_isClassOG_of_hasPropertyM hL hp hW hk hV hO hM
+  obtain ⟨h2, h3, h4⟩ := (isKindOne_iff_not_kinds (k := k)).1 h1
+  rcases h with h | h | h
+  · exact h2 h
+  · exact h3 h
+  · exact h4 h
+
+/-- **Question 9.74.6 has the answer no at each instance** (Volume 9, Corollary 9.77.3 of the handbook). M fails on each pair of (O)_G of kind (K2). This is relative to `FullGoodRingOfPropertyM` (Lemma 11.31.3). -/
+theorem not_hasPropertyM_of_isClassOG_of_isKindTwo (hL : FullGoodRingOfPropertyM.{u} p)
+    (hp : p.Prime) (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
+    (hV : ringKrullDim V = 1) (hO : IsClassOG k V W x) (h2 : IsKindTwo k W x) :
+    ¬ HasPropertyM k V :=
+  not_hasPropertyM_of_isClassOG_of_kinds hL hp hW hk hV hO (Or.inl h2)
+
+/-- **(K2-EMPTY) on (O)_G** (Volume 9, Definition 9.77.1 of the handbook). No pair of (O)_G has kind (K2). This is a definition of a proposition, not an axiom. -/
+def KindTwoEmptyClassOG (p : ℕ) : Prop :=
+  p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
+    [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
+    [IsScalarTower k F Ω] (V : ValuationSubring F) (W : ValuationSubring Ω),
+    W.comap (algebraMap F Ω) = V → (∀ a : k, algebraMap k F a ∈ V) → ringKrullDim V = 1 →
+      ∀ (m : ℕ) (x : Fin m → F), IsClassOG k V W x → ¬ IsKindTwo k W x
+
+/-- **Corollary 9.77.3, part 3, for Question 9.74.6** (Volume 9 of the handbook). A positive answer to Question 9.74.6 (`T5KindsTwoToFour.PropertyMKindTwo`) is the same as (K2-EMPTY) on (O)_G. So Question 9.74.6 has a positive answer only in the vacuous case. This is relative to `FullGoodRingOfPropertyM` (Lemma 11.31.3). -/
+theorem propertyMKindTwo_iff_kindTwoEmptyClassOG (hL : FullGoodRingOfPropertyM.{u} p) :
+    PropertyMKindTwo.{u} p ↔ KindTwoEmptyClassOG.{u} p := by
+  constructor
+  · intro h hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x hO h2
+    exact not_hasPropertyM_of_isClassOG_of_isKindTwo hL hp hW hk hV hO h2
+      (h hp k F Ω V W hW hk hV m x hO h2)
+  · intro h hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x hO h2
+    exact absurd h2 (h hp k F Ω V W hW hk hV m x hO)
+
+end ClassOG
 
 end T5KindOne
 
