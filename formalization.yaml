@@ -31069,6 +31069,34 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Theorem 9.46.5, part 3. If the case of algebraic type holds, then each field of (O) lies in (O1-bi) and has M.'
+    - name: Singularity.T5LambdaTwoInfinite.ClosureCoordinate
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), box A9, Volume 9, Question 3.60.46 and Section 9.51 of the handbook. Theorem 9.51.2, part 2: under (HF), each finite immediate extension L of N2 has an element v with L in the closure of k(x, v). The proof uses Section 9.10 through Proposition 9.51.1. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5LambdaTwoInfinite.HenselianRationalLambdaTwoInfinite
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), box A9, Volume 9, Question 3.60.46 and Section 9.51 of the handbook. Part T5-HR in the case lambda1 < infinity = lambda2: each finite immediate extension L of N2 is h(k(x, z, s)) with z, s in L. This is a definition of a proposition, not an axiom. It follows from ClosureCoordinate.'
+    - name: Singularity.T5LambdaTwoInfinite.HenselianRationalLambdaOneInfinite
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), box A9, Volume 9, Question 3.60.46 and Section 9.51 of the handbook. Part T5-HR in the case lambda2 < infinity = lambda1. This is a definition of a proposition, not an axiom. It follows from ClosureCoordinate.'
+    - name: Singularity.T5LambdaTwoInfinite.pos_of_isImmediateSecondLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A9, Volume 9, Question 3.60.46 and Section 9.51 of the handbook. In the data of Definition 9.1.1 with a valuation of rank one, m > 0.'
+    - name: Singularity.T5LambdaTwoInfinite.exists_isHenselizationIn_of_dense
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A9, Volume 9, Question 3.60.46 and Section 9.51 of the handbook. Step 4 of Theorem 9.51.2 and Theorem 3.57.5, part 3. If a finite immediate extension L of N2 is in the closure of k(x, v) for one v in L, then L = h(k(x, z, s)) with z, s in L.'
+    - name: Singularity.T5LambdaTwoInfinite.henselianRationalLambdaTwoInfinite_of_closureCoordinate
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A9, Volume 9, Question 3.60.46 and Section 9.51 of the handbook. Corollary 9.51.3. ClosureCoordinate gives Part T5-HR in the case lambda1 < infinity = lambda2. This is not a proof of box A9: ClosureCoordinate is not proved.'
+    - name: Singularity.T5LambdaTwoInfinite.henselianRationalLambdaOneInfinite_of_closureCoordinate
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A9, Volume 9, Question 3.60.46 and Section 9.51 of the handbook. Theorem 9.51.2, case (ii). ClosureCoordinate gives Part T5-HR in the case lambda2 < infinity = lambda1.'
     - name: Singularity.T8ProjectiveModels.normalizationChart_mono
       kind: theorem
       status: proved
