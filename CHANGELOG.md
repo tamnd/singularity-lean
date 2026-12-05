@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.22 - 2026-12-05
+
 ### Added
 
 - Prove Proposition 9.5.57, part 1, Theorem 9.5.58 and Corollary 9.5.59, parts 1 and 2, of Volume 9 of the handbook for box G8 of Target T5 (milestone S13, issue #678), in `Singularity/Valuation/T5ExchangeOneStep.lean`. `T5ExchangeOneStep.IsExchangeStep.valuation_sub_aeval_eq_pow` shows $\nu(u - P(c)) = d\,\nu(v - c)$ for each $c \in K_0$, by Proposition 3.59.4, part 4. `T5ExchangeOneStep.false_of_valuation_sub_eq_mul_pow` is the core of Theorem 9.5.58 by Kaplansky's lemma, and `T5ExchangeOneStep.IsStep.false_of_affine` shows that no exchange step starts at $(au + b, a'v + b')$ if $u$ and $v$ have the same distances to $K_0$. `T5ExchangeOneStep.IsExchange.le_one` shows that every exchange has at most one step, and `T5ExchangeOneStep.IsExchange.stops` shows that an exchange with one step stops. The transcendental approximation type of the element of the first step over $K_0$ (Proposition 9.5.57, part 2) is a hypothesis. Box G8, Target T5 and $\mathrm{Res}(p, 4)$ stay open.
