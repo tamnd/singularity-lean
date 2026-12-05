@@ -18090,6 +18090,74 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.38 of the handbook, parts 1 and 2: for l perfect and closed, L closed, a valuation not trivial on l and l algebraically closed in L, each coordinate is split. Part 1 is T3SplitCriterion.isSplitOver_iff, from [Tem13, Proposition 3.1.7]."
+    - name: Singularity.T3TameBaseChange.valuation_natCast_eq_one
+      kind: theorem
+      status: proved
+      note: "If p does not divide n, then v(n) = 1 in characteristic p."
+    - name: Singularity.T3TameBaseChange.valuation_sub_one_eq_one
+      kind: theorem
+      status: proved
+      note: "A root of unity eta != 1 of an order n with v(n) = 1 has v(eta - 1) = 1."
+    - name: Singularity.T3TameBaseChange.roots_mem_of_isClosed
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 4, of the handbook, the roots of unity: in a complete Omega, a closed field kappa with an algebraically closed residue field and a valuation not trivial on kappa contains the n-th roots of unity for v(n) = 1. The proof uses Krasner's lemma."
+    - name: Singularity.T3TameBaseChange.algEquiv_mul_comm_of_kummer
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 4, of the handbook, the case of Kummer: if L is generated over K by N-th roots of elements of K and K contains the N-th roots of unity, then the automorphisms of L over K commute."
+    - name: Singularity.T3TameBaseChange.hasEnoughRootsOfUnity
+      kind: theorem
+      status: proved
+      note: "If p does not divide the order of G, then an algebraically closed field of characteristic p has enough roots of unity for the characters of G."
+    - name: Singularity.T3TameBaseChange.sum_inv_apply
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 4, of the handbook: the orthogonality of the characters of a finite abelian group."
+    - name: Singularity.T3TameBaseChange.sum_average
+      kind: theorem
+      status: proved
+      note: "The sum over the characters chi of n^-1 sum_sigma chi(sigma)^-1 a_sigma is a_1."
+    - name: Singularity.T3TameBaseChange.TameBaseChange
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.39 of the handbook, the setting: a finite abelian group G acts on Ml with fixed field M, it keeps l and the valuation, it acts faithfully on l, l is algebraic over kappa = l meet M, kappa is algebraically closed in M, and kappa contains the n-th roots of unity. Parts 1 to 3 of Lemma 7.4.39 are fields of this structure."
+    - name: Singularity.T3TameBaseChange.TameBaseChange.comp
+      kind: definition
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 5, of the handbook: the component z_chi = n^-1 sum_sigma chi(sigma)^-1 sigma(z)."
+    - name: Singularity.T3TameBaseChange.TameBaseChange.act_comp
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 5, of the handbook: tau(z_chi) = chi(tau) z_chi."
+    - name: Singularity.T3TameBaseChange.TameBaseChange.sum_comp
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 5, of the handbook: z is the sum of its components."
+    - name: Singularity.T3TameBaseChange.TameBaseChange.exists_varpi
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 4, of the handbook: for each character chi there is varpi != 0 in l with sigma(varpi) = chi(sigma) varpi. The proof uses the independence of characters of Dedekind."
+    - name: Singularity.T3TameBaseChange.TameBaseChange.inv_mul_comp_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 5, of the handbook: varpi^-1 z_chi lies in M."
+    - name: Singularity.T3TameBaseChange.TameBaseChange.avg_mem_κ
+      kind: theorem
+      status: proved
+      note: "The average of an element of l over G lies in kappa."
+    - name: Singularity.T3TameBaseChange.TameBaseChange.valuation_avg_le
+      kind: theorem
+      status: proved
+      note: "If v(n) = 1, then the average over G does not increase the value."
+    - name: Singularity.T3TameBaseChange.TameBaseChange.subset_closure_act
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 3, of the handbook: if Ml is in the closure of l(Y), then it is in the closure of l(sigma(Y))."
+    - name: Singularity.T3TameBaseChange.TameBaseChange.isSplitAt_act
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.39, part 3, of the handbook: Y and sigma(Y) are split at the same distance."
     - name: Singularity.T3OrthogonalPerturb.valuation_eq_of_near
       kind: theorem
       status: proved
