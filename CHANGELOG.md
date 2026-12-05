@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Algebra/GradedAwayGenerators.lean`, step B6 of the plan for the projective bridge of Target T8 (milestone S16, issue #686), part 1: the charts of `Proj A` in one degree. Let `A` be a graded algebra of finite type over a field `k`. `Singularity.Algebra.GradedAway.exists_finset_cover` finds a degree `m > 0` and a finite set `S` of elements of degree `m` whose basic open sets cover `Proj A`. `exists_away_generators` finds a common exponent `B` and a finite set `Q` of elements of degree `B m`, with `f ^ B ∈ Q` for each `f ∈ S`, such that the fractions `q / f ^ B` with `q ∈ Q` generate each chart `A_(f)` over `k`. `mapId_away_mk_eq_mul` is the change of chart in the homogeneous localization at a prime, and `exists_mul_mapId_eq` writes each element of this localization as a fraction of two elements of `A_(f)`. These finite data replace the Veronese lemma of the plan.
+
 ## 0.9.22 - 2026-12-05
 
 ### Added
