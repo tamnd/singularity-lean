@@ -777,6 +777,8 @@ import Singularity.Valuation.T5CaseBEveryPrime
 import Singularity.Valuation.T5OddDegreeExtension
 import Singularity.Valuation.T5CaseBField
 import Singularity.Valuation.T5CaseBProof
+import Singularity.Valuation.T5SwapLemma
+import Singularity.Valuation.T5ArtinSchreierDefect
 import Singularity.Valuation.T5TameSecondLevel
 import Singularity.Valuation.T5Termination
 import Singularity.Valuation.T5CellThree

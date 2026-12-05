@@ -31409,6 +31409,90 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Theorem 9.41.4: CaseBEveryPrimeStatement p for every prime p.'
+    - name: Singularity.T5SwapLemma.AlgebraicPointCondition
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. The criterion of Lemma 9.6.1, part 2: for each a algebraic over E there is c in E with v(t - c) < v(t - a).'
+    - name: Singularity.T5SwapLemma.hasTranscendentalApproximationType_iff_apc
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. Lemma 9.6.1, part 2: in rank one over an algebraically closed field, the approximation type is transcendental if and only if the algebraic point condition holds.'
+    - name: Singularity.T5SwapLemma.isGoodOver_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. Lemma 9.6.1: t is good over E if and only if t is dense over E or has the algebraic point condition.'
+    - name: Singularity.T5SwapLemma.apc_mobius
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. Lemma 9.4.7: the algebraic point condition is kept by each Moebius transformation over E.'
+    - name: Singularity.T5SwapLemma.isGoodOver_iff_of_dense
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. A good element over E is good over a dense algebraic extension H of E, and the converse.'
+    - name: Singularity.T5SwapLemma.genField_genField_pow_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. Lemma 9.61.1, part 1: K_0(t_1, t_2) = K_0(zeta, t_2).'
+    - name: Singularity.T5SwapLemma.isAlgebraic_genField_pow_sub_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. Lemma 9.61.1, part 2: K_0(zeta) and K_0(z) have the same algebraic closure.'
+    - name: Singularity.T5SwapLemma.forall_isValuationLimit_genField_pow_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. Lemma 9.61.1, part 2: in rank one with v(z) < 1, K_0(zeta) is dense in K_0(z).'
+    - name: Singularity.T5SwapLemma.swap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. Lemma 9.61.1, part 3 (the swap lemma): t_2 is good over K_0(zeta) iff t_2 is good over K_0(z) iff Y is good over K_0(z).'
+    - name: Singularity.T5SwapLemma.transcendental_swap_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. Lemma 9.61.1: t_2 is transcendental over K_0(zeta) iff Y is transcendental over K_0(z).'
+    - name: Singularity.T5SwapLemma.hahnTail
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. Theorem 9.61.3, parts 1 and 3, in the valued field setting: for z = b + x'' with x'' dense over K_0 and Y dense over K_0(b), Y is dense and good over K_0(z), its algebraic distance is infinite, and t_2 is good over K_0(zeta). The cell statements are not formalized.'
+    - name: Singularity.T5SwapLemma.IsometricTransport
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. Lemma 9.8.3, part 2, in the form used in Theorem 9.61.10: the isometric transport of elements algebraic over K(s) to elements algebraic over K(a). Not proved. It needs the conjugacy of the extensions of a valuation to a normal extension, which is not in Mathlib.'
+    - name: Singularity.T5SwapLemma.exists_lt_aeval_of_additive
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. Theorem 9.61.10, part 3: the algebraic point condition passes from w to Q(w) for an additive polynomial Q over K_0.'
+    - name: Singularity.T5SwapLemma.symmetricExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. Theorem 9.61.10, parts 1 to 4, from the named statement IsometricTransport: b is algebraic over B, and w, Q(w) and Y have transcendental approximation type over K_0(z). The distance phi_Q(d) is not computed.'
+    - name: Singularity.T5SwapLemma.symmetricExchange_isGoodOver
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. Theorem 9.61.10, part 5, from IsometricTransport in rank one: (z, Y) and (zeta, t_2) are good pairs. The cell statements are not formalized.'
+    - name: Singularity.T5SwapLemma.powExchange_isGoodOver
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.61 of the handbook. Corollary 9.61.12, part 4, from IsometricTransport in rank one, for Q = X^(p^n).'
+    - name: Singularity.T5ArtinSchreierDefect.exponents
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.57 of the handbook. Theorem 9.57.7, part 1: the exponents decrease to 0 and interleave, and p e_k is never e_j.'
+    - name: Singularity.T5ArtinSchreierDefect.valuation_add_one_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.57 of the handbook. Theorem 9.57.7, part 2, Step (a): the map A to A + 1 keeps the values of A - c for c in B = K(phi(A)).'
+    - name: Singularity.T5ArtinSchreierDefect.artinSchreierDefect
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.57 of the handbook. Theorem 9.57.7, parts 2 and 3, in the valued field setting: nu(A - d) < 0 for each d in L, A is not in L, and X^p - X - Y has no root in L. The degree [L(A) : L] = p and parts 4 and 5 are not formalized.'
+    - name: Singularity.T5ArtinSchreierDefect.transcendental_pow_of_not_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.57 of the handbook. The reduction of Corollary 9.57.6: if L is relatively algebraically closed in H and W_0 in H is not in L, then W_0^p is transcendental over L.'
+    - name: Singularity.T5ArtinSchreierDefect.algMax_iff_of_generic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 9.57 of the handbook. The reduction of Corollary 9.57.5, part 1, to Proposition 9.33.30, the inseparable half, Theorem 9.57.2 and Proposition 9.41.14. Theorem 9.57.2 and Proposition 9.41.14 are not in Lean.'
     - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
       kind: theorem
       status: proved
