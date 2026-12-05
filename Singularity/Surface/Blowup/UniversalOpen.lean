@@ -51,8 +51,8 @@ needs no restriction of ideal sheaves.
 
 ## What is not proved
 
-This file does not glue the blowups over the affine open sets to the blowup of `X`. That is part 2
-of step A5.
+This file does not glue the blowups over the affine open sets to the blowup of `X`. The gluing is in
+`Singularity.Surface.Blowup.UniversalGlue`, part 2 of step A5.
 
 ## References
 
