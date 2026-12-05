@@ -26541,6 +26541,210 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5, part 4: the chart of a finite product of ideals at the product of nonzero elements is the ring that R and the charts generate. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.algebraMap_residueField_surjective
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Definition 14.9.1, part 3: for an algebraically closed k and residueTrdeg k V = 0, the map from k to the residue field of V is surjective. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HasFullValueGroup
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Definition 14.14.3, the condition Gamma_E = Gamma: each nonzero z in K has the value of an element of E. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.IsStepWithFullGroup
+      kind: structure
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Definition 14.14.3, a step with the full group: trdeg_k E = 3, t transcendental over E, K in the henselization of E(t) for an extension W of V to the algebraic closure of K, as in IsOneStepOverDimThree, and Gamma_E = Gamma. The structure does not ask that (K, V) is in the class K3(k); the results ask for the parts that they use. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.hasFullValueGroup_of_isImmediateWithin
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. An immediate extension K/E has Gamma_E = Gamma. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.isImmediateWithin_univ_of_hasFullValueGroup
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. The remark after Definition 14.14.3: if the residue field of V is k and Gamma_E = Gamma, then K/E is immediate. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.sub_ne_zero_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. If t is transcendental over E, then t - e is not 0 for each e in E. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.exists_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.6: if the residue field of V is k and (E, t) is a step with the full group, then nu(t - E) has no largest element (in the multiplicative form: for each e0 there is e with v(t - e) < v(t - e0)). Only Gamma_E = Gamma, the residue field k and t not in E are used. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.exists_valuation_sub_lt_of_residueTrdeg
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.6 with the hypotheses of kernel K3: k algebraically closed and residueTrdeg k V = 0. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.xor_hasTranscendental_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Theorem 14.14.7, first claim: for a step with the full group and the residue field k, exactly one of the transcendental and the algebraic approximation type holds. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.isStepOverSubfield_of_hasTranscendentalApproximationType
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Theorem 14.14.7, part 1, with Lemma 3.58.4, part 2: for V of rank one, t transcendental over E with the transcendental approximation type is a witness IsStepOverSubfield. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.isOneStepOverDimThree_of_hasTranscendentalApproximationType
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Theorem 14.14.7, part 1: for V of rank one, a step with the full group of transcendental type puts (K, V) in the class D3. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.hasTranscendentalApproximationType_of_isApproximatedBy
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. The proof of Theorem 14.14.7, part 2: an element of the closure of E that is transcendental over E has the transcendental approximation type. The proof uses a Lipschitz bound for polynomials in place of the Taylor formula. The rank is arbitrary. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.hasTranscendentalApproximationType_of_isStepOverSubfield
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. The proof of Theorem 14.14.7, part 2, and Corollary 14.14.8, part 1: a witness IsStepOverSubfield has the transcendental approximation type. The rank is arbitrary. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.not_isStepOverSubfield_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Theorem 14.14.7, part 2, first claim: if the approximation type is algebraic, then t is not a witness over E. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.coe_equivMap
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. A helper: the image of y in E.map phi is the image of y in Omega. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.isAlgebraicApproximationType_map
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. A helper for Theorem 14.14.7, part 2: the algebraic approximation type of t over E goes to the image of t over the image of E in Omega, for an extension W of V. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.transcendental_map
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. A helper for Theorem 14.14.7, part 2: transcendence of t over E goes to the images in Omega. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.not_isAlgebraicallyMaximalIn_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Theorem 14.14.7, part 2, last claim, inside Omega: for Omega algebraically closed and algebraic over K with W of rank one on K, if t in Omega is transcendental over E and has the algebraic approximation type over E, then the henselization of E in Omega is not algebraically maximal in Omega. The proof uses eventually_valuation_eval_eq_of_isAlgebraicallyMaximalIn and Lemma 3.58.5, part 2, in place of Theorem 4.2.6. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.not_isAlgebraicallyMaximalIn_henselization
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Theorem 14.14.7, part 2, last claim: for V of rank one and an extension W of V to Omega, the algebraic type of t over E gives that the henselization of the image of E is not algebraically maximal. The claim on the pseudo Cauchy sequences in E is not formalized. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.exists_isStepWithFullGroup_of_isOneStepOverDimThree
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. The proof of Corollary 14.14.8, part 1, with Lemma 14.9.4, part 2: for a function field K and V of rank one, a pair in D3 has a step with the full group of transcendental type. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.isOneStepOverDimThree_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Corollary 14.14.8, part 1: for a function field K and V of rank one, (K, V) is in D3 if and only if it has a step with the full group of transcendental type. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.isOneStepOverDimThree_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Corollary 14.14.8, part 2, the claim on D3: if the henselization of the first entry of a step with the full group is algebraically maximal for some extension W, then (K, V) is in D3. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.hasLocalUniformization_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Corollary 14.14.8, part 2, the claim on local uniformization, with Theorem 3.48.7 as the hypothesis PropertyMTrdegThreeSubfield. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.isAlgebraic_and_not_isAlgebraicallyMaximalIn_of_not_isOneStepOverDimThree
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Corollary 14.14.8, part 3: outside D3 each step with the full group has the algebraic approximation type, and for each extension W the henselization of its first entry is not algebraically maximal. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HahnTwist.ne_zero
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. A helper for Lemma 14.14.9: an additive character G to k has no zero value. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HahnTwist.twistFun
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.9: the twisted series with coefficients chi(g) c_g. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HahnTwist.coeff_twistFun
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.9: the coefficients of the twisted series. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HahnTwist.support_twistFun
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.9: the twist keeps the support. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HahnTwist.twistFun_add
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.9: the twist is additive. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HahnTwist.twistFun_mul
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.9: the twist is multiplicative. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HahnTwist.twistFun_one
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.9: the twist fixes 1. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HahnTwist.twistFun_twistFun_neg
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.9: the twist by g to chi(-g) is a left inverse. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HahnTwist.twistFun_neg_twistFun
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.9: the twist by g to chi(-g) is a right inverse. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HahnTwist.twist
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.9, first claim: for an additive character chi of a linearly ordered abelian group G, sigma_chi is an automorphism of the Hahn field k((u^G)) over k. The extension to an algebraic closure (EP, Theorem 3.2.15) is not formalized. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HahnTwist.coeff_twist
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.9: the coefficients of sigma_chi(x). This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HahnTwist.support_twist
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.9: sigma_chi keeps the support. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HahnTwist.orderTop_twist
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.9, the claim nu o sigma_chi = nu: the order of sigma_chi(x) is the order of x. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HahnTwist.addVal_twist
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.9: the additive valuation HahnSeries.addVal is invariant under sigma_chi. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.HahnTwist.twist_eq_self
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Lemma 14.14.9, last claim: if chi is trivial on a subgroup G1, then sigma_chi fixes each series with support in G1. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.KernelThreePartOutside
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Definition 14.9.8, parts 1 and 2: local uniformization for the valuations of rank one of a function field of transcendence degree 4 over an algebraically closed field of characteristic p, with residueTrdeg 0, rational rank r, a value group that is not finitely generated, not in the complete case and not in D3. Stated for each field of characteristic p, not for one field k. It is open. It is a definition of a proposition, not an axiom. It does not prove kernel K3, and T0 is not proved.'
+    - name: Singularity.T0TestValuations.KernelThreePartWild
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Definition 14.14.17, parts 1 and 3: KernelThreePartOutside p r for the pairs that have a step with the full group. It is open. It is a definition of a proposition, not an axiom. It does not prove kernel K3, and T0 is not proved.'
+    - name: Singularity.T0TestValuations.KernelThreePartNoFull
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Definition 14.14.17, parts 2 and 3: local uniformization for the pairs of the part with no step with the full group (no hypothesis on D3, as in the handbook). It is open. It is a definition of a proposition, not an axiom. It does not prove kernel K3, and T0 is not proved.'
+    - name: Singularity.T0TestValuations.kernelThreePartOutside_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Proposition 14.14.18 for a part with a value group that is not finitely generated: KernelThreePartOutside p r holds if and only if its two halves hold. It uses Lemma 14.9.4, part 2, through isImmediateWithin_univ. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.KernelThreeA
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Definition 14.9.8, part 1: K3.a, the case r = 1 of KernelThreePartOutside. It is open. It is a definition of a proposition, not an axiom. It does not prove kernel K3, and T0 is not proved.'
+    - name: Singularity.T0TestValuations.KernelThreeB
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Definition 14.9.8, part 2: K3.b, the case r = 2 of KernelThreePartOutside. It is open. It is a definition of a proposition, not an axiom. It does not prove kernel K3, and T0 is not proved.'
+    - name: Singularity.T0TestValuations.KernelThreeAWild
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Definition 14.14.17, part 1: K3.a^w. It is open. It is a definition of a proposition, not an axiom. It does not prove kernel K3, and T0 is not proved.'
+    - name: Singularity.T0TestValuations.KernelThreeANoFull
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Definition 14.14.17, part 2: K3.a^nf. It is open. It is a definition of a proposition, not an axiom. It does not prove kernel K3, and T0 is not proved.'
+    - name: Singularity.T0TestValuations.KernelThreeBWild
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Definition 14.14.17, part 3: K3.b^w. It is open. It is a definition of a proposition, not an axiom. It does not prove kernel K3, and T0 is not proved.'
+    - name: Singularity.T0TestValuations.KernelThreeBNoFull
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Definition 14.14.17, part 3: K3.b^nf. It is open. It is a definition of a proposition, not an axiom. It does not prove kernel K3, and T0 is not proved.'
+    - name: Singularity.T0TestValuations.kernelThreeA_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Proposition 14.14.18 for x = a: K3.a holds if and only if K3.a^w and K3.a^nf hold. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0TestValuations.kernelThreeB_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Proposition 14.14.18 for x = b: K3.b holds if and only if K3.b^w and K3.b^nf hold. K3.c is not formalized, because the class T5 has no Lean form. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T9Assembly.TaylorBound
       kind: statement
       status: proved
