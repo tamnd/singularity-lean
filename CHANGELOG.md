@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T8LemmaSevenModel.lean`, step B4 of the plan for the projective bridge of Target T8 (milestone S16, issue #686): Lemma 12.7.7 of Volume 9 of the handbook for models. Let $U$ have its local rings in the model $X$, let $Z$ be the closure in $X$ of the non-principal locus $N$ of $F$ on $U$, and let $J$ be an ideal sheaf on $U$ with $V(J) \subseteq N$. `Singularity.T8LemmaSevenModel.exists_complementCharts` covers $X \setminus Z$ with charts $C[1/s]$, `isIdealSheaf_glueIdeal` glues $J$ with the unit ideal on them, and Vojta, Lemma 1.2, extends the result to an ideal sheaf $J'$ on $X$ (`lemmaSeven_model`). $J'$ is $J$ at the centers on $U$ and the unit ideal outside $Z$, so no power of the ideal of $Z$ is necessary. `lemmaSeven_blowupModel` shows that the blowup of $X$ along $J'$ is the blowup of $U$ along $J$ over $U$ and does not change $X$ outside $Z$.
+
 ## 0.9.20 - 2026-12-05
 
 ### Added
