@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5TermSepHR.lean` for Target T5 (milestone S13, issue #678), boxes A4 and H8, Theorem 9.51.5 of the handbook. `T5TermSepHR.SeparableCellTwo` states (SEP) of Definition 9.24.17. `T5TermSepHR.henselianRationalSecondLevel_of_termination_of_separable` proves part 3 of Theorem 9.51.5: (TERM) and (SEP) give (HR-R) for all data of T5-R, with no case split on $\tau$, from the named statements `T5TermSepHR.SeparableChangeOfBase` (Proposition 9.24.31), `T5TermSepHR.NotBothDistancesInfinite` (Lemma 9.51.4, part 3) and `T5LambdaTwoInfinite.ClosureCoordinate` (Theorem 9.51.2). `T5TermSepHR.purelyInseparableSecondLevel_of_termination_of_separable` and `T5TermSepHR.henselianSkeleton_of_separable` show that (PURE) is not needed. `T5TermSepHR.isImmediateSecondLevel_fieldIn` proves Lemma 9.6.5, part 1, in the form used here. The named statements, (TERM), (SEP) and part 1 of Theorem 9.51.5 are not proved.
+
 ## 0.10.6 - 2026-12-05
 
 ### Added
