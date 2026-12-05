@@ -17,7 +17,7 @@ This file is part of the Lean work on Target T5 (milestone S13, issue #678), Par
 
 * `hahnV` is the valuation ring of `ν`, so that the vocabulary of `Singularity.TranscendenceDefectTwo` applies to `HahnSeries ℝ k`.
 * `toIF S hS` is a subfield `S` that contains the constants, as an intermediate field over `k`. `baseIF Γ₀ Y` is `B = K₀(Y)` in this form.
-* `TranscendentalOverKD Δ Y`: `Y` is transcendental over `K_Δ`. This is the first claim of Lemma 9.33.6, part 1. Its proof in the handbook uses [Kuh10, Theorem 1.1], and it is not proved in Lean.
+* `TranscendentalOverKD Δ Y`: `Y` is transcendental over `K_Δ`. This is the first claim of Lemma 9.33.6, part 1. Its proof in the handbook uses [Kuh10, Theorem 1.1]. `Singularity.T5FrobeniusTranscendence` proves it in characteristic `p` for `Y = ∑ₙ aₙ^p u^{-δₙ}` with a different method.
 * `IsRegimeAMember Γ₀ B z`: `z` is a member of regime (A) for `B` (Definition 9.33.39).
 * `ExistsTranscendentalTail Γ₀ Y`: above every bound there is a series with support in `Γ₀` that is transcendental over `K₀(Y)`.
 
@@ -32,8 +32,8 @@ This file is part of the Lean work on Target T5 (milestone S13, issue #678), Par
 ## What is not proved
 
 * Target T5 is not proved, and this file closes no field of (O2).
-* `TranscendentalOverKD Δ Y` (Lemma 9.33.6, part 1) is not proved in Lean. The handbook proof uses Kuhlmann's theorem that an Abhyankar valuation is defectless [Kuh10, Theorem 1.1]. For `R = {0}` the claim `Z ∉ L_Δ` does not need it (`not_isInClosure_LDelta`).
-* `ExistsTranscendentalTail Γ₀ Y` is proved only for a countable field `k`. The handbook proof for every `k` uses the transcendence degree of `k((t))` over `k` (the paragraph after Proposition 9.33.40), and it is not in Lean.
+* `TranscendentalOverKD Δ Y` (Lemma 9.33.6, part 1) is not proved in this file. The handbook proof uses Kuhlmann's theorem that an Abhyankar valuation is defectless [Kuh10, Theorem 1.1]. For `R = {0}` the claim `Z ∉ L_Δ` does not need it (`not_isInClosure_LDelta`). `Singularity.T5FrobeniusTranscendence` proves it in characteristic `p` (`transcendentalOverKD_ySeries`).
+* `ExistsTranscendentalTail Γ₀ Y` is proved in this file only for a countable field `k`. The handbook proof for every `k` uses the transcendence degree of `k((t))` over `k` (the paragraph after Proposition 9.33.40). `Singularity.T5FrobeniusTranscendence` proves it for every field `k` of characteristic `p` (`existsTranscendentalTail_ySeries`).
 * The case `ρ₀ ≠ 0` of Proposition 9.33.30 has no series `W_{ρ₀}` in Lean. The abstract statement `not_mem_henselization_of_pow_eq_mul` covers it once such a series is given.
 
 ## References
@@ -320,7 +320,7 @@ theorem not_mem_henselization_of_pow_eq_mul [hpF : Fact p.Prime] [CharP k p]
   exact not_pow_eq_mul_of_transcendental hpF.out.one_lt hY hμ hμ0 (hBle hWB) hW
 
 variable (k) in
-/-- **Lemma 9.33.6, part 1, the transcendence of `Y`.** The series `Y` is transcendental over `K_Δ`. The handbook proves it with Kuhlmann's theorem that the henselization of `K_Δ` is defectless [Kuh10, Theorem 1.1]. This statement is not proved in Lean. -/
+/-- **Lemma 9.33.6, part 1, the transcendence of `Y`.** The series `Y` is transcendental over `K_Δ`. The handbook proves it with Kuhlmann's theorem that the henselization of `K_Δ` is defectless [Kuh10, Theorem 1.1]. `T5FrobeniusTranscendence.transcendentalOverKD_ySeries` proves it in characteristic `p` for `Y = ∑ₙ aₙ^p u^{-δₙ}`. -/
 def TranscendentalOverKD (Δ : AddSubgroup ℝ) (Y : HahnSeries ℝ k) : Prop :=
   Transcendental (KD k Δ) Y
 
@@ -544,7 +544,7 @@ end Members
 section Existence
 
 variable (Γ₀ : AddSubgroup ℝ) in
-/-- **Transcendental tails.** For every real `r` there is a series `x` with support in `Γ₀`, `ν(x) > r`, and `x` transcendental over `B = K₀(Y)`. The handbook proves this for every `k` (the paragraph after Proposition 9.33.40). In Lean it is proved for a countable field `k` (`existsTranscendentalTail_of_countable`). -/
+/-- **Transcendental tails.** For every real `r` there is a series `x` with support in `Γ₀`, `ν(x) > r`, and `x` transcendental over `B = K₀(Y)`. The handbook proves this for every `k` (the paragraph after Proposition 9.33.40). In Lean it is proved for a countable field `k` (`existsTranscendentalTail_of_countable`), and for every field `k` of characteristic `p` and `Y = ∑ₙ aₙ^p u^{-δₙ}` (`T5FrobeniusTranscendence.existsTranscendentalTail_ySeries`). -/
 def ExistsTranscendentalTail (Y : HahnSeries ℝ k) : Prop :=
   ∀ r : ℝ, ∃ x ∈ HD k Γ₀, (r : WithTop ℝ) < x.orderTop ∧ Transcendental (baseIF Γ₀ Y) x
 
