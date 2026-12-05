@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.4 - 2026-12-05
+
+Patch release. The theorem of Auslander and Buchsbaum is proved in Lean (boxes U1 to U9, last steps #1102, #1103 and #1107): `Singularity.Algebra.uniqueFactorizationMonoid_of_isRegularLocalRing` shows that a regular local ring is factorial, and `Singularity.T8RegularLocalUFD.regularLocalUFD` discharges the hypothesis `RegularLocalUFD k K`. So `weakPrincipalizationProjBridge` holds for function fields of dimension 4 with no hypothesis, and `patchFour_of_kernelOneTwo_allFields` gives `PatchFour p` from the kernels K1 and K2 alone. Target T8 is not proved: K1 and K2 are open.
+
 ### Added
 
 - Add `Singularity.T8RegularLocalUFD.weakPrincipalizationProjBridge`, `weakPrincipalizationProjBridgeFour` and `patchFour_of_kernelOneTwo_allFields` to `Singularity/Valuation/T8RegularLocalUFD.lean`, box U9 of the plan for the theorem of Auslander and Buchsbaum and step B7 of the projective bridge, for Target T8 (milestone S16, issue #686). The projective bridge `WeakPrincipalizationProjBridge k K` holds for each function field of dimension 4 with no named hypothesis, from `T8BridgeProj.weakPrincipalizationProjBridge_of_regularLocalUFD` and `regularLocalUFD`. So the kernels K1 and K2 over each field of characteristic `p` give `PatchFour p`.
