@@ -27877,6 +27877,62 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7. Volume IX, Theorem 11.8.7 of the handbook: the form M of Target T7 is equivalent to the statement in case D, with no hypothesis.'
+    - name: Singularity.T7UnobstructedStep.memPthAdjoin_self
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The element a lies in the field K^p(a).'
+    - name: Singularity.T7UnobstructedStep.finrank_adjoin_simple_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. If g is not a p-th power and p is prime, then a p-th root of g has the degree p over K.'
+    - name: Singularity.T7UnobstructedStep.isIntegral_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. A p-th root of an element of K is integral over K.'
+    - name: Singularity.T7UnobstructedStep.adjoin_eq_top_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.29.1 of the handbook, statement 2 gives statement 1: if L = K[z] with z^p = a and g is not a p-th power, then each p-th root of g in L generates L.'
+    - name: Singularity.T7UnobstructedStep.exists_pow_eq_of_memPthAdjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.29.1 of the handbook: each g in K^p(a) has a p-th root in K(z).'
+    - name: Singularity.T7UnobstructedStep.memPthAdjoin_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.29.1 of the handbook, statement 1 gives statement 2: if g has a p-th root in K(z), then g lies in K^p(a).'
+    - name: Singularity.T7UnobstructedStep.exists_pow_eq_adjoin_eq_top_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.29.1 of the handbook, statements 1 and 2: g is not a p-th power and has a p-th root that generates K(z) if and only if g lies in K^p(a) and is not a p-th power. The step depends only on K^p(a).'
+    - name: Singularity.T7UnobstructedStep.isTypeM_param
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. A parameter x_i of a good ring is of type M (Definition 11.29.2), with the exponent e_i.'
+    - name: Singularity.T7UnobstructedStep.exists_isGoodRing_of_pow_eq_param
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.29.5 of the handbook, parts 2 and 3, the chart of type T: if A is a good ring of K with parameters (x, t), eta^l = t with l > 0 and L = K[eta], then L has a good ring with the parameters (x, eta) that contains A.'
+    - name: Singularity.T7UnobstructedStep.hasPropertyM_of_isUnobstructedStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.29.6 of the handbook in the form M, with Proposition 3.50.7: an unobstructed step (Definition 11.29.2) keeps the property M. No named hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.PropertyMObstructedStep
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Problem 11.29.17 of the handbook in the form M, for each r: the obstructed steps of case D keep the property M. A named statement, not an axiom. It is open.'
+    - name: Singularity.T7UnobstructedStep.propertyMPthRootStepDefect_of_obstructed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. PropertyMObstructedStep gives PropertyMPthRootStepDefect, by Theorem 11.29.6.'
+    - name: Singularity.T7UnobstructedStep.propertyMPthRootStep_of_obstructed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. PropertyMObstructedStep gives the form M of Target T7, PropertyMPthRootStep.'
+    - name: Singularity.T7UnobstructedStep.propertyMPthRootStep_iff_obstructed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The form M of Target T7 holds if and only if PropertyMObstructedStep holds (Theorem 11.8.7, Theorem 11.29.6 and Problem 11.29.17). No named hypothesis.'
     - name: Singularity.T8Nagata.div_mem_centerLocalRing
       kind: theorem
       status: proved
