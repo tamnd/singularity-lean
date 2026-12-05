@@ -26749,6 +26749,74 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, Volume 9, Section 14.14 of the handbook. Proposition 14.14.18 for x = b: K3.b holds if and only if K3.b^w and K3.b^nf hold. K3.c is not formalized, because the class T5 has no Lean form. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.algebraMap_surjective_of_finite
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.15 of the handbook. Nakayama''s lemma for an algebra: if C is a finite S-algebra over a local ring S and each element of C is in the image of S modulo the extension of the maximal ideal of S, then S maps onto C. It is used in step 1 of the proof of Theorem 14.15.6. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.algebraMap_quotient_surjective
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.15 of the handbook. Theorem 14.15.6, step 1 of the proof: if the maximal ideal of R'' is in the extension of the maximal ideal of S, the residue fields are equal and R''/J is a finite S-module, then S maps onto R''/J. In the handbook the finiteness comes from (Iso); here it is a hypothesis. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.map_comap_eq_of_surjective
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.15 of the handbook. Theorem 14.15.6, step 2 of the proof: if the maximal ideal of S generates the maximal ideal of R'', R'' is Noetherian and S maps onto R''/J, then J is the extension of the ideal J ∩ S. The proof does not use flatness. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.map_comap_eq_of_finite
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.15 of the handbook. Theorem 14.15.6, steps 1 and 2 of the proof together, with the finiteness of R''/J over S as a hypothesis. Step 3 (the charts of the blow-up) is not formalized. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.ringKrullDim_le_of_flat
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.15 of the handbook. The dimension of S is at most the dimension of R'' for a flat local homomorphism of Noetherian local rings (going down). This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.isRegularLocalRing_iff_of_flat
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.15 of the handbook. Lemma 14.15.2, part 2, the last claim: for a flat local homomorphism of Noetherian local rings S → R'' with m_S R'' = m_R'', S is regular if and only if R'' is regular. The proof does not use the henselization. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.tensorProduct_fractionRing_lift_injective
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.15 of the handbook. Theorem 14.15.6, step 4 of the proof: R'' ⊗_S F → L is injective when F is the fraction field of S and R'' → L is injective. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.tensorProduct_lift_injective
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.15 of the handbook. Theorem 14.15.6, step 4 of the proof: for a flat S-algebra R'' and an S-subalgebra B of the fraction field, R'' ⊗_S B → L is injective. Only this injectivity is formalized. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.not_le_of_radical_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.15 of the handbook. Corollary 14.15.7, part 2, for an integral extension: an ideal with radical p'' is not in another prime q over the same prime. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.exists_denominator_not_mem
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.15 of the handbook. Corollary 14.15.7, part 1, the common denominator step: finitely many elements with denominators outside a prime q have a common denominator outside q. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.exists_mem_forall_not_mem
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.15 of the handbook. Corollary 14.15.7, part 1, the prime avoidance step: there is a nonzero common denominator that is outside each of finitely many primes. The handbook does not show that its element is not zero; here the zero ideal is avoided too. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.le_valuation_sub_of_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.17 of the handbook. Lemma 14.17.7, the counting step: if D + 1 automorphisms that keep the valuation move y apart by at least γ, then each b of degree at most D has γ ≤ v(b - y). The valuation is multiplicative here. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.orderTop_twist_sub_le
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.17 of the handbook. Lemma 14.17.7, the coefficient step: two twists of a Hahn series that differ at g, where the coefficient is not zero, give a difference of order at most g. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.orderTop_twist_pow_sub_le
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.17 of the handbook. Lemma 14.17.7, the coefficient step for the twists by powers of a character with a primitive N-th root of unity at g. The extension of the twists to an algebraic closure is not formalized. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.int_ne_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.17 of the handbook. The integer form of Lemma 14.17.8, part 2. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.one_sub_inv_pow_ne_rat
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.17 of the handbook. Lemma 14.17.8, part 2, for Example 14.9.20: 1 - ℓ^-(n+1) is not a/M^k + b/ℓ^n when the prime ℓ does not divide M. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0HenselDescent.one_sub_inv_pow_ne_real
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.17 of the handbook. Lemma 14.17.8, part 2, for Example 14.9.22: 1 - ℓ^-(n+1) is not a/M^k + c√2 + b/ℓ^n in the reals when the prime ℓ does not divide M. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T9Assembly.TaylorBound
       kind: statement
       status: proved
