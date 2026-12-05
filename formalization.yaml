@@ -16698,6 +16698,54 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.27, part 4 (Theorem 6.11.10, part 4), of the handbook: the named statement T3Assembly.HRLargeOfStep p r with TemkinSplitDiscOver p as the only named hypothesis (issue #673, boxes L2 and B7c)."
+    - name: Singularity.T3Proof.stepByPthRootProblem_of_nonFG
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.12.7 of the handbook, with Proposition 7.12.27 for a finitely generated value group: NonFGStepDownAbsProblem p r gives StepByPthRootProblem p r, that is (UP_r) (issue #673, box A4′)."
+    - name: Singularity.T3Proof.t3Hypotheses_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorems 7.5.30, 7.3.12 and 7.4.27, part 4, and Problem 6.11.13 of the handbook: the four fields of T3Assembly.T3Hypotheses p r from TemkinSplitDiscOver p and StepByPthRootProblem p r (issue #673, box A4′)."
+    - name: Singularity.T3Proof.hrWild_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Problem 6.1.2 and Proposition 3.50.7 of the handbook: HR in the wild case from TemkinSplitDiscOver p and NonFGStepDownAbsProblem p r."
+    - name: Singularity.T3Proof.localUniformizationWildCorankOne_of_temkinOver_of_stepByPthRoot
+      kind: theorem
+      status: proved
+      note: "Volume 9, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook: LocalUniformizationWildCorankOne p r from TemkinSplitDiscOver p and StepByPthRootProblem p r."
+    - name: Singularity.T3Proof.propertyMWildCorankOne_of_temkinOver_of_stepByPthRoot
+      kind: theorem
+      status: proved
+      note: "Volume 9, Problem 6.1.2 and Proposition 3.50.7 of the handbook: PropertyMWildCorankOne p r from TemkinSplitDiscOver p and StepByPthRootProblem p r."
+    - name: Singularity.T3Proof.localUniformizationWildCorankOne_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook, for Target T3 (issue #673, box A4′): LocalUniformizationWildCorankOne p r from the two named hypotheses TemkinSplitDiscOver p (Theorem 7.4.13, boxes K1 to K4) and NonFGStepDownAbsProblem p r (Theorem 7.12.7, part 1, box D12). Target T3 is not proved: the two hypotheses are not proved."
+    - name: Singularity.T3Proof.propertyMWildCorankOne_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Problem 6.1.2 and Proposition 3.50.7 of the handbook, for Target T3 (issue #673, box A4′): PropertyMWildCorankOne p r from the two named hypotheses TemkinSplitDiscOver p (Theorem 7.4.13, boxes K1 to K4) and NonFGStepDownAbsProblem p r (Theorem 7.12.7, part 1, box D12). Target T3 is not proved: the two hypotheses are not proved."
+    - name: Singularity.T3Proof.localUniformization_of_pDegree_le_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.12, Proposition 3.50.7 and Lemma 3.45.6 of the handbook: Target T3 in the case d at most r, the property M and local uniformization, with no hypothesis."
+    - name: Singularity.T3Proof.localUniformization_rankOne_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 5.1.1 and Problem 6.1.2 of the handbook: for a prime p, local uniformization for the cell (r, 1) with residue field k, from TemkinSplitDiscOver p and NonFGStepDownAbsProblem p r, with Target T2 (T2Proof.localUniformizationTameCorankOne_holds)."
+    - name: Singularity.T3Proof.propertyM_rankOne_of_temkinOver
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 5.1.1 and Problem 6.1.2 of the handbook: for a prime p, the property M for the cell (r, 1) with residue field k, from TemkinSplitDiscOver p and NonFGStepDownAbsProblem p r, with Target T2 (T2Proof.t2Hypotheses_holds)."
+    - name: Singularity.T3Proof.hasRationalHenselianSubfield_iff_exists_dense_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.2, part 3 (Theorem 6.11.2, part 3), of the handbook, for each d, with no hypothesis: T3DenseRationalAll with T3CompletionAlgClosed.completionIsAlgClosed_holds in place of the fact (F6)."
+    - name: Singularity.T3Proof.hasRationalHenselianSubfield_of_le_henselization_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.2.16, part 2 (Corollary 6.8.13, part 2), of the handbook, for each d, with no hypothesis: T3DenseRationalAll with T3CompletionAlgClosed.completionIsAlgClosed_holds in place of the fact (F6)."
     - name: Singularity.T3HRLargeProof.exists_isDenseCoordinates_of_temkin_rankOne
       kind: theorem
       status: proved
