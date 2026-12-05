@@ -34,7 +34,7 @@ All statements use one universe `u`, the universe of the fields `k`, `K` and `Ω
 ## The scope
 
 * `#print axioms` of each theorem of this file shows only `propext`, `Classical.choice` and `Quot.sound`. There is no named hypothesis, no sorry and no new axiom.
-* The definitions `TemkinTypeFourSplit` and `TemkinSplitDiscOver` in `T3QuotedInputs` keep their texts. Their docstrings say that they are quoted from the literature, but this file proves them.
+* The definitions `TemkinTypeFourSplit` and `TemkinSplitDiscOver` in `T3QuotedInputs` keep their texts. Their docstrings point to the two theorems of this file that prove them.
 * The Lean proof of (UP_m) follows the route of Section 7.12 of the handbook (Theorem 7.12.7), and the Lean proof of Theorem A follows Section 7.13 (the route C report). No outside expert has read these routes.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it.
 

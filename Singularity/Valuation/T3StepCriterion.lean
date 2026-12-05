@@ -55,7 +55,7 @@ For Proposition 6.12.1, part 1, let `P` be the map `x ↦ x ^ p` of the units of
 * Lemma 6.11.12, part 1, needs part 6 of Proposition 6.11.11. The claim `s ∈ S` of part 2 needs part 5. They are not proved.
 * Proposition 6.12.1, part 2, and Corollary 6.12.2 need Theorem 5.1.1 and the structure of the value group (Lemma 3.55.6). They are not proved.
 * Theorem 6.11.10 is not proved. Its statement needs HR, completions and the setting of Section 6.8, which are not in the library. The file proves only that `StepByPthRootStatement` is the statement (UP).
-* (UP), Problem 6.11.13, is not proved for any `m`. It is open for each `m ≥ 3`. Nothing in this file is a step of a proof of the open problem.
+* This file does not prove (UP), Problem 6.11.13. `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds` proves it in Lean for each `m` (#1035).
 
 ## References
 

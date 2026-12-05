@@ -37,7 +37,8 @@ Let `Ω'` be the completion of `Ω`. It is algebraically closed by Proposition 7
 ## The scope
 
 * The corrected theorem of Temkin (`T3QuotedInputs.TemkinSplitDiscOver`) and the theorem of Knaf and Kuhlmann (`T3QuotedInputs.KnafKuhlmannTrivialBase`) stay named hypotheses. The old statement `TemkinSplitDisc` is false as stated (see `T3QuotedInputs`), so `hrLargeOfStep_holds` is a weaker result than `hrLargeOfStep_of_temkinOver`. They are quoted from [Tem13, Theorem 3.2.6] and [KK05, Theorem 3.4]. `T3KnafKuhlmannFromStability` gives the second one from `AbhyankarDefectless`.
-* The statement (UP`_r`) (`StepByPthRootProblem p r`) is the premise of `HRLargeOfStep`. It is open for `r ≥ 3`.
+* The statement (UP`_r`) (`StepByPthRootProblem p r`) is the premise of `HRLargeOfStep`. `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds` proves it for each `r` (#1035).
+* `Singularity.T3Main.temkinSplitDiscOver_holds` proves `TemkinSplitDiscOver` (Volume 9, Theorem 7.4.47, part 2, #1065), and Target T3 uses `KnafKuhlmannTrivialBase` only in rank one, where `T3RankOneDefectless` proves it.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it.
 
 ## References

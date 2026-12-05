@@ -11,7 +11,7 @@ import Singularity.Valuation.StepByPthRoot
 
 This file is Level 0 of the Lean work on Target T3 (milestone S11, issue #673). Target T3 is the wild case of corank one. Let `k` be an algebraically closed field of characteristic `p`, let `K/k` be a function field of transcendence degree `r + 1`, and let `V` be a valuation of `K/k` of rank 1 with residue field `k` and rational rank `r`. Let no `r` elements of the value group be independent modulo `p`, that is `dim_{F_p} Γ/pΓ < r`. Then `K` has the property M for `V`, and `V` has local uniformization. The Lean statements are `Singularity.PropertyMWildCorankOne p r` and `Singularity.LocalUniformizationWildCorankOne p r` in `Singularity/Valuation/TameCorankOne.lean`.
 
-The file proves the two statements from the four named hypotheses of `T3Hypotheses`. The reduction is fully proved. The hypotheses are not proved, and one of them is open for `r ≥ 3`. So Target T3 is not proved here.
+The file proves the two statements from the four named hypotheses of `T3Hypotheses`. The reduction is fully proved. This file does not prove the hypotheses. `Singularity.T3Main.t3Hypotheses_holds` proves them (#1065), so `Singularity.T3Main` proves Target T3 with no named hypothesis.
 
 ## Main definitions
 
@@ -56,7 +56,7 @@ Steps 1, 3, 5 and 6 are proved in Lean. Steps 2 and 4 are the named hypotheses.
 
 ## What is not proved
 
-* None of the four fields of `T3Hypotheses` is proved. The field `stepByPthRoot` is (UP), Problem 6.11.13, and it is open for `r ≥ 3`. So Target T3 is not proved here.
+* This file does not prove the four fields of `T3Hypotheses`. `Singularity.T3Main.t3Hypotheses_holds` proves them (#1065). The field `stepByPthRoot` is (UP), Problem 6.11.13, and `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds` proves it in Lean for each `r` (#1035).
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it.
 * The facts on the completion in "The choices" are not proved in Lean.
 
@@ -142,15 +142,15 @@ def HRWild (p r : ℕ) : Prop :=
     IsT2Setting r k K Ω V W → (¬ ∃ g : Fin r → Additive V.ValueGroupˣ, IsIndependentModP p g) →
       HasRationalHenselianSubfield r k K V W
 
-/-- **The hypotheses of Target T3.** The four named statements of the handbook that this file uses. None of them is proved in Lean. The field `stepByPthRoot` is open for `r ≥ 3`. -/
+/-- **The hypotheses of Target T3.** The four named statements of the handbook that this file uses. `Singularity.T3Main.t3Hypotheses_holds` proves all four in Lean (#1065). -/
 structure T3Hypotheses (p r : ℕ) : Prop where
   /-- Volume 9, Theorem 3.47.2, part 3, in case (a), which is Theorem 7.5.30. The input of the step from HR to M in Proposition 3.50.7 (Theorem 7.5.36). A result of the project with a written proof and quoted input [Kuh10]. -/
   rationalM : RationalM.{u} p r
   /-- Volume 9, Theorem 6.8.3, which is Theorem 7.3.12, with Lemma 6.1.3: HR in the case `d ≤ r`. A written proof in the project with no open step. -/
   hrSmall : HRSmall.{u} p r
-  /-- The step by a `p`-th root (UP), Problem 6.11.13 of Volume 9, in the form `Singularity.StepByPthRootProblem p r`. Open for `r ≥ 3`. For `r = 1` and `r = 2` the handbook gets it from Theorem 3.48.7, which quotes Cossart and Piltant and Cossart, Jannsen and Saito (Remark 6.11.14, part 2). -/
+  /-- The step by a `p`-th root (UP), Problem 6.11.13 of Volume 9, in the form `Singularity.StepByPthRootProblem p r`. Proved in Lean for each `r` as `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds` (#1035). For `r = 1` and `r = 2` the handbook gets it from Theorem 3.48.7, which quotes Cossart and Piltant and Cossart, Jannsen and Saito (Remark 6.11.14, part 2). -/
   stepByPthRoot : StepByPthRootProblem.{u} p r
-  /-- Volume 9, Theorem 6.11.10, part 4, which is Theorem 7.4.27, part 4, with Theorem 7.4.19: (UP) gives HR in the case `d = r + 1`. A written proof in the project with quoted input [Tem13], [KK05]. -/
+  /-- Volume 9, Theorem 6.11.10, part 4, which is Theorem 7.4.27, part 4, with Theorem 7.4.19: (UP) gives HR in the case `d = r + 1`. A written proof in the project. The first proof quotes [Tem13] and [KK05]. The second proof (Theorem 7.4.47 and Corollary 7.4.48) uses Theorem 7.13.36 and has no quoted input. -/
   hrLarge : HRLargeOfStep.{u} p r
 
 end Hypotheses
@@ -263,12 +263,12 @@ theorem localUniformizationWildCorankOne_of_hrWild {p r : ℕ} (hM : RationalM.{
   exact hasLocalUniformization_of_hasPropertyM
     (propertyMWildCorankOne_of_hrWild hM hHR k K hK htr V hV hres hr hw)
 
-/-- **The property M of Target T3 from the hypotheses.** The four named hypotheses `T3Hypotheses p r` give `Singularity.PropertyMWildCorankOne p r`. This is not a proof of Target T3: the hypotheses are not proved, and `stepByPthRoot` is open for `r ≥ 3`. -/
+/-- **The property M of Target T3 from the hypotheses.** The four named hypotheses `T3Hypotheses p r` give `Singularity.PropertyMWildCorankOne p r`. `Singularity.T3Main.t3Hypotheses_holds` proves the hypotheses, and `Singularity.T3Main.propertyMWildCorankOne_holds` is Target T3 with no named hypothesis (#1065). -/
 theorem propertyMWildCorankOne_of_hypotheses {p r : ℕ} (h : T3Hypotheses.{u} p r) :
     PropertyMWildCorankOne.{u} p r :=
   propertyMWildCorankOne_of_hrWild h.rationalM (hrWild_of_hypotheses h)
 
-/-- **The local uniformization of Target T3 from the hypotheses.** The four named hypotheses `T3Hypotheses p r` give `Singularity.LocalUniformizationWildCorankOne p r`. This is not a proof of Target T3: the hypotheses are not proved, and `stepByPthRoot` is open for `r ≥ 3`. -/
+/-- **The local uniformization of Target T3 from the hypotheses.** The four named hypotheses `T3Hypotheses p r` give `Singularity.LocalUniformizationWildCorankOne p r`. `Singularity.T3Main.t3Hypotheses_holds` proves the hypotheses, and `Singularity.T3Main.localUniformizationWildCorankOne_holds` is Target T3 with no named hypothesis (#1065). -/
 theorem localUniformizationWildCorankOne_of_hypotheses {p r : ℕ} (h : T3Hypotheses.{u} p r) :
     LocalUniformizationWildCorankOne.{u} p r :=
   localUniformizationWildCorankOne_of_hrWild h.rationalM (hrWild_of_hypotheses h)

@@ -2,7 +2,6 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Mathlib.RingTheory.KrullDimension.LocalRing
 import Singularity.Valuation.T3TameClosureDescent
 import Singularity.Valuation.T3SplitDiscOfTypeFour
 
@@ -30,11 +29,11 @@ Step 2 (the reduction). Let `A = K ∩ k^a` and let `L` be the closure of `A`. T
 
 Step 3 (the stabilisation, which does not use [Tem3, Corollary 6.3.4]). Let `z` be the coordinate of `K` over `k`, with `dist(z, k^a) ≥ r`. The field `K` is finite over `cl k(z)`, because the finite set `G` of the coordinate is algebraic over `cl k(z)`. Choose `z' ∈ A(T)` with `v (z' - z) < r`. Lemmas 7.13.27 and 7.13.28 (`T3OrthogonalPerturb.finrank_adjoinClosure_eq_of_lt_dist`) show that `K` is finite over `M = cl k(z')`. The element `z'` lies in `k(B₀)(T)` for a finite set `B₀ ⊆ A`. For a finite set `B` with `B₀ ⊆ B ⊆ A`, let `N_B = cl k(B)(T)`. Then `M ≤ N_B ≤ K`. The `M`-subspaces `N_B` of `K` have a maximal element `N_{B₁}`, because `K` has a finite dimension over `M`. For `a ∈ A`, the field `N_{B₁ ∪ {a}}` contains `N_{B₁}`, so it is equal to `N_{B₁}`, and `a ∈ N_{B₁}`. So `A(T) ⊆ N_{B₁}` and `K = N_{B₁}`. The handbook chooses `B₁` with a minimal degree `[K : N_{B₁}]`. A maximal subspace is the same choice.
 
-Step 4 (the valuation ring). In `TemkinTypeFourSplit` the field `Ω` has a valuation ring `W` of dimension one. The value group of `W` is archimedean: for `v a > 1` and `v b > 1` the element `b⁻¹` is in the radical of the ideal `(a⁻¹)`, so `v a ≤ v b ^ n` for some `n`. So there is a strictly monotone map from the value group to `ℝ≥0` (`Singularity.exists_strictMono_nnreal`), and `W` is the valuation ring of a valuation `v` with values in `ℝ≥0`. With `v`, the field `Ω` is a valued field, and the sequential completeness of `W` makes `Ω` complete.
+Step 4 (the valuation ring). In `TemkinTypeFourSplit` the field `Ω` has a valuation ring `W` of dimension one. The value group of `W` is archimedean: for `v a > 1` and `v b > 1` the element `b⁻¹` is in the radical of the ideal `(a⁻¹)`, so `v a ≤ v b ^ n` for some `n` (`Singularity.T5Bridge.mulArchimedean_valueGroup`). So there is a strictly monotone map from the value group to `ℝ≥0` (`Singularity.exists_strictMono_nnreal`), and `W` is the valuation ring of a valuation `v` with values in `ℝ≥0`. With `v`, the field `Ω` is a valued field, and the sequential completeness of `W` makes `Ω` complete.
 
 ## The scope
 
-* The five hypotheses of Theorem B (`hreg`, `hA`, `htame`, `htype` and `hdesc`) are named hypotheses of `temkinTypeFourSplit_of_parts`. Boxes K2 and K3 of #673 prove them. Each one can be removed when its proof is in the library.
+* The five hypotheses of Theorem B (`hreg`, `hA`, `htame`, `htype` and `hdesc`) are named hypotheses of `temkinTypeFourSplit_of_parts`. Boxes K2 and K3 of #673 prove them, and `Singularity.T3Main.temkinTypeFourSplit_holds` and `Singularity.T3Main.temkinSplitDiscOver_holds` use these proofs to remove them (#1065).
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it, and it does not prove a part of a proof of it.
 
 ## References
@@ -541,44 +540,10 @@ section Bridge
 
 variable {Ω : Type*} [Field Ω]
 
-/-- **A valuation ring of dimension one has an archimedean value group** (Step 4 of the proof). For `v a > 1` and `v b > 1`, the element `b⁻¹` of the maximal ideal is in the radical of the ideal `(a⁻¹)`, so `b⁻ⁿ = c a⁻¹` with `c ∈ W` for some `n`, and `v a ≤ v b ^ n`. -/
+/-- **A valuation ring of dimension one has an archimedean value group** (Step 4 of the proof). This is `Singularity.T5Bridge.mulArchimedean_valueGroup`. For `v a > 1` and `v b > 1`, the element `b⁻¹` of the maximal ideal is in the radical of the ideal `(a⁻¹)`, so `v a ≤ v b ^ n` for some `n`. -/
 theorem mulArchimedean_of_ringKrullDim_eq_one {W : ValuationSubring Ω} (hW : ringKrullDim W = 1) :
-    MulArchimedean W.ValueGroup := by
-  have hrad := ((ringKrullDim_eq_one_iff_of_isLocalRing_isDomain (R := W)).1 hW).2
-  refine ⟨fun γ g hg => ?_⟩
-  obtain ⟨a, rfl⟩ := W.valuation_surjective γ
-  obtain ⟨b, rfl⟩ := W.valuation_surjective g
-  by_cases ha : W.valuation a ≤ 1
-  · exact ⟨0, by rwa [pow_zero]⟩
-  rw [not_le] at ha
-  have ha0 : a ≠ 0 := by
-    rintro rfl
-    rw [map_zero] at ha
-    exact absurd ha (not_lt.2 zero_le)
-  have hai : W.valuation a⁻¹ ≤ 1 := by
-    rw [map_inv₀]
-    exact (inv_lt_one_of_one_lt₀ ha).le
-  have hbi : W.valuation b⁻¹ < 1 := by
-    rw [map_inv₀]
-    exact inv_lt_one_of_one_lt₀ hg
-  let a' : W := ⟨a⁻¹, (W.valuation_le_one_iff _).1 hai⟩
-  let b' : W := ⟨b⁻¹, (W.valuation_le_one_iff _).1 hbi.le⟩
-  have ha' : a' ≠ 0 := fun h => inv_ne_zero ha0 (congrArg Subtype.val h)
-  have hbm : b' ∈ IsLocalRing.maximalIdeal W := (W.valuation_lt_one_iff b').2 hbi
-  obtain ⟨n, hn⟩ := hrad a' ha' hbm
-  obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.1 hn
-  have hv : W.valuation (c : Ω) * W.valuation a⁻¹ = W.valuation b⁻¹ ^ n := by
-    rw [← map_mul, ← map_pow]
-    congr 1
-    have h := congrArg Subtype.val hc
-    push_cast at h
-    exact h
-  have h1 : W.valuation b⁻¹ ^ n ≤ W.valuation a⁻¹ := by
-    rw [← hv]
-    exact mul_le_of_le_one_left' (W.valuation_le_one c)
-  rw [map_inv₀, map_inv₀, inv_pow] at h1
-  exact ⟨n, (inv_le_inv₀ (pow_pos (zero_lt_one.trans hg) n)
-    (zero_lt_iff.2 ((W.valuation.ne_zero_iff).2 ha0))).1 h1⟩
+    MulArchimedean W.ValueGroup :=
+  T5Bridge.mulArchimedean_valueGroup hW
 
 /-- **A valuation ring of dimension one is the ring of a valuation with values in `ℝ≥0`** (Step 4 of the proof). There is a valuation `v` with values in `ℝ≥0` that has the order of the valuation of `W`. -/
 theorem exists_valuation_le_iff {W : ValuationSubring Ω} (hW : ringKrullDim W = 1) :
