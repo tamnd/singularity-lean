@@ -31,7 +31,7 @@ The valuation is an abstract additive valuation `ν : AddValuation Ω (WithTop �
 ## What is not proved
 
 * Target T5 is not proved. No box of issue #678 is closed by this file.
-* `ParitySplit` and `OddWeightLowerBound` are not derived here from Setting H. They need the Hahn field `H`, the support of its elements and Lemma 9.35.19, which are not in Lean.
+* `ParitySplit` and `OddWeightLowerBound` are not derived here from Setting H. They need the Hahn field `H`, the support of its elements and Lemma 9.35.19. `Singularity.T5SettingH` proves them in Setting H (`paritySplit`, `oddWeightLowerBound_settingH`).
 * Theorems 9.35.17 and 9.35.18 in the data (S2): the attained case needs Lemma 9.35.6 and the ramification of a class, and Theorem 9.35.18 needs Theorem 9.35.4 and Theorem 9.28.27. Only the unattained core is here (`not_double_unattained`).
 * Lemma 9.35.25 is not formalized. Its part 1 needs Hensel's lemma for the Artin-Schreier map (Lemma 4.2.19 of the handbook), and its choice of `b` needs the algebraic point test for all the Hasse derivatives at once.
 * The parts of Section 9.35 that are not in the list above are not formalized.
