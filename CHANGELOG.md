@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.20 - 2026-12-05
+
 ### Added
 
 - Prove Lemma 3.57.1, part 1, of the handbook inside the Hahn field, for Part T5-R of Target T5 (milestone S13, issue #678), in `Singularity/Valuation/T5HenselInClosure.lean`. The closure of a subfield $B$ of `HahnSeries ℝ k` is a subfield, its valuation ring is complete, and so it is henselian. Thus the henselization $h(B)$ lies in the completion of $B$ (`henselizationInClosure`), and the open hypothesis `HenselizationInClosure` of Corollary 9.37.17 is proved. `corollary_9_37_17'` and `corollary_9_37_17_series'` are Corollary 9.37.17 with no hypothesis.
