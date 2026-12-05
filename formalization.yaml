@@ -29784,7 +29784,7 @@ status:
     - name: Singularity.T5ArtinSchreierStep.QuadraticReduction
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The Sylow part of Proposition 9.21.12 for C_Delta, with Proposition 9.21.11 and Lemma 9.21.3: each separable b in H_Gamma0 outside C_Gamma0 gives Delta of odd index, p and q in C_Delta with p not zero, and a root z of X^2 + p X + q with no best approximation in C_Delta. It needs Galois theory of C_Delta, Sylow subgroups, the tame extensions of odd degree and the fundamental equality. Not proved.'
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The Sylow part of Proposition 9.21.12 for C_Delta, with Proposition 9.21.11 and Lemma 9.21.3: each separable b in H_Gamma0 outside C_Gamma0 gives Delta of odd index, p and q in C_Delta with p not zero, and a root z of X^2 + p X + q with no best approximation in C_Delta. It needs Galois theory of C_Delta, Sylow subgroups, the tame extensions of odd degree and the fundamental equality. Not proved. Singularity.T5QuadraticReduction.quadraticReduction_of_oddDegreeExtension reduces it to the smaller open statement OddDegreeExtension (Proposition 9.21.11 for C_Gamma0).'
     - name: Singularity.T5ArtinSchreierStep.artinSchreierReduction_of_quadraticReduction
       kind: theorem
       status: proved
@@ -29793,6 +29793,98 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.31.7 (AlgMaxStatement) from QuadraticReduction for every algebraically closed k of characteristic 2.'
+    - name: Singularity.T5QuadraticReduction.KD_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. K_Delta is monotone in Delta.'
+    - name: Singularity.T5QuadraticReduction.BD_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. B_Delta is monotone in Delta.'
+    - name: Singularity.T5QuadraticReduction.closureField_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The relative algebraic closure in H is monotone in the subfield.'
+    - name: Singularity.T5QuadraticReduction.CD_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Delta is monotone in Delta.'
+    - name: Singularity.T5QuadraticReduction.HD_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. H_Delta is monotone in Delta.'
+    - name: Singularity.T5QuadraticReduction.orderTop_sub_le_of_disjoint
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If u is in H_Gamma0 and the support of r has no point in Gamma_0, then the value of u + r is at most the value of r.'
+    - name: Singularity.T5QuadraticReduction.IsSplit
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. x = a + r with a in C_Gamma0 and the support of r outside Gamma_0.'
+    - name: Singularity.T5QuadraticReduction.isSplit_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. 0 is split.'
+    - name: Singularity.T5QuadraticReduction.isSplit_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. A sum of split elements is split.'
+    - name: Singularity.T5QuadraticReduction.isSplit_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. A product of an element of C_Gamma0 and a split element is split.'
+    - name: Singularity.T5QuadraticReduction.isSplit_single
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each monomial t^g is split.'
+    - name: Singularity.T5QuadraticReduction.monos
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The monomials t^g with g in Delta.'
+    - name: Singularity.T5QuadraticReduction.mem_closure_monos
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each element of the monoid closure of the monomials of Delta is a monomial of Delta.'
+    - name: Singularity.T5QuadraticReduction.isSplit_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each element of C_Gamma0[t^g : g in Delta] is split.'
+    - name: Singularity.T5QuadraticReduction.isIntegral_single
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. For Delta of odd index, each monomial t^g with g in Delta is integral over C_Gamma0.'
+    - name: Singularity.T5QuadraticReduction.mem_CD_gamma0_of_mem_CD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. For Delta of odd index, an element of C_Delta that is in H_Gamma0 is in C_Gamma0, by the projection to the monomials of Gamma_0.'
+    - name: Singularity.T5QuadraticReduction.exists_natDegree_eq_two_of_finrank_eq_two_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. In a Galois extension N/E of degree 2^r, each subextension T other than E has an element of degree 2 over E, from a subgroup of index 2 that contains the fixing group of T.'
+    - name: Singularity.T5QuadraticReduction.exists_oddDegree_twoPower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each finite Galois extension N/F has an intermediate field E with [E:F] odd and [N:E] a power of 2, the fixed field of a Sylow 2-subgroup.'
+    - name: Singularity.T5QuadraticReduction.exists_coeff_of_natDegree_eq_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. In characteristic 2, an element of degree 2 is a root of X^2 + p X + q with p and q in the base field.'
+    - name: Singularity.T5QuadraticReduction.CDI
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Delta as an intermediate field over C_Gamma0, for Gamma_0 in Delta.'
+    - name: Singularity.T5QuadraticReduction.OddDegreeExtension
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.11 for C_Gamma0: each finite extension of odd degree of C_Gamma0 is isomorphic over C_Gamma0 to C_Delta for some Delta of odd index. It needs the defect theory of Section 9.21 (the fundamental equality and tame extensions). Not proved.'
+    - name: Singularity.T5QuadraticReduction.quadraticReduction_of_oddDegreeExtension
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. QuadraticReduction (the Sylow part of Proposition 9.21.12) from OddDegreeExtension, by the splitting field of the minimal polynomial of b, a Sylow 2-subgroup and a subgroup of index 2.'
+    - name: Singularity.T5QuadraticReduction.algMaxStatement_of_oddDegreeExtension
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.31.7 (AlgMaxStatement) from OddDegreeExtension for every algebraically closed k of characteristic 2.'
     - name: Singularity.T5ConditionNR.pPow
       kind: definition
       status: proved
