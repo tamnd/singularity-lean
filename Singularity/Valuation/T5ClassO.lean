@@ -21,13 +21,15 @@ We fix an algebraically closed field `Ω` that is algebraic over `F`, with a val
 * **The class (O)** (`IsClassO`, Definition 9.10.15). The field `F` lies in cell 4 (the data of Part T5-R, `λ₁ < ∞`, `t₂` of algebraic type over `k(x, t₁)`, and no good pair generates `F`), the closure form (C) fails for each `t ∈ Ω` (`Singularity.T4ClosureForm.IsCompleteOverFirstLevelIn`), and `F` has no datum of Theorem 9.4.6 (`Singularity.T5CellThree.IsDescentDatum`).
 * **The parts** (`IsClassOTwo`, `IsClassOOneBi`). (O2) is the part of (O) with `τ(F) = 2`. (O1-bi) is the part of (O) with bi-closed data.
 * **The statements** (`ClassOEmpty`, `PropertyMClassO`, `ClassOTwoEmpty`, `ClassONOne`, `ClassONTwo`). The class (O) is empty; M holds on (O); (O2) is empty; (N1) the data of each field of (O) with `τ(F) = 1` are bi-closed; (N2) M holds on (O1-bi). These are definitions of propositions, not axioms. The last three are open.
+* **The termination on (O) at `τ = 1`** (`AlgebraicTypeTerminationClassOTauOne`). The statement (TERM) on the fields of (O) with `τ(F) = 1`. It is open. The full (TERM) is false at `τ = 1` (handbook Theorem 9.71.8), and this is its live form at `τ = 1`.
 
 ## Main results
 
 * `closure_or_isDescentDatum_of_isGoodOver`: Proposition 9.46.1, part 1 (Step A), for `w ∈ F`.
 * `Singularity.T5CellThree.closure_or_isDescentDatum_of_isExchangePair`: Proposition 9.46.1, part 2.
 * `not_isExchangePair_of_isClassO`: Proposition 9.46.1, part 3. No field of (O) has an exchange pair.
-* `classOEmpty_of_secondLevelExchange` and `classOEmpty_iff_weakSecondLevelExchange`: Corollary 9.46.2, parts 1 and 2. SLE gives that (O) is empty, and (O) is empty if and only if WSLE holds.
+* `classOEmpty_of_secondLevelExchange` and `classOEmpty_iff_weakSecondLevelExchange`: Corollary 9.46.2, parts 1 and 2. SLE gives that (O) is empty, and (O) is empty if and only if WSLE holds. SLE is false at `τ = 1` (handbook Theorem 9.71.8), so the first one is vacuous.
+* `algebraicTypeTerminationClassOTauOne_of_cellFour`: (TERM) on cell 4 gives (TERM) on (O) at `τ = 1`. It is vacuous.
 * `not_isClassO_iff_hasPropertyM_of_not_hasTauOne` and `not_isClassO_iff_closure_or_isDescentDatum`: Corollary 9.46.2, part 3. In cell 4 with `τ(F) = 2`, `F` is not in (O) if and only if M(`F`) holds, and if and only if WSLE holds at `F`.
 * `isInClosure_of_not_hasFiniteAlgebraicDistance`: Lemma 9.11.8.
 * `isInClosure_of_isClassO_of_hasPropertyM` and `isBiClosed_of_isClassO_of_hasPropertyM`: Corollary 9.46.3. A field of (O) with M is bi-closed, so `τ(F) = 1`.
@@ -152,6 +154,25 @@ def ClassONTwo (p : ℕ) : Prop :=
     [IsScalarTower k F Ω] (V : ValuationSubring F) (W : ValuationSubring Ω),
     W.comap (algebraMap F Ω) = V → (∀ a : k, algebraMap k F a ∈ V) → ringKrullDim V = 1 →
       ∀ (m : ℕ) (x : Fin m → F) (t₁ t₂ : F), IsClassOOneBi k V W x t₁ t₂ → HasPropertyM k V
+
+/-- **The termination on the class (O) at `τ = 1`** (the statement (TERM) of Definition 9.24.17 of the handbook, restricted to the fields of (O) with `τ(F) = 1`, as in Corollary 9.66.14 and Corollary 9.71.12, part 3). For each field of (O) with `τ(F) = 1` there are `t₁', t₂' ∈ N₂` such that `N₂` is the henselization of `k(x, t₁', t₂')` and `t₂'` is dense or of transcendental type over the henselization of `k(x, t₁')`.
+
+This is a definition of a proposition, not an axiom. It is open. The full statements `Singularity.T5Assembly.AlgebraicTypeTermination` and `Singularity.T5Termination.AlgebraicTypeTerminationCellFour` are false at `τ = 1` (handbook Theorem 9.71.8). This statement asks (TERM) only on the class (O), and the handbook keeps it as a hypothesis on this class. Together with `Singularity.T5HenselDescent.AlgebraicTypeTerminationTauTwo` it is the live form of (TERM). -/
+def AlgebraicTypeTerminationClassOTauOne (p : ℕ) : Prop :=
+  p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
+    [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
+    [IsScalarTower k F Ω] (V : ValuationSubring F) (W : ValuationSubring Ω),
+    W.comap (algebraMap F Ω) = V → (∀ a : k, algebraMap k F a ∈ V) → ringKrullDim V = 1 →
+      ∀ (m : ℕ) (x : Fin m → F) (t₁ t₂ : F), IsClassO k V W x t₁ t₂ →
+        HasTauOne k W x t₁ t₂ →
+          ∃ t₁' ∈ henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange,
+            ∃ t₂' ∈ henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange,
+              IsHenselizationIn W.valuation
+                (adjoin k (insert t₂' (insert t₁' (Set.range (algebraMap F Ω ∘ x)))))
+                (henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange) ∧
+              IsGoodOver W
+                (henselization W.valuation (adjoin k (insert t₁' (Set.range (algebraMap F Ω ∘ x)))))
+                t₂'
 
 end Statements
 
@@ -387,7 +408,9 @@ section Reduction
 
 variable {p : ℕ}
 
-/-- **Corollary 9.46.2, part 1** (Volume 9 of the handbook). SLE gives that the class (O) is empty: a field of (O) has no exchange pair (Proposition 9.46.1, part 3). -/
+/-- **Corollary 9.46.2, part 1** (Volume 9 of the handbook). SLE gives that the class (O) is empty: a field of (O) has no exchange pair (Proposition 9.46.1, part 3).
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The live form is `classOEmpty_iff_weakSecondLevelExchange`. -/
 theorem classOEmpty_of_secondLevelExchange (hE : SecondLevelExchange.{u} p) :
     ClassOEmpty.{u} p := by
   intro hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hO
@@ -474,6 +497,14 @@ theorem isClassOOneBi_of_propertyMSecondLevelAlgebraic (h : PropertyMSecondLevel
   have hM :=
     propertyMSecondLevelAlgebraic_iff_propertyMClassO.1 h hp k F Ω V W hW hk hV m x t₁ t₂ hO
   exact ⟨⟨hO, isBiClosed_of_isClassO_of_hasPropertyM hW hV hO hM⟩, hM⟩
+
+/-- **The full termination on cell 4 gives the termination on (O) at `τ = 1`.** A field of (O) lies in cell 4.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). -/
+theorem algebraicTypeTerminationClassOTauOne_of_cellFour
+    (h : AlgebraicTypeTerminationCellFour.{u} p) : AlgebraicTypeTerminationClassOTauOne.{u} p := by
+  intro hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hO _
+  exact h hp k F Ω V W hW hk hV m x t₁ t₂ hO.1 hO.2.1 hO.2.2.1 hO.2.2.2.1
 
 end Reduction
 

@@ -21,7 +21,7 @@ This file is a step to Target T5 of the milestone S13 (issue #678). `Singularity
 * `Singularity.T5Transcendental.t5TranscendentalHypotheses_holds`: the hypotheses of the transcendental case hold for each `p`.
 * `Singularity.T5Transcendental.propertyMSecondLevelTranscendental_holds`: Part T5-R of Target T5 in the case of transcendental type holds for each `p` (box A2 of the plan).
 * `Singularity.T5Transcendental.hasPropertyM_of_not_hasFiniteDistance`: the case `λ₁ = ∞` (cell 1 of the plan) from the exchange of the levels alone.
-* `Singularity.T5Transcendental.propertyMSecondLevelAlgebraic_of_remaining`: the case of algebraic type (box A3 of the plan) from `T5DescentRemainingHypotheses p` and the second level exchange.
+* `Singularity.T5Transcendental.propertyMSecondLevelAlgebraic_of_remaining`: the case of algebraic type (box A3 of the plan) from `T5DescentRemainingHypotheses p` and the second level exchange. The second level exchange is false at `τ = 1` (handbook Theorem 9.71.8), so this theorem is vacuous.
 
 ## What is not proved
 
@@ -77,7 +77,9 @@ theorem hasPropertyM_of_not_hasFiniteDistance (hR1 : T5Assembly.ExchangeOfLevels
   T5AssemblyDischarged.hasPropertyM_of_not_hasFiniteDistance hR1 (T4Final.rationalFieldM_holds p)
     hp hk hV hd hlam
 
-/-- **The case of algebraic type** (box A3 of the plan in a conditional form). The remaining hypotheses of the descent and the second level exchange give `Singularity.PropertyMSecondLevelAlgebraic p`. This is not a proof of the case of algebraic type: the hypotheses are not proved. -/
+/-- **The case of algebraic type** (box A3 of the plan in a conditional form). The remaining hypotheses of the descent and the second level exchange give `Singularity.PropertyMSecondLevelAlgebraic p`. This is not a proof of the case of algebraic type: the hypotheses are not proved.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The live form is `Singularity.T5CellThree.propertyMSecondLevelAlgebraic_of_weakSecondLevelExchange`. -/
 theorem propertyMSecondLevelAlgebraic_of_remaining (h : T5DescentRemainingHypotheses.{u} p)
     (hE : T5Assembly.SecondLevelExchange.{u} p) : PropertyMSecondLevelAlgebraic.{u} p :=
   T5AssemblyDischarged.propertyMSecondLevelAlgebraic_of_hypotheses h.toT5DescentOpenHypotheses hE

@@ -18,7 +18,7 @@ The values are in multiplicative notation: a larger additive value is a smaller 
 
 The exchange property is stated only on the fields of the class (O) with `τ(F) = 1` (`ExchangeOnClassO`). The form for all data of Part T5-R with `τ(F) = 1` is false: there are data of Part T5-R with `τ(F) = 1` where the exchange fails at `(t₁, t₂)` (research note on (EX), Theorem EX.7, not yet refereed). Remark 9.55.4 states that (N1) is an exchange property, and that the exchange fails in general (Temkin).
 
-Under the termination statement (TERM) of the case of algebraic type (`Singularity.T5Termination.AlgebraicTypeTerminationCellFour`) and the transitivity of the closure (`ClosureAbsorption`, Lemma 9.8.2, part 1), `ExchangeOnClassO` is equivalent to the statement "no field of (O) has `τ(F) = 1`" (`exchangeOnClassO_iff_classOTauOneEmpty`). So `ExchangeOnClassO` is a restatement of the open target on `τ(F) = 1`. It is not a reduction to an easier statement.
+Under the termination statement (TERM) on the fields of (O) with `τ(F) = 1` (`Singularity.T5ClassO.AlgebraicTypeTerminationClassOTauOne`) and the transitivity of the closure (`ClosureAbsorption`, Lemma 9.8.2, part 1), `ExchangeOnClassO` is equivalent to the statement "no field of (O) has `τ(F) = 1`" (`exchangeOnClassO_iff_classOTauOneEmpty`). So `ExchangeOnClassO` is a restatement of the open target on `τ(F) = 1`. It is not a reduction to an easier statement.
 
 ## The words
 
@@ -45,7 +45,7 @@ We fix an algebraically closed field `Ω` that is algebraic over `F`, with a val
 * `ExchangeOnClassO` and `ClassOTauOneEmpty` are open. The research note on (EX) shows that the exchange cannot be weakened to a statement on all data of Part T5-R with `τ(F) = 1`.
 * `ClosureAbsorption` (Lemma 9.8.2, part 1) is not proved in this file. `Singularity.T5ClosureAbsorption.closureAbsorption` proves it, and `Singularity.T5ClosureAbsorption` gives the theorems of this file without this hypothesis.
 * The statement "(O2) is empty" (`Singularity.T5ClassO.ClassOTwoEmpty`) and (N2) (`Singularity.T5ClassO.ClassONTwo`) are open.
-* The termination (TERM) (`Singularity.T5Termination.AlgebraicTypeTerminationCellFour`) is open.
+* The termination (TERM) on the fields of (O) with `τ(F) = 1` (`Singularity.T5ClassO.AlgebraicTypeTerminationClassOTauOne`) is open. The full (TERM) on cell 4 (`Singularity.T5Termination.AlgebraicTypeTerminationCellFour`) is false at `τ = 1` (handbook Theorem 9.71.8), so `propertyMSecondLevel_of_exchangeOnClassO'`, which takes it as a hypothesis, is vacuous.
 * The reduction of the research note through Question 3.59.15 (repair R4) is not in this file: no Lean name states Question 3.59.15.
 * The link of the descent through the henselization (Section 9.60, Proposition 9.62.5) is not in this file.
 
@@ -155,7 +155,7 @@ section Statements
 
 /-- **The exchange on the fields of (O) with `τ(F) = 1`** (Volume 9, Remark 9.55.4 and Section 9.66 (in preparation) of the handbook, form (EX-O) of the research note on (EX)). For each field of the class (O) with `τ(F) = 1`, the exchange holds for all elements of `N₂ = h(ι F)`. This is a definition of a proposition, not an axiom. It is open.
 
-The form for all data of Part T5-R with `τ(F) = 1` is false (research note on (EX), Theorem EX.7), so the statement is restricted to the class (O). Under the termination (TERM) (`Singularity.T5Termination.AlgebraicTypeTerminationCellFour`) and the transitivity of the closure (`ClosureAbsorption`), this statement is equivalent to "(O) has no field with `τ(F) = 1`" (`exchangeOnClassO_iff_classOTauOneEmpty`, Proposition EX.2, part 4, of the research note). So it is a restatement of the goal on `τ(F) = 1`, not a reduction to an easier statement. -/
+The form for all data of Part T5-R with `τ(F) = 1` is false (research note on (EX), Theorem EX.7), so the statement is restricted to the class (O). Under the termination (TERM) on the fields of (O) with `τ(F) = 1` (`Singularity.T5ClassO.AlgebraicTypeTerminationClassOTauOne`) and the transitivity of the closure (`ClosureAbsorption`), this statement is equivalent to "(O) has no field with `τ(F) = 1`" (`exchangeOnClassO_iff_classOTauOneEmpty`, Proposition EX.2, part 4, of the research note). So it is a restatement of the goal on `τ(F) = 1`, not a reduction to an easier statement. -/
 def ExchangeOnClassO (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
@@ -505,13 +505,12 @@ theorem propertyMSecondLevel_iff_of_exchangeOnClassO (hEX : ExchangeOnClassO.{u}
   rw [propertyMSecondLevel_iff]
   exact ⟨fun h => ⟨h.1, h.2.2⟩, fun h => ⟨h.1, classONOne_of_exchangeOnClassO hEX, h.2⟩⟩
 
-/-- **Box G8, part 2** (Volume 9, Section 9.66 (in preparation) of the handbook, Corollary G8' of the research note on box G8). The exchange on the fields of (O) with `τ(F) = 1`, the termination (TERM) and the transitivity of the closure give that no field of (O) has `τ(F) = 1`. -/
+/-- **Box G8, part 2** (Volume 9, Section 9.66 (in preparation) of the handbook, Corollary G8' of the research note on box G8). The exchange on the fields of (O) with `τ(F) = 1`, the termination (TERM) on these fields and the transitivity of the closure give that no field of (O) has `τ(F) = 1`. -/
 theorem classOTauOneEmpty_of_exchangeOnClassO (hEX : ExchangeOnClassO.{u} p)
-    (hT : AlgebraicTypeTerminationCellFour.{u} p) (hA : ClosureAbsorption.{u}) :
+    (hT : AlgebraicTypeTerminationClassOTauOne.{u} p) (hA : ClosureAbsorption.{u}) :
     ClassOTauOneEmpty.{u} p := by
   rintro hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ ⟨hO, hτ⟩
-  obtain ⟨t₁', ht₁, t₂', ht₂, hN, hg⟩ :=
-    hT hp k F Ω V W hW hk hV m x t₁ t₂ hO.1 hO.2.1 hO.2.2.1 hO.2.2.2.1
+  obtain ⟨t₁', ht₁, t₂', ht₂, hN, hg⟩ := hT hp k F Ω V W hW hk hV m x t₁ t₂ hO hτ
   exact false_of_hasExchange_of_termination hp hW hk hV hO hτ
     (hEX hp k F Ω V W hW hk hV m x t₁ t₂ hO hτ) hA ht₁ ht₂ hN hg
 
@@ -521,8 +520,8 @@ theorem exchangeOnClassO_of_classOTauOneEmpty (h : ClassOTauOneEmpty.{u} p) :
   intro hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hO hτ
   exact absurd ⟨hO, hτ⟩ (h hp k F Ω V W hW hk hV m x t₁ t₂)
 
-/-- **The exchange is the goal on `τ(F) = 1`** (Proposition EX.2, part 4, of the research note on (EX)). Under the termination (TERM) and the transitivity of the closure, the exchange on the fields of (O) with `τ(F) = 1` holds if and only if no field of (O) has `τ(F) = 1`. -/
-theorem exchangeOnClassO_iff_classOTauOneEmpty (hT : AlgebraicTypeTerminationCellFour.{u} p)
+/-- **The exchange is the goal on `τ(F) = 1`** (Proposition EX.2, part 4, of the research note on (EX)). Under the termination (TERM) on the fields of (O) with `τ(F) = 1` and the transitivity of the closure, the exchange on these fields holds if and only if no field of (O) has `τ(F) = 1`. -/
+theorem exchangeOnClassO_iff_classOTauOneEmpty (hT : AlgebraicTypeTerminationClassOTauOne.{u} p)
     (hA : ClosureAbsorption.{u}) : ExchangeOnClassO.{u} p ↔ ClassOTauOneEmpty.{u} p :=
   ⟨fun h => classOTauOneEmpty_of_exchangeOnClassO h hT hA, exchangeOnClassO_of_classOTauOneEmpty⟩
 
@@ -543,18 +542,22 @@ theorem classOEmpty_of_classOTauOneEmpty (h1 : ClassOTauOneEmpty.{u} p)
   · exact h1 hp k F Ω V W hW hk hV m x t₁ t₂ ⟨hO, hτ⟩
   · exact h2 hp k F Ω V W hW hk hV m x t₁ t₂ ⟨hO, hτ⟩
 
-/-- **Part T5-R from the exchange** (Volume 9, Theorem 9.46.5, parts 1 and 3, of the handbook, with box G8, part 2). The exchange on the fields of (O) with `τ(F) = 1`, the termination (TERM) on cell 4, the transitivity of the closure and "(O2) is empty" give Part T5-R. -/
+/-- **Part T5-R from the exchange** (Volume 9, Theorem 9.46.5, parts 1 and 3, of the handbook, with box G8, part 2). The exchange on the fields of (O) with `τ(F) = 1`, the termination (TERM) on these fields, the transitivity of the closure and "(O2) is empty" give Part T5-R. -/
 theorem propertyMSecondLevel_of_exchangeOnClassO (hEX : ExchangeOnClassO.{u} p)
-    (hT : AlgebraicTypeTerminationCellFour.{u} p) (hA : ClosureAbsorption.{u})
+    (hT : AlgebraicTypeTerminationClassOTauOne.{u} p) (hA : ClosureAbsorption.{u})
     (h2 : ClassOTwoEmpty.{u} p) : PropertyMSecondLevel.{u} p :=
   propertyMSecondLevel_iff_propertyMClassO.2 (propertyMClassO_of_classOEmpty
     (classOEmpty_of_classOTauOneEmpty (classOTauOneEmpty_of_exchangeOnClassO hEX hT hA) h2))
 
-/-- **Part T5-R from the exchange, with the termination HR4** (Volume 9, Theorem 9.46.5, parts 1 and 3, of the handbook). The form of `propertyMSecondLevel_of_exchangeOnClassO` with the termination `Singularity.T5Termination.AlgebraicTypeTermination`. -/
+/-- **Part T5-R from the exchange, with the termination HR4** (Volume 9, Theorem 9.46.5, parts 1 and 3, of the handbook). The form of `propertyMSecondLevel_of_exchangeOnClassO` with the termination `Singularity.T5Assembly.AlgebraicTypeTermination`.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The live form is `propertyMSecondLevel_of_exchangeOnClassO`. -/
 theorem propertyMSecondLevel_of_exchangeOnClassO' (hEX : ExchangeOnClassO.{u} p)
     (hT : AlgebraicTypeTermination.{u} p) (hA : ClosureAbsorption.{u})
     (h2 : ClassOTwoEmpty.{u} p) : PropertyMSecondLevel.{u} p :=
-  propertyMSecondLevel_of_exchangeOnClassO hEX (algebraicTypeTermination_iff_cellFour.1 hT) hA h2
+  propertyMSecondLevel_of_exchangeOnClassO hEX
+    (algebraicTypeTerminationClassOTauOne_of_cellFour (algebraicTypeTermination_iff_cellFour.1 hT))
+    hA h2
 
 end Reduction
 

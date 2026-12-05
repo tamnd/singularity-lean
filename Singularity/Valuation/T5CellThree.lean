@@ -32,7 +32,7 @@ The values are in multiplicative notation: a larger additive value is a smaller 
 ## What is not proved
 
 * Cell 4 (`PropertyMSecondLevelAlgebraicCellFour`, Volume 9, Theorem 9.5.10 and Question 3.59.15 of the handbook) is open. So the case of algebraic type (box A3) is open.
-* The statements SLE and WSLE are open.
+* The statement WSLE is open. The statement SLE is false at `τ = 1` (handbook Theorem 9.71.8), so `weakSecondLevelExchange_of_secondLevelExchange` is vacuous.
 
 ## References
 
@@ -341,7 +341,7 @@ def IsDescentDatum (W : ValuationSubring Ω) : Prop :=
 
 /-- **The weak second level exchange** (WSLE, the statement "(C) or a datum of Theorem 9.4.6" of the research note A3). In the data of Part T5-R with `λ₁ < ∞` and with `t₂` of algebraic type over `k(x, t₁)`, the closure form (C) of Target T4 holds for some `t ∈ Ω` (`Singularity.T4ClosureForm.IsCompleteOverFirstLevelIn`), or there is a datum of Theorem 9.4.6 (`IsDescentDatum`).
 
-This is a definition of a proposition, not an axiom. It is open. It follows from SLE (`weakSecondLevelExchange_of_secondLevelExchange`). -/
+This is a definition of a proposition, not an axiom. It is open. It follows from SLE (`weakSecondLevelExchange_of_secondLevelExchange`), but SLE is false at `τ = 1` (handbook Theorem 9.71.8), so this gives nothing. -/
 def WeakSecondLevelExchange (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
@@ -469,7 +469,9 @@ theorem closure_or_isDescentDatum_of_isExchangePair {k F Ω : Type u} [Field k] 
   · -- The element `v` is not in `ι F`: the datum `(k(x, u), v)`.
     exact Or.inr ⟨adjoin k (insert u (Set.range x)), v, hvN, hle, hfin hvF, hbase.1⟩
 
-/-- **SLE gives WSLE.** An exchange pair gives (C) or a datum of Theorem 9.4.6 (`closure_or_isDescentDatum_of_isExchangePair`). -/
+/-- **SLE gives WSLE.** An exchange pair gives (C) or a datum of Theorem 9.4.6 (`closure_or_isDescentDatum_of_isExchangePair`).
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). -/
 theorem weakSecondLevelExchange_of_secondLevelExchange (hE : SecondLevelExchange.{u} p) :
     WeakSecondLevelExchange.{u} p := by
   intro hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hd hlam ha

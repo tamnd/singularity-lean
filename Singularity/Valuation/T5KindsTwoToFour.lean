@@ -171,6 +171,20 @@ def PropertyMKindTwo (p : ℕ) : Prop :=
     W.comap (algebraMap F Ω) = V → (∀ a : k, algebraMap k F a ∈ V) → ringKrullDim V = 1 →
       ∀ (m : ℕ) (x : Fin m → F), IsClassOG k V W x → IsKindTwo k W x → HasPropertyM k V
 
+/-- The statement `AlgebraicTypeTerminationClassOTauOne` of this file is equivalent to `Singularity.T5ClassO.AlgebraicTypeTerminationClassOTauOne`. The two statements give the same henselian good pair: this file writes it with `IsHenselianGoodPair`, and `T5ClassO` writes the membership, the henselization and the goodness one by one. -/
+theorem algebraicTypeTerminationClassOTauOne_iff {p : ℕ} :
+    AlgebraicTypeTerminationClassOTauOne.{u} p ↔
+      T5ClassO.AlgebraicTypeTerminationClassOTauOne.{u} p := by
+  constructor
+  · intro h hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hO hτ
+    obtain ⟨a, b, ⟨ha, hb, hH⟩, hG⟩ := h hp k F Ω V W hW hk hV m x t₁ t₂ hO hτ
+    exact ⟨a, ha, b, hb, hH, hG⟩
+  · intro h hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hO hτ
+    obtain ⟨a, ha, b, hb, hH, hG⟩ := h hp k F Ω V W hW hk hV m x t₁ t₂ hO hτ
+    refine ⟨a, b, ?_⟩
+    unfold IsHenselianGoodPair IsHenselianPresentation
+    exact ⟨⟨ha, hb, hH⟩, hG⟩
+
 end Statements
 
 /-! ### Part A: a presentation gives data of T5-R without (C) -/

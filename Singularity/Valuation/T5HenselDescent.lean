@@ -36,6 +36,7 @@ The handbook splits (O1-bi) by the continuity of the derivations `∂₁ = d/dt�
 
 * `TwoAgainstOne`: Theorem 9.8.4 of the handbook, a case of [Te, Theorem 3.2.1]. This is a named statement, not an axiom.
 * `AlgebraicTypeTerminationTauTwo`: the statement (TERM) on cell 4 for the data with `τ = 2`. This is a named statement, not an axiom. It is open.
+* `RestrictedHenselianSkeleton`: the skeleton of T5-HR with the live forms of (TERM), that is, `AlgebraicTypeTerminationTauTwo` and `Singularity.T5ClassO.AlgebraicTypeTerminationClassOTauOne`. This is a named statement, not an axiom. It is open. The full (TERM) is false at `τ = 1` (handbook Theorem 9.71.8), so the old skeleton `Singularity.T5Assembly.HenselianSkeleton` is true with no content.
 * `IsDiscontinuous`, `IsClassOOneBiDisc`, `IsClassOOneBiCont`: the parts (O1-bi, disc) and (O1-bi, cont) of Section 9.62.
 * `ClassONTwoDisc`, `ClassONTwoCont`: the statements (N2-disc) and (N2-cont). These are named statements, not axioms. They are open.
 
@@ -46,7 +47,7 @@ The handbook splits (O1-bi) by the continuity of the derivations `∂₁ = d/dt�
 * `isGoodOver_insert_of_perturbation`: the transport of goodness by the perturbation of Lemma 9.4.3.
 * `exists_isExchangePair`: Theorem 9.60.4, Step 1, with Proposition 9.24.20. A henselian good pair of `N₂` gives an exchange pair `(s₁, t₂')` with `s₁ ∈ F`.
 * `not_exists_termination_of_isClassOTwo`: Corollary 9.60.7, part 2. No field of (O2) has a henselian good pair.
-* `classOTwoEmpty_of_algebraicTypeTerminationTauTwo` and `classOTwoEmpty_of_algebraicTypeTermination`: Corollary 9.60.7, part 3. (TERM) on the data with `τ = 2` gives that (O2) is empty.
+* `classOTwoEmpty_of_algebraicTypeTerminationTauTwo` and `classOTwoEmpty_of_algebraicTypeTermination`: Corollary 9.60.7, part 3. (TERM) on the data with `τ = 2` gives that (O2) is empty. The full (TERM) is false (handbook Theorem 9.71.8), so the second one is vacuous.
 * `classONTwo_iff`: Theorem 9.62.12, part 1. (N2) holds if and only if (N2-disc) and (N2-cont) hold.
 * `isDiscontinuous_comm`: the part (O1-bi, disc) does not depend on the order of `t₁` and `t₂`.
 
@@ -54,6 +55,7 @@ The handbook splits (O1-bi) by the continuity of the derivations `∂₁ = d/dt�
 
 * `TwoAgainstOne` (Theorem 9.8.4) is not proved. It needs the closures `cl(S)` in a complete algebraically closed field and the isometric transport of Lemma 9.8.3, which are not in Lean.
 * (TERM) on cell 4 with `τ = 2` (`AlgebraicTypeTerminationTauTwo`) is open. So "(O2) is empty" (`Singularity.T5ClassO.ClassOTwoEmpty`) stays open.
+* The restricted skeleton (`RestrictedHenselianSkeleton`) is open.
 * (N2-disc) and (N2-cont) are open. Lemma 9.62.3 and the `p`-degree of a completion (Lemma 9.62.1) are not in Lean, so Theorem 9.62.12, parts 2 to 4, are not proved.
 * Theorem 9.60.4, Steps 2 and 3, and Corollary 9.60.7, part 1, are not in this file.
 
@@ -206,6 +208,14 @@ def AlgebraicTypeTerminationTauTwo (p : ℕ) : Prop :=
                 (henselization W.valuation (adjoin k (insert t₁' (Set.range (algebraMap F Ω ∘ x)))))
                 t₂'
 
+/-- **The restricted skeleton of T5-HR** (the steps HR1, HR2, HR3a, HR3b, HR3d and HR3e of the plan, with the live forms of (TERM)). The approximate Frobenius grading, (TERM) on cell 4 with `τ = 2`, (TERM) on the fields of (O) with `τ = 1` and the purely inseparable step give T5-HR.
+
+This is a definition of a proposition, not an axiom. It is open, and it is not vacuous. It replaces `Singularity.T5Assembly.HenselianSkeleton`, whose hypothesis `Singularity.T5Assembly.AlgebraicTypeTermination` is false at `τ = 1` (handbook Theorem 9.71.8), so that `HenselianSkeleton` is true with no content. The paper route (Theorem 9.51.5, parts 2 and 3) does not prove this statement at `τ = 1`, because it uses (TERM) on new data that need not lie in (O). For the fields with `τ = 1` of pure Type I, such as the field `F_ex` of Theorem 9.71.8, the statement contains (HR-R) as an open claim. -/
+def RestrictedHenselianSkeleton (p : ℕ) : Prop :=
+  ApproximateFrobeniusGrading.{u} p → AlgebraicTypeTerminationTauTwo.{u} p →
+    AlgebraicTypeTerminationClassOTauOne.{u} p → PurelyInseparableSecondLevel.{u} p →
+      HenselianRationalSecondLevel.{u} p
+
 end Statement
 
 /-! ### Lemmas 9.8.5 and 9.60.2, and Step 1 of Theorem 9.60.4 -/
@@ -354,13 +364,17 @@ section Corollary
 
 variable {p : ℕ}
 
-/-- (TERM) on cell 4 gives (TERM) on cell 4 for the data with `τ = 2`. -/
+/-- (TERM) on cell 4 gives (TERM) on cell 4 for the data with `τ = 2`.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). -/
 theorem algebraicTypeTerminationTauTwo_of_cellFour
     (h : AlgebraicTypeTerminationCellFour.{u} p) : AlgebraicTypeTerminationTauTwo.{u} p := by
   intro hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hd hlam ha hno _
   exact h hp k F Ω V W hW hk hV m x t₁ t₂ hd hlam ha hno
 
-/-- (TERM) gives (TERM) on cell 4 for the data with `τ = 2`. -/
+/-- (TERM) gives (TERM) on cell 4 for the data with `τ = 2`.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). -/
 theorem algebraicTypeTerminationTauTwo_of_algebraicTypeTermination
     (h : AlgebraicTypeTermination.{u} p) : AlgebraicTypeTerminationTauTwo.{u} p :=
   algebraicTypeTerminationTauTwo_of_cellFour (algebraicTypeTermination_iff_cellFour.1 h)
@@ -372,7 +386,9 @@ theorem classOTwoEmpty_of_algebraicTypeTerminationTauTwo (hTA : TwoAgainstOne.{u
   exact not_exists_termination_of_isClassOTwo hTA hp hW hk hV hO
     (hT hp k F Ω V W hW hk hV m x t₁ t₂ hO.1.1 hO.1.2.1 hO.1.2.2.1 hO.1.2.2.2.1 hO.2)
 
-/-- **Corollary 9.60.7, part 3, with (TERM)** (Volume 9 of the handbook). (TERM) gives that (O2) is empty. -/
+/-- **Corollary 9.60.7, part 3, with (TERM)** (Volume 9 of the handbook). (TERM) gives that (O2) is empty.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The live form is `classOTwoEmpty_of_algebraicTypeTerminationTauTwo`. -/
 theorem classOTwoEmpty_of_algebraicTypeTermination (hTA : TwoAgainstOne.{u} p)
     (hT : AlgebraicTypeTermination.{u} p) : ClassOTwoEmpty.{u} p :=
   classOTwoEmpty_of_algebraicTypeTerminationTauTwo hTA
