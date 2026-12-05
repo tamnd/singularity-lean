@@ -4,6 +4,11 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5MAscent.lean` for Target T5 (milestone S13, issue #678), Section 9.84 of the handbook. It proves the algebraic part of Theorem 9.84.1 for one value-transcendental element, Proposition 9.84.6, part 2, and Corollary 9.84.7, part 4, relative to the named statement `ValueTranscendentalAscent` (Theorem 9.84.1, part 2), and Proposition 9.84.8, part 1: for a cyclic value group the choice (d) does not exist and the choice (f) fails for a large `q`.
+- Add `Singularity/Valuation/T5ExchangeCellFour.lean` for Target T5 (milestone S13, issue #678), Section 9.79 of the handbook. It proves the dichotomy of closures of Theorem 9.79.1 for `u ∈ N₂`, Proposition 9.79.12, part 2, Corollary 9.79.6, Corollary 9.79.5, part 3, Theorem 9.79.14 and the first step of Proposition 9.79.16, relative to Theorem 9.8.4 and Theorem 9.4.10, part A4.
+
 ## 0.10.14 - 2026-12-06
 
 This release adds the module `Singularity.Valuation.T7LeadingLine` for Target T7 (handbook Section 11.38): the Taylor decomposition along the derivation of the step, the coefficient of the step derivation on a regular local ring, the leading line, and the lattice steps of the chart theorem. It also adds the step criterion for (DEG-p) and (SEP) on cell 2 for Target T5 (handbook Sections 9.75 and 9.76). The open statement `PropertyMObstructedStep` stays open.

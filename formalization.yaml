@@ -36541,3 +36541,131 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702. For a prime p, T0OpenKernelsFour gives T0OpenKernelsInDim p 4.'
+    - name: Singularity.T5MAscent.IsValueTranscendental
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. An element y is value-transcendental over K if y is not zero and no positive power of v(y) is the value of a nonzero element of K (the hypothesis of Theorem 9.84.1 for one element).'
+    - name: Singularity.T5MAscent.IsValueTranscendental.valuation_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. A value-transcendental element has a nonzero value.'
+    - name: Singularity.T5MAscent.valuation_algebraMap_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. A nonzero element of K has a nonzero value in L.'
+    - name: Singularity.T5MAscent.eq_of_valuation_mul_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. The algebraic core of Lemma 6.16.1 for one variable: two terms f_c y^c with f_c not zero and different exponents have different values.'
+    - name: Singularity.T5MAscent.exists_valuation_aeval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. The algebraic core of Lemma 6.16.1 for one variable: the value of P(y) is the largest value of a term of P(y).'
+    - name: Singularity.T5MAscent.valuation_aeval_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. For P not zero, the value of P(y) is not zero.'
+    - name: Singularity.T5MAscent.transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Theorem 9.84.1, part 1: a value-transcendental element is transcendental.'
+    - name: Singularity.T5MAscent.exists_valuation_aeval_eq_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. For P not zero, v(P(y)) = v(a) v(y)^j with a in K not zero and j in N.'
+    - name: Singularity.T5MAscent.exists_valuation_eq_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Theorem 9.84.1, part 1: each value of K(y) is v(a) v(y)^n with a in K not zero and n in Z.'
+    - name: Singularity.T5MAscent.eq_of_valuation_mul_zpow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Theorem 9.84.1, part 1: the sum of the value group of K and Z nu(y) is direct.'
+    - name: Singularity.T5MAscent.isValueTranscendental_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Proposition 9.84.6, part 2: a test for value-transcendence by a set H that contains a power of each value of K.'
+    - name: Singularity.T5MAscent.isValueTranscendental_of_coordinate
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Corollary 9.84.7, part 4: a test for value-transcendence by a coordinate that vanishes on the values of K.'
+    - name: Singularity.T5MAscent.ValueTranscendentalAscent
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Theorem 9.84.1, part 2, for one element: M goes up along a value-transcendental adjunction. Its proof in the handbook uses Lemma 11.31.2 and Proposition 11.31.4, which are not in Lean. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5MAscent.hasPropertyM_of_padding
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Proposition 9.84.6, part 2: M of the core gives M of the padding. It uses ValueTranscendentalAscent as a hypothesis.'
+    - name: Singularity.T5MAscent.not_hasPropertyM_core
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Proposition 9.84.6, part 2, the second form: if M fails for the padding, then M fails for the core. It uses ValueTranscendentalAscent as a hypothesis.'
+    - name: Singularity.T5MAscent.hasPropertyM_of_kernelCase
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Corollary 9.84.7, part 4: in the kernel case M of the field E_i gives M(F). It uses ValueTranscendentalAscent as a hypothesis.'
+    - name: Singularity.T5MAscent.not_strictMono_mem_zmultiples
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Proposition 9.84.8, part 1, Corollary 9.84.7, part 1, and the last step of Proposition 9.79.23, part 1: a cyclic subgroup of R has no strictly increasing sequence in (0, zeta).'
+    - name: Singularity.T5MAscent.not_choiceD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Proposition 9.84.8, part 1: the choice (d) of Setting 9.71.6 does not exist for a cyclic value group.'
+    - name: Singularity.T5MAscent.not_choiceF
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Proposition 9.84.8, part 1: if 2 zeta/(q - 1) <= |gamma|, then the interval (kappa, kappa + zeta/q) with kappa = zeta/(q - 1) contains no element of Z gamma.'
+    - name: Singularity.T5MAscent.not_choiceF_of_large
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Proposition 9.84.8, part 1, and Exercise 3 of Section 9.84: the choice (f) fails for a large q.'
+    - name: Singularity.T5ExchangeCellFour.memClosure_of_isAlgebraic_base
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.79 of the handbook, the exchange field lies in cell 4. Theorem 9.79.1, part 1: if u is algebraic over E, then cl(u) is in cl(sigma).'
+    - name: Singularity.T5ExchangeCellFour.memClosure_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.79 of the handbook, the exchange field lies in cell 4. Theorem 9.79.1, part 2, for u in N_2: if u is transcendental over E, then N_2 is in cl(u). It uses Theorem 9.8.4 (TwoAgainstOne) as a hypothesis.'
+    - name: Singularity.T5ExchangeCellFour.memClosure_baseIn_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.79 of the handbook, the exchange field lies in cell 4. Proposition 9.79.12, part 2, for u in F with iota u transcendental over E: each element of N_2 has an infinite distance from K_0(u)^ac. It uses Theorem 9.8.4 as a hypothesis.'
+    - name: Singularity.T5ExchangeCellFour.not_isExchangePair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.79 of the handbook, the exchange field lies in cell 4. Corollary 9.79.6: F_ex has no exchange pair. It uses Theorem 9.8.4 and Theorem 9.4.10, part A4, as hypotheses.'
+    - name: Singularity.T5ExchangeCellFour.hasPropertyM_iff_isDescentDatum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.79 of the handbook, the exchange field lies in cell 4. Corollary 9.71.11, part 2: if s is not in cl(sigma), then M(F) holds if and only if F has a datum of Theorem 9.4.6.'
+    - name: Singularity.T5ExchangeCellFour.terminationInstance_iff_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.79 of the handbook, the exchange field lies in cell 4. Corollary 9.79.5, part 3: the instance of (TERM) on (O) with tau = 1 at F_ex is equivalent to M(F_ex). It uses Theorem 9.8.4 and Theorem 9.4.10, part A4, as hypotheses.'
+    - name: Singularity.T5ExchangeCellFour.hasPropertyM_of_terminationClassOTauOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.79 of the handbook, the exchange field lies in cell 4. Corollary 9.79.5, part 3: AlgebraicTypeTerminationClassOTauOne gives M(F_ex), so F_ex does not refute it. It uses Theorem 9.8.4 and Theorem 9.4.10, part A4, as hypotheses.'
+    - name: Singularity.T5ExchangeCellFour.transcendental_of_le_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.79 of the handbook, the exchange field lies in cell 4. Theorem 9.79.14: if F is in E(eta), then eta is transcendental over E.'
+    - name: Singularity.T5ExchangeCellFour.hasFiniteAlgebraicDistance_of_le_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.79 of the handbook, the exchange field lies in cell 4. Theorem 9.79.14: if F is in E(eta) and s is not in cl(sigma), then the distance of eta from E^ac is finite.'
+    - name: Singularity.T5ExchangeCellFour.isDescentDatum_of_hasPropertyM_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.79 of the handbook, the exchange field lies in cell 4. Theorem 9.79.14: if eta is in N_2, F is in E(eta) and M(E(eta)) holds, then (E, eta) is a datum of Theorem 9.4.6.'
+    - name: Singularity.T5ExchangeCellFour.hasPropertyM_of_hasPropertyM_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.79 of the handbook, the exchange field lies in cell 4. Theorem 9.79.14: if eta is in N_2 and F is in E(eta), then M(E(eta)) gives M(F).'
+    - name: Singularity.T5ExchangeCellFour.isAlgebraic_of_isDescentDatum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.79 of the handbook, the exchange field lies in cell 4. Proposition 9.79.16, the first step: if (B, eta) is a datum of Theorem 9.4.6 and x is algebraic over B, then B is algebraic over E. It uses Theorem 9.8.4 as a hypothesis.'
