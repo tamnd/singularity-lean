@@ -742,6 +742,9 @@ import Singularity.Valuation.T5FrameClassification
 import Singularity.Valuation.T5TestTwoExponents
 import Singularity.Valuation.T5TestTwoHahn
 import Singularity.Valuation.T5TestTwoRemoval
+import Singularity.Valuation.T5TestTwoBlock
+import Singularity.Valuation.T5TestTwoGeneric
+import Singularity.Valuation.T5TestTwoReduction
 import Singularity.Valuation.T5ConditionNR
 import Singularity.Valuation.T5RegimeANonempty
 import Singularity.Valuation.T5HenselInClosure

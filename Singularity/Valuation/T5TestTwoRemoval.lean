@@ -35,7 +35,7 @@ Artin-Schreier map is `φ(x) = x² + x` on `H_Δ = k((u^Δ))`, with `k` of chara
   (Theorem 9.31.6 for all `Δ` of odd index).
 
 `NegPartReduction` is what the reduction loop of Section 9.23 and Theorem 9.31.2 give in the
-handbook. It is not proved here.
+handbook. It is not proved here. `Singularity.Valuation.T5TestTwoReduction` proves it.
 -/
 
 namespace Singularity.T5TestTwoRemoval
@@ -306,7 +306,7 @@ variable (k) in
 element with finitely many support points below `0` after the subtraction of some `φ(b)` with
 `b ∈ B_Δ`. In the handbook this is the output of the reduction loop of Section 9.23 (case (a) of
 Proposition 9.23.25 and Lemma 9.22.15) together with Theorem 9.31.2, which excludes case (c). It is
-not proved here. -/
+not proved here. `Singularity.T5TestTwoReduction.negPartReduction` proves it. -/
 def NegPartReduction (Δ : AddSubgroup ℝ) : Prop :=
   ∀ c ∈ polyD k Δ, c ∈ phi '' (HD k Δ : Set (HahnSeries ℝ k)) →
     ∃ b ∈ BD k Δ, ((c - phi b).support ∩ Iio 0).Finite
@@ -337,7 +337,8 @@ theorem removalLemma_of_negPartReduction [CharP k 2] [IsAlgClosed k] {Δ : AddSu
 end Hahn
 
 /-- **The open input of this module.** `NegPartReduction` for each algebraically closed field `k` of
-characteristic `2` and each `Δ` of odd index. It is not proved here. -/
+characteristic `2` and each `Δ` of odd index. It is not proved here.
+`Singularity.T5TestTwoReduction.negPartReductionStatement` proves it. -/
 def NegPartReductionStatement : Prop :=
   ∀ (k : Type) [Field k] [CharP k 2] [IsAlgClosed k] (Δ : AddSubgroup ℝ), IsOddIndex Δ →
     NegPartReduction k Δ

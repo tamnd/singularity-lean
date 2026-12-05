@@ -28263,8 +28263,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for one Delta, as a Prop: phi(H_Delta) meet B_Delta = phi(B_Delta) + O_(B_Delta).'
     - name: Singularity.T5TestTwoHahn.RemovalLemmaPoly
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Corollary 9.31.3 for one Delta (the removal lemma in every degree). Not proved: it needs Theorem 9.31.2 and the reduction loop of Section 9.23.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Corollary 9.31.3 for one Delta (the removal lemma in every degree). Proved as T5TestTwoReduction.removalLemmaPoly for Delta of odd index.'
     - name: Singularity.T5TestTwoHahn.removal_supset
       kind: theorem
       status: proved
@@ -28279,8 +28279,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for every Delta of odd index, from Corollary 9.31.3 for every such Delta.'
     - name: Singularity.T5TestTwoHahn.RemovalLemmaStatement
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 (the removal lemma on B_Delta) for every algebraically closed k of characteristic 2 and every Delta of odd index. Not proved: it needs Corollary 9.31.3.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 (the removal lemma on B_Delta) for every algebraically closed k of characteristic 2 and every Delta of odd index. Proved as T5TestTwoReduction.removalLemmaStatement.'
     - name: Singularity.T5TestTwoHahn.AlgMaxItemFive
       kind: definition
       status: proved
@@ -28347,8 +28347,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Lemma 9.22.15, parts 1 and 2: if alpha Psi_M + f + o lies in B_Delta meet phi(H_Delta), then alpha = 0 and it lies in phi(B_Delta) + O_(B_Delta).'
     - name: Singularity.T5TestTwoRemoval.NegPartReduction
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Each c in K_Delta[Y] meet phi(H_Delta) has a finite negative part after the subtraction of some phi(b) with b in B_Delta. Not proved: it is the output of the reduction loop of Section 9.23 with Theorem 9.31.2.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Each c in K_Delta[Y] meet phi(H_Delta) has a finite negative part after the subtraction of some phi(b) with b in B_Delta. Proved as T5TestTwoReduction.negPartReduction for Delta of odd index, by the reduction loop of Section 9.23 with Theorem 9.31.2.'
     - name: Singularity.T5TestTwoRemoval.removalLemmaPoly_of_negPartReduction
       kind: theorem
       status: proved
@@ -28359,12 +28359,264 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for Delta of odd index from NegPartReduction.'
     - name: Singularity.T5TestTwoRemoval.NegPartReductionStatement
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. NegPartReduction for every algebraically closed k of characteristic 2 and every Delta of odd index. Not proved: it needs Theorem 9.31.2 and the reduction loop of Section 9.23.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. NegPartReduction for every algebraically closed k of characteristic 2 and every Delta of odd index. Proved as T5TestTwoReduction.negPartReductionStatement.'
     - name: Singularity.T5TestTwoRemoval.removalLemmaStatement_of_negPartReduction
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for every Delta of odd index (RemovalLemmaStatement) from NegPartReductionStatement.'
+    - name: Singularity.T5TestTwoBlock.exists_free_window
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. A free window: for at most s indices, one of the s + 1 windows (B + qW, B + qW + W) with q <= s contains no value m x.'
+    - name: Singularity.T5TestTwoBlock.cluster_window
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. The cluster lemma (Lemma 9.22.10) at a free window: if no exponent lies strictly between a and b and the gap is large, the terms with exponent at most a alone sum to delta.'
+    - name: Singularity.T5TestTwoBlock.exists_block_bound
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. The block bound: a relation sum_S N 2^b lambda^(m_b) - sum_L N 2^(l+j) lambda^(n_l) = delta with well separated n_l gives a subset J of S that alone sums to delta, with sum_J 2^b + 2^j sum_L 2^l <= sum_S 2^b and the case of equality.'
+    - name: Singularity.T5TestTwoGeneric.digits
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. The binary digits of a natural number, as a finite set.'
+    - name: Singularity.T5TestTwoGeneric.sum_digits
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. A natural number is the sum of 2^b over its binary digits b.'
+    - name: Singularity.T5TestTwoGeneric.digits_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. The binary digits of sum_(b in S) 2^b are the elements of S.'
+    - name: Singularity.T5TestTwoGeneric.two_pow_le_of_mem_digits
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. If b is a binary digit of t, then 2^b <= t.'
+    - name: Singularity.T5TestTwoGeneric.le_of_mem_digits
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. If b is a binary digit of t, then b <= t.'
+    - name: Singularity.T5TestTwoGeneric.digits_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. The number 0 has no binary digit.'
+    - name: Singularity.T5TestTwoGeneric.sum_two_pow_even
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. A sum of 2^b over a set of positive b is even.'
+    - name: Singularity.T5TestTwoGeneric.odd_iff_zero_mem_digits
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. A natural number is odd if and only if 0 is one of its binary digits.'
+    - name: Singularity.T5TestTwoGeneric.sum_erase_zero_digits
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. For t odd, the sum of 2^b over the binary digits b >= 1 of t is t - 1.'
+    - name: Singularity.T5TestTwoGeneric.sum_two_pow_mem_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. A sum of terms 2^l x_l with l >= 1 and x_l in Gamma_0 lies in 2 Gamma_0.'
+    - name: Singularity.T5TestTwoGeneric.coeff_Psi_pow_two_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. In characteristic 2, Psi_M^(2^a) is the sum of the terms u^(-2^a lambda^m) with m > M.'
+    - name: Singularity.T5TestTwoGeneric.Psi_pow_eq_prod
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. Psi_M^t is the product of the Psi_M^(2^b) over the binary digits b of t.'
+    - name: Singularity.T5TestTwoGeneric.IsTuple
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. A tuple (m_b) over the binary digits b of t with m_b > M and y = -sum 2^b lambda^(m_b).'
+    - name: Singularity.T5TestTwoGeneric.IsTuple.insert
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. A tuple for a set of digits extends to a tuple for the set with one more digit.'
+    - name: Singularity.T5TestTwoGeneric.exists_tuple_of_coeff_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. If the coefficient of a product of the Psi_M^(2^b) at y is not 0, then a tuple for y exists.'
+    - name: Singularity.T5TestTwoGeneric.coeff_prod_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. If no tuple for y exists, the coefficient of the product of the Psi_M^(2^b) at y is 0.'
+    - name: Singularity.T5TestTwoGeneric.coeff_prod_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. If exactly one tuple for y exists, the coefficient of the product of the Psi_M^(2^b) at y is 1.'
+    - name: Singularity.T5TestTwoGeneric.expVal
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. The expansion sum_(t <= d) E_t Psi_M^t.'
+    - name: Singularity.T5TestTwoGeneric.coeff_mul_of_finite
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. The coefficient of a product a b with a of finite support, as a finite sum over the support of a.'
+    - name: Singularity.T5TestTwoGeneric.coeff_expVal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. The coefficient of the expansion sum_t E_t Psi_M^t at g, as a finite sum over the terms of the E_t.'
+    - name: Singularity.T5TestTwoGeneric.coeff_expVal_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. If no term u^h Psi_M^t of the expansion has a tuple for g - h, the coefficient at g is 0.'
+    - name: Singularity.T5TestTwoGeneric.coeff_expVal_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. If each term u^h Psi_M^t of the expansion with a tuple for g - h is the term (i, h_0) with the same tuple, the coefficient at g is that of E_i at h_0.'
+    - name: Singularity.T5TestTwoGeneric.sum_tuple_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. The sum sum_S 2^b lambda^(m_b) is at most sum_S 2^b.'
+    - name: Singularity.T5TestTwoGeneric.sum_tuple_le_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. If all m_b > M, the sum sum_S 2^b lambda^(m_b) is at most (sum_S 2^b) lambda^(M+1).'
+    - name: Singularity.T5TestTwoGeneric.sum_tuple_nonneg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. The sum sum_S 2^b lambda^(m_b) is at least 0.'
+    - name: Singularity.T5TestTwoGeneric.toR_tuple
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. The real number of the element sum_S N 2^(e_b) lambda^(m_b) of Z[sqrt 2] is N sum_S 2^(e_b) lambda^(m_b).'
+    - name: Singularity.T5TestTwoGeneric.relIndex_pos
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. For Delta of odd index, the index of Delta in Gamma_0 is positive.'
+    - name: Singularity.T5TestTwoGeneric.two_pow_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. If x is in Delta, then 2^j x is in Delta.'
+    - name: Singularity.T5TestTwoGeneric.allSupp
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. The finite set of all exponents h of the E_t with t <= d.'
+    - name: Singularity.T5TestTwoGeneric.mem_allSupp
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. An exponent of some E_t with t <= d lies in allSupp.'
+    - name: Singularity.T5TestTwoGeneric.abs_le_sum_allSupp
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. Each exponent h of some E_t with t <= d has |h| at most the sum of |x| over allSupp.'
+    - name: Singularity.T5TestTwoGeneric.not_mem_phi_of_minimizer
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Sections 9.22 and 9.31 of the handbook. Lemma 9.22.14 (the generic point): if (i, h_0) minimizes h - t mu over the terms with t >= 1, with mu > lambda^(M+1), h_0 < 0 and i odd or h_0 not in 2 Delta, then the expansion is not in phi(H_Delta).'
+    - name: Singularity.T5TestTwoGeneric.not_mem_phi_of_minimizer_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.2 in the case h_0 = 0: if the minimum of h - t mu over the terms with t >= 1 is at (i, 0) with i >= 3 odd and all h <= 0, then the expansion is not in phi(H_Delta).'
+    - name: Singularity.T5TestTwoGeneric.eq_zero_of_reduced
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. If each term u^h Psi_M^t with t >= 1 of a reduced expansion has t odd or h not in 2 Delta, all h <= 0, and the expansion lies in phi(H_Delta), then E_t = 0 for each t >= 1. This uses Lemmas 9.22.14 and 9.22.15 and Theorem 9.31.2.'
+    - name: Singularity.T5TestTwoReduction.fset
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. The finite sum sum_(x in S) v(x) u^x over a finite set S.'
+    - name: Singularity.T5TestTwoReduction.coeff_fset_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. The coefficient of the finite sum at a point x of S is v(x).'
+    - name: Singularity.T5TestTwoReduction.coeff_fset_of_not_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. The coefficient of the finite sum at a point outside S is 0.'
+    - name: Singularity.T5TestTwoReduction.support_fset_subset
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. The support of the finite sum is in S.'
+    - name: Singularity.T5TestTwoReduction.IsNegFin
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. An element of H_Delta with finite support in Delta and all exponents at most 0.'
+    - name: Singularity.T5TestTwoReduction.IsNegFin.sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. The difference of two elements of IsNegFin is in IsNegFin.'
+    - name: Singularity.T5TestTwoReduction.IsNegFin.mem_KD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. An element of IsNegFin lies in K_Delta.'
+    - name: Singularity.T5TestTwoReduction.sqrtK
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. A square root in the algebraically closed field k.'
+    - name: Singularity.T5TestTwoReduction.sqrtK_sq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. The square of sqrtK a is a.'
+    - name: Singularity.T5TestTwoReduction.evenPart
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. The part of a finite sum with the exponents in 2 Delta.'
+    - name: Singularity.T5TestTwoReduction.halfPart
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. The square root of the even part: the sum of sqrt(a_(2y)) u^y.'
+    - name: Singularity.T5TestTwoReduction.coeff_sub_evenPart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. After the subtraction of the even part, no exponent lies in 2 Delta.'
+    - name: Singularity.T5TestTwoReduction.sq_halfPart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. In characteristic 2, the square of the half part is the even part.'
+    - name: Singularity.T5TestTwoReduction.isNegFin_evenPart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. The even part of an element of IsNegFin is in IsNegFin.'
+    - name: Singularity.T5TestTwoReduction.isNegFin_halfPart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. The half part of an element of IsNegFin is in IsNegFin.'
+    - name: Singularity.T5TestTwoReduction.support_Y_sub_Psi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. The support of Y - Psi_M is the set of the -lambda^(n+1) with n < M.'
+    - name: Singularity.T5TestTwoReduction.support_Y_sub_Psi_subset_ySupp
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. The support of Y - Psi_M lies in the support of Y.'
+    - name: Singularity.T5TestTwoReduction.Y_sub_Psi_mem_KD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. Y - Psi_M is a finite sum and lies in K_Delta.'
+    - name: Singularity.T5TestTwoReduction.Psi_mem_BD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. The tail Psi_M lies in B_Delta.'
+    - name: Singularity.T5TestTwoReduction.support_Psi_subset
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. All exponents of Psi_M are at least -lambda^(M+1).'
+    - name: Singularity.T5TestTwoReduction.reduce_loop
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. The reduction loop: a term a u^(2y) Psi_M^(2s) is phi(sqrt(a) u^y Psi_M^s) - sqrt(a) u^y Psi_M^s. From the top level down, this removes each term u^h Psi_M^t with t even and h in 2 Delta, and changes c by phi(b) with b in B_Delta.'
+    - name: Singularity.T5TestTwoReduction.exists_poly_form
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. An element of K_Delta[Y] is sum_(s <= d) p_s Y^s with each p_s in K_Delta.'
+    - name: Singularity.T5TestTwoReduction.negPartReduction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.23 of the handbook. NegPartReduction for k algebraically closed of characteristic 2 and Delta of odd index: each c in K_Delta[Y] meet phi(H_Delta) has a finite negative part after the subtraction of some phi(b) with b in B_Delta.'
+    - name: Singularity.T5TestTwoReduction.removalLemmaPoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Corollary 9.31.3 for k algebraically closed of characteristic 2 and Delta of odd index.'
+    - name: Singularity.T5TestTwoReduction.negPartReductionStatement
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The statement NegPartReductionStatement.'
+    - name: Singularity.T5TestTwoReduction.removalLemmaStatement
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for each Delta of odd index: the statement RemovalLemmaStatement.'
     - name: Singularity.T5ConditionNR.pPow
       kind: definition
       status: proved
