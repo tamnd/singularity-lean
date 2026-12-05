@@ -743,6 +743,7 @@ import Singularity.Valuation.T5TestTwoHahn
 import Singularity.Valuation.T5TestTwoRemoval
 import Singularity.Valuation.T5ConditionNR
 import Singularity.Valuation.T5RegimeANonempty
+import Singularity.Valuation.T5HenselInClosure
 import Singularity.Valuation.T5TameSecondLevel
 import Singularity.Valuation.T5Termination
 import Singularity.Valuation.T5SettingSMain
