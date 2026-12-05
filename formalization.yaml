@@ -28469,6 +28469,126 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.38.8, part 3 of the handbook, the first claim: if a polynomial f in y with coefficients in the perfect field k is in K^p(a), then the part f prime of f with exponents outside p N^(m+1) is in K^p(a) too.'
+    - name: Singularity.T7NewtonHeight.leadingLine
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.38.7, part 2 of the handbook: the leading line of a finite set of exponents is the set of the exponents of smallest weight.'
+    - name: Singularity.T7NewtonHeight.height
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.40 of the handbook: the height of a set of exponents is the largest entry at the index o of the last parameter t.'
+    - name: Singularity.T7NewtonHeight.chartB
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The exponent b(alpha) of x prime in a chart (beta, r_0): the coordinates of alpha at beta.'
+    - name: Singularity.T7NewtonHeight.chartC
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The exponent c prime (alpha) of zeta in a chart (beta, r_0): the coordinate of alpha at r_0.'
+    - name: Singularity.T7NewtonHeight.eq_add_of_chartB_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. If b(alpha) = b(beta), then alpha = beta + (c prime (alpha) - c prime (beta)) r_0.'
+    - name: Singularity.T7NewtonHeight.chartB_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.40 of the handbook, the setting: if w(r_0) = 0 and the values of x are independent, then each alpha with w(alpha) = 0 has b(alpha) = 0. So the kernel of w is Z r_0.'
+    - name: Singularity.T7NewtonHeight.leadingLine_eq_filter
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Theorem 11.38.8 of the handbook: the leading line is the set of the exponents alpha of F with b(alpha) = b(alpha_0).'
+    - name: Singularity.T7NewtonHeight.linePoly
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.38.7, part 2 of the handbook: the polynomial q of the leading line.'
+    - name: Singularity.T7NewtonHeight.IsDegenerate
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.38.7, parts 3 and 4 of the handbook: the leading line is degenerate. In the first kind q(c) = 0, and in the second kind s q(c) + c q prime (c) = 0.'
+    - name: Singularity.T7NewtonHeight.stepColumn
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.40.3, part 2 of the handbook: the column of the new element f_1 at the exponent e of x prime, as a polynomial in t prime.'
+    - name: Singularity.T7NewtonHeight.IsStepPoint
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. A point of f_1 prime: the coefficient of x prime ^ e t prime ^ j in f_1 is not 0, and (e, j) is not in p Z^(m+1).'
+    - name: Singularity.T7NewtonHeight.stepWeight
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The new weight w(sum e_i beta_i) + j tau of the monomial x prime ^ e t prime ^ j.'
+    - name: Singularity.T7NewtonHeight.IsLeadingStepPoint
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. A point of the leading line of f_1 prime: a point of f_1 prime of smallest new weight.'
+    - name: Singularity.T7NewtonHeight.one_le_natDegree_linePoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.3, part 1 of the handbook: if the leading line is degenerate, then the degree K of q is at least 1.'
+    - name: Singularity.T7NewtonHeight.stepColumn_eq_comp
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.40.3, part 2 of the handbook: the column of f_1 at b(alpha_0) is (X^(p N + s) q)(c + t prime).'
+    - name: Singularity.T7NewtonHeight.exists_isStepPoint_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.3, part 2 of the handbook, the first kind: (e_0, mu) is a point of f_1 prime, where mu is the order of q at c, and mu is at most K.'
+    - name: Singularity.T7NewtonHeight.exists_isStepPoint_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.3, part 2 of the handbook, the second kind: R = s q + X q prime is not 0, mu = 1 + ord_c R is not divisible by p, (e_0, mu) is a point of f_1 prime, and mu is at most K + 1.'
+    - name: Singularity.T7NewtonHeight.le_of_isLeadingStepPoint
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.3, part 2 of the handbook, the last claim: each point of the leading line of f_1 prime has j at most mu. So h_1 is at most mu.'
+    - name: Singularity.T7NewtonHeight.exists_add_mul_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.40 of the handbook, before Lemma 11.40.3: the leading line has a point with t-exponent at least l + a K.'
+    - name: Singularity.T7NewtonHeight.le_height_of_isLeadingStepPoint
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.3, part 3 of the handbook: each point of the leading line of f_1 prime has j at most the height h of the leading line of f prime, and j < h if a(r_0) is at least 2. So h_1 is at most h, and h_1 < h if a(r_0) is at least 2.'
+    - name: Singularity.T7NewtonHeight.card_filter_add_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.40.4 of the handbook, the count: the number of steps j < n with a_j at least 2, plus h_n, is at most h_0.'
+    - name: Singularity.T7NewtonHeight.card_filter_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.40.4 of the handbook: at most h_0 steps have a(r_0) at least 2.'
+    - name: Singularity.T7NewtonHeight.exists_forall_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.40.4 of the handbook: in an infinite process a(r_0) = 1 from some step on.'
+    - name: Singularity.T7NewtonHeight.exists_eq_single_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.40.4 of the handbook, the last claim: if w(r_0) = 0 and a(r_0) = 1, then r_0 = (-n, 1) up to sign, with w(n) = w(e_t).'
+    - name: Singularity.T7NewtonHeight.chainBasis
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.2 of the handbook: the basis (e_1, ..., e_m, (-n, 1)) of the chain chart.'
+    - name: Singularity.T7NewtonHeight.chainBasis_repr_some
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.2 of the handbook: in the chain chart b(alpha) = alpha_x + alpha_t n.'
+    - name: Singularity.T7NewtonHeight.chainBasis_repr_none
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.2 of the handbook: in the chain chart c prime (alpha) = alpha_t.'
+    - name: Singularity.T7NewtonHeight.prod_mul_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.2 of the handbook: if t = x^n zeta, then x^(alpha_x) t^(alpha_t) = x^(alpha_x + alpha_t n) zeta^(alpha_t).'
+    - name: Singularity.T7NewtonHeight.chartB_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.2 of the handbook, the case m = 1: if the weight of beta_1 is positive and w(alpha_0) is at most w(alpha), then b(alpha_0) is at most b(alpha). So each chart is a monomial chart.'
+    - name: Singularity.T7NewtonHeight.eq_sum_add_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.5, part 1 of the handbook: if t_j = x^(n_j) (c_j + t_(j+1)) for each j, then t_0 = sum over i < j of c_i x^(M_(i+1)) plus x^(M_j) t_j.'
     - name: Singularity.T8Nagata.div_mem_centerLocalRing
       kind: theorem
       status: proved
