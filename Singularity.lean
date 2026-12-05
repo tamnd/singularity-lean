@@ -522,6 +522,7 @@ import Singularity.Valuation.T3TypeFourSplit
 import Singularity.Valuation.T3TameKummer
 import Singularity.Valuation.T3TameClosureType
 import Singularity.Valuation.T3TypeFourTower
+import Singularity.Valuation.T3TypeFourGenerator
 import Singularity.Valuation.T3KrasnerStep
 import Singularity.Valuation.T3Hyperplane
 import Singularity.Valuation.T3FiniteExtensionHR
