@@ -29064,7 +29064,7 @@ status:
     - name: Singularity.T5TestTwoAlgMax.AlgMaxReduction
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The open step of Corollary 9.31.7: Theorem 9.31.6 for all Delta of odd index gives item 5 of Theorem 9.21.16. This is Proposition 9.22.7, parts 3, 5 and 6, with Theorem 9.21.16. It needs henselizations, Krasner's lemma, Theorem 9.21.9, Corollary 9.21.10 and Propositions 9.21.11 to 9.21.15, which are not in Mathlib.'
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The open step of Corollary 9.31.7: Theorem 9.31.6 for all Delta of odd index gives item 5 of Theorem 9.21.16. This is Proposition 9.22.7, parts 3, 5 and 6, with Theorem 9.21.16. It needs henselizations, Krasner''s lemma, Theorem 9.21.9, Corollary 9.21.10 and Propositions 9.21.11 to 9.21.15, which are not in Mathlib.'
     - name: Singularity.T5TestTwoAlgMax.AlgMaxReductionStatement
       kind: statement
       status: open
@@ -29084,7 +29084,7 @@ status:
     - name: Singularity.T5TestTwoAlgMax.not_mem_phi_of_deeper_level
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.2, part 1 (the deeper level), for coefficients c'_t in K_Delta: under the condition (F-a), c' is not in phi(H_Delta).'
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.2, part 1 (the deeper level), for coefficients c''_t in K_Delta: under the condition (F-a), c'' is not in phi(H_Delta).'
     - name: Singularity.T5ConditionNR.pPow
       kind: definition
       status: proved
