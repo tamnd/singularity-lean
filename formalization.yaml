@@ -30129,3 +30129,51 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686. Volume 9, Theorem 12.20.18 of the handbook, Step 4 of the proof for t = 2 (note, Theorem 4.5, Step 4). A discrete valuation ring with fraction field K is equal to each local subring of K that dominates it.'
+    - name: Singularity.Algebra.exists_algHom_eq_comp_blowupSchemeChartι
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A3 of the blowup plan. Let x be in I and let h : Spec C -> Bl be a morphism over Spec A with image in the chart D+(x t). Then h is Spec of an A-algebra map A[I/x] -> C, followed by the chart Spec A[I/x] -> Bl.'
+    - name: Singularity.Algebra.mem_blowupSchemeChartOpen_of_le_span
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A3 of the blowup plan. Let f be in I and let C be an A-algebra with I C <= f C and f a nonzerodivisor of C. Each morphism Spec C -> Bl over Spec A has image in the chart D+(f t). The proof does not use that the blowup is separated.'
+    - name: Singularity.Algebra.blowupSchemeLift
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, step A3 of the blowup plan. The morphism Spec C -> Bl over Spec A for an A-algebra C with I C <= f C, f in I and f a nonzerodivisor of C: Spec of the map idealChartLift : A[I/f] -> C, followed by the chart Spec A[I/f] -> Bl.'
+    - name: Singularity.Algebra.blowupSchemeLift_toSpec
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A3 of the blowup plan. The morphism blowupSchemeLift is a morphism over Spec A.'
+    - name: Singularity.Algebra.eq_blowupSchemeLift
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A3 of the blowup plan. Volume 4, Theorem 1.1.2, part 3 of the handbook, the uniqueness on an affine scheme. Under the hypotheses of blowupSchemeLift, each morphism Spec C -> Bl over Spec A is blowupSchemeLift.'
+    - name: Singularity.Algebra.hom_ext_blowupScheme_of_le_span
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A3 of the blowup plan. Under the hypotheses of blowupSchemeLift, two morphisms Spec C -> Bl over Spec A are equal.'
+    - name: Singularity.Algebra.existsUnique_hom_blowupScheme_of_le_span
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A3 of the blowup plan. Volume 4, Theorem 1.1.2, part 3 of the handbook, on an affine scheme Spec C with I C <= f C, f in I and f a nonzerodivisor of C. There is exactly one morphism Spec C -> Bl over Spec A.'
+    - name: Singularity.Algebra.algebraMap_mem_nonZeroDivisors_tensor
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A3 of the blowup plan. The image b (x) 1 of a nonzerodivisor b of B_s in B_s (x)_B B_t is a nonzerodivisor, because B_s (x)_B B_t is a localization of B_s.'
+    - name: Singularity.Algebra.algebraMap_tensor_eq_includeRight
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A3 of the blowup plan. The map A -> B_s (x)_B B_t is the map A -> B_t followed by the inclusion of the right factor.'
+    - name: Singularity.Algebra.blowupSchemeLift_pullback
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A3 of the blowup plan. The morphisms blowupSchemeLift on Spec B_s and on Spec B_t agree on the fibre product of Spec B_s and Spec B_t over Spec B, which is Spec (B_s (x)_B B_t).'
+    - name: Singularity.Algebra.existsUnique_hom_blowupScheme_of_isInvertibleInverseImage
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A3 of the blowup plan. Volume 4, Theorem 1.1.2, part 3 of the handbook, for an affine Noetherian scheme. Let I be a finitely generated ideal of A and B a Noetherian A-algebra such that the inverse image of I on Spec B is invertible. There is exactly one morphism Spec B -> Bl over Spec A. The local morphisms glue over a cover of Spec B by basic open sets.'
+    - name: Singularity.Algebra.existsUnique_hom_blowupScheme_of_isInvertibleInverseImage'
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step A3 of the blowup plan. Volume 4, Theorem 1.1.2, part 3 of the handbook, for an affine Noetherian scheme, for each morphism g : Spec B -> Spec A with invertible inverse image of I. Then g = h followed by Bl -> Spec A for exactly one h : Spec B -> Bl. This is the field universal of IsBlowup for the schemes Spec B.'

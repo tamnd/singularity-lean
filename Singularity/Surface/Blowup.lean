@@ -16,6 +16,8 @@ import Singularity.Surface.Blowup.Proj
 import Singularity.Surface.Blowup.Exceptional
 import Singularity.Surface.Blowup.Regular
 import Singularity.Surface.Blowup.ExceptionalPoints
+import Singularity.Surface.Blowup.UniversalChart
+import Singularity.Surface.Blowup.UniversalAffine
 
 /-!
 # The blowup of an ideal
@@ -38,6 +40,8 @@ This module collects the files on the blowup of an ideal of Volume 4, Section 1.
 * `Singularity.Surface.Blowup.Exceptional`: Volume 4, Lemma 1.1.3, part 3 and Theorem 1.1.2, part 1, as statements on schemes for an affine base. The inverse image of `I` on the blowup is an ideal sheaf, and on the chart `Spec A[I/x]` it is the ideal sheaf of `(x)`, where `x` is a nonzerodivisor.
 * `Singularity.Surface.Blowup.Regular`: Volume 4, Theorem 1.1.7, parts 1 and 2, for the base `Spec R` of a regular local ring `R`. The blowup at the maximal ideal is a regular scheme, and the homogeneous coordinate ring `S / 𝔪 S` of the exceptional divisor is the polynomial ring `κ[X_0, ..., X_d]`, which is `κ[X_0, X_1]` for `dim R = 2`.
 * `Singularity.Surface.Blowup.ExceptionalPoints`: Volume 4, Theorem 3.1.8, the points of the exceptional curve `E` and the rules of Steps 3 and 4 of the proof, as statements on points of the blowup. The points of the charts glue to the points of `E`, and for a regular local ring of dimension 2 a regular curve `V(a)` through the center meets `E` at one point.
+* `Singularity.Surface.Blowup.UniversalChart`: Volume 4, Theorem 1.1.2, part 3, on one affine scheme `Spec C` where `I C = f C` for a nonzerodivisor `f` with `f ∈ I`. Each morphism `Spec C ⟶ Bl` over `Spec A` goes into the chart `D₊(f t)`, and there is exactly one such morphism. The proof does not use that the blowup is separated.
+* `Singularity.Surface.Blowup.UniversalAffine`: Volume 4, Theorem 1.1.2, part 3, for an affine Noetherian scheme `Spec B`. If the inverse image of `I` on `Spec B` is invertible, then each morphism `Spec B ⟶ Spec A` factors through the blowup in exactly one way. The local morphisms of `UniversalChart` glue over a cover of `Spec B` by basic open sets.
 
-Parts 2 and 3 of Theorem 1.1.2, part 3 of Theorem 1.1.7 and the isomorphism of schemes `E ≅ ℙ¹_κ` are not in this module yet. The statements of Theorem 3.1.8 on `E` are on points of the blowup, not on subschemes.
+Part 2 of Theorem 1.1.2, part 3 of Theorem 1.1.2 for a scheme that is not affine, part 3 of Theorem 1.1.7 and the isomorphism of schemes `E ≅ ℙ¹_κ` are not in this module yet. The statements of Theorem 3.1.8 on `E` are on points of the blowup, not on subschemes.
 -/
