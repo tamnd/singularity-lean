@@ -30733,6 +30733,166 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Core S (Item 6 of the research note on Core S). Over an algebraically closed field of characteristic p at least 7, WeakPrincipalizationTestCaseProduct gives WeakPrincipalizationCaseS for all a, b at least 1. Conditional on the open statement WeakPrincipalizationTestCaseProduct, which is an argument and not an axiom.'
+    - name: Singularity.T8KernelOneCaseR.caseRPoly
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R. The polynomial F_R = z^p + (w^2 - y^3)^2 + x w^5 of case (R) in K[x, y, w, z].'
+    - name: Singularity.T8KernelOneCaseR.caseRBase
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R. The part f_0 = z^p + (w^2 - y^3)^2 of F_R without x.'
+    - name: Singularity.T8KernelOneCaseR.caseRPoly_eq_base_add
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R. F_R = f_0 + x w^5.'
+    - name: Singularity.T8KernelOneCaseR.caseRPoly_expand
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Item L1 of the research note on Core R, Lemma 3.1, part 2). F_R = (z^p + y^6) - 2 y^3 w^2 + w^4 + x w^5 in K[x, y, w, z].'
+    - name: Singularity.T8KernelOneCaseR.pderiv_zero_caseRBase
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Lemma 3.1, part 2, of the research note on Core R). The partial derivative of f_0 in x is zero, so the coefficient ideal does not contain x.'
+    - name: Singularity.T8KernelOneCaseR.coreR_expand
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Item L1 of the research note on Core R). The expansion of F_R as a ring identity.'
+    - name: Singularity.T8KernelOneCaseR.pderiv_ofNat
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R. The partial derivative of a numeral in a ring of polynomials is zero.'
+    - name: Singularity.T8KernelOneCaseR.pderiv_caseRPoly_x
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R. The partial derivative of F_R in x is w^5.'
+    - name: Singularity.T8KernelOneCaseR.pderiv_caseRPoly_y
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R. The partial derivative of F_R in y is -6 y^2 (w^2 - y^3).'
+    - name: Singularity.T8KernelOneCaseR.pderiv_caseRPoly_w
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R. The partial derivative of F_R in w is 4 w (w^2 - y^3) + 5 x w^4.'
+    - name: Singularity.T8KernelOneCaseR.pderiv_caseRPoly_z
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R. The partial derivative of F_R in z is p z^(p - 1).'
+    - name: Singularity.T8KernelOneCaseR.pderiv_caseRPoly_z_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R. In characteristic p, the partial derivative of F_R in z is zero.'
+    - name: Singularity.T8KernelOneCaseR.iterate_pderiv_w_three
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Item L2 of the research note on Core R, Lemma 3.1, part 1). The third partial derivative of F_R in w is 12 w (2 + 5 x w), over each commutative ring.'
+    - name: Singularity.T8KernelOneCaseR.iterate_pderiv_w_four
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Lemma 3.1, part 1, of the research note on Core R). The fourth partial derivative of F_R in w is 24 + 120 x w.'
+    - name: Singularity.T8KernelOneCaseR.two_ne_zero_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R. In a field of characteristic p at least 5, 2 is not zero.'
+    - name: Singularity.T8KernelOneCaseR.three_ne_zero_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R. In a field of characteristic p at least 5, 3 is not zero.'
+    - name: Singularity.T8KernelOneCaseR.eval_iterate_three_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Lemma 3.1, part 1, of the research note on Core R, statement T1 of the referee report). In characteristic p at least 5, at a point with 2 + 5 x w not zero, the third w-derivative of F_R is zero if and only if w = 0.'
+    - name: Singularity.T8KernelOneCaseR.eval_iterate_four_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Lemma 3.1, parts 1 and 3, of the research note on Core R). In characteristic p at least 5, the fourth w-derivative of F_R is not zero on V(w).'
+    - name: Singularity.T8KernelOneCaseR.coreR_crit
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Item L5 of the research note on Core R). If 6 is not zero, w^5 = 0 and -6 y^2 (w^2 - y^3) = 0, then y = w = 0.'
+    - name: Singularity.T8KernelOneCaseR.caseRPoly_sing_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Lemma 2.1, part 1, of the research note on Core R). In characteristic p at least 5, the common zeros of F_R and its partial derivatives are the points of L = V(y, w, z).'
+    - name: Singularity.T8KernelOneCaseR.coreR_tschirnhausen_of_mul
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Item L3 of the research note on Core R, Section 3.3). The Tschirnhausen form of the second stage over a commutative ring with an element t with 3 t = 1.'
+    - name: Singularity.T8KernelOneCaseR.two_div_twentySeven
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R. In a field, 2/27 = 2 (1/3)^3.'
+    - name: Singularity.T8KernelOneCaseR.coreR_tschirnhausen
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Item L3 of the research note on Core R, Section 3.3). The Tschirnhausen form z~^3 + c_1 z~ + c_0 of the second stage, with z~ = z + y^6/3, over a field with 3 not zero.'
+    - name: Singularity.T8KernelOneCaseR.coreR_initial_value
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Item L4 of the research note on Core R, Section 3.3). If 2 w^2 + y^9/3 = 0, then 108 (w^4 + (2/3) w^2 y^9 + (2/27) y^18) = -y^18.'
+    - name: Singularity.T8KernelOneCaseR.coreR_initial_nondeg
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Item L4 of the research note on Core R, Section 3.3). The initial forms of the second stage have no common zero on the torus. The hypothesis 2 not zero of the note is not necessary.'
+    - name: Singularity.T8KernelOneCaseR.coreR_graph_free
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Item L6 of the research note on Core R, Lemma 3.2). If a + X b = 0 in R[X], then a = b = 0.'
+    - name: Singularity.T8KernelOneCaseR.forall_add_mul_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Lemma 3.2, part 2, of the research note on Core R, at one point). a + x b = 0 for each x if and only if a = b = 0.'
+    - name: Singularity.T8KernelOneCaseR.pderiv_zero_rename_succ
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R. A polynomial in the variables X 1 to X n has partial derivative zero in X 0.'
+    - name: Singularity.T8KernelOneCaseR.rename_add_X_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Item L6 of the research note on Core R, Lemma 3.2, part 1). If A and B do not contain x and A + x B = 0, then A = B = 0.'
+    - name: Singularity.T8KernelOneCaseR.pencilA
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R. The polynomial A_0 = f_0 = z^p + (w^2 - y^3)^2 of Lemma 3.2 of the research note on Core R, on A^3 with the coordinates y, w, z.'
+    - name: Singularity.T8KernelOneCaseR.pencilB
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R. The polynomial B_0 = w^5 of Lemma 3.2 of the research note on Core R, on A^3.'
+    - name: Singularity.T8KernelOneCaseR.caseRPoly_eq_rename
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Section 3.4 of the research note on Core R). F_R = A_0 + x B_0 with A_0 and B_0 pulled back from A^3.'
+    - name: Singularity.T8KernelOneCaseR.exists_add_smul_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Lemma 3.2, part 3, of the research note on Core R, the linear algebra). There is x with a + x b = 0 if and only if a is in R b.'
+    - name: Singularity.T8KernelOneCaseR.forall_add_smul_ne_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Lemma 3.2, part 3, of the research note on Core R). a + x b is not zero for each x if and only if a is not in R b.'
+    - name: Singularity.T8KernelOneCaseR.target2_q_crit
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Item L7 of the research note on Core R, Section 5). The arithmetic at the point q = (0, 2, 1) of Target 2 in ZMod 7.'
+    - name: Singularity.T8KernelOneCaseR.g0_q_crit_zmod7
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Item L7 of the research note on Core R, Section 5). Over ZMod 7 the partial derivatives of g_0 = (w^2 - y^3)^2 + w^5 are zero at (0, 2), and g_0(0, 2) = -1.'
+    - name: Singularity.T8KernelOneCaseR.caseR_weight_lt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Lemma 4.1 of the research note on Core R, statement T5 of the referee report). If the weight of w is positive, x w^5 has a larger weight than w^4, so it is not in the initial form of F_R.'
+    - name: Singularity.T8KernelOneCaseR.caseR_weight_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Lemma 4.1 of the research note on Core R, statement T5 of the referee report). For a prime p at least 5, if z^p, w^4, w^2 y^3 and y^6 have the same weight, the weights of (y, w, z) are m (2p, 3p, 12).'
+    - name: Singularity.T8KernelOneCaseR.exists_eq_of_disjoint
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Item L8 of the research note on Core R, the combinatorial core of Lemma 6.1, statement T8 of the referee report). If K meets the preimage of Supp G and not Supp G_N, then K meets an exceptional divisor E_c with v_c(G) = v_c(D).'
+    - name: Singularity.T8KernelOneCaseR.not_nonempty_of_forall_lt
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Core R (Lemma 6.1 of the research note on Core R, the last claim). If v_c(D) < v_c(G) at each center, K does not meet the preimage of Supp G.'
     - name: Singularity.exists_mul_mem_span_singleton_of_map_mem
       kind: theorem
       status: proved
