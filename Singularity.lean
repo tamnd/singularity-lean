@@ -772,6 +772,7 @@ import Singularity.Valuation.T5CaseBDistances
 import Singularity.Valuation.T5CaseBEveryPrime
 import Singularity.Valuation.T5TameSecondLevel
 import Singularity.Valuation.T5Termination
+import Singularity.Valuation.T5CellThree
 import Singularity.Valuation.T5SettingSMain
 import Singularity.Valuation.T5DerivationBound
 import Singularity.Valuation.T5Ostrowski
