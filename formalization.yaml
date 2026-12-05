@@ -23995,6 +23995,46 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, step B2 of the projective bridge. If I'' is I up to a nonzero factor at each center, then the blowups of the model along I and along I'' dominate each other.'
+    - name: Singularity.T8LemmaSixModel.mul_mem_spanAt_of_mem_span
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B3 of the projective bridge (Volume 9, Lemma 12.7.6). An element of an ideal of the local ring at the center, times w, is in the ideal that S generates if w times each generator is.'
+    - name: Singularity.T8LemmaSixModel.exists_spanAt_eq_smul_of_span_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B3 of the projective bridge (Volume 9, Lemma 12.7.6). If the local ring at the center is factorial and G generates the trace ideal of T, then the ideal of T at the center is g times the ideal of G for some g that is not zero.'
+    - name: Singularity.T8LemmaSixModel.traceGens
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, step B3 of the projective bridge (Volume 9, Lemma 12.7.6). A finite set of generators in K of the trace ideal of T over a chart.'
+    - name: Singularity.T8LemmaSixModel.traceGens_spec
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B3 of the projective bridge (Volume 9, Lemma 12.7.6). On an affine model, traceGens C T is in C and generates the trace ideal of T.'
+    - name: Singularity.T8LemmaSixModel.isIdealSheaf_traceGens
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B3 of the projective bridge (Volume 9, Lemma 12.7.6). On a model, the generators of the trace ideals of T form an ideal sheaf J.'
+    - name: Singularity.T8LemmaSixModel.one_mem_spanAt_traceGens
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B3 of the projective bridge (Volume 9, Lemma 12.7.6). Where T is principal at the center, J is the unit ideal, so V(J) is in the non-principal locus of T.'
+    - name: Singularity.T8LemmaSixModel.isScaledAtCenters_traceGens
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B3 of the projective bridge (Volume 9, Lemma 12.7.6). Over factorial local rings, T is the trace ideal sheaf J up to a nonzero factor at each center.'
+    - name: Singularity.T8LemmaSixModel.lemmaSix_model
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B3 of the projective bridge (Volume 9, Lemma 12.7.6). Lemma 12.7.6 for models: over factorial local rings, the blowups of the model along J and along T have the same local rings, J is an ideal sheaf in the charts, and V(J) is in the non-principal locus of T.'
+    - name: Singularity.T8LemmaSixModel.RegularLocalUFD
+      kind: definition
+      status: known
+      note: 'Target T8, issue #686, step B3 of the projective bridge (Volume 9, Lemma 12.7.6). The named hypothesis of the theorem of Auslander and Buchsbaum that a regular local ring of an affine model is factorial. It is not in Mathlib. It is a definition, not an axiom.'
+    - name: Singularity.T8LemmaSixModel.lemmaSix_model_of_regularLocalUFD
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B3 of the projective bridge (Volume 9, Lemma 12.7.6). Lemma 12.7.6 for a regular model, from the named hypothesis RegularLocalUFD.'
     - name: Singularity.T8RelativeNagata.centerLocalRing_join_eq
       kind: theorem
       status: proved
