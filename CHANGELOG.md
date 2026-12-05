@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.14 - 2026-12-06
+
+This release adds the module `Singularity.Valuation.T7LeadingLine` for Target T7 (handbook Section 11.38): the Taylor decomposition along the derivation of the step, the coefficient of the step derivation on a regular local ring, the leading line, and the lattice steps of the chart theorem. It also adds the step criterion for (DEG-p) and (SEP) on cell 2 for Target T5 (handbook Sections 9.75 and 9.76). The open statement `PropertyMObstructedStep` stays open.
+
 ### Added
 
 - Prove more of the derivation of the step and the leading line for case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7LeadingLine.lean` (Volume 9, Section 11.38). `Singularity.T7LeadingLine.eq_sum_taylorProj` and `Singularity.T7LeadingLine.eq_taylorCoeff` are Proposition 11.38.3, part 1. `Singularity.T7LeadingLine.isUnit_of_isStepCoeff` and `Singularity.T7LeadingLine.step_of_apply_ne_zero` are Lemma 11.38.2, parts 1 and 3. `Singularity.T7LeadingLine.exists_leadingLine` gives the leading line of Definition 11.38.7, and `Singularity.T7LeadingLine.memPthAdjoin_sum_filter` is the first claim of Theorem 11.38.8, part 3.
