@@ -32,7 +32,7 @@ This file is part of the Lean plan of Target T5 (milestone S13, issue #678), Lev
 
 * Target T5 is not proved. No box of issue #678 is closed by this file.
 * `HK0AlgMaximal` (each `y ∈ H` algebraic over `K₀` lies in `h(K₀)`, from (M1) of Section 3.55) and `InterAlgOverK0` (each element of `N₁ ∩ B₂` is algebraic over `K₀`, from the transcendence degree of `K₀(t₁, t₂)`) are named propositions here. `Singularity.T5SettingHAlgMax` proves `HK0AlgMaximal` when `Γ` has a finite basis over `ℤ` and `InterAlgOverK0` in Setting H, and `Singularity.T5SettingHAlgMax.inf_eq_hK0_of_basis` is `inf_eq_hK0` without them. `HK0AlgMaximal` is false for some `Γ` that is not finitely generated.
-* `NineTermConverse`, the converse of Lemma 9.35.19, part 6, is a named proposition. It needs the linear disjointness of `N₁` and `B₂` over `h(K₀)` (Lang, Algebra, Chapter VIII, Theorem 4.12).
+* `NineTermConverse`, the converse of Lemma 9.35.19, part 6, is a named proposition here. `Singularity.T5RegularDisjoint` proves it with a special case of Lang, Algebra, Chapter VIII, Theorem 4.12, when `A` is algebraically closed in `N₁` and each element of `B₂` is separable over `A(t₂)` (`nineTermConverse_of_algClosed`, `nineTermConverse_settingH`).
 * That `B₂` is algebraic over `h(K₀)(t₂)` is a hypothesis. The transitivity of algebraicity from `h(K₀(t₂))` is not formalized.
 * That `F(W)` with `M(F) = {1}` is a t-coordinate (Lemma 9.26.10, part 2), case (0) of Theorem 9.35.4, and Theorem 9.28.27 are not in Lean. So Theorem 9.35.18 is proved only in its frame part.
 
@@ -884,7 +884,7 @@ theorem nineTerm_injective {p : ℕ} (hp2 : 2 ≤ p) {A N₁ : Subfield Ω} {t�
   · exact hrow 1 e1 i
   · exact hrow 2 e2 i
 
-/-- **The converse of Lemma 9.35.19, part 6, as a proposition.** If an element has the form `a₀ + a₁ t₂ + u t₂ ^ p` with `a₀, a₁, u ∈ N₁` and the form `a₀' + a₁' t₁ + u' t₁ ^ p` with `a₀', a₁', u' ∈ B₂`, then it lies in the nine term family with coefficients in `A`. The handbook proves it from the linear disjointness of `N₁` and `B₂` over `A = h(K₀)` (Lang, Algebra, Chapter VIII, Theorem 4.12) and part 1. This is a definition of a proposition, not an axiom. -/
+/-- **The converse of Lemma 9.35.19, part 6, as a proposition.** If an element has the form `a₀ + a₁ t₂ + u t₂ ^ p` with `a₀, a₁, u ∈ N₁` and the form `a₀' + a₁' t₁ + u' t₁ ^ p` with `a₀', a₁', u' ∈ B₂`, then it lies in the nine term family with coefficients in `A`. The handbook proves it from the linear disjointness of `N₁` and `B₂` over `A = h(K₀)` (Lang, Algebra, Chapter VIII, Theorem 4.12) and part 1. This is a definition of a proposition, not an axiom. `Singularity.T5RegularDisjoint.nineTermConverse_of_algClosed` proves it when `A` is algebraically closed in `N₁` and each element of `B₂` is separable over `A(t₂)`. -/
 def NineTermConverse (p : ℕ) (A N₁ B₂ : Subfield Ω) (t₁ t₂ : Ω) : Prop :=
   ∀ a₀ ∈ N₁, ∀ a₁ ∈ N₁, ∀ u ∈ N₁, ∀ a₀' ∈ B₂, ∀ a₁' ∈ B₂, ∀ u' ∈ B₂,
     a₀ + a₁ * t₂ + u * t₂ ^ p = a₀' + a₁' * t₁ + u' * t₁ ^ p →
