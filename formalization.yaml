@@ -32141,6 +32141,106 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.62.12, part 1, of the handbook. (N2) holds if and only if (N2-disc) and (N2-cont) hold.'
+    - name: Singularity.T5FirstLevel.IsSepAlgMaximal
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.59 of the handbook. A separable-algebraically maximal intermediate field: each separable element with an immediate simple extension lies in the field.'
+    - name: Singularity.T5FirstLevel.IsAlgMaximal
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.59 of the handbook. An algebraically maximal intermediate field: each algebraic element with an immediate simple extension lies in the field.'
+    - name: Singularity.T5FirstLevel.firstLevel
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.59 of the handbook. The first level E_s = h(k(X, s)).'
+    - name: Singularity.T5FirstLevel.IsFrameIn
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Definition 9.32.1 of the handbook. A frame (B, L, w) of intermediate fields.'
+    - name: Singularity.T5FirstLevel.exists_pow_mem_of_isSepAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.59.2, part 1, of the handbook. Over a separable-algebraically maximal field, an immediate algebraic element is purely inseparable.'
+    - name: Singularity.T5FirstLevel.isAlgMaximal_of_isSepAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, the proof of Theorem 9.59.22, part 2, of the handbook. A separable-algebraically maximal field with no immediate purely inseparable extension of degree p is algebraically maximal.'
+    - name: Singularity.T5FirstLevel.not_mem_class_of_isSepAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Proposition 9.59.17 of the handbook. A class of a defect step over an immediate extension does not meet a separable-algebraically maximal field.'
+    - name: Singularity.T5FirstLevel.DenseImmediateRoot
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.59.2, part 2, for e = 1, of the handbook. An immediate p-th root over a maximal first level is dense. This is a named statement, not an axiom.'
+    - name: Singularity.T5FirstLevel.CompletionRootClosed
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.59.5, part 1, with Lemma 9.59.1, of the handbook. A dense p-th root over the first level lies in the first level. This is a named statement, not an axiom.'
+    - name: Singularity.T5FirstLevel.AMTame
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Question 9.59.25 of the handbook. The hypothesis (AM-tame). This is a named statement, not an axiom.'
+    - name: Singularity.T5FirstLevel.DegP
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Question 9.59.26 of the handbook. The hypothesis (DEG-p). This is a named statement, not an axiom.'
+    - name: Singularity.T5FirstLevel.TamePRoot
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.59.19 of the handbook, at a first level. This is a named statement, not an axiom.'
+    - name: Singularity.T5FirstLevel.TameTower
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.59.22, part 1, of the handbook. The tame reduction to a tower of defect steps. This is a named statement, not an axiom.'
+    - name: Singularity.T5FirstLevel.FrameStep
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Proposition 9.59.20, parts 2 and 3, of the handbook. This is a named statement, not an axiom.'
+    - name: Singularity.T5FirstLevel.TameDescent
+      kind: statement
+      status: known
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, the descent in the proof of Theorem 9.59.22, part 2, of the handbook. It rests on Theorem 2.6.8 ([ER2]), Lemma 4.5.4 and Proposition 9.59.14. This is a named statement, not an axiom.'
+    - name: Singularity.T5FirstLevel.FiniteFirstDistance
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.59.4, part 2, of the handbook. This is a named statement, not an axiom.'
+    - name: Singularity.T5FirstLevel.GoodPairOfSecondGenerator
+      kind: statement
+      status: known
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Proposition 9.59.6, part 3, of the handbook. It rests on Kaplansky [Kap42, Theorem 3]. This is a named statement, not an axiom.'
+    - name: Singularity.T5FirstLevel.FirstCoordinateTauTwo
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Question 9.59.28 for tau = 2 of the handbook. This is a named statement, not an axiom.'
+    - name: Singularity.T5FirstLevel.isAlgMaximal_firstLevel_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.59.5, part 2, of the handbook. With (FD), condition (i) is algebraic maximality of the first level.'
+    - name: Singularity.T5FirstLevel.mem_firstLevel_of_isImmediateOver
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.59.5, part 3, of the handbook. The first level is relatively algebraically closed in each immediate extension.'
+    - name: Singularity.T5FirstLevel.not_exists_henselianGoodPair_of_isClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Proposition 9.59.9 of the handbook. On (O), no henselian good pair has its first coordinate in F.'
+    - name: Singularity.T5FirstLevel.hasSecondGenerator_of_amTame_of_degP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.59.22, part 2, of the handbook. Under (AM-tame) and (DEG-p), condition (ii) holds.'
+    - name: Singularity.T5FirstLevel.not_hasSecondGenerator_of_isClassOTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.59.23, part 1, of the handbook. On (O2), condition (i) excludes condition (ii).'
+    - name: Singularity.T5FirstLevel.not_amTame_and_degP_of_isClassOTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.59.23, part 2, of the handbook. On (O2), (AM-tame) or (DEG-p) fails.'
+    - name: Singularity.T5FirstLevel.classOTwoEmpty_of_amTame_of_degP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.59.23, part 4, of the handbook. With a first coordinate, (AM-tame) and (DEG-p), (O2) is empty.'
     - name: Singularity.T8ProjectiveModels.normalizationChart_mono
       kind: theorem
       status: proved
