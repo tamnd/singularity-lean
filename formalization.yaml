@@ -28873,6 +28873,98 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Theorem 9.35.21 in Setting H for coefficients in h(K_0). Lemma 3.57.1, part 1, puts h(K_0) inside the closure of K_0. Theorem 9.35.17 (attained case), Theorem 9.35.18 and Lemma 9.35.19, part 6, are not formalized.'
+    - name: Singularity.T5SettingHAttained.IsAPT
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. The algebraic point test: for each r algebraic over B, some a in A has nu(s - r) < nu(s - a). For A = B this is a t-element over B.'
+    - name: Singularity.T5SettingHAttained.isAPT_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.28.39, part 1: if s passes the test over N >= A relative to A, then s is a t-element over A.'
+    - name: Singularity.T5SettingHAttained.isAPT_of_isFrame
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. A frame (N, L, s) with dist(s, A) = lambda (the condition (H)) gives the algebraic point test over N relative to A.'
+    - name: Singularity.T5SettingHAttained.isAPT_closure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.28.39, part 2: if s_1 in N is a t-element over A <= N and s_2 passes the test over N relative to A, then s_1 passes the test over A(s_2) relative to A.'
+    - name: Singularity.T5SettingHAttained.isLUB_valSet_iff_of_independent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.28.39, part 2, the distance: for B >= A algebraic over A(s_2), dist(s_1, B) = dist(s_1, A).'
+    - name: Singularity.T5SettingHAttained.isLUB_hK0_of_independent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.28.39, part 2, in Setting H: dist(t_1, h(K_0)) = lambda_1. This is the hypothesis hlam of T5SettingH.nsmul_dist_eq_hK0 and T5SettingH.not_double_unattained_hK0.'
+    - name: Singularity.T5SettingHAttained.nsmul_dist_eq_independent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Theorem 9.35.20 in Setting H without the hypothesis hlam.'
+    - name: Singularity.T5SettingHAttained.not_double_unattained_independent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Theorem 9.35.21 in Setting H without the hypotheses hlam_1 and hlam_2.'
+    - name: Singularity.T5SettingHAttained.exists_val_of_attained
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.6, the value: in an attained obstruction with (Sm), the class [g] contains an element of value p(delta + nu(W)) < 0.'
+    - name: Singularity.T5SettingHAttained.not_isNsmulValue_of_attained
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.6: the value p(delta + nu(W)) is not in p Gamma, from Theorem 9.35.3, part 0.'
+    - name: Singularity.T5SettingHAttained.ramified_of_attained
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.6: an attained obstruction with (Sm) makes [g] ramified.'
+    - name: Singularity.T5SettingHAttained.exists_dominant_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Theorem 9.35.4, case (i), for each sign of chi: [g] contains F_b(W) with M(F_b) = {1} and mu(F_b) = xi.'
+    - name: Singularity.T5SettingHAttained.dominant_or_meets
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. The case split of Theorem 9.35.18 in one frame: if the frame is not obstructed and lambda is a value of B, then [g] contains F_b(W) with M(F_b) = {1}, or [g] meets B. Case (iii) is empty by Lemma 9.35.5, part 1.'
+    - name: Singularity.T5SettingHAttained.exists_val_eq_of_le_H
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Each value of a field L <= H is a value of each field B >= K_0.'
+    - name: Singularity.T5SettingHAttained.not_double_obstruction_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Theorem 9.35.17 for the nine term family in Setting H: for a defect class with (Sm) in both frames, the two frames are not both obstructed, attained or not.'
+    - name: Singularity.T5SettingHAttained.meetsOrDominant_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Theorem 9.35.18 for the nine term family in Setting H, the frame part: in one of the two frames, [g] contains F(W) with M(F) = {1} or meets the base. The t-coordinate (Lemma 9.26.10, part 2) and Theorem 9.28.27 are not formalized.'
+    - name: Singularity.T5SettingHAttained.HK0AlgMaximal
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Each y in H algebraic over K_0 lies in h(K_0), from (M1) of Section 3.55. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5SettingHAttained.InterAlgOverK0
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Each element of N_1 inf B_2 is algebraic over K_0, from the transcendence degree of K_0(t_1, t_2). This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5SettingHAttained.inf_eq_hK0
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 1: N_1 inf B_2 = h(K_0), from HK0AlgMaximal and InterAlgOverK0.'
+    - name: Singularity.T5SettingHAttained.nineTerm_forms
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 6, the easy direction: a nine term element has both forms of degree at most p.'
+    - name: Singularity.T5SettingHAttained.nineTerm_injective
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 6: the coefficients of a nine term element are unique.'
+    - name: Singularity.T5SettingHAttained.NineTermConverse
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. The converse of Lemma 9.35.19, part 6: an element with both forms is a nine term element. The handbook proves it from the linear disjointness of N_1 and B_2 over h(K_0) (Lang, Algebra, VIII.4.12). This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5SettingHAttained.bothForms_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 6, from NineTermConverse.'
     - name: Singularity.T5TestTwoExponents.lam
       kind: definition
       status: proved
