@@ -18,7 +18,7 @@ The coordinates of `A^4_k` are `x, y, w, z`, that is `X 0, X 1, X 2, X 3` in `Mv
 * `affineFourStructureMap k`: the structure morphism `A^4_k ⟶ Spec k`.
 * `caseSPoly k`: the polynomial `g_0 = (w^2 - y^3)^2 + w^5` in `k[y, w]`, with `y = X 0` and `w = X 1`.
 * `WeakPrincipalizationTestCaseProduct k p`: Item 5 of the note, Corollary 12.16.43, part 1, over an algebraically closed field. Statement only.
-* `WeakPrincipalizationCaseS k p a b`: Item 6 of the note, Example 12.16.44, part 2, the kernel K1 for case (S). Statement only.
+* `WeakPrincipalizationCaseS k p a b`: Item 6 of the note, Example 12.16.44, part 1, the kernel K1 for case (S). Statement only.
 * `weakPrincipalizationCaseS_of_testCaseProduct`: in characteristic `p ≥ 7`, Item 5 gives Item 6 for all `a, b ≥ 1`. The proof uses the critical points of `g_0` (`T8KernelOneCrit.g0_crit_y_eq_zero` and `T8KernelOneCrit.pderiv_g0`).
 
 ## The choices
@@ -71,7 +71,7 @@ def WeakPrincipalizationTestCaseProduct (k : Type u) [Field k] [IsAlgClosed k] (
         (Ideal.span {X 3 ^ p + rename ![(1 : Fin 4), 2] g0, X 0 ^ a * X 1 ^ b})) σ ∧
       IsQuasiProjectiveOver k W (σ ≫ affineFourStructureMap k)
 
-/-- **Item 6 of the note: the kernel K1 for case (S) (Example 12.16.44, part 2), statement only.** Let `k` be an algebraically closed field of characteristic `p`, and let `a, b ≥ 1`. Let `F = z^p + (w^2 - y^3)^2 + w^5` and `I = (F, x^a y^b)` on `A^4_k` with the coordinates `x, y, w, z`. Then `I` has a weak principalization `σ : W ⟶ A^4_k` (`IsWeakPrincipalization`) with `W` quasi-projective over `k`.
+/-- **Item 6 of the note: the kernel K1 for case (S) (Example 12.16.44, part 1), statement only.** Let `k` be an algebraically closed field of characteristic `p`, and let `a, b ≥ 1`. Let `F = z^p + (w^2 - y^3)^2 + w^5` and `I = (F, x^a y^b)` on `A^4_k` with the coordinates `x, y, w, z`. Then `I` has a weak principalization `σ : W ⟶ A^4_k` (`IsWeakPrincipalization`) with `W` quasi-projective over `k`.
 
 For `p ≥ 7` this follows from `WeakPrincipalizationTestCaseProduct k p` (`weakPrincipalizationCaseS_of_testCaseProduct`). The handbook proves it with Theorem 12.16.40, given the theorem of Cossart, Jannsen and Saito [CJS20, Theorem 0.3]. The library does not prove it. -/
 def WeakPrincipalizationCaseS (k : Type u) [Field k] [IsAlgClosed k] (p a b : ℕ)
@@ -86,7 +86,7 @@ theorem rename_caseSPoly :
     rename ![(1 : Fin 4), 2] (caseSPoly k) = (X 2 ^ 2 - X 1 ^ 3) ^ 2 + X 2 ^ 5 := by
   simp [caseSPoly, rename_X]
 
-/-- **Example 12.16.44, part 1, in the form of Item 1 of the note.** Let `k` be a field of characteristic `p ≥ 7`. Each common zero `(y, w)` in `k^2` of the two partial derivatives of `g_0 = (w^2 - y^3)^2 + w^5` has `y = 0`. -/
+/-- **Example 12.16.30, part 1, in the form of Item 1 of the note.** Let `k` be a field of characteristic `p ≥ 7`. Each common zero `(y, w)` in `k^2` of the two partial derivatives of `g_0 = (w^2 - y^3)^2 + w^5` has `y = 0`. -/
 theorem caseSPoly_crit_y_eq_zero (p : ℕ) [Fact p.Prime] [CharP k p] (hp : 7 ≤ p) (y w : k)
     (h0 : eval ![y, w] (pderiv 0 (caseSPoly k)) = 0)
     (h1 : eval ![y, w] (pderiv 1 (caseSPoly k)) = 0) : y = 0 := by
