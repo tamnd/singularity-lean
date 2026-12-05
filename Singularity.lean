@@ -767,6 +767,7 @@ import Singularity.Valuation.T5AlgMaxSplit
 import Singularity.Valuation.T5NoImmediateSqrt
 import Singularity.Valuation.T5ArtinSchreierStep
 import Singularity.Valuation.T5QuadraticReduction
+import Singularity.Valuation.T5SettingHAttained
 import Singularity.Valuation.T5TameSecondLevel
 import Singularity.Valuation.T5Termination
 import Singularity.Valuation.T5SettingSMain
