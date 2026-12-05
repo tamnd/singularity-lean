@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove more of the derivation of the step and the leading line for case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7LeadingLine.lean` (Volume 9, Section 11.38). `Singularity.T7LeadingLine.eq_sum_taylorProj` and `Singularity.T7LeadingLine.eq_taylorCoeff` are Proposition 11.38.3, part 1. `Singularity.T7LeadingLine.isUnit_of_isStepCoeff` and `Singularity.T7LeadingLine.step_of_apply_ne_zero` are Lemma 11.38.2, parts 1 and 3. `Singularity.T7LeadingLine.exists_leadingLine` gives the leading line of Definition 11.38.7, and `Singularity.T7LeadingLine.memPthAdjoin_sum_filter` is the first claim of Theorem 11.38.8, part 3.
+
 ## 0.10.13 - 2026-12-06
 
 This release adds the Stage β algebra of case (R) of the kernel K1 for Target T8 (handbook Section 12.25): the factorization of F in the second toric structure for every p ≥ 6, the non-degeneracy identity on the degenerate face, and the facts that 6 and 12 are units in characteristic p ≥ 5. It also adds the T5 modules on exchange forms, kind one and the Krasner class.
