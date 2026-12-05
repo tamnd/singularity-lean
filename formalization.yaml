@@ -28491,8 +28491,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Theorem 9.35.15, part 2, with gamma_1 = gamma_2 = 0: the two obstructions do not hold together. This is the step of the proofs of Theorems 9.35.17 and 9.35.21 after the parity count.'
     - name: Singularity.T5FrameClassification.ParitySplit
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. The support split of Lemma 9.35.16: nu(w + o - c^p) = min(nu(w - c^p), nu(o)) for each c in N. In the Hahn field H of Section 3.60 it holds for the even part w and the odd part o of an element, because c^p has its support in p Gamma. This is not derived here from Setting H. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. The support split of Lemma 9.35.16: nu(w + o - c^p) = min(nu(w - c^p), nu(o)) for each c in N. In the Hahn field H of Section 3.60 it holds for the even part w and the odd part o of an element, because c^p has its support in p Gamma. This is a definition of a proposition, not an axiom. In Setting H it is proved by T5SettingH.paritySplit.'
     - name: Singularity.T5FrameClassification.nsmul_dist_eq_min
       kind: theorem
       status: proved
@@ -28507,8 +28507,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Lemma 9.35.16, the unattained case: dist(w, N^p) <= nu(o), it is not attained, and p dist(eta, N) = dist(w, N^p).'
     - name: Singularity.T5FrameClassification.OddWeightLowerBound
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. The lower bound of Theorem 9.35.20: kappa <= p delta for a finite distance delta = dist(eta, N) that is not attained. The handbook proves it in Setting H with kappa = nu(a) + lambda_1 from Lemma 9.35.19, which is not in Lean. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. The lower bound of Theorem 9.35.20: kappa <= p delta for a finite distance delta = dist(eta, N) that is not attained. The handbook proves it in Setting H with kappa = nu(a) + lambda_1 from Lemma 9.35.19. This is a definition of a proposition, not an axiom. In Setting H it is proved by T5SettingH.oddWeightLowerBound_settingH, with lambda_1 = dist(t_1, C) as a hypothesis.'
     - name: Singularity.T5FrameClassification.oddWeightLowerBound_of_parity
       kind: theorem
       status: proved
@@ -28553,6 +28553,82 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook. Lemma 9.35.30, part 3: F(t_2) = (sum_j G_j(t_2) theta^j)^p, F^[1](t_2) = C (V''_G)^p and F^[p](t_2) = (beta V''_G + U_G)^p.'
+    - name: Singularity.T5SettingH.SettingH
+      kind: structure
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Setting H of Section 3.60: an embedding emb of the Hahn field HahnSeries R k into Omega with nu(emb y) = orderTop y. H, K_0 and h(K_0) are the images of HD k Gamma, KD k Gamma and the henselization of KD k Gamma.'
+    - name: Singularity.T5SettingH.coeff_pow_char
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. The Frobenius map on Hahn series: in characteristic p, the coefficient of x^p at g is the p-th power of the coefficient of x at g / p.'
+    - name: Singularity.T5SettingH.support_pow_char_subset
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. If the support of x lies in Gamma, then the support of x^p lies in p Gamma.'
+    - name: Singularity.T5SettingH.evenPart_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 5: (c t^p)_ev = c_ev t^p for t with its support in Gamma.'
+    - name: Singularity.T5SettingH.paritySplit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. The support split of Lemma 9.35.16 in Setting H: for each subfield N <= H and each u, ParitySplit holds for the even part and the odd part of u. This closes the named proposition ParitySplit in Setting H.'
+    - name: Singularity.T5SettingH.hK0_le_H
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 1, in part: h(K_0) <= H, from Lemma 3.57.1, part 1 (the open hypothesis HenselizationInClosure).'
+    - name: Singularity.T5SettingH.not_attained_of_isLUB
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 2: for K_0 <= N <= H and w with its support in p Gamma, a finite D_N(w) is not attained.'
+    - name: Singularity.T5SettingH.exists_le_orderTop_sub_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 2: if w has its support in p Gamma and finitely many exponents below r, then some c in K_0 has nu(w - c^p) >= r. So D_{K_0}(w) >= acc(w).'
+    - name: Singularity.T5SettingH.le_val_add_sub_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 2, the last claim: D_N(w_1 + w_2) >= min(D_N(w_1), D_N(w_2)), in the form of the approximations.'
+    - name: Singularity.T5SettingH.nsmul_dist_eq_min_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 3, the value: for N <= H and eta^p = u, p dist(eta, N) = min(D_N(u_ev), nu(u_od)).'
+    - name: Singularity.T5SettingH.not_attained_iff_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 3, the attainment: for K_0 <= N <= H, dist(eta, N) is finite and not attained if and only if D_N(u_ev) is finite and at most nu(u_od).'
+    - name: Singularity.T5SettingH.exists_le_orderTop_sub_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 4, the core: for a field C between K_0 and the closure of K_0 and t with its support in Gamma, some c in C has nu(t - c) >= r if and only if the support of t below r is finite.'
+    - name: Singularity.T5SettingH.exists_le_orderTop_evenPart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 5: for c in the closure of K_0, D_{K_0}(c_ev) is infinite.'
+    - name: Singularity.T5SettingH.oddWeightLowerBound_of_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Under the support split, if each r < kappa has some c in N with nu(w - c^p) >= r, then OddWeightLowerBound holds.'
+    - name: Singularity.T5SettingH.oddWeightLowerBound_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. The lower bound of Theorem 9.35.20 in Setting H: for K_0 <= N <= H, t in N, h, a, e in a field C inside the closure of K_0 and lambda = dist(t, C), OddWeightLowerBound holds with kappa = nu(a) + lambda for eta^p = h + a t + e t^p. This closes the named proposition OddWeightLowerBound in Setting H.'
+    - name: Singularity.T5SettingH.nsmul_dist_eq_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Theorem 9.35.20 in Setting H without the lower bound as input: if delta_2 = dist(eta, N_1) is finite and not attained, then a is not 0, p delta_2 = nu(a) + lambda_1 and dist(eta, N_2) = delta_2. The equality lambda_1 = dist(t_1, C) (Lemma 9.28.39, part 2) is a hypothesis.'
+    - name: Singularity.T5SettingH.nsmul_dist_eq_hK0
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Theorem 9.35.20 in Setting H for coefficients in h(K_0), with Lemma 3.57.1, part 1 (HenselizationInClosure), as a hypothesis.'
+    - name: Singularity.T5SettingH.not_double_unattained_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Theorem 9.35.21 in Setting H without the lower bounds as input: two unattained distances do not give a double obstruction. The equalities lambda_i = dist(t_i, C) are hypotheses.'
+    - name: Singularity.T5SettingH.not_double_unattained_hK0
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Theorem 9.35.21 in Setting H for coefficients in h(K_0), with Lemma 3.57.1, part 1 (HenselizationInClosure), as a hypothesis. Theorem 9.35.17 (attained case), Theorem 9.35.18 and Lemma 9.35.19, part 6, are not formalized.'
     - name: Singularity.T5TestTwoExponents.lam
       kind: definition
       status: proved
