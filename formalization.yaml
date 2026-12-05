@@ -26401,6 +26401,146 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, Volume 9, Section 14.12 of the handbook. Theorem 14.12.8, part 1, (b) if and only if (c): for a subring R'''' with beta in R'''' and beta not in F, E_beta(R'''') is in R'''' if and only if each element of R'''' is a sum of c_j beta^j for j < p with c_j in R'''' and in F. Regularity and the model are not used. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.decField
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Definition 14.13.2: the decomposition field k_dec, the elements c of k2 with an a in F and in O such that c - a lies in the maximal ideal of O. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.valuation_lt_one_iff_inv
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. An element x is in the maximal ideal of a valuation ring O if and only if x is in O and x = 0 or the inverse of x is not in O. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.valuation_lt_one_map
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. An automorphism sigma with sigma(O) = O maps the maximal ideal of O into itself. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.eq_zero_of_valuation_lt_one
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. A subfield k2 inside O meets the maximal ideal of O only in 0. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.valuation_eq_one_of_mem
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. A nonzero element of a subfield k2 inside O has the value 1. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.mem_decField
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Definition 14.13.2: the membership condition of the decomposition field. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.decField_le
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Definition 14.13.2: k_dec lies in k2. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.inf_le_decField
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Definition 14.13.2: the intersection of F and k2 lies in k_dec. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.fix_of_mem_decField
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Proposition 14.13.3, step 1 of the proof: an automorphism that fixes F, maps k2 into k2 and satisfies sigma(O) = O fixes each element of k_dec. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.ResidueInBase
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.4, condition (C) at one element c: c s - b is in x2 for some b, s in the intersection of A2 and F with s not in x2. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.fix_of_residueInBase
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.4, part 4, main step: an automorphism that fixes F and maps k2, A2 and x2 into themselves fixes each c in k2 with condition (C). This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.mem_decomposition_of_center_stable
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.4, part 4: under (C), an automorphism that maps x2 into x2 is in the decomposition group. The inclusion of Gal(k2/k_dec) in the decomposition group (Proposition 14.13.3, part 1) is a hypothesis. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.center_ne_of_not_mem_decomposition
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.4, part 4: under (C), an automorphism outside the decomposition group does not map x2 into x2. Proposition 14.13.3, part 1, is a hypothesis. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.galAct
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.5.15 for ideals: the action of sigma in Gal(K/k) on A tensor K through the second factor. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.galAct_tmul
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.5.15 for ideals: galAct sigma maps a tensor x to a tensor sigma(x). This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.sum_galAct_tmul
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.5.15 for ideals: the sum of the conjugates of (1 tensor c)(a tensor x) is (Tr(c x) a) tensor 1. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.exists_sum_galAct_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.5.15 for ideals: the sum of the conjugates of (1 tensor c) w is in the image of A. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.sum_dualBasis_galAct
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.5.15 for ideals: each w is a combination of the sums of the conjugates of (1 tensor b_i) w, with the trace dual basis. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.ideal_eq_map_comap
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.5.15 for ideals (the lemma of Speiser): an ideal of A tensor K that is stable under Gal(K/k) is the extension of its intersection with A. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.centerLocalization
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5: the fractions a/s with a, s in C and v(s) = 1. If C lies in the valuation ring, this is the local ring of C at the center of v. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.mem_centerLocalization
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5: the membership condition of centerLocalization. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.le_centerLocalization
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5: C lies in its local ring at the center. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.centerLocalization_mono
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5: the local ring at the center is monotone in C. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.centerLocalization_eq_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5, part 2: if C1 is in C2 and C2 is in the local ring of C1 at the center, then the two local rings at the center are equal. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.chart
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5: the chart R[I/f], the subring of K that R and the g/f with g in I generate. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.IsMinimal
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5: f is v-minimal in I, that is, f is in I and v(g) <= v(f) for each g in I. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.le_chart
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5: R lies in the chart R[I/f]. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.div_mem_chart
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5: g/f lies in the chart R[I/f] for g in I. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.exists_isMinimal
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5, part 1, first claim: a nonzero finitely generated ideal of a subring of the valuation ring has a nonzero v-minimal element. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.chart_le_integer
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5, part 1, second claim: the chart at a nonzero v-minimal element lies in the valuation ring. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.isMinimal_mul
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5, part 4: the product of v-minimal elements of I and J is v-minimal in I J. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.isMinimal_prod
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5, part 4: the product of v-minimal elements is v-minimal in the product of the ideals. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.chart_mul
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5, part 4: the chart of I J at f g is the ring that the charts of I at f and of J at g generate. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.chart_top_one
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5: the chart of the unit ideal at 1 is R. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0GaloisDescent.chart_prod
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.13 of the handbook. Lemma 14.13.5, part 4: the chart of a finite product of ideals at the product of nonzero elements is the ring that R and the charts generate. This is an elementary step. It does not prove kernel G, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T9Assembly.TaylorBound
       kind: statement
       status: proved
