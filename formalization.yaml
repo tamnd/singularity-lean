@@ -30709,6 +30709,82 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Proposition H8.4, part 3. HR4 holds if and only if it holds on cell 4.'
+    - name: Singularity.T5CellThree.transcendental_map
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. If a is transcendental over E in F, then the image of a is transcendental over the image of E in Omega.'
+    - name: Singularity.T5CellThree.isImmediateOver_map
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. Let W meet F in V. If L is immediate over K, then the image of L is immediate over the image of K.'
+    - name: Singularity.T5CellThree.isExchangePair_of_isGeneratingGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. Lemma L1, Volume 9, Corollary 3.59.11 of the handbook. A good pair (u, v) that generates F gives the exchange pair (u, image of v). The last condition is empty because the image of v is in the image of F.'
+    - name: Singularity.T5CellThree.exists_valuation_aeval_eq_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. Let t be a limit of a pseudo Cauchy sequence in E of transcendental type, let E be dense in H, and let t be transcendental over H. For each nonzero g over H, the value of g at c n is eventually the value of g at t.'
+    - name: Singularity.T5CellThree.isTranscendentalPseudoLimit_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. Volume 9, Lemma 3.58.5 of the handbook, for an extension H that is not algebraic. The sequence is of transcendental type over a dense extension H over which t is transcendental.'
+    - name: Singularity.T5CellThree.hasTranscendentalApproximationType_of_not_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. Proposition A3.1. In the data of Part T5-R, if the distance of t1 from k(x) is infinite, then the approximation type of t2 over k(x, t1) is transcendental.'
+    - name: Singularity.T5CellThree.not_isAlgebraicApproximationType_of_not_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. Proposition A3.1. If the distance of t1 from k(x) is infinite, then the approximation type of t2 over k(x, t1) is not algebraic.'
+    - name: Singularity.T5CellThree.hasFiniteDistance_of_isAlgebraicApproximationType
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. Proposition A3.1. Cell 1 has no data of algebraic type: the algebraic type of t2 gives a finite distance of t1 from k(x).'
+    - name: Singularity.T5CellThree.hasPropertyM_of_isGeneratingGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. Volume 9, Corollary 3.59.11 and Theorem 9.5.10 of the handbook. In the data of Part T5-R, a good pair that generates F gives the property M of F, with no hypothesis.'
+    - name: Singularity.T5CellThree.PropertyMSecondLevelAlgebraicCellThree
+      kind: statement
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. Cell 3 of the case of algebraic type of Part T5-R. This is a definition of a proposition, not an axiom. It is proved by propertyMSecondLevelAlgebraicCellThree_holds.'
+    - name: Singularity.T5CellThree.propertyMSecondLevelAlgebraicCellThree_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. Cell 3 of the case of algebraic type holds for each p, with no hypothesis.'
+    - name: Singularity.T5CellThree.PropertyMSecondLevelAlgebraicCellFour
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. Cell 4 of the case of algebraic type of Part T5-R (Volume 9, Theorem 9.5.10 of the handbook): no good pair generates F. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5CellThree.propertyMSecondLevelAlgebraic_iff_cellFour
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. PropertyMSecondLevelAlgebraic p holds if and only if it holds on cell 4. Cell 1 is empty by Proposition A3.1, and cell 3 holds by Lemma L1.'
+    - name: Singularity.T5CellThree.IsDescentDatum
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. A datum of Theorem 9.4.6 of Volume 9 of the handbook: a subfield B of F and an element eta of the henselization with F in h(B(eta)), a finite distance of eta from the algebraic closure of B, and the property M of B(eta).'
+    - name: Singularity.T5CellThree.WeakSecondLevelExchange
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. WSLE: in the data of Part T5-R with a finite distance of t1 and t2 of algebraic type, the closure form (C) of Target T4 holds or there is a datum of Theorem 9.4.6. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5CellThree.isCompleteOverFirstLevelIn_of_dense
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. Volume 9, Lemma 3.57.1 and Corollary 9.4.8 of the handbook. If F is in h(k(x, w)(eta)) and eta is dense over k(x, w), then the closure form (C) of Target T4 holds for the image of w.'
+    - name: Singularity.T5CellThree.baseIn_sup_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. The fields k(x, v0)(u - v0) and k(x, u)(v0) of Omega are equal.'
+    - name: Singularity.T5CellThree.weakSecondLevelExchange_of_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. SLE gives WSLE. This is not a proof of WSLE: SLE is not proved.'
+    - name: Singularity.T5CellThree.propertyMSecondLevelAlgebraic_of_weakSecondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. WSLE gives PropertyMSecondLevelAlgebraic p, with Target T4 in the closure form and Theorem 9.4.6. This is not a proof of the case of algebraic type: WSLE is not proved.'
     - name: Singularity.T8ProjectiveModels.normalizationChart_mono
       kind: theorem
       status: proved

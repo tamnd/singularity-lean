@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5CellThree.lean` for Target T5 (milestone S13, issue #678), box A3, from the research note A3. `T5CellThree.isExchangePair_of_isGeneratingGoodPair` proves Lemma L1: a good pair $(u, v)$ that generates $F$ gives the exchange pair $(u, \iota v)$. With `T5SettingS.hasPropertyM_of_isExchangePair_holds`, `T5CellThree.propertyMSecondLevelAlgebraicCellThree_holds` proves cell 3 of the case of algebraic type with no hypothesis (Corollary 3.59.11 and Theorem 9.5.10 of the handbook). `T5CellThree.hasTranscendentalApproximationType_of_not_hasFiniteDistance` proves Proposition A3.1: if $\lambda_1 = \infty$, then the approximation type of $t_2$ over $k(x, t_1)$ is transcendental, so cell 1 has no data of algebraic type (`T5CellThree.hasFiniteDistance_of_isAlgebraicApproximationType`). `T5CellThree.propertyMSecondLevelAlgebraic_iff_cellFour` proves that `PropertyMSecondLevelAlgebraic p` is equivalent to the open statement `T5CellThree.PropertyMSecondLevelAlgebraicCellFour p`. The open statement `T5CellThree.WeakSecondLevelExchange p` (the closure form (C) of Target T4 or a datum of Theorem 9.4.6) follows from SLE (`weakSecondLevelExchange_of_secondLevelExchange`) and gives the case of algebraic type (`propertyMSecondLevelAlgebraic_of_weakSecondLevelExchange`). Cell 4, WSLE and Target T5 are not proved.
+
 ## 0.10.4 - 2026-12-05
 
 Patch release. The theorem of Auslander and Buchsbaum is proved in Lean (boxes U1 to U9, last steps #1102, #1103 and #1107): `Singularity.Algebra.uniqueFactorizationMonoid_of_isRegularLocalRing` shows that a regular local ring is factorial, and `Singularity.T8RegularLocalUFD.regularLocalUFD` discharges the hypothesis `RegularLocalUFD k K`. So `weakPrincipalizationProjBridge` holds for function fields of dimension 4 with no hypothesis, and `patchFour_of_kernelOneTwo_allFields` gives `PatchFour p` from the kernels K1 and K2 alone. Target T8 is not proved: K1 and K2 are open.
