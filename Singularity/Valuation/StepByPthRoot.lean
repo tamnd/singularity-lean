@@ -19,7 +19,7 @@ import Mathlib.RingTheory.Valuation.Basic
 
 Let `k` be an algebraically closed field of characteristic `p` and let `F` be a field over `k` with a valuation `v`. This file states the step by a `p`-th root (UP) of Volume 9, Section 6.11 of the handbook. It also proves the part of Proposition 6.11.11, part 3, that is pure algebra: the set `S` of the good elements does not change when `s` is replaced by `c ^ p * s + b ^ p` with `c ≠ 0`.
 
-The statement is Target T3 of the milestone HR2 (tamnd/singularity-lean#415) in the form of Problem 6.11.13 of Volume 9 of the handbook. Problem 6.11.13 is (UP) for `m ≥ 3`. It is open for each `m ≥ 3`. For `m ≤ 2` the handbook has (UP) only through quoted theorems: Remark 6.11.14, part 2, gets it from Theorem 3.48.7, Proposition 3.50.7 and Theorem 6.11.10, part 3. This file does not prove (UP) for any `m`. Nothing in this file is a step of a proof of the open problem.
+The statement is Target T3 of the milestone HR2 (tamnd/singularity-lean#415) in the form of Problem 6.11.13 of Volume 9 of the handbook. Problem 6.11.13 is (UP) for `m ≥ 3`. It is open for each `m ≥ 3`. For `m ≤ 2` the handbook has (UP) only through quoted theorems: Remark 6.11.14, part 2, gets it from Theorem 3.48.7, Proposition 3.50.7 and Theorem 6.11.10, part 3. This file does not prove (UP) for any `m`. `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds` proves `StepByPthRootProblem p m` in Lean for each `p` and `m` (#1035), by the route of Section 7.12 of the handbook (Theorem 7.12.7).
 
 The handbook uses the field `F(s^{1/p})` in an algebraic closure of `F`. This file uses its image `F^p(s)` under the Frobenius map `u ↦ u ^ p`. The field `F^p(s)` is a subfield of `F`, so no extension of `F` and no extension of `v` is necessary. The map `u ↦ u ^ p` is an isomorphism of fields from `F(s^{1/p})` onto `F^p(s)`. It takes the valuation of `F(s^{1/p})` to the restriction of `v` with each value raised to the power `p`. Since `k` is perfect, it maps `k` onto `k`. So it takes a rational coordinate system to a rational coordinate system. This isomorphism is not proved in the file (see "What is not proved").
 
@@ -62,7 +62,7 @@ The field `F^p(c ^ p * s + b ^ p)` is in `F^p(s)`, because `c ^ p`, `b ^ p` and 
 
 ## What is not proved
 
-* (UP), that is `StepByPthRootStatement` and `StepByPthRootProblem`, is not proved for any `m`. Problem 6.11.13 is open for each `m ≥ 3`. The cases `m = 1` and `m = 2` hold in the handbook through quoted theorems (Remark 6.11.14, part 2). They are not in Lean.
+* (UP), that is `StepByPthRootStatement` and `StepByPthRootProblem`, is not proved in this file. `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds` proves `StepByPthRootProblem p m` for each `m` (#1035). The cases `m = 1` and `m = 2` also hold in the handbook through quoted theorems (Remark 6.11.14, part 2).
 * The isomorphism `u ↦ u ^ p` from `F(s^{1/p})` onto `F^p(s)` is not proved. So the file does not prove that `IsGoodElement` is the condition of the handbook on `F(s^{1/p})`, and it does not prove that `StepByPthRootStatement` is the statement (UP) of the handbook.
 * The file does not prove that `IsRationalCompleteField` is equivalent to Definition 6.11.7 of the handbook (for example, that sequential completeness is completeness of the uniform space).
 * Parts 1, 2 and 4 to 6 of Proposition 6.11.11 are not proved. Part 3 is proved only in the form of this file, with `F^p(s)` in place of `F(s^{1/p})`.

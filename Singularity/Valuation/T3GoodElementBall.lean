@@ -36,7 +36,7 @@ So for each element `s` of `K \ K^p` the ball of radius `ε` about `s` lies in t
 * Parts 1, 3 and 4 are in `T3StepCriterion`. Lemma 7.4.29, parts 2 to 4, are in `T3StepCriterion` too, without the claim `s ∈ S` of part 2, which needs part 5.
 * The set `S` of the handbook uses the field `K(s^{1/p})`. The repository uses `K^p(s)` (`IsGoodElement`). The two forms agree by `T3StepCriterion.isGoodElement_iff`.
 * Theorem 7.4.27, part 3 (Theorem 6.11.10, part 3), is in `T3GoodElementRamified`. This file does not prove the other parts of Theorem 7.4.27.
-* (UP), Problem 6.11.13, is open for each `m ≥ 3`. Nothing in this file is a step of a proof of the open problem.
+* This file does not prove (UP), Problem 6.11.13. `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds` proves it in Lean for each `m` (#1035).
 
 ## References
 

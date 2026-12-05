@@ -15,11 +15,11 @@ import Singularity.Valuation.T3SplitDiscOfTypeFour
 
 This file is box A4′ of the plan for Target T3 (milestone S11, issue #673). Target T3 is the wild case of corank one. Let `k` be an algebraically closed field of characteristic `p`, let `K/k` be a function field of transcendence degree `r + 1`, and let `V` be a valuation of `K/k` of rank 1 with residue field `k` and rational rank `r`. Let no `r` elements of the value group be independent modulo `p`. Then `K` has the property M for `V`, and `V` has local uniformization. The Lean statements are `Singularity.PropertyMWildCorankOne p r` and `Singularity.LocalUniformizationWildCorankOne p r`. The handbook statement is Volume 9, Problem 6.1.2 with Proposition 3.50.7, and Chapter 7, "The proof of Target T3".
 
-The file puts together the results on main. One named hypothesis is left: the field form of the theorem of Temkin, `TemkinTypeFourSplit p` ([Tem13, Theorem 3.2.3]). It is a definition of a proposition, not an axiom. So Target T3 is not proved here. (UP_m) is proved for each `m` (`Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds`, #1035), and box K1 proves `TemkinTypeFourSplit p → TemkinSplitDiscOver p` (`Singularity.T3SplitDiscOfTypeFour.temkinSplitDiscOver_of_typeFour`, #1038).
+The file puts together the results on main before #1065. Its main results have one named hypothesis: the field form of the theorem of Temkin, `TemkinTypeFourSplit p` ([Tem13, Theorem 3.2.3]). It is a definition of a proposition, not an axiom. `Singularity.T3Main.temkinTypeFourSplit_holds` proves it (Volume 9, Theorem 7.13.36, #1065), and `Singularity.T3Main` proves Target T3 with no named hypothesis. (UP_m) is proved for each `m` (`Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds`, #1035), and box K1 proves `TemkinTypeFourSplit p → TemkinSplitDiscOver p` (`Singularity.T3SplitDiscOfTypeFour.temkinSplitDiscOver_of_typeFour`, #1038).
 
 ## Main results
 
-* `localUniformizationWildCorankOne_of_typeFour` and `propertyMWildCorankOne_of_typeFour`: Target T3 from `TemkinTypeFourSplit p` alone. These are the strongest forms of Target T3 that main gives now.
+* `localUniformizationWildCorankOne_of_typeFour` and `propertyMWildCorankOne_of_typeFour`: Target T3 from `TemkinTypeFourSplit p` alone. `Singularity.T3Main` uses them to prove Target T3 with no named hypothesis (#1065).
 * `localUniformizationWildCorankOne_of_temkinSplitDiscOver` and `propertyMWildCorankOne_of_temkinSplitDiscOver`: Target T3 from `TemkinSplitDiscOver p` alone.
 * `t3Hypotheses_of_typeFour`: the four fields of `T3Hypotheses p r` from `TemkinTypeFourSplit p` alone.
 * `localUniformization_rankOne_of_typeFour` and `propertyM_rankOne_of_typeFour`: Target T2 and Target T3 together for the cell `(r, 1)` and a prime `p`, from `TemkinTypeFourSplit p` alone.
@@ -41,11 +41,11 @@ The file puts together the results on main. One named hypothesis is left: the fi
 | `hrLarge` | Theorem 7.4.27, part 4 (Theorem 6.11.10, part 4), with Theorem 7.4.19 | `T3RankOneDefectless.hrLargeOfStep_of_temkinOver_holds` (#1006, #1013), with `T3SplitDiscOfTypeFour.temkinSplitDiscOver_of_typeFour` (#1038, Theorem 7.4.47) | `TemkinTypeFourSplit p` |
 | `stepByPthRoot` | Problem 6.11.13, (UP_r), Theorem 7.12.7 | `T3StepByPthRootProof.stepByPthRootProblem_holds` (#1035), which joins box D12 (`T3NonFGAssembly.stepByPthRootProblem_holds`) with `T3RankOneDefectless.limitStepFactsRF_holds` | none |
 
-## The named hypotheses that are left
+## The named hypothesis of the main results
 
 | Named hypothesis | Handbook, Volume 9 | Status | Box that removes it |
 | --- | --- | --- | --- |
-| `Singularity.T3QuotedInputs.TemkinTypeFourSplit p` | Theorem 7.13.36 (Theorem C), [Tem13, Theorem 3.2.3], in field form | a quoted theorem of the literature | K2 and K3, through K4 (#1043, `T3TypeFourSplit.temkinTypeFourSplit_of_parts`) |
+| `Singularity.T3QuotedInputs.TemkinTypeFourSplit p` | Theorem 7.13.36 (Theorem C), [Tem13, Theorem 3.2.3], in field form | proved in Lean as `Singularity.T3Main.temkinTypeFourSplit_holds` (#1065) | K2 and K3, through K4 (#1043, `T3TypeFourSplit.temkinTypeFourSplit_of_parts`) |
 
 The former hypotheses are now theorems. `TemkinSplitDiscOver p` (Theorem 7.4.13, [Tem13, Theorem 3.2.6]) follows from `TemkinTypeFourSplit p` by box K1 (#1038). `NonFGStepDownAbsProblem p r` (Theorem 7.12.7, part 1) was the input of (UP_r) for a value group that is not finitely generated, and #1035 proves (UP_m) for each `m` with no named hypothesis. The quoted inputs `LimitStepFacts`, `KnafKuhlmannTrivialBase` and `AbhyankarDefectless` are not hypotheses of the results here: the rank one forms of #1013 prove them where Target T3 uses them.
 
@@ -58,7 +58,7 @@ The former hypotheses are now theorems. `TemkinSplitDiscOver p` (Theorem 7.4.13,
 
 ## The scope
 
-* Target T3 is not proved here. `TemkinTypeFourSplit p` is a quoted theorem of [Tem13]. Box K4 (#1043) proves it from the five named hypotheses of `T3TameClosureDescent.exists_generator` (`hreg`, `hA`, `htame`, `htype` and `hdesc`), and boxes K2 and K3 prove those hypotheses. When they are proved, `T3TypeFourSplit.temkinTypeFourSplit_of_parts` with `localUniformizationWildCorankOne_of_typeFour` gives Target T3 with no named hypothesis.
+* The main results of this file take `TemkinTypeFourSplit p` as a named hypothesis. Box K4 (#1043) proves it from the five named hypotheses of `T3TameClosureDescent.exists_generator` (`hreg`, `hA`, `htame`, `htype` and `hdesc`), and boxes K2 and K3 prove those hypotheses. `Singularity.T3Main.temkinTypeFourSplit_holds` joins these proofs (Volume 9, Theorem 7.13.36, #1065). With `localUniformizationWildCorankOne_of_typeFour` and `propertyMWildCorankOne_of_typeFour`, `Singularity.T3Main` gives Target T3 with no named hypothesis.
 * The Lean proof of (UP_m) follows the route of Section 7.12 of the handbook (Theorem 7.12.7). No outside expert has read that route.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it.
 * `#print axioms` of the main theorems shows only `propext`, `Classical.choice` and `Quot.sound`.
@@ -183,12 +183,12 @@ theorem propertyMWildCorankOne_of_temkinSplitDiscOver {p r : ℕ}
   propertyMWildCorankOne_of_temkinOver_of_stepByPthRoot hT
     (T3StepByPthRootProof.stepByPthRootProblem_holds p r)
 
-/-- **Target T3 for local uniformization** (Volume 9, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook). The field form of the theorem of Temkin `TemkinTypeFourSplit p` (Theorem 7.13.36, [Tem13, Theorem 3.2.3]) gives `Singularity.LocalUniformizationWildCorankOne p r`. This is the only named hypothesis. Box K4 reduces it to the parts of Theorem B, and boxes K2 and K3 prove them. This is not a proof of Target T3: the hypothesis is not proved. -/
+/-- **Target T3 for local uniformization** (Volume 9, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook). The field form of the theorem of Temkin `TemkinTypeFourSplit p` (Theorem 7.13.36, [Tem13, Theorem 3.2.3]) gives `Singularity.LocalUniformizationWildCorankOne p r`. This is the only named hypothesis. Box K4 reduces it to the parts of Theorem B, and boxes K2 and K3 prove them. `Singularity.T3Main.temkinTypeFourSplit_holds` proves it (#1065), so `Singularity.T3Main` gives Target T3 with no named hypothesis. -/
 theorem localUniformizationWildCorankOne_of_typeFour {p r : ℕ}
     (hT : TemkinTypeFourSplit.{u} p) : LocalUniformizationWildCorankOne.{u} p r :=
   localUniformizationWildCorankOne_of_hypotheses (t3Hypotheses_of_typeFour hT)
 
-/-- **Target T3 for the property M** (Volume 9, Problem 6.1.2 and Proposition 3.50.7 of the handbook). The field form of the theorem of Temkin `TemkinTypeFourSplit p` (Theorem 7.13.36, [Tem13, Theorem 3.2.3]) gives `Singularity.PropertyMWildCorankOne p r`. This is the only named hypothesis. Box K4 reduces it to the parts of Theorem B, and boxes K2 and K3 prove them. This is not a proof of Target T3: the hypothesis is not proved. -/
+/-- **Target T3 for the property M** (Volume 9, Problem 6.1.2 and Proposition 3.50.7 of the handbook). The field form of the theorem of Temkin `TemkinTypeFourSplit p` (Theorem 7.13.36, [Tem13, Theorem 3.2.3]) gives `Singularity.PropertyMWildCorankOne p r`. This is the only named hypothesis. Box K4 reduces it to the parts of Theorem B, and boxes K2 and K3 prove them. `Singularity.T3Main.temkinTypeFourSplit_holds` proves it (#1065), so `Singularity.T3Main` gives Target T3 with no named hypothesis. -/
 theorem propertyMWildCorankOne_of_typeFour {p r : ℕ}
     (hT : TemkinTypeFourSplit.{u} p) : PropertyMWildCorankOne.{u} p r :=
   propertyMWildCorankOne_of_hypotheses (t3Hypotheses_of_typeFour hT)

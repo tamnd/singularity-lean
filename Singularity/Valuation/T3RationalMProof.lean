@@ -28,7 +28,7 @@ Let `E = k(x, t)` with `K/E` finite, as in `RationalM`. The data `IsT2Data` give
 
 ## The scope of the result
 
-* The named hypothesis `LimitStepFactsRF` is the quoted input of Lemma 7.5.21: [Nar21, Proposition 3.5], Theorem 7.5.13 ([NN, Section 7]) and the theorem of Kuhlmann [Kuh10, Theorem 1.1] (Theorem 7.5.11). It is not proved here. It does not mention the property M. `Singularity.T3LimitStepRF.limitStepFactsRF_of_defectless` proves it by Lemma 7.5.45, with a defectless henselization (Corollary 5.12.4, part 1) as the only named hypothesis.
+* The named hypothesis `LimitStepFactsRF` is the quoted input of Lemma 7.5.21: [Nar21, Proposition 3.5], Theorem 7.5.13 ([NN, Section 7]) and the theorem of Kuhlmann [Kuh10, Theorem 1.1] (Theorem 7.5.11). It is not proved here. It does not mention the property M. `Singularity.T3LimitStepRF.limitStepFactsRF_of_defectless` proves it by Lemma 7.5.45, with a defectless henselization (Corollary 5.12.4, part 1) as the only named hypothesis. `Singularity.T3RankOneDefectless.limitStepFactsRF_holds` proves it with no named hypothesis (#1013).
 * The proof does not use the premise `p.Prime` of `RationalM`, and it does not use the characteristic of `k`.
 * `#print axioms rationalM_of_limitStepFactsRF` shows only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -52,7 +52,7 @@ universe u
 
 /-! ### The named hypothesis -/
 
-/-- **The quoted input of Lemma 7.5.21 in Setting RF** (Volume 9, Lemma 7.5.21 and Theorems 7.5.11 and 7.5.13 of the handbook, with Definition 7.5.9). Let `k` be algebraically closed, let `V` be a valuation ring of `K` over `k` of rank one with the residue field `k`, let `x_1, ..., x_r ∈ K` be nonzero with values that are linearly independent over `ℤ`, and let `w, x_1, ..., x_r` be algebraically independent over `k`. Then the valuation `f ↦ v(f(w))` of `k(x)[X]` satisfies `Singularity.T3CaseAInfinite.LimitStepFacts`. These are the results [Nar21, Proposition 3.5], [NN, Section 7] and [Kuh10, Theorem 1.1] for the valuations of Setting RF. Status: quoted from the literature. It is not in Lean. -/
+/-- **The quoted input of Lemma 7.5.21 in Setting RF** (Volume 9, Lemma 7.5.21 and Theorems 7.5.11 and 7.5.13 of the handbook, with Definition 7.5.9). Let `k` be algebraically closed, let `V` be a valuation ring of `K` over `k` of rank one with the residue field `k`, let `x_1, ..., x_r ∈ K` be nonzero with values that are linearly independent over `ℤ`, and let `w, x_1, ..., x_r` be algebraically independent over `k`. Then the valuation `f ↦ v(f(w))` of `k(x)[X]` satisfies `Singularity.T3CaseAInfinite.LimitStepFacts`. These are the results [Nar21, Proposition 3.5], [NN, Section 7] and [Kuh10, Theorem 1.1] for the valuations of Setting RF. Status: quoted from the literature in the handbook. It is proved in Lean as `Singularity.T3RankOneDefectless.limitStepFactsRF_holds` (#1013), by Lemma 7.5.45. -/
 def LimitStepFactsRF (r : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [Field K] [Algebra k K] (V : ValuationSubring K)
     [Algebra k V] [IsScalarTower k V K], ringKrullDim V = 1 →

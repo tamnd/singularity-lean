@@ -39,7 +39,7 @@ The proof follows the proof of Proposition 6.12.1, part 2, in the handbook, but 
 ## The scope
 
 * The statement `Singularity.StepByPthRootProblemFinite p m` adds one hypothesis to `Singularity.StepByPthRootProblem p m`: the value group of `v` is finitely generated. The handbook writes this case as `Γ ≅ ℤ ^ m`, or `dim Γ/pΓ = m`.
-* (UP_m) for a value group that is not finitely generated is open for `m ≥ 3`. This file does not prove it, and Target T3 is not proved here.
+* This file does not prove (UP_m) for a value group that is not finitely generated. `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds` proves (UP_m) for each `m` (#1035), and `Singularity.T3Main` proves Target T3 (#1065).
 * The file does not prove Theorem 7.4.9 (Theorem 6.11.8). Step 3 only needs the density of `k(x, w)` in `K`.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it.
 

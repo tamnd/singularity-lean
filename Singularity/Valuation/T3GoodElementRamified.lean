@@ -39,7 +39,7 @@ Theorem 7.4.27, part 3, has the same proof without steps 3 and 4: the hypothesis
 * Proposition 7.4.28, part 5, uses the named hypothesis `Singularity.T3Assembly.RationalM` (Theorem 3.47.2, part 3, in case (a), which is Theorem 7.5.30). The handbook proof uses it through Proposition 3.50.7 and Lemma 3.50.10. It is a result of the project with cited input, and it is not in Lean. The status line of Proposition 7.4.28 in the handbook says that part 5 depends on it.
 * Theorem 7.4.27, part 3, is stated with the hypothesis that HR holds for each field of the Setting with `d = m + 1`, that is, with `IsAnalyticCompletion p m V`. The handbook asks HR for each field of the Setting. The proof uses it only for fields with `d = m + 1`.
 * Theorem 7.4.27, part 1, uses the statement (UP-rat_m), which is not in Lean. Parts 2 and 4 are boxes B7b and B7c of #673, and they are not in this file.
-* (UP_m) is open for `m ≥ 3`. This file does not prove it, and Target T3 is not proved here.
+* This file does not prove (UP_m). `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds` proves it for each `m` (#1035), and `Singularity.T3Main` proves Target T3 (#1065).
 
 ## References
 

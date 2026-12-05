@@ -38,7 +38,7 @@ The field `K_0 = k(ζ)` is purely transcendental over `k`, so `ζ` is a `p`-basi
 
 ## The scope
 
-* The one named hypothesis is `Singularity.T3RationalMProof.LimitStepFactsRF m`, the quoted input of Lemma 7.5.21 in Setting RF (a form of `Singularity.T3CaseAInfinite.LimitStepFacts`). `#print axioms` of the main results shows only `propext`, `Classical.choice` and `Quot.sound`.
+* The one named hypothesis is `Singularity.T3RationalMProof.LimitStepFactsRF m`, the input of Lemma 7.5.21 in Setting RF (a form of `Singularity.T3CaseAInfinite.LimitStepFacts`). `Singularity.T3RankOneDefectless.limitStepFactsRF_holds` proves it (#1013). `#print axioms` of the main results shows only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## References
 

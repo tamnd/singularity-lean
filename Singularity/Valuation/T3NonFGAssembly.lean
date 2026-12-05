@@ -10,7 +10,7 @@ import Singularity.Valuation.T3StepFunctionField
 /-!
 # (UP_m) when the value group is not finitely generated
 
-This file is part of the Lean work on Target T3 (milestone S11, issue #673). It is the last step of box D12 of the plan for (UP_m) when the value group is not finitely generated. It proves Part I of Theorem A11.1 of the note A11 (`Singularity.NonFGStepDownAbsProblem`) with the one named hypothesis `Singularity.T3RationalMProof.LimitStepFactsRF`, the quoted input of Lemma 7.5.21 in Setting RF. With the finitely generated case (Proposition 6.12.1, part 2, `Singularity.T3StepFiniteGeneration.stepByPthRootStatement_of_finite`) this gives (UP_m), the statement `Singularity.StepByPthRootProblem p m`, for each `m`.
+This file is part of the Lean work on Target T3 (milestone S11, issue #673). It is the last step of box D12 of the plan for (UP_m) when the value group is not finitely generated. It proves Part I of Theorem A11.1 of the note A11 (`Singularity.NonFGStepDownAbsProblem`) with the one named hypothesis `Singularity.T3RationalMProof.LimitStepFactsRF`, the input of Lemma 7.5.21 in Setting RF. `Singularity.T3RankOneDefectless.limitStepFactsRF_holds` proves it (#1013). With the finitely generated case (Proposition 6.12.1, part 2, `Singularity.T3StepFiniteGeneration.stepByPthRootStatement_of_finite`) this gives (UP_m), the statement `Singularity.StepByPthRootProblem p m`, for each `m`.
 
 ## Main results
 
@@ -33,7 +33,7 @@ Let `G` be a rational complete field of rational rank `m` in the analytic regime
 
 ## The scope
 
-* The one named hypothesis is `LimitStepFactsRF`, the named hypothesis of Lemma 7.5.21 (Lemma 3.46.13 of Chapter 3) in Setting RF, which issue #673 allows. `T3LimitStepRF.limitStepFactsRF_of_defectless` proves it from the quoted input `AbhyankarDefectless`. `#print axioms` of the main results shows only `propext`, `Classical.choice` and `Quot.sound`.
+* The one named hypothesis is `LimitStepFactsRF`, the named hypothesis of Lemma 7.5.21 (Lemma 3.46.13 of Chapter 3) in Setting RF, which issue #673 allows. `T3LimitStepRF.limitStepFactsRF_of_defectless` proves it from the quoted input `AbhyankarDefectless`, and `T3RankOneDefectless.limitStepFactsRF_holds` proves it with no named hypothesis (#1013). `#print axioms` of the main results shows only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## References
 
