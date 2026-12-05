@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.10 - 2026-12-05
+
 ### Added
 
 - Add `Singularity/Valuation/T0TestValuations.lean` for Target T0 (milestone S17, issue #702). It proves elementary results of Volume 9, Section 14.14 of the handbook, the test valuations of kernel K3. `T0TestValuations.IsStepWithFullGroup` is Definition 14.14.3, and `exists_valuation_sub_lt` proves Lemma 14.14.6. `xor_hasTranscendental_isAlgebraic`, `isOneStepOverDimThree_of_hasTranscendentalApproximationType`, `not_isStepOverSubfield_of_isAlgebraic` and `not_isAlgebraicallyMaximalIn_henselization` prove Theorem 14.14.7, except the claim on the pseudo Cauchy sequences of case 2. `isOneStepOverDimThree_iff` proves Corollary 14.14.8, part 1, and `isOneStepOverDimThree_of_isAlgebraicallyMaximalIn`, `hasLocalUniformization_of_isAlgebraicallyMaximalIn` (with Theorem 3.48.7 as a hypothesis) and `isAlgebraic_and_not_isAlgebraicallyMaximalIn_of_not_isOneStepOverDimThree` prove parts 2 and 3. `HahnTwist.twist` proves Lemma 14.14.9 on the Hahn field. `KernelThreeA` and `KernelThreeB` state K3.a and K3.b (Definition 14.9.8), the halves of Definition 14.14.17 are stated for them, and `kernelThreeA_iff` and `kernelThreeB_iff` prove Proposition 14.14.18 for them. Kernel K3 stays open, and Target T0 is not proved.
