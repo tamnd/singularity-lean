@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.3 - 2026-12-05
+
 ### Added
 
 - Add `Singularity/Algebra/LocallyPrincipalIdeal.lean`, boxes U5 and U6 of the plan for "a regular local ring is a UFD" (Target T8, milestone S16, issue #686). `Singularity.Algebra.isUnit_coeIdeal_of_forall_isPrincipal` shows that a nonzero, finitely generated ideal $I$ of a domain $R$ with $I R_Q$ principal for each maximal ideal $Q$ is an invertible fractional ideal, and `invertible_of_forall_isPrincipal` gives `Module.Invertible R I`. `Ideal.isPrincipal_of_isStablyFree` shows that an invertible ideal that is stably free (`Module.IsStablyFree` of Mathlib) is principal.
