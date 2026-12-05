@@ -33369,6 +33369,270 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.65 of the handbook, coordinates, dense subfields and condition (C). Proposition 9.65.11, part 2. If (C) fails and F lies in the henselization of E, then E lies in the closure of no small field. The two named statements are hypotheses.'
+    - name: Singularity.T5KindsTwoToFour.IsClassOG
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. The class (O)_G (Volume 9, Section 9.66, Setting, and Section 9.60 of the handbook). The pair (F, x) is in Setting G: F is a function field over k, the values of x are independent, F is immediate over K₀ = k(x) and trdeg_k F = m + 2. Also τ_x(F) = 1, in the form F ⊆ cl(K₀(c)) for some c ∈ Ω and F ⊄ cl(K₀), the closure form (C) fails, and F has no datum of Theorem 9.4.6.'
+    - name: Singularity.T5KindsTwoToFour.IsKindFourA
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Kind (K4a) (Volume 9, Definition 9.74.1, part 5, of the handbook). Kind (K4), and N₂ has no henselian presentation.'
+    - name: Singularity.T5KindsTwoToFour.IsKindFourB
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Kind (K4b) (Volume 9, Definition 9.74.1, part 5, of the handbook). Kind (K4), and N₂ has a henselian presentation, but none with M.'
+    - name: Singularity.T5KindsTwoToFour.AlgebraicTypeTerminationClassOTauOne
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. (TERM)_{(O),τ=1} (Volume 9, Definition 9.74.1, part 2, of the handbook). The termination (TERM) holds at each field of (O) with τ = 1: for each such field, N₂ has a henselian good pair. This is a definition of a proposition, not an axiom. This file uses it only as a hypothesis. The general statement (TERM) (Singularity.T5Assembly.AlgebraicTypeTermination) is false, so this file does not use it. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5KindsTwoToFour.PropertyMClassOG
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. GAP_m (Volume 9, Definition 9.74.1, part 4, of the handbook). M(F) holds for each pair (F, x) of (O)_G with this m. This is a definition of a proposition, not an axiom. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5KindsTwoToFour.PropertyMKindTwo
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Question 9.74.6 (the descent on kind (K2), Volume 9 of the handbook). M(F) holds for each pair (F, x) of (O)_G of kind (K2). This is a definition of a proposition, not an axiom. It is a named statement, and this file uses it only as a hypothesis. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5KindsTwoToFour.henselization_fieldIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. The henselization of K'' (Volume 9, Lemma 9.74.3, part 1, of the handbook). For a henselian presentation (t₁'', t₂''), h(K₀(t₁'', t₂'')) = N₂.'
+    - name: Singularity.T5KindsTwoToFour.isImmediateSecondLevel_of_isHenselianPresentation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Lemma 9.74.3, part 1, the data of Target T5. Let (t₁'', t₂'') be a henselian presentation. Then (x, t₁'', t₂'') are data of Target T5 for K'' = K₀(t₁'', t₂''). The field N₂ = h(K'') is algebraic over K'' and has transcendence degree m + 2 over k, so S, t₁'', t₂'' are algebraically independent over k, and K'' ⊆ N₂ is immediate over K₀ (Lemma 9.6.5, part 1).'
+    - name: Singularity.T5KindsTwoToFour.isCompleteOverFirstLevelIn_of_fieldIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Lemma 9.74.3, part 2. Let (t₁'', t₂'') be a henselian presentation. If (C) holds for K'' at t, then (C) holds for F at t. The fields K'' and ι F are dense in h(K'') = N₂.'
+    - name: Singularity.T5KindsTwoToFour.hasFiniteDistance_firstIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Lemma 9.74.3, part 1, λ₁ < ∞. If F has no (C) and (t₁'', t₂'') is a henselian presentation, then the distance of t₁'' from K₀ is finite. If not, then (C) holds at t₂''.'
+    - name: Singularity.T5KindsTwoToFour.hasFiniteDistance_secondIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Lemma 9.74.3, part 1, λ₂ < ∞. If F has no (C) and (t₁'', t₂'') is a henselian presentation, then the distance of t₂'' from K₀(t₁'') is finite. If not, then (C) holds at t₁''.'
+    - name: Singularity.T5KindsTwoToFour.isRationalSecondLevel_fieldIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Lemma 9.74.3, part 1. If F has no (C) and (t₁'', t₂'') is a henselian presentation, then (x, t₁'', t₂'') are data of T5-R for K''.'
+    - name: Singularity.T5KindsTwoToFour.hasTauOne_fieldIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Lemma 9.74.3, part 1, τ(K'') = 1. Let F ⊆ cl(K₀(c)), and let (t₁'', t₂'') be a henselian presentation. Then K'' ⊆ cl(t₁'') or K'' ⊆ cl(t₂''). Theorem 9.8.4 gives t₁'' ∈ cl(t₂'') or t₂'' ∈ cl(t₁''), and (R4) gives the claim.'
+    - name: Singularity.T5KindsTwoToFour.isHenselianGoodPair_of_not_isAlgebraicApproximationType
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Lemma 9.74.3, part 3, cell 2. Let F have no (C), let (t₁'', t₂'') be a henselian presentation, and let the approximation type of t₂'' over K₀(t₁'') not be algebraic. Then the type is transcendental, and (t₁'', t₂'') is a henselian good pair.'
+    - name: Singularity.T5KindsTwoToFour.exists_isHenselianGoodPair_of_isGeneratingGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Lemma 9.74.3, part 3, cell 3. Let (t₁'', t₂'') be a henselian presentation, and let a good pair (u, v) generate K''. Then (u, v) is a henselian good pair of N₂.'
+    - name: Singularity.T5KindsTwoToFour.exists_isHenselianGoodPair_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Lemma 9.74.3, part 4 (with (TERM) only on the fields of (O) with τ = 1). Assume (TERM)_{(O),τ=1} and Theorem 9.8.4. Let F have no (C), let F ⊆ cl(K₀(c)), and let (t₁'', t₂'') be a henselian presentation. Then N₂ has a henselian good pair, or K'' has a datum of Theorem 9.4.6. If the type of t₂'' over K₀(t₁'') is not algebraic, then K'' lies in cell 2. If a good pair generates K'', then K'' lies in cell 3. In the other case, K'' is a field of (O) with τ(K'') = 1 or K'' has a datum, and (TERM) at K'' applies in the first case.'
+    - name: Singularity.T5KindsTwoToFour.hasFiniteAlgebraicDistance_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Proposition 9.74.4, part 1, dist(v, K₀(u)^ac) < ∞. Let F have no (C), and let (u, v) be a henselian good pair. Then the distance of v from K₀(u)^ac is finite, so v ∉ cl(u). This is the fact (A) of Section 9.66.'
+    - name: Singularity.T5KindsTwoToFour.hasPresentationM_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Proposition 9.74.4, part 1, M. Let F have no (C), and let (u, v) be a henselian good pair. Then M(K₀(u, v)) holds. The field K₀(u, v) is a field of the data of T5-R, and v has the transcendental type over K₀(u), so Part T5-R in the case of transcendental type (Singularity.T5Transcendental.propertyMSecondLevelTranscendental_holds) applies.'
+    - name: Singularity.T5KindsTwoToFour.not_isBiClosedPresentation_of_isHenselianGoodPair'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Proposition 9.74.4, part 1, not bi-closed. Let F have no (C). Then no henselian good pair is bi-closed.'
+    - name: Singularity.T5KindsTwoToFour.memClosure_of_isHenselianGoodPair'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Proposition 9.74.4, part 1, u ∈ cl(v). Assume Theorem 9.8.4. Let F have no (C), let F ⊆ cl(K₀(c)), and let (u, v) be a henselian good pair. Then u ∈ cl(v). Theorem 9.8.4 gives u ∈ cl(v) or v ∈ cl(u), and v ∉ cl(u).'
+    - name: Singularity.T5KindsTwoToFour.ne_algebraMap_of_isHenselianGoodPair'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Proposition 9.74.4, part 2, u ∉ F. Let F have no (C) and no datum of Theorem 9.4.6, and let (u, v) be a henselian good pair. Then u ∉ ι F. If u = ι w, then (k(x, w), v) is a datum of Theorem 9.4.6 for F.'
+    - name: Singularity.T5KindsTwoToFour.isKindOne_or_isKindTwo_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Proposition 9.74.4, part 3. Let F have no (C), and let N₂ have a henselian good pair. Then (F, x) has kind (K1) or kind (K2). By part 1, the pair is a henselian presentation with M that is not bi-closed.'
+    - name: Singularity.T5KindsTwoToFour.isClassOG_fieldIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Lemma 9.74.3, part 1, Setting G. Let (F, x) be a pair of (O)_G, let (t₁'', t₂'') be a henselian presentation, and let K'' have no datum of Theorem 9.4.6. Then (K'', x) is a pair of (O)_G.'
+    - name: Singularity.T5KindsTwoToFour.not_exists_isHenselianGoodPair_of_isKindThree
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Theorem 9.74.8, part 1. On a pair of (O)_G of kind (K3), N₂ has no henselian good pair. A henselian good pair would give kind (K1) or kind (K2) (Proposition 9.74.4, part 3).'
+    - name: Singularity.T5KindsTwoToFour.isCellFour_fieldIn_of_isKindThree
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Theorem 9.74.8, part 1, cell 4. On a pair of (O)_G of kind (K3), the field K'' of each henselian presentation lies in cell 4, and (TERM) fails at K''.'
+    - name: Singularity.T5KindsTwoToFour.isBiClosedPresentation_of_isKindThree
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Theorem 9.74.8, part 2, the presentation. On kind (K3), each henselian presentation with M is bi-closed. If not, the pair would have kind (K2).'
+    - name: Singularity.T5KindsTwoToFour.isBiClosed_fieldIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Theorem 9.74.8, part 2, the data. If (t₁'', t₂'') is bi-closed, then K'' ⊆ cl(t₁'') ∩ cl(t₂''), so the data (x, t₁'', t₂'') of K'' are bi-closed.'
+    - name: Singularity.T5KindsTwoToFour.isClassOOneBi_or_isDescentDatum_of_isKindThree
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Theorem 9.74.8, part 3 (without the transversality of case (b)). Let (F, x) be a pair of (O)_G of kind (K3), and let (t₁'', t₂'') be a henselian presentation with M. Then K'' lies in (O1-bi) and M(K'') holds, or K'' has a datum of Theorem 9.4.6. The two cases exclude each other by the definition of (O).'
+    - name: Singularity.T5KindsTwoToFour.isDescentDatum_fieldIn_of_isKindThree
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Theorem 9.74.8, part 4, the first item, in the restricted form. Assume (TERM)_{(O),τ=1} and Theorem 9.8.4. On a pair of (O)_G of kind (K3), the field K'' of each henselian presentation has a datum of Theorem 9.4.6. Lemma 9.74.3, part 4, gives a henselian good pair or a datum of K'', and part 1 excludes a henselian good pair. The handbook takes (TERM)_{τ=1} on all data of T5-R with τ = 1 and gets that kind (K3) is empty. This file does not use that hypothesis.'
+    - name: Singularity.T5KindsTwoToFour.isDescentDatum_of_isKindThree_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Theorem 9.74.8, part 4, the second item. Assume (TERM)_{(O),τ=1}. On a pair of (O)_G of kind (K3), case (a) of part 3 does not occur: the field K'' of each henselian presentation with M has a datum of Theorem 9.4.6. In case (a), K'' is a field of (O) with bi-closed data, so τ(K'') = 1, and (TERM) at K'' gives a henselian good pair of N₂.'
+    - name: Singularity.T5KindsTwoToFour.isClassO_fieldIn_of_isKindFour
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Theorem 9.74.10, part 3. Let (F, x) be a pair of (O)_G of kind (K4), and let (t₁'', t₂'') be a henselian presentation. Then K'' lies in (O), and M(K'') fails. N₂ has no henselian good pair, since it would give a presentation with M (Proposition 9.74.4, part 1). So K'' lies in cell 4, (C) fails for it, and a datum of Theorem 9.4.6 would give M(K'').'
+    - name: Singularity.T5KindsTwoToFour.not_isKindFourB_of_propertyMClassOG
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Theorem 9.74.10, part 3, GAP_m. GAP_m excludes kind (K4b). By part 3, (K'', x) is a pair of (O)_G on which M fails.'
+    - name: Singularity.T5KindsTwoToFour.not_isKindFourB_of_propertyMClassOTauOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Theorem 9.74.10, part 3, M on (O) with τ = 1. Assume Theorem 9.8.4. If M holds on the fields of (O) with τ = 1, then no pair of (O)_G has kind (K4b). By part 3, K'' is a field of (O) with τ(K'') = 1 on which M fails.'
+    - name: Singularity.T5KindsTwoToFour.not_isKindFourB_of_classONOne_of_classONTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Theorem 9.74.10, parts 3 and 5, (N1) and (N2). Assume Theorem 9.8.4. Under (N1) and (N2), no pair of (O)_G has kind (K4b).'
+    - name: Singularity.T5KindsTwoToFour.not_isKindFourB_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Theorem 9.74.10, part 4. Assume (TERM)_{(O),τ=1} and Theorem 9.8.4. Then no pair of (O)_G has kind (K4b). By part 3, K'' is a field of (O) with τ(K'') = 1, and (TERM) at K'' gives a henselian good pair of N₂, so a presentation with M.'
+    - name: Singularity.T5KindsTwoToFour.isKindOne_or_isKindTwo_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Theorem 9.74.10, part 5, the third item, in the restricted form. Assume (TERM)_{(O),τ=1} and Theorem 9.8.4. Let (F, x) be a pair of (O)_G, and let (t₁'', t₂'') be a henselian presentation such that K'' has no datum of Theorem 9.4.6. Then (F, x) has kind (K1) or kind (K2). The handbook takes (TERM)_{τ=1} on all data of T5-R with τ = 1 and does not need the condition on K''.'
+    - name: Singularity.T5KindsTwoToFour.isClassOG_of_isClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. A field of (O) with τ = 1 is a pair of (O)_G (Volume 9, Proposition 9.66.7, part 1, of the handbook). The distance λ₁ is finite, so t₁ ∉ cl(K₀) (Proposition 9.8.6), and F ⊄ cl(K₀).'
+    - name: Singularity.T5KindsTwoToFour.propertyMClassOTauOne_of_propertyMClassOG
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Corollary 9.74.11, part 2, M on (O) with τ = 1. If GAP_m holds for each m, then M holds on the fields of (O) with τ = 1.'
+    - name: Singularity.T5KindsTwoToFour.classONOne_and_classONTwo_of_propertyMClassOG
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Corollary 9.74.11, part 2. If GAP_m holds for each m, then (N1) and (N2) hold (Proposition 9.66.7, part 3).'
+    - name: Singularity.T5KindsTwoToFour.hasPropertyM_of_termination_of_propertyMKindTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Corollary 9.74.11, part 4, kinds (K1) and (K2), in the restricted form. Assume (TERM)_{(O),τ=1}, Theorem 9.8.4 and Question 9.74.6 (PropertyMKindTwo, used as a hypothesis). Let (F, x) be a pair of (O)_G that is not of kind (K1), and let (t₁'', t₂'') be a henselian presentation such that K'' has no datum of Theorem 9.4.6. Then M(F) holds.'
+    - name: Singularity.T5ContinuousBiClosed.IsCTField
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). A CT field (Volume 9, Definition 9.73.1, part 1, of the handbook). A field of the data of T5-R with τ(F) = 1, full p-degree and data that are not bi-closed. Full p-degree is the statement that ∂₁ and ∂₂ are both continuous (Lemma 9.11.11, part 2).'
+    - name: Singularity.T5ContinuousBiClosed.ContinuousTemkin
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). (CT) (Volume 9, Definition 9.73.1, part 2, of the handbook). No CT field exists: each field of the data of T5-R with τ = 1 and full p-degree has bi-closed data. This is a definition of a proposition, not an axiom. It is open. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ContinuousBiClosed.ContinuousTemkinHenselian
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). (CT_h) (Volume 9, Definition 9.73.1, part 3, of the handbook). For each field of (O) with τ(F) = 1 and full p-degree, each henselian presentation of N₂ = h(ι F) is bi-closed. This is a definition of a proposition, not an axiom. It is open. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ContinuousBiClosed.ContinuousTemkinBiClosed
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). (CT_{bi}) (Volume 9, Definition 9.73.1, part 4, of the handbook). No field of (O1-bi, cont) has a henselian presentation that is not bi-closed. This is a definition of a proposition, not an axiom. It is open. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ContinuousBiClosed.FullPDegreeTauOneEmpty
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). The third part of Question 9.11.21, with a negative answer (Volume 9, Remark 9.73.3, item 2, of the handbook). No field of the data of T5-R has τ = 1 and full p-degree. This is a definition of a proposition, not an axiom. It is open. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ContinuousBiClosed.ClassOTauOneFullEmpty
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). (O) has no field with τ = 1 and full p-degree (Volume 9, Theorem 9.73.11, part 5, of the handbook). This is a definition of a proposition, not an axiom. It is open. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ContinuousBiClosed.ClassOOneBiContEmpty
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). The class (O1-bi, cont) is empty (Volume 9, Theorem 9.73.11, parts 3 and 4, of the handbook). This is a definition of a proposition, not an axiom. It is open. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ContinuousBiClosed.AlgebraicTypeTerminationClassOOneBiCont
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). (TERM) on (O1-bi, cont) (Volume 9, Theorem 9.73.11, part 4, of the handbook). For each field of (O1-bi, cont), N₂ has a henselian good pair. This is a definition of a proposition, not an axiom. It is open. The general statement (TERM) (Singularity.T5Assembly.AlgebraicTypeTermination) is false, so this file uses only this restricted statement. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ContinuousBiClosed.continuousTemkinBiClosed_of_continuousTemkinHenselian
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 1, the restriction. (CT_h) gives (CT_{bi}). A field of (O1-bi, cont) is a field of (O) with τ(F) = 1 and full p-degree.'
+    - name: Singularity.T5ContinuousBiClosed.continuousTemkin_of_fullPDegreeTauOneEmpty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 3. A negative answer to the third part of Question 9.11.21 gives (CT).'
+    - name: Singularity.T5ContinuousBiClosed.classOOneBiContEmpty_of_fullPDegreeTauOneEmpty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 3, the class. A negative answer to the third part of Question 9.11.21 gives that (O1-bi, cont) is empty. Each field of (O1-bi, cont) is a field of the data of T5-R with τ = 1 and full p-degree (Proposition 9.73.2, (b)).'
+    - name: Singularity.T5ContinuousBiClosed.isBiClosedPresentation_of_hasExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 2, at one field. Assume Theorem 9.8.4. Let F lie in (O) with τ(F) = 1, and let the exchange hold for the elements of N₂. Then each henselian presentation (a, b) of N₂ is bi-closed. Theorem 9.8.4 gives a ∈ cl(b) or b ∈ cl(a). Neither a nor b lies in cl(K₀) (Lemma 9.73.5, part 2), and the exchange gives the other inclusion.'
+    - name: Singularity.T5ContinuousBiClosed.exists_not_isBiClosedPresentation_of_isClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 4, at one field. Let F lie in (O), and let N₂ have a henselian good pair (a, b). Then (a, b) is a henselian presentation with M that is not bi-closed (Proposition 9.74.4, part 1).'
+    - name: Singularity.T5ContinuousBiClosed.isBiClosedPresentation_of_continuousTemkinBiClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 7, the first sentence. Assume (CT_{bi}), and let F lie in (O1-bi, cont). Then each henselian presentation of N₂ with M is bi-closed.'
+    - name: Singularity.T5ContinuousBiClosed.continuousTemkinHenselian_of_exchangeOnClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 2. Assume Theorem 9.8.4. Then (EX-O) gives (CT_h). The proof does not use the full p-degree.'
+    - name: Singularity.T5ContinuousBiClosed.classOOneBiContEmpty_of_continuousTemkinBiClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 4. (CT_{bi}) and (TERM) at each field of (O1-bi, cont) give that (O1-bi, cont) is empty. (TERM) gives a henselian presentation that is not bi-closed, and (CT_{bi}) forbids it.'
+    - name: Singularity.T5ContinuousBiClosed.classONTwoCont_of_continuousTemkinBiClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 4, (N2-cont). (CT_{bi}) and (TERM) at each field of (O1-bi, cont) give (N2-cont), because it has no instance.'
+    - name: Singularity.T5ContinuousBiClosed.classOTauOneFullEmpty_of_continuousTemkinHenselian
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 5 (without the claims under FIN). (CT_h) and (TERM)_{(O),τ=1} give that (O) has no field with τ = 1 and full p-degree.'
+    - name: Singularity.T5ContinuousBiClosed.continuousTemkinHenselian_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 6 (without the claims under FIN). Under (TERM)_{(O),τ=1}, (CT_h) holds if and only if (O) has no field with τ = 1 and full p-degree.'
+    - name: Singularity.T5DensePurelyInseparable.pDegree_completion_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.72 of the handbook, the dense purely inseparable step. Proposition 9.72.2, part 1. Let G be a valued field of rank one and characteristic p with [G : G^p] = p ^ n. Let E be a dense subfield of G with G^p ⊆ E and [G : E] = p. Then [Ĝ : Ĝ^p] ≤ p ^ (n - 1). The condition G^p ⊆ E is in the type: E is an intermediate field of G / G^p.'
+    - name: Singularity.T5DensePurelyInseparable.rootSubfield
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.72 of the handbook, the dense purely inseparable step. The field of the elements with a p-th power in E. In characteristic p, the set of the y ∈ G with y ^ p ∈ E is a subfield of G.'
+    - name: Singularity.T5DensePurelyInseparable.pthPowers_le_of_eq_top
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.72 of the handbook, the dense purely inseparable step. Lemma 9.72.1, part 1: G^p ⊆ E. Let G = E(z) with z ^ p ∈ E. Then each p-th power of G lies in E, so G^p ⊆ E.'
+    - name: Singularity.T5DensePurelyInseparable.finrank_eq_of_eq_top
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.72 of the handbook, the dense purely inseparable step. Lemma 9.72.1, part 1: [G : E] = p. Let G = E(z) with z ^ p ∈ E and z ∉ E. Then [G : E] = p. The field E is given as an intermediate field L over some field K with L = E as subfields.'
+    - name: Singularity.T5DensePurelyInseparable.pDegree_completion_le_of_denseStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.72 of the handbook, the dense purely inseparable step. Proposition 9.72.2, part 1, for a dense step. Let (E, z, G) be a dense step: G is a valued field of rank one and characteristic p, E is a dense subfield, G = E(z), z ^ p ∈ E and z ∉ E. If [G : G^p] = p ^ n, then [Ĝ : Ĝ^p] ≤ p ^ (n - 1).'
+    - name: Singularity.T5DensePurelyInseparable.pDegree_completion_lt_of_denseStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.72 of the handbook, the dense purely inseparable step. A dense top has a deficient p-degree (Proposition 9.72.2, parts 1 and 3, from left to right). If (E, z, G) is a dense step and [G : G^p] = p ^ n, then [Ĝ : Ĝ^p] < [G : G^p].'
+    - name: Singularity.T5DensePurelyInseparable.mem_of_pDegree_completion_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.72 of the handbook, the dense purely inseparable step. At full p-degree there is no dense top (the step of Proposition 9.72.3, part 2, that Corollary 9.72.4 uses). Let [G : G^p] = p ^ n and [Ĝ : Ĝ^p] = [G : G^p]. Let E be a dense subfield of G and let z ∈ G with G = E(z) and z ^ p ∈ E. Then z ∈ E. So G is not the top of a dense step.'
     - name: Singularity.T8ProjectiveModels.normalizationChart_mono
       kind: theorem
       status: proved
