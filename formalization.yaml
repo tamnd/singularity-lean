@@ -18574,6 +18574,70 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.13.15 of the handbook, and Corollary 1.2 (ii) of the route C report. A finite extension of a tame-closed field K with equal values of conjugates has a degree p^n over K."
+    - name: Singularity.T3GaussPoint.isAlgebraic_of_mem_roots_map
+      kind: theorem
+      status: proved
+      note: "Each root in Omega of a polynomial over k is algebraic over k."
+    - name: Singularity.T3GaussPoint.pow_card_lt_prod
+      kind: theorem
+      status: proved
+      note: "If a nonempty multiset of nonnegative reals has each element larger than r, then r ^ card is less than the product."
+    - name: Singularity.T3GaussPoint.isWeightedBounded_taylor_map
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.17, part 1, of the handbook, route C report, Lemma 1.3, in the weighted form. If r <= v(z - c) for each c algebraic over k, then f(X + z) satisfies the weighted condition of T3OneVariableBound for each polynomial f over k."
+    - name: Singularity.T3GaussPoint.valuation_taylor_coeff_mul_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.17, part 1, of the handbook, route C report, Lemma 1.3 (the Gauss bound). If r <= v(z - c) for each c algebraic over k, then v(coeff_i f(X + z)) r^i <= v(f(z)) for each polynomial f over k."
+    - name: Singularity.T3GaussPoint.valuation_hasseDeriv_mul_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.17, part 1, of the handbook. The Gauss bound for the Hasse derivatives: v(f^[i](z)) r^i <= v(f(z))."
+    - name: Singularity.T3GaussPoint.taylor_coeff_natDegree_map
+      kind: theorem
+      status: proved
+      note: "The coefficient of f(X + z) at the degree of f is the leading coefficient of f."
+    - name: Singularity.T3GaussPoint.leadingCoeff_mul_pow_le_valuation_aeval
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.17, part 2, of the handbook, route C report, Lemma 1.4, [Tem3, Lemma 6.2.7]. If r <= v(z - c) for each c algebraic over k, then v(b_m) r^m <= v(f(z)) for a polynomial f over k of degree m with the leading coefficient b_m."
+    - name: Singularity.T3GaussPoint.valuation_aeval_eq_prod
+      kind: theorem
+      status: proved
+      note: "The value v(f(z)) is v(b_m) times the product of the values v(z - a) over the roots a of f in Omega."
+    - name: Singularity.T3GaussPoint.leadingCoeff_mul_pow_lt_valuation_aeval
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.17, part 2, of the handbook, route C report, Lemma 1.4, the strict case of [Tem3, Lemma 6.2.7]. If r < v(z - c) for each c algebraic over k and f has degree m >= 1, then v(b_m) r^m < v(f(z))."
+    - name: Singularity.T3GaussPoint.isLimit_polynomial
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.19 of the handbook, route C report, Lemma 1.5. If z is a split coordinate over k at the distance r, then each element of the closure of k(z) is a limit of the values f(z) of polynomials f over k."
+    - name: Singularity.T3GaussPoint.taylor_coeff_one_pow_sub
+      kind: theorem
+      status: proved
+      note: "In characteristic p the derivative of P^p - X Q^p at z is -Q(z)^p."
+    - name: Singularity.T3GaussPoint.le_valuation_pow_sub_of_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.20 of the handbook, the case of k(z). If r <= v(z - c) for each c algebraic over k, then r <= v(x^p - z) for each x in k(z)."
+    - name: Singularity.T3GaussPoint.le_valuation_pow_sub
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.20 of the handbook, route C report, Lemma 1.6, [Tem3, Lemma 6.2.8] with a bound. If r <= v(z - c) for each c algebraic over k, then r <= v(x^p - z) for each x in the closure of k(z)."
+    - name: Singularity.T3GaussPoint.pow_ne_of_isLimit
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.20 of the handbook, the last claim, [Tem3, Lemma 6.2.8]. If 0 < r <= v(z - c) for each c algebraic over k, then z has no p-th root in the closure of k(z)."
+    - name: Singularity.T3GaussPoint.lt_valuation_sub_of_isAlgApprox
+      kind: theorem
+      status: proved
+      note: "Route C report, Lemma 1.7, the fact of Volume 9, Lemma 7.4.36, that Step 0 of the proof of Theorem 7.13.29 uses. If K contains k and is algebraically approximated over k, x is in K and 0 < r <= v(x - c) for each c algebraic over k, then r < v(x - c) for each such c."
+    - name: Singularity.T3GaussPoint.lt_valuation_sub_of_isOneDimTypeFour
+      kind: theorem
+      status: proved
+      note: "Route C report, Lemma 1.7, for a field K that is one-dimensional of type 4 over k: no element algebraic over k attains the distance from x in K to k^a."
     - name: Singularity.T3KrasnerStep.mem_range_of_isApprox
       kind: theorem
       status: proved
