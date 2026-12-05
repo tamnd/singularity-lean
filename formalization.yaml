@@ -14370,6 +14370,86 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.59, part 1, of the handbook. Under the hypothesis of IsExchange.le_one, an exchange with one step stops.'
+    - name: Singularity.T5ExchangeTransType.exists_valuation_sub_lt_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.57, part 2, of the handbook, from Remark 3.58.10. Let the value group be archimedean, let the henselization of K_0 be algebraically maximal, and let t have no best approximation in K_0. Then for each alpha algebraic over K_0 with alpha not t, some d in K_0 is nearer to t than alpha.'
+    - name: Singularity.T5ExchangeTransType.isTranscendentalPseudoLimit_of_forall_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Lemma 3.58.4, part 2, of the handbook, in rank one. Let the value group be archimedean, let t have no best approximation in K_0, and let each element algebraic over K_0 be farther from t than some element of K_0. Then t is a limit of a pCs in K_0 of transcendental type.'
+    - name: Singularity.T5ExchangeTransType.exists_isTranscendentalPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.57, part 2, of the handbook, from Remark 3.58.10 and Lemma 3.58.4. Let the value group be archimedean, let the henselization of K_0 be algebraically maximal, and let t be transcendental over K_0 with no best approximation in K_0. Then t is a limit of a pCs in K_0 of transcendental type.'
+    - name: Singularity.T5ExchangeTransType.not_mem_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.57, part 2, of the handbook, a helper. An element transcendental over K_0 is not in K_0.'
+    - name: Singularity.T5ExchangeTransType.IsPointedState.hasNoBestApprox_element
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.57, part 2, of the handbook, from Lemma 9.1.2, part 2. If F^h is immediate over K_0, then the element of a step from a pointed state has no best approximation in K_0.'
+    - name: Singularity.T5ExchangeTransType.IsStep.exists_isTranscendentalPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.57, part 2, first claim, of the handbook. If the henselization of K_0 is algebraically maximal and the element of a step has no best approximation in K_0, then the element is a limit of a pCs in K_0 of transcendental type.'
+    - name: Singularity.T5ExchangeTransType.IsStep.exists_isTranscendentalPseudoLimit_of_isImmediateOver
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.57, part 2, first claim, of the handbook. The same as IsStep.exists_isTranscendentalPseudoLimit, with the hypothesis that F^h is immediate over K_0.'
+    - name: Singularity.T5ExchangeTransType.IsExchangeStep.hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.57, part 2, of the handbook, from Lemma 3.59.2, part 2. The element t of an exchange step has a finite distance to K_0.'
+    - name: Singularity.T5ExchangeTransType.IsExchangeStep.exists_valuation_sub_pow_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.57, part 2, the proof, of the handbook. If t is a limit of a pCs in K_0 of transcendental type, then for each z in K_0 some e in K_0 has v(t - e) ^ d at most v(y - z). In additive notation, nu(y - z) is at most d dist(t, K_0).'
+    - name: Singularity.T5ExchangeTransType.IsExchangeStep.lowerBounds_image_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.57, part 2, the distance claim, of the handbook. If t is a limit of a pCs in K_0 of transcendental type, then the values v(y - z) and the values v(t - e) ^ d with z, e in K_0 have the same lower bounds. In additive notation, dist(u, K_0) = d dist(v, K_0).'
+    - name: Singularity.T5ExchangeTransType.IsExchangeStep.isGLB_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.57, part 2, the distance claim, of the handbook, for the greatest lower bounds.'
+    - name: Singularity.T5ExchangeTransType.IsStep.exists_lowerBounds_image_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.57, part 2, the distance claim, of the handbook, from basic inputs. If the henselization of K_0 is algebraically maximal and the element of a step has no best approximation in K_0, then dist(base, K_0) = d dist(element, K_0) for some d at least 2, in the form of lower bounds.'
+    - name: Singularity.T5ExchangeTransType.IsExchange.hasNoBestApprox_firstElement
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.57, part 2, of the handbook. If F^h is immediate over K_0, then the element e_1 of the first step of an exchange has no best approximation in K_0.'
+    - name: Singularity.T5ExchangeTransType.IsExchange.exists_isTranscendentalPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.57, part 2, first claim, of the handbook. If an exchange has a step, the henselization of K_0 is algebraically maximal and e_1 has no best approximation in K_0, then e_1 is a limit of a pCs in K_0 of transcendental type. This is the hypothesis hT of IsExchange.le_one.'
+    - name: Singularity.T5ExchangeTransType.IsExchange.not_isStep_of_hasNoBestApprox
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.59, part 1, of the handbook. IsExchange.not_isStep with hT replaced by the algebraic maximality of the henselization of K_0 and no best approximation of e_1 in K_0.'
+    - name: Singularity.T5ExchangeTransType.IsExchange.not_isStep_of_isImmediateOver
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.59, part 1, of the handbook. IsExchange.not_isStep with hT replaced by the algebraic maximality of the henselization of K_0 and the hypothesis that F^h is immediate over K_0.'
+    - name: Singularity.T5ExchangeTransType.IsExchange.le_one_of_hasNoBestApprox
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.59, part 1, of the handbook. IsExchange.le_one with hT replaced by the algebraic maximality of the henselization of K_0 and no best approximation of e_1 in K_0: r is at most 1.'
+    - name: Singularity.T5ExchangeTransType.IsExchange.le_one_of_isImmediateOver
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.59, part 1, of the handbook. IsExchange.le_one with hT replaced by the algebraic maximality of the henselization of K_0 and the hypothesis that F^h is immediate over K_0: r is at most 1.'
+    - name: Singularity.T5ExchangeTransType.IsExchange.stops_of_hasNoBestApprox
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.59, part 1, of the handbook. IsExchange.stops with hT replaced by the algebraic maximality of the henselization of K_0 and no best approximation of e_1 in K_0.'
+    - name: Singularity.T5ExchangeTransType.IsExchange.stops_of_isImmediateOver
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.59, part 1, of the handbook. IsExchange.stops with hT replaced by the algebraic maximality of the henselization of K_0 and the hypothesis that F^h is immediate over K_0.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved
