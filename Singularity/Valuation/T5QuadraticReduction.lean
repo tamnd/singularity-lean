@@ -39,7 +39,8 @@ index `2`. Its fixed field gives an element `z ∈ C_Δ(b)` that is separable of
 
 The open statement is `OddDegreeExtension k`: Proposition 9.21.11 for `C_{Γ₀}`. Each finite
 extension of `C_{Γ₀}` of odd degree is isomorphic over `C_{Γ₀}` to `C_Δ` for some `Δ` of odd
-index. It is not proved here. Target T5 is not proved.
+index. It is not proved here. `Singularity.T5OddDegreeExtension` proves it for each algebraically
+closed `k` of characteristic `2`. Target T5 is not proved.
 -/
 
 namespace Singularity.T5QuadraticReduction
@@ -316,12 +317,13 @@ noncomputable def CDI {Δ : AddSubgroup ℝ} (hΔ : Gamma0 ≤ Δ) :
   (CD k Δ).toIntermediateField fun x => CD_mono hΔ x.2
 
 variable (k) in
-/-- **Proposition 9.21.11 for `C_{Γ₀}` (open).** Each finite extension `E` of `C_{Γ₀}` of odd
+/-- **Proposition 9.21.11 for `C_{Γ₀}`.** Each finite extension `E` of `C_{Γ₀}` of odd
 degree is isomorphic over `C_{Γ₀}` to `C_Δ` for some `Δ` of odd index. In the handbook `E` lies in
 the algebraically closed field `𝕄`. The defect of `E/C_{Γ₀}` is a power of `2` that divides an odd
 number, so `E/C_{Γ₀}` is tame and totally ramified, and Hensel's lemma gives `u^g ∈ E` for each
 `g` in the value group `Δ` of `E`. So `E = C_{Γ₀}(u^Δ) = C_Δ`. This statement is not proved
-here: it needs the defect of a finite extension of a henselian field. -/
+here. `Singularity.T5OddDegreeExtension.oddDegreeExtension` proves it for each algebraically closed
+`k` of characteristic `2`. -/
 def OddDegreeExtension : Prop :=
   ∀ (E : Type u) [Field E] [Algebra (CD k Gamma0) E] [FiniteDimensional (CD k Gamma0) E],
     Odd (finrank (CD k Gamma0) E) →

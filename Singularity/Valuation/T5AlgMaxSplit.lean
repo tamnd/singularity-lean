@@ -339,7 +339,9 @@ the normal closure `N` of `C_{Γ₀}(b)` in `k((u^{ℚΓ₀}))`, the fixed field
 `2`-subgroup of its Galois group (Proposition 9.21.11: an extension of odd degree is tame and is
 `C_{Γ₀}(u^Δ)`), and a step of degree `2` of `N/C_Δ` inside the immediate extension
 `C_Δ(b)/C_Δ`. Lemma 9.21.3 turns immediate into `NoBestApprox`. This statement is not proved here:
-it needs Galois theory over `C_{Γ₀}` with the valuation and the fundamental equality. -/
+it needs Galois theory over `C_{Γ₀}` with the valuation and the fundamental equality.
+`Singularity.T5OddDegreeExtension.artinSchreierReduction` proves it for each algebraically closed
+`k` of characteristic `2`. -/
 def ArtinSchreierReduction : Prop :=
   ∀ b ∈ HD k Gamma0, IsSeparable (CD k Gamma0) b → b ∉ CD k Gamma0 →
     ∃ Δ : AddSubgroup ℝ, IsOddIndex Δ ∧

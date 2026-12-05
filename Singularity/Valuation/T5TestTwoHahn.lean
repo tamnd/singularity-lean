@@ -1221,7 +1221,8 @@ def RemovalLemmaStatement : Prop :=
 
 /-- **Corollary 9.31.7 (`L` is algebraically maximal), in the form of item 5 of Theorem 9.21.16.**
 For each algebraically closed field `k` of characteristic `2`, each element of `H` that is
-algebraic over `B` lies in the closure of `B`. This is not proved here. -/
+algebraic over `B` lies in the closure of `B`. This is not proved here.
+`Singularity.T5OddDegreeExtension.algMaxStatement` proves it. -/
 def AlgMaxStatement : Prop :=
   ∀ (k : Type) [Field k] [CharP k 2] [IsAlgClosed k], AlgMaxItemFive k
 
