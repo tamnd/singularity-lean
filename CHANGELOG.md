@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.21 - 2026-12-05
+
 ### Added
 
 - Prove Definition 9.5.51, Theorem 9.5.52, parts 1 to 3, and Corollary 9.5.53 of Volume 9 of the handbook for box G8 of Target T5 (milestone S13, issue #678), in `Singularity/Valuation/T5ExchangeStep.lean`. `T5ExchangeStep.IsExchangeStep` states the conditions (i) to (iii) of a step of the exchange with the Lean Setting S, and `T5ExchangeStep.IsPointedState`, `T5ExchangeStep.IsStep` and `T5ExchangeStep.IsExchange` give the pointed states, the steps on the two sides and the exchange. `T5ExchangeStep.IsExchangeStep.minpoly_eq` shows that $g$ is the minimal polynomial of the created generator $\eta$ over the henselization $N(U)$ of the base, by Proposition 3.59.4, part 3, and `T5ExchangeStep.IsStep.isPointedState_end` shows that a step ends at a pointed state. `T5ExchangeStep.IsExchangeStep.valuation_sub_eq` shows that a step keeps the distances: $\nu(\eta - d) = \nu(t - d)$ for each $d \in N(U)$, so for each $d \in K_0$. `T5ExchangeStep.IsExchange.valuation_sub_eq_firstElement` shows that after each step both generators have the distances of $e_1$ to $K_0$. This gives the hypothesis `hsame` of `T5Isoclinic.IsIsoclinicMove.isGLB_one`, so `T5ExchangeStep.IsExchange.isGLB_one` proves Corollary 9.5.53 for each step $n \ge 1$ of an exchange. The algebraic point condition (Proposition 9.5.43, part 1) is a hypothesis. The claim that $v$ is of algebraic type over $U$, Theorem 9.5.52, parts 4 and 5, and (TERM) are not proved. Box G8, Target T5 and $\mathrm{Res}(p, 4)$ stay open.
