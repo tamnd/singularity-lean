@@ -17581,7 +17581,7 @@ status:
     - name: Singularity.T3QuotedInputs.TemkinSplitDiscOver
       kind: statement
       status: open
-      note: "Volume 9, Theorem 7.4.13 (Theorem 6.9.2, [Tem13, Theorem 3.2.6]) of the handbook with the facts (A1) to (A6), in the field form of Steps 1 and 3 of the proof of Proposition 7.4.15, for Target T3, box K1. It is TemkinSplitDisc with the hypotheses that K contains k and that F is not in C_x. A named statement, not proved. It is the field temkin of T3SplitDiscHypotheses."
+      note: "Volume 9, Theorem 7.4.13 (Theorem 6.9.2, [Tem13, Theorem 3.2.6]) of the handbook with the facts (A1) to (A6), in the field form of Steps 1 and 3 of the proof of Proposition 7.4.15, for Target T3, box K1. It is TemkinSplitDisc with the hypotheses that K contains k and that F is not in C_x. A named statement. T3SplitDiscOfTypeFour.temkinSplitDiscOver_of_typeFour proves it from the named statement TemkinTypeFourSplit (Theorem 7.4.47, part 2, and Remark 7.4.49). It is the field temkin of T3SplitDiscHypotheses."
     - name: Singularity.T3QuotedInputs.temkinSplitDiscOver_of_temkinSplitDisc
       kind: theorem
       status: proved
@@ -18178,6 +18178,30 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.47, part 2, Steps A, B and C, and Remark 7.4.49 of the handbook. There are n0 and Y in the field that F and K_n0 generate such that F lies in the closure of K_n0(Y)."
+    - name: Singularity.T3SplitDiscOfTypeFour.exists_valuation_valuationSubring_eq
+      kind: theorem
+      status: proved
+      note: "A valuation subring W of dimension 1 is the valuation subring of a valuation w with values in NNReal that is not trivial."
+    - name: Singularity.T3SplitDiscOfTypeFour.completeSpace_of_isSeqComplete
+      kind: theorem
+      status: proved
+      note: "If Omega is sequentially complete for the valuation subring of its valuation, then Omega is complete."
+    - name: Singularity.T3SplitDiscOfTypeFour.exists_pow_pow_eq
+      kind: theorem
+      status: proved
+      note: "If each element of a subfield A has a p-th root in A, then each element of A has a p^e-th root in A."
+    - name: Singularity.T3SplitDiscOfTypeFour.exists_finset_level_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, and Remark 7.4.49 of the handbook. The finite set S of TemkinSplitDiscOver: if a^(p^n) is in the closure of K for each a in S, then K_n0 lies in the field of the c with c^(p^n) in the closure of K."
+    - name: Singularity.T3SplitDiscOfTypeFour.splitDiscOver_of_valued
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, and Remark 7.4.49 of the handbook. The conclusion of TemkinSplitDiscOver for a complete field Omega with a valuation with values in NNReal that is not trivial."
+    - name: Singularity.T3SplitDiscOfTypeFour.temkinSplitDiscOver_of_typeFour
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, and Remark 7.4.49 of the handbook. TemkinTypeFourSplit p implies TemkinSplitDiscOver p."
     - name: Singularity.T3SplitCriterion.mem_of_isSplitOver
       kind: theorem
       status: proved
