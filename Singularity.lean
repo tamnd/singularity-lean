@@ -750,6 +750,7 @@ import Singularity.Valuation.T5TestTwoRemoval
 import Singularity.Valuation.T5TestTwoBlock
 import Singularity.Valuation.T5TestTwoGeneric
 import Singularity.Valuation.T5TestTwoReduction
+import Singularity.Valuation.T5TestTwoAlgMax
 import Singularity.Valuation.T5ConditionNR
 import Singularity.Valuation.T5RegimeANonempty
 import Singularity.Valuation.T5HenselInClosure
