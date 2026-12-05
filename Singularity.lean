@@ -514,6 +514,7 @@ import Singularity.Valuation.T3TameDescent
 import Singularity.Valuation.T3TameClosedField
 import Singularity.Valuation.T3GaussPoint
 import Singularity.Valuation.T3OrthogonalPerturb
+import Singularity.Valuation.T3TameClosureDescent
 import Singularity.Valuation.T3KrasnerStep
 import Singularity.Valuation.T3Hyperplane
 import Singularity.Valuation.T3FiniteExtensionHR
