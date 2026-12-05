@@ -18478,6 +18478,102 @@ status:
       kind: theorem
       status: proved
       note: "Route C report, Corollary 1.17, [Tem3, Corollary 6.3.4]. In characteristic p, with a valuation that is not trivial on k, if L contains the closure of k(y) with a finite degree over it, and x in L has a positive distance to k^a, then L has a finite degree over the closure of k(x)."
+    - name: Singularity.T3TameClosedField.isAlgApprox_of_le
+      kind: theorem
+      status: proved
+      note: "Route C report, Part 1. If a field L is approximated by the algebraic closure of k, then so is each field E contained in L."
+    - name: Singularity.T3TameClosedField.isAlgApprox_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: "Route C report, Part 1. A field E that is algebraic over k is approximated by the algebraic closure of k."
+    - name: Singularity.T3TameClosedField.exists_mem_valuation_multiset_sum_le
+      kind: theorem
+      status: proved
+      note: "The ultrametric inequality for a nonempty multiset: some element a has v(sum) <= v(a)."
+    - name: Singularity.T3TameClosedField.isHenselianIn_of_isIntegral
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.14, part 1, of the handbook, the henselian part. If conjugates over K have the same value and E contains K and is integral over K, then conjugates over E have the same value."
+    - name: Singularity.T3TameClosedField.isTameClosed_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Definition 7.13.12, part 1, of the handbook. The predicate IsTameClosed of box K1, written with Valued.v."
+    - name: Singularity.T3TameClosedField.isAlgApprox_iff
+      kind: theorem
+      status: proved
+      note: "Volume 9, Definition 7.13.12 of the handbook. The predicate IsAlgApprox of box K1, written with Valued.v."
+    - name: Singularity.T3TameClosedField.exists_valuation_sub_lt_of_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.13 of the handbook, the key step. If k is tame-closed and L is approximated by the algebraic closure of k, each nonzero b in L has c in k with v(b - c) < v(b)."
+    - name: Singularity.T3TameClosedField.exists_valuation_sub_lt_of_isAlgApprox
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.13 of the handbook, and fact (E2) of the route C report. If K is tame-closed and E contains K and is approximated by the algebraic closure of K, then the distance from x in E to K is not attained."
+    - name: Singularity.T3TameClosedField.valuation_natCast_eq_one
+      kind: theorem
+      status: proved
+      note: "In characteristic p, an integer that is prime to p has the value 1."
+    - name: Singularity.T3TameClosedField.exists_isConjRoot_valuation_sub_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.2 of the handbook, the computation. If the degree of x over K is prime to p, the average c of the conjugates lies in K and some conjugate y has v(x - c) <= v(x - y)."
+    - name: Singularity.T3TameClosedField.exists_mem_forall_valuation_sub_le
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.2 of the handbook. If conjugates over K have the same value and the degree of x over K is prime to p, then the distance from x to K is attained."
+    - name: Singularity.T3TameClosedField.mem_of_not_dvd_natDegree
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.14, part 2, of the handbook, and Lemma 1.1 of the route C report. Over a tame-closed field K with equal values of conjugates, an element of degree prime to p lies in K."
+    - name: Singularity.T3TameClosedField.mem_of_aeval_eq_zero_of_natDegree_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.14, part 3, of the handbook, and Corollary 1.2 (i) of the route C report. Each root of a nonzero polynomial over K of degree less than p lies in K."
+    - name: Singularity.T3TameClosedField.splits_of_natDegree_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.14, part 3, of the handbook, and Corollary 1.2 (i) of the route C report. A polynomial over K of degree less than p is a product of linear factors over K."
+    - name: Singularity.T3TameClosedField.isTameClosed_of_isAlgApprox
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.14, part 1, and remark (R2) of Definition 7.13.12, of the handbook. A field L that contains a tame-closed field k, is approximated by the algebraic closure of k and has equal values of conjugates is tame-closed."
+    - name: Singularity.T3TameClosedField.isTameClosed_of_isIntegral
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.14, part 1, of the handbook. An integral extension of a tame-closed field with equal values of conjugates is tame-closed."
+    - name: Singularity.T3TameClosedField.exists_isSeparable_pow
+      kind: theorem
+      status: proved
+      note: "In characteristic p, some power x^(p^n) of an integral element x is separable."
+    - name: Singularity.T3TameClosedField.finrank_adjoin_eq_of_pow_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.13.15, Step 2, of the handbook. If y is not in K and y^p is in K, then [K(y) : K] = p."
+    - name: Singularity.T3TameClosedField.exists_card_algEquiv_eq_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.13.15, Step 1, of the handbook. If each element of degree prime to p of a finite Galois extension M of K lies in K, then Gal(M | K) is a p-group."
+    - name: Singularity.T3TameClosedField.exists_le_finrank_eq_of_card_eq_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.13.15, Step 1, of the handbook. In a finite Galois p-extension M of K, each field E0 /= K between K and M contains a field of degree p over K."
+    - name: Singularity.T3TameClosedField.exists_finrank_eq_of_isSeparable
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.13.15, Step 1, of the handbook, and Corollary 1.2 (ii) of the route C report. Over a tame-closed field K with equal values of conjugates, a separable y not in K gives a field E in K(y) with [E : K] = p."
+    - name: Singularity.T3TameClosedField.exists_le_adjoin_finrank_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.13.15 of the handbook, and Corollary 1.2 (ii) of the route C report. An integral element x not in K gives a field E in K(x) with [E : K] = p."
+    - name: Singularity.T3TameClosedField.exists_le_relfinrank_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.13.15 of the handbook, the first step of the tower. A field E /= K that is integral over K contains a field E1 with [E1 : K] = p."
+    - name: Singularity.T3TameClosedField.exists_relfinrank_eq_pow
+      kind: theorem
+      status: proved
+      note: "Volume 9, Corollary 7.13.15 of the handbook, and Corollary 1.2 (ii) of the route C report. A finite extension of a tame-closed field K with equal values of conjugates has a degree p^n over K."
     - name: Singularity.T3KrasnerStep.mem_range_of_isApprox
       kind: theorem
       status: proved
