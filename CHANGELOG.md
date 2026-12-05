@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T8RegularLocalUFD.lean`, box U9 of the plan for the theorem of Auslander and Buchsbaum ([Mat89, Theorem 20.3], Volume 1, Section 1.3 of the handbook, node SG00000023) for Target T8 (milestone S16, issue #686). `Singularity.T8RegularLocalUFD.regularLocalUFD` proves the statement `RegularLocalUFD k K` of step B3 of the projective bridge, so this statement is no longer a named hypothesis. `lemmaSix_model_of_isRegularModel` is Lemma 12.7.6 of Volume 9 of the handbook for a regular model with no named hypothesis. The docstrings of `T8LemmaSixModel.lean` and `T8TraceIdealFactorial.lean` now point to this proof.
+
 ## 0.10.3 - 2026-12-05
 
 ### Added

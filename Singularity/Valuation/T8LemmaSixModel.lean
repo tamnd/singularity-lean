@@ -14,7 +14,7 @@ Lemma 12.7.6 of Volume 9 of the handbook says this. Let `X` be a regular quasi-p
 
 In the language of models, the blowup of `U` along a finite set `T ⊆ K` is the model `extendModel U T`. The ideal `J` is the trace ideal sheaf of `T`: on a chart `C` of `U`, it is the trace ideal `T · (C : T)` of `T` over `C` (`Singularity.T8TraceIdeal.traceIdeal`), with a finite set of generators `traceGens C T ⊆ C`. Let the local ring `C_P` at the center of a valuation be factorial. Then `T` has a greatest common divisor `g` over `C_P`, and the trace ideal over `C_P` is the ideal that `T / g` generates (`Singularity.T8TraceIdealFactorial.exists_map_traceIdeal_eq_span`). So the ideal that `T` generates at the center is `g` times the ideal of `J`, and step B2 (`Singularity.T8BlowupModelScale`) shows that the blowups along `J` and along `T` have the same local rings. Where `T` is principal, the trace ideal is the unit ideal (`Singularity.T8TraceIdeal.traceIdeal_eq_top_of_isPrincipalIn`), so `V(J)` is in the non-principal locus `N` of `T`. The codimension hypothesis of the handbook is not necessary in this form, because the trace ideal is the unit ideal exactly where `T` is principal.
 
-The local rings of a regular model are factorial by the theorem of Auslander and Buchsbaum [Mat, Theorem 20.3]. This theorem is not in Mathlib. The file keeps it as the named hypothesis `RegularLocalUFD k K`, as the plan asks.
+The local rings of a regular model are factorial by the theorem of Auslander and Buchsbaum [Mat, Theorem 20.3]. This theorem is not in Mathlib. The file states it as the proposition `RegularLocalUFD k K`, as the plan asks. The file `Singularity.Valuation.T8RegularLocalUFD` proves it (`Singularity.T8RegularLocalUFD.regularLocalUFD`), from `Singularity.Algebra.uniqueFactorizationMonoid_of_isRegularLocalRing`. That file imports this file, so this file keeps `RegularLocalUFD k K` as a hypothesis.
 
 ## Main definitions
 
@@ -33,7 +33,7 @@ The local rings of a regular model are factorial by the theorem of Auslander and
 
 ## The statement of the plan
 
-The plan states the result as "`blowupModel U J = W_U` and `V(J) ⊆ N`". Here `W_U` is the blowup `extendModel U T = blowupModel U (fun _ => T)`, and the equality is the equality of the local rings: `HasLocalRingsIn` in both directions. `V(J) ⊆ N` is the statement that `1` is in the ideal of `J` at each center where `T` is principal. The plan asks that the local rings of `U` are factorial. The main theorem `lemmaSix_model` has this hypothesis, and `lemmaSix_model_of_regularLocalUFD` gets it from `RegularLocalUFD` for a regular model. The statement needed no other fix.
+The plan states the result as "`blowupModel U J = W_U` and `V(J) ⊆ N`". Here `W_U` is the blowup `extendModel U T = blowupModel U (fun _ => T)`, and the equality is the equality of the local rings: `HasLocalRingsIn` in both directions. `V(J) ⊆ N` is the statement that `1` is in the ideal of `J` at each center where `T` is principal. The plan asks that the local rings of `U` are factorial. The main theorem `lemmaSix_model` has this hypothesis, and `lemmaSix_model_of_regularLocalUFD` gets it from `RegularLocalUFD` for a regular model. `Singularity.T8RegularLocalUFD.lemmaSix_model_of_isRegularModel` is the same result without the hypothesis `RegularLocalUFD`. The statement needed no other fix.
 
 ## References
 
@@ -277,7 +277,7 @@ theorem lemmaSix_model {U : Set (Subalgebra k K)} (hU : IsModel k U) {T : Finset
     (isScaledAtCenters_traceGens hU.2.2.1 ht₀ ht0 hUFD)
 
 variable (k K) in
-/-- **The theorem of Auslander and Buchsbaum, for the charts of models.** For each affine model `A` of `K/k` and each prime `P` of `A`, if the local ring `A_P` is regular, then it is factorial [Mat, Theorem 20.3]. This is known mathematics, but it is not in Mathlib. The projective bridge keeps it as a named hypothesis. -/
+/-- **The theorem of Auslander and Buchsbaum, for the charts of models.** For each affine model `A` of `K/k` and each prime `P` of `A`, if the local ring `A_P` is regular, then it is factorial [Mat, Theorem 20.3]. This is known mathematics, but it is not in Mathlib. `Singularity.T8RegularLocalUFD.regularLocalUFD` proves it (Volume 1, Section 1.3 of the handbook, node SG00000023). -/
 def RegularLocalUFD : Prop :=
   ∀ A : Subalgebra k K, IsAffineModel A → ∀ P : PrimeSpectrum A,
     IsRegularLocalRing (Localization.AtPrime P.asIdeal) →
