@@ -19106,6 +19106,42 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.47, part 2, and Theorem 7.13.36 of the handbook. TemkinSplitDiscOver p from the three named hypotheses hreg, hA and hdesc."
+    - name: Singularity.T3TypeFourTower.GeneratorStepStatement
+      kind: statement
+      status: known
+      note: "Volume 9, Theorem 7.13.29 of the handbook, the claim (*) of its proof, box K3 of issue #673. Let k be perfect and tame-closed, let E contain k, be closed, approximated and split over k, and let t be a split coordinate over k with [E : cl k(t)] = p. Then E is in the closure of k(T) for some T in E. Steps 2 to 6 of the proof prove it. It is a definition, not an axiom."
+    - name: Singularity.T3TypeFourTower.isAlgApprox_topologicalClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Definition 7.13.12 of the handbook. The closure of a field that is approximated by the algebraic closure of k is approximated."
+    - name: Singularity.T3TypeFourTower.isSplitOver_topologicalClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.4 of the handbook. The closure of a field that is split over k is split over k."
+    - name: Singularity.T3TypeFourTower.exists_valuation_ne_of_isSplitAt
+      kind: theorem
+      status: proved
+      note: "If T is a split coordinate over l, then l has an element x with v x different from 0 and from 1."
+    - name: Singularity.T3TypeFourTower.exists_isSplitAt_of_mem_adjoinClosure
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.29, Step 0, of the handbook, with Lemma 7.4.38. If T is in a closed field E that is approximated and split over k, and the closure of k(T) contains an element z that is not a limit of elements algebraic over k, then T is a split coordinate over k."
+    - name: Singularity.T3TypeFourTower.finiteDimensional_topologicalClosure_of_coord
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 7.13, fact (F1), of the handbook. The closure of L has a finite degree over the closure of k(z) for the coordinate z of L."
+    - name: Singularity.T3TypeFourTower.exists_eq_adjoinClosure_of_step
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.29, Step 1, of the handbook, with Lemma 7.13.14, part 1, and Corollary 7.13.15. From the claim (*), a closed field E that is approximated and split over k and finite over the closure of k(t) is the closure of k(T) for some T in E."
+    - name: Singularity.T3TypeFourTower.exists_generator_of_step
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.29 of the handbook, Theorem A, from the claim (*) GeneratorStepStatement, with the last perturbation by Lemmas 7.13.27 and 7.13.28. This is the hypothesis hA of T3TameClosureDescent.exists_generator, with the claim (*) as the one named hypothesis."
+    - name: Singularity.T3TypeFourTower.typeFourGeneratorStatement_of_step
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.29 of the handbook. T3TypeFourSplit.TypeFourGeneratorStatement p from the claim (*) GeneratorStepStatement for each complete algebraically closed field of characteristic p."
     - name: Singularity.T3TameClosedField.isAlgApprox_of_le
       kind: theorem
       status: proved
