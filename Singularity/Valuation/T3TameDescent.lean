@@ -28,9 +28,9 @@ Step 4. Take `ϖ` from Lemma 7.4.39, part 4, and put `T = ϖ⁻¹ Y_χ`. Then `T
 
 ## The scope
 
-* The theorem uses Lemma 7.4.39, parts 1, 2 and the first claim of part 3, as hypotheses: the structure `TameBaseChange`, and `IsOneDimTypeFour` and `IsSplitOver` (or the hypotheses of Lemma 7.4.38) for `l ≤ Ml`. The group `G` is commutative. This is the quoted first claim of Lemma 7.4.39, part 4. `T3TameBaseChange.algEquiv_mul_comm_of_kummer` proves it in the Kummer case.
+* The theorem uses Lemma 7.4.39, parts 1, 2 and the first claim of part 3, as hypotheses: the structure `TameBaseChange`, and `IsOneDimTypeFour` and `IsSplitOver` (or the hypotheses of Lemma 7.4.38) for `l ≤ Ml`. The group `G` is commutative. This is the quoted first claim of Lemma 7.4.39, part 4. `T3TameBaseChange.algEquiv_mul_comm_of_kummer` proves it in the Kummer case. In the Kummer case `T3TameKummer.exists_generator_of_kummer` proves all these hypotheses, and it also proves the claim `dist(T, κ) = dist(T, κ^a)`.
 * The proof of Step 4 does not use the degree `[Ml : M] = n` or the fact (F1).
-* The claim `dist(T, κ) = dist(T, κ^a)` of part 1 and part 2 of the theorem (a base that is not perfect) are not in this file.
+* The claim `dist(T, κ) = dist(T, κ^a)` of part 1 and part 2 of the theorem (a base that is not perfect) are not in this file. The claim is in `T3TameKummer.exists_generator_of_kummer`.
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it, and it does not prove a part of a proof of it.
 
 ## References
