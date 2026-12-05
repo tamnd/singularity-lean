@@ -31949,6 +31949,58 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. The form of propertyMSecondLevel_of_exchangeOnClassO with the termination AlgebraicTypeTermination.'
+    - name: Singularity.T5AttainmentPartner.lt_of_le_nsmul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.68 of the handbook (attainment decides the partner). If D < 0 and D <= p x, then D < x.'
+    - name: Singularity.T5AttainmentPartner.lt_weight_sub_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.68 of the handbook (attainment decides the partner). The weights of F_1 - C + P are greater than D where the three weights are.'
+    - name: Singularity.T5AttainmentPartner.le_nsmul_weight
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.68 of the handbook (attainment decides the partner). Theorem 9.68.1, Step 3: if F'' = F_1 - C + P + C^p, D < 0, w_i(F_1) > D for i >= 2, w_i(P) > D and w_i(F'') >= D for i >= 1, then p w_k(C) >= D for each k >= 1.'
+    - name: Singularity.T5AttainmentPartner.tie_core
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.68 of the handbook (attainment decides the partner). Theorem 9.68.1, Step 4: each index j >= 2 with w_j(F'') = D has p | j, p w_{j/p}(C) = D and beta_j(F'') = p beta_{j/p}(C).'
+    - name: Singularity.T5AttainmentPartner.lt_weight_of_lt_val
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.68 of the handbook (attainment decides the partner). Theorem 9.68.1, the bound of Step 1: in a frame, P in B[X] with nu(P(W)) > D has w_i(P) > D for each i >= 1, by Proposition 9.26.6.'
+    - name: Singularity.T5AttainmentPartner.ComparisonData
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.68 of the handbook (attainment decides the partner). Steps 0 and 1 of the proof of Theorem 9.68.1: F_1, C, P in B[X] with F'' = F_1 - C + P + C^p, w_i(F_1) > D for i >= 2 and nu(P(W)) > D. They need Lemma 9.26.10, Proposition 9.42.1 and Lemma 4.2.19. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5AttainmentPartner.tie_of_comparison
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.68 of the handbook (attainment decides the partner). Theorem 9.68.1 from Steps 0 and 1 (ComparisonData): in a frame with D < 0 and mu_{F''} = D, each j in M(F'') with j >= 2 has p | j, p w_{j/p}(C) = D, beta_j(F'') = p beta_{j/p}(C) and beta_j(F'') in p Gamma.'
+    - name: Singularity.T5AttainmentPartner.xi_lt_chi_of_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.68 of the handbook (attainment decides the partner). Lemma 9.68.11, the core: if p delta = nu(a) + lambda and a != 0, the bound (I) in the other frame gives nu(theta + a_1'') + lambda < p(delta + lambda'').'
+    - name: Singularity.T5AttainmentPartner.xi_lt_chi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.68 of the handbook (attainment decides the partner). Lemma 9.68.11 for two abstract frames, from Theorem 9.35.20 with the lower bound OddWeightLowerBound.'
+    - name: Singularity.T5AttainmentPartner.xi₁_lt_chi₂
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.68 of the handbook (attainment decides the partner). Lemma 9.68.11, part 1: if delta_2 is finite and not attained in N_1, then xi_1 < chi_2. The lower bound of Theorem 9.35.20 is a hypothesis.'
+    - name: Singularity.T5AttainmentPartner.xi₂_lt_chi₁
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.68 of the handbook (attainment decides the partner). Lemma 9.68.11, part 2: if delta_1 is finite and not attained in B_2, then xi_2 < chi_1. The lower bound of Theorem 9.35.20 is a hypothesis.'
+    - name: Singularity.T5AttainmentPartner.xi₁_lt_chi₂_independent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.68 of the handbook (attainment decides the partner). Lemma 9.68.11, part 1, in Setting H with an independent pair, with no lower bound as a hypothesis.'
+    - name: Singularity.T5AttainmentPartner.xi₂_lt_chi₁_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.68 of the handbook (attainment decides the partner). Lemma 9.68.11, part 2, in Setting H with the condition (H), with no lower bound as a hypothesis.'
     - name: Singularity.T5LambdaTwoInfinite.ClosureCoordinate
       kind: statement
       status: open

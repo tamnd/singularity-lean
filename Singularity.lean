@@ -782,6 +782,7 @@ import Singularity.Valuation.T5CellThree
 import Singularity.Valuation.T5ClassO
 import Singularity.Valuation.T5Exchange
 import Singularity.Valuation.T5ClosureAbsorption
+import Singularity.Valuation.T5AttainmentPartner
 import Singularity.Valuation.T5SettingSMain
 import Singularity.Valuation.T5DerivationBound
 import Singularity.Valuation.T5Ostrowski
