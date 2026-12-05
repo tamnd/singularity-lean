@@ -20,7 +20,9 @@ This module serves Target T7 of issue #685 (boxes A5, B7 and Level 7). It proves
 * `goodRingLeHenselization` proves the named statement `Singularity.GoodRingLeHenselization` (Proposition 3.50.5): a good ring of `K` with parameters `(x, t)` puts `K` in the henselization of `k(x, t)`.
 * `goodRingMonomialOfPropertyM` proves the named statement `Singularity.GoodRingMonomialOfPropertyM` (Lemma 3.50.6 for `A = k`): the property M gives a good ring on which each element of a finite set is a unit times a monomial.
 
-So the ramified radical step `Singularity.PropertyMRamifiedRadicalStep` (box B7), case R of the step of Target T7 (box A5, first part) and Theorem 11.8.7 need only the open named statement `Singularity.T3Assembly.RationalM` (`propertyMRamifiedRadicalStep`, `propertyMPthRootStepRamified` and `propertyMPthRootStep_iff_defect`).
+* `exists_isGoodRing_of_isState` is Lemma 3.50.6 over a given state: if each element of a finite set is a monomial of a state `(A₁, D₁)`, then a good ring `A ⊇ A₁` makes each of them a unit times a monomial. `Singularity.Valuation.T7RadicalStepM` uses it.
+
+So the ramified radical step `Singularity.PropertyMRamifiedRadicalStep` (box B7), case R of the step of Target T7 (box A5, first part) and Theorem 11.8.7 follow from the named statement `Singularity.T3Assembly.RationalM` (`propertyMRamifiedRadicalStep`, `propertyMPthRootStepRamified` and `propertyMPthRootStep_iff_defect`). The module `Singularity.Valuation.T7RadicalStepM` proves them with no hypothesis.
 -/
 
 open IsLocalRing Polynomial
@@ -450,27 +452,20 @@ theorem exists_not_isUnit_sub_of_isState {k K : Type*} [Field k] [Field K] [Alge
 
 open scoped Classical in
 set_option maxHeartbeats 1600000 in
-/-- **Good rings from the property M** (Volume 9, Lemma 3.50.6 of the handbook, for `A = k`). Let `k` be algebraically closed, let `K` have transcendence degree `m + 1` over `k`, and let `V` have residue field `k` and rational rank `m`. If `K` has the property M for `V`, then for each finite set `Z` of nonzero elements of `K` there is a good ring `A` with parameters `(x, t)` such that each `z ∈ Z` is a unit of `A` times a Laurent monomial in `x`, with exponents in `ℕ` if `v(z) ≤ 1`.
+/-- **Good rings from a state** (Volume 9, Lemma 3.50.6 of the handbook, Steps 3 to 6). Let `k` be algebraically closed, let `K` have transcendence degree `m + 1` over `k`, and let `V` have residue field `k` and rational rank `m`. Let `(A₁, D₁)` be a state of `K`. Let `z_1, ..., z_m` be nonzero elements with free values, and let `Z` be a finite set. Assume that each element of `Z` and each `z_i` is a monomial of `(A₁, D₁)`. Then there is a good ring `A ⊇ A₁` with parameters `(x, t)` such that each `z ∈ Z` is a unit of `A` times a Laurent monomial in `x`, with exponents in `ℕ` if `v(z) ≤ 1`.
 
-The proof follows the handbook. Take `z_1, ..., z_m` with free values, and apply the property M to `Z` and the `z_i`. This gives a state `(A₁, D₁)` and a regular system of parameters `T ⊇ D₁` of `A₁` with `m + 1` elements, such that each element of `Z` and each `z_i` is a unit times a monomial in `T`. So the values of `T` span a group of rank `m`, and `m` of them are independent (`exists_equiv_option`). The lattice of `Singularity.T2ChartStep.exists_lattice` and the monomial transform `Singularity.T2MonomialTransform.monomialTransform` then give the good ring. -/
-theorem exists_isGoodRing_of_hasPropertyM {k K : Type u} [Field k] [IsAlgClosed k] [Field K]
+Complete `D₁` to a regular system of parameters `T` of `A₁` with `m + 1` elements. The values of `T` span a group of rank `m`, and `m` of them are independent (`exists_equiv_option`). The lattice of `Singularity.T2ChartStep.exists_lattice` and the monomial transform `Singularity.T2MonomialTransform.monomialTransform` then give the good ring. -/
+theorem exists_isGoodRing_of_isState {k K : Type u} [Field k] [IsAlgClosed k] [Field K]
     [Algebra k K] {m : ℕ} (htr : Algebra.trdeg k K = (m + 1 : ℕ)) {V : ValuationSubring K}
     [Algebra k V] [IsScalarTower k V K]
     (hres : Function.Surjective (algebraMap k (ResidueField V))) (hr : rationalRank V = m)
-    (hM : HasPropertyM k V) {Z : Finset K} (hZ : ∀ z ∈ Z, z ≠ 0) :
-    ∃ (A : Subalgebra k K) (x : Fin m → A) (t : A), IsGoodRing V A x t ∧
+    {A1 : Subalgebra k K} {D1 : Finset A1} (hst1 : IsState V A1 D1) {z : Fin m → K}
+    (hz0 : ∀ i, z i ≠ 0) (hz : T1DescentAssembly.HasFreeValues V z) {Z : Finset K}
+    (hmono : ∀ y ∈ Z ∪ Finset.univ.image z, IsMonomial A1 D1 y) :
+    ∃ (A : Subalgebra k K) (x : Fin m → A) (t : A), IsGoodRing V A x t ∧ A1 ≤ A ∧
       ∀ z ∈ Z, ∃ (w : A) (a : Fin m → ℤ), IsUnit w ∧
         z = (w : K) * laurentMonomial (fun i => (x i : K)) a ∧
           (V.valuation z ≤ 1 → ∀ i, 0 ≤ a i) := by
-  -- Step 1: the property M for `Z` and elements `z_i` with free values.
-  obtain ⟨z, hz0, hz⟩ := exists_hasFreeValues hr m le_rfl
-  obtain ⟨⟨A0, D0, hst0⟩, hMs⟩ := hM
-  obtain ⟨A1, D1, ⟨hst1, -, -⟩, hmono, -⟩ := hMs A0 D0 hst0 (Z ∪ Finset.univ.image z) (by
-    intro s hs
-    rcases Finset.mem_union.1 hs with hs | hs
-    · exact hZ s hs
-    · obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hs
-      exact hz0 i)
   obtain ⟨hreg, hess, hfr, hmem, hdom, s', hdisj, hrsp⟩ := id hst1
   have := hreg
   have := hess
@@ -701,7 +696,7 @@ theorem exists_isGoodRing_of_hasPropertyM {k K : Type u} [Field k] [IsAlgClosed 
   have hζfun : (fun q => ((ζ (some q) : A') : K)) = fun q => laurentMonomial ηK (W q) :=
     funext hζs
   refine ⟨A', fun q => ζ (some q), ζ none, ⟨hreg', hess', hfr', hmem', hdom',
-    hinj'.comp (Option.some_injective _), ?_, ?_, ?_⟩, ?_⟩
+    hinj'.comp (Option.some_injective _), ?_, ?_, ?_⟩, hAA', ?_⟩
   · rintro ⟨l, hl⟩
     exact Option.some_ne_none l (hinj' hl)
   · rw [hins]
@@ -722,6 +717,30 @@ theorem exists_isGoodRing_of_hasPropertyM {k K : Type u} [Field k] [IsAlgClosed 
     refine (haZ y hy).trans ?_
     rw [Subalgebra.coe_mul, Subalgebra.coe_inclusion, hspw, hlmζ, hdec (aZ y)]
     ring
+
+open scoped Classical in
+/-- **Good rings from the property M** (Volume 9, Lemma 3.50.6 of the handbook, for `A = k`). Let `k` be algebraically closed, let `K` have transcendence degree `m + 1` over `k`, and let `V` have residue field `k` and rational rank `m`. If `K` has the property M for `V`, then for each finite set `Z` of nonzero elements of `K` there is a good ring `A` with parameters `(x, t)` such that each `z ∈ Z` is a unit of `A` times a Laurent monomial in `x`, with exponents in `ℕ` if `v(z) ≤ 1`.
+
+The proof follows the handbook. Take `z_1, ..., z_m` with free values, and apply the property M to `Z` and the `z_i`. This gives a state in which each element of `Z` and each `z_i` is a monomial, and `exists_isGoodRing_of_isState` gives the good ring. -/
+theorem exists_isGoodRing_of_hasPropertyM {k K : Type u} [Field k] [IsAlgClosed k] [Field K]
+    [Algebra k K] {m : ℕ} (htr : Algebra.trdeg k K = (m + 1 : ℕ)) {V : ValuationSubring K}
+    [Algebra k V] [IsScalarTower k V K]
+    (hres : Function.Surjective (algebraMap k (ResidueField V))) (hr : rationalRank V = m)
+    (hM : HasPropertyM k V) {Z : Finset K} (hZ : ∀ z ∈ Z, z ≠ 0) :
+    ∃ (A : Subalgebra k K) (x : Fin m → A) (t : A), IsGoodRing V A x t ∧
+      ∀ z ∈ Z, ∃ (w : A) (a : Fin m → ℤ), IsUnit w ∧
+        z = (w : K) * laurentMonomial (fun i => (x i : K)) a ∧
+          (V.valuation z ≤ 1 → ∀ i, 0 ≤ a i) := by
+  obtain ⟨z, hz0, hz⟩ := exists_hasFreeValues hr m le_rfl
+  obtain ⟨⟨A0, D0, hst0⟩, hMs⟩ := hM
+  obtain ⟨A1, D1, ⟨hst1, -, -⟩, hmono, -⟩ := hMs A0 D0 hst0 (Z ∪ Finset.univ.image z) (by
+    intro s hs
+    rcases Finset.mem_union.1 hs with hs | hs
+    · exact hZ s hs
+    · obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hs
+      exact hz0 i)
+  obtain ⟨A, x, t, hA, -, hZA⟩ := exists_isGoodRing_of_isState htr hres hr hst1 hz0 hz hmono
+  exact ⟨A, x, t, hA, hZA⟩
 
 /-- **Lemma 3.50.6 holds.** The named statement `Singularity.GoodRingMonomialOfPropertyM` is true. The proof does not use that `K` is a function field or that `V` has rank 1. -/
 theorem goodRingMonomialOfPropertyM (p m : ℕ) : GoodRingMonomialOfPropertyM.{u} p m := by

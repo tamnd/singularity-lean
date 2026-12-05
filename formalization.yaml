@@ -27331,16 +27331,16 @@ status:
       note: 'Part of the work on Target T7 (issue #685), Level 7. The form M of Target T7, Volume IX, Definition 11.8.2 of the handbook. Let K be a function field of transcendence degree r + 1 over an algebraically closed field k of characteristic p, with a valuation V of rank 1, residue field k and rational rank r, and assume that K has the property M. Then K(z) with z^p = a, a not a p-th power, has the property M. A named statement, not an axiom. It is open for r at least 3 and p prime.'
     - name: Singularity.PropertyMPthRootStepRamified
       kind: statement
-      status: open
-      note: 'Part of the work on Target T7 (issue #685), Level 7. The form M of Target T7 in case R, Volume IX, Proposition 11.8.3 of the handbook (Proposition 2.8.17, part 3) for the property M. It follows from PropertyMRamifiedRadicalStep.'
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. The form M of Target T7 in case R, Volume IX, Proposition 11.8.3 of the handbook (Proposition 2.8.17, part 3) for the property M. It follows from PropertyMRamifiedRadicalStep. Proved with no hypothesis by T7RadicalStepM.propertyMPthRootStepRamified.'
     - name: Singularity.PropertyMPthRootStepDefect
       kind: statement
       status: open
       note: 'Part of the work on Target T7 (issue #685), Level 7. The form M of Target T7 in case D. This is Problem 2.8.19 of Volume IX of the handbook for the property M (Theorem 11.8.7, statement 2). A named statement, not an axiom. It is open when the value group is not finitely generated and r is at least 3.'
     - name: Singularity.PropertyMRamifiedRadicalStep
       kind: statement
-      status: open
-      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX, Lemma 3.50.10 of the handbook for l = p, with Proposition 3.50.7 to pass from good rings to the property M. If K has the property M and the value of g is not in p Gamma, then K(z) with z^p = g has the property M. A named statement, not an axiom. The handbook proof uses Lemmas 3.50.2, 3.50.3 and 3.50.6 and Proposition 3.50.5, and these are not in Lean.'
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX, Lemma 3.50.10 of the handbook for l = p, with Proposition 3.50.7 to pass from good rings to the property M. If K has the property M and the value of g is not in p Gamma, then K(z) with z^p = g has the property M. A named statement, not an axiom. The handbook proof uses Lemmas 3.50.2, 3.50.3 and 3.50.6 and Proposition 3.50.5. Proved with no hypothesis by T7RadicalStepM.propertyMRamifiedRadicalStep (Theorem 11.31.6, part 1, with Proposition 11.31.4).'
     - name: Singularity.PropertyMPthRootStepFinitelyGenerated
       kind: statement
       status: proved
@@ -27517,6 +27517,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7. Volume IX, Lemma 3.50.10 of the handbook, Steps 2 to 5, for each prime l: if A is a good ring of K with parameters (x, t), u is a unit of A, z^l = u x^a and l does not divide all a_i, then K[z] has a good ring with parameters (x'', t) that contains A. The proof uses the toric chart and the dimension formula in place of Lemma 3.50.3.'
+    - name: Singularity.T7RamifiedStep.IsUnitMonomial
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. The element y is a unit of A times a Laurent monomial in x. The chart exists_isGoodRing_of_pow_eq now says that z and each x_i have this form for the new parameters.'
+    - name: Singularity.T7RamifiedStep.IsUnitMonomial.isMonomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. A unit times a Laurent monomial in injective parameters is a monomial of the state given by the parameters.'
     - name: Singularity.T7RamifiedStep.propertyMRamifiedRadicalStep_of_goodRing
       kind: theorem
       status: proved
@@ -27797,6 +27805,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7. If m + 1 elements of an abelian group span a group that contains m independent elements, and no m + 1 elements are independent, then m of the elements are independent and a nonzero multiple of the last one lies in their span.'
+    - name: Singularity.T7GoodRing.exists_isGoodRing_of_isState
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. Volume IX, Lemma 3.50.6 of the handbook over a given state: if each element of a finite set Z is a monomial of a state (A1, D1), then a good ring A that contains A1 makes each element of Z a unit times a monomial in x, with exponents in N if the value is at most 1.'
     - name: Singularity.T7GoodRing.exists_isGoodRing_of_hasPropertyM
       kind: theorem
       status: proved
@@ -27837,6 +27849,34 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7. Volume IX, Theorem 11.8.7 of the handbook: given the quoted input LimitStepFactsRF ([Nar21], [NN], [Kuh10]), the form M of Target T7 is equivalent to the statement in case D.'
+    - name: Singularity.T7RadicalStepM.exists_isGoodRing_isUnitMonomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. Volume IX, Lemmas 3.50.6 and 3.50.10 of the handbook: if z^p = g and the value of g is not in p Gamma, then for a finite set C of nonzero elements of K the field K(z) has a good ring on which z and each c in C are a unit times a Laurent monomial.'
+    - name: Singularity.T7RadicalStepM.eq_of_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. If z^p = g and the value of g is not in p Gamma, then two terms c z^i and d z^j with i, j < p and the same value have i = j.'
+    - name: Singularity.T7RadicalStepM.exists_sum_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. A sum of nonzero terms with distinct values, whose quotients of value at most 1 lie in the ring B of a state, is its leading term times an element of B of value 1.'
+    - name: Singularity.T7RadicalStepM.hasPropertyM_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, boxes A5 and B7. Volume IX, Theorem 11.31.6 of the handbook, part 1, for s = 1 and l = p, with Proposition 11.31.4: if K has the property M, z^p = g and the value of g is not in p Gamma, then K(z) has the property M. No named hypothesis.'
+    - name: Singularity.T7RadicalStepM.propertyMRamifiedRadicalStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. The named statement PropertyMRamifiedRadicalStep holds for each prime p, with no hypothesis. It does not use RationalM or LimitStepFactsRF. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RadicalStepM.propertyMPthRootStepRamified
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box A5, first part. Volume IX, Proposition 11.8.3 of the handbook (Proposition 2.8.17, part 3): case R of the step of Target T7 keeps the property M, with no hypothesis.'
+    - name: Singularity.T7RadicalStepM.propertyMPthRootStep_iff_defect
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. Volume IX, Theorem 11.8.7 of the handbook: the form M of Target T7 is equivalent to the statement in case D, with no hypothesis.'
     - name: Singularity.T8Nagata.div_mem_centerLocalRing
       kind: theorem
       status: proved
