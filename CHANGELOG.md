@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.22 - 2026-12-05
+
 ### Added
 
 - Add `Singularity/Valuation/T8ProjSchemeModel.lean`, step B5 of the plan for the projective bridge of Target T8 (milestone S16, issue #686), part 3: the input side of the bridge is quasi-projective. `Singularity.T8ProjSchemeModel.modelToProj` glues the charts of a projective closure `projModel k T` to a map to the scheme $\operatorname{Proj} k[T t]$ of Mathlib, and `isOpenImmersion_modelToProj` and `modelToProj_projStructureMap` show that it is an open immersion over $\operatorname{Spec} k$. `isQuasiProjectiveOver_modelScheme` proves that the scheme of a model $U$ with its local rings in a projective normal complete model $X$ is quasi-projective over $k$ (`Singularity.IsQuasiProjectiveOver`). `#print axioms` gives only `propext`, `Classical.choice` and `Quot.sound`.
