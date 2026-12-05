@@ -822,6 +822,8 @@ import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5KrasnerClass
 import Singularity.Valuation.T5StepCriterion
 import Singularity.Valuation.T5SeparableCellTwo
+import Singularity.Valuation.T5MAscent
+import Singularity.Valuation.T5ExchangeCellFour
 import Singularity.Valuation.T8Statements
 import Singularity.Valuation.T8Models
 import Singularity.Valuation.T6Statements
