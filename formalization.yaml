@@ -34593,6 +34593,266 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. Lemma 9.76.7, part 3, the ramification index.'
+    - name: Singularity.T5PurelyInseparableApproximation.IsBoundedWith
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. A derivation `D` of `L` over `R` is bounded with the constant `γ` for the valuation `v` if `v (D y) ≤ γ * v y` for each `y` (Volume 9, Section 9.11 of the handbook, in multiplicative notation: `ν(D y) ≥ ν(y) - C`).'
+    - name: Singularity.T5PurelyInseparableApproximation.map_aeval_of_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. If `D t = 1`, then `D (f(t)) = f''(t)` for each polynomial `f` over `R`.'
+    - name: Singularity.T5PurelyInseparableApproximation.map_pow_sub_aeval
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. If `D t₁ = 1` and `D t₂ = 0`, then `D (t₂ ^ N - r(t₁)) = -r''(t₁)` (Volume 9, the proofs of Corollary 9.80.5 and Theorem 9.80.13, part 2, of the handbook).'
+    - name: Singularity.T5PurelyInseparableApproximation.isBoundedWith_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Lemma 9.80.4, part 1 (the boundedness test, Volume 9 of the handbook). Let `D` be a derivation of `L` over `R` with `D t = 1`, and let each element of `L` be a quotient `f(t) / g(t)` of polynomials over `R`. Then `D` is bounded with the constant `γ` if and only if `v (f''(t)) ≤ γ * v (f(t))` for each polynomial `f` over `R` with `f''(t) ≠ 0`. The proof uses the quotient rule.'
+    - name: Singularity.T5PurelyInseparableApproximation.boundedness_condition_of_tower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Lemma 9.80.4, part 2, from the bigger field to the smaller field (Volume 9 of the handbook). If the condition of part 1 holds over a bigger coefficient ring `R''`, then it holds over `R`, since each polynomial over `R` is a polynomial over `R''`.'
+    - name: Singularity.T5PurelyInseparableApproximation.valuation_derivative_le_of_isBoundedWith
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Corollary 9.80.5 (forward relations and continuity, Volume 9 of the handbook), for an approximation `a` in the field. Let `D t₁ = 1`, `D t₂ = 0`, let `D` be bounded with the constant `γ`, and let `a ^ p ^ e = r(t₁)`. Then `v (r''(t₁)) ≤ γ * v (t₂ - a) ^ p ^ e`.'
+    - name: Singularity.T5PurelyInseparableApproximation.relationPoly
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. The relation polynomial `∑_{j ∈ S} c_j^{p^E} (T - d_j)^{p^(E - f j)}` (Volume 9, Setting 9.80.11 of the handbook: `r_n` for `S = {1, …, n}`, `c_j = m_{j-1}`, `Q_j = p ^ f j` and `E = f n`).'
+    - name: Singularity.T5PurelyInseparableApproximation.additivePoly
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. The additive polynomial `∑_{j ∈ S} c_j^{p^E} T^{p^(E - f j)}` (Volume 9, Proposition 9.80.12, part 2, of the handbook: `Λ_n`).'
+    - name: Singularity.T5PurelyInseparableApproximation.relationConst
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. The constant `∑_{j ∈ S} c_j^{p^E} d_j^{p^(E - f j)}` (Volume 9, Proposition 9.80.12, part 2, of the handbook: `c_n`).'
+    - name: Singularity.T5PurelyInseparableApproximation.pow_sum_eq_aeval
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Proposition 9.80.12, part 2, the forward relation (Volume 9 of the handbook). If `s_j ^ p ^ f j = t - d_j` and `f j ≤ E` for `j ∈ S`, then `(∑_{j ∈ S} c_j s_j) ^ p ^ E = r(t)`. The power `p ^ E` is additive.'
+    - name: Singularity.T5PurelyInseparableApproximation.relationPoly_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Proposition 9.80.12, part 2, the additive form (Volume 9 of the handbook). `r = Λ - c`.'
+    - name: Singularity.T5PurelyInseparableApproximation.derivative_additivePoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. The derivative of the additive polynomial keeps only the linear terms, the terms with `E ≤ f j`.'
+    - name: Singularity.T5PurelyInseparableApproximation.derivative_relationPoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Proposition 9.80.12, part 2, the derivative (Volume 9 of the handbook). The derivative of the relation polynomial keeps only the linear terms.'
+    - name: Singularity.T5PurelyInseparableApproximation.derivative_relationPoly_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Proposition 9.80.12, part 2, the derivative is a constant (Volume 9 of the handbook). If `j₀` is the only index with `f j₀ = E`, and `f j < E` for the other indices, then `r'' = c_{j₀}^{p^E}`.'
+    - name: Singularity.T5PurelyInseparableApproximation.sub_aeval_relationPoly_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Proposition 9.80.12, part 2, the element `w` (Volume 9 of the handbook). Under the forward relation, `t₂ ^ p ^ E - r(t) = (t₂ - a) ^ p ^ E`.'
+    - name: Singularity.T5PurelyInseparableApproximation.pow_eq_aeval_of_relations
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Proposition 9.80.12, part 2, for `F_π` (Volume 9 of the handbook). Let `e` be monotone and `s_j ^ p ^ e j = t₁ - d_j` for `j ≥ 1`. Then `a_n ^ Q_n = r_n(t₁)` and `w_n = t₂ ^ Q_n - r_n(t₁) = (t₂ - a_n) ^ Q_n`.'
+    - name: Singularity.T5PurelyInseparableApproximation.derivative_relationPoly_of_strictMono
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Proposition 9.80.12, part 2, the derivative for `F_π` (Volume 9 of the handbook). Let `e` be strictly monotone and `n ≥ 1`. Then `r_n'' = m_{n-1}^{Q_n}`, a constant.'
+    - name: Singularity.T5PurelyInseparableApproximation.monic_relationPoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Proposition 9.80.12, part 2, the degree for `F_π` (Volume 9 of the handbook). Let `e` be strictly monotone, `m_0 = 1` and `n ≥ 1`. Then `r_n` is monic of degree `Q_n / Q_1 = p ^ (e n - e 1)`.'
+    - name: Singularity.T5PurelyInseparableApproximation.lt_mul_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Theorem 9.80.13, part 1, the lower bound (Volume 9 of the handbook). `V_n = Q_n (θ_n + b_n) > Q_n θ_n ≥ p ^ n θ_n`.'
+    - name: Singularity.T5PurelyInseparableApproximation.exists_lt_mul_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Theorem 9.80.13, part 1 (Volume 9 of the handbook). Let `p ≥ 2`, `Q_n ≥ p ^ n`, `θ_n ≥ 0`, `b_n > 0`, and let the partial sums `μ_n` of `θ` be unbounded. Then `V_n = Q_n (θ_n + b_n)` is unbounded. If `V_n ≤ C` for all `n`, then `θ_n ≤ C / 2 ^ n`, and `μ_n ≤ 2 C`.'
+    - name: Singularity.T5PurelyInseparableApproximation.not_isBoundedWith
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Theorem 9.80.13, part 2, the abstract step (Volume 9 of the handbook). Let `v` be a valuation with real values, and let `w_n` be elements with `v (D w_n) = e ^ {V_n} v (w_n)` and `v (w_n) ≠ 0`. If `V_n` is unbounded, then `D` is not bounded.'
+    - name: Singularity.T5PurelyInseparableApproximation.map_sub_aeval_relationPoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Theorem 9.80.13, part 2, the derivative of `w_n` (Volume 9 of the handbook). Let `D t₁ = 1`, `D t₂ = 0`, let `e` be strictly monotone and `n ≥ 1`. Then `D (t₂ ^ Q_n - r_n(t₁)) = -m_{n-1}^{Q_n}`.'
+    - name: Singularity.T5PurelyInseparableApproximation.not_isBoundedWith_of_relations
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Theorem 9.80.13, part 2 (`∂₁` is unbounded on `F_π`, Volume 9 of the handbook). Let `D t₁ = 1` and `D t₂ = 0`. Let `e` be strictly monotone, and let `s_j ^ p ^ e j = t₁ - d_j` for `j ≥ 1`. Let `v` be a valuation with real values, let `v (m_j) = e ^ {-μ_j}` with `μ` monotone and unbounded, and let `v (t₂ - a_n) = e ^ {-(μ_n + b_{n+1})}` with `b > 0`, where `a_n = ∑_{j = 1}^{n} m_{j-1} s_j`. Then `D` is not bounded with any constant. The elements `w_n = t₂ ^ Q_n - r_n(t₁)` have `v (D w_n) = e ^ {V_n} v (w_n)` with `V_n = Q_n (μ_n - μ_{n-1} + b_{n+1})`, and `V_n` is unbounded by part 1.'
+    - name: Singularity.T5PurelyInseparableApproximation.add_div_eq_of_relations
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.80 of the handbook, purely inseparable approximation and the continuous bi-closed part. Theorem 9.80.13, part 3, the identity (Volume 9 of the handbook). Let `s_j ^ p ^ e j = t₁ - d_j` for `j ≥ 1`, let `e` be monotone, and let `M = m_k ^ Q_{k+1} ≠ 0`. Then `t₁ + w_{k+1} / M` is the quotient by `M` of `t₂ ^ Q_{k+1}` minus the terms with `j ≤ k`, plus `d_{k+1}`. Each of these terms is a `p`-th power, since `Q_{k+1} / Q_j` is a positive power of `p` when `e` is strictly monotone.'
+    - name: Singularity.T5FirstCoordinate.isAlgebraicallyMaximalIn_of_isAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. An algebraically maximal field `N` (`Singularity.T5FirstLevel.IsAlgMaximal`) is algebraically maximal in the sense of Kaplansky (`Singularity.IsAlgebraicallyMaximalIn`).'
+    - name: Singularity.T5FirstCoordinate.apc_of_isAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Lemma 9.59.3, the algebraic point condition (Volume 9 of the handbook). Let `N` be algebraically maximal, let `M` be an immediate extension of `N`, and let `t ∈ M \ N`. Then for each `a` algebraic over `N` there is `c ∈ N` with `v(t - c) < v(t - a)`. Let `b ∈ N` be a best approximation of `a` (Kaplansky, Theorem 3), and let `c ∈ N` be closer to `t` than `b`. If `v(t - a) ≤ v(t - c)`, then `v(t - b) ≤ v(a - b) ≤ v(a - c) ≤ v(t - c) < v(t - b)`.'
+    - name: Singularity.T5FirstCoordinate.hasTranscendentalApproximationType_of_isAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Lemma 9.59.3 (Volume 9 of the handbook). Let `N` be algebraically maximal, let `M` be an immediate extension of `N`, and let `t ∈ M \ N`. Then the approximation type of `t` over `N` is transcendental. With a finite distance, `t` is a t-element over `N`.'
+    - name: Singularity.T5FirstCoordinate.hasFiniteDistance_of_not_memClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. An element outside `cl(B)` has a finite distance from `B`.'
+    - name: Singularity.T5FirstCoordinate.HasFiniteDistances
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. (FD) (Volume 9, Section 9.81, the Setting, of the handbook). `λ₁ = dist(t₁, k(x)) < ∞`, `dist(s₁, K₀) < ∞`, and `dist(t, B₁) < ∞` for each `t ∈ {ι t₁, ι t₂}` that is transcendental over `B₁ = k(X, s₁)`.'
+    - name: Singularity.T5FirstCoordinate.IsFirst
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. (FIRST) (Volume 9, Definition 9.81.1, part 1, of the handbook). The first coordinate `s₁` satisfies (FD) and condition (i), and `N₂/N''` is separable, in the form `s₁ ∉ N₂^p(X)` of Mac Lane''s criterion (`Singularity.T5FirstLevel.IsSeparableOverFirstLevel`).'
+    - name: Singularity.T5FirstCoordinate.IsAMAt
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. (AM_E) at `s₁` (Volume 9, Definition 9.81.1, part 5, of the handbook). The relative algebraic closure `A(E)` of `E = k(X, ι t₁)` in `N₂` is `E_{s₁}`, and it is algebraically maximal.'
+    - name: Singularity.T5FirstCoordinate.IsSettingNB
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Setting NB (Volume 9, Section 9.81, the Setting, of the handbook). The data are data of T5-R, (C) fails, `F ⊆ cl(t₂)`, and `t₂ ∉ cl(t₁)`. Here (C) is in the form of Lean, with `t ∈ Ω`.'
+    - name: Singularity.T5FirstCoordinate.IsNotAlgebraicOverClosure
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. (NL''), a form of condition (NL) (Volume 9, Definition 9.81.1, part 6, of the handbook). There is no `u ∈ N₂ \ cl(∅)` with an element `η ∈ N₂`, dense over `K₀(u)`, such that `F` is algebraic over `K₀(u, η)`. Condition (NL) implies (NL''), because `K₀(u, η)` lies in `L_u`. By Corollary 9.10.10, part 1, (NL) is the failure of (C); this corollary is not in Lean.'
+    - name: Singularity.T5FirstCoordinate.isSettingNB_of_isExchangeFailureField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. A field with the properties (F1) to (F4) lies in Setting NB (Volume 9, Theorem 9.81.13 of the handbook, the first claim).'
+    - name: Singularity.T5FirstCoordinate.SeparableOverFirstLevelOfGenerator
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Proposition 9.59.13, part 1, with Mac Lane''s criterion (Volume 9 of the handbook). Let `s₁ ∈ N₂` be transcendental over `K₀` with a finite distance from `K₀`, let `E_{s₁}` be separable-algebraically maximal, and let `N₂ = h(k(X, s₁, s))` with `s ∈ N₂`. Then `N₂/E_{s₁}` is separable, and with Corollary 9.59.5, part 1, Mac Lane''s criterion gives `s₁ ∉ N₂^p(X)`. This is a definition of a proposition, not an axiom. It is not proved in Lean: it needs `p`-bases of the completion (Corollary 9.24.8).'
+    - name: Singularity.T5FirstCoordinate.isAlgebraic_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. If `ι t₁`, `ι t₂` and `X` lie in `T`, then each `ι a` is algebraic over `k(T)`.'
+    - name: Singularity.T5FirstCoordinate.isAlgebraic_of_mem_N₂
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Each element of `N₂` is algebraic over `k(X, ι t₁, ι t₂)`.'
+    - name: Singularity.T5FirstCoordinate.exists_transcendental_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.59.4, part 1 (Volume 9 of the handbook). Let `s₁ ∈ N₂` be transcendental over `K₀`. Then some `u ∈ {ι t₁, ι t₂}` is transcendental over `B₁ = k(X, s₁)`, and `N₂` is algebraic over `k(X, s₁, u)`. If `s₁` is algebraic over `E`, then `ι t₁` is algebraic over `B₁`, and `u = ι t₂`. If not, then `ι t₂` is algebraic over `k(X, ι t₁, s₁)` by the exchange property, and `u = ι t₁`. In both cases `u` is transcendental over `B₁`, since `ι t₁` and `ι t₂` are not both algebraic over `B₁`.'
+    - name: Singularity.T5FirstCoordinate.isAlgebraic_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.59.4, part 1, for each transcendental `t` (Volume 9 of the handbook). Let `s₁ ∈ N₂` be transcendental over `K₀`, and let `t ∈ N₂` be transcendental over `B₁ = k(X, s₁)`. Then `N₂` is algebraic over `k(X, s₁, t)`.'
+    - name: Singularity.T5FirstCoordinate.hasFiniteDistance_iff_not_memClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Lemma 9.81.2, part 2 (Volume 9 of the handbook). Let `y ∈ N₂`. Then `dist(y, K₀) < ∞` if and only if `y ∉ cl(∅)`. The direction to the closure is Proposition 9.8.6 (`Singularity.T5Exchange.hasFiniteAlgebraicDistance_of_mem_henselization`).'
+    - name: Singularity.T5FirstCoordinate.not_hasFiniteDistance_firstLevel_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Lemma 9.81.2, part 3(a) (Volume 9 of the handbook, Lemma 9.24.15). The element `t` is dense over `N'' = h(B₁)` if and only if it is dense over `B₁`.'
+    - name: Singularity.T5FirstCoordinate.not_memClosure_of_isAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Lemma 9.81.2, part 3(c) (Volume 9 of the handbook). Let `s₁ ∈ N₂`, let `N'' = h(B₁)` be algebraically maximal, and let `t ∈ N₂` be transcendental over `B₁` with `dist(t, B₁) < ∞`. Then `t ∉ cl(s₁)`. By Lemma 9.59.3, `t` has the transcendental type over `N''`, so it is good over `N''`. A good element in the closure is dense (Lemma 9.66.3), and density over `N''` is density over `B₁`.'
+    - name: Singularity.T5FirstCoordinate.memClosure_iff_isInClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Lemma 9.81.2, part 3(d) (Volume 9 of the handbook). Let `s₁ ∈ N₂` be transcendental over `K₀`, and let `t ∈ N₂` be transcendental over `B₁`. Then `t ∈ cl(s₁)` if and only if `F ⊆ cl(s₁)`. The field `F` is algebraic over `k(X, s₁, t)` (Theorem 9.59.4, part 1), and the closure of `k(X, s₁, t)` is `cl(s₁)` if `t ∈ cl(s₁)`. The converse is Lemma 9.60.1.'
+    - name: Singularity.T5FirstCoordinate.not_memClosure_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. The element `ι t₂` is not in `cl(∅)`: its distance from `E` is `λ₂ < ∞` (Volume 9, the proof of Theorem 9.81.3, with Proposition 9.8.6, of the handbook).'
+    - name: Singularity.T5FirstCoordinate.hasFiniteDistance_one_of_not_isComplete
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.3, part 1, from the failure of (C) (Volume 9 of the handbook). If (C) fails for each `t ∈ Ω`, then `λ₁ < ∞`. If `λ₁ = ∞`, then `ι t₁` is dense over `K₀`, so over `K₀(ι t₂)`, and `F ⊆ h(K₀(ι t₂)(ι t₁))`. Then (C) holds at `ι t₂`.'
+    - name: Singularity.T5FirstCoordinate.hasFiniteDistance_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.3, part 1 (Volume 9 of the handbook). Assume (NL''). Then `λ₁ < ∞`. If `λ₁ = ∞`, then `ι t₁` is dense over `K₀(ι t₂)`, and `F` is algebraic over `K₀(ι t₂, ι t₁)`, with `ι t₂ ∉ cl(∅)`.'
+    - name: Singularity.T5FirstCoordinate.hasFiniteDistance_first
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.3, part 2 (Volume 9 of the handbook). Assume (NL''). Then `dist(s₁, K₀) < ∞` for each `s₁ ∈ N₂` transcendental over `K₀`. If not, take `u ∈ {ι t₁, ι t₂}` of Theorem 9.59.4, part 1. Then `u ∉ cl(∅)`, `s₁` is dense over `K₀(u)`, and `F` is algebraic over `K₀(u, s₁)`.'
+    - name: Singularity.T5FirstCoordinate.hasFiniteDistance_second
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.3, part 3 (Volume 9 of the handbook). Assume (NL''). Let `s₁ ∈ N₂` be transcendental over `K₀`, and let `t ∈ N₂` be transcendental over `B₁`. Then `dist(t, B₁) < ∞`. If not, then `s₁ ∉ cl(∅)` by part 2, `t` is dense over `K₀(s₁)`, and `F` is algebraic over `K₀(s₁, t)`.'
+    - name: Singularity.T5FirstCoordinate.hasFiniteDistances
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.3 (Volume 9 of the handbook). Assume (NL''). Then each `s₁ ∈ N₂` transcendental over `K₀` satisfies (FD).'
+    - name: Singularity.T5FirstCoordinate.dichotomy
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.5 (the dichotomy, Volume 9 of the handbook). Let the data be data of T5-R with `λ₁ < ∞`, `F ⊆ cl(t₂)` and `t₂ ∉ cl(t₁)`, and let `s₁ ∈ N₂` be transcendental over `K₀`. Then `ι t₁ ∈ cl(s₁)`, `s₁ ∉ cl(∅)`, `dist(s₁, K₀) < ∞`, and exactly one of the following holds: * (a) `s₁` is algebraic over `E`, and `F ⊄ cl(s₁)`; * (b) `s₁` is transcendental over `E`, and `F ⊆ cl(s₁)`. In case (b), Theorem 9.8.4 for the pair `(ι t₁, s₁)` with `u = ι t₂` gives `ι t₁ ∈ cl(s₁)`, because `s₁ ∈ cl(t₁)` would give `ι t₂ ∈ cl(t₁)`.'
+    - name: Singularity.T5FirstCoordinate.hasFiniteDistances_of_not_isInClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.6, part 1 (Volume 9 of the handbook). If `λ₁ < ∞`, `dist(s₁, K₀) < ∞` and `F ⊄ cl(s₁)`, then `s₁` satisfies (FD). Let `t ∈ {ι t₁, ι t₂}` be transcendental over `B₁`. If `t` is dense over `B₁`, then `t ∈ cl(s₁)`, and Lemma 9.81.2, part 3(d), gives `F ⊆ cl(s₁)`.'
+    - name: Singularity.T5FirstCoordinate.isCompleteOverFirstLevelIn_of_isInClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.6, part 5 (Volume 9 of the handbook). Let `s₁ ∈ N₂` be transcendental over `K₀` with `dist(s₁, K₀) < ∞`, let `s₁` satisfy (i), and let `F ⊆ cl(s₁)`, as in case (b) of Theorem 9.81.5. Then each element of `N₂` is dense over `B₁`, and (C) holds at `s₁`. So (FD) fails. An element of `N₂` algebraic over `B₁` lies in `N''` (Corollary 9.59.5, part 3). An element of `N₂` transcendental over `B₁` lies in `cl(s₁)`, so it is dense over `B₁` by Lemma 9.81.2, part 3(c).'
+    - name: Singularity.T5FirstCoordinate.isAlgebraic_of_isSepAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.7, the step from (b) (Volume 9 of the handbook). In Setting NB, let `s₁ ∈ N₂` be transcendental over `K₀` and satisfy (i). Then `s₁` lies in case (a) of Theorem 9.81.5: `s₁` is algebraic over `E`, `F ⊄ cl(s₁)` and `dist(s₁, K₀) < ∞`. Case (b) gives (C) at `s₁` (Theorem 9.81.6, part 5), and (C) fails.'
+    - name: Singularity.T5FirstCoordinate.isAMAt_of_isSepAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.7, (b) gives (c) (Volume 9 of the handbook). In Setting NB, let `s₁ ∈ N₂` be transcendental over `K₀` and satisfy (i). Then `A(E) = E_{s₁}`, and `A(E)` is algebraically maximal. The fields `E` and `B₁` are algebraic over each other, `N'' = E_{s₁}` is algebraically maximal (Corollary 9.59.5, part 2), and `N₂` is immediate over `N''`.'
+    - name: Singularity.T5FirstCoordinate.mem_firstLevel_of_isAMAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Under (AM_E) at `s₁`, the element `ι t₁` lies in `N'' = E_{s₁}`.'
+    - name: Singularity.T5FirstCoordinate.isHenselizationIn_of_isAMAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.7, part 1 (Volume 9 of the handbook). Under (AM_E) at `s₁ ∈ N₂`, `N₂ = h(k(X, s₁, ι t₂))`, so (ii) holds with `s = ι t₂`. The element `ι t₁` lies in `A(E) = N''`.'
+    - name: Singularity.T5FirstCoordinate.hasSecondGenerator_of_isAMAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.7, part 1, as (ii) (Volume 9 of the handbook).'
+    - name: Singularity.T5FirstCoordinate.isHenselianGoodPair_of_isAMAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.7, part 5 (Volume 9 of the handbook). Under (AM_E) at `s₁ ∈ N₂`, `(s₁, ι t₂)` is a henselian good pair for `N₂`. The element `ι t₂` is not in `N'' = A(E)`, since it is transcendental over `E`, and `N₂` is immediate over `N''`. So Lemma 9.59.3 gives the transcendental type of `ι t₂` over `N''`.'
+    - name: Singularity.T5FirstCoordinate.finAtE_of_isAMAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.7, part 6 (Volume 9 of the handbook). Under (AM_E) at `s₁`, `A(E) = N'' ⊆ N₁(s₁)`, so FIN holds at `E`. The field `N₁(s₁)` is finite over `N₁`, since `s₁` is algebraic over `E`, and it is henselian, so it contains `h(B₁) = N''`.'
+    - name: Singularity.T5FirstCoordinate.isFirst_iff_isSepAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.7, the equivalence of (a) and (b) (Volume 9 of the handbook). In Setting NB, a first coordinate `s₁ ∈ N₂` satisfies (FIRST) if and only if it satisfies (i). Condition (i) gives case (a) of Theorem 9.81.5, so `F ⊄ cl(s₁)`, and Theorem 9.81.6, part 1, gives (FD). The separability comes from Proposition 9.59.13, part 1, with `N₂ = h(k(X, s₁, ι t₂))`.'
+    - name: Singularity.T5FirstCoordinate.isSepAlgMaximal_iff_isAMAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.7, the equivalence of (b) and (c) (Volume 9 of the handbook). In Setting NB, a first coordinate `s₁ ∈ N₂` satisfies (i) if and only if (AM_E) holds at `s₁`.'
+    - name: Singularity.T5FirstCoordinate.exists_isFirst_iff_exists_isAMAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.7, the last claim (Volume 9 of the handbook). In Setting NB, some first coordinate satisfies (FIRST) if and only if (AM_E) holds at some first coordinate.'
+    - name: Singularity.T5FirstCoordinate.not_isSepAlgMaximal_of_isExchangeFailureField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.13, part 1 (the field `F_ex` has no first coordinate with (i), Volume 9 of the handbook). Let `F` have the properties (F1) to (F4). Then no `s₁ ∈ N₂` transcendental over `K₀` satisfies (i). The field lies in Setting NB. If `s₁` satisfies (i), then `A(E) = E_{s₁}` (Theorem 9.81.7), so `A(E) ⊆ h(E(s₁))`. This contradicts (F3), the failure of FIN at `E`.'
+    - name: Singularity.T5FirstCoordinate.not_isFirst_of_isExchangeFailureField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.13, part 2 (Volume 9 of the handbook). Let `F` have the properties (F1) to (F4). Then no `s₁ ∈ N₂` transcendental over `K₀` satisfies (FIRST).'
+    - name: Singularity.T5FirstCoordinate.not_isSepAlgMaximal_and_hasSecondGenerator
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.81 of the handbook, the first coordinate on τ = 1 and the field F_ex. Theorem 9.81.13, part 3 (Volume 9 of the handbook). Let `F` have the properties (F1) to (F4). Then no `s₁ ∈ N₂` transcendental over `K₀` satisfies (i) and (ii), so G-TERM'' fails.'
     - name: Singularity.T8ProjectiveModels.normalizationChart_mono
       kind: theorem
       status: proved
