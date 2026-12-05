@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5LambdaTwoInfinite.lean` for Target T5 (milestone S13, issue #678), box A9, Question 3.60.46 and Section 9.51 of the handbook. `T5LambdaTwoInfinite.HenselianRationalLambdaTwoInfinite` states Part T5-HR in the case $\lambda_1 < \infty = \lambda_2$, next to `T5Assembly.HenselianRationalSecondLevel`, and `T5LambdaTwoInfinite.HenselianRationalLambdaOneInfinite` states the case $\lambda_2 < \infty = \lambda_1$. `T5LambdaTwoInfinite.exists_isHenselizationIn_of_dense` proves Step 4 of Theorem 9.51.2: if a finite immediate extension $L$ of $N_2$ is in the closure of $k(x, v)$ for one $v \in L$, then $L = h(k(x, z, s))$ with $z, s \in L$, by Theorem 3.57.5, part 3, in the field $K = k(x, t_1, t_2, v, s_1, \dots, s_n)$. `T5LambdaTwoInfinite.henselianRationalLambdaTwoInfinite_of_closureCoordinate` and `henselianRationalLambdaOneInfinite_of_closureCoordinate` prove both cases (Corollary 9.51.3) from the named statement `T5LambdaTwoInfinite.ClosureCoordinate` (Theorem 9.51.2, part 2, which rests on Section 9.10). `ClosureCoordinate` and Target T5 are not proved.
+
 ## 0.10.5 - 2026-12-05
 
 ### Added
