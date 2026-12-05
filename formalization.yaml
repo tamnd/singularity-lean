@@ -26077,6 +26077,62 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702. T0KernelsFourSharp gives ResolutionDimFourCharP. The axioms are propext, Classical.choice and Quot.sound. The fields k2, cell22, cell13, ground and patch are open, so T0 with no hypothesis is not proved.'
+    - name: Singularity.T0KernelThreeStep.IsApproximatedBy
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.9 of the handbook. The element z is in the closure of the subfield E for V: for each nonzero y there is c in E with v(z - c) < v(y).'
+    - name: Singularity.T0KernelThreeStep.approxSubfield
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.9 of the handbook. The closure of a subfield E for V, as a subfield. The proofs that it is closed under the sum, the product and the inverse are IsApproximatedBy.add, IsApproximatedBy.mul and IsApproximatedBy.inv.'
+    - name: Singularity.T0KernelThreeStep.isApproximatedBy_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.9 of the handbook. If t is in the closure of the intermediate field E, then each element of E(t) = k(E and t) is in the closure of E.'
+    - name: Singularity.T0KernelThreeStep.IsStepOverSubfield
+      kind: structure
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.9 of the handbook. Definition 14.9.3, part 1, the witness: t is transcendental over E, and t is a limit of a pseudo Cauchy sequence in E of transcendental type, indexed by N, or t is in the closure of E.'
+    - name: Singularity.T0KernelThreeStep.isStepOverSubfield_of_family
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.9 of the handbook. In rank one, a limit of a pseudo Cauchy family in E of transcendental type, with each index set with no largest element, is a witness. It uses T9Family.exists_isTranscendentalPseudoLimit.'
+    - name: Singularity.T0KernelThreeStep.hasPropertyM_adjoin_insert_of_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.9 of the handbook. The dense step inside K (Proposition 3.45.10 for one variable, Remark 3.58.8). If t is transcendental over E and in the closure of E, then M(E) gives M(E(t)). It uses CompletionPrinciple.hasPropertyM_of_transcendental.'
+    - name: Singularity.T0KernelThreeStep.hasPropertyM_adjoin_insert_of_step
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.9 of the handbook. For a witness t over E, M(E) gives M(E(t)). It uses T9Tower.hasPropertyM_adjoin_insert (Theorem 3.58.7, Target T9) or the dense step.'
+    - name: Singularity.T0KernelThreeStep.isImmediateWithin_adjoin_insert_of_step
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.9 of the handbook. For a witness t over E, E(t) is immediate over E.'
+    - name: Singularity.T0KernelThreeStep.hasPropertyM_and_hasLocalUniformization
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.9 of the handbook. Lemma 14.9.4, part 1. Let K be a function field over k, V a valuation of rank one, E an intermediate field, t a witness over E, and let K lie in the henselization of E(t). Then M(E) (the hypothesis hM) gives M(K) and local uniformization of V. The handbook gets M(E) from Theorem 3.48.7, which is not in Lean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KernelThreeStep.isImmediateWithin_univ
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.9 of the handbook. Lemma 14.9.4, part 2. With the hypotheses of hasPropertyM_and_hasLocalUniformization without hM, K is immediate over E.'
+    - name: Singularity.T0KernelThreeStep.IsOneStepOverDimThree
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.9 of the handbook. Definition 14.9.3, the class D3: an intermediate field E with trdeg_k E = 3, a witness t over E and an extension W of V to the algebraic closure of K, such that K lies in the henselization of E(t) for W.'
+    - name: Singularity.T0KernelThreeStep.PropertyMTrdegThreeSubfield
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702, Volume 9, Section 14.9 of the handbook. Theorem 3.48.7 of the handbook for the subfields of a function field: each intermediate field E of K/k with trdeg_k E = 3 has the property M for the restriction of a valuation of K/k. A result of this project with the cited input [CP19, Theorem 1.1] and [CJS20, Corollary 0.4]. Not in Lean. This is a named hypothesis, not an axiom.'
+    - name: Singularity.T0KernelThreeStep.LocalUniformizationNotCompleteCellOneStep
+      kind: statement
+      status: open
+      note: 'Target T0, issue #702, Volume 9, Section 14.9 of the handbook. Lemma 14.9.4, part 3: LocalUniformizationNotCompleteCell p r s for the valuations in the class D3 (IsOneStepOverDimThree). Proved from PropertyMTrdegThreeSubfield by localUniformizationNotCompleteCellOneStep_of_propertyM. Kernel K3 outside the class D3 is open.'
+    - name: Singularity.T0KernelThreeStep.localUniformizationNotCompleteCellOneStep_of_propertyM
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.9 of the handbook. Lemma 14.9.4, part 3. PropertyMTrdegThreeSubfield (Theorem 3.48.7) gives local uniformization for each valuation of kernel K3 in the class D3. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T9Assembly.TaylorBound
       kind: statement
       status: proved
