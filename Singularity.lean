@@ -812,6 +812,7 @@ import Singularity.Valuation.T8NagataBlowup
 import Singularity.Valuation.T8BlowupModelScale
 import Singularity.Valuation.T8LemmaSixModel
 import Singularity.Valuation.T8LemmaSevenModel
+import Singularity.Valuation.T8ProjNormalChart
 import Singularity.Valuation.T8NagataIdealOps
 import Singularity.Valuation.T8NagataClosed
 import Singularity.Valuation.T8NagataGeneric
