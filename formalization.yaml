@@ -30348,7 +30348,7 @@ status:
     - name: Singularity.T5OddDegreeExtension.exists_pow_eq
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Hensel's lemma: if n is odd and w(x)^n = w(s), then s is an n-th power in E.'
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Hensel''s lemma: if n is odd and w(x)^n = w(s), then s is an n-th power in E.'
     - name: Singularity.T5OddDegreeExtension.valGroup
       kind: definition
       status: proved
@@ -31325,6 +31325,46 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box A9, Volume 9, Question 3.60.46 and Section 9.51 of the handbook. Theorem 9.51.2, case (ii). ClosureCoordinate gives Part T5-HR in the case lambda2 < infinity = lambda1.'
+    - name: Singularity.T5TermSepHR.SeparableCellTwo
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. The statement (SEP) of Definition 9.24.17, part 5: if lambda1 < infinity and t2 has the transcendental type over N1, then each finite separable immediate extension L of N2 is h(k(x, t1'', t2'')) with t1'', t2'' in L. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5TermSepHR.SeparableChangeOfBase
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Proposition 9.24.31: each finite immediate extension L of N2 is finite and separable over h(k(x, s1, s2)) for some s1, s2 in L. The proof in the handbook uses a p-basis. This is a definition of a proposition, not an axiom. It is not proved in Lean.'
+    - name: Singularity.T5TermSepHR.NotBothDistancesInfinite
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Lemma 9.51.4, part 3, in the form with no tau: for new data (x, s1, s2) of a field K over which F is algebraic, at most one of the two distances is infinite. The proof uses tau, Lemma 9.8.2 and Proposition 9.8.6. This is a definition of a proposition, not an axiom. It is not proved in Lean.'
+    - name: Singularity.T5TermSepHR.isImmediateSecondLevel_fieldIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Lemma 9.6.5, part 1, in the form used in the proof of Theorem 9.51.5. If (s2, s1, X) is algebraically independent and s1, s2 lie in a field that is immediate over k(X), then (X, s1, s2) are data of Target T5 for k(X, s1, s2).'
+    - name: Singularity.T5TermSepHR.algebraicIndependent_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. The transcendence degree argument of Lemma 9.51.4. If trdeg Omega = m + 2 and Omega is algebraic over k[X, s1, s2], then (s2, s1, X) is algebraically independent.'
+    - name: Singularity.T5TermSepHR.exists_of_isGood
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Cases A and B1 of the proof of Theorem 9.51.5. If one distance is infinite, Theorem 9.51.2 (i) or (ii) gives the claim. If both are finite and the type is transcendental, (SEP) gives the claim.'
+    - name: Singularity.T5TermSepHR.exists_of_fieldIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Cases A, B1 and B2 of the proof of Theorem 9.51.5 for the data (x, s1, s2) of Proposition 9.24.31. In Case B2, (TERM) gives a henselian good pair, and Lemma 9.6.5, part 1, makes it new data.'
+    - name: Singularity.T5TermSepHR.henselianRationalSecondLevel_of_termination_of_separable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Theorem 9.51.5, part 3: SeparableChangeOfBase, NotBothDistancesInfinite and ClosureCoordinate, with (TERM) and (SEP), give (HR-R) for all data of T5-R, with no case split on tau. This is not a proof of boxes A4 or H8: the named statements are not proved.'
+    - name: Singularity.T5TermSepHR.purelyInseparableSecondLevel_of_termination_of_separable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Theorem 9.51.5, part 3: the same statements give (PURE), so (PURE) is not needed as a hypothesis.'
+    - name: Singularity.T5TermSepHR.henselianSkeleton_of_separable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Theorem 9.51.5: the same statements with (SEP) give HenselianSkeleton. The proof does not use the grading or (PURE).'
     - name: Singularity.T8ProjectiveModels.normalizationChart_mono
       kind: theorem
       status: proved
