@@ -8,7 +8,7 @@ import Singularity.Valuation.T5FrobeniusTranscendence
 /-!
 # Target T5: distances over admissible groups (Lemma 9.41.1)
 
-This module is part of Target T5 (issue #678), Part T5-R. It formalizes Part A of Section 9.41 of the handbook (Lemma 9.41.1, facts on distances), which the proof of Case B for every prime (Theorem 9.41.4) uses. The proof of Case B itself is in `Singularity.T5CaseBEveryPrime`.
+This module is part of Target T5 (issue #678), Part T5-R. It formalizes Part A of Section 9.41 of the handbook (Lemma 9.41.1, facts on distances), which the proof of Case B for every prime (Theorem 9.41.4) uses. The steps of the proof of Case B are in `Singularity.T5CaseBEveryPrime`, and the proof itself is in `Singularity.T5CaseBProof`.
 
 We work in `HahnSeries ℝ k` with the valuation `ν = HahnSeries.orderTop`. The field `F` is an arbitrary subfield. In the handbook `F = L_Δ`, the henselization of `B_Δ = K_Δ(Y)`. For `f` a series and `D` a real number, we write
 
@@ -35,7 +35,7 @@ We work in `HahnSeries ℝ k` with the valuation `ν = HahnSeries.orderTop`. The
 
 ## What is not proved
 
-* Lemma 9.41.1, part 3 (the field `L'_Δ` is a direct sum and henselian) and part 8 are not in this file.
+* Lemma 9.41.1, part 3 (the field `L'_Δ` is a direct sum and henselian) and part 8 are not in this file. Part 3 is in `Singularity.T5CaseBField`, except the degree `[L'_Δ : L_Δ] = p^r`. Part 8 is `comp_zero_mem_HD` and `distGE_comp_zero` in `Singularity.T5CaseBProof`.
 * Target T5 is not proved.
 
 ## References

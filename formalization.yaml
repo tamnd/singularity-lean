@@ -31052,11 +31052,11 @@ status:
     - name: Singularity.T5CaseBEveryPrime.FarFromLowDegreeStatement
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.2: Z is far from every element of degree less than p over L''_Delta. Not proved. The proof needs the defect formula for henselian fields and Lemma 9.41.1, part 3.'
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.2: Z is far from every element of degree less than p over L''_Delta. Not proved. The proof needs the defect formula for henselian fields. Theorem 9.41.4 is proved without it.'
     - name: Singularity.T5CaseBEveryPrime.CaseBEveryPrimeStatement
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Theorem 9.41.4: Case B of Remark 9.33.34 for every prime under (H0) and (H2). Not proved. The steps of the proof are proved in this module; the missing parts are Lemma 9.41.2, Lemma 9.41.1, part 3, and the series T_rho of Step 1.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Theorem 9.41.4: Case B of Remark 9.33.34 for every prime under (H0) and (H2). Proved by Singularity.T5CaseBProof.caseBEveryPrimeStatement, which does not use Lemma 9.41.2.'
     - name: Singularity.T5CaseBEveryPrime.hasseChain_of_statement
       kind: theorem
       status: proved
@@ -31081,6 +31081,98 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. For p = 2, Case B at L_Delta = h(B_Delta) gives T5AlgMaxSplit.NoImmediateSqrt (Theorem 9.21.9 for C_Delta).'
+    - name: Singularity.T5CaseBField.isHenselian_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The henselization h(B) in HahnSeries R k is henselian.'
+    - name: Singularity.T5CaseBField.isHenselian_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. If K is a henselian subfield of E and x^p is in K for every x in E, then E is henselian.'
+    - name: Singularity.T5CaseBField.isHenselian_of_frobenius_image
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The image of a henselian field under the Frobenius map is henselian.'
+    - name: Singularity.T5CaseBField.pow_mem_of_mem_LPD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 3: every x in L''_Delta has x^p in L_Delta.'
+    - name: Singularity.T5CaseBField.isHenselian_LPD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 3: the field L''_Delta is henselian.'
+    - name: Singularity.T5CaseBField.sh
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The shift g_tau/p of a class tau in Gamma_0/p Gamma_0, with the box representative g_tau.'
+    - name: Singularity.T5CaseBField.sh_sub_not_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 1: the shifts g_tau/p of different classes lie in different cosets of an admissible group Delta.'
+    - name: Singularity.T5CaseBField.exists_decomp_of_mem_LPD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 3: every x in L''_Delta is sum_tau u^(g_tau/p) x_tau with x_tau in L_Delta.'
+    - name: Singularity.T5CaseBField.exists_poly_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Step 1 of Theorem 9.41.4: if x^p is in L_Delta, then x = G(Z) for a polynomial G over L''_Delta of degree less than p.'
+    - name: Singularity.T5CaseBProof.comp
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The component sum_(g in Delta) y_(g+s) u^g of a series y at the shift s.'
+    - name: Singularity.T5CaseBProof.shGroup
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The group Delta'' = Delta + (1/p) Gamma_0, the union of the cosets g_tau/p + Delta.'
+    - name: Singularity.T5CaseBProof.sum_comp
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 2: every y in H''_Delta is sum_tau u^(g_tau/p) y_tau with the components y_tau in H_Delta.'
+    - name: Singularity.T5CaseBProof.distGE_of_finite
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. If f in H_Delta has only finitely many support points below each r < D, then D(f) >= D.'
+    - name: Singularity.T5CaseBProof.distNA_of_seq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 7, the general form: a series in H_Delta whose support points increase to alpha not in Delta has the distance alpha, not attained.'
+    - name: Singularity.T5CaseBProof.tail
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The tail w_M = Z - Z_M of Z = sum_n a_n u^(-delta_n/p).'
+    - name: Singularity.T5CaseBProof.comp_tail_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The component of a late tail of Z at a class that does not recur is 0.'
+    - name: Singularity.T5CaseBProof.distNA_comp_tail
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 7, for the series T_rho of Step 1: the component of a tail of Z at a recurring class sigma not 0 has the distance -g_sigma/p, not attained.'
+    - name: Singularity.T5CaseBProof.comp_zero_mem_HD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 8: the component W_0 of Z at the class 0 lies in H.'
+    - name: Singularity.T5CaseBProof.distGE_comp_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 8: D(W_0) >= 0.'
+    - name: Singularity.T5CaseBProof.main_step
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Steps 2 to 5 of Theorem 9.41.4: if the values of G^[i](Z) increase strictly for 1 <= i <= deg G, then nu(G(Z)) < nu(G^[1](Z)) and some d in L_Delta has nu(G(Z) - d) not in Delta.'
+    - name: Singularity.T5CaseBProof.chain
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The chain of Lemma 9.41.3 by induction on the degree, with the conclusion of Theorem 9.41.4 for each G of degree 1 to p - 1. It does not use Lemma 9.41.2.'
+    - name: Singularity.T5CaseBProof.caseBAt_LD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Theorem 9.41.4: under (H0) and (H2), L_Delta has Case B for every admissible Delta.'
+    - name: Singularity.T5CaseBProof.caseBEveryPrimeStatement
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Theorem 9.41.4: CaseBEveryPrimeStatement p for every prime p.'
     - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
       kind: theorem
       status: proved
