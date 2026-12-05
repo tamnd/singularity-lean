@@ -23875,6 +23875,38 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, step B1 of the projective bridge. For g nonzero, the chart of the projective closure of F/g at t/g is the chart of F at t.'
+    - name: Singularity.T8BlowupModelScale.spanAt_eq_smul_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B2 of the projective bridge. For u nonzero, the ideal that S'' generates at the center of a valuation is u times the ideal that S generates if and only if S''/u is in the ideal of S and uS is in the ideal of S''.'
+    - name: Singularity.T8BlowupModelScale.spanAt_image_mul
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B2 of the projective bridge. For u nonzero, the ideal that uS generates at the center of a valuation is u times the ideal that S generates.'
+    - name: Singularity.T8BlowupModelScale.IsScaledAtCenters
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, step B2 of the projective bridge. The ideal sheaf I'' on a model is the ideal sheaf I up to a nonzero factor at each center. For schemes, I'' is the product of I with an invertible sheaf.'
+    - name: Singularity.T8BlowupModelScale.projectiveChart_le_centerLocalSubalgebra
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B2 of the projective bridge. If the ideal of S'' at the center is u times the ideal of S, then the chart of S'' at an element of minimal value is in the local ring of the chart of S at the center.'
+    - name: Singularity.T8BlowupModelScale.centerLocalRing_sup_projectiveChart_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B2 of the projective bridge. If the ideal of S'' at the center is u times the ideal of S, then the charts of the blowups at elements of minimal value have the same local ring at the center.'
+    - name: Singularity.T8BlowupModelScale.hasLocalRingsIn_blowupModel_and
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B2 of the projective bridge. If I'' is I up to a nonzero factor at each center, then the blowups of the model along I and along I'' have the same local rings (Hartshorne, Chapter II, Lemma 7.9; Volume 9, Lemma 12.7.6).'
+    - name: Singularity.T8BlowupModelScale.centerLocalRing_blowupModel_eq_of_isScaledAtCenters
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B2 of the projective bridge. If I'' is I up to a nonzero factor at each center, then a chart of the blowup along I and a chart of the blowup along I'' have the same local ring at the center of each valuation that contains both.'
+    - name: Singularity.T8BlowupModelScale.modelDominates_blowupModel_and
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B2 of the projective bridge. If I'' is I up to a nonzero factor at each center, then the blowups of the model along I and along I'' dominate each other.'
     - name: Singularity.T8RelativeNagata.centerLocalRing_join_eq
       kind: theorem
       status: proved
