@@ -27881,6 +27881,106 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Theorem 3.10 of the note with the fix of the referee report: SimLU for a finite set, from Theorem 3.8 and CommonAffineChart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ZariskiRiemann.mem_of_isOpen_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). Open sets of ZR(K/A) are stable under generization: if W is in an open set and W is contained in V, then V is in it (Proposition 3.1 of the note, part 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ZariskiRiemann.top_mem_of_isOpen
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). Each nonempty open set of ZR(K/A) contains the trivial valuation K (Proposition 3.1 of the note, part 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ZariskiRiemann.isClosed_singleton_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). A point V of ZR(K/A) is closed if and only if each point contained in V is equal to V (Proposition 4.1 of the note, part 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ZariskiRiemann.exists_isClosed_singleton_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). Each point of ZR(K/A) contains a closed point (Proposition 4.1 of the note, part 3). It uses compactSpace and instT0Space. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ZariskiRiemann.eq_univ_of_isOpen_of_closedPoints
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). An open set of ZR(K/A) that contains all closed points is the whole space (Proposition 4.1 of the note, part 4). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.PatchingOn
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). The property P of a set of valuations (Definition 1.1 of the note): each projective normal model M is dominated by a projective normal model W that keeps the regular centers on M and gives a regular center to each member of the set.'
+    - name: Singularity.T8Uniformity.WeakResolution
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). Res^w(K) in valuation form: each projective normal model is dominated by a projective normal model on which each valuation of K/k has a regular center. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.T8Uniformity.patchingOn_singleton_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). P for one valuation V is LU^reg(V), RegularPreservingLU k V (Lemma 1.2 of the note, part 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.PatchingOn.mono
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). P passes to subsets (Lemma 1.2 of the note, part 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.patchingOn_empty
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). P holds for the empty set (Lemma 1.2 of the note, part 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.PatchingOn.union
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). P holds for the union of two sets (Lemma 1.2 of the note, part 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.patchingOn_biUnion
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). P holds for finite unions (Lemma 1.2 of the note, part 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.patchingOn_singleton_of_hasLUIso
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). LU^iso(V) gives P for the set {V}, with T8LUReg.regularPreservingLU_of_hasLUIso. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.exists_patchingOn_of_regularPreservingLULocal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). RegularPreservingLULocal k K omega gives an open neighbourhood of omega in ZR(K/k) with P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.regularPreservingLULocal_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). If a projective normal model exists, RegularPreservingLULocal k K omega holds if and only if omega has an open neighbourhood in ZR(K/k) with P (Definition 3.10 of the note). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.patchingOn_image_of_isCompact
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). If each point of a compact subset Q of ZR(K/k) has LU^reg_loc, then P(Q) holds (Lemma 1.2 of the note, part 3, and Proposition 1.4, part 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.algebraMap_mem_of_hasRegularCenterOn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). A valuation with a regular center on a model contains k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.exists_isOpen_of_regularPreservingLULocal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). Each member of the open set of LU^reg_loc(omega) has LU^reg_loc, with the same witnesses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.isOpen_setOf_regularPreservingLULocal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). The good set, the set of the points of ZR(K/k) with LU^reg_loc, is open (Proposition 1.4 of the note, part 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.regularPreservingLULocal_of_le
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). The good set is stable under generization (Proposition 3.2 of the note). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.regularPreservingLULocal_top
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). LU^reg_loc for one valuation gives LU^reg_loc for the trivial valuation (Corollary 3.4 of the note, first half). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.patchingOn_range_of_closedPoints
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). If each closed point of ZR(K/k) has LU^reg_loc, then P holds for the whole space (Corollary 4.2 of the note, part 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.weakResolution_iff_patchingOn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). Res^w(K) is P for the whole space ZR(K/k) (Proposition 1.4 of the note, part 5, valuation side). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.weakResolution_of_closedPoints
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). If each closed point of ZR(K/k) has LU^reg_loc, then Res^w(K) holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8Uniformity.RationalUniformityDichotomy
+      kind: statement
+      status: known
+      note: 'Target T8, issue #686, the Uniformity Lemma (Volume 9, Section 12.19, after Remark 12.19.18). Theorem 3.5 of the note, (1) gives (4): for k infinite and K = k(x_1, ..., x_4), LU^reg_loc for one valuation gives Res^w(K). Proved on paper in the handbook, not in Lean. This is a definition of a proposition. The package does not prove it.'
     - name: Singularity.ValueSemigroupBasis.Absorbs
       kind: definition
       status: proved

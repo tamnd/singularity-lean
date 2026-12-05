@@ -797,6 +797,7 @@ import Singularity.Valuation.T8KernelOneCrit
 import Singularity.Valuation.T8KernelOneCaseS
 import Singularity.Valuation.T8FiniteFundamental
 import Singularity.Valuation.T8LUReg
+import Singularity.Valuation.T8Uniformity
 import Singularity.Valuation.T8NagataDeligne
 import Singularity.Valuation.T8NagataSeparated
 import Singularity.Valuation.T8ProjectiveModels
