@@ -32989,6 +32989,202 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.64.7, the second inequality, of the handbook. With HahnAlgClosed and ClassOTwoSwap, on (O2) the coefficients of T1 below lambda_2 prime have finite transcendence degree over k_{T2}.'
+    - name: Singularity.T5FarFirstCoordinate.isAlgebraic_iff_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. An element is algebraic over a field C if and only if it lies in the closure of C in the algebraic matroid.'
+    - name: Singularity.T5FarFirstCoordinate.mem_closure_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. An element of S lies in the closure of S in the algebraic matroid.'
+    - name: Singularity.T5FarFirstCoordinate.isAlgebraic_of_isAlgebraic_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. If each element of S is algebraic over C, then each element algebraic over k(S) is algebraic over C.'
+    - name: Singularity.T5FarFirstCoordinate.isAlgebraic_trans
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. The transitivity of algebraic dependence.'
+    - name: Singularity.T5FarFirstCoordinate.isAlgebraic_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. An element algebraic over A is algebraic over each larger field.'
+    - name: Singularity.T5FarFirstCoordinate.sup_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. The field L(beta) is k(L, beta).'
+    - name: Singularity.T5FarFirstCoordinate.isAlgebraic_of_mem_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. If beta is algebraic over L, then each element of L(beta) is algebraic over L.'
+    - name: Singularity.T5FarFirstCoordinate.transcendental_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. If beta is algebraic over L and w is transcendental over L, then w - beta is transcendental over L(beta).'
+    - name: Singularity.T5FarFirstCoordinate.not_isAlgebraic_and_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. The exchange of a pair: if a1 is transcendental over k(T) and a2 is transcendental over k(T, a1), then a1 and a2 are not both algebraic over k(T, u).'
+    - name: Singularity.T5FarFirstCoordinate.isImmediateOver_of_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. If N is immediate over K and K lies in L, then N is immediate over L.'
+    - name: Singularity.T5FarFirstCoordinate.henselization_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. If A lies in h(B), then h(A) lies in h(B).'
+    - name: Singularity.T5FarFirstCoordinate.isAlgebraic_of_isHenselizationIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Each element of a henselization of A is algebraic over A.'
+    - name: Singularity.T5FarFirstCoordinate.apc_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. The algebraic point condition goes up an algebraic extension.'
+    - name: Singularity.T5FarFirstCoordinate.isGoodOver_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Lemma 9.6.1, part 3. Goodness goes up an algebraic extension when the value group is archimedean.'
+    - name: Singularity.T5FarFirstCoordinate.IsCenter
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Definition 9.63.5, part 1. A center of w over L.'
+    - name: Singularity.T5FarFirstCoordinate.IsCenterChain
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Definition 9.63.5, part 3. A term of a center chain.'
+    - name: Singularity.T5FarFirstCoordinate.not_mem_of_isCenter
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. The proof of Proposition 9.63.6, part 1. In an immediate extension, a center of w over L is not in L.'
+    - name: Singularity.T5FarFirstCoordinate.finiteDimensional_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. A field between K and a finite extension of K is finite over K.'
+    - name: Singularity.T5FarFirstCoordinate.finrank_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. The degree over K is monotone below a finite extension of K.'
+    - name: Singularity.T5FarFirstCoordinate.finrank_lt_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. The degree over K is strictly monotone below a finite extension of K.'
+    - name: Singularity.T5FarFirstCoordinate.GoodPairOfSecondGeneratorSep
+      kind: statement
+      status: known
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Proposition 9.48.8, part (b). If h(k(X, s1)) is separable-algebraically maximal and N2 = h(k(X, s1, s)), then s is good over h(k(X, s1)). It rests on Lemma 2.6.11 ([ER2, Lemma 4.6]). This is a named statement, not an axiom.'
+    - name: Singularity.T5FarFirstCoordinate.FirstLevelOfFiniteExtension
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Proposition 9.24.26, part 2, at the base N1, relative to Theorem 4.1.2. A finite immediate extension L of N1 is h(k(x, y)) for some y transcendental over K0. This is a named statement, not an axiom.'
+    - name: Singularity.T5FarFirstCoordinate.goodPairOfSecondGenerator_of_sep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Proposition 9.48.8, part (b), gives part (a).'
+    - name: Singularity.T5FarFirstCoordinate.transcendental_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. The element t1 is transcendental over K0.'
+    - name: Singularity.T5FarFirstCoordinate.transcendental_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. The element t2 is transcendental over K0(t1).'
+    - name: Singularity.T5FarFirstCoordinate.transcendental_of_isHenselizationIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Lemma 9.6.5, part 1. If N2 = h(k(X, u, v)), then u is transcendental over K0 and v is transcendental over K0(u).'
+    - name: Singularity.T5FarFirstCoordinate.isImmediateOver_N₂
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. The field N2 is immediate over K0.'
+    - name: Singularity.T5FarFirstCoordinate.fieldRange_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. A field that contains t1, t2 and x contains F.'
+    - name: Singularity.T5FarFirstCoordinate.adjoin_pair_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. If u and v lie in N2, then k(X, u, v) lies in N2.'
+    - name: Singularity.T5FarFirstCoordinate.not_hasSecondGenerator_of_isAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 1. On (O2), if h(k(x, s1)) is algebraically maximal, then no s in N2 has N2 = h(k(x, s1, s)). The proof uses TwoAgainstOne and GoodPairOfSecondGenerator as hypotheses.'
+    - name: Singularity.T5FarFirstCoordinate.not_hasSecondGenerator_of_isSepAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 1, the separable case. The proof uses TwoAgainstOne and GoodPairOfSecondGeneratorSep as hypotheses.'
+    - name: Singularity.T5FarFirstCoordinate.not_isHenselianPresentation_of_isAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 1, second sentence. If h(k(x, s1)) is algebraically maximal, then s1 is a coordinate of no henselian presentation of N2. The proof uses TwoAgainstOne and GoodPairOfSecondGenerator as hypotheses.'
+    - name: Singularity.T5FarFirstCoordinate.not_isHenselianPresentation_of_isSepAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 1, second sentence, the separable case. The proof uses TwoAgainstOne and GoodPairOfSecondGeneratorSep as hypotheses.'
+    - name: Singularity.T5FarFirstCoordinate.transcendental_firstLevel_or
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 2, first sentence. One of t1, t2 is transcendental over h(k(x, s1)).'
+    - name: Singularity.T5FarFirstCoordinate.exists_transcendental_lt_isImmediateOver_of_isAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 2, without the finiteness and the degree. Some t in {t1, t2} is transcendental over h(k(x, s1)), and N2 is a proper immediate extension of h(k(x, s1, t)). The proof uses TwoAgainstOne and GoodPairOfSecondGenerator as hypotheses.'
+    - name: Singularity.T5FarFirstCoordinate.not_isAlgMaximal_of_isHenselianPresentation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 3. On (O2), no henselian presentation (s1, s2) of N2 has an algebraically maximal first level. The proof uses TwoAgainstOne and GoodPairOfSecondGenerator as hypotheses.'
+    - name: Singularity.T5FarFirstCoordinate.not_isSepAlgMaximal_of_isHenselianPresentation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 3, the separable case. The proof uses TwoAgainstOne and GoodPairOfSecondGeneratorSep as hypotheses.'
+    - name: Singularity.T5FarFirstCoordinate.isHenselianGoodPair_of_mem_firstLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Proposition 9.63.9. Henselian good pairs are closed upward along first levels.'
+    - name: Singularity.T5FarFirstCoordinate.FinAtE
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. The condition FIN at E: the field A(E) is finite over N1.'
+    - name: Singularity.T5FarFirstCoordinate.CenterConditionE
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Definition 9.63.5, part 2. The condition (CN_E).'
+    - name: Singularity.T5FarFirstCoordinate.isCenterChain_props
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Proposition 9.63.6, part 1. The basic properties of a term of a center chain on side E.'
+    - name: Singularity.T5FarFirstCoordinate.le_of_props
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. A field in N2 and algebraic over E lies in A(E).'
+    - name: Singularity.T5FarFirstCoordinate.index_add_le_finrank
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Proposition 9.63.6, part 1. Each step of a center chain raises the degree over N1.'
+    - name: Singularity.T5FarFirstCoordinate.index_le_finrank_of_isCenterChain
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Proposition 9.63.6, part 1. Under FIN at E, the index of a term of a center chain is at most the degree of A(E) over N1.'
+    - name: Singularity.T5FarFirstCoordinate.exists_isCenterChain_end
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Proposition 9.63.6, parts 1 and 2. Under FIN at E, a center chain on side E has a term that cannot be prolonged.'
+    - name: Singularity.T5FarFirstCoordinate.exists_isHenselianGoodPair_of_isCenterChain
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Proposition 9.63.6, part 2. A term (L, w) with w good over L gives a henselian good pair (y, w) with L = h(k(x, y)). The proof uses FirstLevelOfFiniteExtension as a hypothesis.'
+    - name: Singularity.T5FarFirstCoordinate.exists_isHenselianGoodPair_of_finAtE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Proposition 9.63.6, part 2. FIN at E and (CN_E) give a henselian good pair. The proof uses FirstLevelOfFiniteExtension as a hypothesis.'
+    - name: Singularity.T5FarFirstCoordinate.not_finAtE_and_centerConditionE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.7, part 1, on side E. On (O2), FIN at E and (CN_E) do not both hold. The proof uses TwoAgainstOne and FirstLevelOfFiniteExtension as hypotheses.'
+    - name: Singularity.T5FarFirstCoordinate.end_of_isCenterChain_of_finAtE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.7, part 2, on side E. On (O2) under FIN at E, the last term (L, w) of a center chain has bounded index, w is not good over L and has no center over L, the distance is finite, the type is not transcendental, and there is no best approximation. The proof uses TwoAgainstOne and FirstLevelOfFiniteExtension as hypotheses.'
     - name: Singularity.T8ProjectiveModels.normalizationChart_mono
       kind: theorem
       status: proved
