@@ -29504,7 +29504,7 @@ status:
     - name: Singularity.T5RegimeAMembers.isHenselian_sepSubfield
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The separable closure of a subfield B in the Hahn field is henselian: the root of Hensel's lemma is a simple root, so it is separable.'
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The separable closure of a subfield B in the Hahn field is henselian: the root of Hensel''s lemma is a simple root, so it is separable.'
     - name: Singularity.T5RegimeAMembers.henselization_le_sepSubfield
       kind: theorem
       status: proved
