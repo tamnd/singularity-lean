@@ -506,6 +506,7 @@ import Singularity.Valuation.T3FiniteConstants
 import Singularity.Valuation.T3CompletedFiniteDescent
 import Singularity.Valuation.T3SeparableCoordinate
 import Singularity.Valuation.T3SplitCriterion
+import Singularity.Valuation.T3SplitCoordinate
 import Singularity.Valuation.T3OrthogonalPerturb
 import Singularity.Valuation.T3KrasnerStep
 import Singularity.Valuation.T3Hyperplane
