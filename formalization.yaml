@@ -33805,6 +33805,174 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.11. When (C) fails, no ladder step has a dense transcendental base of Theorem 9.78.9 that is finitely generated. RungIsDense, CoordinatesGiveConditionC and SmallDenseFieldGivesCoordinates are hypotheses.'
+    - name: Singularity.T5ExchangeForms.ExchangeAt
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Exchange at a pair (y, w): if y ∈ cl(w) and y ∉ cl(∅), then w ∈ cl(y).'
+    - name: Singularity.T5ExchangeForms.ExchangeFailsAt
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Exchange fails at (y, w): y ∈ cl(w) \ cl(∅) and w ∉ cl(y).'
+    - name: Singularity.T5ExchangeForms.IsClassOOne
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. The class (O1): the fields of (O) with F ⊆ cl(t₂).'
+    - name: Singularity.T5ExchangeForms.IsFirstContinuous
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. The derivation ∂₁ is continuous: the distance of t₁ from K₀(t₁^p, t₂) is finite.'
+    - name: Singularity.T5ExchangeForms.ExchangeAll
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. (EX-all) of Definition 9.71.1. It is false if ExchangeFailureFieldExists holds (T5ExchangeFailure.not_exchangeAll). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeForms.ExchangeUnrestricted
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. (EX-un) of Definition 9.71.1. It is false if ExchangeFailureFieldExists holds (T5ExchangeFailure.not_exchangeUnrestricted). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeForms.ExchangeClassONOne
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. (EX-N1) of Definition 9.71.1. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5ExchangeForms.ExchangeHenselianGoodPair
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. (EX-hgp) of Definition 9.71.1. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5ExchangeForms.ExchangeClassONOneCont
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. (EX-cont) of Definition 9.71.1. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5ExchangeForms.ClassOOneBiClosed
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. (N1) on (O1): the data of each field of (O1) are bi-closed. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5ExchangeForms.ClassONOneCont
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. (N1''): each field of (O1) with ∂₁ continuous has F ⊆ cl(t₁). This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5ExchangeForms.ClassOTauOneNoHenselianGoodPair
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. No field of (O) with τ = 1 has a henselian good pair. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5ExchangeForms.exchangeUnrestricted_of_exchangeAll
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Definition 9.71.1: (EX-all) implies (EX-un).'
+    - name: Singularity.T5ExchangeForms.exchangeOnClassO_of_exchangeUnrestricted
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Definition 9.71.1: (EX-un) implies (EX-O).'
+    - name: Singularity.T5ExchangeForms.exchangeClassONOne_of_exchangeOnClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Definition 9.71.1: (EX-O) implies (EX-N1).'
+    - name: Singularity.T5ExchangeForms.exchangeHenselianGoodPair_of_exchangeOnClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Definition 9.71.1: (EX-O) implies (EX-hgp).'
+    - name: Singularity.T5ExchangeForms.exchangeClassONOneCont_of_exchangeClassONOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Definition 9.71.1: (EX-N1) implies (EX-cont).'
+    - name: Singularity.T5ExchangeForms.exchangeAt_iff_isInClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Proposition 9.71.2, part 1, at a field: on (O1), exchange at (ι t₁, ι t₂) holds if and only if F ⊆ cl(t₁).'
+    - name: Singularity.T5ExchangeForms.exchangeClassONOne_iff_classOOneBiClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Proposition 9.71.2, part 1: (EX-N1) is equivalent to bi-closedness on (O1).'
+    - name: Singularity.T5ExchangeForms.classOOneBiClosed_of_classONOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Proposition 9.71.2, part 1: (N1) gives bi-closedness on (O1). The converse needs Theorem 9.11.17, which is not in Lean.'
+    - name: Singularity.T5ExchangeForms.exchangeClassONOneCont_iff_classONOneCont
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Proposition 9.71.2, part 1: (EX-cont) is equivalent to (N1'').'
+    - name: Singularity.T5ExchangeForms.classOTauOneEmpty_of_exchangeOnClassO_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Proposition 9.71.2, part 2: (EX-O) with (TERM) on (O) with τ = 1 gives that (O) has no field with τ = 1.'
+    - name: Singularity.T5ExchangeForms.propertyMSecondLevel_of_exchangeOnClassO_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Proposition 9.71.2, part 2: (EX-O) with (TERM) on (O) with τ = 1 and on τ = 2 and Theorem 9.8.4 gives T5-R.'
+    - name: Singularity.T5ExchangeForms.exchangeHenselianGoodPair_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Proposition 9.71.2, part 3: (EX-hgp) holds if and only if no field of (O) with τ = 1 has a henselian good pair. It uses Theorem 9.8.4.'
+    - name: Singularity.T5ExchangeForms.exchangeOnClassO_iff_exchangeHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Proposition 9.71.2, part 4: under (TERM) on (O) with τ = 1, (EX-O) and (EX-hgp) are equivalent.'
+    - name: Singularity.T5ExchangeForms.exchangeOnClassO_iff_classOTauOneEmpty'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Proposition 9.71.2, part 4: under (TERM) on (O) with τ = 1, (EX-O) holds if and only if (O) has no field with τ = 1.'
+    - name: Singularity.T5ExchangeForms.not_exchangeUnrestricted_of_exchangeFailsAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Proposition 9.71.2, part 5, from a field: a failure of exchange at (ι t₁, ι t₂) with τ = 1 makes (EX-un) false.'
+    - name: Singularity.T5ExchangeForms.exchangeFailsAt_of_not_isBiClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Proposition 9.71.2, part 6: on (O1), data that are not bi-closed break exchange at (ι t₁, ι t₂).'
+    - name: Singularity.T5ExchangeFailure.IsAlgebraicPartInfinite
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. The form of [A(E) : N(E)] = ∞ of Theorem 9.71.8, part 5.'
+    - name: Singularity.T5ExchangeFailure.IsExchangeFailureField
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. The data of T5-R with λ₁ < ∞ and the properties (F1) to (F4) of F_ex (Theorem 9.71.8, parts 3, 5 and 6, and Theorem 9.71.9, part 4).'
+    - name: Singularity.T5ExchangeFailure.HenselizationRelAlgClosed
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. Theorem 9.4.10, part A4: h(B) is relatively algebraically closed in h(B(η)) if η has a finite distance from B and a transcendental type over B. A result of the literature. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailure.ExchangeFailureFieldExists
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. The field F_ex of Setting 9.71.6 exists, with the properties (F1) to (F4). It carries the construction of Theorems 9.71.8 and 9.71.9, which is not in Lean. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailure.not_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. The main result of the referee report on F_ex: a field with (F1) to (F4) has no henselian good pair. It uses Theorem 9.8.4 and Theorem 9.4.10, part A4, as hypotheses.'
+    - name: Singularity.T5ExchangeFailure.isCellFour
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. Corollary 9.71.11, part 1, made exact: the field lies in cell 4.'
+    - name: Singularity.T5ExchangeFailure.exchangeFailsAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. Theorem 9.71.8, part 7: exchange fails at (t₁, t₂).'
+    - name: Singularity.T5ExchangeFailure.isClassO_iff_not_isDescentDatum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. Corollary 9.71.11, part 3: the field lies in (O) if and only if it has no datum of Theorem 9.4.6.'
+    - name: Singularity.T5ExchangeFailure.hasPropertyM_of_classOOneBiClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. Corollary 9.71.11, part 4: bi-closedness on (O1), so (N1), (EX-N1) or (EX-O), gives M(F).'
+    - name: Singularity.T5ExchangeFailure.not_exchangeUnrestricted
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. Proposition 9.71.2, part 5: (EX-un) is false if ExchangeFailureFieldExists holds.'
+    - name: Singularity.T5ExchangeFailure.not_exchangeAll
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. Proposition 9.71.2, part 5: (EX-all) is false if ExchangeFailureFieldExists holds.'
+    - name: Singularity.T5ExchangeFailure.not_algebraicTypeTerminationCellFour
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. (TERM) on cell 4 is false if ExchangeFailureFieldExists, Theorem 9.8.4 and Theorem 9.4.10, part A4, hold.'
+    - name: Singularity.T5ExchangeFailure.not_algebraicTypeTermination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. (TERM) is false if ExchangeFailureFieldExists, Theorem 9.8.4 and Theorem 9.4.10, part A4, hold.'
+    - name: Singularity.T5ExchangeFailure.not_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. SLE is false if ExchangeFailureFieldExists, Theorem 9.8.4 and Theorem 9.4.10, part A4, hold.'
     - name: Singularity.T8ProjectiveModels.normalizationChart_mono
       kind: theorem
       status: proved
