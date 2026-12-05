@@ -24183,6 +24183,74 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, step B3 of the projective bridge (Volume 9, Lemma 12.7.6). Lemma 12.7.6 for a regular model, from the named hypothesis RegularLocalUFD.'
+    - name: Singularity.T8LemmaSevenModel.awayChart
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). The chart C[1/s] of the basic open set D(s) of Spec C.'
+    - name: Singularity.T8LemmaSevenModel.forall_mem_awayChart_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). A valuation contains C[1/s] if and only if it contains C and 1/s.'
+    - name: Singularity.T8LemmaSevenModel.centerLocalRing_awayChart
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). For a nonzero s in C, the charts C[1/s] and C have the same local ring at each center on C[1/s].'
+    - name: Singularity.T8LemmaSevenModel.exists_complementCharts
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). The open set of X outside the closure Z of the non-principal locus is a finite set of charts C[1/s] with their local rings in X. The charts of X need not be integrally closed.'
+    - name: Singularity.T8LemmaSevenModel.isInNonPrincipalClosure_of_not_isPrincipalAtCenter
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). The non-principal locus N on U is in its closure Z in X.'
+    - name: Singularity.T8LemmaSevenModel.isModel_of_hasLocalRingsIn
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). A finite nonempty set of affine models with its local rings in a model is a model.'
+    - name: Singularity.T8LemmaSevenModel.glueIdeal
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). The ideal sheaf J on the charts of U and the unit ideal on the other charts.'
+    - name: Singularity.T8LemmaSevenModel.glueIdeal_of_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). The glued ideal sheaf is J on the charts of U.'
+    - name: Singularity.T8LemmaSevenModel.glueIdeal_of_not_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). The glued ideal sheaf is the unit ideal on the other charts.'
+    - name: Singularity.T8LemmaSevenModel.isIdealSheaf_glueIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). J on U and the unit ideal on the charts outside Z form an ideal sheaf on their union, because J is the unit ideal at the centers on U outside Z.'
+    - name: Singularity.T8LemmaSevenModel.lemmaSeven_model_of_closure
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). Lemma 12.7.7 for models, with the hypothesis that J is the unit ideal at the centers on U outside Z. The extension J'' of J to X by Vojta, Lemma 1.2, has J'' C in C, is J at the centers on U, and is the unit ideal outside Z. No power of the ideal of Z is necessary.'
+    - name: Singularity.T8LemmaSevenModel.lemmaSeven_model
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). Lemma 12.7.7 for models, with the hypothesis that V(J) is in the non-principal locus N of F on U.'
+    - name: Singularity.T8LemmaSevenModel.centerLocalRing_sup_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). Two charts with the same local ring keep the same local ring when the same subalgebra is adjoined to both.'
+    - name: Singularity.T8LemmaSevenModel.hasLocalRingsIn_blowupModel_of_spanAt_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). If J'' on X generates the ideal of J at each center on U, then the blowup of U along J has its local rings in the blowup of X along J''.'
+    - name: Singularity.T8LemmaSevenModel.centerLocalRing_blowupModel_eq_of_spanAt_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). Over U, the charts of the blowup of X along J'' and of the blowup of U along J have the same local rings.'
+    - name: Singularity.T8LemmaSevenModel.centerLocalRing_blowupModel_eq_of_one_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). Where J'' is the unit ideal, the blowup of X along J'' has the local rings of X.'
+    - name: Singularity.T8LemmaSevenModel.lemmaSeven_blowupModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B4 of the projective bridge (Volume 9, Lemma 12.7.7). Lemma 12.7.7 for models with the blowups: the blowup of X along J'' is a model, proper and birational over X, equal to the blowup of U along J over U, and equal to X outside Z.'
     - name: Singularity.T8RelativeNagata.centerLocalRing_join_eq
       kind: theorem
       status: proved
