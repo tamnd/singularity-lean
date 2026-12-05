@@ -16534,6 +16534,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Section 6.11 of the handbook, the statement (UP_m) for each p and m, from the quoted input AbhyankarDefectless [Kuh10, Theorem 1.1]."
+    - name: Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 6.11 of the handbook, the statement (UP): StepByPthRootProblem p m for each p and m with no named hypothesis. It joins T3NonFGAssembly.stepByPthRootProblem_holds (#1025) with T3RankOneDefectless.limitStepFactsRF_holds (#1013)."
     - name: Singularity.MonomialFiniteExtAlgMax.isAlgebraic_adjoin_of_isAlgebraic
       kind: theorem
       status: proved
