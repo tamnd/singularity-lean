@@ -28297,6 +28297,110 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.38.5, part 1 of the handbook: if S is a good ring of L along W and m of its m + 1 parameters lie in K, then the step is unobstructed. The proof restricts the derivation D to S with the p-basis theorem of Kunz. No named hypothesis.'
+    - name: Singularity.T7LeadingLine.pow_succ_apply_mul_self
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. If D y = 1, then D^(n+1)(y s) = y D^(n+1)(s) + (n + 1) D^n(s).'
+    - name: Singularity.T7LeadingLine.taylorProj_mul_self
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 2 of Section 11.38 of the handbook, the key step: if D y = 1, then the Taylor projection of y s is y (-y)^(p-1) / (p-1)! D^(p-1)(s).'
+    - name: Singularity.T7LeadingLine.exists_pow_apply_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. If D y = 1, then D^j(y^(j+n)) is an integer multiple of y^n.'
+    - name: Singularity.T7LeadingLine.taylorProj_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 2 of Section 11.38 of the handbook: if D y = 1, D b = 0 and 1 <= n < p, then the Taylor projection of y^n b is zero.'
+    - name: Singularity.T7LeadingLine.taylorProj_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The Taylor projection is additive.'
+    - name: Singularity.T7LeadingLine.taylorProj_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The Taylor projection of a finite sum is the sum of the Taylor projections.'
+    - name: Singularity.T7LeadingLine.taylorProj_pow_apply_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. If D y = 1, the b_i are in the kernel of D and j < p, then the Taylor projection of D^j of the sum of the y^i b_i is j! b_j.'
+    - name: Singularity.T7LeadingLine.invFact_mul_factorial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. In characteristic p, invFact p i is the inverse of i! for i < p.'
+    - name: Singularity.T7LeadingLine.eq_sum_taylorProj
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.38.3, part 1 of the handbook: if D^p = 0 and D y = 1, then s is the sum of the y^i a_i for i < p, with a_i = pi(D^i s) / i! in the kernel of D.'
+    - name: Singularity.T7LeadingLine.eq_taylorCoeff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.38.3, part 1 of the handbook, the uniqueness: the coefficients of an expansion of s in powers of y with coefficients in the kernel of D are pi(D^i s) / i!.'
+    - name: Singularity.T7LeadingLine.span_insert_range_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. If X_j - Y_j is in the ideal yR for all j, then y and the X_j generate the same ideal as y and the Y_j.'
+    - name: Singularity.T7LeadingLine.span_insert_taylorProj
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.38.2, part 2 of the handbook, the last claim: y and the Taylor projections of the Y_j generate the same ideal as y and the Y_j.'
+    - name: Singularity.T7LeadingLine.maximalIdeal_eq_span_taylorProj
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.38.2, part 2 of the handbook: if y and the Y_j generate the maximal ideal, then y and the Taylor projections of the Y_j generate it too, and these projections are in the kernel of D.'
+    - name: Singularity.T7LeadingLine.IsStepCoeff
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.38.1, part 1 of the handbook, in the form of Exercise 1: c delta is the derivation D_S of the step on S, that is, the derivations of S that are multiples of delta are the multiples of c delta by the elements of S.'
+    - name: Singularity.T7LeadingLine.div_mem_of_isRingPBasis
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. If y is a p-basis of S and all its elements except y_o_0 lie in K, then delta s / delta(y_o_0) is in S for each s in S.'
+    - name: Singularity.T7LeadingLine.isStepCoeff_inv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.38.2, part 1 of the handbook: under the same conditions, the inverse of delta(y_o_0) is a coefficient of the derivation of the step.'
+    - name: Singularity.T7LeadingLine.isUnit_of_isStepCoeff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.38.2, part 1 of the handbook: under the same conditions, D_S = u times the partial derivative at y_o_0, with a unit u of S, and D_S(y_o_0) is a unit.'
+    - name: Singularity.T7LeadingLine.step_of_apply_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.38.2, part 3 of the handbook: if a derivation of L over K does not kill y, then y is not in K, y^p is in K^p(a) but is not a p-th power in K, and L = K[y].'
+    - name: Singularity.T7LeadingLine.exists_leadingLine
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.38.7, part 2 of the handbook: if the kernel of the weight w is the line Z r_0, then the exponents of smallest weight in a finite set lie on one line alpha_0 + N r_0.'
+    - name: Singularity.T7LeadingLine.eq_repr_smul_add_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. If the coordinates of alpha at the basis vectors beta are in p Z, then alpha is in Z r_0 + p Z^(m+1).'
+    - name: Singularity.T7LeadingLine.forall_dvd_repr_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Theorem 11.38.8 of the handbook: in a basis (beta, r_0) of Z^(m+1), the coordinates of alpha at beta are in p Z if and only if alpha is in Z r_0 + p Z^(m+1).'
+    - name: Singularity.T7LeadingLine.not_dvd_repr_none
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Theorem 11.38.8 of the handbook: if alpha is not in p Z^(m+1) but its coordinates at beta are in p Z, then its coordinate at r_0 is not in p Z.'
+    - name: Singularity.T7LeadingLine.span_range_mulVec_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The entries of M v lie in the ideal that the entries of v generate.'
+    - name: Singularity.T7LeadingLine.span_range_mulVec_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.38.6, part 1 of the handbook, the last step: an integer matrix with an integer inverse and a family of units do not change the ideal that a family generates.'
+    - name: Singularity.T7LeadingLine.exists_pow_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. A sum of u_alpha y^alpha over exponents in p N^iota with coefficients in a perfect field is a p-th power.'
+    - name: Singularity.T7LeadingLine.memPthAdjoin_sum_filter
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.38.8, part 3 of the handbook, the first claim: if a polynomial f in y with coefficients in the perfect field k is in K^p(a), then the part f prime of f with exponents outside p N^(m+1) is in K^p(a) too.'
     - name: Singularity.T8Nagata.div_mem_centerLocalRing
       kind: theorem
       status: proved
