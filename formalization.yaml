@@ -29424,7 +29424,7 @@ status:
     - name: Singularity.T5TestTwoAlgMax.AlgMaxReduction
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The open step of Corollary 9.31.7: Theorem 9.31.6 for all Delta of odd index gives item 5 of Theorem 9.21.16. This is Proposition 9.22.7, parts 3, 5 and 6, with Theorem 9.21.16. It needs henselizations, Krasner''s lemma, Theorem 9.21.9, Corollary 9.21.10 and Propositions 9.21.11 to 9.21.15, which are not in Mathlib.'
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The open step of Corollary 9.31.7: Theorem 9.31.6 for all Delta of odd index gives item 5 of Theorem 9.21.16. This is Proposition 9.22.7, parts 3, 5 and 6, with Theorem 9.21.16. It needs henselizations, Krasner''s lemma, Theorem 9.21.9, Corollary 9.21.10 and Propositions 9.21.11 to 9.21.15, which are not in Mathlib. T5AlgMaxSplit.algMaxReduction_of_open reduces it to the smaller open statements NoImmediateSqrtAllOdd and ArtinSchreierReduction.'
     - name: Singularity.T5TestTwoAlgMax.AlgMaxReductionStatement
       kind: statement
       status: open
@@ -29445,6 +29445,94 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.2, part 1 (the deeper level), for coefficients c''_t in K_Delta: under the condition (F-a), c'' is not in phi(H_Delta).'
+    - name: Singularity.T5AlgMaxSplit.sqrtHahn
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The square root of a Hahn series over a perfect field of characteristic 2: the coefficient at h is the square root of the coefficient at 2h.'
+    - name: Singularity.T5AlgMaxSplit.sqrtHahn_sq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. sqrtHahn x squared is x.'
+    - name: Singularity.T5AlgMaxSplit.CD
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Delta, the closure of B_Delta in the Hahn field, as a subfield.'
+    - name: Singularity.T5AlgMaxSplit.CD_le_HD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Delta is in H_Delta when Gamma_0 is in Delta.'
+    - name: Singularity.T5AlgMaxSplit.NoBestApprox
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. y has no best approximation in F: for each e in F there is e'' in F with v(y - e) < v(y - e''). By Lemma 9.21.3 this means that F(y) is immediate over F.'
+    - name: Singularity.T5AlgMaxSplit.noBestApprox_of_mem_HD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each y in H_Delta outside C_Delta has no best approximation in C_Delta: subtract the leading term.'
+    - name: Singularity.T5AlgMaxSplit.mem_HD_of_dist_nonneg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.14: if phi(y) is in C_Delta and y has approximations in C_Delta of each negative order, then y is in H_Delta.'
+    - name: Singularity.T5AlgMaxSplit.mem_CD_of_dist_nonneg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If phi(y) is in C_Delta, Delta has odd index and y has approximations in C_Delta of each negative order, then y is in C_Delta. This uses Theorem 9.31.6.'
+    - name: Singularity.T5AlgMaxSplit.NoImmediateSqrt
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Theorem 9.21.9 for C_Delta: if eta^2 is in C_Delta, then eta has a best approximation in C_Delta. The handbook proves this for L_Gamma; the step to the closure C_Delta is not proved here.'
+    - name: Singularity.T5AlgMaxSplit.NoImmediateSqrtAllOdd
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. NoImmediateSqrt for all Delta of odd index. Not proved.'
+    - name: Singularity.T5AlgMaxSplit.dist_nonneg_of_noImmediateSqrt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.13: if phi(y) is in C_Delta, y has no best approximation in C_Delta and NoImmediateSqrt holds, then y has approximations in C_Delta of each negative order.'
+    - name: Singularity.T5AlgMaxSplit.not_noBestApprox_of_phi_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Delta has no immediate Artin-Schreier extension for Delta of odd index, from NoImmediateSqrt and Theorem 9.31.6.'
+    - name: Singularity.T5AlgMaxSplit.mem_CD_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.21.10, part 1: if b^(2^n) is in C_Gamma0 and NoImmediateSqrt holds for Gamma_0, then b is in C_Gamma0.'
+    - name: Singularity.T5AlgMaxSplit.ArtinSchreierReduction
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.12 with Proposition 9.21.11 and Lemma 9.21.3: each separable algebraic b in H_Gamma0 outside C_Gamma0 gives Delta of odd index and an Artin-Schreier root y over C_Delta with no best approximation in C_Delta. It needs Galois theory of the closure, Sylow subgroups and the tame extensions of odd degree. Not proved.'
+    - name: Singularity.T5AlgMaxSplit.mem_CD_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each separable algebraic b in H_Gamma0 is in C_Gamma0, from ArtinSchreierReduction and NoImmediateSqrtAllOdd.'
+    - name: Singularity.T5AlgMaxSplit.isAlgebraic_CD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. An element algebraic over B_Gamma0 is algebraic over C_Gamma0.'
+    - name: Singularity.T5AlgMaxSplit.exists_isSeparable_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. For b algebraic over C_Gamma0 there is n with b^(2^n) separable over C_Gamma0.'
+    - name: Singularity.T5AlgMaxSplit.algMaxItemFive_of_open
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Item 5 of Theorem 9.21.16 for one k from ArtinSchreierReduction and NoImmediateSqrtAllOdd.'
+    - name: Singularity.T5AlgMaxSplit.algMaxReduction_of_open
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. AlgMaxReduction of Corollary 9.31.7 for one k from ArtinSchreierReduction and NoImmediateSqrtAllOdd.'
+    - name: Singularity.T5AlgMaxSplit.AlgMaxOpenSteps
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. ArtinSchreierReduction and NoImmediateSqrtAllOdd for every algebraically closed k of characteristic 2. These are the two open steps of AlgMaxReductionStatement. Not proved.'
+    - name: Singularity.T5AlgMaxSplit.algMaxReductionStatement_of_open
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. AlgMaxReductionStatement from AlgMaxOpenSteps.'
+    - name: Singularity.T5AlgMaxSplit.algMaxStatement_of_open
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.31.7 (AlgMaxStatement) from AlgMaxOpenSteps.'
     - name: Singularity.T5ConditionNR.pPow
       kind: definition
       status: proved

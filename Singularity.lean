@@ -760,6 +760,7 @@ import Singularity.Valuation.T5RegimeANonempty
 import Singularity.Valuation.T5HenselInClosure
 import Singularity.Valuation.T5RegimeAMembers
 import Singularity.Valuation.T5SettingH
+import Singularity.Valuation.T5AlgMaxSplit
 import Singularity.Valuation.T5TameSecondLevel
 import Singularity.Valuation.T5Termination
 import Singularity.Valuation.T5SettingSMain
