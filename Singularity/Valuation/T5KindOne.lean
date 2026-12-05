@@ -20,7 +20,7 @@ This module serves Target T5 of issue #678. It formalizes the part of Section 9.
 * `isKindOne_of_hasPropertyM` is Theorem 9.77.2, part 1, and `exists_isFullGoodRingTwo_of_hasPropertyM` is part 2. Both are relative to the named statement `FullGoodRingOfPropertyM` (Lemma 11.31.3).
 * `not_hasPropertyM_of_not_isKindOne` and the lemmas after it are Corollary 9.77.3 (M fails off kind (K1)), the first claim and parts 3 and 5, relative to `FullGoodRingOfPropertyM`.
 * `hasPropertyM_iff_isKindOne` is Corollary 9.77.4, part 4, and `isKindOne_iff_not_kinds` is the step of part 2 that uses the case list. Part 4 takes Theorem 9.66.6, part 3 (M on kind (K1) under (N1) and (N2)) as an explicit hypothesis, because Setting G and that theorem are not in Lean.
-* `IsExchangeFailure` and `not_exchange_of_isExchangeFailure` are the abstract form of Lemma 9.77.8 and Proposition 9.77.9, part 1: a pair that breaks the exchange property refutes (EX-G). The facts of Proposition 9.74.5 that give the failure are an explicit hypothesis.
+* `IsExchangeFailure`, `not_hasExchangeAt_of_isExchangeFailure` and `not_isKindTwo_of_hasExchangeAt` are the abstract form of Lemma 9.77.8 and Proposition 9.77.9, part 1: a pair that breaks the exchange property refutes (EX-G). The facts of Proposition 9.74.5 that give the failure are an explicit hypothesis.
 * `isKindOne_of_isClassOG_of_hasPropertyM`, `not_hasPropertyM_of_isClassOG_of_isKindTwo` and `propertyMKindTwo_iff_kindTwoEmptyClassOG` are Theorem 9.77.2 and Corollary 9.77.3 on the class (O)_G of `Singularity.T5KindsTwoToFour`. The hypotheses of Lemma 11.31.3 (residue field `k`, `m > 0`, a value basis `x`) come from Setting G, and Question 9.74.6 (`T5KindsTwoToFour.PropertyMKindTwo`) has the answer no at each instance. So a positive answer to Question 9.74.6 is the same as (K2-EMPTY) on (O)_G. These are relative to `FullGoodRingOfPropertyM`.
 * `k2Empty_of_dichotomy` is Theorem 9.77.7, part 4, in conditional form: (CT) and FIN₍K2₎ make (K2) empty, given the dichotomy of parts 2 and 3 as hypotheses. Parts 1 to 3 rest on Theorem 9.12.2, Lemma 9.11.11 and [KT18, Lemma 2.4] through Theorem 9.15.17, part 5, and they are not in Lean.
 
@@ -325,22 +325,24 @@ theorem exists_unitChange {x : Fin m → F} (hx : ∀ i, x i ≠ 0) (hfree : Has
           simp only [x'', mul_assoc, Units.mul_inv, mul_one]
         rw [e]
         exact Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp [hS''_def]))
-  have hdim : ringKrullDim A = ((m + 2 : ℕ) : WithBot ℕ∞) := by
-    rw [← hrsp.2, hcard]
-  have hcard'' : S''.card + (∅ : Finset A).card ≤ m + 2 := by
-    rw [Finset.card_empty, add_zero]
-    have h1 : S''.card ≤ (insert t₁ (Finset.univ.image x'')).card + 1 :=
-      Finset.card_insert_le _ _
-    have h2 := Finset.card_insert_le t₁ (Finset.univ.image x'')
-    have h3 : (Finset.univ.image x'').card ≤ m :=
-      (Finset.card_image_le).trans (by rw [Finset.card_univ, Fintype.card_fin])
-    omega
-  have hspan' : Ideal.span ((S'' ∪ ∅ : Finset A) : Set A) = maximalIdeal A := by
-    rw [Finset.union_empty]
-    exact hspan
+  have hdim : ((m + 2 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim A :=
+    le_of_eq ((congrArg (fun n : ℕ => (n : WithBot ℕ∞)) hcard).symm.trans hrsp.2)
+  have h1 : S''.card ≤ (insert t₁ (Finset.univ.image x'')).card + 1 :=
+    Finset.card_insert_le _ _
+  have h2 := Finset.card_insert_le t₁ (Finset.univ.image x'')
+  have h3 : (Finset.univ.image x'').card ≤ (Finset.univ : Finset (Fin m)).card :=
+    Finset.card_image_le
+  rw [Finset.card_univ, Fintype.card_fin] at h3
+  have h4 : S''.card ≤ m + 2 := by omega
+  have hcard'' : S''.card + (∅ : Finset A).card ≤ m + 2 :=
+    by simpa using h4
+  -- The squeeze lemma uses the classical decidable equality in its union.
+  have e : @Union.union (Finset A) (@Finset.instUnion A fun a b => Classical.propDecidable (a = b))
+      S'' ∅ = S'' := @Finset.union_empty A (fun a b => Classical.propDecidable (a = b)) S''
   obtain ⟨-, hrsp'', hcard''', -⟩ :=
-    isRegularSystemOfParameters_union_of_card_le hdim.ge hspan' hcard''
-  rw [Finset.union_empty] at hrsp''
+    isRegularSystemOfParameters_union_of_card_le (D := m + 2) (t := S'') (s := ∅) hdim
+      (by rw [e]; exact hspan) hcard''
+  rw [e] at hrsp''
   rw [Finset.card_empty, add_zero] at hcard'''
   -- The values of `x''`.
   have hlm : ∀ c : Fin m → ℤ,
