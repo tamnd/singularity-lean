@@ -61,7 +61,7 @@ The proofs follow the handbook and the research notes, stage T2.1, Lemmas 4.1 to
 * Lemma 5.2.2, part 6, the existence of a chain of finitely generated levels with the union `G`, is not proved. Only the saturation of a level is proved.
 * Lemma 5.2.2, part 7 (the bound `n^m` on the order of `G/nG`) is not proved.
 * The positivity of the `γ_i` (Definition 5.2.1, part 1) is not formalized.
-* Target T2 and Target T3 of the milestone HR2 are open, and this file does not prove them.
+* This file does not prove Target T2 or Target T3 of the milestone HR2. They are proved in Lean in `Singularity/Valuation/T2Proof.lean` and `Singularity/Valuation/T3Main.lean`.
 
 ## References
 

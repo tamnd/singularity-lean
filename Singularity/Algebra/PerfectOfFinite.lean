@@ -40,7 +40,7 @@ The first result asks only `ExpChar K p` and `PerfectRing L p`. The class `Perfe
 
 ## What is not proved
 
-* Target T3 of the milestone HR2 is open and it is not proved.
+* This file does not prove Target T3 of the milestone HR2. It is proved in Lean in `Singularity/Valuation/T3Main.lean`.
 * The equality of the `p`-degrees of `K` and `L` for a finite extension `L/K` is not proved here. This file proves only the case where `L` is perfect.
 * The handbook has no section on this use yet.
 

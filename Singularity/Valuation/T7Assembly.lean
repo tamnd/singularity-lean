@@ -37,7 +37,7 @@ Let `(K, V)` be a pair of Target T7: `K/k` is a function field of transcendence 
 * `Singularity.T7Assembly.localUniformizationPthRootStepCellTwo_of_localUniformization_abhyankar`: Target T7 in the cell 2, from the theorem of Knaf and Kuhlmann (A3).
 * `Singularity.T7Assembly.localUniformizationPthRootStepCellTwo_holds`: Target T7 in the cell 2, with no hypothesis. It uses Volume 9, Theorem 13.7.5 in place of the theorem of Knaf and Kuhlmann.
 * `Singularity.T7Assembly.localUniformizationPthRootStepCellThree_holds`: Target T7 in the cell 3, with no hypothesis. This is A1.
-* `Singularity.T7Assembly.localUniformizationPthRootStepCellFour_of_notFinitelyGenerated`: Target T7 in the cell 4, from the open kernel K2.
+* `Singularity.T7Assembly.localUniformizationPthRootStepCellFour_of_notFinitelyGenerated`: Target T7 in the cell 4, from the kernel K2. K2 is proved in Lean, and the cell 4 is `Singularity.T3KernelTwo.localUniformizationPthRootStepCellFour_holds`.
 * `Singularity.T7Assembly.localUniformizationPthRootStepCellFive_of_cells`: Target T7 in the cell 5, from the open cells `(r, s)` with `s ≥ 2`.
 * `Singularity.T7Assembly.localUniformizationPthRootStep_of_t7Hypotheses`: **Target T7 from `T7Hypotheses`.**
 * `Singularity.T7Assembly.localUniformizationPthRootStep_of_four_le`: for `n ≥ 4`, Target T7 from the open cells 4 and 5 only.
@@ -63,7 +63,7 @@ The plan of #685 asks for the theorem of Knaf and Kuhlmann as a field of `T7Hypo
 
 ## What is not proved
 
-* Target T7 in the cell 4 and in the cell 5 is open. The fields `cellFour` and `cellFive` of `T7Hypotheses` are not proved. The tame part of the cell 4 is Target T2, which is proved in Lean for a prime `p` (`Singularity.T2Proof.localUniformizationTameCorankOne_holds`). The file does not show that the tame condition passes to `(L, W)`, so it does not use Target T2. The cell 5 is open in dimension 4 and more.
+* This file does not prove Target T7 in the cell 4 or in the cell 5. The cell 4 follows from the kernel K2, and K2 is proved in Lean (`Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`). So the field `cellFour` of `T7Hypotheses` is proved (`Singularity.T3KernelTwo.localUniformizationPthRootStepCellFour_holds`). This is a result of this project, and no reader outside the project has checked it. The field `cellFive` is open. The tame part of the cell 4 is Target T2, which is proved in Lean for a prime `p` (`Singularity.T2Proof.localUniformizationTameCorankOne_holds`). The file does not show that the tame condition passes to `(L, W)`, so it does not use Target T2. The cell 5 is open in dimension 4 and more.
 * The theorems of Lipman and of Cossart and Piltant are cited. They are not proved in Lean.
 * Target T7 for `n = 1` with no hypothesis (box A2) is not stated here as a separate theorem.
 * The file does not prove the form T7`^rc` of Target T7 with one regular center (Volume 9, Definition 11.1.3), and it does not prove that Target T7 in a cell gives local uniformization in the cell (Volume 9, Remark 11.1.9).
@@ -113,7 +113,7 @@ def LocalUniformizationPthRootStepCellThree (p n : ℕ) : Prop :=
   LocalUniformizationPthRootStepOn.{u} p n fun (K : Type u) [Field K] (V : ValuationSubring K) =>
     4 ≤ n ∧ rationalRank V + 1 = n ∧ Module.Finite ℤ (Additive V.ValueGroupˣ)
 
-/-- **The statement of Target T7 in the cell 4** (Volume 9, Definition 11.1.4): the statement `Singularity.LocalUniformizationPthRootStep p n` when `n ≥ 4`, the transcendence defect is 1, that is `r + 1 = n` for the rational rank `r` of `V`, and the value group of `V` is not finitely generated. This is a definition of a proposition, not an axiom. It is open. The kernel K2 gives it (`Singularity.T7Assembly.localUniformizationPthRootStepCellFour_of_notFinitelyGenerated`). -/
+/-- **The statement of Target T7 in the cell 4** (Volume 9, Definition 11.1.4): the statement `Singularity.LocalUniformizationPthRootStep p n` when `n ≥ 4`, the transcendence defect is 1, that is `r + 1 = n` for the rational rank `r` of `V`, and the value group of `V` is not finitely generated. This is a definition of a proposition, not an axiom. The kernel K2 gives it (`Singularity.T7Assembly.localUniformizationPthRootStepCellFour_of_notFinitelyGenerated`). It is proved in Lean for a prime `p` (`Singularity.T3KernelTwo.localUniformizationPthRootStepCellFour_holds`). -/
 def LocalUniformizationPthRootStepCellFour (p n : ℕ) : Prop :=
   LocalUniformizationPthRootStepOn.{u} p n fun (K : Type u) [Field K] (V : ValuationSubring K) =>
     4 ≤ n ∧ rationalRank V + 1 = n ∧ ¬ Module.Finite ℤ (Additive V.ValueGroupˣ)
@@ -123,13 +123,13 @@ def LocalUniformizationPthRootStepCellFive (p n : ℕ) : Prop :=
   LocalUniformizationPthRootStepOn.{u} p n fun (K : Type u) [Field K] (V : ValuationSubring K) =>
     4 ≤ n ∧ rationalRank V + 2 ≤ n
 
-/-- **The inputs of Target T7 that are not proved in Lean.** The fields `trdegTwo` and `three` are cited theorems: local uniformization in transcendence degree 2 (Abhyankar [Abh56s], in the form of Volume 5, Proposition 3.1.2) and in transcendence degree 3 (Cossart and Piltant [CP08], [CP09]). They give the cell 1. The fields `cellFour` and `cellFive` are open: Target T7 in the cells 4 and 5. The cells 2 and 3 are not fields, because they are proved (`Singularity.T7Assembly.localUniformizationPthRootStepCellTwo_holds`, `Singularity.T7Assembly.localUniformizationPthRootStepCellThree_holds`). So the structure is not proved. -/
+/-- **The inputs of Target T7 that are not proved in Lean.** The fields `trdegTwo` and `three` are cited theorems: local uniformization in transcendence degree 2 (Abhyankar [Abh56s], in the form of Volume 5, Proposition 3.1.2) and in transcendence degree 3 (Cossart and Piltant [CP08], [CP09]). They give the cell 1. The fields `cellFour` and `cellFive` are Target T7 in the cells 4 and 5. The field `cellFive` is open. The field `cellFour` is proved in Lean (`Singularity.T3KernelTwo.localUniformizationPthRootStepCellFour_holds`), and `Singularity.T3KernelTwo.t7Hypotheses_of_cellFive` builds the structure without it. The cells 2 and 3 are not fields, because they are proved (`Singularity.T7Assembly.localUniformizationPthRootStepCellTwo_holds`, `Singularity.T7Assembly.localUniformizationPthRootStepCellThree_holds`). So the structure is not proved. -/
 structure T7Hypotheses (p n : ℕ) : Prop where
   /-- Local uniformization in transcendence degree 2 over each field (cited, Volume 5, Proposition 3.1.2). -/
   trdegTwo : LocalUniformizationTrdegTwo.{u}
   /-- Local uniformization in transcendence degree 3, the theorem of Cossart and Piltant (cited). -/
   three : localUniformization_three.{u}
-  /-- Target T7 in the cell 4 (open). -/
+  /-- Target T7 in the cell 4 (proved in Lean, `Singularity.T3KernelTwo.localUniformizationPthRootStepCellFour_holds`). -/
   cellFour : LocalUniformizationPthRootStepCellFour.{u} p n
   /-- Target T7 in the cell 5 (open). -/
   cellFive : LocalUniformizationPthRootStepCellFive.{u} p n
@@ -277,7 +277,7 @@ theorem localUniformizationPthRootStepCellThree_holds (p n : ℕ) [Fact p.Prime]
   exact T7ClassClosure.localUniformizationPthRootStepFinitelyGenerated_holds p r k K hK htr V hV
     hres hfg hr hLU a ha L z hz hL W hW
 
-/-- **Target T7 in the cell 4, from the kernel K2.** Let `p` be a prime. The kernel K2 for `r = n - 1` (`Singularity.LocalUniformizationDefectOneNotFinitelyGenerated p (n - 1)`, Volume 9, Conjecture 2.7.11, open) gives Target T7 in the cell 4. After the step, the value group of `W` is not finitely generated, because the value group of `V` is a subgroup of it. For a prime `p` the kernel K2 is Target T3 (`Singularity.T0DefectOne.localUniformizationDefectOneNotFinitelyGenerated_iff_wild`). -/
+/-- **Target T7 in the cell 4, from the kernel K2.** Let `p` be a prime. The kernel K2 for `r = n - 1` (`Singularity.LocalUniformizationDefectOneNotFinitelyGenerated p (n - 1)`, Volume 9, Conjecture 2.7.11) gives Target T7 in the cell 4. After the step, the value group of `W` is not finitely generated, because the value group of `V` is a subgroup of it. For a prime `p` the kernel K2 is Target T3 (`Singularity.T0DefectOne.localUniformizationDefectOneNotFinitelyGenerated_iff_wild`). K2 is proved in Lean (`Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`), and the cell 4 is `Singularity.T3KernelTwo.localUniformizationPthRootStepCellFour_holds`. -/
 theorem localUniformizationPthRootStepCellFour_of_notFinitelyGenerated [Fact p.Prime]
     (h : LocalUniformizationDefectOneNotFinitelyGenerated.{u} p (n - 1)) :
     LocalUniformizationPthRootStepCellFour.{u} p n := by

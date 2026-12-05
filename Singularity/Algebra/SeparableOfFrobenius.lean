@@ -38,7 +38,7 @@ The main results use the set `(· ^ p) '' Set.univ` of the `p`-th powers, becaus
 
 ## What is not proved
 
-* Target T3 of the milestone HR2 is open and it is not proved.
+* This file does not prove Target T3 of the milestone HR2. It is proved in Lean in `Singularity/Valuation/T3Main.lean`.
 * The statement for an infinite algebraic extension is not proved here. The proof uses that a finite purely inseparable extension has an exponent.
 * The link with `p`-bases (a subfield of finite index that contains a `p`-basis of the large field) is not proved here. This file gives only the algebraic core.
 * The handbook uses this in Volume 9, Chapter 6, Lemma 6.2.3.

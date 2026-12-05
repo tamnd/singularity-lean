@@ -23,7 +23,7 @@ The structure `T0KernelsFourSharp` has the hypotheses of `Singularity.T0Statemen
 
 * The reduction to rank 1 is not a field (`Singularity.T6Proof.rankOneReductionOverField_four`).
 * The cell `(4, 0)` is not a field. Over the algebraically closed fields it is proved on main (`Singularity.localUniformizationCellAlgClosed_abhyankar_holds`), and kernel G gives it over each field.
-* The field for the cell `(3, 1)` is Target T3 only (`Singularity.LocalUniformizationWildCorankOne p 3`). The part with a finitely generated value group is Target T1, and the tame part is Target T2. Both are proved on main (`Singularity/Valuation/T0DefectOne.lean`). Target T3 is a part of kernel K2, and for a prime `p` it is equal to kernel K2 (`Singularity.T0DefectOne.localUniformizationDefectOneNotFinitelyGenerated_iff_wild`).
+* The field for the cell `(3, 1)` is Target T3 only (`Singularity.LocalUniformizationWildCorankOne p 3`). The part with a finitely generated value group is Target T1, and the tame part is Target T2. Both are proved on main (`Singularity/Valuation/T0DefectOne.lean`). Target T3 is a part of kernel K2, and for a prime `p` it is equal to kernel K2 (`Singularity.T0DefectOne.localUniformizationDefectOneNotFinitelyGenerated_iff_wild`). Target T3 is proved in Lean (`Singularity.T3Main.localUniformizationWildCorankOne_holds`), so the field `k2` holds. This is a result of this project, and no reader outside the project has checked it. `Singularity.T3KernelTwo.t0KernelsFourSharp_of_kernels` builds the structure without it.
 * The fields for the cells `(2, 2)` and `(1, 3)` are over the algebraically closed fields only.
 * The change of the ground field is one field, kernel G.
 
@@ -41,7 +41,7 @@ The structure holds if and only if `T0KernelsFour` holds (`t0KernelsFourSharp_if
 
 ## What is not proved
 
-This file does not prove `T0KernelsFourSharp`. The fields `twoDim` and `threeDim` are cited theorems. The fields `k2`, `cell22`, `cell13`, `ground` and `patch` are open.
+This file does not prove `T0KernelsFourSharp`. The fields `twoDim` and `threeDim` are cited theorems. The fields `cell22`, `cell13`, `ground` and `patch` are open. The field `k2` is Target T3 for `r = 3`, and it is proved in Lean in `Singularity/Valuation/T3Main.lean`.
 
 ## References
 
@@ -116,7 +116,7 @@ structure T0KernelsFourSharp : Prop where
   twoDim : LocalUniformizationTrdegTwo.{u}
   /-- Cited. The theorem of Cossart and Piltant in transcendence degree 3 [CP08, CP09, CP19] (`Singularity.localUniformization_three`). It is not proved in Lean. -/
   threeDim : localUniformization_three.{u}
-  /-- Open. Target T3 (milestone #673) for `r = 3`: the part of kernel K2 where no `3` elements of the value group are independent modulo `p` (`Singularity.LocalUniformizationWildCorankOne p 3`). The value group is not finitely generated there. The rest of the cell `(3, 1)` over the algebraically closed fields is Targets T1 and T2, proved on main. -/
+  /-- Proved in Lean (`Singularity.T3Main.localUniformizationWildCorankOne_holds`). Target T3 (milestone #673) for `r = 3`: the part of kernel K2 where no `3` elements of the value group are independent modulo `p` (`Singularity.LocalUniformizationWildCorankOne p 3`). The value group is not finitely generated there. The rest of the cell `(3, 1)` over the algebraically closed fields is Targets T1 and T2, proved on main. -/
   k2 : ∀ p : ℕ, p.Prime → LocalUniformizationWildCorankOne.{u} p 3
   /-- Open kernel K3. The cell `(2, 2)` over the algebraically closed fields of characteristic `p` (`Singularity.LocalUniformizationCellAlgClosed p 2 2`). -/
   cell22 : ∀ p : ℕ, p.Prime → LocalUniformizationCellAlgClosed.{u} p 2 2

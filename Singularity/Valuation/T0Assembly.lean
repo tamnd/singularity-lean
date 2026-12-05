@@ -26,7 +26,7 @@ Let `p` be a prime. Layer I is local uniformization in each transcendence degree
 
 ## What is not proved
 
-This file proves only the assembly. It does not prove a field of `T0KernelsFour` or of `T0KernelsInDim`. The open kernels of T0 are K2 (the cell `(3, 1)` with a value group that is not finitely generated), K3 (the cells `(2, 2)` and `(1, 3)` outside the complete case), G (the ground field) and P (the patching in dimension 4). For `n ≥ 5` the cells with `s ≥ 2` and the patching in dimension `n` are also open.
+This file proves only the assembly. It does not prove a field of `T0KernelsFour` or of `T0KernelsInDim`. The kernels of T0 are K2 (the cell `(3, 1)` with a value group that is not finitely generated), K3 (the cells `(2, 2)` and `(1, 3)` outside the complete case), G (the ground field) and P (the patching in dimension 4). K2 is proved in Lean over the algebraically closed fields (`Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`). This is a result of this project, and no reader outside the project has checked it. K3, G and P are open. For `n ≥ 5` the cells with `s ≥ 2` and the patching in dimension `n` are also open.
 -/
 
 universe u

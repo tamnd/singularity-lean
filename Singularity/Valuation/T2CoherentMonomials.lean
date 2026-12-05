@@ -41,7 +41,7 @@ The cyclic step follows the audit of the research notes, Part I, item 4. Let `d`
 
 * The finite levels `K_{G_i}` and the union `K_G = ⋃ K_{G_i}` as fields (Lemma 5.2.4 of the handbook) are not formalized.
 * Kernel K1 of issue #580 (the union base is defectless) is not proved. It needs the generalized stability theorem of Kuhlmann at each level (Lemma 5.2.5 of the handbook), which is not in the library. This file proves only the step "the monomials" of the proof of Theorem 5.2.6.
-* Target T2 and Target T3 of the milestone HR2 are open, and this file does not prove them.
+* This file does not prove Target T2 or Target T3 of the milestone HR2. They are proved in Lean in `Singularity/Valuation/T2Proof.lean` and `Singularity/Valuation/T3Main.lean`.
 
 ## References
 
