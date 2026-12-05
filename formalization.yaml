@@ -32829,6 +32829,166 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.14, part 2. (EX-O), (TERM) on cell 4 and TwoAgainstOne give Part T5-R. The three inputs are hypotheses.'
+    - name: Singularity.T5CoefficientCriterion.coeffBelow
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.64 of the handbook. The set co_{<Lambda}(theta) of the coefficients of a Hahn series at the exponents below Lambda.'
+    - name: Singularity.T5CoefficientCriterion.coeffs
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.64 of the handbook. The set of the coefficients of the elements of a set of Hahn series.'
+    - name: Singularity.T5CoefficientCriterion.coeffField
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.64 of the handbook. The field k_S: the algebraic closure in k of the field that the coefficients of the elements of S generate.'
+    - name: Singularity.T5CoefficientCriterion.coeff_mem_coeffField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.64 of the handbook. The coefficients of an element of S lie in k_S.'
+    - name: Singularity.T5CoefficientCriterion.coeff_eq_of_le_orderTop_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.64, Exercise 1, of the handbook. If nu(theta - a) >= Lambda, then theta and a have the same coefficients below Lambda.'
+    - name: Singularity.T5CoefficientCriterion.IsInfiniteTrdeg
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.64 of the handbook. The statement trdeg(K(C)/K) = infinity: for each finite set A, some element of C is transcendental over K(A).'
+    - name: Singularity.T5CoefficientCriterion.isInfiniteTrdeg_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Remark 9.64.2, the easy direction, of the handbook. An infinite algebraically independent family in C gives trdeg(K(C)/K) = infinity.'
+    - name: Singularity.T5CoefficientCriterion.isInfiniteTrdeg_coeffBelow_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Remark 9.64.2 of the handbook. Algebraically independent coefficients at exponents below Lambda give an infinite transcendence degree of the coefficients below Lambda.'
+    - name: Singularity.T5CoefficientCriterion.mapHom
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.64 of the handbook. The map of Hahn fields that applies a field homomorphism to each coefficient.'
+    - name: Singularity.T5CoefficientCriterion.mapHom_coeff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.64 of the handbook. The coefficients of the image under mapHom.'
+    - name: Singularity.T5CoefficientCriterion.mapHom_injective
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.64 of the handbook. The map mapHom is injective.'
+    - name: Singularity.T5CoefficientCriterion.mem_fieldRange_mapHom_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.64 of the handbook. A series lies in the image of mapHom f if and only if its coefficients lie in the image of f.'
+    - name: Singularity.T5CoefficientCriterion.HahnAlgClosed
+      kind: statement
+      status: known
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 1, of the handbook, [Kap42] and MacLane. The Hahn field HahnSeries R K over an algebraically closed field K is algebraically closed. Mathlib does not have it. This is a definition of a proposition, not an axiom. The package does not prove it.'
+    - name: Singularity.T5CoefficientCriterion.mem_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 2, of the handbook, a step. A root of a nonzero polynomial with coefficients in an algebraically closed subfield lies in the subfield.'
+    - name: Singularity.T5CoefficientCriterion.isAlgClosed_fieldRange_mapHom
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 2, of the handbook, a step. With HahnAlgClosed, the image of the Hahn field over an algebraically closed field is algebraically closed.'
+    - name: Singularity.T5CoefficientCriterion.isAlgebraic_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 2, of the handbook, a step. An element of K(A) is algebraic over K(A).'
+    - name: Singularity.T5CoefficientCriterion.isAlgebraic_adjoin_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 2, of the handbook, a step. An element algebraic over K(A) is algebraic over K(A2) for A in A2.'
+    - name: Singularity.T5CoefficientCriterion.hahnTower
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 2, of the handbook. The field M_{k2} for the algebraic closure k2 of K(A) in k.'
+    - name: Singularity.T5CoefficientCriterion.mem_hahnTower_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 2, of the handbook, a step. A series lies in M_{k2} if and only if its coefficients are algebraic over K(A).'
+    - name: Singularity.T5CoefficientCriterion.hahnTower_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 2, of the handbook, a step. The field M_{k2} increases with A.'
+    - name: Singularity.T5CoefficientCriterion.isAlgClosed_hahnTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 2, of the handbook, a step. With HahnAlgClosed, the field M_{k2} is algebraically closed.'
+    - name: Singularity.T5CoefficientCriterion.exists_finset_of_isRoot
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 2, of the handbook. With HahnAlgClosed, a root of a nonzero polynomial over the field generated by k and by series with coefficients in K has its coefficients algebraic over K(A) for a finite set A.'
+    - name: Singularity.T5CoefficientCriterion.orderTop_sub_lt_of_isRoot
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 3, and the proof of Theorem 9.64.1, part 1, of the handbook. With HahnAlgClosed, such a root is at a distance less than Lambda from a series whose coefficients below Lambda have infinite transcendence degree over K.'
+    - name: Singularity.T5CoefficientCriterion.exists_forall_lt_of_multiset
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.6.1, part 2, of the handbook, a step. One element is below a finite family of bounds.'
+    - name: Singularity.T5CoefficientCriterion.not_isAlgebraicApproximationType_of_forall_root
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.6.1, part 2, of the handbook. If each root of each nonzero polynomial over E is farther from t than some element of E, then t does not have the algebraic type over E.'
+    - name: Singularity.T5CoefficientCriterion.IsHahnEmbedding
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.64 of the handbook, after Theorem 9.23.1. A valued embedding of Omega into the Hahn field over K_0 that sends each x_i to a monomial.'
+    - name: Singularity.T5CoefficientCriterion.IsHahnEmbedding.valuation_lt_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.64 of the handbook. The strict comparison of values under a valued embedding.'
+    - name: Singularity.T5CoefficientCriterion.map_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.64.1 of the handbook, a step. The image of k(x, t1) lies in the field generated by k, T1 and the monomials.'
+    - name: Singularity.T5CoefficientCriterion.orderTop_sub_lt_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.64.1, part 1, of the handbook, for roots. With HahnAlgClosed, nu(T2 - a) < Lambda for each root a of a nonzero polynomial over k(x, t1).'
+    - name: Singularity.T5CoefficientCriterion.orderTop_sub_lt_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.64.1, part 1, of the handbook. With HahnAlgClosed, nu(T2 - a) < Lambda for each a algebraic over k(x, t1).'
+    - name: Singularity.T5CoefficientCriterion.exists_isAlgebraic_lt_orderTop
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.64.1, part 2, of the handbook, the distance. The distance of T2 from K_0(T1)^ac is at least Lambda.'
+    - name: Singularity.T5CoefficientCriterion.exists_valuation_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.64.1, part 2, of the handbook, a step. A point at a distance less than Lambda from T2 is farther from t2 than some element of E.'
+    - name: Singularity.T5CoefficientCriterion.hasTranscendentalApproximationType_of_isInfiniteTrdeg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.64.1, part 2, of the handbook. With HahnAlgClosed, t2 has the transcendental type over E.'
+    - name: Singularity.T5CoefficientCriterion.not_isClassO_of_isInfiniteTrdeg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.64.1, part 3, of the handbook. With HahnAlgClosed, F is not in (O).'
+    - name: Singularity.T5CoefficientCriterion.not_isClassOTwo_of_isInfiniteTrdeg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.64.1, part 3, of the handbook. With HahnAlgClosed, F is not in (O2).'
+    - name: Singularity.T5CoefficientCriterion.not_isClassOTwo_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.64.6 of the handbook, in the form of the data (x, t1, t2). With HahnAlgClosed, algebraically independent coefficients of T2 below lambda_2 over k_{T1} show that F is not in (O2).'
+    - name: Singularity.T5CoefficientCriterion.hasPropertyM_of_isInfiniteTrdeg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.64.1, part 3, of the handbook. With HahnAlgClosed, F lies in cell 2 and M(F) holds.'
+    - name: Singularity.T5CoefficientCriterion.not_isInfiniteTrdeg_of_isClassOTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.64.7, the first inequality, of the handbook. With HahnAlgClosed, on (O2) the coefficients of T2 below lambda_2 have finite transcendence degree over k_{T1}, for each valued embedding.'
+    - name: Singularity.T5CoefficientCriterion.ClassOTwoSwap
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.11.10, parts 1 and 3, for (O2), of the handbook. The class (O2) does not depend on the order of t1 and t2. Theorem 9.11.10 is not in Lean. This is a named statement, not an axiom.'
+    - name: Singularity.T5CoefficientCriterion.not_isInfiniteTrdeg_swap_of_isClassOTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.64.7, the second inequality, of the handbook. With HahnAlgClosed and ClassOTwoSwap, on (O2) the coefficients of T1 below lambda_2 prime have finite transcendence degree over k_{T2}.'
     - name: Singularity.T8ProjectiveModels.normalizationChart_mono
       kind: theorem
       status: proved
