@@ -29623,12 +29623,12 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If phi(y) is in C_Delta, Delta has odd index and y has approximations in C_Delta of each negative order, then y is in C_Delta. This uses Theorem 9.31.6.'
     - name: Singularity.T5AlgMaxSplit.NoImmediateSqrt
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Theorem 9.21.9 for C_Delta: if eta^2 is in C_Delta, then eta has a best approximation in C_Delta. The handbook proves this for L_Gamma; the step to the closure C_Delta is not proved here.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Theorem 9.21.9 for C_Delta: if eta^2 is in C_Delta, then eta has a best approximation in C_Delta. Proved for each Delta of odd index over a perfect field of characteristic 2 as Singularity.T5NoImmediateSqrt.noImmediateSqrt.'
     - name: Singularity.T5AlgMaxSplit.NoImmediateSqrtAllOdd
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. NoImmediateSqrt for all Delta of odd index. Not proved.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. NoImmediateSqrt for all Delta of odd index. Proved over a perfect field of characteristic 2 as Singularity.T5NoImmediateSqrt.noImmediateSqrtAllOdd.'
     - name: Singularity.T5AlgMaxSplit.dist_nonneg_of_noImmediateSqrt
       kind: theorem
       status: proved
@@ -29644,7 +29644,7 @@ status:
     - name: Singularity.T5AlgMaxSplit.ArtinSchreierReduction
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.12 with Proposition 9.21.11 and Lemma 9.21.3: each separable algebraic b in H_Gamma0 outside C_Gamma0 gives Delta of odd index and an Artin-Schreier root y over C_Delta with no best approximation in C_Delta. It needs Galois theory of the closure, Sylow subgroups and the tame extensions of odd degree. Not proved.'
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.12 with Proposition 9.21.11 and Lemma 9.21.3: each separable algebraic b in H_Gamma0 outside C_Gamma0 gives Delta of odd index and an Artin-Schreier root y over C_Delta with no best approximation in C_Delta. It needs Galois theory of the closure, Sylow subgroups and the tame extensions of odd degree. Not proved. Singularity.T5ArtinSchreierStep.artinSchreierReduction_of_quadraticReduction reduces it to the smaller open statement QuadraticReduction.'
     - name: Singularity.T5AlgMaxSplit.mem_CD_of_isSeparable
       kind: theorem
       status: proved
@@ -29668,7 +29668,7 @@ status:
     - name: Singularity.T5AlgMaxSplit.AlgMaxOpenSteps
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. ArtinSchreierReduction and NoImmediateSqrtAllOdd for every algebraically closed k of characteristic 2. These are the two open steps of AlgMaxReductionStatement. Not proved.'
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. ArtinSchreierReduction and NoImmediateSqrtAllOdd for every algebraically closed k of characteristic 2. These are the two open steps of AlgMaxReductionStatement. NoImmediateSqrtAllOdd is proved as Singularity.T5NoImmediateSqrt.noImmediateSqrtAllOdd; ArtinSchreierReduction is not proved.'
     - name: Singularity.T5AlgMaxSplit.algMaxReductionStatement_of_open
       kind: theorem
       status: proved
@@ -29677,6 +29677,122 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.31.7 (AlgMaxStatement) from AlgMaxOpenSteps.'
+    - name: Singularity.T5NoImmediateSqrt.DistGE
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. dist(y, F) >= D: for each R < D some e in F has nu(y - e) > R.'
+    - name: Singularity.T5NoImmediateSqrt.DistLE
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. dist(y, F) <= D: each e in F has nu(y - e) <= D.'
+    - name: Singularity.T5NoImmediateSqrt.distGE_ser
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. A series with exponents f(n) in Delta that increase to alpha has distance at least alpha to C_Delta.'
+    - name: Singularity.T5NoImmediateSqrt.distLE_ser
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. A series with exponents in Delta below alpha that converge to alpha, with alpha not in Delta, has distance at most alpha to C_Delta. This uses Lemma 9.21.6.'
+    - name: Singularity.T5NoImmediateSqrt.serP
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The series P = sum over n of u^((-lambda^(2n+2) - 1)/2).'
+    - name: Singularity.T5NoImmediateSqrt.serQ
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The series Q = sum over n of u^((-lambda^(2n+1) - 1 - sqrt 2)/2).'
+    - name: Singularity.T5NoImmediateSqrt.distGE_serP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. dist(P, C_Delta) >= -1/2.'
+    - name: Singularity.T5NoImmediateSqrt.distLE_serP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. dist(P, C_Delta) <= -1/2 for Delta of odd index.'
+    - name: Singularity.T5NoImmediateSqrt.distGE_serQ
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. dist(Q, C_Delta) >= -(1 + sqrt 2)/2.'
+    - name: Singularity.T5NoImmediateSqrt.distLE_serQ
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. dist(Q, C_Delta) <= -(1 + sqrt 2)/2 for Delta of odd index.'
+    - name: Singularity.T5NoImmediateSqrt.sqrtHahn_eq_of_sq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. In characteristic 2, if y^2 = x, then sqrtHahn x = y.'
+    - name: Singularity.T5NoImmediateSqrt.sqrtHahn_Y
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.7: Y^(1/2) = u^(1/2) P + u^(1/2) u^(sqrt 2/2) Q.'
+    - name: Singularity.T5NoImmediateSqrt.tower
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The ring B_Delta[Y^(1/2), u^(sqrt 2/2), u^(1/2)].'
+    - name: Singularity.T5NoImmediateSqrt.sqrtHahn_mem_tower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. For Delta of odd index, the square root of each element of B_Delta lies in B_Delta[Y^(1/2), u^(sqrt 2/2), u^(1/2)]. This uses Lemma 9.21.5.'
+    - name: Singularity.T5NoImmediateSqrt.exists_decomp
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each element of B_Delta[Y^(1/2), u^(sqrt 2/2), u^(1/2)] is x0 + s1 x1 + s2 x2 + s1 s2 x3 with x0 = a + n0 P + n1 u^(sqrt 2) Q and x2 = a'' + n0 Q + n1 P, where a, a'', n0 and n1 are in B_Delta and x1 and x3 are in H_Delta.'
+    - name: Singularity.T5NoImmediateSqrt.not_noBestApprox_of_split
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If x0 is in H_Delta, w has no coefficients in Delta and some d in C_Delta has nu(x0 - d) >= nu(w), then x0 + w has a best approximation in C_Delta.'
+    - name: Singularity.T5NoImmediateSqrt.exists_close
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Step 4 of the proof of Theorem 9.21.9: if n0 or n1 is not zero, then x2 is not zero and some d in C_Delta has nu(x0 - d) > sqrt 2/2 + nu(x2).'
+    - name: Singularity.T5NoImmediateSqrt.not_noBestApprox_sqrtHahn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Theorem 9.21.9 for elements of B_Delta: for Delta of odd index and c in B_Delta, the square root of c has a best approximation in C_Delta.'
+    - name: Singularity.T5NoImmediateSqrt.noImmediateSqrt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Theorem 9.21.9 for C_Delta: NoImmediateSqrt k Delta for each Delta of odd index, over a perfect field k of characteristic 2. Replace eta^2 in C_Delta by a close element of B_Delta.'
+    - name: Singularity.T5NoImmediateSqrt.noImmediateSqrtAllOdd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. NoImmediateSqrtAllOdd k over a perfect field k of characteristic 2.'
+    - name: Singularity.T5NoImmediateSqrt.algMaxStatement_of_artinSchreierReduction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.31.7 (AlgMaxStatement) from ArtinSchreierReduction for every algebraically closed k of characteristic 2.'
+    - name: Singularity.T5ArtinSchreierStep.noBestApprox_affine
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If z has no best approximation in F, then a z + c has no best approximation in F, for a and c in F with a not zero.'
+    - name: Singularity.T5ArtinSchreierStep.phi_inv_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If z^2 + p z + q = 0 with p not zero, then phi(z/p) = -q/p^2.'
+    - name: Singularity.T5ArtinSchreierStep.exists_artinSchreier_of_quadratic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The last step of Proposition 9.21.12: a root z of X^2 + p X + q with p, q in F, p not zero and no best approximation in F gives y = z/p with phi(y) in F and no best approximation in F.'
+    - name: Singularity.T5ArtinSchreierStep.exists_quadratic_of_natDegree_eq_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. In characteristic 2, an element that is separable of degree 2 over a subfield F is a root of X^2 + p X + q with p, q in F and p not zero.'
+    - name: Singularity.T5ArtinSchreierStep.artinSchreier_of_natDegree_eq_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The conclusion of ArtinSchreierReduction for each b in H_Gamma0 outside C_Gamma0 that is separable of degree 2 over C_Gamma0, with Delta = Gamma_0.'
+    - name: Singularity.T5ArtinSchreierStep.QuadraticReduction
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The Sylow part of Proposition 9.21.12 for C_Delta, with Proposition 9.21.11 and Lemma 9.21.3: each separable b in H_Gamma0 outside C_Gamma0 gives Delta of odd index, p and q in C_Delta with p not zero, and a root z of X^2 + p X + q with no best approximation in C_Delta. It needs Galois theory of C_Delta, Sylow subgroups, the tame extensions of odd degree and the fundamental equality. Not proved.'
+    - name: Singularity.T5ArtinSchreierStep.artinSchreierReduction_of_quadraticReduction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. ArtinSchreierReduction from QuadraticReduction, by the Artin-Schreier substitution.'
+    - name: Singularity.T5ArtinSchreierStep.algMaxStatement_of_quadraticReduction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.31.7 (AlgMaxStatement) from QuadraticReduction for every algebraically closed k of characteristic 2.'
     - name: Singularity.T5ConditionNR.pPow
       kind: definition
       status: proved
