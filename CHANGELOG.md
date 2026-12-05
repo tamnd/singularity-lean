@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Algebra/RegularUFDLocal.lean`, box U7 of the plan for the theorem of Auslander and Buchsbaum (a regular local ring is factorial, [Mat89, Theorem 20.3], Volume 1, Section 1.3 of the handbook, node SG00000023) for Target T8 (milestone S16, issue #686). Let `R` be a regular local ring, let `x` be in the maximal ideal and let `S = R[1/x]`. `Singularity.Algebra.RegularUFD.ringKrullDim_localization_lt` proves that for each prime `Q` of `S` the local ring of `R` at `Q ∩ R` has a smaller dimension than `R`. If each regular local ring of a smaller dimension is factorial, `uniqueFactorizationMonoid_localization_atPrime` proves that each local ring of `S` is factorial, and `isPrincipal_map_localization_atPrime` proves that each prime ideal of `S` of height one is principal at each prime of `S`. `underToIdeal` with its instance `isLocalizedModule_underToIdeal` shows that the map `P ∩ R → P` is a localization of `R`-modules at the powers of `x`.
+
 ## 0.10.0 - 2026-12-05
 
 Minor release at the end of milestone S11 (issue #673). Target T3 is proved in Lean with no named hypothesis: `Singularity.T3Main.localUniformizationWildCorankOne_holds` and `propertyMWildCorankOne_holds` (#1065). The proof is written in Volume 9, Section 7.14 of the handbook.
