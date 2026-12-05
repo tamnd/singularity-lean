@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.0 - 2026-12-05
+
+Minor release at the end of milestone S11 (issue #673). Target T3 is proved in Lean with no named hypothesis: `Singularity.T3Main.localUniformizationWildCorankOne_holds` and `propertyMWildCorankOne_holds` (#1065). The proof is written in Volume 9, Section 7.14 of the handbook.
+
 ### Added
 
 - Add `Singularity/Valuation/T8QPModelOutput.lean`, step B6 of the plan for the projective bridge of Target T8 (milestone S16, issue #686), part 3: the output side. Let `U` be a model of `K/k` and `σ : W ⟶ X_U` a universally closed map of integral schemes that is the identity in `K` on the stalks, such that `W` is quasi-projective over `k` (the output of the kernel K1). `Singularity.T8QPModelOutput.exists_extendModel_localRings` finds a finite set `T' ⊆ K` with `1 ∈ T'` such that each valuation `V` with a center on `U` has a center on the model `extendModel U T'` (the join of `U` and the projective closure of `Spec k[T']`), and the local ring of `extendModel U T'` at the center of `V` is the local ring of `W` at a point that `V` dominates. `centerLocalRing_eq_of_localization` identifies a localization of a chart with the local ring at the center. Step B6 is complete.
