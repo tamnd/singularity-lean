@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.8 - 2026-12-05
+
 ### Added
 
 - Prove the unobstructed step of case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7UnobstructedStep.lean` (Volume 9, Section 11.29). `Singularity.T7UnobstructedStep.exists_pow_eq_adjoin_eq_top_iff` is Lemma 11.29.1, `Singularity.T7UnobstructedStep.exists_isGoodRing_of_pow_eq_param` is the chart of type T (Lemma 11.29.5), and `Singularity.T7UnobstructedStep.hasPropertyM_of_isUnobstructedStep` is Theorem 11.29.6 in the form M, with no hypothesis. The new open named statement `Singularity.PropertyMObstructedStep` is Problem 11.29.17 in the form M, and `Singularity.T7UnobstructedStep.propertyMPthRootStep_iff_obstructed` shows that the form M of Target T7 is equivalent to it.
