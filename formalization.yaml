@@ -19202,6 +19202,62 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.13.15 of the handbook, and Corollary 1.2 (ii) of the route C report. A finite extension of a tame-closed field K with equal values of conjugates has a degree p^n over K."
+    - name: Singularity.T3CriticalCoset.IsCriticalCoset
+      kind: definition
+      status: proved
+      note: "Volume 9, condition (C1) of Proposition 7.13.21 of the handbook, the special coset of [Tem3, Section 6.1]. For g(T) = T^p - aT + b, each c in K has s < v(g(c)), and the values v(g(c)) come arbitrarily near s."
+    - name: Singularity.T3CriticalCoset.exists_gt_of_eventually
+      kind: theorem
+      status: proved
+      note: "A property that holds for all t near r holds for some t > r."
+    - name: Singularity.T3CriticalCoset.exists_dist
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.13 of the handbook, in the form of the proof of Proposition 7.13.21. For x not in a closed tame-closed field K and algebraic over K, the distance r = dist(x, K) is positive and not attained."
+    - name: Singularity.T3CriticalCoset.valuation_eval_eq_of_lt
+      kind: theorem
+      status: proved
+      note: "If v(y - z) < v(y - gamma) for each root gamma of a polynomial G, then v(G(z)) = v(G(y))."
+    - name: Singularity.T3CriticalCoset.isCriticalCoset_of_lt
+      kind: theorem
+      status: proved
+      note: "Volume 9, Steps 5 and 6 of the proof of Proposition 7.13.21 of the handbook. If a = 0 or v(a) = r^(p-1), dist(alpha, K) = r is not attained and v(g(alpha)) < r^p, then g satisfies (C1) with s = r^p."
+    - name: Singularity.T3CriticalCoset.normalize_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Step 7 of the proof of Proposition 7.13.21 of the handbook, the identity g(uc) = u^p g1(c) for a u = u^p."
+    - name: Singularity.T3CriticalCoset.isCriticalCoset_normalize
+      kind: theorem
+      status: proved
+      note: "Volume 9, Step 7 of the proof of Proposition 7.13.21 of the handbook. The change of variable T to uT keeps (C1), with the bound s / v(u)^p."
+    - name: Singularity.T3CriticalCoset.valuation_normalize
+      kind: theorem
+      status: proved
+      note: "Volume 9, Step 7 of the proof of Proposition 7.13.21 of the handbook. The change of variable T to uT keeps (C2)."
+    - name: Singularity.T3CriticalCoset.hasseDeriv_derivative_eval
+      kind: theorem
+      status: proved
+      note: "The l-th Hasse derivative of F' is (l + 1) times the (l + 1)-th Hasse derivative of F."
+    - name: Singularity.T3CriticalCoset.exists_truncation
+      kind: theorem
+      status: proved
+      note: "Volume 9, Steps 1 to 4 of Case 2 of the proof of Proposition 7.13.21 of the handbook, with Claims A and B. The expansion of the minimal polynomial of x at a good centre c gives a, b in K with a = 0 or v(a) = r^(p-1) and v(g(x - c)) < r^p. Separability is not used."
+    - name: Singularity.T3CriticalCoset.exists_isCriticalCoset_of_natDegree_eq
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.13.21 of the handbook, and Proposition 1.9 of the route C report, for one element x of degree p. There are a in {0, 1}, b in K and s > 0, with s = 1 if a = 1, with (C1) over K and (C2) in each field that contains K and x."
+    - name: Singularity.T3CriticalCoset.exists_isCriticalCoset
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.13.21 of the handbook, Proposition 1.9 of the route C report, and [Tem3, Proposition 6.1.4]. For L containing K with [L : K] = p there are a in {0, 1}, b in K and s > 0, with s = 1 if a = 1, with (C1) over K and (C2) in L."
+    - name: Singularity.T3CriticalCoset.exists_artinSchreier_root
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.22 of the handbook, Lemma 1.10 of the route C report, and [Tem3, Proposition 6.1.4(iii)]. If conjugates over L have the same value, b and alpha are in L and v(alpha^p - alpha + b) < 1, then L contains a root beta of T^p - T + b with v(alpha - beta) < 1."
+    - name: Singularity.T3CriticalCoset.exists_artinSchreier_root_not_mem
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.13.22 of the handbook, the last claim. If T^p - T + b satisfies (C1) over K with the bound 1, then the root beta in L is not in K."
     - name: Singularity.T3GaussPoint.isAlgebraic_of_mem_roots_map
       kind: theorem
       status: proved

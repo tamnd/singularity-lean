@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the equation of a step of degree `p`, Proposition 7.13.21 and Lemma 7.13.22 of Volume 9 of the handbook (Proposition 1.9 and Lemma 1.10 of the route C report, [Tem3, Proposition 6.1.4]), for box K3 of Target T3 (milestone S11, issue #673), chain A, third module, in `Singularity/Valuation/T3CriticalCoset.lean`. `Singularity.T3CriticalCoset.exists_isCriticalCoset` gives, for a field `L ⊇ K` with `[L : K] = p` over a closed tame-closed field `K`, an equation `T ^ p - a T + b` with `a ∈ {0, 1}` and `b ∈ K` that satisfies conditions (C1) and (C2). `exists_artinSchreier_root_not_mem` gives a root in `L` and not in `K` of the equation with `a = 1`.
+
 ## 0.9.21 - 2026-12-05
 
 ### Added
