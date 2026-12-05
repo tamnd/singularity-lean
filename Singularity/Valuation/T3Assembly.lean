@@ -122,7 +122,7 @@ def HRSmall (p r : ℕ) : Prop :=
     IsT2Setting r k K Ω V W → (¬ ∃ g : Fin r → Additive V.ValueGroupˣ, IsIndependentModP p g) →
       ¬ IsAnalyticCompletion p r V → HasRationalHenselianSubfield r k K V W
 
-/-- **HR in the case `d = r + 1`.** In the setting of Target T3, let the `p`-degree of the completion of `K` be `p ^ (r + 1)`. Then HR(`K`) holds. This is the open case of Target T3 (Volume 9, Remark 6.11.14, part 1, of the handbook). -/
+/-- **HR in the case `d = r + 1`.** In the setting of Target T3, let the `p`-degree of the completion of `K` be `p ^ (r + 1)`. Then HR(`K`) holds. This is the case of Target T3 that Volume 9, Remark 6.11.14, part 1, of the handbook leaves open. `Singularity.T3Main.t3Hypotheses_holds` proves it in Lean (#1065), by the route of Section 7.14 of the handbook. -/
 def HRLarge (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
