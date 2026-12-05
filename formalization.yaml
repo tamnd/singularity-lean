@@ -12772,8 +12772,8 @@ status:
       note: 'Corollaries P prime and P double prime of the plan of Target T5. For an exchange pair (u, v), k(x, u, v) has the property M. It is proved for each p in Singularity.T5ExchangeBase.exchangeBasePropertyM_holds.'
     - name: Singularity.T5Assembly.SecondLevelExchange
       kind: statement
-      status: open
-      note: 'The statement SLE of the plan of Target T5. If the approximation type of t2 is algebraic and the distance of t1 from k(x) is finite, then there is an exchange pair. Not proved. The plan marks it as the hardest step.'
+      status: refuted
+      note: 'The statement SLE of the plan of Target T5. If the approximation type of t2 is algebraic and the distance of t1 from k(x) is finite, then there is an exchange pair. Not proved. The plan marks it as the hardest step. It is false at tau = 1: the field F_ex of handbook Theorem 9.71.8 (Section 9.79 of the handbook, in preparation) is a counterexample. Results that take it as a hypothesis are vacuous. The live forms are T5CellThree.WeakSecondLevelExchange and T5Exchange.ExchangeOnClassO.'
     - name: Singularity.T5Assembly.SecondLevelExchangeOneStep
       kind: statement
       status: proved
@@ -12784,8 +12784,8 @@ status:
       note: 'HR3c of the plan of Target T5. The components of a sum of c^p x^a t1^j with c in the henselization of k(x, t1) have values at least the value of the sum, up to a fixed loss. It is proved for each p in Singularity.T5FrobeniusGrading.approximateFrobeniusGrading_holds.'
     - name: Singularity.T5Assembly.AlgebraicTypeTermination
       kind: statement
-      status: open
-      note: 'HR4 of the plan of Target T5. If t2 is of algebraic type over the henselization of k(x, t1), then new coordinates t1 prime and t2 prime give N2 as a henselization, with t2 prime dense or of transcendental type. Not proved.'
+      status: refuted
+      note: 'HR4 of the plan of Target T5. If t2 is of algebraic type over the henselization of k(x, t1), then new coordinates t1 prime and t2 prime give N2 as a henselization, with t2 prime dense or of transcendental type. Not proved. It is false at tau = 1: the field F_ex of handbook Theorem 9.71.8 (Section 9.79 of the handbook, in preparation) is a counterexample. Results that take it as a hypothesis are vacuous. The live forms are T5HenselDescent.AlgebraicTypeTerminationTauTwo and T5ClassO.AlgebraicTypeTerminationClassOTauOne.'
     - name: Singularity.T5Assembly.PurelyInseparableSecondLevel
       kind: statement
       status: open
@@ -12793,7 +12793,7 @@ status:
     - name: Singularity.T5Assembly.HenselianSkeleton
       kind: statement
       status: open
-      note: 'HR1, HR2, HR3a, HR3b, HR3d and HR3e of the plan of Target T5. HR3c, HR4 and HR5 give Part T5-HR. Not proved.'
+      note: 'HR1, HR2, HR3a, HR3b, HR3d and HR3e of the plan of Target T5. HR3c, HR4 and HR5 give Part T5-HR. Not proved. Its hypothesis HR4 (AlgebraicTypeTermination) is false (handbook Theorem 9.71.8), so it is true with no content. The live form is T5HenselDescent.RestrictedHenselianSkeleton.'
     - name: Singularity.T5Assembly.T5TranscendentalHypotheses
       kind: statement
       status: proved
@@ -12805,7 +12805,7 @@ status:
     - name: Singularity.T5Assembly.T5Hypotheses
       kind: statement
       status: open
-      note: 'The named hypotheses of Target T5. Not proved, and Target T5 is not proved.'
+      note: 'The named hypotheses of Target T5: the hypotheses of the descent, the approximate Frobenius grading HR3c and HR5. SLE, HR4 and the skeleton were removed, because SLE and HR4 are false (handbook Theorem 9.71.8) and the skeleton is true with no content. Not proved, and Target T5 is not proved.'
     - name: Singularity.T5Assembly.hasPropertyM_baseField
       kind: theorem
       status: proved
@@ -12837,15 +12837,15 @@ status:
     - name: Singularity.T5Assembly.propertyMSecondLevelAlgebraic_of_hypotheses
       kind: theorem
       status: proved
-      note: 'Box A3 of the plan of Target T5 in a conditional form. The hypotheses of the descent and SLE give the statement of Part T5-R in the case of algebraic type. Target T5 is not proved.'
+      note: 'Box A3 of the plan of Target T5 in a conditional form. The hypotheses of the descent and SLE give the statement of Part T5-R in the case of algebraic type. Target T5 is not proved. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5Assembly.propertyMSecondLevel_of_hypotheses
       kind: theorem
       status: proved
-      note: 'Box A1 of the plan of Target T5 in a conditional form. The named hypotheses give Part T5-R. Target T5 is not proved.'
+      note: 'Box A1 of the plan of Target T5 in a conditional form. The named hypotheses and SLE give Part T5-R. Target T5 is not proved. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5Assembly.secondLevelExchangeOneStep_of_secondLevelExchange
       kind: theorem
       status: proved
-      note: 'SLE gives its weak form.'
+      note: 'SLE gives its weak form. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5Assembly.hasPropertyM_of_oneStepCase
       kind: theorem
       status: proved
@@ -12853,7 +12853,7 @@ status:
     - name: Singularity.T5Assembly.henselianRationalSecondLevel_of_hypotheses
       kind: theorem
       status: proved
-      note: 'Box A4 of the plan of Target T5 in a conditional form. The named hypotheses give Part T5-HR. Target T5 is not proved.'
+      note: 'Box A4 of the plan of Target T5 in a conditional form. The named hypotheses, HR4 and the skeleton give Part T5-HR. Target T5 is not proved. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5AssemblyDischarged.descentByPerturbation_of_t5Perturb
       kind: theorem
       status: proved
@@ -12869,7 +12869,7 @@ status:
     - name: Singularity.T5AssemblyDischarged.T5OpenHypotheses
       kind: statement
       status: open
-      note: 'The open hypotheses of Target T5: the open hypotheses of the descent, SLE, HR3c, HR4, HR5 and the skeleton of T5-HR. Not proved, and Target T5 is not proved.'
+      note: 'The open hypotheses of Target T5: the open hypotheses of the descent, HR3c and HR5. SLE, HR4 and the skeleton were removed, because SLE and HR4 are false (handbook Theorem 9.71.8) and the skeleton is true with no content. Not proved, and Target T5 is not proved.'
     - name: Singularity.T5AssemblyDischarged.t5TranscendentalHypotheses_of_rationalFieldM
       kind: theorem
       status: proved
@@ -12897,11 +12897,11 @@ status:
     - name: Singularity.T5AssemblyDischarged.propertyMSecondLevelAlgebraic_of_hypotheses
       kind: theorem
       status: proved
-      note: 'Box A3 of the plan of Target T5 in a conditional form. The open hypotheses of the descent and SLE give the statement of Part T5-R in the case of algebraic type. Target T5 is not proved.'
+      note: 'Box A3 of the plan of Target T5 in a conditional form. The open hypotheses of the descent and SLE give the statement of Part T5-R in the case of algebraic type. Target T5 is not proved. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5AssemblyDischarged.propertyMSecondLevel_of_hypotheses
       kind: theorem
       status: proved
-      note: 'Box A1 of the plan of Target T5 in a conditional form. The open hypotheses give Part T5-R, with no hypothesis for Target T9, Proposition 3.45.10 or Theorem P. Target T5 is not proved.'
+      note: 'Box A1 of the plan of Target T5 in a conditional form. The open hypotheses and SLE give Part T5-R, with no hypothesis for Target T9, Proposition 3.45.10 or Theorem P. Target T5 is not proved. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5AssemblyDischarged.hasPropertyM_of_oneStepCase
       kind: theorem
       status: proved
@@ -12909,7 +12909,7 @@ status:
     - name: Singularity.T5AssemblyDischarged.henselianRationalSecondLevel_of_hypotheses
       kind: theorem
       status: proved
-      note: 'Box A4 of the plan of Target T5 in a conditional form. The open hypotheses give Part T5-HR. Target T5 is not proved.'
+      note: 'Box A4 of the plan of Target T5 in a conditional form. The open hypotheses, HR4 and the skeleton give Part T5-HR. Target T5 is not proved. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5Transcendental.t5TranscendentalHypotheses_holds
       kind: theorem
       status: proved
@@ -12933,7 +12933,7 @@ status:
     - name: Singularity.T5Transcendental.propertyMSecondLevelAlgebraic_of_remaining
       kind: theorem
       status: proved
-      note: 'Box A3 of the plan of Target T5 in a conditional form. The remaining hypotheses of the descent and SLE give the statement of Part T5-R in the case of algebraic type. Target T5 is not proved.'
+      note: 'Box A3 of the plan of Target T5 in a conditional form. The remaining hypotheses of the descent and SLE give the statement of Part T5-R in the case of algebraic type. Target T5 is not proved. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5ExchangeOfLevels.limits_mono
       kind: theorem
       status: proved
@@ -12969,7 +12969,7 @@ status:
     - name: Singularity.T5ExchangeOfLevels.propertyMSecondLevelAlgebraic_of_exchangeBase
       kind: theorem
       status: proved
-      note: 'Box A3 of the plan of Target T5 in a conditional form. Corollaries P prime and P double prime and SLE give the statement of Part T5-R in the case of algebraic type. Target T5 is not proved.'
+      note: 'Box A3 of the plan of Target T5 in a conditional form. Corollaries P prime and P double prime and SLE give the statement of Part T5-R in the case of algebraic type. Target T5 is not proved. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5ExchangeBase.isImmediateOver_trans
       kind: theorem
       status: proved
@@ -13049,11 +13049,11 @@ status:
     - name: Singularity.T5Descent.propertyMSecondLevelAlgebraic_of_secondLevelExchange
       kind: theorem
       status: proved
-      note: 'Target T5, issue #678. Box A3 in a conditional form. The second level exchange alone gives PropertyMSecondLevelAlgebraic p. This is not a proof of box A3: the second level exchange is not proved.'
+      note: 'Target T5, issue #678. Box A3 in a conditional form. The second level exchange alone gives PropertyMSecondLevelAlgebraic p. This is not a proof of box A3: the second level exchange is not proved. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5Descent.propertyMSecondLevel_of_secondLevelExchange
       kind: theorem
       status: proved
-      note: 'Target T5, issue #678. Box A1 in a conditional form. The second level exchange alone gives PropertyMSecondLevel p, because the case of transcendental type is proved. This is not a proof of Part T5-R: the second level exchange is not proved.'
+      note: 'Target T5, issue #678. Box A1 in a conditional form. The second level exchange alone gives PropertyMSecondLevel p, because the case of transcendental type is proved. This is not a proof of Part T5-R: the second level exchange is not proved. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5Descent.hasPropertyM_of_oneStepCase
       kind: theorem
       status: proved
@@ -13137,11 +13137,15 @@ status:
     - name: Singularity.T5FrobeniusGrading.henselianRationalSecondLevel_of_skeleton
       kind: theorem
       status: proved
-      note: 'Target T5, issue #678. The skeleton of T5-HR, HR4 and HR5 give T5-HR, because HR3c is proved. This is not a proof of T5-HR.'
+      note: 'Target T5, issue #678. The skeleton of T5-HR, HR4 and HR5 give T5-HR, because HR3c is proved. This is not a proof of T5-HR. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
+    - name: Singularity.T5FrobeniusGrading.henselianRationalSecondLevel_of_restrictedSkeleton
+      kind: theorem
+      status: proved
+      note: 'Target T5, issue #678. The restricted skeleton of T5-HR, (TERM) for tau = 2, (TERM) on the class (O) with tau = 1 and HR5 give T5-HR, because HR3c is proved. The hypotheses are live. This is not a proof of T5-HR.'
     - name: Singularity.T5FrobeniusGrading.T5OpenHypotheses
       kind: statement
       status: open
-      note: 'The open hypotheses of Target T5 with HR3c removed: the open hypotheses of the descent, SLE, HR4, HR5 and the skeleton of T5-HR. Not proved, and Target T5 is not proved.'
+      note: 'The open hypotheses of Target T5 with HR3c removed, all live: the open hypotheses of the descent, WSLE, (TERM) for tau = 2, (TERM) on the class (O) with tau = 1, HR5 and the restricted skeleton of T5-HR. Not proved, and Target T5 is not proved.'
     - name: Singularity.T5FrobeniusGrading.T5OpenHypotheses.toT5OpenHypotheses
       kind: theorem
       status: proved
@@ -13149,23 +13153,23 @@ status:
     - name: Singularity.T5FrobeniusGrading.propertyMSecondLevel_of_hypotheses
       kind: theorem
       status: proved
-      note: 'Box A1 of the plan of Target T5 in a conditional form, with no hypothesis for HR3c. Target T5 is not proved.'
+      note: 'Box A1 of the plan of Target T5 in a conditional form, with no hypothesis for HR3c. WSLE gives the case of algebraic type, and the case of transcendental type is proved. The hypotheses are live. Target T5 is not proved.'
     - name: Singularity.T5FrobeniusGrading.henselianRationalSecondLevel_of_hypotheses
       kind: theorem
       status: proved
-      note: 'Box A4 of the plan of Target T5 in a conditional form, with no hypothesis for HR3c. Target T5 is not proved.'
+      note: 'Box A4 of the plan of Target T5 in a conditional form, with no hypothesis for HR3c. The restricted skeleton, (TERM) for tau = 2, (TERM) on the class (O) with tau = 1 and HR5 give Part T5-HR. The hypotheses are live. Target T5 is not proved.'
     - name: Singularity.T5FrobeniusGrading.t5Hypotheses_of_secondLevelExchange
       kind: theorem
       status: proved
-      note: 'Target T5, issue #678. SLE, HR5 and the skeleton of T5-HR give T5Assembly.T5Hypotheses p, because the descent hypotheses, HR4 (from SLE) and HR3c are proved. Target T5 is not proved.'
+      note: 'Target T5, issue #678. HR5 gives T5Assembly.T5Hypotheses p, because the descent hypotheses and HR3c are proved. The name is kept for the citations in the handbook. Target T5 is not proved.'
     - name: Singularity.T5FrobeniusGrading.t5OpenHypotheses_of_secondLevelExchange
       kind: theorem
       status: proved
-      note: 'Target T5, issue #678. SLE, HR5 and the skeleton of T5-HR give T5AssemblyDischarged.T5OpenHypotheses p. Target T5 is not proved.'
+      note: 'Target T5, issue #678. HR5 gives T5AssemblyDischarged.T5OpenHypotheses p. The name is kept for the citations in the handbook. Target T5 is not proved.'
     - name: Singularity.T5FrobeniusGrading.henselianRationalSecondLevel_of_secondLevelExchange
       kind: theorem
       status: proved
-      note: 'Box A4 of the plan of Target T5 in a conditional form. SLE, HR5 and the skeleton of T5-HR give T5-HR, with no hypothesis for HR3c and HR4. This is not a proof of T5-HR.'
+      note: 'Box A4 of the plan of Target T5 in a conditional form. SLE, HR5 and the skeleton of T5-HR give T5-HR, with no hypothesis for HR3c and HR4. This is not a proof of T5-HR. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5OneStep.mem_of_krasner_of_isHenselianIn
       kind: theorem
       status: proved
@@ -31980,19 +31984,19 @@ status:
     - name: Singularity.T5Termination.algebraicTypeTermination_of_secondLevelExchange
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Proposition H8.5. T5Assembly.SecondLevelExchange p gives T5Assembly.AlgebraicTypeTermination p. This is not a proof of HR4: SLE is not proved.'
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Proposition H8.5. T5Assembly.SecondLevelExchange p gives T5Assembly.AlgebraicTypeTermination p. This is not a proof of HR4: SLE is not proved. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5Termination.t5Hypotheses_of_secondLevelExchange
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. SLE, the approximate Frobenius grading, the purely inseparable step and the skeleton give T5Assembly.T5Hypotheses p, with no hypothesis HR4.'
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. The approximate Frobenius grading and the purely inseparable step give T5Assembly.T5Hypotheses p. The name is kept for the citations in the handbook.'
     - name: Singularity.T5Termination.t5OpenHypotheses_of_secondLevelExchange
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. SLE, the approximate Frobenius grading, the purely inseparable step and the skeleton give T5AssemblyDischarged.T5OpenHypotheses p, with no hypothesis HR4.'
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. The approximate Frobenius grading and the purely inseparable step give T5AssemblyDischarged.T5OpenHypotheses p. The name is kept for the citations in the handbook.'
     - name: Singularity.T5Termination.henselianRationalSecondLevel_of_secondLevelExchange
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Box A4 in a conditional form. SLE, the approximate Frobenius grading, the purely inseparable step and the skeleton give HenselianRationalSecondLevel p, with no hypothesis HR4. This is not a proof of Part T5-HR: the hypotheses are open.'
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Box A4 in a conditional form. SLE, the approximate Frobenius grading, the purely inseparable step and the skeleton give HenselianRationalSecondLevel p, with no hypothesis HR4. This is not a proof of Part T5-HR: the hypotheses are open. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5Termination.IsGeneratingGoodPair
       kind: definition
       status: proved
@@ -32003,8 +32007,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. Proposition H8.4, part 2. A good pair that generates F gives the conclusion of HR4 (cell 3).'
     - name: Singularity.T5Termination.AlgebraicTypeTerminationCellFour
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. The statement (G) of Proposition H8.4, part 3: HR4 for the data of Part T5-R in cell 4. This is a definition of a proposition, not an axiom. It is open.'
+      status: refuted
+      note: 'Part of the work on Target T5 (issue #678), box H8, research note H8. The statement (G) of Proposition H8.4, part 3: HR4 for the data of Part T5-R in cell 4. This is a definition of a proposition, not an axiom. It is false at tau = 1: the field F_ex of handbook Theorem 9.71.8 (Section 9.79 of the handbook, in preparation) is a counterexample. Results that take it as a hypothesis are vacuous. The live forms are T5HenselDescent.AlgebraicTypeTerminationTauTwo and T5ClassO.AlgebraicTypeTerminationClassOTauOne.'
     - name: Singularity.T5Termination.algebraicTypeTermination_iff_cellFour
       kind: theorem
       status: proved
@@ -32084,7 +32088,7 @@ status:
     - name: Singularity.T5CellThree.weakSecondLevelExchange_of_secondLevelExchange
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. SLE gives WSLE. This is not a proof of WSLE: SLE is not proved.'
+      note: 'Part of the work on Target T5 (issue #678), box A3, research note A3. SLE gives WSLE. This is not a proof of WSLE: SLE is not proved. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5CellThree.propertyMSecondLevelAlgebraic_of_weakSecondLevelExchange
       kind: theorem
       status: proved
@@ -32208,7 +32212,7 @@ status:
     - name: Singularity.T5ClassO.classOEmpty_of_secondLevelExchange
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Corollary 9.46.2, part 1. SLE gives that (O) is empty. This is not a proof that (O) is empty: SLE is not proved.'
+      note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Corollary 9.46.2, part 1. SLE gives that (O) is empty. This is not a proof that (O) is empty: SLE is not proved. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5ClassO.classOEmpty_iff_weakSecondLevelExchange
       kind: theorem
       status: proved
@@ -32245,6 +32249,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), boxes G8 and A3, Section 9.46 of the handbook. Volume 9, Theorem 9.46.5, part 3. If the case of algebraic type holds, then each field of (O) lies in (O1-bi) and has M.'
+    - name: Singularity.T5ClassO.AlgebraicTypeTerminationClassOTauOne
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678). Box H8. (TERM) on the fields of the class (O) with tau = 1: there are new coordinates t1 prime and t2 prime that give N2 as a henselization, with t2 prime good over it. This is a definition of a proposition, not an axiom. It is open. It replaces the false AlgebraicTypeTermination on the class (O) with tau = 1. It is equivalent to T5KindsTwoToFour.AlgebraicTypeTerminationClassOTauOne (T5KindsTwoToFour.algebraicTypeTerminationClassOTauOne_iff).'
+    - name: Singularity.T5ClassO.algebraicTypeTerminationClassOTauOne_of_cellFour
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Box H8. (TERM) on cell 4 gives (TERM) on the class (O) with tau = 1. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5Exchange.MemClosure
       kind: definition
       status: proved
@@ -32356,7 +32368,7 @@ status:
     - name: Singularity.T5Exchange.classOTauOneEmpty_of_exchangeOnClassO
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Box G8, part 2. ExchangeOnClassO, (TERM) on cell 4 and ClosureAbsorption give that no field of (O) has tau = 1.'
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Box G8, part 2. ExchangeOnClassO, (TERM) on the class (O) with tau = 1 and ClosureAbsorption give that no field of (O) has tau = 1.'
     - name: Singularity.T5Exchange.exchangeOnClassO_of_classOTauOneEmpty
       kind: theorem
       status: proved
@@ -32364,7 +32376,7 @@ status:
     - name: Singularity.T5Exchange.exchangeOnClassO_iff_classOTauOneEmpty
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Proposition EX.2, part 4, of the research note on (EX). Under (TERM) and ClosureAbsorption, ExchangeOnClassO is equivalent to ClassOTauOneEmpty.'
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Proposition EX.2, part 4, of the research note on (EX). Under (TERM) on the class (O) with tau = 1 and ClosureAbsorption, ExchangeOnClassO is equivalent to ClassOTauOneEmpty.'
     - name: Singularity.T5Exchange.classONOne_of_classOTauOneEmpty
       kind: theorem
       status: proved
@@ -32380,11 +32392,11 @@ status:
     - name: Singularity.T5Exchange.propertyMSecondLevel_of_exchangeOnClassO
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Volume 9, Theorem 9.46.5, parts 1 and 3, with box G8, part 2. ExchangeOnClassO, (TERM) on cell 4, ClosureAbsorption and (O2) empty give Part T5-R. This is not a proof of Target T5: ExchangeOnClassO, (TERM) and (O2) empty are open.'
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. Volume 9, Theorem 9.46.5, parts 1 and 3, with box G8, part 2. ExchangeOnClassO, (TERM) on the class (O) with tau = 1, ClosureAbsorption and (O2) empty give Part T5-R. This is not a proof of Target T5: the hypotheses are open.'
     - name: Singularity.T5Exchange.propertyMSecondLevel_of_exchangeOnClassO'
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. The form of propertyMSecondLevel_of_exchangeOnClassO with the termination AlgebraicTypeTermination.'
+      note: 'Part of the work on Target T5 (issue #678), box G8, the exchange property on the class (O) with tau = 1. The form of propertyMSecondLevel_of_exchangeOnClassO with the termination AlgebraicTypeTermination. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5ClosureAbsorption.memClosure_iff_mem_limits
       kind: theorem
       status: proved
@@ -32436,19 +32448,19 @@ status:
     - name: Singularity.T5ClosureAbsorption.classOTauOneEmpty_of_exchangeOnClassO
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. Box G8, part 2: ExchangeOnClassO and (TERM) on cell 4 give that no field of (O) has tau = 1, without the hypothesis ClosureAbsorption. ExchangeOnClassO and (TERM) are open.'
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. Box G8, part 2: ExchangeOnClassO and (TERM) on the class (O) with tau = 1 give that no field of (O) has tau = 1, without the hypothesis ClosureAbsorption. The two hypotheses are open.'
     - name: Singularity.T5ClosureAbsorption.exchangeOnClassO_iff_classOTauOneEmpty
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. Under (TERM) on cell 4, ExchangeOnClassO holds if and only if no field of (O) has tau = 1, without the hypothesis ClosureAbsorption.'
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. Under (TERM) on the class (O) with tau = 1, ExchangeOnClassO holds if and only if no field of (O) has tau = 1, without the hypothesis ClosureAbsorption.'
     - name: Singularity.T5ClosureAbsorption.propertyMSecondLevel_of_exchangeOnClassO
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. ExchangeOnClassO, (TERM) on cell 4 and (O2) empty give Part T5-R, without the hypothesis ClosureAbsorption. This is not a proof of Target T5: ExchangeOnClassO, (TERM) and (O2) empty are open.'
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. ExchangeOnClassO, (TERM) on the class (O) with tau = 1 and (O2) empty give Part T5-R, without the hypothesis ClosureAbsorption. This is not a proof of Target T5: the hypotheses are open.'
     - name: Singularity.T5ClosureAbsorption.propertyMSecondLevel_of_exchangeOnClassO'
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. The form of propertyMSecondLevel_of_exchangeOnClassO with the termination AlgebraicTypeTermination.'
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.8.2, part 1, of the handbook (Volume 9): the closure cl(B) is algebraically closed and transitive. The form of propertyMSecondLevel_of_exchangeOnClassO with the termination AlgebraicTypeTermination. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5AttainmentPartner.lt_of_le_nsmul
       kind: theorem
       status: proved
@@ -32556,19 +32568,19 @@ status:
     - name: Singularity.T5TermSepHR.exists_of_fieldIn
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Cases A, B1 and B2 of the proof of Theorem 9.51.5 for the data (x, s1, s2) of Proposition 9.24.31. In Case B2, (TERM) gives a henselian good pair, and Lemma 9.6.5, part 1, makes it new data.'
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Cases A, B1 and B2 of the proof of Theorem 9.51.5 for the data (x, s1, s2) of Proposition 9.24.31. In Case B2, (TERM) gives a henselian good pair, and Lemma 9.6.5, part 1, makes it new data. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5TermSepHR.henselianRationalSecondLevel_of_termination_of_separable
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Theorem 9.51.5, part 3: SeparableChangeOfBase, NotBothDistancesInfinite and ClosureCoordinate, with (TERM) and (SEP), give (HR-R) for all data of T5-R, with no case split on tau. This is not a proof of boxes A4 or H8: the named statements are not proved.'
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Theorem 9.51.5, part 3: SeparableChangeOfBase, NotBothDistancesInfinite and ClosureCoordinate, with (TERM) and (SEP), give (HR-R) for all data of T5-R, with no case split on tau. This is not a proof of boxes A4 or H8: the named statements are not proved. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5TermSepHR.purelyInseparableSecondLevel_of_termination_of_separable
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Theorem 9.51.5, part 3: the same statements give (PURE), so (PURE) is not needed as a hypothesis.'
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Theorem 9.51.5, part 3: the same statements give (PURE), so (PURE) is not needed as a hypothesis. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5TermSepHR.henselianSkeleton_of_separable
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Theorem 9.51.5: the same statements with (SEP) give HenselianSkeleton. The proof does not use the grading or (PURE).'
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Theorem 9.51.5: the same statements with (SEP) give HenselianSkeleton. The proof does not use the grading or (PURE). Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5HenselDescent.TwoAgainstOne
       kind: statement
       status: known
@@ -32577,6 +32589,10 @@ status:
       kind: statement
       status: open
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Definition 9.24.17 and Corollary 9.60.7, part 3, of the handbook. (TERM) on cell 4 for the data with tau = 2. This is a named statement, not an axiom.'
+    - name: Singularity.T5HenselDescent.RestrictedHenselianSkeleton
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678). Box A4, Volume 9, Theorem 9.51.5 of the handbook. The skeleton of T5-HR with the live hypotheses: the grading, (TERM) for tau = 2, (TERM) on the class (O) with tau = 1 and HR5 give Part T5-HR. This is a definition of a proposition, not an axiom. It is open and not vacuous. The route of Theorem 9.51.5 uses (TERM) on new data outside (O), so for pure Type I fields with tau = 1 such as F_ex it contains (HR-R) as an open claim.'
     - name: Singularity.T5HenselDescent.hasTauOne_of_isInClosure
       kind: theorem
       status: proved
@@ -32600,11 +32616,11 @@ status:
     - name: Singularity.T5HenselDescent.algebraicTypeTerminationTauTwo_of_cellFour
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.60.7 of the handbook. (TERM) on cell 4 gives (TERM) on cell 4 for the data with tau = 2.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.60.7 of the handbook. (TERM) on cell 4 gives (TERM) on cell 4 for the data with tau = 2. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5HenselDescent.algebraicTypeTerminationTauTwo_of_algebraicTypeTermination
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.60.7 of the handbook. (TERM) gives (TERM) on cell 4 for the data with tau = 2.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.60.7 of the handbook. (TERM) gives (TERM) on cell 4 for the data with tau = 2. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5HenselDescent.classOTwoEmpty_of_algebraicTypeTerminationTauTwo
       kind: theorem
       status: proved
@@ -32612,7 +32628,7 @@ status:
     - name: Singularity.T5HenselDescent.classOTwoEmpty_of_algebraicTypeTermination
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.60.7, part 3, of the handbook. TwoAgainstOne and (TERM) give that (O2) is empty.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.60.7, part 3, of the handbook. TwoAgainstOne and (TERM) give that (O2) is empty. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5HenselDescent.IsDiscontinuous
       kind: definition
       status: proved
@@ -32932,11 +32948,11 @@ status:
     - name: Singularity.T5ExchangeTauOne.classOEmpty_of_exchangeOnClassO
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.14, part 2. (EX-O), (TERM) on cell 4 and TwoAgainstOne give that (O) is empty. The three inputs are hypotheses.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.14, part 2. (EX-O), (TERM) for tau = 2, (TERM) on the class (O) with tau = 1 and TwoAgainstOne give that (O) is empty. The inputs are hypotheses.'
     - name: Singularity.T5ExchangeTauOne.propertyMSecondLevel_of_exchangeOnClassO
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.14, part 2. (EX-O), (TERM) on cell 4 and TwoAgainstOne give Part T5-R. The three inputs are hypotheses.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.14, part 2. (EX-O), (TERM) for tau = 2, (TERM) on the class (O) with tau = 1 and TwoAgainstOne give Part T5-R. The inputs are hypotheses.'
     - name: Singularity.T5CoefficientCriterion.coeffBelow
       kind: definition
       status: proved
@@ -33393,6 +33409,10 @@ status:
       kind: statement
       status: open
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.74 of the handbook, the kinds (K2) to (K4) of the class (O)_G. Question 9.74.6 (the descent on kind (K2), Volume 9 of the handbook). M(F) holds for each pair (F, x) of (O)_G of kind (K2). This is a definition of a proposition, not an axiom. It is a named statement, and this file uses it only as a hypothesis. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5KindsTwoToFour.algebraicTypeTerminationClassOTauOne_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Definition 9.74.1, part 2, of the handbook. The statement (TERM) on the fields of (O) with tau = 1 of this file is equivalent to T5ClassO.AlgebraicTypeTerminationClassOTauOne.'
     - name: Singularity.T5KindsTwoToFour.henselization_fieldIn
       kind: theorem
       status: proved

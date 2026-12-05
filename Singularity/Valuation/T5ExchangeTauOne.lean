@@ -35,7 +35,7 @@ Let `k` be an algebraically closed field of characteristic `p > 0`, let `(x, t�
 * `exchange_fails_at_base_of_isHenselianGoodPair`: Proposition 9.66.13, part 2, at each `c ∈ F` with `F ⊆ cl(c)`.
 * `closure_ssubset_of_isHenselianGoodPair`: Proposition 9.66.13, part 3, without the isometric embedding: `cl(t₁') ⊊ cl(t₂') = cl(c)`.
 * `closureForm` and `closureForm_of_valuation_sub_lt`: Proposition 9.66.13, part 4, without the isometric isomorphism `ψ̂`. For `y ∈ cl(w) \ cl(∅)`: the distance `λ_y` of `y` from `cl(∅)` is finite, `w` is transcendental over `K₀`, there are elements `a` algebraic over `K₀(w)` near `y`, and for each `a` with `w(y - a)` below `λ_y`, `cl(a) = cl(w) ⊇ cl(y)`. Also `w ∈ cl(y)` if and only if `cl(y) = cl(w)`. The exchange of algebraic dependence (`isAlgebraic_insert_of_isAlgebraic_insert`) comes from the algebraic matroid of Mathlib.
-* `classOEmpty_of_exchangeOnClassO` and `propertyMSecondLevel_of_exchangeOnClassO`: Corollary 9.66.14, part 2, second sentence. (EX-O), (TERM) on cell 4 and Theorem 9.8.4 give that (O) is empty, and Part T5-R. Corollary 9.66.14, part 1, and the first sentence of part 2 are `Singularity.T5Exchange.classONOne_of_exchangeOnClassO` and `Singularity.T5ClosureAbsorption.classOTauOneEmpty_of_exchangeOnClassO`.
+* `classOEmpty_of_exchangeOnClassO` and `propertyMSecondLevel_of_exchangeOnClassO`: Corollary 9.66.14, part 2, second sentence. (EX-O), (TERM) on cell 4 with `τ = 2`, (TERM) on the fields of (O) with `τ = 1` and Theorem 9.8.4 give that (O) is empty, and Part T5-R. Corollary 9.66.14, part 1, and the first sentence of part 2 are `Singularity.T5Exchange.classONOne_of_exchangeOnClassO` and `Singularity.T5ClosureAbsorption.classOTauOneEmpty_of_exchangeOnClassO`.
 
 ## What is not proved
 
@@ -43,7 +43,7 @@ Let `k` be an algebraically closed field of characteristic `p > 0`, let `(x, t�
 * The isometric isomorphism `ψ̂ : cl(y) → cl(w)` of Proposition 9.66.13, parts 3 and 4, and the map `φ = ψ̂⁻¹`, are not in Lean. They come from Lemma 9.8.3, part 2, which needs closures in a complete algebraically closed field. The field `Ω` of this file need not be complete, so the file does not state them, also not as named propositions.
 * The statements on M(`K₀(t₁', t₂')`) (Step A in Setting G, Corollary 9.66.9, part 2) and on configuration (R) (Theorem 9.66.8, Corollary 9.66.9, part (2b), and Corollary 9.66.11, part 2) are not in this file. Setting G of Section 9.60 is not in Lean, so the file states the results for the data of T5-R.
 * The claim on kind (K2) in Proposition 9.66.7, part 4, uses Proposition 9.60.13, which is not in Lean.
-* (EX-O) (`Singularity.T5Exchange.ExchangeOnClassO`), the termination (TERM) and M on the fields of (O) with `τ(F) = 1` are open.
+* (EX-O) (`Singularity.T5Exchange.ExchangeOnClassO`), the termination (TERM) and M on the fields of (O) with `τ(F) = 1` are open. The full (TERM) on cell 4 is false at `τ = 1` (handbook Theorem 9.71.8).
 
 ## References
 
@@ -640,22 +640,20 @@ theorem classONOne_and_classONTwo_of_propertyMClassO (h : PropertyMClassO.{u} p)
     fun hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hO _ =>
       h hp k F Ω V W hW hk hV m x t₁ t₂ hO
 
-/-- **Corollary 9.66.14, part 2, the second sentence** (Volume 9 of the handbook). (EX-O), the termination (TERM) on cell 4 and Theorem 9.8.4 give that (O) is empty. (EX-O) and (TERM) give that (O) has no field with `τ(F) = 1` (`Singularity.T5ClosureAbsorption.classOTauOneEmpty_of_exchangeOnClassO`), and (TERM) with Theorem 9.8.4 gives that (O2) is empty (Corollary 9.60.7, part 3). -/
+/-- **Corollary 9.66.14, part 2, the second sentence** (Volume 9 of the handbook). (EX-O), the termination (TERM) on cell 4 with `τ = 2`, (TERM) on the fields of (O) with `τ = 1` and Theorem 9.8.4 give that (O) is empty. (EX-O) and (TERM) on (O) at `τ = 1` give that (O) has no field with `τ(F) = 1` (`Singularity.T5ClosureAbsorption.classOTauOneEmpty_of_exchangeOnClassO`), and (TERM) at `τ = 2` with Theorem 9.8.4 gives that (O2) is empty (Corollary 9.60.7, part 3). The full (TERM) on cell 4 is false at `τ = 1` (handbook Theorem 9.71.8), so the theorem takes the two live forms. -/
 theorem classOEmpty_of_exchangeOnClassO (hTA : T5HenselDescent.TwoAgainstOne.{u} p)
-    (hEX : ExchangeOnClassO.{u} p) (hT : AlgebraicTypeTerminationCellFour.{u} p) :
-    ClassOEmpty.{u} p :=
+    (hEX : ExchangeOnClassO.{u} p) (hT2 : T5HenselDescent.AlgebraicTypeTerminationTauTwo.{u} p)
+    (hT1 : AlgebraicTypeTerminationClassOTauOne.{u} p) : ClassOEmpty.{u} p :=
   T5Exchange.classOEmpty_of_classOTauOneEmpty
-    (T5ClosureAbsorption.classOTauOneEmpty_of_exchangeOnClassO hEX hT)
-    (T5HenselDescent.classOTwoEmpty_of_algebraicTypeTerminationTauTwo hTA
-      (T5HenselDescent.algebraicTypeTerminationTauTwo_of_cellFour hT))
+    (T5ClosureAbsorption.classOTauOneEmpty_of_exchangeOnClassO hEX hT1)
+    (T5HenselDescent.classOTwoEmpty_of_algebraicTypeTerminationTauTwo hTA hT2)
 
-/-- **Corollary 9.66.14, part 2, Part T5-R** (Volume 9 of the handbook). (EX-O), the termination (TERM) on cell 4 and Theorem 9.8.4 give Part T5-R (Theorem 9.46.5, parts 1 and 3). -/
+/-- **Corollary 9.66.14, part 2, Part T5-R** (Volume 9 of the handbook). (EX-O), the termination (TERM) on cell 4 with `τ = 2`, (TERM) on the fields of (O) with `τ = 1` and Theorem 9.8.4 give Part T5-R (Theorem 9.46.5, parts 1 and 3). -/
 theorem propertyMSecondLevel_of_exchangeOnClassO (hTA : T5HenselDescent.TwoAgainstOne.{u} p)
-    (hEX : ExchangeOnClassO.{u} p) (hT : AlgebraicTypeTerminationCellFour.{u} p) :
-    PropertyMSecondLevel.{u} p :=
-  T5ClosureAbsorption.propertyMSecondLevel_of_exchangeOnClassO hEX hT
-    (T5HenselDescent.classOTwoEmpty_of_algebraicTypeTerminationTauTwo hTA
-      (T5HenselDescent.algebraicTypeTerminationTauTwo_of_cellFour hT))
+    (hEX : ExchangeOnClassO.{u} p) (hT2 : T5HenselDescent.AlgebraicTypeTerminationTauTwo.{u} p)
+    (hT1 : AlgebraicTypeTerminationClassOTauOne.{u} p) : PropertyMSecondLevel.{u} p :=
+  T5ClosureAbsorption.propertyMSecondLevel_of_exchangeOnClassO hEX hT1
+    (T5HenselDescent.classOTwoEmpty_of_algebraicTypeTerminationTauTwo hTA hT2)
 
 end Reduction
 

@@ -15,10 +15,10 @@ Let `(x, t₁, t₂)` be the data of Part T5-R (`Singularity.IsRationalSecondLev
 1. **The base field** (box D1). Theorem 3.47.2, part 3 (`Singularity.T4Assembly.RationalFieldM`) gives M(`E₁`) for each `λ₁`, finite or infinite (`hasPropertyM_baseField`).
 2. **The case of transcendental type** (cells 1 and 2 of the plan, Volume 9, Corollary 3.59.11). Box B2 gives a pseudo Cauchy sequence in `E₁` of transcendental type with the limit `t₂`, indexed by `ℕ`, and `F = E₁(t₂)`. So Target T9 (`Singularity.PropertyMPseudoLimitStep`) and step 1 give M(`F`). The proof does not split on `λ₁`.
 3. **The case `λ₁ = ∞`** (cell 1 of the plan, Proposition 9.2.1 of Part 9 of the handbook). The element `t₁` is in the closure of `K₀`, so `k(x, t₂)` is immediate over `K₀` and dense in `F` (`ExchangeOfLevels`). Theorem 3.47.2, part 3, gives M(`k(x, t₂)`). The element `t₁` is transcendental over `k(x, t₂)` (box B1), and `F = k(x, t₂)(t₁)`. So Proposition 3.45.10 (`Singularity.T4Assembly.PurelyTranscendentalStep`) and the transfer of Theorem 5.10.3 give M(`F`). This case needs no Target T4. Target T4 (`Singularity.PropertyMCompleteFirstLevel`) with `s = 2` gives a second proof.
-4. **The case `λ₁ < ∞` of algebraic type** (cells 3 and 4 of the plan, Section 3.5 of the plan). The second level exchange (`SecondLevelExchange`) gives an exchange pair `(u, v)` with `u ∈ F` and `v ∈ N₂` (`IsExchangePair`). Corollaries P' and P'' of the plan give M(`k(x, u, v)`) (`ExchangeBasePropertyM`). If `v ∉ ι F`, the descent by perturbation (`DescentByPerturbation`, Theorem P of the plan) gives M(`F`). If `v ∈ ι F`, then `F ⊆ k(x, u, v)^h`, and Lemma 3.45.8 (proved in Lean, `Singularity.T2Transfer.hasPropertyM_of_denseSubfield` with `Singularity.T2Assembly.finite_separable_dense_of_le_henselization`) gives M(`F`).
+4. **The case `λ₁ < ∞` of algebraic type** (cells 3 and 4 of the plan, Section 3.5 of the plan). The second level exchange (`SecondLevelExchange`, which is false at `τ = 1` by the handbook, Theorem 9.71.8) gives an exchange pair `(u, v)` with `u ∈ F` and `v ∈ N₂` (`IsExchangePair`). Corollaries P' and P'' of the plan give M(`k(x, u, v)`) (`ExchangeBasePropertyM`). If `v ∉ ι F`, the descent by perturbation (`DescentByPerturbation`, Theorem P of the plan) gives M(`F`). If `v ∈ ι F`, then `F ⊆ k(x, u, v)^h`, and Lemma 3.45.8 (proved in Lean, `Singularity.T2Transfer.hasPropertyM_of_denseSubfield` with `Singularity.T2Assembly.finite_separable_dense_of_le_henselization`) gives M(`F`).
 5. **The weak form of the exchange** (box G7). If the first Krasner exchange of Setting S stops (`IsOneStepCase`), then `SecondLevelExchangeOneStep` gives an exchange pair, and step 4 gives M(`F`).
 6. **The case `m = 1`** (box A5). The data of Part T5-R do not hold for `m = 1` (box B4): both distances are infinite (Theorem 9.2.4 of Part 9 of the handbook). So M(`F`) holds in this case with no hypothesis.
-7. **The henselian rationality** (box A4). The skeleton of the proof of Target T1 at the second level (`HenselianSkeleton`, steps HR1, HR2, HR3a, HR3b, HR3d and HR3e of the plan) reduces T5-HR to the approximate Frobenius grading (`ApproximateFrobeniusGrading`, HR3c), the termination of the algebraic type (`AlgebraicTypeTermination`, HR4) and the purely inseparable step (`PurelyInseparableSecondLevel`, HR5).
+7. **The henselian rationality** (box A4). The skeleton of the proof of Target T1 at the second level (`HenselianSkeleton`, steps HR1, HR2, HR3a, HR3b, HR3d and HR3e of the plan) reduces T5-HR to the approximate Frobenius grading (`ApproximateFrobeniusGrading`, HR3c), the termination of the algebraic type (`AlgebraicTypeTermination`, HR4) and the purely inseparable step (`PurelyInseparableSecondLevel`, HR5). The statement `AlgebraicTypeTermination` is false at `τ = 1` (handbook Theorem 9.71.8), so this reduction is vacuous. `Singularity.T5FrobeniusGrading` gives the reduction from the live statements.
 
 ## Main definitions
 
@@ -29,14 +29,15 @@ Let `(x, t₁, t₂)` be the data of Part T5-R (`Singularity.IsRationalSecondLev
 * `IsExchangePair`: the conclusion of the second level exchange.
 * `IsOneStepCase`: the first Krasner exchange of Setting S stops.
 * The named hypotheses `ExchangeOfLevels` (Lemma 3.57.3 for cell 1), `DescentByPerturbation` (Theorem P), `ExchangeBasePropertyM` (Corollaries P' and P''), `SecondLevelExchange` (SLE), `SecondLevelExchangeOneStep` (the weak form of SLE), `ApproximateFrobeniusGrading` (HR3c), `AlgebraicTypeTermination` (HR4), `PurelyInseparableSecondLevel` (HR5) and `HenselianSkeleton` (the skeleton of T5-HR).
-* `T5TranscendentalHypotheses`, `T5DescentHypotheses` and `T5Hypotheses`: the hypotheses of the main theorems, with the imported statements Theorem 3.47.2 (`Singularity.T4Assembly.RationalFieldM`) and Proposition 3.45.10 (`Singularity.T4Assembly.PurelyTranscendentalStep`) of Target T4 and Target T9 (`Singularity.PropertyMPseudoLimitStep`).
+* `T5TranscendentalHypotheses`, `T5DescentHypotheses` and `T5Hypotheses`: the hypotheses of the main theorems. `T5Hypotheses` has no false statement. The false statements `SecondLevelExchange` and `AlgebraicTypeTermination` are explicit hypotheses of the vacuous theorems, with the imported statements Theorem 3.47.2 (`Singularity.T4Assembly.RationalFieldM`) and Proposition 3.45.10 (`Singularity.T4Assembly.PurelyTranscendentalStep`) of Target T4 and Target T9 (`Singularity.PropertyMPseudoLimitStep`).
 
 ## Main results
 
 * `propertyMSecondLevelTranscendental_of_hypotheses`: `T5TranscendentalHypotheses p` gives `Singularity.PropertyMSecondLevelTranscendental p` (box A2 in a conditional form).
 * `propertyMSecondLevelAlgebraic_of_hypotheses`: `T5DescentHypotheses p` and `SecondLevelExchange p` give `Singularity.PropertyMSecondLevelAlgebraic p` (box A3 in a conditional form).
-* `propertyMSecondLevel_of_hypotheses`: `T5Hypotheses p` gives `Singularity.PropertyMSecondLevel p` (box A1).
-* `henselianRationalSecondLevel_of_hypotheses`: `T5Hypotheses p` gives `HenselianRationalSecondLevel p` (box A4).
+* `propertyMSecondLevel_of_hypotheses`: `T5Hypotheses p` and `SecondLevelExchange p` give `Singularity.PropertyMSecondLevel p` (box A1). It is vacuous.
+* `henselianRationalSecondLevel_of_hypotheses`: `T5Hypotheses p`, `AlgebraicTypeTermination p` and `HenselianSkeleton p` give `HenselianRationalSecondLevel p` (box A4). It is vacuous.
+* The theorems with the hypothesis `SecondLevelExchange p` or `AlgebraicTypeTermination p` are vacuous: these statements are false at `τ = 1` (handbook Theorem 9.71.8). The live forms are in `Singularity.T5FrobeniusGrading`.
 * `hasPropertyM_of_eq_one`: the case `m = 1` (box A5), with no hypothesis.
 * `hasPropertyM_baseField`: M(`k(x, t₁)`) for each `λ₁` (box D1 from Theorem 3.47.2).
 * `hasPropertyM_of_not_hasFiniteDistance`: the case `λ₁ = ∞` from Lemma 3.57.3, Theorem 3.47.2 and Proposition 3.45.10, with no Target T4. `hasPropertyM_of_not_hasFiniteDistance_of_completeFirstLevel` is the proof with Target T4.
@@ -57,12 +58,13 @@ Let `(x, t₁, t₂)` be the data of Part T5-R (`Singularity.IsRationalSecondLev
 * `ExchangeOfLevels` has the full data of Part T5-R as hypotheses. With `ringKrullDim V = 1` the data give `m > 0` (box B3). Without `m > 0` the valuation can be trivial on `K₀`.
 * `ApproximateFrobeniusGrading` states the bound of HR3c with a fixed loss: there is `y₀ ≠ 0` with `v(c_{a,j}^p x^a t₁^j) · v(y₀) ≤ v(∑ c_{a,j}^p x^a t₁^j)` for each family `c` in `N₁ = h(k(x, t₁))`. In additive notation the value of each component is at least the value of the sum minus a constant.
 * `AlgebraicTypeTermination` states HR4 with its conclusion: new coordinates `t₁', t₂' ∈ N₂` such that `N₂` is the henselization of `k(x, t₁', t₂')` and `t₂'` is dense or of transcendental type over the henselization of `k(x, t₁')`.
-* `HenselianSkeleton` is the implication from HR3c, HR4 and HR5 to T5-HR. It holds the steps HR1, HR2, HR3a, HR3b, HR3d and HR3e, which the plan marks as a transfer of the proof of Target T1 to the base `N₁`. It is a long reduction, so it is a named hypothesis.
+* `HenselianSkeleton` is the implication from HR3c, HR4 and HR5 to T5-HR. It holds the steps HR1, HR2, HR3a, HR3b, HR3d and HR3e, which the plan marks as a transfer of the proof of Target T1 to the base `N₁`. It is a long reduction, so it is a named hypothesis. Its hypothesis HR4 is false, so it is true with no content.
 * The henselian rationality of Target T4 is `Singularity.T4Assembly.HenselianRationalCompleteFirstLevel`. The file does not use it: `HenselianSkeleton` holds the part of it that T5-HR needs.
 
 ## What is not proved
 
 * None of the named hypotheses is proved here. Target T5 is not proved here.
+* `SecondLevelExchange` and `AlgebraicTypeTermination` are false at `τ = 1`: the field `F_ex` of the handbook, Theorem 9.71.8, is a counterexample. `HenselianSkeleton` is true with no content.
 * The file does not prove that the pair `(t₂, η)` of `IsOneStepCase` is an exchange pair (Krasner's lemma, box G3 of the plan).
 * The file does not state local uniformization (box A7). It follows from M by `Singularity.hasLocalUniformization_of_hasPropertyM` (Lemma 3.45.6).
 
@@ -202,7 +204,9 @@ def ExchangeBasePropertyM (p : ℕ) : Prop :=
 
 /-- **The second level exchange** (the statement SLE of the plan, Section 3.5). In the data of Part T5-R with `λ₁ < ∞` and with `t₂` of algebraic type over `k(x, t₁)`, there is an exchange pair `(u, v)`.
 
-The plan marks it as the hardest step, close to Problem 2.6.19 of Kuhlmann. It holds the termination of the alternating exchange, the gap case and the failure of (K) for an Artin-Schreier root of negative breadth (box G8 of the plan). -/
+The plan marked it as the hardest step, close to Problem 2.6.19 of Kuhlmann. It holds the termination of the alternating exchange, the gap case and the failure of (K) for an Artin-Schreier root of negative breadth (box G8 of the plan).
+
+This statement is false. It fails at `τ = 1`: the field `F_ex` of the handbook, Theorem 9.71.8 (Section 9.79 of the handbook, in preparation), gives data of Part T5-R with `τ = 1` and no exchange pair. So each result that takes `SecondLevelExchange p` as a hypothesis is vacuous. The live forms are `Singularity.T5CellThree.WeakSecondLevelExchange` and the restriction to the class (O) of `Singularity.T5Exchange`. -/
 def SecondLevelExchange (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
@@ -243,7 +247,9 @@ def ApproximateFrobeniusGrading (p : ℕ) : Prop :=
 
 /-- **The termination of the algebraic type** (HR4 of the plan, box H8). In the data of Part T5-R with `λ₁ < ∞`, let `t₂` be of algebraic type over the henselization `N₁` of `k(x, t₁)`. Then there are `t₁', t₂' ∈ N₂` such that `N₂` is the henselization of `k(x, t₁', t₂')` and `t₂'` is dense or of transcendental type over the henselization of `k(x, t₁')`.
 
-The plan marks it hard. It is the termination part of SLE. -/
+The plan marked it hard. It is the termination part of SLE.
+
+This statement is false. It fails at `τ = 1`: the field `F_ex` of the handbook, Theorem 9.71.8 (Section 9.79 of the handbook, in preparation), is a counterexample. So each result that takes `AlgebraicTypeTermination p` as a hypothesis is vacuous. The live forms are `Singularity.T5HenselDescent.AlgebraicTypeTerminationTauTwo` (the case `τ = 2`) and `Singularity.T5ClassO.AlgebraicTypeTerminationClassOTauOne` (the fields of the class (O) with `τ = 1`). -/
 def AlgebraicTypeTermination (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
@@ -284,7 +290,9 @@ def PurelyInseparableSecondLevel (p : ℕ) : Prop :=
 
 /-- **The skeleton of T5-HR** (HR1, HR2, HR3a, HR3b, HR3d and HR3e of the plan, boxes H1 to H5 and H7, with Volume 9, Chapter 4 of the handbook at the second level). The approximate Frobenius grading, the termination of the algebraic type and the purely inseparable step give T5-HR.
 
-The plan marks the steps of the skeleton as a transfer of the proof of Target T1 to the base `N₁`. -/
+The plan marks the steps of the skeleton as a transfer of the proof of Target T1 to the base `N₁`.
+
+This statement is true with no content: its hypothesis `AlgebraicTypeTermination p` is false (handbook Theorem 9.71.8), so the implication holds vacuously and gives nothing toward T5-HR. The live form is `Singularity.T5HenselDescent.RestrictedHenselianSkeleton`, which is open. -/
 def HenselianSkeleton (p : ℕ) : Prop :=
   ApproximateFrobeniusGrading.{u} p → AlgebraicTypeTermination.{u} p →
     PurelyInseparableSecondLevel.{u} p → HenselianRationalSecondLevel.{u} p
@@ -307,18 +315,14 @@ structure T5DescentHypotheses (p : ℕ) : Prop extends T5TranscendentalHypothese
   /-- Corollaries P' and P''. -/
   exchangeBase : ExchangeBasePropertyM.{u} p
 
-/-- **The hypotheses of Target T5.** The hypotheses of the descent, the second level exchange, and the hypotheses of T5-HR. -/
+/-- **The hypotheses of Target T5 at this level.** The hypotheses of the descent, the approximate Frobenius grading (HR3c) and the purely inseparable step (HR5).
+
+The structure had the fields `SecondLevelExchange p`, `AlgebraicTypeTermination p` and `HenselianSkeleton p`. The first two are false (handbook Theorem 9.71.8), and the third is true with no content, so the structure has them no more. Their live forms (`Singularity.T5CellThree.WeakSecondLevelExchange`, `Singularity.T5HenselDescent.AlgebraicTypeTerminationTauTwo`, `Singularity.T5ClassO.AlgebraicTypeTerminationClassOTauOne` and `Singularity.T5HenselDescent.RestrictedHenselianSkeleton`) come later in the import order. The bundle with the live forms is `Singularity.T5FrobeniusGrading.T5OpenHypotheses`. -/
 structure T5Hypotheses (p : ℕ) : Prop extends T5DescentHypotheses.{u} p where
-  /-- The statement SLE. -/
-  exchange : SecondLevelExchange.{u} p
   /-- HR3c. -/
   grading : ApproximateFrobeniusGrading.{u} p
-  /-- HR4. -/
-  termination : AlgebraicTypeTermination.{u} p
   /-- HR5. -/
   inseparable : PurelyInseparableSecondLevel.{u} p
-  /-- The skeleton of T5-HR. -/
-  skeleton : HenselianSkeleton.{u} p
 
 end Hypotheses
 
@@ -460,7 +464,9 @@ theorem hasPropertyM_of_eq_one {k F : Type*} [Field k] [Field F] [Algebra k F]
     (hd : IsRationalSecondLevel k V x t₁ t₂) : HasPropertyM k V :=
   (not_isRationalSecondLevel_one hk x hd).elim
 
-/-- **The case of algebraic type** (box A3 of the plan in a conditional form). The hypotheses `T5DescentHypotheses p` and the second level exchange give `Singularity.PropertyMSecondLevelAlgebraic p`. If `λ₁ = ∞`, the proof is the proof of cell 1, with no Target T4. If `λ₁ < ∞`, it takes `Ω = AlgebraicClosure F`, a valuation ring `W` of `Ω` over `V`, and an exchange pair. This is not a proof of the case of algebraic type: the hypotheses are not proved. -/
+/-- **The case of algebraic type** (box A3 of the plan in a conditional form). The hypotheses `T5DescentHypotheses p` and the second level exchange give `Singularity.PropertyMSecondLevelAlgebraic p`. If `λ₁ = ∞`, the proof is the proof of cell 1, with no Target T4. If `λ₁ < ∞`, it takes `Ω = AlgebraicClosure F`, a valuation ring `W` of `Ω` over `V`, and an exchange pair. This is not a proof of the case of algebraic type: the hypotheses are not proved.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The hypothesis `SecondLevelExchange p` fails at `τ = 1`. The live form is `Singularity.T5CellThree.propertyMSecondLevelAlgebraic_of_weakSecondLevelExchange`. -/
 theorem propertyMSecondLevelAlgebraic_of_hypotheses (h : T5DescentHypotheses.{u} p)
     (hE : SecondLevelExchange.{u} p) : PropertyMSecondLevelAlgebraic.{u} p := by
   intro hp k F _ _ _ _ _ V hk hV m x t₁ t₂ hd ha
@@ -471,11 +477,13 @@ theorem propertyMSecondLevelAlgebraic_of_hypotheses (h : T5DescentHypotheses.{u}
   · exact hasPropertyM_of_not_hasFiniteDistance h.exchangeOfLevels h.rational h.transcendentalStep
       hp hk hV hd hlam
 
-/-- **The statement of Part T5-R from the hypotheses** (box A1 of the plan). The hypotheses `T5Hypotheses p` give `Singularity.PropertyMSecondLevel p`. This is not a proof of Part T5-R: the hypotheses are not proved. -/
-theorem propertyMSecondLevel_of_hypotheses (h : T5Hypotheses.{u} p) :
-    PropertyMSecondLevel.{u} p :=
+/-- **The statement of Part T5-R from the hypotheses** (box A1 of the plan). The hypotheses `T5Hypotheses p` and the second level exchange give `Singularity.PropertyMSecondLevel p`. This is not a proof of Part T5-R: the hypotheses are not proved.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The hypothesis `SecondLevelExchange p` fails at `τ = 1`. The live form is `Singularity.T5FrobeniusGrading.propertyMSecondLevel_of_hypotheses`. -/
+theorem propertyMSecondLevel_of_hypotheses (h : T5Hypotheses.{u} p)
+    (hE : SecondLevelExchange.{u} p) : PropertyMSecondLevel.{u} p :=
   propertyMSecondLevel_of_cases
-    (propertyMSecondLevelAlgebraic_of_hypotheses h.toT5DescentHypotheses h.exchange)
+    (propertyMSecondLevelAlgebraic_of_hypotheses h.toT5DescentHypotheses hE)
     (propertyMSecondLevelTranscendental_of_hypotheses
       h.toT5DescentHypotheses.toT5TranscendentalHypotheses)
 
@@ -485,7 +493,9 @@ theorem propertyMSecondLevelTranscendental_of_t5Hypotheses (h : T5Hypotheses.{u}
   propertyMSecondLevelTranscendental_of_hypotheses
     h.toT5DescentHypotheses.toT5TranscendentalHypotheses
 
-/-- **The second level exchange gives its weak form.** The weak form has more hypotheses and the same conclusion. -/
+/-- **The second level exchange gives its weak form.** The weak form has more hypotheses and the same conclusion.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). -/
 theorem secondLevelExchangeOneStep_of_secondLevelExchange (hE : SecondLevelExchange.{u} p) :
     SecondLevelExchangeOneStep.{u} p :=
   fun hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hd hlam ha _ _ =>
@@ -507,10 +517,13 @@ theorem hasPropertyM_of_oneStepCase (h : T5DescentHypotheses.{u} p)
   · exact hasPropertyM_of_not_hasFiniteDistance h.exchangeOfLevels h.rational h.transcendentalStep
       hp hk hV hd hlam
 
-/-- **The statement T5-HR from the hypotheses** (box A4 of the plan). The hypotheses `T5Hypotheses p` give `HenselianRationalSecondLevel p`: the skeleton applies to the approximate Frobenius grading, the termination of the algebraic type and the purely inseparable step. This is not a proof of T5-HR: the hypotheses are not proved. -/
-theorem henselianRationalSecondLevel_of_hypotheses (h : T5Hypotheses.{u} p) :
+/-- **The statement T5-HR from the hypotheses** (box A4 of the plan). The hypotheses `T5Hypotheses p`, the termination of the algebraic type and the skeleton give `HenselianRationalSecondLevel p`: the skeleton applies to the approximate Frobenius grading, the termination of the algebraic type and the purely inseparable step. This is not a proof of T5-HR: the hypotheses are not proved.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The hypothesis `AlgebraicTypeTermination p` fails at `τ = 1`. The live form is `Singularity.T5FrobeniusGrading.henselianRationalSecondLevel_of_hypotheses`. -/
+theorem henselianRationalSecondLevel_of_hypotheses (h : T5Hypotheses.{u} p)
+    (hT : AlgebraicTypeTermination.{u} p) (hS : HenselianSkeleton.{u} p) :
     HenselianRationalSecondLevel.{u} p :=
-  h.skeleton h.grading h.termination h.inseparable
+  hS h.grading hT h.inseparable
 
 end Main
 

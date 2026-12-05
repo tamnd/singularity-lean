@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T5AssemblyDischarged
 import Singularity.Valuation.T5Termination
+import Singularity.Valuation.T5HenselDescent
 import Singularity.Valuation.T4TaylorBound
 import Singularity.Valuation.MonomialPBasisValues
 
@@ -24,8 +25,9 @@ The handbook has the statement as Proposition 9.6.13 for `q = p` and `a = 0`, af
 * `Singularity.T5FrobeniusGrading.valuation_le_of_mem_adjoin`: the grading for a family in `E = k(x, t₁)`.
 * `Singularity.T5FrobeniusGrading.valuation_le_of_mem_henselization`: the grading for a family in `N₁`.
 * `Singularity.T5FrobeniusGrading.approximateFrobeniusGrading_holds`: the statement `Singularity.T5Assembly.ApproximateFrobeniusGrading p`, for each `p`.
-* `Singularity.T5FrobeniusGrading.T5OpenHypotheses`, `propertyMSecondLevel_of_hypotheses` and `henselianRationalSecondLevel_of_hypotheses`: the main theorems of `Singularity.T5AssemblyDischarged` with no hypothesis for the grading.
-* `Singularity.T5FrobeniusGrading.t5Hypotheses_of_secondLevelExchange`, `t5OpenHypotheses_of_secondLevelExchange` and `henselianRationalSecondLevel_of_secondLevelExchange`: the main theorems of `Singularity.T5Termination` with no hypothesis for the grading. So T5-HR follows from SLE, HR5 and the skeleton.
+* `Singularity.T5FrobeniusGrading.T5OpenHypotheses`, `propertyMSecondLevel_of_hypotheses` and `henselianRationalSecondLevel_of_hypotheses`: the main assembly of Target T5 from live statements only, with no hypothesis for the grading. The hypotheses are WSLE (`Singularity.T5CellThree.WeakSecondLevelExchange`), (TERM) on cell 4 with `τ = 2` (`Singularity.T5HenselDescent.AlgebraicTypeTerminationTauTwo`), (TERM) on the fields of (O) with `τ = 1` (`Singularity.T5ClassO.AlgebraicTypeTerminationClassOTauOne`), HR5 and the restricted skeleton (`Singularity.T5HenselDescent.RestrictedHenselianSkeleton`), with the open hypotheses of the descent.
+* `Singularity.T5FrobeniusGrading.henselianRationalSecondLevel_of_restrictedSkeleton`: the restricted skeleton with the grading removed.
+* `Singularity.T5FrobeniusGrading.t5Hypotheses_of_secondLevelExchange`, `t5OpenHypotheses_of_secondLevelExchange` and `henselianRationalSecondLevel_of_secondLevelExchange`: the main theorems of `Singularity.T5Termination` with no hypothesis for the grading. The last one has the false hypothesis SLE (handbook Theorem 9.71.8), so it is vacuous, and so is `henselianRationalSecondLevel_of_skeleton`.
 
 ## The proof
 
@@ -42,7 +44,7 @@ The handbook (Proposition 9.6.13) uses the Taylor map on `N₁` and the analytic
 
 * The file does not prove the general form with `q = p^r` and a moved centre `t₁ - b` (Proposition H6.9 of the research note), which box H7 needs.
 * The file does not prove that the constant is the least one.
-* The other hypotheses of `Singularity.T5AssemblyDischarged.T5OpenHypotheses` are not proved here. Target T5 is not proved here.
+* The other hypotheses of `Singularity.T5FrobeniusGrading.T5OpenHypotheses` are not proved here. Target T5 is not proved here.
 
 ## References
 
@@ -580,59 +582,74 @@ section Main
 
 variable {p : ℕ}
 
-/-- **The skeleton with the grading removed.** The skeleton of T5-HR, the termination of the algebraic type and the purely inseparable step give T5-HR, because the grading is proved. -/
+/-- **The skeleton with the grading removed.** The skeleton of T5-HR, the termination of the algebraic type and the purely inseparable step give T5-HR, because the grading is proved.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The hypothesis `AlgebraicTypeTermination p` fails at `τ = 1`. The live form is `henselianRationalSecondLevel_of_restrictedSkeleton`. -/
 theorem henselianRationalSecondLevel_of_skeleton (hS : T5Assembly.HenselianSkeleton.{u} p)
     (hT : T5Assembly.AlgebraicTypeTermination.{u} p)
     (hI : T5Assembly.PurelyInseparableSecondLevel.{u} p) :
     T5Assembly.HenselianRationalSecondLevel.{u} p :=
   hS (approximateFrobeniusGrading_holds p) hT hI
 
-/-- **The open hypotheses of Target T5 without the grading.** The hypotheses of `Singularity.T5AssemblyDischarged.T5OpenHypotheses` with the grading (HR3c) removed, because `approximateFrobeniusGrading_holds` proves it. -/
+/-- **The restricted skeleton with the grading removed.** The restricted skeleton of T5-HR, (TERM) on cell 4 with `τ = 2`, (TERM) on the fields of (O) with `τ = 1` and the purely inseparable step give T5-HR, because the grading is proved. This is not a proof of T5-HR: the hypotheses are not proved. -/
+theorem henselianRationalSecondLevel_of_restrictedSkeleton
+    (hS : T5HenselDescent.RestrictedHenselianSkeleton.{u} p)
+    (hT2 : T5HenselDescent.AlgebraicTypeTerminationTauTwo.{u} p)
+    (hT1 : T5ClassO.AlgebraicTypeTerminationClassOTauOne.{u} p)
+    (hI : T5Assembly.PurelyInseparableSecondLevel.{u} p) :
+    T5Assembly.HenselianRationalSecondLevel.{u} p :=
+  hS (approximateFrobeniusGrading_holds p) hT2 hT1 hI
+
+/-- **The open hypotheses of Target T5 without the grading.** The open hypotheses of the descent, the weak second level exchange (WSLE), (TERM) on cell 4 with `τ = 2`, (TERM) on the fields of (O) with `τ = 1`, the purely inseparable step (HR5) and the restricted skeleton of T5-HR. The grading (HR3c) is not here, because `approximateFrobeniusGrading_holds` proves it.
+
+Each field is a live statement: none is known to be false. The structure had the fields `SecondLevelExchange p`, `AlgebraicTypeTermination p` and `HenselianSkeleton p`. The first two are false at `τ = 1` (handbook Theorem 9.71.8), and the third is true with no content. The fields `exchange`, `terminationTauTwo`, `terminationClassOTauOne` and `skeleton` replace them. The restricted skeleton is a new named open statement: the paper route does not prove it at `τ = 1`. -/
 structure T5OpenHypotheses (p : ℕ) : Prop
     extends T5AssemblyDischarged.T5DescentOpenHypotheses.{u} p where
-  /-- The statement SLE. -/
-  exchange : T5Assembly.SecondLevelExchange.{u} p
-  /-- HR4. -/
-  termination : T5Assembly.AlgebraicTypeTermination.{u} p
+  /-- The statement WSLE (`Singularity.T5CellThree.WeakSecondLevelExchange`). It is equivalent to "(O) is empty". -/
+  exchange : T5CellThree.WeakSecondLevelExchange.{u} p
+  /-- HR4 on cell 4 with `τ = 2`. -/
+  terminationTauTwo : T5HenselDescent.AlgebraicTypeTerminationTauTwo.{u} p
+  /-- HR4 on the fields of (O) with `τ = 1`. -/
+  terminationClassOTauOne : T5ClassO.AlgebraicTypeTerminationClassOTauOne.{u} p
   /-- HR5. -/
   inseparable : T5Assembly.PurelyInseparableSecondLevel.{u} p
-  /-- The skeleton of T5-HR. -/
-  skeleton : T5Assembly.HenselianSkeleton.{u} p
+  /-- The restricted skeleton of T5-HR. -/
+  skeleton : T5HenselDescent.RestrictedHenselianSkeleton.{u} p
 
 /-- **The open hypotheses with the grading.** The hypotheses `T5OpenHypotheses p` give the hypotheses of `Singularity.T5AssemblyDischarged`. -/
 theorem T5OpenHypotheses.toT5OpenHypotheses (h : T5OpenHypotheses.{u} p) :
     T5AssemblyDischarged.T5OpenHypotheses.{u} p where
   toT5DescentOpenHypotheses := h.toT5DescentOpenHypotheses
-  exchange := h.exchange
   grading := approximateFrobeniusGrading_holds p
-  termination := h.termination
   inseparable := h.inseparable
-  skeleton := h.skeleton
 
-/-- **The statement of Part T5-R from the open hypotheses** (box A1 of the plan), with no hypothesis for the grading. This is not a proof of Part T5-R: the hypotheses are not proved. -/
+/-- **The statement of Part T5-R from the open hypotheses** (box A1 of the plan), with no hypothesis for the grading. WSLE gives the case of algebraic type (`Singularity.T5CellThree.propertyMSecondLevelAlgebraic_of_weakSecondLevelExchange`), and the case of transcendental type is proved (`Singularity.T5Transcendental.propertyMSecondLevelTranscendental_holds`). This is not a proof of Part T5-R: WSLE is not proved. -/
 theorem propertyMSecondLevel_of_hypotheses (h : T5OpenHypotheses.{u} p) :
     PropertyMSecondLevel.{u} p :=
-  T5AssemblyDischarged.propertyMSecondLevel_of_hypotheses h.toT5OpenHypotheses
+  propertyMSecondLevel_of_cases
+    (T5CellThree.propertyMSecondLevelAlgebraic_of_weakSecondLevelExchange h.exchange)
+    (T5Transcendental.propertyMSecondLevelTranscendental_holds p)
 
-/-- **The statement T5-HR from the open hypotheses** (box A4 of the plan), with no hypothesis for the grading. This is not a proof of T5-HR: the hypotheses are not proved. -/
+/-- **The statement T5-HR from the open hypotheses** (box A4 of the plan), with no hypothesis for the grading. The restricted skeleton applies to the grading, the two live forms of (TERM) and the purely inseparable step. This is not a proof of T5-HR: the hypotheses are not proved. -/
 theorem henselianRationalSecondLevel_of_hypotheses (h : T5OpenHypotheses.{u} p) :
     T5Assembly.HenselianRationalSecondLevel.{u} p :=
-  T5AssemblyDischarged.henselianRationalSecondLevel_of_hypotheses h.toT5OpenHypotheses
+  henselianRationalSecondLevel_of_restrictedSkeleton h.skeleton h.terminationTauTwo
+    h.terminationClassOTauOne h.inseparable
 
-/-- **The hypotheses of Target T5 from SLE, HR5 and the skeleton.** The form of `Singularity.T5Termination.t5Hypotheses_of_secondLevelExchange` with no hypothesis for the grading. -/
-theorem t5Hypotheses_of_secondLevelExchange (hE : T5Assembly.SecondLevelExchange.{u} p)
-    (hI : T5Assembly.PurelyInseparableSecondLevel.{u} p)
-    (hS : T5Assembly.HenselianSkeleton.{u} p) : T5Assembly.T5Hypotheses.{u} p :=
-  T5Termination.t5Hypotheses_of_secondLevelExchange hE (approximateFrobeniusGrading_holds p) hI hS
+/-- **The hypotheses of Target T5 from HR5.** The form of `Singularity.T5Termination.t5Hypotheses_of_secondLevelExchange` with no hypothesis for the grading. The name stays, because other files cite it. The hypotheses SLE and the skeleton are not needed any more, because `Singularity.T5Assembly.T5Hypotheses` has no field for them. -/
+theorem t5Hypotheses_of_secondLevelExchange (hI : T5Assembly.PurelyInseparableSecondLevel.{u} p) :
+    T5Assembly.T5Hypotheses.{u} p :=
+  T5Termination.t5Hypotheses_of_secondLevelExchange (approximateFrobeniusGrading_holds p) hI
 
-/-- **The open hypotheses of Target T5 from SLE, HR5 and the skeleton.** The form of `Singularity.T5Termination.t5OpenHypotheses_of_secondLevelExchange` with no hypothesis for the grading. -/
-theorem t5OpenHypotheses_of_secondLevelExchange (hE : T5Assembly.SecondLevelExchange.{u} p)
-    (hI : T5Assembly.PurelyInseparableSecondLevel.{u} p)
-    (hS : T5Assembly.HenselianSkeleton.{u} p) : T5AssemblyDischarged.T5OpenHypotheses.{u} p :=
-  T5Termination.t5OpenHypotheses_of_secondLevelExchange hE (approximateFrobeniusGrading_holds p)
-    hI hS
+/-- **The open hypotheses of Target T5 from HR5.** The form of `Singularity.T5Termination.t5OpenHypotheses_of_secondLevelExchange` with no hypothesis for the grading. -/
+theorem t5OpenHypotheses_of_secondLevelExchange
+    (hI : T5Assembly.PurelyInseparableSecondLevel.{u} p) :
+    T5AssemblyDischarged.T5OpenHypotheses.{u} p :=
+  T5Termination.t5OpenHypotheses_of_secondLevelExchange (approximateFrobeniusGrading_holds p) hI
 
-/-- **The statement T5-HR from SLE, HR5 and the skeleton** (box A4 of the plan in a conditional form). The form of `Singularity.T5Termination.henselianRationalSecondLevel_of_secondLevelExchange` with no hypothesis for the grading. This is not a proof of T5-HR: SLE, HR5 and the skeleton are not proved. -/
+/-- **The statement T5-HR from SLE, HR5 and the skeleton** (box A4 of the plan in a conditional form). The form of `Singularity.T5Termination.henselianRationalSecondLevel_of_secondLevelExchange` with no hypothesis for the grading. This is not a proof of T5-HR: SLE, HR5 and the skeleton are not proved.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The live form is `henselianRationalSecondLevel_of_hypotheses`. -/
 theorem henselianRationalSecondLevel_of_secondLevelExchange
     (hE : T5Assembly.SecondLevelExchange.{u} p) (hI : T5Assembly.PurelyInseparableSecondLevel.{u} p)
     (hS : T5Assembly.HenselianSkeleton.{u} p) : T5Assembly.HenselianRationalSecondLevel.{u} p :=

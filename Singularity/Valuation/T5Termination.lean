@@ -12,7 +12,7 @@ This file is a step to Target T5 of the milestone S13 (issue #678), box H8 of Pa
 
 * Lemma H8.2 (goodness over `B` and over `h(B)`). In rank one, an element is dense or of transcendental type over a subfield `B` of `Ω` if and only if it is so over the henselization `h(B)` (`isGoodOver_henselization_iff`). The transcendental part is Volume 9, Lemma 3.58.5, part 2, of the handbook, in the form of `Singularity.T9ApproximationType.hasTranscendentalApproximationType_henselization_iff`.
 * Proposition H8.4, part 1. In the data of Part T5-R, the approximation type of `t₂` over the henselization `N₁` of `k(x, t₁)` is algebraic if and only if it is algebraic over `k(x, t₁)` (`isAlgebraicApproximationType_henselization_iff`).
-* Proposition H8.5 (SLE implies HR4). The statement SLE (`Singularity.T5Assembly.SecondLevelExchange`) gives the statement HR4 (`Singularity.T5Assembly.AlgebraicTypeTermination`). So the field `termination` of the hypotheses of Target T5 follows from the field `exchange`.
+* Proposition H8.5 (SLE implies HR4). The statement SLE (`Singularity.T5Assembly.SecondLevelExchange`) gives the statement HR4 (`Singularity.T5Assembly.AlgebraicTypeTermination`). Both statements are false at `τ = 1` (handbook Theorem 9.71.8), so this implication is vacuous.
 * Proposition H8.4, parts 2 and 3. A good pair of `F` that generates `F` (cell 3) gives the conclusion of HR4, so HR4 is equivalent to its restriction to the data of cell 4 (`algebraicTypeTermination_iff_cellFour`).
 
 ## Main results
@@ -21,13 +21,13 @@ This file is a step to Target T5 of the milestone S13 (issue #678), box H8 of Pa
 * `Singularity.T5Termination.isAlgebraicApproximationType_henselization_iff`: Proposition H8.4, part 1.
 * `Singularity.T5Termination.exists_termination_of_isExchangePair`: an exchange pair gives the conclusion of HR4.
 * `Singularity.T5Termination.algebraicTypeTermination_of_secondLevelExchange`: Proposition H8.5.
-* `Singularity.T5Termination.t5Hypotheses_of_secondLevelExchange` and `Singularity.T5Termination.henselianRationalSecondLevel_of_secondLevelExchange`: the main assembly with no hypothesis HR4.
+* `Singularity.T5Termination.t5Hypotheses_of_secondLevelExchange` and `Singularity.T5Termination.henselianRationalSecondLevel_of_secondLevelExchange`: the main assembly with no hypothesis HR4. The second one has the false hypothesis SLE, so it is vacuous.
 * `Singularity.T5Termination.exists_termination_of_isGeneratingGoodPair`: Proposition H8.4, part 2.
 * `Singularity.T5Termination.algebraicTypeTermination_iff_cellFour`: Proposition H8.4, part 3.
 
 ## What is not proved
 
-* The statement SLE, the statement HR4 on cell 4 (`AlgebraicTypeTerminationCellFour`) and Part T5-HR are not proved.
+* The statement SLE, the statement HR4 on cell 4 (`AlgebraicTypeTerminationCellFour`) and Part T5-HR are not proved. The first two are false at `τ = 1`: the field `F_ex` of the handbook, Theorem 9.71.8, is a counterexample.
 * Proposition H8.4, part 4, Corollary H8.7 and Proposition H8.18 of the note are not here. They use the property M of fields that the Lean data do not name (`F⁺`, the class (O2)) and Question 3.59.15 of the handbook.
 
 ## References
@@ -426,7 +426,9 @@ section Main
 
 variable {p : ℕ}
 
-/-- **Proposition H8.5** (SLE implies HR4). The statement SLE (`Singularity.T5Assembly.SecondLevelExchange`) gives the statement HR4 (`Singularity.T5Assembly.AlgebraicTypeTermination`). The hypothesis of HR4 over `N₁` is the hypothesis of SLE over `k(x, t₁)` (Proposition H8.4, part 1), and an exchange pair gives the conclusion of HR4 (`exists_termination_of_isExchangePair`). This is not a proof of HR4: the statement SLE is not proved. -/
+/-- **Proposition H8.5** (SLE implies HR4). The statement SLE (`Singularity.T5Assembly.SecondLevelExchange`) gives the statement HR4 (`Singularity.T5Assembly.AlgebraicTypeTermination`). The hypothesis of HR4 over `N₁` is the hypothesis of SLE over `k(x, t₁)` (Proposition H8.4, part 1), and an exchange pair gives the conclusion of HR4 (`exists_termination_of_isExchangePair`). This is not a proof of HR4: the statement SLE is not proved.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). -/
 theorem algebraicTypeTermination_of_secondLevelExchange (hE : SecondLevelExchange.{u} p) :
     AlgebraicTypeTermination.{u} p := by
   intro hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hd hlam ha
@@ -434,33 +436,30 @@ theorem algebraicTypeTermination_of_secondLevelExchange (hE : SecondLevelExchang
     ((isAlgebraicApproximationType_henselization_iff hW hk hV hd).1 ha)
   exact exists_termination_of_isExchangePair hW hV hpair
 
-/-- **The hypotheses of Target T5 with no hypothesis HR4.** The hypotheses of the descent are proved (`Singularity.T5Descent.t5DescentHypotheses_holds`), and HR4 follows from SLE (Proposition H8.5). So SLE, the approximate Frobenius grading, the purely inseparable step and the skeleton give `Singularity.T5Assembly.T5Hypotheses p`. -/
-theorem t5Hypotheses_of_secondLevelExchange (hE : SecondLevelExchange.{u} p)
-    (hG : ApproximateFrobeniusGrading.{u} p) (hI : PurelyInseparableSecondLevel.{u} p)
-    (hS : HenselianSkeleton.{u} p) : T5Hypotheses.{u} p :=
+/-- **The hypotheses of Target T5 with no hypothesis HR4.** The hypotheses of the descent are proved (`Singularity.T5Descent.t5DescentHypotheses_holds`). So the approximate Frobenius grading and the purely inseparable step give `Singularity.T5Assembly.T5Hypotheses p`.
+
+The theorem had the hypotheses SLE and the skeleton, for the fields `exchange`, `termination` and `skeleton` of `T5Hypotheses p`. These fields are removed, because SLE and HR4 are false (handbook Theorem 9.71.8). The name stays, because the handbook cites it. -/
+theorem t5Hypotheses_of_secondLevelExchange (hG : ApproximateFrobeniusGrading.{u} p)
+    (hI : PurelyInseparableSecondLevel.{u} p) : T5Hypotheses.{u} p :=
   { T5Descent.t5DescentHypotheses_holds p with
-    exchange := hE
     grading := hG
-    termination := algebraicTypeTermination_of_secondLevelExchange hE
-    inseparable := hI
-    skeleton := hS }
+    inseparable := hI }
 
 /-- **The open hypotheses of Target T5 with no hypothesis HR4.** The form of `t5Hypotheses_of_secondLevelExchange` for `Singularity.T5AssemblyDischarged.T5OpenHypotheses p`. -/
-theorem t5OpenHypotheses_of_secondLevelExchange (hE : SecondLevelExchange.{u} p)
-    (hG : ApproximateFrobeniusGrading.{u} p) (hI : PurelyInseparableSecondLevel.{u} p)
-    (hS : HenselianSkeleton.{u} p) : T5AssemblyDischarged.T5OpenHypotheses.{u} p :=
+theorem t5OpenHypotheses_of_secondLevelExchange (hG : ApproximateFrobeniusGrading.{u} p)
+    (hI : PurelyInseparableSecondLevel.{u} p) : T5AssemblyDischarged.T5OpenHypotheses.{u} p :=
   { T5Descent.t5DescentOpenHypotheses_holds p with
-    exchange := hE
     grading := hG
-    termination := algebraicTypeTermination_of_secondLevelExchange hE
-    inseparable := hI
-    skeleton := hS }
+    inseparable := hI }
 
-/-- **The statement T5-HR with no hypothesis HR4** (box A4 of the plan in a conditional form). The main assembly `Singularity.T5Assembly.henselianRationalSecondLevel_of_hypotheses` with the field `termination` from Proposition H8.5. SLE, the approximate Frobenius grading, the purely inseparable step and the skeleton give `HenselianRationalSecondLevel p`. This is not a proof of T5-HR: the hypotheses are not proved. -/
+/-- **The statement T5-HR with no hypothesis HR4** (box A4 of the plan in a conditional form). The main assembly `Singularity.T5Assembly.henselianRationalSecondLevel_of_hypotheses` with HR4 from Proposition H8.5. SLE, the approximate Frobenius grading, the purely inseparable step and the skeleton give `HenselianRationalSecondLevel p`. This is not a proof of T5-HR: the hypotheses are not proved.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The live form is `Singularity.T5FrobeniusGrading.henselianRationalSecondLevel_of_hypotheses`. -/
 theorem henselianRationalSecondLevel_of_secondLevelExchange (hE : SecondLevelExchange.{u} p)
     (hG : ApproximateFrobeniusGrading.{u} p) (hI : PurelyInseparableSecondLevel.{u} p)
     (hS : HenselianSkeleton.{u} p) : HenselianRationalSecondLevel.{u} p :=
-  henselianRationalSecondLevel_of_hypotheses (t5Hypotheses_of_secondLevelExchange hE hG hI hS)
+  henselianRationalSecondLevel_of_hypotheses (t5Hypotheses_of_secondLevelExchange hG hI)
+    (algebraicTypeTermination_of_secondLevelExchange hE) hS
 
 end Main
 
@@ -514,7 +513,7 @@ variable {p : ℕ}
 
 /-- **The statement HR4 on cell 4** (the statement (G) of Proposition H8.4, part 3). In the data of Part T5-R with `λ₁ < ∞`, with `t₂` of algebraic type over `k(x, t₁)`, and with no good pair that generates `F` (cell 4), there are `t₁', t₂' ∈ N₂` such that `N₂` is the henselization of `k(x, t₁', t₂')` and `t₂'` is dense or of transcendental type over the henselization of `k(x, t₁')`.
 
-This is a definition of a proposition, not an axiom. It is open. -/
+This is a definition of a proposition, not an axiom. It is false. It fails at `τ = 1`: the field `F_ex` of the handbook, Theorem 9.71.8 (Section 9.79 of the handbook, in preparation), is a counterexample. So each result that takes `AlgebraicTypeTerminationCellFour p` as a hypothesis is vacuous. The live forms are `Singularity.T5HenselDescent.AlgebraicTypeTerminationTauTwo` (the case `τ = 2`) and `Singularity.T5ClassO.AlgebraicTypeTerminationClassOTauOne` (the fields of the class (O) with `τ = 1`). -/
 def AlgebraicTypeTerminationCellFour (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]

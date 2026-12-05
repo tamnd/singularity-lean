@@ -160,7 +160,9 @@ theorem hasPropertyM_of_not_hasFiniteDistance (hp : p.Prime) {k F : Type u} [Fie
   T5Transcendental.hasPropertyM_of_not_hasFiniteDistance (exchangeOfLevels_holds p) hp hk hV hd
     hlam
 
-/-- **The case of algebraic type from Corollaries P' and P''** (box A3 of the plan of Target T5 in a conditional form). Corollaries P' and P'' and the second level exchange give `Singularity.PropertyMSecondLevelAlgebraic p`. This is not a proof of the case of algebraic type: the two hypotheses are not proved. -/
+/-- **The case of algebraic type from Corollaries P' and P''** (box A3 of the plan of Target T5 in a conditional form). Corollaries P' and P'' and the second level exchange give `Singularity.PropertyMSecondLevelAlgebraic p`. This is not a proof of the case of algebraic type: the two hypotheses are not proved.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). -/
 theorem propertyMSecondLevelAlgebraic_of_exchangeBase
     (hB : T5Assembly.ExchangeBasePropertyM.{u} p) (hE : T5Assembly.SecondLevelExchange.{u} p) :
     PropertyMSecondLevelAlgebraic.{u} p :=

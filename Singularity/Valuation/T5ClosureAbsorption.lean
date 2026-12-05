@@ -32,7 +32,7 @@ The proof does not use the completeness of a big field, and it does not use the 
 ## What is not proved
 
 * The completeness of `cl(B)` in a complete big field is not in this file. The field `Ω` of `Singularity.T5Exchange` need not be complete, and the proofs of Target T5 in Lean use only the closedness of `cl(B)` in `Ω`.
-* The statement "(EX) on the class (O) with `τ(F) = 1`" (`Singularity.T5Exchange.ExchangeOnClassO`), the termination (TERM) and "(O2) is empty" stay open.
+* The statement "(EX) on the class (O) with `τ(F) = 1`" (`Singularity.T5Exchange.ExchangeOnClassO`), the termination (TERM) on the fields of (O) with `τ(F) = 1` (`Singularity.T5ClassO.AlgebraicTypeTerminationClassOTauOne`) and "(O2) is empty" stay open. The full (TERM) is false at `τ = 1` (handbook Theorem 9.71.8).
 
 ## References
 
@@ -246,23 +246,25 @@ section Reduction
 
 variable {p : ℕ}
 
-/-- **Box G8, part 2** (`Singularity.T5Exchange.classOTauOneEmpty_of_exchangeOnClassO` without the hypothesis `ClosureAbsorption`). The exchange on the fields of (O) with `τ(F) = 1` and the termination (TERM) give that no field of (O) has `τ(F) = 1`. -/
+/-- **Box G8, part 2** (`Singularity.T5Exchange.classOTauOneEmpty_of_exchangeOnClassO` without the hypothesis `ClosureAbsorption`). The exchange on the fields of (O) with `τ(F) = 1` and the termination (TERM) on these fields give that no field of (O) has `τ(F) = 1`. -/
 theorem classOTauOneEmpty_of_exchangeOnClassO (hEX : ExchangeOnClassO.{u} p)
-    (hT : AlgebraicTypeTerminationCellFour.{u} p) : ClassOTauOneEmpty.{u} p :=
+    (hT : AlgebraicTypeTerminationClassOTauOne.{u} p) : ClassOTauOneEmpty.{u} p :=
   T5Exchange.classOTauOneEmpty_of_exchangeOnClassO hEX hT closureAbsorption
 
-/-- **The exchange is the goal on `τ(F) = 1`** (`Singularity.T5Exchange.exchangeOnClassO_iff_classOTauOneEmpty` without the hypothesis `ClosureAbsorption`). Under the termination (TERM), the exchange on the fields of (O) with `τ(F) = 1` holds if and only if no field of (O) has `τ(F) = 1`. -/
-theorem exchangeOnClassO_iff_classOTauOneEmpty (hT : AlgebraicTypeTerminationCellFour.{u} p) :
+/-- **The exchange is the goal on `τ(F) = 1`** (`Singularity.T5Exchange.exchangeOnClassO_iff_classOTauOneEmpty` without the hypothesis `ClosureAbsorption`). Under the termination (TERM) on the fields of (O) with `τ(F) = 1`, the exchange on these fields holds if and only if no field of (O) has `τ(F) = 1`. -/
+theorem exchangeOnClassO_iff_classOTauOneEmpty (hT : AlgebraicTypeTerminationClassOTauOne.{u} p) :
     ExchangeOnClassO.{u} p ↔ ClassOTauOneEmpty.{u} p :=
   T5Exchange.exchangeOnClassO_iff_classOTauOneEmpty hT closureAbsorption
 
-/-- **Part T5-R from the exchange** (`Singularity.T5Exchange.propertyMSecondLevel_of_exchangeOnClassO` without the hypothesis `ClosureAbsorption`). The exchange on the fields of (O) with `τ(F) = 1`, the termination (TERM) on cell 4 and "(O2) is empty" give Part T5-R. -/
+/-- **Part T5-R from the exchange** (`Singularity.T5Exchange.propertyMSecondLevel_of_exchangeOnClassO` without the hypothesis `ClosureAbsorption`). The exchange on the fields of (O) with `τ(F) = 1`, the termination (TERM) on these fields and "(O2) is empty" give Part T5-R. -/
 theorem propertyMSecondLevel_of_exchangeOnClassO (hEX : ExchangeOnClassO.{u} p)
-    (hT : AlgebraicTypeTerminationCellFour.{u} p) (h2 : ClassOTwoEmpty.{u} p) :
+    (hT : AlgebraicTypeTerminationClassOTauOne.{u} p) (h2 : ClassOTwoEmpty.{u} p) :
     PropertyMSecondLevel.{u} p :=
   T5Exchange.propertyMSecondLevel_of_exchangeOnClassO hEX hT closureAbsorption h2
 
-/-- **Part T5-R from the exchange, with the termination HR4** (`Singularity.T5Exchange.propertyMSecondLevel_of_exchangeOnClassO'` without the hypothesis `ClosureAbsorption`). -/
+/-- **Part T5-R from the exchange, with the termination HR4** (`Singularity.T5Exchange.propertyMSecondLevel_of_exchangeOnClassO'` without the hypothesis `ClosureAbsorption`).
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The live form is `propertyMSecondLevel_of_exchangeOnClassO`. -/
 theorem propertyMSecondLevel_of_exchangeOnClassO' (hEX : ExchangeOnClassO.{u} p)
     (hT : AlgebraicTypeTermination.{u} p) (h2 : ClassOTwoEmpty.{u} p) :
     PropertyMSecondLevel.{u} p :=

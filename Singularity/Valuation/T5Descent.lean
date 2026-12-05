@@ -15,18 +15,19 @@ This file is a step to Target T5 of the milestone S13 (issue #678). It puts toge
 * the separability of Step 2 of the proof of Lemma P4, that is Theorem P (`Singularity.T5PerturbSeparable.perturbationSeparable_holds`);
 * Corollaries P' and P'' (`Singularity.T5ExchangeBase.exchangeBasePropertyM_holds`).
 
-So the structures `Singularity.T5Transcendental.T5DescentRemainingHypotheses p`, `Singularity.T5AssemblyDischarged.T5DescentOpenHypotheses p` and `Singularity.T5Assembly.T5DescentHypotheses p` hold for each `p`. The case of algebraic type of Part T5-R (box A3) and Part T5-R (box A1) then follow from the second level exchange alone.
+So the structures `Singularity.T5Transcendental.T5DescentRemainingHypotheses p`, `Singularity.T5AssemblyDischarged.T5DescentOpenHypotheses p` and `Singularity.T5Assembly.T5DescentHypotheses p` hold for each `p`. The case of algebraic type of Part T5-R (box A3) and Part T5-R (box A1) then follow from the second level exchange alone. The second level exchange is false at `τ = 1` (handbook Theorem 9.71.8), so this reduction is vacuous.
 
 ## Main results
 
 * `Singularity.T5Descent.t5DescentHypotheses_holds`: the hypotheses of the descent hold for each `p`.
 * `Singularity.T5Descent.propertyMSecondLevelAlgebraic_of_secondLevelExchange`: the second level exchange gives the case of algebraic type.
 * `Singularity.T5Descent.propertyMSecondLevel_of_secondLevelExchange`: the second level exchange gives Part T5-R.
+* The second level exchange is false at `τ = 1` (handbook Theorem 9.71.8), so the two theorems above are vacuous. The live form of the case of algebraic type is `Singularity.T5CellThree.propertyMSecondLevelAlgebraic_of_weakSecondLevelExchange`.
 * `Singularity.T5Descent.hasPropertyM_of_oneStepCase`: the weak form of the second level exchange gives M(`F`) in the class where the first exchange stops (box G7).
 
 ## What is not proved
 
-* The second level exchange (`Singularity.T5Assembly.SecondLevelExchange`, box G8) is not proved. So the case of algebraic type and Part T5-R are not proved here.
+* The second level exchange (`Singularity.T5Assembly.SecondLevelExchange`, box G8) is not proved. It is false at `τ = 1` (handbook Theorem 9.71.8). So the case of algebraic type and Part T5-R are not proved here.
 * Part T5-HR of Target T5 is not proved here.
 
 ## References
@@ -56,12 +57,16 @@ theorem t5DescentHypotheses_holds (p : ℕ) : T5Assembly.T5DescentHypotheses.{u}
 
 variable {p : ℕ}
 
-/-- **The case of algebraic type from the second level exchange** (box A3 of the plan in a conditional form). The only hypothesis is the statement SLE. This is not a proof of the case of algebraic type: the statement SLE is not proved. -/
+/-- **The case of algebraic type from the second level exchange** (box A3 of the plan in a conditional form). The only hypothesis is the statement SLE. This is not a proof of the case of algebraic type: the statement SLE is not proved.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The live form is `Singularity.T5CellThree.propertyMSecondLevelAlgebraic_of_weakSecondLevelExchange`. -/
 theorem propertyMSecondLevelAlgebraic_of_secondLevelExchange
     (hE : T5Assembly.SecondLevelExchange.{u} p) : PropertyMSecondLevelAlgebraic.{u} p :=
   T5Assembly.propertyMSecondLevelAlgebraic_of_hypotheses (t5DescentHypotheses_holds p) hE
 
-/-- **Part T5-R from the second level exchange** (box A1 of the plan in a conditional form). The case of transcendental type is proved (`Singularity.T5Transcendental.propertyMSecondLevelTranscendental_holds`), so the statement SLE alone gives `Singularity.PropertyMSecondLevel p`. This is not a proof of Part T5-R: the statement SLE is not proved. -/
+/-- **Part T5-R from the second level exchange** (box A1 of the plan in a conditional form). The case of transcendental type is proved (`Singularity.T5Transcendental.propertyMSecondLevelTranscendental_holds`), so the statement SLE alone gives `Singularity.PropertyMSecondLevel p`. This is not a proof of Part T5-R: the statement SLE is not proved.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The live form is `Singularity.T5FrobeniusGrading.propertyMSecondLevel_of_hypotheses`. -/
 theorem propertyMSecondLevel_of_secondLevelExchange
     (hE : T5Assembly.SecondLevelExchange.{u} p) : PropertyMSecondLevel.{u} p :=
   propertyMSecondLevel_of_cases (propertyMSecondLevelAlgebraic_of_secondLevelExchange hE)

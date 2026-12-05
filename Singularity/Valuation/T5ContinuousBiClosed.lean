@@ -144,7 +144,7 @@ variable {p : ℕ}
 
 /-- (TERM)`_{(O),τ=1}` gives (TERM) on (O1-bi, cont). A field of (O1-bi, cont) is a field of (O) with bi-closed data, so `τ(F) = 1`. -/
 theorem algebraicTypeTerminationClassOOneBiCont_of_classOTauOne
-    (h : AlgebraicTypeTerminationClassOTauOne.{u} p) :
+    (h : T5KindsTwoToFour.AlgebraicTypeTerminationClassOTauOne.{u} p) :
     AlgebraicTypeTerminationClassOOneBiCont.{u} p :=
   fun hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hO =>
     h hp k F Ω V W hW hk hV m x t₁ t₂ hO.1.1 hO.1.2.hasTauOne
@@ -276,7 +276,8 @@ theorem classONTwoCont_of_continuousTemkinBiClosed
 
 /-- **Theorem 9.73.11, part 5** (Volume 9 of the handbook, without the claims under FIN). (CT`_h`) and (TERM)`_{(O),τ=1}` give that (O) has no field with `τ = 1` and full `p`-degree. -/
 theorem classOTauOneFullEmpty_of_continuousTemkinHenselian
-    (hT : AlgebraicTypeTerminationClassOTauOne.{u} p) (h : ContinuousTemkinHenselian.{u} p) :
+    (hT : T5KindsTwoToFour.AlgebraicTypeTerminationClassOTauOne.{u} p)
+    (h : ContinuousTemkinHenselian.{u} p) :
     ClassOTauOneFullEmpty.{u} p :=
   fun hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hO hτ => by
     by_contra hc
@@ -285,7 +286,8 @@ theorem classOTauOneFullEmpty_of_continuousTemkinHenselian
     exact hnb (h hp k F Ω V W hW hk hV m x t₁ t₂ hO hτ hc a b hP)
 
 /-- **Theorem 9.73.11, part 6** (Volume 9 of the handbook, without the claims under FIN). Under (TERM)`_{(O),τ=1}`, (CT`_h`) holds if and only if (O) has no field with `τ = 1` and full `p`-degree. -/
-theorem continuousTemkinHenselian_iff (hT : AlgebraicTypeTerminationClassOTauOne.{u} p) :
+theorem continuousTemkinHenselian_iff
+    (hT : T5KindsTwoToFour.AlgebraicTypeTerminationClassOTauOne.{u} p) :
     ContinuousTemkinHenselian.{u} p ↔ ClassOTauOneFullEmpty.{u} p :=
   ⟨classOTauOneFullEmpty_of_continuousTemkinHenselian hT,
     fun h hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hO hτ hc _ _ _ =>

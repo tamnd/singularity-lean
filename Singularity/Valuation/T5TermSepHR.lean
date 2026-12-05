@@ -44,7 +44,7 @@ The proof is the proof of Theorem 9.51.5, part 2, of the handbook. The Lean data
 
 ## What is not proved
 
-* (SEP) and (TERM) are not proved. (TERM) is open on cell 4 (`Singularity.T5Termination.AlgebraicTypeTerminationCellFour`).
+* (SEP) and (TERM) are not proved. (TERM) on cell 4 (`Singularity.T5Termination.AlgebraicTypeTerminationCellFour`) is false at `τ = 1` (handbook Theorem 9.71.8), so the theorems with the hypothesis (TERM) are vacuous. The route of Theorem 9.51.5 uses (TERM) on new data `(x, s₁, s₂)` that need not lie in the class (O), so the live form `Singularity.T5ClassO.AlgebraicTypeTerminationClassOTauOne` does not replace it.
 * `SeparableChangeOfBase` (Proposition 9.24.31) is not proved here. Its proof uses a `p`-basis `(x, s₁, s₂)` of a finitely generated field `F₂` with `L = h(F₂)` (Lemmas 3.55.4 and 3.55.5 of the handbook).
 * `NotBothDistancesInfinite` (Lemma 9.51.4, part 3) is not proved. It needs the invariant `τ` (Definition 9.8.1), the closures `cl(S)` in the completion of `Ω` (Lemma 9.8.2) and Proposition 9.8.6. None of these is in Lean.
 * `ClosureCoordinate` (Theorem 9.51.2, part 2) is not proved. It needs Section 9.10 of the handbook.
@@ -464,7 +464,9 @@ theorem data_fieldIn (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algeb
 
 /-- **Cases A, B1 and B2 of the proof of Theorem 9.51.5** (handbook, Volume 9, Section 9.51). Let `(x, t₁, t₂)` be the data of T5-R, and let `L` be immediate over `k(x)`. Let `s₁, s₂ ∈ L`, let `Ω` be algebraic over `k[x, s₁, s₂]`, and let `L` be finite, separable and immediate over `N₂' = h(k(x, s₁, s₂))`. Then `L = h(k(x, t₁', t₂'))` with `t₁', t₂' ∈ L`.
 
-If both distances of `(x, s₁, s₂)` are finite and the type of `s₂` over `N₁'` is algebraic, then (TERM) gives a henselian good pair `(s₁', s₂')` of `N₂'`. The triple `(x, s₁', s₂')` are data of Target T5 with `h(k(x, s₁', s₂')) = N₂'` (Lemma 9.6.5, part 1), and `s₂'` is good over `h(k(x, s₁'))`. In all other cases `exists_of_isGood` applies to `(x, s₁, s₂)`. -/
+If both distances of `(x, s₁, s₂)` are finite and the type of `s₂` over `N₁'` is algebraic, then (TERM) gives a henselian good pair `(s₁', s₂')` of `N₂'`. The triple `(x, s₁', s₂')` are data of Target T5 with `h(k(x, s₁', s₂')) = N₂'` (Lemma 9.6.5, part 1), and `s₂'` is good over `h(k(x, s₁'))`. In all other cases `exists_of_isGood` applies to `(x, s₁, s₂)`.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The hypothesis `AlgebraicTypeTermination p` fails at `τ = 1`. -/
 theorem exists_of_fieldIn (hp : p.Prime) (hCC : ClosureCoordinate.{u} p)
     (hT : AlgebraicTypeTermination.{u} p) (hS : SeparableCellTwo.{u} p)
     (hNB : NotBothDistancesInfinite.{u} p) (hW : W.comap (algebraMap F Ω) = V)
@@ -556,7 +558,9 @@ variable {p : ℕ}
 
 /-- **Theorem 9.51.5, part 3, of the handbook** (Volume 9, Section 9.51: (TERM) and (SEP) give (HR-R) for every `τ`). The named statements `SeparableChangeOfBase` (Proposition 9.24.31), `NotBothDistancesInfinite` (Lemma 9.51.4, part 3) and `ClosureCoordinate` (Theorem 9.51.2, part 2), with (TERM) and (SEP), give (HR-R) for all data of T5-R.
 
-Let `L` be a finite immediate extension of `N₂`. The change of base gives `s₁, s₂ ∈ L` with `L` finite and separable over `N₂' = h(k(x, s₁, s₂))`. The elements `t₁, t₂` are in `L`, so they are algebraic over `N₂'` and over `k(x, s₁, s₂)`. So `Ω` is algebraic over `k(x, s₁, s₂)`. The field `L` is immediate over `k(x)`, so it is immediate over `N₂'`. Then `exists_of_fieldIn` gives the claim. -/
+Let `L` be a finite immediate extension of `N₂`. The change of base gives `s₁, s₂ ∈ L` with `L` finite and separable over `N₂' = h(k(x, s₁, s₂))`. The elements `t₁, t₂` are in `L`, so they are algebraic over `N₂'` and over `k(x, s₁, s₂)`. So `Ω` is algebraic over `k(x, s₁, s₂)`. The field `L` is immediate over `k(x)`, so it is immediate over `N₂'`. Then `exists_of_fieldIn` gives the claim.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The hypothesis `AlgebraicTypeTermination p` fails at `τ = 1`. -/
 theorem henselianRationalSecondLevel_of_termination_of_separable
     (hCB : SeparableChangeOfBase.{u} p) (hNB : NotBothDistancesInfinite.{u} p)
     (hCC : ClosureCoordinate.{u} p) (hT : AlgebraicTypeTermination.{u} p)
@@ -587,7 +591,9 @@ theorem henselianRationalSecondLevel_of_termination_of_separable
   exact exists_of_fieldIn hp hCC hT hS hNB hW hk hV hd hLimm hs₁ hs₂ halg
     ⟨hle', hfin', hsep', himm'⟩
 
-/-- **(PURE) is not needed** (Theorem 9.51.5, part 3, of the handbook). The same named statements, with (TERM) and (SEP), give (PURE), the case of (HR-R) where `L/N₂` is purely inseparable. -/
+/-- **(PURE) is not needed** (Theorem 9.51.5, part 3, of the handbook). The same named statements, with (TERM) and (SEP), give (PURE), the case of (HR-R) where `L/N₂` is purely inseparable.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The hypothesis `AlgebraicTypeTermination p` fails at `τ = 1`. -/
 theorem purelyInseparableSecondLevel_of_termination_of_separable
     (hCB : SeparableChangeOfBase.{u} p) (hNB : NotBothDistancesInfinite.{u} p)
     (hCC : ClosureCoordinate.{u} p) (hT : AlgebraicTypeTermination.{u} p)
@@ -596,7 +602,9 @@ theorem purelyInseparableSecondLevel_of_termination_of_separable
   exact henselianRationalSecondLevel_of_termination_of_separable hCB hNB hCC hT hS hp k F Ω V W
     hW hk hV m x t₁ t₂ hd L hle hfin himm
 
-/-- **The skeleton of T5-HR from (SEP)** (Theorem 9.51.5 of the handbook). The named statements `SeparableChangeOfBase`, `NotBothDistancesInfinite` and `ClosureCoordinate`, with (SEP), give the statement `Singularity.T5Assembly.HenselianSkeleton p`. The proof uses only the hypothesis (TERM) of the skeleton. It does not use the grading or (PURE). -/
+/-- **The skeleton of T5-HR from (SEP)** (Theorem 9.51.5 of the handbook). The named statements `SeparableChangeOfBase`, `NotBothDistancesInfinite` and `ClosureCoordinate`, with (SEP), give the statement `Singularity.T5Assembly.HenselianSkeleton p`. The proof uses only the hypothesis (TERM) of the skeleton. It does not use the grading or (PURE).
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The hypothesis `AlgebraicTypeTermination p` of the skeleton fails at `τ = 1`, so `HenselianSkeleton p` is true with no content, and this theorem gives nothing toward T5-HR. -/
 theorem henselianSkeleton_of_separable (hCB : SeparableChangeOfBase.{u} p)
     (hNB : NotBothDistancesInfinite.{u} p) (hCC : ClosureCoordinate.{u} p)
     (hS : SeparableCellTwo.{u} p) : HenselianSkeleton.{u} p := fun _ hT _ =>

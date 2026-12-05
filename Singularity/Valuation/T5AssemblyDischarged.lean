@@ -23,7 +23,7 @@ Theorem 3.47.2 (`Singularity.T4Assembly.RationalFieldM`) is not proved on the ma
 ## Main definitions
 
 * `T5DescentOpenHypotheses`: Theorem 3.47.2, the exchange of the levels, `T5Perturb.PerturbationSeparable` and Corollaries P' and P''.
-* `T5OpenHypotheses`: the hypotheses of `T5DescentOpenHypotheses`, the second level exchange and the hypotheses of T5-HR.
+* `T5OpenHypotheses`: the hypotheses of `T5DescentOpenHypotheses`, the approximate Frobenius grading and the purely inseparable step. It has no false statement: the false statements `Singularity.T5Assembly.SecondLevelExchange` and `Singularity.T5Assembly.AlgebraicTypeTermination` (handbook Theorem 9.71.8) are explicit hypotheses of the vacuous theorems. The bundle with the live forms is `Singularity.T5FrobeniusGrading.T5OpenHypotheses`.
 
 ## Main results
 
@@ -32,7 +32,7 @@ Theorem 3.47.2 (`Singularity.T4Assembly.RationalFieldM`) is not proved on the ma
 * `T5DescentOpenHypotheses.toT5DescentHypotheses` and `T5OpenHypotheses.toT5Hypotheses`: the reduced hypotheses give the hypotheses of `T5Assembly`.
 * `hasPropertyM_of_not_hasFiniteDistance`: the case `λ₁ = ∞` from the exchange of the levels and Theorem 3.47.2 only.
 * `propertyMSecondLevelTranscendental_of_rationalFieldM`: Theorem 3.47.2 gives `Singularity.PropertyMSecondLevelTranscendental p`.
-* `propertyMSecondLevelAlgebraic_of_hypotheses`, `propertyMSecondLevel_of_hypotheses`, `henselianRationalSecondLevel_of_hypotheses` and `hasPropertyM_of_oneStepCase`: the main theorems of `T5Assembly` from the reduced hypotheses.
+* `propertyMSecondLevelAlgebraic_of_hypotheses`, `propertyMSecondLevel_of_hypotheses`, `henselianRationalSecondLevel_of_hypotheses` and `hasPropertyM_of_oneStepCase`: the main theorems of `T5Assembly` from the reduced hypotheses. The first three take a false statement as a hypothesis, so they are vacuous.
 
 ## What is not proved
 
@@ -148,18 +148,14 @@ structure T5DescentOpenHypotheses (p : ℕ) : Prop where
   /-- Corollaries P' and P''. -/
   exchangeBase : T5Assembly.ExchangeBasePropertyM.{u} p
 
-/-- **The open hypotheses of Target T5.** The open hypotheses of the descent, the second level exchange, and the hypotheses of T5-HR. -/
+/-- **The open hypotheses of Target T5 at this level.** The open hypotheses of the descent, the approximate Frobenius grading (HR3c) and the purely inseparable step (HR5).
+
+The structure had the fields `SecondLevelExchange p`, `AlgebraicTypeTermination p` and `HenselianSkeleton p`. The first two are false (handbook Theorem 9.71.8), and the third is true with no content, so the structure has them no more. Their live forms come later in the import order. The bundle with the live forms is `Singularity.T5FrobeniusGrading.T5OpenHypotheses`. -/
 structure T5OpenHypotheses (p : ℕ) : Prop extends T5DescentOpenHypotheses.{u} p where
-  /-- The statement SLE. -/
-  exchange : T5Assembly.SecondLevelExchange.{u} p
   /-- HR3c. -/
   grading : T5Assembly.ApproximateFrobeniusGrading.{u} p
-  /-- HR4. -/
-  termination : T5Assembly.AlgebraicTypeTermination.{u} p
   /-- HR5. -/
   inseparable : T5Assembly.PurelyInseparableSecondLevel.{u} p
-  /-- The skeleton of T5-HR. -/
-  skeleton : T5Assembly.HenselianSkeleton.{u} p
 
 variable {p : ℕ}
 
@@ -181,11 +177,8 @@ theorem T5DescentOpenHypotheses.toT5DescentHypotheses (h : T5DescentOpenHypothes
 theorem T5OpenHypotheses.toT5Hypotheses (h : T5OpenHypotheses.{u} p) :
     T5Assembly.T5Hypotheses.{u} p where
   toT5DescentHypotheses := h.toT5DescentOpenHypotheses.toT5DescentHypotheses
-  exchange := h.exchange
   grading := h.grading
-  termination := h.termination
   inseparable := h.inseparable
-  skeleton := h.skeleton
 
 end Hypotheses
 
@@ -222,15 +215,19 @@ theorem hasPropertyM_of_isExchangePair (h : T5DescentOpenHypotheses.{u} p) (hp :
     (hpair : T5Assembly.IsExchangePair k W x u v) : HasPropertyM k V :=
   T5Assembly.hasPropertyM_of_isExchangePair h.toT5DescentHypotheses hp hW hk hV hd hlam hpair
 
-/-- **The case of algebraic type** (box A3 of the plan in a conditional form). The open hypotheses of the descent and the second level exchange give `Singularity.PropertyMSecondLevelAlgebraic p`. This is not a proof of the case of algebraic type: the hypotheses are not proved. -/
+/-- **The case of algebraic type** (box A3 of the plan in a conditional form). The open hypotheses of the descent and the second level exchange give `Singularity.PropertyMSecondLevelAlgebraic p`. This is not a proof of the case of algebraic type: the hypotheses are not proved.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The hypothesis `SecondLevelExchange p` fails at `τ = 1`. The live form is `Singularity.T5CellThree.propertyMSecondLevelAlgebraic_of_weakSecondLevelExchange`. -/
 theorem propertyMSecondLevelAlgebraic_of_hypotheses (h : T5DescentOpenHypotheses.{u} p)
     (hE : T5Assembly.SecondLevelExchange.{u} p) : PropertyMSecondLevelAlgebraic.{u} p :=
   T5Assembly.propertyMSecondLevelAlgebraic_of_hypotheses h.toT5DescentHypotheses hE
 
-/-- **The statement of Part T5-R from the open hypotheses** (box A1 of the plan). The hypotheses `T5OpenHypotheses p` give `Singularity.PropertyMSecondLevel p`. This is not a proof of Part T5-R: the hypotheses are not proved. -/
-theorem propertyMSecondLevel_of_hypotheses (h : T5OpenHypotheses.{u} p) :
-    PropertyMSecondLevel.{u} p :=
-  T5Assembly.propertyMSecondLevel_of_hypotheses h.toT5Hypotheses
+/-- **The statement of Part T5-R from the open hypotheses** (box A1 of the plan). The hypotheses `T5OpenHypotheses p` and the second level exchange give `Singularity.PropertyMSecondLevel p`. This is not a proof of Part T5-R: the hypotheses are not proved.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The hypothesis `SecondLevelExchange p` fails at `τ = 1`. The live form is `Singularity.T5FrobeniusGrading.propertyMSecondLevel_of_hypotheses`. -/
+theorem propertyMSecondLevel_of_hypotheses (h : T5OpenHypotheses.{u} p)
+    (hE : T5Assembly.SecondLevelExchange.{u} p) : PropertyMSecondLevel.{u} p :=
+  T5Assembly.propertyMSecondLevel_of_hypotheses h.toT5Hypotheses hE
 
 /-- **The class where the first exchange stops** (box G7 of the plan in a conditional form). The same as `Singularity.T5Assembly.hasPropertyM_of_oneStepCase`, from the open hypotheses of the descent. This is not a proof of box G7: the hypotheses are not proved. -/
 theorem hasPropertyM_of_oneStepCase (h : T5DescentOpenHypotheses.{u} p)
@@ -244,10 +241,13 @@ theorem hasPropertyM_of_oneStepCase (h : T5DescentOpenHypotheses.{u} p)
     (hη : T5Assembly.IsOneStepCase k W x t₁ t₂ η) : HasPropertyM k V :=
   T5Assembly.hasPropertyM_of_oneStepCase h.toT5DescentHypotheses hO hp hW hk hV hd ha hη
 
-/-- **The statement T5-HR from the open hypotheses** (box A4 of the plan). The hypotheses `T5OpenHypotheses p` give `Singularity.T5Assembly.HenselianRationalSecondLevel p`. This is not a proof of T5-HR: the hypotheses are not proved. -/
-theorem henselianRationalSecondLevel_of_hypotheses (h : T5OpenHypotheses.{u} p) :
+/-- **The statement T5-HR from the open hypotheses** (box A4 of the plan). The hypotheses `T5OpenHypotheses p`, the termination of the algebraic type and the skeleton give `Singularity.T5Assembly.HenselianRationalSecondLevel p`. This is not a proof of T5-HR: the hypotheses are not proved.
+
+vacuous: the hypothesis is false (handbook Theorem 9.71.8). The hypothesis `AlgebraicTypeTermination p` fails at `τ = 1`. The live form is `Singularity.T5FrobeniusGrading.henselianRationalSecondLevel_of_hypotheses`. -/
+theorem henselianRationalSecondLevel_of_hypotheses (h : T5OpenHypotheses.{u} p)
+    (hT : T5Assembly.AlgebraicTypeTermination.{u} p) (hS : T5Assembly.HenselianSkeleton.{u} p) :
     T5Assembly.HenselianRationalSecondLevel.{u} p :=
-  T5Assembly.henselianRationalSecondLevel_of_hypotheses h.toT5Hypotheses
+  T5Assembly.henselianRationalSecondLevel_of_hypotheses h.toT5Hypotheses hT hS
 
 end Main
 
