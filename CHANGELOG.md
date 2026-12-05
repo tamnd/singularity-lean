@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.9.19 - 2026-12-05
+
 ### Added
 
 - Prove Theorem 7.4.41, part 1, of Volume 9 of the handbook (the tame descent of a topological generator), for box K2 of Target T3 (milestone S11, issue #673), in `Singularity/Valuation/T3TameDescent.lean`. `Singularity.T3TameDescent.tameGeneratorDescent_of_isSplitOver` works in the setting `T3TameBaseChange.TameBaseChange` of Lemma 7.4.39, with `Ml` one-dimensional of type 4 and split over `l`. It gives a character `χ` and `ϖ ∈ l` with `σ(ϖ) = χ(σ) ϖ` such that the component `Y_χ` is a split coordinate at the distance of `Y`, `T = ϖ⁻¹ Y_χ` lies in `M`, `M` is the closure of `κ(T)`, and `T` is split over `l` at the distance `v(ϖ)⁻¹ D`. The proof that `M` is the closure of `κ(T)` averages over `G` in place of the count of degrees of the handbook. `tameGeneratorDescent_of_perfect` gives the same under the hypotheses of Lemma 7.4.38, with `T3SplitCriterion.isSplitOver_iff`, which rests on [Tem13, Proposition 3.1.7]. Parts 1 and 2 of Lemma 7.4.39 and the fact that `G` is abelian stay as hypotheses. The claim `dist(T, κ) = dist(T, κ^a)` and part 2 of the theorem are not in Lean.
