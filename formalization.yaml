@@ -14330,6 +14330,46 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.53 of the handbook. Under the hypotheses of IsExchange.isGLB_one, D = dist(e_1, K_0) = 0.'
+    - name: Singularity.T5ExchangeOneStep.IsExchangeStep.natDegree_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.57 of the handbook. The polynomial g = P(X) - y of an exchange step and the polynomial P have the same degree d.'
+    - name: Singularity.T5ExchangeOneStep.IsExchangeStep.valuation_sub_aeval_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Proposition 9.5.57, part 1, of the handbook. For each c in K_0, v(y - P(c)) = v(t - c) ^ d, where d is the degree of P. In additive notation, nu(u - P(c)) = d nu(v - c) for a step on side 1. This is Proposition 3.59.4, part 4, for c in the henselization of the base.'
+    - name: Singularity.T5ExchangeOneStep.false_of_valuation_sub_eq_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.58, Step 3, of the handbook, by Kaplansky (Lemma 3.58.4, part 1). Let theta be a limit of a pCs cs of transcendental type, let R(theta) = u, let v(R(cs n) - u) = L v(theta - cs n) ^ d with d at least 2, and let u and theta have the same distances to the elements cs n. Then we have a contradiction.'
+    - name: Singularity.T5ExchangeOneStep.IsExchangeStep.false_of_affine
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.58 of the handbook. Let u and v have the same distances to K_0, and let v be a limit of a pCs in K_0 of transcendental type. Then no exchange step has the base generator a u + b and the element a'' v + b'' with a and a'' nonzero in K_0 and b, b'' in K_0. The transcendental approximation type of v is a hypothesis.'
+    - name: Singularity.T5ExchangeOneStep.IsStep.false_of_affine
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.58 of the handbook. Under the hypotheses of IsExchangeStep.false_of_affine, no exchange step on side 1 and no exchange step on side 2 starts at the pointed state (a u + b, a'' v + b'').'
+    - name: Singularity.T5ExchangeOneStep.IsStep.false_of_valuation_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.58, last claim, of the handbook. If u and v have the same distances to K_0 and v is a limit of a pCs in K_0 of transcendental type, then no exchange step starts at (u, v).'
+    - name: Singularity.T5ExchangeOneStep.IsStep.not_isStep_affine
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.59, part 2, of the handbook, for two steps. If the element of a step is a limit of a pCs in K_0 of transcendental type, then no exchange step starts at an affine image (a u_1 + b, a'' v_1 + b'') of the end (u_1, v_1) of the step.'
+    - name: Singularity.T5ExchangeOneStep.IsExchange.not_isStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.59, part 1, of the handbook. If the element e_1 of the first step of an exchange is a limit of a pCs in K_0 of transcendental type, then no exchange step on any side starts at the pointed state where the first step ends.'
+    - name: Singularity.T5ExchangeOneStep.IsExchange.le_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.59, part 1, of the handbook. If the element e_1 of the first step of an exchange is a limit of a pCs in K_0 of transcendental type, then the exchange has at most one step: r is at most 1.'
+    - name: Singularity.T5ExchangeOneStep.IsExchange.stops
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.59, part 1, of the handbook. Under the hypothesis of IsExchange.le_one, an exchange with one step stops.'
     - name: Singularity.IsIndependentModP
       kind: definition
       status: proved
