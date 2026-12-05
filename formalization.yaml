@@ -32561,3 +32561,15 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box U9 of the plan for the theorem of Auslander and Buchsbaum, and step B3 of the projective bridge (Volume 9, Lemma 12.7.6). Lemma 12.7.6 for a regular model, with no named hypothesis.'
+    - name: Singularity.T8RegularLocalUFD.weakPrincipalizationProjBridge
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box U9 of the plan for the theorem of Auslander and Buchsbaum, and step B7 of the projective bridge (Volume 9, Theorem 12.7.13, Step 5). The projective bridge WeakPrincipalizationProjBridge k K for a function field of dimension 4, with no named hypothesis.'
+    - name: Singularity.T8RegularLocalUFD.weakPrincipalizationProjBridgeFour
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, box U9 of the plan for the theorem of Auslander and Buchsbaum, and step B7 of the projective bridge. The projective bridge WeakPrincipalizationProjBridgeFour p over each field of characteristic p, with no named hypothesis.'
+    - name: Singularity.T8RegularLocalUFD.patchFour_of_kernelOneTwo_allFields
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. The kernels K1 and K2 over each field of characteristic p give PatchFour p. The projective bridge and RegularLocalUFD are not hypotheses.'
