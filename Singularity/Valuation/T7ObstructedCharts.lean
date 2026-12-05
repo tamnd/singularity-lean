@@ -45,6 +45,8 @@ The generator. If `e = p e₂`, then `x' ^ e = (x' ^ {e₂}) ^ p`, and the const
 
 open IsLocalRing
 
+open scoped Matrix
+
 universe u
 
 namespace Singularity
@@ -85,11 +87,11 @@ theorem memPthAdjoin_div_pow_sub_pow {p : ℕ} [ExpChar K p] (hp : 0 < p) {a g :
     intro i _
     rw [sub_pow_expChar, div_pow]
     split_ifs with hi
-    · rw [hi, pow_zero, mul_one, mul_one, sub_mul, one_mul.symm, mul_one, div_mul_eq_mul_div]
-      simp
+    · rw [hi, pow_zero, mul_one, mul_one]
     · rw [zero_pow hp.ne', sub_zero, sub_zero, div_mul_eq_mul_div]
   rw [Finset.sum_congr rfl h1, Finset.sum_sub_distrib, Finset.sum_ite_eq' (Finset.range p) 0,
-    if_pos h0, Finset.sum_div]
+    Finset.sum_div]
+  simp only [h0, ↓reduceIte]
 
 /-- If `g` is not a `p`-th power, then `g / M ^ p - κ ^ p` is not a `p`-th power. -/
 theorem not_pow_div_pow_sub_pow {p : ℕ} [ExpChar K p] {g M : K} (hM : M ≠ 0)
@@ -380,19 +382,22 @@ theorem exists_chart_of_isFullMonomial {p : ℕ} {k K : Type u} [Field k] [IsAlg
     rw [hζs]
     exact laurentMonomial_ne_zero hηK0 _
   set e := cf c with he_def
-  have hval1 : V.valuation (laurentMonomial ηK (c - e ᵥ* W)) = 1 := by
+  have hvm : laurentMonomial ηK (e ᵥ* Matrix.of W) =
+      laurentMonomial (fun q => laurentMonomial ηK (W q)) e :=
+    laurentMonomial_vecMul' hηK0 e (Matrix.of W)
+  have hval1 : V.valuation (laurentMonomial ηK (c - e ᵥ* Matrix.of W)) = 1 := by
     have hL0 : laurentMonomial (fun q => laurentMonomial ηK (W q)) (cf c) ≠ 0 :=
       laurentMonomial_ne_zero (fun q => laurentMonomial_ne_zero hηK0 _) _
-    rw [laurentMonomial_sub hηK0, laurentMonomial_vecMul' hηK0, hdec c, map_div₀, map_mul,
+    rw [laurentMonomial_sub hηK0, hvm, hdec c, map_div₀, map_mul,
       map_zpow₀, hρv, one_zpow, mul_one, div_self ((Valuation.ne_zero_iff _).2 hL0)]
   obtain ⟨θ, hθ⟩ := hker _ hval1
-  have hceq : c = e ᵥ* W + θ • ρ := by
+  have hceq : c = e ᵥ* Matrix.of W + θ • ρ := by
     rw [← hθ, add_sub_cancel]
   have hfac : laurentMonomial ηK c =
       laurentMonomial (fun q => ((ζ (some q) : A') : K)) e * s ^ θ := by
     rw [hζfun]
     conv_lhs => rw [hceq]
-    rw [laurentMonomial_add hηK0, laurentMonomial_vecMul' hηK0, laurentMonomial_zsmul]
+    rw [laurentMonomial_add hηK0, hvm, laurentMonomial_zsmul]
   have hxe0 : laurentMonomial (fun q => ((ζ (some q) : A') : K)) e ≠ 0 :=
     laurentMonomial_ne_zero hx'0 _
   refine ⟨A', fun q => ζ (some q), ζ none, hgood, hAA', s, c0, e, θ, hc0, hζn, ?_, ?_, ?_⟩
@@ -466,8 +471,8 @@ theorem exists_chart_of_isFullMonomial {p : ℕ} {k K : Type u} [Field k] [IsAlg
         rw [Finset.coe_insert] at hy
         rcases hy with rfl | hy
         · have h1 : ζ none = (hv.unit⁻¹ : A'ˣ) * (G1 - X) := by
-            rw [hG1eq, add_sub_cancel_left, ← mul_assoc, ← IsUnit.unit_spec hv, Units.inv_mul,
-              one_mul]
+            rw [hG1eq, add_sub_cancel_left]
+            exact (Units.inv_mul_cancel_left hv.unit _).symm
           rw [h1]
           exact Ideal.mul_mem_left _ _ (sub_mem (Ideal.subset_span (Finset.mem_coe.mpr
             (Finset.mem_insert_self _ _))) (hJD1 hXJ))
@@ -544,7 +549,7 @@ theorem isUnobstructedStep_of_isFullMonomial {p : ℕ} [hp : Fact p.Prime] {k K 
 
 open scoped Classical in
 /-- The parameters `(x, t)` of a good ring, as one family indexed by `Option (Fin m)`, with `t` at `none`, give a state with free values at `some i`. -/
-theorem IsGoodRing.isState_elim {k K : Type*} [Field k] [Field K] [Algebra k K]
+theorem isState_elim_of_isGoodRing {k K : Type*} [Field k] [Field K] [Algebra k K]
     {V : ValuationSubring K} {A : Subalgebra k K} {m : ℕ} {x : Fin m → A} {t : A}
     (hA : IsGoodRing V A x t) :
     IsState V A (Finset.univ.image fun o : Option (Fin m) => o.elim t x) ∧
@@ -552,8 +557,10 @@ theorem IsGoodRing.isState_elim {k K : Type*} [Field k] [Field K] [Algebra k K]
       ∀ b : Fin m → ℤ, V.valuation (laurentMonomial (fun i => (x i : K)) b) = 1 → b = 0 := by
   obtain ⟨hreg, hess, hfr, hmem, hdom, hxinj, htx, hrsp, hind⟩ := hA
   refine ⟨⟨hreg, hess, hfr, hmem, hdom, ∅, Finset.disjoint_empty_right _, ?_⟩, ?_, hind⟩
-  · rw [Finset.union_empty, image_elim]
-    exact hrsp
+  · convert hrsp using 2
+    ext y
+    have h := Finset.ext_iff.mp (image_elim t x) y
+    simpa using h
   · rintro (_ | i) (_ | j) h
     · rfl
     · exact absurd ⟨j, h.symm⟩ htx
@@ -569,9 +576,10 @@ theorem isUnobstructedStep_of_isGoodRing_of_isFullMonomial {p : ℕ} [Fact p.Pri
     (hA : IsGoodRing V A x t) {a g : K} (hga : MemPthAdjoin p a g) (hg : ∀ b : K, b ^ p ≠ g)
     (hmono : IsFullMonomial p A (fun o : Option (Fin m) => o.elim t x) g) :
     IsUnobstructedStep k p m V a := by
-  obtain ⟨hst, hinj, hfree⟩ := hA.isState_elim
+  obtain ⟨hst, hinj, hfree⟩ := isState_elim_of_isGoodRing hA
   exact isUnobstructedStep_of_isFullMonomial htr hres hr hst hinj hfree hga hg hmono
 
+open scoped Classical in
 /-- **The property M after a full monomial** (Volume 9, Lemma 11.35.2 and Theorem 11.29.6 of the handbook). Let `L = K[z]` with `z ^ p = a` in the setting of `Singularity.PropertyMPthRootStep`, and let `W` be the valuation subring of `L` over `V`. Let `A₁` be a regular local ring of `K` along `V` with the regular system of parameters `η`, where the values of `η_1, ..., η_m` are independent. If `g ∈ K ^ p (a)` is not a `p`-th power and is a full monomial in `η`, then `L` has the property M. -/
 theorem hasPropertyM_of_isFullMonomial {p r : ℕ} [hp : Fact p.Prime] {k K : Type u}
     [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] (hK : IsFunctionField k K)
@@ -590,7 +598,6 @@ theorem hasPropertyM_of_isFullMonomial {p r : ℕ} [hp : Fact p.Prime] {k K : Ty
   hasPropertyM_of_isUnobstructedStep hK htr hV hres hr ha
     (isUnobstructedStep_of_isFullMonomial htr hres hr hst hinj hfree hga hg hmono) hz hL hW
 
-open scoped Classical in
 /-- **The unobstructed steps are the steps with a full monomial** (Volume 9, Definition 11.29.2 and Lemma 11.35.2 of the handbook). The step `K(a ^ {1/p}) / K` is unobstructed if and only if there are a good ring `A` with parameters `(x, t)` and an element `g ∈ K ^ p (a) \ K ^ p` that is a unit times a monomial `x ^ b t ^ c` with `(b, c) ∉ p ℤ ^ (m + 1)`. An element of type M is such a monomial with `c = 0`, and an element of type T is a parameter of a good structure on `A`. -/
 theorem isUnobstructedStep_iff_exists_isFullMonomial {p : ℕ} [hp : Fact p.Prime]
     {k K : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] {m : ℕ}
@@ -619,6 +626,7 @@ theorem isUnobstructedStep_iff_exists_isFullMonomial {p : ℕ} [hp : Fact p.Prim
   · rintro ⟨A, x, t, hA, g, hga, hg, hmono⟩
     exact isUnobstructedStep_of_isGoodRing_of_isFullMonomial htr hres hr hA hga hg hmono
 
+open scoped Classical in
 /-- **An obstructed step has no full monomial in its line** (Volume 9, Lemma 11.35.2 and Problem 11.29.17 of the handbook). Let the step `K(a ^ {1/p}) / K` be obstructed. Let `A₁` be a regular local ring of `K` along `V` with the regular system of parameters `η`, where the values of `η_1, ..., η_m` are independent. Then no element of `K ^ p (a) \ K ^ p` is a full monomial in `η`. -/
 theorem not_isFullMonomial_of_not_isUnobstructedStep {p : ℕ} [Fact p.Prime] {k K : Type u}
     [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] {m : ℕ}
