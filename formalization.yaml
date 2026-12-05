@@ -24831,6 +24831,14 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, step B6 of the projective bridge (values of the charts of Proj in K). For an immersion of W into Proj A over k with A of finite type, there is a finite set T'' in K with 1 in T'' such that each local ring L of W contains a chart k[T''/t] with t in T'' nonzero, and each element of L is a fraction a / b of elements of the chart with 1 / b in L.'
+    - name: Singularity.T8QPModelOutput.centerLocalRing_eq_of_localization
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B6 of the projective bridge (output side). A subring L of K in V that is a localization of a chart C inside a chart D inside L is the local ring of D at the center of V.'
+    - name: Singularity.T8QPModelOutput.exists_extendModel_localRings
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, step B6 of the projective bridge (output side). Let W be quasi-projective over k with a universally closed map to the scheme of a model U that is the identity in K on the stalks. Then there is a finite set T'' in K with 1 in T'' such that for each valuation V with a center on U, V has a center on extendModel U T'', and the local ring of extendModel U T'' at the center of V is the local ring of W at a point that V dominates.'
     - name: Singularity.T8RelativeNagata.centerLocalRing_join_eq
       kind: theorem
       status: proved
