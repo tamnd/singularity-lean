@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.12 - 2026-12-06
+
+This release adds the T5 modules for Sections 9.72 to 9.74 and the Frobenius ladder of Section 9.78, the algebra of the derivation of the step for Target T7, and it restates the assembly hypotheses of Target T5 without the statements that are false at the field F_ex of handbook Theorem 9.71.8.
+
 ### Added
 
 - Add `Singularity/Valuation/T5KindsTwoToFour.lean` for Target T5 (milestone S13, issue #678), Section 9.74 of the handbook. It proves Lemma 9.74.3, Proposition 9.74.4, parts 1 and 3, Theorem 9.74.8, parts 1 to 4, Theorem 9.74.10, parts 3 and 4, and part 5 in a restricted form, and Corollary 9.74.11, part 2, and the kind (K2) item of part 4. The termination is used only on the fields of (O) with tau = 1 (`AlgebraicTypeTerminationClassOTauOne`). Question 9.74.6 is the named statement `PropertyMKindTwo`, used as a hypothesis.
