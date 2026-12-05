@@ -33,7 +33,7 @@ This file is part of the Lean work on Target T5 (milestone S13, issue #678), Par
 ## What is not proved
 
 * Target T5 is not proved, and no box of issue #678 is closed by this file.
-* Corollary 9.31.3 (`RemovalLemmaPoly`) is not proved. It needs Theorem 9.31.2, the reduction loop of Section 9.23 and the generic point lemma, on the expansions of polynomials in `Ψ_M`. So Theorem 9.31.6 (`RemovalLemma`) is proved here only from Corollary 9.31.3.
+* Corollary 9.31.3 (`RemovalLemmaPoly`) is not proved here. It needs Theorem 9.31.2, the reduction loop of Section 9.23 and the generic point lemma, on the expansions of polynomials in `Ψ_M`. So Theorem 9.31.6 (`RemovalLemma`) is proved here only from Corollary 9.31.3. `Singularity.Valuation.T5TestTwoReduction` proves Corollary 9.31.3 and Theorem 9.31.6 for each `Δ` of odd index.
 * Corollary 9.31.7 (`AlgMaxItemFive`) is a statement only. Its proof needs henselizations inside `HahnSeries ℝ k`, Proposition 9.22.7 (the reduction of algebraic maximality to the removal lemma) and Theorem 9.21.16 (the equivalence of its items 1 to 7). None of them is in Lean. The statement uses item 5 of Theorem 9.21.16, because Mathlib has no notion of an algebraically maximal valued field.
 * The field `L_Δ = h(B_Δ)` (the henselization) is not defined. Lemma 9.21.6 is proved for the closure of `B_Γ`. The handbook gets `L_Γ` from the inclusion of `L_Γ` in this closure (Lemma 3.57.1, part 1), which is not in Lean.
 * The exponents are real numbers. The handbook works in `G = ℚΓ₀`, and `H_Δ = k((u^Δ))` is here the subfield `HD Δ` of `HahnSeries ℝ k` of the series with support in `Δ`. The handbook defines `B_Γ = K_Γ(w)` with `w = u₁Y`. Since `u₁ ∈ K_Γ`, this is `K_Γ(Y)`, which is `BD Γ`.
@@ -1161,7 +1161,8 @@ def RemovalLemma (Δ : AddSubgroup ℝ) : Prop :=
 
 variable (k) in
 /-- **Corollary 9.31.3, the statement for one `Δ` (the removal lemma in every degree).** If
-`c ∈ K_Δ[Y]` lies in `φ(H_Δ)`, then `c ∈ φ(B_Δ) + O_{B_Δ}`. This is not proved here. -/
+`c ∈ K_Δ[Y]` lies in `φ(H_Δ)`, then `c ∈ φ(B_Δ) + O_{B_Δ}`. This is not proved here.
+`Singularity.T5TestTwoReduction.removalLemmaPoly` proves it for `Δ` of odd index. -/
 def RemovalLemmaPoly (Δ : AddSubgroup ℝ) : Prop :=
   ∀ c ∈ polyD k Δ, c ∈ phi '' (HD k Δ : Set (HahnSeries ℝ k)) →
     c ∈ phi '' (BD k Δ : Set (HahnSeries ℝ k)) + valRing (BD k Δ)
@@ -1213,7 +1214,8 @@ end Hahn
 
 /-- **Theorem 9.31.6 (the removal lemma on `B_Δ`), the full statement.** For each algebraically
 closed field `k` of characteristic `2` and each `Δ` of odd index,
-`φ(H_Δ) ∩ B_Δ = φ(B_Δ) + O_{B_Δ}`. This is not proved here. -/
+`φ(H_Δ) ∩ B_Δ = φ(B_Δ) + O_{B_Δ}`. This is not proved here.
+`Singularity.T5TestTwoReduction.removalLemmaStatement` proves it. -/
 def RemovalLemmaStatement : Prop :=
   ∀ (k : Type) [Field k] [CharP k 2] [IsAlgClosed k], RemovalLemmaAllOdd k
 
