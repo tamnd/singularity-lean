@@ -37,7 +37,7 @@ For Proposition 7.13.25, approximate `b` by `B (z)` with `B` over `k`, and lower
 
 * The handbook, Volume 9, Section 7.13: Lemma 7.13.17, Lemma 7.13.19, Lemma 7.13.24 and Proposition 7.13.25.
 * The route C report, Part 1: Lemma 1.11 and Proposition 1.13.
-* [Tem3] M. Temkin, Tame distillation and desingularization by p-alterations, Ann. of Math. 186 (2017), arXiv:1508.06255, Lemma 6.2.9 and Proposition 6.2.4.
+* [Tem3] M. Temkin, Stable modification of relative curves, J. Algebraic Geom. 19 (2010), 603-677, arXiv:0707.3953, Lemma 6.2.9 and Proposition 6.2.4.
 -/
 
 open scoped NNReal Polynomial Topology

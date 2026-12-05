@@ -35,7 +35,7 @@ The valuation is not trivial on `k`, because `k` has the split coordinate `t` (`
 
 * The handbook, Volume 9, Section 7.13: Lemma 7.13.20, Proposition 7.13.21, Lemma 7.13.22, Proposition 7.13.25, Lemmas 7.13.27 and 7.13.28, and Theorem 7.13.29.
 * The route C report, Part 1: Theorem A.
-* [Tem3] M. Temkin, Tame distillation and desingularization by p-alterations, Ann. of Math. 186 (2017), arXiv:1508.06255, Theorem 6.3.1.
+* [Tem3] M. Temkin, Stable modification of relative curves, J. Algebraic Geom. 19 (2010), 603-677, arXiv:0707.3953, Theorem 6.3.1.
 -/
 
 open scoped NNReal Polynomial

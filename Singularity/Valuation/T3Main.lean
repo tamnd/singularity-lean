@@ -41,7 +41,7 @@ All statements use one universe `u`, the universe of the fields `k`, `K` and `Ω
 ## References
 
 * The handbook, Volume 9: Problem 6.1.2, Proposition 3.50.7, Theorem 7.1.3, Theorem 7.4.13, Theorem 7.12.7, Theorem 7.13.29, Theorem 7.13.36 and Section 7.14.
-* [Tem3] M. Temkin, Tame distillation and desingularization by p-alterations, Ann. of Math. 186 (2017), arXiv:1508.06255, Theorem 6.3.1.
+* [Tem3] M. Temkin, Stable modification of relative curves, J. Algebraic Geom. 19 (2010), 603-677, arXiv:0707.3953, Theorem 6.3.1.
 * [Tem13] M. Temkin, *Inseparable local uniformization*, J. Algebra 373 (2013), Theorems 3.2.3 and 3.2.6.
 -/
 
