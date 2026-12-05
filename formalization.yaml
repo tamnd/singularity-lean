@@ -29129,3 +29129,27 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Core S (Item 6 of the research note on Core S). Over an algebraically closed field of characteristic p at least 7, WeakPrincipalizationTestCaseProduct gives WeakPrincipalizationCaseS for all a, b at least 1. Conditional on the open statement WeakPrincipalizationTestCaseProduct, which is an argument and not an axiom.'
+    - name: Singularity.exists_mul_mem_span_singleton_of_map_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, Volume 4, Theorem 1.1.2, part 3 of the handbook, the local step. If y/1 is in the ideal (x/1) of B_p, then t y is in (x) for some t not in p.'
+    - name: Singularity.exists_mul_eq_zero_of_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, Volume 4, Theorem 1.1.2, part 3 of the handbook, the local step. If h x = 0 and x/1 is a nonzerodivisor of B_p, then m h = 0 for some m not in p.'
+    - name: Singularity.exists_away_map_eq_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, Volume 4, Theorem 1.1.2, part 3 of the handbook, the local step. Let B be Noetherian and let x be in the ideal J. If J B_p = (x/1) and x/1 is a nonzerodivisor of B_p, then there is s not in p with J B_s = (x/1) and x/1 a nonzerodivisor of B_s.'
+    - name: Singularity.exists_mem_span_singleton_eq_of_mem_nonZeroDivisors
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, Volume 4, Theorem 1.1.2, part 3 of the handbook, the local step. In a local ring, if a finite set G generates (a) and a is a nonzerodivisor, then one element of G generates (a) and is a nonzerodivisor.'
+    - name: Singularity.exists_mem_away_map_eq_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, Volume 4, Theorem 1.1.2, part 3 of the handbook, the local step. Let I be a finitely generated ideal of R and B a Noetherian R-algebra. If I B_p = (a) with a a nonzerodivisor, then there are f in I and s not in p with I B_s = f B_s and f a nonzerodivisor of B_s.'
+    - name: Singularity.exists_away_existsUnique_algHom_idealChart
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, Volume 4, Theorem 1.1.2, part 3 of the handbook, the local step. Under the same hypotheses, there are f in I and s not in p such that the chart R[I/f] has exactly one R-algebra map to B_s.'
