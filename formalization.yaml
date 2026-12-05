@@ -34237,6 +34237,258 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.69 of the handbook, the Krasner class and M on (O1-K). T5-R gives M at the fields of K that are not bi-closed (Volume 9, Corollary 9.71.11, part 4, of the handbook), through (N1-K). This is the form of the chain for F_ex: T5-R implies M(F_ex).'
+    - name: Singularity.T5StepCriterion.valueGroup
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. The value group of a subfield, as a subgroup of the real numbers.'
+    - name: Singularity.T5StepCriterion.ord
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. The order of the coset of λ in ℝ/Γ, with 0 for the infinite order (the Setting of Section 9.75).'
+    - name: Singularity.T5StepCriterion.ord_dvd_sub_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Proposition 9.75.4, part 2: if D - λ and D - jλ lie in Γ, then ord(λ) divides j - 1.'
+    - name: Singularity.T5StepCriterion.eq_zero_of_dvd_pow_sub_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Exercise 3 of Section 9.75: if p divides n and n divides p^s - 1, then s = 0.'
+    - name: Singularity.T5StepCriterion.eq_zero_of_ord
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Proposition 9.75.4, part 3, the arithmetic.'
+    - name: Singularity.T5StepCriterion.eq_of_ord_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Proposition 9.75.4, part 4 (b), the arithmetic: if λ is not in ℚΓ, then at most one j has D - jλ in Γ.'
+    - name: Singularity.T5StepCriterion.sub_not_mem_of_ord_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Proposition 9.75.4, part 4 (f), the arithmetic.'
+    - name: Singularity.T5StepCriterion.exists_ord_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Proposition 9.75.4, part 5, the arithmetic: ord(λ) is a power of p.'
+    - name: Singularity.T5StepCriterion.pow_mul_sub_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Exercise 8 of Section 9.75, the telescoping sum.'
+    - name: Singularity.T5StepCriterion.pow_mul_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Lemma 9.75.5, part 3, the second claim.'
+    - name: Singularity.T5StepCriterion.ord_eq_zero_of_ord_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Corollary 9.75.6, part 1.'
+    - name: Singularity.T5StepCriterion.dyadic_of_dyadic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Corollary 9.75.6, part 2.'
+    - name: Singularity.T5StepCriterion.mem_of_nsmul_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Corollary 9.75.6, part 3, the last claim.'
+    - name: Singularity.T5StepCriterion.mem_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Corollary 9.75.6, part 4, the last claim.'
+    - name: Singularity.T5StepCriterion.mem_valueGroup_of_mem_dominantSet
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Proposition 9.75.4, part 1, in a frame: each dominant index is a power of p, and D - jλ lies in Γ.'
+    - name: Singularity.T5StepCriterion.eq_one_of_mem_dominantSet
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Proposition 9.75.4, part 3, in a frame: M(F) = {1}.'
+    - name: Singularity.T5StepCriterion.minWeight_ne_zero_of_ord_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Proposition 9.75.4, part 4 (a), in a frame.'
+    - name: Singularity.T5StepCriterion.eq_of_mem_dominantSet_of_ord_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Proposition 9.75.4, part 4 (b), in a frame.'
+    - name: Singularity.T5StepCriterion.exists_ord_eq_pow_of_minWeight_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Proposition 9.75.4, part 5, in a frame.'
+    - name: Singularity.T5StepCriterion.exists_isFrame_tower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Lemma 9.75.5, parts 1 and 3.'
+    - name: Singularity.T5StepCriterion.exists_isFrame_tower_of_cStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Lemma 9.75.5, parts 1 and 3, from (C-step). This is relative to the named statement NextFrame.'
+    - name: Singularity.T5StepCriterion.CStep
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. The condition (C-step) of Theorem 9.75.2.'
+    - name: Singularity.T5StepCriterion.TCoordinateValues
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Proposition 9.42.1, part 1. This is a definition of a proposition, not an axiom. It is proved for a negative distance (tCoordinateValues_of_neg).'
+    - name: Singularity.T5StepCriterion.CosetIndependence
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Lemma 9.40.5. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5StepCriterion.TieData
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Steps 0 and 1 of the proof of Theorem 9.68.1. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5StepCriterion.PartnerOfTie
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Corollary 9.68.2, from 3 to 1. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5StepCriterion.PartnerAtZero
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Corollary 9.52.5. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5StepCriterion.ExistsMaximizer
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Proposition 9.32.3, part 1. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5StepCriterion.ExactSplit
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Theorem 9.70.7 with Proposition 9.68.6, consequence (c). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5StepCriterion.AttainedOfDegPRep
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Proposition 9.75.7. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5StepCriterion.NextFrame
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. The step of the proof of Lemma 9.75.5. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5StepCriterion.tCoordinateValues_of_neg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Proposition 9.42.1, part 1, for a negative distance, from Proposition P4.2, part 3.'
+    - name: Singularity.T5StepCriterion.isTCoordIn_iff_cStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Theorem 9.75.2: a class contains a t-coordinate if and only if (C-step) holds. This is relative to the named statements of the file.'
+    - name: Singularity.T5StepCriterion.cStep_iff_cStepSome
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Theorem 9.75.2: every polynomial maximizer can be replaced by some polynomial maximizer.'
+    - name: Singularity.T5StepCriterion.cStep_iff_of_isFrame
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Theorem 9.75.2: (C-step) does not depend on the coordinate.'
+    - name: Singularity.T5StepCriterion.hasDegPRep_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Theorem 9.75.3, part 1.'
+    - name: Singularity.T5StepCriterion.not_bal_of_cStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Theorem 9.75.3, part 2.'
+    - name: Singularity.T5StepCriterion.bal_of_not_cStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Theorem 9.75.3, part 3.'
+    - name: Singularity.T5StepCriterion.hasDegPRep_iff_bal_of_not_cStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Theorem 9.75.3, part 3: exactly one of Questions 9.70.11 and 9.70.12 has a negative answer.'
+    - name: Singularity.T5StepCriterion.cStep_iff_hasDegPRep_and_not_bal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Theorem 9.75.3, part 4.'
+    - name: Singularity.T5StepCriterion.not_cStep_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Theorem 9.75.8: (C-step) fails if and only if (F-u), (F-0) or (F-P) holds.'
+    - name: Singularity.T5StepCriterion.not_failZero_and_failP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Theorem 9.75.8: the failure modes exclude each other.'
+    - name: Singularity.T5StepCriterion.not_hasDegPRep_of_failU
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Theorem 9.75.8, item 1. This is relative to the named statement AttainedOfDegPRep.'
+    - name: Singularity.T5StepCriterion.failP_of_coset
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Theorem 9.75.8, item 4, at D < 0.'
+    - name: Singularity.T5SeparableCellTwo.IsDefectTower
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. A tower of defect steps over a base, as in Theorem 9.59.22, part 1, and Theorem 9.76.3, part 2.'
+    - name: Singularity.T5SeparableCellTwo.DegPTower
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. The condition (DEG-p) for one tower.'
+    - name: Singularity.T5SeparableCellTwo.SeparableTameTower
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. Theorem 9.76.3, parts 1 and 2. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5SeparableCellTwo.SeparableDescent
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. Proposition 9.50.13, the descent of Theorem 9.76.3, part 4. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5SeparableCellTwo.FirstLevelOneSeparable
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. Corollary 9.76.4, part 2, the separability of N₂/N₁. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5SeparableCellTwo.FirstCoordinateCellTwo
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. (S1) on cell 2, Question 9.76.10. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5SeparableCellTwo.FirstCoordinateClassOTauOne
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. (S1) on the fields of (O) with τ = 1, the hypothesis of Corollary 9.76.6, part 4. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5SeparableCellTwo.isAlgMaximal_tameBase
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. Theorem 9.76.3, part 3: the base h(k(y, s₁)) is algebraically maximal.'
+    - name: Singularity.T5SeparableCellTwo.exists_tElement_top
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. The induction of the proof of Theorem 9.76.3, part 4.'
+    - name: Singularity.T5SeparableCellTwo.hasSecondGenerator_of_degPTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. Theorem 9.76.3, part 4: (DEG-p) for one tower gives L = h(k(x, s₁, s)).'
+    - name: Singularity.T5SeparableCellTwo.hasSecondGenerator_of_degP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. Theorem 9.76.3, part 4, with Question 9.59.26.'
+    - name: Singularity.T5SeparableCellTwo.goodPair_of_degPTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. Theorem 9.75.18 in the form with (DEG-p) for one tower: a henselian good pair.'
+    - name: Singularity.T5SeparableCellTwo.isAlgMaximal_firstLevel_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. Corollary 9.76.4, part 1, the maximality of N₁.'
+    - name: Singularity.T5SeparableCellTwo.firstCoordinate_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. Corollary 9.76.4, part 2.'
+    - name: Singularity.T5SeparableCellTwo.hasSecondGenerator_one_of_degP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. Corollary 9.76.4, parts 3 and 4.'
+    - name: Singularity.T5SeparableCellTwo.separableCellTwo_of_firstCoordinateCellTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. Corollary 9.76.6, part 1: (S1) on cell 2 and Question 9.59.26 give (SEP) on cell 2.'
+    - name: Singularity.T5SeparableCellTwo.algebraicTypeTerminationClassOTauOne_of_degP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. Corollary 9.76.6, part 4: (S1) on (O) with τ = 1 and Question 9.59.26 give (TERM) on (O) with τ = 1.'
+    - name: Singularity.T5SeparableCellTwo.mem_values_of_not_attained
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. Lemma 9.76.7, part 3, the arithmetic.'
+    - name: Singularity.T5SeparableCellTwo.eq_one_or_eq_of_dvd_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.76 of the handbook, (SEP) on cell 2. Lemma 9.76.7, part 3, the ramification index.'
     - name: Singularity.T8ProjectiveModels.normalizationChart_mono
       kind: theorem
       status: proved
