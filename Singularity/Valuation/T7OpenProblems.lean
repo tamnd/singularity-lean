@@ -29,7 +29,7 @@ This file is part of the Lean work on Target T7 (milestone S14, issue #685). It 
 * `Singularity.T7OpenProblems.goodRingPthRootStepDefect_iff`: given the rational case `Singularity.T3Assembly.RationalM`, Problem 11.9.9 is equivalent to the form M of Target T7 for the wild fields (Volume 9, Theorem 11.8.7).
 * `Singularity.T7OpenProblems.goodRingPthRootStepDefect_of_propertyMWildCorankOne`: the half of Target T3 on the property M gives Problem 11.9.9.
 
-The theorem of Temkin (`Singularity.localUniformization_inseparable`) and the complete case (`Singularity.LocalUniformizationCompleteCase`) are cited. The rational case (`Singularity.T3Assembly.RationalM`) and the half of Target T3 on the property M (`Singularity.PropertyMWildCorankOne`) are open. Each of them is an explicit hypothesis here. No theorem of this file proves an open problem.
+The theorem of Temkin (`Singularity.localUniformization_inseparable`) and the complete case (`Singularity.LocalUniformizationCompleteCase`) are cited. The rational case (`Singularity.T3Assembly.RationalM`) and the half of Target T3 on the property M (`Singularity.PropertyMWildCorankOne`) are explicit hypotheses here. Both are proved in Lean in `Singularity/Valuation/T3Main.lean` (`Singularity.T3Main.t3Hypotheses_holds` and `Singularity.T3Main.propertyMWildCorankOne_holds`). This is a result of this project, and no reader outside the project has checked it. No theorem of this file proves an open problem.
 -/
 
 open IsLocalRing IntermediateField Module
@@ -135,7 +135,7 @@ theorem exists_goodRing_of_hasPropertyM (hV : IsInT7Class k (m + 1) V) (hr : rat
     hV.surjective_algebraMap_residueField hr hM (Z := ∅) (by simp)
   exact ⟨A, x, t, hA⟩
 
-/-- **A good ring is the property M, from the rational case** (Volume 9, Proposition 3.50.7 and Lemma 3.50.6 of the handbook). Let `p` be a prime, and let `(K, V)` be in the class `C(m + 1, k)` with rational rank `m`. Assume `Singularity.T3Assembly.RationalM p m` (open). Then `K` has a good ring for `V` if and only if `K` has the property M for `V`. -/
+/-- **A good ring is the property M, from the rational case** (Volume 9, Proposition 3.50.7 and Lemma 3.50.6 of the handbook). Let `p` be a prime, and let `(K, V)` be in the class `C(m + 1, k)` with rational rank `m`. Assume `Singularity.T3Assembly.RationalM p m` (proved in Lean, `Singularity.T3Main.t3Hypotheses_holds`). Then `K` has a good ring for `V` if and only if `K` has the property M for `V`. -/
 theorem exists_goodRing_iff_hasPropertyM [Fact p.Prime] (hM : T3Assembly.RationalM.{u} p m)
     (hV : IsInT7Class k (m + 1) V) (hr : rationalRank V = m) :
     (∃ (A : Subalgebra k K) (x : Fin m → A) (t : A), IsGoodRing V A x t) ↔ HasPropertyM k V := by
@@ -143,7 +143,7 @@ theorem exists_goodRing_iff_hasPropertyM [Fact p.Prime] (hM : T3Assembly.Rationa
   exact T7GoodRing.propertyMOfGoodRing p m hM k K hV.isFunctionField hV.trdeg_eq V
     hV.ringKrullDim_eq hV.surjective_algebraMap_residueField hr A x t h
 
-/-- **The half of Target T3 on the property M gives the property M** (Volume 9, Proposition 11.9.4 and Problem 11.9.5 of the handbook). Let `p` be a prime, and let `(K, V)` be in the class `C(m + 1, k)` with rational rank `m`. Assume `Singularity.PropertyMWildCorankOne p m` (open). Then `K` has the property M for `V`. The tame case is `Singularity.T2Proof.propertyMTameCorankOne_holds`. -/
+/-- **The half of Target T3 on the property M gives the property M** (Volume 9, Proposition 11.9.4 and Problem 11.9.5 of the handbook). Let `p` be a prime, and let `(K, V)` be in the class `C(m + 1, k)` with rational rank `m`. Assume `Singularity.PropertyMWildCorankOne p m`. It is proved in Lean (`Singularity.T3Main.propertyMWildCorankOne_holds`). Then `K` has the property M for `V`. The tame case is `Singularity.T2Proof.propertyMTameCorankOne_holds`. -/
 theorem hasPropertyM_of_propertyMWildCorankOne [Fact p.Prime]
     (h : PropertyMWildCorankOne.{u} p m) (hV : IsInT7Class k (m + 1) V)
     (hr : rationalRank V = m) : HasPropertyM k V := by
@@ -338,7 +338,7 @@ section TowerBase
 
 variable {p m : ℕ} [hp : Fact p.Prime]
 
-/-- **The half of Target T3 on the property M gives Problem 11.9.8** (Volume 9, Section 11.9 of the handbook). Let `p` be a prime. Assume `Singularity.PropertyMWildCorankOne p m` (open). Then each field `K₀` of Problem 11.9.8 has a good ring. The pair `(K₀, V ∩ K₀)` is in the class with rational rank `m`, because `[F : K₀] < ∞`. So it has the property M (`Singularity.T7OpenProblems.hasPropertyM_of_propertyMWildCorankOne`), and the property M gives a good ring. The rational case is not used. -/
+/-- **The half of Target T3 on the property M gives Problem 11.9.8** (Volume 9, Section 11.9 of the handbook). Let `p` be a prime. Assume `Singularity.PropertyMWildCorankOne p m`. It is proved in Lean (`Singularity.T3Main.propertyMWildCorankOne_holds`). Then each field `K₀` of Problem 11.9.8 has a good ring. The pair `(K₀, V ∩ K₀)` is in the class with rational rank `m`, because `[F : K₀] < ∞`. So it has the property M (`Singularity.T7OpenProblems.hasPropertyM_of_propertyMWildCorankOne`), and the property M gives a good ring. The rational case is not used. -/
 theorem goodRingTowerBase_of_propertyMWildCorankOne (h : PropertyMWildCorankOne.{u} p m) :
     GoodRingTowerBase.{u} p m := by
   intro k F _ _ _ _ _ hF htr V _ _ hV hres hr _ s _ N K₀ hK₀ _
@@ -356,7 +356,7 @@ theorem goodRingTowerBase_of_propertyMWildCorankOne (h : PropertyMWildCorankOne.
     (T7ClassGeneral.rationalRank_comap_eq_of_finiteDimensional V).trans hr
   exact exists_goodRing_of_hasPropertyM hK hr₀ (hasPropertyM_of_propertyMWildCorankOne h hK hr₀)
 
-/-- **Problem 11.9.8 and the form M of Target T7 give the half of Target T3 on the property M** (Volume 9, Proposition 11.8.5, part 3, of the handbook). Let `p` be a prime. Assume the rational case `Singularity.T3Assembly.RationalM p m` (open), the theorem of Temkin (cited) and the form M of Target T7 (`Singularity.PropertyMPthRootStep p m`, open). Then Problem 11.9.8 gives `Singularity.PropertyMWildCorankOne p m`. The tower of Temkin starts at a field `K₀` with a good ring. The good ring gives the property M of `K₀`, and the form M of Target T7 moves it up the tower to `F`. -/
+/-- **Problem 11.9.8 and the form M of Target T7 give the half of Target T3 on the property M** (Volume 9, Proposition 11.8.5, part 3, of the handbook). Let `p` be a prime. Assume the rational case `Singularity.T3Assembly.RationalM p m` (proved in Lean, `Singularity.T3Main.t3Hypotheses_holds`), the theorem of Temkin (cited) and the form M of Target T7 (`Singularity.PropertyMPthRootStep p m`, open). Then Problem 11.9.8 gives `Singularity.PropertyMWildCorankOne p m`. The tower of Temkin starts at a field `K₀` with a good ring. The good ring gives the property M of `K₀`, and the form M of Target T7 moves it up the tower to `F`. -/
 theorem propertyMWildCorankOne_of_goodRingTowerBase (hM : T3Assembly.RationalM.{u} p m)
     (htem : localUniformization_inseparable.{u}) (hstep : PropertyMPthRootStep.{u} p m)
     (h : GoodRingTowerBase.{u} p m) : PropertyMWildCorankOne.{u} p m := by
@@ -373,7 +373,7 @@ theorem propertyMWildCorankOne_of_goodRingTowerBase (hM : T3Assembly.RationalM.{
   exact hasPropertyM_of_propertyMPthRootStep hstep hVc hr
     ((exists_goodRing_iff_hasPropertyM hM hK hr₀).1 ⟨A, x, t, hA⟩)
 
-/-- **Problem 11.9.8 is the half of Target T3 on the property M** (Volume 9, Section 11.9 and Proposition 11.8.5, part 3, of the handbook). Let `p` be a prime. Assume the rational case (open), the theorem of Temkin (cited) and the form M of Target T7 (open). Then Problem 11.9.8 holds if and only if `Singularity.PropertyMWildCorankOne p m` holds. -/
+/-- **Problem 11.9.8 is the half of Target T3 on the property M** (Volume 9, Section 11.9 and Proposition 11.8.5, part 3, of the handbook). Let `p` be a prime. Assume the rational case (proved in Lean), the theorem of Temkin (cited) and the form M of Target T7 (open). Then Problem 11.9.8 holds if and only if `Singularity.PropertyMWildCorankOne p m` holds. -/
 theorem goodRingTowerBase_iff (hM : T3Assembly.RationalM.{u} p m)
     (htem : localUniformization_inseparable.{u}) (hstep : PropertyMPthRootStep.{u} p m) :
     GoodRingTowerBase.{u} p m ↔ PropertyMWildCorankOne.{u} p m :=
@@ -395,7 +395,7 @@ theorem propertyMPthRootStepWild_of_propertyMPthRootStep (h : PropertyMPthRootSt
   intro k K _ _ _ _ _ hK htr V _ _ hV hres hr _ hMV a ha L _ _ _ _ z hz hL W hW
   exact h k K hK htr V hV hres hr hMV a ha L z hz hL W hW
 
-/-- **Problem 11.9.9 is the form M of Target T7 for the wild fields** (Volume 9, Theorem 11.8.7 of the handbook). Let `p` be a prime, and assume the rational case `Singularity.T3Assembly.RationalM p m` (open). Then Problem 11.9.9 holds if and only if the form M of Target T7 holds for the wild fields. In case R the step keeps the property M (`Singularity.T7GoodRing.propertyMPthRootStepRamified`). In case D a good ring is the property M (`Singularity.T7OpenProblems.exists_goodRing_iff_hasPropertyM`). -/
+/-- **Problem 11.9.9 is the form M of Target T7 for the wild fields** (Volume 9, Theorem 11.8.7 of the handbook). Let `p` be a prime, and assume the rational case `Singularity.T3Assembly.RationalM p m` (proved in Lean, `Singularity.T3Main.t3Hypotheses_holds`). Then Problem 11.9.9 holds if and only if the form M of Target T7 holds for the wild fields. In case R the step keeps the property M (`Singularity.T7GoodRing.propertyMPthRootStepRamified`). In case D a good ring is the property M (`Singularity.T7OpenProblems.exists_goodRing_iff_hasPropertyM`). -/
 theorem goodRingPthRootStepDefect_iff (hM : T3Assembly.RationalM.{u} p m) :
     GoodRingPthRootStepDefect.{u} p m ↔ PropertyMPthRootStepWild.{u} p m := by
   constructor
@@ -421,12 +421,12 @@ theorem goodRingPthRootStepDefect_iff (hM : T3Assembly.RationalM.{u} p m) :
       (h k K hK htr V hV hres hr hw ((exists_goodRing_iff_hasPropertyM hM hVc hr).1 hgood) a ha
         L z hz hL W hW)
 
-/-- **Problem 11.9.9 and the rational case give the form M of Target T7 for the wild fields** (Volume 9, Theorem 11.8.7 of the handbook). Let `p` be a prime. Assume the rational case `Singularity.T3Assembly.RationalM p m` (open) and Problem 11.9.9. Then the form M of Target T7 holds for the wild fields. -/
+/-- **Problem 11.9.9 and the rational case give the form M of Target T7 for the wild fields** (Volume 9, Theorem 11.8.7 of the handbook). Let `p` be a prime. Assume the rational case `Singularity.T3Assembly.RationalM p m` (proved in Lean, `Singularity.T3Main.t3Hypotheses_holds`) and Problem 11.9.9. Then the form M of Target T7 holds for the wild fields. -/
 theorem propertyMPthRootStepWild_of_goodRingPthRootStepDefect (hM : T3Assembly.RationalM.{u} p m)
     (h : GoodRingPthRootStepDefect.{u} p m) : PropertyMPthRootStepWild.{u} p m :=
   (goodRingPthRootStepDefect_iff hM).1 h
 
-/-- **The half of Target T3 on the property M gives Problem 11.9.9** (Volume 9, Section 11.9 of the handbook). Let `p` be a prime. Assume `Singularity.PropertyMWildCorankOne p m` (open). Then Problem 11.9.9 holds. After the step, the pair `(L, W)` is in the class with rational rank `m`. So it has the property M (`Singularity.T7OpenProblems.hasPropertyM_of_propertyMWildCorankOne`), and the property M gives a good ring. The rational case is not used. -/
+/-- **The half of Target T3 on the property M gives Problem 11.9.9** (Volume 9, Section 11.9 of the handbook). Let `p` be a prime. Assume `Singularity.PropertyMWildCorankOne p m`. It is proved in Lean (`Singularity.T3Main.propertyMWildCorankOne_holds`). Then Problem 11.9.9 holds. After the step, the pair `(L, W)` is in the class with rational rank `m`. So it has the property M (`Singularity.T7OpenProblems.hasPropertyM_of_propertyMWildCorankOne`), and the property M gives a good ring. The rational case is not used. -/
 theorem goodRingPthRootStepDefect_of_propertyMWildCorankOne (h : PropertyMWildCorankOne.{u} p m) :
     GoodRingPthRootStepDefect.{u} p m := by
   intro k K _ _ _ _ _ hK htr V _ _ hV hres hr _ _ a _ _ L _ _ _ _ z hz hL W hW

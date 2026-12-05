@@ -17078,6 +17078,66 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 5.1.1 and Problem 6.1.2 of the handbook. For a prime p, each valuation of rank 1 with residue field k and rational rank r of a function field of transcendence degree r + 1 over k has the property M, with no condition on Gamma/p Gamma and no named hypothesis."
+    - name: Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds
+      kind: theorem
+      status: proved
+      note: "Target T6, issue #1087, box B9 of issue #687. Volume 9, Conjecture 2.7.11 of the handbook. The kernel K2, LocalUniformizationDefectOneNotFinitelyGenerated p r, holds for each prime p and each r. The proof uses Target T2 (T2Proof) and Target T3 (T3Main.localUniformizationWildCorankOne_holds). This is a result of this project, and no reader outside the project has checked it."
+    - name: Singularity.T3KernelTwo.localUniformizationCellAlgClosed_defectOne_holds
+      kind: theorem
+      status: proved
+      note: "Target T6, issue #1087. The cell (r, 1) over the algebraically closed fields of characteristic p, LocalUniformizationCellAlgClosed p r 1, for each prime p. The finitely generated part is Target T1, and the other part is the kernel K2. This is a result of this project, and no reader outside the project has checked it."
+    - name: Singularity.T3KernelTwo.localUniformizationCellAlgClosed_three_one_holds
+      kind: theorem
+      status: proved
+      note: "Target T6, issue #1087, box A7 of issue #687. The cell (3, 1) of Volume 9, Section 13.10 of the handbook, LocalUniformizationCellAlgClosed p 3 1, for each prime p. This is a result of this project, and no reader outside the project has checked it."
+    - name: Singularity.T3KernelTwo.t6CellTableFour_of_kernelThree
+      kind: theorem
+      status: proved
+      note: "Target T6, issue #1087. The table T6CellTableFour from the cited fields two, three and complete and the kernel K3. The field k2 is the kernel K2, proved in this file. The kernel K3 is open."
+    - name: Singularity.T3KernelTwo.localUniformizationAlgClosedFour_of_kernelThree
+      kind: theorem
+      status: proved
+      note: "Target T6, issue #1087. T6Proof.localUniformizationAlgClosedFour_of_cellTable without the kernel K2: the cited fields two, three and complete and the open kernel K3 give local uniformization in transcendence degree 4 over the algebraically closed fields of each prime characteristic."
+    - name: Singularity.T3KernelTwo.localUniformizationFour_of_kernelThree
+      kind: theorem
+      status: proved
+      note: "Target T6, issue #1087. T6Proof.localUniformizationFour_of_cellTable without the kernel K2: the cited fields, the open kernel K3 and the open ground field statement LocalUniformizationOfAlgClosedFour give LocalUniformizationFour. Local uniformization in dimension 4 is not proved."
+    - name: Singularity.T3KernelTwo.localUniformizationPthRootStepCellFour_holds
+      kind: theorem
+      status: proved
+      note: "Target T7, issue #1087. The cell 4 of Target T7, LocalUniformizationPthRootStepCellFour p n, for each prime p and each n, from the kernel K2 for n - 1. This is a result of this project, and no reader outside the project has checked it."
+    - name: Singularity.T3KernelTwo.regularCenterPthRootStepCellFour_holds
+      kind: theorem
+      status: proved
+      note: "Target T7, issue #1087. The cell 4 of T7^rc, RegularCenterPthRootStepCellFour p n, for each prime p and each n, from the kernel K2 for n - 1. This is a result of this project, and no reader outside the project has checked it."
+    - name: Singularity.T3KernelTwo.t7Hypotheses_of_cellFive
+      kind: theorem
+      status: proved
+      note: "Target T7, issue #1087. T7Hypotheses p n from the cited theorems of Lipman and of Cossart and Piltant and the cell 5. The field cellFour is proved in this file. The cell 5 is open."
+    - name: Singularity.T3KernelTwo.t7RCHypotheses_of_cellFive
+      kind: theorem
+      status: proved
+      note: "Target T7, issue #1087. T7RCHypotheses p n from the cited theorems of Lipman and of Cossart and Piltant and the cell 5 of T7^rc. The field cellFour is proved in this file. The cell 5 is open."
+    - name: Singularity.T3KernelTwo.localUniformizationPthRootStep_of_cellFive
+      kind: theorem
+      status: proved
+      note: "Target T7, issue #1087. For a prime p and n at least 4, the cell 5 alone gives LocalUniformizationPthRootStep p n. The cell 5 is open."
+    - name: Singularity.T3KernelTwo.regularCenterPthRootStep_of_cellFive
+      kind: theorem
+      status: proved
+      note: "Target T7, issue #1087. For a prime p and n at least 4, the cell 5 of T7^rc alone gives RegularCenterPthRootStep p n. The cell 5 is open."
+    - name: Singularity.T3KernelTwo.hasLocalUniformization_of_cellFive
+      kind: theorem
+      status: proved
+      note: "Target T7, issue #1087. For a prime p and n at least 4, the cited theorem of Temkin and the cell 5 of T7^rc give local uniformization for each pair of C(n, k). The cell 5 is open."
+    - name: Singularity.T3KernelTwo.t0KernelsFourSharp_of_kernels
+      kind: theorem
+      status: proved
+      note: "Target T0, issue #1087. T0KernelsFourSharp from the cited theorems in dimension 2 and 3, the cells (2, 2) and (1, 3), the ground field statement and the patching statement. The field k2 is Target T3 (T3Main.localUniformizationWildCorankOne_holds). The other inputs are open."
+    - name: Singularity.T3KernelTwo.resolutionDimFourCharP_of_kernels
+      kind: theorem
+      status: proved
+      note: "Target T0, issue #1087. ResolutionDimFourCharP from the cited theorems in dimension 2 and 3, the cells (2, 2) and (1, 3) (the kernel K3), the ground field statement (kernel G) and the patching statement (kernel P), with no input for the kernel K2. The kernels K3, G and P are open, so T0 is not proved."
     - name: Singularity.T3HRLargeProof.exists_isDenseCoordinates_of_temkin_rankOne
       kind: theorem
       status: proved
@@ -25398,7 +25458,7 @@ status:
     - name: Singularity.LocalUniformizationCellAlgClosed
       kind: statement
       status: open
-      note: 'Target T6, issue #687, box B0. The cell (r, s) over the algebraically closed fields of characteristic p. This is a definition of a proposition, not an axiom. The status of each cell of dimension 4 is in Volume 9, Section 2.7 of the handbook. The cells (2, 2) and (1, 3) are open, and the cell (3, 1) is open because of the kernel K2.'
+      note: 'Target T6, issue #687, box B0. The cell (r, s) over the algebraically closed fields of characteristic p. This is a definition of a proposition, not an axiom. The status of each cell of dimension 4 is in Volume 9, Section 2.7 of the handbook. The cells (2, 2) and (1, 3) are open. The cell (3, 1) is proved in Lean (T3KernelTwo.localUniformizationCellAlgClosed_three_one_holds), from the kernel K2. This is a result of this project, and no reader outside the project has checked it.'
     - name: Singularity.LocalUniformizationCompleteCase
       kind: statement
       status: known
@@ -25409,8 +25469,8 @@ status:
       note: 'Target T6, issue #687, box B0. Source: Cutkosky, Local uniformization of Abhyankar valuations, Michigan Math. J. 71 (2022), Theorem 1.1. Each Abhyankar valuation of a function field over a field k has local uniformization, with no condition on the residue field. This is cited. The package does not prove it.'
     - name: Singularity.LocalUniformizationDefectOneNotFinitelyGenerated
       kind: statement
-      status: open
-      note: 'Target T6, issue #687, box B0. The kernel K2 (Volume 9, Conjecture 2.7.11 of the handbook). The cell (r, 1) over an algebraically closed field, for the valuations with a value group that is not finitely generated. This is a definition of a proposition, not an axiom. It is open for r equal to 3 and p prime.'
+      status: proved
+      note: 'Target T6, issue #687, box B0. The kernel K2 (Volume 9, Conjecture 2.7.11 of the handbook). The cell (r, 1) over an algebraically closed field, for the valuations with a value group that is not finitely generated. This is a definition of a proposition, not an axiom. K2 is proved in Lean (T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds). This is a result of this project, and no reader outside the project has checked it.'
     - name: Singularity.LocalUniformizationNotCompleteCell
       kind: statement
       status: open
@@ -25422,7 +25482,7 @@ status:
     - name: Singularity.T6CellTableFour
       kind: structure
       status: open
-      note: 'Target T6, issue #687, box B0. The table of the cells of dimension 4. The fields two (Lipman), three (Cossart and Piltant) and complete (Knaf and Kuhlmann 2009, Theorem 1.5) are cited. The fields k2 and k3 (the kernels K2 and K3) are open.'
+      note: 'Target T6, issue #687, box B0. The table of the cells of dimension 4. The fields two (Lipman), three (Cossart and Piltant) and complete (Knaf and Kuhlmann 2009, Theorem 1.5) are cited. The field k2 is the kernel K2, and T3KernelTwo.t6CellTableFour_of_kernelThree fills it. K2 is proved in Lean (T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds). This is a result of this project, and no reader outside the project has checked it. The field k3 (the kernel K3) is open.'
     - name: Singularity.LocalUniformizationAlgClosedInDim.of_localUniformizationInDim
       kind: theorem
       status: proved
@@ -25550,7 +25610,7 @@ status:
     - name: Singularity.T6Proof.localUniformizationCellAlgClosed_three_one
       kind: theorem
       status: proved
-      note: 'Target T6, issue #687, box A7, the table of Volume 9, Section 13.10 of the handbook. The cell (3, 1) over an algebraically closed field of prime characteristic follows from the open kernel K2 (LocalUniformizationDefectOneNotFinitelyGenerated p 3). The finitely generated part is Target T1, proved by T1Proof.localUniformizationDefectOneFinitelyGeneratedFour_holds.'
+      note: 'Target T6, issue #687, box A7, the table of Volume 9, Section 13.10 of the handbook. The cell (3, 1) over an algebraically closed field of prime characteristic follows from the kernel K2 (LocalUniformizationDefectOneNotFinitelyGenerated p 3). T3KernelTwo.localUniformizationCellAlgClosed_three_one_holds proves the cell with no hypothesis. The finitely generated part is Target T1, proved by T1Proof.localUniformizationDefectOneFinitelyGeneratedFour_holds.'
     - name: Singularity.T6Proof.localUniformizationCellAlgClosed_two_two
       kind: theorem
       status: proved
@@ -25566,7 +25626,7 @@ status:
     - name: Singularity.T6Proof.localUniformizationAlgClosedFour_of_cellTable
       kind: theorem
       status: proved
-      note: 'Target T6, issue #687, box A7, Volume 9, Section 13.10 of the handbook. The table T6CellTableFour gives local uniformization in transcendence degree 4 over the algebraically closed fields of each prime characteristic. There is no hypothesis for the reduction to rank 1 or for Target T1. The table has the cited fields two, three and complete and the open fields k2 and k3 (the kernels K2 and K3), so local uniformization in dimension 4 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Target T6, issue #687, box A7, Volume 9, Section 13.10 of the handbook. The table T6CellTableFour gives local uniformization in transcendence degree 4 over the algebraically closed fields of each prime characteristic. There is no hypothesis for the reduction to rank 1 or for Target T1. The table has the cited fields two, three and complete, the field k2 (the kernel K2, proved in Lean in T3KernelTwo) and the open field k3 (the kernel K3), so local uniformization in dimension 4 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T6Proof.localUniformizationFour_of_cellTable
       kind: theorem
       status: proved
@@ -25908,7 +25968,7 @@ status:
     - name: Singularity.T0Assembly.resolutionDimFourCharP_of_kernels
       kind: theorem
       status: proved
-      note: 'Target T0, issue #702, box A1. T0KernelsFour gives ResolutionDimFourCharP with no other hypothesis. The axioms are propext, Classical.choice and Quot.sound. The kernels K2, K3, G and P are open, so T0 with no hypothesis (box A2) is not proved.'
+      note: 'Target T0, issue #702, box A1. T0KernelsFour gives ResolutionDimFourCharP with no other hypothesis. The axioms are propext, Classical.choice and Quot.sound. The kernel K2 is proved in Lean (T3KernelTwo). This is a result of this project, and no reader outside the project has checked it. The kernels K3, G and P are open, so T0 with no hypothesis (box A2) is not proved.'
     - name: Singularity.T0Assembly.regularAlterationInDim_of_kernels
       kind: theorem
       status: proved
@@ -25944,7 +26004,7 @@ status:
     - name: Singularity.T0DefectOne.localUniformizationDefectOneNotFinitelyGenerated_iff_wild
       kind: theorem
       status: proved
-      note: 'Target T0, issue #702, box B4. For a prime p, kernel K2 holds if and only if Target T3 holds. The open part of kernel K2 is Target T3.'
+      note: 'Target T0, issue #702, box B4. For a prime p, kernel K2 holds if and only if Target T3 holds. Target T3 is proved in Lean (T3Main.localUniformizationWildCorankOne_holds), so kernel K2 is proved in Lean (T3KernelTwo). This is a result of this project, and no reader outside the project has checked it.'
     - name: Singularity.T0GroundField.localUniformizationCellAlgClosed_four_of_kernels
       kind: theorem
       status: proved
@@ -25968,7 +26028,7 @@ status:
     - name: Singularity.T0GroundField.T0KernelsFourSharp
       kind: statement
       status: open
-      note: 'Target T0, issue #702, boxes B3 to B5. The hypotheses of T0KernelsFour with the parts proved on main taken out. Fields: twoDim, LocalUniformizationTrdegTwo (cited, Lipman); threeDim, localUniformization_three (cited, Cossart and Piltant); k2, LocalUniformizationWildCorankOne p 3, Target T3, the wild part of kernel K2 (open, issue #673); cell22 and cell13, LocalUniformizationCellAlgClosed p 2 2 and p 1 3 (open, kernel K3); ground, LocalUniformizationOfAlgClosedFour (open, kernel G, issue #687 item C3); patch, resolution_of_localUniformization_four (open, kernel P, issue #686). The reduction to rank 1 (rankOneReductionOverField_four), the cell (4, 0) and the parts of Targets T1 and T2 are proved, so they are not fields. This is a structure in Prop, not an axiom.'
+      note: 'Target T0, issue #702, boxes B3 to B5. The hypotheses of T0KernelsFour with the parts proved on main taken out. Fields: twoDim, LocalUniformizationTrdegTwo (cited, Lipman); threeDim, localUniformization_three (cited, Cossart and Piltant); k2, LocalUniformizationWildCorankOne p 3, Target T3, the wild part of kernel K2 (proved in Lean in T3Main, issue #673); cell22 and cell13, LocalUniformizationCellAlgClosed p 2 2 and p 1 3 (open, kernel K3); ground, LocalUniformizationOfAlgClosedFour (open, kernel G, issue #687 item C3); patch, resolution_of_localUniformization_four (open, kernel P, issue #686). The reduction to rank 1 (rankOneReductionOverField_four), the cell (4, 0) and the parts of Targets T1 and T2 are proved, so they are not fields. T3KernelTwo.t0KernelsFourSharp_of_kernels fills the field k2. This is a structure in Prop, not an axiom.'
     - name: Singularity.T0GroundField.T0KernelsFourSharp.localUniformizationAlgClosedFour
       kind: theorem
       status: proved
@@ -26204,11 +26264,11 @@ status:
     - name: Singularity.T3Assembly.propertyMWildCorankOne_of_hypotheses
       kind: theorem
       status: proved
-      note: 'Volume IX, Problem 6.1.2 and Proposition 3.50.7 of the handbook, for Target T3 (issue #673). The named hypotheses T3Hypotheses p r give PropertyMWildCorankOne p r. Target T3 is not proved: the hypotheses are not proved, and (UP) is open for r at least 3.'
+      note: 'Volume IX, Problem 6.1.2 and Proposition 3.50.7 of the handbook, for Target T3 (issue #673). The named hypotheses T3Hypotheses p r give PropertyMWildCorankOne p r. T3Main.t3Hypotheses_holds proves the hypotheses, and T3Main.propertyMWildCorankOne_holds proves Target T3 for the property M.'
     - name: Singularity.T3Assembly.localUniformizationWildCorankOne_of_hypotheses
       kind: theorem
       status: proved
-      note: 'Volume IX, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook, for Target T3 (issue #673). The named hypotheses T3Hypotheses p r give LocalUniformizationWildCorankOne p r. Target T3 is not proved: the hypotheses are not proved, and (UP) is open for r at least 3.'
+      note: 'Volume IX, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook, for Target T3 (issue #673). The named hypotheses T3Hypotheses p r give LocalUniformizationWildCorankOne p r. T3Main.t3Hypotheses_holds proves the hypotheses, and T3Main.localUniformizationWildCorankOne_holds proves Target T3.'
     - name: Singularity.T3Assembly.localUniformization_of_pDegree_le
       kind: theorem
       status: proved
@@ -26856,7 +26916,7 @@ status:
     - name: Singularity.T6DefectOneCell.localUniformizationDefectOneNotFinitelyGenerated_of_tame_of_wild
       kind: theorem
       status: proved
-      note: 'Target T6, issue #687, box B9. Target T2 (LocalUniformizationTameCorankOne) and Target T3 (LocalUniformizationWildCorankOne) give the kernel K2. The proof uses localUniformization_of_tame_of_wild. The theorem does not prove Target T2 or Target T3, and Target T3 is open.'
+      note: 'Target T6, issue #687, box B9. Target T2 (LocalUniformizationTameCorankOne) and Target T3 (LocalUniformizationWildCorankOne) give the kernel K2. The proof uses localUniformization_of_tame_of_wild. The theorem does not prove Target T2 or Target T3. Both are proved in Lean (T2Proof, T3Main), and T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds uses them. This is a result of this project, and no reader outside the project has checked it.'
     - name: Singularity.IsInT7Class
       kind: definition
       status: proved
@@ -27056,7 +27116,7 @@ status:
     - name: Singularity.T7Assembly.localUniformizationPthRootStepCellFour_of_notFinitelyGenerated
       kind: theorem
       status: proved
-      note: 'Target T7, issue #685. For a prime p, the open kernel K2 (LocalUniformizationDefectOneNotFinitelyGenerated p (n - 1)) gives Target T7 in the cell 4. The kernel K2 is not proved.'
+      note: 'Target T7, issue #685. For a prime p, the kernel K2 (LocalUniformizationDefectOneNotFinitelyGenerated p (n - 1)) gives Target T7 in the cell 4. K2 is proved in Lean (T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds). This is a result of this project, and no reader outside the project has checked it. T3KernelTwo.localUniformizationPthRootStepCellFour_holds proves the cell 4.'
     - name: Singularity.T7Assembly.localUniformizationPthRootStepCellFive_of_cells
       kind: theorem
       status: proved
@@ -27172,7 +27232,7 @@ status:
     - name: Singularity.T7Proof.regularCenterPthRootStepCellFour_of_notFinitelyGenerated
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. For a prime p, the open kernel K2 (LocalUniformizationDefectOneNotFinitelyGenerated p (n - 1)) gives T7^rc in the cell 4.'
+      note: 'Part of the work on Target T7, issue #685, Level 8, box A6. For a prime p, the kernel K2 (LocalUniformizationDefectOneNotFinitelyGenerated p (n - 1)) gives T7^rc in the cell 4. K2 is proved in Lean (T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds). This is a result of this project, and no reader outside the project has checked it. T3KernelTwo.regularCenterPthRootStepCellFour_holds proves the cell 4.'
     - name: Singularity.T7Proof.regularCenterPthRootStepCellFive_of_cells
       kind: theorem
       status: proved
@@ -31196,7 +31256,7 @@ status:
     - name: Singularity.T7OpenProblems.hasPropertyM_of_propertyMWildCorankOne
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), box C4. The tame case (Target T2, proved) and PropertyMWildCorankOne give the property M in the class C(m + 1, k) with rational rank m. Conditional on the open statement PropertyMWildCorankOne.'
+      note: 'Part of the work on Target T7 (issue #685), box C4. The tame case (Target T2, proved) and PropertyMWildCorankOne give the property M in the class C(m + 1, k) with rational rank m. Conditional on PropertyMWildCorankOne, which is proved in Lean (T3Main.propertyMWildCorankOne_holds).'
     - name: Singularity.T7OpenProblems.hasRegularCenter_of_regularCenterPthRootStepOn
       kind: theorem
       status: proved
@@ -31232,15 +31292,15 @@ status:
     - name: Singularity.T7OpenProblems.goodRingTowerBase_of_propertyMWildCorankOne
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), box C4. PropertyMWildCorankOne gives Problem 11.9.8. Conditional on the open statement PropertyMWildCorankOne.'
+      note: 'Part of the work on Target T7 (issue #685), box C4. PropertyMWildCorankOne gives Problem 11.9.8. Conditional on PropertyMWildCorankOne, which is proved in Lean (T3Main.propertyMWildCorankOne_holds).'
     - name: Singularity.T7OpenProblems.propertyMWildCorankOne_of_goodRingTowerBase
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Proposition 11.8.5, part 3: Problem 11.9.8 gives PropertyMWildCorankOne. Conditional on the open statements RationalM and PropertyMPthRootStep and the cited theorem of Temkin.'
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Proposition 11.8.5, part 3: Problem 11.9.8 gives PropertyMWildCorankOne. Conditional on RationalM (proved in Lean, T3Main.t3Hypotheses_holds), the open statement PropertyMPthRootStep and the cited theorem of Temkin.'
     - name: Singularity.T7OpenProblems.goodRingTowerBase_iff
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), box C4. Problem 11.9.8 is equivalent to PropertyMWildCorankOne. Conditional on the open statements RationalM and PropertyMPthRootStep and the cited theorem of Temkin.'
+      note: 'Part of the work on Target T7 (issue #685), box C4. Problem 11.9.8 is equivalent to PropertyMWildCorankOne. Conditional on RationalM (proved in Lean, T3Main.t3Hypotheses_holds), the open statement PropertyMPthRootStep and the cited theorem of Temkin.'
     - name: Singularity.T7OpenProblems.propertyMPthRootStepWild_of_propertyMPthRootStep
       kind: theorem
       status: proved
@@ -31256,7 +31316,7 @@ status:
     - name: Singularity.T7OpenProblems.goodRingPthRootStepDefect_of_propertyMWildCorankOne
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), box C4. PropertyMWildCorankOne gives Problem 11.9.9. Conditional on the open statement PropertyMWildCorankOne.'
+      note: 'Part of the work on Target T7 (issue #685), box C4. PropertyMWildCorankOne gives Problem 11.9.9. Conditional on PropertyMWildCorankOne, which is proved in Lean (T3Main.propertyMWildCorankOne_holds).'
     - name: Singularity.T8KernelOneCore.isInvertibleAt_of_isInvertibleAt_map
       kind: theorem
       status: proved

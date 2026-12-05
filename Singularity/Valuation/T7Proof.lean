@@ -26,7 +26,7 @@ The plain statement T7 does not give local uniformization by itself. The tower o
 * `Singularity.T7Proof.regularCenterPthRootStepCellOne_of_cited`: T7`^rc` in the cell 1, from the cited theorems.
 * `Singularity.T7Proof.regularCenterPthRootStepCellTwo_holds`: T7`^rc` in the cell 2, with no hypothesis.
 * `Singularity.T7Proof.regularCenterPthRootStepCellThree_holds`: T7`^rc` in the cell 3, with no hypothesis.
-* `Singularity.T7Proof.regularCenterPthRootStepCellFour_of_notFinitelyGenerated` and `Singularity.T7Proof.regularCenterPthRootStepCellFive_of_cells`: T7`^rc` in the cells 4 and 5, from the open kernel K2 and from the open cells `(r, s)` with `s ≥ 2`.
+* `Singularity.T7Proof.regularCenterPthRootStepCellFour_of_notFinitelyGenerated` and `Singularity.T7Proof.regularCenterPthRootStepCellFive_of_cells`: T7`^rc` in the cells 4 and 5, from the kernel K2 and from the open cells `(r, s)` with `s ≥ 2`. K2 is proved in Lean, and the cell 4 is `Singularity.T3KernelTwo.regularCenterPthRootStepCellFour_holds`.
 * `Singularity.T7Proof.regularCenterPthRootStep_of_t7RCHypotheses`: T7`^rc` from `T7RCHypotheses`.
 * `Singularity.T7Proof.hasLocalUniformization_of_t7RCHypotheses`: **the end theorem (A6, Level 8).** The theorem of Temkin and `T7RCHypotheses p n` give local uniformization for each pair of the class `C(n, k)`.
 * `Singularity.T7Proof.hasLocalUniformization_of_four_le`: **the end theorem for `n ≥ 4`.** The theorem of Temkin and T7`^rc` in the cells 4 and 5 give local uniformization for each pair of `C(n, k)`. No other input is used.
@@ -38,7 +38,7 @@ The plain statement T7 does not give local uniformization by itself. The tower o
 The end theorems use exactly these inputs. Each one is a definition of a proposition, not an axiom.
 
 * `Singularity.localUniformization_inseparable`: the theorem of Temkin [Tem13] (box C5 of #685). It is cited, and it is not proved in Lean.
-* `Singularity.RegularCenterPthRootStepCellFour p n`: T7`^rc` in the cell 4 (box C2 of #685). It is open. The kernel K2 (`Singularity.LocalUniformizationDefectOneNotFinitelyGenerated p (n - 1)`) gives it.
+* `Singularity.RegularCenterPthRootStepCellFour p n`: T7`^rc` in the cell 4 (box C2 of #685). The kernel K2 (`Singularity.LocalUniformizationDefectOneNotFinitelyGenerated p (n - 1)`) gives it. K2 is proved in Lean (`Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`), so this input is proved (`Singularity.T3KernelTwo.regularCenterPthRootStepCellFour_holds`). This is a result of this project, and no reader outside the project has checked it.
 * `Singularity.RegularCenterPthRootStepCellFive p n`: T7`^rc` in the cell 5 (box C1 of #685). It is open. The cells `(r, s)` with `r + s = n` and `s ≥ 2` (`Singularity.LocalUniformizationCellAlgClosed p r s`) give it.
 * `Singularity.LocalUniformizationTrdegTwo` and `Singularity.localUniformization_three`: the theorems of Lipman [Abh56s] and of Cossart and Piltant [CP08], [CP09]. They are cited, and they are needed only for `n = 2` and `n = 3`.
 
@@ -58,7 +58,7 @@ The end theorem is Volume 9, Theorem 11.1.8, part 1 (`Singularity.hasLocalUnifor
 
 ## What is not proved
 
-* T7`^rc` in the cells 4 and 5 is open for `n ≥ 4`. So local uniformization in `C(n, k)` is not proved for `n ≥ 4`. For `n = 4` this is the open case of local uniformization in dimension 4 for the pairs of `C(4, k)`.
+* T7`^rc` in the cell 5 is open for `n ≥ 4`. So local uniformization in `C(n, k)` is not proved for `n ≥ 4`. T7`^rc` in the cell 4 is proved in Lean from the kernel K2 (`Singularity.T3KernelTwo.regularCenterPthRootStepCellFour_holds`). For `n = 4` this is the open case of local uniformization in dimension 4 for the pairs of `C(4, k)`.
 * The theorem of Temkin and the theorems of Lipman and of Cossart and Piltant are cited. They are not proved in Lean.
 * The file does not prove that T7 in a cell gives local uniformization in the cell. Remark 11.1.9 explains why the known argument is circular.
 
@@ -108,7 +108,7 @@ def RegularCenterPthRootStepCellThree (p n : ℕ) : Prop :=
   RegularCenterPthRootStepOn.{u} p n fun (K : Type u) [Field K] (V : ValuationSubring K) =>
     4 ≤ n ∧ rationalRank V + 1 = n ∧ Module.Finite ℤ (Additive V.ValueGroupˣ)
 
-/-- **T7`^rc` in the cell 4** (Volume 9, Definitions 11.1.3 and 11.1.4): the statement `Singularity.RegularCenterPthRootStep p n` when `n ≥ 4`, `r + 1 = n` for the rational rank `r` of `V`, and the value group of `V` is not finitely generated. The condition is the condition of `Singularity.LocalUniformizationPthRootStepCellFour`. This is a definition of a proposition, not an axiom. It is open (box C2 of #685). The kernel K2 gives it (`Singularity.T7Proof.regularCenterPthRootStepCellFour_of_notFinitelyGenerated`). -/
+/-- **T7`^rc` in the cell 4** (Volume 9, Definitions 11.1.3 and 11.1.4): the statement `Singularity.RegularCenterPthRootStep p n` when `n ≥ 4`, `r + 1 = n` for the rational rank `r` of `V`, and the value group of `V` is not finitely generated. The condition is the condition of `Singularity.LocalUniformizationPthRootStepCellFour`. This is a definition of a proposition, not an axiom. The kernel K2 gives it (`Singularity.T7Proof.regularCenterPthRootStepCellFour_of_notFinitelyGenerated`). It is proved in Lean for a prime `p` (`Singularity.T3KernelTwo.regularCenterPthRootStepCellFour_holds`, box C2 of #685). -/
 def RegularCenterPthRootStepCellFour (p n : ℕ) : Prop :=
   RegularCenterPthRootStepOn.{u} p n fun (K : Type u) [Field K] (V : ValuationSubring K) =>
     4 ≤ n ∧ rationalRank V + 1 = n ∧ ¬ Module.Finite ℤ (Additive V.ValueGroupˣ)
@@ -118,13 +118,13 @@ def RegularCenterPthRootStepCellFive (p n : ℕ) : Prop :=
   RegularCenterPthRootStepOn.{u} p n fun (K : Type u) [Field K] (V : ValuationSubring K) =>
     4 ≤ n ∧ rationalRank V + 2 ≤ n
 
-/-- **The inputs of T7`^rc` that are not proved in Lean.** The fields `trdegTwo` and `three` are the cited theorems of `Singularity.T7Hypotheses`: local uniformization in transcendence degree 2 (Abhyankar [Abh56s], in the form of Volume 5, Proposition 3.1.2) and in transcendence degree 3 (Cossart and Piltant [CP08], [CP09]). They give the cell 1. The fields `cellFour` and `cellFive` are open: T7`^rc` in the cells 4 and 5 (boxes C2 and C1 of #685). The cells 2 and 3 are not fields, because they are proved. So the structure is not proved. For `n ≤ 3` the open fields hold, because the cells 4 and 5 are empty (`Singularity.T7RCHypotheses.of_le_three`). -/
+/-- **The inputs of T7`^rc` that are not proved in Lean.** The fields `trdegTwo` and `three` are the cited theorems of `Singularity.T7Hypotheses`: local uniformization in transcendence degree 2 (Abhyankar [Abh56s], in the form of Volume 5, Proposition 3.1.2) and in transcendence degree 3 (Cossart and Piltant [CP08], [CP09]). They give the cell 1. The fields `cellFour` and `cellFive` are T7`^rc` in the cells 4 and 5 (boxes C2 and C1 of #685). The field `cellFive` is open. The field `cellFour` is proved in Lean (`Singularity.T3KernelTwo.regularCenterPthRootStepCellFour_holds`), and `Singularity.T3KernelTwo.t7RCHypotheses_of_cellFive` builds the structure without it. The cells 2 and 3 are not fields, because they are proved. So the structure is not proved. For `n ≤ 3` the open fields hold, because the cells 4 and 5 are empty (`Singularity.T7RCHypotheses.of_le_three`). -/
 structure T7RCHypotheses (p n : ℕ) : Prop where
   /-- Local uniformization in transcendence degree 2 over each field (cited, Volume 5, Proposition 3.1.2). -/
   trdegTwo : LocalUniformizationTrdegTwo.{u}
   /-- Local uniformization in transcendence degree 3, the theorem of Cossart and Piltant (cited). -/
   three : localUniformization_three.{u}
-  /-- T7`^rc` in the cell 4 (open). -/
+  /-- T7`^rc` in the cell 4 (proved in Lean, `Singularity.T3KernelTwo.regularCenterPthRootStepCellFour_holds`). -/
   cellFour : RegularCenterPthRootStepCellFour.{u} p n
   /-- T7`^rc` in the cell 5 (open). -/
   cellFive : RegularCenterPthRootStepCellFive.{u} p n
@@ -262,7 +262,7 @@ theorem regularCenterPthRootStepCellThree_holds (p n : ℕ) [hp : Fact p.Prime] 
       T1Proof.localUniformizationDefectOneFinitelyGenerated_holds p r k L hL' htrL W hW1 hresW hfgW
         (hrW.trans hr)
 
-/-- **T7`^rc` in the cell 4, from the kernel K2.** Let `p` be a prime. The kernel K2 for `r = n - 1` (`Singularity.LocalUniformizationDefectOneNotFinitelyGenerated p (n - 1)`, Volume 9, Conjecture 2.7.11, open) gives T7`^rc` in the cell 4. After the step, the value group of `W` is not finitely generated, because the value group of `V` is a subgroup of it. -/
+/-- **T7`^rc` in the cell 4, from the kernel K2.** Let `p` be a prime. The kernel K2 for `r = n - 1` (`Singularity.LocalUniformizationDefectOneNotFinitelyGenerated p (n - 1)`, Volume 9, Conjecture 2.7.11) gives T7`^rc` in the cell 4. After the step, the value group of `W` is not finitely generated, because the value group of `V` is a subgroup of it. K2 is proved in Lean (`Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`), and the cell 4 is `Singularity.T3KernelTwo.regularCenterPthRootStepCellFour_holds`. -/
 theorem regularCenterPthRootStepCellFour_of_notFinitelyGenerated [Fact p.Prime]
     (h : LocalUniformizationDefectOneNotFinitelyGenerated.{u} p (n - 1)) :
     RegularCenterPthRootStepCellFour.{u} p n := by

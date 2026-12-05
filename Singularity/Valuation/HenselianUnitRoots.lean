@@ -14,7 +14,7 @@ import Singularity.Algebra.Hensel
 
 Let `R` be a henselian local ring and let `d` be a natural number such that `d` is a unit in `R`. This file proves that each element of `1 + m` has exactly one `d`-th root in `1 + m`, where `m` is the maximal ideal of `R`. If the residue field of `R` is separably closed, for example algebraically closed, then each unit of `R` is a `d`-th power and `R` has a primitive `d`-th root of unity. The main result is the root step: let `Ω` be a domain that contains `R`, let `y ∈ Ω` and let `u` be a unit of `R` with `y ^ d = u`. Then `y ∈ R`.
 
-This is the ring form of Volume 9, Lemma 3.55.10 of the handbook (units and roots), which is used in the proof of Lemma 3.55.17 (the value group from the support). The statement is a step for the milestone HR2. It gives the algebraic core of the statement on the value group from the support, an item of the acceptance list of the milestone, which is used for Target T2 of the milestone HR2 (the tame part of the transcendence defect 1). Target T2 and Target T3 of the milestone HR2 are open and they are not proved.
+This is the ring form of Volume 9, Lemma 3.55.10 of the handbook (units and roots), which is used in the proof of Lemma 3.55.17 (the value group from the support). The statement is a step for the milestone HR2. It gives the algebraic core of the statement on the value group from the support, an item of the acceptance list of the milestone, which is used for Target T2 of the milestone HR2 (the tame part of the transcendence defect 1). This file does not prove Target T2 or Target T3 of the milestone HR2. They are proved in Lean in `Singularity/Valuation/T2Proof.lean` and `Singularity/Valuation/T3Main.lean`.
 
 ## Main definitions
 
@@ -44,7 +44,7 @@ The handbook asks that the residue field is algebraically closed. The proofs nee
 * Part 1 of Lemma 3.55.10 (each unit is `c (1 + μ)` with `c` in the field `k` and `μ ∈ m`) is not proved. It needs a coefficient field `k` in `R`.
 * The valued field form of part 3 is not proved. The step from "`y` and `z` have the same value" to "`y ^ d / z ^ d` is a unit of the valuation ring" is not formalized.
 * Lemma 3.55.17 of Volume 9 (the value group from the support) is not proved.
-* Target T2 and Target T3 of the milestone HR2 are open and they are not proved.
+* This file does not prove Target T2 or Target T3 of the milestone HR2. They are proved in Lean in `Singularity/Valuation/T2Proof.lean` and `Singularity/Valuation/T3Main.lean`.
 
 ## References
 

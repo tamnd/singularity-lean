@@ -13,7 +13,7 @@ import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
 Let `W` be a vector space over `ℚ`, let `Γ` be an additive subgroup of `W` and let `n ≠ 0` be a natural number. This file proves that elements `c_1, ..., c_d` of `W` can be moved inside their cosets `c_i + n Γ` to elements that are linearly independent over `ℚ`, when `Γ` is not contained in the span of fewer than `d` vectors. This is true for example when `Γ` contains `m` elements that are linearly independent over `ℚ` and `d ≤ m`.
 
-This is the combinatorial step of the lemma of the handbook on a `p`-basis of the completion with independent values (Volume 9, Section 6.8). There a `p`-basis `c_1, ..., c_d` is replaced by the elements `c_i w_i ^ p`. Their values are `ν(c_i) + p ν(w_i)`, so they are in the cosets `ν(c_i) + p Γ` of the value group `Γ`. The statement is a step for the milestone HR2. Target T3 of the milestone HR2 is open and it is not proved here.
+This is the combinatorial step of the lemma of the handbook on a `p`-basis of the completion with independent values (Volume 9, Section 6.8). There a `p`-basis `c_1, ..., c_d` is replaced by the elements `c_i w_i ^ p`. Their values are `ν(c_i) + p ν(w_i)`, so they are in the cosets `ν(c_i) + p Γ` of the value group `Γ`. The statement is a step for the milestone HR2. This file does not prove Target T3 of the milestone HR2. It is proved in Lean in `Singularity/Valuation/T3Main.lean`.
 
 ## Main definitions
 
@@ -38,7 +38,7 @@ The hypothesis on `Γ` is written with families `v : Fin k → W` for `k < d`, a
 ## What is not proved
 
 * The lemma of the handbook on a `p`-basis of the completion with independent values is not proved here. This file gives only its combinatorial step in the value group. The step from the values to the elements `c_i w_i ^ p` of the field is not formalized.
-* Target T3 of the milestone HR2 is open and it is not proved.
+* This file does not prove Target T3 of the milestone HR2. It is proved in Lean in `Singularity/Valuation/T3Main.lean`.
 
 ## References
 

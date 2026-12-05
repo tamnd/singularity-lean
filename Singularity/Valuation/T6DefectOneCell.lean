@@ -13,7 +13,7 @@ import Singularity.Valuation.TameCorankOne
 
 This file is Level 6 of Target T6 of the milestone S15 (issue #687). It serves boxes B9 and A6. Over an algebraically closed field, the cell `(r, 1)` with a finitely generated value group is the statement of Target T1, and Target T1 is proved (`Singularity.T1Proof.localUniformizationDefectOneFinitelyGenerated_holds`, #667). So the finitely generated part of the cell `(3, 1)` holds with no hypothesis. So the hypothesis `hT1` of the main theorems of `Singularity/Valuation/T6Statements.lean` is proved. The main theorems without `hT1` and without `hred` are in `Singularity/Valuation/T6Proof.lean` (box A7). It also proves that Target T2 (the tame part) and Target T3 (the wild part) give the kernel K2. Target T2 is proved (`Singularity.T2Proof.localUniformizationTameCorankOne_holds`, #580), so Target T3 alone gives K2 and the cell `(r, 1)`.
 
-Local uniformization in characteristic `p` and dimension 4 is open. This file does not prove it. The kernel K2 stays open, because Target T3 is open.
+Local uniformization in characteristic `p` and dimension 4 is open. This file does not prove it. Target T3 is proved in Lean (`Singularity.T3Main.localUniformizationWildCorankOne_holds`), so the kernel K2 is proved in Lean (`Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`). This is a result of this project, and no reader outside the project has checked it.
 
 ## Main results
 
@@ -33,8 +33,8 @@ Local uniformization in characteristic `p` and dimension 4 is open. This file do
 
 ## What is not proved
 
-* The kernels K2 and K3 are open fields of the table, and the ground field statement is open. So local uniformization in dimension 4 is not proved.
-* Target T3 is a hypothesis of the reduction of K2, and it is open (#673). The four fields of `T3Hypotheses` are not proved. The field `stepByPthRoot` is open for `r ≥ 3`.
+* The kernel K3 is an open field of the table, and the ground field statement is open. So local uniformization in dimension 4 is not proved. The field `k2` of the table is proved in Lean (`Singularity.T3KernelTwo.t6CellTableFour_of_kernelThree`).
+* This file does not prove Target T3. Target T3 is a hypothesis of the reduction of K2. It is proved in Lean in `Singularity/Valuation/T3Main.lean` (#673), and `Singularity/Valuation/T3KernelTwo.lean` proves K2 from it. This is a result of this project, and no reader outside the project has checked it.
 
 ## References
 
@@ -69,7 +69,7 @@ theorem localUniformizationDefectOneFinitelyGeneratedFour_holds :
   haveI : Fact p.Prime := ⟨hp⟩
   T1Proof.localUniformizationDefectOneFinitelyGeneratedFour_holds p
 
-/-- **The kernel K2 gives the cell `(r, 1)` over an algebraically closed field** (box B9 of #687). Let `p` be prime. The part of the cell with a finitely generated value group is Target T1, and it is proved (`Singularity.T1Proof.localUniformizationDefectOneFinitelyGenerated_holds`). So K2 is the only open part of the cell. The theorem does not prove K2. -/
+/-- **The kernel K2 gives the cell `(r, 1)` over an algebraically closed field** (box B9 of #687). Let `p` be prime. The part of the cell with a finitely generated value group is Target T1, and it is proved (`Singularity.T1Proof.localUniformizationDefectOneFinitelyGenerated_holds`). So K2 is the only other part of the cell. The theorem does not prove K2. K2 is proved in Lean (`Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`), and the cell is `Singularity.T3KernelTwo.localUniformizationCellAlgClosed_defectOne_holds`. -/
 theorem localUniformizationCellAlgClosed_defectOne_of_notFinitelyGenerated (hp : p.Prime)
     (h : LocalUniformizationDefectOneNotFinitelyGenerated.{u} p r) :
     LocalUniformizationCellAlgClosed.{u} p r 1 :=
@@ -77,7 +77,7 @@ theorem localUniformizationCellAlgClosed_defectOne_of_notFinitelyGenerated (hp :
   localUniformizationCellAlgClosed_defectOne
     (T1Proof.localUniformizationDefectOneFinitelyGenerated_holds p r) h
 
-/-- **Target T2 and Target T3 give the kernel K2** (box B9 of #687). Over an algebraically closed field `k`, a residue field that is algebraic over `k` is `k` (`Singularity.surjective_algebraMap_residueField_iff`). So a valuation of K2 is in the class of Targets T2 and T3, and `Singularity.localUniformization_of_tame_of_wild` gives local uniformization. Target T2 is proved (`Singularity.T2Proof.localUniformizationTameCorankOne_holds`), and `localUniformizationDefectOneNotFinitelyGenerated_of_wild` uses it. The theorem does not prove Target T3, which is open. -/
+/-- **Target T2 and Target T3 give the kernel K2** (box B9 of #687). Over an algebraically closed field `k`, a residue field that is algebraic over `k` is `k` (`Singularity.surjective_algebraMap_residueField_iff`). So a valuation of K2 is in the class of Targets T2 and T3, and `Singularity.localUniformization_of_tame_of_wild` gives local uniformization. Target T2 is proved (`Singularity.T2Proof.localUniformizationTameCorankOne_holds`), and `localUniformizationDefectOneNotFinitelyGenerated_of_wild` uses it. The theorem does not prove Target T3. Target T3 is proved in Lean (`Singularity.T3Main.localUniformizationWildCorankOne_holds`). -/
 theorem localUniformizationDefectOneNotFinitelyGenerated_of_tame_of_wild
     (hT : LocalUniformizationTameCorankOne.{u} p r)
     (hW : LocalUniformizationWildCorankOne.{u} p r) :
@@ -86,7 +86,7 @@ theorem localUniformizationDefectOneNotFinitelyGenerated_of_tame_of_wild
   exact localUniformization_of_tame_of_wild hT hW k K hK htr V hV
     ((surjective_algebraMap_residueField_iff V).mpr h0) hr
 
-/-- **Target T3 gives the kernel K2** (box B9 of #687). Let `p` be prime. Target T2 is proved (`Singularity.T2Proof.localUniformizationTameCorankOne_holds`), so `localUniformizationDefectOneNotFinitelyGenerated_of_tame_of_wild` needs only Target T3. The theorem does not prove Target T3, which is open. -/
+/-- **Target T3 gives the kernel K2** (box B9 of #687). Let `p` be prime. Target T2 is proved (`Singularity.T2Proof.localUniformizationTameCorankOne_holds`), so `localUniformizationDefectOneNotFinitelyGenerated_of_tame_of_wild` needs only Target T3. The theorem does not prove Target T3. Target T3 is proved in Lean (`Singularity.T3Main.localUniformizationWildCorankOne_holds`), and `Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds` applies this theorem to it. -/
 theorem localUniformizationDefectOneNotFinitelyGenerated_of_wild (hp : p.Prime)
     (hW : LocalUniformizationWildCorankOne.{u} p r) :
     LocalUniformizationDefectOneNotFinitelyGenerated.{u} p r :=
@@ -94,14 +94,14 @@ theorem localUniformizationDefectOneNotFinitelyGenerated_of_wild (hp : p.Prime)
   localUniformizationDefectOneNotFinitelyGenerated_of_tame_of_wild
     (T2Proof.localUniformizationTameCorankOne_holds p r) hW
 
-/-- **Target T3 gives the cell `(r, 1)` over an algebraically closed field** (box B9 of #687). Let `p` be prime. Target T1 and Target T2 are proved, so Target T3 is the only open input of the cell. The theorem does not prove Target T3, which is open. -/
+/-- **Target T3 gives the cell `(r, 1)` over an algebraically closed field** (box B9 of #687). Let `p` be prime. Target T1 and Target T2 are proved, so Target T3 is the only input of the cell. The theorem does not prove Target T3. Target T3 is proved in Lean, and the cell is `Singularity.T3KernelTwo.localUniformizationCellAlgClosed_defectOne_holds`. -/
 theorem localUniformizationCellAlgClosed_defectOne_of_wild (hp : p.Prime)
     (hW : LocalUniformizationWildCorankOne.{u} p r) :
     LocalUniformizationCellAlgClosed.{u} p r 1 :=
   localUniformizationCellAlgClosed_defectOne_of_notFinitelyGenerated hp
     (localUniformizationDefectOneNotFinitelyGenerated_of_wild hp hW)
 
-/-- **The hypotheses of Target T3 give the cell `(r, 1)` over an algebraically closed field.** Let `p` be prime. The four named hypotheses `Singularity.T3Assembly.T3Hypotheses p r` give Target T3 (`Singularity.T3Assembly.localUniformizationWildCorankOne_of_hypotheses`), and Target T3 gives the cell. The hypotheses are not proved, and the field `stepByPthRoot` is open for `r ≥ 3`. -/
+/-- **The hypotheses of Target T3 give the cell `(r, 1)` over an algebraically closed field.** Let `p` be prime. The four named hypotheses `Singularity.T3Assembly.T3Hypotheses p r` give Target T3 (`Singularity.T3Assembly.localUniformizationWildCorankOne_of_hypotheses`), and Target T3 gives the cell. The theorem does not prove the hypotheses. They are proved in Lean (`Singularity.T3Main.t3Hypotheses_holds`). -/
 theorem localUniformizationCellAlgClosed_defectOne_of_t3Hypotheses (hp : p.Prime)
     (h : T3Assembly.T3Hypotheses.{u} p r) : LocalUniformizationCellAlgClosed.{u} p r 1 :=
   localUniformizationCellAlgClosed_defectOne_of_wild hp

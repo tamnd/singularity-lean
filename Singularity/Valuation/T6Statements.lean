@@ -20,10 +20,10 @@ Local uniformization in characteristic `p` and dimension 4 is open. This file do
 * `Singularity.IsCompleteCase`: the complete case. The function field lies in the completion of a subfield on which the valuation is an Abhyankar valuation.
 * `Singularity.LocalUniformizationCompleteCase`: the complete case has local uniformization. This is cited from [KK09, Theorem 1.5].
 * `Singularity.LocalUniformizationAbhyankarInseparable`: the Abhyankar valuations have local uniformization over each field, with no condition on the residue field. This is cited from [Cut20].
-* `Singularity.LocalUniformizationDefectOneNotFinitelyGenerated`: the kernel K2, the cell `(r, 1)` with a value group that is not finitely generated. This is open for `r = 3`.
+* `Singularity.LocalUniformizationDefectOneNotFinitelyGenerated`: the kernel K2, the cell `(r, 1)` with a value group that is not finitely generated. It is proved in Lean for each prime `p` (`Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`). This is a result of this project, and no reader outside the project has checked it.
 * `Singularity.LocalUniformizationNotCompleteCell`: the kernel K3, the cell `(r, s)` outside the complete case. This is open for `r ≤ 2` and `r + s = 4`.
 * `Singularity.LocalUniformizationOfAlgClosedFour`: the ground field, from algebraically closed fields to all fields in dimension 4. This is open.
-* `Singularity.T6CellTableFour`: the table of the cells of dimension 4, with three cited fields and two open fields.
+* `Singularity.T6CellTableFour`: the table of the cells of dimension 4, with three cited fields and the fields K2 and K3. K2 is proved in Lean, and K3 is open.
 
 ## Main results
 
@@ -59,7 +59,7 @@ Arrow (a) is the hypothesis `RankOneReductionOverField k 4` for each algebraical
 ## What is not proved
 
 * Local uniformization in characteristic `p` and dimension 4 is open. The main theorems are conditional. They do not prove it.
-* The kernels K2 and K3 and the ground field statement are open problems. They are fields or hypotheses of the main theorems.
+* The kernel K3 and the ground field statement are open problems. They are fields or hypotheses of the main theorems. The kernel K2 is a field of the table. It is proved in Lean in `Singularity/Valuation/T3KernelTwo.lean` (`Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`). This is a result of this project, and no reader outside the project has checked it.
 * The complete case [KK09, Theorem 1.5], the theorem of Cutkosky [Cut20], the theorem of Lipman in transcendence degree 2 and the theorem of Cossart and Piltant in transcendence degree 3 are cited. They are not proved in Lean. The file does not check that the hypotheses of [KK09] and [Cut20] match the form of `HasLocalUniformization` exactly.
 * Arrow (a), the reduction to rank 1 over a field, is a hypothesis in this file. Boxes B5 and A1 of #687 prove the form `Singularity.RankOneReductionInDim` (`Singularity.T6RankReduction.rankOneReductionInDim_holds`). Box A7 proves the form over a fixed field from local uniformization in lower transcendence degree (`Singularity.T6Proof.rankOneReductionOverField_of_lt`).
 * Target T1 is a hypothesis of the main theorems. It is proved in `Singularity/Valuation/T1Proof.lean` (`Singularity.T1Proof.localUniformizationDefectOneFinitelyGeneratedFour_holds`). This file does not import that proof. The main theorems of `Singularity/Valuation/T6Proof.lean` (box A7) do not have this hypothesis.
@@ -140,7 +140,7 @@ def LocalUniformizationAbhyankarInseparable : Prop :=
 
 /-- **The kernel K2** (Volume 9, Conjecture 2.7.11 of the handbook): the cell `(r, 1)` over an algebraically closed field `k` of characteristic `p`, for the valuations with a value group that is not finitely generated.
 
-Status: open for `r = 3` and `p` prime. It is a definition of a proposition, not an axiom. The finitely generated part of the cell is Target T1 (`Singularity.LocalUniformizationDefectOneFinitelyGenerated`), and the two parts give the cell (`Singularity.localUniformizationCellAlgClosed_defectOne`). -/
+Status: proved in Lean for each prime `p` and each `r` (`Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`), from Target T3. This is a result of this project, and no reader outside the project has checked it. It is a definition of a proposition, not an axiom. The finitely generated part of the cell is Target T1 (`Singularity.LocalUniformizationDefectOneFinitelyGenerated`), and the two parts give the cell (`Singularity.localUniformizationCellAlgClosed_defectOne`). -/
 def LocalUniformizationDefectOneNotFinitelyGenerated (p r : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = (r + 1 : ℕ) →
@@ -164,7 +164,7 @@ Status: open. It is a definition of a proposition, not an axiom. No reduction fr
 def LocalUniformizationOfAlgClosedFour : Prop :=
   ∀ p : ℕ, p.Prime → LocalUniformizationAlgClosedInDim.{u} p 4 → LocalUniformizationInDim.{u} p 4
 
-/-- **The table of the cells of dimension 4** (Volume 9, Section 2.7 of the handbook). The fields `two`, `three` and `complete` are cited theorems. The fields `k2` and `k3` are open problems. So the structure is not proved. The main theorems of this file take it as a hypothesis. -/
+/-- **The table of the cells of dimension 4** (Volume 9, Section 2.7 of the handbook). The fields `two`, `three` and `complete` are cited theorems. The field `k2` is proved in Lean (`Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`). The field `k3` is an open problem. So the structure is not proved. `Singularity.T3KernelTwo.t6CellTableFour_of_kernelThree` builds it from the other four fields. The main theorems of this file take it as a hypothesis. -/
 structure T6CellTableFour : Prop where
   /-- The theorem of Lipman in transcendence degree 2 over each field (cited). -/
   two : LocalUniformizationTrdegTwo.{u}
@@ -172,7 +172,7 @@ structure T6CellTableFour : Prop where
   three : localUniformization_three.{u}
   /-- The complete case [KK09, Theorem 1.5] over an algebraically closed field (cited). -/
   complete : ∀ p : ℕ, p.Prime → LocalUniformizationCompleteCase.{u} p
-  /-- The kernel K2 in the cell `(3, 1)` (open). -/
+  /-- The kernel K2 in the cell `(3, 1)` (proved in Lean, `Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`). -/
   k2 : ∀ p : ℕ, p.Prime → LocalUniformizationDefectOneNotFinitelyGenerated.{u} p 3
   /-- The kernel K3 in the cells `(2, 2)` and `(1, 3)` (open). -/
   k3 : ∀ p : ℕ, p.Prime → ∀ r s : ℕ, r + s = 4 → r ≤ 2 →
@@ -323,7 +323,7 @@ theorem localUniformizationCellAlgClosed_four_of_cellTable (h : T6CellTableFour.
 * `hred`: arrow (a), the reduction to rank 1 in transcendence degree 4 over each algebraically closed field of characteristic `p` (`Singularity.RankOneReductionOverField`). Box A7 of #687 proves it from the fields `two` and `three` of the table (`Singularity.T6Proof.rankOneReductionOverField_four`).
 * `hT1`: Target T1 in dimension 4 (`Singularity.LocalUniformizationDefectOneFinitelyGeneratedFour`). It is proved in `Singularity/Valuation/T1Proof.lean`. `Singularity.T6Proof.localUniformizationAlgClosedFour_of_cellTable` is this theorem without `hred` and `hT1`.
 
-Then local uniformization holds in transcendence degree 4 over the algebraically closed fields of each characteristic `p`. The table has the open fields K2 and K3, so this theorem does not prove local uniformization in dimension 4. -/
+Then local uniformization holds in transcendence degree 4 over the algebraically closed fields of each characteristic `p`. The table has the open field K3, so this theorem does not prove local uniformization in dimension 4. The field K2 is proved in Lean in `Singularity/Valuation/T3KernelTwo.lean`. -/
 theorem localUniformizationAlgClosedFour_of_cellTable_of_arrows (h : T6CellTableFour.{u})
     (hred : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p],
       RankOneReductionOverField.{u} k 4)

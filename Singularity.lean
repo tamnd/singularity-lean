@@ -872,3 +872,4 @@ import Singularity.Valuation.T6DefectOneCell
 import Singularity.Valuation.T7Tower
 import Singularity.Valuation.T7Proof
 import Singularity.Valuation.T7OpenProblems
+import Singularity.Valuation.T3KernelTwo

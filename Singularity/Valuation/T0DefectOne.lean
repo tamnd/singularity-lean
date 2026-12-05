@@ -12,7 +12,7 @@ import Singularity.Valuation.T6Statements
 
 This file is Level 2 of the Lean work on Target T0 (milestone S17, issue #702), boxes B3 and B4. Target T0 is resolution of singularities in characteristic `p` and dimension 4 (`Singularity.ResolutionDimFourCharP`). T0 with no hypothesis is the open problem `Res(p, 4)`. This file does not prove it.
 
-Let `p` be a prime and let `k` be an algebraically closed field of characteristic `p`. The cell `(r, 1)` over `k` (`Singularity.LocalUniformizationCellAlgClosed p r 1`) splits by the value group (Volume 9, Proposition 14.4.4 of the handbook). The part with a finitely generated value group is Target T1, proved on main for each `r` (box B3). The other part is kernel K2 (`Singularity.LocalUniformizationDefectOneNotFinitelyGenerated p r`, box B4). Kernel K2 splits again by the rank of `Γ/pΓ`. The tame part is Target T2, proved on main for each `r`. The wild part is Target T3 (`Singularity.LocalUniformizationWildCorankOne p r`), and it is open for `r = 3`. A wild value group is not finitely generated, so Target T3 is a part of kernel K2.
+Let `p` be a prime and let `k` be an algebraically closed field of characteristic `p`. The cell `(r, 1)` over `k` (`Singularity.LocalUniformizationCellAlgClosed p r 1`) splits by the value group (Volume 9, Proposition 14.4.4 of the handbook). The part with a finitely generated value group is Target T1, proved on main for each `r` (box B3). The other part is kernel K2 (`Singularity.LocalUniformizationDefectOneNotFinitelyGenerated p r`, box B4). Kernel K2 splits again by the rank of `Γ/pΓ`. The tame part is Target T2, proved on main for each `r`. The wild part is Target T3 (`Singularity.LocalUniformizationWildCorankOne p r`). It is proved in Lean (`Singularity.T3Main.localUniformizationWildCorankOne_holds`), so kernel K2 is proved in Lean (`Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`). This is a result of this project, and no reader outside the project has checked it. A wild value group is not finitely generated, so Target T3 is a part of kernel K2.
 
 ## Main results
 
@@ -31,7 +31,7 @@ This file uses the theorems of Target T6 for the cell `(r, 1)` (`Singularity/Val
 
 ## What is not proved
 
-This file does not prove kernel K2 or Target T3. They are open for `r = 3` and `p` prime. The file proves only the splits and uses the proved Targets T1 and T2. The ground field is not treated here: the statements of this file are over the algebraically closed fields. The change to each field of characteristic `p` is kernel G (`Singularity/Valuation/T0GroundField.lean`).
+This file does not prove kernel K2 or Target T3. They are proved in Lean in `Singularity/Valuation/T3Main.lean` and `Singularity/Valuation/T3KernelTwo.lean`. The cell `(r, 1)` over the algebraically closed fields is `Singularity.T3KernelTwo.localUniformizationCellAlgClosed_defectOne_holds`. The file proves only the splits and uses the proved Targets T1 and T2. The ground field is not treated here: the statements of this file are over the algebraically closed fields. The change to each field of characteristic `p` is kernel G (`Singularity/Valuation/T0GroundField.lean`).
 
 ## References
 
@@ -72,7 +72,7 @@ theorem localUniformizationCellAlgClosed_defectOne_iff_wild (hp : p.Prime) :
   ⟨localUniformizationWildCorankOne_of_cellAlgClosed,
     T6DefectOneCell.localUniformizationCellAlgClosed_defectOne_of_wild hp⟩
 
-/-- **Kernel K2 is Target T3.** For a prime `p`, kernel K2 holds if and only if Target T3 holds. The tame part of kernel K2 is Target T2, and it is proved. So the open part of kernel K2 is Target T3. -/
+/-- **Kernel K2 is Target T3.** For a prime `p`, kernel K2 holds if and only if Target T3 holds. The tame part of kernel K2 is Target T2, and it is proved. So the other part of kernel K2 is Target T3. Target T3 is proved in Lean (`Singularity.T3Main.localUniformizationWildCorankOne_holds`), so kernel K2 holds (`Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`). -/
 theorem localUniformizationDefectOneNotFinitelyGenerated_iff_wild (hp : p.Prime) :
     LocalUniformizationDefectOneNotFinitelyGenerated.{u} p r ↔
       LocalUniformizationWildCorankOne.{u} p r :=

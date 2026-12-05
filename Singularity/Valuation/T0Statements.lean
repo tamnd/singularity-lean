@@ -36,7 +36,7 @@ The cells of `T0KernelsFour` are the cells of `localUniformizationFour_of_cells`
 
 ## What is not proved
 
-This file does not prove any field of the structures. The fields `cell31`, `cell22`, `cell13` and `patch` of `T0KernelsFour` are open problems in characteristic `p`. A proof of T0 needs a proof of each open kernel: K2 (the cell `(3, 1)` with a value group that is not finitely generated), K3 (the cells `(2, 2)` and `(1, 3)` outside the complete case), G (the change from an algebraically closed field to each field of characteristic `p`) and P (the patching in dimension 4).
+This file does not prove any field of the structures. The fields `cell31`, `cell22`, `cell13` and `patch` of `T0KernelsFour` are open problems in characteristic `p`. A proof of T0 needs a proof of each kernel: K2 (the cell `(3, 1)` with a value group that is not finitely generated, over an algebraically closed field), K3 (the cells `(2, 2)` and `(1, 3)` outside the complete case), G (the change from an algebraically closed field to each field of characteristic `p`) and P (the patching in dimension 4). K2 is proved in Lean (`Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`). This is a result of this project, and no reader outside the project has checked it. K3, G and P are open.
 
 ## References
 
@@ -92,7 +92,7 @@ structure T0KernelsFour : Prop where
   rankOne : ∀ p : ℕ, p.Prime → RankOneReductionInDim.{u} p 4
   /-- Cited in part, with the rest in kernel G. The Abhyankar cell `(4, 0)` for each prime `p` (`Singularity.LocalUniformizationAbhyankarCell`). Knaf and Kuhlmann [KK05] prove it when the residue field is separable over `k`, for example over a perfect field. The cell asks for each field `k` of characteristic `p`, and the change of the ground field is kernel G (Target T6, milestone #687, item C3). -/
   cell40 : ∀ p : ℕ, p.Prime → LocalUniformizationAbhyankarCell.{u} p 4
-  /-- Open kernels K2 and G. The cell `(3, 1)` for each prime `p` (`Singularity.LocalUniformizationDefectOneCell`). Over an algebraically closed field, the part with a finitely generated value group is Target T1 (milestone #509), proved on main as `Singularity.T1Proof.localUniformizationDefectOneFinitelyGenerated_holds`. The part with a value group that is not finitely generated is kernel K2 (Targets T2 and T3, milestones #580 and #673). The change to each field of characteristic `p` is kernel G (milestone #687, item C3). -/
+  /-- Open kernel G, with kernel K2. The cell `(3, 1)` for each prime `p` (`Singularity.LocalUniformizationDefectOneCell`). Over an algebraically closed field, the part with a finitely generated value group is Target T1 (milestone #509), proved on main as `Singularity.T1Proof.localUniformizationDefectOneFinitelyGenerated_holds`. The part with a value group that is not finitely generated is kernel K2 (Targets T2 and T3, milestones #580 and #673). K2 is proved in Lean (`Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds`). The change to each field of characteristic `p` is kernel G (milestone #687, item C3). -/
   cell31 : ∀ p : ℕ, p.Prime → LocalUniformizationDefectOneCell.{u} p 3
   /-- Open kernel K3. The cell `(2, 2)` for each prime `p` (`Singularity.LocalUniformizationCell p 2 2`). The complete case is [KK09, Theorem 1.5]. The rest is Targets T4, T5 and T9 (milestones #676, #678 and #677), with Target T7 (milestone #685) for one step of degree `p`. -/
   cell22 : ∀ p : ℕ, p.Prime → LocalUniformizationCell.{u} p 2 2
