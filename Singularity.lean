@@ -759,6 +759,7 @@ import Singularity.Valuation.T5ConditionNR
 import Singularity.Valuation.T5RegimeANonempty
 import Singularity.Valuation.T5HenselInClosure
 import Singularity.Valuation.T5RegimeAMembers
+import Singularity.Valuation.T5FrobeniusTranscendence
 import Singularity.Valuation.T5SettingH
 import Singularity.Valuation.T5AlgMaxSplit
 import Singularity.Valuation.T5TameSecondLevel

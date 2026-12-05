@@ -29916,7 +29916,7 @@ status:
     - name: Singularity.T5RegimeAMembers.TranscendentalOverKD
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Lemma 9.33.6, part 1: Y is transcendental over K_Delta. The handbook proof uses [Kuh10, Theorem 1.1]. Not proved in Lean; used as a hypothesis of not_mem_LDelta_of_pow_eq_mul.'
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Lemma 9.33.6, part 1: Y is transcendental over K_Delta. The handbook proof uses [Kuh10, Theorem 1.1]. Used as a hypothesis of not_mem_LDelta_of_pow_eq_mul. T5FrobeniusTranscendence.transcendentalOverKD_ySeries proves it in characteristic p for Y = sum_n a_n^p u^(-delta_n); the case of characteristic 0 is open.'
     - name: Singularity.T5RegimeAMembers.not_mem_LDelta_of_pow_eq_mul
       kind: theorem
       status: proved
@@ -29956,7 +29956,7 @@ status:
     - name: Singularity.T5RegimeAMembers.ExistsTranscendentalTail
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Above each bound there is a series with support in Gamma_0 that is transcendental over K_0(Y) (the paragraph after Proposition 9.33.40). Proved in Lean only for a countable field k (existsTranscendentalTail_of_countable).'
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Above each bound there is a series with support in Gamma_0 that is transcendental over K_0(Y) (the paragraph after Proposition 9.33.40). Proved in Lean for a countable field k (existsTranscendentalTail_of_countable), and for each field k of characteristic p and Y = sum_n a_n^p u^(-delta_n) (T5FrobeniusTranscendence.existsTranscendentalTail_ySeries); the case of an uncountable field of characteristic 0 is open.'
     - name: Singularity.T5RegimeAMembers.existsTranscendentalTail_of_countable
       kind: theorem
       status: proved
@@ -29969,6 +29969,46 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Item 4 of Example 9.37.18 for a countable field k with no hypothesis: regime (A) for B = K_0(Y) has a member.'
+    - name: Singularity.T5FrobeniusTranscendence.eventually_coeff_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. The window formula: if G and each G - v with v in the support of X are not left accumulation points of the support of B, then the coefficient of B X at G + w is B(G) X(w) for all w < 0 close to 0.'
+    - name: Singularity.T5FrobeniusTranscendence.false_of_sum_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. The chain argument: a relation sum_j B_j X_j = 0 with X_j supported on {p^j e_n} is impossible when no e_n is p^D e_m for arbitrarily large D.'
+    - name: Singularity.T5FrobeniusTranscendence.exists_frobenius_relation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. An algebraic element x satisfies a relation sum_j b_j x^(p^j) = 0 with coefficients not all zero.'
+    - name: Singularity.T5FrobeniusTranscendence.transcendental_of_isLocFin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. In characteristic p, the series sum_n c_n u^(e_n) with c_n nonzero and e_n increasing to 0 is transcendental over each field of series with locally finite support, if no e_n is p^D e_m for arbitrarily large D. The proof uses the Frobenius and not [Kuh10].'
+    - name: Singularity.T5FrobeniusTranscendence.transcendentalOverKD_ySeries
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. Lemma 9.33.6, part 1, in characteristic p: if Gamma_0 has a basis over Z and each a_n is nonzero, then Y = sum_n a_n^p u^(-delta_n) is transcendental over K_Delta for each group Delta. This proves TranscendentalOverKD for this Y.'
+    - name: Singularity.T5FrobeniusTranscendence.not_mem_LDelta_ySeries
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. Proposition 9.33.30 with no open hypothesis: W is not in L_Delta = h(K_Delta(Y)) and [L_Delta(W) : L_Delta] = p for each W with W^p = mu Y, mu a nonzero element of K_Delta.'
+    - name: Singularity.T5FrobeniusTranscendence.transcendental_single_mul_seqSeries
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. In characteristic p, the series sum_n u^(t_n) with t_n in Gamma_0 increasing to a point alpha with z alpha not in Gamma_0 for each nonzero integer z is transcendental over each field of series with good support.'
+    - name: Singularity.T5FrobeniusTranscendence.existsTranscendentalTail_of_mem_goodSub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. ExistsTranscendentalTail for each field k of characteristic p, if Gamma_0 is countable and dense and Y has a good support.'
+    - name: Singularity.T5FrobeniusTranscendence.existsTranscendentalTail_ySeries
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. ExistsTranscendentalTail for each field k of characteristic p and Y = sum_n a_n^p u^(-delta_n), if Gamma_0 has a finite basis over Z.'
+    - name: Singularity.T5FrobeniusTranscendence.exists_isRegimeAMember_ySeries
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. Corollary 9.37.17 and item 4 of Example 9.37.18 in characteristic p with no open hypothesis and for each field k: regime (A) for B = K_0(Y) has a member.'
     - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
       kind: theorem
       status: proved
