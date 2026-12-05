@@ -887,3 +887,4 @@ import Singularity.Valuation.T7Tower
 import Singularity.Valuation.T7Proof
 import Singularity.Valuation.T7OpenProblems
 import Singularity.Valuation.T3KernelTwo
+import Singularity.Valuation.T0Open
