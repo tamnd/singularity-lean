@@ -757,6 +757,7 @@ import Singularity.Valuation.T5TestTwoAlgMax
 import Singularity.Valuation.T5ConditionNR
 import Singularity.Valuation.T5RegimeANonempty
 import Singularity.Valuation.T5HenselInClosure
+import Singularity.Valuation.T5RegimeAMembers
 import Singularity.Valuation.T5TameSecondLevel
 import Singularity.Valuation.T5Termination
 import Singularity.Valuation.T5SettingSMain

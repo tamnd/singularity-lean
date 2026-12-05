@@ -29489,6 +29489,94 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Corollary 9.37.17 for Z = sum_n a_n u^(-delta_n/p) with no hypothesis: Z^p = Y, Z is not in the completion of L = h(K_0(Y)), Z is not in L, and [L(Z) : L] = p.'
+    - name: Singularity.T5RegimeAMembers.hahnV
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The valuation ring {x | nu(x) >= 0} of HahnSeries R k, so that IsImmediateOver, IsAlgebraicApproximationType and HasFiniteDistance apply to the Hahn field.'
+    - name: Singularity.T5RegimeAMembers.valuation_le_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The valuation of hahnV reverses the order of nu = orderTop.'
+    - name: Singularity.T5RegimeAMembers.baseIF
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The base B = K_0(Y) as an intermediate field over k.'
+    - name: Singularity.T5RegimeAMembers.isHenselian_sepSubfield
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The separable closure of a subfield B in the Hahn field is henselian: the root of Hensel's lemma is a simple root, so it is separable.'
+    - name: Singularity.T5RegimeAMembers.henselization_le_sepSubfield
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Item 1 of Example 9.37.18: the henselization h(B) is separable over B.'
+    - name: Singularity.T5RegimeAMembers.mem_of_isSeparable_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. In characteristic p, an element x that is separable over B with x^p in B lies in B.'
+    - name: Singularity.T5RegimeAMembers.not_pow_eq_mul_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. The p-basis step of Proposition 9.33.30: if Y is transcendental over K and mu is a nonzero element of K, then mu Y is not a p-th power in K(Y), by the degrees modulo p.'
+    - name: Singularity.T5RegimeAMembers.not_mem_henselization_of_pow_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Proposition 9.33.30 by the p-basis: if Y is transcendental over K, mu is a nonzero element of K and W^p = mu Y, then W is not in the henselization of K(Y).'
+    - name: Singularity.T5RegimeAMembers.TranscendentalOverKD
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Lemma 9.33.6, part 1: Y is transcendental over K_Delta. The handbook proof uses [Kuh10, Theorem 1.1]. Not proved in Lean; used as a hypothesis of not_mem_LDelta_of_pow_eq_mul.'
+    - name: Singularity.T5RegimeAMembers.not_mem_LDelta_of_pow_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Item 1 of Example 9.37.18, Proposition 9.33.30 from TranscendentalOverKD: W is not in L_Delta = h(K_Delta(Y)) and [L_Delta(W) : L_Delta] = p for each W with W^p = mu Y, mu a nonzero element of K_Delta.'
+    - name: Singularity.T5RegimeAMembers.not_isInClosure_LDelta
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Item 1 of Example 9.37.18 for R = {0} with no hypothesis: for each group Delta that contains Gamma_0, Z is not in the completion of L_Delta = h(K_Delta(Y)), so Z is not in L_Delta.'
+    - name: Singularity.T5RegimeAMembers.isImmediateOver_of_le_HD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Every field between K_Delta and H_Delta is immediate over every field that contains K_Delta.'
+    - name: Singularity.T5RegimeAMembers.isImmediateOver_adjoin_LDelta
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Item 2 of Example 9.37.18: if Y and Z have their supports in Delta, then L_Delta(Z) is immediate over L_Delta.'
+    - name: Singularity.T5RegimeAMembers.IsRegimeAMember
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Definition 9.33.39: z in H with nu(z) > 0 is transcendental over B, of algebraic type over B, and not dense over B.'
+    - name: Singularity.T5RegimeAMembers.isAlgebraicApproximationType_member
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Item 3 of Example 9.37.18, Corollary 9.33.41, part 2: z = mu Z + x with nu(x) > nu(mu) is of algebraic type over B, with f = X^p - mu^p Y.'
+    - name: Singularity.T5RegimeAMembers.hasFiniteDistance_member
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Corollary 9.33.41, part 2: the distance of z = mu Z + x from B is at most nu(mu), so z is not dense over B.'
+    - name: Singularity.T5RegimeAMembers.transcendental_member
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Corollary 9.33.41, part 2: z = mu Z + x is transcendental over B when x is.'
+    - name: Singularity.T5RegimeAMembers.isRegimeAMember_mul_rootSeries_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Item 3 of Example 9.37.18: z = mu Z + x is a member of regime (A) for B = K_0(Y), and its approximation type over B is not transcendental.'
+    - name: Singularity.T5RegimeAMembers.ExistsTranscendentalTail
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Above each bound there is a series with support in Gamma_0 that is transcendental over K_0(Y) (the paragraph after Proposition 9.33.40). Proved in Lean only for a countable field k (existsTranscendentalTail_of_countable).'
+    - name: Singularity.T5RegimeAMembers.existsTranscendentalTail_of_countable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. ExistsTranscendentalTail for a countable field k: the series sum over n in s of u^((N+n)g), for the subsets s of N, are uncountably many, and the elements algebraic over B are countably many.'
+    - name: Singularity.T5RegimeAMembers.exists_isRegimeAMember
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Item 4 of Example 9.37.18 from ExistsTranscendentalTail: regime (A) for B = K_0(Y) has a member u^(delta_0) Z + x.'
+    - name: Singularity.T5RegimeAMembers.exists_isRegimeAMember_of_countable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Item 4 of Example 9.37.18 for a countable field k with no hypothesis: regime (A) for B = K_0(Y) has a member.'
     - name: Singularity.T8Nagata.subset_centerLocalRing_of_hasLocalRingsIn
       kind: theorem
       status: proved
