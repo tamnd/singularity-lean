@@ -18154,6 +18154,26 @@ status:
       kind: theorem
       status: proved
       note: "The field M is a closed field in the form of TemkinTypeFourSplit."
+    - name: Singularity.T3TypeFourCoordinate.coe_adjoin_simple
+      kind: theorem
+      status: proved
+      note: "The field l(T) is the subfield that T and l generate."
+    - name: Singularity.T3TypeFourCoordinate.mem_of_mem_adjoin_set
+      kind: theorem
+      status: proved
+      note: "A subfield that contains R and a set B contains R(B)."
+    - name: Singularity.T3TypeFourCoordinate.coe_adjoinClosure
+      kind: theorem
+      status: proved
+      note: "The closure of l(T) is adjoinClosure l T."
+    - name: Singularity.T3TypeFourCoordinate.exists_baseCoordinate
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, Step A, and Remark 7.4.49 of the handbook. TemkinTypeFourSplit gives Y0 in M such that M lies in the closure of P(Y0)."
+    - name: Singularity.T3TypeFourCoordinate.exists_coordinate
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.47, part 2, Steps A, B and C, and Remark 7.4.49 of the handbook. There are n0 and Y in the field that F and K_n0 generate such that F lies in the closure of K_n0(Y)."
     - name: Singularity.T3SplitCriterion.mem_of_isSplitOver
       kind: theorem
       status: proved
