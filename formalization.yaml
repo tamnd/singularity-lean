@@ -40245,3 +40245,163 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p from four named statements: CriterionPartThree (Theorem 9.11.3, part 3), AlgebraicPartSeparable (Theorem 9.16.2, part 1), AlgebraicPartLinearDisjoint (Theorem 9.16.2, part 3, first claim) and SecondLevelTowerDegree (Theorem 9.71.9, part 2). HahnAlgClosed, FiniteOverClosedIsClosed, SeparablePartDegree and AlgebraicPartInfiniteSecond are not hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.K0
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. Definition: the field K_0 = k(x_1, x_2) inside HahnSeries ℝ k.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.levelPoly
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. Definition: the polynomial R_n over K_0 of Step 8 of the proof of Theorem 9.71.8, with t_2 = R_n(r_n).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.addPoly
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. Definition: the additive polynomial D_n = R_n - R_n(0) over K_0.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.aeval_addPoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. The value of D_n at w is the value of the additive map at w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.exists_levelShift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. Step 8 of the proof of Theorem 9.71.8: for n ≥ 1 there is v with ν(v) = θ_n + σ_(n+1) and D_n(v) = t_2 - a_n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.levelRoot
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. Definition: the element r_n = s_n + v_n of Step 8 of the proof of Theorem 9.71.8.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.aeval_levelPoly_levelRoot
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. R_n(r_n) = t_2 for n ≥ 1 (Step 8 of the proof of Theorem 9.71.8). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.levelPoint
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. Definition: the point b_n = S_(n,0)(r_n) of the level n.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.levelField
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. Definition: the field V_n = K_0(r_n) inside HahnSeries ℝ k.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.U_le_levelField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. U = k(x, t_2) lies in V_n for n ≥ 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.isAlgebraic_levelRoot
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. r_n is algebraic over U = k(x, t_2) for n ≥ 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.levelExt
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. Definition: the level G_n = F(r_n) inside Ω.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.levelRoots
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. Definition: the set W_n of the roots of D_n in HahnSeries ℝ k.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.mem_levelRoots
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. w lies in W_n if and only if D_n(w) = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.aeval_SP_add_root
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. P_n(r_n + w) = b_n + B_(n,n)(w), so P(w) is the difference of two conjugates of b_n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.IsLocalizedPolynomial
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85, 9.86, 9.87 and 9.90 of the handbook, the fine special states of F_ex. Definition: a ring R'' is the localization of A[y] at (m_A, y), given by its elements.'
+    - name: Singularity.T5ExchangeFailureHahn.IsOnlyHeightOnePrimeOver
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85, 9.86, 9.87 and 9.90 of the handbook, the fine special states of F_ex. Definition: dA is the only prime of height one of A over dA ∩ S_0.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.H1a
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85, 9.86, 9.87 and 9.90 of the handbook, the fine special states of F_ex. Definition: (H1a) of Definition 9.87.13, ν(π) ≥ χ_(n-1).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.IsFineLevel
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85, 9.86, 9.87 and 9.90 of the handbook, the fine special states of F_ex. Definition: the level n ≥ 2 and π in K_0 satisfy (H1a) and ν(π) < ν(t_1 - b_n).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.fineCoeff
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85, 9.86, 9.87 and 9.90 of the handbook, the fine special states of F_ex. Definition: the numbers E_i of Lemma 9.87.12.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.IsSpecialState
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85, 9.86, 9.87 and 9.90 of the handbook, the fine special states of F_ex. Definition: the special state T = R_V[ω] localized at (m, ω) over a state of V_n (Theorem 9.85.14, Step 4).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.IsFineSpecialState
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85, 9.86, 9.87 and 9.90 of the handbook, the fine special states of F_ex. Definition 9.87.13: a fine special state.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.H1b
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85, 9.86, 9.87 and 9.90 of the handbook, the fine special states of F_ex. Definition: (H1b) of Corollary 9.87.23, ρ(T ∩ F) = R_V.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.H1c
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85, 9.86, 9.87 and 9.90 of the handbook, the fine special states of F_ex. Definition: (H1c) of Corollary 9.87.23.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.ConditionalPropertyM
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85, 9.86, 9.87 and 9.90 of the handbook, the fine special states of F_ex. Corollary 9.87.23: if each problem of F_ex is solved by a fine special state with (H1b) and (H1c), then M(F_ex) holds. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.stateDescent_levelExt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85, 9.86, 9.87 and 9.90 of the handbook, the fine special states of F_ex. M(F_ex) gives SD(G_n/F_ex) for every n (Proposition 9.86.6, part 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.isOnlyHeightOnePrimeOver_of_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.87 and 9.90 of the handbook, (H1b) and (H1c) at F_ex. Proposition 9.87.21, the direction that gives (H1c): if dA is prime, d ≠ 0 and d = uf with u a unit and f in S_0, then dA is the only prime of height one over dA ∩ S_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.isPrime_span_of_mem_params
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.87 and 9.90 of the handbook, (H1b) and (H1c) at F_ex. A parameter d of a state generates a prime ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.IsQuasiFiniteOver
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.87 and 9.90 of the handbook, (H1b) and (H1c) at F_ex. Definition: R_V = (C'')_n for the integral closure C'' of C in V_n (Theorem 9.90.7).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.QuasiFiniteResidue
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.87 and 9.90 of the handbook, (H1b) and (H1c) at F_ex. Theorem 9.90.7: a fine pair with R_V = (C'')_n for a subring C of U that contains the E_i satisfies (H1b). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.h1c_of_forall_mem_F
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.87 and 9.90 of the handbook, (H1b) and (H1c) at F_ex. (H1c) holds for a state of G_n whose parameters lie in F (Proposition 9.87.21). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.IsChartCentre
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.92 of the handbook, M(F_ex) for m = 2 from chart states. Definition: the centre c and the scale μ of a chart (Lemma 9.92.1, part 1).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.chartEta
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.92 of the handbook, M(F_ex) for m = 2 from chart states. Definition: the element η = (t_2 - α)/μ^N of Lemma 9.92.2.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.chartBase_le_U
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.92 of the handbook, M(F_ex) for m = 2 from chart states. The ring C_η = R_K[η] lies in U. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.LevelStateExists
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.92 of the handbook, M(F_ex) for m = 2 from chart states. (T6) of Section 9.86: V_n has a state for n ≥ 2. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.FineSpecialStatesSolve
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.92 of the handbook, M(F_ex) for m = 2 from chart states. Proposition 9.87.14 in the form of its proof: each problem of F_ex is solved by a fine special state over each state of V_n in which a set Σ_V is monomial and totally ordered. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.ChartStatesExist
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.92 of the handbook, M(F_ex) for m = 2 from chart states. Lemma 9.92.1: chart states of V_n. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.ChartStateQuasiFinite
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.92 of the handbook, M(F_ex) for m = 2 from chart states. Proposition 9.92.3, parts 1 and 3: (QF) for chart states. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.hasPropertyM_fex
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.92 of the handbook, M(F_ex) for m = 2 from chart states. Theorem 9.92.5: M(F_ex) holds for m = 2, from Corollary 9.87.23, Theorem 9.90.7, Proposition 9.87.14, (T6), Lemma 9.92.1 and Proposition 9.92.3. Proposition 9.87.21 is proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.stateDescent_fex
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.92 of the handbook, M(F_ex) for m = 2 from chart states. Theorem 9.92.5, last sentence: SD(G_n/F_ex) for every level n, under the same named statements. The axioms are propext, Classical.choice and Quot.sound.'
