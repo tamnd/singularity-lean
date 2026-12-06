@@ -4,6 +4,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.33 - 2026-12-06
+
+This release adds modules for the general programme and for Targets T5 and T7. For the general programme it states G5 in model form and proves that G4 and G5 are equivalent given G3 and G7, so that G0 follows from G3, G5, G7 and G8. It adds the valuative foliation definitions with the statements of G5.1 and G5.2, the statements of G10 with Moh's bound as G10.8, the etale descent lemma of G7.2.1, and the split of the complete part out of the cells of Layer I. For Target T5 it proves four named statements of T5SepNG, and for Target T7 it adds the good rings and leading vectors of case D.
+
+All modules use only the standard axioms.
+
 ### Added
 
 - Prove the algebraic core of the good rings and the leading vectors over a field of free rank zero for case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7GoodRings.lean` (Volume 9, Section 11.53). `Singularity.T7GoodRings.exercise1_identity` and `Singularity.T7GoodRings.value_relation_s'` are the relations of the field E' in characteristic p. `Singularity.T7GoodRings.det_charts`, `Singularity.T7GoodRings.span_caseB`, `Singularity.T7GoodRings.span_chi` and `Singularity.T7GoodRings.span_s` are the unimodular charts of Proposition 11.53.2. `Singularity.T7GoodRings.prop3_part1`, `Singularity.T7GoodRings.prop3_part2_minor` and `Singularity.T7GoodRings.prop3_part3` are Proposition 11.53.3, parts 1 to 3. `Singularity.T7GoodRings.leading_vector_formula`, `Singularity.T7GoodRings.leading_vector_eq_zero_iff_indep` and `Singularity.T7GoodRings.leading_vector_eq_zero_iff_dep` are the leading vector of Theorem 11.53.5. The module also proves the tie line of Lemma 11.53.1, part 3, the steps of Examples 11.53.7 and 11.53.8, and Exercises 1 to 5. The valuations and the good rings are not in Lean, so Theorem 11.53.5 and Corollary 11.53.6 are not proved as whole statements.
