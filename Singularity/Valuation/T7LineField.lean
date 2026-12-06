@@ -13,7 +13,35 @@ import Mathlib.Tactic.Module
 /-!
 # The field of the line (Target T7)
 
-This module is part of the work on Target T7 (issue #685), Level 7, box B7, case D.
+This module is part of the work on Target T7 (issue #685), Level 7, box B7, case D. It formalizes the algebraic core of Section 11.48 of Volume 9 of the handbook, "Pairs over a field that is not rational". As in `Singularity.T7PairCriterion`, the field `L = k(u)` has a finite `p`-basis `B` over `k`, `E / L` is a separable extension, and `k E^p` is `Singularity.Algebra.pSubring k p`. The partial derivative `∂_b a` is the coordinate of `da` at `db` in `Ω_{E/k}` (`partialD`), and `L_a` is the field generated over `L` by the ratios of the partial derivatives of `a` (`lineField`). A ring "carries a pair for `a`" when some `g ∈ L` lies in `k E^p(a) \ k E^p`.
+
+## Main results
+
+* `lineField_le_iff`, `lineField_eq_bot_iff`, `lineField_eq_of_adjoin_eq` and `lineField_eq_of_isPBasis` (Theorem 11.48.1, part 1): for a field `L'` between `L` and `E`, `E · da ∩ Ω_{L'} ≠ 0` if and only if `L_a ⊆ L'`. There is a pair for `a` if and only if `L_a = L`. The field `L_a` depends only on `k E^p(a)`, and not on the choice of the `p`-basis.
+* `lineField_eq_bot_iff_finrank` and `lineField_eq_bot_iff_trace_finrank` (Theorem 11.48.1, part 2): for a basis `(b_l)` of `E` over `L` and `da = ∑_l b_l ω_l` with `ω_l ∈ Ω_L`, there is a pair if and only if the `ω_l` span a space of dimension `1`. The same holds for the forms `d Tr_{E/L}(ε a)` with `ε ∈ k E^p`.
+* `forall_mem_lineField_iff`, `mem_fixingSubgroup_lineField_iff`, `finrank_lineField`, `lineField_eq_bot_iff_forall_galois` and `lineField_eq_bot_iff_generators` (Theorem 11.48.1, part 3, for `N = E` Galois over `L`): `σ` fixes `L_a` if and only if `σ(a) ∈ k E^p(a)`, `[L_a : L]` is the index of this stabilizer, and there is a pair if and only if `σ(a) ∈ k E^p(a)` for each `σ` in a set of generators.
+* `exists_D_trace_ne_zero`, `trace_mem_adjoin`, `pair_iff_exists_trace` and `trace_image_adjoin` (Theorem 11.48.1, part 4): if there is a pair, then some `ε ∈ k E^p` gives `F = Tr_{E/L}(ε a)` with `dF ≠ 0`, each such `F` lies in `k E^p(a) \ k E^p`, and `Tr_{E/L}(k E^p(a)) = k L^p(g) = k E^p(a) ∩ L`.
+* `lineField_pow_mul_add`, `exists_lineField_eq` and `exists_not_pair` (Proposition 11.48.2): for `a = θ ^ p u₁ + u₂`, `L_a = L(θ)`. So each field between `L` and `E` is some `L_a`, and if `E ≠ L`, then some `a` has no pair.
+* `adjoin_pow_eq` (Exercise 4): `L(θ ^ p) = L(θ)` for `E / L` separable.
+* `simpleForm`, `D_eq_sum_simpleForm`, `pair_iff_finrank_simpleForm`, `pair_iff_minors` and `D_eq_of_artinSchreier` (Theorem 11.48.3): for `E = L(θ)` with `dθ ∈ Ω_L` and `a = ∑ g_i θ^i`, `da = ∑ θ^i ω_i` with `ω_i = dg_i + (i + 1) g_(i+1) dθ`. There is a pair if and only if the `ω_i` span a space of dimension `1`. For `a = g_0 + g_1 θ` this is the vanishing of `dg_1 ∧ (dg_0 + g_1 dθ)`, stated with the `2 × 2` minors. If `θ ^ q - λ θ = b`, then `dθ = -λ⁻¹ db`.
+* `hermitian_eq`, `hermitian_c_eq`, `chi_artinSchreier`, `V_artinSchreier`, `W_eq_mul_v` and `UW_eq_and_V_eq` (Proposition 11.48.4, parts 2 to 6, and Exercises 1 and 2): the equations `W ^ p + W = c`, `c = z + z ^ p y ^ (p ^ 2 - 1)`, `χ ^ p + χ = y ^ (p + 1) (W ^ p + W)` and `V ^ (p ^ 2) - V = (s ^ p + s) y ^ p`, and `W = z v`, `U W = z⁺ v` and `V = z⁺ y ^ (p + 1)`.
+* `derivation_W`, `derivation_chi`, `derivation_V`, `derivation_s` and `smul_derivation_chi` (Proposition 11.48.4, parts 3 to 5, Exercises 2 and 3, and Example 11.48.6): `dW = V ^ p dU + U ^ p dV`, the form `dχ`, `dV = -y ^ p ds`, `ds = -U ^ p dV` and `U dχ = U ^ (-p) dW - U ^ (-p-1) (W ^ p + W) dU`, for each derivation.
+* `adjoin_s_eq_adjoin_V` (Exercise 3): `k K^p(s) = k K^p(V)`, so `E_1(s^(1/p)) = E_1(τ^(1/p))`.
+* `W_pow_eq`, `s_eq_chi`, `forms_over_LW`, `forms_over_L''`, `UW_add_eq` and `a₁_eq` (Example 11.48.6, items 4 to 7): the expressions of the test elements over `L`, `L_W` and `L''`, `U W + x₂ ^ p V = z⁺ (v + x₂ ^ p y ^ (p + 1))`, and `a₁ = (y x₃) ^ p z (1 + v μ) = x₂ ^ p z⁺ (v + μ⁻¹)`.
+* `eta_bounds` (Proposition 11.48.4, part 1, and Exercise 6, the arithmetic): `0 < η < 1/p`, `-p η + β = 1/p`, `p β - η > 1/p` and `1/p - η > 0`.
+
+In the identities, the elements `y = U⁻¹`, `z⁺ = z / y` and `μ = x₂ ^ p x₃ ^ (-p) y ^ (-p-1)` are given by the equations `U y = 1`, `z⁺ y = z` and `μ x₃ ^ p y ^ (p + 1) = x₂ ^ p`. These equations are the definitions, not the conclusions. No hypothesis is a claim of the handbook.
+
+## What is not proved
+
+* The valuations, the good rings, type T and the steps are not in this module. So Proposition 11.48.4, parts 1, 2, 5 and 6, is in Lean only for its identities: the values, the good rings `S`, `S''` and `S⁺`, the residue of `v` and the congruence `W ≡ z` modulo `𝔪_S^2` are not in Lean. Corollary 11.48.5, the conclusions on unobstructed steps in Example 11.48.6, Problem 11.48.7 and Exercise 5 are not in Lean.
+* The degrees and Galois groups of Proposition 11.48.4, parts 3 to 5, and the algebraic independence of part 1, are not in Lean.
+* Theorem 11.48.1, part 3, is in Lean for `N = E` Galois over `L`, not for a general Galois extension `N ⊇ E`. The degree is the index of the stabilizer; the count of the distinct fields `N^p(σ(a))` is not stated. The dual basis of part 2 is not in Lean; the trace form is stated with all `ε ∈ k E^p`.
+* The exterior product `Ω^2_L` is not used. Theorem 11.48.3, part 2, is stated with the `2 × 2` minors of the coordinates. The forms and exterior products of the test elements in Example 11.48.6 are not computed in Lean, except the identities above.
+
+## References
+
+* The handbook, Volume 9, Section 11.48 (Theorem 11.48.1, Proposition 11.48.2, Theorem 11.48.3, Proposition 11.48.4, Example 11.48.6, Exercises 1 to 4 and 6), and Lemma 11.46.4.
 -/
 
 open Module
