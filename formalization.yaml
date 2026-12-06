@@ -46216,3 +46216,79 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook. Example 11.58.10, part 1, and Exercise 4. Let t = x^c (λ + t''), so that dt = ∑_i c_i t dx_i / x_i + x^c dt''. Then the log vector changes as φ''_i = φ_i + c_i t φ_(m+1) and φ''_(m+1) = x^c φ_(m+1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartSplit.HenselizationIn
+      kind: statement
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 3.50 and Lemma 4.5.1 of the handbook, and A. J. Engler and A. Prestel, Valued fields, Section 5.2. There is a subfield L^h of Omega that contains F, whose valuation ring is a henselian local ring (each simple root lifts), and that is immediate over F. It is proved in rank one by henselizationIn_of_arch. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5QFChartSplit.IsImmediateHenselization
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 4.5.1 of the handbook. Definition: the henselization of F in Omega is immediate over F.'
+    - name: Singularity.T5QFChartSplit.henselizationIn_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 3.50 of the handbook. If Omega is algebraically closed, HenselizationIn holds if and only if the henselization is immediate over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartSplit.henselizationIn_of_arch
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 4.5.1 of the handbook. If Omega is algebraically closed and the value group is archimedean, HenselizationIn holds, because F is dense in its henselization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartSplit.henselizationIn_of_ringKrullDim
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 4.5.1 of the handbook. HenselizationIn holds for a valuation ring of dimension 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartSplit.exists_residue_of_isState
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, part 1, of the handbook. The residue field of the state R_V is k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartSplit.exists_xi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Step 5, of the handbook. The finite set Xi from u and the coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartSplit.exists_pow_valuation_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.3, part 2, of the handbook. An element of K_0 of value below two given values. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartSplit.IsQFLevel
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Steps 2 and 3, and Theorem 9.85.14, Step 2, of the handbook. The level b, the monomial pi, omega with t_1 = b + pi omega, and the polynomials of Lemma 9.85.12. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5QFChartSplit.IsQFState
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, parts 1 and 2, and Construction 9.96.9, Step 6, of the handbook. The state (R_V, u) with the regular system of parameters (u, w), and Sigma_V monomial and totally ordered by divisibility. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5QFChartSplit.QFStepThreeChoice
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1, 3 and 4, with Lemma 4.6.12 and Lemma 9.100.4 (d), of the handbook. The Taylor chart V_0 and the element a for one element d. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5QFChartSplit.QFTaylorChoice
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 4, with Lemma 9.100.3, part 2, of the handbook. The element t_2, the field K_0, the distance bound delta, and QFStepThreeChoice for each small d. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5QFChartSplit.QFCoeffChoice
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Step 5, of the handbook. The coefficients of Psi, chi_v and chi_(1/v) lie in F and in R_V. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5QFChartSplit.QFChartChoices
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5 of the handbook. The choices of QFChartCore one by one: the level, the state, the Taylor data and the coefficients. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5QFChartSplit.exists_stepThree_of_qfTaylorChoice
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 3, of the handbook. QFTaylorChoice gives the element d and the data of Steps 1 to 4. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartSplit.qfChartCore_of_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5 of the handbook. HenselizationIn and QFChartChoices give QFChartCore. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartSplit.qfChartCore_of_qfChartChoices
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5 of the handbook. QFChartChoices gives QFChartCore if the value group is archimedean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartSplit.qfChartCore_of_ringKrullDim
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5 of the handbook. QFChartChoices gives QFChartCore for a valuation ring of dimension 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartSplit.lemmaQFChoices_of_ringKrullDim
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 7, of the handbook. QFChartChoices gives LemmaQFChoices for a valuation ring of dimension 1. The axioms are propext, Classical.choice and Quot.sound.'
