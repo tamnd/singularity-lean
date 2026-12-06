@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.21 - 2026-12-06
+
+This release adds three modules: T0EquivariantGluing for Target T0 (handbook Section 14.22), the Hermitian step for case D of Target T7 (Section 11.46), and T5PDegreeCompletion for Target T5 (Section 9.85, Part A).
+
 ### Added
 
 - Add `Singularity/Valuation/T0EquivariantGluing.lean` for Target T0 (milestone S17, issue #702). It proves the commutative algebra of Volume 9, Section 14.22 of the handbook in an abstract form. `T0EquivariantGluing.smul_ne_self`, `smul_injective`, `eq_of_smul_le_smul`, `isOpen_isolatingSet`, `mem_isolatingSet` and `exists_smul_eq_of_isOpen` prove parts 1 and 2 of Lemma 14.22.1 for a finite group that acts on a ring. `mul_mem_map_comap`, `map_eq_map_map_comap`, `map_centerLocalization_eq` and `centerLocalization_chart_eq` prove parts 1 and 2 of Proposition 14.22.2 with the trace and the dual basis. `conjProd`, `smul_conjProd`, `map_conjProd_eq`, `not_smul_le_of_iso`, `map_conjProd_localization`, `map_conjProd_eq_map_map_comap` and `centerLocalization_chart_conjProd_eq` prove the algebra of Corollary 14.22.3. `exists_mul_isIntegral` and `centerLocalization_integralClosure` prove the step of Lemma 14.22.8 on the normal hull. The axioms are propext, Classical.choice and Quot.sound. HD, EqLU, ItIso, the kernels K3, G and P and Target T0 are not proved.
