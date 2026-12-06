@@ -39197,3 +39197,183 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Corollary 9.77.4, part 1. Assume Theorem 9.8.4. Then GAP_m holds for each m if and only if (N1) and (N2) hold and KindOneClassOG holds for each m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7BoundedArcs.piPart
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.45 of the handbook: the map pi that removes the terms with exponents in p Z^(m+1).'
+    - name: Singularity.T7BoundedArcs.taylorPoly
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1 of the handbook: the Taylor polynomial Psi_j(T) = F_0(x, psi_(<j) + x^(M_j) T).'
+    - name: Singularity.T7BoundedArcs.toricSeq
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.42.1, part 3, of the handbook, as used in Section 11.45: the formal toric process F_(j+1) = (c_j + t_(j+1))^(p N_j) F_j prime (x, x^(n_j) (c_j + t_(j+1))).'
+    - name: Singularity.T7BoundedArcs.unitSeq
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1 of the handbook: the unit factor U_j of the normal form.'
+    - name: Singularity.T7BoundedArcs.piPart_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 1, the first claim, of the handbook: pi(R P) = R pi(P) for R in k[x^(+-p), t^p].'
+    - name: Singularity.T7BoundedArcs.suppIn_isLat_substT
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 1, the second claim, of the handbook: the toric substitution maps k[x^(+-p), t^p] into k[x^(+-p), t prime^p].'
+    - name: Singularity.T7BoundedArcs.piPart_substT_piPart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 1, the third claim, of the handbook: pi(sigma(pi(P))) = pi(sigma(P)).'
+    - name: Singularity.T7BoundedArcs.piPart_toricSeq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 1, of the handbook: the normal form F_j prime = U_j^p pi(Psi_j).'
+    - name: Singularity.T7BoundedArcs.isUnitForm_unitSeq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 2, of the handbook: U_j has the constant term u_j = product of c_i^(N_i) for i < j, and its other terms have a positive value for the weight w_(1,j).'
+    - name: Singularity.T7BoundedArcs.leadingLine_piPart_toricSeq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 3, of the handbook: F_j prime and pi(Psi_j) have the same leading line for the weight w_(1,j).'
+    - name: Singularity.T7BoundedArcs.coeff_piPart_toricSeq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 3, of the handbook: on the leading line the coefficients of F_j prime are u_j^p times those of pi(Psi_j).'
+    - name: Singularity.T7BoundedArcs.isDegenerate_toricSeq_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 3, of the handbook: the pair j is degenerate for a residue if and only if the leading line of pi(Psi_j) is degenerate for it.'
+    - name: Singularity.T7BoundedArcs.toricSeq_indep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 3, the last claim, of the handbook: the leading line, the kind, the height and the nondegeneracy of the pair j do not depend on the choices N_i.'
+    - name: Singularity.T7BoundedArcs.height_toricSeq_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 4, the first claim, of the handbook: the height h_j is at most deg_t F_0.'
+    - name: Singularity.T7BoundedArcs.suppIn_toricSeq_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 4, the second claim, of the handbook: F_j is in k[x^(+-p), t_j^p] if and only if pi(Psi_j) = 0.'
+    - name: Singularity.T7BoundedArcs.coeff_taylorPoly_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Theorem 11.45.2 of the handbook: the terms x^B of the row 0 of Psi_j with w(B) < gamma_j do not change for larger j.'
+    - name: Singularity.T7BoundedArcs.leadingLine_piPart_toricSeq_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.45.2 of the handbook, at the level of the coefficients: if the initial exponent E of pi(f hat) has w(E) < gamma_j, then the leading line of F_j prime is the one point (E, 0), for each choice of the N_i.'
+    - name: Singularity.T7BoundedArcs.not_isDegenerate_toricSeq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.45.2 of the handbook, at the level of the coefficients: under the same hypotheses the pair j is nondegenerate, so it stops.'
+    - name: Singularity.T7BoundedArcs.eq_pow_of_isLeadingStepPoint
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.3, part 1, of the handbook: if h_(j+1) = h_j = h on a line of the first kind, then l_0 = 0, deg q = ord_c q = h and q = u (zeta - c)^h.'
+    - name: Singularity.T7BoundedArcs.eq_chartB_of_isLeadingStepPoint
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.3, part 2, of the handbook: the lowest point of the new line is (E_j, h), with the value w(alpha_0) + h tau.'
+    - name: Singularity.T7BoundedArcs.chartB_toVec
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.3, part 2, of the handbook: E_(j+1) = E_j + h n_(j+1).'
+    - name: Singularity.T7BoundedArcs.not_dvd_of_second_kind
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.3, the last claim, and Section 11.45, Exercise 2, in part, of the handbook: a line of the second kind has no point (A, l) with p dividing l.'
+    - name: Singularity.T7BoundedArcs.second_kind_height_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.3, the last claim, of the handbook: a line of the second kind of height 1 is one point, and the pair stops.'
+    - name: Singularity.T7BoundedArcs.hasseDeriv_derivative
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 3, the first claim, of the handbook: (g^[1])^[l-1] = l g^[l].'
+    - name: Singularity.T7BoundedArcs.hasseDeriv_eq_zero_of_derivative_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 3, the second claim, of the handbook: if dg/dt = 0, then g^[l] = 0 for each l not divisible by p.'
+    - name: Singularity.T7BoundedArcs.hasseDeriv_derivative_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the algebra of Lemma 11.45.6, part 3, of the handbook: if p does not divide l and g^[l] is not 0, then g^[1] is not 0. The value inequality of the lemma uses the claim of Lemma 11.42.11 and is not in Lean.'
+    - name: Singularity.T7BoundedArcs.not_dvd_choose_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 3, the last claim, of the handbook: if p^e is the exact power of p that divides l, then p does not divide C(l, p^e). The proof uses the theorem of Lucas.'
+    - name: Singularity.T7BoundedArcs.prime_dvd_choose_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Theorem 11.45.7 of the handbook: if p divides h and does not divide l, then p divides C(h, l).'
+    - name: Singularity.T7BoundedArcs.X_sub_C_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.45.7, part 2, the last claim, of the handbook: (zeta - c)^(p m) = (zeta^p - c^p)^m in characteristic p.'
+    - name: Singularity.T7BoundedArcs.rootMultiplicity_le_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Step 3 of the proof of Theorem 11.45.7 of the handbook: a line with a point in the row 1 and no point in a row l at least 2 with p not dividing l has ord_c q at most 1.'
+    - name: Singularity.T7BoundedArcs.rigid_line
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.45.7, parts 1 and 2, the algebra, of the handbook: if q = u (zeta - c)^h, ord_c q is at least 2 and q has no term zeta^l with l at least 2 and p not dividing l, then p divides h, p is at most h and q = u (zeta^p - c^p)^(h/p). The two conditions are hypotheses. In the handbook they come from Lemma 11.45.6 and Corollary 11.45.5, which use the claim of Lemma 11.42.11.'
+    - name: Singularity.T7BoundedArcs.eventually_lt_add_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Step 1 of the proof of Theorem 11.45.7 of the handbook: if gamma_j tends to Lambda and beta_1 - beta_l < (l - 1) Lambda, then beta_1 + gamma_j < beta_l + l gamma_j for all large j. The inequality is Lemma 11.45.6, part 3, a claim through Lemma 11.42.11, and it is a hypothesis here.'
+    - name: Singularity.T7BoundedArcs.exists_forall_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Step 3 of the proof of Theorem 11.45.7 of the handbook: a decreasing sequence of heights is constant from some J on.'
+    - name: Singularity.T7BoundedArcs.eq_add_mul_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.45.7, part 3, of the handbook: g_j = g_J + h* (gamma_j - gamma_J) for j at least J.'
+    - name: Singularity.T7BoundedArcs.tendsto_add_mul_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.45.7, part 3, of the handbook: g_j tends to g_infinity = g_J + h* (Lambda - gamma_J).'
+    - name: Singularity.T7BoundedArcs.le_of_eventually_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.45.7, part 4, the limit, of the handbook: g_infinity is at most beta_1 + Lambda.'
+    - name: Singularity.T7BoundedArcs.eq_two_of_char_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 4, the arithmetic, of the handbook: for p = 2 and deg_t F_0 at most 3 the rigid height is h* = 2.'
+    - name: Singularity.T7BoundedArcs.finite_candidates
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.9, part 1, of the handbook: each node of the tree of degenerate paths has finitely many candidate exponents n.'
+    - name: Singularity.T7BoundedArcs.exists_bound_of_finite
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.9, part 3, of the handbook: the lemma of Koenig. If each node has finitely many children and there is no infinite branch, then the paths have bounded length.'
+    - name: Singularity.T7BoundedArcs.hasSum_pellVec
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.44.9, as used in Example 11.45.10, of the handbook: the Pell arc has Lambda = 1/sqrt(2).'
+    - name: Singularity.T7BoundedArcs.pellM_list
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.45.10 of the handbook: M_1 = (-1, 1), M_2 = (2, -1), M_3 = (-5, 4), and so on up to M_7.'
+    - name: Singularity.T7BoundedArcs.pellM_not_mem_three
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.45.10 of the handbook: none of M_1, ..., M_7 lies in 3 Z^2.'
+    - name: Singularity.T7BoundedArcs.pellM_mod_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.45.10 of the handbook: the classes of M_1, ..., M_4 modulo 2 are the four classes.'
+    - name: Singularity.T7BoundedArcs.example_D
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.45.10 of the handbook: for p = 3 and J = 3 the vector D = (5, 1) works.'
+    - name: Singularity.T7BoundedArcs.exercise_five
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 5, the last claim, of the handbook: 17 - 7 sqrt(2) > Lambda.'

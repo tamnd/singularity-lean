@@ -341,6 +341,7 @@ import Singularity.Valuation.T7StepDerivation
 import Singularity.Valuation.T7LeadingLine
 import Singularity.Valuation.T7NewtonHeight
 import Singularity.Valuation.T7ToricStep
+import Singularity.Valuation.T7BoundedArcs
 import Singularity.Valuation.T7PairCriterion
 import Singularity.Valuation.T7SplitFields
 import Singularity.Valuation.T7RationalFields

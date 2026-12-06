@@ -18,7 +18,39 @@ import Mathlib.Analysis.Real.Sqrt
 /-!
 # Bounded arcs and the toric process (Target T7)
 
-MODULE DOC PLACEHOLDER
+This module is part of the work on Target T7 (issue #685), Level 7, box B7, case D. It formalizes the algebraic and combinatorial core of Section 11.45 of Volume 9 of the handbook, "Bounded arcs and the toric process". It uses the leading lines, the kinds and the degenerate lines of `Singularity.Valuation.T7LeadingLine` and `Singularity.Valuation.T7NewtonHeight`, and the chain charts of `Singularity.Valuation.T7ToricStep`.
+
+## The model
+
+An element of `k[x^{±1}, t]` is an element of the monoid algebra `k[(κ → ℤ) × ℕ]`, with `m = card κ`. The map `π` (`piPart`) removes the terms whose exponents lie in `p ℤ ^ (m + 1)`. The arc has the exponents `n_j` and the residues `c_j`, and `M_j = n_0 + ... + n_{j-1}` (`arcM`). The Taylor polynomial `Ψ_j = F₀(x, ψ_{<j} + x ^ {M_j} T)` is `taylorPoly`, and the formal toric process `F_{j+1} = (c_j + t_{j+1}) ^ {p N_j} F_j'(x, x ^ {n_j} (c_j + t_{j+1}))` is `toricSeq`. The weight `w_{1,j}` of the chart `j` is `rowWeight w (w n_j)`. To use the leading lines and the degenerate lines of the earlier modules, `lineData` and `lineCoeff` move the exponents to `Option κ → ℤ`, with the index `none` for `t`.
+
+## Main results
+
+* `piPart_toricSeq` (Lemma 11.45.1, part 1): the normal form `F_j' = U_j ^ p π(Ψ_j)`, with the unit factor `U_j` (`unitSeq`).
+* `isUnitForm_unitSeq` (Lemma 11.45.1, part 2): `U_j` has the constant term `u_j = ∏_{i < j} c_i ^ {N_i}`, and its other terms have a positive value for `w_{1,j}`.
+* `leadingLine_piPart_toricSeq`, `coeff_piPart_toricSeq`, `isDegenerate_toricSeq_iff` and `toricSeq_indep` (Lemma 11.45.1, part 3): `F_j'` and `π(Ψ_j)` have the same leading line, the coefficients on it differ by the factor `u_j ^ p`, and one is degenerate for a residue if and only if the other is. So the leading line, the kind, the height and the nondegeneracy do not depend on the `N_i`.
+* `height_toricSeq_le` and `suppIn_toricSeq_iff` (Lemma 11.45.1, part 4): `h_j ≤ deg_t F₀`, and `F_j ∈ k[x^{±p}, t_j^p]` if and only if `π(Ψ_j) = 0`.
+* `piPart_mul`, `suppIn_isLat_substT` and `piPart_substT_piPart` (Exercise 1).
+* `coeff_taylorPoly_of_le`, `leadingLine_piPart_toricSeq_eq` and `not_isDegenerate_toricSeq` (Theorem 11.45.2): the terms of the row `0` of `Ψ_j` of a value less than `γ_j` do not change with `j`. If the initial exponent `Ê` of `π(f̂)` has `w(Ê) < γ_j`, then the leading line of `F_j'` is the one point `(Ê, 0)`, and the pair `j` stops.
+* `eq_pow_of_isLeadingStepPoint`, `eq_chartB_of_isLeadingStepPoint` and `chartB_toVec` (Lemma 11.45.3, parts 1 and 2): if `h_{j+1} = h_j = h` on a line of the first kind, then `l₀ = 0`, `q = u (ζ - c) ^ h`, and `E_{j+1} = E_j + h n_{j+1}`.
+* `not_dvd_of_second_kind` and `second_kind_height_one` (Lemma 11.45.3, the last claim, and part of Exercise 2): a line of the second kind has no point with `p ∣ l`, so no point in the row `0`, and if its height is `1`, it is one point and the pair stops.
+* `hasseDeriv_derivative`, `hasseDeriv_eq_zero_of_derivative_eq_zero`, `hasseDeriv_derivative_ne_zero` and `not_dvd_choose_pow` (Exercise 3 and the algebra of Lemma 11.45.6, part 3).
+* `prime_dvd_choose_of_dvd`, `X_sub_C_pow_mul`, `rootMultiplicity_le_one` and `rigid_line` (the algebra of Theorem 11.45.7, parts 1 and 2): `p ∣ C(h, l)` if `p ∣ h` and `p ∤ l`, `(ζ - c) ^ {p m} = (ζ ^ p - c ^ p) ^ m`, and a line with `q = u (ζ - c) ^ h`, `ord_c q ≥ 2` and no point in a row `l ≥ 2` with `p ∤ l` has `p ∣ h`, `p ≤ h` and `q = u (ζ ^ p - c ^ p) ^ {h / p}`.
+* `exists_forall_eq`, `eq_add_mul_sub`, `eventually_lt_add_mul`, `tendsto_add_mul_sub` and `le_of_eventually_lt` (the limits of Theorem 11.45.7, parts 1, 3 and 4), and `eq_two_of_char_two` (Exercise 4).
+* `finite_candidates`, `exists_child_extends` and `exists_bound_of_finite` (Lemma 11.45.9): each node has finitely many candidate exponents, and the lemma of König.
+* `pellVec_val`, `hasSum_pellVec`, `pellM_list`, `pellM_not_mem_three`, `pellM_mod_two`, `example_D` and `exercise_five` (Example 11.45.10 and Exercise 5): the Pell arc, `Λ = 1 / √2`, the exponents `M_j`, the choice `D = (5, 1)` for `p = 3`, and `17 - 7 √2 > Λ`.
+
+## What is not proved
+
+* The Hahn field, the arc `ψ` as an infinite sum and the identity `f̂ = F₀(x, ψ)` are not in Lean. Theorem 11.45.2 is in Lean at the level of the coefficients: the hypotheses say that `Ê` is a term of the row `0` of `Ψ_j` and that no term of this row outside `p ℤ ^ m` has a smaller value. By `coeff_taylorPoly_of_le` these terms do not change after `j`, so these are the terms of `π(f̂)` of a value less than `γ_j`.
+* Theorem 11.45.4 (it uses the rigidity Lemma 11.42.6 and the Hahn field) and Corollaries 11.45.5 and 11.45.8 are not in Lean.
+* Lemma 11.45.6 and Theorem 11.45.7 use the claim of Lemma 11.42.11. Only their algebra and their limits are in Lean. The inequality of Lemma 11.45.6, part 3, and `ord_c q ≥ 2` (from Corollary 11.45.5) are hypotheses of `eventually_lt_add_mul` and `rigid_line`, and the docstrings say so.
+* The polynomials `F_1`, `F_2` and `F_3` of Example 11.45.10 and Exercise 5 are not computed in Lean. Only the exponents and the values are.
+* Problem 11.45.11 is open.
+
+## References
+
+* The handbook, Volume 9, Section 11.45 (Lemmas 11.45.1, 11.45.3, 11.45.6 and 11.45.9, Theorems 11.45.2 and 11.45.7, Example 11.45.10, Exercises 1 to 5), and Sections 11.40, 11.42 and 11.44.
 -/
 
 open Finset AddMonoidAlgebra
@@ -884,7 +916,8 @@ theorem coeff_taylorPoly_succ (hn : ∀ i, 0 < w (n i)) {F₀ : k[(κ → ℤ) �
       rw [this, sub_self]
       exact suppIn_zero _
     refine SuppIn.sub ?_
-      (suppIn_single (S := fun b => b.2 ≠ 0 ∨ w (arcM n (j + 1)) ≤ w b.1) (Or.inl h2) _)
+      (suppIn_single (S := fun b : (κ → ℤ) × ℕ => b.2 ≠ 0 ∨ w (arcM n (j + 1)) ≤ w b.1)
+        (Or.inl h2) _)
     rw [substT_single]
     refine (suppIn_single (S := fun b => b = (a.1, 0)) rfl _).mul
       (suppIn_chainY_pow (n j) (c j) a.2) ?_
@@ -1003,7 +1036,7 @@ theorem not_isDegenerate_toricSeq [Fintype κ] (N : ℕ → ℕ) (hn : ∀ i, 0 
 
 /-- The index `j₀` of Theorem 11.45.2 exists: if `γ_j → Λ` and `κ < Λ`, then `κ < γ_j` for some `j`. -/
 theorem exists_lt_of_tendsto {R : Type*} [TopologicalSpace R] [LinearOrder R]
-    [OrderClosedTopology R] {γ : ℕ → R} {Λ κ' : R} (hγ : Filter.Tendsto γ Filter.atTop (nhds Λ))
+    [OrderTopology R] {γ : ℕ → R} {Λ κ' : R} (hγ : Filter.Tendsto γ Filter.atTop (nhds Λ))
     (hκ : κ' < Λ) : ∃ j, κ' < γ j :=
   (hγ.eventually (lt_mem_nhds hκ)).exists
 
@@ -1397,7 +1430,7 @@ variable {α : Type*}
 
 /-- A path of the tree: each entry `l[i]` is a child of the prefix `l.take i` for the relation `D`. In Lemma 11.45.9, `D l (n, c)` says that after the prefix `l` the polynomial `π(Ψ_i)` is not `0`, its leading line is degenerate for `c`, and `n` is the next exponent. -/
 def IsPath (D : List α → α → Prop) (l : List α) : Prop :=
-  ∀ i (hi : i < l.length), D (l.take i) l[i]
+  ∀ i (hi : i < l.length), D (l.take i) (getElem l i hi)
 
 /-- The node `l` has descendants of each depth. -/
 def Extends (D : List α → α → Prop) (l : List α) : Prop :=
