@@ -4,6 +4,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.40 - 2026-12-07
+
+This release adds modules for Target T7 and the general programme. For Target T7 it adds T7AbhyankarSubfield, the algebraic and arithmetic core of the Abhyankar subfields and the tie line (handbook Section 11.54), with the leading vector over K and the steps for b_1, b_2 and b_3. For the general programme it adds InseparableModel (G7-7).
+
+All modules use only the standard axioms. PropertyMObstructedStep stays open.
+
 ### Added
 
 - Prove the algebraic and arithmetic core of the Abhyankar subfields and the tie line for Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7AbhyankarSubfield/Rank.lean`, `Singularity/Valuation/T7AbhyankarSubfield/Leading.lean` and `Singularity/Valuation/T7AbhyankarSubfield/Steps.lean` (Volume 9, Section 11.54), with the root file `Singularity/Valuation/T7AbhyankarSubfield.lean`. `Singularity.T7AbhyankarSubfield.exists_pos_basis` is the lattice step of Lemma 11.54.1. `Singularity.T7AbhyankarSubfield.not_pDivisible_of_adjoin_eq_top` is Exercise 3, and `Singularity.T7AbhyankarSubfield.theorem2_part1`, `Singularity.T7AbhyankarSubfield.theorem2_part2` and `Singularity.T7AbhyankarSubfield.abhyankar_subfield_codim_one` are Theorem 11.54.2, parts 1 and 2. `Singularity.T7AbhyankarSubfield.weight_eq_iff`, `Singularity.T7AbhyankarSubfield.theorem3_part1`, `Singularity.T7AbhyankarSubfield.theorem3_part2_core`, `Singularity.T7AbhyankarSubfield.theorem3_part3`, `Singularity.T7AbhyankarSubfield.theorem3_part4_indep`, `Singularity.T7AbhyankarSubfield.theorem3_part4_dep` and `Singularity.T7AbhyankarSubfield.theorem3_part4_pow` are the toric bookkeeping, the residue computation and the linear algebra of Theorem 11.54.3, and `Singularity.T7AbhyankarSubfield.corollary4` is Corollary 11.54.4. `Singularity.T7AbhyankarSubfield.adjoin_zmon_eq` and `Singularity.T7AbhyankarSubfield.corollary5_part2` are Theorem 11.54.2, part 3, and Corollary 11.54.5, part 2. The modules also prove Proposition 11.54.6, the identities of Example 11.54.7, the algebraic steps of Proposition 11.54.8, and Exercises 1, 2, 4 and 5. The regular local rings of [KK05], the Abhyankar inequality, the expansion in k[[Y]], Lemma 11.49.1, Theorem 11.35.3, faithful flatness, the existence of derivations with given values and the genus of a plane cubic are hypotheses or are not used. We found no flaw in the handbook argument. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
