@@ -44949,3 +44949,55 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 5, of the handbook: (zeta - c)^3 = zeta^3 - c^3 in characteristic 3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQFSteps.step4Poly
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 4, of the handbook. Definition: the polynomial J = P Q(c) - P(c) Q.'
+    - name: Singularity.T5LemmaQFSteps.eval_step4Poly_self
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 4, of the handbook. The polynomial J has the root c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQFSteps.step4Ratio
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 4, of the handbook. Definition: the coefficient J^[j](c) l^j / J^[i](c) l^i of the expansion of eta_0.'
+    - name: Singularity.T5LemmaQFSteps.step4Theta
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 4, of the handbook. Definition: the element theta = d Q(c)^2 / J^[i](c) l^i.'
+    - name: Singularity.T5LemmaQFSteps.step4_expansion
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 4, of the handbook. The expansion of eta_0 = (t - alpha_0) Q(c)^2 / varpi in the Taylor coefficients of J at c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQFSteps.stepSeven_of_residues
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 5 to 7, of the handbook. The residues of the coefficients give a nonconstant psi over k with eta_0 congruent to psi(c_0 + w) modulo the monomial parameters. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQFSteps.exists_chartMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5 of the handbook. A k-subalgebra C_1 of F whose elements lie in R_V has a ring map to R_V that is compatible with the inclusions. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQFSteps.QFChoicesData
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 6, with Construction 9.96.9 and Theorem 9.85.14 of the handbook: LemmaQFChoices with C_1, kappa and the lifts replaced by one finite set of elements of F that lie in R_V. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5LemmaQFSteps.mem_lifts_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5 of the handbook. A polynomial whose coefficients come from a set of elements of F lifts to the k-algebra that the set generates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQFSteps.lemmaQFChoices_of_qfChoicesData
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5 of the handbook. QFChoicesData gives LemmaQFChoices, with C_1 the k-algebra that the set generates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQFSteps.QFStepFourData
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 4, with Construction 9.96.9, Lemma 9.100.4 and Theorem 9.85.14 of the handbook: QFChoicesData with psi and eta_0 replaced by the data of Steps 3 and 4. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5LemmaQFSteps.qfChoicesData_of_qfStepFourData
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 4 to 7, of the handbook. QFStepFourData gives QFChoicesData: J is not 0, the least term, the claim of Step 4, the expansion of eta_0 and the polynomial psi. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQFSteps.lemmaQFChoices_of_qfStepFourData
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 7, of the handbook. QFStepFourData gives LemmaQFChoices. The axioms are propext, Classical.choice and Quot.sound.'

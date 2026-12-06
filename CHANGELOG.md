@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5LemmaQFSteps.lean` for Target T5 (milestone S13, issue #678), Lemma 9.100.5 (Lemma QF) of the handbook. It proves the expansion of Step 4 (`step4_expansion`), Steps 5 to 7 (`stepSeven_of_residues`) and the map `κ : C₁ → R_V` (`exists_chartMap`). It reduces the named statement `LemmaQFChoices` to the named statement `QFStepFourData`, the data up to Step 4 as elements of `F` and `R_V` (`lemmaQFChoices_of_qfStepFourData`), through `QFChoicesData` (`lemmaQFChoices_of_qfChoicesData`).
+
 ### Changed
 
 - Update `Singularity/Valuation/T8ReductionSpine.lean` for Target T8 (milestone S16, issue #686) to handbook Section 12.42. `kernelTwo_of_relPrinc_anyField` (Corollary 12.36.17 over any field, Theorem 12.42.2, part 2) is now proved in the handbook and stays a named hypothesis, with status known, and `kernelTwo_of_relPrinc_of_anyField` derives the algebraically closed form `kernelTwo_of_relPrinc` from it. New `fundFourOver_of_relPrinc_anyField` (Theorem 12.42.2, part 3), `patchFour_of_relPrinc_anyField` and the route `RelPrincRouteAnyField` with `RelPrincRouteAnyField.patchFour` (Corollary 12.42.3, part 1: `RelPrinc_{4, closed}` over every field of characteristic `p` gives `PatchFour p` with no K5), and `RelPrincRouteAnyField.toRelPrincRoute`. `targetEightOver_of_relPrinc_anyField` is now Theorem 12.42.2, part 4. K5 stays open (Remark 12.36.19, part 2). The axioms are `propext`, `Classical.choice` and `Quot.sound`.
