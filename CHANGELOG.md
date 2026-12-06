@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.18 - 2026-12-06
+
+This release adds five modules. For Target T0 it adds the p-th root test and the lemma on exceptional primes (handbook Sections 14.19 and 14.20). For Target T5 it adds the field F_ex of Setting 9.71.6, M along a value-transcendental family (Section 9.84) and the descent of states (Sections 9.85 and 9.86). For Target T8 it adds the affine independence lemma of the note on re-toricization.
+
 ### Added
 
 - Add `Singularity/Valuation/T8KernelOneAffineIndependence.lean` for Target T8 (milestone S16, issue #686). It proves Lemma 4.1 (affine independence) of the research note on re-toricization for K1 and its uses in Section 5 of that note. `Singularity.T8KernelOneAffineIndependence.eq_zero_of_isSingularTorusZero` is the lemma in a strong form: if the differences `n_i - n_0` of the exponents of `f = ∑ c_i χ^{n_i}`, cast to `K`, are linearly independent, then at a singular zero of `f` on the torus every `c_i` is zero. `not_isSingularTorusZero` is the lemma as stated in the note, and `not_isSingularTorusZero_of_exists_ne_zero` covers every face. `caseS_faceFlat_not_isSingularTorusZero` (Lemma 5.2, part 1) and `caseR_faceFlat_not_isSingularTorusZero` (Corollary 5.7) show that `F^♭` and its faces have no singular torus zero in characteristic `p ≥ 7`, with the minor `-30`, and `faceTwo_not_isSingularTorusZero` (Lemma 5.3, part 1) does the same for the faces `z'^p`, `w'^2`, `y^3` of procedure 2 when `6 ≠ 0`. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
