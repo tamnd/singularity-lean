@@ -43137,3 +43137,227 @@ status:
       target: G7.2.1
       status: proved
       note: 'Sub-target G7.2.1 of the general target tree (issue #1290), note 32, Lemma 3.4. radicalEqEquiv for an essentially etale local map (flat, formally unramified, essentially of finite type) with a surjective residue map and a noetherian target, with m S = n from Algebra.FormallyUnramified.map_maximalIdeal of Mathlib. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.exercise1_identity
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.53, Exercise 1, of the handbook: in characteristic p, (U V^p - x_1)^p + (U V^p - x_1) - U^p V - U V^p = U^p (V^(p^2) - V) - (x_1^p + x_1). This gives W^p + W = c. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.value_relation_s'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.53, the setting, of the handbook: if U^p = a, a (V^(p^2) - V) = x_1^p + x_1 and s'' U^p = x_1, then V^(p^2) - V = s''^p U^(p^2 - p) + s''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.exercise3_mem_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.53, Exercise 3, of the handbook: V + s'' = (V^p - s'' U^(p-1))^p, so V + x_1 U^(-p) is a p-th power. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.exercise3_b
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.53, Exercise 3, of the handbook: if W^p + W = c, then b = x_2 - W^p is x_2 + W - c. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.delta_cases
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.53, the setting, of the handbook: with p delta = gamma_1 - tau, the cases A, B and C are delta > 0, delta < 0 and delta = 0, and the value of s'' is tau. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.caseB_values
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.53, the setting, and the proof of Proposition 11.53.2 of the handbook: the values of y, z and chi in case B, and the gap (p - 1)(tau - delta) > 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.caseB_value_W
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.53, Exercise 2, case B, of the handbook: min (p w) w = gamma_1 with w > 0 gives w = gamma_1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.exercise2_caseA
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.53, Exercise 2, case A, of the handbook: if gamma_1, gamma_2, gamma_3 are linearly independent over Q and gamma_1 = p delta + tau, then (tau, gamma_2, gamma_3) or (delta, gamma_2, gamma_3) is linearly independent over Q. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.eq_zero_of_comb
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.53.1, part 3, of the handbook: a rational relation between linearly independent gamma_1, gamma_2, gamma_3 is trivial. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.tie_line_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.53.1, part 3, of the handbook: the tie line is Q (c_2, c_3). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.tie_coeffs_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.53.1, part 3, of the handbook: if tau is not in Q gamma_1, then (c_2, c_3) is not zero. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.exercise4_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.53, Exercise 4, of the handbook: p (1, -1) lies on Q (c_2, c_3) if and only if c_2 + c_3 = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.exercise4_support
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.53, Exercise 4, and Example 11.53.7 of the handbook: p gamma_2 - p gamma_3 lies in Q gamma_1 + Q tau if and only if c_2 + c_3 = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.caseBMatrix
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: the exponent matrix of the parameters (y, z) of S_B in the parameters (U, V). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.chiMatrix
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: the exponent matrix of the parameters (y, chi) of S^W_B in the parameters (U, V). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.sMatrix
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: the exponent matrix of the parameters (s'', U) of S''''_A in the parameters (x_1, U). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.sMatrixInv
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: the inverse of sMatrix. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.caseBMatrix_mul_self
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: caseBMatrix is its own inverse. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.chiMatrix_mul_self
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: chiMatrix is its own inverse. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.sMatrixInv_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: sMatrixInv is the inverse of sMatrix. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.det_charts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: the determinants of the three charts are -1, -1 and 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.isUnit_det_charts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: the three charts are unimodular. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.toricMonomial_caseB
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: y = U^(-1) and z = U^p V as monomials of caseBMatrix. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.toricMonomial_chi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: y = U^(-1) and chi = V U^(-1) as monomials of chiMatrix. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.toricMonomial_s
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: s'' = x_1 U^(-p) and U as monomials of sMatrix. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.logForm_caseB
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: the log forms of U and V in the chart (y, z). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.logForm_chi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: the log forms of U and V in the chart (y, chi). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.logForm_s
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: the log forms of x_1 and U in the chart (s'', U). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.span_caseB
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: the log Jacobian ideal does not change in the chart of S_B. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.span_chi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: the log Jacobian ideal does not change in the chart of S^W_B. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.span_s
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: the log Jacobian ideal does not change in the chart of S''''_A. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.relation_factor
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: X^p + X and X^(p^2) - X factor as X times a unit near X = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.galois_shift_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2, part 4, of the handbook: the roots of X^(p^2) - X - (V^(p^2) - V) are the V + gamma with gamma in F_(p^2). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.not_dvd_succ
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: for p >= 2, p does not divide p + 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.caseB_monomials
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.2 of the handbook: in case B, U^p V = z and U V^p = z^p y^(p^2 - 1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.b1_coeff_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.3 of the handbook: if U, x_2, x_3 are algebraically independent, then x_3^p + x_2^p U^(p+1) is not zero. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.b1_coeff_ne_zero'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.3 of the handbook: with U y = 1, x_2^p U + x_3^p y^p is not zero. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.prop3_part1
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.3, part 1, of the handbook: the minor of dg_1 and dg_0 + g_1 dW over L, written with two derivations. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.prop3_part2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.3, part 2, of the handbook: the forms omega_0, dg_1, p g_p dV and omega_p over L''''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.prop3_part2_minor
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.3, part 2, of the handbook: the minor of omega_p and omega_0 over L'''', written with two derivations. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.prop3_part3
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.53.3, part 3, of the handbook: the minor of dg_1 and dg_0 + g_1 dchi over L_W, written with two derivations. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.toricMonomial_add_zsmul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.53.5, part 2, of the handbook: Y^(c + j r) = Y^c (Y^r)^j for Laurent monomials. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.rz_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.53.5, part 1, of the handbook: r_z is not zero, and r_z nu(z) = -r_u nu(u). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.leading_vector_formula
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.53.5, part 4, and Exercise 5 of the handbook: Lambda(f) = P(c) c_(e*) + c P''(c) r_0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.eval_sum_monomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.53.5, part 4, of the handbook: P(c) and c P''(c) for P = sum eps_e X^(n_e). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.leading_vector_eq_zero_iff_indep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.53.5, part 5, of the handbook: in the independent case, Lambda = 0 if and only if c is a multiple root of P. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.X_pow_mul_derivative
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.53.5, part 5, of the handbook: c (X^l P)''(c) = c^l (l P(c) + c P''(c)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.leading_vector_eq_zero_iff_dep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.53.5, part 5, of the handbook: in the dependent case c_(e*) = l r_0, Lambda = 0 if and only if (X^l P)''(c) = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.exercise5_example
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.53, Exercise 5, of the handbook: in characteristic p, P = X^p - c^p has P(c) = 0 and P'' = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.example7_part2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.53.7, part 2, of the handbook: tau = gamma_1/p + gamma_2/p^2 is in case A, is not in Q gamma_1, and the two terms of b_1 do not tie. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.example7_n
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.53.7, part 3, of the handbook: n j = p gives n in {1, -1, p, -p}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.example7_derivative
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.53.7, part 3, of the handbook: in characteristic p, P = eps_1 X^p + eps_2 has P'' = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.example8_expand
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.53.8 of the handbook: the expansion of Y^c (zeta - c)^n. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.example8_root
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.53.8 of the handbook: (X - c)^n has c as a root of multiplicity n, so Lambda(f) = 0 for n >= 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.example8_derivation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.53.8 of the handbook: the derivative of m zeta^(a+1) t^(n+1) when dm = 0 and dzeta = dt. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7GoodRings.example8_derivation_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.53.8 of the handbook: the derivative of m zeta^(a+1) t^n when n = 0 in K. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
