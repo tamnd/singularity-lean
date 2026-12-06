@@ -30,7 +30,7 @@ We take `m = 2`, `γ = (1, √2)`, `z = x₁` and so `ζ = 1`, as in the example
 * `FexSetting.transcendental_u₂` and `FexSetting.hasFiniteDistance_u₂`: if `t₂ ∉ cl(t₁)` (Theorem 9.71.8, part 3), then `t₂` is transcendental over `E = k(x, t₁)` and its distance from `E` is finite.
 * `FexSetting.isInClosure`: if there are `bₙ` algebraic over `U = k(x, t₂)` with `ν(t₁ - bₙ) = n + θₙ + σₙ₊₁` (Theorem 9.71.8, part 6), then `F ⊆ cl(t₂)`.
 * `FexSetting.isExchangeFailureField`: the field of a setting has the properties `IsExchangeFailureField`, from the named statements below.
-* `exchangeFailureFieldExists_of`: `ExchangeFailureFieldExists p` follows from `HahnAlgClosed` ([Kap42]), from the existence of a setting, and from the named statements below.
+* `exchangeFailureFieldExists_of`: `ExchangeFailureFieldExists p` follows from `HahnAlgClosed` ([Kap42]) and from the named statements below. The choices of Setting 9.71.6 are made in Lean (`FexData.nonempty`), and the pseudo-limit `t₂` is built in Lean (`pseudoLimit`).
 
 ## The named statements
 
@@ -42,7 +42,7 @@ Each is a definition of a proposition, not an axiom. Each quantifies over all se
 * `ReverseApproximation p`: Theorem 9.71.8, part 6. For `n ≥ 1` there is `bₙ` algebraic over `U` with `ν(t₁ - bₙ) = nζ + θₙ + σₙ₊₁`.
 * `TowerInHenselization p`: Theorem 9.71.8, part 5. The algebraic part of `F^h` over `E` is infinite over `h(E)`, in the form `IsAlgebraicPartInfinite`.
 * `ClosureFormFails p`: Theorem 9.71.9, part 4. Condition (C) fails.
-* `FexSettingExists p`: Setting 9.71.6 can be filled in, that is, the choices (d) to (h) exist (Theorem 9.71.8, parts 1 and 2).
+* `TowerValuation p`: Step 1 of the proof of Theorem 9.71.8. Each root `sₙ` has `ν(sₙ) = σₙ` for `n ≥ 1`.
 
 ## What is not proved
 
@@ -665,10 +665,117 @@ def ClosureFormFails (p : ℕ) : Prop :=
     (S : FexSetting p k),
     ¬ ∃ t : S.Om, T4ClosureForm.IsCompleteOverFirstLevelIn k S.V S.W S.x t
 
-/-- **Setting 9.71.6 can be filled in** (Volume 9 of the handbook, Setting 9.71.6 and Theorem 9.71.8, parts 1 and 2). This is a definition of a proposition, not an axiom. -/
-def FexSettingExists (p : ℕ) : Prop :=
-  ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)],
-    Nonempty (FexSetting p k)
+/-- **Step 1 of the proof of Theorem 9.71.8** (Volume 9 of the handbook). Each root `sₙ` of the tower has `ν(sₙ) = σₙ = εₙ/Qₙ` for `n ≥ 1`. The handbook proves `ν(sₙ - gₙ) ≥ μₙ > σₙ` by induction on `n`, from `(sₙ - gₙ)^{qₙ} - z(sₙ - gₙ) = (sₙ₋₁ - gₙ₋₁) + zgₙ` in characteristic `p`. This is a definition of a proposition, not an axiom. -/
+def TowerValuation (p : ℕ) : Prop :=
+  ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)]
+    (D : FexData p k) (n : ℕ), 1 ≤ n → (D.s n).orderTop = (sig D.q₁ D.ε n : ℝ)
+
+/-! ### The setting exists -/
+
+namespace FexData
+
+variable {p : ℕ} {k : Type u} [Field k]
+
+/-- **The choices (b) to (g) of Setting 9.71.6 exist.** We take `q₁ = p⁴`. The exponents `εⱼ` and `θₙ` exist because `Γ` is dense in `ℝ`, and the roots `sₙ` exist because `HahnSeries ℝ k` is algebraically closed. -/
+theorem nonempty (hp : p.Prime) [IsAlgClosed (HahnSeries ℝ k)] : Nonempty (FexData p k) := by
+  have h16 : 16 ≤ p ^ 4 := by
+    have := Nat.pow_le_pow_left hp.two_le 4
+    norm_num at this
+    exact this
+  have hq : 1 ≤ p ^ 4 := le_trans (by norm_num) h16
+  -- The exponents `εⱼ`.
+  have hnext : ∀ (j : ℕ) (a : ℝ), ∃ e : ℝ,
+      (a < 1 → a < e) ∧ 0 < e ∧ e < 1 ∧ e / Qn (p ^ 4) j ∈ gam :=
+    fun j a => exists_next_ε (Qn_pos hq j) a
+  choose nxt hnxt using hnext
+  obtain ⟨ε, hε0, hεs⟩ : ∃ ε : ℕ → ℝ, ε 0 = nxt 0 0 ∧
+      ∀ j, ε (j + 1) = nxt (j + 1) (max (ε j) (1 - 1 / ((j : ℝ) + 1))) :=
+    ⟨fun j => Nat.rec (nxt 0 0) (fun j e => nxt (j + 1) (max e (1 - 1 / ((j : ℝ) + 1)))) j,
+      rfl, fun _ => rfl⟩
+  have hεp : ∀ j, 0 < ε j ∧ ε j < 1 ∧ ε j / Qn (p ^ 4) j ∈ gam := by
+    intro j
+    cases j with
+    | zero => rw [hε0]; exact (hnxt 0 0).2
+    | succ j => rw [hεs]; exact (hnxt _ _).2
+  have hmax : ∀ j : ℕ, max (ε j) (1 - 1 / ((j : ℝ) + 1)) < 1 := fun j =>
+    max_lt (hεp j).2.1 (by have : 0 < 1 / ((j : ℝ) + 1) := by positivity
+                           linarith)
+  have hεmono : StrictMono ε := strictMono_nat_of_lt_succ fun j => by
+    rw [hεs]
+    exact (le_max_left _ _).trans_lt ((hnxt _ _).1 (hmax j))
+  -- The exponents `θₙ`.
+  have hθ : ∀ n : ℕ, ∃ g ∈ gam, kap (p ^ 4) n < g ∧ g < kap (p ^ 4) n + 1 / (qn (p ^ 4) n : ℝ) :=
+    fun n => exists_between_gam (lt_add_of_pos_right _ (one_div_pos.2
+      (Nat.cast_pos.2 (one_le_qn hq n))))
+  choose θ hθm hθb using hθ
+  -- The roots `sₙ`.
+  have hz : xM k 0 ≠ 0 := by
+    rw [xM, Ne, single_eq_zero_iff]
+    exact one_ne_zero
+  have hroot : ∀ (n : ℕ) (b : HahnSeries ℝ k), ∃ y : HahnSeries ℝ k,
+      y ^ qn (p ^ 4) n - xM k 0 * y = b := fun n b =>
+    exists_pow_sub_mul_eq (le_trans (by norm_num) (h16.trans (le_qn _ n))) hz b
+  choose root hroot using hroot
+  obtain ⟨s, hs0, hss⟩ : ∃ s : ℕ → HahnSeries ℝ k, s 0 = seqSeries ε hεmono (fun _ => 1) ∧
+      ∀ n, s (n + 1) = root (n + 1) (s n - cn k (p ^ 4) ε (n + 1)) :=
+    ⟨fun n => Nat.rec (seqSeries ε hεmono (fun _ => 1))
+      (fun n y => root (n + 1) (y - cn k (p ^ 4) ε (n + 1))) n, rfl, fun _ => rfl⟩
+  refine ⟨{ q₁ := p ^ 4, r := 4, q₁_eq := rfl, le_q₁ := h16, ε := ε, ε_mono := hεmono,
+    ε_zero_pos := (hεp 0).1, ε_lt_one := fun j => (hεp j).2.1, one_sub_lt_ε := ?_,
+    ε_div_mem := fun j => (hεp j).2.2, θ := θ, θ_mem := fun n _ => hθm n,
+    kap_lt_θ := fun n _ => (hθb n).1, θ_lt := fun n _ => (hθb n).2, s := s, s_zero := hs0,
+    s_root := ?_ }⟩
+  · intro j hj
+    obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le' hj
+    rw [hεs]
+    push_cast
+    exact (le_max_right _ _).trans_lt ((hnxt _ _).1 (hmax i))
+  · intro n hn
+    obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le' hn
+    rw [Nat.add_sub_cancel, hss]
+    exact hroot _ _
+
+variable [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)]
+
+/-- `aₙ₊₁ - aₙ = mₙsₙ₊₁`, so `ρₙ = θ₁ + ⋯ + θₙ + σₙ₊₁`, from `TowerValuation`. -/
+theorem orderTop_an_succ_sub (hT : TowerValuation.{u} p) (D : FexData p k) (n : ℕ) :
+    (an k D.θ D.s (n + 1) - an k D.θ D.s n).orderTop =
+      (((∑ i ∈ Finset.range n, D.θ (i + 1)) + sig D.q₁ D.ε (n + 1) : ℝ) : WithTop ℝ) := by
+  rw [an, an, Finset.sum_range_succ, add_sub_cancel_left, orderTop_mul, mn, orderTop_single_one,
+    hT k D (n + 1) (by omega), ← WithTop.coe_add]
+
+/-- **Theorem 9.71.8, part 2, first half**: `ρₙ` increases strictly, since `θₙ₊₁ > κₙ₊₁ > σₙ₊₁`. -/
+theorem strictMono_rho (hT : TowerValuation.{u} p) (D : FexData p k) :
+    StrictMono fun n => (an k D.θ D.s (n + 1) - an k D.θ D.s n).orderTop := by
+  refine strictMono_nat_of_lt_succ fun n => ?_
+  simp only
+  rw [orderTop_an_succ_sub hT, orderTop_an_succ_sub hT, WithTop.coe_lt_coe, Finset.sum_range_succ]
+  have hq1 : 1 ≤ D.q₁ := le_trans (by norm_num) D.le_q₁
+  have hq : (16 : ℝ) ≤ qn D.q₁ (n + 1) := by exact_mod_cast D.le_q₁.trans (le_qn _ _)
+  have hQ : (qn D.q₁ (n + 1) : ℝ) ≤ Qn D.q₁ (n + 1) := by
+    have h := Qn_pos hq1 n
+    rw [Qn, Finset.prod_range_succ]
+    exact_mod_cast Nat.le_mul_of_pos_left _ h
+  have hε := D.ε_lt_one (n + 1)
+  have hε0 := D.ε_zero_pos.trans_le (D.ε_mono.monotone (Nat.zero_le (n + 1)))
+  have hσ : sig D.q₁ D.ε (n + 1) < kap D.q₁ (n + 1) := by
+    rw [sig, kap, div_lt_div_iff₀ (by linarith) (by linarith)]
+    nlinarith [mul_lt_mul_of_pos_right hε (by linarith : (0 : ℝ) < qn D.q₁ (n + 1) - 1)]
+  have hθ := D.kap_lt_θ (n + 1) (by omega)
+  have hσ2 : 0 < sig D.q₁ D.ε (n + 1 + 1) :=
+    div_pos (D.ε_zero_pos.trans_le (D.ε_mono.monotone (Nat.zero_le _)))
+      (by exact_mod_cast Qn_pos hq1 _)
+  linarith
+
+/-- **The setting exists**, from `TowerValuation`: the pseudo-limit `t₂` of `(aₙ)` exists in `HahnSeries ℝ k`. -/
+theorem nonempty_fexSetting (hp : p.Prime) (hT : TowerValuation.{u} p) :
+    Nonempty (FexSetting p k) := by
+  obtain ⟨D⟩ := FexData.nonempty (k := k) hp
+  exact ⟨{ D with
+    t₂ := pseudoLimit (an k D.θ D.s) (strictMono_rho hT D).monotone
+    t₂_lim := orderTop_pseudoLimit_sub (an k D.θ D.s) (strictMono_rho hT D) }⟩
+
+end FexData
 
 /-! ### The reduction -/
 
@@ -688,16 +795,16 @@ theorem isExchangeFailureField (h1 : FirstLevelImmediate.{u} p) (h3 : NoAlgebrai
 
 end FexSetting
 
-/-- **The field `F_ex` exists**, from `HahnAlgClosed` ([Kap42]), the existence of a setting, and the named statements of Lemma 9.5.47, Theorem 9.71.8 and Theorem 9.71.9. -/
+/-- **The field `F_ex` exists**, from `HahnAlgClosed` ([Kap42]) and the named statements of Lemma 9.5.47, Theorem 9.71.8 and Theorem 9.71.9. -/
 theorem exchangeFailureFieldExists_of {p : ℕ} (hp : p.Prime) (hH : HahnAlgClosed.{u})
-    (hS : FexSettingExists.{u} p) (h1 : FirstLevelImmediate.{u} p)
+    (hT : TowerValuation.{u} p) (h1 : FirstLevelImmediate.{u} p)
     (h3 : NoAlgebraicPointNear.{u} p) (h4 : SecondLevelImmediate.{u} p)
     (h6 : ReverseApproximation.{u} p) (h5 : TowerInHenselization.{u} p)
     (hC : ClosureFormFails.{u} p) : ExchangeFailureFieldExists.{u} p := by
   have : Fact p.Prime := ⟨hp⟩
   let k := AlgebraicClosure (ULift.{u} (ZMod p))
   have : IsAlgClosed (HahnSeries ℝ k) := hH k
-  obtain ⟨S⟩ := hS k
+  obtain ⟨S⟩ := FexData.nonempty_fexSetting (k := k) hp hT
   have : IsAlgClosed S.Om := IsAlgClosure.isAlgClosed S.F
   exact ⟨k, S.F, S.Om, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, S.V,
