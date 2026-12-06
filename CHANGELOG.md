@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5QFLevelState.lean` for Target T5 (milestone S13, issue #678), Construction 9.96.9, Theorem 9.85.14 and Lemma 9.100.5 of the handbook. It shows that `QFChartChoices` is false under the hypotheses of `qfChartCore_of_ringKrullDim` alone, because a level needs an element that is transcendental over `k` (`not_qfChartChoices_of_isAlgebraic`, with the instance `ℚ_[2]` in `exists_counterexample`). With the data of Setting (H) it proves the level `IsQFLevel` from the named statement `IsKrasnerTower` (`exists_isQFLevel`), the state `IsQFState` from M(`V`) and the named statement `IsQFChartRefinement` (`exists_isQFState`), and both together in rank one (`exists_isQFLevel_isQFState_of_ringKrullDim`). The axioms are propext, Classical.choice and Quot.sound.
+
 ## 0.10.38 - 2026-12-07
 
 This release adds the module `Singularity/Valuation/T0SplitTruncation.lean` for Target T0, which proves parts 3 and 4 of Theorem 14.38.3 of the handbook for local rings: under a flat local map with the same residue field and mR = m', the truncations R/m^N and the ideals that contain a power of the maximal ideal correspond. It also adds `Singularity/Valuation/T5IsolationCriterion.lean` for Target T5. The split descent, the kernels K3, G and P and Res(p,4) stay open.
