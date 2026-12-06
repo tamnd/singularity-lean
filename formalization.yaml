@@ -44205,3 +44205,63 @@ status:
       target: G6
       status: proved
       note: 'Target G6, Theorem A(2) of note 33, issue #1299, with Lemma 3.1 (NormalizedTraceValuationLe) as a hypothesis and with K^(1/p) henselian and [K''^(1/p) : K^(1/p)] prime to p as hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TheoremB.exists_algEquiv_apply_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the conjugation theorem used in Theorem 9.100.12 of the handbook. Each conjugate of an integral element is its image under an automorphism of the algebraically closed field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TheoremB.exists_aeval_eq_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.100.12 of the handbook. Each element of K(x) is a polynomial in x when x is integral over K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TheoremB.valuation_apply_eq_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.100.12 of the handbook. Over a henselian field the automorphisms keep the valuation of separable elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TheoremB.valuation_apply_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.100.12 of the handbook. Over a henselian field the automorphisms keep the valuation of integral elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TheoremB.exists_isRoot_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Fact B of Section 9.16 of the handbook. If w(q(s)) < c ^ deg q for a monic q, then q has a root b with w(s - b) < c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TheoremB.exists_monic_aeval_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Fact B of Section 9.16 of the handbook. A monic polynomial over the dense field U with w(g(s)) < w(δ) ^ d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TheoremB.exists_krasner_root
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the proof of Theorem 9.100.12 of the handbook with Fact B and Krasner lemma (Theorem 4.2.9): L(b) = L(s) and g is the minimal polynomial of b over L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TheoremB.exists_krasner_step
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the step of the proof of Theorem 9.100.12 of the handbook, with b in the henselian field H by Krasner lemma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TheoremB.exists_cofinal_seq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.100.12 of the handbook. An archimedean value group has a sequence of values cofinal towards 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TheoremB.exists_isKrasnerTower_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.100.12 (Theorem B) of the handbook. A Krasner approximable t in a henselian field H containing U has a Krasner tower over U with values in H, when the value group is archimedean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TheoremB.factBKrasnerStep_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the proof of Theorem 9.100.12 of the handbook. The named statement FactBKrasnerStep holds for the closure L of U. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TheoremB.towerOfApproximable_of_arch
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.100.12 of the handbook. The named statement TowerOfApproximable holds when the value group is archimedean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TheoremB.towerChoices_of_lemmaQFChoices
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.100.10 of the handbook. TowerChoices follows from LemmaQFChoices. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TheoremB.CorollaryInputsQF
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), the inputs of Corollary 9.100.17 of the handbook: a state of F, the isolation criterion (Theorem 9.87.5) and LemmaQFChoices. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5TheoremB.corollaryInputs_of_qf
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.17 of the handbook. CorollaryInputsQF gives CorollaryInputs, with Theorem B in rank one. The axioms are propext, Classical.choice and Quot.sound.'
