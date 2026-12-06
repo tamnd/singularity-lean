@@ -26817,6 +26817,146 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, Volume 9, Section 14.17 of the handbook. Lemma 14.17.8, part 2, for Example 14.9.22: 1 - ℓ^-(n+1) is not a/M^k + c√2 + b/ℓ^n in the reals when the prime ℓ does not divide M. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.comp_X_add_C
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. A step of Lemma 14.20.12, part 2: in characteristic p, X^p - C b composed with X + C c is X^p - C (b - c^p). This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.comp_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. A step of Lemma 14.20.12, part 2: in characteristic p, X^p - C (b - c^p) composed with X - C c is X^p - C b. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.shiftHom
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. A step of Lemma 14.20.12, part 2: the R-algebra map R[T]/(T^p - b) to R[T]/(T^p - (b - c^p)) that sends T to T + c. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.unshiftHom
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. A step of Lemma 14.20.12, part 2: the R-algebra map R[T]/(T^p - (b - c^p)) to R[T]/(T^p - b) that sends T to T - c. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.shiftHom_root
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. A step of Lemma 14.20.12, part 2: shiftHom sends the root T to T + c. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.unshiftHom_root
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. A step of Lemma 14.20.12, part 2: unshiftHom sends the root T to T - c. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.shiftEquiv
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. A step of Lemma 14.20.12, part 2: the substitution T to T + c is an R-algebra isomorphism R[T]/(T^p - b) to R[T]/(T^p - (b - c^p)) in characteristic p. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.shiftEquiv_symm_root
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. A step of Lemma 14.20.12, part 2: the inverse of shiftEquiv sends the root T to T - c. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.sub_pow_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. A step of Lemma 14.20.12, part 2: if the residue of b is the p-th power of the residue of c, then b - c^p is in the maximal ideal. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.sub_pow_mem_sq_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. Lemma 14.20.12, part 2, the condition does not depend on c: if the residues of c^p and c1^p are equal, then b - c^p is in m^2 if and only if b - c1^p is in m^2. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.isLocalRing_adjoinRoot_of_residue_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. Lemma 14.20.12, part 2: if R is a local ring of characteristic p and the residue of b is the p-th power of the residue of c, then R[T]/(T^p - b) is a local ring. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.maximalIdeal_adjoinRoot_of_residue_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. Lemma 14.20.12, part 2: the maximal ideal of R[T]/(T^p - b) is (m, T - c). This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.toDualNumber
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. A step of Lemma 14.20.12: for x in m and m >= 2, the ring map R[T]/(T^m - x) to the dual numbers over the residue field that sends T to epsilon. It shows that the root is not in m S. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.root_notMem_map_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. A step of Lemma 14.20.12: for x in m and m >= 2, the root T of R[T]/(T^m - x) is not in m S. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.quotientRootEquiv
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. A step of Lemma 14.20.12: for m not zero, (R[T]/(T^m - x))/(T) is isomorphic to R/(x). This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.notMem_sq_of_isRegularLocalRing_adjoinRoot
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. A step of Lemma 14.20.12: if R is a regular local ring, x is in m, m >= 2 and R[T]/(T^m - x) is a regular local ring, then x is not in m^2. The converse is Corollary C of Singularity.Algebra.AdjoinRootRegular. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.isRegularLocalRing_adjoinRoot_X_pow_sub_C_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. Lemma 14.20.12 for T^m - x with x in m and m >= 2: R[T]/(T^m - x) is a regular local ring if and only if x is not in m^2. The handbook states part 1 only in the direction "if". This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.isRegularLocalRing_adjoinRoot_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.20 of the handbook. Lemma 14.20.12, part 2 (the p-th root test): let R be a regular local ring of characteristic p and let the residue of b be the p-th power of the residue of c. Then R[T]/(T^p - b) is a regular local ring if and only if b - c^p is not in m^2. The dimension e of the handbook is not named here. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.locAt
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. The localization of a subring A of a field K at a prime P, as the subring of K of the elements a/s with a, s in A and s not in P. It is used in Definition 14.19.1. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.mem_locAt
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. The elements of locAt A P are the x with x s = a for some a, s in A with s not in P. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.le_locAt
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. A subring A of K lies in each of its localizations locAt A P. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.locAt_le_locAt
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. Monotonicity of locAt: if A lies in B and the elements of A outside P stay outside Q in B, then locAt A P lies in locAt B Q. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.locAt_comap_le
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. For subrings T in T1 of K and a prime P of T1, the localization of T at P intersected with T lies in the localization of T1 at P. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.isLocalization_locAt
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. locAt A P is a localization of A at the prime P in the sense of Mathlib. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.ringKrullDim_locAt
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. The Krull dimension of locAt A P is the height of P. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.IsExceptional
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. Definition 14.19.1, part 1: for subrings T in T1 of a field K, a prime P of T1 is exceptional over T if it has height one and the localization of T1 at P is not the localization of T at P intersected with T. The handbook takes regular local rings with fraction field K. The definition makes sense for all subrings. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.locAt_eq_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. Lemma 14.19.2, part 2, in a general form: let T and R lie in T1, let g be in T with R in T_g, and let each element of T1 be a/s with a, s in R and s a unit of T1. Then the localizations agree at each prime of T1 that does not contain g. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.exists_eq_div_of_mem_locAt
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. Each element of locAt R Q is a/s with a, s in R, s not zero, s not in Q and 1/s in locAt R Q. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.mem_of_isExceptional
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. Lemma 14.19.2, part 2: let g be in T with R in T_g, let Q be a prime of R and let T lie in T1 = R_Q. Then each prime of T1 that is exceptional over T contains g. The condition R in T_g is the hypothesis that for each r in R some g^n r is in T. The handbook also assumes that T lies in R. The proof does not use it. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.isExceptional_of_isExceptional
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. Lemma 14.19.2, part 3, the first claim: for T in T1 in T2, each prime of T2 that is exceptional over T1 is exceptional over T. It holds for all subrings of K. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.isExceptional_comap_of_not_isExceptional
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. Lemma 14.19.2, part 3, the second claim: for T in T1 in T2, if a prime P of T2 is exceptional over T and not over T1, then P intersected with T1 is exceptional over T. It holds for all subrings of K. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.exists_pos_mem_of_monomial_mem
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. Lemma 14.19.2, part 4, the first claim: let A be a domain in K through an injective ring map, let z1, ..., zn in A be nonzero, let u be a unit and alpha in Z^n, and let a in A be u z^alpha in K. If a is in a prime P, then some zi with alpha_i > 0 is in P. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.isPrime_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. A step of Lemma 14.19.2, part 4: in a regular local ring, an element of m that is not in m^2 generates a prime ideal. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.eq_span_of_monomial_mem
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. Lemma 14.19.2, part 4: let A be a regular local ring in K, let z1, ..., zn be in m and not in m^2, and let a in A be u z^alpha in K. If a is in a prime P of height one, then P = zi A for some i with alpha_i > 0. The handbook takes a regular system of parameters. Its elements satisfy the hypothesis. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0ExceptionalPrimes.eq_span_of_isExceptional
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. Theorem 14.19.3, part 2, the direction "only if", in an abstract form: let T lie in T1 with T1 a regular local ring, let z1, ..., zn be in m and not in m^2, and let d in T1 be u z^alpha. If d is in each prime of T1 that is exceptional over T, then each such prime is zi T1 for some i. In the handbook d is a nonzero element of the denominator ideal, and Lemma 14.19.2, part 1, gives the hypothesis on d. The denominator ideal, Lemma 14.19.2, part 1, Theorem 14.19.3, part 1, and the direction "if" are not in Lean. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T9Assembly.TaylorBound
       kind: statement
       status: proved
