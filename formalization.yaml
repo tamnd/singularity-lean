@@ -42393,3 +42393,79 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5CoefficientCriterion.not_isInfiniteTrdeg_swap_of_isClassOTwo with HahnAlgClosed removed from the hypotheses, because HahnAlgClosed is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CapturedRoot.isKrasnerApproximable_of_tower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Lemma 9.98.4, the direction (⇒) (Volume 9 of the handbook). Krasner approximation over a subfield U of L gives Krasner approximation over L.'
+    - name: Singularity.T5CapturedRoot.shiftPoly_eq_prod_roots
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Lemma 9.98.5, part 3 (Volume 9 of the handbook). Over an algebraically closed field, the shifted polynomial P(a + d X)/P(a) is the product of the factors 1 + d/(a - θ) X over the roots θ of P.'
+    - name: Singularity.T5CapturedRoot.valuation_coeff_shiftPoly_le_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Lemma 9.98.5, part 3, the bound (Volume 9 of the handbook). If v(d) ≤ v(a - θ) for each root θ of P, then the coefficients of P(a + d X)/P(a) have value at most 1.'
+    - name: Singularity.T5CapturedRoot.exists_state_of_shift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Theorem 9.98.11, the case n = 1 (Volume 9 of the handbook). Let M(E) hold, F = E(t) with t transcendental, and u = (t - a)/d of value less than 1. If the shifted numerators and denominators of a finite set Σ have integral coefficients, then a state of F makes each element of Σ a monomial and orders Σ by divisibility. No hypothesis is used.'
+    - name: Singularity.T5SupportedModification.TheoremCP
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Theorem 9.98.1, [CP19, Proposition 4.4] (Volume 9 of the handbook). Principalization of a nonzero ideal sheaf on a regular, Noetherian, irreducible, excellent scheme of dimension three, by blowups along regular integral centers. This is quoted literature. It is a definition of a proposition, not an axiom, and it is not proved.'
+    - name: Singularity.T5SupportedModification.TheoremCJS
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Theorem 9.98.2, [CJS20, Corollary 0.4], with (S1) and (S2) (Volume 9 of the handbook). Embedded resolution of a reduced closed subscheme of dimension at most two of a regular, Noetherian, excellent scheme, with a proper morphism in place of a projective one. This is quoted literature. It is a definition of a proposition, not an axiom, and it is not proved.'
+    - name: Singularity.T5SupportedModification.CapturedRootDescent
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Theorem 9.98.11, the case n ≥ 2 (Volume 9 of the handbook, Proposition 9.98.10 with Theorem 9.95.18 and Corollary 9.95.11). A Krasner approximant of degree at least 2 that is closer to t than the roots of the numerators and denominators gives a state that solves the finite set. This is a definition of a proposition, not an axiom, and it is not proved.'
+    - name: Singularity.T5SupportedModification.CapturedRootDescentOfLiterature
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Theorems CP and CJS give CapturedRootDescent (Volume 9, Proposition 9.98.10, of the handbook). The proof needs Lemmas 9.98.6 and 9.98.7 and Section 9.95, which are not in Lean. This is a definition of a proposition, not an axiom, and it is not proved.'
+    - name: Singularity.T5SupportedModification.valuation_le_of_mem_span
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Lemma 9.98.8, the first claim (Volume 9 of the handbook). A generator of least value of an ideal is μ-minimal.'
+    - name: Singularity.T5SupportedModification.chart_le_integer
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Lemma 9.98.8 with Lemma 14.13.5, part 1 (Volume 9 of the handbook). The chart R[I/f] lies in the valuation ring.'
+    - name: Singularity.T5SupportedModification.div_mem_chart_of_mem_span
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Lemma 9.98.8, the last claim (Volume 9 of the handbook). If H^M lies in I, then H^M/f lies in the chart R[I/f].'
+    - name: Singularity.T5SupportedModification.transfer_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Lemma 9.98.9, part 2 (Volume 9 of the handbook). The element h̃₀ = h₀^(A+1) v f satisfies the conditions of Proposition 9.95.16, part 4, for the new presentation.'
+    - name: Singularity.T5SupportedModification.transfer_div_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Lemma 9.98.9, part 3 (Volume 9 of the handbook). h̃ divides H^(1+A+M), and ℓ^(N(1+A+M))/h̃ lies in the new ring.'
+    - name: Singularity.T5SupportedModification.IsLevelPair.facts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. The facts of a pair (E_j, t_i) (Volume 9, proof of Theorem 9.98.11, of the handbook). M(E_j) holds by Target T4, t_i is transcendental over E_j, F = E_j(t_i), and E_j has elements of arbitrarily small value.'
+    - name: Singularity.T5SupportedModification.hasPropertyM_of_cka
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Theorem 9.98.11 (Volume 9 of the handbook). If CKA(E_j, t_i) holds for a field of the data with m = 2, then M(F) holds. The case n = 1 is proved in full. The case n ≥ 2 uses TheoremCP, TheoremCJS and the named statement CapturedRootDescentOfLiterature as hypotheses.'
+    - name: Singularity.T5SupportedModification.cofinalKrasnerClass
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. The class of Corollary 9.98.12 (Volume 9 of the handbook). The data with m = 2 such that CKA(E_2, t_1) or CKA(E_1, t_2) holds. It contains the Krasner class and its mirror by Lemma 9.98.4.'
+    - name: Singularity.T5SupportedModification.propertyMKrasner_cofinal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Corollary 9.98.12, part 1 (Volume 9 of the handbook). M holds on cofinalKrasnerClass, from TheoremCP, TheoremCJS and CapturedRootDescentOfLiterature.'
+    - name: Singularity.T5SupportedModification.cpTwoPrime_cofinal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Corollary 9.98.12, part 2 (Volume 9 of the handbook). CP2'' holds for cofinalKrasnerClass, from TheoremCP, TheoremCJS and CapturedRootDescentOfLiterature.'
+    - name: Singularity.T5SupportedModification.krasnerNOne_and_krasnerNTwo_cofinal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Corollary 9.98.12, part 3 (Volume 9 of the handbook). (N1-K) and (N2-K) hold for cofinalKrasnerClass, from TheoremCP, TheoremCJS and CapturedRootDescentOfLiterature.'
