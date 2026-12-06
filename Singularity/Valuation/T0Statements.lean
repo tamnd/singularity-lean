@@ -54,7 +54,9 @@ namespace Singularity.T0Statements
 
 /-- **The patching statement in dimension `n`** over fields of characteristic `p` (box B6 of #702): if local uniformization holds in each transcendence degree `m ≤ n` over fields of characteristic `p`, then each variety of dimension at most `n` over a field of characteristic `p` has a resolution (`ResolutionInDim p n`).
 
-For `n = 4` and a prime `p` this is `resolution_of_localUniformization_four` at `p` (`resolution_of_localUniformization_four_iff`). That is Target T8 (milestone #686), and it is open. For `n ≥ 5` no form of the patching is known in characteristic `p`. This is a definition of a proposition, not an axiom. -/
+For `n = 4` and a prime `p` this is `resolution_of_localUniformization_four` at `p` (`resolution_of_localUniformization_four_iff`). That is Target T8 (milestone #686), and it is open. For `n ≥ 5` no form of the patching is known in characteristic `p`. This is a definition of a proposition, not an axiom.
+
+`PatchInDim p n` does not formally give `PatchInDim p (n - 1)` (handbook Remark 14.7.10). For an induction on `n`, use the step form `Singularity.General.G8Patching.PatchStepInDim p n`, which also assumes `ResolutionInDim p (n - 1)`: with the resolution in dimension 3, the step forms in the dimensions `4 ≤ m ≤ n` give `PatchInDim p m` for each `m ≤ n` (`Singularity.General.G8Patching.patchInDim_of_patchStep`, note 31, Lemma 3.1). -/
 def PatchInDim (p n : ℕ) : Prop :=
   (∀ m ≤ n, LocalUniformizationInDim.{u} p m) → ResolutionInDim.{u} p n
 

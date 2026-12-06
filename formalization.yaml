@@ -43870,3 +43870,53 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.17 of the handbook: (N1-K) and (N2-K) for the class, from the inputs of Theorem A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.PatchStepInDim
+      kind: statement
+      target: G8
+      status: open
+      note: 'Target G8 of the general target tree (issue #1283), note 31, Lemma 3.1. The step form of the patching statement: local uniformization in each transcendence degree m <= n and ResolutionInDim p (n - 1) give ResolutionInDim p n. Open for each n >= 4 and p prime. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G8Patching.resolutionInDim_mono
+      kind: theorem
+      target: G8
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1283). ResolutionInDim p n gives ResolutionInDim p m for each m <= n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.patchStepInDim_of_patchInDim
+      kind: theorem
+      target: G8
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1283), note 31, Lemma 3.1, first direction. PatchInDim p n gives PatchStepInDim p n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.patchStepInDim_of_le_three
+      kind: theorem
+      target: G8
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1283). With ResolutionInDim p 3 as a hypothesis, PatchStepInDim p n holds for each n <= 3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.resolutionInDim_of_patchStep
+      kind: theorem
+      target: G8
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1283), note 31, proof of Lemma 3.1. ResolutionInDim p 3, local uniformization in each transcendence degree m <= n and PatchStepInDim p m for 4 <= m <= n give ResolutionInDim p m for each m <= n. The resolution in dimension 3 (Cossart and Piltant, CP19 Theorem 1.1) is an explicit hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.patchInDim_of_patchStep
+      kind: theorem
+      target: G8
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1283), note 31, Lemma 3.1, finite form. ResolutionInDim p 3 and PatchStepInDim p m for 4 <= m <= n give PatchInDim p m for each m <= n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.patchStep_iff_patchInDim
+      kind: theorem
+      target: G8
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1283), note 31, Lemma 3.1. With ResolutionInDim p 3, PatchStepInDim p m for 4 <= m <= n holds if and only if PatchInDim p m holds for each m <= n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.forall_patchInDim_iff_patchStep
+      kind: theorem
+      target: G8
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1283), note 31, Lemma 3.1. With ResolutionInDim p 3, PatchInDim p n holds for each n if and only if PatchStepInDim p n holds for each n >= 4. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.KnownInputs.patchInDim_of_patchStep
+      kind: theorem
+      target: G8
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1283), note 31, Lemma 3.1. For a prime p, the field resThree of KnownInputs (G3.2) and PatchStepInDim p m for 4 <= m <= n give PatchInDim p m for each m <= n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.KnownInputs.g8_iff_patchStep
+      kind: theorem
+      target: G8
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1283), note 31, Lemma 3.1. With the field resThree of KnownInputs (G3.2), Singularity.General.G8 holds if and only if PatchStepInDim p n holds for each prime p and each n >= 4. The axioms are propext, Classical.choice and Quot.sound.'
