@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.19 - 2026-12-06
+
+This release adds four modules. For Target T5 it proves the reverse approximation for F_ex (Theorem 9.71.8, part 6), the Krasner lemma for the tower of F_ex (Step 4 of Theorem 9.71.8), and the limit step along a dense tower with M^h(F_ex) (Section 9.85). For Target T7 it adds split fields and balanced pairs for case D (Sections 11.41 and 11.43).
+
 ### Added
 
 - Prove split fields, the normal form and balanced pairs for case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7SplitFields.lean` (Volume 9, Sections 11.41 and 11.43). `Singularity.T7SplitFields.IsWellSplit.normalForm_left`, `normalForm_right` and `normalForm_tie` are the normal form of Theorem 11.41.6: there are g ≠ 0 and h such that g^p s - h^p is z₁ + b'', z₂ + b'' or z₁ + κ q + b''. `IsWellSplit.distSet_eq` and `IsBalanced.distSet_eq` give D(N) = Z[1/p]. `IsSplit.swap`, `IsSplit.isCorrector_inv_iff` and `IsWellSplit.normalForm_tie_swap` are Lemma 11.43.1, and `IsBalanced` is Definition 11.43.2. `IsBalanced.normalForm_first`, `IsBalanced.normalForm_second` and `IsBalanced.val_root_second` are the arithmetic of Theorem 11.43.3. `exists_isBaseChain` gives the chain of base steps of Corollary 11.43.4, and `IsWellSplit.isBalanced_mulRight` is Proposition 11.43.7. The claims that the new field N' is split rest on Section 6.19, and the conditions on the Hahn field and on π rest on Section 6.10, so they are not proved.
