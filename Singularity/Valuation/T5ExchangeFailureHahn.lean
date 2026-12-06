@@ -437,7 +437,7 @@ theorem transcendental_u₂
       (algebraMap S.F S.Om) (AlgEquiv.injective _) (RingHom.ext fun _ => rfl)
   have h3 := hy _ h2
   rw [sub_self, map_zero] at h3
-  exact hy0 ((Valuation.zero_iff _).1 (le_antisymm h3 (zero_le _)))
+  exact hy0 ((Valuation.zero_iff _).1 (le_antisymm h3 zero_le))
 
 /-- **The distance of `t₂` from `E` is finite**, if `t₂ ∉ cl(t₁)`. -/
 theorem hasFiniteDistance_u₂
