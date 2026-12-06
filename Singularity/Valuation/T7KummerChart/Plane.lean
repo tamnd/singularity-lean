@@ -1,0 +1,749 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Valuation.T7RamifiedStep
+import Singularity.Valuation.T7MonomialVariables
+import Singularity.Valuation.T7UnobstructedStep
+import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
+import Mathlib.FieldTheory.KummerPolynomial
+import Mathlib.FieldTheory.RatFunc.Degree
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.LinearAlgebra.Matrix.Transvection
+import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import Mathlib.RingTheory.Valuation.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.Tactic.Module
+
+/-!
+# The plane cubic element and Kummer subfields (Target T7)
+
+This module is part of Target T7, box B7 of issue #685. It formalizes the algebraic core of Section 11.56 of Volume 9 of the handbook. Section 11.56 makes a ramified extension `E / E_1` of degree prime to `p` with a Kummer chart, in the cases `n = 2` and `n = 3`, and studies the plane cubic element. The companion module `Singularity.Valuation.T7KummerChart.Toric` treats Section 11.58.
+
+## Main results
+
+* `isSeparable_of_pow_eq`, `isSeparable_adjoin_of_pow_eq`: a root of `X ^ n - s` with `p ∤ n` is separable, and so is a Kummer extension (the setting of Section 11.56 and Lemma 11.58.3, part 1).
+* `mem_range_of_pow_eq`, `pow_ne_of_adjoin_eq_top`: the facts on `p`-th powers in a separable extension that the setting of Sections 11.56 and 11.58 uses.
+* `laurentMonomial_blowup`, `logForm_blowup`, `sum_smul_blowup`, `transvection_mulVec_blowup`: Lemma 11.56.2, Step 1. A blow-up of two parameters changes the exponents, the log forms and the log vectors by a transvection.
+* `Reduces`, `reduces_of_le_three`: Lemma 11.56.2, Step 2. For `n ∈ {2, 3}` the blow-ups reduce the exponents to at most one exponent not divisible by `n`, for each choice of the directions.
+* `not_reduces_five`: Exercise 2 of Section 11.56. Step 2 fails for `n = 5`.
+* `span_singleton_sup_eq`, `span_blowup_sup`, `isUnit_geom_sum₂`, `span_kummer_unit_sup`, `span_kummer_param_sup`: the generators of the maximal ideals in Steps 1, 3 and 4 of Lemma 11.56.2.
+* `pow_div_laurentMonomial_eq`, `pow_div_laurentMonomial_eq_single`, `kummer_root_zpow`, `div_pow_three_eq`, `adjoin_kummer_root_eq`: the new parameters and the field in Steps 3 and 4 of Lemma 11.56.2.
+* `logForm_pow_mul_inv`, `det_kummerMatrix`, `isUnit_det_kummerMatrix`, `sum_smul_kummer`, `kummer_logVector`: the log vectors in Step 4 of Lemma 11.56.2 and Exercise 4 of Section 11.56. The new matrix has the determinant `n` times a unit.
+* `isUnitMonomial_radicand`: Theorem 11.56.3, part 2. The radicand is a monomial times a unit in the new chart.
+* `binaryForm_eq`, `valuation_binaryTail_lt`, `binaryForm_kummer`, `coprime_of_le_three`, `exists_nsmul_eq_of_coprime`, `three_le_finrank_of_not_mem`: the algebraic steps of the proof of Theorem 11.56.4, and Exercise 3 of Section 11.56.
+* `cube_relation`, `not_mem_or_not_mem_sub`: Exercises 1 and 5 of Section 11.56.
+* `not_cube_C_mul_X`, `finrank_cube_root`: Example 11.56.5, part 1. The field `F(t)(∛(c t))` has degree `3` over `F(t)`.
+
+## What is not proved
+
+The geometry of the handbook is not in Lean or Mathlib. The results here take its output as explicit hypotheses, and the docstrings say so. This covers the blow-ups of regular local rings and the charts of Lemmas 3.50.2 and 3.50.3, the fact that the blown-up rings are regular local rings with the stated parameters, Theorem 11.35.3, Lemma 11.56.1, Theorems 11.54.2 and 11.54.3, Lemma 11.53.1, and the fact that a regular local ring is a factorial ring. Theorem 11.56.3 and Theorem 11.56.4 are proved only in their algebraic and arithmetic parts: the existence of the chart is not proved.
+
+## References
+
+* Volume 9 of the handbook, Section 11.56, "The plane cubic element and Kummer subfields".
+-/
+
+open Polynomial Matrix
+
+namespace Singularity
+
+namespace T7KummerChart
+
+open T7RamifiedStep T7MonomialVariables
+
+/-! ### Kummer subfields are separable -/
+
+section Separable
+
+variable {F E : Type*} [Field F] [Field E] [Algebra F E]
+
+/-- **The setting of Section 11.56, separability** (Volume 9 of the handbook). Let `ξ ^ n = s` with `s ∈ F` nonzero and `p ∤ n`, where `p` is the characteristic. Then `ξ` is separable over `F`, because `X ^ n - s` is a separable polynomial. -/
+theorem isSeparable_of_pow_eq {p : ℕ} [CharP F p] {n : ℕ} (hn : ¬ p ∣ n) {ξ : E} {s : F}
+    (hξ : ξ ^ n = algebraMap F E s) (hs : s ≠ 0) : IsSeparable F ξ := by
+  have hn0 : (n : F) ≠ 0 := by
+    rwa [Ne, CharP.cast_eq_zero_iff F p]
+  have hsep : (X ^ n - C s : F[X]).Separable := separable_X_pow_sub_C s hn0 hs
+  have hroot : aeval ξ (X ^ n - C s : F[X]) = 0 := by
+    simp [hξ]
+  exact hsep.of_dvd (minpoly.dvd F ξ hroot)
+
+/-- **Lemma 11.58.3, part 1, separability** (Volume 9 of the handbook). A field generated by radicals `ξ` with `ξ ^ n ∈ F ^ ×` and `p ∤ n` is separable over `F`. -/
+theorem isSeparable_adjoin_of_pow_eq {p : ℕ} [CharP F p] (S : Set E)
+    (hS : ∀ ξ ∈ S, ∃ (n : ℕ) (s : F), ¬ p ∣ n ∧ s ≠ 0 ∧ ξ ^ n = algebraMap F E s) :
+    Algebra.IsSeparable F (IntermediateField.adjoin F S) := by
+  rw [IntermediateField.isSeparable_adjoin_iff_isSeparable]
+  intro ξ hξ
+  obtain ⟨n, s, hn, hs, h⟩ := hS ξ hξ
+  exact isSeparable_of_pow_eq hn h hs
+
+/-- **The setting of Section 11.56, `E₁ ∩ E ^ p = E₁ ^ p`** (Volume 9 of the handbook). If `E / F` is separable and `h ^ p ∈ F`, then `h ∈ F`: the element `h` is separable and purely inseparable over `F`. -/
+theorem mem_range_of_pow_eq {p : ℕ} [ExpChar F p] [Algebra.IsSeparable F E] {h : E} {f : F}
+    (hh : h ^ p = algebraMap F E f) : h ∈ Set.range (algebraMap F E) := by
+  have hmem : h ∈ perfectClosure F E :=
+    (mem_perfectClosure_iff_pow_mem p).mpr ⟨1, by rw [pow_one, hh]; exact ⟨f, rfl⟩⟩
+  rw [perfectClosure.eq_bot_of_isSeparable] at hmem
+  exact IntermediateField.mem_bot.mp hmem
+
+/-- **The setting of Sections 11.56 and 11.58, the `p`-th powers** (Volume 9 of the handbook). Let `E = F(ξ_1, ..., ξ_r)` with `ξ_i ^ (n_i) ∈ F ^ ×` and `p ∤ n_i`. If `f ∈ F` is not a `p`-th power in `F`, then it is not a `p`-th power in `E`. This is the step `f ∉ E₁ ^ p ⇒ f ∉ E ^ p` of the proofs of Theorems 11.56.3 and 11.58.4. -/
+theorem pow_ne_of_adjoin_eq_top {p : ℕ} [Fact p.Prime] [CharP F p] (S : Set E)
+    (hS : IntermediateField.adjoin F S = ⊤)
+    (hrad : ∀ ξ ∈ S, ∃ (n : ℕ) (s : F), ¬ p ∣ n ∧ s ≠ 0 ∧ ξ ^ n = algebraMap F E s)
+    {f : F} (hf : ∀ c : F, c ^ p ≠ f) (h : E) : h ^ p ≠ algebraMap F E f := by
+  have : Algebra.IsSeparable F (IntermediateField.adjoin F S) :=
+    isSeparable_adjoin_of_pow_eq S hrad
+  have : Algebra.IsSeparable F E :=
+    Algebra.IsSeparable.of_algHom F (IntermediateField.adjoin F S)
+      (((IntermediateField.equivOfEq hS).symm.toAlgHom).comp
+        IntermediateField.topEquiv.symm.toAlgHom)
+  intro hh
+  obtain ⟨c, hc⟩ := mem_range_of_pow_eq hh
+  apply hf c
+  apply (algebraMap F E).injective
+  rw [map_pow, hc, hh]
+
+end Separable
+
+/-! ### Lemma 11.56.2, Step 1: the blow-up of two parameters -/
+
+section BlowUp
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+theorem laurentMonomial_single_zpow {K : Type*} [Field K] (x : ι → K) (j : ι) (c : ℤ) :
+    laurentMonomial x (Pi.single j c) = x j ^ c := by
+  rw [laurentMonomial, Finset.prod_eq_single j (fun l _ hl => by simp [hl])
+    (fun h => absurd (Finset.mem_univ j) h), Pi.single_eq_same]
+
+omit [Fintype ι] in
+theorem update_add_eq_add_single (b : ι → ℤ) (i j : ι) :
+    Function.update b j (b j + b i) = b + Pi.single j (b i) := by
+  funext l
+  by_cases hl : l = j
+  · subst hl; simp
+  · simp [Function.update_of_ne hl, Pi.single_eq_of_ne hl]
+
+/-- **Lemma 11.56.2, Step 1, the exponents** (Volume 9 of the handbook). Let `ξ = x_i / x_j` and let `x⁽¹⁾` be `x` with `x_i` replaced by `ξ`. Then `x ^ b = (x⁽¹⁾) ^ (b⁽¹⁾)`, where `b⁽¹⁾` is `b` with `b_j` replaced by `b_j + b_i`. -/
+theorem laurentMonomial_blowup {K : Type*} [Field K] {x : ι → K} (hx : ∀ l, x l ≠ 0) {i j : ι}
+    (hij : i ≠ j) (b : ι → ℤ) :
+    laurentMonomial x b = laurentMonomial (Function.update x i (x i / x j))
+      (Function.update b j (b j + b i)) := by
+  set x' := Function.update x i (x i / x j) with hx'
+  have hx'0 : ∀ l, x' l ≠ 0 := by
+    intro l
+    by_cases hl : l = i
+    · subst hl; simp [x', hx l, hx j]
+    · simp [x', Function.update_of_ne hl, hx l]
+  have hxj : x' j = x j := by simp [x', Function.update_of_ne hij.symm]
+  have hx_eq : x = Function.update x' i (x' j * x' i) := by
+    funext l
+    by_cases hl : l = i
+    · subst hl
+      simp only [x', Function.update_self, hxj]
+      exact (by rw [mul_div_assoc', mul_div_cancel_left₀ _ (hx j)] : x j * (x l / x j) = x l).symm
+    · simp [x', Function.update_of_ne hl]
+  rw [update_add_eq_add_single, laurentMonomial_add hx'0, laurentMonomial_single_zpow, hxj]
+  conv_lhs => rw [hx_eq, laurentMonomial_update_mul, hxj]
+  ring
+
+/-- **Lemma 11.56.2, Step 1, the log forms** (Volume 9 of the handbook). Since `x_i = ξ x_j`, `dx_i / x_i = dξ / ξ + dx_j / x_j`. -/
+theorem logForm_blowup {R K M : Type*} [CommRing R] [Field K] [Algebra R K] [AddCommGroup M]
+    [Module K M] [Module R M] (D : Derivation R K M) {xi xj : K} (hi : xi ≠ 0) (hj : xj ≠ 0) :
+    logForm D xi = logForm D (xi / xj) + logForm D xj := by
+  rw [← logForm_mul D (div_ne_zero hi hj) hj, div_mul_cancel₀ _ hj]
+
+/-- **Lemma 11.56.2, Step 1, the log vectors** (Volume 9 of the handbook). If the old forms `ω` and the new forms `ω'` satisfy `ω_i = ω'_i + ω'_j` and `ω_l = ω'_l` for `l ≠ i`, then `∑ φ_l ω_l = ∑ φ'_l ω'_l`, where `φ'` is `φ` with `φ_j` replaced by `φ_j + φ_i`. -/
+theorem sum_smul_blowup {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {i j : ι}
+    (φ : ι → R) (ω ω' : ι → M) (hi : ω i = ω' i + ω' j) (hl : ∀ l, l ≠ i → ω l = ω' l) :
+    ∑ l, φ l • ω l = ∑ l, Function.update φ j (φ j + φ i) l • ω' l := by
+  have hω : ω = fun l => ω' l + (Pi.single i (ω' j) : ι → M) l := by
+    funext l
+    by_cases h : l = i
+    · subst h; simp [hi]
+    · simp [hl l h, Pi.single_eq_of_ne h]
+  have hφ : Function.update φ j (φ j + φ i) = fun l => φ l + (Pi.single j (φ i) : ι → R) l := by
+    funext l
+    by_cases h : l = j
+    · subst h; simp
+    · simp [Function.update_of_ne h, Pi.single_eq_of_ne h]
+  rw [hω, hφ]
+  simp only [smul_add, add_smul, Finset.sum_add_distrib]
+  congr 1
+  rw [Finset.sum_eq_single i (fun l _ hl => by simp [Pi.single_eq_of_ne hl]) (by simp),
+    Finset.sum_eq_single j (fun l _ hl => by simp [Pi.single_eq_of_ne hl]) (by simp)]
+  simp
+
+/-- **Lemma 11.56.2, Step 1, the matrix** (Volume 9 of the handbook). The change `φ_j ↦ φ_j + φ_i` of the log vector is the transvection matrix, of determinant `1`. -/
+theorem transvection_mulVec_blowup {R : Type*} [CommRing R] {i j : ι} (hij : i ≠ j)
+    (φ : ι → R) :
+    transvection j i (1 : R) *ᵥ φ = Function.update φ j (φ j + φ i) ∧
+      (transvection j i (1 : R)).det = 1 := by
+  refine ⟨?_, det_transvection_of_ne j i hij.symm 1⟩
+  funext l
+  by_cases h : l = j
+  · subst h
+    simp [transvection, Matrix.mulVec, dotProduct, Matrix.single_apply, Matrix.one_apply, add_mul,
+      ite_mul, Finset.sum_add_distrib, add_comm]
+  · simp [transvection, Matrix.mulVec, dotProduct, Matrix.one_apply, ite_mul, Ne.symm h, h]
+
+end BlowUp
+
+/-! ### Lemma 11.56.2, Step 2: the exponents modulo `n` -/
+
+section Residues
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- One application of Step 1 of Lemma 11.56.2 to the pair `(i, j)`. The values decide the direction, and the Boolean `c` records it: for `c = true` the exponent `b_j` becomes `b_j + b_i`, and for `c = false` the exponent `b_i` becomes `b_i + b_j`. -/
+def blowupMove (c : Bool) (i j : ι) (b : ι → ℤ) : ι → ℤ :=
+  if c then Function.update b j (b j + b i) else Function.update b i (b i + b j)
+
+/-- The number of the exponents `b_l` that are not divisible by `n`. -/
+def badCount (n : ℕ) (b : ι → ℤ) : ℕ :=
+  (Finset.univ.filter fun l => ¬ (n : ℤ) ∣ b l).card
+
+/-- **Lemma 11.56.2, Step 2, the game** (Volume 9 of the handbook). `Reduces n b` says: we can choose pairs `(i, j)`, one at a time, such that for each choice of the directions (which the values make, and which we do not control) we reach exponents with at most one entry not divisible by `n`. -/
+inductive Reduces (n : ℕ) : (ι → ℤ) → Prop
+  | done (b : ι → ℤ) : badCount n b ≤ 1 → Reduces n b
+  | step (b : ι → ℤ) (i j : ι) : i ≠ j → (∀ c : Bool, Reduces n (blowupMove c i j b)) →
+      Reduces n b
+
+theorem badCount_update_lt {n : ℕ} {b : ι → ℤ} {l : ι} (hl : ¬ (n : ℤ) ∣ b l) {v : ℤ}
+    (hv : (n : ℤ) ∣ v) : badCount n (Function.update b l v) < badCount n b := by
+  apply Finset.card_lt_card
+  rw [Finset.ssubset_iff_of_subset]
+  · refine ⟨l, by simp [hl], by simp [hv]⟩
+  · intro l' hl'
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hl' ⊢
+    by_cases h : l' = l
+    · subst h; simp [hv] at hl'
+    · rwa [Function.update_of_ne h] at hl'
+
+theorem badCount_update_eq {n : ℕ} {b : ι → ℤ} {l : ι} (hl : ¬ (n : ℤ) ∣ b l) {v : ℤ}
+    (hv : ¬ (n : ℤ) ∣ v) : badCount n (Function.update b l v) = badCount n b := by
+  unfold badCount
+  congr 1
+  ext l'
+  by_cases h : l' = l
+  · subst h; simp [hv, hl]
+  · simp [Function.update_of_ne h]
+
+theorem dvd_three_of_not_dvd {a b : ℤ} (ha : ¬ (3 : ℤ) ∣ a) (hb : ¬ (3 : ℤ) ∣ b)
+    (hab : ¬ (3 : ℤ) ∣ a + b) : (3 : ℤ) ∣ a + b + b ∧ (3 : ℤ) ∣ b + (a + b) := by
+  have ha' : a % 3 = 1 ∨ a % 3 = 2 := by omega
+  have hb' : b % 3 = 1 ∨ b % 3 = 2 := by omega
+  rcases ha' with h | h <;> rcases hb' with h' | h' <;> omega
+
+theorem reduces_update {n : ℕ} (hn : n = 2 ∨ n = 3) {b : ι → ℤ}
+    (ih : ∀ b' : ι → ℤ, badCount n b' < badCount n b → Reduces n b') {l l' : ι} (hll' : l ≠ l')
+    (hl : ¬ (n : ℤ) ∣ b l) (hl' : ¬ (n : ℤ) ∣ b l') :
+    Reduces n (Function.update b l (b l + b l')) := by
+  by_cases h1 : (n : ℤ) ∣ b l + b l'
+  · exact ih _ (badCount_update_lt hl h1)
+  have h3 : n = 3 := by
+    rcases hn with rfl | rfl
+    · push_cast at hl hl' h1; omega
+    · rfl
+  subst h3
+  set b₁ := Function.update b l (b l + b l') with hb₁
+  have hc : badCount 3 b₁ = badCount 3 b := badCount_update_eq hl h1
+  have e1 : b₁ l = b l + b l' := by simp [b₁]
+  have e2 : b₁ l' = b l' := by simp [b₁, Function.update_of_ne hll'.symm]
+  refine .step b₁ l l' hll' fun c => ?_
+  cases c
+  · -- `b_l` grows again
+    simp only [blowupMove, Bool.false_eq_true, ↓reduceIte]
+    apply ih
+    rw [← hc]
+    apply badCount_update_lt (by rw [e1]; exact h1)
+    rw [e1, e2]
+    push_cast at hl hl' h1 ⊢
+    exact (dvd_three_of_not_dvd hl hl' h1).1
+  · simp only [blowupMove, ↓reduceIte]
+    apply ih
+    rw [← hc]
+    apply badCount_update_lt (by rw [e2]; exact hl')
+    rw [e1, e2]
+    push_cast at hl hl' h1 ⊢
+    exact (dvd_three_of_not_dvd hl hl' h1).2
+
+/-- **Lemma 11.56.2, Step 2** (Volume 9 of the handbook). For `n ∈ {2, 3}` the blow-ups of two parameters reduce the exponents to at most one exponent not divisible by `n`, for each choice of the directions. -/
+theorem reduces_of_le_three {n : ℕ} (hn : n = 2 ∨ n = 3) (b : ι → ℤ) : Reduces n b := by
+  suffices h : ∀ N (b : ι → ℤ), badCount n b = N → Reduces n b from h _ b rfl
+  intro N
+  induction N using Nat.strong_induction_on with
+  | _ N ih =>
+    intro b hb
+    by_cases h1 : badCount n b ≤ 1
+    · exact .done b h1
+    obtain ⟨i, hi, j, hj, hij⟩ := Finset.one_lt_card.mp (Nat.lt_of_not_le h1)
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi hj
+    have ih' : ∀ b' : ι → ℤ, badCount n b' < badCount n b → Reduces n b' :=
+      fun b' h => ih _ (hb ▸ h) b' rfl
+    refine .step b i j hij fun c => ?_
+    cases c
+    · exact reduces_update hn ih' hij hi hj
+    · exact reduces_update hn ih' hij.symm hj hi
+
+/-- **Exercise 2 of Section 11.56** (Volume 9 of the handbook). Step 2 of Lemma 11.56.2 fails for `n = 5` when the directions are bad. With two parameters and exponents `(b_1, b_2)` with `b_1`, `b_2` and `b_1 + b_2` prime to `5`, the directions can be chosen so that no exponent ever becomes divisible by `5`. For example the residues `(1, 2)` go to `(1, 3)`, `(4, 3)`, `(4, 2)` and back to `(1, 2)`. -/
+theorem not_reduces_five (b : Fin 2 → ℤ) (h0 : ¬ (5 : ℤ) ∣ b 0) (h1 : ¬ (5 : ℤ) ∣ b 1)
+    (h01 : ¬ (5 : ℤ) ∣ b 0 + b 1) : ¬ Reduces 5 b := by
+  intro hr
+  induction hr with
+  | done b hb =>
+    have : badCount 5 b = 2 := by
+      unfold badCount
+      rw [Finset.filter_true_of_mem]
+      · simp
+      · intro l _
+        fin_cases l
+        · exact_mod_cast h0
+        · exact_mod_cast h1
+    omega
+  | step b i j hij _ ih =>
+    have key : ¬ (5 : ℤ) ∣ 2 * b 0 + b 1 ∨ ¬ (5 : ℤ) ∣ b 0 + 2 * b 1 := by
+      have ha : b 0 % 5 = 1 ∨ b 0 % 5 = 2 ∨ b 0 % 5 = 3 ∨ b 0 % 5 = 4 := by omega
+      have hb : b 1 % 5 = 1 ∨ b 1 % 5 = 2 ∨ b 1 % 5 = 3 ∨ b 1 % 5 = 4 := by omega
+      rcases ha with h | h | h | h <;> rcases hb with h' | h' | h' | h' <;> omega
+    fin_cases i <;> fin_cases j
+    · exact hij rfl
+    · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one] at ih
+      rcases key with k | k
+      · apply ih true <;> simp [blowupMove] <;> omega
+      · apply ih false <;> simp [blowupMove] <;> omega
+    · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one] at ih
+      rcases key with k | k
+      · apply ih false <;> simp [blowupMove] <;> omega
+      · apply ih true <;> simp [blowupMove] <;> omega
+    · exact hij rfl
+
+end Residues
+
+/-! ### Lemma 11.56.2: the generators of the charts -/
+
+section Ideals
+
+variable {A : Type*} [CommRing A]
+
+/-- **Lemma 11.56.2, the generators** (Volume 9 of the handbook). If `a - u b ∈ I` with a unit `u`, then `(a) + I = (b) + I`. This is the computation "the elements `(h_1, g)` generate `𝔫P`" of Steps 1, 3 and 4. -/
+theorem span_singleton_sup_eq {I : Ideal A} {a b u : A} (hu : IsUnit u) (h : a - u * b ∈ I) :
+    Ideal.span {a} ⊔ I = Ideal.span {b} ⊔ I := by
+  apply le_antisymm
+  · refine sup_le ?_ le_sup_right
+    rw [Ideal.span_singleton_le_iff_mem]
+    have e : a = u * b + (a - u * b) := by ring
+    rw [e]
+    exact Ideal.add_mem _ (Ideal.mem_sup_left
+      (Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self b))) (Ideal.mem_sup_right h)
+  · refine sup_le ?_ le_sup_right
+    rw [Ideal.span_singleton_le_iff_mem]
+    obtain ⟨v, hv⟩ := hu.exists_left_inv
+    have e : b = v * a - v * (a - u * b) := by linear_combination (-b) * hv
+    rw [e]
+    exact Ideal.sub_mem _ (Ideal.mem_sup_left
+      (Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self a)))
+      (Ideal.mul_mem_left _ _ (Ideal.mem_sup_right h))
+
+/-- **Lemma 11.56.2, Step 1, the generators** (Volume 9 of the handbook). If `X_1 ∈ I`, then `(x_j X_1 - x_i) + I = (x_i) + I`. -/
+theorem span_blowup_sup {I : Ideal A} {xi xj X : A} (hX : X ∈ I) :
+    Ideal.span {xj * X - xi} ⊔ I = Ideal.span {xi} ⊔ I :=
+  span_singleton_sup_eq isUnit_one.neg (by
+    have e : xj * X - xi - -1 * xi = xj * X := by ring
+    rw [e]
+    exact I.mul_mem_left xj hX)
+
+/-- **Lemma 11.56.2, Step 3, the unit `ε`** (Volume 9 of the handbook). Write `Y ^ n - λ ^ n = (Y - λ) ε`. If `Y - λ` lies in the maximal ideal, `λ` is a unit and `n` is a unit, then `ε` is a unit, since its residue is `n λ ^ (n - 1)`. -/
+theorem isUnit_geom_sum₂ [IsLocalRing A] {Y l : A} {n : ℕ} (hl : IsUnit l) (hn : IsUnit (n : A))
+    (hY : Y - l ∈ IsLocalRing.maximalIdeal A) :
+    IsUnit (∑ i ∈ Finset.range n, Y ^ i * l ^ (n - 1 - i)) := by
+  rw [← IsLocalRing.residue_ne_zero_iff_isUnit]
+  have hY' : IsLocalRing.residue A Y = IsLocalRing.residue A l := by
+    rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff]
+    exact hY
+  simp only [map_sum, map_mul, map_pow, hY', geom_sum₂_self]
+  have h1 := (hn.map (IsLocalRing.residue A)).ne_zero
+  rw [map_natCast] at h1
+  exact mul_ne_zero h1 (pow_ne_zero _ (hl.map _).ne_zero)
+
+/-- **Lemma 11.56.2, Step 3, the generators** (Volume 9 of the handbook). Let `λ` and `n` be units, let `Y - λ` lie in the maximal ideal and let `v - λ ^ n ∈ I`. Then `(Y ^ n - v) + I = (Y - λ) + I`. -/
+theorem span_kummer_unit_sup [IsLocalRing A] {I : Ideal A} {Y l v : A} {n : ℕ} (hl : IsUnit l)
+    (hn : IsUnit (n : A)) (hY : Y - l ∈ IsLocalRing.maximalIdeal A) (hv : v - l ^ n ∈ I) :
+    Ideal.span {Y ^ n - v} ⊔ I = Ideal.span {Y - l} ⊔ I := by
+  refine span_singleton_sup_eq (isUnit_geom_sum₂ hl hn hY) ?_
+  have e : Y ^ n - v - (∑ i ∈ Finset.range n, Y ^ i * l ^ (n - 1 - i)) * (Y - l) =
+      -(v - l ^ n) := by
+    rw [geom_sum₂_mul]
+    ring
+  rw [e]
+  exact I.neg_mem hv
+
+/-- **Lemma 11.56.2, Step 4, the generators** (Volume 9 of the handbook). Let `w` be a unit, `X_1 ∈ I` and `n ≠ 0`. Then `(X_1 ^ n - x_1 w) + I = (x_1) + I`. -/
+theorem span_kummer_param_sup {I : Ideal A} {X x1 w : A} {n : ℕ} (hw : IsUnit w) (hX : X ∈ I)
+    (hn : n ≠ 0) : Ideal.span {X ^ n - x1 * w} ⊔ I = Ideal.span {x1} ⊔ I :=
+  span_singleton_sup_eq hw.neg (by
+    have e : X ^ n - x1 * w - -w * x1 = X ^ n := by ring
+    rw [e]
+    exact I.pow_mem_of_mem hX n (Nat.pos_of_ne_zero hn))
+
+end Ideals
+
+/-! ### Lemma 11.56.2, Steps 3 and 4: the normalised root -/
+
+section Normalise
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι] {K : Type*} [Field K]
+
+omit [DecidableEq ι] in
+theorem laurentMonomial_nsmul (x : ι → K) (n : ℕ) (q : ι → ℤ) :
+    laurentMonomial x (n • q) = laurentMonomial x q ^ n := by
+  unfold laurentMonomial
+  rw [← Finset.prod_pow]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rw [Pi.smul_apply, nsmul_eq_mul, mul_comm, zpow_mul, zpow_natCast]
+
+omit [DecidableEq ι] in
+/-- **Lemma 11.56.2, Step 3** (Volume 9 of the handbook). If `X ^ n = x ^ (n q) v`, then `X̃ = X x ^ (-q)` has `X̃ ^ n = v`. -/
+theorem pow_div_laurentMonomial_eq {x : ι → K} (hx : ∀ l, x l ≠ 0) {X v : K} {n : ℕ}
+    {q : ι → ℤ} (hX : X ^ n = laurentMonomial x (n • q) * v) :
+    (X / laurentMonomial x q) ^ n = v := by
+  rw [div_pow, hX, laurentMonomial_nsmul,
+    mul_div_cancel_left₀ _ (pow_ne_zero _ (laurentMonomial_ne_zero hx q))]
+
+/-- **Lemma 11.56.2, Step 4, the normalisation** (Volume 9 of the handbook). If `X ^ n = x ^ b v` with `b = c e_j + n q`, then `X̃ = X x ^ (-q)` has `X̃ ^ n = x_j ^ c v`. -/
+theorem pow_div_laurentMonomial_eq_single {x : ι → K} (hx : ∀ l, x l ≠ 0) {X v : K} {n : ℕ}
+    {q : ι → ℤ} (j : ι) (c : ℤ) (hX : X ^ n = laurentMonomial x (Pi.single j c + n • q) * v) :
+    (X / laurentMonomial x q) ^ n = x j ^ c * v := by
+  rw [div_pow, hX, laurentMonomial_add hx, laurentMonomial_nsmul, laurentMonomial_single_zpow,
+    mul_right_comm, mul_div_cancel_right₀ _ (pow_ne_zero _ (laurentMonomial_ne_zero hx q))]
+
+/-- **Lemma 11.56.2, Step 4, the root `Z`, general form** (Volume 9 of the handbook). Let `X̃ ^ n = x_1 ^ c v` and `c c' = 1 + n k`. Then `Z = X̃ ^ c' x_1 ^ (-k)` has `Z ^ n = x_1 v ^ c'`, and `X̃ = Z ^ c v ^ (-k)`. This is the remark after Lemma 11.56.2. -/
+theorem kummer_root_zpow {G : Type*} [CommGroup G] {Xt x1 v : G} {n c c' k : ℤ}
+    (hcc : c * c' = 1 + n * k) (hX : Xt ^ n = x1 ^ c * v) :
+    (Xt ^ c' * x1 ^ (-k)) ^ n = x1 * v ^ c' ∧ Xt = (Xt ^ c' * x1 ^ (-k)) ^ c * v ^ (-k) := by
+  constructor
+  · calc (Xt ^ c' * x1 ^ (-k)) ^ n = (Xt ^ n) ^ c' * x1 ^ (-k * n) := by
+          rw [mul_zpow, ← zpow_mul, ← zpow_mul, mul_comm c' n, zpow_mul]
+      _ = x1 ^ (c * c' + -k * n) * v ^ c' := by
+          rw [hX, mul_zpow, ← zpow_mul, zpow_add, mul_right_comm]
+      _ = x1 * v ^ c' := by
+          rw [show c * c' + -k * n = 1 by rw [hcc]; ring, zpow_one]
+  · have h1 : Xt ^ (c' * c) = Xt * (x1 ^ (c * k) * v ^ k) := by
+      rw [mul_comm c' c, hcc, zpow_add, zpow_one, zpow_mul, hX, mul_zpow, ← zpow_mul]
+    have h2 : x1 ^ (-k * c) = (x1 ^ (c * k))⁻¹ := by
+      rw [← zpow_neg]
+      ring_nf
+    rw [mul_zpow, ← zpow_mul, ← zpow_mul, h1, h2, zpow_neg, eq_comm, mul_inv_eq_iff_eq_mul,
+      mul_inv_eq_iff_eq_mul, mul_assoc Xt (v ^ k), mul_comm (v ^ k)]
+
+/-- **Lemma 11.56.2, Step 4, the case `c = 2`** (Volume 9 of the handbook). If `n = 3` and `X̃ ^ 3 = x_1 ^ 2 v`, then `Z = x_1 / X̃` has `Z ^ 3 = x_1 v ^ (-1)`. -/
+theorem div_pow_three_eq {Xt x1 v : K} (hx1 : x1 ≠ 0) (hv : v ≠ 0) (hX : Xt ^ 3 = x1 ^ 2 * v) :
+    (x1 / Xt) ^ 3 = x1 * v⁻¹ := by
+  rw [div_pow, hX, eq_comm, ← div_eq_mul_inv,
+    div_eq_div_iff hv (mul_ne_zero (pow_ne_zero 2 hx1) hv)]
+  ring
+
+/-- **Lemma 11.56.2, Step 4, the field** (Volume 9 of the handbook). Let `F ⊆ E`, let `X̃ ∈ E` be nonzero with `X̃ ^ n = x_1 ^ c v`, where `x_1, v ∈ F ^ ×`, and let `c c' = 1 + n k`. Then `Z = X̃ ^ c' x_1 ^ (-k)` has `Z ^ n = x_1 v ^ c'` and `F(Z) = F(X̃)`. -/
+theorem adjoin_kummer_root_eq {F E : Type*} [Field F] [Field E] [Algebra F E] {Xt : E} {x1 v : F}
+    {n : ℕ} {c c' k : ℤ} (hcc : c * c' = 1 + n * k) (hXt : Xt ≠ 0) (hx1 : x1 ≠ 0) (hv : v ≠ 0)
+    (hX : Xt ^ n = algebraMap F E (x1 ^ c * v)) :
+    (Xt ^ c' * algebraMap F E x1 ^ (-k)) ^ n = algebraMap F E (x1 * v ^ c') ∧
+      IntermediateField.adjoin F {Xt ^ c' * algebraMap F E x1 ^ (-k)} =
+        IntermediateField.adjoin F {Xt} := by
+  have hx1' : algebraMap F E x1 ≠ 0 := (_root_.map_ne_zero _).mpr hx1
+  have hv' : algebraMap F E v ≠ 0 := (_root_.map_ne_zero _).mpr hv
+  have hU : Units.mk0 Xt hXt ^ (n : ℤ) =
+      Units.mk0 (algebraMap F E x1) hx1' ^ c * Units.mk0 (algebraMap F E v) hv' := by
+    ext
+    simp [hX, map_zpow₀]
+  obtain ⟨h1, h2⟩ := kummer_root_zpow hcc hU
+  have e1 := congrArg Units.val h1
+  have e2 := congrArg Units.val h2
+  simp only [Units.val_pow_eq_pow_val, Units.val_zpow_eq_zpow_val, Units.val_mul, Units.val_mk0,
+    zpow_natCast] at e1 e2
+  refine ⟨by rw [e1, map_mul, map_zpow₀], le_antisymm ?_ ?_⟩
+  · rw [IntermediateField.adjoin_simple_le_iff]
+    exact mul_mem (zpow_mem (IntermediateField.mem_adjoin_simple_self F Xt) _)
+      (zpow_mem (IntermediateField.algebraMap_mem _ x1) _)
+  · set Z := Xt ^ c' * algebraMap F E x1 ^ (-k)
+    rw [IntermediateField.adjoin_simple_le_iff, e2]
+    exact mul_mem (zpow_mem (IntermediateField.mem_adjoin_simple_self F _) _)
+      (zpow_mem (IntermediateField.algebraMap_mem _ v) _)
+
+end Normalise
+
+/-! ### Lemma 11.56.2, Step 4: the log vectors -/
+
+section LogVector
+
+/-- **Lemma 11.56.2, Step 4, the log forms** (Volume 9 of the handbook). From `x_1 = Z ^ n w ^ (-1)` we get `dx_1 / x_1 = n dZ / Z - dw / w`. -/
+theorem logForm_pow_mul_inv {R K M : Type*} [CommRing R] [Field K] [Algebra R K]
+    [AddCommGroup M] [Module K M] [Module R M] (D : Derivation R K M) {Z w : K} (hZ : Z ≠ 0)
+    (hw : w ≠ 0) (n : ℕ) :
+    logForm D (Z ^ n * w⁻¹) = (n : ℤ) • logForm D Z - logForm D w := by
+  have h1 := logForm_zpow D (Units.mk0 Z hZ) n
+  have h2 := logForm_zpow D (Units.mk0 w hw) (-1)
+  simp only [Units.val_pow_eq_pow_val, Units.val_inv_eq_inv_val, Units.val_mk0,
+    zpow_natCast, zpow_neg, zpow_one, neg_smul, one_smul] at h1 h2
+  rw [logForm_mul D (pow_ne_zero n hZ) (inv_ne_zero hw), h1, h2, sub_eq_add_neg]
+
+variable {R : Type*} [CommRing R] {m : ℕ}
+
+/-- The matrix of Step 4 of Lemma 11.56.2. Row `0` is `(n / (1 + a_1), 0, ..., 0)`, and row `l ≠ 0` is `e_l - (a_l / (1 + a_1)) e_0`. Here `uinv` is the inverse of `1 + a_1`, and the index `0` is the parameter `x''_1`. -/
+def kummerMatrix (n : ℕ) (a : Fin (m + 1) → R) (uinv : R) : Matrix (Fin (m + 1)) (Fin (m + 1)) R :=
+  fun l l' => if l = 0 then (if l' = 0 then n * uinv else 0) else
+    (if l' = l then 1 else 0) - (if l' = 0 then a l * uinv else 0)
+
+theorem kummerMatrix_mulVec (n : ℕ) (a φ : Fin (m + 1) → R) (uinv : R) :
+    kummerMatrix n a uinv *ᵥ φ =
+      fun l => if l = 0 then n * uinv * φ 0 else φ l - a l * uinv * φ 0 := by
+  funext l
+  by_cases hl : l = 0
+  · simp [kummerMatrix, Matrix.mulVec, dotProduct, hl]
+  · simp [kummerMatrix, Matrix.mulVec, dotProduct, hl, sub_mul, ite_mul, Finset.sum_sub_distrib]
+
+/-- **Lemma 11.56.2, Step 4, the determinant** (Volume 9 of the handbook). The matrix is lower triangular with the diagonal `(n / (1 + a_1), 1, ..., 1)`, so its determinant is `n / (1 + a_1)`. -/
+theorem det_kummerMatrix (n : ℕ) (a : Fin (m + 1) → R) (uinv : R) :
+    (kummerMatrix n a uinv).det = n * uinv := by
+  rw [det_of_isLowerTriangular _ ?_, Fin.prod_univ_succ]
+  · simp [kummerMatrix, Fin.succ_ne_zero]
+  · intro i j hij
+    have hij' : i < j := OrderDual.toDual_lt_toDual.mp hij
+    have hj : j ≠ 0 := by
+      rintro rfl
+      exact absurd hij' (Fin.not_lt_zero _)
+    have hji : j ≠ i := ne_of_gt hij'
+    by_cases hi : i = 0 <;> simp [kummerMatrix, hi, hj, hji]
+
+theorem isUnit_det_kummerMatrix {n : ℕ} (hn : IsUnit (n : R)) (a : Fin (m + 1) → R) {uinv : R}
+    (hu : uinv * (1 + a 0) = 1) : IsUnit (kummerMatrix n a uinv).det := by
+  rw [det_kummerMatrix]
+  exact hn.mul ⟨⟨uinv, 1 + a 0, hu, by rw [mul_comm]; exact hu⟩, rfl⟩
+
+/-- **Lemma 11.56.2, Step 4, the log vectors** (Volume 9 of the handbook). Let `ω` be the old forms, with `ω_0 = dx''_1 / x''_1`, and let `ζ = dZ / Z`. If `ω_0 = n ζ - ∑ a_l ω_l` (this is `x''_1 = Z ^ n w ^ (-1)` with `dw / w = ∑ a_l ω_l`) and `uinv (1 + a_0) = 1`, then `∑ φ_l ω_l = ∑ φ'''_l ω'''_l`, where `φ''' = M φ` for the matrix `M` of Step 4 and `ω'''` is `ω` with `ω_0` replaced by `ζ`. -/
+theorem sum_smul_kummer {M : Type*} [AddCommGroup M] [Module R M] (n : ℕ)
+    (a φ : Fin (m + 1) → R) (ω : Fin (m + 1) → M) (ζ : M) {uinv : R} (hu : uinv * (1 + a 0) = 1)
+    (hrel : ω 0 = (n : R) • ζ - ∑ l, a l • ω l) :
+    ∑ l, φ l • ω l = ∑ l, (kummerMatrix n a uinv *ᵥ φ) l • Function.update ω 0 ζ l := by
+  rw [kummerMatrix_mulVec, Fin.sum_univ_succ, Fin.sum_univ_succ]
+  rw [Fin.sum_univ_succ] at hrel
+  simp only [Function.update_self, ↓reduceIte, Fin.succ_ne_zero, Function.update_apply]
+  set T := ∑ i : Fin m, a i.succ • ω i.succ
+  have hT : ∑ i : Fin m, (a i.succ * uinv * φ 0) • ω i.succ = (uinv * φ 0) • T := by
+    rw [Finset.smul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [smul_smul]
+    congr 1
+    ring
+  have h1 : (1 + a 0) • ω 0 = (n : R) • ζ - T := by
+    have h := hrel
+    rw [eq_sub_iff_add_eq] at h
+    rw [add_smul, one_smul, eq_sub_iff_add_eq, ← h]
+    abel
+  have h2 : φ 0 • ω 0 = (uinv * φ 0) • ((n : R) • ζ - T) := by
+    rw [← h1, smul_smul]
+    congr 1
+    linear_combination (-φ 0) * hu
+  simp only [sub_smul, Finset.sum_sub_distrib]
+  rw [h2, hT]
+  module
+
+/-- **Exercise 4 of Section 11.56** (Volume 9 of the handbook). Let `Z ^ n = x_1 w` in a field `K` with a module `M` of forms, let `ω_0 = dx_1 / x_1`, and let `dw / w = ∑ a_l ω_l`. Then `ω_0 = n dZ / Z - ∑ a_l ω_l`, and the log vectors change by the matrix of Step 4, whose determinant is `n / (1 + a_0)`. -/
+theorem kummer_logVector {R' K M : Type*} [CommRing R'] [Field K] [Algebra R' K]
+    [AddCommGroup M] [Module K M] [Module R' M] (D : Derivation R' K M) {Z w x1 : K} (hZ : Z ≠ 0)
+    (hw : w ≠ 0) {n : ℕ} (hx1 : x1 = Z ^ n * w⁻¹) (a φ : Fin (m + 1) → K) (ω : Fin (m + 1) → M)
+    (hω : ω 0 = logForm D x1) (ha : logForm D w = ∑ l, a l • ω l) (hu : 1 + a 0 ≠ 0) :
+    ∑ l, φ l • ω l =
+        ∑ l, (kummerMatrix n a (1 + a 0)⁻¹ *ᵥ φ) l • Function.update ω 0 (logForm D Z) l ∧
+      (kummerMatrix n a (1 + a 0)⁻¹).det = n / (1 + a 0) := by
+  refine ⟨sum_smul_kummer n a φ ω (logForm D Z) (inv_mul_cancel₀ hu) ?_, ?_⟩
+  · rw [hω, hx1, logForm_pow_mul_inv D hZ hw, ha, natCast_zsmul, Nat.cast_smul_eq_nsmul]
+  · rw [det_kummerMatrix, div_eq_mul_inv]
+
+end LogVector
+
+/-! ### Theorem 11.56.3: the radicand on the chart -/
+
+section Radicand
+
+variable {ι : Type*} [Fintype ι] {k L : Type*} [Field k] [Field L] [Algebra k L]
+
+/-- **Theorem 11.56.3, part 2, the radicand** (Volume 9 of the handbook). Let `A` be a local ring of `L` with elements `x`, let `g` be a Laurent monomial in `x` times a unit of `A`, and let `μ = ∑ κ_l` with each `κ_l` in the maximal ideal of `A` (on the chart of Lemma 11.56.1 the terms `κ_l y ^ (j_l)` have this property). Then `s = g (1 + μ) ^ ε` is a Laurent monomial in `x` times a unit of `A`, for each `ε ∈ ℤ`. -/
+theorem isUnitMonomial_radicand {A : Subalgebra k L} [IsLocalRing A] {x : ι → L}
+    (hx : ∀ i, x i ≠ 0) {g : L} (hg : IsUnitMonomial A x g) {q : ℕ} (κ : Fin q → A)
+    (hκ : ∀ l, κ l ∈ IsLocalRing.maximalIdeal A) (ε : ℤ) :
+    IsUnitMonomial A x (g * (1 + ∑ l, (κ l : L)) ^ ε) := by
+  have hu : IsUnit (1 + ∑ l, κ l : A) :=
+    isUnit_add_of_mem_maximalIdeal isUnit_one (Ideal.sum_mem _ fun l _ => hκ l)
+  have h := IsUnitMonomial.of_isUnit (x := x) hu
+  have e : ((1 + ∑ l, κ l : A) : L) = 1 + ∑ l, (κ l : L) := by simp
+  rw [e] at h
+  exact hg.mul hx (h.zpow ε)
+
+end Radicand
+
+/-! ### Theorem 11.56.4: binary forms of degree two and three -/
+
+section BinaryForm
+
+variable {K : Type*} [Field K]
+
+/-- The binary form `Φ = ∑_{j ≤ n} a_j x_2 ^ (n - j) x_3 ^ j`. -/
+def binaryForm (n : ℕ) (a : ℕ → K) (x2 x3 : K) : K :=
+  ∑ j ∈ Finset.range (n + 1), a j * x2 ^ (n - j) * x3 ^ j
+
+/-- The tail `μ = ∑_{1 ≤ j ≤ n} (a_j / a_0) y ^ j` of the binary form. -/
+def binaryTail (n : ℕ) (a : ℕ → K) (y : K) : K :=
+  ∑ j ∈ Finset.range n, a (j + 1) / a 0 * y ^ (j + 1)
+
+/-- **Theorem 11.56.4, proof, the element `s`** (Volume 9 of the handbook). With `y = x_3 / x_2`, `Φ = x_2 ^ n a_0 (1 + μ)`. -/
+theorem binaryForm_eq (n : ℕ) {a : ℕ → K} (ha0 : a 0 ≠ 0) {x2 : K} (hx2 : x2 ≠ 0) (x3 : K) :
+    binaryForm n a x2 x3 = x2 ^ n * (a 0 * (1 + binaryTail n a (x3 / x2))) := by
+  have h1 : binaryForm n a x2 x3 = x2 ^ n * ∑ j ∈ Finset.range (n + 1), a j * (x3 / x2) ^ j := by
+    rw [binaryForm, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    have hj' : j ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+    rw [div_pow, ← pow_sub_mul_pow x2 hj']
+    calc a j * x2 ^ (n - j) * x3 ^ j
+        = a j * x2 ^ (n - j) * x3 ^ j * (x2 ^ j / x2 ^ j) := by
+          rw [div_self (pow_ne_zero _ hx2), mul_one]
+      _ = x2 ^ (n - j) * x2 ^ j * (a j * (x3 ^ j / x2 ^ j)) := by ring
+  rw [h1, Finset.sum_range_succ', pow_zero, mul_one, binaryTail, mul_add (a 0), mul_one,
+    Finset.mul_sum, add_comm (a 0)]
+  congr 2
+  refine Finset.sum_congr rfl fun j _ => ?_
+  field_simp
+
+/-- **Theorem 11.56.4, proof, the value of `μ`** (Volume 9 of the handbook). If `ν(y) > 0` and `ν(a_j / a_0) ≥ 0`, then `ν(μ) > 0`. In the multiplicative notation: `v(y) < 1` gives `v(μ) < 1`. -/
+theorem valuation_binaryTail_lt {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
+    (v : Valuation K Γ₀) (n : ℕ) {a : ℕ → K} (ha : ∀ j, v (a (j + 1) / a 0) ≤ 1) {y : K}
+    (hy : v y < 1) : v (binaryTail n a y) < 1 :=
+  Valuation.map_sum_lt v one_ne_zero fun j _ => by
+    rw [map_mul, map_pow]
+    exact (mul_le_of_le_one_left' (ha j)).trans_lt (pow_lt_one₀ zero_le hy (Nat.succ_ne_zero j))
+
+/-- **Theorem 11.56.4, proof, the Kummer form** (Volume 9 of the handbook). Let `a_0 ≠ 0`, `x_2 ≠ 0`, `v(x_3 / x_2) < 1` and `v(a_j / a_0) ≤ 1`. Then `1 + μ ≠ 0`, `x_2 ^ n = (Φ / a_0) (1 + μ) ^ (-1)` and `v(Φ) = v(a_0) v(x_2) ^ n`. So `s = x_2 ^ n` has the form of Theorem 11.56.3 with `g = Φ / a_0`, `i = 0` and `ε = -1`. This is also Exercise 5 of Section 11.56. -/
+theorem binaryForm_kummer {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
+    (v : Valuation K Γ₀) (n : ℕ) {a : ℕ → K} (ha0 : a 0 ≠ 0) (ha : ∀ j, v (a (j + 1) / a 0) ≤ 1)
+    {x2 x3 : K} (hx2 : x2 ≠ 0) (hy : v (x3 / x2) < 1) :
+    1 + binaryTail n a (x3 / x2) ≠ 0 ∧
+      x2 ^ n = binaryForm n a x2 x3 / a 0 * (1 + binaryTail n a (x3 / x2))⁻¹ ∧
+      v (binaryForm n a x2 x3) = v (a 0) * v x2 ^ n := by
+  have hv1 : v (1 + binaryTail n a (x3 / x2)) = 1 :=
+    Valuation.map_one_add_of_lt v (valuation_binaryTail_lt v n ha hy)
+  have hne : 1 + binaryTail n a (x3 / x2) ≠ 0 := by
+    intro h
+    rw [h, map_zero] at hv1
+    exact zero_ne_one hv1
+  refine ⟨hne, ?_, ?_⟩
+  · rw [binaryForm_eq n ha0 hx2]
+    field_simp
+  · rw [binaryForm_eq n ha0 hx2, map_mul, map_mul, map_pow, hv1, mul_one, mul_comm]
+
+/-- **Exercise 1 of Section 11.56, the relation** (Volume 9 of the handbook). With `ξ = x_3 / x_2` and `θ = x_2 ^ 3 + x_3 ^ 3`, we have `x_2 ^ 3 (1 + ξ ^ 3) = θ` and `x_3 = ξ x_2`. -/
+theorem cube_relation {x2 : K} (hx2 : x2 ≠ 0) (x3 : K) :
+    x2 ^ 3 * (1 + (x3 / x2) ^ 3) = x2 ^ 3 + x3 ^ 3 ∧ x3 = x3 / x2 * x2 := by
+  refine ⟨?_, (div_mul_cancel₀ x3 hx2).symm⟩
+  field_simp
+
+end BinaryForm
+
+/-! ### Theorem 11.56.4: the arithmetic and the rank -/
+
+section Arithmetic
+
+/-- **Theorem 11.56.4, proof, `p ∤ e`** (Volume 9 of the handbook). Let `p ≥ 3` be prime, `n ∈ {2, 3}` with `p ∤ n`, and `1 ≤ e ≤ n`. Then `p` and `e` are coprime. -/
+theorem coprime_of_le_three {p n e : ℕ} (hp : p.Prime) (hp3 : 3 ≤ p) (hn : n = 2 ∨ n = 3)
+    (hpn : ¬ p ∣ n) (he : 1 ≤ e) (hen : e ≤ n) : Nat.Coprime p e := by
+  rw [hp.coprime_iff_not_dvd]
+  intro hd
+  have hle := Nat.le_of_dvd (by omega) hd
+  have h1 : p = 3 := by omega
+  have h2 : n = 3 := by omega
+  rw [h1, h2] at hpn
+  exact hpn dvd_rfl
+
+/-- **Exercise 3 of Section 11.56** (Volume 9 of the handbook). Let `Γ` be a `p`-divisible abelian group, let `e` be prime to `p`, and let `H ⊆ Γ` be a subgroup with `e Γ ⊆ H`. Then `H` is `p`-divisible. -/
+theorem exists_nsmul_eq_of_coprime {G : Type*} [AddCommGroup G] {p e : ℕ} (hpe : Nat.Coprime p e)
+    (hG : ∀ γ : G, ∃ δ, p • δ = γ) (H : AddSubgroup G) (hH : ∀ γ : G, e • γ ∈ H) :
+    ∀ γ ∈ H, ∃ δ ∈ H, p • δ = γ := by
+  intro γ hγ
+  obtain ⟨δ, rfl⟩ := hG γ
+  refine ⟨δ, ?_, rfl⟩
+  have h := Nat.gcd_eq_gcd_ab p e
+  rw [hpe.gcd_eq_one, Nat.cast_one] at h
+  have h2 : (Nat.gcdA p e * p + Nat.gcdB p e * e : ℤ) = 1 := by linear_combination -h
+  have e1 : δ = Nat.gcdA p e • (p • δ) + Nat.gcdB p e • (e • δ) := by
+    rw [← natCast_zsmul, ← natCast_zsmul, smul_smul, smul_smul, ← add_smul, h2, one_smul]
+  rw [e1]
+  exact H.add_mem (H.zsmul_mem hγ _) (H.zsmul_mem (hH δ) _)
+
+variable {F V : Type*} [Field F] [AddCommGroup V] [Module F V]
+
+theorem finrank_sup_span_singleton (Q : Submodule F V) [FiniteDimensional F Q] {γ : V}
+    (hγ : γ ∉ Q) : Module.finrank F ↥(Q ⊔ F ∙ γ) = Module.finrank F Q + 1 := by
+  have hinf : Q ⊓ (F ∙ γ) = ⊥ := by
+    rw [eq_bot_iff]
+    intro z hz
+    obtain ⟨hzQ, hzS⟩ := Submodule.mem_inf.mp hz
+    obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hzS
+    by_cases hc : c = 0
+    · simp [hc]
+    · have h := Q.smul_mem c⁻¹ hzQ
+      rw [inv_smul_smul₀ hc] at h
+      exact absurd h hγ
+  have hγ0 : γ ≠ 0 := fun h => hγ (h ▸ Q.zero_mem)
+  have h := Submodule.finrank_sup_add_finrank_inf_eq Q (F ∙ γ)
+  rw [hinf, finrank_bot, add_zero, finrank_span_singleton hγ0] at h
+  exact h
+
+/-- **Theorem 11.56.4, part 1, the first case** (Volume 9 of the handbook). Let `Q_1 ⊆ ℚΓ_K` with `dim Q_1 = 2`, and let `γ_2 = ν(Φ) / n ∈ ℚΓ_K` with `γ_2 ∉ Q_1`. Then `dim ℚΓ_K ≥ 3`. -/
+theorem three_le_finrank_of_not_mem (Q₁ QK : Submodule F V) [FiniteDimensional F QK]
+    (hQ : Q₁ ≤ QK) (hQ₁ : Module.finrank F Q₁ = 2) {γ : V} (hγK : γ ∈ QK) (hγ : γ ∉ Q₁) :
+    3 ≤ Module.finrank F QK := by
+  have : FiniteDimensional F Q₁ := Submodule.finiteDimensional_of_le hQ
+  have h := finrank_sup_span_singleton Q₁ hγ
+  rw [hQ₁] at h
+  rw [show 3 = 2 + 1 from rfl, ← h]
+  exact Submodule.finrank_mono (sup_le hQ ((Submodule.span_singleton_le_iff_mem _ _).mpr hγK))
+
+/-- **Exercise 5 of Section 11.56, the line** (Volume 9 of the handbook). If `γ_2` and `γ_3` are not both in `Q_1`, then `γ_2 ∉ Q_1` or `γ_3 - γ_2 ∉ Q_1`. So the tie line does not contain both `(1, 0)` and `(-1, 1)`. -/
+theorem not_mem_or_not_mem_sub (Q : Submodule F V) {γ₂ γ₃ : V} (h : ¬ (γ₂ ∈ Q ∧ γ₃ ∈ Q)) :
+    γ₂ ∉ Q ∨ γ₃ - γ₂ ∉ Q := by
+  by_cases h2 : γ₂ ∈ Q
+  · exact Or.inr fun h3 => h ⟨h2, by simpa using Q.add_mem h3 h2⟩
+  · exact Or.inl h2
+
+end Arithmetic
+
+/-! ### Example 11.56.5: the degree of the cubic tower -/
+
+section Cubic
+
+variable {F : Type*} [Field F]
+
+/-- **Example 11.56.5, part 1, and Exercise 1 of Section 11.56** (Volume 9 of the handbook). In `F(θ)` the element `c θ` with `c ∈ F ^ ×` is not a cube, since a cube has a degree divisible by `3`. With `F = F'_1(ξ)` and `c = 1 / (1 + ξ ^ 3)` this says that `s = θ / (1 + ξ ^ 3)` is not a cube in `E_1`. -/
+theorem not_cube_C_mul_X {c : F} (hc : c ≠ 0) (f : RatFunc F) :
+    f ^ 3 ≠ RatFunc.C c * RatFunc.X := by
+  intro h
+  have hC : RatFunc.C c * RatFunc.X ≠ 0 := mul_ne_zero ((_root_.map_ne_zero _).mpr hc) RatFunc.X_ne_zero
+  have hf : f ≠ 0 := by
+    rintro rfl
+    exact hC (by rw [← h]; ring)
+  have h1 := congrArg RatFunc.intDegree h
+  rw [show f ^ 3 = f * f * f by ring, RatFunc.intDegree_mul (mul_ne_zero hf hf) hf,
+    RatFunc.intDegree_mul hf hf, RatFunc.intDegree_mul ((_root_.map_ne_zero _).mpr hc) RatFunc.X_ne_zero,
+    RatFunc.intDegree_C, RatFunc.intDegree_X] at h1
+  omega
+
+/-- **Example 11.56.5, part 1** (Volume 9 of the handbook). If `η ^ 3 = c θ` with `c ∈ F ^ ×`, then `[F(θ)(η) : F(θ)] = 3`. So `[E' : E_1] = 3`. -/
+theorem finrank_cube_root {L : Type*} [Field L] [Algebra (RatFunc F) L] {c : F} (hc : c ≠ 0)
+    {η : L} (hη : η ^ 3 = algebraMap (RatFunc F) L (RatFunc.C c * RatFunc.X)) :
+    Module.finrank (RatFunc F) (IntermediateField.adjoin (RatFunc F) {η}) = 3 :=
+  T7UnobstructedStep.finrank_adjoin_simple_eq Nat.prime_three (not_cube_C_mul_X hc) hη
+
+end Cubic
+
+end T7KummerChart
+
+end Singularity
