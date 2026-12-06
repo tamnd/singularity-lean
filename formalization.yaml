@@ -27281,6 +27281,66 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, Volume 9, Section 14.24 of the handbook. Lemma 14.24.1 with the unit claim: if l is a unit of R, then E_n(0, 0) is a unit of R. With isUnit_natCast_of_charP this gives the claim that E_n(0, 0) is not zero in k for l other than p. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0RationalDescent.commEquiv
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. The isomorphism S tensor L = L tensor S of S-algebras, where S is a K-algebra and L is a field extension of K. In this file S'' = L tensor S is an S-algebra by s to 1 tensor s. This is a definition. This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0RationalDescent.module_free
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. Lemma 14.28.2, part 2: L tensor S is a free S-module. This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0RationalDescent.module_finite
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. Lemma 14.28.2, part 2: if L is finite over K, then L tensor S is a finite S-module. This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0RationalDescent.comap_map_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. Lemma 14.28.2, part 3, second claim: I S'' meets S in I for each ideal I of S, because S'' is faithfully flat over S. This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0RationalDescent.ringKrullDim_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. Lemma 14.28.2, part 4, first claim: if L is finite over K, then dim L tensor S = dim S, for each K-algebra S. The proof uses going up and incomparability for the integral extension S to S''. The handbook uses [Mat, Theorem 15.1]. This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0RationalDescent.isNoetherianRing_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. If S is noetherian and L is finite over K, then L tensor S is noetherian. This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0RationalDescent.ker_residueMap
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. Lemma 14.28.2, part 2: for a local ring S with maximal ideal m and residue field kappa, the kernel of L tensor S to L tensor kappa is m S''. This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0RationalDescent.isLocalRing_of_isField
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. Lemma 14.28.2, part 2, the general form: if L is finite over K and L tensor kappa is a field, then L tensor S is a local ring. isMaximal_map_of_isField and maximalIdeal_eq_of_isField give that its maximal ideal is m S''. This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0RationalDescent.isLocalRing_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. Lemma 14.28.2, part 2: if L is finite over K and the residue field of the local ring S is K (K to kappa is surjective), then L tensor S is a local ring. This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0RationalDescent.maximalIdeal_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. Lemma 14.28.2, part 2: in the same setting, the maximal ideal of L tensor S is m S''. This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0RationalDescent.finrank_cotangentSpace_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. Lemma 14.28.2, part 4, second claim: if the residue field of S is K and L is finite over K, then the cotangent space of L tensor S over its residue field and m/m^2 over kappa have the same dimension. The proof uses the flat base change of the cotangent space (Ideal.tensorCotangentEquiv). This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0RationalDescent.spanFinrank_maximalIdeal_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. Lemma 14.28.2, part 4, second claim: if S is a noetherian local ring with residue field K and L is finite over K, then L tensor S and S have the same embedding dimension. This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0RationalDescent.isRegularLocalRing_tensorProduct_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. Lemma 14.28.2, part 4: if S is a noetherian local ring with residue field K and L is finite over K, then L tensor S is a regular local ring if and only if S is a regular local ring. The handbook also allows an infinite algebraic extension. Part 1 of Lemma 14.28.2 and the claim that S[K''] is the local ring of the valuation on A[K''] are not in Lean. This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0RationalDescent.valuation_le_one_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. Lemma 14.28.1, the first step of the proof of part 1: if a valuation v of a field F over K has v at most 1 on K, then v is at most 1 on each element of F that is integral over K. This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0RationalDescent.valuation_eq_one_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. Lemma 14.28.1, the first step of the proof of part 1: in the same setting, v = 1 on each nonzero element of F that is integral over K. So a valuation that is trivial on K is trivial on K''. The formula for the extension and parts 2 and 3 of Lemma 14.28.1 are not in Lean. This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T9Assembly.TaylorBound
       kind: statement
       status: proved

@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T0RationalDescent.lean` for Target T0 (milestone S17, issue #702), Volume 9, Section 14.28 of the handbook. For a field `K`, a finite field extension `L` and a `K`-algebra `S`, `Singularity.T0RationalDescent.ringKrullDim_tensorProduct` proves $\dim L \otimes_K S = \dim S$, and `module_free`, `module_finite` and `comap_map_eq` prove the claims of Lemma 14.28.2, parts 2 and 3, on the algebra over `S`. For a local ring `S` with the residue field `K`, `isLocalRing_tensorProduct` and `maximalIdeal_tensorProduct` prove that $L \otimes_K S$ is local with the maximal ideal $\mathfrak{m}(L \otimes_K S)$, `spanFinrank_maximalIdeal_tensorProduct` proves that the embedding dimensions agree, and `isRegularLocalRing_tensorProduct_iff` proves Lemma 14.28.2, part 4: for noetherian `S`, $L \otimes_K S$ is regular if and only if `S` is regular. `isLocalRing_of_isField` gives the local ring when $L \otimes_K \kappa$ is a field. `valuation_eq_one_of_isIntegral` proves the first step of the proof of Lemma 14.28.1, part 1. The rest of Lemma 14.28.1 and part 1 of Lemma 14.28.2 are not in Lean. This does not prove kernel G, kernel K3, kernel P or T0.
+
 ## 0.10.27 - 2026-12-06
 
 This release adds modules for Targets T8 and T5. For Target T8 it adds T8KernelOneGluingCounterexamples, the computational core of the two gluing counterexamples of the K1 programme (handbook Section 12.31): the facet normal (0, p, 5p, 5) and the failed test of Lemma T for C1, and the node example for C1', where the integral closures of the charts c_+ and c_- differ. For Target T5 it proves AlgebraicPartSeparable, AlgebraicPartLinearDisjoint and SecondLevelTowerDegree (Sections 9.16 and 9.71).
