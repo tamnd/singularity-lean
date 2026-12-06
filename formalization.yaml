@@ -29561,6 +29561,250 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.43.4, part 4 of the handbook: each finite purely inseparable extension is reached by a chain of base steps.'
+    - name: Singularity.T7RationalFields.eq_hermitianW_pow_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.46.4, part 2 of the handbook: if U^p = a, a (V^(p^2) - V) = u_1^p + u_1 and W = U V^p - u_1, then u_1 = W^p - U^p V.'
+    - name: Singularity.T7RationalFields.hermitian_identity
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.46.4, part 2 of the handbook: the Hermitian identity W^p + W = U^p V + U V^p.'
+    - name: Singularity.T7RationalFields.derivation_pow_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Lemma 11.46.4 and Proposition 11.46.3 of the handbook: a derivation kills p-th powers in characteristic p.'
+    - name: Singularity.T7RationalFields.hermitianA
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.46.4 of the handbook: the element a = (u_1^p + u_1) / (u_2^(p^2) - u_2).'
+    - name: Singularity.T7RationalFields.hermitianA_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.46.4 of the handbook: a (u_2^(p^2) - u_2) = u_1^p + u_1.'
+    - name: Singularity.T7RationalFields.derivation_hermitianA
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Lemma 11.46.4, part 1 of the handbook: a derivation with du_1 = 1 and du_2 = 0 has da = 1 / (u_2^(p^2) - u_2).'
+    - name: Singularity.T7RationalFields.hermitianA_notMem_pSubring_of_derivation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.46.4, part 1 of the handbook, with a derivation: if du_1 = 1 and du_2 = 0, then a is not in k E^p.'
+    - name: Singularity.T7RationalFields.hermitianA_notMem_pSubring_of_isPBasis
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.46.4, part 1 of the handbook, with a p-basis: if u_1 and u_2 are distinct elements of a finite p-basis, then a is not in k E^p.'
+    - name: Singularity.T7RationalFields.pow_sq_sub_ne_zero_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Lemma 11.46.4, part 1 of the handbook: a transcendental u has u^(p^2) different from u.'
+    - name: Singularity.T7RationalFields.hermitianA_notMem_pSubring
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.46.4, part 1 of the handbook: for algebraically independent u and a separable algebraic extension K of k(u), the element a is not in k K^p.'
+    - name: Singularity.T7RationalFields.forall_pow_ne_of_notMem_pSubring
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.46.4, part 1 of the handbook: an element outside k K^p is not a p-th power.'
+    - name: Singularity.T7RationalFields.finrank_adjoin_hermitian
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.46.4, part 1 of the handbook: if a is not in k K^p and U^p = a, then [K(U) : K] = p.'
+    - name: Singularity.T7RationalFields.adjoin_insert_range_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.46.4, part 3 of the handbook: E'' = E(U) = k(U, V, W, u_3, ..., u_n).'
+    - name: Singularity.T7RationalFields.degree_C_mul_X_sub_C_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: bX - c has degree less than p.'
+    - name: Singularity.T7RationalFields.monic_X_pow_add_C_mul_X_sub_C'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: X^p + bX - c is monic over a commutative ring.'
+    - name: Singularity.T7RationalFields.monic_X_pow_add_C_mul_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: X^p + bX - c is monic over a field.'
+    - name: Singularity.T7RationalFields.natDegree_X_pow_add_C_mul_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: X^p + bX - c has degree p.'
+    - name: Singularity.T7RationalFields.neg_nextCoeff_pow_add_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: a monic factor g of X^p + bX - c has (-s)^p + b(-s) = (deg g) c, where s is the second coefficient of g.'
+    - name: Singularity.T7RationalFields.irreducible_X_pow_add_C_mul_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: in characteristic p, if X^p + bX - c has no root, then it is irreducible.'
+    - name: Singularity.T7RationalFields.hermitianG
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.46.3 of the handbook: the polynomial G = w^p + w - u^p v - u v^p.'
+    - name: Singularity.T7RationalFields.hermitianF
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.46.3 of the handbook: the form F = W^p X_3 + W X_3^p - U^p V - U V^p.'
+    - name: Singularity.T7RationalFields.hermitianC
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.46.3 of the handbook: the polynomial u^p v + u v^p in k[u, v].'
+    - name: Singularity.T7RationalFields.hermitianC₃
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.46.3 of the handbook: the polynomial U^p V + U V^p in k[U, V, X_3].'
+    - name: Singularity.T7RationalFields.finSuccEquiv_hermitianG
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: G as a polynomial in w over k[u, v].'
+    - name: Singularity.T7RationalFields.finSuccEquiv_hermitianF
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: F as a polynomial in W over k[U, V, X_3].'
+    - name: Singularity.T7RationalFields.dvd_natDegree_pow_add_self
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: p divides the degree of q^p + q.'
+    - name: Singularity.T7RationalFields.natDegree_specialC
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: T^(p+2) + T^(2p+1) has degree 2p + 1.'
+    - name: Singularity.T7RationalFields.specialC_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: T^(p+2) + T^(2p+1) is not zero.'
+    - name: Singularity.T7RationalFields.specialize₂
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: the map k[u, v] to k[T] with u to T and v to T^2.'
+    - name: Singularity.T7RationalFields.specialize₂_hermitianC
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: the image of u^p v + u v^p under u to T and v to T^2.'
+    - name: Singularity.T7RationalFields.pow_add_self_ne_hermitianC
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: no y in k[u, v] has y^p + y = u^p v + u v^p.'
+    - name: Singularity.T7RationalFields.irreducible_hermitianG_poly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.46.3, part 1 of the handbook: w^p + w - (u^p v + u v^p) is irreducible over k[u, v].'
+    - name: Singularity.T7RationalFields.irreducible_hermitianG
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.46.3, part 1 of the handbook: G is irreducible in k[w, u, v].'
+    - name: Singularity.T7RationalFields.specialize₃
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: the map k[U, V, X_3] to k[T][S] with U to T, V to T^2 and X_3 to S.'
+    - name: Singularity.T7RationalFields.specialize₃_hermitianC₃
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: the image of U^p V + U V^p under the map specialize₃.'
+    - name: Singularity.T7RationalFields.specialize₃_X_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: the map specialize₃ sends X_3 to S.'
+    - name: Singularity.T7RationalFields.not_X_dvd_hermitianC₃
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: X_3 does not divide U^p V + U V^p.'
+    - name: Singularity.T7RationalFields.pow_add_ne_hermitianC₃
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: for p = n + 1 no z in k[U, V, X_3] has z^p + X_3^(2n) z = X_3^n (U^p V + U V^p).'
+    - name: Singularity.T7RationalFields.isPrimitive_hermitianF_poly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: F is primitive as a polynomial in W over k[U, V, X_3].'
+    - name: Singularity.T7RationalFields.irreducible_hermitianF_poly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.46.3, part 1 of the handbook: F is irreducible as a polynomial in W over k[U, V, X_3].'
+    - name: Singularity.T7RationalFields.irreducible_hermitianF
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.46.3, part 1 of the handbook: F is irreducible in k[W, U, V, X_3].'
+    - name: Singularity.T7RationalFields.derivation_hermitian
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.46.3, part 2 of the handbook: if W^p + W = U^p V + U V^p, then dW = V^p dU + U^p dV for each derivation d.'
+    - name: Singularity.T7RationalFields.pderiv_hermitianF_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: the partial derivative of F in W is X_3^p.'
+    - name: Singularity.T7RationalFields.pderiv_hermitianF_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: the partial derivative of F in U is -V^p.'
+    - name: Singularity.T7RationalFields.pderiv_hermitianF_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: the partial derivative of F in V is -U^p.'
+    - name: Singularity.T7RationalFields.pderiv_hermitianF_three
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: the partial derivative of F in X_3 is W^p.'
+    - name: Singularity.T7RationalFields.eval_pderiv_hermitianF_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 1 of the handbook: the partial derivatives of F vanish together only at 0.'
+    - name: Singularity.T7RationalFields.pderiv_hermitianG_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 2 of the handbook: the partial derivative of G in w is 1.'
+    - name: Singularity.T7RationalFields.pderiv_hermitianG_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 2 of the handbook: the partial derivative of G in u is -v^p.'
+    - name: Singularity.T7RationalFields.pderiv_hermitianG_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Proposition 11.46.3, part 2 of the handbook: the partial derivative of G in v is -u^p.'
+    - name: Singularity.T7RationalFields.isHomogeneous_hermitianF
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.46.3, part 1 of the handbook: F is homogeneous of degree p + 1.'
+    - name: Singularity.T7RationalFields.aeval_hermitianF_eq_hermitianG
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.46.3 of the handbook: G = F(u, v, w, 1).'
+    - name: Singularity.T7RationalFields.forall_pow_ne_algebraMap_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 1 of the handbook, as used in Proposition 11.46.7: over a perfect k, an element of L is a p-th power in E if and only if it is a p-th power in L.'
+    - name: Singularity.T7RationalFields.exists_pair_iff_exists_base_change
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.46.7 of the handbook at the field level: some g in L lies in E^p(a) \ E^p if and only if E'' = E(F^(1/p)) for some F in L \ L^p.'
+    - name: Singularity.T7RationalFields.exists_omega_iff_exists_base_change
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.46.7 of the handbook with forms: E da meets Omega_L in a nonzero form if and only if E'' = E(F^(1/p)) for some F in L \ L^p.'
+    - name: Singularity.T7RationalFields.adjoin_range_update_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, proof of Lemma 11.46.1 of the handbook: a change of one coordinate keeps k(z) if each field contains the other coordinate.'
+    - name: Singularity.T7RationalFields.adjoin_range_update_inv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.46.1 of the handbook: replacing z_j by its inverse keeps k(z).'
+    - name: Singularity.T7RationalFields.adjoin_range_update_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.46.1 and Corollary 11.46.2 of the handbook: replacing z_j by z_j - c with c in k keeps k(z).'
+    - name: Singularity.T7RationalFields.adjoin_insert_range_eq_update
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.46 of the handbook: if eta^p = z_j, then k(z)(eta) is k(z) with z_j replaced by eta.'
+    - name: Singularity.T7RationalFields.adjoin_simple_inv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 5 of Section 11.46 of the handbook: F(a^(-1)) = F(a), so E^p(a) = E^p(a^(-1)).'
+    - name: Singularity.T7RationalFields.pow_hermitianRoot
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.46 of the handbook: if s_i^p = u_i, then ((u_1 + s_1) / (u_2^p - s_2))^p = a.'
     - name: Singularity.T8Nagata.div_mem_centerLocalRing
       kind: theorem
       status: proved
