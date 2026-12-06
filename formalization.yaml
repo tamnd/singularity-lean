@@ -41993,7 +41993,7 @@ status:
     - name: Singularity.T5RationalKrasnerTower.KrasnerChartStates
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Step 1 of the proof of Theorem 7.1 with Section 4: each problem of F is solved by a state of some G ∈ Ext(F) with Krasner data. It holds Proposition 4.2 with Zariski Main Theorem (the repair R1; the referee calls it ZMT_hyp), Proposition 5.1, part 2, and Lemma 9.85.12. This is a definition of a proposition, not an axiom.'
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Step 1 of the proof of Theorem 7.1 with Section 4: each problem of F is solved by a state of some G ∈ Ext(F) with Krasner data. It holds Proposition 4.2 with Zariski Main Theorem (the repair R1; the referee calls it ZMT_hyp), Proposition 5.1, part 2, and Lemma 9.85.12. This is a definition of a proposition, not an axiom. T5KrasnerChartParts.krasnerChartStates_of_krasnerChoices proves it from the smaller named statement KrasnerChoices.'
     - name: Singularity.T5RationalKrasnerTower.hasPropertyM_of_krasnerChartStates
       kind: theorem
       status: proved
@@ -42609,3 +42609,79 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), (SEP), (SEP-NG) at tau = 2, (SEP-NG) at tau = 1 and the six formalization-open named statements. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ChartZariskiMain.finite_quotient
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Zariski Main Theorem for a chart state, Proposition 4.2, part 4, of the note tstar with the repair R1. If the residue field of the local C-algebra R comes from C and the maximal ideal of R lies in the radical of (m_R ∩ C) R, then R/(m_R ∩ C) R is a finite C-module. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ChartZariskiMain.quasiFiniteAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Zariski Main Theorem for a chart state, Proposition 4.2, part 4, of the note tstar with the repair R1. Under the same hypotheses, with C Noetherian and R essentially of finite type, the finite type model of R is quasi-finite over C at the closed point (Stacks, Tag 00PK). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ChartZariskiMain.exists_isIntegral_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Zariski Main Theorem for a chart state. Proposition 4.2, part 4, of the note tstar (the property (QF)) with the repair R1: each element of R is a/s with a and s integral over C and s a unit of R. The proof uses Algebra.ZariskisMainProperty of Mathlib. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PolynomialChart.IsPolynomialChart
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.85.12 of the handbook. Definition: the chart T = A[t]_(m, t), as the elements x with x q(t) = p(t) for polynomials p and q over A with q(0) a unit.'
+    - name: Singularity.T5PolynomialChart.exists_polynomialChart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.85.12 of the handbook with the dimension. For a state (A, D) of E and t transcendental over E with L = E(t) and w(t) < 1, the chart T = A[t]_(m, t) gives a state (T, D ∪ {t}) of L. The image of each regular system of parameters s of A together with t is a regular system of parameters of T, dim T = |s| + 1, and T has residue field k if A has. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PolynomialChart.center_iff_dominates
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Proposition 8.1, part 2, of the note tstar with the repair R3. A valuation with residue field k that dominates A has a center on the chart T if and only if it dominates T, if and only if O(t) < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PolynomialChart.valuation_lt_one_iff_of_conj
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), The condition of the repair R3 of the referee report on the note tstar. If τ(t) π = t_1 - β with π ≠ 0 and v(t_1 - b) < v(b - β) in multiplicative notation, then v(τ(t)) < 1 if and only if v(b - β) < v(π). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PolynomialChart.center_iff_dominates_of_conj
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Proposition 8.1, part 2, of the note tstar with the repair R3, for the conjugate valuation W ∘ τ. Theorem 7.1 does not use it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerChartParts.isIntegral_of_mem_lifts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Proposition 5.1, part 2, of the note tstar. A root of a monic polynomial with coefficients in C is integral over C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerChartParts.psiPoly
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 4, step 5, of the note tstar. Definition: the polynomial Ψ, the product of X - π/(β - β′) over the ordered pairs of distinct roots.'
+    - name: Singularity.T5KrasnerChartParts.chiPoly
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 4, step 5, of the note tstar. Definition: the polynomial χ_v, the product of X - Φ′(β)/ϖ′ over the roots.'
+    - name: Singularity.T5KrasnerChartParts.chiInvPoly
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 4, step 5, of the note tstar. Definition: the polynomial χ_{1/v}, the product of X - ϖ′/Φ′(β) over the roots.'
+    - name: Singularity.T5KrasnerChartParts.isIntegral_shift_of_mem_lifts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Proposition 5.1, part 2, of the note tstar. If Ψ has coefficients in C, then π/(b - γ) is integral over C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerChartParts.isIntegral_diff_of_mem_lifts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Proposition 5.1, part 2, of the note tstar. If χ_v has coefficients in C, then Φ′(β)/ϖ′ is integral over C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerChartParts.isIntegral_diff_inv_of_mem_lifts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Proposition 5.1, part 2, of the note tstar. If χ_{1/v} has coefficients in C, then ϖ′/Φ′(β) is integral over C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerChartParts.ChartSolves
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Steps 1 to 4 of the proof of Theorem 9.85.14 of the handbook for the chart of R_V and ω: the chart solves the problem. A part of KrasnerChoices. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5KrasnerChartParts.KrasnerChoices
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), The choices of Section 4 of the note tstar with Proposition 4.2, parts 1 to 3, and ChartSolves. A part of KrasnerChartStates. Lemma QF of the note cp2m3 can replace its chart part. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5KrasnerChartParts.krasnerChartStates_of_krasnerChoices
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), KrasnerChoices gives KrasnerChartStates, with Lemma 9.85.12, Proposition 4.2, part 4 (Zariski Main Theorem) and Proposition 5.1, part 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerChartParts.hasPropertyM_of_krasnerChoices
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 of the note tstar (Target T*): if F has a state, IsolationCriterion and KrasnerChoices give M(F). The axioms are propext, Classical.choice and Quot.sound.'
