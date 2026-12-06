@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the field of the line for case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7LineField.lean` (Volume 9, Section 11.48). `Singularity.T7LineField.lineField` is the field L_a of Theorem 11.48.1, and `Singularity.T7LineField.lineField_eq_bot_iff` is part 1: there is a pair for a if and only if L_a = L. `Singularity.T7LineField.lineField_eq_bot_iff_finrank`, `Singularity.T7LineField.lineField_eq_bot_iff_trace_finrank` and `Singularity.T7LineField.lineField_eq_bot_iff_generators` are the rank, trace and Galois forms of parts 2 and 3, and `Singularity.T7LineField.trace_mem_adjoin` and `Singularity.T7LineField.trace_image_adjoin` are the descent by the trace of part 4. `Singularity.T7LineField.exists_lineField_eq` and `Singularity.T7LineField.exists_not_pair` are Proposition 11.48.2, and `Singularity.T7LineField.pair_iff_finrank_simpleForm` and `Singularity.T7LineField.pair_iff_minors` are Theorem 11.48.3 with the forms ω_i = dg_i + (i + 1) g_(i+1) dθ. The module also proves the identities of Proposition 11.48.4 and Example 11.48.6, for example dV = -y^p ds, UW = z⁺v, V = z⁺y^(p+1) and a_1 = (yx_3)^p z(1 + vμ) = x_2^p z⁺(v + μ⁻¹), and Exercises 1 to 4 and 6. The valuations, the good rings, type T, Corollary 11.48.5 and the general Galois closure of part 3 stay open.
+
 ## 0.10.23 - 2026-12-06
 
 This release adds four modules: T0KummerKeyPolynomials for Target T0 (the key polynomials of handbook Section 14.23 and the identity of Lemma 14.24.1), and T5ClosureFormFails, T5SecondLevelImmediate and T5FirstLevelDistance for Target T5.

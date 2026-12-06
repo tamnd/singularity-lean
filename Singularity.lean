@@ -345,6 +345,7 @@ import Singularity.Valuation.T7BoundedArcs
 import Singularity.Valuation.T7PairCriterion
 import Singularity.Valuation.T7SplitFields
 import Singularity.Valuation.T7RationalFields
+import Singularity.Valuation.T7LineField
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof

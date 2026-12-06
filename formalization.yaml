@@ -39701,3 +39701,207 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. Proposition 9.66.7, part 3, for (N1) in the form of Definition 9.8.1. GAP_m for each m gives ClassONOneCl. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7LineField.lineField
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1 of the handbook: the field L_a generated over L by the ratios of the partial derivatives of a.'
+    - name: Singularity.T7LineField.partialD
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1 of the handbook: the partial derivative of a in E at an element b of the p-basis of L, the coordinate of da at db.'
+    - name: Singularity.T7LineField.mem_omegaImage_iff_forall
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 1, of the handbook: for a field L1 between L and E, a form lies in the image of Omega of L1 if and only if its coordinates lie in L1.'
+    - name: Singularity.T7LineField.lineField_le_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 1, of the handbook: for a not in k E^p and a field L1 between L and E, E da and the image of Omega of L1 have a nonzero common form if and only if L_a lies in L1.'
+    - name: Singularity.T7LineField.lineField_eq_bot_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 1, of the handbook: for a not in k E^p, some g in L lies in k E^p(a) and not in k E^p if and only if L_a = L.'
+    - name: Singularity.T7LineField.lineField_eq_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 1, of the handbook: if g lies in k E^p(a) and not in k E^p, then L_g = L_a.'
+    - name: Singularity.T7LineField.lineField_eq_of_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 1, of the handbook: L_a depends only on the field k E^p(a).'
+    - name: Singularity.T7LineField.lineField_eq_of_isPBasis
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 1, of the handbook: L_a does not depend on the choice of the finite p-basis of L.'
+    - name: Singularity.T7LineField.lineField_eq_bot_iff_line
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 2, of the handbook: for da = sum of b_l omega_l with a basis b_l of E over L and omega_l in Omega_L, L_a = L if and only if the forms omega_l lie on one line.'
+    - name: Singularity.T7LineField.lineField_eq_bot_iff_finrank
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 2, the rank form, of the handbook: for da = sum of b_l omega_l with a basis b_l of E over L, L_a = L if and only if the forms omega_l span a space of dimension 1 over L.'
+    - name: Singularity.T7LineField.trace_partialD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 2, of the handbook: the partial derivatives commute with the trace of E over L.'
+    - name: Singularity.T7LineField.lineField_eq_bot_iff_trace_line
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 2, the trace form, of the handbook: for a not in k E^p, L_a = L if and only if the forms d Tr(e a) with e in k E^p lie on one line.'
+    - name: Singularity.T7LineField.lineField_eq_bot_iff_trace_finrank
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 2, the trace form, of the handbook: for a not in k E^p, L_a = L if and only if the forms d Tr(e a) with e in k E^p span a space of dimension 1 over L.'
+    - name: Singularity.T7LineField.forall_mem_lineField_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 3, for N = E, of the handbook: an automorphism s of E over L fixes L_a pointwise if and only if s(a) lies in k E^p(a).'
+    - name: Singularity.T7LineField.mem_fixingSubgroup_lineField_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 3, for N = E, of the handbook: the group that fixes L_a is the stabilizer of k E^p(a).'
+    - name: Singularity.T7LineField.finrank_lineField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 3, for N = E Galois over L, of the handbook: the degree of L_a over L is the index of the stabilizer of k E^p(a).'
+    - name: Singularity.T7LineField.lineField_eq_bot_iff_forall_galois
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 3, the Galois form for N = E, of the handbook: L_a = L if and only if s(a) lies in k E^p(a) for each s in the Galois group.'
+    - name: Singularity.T7LineField.lineField_eq_bot_iff_generators
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 3, the Galois form for N = E, of the handbook: L_a = L if and only if s(a) lies in k E^p(a) for each s in a set of generators of the Galois group.'
+    - name: Singularity.T7LineField.exists_D_trace_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 4, of the handbook: if L_a = L, then some e in k E^p gives F = Tr(e a) with dF not 0.'
+    - name: Singularity.T7LineField.trace_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 4, the descent by the trace, of the handbook: if L_a = L and F = Tr(e a) with e in k E^p has dF not 0, then F lies in k E^p(a) and not in k E^p.'
+    - name: Singularity.T7LineField.pair_iff_exists_trace
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 4, of the handbook: some g in L lies in k E^p(a) and not in k E^p if and only if some trace F = Tr(e a) with e in k E^p does.'
+    - name: Singularity.T7LineField.trace_image_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.1, part 4, of the handbook: if g in L lies in k E^p(a) and not in k E^p, then Tr(k E^p(a)) = k L^p(g) = k E^p(a) meet L.'
+    - name: Singularity.T7LineField.adjoin_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.48, Exercise 4, of the handbook: for E over L separable in characteristic p and theta in E, L(theta^p) = L(theta).'
+    - name: Singularity.T7LineField.pow_mul_add_not_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.48.2, part 1, of the handbook: for two distinct elements u_1, u_2 of the p-basis, theta^p u_1 + u_2 is not in k E^p.'
+    - name: Singularity.T7LineField.lineField_pow_mul_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.48.2, part 1, of the handbook: for a = theta^p u_1 + u_2, L_a = L(theta).'
+    - name: Singularity.T7LineField.exists_lineField_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.48.2, part 1, of the handbook: each field M between L and E is L_a for some a not in k E^p.'
+    - name: Singularity.T7LineField.exists_not_pair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.48.2, part 2, of the handbook: if E is not L, then some a not in k E^p has no g in L in k E^p(a) and not in k E^p.'
+    - name: Singularity.T7LineField.simpleForm
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.3 of the handbook: the forms omega_i = dg_i + (i + 1) g_(i+1) d theta.'
+    - name: Singularity.T7LineField.D_eq_sum_simpleForm
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.3, part 1, of the handbook: for E = L(theta) with d theta in Omega_L and a = sum of g_i theta^i, da = sum of theta^i omega_i.'
+    - name: Singularity.T7LineField.pair_iff_finrank_simpleForm
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.3, part 1, of the handbook: some g in L lies in k E^p(a) and not in k E^p if and only if the forms omega_i span a space of dimension 1 over L.'
+    - name: Singularity.T7LineField.pair_iff_minors
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.3, part 2, of the handbook: for a = g_0 + g_1 theta, there is a pair if and only if dg_1 wedge (dg_0 + g_1 d theta) = 0, stated with the 2 x 2 minors of the coordinates.'
+    - name: Singularity.T7LineField.D_eq_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.48.3, part 3, of the handbook: if theta^q - lambda theta = b with q = p^e, e at least 1, lambda in k not 0 and b in L, then d theta = -lambda^(-1) db.'
+    - name: Singularity.T7LineField.hermitian_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.48 and Lemma 11.46.4 of the handbook: for U^p = a, a (V^(p^2) - V) = s^p + s and W = U V^p - s, W^p + W = U^p V + U V^p.'
+    - name: Singularity.T7LineField.hermitian_c_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.48.4, part 2, and Section 11.48, Exercise 1, of the handbook: c = z + z^p y^(p^2 - 1) with y = 1/U and z = U^p V.'
+    - name: Singularity.T7LineField.chi_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.48.4, part 4, and Section 11.48, Exercise 2, of the handbook: chi^p + chi = y^(p+1) (W^p + W) with chi = V/U.'
+    - name: Singularity.T7LineField.V_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.48.4, part 5, of the handbook: V^(p^2) - V = (s^p + s) y^p.'
+    - name: Singularity.T7LineField.W_eq_mul_v
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.48.4, part 6, of the handbook: W = z v with v = (1 + z^(p-1) y^(p^2 - 1)) / (1 + W^(p-1)).'
+    - name: Singularity.T7LineField.UW_eq_and_V_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.48.4, part 6, of the handbook: with z+ = z/y and W = z v, U W = z+ v and V = z+ y^(p+1).'
+    - name: Singularity.T7LineField.derivation_W
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.48.4, part 3, of the handbook: dW = dc = V^p dU + U^p dV.'
+    - name: Singularity.T7LineField.derivation_chi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.48.4, part 4, and Section 11.48, Exercise 2, of the handbook: d chi = y^p (W^p + W) dy + y^(p+1) dW.'
+    - name: Singularity.T7LineField.derivation_V
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.48.4, part 5, of the handbook: dV = -y^p ds.'
+    - name: Singularity.T7LineField.derivation_s
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.48, Exercise 3, of the handbook: ds = -U^p dV.'
+    - name: Singularity.T7LineField.adjoin_s_eq_adjoin_V
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.48, Exercise 3, of the handbook: k K^p(s) = k K^p(V), so E_1(s^(1/p)) = E_1(tau^(1/p)).'
+    - name: Singularity.T7LineField.eta_bounds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.48.4, part 1, and Section 11.48, Exercise 6, of the handbook, the arithmetic of the values: 0 < eta < 1/p, -p eta + beta = 1/p, p beta - eta > 1/p and 1/p - eta > 0.'
+    - name: Singularity.T7LineField.smul_derivation_chi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.48.6 of the handbook: U d chi = U^(-p) dW - U^(-p-1) (W^p + W) dU.'
+    - name: Singularity.T7LineField.s_eq_chi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.48.6, item 4, of the handbook: s = W^p - U^(p+1) chi.'
+    - name: Singularity.T7LineField.W_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.48.6, item 5, of the handbook: W^p = U^p V + s, and U W^p + V = (U^(p+1) + 1) V + U s.'
+    - name: Singularity.T7LineField.forms_over_LW
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.48.6, items 5 to 7, of the handbook: the test elements V W, U W^p + V, U W + x_2^p V and x_2^p U W + x_3^p V over L_W in terms of chi.'
+    - name: Singularity.T7LineField.forms_over_L''
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.48.6, items 5 to 7, of the handbook: the test elements V W, U W + x_2^p V and x_2^p U W + x_3^p V over the field k(s, U, x_2, x_3).'
+    - name: Singularity.T7LineField.UW_add_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.48.6, item 6, of the handbook: U W + x_2^p V = z+ (v + x_2^p y^(p+1)).'
+    - name: Singularity.T7LineField.a₁_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.48.6, item 7, of the handbook: a_1 = x_2^p U W + x_3^p V = (y x_3)^p z (1 + v mu) = x_2^p z+ (v + mu^(-1)).'
