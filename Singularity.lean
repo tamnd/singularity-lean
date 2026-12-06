@@ -943,6 +943,7 @@ import Singularity.Valuation.T0TestValuations
 import Singularity.Valuation.T0HenselDescent
 import Singularity.Valuation.T0ExceptionalPrimes
 import Singularity.Valuation.T0EquivariantDescent
+import Singularity.Valuation.T0EquivariantGluing
 import Singularity.Valuation.T6Proof
 import Singularity.Valuation.T6DefectOneCell
 import Singularity.Valuation.T7Tower

@@ -27117,6 +27117,114 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. A helper for Lemma 14.21.10: for an automorphism g of the field with g(B) = B, g(B_q) is the localization of B at g(q). This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.smul_mono
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. A helper for Lemma 14.22.1: the action of a group element on the ideals of a ring is monotone. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.notMem_smul_of_ne_one
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Lemma 14.22.1, part 1, the first claim, for a group G that acts on a commutative ring C: if g theta is not in the ideal c for each g other than 1, then theta is not in g c for each g other than 1. In the handbook c is the center of nu prime, and Lemma 14.21.1, part 3, gives the hypothesis. That part of Lemma 14.21.1 is not in Lean. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.smul_ne_self
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Lemma 14.22.1, part 1, the second claim: if theta is in c and g theta is not in c for each g other than 1, then g c is not c for each g other than 1. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.smul_injective
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Lemma 14.22.1, part 1, the third claim: under the hypotheses of smul_ne_self, the ideals g c for g in G are pairwise distinct. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.smul_eq_of_smul_le
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. A helper for Lemma 14.22.1, part 1: if G is finite and g I is contained in I, then g I = I. The proof uses the finite order of g. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.eq_of_smul_le_smul
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Lemma 14.22.1, part 1, the fourth claim: if G is finite, then no ideal g c is contained in another ideal h c. The handbook uses incomparability [Mat, Theorem 9.3]. The Lean proof uses smul_eq_of_smul_le in its place. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.isolatingSet
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Lemma 14.22.1, part 2: the set U of the primes of C that contain no g c with g other than 1. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.isOpen_isolatingSet
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Lemma 14.22.1, part 2, the first claim: if G is finite, then the set U is open in Spec C. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.mem_isolatingSet
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Lemma 14.22.1, part 2, the second claim: if G is finite and c is prime, then c is in U. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.bot_mem_of_isOpen
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Lemma 14.22.1, part 2, the third claim: in a domain each nonempty open subset of Spec C contains the prime 0. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.exists_smul_eq_of_isOpen
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Lemma 14.22.1, part 2, the fourth claim: in a domain no nonempty open subset U1 of Spec C is disjoint from its translate by g. It is stated as the existence of q and q prime in U1 with g q prime = q. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.conjProd
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Corollary 14.22.3: the product J* of the ideals g J for g in a finite group G that acts on a ring R. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.smul_conjProd
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Corollary 14.22.3, the first claim: J* is G-stable. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.map_conjProd_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Corollary 14.22.3, in an abstract form: if each g J with g other than 1 extends to the unit ideal of an R-algebra S, then J* S = J S. In the handbook S is the localization of A prime at the center. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.not_smul_le_of_iso
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Corollary 14.22.3, the step from (Iso): let G fix the image of R0 in R, let P be a prime of R with g P different from P for each g other than 1, and let J satisfy (Iso) at P. Then g J is not contained in P for each g other than 1. In the handbook R0 = A and R = A prime. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.map_conjProd_localization
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Corollary 14.22.3, the ideal near the center: if g J is not contained in P for each g other than 1, then J* and J have the same extension to R_P. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.mul_mem_map_comap
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Proposition 14.22.2, part 1, the trace argument: let A be integrally closed with fraction field K, let L/K be finite and Galois, and let theta in L be integral over A with L = K(theta). Let J be a Gal(L/K)-stable ideal of the integral closure A prime of A in L. Then Delta b is in (J meet A) A prime for each b in J, where Delta = Q prime(theta). The proof uses the trace and the dual basis b_j / Delta, through Module.Basis.traceDual_powerBasis_eq of Mathlib. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.map_eq_map_map_comap
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Proposition 14.22.2, part 1: under the hypotheses of mul_mem_map_comap, J S = (J meet A) S for each A prime-algebra S in which Delta is a unit. This gives J A prime[1/Delta] = J_A A prime[1/Delta] and the equality at the center. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.map_conjProd_eq_map_map_comap
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Corollary 14.22.3 with Proposition 14.22.2: if each g J with g other than 1 extends to the unit ideal of S and Delta is a unit of S, then J S = J* S = (J* meet A) S. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.isUnit_inclusion
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. A helper for Proposition 14.22.2, part 2: an element of value 1 of a subring R is a unit of the local ring of R at the center. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.map_centerLocalization_eq_of_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Proposition 14.22.2, part 2, (Ext) in an abstract form: if J0 is contained in J and some delta in R with value 1 has delta J contained in J0, then J and J0 have the same extension to the local ring of R at the center. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.centerLocalization_chart_eq_of_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Proposition 14.22.2, part 2, the local rings in an abstract form: under the hypotheses of map_centerLocalization_eq_of_mul_mem, O(R, J, v) = O(R, J0, v) for nonzero v-minimal elements of J and J0. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.centerLocalization_chart_conjProd_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Corollary 14.22.3, the first equality of local rings in an abstract form: if each g J with g other than 1 has an element of value 1, then O(R, J, v) = O(R, J*, v). The claim on regularity is not in Lean. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.map_centerLocalization_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Proposition 14.22.2, part 2: under the hypotheses of mul_mem_map_comap and v(Delta) = 1, J and J_A A prime have the same extension to the local ring of A prime at the center of v. The handbook derives (Ext) for I_0 from this. That step and part 3 are not in Lean. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.centerLocalization_chart_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Proposition 14.22.2, part 2: O(A prime, J, v) = O(A prime, J_A A prime, v) for nonzero v-minimal elements of J and of J_A A prime. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.exists_mul_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Lemma 14.22.8, a step of the proof: if x is integral over the local ring D of a subring C0 of L at the center of v, then s x is integral over C0 for some s in C0 with value 1. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantGluing.centerLocalization_integralClosure
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Lemma 14.22.8, the step on the normal hull: the integral closure of D in L and the integral closure B prime of C0 in L have the same local ring at the center of v. The existence of the normal affine model B and the claim on regularity are not in Lean. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T9Assembly.TaylorBound
       kind: statement
       status: proved
