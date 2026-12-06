@@ -35651,8 +35651,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 3: t₂ is not in cl(t₁). T5ExchangeFailureHahn.noAlgebraicPointNear_of_towerDegree proves it from TowerDegree. It is proved by T5ExchangeFailureHahn.noAlgebraicPointNear_holds. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailureHahn.SecondLevelImmediate
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 4: F/E is immediate. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 4: F/E is immediate. It is proved by T5ExchangeFailureHahn.secondLevelImmediate_holds. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailureHahn.ReverseApproximation
       kind: statement
       status: proved
@@ -35877,6 +35877,42 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and four named statements: SecondLevelImmediate, FirstGeneratorInPowerField, CriterionPartThree and FirstGeneratorTranscendental. ClosureFormFails is not a hypothesis.'
+    - name: Singularity.T5ExchangeFailureHahn.orderTop_aeval_eq_of_lt_roots
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the second level of the field F_ex in a field of Hahn series. Kaplansky''s lemma in the Hahn series: let P be a polynomial over K. If ν(y - γ) < ν(y - d) for each root γ of P, then ν(P(d)) = ν(P(y)).'
+    - name: Singularity.T5ExchangeFailureHahn.exists_gam_of_mem_adjoin_simple
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the second level of the field F_ex in a field of Hahn series. If ν(P(y)) is in Γ for each polynomial P over K with P(y) ≠ 0, then ν(w) is in Γ for each non-zero w in K(y).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.exists_gam_aeval_s
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the second level of the field F_ex in a field of Hahn series. Step 2 of the proof of Theorem 9.71.8: each non-zero element of K₀(sₙ) has its value in Γ. Each root β of P is algebraic over K₀, so ν(sₙ - β) < 1/Qₙ ≤ ν(sₙ - gₙ), and ν(P(sₙ)) = ν(P(gₙ)).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.exists_lt_rho
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the second level of the field F_ex in a field of Hahn series. Step 5 of the proof of Theorem 9.71.8: each γ algebraic over E = k(x, t₁) has ν(t₂ - γ) < ρₙ for some n. Otherwise Step 4 puts each sₙ into h(E(γ)), against the degrees of the tower (Theorem 9.71.8, part 1).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.exists_gam_of_mem_F
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the second level of the field F_ex in a field of Hahn series. Step 6 of the proof of Theorem 9.71.8: each non-zero element of F has its value in Γ. For a polynomial P over E, take n with ν(t₂ - γ) < ρₙ for each root γ of P. Then ν(P(t₂)) = ν(P(aₙ)), and P(aₙ) lies in K₀(sₙ).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.isImmediateOver_second
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the second level of the field F_ex in a field of Hahn series. Theorem 9.71.8, part 4, for one setting: F/E is immediate, for E = k(x, t₁).'
+    - name: Singularity.T5ExchangeFailureHahn.secondLevelImmediate_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the second level of the field F_ex in a field of Hahn series. The named statement SecondLevelImmediate (Theorem 9.71.8, part 4) holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_of_closureFormFails
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the second level of the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and one named statement: ClosureFormFails (Theorem 9.71.9, part 4). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_of_threeClosureParts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the second level of the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and three named statements: FirstGeneratorInPowerField (Theorem 9.71.9, part 7), CriterionPartThree (Theorem 9.11.3, part 3) and FirstGeneratorTranscendental (Theorem 9.71.9, part 4, first claim). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5ExchangeFailureHahn.finrank_henselization_adjoin_eq
       kind: theorem
       status: proved
