@@ -32,7 +32,7 @@ The field `N` has characteristic `p` and an additive valuation `v : AddValuation
 * `IsBaseChain`, `exists_isBaseChain`, `finrank_baseStep` (Corollary 11.43.4, part 4): each finite purely inseparable extension is reached by a chain of base steps of degree `p`.
 * `IsSplit.mulRight`, `IsWellSplit.val_le_right`, `IsWellSplit.isBalanced_mulRight` (Proposition 11.43.7): `v z_b ≤ r`, and a balancing factor `y = c ^ p` gives the balanced pair `(z₀, y z_b)` with `(0, 2r - 2 v z_b)`.
 * `IsBalanced.isDist_pow_mul`, `IsBalanced.isBalanced_pow_mul_iff` (Exercise 6 of Section 11.43).
-* `IsBalanced.val_add`, `val_root_eq` (Exercise 3 of Section 11.43): `v (z_b + b'') = v z_b`, and the value of the new root is `v z_b / p`.
+* `val_add_of_le_of_lt`, `val_root_of_le_of_lt` (Exercise 3 of Section 11.43): `v (z_b + b'') = v z_b`, and the value of the new root is `v z_b / p`.
 
 ## What is not proved
 

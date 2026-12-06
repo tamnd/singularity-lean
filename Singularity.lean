@@ -342,6 +342,7 @@ import Singularity.Valuation.T7LeadingLine
 import Singularity.Valuation.T7NewtonHeight
 import Singularity.Valuation.T7ToricStep
 import Singularity.Valuation.T7PairCriterion
+import Singularity.Valuation.T7SplitFields
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof
