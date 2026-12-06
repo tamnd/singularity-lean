@@ -16,13 +16,19 @@ This file is part of the Lean work on Target T5 (milestone S13, issue #678). It 
 
 ## The construction
 
-We take `m = 2`, `γ = (1, √2)`, `z = x₁` and so `ζ = 1`, as in the example after Setting 9.71.6. The big field is `𝕄 = HahnSeries ℝ k` with the valuation `ν = orderTop`. The handbook uses `k((t^{ℚΓ}))`. Both fields are algebraically closed and maximally complete, and `k((t^{ℚΓ}))` embeds into `HahnSeries ℝ k`, so the algebraic closures, the henselizations and the closures `cl` that the handbook computes are the same in both fields (the text after Setting 9.71.6).
+We take `m = 2`, `γ = (1, √2)`, `z = x₁` and so `ζ = 1`. The big field is `𝕄 = HahnSeries ℝ k` with the valuation `ν = orderTop`. The handbook uses `k((t^{ℚΓ}))`, which is a subfield of `𝕄` with the same valuation. The field `Ω` below is the algebraic closure of `F` inside `𝕄`. The named statements are stated for this field.
 
-* `FexSetting p k` records the choices (b) to (h) of Setting 9.71.6: the degree `q₁ = p^r ≥ 16`, the exponents `εⱼ` of (d), the exponents `θₙ` of (f), the tower `sₙ` of roots of `Aₙ(X) = sₙ₋₁ - cₙ` of (e), and the pseudo-limit `t₂` of the sequence `aₙ` of (g) and (h). The pseudo-limit condition is `ν(t₂ - aₙ) = ν(aₙ₊₁ - aₙ)` for each `n`. This is the form that Theorem 9.71.8, part 2, gives for each pseudo-limit.
+* `FexData p k` records the choices (b) to (g) of Setting 9.71.6: the degree `q₁ = p^r ≥ 16`, the exponents `εⱼ` of (d), the exponents `θₙ` of (f), and the tower `sₙ` of roots of `Aₙ(X) = sₙ₋₁ - cₙ` of (e).
+* `FexSetting p k` adds the pseudo-limit `t₂` of the sequence `aₙ` of (g) and (h). The pseudo-limit condition is `ν(t₂ - aₙ) = ν(aₙ₊₁ - aₙ)` for each `n`. This is the form that Theorem 9.71.8, part 2, gives for each pseudo-limit.
 * For a setting `S`, the element `t₁ = g₀ = ∑ⱼ t^{εⱼ}` is `S.t₁`. The field `F = k(x₁, x₂, t₁, t₂)` is the intermediate field `S.F` of `𝕄/k`. The field `Ω` is the relative algebraic closure `S.Om` of `F` in `𝕄`. The valuation rings `S.V` of `F` and `S.W` of `Ω` are the restrictions of `ν`.
 
 ## Main results
 
+* `FexData.nonempty`: the choices (b) to (g) exist, with `q₁ = p⁴`. The exponents exist because `Γ = ℤ + ℤ√2` is dense in `ℝ`, and the roots exist because `𝕄` is algebraically closed.
+* `FexData.orderTop_s`: Step 1 of the proof of Theorem 9.71.8. Each root has `ν(sₙ) = σₙ = εₙ/Qₙ`, because `ν(sₙ - gₙ) ≥ 1/Qₙ` (`FexData.le_orderTop_s_sub_gs`). The Frobenius step `gₙ₋₁ - cₙ = gₙ^{qₙ}` is used only up to an error of order `≥ 1/Qₙ₋₁`, which we get from finite truncations (`FexData.le_orderTop_frob`).
+* `FexData.strictMono_rho`: Theorem 9.71.8, part 2, first half. The orders `ρₙ = ν(aₙ₊₁ - aₙ) = θ₁ + ⋯ + θₙ + σₙ₊₁` increase strictly.
+* `pseudoLimit`, `orderTop_pseudoLimit_sub`: a sequence of Hahn series whose orders `ν(aₙ₊₁ - aₙ)` increase strictly has a pseudo-limit `t` with `ν(t - aₙ) = ν(aₙ₊₁ - aₙ)`.
+* `FexData.nonempty_fexSetting`: Setting 9.71.6 can be filled in, if `𝕄` is algebraically closed.
 * `FexSetting.comap_W`, `FexSetting.algebraMap_mem_V`, `FexSetting.ringKrullDim_V`: `W ∩ F = V`, `k ⊆ V`, and `V` has rank one.
 * `FexSetting.isValueIndependent`: the values `1` and `√2` of `x₁` and `x₂` are linearly independent over `ℚ`.
 * `FexSetting.adjoin_eq_top`: `F = k(x, t₁, t₂)`.
@@ -30,11 +36,11 @@ We take `m = 2`, `γ = (1, √2)`, `z = x₁` and so `ζ = 1`, as in the example
 * `FexSetting.transcendental_u₂` and `FexSetting.hasFiniteDistance_u₂`: if `t₂ ∉ cl(t₁)` (Theorem 9.71.8, part 3), then `t₂` is transcendental over `E = k(x, t₁)` and its distance from `E` is finite.
 * `FexSetting.isInClosure`: if there are `bₙ` algebraic over `U = k(x, t₂)` with `ν(t₁ - bₙ) = n + θₙ + σₙ₊₁` (Theorem 9.71.8, part 6), then `F ⊆ cl(t₂)`.
 * `FexSetting.isExchangeFailureField`: the field of a setting has the properties `IsExchangeFailureField`, from the named statements below.
-* `exchangeFailureFieldExists_of`: `ExchangeFailureFieldExists p` follows from `HahnAlgClosed` ([Kap42]) and from the named statements below. The choices of Setting 9.71.6 are made in Lean (`FexData.nonempty`), and the pseudo-limit `t₂` is built in Lean (`pseudoLimit`).
+* `exchangeFailureFieldExists_of`: for a prime `p`, `ExchangeFailureFieldExists p` follows from `HahnAlgClosed` ([Kap42]) and from the six named statements below. We take `k` to be an algebraic closure of `𝔽_p`.
 
 ## The named statements
 
-Each is a definition of a proposition, not an axiom. Each quantifies over all settings, as Theorem 9.71.8 holds for all choices of Setting 9.71.6.
+Each is a definition of a proposition, not an axiom. Each quantifies over all settings, as Theorem 9.71.8 holds for all choices of Setting 9.71.6. None of them is one of the refuted statements `SecondLevelExchange`, `AlgebraicTypeTermination` or `AlgebraicTypeTerminationCellFour`.
 
 * `FirstLevelImmediate p`: Lemma 9.5.47, part 2, for `g₀`. The element `t₁` is transcendental over `K₀`, and `K₀(t₁)/K₀` is immediate.
 * `NoAlgebraicPointNear p`: Theorem 9.71.8, part 3. `t₂ ∉ cl(t₁)`.
@@ -244,12 +250,12 @@ theorem limCoeff_eq (a : ℕ → HahnSeries ℝ k) (h : Monotone fun n => (a (n 
     {n : ℕ} {e : ℝ} (he : (e : WithTop ℝ) < (a (n + 1) - a n).orderTop) :
     limCoeff a e = (a n).coeff e := by
   have hex : ∃ n, (e : WithTop ℝ) < (a (n + 1) - a n).orderTop := ⟨n, he⟩
-  rw [limCoeff, dif_pos hex]
+  rw [limCoeff, dite_eq_left hex]
   exact (coeff_eq_of_lt_rho a h (Nat.find_min' hex he) (Nat.find_spec hex)).symm
 
 theorem limCoeff_eq_zero (a : ℕ → HahnSeries ℝ k) {e : ℝ}
     (he : ¬ ∃ n, (e : WithTop ℝ) < (a (n + 1) - a n).orderTop) : limCoeff a e = 0 := by
-  rw [limCoeff, dif_neg he]
+  rw [limCoeff, dite_eq_right he]
 
 /-- **The pseudo-limit** of a sequence `(aₙ)` whose orders `ρₙ = ν(aₙ₊₁ - aₙ)` increase. Below `ρₙ` it agrees with `aₙ`. Its support is well-founded, because a decreasing sequence in it lies below some `ρₙ`, and so in the support of `aₙ`. -/
 noncomputable def pseudoLimit (a : ℕ → HahnSeries ℝ k)
