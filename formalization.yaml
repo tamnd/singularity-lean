@@ -42169,6 +42169,51 @@ status:
       target: G11
       status: proved
       note: 'Target G11 (arcs) of the general target tree, in its present form: the statement G11.3(a) for hypersurfaces z^p = f (issue #1255). It is proved as Singularity.General.G11Arcs.g11 with the axioms propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G10
+      kind: statement
+      target: G10
+      status: open
+      note: 'Target G10 (invariants) of the general target tree, note 20, Section 11. For each prime p and each n, each reduced hypersurface in a regular variety of dimension at most n over a perfect field of characteristic p has a resolving invariant (InvariantResolutionInDim p n). This is a definition of a proposition, not an axiom. It is open. The statement does not encode that the invariant depends only on the germ and the history.'
+    - name: Singularity.General.G10Invariants.CossartIBInDim
+      kind: statement
+      target: G10.1
+      status: open
+      note: 'Sub-target G10.1 of the general target tree, note 03, target G-I1. Cossart''s problem IB_n: permissible blowups with centers where the log-Jacobian ideal is not principal monomial make the log-Jacobian ideal of the pullback of f principal monomial at each point. This is a definition of a proposition, not an axiom. It is known for n <= 3 and open for each n >= 4.'
+    - name: Singularity.General.G10Invariants.ContainmentInDim
+      kind: statement
+      target: G10.3
+      status: open
+      note: 'Sub-target G10.3 of the general target tree, note 03, Proposition 14.1. For one blowup along a permissible center C, the log-Jacobian ideal of the pullback of f contains the product of the pullbacks of I_C and of the log-Jacobian ideal of f. This is a definition of a proposition, not an axiom. It is a conjecture with a proof sketch.'
+    - name: Singularity.General.G10Invariants.MonomialCaseInDim
+      kind: statement
+      target: G10.5
+      status: open
+      note: 'Sub-target G10.5 of the general target tree, note 03, target G-I3. The monomial case: IB_n under the hypothesis that the log-Jacobian ideal contains a monomial in the boundary at each point. This is a definition of a proposition, not an axiom. It is known for n <= 3 and open for each n >= 4.'
+    - name: Singularity.General.G10Invariants.monomialCaseInDim_of_cossartIBInDim
+      kind: theorem
+      target: G10.5
+      status: proved
+      note: 'Sub-target G10.5 of the general target tree. IB_n gives the monomial case in dimension n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G10Invariants.DegreePCoverResolutionInDim
+      kind: statement
+      target: G10.9
+      status: open
+      note: 'Sub-target G10.9 of the general target tree, note 03, target G-I8. Over a regular variety Y of dimension at most n over a perfect field, the reduced cover t^p + h^(p-1) t + f = 0 in Y x A^1 has a resolution. This is a definition of a proposition, not an axiom. It is known for n <= 3 and open for each n >= 4. The equivariant form for h /= 0 is not stated.'
+    - name: Singularity.General.G10Invariants.PIResolutionInDim
+      kind: statement
+      target: G10.9
+      status: open
+      note: 'Sub-target G10.9 of the general target tree. PIRes_n, the case h = 0 of DegreePCoverResolutionInDim. This is a definition of a proposition, not an axiom. It is known for n <= 3 and open for each n >= 4.'
+    - name: Singularity.General.G10Invariants.pIResolutionInDim_of_degreePCoverResolutionInDim
+      kind: theorem
+      target: G10.9
+      status: proved
+      note: 'Sub-target G10.9 of the general target tree. The resolution of the degree p covers gives PIRes_n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G10Invariants.isBoundaryBlowupSequence_of_isBlowupSequence
+      kind: theorem
+      target: G10
+      status: proved
+      note: 'Target G10 of the general target tree. A sequence of blowups in the sense of Singularity.IsBlowupSequence is a sequence of blowups with a boundary that starts from the empty boundary. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.classOEmpty_of_termination
       kind: theorem
       status: proved
