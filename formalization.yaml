@@ -34540,12 +34540,12 @@ status:
       note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. The statement (SEP) of Definition 9.24.17, part 5: if lambda1 < infinity and t2 has the transcendental type over N1, then each finite separable immediate extension L of N2 is h(k(x, t1'', t2'')) with t1'', t2'' in L. This is a definition of a proposition, not an axiom. It is open.'
     - name: Singularity.T5TermSepHR.SeparableChangeOfBase
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Proposition 9.24.31: each finite immediate extension L of N2 is finite and separable over h(k(x, s1, s2)) for some s1, s2 in L. The proof in the handbook uses a p-basis. This is a definition of a proposition, not an axiom. It is not proved in Lean.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Proposition 9.24.31: each finite immediate extension L of N2 is finite and separable over h(k(x, s1, s2)) for some s1, s2 in L. The proof in the handbook uses a p-basis. This is a definition of a proposition, not an axiom. Proved as T5SepOpen.separableChangeOfBase_holds.'
     - name: Singularity.T5TermSepHR.NotBothDistancesInfinite
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Lemma 9.51.4, part 3, in the form with no tau: for new data (x, s1, s2) of a field K over which F is algebraic, at most one of the two distances is infinite. The proof uses tau, Lemma 9.8.2 and Proposition 9.8.6. This is a definition of a proposition, not an axiom. It is not proved in Lean.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), boxes A4 and H8, Volume 9, Theorem 9.51.5 and Section 9.51 of the handbook. Lemma 9.51.4, part 3, in the form with no tau: for new data (x, s1, s2) of a field K over which F is algebraic, at most one of the two distances is infinite. The proof uses tau, Lemma 9.8.2 and Proposition 9.8.6. This is a definition of a proposition, not an axiom. Proved as T5SepOpen.notBothDistancesInfinite_holds.'
     - name: Singularity.T5TermSepHR.isImmediateSecondLevel_fieldIn
       kind: theorem
       status: proved
@@ -42799,12 +42799,12 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. T5-HR in the cell lambda1 = lambda2 = infinity (Theorem 9.99.13, part 2), as a statement. It is proved from ImmediateInClosureOfDenseBase and HenselianRationalOfClosure by henselianRationalBothInfinite_of_closure.'
     - name: Singularity.T5SepNG.ImmediateInClosureOfDenseBase
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Theorem 9.99.13, part 1, in the form with k(x) dense in F: each element of a finite immediate extension L of N2 has infinite distance from k(x). The proof uses the completion of k(x) and Lemma 9.99.11 (or Theorem 6.23.8, so [Kuh10]). This is a definition of a proposition, not an axiom. It is not proved in Lean (formalization-open).'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Theorem 9.99.13, part 1, in the form with k(x) dense in F: each element of a finite immediate extension L of N2 has infinite distance from k(x). The proof uses the completion of k(x) and Lemma 9.99.11 (or Theorem 6.23.8, so [Kuh10]). This is a definition of a proposition, not an axiom. Proved as T5SepOpen.immediateInClosureOfDenseBase_holds.'
     - name: Singularity.T5SepNG.HenselianRationalOfClosure
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.50 of the handbook. Theorem 9.50.16, part 2: if each element of L has infinite distance from C = h(k(x)), then L is h(k(x, T1, T2)). The proof uses [ER2, Theorem 2.3]. This is a definition of a proposition, not an axiom. It is not proved in Lean (formalization-open).'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.50 of the handbook. Theorem 9.50.16, part 2: if each element of L has infinite distance from C = h(k(x)), then L is h(k(x, T1, T2)). The proof uses [ER2, Theorem 2.3]. This is a definition of a proposition, not an axiom. Proved as T5SepOpen.henselianRationalOfClosure_holds.'
     - name: Singularity.T5SepNG.HenselianRationalTargetT5
       kind: definition
       status: proved
@@ -42873,6 +42873,74 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), (SEP), (SEP-NG) at tau = 2, (SEP-NG) at tau = 1 and the six formalization-open named statements. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.ClosureCoordinateIn
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Theorem 9.51.2, part 2, at an element u of Omega with the closure form of condition (C) and u not in cl(k(x)): each finite immediate extension L of N2 is in the closure of k(x, v) for some v in L. It gives ClosureCoordinate and ConditionCHenselianRational. The proof in the handbook uses the completion of L, Section 9.10 and Theorem 4.1.2, which are not in Mathlib or in this project. This is a definition of a proposition, not an axiom. It is not proved in Lean (formalization-open).'
+    - name: Singularity.T5SepOpen.isGeneratingGoodPair_of_not_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Lemma 9.99.2, cell 1: if lambda1 is infinite, then (t2, t1) is a good pair that generates F. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.isGeneratingGoodPair_of_hasTranscendentalApproximationType
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Lemma 9.99.2, cell 2: if the type of t2 over k(x, t1) is transcendental, then (t1, t2) is a good pair that generates F. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.isHenselianGoodPair_of_isGeneratingGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Lemma 9.99.2: a good pair that generates F gives a henselian good pair of N2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.isCellFour_of_isNGBase
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Lemma 9.99.3, part 1: an NG base lies in cell 4, with lambda1 finite, the type of t2 over k(x, t1) algebraic, and no good pair that generates F. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.hasFiniteAlgebraicDistance_of_mem_immediate
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Proposition 9.8.6 in each immediate extension M of k(x) that contains h(k(x)), with free values of x. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.exists_pBasis_of_immediate
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Lemmas 3.55.4 and 3.55.5 for a finite immediate extension L of N2: L is h(k(S)) for a finite set S, and S is separable over each field that contains k(x, s1, s2), for some s1, s2 in L. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.notBothDistancesInfinite_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Lemma 9.51.4, part 3: the named statement NotBothDistancesInfinite holds. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.separableChangeOfBase_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Proposition 9.24.31: the named statement SeparableChangeOfBase holds. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.henselianRationalOfClosure_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Theorem 9.50.16, part 2: the named statement HenselianRationalOfClosure holds. The proof uses a p-basis and the Krasner lemma instead of [ER2, Theorem 2.3]. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.immediateInClosureOfDenseBase_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Theorem 9.99.13, part 1: the named statement ImmediateInClosureOfDenseBase holds. The proof uses Proposition 9.8.6 and Lemma 9.8.2 instead of the completion of k(x). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.closureCoordinate_of_in
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. ClosureCoordinateIn gives ClosureCoordinate (Theorem 9.51.2, part 2). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.conditionCHenselianRational_of_in
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. ClosureCoordinateIn gives ConditionCHenselianRational (Theorem 9.51.2, case (iii)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.henselianRationalBothInfinite_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Theorem 9.99.13, part 2, with no hypothesis: T5-HR holds in the cell lambda1 = lambda2 = infinity, for every m. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.targetT5HR_of_sep_of_in
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Corollary 9.99.15: (SEP), (SEP-NG) at tau = 2 and at tau = 1, and ClosureCoordinateIn give T5-HR. This is not a proof of T5-HR: the four hypotheses are not proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.henselianRationalTargetT5_iff_sep_of_in
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Corollary 9.99.15, (a) and (b): relative to ClosureCoordinateIn, T5-HR is equivalent to (SEP), (SEP-NG) at tau = 2 and (SEP-NG) at tau = 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepOpen.targetT5_of_sep_of_in
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), ClosureCoordinateIn, (SEP), (SEP-NG) at tau = 2 and (SEP-NG) at tau = 1. This is not a proof of Target T5: the hypotheses are not proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.ChartZariskiMain.finite_quotient
       kind: theorem
       status: proved
