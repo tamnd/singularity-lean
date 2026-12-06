@@ -34,8 +34,8 @@ together with the data of T5-R and `λ₁ < ∞` (Theorem 9.71.8, part 4). The s
 
 ## What is not proved
 
-* The construction of `F_ex` and the proofs of (F1) to (F4) (Theorems 9.71.8 to 9.71.10). They are in the hypothesis `ExchangeFailureFieldExists`. So the refutations of this file are conditional on it. They are not unconditional proofs that (TERM) is false.
-* Theorem 9.4.10, part A4 (`HenselizationRelAlgClosed`), and Theorem 9.8.4 (`Singularity.T5HenselDescent.TwoAgainstOne`). These are results of the literature.
+* The construction of `F_ex` and the proofs of (F1) to (F4) (Theorems 9.71.8 to 9.71.10) are not in this file. They are in the hypothesis `ExchangeFailureFieldExists`. This statement is proved in `Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds`.
+* Theorem 9.4.10, part A4 (`HenselizationRelAlgClosed`), and Theorem 9.8.4 (`Singularity.T5HenselDescent.TwoAgainstOne`). These are results of the literature. Theorem 9.8.4 is proved in `Singularity.T5TwoAgainstOne` (`twoAgainstOne_holds`). Theorem 9.4.10, part A4, is not in Lean. `Singularity.T5Unconditional` states the results of this file with `HenselizationRelAlgClosed` as the only named hypothesis.
 * The step from the degree statement `[A(E) : N(E)] = ∞` to (F3). It uses `h(E(a)) = N(E)(a)` for `a` algebraic over `E`.
 
 ## References

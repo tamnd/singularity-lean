@@ -38,7 +38,7 @@ The statement `Singularity.T5HenselDescent.IsDiscontinuous` depends on the prese
 
 ## What is not proved
 
-* Theorem 9.8.4 (`TwoAgainstOne`) is open in Lean. The results on (O) use it as a hypothesis. The negative answer to Question 9.11.21 (`FullPDegreeTauOneEmpty`) is `Singularity.T5TauOnePDegree.fullPDegreeTauOneEmpty_holds`.
+* The results on (O) take Theorem 9.8.4 (`TwoAgainstOne`) as a hypothesis. It is proved in `Singularity.T5TwoAgainstOne` (`twoAgainstOne_holds`), which states these results with no such hypothesis. The negative answer to Question 9.11.21 (`FullPDegreeTauOneEmpty`) is `Singularity.T5TauOnePDegree.fullPDegreeTauOneEmpty_holds`.
 
 ## References
 

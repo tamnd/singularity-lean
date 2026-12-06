@@ -22,7 +22,7 @@ Let `k` be an algebraically closed field of characteristic `p > 0`, let `(x, t�
 
 ## The proof of Corollary 9.60.7
 
-1. **Two against one** (`TwoAgainstOne`, Theorem 9.8.4, a case of [Te, Theorem 3.2.1]). If `s₁` and `s₂` lie in `cl(u)`, then `s₁ ∈ cl(s₂)` or `s₂ ∈ cl(s₁)`. This is the only input from the literature, and the file states it as a named proposition.
+1. **Two against one** (`TwoAgainstOne`, Theorem 9.8.4, a case of [Te, Theorem 3.2.1]). If `s₁` and `s₂` lie in `cl(u)`, then `s₁ ∈ cl(s₂)` or `s₂ ∈ cl(s₁)`. This is the only input from the literature, and the file states it as a named proposition. It is proved in `Singularity.T5TwoAgainstOne` (`twoAgainstOne_holds`).
 2. **Two generators** (`hasTauOne_of_isInClosure`, Lemma 9.8.5). If `F ⊆ cl(a)` for some `a ∈ Ω`, then `τ(F) = 1`. Theorem 9.8.4 gives `t₁ ∈ cl(t₂)` or `t₂ ∈ cl(t₁)`, and Lemma 9.11.8 (`Singularity.T5ClassO.isInClosure_of_not_hasFiniteAlgebraicDistance`) gives `F ⊆ cl(t₂)` or `F ⊆ cl(t₁)`.
 3. **Finite cross distances** (`hasFiniteAlgebraicDistance_of_not_hasTauOne`, Lemma 9.60.2). If `τ(F) = 2` and `F ⊆ h(K₀(a)(b))`, then the distance of `b` from `K₀(a)^ac` is finite. If not, Lemma 9.11.8 gives `F ⊆ cl(a)`, and Lemma 9.8.5 gives `τ(F) = 1`.
 4. **Step 1 of Theorem 9.60.4** (`exists_isExchangePair`). Let `N₂ = h(K₀(t₁', t₂'))` and let `t₂'` be good over `h(K₀(t₁'))`. Put `A = K₀(t₂')`. Lemma 9.60.2 gives `y ≠ 0` with `w(y) ≤ w(t₁' - a)` for each `a` algebraic over `A`. By the density of `F` in `N₂` there is `s₁ ∈ F` with `w(ι s₁ - t₁') < w(y)`. Lemma 9.4.4 (`Singularity.T5PerturbSeparable.relativePerturbation_holds`) gives `h_A(A(ι s₁)) = h_A(A(t₁'))`, so `F ⊆ h(K₀(s₁, t₂'))`. Lemma 9.60.2 again gives the finite distance of `t₂'` from `K₀(s₁)^ac`. Lemma 9.4.3 gives a valued `A`-isomorphism `A(t₁') ≃ A(ι s₁)` with `t₁' ↦ ι s₁`. It maps `K₀(t₁')` onto `K₀(s₁)` and keeps the values `w(t₂' - c)`, so `t₂'` is good over `K₀(s₁)` (`isGoodOver_insert_of_perturbation`). So `(s₁, t₂')` is an exchange pair of case (a).
@@ -53,7 +53,7 @@ The handbook splits (O1-bi) by the continuity of the derivations `∂₁ = d/dt�
 
 ## What is not proved
 
-* `TwoAgainstOne` (Theorem 9.8.4) is not proved. It needs the closures `cl(S)` in a complete algebraically closed field and the isometric transport of Lemma 9.8.3, which are not in Lean.
+* `TwoAgainstOne` (Theorem 9.8.4) is a hypothesis of some results of this file. It is proved in `Singularity.T5TwoAgainstOne` (`twoAgainstOne_holds`), and `Singularity.T5Unconditional` states the results of this file with no such hypothesis.
 * (TERM) on cell 4 with `τ = 2` (`AlgebraicTypeTerminationTauTwo`) is open. So "(O2) is empty" (`Singularity.T5ClassO.ClassOTwoEmpty`) stays open.
 * The restricted skeleton (`RestrictedHenselianSkeleton`) is open.
 * (N2-disc) and (N2-cont) are open. Lemma 9.62.3 and the `p`-degree of a completion (Lemma 9.62.1) are not in Lean, so Theorem 9.62.12, parts 2 to 4, are not proved.
@@ -176,7 +176,7 @@ section Statement
 
 /-- **Two against one** (Volume 9, Theorem 9.8.4 of the handbook, a case of [Te, Theorem 3.2.1]). Let `s₁, s₂ ∈ cl(u)`. Then `s₁ ∈ cl(s₂)` or `s₂ ∈ cl(s₁)`. Here `s ∈ cl(u)` means that the distance of `s` from `K₀(u)^ac` is infinite, with `K₀(u) = k(X, u)`. The handbook proves the theorem in a big field. By Lemma 9.8.2, part 2, of the handbook, the closures of elements of `Ω` do not depend on the big field, so the statement in `Ω` is a case of the theorem.
 
-This is a definition of a proposition, not an axiom. It is a result of the literature, and its proof needs the isometric transport of Lemma 9.8.3, which is not in Lean. -/
+This is a definition of a proposition, not an axiom. It is a result of the literature. It is proved in `Singularity.T5TwoAgainstOne.twoAgainstOne_holds`. -/
 def TwoAgainstOne (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]

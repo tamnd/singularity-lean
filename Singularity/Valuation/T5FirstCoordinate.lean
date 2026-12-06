@@ -41,7 +41,7 @@ Let `k` be an algebraically closed field of characteristic `p > 0`, let `(x, t�
 ## What is not proved
 
 * Proposition 9.59.13, part 1, with Mac Lane's criterion and Corollary 9.59.5, part 1 (`SeparableOverFirstLevelOfGenerator`), is a hypothesis.
-* Lemma 9.59.2, part 2, and Corollary 9.59.5, part 1 (`Singularity.T5FirstLevel.DenseImmediateRoot` and `Singularity.T5FirstLevel.CompletionRootClosed`), and Theorem 9.8.4 (`Singularity.T5HenselDescent.TwoAgainstOne`) are hypotheses.
+* Lemma 9.59.2, part 2, and Corollary 9.59.5, part 1 (`Singularity.T5FirstLevel.DenseImmediateRoot` and `Singularity.T5FirstLevel.CompletionRootClosed`), and Theorem 9.8.4 (`Singularity.T5HenselDescent.TwoAgainstOne`) are hypotheses. Theorem 9.8.4 is proved in `Singularity.T5TwoAgainstOne` (`twoAgainstOne_holds`), and `Singularity.T5Unconditional` states the results of this file without it.
 * Corollary 9.10.10, part 1, is not in Lean. So Theorem 9.81.3 takes (NL') as a hypothesis, and the theorems on Setting NB use the failure of (C) in the form of Lean (`Singularity.T4ClosureForm.IsCompleteOverFirstLevelIn`, with `t ∈ Ω`).
 * Lemma 9.81.2, part 1, Example 9.81.4, Theorem 9.81.6, parts 2 to 4, Theorem 9.81.7, parts 3 and 4, Proposition 9.81.8, Corollaries 9.81.9 to 9.81.12, and Theorem 9.81.13, parts 4 to 6, are not in this file. They use `p`-bases, completions, the towers of Theorem 9.59.22 or Theorem 9.4.10.
 

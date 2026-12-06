@@ -52,7 +52,7 @@ Each is a definition of a proposition, not an axiom. Each quantifies over all se
 ## What is not proved
 
 * The named statements above. They carry the deep part of Theorems 9.71.8 and 9.71.9: the Krasner lemma of Step 4, the reverse approximation of Step 8, the degrees of the tower in `F^h`, and the failure of (C).
-* `HahnAlgClosed` ([Kap42]) is a hypothesis of the final theorem, as in `Singularity.T5CoefficientCriterion`.
+* `HahnAlgClosed` ([Kap42]) is a hypothesis of the final theorem, as in `Singularity.T5CoefficientCriterion`. It is proved in `Singularity.T5HahnAlgClosed.hahnAlgClosed`.
 
 ## References
 

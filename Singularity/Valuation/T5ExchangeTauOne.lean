@@ -39,7 +39,7 @@ Let `k` be an algebraically closed field of characteristic `p > 0`, let `(x, t�
 
 ## What is not proved
 
-* Theorem 9.8.4 (`Singularity.T5HenselDescent.TwoAgainstOne`) is a hypothesis. It is a case of [Te, Theorem 3.2.1].
+* Theorem 9.8.4 (`Singularity.T5HenselDescent.TwoAgainstOne`) is a hypothesis. It is a case of [Te, Theorem 3.2.1]. It is proved in `Singularity.T5TwoAgainstOne` (`twoAgainstOne_holds`), and `Singularity.T5Unconditional` states the results of this file with no such hypothesis.
 * The isometric isomorphism `ψ̂ : cl(y) → cl(w)` of Proposition 9.66.13, parts 3 and 4, and the map `φ = ψ̂⁻¹`, are not in Lean. They come from Lemma 9.8.3, part 2, which needs closures in a complete algebraically closed field. The field `Ω` of this file need not be complete, so the file does not state them, also not as named propositions.
 * The statements on M(`K₀(t₁', t₂')`) (Step A in Setting G, Corollary 9.66.9, part 2) and on configuration (R) (Theorem 9.66.8, Corollary 9.66.9, part (2b), and Corollary 9.66.11, part 2) are not in this file. Setting G of Section 9.60 is not in Lean, so the file states the results for the data of T5-R.
 * The claim on kind (K2) in Proposition 9.66.7, part 4, uses Proposition 9.60.13, which is not in Lean.

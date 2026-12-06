@@ -33,7 +33,7 @@ This is Step 6 of the proof of Theorem 9.71.8. Let `Γ = ℤ + ℤ√2`, and let
 
 * Target T5 is not proved. No box of issue #678 is closed by this file alone.
 * The named statement `ClosureFormFails` (Theorem 9.71.9, part 4) is not proved in this file. `Singularity.T5ExchangeFailureHahn.closureFormFails_of` reduces it to `FirstGeneratorInPowerField`, `CriterionPartThree` and `FirstGeneratorTranscendental`, and these three are not proved.
-* `HahnAlgClosed` ([Kap42]) stays a hypothesis of `exchangeFailureFieldExists_of_closureFormFails` and `exchangeFailureFieldExists_of_threeClosureParts`.
+* `HahnAlgClosed` ([Kap42]) stays a hypothesis of `exchangeFailureFieldExists_of_closureFormFails` and `exchangeFailureFieldExists_of_threeClosureParts`. It is proved in `Singularity.T5HahnAlgClosed.hahnAlgClosed`.
 
 ## References
 
