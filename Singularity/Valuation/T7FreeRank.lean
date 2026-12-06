@@ -37,7 +37,7 @@ variable (Γ : Type*) [AddCommGroup Γ]
 noncomputable def freeRank : ℕ :=
   finrank ℤ (Dual ℤ Γ)
 
-/-- **Definition 11.51.1, the number `ρ(Γ)`** (Volume 9 of the handbook). This is `dim_{𝔽_p} Γ/pΓ`. In Lean the quotient `Γ/pΓ` is the tensor product `𝔽_p ⊗ Γ` (`tmul_eq_zero_iff`). -/
+/-- **Definition 11.51.1, the number `ρ(Γ)`** (Volume 9 of the handbook). This is `dim_{𝔽_p} Γ/pΓ`. In Lean the quotient `Γ/pΓ` is the tensor product `𝔽_p ⊗ Γ` (`one_tmul_eq_zero_iff`). -/
 noncomputable def pRank (p : ℕ) : ℕ :=
   finrank (ZMod p) (ZMod p ⊗[ℤ] Γ)
 
@@ -416,6 +416,208 @@ theorem freeRank_le_pRank [Module.IsTorsionFree ℤ Γ] (hΓ : Module.rank ℤ �
   omega
 
 end PRank
+
+section Divisible
+
+variable {Γ : Type*} [AddCommGroup Γ]
+
+theorem pow_dvd_of_divisible {n : ℕ} (hΓ : IsDivisibleBy Γ n) (φ : Dual ℤ Γ) (k : ℕ) (x : Γ) :
+    (n : ℤ) ^ k ∣ φ x := by
+  induction k generalizing x with
+  | zero => exact one_dvd _
+  | succ k ih =>
+    obtain ⟨y, rfl⟩ := hΓ x
+    rw [map_smul, smul_eq_mul, pow_succ']
+    exact mul_dvd_mul_left _ (ih y)
+
+/-- A homomorphism `Γ → ℤ` on an `n`-divisible group, `n ≥ 2`, is zero, because each value is divisible by each power of `n`. -/
+theorem dual_eq_zero_of_divisible {n : ℕ} (hn : 2 ≤ n) (hΓ : IsDivisibleBy Γ n) (φ : Dual ℤ Γ) :
+    φ = 0 := by
+  refine LinearMap.ext fun x => ?_
+  refine Int.eq_zero_of_dvd_of_natAbs_lt_natAbs (pow_dvd_of_divisible hΓ φ (φ x).natAbs x) ?_
+  rw [Int.natAbs_pow, Int.natAbs_natCast]
+  exact Nat.lt_pow_self (by omega)
+
+theorem subsingleton_dual_of_divisible {n : ℕ} (hn : 2 ≤ n) (hΓ : IsDivisibleBy Γ n) :
+    Subsingleton (Dual ℤ Γ) :=
+  ⟨fun φ ψ => by rw [dual_eq_zero_of_divisible hn hΓ φ, dual_eq_zero_of_divisible hn hΓ ψ]⟩
+
+/-- **Lemma 11.51.2, part 4, for `h`** (Volume 9 of the handbook). If `Γ = nΓ` with `n ≥ 2`, then `h(Γ) = 0`. -/
+theorem freeRank_eq_zero_of_divisible {n : ℕ} (hn : 2 ≤ n) (hΓ : IsDivisibleBy Γ n) :
+    freeRank Γ = 0 := by
+  have := subsingleton_dual_of_divisible hn hΓ
+  exact Module.finrank_zero_of_subsingleton
+
+theorem subsingleton_tensor_of_divisible {p : ℕ} (hΓ : IsDivisibleBy Γ p) :
+    Subsingleton (ZMod p ⊗[ℤ] Γ) := by
+  refine subsingleton_of_forall_eq 0 fun t => ?_
+  induction t using TensorProduct.inductionOn with
+  | tmul z x =>
+    obtain ⟨y, rfl⟩ := hΓ x
+    rw [← smul_tmul, zsmul_eq_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul, zero_tmul]
+  | add a b ha hb => rw [ha, hb, add_zero]
+
+/-- **Lemma 11.51.2, part 4, for `ρ`** (Volume 9 of the handbook). If `Γ = pΓ`, then `ρ(Γ) = 0`. -/
+theorem pRank_eq_zero_of_divisible {p : ℕ} [Fact p.Prime] (hΓ : IsDivisibleBy Γ p) : pRank Γ p = 0 := by
+  have := subsingleton_tensor_of_divisible hΓ
+  exact Module.finrank_zero_of_subsingleton
+
+/-- If `Γ/pΓ` is finite, then `ρ(Γ) = 0` if and only if `Γ = pΓ`. -/
+theorem pRank_eq_zero_iff {p : ℕ} [Fact p.Prime] [Module.Finite (ZMod p) (ZMod p ⊗[ℤ] Γ)] :
+    pRank Γ p = 0 ↔ IsDivisibleBy Γ p := by
+  refine ⟨fun h x => ?_, pRank_eq_zero_of_divisible⟩
+  have := Module.finrank_zero_iff.mp h
+  exact (one_tmul_eq_zero_iff x).mp (Subsingleton.elim _ _)
+
+theorem divisible_pi {ι : Type*} {G : ι → Type*} [∀ i, AddCommGroup (G i)] {n : ℕ}
+    (h : ∀ i, IsDivisibleBy (G i) n) : IsDivisibleBy (∀ i, G i) n := fun x =>
+  ⟨fun i => (h i (x i)).choose, funext fun i => (h i (x i)).choose_spec⟩
+
+/-- **Exercise 7 of Section 11.51** (Volume 9 of the handbook). Let `A ≤ B` be subgroups of a torsion-free group with `pB ⊆ A`. If `A` is `p`-divisible, then `A = B`. -/
+theorem eq_of_divisible {G : Type*} [AddCommGroup G] [Module.IsTorsionFree ℤ G]
+    {A B : Submodule ℤ G} {p : ℕ} (hp : p ≠ 0) (hAB : A ≤ B) (hpB : ∀ x ∈ B, (p : ℤ) • x ∈ A)
+    (hA : IsDivisibleBy A p) : A = B := by
+  refine le_antisymm hAB fun x hx => ?_
+  obtain ⟨y, hy⟩ := hA ⟨_, hpB x hx⟩
+  have h1 : (p : ℤ) • (y : G) = (p : ℤ) • x := congrArg Subtype.val hy
+  have h2 : (p : ℤ) • ((y : G) - x) = 0 := by rw [smul_sub, h1, sub_self]
+  have h3 := smul_eq_zero_of_ne (Nat.cast_ne_zero.mpr hp) h2
+  rw [← sub_eq_zero.mp h3]
+  exact y.2
+
+end Divisible
+
+section RankOne
+
+variable {Γ : Type u} [AddCommGroup Γ] [Module.IsTorsionFree ℤ Γ]
+
+/-- **Lemma 11.51.2, part 4, the case `n = 1`** (Volume 9 of the handbook). Let `Γ` be torsion-free of rational rank `1`. Then `h(Γ) = 1` if and only if `Γ` is cyclic. -/
+theorem freeRank_eq_one_iff (hΓ : Module.rank ℤ Γ = 1) : freeRank Γ = 1 ↔ IsAddCyclic Γ := by
+  have hfin : Module.rank ℤ Γ < ℵ₀ := by rw [hΓ]; exact Cardinal.one_lt_aleph0
+  constructor
+  · intro h
+    have := free_dual hfin
+    have := finite_dual hfin
+    have hpos : 0 < finrank ℤ (Dual ℤ Γ) := by
+      change 0 < freeRank Γ
+      omega
+    obtain ⟨φ, hφ⟩ := Module.finrank_pos_iff_exists_ne_zero.mp hpos
+    obtain ⟨y, hy⟩ : ∃ y, φ y ≠ 0 := by
+      by_contra! H
+      exact hφ (LinearMap.ext H)
+    have hinj : Function.Injective φ := by
+      refine (injective_iff_map_eq_zero φ).mpr fun x hx => ?_
+      by_contra hx0
+      have hli : ¬ LinearIndependent ℤ ![x, y] := by
+        intro hli
+        have h2 := hli.cardinal_lift_le_rank
+        rw [hΓ, Cardinal.mk_fin, Cardinal.lift_natCast, Cardinal.lift_one] at h2
+        exact absurd h2 (by norm_num)
+      rw [LinearIndependent.pair_iff] at hli
+      push Not at hli
+      obtain ⟨a, b, hab, hne⟩ := hli
+      have h1 := congrArg φ hab
+      rw [map_add, map_smul, map_smul, hx, smul_zero, zero_add, map_zero, smul_eq_mul] at h1
+      have hb : b = 0 := (mul_eq_zero.mp h1).resolve_right hy
+      rw [hb, zero_smul, add_zero] at hab
+      have ha : a = 0 := by
+        by_contra ha
+        exact hx0 (smul_eq_zero_of_ne ha hab)
+      exact hne ha hb
+    exact isAddCyclic_of_injective φ.toAddMonoidHom hinj
+  · intro h
+    obtain ⟨g, hg⟩ := IsAddCyclic.exists_generator (α := Γ)
+    have hg0 : g ≠ 0 := by
+      rintro rfl
+      have : Subsingleton Γ := ⟨fun a b => by
+        obtain ⟨m, hm⟩ := hg a
+        obtain ⟨n, hn⟩ := hg b
+        simp only [smul_zero] at hm hn
+        rw [← hm, ← hn]⟩
+      rw [rank_subsingleton'] at hΓ
+      exact zero_ne_one hΓ
+    let f : ℤ →ₗ[ℤ] Γ := LinearMap.toSpanSingleton ℤ Γ g
+    have hf : Function.Bijective f := by
+      refine ⟨(injective_iff_map_eq_zero f).mpr fun n hn => ?_, fun x => ?_⟩
+      · by_contra h0
+        exact hg0 (smul_eq_zero_of_ne h0 hn)
+      · obtain ⟨n, hn⟩ := hg x
+        exact ⟨n, hn⟩
+    let e : (Fin 1 → ℤ) ≃ₗ[ℤ] Γ :=
+      (LinearEquiv.funUnique (Fin 1) ℤ ℤ).trans (LinearEquiv.ofBijective f hf)
+    rw [← freeRank_congr e, freeRank_pi]
+
+/-- **Lemma 11.51.2, part 4, the bound for `n = 1`** (Volume 9 of the handbook). Let `Γ` be torsion-free of rational rank `1`. Then `h(Γ) ≤ 1` and `ρ(Γ) ≤ 1`. -/
+theorem freeRank_le_one_and_pRank_le_one (hΓ : Module.rank ℤ Γ = 1) (p : ℕ) [Fact p.Prime] :
+    freeRank Γ ≤ 1 ∧ pRank Γ p ≤ 1 := by
+  have hfin : Module.rank ℤ Γ < ℵ₀ := by rw [hΓ]; exact Cardinal.one_lt_aleph0
+  have h1 : finrank ℤ Γ = 1 := Module.finrank_eq_of_rank_eq hΓ
+  have h2 := freeRank_le_pRank (p := p) hfin
+  omega
+
+end RankOne
+
+section Invariance
+
+variable {A : Type u} {B : Type v} [AddCommGroup A] [AddCommGroup B]
+
+/-- **Lemma 11.51.2, part 5, in a general form** (Volume 9 of the handbook). Let `f : A → B` be injective, and let `g : B → A` satisfy `f (g x) = n x` with `n ≠ 0`. If `B` is torsion-free of finite rational rank, then `h(A) = h(B)` and `A` and `B` have the same rational rank. -/
+theorem freeRank_eq_of_injective [Module.IsTorsionFree ℤ B] (hB : Module.rank ℤ B < ℵ₀)
+    (f : A →ₗ[ℤ] B) (hf : Function.Injective f) (g : B →ₗ[ℤ] A) {n : ℤ} (hn : n ≠ 0)
+    (hfg : ∀ x, f (g x) = n • x) :
+    freeRank A = freeRank B ∧ Cardinal.lift.{v} (Module.rank ℤ A) = Cardinal.lift.{u} (Module.rank ℤ B) := by
+  obtain ⟨_, hA⟩ := of_injective hB f hf
+  have hgf : ∀ y, g (f y) = n • y := fun y => hf (by rw [hfg, map_smul])
+  have hg : Function.Injective g := by
+    refine (injective_iff_map_eq_zero g).mpr fun x hx => ?_
+    have := hfg x
+    rw [hx, map_zero, eq_comm] at this
+    exact smul_eq_zero_of_ne hn this
+  have := free_dual hA
+  have := finite_dual hA
+  have := free_dual hB
+  have := finite_dual hB
+  have h1 : Function.Injective f.dualMap := by
+    refine (injective_iff_map_eq_zero _).mpr fun ψ hψ => LinearMap.ext fun x => ?_
+    have h := LinearMap.congr_fun hψ (g x)
+    rw [LinearMap.dualMap_apply, hfg, map_smul, LinearMap.zero_apply, smul_eq_mul] at h
+    exact (mul_eq_zero.mp h).resolve_left hn
+  have h2 : Function.Injective g.dualMap := by
+    refine (injective_iff_map_eq_zero _).mpr fun φ hφ => LinearMap.ext fun y => ?_
+    have h := LinearMap.congr_fun hφ (f y)
+    rw [LinearMap.dualMap_apply, hgf, map_smul, LinearMap.zero_apply, smul_eq_mul] at h
+    exact (mul_eq_zero.mp h).resolve_left hn
+  refine ⟨le_antisymm (LinearMap.finrank_le_finrank_of_injective h2)
+    (LinearMap.finrank_le_finrank_of_injective h1), le_antisymm ?_ ?_⟩
+  · exact LinearMap.lift_rank_le_of_injective f hf
+  · exact LinearMap.lift_rank_le_of_injective g hg
+
+/-- **Lemma 11.51.2, part 5** (Volume 9 of the handbook). Let `Γ ≤ Γ'` be subgroups of a torsion-free group with `nΓ' ⊆ Γ`, `n ≠ 0`, and let `Γ'` have finite rational rank. Then `h(Γ) = h(Γ')`, and `Γ` and `Γ'` have the same rational rank. For a step `E' = E(a^{1/p})` the handbook takes `n = p`, `Γ = Γ_E` and `Γ' = Γ_E'`. -/
+theorem freeRank_eq_of_le {G : Type u} [AddCommGroup G] [Module.IsTorsionFree ℤ G]
+    {Γ Γ' : Submodule ℤ G} (hle : Γ ≤ Γ') {n : ℤ} (hn : n ≠ 0) (hsmul : ∀ x ∈ Γ', n • x ∈ Γ)
+    (hΓ' : Module.rank ℤ Γ' < ℵ₀) :
+    freeRank Γ = freeRank Γ' ∧ Module.rank ℤ Γ = Module.rank ℤ Γ' := by
+  let g : Γ' →ₗ[ℤ] Γ :=
+    LinearMap.codRestrict Γ (n • Γ'.subtype) fun x => hsmul x x.2
+  have h := freeRank_eq_of_injective hΓ' (Submodule.inclusion hle) (Submodule.inclusion_injective hle) g hn
+    fun x => rfl
+  exact ⟨h.1, by simpa using h.2⟩
+
+/-- **Theorem 11.51.4, part 2, in group form** (Volume 9 of the handbook). Let `Γ 0 ≤ Γ 1 ≤ ⋯` be subgroups of a torsion-free group with `p Γ (i+1) ⊆ Γ i`, as for the value groups of a tower of steps. If `Γ k` has finite rational rank, then `h(Γ i) = h(Γ 0)` for `i ≤ k`. -/
+theorem freeRank_tower {G : Type u} [AddCommGroup G] [Module.IsTorsionFree ℤ G]
+    (Γ : ℕ → Submodule ℤ G) (hle : ∀ i, Γ i ≤ Γ (i + 1)) {n : ℤ} (hn : n ≠ 0)
+    (hsmul : ∀ i, ∀ x ∈ Γ (i + 1), n • x ∈ Γ i) {k : ℕ} (hk : Module.rank ℤ (Γ k) < ℵ₀) :
+    ∀ i ≤ k, freeRank (Γ i) = freeRank (Γ 0) := by
+  have hmono : Monotone Γ := monotone_nat_of_le_succ hle
+  intro i hi
+  induction i with
+  | zero => rfl
+  | succ i ih =>
+    have hr : Module.rank ℤ (Γ (i + 1)) < ℵ₀ :=
+      (Submodule.rank_mono (hmono hi)).trans_lt hk
+    rw [← ih (by omega), (freeRank_eq_of_le (hle i) hn (hsmul i) hr).1]
+
+end Invariance
 
 end T7FreeRank
 
