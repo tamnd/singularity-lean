@@ -8,6 +8,7 @@ import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 import Mathlib.FieldTheory.PrimitiveElement
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.RingTheory.Trace.Basic
+import Mathlib.Tactic.Module
 
 /-!
 # The field of the line (Target T7)
@@ -789,6 +790,7 @@ theorem partialD_pow_mul_add (hB : IsPBasis k p B) (θ : E) (b₁ b₂ b : B) :
   rw [partialD_add, partialD_pSubring_mul hB (pow_mem_pSubring θ), partialD_algebraMap_self,
     partialD_algebraMap_self]
 
+omit [CharP L p] in
 /-- **Proposition 11.48.2, part 1, the element is not a `p`-th power** (Volume 9 of the handbook). For two distinct elements `u₁ ≠ u₂` of the `p`-basis and `θ ∈ E`, `θ ^ p u₁ + u₂ ∉ k E^p`. -/
 theorem pow_mul_add_not_mem (hB : IsPBasis k p B) {b₁ b₂ : B} (h12 : b₁ ≠ b₂) (θ : E) :
     θ ^ p * algebraMap L E b₁ + algebraMap L E b₂ ∉ pSubring (K := E) k p := by
@@ -1005,6 +1007,232 @@ theorem D_eq_of_artinSchreier {θ : E} {b : L} {lam : k} (hl : lam ≠ 0) {e : �
 
 end Simple
 
+/-! ### The identities of Proposition 11.48.4 and Example 11.48.6 -/
+
+section Hermitian
+
+variable {K : Type*} [Field K] {p : ℕ} [hp : Fact p.Prime] [CharP K p]
+
+/-- **Lemma 11.46.4, the Hermitian equation, as used in Proposition 11.48.4** (Volume 9 of the handbook). Let `U ^ p = a`, `a (V ^ (p ^ 2) - V) = s ^ p + s` and `W = U V ^ p - s`. Then `W ^ p + W = c` with `c = U ^ p V + U V ^ p`. -/
+theorem hermitian_eq {a U V W s : K} (hU : U ^ p = a) (ha : a * (V ^ (p ^ 2) - V) = s ^ p + s)
+    (hW : W = U * V ^ p - s) : W ^ p + W = U ^ p * V + U * V ^ p := by
+  subst hW
+  exact T7RationalFields.hermitian_identity hU ha
+
+omit [CharP K p] in
+/-- **Proposition 11.48.4, part 2, and Exercise 1 of Section 11.48** (Volume 9 of the handbook). With `y = U⁻¹` (that is, `U y = 1`) and `z = U ^ p V`, `c = z + z ^ p y ^ (p ^ 2 - 1)`. -/
+theorem hermitian_c_eq {U V y : K} (hy : U * y = 1) :
+    U ^ p * V + U * V ^ p = U ^ p * V + (U ^ p * V) ^ p * y ^ (p ^ 2 - 1) := by
+  obtain ⟨n, hn⟩ : ∃ n, p ^ 2 = n + 1 :=
+    ⟨p ^ 2 - 1, by have := pow_pos hp.out.pos 2; omega⟩
+  have key : U ^ (p ^ 2) * y ^ (p ^ 2 - 1) = U := by
+    rw [hn, Nat.add_sub_cancel, pow_succ, mul_comm (U ^ n), mul_assoc, ← mul_pow, hy, one_pow,
+      mul_one]
+  rw [mul_pow, ← pow_mul, ← sq]
+  linear_combination (-V ^ p) * key
+
+/-- **Proposition 11.48.4, part 4, and Exercise 2 of Section 11.48** (Volume 9 of the handbook). With `y = U⁻¹` and `χ = V / U = V y`, `χ ^ p + χ = y ^ (p + 1) (W ^ p + W)`. -/
+theorem chi_artinSchreier {a U V W s y : K} (hy : U * y = 1) (hU : U ^ p = a)
+    (ha : a * (V ^ (p ^ 2) - V) = s ^ p + s) (hW : W = U * V ^ p - s) :
+    (V * y) ^ p + V * y = y ^ (p + 1) * (W ^ p + W) := by
+  have hyp : (U * y) ^ p = 1 := by rw [hy, one_pow]
+  rw [hermitian_eq hU ha hW]
+  linear_combination (-V ^ p * y ^ p) * hy + (-V * y) * hyp
+
+omit hp [CharP K p] in
+/-- **Proposition 11.48.4, part 5** (Volume 9 of the handbook). With `y = U⁻¹`, `V ^ (p ^ 2) - V = (s ^ p + s) y ^ p`. -/
+theorem V_artinSchreier {a U V s y : K} (hy : U * y = 1) (hU : U ^ p = a)
+    (ha : a * (V ^ (p ^ 2) - V) = s ^ p + s) :
+    V ^ (p ^ 2) - V = (s ^ p + s) * y ^ p := by
+  have hyp : (U * y) ^ p = 1 := by rw [hy, one_pow]
+  linear_combination (-(V ^ (p ^ 2) - V)) * hyp + y ^ p * (V ^ (p ^ 2) - V) * hU + y ^ p * ha
+
+/-- **Proposition 11.48.4, part 6, the element `v`** (Volume 9 of the handbook). With `y = U⁻¹`, `z = U ^ p V` and `v = (1 + z ^ (p - 1) y ^ (p ^ 2 - 1)) / (1 + W ^ (p - 1))`, `W = z v`. -/
+theorem W_eq_mul_v {a U V W s y : K} (hy : U * y = 1) (hU : U ^ p = a)
+    (ha : a * (V ^ (p ^ 2) - V) = s ^ p + s) (hW : W = U * V ^ p - s)
+    (h1 : 1 + W ^ (p - 1) ≠ 0) :
+    W = U ^ p * V * ((1 + (U ^ p * V) ^ (p - 1) * y ^ (p ^ 2 - 1)) / (1 + W ^ (p - 1))) := by
+  have hpow : ∀ x : K, x * x ^ (p - 1) = x ^ p := by
+    intro x
+    rw [← pow_succ']
+    congr 1
+    have := hp.out.pos
+    omega
+  have hc := hermitian_eq hU ha hW
+  have hc' := hermitian_c_eq (p := p) (V := V) hy
+  rw [mul_div_assoc', eq_div_iff h1]
+  linear_combination hpow W - y ^ (p ^ 2 - 1) * hpow (U ^ p * V) + hc + hc'
+
+omit hp [CharP K p] in
+/-- **Proposition 11.48.4, part 6, the elements `UW` and `V`** (Volume 9 of the handbook). Let `y = U⁻¹`, `z = U ^ p V`, `z⁺ = z / y` (that is, `z⁺ y = z`) and `W = z v`. Then `U W = z⁺ v` and `V = z⁺ y ^ (p + 1)`. -/
+theorem UW_eq_and_V_eq {U V W v y zp : K} (hy : U * y = 1) (hzp : zp * y = U ^ p * V)
+    (hv : W = U ^ p * V * v) : U * W = zp * v ∧ V = zp * y ^ (p + 1) := by
+  have hyp : (U * y) ^ p = 1 := by rw [hy, one_pow]
+  subst hv
+  constructor
+  · linear_combination (v * zp) * hy - (v * U) * hzp
+  · linear_combination (-y ^ p) * hzp - V * hyp
+
+/-- **Example 11.48.6, item 5** (Volume 9 of the handbook). The equation `W ^ p = U ^ p V + s`, and `U W ^ p + V = (U ^ (p + 1) + 1) V + U s`. -/
+theorem W_pow_eq {a U V W s : K} (hU : U ^ p = a) (ha : a * (V ^ (p ^ 2) - V) = s ^ p + s)
+    (hW : W = U * V ^ p - s) :
+    W ^ p = U ^ p * V + s ∧ U * W ^ p + V = (U ^ (p + 1) + 1) * V + U * s := by
+  have h := T7RationalFields.eq_hermitianW_pow_sub hU ha
+  rw [← hW] at h
+  refine ⟨by linear_combination -h, ?_⟩
+  linear_combination -U * h
+
+/-- **Example 11.48.6, item 4** (Volume 9 of the handbook). With `y = U⁻¹` and `χ = V y`, `s = W ^ p - U ^ (p + 1) χ`. -/
+theorem s_eq_chi {a U V W s y : K} (hy : U * y = 1) (hU : U ^ p = a)
+    (ha : a * (V ^ (p ^ 2) - V) = s ^ p + s) (hW : W = U * V ^ p - s) :
+    s = W ^ p - U ^ (p + 1) * (V * y) := by
+  linear_combination -(W_pow_eq hU ha hW).1 + U ^ p * V * hy
+
+omit hp [CharP K p] in
+/-- **Example 11.48.6, items 5 to 7, the elements over `L_W`** (Volume 9 of the handbook). With `y = U⁻¹` and `χ = V y`: `V W = U W χ`, `U W ^ p + V = U χ + U W ^ p`, `U W + x₂ ^ p V = x₂ ^ p U χ + U W` and `x₂ ^ p U W + x₃ ^ p V = x₂ ^ p U W + x₃ ^ p U χ`. -/
+theorem forms_over_LW {U V W y x₂ x₃ : K} (hy : U * y = 1) :
+    V * W = U * W * (V * y) ∧ U * W ^ p + V = U * (V * y) + U * W ^ p ∧
+      U * W + x₂ ^ p * V = x₂ ^ p * U * (V * y) + U * W ∧
+      x₂ ^ p * U * W + x₃ ^ p * V = x₂ ^ p * U * W + x₃ ^ p * U * (V * y) :=
+  ⟨by linear_combination (-V * W) * hy, by linear_combination (-V) * hy,
+    by linear_combination (-x₂ ^ p * V) * hy, by linear_combination (-x₃ ^ p * V) * hy⟩
+
+omit hp [CharP K p] in
+/-- **Example 11.48.6, items 5 to 7, the elements over `L''`** (Volume 9 of the handbook). With `W = U V ^ p - s`: `V W = U V ^ (p + 1) - s V`, `U W + x₂ ^ p V = U ^ 2 V ^ p + x₂ ^ p V - U s` and `x₂ ^ p U W + x₃ ^ p V = x₂ ^ p U ^ 2 V ^ p - x₂ ^ p U s + x₃ ^ p V`. -/
+theorem forms_over_L'' {U V W s x₂ x₃ : K} (hW : W = U * V ^ p - s) :
+    V * W = U * V ^ (p + 1) - s * V ∧
+      U * W + x₂ ^ p * V = U ^ 2 * V ^ p + x₂ ^ p * V - U * s ∧
+      x₂ ^ p * U * W + x₃ ^ p * V = x₂ ^ p * U ^ 2 * V ^ p - x₂ ^ p * U * s + x₃ ^ p * V := by
+  subst hW
+  refine ⟨?_, ?_, ?_⟩ <;> ring
+
+omit hp [CharP K p] in
+/-- **Example 11.48.6, item 6** (Volume 9 of the handbook). Let `y = U⁻¹`, `z = U ^ p V`, `z⁺ = z / y` and `W = z v`. Then `U W + x₂ ^ p V = z⁺ (v + x₂ ^ p y ^ (p + 1))`. -/
+theorem UW_add_eq {U V W v y zp x₂ : K} (hy : U * y = 1) (hzp : zp * y = U ^ p * V)
+    (hv : W = U ^ p * V * v) : U * W + x₂ ^ p * V = zp * (v + x₂ ^ p * y ^ (p + 1)) := by
+  obtain ⟨h1, h2⟩ := UW_eq_and_V_eq hy hzp hv
+  linear_combination h1 + x₂ ^ p * h2
+
+omit hp [CharP K p] in
+/-- **Example 11.48.6, item 7, the two expansions of `a₁`** (Volume 9 of the handbook). Let `y = U⁻¹`, `z = U ^ p V`, `z⁺ = z / y`, `W = z v` and `μ = x₂ ^ p x₃ ^ (-p) y ^ (-p-1)` (that is, `μ x₃ ^ p y ^ (p + 1) = x₂ ^ p`). Then `a₁ = x₂ ^ p U W + x₃ ^ p V` satisfies `a₁ = (y x₃) ^ p z (1 + v μ)` and, for `x₂ ≠ 0`, `a₁ = x₂ ^ p z⁺ (v + μ⁻¹)`. -/
+theorem a₁_eq {U V W v y zp μ x₂ x₃ : K} (hy : U * y = 1) (hzp : zp * y = U ^ p * V)
+    (hv : W = U ^ p * V * v) (hμ : μ * (x₃ ^ p * y ^ (p + 1)) = x₂ ^ p) :
+    x₂ ^ p * U * W + x₃ ^ p * V = (y * x₃) ^ p * (U ^ p * V) * (1 + v * μ) ∧
+      (x₂ ≠ 0 → x₂ ^ p * U * W + x₃ ^ p * V = x₂ ^ p * zp * (v + μ⁻¹)) := by
+  obtain ⟨h1, h2⟩ := UW_eq_and_V_eq hy hzp hv
+  refine ⟨?_, fun hx₂ => ?_⟩
+  · linear_combination x₂ ^ p * h1 + x₃ ^ p * h2 + y ^ p * x₃ ^ p * hzp - zp * v * hμ +
+      y ^ p * x₃ ^ p * v * μ * hzp
+  · have hμ0 : μ ≠ 0 := by
+      rintro rfl
+      exact pow_ne_zero p hx₂ (by rw [← hμ, zero_mul])
+    have hμν : μ * μ⁻¹ = 1 := mul_inv_cancel₀ hμ0
+    linear_combination x₂ ^ p * h1 + x₃ ^ p * h2 - x₃ ^ p * zp * y ^ (p + 1) * hμν +
+      zp * μ⁻¹ * hμ
+
+variable {R M : Type*} [CommRing R] [Algebra R K] [AddCommGroup M] [Module K M] [Module R M]
+
+omit hp in
+/-- **Proposition 11.48.4, part 3** (Volume 9 of the handbook). If `W ^ p + W = U ^ p V + U V ^ p`, then `dW = dc = V ^ p dU + U ^ p dV`. -/
+theorem derivation_W (D : Derivation R K M) {U V W : K}
+    (hc : W ^ p + W = U ^ p * V + U * V ^ p) : D W = V ^ p • D U + U ^ p • D V := by
+  have h := congrArg D hc
+  simp only [map_add, Derivation.leibniz, T7RationalFields.derivation_pow_eq_zero, smul_zero,
+    add_zero, zero_add] at h
+  rw [h, add_comm]
+
+omit hp in
+/-- **Proposition 11.48.4, part 4, and Exercise 2 of Section 11.48** (Volume 9 of the handbook). If `χ ^ p + χ = y ^ (p + 1) (W ^ p + W)`, then `dχ = y ^ p (W ^ p + W) dy + y ^ (p + 1) dW`. -/
+theorem derivation_chi (D : Derivation R K M) {χ y W : K}
+    (hχ : χ ^ p + χ = y ^ (p + 1) * (W ^ p + W)) :
+    D χ = (y ^ p * (W ^ p + W)) • D y + y ^ (p + 1) • D W := by
+  have hy : D (y ^ (p + 1)) = y ^ p • D y := by
+    rw [pow_succ, Derivation.leibniz, T7RationalFields.derivation_pow_eq_zero, smul_zero,
+      add_zero]
+  have h := congrArg D hχ
+  simp only [map_add, Derivation.leibniz, T7RationalFields.derivation_pow_eq_zero, hy,
+    zero_add] at h
+  rw [h, smul_smul, mul_comm (W ^ p + W), add_comm]
+
+omit hp in
+/-- **Proposition 11.48.4, part 5** (Volume 9 of the handbook). If `V ^ (p ^ 2) - V = (s ^ p + s) y ^ p`, then `dV = -y ^ p ds`. -/
+theorem derivation_V (D : Derivation R K M) {V s y : K}
+    (hV : V ^ (p ^ 2) - V = (s ^ p + s) * y ^ p) : D V = -(y ^ p • D s) := by
+  have h0 : D (V ^ (p ^ 2)) = 0 := by
+    rw [sq, pow_mul]
+    exact T7RationalFields.derivation_pow_eq_zero _ _
+  have h := congrArg D hV
+  simp only [map_sub, h0, map_add, Derivation.leibniz, T7RationalFields.derivation_pow_eq_zero,
+    smul_zero, zero_add, zero_sub] at h
+  rw [← h, neg_neg]
+
+omit hp in
+/-- **Example 11.48.6, the form `U dχ`** (Volume 9 of the handbook). Let `y = U⁻¹`. If `χ ^ p + χ = y ^ (p + 1) (W ^ p + W)`, then `U dχ = y ^ p dW - y ^ (p + 1) (W ^ p + W) dU`, that is, `U dχ = U ^ (-p) dW - U ^ (-p-1) (W ^ p + W) dU`. -/
+theorem smul_derivation_chi (D : Derivation R K M) {χ U W y : K} (hy : U * y = 1)
+    (hχ : χ ^ p + χ = y ^ (p + 1) * (W ^ p + W)) :
+    U • D χ = y ^ p • D W - (y ^ (p + 1) * (W ^ p + W)) • D U := by
+  obtain rfl : y = U⁻¹ := eq_inv_of_mul_eq_one_right hy
+  rw [derivation_chi D hχ, Derivation.leibniz_inv]
+  match_scalars
+  · linear_combination (-(W ^ p + W) * U⁻¹ ^ (p + 1)) * hy
+  · linear_combination U⁻¹ ^ p * hy
+
+omit hp in
+/-- **Exercise 3 of Section 11.48, the form `ds`** (Volume 9 of the handbook). If `W ^ p + W = U ^ p V + U V ^ p` and `W = U V ^ p - s`, then `ds = -U ^ p dV`. -/
+theorem derivation_s (D : Derivation R K M) {U V W s : K}
+    (hc : W ^ p + W = U ^ p * V + U * V ^ p) (hW : W = U * V ^ p - s) :
+    D s = -(U ^ p • D V) := by
+  have hs : s = U * V ^ p - W := by rw [hW]; ring
+  rw [hs, map_sub, Derivation.leibniz, T7RationalFields.derivation_pow_eq_zero, smul_zero,
+    zero_add, derivation_W D hc]
+  abel
+
+omit [Algebra R K] [Module R M] in
+/-- **Exercise 3 of Section 11.48, the equal fields** (Volume 9 of the handbook). Let `K` have a finite `p`-basis over `k`, let `U ≠ 0`, `W ^ p + W = U ^ p V + U V ^ p`, `W = U V ^ p - s` and `V ∉ k K^p`. Then `k K^p(s) = k K^p(V)`, so `K(s^(1/p)) = K(V^(1/p))`. -/
+theorem adjoin_s_eq_adjoin_V {k : Type*} [Field k] [Algebra k K] {B : Finset K}
+    (hB : IsPBasis k p B) {U V W s : K} (hU0 : U ≠ 0)
+    (hc : W ^ p + W = U ^ p * V + U * V ^ p) (hW : W = U * V ^ p - s)
+    (hV : V ∉ pSubring (K := K) k p) :
+    IntermediateField.adjoin (pSubring (K := K) k p) {s} =
+      IntermediateField.adjoin (pSubring (K := K) k p) {V} := by
+  have hDs := derivation_s (KaehlerDifferential.D k K) hc hW
+  have hUp : U ^ p ≠ 0 := pow_ne_zero _ hU0
+  apply le_antisymm
+  · rw [IntermediateField.adjoin_simple_le_iff, mem_adjoin_iff hB hV]
+    exact Submodule.mem_span_singleton.mpr ⟨-U ^ p, by rw [hDs, neg_smul]⟩
+  · have hs : s ∉ pSubring (K := K) k p := by
+      intro h
+      rw [← D_eq_zero_iff hB, hDs, neg_eq_zero, smul_eq_zero] at h
+      exact hV ((D_eq_zero_iff hB V).mp (h.resolve_left hUp))
+    rw [IntermediateField.adjoin_simple_le_iff, mem_adjoin_iff hB hs]
+    refine Submodule.mem_span_singleton.mpr ⟨-(U ^ p)⁻¹, ?_⟩
+    rw [hDs, smul_neg, neg_smul, neg_neg, smul_smul, inv_mul_cancel₀ hUp, one_smul]
+
+end Hermitian
+
+/-! ### The values -/
+
+/-- **Proposition 11.48.4, part 1, and Exercise 6 of Section 11.48, the arithmetic of the values** (Volume 9 of the handbook). Let `p ≥ 3`, `i₀ ≥ 2`, `β = 1 - 1 / p ^ (i₀ - 1)` and `η = (β - 1/p) / p`. Then `0 < η < 1/p`, `ν(z) = -p η + β = 1/p`, `ν(U V ^ p) = p β - η > 1/p` and `ν(z⁺) = 1/p - η > 0`. -/
+theorem eta_bounds {p i₀ : ℕ} (hp3 : 3 ≤ p) (hi : 2 ≤ i₀) {β η : ℚ}
+    (hβ : β = 1 - 1 / (p : ℚ) ^ (i₀ - 1)) (hη : η = (β - 1 / p) / p) :
+    0 < η ∧ η < 1 / p ∧ -(p : ℚ) * η + β = 1 / p ∧ 1 / p < p * β - η ∧ 0 < 1 / p - η := by
+  have hx : (3 : ℚ) ≤ p := by exact_mod_cast hp3
+  have hx0 : (0 : ℚ) < p := by linarith
+  have hq : (p : ℚ) ≤ (p : ℚ) ^ (i₀ - 1) := le_self_pow₀ (by linarith) (by omega)
+  have hη' : η = (1 - 1 / (p : ℚ) ^ (i₀ - 1) - 1 / p) * (1 / p) := by
+    rw [hη, hβ]
+    ring
+  have ha : (p : ℚ) * (1 / p) = 1 := by field_simp
+  have hb0 : 0 < 1 / (p : ℚ) ^ (i₀ - 1) := by positivity
+  have hba : 1 / (p : ℚ) ^ (i₀ - 1) ≤ 1 / p := one_div_le_one_div_of_le hx0 hq
+  have ha3 : 1 / (p : ℚ) ≤ 1 / 3 := one_div_le_one_div_of_le (by norm_num) hx
+  have ha0 : 0 < 1 / (p : ℚ) := by positivity
+  rw [hη', hβ]
+  generalize 1 / (p : ℚ) ^ (i₀ - 1) = b at *
+  generalize 1 / (p : ℚ) = a at *
+  generalize (p : ℚ) = x at *
+  refine ⟨mul_pos (by linarith) ha0, by nlinarith, by linear_combination (-(1 - b - a)) * ha,
+    by nlinarith, by nlinarith⟩
 
 end T7LineField
 
