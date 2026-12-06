@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.29 - 2026-12-06
+
+This release adds modules for Target T5. The exchange failure field F_ex now exists in Lean for every prime p with no hypothesis: CompletionDerivation (Lemma 9.10.1, part 1) and EtaleExchangeRoot (Theorem 9.10.3, parts 1 and 2) are proved, so CriterionPartThree, ClosureFormFails and ExchangeFailureFieldExists hold. FullPDegreeTauOneEmpty is proved (handbook Section 9.93), so (CT), (CT_h) and (CT_bi) hold, (O1-bi, cont) is empty, and (N2) is equivalent to (N2-disc). T5GoodPairPDegree reduces the henselian good pair result of Section 9.94 to Theorem B (BoundedPartialDerivations).
+
 ### Added
 
 - Add `Singularity/Valuation/T5GoodPairPDegree.lean` for Target T5 (milestone S13, issue #678), the referee report on the henselian good pairs. `hasFiniteDistance_of_derivation` proves that a bounded derivation that is zero on a set `S` and sends `t` to 1 gives a finite distance of `t` from `k(S)`. Under Theorem B of the report (`BoundedPartialDerivations`, a named open statement), `not_isDiscontinuous_fieldIn_of_isHenselianGoodPair` proves Theorem C: if (C) fails, a henselian good pair `(u, v)` gives a field `K₀(u, v)` with full `p`-degree. With Theorem 9.8.4 and `FullPDegreeTauOneEmpty` as hypotheses, `algebraicTypeTerminationClassOTauOne_iff_classOTauOneEmpty` proves that (TERM) on (O) at `τ = 1` is equivalent to `ClassOTauOneEmpty`. `terminationClassOTauOne_of_exchange` proves that the field `terminationClassOTauOne` of `T5OpenHypotheses` follows from the field `exchange`.
