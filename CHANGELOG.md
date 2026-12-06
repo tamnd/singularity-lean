@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5ExchangeFailureParts.lean` for Target T5 (milestone S13, issue #678), Section 9.71 of the handbook. `Singularity.T5ExchangeFailureHahn.reverseApproximation_holds` proves the named statement `ReverseApproximation` (Theorem 9.71.8, part 6). `Singularity.T5ExchangeFailureHahn.FexSetting.isImmediateOver_first` and `Singularity.T5ExchangeFailureHahn.FexSetting.exists_transcendental` prove Lemma 9.5.47, part 2, for a good choice of the setting. `Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists` proves `ExchangeFailureFieldExists` from `HahnAlgClosed` and four named statements, so `FirstLevelImmediate` and `ReverseApproximation` are no longer hypotheses.
+
 ## 0.10.18 - 2026-12-06
 
 This release adds five modules. For Target T0 it adds the p-th root test and the lemma on exceptional primes (handbook Sections 14.19 and 14.20). For Target T5 it adds the field F_ex of Setting 9.71.6, M along a value-transcendental family (Section 9.84) and the descent of states (Sections 9.85 and 9.86). For Target T8 it adds the affine independence lemma of the note on re-toricization.
