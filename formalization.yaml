@@ -40037,3 +40037,67 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.48.6, item 7, of the handbook: a_1 = x_2^p U W + x_3^p V = (y x_3)^p z (1 + v mu) = x_2^p z+ (v + mu^(-1)).'
+    - name: Singularity.T5ChartState.chartVar
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. The chart t'' = (t - c)/μ of Step 2 of the proof of Theorem 3.58.7 and of Lemma 3.1 of the note q65.'
+    - name: Singularity.T5ChartState.IsChart
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. The chart ring R'' = R[t''] localized at (𝔪, t'') of Lemma 3.45.17 for one variable: (R'', ι(D)) is a state, so the parameters come from the base, ι(D) with t'' is a part of a regular system of parameters, dim R'' = dim R + 1, and the elements of R'' are the quotients p(t'')/q(t'') with q(0) a unit.'
+    - name: Singularity.T5ChartState.exists_isChart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. Lemma 3.45.17 for one variable in the form IsChart, from T9PolynomialState.exists_isState_polynomial_regular. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartState.IsChart.coe_mem_range
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. Lemma 3.1 of the note q65 and repair R1: each parameter of the chart ring is the image of an element of D, so it lies in the base. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartState.IsChartStep
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. The conclusion of the chart form of Theorem 3.58.7 for a center c and a scale μ: v(t'') < 1, t'' is transcendental, E(t'') = F, and for each finite set Σ_K of nonzero elements of E chosen after c and μ there are a later state (R_E, D_E) in which Σ_K is monomial and totally ordered and a chart ring R'' in which each s ∈ S is a monomial of the base times a unit.'
+    - name: Singularity.T5ChartState.isChartStep_of_isTranscendentalPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. Lemma 3.58.6 and Theorem 3.58.7 for a sequence, with the enlarged Σ_E of Lemma 3.1 of the note q65: for n₀ ≤ m < n the center c_n and the scale c_n - c_m give a chart step. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartState.stepOfTranscendentalType_chart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. Theorem 3.58.7 in chart form for a family with each index set and a valuation of rank one: a cofinal e : ℕ → Λ and n₀ such that the centers c_{e n} and the scales c_{e n} - c_{e m} give chart steps (Lemma 3.1 of the note q65 with repair R1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartState.valuation_coeff_prod_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. Lemma 3.2 of the note q65: for roots w with v(w) < 1, the coefficients of ∏ (X - w) have value at most 1, and the coefficients of degree less than the number of roots have value less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartState.prod_X_sub_C_comp_C_mul_X
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. Lemma 3.2 of the note q65: ∏ (μX - w) = μ^N ∏ (X - w/μ). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartState.eval_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. Lemma 3.2 of the note q65: the value of ∏ (X - w) at μx is μ^N times the value of ∏ (X - w/μ) at x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartState.exists_chartRelation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. Lemma 3.2 of the note q65, the algebraic core: for roots w with ν(w) > ν(μ), ∏ (X - w) at μX is μ^N Q with Q monic of degree N and ν(κ_d) > 0 for the coefficients κ_d of degree d < N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartState.map_eq_X_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. Proposition 3.3 of the note q65, the closed fibre: a monic Q whose lower coefficients lie in an ideal I is X^N modulo I. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartState.basisSum
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. The polynomial Σ_{i < N} X^i q_i(f) of Proposition 3.3 of the note q65.'
+    - name: Singularity.T5ChartState.exists_basisSum_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. Proposition 3.3 of the note q65, existence: for f monic of degree N > 0, each polynomial is Σ_{i < N} X^i q_i(f). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartState.eq_zero_of_basisSum_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. Proposition 3.3 of the note q65, uniqueness: for f monic of degree N > 0, Σ_{i < N} X^i q_i(f) = 0 forces q_i = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartState.existsUnique_sum_pow_mul_aeval
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. Proposition 3.3 of the note q65, (QF) in algebraic form: for f monic of degree N > 0 and t transcendental over A, each p(t) is Σ_{i < N} t^i q_i(f(t)) for exactly one family q_i, so A[t] is free over A[f(t)] with the basis 1, t, …, t^{N-1}. The axioms are propext, Classical.choice and Quot.sound.'
