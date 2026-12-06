@@ -27478,6 +27478,130 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Theorem 14.30.4, parts 3 and 4, for the ring R0[eta] = R0[X]/(X^p - c): if R0 is a noetherian local ring of characteristic p and the residue of c is the p-th power of the residue of a, then R0[eta] is a regular local ring if and only if R0 is a regular local ring and c - a^p is not in the square of the maximal ideal. The claim R'''' = R0[eta] of part 3 needs that a regular local ring is normal and is not in Lean. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.ValuationType
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Definition 14.34.1: a type (rho, r, d) is a triple of natural numbers, the rank, the rational rank and the residue transcendence degree. This is a definition. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.IsAllowed
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Definition 14.34.1: the triple (rho, r, d) is allowed in dimension n if it is (0, 0, n), or if 1 <= rho <= r and r + d <= n. The handbook writes 0 <= d <= n - r. This is a definition. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.allowedTypes
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. The finite set of the allowed types in dimension n. This is a definition. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.mem_allowedTypes
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. A triple lies in allowedTypes n if and only if it is allowed in dimension n. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.IsCoveredThreeClasses
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. The three classes of Proposition 14.34.3 as a condition on the type: r + d = n, or d >= n - 3, or rho >= n - 2, with the truncated subtraction. This is a definition. This is bookkeeping on three natural numbers. That a valuation of a covered type has local uniformization is in the handbook and not in Lean. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.IsCoveredRankTwo
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. The class of Proposition 14.34.4, part 1, as a condition on the type: n = 5, rho = 2 and d >= 1. This is a definition. This is bookkeeping on three natural numbers. That a valuation of a covered type has local uniformization is in the handbook and not in Lean. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.IsCovered
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Theorem 14.34.5: the covered types are the union of the three classes of Proposition 14.34.3 and the class of Proposition 14.34.4, part 1. This is a definition. This is bookkeeping on three natural numbers. That a valuation of a covered type has local uniformization is in the handbook and not in Lean. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.NeedsOpenInput
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Theorem 14.34.5: a type needs open input if it is allowed and not covered. This is a definition. This is bookkeeping on three natural numbers. That a valuation of a covered type has local uniformization is in the handbook and not in Lean. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.openTypes
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. The finite set of the types that need open input in dimension n. This is a definition. This is bookkeeping on three natural numbers. That a valuation of a covered type has local uniformization is in the handbook and not in Lean. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.mem_openTypes
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. A triple lies in openTypes n if and only if it needs open input. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.card_allowedTypes_four
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Definition 14.34.1: there are 21 allowed types in dimension 4. The proof is by decide. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.card_allowedTypes_five
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Definition 14.34.1: there are 36 allowed types in dimension 5. The proof is by decide. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.card_allowedTypes_four_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Definition 14.34.1: the number of allowed types in dimension 4 is 1 plus the sum of r (n + 1 - r) over 1 <= r <= n. The proof is by decide. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.card_allowedTypes_five_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Definition 14.34.1: the same formula in dimension 5. The proof is by decide. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.openTypes_four
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Theorem 14.34.5, last claim: in dimension 4 the types that need open input are (1, r, 0) with 1 <= r <= 3. The proof is by decide. This is bookkeeping on three natural numbers. That a valuation of a covered type has local uniformization is in the handbook and not in Lean. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.card_openTypes_four
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Theorem 14.34.5: 3 of the 21 allowed types of dimension 4 need open input. The proof is by decide. This is bookkeeping on three natural numbers. That a valuation of a covered type has local uniformization is in the handbook and not in Lean. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.openTypes_five
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Theorem 14.34.5: in dimension 5 the types that need open input are (1, r, 0) with 1 <= r <= 4, (1, r, 1) with 1 <= r <= 3 and (2, r, 0) with 2 <= r <= 4. The proof is by decide. This is bookkeeping on three natural numbers. That a valuation of a covered type has local uniformization is in the handbook and not in Lean. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.card_openTypes_five
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Theorem 14.34.5: 10 of the 36 allowed types of dimension 5 need open input. The proof is by decide. This is bookkeeping on three natural numbers. That a valuation of a covered type has local uniformization is in the handbook and not in Lean. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.needsOpenInput_four_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Theorem 14.34.5 for n = 4, for each triple: a triple needs open input if and only if it is (1, r, 0) with 1 <= r <= 3. The proof is by omega. This is bookkeeping on three natural numbers. That a valuation of a covered type has local uniformization is in the handbook and not in Lean. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.needsOpenInput_five_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Theorem 14.34.5 for n = 5, for each triple: a triple needs open input if and only if it is (1, r, 0) with 1 <= r <= 4, (1, r, 1) with 1 <= r <= 3 or (2, r, 0) with 2 <= r <= 4. The proof is by omega. This is bookkeeping on three natural numbers. That a valuation of a covered type has local uniformization is in the handbook and not in Lean. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.isCovered_four_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. In dimension 4 the class of Proposition 14.34.4 adds nothing to the three classes of Proposition 14.34.3. This is bookkeeping on three natural numbers. That a valuation of a covered type has local uniformization is in the handbook and not in Lean. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.card_not_isCoveredThreeClasses_five
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Without Proposition 14.34.4, the three classes of Proposition 14.34.3 leave 12 allowed types in dimension 5. The proof is by decide. This is bookkeeping on three natural numbers. That a valuation of a covered type has local uniformization is in the handbook and not in Lean. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.card_openTypes_five_arrows
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.34 of the handbook. Remark 14.34.10, part 5: 6 of the 10 open types of dimension 5 are the types (1, r, 1) and (2, r, 0). The proof is by decide. This is bookkeeping on three natural numbers. That a valuation of a covered type has local uniformization is in the handbook and not in Lean. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.mkQ_zsmul
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Lemma 14.33.1 of the handbook. The reduction mod p maps a times x to (a mod p) times (x mod p). This is a helper. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.linearIndependent_int_of_modN
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Lemma 14.33.1 of the handbook. Part 1, the main step: if Gamma is a torsion-free abelian group, p is a prime and the images of a family of Gamma in Gamma/p Gamma are linearly independent over F_p, then the family is linearly independent over Z. The proof divides a relation by p and uses induction on the sum of the absolute values of the coefficients. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.rank_modN_le_rank_int
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Lemma 14.33.1 of the handbook. Part 1, first claim: for a torsion-free abelian group Gamma and a prime p, the dimension of Gamma/p Gamma over F_p is at most the rank of Gamma over Z, as cardinals. No finiteness is assumed. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.rank_modN_le_rank_rat
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Lemma 14.33.1 of the handbook. Part 1, first claim: for a torsion-free abelian group Gamma and a prime p, rho = dim over F_p of Gamma/p Gamma is at most the rational rank, the dimension of Q tensor Gamma over Q, as cardinals. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.finrank_modN_le
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Lemma 14.33.1 of the handbook. Part 1, first claim, for a finite rational rank r: Gamma/p Gamma has finite dimension over F_p, and this dimension is at most r. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.finrank_modN_le_finrank_rat
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Lemma 14.33.1 of the handbook. Part 1, first claim, with finrank: if Q tensor Gamma has finite dimension over Q, then the dimension of Gamma/p Gamma over F_p is at most it. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.rank_modN_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Lemma 14.33.1 of the handbook. Part 1, second claim: the dimension of Gamma/p Gamma over F_p is 0 if and only if Gamma is p-divisible. No torsion-free hypothesis is needed. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DimensionCount.rank_modN_valueGroup_le
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Lemma 14.33.1 of the handbook. Part 1, first claim, for a value group: for a valuation ring V and a prime p, rho of the value group of V is at most the rational rank of V. Parts 2 to 4 of Lemma 14.33.1 are not in Lean. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T9Assembly.TaylorBound
       kind: statement
       status: proved

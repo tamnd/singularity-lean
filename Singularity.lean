@@ -991,6 +991,7 @@ import Singularity.Valuation.T0EquivariantGluing
 import Singularity.Valuation.T0KummerKeyPolynomials
 import Singularity.Valuation.T0RationalDescent
 import Singularity.Valuation.T0DependentMove
+import Singularity.Valuation.T0DimensionCount
 import Singularity.Valuation.T6Proof
 import Singularity.Valuation.T6DefectOneCell
 import Singularity.Valuation.T7Tower
