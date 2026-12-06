@@ -30,7 +30,7 @@ Both results use the fact (F1): a finite extension of a closed subfield of `𝕄
 ## What is not proved
 
 * Target T5 is not proved.
-* The named statements `CompletionDerivation` (Lemma 9.10.1, part 1) and `EtaleExchangeRoot` (Theorem 9.10.3, parts 1 and 2) are not proved. The handbook proves them with the bound of Lemma 9.4.2 on derivatives, with Lemma 9.10.2 and with Hensel's lemma (Lemma 10.9.3).
+* This file does not prove the named statements `CompletionDerivation` (Lemma 9.10.1, part 1) and `EtaleExchangeRoot` (Theorem 9.10.3, parts 1 and 2). They are proved as `completionDerivation_holds` in `Singularity.Valuation.EtaleExchange.Derivation` and `etaleExchangeRoot_holds` in `Singularity.Valuation.EtaleExchange.Exchange`, with the bound of Lemma 9.4.2 on derivatives, with Lemma 9.10.2 and with Hensel's lemma (Lemma 10.9.3).
 * Part 3 of Lemma 9.10.1 and part 4 of Theorem 9.10.3 are not stated in Lean.
 
 ## References

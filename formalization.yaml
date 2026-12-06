@@ -34783,12 +34783,12 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.10.1, part 1, of the handbook, the conclusion. The map D is a derivation of L_V, the closure of K(V), that kills the subfield K, has D V = 1 and satisfies ν(D y) ≥ ν(y) - Λ.'
     - name: Singularity.T5EtaleExchange.CompletionDerivation
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.10.1, part 1, of the handbook, the derivation of a completion: if ν(V - a) ≤ Λ for each a algebraic over K, then L_V has a bounded derivation over K with D V = 1. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.10.1, part 1, of the handbook, the derivation of a completion: if ν(V - a) ≤ Λ for each a algebraic over K, then L_V has a bounded derivation over K with D V = 1. This is a definition of a proposition, not an axiom. It is proved by T5EtaleExchange.completionDerivation_holds.'
     - name: Singularity.T5EtaleExchange.EtaleExchangeRoot
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.10.3, parts 1 and 2, of the handbook, the étale exchange: if D ℓ ≠ 0, then there is V′ with V′ ∈ L_V and V ∈ L_{V′} that is a simple root of a polynomial with coefficients in K(ℓ). This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.10.3, parts 1 and 2, of the handbook, the étale exchange: if D ℓ ≠ 0, then there is V′ with V′ ∈ L_V and V ∈ L_{V′} that is a simple root of a polynomial with coefficients in K(ℓ). This is a definition of a proposition, not an axiom. It is proved by T5EtaleExchange.etaleExchangeRoot_holds.'
     - name: Singularity.T5EtaleExchange.IsBoundedDerivation.eq_zero_of_isInClosure
       kind: theorem
       status: proved
@@ -34809,6 +34809,62 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook. ExchangeFailureFieldExists p for a prime p from CompletionDerivation, EtaleExchangeRoot, AlgebraicPartSeparable, AlgebraicPartLinearDisjoint and SecondLevelTowerDegree. CriterionPartThree is not a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5EtaleExchange.hasse_bound
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.4.2, of the handbook, for polynomials over HahnSeries ℝ k. If each root r of P has ν(V - r) ≤ Λ, then the j-th Hasse derivative satisfies ν(P^[j](V)) ≥ ν(P(V)) - jΛ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5EtaleExchange.hasse_bound_aeval
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.4.2, of the handbook. If ν(V - a) ≤ Λ for each a algebraic over K, then the j-th Hasse derivative of A ∈ K[X] satisfies ν(A^[j](V)) ≥ ν(A(V)) - jΛ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5EtaleExchange.perturb_div
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.4.3, of the handbook. A quotient a/q of polynomials over K at V changes by a small amount when V moves by a small amount, with an explicit bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5EtaleExchange.completionDerivation_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.10.1, part 1, of the handbook. The named statement CompletionDerivation holds. The derivation is d/dV on K(V), extended to L_V by continuity. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5EtaleExchange.exists_root_of_contraction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 10, Lemma 10.9.3, of the handbook, in the contraction form that the proof of Theorem 9.10.3 uses. For a closed subfield L of HahnSeries ℝ k and P ∈ L[X] with P_1 = 1, ν(P_0) ≥ ρ + δ and ν(P_{m+1}) ≥ δ - mρ for m ≥ 1, there is a root E ∈ L with ν(E) ≥ ρ and P′(E) ≠ 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5EtaleExchange.mem_Lsub_of_perturb
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.10.2, of the handbook. If V′ ∈ L_V is close enough to V, then V ∈ L_{V′}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5EtaleExchange.etaleExchangeRoot_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.10.3, parts 1 and 2, of the handbook. The named statement EtaleExchangeRoot holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_of_etaleExchangeLeaves
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook. ExchangeFailureFieldExists p for a prime p from CompletionDerivation and EtaleExchangeRoot alone. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.criterionPartThree_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.11.3, part 3, of the handbook, for F_ex. The named statement CriterionPartThree holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.firstGeneratorTranscendental_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.71.9, part 4, first claim, of the handbook. The named statement FirstGeneratorTranscendental holds: t₁ is transcendental over L_{t₂}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.closureFormFails_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.71.9, part 4, of the handbook. The named statement ClosureFormFails holds: condition (C) fails for F_ex. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.71.9, of the handbook. The named statement ExchangeFailureFieldExists p holds for each prime p, with no hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.not_exchangeUnrestricted_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Proposition 9.71.2, part 5, of the handbook. (EX-un) is false for each prime p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.not_exchangeAll_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Proposition 9.71.2, part 5, of the handbook. (EX-all) is false for each prime p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5CoefficientCriterion.mem_of_eval_eq_zero
       kind: theorem
       status: proved
@@ -35627,12 +35683,12 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. The derivation ∂₁ is continuous: the distance of t₁ from K₀(t₁^p, t₂) is finite.'
     - name: Singularity.T5ExchangeForms.ExchangeAll
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. (EX-all) of Definition 9.71.1. It is false if ExchangeFailureFieldExists holds (T5ExchangeFailure.not_exchangeAll). This is a definition of a proposition, not an axiom.'
+      status: refuted
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. (EX-all) of Definition 9.71.1. This is a definition of a proposition, not an axiom. It is false for each prime p (T5ExchangeFailureHahn.not_exchangeAll_holds).'
     - name: Singularity.T5ExchangeForms.ExchangeUnrestricted
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. (EX-un) of Definition 9.71.1. It is false if ExchangeFailureFieldExists holds (T5ExchangeFailure.not_exchangeUnrestricted). This is a definition of a proposition, not an axiom.'
+      status: refuted
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. (EX-un) of Definition 9.71.1. This is a definition of a proposition, not an axiom. It is false for each prime p (T5ExchangeFailureHahn.not_exchangeUnrestricted_holds).'
     - name: Singularity.T5ExchangeForms.ExchangeClassONOne
       kind: statement
       status: open
@@ -35735,8 +35791,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. Theorem 9.4.10, part A4: h(B) is relatively algebraically closed in h(B(η)) if η has a finite distance from B and a transcendental type over B. A result of the literature. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailure.ExchangeFailureFieldExists
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. The field F_ex of Setting 9.71.6 exists, with the properties (F1) to (F4). T5ExchangeFailureHahn.exchangeFailureFieldExists_of reduces it to HahnAlgClosed and six named parts of Lemma 9.5.47, Theorem 9.71.8 and Theorem 9.71.9. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. The field F_ex of Setting 9.71.6 exists, with the properties (F1) to (F4). This is a definition of a proposition, not an axiom. It is proved for each prime p by T5ExchangeFailureHahn.exchangeFailureFieldExists_holds.'
     - name: Singularity.T5ExchangeFailure.not_isHenselianGoodPair
       kind: theorem
       status: proved
@@ -35851,8 +35907,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 5: [A(E) : N(E)] = ∞, in the form IsAlgebraicPartInfinite. T5ExchangeFailureHahn.towerInHenselization_of_towerDegree proves it from TowerDegree. It is proved by T5ExchangeFailureHahn.towerInHenselization_holds. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailureHahn.ClosureFormFails
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.9, part 4: condition (C) fails. This is a definition of a proposition, not an axiom. T5ExchangeFailureHahn.closureFormFails_of proves it from the named statements FirstGeneratorInPowerField (Theorem 9.71.9, part 7), CriterionPartThree (Theorem 9.11.3, part 3) and FirstGeneratorTranscendental (Theorem 9.71.9, part 4, first claim).'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.9, part 4: condition (C) fails. This is a definition of a proposition, not an axiom. It is proved by T5ExchangeFailureHahn.closureFormFails_holds.'
     - name: Singularity.T5ExchangeFailureHahn.FexData.orderTop_Bop
       kind: theorem
       status: proved
@@ -36047,12 +36103,12 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 7: t₁ ∈ F̂^p(x). It is proved by T5ExchangeFailureHahn.firstGeneratorInPowerField_holds. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailureHahn.CriterionPartThree
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series. Theorem 9.11.3, part 3, for F_ex: if F ⊆ L_V for some V ∈ F̂, then some tᵢ is not in F̂^p(x), and for each tᵢ ∉ F̂^p(x) the field F̂ is finite and separable over L_{tᵢ}. This is a definition of a proposition, not an axiom. T5ExchangeFailureHahn.criterionPartThree_of proves it from the named statements CompletionDerivation (Lemma 9.10.1, part 1) and EtaleExchangeRoot (Theorem 9.10.3, parts 1 and 2).'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series. Theorem 9.11.3, part 3, for F_ex: if F ⊆ L_V for some V ∈ F̂, then some tᵢ is not in F̂^p(x), and for each tᵢ ∉ F̂^p(x) the field F̂ is finite and separable over L_{tᵢ}. This is a definition of a proposition, not an axiom. It is proved by T5ExchangeFailureHahn.criterionPartThree_holds.'
     - name: Singularity.T5ExchangeFailureHahn.FirstGeneratorTranscendental
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 4, first claim: t₁ is transcendental over L_{t₂}. T5ExchangeFailureHahn.firstGeneratorTranscendental_of proves it from FiniteOverClosedIsClosed, SeparablePartDegree and AlgebraicPartInfiniteSecond. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 4, first claim: t₁ is transcendental over L_{t₂}. This is a definition of a proposition, not an axiom. It is proved by T5ExchangeFailureHahn.firstGeneratorTranscendental_holds.'
     - name: Singularity.T5ExchangeFailureHahn.FexSetting.criterion_first
       kind: theorem
       status: proved
