@@ -46860,3 +46860,79 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Theorem 9.87.5 of the handbook with the repair R2 (b). CompletionNormal and CompletionKrullDim give IsolationCriterion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.theorem2_part1
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Theorem 11.54.2, part 1: the rank count. If the values of y and of a basis of K give a basis of the value group of E, then the value group of K has rational rank one less. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.theorem2_part2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Theorem 11.54.2, part 2: if the value group is p-divisible, then the quotient by the value group of the subfield is infinite. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.abhyankar_subfield_codim_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Theorem 11.54.2: the rank statement for an Abhyankar subfield of codimension one. The regular local rings of [KK05] enter as hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.not_pDivisible_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Exercise 3: if E = K(y) and the multiples of the value of y are not in the value group of K, then the value group of E is not p-divisible. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.theorem3_part1
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Theorem 11.54.3, part 1: the set of exponents has an element of least value, and the minimal exponents form a finite set, by the lemma of Dickson. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.theorem3_part2_core
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Theorem 11.54.3, part 2: the residue of the bracket in the local ring. The expansion in k[[Y]] enters as a hypothesis. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.theorem3_part3
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Theorem 11.54.3, part 3: in characteristic p the leading vector of T = {c*} is not zero. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.theorem3_part4_indep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Theorem 11.54.3, part 4: if c* and r0 are independent, then the leading vector is zero if and only if c is a root of P of multiplicity at least 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.theorem3_part4_dep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Theorem 11.54.3, part 4: if c* = l r0, then the leading vector is zero if and only if the derivative of X^l P vanishes at c. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.theorem3_part4_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Theorem 11.54.3, part 4: over a perfect field of characteristic p with all shifts in p Z, the leading vector is Q(c)^p c*. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.corollary4
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Corollary 11.54.4: if all the exponents of N(f) have the same last coordinate, then an exponent of least value is the only element of T, and its leading vector is not zero. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.exists_primitive_line
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Exercise 5, part 2: two points of Z^2 lie on a line e + Z n with n primitive. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.corollary5_part2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Corollary 11.54.5, part 2: the regrouped Laurent monomials are distinct, so a nonzero Laurent polynomial stays nonzero. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.proposition6
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Proposition 11.54.6: the ties on the line and the divisibility of the index. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.exercise1
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Exercise 1: if gamma1, gamma2, gamma3 are independent over Q, then gamma2 and gamma3 do not both lie in Q gamma1 + Q tau. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.b2_not_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Example 11.54.7, part 3: b2 and U theta^p + V are not p-th powers, since a derivation does not kill them. The derivations are hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.b3_not_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Proposition 11.54.8, part 1: b3 is not a p-th power, since a derivation does not kill it. The derivation is a hypothesis. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.proposition8_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Proposition 11.54.8, part 2: if an element of the p-th powers adjoined b3 is g y^beta with g nonzero in K, then p divides beta. The derivation with value 1 on y is a hypothesis. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.fermat_cubic_smooth
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Proposition 11.54.8, part 2: if 3 is not zero, the cubic X^3 + x2^3 = theta Z^3 is smooth. Its genus is not in Lean. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
