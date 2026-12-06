@@ -43722,3 +43722,151 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 4, of the handbook: w(M_i) = 1 - theta^i, w(n_i) = theta^i (2 - sqrt 2) > 0 and w(M_i) tends to 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.exists_lt_of_finset
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.3, parts 2 and 3, of the handbook. If the values of the elements with a property are arbitrarily small, there is such an element with value below each bound of a finite set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.exists_approx_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.3, part 3, of the handbook. By density there is a ∈ E with v(t - a) below each bound of a finite set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.eval_sub_eval_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.3, part 1, of the handbook. The Taylor expansion of Q(a) - Q(α) at α. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.valuation_eval_sub_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.3, part 1, of the handbook. If the Taylor coefficients of Q at α with j ≥ 1 have value at most μ and v(a - α) ≤ 1, then v(Q(a) - Q(α)) ≤ μ v(a - α). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.valuation_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.3, part 1, of the handbook. The values ν(Q_i(a)) = ν(s_i) and ν(f′(a)) = η_f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.valuation_eval_le_of_root
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.3, part 1, of the handbook. The bound on ν(f(a)) at a root α of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.exists_leastTerm
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 4, of the handbook. The least term ϖ₀ = J^[j₀](c) ℓ^j₀ with j₀ ≥ 1 of the expansion of J at c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.valuation_eval_le_leastTerm
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.4 and Lemma 9.100.5, Step 4, of the handbook. ν(J(c + ℓ e)) ≥ ν(ϖ₀) when ν(e) = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.valuation_theta_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, the claim of Step 4, of the handbook. ν(θ) > 0 for θ = d Q(c)²/ϖ₀. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.hasFiniteDistance_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Proof of Corollary 9.100.15 of the handbook. The distance is monotone, so dist(t₂, K₀) ≤ λ₂. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.exists_step3
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 3, of the handbook. dist(t, E) < ∞ gives d and a with ν(t - a) > ν(d) > dist. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.exists_pow_mul_of_natDegree_pos
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 7, of the handbook. ψ(c₀ + Y) - ψ(c₀) = Y^e ρ₁(Y) with e ≥ 1 and ρ₁(0) ≠ 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.aeval_shift_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 7, of the handbook. The identity ψ(c₀ + w) - ψ(c₀) = w^e ρ₁(w) in a k-algebra. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.isUnit_aeval_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 7, of the handbook. ρ₁(w) is a unit when ρ₁(0) ≠ 0 and w is in the maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.sub_mem_of_congr
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 7, of the handbook. The congruence of η₀ modulo the monomial parameters. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.sum_sub_aeval_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 7, of the handbook. The residues ζ̄_j of the ζ_j give Σ ζ_j y^j ≡ ψ(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.le_radical_of_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 7, of the handbook. If (w, u) generate the maximal ideal and η ≡ w^e υ modulo (u), then (u, η) is a system of parameters. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5LemmaQF.step7_le_radical
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 7, of the handbook. η = η₀ - ψ(c₀) lies in the maximal ideal, and (u, η) is a system of parameters. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CPTwoPrime.IsKrasnerTower
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.100.1 of the handbook. Definition: a Krasner tower, with (R2), (R3) and (R4) and no rationality condition.'
+    - name: Singularity.T5CPTwoPrime.isKrasnerApproximable_of_isKrasnerTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Proposition 9.100.14 of the handbook, the direction only if, over each field L ⊇ U. It does not use (R2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CPTwoPrime.isKrasnerApproximant_of_close
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), The ultrametric step of the proof of Theorem 9.100.12 of the handbook: κ_L(b) = κ_L(s) < ν(t - b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CPTwoPrime.FactBKrasnerStep
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), The step of the proof of Theorem 9.100.12 of the handbook with Fact B of Section 9.16 and Krasner lemma (Theorem 4.2.9). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5CPTwoPrime.exists_isKrasnerTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.100.12 (Theorem B) of the handbook from FactBKrasnerStep: Krasner approximable over L gives a Krasner tower over U. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CPTwoPrime.ChartStepSeven
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5 of the handbook. Definition: the data that Step 7 uses.'
+    - name: Singularity.T5CPTwoPrime.radical_of_chartStepSeven
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 7, of the handbook gives the radical condition of KrasnerChoices: (u, η) is a system of parameters in C₁. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CPTwoPrime.LemmaQFChoices
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 6, with Construction 9.96.9 and Theorem 9.85.14 of the handbook: the choices of Section 4 of the note tstar with the data of Step 7 in place of the radical condition. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5CPTwoPrime.krasnerChoices_of_lemmaQFChoices
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), The chart part of KrasnerChoices from Lemma 9.100.5, Step 7, of the handbook. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CPTwoPrime.TowerChoices
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.100.10, items (a) to (f), of the handbook: a Krasner tower gives the choices of Lemma QF. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5CPTwoPrime.hasPropertyM_of_isKrasnerTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.100.10 (Theorem A) of the handbook: T* without (R0) and (R1), from a state, IsolationCriterion and TowerChoices. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CPTwoPrime.krasnerClassGeTwo
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.15 of the handbook. Definition: the data with m ≥ 2 and CKA(E₂, t₁) or CKA(E₁, t₂).'
+    - name: Singularity.T5CPTwoPrime.TowerOfApproximable
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.100.12 with Lemma 9.98.4 of the handbook on one field, in both orders. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5CPTwoPrime.TheoremAInputs
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Proof of Corollary 9.100.15 of the handbook. Definition: the inputs of Theorem A on one field.'
+    - name: Singularity.T5CPTwoPrime.hasPropertyM_of_theoremAInputs
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.15 of the handbook on one field, from the inputs of Theorem A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CPTwoPrime.CorollaryInputs
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.17 of the handbook. Definition: the inputs of Theorem A on each field of the data of T5-R in the class.'
+    - name: Singularity.T5CPTwoPrime.propertyMKrasner_of_inputs
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.17, part 1, of the handbook: M on the class for every m ≥ 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CPTwoPrime.cpTwoPrime_of_inputs
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.17 of the handbook: CP2′ for the class, from the inputs of Theorem A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CPTwoPrime.krasnerN_of_inputs
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.17 of the handbook: (N1-K) and (N2-K) for the class, from the inputs of Theorem A. The axioms are propext, Classical.choice and Quot.sound.'

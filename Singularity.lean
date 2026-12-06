@@ -865,6 +865,8 @@ import Singularity.Valuation.T5RationalKrasnerTower
 import Singularity.Valuation.T5FexKrasnerTower
 import Singularity.Valuation.T5PolynomialChart
 import Singularity.Valuation.T5KrasnerChartParts
+import Singularity.Valuation.T5LemmaQF
+import Singularity.Valuation.T5CPTwoPrime
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5FullGoodRing
 import Singularity.Valuation.T5KindOneM

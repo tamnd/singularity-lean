@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5LemmaQF.lean` and `Singularity/Valuation/T5CPTwoPrime.lean` for Target T5 (milestone S13, issue #678), from Section 9.100 of the handbook. `T5LemmaQF` proves the estimates of Lemmas 9.100.3 and 9.100.4 and Steps 3, 4 and 7 of Lemma QF (Lemma 9.100.5), with the claim $\nu(\theta) > 0$ (`valuation_theta_lt_one`) and the system of parameters $(u, \eta)$ (`step7_le_radical`). `T5CPTwoPrime` defines Krasner towers (Definition 9.100.1), proves the direction "only if" of Proposition 9.100.14, proves Theorem B (Theorem 9.100.12) from the named statement `FactBKrasnerStep`, proves the chart part of `KrasnerChoices` from Lemma QF (`krasnerChoices_of_lemmaQFChoices`), and gives Theorem A (Theorem 9.100.10) and Corollary 9.100.17 (M, CP2', (N1-K) and (N2-K) on the Krasner class for every $m \ge 2$) from the named statements `LemmaQFChoices`, `TowerChoices`, `TowerOfApproximable` and `IsolationCriterion`. These named statements are not proved. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
 ### Fixed
 
 - Fix `formalization.yaml` (G1.4, tracking issue #1232). Add the missing entries for `Singularity.General.G3`, `Singularity.General.G7GroundField.g7_iff_ground` and the declarations of `Singularity/General/G4LayerI/Kernels.lean` (with `G4_iff_kernelThreeEveryDim` and the G4-4 split), each with the key `target`. Fix three entries that did not follow the schema: `T3CaseDAtMostM.IsHRFamily` (status `statement` becomes `proved`), `T3HRSmall.CompletionIsAlgClosed` (kind `statement`, status `known`) and `T3ChartStepInput.stepInput` (kind `def` becomes `definition`).
