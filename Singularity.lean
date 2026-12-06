@@ -843,6 +843,7 @@ import Singularity.Valuation.T5SepNG
 import Singularity.Valuation.T5SepOpen
 import Singularity.Valuation.ClosurePerturbation
 import Singularity.Valuation.T5ClosureCoordinate
+import Singularity.Valuation.T5CompletionCoordinate
 import Singularity.Valuation.BoundedDerivationExtension
 import Singularity.Valuation.T5DensePurelyInseparable
 import Singularity.Valuation.T5FrobeniusLadder
