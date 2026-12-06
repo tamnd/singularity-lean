@@ -27606,6 +27606,82 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, Volume 9, Lemma 14.33.1 of the handbook. Part 1, first claim, for a value group: for a valuation ring V and a prime p, rho of the value group of V is at most the rational rank of V. Parts 2 to 4 of Lemma 14.33.1 are not in Lean. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.pow_le_comap_pow
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. A local homomorphism f of local rings maps the N-th power of the maximal ideal of R into the N-th power of the maximal ideal of S. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.truncationMap
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 3: the ring map R/m^N to S/m''^N that a local homomorphism f of local rings induces. This is a definition. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.truncationMap_mk
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. The truncation map sends the class of r to the class of f r. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.exists_sub_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. If the map of residue fields is surjective, each s in S is f r modulo the maximal ideal of S. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.exists_sub_mem_pow_succ
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 3, the step of the induction: if m S = m'' and each s in S is f r modulo m'', then each t in m''^k is f r modulo m''^(k+1) for some r in m^k. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.exists_sub_mem_pow
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 3: if m S = m'' and the map of residue fields is surjective, each s in S is f r modulo m''^N, for each N. No flatness is needed. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.truncationMap_surjective
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 3, surjectivity: if m S = m'' and the map of residue fields is surjective, then R/m^N to S/m''^N is surjective. No flatness is needed. The handbook counts lengths; the proof here is elementary. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.pow_le_map_comap
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. If m S = m'' and J contains m''^N, then m''^N is contained in (J meet R) S. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.map_comap_of_pow_le
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 4: if m S = m'' and the map of residue fields is surjective, then (J meet R) S = J for each ideal J of S that contains a power of m''. No flatness is needed. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.faithfullyFlat
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. A flat local homomorphism of local rings is faithfully flat, from Mathlib. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.comap_map_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. [Mat, Theorem 7.5]: for a flat local homomorphism of local rings, I S meet R = I for each ideal I of R. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.comap_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. For a flat local homomorphism of local rings with m S = m'', the contraction of m''^N is m^N. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.truncationMap_bijective
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 3: if S is a flat R-algebra, the algebra map is local, m S = m'' and the map of residue fields is surjective, then R/m^N to S/m''^N is bijective for each N. In the handbook these hypotheses are part 2 of Theorem 14.38.3, which is not in Lean. The isomorphism of completions is not in Lean. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.truncationEquiv
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 3: the ring isomorphism R/m^N to S/m''^N under the hypotheses of truncationMap_bijective. This is a definition. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.truncationEquiv_mk
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. The ring isomorphism truncationEquiv sends the class of r to the class of its image. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.punctualOrderIso
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 4, first claim: under the hypotheses of truncationMap_bijective, I to I S is an order isomorphism from the ideals of R that contain a power of m onto the ideals of S that contain a power of m'', with the inverse J to J meet R. This is a definition with its proofs. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.punctualOrderIso_apply
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. punctualOrderIso sends I to I S. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.punctualOrderIso_symm_apply
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. The inverse of punctualOrderIso sends J to J meet R. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.quotientMap_map_bijective
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 4, second claim: under the hypotheses of truncationMap_bijective, R/I to S/I S is bijective for each ideal I of R that contains a power of m. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T9Assembly.TaylorBound
       kind: statement
       status: proved
