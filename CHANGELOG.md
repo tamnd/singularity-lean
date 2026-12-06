@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.22 - 2026-12-06
+
+This release adds five modules. For Target T5 it proves Lemma 11.31.3 (full good rings of corank 2 from M), so Theorem 9.77.2 and Corollary 9.77.3 hold with no named hypothesis. It proves Theorem 9.66.6, part 3 (M on the pairs of kind (K1)), and Lemma 9.60.1, which removes Theorem 9.8.4 from it. It proves the degrees of the tower of F_ex (Theorem 9.71.8, part 1) from one smaller named statement. For Target T7 it adds the core of bounded arcs and the toric process for case D.
+
 ### Added
 
 - Prove the algebraic and combinatorial core of bounded arcs and the toric process for case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7BoundedArcs.lean` (Volume 9, Section 11.45). `Singularity.T7BoundedArcs.piPart_toricSeq` is the normal form of Lemma 11.45.1, part 1, and `Singularity.T7BoundedArcs.toricSeq_indep` shows that the leading line, the kind, the height and the nondegeneracy do not depend on the choices N_i. `Singularity.T7BoundedArcs.not_isDegenerate_toricSeq` is Theorem 11.45.2 at the level of the coefficients, `Singularity.T7BoundedArcs.eq_pow_of_isLeadingStepPoint` and `Singularity.T7BoundedArcs.second_kind_height_one` are Lemma 11.45.3, `Singularity.T7BoundedArcs.rigid_line` is the algebra of Theorem 11.45.7, parts 1 and 2, `Singularity.T7BoundedArcs.exists_bound_of_finite` is the lemma of König for Lemma 11.45.9, and `Singularity.T7BoundedArcs.example_D` and `Singularity.T7BoundedArcs.exercise_five` are Example 11.45.10 and Exercise 5. The steps that use the claim of Lemma 11.42.11 are hypotheses, and the docstrings say so.
