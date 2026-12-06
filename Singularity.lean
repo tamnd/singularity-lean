@@ -875,6 +875,7 @@ import Singularity.Valuation.T5TheoremB
 import Singularity.Valuation.T5LemmaQFSteps
 import Singularity.Valuation.T5ChartSolves
 import Singularity.Valuation.T5ConstructionQF
+import Singularity.Valuation.T5QFChartCore
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5FullGoodRing
 import Singularity.Valuation.T5KindOneM
