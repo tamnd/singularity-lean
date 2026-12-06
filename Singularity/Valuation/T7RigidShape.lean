@@ -1,6 +1,6 @@
 /-
-Copyright (c) 2026 The Singularity Lean authors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T7BoundedArcs
 import Mathlib.FieldTheory.Perfect
@@ -9,7 +9,42 @@ import Mathlib.Data.Pi.Interval
 /-!
 # Frobenius twists and rigid processes of height two (Target T7)
 
-DOC
+This module is part of the work on Target T7 (issue #685), Level 7, box B7, case D. It formalizes the algebraic and combinatorial core of Section 11.47 of Volume 9 of the handbook, "Frobenius twists and rigid processes of height two". It uses the arcs, the Taylor polynomials and the weights of `Singularity.Valuation.T7BoundedArcs`, and the leading lines of `Singularity.Valuation.T7NewtonHeight`.
+
+## The model
+
+A class `ρ ∈ C_p = {0, …, p - 1} ^ m` is a map `κ → Fin p`, and `cls ρ` is its vector in `ℤ ^ m`. For `p = 2` the sum modulo `2` is `classXor` and the operation `σ \ ρ` is `classDiff`. An element of `k[x ^ {±1}, t]` is an element of `k[(κ → ℤ) × ℕ]`, and the ring `k[x ^ {±1}, u]` with the variables `u_σ` is `URing`. The Laurent monomial `x ^ A` is `xN`, and in a commutative ring `S` the monomials are given by a monoid map `X`, with `xc X ρ = X(ρ)`. The value `F(x, φ)` is `evalHom X (powersHom H φ) F`, and `tEval` is the substitution `t ↦ ∑_σ x ^ σ u_σ ^ p` (`tSum`). The sums `∑_ρ x ^ ρ r_ρ ^ p` form the subsemiring `frobSum`.
+
+The Hahn field `𝓗` is not in Lean. So the direct sum `𝓗 = ⊕_ρ x ^ ρ 𝓗_p`, the projections `e_ρ` and the components `φ_σ` of a Hahn series are not in Lean. The results below are the identities in a polynomial ring or in any commutative ring of characteristic `p`, and the uniqueness in `k[x ^ {±1}][N]`.
+
+## Main results
+
+* `cls_add_cls_classXor` and `two_smul_cls_classDiff` (Exercise 1): `σ + (σ ⊕ ρ) = ρ + 2 (σ \ ρ)` and `2 (σ \ ρ) + ρ - (σ ⊕ ρ) = σ`. `exercise1_check` is the check of Lemma 11.47.1, part 2, for `F = x ^ 3 t ^ 3`.
+* `isFrobSum_eval`, `existsUnique_components` and `eval_eq_sum_components` (Lemma 11.47.1, part 1): unique `𝓡_ρ ∈ k[x ^ {±1}, u]` with `F(x, ∑_σ x ^ σ u_σ ^ p) = ∑_ρ x ^ ρ 𝓡_ρ ^ p`, and `F(x, ∑_σ x ^ σ φ_σ ^ p) = ∑_ρ x ^ ρ 𝓡_ρ(x, (φ_σ)) ^ p` in each commutative `k`-algebra. The uniqueness is `eq_zero_of_sum_xc_pow`.
+* `sum_sq_add_mul_sum_sq` and `components_eq_of_char_two` (Lemma 11.47.1, part 2): for `p = 2` and `F = P + t Q`, `𝓡_ρ = P_ρ(x, t) + ∑_σ x ^ (σ \ ρ) u_σ Q_(σ ⊕ ρ)(x, t)`.
+* `existsUnique_frob_of_dvd` and `eval_eq_sum_frob` (Lemma 11.47.1, part 3): if each exponent of `t` in `F` is a multiple of `p`, then `F = ∑_ρ x ^ ρ R_ρ ^ p` with unique `R_ρ ∈ k[x ^ {±1}, t]`, and `F(x, φ) = ∑_ρ x ^ ρ R_ρ(x, φ) ^ p`.
+* `exercise2_derivative`, `exercise2_odd` and `exercise2_even` (Exercise 2): for `F = P + t Q` with `P, Q ∈ k[t ^ 2]` in characteristic `2`, `∂F/∂t = Q`, `F ^ [2 l + 1] = Q ^ [2 l]` and `F ^ [2 l] = P ^ [2 l] + t Q ^ [2 l]`.
+* `le_of_mem_leadingLine_rowZero`, `mem_leadingLine_filter` and `lt_of_eq_add` (Lemma 11.47.2, part 1): a point `(E, 0)` of the leading line is the initial exponent of the row `0`, and `g_{j+1} = g_j + h w(n_{j+1})` increases strictly.
+* `exists_eq_add_smul` and `exists_class_rowZero` (Lemma 11.47.2, part 2): if `p ∣ h`, then the class `ρ*` of `E_j` does not depend on `j ≥ J`, and `ρ* ≠ 0`.
+* `substT_twist_single` and `taylorPoly_twist` (the literal Frobenius twist after Theorem 11.47.4): for `F₀ = G(x, t ^ p)`, `Ψ_j(T) = Ψ^G_j(T ^ p)` along the arc `ψ^(p)`.
+* `mul_sum_sq` (the identity of Theorem 11.47.6, part 2): `(∑_σ x ^ σ e_σ ^ 2) (∑_ρ x ^ ρ b_ρ ^ 2) = ∑_ρ x ^ ρ (∑_σ x ^ (σ \ ρ) e_σ b_(σ ⊕ ρ)) ^ 2`.
+* `coeff_one_X_add_C_sq`, `exponent_rowTwo`, `eq_mul_sq_of_add_eq_zero`, `add_le_of_forall_lt`, `taylor_degree_two`, `cancel_char_two`, `degree_two_sum_sq`, `step_five_bound` and `step_six` (Steps 1 to 6 of the proof of Theorem 11.47.8): the characteristic `2` identities and the inequalities of the proof.
+* `finite_of_contraction` and `not_injective_of_contraction` (Steps 6 and 7 of the proof of Theorem 11.47.8): the contraction of supports. A set of exponents with values in `[γ₀, Λ)` that is closed under the step `A = L + (A' - σ) / 2` of Step 6 is finite, so the exponents of an arc cannot have this closure.
+* `example_exponents`, `example_values`, `exercise3_F₁` and `exercise3_F₂` (Example 11.47.10 and Exercise 3): the exponents `D + 2 M_{i+1}`, the values `g_0 < g_1 < g_2` and `w(π(f̂)) > Λ`, and the polynomials `F_1` and `F_2`.
+* `pellM_mod_two_periodic`, `pellM_class_frequently` and `hasSum_two_pellVec` (Exercise 6): the classes of the `M_i` of the Pell arc have the period `4` and each of the four classes occurs infinitely often, and the doubled arc has the bound `√2`.
+
+## What is not proved
+
+* The Hahn field is not in Lean. So the projections `e_ρ`, the components `φ_σ` of a Hahn series and the direct sum `𝓗 = ⊕_ρ x ^ ρ 𝓗_p` are not in Lean. Lemma 11.47.1 is in Lean for a value `∑_σ x ^ σ φ_σ ^ p` in any commutative `k`-algebra, not for `e_ρ(F(x, φ))`.
+* Lemma 11.47.2 is in Lean at the level of the exponents and the values. The relation `E_{j+1} = E_j + h n_{j+1}` of Lemma 11.45.3, part 2, and the relation `g_{j+1} = g_j + h w(n_{j+1})` are hypotheses of `exists_class_rowZero` and `lt_of_eq_add`, and the docstrings say so. The equality `w(e_ρ*(F₀(x, ψ_{<j}))) = g_j` needs `e_ρ*` and is not in Lean.
+* Lemma 11.47.3, Theorems 11.47.4 and 11.47.5, and Corollaries 11.47.7 and 11.47.9 use the claim of Lemma 11.42.11, and are not in Lean.
+* Theorem 11.47.6, parts 1, 3 and 4, uses the Hahn field and Lemma 6.10.1, and is not in Lean. Only the identity of part 2 is.
+* Theorem 11.47.8 is in Lean at the level of its steps. The facts of Steps 5 and 6 about the arc `ψ` (that `Ls` is finite and that each exponent of `ψ` outside `α` has the form of Step 6) are hypotheses of `finite_of_contraction`, and its docstring says so.
+* Exercises 4 and 5 and Problem 11.47.11 are not in Lean. The problem is open.
+
+## References
+
+* The handbook, Volume 9, Section 11.47 (Lemmas 11.47.1 and 11.47.2, Theorems 11.47.6 and 11.47.8, Example 11.47.10, Exercises 1, 2, 3 and 6), and Sections 11.42, 11.44 and 11.45.
 -/
 
 open Finset AddMonoidAlgebra
@@ -239,6 +274,7 @@ theorem isFrobSum_xc_mul (X : Multiplicative (κ → ℤ) →* H) (ρ : κ → F
   · intro h
     exact absurd (Finset.mem_univ ρ) h
 
+omit [CharP H p] in
 /-- **Lemma 11.47.1, part 1, one monomial** (Volume 9 of the handbook). `x ^ A r ^ p` with
 `A = ρ + p B` is `x ^ ρ (x ^ B r) ^ p`. -/
 theorem isFrobSum_monomial (X : Multiplicative (κ → ℤ) →* H) (A : κ → ℤ) (r : H) :
@@ -393,15 +429,17 @@ instance charP_laurent {N : Type*} [AddCommMonoid N] : CharP k[(κ → ℤ) × N
 noncomputable def tEval : k[(κ → ℤ) × ℕ] →ₐ[k] URing κ k p :=
   evalHom xN (powersHom _ (tSum xN uVar))
 
+omit hp [CharP k p] in
 theorem tEval_xN (A : κ → ℤ) :
     tEval (p := p) ((xN : Multiplicative (κ → ℤ) →* k[(κ → ℤ) × ℕ]) (Multiplicative.ofAdd A)) =
       (xN : Multiplicative (κ → ℤ) →* URing κ k p) (Multiplicative.ofAdd A) :=
   evalHom_xN _ _ A
 
+omit hp [CharP k p] in
 theorem tEval_t :
     tEval (p := p) (single ((0 : κ → ℤ), 1) (1 : k)) = tSum xN (uVar (k := k)) := by
-  rw [tEval, evalHom_single]
-  simp
+  rw [tEval, evalHom_single, map_one, one_mul, ofAdd_zero, map_one, one_mul, powersHom_apply,
+    toAdd_ofAdd, pow_one]
 
 /-- The `p`-th power of an element of `k[M]` in characteristic `p`. -/
 theorem pow_char_eq_sum {M : Type*} [AddCommMonoid M] (D : k[M]) :
@@ -476,7 +514,8 @@ theorem existsUnique_components [PerfectRing k p] (F : k[(κ → ℤ) × ℕ]) :
   funext ρ
   have h : ∑ ρ, xc xN ρ * (R' ρ - R ρ) ^ p = 0 := by
     simp only [sub_pow_char, mul_sub, Finset.sum_sub_distrib]
-    rw [← hR', ← hR, sub_self]
+    rw [← hR', ← hR]
+    exact sub_self _
   exact sub_eq_zero.1 (eq_zero_of_sum_xc_pow hN _ h ρ)
 
 /-- The evaluation `u_σ ↦ φ_σ` of the variables of `URing`. -/
@@ -501,6 +540,7 @@ theorem uEval_uVar {H : Type*} [CommRing H] [Algebra k H] (X : Multiplicative (�
   · intro h
     exact absurd (Finset.mem_univ σ) h
 
+omit hp [CharP k p] in
 /-- **Lemma 11.47.1, part 1, the value at `φ`** (Volume 9 of the handbook). Let `𝓡_ρ` be the
 elements of `existsUnique_components`, let `H` be a commutative `k`-algebra, and let `φ_σ ∈ H`.
 Then `F(x, ∑_σ x ^ σ φ_σ ^ p) = ∑_ρ x ^ ρ 𝓡_ρ(x, (φ_σ)) ^ p`. In the Hahn field `𝓗` the element
@@ -567,7 +607,7 @@ theorem existsUnique_frob_of_dvd [PerfectRing k p] (F : k[(κ → ℤ) × ℕ])
       congr 1
       ext
       · simp
-      · simp [hb, mul_comm]
+      · simp [hb]
     rw [e]
     exact isFrobSum_monomial _ _ _
   obtain ⟨R, hR⟩ := hmem
@@ -581,10 +621,10 @@ theorem existsUnique_frob_of_dvd [PerfectRing k p] (F : k[(κ → ℤ) × ℕ])
     rw [← hR', ← hR, sub_self]
   exact sub_eq_zero.1 (eq_zero_of_sum_xc_pow hN _ h ρ)
 
+omit hp [CharP k p] in
 /-- **Lemma 11.47.1, part 3, the value at `φ`** (Volume 9 of the handbook). If
 `F = ∑_ρ x ^ ρ R_ρ ^ p`, then `F(x, φ) = ∑_ρ x ^ ρ R_ρ(x, φ) ^ p` for each `φ` in a commutative
 `k`-algebra. -/
-omit hp [CharP k p] in
 theorem eval_eq_sum_frob {H : Type*} [CommRing H] [Algebra k H] (X : Multiplicative (κ → ℤ) →* H)
     (φ : H) {F : k[(κ → ℤ) × ℕ]} {R : (κ → Fin p) → k[(κ → ℤ) × ℕ]}
     (hR : F = ∑ ρ, xc xN ρ * R ρ ^ p) :
@@ -728,8 +768,8 @@ section Twist
 
 variable {κ : Type*} {k : Type*} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p]
 
-/-- The twist `t ↦ t ^ p` on a monomial. -/
 omit [Fact p.Prime] [CharP k p] in
+/-- The twist `t ↦ t ^ p` on a monomial. -/
 theorem substT_twist_single (a : (κ → ℤ) × ℕ) (r : k) :
     substT (single (0, p) 1) (single a r) = single (a.1, p * a.2) r := by
   rw [substT_single, single_pow, one_pow, single_mul_single, mul_one]
