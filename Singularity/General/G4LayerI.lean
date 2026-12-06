@@ -18,7 +18,7 @@ This is the root file of the folder `Singularity/General/G4LayerI`, the Lean wor
 
 ## Files
 
-* `Kernels.lean`: the kernels K2 and K3 in every dimension, and their relation to G4 and to the assembly.
+* `Kernels.lean`: the kernels K2 and K3 in every dimension, the complete part of the cells as a separate hypothesis, and their relation to G4 and to the assembly.
 * `Parts.lean`: the cells `(r, s)` with `2 ≤ s` and their parts (the complete part, `Z(r, s)` and `N(r, s)`), the trichotomy, and K3 as local uniformization on the open parts.
 * `PartCount.lean`: the count of the cells and of the open parts, `2m - 5` open parts in dimension `m` and `(n - 3)(n - 1)` in the dimensions `4 ≤ m ≤ n`.
 -/
