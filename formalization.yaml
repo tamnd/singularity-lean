@@ -37345,6 +37345,42 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, Theorem 9.84.1, part 2, by one chart. Corollary 9.84.7, part 4: in the kernel case M of the field E_i gives M(F), without the hypothesis ValueTranscendentalAscent.'
+    - name: Singularity.T5ValueAscentFamily.IsValueTranscendentalFamily
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along a value-transcendental family. Definition: the family y is value-transcendental over K. Each y_j is not zero, and a relation v(a) = prod v(y_j)^(c_j) with a in K not zero gives c = 0.'
+    - name: Singularity.T5ValueAscentFamily.isValueTranscendentalFamily_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along a value-transcendental family. The definition is the condition of Theorem 9.84.1: the values of the y_j are linearly independent over Q modulo the divisible hull of the value group of K.'
+    - name: Singularity.T5ValueAscentFamily.IsValueTranscendentalFamily.isValueTranscendental_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along a value-transcendental family. The first element y_0 of a value-transcendental family is value-transcendental over K.'
+    - name: Singularity.T5ValueAscentFamily.IsValueTranscendentalFamily.tail
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along a value-transcendental family. The family (y_1, ..., y_r) is value-transcendental over K(y_0).'
+    - name: Singularity.T5ValueAscentFamily.exists_valuation_eq_prod
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along a value-transcendental family. Theorem 9.84.1, part 1, on the value group: each value of K(y) is v(a) prod v(y_j)^(n_j) with a in K not zero and n in Z^r.'
+    - name: Singularity.T5ValueAscentFamily.eq_of_valuation_mul_prod_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along a value-transcendental family. Theorem 9.84.1, part 1, on the value group: the integer vector n is unique.'
+    - name: Singularity.T5ValueAscentFamily.hasPropertyM_comap_adjoin_simple
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along a value-transcendental family. The step of the induction: M(K) gives M(K(y)) for y value-transcendental over an intermediate field K, with the restrictions of V.'
+    - name: Singularity.T5ValueAscentFamily.hasPropertyM_comap_adjoin_family
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along a value-transcendental family. M(K) gives M(K(y)) for a value-transcendental family y, by induction on r.'
+    - name: Singularity.T5ValueAscentFamily.hasPropertyM_of_isValueTranscendentalFamily
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along a value-transcendental family. Theorem 9.84.1, part 2: if the residue field of V is k and F = K(y_1, ..., y_r) with y value-transcendental over K, then M(K) gives M(F). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5ExchangeCellFour.memClosure_of_isAlgebraic_base
       kind: theorem
       status: proved

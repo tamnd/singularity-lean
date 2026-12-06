@@ -32,7 +32,7 @@ Let `(A_0, D_0)` be a state of `F`, and let `Σ` be a finite set of nonzero elem
 ## What is not proved
 
 * Lemma 11.31.2 and Proposition 11.31.4 are not stated in the form of the handbook, with good rings and the property MG. The proof of `ValueTranscendentalAscent` here does not need them.
-* Theorem 9.84.1, part 2, for a family of `r` elements follows by induction on `r`. The induction is not written here.
+* Theorem 9.84.1, part 2, for a family of `r` elements follows by induction on `r`. The induction is in `Singularity.Valuation.T5ValueAscentFamily` (`Singularity.T5ValueAscentFamily.hasPropertyM_of_isValueTranscendentalFamily`).
 
 ## References
 
