@@ -13,5 +13,5 @@ This module collects the files of the Lean work on Target T5 (milestone S13, iss
 ## Files
 
 * `Singularity.Valuation.EtaleExchange.Basic`: closed subfields of `HahnSeries ℝ k`, the field `L_V`, bounded derivations and their kernels. It proves Lemma 9.10.1, part 2 (`ker ∂ ⊆ L^p(x)`), and Theorem 9.10.3, part 3, for an arbitrary subfield `K`, and states Lemma 9.10.1, part 1, and Theorem 9.10.3, parts 1 and 2, as the named statements `CompletionDerivation` and `EtaleExchangeRoot`.
-* `Singularity.Valuation.EtaleExchange.CriterionPartThree`: the named statement `CriterionPartThree` (Theorem 9.11.3, part 3, for `F_ex`) from `CompletionDerivation`, `EtaleExchangeRoot` and `FiniteOverClosedIsClosed`.
+* `Singularity.Valuation.EtaleExchange.CriterionPartThree`: the named statement `CriterionPartThree` (Theorem 9.11.3, part 3, for `F_ex`) from `CompletionDerivation` and `EtaleExchangeRoot`, with the fact (F1) from `Singularity.Valuation.T5ClosureFormLeaves`.
 -/

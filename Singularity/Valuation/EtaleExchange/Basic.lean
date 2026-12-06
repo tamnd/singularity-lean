@@ -23,9 +23,9 @@ This file is part of the Lean work on Target T5 (milestone S13, issue #678), Vol
 * `IsBoundedDerivation.ker`: the kernel of `D` is a subfield of `𝕄`.
 * `IsBoundedDerivation.eq_zero_of_isInClosure`: `D` is continuous. If `y ∈ L_V` is a limit of elements of a subfield `B` with `D B = 0`, then `D y = 0`.
 * **Lemma 9.10.1, part 2.** `IsBoundedDerivation.mem_powClosure_of_eq_zero`: in characteristic `p`, let `X ⊆ K` be finite with `K ⊆ K^p(X)`. If `ℓ ∈ L_V` and `D ℓ = 0`, then `ℓ ∈ L_V^p(X)`. This is the inclusion `ker ∂ ⊆ L^p(x)`.
-* **Theorem 9.10.3, part 3.** `finite_separable_of_root`: if `V'` is as in `EtaleExchangeRoot`, then `L_V` is finite and separable over `L_ℓ`.
+* **Theorem 9.10.3, part 3.** `finite_separable_of_root`: if `V'` is as in `EtaleExchangeRoot`, then `L_V` is finite and separable over `L_ℓ`, and over each closed subfield that contains `K` and `ℓ`.
 
-Both results use the fact (F1): a finite extension of a closed subfield of `𝕄` is closed. It is a hypothesis of the two theorems. It is the named statement `FiniteOverClosedIsClosed` of `Singularity.T5ExchangeFailureHahn`.
+Both results use the fact (F1): a finite extension of a closed subfield of `𝕄` is closed. It is a hypothesis of the two theorems. It is the named statement `FiniteOverClosedIsClosed` of `Singularity.T5ExchangeFailureHahn`, which `finiteOverClosedIsClosed_holds` proves.
 
 ## What is not proved
 
@@ -315,7 +315,7 @@ theorem mem_powClosure_of_eq_zero
   have hqm : (minpoly M V).Monic := minpoly.monic hVi
   obtain ⟨c, hc⟩ : ∃ c, c = c₀ %ₘ minpoly M V := ⟨_, rfl⟩
   have hcV : aeval V c = ℓ := by
-    rw [hc, aeval_modByMonic_eq_self_of_root hqm (minpoly.aeval M V)]
+    rw [hc, aeval_modByMonic_eq_self_of_root (minpoly.aeval M V)]
     exact hc₀
   have hcq : c.natDegree < (minpoly M V).natDegree := by
     rw [hc]
@@ -346,7 +346,7 @@ theorem mem_powClosure_of_eq_zero
   have hcoeff : ∀ n, n + 1 ≤ c.natDegree → c.coeff (n + 1) = 0 := by
     intro n hn
     have h := congrArg (fun z : M => (z : HahnSeries ℝ k)) (coeff_derivative c n)
-    simp only [hc'0, coeff_zero, ZeroMemClass.coe_zero] at h
+    simp only [hc'0, Polynomial.coeff_zero, ZeroMemClass.coe_zero] at h
     push_cast at h
     have hne : ((n : HahnSeries ℝ k) + 1) ≠ 0 := by
       have : ((n + 1 : ℕ) : HahnSeries ℝ k) ≠ 0 := by
@@ -373,23 +373,24 @@ end Derivation
 
 section Exchange
 
-/-- **Theorem 9.10.3, part 3** (Volume 9 of the handbook), from the root of parts 1 and 2. Let `V' ∈ L_V` with `V ∈ L_{V'}`, and let `V'` be a simple root of a polynomial `f` with coefficients in `K(ℓ)`. Then `L_V` is finite and separable over `L_ℓ`.
+/-- **Theorem 9.10.3, part 3** (Volume 9 of the handbook), from the root of parts 1 and 2. Let `V ∈ L_{V'}`, and let `V'` be a simple root of a polynomial `f` with coefficients in `K(ℓ)`. Let `E` be a closed subfield that contains `K` and `ℓ`, for example `E = L_ℓ`. Then `L_V` is finite and separable over `E`.
 
 The hypothesis `hF1` is the fact (F1): a finite extension of a closed subfield is closed.
 
-The proof is Step 8 of the handbook. The minimal polynomial of `V'` over `L_ℓ` divides `f`, and `V'` is a simple root of `f`, so `V'` is separable over `L_ℓ`. By (F1) the field `L_ℓ(V')` is closed. It contains `K` and `V'`, so it contains `L_{V'}`, which contains `L_V`. -/
+The proof is Step 8 of the handbook. The minimal polynomial of `V'` over `E` divides `f`, and `V'` is a simple root of `f`, so `V'` is separable over `E`. By (F1) the field `E(V')` is closed. It contains `K` and `V'`, so it contains `L_{V'}`, which contains `L_V`. -/
 theorem finite_separable_of_root
     (hF1 : ∀ L : Subfield (HahnSeries ℝ k), IsClosedSub L →
       ∀ y : HahnSeries ℝ k, IsAlgebraic L y →
       IsClosedSub (adjoin L {y}).toSubfield)
-    {K : Subfield (HahnSeries ℝ k)} {V V' ℓ : HahnSeries ℝ k} (hVV' : V ∈ Lsub K V')
+    {K E : Subfield (HahnSeries ℝ k)} (hEc : IsClosedSub E) (hKE : K ≤ E)
+    {V V' ℓ : HahnSeries ℝ k} (hℓE : ℓ ∈ E) (hVV' : V ∈ Lsub K V')
     {f : (HahnSeries ℝ k)[X]}
     (hf : ∀ i, f.coeff i ∈ Subfield.closure (insert ℓ (K : Set (HahnSeries ℝ k))))
     (hf0 : f.eval V' = 0) (hf' : f.derivative.eval V' ≠ 0) :
-    FiniteDimensional (Lsub K ℓ) (adjoin (Lsub K ℓ) (Lsub K V : Set (HahnSeries ℝ k))) ∧
-      ∀ y ∈ Lsub K V, IsSeparable (Lsub K ℓ) y := by
-  set E := Lsub K ℓ with hE
-  have hfE : ∀ i, f.coeff i ∈ E := fun i => le_closureField _ (hf i)
+    FiniteDimensional E (adjoin E (Lsub K V : Set (HahnSeries ℝ k))) ∧
+      ∀ y ∈ Lsub K V, IsSeparable E y := by
+  have hfE : ∀ i, f.coeff i ∈ E := fun i =>
+    Subfield.closure_le.2 (Set.insert_subset hℓE fun _ h => hKE h) (hf i)
   have hlift : f ∈ lifts (algebraMap E (HahnSeries ℝ k)) :=
     (lifts_iff_coeff_lifts f).2 fun n => ⟨⟨f.coeff n, hfE n⟩, rfl⟩
   obtain ⟨g, hg⟩ := (mem_lifts f).1 hlift
@@ -413,8 +414,8 @@ theorem finite_separable_of_root
     exact (separable_iff_derivative_ne_zero (minpoly.irreducible hVi)).2 fun h0 => hd (by
       rw [h0, map_zero])
   set N := adjoin E {V'} with hN
-  have hNc : IsClosedSub N.toSubfield := hF1 E (isClosedSub_Lsub K ℓ) V' hVi.isAlgebraic
-  have hKN : K ≤ N.toSubfield := fun c hc => N.algebraMap_mem (⟨c, le_Lsub K ℓ hc⟩ : E)
+  have hNc : IsClosedSub N.toSubfield := hF1 E hEc V' hVi.isAlgebraic
+  have hKN : K ≤ N.toSubfield := fun c hc => N.algebraMap_mem (⟨c, hKE hc⟩ : E)
   have hV'N : Lsub K V' ≤ N.toSubfield := Lsub_le hNc hKN (mem_adjoin_simple_self E V')
   have hLN : ∀ y ∈ Lsub K V, y ∈ N := fun y hy =>
     hV'N (Lsub_le (isClosedSub_Lsub K V') (le_Lsub K V') hVV' hy)

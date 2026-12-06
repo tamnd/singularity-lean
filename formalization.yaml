@@ -34744,11 +34744,11 @@ status:
     - name: Singularity.T5ExchangeFailureHahn.criterionPartThree_of
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.11 of the handbook, Theorem 9.11.3, part 3, for F_ex. The named statement CriterionPartThree from CompletionDerivation (Lemma 9.10.1, part 1), EtaleExchangeRoot (Theorem 9.10.3, parts 1 and 2) and FiniteOverClosedIsClosed ((F1)). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.11 of the handbook, Theorem 9.11.3, part 3, for F_ex. The named statement CriterionPartThree from CompletionDerivation (Lemma 9.10.1, part 1) and EtaleExchangeRoot (Theorem 9.10.3, parts 1 and 2). The fact (F1) is finiteOverClosedIsClosed_holds. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_of_etaleExchange
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook. ExchangeFailureFieldExists p for a prime p from CompletionDerivation, EtaleExchangeRoot, FiniteOverClosedIsClosed, SeparablePartDegree and AlgebraicPartInfiniteSecond. CriterionPartThree is not a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook. ExchangeFailureFieldExists p for a prime p from CompletionDerivation, EtaleExchangeRoot, AlgebraicPartSeparable, AlgebraicPartLinearDisjoint and SecondLevelTowerDegree. CriterionPartThree is not a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5CoefficientCriterion.mem_of_eval_eq_zero
       kind: theorem
       status: proved
@@ -35988,7 +35988,7 @@ status:
     - name: Singularity.T5ExchangeFailureHahn.CriterionPartThree
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series. Theorem 9.11.3, part 3, for F_ex: if F ⊆ L_V for some V ∈ F̂, then some tᵢ is not in F̂^p(x), and for each tᵢ ∉ F̂^p(x) the field F̂ is finite and separable over L_{tᵢ}. This is a definition of a proposition, not an axiom. T5ExchangeFailureHahn.criterionPartThree_of proves it from the named statements CompletionDerivation (Lemma 9.10.1, part 1), EtaleExchangeRoot (Theorem 9.10.3, parts 1 and 2) and FiniteOverClosedIsClosed ((F1)).'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series. Theorem 9.11.3, part 3, for F_ex: if F ⊆ L_V for some V ∈ F̂, then some tᵢ is not in F̂^p(x), and for each tᵢ ∉ F̂^p(x) the field F̂ is finite and separable over L_{tᵢ}. This is a definition of a proposition, not an axiom. T5ExchangeFailureHahn.criterionPartThree_of proves it from the named statements CompletionDerivation (Lemma 9.10.1, part 1) and EtaleExchangeRoot (Theorem 9.10.3, parts 1 and 2).'
     - name: Singularity.T5ExchangeFailureHahn.FirstGeneratorTranscendental
       kind: statement
       status: open

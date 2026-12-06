@@ -3,12 +3,12 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.EtaleExchange.Basic
-import Singularity.Valuation.HahnAlgClosed.Consequences
+import Singularity.Valuation.T5ClosureFormLeaves
 
 /-!
 # Theorem 9.11.3, part 3, for `F_ex`, from the étale exchange
 
-This file is part of the Lean work on Target T5 (milestone S13, issue #678), Volume 9, Sections 9.10, 9.11 and 9.71 of the handbook. It reduces the named statement `CriterionPartThree` of `Singularity.T5ExchangeFailureHahn` (Theorem 9.11.3, part 3, for `F_ex`) to three smaller named statements: `CompletionDerivation` (Lemma 9.10.1, part 1), `EtaleExchangeRoot` (Theorem 9.10.3, parts 1 and 2) and `FiniteOverClosedIsClosed` (the fact (F1)). The general results are in `Singularity.Valuation.EtaleExchange.Basic`.
+This file is part of the Lean work on Target T5 (milestone S13, issue #678), Volume 9, Sections 9.10, 9.11 and 9.71 of the handbook. It reduces the named statement `CriterionPartThree` of `Singularity.T5ExchangeFailureHahn` (Theorem 9.11.3, part 3, for `F_ex`) to two smaller named statements: `CompletionDerivation` (Lemma 9.10.1, part 1) and `EtaleExchangeRoot` (Theorem 9.10.3, parts 1 and 2). The fact (F1) is `finiteOverClosedIsClosed_holds` of `Singularity.Valuation.T5ClosureFormLeaves`. The general results are in `Singularity.Valuation.EtaleExchange.Basic`.
 
 As in `Singularity.T5ExchangeFailureHahn`, all fields are subfields of `𝕄 = HahnSeries ℝ k` with the valuation `ν = orderTop`, and `K₀ = k(x)` is `kx k`.
 
@@ -17,8 +17,8 @@ As in `Singularity.T5ExchangeFailureHahn`, all fields are subfields of `𝕄 = H
 * `Lu_eq_Lsub`: the field `L_u` of `Singularity.T5ExchangeFailureHahn` is the field `L_u` of `Singularity.T5EtaleExchange`, with `K = K₀`.
 * `FexSetting.Fhat_eq_Lsub`: if (C) holds at `V ∈ F̂`, then `F̂ = L_V`.
 * `FexSetting.exists_bound`: if (C) holds at `V ∈ F̂`, then `V ∉ cl(∅)`: there is a real `Λ` with `ν(V - a) ≤ Λ` for each `a` algebraic over `K₀`. The reason is that `t₁ ∈ F̂ = L_V` is far from the algebraic closure of `K₀` (`FexSetting.isFar`).
-* `criterionPartThree_of`: the named statement `CriterionPartThree` from the three named statements above.
-* `exchangeFailureFieldExists_of_etaleExchange`: `ExchangeFailureFieldExists p` for a prime `p` from five named statements: `CompletionDerivation`, `EtaleExchangeRoot`, `FiniteOverClosedIsClosed`, `SeparablePartDegree` and `AlgebraicPartInfiniteSecond`.
+* `criterionPartThree_of`: the named statement `CriterionPartThree` from `CompletionDerivation` and `EtaleExchangeRoot`.
+* `exchangeFailureFieldExists_of_etaleExchange`: `ExchangeFailureFieldExists p` for a prime `p` from five named statements: `CompletionDerivation`, `EtaleExchangeRoot`, `AlgebraicPartSeparable`, `AlgebraicPartLinearDisjoint` and `SecondLevelTowerDegree`.
 
 ## The proof
 
@@ -32,11 +32,11 @@ This is the proof of Theorem 9.11.3, part 3, in the handbook, for `F = F_ex`. Le
 ## What is not proved
 
 * Target T5 is not proved.
-* The named statements `CompletionDerivation` (Lemma 9.10.1, part 1), `EtaleExchangeRoot` (Theorem 9.10.3, parts 1 and 2), `FiniteOverClosedIsClosed` ((F1)), `SeparablePartDegree` (Theorem 9.16.2, part 3) and `AlgebraicPartInfiniteSecond` (Theorem 9.71.9, part 3) are not proved.
+* The named statements `CompletionDerivation` (Lemma 9.10.1, part 1), `EtaleExchangeRoot` (Theorem 9.10.3, parts 1 and 2), `AlgebraicPartSeparable` (Theorem 9.16.2, part 1), `AlgebraicPartLinearDisjoint` (Theorem 9.16.2, part 3, first claim) and `SecondLevelTowerDegree` (Theorem 9.71.9, part 2) are not proved.
 
 ## References
 
-* The handbook, Volume 9, Lemma 9.10.1, Theorem 9.10.3, Theorem 9.11.3 and Theorem 9.71.9.
+* The handbook, Volume 9, Section 6.1, Lemma 9.10.1, Theorem 9.10.3, Theorem 9.11.3, Theorem 9.16.2 and Theorem 9.71.9.
 * The plan of Target T5 (issue #678).
 -/
 
@@ -88,11 +88,11 @@ theorem Fhat_eq_Lsub {V : HahnSeries ℝ k} (hV : V ∈ S.Fhat)
   exact hC ⟨a, ha⟩
 
 /-- **`V ∉ cl(∅)`.** If `F̂ = L_V`, then there is a real `Λ` with `ν(V - a) ≤ Λ` for each `a` algebraic over `K₀`. Otherwise `V` lies in the closure of the algebraic closure of `K₀`, so `t₁ ∈ L_V` lies in it too. This contradicts `FexSetting.isFar`. -/
-theorem exists_bound {V : HahnSeries ℝ k} (hFhat : S.Fhat = Lsub (kx k).toSubfield V) :
+theorem exists_bound [IsAlgClosed k] [CharP k p] {V : HahnSeries ℝ k} (hFhat : S.Fhat = Lsub (kx k).toSubfield V) :
     ∃ Λ : ℝ, ∀ a : HahnSeries ℝ k, IsAlgebraic (kx k).toSubfield a →
       (V - a).orderTop ≤ (Λ : WithTop ℝ) := by
   by_contra h
-  push_neg at h
+  push Not at h
   set A : Subfield (HahnSeries ℝ k) := (algebraicClosure (kx k) (HahnSeries ℝ k)).toSubfield
   have hVA : V ∈ closureField A := fun R => by
     obtain ⟨a, ha, hlt⟩ := h R
@@ -107,11 +107,12 @@ theorem exists_bound {V : HahnSeries ℝ k} (hFhat : S.Fhat = Lsub (kx k).toSubf
 
 end FexSetting
 
-/-- **Theorem 9.11.3, part 3, for `F_ex`** (Volume 9 of the handbook), from Lemma 9.10.1, part 1 (`CompletionDerivation`), Theorem 9.10.3, parts 1 and 2 (`EtaleExchangeRoot`), and the fact (F1) (`FiniteOverClosedIsClosed`). Lemma 9.10.1, part 2, and Theorem 9.10.3, part 3, are proved in `Singularity.Valuation.EtaleExchange.Basic`. -/
+/-- **Theorem 9.11.3, part 3, for `F_ex`** (Volume 9 of the handbook), from Lemma 9.10.1, part 1 (`CompletionDerivation`), and Theorem 9.10.3, parts 1 and 2 (`EtaleExchangeRoot`). Lemma 9.10.1, part 2, and Theorem 9.10.3, part 3, are proved in `Singularity.Valuation.EtaleExchange.Basic`, and the fact (F1) is `finiteOverClosedIsClosed_holds`. -/
 theorem criterionPartThree_of (hD : CompletionDerivation.{u}) (hE : EtaleExchangeRoot.{u})
-    (hF1 : FiniteOverClosedIsClosed.{u}) {p : ℕ} : CriterionPartThree.{u} p := by
+    {p : ℕ} : CriterionPartThree.{u} p := by
   intro k _ _ _ _ S V hV hC
   classical
+  have hF1 : FiniteOverClosedIsClosed.{u} := finiteOverClosedIsClosed_holds
   have : Fact p.Prime := ⟨S.toFexData.prime_of⟩
   have hp : p.Prime := Fact.out
   have : CharP (HahnSeries ℝ k) p :=
@@ -139,7 +140,7 @@ theorem criterionPartThree_of (hD : CompletionDerivation.{u}) (hE : EtaleExchang
   refine ⟨?_, fun u hu hnot => ?_⟩
   · -- Some `tᵢ` is not in `F̂^p(x)`.
     by_contra h
-    push_neg at h
+    push Not at h
     have hF : S.F.toSubfield ≤ hDV.ker := by
       rw [FexSetting.F, adjoin_toSubfield, Subfield.closure_le]
       rintro _ (⟨c, rfl⟩ | hg)
@@ -187,17 +188,22 @@ theorem criterionPartThree_of (hD : CompletionDerivation.{u}) (hE : EtaleExchang
       · rw [hx, mul_one]
         exact_mod_cast hN
     obtain ⟨V', -, hVV', f, hfc, hf0, hf'⟩ := hE k (kx k).toSubfield V Λ D hπ hΛ hDV u huL hDu
-    have h := finite_separable_of_root hF1' hVV' hfc hf0 hf'
-    rw [Lu_eq_Lsub, hFhat]
+    have hKu : (kx k).toSubfield ≤ Lu u := by
+      rw [Lu_eq_Lsub]
+      exact le_Lsub _ u
+    have huu : u ∈ Lu u := by
+      rw [Lu_eq_Lsub]
+      exact mem_Lsub_self _ u
+    have h := finite_separable_of_root hF1' (isClosedSub_closureField _) hKu huu hVV' hfc hf0 hf'
+    rw [hFhat]
     exact h
 
-/-- **The field `F_ex` exists**, from `CompletionDerivation` (Lemma 9.10.1, part 1), `EtaleExchangeRoot` (Theorem 9.10.3, parts 1 and 2), `FiniteOverClosedIsClosed` ((F1) of Section 6.1), `SeparablePartDegree` (Theorem 9.16.2, part 3) and `AlgebraicPartInfiniteSecond` (Theorem 9.71.9, part 3). `CriterionPartThree` (Theorem 9.11.3, part 3) is not a hypothesis. -/
+/-- **The field `F_ex` exists**, from five named statements: `CompletionDerivation` (Lemma 9.10.1, part 1), `EtaleExchangeRoot` (Theorem 9.10.3, parts 1 and 2), `AlgebraicPartSeparable` (Theorem 9.16.2, part 1), `AlgebraicPartLinearDisjoint` (Theorem 9.16.2, part 3, first claim) and `SecondLevelTowerDegree` (Theorem 9.71.9, part 2). `CriterionPartThree` (Theorem 9.11.3, part 3) is not a hypothesis. -/
 theorem exchangeFailureFieldExists_of_etaleExchange {p : ℕ} (hp : p.Prime)
     (hD : CompletionDerivation.{u}) (hE : EtaleExchangeRoot.{u})
-    (hF1 : FiniteOverClosedIsClosed.{u}) (h16 : SeparablePartDegree.{u} p)
-    (h93 : AlgebraicPartInfiniteSecond.{u} p) : ExchangeFailureFieldExists.{u} p :=
-  T5HahnAlgClosed.exchangeFailureFieldExists_of_closureParts hp (criterionPartThree_of hD hE hF1)
-    hF1 h16 h93
+    (hS : AlgebraicPartSeparable.{u} p) (hL : AlgebraicPartLinearDisjoint.{u} p)
+    (hT : SecondLevelTowerDegree.{u} p) : ExchangeFailureFieldExists.{u} p :=
+  exchangeFailureFieldExists_of_leaves hp (criterionPartThree_of hD hE) hS hL hT
 
 end T5ExchangeFailureHahn
 
