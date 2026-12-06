@@ -43883,6 +43883,46 @@ status:
       target: G7.4
       status: proved
       note: 'Sub-target G7.4 of the general target tree (issue #1293). The case m_A B = m_B of RegularAscent, with no hypothesis, from Singularity.T0HenselDescent.isRegularLocalRing_iff_of_flat. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G7GroundField.HasPBasis
+      kind: definition
+      target: G7.2.2
+      status: proved
+      note: 'Sub-target G7.2.2 of the general target tree (issue #1289), note 32, Theorem 4.3. A p-basis of R over R_1: elements x_1, ..., x_s such that the monomials with exponents below p are a basis of the R_1-module R. This is a definition, not an axiom.'
+    - name: Singularity.General.G7GroundField.KimuraNiitsuma
+      kind: statement
+      target: G7.2.2
+      status: known
+      note: 'Sub-target G7.2.2 of the general target tree (issue #1289), note 32, item SL5. Kimura and Niitsuma, On Kunz''s conjecture, J. Math. Soc. Japan 34 (1982): a regular local ring R of characteristic p that is finite over a regular local subring R_1 with R^p in R_1 has a p-basis over R_1. Mathlib does not have it. Cited. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G7GroundField.exists_basis_pow_of_kimuraNiitsuma
+      kind: theorem
+      target: G7.2.2
+      status: proved
+      note: 'Sub-target G7.2.2 of the general target tree (issue #1289), note 32, Theorem 4.3, (1 => 2), from the named hypothesis KimuraNiitsuma. If the rank is p, the p-basis has one element x, and 1, x, ..., x^(p-1) is a basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G7GroundField.isRegularLocalRing_of_basis_pow
+      kind: theorem
+      target: G7.2.2
+      status: proved
+      note: 'Sub-target G7.2.2 of the general target tree (issue #1289), note 32, Theorem 4.3, (2 => 1), with no hypothesis: a free extension is flat, and regularity descends (Matsumura 23.7 (i)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G7GroundField.isLocalRing_constants
+      kind: theorem
+      target: G7.2.2
+      status: proved
+      note: 'Sub-target G7.2.2 of the general target tree (issue #1289). The ring of constants of a derivation of a local ring is local, and the inclusion is a local homomorphism (isLocalHom_constants). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G7GroundField.iterate_eq_zero_of_span
+      kind: theorem
+      target: G7.2.2
+      status: proved
+      note: 'Sub-target G7.2.2 of the general target tree (issue #1289), note 32, Theorem 4.3. If B is spanned over ker E by 1, y, ..., y^(p-1) and E(y) = 1, then E^p = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G7GroundField.isRegularLocalRing_constants
+      kind: theorem
+      target: G7.2.2
+      status: proved
+      note: 'Sub-target G7.2.2 of the general target tree (issue #1289), note 32, Theorem 4.3, (4 => 1). For a derivation E of a regular local ring R'' with p = 0, E^p = 0 and E(y) = 1, the ring of constants is regular if it is noetherian: R'' is free over it with the basis 1, y, ..., y^(p-1) (handbook Lemma 14.10.6), and regularity descends. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G7GroundField.isRegularLocalRing_constants_iff_of_kimuraNiitsuma
+      kind: theorem
+      target: G7.2.2
+      status: proved
+      note: 'Sub-target G7.2.2 of the general target tree (issue #1289), note 32, Theorem 4.3, (1 <=> 2) at the level of the ring of constants, from KimuraNiitsuma. The directions through (3), with the saturated derivation, are not in Lean. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7GoodRings.exercise1_identity
       kind: theorem
       status: proved
