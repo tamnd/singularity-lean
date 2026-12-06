@@ -1030,7 +1030,7 @@ The base proves Main Theorem I for integral varieties only. The step to reduced 
 
 1. No `sorry`, `admit`, `axiom` or `native_decide` in the main tree. Work that is not finished goes in `Singularity/WIP/`, which `Singularity.lean` does not import. The script `scripts/scan.sh` checks this.
 2. A published theorem that is not formalized yet is a `def ... : Prop` and a hypothesis of the theorems that use it. It is never an `axiom`.
-3. The statement files are pinned by hash in `manifests/statements.sha256`. These are the files of `Singularity/Statements/`, the index `Singularity/General/Targets.lean`, and the files that state the open kernels: `T0Statements`, `T0OpenInDim`, `T6Statements`, `LocalUniformizationCells`, `TargetT` and `OpenCasePatchFund4` in `Singularity/Valuation/`. A change to one of these files must change its hash in the same pull request.
+3. The statement files are pinned by hash in `manifests/statements.sha256`. These are the files of `Singularity/Statements/`, the index `Singularity/General/Targets.lean`, and the files that state the open kernels: `T0Statements`, `T0OpenInDim`, `T6Statements`, `LocalUniformizationCells`, `TargetT` and `OpenCasePatchFund4` in `Singularity/Valuation/`, and the statement files of the targets in `Singularity/General/`: `G7GroundField/Statements.lean`, `G4LayerI/Kernels.lean` and `G4LayerI/Parts.lean`. A change to one of these files must change its hash in the same pull request.
 
 ## Licence
 
