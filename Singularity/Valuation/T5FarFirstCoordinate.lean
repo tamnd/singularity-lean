@@ -40,7 +40,7 @@ Let `k` be an algebraically closed field of characteristic `p > 0`, let `(x, t�
 
 * Proposition 9.48.8, part (b), for a separable-algebraically maximal first level (`GoodPairOfSecondGeneratorSep`) is a hypothesis. It is relative to Lemma 2.6.11 ([ER2, Lemma 4.6]). Part (a) is `Singularity.T5FirstLevel.GoodPairOfSecondGenerator`.
 * Proposition 9.24.26, part 2, at the base `N₁` (`FirstLevelOfFiniteExtension`) is a hypothesis. It is relative to Theorem 4.1.2.
-* Theorem 9.8.4 (`Singularity.T5HenselDescent.TwoAgainstOne`) is a hypothesis, through Corollary 9.60.7.
+* Theorem 9.8.4 (`Singularity.T5HenselDescent.TwoAgainstOne`) is a hypothesis, through Corollary 9.60.7. It is proved in `Singularity.T5TwoAgainstOne` (`twoAgainstOne_holds`), and `Singularity.T5Unconditional` states the results of this file with no such hypothesis.
 * In Corollary 9.63.10, part 2, the finiteness of `N₂/N''` and its degree `p ^ d` are not proved. They use Proposition 3.4.14 and Theorem 3.1.4.
 * In Corollary 9.63.7, part 2, the claim that the type of `w_J` over `L_J` is algebraic is stated as "not dense and not of transcendental type".
 * Side `U` of Proposition 9.63.6 and Corollary 9.63.7, and Proposition 9.63.6, part 3, are not in this file.

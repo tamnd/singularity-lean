@@ -34460,11 +34460,11 @@ status:
     - name: Singularity.T5HenselDescent.hasTauOne_of_isInClosure
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.8.5 of the handbook. If F lies in cl(a) for some a, then tau(F) = 1. The proof uses TwoAgainstOne.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.8.5 of the handbook. If F lies in cl(a) for some a, then tau(F) = 1. The proof uses TwoAgainstOne. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5HenselDescent.hasFiniteAlgebraicDistance_of_not_hasTauOne
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.2 of the handbook. If tau(F) = 2 and F lies in h(K0(a)(b)), then the distance of b from K0(a)^ac is finite. The proof uses TwoAgainstOne.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.2 of the handbook. If tau(F) = 2 and F lies in h(K0(a)(b)), then the distance of b from K0(a)^ac is finite. The proof uses TwoAgainstOne. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5HenselDescent.isGoodOver_insert_of_perturbation
       kind: theorem
       status: proved
@@ -34472,11 +34472,11 @@ status:
     - name: Singularity.T5HenselDescent.exists_isExchangePair
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.60.4, Step 1, with Proposition 9.24.20, of the handbook. When tau(F) = 2, a henselian good pair of N2 gives an exchange pair (s1, t2'') with s1 in F. The proof uses TwoAgainstOne.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.60.4, Step 1, with Proposition 9.24.20, of the handbook. When tau(F) = 2, a henselian good pair of N2 gives an exchange pair (s1, t2'') with s1 in F. The proof uses TwoAgainstOne. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5HenselDescent.not_exists_termination_of_isClassOTwo
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.60.7, part 2, of the handbook. No field of (O2) has a henselian good pair. The proof uses TwoAgainstOne.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.60.7, part 2, of the handbook. No field of (O2) has a henselian good pair. The proof uses TwoAgainstOne. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5HenselDescent.algebraicTypeTerminationTauTwo_of_cellFour
       kind: theorem
       status: proved
@@ -34740,7 +34740,7 @@ status:
     - name: Singularity.T5ExchangeTauOne.memClosure_of_hasFiniteAlgebraicDistance
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Lemma 9.66.4, part 2, the last claim. If moreover the distance of eta from K0(s)^ac is finite, then N2 lies in cl(eta). The proof uses TwoAgainstOne as a hypothesis.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Lemma 9.66.4, part 2, the last claim. If moreover the distance of eta from K0(s)^ac is finite, then N2 lies in cl(eta). The proof uses TwoAgainstOne as a hypothesis. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5ExchangeTauOne.isKindOne_of_isRationalSecondLevel
       kind: theorem
       status: proved
@@ -34780,23 +34780,23 @@ status:
     - name: Singularity.T5ExchangeTauOne.memClosure_of_isHenselianGoodPair
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.11, part 2, without the claims on M and on (R). On (O) with tau(F) = 1, for a henselian good pair, N2 lies in cl(t2'') and F does not lie in cl(t1''). The proof uses TwoAgainstOne as a hypothesis.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Corollary 9.66.11, part 2, without the claims on M and on (R). On (O) with tau(F) = 1, for a henselian good pair, N2 lies in cl(t2'') and F does not lie in cl(t1''). The proof uses TwoAgainstOne as a hypothesis. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5ExchangeTauOne.exchange_fails_of_isHenselianGoodPair
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.13, part 1. On (O) with tau(F) = 1, for a henselian good pair, t1'' lies in cl(t2'') and not in cl(empty), and t2'' is not in cl(t1''). The proof uses TwoAgainstOne as a hypothesis.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.13, part 1. On (O) with tau(F) = 1, for a henselian good pair, t1'' lies in cl(t2'') and not in cl(empty), and t2'' is not in cl(t1''). The proof uses TwoAgainstOne as a hypothesis. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5ExchangeTauOne.not_hasExchange_of_isHenselianGoodPair
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.13, part 1. On (O) with tau(F) = 1, a henselian good pair breaks the exchange property. The proof uses TwoAgainstOne as a hypothesis.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.13, part 1. On (O) with tau(F) = 1, a henselian good pair breaks the exchange property. The proof uses TwoAgainstOne as a hypothesis. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5ExchangeTauOne.exchange_fails_at_base_of_isHenselianGoodPair
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.13, part 2. On (O), if F lies in cl(c) for c in F, then t1'' lies in cl(c) and not in cl(empty), and c is not in cl(t1''). The proof uses TwoAgainstOne as a hypothesis.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.13, part 2. On (O), if F lies in cl(c) for c in F, then t1'' lies in cl(c) and not in cl(empty), and c is not in cl(t1''). The proof uses TwoAgainstOne as a hypothesis. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5ExchangeTauOne.closure_ssubset_of_isHenselianGoodPair
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.13, part 3, without the isometric embedding. cl(t1'') is a proper subset of cl(t2'') = cl(c). The proof uses TwoAgainstOne as a hypothesis.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.66 of the handbook, the exchange property and the case tau = 1. Proposition 9.66.13, part 3, without the isometric embedding. cl(t1'') is a proper subset of cl(t2'') = cl(c). The proof uses TwoAgainstOne as a hypothesis. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5ExchangeTauOne.PropertyMClassOTauOne
       kind: statement
       status: open
@@ -35224,19 +35224,19 @@ status:
     - name: Singularity.T5FarFirstCoordinate.not_hasSecondGenerator_of_isAlgMaximal
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 1. On (O2), if h(k(x, s1)) is algebraically maximal, then no s in N2 has N2 = h(k(x, s1, s)). The proof uses TwoAgainstOne and GoodPairOfSecondGenerator as hypotheses.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 1. On (O2), if h(k(x, s1)) is algebraically maximal, then no s in N2 has N2 = h(k(x, s1, s)). The proof uses TwoAgainstOne and GoodPairOfSecondGenerator as hypotheses. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5FarFirstCoordinate.not_hasSecondGenerator_of_isSepAlgMaximal
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 1, the separable case. The proof uses TwoAgainstOne and GoodPairOfSecondGeneratorSep as hypotheses.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 1, the separable case. The proof uses TwoAgainstOne and GoodPairOfSecondGeneratorSep as hypotheses. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5FarFirstCoordinate.not_isHenselianPresentation_of_isAlgMaximal
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 1, second sentence. If h(k(x, s1)) is algebraically maximal, then s1 is a coordinate of no henselian presentation of N2. The proof uses TwoAgainstOne and GoodPairOfSecondGenerator as hypotheses.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 1, second sentence. If h(k(x, s1)) is algebraically maximal, then s1 is a coordinate of no henselian presentation of N2. The proof uses TwoAgainstOne and GoodPairOfSecondGenerator as hypotheses. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5FarFirstCoordinate.not_isHenselianPresentation_of_isSepAlgMaximal
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 1, second sentence, the separable case. The proof uses TwoAgainstOne and GoodPairOfSecondGeneratorSep as hypotheses.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 1, second sentence, the separable case. The proof uses TwoAgainstOne and GoodPairOfSecondGeneratorSep as hypotheses. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5FarFirstCoordinate.transcendental_firstLevel_or
       kind: theorem
       status: proved
@@ -35244,15 +35244,15 @@ status:
     - name: Singularity.T5FarFirstCoordinate.exists_transcendental_lt_isImmediateOver_of_isAlgMaximal
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 2, without the finiteness and the degree. Some t in {t1, t2} is transcendental over h(k(x, s1)), and N2 is a proper immediate extension of h(k(x, s1, t)). The proof uses TwoAgainstOne and GoodPairOfSecondGenerator as hypotheses.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 2, without the finiteness and the degree. Some t in {t1, t2} is transcendental over h(k(x, s1)), and N2 is a proper immediate extension of h(k(x, s1, t)). The proof uses TwoAgainstOne and GoodPairOfSecondGenerator as hypotheses. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5FarFirstCoordinate.not_isAlgMaximal_of_isHenselianPresentation
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 3. On (O2), no henselian presentation (s1, s2) of N2 has an algebraically maximal first level. The proof uses TwoAgainstOne and GoodPairOfSecondGenerator as hypotheses.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 3. On (O2), no henselian presentation (s1, s2) of N2 has an algebraically maximal first level. The proof uses TwoAgainstOne and GoodPairOfSecondGenerator as hypotheses. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5FarFirstCoordinate.not_isSepAlgMaximal_of_isHenselianPresentation
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 3, the separable case. The proof uses TwoAgainstOne and GoodPairOfSecondGeneratorSep as hypotheses.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.10, part 3, the separable case. The proof uses TwoAgainstOne and GoodPairOfSecondGeneratorSep as hypotheses. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5FarFirstCoordinate.isHenselianGoodPair_of_mem_firstLevel
       kind: theorem
       status: proved
@@ -35296,11 +35296,11 @@ status:
     - name: Singularity.T5FarFirstCoordinate.not_finAtE_and_centerConditionE
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.7, part 1, on side E. On (O2), FIN at E and (CN_E) do not both hold. The proof uses TwoAgainstOne and FirstLevelOfFiniteExtension as hypotheses.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.7, part 1, on side E. On (O2), FIN at E and (CN_E) do not both hold. The proof uses TwoAgainstOne and FirstLevelOfFiniteExtension as hypotheses. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5FarFirstCoordinate.end_of_isCenterChain_of_finAtE
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.7, part 2, on side E. On (O2) under FIN at E, the last term (L, w) of a center chain has bounded index, w is not good over L and has no center over L, the distance is finite, the type is not transcendental, and there is no best approximation. The proof uses TwoAgainstOne and FirstLevelOfFiniteExtension as hypotheses.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Corollary 9.63.7, part 2, on side E. On (O2) under FIN at E, the last term (L, w) of a center chain has bounded index, w is not good over L and has no center over L, the distance is finite, the type is not transcendental, and there is no best approximation. The proof uses TwoAgainstOne and FirstLevelOfFiniteExtension as hypotheses. TwoAgainstOne is proved as T5TwoAgainstOne.twoAgainstOne_holds.'
     - name: Singularity.T5ConditionC.kerSubfield
       kind: definition
       status: proved
@@ -36447,12 +36447,12 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. k(x, t₂) lies in L_{t₂}.'
     - name: Singularity.T5ExchangeFailureHahn.SeparablePartDegree
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. Theorem 9.16.2, part 3, for F_ex with U = k(x, t₂) and L = L_{t₂}: if [A(U) : N(U)] = ∞, then L(A(U)) is not finite over L. This is a definition of a proposition, not an axiom. Singularity.T5ExchangeFailureHahn.separablePartDegree_of proves it from AlgebraicPartSeparable and AlgebraicPartLinearDisjoint.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. Theorem 9.16.2, part 3, for F_ex with U = k(x, t₂) and L = L_{t₂}: if [A(U) : N(U)] = ∞, then L(A(U)) is not finite over L. This is a definition of a proposition, not an axiom. Singularity.T5ExchangeFailureHahn.separablePartDegree_of proves it from AlgebraicPartSeparable and AlgebraicPartLinearDisjoint. Proved as T5ExchangeFailureHahn.separablePartDegree_holds (issue #678).'
     - name: Singularity.T5ExchangeFailureHahn.AlgebraicPartInfiniteSecond
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. Theorem 9.71.9, part 3: [A(U) : N(U)] = ∞ for U = k(x, t₂). This is a definition of a proposition, not an axiom. Singularity.T5ExchangeFailureHahn.algebraicPartInfiniteSecond_of proves it from SecondLevelTowerDegree.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. Theorem 9.71.9, part 3: [A(U) : N(U)] = ∞ for U = k(x, t₂). This is a definition of a proposition, not an axiom. Singularity.T5ExchangeFailureHahn.algebraicPartInfiniteSecond_of proves it from SecondLevelTowerDegree. Proved as T5Unconditional.algebraicPartInfiniteSecond_holds (issue #678).'
     - name: Singularity.T5ExchangeFailureHahn.firstGeneratorTranscendental_of
       kind: theorem
       status: proved
@@ -42005,3 +42005,391 @@ status:
       kind: definition
       status: proved
       note: 'Target G11 (arcs) of the general target tree, in its present form: the statement G11.3(a) for hypersurfaces z^p = f (issue #1255). It is proved as Singularity.General.G11Arcs.g11 with the axioms propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.classOEmpty_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). (O) is empty from the two forms of (TERM). (TERM) on cell 4 with τ = 2 gives (O2) empty, and (TERM) on the fields of (O) with τ = 1 gives (O) empty at τ = 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.weakSecondLevelExchange_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). WSLE from the two forms of (TERM). WSLE is equivalent to "(O) is empty" (Singularity.T5ClassO.classOEmpty_iff_weakSecondLevelExchange). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.t5OpenHypotheses_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The bundle of the main assembly is four open statements. The bundle Singularity.T5FrobeniusGrading.T5OpenHypotheses holds if and only if (TERM) on cell 4 with τ = 2, (TERM) on the fields of (O) with τ = 1, the purely inseparable step and the restricted skeleton hold. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.propertyMSecondLevel_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part T5-R is three open statements. T5-R holds if and only if (O2) is empty, (N1) holds in the form with the closure and (N2-disc) holds. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.propertyMSecondLevel_of_classONOneCl
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part T5-R from (TERM) at τ = 2, (N1) and (N2-disc). (TERM) on cell 4 with τ = 2 gives (O2) empty. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.propertyMSecondLevel_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part T5-R from the two forms of (TERM) (box A1 of the plan). WSLE gives the case of algebraic type, and the case of transcendental type is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.henselianRationalSecondLevel_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part T5-HR from the open statements (box A4 of the plan). This is Singularity.T5FrobeniusGrading.henselianRationalSecondLevel_of_restrictedSkeleton: the grading is proved, and the restricted skeleton applies to the two forms of (TERM) and the purely inseparable step. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.targetT5_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Target T5 from the four open statements. Parts T5-R and T5-HR hold if (TERM) on cell 4 with τ = 2, (TERM) on the fields of (O) with τ = 1, the purely inseparable step and the restricted skeleton hold. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.targetT5_of_t5OpenHypotheses
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Target T5 from the bundle of the main assembly. This is t5OpenHypotheses_iff with targetT5_of_termination. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.algebraicPartInfiniteSecond_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Theorem 9.71.9, part 3, for F_ex (Volume 9 of the handbook), with no hypothesis. The statement Singularity.T5ExchangeFailureHahn.AlgebraicPartInfiniteSecond follows from SecondLevelTowerDegree (Singularity.T5ExchangeFailureHahn.algebraicPartInfiniteSecond_of), which is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.KindOneM.hasPresentationM_of_classONOne_of_classONTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Theorem 9.66.6, part 3, at K'' (Volume 9 of the handbook), with (N1) and (N2-disc). This is Singularity.T5KindOneM.hasPresentationM_of_classONOne_of_classONTwo with the closure form of (N1) replaced by (N1) (Theorem 9.8.4) and (N2) replaced by (N2-disc). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.KindOneM.hasPropertyM_of_isKindOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Theorem 9.66.6, part 3 (Volume 9 of the handbook), with (N1) and (N2-disc). Assume (N1) and (N2-disc). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.KindOneM.hasPropertyM_of_isBiClosedPresentation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Theorem 9.66.6, part 3, the bi-closed case (Volume 9 of the handbook), with (N2-disc). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.KindOneM.hasPropertyM_iff_isKindOne_of_isClassOG
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Corollary 9.77.4, part 4 (Volume 9 of the handbook), with (N1) and (N2-disc). A pair of (O)_G has M if and only if it has kind (K1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.KindOneM.propertyMClassOG_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Corollary 9.77.4, part 1 (Volume 9 of the handbook), with (N1) and (N2-disc). GAP_m holds for each m if and only if (N1) and (N2-disc) hold and each pair of (O)_G has kind (K1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.HenselDescent.exists_isExchangePair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5HenselDescent.exists_isExchangePair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ContinuousBiClosed.isBiClosedPresentation_of_hasExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ContinuousBiClosed.isBiClosedPresentation_of_hasExchange with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ContinuousBiClosed.continuousTemkinHenselian_of_exchangeOnClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ContinuousBiClosed.continuousTemkinHenselian_of_exchangeOnClassO with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeTauOne.memClosure_or_memClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeTauOne.memClosure_or_memClosure with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeTauOne.memClosure_of_hasFiniteAlgebraicDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeTauOne.memClosure_of_hasFiniteAlgebraicDistance with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeTauOne.memClosure_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeTauOne.memClosure_of_isHenselianGoodPair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeTauOne.exchange_fails_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeTauOne.exchange_fails_of_isHenselianGoodPair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeTauOne.not_hasExchange_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeTauOne.not_hasExchange_of_isHenselianGoodPair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeTauOne.exchange_fails_at_base_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeTauOne.exchange_fails_at_base_of_isHenselianGoodPair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeTauOne.closure_ssubset_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeTauOne.closure_ssubset_of_isHenselianGoodPair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeTauOne.classOEmpty_of_exchangeOnClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeTauOne.classOEmpty_of_exchangeOnClassO with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeTauOne.propertyMSecondLevel_of_exchangeOnClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeTauOne.propertyMSecondLevel_of_exchangeOnClassO with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeForms.classOEmpty_of_exchangeOnClassO_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeForms.classOEmpty_of_exchangeOnClassO_of_termination with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeForms.propertyMSecondLevel_of_exchangeOnClassO_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeForms.propertyMSecondLevel_of_exchangeOnClassO_of_termination with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeForms.exchangeHenselianGoodPair_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeForms.exchangeHenselianGoodPair_iff with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeForms.classOTauOneEmpty_of_exchangeHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeForms.classOTauOneEmpty_of_exchangeHenselianGoodPair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeForms.exchangeOnClassO_iff_exchangeHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeForms.exchangeOnClassO_iff_exchangeHenselianGoodPair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.KindsTwoToFour.hasTauOne_fieldIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5KindsTwoToFour.hasTauOne_fieldIn with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.KindsTwoToFour.exists_isHenselianGoodPair_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5KindsTwoToFour.exists_isHenselianGoodPair_of_termination with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.KindsTwoToFour.memClosure_of_isHenselianGoodPair'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5KindsTwoToFour.memClosure_of_isHenselianGoodPair'' with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.KindsTwoToFour.isDescentDatum_fieldIn_of_isKindThree
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5KindsTwoToFour.isDescentDatum_fieldIn_of_isKindThree with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.KindsTwoToFour.not_isKindFourB_of_propertyMClassOTauOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5KindsTwoToFour.not_isKindFourB_of_propertyMClassOTauOne with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.KindsTwoToFour.not_isKindFourB_of_classONOne_of_classONTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5KindsTwoToFour.not_isKindFourB_of_classONOne_of_classONTwo with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.KindsTwoToFour.not_isKindFourB_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5KindsTwoToFour.not_isKindFourB_of_termination with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.KindsTwoToFour.isKindOne_or_isKindTwo_of_termination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5KindsTwoToFour.isKindOne_or_isKindTwo_of_termination with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.KindsTwoToFour.hasPropertyM_of_termination_of_propertyMKindTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5KindsTwoToFour.hasPropertyM_of_termination_of_propertyMKindTwo with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.TauAlgebraic.classONOneCl_iff_classONOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5TauAlgebraic.classONOneCl_iff_classONOne with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.not_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_isHenselianGoodPair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.not_exists_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_exists_isHenselianGoodPair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.not_isGeneratingGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_isGeneratingGoodPair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.isAlgebraicApproximationType
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.isAlgebraicApproximationType with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.isCellFour
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.isCellFour with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.isClassO_iff_not_isDescentDatum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.isClassO_iff_not_isDescentDatum with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.hasPropertyM_of_classOOneBiClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.hasPropertyM_of_classOOneBiClosed with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.hasPropertyM_of_classONOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.hasPropertyM_of_classONOne with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.hasPropertyM_of_exchangeClassONOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.hasPropertyM_of_exchangeClassONOne with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.hasPropertyM_of_exchangeOnClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.hasPropertyM_of_exchangeOnClassO with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.not_exchangeUnrestricted
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_exchangeUnrestricted with ExchangeFailureFieldExists removed from the hypotheses, because ExchangeFailureFieldExists is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.not_exchangeAll
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_exchangeAll with ExchangeFailureFieldExists removed from the hypotheses, because ExchangeFailureFieldExists is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.not_algebraicTypeTerminationCellFour
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_algebraicTypeTerminationCellFour with TwoAgainstOne and ExchangeFailureFieldExists removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.not_algebraicTypeTermination
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_algebraicTypeTermination with TwoAgainstOne and ExchangeFailureFieldExists removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.not_secondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_secondLevelExchange with TwoAgainstOne and ExchangeFailureFieldExists removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeCellFour.memClosure_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeCellFour.memClosure_of_transcendental with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeCellFour.memClosure_baseIn_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeCellFour.memClosure_baseIn_of_transcendental with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeCellFour.not_isExchangePair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeCellFour.not_isExchangePair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeCellFour.terminationInstance_iff_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeCellFour.terminationInstance_iff_hasPropertyM with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeCellFour.hasPropertyM_of_terminationClassOTauOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeCellFour.hasPropertyM_of_terminationClassOTauOne with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeCellFour.isAlgebraic_of_isDescentDatum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeCellFour.isAlgebraic_of_isDescentDatum with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FirstLevel.not_hasSecondGenerator_of_isClassOTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FirstLevel.not_hasSecondGenerator_of_isClassOTwo with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FirstLevel.not_amTame_and_degP_of_isClassOTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FirstLevel.not_amTame_and_degP_of_isClassOTwo with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FirstLevel.classOTwoEmpty_of_amTame_of_degP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FirstLevel.classOTwoEmpty_of_amTame_of_degP with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FarFirstCoordinate.not_hasSecondGenerator_of_isAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FarFirstCoordinate.not_hasSecondGenerator_of_isAlgMaximal with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FarFirstCoordinate.not_hasSecondGenerator_of_isSepAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FarFirstCoordinate.not_hasSecondGenerator_of_isSepAlgMaximal with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FarFirstCoordinate.not_isHenselianPresentation_of_isAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FarFirstCoordinate.not_isHenselianPresentation_of_isAlgMaximal with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FarFirstCoordinate.not_isHenselianPresentation_of_isSepAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FarFirstCoordinate.not_isHenselianPresentation_of_isSepAlgMaximal with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FarFirstCoordinate.exists_transcendental_lt_isImmediateOver_of_isAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FarFirstCoordinate.exists_transcendental_lt_isImmediateOver_of_isAlgMaximal with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FarFirstCoordinate.not_isAlgMaximal_of_isHenselianPresentation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FarFirstCoordinate.not_isAlgMaximal_of_isHenselianPresentation with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FarFirstCoordinate.not_isSepAlgMaximal_of_isHenselianPresentation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FarFirstCoordinate.not_isSepAlgMaximal_of_isHenselianPresentation with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FarFirstCoordinate.not_finAtE_and_centerConditionE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FarFirstCoordinate.not_finAtE_and_centerConditionE with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FarFirstCoordinate.end_of_isCenterChain_of_finAtE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FarFirstCoordinate.end_of_isCenterChain_of_finAtE with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FirstCoordinate.dichotomy
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FirstCoordinate.dichotomy with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FirstCoordinate.isAlgebraic_of_isSepAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FirstCoordinate.isAlgebraic_of_isSepAlgMaximal with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FirstCoordinate.isAMAt_of_isSepAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FirstCoordinate.isAMAt_of_isSepAlgMaximal with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FirstCoordinate.isFirst_iff_isSepAlgMaximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FirstCoordinate.isFirst_iff_isSepAlgMaximal with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FirstCoordinate.isSepAlgMaximal_iff_isAMAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FirstCoordinate.isSepAlgMaximal_iff_isAMAt with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FirstCoordinate.exists_isFirst_iff_exists_isAMAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FirstCoordinate.exists_isFirst_iff_exists_isAMAt with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FirstCoordinate.not_isSepAlgMaximal_of_isExchangeFailureField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FirstCoordinate.not_isSepAlgMaximal_of_isExchangeFailureField with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FirstCoordinate.not_isFirst_of_isExchangeFailureField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FirstCoordinate.not_isFirst_of_isExchangeFailureField with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.FirstCoordinate.not_isSepAlgMaximal_and_hasSecondGenerator
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FirstCoordinate.not_isSepAlgMaximal_and_hasSecondGenerator with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.CoefficientCriterion.isAlgClosed_fieldRange_mapHom
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5CoefficientCriterion.isAlgClosed_fieldRange_mapHom with HahnAlgClosed removed from the hypotheses, because HahnAlgClosed is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.CoefficientCriterion.isAlgClosed_hahnTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5CoefficientCriterion.isAlgClosed_hahnTower with HahnAlgClosed removed from the hypotheses, because HahnAlgClosed is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.CoefficientCriterion.exists_finset_of_isRoot
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5CoefficientCriterion.exists_finset_of_isRoot with HahnAlgClosed removed from the hypotheses, because HahnAlgClosed is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.CoefficientCriterion.orderTop_sub_lt_of_isRoot
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5CoefficientCriterion.orderTop_sub_lt_of_isRoot with HahnAlgClosed removed from the hypotheses, because HahnAlgClosed is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.CoefficientCriterion.orderTop_sub_lt_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5CoefficientCriterion.orderTop_sub_lt_of_eval_eq_zero with HahnAlgClosed removed from the hypotheses, because HahnAlgClosed is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.CoefficientCriterion.orderTop_sub_lt_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5CoefficientCriterion.orderTop_sub_lt_of_isAlgebraic with HahnAlgClosed removed from the hypotheses, because HahnAlgClosed is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.CoefficientCriterion.hasTranscendentalApproximationType_of_isInfiniteTrdeg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5CoefficientCriterion.hasTranscendentalApproximationType_of_isInfiniteTrdeg with HahnAlgClosed removed from the hypotheses, because HahnAlgClosed is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.CoefficientCriterion.not_isClassO_of_isInfiniteTrdeg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5CoefficientCriterion.not_isClassO_of_isInfiniteTrdeg with HahnAlgClosed removed from the hypotheses, because HahnAlgClosed is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.CoefficientCriterion.not_isClassOTwo_of_isInfiniteTrdeg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5CoefficientCriterion.not_isClassOTwo_of_isInfiniteTrdeg with HahnAlgClosed removed from the hypotheses, because HahnAlgClosed is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.CoefficientCriterion.not_isClassOTwo_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5CoefficientCriterion.not_isClassOTwo_of_algebraicIndependent with HahnAlgClosed removed from the hypotheses, because HahnAlgClosed is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.CoefficientCriterion.hasPropertyM_of_isInfiniteTrdeg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5CoefficientCriterion.hasPropertyM_of_isInfiniteTrdeg with HahnAlgClosed removed from the hypotheses, because HahnAlgClosed is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.CoefficientCriterion.not_isInfiniteTrdeg_of_isClassOTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5CoefficientCriterion.not_isInfiniteTrdeg_of_isClassOTwo with HahnAlgClosed removed from the hypotheses, because HahnAlgClosed is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.CoefficientCriterion.not_isInfiniteTrdeg_swap_of_isClassOTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5CoefficientCriterion.not_isInfiniteTrdeg_swap_of_isClassOTwo with HahnAlgClosed removed from the hypotheses, because HahnAlgClosed is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'

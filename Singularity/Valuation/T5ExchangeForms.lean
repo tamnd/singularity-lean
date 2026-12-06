@@ -39,7 +39,7 @@ Each of these statements is a definition of a proposition, not an axiom.
 
 * The converse `ClassOOneBiClosed → ClassONOne` of Proposition 9.71.2, part 1, needs that the class (O) does not change under the swap of `t₁` and `t₂` (Theorem 9.11.17). This is not in Lean. So this file proves "(EX-N1) is (N1)" in the form "(EX-N1) is bi-closedness on (O1)", and it proves (N1) ⇒ bi-closedness on (O1).
 * "(EX-cont) is (N1')" is proved with (O1) and `∂₁` continuous in place of (O1-W, cont). The identification of the two classes uses Theorem 9.11.17, which is not in Lean.
-* Part 3 and Part 4 use Theorem 9.8.4 (`Singularity.T5HenselDescent.TwoAgainstOne`) as a hypothesis. It is a case of [Te, Theorem 3.2.1].
+* Part 3 and Part 4 use Theorem 9.8.4 (`Singularity.T5HenselDescent.TwoAgainstOne`) as a hypothesis. It is a case of [Te, Theorem 3.2.1]. It is proved in `Singularity.T5TwoAgainstOne` (`twoAgainstOne_holds`), and `Singularity.T5Unconditional` states the results of this file with no such hypothesis.
 
 ## References
 

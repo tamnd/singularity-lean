@@ -39,7 +39,7 @@ The fields are `k ⊆ F ⊆ Ω`, and `W` is a valuation subring of `Ω`. The val
 
 ## What is not proved
 
-The construction of the tower `r_n` of Section 9.71 is not in Lean (`Singularity.T5ExchangeFailure.ExchangeFailureFieldExists`). So at `F_ex` the tower is an input: the statements at `F_ex` take the levels `F(r_n)` as the named hypotheses of `IsFexTower`, after the handbook statements that give them (Step 8 of the proof of Theorem 9.71.8, Theorem 9.71.8, part 6, and Theorem 3.48.7 or Theorem 4.1.1). M(`U`) for the base `U = k(x, t_2)` is also a hypothesis (Theorem 3.48.7 or Theorem 4.1.1).
+The tower `r_n` of Section 9.71 is not in Lean in this form. The statement `Singularity.T5ExchangeFailure.ExchangeFailureFieldExists` is proved (`Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds`), but it gives the properties (F1) to (F4) and not the levels `F(r_n)`. So at `F_ex` the tower is an input: the statements at `F_ex` take the levels `F(r_n)` as the named hypotheses of `IsFexTower`, after the handbook statements that give them (Step 8 of the proof of Theorem 9.71.8, Theorem 9.71.8, part 6, and Theorem 3.48.7 or Theorem 4.1.1). M(`U`) for the base `U = k(x, t_2)` is also a hypothesis (Theorem 3.48.7 or Theorem 4.1.1).
 
 ## References
 
