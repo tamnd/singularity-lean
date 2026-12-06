@@ -304,7 +304,7 @@ theorem le_orderTop_seqSeries_sub (e : ℕ → ℝ) (he : StrictMono e) (N : ℕ
   rw [le_orderTop_iff_forall]
   intro x hx
   rw [WithTop.coe_lt_coe] at hx
-  rw [HahnSeries.coeff_sub, coeff_sum, sub_eq_zero]
+  rw [HahnSeries.coeff_sub, HahnSeries.coeff_sum, sub_eq_zero]
   by_cases hxr : x ∈ Set.range e
   · obtain ⟨i, rfl⟩ := hxr
     have hi : i < N := he.lt_iff_lt.1 hx
@@ -791,9 +791,7 @@ theorem sixteen_le_qn (n : ℕ) : (16 : ℝ) ≤ qn D.q₁ n := by
   exact_mod_cast D.le_q₁.trans (le_qn _ n)
 
 theorem Qn_succ_eq (n : ℕ) : (Qn D.q₁ (n + 1) : ℝ) = Qn D.q₁ n * qn D.q₁ (n + 1) := by
-  rw [Qn, Finset.prod_range_succ]
-  push_cast
-  rfl
+  simp only [Qn, Finset.prod_range_succ, Nat.cast_mul]
 
 theorem qn_succ_eq (n : ℕ) : qn D.q₁ (n + 1) = p ^ (D.r * 2 ^ n) := by
   rw [qn, Nat.add_sub_cancel, D.q₁_eq, ← pow_mul]
@@ -815,11 +813,11 @@ theorem orderTop_gs (n : ℕ) : (D.gs n).orderTop = (sig D.q₁ D.ε n : ℝ) :=
   rfl
 
 /-- `p` is a prime, since `q₁ = p^r ≥ 16`. -/
-theorem prime [CharP k p] : p.Prime := by
+theorem prime_of (D' : FexData p k) [CharP k p] : p.Prime := by
   refine (CharP.char_is_prime_or_zero k p).resolve_right fun h0 => ?_
-  have h := D.le_q₁
-  rw [D.q₁_eq, h0] at h
-  rcases Nat.eq_zero_or_pos D.r with hr | hr
+  have h := D'.le_q₁
+  rw [D'.q₁_eq, h0] at h
+  rcases Nat.eq_zero_or_pos D'.r with hr | hr
   · rw [hr, pow_zero] at h
     omega
   · rw [zero_pow hr.ne'] at h
@@ -829,7 +827,7 @@ theorem prime [CharP k p] : p.Prime := by
 theorem le_orderTop_frob [CharP k p] (n : ℕ) :
     ((1 / Qn D.q₁ n : ℝ) : WithTop ℝ) ≤
       (D.gs n - cn k D.q₁ D.ε (n + 1) - D.gs (n + 1) ^ qn D.q₁ (n + 1)).orderTop := by
-  have : Fact p.Prime := ⟨D.prime⟩
+  have : Fact p.Prime := ⟨D.prime_of⟩
   have : CharP (HahnSeries ℝ k) p :=
     charP_of_injective_algebraMap (algebraMap k (HahnSeries ℝ k)).injective p
   have hQ := D.Qpos n
@@ -877,7 +875,7 @@ theorem le_orderTop_frob [CharP k p] (n : ℕ) :
       field_simp
   rw [le_orderTop_iff_forall]
   intro x hx
-  rw [WithTop.coe_lt_coe, lt_div_iff₀ hQ, one_mul] at hx
+  rw [WithTop.coe_lt_coe, lt_div_iff₀ hQ] at hx
   obtain ⟨j, hj⟩ := exists_nat_one_div_lt (sub_pos.2 hx)
   have hε := D.one_sub_lt_ε (j + n + 1) (by omega)
   have hle : 1 / ((j + n + 1 : ℕ) : ℝ) ≤ 1 / ((j : ℝ) + 1) :=
@@ -899,7 +897,7 @@ theorem le_orderTop_s_sub_gs [CharP k p] (n : ℕ) :
     rw [D.gs_zero, sub_self, orderTop_zero]
     exact le_top
   | succ n ih =>
-    have : Fact p.Prime := ⟨D.prime⟩
+    have : Fact p.Prime := ⟨D.prime_of⟩
     have : CharP (HahnSeries ℝ k) p :=
       charP_of_injective_algebraMap (algebraMap k (HahnSeries ℝ k)).injective p
     have hQ := D.Qpos n
@@ -930,7 +928,7 @@ theorem le_orderTop_s_sub_gs [CharP k p] (n : ℕ) :
     have hκ : (qn D.q₁ (n + 1) : ℝ) * r < 1 + r := by
       by_cases hr0 : r ≤ 0
       · nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ qn D.q₁ (n + 1) - 1) (neg_nonneg.2 hr0)]
-      · push_neg at hr0
+      · rw [not_le] at hr0
         nlinarith [mul_nonneg (mul_nonneg hr0.le (by linarith : (0 : ℝ) ≤ qn D.q₁ (n + 1)))
           (sub_nonneg.2 hQ1)]
     have hupow : ((D.s (n + 1) - D.gs (n + 1)) ^ qn D.q₁ (n + 1)).orderTop =
