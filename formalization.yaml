@@ -42509,3 +42509,103 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Corollary 9.98.12, part 3 (Volume 9 of the handbook). (N1-K) and (N2-K) hold for cofinalKrasnerClass, from TheoremCP, TheoremCJS and CapturedRootDescentOfLiterature.'
+    - name: Singularity.T5SepNG.IsNGBase
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Definition 9.99.1, part 2: an NG base is a datum of T5-R for which (C) fails and N2 has no henselian good pair.'
+    - name: Singularity.T5SepNG.SeparableNoGoodPair
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. The statement (SEP-NG) of Definition 9.99.1, part 3: for each NG base, each finite separable immediate extension L of N2 is h(k(x, t1'', t2'')) with t1'', t2'' in L. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5SepNG.SeparableNoGoodPairTauOne
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. The statement (SEP-NG) at tau = 1 (Question 9.99.18). The field F_ex is such a base, so the statement is not vacuous. This is a definition of a proposition, not an axiom. It is open in the handbook (research-open).'
+    - name: Singularity.T5SepNG.SeparableNoGoodPairTauTwo
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. The statement (SEP-NG) at tau = 2 (Question 9.99.19). Each field of (O2) is such a base. This is a definition of a proposition, not an axiom. It is open in the handbook (research-open).'
+    - name: Singularity.T5SepNG.ConditionCHenselianRational
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.51 of the handbook. Theorem 9.51.2, case (iii), part 3: for data of T5-R with condition (C), each finite immediate extension L of N2 is h(k(x, t1'', t2'')). The proof uses Section 9.10. This is a definition of a proposition, not an axiom. It is not proved in Lean (formalization-open).'
+    - name: Singularity.T5SepNG.HenselianRationalBothInfinite
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. T5-HR in the cell lambda1 = lambda2 = infinity (Theorem 9.99.13, part 2), as a statement. It is proved from ImmediateInClosureOfDenseBase and HenselianRationalOfClosure by henselianRationalBothInfinite_of_closure.'
+    - name: Singularity.T5SepNG.ImmediateInClosureOfDenseBase
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Theorem 9.99.13, part 1, in the form with k(x) dense in F: each element of a finite immediate extension L of N2 has infinite distance from k(x). The proof uses the completion of k(x) and Lemma 9.99.11 (or Theorem 6.23.8, so [Kuh10]). This is a definition of a proposition, not an axiom. It is not proved in Lean (formalization-open).'
+    - name: Singularity.T5SepNG.HenselianRationalOfClosure
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.50 of the handbook. Theorem 9.50.16, part 2: if each element of L has infinite distance from C = h(k(x)), then L is h(k(x, T1, T2)). The proof uses [ER2, Theorem 2.3]. This is a definition of a proposition, not an axiom. It is not proved in Lean (formalization-open).'
+    - name: Singularity.T5SepNG.HenselianRationalTargetT5
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Target T5-HR for all data of Target T5, with lambda2 = infinity allowed (Corollary 9.99.15), as a statement.'
+    - name: Singularity.T5SepNG.not_exists_isHenselianGoodPair_of_hasTauOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Lemma 9.99.3, part 2, and Corollary 9.99.4: for data of T5-R with tau = 1 for which (C) fails, N2 has no henselian good pair. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNG.isNGBase_iff_of_hasTauOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Lemma 9.99.3, part 2: at tau = 1 an NG base is a datum of T5-R for which (C) fails. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNG.exists_of_fieldIn_of_sep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Cases A, B1, B2 and B3 of the proof of Theorem 9.99.7 for the data (x, s1, s2) of Proposition 9.24.31. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNG.separableNoGoodPair_of_tau
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. (SEP-NG) at tau = 1 and at tau = 2 give (SEP-NG). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNG.separableNoGoodPair_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. (SEP-NG) is equivalent to its two forms at tau = 1 and tau = 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNG.henselianRationalSecondLevel_of_sep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Theorem 9.99.7, (b) implies (a), for all tau: SeparableChangeOfBase, NotBothDistancesInfinite, ClosureCoordinate and ConditionCHenselianRational, with (SEP) and (SEP-NG), give (HR-R). Neither (TERM) nor (PURE) is used. This is not a proof of (HR-R): the named statements are not proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNG.separableCellTwo_of_henselianRationalSecondLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Theorem 9.99.7, (a) implies (b): (HR-R) gives (SEP). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNG.separableNoGoodPair_of_henselianRationalSecondLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Theorem 9.99.7, (a) implies (b): (HR-R) gives (SEP-NG). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNG.henselianRationalSecondLevel_iff_sep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Theorem 9.99.7, (a) and (b), for all tau: relative to the named statements, (HR-R) is equivalent to (SEP), (SEP-NG) at tau = 2 and (SEP-NG) at tau = 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNG.denseSubfield_base_of_not_hasFiniteDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Proof of Theorem 9.99.13, part 1: if lambda1 = lambda2 = infinity, then k(x) is dense in F. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNG.henselianRationalBothInfinite_of_closure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Theorem 9.99.13, part 2: ImmediateInClosureOfDenseBase and HenselianRationalOfClosure give T5-HR in the cell lambda1 = lambda2 = infinity, for every m. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNG.henselianRationalTargetT5_of_cases
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Corollary 9.99.15, proof of (c) implies (a): (HR-R), ClosureCoordinate and the cell lambda1 = lambda2 = infinity give T5-HR for all data of Target T5. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNG.henselianRationalSecondLevel_of_targetT5
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. T5-HR for all data of Target T5 gives (HR-R). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNG.targetT5HR_of_sep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Corollary 9.99.15, (b) implies (a): (SEP), (SEP-NG) at tau = 2 and (SEP-NG) at tau = 1, with six formalization-open named statements, give T5-HR for all data of Target T5. This is not a proof of T5-HR: the three research-open statements are not proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNG.henselianRationalTargetT5_iff_sep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Corollary 9.99.15, (a) and (b): relative to the named statements, T5-HR is equivalent to (SEP), (SEP-NG) at tau = 2 and (SEP-NG) at tau = 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNG.targetT5_of_sep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), (SEP), (SEP-NG) at tau = 2, (SEP-NG) at tau = 1 and the six formalization-open named statements. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
