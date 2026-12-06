@@ -32,7 +32,7 @@ This is the proof of Theorem 9.11.3, part 3, in the handbook, for `F = F_ex`. Le
 ## What is not proved
 
 * Target T5 is not proved.
-* The named statements `CompletionDerivation` (Lemma 9.10.1, part 1), `EtaleExchangeRoot` (Theorem 9.10.3, parts 1 and 2), `AlgebraicPartSeparable` (Theorem 9.16.2, part 1), `AlgebraicPartLinearDisjoint` (Theorem 9.16.2, part 3, first claim) and `SecondLevelTowerDegree` (Theorem 9.71.9, part 2) are not proved.
+* This file does not prove the five named statements `CompletionDerivation` (Lemma 9.10.1, part 1), `EtaleExchangeRoot` (Theorem 9.10.3, parts 1 and 2), `AlgebraicPartSeparable` (Theorem 9.16.2, part 1), `AlgebraicPartLinearDisjoint` (Theorem 9.16.2, part 3, first claim) and `SecondLevelTowerDegree` (Theorem 9.71.9, part 2). Other files prove all five: `completionDerivation_holds` (`Singularity.Valuation.EtaleExchange.Derivation`), `etaleExchangeRoot_holds` (`Singularity.Valuation.EtaleExchange.Exchange`), `algebraicPartSeparable_holds` and `algebraicPartLinearDisjoint_holds` (`Singularity.Valuation.T5AlgebraicPart`) and `secondLevelTowerDegree_holds` (`Singularity.Valuation.T5SecondLevelDegree`). `Singularity.Valuation.EtaleExchange.ExchangeFailureHolds` puts them together.
 
 ## References
 

@@ -37,8 +37,8 @@ This is the proof of Theorem 9.71.9, part 4, in the handbook.
 ## What is not proved
 
 * Target T5 is not proved. No box of issue #678 is closed by this file.
-* The three named statements `FirstGeneratorInPowerField`, `CriterionPartThree` and `FirstGeneratorTranscendental` are not proved. The handbook proves them with completions, `p`-degrees, the étale exchange of Theorem 9.10.3 and Theorem 9.16.2.
-* The named statement `SecondLevelImmediate` (Theorem 9.71.8, part 4) is not proved.
+* This file does not prove the three named statements `FirstGeneratorInPowerField`, `CriterionPartThree` and `FirstGeneratorTranscendental`. Other files prove them: `firstGeneratorInPowerField_holds` (`Singularity.Valuation.T5ClosureFormParts`), and `criterionPartThree_holds` and `firstGeneratorTranscendental_holds` (`Singularity.Valuation.EtaleExchange.ExchangeFailureHolds`).
+* This file does not prove the named statement `SecondLevelImmediate` (Theorem 9.71.8, part 4). `secondLevelImmediate_holds` of `Singularity.Valuation.T5SecondLevelImmediate` proves it.
 
 ## References
 
@@ -140,14 +140,14 @@ end FexSetting
 
 /-- **Theorem 9.71.9, part 7, for the Lean form of Setting 9.71.6.** `t₁ ∈ F̂^p(x)`. The handbook writes `t₁ = ∑_{j ≤ n} (-z)^{j-1}(s_j^{q_j} + c_j) + (-z)^n s_n`, with each `s_j ∈ F^h ⊆ F̂` and each `c_j ∈ k(x)`, and it uses that `F̂^p(x)` is closed in `F̂`.
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean. -/
+This is a definition of a proposition, not an axiom. `firstGeneratorInPowerField_holds` of `Singularity.Valuation.T5ClosureFormParts` proves it. -/
 def FirstGeneratorInPowerField (p : ℕ) : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)]
     (S : FexSetting p k), S.t₁ ∈ S.powAdjoin (Set.range (xM k))
 
 /-- **Theorem 9.11.3, part 3, for the Lean form of Setting 9.71.6.** Let (C) hold at `V ∈ F̂`, that is, `F ⊆ L_V`. (For `V ∈ F̂` the extension `K₀(V)/K₀` is always immediate, see Section 9.10, so this is condition (C) at `V`.) Then at least one `tᵢ` is not in `F̂^p(x)`, and for each `u ∈ {t₁, t₂}` with `u ∉ F̂^p(x)` the field `F̂` is finite and separable over `L_u`. We state "finite" as: `L_u(F̂)` is finite over `L_u`. The handbook proves part 3 with Lemma 9.10.1, Lemma 9.8.19 and the étale exchange of Theorem 9.10.3. We state only the parts of Theorem 9.11.3, part 3, that we use.
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean. -/
+This is a definition of a proposition, not an axiom. `criterionPartThree_holds` of `Singularity.Valuation.EtaleExchange.ExchangeFailureHolds` proves it, from Lemma 9.10.1, part 1, and Theorem 9.10.3, parts 1 and 2. -/
 def CriterionPartThree (p : ℕ) : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)]
     (S : FexSetting p k) (V : HahnSeries ℝ k), V ∈ S.Fhat →
@@ -159,7 +159,7 @@ def CriterionPartThree (p : ℕ) : Prop :=
 
 /-- **Theorem 9.71.9, part 4, first claim, for the Lean form of Setting 9.71.6.** `t₁` is transcendental over `L_{t₂}`. The handbook proves it from `[A(U) : N(U)] = ∞` (Theorem 9.71.9, part 3) and Theorem 9.16.2, part 3: if `t₁` is algebraic over `L_{t₂}`, then `F̂` is finite over `L_{t₂}`, but `F̂` contains the field `S_{L_{t₂}}`, which is infinite over `L_{t₂}`.
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean. -/
+This is a definition of a proposition, not an axiom. `firstGeneratorTranscendental_holds` of `Singularity.Valuation.EtaleExchange.ExchangeFailureHolds` proves it. -/
 def FirstGeneratorTranscendental (p : ℕ) : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)]
     (S : FexSetting p k), Transcendental (Lu S.t₂) S.t₁
