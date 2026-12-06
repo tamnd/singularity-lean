@@ -44265,3 +44265,71 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.17 of the handbook. CorollaryInputsQF gives CorollaryInputs, with Theorem B in rank one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.residueTrdeg_comap_eq_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. Note 08, Proposition 4.2.1, part 2: for L/K finite and W a valuation subring of L, the residue fields of W and of W ∩ K have the same transcendence degree over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.cell_eq_of_algebraic
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. Note 08, Proposition 4.2.1, part 2: for L/K finite, the transcendence degree, the rank 1, the rational rank and the residue transcendence degree of W and of W ∩ K agree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.inCell_comap_iff
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. For L/K finite, W ∩ K is in the cell (r, s) if and only if W is in the cell (r, s). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.HasRegularCenter.map_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. A regular center moves along an isomorphism of rings that maps the image of k onto the image of k. The isomorphism need not be k-linear. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.hasLocalUniformization_iff_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. Local uniformization moves along an isomorphism of rings that maps the image of k onto the image of k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.frobeniusFieldEquiv
+      kind: definition
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. The isomorphism of rings L to L^q, y to y^q, for q = p^m and k perfect.'
+    - name: Singularity.General.lu_transport_frobenius
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. Note 08, Proposition 4.2.1, part 1, and note 20, G2.3: W has local uniformization if and only if W ∩ L^q has local uniformization, for k perfect. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.PthRootAscentCell
+      kind: definition
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. The ascent along one p-th root on the cell (r, s) in the form with a regular center (note 02 G5, T7^rc on one cell). A statement, not an axiom. Open for r + s >= 4 on the open parts (target G5).'
+    - name: Singularity.General.PthRootAscentCellLU
+      kind: definition
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. The ascent along one p-th root on the cell (r, s) in the form with local uniformization (note 20 G5 on one cell). A statement, not an axiom. It is not shown to give local uniformization on the cell with the theorem of Temkin.'
+    - name: Singularity.General.pthRootAscentCellLU_of_pthRootAscentCell
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. The form with a regular center gives the form with local uniformization (Exercise 11.1.2 of the textbook, on one cell). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.hasRegularCenter_step_of_pthRootAscentCell
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. One step of degree p inside a field of the cell moves a regular center up, with the same finite set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.hasRegularCenter_of_pthRootAscentCell
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. The ascent with a regular center moves a regular center up a finite purely inseparable tower in the cell, with the same finite set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.hasLocalUniformization_of_pthRootAscentCellLU
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. Note 08, Proposition 4.2.1, part 3: the ascent with local uniformization moves local uniformization up a finite purely inseparable tower in the cell. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.lu_of_lu_purelyInseparable_of_ascentLU
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. Note 08, Proposition 4.2.1: if a finite purely inseparable extension has local uniformization and the ascent with local uniformization holds on the cell, then the valuation has local uniformization. The theorem of Temkin does not give this hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.lu_cell_of_inseparableLU_of_ascent
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. Note 08, Corollary 4.2.2, corrected: the theorem of Temkin (the field inseparable of KnownInputs, a hypothesis) and PthRootAscentCell p r s give LocalUniformizationCellAlgClosed p r s. The form with local uniformization is not shown to be enough: the extension of Temkin depends on the finite set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.pthRootAscentCell_of_lu_cell
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. Note 08, Corollary 4.2.2, converse: local uniformization on the cell gives PthRootAscentCell p r s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.lu_cell_iff_ascent
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. Note 20, G2.3, (i) iff (ii) in the form with a regular center: with the theorem of Temkin, LocalUniformizationCellAlgClosed p r s is equivalent to PthRootAscentCell p r s. The axioms are propext, Classical.choice and Quot.sound.'
