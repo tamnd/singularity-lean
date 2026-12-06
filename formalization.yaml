@@ -41993,3 +41993,15 @@ status:
       kind: theorem
       status: proved
       note: 'Sub-target G2.6 of the general target tree (issue #1253), note 08, Section 2.4. Corollary 2.4.2: if g is a unit times a monomial in a regular system of parameters s, then t^p - g^(p-1) t - f is quasi-ordinary with respect to s, for every f. The etale part of the corollary is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G11Arcs.mem_range_frobenius_iff_derivative_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Sub-target G11.3(a) of the general target tree (issue #1255), note 11, Section 3.6. Over a perfect field k of characteristic p, a power series in k[[t]] is a p-th power if and only if its formal derivative is zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G11Arcs.arc_lift_iff
+      kind: theorem
+      status: proved
+      note: 'Sub-target G11.3(a) of the general target tree (issue #1255), note 11, Section 3.6. For a polynomial f over a perfect field of characteristic p and an arc x(t), there is a unique z(t) with z(t)^p = f(x(t)) if and only if d/dt f(x(t)) = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G11
+      kind: definition
+      status: proved
+      note: 'Target G11 (arcs) of the general target tree, in its present form: the statement G11.3(a) for hypersurfaces z^p = f (issue #1255). It is proved as Singularity.General.G11Arcs.g11 with the axioms propext, Classical.choice and Quot.sound.'
