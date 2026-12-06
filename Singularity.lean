@@ -868,6 +868,7 @@ import Singularity.Valuation.T5FexResidue
 import Singularity.Valuation.T5FexPropertyM
 import Singularity.Valuation.T5RationalKrasnerTower
 import Singularity.Valuation.T5IsolationCriterion
+import Singularity.Valuation.T5CompletionFlatness
 import Singularity.Valuation.T5FexKrasnerTower
 import Singularity.Valuation.T5PolynomialChart
 import Singularity.Valuation.T5KrasnerChartParts
@@ -990,6 +991,7 @@ import Singularity.Valuation.T8NagataGlue
 import Singularity.Valuation.T8NagataMain
 import Singularity.Valuation.T8BridgeNagataFree
 import Singularity.Valuation.T8ItemNineRepair
+import Singularity.Valuation.T8CleanedFaces
 import Singularity.Valuation.T8ReductionSpine
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
