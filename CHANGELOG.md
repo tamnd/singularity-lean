@@ -4,6 +4,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.32 - 2026-12-06
+
+This release adds modules for Target T5 and the general programme. For Target T5 it adds T5Unconditional, which states the T5 results with the proved named statements removed, T5CapturedRoot and T5SupportedModification for handbook Section 9.98, T5SepNG, which reduces T5-HR to (SEP) and (SEP-NG), and three modules that split the Krasner chart states of Target T* into parts and prove Zariski's Main Theorem bridge, Lemma 9.85.12 and Propositions 5.1, part 2, and 8.1, part 2. For the general programme it adds the ground field statements of G7, registers the target tree in formalization.yaml, and adds the assembly G2.1 and G0 to the comparator.
+
+All modules use only the standard axioms.
+
 ### Added
 
 - Add `Singularity/Algebra/ChartZariskiMain.lean`, `Singularity/Valuation/T5PolynomialChart.lean` and `Singularity/Valuation/T5KrasnerChartParts.lean` for Target T5 (milestone S13, issue #678). They split the named statement `T5RationalKrasnerTower.KrasnerChartStates` of the note "tstar" into its parts and prove three of them. `Singularity.ChartZariskiMain.exists_isIntegral_mul_eq` proves Proposition 4.2, part 4 (the property (QF), with the repair R1), from Mathlib's `Algebra.ZariskisMainProperty`, so Zariski's Main Theorem is not a named statement. `Singularity.T5PolynomialChart.exists_polynomialChart` proves Lemma 9.85.12 of the handbook with the regular system of parameters, the dimension and the residue field, and `T5PolynomialChart.center_iff_dominates` proves Proposition 8.1, part 2, with the repair R3. `Singularity.T5KrasnerChartParts.isIntegral_shift_of_mem_lifts` and its two companions prove Proposition 5.1, part 2. `T5KrasnerChartParts.krasnerChartStates_of_krasnerChoices` proves `KrasnerChartStates` from the smaller named statement `KrasnerChoices` (the choices of Section 4, Proposition 4.2, parts 1 to 3, and `ChartSolves`, Steps 1 to 4 of the proof of Theorem 9.85.14), and `hasPropertyM_of_krasnerChoices` gives M($F$) from `IsolationCriterion` and `KrasnerChoices`. `IsolationCriterion` and `KrasnerChoices` are not proved. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
