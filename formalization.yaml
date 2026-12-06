@@ -41977,3 +41977,19 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Route 2 of the note tstar for F_ex (m = 2 in Lean). SD(G_n/F_ex) for every level n, under the same hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.discr_X_pow_char_add
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.6 of the general target tree (issue #1253), note 08, Section 2.4. Proposition 2.4.1: in characteristic p, with p prime, disc(t^p + a t + b) = (-1)^(p(p-1)/2) a^p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.discr_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.6 of the general target tree (issue #1253), note 08, Section 2.4. Proposition 2.4.1, second part: disc(t^p - g^(p-1) t - f) = (-1)^(p(p-1)/2) (-1)^p g^(p(p-1)), with no dependence on f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.IsQuasiOrdinary
+      kind: definition
+      status: proved
+      note: 'Sub-target G2.6 of the general target tree (issue #1253), note 08, Section 2.4. Definition: a monic polynomial over a local ring is quasi-ordinary with respect to a regular system of parameters s if its discriminant is a unit times a monomial in s.'
+    - name: Singularity.General.isQuasiOrdinary_artinSchreier_of_monomial
+      kind: theorem
+      status: proved
+      note: 'Sub-target G2.6 of the general target tree (issue #1253), note 08, Section 2.4. Corollary 2.4.2: if g is a unit times a monomial in a regular system of parameters s, then t^p - g^(p-1) t - f is quasi-ordinary with respect to s, for every f. The etale part of the corollary is not proved. The axioms are propext, Classical.choice and Quot.sound.'
