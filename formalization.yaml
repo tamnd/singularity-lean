@@ -39478,6 +39478,71 @@ status:
       target: G1.1
       status: proved
       note: 'Target G1.1, issue #1243. G4, G7 and G8 give G0. The proof applies the definition of PatchInDim. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5
+      kind: statement
+      target: G5
+      status: open
+      note: 'Target G5, issue #1305. The degree p step in the model form: for each prime p and each m, RegularCenterPthRootStep p m (T7^rc, handbook Volume 10, Definition 5.1.5, part 1). This is a definition of a proposition, not an axiom. It is known for m <= 3 and open for each m >= 4. The function field form LocalUniformizationPthRootStep is not used, because with Temkin it is not known to give local uniformization (gap G1, note 36).'
+    - name: Singularity.General.localUniformizationCellAlgClosed_of_regularCenterPthRootStep
+      kind: theorem
+      target: G5
+      status: proved
+      note: 'Target G5, issue #1305. Handbook Volume 10, Theorem 5.1.11, part 4. For a prime p, the theorem of Temkin and RegularCenterPthRootStep p (r + s) give the cell (r, s) over the algebraically closed fields. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.cellsTwoLeInDim_of_regularCenterPthRootStep
+      kind: theorem
+      target: G5
+      status: proved
+      note: 'Target G5, issue #1305. For a prime p, the theorem of Temkin and RegularCenterPthRootStep p m give CellsTwoLeInDim p m. The complete case is not used. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.kernelThreeInDim_of_regularCenterPthRootStep
+      kind: theorem
+      target: G5
+      status: proved
+      note: 'Target G5, issue #1305. For a prime p, the theorem of Temkin and RegularCenterPthRootStep p m give KernelThreeInDim p m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.kernelThreeEveryDim_of_G5
+      kind: theorem
+      target: G5
+      status: proved
+      note: 'Target G5, issue #1305. The theorem of Temkin and G5 give KernelThreeEveryDim. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.regularCenterPthRootStep_of_algClosedInDim
+      kind: theorem
+      target: G5
+      status: proved
+      note: 'Target G5, issue #1305. Handbook Volume 10, Theorem 5.1.11, part 3. For a prime p, LocalUniformizationAlgClosedInDim p n gives RegularCenterPthRootStep p n, with no other hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5_of_G4
+      kind: theorem
+      target: G5
+      status: proved
+      note: 'Target G5, issue #1305. G4 gives G5, with no hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.localUniformizationInDim_of_regularCenterPthRootStep
+      kind: theorem
+      target: G5
+      status: proved
+      note: 'Target G5, issue #1305. For a prime p, local uniformization in transcendence degree 2 and 3, the theorem of Temkin, G7 at p and RegularCenterPthRootStep p m for each m >= 4 give LocalUniformizationInDim p m for each m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G4_of_G5
+      kind: theorem
+      target: G5
+      status: proved
+      note: 'Target G5, issue #1305. Handbook Volume 10, Theorem 5.1.11, part 4, in every dimension. Local uniformization in transcendence degree 2 and 3, the theorem of Temkin and G7 give G4 from G5. The complete case is not used. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G4_of_G3_G5_G7
+      kind: theorem
+      target: G5
+      status: proved
+      note: 'Target G5, issue #1305. G3, G5 and G7 give G4. Only the fields luTwo, luThree and inseparable of KnownInputs are used. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G4_iff_G5
+      kind: theorem
+      target: G5
+      status: proved
+      note: 'Target G5, issue #1305. Given G3 and G7, G4 holds if and only if G5 holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.KnownInputs.resolutionInDim_of_regularCenterPthRootStep
+      kind: theorem
+      target: G2.1
+      status: proved
+      note: 'Target G2.1 with G5, issue #1305. For a prime p, the known inputs, RegularCenterPthRootStep p m and the ground field for 4 <= m <= n, and PatchInDim p n give ResolutionInDim p n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G0_of_G3_G5_G7_G8
+      kind: theorem
+      target: G5
+      status: proved
+      note: 'Target G5, issue #1305. G3, G5, G7 and G8 give G0, through G4_of_G3_G5_G7 and G0_of_G4_G7_G8. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T0Open.T0OpenKernelsFour.toInDim
       kind: theorem
       status: proved
