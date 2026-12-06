@@ -977,6 +977,7 @@ import Singularity.Valuation.T8NagataGlue
 import Singularity.Valuation.T8NagataMain
 import Singularity.Valuation.T8BridgeNagataFree
 import Singularity.Valuation.T8ItemNineRepair
+import Singularity.Valuation.T8ReductionSpine
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction
