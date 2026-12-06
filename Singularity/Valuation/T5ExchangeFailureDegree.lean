@@ -30,7 +30,7 @@ This file is part of the Lean work on Target T5 (milestone S13, issue #678). It 
 
 ## What is not proved
 
-* `FirstLevelAlgebraicDistance` itself.
+* `FirstLevelAlgebraicDistance` itself is not proved in this file. `Singularity.T5ExchangeFailureHahn.firstLevelAlgebraicDistance_holds` in `Singularity.Valuation.T5FirstLevelDistance` proves it.
 * `SecondLevelImmediate` (Theorem 9.71.8, part 4) and `ClosureFormFails` (Theorem 9.71.9, part 4). `HahnAlgClosed` ([Kap42]) stays a hypothesis of the final theorem.
 
 ## References
