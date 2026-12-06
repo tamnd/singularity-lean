@@ -2,6 +2,9 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.General.G5DegreeP.CaseThree
+import Singularity.General.G5DegreeP.ChainStep
+import Singularity.General.G5DegreeP.LinearPart
 import Singularity.General.G5DegreeP.Model
 import Singularity.General.G5DegreeP.Statements
 import Singularity.General.G5DegreeP.ValuativeFoliation
@@ -18,6 +21,9 @@ This is the root file of the folder `Singularity/General/G5DegreeP`, the Lean wo
 
 ## Files
 
+* `CaseThree.lean`: note 46, Theorem 3.1, step (4) (the item (O2) of note 43). An endomorphism `Λ` of a free module of finite rank over `k[[s]]` with `Λ ^ p = g Λ` does not have the characteristic polynomial `(T - 3 s) (T ^ 2 + 5 s T + B s + 6 s ^ 2)` with `B ≠ 0` (`false_of_charpoly_eq`). With `B = -(4/3) t₂ - 2 t₃` from the case (iii) data and `p ≠ 2, 3` this is `caseThree_false`.
+* `ChainStep.lean`: note 43, Lemma 1.1 (the single chain step) as a proposition, `SingleChainStepInDim`.
+* `LinearPart.lean`: the linear part `L` of a derivation on `I / J I` (`linearPart`). For a `p`-closed derivation, `L ^ p = c₀ L` (`linearPart_pow`), and the nonzero eigenvalues are `𝔽_p^*` multiples of one another (`exists_zmod_mul_of_isRoot_charpoly_linearPart`). A field `h D''` with `h ∈ m` has a linear part of rank at most `1` (`finrank_range_linearPart_smul_le_one`, the fix F1 of the referee report 46a).
 * `Model.lean`: the arrows between G5 and Layer I (handbook Volume 10, Theorem 5.1.11, parts 3 and 4). G4 gives G5 (`G5_of_G4`). G5 and the theorem of Temkin give the cells and `KernelThreeEveryDim`. G5 with G3 and G7 gives G4 (`G4_of_G3_G5_G7`), and with G8 also G0 (`G0_of_G3_G5_G7_G8`).
 * `Statements.lean`: `p`-closed derivations and foliations, the saturation, the smooth and the multiplicative final forms, the statements `InsDescInDim` (G5.1) and `ValFolInDim` (G5.2), and the three named hypotheses of the arrow G5.2 to G5.1. The file is in `manifests/statements.sha256`.
 * `ValuativeFoliation.lean`: the lemmas on the definitions of `Statements.lean`, and the arrow `insDesc_of_valFol` (G5.2 gives G5.1) from three named hypotheses.
