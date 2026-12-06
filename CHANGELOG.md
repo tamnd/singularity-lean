@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.24 - 2026-12-06
+
+This release adds three modules. For Target T5 it proves that the Hahn field over an algebraically closed field is algebraically closed (Lemma 9.9.1, part 1), so this is no longer a named hypothesis anywhere in the library. It also proves Theorem 9.71.9, part 7, and the existence of F_ex now rests on four named statements about closures only. For Target T7 it proves the field of the line for case D.
+
 ### Added
 
 - Add `Singularity/Valuation/HahnAlgClosed.lean` and the folder `Singularity/Valuation/HahnAlgClosed` for Target T5 (milestone S13, issue #678), Lemma 9.9.1, part 1, of the handbook ([Kap42], MacLane). `Singularity.T5HahnAlgClosed.isAlgClosed_hahnSeries` proves that `HahnSeries ℝ K` is algebraically closed for each algebraically closed field `K` of any characteristic, and `Singularity.T5HahnAlgClosed.hahnAlgClosed` proves the named statement `HahnAlgClosed`. The proof uses the Gauss value and the tropical polynomial of `P` at `a` (`GaussValue.lean`), the Newton step with the first slope of the Newton polygon and a root of the residual polynomial (`NewtonStep.lean`), and Zorn's lemma on good series in place of the transfinite recursion of MacLane (`Basic.lean`). `Consequences.lean` gives Lemma 9.9.1, part 2, and `ExchangeFailureFieldExists` from `ClosureFormFails` only, or from `CriterionPartThree`, `FiniteOverClosedIsClosed`, `SeparablePartDegree` and `AlgebraicPartInfiniteSecond` only, without `HahnAlgClosed`.
