@@ -20,7 +20,7 @@ The values are in multiplicative notation: a larger additive value is a smaller 
 
 * `isValueTranscendentalFamily_iff`: the definition is the condition of the handbook. The values `w_j = ν(y_j)` are linearly independent over `ℚ` modulo `ℚΓ_K`: if a positive power of `∏ v(y_j)^{c_j}` is the value of a nonzero element of `K`, then `c = 0`.
 * `IsValueTranscendentalFamily.isValueTranscendental_zero` and `IsValueTranscendentalFamily.tail`: the hypotheses pass to the steps of the induction. The element `y_0` is value-transcendental over `K`, and the family `(y_1, ..., y_r)` is value-transcendental over `K(y_0)`.
-* `exists_valuation_eq_prod`, `eq_of_valuation_mul_prod_eq` and `isValueTranscendental_family_iff_valueGroup`: Theorem 9.84.1, part 1, on the value group. Each value of `K(y)^×` is `v(a) ∏ v(y_j)^{n_j}`, and `n` is unique.
+* `exists_valuation_eq_prod` and `eq_of_valuation_mul_prod_eq`: Theorem 9.84.1, part 1, on the value group. Each value of `K(y)^×` is `v(a) ∏ v(y_j)^{n_j}`, and `n` is unique.
 * `hasPropertyM_comap_adjoin_simple`: the step of the induction. Let `K` be an intermediate field of `F/k`, and let `y` be value-transcendental over `K`. If M(`K`) holds, then M(`K(y)`) holds. The fields have the restrictions of `V`.
 * `hasPropertyM_comap_adjoin_family`: M(`K`) gives M(`K(y)`) for a value-transcendental family `y`.
 * `hasPropertyM_of_isValueTranscendentalFamily`: Theorem 9.84.1, part 2. Let the residue field of `V` be `k`, and let `F = K(y_1, ..., y_r)` with `y` value-transcendental over `K`. If M(`K`) holds, then M(`F`) holds.

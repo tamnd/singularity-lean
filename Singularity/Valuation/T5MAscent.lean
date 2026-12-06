@@ -28,7 +28,7 @@ The values are in multiplicative notation: a larger additive value is a smaller 
 
 ## What is not proved
 
-* Theorem 9.84.1, part 2, is the named statement `ValueTranscendentalAscent` here. It is proved in `Singularity.Valuation.T5ValueAscent` (`Singularity.T5ValueAscent.valueTranscendentalAscent`), with one chart and without Proposition 11.31.4. The same file has the forms of `hasPropertyM_of_padding`, `not_hasPropertyM_core` and `hasPropertyM_of_kernelCase` without this hypothesis. Theorem 9.84.1, part 2, for a family of `r` elements is not written in Lean.
+* Theorem 9.84.1, part 2, is the named statement `ValueTranscendentalAscent` here. It is proved in `Singularity.Valuation.T5ValueAscent` (`Singularity.T5ValueAscent.valueTranscendentalAscent`), with one chart and without Proposition 11.31.4. The same file has the forms of `hasPropertyM_of_padding`, `not_hasPropertyM_core` and `hasPropertyM_of_kernelCase` without this hypothesis. Theorem 9.84.1, part 2, for a family of `r` elements is proved in `Singularity.Valuation.T5ValueAscentFamily` (`Singularity.T5ValueAscentFamily.hasPropertyM_of_isValueTranscendentalFamily`).
 * Theorem 9.84.1, part 3, Corollary 9.84.3, Proposition 9.84.4 and Proposition 9.84.9.
 * Proposition 9.84.6, part 1, and Corollary 9.84.7, parts 2, 3 and 5. They are statements on the choices of Setting 9.71.6, which is not in Lean.
 
