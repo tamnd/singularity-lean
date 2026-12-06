@@ -38397,6 +38397,70 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Lemma 5.3, part 1: if 6 is not zero in K, c_0 z''^p + c_1 w''^2 + c_2 y^3 with some c_i nonzero has no singular torus zero (the minor is -6).'
+    - name: Singularity.T8KernelOneHiddenPthPowers.testF
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. The test polynomial F = (w^2 - y^3)^p + y^(2p-3) w^2 z^p + x y^(3p) of (12.30.1), as a function of x, y, w, z in a commutative ring.'
+    - name: Singularity.T8KernelOneHiddenPthPowers.testF_eq_four_terms
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. In characteristic p, F = w^(2p) - y^(3p) + y^(2p-3) w^2 z^p + x y^(3p), the four terms A, B, C, B_x.'
+    - name: Singularity.T8KernelOneHiddenPthPowers.testF_eq_P₂
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.2, part 1 (Lemma 4.2 of the note). In characteristic p, F = q''^p + y^(2p-3) z^p q + x y^(3p) with q = w^2 - y^3 and q'' = q + y^2 z, so F = P_2(x, q, q''). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelOneHiddenPthPowers.testF_eq_P'
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.2, part 2 (Lemma 4.2 of the note). In characteristic p, F = q''^p + y^(2p-3) z^p q'' - y^(2p-1) z^(p+1) + x y^(3p) = P''(x, q'').'
+    - name: Singularity.T8KernelOneHiddenPthPowers.PT_sub_P₁
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.2, part 3. In characteristic p, P_T(x, s, s + y^2 z) - P_1(x, s) = y^(2p-3) z^p (s - q).'
+    - name: Singularity.T8KernelOneHiddenPthPowers.hiddenFace_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Example 12.30.5, part 2. In characteristic p, on w^2 = y^3 the face s^p + y^(2p-3) w^2 z^p is (s + y^2 z)^p, the hidden p-th power.'
+    - name: Singularity.T8KernelOneHiddenPthPowers.betaChart_q
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.3, part 1 (Lemma 4.5 of the note). With y = u^2 b0, w = u^3 b0^2, z = t u^2 b0: q = y^3 (b0 - 1) and q'' = y^3 (b0 - 1 + t).'
+    - name: Singularity.T8KernelOneHiddenPthPowers.testF_betaChart
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.3, part 2 (Lemma 4.5 of the note). In characteristic p, in the beta-chart F = u^(6p) b0^(3p) h_r with h_r = r^p + r t^p - t^(p+1) + x, r = beta + t, and h_r = beta^p + (1 + beta) t^p + x. This is the rewriting used in Theorems 12.30.27 (Theorem RC) and 12.30.28.'
+    - name: Singularity.T8KernelOneHiddenPthPowers.artinSchreier_comp
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. The substitution beta = r - c of (12.30.3), used in Theorem 12.30.33 and Lemma 12.30.36. In characteristic p, in R[X], (X^p + a_1 X + a_0) composed with X - c is X^p + a_1 X + (a_0 - c^p - a_1 c).'
+    - name: Singularity.T8KernelOneHiddenPthPowers.artinSchreier_add
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Theorem 12.30.33, part 1 (the rounds). In characteristic p, c maps to c^p + a_1 c additively.'
+    - name: Singularity.T8KernelOneHiddenPthPowers.testCleaning
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Example 12.30.34. The substitution beta = r - t turns beta^p + t^p beta + t^p + x into r^p + t^p r + (x - t^(p+1)).'
+    - name: Singularity.T8KernelOneHiddenPthPowers.sum_monomial_pow_char
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.36, step 2. In characteristic p, (sum of C_g x^g)^p = sum of C_g^p x^(p g) in MvPolynomial.'
+    - name: Singularity.T8KernelOneHiddenPthPowers.cycle_smul
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.37 (cycles). Along a chain p g_(j+1) = a_j + g_j, p^l g_l = g_0 + sum over j < l of p^j a_j.'
+    - name: Singularity.T8KernelOneHiddenPthPowers.mvTestF_eq
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.2, parts 1 and 2, in MvPolynomial (Fin 4) K over a field K of characteristic p, with x, y, w, z = X 0, X 1, X 2, X 3.'
+    - name: Singularity.T8KernelOneHiddenPthPowers.betaChart
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. The beta-chart of Lemma 12.30.3 as an algebra map of K[x, u, t, b0] into itself: y to u^2 b0, w to u^3 b0^2, z to t u^2 b0.'
+    - name: Singularity.T8KernelOneHiddenPthPowers.betaChart_testF
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.3, part 2, in MvPolynomial (Fin 4) K: the beta-chart maps F to u^(6p) b0^(3p) h_r.'
     - name: Singularity.exists_mul_mem_span_singleton_of_map_mem
       kind: theorem
       status: proved
