@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Fixed
+
+- Fix `formalization.yaml` (G1.4, tracking issue #1232). Add the missing entries for `Singularity.General.G3`, `Singularity.General.G7GroundField.g7_iff_ground` and the declarations of `Singularity/General/G4LayerI/Kernels.lean` (with `G4_iff_kernelThreeEveryDim` and the G4-4 split), each with the key `target`. Fix three entries that did not follow the schema: `T3CaseDAtMostM.IsHRFamily` (status `statement` becomes `proved`), `T3HRSmall.CompletionIsAlgClosed` (kind `statement`, status `known`) and `T3ChartStepInput.stepInput` (kind `def` becomes `definition`).
+
 ## 0.10.33 - 2026-12-06
 
 This release adds modules for the general programme and for Targets T5 and T7. For the general programme it states G5 in model form and proves that G4 and G5 are equivalent given G3 and G7, so that G0 follows from G3, G5, G7 and G8. It adds the valuative foliation definitions with the statements of G5.1 and G5.2, the statements of G10 with Moh's bound as G10.8, the etale descent lemma of G7.2.1, and the split of the complete part out of the cells of Layer I. For Target T5 it proves four named statements of T5SepNG, and for Target T7 it adds the good rings and leading vectors of case D.

@@ -15949,7 +15949,7 @@ status:
       note: "Volume 9, Theorem 7.3.12 (Theorem 6.8.3) of the handbook, the first part. If d <= m, there are x and t with values of x linearly independent over Q, (x, t) a p-basis of F, and F in C_x."
     - name: Singularity.T3CaseDAtMostM.IsHRFamily
       kind: definition
-      status: statement
+      status: proved
       note: "Volume 9, Theorems 7.3.4 and 7.3.12 of the handbook. For each p-basis (x, t) and each a with F = k(x, t, a), all but finitely many l in k give t' = a + l t with (x, t') a p-basis, F | k(x, t') separable, k(x, t') dense in F and F in k(x, t')^h."
     - name: Singularity.T3CaseDAtMostM.isHRFamily_of_forall_mem
       kind: theorem
@@ -16016,8 +16016,8 @@ status:
       status: proved
       note: "Volume 9, Section 7.2 of the handbook. The field is a dense subfield of its completion."
     - name: Singularity.T3HRSmall.CompletionIsAlgClosed
-      kind: definition
-      status: statement
+      kind: statement
+      status: known
       note: "Volume 9, Section 7.2 of the handbook, fact (F6), the part on completions, a quoted result [Kuh-book]. The completion of an algebraically closed valued field of rank one is algebraically closed. This is a definition of a proposition, not an axiom. Singularity.T3CompletionAlgClosed.completionIsAlgClosed_holds proves it (Proposition 7.3.18)."
     - name: Singularity.T3HRSmall.linearIndependent_logValue_iff
       kind: theorem
@@ -16684,7 +16684,7 @@ status:
       status: proved
       note: "Volume 9, Definition 6.7.2 of the handbook: the condition J_R(D) = R along an equality of rings."
     - name: Singularity.T3ChartStepInput.stepInput
-      kind: def
+      kind: definition
       status: proved
       note: "Volume 9, Proposition 7.5.27 and Theorem 6.7.4 of the handbook, links L5 to L8: the input of Theorem 6.7.4 from the toric chart with J_R(x^{-delta} D') = R."
     - name: Singularity.T3ChartStepInput.hasRationalHenselianSubfield_of_chart
@@ -39543,6 +39543,151 @@ status:
       target: G5
       status: proved
       note: 'Target G5, issue #1305. G3, G5, G7 and G8 give G0, through G4_of_G3_G5_G7 and G0_of_G4_G7_G8. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G3
+      kind: statement
+      target: G3
+      status: known
+      note: 'Target G3 (known inputs), tracking issue #1234. The conjunction of the cited theorems G3.1 to G3.13 (note 20, Section 4), as Nonempty KnownInputs. It is a definition of a proposition, not an axiom, and the library does not prove it.'
+    - name: Singularity.General.G7GroundField.g7_iff_ground
+      kind: theorem
+      target: G7
+      status: proved
+      note: 'Target G7, issue #1258. Given local uniformization in transcendence degree 2 and 3 (cited), G7 holds if and only if the field ground of T0OpenKernelsInDim holds for each p and n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.KernelTwoInDim
+      kind: definition
+      target: G4.1
+      status: proved
+      note: 'Target G4.1, issue #1254. Definition: the kernel K2 in dimension m (note 01).'
+    - name: Singularity.General.KernelThreeInDim
+      kind: statement
+      target: G4.4
+      status: open
+      note: 'Target G4, issue #1254. The kernel K3 in dimension m over the algebraically closed fields of characteristic p (note 01). Open for m >= 4.'
+    - name: Singularity.General.KernelThreeEveryDim
+      kind: statement
+      target: G4
+      status: open
+      note: 'Target G4, issue #1254. K3 in every dimension and for every prime p. Open.'
+    - name: Singularity.General.CellsTwoLeInDim
+      kind: statement
+      target: G4
+      status: open
+      note: 'Target G4, issue #1254. The cells (r, s) with r + s = m, 1 <= r and 2 <= s over the algebraically closed fields. Open for m >= 4.'
+    - name: Singularity.General.kernelTwoInDim_holds
+      kind: theorem
+      target: G4.1
+      status: proved
+      note: 'Target G4.1, issue #1254. K2 holds in every dimension for each prime p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.t0OpenKernelsInDim_iff
+      kind: theorem
+      target: G4
+      status: proved
+      note: 'Target G4, issue #1254. T0OpenKernelsInDim p n restated with the cells with 2 <= s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.T0OpenKernelsInDim.cellsTwoLeInDim
+      kind: theorem
+      target: G4
+      status: proved
+      note: 'Target G4, issue #1254. The open kernels in dimension n give the cells with 2 <= s for 4 <= m <= n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.KernelThreeInDim.of_cellsTwoLeInDim
+      kind: theorem
+      target: G4
+      status: proved
+      note: 'Target G4, issue #1254. The cells with 2 <= s give K3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.CellsTwoLeInDim.of_kernelThreeInDim
+      kind: theorem
+      target: G4
+      status: proved
+      note: 'Target G4, issue #1254. Given the complete case (KK09, cited), K3 gives the cells with 2 <= s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.kernelThreeInDim_iff_cellsTwoLeInDim
+      kind: theorem
+      target: G4
+      status: proved
+      note: 'Target G4, issue #1254. Given the complete case (KK09, cited), K3 is equivalent to the cells with 2 <= s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.CellsTwoLeInDim.of_algClosedInDim
+      kind: theorem
+      target: G4
+      status: proved
+      note: 'Target G4, issue #1254. Local uniformization over the algebraically closed fields in dimension m gives the cells with 2 <= s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.KernelThreeInDim.of_algClosedInDim
+      kind: theorem
+      target: G4
+      status: proved
+      note: 'Target G4, issue #1254. Local uniformization over the algebraically closed fields in dimension m gives K3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.CompletePartInDim
+      kind: statement
+      target: G4.2
+      status: known
+      note: 'Target G4.2, issue #1275, risk R6. The complete part of the cells with 2 <= s in dimension m (Volume 9, Definition 14.11.1, part 3). Given by KK09, Theorem 1.5 (cited).'
+    - name: Singularity.General.completePartInDim_of_completeCase
+      kind: theorem
+      target: G4.2
+      status: proved
+      note: 'Target G4.2, issue #1275. The complete case (KK09, cited) gives the complete part in each dimension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.CompletePartInDim.of_cellsTwoLeInDim
+      kind: theorem
+      target: G4.2
+      status: proved
+      note: 'Target G4.2, issue #1275. The cells with 2 <= s give the complete part. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.cellsTwoLeInDim_iff
+      kind: theorem
+      target: G4.2
+      status: proved
+      note: 'Target G4.2, issue #1275, risk R6. The cells with 2 <= s are the complete part and K3, with no hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.OpenKernelsSplitInDim
+      kind: statement
+      target: G4
+      status: open
+      note: 'Target G4, issue #1275, risk R6. The fields of T0OpenKernelsInDim p n with the field cell replaced by K3 for 4 <= m <= n. Some fields are open.'
+    - name: Singularity.General.t0OpenKernelsInDim_iff_completePart_and_split
+      kind: theorem
+      target: G4
+      status: proved
+      note: 'Target G4, issue #1275. T0OpenKernelsInDim p n is the complete part for 4 <= m <= n and OpenKernelsSplitInDim p n, with no hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.OpenKernelsSplitInDim.toT0OpenKernelsInDim
+      kind: theorem
+      target: G4
+      status: proved
+      note: 'Target G4, issue #1275. The split form and the complete part give T0OpenKernelsInDim. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.T0OpenKernelsInDim.toOpenKernelsSplitInDim
+      kind: theorem
+      target: G4
+      status: proved
+      note: 'Target G4, issue #1275. T0OpenKernelsInDim gives the split form. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.t0OpenKernelsInDim_iff_split
+      kind: theorem
+      target: G4
+      status: proved
+      note: 'Target G4, issue #1275. Given the complete case (KK09, cited), T0OpenKernelsInDim is equivalent to the split form. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.resolutionInDim_of_split
+      kind: theorem
+      target: G2.1
+      status: proved
+      note: 'Target G2.1 with G4, issue #1275. The assembly in dimension n with the complete part as a separate hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.resolutionInDim_of_completeCase_of_split
+      kind: theorem
+      target: G2.1
+      status: proved
+      note: 'Target G2.1 with G4, issue #1275. The assembly in dimension n from the complete case (KK09, cited) and the split form. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.localUniformizationInDim_of_kernelThree
+      kind: theorem
+      target: G4
+      status: proved
+      note: 'Target G4, issue #1254. For a prime p, local uniformization in transcendence degree 2 and 3 (cited), the complete case (KK09, cited), the ground field step for m >= 4 and K3 for m >= 4 give local uniformization in each dimension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.kernelThreeEveryDim_of_G4
+      kind: theorem
+      target: G4
+      status: proved
+      note: 'Target G4, issue #1254. G4 gives K3 in every dimension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G4_of_kernelThreeEveryDim
+      kind: theorem
+      target: G4
+      status: proved
+      note: 'Target G4, issue #1254. Local uniformization in transcendence degree 2 and 3 (cited), the complete case (KK09, cited), G7 and K3 in every dimension give G4. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G4_iff_kernelThreeEveryDim
+      kind: theorem
+      target: G4
+      status: proved
+      note: 'Target G4, issue #1254. Given local uniformization in transcendence degree 2 and 3 (cited), the complete case (KK09, cited) and G7, G4 is equivalent to K3 in every dimension. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T0Open.T0OpenKernelsFour.toInDim
       kind: theorem
       status: proved
