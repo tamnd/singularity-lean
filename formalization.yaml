@@ -27606,6 +27606,82 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, Volume 9, Lemma 14.33.1 of the handbook. Part 1, first claim, for a value group: for a valuation ring V and a prime p, rho of the value group of V is at most the rational rank of V. Parts 2 to 4 of Lemma 14.33.1 are not in Lean. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.pow_le_comap_pow
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. A local homomorphism f of local rings maps the N-th power of the maximal ideal of R into the N-th power of the maximal ideal of S. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.truncationMap
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 3: the ring map R/m^N to S/m''^N that a local homomorphism f of local rings induces. This is a definition. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.truncationMap_mk
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. The truncation map sends the class of r to the class of f r. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.exists_sub_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. If the map of residue fields is surjective, each s in S is f r modulo the maximal ideal of S. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.exists_sub_mem_pow_succ
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 3, the step of the induction: if m S = m'' and each s in S is f r modulo m'', then each t in m''^k is f r modulo m''^(k+1) for some r in m^k. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.exists_sub_mem_pow
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 3: if m S = m'' and the map of residue fields is surjective, each s in S is f r modulo m''^N, for each N. No flatness is needed. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.truncationMap_surjective
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 3, surjectivity: if m S = m'' and the map of residue fields is surjective, then R/m^N to S/m''^N is surjective. No flatness is needed. The handbook counts lengths; the proof here is elementary. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.pow_le_map_comap
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. If m S = m'' and J contains m''^N, then m''^N is contained in (J meet R) S. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.map_comap_of_pow_le
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 4: if m S = m'' and the map of residue fields is surjective, then (J meet R) S = J for each ideal J of S that contains a power of m''. No flatness is needed. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.faithfullyFlat
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. A flat local homomorphism of local rings is faithfully flat, from Mathlib. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.comap_map_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. [Mat, Theorem 7.5]: for a flat local homomorphism of local rings, I S meet R = I for each ideal I of R. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.comap_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. For a flat local homomorphism of local rings with m S = m'', the contraction of m''^N is m^N. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.truncationMap_bijective
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 3: if S is a flat R-algebra, the algebra map is local, m S = m'' and the map of residue fields is surjective, then R/m^N to S/m''^N is bijective for each N. In the handbook these hypotheses are part 2 of Theorem 14.38.3, which is not in Lean. The isomorphism of completions is not in Lean. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.truncationEquiv
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 3: the ring isomorphism R/m^N to S/m''^N under the hypotheses of truncationMap_bijective. This is a definition. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.truncationEquiv_mk
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. The ring isomorphism truncationEquiv sends the class of r to the class of its image. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.punctualOrderIso
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 4, first claim: under the hypotheses of truncationMap_bijective, I to I S is an order isomorphism from the ideals of R that contain a power of m onto the ideals of S that contain a power of m'', with the inverse J to J meet R. This is a definition with its proofs. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.punctualOrderIso_apply
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. punctualOrderIso sends I to I S. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.punctualOrderIso_symm_apply
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. The inverse of punctualOrderIso sends J to J meet R. This is an elementary step. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0SplitTruncation.quotientMap_map_bijective
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.38 of the handbook. Theorem 14.38.3, part 4, second claim: under the hypotheses of truncationMap_bijective, R/I to S/I S is bijective for each ideal I of R that contains a power of m. It does not prove the split descent, kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T9Assembly.TaylorBound
       kind: statement
       status: proved
@@ -42487,7 +42563,7 @@ status:
     - name: Singularity.T5RationalKrasnerTower.IsolationCriterion
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Theorem 9.87.5 of the handbook with the conclusions of its proof (the repair R2 (b)): T ∩ F is essentially of finite type, T is flat over T ∩ F and dim (T ∩ F) = dim T. The referee calls it Iso_9_87_5. This is a definition of a proposition, not an axiom.'
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Theorem 9.87.5 of the handbook with the conclusions of its proof (the repair R2 (b)): T ∩ F is essentially of finite type, T is flat over T ∩ F and dim (T ∩ F) = dim T. The referee calls it Iso_9_87_5. This is a definition of a proposition, not an axiom. T5IsolationCriterion.isolationCriterion_of_completionFlatness proves it from the smaller named statement CompletionFlatness (the completion step of the proof).'
     - name: Singularity.T5RationalKrasnerTower.KrasnerChartStates
       kind: statement
       status: open
@@ -46357,3 +46433,99 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 7, of the handbook. QFChartChoices gives LemmaQFChoices for a valuation ring of dimension 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.CompletionFlatness
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), the completion step of the proof of Theorem 9.87.5 of the handbook. Let S → T be a local map of local rings essentially of finite type over k, with S a normal domain, T regular with residue field k, m_S T = m_T and dim S = dim T. Then T is flat over S. It uses (S4) [Mat, Theorem 8.4], (S5) [EGA4, Scholie 7.8.3] and the faithful flatness of T → T̂. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5IsolationCriterion.trdeg_residueField_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). If each element of a local k-algebra R is congruent to an element of k modulo m_R, then trdeg_k κ(R) = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.ringKrullDim_eq_trdeg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). A local domain essentially of finite type over k with residue field k has dimension trdeg_k R, by the formula D1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.trdeg_localization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). A localization of a domain N at a submonoid of non-zero-divisors has the same transcendence degree over k as N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.exists_fg_isFractionRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Step 1 of the proof of Theorem 9.87.5 of the handbook. A k-subalgebra R of a finitely generated field F with fraction field F contains a finitely generated k-algebra C with fraction field F that holds a given finite subset of R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.comap_map_of_flat
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). A flat local homomorphism S → T of local rings is faithfully flat, so I T ∩ S = I for each ideal I of S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.bijective_of_flat
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Step 4 of the proof of Theorem 9.87.5 of the handbook. If a flat local homomorphism S → T factors through a domain R whose elements are fractions of elements of S, then S → R is bijective. Faithful flatness replaces the henselization of Lemma 9.87.3 here. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.isolation_of_completionFlatness
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Steps 2 to 5 of the proof of Theorem 9.87.5 of the handbook. For a local map ψ from a normal local subring R of F with fraction field F to a regular local ring T with residue field k, whose image of finitely many elements generates m_T, CompletionFlatness gives that R is essentially of finite type, T is flat over R and dim R = dim T. Faithful flatness replaces the henselization of Lemma 9.87.3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.isolationCriterion_of_completionFlatness
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.87.5 of the handbook with the repair R2 (b) of the referee report on the note tstar. CompletionFlatness gives IsolationCriterion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.not_transcendental_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 of the handbook. If F is algebraic over k and G is finite over F, then no element of G is transcendental over a subfield V of G that contains k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.not_qfChartChoices_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 of the handbook. If F is algebraic over k, then QFChartChoices is false, because a level needs an element that is transcendental over V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.hres_self
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5 of the handbook. For k = F the residue hypothesis of qfChartCore_of_ringKrullDim holds with c = x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.isNontrivial_valuation_padic_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 of the handbook. The 2-adic valuation of Q_2 is not trivial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.exists_counterexample
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5 of the handbook. For F = k = Q_2 with its 2-adic valuation ring, which has dimension 1, and Omega the algebraic closure of Q_2, all hypotheses of qfChartCore_of_ringKrullDim hold and QFChartChoices is false. So the data of Setting (H) are missing hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.IsKrasnerTower
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.96.1 (R0), (R1) and (R4), Lemma 9.96.3 and Theorem 4.1.1 of the handbook. For each y not 0 there are G in Ext(F), a level V of G with M(V), and b in V with V inside F(b) and v(t - b) < v(y). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5QFLevelState.IsKrasnerTower.isDenseTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Example 9.96.5 and Theorem 9.96.14 of the handbook. A Krasner tower is a dense tower. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.exists_minpoly_of_mem_henselExt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Step 2, of the handbook. The minimal polynomial over F of an element of G in Ext(F) is monic, irreducible and the product of distinct linear factors over Omega. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.exists_isQFLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Steps 2 and 3, and Theorem 9.85.14, Step 2, of the handbook. A Krasner tower of t gives a level IsQFLevel for each finite set of nonzero elements of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.isMonomial_of_isLaterState
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Definition 3.45.2 of the handbook. A monomial of a state is a monomial of each later state. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.isTotallyOrderedByDivisibility_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 3.45 of the handbook. Total order by divisibility goes to a larger ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.IsQFChartRefinement
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Corollary 3.58.15, as Construction 9.96.9, Step 12, and Proposition 9.96.10 use it. Each state of V has a later state with a regular system of parameters (u, w), w not in u and u inside F. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5QFLevelState.exists_isQFState
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, parts 1 and 2, and Theorem 9.85.14, Step 3, of the handbook. M(V) and IsQFChartRefinement give a state IsQFState for each finite set Sigma_V of nonzero elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.exists_isQFLevel_isQFState
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5, parts 1 and 2, of the handbook. A Krasner tower and IsQFChartRefinement give the level and the state of QFChartChoices together. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.exists_isQFLevel_isQFState_of_ringKrullDim
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5, parts 1 and 2, of the handbook. The level and the state for a valuation ring of dimension 1, with an element of B of value less than 1. The axioms are propext, Classical.choice and Quot.sound.'

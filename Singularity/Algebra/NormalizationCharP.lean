@@ -284,7 +284,7 @@ theorem finite_integralClosure_mvPolynomial_of_isPurelyInseparable (k : Type u) 
   exact finite_integralClosure_of_algHom P T K' M (ι.restrictScalars P)
 
 /-- Let `k` be a field and let `L` be a finite extension of the field of fractions of `P = k[X₁, ..., Xₛ]`. Then the integral closure of `P` in `L` is a finite `P`-module. -/
-theorem finite_integralClosure_mvPolynomial (k : Type u) [Field k] (s : ℕ) (L : Type u) [Field L]
+theorem finite_integralClosure_mvPolynomial (k : Type u) [Field k] (s : ℕ) (L : Type v) [Field L]
     [Algebra (FractionRing (MvPolynomial (Fin s) k)) L] [Algebra (MvPolynomial (Fin s) k) L]
     [IsScalarTower (MvPolynomial (Fin s) k) (FractionRing (MvPolynomial (Fin s) k)) L]
     [FiniteDimensional (FractionRing (MvPolynomial (Fin s) k)) L] :
@@ -304,7 +304,7 @@ theorem finite_integralClosure_mvPolynomial (k : Type u) [Field k] (s : ℕ) (L 
     exact IsIntegralClosure.finite _ (FractionRing (MvPolynomial (Fin s) k)) L _
 
 /-- **Finiteness of the normalization** (E. Noether). Let `A` be a domain that is a finitely generated algebra over a field `k`. Then the integral closure of `A` in `Frac A` is a finite `A`-module. -/
-theorem finite_integralClosure (k A : Type u) [Field k] [CommRing A] [IsDomain A] [Algebra k A]
+theorem finite_integralClosure (k : Type u) (A : Type v) [Field k] [CommRing A] [IsDomain A] [Algebra k A]
     [Algebra.FiniteType k A] : Module.Finite A (integralClosure A (FractionRing A)) := by
   obtain ⟨s, g, hinj, hfin⟩ := exists_finite_inj_algHom_of_fg k A
   let : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra

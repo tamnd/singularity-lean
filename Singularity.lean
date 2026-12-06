@@ -867,6 +867,7 @@ import Singularity.Valuation.T5FexSpecialStates
 import Singularity.Valuation.T5FexResidue
 import Singularity.Valuation.T5FexPropertyM
 import Singularity.Valuation.T5RationalKrasnerTower
+import Singularity.Valuation.T5IsolationCriterion
 import Singularity.Valuation.T5FexKrasnerTower
 import Singularity.Valuation.T5PolynomialChart
 import Singularity.Valuation.T5KrasnerChartParts
@@ -878,6 +879,7 @@ import Singularity.Valuation.T5ChartSolves
 import Singularity.Valuation.T5ConstructionQF
 import Singularity.Valuation.T5QFChartCore
 import Singularity.Valuation.T5QFChartSplit
+import Singularity.Valuation.T5QFLevelState
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5FullGoodRing
 import Singularity.Valuation.T5KindOneM
@@ -1010,6 +1012,7 @@ import Singularity.Valuation.T0KummerKeyPolynomials
 import Singularity.Valuation.T0RationalDescent
 import Singularity.Valuation.T0DependentMove
 import Singularity.Valuation.T0DimensionCount
+import Singularity.Valuation.T0SplitTruncation
 import Singularity.Valuation.T6Proof
 import Singularity.Valuation.T6DefectOneCell
 import Singularity.Valuation.T7Statements

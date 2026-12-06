@@ -33,7 +33,7 @@ The proof of Theorem 9.100.12 does not need the invariance of the valuation unde
 
 ## What is open
 
-The statements `T5CPTwoPrime.LemmaQFChoices` (Lemma 9.100.5, Steps 1 to 6) and `T5RationalKrasnerTower.IsolationCriterion` (Theorem 9.87.5) are not proved in Lean. `CorollaryInputsQF` asks for them and for a state of `F`.
+The statements `T5CPTwoPrime.LemmaQFChoices` (Lemma 9.100.5, Steps 1 to 6) and `T5RationalKrasnerTower.IsolationCriterion` (Theorem 9.87.5) are not proved in Lean. `CorollaryInputsQF` asks for them and for a state of `F`. `T5IsolationCriterion.isolationCriterion_of_completionFlatness` proves `IsolationCriterion` from the smaller named statement `T5IsolationCriterion.CompletionFlatness`, the completion step of the proof of Theorem 9.87.5.
 
 ## References
 

@@ -35,7 +35,7 @@ The parts of `KrasnerChartStates` are these.
 
 ## What is open
 
-The statements `KrasnerChoices` and `T5RationalKrasnerTower.IsolationCriterion` are not proved in Lean. The research note "cp2m3" of Target T5 (Lemma QF and Theorem A) gives a different construction of the chart state `R_V`, with parameters in `K_0`, and it removes the conditions (R0) and (R1). It could replace the chart part of `KrasnerChoices`.
+The statements `KrasnerChoices` and `T5RationalKrasnerTower.IsolationCriterion` are not proved in Lean. `T5IsolationCriterion.isolationCriterion_of_completionFlatness` proves `IsolationCriterion` from the smaller named statement `T5IsolationCriterion.CompletionFlatness`, the completion step of the proof of Theorem 9.87.5. The research note "cp2m3" of Target T5 (Lemma QF and Theorem A) gives a different construction of the chart state `R_V`, with parameters in `K_0`, and it removes the conditions (R0) and (R1). It could replace the chart part of `KrasnerChoices`.
 
 ## References
 
