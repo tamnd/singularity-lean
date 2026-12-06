@@ -7,6 +7,7 @@ import Singularity.General.G6Defect.Basic
 import Singularity.General.G6Defect.PrimeToP
 import Singularity.General.G6Defect.TaylorIsometry
 import Singularity.General.G6Defect.BaseChange
+import Singularity.General.G6Defect.BaseChangeExcluded
 
 /-!
 # Target G6 (defect)
@@ -18,9 +19,10 @@ This is the root file of the folder `Singularity/General/G6Defect`, the Lean wor
 * `Singularity.General.G6Defect.PrimeToP`: Lemma 3.2 and Theorem A(2) of note 33 from a valuation retraction, and from Lemma 3.1 as a hypothesis.
 * `Singularity.General.G6Defect.TaylorIsometry`: the Taylor isometry, Lemma 2.2 of note 44, over an algebraically closed field.
 * `Singularity.General.G6Defect.BaseChange`: Theorem 3.1, Corollary 3.2, Proposition 4.1 and Theorem 4.2 of note 44, and the forms (A), (B) and (0) of G6.1(c''), as statements, with fact (F5) of note 44.
+* `Singularity.General.G6Defect.BaseChangeExcluded`: Theorem 4.1 and Corollary 5.1 of note 50 (the base `k(u, v, t)` for all admissible data, with the excluded case `(p + 1) g_1 = p g_2`) as statements, which give Theorem 3.1 and Corollary 3.2 of note 44 for `J = 1`; the arithmetic of note 50 (the first block `J`, `a_J`, `V_J`, `N_J`, Proposition 5.3 for `g`); and the helpers of note 50, Section 7.3, for the forms of G6.1(c'').
 
 * Target: G6.
 * Handbook: Volume 10, Chapter 6.
-* Status: statements. G6.2, G6.3, G6.4 and Gap 2 are open. G6.1(c) and Gap 1 are false in general (note 38, Theorems 2.1 and 3.4); they are recorded, not targets. The forms (A), (B) and (0) of G6.1(c'') are open. The Taylor isometry of note 44 is proved.
-* Source: the target tree, Section 7 (G6); note 33; note 44; tracking issue #1237.
+* Status: statements. G6.2, G6.3, G6.4 and Gap 2 are open. G6.1(c) and Gap 1 are false in general (note 38, Theorems 2.1 and 3.4); they are recorded, not targets. The forms (A), (B) and (0) of G6.1(c'') are open for a prime `p` and hold vacuously for a non-prime `p`. The Taylor isometry of note 44 is proved.
+* Source: the target tree, Section 7 (G6); note 33; note 44; note 50; tracking issue #1237.
 -/

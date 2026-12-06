@@ -843,6 +843,7 @@ import Singularity.Valuation.T5SepNG
 import Singularity.Valuation.T5SepOpen
 import Singularity.Valuation.ClosurePerturbation
 import Singularity.Valuation.T5ClosureCoordinate
+import Singularity.Valuation.T5CompletionCoordinate
 import Singularity.Valuation.BoundedDerivationExtension
 import Singularity.Valuation.T5DensePurelyInseparable
 import Singularity.Valuation.T5FrobeniusLadder
@@ -883,6 +884,8 @@ import Singularity.Valuation.T5ConstructionQF
 import Singularity.Valuation.T5QFChartCore
 import Singularity.Valuation.T5QFChartSplit
 import Singularity.Valuation.T5QFLevelState
+import Singularity.Valuation.T5QFTaylorCoeff
+import Singularity.Valuation.T5KrasnerTower
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5FullGoodRing
 import Singularity.Valuation.T5KindOneM
@@ -994,6 +997,8 @@ import Singularity.Valuation.T8NagataMain
 import Singularity.Valuation.T8BridgeNagataFree
 import Singularity.Valuation.T8ItemNineRepair
 import Singularity.Valuation.T8CleanedFaces
+import Singularity.Valuation.T8ItemNineBlowupForm
+import Singularity.Valuation.T8RelativeUniformization
 import Singularity.Valuation.T8ReductionSpine
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
