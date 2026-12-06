@@ -27,7 +27,7 @@ open T7NewtonHeight T7ToricStep
 
 section Support
 
-variable {k M : Type*} [Field k] [AddCommMonoid M]
+variable {k M : Type*} [Field k]
 
 /-- All exponents of `P` have the property `S`. -/
 def SuppIn (S : M → Prop) (P : k[M]) : Prop :=
@@ -66,6 +66,10 @@ theorem suppIn_single {S : M → Prop} {a : M} (ha : S a) (r : k) : SuppIn S (si
   rw [Finset.mem_singleton.1 (Finsupp.support_single_subset hb)]
   exact ha
 
+section Monoid
+
+variable [AddCommMonoid M]
+
 theorem SuppIn.mul {S S' S'' : M → Prop} {P Q : k[M]} (hP : SuppIn S P) (hQ : SuppIn S' Q)
     (h : ∀ a b, S a → S' b → S'' (a + b)) : SuppIn S'' (P * Q) := by
   classical
@@ -86,6 +90,8 @@ theorem SuppIn.pow {S : M → Prop} (h0 : S 0) (hS : ∀ a b, S a → S b → S 
   | succ n ih =>
     rw [pow_succ]
     exact ih.mul hP hS
+
+end Monoid
 
 theorem suppIn_sum {ι : Type*} (s : Finset ι) (f : ι → k[M]) {S : M → Prop}
     (h : ∀ i ∈ s, SuppIn S (f i)) : SuppIn S (∑ i ∈ s, f i) := by
@@ -130,12 +136,8 @@ theorem IsLat.add_iff {p : ℕ} {a b : (κ → ℤ) × ℕ} (ha : IsLat p a) :
   ⟨fun h => ⟨fun i => (dvd_add_right (ha.1 i)).1 (h.1 i), (Nat.dvd_add_right ha.2).1 h.2⟩,
     fun hb => ha.add hb⟩
 
-theorem isLat_nsmul (p : ℕ) (a : (κ → ℤ) × ℕ) : IsLat p (p • a) := by
-  refine ⟨fun i => ?_, ?_⟩
-  · simp only [Prod.smul_fst, Pi.smul_apply, nsmul_eq_mul]
-    exact dvd_mul_right _ _
-  · simp only [Prod.smul_snd, smul_eq_mul]
-    exact dvd_mul_right _ _
+theorem isLat_nsmul (p : ℕ) (a : (κ → ℤ) × ℕ) : IsLat p (p • a) :=
+  ⟨fun i => Dvd.intro (a.1 i) (by simp), Dvd.intro a.2 (by simp)⟩
 
 variable {k : Type*} [Field k]
 
@@ -144,9 +146,10 @@ open scoped Classical in
 noncomputable def piPart (p : ℕ) (P : k[(κ → ℤ) × ℕ]) : k[(κ → ℤ) × ℕ] :=
   ofCoeff (P.coeff.filter fun a => ¬ IsLat p a)
 
+open scoped Classical in
 theorem coeff_piPart (p : ℕ) (P : k[(κ → ℤ) × ℕ]) (a : (κ → ℤ) × ℕ) :
     (piPart p P).coeff a = if IsLat p a then 0 else P.coeff a := by
-  by_cases h : IsLat p a <;> simp [piPart, Finsupp.filter_apply, h]
+  by_cases h : IsLat p a <;> simp [piPart, h]
 
 theorem piPart_add (p : ℕ) (P Q : k[(κ → ℤ) × ℕ]) :
     piPart p (P + Q) = piPart p P + piPart p Q := by
@@ -163,8 +166,8 @@ theorem piPart_sub (p : ℕ) (P Q : k[(κ → ℤ) × ℕ]) :
 theorem suppIn_piPart (p : ℕ) (P : k[(κ → ℤ) × ℕ]) :
     SuppIn (fun a => ¬ IsLat p a) (piPart p P) := by
   intro a ha h
-  rw [Finsupp.mem_support_iff, coeff_piPart, if_pos h] at ha
-  exact ha rfl
+  rw [Finsupp.mem_support_iff, coeff_piPart] at ha
+  simp [h] at ha
 
 theorem piPart_eq_self {p : ℕ} {P : k[(κ → ℤ) × ℕ]} (h : SuppIn (fun a => ¬ IsLat p a) P) :
     piPart p P = P := by
@@ -182,7 +185,7 @@ theorem piPart_eq_zero_iff {p : ℕ} {P : k[(κ → ℤ) × ℕ]} :
   · intro h a ha
     by_contra hl
     have h' := congrArg (fun Q : k[(κ → ℤ) × ℕ] => Q.coeff a) h
-    simp only [coeff_piPart, if_neg hl, coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at h'
+    simp only [coeff_piPart, hl, ↓reduceIte, coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at h'
     exact Finsupp.mem_support_iff.1 ha h'
   · intro h
     ext a
@@ -208,7 +211,7 @@ theorem piPart_mul {p : ℕ} {R : k[(κ → ℤ) × ℕ]} (hR : SuppIn (IsLat p)
 /-- A `p`-th power lies in `k[x^{±p}, t^p]`. -/
 theorem suppIn_pow_char {p : ℕ} [Fact p.Prime] [CharP k p] (P : k[(κ → ℤ) × ℕ]) :
     SuppIn (IsLat p) (P ^ p) := by
-  haveI : CharP k[(κ → ℤ) × ℕ] p := charP_of_injective_algebraMap (algebraMap k _).injective p
+  have : CharP k[(κ → ℤ) × ℕ] p := charP_of_injective_algebraMap (algebraMap k _).injective p
   rw [eq_sum_single P, sum_pow_char]
   refine suppIn_sum _ _ fun a _ => ?_
   rw [single_pow]
@@ -226,7 +229,9 @@ variable {κ : Type*} {k : Type*} [Field k]
 noncomputable def substMon (Y : k[(κ → ℤ) × ℕ]) :
     Multiplicative ((κ → ℤ) × ℕ) →* k[(κ → ℤ) × ℕ] where
   toFun a := single ((Multiplicative.toAdd a).1, 0) 1 * Y ^ (Multiplicative.toAdd a).2
-  map_one' := by simp [one_def]
+  map_one' := by
+    simp only [toAdd_one, Prod.fst_zero, Prod.snd_zero, pow_zero, mul_one]
+    rfl
   map_mul' a b := by
     have h : single ((Multiplicative.toAdd a).1 + (Multiplicative.toAdd b).1, 0) (1 : k) =
         single ((Multiplicative.toAdd a).1, 0) 1 * single ((Multiplicative.toAdd b).1, 0) 1 := by
@@ -292,10 +297,15 @@ theorem suppIn_isLat_substT {p : ℕ} [Fact p.Prime] [CharP k p] (Y : k[(κ → 
     {P : k[(κ → ℤ) × ℕ]} (hP : SuppIn (IsLat p) P) : SuppIn (IsLat p) (substT Y P) := by
   rw [substT_eq_sum]
   refine suppIn_sum _ _ fun a ha => ?_
-  obtain ⟨h1, l, hl⟩ := hP a ha
-  rw [hl, pow_mul]
-  refine (suppIn_single ⟨h1, dvd_zero _⟩ _).mul
-    ((suppIn_pow_char Y).pow (isLat_zero p) fun _ _ h h' => h.add h' l) fun _ _ h h' => h.add h'
+  obtain ⟨h1, h2⟩ := hP a ha
+  obtain ⟨l, hl⟩ := h2
+  have hY : SuppIn (IsLat p) ((Y ^ p) ^ l) :=
+    (suppIn_pow_char Y).pow (isLat_zero p) (fun _ _ h h' => IsLat.add h h') l
+  have hA : SuppIn (IsLat p) (single (a.1, (0 : ℕ)) (P.coeff a)) :=
+    suppIn_single (S := IsLat p) (a := (a.1, 0)) ⟨h1, dvd_zero p⟩ _
+  have hpow : Y ^ a.2 = (Y ^ p) ^ l := by rw [hl, pow_mul]
+  rw [hpow]
+  exact hA.mul hY fun _ _ h h' => IsLat.add h h'
 
 theorem piPart_substT_piPart {p : ℕ} [Fact p.Prime] [CharP k p] (Y P : k[(κ → ℤ) × ℕ]) :
     piPart p (substT Y (piPart p P)) = piPart p (substT Y P) := by
@@ -328,27 +338,26 @@ noncomputable def taylorPoly (F₀ : k[(κ → ℤ) × ℕ]) (j : ℕ) : k[(κ �
 theorem arcM_succ (j : ℕ) : arcM n (j + 1) = arcM n j + n j := by
   rw [arcM, arcM, sum_range_succ]
 
+theorem substT_single_X (P : k[(κ → ℤ) × ℕ]) : substT (single ((0 : κ → ℤ), 1) (1 : k)) P = P := by
+  rw [substT_eq_sum]
+  conv_rhs => rw [eq_sum_single P]
+  refine sum_congr rfl fun a _ => ?_
+  rw [single_pow, one_pow, single_mul_single, mul_one]
+  congr 1
+  ext <;> simp
+
 theorem taylorPoly_zero (F₀ : k[(κ → ℤ) × ℕ]) : taylorPoly n c F₀ 0 = F₀ := by
-  have h : substT (single ((0 : κ → ℤ), 1) (1 : k)) = AlgHom.id k k[(κ → ℤ) × ℕ] := by
-    apply AlgHom.toLinearMap_injective
-    apply AddMonoidAlgebra.lhom_ext'
-    intro a
-    ext r : 1
-    simp only [LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply,
-      AlgHom.coe_id, id_eq, substT_single, single_pow, one_pow, single_mul_single, mul_one]
-    congr 1
-    ext <;> simp
-  simp [taylorPoly, arcPart, arcM, h]
+  simp [taylorPoly, arcPart, arcM, substT_single_X]
 
 /-- **The Taylor polynomials under a toric step** (Volume 9, the proof of Lemma 11.45.1, of the handbook): `Ψ_j ∘ σ_j = Ψ_{j+1}`. -/
 theorem taylorPoly_succ (F₀ : k[(κ → ℤ) × ℕ]) (j : ℕ) :
     taylorPoly n c F₀ (j + 1) = substT (chainY (n j) (c j)) (taylorPoly n c F₀ j) := by
   rw [taylorPoly, taylorPoly, substT_substT]
   congr 1
-  rw [map_add, arcPart, map_sum, substT_single, chainY, mul_add, single_mul_single,
-    single_mul_single, pow_one, arcPart, sum_range_succ, arcM_succ]
-  simp only [substT_single, pow_zero, mul_one, one_mul, Prod.mk_add_mk, add_zero]
-  abel
+  simp only [arcPart, map_add, map_sum, substT_single, chainY, pow_zero, mul_one, pow_one,
+    mul_add, single_mul_single, one_mul, Prod.mk_add_mk, add_zero, zero_add, sum_range_succ,
+    arcM_succ]
+  abel_nf
 
 variable (N : ℕ → ℕ)
 
