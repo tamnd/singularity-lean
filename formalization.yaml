@@ -28589,6 +28589,158 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.5, part 1 of the handbook: if t_j = x^(n_j) (c_j + t_(j+1)) for each j, then t_0 = sum over i < j of c_i x^(M_(i+1)) plus x^(M_j) t_j.'
+    - name: Singularity.T7ToricStep.coordShear
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Proposition 11.42.2, part 1 of the handbook: the shear (b, c) to (b, c + sum b_i s_i) of the coordinates of Z^(m+1).'
+    - name: Singularity.T7ToricStep.toricBasis
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Proposition 11.42.2, part 1 of the handbook: the basis (beta prime, r_0) with beta prime_i = beta_i - beta_(i,t) r_0.'
+    - name: Singularity.T7ToricStep.toricBasis_some
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Proposition 11.42.2, part 1 of the handbook: the vectors of the toric chart are beta_i - beta_(i,t) r_0, and its last vector is r_0.'
+    - name: Singularity.T7ToricStep.chartB_toricBasis
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Proposition 11.42.2, part 1 of the handbook: the toric chart has the same map b as the given chart.'
+    - name: Singularity.T7ToricStep.negBasis
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The chart basis with r_0 replaced by -r_0. It has the same map b.'
+    - name: Singularity.T7ToricStep.exists_toricChart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 1 of the handbook: if w(r_0) = 0 and a(r_0) = 1, then there is a toric chart with last vector plus or minus r_0, entry 1 at t, entries 0 at t for the beta prime_i, the same map b and the same weights w(beta_i).'
+    - name: Singularity.T7ToricStep.toricMatrix
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.42.1, part 1 of the handbook: the matrix B with the rows B_i of a toric chart, where beta_i = (B_i, 0).'
+    - name: Singularity.T7ToricStep.toricInv
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The matrix with the rows b(e_i). It is the inverse of B.'
+    - name: Singularity.T7ToricStep.chartC_eq_apply_none
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 2 of the handbook: in a toric chart c prime (alpha) = alpha_t.'
+    - name: Singularity.T7ToricStep.chartB_chainBasis_eq_vecMul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 2 of the handbook: in a toric chart for n, alpha_x + alpha_t n = sum b_i(alpha) B_i. The left side is the map b of the chain chart for n.'
+    - name: Singularity.T7ToricStep.isUnit_det_toricMatrix
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 2 of the handbook: in a toric chart the matrix B lies in GL_m(Z).'
+    - name: Singularity.T7ToricStep.toricMatrix_mul_toricInv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. In a toric chart B times the matrix of the rows b(e_i) is 1.'
+    - name: Singularity.T7ToricStep.chartB_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. In a toric chart b(alpha) = e if and only if alpha_x + alpha_t n = sum e_i B_i.'
+    - name: Singularity.T7ToricStep.forall_dvd_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. In a toric chart e is in p Z^m if and only if sum e_i B_i is in p Z^m, because B is unimodular.'
+    - name: Singularity.T7ToricStep.stepColumn_chainBasis
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 4 of the handbook: in the chain chart for n in Z^m, the column of f_1 at the Laurent exponent A of x is the sum of u_alpha (c + t prime)^(p N + alpha_t) over alpha_x + alpha_t n = A.'
+    - name: Singularity.T7ToricStep.stepColumn_eq_chain
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 4 of the handbook: in a toric chart for n, the column of f_1 at the exponent e of x prime is the column of the chain step for n at the Laurent exponent sum e_i B_i of x.'
+    - name: Singularity.T7ToricStep.stepColumn_eq_of_vecMul_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 4 of the handbook: two toric charts for the same n give the same column at the same Laurent exponent of x. So f_1 does not depend on B.'
+    - name: Singularity.T7ToricStep.stepWeight_eq_chain
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 2 of the handbook: the new weight of a monomial of a toric step is the new weight of the monomial x^(sum e_i B_i) of the chain step.'
+    - name: Singularity.T7ToricStep.isStepPoint_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.42 of the handbook: the points of f_1 prime of a toric step are the points of f_1 prime of the chain step, read in the Laurent exponents of x.'
+    - name: Singularity.T7ToricStep.isLeadingStepPoint_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the remark after Proposition 11.42.2 of the handbook: the points of the new leading line of a toric step are the points of the new leading line of the chain step for the same n. So the leading line and its height do not depend on B.'
+    - name: Singularity.T7ToricStep.monomialChange
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 3 of the handbook: the map lambda(b, j) = (sum b_i C_i, j) of the exponents of a monomial change y_i = x^(C_i) with C in GL_m(Z).'
+    - name: Singularity.T7ToricStep.map_vecMul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 3 of the handbook: the weight of y^b is w(sum b_i C_i) = sum b_i w(C_i).'
+    - name: Singularity.T7ToricStep.forall_dvd_map_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 3 of the handbook: a linear bijection of Z^iota keeps the lattice p Z^iota.'
+    - name: Singularity.T7ToricStep.map_leadingLine
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 3 of the handbook: a bijection lambda of the exponents maps the leading line for the weight W o lambda onto the leading line of the image for the weight W.'
+    - name: Singularity.T7ToricStep.natAbs_eq_one_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 5 of the handbook: if w(r_0) = 0 and w is injective on the exponents with alpha_t = 0, then a(r_0) = 1 if and only if nu(t) is in w(Z^m).'
+    - name: Singularity.T7ToricStep.image_add_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 5 of the handbook: if t = x^n (c + t prime) with x^n and c in a subfield L, then the values nu(t prime - r) + nu(x^n) for r in L are the values nu(t - r) for r in L. So the distance of t to k(x) drops by exactly w(n).'
+    - name: Singularity.T7ToricStep.eq_sum_add_mul_zpow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.42.4, part 1 of the handbook: if t_j = x^(n_j) (c_j + t_(j+1)) with Laurent exponents n_j, then t_0 = sum over i < j of c_i x^(M_(i+1)) + x^(M_j) t_j.'
+    - name: Singularity.T7ToricStep.add_nsmul_le_stepWeight
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.42.5, part 2 of the handbook: if g bounds the weights of f prime from below, then each point (e, l) of f_1 prime has the new weight at least g + l tau. So g_(j+1) is at least g_j + h_(j+1) w(n_(j+1)).'
+    - name: Singularity.T7ToricStep.add_sum_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.42.5, part 2 of the handbook: if g_(j+1) is at least g_j + a_(j+1) for each j, then g_J is at least g_0 + sum of a_j for j from 1 to J.'
+    - name: Singularity.T7ToricStep.sum_le_sub_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.42.5, part 3 of the handbook: in case A, with g_j at most W, the sum of a_j for j from 1 to J is at most W - g_0.'
+    - name: Singularity.T7ToricStep.sum_le_of_add_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.42.5, part 4 of the handbook: in case B, if D_(j+1) + a_(j+1) is at most D_j and D_j is at least 0, then the sum of a_j for j from 1 to J is at most D_0.'
+    - name: Singularity.T7ToricStep.sum_le_of_caseA
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.42.7, case A of the handbook: the partial sums of w(n_j) are at most W - g_0. So the bound Lambda of the arc is finite.'
+    - name: Singularity.T7ToricStep.sum_le_of_caseB
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.42.7, case B of the handbook: if h_j is at least 2, then the partial sums of w(n_j) are at most D_0. So the bound Lambda of the arc is finite.'
+    - name: Singularity.T7ToricStep.abs_le_of_eq_zsmul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.42, Exercise 5 of the handbook: if n = k v and w(n) > 0, then w(n) is at least |w(v)|.'
+    - name: Singularity.T7ToricStep.nsmul_abs_le_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.42, Exercise 5 of the handbook: if all n_j lie on one line Z v and w(n_j) > 0, then the sum of w(n_j) for j < J is at least J |w(v)|. So the arc is not bounded.'
+    - name: Singularity.T7ToricStep.le_of_pos_unique
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.13, the case m = 1 of the handbook: if w(e) > 0, then each n in Z with w(n) > 0 has w(n) at least w(e).'
+    - name: Singularity.T7ToricStep.nsmul_le_sum_of_unique
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.13 and Exercise 3 of the handbook: for m = 1 the sum of w(n_j) for j < J is at least J w(e). So no arc is bounded.'
+    - name: Singularity.T7ToricStep.eq_chainBasis_of_unique
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.42, Exercise 3 of the handbook: for m = 1 a toric chart for n with w(beta_1) > 0 is the chain chart for n. So each toric step is a chain step.'
     - name: Singularity.T8Nagata.div_mem_centerLocalRing
       kind: theorem
       status: proved
