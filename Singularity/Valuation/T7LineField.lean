@@ -757,6 +757,255 @@ theorem lineField_eq_bot_iff_trace_finrank (hB : IsPBasis k p B) {a : E}
 
 end Trace
 
+/-! ### Each field between `L` and `E` is a field `L_a` -/
+
+section Every
+
+variable {k L E : Type*} [Field k] [Field L] [Field E] [Algebra k L] [Algebra k E] [Algebra L E]
+  [IsScalarTower k L E] {p : ℕ} [hp : Fact p.Prime] [CharP L p] [CharP E p]
+  [Algebra.IsSeparable L E] {B : Finset L}
+
+omit [CharP E p] in
+/-- **Exercise 4 of Section 11.48** (Volume 9 of the handbook). For `E/L` separable in characteristic `p` and `θ ∈ E`, `L(θ ^ p) = L(θ)`. -/
+theorem adjoin_pow_eq (θ : E) :
+    IntermediateField.adjoin L {θ ^ p} = IntermediateField.adjoin L {θ} :=
+  (IntermediateField.adjoin_simple_eq_adjoin_pow_expChar_of_isSeparable' L E θ p).symm
+
+omit [CharP L p] in
+theorem partialD_add (hB : IsPBasis k p B) (x y : E) (b : B) :
+    partialD hB (x + y) b = partialD hB x b + partialD hB y b := by
+  simp only [partialD, map_add, Finsupp.add_apply]
+
+omit [CharP L p] in
+theorem partialD_algebraMap_self (hB : IsPBasis k p B) (c b : B) :
+    partialD hB (algebraMap L E c) b = Finsupp.single c (1 : E) b := by
+  rw [partialD, ← dBasisExt_apply hB, Module.Basis.repr_self]
+
+omit [CharP L p] in
+/-- The partial derivatives of `θ ^ p u₁ + u₂`: `∂_1 = θ ^ p`, `∂_2 = 1` and `∂_j = 0` for the other `j`. -/
+theorem partialD_pow_mul_add (hB : IsPBasis k p B) (θ : E) (b₁ b₂ b : B) :
+    partialD hB (θ ^ p * algebraMap L E b₁ + algebraMap L E b₂) b =
+      θ ^ p * Finsupp.single b₁ (1 : E) b + Finsupp.single b₂ (1 : E) b := by
+  rw [partialD_add, partialD_pSubring_mul hB (pow_mem_pSubring θ), partialD_algebraMap_self,
+    partialD_algebraMap_self]
+
+/-- **Proposition 11.48.2, part 1, the element is not a `p`-th power** (Volume 9 of the handbook). For two distinct elements `u₁ ≠ u₂` of the `p`-basis and `θ ∈ E`, `θ ^ p u₁ + u₂ ∉ k E^p`. -/
+theorem pow_mul_add_not_mem (hB : IsPBasis k p B) {b₁ b₂ : B} (h12 : b₁ ≠ b₂) (θ : E) :
+    θ ^ p * algebraMap L E b₁ + algebraMap L E b₂ ∉ pSubring (K := E) k p := by
+  classical
+  intro h
+  have h0 : partialD hB (θ ^ p * algebraMap L E b₁ + algebraMap L E b₂) b₂ = 0 := by
+    rw [partialD, derivation_map_pSubring (KaehlerDifferential.D k E) h, map_zero,
+      Finsupp.coe_zero, Pi.zero_apply]
+  rw [partialD_pow_mul_add] at h0
+  simp [h12] at h0
+
+/-- **Proposition 11.48.2, part 1, the field of the element** (Volume 9 of the handbook). For two distinct elements `u₁ ≠ u₂` of the `p`-basis and `θ ∈ E`, the field `L_a` of `a = θ ^ p u₁ + u₂` is `L(θ)`. -/
+theorem lineField_pow_mul_add (hB : IsPBasis k p B) {b₁ b₂ : B} (h12 : b₁ ≠ b₂) (θ : E) :
+    lineField hB (θ ^ p * algebraMap L E b₁ + algebraMap L E b₂) =
+      IntermediateField.adjoin L {θ} := by
+  classical
+  rw [← adjoin_pow_eq]
+  have hmem : ∀ b, partialD hB (θ ^ p * algebraMap L E b₁ + algebraMap L E b₂) b ∈
+      IntermediateField.adjoin L {θ ^ p} := by
+    intro b
+    rw [partialD_pow_mul_add, Finsupp.single_apply, Finsupp.single_apply]
+    refine add_mem (mul_mem (IntermediateField.mem_adjoin_simple_self L _) ?_) ?_ <;>
+      split_ifs <;> first | exact one_mem _ | exact zero_mem _
+  apply le_antisymm
+  · rw [lineField, IntermediateField.adjoin_le_iff]
+    rintro _ ⟨⟨i, j⟩, rfl⟩
+    exact div_mem (hmem i) (hmem j)
+  · rw [IntermediateField.adjoin_simple_le_iff]
+    have h : θ ^ p = partialD hB (θ ^ p * algebraMap L E b₁ + algebraMap L E b₂) b₁ /
+        partialD hB (θ ^ p * algebraMap L E b₁ + algebraMap L E b₂) b₂ := by
+      rw [partialD_pow_mul_add, partialD_pow_mul_add]
+      simp [h12, Ne.symm h12]
+    have hmem' : partialD hB (θ ^ p * algebraMap L E b₁ + algebraMap L E b₂) b₁ /
+        partialD hB (θ ^ p * algebraMap L E b₁ + algebraMap L E b₂) b₂ ∈
+          lineField hB (θ ^ p * algebraMap L E b₁ + algebraMap L E b₂) :=
+      IntermediateField.subset_adjoin _ _ ⟨(b₁, b₂), rfl⟩
+    rw [← h] at hmem'
+    exact hmem'
+
+/-- **Proposition 11.48.2, part 1** (Volume 9 of the handbook). Let `E/L` be finite and let the `p`-basis of `L` have two distinct elements `u₁ ≠ u₂`. Then each field `M` between `L` and `E` is `L_a` for some `a ∈ E \ k E^p`. -/
+theorem exists_lineField_eq [FiniteDimensional L E] (hB : IsPBasis k p B) {b₁ b₂ : B}
+    (h12 : b₁ ≠ b₂) (M : IntermediateField L E) :
+    ∃ a : E, a ∉ pSubring (K := E) k p ∧ lineField hB a = M := by
+  have : Algebra.IsSeparable L M := Algebra.isSeparable_tower_bot_of_isSeparable L M E
+  obtain ⟨α, hα⟩ := Field.exists_primitive_element L M
+  refine ⟨_, pow_mul_add_not_mem hB h12 (α : E), ?_⟩
+  rw [lineField_pow_mul_add hB h12, ← IntermediateField.lift_adjoin_simple, hα,
+    IntermediateField.lift_top]
+
+/-- **Proposition 11.48.2, part 2** (Volume 9 of the handbook). Let `E/L` be finite with `E ≠ L`, and let the `p`-basis of `L` have two distinct elements. Then some `a ∈ E \ k E^p` has no pair: no `g ∈ L` lies in `k E^p(a) \ k E^p`. -/
+theorem exists_not_pair [FiniteDimensional L E] (hB : IsPBasis k p B) {b₁ b₂ : B}
+    (h12 : b₁ ≠ b₂) (hE : (⊥ : IntermediateField L E) ≠ ⊤) :
+    ∃ a : E, a ∉ pSubring (K := E) k p ∧ ¬ ∃ g : L,
+      algebraMap L E g ∈ IntermediateField.adjoin (pSubring (K := E) k p) {a} ∧
+        algebraMap L E g ∉ pSubring (K := E) k p := by
+  obtain ⟨a, ha, h⟩ := exists_lineField_eq hB h12 (⊤ : IntermediateField L E)
+  refine ⟨a, ha, fun hg => hE ?_⟩
+  rw [← h]
+  exact ((lineField_eq_bot_iff hB ha).mpr hg).symm
+
+end Every
+
+/-! ### Pairs over a simple extension -/
+
+section Simple
+
+/-- An index shift in a sum: `∑_{i < n} i f_i t^(i-1) = ∑_{i < n} (i + 1) f_(i+1) t^i` when `f_n = 0`. -/
+theorem sum_range_shift {A : Type*} [CommRing A] (f : ℕ → A) (t : A) {n : ℕ} (hn : f n = 0) :
+    ∑ i ∈ Finset.range n, f i * ((i : A) * t ^ (i - 1)) =
+      ∑ i ∈ Finset.range n, t ^ i * (((i + 1 : ℕ) : A) * f (i + 1)) := by
+  cases n with
+  | zero => simp
+  | succ m =>
+    rw [Finset.sum_range_succ', Finset.sum_range_succ, hn]
+    simp only [Nat.cast_zero, zero_mul, mul_zero, add_zero, Nat.add_sub_cancel]
+    exact Finset.sum_congr rfl fun i _ => by ring
+
+/-- The derivative of a polynomial expression: `d(∑_{i < n} f_i t^i) = ∑_{i < n} t^i (df_i + (i + 1) f_(i+1) dt)` when `f_n = 0`. -/
+theorem derivation_sum_mul_pow {R A M : Type*} [CommRing R] [CommRing A] [Algebra R A]
+    [AddCommGroup M] [Module A M] [Module R M] [IsScalarTower R A M] (D : Derivation R A M)
+    (f : ℕ → A) (t : A) {n : ℕ} (hn : f n = 0) :
+    D (∑ i ∈ Finset.range n, f i * t ^ i) =
+      ∑ i ∈ Finset.range n, t ^ i • (D (f i) + (((i + 1 : ℕ) : A) * f (i + 1)) • D t) := by
+  have h1 : ∀ i, D (f i * t ^ i) = t ^ i • D (f i) + (f i * ((i : A) * t ^ (i - 1))) • D t := by
+    intro i
+    rw [Derivation.leibniz, Derivation.leibniz_pow, ← Nat.cast_smul_eq_nsmul A, smul_smul,
+      smul_smul, add_comm, mul_assoc]
+  rw [map_sum, Finset.sum_congr rfl fun i _ => h1 i, Finset.sum_add_distrib, ← Finset.sum_smul,
+    sum_range_shift f t hn, Finset.sum_smul, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [smul_add, smul_smul]
+
+variable {k L E : Type*} [Field k] [Field L] [Field E] [Algebra k L] [Algebra k E] [Algebra L E]
+  [IsScalarTower k L E] {p : ℕ} [hp : Fact p.Prime] [CharP L p] [CharP E p]
+  [Algebra.IsSeparable L E] {B : Finset L}
+
+/-- **The forms `ω_i = dg_i + (i + 1) g_(i+1) dθ` of Theorem 11.48.3** (Volume 9 of the handbook). Here `δ ∈ Ω_L` is the form `dθ`. -/
+noncomputable def simpleForm (δ : Ω[L⁄k]) (g : ℕ → L) (i : ℕ) : Ω[L⁄k] :=
+  KaehlerDifferential.D k L (g i) + (((i + 1 : ℕ) : L) * g (i + 1)) • δ
+
+omit [Algebra.IsSeparable L E] in
+/-- **Theorem 11.48.3, part 1, the form `da`** (Volume 9 of the handbook). Let `E = L(θ)` with the power basis `1, θ, ..., θ^(D-1)`, let `dθ ∈ Ω_L`, and let `a = ∑_{i < D} g_i θ^i` with `g_D = 0`. Then `da = ∑_i θ^i ω_i`. -/
+theorem D_eq_sum_simpleForm (pb : PowerBasis L E) {δ : Ω[L⁄k]}
+    (hδ : KaehlerDifferential.D k E pb.gen = KaehlerDifferential.map k k L E δ) {g : ℕ → L}
+    (hg : g pb.dim = 0) :
+    KaehlerDifferential.D k E (∑ i : Fin pb.dim, algebraMap L E (g i) * pb.gen ^ (i : ℕ)) =
+      ∑ i : Fin pb.dim, pb.basis i • KaehlerDifferential.map k k L E (simpleForm δ g i) := by
+  simp_rw [PowerBasis.coe_basis]
+  rw [Fin.sum_univ_eq_sum_range (fun i => algebraMap L E (g i) * pb.gen ^ i),
+    Fin.sum_univ_eq_sum_range
+      (fun i => pb.gen ^ i • KaehlerDifferential.map k k L E (simpleForm δ g i)),
+    derivation_sum_mul_pow _ (fun i => algebraMap L E (g i)) pb.gen (by simp [hg])]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [simpleForm, map_add, map_smul, KaehlerDifferential.map_D, ← hδ,
+    ← algebraMap_smul E (((i + 1 : ℕ) : L) * g (i + 1)) (KaehlerDifferential.D k E pb.gen),
+    map_mul, map_natCast]
+
+/-- **Theorem 11.48.3, part 1** (Volume 9 of the handbook). Let `E = L(θ)` with the power basis `1, θ, ..., θ^(D-1)`, let `dθ ∈ Ω_L`, and let `a = ∑_{i < D} g_i θ^i ∈ E \ k E^p` with `g_D = 0`. Then some `g ∈ L` lies in `k E^p(a) \ k E^p` if and only if the forms `ω_0, ..., ω_(D-1)` span a space of dimension `1` over `L`. -/
+theorem pair_iff_finrank_simpleForm (hB : IsPBasis k p B) (pb : PowerBasis L E)
+    {δ : Ω[L⁄k]}
+    (hδ : KaehlerDifferential.D k E pb.gen = KaehlerDifferential.map k k L E δ) {g : ℕ → L}
+    (hg : g pb.dim = 0)
+    (ha : ∑ i : Fin pb.dim, algebraMap L E (g i) * pb.gen ^ (i : ℕ) ∉ pSubring (K := E) k p) :
+    (∃ g' : L, algebraMap L E g' ∈ IntermediateField.adjoin (pSubring (K := E) k p)
+        {∑ i : Fin pb.dim, algebraMap L E (g i) * pb.gen ^ (i : ℕ)} ∧
+        algebraMap L E g' ∉ pSubring (K := E) k p) ↔
+      finrank L (Submodule.span L (Set.range fun i : Fin pb.dim => simpleForm δ g i)) = 1 := by
+  rw [← lineField_eq_bot_iff hB ha]
+  exact lineField_eq_bot_iff_finrank hB pb.basis ha (D_eq_sum_simpleForm pb hδ hg)
+
+omit [Algebra k L] in
+/-- Two vectors lie on one line if and only if all the `2 × 2` minors of their coordinates are `0`. This is the vanishing of their exterior product. -/
+theorem exists_line_pair_iff {K V ι : Type*} [Field K] [AddCommGroup V] [Module K V]
+    (v : Module.Basis ι K V) (x y : V) :
+    (∃ η : V, x ∈ K ∙ η ∧ y ∈ K ∙ η) ↔
+      ∀ i j, v.repr x i * v.repr y j = v.repr x j * v.repr y i := by
+  constructor
+  · rintro ⟨η, hx, hy⟩ i j
+    obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.mp hx
+    obtain ⟨s, rfl⟩ := Submodule.mem_span_singleton.mp hy
+    simp only [map_smul, Finsupp.smul_apply, smul_eq_mul]
+    ring
+  · intro h
+    by_cases hx : x = 0
+    · exact ⟨y, by rw [hx]; exact zero_mem _, Submodule.mem_span_singleton_self y⟩
+    · obtain ⟨j, hj⟩ : ∃ j, v.repr x j ≠ 0 := by
+        by_contra! H
+        exact hx (v.ext_elem fun i => by rw [H i, map_zero, Finsupp.zero_apply])
+      refine ⟨x, Submodule.mem_span_singleton_self x, Submodule.mem_span_singleton.mpr
+        ⟨v.repr y j / v.repr x j, v.ext_elem fun i => ?_⟩⟩
+      rw [map_smul, Finsupp.smul_apply, smul_eq_mul, div_mul_eq_mul_div, div_eq_iff hj]
+      linear_combination h i j
+
+/-- **Theorem 11.48.3, part 2** (Volume 9 of the handbook). In the setting of part 1, let `g_i = 0` for `i ≥ 2`. Then some `g ∈ L` lies in `k E^p(a) \ k E^p` if and only if `dg_1 ∧ (dg_0 + g_1 dθ) = 0`. In Lean the exterior product is zero in the form that all `2 × 2` minors of the coordinates in the basis `(db)` vanish. -/
+theorem pair_iff_minors (hB : IsPBasis k p B) (pb : PowerBasis L E) {δ : Ω[L⁄k]}
+    (hδ : KaehlerDifferential.D k E pb.gen = KaehlerDifferential.map k k L E δ) {g : ℕ → L}
+    (hg : g pb.dim = 0) (hg2 : ∀ i, 2 ≤ i → g i = 0)
+    (ha : ∑ i : Fin pb.dim, algebraMap L E (g i) * pb.gen ^ (i : ℕ) ∉ pSubring (K := E) k p) :
+    (∃ g' : L, algebraMap L E g' ∈ IntermediateField.adjoin (pSubring (K := E) k p)
+        {∑ i : Fin pb.dim, algebraMap L E (g i) * pb.gen ^ (i : ℕ)} ∧
+        algebraMap L E g' ∉ pSubring (K := E) k p) ↔
+      ∀ i j : B, (dBasis hB).repr (KaehlerDifferential.D k L (g 1)) i *
+          (dBasis hB).repr (KaehlerDifferential.D k L (g 0) + g 1 • δ) j =
+        (dBasis hB).repr (KaehlerDifferential.D k L (g 1)) j *
+          (dBasis hB).repr (KaehlerDifferential.D k L (g 0) + g 1 • δ) i := by
+  rw [← lineField_eq_bot_iff hB ha, lineField_eq_bot_iff_line hB pb.basis ha
+    (D_eq_sum_simpleForm pb hδ hg), ← exists_line_pair_iff (dBasis hB)]
+  have h0 : simpleForm δ g 0 = KaehlerDifferential.D k L (g 0) + g 1 • δ := by
+    simp [simpleForm]
+  have h1 : simpleForm δ g 1 = KaehlerDifferential.D k L (g 1) := by
+    rw [simpleForm, hg2 2 le_rfl, mul_zero, zero_smul, add_zero]
+  have h2 : ∀ i, 2 ≤ i → simpleForm δ g i = 0 := by
+    intro i hi
+    rw [simpleForm, hg2 i hi, hg2 (i + 1) (by omega), map_zero, mul_zero, zero_smul, add_zero]
+  have hpos := pb.dim_pos
+  constructor
+  · rintro ⟨η, hη⟩
+    refine ⟨η, ?_, ?_⟩
+    · rw [← h1]
+      by_cases h1D : 1 < pb.dim
+      · exact hη ⟨1, h1D⟩
+      · have hD : pb.dim = 1 := by omega
+        rw [h1, ← hD, hg, map_zero]
+        exact zero_mem _
+    · rw [← h0]
+      exact hη ⟨0, hpos⟩
+  · rintro ⟨η, hη1, hη0⟩
+    refine ⟨η, fun i => ?_⟩
+    rcases i with ⟨_ | _ | i, hi⟩
+    · rw [← h0] at hη0
+      exact hη0
+    · rw [← h1] at hη1
+      exact hη1
+    · show simpleForm δ g (i + 2) ∈ _
+      rw [h2 (i + 2) (by omega)]
+      exact zero_mem _
+
+omit hp [CharP L p] [Algebra.IsSeparable L E] in
+/-- **Theorem 11.48.3, part 3** (Volume 9 of the handbook). If `θ ^ q - λ θ = b` with `q = p ^ e`, `e ≥ 1`, `λ ∈ k` not zero and `b ∈ L`, then `dθ = -λ⁻¹ db`. So `dθ ∈ Ω_L`. -/
+theorem D_eq_of_artinSchreier {θ : E} {b : L} {lam : k} (hl : lam ≠ 0) {e : ℕ} (he : 1 ≤ e)
+    (h : θ ^ p ^ e - algebraMap k E lam * θ = algebraMap L E b) :
+    KaehlerDifferential.D k E θ =
+      KaehlerDifferential.map k k L E (-(algebraMap k L lam)⁻¹ • KaehlerDifferential.D k L b) := by
+  have hpow : KaehlerDifferential.D k E (θ ^ p ^ e) = 0 := by
+    obtain ⟨e', rfl⟩ := Nat.exists_eq_add_of_le' he
+    rw [pow_succ, pow_mul]
+    exact T7RationalFields.derivation_pow_eq_zero _ _
+  have h1 := congrArg (KaehlerDifferential.D k E) h
+  rw [map_sub, hpow, zero_sub, Derivation.leibniz, Derivation.map_algebraMap, smul_zero, add_zero,
+    ← KaehlerDifferential.map_D k k L E] at h1
+  have hl' : algebraMap k E lam ≠ 0 := (map_ne_zero _).mpr hl
+  rw [map_smul, ← algebraMap_smul E, ← h1, smul_neg, smul_smul, map_neg, map_inv₀,
+    ← IsScalarTower.algebraMap_apply, neg_mul, inv_mul_cancel₀ hl', neg_smul, one_smul, neg_neg]
+
+end Simple
+
+
 end T7LineField
 
 end Singularity
