@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.20 - 2026-12-06
+
+This release adds the module T0EquivariantDescent for Target T0: the commutative algebra of the equivariant form of the descent (handbook Section 14.21).
+
 ### Added
 
 - Add `Singularity/Valuation/T0EquivariantDescent.lean` for Target T0 (milestone S17, issue #702). It proves the commutative algebra of Volume 9, Section 14.21 of the handbook in an abstract form. `T0EquivariantDescent.valuation_etaleGenerator` proves Lemma 14.21.1, part 2, from the values of the roots of $Q$. `aeval_eq_zero_iff_dvd`, `minpoly_eq` and `adjoinEquiv` prove the presentation $C[\theta] \cong C[X]/(Q)$ of Lemma 14.21.2, and $C$ need not be normal. `derivative_mul_mem_adjoin` proves Proposition 14.21.3, part 1, the inclusion $\Delta A' \subseteq A[\theta]$, by the dual basis argument, and `adjoin_insert_inv_integralClosure` gives $A'[1/\Delta] = A[\theta][1/\Delta]$. `centerLocalization_integralClosure_eq` and `centerLocalization_chart_integralClosure` prove the local ring claims of Proposition 14.21.3, part 2, and Proposition 14.21.5, part 2, and `isMinimal_map` and `chart_map` prove Proposition 14.21.5, part 1. `centerLocalization_chart_centerLocalization` proves Lemma 14.21.4 for each $f$, without the Noetherian hypothesis, and `centerLocalization_chart_eq_of_map_eq` proves the first claim of Proposition 14.21.5, part 4, under (Ext). `integralClosure_map_algEquiv`, `hull`, `map_hull` and `centerLocalization_hull` prove the first step of Proposition 14.21.8, part 1, and part 2 without the finite generation. `locAt_locAt_eq_of_dominates` proves Lemma 14.21.10 in an abstract form. Flatness, regularity, the henselization and the finiteness of integral closure are not in Lean. Kernel K3 stays open, and Target T0 is not proved.
