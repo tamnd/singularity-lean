@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5TwoAgainstOne.lean` for Target T5 (milestone S13, issue #678). It proves Theorem 9.8.4 of the handbook (`TwoAgainstOne`, a case of Temkin's Theorem 3.2.1) as `Singularity.T5TwoAgainstOne.twoAgainstOne_holds`. `twoAgainstOne_core` proves the statement for any set of generators, with no hypothesis on the valuation. `isGaussValue_of_monic` gives the Gauss value of a monic polynomial from its roots, and `not_hasFiniteAlgebraicDistance_of_perturbation` proves the needed direction of Lemma 9.8.3, part 3. The module also gives the forms with no hypothesis of `hasTauOne_of_isInClosure`, `hasFiniteAlgebraicDistance_of_not_hasTauOne`, `not_exists_termination_of_isClassOTwo`, `classOTwoEmpty_of_algebraicTypeTerminationTauTwo`, and of Corollary D of the referee report (`not_exists_isHenselianGoodPair_of_isClassO`, `classOTauOneEmpty_of_algebraicTypeTerminationClassOTauOne` and `algebraicTypeTerminationClassOTauOne_iff_classOTauOneEmpty`).
+
 ## 0.10.30 - 2026-12-06
 
 This release adds modules for Targets T7, T8, T0 and T5. For Target T7 (case D) it adds T7RigidDegreeFour, the algebraic core of the rigid processes of degree three and four of handbook Section 11.50, and T7FreeRank, the free rank of a value group of Section 11.51. For Target T8 it adds T8HasseMaximalContact, for Target T0 it adds T0DependentMove, and for Target T5 it adds BoundedDerivationExtension and the proof of Theorem B in T5GoodPairPDegree.
