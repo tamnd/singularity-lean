@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.General.G10Invariants.Statements
 import Singularity.General.G10Invariants.Moh
+import Singularity.General.G10Invariants.LogJac
 
 /-!
 # Target G10 (invariants)
@@ -12,9 +13,10 @@ This is the root file of the folder `Singularity/General/G10Invariants`, the Lea
 
 * `Singularity.General.G10Invariants.Statements`: the statements `CossartIBInDim` (G10.1), `ContainmentInDim` (G10.3), `MonomialCaseInDim` (G10.5), `DegreePCoverResolutionInDim` and `PIResolutionInDim` (G10.9), `InvariantResolutionInDim`, and the top statement `Singularity.General.G10`.
 * `Singularity.General.G10Invariants.Moh`: Moh's bound `d' ≤ d + p ^ (e - 1)` in every dimension (G10.8), `MohBoundInDim p n`, and its proof `mohBoundInDim_holds`.
+* `Singularity.General.G10Invariants.LogJac`: Theorem A of note 39 on one chart of the blowup of a coordinate center, `Singularity.General.LogJac.theta_chart_eq`, and its two bounds; `Singularity.General.LogJac.theta_chart_ge` is the chart form of G10.3.
 
 * Target: G10.
 * Handbook: Volume 10, Chapter 10.
-* Status: statements, open for each `n ≥ 4`; Moh's bound (G10.8) proved.
+* Status: statements, open for each `n ≥ 4`; Moh's bound (G10.8) proved; G10.3 proved on the charts of a coordinate center.
 * Source: the target tree, Section 11 (G10); tracking issue #1241.
 -/
