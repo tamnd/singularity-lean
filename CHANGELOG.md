@@ -4,6 +4,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.35 - 2026-12-06
+
+This release adds modules for Target T7 and the general programme. For Target T7 it adds T7ConstantHeight, the combinatorial and algebraic core of the constant heights along bounded arcs (handbook Section 11.55), and T7TranscendentalType, the parts of the transcendental type over the henselization that do not need the Hahn field (handbook Section 11.57). For the general programme it adds FrobeniusSandwich, the true parts of the Frobenius sandwich G2.3.
+
+All modules use only the standard axioms. PropertyMObstructedStep stays open.
+
 ### Added
 
 - Add `Singularity/Valuation/ClosurePerturbation.lean` and `Singularity/Valuation/T5ClosureCoordinate.lean` for Target T5 (milestone S13, issue #678). `ClosurePerturbation` proves Lemma 9.10.2 of the handbook in the closure form inside an algebraically closed field `Ω`, with no completion: a near element `η'` of an element `η` with a finite distance from `K^ac` has the same closure (`limit_of_near`, `limit_adjoin_insert_of_near`, `le_valuation_sub_of_near`). `T5ClosureCoordinate` proves Step 3 of the proof of Theorem 9.51.2 (`exists_closureCoordinate_of_near`), so `ClosureCoordinateIn` follows from the smaller named statement `CompletionCoordinateIn` (Steps 1 and 2, with Proposition 9.51.1, part 4, Lemma 9.10.7 and Proposition 9.10.8) by `closureCoordinateIn_of_completionCoordinateIn`. It proves the conclusion of `ClosureCoordinateIn` when `L` is in the closure of `N₂` (`exists_closureCoordinate_of_dense`), and Corollary 9.99.15 from (SEP), (SEP-NG) and `CompletionCoordinateIn` (`targetT5HR_of_sep_of_completion`, `targetT5_of_sep_of_completion`). It also proves Theorem 9.99.13, part 3: if `k(x)` is dense in `F`, then `L/N₂` is purely inseparable (`isPurelyInseparable_of_dense`), with the Krasner lemma in `Ω` in place of the completion. `CompletionCoordinateIn` is not proved. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
