@@ -297,6 +297,7 @@ noncomputable def monBasisExt (hB : IsPBasis k p B) :
     Module.Basis (B → Fin p) (pSubring (K := E) k p) E :=
   Module.Basis.mk (linearIndependent_pMonomial_algebraMap hB) (span_pMonomial_algebraMap hB)
 
+omit [CharP L p] in
 theorem monBasisExt_apply (hB : IsPBasis k p B) (α : B → Fin p) :
     monBasisExt (E := E) hB α = algebraMap L E (pMonomial B α) :=
   Module.Basis.mk_apply _ _ _
@@ -347,6 +348,7 @@ theorem span_D_algebraMap (hB : IsPBasis k p B) :
 noncomputable def dBasisExt (hB : IsPBasis k p B) : Module.Basis B E Ω[E⁄k] :=
   Module.Basis.mk (linearIndependent_D_algebraMap hB) (span_D_algebraMap hB)
 
+omit [CharP L p] in
 theorem dBasisExt_apply (hB : IsPBasis k p B) (b : B) :
     dBasisExt (E := E) hB b = KaehlerDifferential.D k E (algebraMap L E b) :=
   Module.Basis.mk_apply _ _ _
