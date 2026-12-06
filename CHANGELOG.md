@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Add `Singularity/Valuation/T5ClosureFormLeaves.lean` for Target T5 (milestone S13, issue #678), Sections 6.1, 9.16 and 9.71 of the handbook. `Singularity.T5ExchangeFailureHahn.finiteOverClosedIsClosed_holds` proves the named statement `FiniteOverClosedIsClosed` ((F1) of Section 6.1): if `L` is a closed subfield of `HahnSeries ℝ k` and `y` is algebraic over `L`, then `L(y)` is closed. `algebraicPartInfiniteSecond_of` reduces `AlgebraicPartInfiniteSecond` (Theorem 9.71.9, part 3) to the named statement `SecondLevelTowerDegree` (Theorem 9.71.9, part 2). `separablePartDegree_of` reduces `SeparablePartDegree` (Theorem 9.16.2, part 3) to the named statements `AlgebraicPartSeparable` (Theorem 9.16.2, part 1) and `AlgebraicPartLinearDisjoint` (Theorem 9.16.2, part 3, first claim). `exchangeFailureFieldExists_of_leaves` proves `ExchangeFailureFieldExists` from `CriterionPartThree` and these three named statements only.
 - Add `Singularity/Valuation/T5ChartState.lean` for Target T5 (milestone S13, issue #678), Theorem 3.58.7 of the handbook in chart form. `Singularity.T5ChartState.stepOfTranscendentalType_chart` exports the chart $t' = (t - c)/\mu$, the chart ring $R_E[t']$ localized with the parameters from the base, and an enlarged set $\Sigma_E$ (Lemma 3.1 of the note q65 and repair R1). `exists_chartRelation` and `existsUnique_sum_pow_mul_aeval` prove the algebraic core of Lemma 3.2 and of (QF) in Proposition 3.3 of the note q65.
 
 ## 0.10.24 - 2026-12-06

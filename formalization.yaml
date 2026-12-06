@@ -36067,8 +36067,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. The named statement FirstGeneratorInPowerField (Theorem 9.71.9, part 7) holds, with no named hypothesis.'
     - name: Singularity.T5ExchangeFailureHahn.FiniteOverClosedIsClosed
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. (F1) of Section 6.1 (Volume 9) and the start of Section 9.10 [Kuh-book]: a finite extension of a closed subfield of the Hahn series is closed. Here only simple algebraic extensions are needed. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. (F1) of Section 6.1 (Volume 9) and the start of Section 9.10 [Kuh-book]: a finite extension of a closed subfield of the Hahn series is closed. Here only simple algebraic extensions are needed. This is a definition of a proposition, not an axiom. Singularity.T5ExchangeFailureHahn.finiteOverClosedIsClosed_holds proves it.'
     - name: Singularity.T5ExchangeFailureHahn.FexSetting.AU
       kind: definition
       status: proved
@@ -36084,11 +36084,11 @@ status:
     - name: Singularity.T5ExchangeFailureHahn.SeparablePartDegree
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. Theorem 9.16.2, part 3, for F_ex with U = k(x, t₂) and L = L_{t₂}: if [A(U) : N(U)] = ∞, then L(A(U)) is not finite over L. This is a definition of a proposition, not an axiom.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. Theorem 9.16.2, part 3, for F_ex with U = k(x, t₂) and L = L_{t₂}: if [A(U) : N(U)] = ∞, then L(A(U)) is not finite over L. This is a definition of a proposition, not an axiom. Singularity.T5ExchangeFailureHahn.separablePartDegree_of proves it from AlgebraicPartSeparable and AlgebraicPartLinearDisjoint.'
     - name: Singularity.T5ExchangeFailureHahn.AlgebraicPartInfiniteSecond
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. Theorem 9.71.9, part 3: [A(U) : N(U)] = ∞ for U = k(x, t₂). This is a definition of a proposition, not an axiom.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. Theorem 9.71.9, part 3: [A(U) : N(U)] = ∞ for U = k(x, t₂). This is a definition of a proposition, not an axiom. Singularity.T5ExchangeFailureHahn.algebraicPartInfiniteSecond_of proves it from SecondLevelTowerDegree.'
     - name: Singularity.T5ExchangeFailureHahn.firstGeneratorTranscendental_of
       kind: theorem
       status: proved
@@ -40101,3 +40101,51 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. Proposition 3.3 of the note q65, (QF) in algebraic form: for f monic of degree N > 0 and t transcendental over A, each p(t) is Σ_{i < N} t^i q_i(f(t)) for exactly one family q_i, so A[t] is free over A[f(t)] with the basis 1, t, …, t^{N-1}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.SpanClosed
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. (F1) of Section 6.1, a step. The L-subspace V of the Hahn series is closed: each limit of elements of V lies in V.'
+    - name: Singularity.T5ExchangeFailureHahn.spanClosed_insert
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. (F1) of Section 6.1, a step. If L and the L-span of s are closed, then the L-span of s with one more element b is closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.spanClosed_span_finset
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. (F1) of Section 6.1, a step. If L is closed, then the L-span of each finite set of Hahn series is closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.finiteOverClosedIsClosed_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. (F1) of Section 6.1 [Kuh-book]: the named statement FiniteOverClosedIsClosed holds. If L is closed and y is algebraic over L, then L(y) is closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.SecondLevelTowerDegree
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 2, with the elements r_n of Step 8 of the proof of Theorem 9.71.8: for each n ≥ 2 there is r in F^h, algebraic over U = k(x, t₂), with [N(U)(r) : N(U)] = Q_n/q_1. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.lt_Qn_div
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. A step of Theorem 9.71.9, part 3: Q_(m+1)/q_1 > m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.isAlgebraicPartInfinite_second_of
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 3, from part 2, for one setting: [A(U) : N(U)] = ∞ in the form IsAlgebraicPartInfinite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.algebraicPartInfiniteSecond_of
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 3: the named statement AlgebraicPartInfiniteSecond from SecondLevelTowerDegree (Theorem 9.71.9, part 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.AlgebraicPartSeparable
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. Theorem 9.16.2, part 1, for F_ex with U = k(x, t₂): each element of F^h that is algebraic over U is separable over N(U) = h(U). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.AlgebraicPartLinearDisjoint
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. Theorem 9.16.2, part 3, first claim, for F_ex with U = k(x, t₂) and L = L_{t₂}: A(U) and L are linearly disjoint over N(U). The handbook proves it from Fact A of Section 9.16 and Lemma 9.16.1, part 2 [Lan02]. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.separablePartDegree_of
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. Theorem 9.16.2, part 3: the named statement SeparablePartDegree from AlgebraicPartSeparable (Theorem 9.16.2, part 1) and AlgebraicPartLinearDisjoint (Theorem 9.16.2, part 3, first claim), by the primitive element theorem. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_of_leaves
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p from four named statements: CriterionPartThree (Theorem 9.11.3, part 3), AlgebraicPartSeparable (Theorem 9.16.2, part 1), AlgebraicPartLinearDisjoint (Theorem 9.16.2, part 3, first claim) and SecondLevelTowerDegree (Theorem 9.71.9, part 2). HahnAlgClosed, FiniteOverClosedIsClosed, SeparablePartDegree and AlgebraicPartInfiniteSecond are not hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
