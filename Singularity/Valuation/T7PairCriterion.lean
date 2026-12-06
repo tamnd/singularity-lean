@@ -302,6 +302,7 @@ theorem monBasisExt_apply (hB : IsPBasis k p B) (α : B → Fin p) :
     monBasisExt (E := E) hB α = algebraMap L E (pMonomial B α) :=
   Module.Basis.mk_apply _ _ _
 
+omit [CharP L p] in
 /-- **Theorem 11.44.4, part 1, the direct sum** (Volume 9 of the handbook). The coordinates of `x ∈ L` in the basis of `E` over `k E^p` are the images of its coordinates in the basis of `L` over `k L^p`. So `E = ⊕_α E^p u^α` and `L = ⊕_α L^p u^α` for the same monomials `u^α`. -/
 theorem monBasisExt_repr (hB : IsPBasis k p B) (x : L) (α : B → Fin p) :
     (monBasisExt (E := E) hB).repr (algebraMap L E x) α =
