@@ -197,6 +197,7 @@ theorem phi_apply {ι : Type*} (d : Module.Basis ι K Ω[K⁄k]) (c : ι → K) 
       c b * d.repr (KaehlerDifferential.D k K y) b0 :=
   rfl
 
+omit hp in
 /-- For `c_{b₀} ≠ 0`, the form `dg` lies on the line of `ω = ∑_b c_b d_b` if and only if `Φ(g) = 0`. -/
 theorem mem_span_singleton_iff_phi_eq_zero {ι : Type*} [Fintype ι] (d : Module.Basis ι K Ω[K⁄k])
     {c : ι → K} {b0 : ι} (hc : c b0 ≠ 0) (y : K) :
@@ -263,6 +264,7 @@ theorem exists_equiv_pMonomial [DecidableEq E] (B : Finset L) :
   refine Fintype.prod_equiv eB _ _ fun b => ?_
   simp [Equiv.arrowCongr_apply, eB, f]
 
+omit [CharP L p] in
 /-- The images of the `p`-monomials of `L` are linearly independent over `k E^p`. -/
 theorem linearIndependent_pMonomial_algebraMap (hB : IsPBasis k p B) :
     LinearIndependent (pSubring (K := E) k p) fun α : B → Fin p =>
@@ -274,6 +276,7 @@ theorem linearIndependent_pMonomial_algebraMap (hB : IsPBasis k p B) :
   funext α
   exact (he α).symm
 
+omit [CharP L p] in
 /-- The images of the `p`-monomials of `L` span `E` over `k E^p`. -/
 theorem span_pMonomial_algebraMap (hB : IsPBasis k p B) :
     ⊤ ≤ Submodule.span (pSubring (K := E) k p)
@@ -312,6 +315,7 @@ theorem monBasisExt_repr (hB : IsPBasis k p B) (x : L) (α : B → Fin p) :
       smul_eq_mul, map_mul, coe_pSubringMap]
   rw [h, Module.Basis.repr_sum_self]
 
+omit [CharP L p] in
 /-- The differentials of the images of a `p`-basis of `L` are linearly independent over `E`. -/
 theorem linearIndependent_D_algebraMap (hB : IsPBasis k p B) :
     LinearIndependent E fun b : B => KaehlerDifferential.D k E (algebraMap L E b) := by
@@ -322,6 +326,7 @@ theorem linearIndependent_D_algebraMap (hB : IsPBasis k p B) :
       B.image (algebraMap L E)))
     fun b c h => Subtype.ext ((algebraMap L E).injective (Subtype.ext_iff.mp h))
 
+omit [CharP L p] in
 /-- The differentials of the images of a `p`-basis of `L` span `Ω_{E/k}`. -/
 theorem span_D_algebraMap (hB : IsPBasis k p B) :
     ⊤ ≤ Submodule.span E
@@ -427,7 +432,7 @@ theorem exists_phi_eq_zero (hB : IsPBasis k p B) {c : B → L} {b0 : B} {a : E}
     fun α i => (monBasis hB).repr (TL ((monBasis hB) α) i.1) i.2
   have hV0 : V 0 = 0 := by
     funext i
-    simp only [V, (monBasis hB), monBasis_apply, pMonomial_zero, TL, phi_apply, Derivation.map_one_eq_zero,
+    simp only [V, monBasis_apply, pMonomial_zero, TL, phi_apply, Derivation.map_one_eq_zero,
       map_zero, Finsupp.coe_zero, Pi.zero_apply, mul_zero, sub_self]
   -- The coordinates of `a`.
   set f := (monBasisExt (E := E) hB).repr a
@@ -524,6 +529,7 @@ theorem D_algebraMap_mem_span_iff (hB : IsPBasis k p B) (x g : L)
     rw [algebraMap_smul, ← KaehlerDifferential.map_D k k L E g, ← KaehlerDifferential.map_D k k L E x,
       ← map_smul, hl]
 
+omit [CharP L p] in
 /-- **Theorem 11.44.4, part 2, (b) implies (c)** (Volume 9 of the handbook). If `g ∈ L` lies in `k E^p(a) \ k E^p`, then `dg` is a nonzero form in `E · da ∩ Ω_L`. -/
 theorem exists_mem_omegaImage_of_mem_adjoin (hB : IsPBasis k p B) {a : E}
     (ha : a ∉ pSubring (K := E) k p) {g : L}
@@ -578,6 +584,7 @@ theorem pair_criterion (hB : IsPBasis k p B) {a : E} (ha : a ∉ pSubring (K := 
   · rintro ⟨ω, hω0, hωa, hωL⟩
     exact exists_mem_adjoin_of_mem_omegaImage hB ha hω0 hωa hωL
 
+omit [Algebra k L] [IsScalarTower k L E] [CharP L p] [CharP E p] [Algebra.IsSeparable L E] in
 /-- **Theorem 11.44.4, part 2, (a) if and only if (b)** (Volume 9 of the handbook). Let `L` be the field of fractions of a domain `A`, for example `A = k[x, t]`. Then some `f ∈ A` lies in `k E^p(a) \ k E^p` if and only if some `g ∈ L` does. For `g = g₁ / g₂` take `f = g₁ g₂ ^ (p - 1) = g g₂ ^ p`. -/
 theorem exists_pair_iff (A : Type*) [CommRing A] [IsDomain A] [Algebra A L] [IsFractionRing A L]
     (a : E) :
@@ -708,7 +715,7 @@ theorem mem_adjoin_iff_memPthAdjoin (a g : K) :
       (mem_pSubring_iff_exists_pow _).mp ((q %ₘ M).coeff i).2
     choose c hc using hc
     refine ⟨c, ?_⟩
-    rw [← Polynomial.aeval_modByMonic_eq_self_of_root hM hMa, Polynomial.aeval_eq_sum_range' hdeg]
+    rw [← Polynomial.aeval_modByMonic_eq_self_of_root hMa, Polynomial.aeval_eq_sum_range' hdeg]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [hc, Subring.smul_def, smul_eq_mul]
   · rintro ⟨c, rfl⟩

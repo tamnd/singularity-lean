@@ -28881,6 +28881,242 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.42, Exercise 3 of the handbook: for m = 1 a toric chart for n with w(beta_1) > 0 is the chain chart for n. So each toric step is a chain step.'
+    - name: Singularity.T7PairCriterion.finiteDimensional_of_isPBasis
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.44 of the handbook: a field K with a finite p-basis over k is finite dimensional over k K^p.'
+    - name: Singularity.T7PairCriterion.monBasis
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.44 of the handbook: the basis of K over k K^p given by the p-monomials in a finite p-basis B.'
+    - name: Singularity.T7PairCriterion.monBasis_apply
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.44 of the handbook: the basis vectors of monBasis are the p-monomials.'
+    - name: Singularity.T7PairCriterion.pMonomial_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.44 of the handbook: the p-monomial with the exponent 0 is 1.'
+    - name: Singularity.T7PairCriterion.monBasis_repr_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.44 of the handbook: an element of k K^p has the coordinate 0 at each p-monomial other than 1.'
+    - name: Singularity.T7PairCriterion.dBasis
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.44 of the handbook, with Volume I, Theorem 6.2.3: the basis (db) of the Kaehler differentials of K over k for a finite p-basis B.'
+    - name: Singularity.T7PairCriterion.dBasis_apply
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.44 of the handbook: the basis vectors of dBasis are the forms db.'
+    - name: Singularity.T7PairCriterion.isPIndependent_empty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.44 of the handbook: the empty set is p-independent.'
+    - name: Singularity.T7PairCriterion.isPIndependent_insert
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.44 of the handbook: if S is p-independent and g is not in k K^p(S), then S with g is p-independent.'
+    - name: Singularity.T7PairCriterion.isPIndependent_singleton
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.44 of the handbook: an element g that is not in k K^p is p-independent.'
+    - name: Singularity.T7PairCriterion.finrank_adjoin_simple
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.44 of the handbook: if g is not in k K^p, then k K^p(g) has the degree p over k K^p.'
+    - name: Singularity.T7PairCriterion.linearIndependent_D_of_isPIndependent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.44 of the handbook: the differentials of a p-independent set are linearly independent over K.'
+    - name: Singularity.T7PairCriterion.D_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.44 of the handbook, with [Mat, Section 26]: if K has a finite p-basis over k, then dg = 0 if and only if g is in k K^p.'
+    - name: Singularity.T7PairCriterion.mem_adjoin_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.29.1, statement 3 of the handbook: if a is not in k K^p, then g is in k K^p(a) if and only if dg is in K da.'
+    - name: Singularity.T7PairCriterion.phi
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Theorem 11.44.4 of the handbook: the map Phi(g)_b = c_(b_0) d_b g - c_b d_(b_0) g, which is linear over k K^p.'
+    - name: Singularity.T7PairCriterion.phi_apply
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Theorem 11.44.4 of the handbook: the formula of the map Phi.'
+    - name: Singularity.T7PairCriterion.mem_span_singleton_iff_phi_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Theorem 11.44.4 of the handbook: if c_(b_0) is not 0, then dg lies on the line of the form sum c_b db if and only if Phi(g) = 0.'
+    - name: Singularity.T7PairCriterion.isPBasis_image
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 1 of the handbook: the image of a p-basis of L is a p-basis of the finite separable extension E.'
+    - name: Singularity.T7PairCriterion.pSubringMap
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 1 of the handbook: the map from k L^p to k E^p.'
+    - name: Singularity.T7PairCriterion.coe_pSubringMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 1 of the handbook: the map from k L^p to k E^p is the inclusion of L in E.'
+    - name: Singularity.T7PairCriterion.exists_equiv_pMonomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 1 of the handbook: the p-monomials in B and in its image in E correspond.'
+    - name: Singularity.T7PairCriterion.linearIndependent_pMonomial_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 1 of the handbook: the p-monomials in B are linearly independent over k E^p in E.'
+    - name: Singularity.T7PairCriterion.span_pMonomial_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 1 of the handbook: the p-monomials in B span E over k E^p.'
+    - name: Singularity.T7PairCriterion.monBasisExt
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 1 of the handbook: the basis of E over k E^p given by the p-monomials in B.'
+    - name: Singularity.T7PairCriterion.monBasisExt_apply
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 1 of the handbook: the basis vectors of monBasisExt are the images of the p-monomials.'
+    - name: Singularity.T7PairCriterion.monBasisExt_repr
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 1 of the handbook: the coordinates of an element of L in the basis of E over k E^p are the images of its coordinates in the basis of L over k L^p.'
+    - name: Singularity.T7PairCriterion.linearIndependent_D_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4 of the handbook: the forms db for b in B are linearly independent over E.'
+    - name: Singularity.T7PairCriterion.span_D_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4 of the handbook: the forms db for b in B span the Kaehler differentials of E over k.'
+    - name: Singularity.T7PairCriterion.dBasisExt
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4 of the handbook: the basis (db) of the Kaehler differentials of E over k.'
+    - name: Singularity.T7PairCriterion.dBasisExt_apply
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4 of the handbook: the basis vectors of dBasisExt are the forms db.'
+    - name: Singularity.T7PairCriterion.dBasisExt_repr
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4 of the handbook: the coordinates of dx in E, for x in L, are the images of the coordinates of dx in L.'
+    - name: Singularity.T7PairCriterion.D_algebraMap_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4 of the handbook: for x in L, dx = 0 in E if and only if dx = 0 in L.'
+    - name: Singularity.T7PairCriterion.algebraMap_mem_pSubring_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 1, and Exercise 1 of Section 11.44 of the handbook: an element of L lies in k E^p if and only if it lies in k L^p.'
+    - name: Singularity.T7PairCriterion.omegaImage
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 2 of the handbook: the space Omega_L, the L-span of the forms dx with x in L.'
+    - name: Singularity.T7PairCriterion.mem_omegaImage_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 2 of the handbook: a form lies in Omega_L if and only if its coordinates in the basis (db) lie in L.'
+    - name: Singularity.T7PairCriterion.phi_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Theorem 11.44.4 of the handbook: the map Phi of E on an element of L is the image of the map Phi of L.'
+    - name: Singularity.T7PairCriterion.exists_phi_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Theorem 11.44.4, (c) implies (b), of the handbook: if Phi(a) = 0 in E for some a not in k E^p, then Phi(h) = 0 for some h in L not in k L^p.'
+    - name: Singularity.T7PairCriterion.D_algebraMap_mem_span_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 3 of the handbook: for x and g in L with dg not 0, dx lies in E dg if and only if dx lies in L dg.'
+    - name: Singularity.T7PairCriterion.exists_mem_omegaImage_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 2, (b) implies (c) of the handbook: if g in L lies in k E^p(a) and not in k E^p, then dg is a nonzero form in E da and in Omega_L.'
+    - name: Singularity.T7PairCriterion.exists_mem_adjoin_of_mem_omegaImage
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 2, (c) implies (b) of the handbook: if E da and Omega_L have a nonzero common form, then some g in L lies in k E^p(a) and not in k E^p.'
+    - name: Singularity.T7PairCriterion.pair_criterion
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 2, (b) if and only if (c) of the handbook: for a not in k E^p, some g in L lies in k E^p(a) and not in k E^p if and only if E da and Omega_L have a nonzero common form.'
+    - name: Singularity.T7PairCriterion.exists_pair_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 2, (a) if and only if (b) of the handbook: if L is the field of fractions of a domain A, then the element g can be taken in A, with f = g_1 g_2^(p-1).'
+    - name: Singularity.T7PairCriterion.adjoin_algebraMap_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 3 of the handbook: if g in L lies in k E^p(a) and not in k E^p, then k E^p(g) = k E^p(a).'
+    - name: Singularity.T7PairCriterion.algebraMap_mem_adjoin_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 3 of the handbook: K'' = k E^p(a) meet L is the field k L^p(g).'
+    - name: Singularity.T7PairCriterion.finrank_adjoin_eq_and_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 3 of the handbook: [K'' : k L^p] = p, and k E^p(a) is generated by K'' over k E^p.'
+    - name: Singularity.T7PairCriterion.pair_of_surjective
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.44.7 of the handbook, the field part: if L = E, then the conditions of the pair criterion hold for each a not in k E^p.'
+    - name: Singularity.T7PairCriterion.mem_pSubring_iff_exists_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.44 of the handbook: over a perfect field k, the field k K^p is K^p.'
+    - name: Singularity.T7PairCriterion.mem_adjoin_iff_memPthAdjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Sections 11.29 and 11.44 of the handbook: over a perfect field k, the field k K^p(a) is the field K^p(a) of MemPthAdjoin.'
+    - name: Singularity.T7PairCriterion.pair_criterion_perfect
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.4, part 2, (b) if and only if (c) of the handbook, over a perfect field k and in the notation of MemPthAdjoin.'
+    - name: Singularity.T7PairCriterion.fg_of_index_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.2, part 3 of the handbook, the group part: a torsion free abelian group with a finitely generated subgroup of finite index is finitely generated.'
+    - name: Singularity.T7PairCriterion.free_of_index_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.44.2, part 3 of the handbook, the group part: a torsion free abelian group with a subgroup isomorphic to Z^m of finite index is free of rank m.'
+    - name: Singularity.T7PairCriterion.index_eq_zero_of_not_fg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.44.3, part 1, and Exercise 4 of Section 11.44 of the handbook, the group part: if Gamma is torsion free and not finitely generated, then each finitely generated subgroup has infinite index.'
+    - name: Singularity.T7PairCriterion.index_range_eq_zero_of_not_fg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.44.3, part 1 of the handbook, the group part: if Gamma is torsion free and not finitely generated, then the image of w from Z^m has infinite index.'
+    - name: Singularity.T7PairCriterion.exampleExp
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.44.9 of the handbook: the exponents n_j = (a_j, b_j) with a_j + b_j sqrt 2 = (sqrt 2 - 1)^(j+1).'
+    - name: Singularity.T7PairCriterion.exampleExp_sqrt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.44.9 of the handbook: a_j + b_j sqrt 2 = (sqrt 2 - 1)^(j+1).'
+    - name: Singularity.T7PairCriterion.exampleExp_signs
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.44 of the handbook: the signs of a_j and b_j alternate, and |b_j| is at most |a_j| < 2 |b_j|.'
+    - name: Singularity.T7PairCriterion.exampleExp_mul_neg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.44 of the handbook: each n_j has one positive and one negative coordinate.'
+    - name: Singularity.T7PairCriterion.exampleExp_not_nonneg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.44 of the handbook: no n_j lies in N^2.'
+    - name: Singularity.T7PairCriterion.tsum_exampleExp
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.44 of the handbook: the bound of Example 11.44.9 is the sum of (sqrt 2 - 1)^(j+1), which is 1 / sqrt 2.'
     - name: Singularity.T8Nagata.div_mem_centerLocalRing
       kind: theorem
       status: proved
