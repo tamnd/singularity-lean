@@ -34383,8 +34383,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.62 of the handbook. The statement (N2-disc): M(F) holds on (O1-bi, disc). This is a named statement, not an axiom.'
     - name: Singularity.T5HenselDescent.ClassONTwoCont
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.62 of the handbook. The statement (N2-cont): M(F) holds on (O1-bi, cont). This is a named statement, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.62 of the handbook. The statement (N2-cont): M(F) holds on (O1-bi, cont). This is a named statement, not an axiom. Proved as T5TauOnePDegree.classONTwoCont_holds (issue #678).'
     - name: Singularity.T5HenselDescent.classONTwo_iff
       kind: theorem
       status: proved
@@ -35415,28 +35415,28 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). A CT field (Volume 9, Definition 9.73.1, part 1, of the handbook). A field of the data of T5-R with τ(F) = 1, full p-degree and data that are not bi-closed. Full p-degree is the statement that ∂₁ and ∂₂ are both continuous (Lemma 9.11.11, part 2).'
     - name: Singularity.T5ContinuousBiClosed.ContinuousTemkin
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). (CT) (Volume 9, Definition 9.73.1, part 2, of the handbook). No CT field exists: each field of the data of T5-R with τ = 1 and full p-degree has bi-closed data. This is a definition of a proposition, not an axiom. It is open. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). (CT) (Volume 9, Definition 9.73.1, part 2, of the handbook). No CT field exists: each field of the data of T5-R with τ = 1 and full p-degree has bi-closed data. This is a definition of a proposition, not an axiom. This is a definition of a proposition, not an axiom. Proved as T5TauOnePDegree.continuousTemkin_holds (issue #678).'
     - name: Singularity.T5ContinuousBiClosed.ContinuousTemkinHenselian
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). (CT_h) (Volume 9, Definition 9.73.1, part 3, of the handbook). For each field of (O) with τ(F) = 1 and full p-degree, each henselian presentation of N₂ = h(ι F) is bi-closed. This is a definition of a proposition, not an axiom. It is open. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). (CT_h) (Volume 9, Definition 9.73.1, part 3, of the handbook). For each field of (O) with τ(F) = 1 and full p-degree, each henselian presentation of N₂ = h(ι F) is bi-closed. This is a definition of a proposition, not an axiom. This is a definition of a proposition, not an axiom. Proved as T5TauOnePDegree.continuousTemkinHenselian_holds (issue #678).'
     - name: Singularity.T5ContinuousBiClosed.ContinuousTemkinBiClosed
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). (CT_{bi}) (Volume 9, Definition 9.73.1, part 4, of the handbook). No field of (O1-bi, cont) has a henselian presentation that is not bi-closed. This is a definition of a proposition, not an axiom. It is open. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). (CT_{bi}) (Volume 9, Definition 9.73.1, part 4, of the handbook). No field of (O1-bi, cont) has a henselian presentation that is not bi-closed. This is a definition of a proposition, not an axiom. This is a definition of a proposition, not an axiom. Proved as T5TauOnePDegree.continuousTemkinBiClosed_holds (issue #678).'
     - name: Singularity.T5ContinuousBiClosed.FullPDegreeTauOneEmpty
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). The third part of Question 9.11.21, with a negative answer (Volume 9, Remark 9.73.3, item 2, of the handbook). No field of the data of T5-R has τ = 1 and full p-degree. This is a definition of a proposition, not an axiom. It is open. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). The third part of Question 9.11.21, with a negative answer (Volume 9, Remark 9.73.3, item 2, of the handbook). No field of the data of T5-R has τ = 1 and full p-degree. This is a definition of a proposition, not an axiom. This is a definition of a proposition, not an axiom. Proved as T5TauOnePDegree.fullPDegreeTauOneEmpty_holds (issue #678).'
     - name: Singularity.T5ContinuousBiClosed.ClassOTauOneFullEmpty
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). (O) has no field with τ = 1 and full p-degree (Volume 9, Theorem 9.73.11, part 5, of the handbook). This is a definition of a proposition, not an axiom. It is open. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). (O) has no field with τ = 1 and full p-degree (Volume 9, Theorem 9.73.11, part 5, of the handbook). This is a definition of a proposition, not an axiom. This is a definition of a proposition, not an axiom. Proved as T5TauOnePDegree.classOTauOneFullEmpty_holds (issue #678).'
     - name: Singularity.T5ContinuousBiClosed.ClassOOneBiContEmpty
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). The class (O1-bi, cont) is empty (Volume 9, Theorem 9.73.11, parts 3 and 4, of the handbook). This is a definition of a proposition, not an axiom. It is open. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). The class (O1-bi, cont) is empty (Volume 9, Theorem 9.73.11, parts 3 and 4, of the handbook). This is a definition of a proposition, not an axiom. This is a definition of a proposition, not an axiom. Proved as T5TauOnePDegree.classOOneBiContEmpty_holds (issue #678).'
     - name: Singularity.T5ContinuousBiClosed.AlgebraicTypeTerminationClassOOneBiCont
       kind: statement
       status: open
@@ -35485,6 +35485,90 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 6 (without the claims under FIN). Under (TERM)_{(O),τ=1}, (CT_h) holds if and only if (O) has no field with τ = 1 and full p-degree.'
+    - name: Singularity.T5TauOnePDegree.pow_mem_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. Let k(S) = F, and let a subfield E contain k and the p-th powers of the elements of S. Then E contains F^p.'
+    - name: Singularity.T5TauOnePDegree.valuation_algebraMap_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. The elements of k other than 0 have the value 1.'
+    - name: Singularity.T5TauOnePDegree.exists_valuation_eq_laurentMonomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. Let the values of x be independent. Then each element c ≠ 0 of k(x) has the value of a Laurent monomial in x.'
+    - name: Singularity.T5TauOnePDegree.laurentMonomial_nsmul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. The Laurent monomial of n • a is the n-th power of the Laurent monomial of a.'
+    - name: Singularity.T5TauOnePDegree.dvd_of_valuation_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. The values of x are independent modulo p in the value group of F. Let F be a field of the data of T5-R. If the value of a Laurent monomial x^c is the p-th power of a value, then p divides each c i.'
+    - name: Singularity.T5TauOnePDegree.valuation_coeRingHom
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. The completion keeps the values.'
+    - name: Singularity.T5TauOnePDegree.pow_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. Let F^p ⊆ E. Then the closure of E in the completion of F contains the p-th powers of the completion.'
+    - name: Singularity.T5TauOnePDegree.coe_not_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. Let t have a finite distance from E. Then t is not in the closure of E in the completion of F.'
+    - name: Singularity.T5TauOnePDegree.isIndependentModP_completion
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. The values of x are independent modulo p in the value group of the completion of F (Lemma 7.2.3 of the handbook).'
+    - name: Singularity.T5TauOnePDegree.mem_closure_of_mem_pSubring
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. Let F^p ⊆ E. Then the closure of E in the completion of F contains the subring generated by the p-th powers of the completion.'
+    - name: Singularity.T5TauOnePDegree.mem_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. Let a subfield D of the completion contain the p-th powers of the completion and a set S. Then D contains the field that they generate.'
+    - name: Singularity.T5TauOnePDegree.pow_le_pDegree_completion
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. The lower bound p^(m+2) ≤ [F̂ : F̂^p]. Let the values of x be independent modulo p, let E₁ and E₂ contain F^p and x, let t₂ ∈ E₁, and let tᵢ have a finite distance from Eᵢ. If [F̂ : F̂^p] is finite, then it is at least p^(m+2).'
+    - name: Singularity.T5TauOnePDegree.pDegree_completion_le_of_isInClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. The upper bound [F̂ : F̂^p] ≤ p^(m+1) for F ⊆ cl(k(x, t)) (Corollary 7.2.13, from Theorem 7.2.12, of the handbook).'
+    - name: Singularity.T5TauOnePDegree.fullPDegreeTauOneEmpty_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. The statement FullPDegreeTauOneEmpty holds (Remark 9.73.3, item 2, of the handbook). The upper bound and the lower bound contradict each other. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TauOnePDegree.continuousTemkin_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. The statement (CT) holds (Theorem 9.73.11, part 3, of the handbook).'
+    - name: Singularity.T5TauOnePDegree.classOOneBiContEmpty_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. The class (O1-bi, cont) is empty (Theorem 9.73.11, part 3, of the handbook).'
+    - name: Singularity.T5TauOnePDegree.classOTauOneFullEmpty_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. (O) has no field with τ = 1 and full p-degree (Theorem 9.73.11, part 5, of the handbook).'
+    - name: Singularity.T5TauOnePDegree.continuousTemkinHenselian_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. The statement (CT_h) holds (Definition 9.73.1, part 3, of the handbook). It has no instance, because (O) has no field with τ = 1 and full p-degree.'
+    - name: Singularity.T5TauOnePDegree.continuousTemkinBiClosed_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. The statement (CT_{bi}) holds (Definition 9.73.1, part 4, of the handbook).'
+    - name: Singularity.T5TauOnePDegree.classONTwoCont_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. The statement (N2-cont) holds, because (O1-bi, cont) is empty (Section 9.62 of the handbook).'
+    - name: Singularity.T5TauOnePDegree.classONTwo_iff_classONTwoDisc
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the statement that no field with τ = 1 has full p-degree. (N2) is equivalent to (N2-disc), because (N2-cont) holds (Theorem 9.62.12, part 1, of the handbook).'
     - name: Singularity.T5DensePurelyInseparable.pDegree_completion_le
       kind: theorem
       status: proved

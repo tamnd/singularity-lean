@@ -825,6 +825,7 @@ import Singularity.Valuation.T5KindsTwoToFour
 import Singularity.Valuation.T5TauAlgebraic
 import Singularity.Valuation.T5ContinuousBiClosed
 import Singularity.Valuation.T5GoodPairPDegree
+import Singularity.Valuation.T5TauOnePDegree
 import Singularity.Valuation.T5DensePurelyInseparable
 import Singularity.Valuation.T5FrobeniusLadder
 import Singularity.Valuation.T5ExchangeForms

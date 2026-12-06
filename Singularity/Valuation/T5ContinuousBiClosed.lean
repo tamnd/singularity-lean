@@ -39,7 +39,7 @@ Each of these statements is a definition of a proposition, not an axiom.
 * The implication from (CT) to (CT`_h`) (Theorem 9.73.11, part 1) uses Lemma 9.73.5, part 5: for a henselian presentation `(a, b)`, the field `K₀(a, b)` has full `p`-degree. This needs the `p`-degree of the completion, which is not in Lean in this form.
 * The equivalence of (CT`_h`) with (N1') and (CT`_{bi}`) (Theorem 9.73.11, part 1) uses Corollary 9.73.7, which is not in Lean.
 * The claims under FIN in parts 5 and 6 are relative to [KT18, Lemma 2.4] and use Corollary 9.15.18, which is not in Lean. The last claims of part 7 are remarks on the routes to M.
-* The statements (CT), (CT`_h`) and (CT`_{bi}`) are open.
+* The statements (CT), (CT`_h`) and (CT`_{bi}`) are not proved in this file. `Singularity.T5TauOnePDegree` proves them from `FullPDegreeTauOneEmpty`, which it also proves.
 
 ## References
 
@@ -78,7 +78,7 @@ end Words
 
 section Statements
 
-/-- **(CT)** (Volume 9, Definition 9.73.1, part 2, of the handbook). No CT field exists: each field of the data of T5-R with `τ = 1` and full `p`-degree has bi-closed data. This is a definition of a proposition, not an axiom. It is open. -/
+/-- **(CT)** (Volume 9, Definition 9.73.1, part 2, of the handbook). No CT field exists: each field of the data of T5-R with `τ = 1` and full `p`-degree has bi-closed data. This is a definition of a proposition, not an axiom. It is proved as `Singularity.T5TauOnePDegree.continuousTemkin_holds`. -/
 def ContinuousTemkin (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
@@ -86,7 +86,7 @@ def ContinuousTemkin (p : ℕ) : Prop :=
     W.comap (algebraMap F Ω) = V → (∀ a : k, algebraMap k F a ∈ V) → ringKrullDim V = 1 →
       ∀ (m : ℕ) (x : Fin m → F) (t₁ t₂ : F), ¬ IsCTField k p V W x t₁ t₂
 
-/-- **(CT`_h`)** (Volume 9, Definition 9.73.1, part 3, of the handbook). For each field of (O) with `τ(F) = 1` and full `p`-degree, each henselian presentation of `N₂ = h(ι F)` is bi-closed. This is a definition of a proposition, not an axiom. It is open. -/
+/-- **(CT`_h`)** (Volume 9, Definition 9.73.1, part 3, of the handbook). For each field of (O) with `τ(F) = 1` and full `p`-degree, each henselian presentation of `N₂ = h(ι F)` is bi-closed. This is a definition of a proposition, not an axiom. It is proved as `Singularity.T5TauOnePDegree.continuousTemkinHenselian_holds`. -/
 def ContinuousTemkinHenselian (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
@@ -96,7 +96,7 @@ def ContinuousTemkinHenselian (p : ℕ) : Prop :=
         ¬ IsDiscontinuous k p V x t₁ t₂ → ∀ a b : Ω, IsHenselianPresentation k W x a b →
           IsBiClosedPresentation k W x a b
 
-/-- **(CT`_{bi}`)** (Volume 9, Definition 9.73.1, part 4, of the handbook). No field of (O1-bi, cont) has a henselian presentation that is not bi-closed. This is a definition of a proposition, not an axiom. It is open. -/
+/-- **(CT`_{bi}`)** (Volume 9, Definition 9.73.1, part 4, of the handbook). No field of (O1-bi, cont) has a henselian presentation that is not bi-closed. This is a definition of a proposition, not an axiom. It is proved as `Singularity.T5TauOnePDegree.continuousTemkinBiClosed_holds`. -/
 def ContinuousTemkinBiClosed (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
@@ -105,7 +105,7 @@ def ContinuousTemkinBiClosed (p : ℕ) : Prop :=
       ∀ (m : ℕ) (x : Fin m → F) (t₁ t₂ : F), IsClassOOneBiCont k p V W x t₁ t₂ →
         ∀ a b : Ω, IsHenselianPresentation k W x a b → IsBiClosedPresentation k W x a b
 
-/-- **The third part of Question 9.11.21, with a negative answer** (Volume 9, Remark 9.73.3, item 2, of the handbook). No field of the data of T5-R has `τ = 1` and full `p`-degree. This is a definition of a proposition, not an axiom. It is open. -/
+/-- **The third part of Question 9.11.21, with a negative answer** (Volume 9, Remark 9.73.3, item 2, of the handbook). No field of the data of T5-R has `τ = 1` and full `p`-degree. This is a definition of a proposition, not an axiom. It is proved as `Singularity.T5TauOnePDegree.fullPDegreeTauOneEmpty_holds`. -/
 def FullPDegreeTauOneEmpty (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
@@ -114,7 +114,7 @@ def FullPDegreeTauOneEmpty (p : ℕ) : Prop :=
       ∀ (m : ℕ) (x : Fin m → F) (t₁ t₂ : F), IsRationalSecondLevel k V x t₁ t₂ →
         HasTauOne k W x t₁ t₂ → IsDiscontinuous k p V x t₁ t₂
 
-/-- **(O) has no field with `τ = 1` and full `p`-degree** (Volume 9, Theorem 9.73.11, part 5, of the handbook). This is a definition of a proposition, not an axiom. It is open. -/
+/-- **(O) has no field with `τ = 1` and full `p`-degree** (Volume 9, Theorem 9.73.11, part 5, of the handbook). This is a definition of a proposition, not an axiom. It is proved as `Singularity.T5TauOnePDegree.classOTauOneFullEmpty_holds`. -/
 def ClassOTauOneFullEmpty (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
@@ -123,7 +123,7 @@ def ClassOTauOneFullEmpty (p : ℕ) : Prop :=
       ∀ (m : ℕ) (x : Fin m → F) (t₁ t₂ : F), IsClassO k V W x t₁ t₂ → HasTauOne k W x t₁ t₂ →
         IsDiscontinuous k p V x t₁ t₂
 
-/-- **The class (O1-bi, cont) is empty** (Volume 9, Theorem 9.73.11, parts 3 and 4, of the handbook). This is a definition of a proposition, not an axiom. It is open. -/
+/-- **The class (O1-bi, cont) is empty** (Volume 9, Theorem 9.73.11, parts 3 and 4, of the handbook). This is a definition of a proposition, not an axiom. It is proved as `Singularity.T5TauOnePDegree.classOOneBiContEmpty_holds`. -/
 def ClassOOneBiContEmpty (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
