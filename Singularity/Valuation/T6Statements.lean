@@ -150,7 +150,7 @@ def LocalUniformizationDefectOneNotFinitelyGenerated (p r : ℕ) : Prop :=
 
 /-- **The kernel K3** (Volume 9, Conjecture 2.7.12 of the handbook): the cell `(r, s)` over an algebraically closed field `k` of characteristic `p`, for the valuations that are not in the complete case (`Singularity.IsCompleteCase`).
 
-Status: open for `r ≤ 2`, `r + s = 4` and `p` prime. It is a definition of a proposition, not an axiom. The complete part of the cell is cited from [KK09, Theorem 1.5], and the two parts give the cell (`Singularity.localUniformizationCellAlgClosed_of_completeCase`). -/
+Status: for a prime `p`, open for each cell with `1 ≤ r`, `2 ≤ s` and `r + s ≥ 4`. For `m = r + s ≥ 4` these cells are the kernel `K3_m(p)`, and for `m = 4` they are the cells `(2, 2)` and `(1, 3)`. The cells with `s ≤ 1` hold, because the whole cell holds over the algebraically closed fields (`Singularity.T0OpenInDim.localUniformizationCellAlgClosed_of_le_one`). It is a definition of a proposition, not an axiom. The complete part of the cell is cited from [KK09, Theorem 1.5], and the two parts give the cell (`Singularity.localUniformizationCellAlgClosed_of_completeCase`). -/
 def LocalUniformizationNotCompleteCell (p r s : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = (r + s : ℕ) →

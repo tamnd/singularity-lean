@@ -73,7 +73,7 @@ structure T0KernelsInDim (p n : ℕ) : Prop where
   two : LocalUniformizationInDim.{u} p 2
   /-- Cited. The theorem of Cossart and Piltant in transcendence degree 3 at `p` [CP08, CP09, CP19]. `Singularity.localUniformization_three` gives it for each prime `p`. It is not proved in Lean. -/
   three : LocalUniformizationInDim.{u} p 3
-  /-- Cited until Target T6 (milestone #687) proves it. The reduction to rank 1 of Novacoski and Spivakovsky [NS14] in each transcendence degree `m` with `4 ≤ m ≤ n` (`Singularity.RankOneReductionInDim`). -/
+  /-- Proved in Lean. The reduction to rank 1 of Novacoski and Spivakovsky [NS14] in each transcendence degree `m` with `4 ≤ m ≤ n` (`Singularity.RankOneReductionInDim`). Target T6 (milestone #687) proves it for each `p` and each `m` (`Singularity.T6RankReduction.rankOneReductionInDim_holds`). This file does not import that theorem, so the field stays in the structure. `Singularity.T0OpenInDim.T0OpenKernelsInDim` has no such field. -/
   rankOne : ∀ m, 4 ≤ m → m ≤ n → RankOneReductionInDim.{u} p m
   /-- Open kernels. Local uniformization in each cell `(r, s)` with `r + s = m`, `1 ≤ r` and `4 ≤ m ≤ n` (`Singularity.LocalUniformizationCell`). For `m = 4` these are the fields `cell40`, `cell31`, `cell22` and `cell13` of `T0KernelsFour`. For `m ≥ 5` they are the new kernels of dimension `m`. -/
   cell : ∀ m, 4 ≤ m → m ≤ n → ∀ r s : ℕ, r + s = m → 1 ≤ r → LocalUniformizationCell.{u} p r s
@@ -88,7 +88,7 @@ structure T0KernelsFour : Prop where
   twoDim : LocalUniformizationTrdegTwo.{u}
   /-- Cited. The theorem of Cossart and Piltant in transcendence degree 3 [CP08, CP09, CP19] (`Singularity.localUniformization_three`, node SG0000001F). It is not proved in Lean. -/
   threeDim : localUniformization_three.{u}
-  /-- Cited until Target T6 (milestone #687) proves it. The reduction to rank 1 of Novacoski and Spivakovsky [NS14] in transcendence degree 4, for each prime `p` (`Singularity.RankOneReductionInDim`). The exact hypotheses of [NS14] are not checked against this form. -/
+  /-- Proved in Lean. The reduction to rank 1 of Novacoski and Spivakovsky [NS14] in transcendence degree 4, for each prime `p` (`Singularity.RankOneReductionInDim`). Target T6 (milestone #687) proves it (`Singularity.T6RankReduction.rankOneReductionInDim_holds`). This file does not import that theorem, so the field stays in the structure. The exact hypotheses of [NS14] are not checked against this form. -/
   rankOne : ∀ p : ℕ, p.Prime → RankOneReductionInDim.{u} p 4
   /-- Cited in part, with the rest in kernel G. The Abhyankar cell `(4, 0)` for each prime `p` (`Singularity.LocalUniformizationAbhyankarCell`). Knaf and Kuhlmann [KK05] prove it when the residue field is separable over `k`, for example over a perfect field. The cell asks for each field `k` of characteristic `p`, and the change of the ground field is kernel G (Target T6, milestone #687, item C3). -/
   cell40 : ∀ p : ℕ, p.Prime → LocalUniformizationAbhyankarCell.{u} p 4
