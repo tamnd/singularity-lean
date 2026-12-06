@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Commit `lake-manifest.json` (G1.4-1, issue #1229, risk R1). It pins Mathlib to commit `56a0058` of tag `v4.35.0` and each of its dependencies to one commit, so a clean clone builds the same packages. The build workflow fails if Lake changes the manifest.
 - Add `Singularity/Valuation/T5TwoAgainstOne.lean` for Target T5 (milestone S13, issue #678). It proves Theorem 9.8.4 of the handbook (`TwoAgainstOne`, a case of Temkin's Theorem 3.2.1) as `Singularity.T5TwoAgainstOne.twoAgainstOne_holds`. `twoAgainstOne_core` proves the statement for any set of generators, with no hypothesis on the valuation. `isGaussValue_of_monic` gives the Gauss value of a monic polynomial from its roots, and `not_hasFiniteAlgebraicDistance_of_perturbation` proves the needed direction of Lemma 9.8.3, part 3. The module also gives the forms with no hypothesis of `hasTauOne_of_isInClosure`, `hasFiniteAlgebraicDistance_of_not_hasTauOne`, `not_exists_termination_of_isClassOTwo`, `classOTwoEmpty_of_algebraicTypeTerminationTauTwo`, and of Corollary D of the referee report (`not_exists_isHenselianGoodPair_of_isClassO`, `classOTauOneEmpty_of_algebraicTypeTerminationClassOTauOne` and `algebraicTypeTerminationClassOTauOne_iff_classOTauOneEmpty`).
 
 ## 0.10.30 - 2026-12-06

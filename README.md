@@ -994,6 +994,8 @@ The statements use "regular" and not "smooth over $k$". Over an imperfect field 
 
 The package uses Lean `v4.35.0` and Mathlib `v4.35.0`. This is the pin of resolutionorg/hironaka, the base of the project in characteristic 0.
 
+The file `lake-manifest.json` is in the repository. It pins Mathlib to commit `56a0058` (tag `v4.35.0`) and pins each dependency of Mathlib to one commit. Lake reads it, so a clean clone builds with the same packages as a release.
+
 ```sh
 lake exe cache get
 lake build

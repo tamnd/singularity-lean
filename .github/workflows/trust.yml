@@ -276,7 +276,7 @@ jobs:
           sudo apt-get install -y -q bubblewrap
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all true
-      # The Mathlib cache writes lake-manifest.json, which the comparator needs. The comparator then builds Challenge and Singularity again in its sandbox.
+      # The comparator needs lake-manifest.json, which is in the repository. This step gets the Mathlib cache for the pins of that manifest. The comparator then builds Challenge and Singularity again in its sandbox.
       - name: get the Mathlib cache
         run: lake exe cache get
       - name: compare

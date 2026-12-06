@@ -47,6 +47,9 @@ jobs:
       - name: build
         # nice keeps some CPU time free for the runner process, so that it can keep contact with the server during the build.
         run: nice -n 10 lake build
+      - name: check the manifest
+        # lake-manifest.json is in the repository and pins Mathlib and its dependencies. Lake reads it and must not change it. A change here means that the pins in lakefile.toml and in the manifest do not agree.
+        run: git diff --exit-code -- lake-manifest.json
       - name: write the record of the build
         env:
           COMMIT: ${{ github.sha }}
