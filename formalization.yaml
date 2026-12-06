@@ -43778,6 +43778,201 @@ status:
       target: G5.2
       status: open
       note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Note 43, Lemma 1.1 (the single chain step) in the model setting: for a saturated p-closed D_R with nilpotent linear part, z_1, z_2 part of a regular system of parameters with L(z_1) = z_2, L(z_2) = 0 and V(z_1, z_2) invariant, the blowup along the valuation is smooth unless nu(z_2) > nu(z_1), and then D_R'' extends D_R and the exceptional divisor is invariant. Proved on paper [P] (referee report 43a) from note 30, Theorem B (B2), not in Lean. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G5DegreeP.exists_eq_axis_decomp
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). If the coefficients of g on the z_1 axis below n are zero, then g = z_1^n r + z_2 b_2 + z_3 b_3 + z_4 b_4. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.InAxisIdeal
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Definition: g is in the ideal (z_1^(n+1), z_2, z_3, z_4), with explicit cofactors.'
+    - name: Singularity.General.G5DegreeP.InAxisIdeal.add
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). The ideal (z_1^(n+1), z_2, z_3, z_4) is closed under addition. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.inAxisIdeal_sub_leading
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). If the coefficients of g on the z_1 axis below n are zero, then g minus its axis term of degree n is in (z_1^(n+1), z_2, z_3, z_4). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.inAxisIdeal_X_mul_pderiv_sub
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Under the same hypothesis, z_1 dg/dz_1 - n g is in (z_1^(n+1), z_2, z_3, z_4). This is the source of the factor K + 1 in note 48, Lemma 2.1 (c). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.IsFlagAdapted
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Definition: the field with D(z_i) = F_i is flag adapted of type (4) with the coefficients a_ij (note 48, Section 1.3; note 37, Definition 2.1): D(z_i) = sum over j at least i of a_ij z_j, a_(i,i+1)(0) nonzero and a_ii(0) = 0.'
+    - name: Singularity.General.G5DegreeP.restrictAxis
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Definition: the restriction f(u_1, 0, 0, 0) of a power series in 4 variables to the z_1 axis.'
+    - name: Singularity.General.G5DegreeP.flagPsi
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Definition: psi_i(u_1) = a_ii(u_1, 0, 0, 0) (note 48, Section 1.3).'
+    - name: Singularity.General.G5DegreeP.flagOrder
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Definition: the flag order K = min_i ord psi_i, in the extended natural numbers (note 48, Section 1.3).'
+    - name: Singularity.General.G5DegreeP.flagCoeff
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Definition: the flag coefficient c_i, the coefficient of u_1^K in psi_i (note 48, Section 1.3).'
+    - name: Singularity.General.G5DegreeP.traceLeading
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Definition: the leading coefficient (K + 1) c_1 + c_2 + c_3 + c_4 of note 48, Lemma 2.1 (c).'
+    - name: Singularity.General.G5DegreeP.jacobianTrace
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Definition: the trace of the Jacobian matrix of the field, the sum of dD(z_i)/dz_i.'
+    - name: Singularity.General.G5DegreeP.flagOrder_le
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). K is at most ord psi_i for each i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.coeff_flagPsi
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). The coefficients of psi_i are the coefficients of a_ii on the z_1 axis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.one_le_flagOrder
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). For a flag adapted field, K is at least 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.jacobianTrace_eq
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). For a flag adapted field, the trace of the Jacobian matrix is the sum of a_ii + z_i da_ii/dz_i plus the terms z_j da_ij/dz_i for j > i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.constantCoeff_algHom
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). A k-algebra map from k[[z_1, ..., z_4]] to k[[s]] sends the constant coefficient to the constant coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.order_map_X_chain
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Note 48, Lemma 2.1 (a), the chain: if the curve C is in Sing D, then ord z_(i+1) is at least ord z_i + 1 on C for i = 1, 2, 3. It needs neither saturation nor p-closedness. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.flagOrder_add_one_le_order_map_X_one
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Note 48, Lemma 2.1 (a): if C is in Sing D, then ord z_2 is at least K + 1 on C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.order_map_X_zero_eq_one
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Note 48, Lemma 2.1 (a): if C is in Sing D and smooth (the map to k[[s]] is surjective), then z_1 has order 1 on C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.X_pow_dvd_map_jacobianTrace_sub
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Note 48, Lemma 2.1 (c): if C is in Sing D and K is finite, then the trace of the linear part on C is ((K + 1) c_1 + c_2 + c_3 + c_4) z_1^K modulo s^(K+1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.map_jacobianTrace_eq_zero_of_flagOrder_eq_top
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Note 48, Lemma 2.1 (c) for K infinite: the trace of the linear part is zero on C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.coeff_map_jacobianTrace
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Note 48, Lemma 2.1 (c): the coefficient of s^K of the trace on C is ((K + 1) c_1 + c_2 + c_3 + c_4) times the K-th power of the coefficient of s in z_1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.flagOrder_le_order_map_jacobianTrace
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Note 48, Corollary 2.3, first part: K is at most the order of the trace of the linear part on C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.IsExceptionalPattern
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Definition: the exceptional patterns (i), (ii), (iii) of note 37, Theorem 4.2 (b), for K mod p and c = (c_1, ..., c_4). The congruences of (ii) and (iii) are multiplied by 2 and 3, which gives the same condition for p at least 5.'
+    - name: Singularity.General.G5DegreeP.sum_eq_zero_of_isExceptionalPattern
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Note 48, Lemma 2.2: in each exceptional pattern, (K + 1) c_1 + c_2 + c_3 + c_4 = 0. No hypothesis on the field is necessary. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.traceLeading_eq_zero_of_isExceptionalPattern
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Note 48, Lemma 2.2 for a flag: if (K, c) is exceptional, then the leading coefficient of the trace is zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.not_isExceptionalPattern_of_flagOrder_eq
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Note 48, Corollary 2.3, second part: if C is in Sing D and K is equal to the finite order of the trace on C, then (K, c) is none of the exceptional patterns. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.not_isExceptionalPattern_one
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). If 2 and 3 are nonzero in k, then K = 1 is not exceptional. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.classB_w
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Definition: w = u_1 + u_2 - u_3 in the flag parameters of the class (2, 1, 4, 0, 2) over F_5 (note 48, Section 3).'
+    - name: Singularity.General.G5DegreeP.classB_a
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Definition: the flag coefficients a_ij of the worked example of the class (2, 1, 4, 0, 2) over F_5 (note 48, Section 3).'
+    - name: Singularity.General.G5DegreeP.classB_F
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Definition: the components D(u_i) of the worked example of the class (2, 1, 4, 0, 2) over F_5 (note 48, Section 3).'
+    - name: Singularity.General.G5DegreeP.classB_isFlagAdapted
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). The worked example of the class (2, 1, 4, 0, 2) over F_5 is flag adapted of type (4). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.classB_flagOrder
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). The worked example of the class (2, 1, 4, 0, 2) has the flag order K = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.classB_flagCoeff
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). The worked example of the class (2, 1, 4, 0, 2) has the flag coefficients c = (2, 2, 2, 0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.classB_traceLeading
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). The worked example of the class (2, 1, 4, 0, 2) has the leading trace coefficient 3 in F_5. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.classB_not_isExceptionalPattern
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). The flag of the worked example of the class (2, 1, 4, 0, 2) is not exceptional. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.classB_Y
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). Definition: the field Y of note 48, Section 3, in the coordinates (x, w, V, Q) over F_5, as a derivation of the polynomial ring.'
+    - name: Singularity.General.G5DegreeP.classB_Y_flag
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). The field Y of note 48, Section 3, in the flag parameters u = (x, V, x - w + V, Q), has the components of classB_F. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.General.G7GroundField.exists_sub_mem_pow
       kind: theorem
       target: G7.2.1
@@ -45202,6 +45397,76 @@ status:
       target: G6
       status: proved
       note: 'Target G6, note 44, fact (F5), issue #1364. For c in Q + Q sqrt 2 and p >= 2, c + sqrt 3 / p is not of the form g + m sqrt 3 with g in Q + Q sqrt 2 and m an integer. The companion a1_not_mem_ratGamma gives c + sqrt 3 / p not in Q + Q sqrt 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.BaseChangeTestCaseAllData
+      kind: statement
+      target: G6.1
+      status: open
+      note: 'Target G6.1(c''), note 50, Theorem 4.1 and Section 7.1, issue #1387. In the test case of note 44 with no condition on g_1, g_2, let J be the first block that does not cancel. The base E'' = k(u, v, t) has the distances lambda''_0 = ... = lambda''_{J-1} = a_J < lambda''_J with lambda''_J >= min(V_J, N_J), the word begins with H^(J-1) D, and (E'', w) is not a witness of D_3. This is a definition of a proposition, not an axiom. It is proved on paper (note 50, checked in 50a), not in Lean.'
+    - name: Singularity.General.G6Defect.BaseChangeTestCaseAllDataGenerators
+      kind: statement
+      target: G6.1
+      status: open
+      note: 'Target G6.1(c''), note 50, Corollary 5.1 and Section 7.2, issue #1387. The same for each generator w'' of F over E'', with the letter D at level 0 for J = 1 and a degree p^e with 2 <= e <= J for J >= 2. This is a definition of a proposition, not an axiom. It is proved on paper, not in Lean.'
+    - name: Singularity.General.G6Defect.CDoublePrimeZeroSameField
+      kind: statement
+      target: G6.1
+      status: open
+      note: 'Target G6.1(c''), the form (0) with F'' = F, note 50, Section 7.3, issue #1387. F itself has a step with the letter X or C at level 0. It gives the forms (A), (B) and (0). This is a definition of a proposition, not an axiom. It is open for each m >= 3.'
+    - name: Singularity.General.G6Defect.baseChangeTestCase_of_allData
+      kind: theorem
+      target: G6.1
+      status: proved
+      note: 'Target G6.1(c''), note 50, Section 7.1 (fix F3 of 50a), issue #1387. The case J = 1 of BaseChangeTestCaseAllData gives BaseChangeTestCase. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.baseChangeTestCaseGenerators_of_allData
+      kind: theorem
+      target: G6.1
+      status: proved
+      note: 'Target G6.1(c''), note 50, Section 7.2, issue #1387. The case J = 1 of BaseChangeTestCaseAllDataGenerators gives BaseChangeTestCaseGenerators. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.exists_lt_addVal_of_allData_excluded
+      kind: theorem
+      target: G6.1
+      status: proved
+      note: 'Target G6.1(c''), note 50, Section 5.2, issue #1387. Given BaseChangeTestCaseAllData, in the excluded case (p + 1) g_1 = p g_2 some c in E'' has v(w - c) > a_1, so the bound of note 44, Theorem 3.1(1) fails for these data. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.exists_firstOpenBlock
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 50, fact (R1) (note 44b, Lemma 1.0), issue #1387. For admissible data and p >= 2 the first block J >= 1 with p g_{J+1} != p g_1 + g_J exists. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.exists_admissibleGap_firstOpenBlock
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 50, Proposition 5.3, the part on g, issue #1387. For p >= 2 and J >= 1 some admissible sequence g has J as its first block that does not cancel. The other data are not built in Lean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.testAJ_not_mem_ratGamma
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 50, fact (R4), issue #1387. For admissible data a_J is not in Q + Q sqrt 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.testAJ_ne_gamma_add_int_mul_alpha_div
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 50, proof of Theorem 4.1(1), issue #1387. For admissible data, p >= 2 and i < J, a_J is not of the form g + m sqrt 3 / p^i with g in Q + Q sqrt 2 and m an integer, so a_J is not in G_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.testAJ_lt_min
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 50, (R3) and proof of Theorem 4.1(2), issue #1387. For admissible data, if the block J does not cancel, then a_J < min(V_J, N_J). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.testA1_lt_testAJ
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 50, Section 5.2, issue #1387. In the excluded case (p + 1) g_1 = p g_2 with J >= 2, a_1 < a_J. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.cDoublePrimeA_of_zeroSameField
+      kind: theorem
+      target: G6.1
+      status: proved
+      note: 'Target G6.1(c''), note 50, Section 7.3, issue #1387. The form (0) with F'' = F implies the form (A) (take the level j = 0); cDoublePrimeZero_of_zeroSameField gives the form (0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.cDoublePrimeA_of_not_prime
+      kind: theorem
+      target: G6.1
+      status: proved
+      note: 'Target G6.1(c''), note 50, Section 7.3, issue #1387. The form (A) holds vacuously for p not prime: for p != 0 there is no field of characteristic p, and for p = 0 no step has degree 0. cDoublePrimeB_of_not_prime and cDoublePrimeZero_of_not_prime give the forms (B) and (0). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5TheoremB.exists_algEquiv_apply_eq
       kind: theorem
       status: proved
