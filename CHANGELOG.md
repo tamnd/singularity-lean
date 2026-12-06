@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.26 - 2026-12-06
+
+This release adds modules for Targets T7 and T5. For Target T7 (case D) it adds T7MonomialVariables, the toric chart and the criterion of no ties of handbook Section 11.49, and T7RigidShape, the components of a value, the class of row zero and the contraction of supports of Section 11.47. For Target T5 it adds the etale exchange of Sections 9.10 and 9.11 and the levels, special states and residues of the exchange failure field (Sections 9.71, 9.87, 9.90 and 9.92).
+
 ### Added
 
 - Prove the components of a value, the class of row zero and the contraction of supports for case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7RigidShape.lean` (Volume 9, Section 11.47). `Singularity.T7RigidShape.existsUnique_components`, `Singularity.T7RigidShape.components_eq_of_char_two` and `Singularity.T7RigidShape.existsUnique_frob_of_dvd` are Lemma 11.47.1, parts 1 to 3, and `Singularity.T7RigidShape.exists_class_rowZero` is Lemma 11.47.2, part 2. `Singularity.T7RigidShape.taylorPoly_twist` is the literal Frobenius twist, `Singularity.T7RigidShape.mul_sum_sq` is the identity of Theorem 11.47.6, part 2, and `Singularity.T7RigidShape.degree_two_sum_sq`, `Singularity.T7RigidShape.step_five_bound`, `Singularity.T7RigidShape.step_six` and `Singularity.T7RigidShape.finite_of_contraction` are the identities in characteristic 2 and the contraction of supports of Theorem 11.47.8. The module also proves Exercises 1, 2, 3 and 6 and the exponents and values of Example 11.47.10. The relation of Lemma 11.45.3, part 2, and the facts of Steps 5 and 6 about the arc are hypotheses, and the docstrings say so.
