@@ -24,7 +24,40 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # The free rank of a value group (Target T7)
 
-Test file.
+This module is part of the work on Target T7 (issue #685), Level 7, box B7, case D. It formalizes the algebraic core of Section 11.51 of Volume 9 of the handbook, "The form F(z) under steps and a field without this form". The free rank `h(Γ)` of an abelian group `Γ` is the rank of `Hom(Γ, ℤ)` (`freeRank`), and `ρ(Γ)` is the dimension of `Γ/pΓ` over `𝔽_p` (`pRank`). In Lean `Γ/pΓ` is the tensor product `𝔽_p ⊗ Γ`. A torsion-free group of finite rational rank is a group with `Module.IsTorsionFree ℤ Γ` and `Module.rank ℤ Γ < ℵ₀`. The value groups and the valuations are not in Lean, so the results on value groups are stated for abelian groups and their subgroups.
+
+## Main results
+
+* `freeRank` and `pRank` (Definition 11.51.1).
+* `free_finite_dual`, `freeRank_le_finrank`, `le_freeRank_of_equiv` and `exists_split` (Lemma 11.51.2, part 1): for `Γ` torsion-free of finite rational rank `n`, `Hom(Γ, ℤ)` is free of rank `h(Γ) ≤ n`, `Γ = A ⊕ ℤ^h(Γ)` with `h(A) = 0`, and `s ≤ h(Γ)` when `Γ ≅ A ⊕ ℤ^s`.
+* `one_tmul_eq_zero_iff`, `linearIndependent_of_one_tmul`, `finite_and_pRank_le`, `pRank_le_finrank` and `freeRank_le_pRank` (Lemma 11.51.2, part 2): `Γ/pΓ` is finite and `h(Γ) ≤ ρ(Γ) ≤ n`.
+* `freeRank_prod`, `freeRank_prod_pi` and `pRank_prod_pi` (Lemma 11.51.2, part 3): `h(A ⊕ B) = h(A) + h(B)`, `h(A ⊕ ℤ^s) = h(A) + s` and `ρ(A ⊕ ℤ^s) = ρ(A) + s`.
+* `freeRank_eq_zero_of_divisible`, `pRank_eq_zero_of_divisible`, `pRank_eq_zero_iff`, `freeRank_eq_one_iff` and `freeRank_le_one_and_pRank_le_one` (Lemma 11.51.2, part 4): divisible groups have `h = ρ = 0`, `ρ(Γ) = 0` if and only if `Γ = pΓ`, and for rational rank `1`, `h(Γ) ≤ 1`, `ρ(Γ) ≤ 1` and `h(Γ) = 1` if and only if `Γ` is cyclic.
+* `freeRank_eq_of_injective` and `freeRank_eq_of_le` (Lemma 11.51.2, part 5): if `Γ ≤ Γ'` and `nΓ' ⊆ Γ` with `n ≠ 0`, then `h(Γ) = h(Γ')` and the rational ranks are equal.
+* `equiv_sup`, `freeRank_sup`, `pRank_prod_lt_iff` and `freeRank_prod_of_divisible` (Lemma 11.51.3, in group form): if no nonzero integer combination of `δ_1, …, δ_r` lies in `A`, then `A + ∑ ℤδ_j ≅ A ⊕ ℤ^r`, `h` and `ρ` grow by `r`, and for `A` of rational rank `1`, `ρ(A ⊕ ℤ^r) < r + 1` if and only if `A = pA`.
+* `le_freeRank_sup`, `freeRank_tower` and `not_eq_sup_of_freeRank_lt` (Theorem 11.51.4, in group form): `h(A + ∑ ℤδ_j) ≥ r`, `h` is constant along a chain `Γ_0 ≤ Γ_1 ≤ ⋯` with `p Γ_(i+1) ⊆ Γ_i`, and no member of such a chain has the form `A + ∑_{j ≤ r} ℤδ_j` when `h(Γ_0) < r`.
+* `ZInv`, `freeRank_zInv`, `pRank_zInv`, `freeRank_pi_zInv`, `freeRank_example_three` and `freeRank_example_four` (Theorem 11.51.5, parts 2 to 4, in group form): `h(ℤ[1/p]^m) = ρ(ℤ[1/p]^m) = 0`, `h(ℤ[1/p] ⊕ ℤ[1/ℓ] ⊕ ℤ) = 1` and `ρ = 2` for `p ∤ ℓ`, and `h = ρ = 1` for `ℤ[1/p]^2 ⊕ ℤ`.
+* `not_pow_of_derivation` (Theorem 11.51.6, part 1, the first claim): if a derivation `D` kills `A` and `B` and `A D y ≠ 0`, then `A y + B` is not a `p`-th power.
+* `exists_mul_eq_one_add` and `pow_eq_of_mul_eq_one_add` (Corollary 11.51.7, part 1): the exponent `s` with `s d = 1 + p n` and the identity `(y ^ d H) ^ s = y H ^ s (y ^ n) ^ p`.
+* `nilpotent_tensor` (Proposition 11.51.8, part 2): the element `ξ = θ ⊗ 1 - ∑ b_i ⊗ c_i` of `E' ⊗_F K` is nonzero with `ξ ^ p = 0`.
+* `minor_eq_zero` and `derivation_sum_pow` (Corollary 11.51.9, the linear algebra and the formula for `da`).
+* `derivation_UW`, `minor_UW`, `add_ne_zero_of_algebraicIndependent`, `div_pow_eq_of_pow` and `freeRank_example_delta` (Example 11.51.10, parts 1, 2, 3, 5 and 6): `d(UW) ∧ dV = (W + U V ^ p) dU ∧ dV`, `W + U V ^ p ≠ 0`, the identities for `θ / x_3` and `g`, and `h(Δ) = ρ(Δ) = 2` for `Δ = ℤ[1/p] ⊕ ℤ^2`.
+* `exercise_three`, `exercise_three_ker`, `exercise_three_surj`, `exercise_three_cases`, `exercise_four`, `exercise_six`, `divisible_pi` and `eq_of_divisible` (Exercises 3, 4, 6 and 7). Exercise 2 is in Lean as `freeRank_le_one_and_pRank_le_one`.
+
+No hypothesis is a claim of the handbook. The equality `Γ_{E_1} = Δ` of Example 11.51.10 is the claim of Corollary 6.10.17, and it is not used.
+
+## What is not proved
+
+* Kuhlmann's theorem (Theorem 11.51.5, part 1, and the field `E_∞` without the form `F(z)`) is not in Lean.
+* The valuations are not in Lean. So the value formula of Lemma 11.51.3, part 1, the statements on wild fields and case D, the good rings, and the field statements of Theorems 11.51.4 and 11.51.5 are in Lean only in their group form.
+* Lemma 11.51.2, part 5, is in Lean for groups. The equality `ρ(E(a^{1/p})) = ρ(E)` for fields uses Lemma 11.8.1, part 4, and it is not in Lean.
+* Theorem 11.51.6, parts 2 and 3, Corollary 11.51.7, part 2, Proposition 11.51.8, parts 1, 3 and 4, and the `p`-basis statements of Corollary 11.51.9 are field statements on `p`-bases, algebraic closures and degrees. Only their algebraic core above is in Lean.
+* Exercise 2 is in Lean as the bounds `h(Γ) ≤ 1` and `ρ(Γ) ≤ 1`. Exercise 5 is not in Lean.
+
+## References
+
+* The handbook, Volume 9, Section 11.51 (Definition 11.51.1, Lemmas 11.51.2 and 11.51.3, Theorems 11.51.4 to 11.51.6, Corollaries 11.51.7 and 11.51.9, Proposition 11.51.8, Example 11.51.10, Exercises 2 to 4, 6 and 7).
+* F.-V. Kuhlmann, Value groups, residue fields and bad places of rational function fields, Trans. Amer. Math. Soc. 356 (2004), Theorem 1.6. This theorem is not in Lean.
 -/
 
 open Module Cardinal TensorProduct
