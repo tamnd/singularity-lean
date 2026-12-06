@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.23 - 2026-12-06
+
+This release adds four modules: T0KummerKeyPolynomials for Target T0 (the key polynomials of handbook Section 14.23 and the identity of Lemma 14.24.1), and T5ClosureFormFails, T5SecondLevelImmediate and T5FirstLevelDistance for Target T5.
+
 ### Added
 
 - Add `Singularity/Valuation/T0KummerKeyPolynomials.lean` for Target T0 (milestone S17, issue #702), Volume 9, Sections 14.23 and 14.24 of the handbook. `Singularity.T0KummerKeyPolynomials.keyPoly` defines the key polynomials $Q_n$ of Proposition 14.23.1 with no roots of unity: $Q_n$ is the characteristic polynomial of $P_n(C_u)$ for the matrix $C_u$ of the multiplication by $T$ on $R[u][T]/(T^{\ell^n} - u)$. `keyPoly_map_eq_prod` proves the product formula of the handbook, `keyPoly_monic` and `keyPoly_natDegree` prove that $Q_n$ is monic of degree $\ell^n$, and `keyPoly_two_two` gives $Q_2 = X^4 - 2uX^2 - 4u^2X + u^2 - u^3$ for $\ell = 2$. `exists_reduction_identity` proves the reduction identity of Lemma 14.24.1 over each commutative ring for $\ell \ge 2$ and $n \ge 1$, with $E_n(0, 0) = \ell^{\ell^{n-1}}$, and `exists_reduction_identity_isUnit` gives that $E_n(0, 0)$ is a unit if $\ell$ is a unit, for example if $\ell \ne p$ (`isUnit_natCast_of_charP`). `reduction_two_one` and `reduction_two_two` are the identities of Remark 14.24.2. The minimal polynomial claim and parts 2 to 5 of Proposition 14.23.1 are not in Lean. This does not prove kernel K3, kernel G, kernel P or T0.
