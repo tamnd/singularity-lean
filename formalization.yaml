@@ -41393,3 +41393,179 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), bounded derivations of a simple transcendental extension B(t) in an algebraically closed valued field (Theorem A of the referee report on the henselian good pairs). A bound v(D z) v(y₁) ≤ v(y₂) v(z) with y₁ ≠ 0 gives a bound w(D z) ≤ w(e) w(z) with a nonzero e in the field, if the field has a nonzero element of value less than 1 and the value group is archimedean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.classDiff_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.50 of the handbook: sigma \ 0 = sigma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.classXor_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.50 of the handbook: sigma xor 0 = sigma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.xc_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.50 of the handbook: the monomial x^0 of the class 0 is 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.step_six_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.50.1, part 2, of the handbook, the step of the third case: if 4 A = 4 L + A'' - sigma - 2 tau and w(L) >= (3 Lambda + w(sigma) + 2 w(tau)) / 4, then Lambda - w(A'') >= 4 (Lambda - w(A)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.lt_of_step
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.50.1 of the handbook, the second case: if 2 A = 2 L + A'' - sigma, w(A) < Lambda and w(A'') > 0, then w(L) < Lambda + w(sigma) / 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.lt_of_step_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.50.1, part 2, of the handbook, the third case: if 4 A = 4 L + A'' - sigma - 2 tau, w(A) < Lambda and w(A'') > 0, then w(L) < Lambda + (w(sigma) + 2 w(tau)) / 4. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.exists_bound
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.50.1 of the handbook, the constant C of the proof: a finite set of exponents has a common bound for the coordinates. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.finite_of_contraction_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.50.1, part 2, of the handbook: a set of exponents with values in [gamma_0, Lambda) that is closed under the two steps of the contraction is finite. The facts on the supports of Hahn series are hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.not_injective_of_contraction_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.50.1, part 2, of the handbook, the contradiction: the exponents of an arc do not satisfy the closure of the contraction. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.hasseDeriv_degree_four
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.50 of the handbook: in characteristic 2 the Hasse derivatives of a polynomial of degree 4 are a_1 + a_3 t^2, a_2 + a_3 t, a_3 and a_4. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.hasseDeriv_degree_six
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 2 of Section 11.50 of the handbook: in characteristic 2 the Hasse derivatives of a polynomial of degree 6 are F^[1] = a_1 + a_3 t^2 + a_5 t^4, F^[3] = a_3 and F^[5] = a_5. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.taylor_degree_four
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.50 of the handbook: the two Taylor identities F^[1](s + e) = F^[1](s) + a_3 e^2 and F(s + e) = F(s) + y(s) e^2 + e F^[1](s + e) + a_4 e^4 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.exercise1_tschirnhaus
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 1 of Section 11.50 of the handbook: a_3^2 F_0 = Y^3 + A_1 Y + A_0 and Y^2 + A_1 = a_3 F_0^[1] in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.step_one_cube
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.2, Step 1, of the handbook: u (z + c)^3 = u (z^3 + c z^2 + c^2 z + c^3) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.fourth_power_char_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.50.4 of the handbook: u (z + c)^4 = u (z^4 + c^4) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.step_four_sq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.2, Step 4, of the handbook: psi^2 + phi_0^2 = (psi + phi_0)^2 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.exercise3_derivative
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.50 of the handbook: for Q = u_1 z + u_3 z^3 in characteristic 2, Q'' = u_1 + u_3 z^2, and the order of Q'' at c is 2 if u_1 = u_3 c^2 and 0 if not. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.exponent_row
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorems 11.50.2 and 11.50.3, Step 2, and Corollary 11.50.4 of the handbook: if E_j - l n_j = B + l M_j, then E_j = B + l M_(j+1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.exponent_const
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.3, Step 2, of the handbook: B_(j+1) = B_j, so the initial exponent B* of the row 2 is constant. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.y_components
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.3, Step 5 (i), of the handbook: Lemma 11.47.1, part 2, for y = a_2 + a_3 t gives the components Y_j of y_(<j). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.recenter
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.3, Step 5, of the handbook: the recentering R = D_j + Y_j e + sum lambda_(j, sigma) e_sigma + Z_j in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.step_six_identity
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.3, Step 6, of the handbook: psi + alpha + sum mu_sigma psi_sigma = (R + Z_j) / Y_j in a field of characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.exercise5
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 5 of Section 11.50 of the handbook: for a_3 = a_4 = 0, Y_j = a_(2, rho*) and alpha = a_(0, rho*) / a_(2, rho*). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.step_five_quadratic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7, Step 5, of the handbook: the quadratic expression a_(4, rho*) psi^2 + Y_j psi + sum lambda_(j, sigma) psi_sigma + N_j = R + Z''_j in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.sum_classZero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7, Step 6, of the handbook: the sum of the class 0 in the identity of Theorem 11.47.6, part 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.theta_class_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7, Step 6, of the handbook: Theta = psi^2 + A psi + sum nu_sigma psi_sigma + alpha is sum x^rho T_rho^2 in characteristic 2, and T_0 = theta, so e_0(Theta) = theta^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.lambda_bound
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorems 11.50.3 and 11.50.7, Step 5 (ii) and Step 4 (ii), of the handbook: the lower bound of w(lambda_(j, sigma)) - beta''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.quadratic_value
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.3, Step 5 (iii), of the handbook: the value of x^(sigma \ rho*) a_(3, sigma xor rho*) e e_sigma is beta'' + (3 gamma_j - delta) / 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.exists_index_height_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.3, Step 5, of the handbook: the existence of j >= J with 2 gamma_j >= Lambda + delta, 3 gamma_j >= 2 Lambda + delta and 2 gamma_j >= Lambda + gamma_J. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.step_five_bounds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.3, Step 5, of the handbook: the bounds of (ii) and (iii) at the chosen j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.delta_pos
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7, Step 1, of the handbook: if kappa > beta + gamma_j for each j and kappa /= beta + Lambda, then delta = kappa - beta - Lambda > 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.exists_index_height_four
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7, Step 4, of the handbook: the existence of j with gamma_j >= Lambda - delta / 3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.step_four_bounds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7, Step 4, of the handbook: the bounds (i), (ii) and (iii) at the chosen j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.step_six_bounds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7, Step 6, of the handbook: w(x^sigma A_sigma) >= (Lambda + w(sigma)) / 2 and w(x^tau nu_(sigma, tau)) >= (3 Lambda + w(sigma) + 2 w(tau)) / 4. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.ne_add_of_forall_ne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7 of the handbook: if Lambda is not a value of w, then w(K) /= w(B) + Lambda, so the assumption of the theorem holds. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.pell_bound_ne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7 of the handbook: the bound 1 / sqrt 2 of the Pell arc is not a value a + b sqrt 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.example_part1_coeffs
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.50.6, part 1, of the handbook: x^D (t + s)^2 (t + 1) = x^D s^2 + x^D s^2 t + x^D t^2 + x^D t^3 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.example_part1_psi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.50.6, part 1, of the handbook: the polynomial Psi_j = x^D (e''^2 + U^2) (1 + psi_(<j) + U) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.example_part2_psi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.50.6, part 2, of the handbook: the polynomial Psi_j = x^D (e''^3 + e''^2 U + e'' U^2 + U^3) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.exercise6
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.50 of the handbook: a_1 = x^D psi_(<J)^2 for F_0 = x^D (t + psi_(<J))^3, and psi + psi_(<J) = psi - psi_(<J) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.exercise4_G₃
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 4 of Section 11.50 of the handbook: the substitution t_2 = x_1^(-7) x_2^5 (1 + t_3) maps x_1^15 t_2^2 + x_1 x_2^10 to x_1 x_2^10 t_3^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.exercise4_G
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 4 of Section 11.50 of the handbook: the three substitutions of the process map the factor G of F_0 = G (t + 1) to x_1 x_2^10 t_3^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.exercise4_values
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 4 of Section 11.50 of the handbook: g_0 < g_1 < g_2 < g_3, beta + 2 Lambda = 11 + 3 sqrt 2, 35 - 14 sqrt 2 < 11 + 3 sqrt 2, and the difference 17 sqrt 2 - 24 lies in (0, 1/20). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeFour.example_pellM_four
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.50.6 of the handbook: M_4 = (12, -8) for the Pell arc. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
