@@ -41,118 +41,6 @@ sources:
     relationship: copied
     note: The definition Scheme.HasResolution is copied to Singularity/Bridge/FormalConjectures.lean under the Apache License 2.0.
     author_endorsement: false
-    - name: Singularity.T5DenseTower.exists_common_bound
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. A finite family of downward closed properties of values, each with a value not zero, has a common value not zero and at most 1.'
-    - name: Singularity.T5DenseTower.exists_valuation_eval_eq
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Continuity of a polynomial: if f(z) is not zero, then v(f(y)) = v(f(z)) for y close enough to z.'
-    - name: Singularity.T5DenseTower.approxCoeff
-      kind: definition
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the coefficient c_{P,i} = P^[i](b) pi^i / P(b) of Lemma 9.85.12.'
-    - name: Singularity.T5DenseTower.approxCoeff_zero
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. The coefficient c_{P,0} is 1.'
-    - name: Singularity.T5DenseTower.aeval_div_eq_one_add
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. The Taylor formula P(t)/P(b) = 1 + sum over i of c_{P,i} w^i with w = (t - b)/pi.'
-    - name: Singularity.T5DenseTower.exists_isState_approx
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Lemma 9.85.12, the approximation step: the state R_V[w] of G = V(t), in which P(t)/P(b) is a unit.'
-    - name: Singularity.T5DenseTower.IsApprox
-      kind: definition
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the hypotheses 1 and 2 of Lemma 9.85.12 for one polynomial.'
-    - name: Singularity.T5DenseTower.exists_isState_of_approx
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Theorem 9.85.14, Steps 3 and 4: one use of M(V) gives a state of G = V(t) that solves a problem whose elements are quotients of approximated polynomials.'
-    - name: Singularity.T5DenseTower.IsLevel
-      kind: definition
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: a level of a dense tower, a field G over F with a subfield V that contains B, with G = V(t), t transcendental over V and M(V) (Setting 9.85.11 and Remark 9.85.16).'
-    - name: Singularity.T5DenseTower.IsDenseTower
-      kind: definition
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the levels of a family contain elements as close to t as we like (the density hypothesis of Setting 9.85.11).'
-    - name: Singularity.T5DenseTower.levelMap
-      kind: definition
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the map from B to the subfield V of a level.'
-    - name: Singularity.T5DenseTower.algebraMap_levelMap
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. The map from B to V commutes with the maps to G.'
-    - name: Singularity.T5DenseTower.aeval_map_levelMap
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. A polynomial over B, moved to V, has the same value at t.'
-    - name: Singularity.T5DenseTower.algebraMap_eval_map_levelMap
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. A polynomial over B, moved to V and evaluated at y, has the same value in Omega.'
-    - name: Singularity.T5DenseTower.hasPropertyMIn_of_isDenseTower
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Theorem 9.85.14, the limit step, for a family of levels: each problem of F is solved by a state of some level. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5DenseTower.exists_isState_of_transcendental
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. The claim after Setting 9.85.11: if F = B(t) with t transcendental over B, B has a state and elements of arbitrarily small value, then F has a state.'
-    - name: Singularity.T5DenseTower.exists_valuation_lt_of_rankOne
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. In rank one, a subfield with an element e not zero and v(e) less than 1 has elements of arbitrarily small value.'
-    - name: Singularity.T5DenseTower.hasPropertyMh_of_isDenseTower
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Theorem 9.85.14, the limit step: M^h(F) along a dense tower in Ext(F). The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5DenseTower.questionAt_iff_hasPropertyM_of_isDenseTower
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Remark 9.85.26, item 2, for a field with a dense tower: Question 9.85.25 at F is equivalent to M(F). The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5DenseTower.comapEquiv
-      kind: definition
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: a subfield L of Omega with L in G, seen as a subfield of G, is isomorphic to L.'
-    - name: Singularity.T5DenseTower.isLevel_of_le
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Remark 9.85.16: a subfield L of Omega with B in L, L in G, G in L(t), t transcendental over L and M(L) gives a level.'
-    - name: Singularity.T5DenseTower.IsFexTower
-      kind: definition
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the tower F(r_n) at F_ex (the paragraph At F_ex after Setting 9.85.11 and Remark 9.85.16), with one named hypothesis for each handbook statement that it uses: Step 8 of the proof of Theorem 9.71.8, Theorem 9.71.8, part 6, and Theorem 3.48.7 or Theorem 4.1.1.'
-    - name: Singularity.T5DenseTower.fexBase
-      kind: definition
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the base U = k(x, t_2) of the tower at F_ex.'
-    - name: Singularity.T5DenseTower.adjoin_fexBase_eq_top
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. At F_ex the field F is U(t_1).'
-    - name: Singularity.T5DenseTower.IsFexTower.isDenseTower
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. The tower F(r_n) at F_ex is a dense tower over U = k(x, t_2) for t_1.'
-    - name: Singularity.T5DenseTower.exists_fexBase_valuation_lt_one
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. At F_ex with m at least 1 the base U has an element e not zero with v(e) less than 1.'
-    - name: Singularity.T5DenseTower.hasPropertyMh_of_isFexTower
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Corollary 9.85.15, the non-uniform ascent at F_ex: M^h(F_ex) from the named hypotheses IsFexTower and M(U). The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5DenseTower.questionAt_iff_hasPropertyM_of_isFexTower
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Remark 9.85.26, item 2, at F_ex: under the hypotheses of Corollary 9.85.15, Question 9.85.25 at F_ex is equivalent to M(F_ex). The axioms are propext, Classical.choice and Quot.sound.'
 classification:
   arxiv: [math.AG]
   msc2020: [14E15, 14B05, 13H05]
@@ -27069,6 +26957,166 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, Volume 9, Section 14.19 of the handbook. Theorem 14.19.3, part 2, the direction "only if", in an abstract form: let T lie in T1 with T1 a regular local ring, let z1, ..., zn be in m and not in m^2, and let d in T1 be u z^alpha. If d is in each prime of T1 that is exceptional over T, then each such prime is zi T1 for some i. In the handbook d is a nonzero element of the denominator ideal, and Lemma 14.19.2, part 1, gives the hypothesis on d. The denominator ideal, Lemma 14.19.2, part 1, Theorem 14.19.3, part 1, and the direction "if" are not in Lean. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.valuation_coeff_prod_le_one
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. A helper for Lemma 14.21.1, part 2: if each t in a multiset s has value at most 1, then each coefficient of the product of the X - t has value at most 1. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.valuation_prod_eq_one
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. A helper for Lemma 14.21.1, part 2: a product of elements of value 1 has value 1. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.valuation_etaleGenerator
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Lemma 14.21.1, part 2, from the values of the roots: if v(theta) < 1 and each t in s has value 1, then Q = (X - theta) times the product of the X - t has v(Q(0)) < 1, v(Q''(0)) = 1 and v(Q''(theta)) = 1. The existence of theta, part 1 and part 3 are not in Lean. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.aeval_eq_zero_of_map_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. A helper for Lemma 14.21.2: if Q in C[X] maps to minpoly K theta, then Q(theta) = 0. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.aeval_eq_zero_iff_dvd
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Lemma 14.21.2, the kernel: if C maps injectively to K and Q in C[X] is monic with image minpoly K theta, then g(theta) = 0 if and only if Q divides g, for g in C[X]. C need not be normal. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.minpoly_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Lemma 14.21.2: under the same hypotheses, minpoly C theta = Q. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.toAdjoin_mk
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. A helper for Lemma 14.21.2: the map C[X]/(minpoly C theta) to C[theta] sends the class of P to P(theta). This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.adjoinEquiv
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Lemma 14.21.2, the presentation: the isomorphism C[X]/(Q) to C[theta] with X to theta. Flatness, the maximal ideal and regularity are not in Lean. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.adjoinEquiv_root
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Lemma 14.21.2: the isomorphism adjoinEquiv sends the root X to theta. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.derivative_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.3, part 1: Delta = Q''(theta) is not zero, because L/K is separable. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.derivative_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.3, part 1: Delta = Q''(theta) is in A[theta] when A is integrally closed and theta is integral. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.derivative_mul_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.3, part 1, the inclusion Delta A'' in A[theta]: for A integrally closed with fraction field K, L/K finite and separable, L = K(theta) and theta integral over A, Delta b is in A[theta] for each b in L that is integral over A. The proof is the dual basis argument, through traceForm_dualSubmodule_adjoin of Mathlib. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.adjoin_insert_inv_integralClosure
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.3, part 1: A''[1/Delta] = A[theta][1/Delta] as subalgebras of L. The isomorphism with the standard etale algebra is not stated as one isomorphism. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.centerLocalization_sup_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.3, part 2, in an abstract form: if R0 is in R1, Delta is in R0, v(Delta) = 1 and Delta R1 is in R0, then C R1 and C R0 have the same local ring at the center of v. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.centerLocalization_eq_of_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.3, part 2, in an abstract form: under the same hypotheses, R1 and R0 have the same local ring at the center of v. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.centerLocalization_idem
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. A helper for Lemma 14.21.4: the local ring at the center of v of a local ring at the center is the same ring. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.valuation_le_one_of_mem_centerLocalization
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. A helper for Proposition 14.21.5: if R is in the valuation ring of v, then so is its local ring at the center of v. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.isMinimal_map
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.5, part 1: for R in R'' in the valuation ring of v and f v-minimal in I, f is v-minimal in IR''. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.chart_map
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.5, part 1: for subrings R in R'', the chart R''[IR''/f] is R[I/f] R''. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.centerLocalization_chart_map_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.5, part 2, in an abstract form: for R in R0 in R1 with Delta in R0, v(Delta) = 1 and Delta R1 in R0, the local ring of R1[IR1/f] at the center of v is the local ring of R[I/f] R0. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.centerLocalization_chart_centerLocalization
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Lemma 14.21.4: the local ring of R[I/f] at the center of v is the local ring of R_c[IR_c/f], where R_c is the local ring of R at the center. It holds for each f, and R need not be Noetherian. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.chart_le_centerLocalization_chart
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. A helper for Proposition 14.21.5, part 4: for two nonzero v-minimal elements f and g of I, R[I/g] is in the local ring of R[I/f] at the center of v. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.centerLocalization_chart_eq_of_isMinimal
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.5, part 4: the local ring of R[I/f] at the center of v does not depend on the choice of the nonzero v-minimal element f. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.centerLocalization_chart_eq_of_map_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.5, part 4, first claim, under (Ext): if I and J have the same extension to the local ring R_c of R at the center of v, then the charts at nonzero v-minimal elements have the same local ring at the center. The second claim of part 4 and part 3 are not in Lean. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.range_le_adjoin
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. A helper for Proposition 14.21.5: the image of A is in A[theta]. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.adjoin_le_integralClosure_toSubring
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. A helper for Proposition 14.21.5: A[theta] is in the integral closure A'' when theta is integral. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.centerLocalization_integralClosure_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.3, part 2: if v(Delta) = 1, then the local ring of A'' at the center of v is the local ring of A[theta] at the center. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.centerLocalization_chart_integralClosure
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.5, part 2: if v(Delta) = 1, then the local ring of A''[IA''/f] at the center of v is the local ring of A[I/f][theta] at the center. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.integralClosure_map_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.8, part 1, first step: the integral closure of A in L is stable under each K-automorphism of L. The direction "if" of part 1 is not in Lean. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.hull
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.8, part 2: the subring of L that the images g(C) for the K-automorphisms g of L generate. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.map_le_hull
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.8, part 2: each g(C) is in the hull of C. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.le_hull
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.8, part 2: C is in its hull. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.hull_le_comap
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. A helper for Proposition 14.21.8, part 2: h maps the hull of C into itself, for each K-automorphism h. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.map_hull
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.8, part 2: the hull of C is stable under each K-automorphism of L. The finite generation of the hull is not stated. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.centerLocalization_hull
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Proposition 14.21.8, part 2: if each g(C) is in the local ring of C at the center of v, then the hull of C has the same local ring at the center as C. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.locAt_congr
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. A helper for Lemma 14.21.10: equal primes give equal localizations. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.inclusion_notMem_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. A helper for Lemma 14.21.10: an element of B outside q is outside each prime of the localization B_q. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.locAt_locAt
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Lemma 14.21.10, transitivity of localization: the localization of B_q at a prime P is the localization of B at the contraction of P. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.locAt_locAt_eq_of_dominates
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. Lemma 14.21.10, in an abstract form: two localizations T1 = B_q1 and T2 = B_q2 of a subring B of a field have (T1)_P1 = (T2)_P2 if one valuation ring V gives both primes, in the form x in Pi if and only if x is in the maximal ideal of V. Domination implies this form. This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0EquivariantDescent.map_locAt
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.21 of the handbook. A helper for Lemma 14.21.10: for an automorphism g of the field with g(B) = B, g(B_q) is the localization of B at g(q). This is an elementary step. It does not prove kernel K3, and T0 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T9Assembly.TaylorBound
       kind: statement
       status: proved
@@ -35300,7 +35348,7 @@ status:
     - name: Singularity.T5ExchangeFailureHahn.FexSetting.s_mem_henselization
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. Theorem 9.71.8, Step 4 of its proof: let N ⊇ k(x, t₁) be a field in Ω and let α ∈ N have ν(α - aₙ) ≥ ρₙ for each n. Then sₙ ∈ h(N) for each n. Each step is Krasner's lemma for Aₙ₊₁(X) - (sₙ - cₙ₊₁) over h(N).'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. Theorem 9.71.8, Step 4 of its proof: let N ⊇ k(x, t₁) be a field in Ω and let α ∈ N have ν(α - aₙ) ≥ ρₙ for each n. Then sₙ ∈ h(N) for each n. Each step is Krasner''s lemma for Aₙ₊₁(X) - (sₙ - cₙ₊₁) over h(N).'
     - name: Singularity.T5ExchangeFailureHahn.FexSetting.rho_lt_three
       kind: theorem
       status: proved
@@ -38445,6 +38493,118 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. In rank one, F^h/F is immediate: each z not zero in F^h has c in F with w(z - c) less than w(z) (Lemma 4.5.1). This is the hypothesis of Theorem 9.86.3, part 2.'
+    - name: Singularity.T5DenseTower.exists_common_bound
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. A finite family of downward closed properties of values, each with a value not zero, has a common value not zero and at most 1.'
+    - name: Singularity.T5DenseTower.exists_valuation_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Continuity of a polynomial: if f(z) is not zero, then v(f(y)) = v(f(z)) for y close enough to z.'
+    - name: Singularity.T5DenseTower.approxCoeff
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the coefficient c_{P,i} = P^[i](b) pi^i / P(b) of Lemma 9.85.12.'
+    - name: Singularity.T5DenseTower.approxCoeff_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. The coefficient c_{P,0} is 1.'
+    - name: Singularity.T5DenseTower.aeval_div_eq_one_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. The Taylor formula P(t)/P(b) = 1 + sum over i of c_{P,i} w^i with w = (t - b)/pi.'
+    - name: Singularity.T5DenseTower.exists_isState_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Lemma 9.85.12, the approximation step: the state R_V[w] of G = V(t), in which P(t)/P(b) is a unit.'
+    - name: Singularity.T5DenseTower.IsApprox
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the hypotheses 1 and 2 of Lemma 9.85.12 for one polynomial.'
+    - name: Singularity.T5DenseTower.exists_isState_of_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Theorem 9.85.14, Steps 3 and 4: one use of M(V) gives a state of G = V(t) that solves a problem whose elements are quotients of approximated polynomials.'
+    - name: Singularity.T5DenseTower.IsLevel
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: a level of a dense tower, a field G over F with a subfield V that contains B, with G = V(t), t transcendental over V and M(V) (Setting 9.85.11 and Remark 9.85.16).'
+    - name: Singularity.T5DenseTower.IsDenseTower
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the levels of a family contain elements as close to t as we like (the density hypothesis of Setting 9.85.11).'
+    - name: Singularity.T5DenseTower.levelMap
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the map from B to the subfield V of a level.'
+    - name: Singularity.T5DenseTower.algebraMap_levelMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. The map from B to V commutes with the maps to G.'
+    - name: Singularity.T5DenseTower.aeval_map_levelMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. A polynomial over B, moved to V, has the same value at t.'
+    - name: Singularity.T5DenseTower.algebraMap_eval_map_levelMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. A polynomial over B, moved to V and evaluated at y, has the same value in Omega.'
+    - name: Singularity.T5DenseTower.hasPropertyMIn_of_isDenseTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Theorem 9.85.14, the limit step, for a family of levels: each problem of F is solved by a state of some level. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5DenseTower.exists_isState_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. The claim after Setting 9.85.11: if F = B(t) with t transcendental over B, B has a state and elements of arbitrarily small value, then F has a state.'
+    - name: Singularity.T5DenseTower.exists_valuation_lt_of_rankOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. In rank one, a subfield with an element e not zero and v(e) less than 1 has elements of arbitrarily small value.'
+    - name: Singularity.T5DenseTower.hasPropertyMh_of_isDenseTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Theorem 9.85.14, the limit step: M^h(F) along a dense tower in Ext(F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5DenseTower.questionAt_iff_hasPropertyM_of_isDenseTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Remark 9.85.26, item 2, for a field with a dense tower: Question 9.85.25 at F is equivalent to M(F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5DenseTower.comapEquiv
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: a subfield L of Omega with L in G, seen as a subfield of G, is isomorphic to L.'
+    - name: Singularity.T5DenseTower.isLevel_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Remark 9.85.16: a subfield L of Omega with B in L, L in G, G in L(t), t transcendental over L and M(L) gives a level.'
+    - name: Singularity.T5DenseTower.IsFexTower
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the tower F(r_n) at F_ex (the paragraph At F_ex after Setting 9.85.11 and Remark 9.85.16), with one named hypothesis for each handbook statement that it uses: Step 8 of the proof of Theorem 9.71.8, Theorem 9.71.8, part 6, and Theorem 3.48.7 or Theorem 4.1.1.'
+    - name: Singularity.T5DenseTower.fexBase
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the base U = k(x, t_2) of the tower at F_ex.'
+    - name: Singularity.T5DenseTower.adjoin_fexBase_eq_top
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. At F_ex the field F is U(t_1).'
+    - name: Singularity.T5DenseTower.IsFexTower.isDenseTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. The tower F(r_n) at F_ex is a dense tower over U = k(x, t_2) for t_1.'
+    - name: Singularity.T5DenseTower.exists_fexBase_valuation_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. At F_ex with m at least 1 the base U has an element e not zero with v(e) less than 1.'
+    - name: Singularity.T5DenseTower.hasPropertyMh_of_isFexTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Corollary 9.85.15, the non-uniform ascent at F_ex: M^h(F_ex) from the named hypotheses IsFexTower and M(U). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5DenseTower.questionAt_iff_hasPropertyM_of_isFexTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Remark 9.85.26, item 2, at F_ex: under the hypotheses of Corollary 9.85.15, Question 9.85.25 at F_ex is equivalent to M(F_ex). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5ExchangeCellFour.memClosure_of_isAlgebraic_base
       kind: theorem
       status: proved
