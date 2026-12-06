@@ -241,7 +241,7 @@ theorem isMonomial_etaleRing_of_isMonomial (hDS : ∀ x ∈ DS, (x : F) ≠ 0) {
     (hy : IsMonomial S DS y) : IsMonomial (etaleRing H G) (paramsIn G hSH DS) (algebraMap F G y) :=
   Singularity.IsMonomial.map (F := G) (R' := etaleRing H G) (D' := paramsIn G hSH DS)
     (fun a ha => hSH a ha) (params_ne_zero hSH hDS)
-    (fun x hx => isMonomial_of_mem (Finset.mem_map_of_mem (toEtale G hSH) hx)) hy
+    (fun _ hx => isMonomial_of_mem (Finset.mem_map_of_mem (toEtale G hSH) hx)) hy
 
 /-- **A monomial of `(R'_G, D_S)` is a unit of `H` times a monomial of `(S, D_S)`.** -/
 theorem exists_of_isMonomial_etaleRing {z : G}
@@ -437,6 +437,7 @@ theorem stateDescent_of_forall_isDescendable (hh : IsHenselizationOfStates k W h
   rintro A₀ D₀ - P - ⟨R, D, hsol⟩
   exact exists_solves_of_isDescendable hh hsol (h A₀ D₀ P R D hsol)
 
+omit [Algebra k Ω] in
 /-- The units of the ring of a state have value `1`. -/
 theorem valuation_eq_one_of_isUnit {K : Type*} [Field K] [Algebra k K] [Algebra K Ω]
     {R : Subalgebra k K} {D : Finset R} (hR : IsState (W.comap (algebraMap K Ω)) R D) {a : R}
@@ -585,7 +586,145 @@ theorem hasPropertyM_iff_exists_isDescendable (hh : IsHenselizationOfStates k W 
     obtain ⟨G, -, R, D, hsol, hd⟩ := h A₀ D₀ hA₀ P hP
     exact exists_solves_of_isDescendable hh hsol hd
 
+/-- **Corollary 9.85.24** (Volume 9 of the handbook, M as an étale form of M^h). Let `F` have a state. Then M(`F`) holds if and only if the étale form of M^h(`F`) holds: for each problem `(A_0, D_0, P)` of `F` there are a field `G ∈ Ext(F)` and a state `(S, D_S)` of `F` such that the ring `R'_G = S^h ∩ G` and the set `D_S` satisfy the hypotheses of Lemma 9.85.23. -/
+theorem hasPropertyM_iff_etale (hh : IsHenselizationOfStates k W hens)
+    (hF : ∃ (A : Subalgebra k F) (D : Finset A), IsState (W.comap (algebraMap F Ω)) A D) :
+    HasPropertyM k (W.comap (algebraMap F Ω)) ↔
+      ∀ (A₀ : Subalgebra k F) (D₀ : Finset A₀), IsState (W.comap (algebraMap F Ω)) A₀ D₀ →
+        ∀ P : Finset F, (∀ s ∈ P, s ≠ 0) → ∃ G ∈ henselExt F W, ∃ (S : Subalgebra k F)
+          (DS : Finset S) (hS : IsState (W.comap (algebraMap F Ω)) S DS),
+          (∀ a ∈ A₀, algebraMap F G a ∈ etaleRing (hens S) G) ∧
+          (∀ x ∈ D₀, IsMonomial (etaleRing (hens S) G) (paramsIn G (hh.map_mem S DS hS) DS)
+            (algebraMap F G (x : F))) ∧
+          (∀ s ∈ P, IsMonomial (etaleRing (hens S) G) (paramsIn G (hh.map_mem S DS hS) DS)
+            (algebraMap F G s)) ∧
+          ∀ s ∈ P, ∀ s' ∈ P, DividesIn (etaleRing (hens S) G) (algebraMap F G s)
+            (algebraMap F G s') ∨ DividesIn (etaleRing (hens S) G) (algebraMap F G s')
+            (algebraMap F G s) := by
+  constructor
+  · intro hM A₀ D₀ hA₀ P hP
+    obtain ⟨S, DS, hlater, hmono, hord⟩ := hM.2 A₀ D₀ hA₀ P hP
+    have hS := hlater.1
+    have hSH := hh.map_mem S DS hS
+    have hDS : ∀ x ∈ DS, (x : F) ≠ 0 := fun x hx => hS.ne_zero hx
+    have hdiv : ∀ {s s' : F}, DividesIn S s s' →
+        DividesIn (etaleRing (hens S) (⊥ : IntermediateField F Ω)) (algebraMap F _ s)
+          (algebraMap F _ s') := by
+      intro s s' h
+      have h' := hSH _ h
+      change algebraMap F _ s' / algebraMap F _ s ∈ etaleRing (hens S) _
+      rw [← map_div₀]
+      exact h'
+    refine ⟨⊥, ⟨inferInstance, bot_le⟩, S, DS, hS, fun a ha => hSH a (hlater.2.1 ha),
+      fun x hx => isMonomial_etaleRing_of_isMonomial hSH hDS (hlater.2.2 x hx),
+      fun s hs => isMonomial_etaleRing_of_isMonomial hSH hDS (hmono s hs),
+      fun s hs s' hs' => ?_⟩
+    rcases hord s hs s' hs' with h | h
+    · exact Or.inl (hdiv h)
+    · exact Or.inr (hdiv h)
+  · intro h
+    refine ⟨hF, fun A₀ D₀ hA₀ P hP => ?_⟩
+    obtain ⟨G, -, S, DS, hS, hA, hD₀, hPm, hord⟩ := h A₀ D₀ hA₀ P hP
+    exact ⟨S, DS, solves_of_etale (hh.map_mem S DS hS) (hh.mem_of_map_mem S DS hS) hS hA hD₀
+      hPm hord⟩
+
 end Henselization
+
+/-! ### The fields of `Ext(F)` with the property M -/
+
+section Remark
+
+variable {W : ValuationSubring Ω}
+
+omit [Algebra k Ω] [IsScalarTower k F Ω] in
+/-- The units of the ring of a state of `F` map to elements of value `1` of `G`. -/
+theorem valuation_algebraMap_eq_one_of_isUnit {G : IntermediateField F Ω} {A : Subalgebra k F}
+    {D : Finset A} (hA : IsState (W.comap (algebraMap F Ω)) A D) {a : A} (ha : IsUnit a) :
+    (W.comap (algebraMap G Ω)).valuation (algebraMap F G a) = 1 := by
+  have h1 : algebraMap F G a ∈ W.comap (algebraMap G Ω) := hA.mem a.2
+  have h2 : algebraMap F G (a : F)⁻¹ ∈ W.comap (algebraMap G Ω) := hA.mem (inv_mem_of_isUnit ha)
+  have h3 : algebraMap F G a * algebraMap F G (a : F)⁻¹ = 1 := by
+    rw [← map_mul, mul_inv_cancel₀ (ne_zero_of_isUnit ha), map_one]
+  exact valuation_eq_one_of_mul_eq_one h1 h2 h3
+
+/-- **Remark 9.85.26, item 1, the first step** (Volume 9 of the handbook). Let `F` have a state, and let M(`G`) hold for a field `G ⊇ F`. Then each problem of `F` is solved by a state of `G`. -/
+theorem hasPropertyMIn_singleton_of_hasPropertyM {G : IntermediateField F Ω}
+    (hF : ∃ (A : Subalgebra k F) (D : Finset A), IsState (W.comap (algebraMap F Ω)) A D)
+    (hMG : HasPropertyM k (W.comap (algebraMap G Ω))) : HasPropertyMIn k W {G} := by
+  classical
+  refine ⟨hF, fun A₀ D₀ hA₀ P hP => ⟨G, rfl, ?_⟩⟩
+  have hess : Algebra.EssFiniteType k A₀ := by obtain ⟨_, h, -⟩ := hA₀; exact h
+  obtain ⟨σ, hσ⟩ := exists_map_mem_locSubalgebra (V := W.comap (algebraMap G Ω)) A₀
+    (IsScalarTower.toAlgHom k F G) (fun a ha => valuation_algebraMap_eq_one_of_isUnit hA₀ ha)
+  obtain ⟨⟨A, D, hAD⟩, hMG2⟩ := hMG
+  set Q : Finset G := insert 1 ((σ.image fun a : A₀ => algebraMap F G a).filter (· ≠ 0) ∪
+    D₀.image (fun x : A₀ => algebraMap F G x) ∪ P.image (algebraMap F G)) with hQ
+  have hQ0 : ∀ s ∈ Q, s ≠ 0 := by
+    intro s hs
+    simp only [hQ, Finset.mem_insert, Finset.mem_union, Finset.mem_filter,
+      Finset.mem_image] at hs
+    rcases hs with rfl | (⟨-, hs⟩ | ⟨x, hx, rfl⟩) | ⟨s, hs, rfl⟩
+    · exact one_ne_zero
+    · exact hs
+    · exact (map_ne_zero _).mpr (hA₀.ne_zero hx)
+    · exact (map_ne_zero _).mpr (hP s hs)
+  obtain ⟨R, D', hlater, hmono, hord⟩ := hMG2 A D hAD Q hQ0
+  have hR := hlater.1
+  have h1Q : (1 : G) ∈ Q := Finset.mem_insert_self _ _
+  have hσR : ∀ a ∈ σ, IsScalarTower.toAlgHom k F G a ∈ R := by
+    intro a ha
+    by_cases h0 : algebraMap F G a = 0
+    · change algebraMap F G a ∈ R
+      rw [h0]
+      exact R.zero_mem
+    have haQ : algebraMap F G a ∈ Q := by
+      simp only [hQ, Finset.mem_insert, Finset.mem_union, Finset.mem_filter, Finset.mem_image]
+      exact Or.inr (Or.inl (Or.inl ⟨⟨a, ha, rfl⟩, h0⟩))
+    exact hR.mem_of_dividesIn (hA₀.mem a.2) h0 (hord _ haQ 1 h1Q)
+  have hAR : ∀ a ∈ A₀, algebraMap F G a ∈ R :=
+    fun a ha => locSubalgebra_le_of_isState hR (hσ R hσR ⟨a, ha⟩)
+  refine ⟨R, D', hR, hAR, fun x hx => hmono _ ?_, fun s hs => hmono _ ?_,
+    fun s hs s' hs' => hord _ ?_ _ ?_⟩
+  · simp only [hQ, Finset.mem_insert, Finset.mem_union, Finset.mem_image]
+    exact Or.inr (Or.inl (Or.inr ⟨x, hx, rfl⟩))
+  · simp only [hQ, Finset.mem_insert, Finset.mem_union, Finset.mem_image]
+    exact Or.inr (Or.inr ⟨s, hs, rfl⟩)
+  · simp only [hQ, Finset.mem_insert, Finset.mem_union, Finset.mem_image]
+    exact Or.inr (Or.inr ⟨s, hs, rfl⟩)
+  · simp only [hQ, Finset.mem_insert, Finset.mem_union, Finset.mem_image]
+    exact Or.inr (Or.inr ⟨s', hs', rfl⟩)
+
+/-- **Remark 9.85.26, item 1** (Volume 9 of the handbook). Let `F` have a state, and let M(`G`) hold for some `G ∈ Ext(F)`. Then M^h(`F`) holds. -/
+theorem hasPropertyMh_of_hasPropertyM {G : IntermediateField F Ω} (hG : G ∈ henselExt F W)
+    (hF : ∃ (A : Subalgebra k F) (D : Finset A), IsState (W.comap (algebraMap F Ω)) A D)
+    (hMG : HasPropertyM k (W.comap (algebraMap G Ω))) : HasPropertyMh k F W :=
+  (hasPropertyMIn_singleton_of_hasPropertyM hF hMG).mono (Set.singleton_subset_iff.mpr hG)
+
+/-- **Remark 9.85.26, item 1, the consequence** (Volume 9 of the handbook). Let `F` have a state. A positive answer to Question 9.85.25 at `F` gives a positive answer to Question 3.59.15 for each `G ∈ Ext(F)`: M(`G`) implies M(`F`). -/
+theorem hasPropertyM_of_questionAt (hQ : QuestionAt k F W) {G : IntermediateField F Ω}
+    (hG : G ∈ henselExt F W)
+    (hF : ∃ (A : Subalgebra k F) (D : Finset A), IsState (W.comap (algebraMap F Ω)) A D)
+    (hMG : HasPropertyM k (W.comap (algebraMap G Ω))) :
+    HasPropertyM k (W.comap (algebraMap F Ω)) :=
+  hQ (hasPropertyMh_of_hasPropertyM hG hF hMG)
+
+end Remark
+
+/-! ### Rank one -/
+
+section RankOne
+
+variable [IsAlgClosed Ω] [Algebra.IsAlgebraic F Ω] {W : ValuationSubring Ω}
+
+omit [Algebra k F] [Algebra k Ω] [IsScalarTower k F Ω] in
+/-- **The extension `F^h/F` is immediate in rank one** (Volume 9, Lemma 4.5.1 of the handbook). Let `Ω` be algebraically closed and algebraic over `F`, and let the valuation of `F` have rank one. For each `z ≠ 0` in `F^h` there is `c ∈ F` with `w(z - c) < w(z)`. This is the hypothesis `himm` of `exists_isDescendableBy`. -/
+theorem exists_valuation_sub_lt_of_rankOne (hV : ringKrullDim (W.comap (algebraMap F Ω)) = 1)
+    {z : Ω} (hz : z ∈ henselizationOver (F := F) W) (hz0 : z ≠ 0) :
+    ∃ c : F, W.valuation (z - algebraMap F Ω c) < W.valuation z :=
+  henselizationOver_le_valuationClosure (F := F) W
+    (fun _ _ he hy => exists_valuation_pow_lt_of_comap_eq rfl hV he hy) hz z hz0
+
+end RankOne
 
 end T5DescentStates
 
