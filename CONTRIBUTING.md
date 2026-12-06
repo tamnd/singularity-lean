@@ -18,7 +18,7 @@ Thank you for your help. Read this file before you open a pull request.
 
 ## Statements
 
-A change to a file of `Singularity/Statements/` changes the meaning of the project. Such a change needs the label `type/statement`, a new line in `manifests/statements.sha256`, and a reason in the description. The same rule applies to the other files in `manifests/statements.sha256`: the index `Singularity/General/Targets.lean`, the files that state the open kernels in `Singularity/Valuation/`, and the statement files of the targets in `Singularity/General/` (`G7GroundField/Statements.lean`, `G4LayerI/Kernels.lean` and `G4LayerI/Parts.lean`). A change to a docstring of one of these files changes its hash too, so it needs a new line in the manifest.
+A change to a file of `Singularity/Statements/` changes the meaning of the project. Such a change needs the label `type/statement`, a new line in `manifests/statements.sha256`, and a reason in the description. The same rule applies to the other files in `manifests/statements.sha256`: the index `Singularity/General/Targets.lean`, the files that state the open kernels in `Singularity/Valuation/`, and the statement files of the targets in `Singularity/General/` (`G3Known/KnownInputs.lean`, `G4LayerI/Kernels.lean`, `G4LayerI/Parts.lean`, `G4LayerI/PartCount.lean`, `G7GroundField/Statements.lean` and `G11Arcs/PthPower.lean`). A change to a docstring of one of these files changes its hash too, so it needs a new line in the manifest.
 
 ## Writing
 
