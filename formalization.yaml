@@ -42694,6 +42694,71 @@ status:
       target: G10.8
       status: proved
       note: 'Sub-targets G10.2 and G10.8 of the general target tree. The case e = 1 of Moh''s bound by the log-Jacobian route of note 03, Theorem 3.12, with no hypothesis F /= 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.LogJac.thetaE
+      kind: definition
+      target: G10.3
+      status: proved
+      note: 'Sub-target G10.3 of the general target tree (issue #1317, G10-22), note 39, Definition 1.1 and Section 6.6. The log-Jacobian ideal Theta_E(f) = (x_i d_i f for i in E, d_j f for j not in E) in k[x_1, ..., x_n]. thetaE_eq_derivationIdeal shows that it is the ideal of the values D(f) of the derivations that map each (x_i), i in E, into itself, and thetaE_eq_logJacobian identifies it with Singularity.logJacobian.'
+    - name: Singularity.General.LogJac.thetaEC
+      kind: definition
+      target: G10.3
+      status: proved
+      note: 'Sub-target G10.3 of the general target tree (issue #1317, G10-22), note 39, Definition 1.2, Lemma 1.3 and Section 6.6. The ideal Theta_{E,C}(f) of the derivations tangent to the boundary E and to the center C = V(x_i : i in S). thetaEC_eq_derivationIdeal proves Lemma 1.3: the generators give the ideal of the values D(f) of the derivations that also map I_C into itself.'
+    - name: Singularity.General.LogJac.chart
+      kind: definition
+      target: G10.3
+      status: proved
+      note: 'Sub-target G10.3 of the general target tree (issue #1317, G10-22), note 39, Section 2. The x_l-chart of the blowup of the coordinate center V(x_i : i in S): x_i goes to x_l x_i for i in S, i /= l, and x_i goes to x_i for the other i. It is Singularity.centerChart S l 0 (chart_eq_centerChart).'
+    - name: Singularity.General.LogJac.theta_chart_eq
+      kind: theorem
+      target: G10.3
+      status: proved
+      note: 'Sub-target G10.3 of the general target tree (issue #1317, G10-22), note 39, Theorem A on one chart (Section 6.6, statement 1), with the fixes of the referee report 39a. For l in S and every polynomial f over every field k, Theta_{E''}(pi^* f) = pi^* Theta_{E,C}(f) on the x_l-chart, with E'' = E with l added. There is no hypothesis on the characteristic and no hypothesis on f. The form on the scheme Bl_C Y is not stated. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.LogJac.theta_chart_ge
+      kind: theorem
+      target: G10.3
+      status: proved
+      note: 'Sub-target G10.3 of the general target tree (issue #1317, G10-22), note 39, Corollary 2.3 on one chart (Section 6.6, statement 2): (x_l) pi^* Theta_E(f) is contained in Theta_{E''}(pi^* f). With map_span_X_chart, (x_l) = pi^* I_C, so this is the chart form of G10.3, for every center that is a coordinate subspace, with no permissibility hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.LogJac.theta_chart_le
+      kind: theorem
+      target: G10.3
+      status: proved
+      note: 'Sub-target G10.3 of the general target tree (issue #1317, G10-22), note 39, Theorem A, upper bound on one chart (Section 6.6, statement 3): Theta_{E''}(pi^* f) is contained in pi^* Theta_E(f). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.LogJac.theta_chart_combinatorial
+      kind: theorem
+      target: G10.3
+      status: proved
+      note: 'Sub-target G10.3 of the general target tree (issue #1317, G10-22), note 39, Corollary 2.4(a) on one chart (Section 6.6, statement 4): for a combinatorial center, S contained in E, Theta_{E''}(pi^* f) = pi^* Theta_E(f). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.LogJac.thetaE_monomial_pow_mul
+      kind: theorem
+      target: G10.3
+      status: proved
+      note: 'Sub-target G10.3 of the general target tree (issue #1317, G10-22), note 39, Section 6.6, statement 5: in characteristic p, if p divides each r_i, then Theta_E(x^r u) = x^r Theta_E(u). The hypothesis of note 39 that r is supported in E is not needed and is not used. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.LogJac.thetaE_add_pow
+      kind: theorem
+      target: G10.3
+      status: proved
+      note: 'Sub-target G10.3 of the general target tree (issue #1317, G10-22), note 39, Section 6.6, statement 5, second part: Theta_E(f + c^p) = Theta_E(f) in characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.LogJac.theta_chart_weak_transform
+      kind: theorem
+      target: G10.3
+      status: proved
+      note: 'Sub-targets G10.2 and G10.3 of the general target tree (issue #1317, G10-22), note 39, Corollary 2.5 on one chart, with the fix F8 of the referee report 39a: if pi^* g = x_l^(p m) g'', then (x_l^(p m)) Theta_{E''}(g'' + c^p) = pi^* Theta_{E,C}(g) in characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.LogJac.thetaEC_eq_derivationIdeal
+      kind: theorem
+      target: G10.3
+      status: proved
+      note: 'Sub-target G10.3 of the general target tree (issue #1317, G10-22), note 39, Lemma 1.3: Theta_{E,C}(f) is the ideal of the values D(f) of the k-derivations D that map each (x_i), i in E, and I_C into themselves. With centerIdeal_mul_thetaE_le and thetaEC_le_thetaE it gives I_C Theta_E(f) in Theta_{E,C}(f) in Theta_E(f). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.LogJac.map_span_X_chart
+      kind: theorem
+      target: G10.3
+      status: proved
+      note: 'Sub-target G10.3 of the general target tree (issue #1317, G10-22). On the x_l-chart, the pull-back of I_C = (x_i : i in S) is the ideal (x_l) of the exceptional divisor. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.LogJac.ex53_certificate
+      kind: theorem
+      target: G10.5
+      status: proved
+      note: 'Sub-target G10.5 of the general target tree (issue #1317, G10-22), note 39, Section 5.3 and Section 6.6, statement 7: for h = x^3 + x y^2 over F_2, x d_x h = h and y d_y h = 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.classOEmpty_of_termination
       kind: theorem
       status: proved
