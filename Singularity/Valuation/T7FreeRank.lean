@@ -2,7 +2,12 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Valuation.T7LineField
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.Algebra.CharP.Algebra
+import Mathlib.Algebra.CharP.Lemmas
+import Mathlib.RingTheory.AlgebraicIndependent.Defs
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.LinearAlgebra.TensorProduct.Prod
@@ -844,6 +849,259 @@ theorem freeRank_example_delta :
   exact ⟨rfl, rfl⟩
 
 end Examples
+
+section Nilpotent
+
+variable {F E' K : Type*} [Field F] [Field E'] [Field K] [Algebra F E'] [Algebra F K]
+  {p : ℕ} [Fact p.Prime] [CharP F p]
+
+/-- **Proposition 11.51.8, part 2** (Volume 9 of the handbook). Let `E` be an `F`-subspace of a field `E'`, let `θ ∈ E' \ E`, and let `θ ^ p = ∑ g_i b_i ^ p` with `g_i ∈ F` and `b_i ∈ E`. Let `K ⊇ F` be a field with elements `c_i` such that `c_i ^ p = g_i`. Then `ξ = θ ⊗ 1 - ∑ b_i ⊗ c_i` is a nonzero nilpotent element of `E' ⊗_F K`: `ξ ^ p = 0` and `ξ ≠ 0`. In the handbook `E = F(z)`, `θ ^ p = a`, `K = F^{1/p}`, and the representation of `a` comes from `E^p[F] = F(z_1^p, …, z_r^p)`. -/
+theorem nilpotent_tensor (E : Submodule F E') {θ : E'} (hθ : θ ∉ E) {n : ℕ} (b : Fin n → E')
+    (hb : ∀ i, b i ∈ E) (g : Fin n → F) (c : Fin n → K)
+    (hc : ∀ i, c i ^ p = algebraMap F K (g i))
+    (ha : θ ^ p = ∑ i, algebraMap F E' (g i) * b i ^ p) :
+    (θ ⊗ₜ[F] (1 : K) - ∑ i, b i ⊗ₜ[F] c i) ^ p = 0 ∧
+      θ ⊗ₜ[F] (1 : K) - ∑ i, b i ⊗ₜ[F] c i ≠ 0 := by
+  obtain ⟨f, hf, -⟩ := Submodule.exists_dual_map_eq_bot_of_notMem (p := (⊥ : Submodule F K))
+    (x := (1 : K)) (by simp) inferInstance
+  let Φ : E' ⊗[F] K →ₗ[F] E' := (TensorProduct.rid F E').toLinearMap ∘ₗ LinearMap.lTensor E' f
+  have hΦ : ∀ x y, Φ (x ⊗ₜ[F] y) = f y • x := fun x y => by
+    simp [Φ, TensorProduct.rid_tmul]
+  have hne : θ ⊗ₜ[F] (1 : K) - ∑ i, b i ⊗ₜ[F] c i ≠ 0 := by
+    intro h0
+    have h1 := congrArg Φ h0
+    rw [map_sub, map_sum, hΦ, map_zero, sub_eq_zero] at h1
+    simp only [hΦ] at h1
+    apply hθ
+    have h2 : θ = (f 1)⁻¹ • ∑ i, f (c i) • b i := by
+      rw [← h1, smul_smul, inv_mul_cancel₀ hf, one_smul]
+    rw [h2]
+    exact E.smul_mem _ (E.sum_mem fun i _ => E.smul_mem _ (hb i))
+  have hnt : Nontrivial (E' ⊗[F] K) := by
+    refine nontrivial_of_ne ((1 : E') ⊗ₜ[F] (1 : K)) 0 fun h0 => ?_
+    have h1 := congrArg Φ h0
+    rw [hΦ, map_zero, smul_eq_zero] at h1
+    exact h1.elim hf one_ne_zero
+  have : CharP (E' ⊗[F] K) p := charP_of_injective_algebraMap (algebraMap F _).injective p
+  refine ⟨?_, hne⟩
+  rw [sub_pow_char, sum_pow_char, Algebra.TensorProduct.tmul_pow, one_pow, ha,
+    TensorProduct.sum_tmul, sub_eq_zero]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Algebra.TensorProduct.tmul_pow, hc, ← Algebra.smul_def, Algebra.algebraMap_eq_smul_one,
+    TensorProduct.smul_tmul]
+
+end Nilpotent
+
+section Minors
+
+/-- **Corollary 11.51.9, the linear algebra** (Volume 9 of the handbook). Let `w_i` be linearly independent over `F` in an `F`-algebra `E`, let `∑ α_i w_i = κ_1 λ` and `∑ β_i w_i = κ_2 λ` with `κ_1, κ_2 ∈ F` not both `0`. Then `α_i β_j - α_j β_i = 0` for all `i, j`. In the handbook `w_e = z^{pe}`, `dg_e = α_e du_1 + β_e du_2`, `dg = κ_1 du_1 + κ_2 du_2`, and the conclusion says `dg_e ∧ dg_{e'} = 0`. -/
+theorem minor_eq_zero {F E ι : Type*} [Field F] [CommRing E] [Algebra F E] [Fintype ι]
+    {w : ι → E} (hw : LinearIndependent F w) (α β : ι → F) (lam : E) {κ₁ κ₂ : F}
+    (hκ : κ₁ ≠ 0 ∨ κ₂ ≠ 0) (h1 : ∑ i, α i • w i = κ₁ • lam) (h2 : ∑ i, β i • w i = κ₂ • lam)
+    (i j : ι) : α i * β j - α j * β i = 0 := by
+  have h3 : ∑ i, (κ₂ * α i - κ₁ * β i) • w i = 0 := by
+    have : ∑ i, (κ₂ * α i - κ₁ * β i) • w i =
+        κ₂ • ∑ i, α i • w i - κ₁ • ∑ i, β i • w i := by
+      simp only [Finset.smul_sum, sub_smul, mul_smul, Finset.sum_sub_distrib]
+    rw [this, h1, h2, smul_smul, smul_smul, mul_comm, sub_self]
+  have h4 := Fintype.linearIndependent_iff.mp hw _ h3
+  have hi : κ₂ * α i = κ₁ * β i := sub_eq_zero.mp (h4 i)
+  have hj : κ₂ * α j = κ₁ * β j := sub_eq_zero.mp (h4 j)
+  rcases hκ with hκ | hκ
+  · have : κ₁ * (α i * β j - α j * β i) = 0 := by linear_combination α j * hi - α i * hj
+    exact (mul_eq_zero.mp this).resolve_left hκ
+  · have : κ₂ * (α i * β j - α j * β i) = 0 := by linear_combination β j * hi - β i * hj
+    exact (mul_eq_zero.mp this).resolve_left hκ
+
+variable {R K M : Type*} [CommRing R] [CommRing K] [Algebra R K] [AddCommGroup M] [Module K M]
+  [Module R M] {p : ℕ} [CharP K p]
+
+/-- **Corollary 11.51.9, the differential of `a`** (Volume 9 of the handbook). For `a = ∑ g_e y_e ^ p` and each derivation `D`, `D a = ∑ y_e ^ p D g_e`. With `y_e = z^e` this is the formula for `da` in the proof. -/
+theorem derivation_sum_pow (D : Derivation R K M) {ι : Type*} (s : Finset ι) (g y : ι → K) :
+    D (∑ i ∈ s, g i * y i ^ p) = ∑ i ∈ s, y i ^ p • D (g i) := by
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Derivation.leibniz, T7RationalFields.derivation_pow_eq_zero, smul_zero, zero_add]
+
+/-- **Theorem 11.51.6, part 1, the first claim** (Volume 9 of the handbook). Let `D` be a derivation that kills `A` and `B`, and let `A D y ≠ 0`. Then `f = A y + B` is not a `p`-th power. In the handbook `D = ∂/∂y_j` over `F_j`, so `D y_j = 1` and `A ≠ 0`. -/
+theorem not_pow_of_derivation (D : Derivation R K M) {A B y : K} (hA : D A = 0) (hB : D B = 0)
+    (hy : A • D y ≠ 0) (c : K) : c ^ p ≠ A * y + B := by
+  intro h
+  have h1 := congrArg D h
+  rw [T7RationalFields.derivation_pow_eq_zero, map_add, Derivation.leibniz, hA, hB, smul_zero,
+    add_zero, add_zero] at h1
+  exact hy h1.symm
+
+end Minors
+
+section Coset
+
+/-- **Corollary 11.51.7, part 1, the exponent `s`** (Volume 9 of the handbook). If `p ∤ d`, there are `1 ≤ s < p` and `n` with `s d = 1 + p n`. -/
+theorem exists_mul_eq_one_add {p : ℕ} (hp : p.Prime) {d : ℕ} (hd : ¬ p ∣ d) :
+    ∃ s n : ℕ, 1 ≤ s ∧ s < p ∧ s * d = 1 + p * n := by
+  have := Fact.mk hp
+  have hd0 : (d : ZMod p) ≠ 0 := fun h => hd ((ZMod.natCast_eq_zero_iff d p).mp h)
+  set s := ((d : ZMod p)⁻¹).val with hs
+  have hs0 : s ≠ 0 := by
+    rw [hs, ZMod.val_ne_zero]
+    exact inv_ne_zero hd0
+  have hmod : ((s * d : ℕ) : ZMod p) = ((1 : ℕ) : ZMod p) := by
+    rw [Nat.cast_mul, hs, ZMod.natCast_zmod_val, inv_mul_cancel₀ hd0, Nat.cast_one]
+  rw [ZMod.natCast_eq_natCast_iff', Nat.one_mod_eq_one.mpr hp.ne_one] at hmod
+  refine ⟨s, s * d / p, Nat.one_le_iff_ne_zero.mpr hs0, ZMod.val_lt _, ?_⟩
+  have := Nat.div_add_mod (s * d) p
+  omega
+
+/-- **Corollary 11.51.7, part 1, the element `g`** (Volume 9 of the handbook). If `s d = 1 + p n` and `f = y ^ d H`, then `f ^ s = y H ^ s (y ^ n) ^ p`. So `g = f ^ s y ^ {-pn} = y H ^ s`, and `g ∈ E^p(a)` when `f ∈ E^p(a)`. -/
+theorem pow_eq_of_mul_eq_one_add {K : Type*} [CommRing K] {p s d n : ℕ}
+    (h : s * d = 1 + p * n) (y H : K) : (y ^ d * H) ^ s = y * H ^ s * (y ^ n) ^ p := by
+  rw [mul_pow, ← pow_mul, mul_comm d s, h, ← pow_mul, pow_add, pow_one, mul_comm n p]
+  ring
+
+/-- **Exercise 3 of Section 11.51, the kernel** (Volume 9 of the handbook). Let `u, v` be coprime. Then `e_1 v - e_2 u = 0` if and only if `e ∈ ℤ(u, v)`. -/
+theorem exercise_three_ker {u v : ℤ} (huv : IsCoprime u v) (e : ℤ × ℤ) :
+    e.1 * v - e.2 * u = 0 ↔ ∃ t : ℤ, e = t • (u, v) := by
+  constructor
+  · intro h
+    obtain ⟨a, b, hab⟩ := huv
+    refine ⟨e.1 * a + e.2 * b, Prod.ext ?_ ?_⟩
+    · simp only [Prod.smul_mk, smul_eq_mul]
+      linear_combination (-e.1) * hab + b * h
+    · simp only [Prod.smul_mk, smul_eq_mul]
+      linear_combination (-e.2) * hab - a * h
+  · rintro ⟨t, rfl⟩
+    simp only [Prod.smul_mk, smul_eq_mul]
+    ring
+
+/-- **Exercise 3 of Section 11.51, the surjection** (Volume 9 of the handbook). Let `u, v` be coprime. Then `e ↦ e_1 v - e_2 u` is surjective onto `ℤ`. -/
+theorem exercise_three_surj {u v : ℤ} (huv : IsCoprime u v) (m : ℤ) :
+    ∃ e : ℤ × ℤ, e.1 * v - e.2 * u = m := by
+  obtain ⟨a, b, hab⟩ := huv
+  exact ⟨(m * b, -(m * a)), by linear_combination m * hab⟩
+
+/-- **Exercise 3 of Section 11.51** (Volume 9 of the handbook). Let `u, v` be coprime and `L = ℤ(u, v)`. Then `(c + L) ∩ pℤ² ≠ ∅` if and only if `p ∣ c_1 v - c_2 u`. -/
+theorem exercise_three {u v : ℤ} (huv : IsCoprime u v) (p : ℤ) (c : ℤ × ℤ) :
+    (∃ (t : ℤ) (w : ℤ × ℤ), c + t • (u, v) = p • w) ↔ p ∣ c.1 * v - c.2 * u := by
+  constructor
+  · rintro ⟨t, w, h⟩
+    have h1 := congrArg Prod.fst h
+    have h2 := congrArg Prod.snd h
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at h1 h2
+    exact ⟨w.1 * v - w.2 * u, by linear_combination v * h1 - u * h2⟩
+  · rintro ⟨m, hm⟩
+    obtain ⟨a, b, hab⟩ := huv
+    refine ⟨-(c.1 * a + c.2 * b), (b * m, -(a * m)), Prod.ext ?_ ?_⟩
+    · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul]
+      linear_combination b * hm - c.1 * hab
+    · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
+      linear_combination -c.2 * hab - a * hm
+
+/-- **Exercise 3 of Section 11.51, the two cases** (Volume 9 of the handbook). For `N = {(1, 0), (0, 1)}` take `L = ℤ(1, -1)` and `c = (1, 0)`: then `c_1 v - c_2 u = -1`, so `c ∉ L + pℤ²` (part 1 of Corollary 11.51.7 applies). For `N = {(p, 0), (0, p)}` take `c = (p, 0)`: then `c ∈ L + pℤ²` (part 2 applies). -/
+theorem exercise_three_cases {p : ℤ} (hp : 2 ≤ p) :
+    (¬ ∃ (t : ℤ) (w : ℤ × ℤ), ((1, 0) : ℤ × ℤ) + t • ((1, -1) : ℤ × ℤ) = p • w) ∧
+      ∃ (t : ℤ) (w : ℤ × ℤ), ((p, 0) : ℤ × ℤ) + t • ((1, -1) : ℤ × ℤ) = p • w := by
+  have huv : IsCoprime (1 : ℤ) (-1) := isCoprime_one_left
+  refine ⟨?_, (exercise_three huv p _).mpr ⟨-1, by ring⟩⟩
+  rw [exercise_three huv p]
+  intro h
+  have h1 : p ∣ -1 := by simpa using h
+  have := Int.le_of_dvd one_pos ((dvd_neg).mp h1)
+  omega
+
+/-- **Exercise 4 of Section 11.51** (Volume 9 of the handbook). In a linearly ordered group, let `δ_1 ≠ δ_2`. Then `δ_1 + min(0, γ + δ_2) < δ_2` or `δ_2 + min(0, γ + δ_1) < δ_1`, for each `γ`. In the handbook `γ = ν(g)`, and the two conditions are those of Theorem 11.51.6 for `j = 1` and `j = 2`. -/
+theorem exercise_four {G : Type*} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G]
+    {δ₁ δ₂ : G} (hδ : δ₁ ≠ δ₂) (γ : G) :
+    δ₁ + min 0 (γ + δ₂) < δ₂ ∨ δ₂ + min 0 (γ + δ₁) < δ₁ := by
+  rcases lt_or_gt_of_ne hδ with h | h
+  · left
+    exact lt_of_le_of_lt (add_le_of_nonpos_right (min_le_left _ _)) h
+  · right
+    exact lt_of_le_of_lt (add_le_of_nonpos_right (min_le_left _ _)) h
+
+/-- **Exercise 6 of Section 11.51** (Volume 9 of the handbook). If `θ ^ p = g z ^ p` and `z ≠ 0`, then `(θ / z) ^ p = g`. So `E(a^{1/p}) = F(g^{1/p})(z)` for `a = g z ^ p`. -/
+theorem exercise_six {K : Type*} [Field K] {p : ℕ} {θ g z : K} (hz : z ≠ 0)
+    (h : θ ^ p = g * z ^ p) : (θ / z) ^ p = g := by
+  rw [div_pow, h, mul_div_assoc, div_self (pow_ne_zero p hz), mul_one]
+
+end Coset
+
+section Hermitian
+
+variable {K : Type*} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
+
+variable {R M : Type*} [CommRing R] [Algebra R K] [AddCommGroup M] [Module K M] [Module R M]
+
+omit [Fact p.Prime] in
+/-- **Example 11.51.10, part 1** (Volume 9 of the handbook). If `W ^ p + W = U ^ p V + U V ^ p`, then `d(UW) = (W + U V ^ p) dU + U ^ (p + 1) dV`, for each derivation. -/
+theorem derivation_UW (D : Derivation R K M) {U V W : K}
+    (hc : W ^ p + W = U ^ p * V + U * V ^ p) :
+    D (U * W) = (W + U * V ^ p) • D U + U ^ (p + 1) • D V := by
+  rw [Derivation.leibniz, T7LineField.derivation_W D hc, smul_add, smul_smul, smul_smul]
+  match_scalars <;> ring
+
+omit [Fact p.Prime] [Module R M] in
+/-- **Example 11.51.10, part 1, the wedge** (Volume 9 of the handbook). For two derivations `D_1, D_2` with values in `K`, `D_1(UW) D_2 V - D_2(UW) D_1 V = (W + U V ^ p)(D_1 U D_2 V - D_2 U D_1 V)`. This is `d(UW) ∧ dV = (W + U V ^ p) dU ∧ dV`, written with `2 × 2` minors as in `T7LineField.pair_iff_minors`. -/
+theorem minor_UW (D₁ D₂ : Derivation R K K) {U V W : K}
+    (hc : W ^ p + W = U ^ p * V + U * V ^ p) :
+    D₁ (U * W) * D₂ V - D₂ (U * W) * D₁ V = (W + U * V ^ p) * (D₁ U * D₂ V - D₂ U * D₁ V) := by
+  rw [derivation_UW D₁ hc, derivation_UW D₂ hc]
+  simp only [smul_eq_mul]
+  ring
+
+omit [Algebra R K] in
+/-- **Example 11.51.10, part 2** (Volume 9 of the handbook). Let `U, V` be algebraically independent over `k` and `W ^ p + W = U ^ p V + U V ^ p`. Then `W + U V ^ p ≠ 0`. The handbook takes `p ≥ 3`. The proof works for each prime `p`, because the coefficient of `U ^ p V` in the relation is `1`. -/
+theorem add_ne_zero_of_algebraicIndependent {k : Type*} [Field k] [Algebra k K] {U V W : K}
+    (hUV : AlgebraicIndependent k ![U, V]) (hc : W ^ p + W = U ^ p * V + U * V ^ p) :
+    W + U * V ^ p ≠ 0 := by
+  intro h0
+  have hW : W = -(U * V ^ p) := eq_neg_of_add_eq_zero_left h0
+  have hp2 : 2 ≤ p := (Fact.out : p.Prime).two_le
+  let P : MvPolynomial (Fin 2) k :=
+    MvPolynomial.monomial (Finsupp.single 0 p + Finsupp.single 1 (p ^ 2)) 1 +
+      MvPolynomial.monomial (Finsupp.single 0 p + Finsupp.single 1 1) 1 +
+      MvPolynomial.monomial (Finsupp.single 0 1 + Finsupp.single 1 p) 2
+  have hmon : ∀ (a b : ℕ) (c : k), MvPolynomial.aeval ![U, V]
+      (MvPolynomial.monomial (Finsupp.single 0 a + Finsupp.single 1 b) c) =
+        algebraMap k K c * (U ^ a * V ^ b) := fun a b c => by
+    rw [MvPolynomial.aeval_monomial, Finsupp.prod_add_index' (fun _ => pow_zero _)
+      (fun _ _ _ => pow_add _ _ _)]
+    simp [Finsupp.prod_single_index]
+  have hP : MvPolynomial.aeval ![U, V] P = 0 := by
+    simp only [P, map_add, hmon, map_one, one_mul, map_ofNat, pow_one]
+    rw [hW, neg_pow, neg_one_pow_char K p, mul_pow, ← pow_mul, ← sq] at hc
+    linear_combination -hc
+  have hP0 := hUV.eq_zero_of_aeval_eq_zero P hP
+  have hne1 : Finsupp.single (0 : Fin 2) p + Finsupp.single 1 (p ^ 2) ≠
+      Finsupp.single 0 p + Finsupp.single 1 1 := by
+    intro h
+    have := DFunLike.congr_fun h 1
+    simp at this
+    nlinarith
+  have hne3 : Finsupp.single (0 : Fin 2) 1 + Finsupp.single 1 p ≠
+      Finsupp.single 0 p + Finsupp.single 1 1 := by
+    intro h
+    have := DFunLike.congr_fun h 0
+    simp at this
+    omega
+  have hcoeff : P.coeff (Finsupp.single 0 p + Finsupp.single 1 1) = 0 := by
+    rw [hP0]
+    rfl
+  simp [P, hne1, hne3] at hcoeff
+
+omit [Fact p.Prime] [CharP K p] in
+/-- **Example 11.51.10, parts 3 and 5, the identities** (Volume 9 of the handbook). Let `a_1 = x_2 ^ p U W + x_3 ^ p V`, `θ ^ p = a_1` and `x_3 ≠ 0`. With `q = x_2 / x_3` we get `(θ / x_3) ^ p = q ^ p U W + V`, and `g = x_3 ^ (-p) a_1 = q ^ p U W + V`. -/
+theorem div_pow_eq_of_pow {x₂ x₃ U V W θ : K} (hx₃ : x₃ ≠ 0)
+    (hθ : θ ^ p = x₂ ^ p * (U * W) + x₃ ^ p * V) :
+    (θ / x₃) ^ p = (x₂ / x₃) ^ p * (U * W) + V ∧
+      (x₃ ^ p)⁻¹ * (x₂ ^ p * (U * W) + x₃ ^ p * V) = (x₂ / x₃) ^ p * (U * W) + V := by
+  have h3 : x₃ ^ p ≠ 0 := pow_ne_zero p hx₃
+  refine ⟨?_, ?_⟩
+  · rw [div_pow, div_pow, hθ]
+    field_simp
+  · rw [div_pow]
+    field_simp
+
+end Hermitian
 
 end T7FreeRank
 
