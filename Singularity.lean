@@ -349,6 +349,7 @@ import Singularity.Valuation.T7LineField
 import Singularity.Valuation.T7MonomialVariables
 import Singularity.Valuation.T7RigidShape
 import Singularity.Valuation.T7RigidDegreeFour
+import Singularity.Valuation.T7FreeRank
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof
