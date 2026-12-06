@@ -43361,3 +43361,219 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.53.8 of the handbook: the derivative of m zeta^(a+1) t^n when n = 0 in K. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.finite_of_contraction_square
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.52.1, part 1, of the handbook: the contraction of supports for psi^2 + A psi + sum nu_sigma psi_sigma + alpha. A set of exponents with values in [gamma_0, Lambda) that is closed under the two steps A = (sigma + L) + (A'' - sigma)/2 and A = (tau + L) + (A'' - sigma - 2 tau)/4 is finite. The facts on the supports of Hahn series are hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.not_injective_of_contraction_square
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.52.1, part 1, of the handbook: the exponents of an arc cannot satisfy the closure of finite_of_contraction_square. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.fourth_class_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.52.1, part 2, of the handbook: in characteristic 2, psi^4 + A psi^2 + alpha is the sum of x^rho T_rho^2 with T_rho = [rho = 0] psi^2 + A_rho psi + alpha_rho. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.fourth_class_zero_bounds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.52.1, part 2, of the handbook: the bounds w(A_0) >= Lambda and w(psi^2 + A_0 psi + alpha_0) >= 2 Lambda. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.hasseDeriv_degree_eight
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, the setting and Exercise 1, of the handbook: the Hasse derivatives F^[1] to F^[8] of a polynomial of degree at most 8 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.add_pow_le_eight
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52 of the handbook: the expansions of (s + e)^h in characteristic 2 for h = 3 to 8. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.taylor_degree_eight
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 1, of the handbook: the seven Taylor identities of the setting in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.rho_formula
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, the setting, of the handbook: in characteristic 2 the last Taylor identity gives f = sum x^rho R_rho^2 with R_rho = D + Y eps + sum lambda_sigma eps_sigma + W eps^2 + Z'' + a_8 eps^4. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.value_V
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, the setting, of the handbook: the bounds (V) on the values of the terms of Z''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.deep_bound
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, the statement (M) and Exercise 5, of the handbook: for a deep index j, a gamma_j >= b Lambda + c gamma_J when a = b + c, c >= 1 and a <= 8. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.exists_deep_index
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, the setting, of the handbook: deep indices j >= J with 3 (Lambda - gamma_j) <= delta exist. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.ge_sub_of_deep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, the setting, of the handbook: 3 (Lambda - gamma_j) <= delta gives gamma_j >= Lambda - delta/r for r = 1, 2, 3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.deepTriples
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52 of the handbook: the twelve triples (a, b, c) of the instances of (M) in the proofs of Theorems 11.52.3, 11.52.4 and 11.52.5. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.exercise5_triples
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 5, of the handbook: each triple of deepTriples has a = b + c, c >= 1 and a <= 7. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.deep_bound_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 5, of the handbook: each triple of deepTriples gives an instance of (M). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.add_mul_le_of_forall_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52 of the handbook: the passage to the limit, from beta + l gamma_j < v for each j >= J to beta + l Lambda <= v. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.shift_bound
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52 of the handbook: the transport of the bounds from the pair J, a gamma_j - c gamma_J >= (a - c) gamma_j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.boundary_bounds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.2 of the handbook: the bounds of the proof, with kappa = beta + Lambda. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.step_three_bounds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.3, Steps 3 and 5, of the handbook: the bounds for a deep index. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.step_five_bounds_eight
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.3, Step 5 (iii) and (iv), of the handbook: the bounds of the terms of Z''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.height_two_bounds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.4, Step 3, of the handbook: the bounds for a deep index. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.row_seven_step
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5 of the handbook: the step of the row 7, kappa_7 + (7 - h) gamma_j > w(K). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.odd_heights_bounds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5 of the handbook: the bounds for a deep index at the heights 3, 5 and 6. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.height_eight_bounds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, the height eight and Exercise 6, of the handbook: the bounds with kappa_7 = beta + Lambda. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.square_tie
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorems 11.52.2, 11.52.3 (Step 3) and 11.52.5 (height 3) of the handbook: in characteristic 2, G psi^2 + C_j = F^[1](psi) + F^[5](s) eps^4 + a_7 eps^6. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.quartic_tie
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5, the height 5, of the handbook: in characteristic 2, G psi^4 + H psi^2 + C_j = F^[1](psi) + a_7 eps^6. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.height_six_tie
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5, the height 6, of the handbook: in characteristic 2, G psi^2 + H psi + C = F^[4](psi) + a_7 eps^3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.height_six_theta
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5, the height 6, of the handbook: in characteristic 2, G psi^2 + H psi + C is the sum of x^rho theta_rho^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.step_six_eight
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.3, Step 6, of the handbook: W psi^2 + Y psi + sum lambda_sigma psi_sigma + N = R + Z'' + a_8 eps^4. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.step_four_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.4, Step 4, of the handbook: the identity (s + eps) + N/Y + sum lambda_sigma/Y (s_sigma + eps_sigma) = (R + Z)/Y. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.div_two_terms
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorems 11.52.2, 11.52.3 and 11.52.5 of the handbook: the division (G u + H v + C)/G = u + (H/G) v + C/G. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.div_quadratic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.3, Step 6, of the handbook: the division by W_j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.pow_five_char_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5, the height 5, of the handbook: u (z + c)^5 = u (z^5 + c z^4 + c^4 z + c^5) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.pow_six_char_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5, the height 6, of the handbook: u (z + c)^6 = u (z^6 + c^2 z^4 + c^4 z^2 + c^6) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.pow_seven_char_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5, the height 7, of the handbook: u (z + c)^7 has all eight terms in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.pow_eight_char_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.52.6, part 2, of the handbook: u (z + c)^8 = u (z^8 + c^8) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.exponent_const_smul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorems 11.52.3 and 11.52.4, Step 1, of the handbook: E_j = B_j + l M_{j+1} for two consecutive pairs gives B_{j+1} = B_j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.coeff_even_poly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 2, of the handbook: the coefficients of C u_0 + C u_2 X^2 + C u_4 X^4 + C u_6 X^6. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.exercise2_five
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 2, of the handbook: for Q = u_1 z + u_3 z^3 + u_5 z^5 with u_5 /= 0 in characteristic 2, ord_c Q'' >= 4 if and only if u_1 = u_5 c^4 and u_3 = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.exercise2_seven
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 2, of the handbook: for Q of degree 7 with u_7 /= 0 in characteristic 2, ord_c Q'' >= 6 if and only if u_1 = u_7 c^6, u_3 = u_7 c^4 and u_5 = u_7 c^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.exercise2_parity
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 2, of the handbook: the parities of C(5, l), C(7, l) and of C(l, i) for l <= 8. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.example_eight_derivative_five
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.8 of the handbook: the derivative of c^4 z + z^5 is (z + c)^4 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.example_eight_derivative_seven
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.8 of the handbook: the derivative of c^6 z + c^4 z^3 + c^2 z^5 + z^7 is (z + c)^6 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.example_eight_hasse
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.8 of the handbook: the Hasse derivatives of x (t + s)^5, x (t + s)^7 and x (t + s)^6 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.example_boundary_coeffs
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.9 of the handbook: the coefficients of x (t + s)^4 + y (t + s)^3 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.example_boundary_psi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.9 of the handbook: the polynomial Psi_j in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.example_boundary_hasse
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.9 of the handbook: the first Hasse derivative of x (t + s)^4 + y (t + s)^3 is y (t + s)^2 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.exercise3_exponents
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 3, of the handbook: the exponents M_1, M_2, M_3, E_0 and E_1 of the Pell arc for h = 5, and the kinds of the pairs 0 and 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.exercise3_values
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 3, of the handbook: the values g_0 = -4 + 6 sqrt 2, g_1 = 11 - 4 sqrt 2 and the gap 20 - 14 sqrt 2 > 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.thetaVec
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.9 of the handbook: the integer vectors of the powers of theta = sqrt 2 - 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.thetaVec_val
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 4, of the handbook: p_i + q_i sqrt 2 = (sqrt 2 - 1)^i. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.boundaryM
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.9 of the handbook: the exponents M_i = (1 - p_i, -q_i) of the arc. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.exercise4_vectors
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 4, of the handbook: theta^2, theta^3, theta^4, the exponents M_0 to M_4 and the steps n_0 to n_3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidDegreeEight.exercise4_arc_values
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 4, of the handbook: w(M_i) = 1 - theta^i, w(n_i) = theta^i (2 - sqrt 2) > 0 and w(M_i) tends to 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
