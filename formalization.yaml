@@ -40653,3 +40653,219 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.8 of the handbook: if tau x_2^p = s mu with mu in the maximal ideal of R'' and 2 a unit, then J_(D'')(a) = s^2 R''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.cls
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.47, of the handbook: the vector in Z^m of a class rho in C_p = {0, ..., p - 1}^m. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.exists_cls
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.47, of the handbook: each A in Z^m is cls rho + p B for some class rho. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.cls_inj
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.47, of the handbook: the class rho of A modulo p Z^m is unique. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.cls_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.47, of the handbook: the class of A is 0 if and only if A is in p Z^m. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.classXor
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.47, of the handbook: the sum sigma (+) rho modulo 2 of two classes in C_2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.classDiff
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.47, of the handbook: the class sigma \ rho, with the entry 1 exactly where sigma has 1 and rho has 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.cls_add_cls_classXor
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 1, the first identity, of the handbook: sigma + (sigma (+) rho) = rho + 2 (sigma \ rho). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.two_smul_cls_classDiff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 1, the second identity, of the handbook: 2 (sigma \ rho) + rho - (sigma (+) rho) = sigma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.sum_sq_add_mul_sum_sq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 2, of the handbook, the identity of the proof: in characteristic 2, sum_rho x^rho a_rho^2 + t sum_rho x^rho b_rho^2 = sum_rho x^rho (a_rho + sum_sigma x^(sigma \ rho) u_sigma b_(sigma (+) rho))^2 for t = sum_sigma x^sigma u_sigma^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.exercise1_check
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 1, the check of Lemma 11.47.1, part 2, for m = 1 and F = x^3 t^3, of the handbook. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.mul_sum_sq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.6, part 2, of the handbook, the identity of the proof: in characteristic 2, (sum_sigma x^sigma e_sigma^2) (sum_rho x^rho b_rho^2) = sum_rho x^rho (sum_sigma x^(sigma \ rho) e_sigma b_(sigma (+) rho))^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.degree_two_sum_sq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 4 of the proof, of the handbook: in characteristic 2, a_0 + a_1 t + a_2 t^2 = sum_rho x^rho R_rho^2 with R_rho = a_(0,rho) + a_(2,rho) t + sum_sigma x^(sigma \ rho) a_(1, sigma (+) rho) u_sigma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.IsFrobSum
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1 of the handbook: y is a sum sum_rho x^rho r_rho^p over the classes. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.isFrobSum_monomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 1, of the handbook, one monomial: x^A r^p with A = rho + p B is x^rho (x^B r)^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.frobSum
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1 of the handbook: the sums sum_rho x^rho r_rho^p form a subsemiring in characteristic p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.evalHom
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1 of the handbook: the evaluation F |-> F(x, phi) of k[x^(+-1), t] in a commutative k-algebra. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.map_evalHom
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1 of the handbook: an algebra map commutes with the evaluation, f(F(x, Phi)) = F(f(x), f(Phi)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.isFrobSum_eval
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 1, the existence, of the handbook: for k perfect of characteristic p, F(x, sum_sigma x^sigma u_sigma^p) = sum_rho x^rho r_rho^p in each commutative k-algebra of characteristic p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.URing
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1 of the handbook: the ring k[x^(+-1), u] with the variables u_sigma, sigma in C_p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.tEval
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1 of the handbook: the substitution t |-> sum_sigma x^sigma u_sigma^p from k[x^(+-1), t] to k[x^(+-1), u]. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.eq_zero_of_sum_xc_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, the uniqueness, of the handbook: if sum_rho x^rho D_rho^p = 0 in k[x^(+-1)][N] and b |-> p b is injective on N, then each D_rho = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.existsUnique_components
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 1, of the handbook: for k perfect of characteristic p there are unique R_rho in k[x^(+-1), u] with F(x, sum_sigma x^sigma u_sigma^p) = sum_rho x^rho R_rho^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.eval_eq_sum_components
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 1, the value at phi, of the handbook: F(x, sum_sigma x^sigma phi_sigma^p) = sum_rho x^rho R_rho(x, (phi_sigma))^p in each commutative k-algebra. The projections e_rho of the Hahn field are not in Lean. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.components_eq_of_char_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 2, of the handbook: for p = 2 and F = sum_rho x^rho P_rho^2 + t sum_rho x^rho Q_rho^2, R_rho = P_rho(x, t) + sum_sigma x^(sigma \ rho) u_sigma Q_(sigma (+) rho)(x, t) with t = sum_sigma x^sigma u_sigma^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.existsUnique_frob_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 3, of the handbook: if each exponent of t in F is a multiple of p (that is, dF/dt = 0), then F = sum_rho x^rho R_rho^p with unique R_rho in k[x^(+-1), t]. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.eval_eq_sum_frob
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 3, the value at phi, of the handbook: if F = sum_rho x^rho R_rho^p, then F(x, phi) = sum_rho x^rho R_rho(x, phi)^p. The projections e_rho of the Hahn field are not in Lean. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.hasseDeriv_succ_X_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 2, of the handbook, a step: (t G)^[l + 1] = t G^[l + 1] + G^[l] for the Hasse derivatives. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.exercise2_derivative
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 2, the first claim, of the handbook: for p = 2 and F = P + t Q with P, Q in k[t^2], dF/dt = Q. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.exercise2_odd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 2, the second claim, of the handbook: F^[2l + 1] = Q^[2l]. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.exercise2_even
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 2, the third claim, of the handbook: F^[2l] = P^[2l] + t Q^[2l]. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.mem_leadingLine_filter
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.2, part 1, of the handbook, a step: a point of the leading line in a part of the support is a point of the leading line of this part. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.le_of_mem_leadingLine_rowZero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.2, part 1, of the handbook: if (E, 0) is a point of the leading line for w_(1,j), then no point (A, 0) of the row 0 has a smaller value, so E is the initial exponent of the row 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.lt_of_eq_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.2, part 1, of the handbook: if g_(j+1) = g_j + h w(n_(j+1)) for j >= J with h >= 1 and w(n_i) > 0, then g_j increases strictly. The relation is Lemma 11.45.3 and is a hypothesis. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.exists_eq_add_smul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.2, part 2, of the handbook, a step: if E_(j+1) = E_j + h n_(j+1) for j >= J and p | h, then E_j - E_J is in p Z^m. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.exists_class_rowZero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.2, part 2, of the handbook: if E_(j+1) = E_j + h n_(j+1) for j >= J (Lemma 11.45.3, part 2, a hypothesis), p | h and E_J is not in p Z^m, then the class rho* of E_j does not depend on j >= J and rho* is not 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.substT_twist_single
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the remark after Theorem 11.47.4 of the handbook, a step: the twist t |-> t^p on a monomial. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.taylorPoly_twist
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the remark after Theorem 11.47.4 of the handbook, the literal Frobenius twist: for F_0 = G(x, t^p), Psi_j(T) = Psi^G_j(T^p), where Psi^G_j is the Taylor polynomial of G along the arc psi^(p) = sum_i c_i^p x^(p M_(i+1)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.coeff_one_X_add_C_sq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 1 of the proof, of the handbook: in characteristic 2, (zeta + c)^2 has no term in zeta. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.exponent_rowTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 2 of the proof, of the handbook: if E_j - 2 n_j = B* + 2 M_j, then E_j = B* + 2 M_(j+1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.eq_mul_sq_of_add_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 2 of the proof, of the handbook: in characteristic 2, u + b c^2 = 0 gives u = b c^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.add_le_of_forall_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 2 of the proof, of the handbook: if beta* + gamma_j < v for each j and gamma_j tends to Lambda, then beta* + Lambda <= v. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.taylor_degree_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 3 of the proof, of the handbook: in characteristic 2 the Taylor formula of degree 2 is exact, F_0(y + e) = F_0(y) + a_1 e + a_2 e^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.cancel_char_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 3 of the proof, of the handbook: the initial terms b c^2 cancel in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.step_five_bound
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 5 of the proof, of the handbook: from 2 w(a_(1, sigma (+) rho*)) + w(sigma (+) rho*) >= beta* + Lambda and 2 w(a_(2, rho*)) + w(rho*) = beta*, the element lambda_sigma has w(lambda_sigma) >= (Lambda + w(sigma)) / 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.step_six
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 6 of the proof, of the handbook: if A = L + (A'''' - sigma) / 2 and w(L) >= (Lambda + w(sigma)) / 2, then Lambda - w(A'''') >= 2 (Lambda - w(A)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.finite_of_contraction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Steps 6 and 7 of the proof, of the handbook, the contraction of supports: a set of exponents with values in [gamma_0, Lambda) in which each element is in a finite set T_0 or has the form L + (A'''' - sigma) / 2 of Step 6 with L in a finite set is finite. The facts of Steps 5 and 6 about the arc are the hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.not_injective_of_contraction
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 7 of the proof, of the handbook: the infinitely many distinct exponents of an arc cannot have the closure of the contraction of supports. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.example_exponents
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.47.10 of the handbook: for D = (11, 2) the exponents D + 2 M_1, ..., D + 2 M_4 of the Pell arc are (9, 4), (15, 0), (1, 10) and (35, -14), and rho* = (1, 0). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.example_values
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.47.10 of the handbook: 9 + 4 sqrt 2 < 15 < 1 + 10 sqrt 2 and 35 - 14 sqrt 2 > Lambda = 1 / sqrt 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.exercise3_F₁
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 3, of the handbook: the substitution t = x^(n_0) (1 + t_1) maps F_0 to F_1 = x_1^9 x_2^4 t_1^2 + x_1^15 + x_1 x_2^10 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.exercise3_F₂
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 3, of the handbook: the substitution t_1 = x^(n_1) (1 + t_2) maps F_1 to F_2 = x_1^15 t_2^2 + x_1 x_2^10 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.pellM_mod_two_periodic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 6, of the handbook: the classes of the M_i of the Pell arc modulo 2 have the period 4. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.pellM_class_frequently
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 6, of the handbook: each of the four classes of {0, 1}^2 contains M_(j+1) for infinitely many j, so Sigma(psi) = {0, 1}^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7RigidShape.hasSum_two_pellVec
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 6, of the handbook: the doubled Pell arc has the bound sqrt 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
