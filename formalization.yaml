@@ -41299,24 +41299,28 @@ status:
       note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). The field K'''' = k(X, u, v) in Ω has derivations ∂_u and ∂_v over k(X) with ∂_u u = 1, ∂_u v = 0, ∂_v u = 0 and ∂_v v = 1, and each of them has a bound w(∂ z) ≤ w(e) w(z) for a nonzero e.'
     - name: Singularity.T5GoodPairPDegree.BoundedPartialDerivations
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Theorem B of the referee report. Let W have rank one. If the distance of u from k(X)^ac is finite and v has a finite distance and the transcendental type over k(X, u), then k(X, u, v) has bounded partial derivatives ∂_u and ∂_v (Lemma 9.4.2 of the handbook and Theorem A of the report). This is a definition of a proposition, not an axiom. It is open in Lean.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Theorem B of the referee report. Let W have rank one. If the distance of u from k(X)^ac is finite and v has a finite distance and the transcendental type over k(X, u), then k(X, u, v) has bounded partial derivatives ∂_u and ∂_v (Lemma 9.4.2 of the handbook and Theorem A of the report). This is a definition of a proposition, not an axiom. Proved as T5GoodPairPDegree.boundedPartialDerivations_holds (issue #678).'
+    - name: Singularity.T5GoodPairPDegree.boundedPartialDerivations_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Theorem B of the referee report (B2.24.6 of the note N1): the statement BoundedPartialDerivations holds. The derivation ∂_u of k(X, u) comes from Lemma 9.4.2 of the handbook, its extension to k(X, u, v) with ∂_u v = 0 comes from Theorem A of the report, and ∂_v comes from Lemma 9.4.2. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5GoodPairPDegree.not_isDiscontinuous_fieldIn_of_isHenselianGoodPair
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Theorem C of the referee report, under Theorem B. Let F be immediate over K₀, let (C) fail, and let (u, v) be a henselian good pair of N₂. Then K₀(u, v) with the presentation (u, v) has full p-degree: the distances of u from K₀(u^p, v) and of v from K₀(u, v^p) are finite. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Theorem C of the referee report. Let F be immediate over K₀, let (C) fail, and let (u, v) be a henselian good pair of N₂. Then K₀(u, v) with the presentation (u, v) has full p-degree: the distances of u from K₀(u^p, v) and of v from K₀(u, v^p) are finite. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5GoodPairPDegree.not_isHenselianGoodPair_of_isDiscontinuous
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Corollary E of the referee report, the p-degree form, under Theorem B. If (C) fails and K₀(u, v) with the presentation (u, v) is discontinuous, then (u, v) is not a henselian good pair of N₂. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Corollary E of the referee report, the p-degree form. If (C) fails and K₀(u, v) with the presentation (u, v) is discontinuous, then (u, v) is not a henselian good pair of N₂. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5GoodPairPDegree.not_exists_isHenselianGoodPair_of_isClassO
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Corollary D of the referee report, at one field. Under Theorem B, Theorem 9.8.4 and FullPDegreeTauOneEmpty, no field of (O) with τ = 1 has a henselian good pair. The proof applies FullPDegreeTauOneEmpty to K₀(u, v). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Corollary D of the referee report, at one field. Under Theorem 9.8.4 (TwoAgainstOne), no field of (O) with τ = 1 has a henselian good pair. The proof applies T5TauOnePDegree.fullPDegreeTauOneEmpty_holds to K₀(u, v). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5GoodPairPDegree.classOTauOneEmpty_of_algebraicTypeTerminationClassOTauOne
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Corollary D of the referee report. Under Theorem B, Theorem 9.8.4 and FullPDegreeTauOneEmpty, (TERM)_{(O),τ=1} gives ClassOTauOneEmpty. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Corollary D of the referee report. Under Theorem 9.8.4 (TwoAgainstOne), (TERM)_{(O),τ=1} gives ClassOTauOneEmpty. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5GoodPairPDegree.algebraicTypeTerminationClassOTauOne_of_classOTauOneEmpty
       kind: theorem
       status: proved
@@ -41324,7 +41328,7 @@ status:
     - name: Singularity.T5GoodPairPDegree.algebraicTypeTerminationClassOTauOne_iff_classOTauOneEmpty
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Corollary D of the referee report, the equivalence. Under Theorem B, Theorem 9.8.4 and FullPDegreeTauOneEmpty, (TERM)_{(O),τ=1} holds if and only if (O) has no field with τ = 1. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Corollary D of the referee report, the equivalence. Under Theorem 9.8.4 (TwoAgainstOne), (TERM)_{(O),τ=1} holds if and only if (O) has no field with τ = 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5GoodPairPDegree.algebraicTypeTerminationClassOTauOne_of_classOEmpty
       kind: theorem
       status: proved
@@ -41337,3 +41341,55 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). In T5FrobeniusGrading.T5OpenHypotheses, the field exchange (WSLE) gives the field terminationClassOTauOne. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BoundedDerivationExtension.localizationDerivation
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), bounded derivations of a simple transcendental extension B(t) in an algebraically closed valued field (Theorem A of the referee report on the henselian good pairs). A k-derivation of R extends to each localization of R, since the localization is formally étale over R.'
+    - name: Singularity.BoundedDerivationExtension.localizationDerivation_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), bounded derivations of a simple transcendental extension B(t) in an algebraically closed valued field (Theorem A of the referee report on the henselian good pairs). The extension of a derivation to a localization agrees with it on R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BoundedDerivationExtension.polyDerivation
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), bounded derivations of a simple transcendental extension B(t) in an algebraically closed valued field (Theorem A of the referee report on the henselian good pairs). The derivation P ↦ P^d + a P′ of E[X], where P^d applies the derivation d to each coefficient.'
+    - name: Singularity.BoundedDerivationExtension.ratFuncDerivation
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), bounded derivations of a simple transcendental extension B(t) in an algebraically closed valued field (Theorem A of the referee report on the henselian good pairs). The extension of a derivation of E[X] to the field RatFunc E of rational functions.'
+    - name: Singularity.BoundedDerivationExtension.transportDerivation
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), bounded derivations of a simple transcendental extension B(t) in an algebraically closed valued field (Theorem A of the referee report on the henselian good pairs). A derivation moved along a ring isomorphism. It is linear over k if it is zero on the image of k.'
+    - name: Singularity.BoundedDerivationExtension.exists_derivation_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), bounded derivations of a simple transcendental extension B(t) in an algebraically closed valued field (Theorem A of the referee report on the henselian good pairs). Let t be transcendental over E, let d be a derivation of E over k and let a ∈ E. Then E(t) has a derivation over k that extends d and sends t to a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BoundedDerivationExtension.coeffDeriv
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), bounded derivations of a simple transcendental extension B(t) in an algebraically closed valued field (Theorem A of the referee report on the henselian good pairs). The polynomial P^D: the derivation D is applied to each coefficient of P.'
+    - name: Singularity.BoundedDerivationExtension.derivation_eval
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), bounded derivations of a simple transcendental extension B(t) in an algebraically closed valued field (Theorem A of the referee report on the henselian good pairs). The chain rule D(P(x)) = P^D(x) + P′(x) D(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BoundedDerivationExtension.valuation_eval_derivative_mul_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), bounded derivations of a simple transcendental extension B(t) in an algebraically closed valued field (Theorem A of the referee report on the henselian good pairs). The logarithmic derivative of a polynomial over an algebraically closed field: if v(y) ≤ v(s - β) for each root β of P, then v(P′(s) y) ≤ v(P(s)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BoundedDerivationExtension.valuation_derivation_div_mul_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), bounded derivations of a simple transcendental extension B(t) in an algebraically closed valued field (Theorem A of the referee report on the henselian good pairs). The quotient rule for bounds: if v(D a) c ≤ d v(a) and v(D b) c ≤ d v(b), then v(D(a/b)) c ≤ d v(a/b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BoundedDerivationExtension.valuation_derivation_mul_le_of_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), bounded derivations of a simple transcendental extension B(t) in an algebraically closed valued field (Theorem A of the referee report on the henselian good pairs). Lemma 9.4.2 of the handbook for one element (B2.24.4 of the note N1). Let D be zero on B with D t = 1, and let v(y) ≤ v(t - a) for each a algebraic over B. Then v(D z) v(y) ≤ v(z) for each z ∈ B(t). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BoundedDerivationExtension.valuation_derivation_mul_le_of_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), bounded derivations of a simple transcendental extension B(t) in an algebraically closed valued field (Theorem A of the referee report on the henselian good pairs). Theorem A of the referee report (B2.24.5 of the note N1). Let D map B to B with v(D z) c ≤ d v(z) on B, and D t = 0. Let t have the algebraic point condition over B and v(y) ≤ v(t - b) for each b ∈ B. Then v(D z) c v(y) ≤ d v(t) v(z) for each z ∈ B(t). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BoundedDerivationExtension.exists_bound_of_forall
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), bounded derivations of a simple transcendental extension B(t) in an algebraically closed valued field (Theorem A of the referee report on the henselian good pairs). A bound v(D z) v(y₁) ≤ v(y₂) v(z) with y₁ ≠ 0 gives a bound w(D z) ≤ w(e) w(z) with a nonzero e in the field, if the field has a nonzero element of value less than 1 and the value group is archimedean. The axioms are propext, Classical.choice and Quot.sound.'

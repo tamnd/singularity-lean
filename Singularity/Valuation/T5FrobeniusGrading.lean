@@ -609,7 +609,7 @@ structure T5OpenHypotheses (p : ℕ) : Prop
   exchange : T5CellThree.WeakSecondLevelExchange.{u} p
   /-- HR4 on cell 4 with `τ = 2`. -/
   terminationTauTwo : T5HenselDescent.AlgebraicTypeTerminationTauTwo.{u} p
-  /-- HR4 on the fields of (O) with `τ = 1`. This field follows from the field `exchange`: WSLE is equivalent to "(O) is empty", and an empty class (O) makes this statement true with no content (`Singularity.T5GoodPairPDegree.terminationClassOTauOne_of_exchange`). Under Theorem 9.8.4, the negative answer to Question 9.11.21 and Theorem B of the referee report on the henselian good pairs, it is equivalent to "(O) has no field with `τ = 1`" (`Singularity.T5GoodPairPDegree.algebraicTypeTerminationClassOTauOne_iff_classOTauOneEmpty`). -/
+  /-- HR4 on the fields of (O) with `τ = 1`. This field follows from the field `exchange`: WSLE is equivalent to "(O) is empty", and an empty class (O) makes this statement true with no content (`Singularity.T5GoodPairPDegree.terminationClassOTauOne_of_exchange`). Under Theorem 9.8.4, it is equivalent to "(O) has no field with `τ = 1`" (`Singularity.T5GoodPairPDegree.algebraicTypeTerminationClassOTauOne_iff_classOTauOneEmpty`). -/
   terminationClassOTauOne : T5ClassO.AlgebraicTypeTerminationClassOTauOne.{u} p
   /-- HR5. -/
   inseparable : T5Assembly.PurelyInseparableSecondLevel.{u} p
