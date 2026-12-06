@@ -42,7 +42,6 @@ Each is a definition of a proposition, not an axiom. Each quantifies over all se
 * `ReverseApproximation p`: Theorem 9.71.8, part 6. For `n ≥ 1` there is `bₙ` algebraic over `U` with `ν(t₁ - bₙ) = nζ + θₙ + σₙ₊₁`.
 * `TowerInHenselization p`: Theorem 9.71.8, part 5. The algebraic part of `F^h` over `E` is infinite over `h(E)`, in the form `IsAlgebraicPartInfinite`.
 * `ClosureFormFails p`: Theorem 9.71.9, part 4. Condition (C) fails.
-* `TowerValuation p`: Step 1 of the proof of Theorem 9.71.8. Each root `sₙ` has `ν(sₙ) = σₙ` for `n ≥ 1`.
 
 ## What is not proved
 
@@ -292,6 +291,52 @@ theorem orderTop_pseudoLimit_sub (a : ℕ → HahnSeries ℝ k)
     intro j hj
     rw [HahnSeries.coeff_sub, sub_eq_zero]
     exact limCoeff_eq a h.monotone hj
+
+theorem seqSeries_congr {e e' : ℕ → ℝ} (h : e = e') (he : StrictMono e) (he' : StrictMono e')
+    (a : ℕ → k) : seqSeries e he a = seqSeries e' he' a := by
+  subst h
+  rfl
+
+/-- A tail bound: `seqSeries e 1` minus its first `N` terms has order at least `e N`. -/
+theorem le_orderTop_seqSeries_sub (e : ℕ → ℝ) (he : StrictMono e) (N : ℕ) :
+    ((e N : ℝ) : WithTop ℝ) ≤
+      (seqSeries e he (fun _ => (1 : k)) - ∑ j ∈ Finset.range N, single (e j) (1 : k)).orderTop := by
+  rw [le_orderTop_iff_forall]
+  intro x hx
+  rw [WithTop.coe_lt_coe] at hx
+  rw [HahnSeries.coeff_sub, coeff_sum, sub_eq_zero]
+  by_cases hxr : x ∈ Set.range e
+  · obtain ⟨i, rfl⟩ := hxr
+    have hi : i < N := he.lt_iff_lt.1 hx
+    rw [coeff_seqSeries, Finset.sum_eq_single i]
+    · rw [coeff_single_same]
+    · intro j _ hji
+      exact coeff_single_of_ne (he.injective.ne hji.symm)
+    · intro h
+      exact absurd (Finset.mem_range.2 hi) h
+  · rw [coeff_seqSeries_of_not_mem he _ hxr]
+    symm
+    refine Finset.sum_eq_zero fun j _ => coeff_single_of_ne ?_
+    rintro rfl
+    exact hxr ⟨j, rfl⟩
+
+theorem orderTop_seqSeries_one (e : ℕ → ℝ) (he : StrictMono e) :
+    (seqSeries e he (fun _ => (1 : k))).orderTop = e 0 := by
+  apply le_antisymm
+  · apply orderTop_le_of_coeff_ne_zero (g := e 0)
+    rw [coeff_seqSeries]
+    exact one_ne_zero
+  · simpa using le_orderTop_seqSeries_sub (k := k) e he 0
+
+theorem le_orderTop_pow {x : HahnSeries ℝ k} {c : ℝ} (hx : (c : WithTop ℝ) ≤ x.orderTop) {q : ℕ}
+    (hq : 1 ≤ q) : ((q * c : ℝ) : WithTop ℝ) ≤ (x ^ q).orderTop := by
+  rcases eq_or_ne x 0 with rfl | h0
+  · rw [zero_pow (by omega), orderTop_zero]
+    exact le_top
+  · obtain ⟨r, hr⟩ := WithTop.ne_top_iff_exists.1 (orderTop_ne_top.2 h0)
+    rw [orderTop_pow_of_eq hr.symm, WithTop.coe_le_coe]
+    rw [← hr, WithTop.coe_le_coe] at hx
+    exact mul_le_mul_of_nonneg_left hx (Nat.cast_nonneg q)
 
 end PseudoLimit
 
@@ -666,11 +711,6 @@ def ClosureFormFails (p : ℕ) : Prop :=
     (S : FexSetting p k),
     ¬ ∃ t : S.Om, T4ClosureForm.IsCompleteOverFirstLevelIn k S.V S.W S.x t
 
-/-- **Step 1 of the proof of Theorem 9.71.8** (Volume 9 of the handbook). Each root `sₙ` of the tower has `ν(sₙ) = σₙ = εₙ/Qₙ` for `n ≥ 1`. The handbook proves `ν(sₙ - gₙ) ≥ μₙ > σₙ` by induction on `n`, from `(sₙ - gₙ)^{qₙ} - z(sₙ - gₙ) = (sₙ₋₁ - gₙ₋₁) + zgₙ` in characteristic `p`. This is a definition of a proposition, not an axiom. -/
-def TowerValuation (p : ℕ) : Prop :=
-  ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)]
-    (D : FexData p k) (n : ℕ), 1 ≤ n → (D.s n).orderTop = (sig D.q₁ D.ε n : ℝ)
-
 /-! ### The setting exists -/
 
 namespace FexData
@@ -737,20 +777,198 @@ theorem nonempty (hp : p.Prime) [IsAlgClosed (HahnSeries ℝ k)] : Nonempty (Fex
     rw [Nat.add_sub_cancel, hss]
     exact hroot _ _
 
-variable [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)]
+/-! ### Step 1 of the proof of Theorem 9.71.8: `ν(sₙ) = σₙ` -/
 
-/-- `aₙ₊₁ - aₙ = mₙsₙ₊₁`, so `ρₙ = θ₁ + ⋯ + θₙ + σₙ₊₁`, from `TowerValuation`. -/
-theorem orderTop_an_succ_sub (hT : TowerValuation.{u} p) (D : FexData p k) (n : ℕ) :
+variable (D : FexData p k)
+
+theorem Qpos (n : ℕ) : (0 : ℝ) < Qn D.q₁ n := by
+  exact_mod_cast Qn_pos (le_trans (by norm_num) D.le_q₁) n
+
+theorem one_le_Qn (n : ℕ) : (1 : ℝ) ≤ Qn D.q₁ n := by
+  exact_mod_cast Qn_pos (le_trans (by norm_num) D.le_q₁) n
+
+theorem sixteen_le_qn (n : ℕ) : (16 : ℝ) ≤ qn D.q₁ n := by
+  exact_mod_cast D.le_q₁.trans (le_qn _ n)
+
+theorem Qn_succ_eq (n : ℕ) : (Qn D.q₁ (n + 1) : ℝ) = Qn D.q₁ n * qn D.q₁ (n + 1) := by
+  rw [Qn, Finset.prod_range_succ]
+  push_cast
+  rfl
+
+theorem qn_succ_eq (n : ℕ) : qn D.q₁ (n + 1) = p ^ (D.r * 2 ^ n) := by
+  rw [qn, Nat.add_sub_cancel, D.q₁_eq, ← pow_mul]
+
+theorem gs_mono (n : ℕ) : StrictMono fun j => D.ε (j + n) / (Qn D.q₁ n : ℝ) := fun _ _ h =>
+  (div_lt_div_iff_of_pos_right (D.Qpos n)).2 (D.ε_mono (by omega))
+
+/-- The series `gₙ = ∑_{j ≥ n} t^{εⱼ/Qₙ}` of Setting 9.71.6, (e). -/
+noncomputable def gs (n : ℕ) : HahnSeries ℝ k := seqSeries _ (D.gs_mono n) fun _ => 1
+
+theorem gs_zero : D.gs 0 = D.s 0 := by
+  rw [D.s_zero, gs]
+  apply seqSeries_congr
+  funext j
+  simp [Qn]
+
+theorem orderTop_gs (n : ℕ) : (D.gs n).orderTop = (sig D.q₁ D.ε n : ℝ) := by
+  rw [gs, orderTop_seqSeries_one, zero_add]
+  rfl
+
+/-- `p` is a prime, since `q₁ = p^r ≥ 16`. -/
+theorem prime [CharP k p] : p.Prime := by
+  refine (CharP.char_is_prime_or_zero k p).resolve_right fun h0 => ?_
+  have h := D.le_q₁
+  rw [D.q₁_eq, h0] at h
+  rcases Nat.eq_zero_or_pos D.r with hr | hr
+  · rw [hr, pow_zero] at h
+    omega
+  · rw [zero_pow hr.ne'] at h
+    omega
+
+/-- **The error of the Frobenius step is small**: `ν(gₙ - cₙ₊₁ - gₙ₊₁^{qₙ₊₁}) ≥ 1/Qₙ`. In fact the element is `0`. We compare both sides with finite truncations, so we do not need the Frobenius map on infinite sums. -/
+theorem le_orderTop_frob [CharP k p] (n : ℕ) :
+    ((1 / Qn D.q₁ n : ℝ) : WithTop ℝ) ≤
+      (D.gs n - cn k D.q₁ D.ε (n + 1) - D.gs (n + 1) ^ qn D.q₁ (n + 1)).orderTop := by
+  have : Fact p.Prime := ⟨D.prime⟩
+  have : CharP (HahnSeries ℝ k) p :=
+    charP_of_injective_algebraMap (algebraMap k (HahnSeries ℝ k)).injective p
+  have hQ := D.Qpos n
+  have hq : (0 : ℝ) < qn D.q₁ (n + 1) := by linarith [D.sixteen_le_qn (n + 1)]
+  have hQs := D.Qn_succ_eq n
+  have hqp := D.qn_succ_eq n
+  have hN : ∀ N : ℕ, ((D.ε (N + n + 1) / Qn D.q₁ n : ℝ) : WithTop ℝ) ≤
+      (D.gs n - cn k D.q₁ D.ε (n + 1) - D.gs (n + 1) ^ qn D.q₁ (n + 1)).orderTop := by
+    intro N
+    have hT : ((D.ε (N + (n + 1)) / Qn D.q₁ (n + 1) : ℝ) : WithTop ℝ) ≤ (D.gs (n + 1) -
+        ∑ j ∈ Finset.range N, single (D.ε (j + (n + 1)) / Qn D.q₁ (n + 1)) (1 : k)).orderTop :=
+      le_orderTop_seqSeries_sub _ (D.gs_mono (n + 1)) N
+    have hT' : ((D.ε (N + 1 + n) / Qn D.q₁ n : ℝ) : WithTop ℝ) ≤ (D.gs n -
+        ∑ j ∈ Finset.range (N + 1), single (D.ε (j + n) / Qn D.q₁ n) (1 : k)).orderTop :=
+      le_orderTop_seqSeries_sub _ (D.gs_mono n) (N + 1)
+    have hAq : (∑ j ∈ Finset.range N, single (D.ε (j + (n + 1)) / Qn D.q₁ (n + 1)) (1 : k)) ^
+        p ^ (D.r * 2 ^ n) =
+          ∑ j ∈ Finset.range N, single (D.ε (j + (n + 1)) / Qn D.q₁ n) (1 : k) := by
+      rw [sum_pow_char_pow]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [single_pow, one_pow, nsmul_eq_mul]
+      congr 1
+      rw [← hqp, hQs]
+      field_simp
+    have hA' : ∑ j ∈ Finset.range (N + 1), single (D.ε (j + n) / Qn D.q₁ n) (1 : k) =
+        cn k D.q₁ D.ε (n + 1) +
+          ∑ j ∈ Finset.range N, single (D.ε (j + (n + 1)) / Qn D.q₁ n) (1 : k) := by
+      rw [Finset.sum_range_succ', add_comm, cn, Nat.add_sub_cancel, sig, zero_add]
+      congr 1
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [show j + 1 + n = j + (n + 1) by omega]
+    have hkey : D.gs n - cn k D.q₁ D.ε (n + 1) - D.gs (n + 1) ^ qn D.q₁ (n + 1) =
+        (D.gs n - ∑ j ∈ Finset.range (N + 1), single (D.ε (j + n) / Qn D.q₁ n) (1 : k)) -
+          (D.gs (n + 1) - ∑ j ∈ Finset.range N,
+            single (D.ε (j + (n + 1)) / Qn D.q₁ (n + 1)) (1 : k)) ^ qn D.q₁ (n + 1) := by
+      rw [hqp, sub_pow_char_pow, hAq, hA']
+      ring
+    rw [hkey]
+    refine le_trans (le_min ?_ ?_) min_orderTop_le_orderTop_sub
+    · rw [show N + n + 1 = N + 1 + n by omega]
+      exact hT'
+    · refine le_trans (le_of_eq ?_) (le_orderTop_pow hT (one_le_qn (le_trans (by norm_num)
+        D.le_q₁) _))
+      rw [WithTop.coe_eq_coe, hQs, show N + (n + 1) = N + n + 1 by omega]
+      field_simp
+  rw [le_orderTop_iff_forall]
+  intro x hx
+  rw [WithTop.coe_lt_coe, lt_div_iff₀ hQ, one_mul] at hx
+  obtain ⟨j, hj⟩ := exists_nat_one_div_lt (sub_pos.2 hx)
+  have hε := D.one_sub_lt_ε (j + n + 1) (by omega)
+  have hle : 1 / ((j + n + 1 : ℕ) : ℝ) ≤ 1 / ((j : ℝ) + 1) :=
+    one_div_le_one_div_of_le (by positivity) (by push_cast; linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)])
+  have hxN : x < D.ε (j + n + 1) / Qn D.q₁ n := by
+    rw [lt_div_iff₀ hQ]
+    linarith
+  exact coeff_eq_zero_of_lt_orderTop ((WithTop.coe_lt_coe.2 hxN).trans_le (hN j))
+
+theorem orderTop_xM_zero : (xM k 0).orderTop = ((1 : ℝ) : WithTop ℝ) := by
+  rw [xM]
+  exact orderTop_single_one _
+
+/-- **Step 1 of the proof of Theorem 9.71.8**: `ν(sₙ - gₙ) ≥ μₙ = 1/Qₙ`. For `u = sₙ₊₁ - gₙ₊₁` we have `u^q - zu = (sₙ - gₙ) + zgₙ₊₁ + (gₙ - cₙ₊₁ - gₙ₊₁^q)`, and the right side has order at least `1/Qₙ`. If `ν(u) = r < 1/Qₙ₊₁`, then `r < κₙ₊₁`, so `ν(u^q - zu) = qr < 1/Qₙ`, a contradiction. -/
+theorem le_orderTop_s_sub_gs [CharP k p] (n : ℕ) :
+    ((1 / Qn D.q₁ n : ℝ) : WithTop ℝ) ≤ (D.s n - D.gs n).orderTop := by
+  induction n with
+  | zero =>
+    rw [D.gs_zero, sub_self, orderTop_zero]
+    exact le_top
+  | succ n ih =>
+    have : Fact p.Prime := ⟨D.prime⟩
+    have : CharP (HahnSeries ℝ k) p :=
+      charP_of_injective_algebraMap (algebraMap k (HahnSeries ℝ k)).injective p
+    have hQ := D.Qpos n
+    have hQ1 := D.one_le_Qn n
+    have hq16 := D.sixteen_le_qn (n + 1)
+    have hQs := D.Qn_succ_eq n
+    have hroot := D.s_root (n + 1) (by omega)
+    rw [Nat.add_sub_cancel] at hroot
+    have hid : (D.s (n + 1) - D.gs (n + 1)) ^ qn D.q₁ (n + 1) -
+        xM k 0 * (D.s (n + 1) - D.gs (n + 1)) =
+          (D.s n - D.gs n) + xM k 0 * D.gs (n + 1) +
+            (D.gs n - cn k D.q₁ D.ε (n + 1) - D.gs (n + 1) ^ qn D.q₁ (n + 1)) := by
+      rw [D.qn_succ_eq n, sub_pow_char_pow, ← D.qn_succ_eq n]
+      linear_combination hroot
+    have hR : ((1 / Qn D.q₁ n : ℝ) : WithTop ℝ) ≤ ((D.s n - D.gs n) + xM k 0 * D.gs (n + 1) +
+        (D.gs n - cn k D.q₁ D.ε (n + 1) - D.gs (n + 1) ^ qn D.q₁ (n + 1))).orderTop := by
+      refine le_trans (le_min (le_trans (le_min ih ?_) min_orderTop_le_orderTop_add)
+        (D.le_orderTop_frob n)) min_orderTop_le_orderTop_add
+      rw [orderTop_mul, orderTop_xM_zero, orderTop_gs, ← WithTop.coe_add, WithTop.coe_le_coe]
+      have h1 : 1 / (Qn D.q₁ n : ℝ) ≤ 1 := (div_le_one hQ).2 hQ1
+      have h2 : 0 < sig D.q₁ D.ε (n + 1) :=
+        div_pos (D.ε_zero_pos.trans_le (D.ε_mono.monotone (Nat.zero_le _))) (D.Qpos _)
+      linarith
+    by_contra hcon
+    rw [not_le] at hcon
+    obtain ⟨r, hr⟩ := WithTop.ne_top_iff_exists.1 (hcon.trans_le le_top).ne
+    rw [← hr, WithTop.coe_lt_coe, hQs, lt_div_iff₀ (by positivity)] at hcon
+    have hκ : (qn D.q₁ (n + 1) : ℝ) * r < 1 + r := by
+      by_cases hr0 : r ≤ 0
+      · nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ qn D.q₁ (n + 1) - 1) (neg_nonneg.2 hr0)]
+      · push_neg at hr0
+        nlinarith [mul_nonneg (mul_nonneg hr0.le (by linarith : (0 : ℝ) ≤ qn D.q₁ (n + 1)))
+          (sub_nonneg.2 hQ1)]
+    have hupow : ((D.s (n + 1) - D.gs (n + 1)) ^ qn D.q₁ (n + 1)).orderTop =
+        ((qn D.q₁ (n + 1) * r : ℝ) : WithTop ℝ) := orderTop_pow_of_eq hr.symm _
+    have hzu : (xM k 0 * (D.s (n + 1) - D.gs (n + 1))).orderTop = ((1 + r : ℝ) : WithTop ℝ) := by
+      rw [orderTop_mul, orderTop_xM_zero, ← hr, ← WithTop.coe_add]
+    have hlt : ((D.s (n + 1) - D.gs (n + 1)) ^ qn D.q₁ (n + 1)).orderTop <
+        (xM k 0 * (D.s (n + 1) - D.gs (n + 1))).orderTop := by
+      rw [hupow, hzu, WithTop.coe_lt_coe]
+      exact hκ
+    have hval := orderTop_sub hlt
+    rw [hid, hupow] at hval
+    rw [hval, WithTop.coe_le_coe, div_le_iff₀ hQ] at hR
+    nlinarith
+
+/-- **Step 1 of the proof of Theorem 9.71.8**: `ν(sₙ) = σₙ = εₙ/Qₙ`, since `ν(sₙ - gₙ) ≥ 1/Qₙ > σₙ = ν(gₙ)`. -/
+theorem orderTop_s [CharP k p] (n : ℕ) : (D.s n).orderTop = (sig D.q₁ D.ε n : ℝ) := by
+  have hlt : (D.gs n).orderTop < (D.s n - D.gs n).orderTop := by
+    refine lt_of_lt_of_le ?_ (D.le_orderTop_s_sub_gs n)
+    rw [orderTop_gs, WithTop.coe_lt_coe, sig]
+    exact (div_lt_div_iff_of_pos_right (D.Qpos n)).2 (D.ε_lt_one n)
+  conv_lhs => rw [← add_sub_cancel (D.gs n) (D.s n)]
+  rw [orderTop_add_eq_left hlt, orderTop_gs]
+
+variable [CharP k p]
+
+/-- `aₙ₊₁ - aₙ = mₙsₙ₊₁`, so `ρₙ = θ₁ + ⋯ + θₙ + σₙ₊₁`. -/
+theorem orderTop_an_succ_sub (n : ℕ) :
     (an k D.θ D.s (n + 1) - an k D.θ D.s n).orderTop =
       (((∑ i ∈ Finset.range n, D.θ (i + 1)) + sig D.q₁ D.ε (n + 1) : ℝ) : WithTop ℝ) := by
   rw [an, an, Finset.sum_range_succ, add_sub_cancel_left, orderTop_mul, mn, orderTop_single_one,
-    hT k D (n + 1) (by omega), ← WithTop.coe_add]
+    D.orderTop_s (n + 1), ← WithTop.coe_add]
 
 /-- **Theorem 9.71.8, part 2, first half**: `ρₙ` increases strictly, since `θₙ₊₁ > κₙ₊₁ > σₙ₊₁`. -/
-theorem strictMono_rho (hT : TowerValuation.{u} p) (D : FexData p k) :
+theorem strictMono_rho :
     StrictMono fun n => (an k D.θ D.s (n + 1) - an k D.θ D.s n).orderTop := by
   refine strictMono_nat_of_lt_succ fun n => ?_
-  rw [orderTop_an_succ_sub hT, orderTop_an_succ_sub hT, WithTop.coe_lt_coe, Finset.sum_range_succ]
+  rw [orderTop_an_succ_sub, orderTop_an_succ_sub, WithTop.coe_lt_coe, Finset.sum_range_succ]
   have hq1 : 1 ≤ D.q₁ := le_trans (by norm_num) D.le_q₁
   have hq : (16 : ℝ) ≤ qn D.q₁ (n + 1) := by exact_mod_cast D.le_q₁.trans (le_qn _ _)
   have hQ : (qn D.q₁ (n + 1) : ℝ) ≤ Qn D.q₁ (n + 1) := by
@@ -768,13 +986,13 @@ theorem strictMono_rho (hT : TowerValuation.{u} p) (D : FexData p k) :
       (by exact_mod_cast Qn_pos hq1 _)
   linarith
 
-/-- **The setting exists**, from `TowerValuation`: the pseudo-limit `t₂` of `(aₙ)` exists in `HahnSeries ℝ k`. -/
-theorem nonempty_fexSetting (hp : p.Prime) (hT : TowerValuation.{u} p) :
+/-- **The setting exists**: the pseudo-limit `t₂` of `(aₙ)` exists in `HahnSeries ℝ k`. -/
+theorem nonempty_fexSetting (hp : p.Prime) [IsAlgClosed (HahnSeries ℝ k)] :
     Nonempty (FexSetting p k) := by
   obtain ⟨D⟩ := FexData.nonempty (k := k) hp
   exact ⟨{ D with
-    t₂ := pseudoLimit (an k D.θ D.s) (strictMono_rho hT D).monotone
-    t₂_lim := orderTop_pseudoLimit_sub (an k D.θ D.s) (strictMono_rho hT D) }⟩
+    t₂ := pseudoLimit (an k D.θ D.s) (strictMono_rho D).monotone
+    t₂_lim := orderTop_pseudoLimit_sub (an k D.θ D.s) (strictMono_rho D) }⟩
 
 end FexData
 
@@ -798,14 +1016,14 @@ end FexSetting
 
 /-- **The field `F_ex` exists**, from `HahnAlgClosed` ([Kap42]) and the named statements of Lemma 9.5.47, Theorem 9.71.8 and Theorem 9.71.9. -/
 theorem exchangeFailureFieldExists_of {p : ℕ} (hp : p.Prime) (hH : HahnAlgClosed.{u})
-    (hT : TowerValuation.{u} p) (h1 : FirstLevelImmediate.{u} p)
+    (h1 : FirstLevelImmediate.{u} p)
     (h3 : NoAlgebraicPointNear.{u} p) (h4 : SecondLevelImmediate.{u} p)
     (h6 : ReverseApproximation.{u} p) (h5 : TowerInHenselization.{u} p)
     (hC : ClosureFormFails.{u} p) : ExchangeFailureFieldExists.{u} p := by
   have : Fact p.Prime := ⟨hp⟩
   let k := AlgebraicClosure (ULift.{u} (ZMod p))
   have : IsAlgClosed (HahnSeries ℝ k) := hH k
-  obtain ⟨S⟩ := FexData.nonempty_fexSetting (k := k) hp hT
+  obtain ⟨S⟩ := FexData.nonempty_fexSetting (k := k) hp
   have : IsAlgClosed S.Om := IsAlgClosure.isAlgClosed S.F
   exact ⟨k, S.F, S.Om, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, S.V,
