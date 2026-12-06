@@ -47201,3 +47201,71 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Proposition 11.54.8, part 2: if 3 is not zero, the cubic X^3 + x2^3 = theta Z^3 is smooth. Its genus is not in Lean. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerTower.krasnerLevel
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.96.1 (R1) of the handbook. The field B(β) as a subfield of Ω over k.'
+    - name: Singularity.T5KrasnerTower.HasKrasnerApprox
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.96.1 (R0), (R1) and (R4) and Lemma 9.96.3 of the handbook. For each y not 0 there is β in F^h, algebraic over B, with v(t - β) < v(y). Proposition 9.96.21 gives it at F_ex. It does not follow from Setting (H). A named statement, not an axiom.'
+    - name: Singularity.T5KrasnerTower.HasKrasnerApproxKappa
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.96.1 (R0), (R1), (R3) and (R4) and Lemma 9.96.6, part 2, of the handbook. As HasKrasnerApprox, and v(t - β) > v(β1 - β2) for all pairs of distinct conjugates of β over F. A named statement, not an axiom.'
+    - name: Singularity.T5KrasnerTower.LevelsHavePropertyM
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Theorem 4.1.1 of the handbook. M(B(β)) for each β in F^h algebraic over B. A named statement, not an axiom.'
+    - name: Singularity.T5KrasnerTower.exists_level_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.96.1 (R1) and Lemma 9.96.3 of the handbook. For β in F^h algebraic over B with M(B(β)), B(β) is a level of F(β) in Ext(F), with b = β and B(β) inside F(b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerTower.isKrasnerTower_of_hasKrasnerApprox
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.96.1 and Lemma 9.96.3 of the handbook. HasKrasnerApprox and LevelsHavePropertyM give IsKrasnerTower. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerTower.IsKrasnerTowerKappa
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.96.1 (R3) and Lemma 9.96.6, part 2, of the handbook. IsKrasnerTower with v(t - b) > v(β1 - β2) for all pairs of distinct conjugates of b over F. A named statement, not an axiom.'
+    - name: Singularity.T5KrasnerTower.IsKrasnerTowerKappa.isKrasnerTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). A Krasner tower with (R3) is a Krasner tower. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerTower.isKrasnerTowerKappa_of_hasKrasnerApproxKappa
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.96.1 and Lemmas 9.96.3 and 9.96.6 of the handbook. HasKrasnerApproxKappa and LevelsHavePropertyM give IsKrasnerTowerKappa. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerTower.IsQFLevelKappa
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Step 3, of the handbook. IsQFLevel with v(π) ≥ v(β1 - β2) for all pairs of distinct roots of Φ, so v(π) ≥ κ.'
+    - name: Singularity.T5KrasnerTower.IsQFLevelKappa.le_sub_root
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Step 3, of the handbook. v(π) ≥ v(b - β) for each root β not b of Φ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerTower.aeval_minpoly_of_mem_roots
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The roots of Φ are roots of the minimal polynomial of b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerTower.exists_isQFLevelKappa
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Steps 1 to 3, of the handbook. IsKrasnerTowerKappa and dense values of B give a level with IsQFLevelKappa. The bound does not follow from IsKrasnerTower: it needs (R3) and the density of the values (the missing hypothesis), and b must be chosen before π. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerTower.IsLevelChart
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Corollary 3.58.15 and Construction 9.96.9, Steps 9 to 12, of the handbook. For each state of V, a subfield E of V that comes from F, ξ transcendental over E with V = E(ξ) and v(ξ) > 0, and a state (R_K, y) of E with a regular system of parameters y, such that the chart R_K[ξ] is later than the state. A named statement, not an axiom.'
+    - name: Singularity.T5KrasnerTower.isQFChartRefinement_of_isLevelChart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 3.58.15 and Lemma 9.85.12 of the handbook. IsLevelChart gives IsQFChartRefinement. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerTower.exists_isQFLevelKappa_isQFState
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5 of the handbook. IsKrasnerTowerKappa, dense values and IsLevelChart give a level with IsQFLevelKappa and a state with IsQFState. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KrasnerTower.exists_isQFLevelKappa_isQFState_of_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5 of the handbook. The same from HasKrasnerApproxKappa, LevelsHavePropertyM, dense values and IsLevelChart. The axioms are propext, Classical.choice and Quot.sound.'
