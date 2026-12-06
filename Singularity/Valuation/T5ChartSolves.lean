@@ -58,7 +58,7 @@ open T9Rules T5ValueAscent T2MonomialTransform T5DescentStates T5PolynomialChart
 section Chart
 
 variable {k V G : Type*} [Field k] [Field V] [Field G] [Algebra k V] [Algebra V G] [Algebra k G]
-  [IsScalarTower k V G] {RV : Subalgebra k V} {ω : G} {T : Subalgebra k G}
+  {RV : Subalgebra k V} {ω : G} {T : Subalgebra k G}
 
 variable (RV) in
 /-- **The chart expansion of an element** (Volume 9, Lemma 9.85.12 and Theorem 9.85.14, Step 4, of the handbook). The element `s ∈ G` is `s_V u_P / u_Q` with `u_P = p(ω)` and `u_Q = q(ω)` for polynomials `p, q` over `R_V` with `p(0) = q(0) = 1`. In the handbook `s = P_s(t)/Q_s(t)`, `s_V = P_s(b)/Q_s(b)` and `p = 1 + Σ_{i ≥ 1} c_{P_s,i} X^i`. -/
@@ -66,14 +66,13 @@ def HasChartExpansion (ω s : G) (sV : V) : Prop :=
   ∃ p q : RV[X], p.coeff 0 = 1 ∧ q.coeff 0 = 1 ∧
     s * aeval ω (q.map (algebraMap RV V)) = algebraMap V G sV * aeval ω (p.map (algebraMap RV V))
 
-omit [IsScalarTower k V G] in
 /-- A polynomial in `ω` over `R_V` lies in the polynomial chart `T` of `R_V` and `ω`. -/
 theorem aeval_mem_of_isPolynomialChart (hT : IsPolynomialChart RV ω T) (p : RV[X]) :
     aeval ω (p.map (algebraMap RV V)) ∈ T :=
   (hT _).2 ⟨p, 1, by rw [coeff_one_zero]; exact isUnit_one,
     by rw [Polynomial.map_one, map_one, mul_one]⟩
 
-omit [Algebra k G] [IsScalarTower k V G] in
+omit [Algebra k G] in
 /-- If `ω` is transcendental over `V`, then a polynomial over `R_V` with constant term 1 does not vanish at `ω`. -/
 theorem aeval_ne_zero_of_coeff_zero (htr : Transcendental V ω) {p : RV[X]} (hp : p.coeff 0 = 1) :
     aeval ω (p.map (algebraMap RV V)) ≠ 0 := by
@@ -82,7 +81,6 @@ theorem aeval_ne_zero_of_coeff_zero (htr : Transcendental V ω) {p : RV[X]} (hp 
   have h1 := congrArg (coeff · 0) h0
   simp [coeff_map, hp] at h1
 
-omit [IsScalarTower k V G] in
 /-- If `p` over `R_V` has the constant term 1, then `1/p(ω)` lies in the polynomial chart `T`. -/
 theorem inv_aeval_mem_of_isPolynomialChart (hT : IsPolynomialChart RV ω T)
     (htr : Transcendental V ω) {p : RV[X]} (hp : p.coeff 0 = 1) :
@@ -90,7 +88,6 @@ theorem inv_aeval_mem_of_isPolynomialChart (hT : IsPolynomialChart RV ω T)
   (hT _).2 ⟨1, p, by rw [hp]; exact isUnit_one,
     by rw [inv_mul_cancel₀ (aeval_ne_zero_of_coeff_zero htr hp), Polynomial.map_one, map_one]⟩
 
-omit [IsScalarTower k V G] in
 /-- **Lemma 9.85.12, the units `u_P`** (Volume 9 of the handbook). If `s = s_V p(ω)/q(ω)` is a chart expansion, then `s = s_V e` with a unit `e = p(ω)/q(ω)` of the polynomial chart `T`. -/
 theorem exists_unit_of_hasChartExpansion (hT : IsPolynomialChart RV ω T)
     (htr : Transcendental V ω) {s : G} {sV : V} (h : HasChartExpansion RV ω s sV) :
@@ -142,7 +139,7 @@ theorem monomial_and_dividesIn_of_chart [DecidableEq G] (WG : ValuationSubring G
     · exact Or.inl (hdiv i hi j hj h)
     · exact Or.inr (hdiv j hj i hi h)
 
-omit [Algebra k G] [IsScalarTower k V G] in
+omit [Algebra k G] in
 /-- **Lemma 9.85.12, the expansion** (Volume 9 of the handbook). Let `t = b + π ω` with `π ≠ 0`, and let `P(b) ≠ 0` with all `c_{P,i}` for `i ≥ 1` in `R_V`. Then `P(t) = P(b) p(ω)` with `p = 1 + Σ_{i ≥ 1} c_{P,i} X^i` over `R_V`. -/
 theorem exists_chartPoly {t : G} {b π : V} (hπ : π ≠ 0)
     (ht : t = algebraMap V G b + algebraMap V G π * ω) {P : V[X]} (hP : P.eval b ≠ 0)
@@ -160,7 +157,7 @@ theorem exists_chartPoly {t : G} {b π : V} (hπ : π ≠ 0)
     congr 1
     simp [Polynomial.map_sum, map_sum]
 
-omit [Algebra k G] [IsScalarTower k V G] in
+omit [Algebra k G] in
 /-- **Lemma 9.85.12, the chart expansion of a quotient** (Volume 9 of the handbook). Let `t = b + π ω` with `π ≠ 0` and `ω` transcendental over `V`. Let `P(b) ≠ 0` and `Q(b) ≠ 0`, with all `c_{P,i}` and `c_{Q,i}` for `i ≥ 1` in `R_V`. Then `P(t)/Q(t)` has a chart expansion with `s_V = P(b)/Q(b)`. -/
 theorem hasChartExpansion_of_approx (htr : Transcendental V ω) {t : G} {b π : V} (hπ : π ≠ 0)
     (ht : t = algebraMap V G b + algebraMap V G π * ω) {P Q : V[X]} (hP : P.eval b ≠ 0)
