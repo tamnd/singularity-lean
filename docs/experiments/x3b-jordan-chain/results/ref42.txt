@@ -1,0 +1,12 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/ref42.py 5 2 30 1
+p 5 K 2 cases 54 stats (pattern, #bad points): {('ii', 1): 8, (None, 0): 46} mismatches 0
+[time 75 s]
+$ python3 -I docs/experiments/x3b-jordan-chain/ref42.py 7 2 20 2
+p 7 K 2 cases 68 stats (pattern, #bad points): {(None, 0): 62, ('iii', 1): 6} mismatches 0
+[time 252 s]
+$ python3 -I docs/experiments/x3b-jordan-chain/ref42.py 7 3 20 3
+p 7 K 3 cases 68 stats (pattern, #bad points): {('ii', 1): 12, (None, 0): 56} mismatches 0
+[time 409 s]
+$ python3 -I docs/experiments/x3b-jordan-chain/ref42.py 5 4 10 4
+p 5 K 4 cases 34 stats (pattern, #bad points): {(None, 0): 30, ('i', 1): 4} mismatches 0
+[time 81 s]

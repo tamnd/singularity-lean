@@ -1,0 +1,32 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/t21.py
+p 5 pclosed True e=2
+  chart a toric: [-u0*u2 + 2*u0*u1, 2*u1*u2 + 2*u1^2, u2*u3 + -2*u1*u2, -u3^2 + u2*u3 + -2*u1*u3]
+  ('tie', 0, 'mult', 1) 8
+  ('tie', 0, 'smooth', 1) 116
+  ('tie', 1, 'mult', 1) 7
+  ('tie', 1, 'smooth', 1) 117
+  ('tie', 2, 'mult', 1) 11
+  ('tie', 2, 'smooth', 1) 113
+  ('tie', 3, 'mult', 1) 7
+  ('tie', 3, 'smooth', 1) 117
+  ('toric', 0, 'e=2', 1) 1
+  ('toric', 1, 'mult', 1) 1
+  ('toric', 2, 'mult', 1) 1
+  ('toric', 3, 'mult', 1) 1
+  V(b,c,d) bad branches 0
+p 7 pclosed True e=2
+  chart a toric: [-u0*u2 + 2*u0*u1, 2*u1*u2 + -3*u1^2, u2*u3 + -2*u1*u2, -u3^2 + u2*u3 + -2*u1*u3]
+  ('tie', 0, 'mult', 1) 6
+  ('tie', 0, 'smooth', 1) 336
+  ('tie', 1, 'mult', 1) 3
+  ('tie', 1, 'smooth', 1) 339
+  ('tie', 2, 'mult', 1) 9
+  ('tie', 2, 'smooth', 1) 333
+  ('tie', 3, 'mult', 1) 3
+  ('tie', 3, 'smooth', 1) 339
+  ('toric', 0, 'e=2', 1) 1
+  ('toric', 1, 'mult', 1) 1
+  ('toric', 2, 'mult', 1) 1
+  ('toric', 3, 'mult', 1) 1
+  V(b,c,d) bad branches 0
+[time 1 s]

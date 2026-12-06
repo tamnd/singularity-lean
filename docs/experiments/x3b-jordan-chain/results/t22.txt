@@ -1,0 +1,13 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/t22.py
+G [u0*u1, u1*u2 + -u1^2, -u2^2, 0] pclosed True
+ bad chart 0 res {1: 0, 2: 0, 3: 0} a 1 e=2 [u0*u1, u1*u2 + -2*u1^2, -u2^2 + -u1*u2, -u1*u3]
+ bad chart 0 res {1: 0, 2: 0, 3: 1} a 1 e=1 nilpotent J=(2, 1, 1) [u0*u1, u1*u2 + -2*u1^2, -u2^2 + -u1*u2, -u1 + -u1*u3]
+ bad chart 0 res {1: 0, 2: 0, 3: 2} a 1 e=1 nilpotent J=(2, 1, 1) [u0*u1, u1*u2 + -2*u1^2, -u2^2 + -u1*u2, -2*u1 + -u1*u3]
+ bad chart 0 res {1: 0, 2: 0, 3: 3} a 1 e=1 nilpotent J=(2, 1, 1) [u0*u1, u1*u2 + -2*u1^2, -u2^2 + -u1*u2, 2*u1 + -u1*u3]
+ bad chart 0 res {1: 0, 2: 0, 3: 4} a 1 e=1 nilpotent J=(2, 1, 1) [u0*u1, u1*u2 + -2*u1^2, -u2^2 + -u1*u2, u1 + -u1*u3]
+ bad chart 3 res {0: 0, 1: 0, 2: 0} a 1 e=2 
+ bad chart 3 res {0: 1, 1: 0, 2: 0} a 1 e=1 nilpotent J=(2, 1, 1) 
+ bad chart 3 res {0: 2, 1: 0, 2: 0} a 1 e=1 nilpotent J=(2, 1, 1) 
+ bad chart 3 res {0: 3, 1: 0, 2: 0} a 1 e=1 nilpotent J=(2, 1, 1) 
+ bad chart 3 res {0: 4, 1: 0, 2: 0} a 1 e=1 nilpotent J=(2, 1, 1) 
+[time 1 s]
