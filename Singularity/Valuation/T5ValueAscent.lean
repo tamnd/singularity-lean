@@ -275,7 +275,8 @@ theorem residue_of_isState (hres : ∀ y ∈ V, ∃ c : k, V.valuation (y - alge
 set_option maxHeartbeats 800000 in
 /-- **The regular chart ring** (Volume 9, Lemma 11.31.2 of the handbook, the part on the ring). Let `G ⊆ V` be a finite set, and let `L` be the localization of `k[G]` at the elements of value `1`, with the fraction field `F`. Let `D` be a finite set of elements of `L` of value `< 1`, with at most `trdeg_k F` elements, such that each element of `G` is a constant modulo the ideal `(D)` of `L`. Then `(L, D)` is a state. -/
 theorem isState_locSubalgebra (hk : ∀ c : k, algebraMap k F c ∈ V) {G : Finset F}
-    (hGV : ∀ g ∈ G, g ∈ V) [IsFractionRing (locSubalgebra V (Algebra.adjoin k (G : Set F))) F]
+    (hGV : ∀ g ∈ G, g ∈ V)
+    [hfrac : IsFractionRing (locSubalgebra V (Algebra.adjoin k (G : Set F))) F]
     (D : Finset (locSubalgebra V (Algebra.adjoin k (G : Set F))))
     (hD : ∀ d ∈ D, V.valuation (d : F) < 1)
     (hkey : ∀ g ∈ G, ∃ c : k, ∃ z ∈ Ideal.span (D : Set (locSubalgebra V
@@ -415,6 +416,462 @@ theorem isState_locSubalgebra (hk : ∀ c : k, algebraMap k F c ∈ V) {G : Fins
       (fun h => hx ((hunit x).mpr h)), hpartL⟩
 
 end ChartRing
+
+/-! ### Values in a subfield -/
+
+section Comap
+
+variable {F : Type*} [Field F] {V : ValuationSubring F} {K : Type*} [Field K]
+
+/-- An element of value at most `1` for the restriction of `V`. -/
+theorem valuation_comap_le_one_iff (f : K →+* F) (a : K) :
+    (V.comap f).valuation a ≤ 1 ↔ V.valuation (f a) ≤ 1 := by
+  rw [ValuationSubring.valuation_le_one_iff, ValuationSubring.valuation_le_one_iff,
+    ValuationSubring.mem_comap]
+
+/-- An element of value less than `1` for the restriction of `V`. -/
+theorem valuation_comap_lt_one_iff (f : K →+* F) (a : K) :
+    (V.comap f).valuation a < 1 ↔ V.valuation (f a) < 1 := by
+  rcases eq_or_ne a 0 with rfl | ha
+  · simp only [map_zero, zero_lt_one]
+  have hfa : f a ≠ 0 := (_root_.map_ne_zero f).mpr ha
+  rw [← not_le, ← not_le, ← inv_le_one₀ ((Valuation.pos_iff _).mpr ha),
+    ← inv_le_one₀ ((Valuation.pos_iff _).mpr hfa), ← map_inv₀ (V.comap f).valuation a,
+    ← map_inv₀ V.valuation (f a), valuation_comap_le_one_iff, map_inv₀ f a]
+
+/-- An element of value `1` for the restriction of `V`. -/
+theorem valuation_comap_eq_one_iff (f : K →+* F) (a : K) :
+    (V.comap f).valuation a = 1 ↔ V.valuation (f a) = 1 := by
+  rw [eq_iff_le_not_lt, eq_iff_le_not_lt, valuation_comap_le_one_iff, valuation_comap_lt_one_iff]
+
+end Comap
+
+/-! ### Products and monomials in a chart -/
+
+section ChartHelpers
+
+variable {k F : Type*} [Field k] [Field F] [Algebra k F] {V : ValuationSubring F}
+
+/-- A regular system of parameters of a noetherian local ring does not contain `0`. -/
+theorem zero_notMem_of_isRegularSystemOfParameters {R : Type*} [CommRing R] [IsLocalRing R]
+    [IsNoetherianRing R] {s : Finset R} (hs : IsRegularSystemOfParameters s) : (0 : R) ∉ s := by
+  classical
+  intro h0
+  have hspan' : Ideal.span ((s.erase 0 : Finset R) : Set R) = Ideal.span (s : Set R) := by
+    refine le_antisymm (Ideal.span_mono (Finset.coe_subset.2 (Finset.erase_subset _ _)))
+      (Ideal.span_le.2 fun y hy => ?_)
+    by_cases hy0 : y = 0
+    · rw [hy0]
+      exact zero_mem _
+    · exact Ideal.subset_span (Finset.mem_coe.2 (Finset.mem_erase.2 ⟨hy0, hy⟩))
+  have hspan : Ideal.span ((s.erase 0 ∪ ∅ : Finset R) : Set R) = maximalIdeal R := by
+    rw [Finset.union_empty, hspan']
+    exact hs.1
+  have hD : ((s.card : ℕ) : WithBot ℕ∞) ≤ ringKrullDim R := hs.2.le
+  have hcard : (s.erase 0).card + (∅ : Finset R).card ≤ s.card := by
+    rw [Finset.card_empty, add_zero]
+    exact Finset.card_erase_le
+  obtain ⟨-, -, heq, -⟩ := isRegularSystemOfParameters_union_of_card_le hD hspan hcard
+  rw [Finset.card_erase_of_mem h0, Finset.card_empty, add_zero] at heq
+  have hpos : 0 < s.card := Finset.card_pos.2 ⟨0, h0⟩
+  omega
+
+/-- A power of a nonzero element with a sum of exponents is a product of powers. -/
+theorem zpow_sum_of_ne_zero {x : F} (hx : x ≠ 0) {J : Type*} (s : Finset J) (f : J → ℤ) :
+    x ^ (∑ j ∈ s, f j) = ∏ j ∈ s, x ^ f j := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert j s hj ih => rw [Finset.sum_insert hj, Finset.prod_insert hj, zpow_add₀ hx, ih]
+
+/-- A unit times a product of powers of the elements of a family is a monomial in the image of the family. -/
+theorem isMonomial_of_family {A : Subalgebra k F} [DecidableEq A] {q : ℕ} (u : Fin q → A)
+    (hu : ∀ i, (u i : F) ≠ 0) (b : Fin q → ℤ) {w : A} (hw : IsUnit w) {z : F}
+    (hz : z = (w : F) * ∏ i, (u i : F) ^ b i) : IsMonomial A (Finset.univ.image u) z := by
+  classical
+  refine ⟨w, hw, fun a => ∑ i ∈ Finset.univ.filter (fun i => u i = a), b i, ?_⟩
+  beta_reduce
+  rw [hz, ← Finset.prod_fiberwise_of_maps_to (s := Finset.univ) (t := Finset.univ.image u)
+    (g := u) (fun i _ => Finset.mem_image_of_mem u (Finset.mem_univ i))]
+  congr 1
+  refine Finset.prod_congr rfl fun a ha => ?_
+  obtain ⟨i0, -, rfl⟩ := Finset.mem_image.mp ha
+  rw [zpow_sum_of_ne_zero (hu i0)]
+  refine Finset.prod_congr rfl fun i hi => ?_
+  rw [(Finset.mem_filter.mp hi).2]
+
+/-- A product of powers with exponents in `ℤ` lies in a subalgebra that contains the elements and their inverses. -/
+theorem prod_zpow_mem (L : Subalgebra k F) {p : ℕ} {w : Fin p → F} (hw : ∀ l, w l ∈ L)
+    (hw' : ∀ l, (w l)⁻¹ ∈ L) (θ : Fin p → ℤ) : ∏ l, w l ^ θ l ∈ L :=
+  prod_mem fun l _ => zpow_mem_of_inv_mem (hw l) (hw' l) _
+
+/-- A product `∏ u_i^{b_i} ∏ w_l^{θ_l}` with `b ≥ 0` lies in a subalgebra that contains `u`, `w` and `w⁻¹`. -/
+theorem prod_mem_of_nonneg (L : Subalgebra k F) {q p : ℕ} {u : Fin q → F} {w : Fin p → F}
+    (hu : ∀ i, u i ∈ L) (hw : ∀ l, w l ∈ L) (hw' : ∀ l, (w l)⁻¹ ∈ L) {b : Fin q → ℤ}
+    (hb : ∀ i, 0 ≤ b i) (θ : Fin p → ℤ) : (∏ i, u i ^ b i) * ∏ l, w l ^ θ l ∈ L := by
+  refine mul_mem (prod_mem fun i _ => ?_) (prod_zpow_mem L hw hw' θ)
+  rw [← Int.toNat_of_nonneg (hb i), zpow_natCast]
+  exact pow_mem (hu i) _
+
+/-- A product `∏ u_i^{b_i} ∏ w_l^{θ_l}` with `b ≥ 0` and `b ≠ 0` lies in an ideal that contains the elements `u_i`. -/
+theorem prod_mem_ideal_of_nonneg (L : Subalgebra k F) (J : Ideal L) {q p : ℕ} {u : Fin q → L}
+    {w : Fin p → F} (hu : ∀ i, u i ∈ J) (hw : ∀ l, w l ∈ L) (hw' : ∀ l, (w l)⁻¹ ∈ L)
+    {b : Fin q → ℤ} (hb : ∀ i, 0 ≤ b i) (hb0 : b ≠ 0) (θ : Fin p → ℤ) (z : L)
+    (hz : (z : F) = (∏ i, (u i : F) ^ b i) * ∏ l, w l ^ θ l) : z ∈ J := by
+  classical
+  have hz' : z = (∏ i, u i ^ (b i).toNat) * ⟨_, prod_zpow_mem L hw hw' θ⟩ := by
+    apply Subtype.ext
+    rw [hz, Subalgebra.coe_mul, SubmonoidClass.coe_finsetProd]
+    congr 1
+    refine Finset.prod_congr rfl fun i _ => ?_
+    rw [SubmonoidClass.coe_pow, ← zpow_natCast, Int.toNat_of_nonneg (hb i)]
+  rw [hz']
+  refine J.mul_mem_right _ ?_
+  obtain ⟨i, hi⟩ := Function.ne_iff.mp hb0
+  have hpos : 0 < (b i).toNat := by
+    have h1 := hb i
+    simp only [Pi.zero_apply] at hi
+    omega
+  rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
+  exact J.mul_mem_right _ (J.pow_mem_of_mem (hu i) _ hpos)
+
+/-- **The leading term of a sum.** Let `u_j` have value `1`, and let the monomial `x^{e_{j_0}}` have the largest value among the monomials `x^{e_j}`, strictly. Then `∑ u_j x^{e_j} = x^{e_{j_0}} φ` with `φ = ∑ u_j x^{e_j - e_{j_0}}` of value `1`, and each monomial `x^{e_j - e_{j_0}}` has value at most `1`. -/
+theorem sum_eq_mul_of_max {ι : Type*} [Fintype ι] {x : ι → F} (hx : ∀ i, x i ≠ 0) {J : Type*}
+    [DecidableEq J] (s : Finset J) (u : J → F) (e : J → ι → ℤ) {j0 : J} (hj0 : j0 ∈ s)
+    (hu : ∀ j ∈ s, V.valuation (u j) = 1)
+    (hlt : ∀ j ∈ s, j ≠ j0 →
+      V.valuation (laurentMonomial x (e j)) < V.valuation (laurentMonomial x (e j0))) :
+    ∑ j ∈ s, u j * laurentMonomial x (e j) =
+        laurentMonomial x (e j0) * ∑ j ∈ s, u j * laurentMonomial x (e j - e j0) ∧
+      V.valuation (∑ j ∈ s, u j * laurentMonomial x (e j - e j0)) = 1 ∧
+      ∀ j ∈ s, V.valuation (laurentMonomial x (e j - e j0)) ≤ 1 := by
+  have h0 : laurentMonomial x (e j0) ≠ 0 := laurentMonomial_ne_zero hx _
+  have hv0 : 0 < V.valuation (laurentMonomial x (e j0)) := (Valuation.pos_iff _).mpr h0
+  have hle : ∀ j ∈ s, V.valuation (laurentMonomial x (e j - e j0)) ≤ 1 := by
+    intro j hj
+    rw [laurentMonomial_sub hx, map_div₀, div_le_one₀ hv0]
+    rcases eq_or_ne j j0 with rfl | hne
+    · exact le_rfl
+    · exact (hlt j hj hne).le
+  refine ⟨?_, ?_, hle⟩
+  · rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [laurentMonomial_sub hx]
+    field_simp
+  · rw [← Finset.add_sum_erase _ _ hj0, sub_self, laurentMonomial_zero, mul_one]
+    have hlt' : V.valuation (∑ j ∈ s.erase j0, u j * laurentMonomial x (e j - e j0)) < 1 := by
+      refine Valuation.map_sum_lt _ one_ne_zero fun j hj => ?_
+      obtain ⟨hne, hj⟩ := Finset.mem_erase.mp hj
+      rw [map_mul, hu j hj, one_mul, laurentMonomial_sub hx, map_div₀, div_lt_one₀ hv0]
+      exact hlt j hj hne
+    rw [Valuation.map_add_eq_of_lt_left _ (by rw [hu j0 hj0]; exact hlt'), hu j0 hj0]
+
+end ChartHelpers
+
+/-! ### The chart of a value-transcendental adjunction -/
+
+section Chart
+
+variable {k F : Type u} [Field k] [Field F] [Algebra k F] {V : ValuationSubring F}
+
+/-- The family `x = (y, E)` of the chart: the element `y`, and the parameters `E` of a state `(B, E)` of a subfield `K`. -/
+def chartFamily {K : IntermediateField k F} {B : Subalgebra k K} (E : Finset B) (y : F) :
+    Option E → F :=
+  fun o => o.elim y fun e => (((e : B) : K) : F)
+
+variable (V) in
+/-- The ring generated by the ring `B` of a state of `K` and by the monomials `x^d` of value at most `1` with `d ∈ D`. -/
+def chartGen {K : IntermediateField k F} (B : Subalgebra k K) {ι : Type*} [Fintype ι]
+    (x : ι → F) (D : Finset (ι → ℤ)) : Subalgebra k F :=
+  Algebra.adjoin k (Set.range (fun b : B => (((b : K) : F))) ∪
+    {z | ∃ d ∈ D, V.valuation (laurentMonomial x d) ≤ 1 ∧ z = laurentMonomial x d})
+
+variable (V) in
+/-- A chart representation `z = x^a φ / ψ` of an element `z` of `F`, with `a ∈ D` and elements `φ`, `ψ` of value `1` of the ring `chartGen V B x D`. -/
+def IsChartRep {K : IntermediateField k F} (B : Subalgebra k K) {ι : Type*} [Fintype ι]
+    (x : ι → F) (D : Finset (ι → ℤ)) (z : F) : Prop :=
+  ∃ a ∈ D, ∃ φ ψ : F, z = laurentMonomial x a * φ / ψ ∧ V.valuation φ = 1 ∧
+    V.valuation ψ = 1 ∧ φ ∈ chartGen V B x D ∧ ψ ∈ chartGen V B x D
+
+theorem chartGen_mono {K : IntermediateField k F} {B : Subalgebra k K} {ι : Type*} [Fintype ι]
+    {x : ι → F} {D D' : Finset (ι → ℤ)} (h : D ⊆ D') : chartGen V B x D ≤ chartGen V B x D' :=
+  Algebra.adjoin_mono (Set.union_subset_union_right _ fun _ ⟨d, hd, hz⟩ => ⟨d, h hd, hz⟩)
+
+theorem IsChartRep.mono {K : IntermediateField k F} {B : Subalgebra k K} {ι : Type*} [Fintype ι]
+    {x : ι → F} {D D' : Finset (ι → ℤ)} (h : D ⊆ D') {z : F} (hz : IsChartRep V B x D z) :
+    IsChartRep V B x D' z := by
+  obtain ⟨a, ha, φ, ψ, hz, hφ, hψ, hφm, hψm⟩ := hz
+  exact ⟨a, h ha, φ, ψ, hz, hφ, hψ, chartGen_mono h hφm, chartGen_mono h hψm⟩
+
+set_option maxHeartbeats 1600000 in
+/-- **The chart** (Volume 9, Lemma 11.31.2 of the handbook, in the form used here). Let `F = K(y)` with `y` transcendental over `K`, and let `(B, E)` be a state of `K`. Let `T` be a finite set of elements of `F` with chart representations `z = x^a φ / ψ` in the family `x = (y, E)`, and let `σ_0` be a finite set of elements of `V` whose residue differences are `0` or lie in `T`. There is a state `(L, D_L)` of `F` such that `σ_0 ⊆ L`, each element of `T` is a monomial of `(L, D_L)`, and each element of `T` of value at most `1` lies in `L`. -/
+theorem exists_chart_of_rep (hk : ∀ c : k, algebraMap k F c ∈ V)
+    (hres : ∀ y ∈ V, ∃ c : k, V.valuation (y - algebraMap k F c) < 1)
+    {K : IntermediateField k F} {y : F} (hy0 : y ≠ 0) (hyt : Transcendental K y)
+    (htop : IntermediateField.adjoin K {y} = ⊤) {B : Subalgebra k K} {E : Finset B}
+    (hB : IsState (V.comap (algebraMap K F)) B E) (D : Finset (Option E → ℤ)) (T : Finset F)
+    (hT : ∀ z ∈ T, IsChartRep V B (chartFamily E y) D z) (σ0 : Finset F)
+    (hσ0 : ∀ g ∈ σ0, g ∈ V ∧ ∃ c : k, V.valuation (g - algebraMap k F c) < 1 ∧
+      (g - algebraMap k F c = 0 ∨ g - algebraMap k F c ∈ T)) :
+    ∃ (L : Subalgebra k F) (DL : Finset L), IsState V L DL ∧ (∀ g ∈ σ0, g ∈ L) ∧
+      (∀ z ∈ T, IsMonomial L DL z) ∧ ∀ z ∈ T, V.valuation z ≤ 1 → z ∈ L := by
+  classical
+  obtain ⟨hBreg, hBess, hBfr, hBV, hBlt, U, hdisj, hrs0⟩ := id hB
+  have hrs : IsRegularSystemOfParameters (E ∪ U) := by convert hrs0
+  obtain ⟨hspanB, hcardB⟩ := hrs
+  have := hBreg
+  have := hBess
+  have := hBfr
+  have : IsNoetherianRing B := isNoetherianRing_of_essFiniteType k B
+  -- Values in `B`.
+  have hBv1 : ∀ a : B, IsUnit a → V.valuation (((a : K) : F)) = 1 := fun a ha =>
+    (valuation_comap_eq_one_iff (algebraMap K F) (a : K)).mp (hB.valuation_eq_one_of_isUnit ha)
+  have hBvlt : ∀ a : B, ¬ IsUnit a → V.valuation (((a : K) : F)) < 1 := fun a ha =>
+    (valuation_comap_lt_one_iff (algebraMap K F) (a : K)).mp (hBlt a ha)
+  have hresW : ∀ z ∈ V.comap (algebraMap K F), ∃ c : k,
+      (V.comap (algebraMap K F)).valuation (z - algebraMap k K c) < 1 := by
+    intro z hz
+    obtain ⟨c, hc⟩ := hres _ (ValuationSubring.mem_comap.mp hz)
+    refine ⟨c, (valuation_comap_lt_one_iff _ _).mpr ?_⟩
+    rwa [map_sub, ← IsScalarTower.algebraMap_apply]
+  have hresB := residue_of_isState hresW hB
+  have hE0 : ∀ e ∈ E, e ≠ 0 := by
+    intro e he h0
+    exact zero_notMem_of_isRegularSystemOfParameters ⟨hspanB, hcardB⟩
+      (h0 ▸ Finset.mem_union_left U he)
+  -- The family `x = (y, E)`.
+  set x := chartFamily E y with hx
+  have hxs : ∀ e : E, x (some e) = (((e : B) : K) : F) := fun _ => rfl
+  have hx0 : ∀ o, x o ≠ 0 := by
+    rintro (_ | e)
+    · exact hy0
+    · rw [hxs]
+      intro h
+      exact hE0 e e.2 (by apply Subtype.ext; apply Subtype.ext; exact h)
+  -- The sign chart.
+  set Dexp : Finset (Option E → ℤ) :=
+    D ∪ Finset.univ.image (fun e : E => Pi.single (some e) 1) with hDexp
+  obtain ⟨q, p, β, r, b, θ, hβ, hr, hrep, hbD, hqp⟩ :=
+    exists_signChart_valuation (V := V) hx0 Dexp
+  set xpp : Fin q → F := fun i => laurentMonomial x (β i) with hxpp
+  set ζ : Fin p → F := fun l => laurentMonomial x (r l) with hζ
+  have hβ' : ∀ i, V.valuation (xpp i) < 1 := hβ
+  have hr' : ∀ l, V.valuation (ζ l) = 1 := hr
+  have hrep' : ∀ a, laurentMonomial x a = (∏ i, xpp i ^ b a i) * ∏ l, ζ l ^ θ a l := hrep
+  have hζV : ∀ l, ζ l ∈ V := fun l => (V.valuation_le_one_iff _).mp (hr' l).le
+  choose c hc using fun l => hres (ζ l) (hζV l)
+  have hxpp0 : ∀ i, xpp i ≠ 0 := fun i => laurentMonomial_ne_zero hx0 _
+  have hvζprod : ∀ t : Fin p → ℤ, V.valuation (∏ l, ζ l ^ t l) = 1 := by
+    intro t
+    rw [map_prod]
+    exact Finset.prod_eq_one fun l _ => by rw [map_zpow₀, hr' l, one_zpow]
+  -- The generators of `B`.
+  obtain ⟨σB, hσB⟩ := exists_map_mem_locSubalgebra (V := V) B K.val (fun a ha => hBv1 a ha)
+  -- The ring `L`.
+  set G : Finset F := σ0 ∪ σB.image (fun a : B => ((a : K) : F)) ∪ Finset.univ.image xpp ∪
+    Finset.univ.image ζ with hG
+  set R0 := Algebra.adjoin k (G : Set F) with hR0
+  set L := locSubalgebra V R0 with hL
+  have hGV : ∀ g ∈ G, g ∈ V := by
+    intro g hg
+    simp only [hG, Finset.mem_union, Finset.mem_image, Finset.mem_univ, true_and] at hg
+    rcases hg with ((hg | ⟨a, -, rfl⟩) | ⟨i, rfl⟩) | ⟨l, rfl⟩
+    · exact (hσ0 g hg).1
+    · exact ValuationSubring.mem_comap.mp (hBV a)
+    · exact (V.valuation_le_one_iff _).mp (hβ' i).le
+    · exact hζV l
+  have hR0V : ∀ z ∈ R0, z ∈ V := by
+    intro z hz
+    induction hz using Algebra.adjoin_induction with
+    | mem g hg => exact hGV g (Finset.mem_coe.mp hg)
+    | algebraMap c => exact hk c
+    | add x y _ _ hx hy => exact V.add_mem _ _ hx hy
+    | mul x y _ _ hx hy => exact V.mul_mem _ _ hx hy
+  have hunit : ∀ z : L, IsUnit z ↔ V.valuation (z : F) = 1 := isUnit_iff_valuation_eq_one hR0V
+  have hGL : ∀ g ∈ G, g ∈ L := fun g hg =>
+    le_locSubalgebra V R0 (Algebra.subset_adjoin (Finset.mem_coe.mpr hg))
+  have hσ0L : ∀ g ∈ σ0, g ∈ L := fun g hg =>
+    hGL g (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _ hg)))
+  have hxppL : ∀ i, xpp i ∈ L := fun i =>
+    hGL _ (Finset.mem_union_left _ (Finset.mem_union_right _
+      (Finset.mem_image_of_mem xpp (Finset.mem_univ i))))
+  have hζL : ∀ l, ζ l ∈ L := fun l =>
+    hGL _ (Finset.mem_union_right _ (Finset.mem_image_of_mem ζ (Finset.mem_univ l)))
+  have hζL' : ∀ l, (ζ l)⁻¹ ∈ L := fun l => inv_mem_locSubalgebra (hζL l) (hr' l)
+  have hBL : ∀ a : B, ((a : K) : F) ∈ L := fun a =>
+    hσB R0 (fun a' ha' => Algebra.subset_adjoin (Finset.mem_coe.mpr (Finset.mem_union_left _
+      (Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ ha')))))) a
+  have hXL : ∀ a, (∀ i, 0 ≤ b a i) → laurentMonomial x a ∈ L := fun a ha => by
+    rw [hrep' a]
+    exact prod_mem_of_nonneg L hxppL hζL hζL' ha (θ a)
+  have hb0 : ∀ a, V.valuation (laurentMonomial x a) < 1 → b a ≠ 0 := by
+    intro a ha h
+    have h2 : V.valuation (laurentMonomial x a) = 1 := by
+      rw [hrep' a, h]
+      simp only [Pi.zero_apply, zpow_zero, Finset.prod_const_one, one_mul]
+      exact hvζprod _
+    rw [h2] at ha
+    exact lt_irrefl _ ha
+  -- The ring map `B → L`.
+  let ιB : B →+* L := ((algebraMap K F).comp (algebraMap B K)).codRestrict L hBL
+  have hιB : ∀ a : B, ((ιB a : L) : F) = ((a : K) : F) := fun _ => rfl
+  -- The parameters of `L`.
+  set xppL : Fin q → L := fun i => ⟨xpp i, hxppL i⟩ with hxppLdef
+  set ζL : Fin p → L := fun l => ⟨ζ l, hζL l⟩ - algebraMap k L (c l) with hζLdef
+  set DL : Finset L := Finset.univ.image xppL ∪ Finset.univ.image ζL ∪ U.image ιB with hDL
+  set J : Ideal L := Ideal.span (DL : Set L) with hJ
+  have hJx : ∀ i, xppL i ∈ J := fun i => Ideal.subset_span (Finset.mem_coe.mpr
+    (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _
+      (Finset.mem_univ i)))))
+  have hJζ : ∀ l, ζL l ∈ J := fun l => Ideal.subset_span (Finset.mem_coe.mpr
+    (Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _
+      (Finset.mem_univ l)))))
+  have hJU : ∀ u ∈ U, ιB u ∈ J := fun u hu => Ideal.subset_span (Finset.mem_coe.mpr
+    (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hu)))
+  have hXJ : ∀ a ∈ Dexp, V.valuation (laurentMonomial x a) < 1 → ∀ z : L,
+      (z : F) = laurentMonomial x a → z ∈ J := fun a ha hva z hz =>
+    prod_mem_ideal_of_nonneg L J hJx hζL hζL' (hbD a ha hva.le) (hb0 a hva) (θ a) z
+      (hz.trans (hrep' a))
+  -- The ring `chartGen` lies in `L`.
+  have hgenL : chartGen V B x D ≤ L := by
+    refine Algebra.adjoin_le ?_
+    rintro z (⟨a, rfl⟩ | ⟨d, hd, hvd, rfl⟩)
+    · exact hBL a
+    · exact hXL d (hbD d (Finset.mem_union_left _ hd) hvd)
+  have hTrep : ∀ z ∈ T, ∃ a ∈ Dexp, ∃ w ∈ L, V.valuation w = 1 ∧
+      z = laurentMonomial x a * w := by
+    intro z hz
+    obtain ⟨a, ha, φ, ψ, hzeq, hφ, hψ, hφm, hψm⟩ := hT z hz
+    refine ⟨a, Finset.mem_union_left _ ha, φ / ψ, ?_, ?_, ?_⟩
+    · rw [div_eq_mul_inv]
+      exact mul_mem (hgenL hφm) (inv_mem_locSubalgebra (hgenL hψm) hψ)
+    · rw [map_div₀, hφ, hψ, div_one]
+    · rw [hzeq, mul_div_assoc]
+  have hTL : ∀ z ∈ T, V.valuation z ≤ 1 → z ∈ L := by
+    intro z hz hvz
+    obtain ⟨a, ha, w, hwL, hw, rfl⟩ := hTrep z hz
+    rw [map_mul, hw, mul_one] at hvz
+    exact mul_mem (hXL a (hbD a ha hvz)) hwL
+  have hTJ : ∀ z ∈ T, V.valuation z < 1 → ∀ m : L, (m : F) = z → m ∈ J := by
+    intro z hz hvz m hm
+    obtain ⟨a, ha, w, hwL, hw, rfl⟩ := hTrep z hz
+    rw [map_mul, hw, mul_one] at hvz
+    have h1 : (⟨laurentMonomial x a, hXL a (hbD a ha hvz.le)⟩ : L) ∈ J := hXJ a ha hvz _ rfl
+    have h2 : m = ⟨laurentMonomial x a, hXL a (hbD a ha hvz.le)⟩ * ⟨w, hwL⟩ := Subtype.ext hm
+    rw [h2]
+    exact J.mul_mem_right _ h1
+  -- The maximal ideal of `B` goes into `J`.
+  have hEJ : ∀ e ∈ E, ιB e ∈ J := by
+    intro e he
+    have hd : (Pi.single (some ⟨e, he⟩) 1 : Option E → ℤ) ∈ Dexp :=
+      Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ _))
+    have hXe : laurentMonomial x (Pi.single (some ⟨e, he⟩) 1) = ((e : K) : F) := by
+      rw [laurentMonomial_single]
+      rfl
+    refine hXJ _ hd ?_ _ hXe.symm
+    rw [hXe]
+    exact hBvlt e (hB.not_isUnit he)
+  have hmaxJ : ∀ a : B, a ∈ maximalIdeal B → ιB a ∈ J := by
+    intro a ha
+    rw [← hspanB] at ha
+    have h1 : Ideal.map ιB (Ideal.span ((E ∪ U : Finset B) : Set B)) ≤ J := by
+      rw [Ideal.map_span, Ideal.span_le]
+      rintro _ ⟨d, hd, rfl⟩
+      rcases Finset.mem_union.mp (Finset.mem_coe.mp hd) with hd | hd
+      · exact hEJ d hd
+      · exact hJU d hd
+    exact h1 (Ideal.mem_map_of_mem ιB ha)
+  -- Each generator of `L` is a constant modulo `J`.
+  have hkeyG : ∀ g ∈ G, ∃ c' : k, ∃ m ∈ J, (m : F) = g - algebraMap k F c' := by
+    intro g hg
+    have hgG := hg
+    simp only [hG, Finset.mem_union, Finset.mem_image, Finset.mem_univ, true_and] at hg
+    rcases hg with ((hg | ⟨a, -, rfl⟩) | ⟨i, rfl⟩) | ⟨l, rfl⟩
+    · obtain ⟨-, c', hc', h0 | hT'⟩ := hσ0 g hg
+      · exact ⟨c', 0, J.zero_mem, (Subalgebra.coe_zero L).trans h0.symm⟩
+      · have hmem : g - algebraMap k F c' ∈ L := sub_mem (hGL g hgG) (L.algebraMap_mem c')
+        exact ⟨c', ⟨_, hmem⟩, hTJ _ hT' hc' _ rfl, rfl⟩
+    · obtain ⟨c', hc'⟩ := hresB a
+      refine ⟨c', ιB (a - algebraMap k B c'), hmaxJ _ ((mem_maximalIdeal _).mpr hc'), ?_⟩
+      have h1 : (((algebraMap k B c' : B) : K) : F) = algebraMap k F c' := rfl
+      rw [map_sub, Subalgebra.coe_sub, hιB, hιB, h1]
+    · refine ⟨0, xppL i, hJx i, ?_⟩
+      show xpp i = xpp i - algebraMap k F 0
+      rw [map_zero, sub_zero]
+    · exact ⟨c l, ζL l, hJζ l, rfl⟩
+  -- The elements of `D_L` have value less than `1`.
+  have hDLv : ∀ d ∈ DL, V.valuation (d : F) < 1 := by
+    intro d hd
+    rcases Finset.mem_union.mp hd with hd | hd
+    · rcases Finset.mem_union.mp hd with hd | hd
+      · obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hd
+        exact hβ' i
+      · obtain ⟨l, -, rfl⟩ := Finset.mem_image.mp hd
+        exact hc l
+    · obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hd
+      refine hBvlt u ?_
+      have hu' : u ∈ maximalIdeal B := by
+        rw [← hspanB]
+        exact Ideal.subset_span (Finset.mem_coe.mpr (Finset.mem_union_right _ hu))
+      exact (mem_maximalIdeal _).mp hu'
+  -- The fraction field of `L` is `F`.
+  have hfrac : IsFractionRing (locSubalgebra V (Algebra.adjoin k (G : Set F))) F := by
+    refine isFractionRing_of_mem_closure _ fun z => ?_
+    have hz : z ∈ (IntermediateField.adjoin K {y}).toSubfield := by
+      rw [htop]
+      exact (IntermediateField.mem_top : z ∈ (⊤ : IntermediateField K F))
+    rw [IntermediateField.adjoin_toSubfield] at hz
+    refine (Subfield.closure_le.mpr ?_ : Subfield.closure _ ≤ Subfield.closure (L : Set F)) hz
+    rintro _ (⟨a, rfl⟩ | hz')
+    · obtain ⟨n, d, -, hnd⟩ := IsFractionRing.div_surjective (A := B) a
+      rw [← hnd, map_div₀]
+      exact Subfield.div_mem _ (Subfield.subset_closure (hBL n)) (Subfield.subset_closure (hBL d))
+    · have h1 : y = laurentMonomial x (Pi.single none 1) := by
+        rw [laurentMonomial_single]
+        rfl
+      rw [Set.mem_singleton_iff.mp hz', h1, hrep' _]
+      exact Subfield.mul_mem _ (Subfield.prod_mem _ fun i _ =>
+        Subfield.zpow_mem _ (Subfield.subset_closure (hxppL i)) _) (Subfield.prod_mem _ fun l _ =>
+          Subfield.zpow_mem _ (Subfield.subset_closure (hζL l)) _)
+  -- The count of the parameters.
+  have hcard : (DL.card : Cardinal) ≤ Algebra.trdeg k F := by
+    obtain ⟨s, hdimB, htrK⟩ := exists_ringKrullDim_eq_trdeg B hresB
+    have hs : E.card + U.card = s := by
+      rw [← Finset.card_union_of_disjoint hdisj]
+      have h1 : (((E ∪ U).card : ℕ) : WithBot ℕ∞) = (s : WithBot ℕ∞) := hcardB.trans hdimB
+      exact_mod_cast h1
+    have hDLc : DL.card ≤ E.card + 1 + U.card := by
+      have h1 : DL.card ≤ q + p + U.card := by
+        refine (Finset.card_union_le _ _).trans (add_le_add ((Finset.card_union_le _ _).trans
+          (add_le_add ?_ ?_)) Finset.card_image_le)
+        · exact Finset.card_image_le.trans (by rw [Finset.card_univ, Fintype.card_fin])
+        · exact Finset.card_image_le.trans (by rw [Finset.card_univ, Fintype.card_fin])
+      have h2 : Fintype.card (Option E) = E.card + 1 := by
+        rw [Fintype.card_option, Fintype.card_coe]
+      omega
+    have htrKF : 1 ≤ Algebra.trdeg K F := by
+      have h1 : AlgebraicIndependent K (fun _ : PUnit.{u + 1} => y) :=
+        algebraicIndependent_unique_type_iff.mpr hyt
+      have h2 := h1.cardinalMk_le_trdeg
+      rwa [Cardinal.mk_punit] at h2
+    rw [← trdeg_add_eq k K, htrK]
+    calc (DL.card : Cardinal) ≤ (s : Cardinal) + 1 := by
+          exact_mod_cast (show DL.card ≤ s + 1 by omega)
+      _ ≤ (s : Cardinal) + Algebra.trdeg K F := add_le_add le_rfl htrKF
+  -- The state `(L, D_L)`.
+  have hstate : IsState V L DL := isState_locSubalgebra hk hGV (hfrac := hfrac) DL hDLv hkeyG hcard
+  refine ⟨L, Finset.univ.image xppL, hstate.mono fun d hd =>
+    Finset.mem_union_left _ (Finset.mem_union_left _ hd), hσ0L, fun z hz => ?_, hTL⟩
+  obtain ⟨a, ha, w, hwL, hw, rfl⟩ := hTrep z hz
+  have hζw : (∏ l, ζ l ^ θ a l) * w ∈ L := mul_mem (prod_zpow_mem L hζL hζL' (θ a)) hwL
+  refine isMonomial_of_family xppL (fun i => hxpp0 i) (b a) (w := ⟨_, hζw⟩) ((hunit _).mpr ?_) ?_
+  · show V.valuation ((∏ l, ζ l ^ θ a l) * w) = 1
+    rw [map_mul, hvζprod, hw, one_mul]
+  · show laurentMonomial x a * w = (∏ l, ζ l ^ θ a l) * w * ∏ i, xpp i ^ b a i
+    rw [hrep' a]
+    ring
+
+end Chart
 
 end T5ValueAscent
 
