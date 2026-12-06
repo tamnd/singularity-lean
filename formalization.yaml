@@ -35911,8 +35911,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series. The Lean form of (C) at t in Ω gives F ⊆ L_t. So (C) holds at t in the sense of Section 9.10, in form (b) of Corollary 9.10.10, part 1.'
     - name: Singularity.T5ExchangeFailureHahn.FirstGeneratorInPowerField
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 7: t₁ ∈ F̂^p(x). This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 7: t₁ ∈ F̂^p(x). It is proved by T5ExchangeFailureHahn.firstGeneratorInPowerField_holds. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailureHahn.CriterionPartThree
       kind: statement
       status: open
@@ -35920,7 +35920,7 @@ status:
     - name: Singularity.T5ExchangeFailureHahn.FirstGeneratorTranscendental
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 4, first claim: t₁ is transcendental over L_{t₂}. This is a definition of a proposition, not an axiom.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 4, first claim: t₁ is transcendental over L_{t₂}. T5ExchangeFailureHahn.firstGeneratorTranscendental_of proves it from FiniteOverClosedIsClosed, SeparablePartDegree and AlgebraicPartInfiniteSecond. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailureHahn.FexSetting.criterion_first
       kind: theorem
       status: proved
@@ -35969,6 +35969,98 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the second level of the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and three named statements: FirstGeneratorInPowerField (Theorem 9.71.9, part 7), CriterionPartThree (Theorem 9.11.3, part 3) and FirstGeneratorTranscendental (Theorem 9.71.9, part 4, first claim). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.single_one_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. The power of a monomial: (single g 1)ⁿ = single (n g) 1.'
+    - name: Singularity.T5ExchangeFailureHahn.le_orderTop_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. If each term of a finite sum has value at least r, then the sum has value at least r.'
+    - name: Singularity.T5ExchangeFailureHahn.mem_of_sum_pow_limit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. Let K be closed, let P be a subfield with K^p ⊆ P, and let μ₁, ..., μₘ be in P. A limit of sums ∑ᵢ μᵢ aᵢ^p with aᵢ ∈ K lies in P.'
+    - name: Singularity.T5ExchangeFailureHahn.exists_gam_decomp
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. Each g in Γ = ℤ + ℤ√2 is e₁ + e₂√2 + p h with 0 ≤ e₁, e₂ < p and h ∈ Γ.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.FhatOm
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. The field F̂ ∩ Ω, as a subfield of Ω.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.W_lt_one_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. An element of Ω has W-value less than 1 if and only if its order is positive.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.W_eq_one_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. An element of Ω has W-value 1 if and only if its order is 0.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.isHenselianIn_FhatOm
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. F̂ ∩ Ω is henselian in Ω, because F̂ is henselian (Lemma 3.57.1, part 1) and Ω is relatively algebraically closed in the Hahn series.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.t₁_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. The telescoping identity t₁ = ∑_{j < n} (-z)^j (s_{j+1}^{q_{j+1}} + c_{j+1}) + (-z)ⁿ sₙ.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.one_le_r
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. The integer r of the setting is at least 1.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.henselization_le_FhatOm
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. The henselization of F in Ω lies in F̂ ∩ Ω.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.s_mem_Fhat
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. Each sₙ lies in F̂ (Step 4 of the proof of Theorem 9.71.8 and F^h ⊆ F̂).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.t₁_mem_powAdjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. Theorem 9.71.9, part 7: t₁ ∈ F̂^p(x).'
+    - name: Singularity.T5ExchangeFailureHahn.firstGeneratorInPowerField_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. The named statement FirstGeneratorInPowerField (Theorem 9.71.9, part 7) holds, with no named hypothesis.'
+    - name: Singularity.T5ExchangeFailureHahn.FiniteOverClosedIsClosed
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. (F1) of Section 6.1 (Volume 9) and the start of Section 9.10 [Kuh-book]: a finite extension of a closed subfield of the Hahn series is closed. Here only simple algebraic extensions are needed. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.AU
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. The field A(U) for U = k(x, t₂): the elements of the henselization of F that are algebraic over U, as a subset of the Hahn series.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.AU_subset_Fhat
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. A(U) lies in F̂.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.mem_Lu_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. k(x, t₂) lies in L_{t₂}.'
+    - name: Singularity.T5ExchangeFailureHahn.SeparablePartDegree
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. Theorem 9.16.2, part 3, for F_ex with U = k(x, t₂) and L = L_{t₂}: if [A(U) : N(U)] = ∞, then L(A(U)) is not finite over L. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.AlgebraicPartInfiniteSecond
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. Theorem 9.71.9, part 3: [A(U) : N(U)] = ∞ for U = k(x, t₂). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.firstGeneratorTranscendental_of
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. The named statement FirstGeneratorTranscendental (Theorem 9.71.9, part 4, first claim) from FiniteOverClosedIsClosed, SeparablePartDegree and AlgebraicPartInfiniteSecond.'
+    - name: Singularity.T5ExchangeFailureHahn.closureFormFails_of_parts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. The named statement ClosureFormFails (Theorem 9.71.9, part 4) from CriterionPartThree, FiniteOverClosedIsClosed, SeparablePartDegree and AlgebraicPartInfiniteSecond. FirstGeneratorInPowerField and FirstGeneratorTranscendental are not hypotheses.'
+    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_of_closureParts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first generator of the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and four named statements: CriterionPartThree, FiniteOverClosedIsClosed, SeparablePartDegree and AlgebraicPartInfiniteSecond. SecondLevelImmediate, FirstGeneratorInPowerField and FirstGeneratorTranscendental are not hypotheses.'
     - name: Singularity.T5ExchangeFailureHahn.finrank_henselization_adjoin_eq
       kind: theorem
       status: proved
