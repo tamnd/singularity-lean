@@ -872,6 +872,7 @@ import Singularity.Valuation.T5KrasnerChartParts
 import Singularity.Valuation.T5LemmaQF
 import Singularity.Valuation.T5CPTwoPrime
 import Singularity.Valuation.T5TheoremB
+import Singularity.Valuation.T5LemmaQFSteps
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5FullGoodRing
 import Singularity.Valuation.T5KindOneM
