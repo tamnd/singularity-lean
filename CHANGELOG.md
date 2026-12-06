@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5FullGoodRing.lean` for Target T5 (milestone S13, issue #678), Lemma 11.31.3 of the handbook with `A = k` and corank 2. `Singularity.T5FullGoodRing.fullGoodRingOfPropertyM` proves the named statement `FullGoodRingOfPropertyM`. The proof uses the monomial transform of Lemma 5.13.7 two times, and it does not need the toric input [Ful93, 2.6]. So Theorem 9.77.2 and Corollary 9.77.3 hold with no named hypothesis. The module has the results of `T5KindOne` without the hypothesis `hL`: M gives kind (K1), M fails on the kinds (K2) to (K4), Question 9.74.6 has the answer no at each instance, and `propertyMKindTwo_iff_kindTwoEmptyClassOG` holds.
+
 ## 0.10.21 - 2026-12-06
 
 This release adds three modules: T0EquivariantGluing for Target T0 (handbook Section 14.22), the Hermitian step for case D of Target T7 (Section 11.46), and T5PDegreeCompletion for Target T5 (Section 9.85, Part A).

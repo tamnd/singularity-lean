@@ -35799,36 +35799,36 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Theorem 9.77.2, part 1, from a good ring (Volume 9 of the handbook). Let the residue field of V be k, let the values of x form a basis of the value group, and let A be a full good ring of corank 2 with parameters (x'', t₁, t₂) such that x_i = u_i x''^(a_i) with units u_i of A. Then F ⊆ h(K₀(t₁, t₂)) with K₀ = k(x), so (F, x) has kind (K1) with a = t₁ and b = t₂. This is Steps 2 to 5 of the proof.'
     - name: Singularity.T5KindOne.FullGoodRingOfPropertyM
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Good rings from M, the full form (Volume 9, Lemma 11.31.3 of the handbook, with A = k, Z = {x₁, …, x_m} and s = 2). Let k be algebraically closed of characteristic p, and let (F, V) be a valued function field over k of rank 1 with residue field k and trdeg_k F = m + 2. Let the values of x form a basis of the value group, and assume M(F). Then F has a full good ring A of corank 2 with parameters (x'', t₁, t₂) such that each x_i is a unit of A times a Laurent monomial in x''. This is a definition of a proposition, not an axiom. It is a result of the handbook with the cited input [Ful93, Section 2.6], through Lemma 3.50.2 and Lemma 3.50.3, and it is not proved in Lean. For corank 1 and A = k it is Singularity.GoodRingMonomialOfPropertyM, which is proved (Singularity.T7GoodRing.goodRingMonomialOfPropertyM).'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Good rings from M, the full form (Volume 9, Lemma 11.31.3 of the handbook, with A = k, Z = {x₁, …, x_m} and s = 2). Let k be algebraically closed of characteristic p, and let (F, V) be a valued function field over k of rank 1 with residue field k and trdeg_k F = m + 2. Let the values of x form a basis of the value group, and assume M(F). Then F has a full good ring A of corank 2 with parameters (x'', t₁, t₂) such that each x_i is a unit of A times a Laurent monomial in x''. This is a definition of a proposition, not an axiom. Proved by T5FullGoodRing.fullGoodRingOfPropertyM, with the monomial transform of Lemma 5.13.7 two times and without the toric input [Ful93, Section 2.6]. For corank 1 and A = k it is Singularity.GoodRingMonomialOfPropertyM, which is also proved (Singularity.T7GoodRing.goodRingMonomialOfPropertyM).'
     - name: Singularity.T5KindOne.exists_isFullGoodRingTwo_of_hasPropertyM
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Theorem 9.77.2, part 2 (Volume 9 of the handbook). Let (F, V) be a pair of 𝒫_m and let the values of x form a basis of the value group. If M(F) holds, then F has a full good ring of corank 2 with parameters (x'''', t₁, t₂) and k(x'''') = k(x). This is relative to the named statement FullGoodRingOfPropertyM (Lemma 11.31.3).'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Theorem 9.77.2, part 2 (Volume 9 of the handbook). Let (F, V) be a pair of 𝒫_m and let the values of x form a basis of the value group. If M(F) holds, then F has a full good ring of corank 2 with parameters (x'''', t₁, t₂) and k(x'''') = k(x). This takes FullGoodRingOfPropertyM (Lemma 11.31.3) as a hypothesis. That statement is proved, and T5FullGoodRing.exists_isFullGoodRingTwo_of_hasPropertyM is the form without the hypothesis.'
     - name: Singularity.T5KindOne.exists_le_henselization_of_hasPropertyM
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Theorem 9.77.2, part 1 (Volume 9 of the handbook). Let (F, V) be a pair of 𝒫_m, let the values of x form a basis of the value group, and let W lie over V. If M(F) holds, then there are t₁, t₂ ∈ F with F ⊆ h(K₀(t₁, t₂)). There is no hypothesis on τ, and T5-M(m) is not assumed. This is relative to the named statement FullGoodRingOfPropertyM (Lemma 11.31.3). Proposition 11.31.5 is not a hypothesis: its inclusion is le_henselization_of_span_eq.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Theorem 9.77.2, part 1 (Volume 9 of the handbook). Let (F, V) be a pair of 𝒫_m, let the values of x form a basis of the value group, and let W lie over V. If M(F) holds, then there are t₁, t₂ ∈ F with F ⊆ h(K₀(t₁, t₂)). There is no hypothesis on τ, and T5-M(m) is not assumed. This takes FullGoodRingOfPropertyM (Lemma 11.31.3) as a hypothesis. That statement is proved, and T5FullGoodRing.exists_le_henselization_of_hasPropertyM is the form without the hypothesis. Proposition 11.31.5 is not a hypothesis: its inclusion is le_henselization_of_span_eq.'
     - name: Singularity.T5KindOne.isKindOne_of_hasPropertyM
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Theorem 9.77.2, part 1, kind (K1) (Volume 9 of the handbook). M(F) gives kind (K1), with the given value basis x. This is relative to FullGoodRingOfPropertyM (Lemma 11.31.3).'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Theorem 9.77.2, part 1, kind (K1) (Volume 9 of the handbook). M(F) gives kind (K1), with the given value basis x. This takes FullGoodRingOfPropertyM (Lemma 11.31.3) as a hypothesis. That statement is proved, and T5FullGoodRing.isKindOne_of_hasPropertyM is the form without the hypothesis.'
     - name: Singularity.T5KindOne.not_hasPropertyM_of_not_isKindOne
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Corollary 9.77.3, the first claim (Volume 9 of the handbook). Off kind (K1), M fails. This is relative to FullGoodRingOfPropertyM (Lemma 11.31.3).'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Corollary 9.77.3, the first claim (Volume 9 of the handbook). Off kind (K1), M fails. This takes FullGoodRingOfPropertyM (Lemma 11.31.3) as a hypothesis. That statement is proved, and T5FullGoodRing.not_hasPropertyM_of_not_isKindOne is the form without the hypothesis.'
     - name: Singularity.T5KindOne.not_hasPropertyM_of_kinds
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Corollary 9.77.3, the kinds (K2), (K3) and (K4) (Volume 9 of the handbook). M fails on each pair of kind (K2), (K3) or (K4). In particular Question 9.74.6 has the answer no at each instance. This is relative to FullGoodRingOfPropertyM (Lemma 11.31.3).'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Corollary 9.77.3, the kinds (K2), (K3) and (K4) (Volume 9 of the handbook). M fails on each pair of kind (K2), (K3) or (K4). In particular Question 9.74.6 has the answer no at each instance. This takes FullGoodRingOfPropertyM (Lemma 11.31.3) as a hypothesis. That statement is proved, and T5FullGoodRing.not_hasPropertyM_of_kinds is the form without the hypothesis.'
     - name: Singularity.T5KindOne.not_kinds_of_hasPropertyM
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Corollary 9.77.3, part 5 (Volume 9 of the handbook). If M(F) holds, then the pair has none of the kinds (K2), (K3) and (K4). So M on all of 𝒫_m gives (K2) = (K3) = (K4) = ∅. This is relative to FullGoodRingOfPropertyM (Lemma 11.31.3).'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Corollary 9.77.3, part 5 (Volume 9 of the handbook). If M(F) holds, then the pair has none of the kinds (K2), (K3) and (K4). So M on all of 𝒫_m gives (K2) = (K3) = (K4) = ∅. This takes FullGoodRingOfPropertyM (Lemma 11.31.3) as a hypothesis. That statement is proved, and T5FullGoodRing.not_kinds_of_hasPropertyM is the form without the hypothesis.'
     - name: Singularity.T5KindOne.hasPropertyM_iff_isKindOne
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Corollary 9.77.4, part 4 (Volume 9 of the handbook). Let M hold on each pair of kind (K1), as Theorem 9.66.6, part 3, gives under (N1) and (N2). Then M(F) holds if and only if the pair has kind (K1). Theorem 9.66.6, part 3, and Setting G are not in Lean, so its conclusion at this pair is the hypothesis hK1. The other direction is relative to FullGoodRingOfPropertyM (Lemma 11.31.3).'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Corollary 9.77.4, part 4 (Volume 9 of the handbook). Let M hold on each pair of kind (K1), as Theorem 9.66.6, part 3, gives under (N1) and (N2). Then M(F) holds if and only if the pair has kind (K1). Theorem 9.66.6, part 3, and Setting G are not in Lean, so its conclusion at this pair is the hypothesis hK1. The other direction takes FullGoodRingOfPropertyM (Lemma 11.31.3) as a hypothesis. That statement is proved, and T5FullGoodRing.hasPropertyM_iff_isKindOne is the form without the hypothesis.'
     - name: Singularity.T5KindOne.isKindOne_iff_not_kinds
       kind: theorem
       status: proved
@@ -35868,15 +35868,15 @@ status:
     - name: Singularity.T5KindOne.isKindOne_of_isClassOG_of_hasPropertyM
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Theorem 9.77.2, part 1, on (O)_G (Volume 9 of the handbook). If a pair (F, x) of (O)_G has M, then it has kind (K1). The hypotheses of Lemma 11.31.3 come from Setting G: the residue field is k, m > 0, and the values of x form a basis of the value group. This is relative to FullGoodRingOfPropertyM (Lemma 11.31.3).'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Theorem 9.77.2, part 1, on (O)_G (Volume 9 of the handbook). If a pair (F, x) of (O)_G has M, then it has kind (K1). The hypotheses of Lemma 11.31.3 come from Setting G: the residue field is k, m > 0, and the values of x form a basis of the value group. This takes FullGoodRingOfPropertyM (Lemma 11.31.3) as a hypothesis. That statement is proved, and T5FullGoodRing.isKindOne_of_isClassOG_of_hasPropertyM is the form without the hypothesis.'
     - name: Singularity.T5KindOne.not_hasPropertyM_of_isClassOG_of_kinds
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Corollary 9.77.3 on (O)_G (Volume 9 of the handbook). M fails on each pair of (O)_G of kind (K2), (K3) or (K4). For kind (K2) this is the answer no to Question 9.74.6 at each instance. This is relative to FullGoodRingOfPropertyM (Lemma 11.31.3).'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Corollary 9.77.3 on (O)_G (Volume 9 of the handbook). M fails on each pair of (O)_G of kind (K2), (K3) or (K4). For kind (K2) this is the answer no to Question 9.74.6 at each instance. This takes FullGoodRingOfPropertyM (Lemma 11.31.3) as a hypothesis. That statement is proved, and T5FullGoodRing.not_hasPropertyM_of_isClassOG_of_kinds is the form without the hypothesis.'
     - name: Singularity.T5KindOne.not_hasPropertyM_of_isClassOG_of_isKindTwo
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Question 9.74.6 has the answer no at each instance (Volume 9, Corollary 9.77.3 of the handbook). M fails on each pair of (O)_G of kind (K2). This is relative to FullGoodRingOfPropertyM (Lemma 11.31.3).'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Question 9.74.6 has the answer no at each instance (Volume 9, Corollary 9.77.3 of the handbook). M fails on each pair of (O)_G of kind (K2). This takes FullGoodRingOfPropertyM (Lemma 11.31.3) as a hypothesis. That statement is proved, and T5FullGoodRing.not_hasPropertyM_of_isClassOG_of_isKindTwo is the form without the hypothesis.'
     - name: Singularity.T5KindOne.KindTwoEmptyClassOG
       kind: statement
       status: open
@@ -35884,7 +35884,7 @@ status:
     - name: Singularity.T5KindOne.propertyMKindTwo_iff_kindTwoEmptyClassOG
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Corollary 9.77.3, part 3, for Question 9.74.6 (Volume 9 of the handbook). A positive answer to Question 9.74.6 (T5KindsTwoToFour.PropertyMKindTwo) is the same as (K2-EMPTY) on (O)_G. So Question 9.74.6 has a positive answer only in the vacuous case. This is relative to FullGoodRingOfPropertyM (Lemma 11.31.3).'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Corollary 9.77.3, part 3, for Question 9.74.6 (Volume 9 of the handbook). A positive answer to Question 9.74.6 (T5KindsTwoToFour.PropertyMKindTwo) is the same as (K2-EMPTY) on (O)_G. So Question 9.74.6 has a positive answer only in the vacuous case. This takes FullGoodRingOfPropertyM (Lemma 11.31.3) as a hypothesis. That statement is proved, and T5FullGoodRing.propertyMKindTwo_iff_kindTwoEmptyClassOG is the form without the hypothesis.'
     - name: Singularity.T5KrasnerClass.DataClass
       kind: definition
       status: proved
@@ -39077,3 +39077,79 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. Theorem 9.85.4, part 2, the claim on a pair (K, y), relative to the named statement CompletionPDegreeLowerBound with m = 2: F is not in the closure of K(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FullGoodRing.addValue_mem_span
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. If the values of x_1, ..., x_m generate the value group, then each element of the value group is in the span over Z of the values of the x_i.'
+    - name: Singularity.T5FullGoodRing.not_linearIndependent_of_hasFullValues
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. If the values of x_1, ..., x_m generate the value group, then no m + 1 elements of the value group are independent over Z.'
+    - name: Singularity.T5FullGoodRing.not_hasFreeValues_of_hasFullValues
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. If the values of x_1, ..., x_m generate the value group, then the values of m + 1 nonzero elements are not free.'
+    - name: Singularity.T5FullGoodRing.exists_equiv_ne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. A selection of independent values for corank 2. In a family of m + 2 elements in which no m + 1 elements are independent and whose span contains m independent elements, there is an index j0 such that m of the other elements are independent.'
+    - name: Singularity.T5FullGoodRing.prod_eq_mul_prod_equiv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. A product is the factor at j0 times the product over the other indices, through an equivalence.'
+    - name: Singularity.T5FullGoodRing.exists_stage
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. One step of the proof (the proof of Lemma 3.50.6, Steps 5 and 6, with one passive parameter). Let (A, {u} ∪ η) be a state with m + 2 = dim A parameters such that the values of m of the η are free, and let no m + 1 nonzero elements have free values. The lattice lemma and the monomial transform of Lemma 5.13.7 give a later state A'' with parameters (u, t, z) such that the values of z are free, and each unit times η^a u^b is a unit of A'' times z^c u^b.'
+    - name: Singularity.T5FullGoodRing.exists_isFullGoodRingTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Lemma 11.31.3 with A = k, Z = {x_1, ..., x_m} and s = 2. Let k be algebraically closed, let V have residue field k and trdeg_k F = m + 2, let the values of x form a basis of the value group, and assume M(F). Then F has a full good ring of corank 2 with parameters (x'', t_1, t_2) such that each x_i is a unit times a Laurent monomial in x''. The proof is two steps of exists_stage, and it does not use the toric input [Ful93, Section 2.6].'
+    - name: Singularity.T5FullGoodRing.fullGoodRingOfPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. The named statement T5KindOne.FullGoodRingOfPropertyM (Lemma 11.31.3) holds.'
+    - name: Singularity.T5FullGoodRing.exists_isFullGoodRingTwo_of_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Theorem 9.77.2, part 2, with no named hypothesis. If M(F) holds on a pair of 𝒫_m with a value basis x, then F has a full good ring of corank 2 with parameters (x'''', t_1, t_2) and k(x'''') = k(x).'
+    - name: Singularity.T5FullGoodRing.exists_le_henselization_of_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Theorem 9.77.2, part 1, with no named hypothesis. If M(F) holds, then there are t_1, t_2 in F with F ⊆ h(K_0(t_1, t_2)).'
+    - name: Singularity.T5FullGoodRing.isKindOne_of_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Theorem 9.77.2, part 1, kind (K1), with no named hypothesis. M(F) gives kind (K1).'
+    - name: Singularity.T5FullGoodRing.not_hasPropertyM_of_not_isKindOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Corollary 9.77.3, the first claim, with no named hypothesis. Off kind (K1), M fails.'
+    - name: Singularity.T5FullGoodRing.not_hasPropertyM_of_kinds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Corollary 9.77.3, with no named hypothesis. M fails on each pair of kind (K2), (K3) or (K4).'
+    - name: Singularity.T5FullGoodRing.not_kinds_of_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Corollary 9.77.3, part 5, with no named hypothesis. If M(F) holds, then the pair has none of the kinds (K2), (K3) and (K4).'
+    - name: Singularity.T5FullGoodRing.hasPropertyM_iff_isKindOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Corollary 9.77.4, part 4. Let M hold on each pair of kind (K1) (the hypothesis hK1, from Theorem 9.66.6, part 3, which is not in Lean). Then M(F) holds if and only if the pair has kind (K1). The other direction has no named hypothesis.'
+    - name: Singularity.T5FullGoodRing.isKindOne_of_isClassOG_of_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Theorem 9.77.2, part 1, on (O)_G, with no named hypothesis. If a pair of (O)_G has M, then it has kind (K1).'
+    - name: Singularity.T5FullGoodRing.not_hasPropertyM_of_isClassOG_of_kinds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Corollary 9.77.3 on (O)_G, with no named hypothesis. M fails on each pair of (O)_G of kind (K2), (K3) or (K4).'
+    - name: Singularity.T5FullGoodRing.not_hasPropertyM_of_isClassOG_of_isKindTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Question 9.74.6 has the answer no at each instance (Corollary 9.77.3), with no named hypothesis. M fails on each pair of (O)_G of kind (K2).'
+    - name: Singularity.T5FullGoodRing.propertyMKindTwo_iff_kindTwoEmptyClassOG
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Corollary 9.77.3, part 3, for Question 9.74.6, with no named hypothesis. A positive answer to Question 9.74.6 (T5KindsTwoToFour.PropertyMKindTwo) is the same as (K2-EMPTY) on (O)_G.'

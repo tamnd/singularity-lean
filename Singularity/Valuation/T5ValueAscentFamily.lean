@@ -39,7 +39,7 @@ The proof needs none of the hypotheses of the handbook on `k`, on the rank of `V
 ## What is not proved
 
 * Theorem 9.84.1, part 1: the algebraic independence of `y` over `K` is not stated for the family. Each `y_j` is transcendental over `K(y_0, ..., y_{j-1})` (`Singularity.T5MAscent.transcendental` with `IsValueTranscendentalFamily.tail`). The statements on the transcendence degree and the class `𝒞(n + r, k)` are not in Lean.
-* Theorem 9.84.1, part 3 (MG with full good rings). The property MG of Definition 11.31.1 and Lemma 11.31.3 are not in Lean for a general corank. Lemma 11.31.3 is a named statement only for corank 2 (`Singularity.T5KindOne.FullGoodRingOfPropertyM`).
+* Theorem 9.84.1, part 3 (MG with full good rings). The property MG of Definition 11.31.1 and Lemma 11.31.3 are not in Lean for a general corank. Lemma 11.31.3 is in Lean only for corank 2 and `A = k`: it is the named statement `Singularity.T5KindOne.FullGoodRingOfPropertyM`, and it is proved (`Singularity.T5FullGoodRing.fullGoodRingOfPropertyM`).
 
 ## References
 
