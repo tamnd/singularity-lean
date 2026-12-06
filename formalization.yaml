@@ -42884,3 +42884,83 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 of the note tstar (Target T*): if F has a state, IsolationCriterion and KrasnerChoices give M(F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.IsPClosedDerivation
+      kind: definition
+      status: proved
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. Definition: D^p = c D for some c (a p-closed derivation).'
+    - name: Singularity.General.IsPClosed
+      kind: definition
+      status: proved
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. Definition: a module of derivations closed under the Lie bracket and under p-th powers (a p-closed foliation).'
+    - name: Singularity.General.IsPClosed.isPClosedDerivation
+      kind: theorem
+      status: proved
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. If the module A D is p-closed, then D is p-closed. The axioms are propext and Quot.sound.'
+    - name: Singularity.General.lie_mem_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. The module A D is closed under the Lie bracket: [a D, b D] = (a D(b) - b D(a)) D. The axioms are propext and Quot.sound.'
+    - name: Singularity.General.saturation
+      kind: definition
+      status: proved
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. Definition: the saturation of a foliation F on a subalgebra R of the function field, the derivations of R that are restrictions of elements of F. For F = M D and R regular local it is the module R D_1 of note 02.'
+    - name: Singularity.General.saturate
+      kind: definition
+      status: proved
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. Definition: the saturation of a module N of derivations of a domain, the derivations E with c E in N for some c nonzero.'
+    - name: Singularity.General.IsPClosed.saturation
+      kind: theorem
+      status: proved
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. The saturation of a p-closed foliation is p-closed. The axioms are propext and Quot.sound.'
+    - name: Singularity.General.saturate_saturation
+      kind: theorem
+      status: proved
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. The saturation of a foliation on a subalgebra is saturated. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.saturate_saturate
+      kind: theorem
+      status: proved
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. saturate is idempotent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.IsSmoothAt
+      kind: definition
+      status: proved
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. Definition: the saturation is smooth at the closed point (some coefficient of D_1 is a unit).'
+    - name: Singularity.General.IsMultiplicativeAt
+      kind: definition
+      status: proved
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. Definition: the saturation is multiplicative at the closed point (all coefficients of D_1 in the maximal ideal, D_1^p = c_1 D_1 with c_1 a unit).'
+    - name: Singularity.General.not_isSmoothAt_of_isMultiplicativeAt
+      kind: theorem
+      status: proved
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. The smooth and the multiplicative final forms exclude each other. The axioms are propext and Quot.sound.'
+    - name: Singularity.General.centerAlgebra
+      kind: definition
+      status: proved
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. Definition: the local ring of an affine model at the center of a valuation, as a k-subalgebra of the function field.'
+    - name: Singularity.General.IsRegularCenterModel
+      kind: definition
+      status: proved
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. Definition: an affine model inside the valuation ring with a regular local ring at the center.'
+    - name: Singularity.General.InsDescInDim
+      kind: statement
+      status: open
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. G5.1 (InsDesc), note 02 G6_m(p): the descent of a regular center along one step M^p in M'' in M of degree p, in model form, over an algebraically closed field, for rank one valuations with residue field k. Open for m >= 4. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.ValFolInDim
+      kind: statement
+      status: open
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. G5.2 (ValFol), note 02 G6''_m(p): for a p-closed derivation D nonzero and a regular model B along the valuation, there is a regular model containing B on which the saturation of D is smooth or multiplicative. A conjecture [Q] for m >= 4. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.JacobsonDegreeP
+      kind: statement
+      status: known
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. The Jacobson correspondence in degree p (issue #1271): a subfield M'' with M^p in M'' and [M : M''] = p is the kernel of a p-closed derivation D nonzero. Classical, not in Mathlib. A named hypothesis of insDesc_of_valFol. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.SmoothQuotientInDim
+      kind: statement
+      status: known
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. Note 02, Lemma 7.2.1 with the affine model lemma of Proposition 7.1.1: a smooth saturation gives a regular center of the restriction of the valuation to M'' on a model that contains B_1 and M''. Classical (Seshadri, Ekedahl), proved on paper, not in Lean. A named hypothesis of insDesc_of_valFol. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.MultiplicativeQuotientInDim
+      kind: statement
+      status: open
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. Note 02, Lemma 7.2.2 with the affine model lemma: a multiplicative saturation gives a regular center of the restriction to M'' after a toroidal modification. Note 02 marks it [U, own]. A named hypothesis of insDesc_of_valFol. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.insDesc_of_valFol
+      kind: theorem
+      status: proved
+      note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. G5.2 gives G5.1 (note 02, Section 7.2; note 20, arrow 7), from the named hypotheses JacobsonDegreeP, SmoothQuotientInDim and MultiplicativeQuotientInDim. The axioms are propext, Classical.choice and Quot.sound.'
