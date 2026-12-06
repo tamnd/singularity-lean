@@ -838,6 +838,10 @@ import Singularity.Valuation.HahnAlgClosed
 import Singularity.Valuation.T5ClosureFormLeaves
 import Singularity.Valuation.EtaleExchange
 import Singularity.Valuation.T5ChartState
+import Singularity.Valuation.T5FexLevels
+import Singularity.Valuation.T5FexSpecialStates
+import Singularity.Valuation.T5FexResidue
+import Singularity.Valuation.T5FexPropertyM
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5FullGoodRing
 import Singularity.Valuation.T5KindOneM
