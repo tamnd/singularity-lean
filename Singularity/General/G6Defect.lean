@@ -1,0 +1,22 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.General.G6Defect.Statements
+import Singularity.General.G6Defect.Basic
+import Singularity.General.G6Defect.PrimeToP
+
+/-!
+# Target G6 (defect)
+
+This is the root file of the folder `Singularity/General/G6Defect`, the Lean work on target G6 of the target tree: local uniformization across the immediate steps of degree `p` with defect, in the cells with `s ≥ 2`.
+
+* `Singularity.General.G6Defect.Statements`: the data of a degree `p` step (distance, pseudo Cauchy sequences, degree, the dependent and independent kinds, the perfection tower) and the open statements G6.1 to G6.4, `PerfectionTowerTerminates` (Gap 1) and `StepRootAscent` (Gap 2), with Lemma 3.1 and Theorem A of note 33.
+* `Singularity.General.G6Defect.Basic`: the core of G6.1(a) and the monotonicity of the level cuts.
+* `Singularity.General.G6Defect.PrimeToP`: Lemma 3.2 and Theorem A(2) of note 33 from a valuation retraction, and from Lemma 3.1 as a hypothesis.
+
+* Target: G6.
+* Handbook: Volume 10, Chapter 6.
+* Status: statements. G6.2, G6.3, G6.4 and Gap 2 are open. G6.1(c) and Gap 1 are false in general (note 38, Theorems 2.1 and 3.4); they are recorded, not targets.
+* Source: the target tree, Section 7 (G6); note 33; tracking issue #1237.
+-/
