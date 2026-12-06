@@ -8,6 +8,9 @@ import Singularity.Statements.Embedded
 import Singularity.Statements.LocalUniformization
 import Singularity.Statements.Fundamental
 import Singularity.Statements.Principalization
+import Mathlib.RingTheory.Adjoin.Basic
+import Mathlib.RingTheory.KrullDimension.Basic
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.RingTheory.AlgebraicIndependent.Basic
 import Mathlib.LinearAlgebra.Dimension.Localization
@@ -87,7 +90,7 @@ import Mathlib.RingTheory.Valuation.RamificationGroup
 
 This file is the challenge of `lake comparator` (spec 14, row Q4). It states again, with `sorry`, the theorems of the package that prove a statement of `Singularity/Statements/`. It imports the statement files, and the Mathlib files that `Singularity/Valuation/Abhyankar/Basic.lean`, `Singularity/Valuation/ZariskiRiemann.lean`, `Singularity/Valuation/KeyPolynomial/Basic.lean`, `Singularity/Threefold/Polyhedron/Basic.lean`, `Singularity/Invariant/Order.lean`, `Singularity/Invariant/Residual.lean`, `Singularity/Invariant/RigidLayer.lean`, `Singularity/Invariant/LogJacobian.lean`, `Singularity/Invariant/Newton.lean`, `Singularity/Invariant/FrobeniusNewton.lean`, `Singularity/Algebra/MvHasse.lean` and `Singularity/Alteration/Basic.lean`, `Singularity/Valuation/LatticeLemma.lean`, `Singularity/Valuation/LatticeLemmaOrdered.lean`, `Singularity/Valuation/LocalUniformizationMonomial.lean`, `Singularity/Valuation/Uniformization/MonomialGroundField.lean`, `Singularity/Valuation/EtaleRegular.lean`, `Singularity/Valuation/EtaleGenerator.lean`, `Singularity/Valuation/Extension/EtaleGeneratorExistence.lean`, `Singularity/Valuation/Uniformization/MonomialFiniteExtension.lean`, `Singularity/Valuation/DegreePTowers.lean`, `Singularity/Valuation/InertiaField.lean` and `Singularity/Valuation/AbhyankarSubfield.lean` import. A statement that uses a definition of the package states this definition again, with the same name and the same body. The file `comparator.json` names these theorems, and the comparator checks that the theorems of the same names in `Singularity` have the same types, use only the permitted axioms, and are accepted by the kernel.
 
-The section `GeneralTargets` at the end states again the assembly G2.1 (`T0OpenInDim.resolutionInDim_of_openKernelsInDim`) and the theorem `General.G0_of_G4_G7_G8`, with the definitions that their statements use: `rationalRank`, `residueTrdeg`, `LocalUniformizationAlgClosedInDim`, `LocalUniformizationCellAlgClosed`, `T0Statements.PatchInDim`, `T0OpenInDim.T0OpenKernelsInDim` and the targets `General.G0`, `G4`, `G7` and `G8`. The comparator checks that each of these definitions has the same body in the library. `General.G0` is a definition, so it is checked this way and is not in `theorem_names`.
+The section `GeneralTargets` at the end states again the assembly G2.1 (`T0OpenInDim.resolutionInDim_of_openKernelsInDim`), the theorems `General.G0_of_G4_G7_G8`, `General.G5_of_G4`, `General.discr_X_pow_char_add` and `General.G2_holds`, with the definitions that their statements use: `rationalRank`, `residueTrdeg`, `LocalUniformizationAlgClosedInDim`, `LocalUniformizationCellAlgClosed`, `LocalUniformizationRankOneInDim`, `RankOneReductionInDim`, `RegularCenterPthRootStep`, `T0Statements.PatchInDim`, `T0OpenInDim.T0OpenKernelsInDim` and the targets `General.G0`, `G2`, `G4`, `G5`, `G7` and `G8`. The comparator checks that each of these definitions has the same body in the library. `General.G0` is a definition, so it is checked this way and is not in `theorem_names`.
 
 This file is not part of the library `Singularity`, and no module of the library imports it. Do not change a statement here without the same change in the proof.
 -/
@@ -4015,6 +4018,57 @@ def General.G8 : Prop :=
 /-- `Singularity/General/Targets.lean`: G4, G7 and G8 give G0. -/
 theorem General.G0_of_G4_G7_G8 (h4 : General.G4.{u}) (h7 : General.G7.{u})
     (h8 : General.G8.{u}) : General.G0.{u} := sorry
+
+/-- `Singularity/Valuation/T7Statements.lean`: Target T7 with a regular center, the model form of the degree `p` step. -/
+def RegularCenterPthRootStep (p n : ℕ) : Prop :=
+  ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
+    IsFunctionField k K → Algebra.trdeg k K = n →
+      ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],
+        ringKrullDim V = 1 → Function.Surjective (algebraMap k (IsLocalRing.ResidueField V)) →
+          ∀ a : K, (∀ b : K, b ^ p ≠ a) →
+            ∀ (L : Type u) [Field L] [Algebra K L] [Algebra k L] [IsScalarTower k K L] (z : L),
+              z ^ p = algebraMap K L a → Algebra.adjoin K {z} = ⊤ →
+                ∀ W : ValuationSubring L, W.comap (algebraMap K L) = V →
+                  ∀ s : Finset K, HasRegularCenter k V (s : Set K) →
+                    HasRegularCenter k W (algebraMap K L '' (s : Set K))
+
+/-- `Singularity/General/Targets.lean`: the target G5, the degree `p` step in the model form. -/
+def General.G5 : Prop :=
+  ∀ p m : ℕ, p.Prime → RegularCenterPthRootStep.{u} p m
+
+/-- `Singularity/General/G5DegreeP/Model.lean`: G4 gives G5. -/
+theorem General.G5_of_G4 (h4 : General.G4.{u}) : General.G5.{u} := sorry
+
+/-- `Singularity/Valuation/LocalUniformizationCells.lean`: local uniformization of the valuations of rank 1 in transcendence degree `n`. -/
+def LocalUniformizationRankOneInDim (p n : ℕ) : Prop :=
+  ∀ (k K : Type u) [Field k] [CharP k p] [Field K] [Algebra k K], IsFunctionField k K →
+    Algebra.trdeg k K = n → ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],
+      ringKrullDim V = 1 → HasLocalUniformization k V
+
+/-- `Singularity/Valuation/LocalUniformizationCells.lean`: the reduction to rank 1 in transcendence degree `n`. -/
+def RankOneReductionInDim (p n : ℕ) : Prop :=
+  (∀ m ≤ n, LocalUniformizationRankOneInDim.{u} p m) → LocalUniformizationInDim.{u} p n
+
+/-- `Singularity/General/G2Reductions/QuasiOrdinary.lean`: the discriminant of the Artin-Schreier core (G2.6). -/
+theorem General.discr_X_pow_char_add {R : Type*} [CommRing R] (p : ℕ) [hp : Fact p.Prime]
+    [CharP R p] (a b : R) :
+    (Polynomial.X ^ p + Polynomial.C a * Polynomial.X + Polynomial.C b : Polynomial R).discr =
+      (-1) ^ (p * (p - 1) / 2) * a ^ p := sorry
+
+/-- `Singularity/General/Targets.lean`: the target G2, the arrows of G2 that have a Lean form. -/
+def General.G2 : Prop :=
+  (∀ p n : ℕ, p.Prime → T0OpenInDim.T0OpenKernelsInDim.{u} p n → ResolutionInDim.{u} p n) ∧
+    (∀ p n : ℕ, RankOneReductionInDim.{u} p n) ∧
+    (∀ p r s : ℕ, p.Prime → localUniformization_inseparable.{u} →
+      RegularCenterPthRootStep.{u} p (r + s) → LocalUniformizationCellAlgClosed.{u} p r s) ∧
+    (∀ p m : ℕ, p.Prime → LocalUniformizationAlgClosedInDim.{u} p m →
+      RegularCenterPthRootStep.{u} p m) ∧
+    (∀ p : ℕ, p.Prime → ∀ (R : Type u) [CommRing R] [CharP R p] (a b : R),
+      (Polynomial.X ^ p + Polynomial.C a * Polynomial.X + Polynomial.C b : Polynomial R).discr =
+        (-1) ^ (p * (p - 1) / 2) * a ^ p)
+
+/-- `Singularity/General/G2Reductions/Arrows.lean`: G2 holds. -/
+theorem General.G2_holds : General.G2.{u} := sorry
 
 end GeneralTargets
 

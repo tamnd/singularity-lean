@@ -354,7 +354,10 @@
     "Singularity.CurveRuns.isolatedRun",
     "Singularity.CurveRuns.logJacobianOrder_localPoint_isolatedPoint",
     "Singularity.T0OpenInDim.resolutionInDim_of_openKernelsInDim",
-    "Singularity.General.G0_of_G4_G7_G8"
+    "Singularity.General.G0_of_G4_G7_G8",
+    "Singularity.General.G5_of_G4",
+    "Singularity.General.discr_X_pow_char_add",
+    "Singularity.General.G2_holds"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

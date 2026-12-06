@@ -15,7 +15,7 @@ import Mathlib.RingTheory.Trace.Defs
 
 This file states the data of a degree `p` step with defect and the open targets G6.1 to G6.4 of the target tree, with the two gaps of note 33 in the form that note 33 recommends for Lean. Each statement is a definition of a proposition, not an axiom. This file proves none of them. The proofs of the easy parts are in `Singularity.General.G6Defect.Basic` and `Singularity.General.G6Defect.PrimeToP`.
 
-* Target: G6, G6.1 to G6.4, and the two gaps of note 33 (statements only).
+* Target: G6 (`Singularity.General.G6`), G6.1 to G6.4, and the two gaps of note 33 (statements only).
 * Handbook: Volume 9, Definition 14.14.3, Definition 14.26.1 and Definition 14.26.8; Volume 10, Chapter 6.
 * Status: G6.1(a) and G6.1(b) are known on paper (note 33, Theorem B). G6.1(c) (`PerfIndepTerminates`) and Gap 1 (`PerfectionTowerTerminates`) are false in general (note 38, Theorems 2.1 and 3.4; handbook Volume 10, Example 6.5.3); they are recorded, not targets. The repair G6.1(c') by a separable limit is also false (note 42, Theorem 2.5), and the replacement G6.1(c''), with a base that may change, is open (handbook Volume 10, Remark 6.4.5); neither is stated here. G6.2, G6.3, G6.4 and `StepRootAscent` are open. Lemma 3.1 and Theorem A of note 33 are proved on paper.
 * Source: the target tree, Section 7 (G6); note 33, Sections 0, 1, 3 and 6; tracking issue #1237; issue #1298.
@@ -40,6 +40,7 @@ The targets.
 * `PerfectionTowerTerminates p`: Gap 1 in the form of note 33, Corollary 6.1, false in general (note 38, Theorems 2.1 and 3.4).
 * `IndepChain p`: G6.2. `AlmostEtale p`: G6.3. `HenselianDescent p`: G6.4 (HD).
 * `StepRootAscent p`: Gap 2, the special ascent.
+* `DegreePStepLocalUniformization p m` and `Singularity.General.G6`: G6, local uniformization at the steps of degree `p` of the pairs of `K3_m`.
 * `NormalizedTraceValuationLe p`: Lemma 3.1 of note 33. `HasValuationRetraction W K K'`: its conclusion in the abstract form. `PrimeToPKeepsKind p`: Theorem A of note 33.
 
 ## The choices
@@ -54,7 +55,7 @@ The cut `distanceCut W K t` is a subset of the value group of `Ω`, which is div
 
 ## What is not stated here
 
-G6.5 (henselian rationality over cell bases), G6.6 (the defect type word) and G6.7 (wild polydisc descent) are not stated here. The statement `Singularity.General.G6` is not in `Singularity/General/Targets.lean`, because the target tree gives G6 no single precise form. The letter `H` of note 33 (algebraic type of degree `p ^ b` with `2 ≤ b`) has no definition here.
+G6.5 (henselian rationality over cell bases), G6.6 (the defect type word) and G6.7 (wild polydisc descent) are not stated here. The statement `Singularity.General.G6` is at the end of this file and not in `Singularity/General/Targets.lean`, because this file imports `Targets.lean`. The letter `H` of note 33 (algebraic type of degree `p ^ b` with `2 ≤ b`) has no definition here.
 
 ## References
 
@@ -300,4 +301,18 @@ def PrimeToPKeepsKind (p : ℕ) : Prop :=
         ∀ t : Ω, IsPseudoLimit W c t → (∀ e ∈ K, ∃ n, W.valuation (t - c n) < W.valuation (t - e)) →
           ∀ e ∈ K', ∃ n, W.valuation (t - c n) < W.valuation (t - e)
 
+/-- **Local uniformization at a step of degree `p`** (note 20, G6; handbook Volume 10, Chapter 6). Let `k` be an algebraically closed field of characteristic `p`, inside an algebraically closed field `Ω` with a valuation subring `W`. Let `F` be a subfield of `Ω` such that the restriction of `W` to `F` is a valuation of `F/k` in the open class `K3_m` (a cell `(r, s)` with `r + s = m`, `1 ≤ r`, `2 ≤ s`, not in the complete case), and let `(E, t)` be a step of `F` of degree `p` (`IsDegreePStep`). Then the restriction of `W` to `F` has local uniformization. A step of degree `p` is immediate and of algebraic type of degree `p`, so it has defect `p`. -/
+def DegreePStepLocalUniformization (p m : ℕ) : Prop :=
+  ∀ (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed k] [CharP k p] [IsAlgClosed Ω]
+    (W : ValuationSubring Ω) (F E : IntermediateField k Ω) (t : Ω),
+    IsDegreePStep k p m W F E t → HasLocalUniformizationOn k W F
+
 end Singularity.General.G6Defect
+
+namespace Singularity.General
+
+/-- **G6. Defect** (note 20, G6; handbook Volume 10, Chapter 6). For each prime `p` and each `m`, `Singularity.General.G6Defect.DegreePStepLocalUniformization p m`: local uniformization across the immediate algebraic steps of degree `p` with defect, in the cells with `s ≥ 2` over an algebraically closed field. This is the defect case of G4 and the hard part of G5. It is open for each `m ≥ 4`. G4 gives G6 (`Singularity.General.G6Defect.G6_of_G4`). This is a definition of a proposition, not an axiom. It is in this file and not in `Singularity/General/Targets.lean`, because this file imports `Targets.lean`. -/
+def G6 : Prop :=
+  ∀ p m : ℕ, p.Prime → G6Defect.DegreePStepLocalUniformization.{u} p m
+
+end Singularity.General
