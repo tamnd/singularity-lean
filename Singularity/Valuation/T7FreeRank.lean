@@ -14,6 +14,7 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The free rank of a value group (Target T7)
@@ -618,6 +619,231 @@ theorem freeRank_tower {G : Type u} [AddCommGroup G] [Module.IsTorsionFree ℤ G
     rw [← ih (by omega), (freeRank_eq_of_le (hle i) hn (hsmul i) hr).1]
 
 end Invariance
+
+section Sup
+
+variable {G : Type u} [AddCommGroup G]
+
+/-- **Lemma 11.51.3, part 1, the direct sum** (Volume 9 of the handbook). Let `A` be a subgroup of `G` and let `δ_1, …, δ_r ∈ G` be such that no nonzero integer combination of the `δ_j` lies in `A`. Then `A + ∑ ℤδ_j ≅ A ⊕ ℤ^r`. In the handbook `A = Γ_F` and `δ_j = ν(z_j)`, and the condition holds because the `ν(z_j)` are linearly independent modulo `ℚΓ_F`. -/
+theorem equiv_sup (A : Submodule ℤ G) {r : ℕ} (δ : Fin r → G)
+    (hδ : ∀ e : Fin r → ℤ, ∑ j, e j • δ j ∈ A → e = 0) :
+    Nonempty ((A ⊔ Submodule.span ℤ (Set.range δ) : Submodule ℤ G) ≃ₗ[ℤ] A × (Fin r → ℤ)) := by
+  let L : A × (Fin r → ℤ) →ₗ[ℤ] G := A.subtype.coprod (Fintype.linearCombination ℤ δ)
+  have hL : ∀ a e, L (a, e) = (a : G) + ∑ j, e j • δ j := fun a e => by
+    simp [L, Fintype.linearCombination_apply]
+  have hinj : Function.Injective L := by
+    refine (injective_iff_map_eq_zero L).mpr fun ⟨a, e⟩ h0 => ?_
+    rw [hL] at h0
+    have hmem : ∑ j, e j • δ j ∈ A := by
+      rw [eq_neg_of_add_eq_zero_right h0]
+      exact neg_mem a.2
+    have he := hδ e hmem
+    subst he
+    simp only [Pi.zero_apply, zero_smul, Finset.sum_const_zero, add_zero] at h0
+    rw [Prod.mk_eq_zero]
+    exact ⟨Subtype.ext h0, rfl⟩
+  have hrange : LinearMap.range L = A ⊔ Submodule.span ℤ (Set.range δ) := by
+    rw [LinearMap.range_coprod, Submodule.range_subtype, Fintype.range_linearCombination]
+  exact ⟨((LinearEquiv.ofInjective L hinj).trans (LinearEquiv.ofEq _ _ hrange)).symm⟩
+
+variable [Module.IsTorsionFree ℤ G]
+
+/-- **Lemma 11.51.3, part 2, in group form** (Volume 9 of the handbook). Under the hypothesis of `equiv_sup`, if `A` has finite rational rank, then `h(A + ∑ ℤδ_j) = h(A) + r` and `ρ(A + ∑ ℤδ_j) = ρ(A) + r`. -/
+theorem freeRank_sup (A : Submodule ℤ G) (hA : Module.rank ℤ A < ℵ₀) {r : ℕ} (δ : Fin r → G)
+    (hδ : ∀ e : Fin r → ℤ, ∑ j, e j • δ j ∈ A → e = 0) (p : ℕ) [Fact p.Prime] :
+    freeRank (A ⊔ Submodule.span ℤ (Set.range δ) : Submodule ℤ G) = freeRank A + r ∧
+      pRank (A ⊔ Submodule.span ℤ (Set.range δ) : Submodule ℤ G) p = pRank A p + r := by
+  obtain ⟨e⟩ := equiv_sup A δ hδ
+  rw [freeRank_congr e, pRank_congr e, freeRank_prod_pi hA, pRank_prod_pi hA]
+  exact ⟨rfl, rfl⟩
+
+/-- **Theorem 11.51.4, part 1, in group form** (Volume 9 of the handbook). Under the hypothesis of `equiv_sup`, `h(A + ∑ ℤδ_j) ≥ r`. -/
+theorem le_freeRank_sup (A : Submodule ℤ G) (hA : Module.rank ℤ A < ℵ₀) {r : ℕ} (δ : Fin r → G)
+    (hδ : ∀ e : Fin r → ℤ, ∑ j, e j • δ j ∈ A → e = 0) :
+    r ≤ freeRank (A ⊔ Submodule.span ℤ (Set.range δ) : Submodule ℤ G) := by
+  have := (freeRank_sup A hA δ hδ 2).1
+  omega
+
+/-- **Theorem 11.51.4, part 3, in group form** (Volume 9 of the handbook). Let `Γ 0 ≤ Γ 1 ≤ ⋯` be as in `freeRank_tower`, with `Γ k` of finite rational rank, and let `h(Γ 0) < r`. Then no `Γ i` with `i ≤ k` has the form `A + ∑_{j ≤ r} ℤδ_j` of Lemma 11.51.3. -/
+theorem not_eq_sup_of_freeRank_lt (Γ : ℕ → Submodule ℤ G) (hle : ∀ i, Γ i ≤ Γ (i + 1)) {n : ℤ}
+    (hn : n ≠ 0) (hsmul : ∀ i, ∀ x ∈ Γ (i + 1), n • x ∈ Γ i) {k : ℕ}
+    (hk : Module.rank ℤ (Γ k) < ℵ₀) {r : ℕ} (hr : freeRank (Γ 0) < r) :
+    ∀ i ≤ k, ¬ ∃ (A : Submodule ℤ G) (δ : Fin r → G),
+      (∀ e : Fin r → ℤ, ∑ j, e j • δ j ∈ A → e = 0) ∧ Γ i = A ⊔ Submodule.span ℤ (Set.range δ) := by
+  rintro i hi ⟨A, δ, hδ, hΓ⟩
+  have hmono : Monotone Γ := monotone_nat_of_le_succ hle
+  have hri : Module.rank ℤ (Γ i) < ℵ₀ := (Submodule.rank_mono (hmono hi)).trans_lt hk
+  have hA : Module.rank ℤ A < ℵ₀ := by
+    refine lt_of_le_of_lt (Submodule.rank_mono ?_) hri
+    rw [hΓ]
+    exact le_sup_left
+  have h1 := le_freeRank_sup A hA δ hδ
+  rw [← hΓ, freeRank_tower Γ hle hn hsmul hk i hi] at h1
+  omega
+
+end Sup
+
+section Wild
+
+variable {A : Type u} [AddCommGroup A] [Module.IsTorsionFree ℤ A] {p : ℕ} [Fact p.Prime]
+
+/-- **Lemma 11.51.3, part 3, in group form** (Volume 9 of the handbook). Let `A` be torsion-free of rational rank `1`. Then `ρ(A ⊕ ℤ^r) < r + 1` if and only if `A = pA`. In the handbook `A = Γ_F`, `r = m - 1`, and the left side says that `E` is wild. -/
+theorem pRank_prod_lt_iff (hA : Module.rank ℤ A = 1) (r : ℕ) :
+    pRank (A × (Fin r → ℤ)) p < r + 1 ↔ IsDivisibleBy A p := by
+  have hfin : Module.rank ℤ A < ℵ₀ := by rw [hA]; exact Cardinal.one_lt_aleph0
+  have := finite_tensor (p := p) hfin
+  rw [pRank_prod_pi hfin, ← pRank_eq_zero_iff]
+  omega
+
+/-- **Lemma 11.51.3, part 3, the values** (Volume 9 of the handbook). If `A` is torsion-free of finite rational rank and `A = pA`, then `h(A ⊕ ℤ^r) = ρ(A ⊕ ℤ^r) = r`. -/
+theorem freeRank_prod_of_divisible (hA : Module.rank ℤ A < ℵ₀) (hdiv : IsDivisibleBy A p)
+    (r : ℕ) : freeRank (A × (Fin r → ℤ)) = r ∧ pRank (A × (Fin r → ℤ)) p = r := by
+  rw [freeRank_prod_pi hA, pRank_prod_pi hA,
+    freeRank_eq_zero_of_divisible (Fact.out : p.Prime).two_le hdiv, pRank_eq_zero_of_divisible hdiv]
+  omega
+
+end Wild
+
+section Examples
+
+variable {A B : Type*} [AddCommGroup A] [AddCommGroup B]
+
+/-- If `Hom(A, ℤ) = 0`, then `h(A ⊕ B) = h(B)`. -/
+theorem freeRank_prod_of_subsingleton [Subsingleton (Dual ℤ A)] :
+    freeRank (A × B) = freeRank B := by
+  let e : (Dual ℤ A × Dual ℤ B) ≃ₗ[ℤ] Dual ℤ B :=
+    { LinearMap.snd ℤ (Dual ℤ A) (Dual ℤ B) with
+      invFun := fun y => (0, y)
+      left_inv := fun x => Prod.ext (Subsingleton.elim _ _) rfl
+      right_inv := fun _ => rfl }
+  exact ((Module.dualProdDualEquivDual ℤ A B).symm.trans e).finrank_eq
+
+/-- If `A = pA`, then `ρ(A ⊕ B) = ρ(B)`. -/
+theorem pRank_prod_of_subsingleton {p : ℕ} [Subsingleton (ZMod p ⊗[ℤ] A)] :
+    pRank (A × B) p = pRank B p := by
+  let e : ((ZMod p ⊗[ℤ] A) × (ZMod p ⊗[ℤ] B)) ≃ₗ[ZMod p] ZMod p ⊗[ℤ] B :=
+    { LinearMap.snd (ZMod p) (ZMod p ⊗[ℤ] A) (ZMod p ⊗[ℤ] B) with
+      invFun := fun y => (0, y)
+      left_inv := fun x => Prod.ext (Subsingleton.elim _ _) rfl
+      right_inv := fun _ => rfl }
+  exact ((TensorProduct.prodRight ℤ (ZMod p) (ZMod p) A B).trans e).finrank_eq
+
+/-- The group `ℤ[1/ℓ]`, the localization of `ℤ` away from `ℓ`. -/
+abbrev ZInv (ℓ : ℕ) : Type := Localization.Away (ℓ : ℤ)
+
+variable {ℓ : ℕ}
+
+theorem intCast_zInv (n : ℤ) : algebraMap ℤ (ZInv ℓ) n = (n : ZInv ℓ) :=
+  eq_intCast _ n
+
+/-- The group `ℤ[1/ℓ]` is `ℓ`-divisible. -/
+theorem divisible_zInv : IsDivisibleBy (ZInv ℓ) ℓ := fun x =>
+  ⟨IsLocalization.Away.invSelf (S := ZInv ℓ) (ℓ : ℤ) * x, by
+    rw [zsmul_eq_mul, ← mul_assoc, ← intCast_zInv, IsLocalization.Away.mul_invSelf, one_mul]⟩
+
+/-- **Theorem 11.51.5, part 3, the first factor** (Volume 9 of the handbook). A homomorphism `ℤ[1/ℓ] → ℤ` is `0`, so `h(ℤ[1/ℓ]) = 0`. -/
+theorem freeRank_zInv (hℓ : 2 ≤ ℓ) : freeRank (ZInv ℓ) = 0 :=
+  freeRank_eq_zero_of_divisible hℓ divisible_zInv
+
+theorem subsingleton_dual_pi_zInv (hℓ : 2 ≤ ℓ) (m : ℕ) : Subsingleton (Dual ℤ (Fin m → ZInv ℓ)) :=
+  subsingleton_dual_of_divisible hℓ (divisible_pi fun _ => divisible_zInv)
+
+variable {p : ℕ} [Fact p.Prime]
+
+/-- **Theorem 11.51.5, part 2, in group form** (Volume 9 of the handbook). The group `Γ = ⊕_{i ≤ m} ℤ[1/p]γ_i` has `h(Γ) = ρ(Γ) = 0`. -/
+theorem freeRank_pi_zInv (m : ℕ) :
+    freeRank (Fin m → ZInv p) = 0 ∧ pRank (Fin m → ZInv p) p = 0 := by
+  have hdiv : IsDivisibleBy (Fin m → ZInv p) p := divisible_pi fun _ => divisible_zInv
+  exact ⟨freeRank_eq_zero_of_divisible (Fact.out : p.Prime).two_le hdiv,
+    pRank_eq_zero_of_divisible hdiv⟩
+
+/-- **Theorem 11.51.5, part 3, the second factor** (Volume 9 of the handbook). If `p ∤ ℓ`, then `ℤ[1/ℓ]/pℤ[1/ℓ] ≅ ℤ/p`, so `ρ(ℤ[1/ℓ]) = 1`. -/
+theorem pRank_zInv (hpℓ : ¬ p ∣ ℓ) : pRank (ZInv ℓ) p = 1 := by
+  have hℓ0 : (ℓ : ℤ) ≠ 0 := by
+    rintro h
+    exact hpℓ (by rw [Int.natCast_eq_zero.mp h]; exact dvd_zero p)
+  have hinj : Function.Injective (algebraMap ℤ (ZInv ℓ)) :=
+    IsLocalization.injective (ZInv ℓ) (powers_le_nonZeroDivisors_of_noZeroDivisors hℓ0)
+  set v : ZMod p ⊗[ℤ] ZInv ℓ := (1 : ZMod p) ⊗ₜ[ℤ] (1 : ZInv ℓ)
+  have hv : v ≠ 0 := by
+    intro h
+    obtain ⟨y, hy⟩ := (one_tmul_eq_zero_iff (1 : ZInv ℓ)).mp h
+    obtain ⟨n, a, hna⟩ := IsLocalization.Away.surj (ℓ : ℤ) y
+    have h1 : algebraMap ℤ (ZInv ℓ) (p * a) = algebraMap ℤ (ZInv ℓ) ((ℓ : ℤ) ^ n) := by
+      rw [map_mul, ← hna, map_pow, ← mul_assoc, intCast_zInv (p : ℤ), ← zsmul_eq_mul, hy, one_mul]
+    have h2 : (p : ℤ) ∣ (ℓ : ℤ) ^ n := ⟨a, (hinj h1).symm⟩
+    rw [← Nat.cast_pow, Int.natCast_dvd_natCast] at h2
+    exact hpℓ ((Fact.out : p.Prime).dvd_of_dvd_pow h2)
+  have hone : ∀ x : ZInv ℓ, ∃ c : ZMod p, c • v = (1 : ZMod p) ⊗ₜ[ℤ] x := by
+    intro x
+    obtain ⟨n, a, hna⟩ := IsLocalization.Away.surj (ℓ : ℤ) x
+    have hu : ((ℓ : ZMod p) ^ n) ≠ 0 := pow_ne_zero _ fun h => hpℓ ((ZMod.natCast_eq_zero_iff ℓ p).mp h)
+    set c : ℤ := ((((ℓ : ZMod p) ^ n)⁻¹).val : ℤ)
+    have hc : ((c * (ℓ : ℤ) ^ n - 1 : ℤ) : ZMod p) = 0 := by
+      simp only [c, Int.cast_sub, Int.cast_mul, Int.cast_natCast, ZMod.natCast_zmod_val,
+        Int.cast_pow, Int.cast_one]
+      rw [inv_mul_cancel₀ hu, sub_self]
+    obtain ⟨d, hd⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp hc
+    have hxa : x * ((ℓ : ℤ) : ZInv ℓ) ^ n = ((a : ℤ) : ZInv ℓ) := by
+      rw [← intCast_zInv, ← intCast_zInv, ← map_pow, ← hna, map_pow]
+    have key : ((c * (ℓ : ℤ) ^ n - 1 : ℤ) : ZInv ℓ) = (((p : ℤ) * d : ℤ) : ZInv ℓ) := by rw [hd]
+    push_cast at key hxa
+    have hx : x = (c * a : ℤ) • (1 : ZInv ℓ) - (p : ℤ) • ((d : ZInv ℓ) * x) := by
+      rw [zsmul_eq_mul, zsmul_eq_mul, mul_one]
+      push_cast
+      linear_combination (c : ZInv ℓ) * hxa - x * key
+    refine ⟨((c * a : ℤ) : ZMod p), ?_⟩
+    rw [hx, tmul_sub, (one_tmul_eq_zero_iff _).mpr ⟨_, rfl⟩, sub_zero, ← intCast_smul_tmul]
+  refine (finrank_eq_one_iff_of_nonzero' v hv).mpr fun w => ?_
+  have hw : w ∈ Submodule.span (ZMod p) {v} := by
+    have hle : Submodule.span (ZMod p) (Set.range fun x : ZInv ℓ => (1 : ZMod p) ⊗ₜ[ℤ] x) ≤
+        Submodule.span (ZMod p) {v} := by
+      rw [Submodule.span_le]
+      rintro _ ⟨x, rfl⟩
+      obtain ⟨c, hc⟩ := hone x
+      change (1 : ZMod p) ⊗ₜ[ℤ] x ∈ _
+      rw [← hc]
+      exact Submodule.smul_mem _ _ (Submodule.subset_span rfl)
+    rw [span_one_tmul] at hle
+    exact hle Submodule.mem_top
+  exact Submodule.mem_span_singleton.mp hw
+
+theorem finite_tensor_zInv (hpℓ : ¬ p ∣ ℓ) : Module.Finite (ZMod p) (ZMod p ⊗[ℤ] ZInv ℓ) :=
+  Module.finite_of_finrank_pos (by rw [← pRank, pRank_zInv hpℓ]; exact one_pos)
+
+/-- **Theorem 11.51.5, part 3, in group form** (Volume 9 of the handbook). Let `ℓ ≥ 2` with `p ∤ ℓ`. The group `Γ = ℤ[1/p] ⊕ ℤ[1/ℓ] ⊕ ℤ` has `ρ(Γ) = 2` and `h(Γ) = 1`. -/
+theorem freeRank_example_three (hℓ : 2 ≤ ℓ) (hpℓ : ¬ p ∣ ℓ) :
+    freeRank (ZInv p × ZInv ℓ × (Fin 1 → ℤ)) = 1 ∧
+      pRank (ZInv p × ZInv ℓ × (Fin 1 → ℤ)) p = 2 := by
+  have := subsingleton_dual_of_divisible (Fact.out : p.Prime).two_le (divisible_zInv (ℓ := p))
+  have := subsingleton_dual_of_divisible hℓ (divisible_zInv (ℓ := ℓ))
+  have := subsingleton_tensor_of_divisible (divisible_zInv (ℓ := p))
+  have := finite_tensor_zInv hpℓ
+  have : Module.Finite (ZMod p) (ZMod p ⊗[ℤ] (Fin 1 → ℤ)) :=
+    Module.Finite.equiv (TensorProduct.piScalarRight ℤ (ZMod p) (ZMod p) (Fin 1)).symm
+  refine ⟨?_, ?_⟩
+  · rw [freeRank_prod_of_subsingleton, freeRank_prod_of_subsingleton, freeRank_pi]
+  · rw [pRank_prod_of_subsingleton, pRank_prod_of_finite, pRank_zInv hpℓ, pRank_pi]
+
+/-- **Theorem 11.51.5, part 4, in group form** (Volume 9 of the handbook). The group `Γ = ℤ[1/p]γ_1 ⊕ ℤ[1/p]γ_2 ⊕ ℤγ_3` of `E_3` has `h(Γ) = ρ(Γ) = 1`. -/
+theorem freeRank_example_four :
+    freeRank ((Fin 2 → ZInv p) × (Fin 1 → ℤ)) = 1 ∧
+      pRank ((Fin 2 → ZInv p) × (Fin 1 → ℤ)) p = 1 := by
+  have hdiv : IsDivisibleBy (Fin 2 → ZInv p) p := divisible_pi fun _ => divisible_zInv
+  have := subsingleton_dual_of_divisible (Fact.out : p.Prime).two_le hdiv
+  have := subsingleton_tensor_of_divisible hdiv
+  rw [freeRank_prod_of_subsingleton, pRank_prod_of_subsingleton, freeRank_pi, pRank_pi]
+  exact ⟨rfl, rfl⟩
+
+/-- **Example 11.51.10, part 6, in group form** (Volume 9 of the handbook). The group `Δ = ℤ[1/p] ⊕ ℤγ_2 ⊕ ℤγ_3` has `h(Δ) = ρ(Δ) = 2`. The equality `Γ_{E_1} = Δ` is the claim of Corollary 6.10.17, and it is not used here. -/
+theorem freeRank_example_delta :
+    freeRank (ZInv p × (Fin 2 → ℤ)) = 2 ∧ pRank (ZInv p × (Fin 2 → ℤ)) p = 2 := by
+  have := subsingleton_dual_of_divisible (Fact.out : p.Prime).two_le (divisible_zInv (ℓ := p))
+  have := subsingleton_tensor_of_divisible (divisible_zInv (ℓ := p))
+  rw [freeRank_prod_of_subsingleton, pRank_prod_of_subsingleton, freeRank_pi, pRank_pi]
+  exact ⟨rfl, rfl⟩
+
+end Examples
 
 end T7FreeRank
 
