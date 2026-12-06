@@ -36,7 +36,7 @@ The chart part of the choices of Section 4 of the note "tstar" is proved from Le
 
 ## What is open
 
-The statements `FactBKrasnerStep`, `LemmaQFChoices`, `TowerChoices`, `TowerOfApproximable` and `T5RationalKrasnerTower.IsolationCriterion` are not proved in Lean. Lean has no closure `L` of `U`. So Corollary 9.100.17 takes Theorem B on each field as the named statement `TowerOfApproximable`, and `exists_isKrasnerTower` proves it from `FactBKrasnerStep` for each field `L ⊇ U` on which the automorphisms keep the valuation.
+The statements `FactBKrasnerStep`, `LemmaQFChoices`, `TowerChoices`, `TowerOfApproximable` and `T5RationalKrasnerTower.IsolationCriterion` are not proved in Lean. `T5IsolationCriterion.isolationCriterion_of_completionFlatness` proves `IsolationCriterion` from the smaller named statement `T5IsolationCriterion.CompletionFlatness`, the completion step of the proof of Theorem 9.87.5. Lean has no closure `L` of `U`. So Corollary 9.100.17 takes Theorem B on each field as the named statement `TowerOfApproximable`, and `exists_isKrasnerTower` proves it from `FactBKrasnerStep` for each field `L ⊇ U` on which the automorphisms keep the valuation.
 
 ## References
 
