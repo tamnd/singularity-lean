@@ -34859,8 +34859,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 4: F/E is immediate. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailureHahn.ReverseApproximation
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 6: for n ≥ 1 there is bₙ algebraic over k(x, t₂) with ν(t₁ - bₙ) = n + θₙ + σₙ₊₁. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 6: for n ≥ 1 there is bₙ algebraic over k(x, t₂) with ν(t₁ - bₙ) = n + θₙ + σₙ₊₁. It is proved by T5ExchangeFailureHahn.reverseApproximation_holds. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailureHahn.TowerInHenselization
       kind: statement
       status: open
@@ -34869,6 +34869,30 @@ status:
       kind: statement
       status: open
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.9, part 4: condition (C) fails. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.FexData.orderTop_Bop
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, parts of Theorem 9.71.8 and Lemma 9.5.47 for the field F_ex in a field of Hahn series. The additive map Bₙ,ⱼ = Aₙ₋ⱼ₊₁ ∘ ⋯ ∘ Aₙ, with Aᵢ(X) = X^{qᵢ} - zX, raises the order of an element of order c > κₙ by exactly j.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.reverseApproximation_of
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, parts of Theorem 9.71.8 and Lemma 9.5.47 for the field F_ex in a field of Hahn series. Theorem 9.71.8, part 6 (Step 8 of its proof): for n ≥ 1 there is bₙ algebraic over k(x, t₂) with ν(t₁ - bₙ) = n + θₙ + σₙ₊₁.'
+    - name: Singularity.T5ExchangeFailureHahn.reverseApproximation_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, parts of Theorem 9.71.8 and Lemma 9.5.47 for the field F_ex in a field of Hahn series. The named statement ReverseApproximation holds.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.isImmediateOver_first
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, parts of Theorem 9.71.8 and Lemma 9.5.47 for the field F_ex in a field of Hahn series. Lemma 9.5.47, part 2, the immediacy: k(x, t₁)/k(x) is immediate, for each setting.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.exists_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, parts of Theorem 9.71.8 and Lemma 9.5.47 for the field F_ex in a field of Hahn series. Lemma 9.5.47, part 2, the transcendence, for a good choice of the setting: over a countable field k some setting has t₁ transcendental over k(x). The settings for the 2^ℵ₀ choices of (εⱼ) have distinct t₁, and only countably many elements are algebraic over k(x).'
+    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, parts of Theorem 9.71.8 and Lemma 9.5.47 for the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and four named statements: NoAlgebraicPointNear, SecondLevelImmediate, TowerInHenselization and ClosureFormFails.'
     - name: Singularity.T5KindOne.laurentMonomial_mul_pi
       kind: theorem
       status: proved
