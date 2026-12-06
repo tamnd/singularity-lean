@@ -2,7 +2,6 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.T7SplitFields
 import Singularity.Valuation.T7FreeRank
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.GroupTheory.Index
@@ -120,13 +119,42 @@ theorem values_basis_of_monomial {n : ℕ} {e a : Fin n → ℝ} (he : LinearInd
 
 end Lattice
 
+/-! ### Values in `WithTop ℝ` -/
+
+section Coe
+
+variable {E : Type*} [Field E] (v : AddValuation E (WithTop ℝ))
+
+/-- A nonzero element has a real value. -/
+theorem exists_coe_of_ne_zero {x : E} (hx : x ≠ 0) : ∃ a : ℝ, v x = a :=
+  WithTop.ne_top_iff_exists.mp ((AddValuation.ne_top_iff v).mpr hx) |>.imp fun _ h => h.symm
+
+/-- An element with a real value is not zero. -/
+theorem ne_zero_of_coe {x : E} {a : ℝ} (hx : v x = a) : x ≠ 0 := fun h0 =>
+  WithTop.top_ne_coe (by rw [← hx, h0, AddValuation.map_zero])
+
+/-- The value of a power. -/
+theorem val_pow_of_coe {x : E} {a : ℝ} (hx : v x = a) (n : ℕ) :
+    v (x ^ n) = ((n * a : ℝ) : WithTop ℝ) := by
+  rw [AddValuation.map_pow, hx, ← WithTop.coe_nsmul, nsmul_eq_mul]
+
+/-- The value of an inverse. -/
+theorem val_inv_of_coe {x : E} {a : ℝ} (hx : v x = a) : v x⁻¹ = ((-a : ℝ) : WithTop ℝ) := by
+  have hx0 := ne_zero_of_coe v hx
+  obtain ⟨b, hb⟩ := exists_coe_of_ne_zero v (inv_ne_zero hx0)
+  have h : v (x⁻¹ * x) = v x⁻¹ + v x := v.map_mul _ _
+  rw [inv_mul_cancel₀ hx0, AddValuation.map_one, hb, hx, ← WithTop.coe_add] at h
+  have hba : b + a = 0 := by exact_mod_cast h.symm
+  rw [hb, show b = -a by linarith]
+
+end Coe
+
 /-! ### Value groups in `ℝ` -/
 
 section ValueGroup
 
 variable {E : Type*} [Field E] (v : AddValuation E (WithTop ℝ))
 
-open T7SplitFields
 
 variable (K : Type*) [Field K] [Algebra K E]
 
@@ -142,7 +170,7 @@ noncomputable def valueGroup : AddSubgroup ℝ where
     rintro _ ⟨a, ha, hva⟩
     refine ⟨a⁻¹, inv_ne_zero ha, ?_⟩
     rw [map_inv₀]
-    exact val_inv_coe v hva
+    exact val_inv_of_coe v hva
 
 variable {v K}
 
@@ -153,7 +181,7 @@ theorem mem_valueGroup {t : ℝ} : t ∈ valueGroup v K ↔ ∃ c : K, c ≠ 0 �
 /-- The value of a nonzero element of `K` lies in `Γ_K`. -/
 theorem val_mem_valueGroup {c : K} (hc : c ≠ 0) :
     ∃ a ∈ valueGroup v K, v (algebraMap K E c) = (a : WithTop ℝ) := by
-  obtain ⟨a, ha⟩ := exists_val_eq_coe v ((map_ne_zero (algebraMap K E)).2 hc)
+  obtain ⟨a, ha⟩ := exists_coe_of_ne_zero v ((map_ne_zero (algebraMap K E)).2 hc)
   exact ⟨a, ⟨c, hc, ha⟩, ha⟩
 
 /-- `Γ_K ⊆ Γ_E`. -/
@@ -169,7 +197,6 @@ section Exercise3
 
 variable {K E : Type*} [Field K] [Field E] [Algebra K E] {v : AddValuation E (WithTop ℝ)}
 
-open T7SplitFields
 
 /-- **Exercise 3, the terms** (Volume 9 of the handbook). Let `A ⊆ ℝ` be a subgroup and let `δ ∈ ℝ` with `j δ ∉ A` for each integer `j ≠ 0`. Let the term `f i` have a value `a_i + i δ` with `a_i ∈ A`. Then these values are pairwise distinct, and the value of a nonempty sum of terms is the value of one of them. -/
 theorem exists_val_sum_eq (A : AddSubgroup ℝ) {δ : ℝ} (hδ : ∀ j : ℤ, j ≠ 0 → (j : ℝ) * δ ∉ A)
@@ -215,7 +242,7 @@ theorem exists_val_aeval (A : AddSubgroup ℝ)
     intro i hi
     obtain ⟨a, ha, hva⟩ := hA _ (mem_support_iff.1 hi)
     refine ⟨a, ha, ?_⟩
-    rw [AddValuation.map_mul, hva, val_pow_coe v hy i, ← WithTop.coe_add]
+    rw [AddValuation.map_mul, hva, val_pow_of_coe v hy i, ← WithTop.coe_add]
   obtain ⟨i, hi, hv⟩ := exists_val_sum_eq A hδ (fun i => algebraMap K E (P.coeff i) * y ^ i)
     P.support (support_nonempty.2 hP) hterm
   obtain ⟨a, ha, hva⟩ := hterm i hi
@@ -237,7 +264,7 @@ theorem val_mem_of_adjoin_eq_top (A : AddSubgroup ℝ)
   have hr : r ≠ 0 := by rintro rfl; exact hr0 (map_zero _)
   obtain ⟨a, ha, i, hva⟩ := exists_val_aeval A hA hy hδ hr
   obtain ⟨b, hb, i', hvb⟩ := exists_val_aeval A hA hy hδ hs
-  obtain ⟨t, ht⟩ := exists_val_eq_coe v hx
+  obtain ⟨t, ht⟩ := exists_coe_of_ne_zero v hx
   have hmul : x * aeval y s = aeval y r := by rw [hrs, div_mul_cancel₀ _ hs0]
   have h := congrArg v hmul
   rw [AddValuation.map_mul, ht, hva, hvb, ← WithTop.coe_add] at h
@@ -269,7 +296,7 @@ theorem not_pDivisible_of_adjoin_eq_top (A : AddSubgroup ℝ)
     (hgen : IntermediateField.adjoin K {y} = ⊤) {p : ℕ} (hp : 2 ≤ p) :
     ¬ ∃ x : E, ∃ t : ℝ, v x = t ∧ (p : ℝ) * t = δ := by
   rintro ⟨x, t, hx, hpt⟩
-  have hx0 : x ≠ 0 := ne_zero_of_val_eq_coe v hx
+  have hx0 : x ≠ 0 := ne_zero_of_coe v hx
   obtain ⟨a, ha, j, hva⟩ := val_mem_of_adjoin_eq_top A hA hy hδ hgen hx0
   have ht : t = a + j * δ := WithTop.coe_injective (hx.symm.trans hva)
   have h1 : (1 : ℤ) - p * j ≠ 0 := by
@@ -332,7 +359,7 @@ theorem finrank_eq_of_codim_one (S : Submodule ℚ ℝ) [FiniteDimensional ℚ S
   rw [hinf, finrank_bot, add_zero, finrank_span_singleton hδ0] at hsum
   have hle : Q' ⊔ span ℚ {δ} ≤ S := sup_le hQ'S ((span_singleton_le_iff_mem _ _).2 hδS)
   have hmono : finrank ℚ ↥(Q' ⊔ span ℚ {δ}) ≤ finrank ℚ S :=
-    Submodule.finrank_mono_of_le hle
+    Submodule.finrank_mono hle
   omega
 
 /-- **Theorem 11.54.2, part 1** (Volume 9 of the handbook). Let `E = K(y)` with `ν(y) = δ`, let some `x ∈ E` have `p ν(x) = δ` with `p ≥ 2` (this holds if `Γ_E` is `p`-divisible), and let `Q' ⊆ ℚ Γ_K` be a subspace of dimension `m - 1` with `δ ∉ Q'`. Assume the Abhyankar inequality `rr Γ_K ≤ m` (Volume 3, Theorem 2.1.5), given here as the hypothesis `hAbh`. Then `rr Γ_K = m`, and `δ ∈ ℚ Γ_K`. -/
@@ -469,7 +496,7 @@ theorem abhyankar_subfield_codim_one {y : E} {δ : ℝ} (hy : v y = δ)
       span ℚ (valueGroup v K : Set ℝ) = span ℚ (valueGroup v E : Set ℝ) ∧
       (∀ x ∈ valueGroup v E, ∃ n : ℕ, 0 < n ∧ (n : ℝ) * x ∈ valueGroup v K) ∧
       Infinite (valueGroup v E ⧸ (valueGroup v K).addSubgroupOf (valueGroup v E)) := by
-  have hy0 : y ≠ 0 := T7SplitFields.ne_zero_of_val_eq_coe v hy
+  have hy0 : y ≠ 0 := ne_zero_of_coe v hy
   have hδE : δ ∈ valueGroup v E := ⟨y, hy0, by simpa using hy⟩
   obtain ⟨⟨x, hxE⟩, hx⟩ := hdiv ⟨δ, hδE⟩
   obtain ⟨c, hc, hvc⟩ := hxE

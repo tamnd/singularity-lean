@@ -2,8 +2,10 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Valuation.T7AbhyankarSubfield.Rank
 import Singularity.Valuation.T7GoodRings
+import Singularity.Valuation.T7FreeRank
+import Mathlib.LinearAlgebra.Dimension.Localization
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Order.WellFoundedSet
 import Mathlib.FieldTheory.Perfect
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
@@ -96,9 +98,11 @@ theorem dvd_of_isLeast (Γ : AddSubgroup ℝ) (hd0 : 0 < d) (hdΓ : (d : ℝ) * 
   have hrΓ : (r : ℝ) * δ ∈ Γ := by
     have hjr : (r : ℝ) * δ = (j : ℝ) * δ - (j / d : ℤ) • ((d : ℝ) * δ) := by
       rw [zsmul_eq_mul]
-      have := Int.emod_add_ediv j d
+      have := Int.ediv_add_emod j d
+      rw [← hr] at this
       have h' : (r : ℝ) = j - (d : ℤ) * (j / d : ℤ) := by
-        rw [hr]; push_cast; linarith [show ((j % d : ℤ) : ℝ) + (d : ℤ) * (j / d : ℤ) = j by exact_mod_cast this]
+        rw [eq_sub_iff_add_eq, add_comm]
+        exact_mod_cast this
       rw [h']
       push_cast
       ring
@@ -281,7 +285,7 @@ theorem weight_le_of_le (hepos : ∀ i, 0 < e i) (hδ : 0 < δ) {c c' : Option (
 /-- **Theorem 11.54.3, part 1, the least value** (Volume 9 of the handbook). If all the values `ν(Y_j)` are positive, then each nonempty set `N ⊆ ℕ ^ (m + 1)` has an element of least value. We use the lemma of Dickson: `N` is partially well ordered, so its image under the monotone map `w` is well founded. -/
 theorem exists_min_weight (hepos : ∀ i, 0 < e i) (hδ : 0 < δ) (N : Set (Option (Fin m) → ℕ))
     (hN : N.Nonempty) : ∃ c ∈ N, ∀ c' ∈ N, weight e δ (toZ c) ≤ weight e δ (toZ c') := by
-  have hpwo : N.IsPWO := Pi.isPWO N
+  have hpwo : N.IsPWO := Set.isPWO_of_wellQuasiOrderedLE N
   have hmono : Monotone (fun c => weight e δ (toZ c)) := fun c c' h => weight_le_of_le hepos hδ h
   have hwf := (hpwo.image_of_monotone hmono).isWF
   have hne : ((fun c => weight e δ (toZ c)) '' N).Nonempty := hN.image _
@@ -306,15 +310,18 @@ def minimalSet (N : Set (Option (Fin m) → ℕ)) : Set (Option (Fin m) → ℕ)
 /-- **Theorem 11.54.3, part 2, the choice `g(c)`** (Volume 9 of the handbook). Each element of `N` is at least some minimal element of `N`. -/
 theorem exists_minimal_le (N : Set (Option (Fin m) → ℕ)) {c : Option (Fin m) → ℕ} (hc : c ∈ N) :
     ∃ g ∈ minimalSet N, g ≤ c := by
-  obtain ⟨g, ⟨hgN, hgc⟩, hmin⟩ :=
-    (Pi.isPWO {x | x ∈ N ∧ x ≤ c}).isWF.has_min ⟨c, hc, le_rfl⟩
-  refine ⟨g, ⟨hgN, fun c' hc' hle => ?_⟩, hgc⟩
+  have hS : ({x | x ∈ N ∧ x ≤ c} : Set (Option (Fin m) → ℕ)).IsWF :=
+    (Set.isPWO_of_wellQuasiOrderedLE _).isWF
+  have hn : ({x | x ∈ N ∧ x ≤ c} : Set (Option (Fin m) → ℕ)).Nonempty := ⟨c, hc, le_rfl⟩
+  obtain ⟨hgN, hgc⟩ := hS.min_mem hn
+  refine ⟨hS.min hn, ⟨hgN, fun c' hc' hle => ?_⟩, hgc⟩
   by_contra hne
-  exact hmin c' ⟨hc', hle.trans hgc⟩ (lt_of_le_of_ne hle hne)
+  exact hS.not_lt_min hn ⟨hc', hle.trans hgc⟩ (lt_of_le_of_ne hle hne)
 
 /-- **Theorem 11.54.3, part 1, `G` is finite** (Volume 9 of the handbook). The set of the minimal elements of `N ⊆ ℕ ^ (m + 1)` is finite, by the lemma of Dickson: it is an antichain in a partially well ordered set. -/
 theorem minimalSet_finite (N : Set (Option (Fin m) → ℕ)) : (minimalSet N).Finite := by
-  refine (Pi.isPWO (minimalSet N)).finite_of_isAntichain ?_
+  refine IsAntichain.finite_of_partiallyWellOrderedOn ?_
+    (Set.isPWO_of_wellQuasiOrderedLE (minimalSet N))
   intro a ha b hb hab hle
   exact hab (hb.2 a ha.1 hle)
 
@@ -474,15 +481,15 @@ theorem theorem3_part4_pow {k : Type*} [Field k] (p : ℕ) [Fact p.Prime] [CharP
     (cs : Option (Fin m) → ℕ) (n : (Option (Fin m) → ℕ) → ℤ)
     (hT : ∀ g ∈ T, toZ g = toZ cs + n g • r0 q d) (hpn : ∀ g ∈ T, (p : ℤ) ∣ n g) (c : k) :
     ∑ g ∈ T, (a g * c ^ n g) • castVec (k := k) (toZ g) =
-      (∑ g ∈ T, pthRoot k p (a g) * c ^ (n g / p)) ^ p • castVec (toZ cs) := by
+      (∑ g ∈ T, (frobeniusEquiv k p).symm (a g) * c ^ (n g / p)) ^ p • castVec (toZ cs) := by
   rw [theorem3_part4_formula T a cs n hT c]
   have h2 : ∑ g ∈ T, a g * (n g : k) * c ^ n g = 0 := by
     refine Finset.sum_eq_zero fun g hg => ?_
     rw [(CharP.intCast_eq_zero_iff k p _).2 (hpn g hg), mul_zero, zero_mul]
-  have h1 : ∑ g ∈ T, a g * c ^ n g = (∑ g ∈ T, pthRoot k p (a g) * c ^ (n g / p)) ^ p := by
+  have h1 : ∑ g ∈ T, a g * c ^ n g = (∑ g ∈ T, (frobeniusEquiv k p).symm (a g) * c ^ (n g / p)) ^ p := by
     rw [Finset.sum_pow_char]
     refine Finset.sum_congr rfl fun g hg => ?_
-    rw [mul_pow, pthRoot_pow_p, ← zpow_natCast, ← zpow_mul, Int.ediv_mul_cancel (hpn g hg)]
+    rw [mul_pow, frobeniusEquiv_symm_pow_p, ← zpow_natCast, ← zpow_mul, Int.ediv_mul_cancel (hpn g hg)]
   rw [h2, zero_smul, add_zero, h1]
 
 /-- **Theorem 11.54.3, part 3, one exponent per value** (Volume 9 of the handbook). If no two elements of `N` have distinct last coordinates that are congruent modulo `d`, then two elements of `N` with the same value are equal. So `T = {c*}`. -/

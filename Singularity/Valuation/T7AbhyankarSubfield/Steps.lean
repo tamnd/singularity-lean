@@ -163,8 +163,8 @@ theorem exists_primitive_line (e e' : Fin 2 → ℤ) :
     funext i
     simp only [Pi.smul_apply, smul_eq_mul]
     fin_cases i
-    · exact (Int.mul_ediv_cancel' Int.gcd_dvd_left).symm
-    · exact (Int.mul_ediv_cancel' Int.gcd_dvd_right).symm
+    · exact (Int.mul_ediv_cancel' (Int.gcd_dvd_left _ _)).symm
+    · exact (Int.mul_ediv_cancel' (Int.gcd_dvd_right _ _)).symm
 
 /-- **Exercise 5, part 2, three points** (Volume 9 of the handbook). If three points lie on a line `e₀ + ℤ n`, then `det(b - a, c - a) = 0`. -/
 theorem det2_eq_zero_of_mem_line {a b c e₀ n : Fin 2 → ℤ} (ha : ∃ j : ℤ, a = e₀ + j • n)
