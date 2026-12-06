@@ -44592,6 +44592,81 @@ status:
       target: G6
       status: proved
       note: 'Target G6, Theorem A(2) of note 33, issue #1299, with Lemma 3.1 (NormalizedTraceValuationLe) as a hypothesis and with K^(1/p) henselian and [K''^(1/p) : K^(1/p)] prime to p as hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.valuation_aeval_add_sub_lt
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 44, Lemma 2.2(3) for polynomials, issue #1363. Over an algebraically closed field, if v(eta - b) < alpha for each b algebraic over K and v(tau) > alpha (additive notation), then v(f(eta + tau) - f(eta)) > v(f(eta)) for each nonzero polynomial f. The proof factors f into linear factors. Without IsAlgClosed the statement is false (referee report 44a, Section 8.3). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.valuation_aeval_hasseDeriv_mul_pow_lt
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 44, Lemma 2.2(1) for polynomials, issue #1363. The Hasse derivative bound v(hasseDeriv n f (eta)) > v(f(eta)) - n alpha for n >= 1 (additive notation), over an algebraically closed field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.aeval_add_eq_sum_hasseDeriv
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 44, Lemma 2.2(2) for polynomials, issue #1363. The Taylor formula f(x + y) = sum of hasseDeriv n f (x) y^n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.valuation_div_aeval_sub_lt
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 44, Lemma 2.2(3) for quotients P/Q of polynomials, issue #1363. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.taylor_isometry
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 44, Lemma 2.2(4), issue #1363. Over an algebraically closed field, if v(eta - b) < alpha for each b algebraic over K and v(tau) > alpha (additive notation), then there is a K-isomorphism K(eta) to K(eta + tau) that sends eta to eta + tau and preserves the valuation, and v(e y - y) > v(y) for y nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.BaseChangeTestCase
+      kind: statement
+      target: G6.1
+      status: open
+      note: 'Target G6.1(c''), note 44, Theorem 3.1, issue #1364. In the test case of note 38, Theorem 3.4, with (p + 1) g_1 != p g_2, the base E' = k(u, v, t) gives the distance a_1, not attained, and the letter D at level 0, so (E', w) is not a witness of D_3. This is a definition of a proposition, not an axiom. It is proved on paper (note 44, checked in 44a), not in Lean.'
+    - name: Singularity.General.G6Defect.BaseChangeTestCaseGenerators
+      kind: statement
+      target: G6.1
+      status: open
+      note: 'Target G6.1(c''), note 44, Corollary 3.2, issue #1364. The same for each generator w' of F over E'. This is a definition of a proposition, not an axiom. It is proved on paper, not in Lean.'
+    - name: Singularity.General.G6Defect.DThreeIffStepLetterXC
+      kind: statement
+      target: G6
+      status: open
+      note: 'Target G6, note 44, Proposition 4.1 with the residue field k (44a, Section 6), issue #1364. A function field of transcendence degree 4 with a valuation of rank one and residue field k is in D_3 if and only if it has a step with the letter X or C at level 0. This is a definition of a proposition, not an axiom. It is proved on paper with handbook Lemma 14.9.4(2) as a cited result, not in Lean.'
+    - name: Singularity.General.G6Defect.ReductionThroughChangedBase
+      kind: statement
+      target: G6
+      status: open
+      note: 'Target G6, note 44, Theorem 4.2, parts (1) and (2), issue #1364. A step of a finite F' in h(F) with the letter X or C at level j gives a field M_j in D_3 and j special ascents. This is a definition of a proposition, not an axiom. It is proved on paper with note 33, Theorem C as a cited result, not in Lean.'
+    - name: Singularity.General.G6Defect.CDoublePrimeA
+      kind: statement
+      target: G6.1
+      status: open
+      note: 'Target G6.1(c''), form (A), note 44, Definition 5.1, issue #1364. F itself has a step whose perfection word contains I, X or C. This is a definition of a proposition, not an axiom. It is open for each m >= 3.'
+    - name: Singularity.General.G6Defect.CDoublePrimeB
+      kind: statement
+      target: G6.1
+      status: open
+      note: 'Target G6.1(c''), form (B), note 44, Definition 5.1, issue #1364. A finite F' with F <= F' <= h(F) has a step whose perfection word contains I, X or C. The note 42 form implies it (44a, Section 7). This is a definition of a proposition, not an axiom. It is open for each m >= 3.'
+    - name: Singularity.General.G6Defect.CDoublePrimeZero
+      kind: statement
+      target: G6.1
+      status: open
+      note: 'Target G6.1(c''), form (0), note 44, Definition 5.1, issue #1364. As the form (B), with the letter X or C at level 0. This is a definition of a proposition, not an axiom. It is open for each m >= 3.'
+    - name: Singularity.General.G6Defect.cDoublePrimeB_of_A
+      kind: theorem
+      target: G6.1
+      status: proved
+      note: 'Target G6.1(c''), note 44, Definition 5.1, issue #1364. The form (A) implies the form (B). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.cDoublePrimeB_of_zero
+      kind: theorem
+      target: G6.1
+      status: proved
+      note: 'Target G6.1(c''), note 44, Definition 5.1, issue #1364. The form (0) implies the form (B). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.a1_not_mem_gamma_add_int_alpha
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 44, fact (F5), issue #1364. For c in Q + Q sqrt 2 and p >= 2, c + sqrt 3 / p is not of the form g + m sqrt 3 with g in Q + Q sqrt 2 and m an integer. The companion a1_not_mem_ratGamma gives c + sqrt 3 / p not in Q + Q sqrt 2. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5TheoremB.exists_algEquiv_apply_eq
       kind: theorem
       status: proved

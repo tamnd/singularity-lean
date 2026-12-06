@@ -17,7 +17,7 @@ This file states the data of a degree `p` step with defect and the open targets 
 
 * Target: G6 (`Singularity.General.G6`), G6.1 to G6.4, and the two gaps of note 33 (statements only).
 * Handbook: Volume 9, Definition 14.14.3, Definition 14.26.1 and Definition 14.26.8; Volume 10, Chapter 6.
-* Status: G6.1(a) and G6.1(b) are known on paper (note 33, Theorem B). G6.1(c) (`PerfIndepTerminates`) and Gap 1 (`PerfectionTowerTerminates`) are false in general (note 38, Theorems 2.1 and 3.4; handbook Volume 10, Example 6.5.3); they are recorded, not targets. The repair G6.1(c') by a separable limit is also false (note 42, Theorem 2.5), and the replacement G6.1(c''), with a base that may change, is open (handbook Volume 10, Remark 6.4.5); neither is stated here. G6.2, G6.3, G6.4 and `StepRootAscent` are open. Lemma 3.1 and Theorem A of note 33 are proved on paper.
+* Status: G6.1(a) and G6.1(b) are known on paper (note 33, Theorem B). G6.1(c) (`PerfIndepTerminates`) and Gap 1 (`PerfectionTowerTerminates`) are false in general (note 38, Theorems 2.1 and 3.4; handbook Volume 10, Example 6.5.3); they are recorded, not targets. The repair G6.1(c') by a separable limit is also false (note 42, Theorem 2.5), and the replacement G6.1(c''), with a base that may change, is open (handbook Volume 10, Remark 6.4.5). G6.1(c') is not stated. The three forms (A), (B) and (0) of G6.1(c'') (note 44, Definition 5.1) are stated in `Singularity.General.G6Defect.BaseChange`. G6.2, G6.3, G6.4 and `StepRootAscent` are open. Lemma 3.1 and Theorem A of note 33 are proved on paper.
 * Source: the target tree, Section 7 (G6); note 33, Sections 0, 1, 3 and 6; tracking issue #1237; issue #1298.
 
 ## Main definitions
