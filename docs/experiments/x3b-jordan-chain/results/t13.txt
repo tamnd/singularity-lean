@@ -1,0 +1,29 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/t13.py
+ex1c1 pclosed True
+  tie r 1 smooth
+  tie r 2 smooth
+  tie r 3 smooth
+  tie r 4 smooth
+  chart u0: smooth
+  chart u2 a 0 e=2 [-u0*u2 + -u0^2 + 2*u0^2*u2, u1*u2 + 2*u0*u1*u2, u0*u2 + 2*u0*u2^2]
+  point blowup of G bad: [(1, (0, 0), 'e=2')]
+  blowup V(u0,u2) of G bad: []
+ex2c1 pclosed True
+  tie r 1 smooth
+  tie r 2 smooth
+  tie r 3 smooth
+  tie r 4 smooth
+  chart u0: smooth
+  chart u2 a 0 e=2 [2*u0*u2 + -u0^2 + u0^2*u2, -2*u1*u2 + -2*u0*u1*u2, u0*u2 + 2*u0*u2^2]
+  point blowup of G bad: [(1, (0, 0), 'e=2')]
+  blowup V(u0,u2) of G bad: []
+ex3c1 pclosed True
+  tie r 1 smooth
+  tie r 2 smooth
+  tie r 3 smooth
+  tie r 4 smooth
+  chart u0: smooth
+  chart u2 a 0 e=2 [-2*u0*u2 + -u0^2 + -u0^2*u2, -u1*u2 + -u0*u1*u2, u0*u2 + -u0*u2^2]
+  point blowup of G bad: [(1, (0, 0), 'e=2')]
+  blowup V(u0,u2) of G bad: []
+[time 0 s]

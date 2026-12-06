@@ -1,0 +1,10 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/t14.py 5
+('chain', True, True, 'nondeg', 0) 82
+('linear part not monomial',) 33
+('e=2',) 25
+[time 9 s]
+$ python3 -I docs/experiments/x3b-jordan-chain/t14.py 7
+('chain', True, True, 'nondeg', 0) 26
+('linear part not monomial',) 18
+('e=2',) 9
+[time 17 s]
