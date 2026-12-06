@@ -18,6 +18,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Fixed
 
+- Fix the stale status of Target T3 and of the step (UP) (G1.4-4b, issue #1268). The docstrings of `StepByPthRootStatement` and `StepByPthRootProblem` in `Singularity/Valuation/StepByPthRoot.lean` now name `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds`, and the module docstring of `Singularity/Valuation/T2Proof.lean` names `Singularity.T3Main.localUniformizationWildCorankOne_holds`. The two entries of `formalization.yaml` now have status proved.
 - Fix stale docstrings and `formalization.yaml` entries (G1.4-4, issue #1245, risk R5). The fields `rankOne` of `T0KernelsInDim` and `T0KernelsFour` now say that `Singularity.T6RankReduction.rankOneReductionInDim_holds` proves them. The status of `LocalUniformizationNotCompleteCell` now covers each dimension `m ≥ 4`, not only `m = 4`. The entries of `LocalUniformizationPthRootStepCellFour` and `RegularCenterPthRootStepCellFour` now have status proved, and the entries of `T7Hypotheses` and `T7RCHypotheses` say that the field `cellFour` is proved.
 
 ## 0.10.30 - 2026-12-06
