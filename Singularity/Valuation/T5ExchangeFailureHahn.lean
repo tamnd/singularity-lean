@@ -218,18 +218,144 @@ theorem Qn_pos {q₁ : ℕ} (hq : 1 ≤ q₁) (n : ℕ) : 0 < Qn q₁ n :=
 
 end Numbers
 
+/-! ### Pseudo-limits in the Hahn field -/
+
+section PseudoLimit
+
+variable {k : Type*} [Field k]
+
+/-- If the orders `ρₙ = ν(aₙ₊₁ - aₙ)` increase, then `aₘ` and `aₙ` have the same coefficients below `ρₙ` for `m ≥ n`. -/
+theorem coeff_eq_of_lt_rho (a : ℕ → HahnSeries ℝ k)
+    (h : Monotone fun n => (a (n + 1) - a n).orderTop) {n m : ℕ} (hnm : n ≤ m) {e : ℝ}
+    (he : (e : WithTop ℝ) < (a (n + 1) - a n).orderTop) : (a m).coeff e = (a n).coeff e := by
+  induction m, hnm using Nat.le_induction with
+  | base => rfl
+  | succ m hm ih =>
+    have h0 : (a (m + 1) - a m).coeff e = 0 := coeff_eq_zero_of_lt_orderTop (he.trans_le (h hm))
+    rw [HahnSeries.coeff_sub, sub_eq_zero] at h0
+    rw [h0, ih]
+
+open Classical in
+/-- The coefficients of the pseudo-limit: at `e`, the coefficient of the first `aₙ` with `e < ρₙ`. -/
+noncomputable def limCoeff (a : ℕ → HahnSeries ℝ k) (e : ℝ) : k :=
+  if h : ∃ n, (e : WithTop ℝ) < (a (n + 1) - a n).orderTop then (a (Nat.find h)).coeff e else 0
+
+open Classical in
+theorem limCoeff_eq (a : ℕ → HahnSeries ℝ k) (h : Monotone fun n => (a (n + 1) - a n).orderTop)
+    {n : ℕ} {e : ℝ} (he : (e : WithTop ℝ) < (a (n + 1) - a n).orderTop) :
+    limCoeff a e = (a n).coeff e := by
+  have hex : ∃ n, (e : WithTop ℝ) < (a (n + 1) - a n).orderTop := ⟨n, he⟩
+  rw [limCoeff, dif_pos hex]
+  exact (coeff_eq_of_lt_rho a h (Nat.find_min' hex he) (Nat.find_spec hex)).symm
+
+theorem limCoeff_eq_zero (a : ℕ → HahnSeries ℝ k) {e : ℝ}
+    (he : ¬ ∃ n, (e : WithTop ℝ) < (a (n + 1) - a n).orderTop) : limCoeff a e = 0 := by
+  rw [limCoeff, dif_neg he]
+
+/-- **The pseudo-limit** of a sequence `(aₙ)` whose orders `ρₙ = ν(aₙ₊₁ - aₙ)` increase. Below `ρₙ` it agrees with `aₙ`. Its support is well-founded, because a decreasing sequence in it lies below some `ρₙ`, and so in the support of `aₙ`. -/
+noncomputable def pseudoLimit (a : ℕ → HahnSeries ℝ k)
+    (h : Monotone fun n => (a (n + 1) - a n).orderTop) : HahnSeries ℝ k where
+  coeff := limCoeff a
+  isPWO_support' := by
+    refine Set.IsWF.isPWO ?_
+    rw [Set.isWF_iff_no_descending_seq]
+    intro f hf hmem
+    by_cases hex : ∃ n, ((f 0 : ℝ) : WithTop ℝ) < (a (n + 1) - a n).orderTop
+    · obtain ⟨n, hn⟩ := hex
+      have hall : ∀ i, f i ∈ (a n).support := fun i => by
+        have hle : ((f i : ℝ) : WithTop ℝ) < (a (n + 1) - a n).orderTop :=
+          lt_of_le_of_lt (WithTop.coe_le_coe.2 (hf.antitone (Nat.zero_le i))) hn
+        have hi : limCoeff a (f i) ≠ 0 := hmem i
+        rw [limCoeff_eq a h hle] at hi
+        exact hi
+      exact (Set.isWF_iff_no_descending_seq.1 (a n).isWF_support) f hf hall
+    · exact (hmem 0) (limCoeff_eq_zero a hex)
+
+/-- **A pseudo-limit exists in the Hahn field** (Kaplansky): `ν(t - aₙ) = ν(aₙ₊₁ - aₙ)` for each `n`, if these orders increase strictly. -/
+theorem orderTop_pseudoLimit_sub (a : ℕ → HahnSeries ℝ k)
+    (h : StrictMono fun n => (a (n + 1) - a n).orderTop) (n : ℕ) :
+    (pseudoLimit a h.monotone - a n).orderTop = (a (n + 1) - a n).orderTop := by
+  have hlt : (a (n + 1) - a n).orderTop < (a (n + 1 + 1) - a (n + 1)).orderTop :=
+    h (Nat.lt_succ_self n)
+  obtain ⟨r, hr⟩ := WithTop.ne_top_iff_exists.1 (hlt.trans_le le_top).ne
+  apply le_antisymm
+  · apply orderTop_le_of_coeff_ne_zero (g := r)
+    have hr' : ((r : ℝ) : WithTop ℝ) < (a (n + 1 + 1) - a (n + 1)).orderTop := by
+      rw [hr]
+      exact hlt
+    rw [HahnSeries.coeff_sub]
+    change limCoeff a r - (a n).coeff r ≠ 0
+    rw [limCoeff_eq a h.monotone hr', ← HahnSeries.coeff_sub]
+    exact coeff_orderTop_ne hr.symm
+  · rw [le_orderTop_iff_forall]
+    intro j hj
+    rw [HahnSeries.coeff_sub, sub_eq_zero]
+    exact limCoeff_eq a h.monotone hj
+
+end PseudoLimit
+
+/-! ### The choices of Setting 9.71.6 exist -/
+
+section Choices
+
+theorem exists_between_gam {a b : ℝ} (h : a < b) : ∃ g ∈ gam, a < g ∧ g < b := by
+  obtain ⟨g, hg, hab⟩ := dense_gam.exists_between h
+  exact ⟨g, hg, hab.1, hab.2⟩
+
+/-- For `Q > 0` and `l < 1` there is `e ∈ (l, 1)` with `e/Q ∈ Γ`, because `Γ` is dense. -/
+theorem exists_mem_Ioo_div_mem_gam {Q : ℕ} (hQ : 0 < Q) {l : ℝ} (hl : l < 1) :
+    ∃ e : ℝ, l < e ∧ e < 1 ∧ e / Q ∈ gam := by
+  have hQ' : (0 : ℝ) < Q := by exact_mod_cast hQ
+  obtain ⟨g, hg, h1, h2⟩ := exists_between_gam ((div_lt_div_iff_of_pos_right hQ').2 hl)
+  refine ⟨g * Q, ?_, ?_, by rwa [mul_div_assoc, div_self hQ'.ne', mul_one]⟩
+  · rwa [div_lt_iff₀ hQ'] at h1
+  · rwa [lt_div_iff₀ hQ'] at h2
+
+/-- The step of the choice (d) of Setting 9.71.6. -/
+theorem exists_next_ε {Q : ℕ} (hQ : 0 < Q) (a : ℝ) :
+    ∃ e : ℝ, (a < 1 → a < e) ∧ 0 < e ∧ e < 1 ∧ e / Q ∈ gam := by
+  by_cases ha : a < 1
+  · obtain ⟨e, h1, h2, h3⟩ := exists_mem_Ioo_div_mem_gam hQ (max_lt ha one_pos)
+    exact ⟨e, fun _ => (le_max_left _ _).trans_lt h1, (le_max_right _ _).trans_lt h1, h2, h3⟩
+  · obtain ⟨e, h1, h2, h3⟩ := exists_mem_Ioo_div_mem_gam hQ one_pos
+    exact ⟨e, fun h => absurd h ha, h1, h2, h3⟩
+
+variable {k : Type*} [Field k]
+
+/-- **The roots of `Aₙ(X) = b` exist** in an algebraically closed field of Hahn series. -/
+theorem exists_pow_sub_mul_eq [IsAlgClosed (HahnSeries ℝ k)] {q : ℕ} (hq : 2 ≤ q)
+    {z : HahnSeries ℝ k} (hz : z ≠ 0) (b : HahnSeries ℝ k) :
+    ∃ y : HahnSeries ℝ k, y ^ q - z * y = b := by
+  have h1 : (Polynomial.X ^ q - Polynomial.C z * Polynomial.X : (HahnSeries ℝ k)[X]).natDegree =
+      q := by
+    rw [natDegree_sub_eq_left_of_natDegree_lt] <;> rw [natDegree_X_pow]
+    rw [natDegree_C_mul_X _ hz]
+    omega
+  have h2 : (Polynomial.X ^ q - Polynomial.C z * Polynomial.X - Polynomial.C b :
+      (HahnSeries ℝ k)[X]).natDegree = q := by
+    rw [natDegree_sub_eq_left_of_natDegree_lt, h1]
+    rw [h1, natDegree_C]
+    omega
+  obtain ⟨y, hy⟩ := IsAlgClosed.exists_root
+    (Polynomial.X ^ q - Polynomial.C z * Polynomial.X - Polynomial.C b : (HahnSeries ℝ k)[X])
+    (ne_of_gt (natDegree_pos_iff_degree_pos.1 (by omega)))
+  have hy' : eval y (Polynomial.X ^ q - Polynomial.C z * Polynomial.X - Polynomial.C b) = 0 := hy
+  simp only [eval_sub, eval_pow, eval_X, eval_mul, eval_C] at hy'
+  exact ⟨y, sub_eq_zero.1 hy'⟩
+
+end Choices
+
 /-! ### The setting -/
 
 variable (p : ℕ) (k : Type u) [Field k]
 
-/-- **The choices of Setting 9.71.6** for `m = 2`, `γ = (1, √2)` and `z = x₁`, so `ζ = 1`, inside the big field `HahnSeries ℝ k`.
+/-- **The choices (b) to (g) of Setting 9.71.6** for `m = 2`, `γ = (1, √2)` and `z = x₁`, so `ζ = 1`, inside the big field `HahnSeries ℝ k`.
 
 * (b) `q₁ = p^r ≥ 16`.
 * (d) `0 < ε₀ < ζ`, `εⱼ ∈ (max(εⱼ₋₁, ζ - 1/j), ζ) ∩ QⱼΓ` for `j ≥ 1`. We write `εⱼ ∈ QⱼΓ` as `εⱼ/Qⱼ ∈ Γ`, and `εⱼ > εⱼ₋₁` as `StrictMono ε`.
 * (e) `s₀ = g₀ = ∑ⱼ t^{εⱼ}` and `sₙ^{qₙ} - zsₙ = sₙ₋₁ - cₙ` for `n ≥ 1`.
-* (f) `θₙ ∈ Γ ∩ (κₙ, κₙ + ζ/qₙ)` for `n ≥ 1`.
-* (h) `t₂` is a pseudo-limit of `(aₙ)`: `ν(t₂ - aₙ) = ν(aₙ₊₁ - aₙ)` for each `n`. -/
-structure FexSetting where
+* (f) `θₙ ∈ Γ ∩ (κₙ, κₙ + ζ/qₙ)` for `n ≥ 1`. -/
+structure FexData where
   /-- The first degree `q₁`. -/
   q₁ : ℕ
   /-- The exponent of `q₁ = p^r`. -/
@@ -252,6 +378,9 @@ structure FexSetting where
   s : ℕ → HahnSeries ℝ k
   s_zero : s 0 = seqSeries ε ε_mono fun _ => 1
   s_root : ∀ n, 1 ≤ n → s n ^ qn q₁ n - xM k 0 * s n = s (n - 1) - cn k q₁ ε n
+
+/-- **The choices of Setting 9.71.6**: the choices (b) to (g) of `FexData`, and (h) `t₂` is a pseudo-limit of `(aₙ)`, that is, `ν(t₂ - aₙ) = ν(aₙ₊₁ - aₙ)` for each `n`. -/
+structure FexSetting extends FexData p k where
   /-- The pseudo-limit `t₂`. -/
   t₂ : HahnSeries ℝ k
   t₂_lim : ∀ n, (t₂ - an k θ s n).orderTop = (an k θ s (n + 1) - an k θ s n).orderTop
