@@ -1,4 +1,5 @@
 # The metadata of this formalization. The keys follow the formalization.yaml schema of version 0.4 that resolutionorg/hironaka uses.
+# An entry with the extra key `target` belongs to the general target tree G0 to G12 (tracking issue #1227). The value is the id of its target or sub-target, for example G2.1, and the key `status` gives its status.
 version: "0.4"
 project:
   name: singularity-lean
@@ -17100,8 +17101,9 @@ status:
       note: "Volume 9, Theorem 5.1.1 and Problem 6.1.2 of the handbook. For a prime p, each valuation of rank 1 with residue field k and rational rank r of a function field of transcendence degree r + 1 over k has the property M, with no condition on Gamma/p Gamma and no named hypothesis."
     - name: Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds
       kind: theorem
+      target: G4.1
       status: proved
-      note: "Target T6, issue #1087, box B9 of issue #687. Volume 9, Conjecture 2.7.11 of the handbook. The kernel K2, LocalUniformizationDefectOneNotFinitelyGenerated p r, holds for each prime p and each r. The proof uses Target T2 (T2Proof) and Target T3 (T3Main.localUniformizationWildCorankOne_holds). This is a result of this project, and no reader outside the project has checked it."
+      note: "Target G4.1, the cells (r, 1) with a value group that is not finitely generated. Target T6, issue #1087, box B9 of issue #687. Volume 9, Conjecture 2.7.11 of the handbook. The kernel K2, LocalUniformizationDefectOneNotFinitelyGenerated p r, holds for each prime p and each r. The proof uses Target T2 (T2Proof) and Target T3 (T3Main.localUniformizationWildCorankOne_holds). This is a result of this project, and no reader outside the project has checked it."
     - name: Singularity.T3KernelTwo.localUniformizationCellAlgClosed_defectOne_holds
       kind: theorem
       status: proved
@@ -23698,8 +23700,9 @@ status:
       note: 'Target T6, issue #687, box A1. If local uniformization holds in each transcendence degree less than n, then local uniformization of a valuation V of rank 1 gives local uniformization of V for each V. A valuation ring of dimension 0 is the field K.'
     - name: Singularity.T6RankReduction.rankOneReductionInDim_holds
       kind: theorem
+      target: G2.2
       status: proved
-      note: 'Target T6, issue #687, boxes B5 and A1. RankOneReductionInDim p n holds for each p and n. The axioms are propext, Classical.choice and Quot.sound. The form RankOneReductionOverField of T6Statements is not proved here. Box A7 proves it over each field of characteristic p from local uniformization in lower transcendence degree (T6Proof.rankOneReductionOverField_of_lt).'
+      note: 'Target G2.2, the reduction to rank 1. Target T6, issue #687, boxes B5 and A1. RankOneReductionInDim p n holds for each p and n. The axioms are propext, Classical.choice and Quot.sound. The form RankOneReductionOverField of T6Statements is not proved here. Box A7 proves it over each field of characteristic p from local uniformization in lower transcendence degree (T6Proof.rankOneReductionOverField_of_lt).'
     - name: Singularity.T6RankReduction.localUniformizationInDim_iff_rankOneAlgebraic
       kind: theorem
       status: proved
@@ -25473,8 +25476,9 @@ status:
       note: 'Target T6, issue #687, box B0. An Abhyankar valuation is in the complete case, with the subfield K.'
     - name: Singularity.LocalUniformizationAlgClosedInDim
       kind: statement
+      target: G4
       status: open
-      note: 'Target T6, issue #687, box B0. Local uniformization in transcendence degree n over the algebraically closed fields of characteristic p. This is a definition of a proposition, not an axiom. It is open for n at least 4 and p prime.'
+      note: 'Target G4, Layer I in transcendence degree n. Target T6, issue #687, box B0. Local uniformization in transcendence degree n over the algebraically closed fields of characteristic p. This is a definition of a proposition, not an axiom. It is open for n at least 4 and p prime.'
     - name: Singularity.LocalUniformizationCellAlgClosed
       kind: statement
       status: open
@@ -25923,8 +25927,9 @@ status:
       note: 'Target T1 for the property M in dimension 4, issue #509. For a prime p, PropertyMDefectOneFinitelyGeneratedFour p holds. This is the case r = 3 of T1PropertyM.propertyMDefectOneFinitelyGenerated_holds. Target T4 (issue #676) uses this result.'
     - name: Singularity.T0Statements.PatchInDim
       kind: statement
+      target: G8
       status: open
-      note: 'Target T0, issue #702, box B6. The patching statement in dimension n: local uniformization in each transcendence degree m <= n over fields of characteristic p gives ResolutionInDim p n. For n = 4 and p prime it is resolution_of_localUniformization_four at p (Target T8, issue #686). Open for each n >= 4 and p prime. This is a definition of a proposition, not an axiom.'
+      note: 'Target G8, patching in dimension n. Target T0, issue #702, box B6. The patching statement in dimension n: local uniformization in each transcendence degree m <= n over fields of characteristic p gives ResolutionInDim p n. For n = 4 and p prime it is resolution_of_localUniformization_four at p (Target T8, issue #686). Open for each n >= 4 and p prime. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T0Statements.resolution_of_localUniformization_four_iff
       kind: theorem
       status: proved
@@ -39291,16 +39296,18 @@ status:
       note: 'Target T0, issue #702. T0OpenKernelsFourK3 gives ResolutionDimFourCharP. The axioms are propext, Classical.choice and Quot.sound. The fields k3_22, k3_13, ground and patch are open, so T0 with no hypothesis is not proved.'
     - name: Singularity.T0OpenInDim.localUniformizationCellAlgClosed_of_le_one
       kind: theorem
+      target: G4.1
       status: proved
-      note: 'Target T0, issue #702. For a prime p, each cell (r, s) with s <= 1 holds over the algebraically closed fields of characteristic p: the cell (r, 0) is localUniformizationCellAlgClosed_abhyankar_holds and the cell (r, 1) is T3KernelTwo.localUniformizationCellAlgClosed_defectOne_holds.'
+      note: 'Target G4.1, the cells with s <= 1. Target T0, issue #702. For a prime p, each cell (r, s) with s <= 1 holds over the algebraically closed fields of characteristic p: the cell (r, 0) is localUniformizationCellAlgClosed_abhyankar_holds and the cell (r, 1) is T3KernelTwo.localUniformizationCellAlgClosed_defectOne_holds.'
     - name: Singularity.T0OpenInDim.localUniformizationAlgClosedInDim_of_lt_of_cells_two_le
       kind: theorem
       status: proved
       note: 'Target T0, issue #702. For a prime p, local uniformization in each transcendence degree m < n and the cells (r, s) with r + s = n, 1 <= r and 2 <= s over the algebraically closed fields give LocalUniformizationAlgClosedInDim p n.'
     - name: Singularity.T0OpenInDim.T0OpenKernelsInDim
       kind: statement
+      target: G2.1
       status: open
-      note: 'Target T0, issue #702. T0KernelsInDim p n without the parts proved on main. Fields: two and three, LocalUniformizationInDim p 2 and p 3 (cited); cell, the cells (r, s) with r + s = m, 1 <= r, 2 <= s and 4 <= m <= n over the algebraically closed fields (open); ground, kernel G in each transcendence degree m with 4 <= m <= n (open); patch, PatchInDim p n (open). This is a structure in Prop, not an axiom.'
+      note: 'Target G2.1, the hypotheses of the assembly in dimension n. Target T0, issue #702. T0KernelsInDim p n without the parts proved on main. Fields: two and three, LocalUniformizationInDim p 2 and p 3 (cited); cell, the cells (r, s) with r + s = m, 1 <= r, 2 <= s and 4 <= m <= n over the algebraically closed fields (open); ground, kernel G in each transcendence degree m with 4 <= m <= n (open); patch, PatchInDim p n (open). This is a structure in Prop, not an axiom.'
     - name: Singularity.T0OpenInDim.T0OpenKernelsInDim.localUniformizationInDim_le
       kind: theorem
       status: proved
@@ -39319,8 +39326,34 @@ status:
       note: 'Target T0, issue #702. For a prime p, T0OpenKernelsInDim p n holds if and only if T0KernelsInDim p n holds.'
     - name: Singularity.T0OpenInDim.resolutionInDim_of_openKernelsInDim
       kind: theorem
+      target: G2.1
       status: proved
-      note: 'Target T0, issue #702. For a prime p, T0OpenKernelsInDim p n gives ResolutionInDim p n. The axioms are propext, Classical.choice and Quot.sound. The fields cell, ground and patch are open, so resolution in dimension n >= 4 is not proved.'
+      note: 'Target G2.1, the assembly in dimension n. Target T0, issue #702. For a prime p, T0OpenKernelsInDim p n gives ResolutionInDim p n. The axioms are propext, Classical.choice and Quot.sound. The fields cell, ground and patch are open, so resolution in dimension n >= 4 is not proved.'
+    - name: Singularity.General.G0
+      kind: statement
+      target: G0
+      status: open
+      note: 'Target G0, issue #1243. Resolution in every dimension: for each prime p and each n, ResolutionInDim p n. This is a definition of a proposition, not an axiom. It is known for n <= 3 and open for each n >= 4.'
+    - name: Singularity.General.G4
+      kind: statement
+      target: G4
+      status: open
+      note: 'Target G4, issue #1243. Layer I: for each prime p and each m, LocalUniformizationAlgClosedInDim p m. This is a definition of a proposition, not an axiom. It is open for each m >= 4.'
+    - name: Singularity.General.G7
+      kind: statement
+      target: G7
+      status: open
+      note: 'Target G7, issue #1243. The ground field: for each prime p and each m, LocalUniformizationAlgClosedInDim p m gives LocalUniformizationInDim p m. This is a definition of a proposition, not an axiom. It is known for m <= 3 and open for each m >= 4.'
+    - name: Singularity.General.G8
+      kind: statement
+      target: G8
+      status: open
+      note: 'Target G8, issue #1243. Patching: for each prime p and each n, T0Statements.PatchInDim p n. This is a definition of a proposition, not an axiom. It is known for n <= 3 and open for each n >= 4.'
+    - name: Singularity.General.G0_of_G4_G7_G8
+      kind: theorem
+      target: G1.1
+      status: proved
+      note: 'Target G1.1, issue #1243. G4, G7 and G8 give G0. The proof applies the definition of PatchInDim. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T0Open.T0OpenKernelsFour.toInDim
       kind: theorem
       status: proved
@@ -41979,30 +42012,37 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Route 2 of the note tstar for F_ex (m = 2 in Lean). SD(G_n/F_ex) for every level n, under the same hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.General.discr_X_pow_char_add
       kind: theorem
+      target: G2.6
       status: proved
       note: 'Sub-target G2.6 of the general target tree (issue #1253), note 08, Section 2.4. Proposition 2.4.1: in characteristic p, with p prime, disc(t^p + a t + b) = (-1)^(p(p-1)/2) a^p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.General.discr_artinSchreier
       kind: theorem
+      target: G2.6
       status: proved
       note: 'Sub-target G2.6 of the general target tree (issue #1253), note 08, Section 2.4. Proposition 2.4.1, second part: disc(t^p - g^(p-1) t - f) = (-1)^(p(p-1)/2) (-1)^p g^(p(p-1)), with no dependence on f. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.General.IsQuasiOrdinary
       kind: definition
+      target: G2.6
       status: proved
       note: 'Sub-target G2.6 of the general target tree (issue #1253), note 08, Section 2.4. Definition: a monic polynomial over a local ring is quasi-ordinary with respect to a regular system of parameters s if its discriminant is a unit times a monomial in s.'
     - name: Singularity.General.isQuasiOrdinary_artinSchreier_of_monomial
       kind: theorem
+      target: G2.6
       status: proved
       note: 'Sub-target G2.6 of the general target tree (issue #1253), note 08, Section 2.4. Corollary 2.4.2: if g is a unit times a monomial in a regular system of parameters s, then t^p - g^(p-1) t - f is quasi-ordinary with respect to s, for every f. The etale part of the corollary is not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.General.G11Arcs.mem_range_frobenius_iff_derivative_eq_zero
       kind: theorem
+      target: G11.3(a)
       status: proved
       note: 'Sub-target G11.3(a) of the general target tree (issue #1255), note 11, Section 3.6. Over a perfect field k of characteristic p, a power series in k[[t]] is a p-th power if and only if its formal derivative is zero. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.General.G11Arcs.arc_lift_iff
       kind: theorem
+      target: G11.3(a)
       status: proved
       note: 'Sub-target G11.3(a) of the general target tree (issue #1255), note 11, Section 3.6. For a polynomial f over a perfect field of characteristic p and an arc x(t), there is a unique z(t) with z(t)^p = f(x(t)) if and only if d/dt f(x(t)) = 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.General.G11
       kind: definition
+      target: G11
       status: proved
       note: 'Target G11 (arcs) of the general target tree, in its present form: the statement G11.3(a) for hypersurfaces z^p = f (issue #1255). It is proved as Singularity.General.G11Arcs.g11 with the axioms propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.classOEmpty_of_termination
