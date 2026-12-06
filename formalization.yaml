@@ -27341,6 +27341,138 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, Volume 9, Section 14.28 of the handbook. Lemma 14.28.1, the first step of the proof of part 1: in the same setting, v = 1 on each nonzero element of F that is integral over K. So a valuation that is trivial on K is trivial on K''. The formula for the extension and parts 2 and 3 of Lemma 14.28.1 are not in Lean. This is an elementary step. It does not prove kernel G, kernel K3, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.exists_natCast_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. In a ring of prime characteristic p, a natural number n with 0 < n < p has an inverse m that is again a natural number: m n = 1. This is a helper for the fact (F2) and for property (P4). This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.isUnit_natCast
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. In a ring of prime characteristic p, a natural number n with 0 < n < p is a unit. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.mk_derivative_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Property (P3), first step: if g'''' = 0 and g divides q, then g divides q''''. So d/dX maps the ideal (g) into itself. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.aeval_root_surjective
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. The map R[X] to R[X]/(g) that sends q to q(eta) is surjective. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.derivation
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Property (P3) and Lemma 14.30.3: if g'''' = 0, then d/dX gives an R-linear derivation of R[X]/(g), for each commutative ring R. This is a definition. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.derivation_mk
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. The derivation of R[X]/(g) maps the class of q to the class of q''''. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.derivation_root
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. The derivation of R[X]/(g) maps eta to 1. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.derivation_eq_smul
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Property (P3), uniqueness: if g'''' = 0, then each R-linear derivation G of R[X]/(g) is G(eta) times the derivation. The proof is the chain rule G(q(eta)) = q''''(eta) G(eta). This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.derivative_X_pow_sub_C
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Property (P3): in characteristic p, the derivative of X^p - c is 0. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.rootDerivation
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Property (P3) and Lemma 14.30.3: the derivation of R[eta] = R[X]/(X^p - c) with derivation(R) = 0 and derivation(eta) = 1, for each ring R of characteristic p. If R = F is a field and c is not a p-th power, this is the derivation of F(eta) of the handbook. This is a definition. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.rootDerivation_mk
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Property (P3): the derivation of R[eta] maps the class of q to the class of q''''. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.rootDerivation_root
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Property (P3): the derivation of R[eta] maps eta to 1. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.rootDerivation_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Property (P3): the derivation of R[eta] is 0 on R. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.eq_smul_rootDerivation
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Property (P3), uniqueness: each R-linear derivation G of R[eta] is G(eta) times the derivation of R[eta]. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.derivation_ext
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Property (P3), uniqueness: an R-linear derivation of R[eta] is fixed by its value at eta. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.monic_X_pow_sub_C'
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. The polynomial X^p - c is monic for a prime p. This is a helper. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.natDegree_X_pow_sub_C'
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. In characteristic p, the polynomial X^p - c has degree p. This is a helper. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.exists_mk_eq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Each element of R[eta] = R[X]/(X^p - c) is q(eta) with deg q < p. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.exists_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. The expansion in powers of eta: each element of R[eta] is the sum of r_i eta^i over i < p with r_i in R. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.rootDerivation_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Property (P4): the kernel of the derivation of R[eta] = R[X]/(X^p - c) is R, for each ring R of prime characteristic p. The handbook proves it for the field F(eta) from the degree p. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.derivation_sum
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. The fact (F2), first step: if D is a derivation of L over F with D(eta) = 1, then D maps the sum of f_i eta^i over i at most n to the sum of (i + 1) f_(i+1) eta^i over i < n. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.algebraMap_mem_of_sum_mem
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. The fact (F2) of Section 14.12 for the extension of Section 14.30: let D be a derivation of L over F with D(eta) = 1, where F has characteristic p, and let B be a subring of L with eta in B and D(B) in B. If n is at most p and the sum of f_i eta^i over i < n lies in B, then each f_i lies in B. The proof is by induction on n. The handbook uses the iterate D^(p-1). This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.derivation_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Theorem 14.30.4, part 2, the direction only if: for each subset S of F, the ring generated by S and eta is stable under D. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.eq_closure_of_derivation_mem
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. The fact (F2): if each element of L is the sum of f_i eta^i over i < p with f_i in F, and B is a subring of L with eta in B and D(B) in B, then B is the ring generated by B meet F and eta. This is also the claim A'''' = (A'''' meet F)[y] of Theorem 14.30.5 with D = G and eta = y, given the expansion in powers of y. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.derivation_mem_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Theorem 14.30.4, part 2, with R0 = B meet F: in the same setting, D(B) is in B if and only if B = (B meet F)[eta]. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.derivation_mem_iff_eq_closure
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Theorem 14.30.4, part 2: in the same setting, if B meet F = R0, then D(B) is in B if and only if B = R0[eta]. The handbook gets B meet F = R0 from Lemma 14.10.9, part 5. Here it is a hypothesis. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.rootDerivation_mem_iff
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Theorem 14.30.4, part 2, for R[eta] = R[X]/(X^p - c) and its derivation: a subring B of R[eta] with eta in B is stable under the derivation if and only if B = (B meet R)[eta]. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.sub_pow_ne_pow
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Theorem 14.30.5, the step x not in F^p of the proof that (Stab) implies (Par): in a reduced ring L of characteristic p over F, if y is not in F, then (y - a)^p is not the p-th power of an element of F, for each a in F. The models and the uniformizing models of Theorem 14.30.5 are not in Lean. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.root_notMem_maximalIdeal_sq
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Theorem 14.30.4, part 4, a step: if x is in the maximal ideal of a local ring R, m is at least 2 and S = R[z]/(z^m - x) is a noetherian local ring, then z is not in the square of the maximal ideal of S, by the lemma of Nakayama. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.isRegularLocalRing_of_isRegularLocalRing_adjoinRoot_X_pow_sub_C
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Theorem 14.30.4, part 4, the regularity of R0, in the form T^m = x: if R is a noetherian local ring, x is in its maximal ideal, m is at least 2 and R[T]/(T^m - x) is a regular local ring, then R is a regular local ring. The handbook uses the descent of regularity along a flat local map [Mat, Theorem 23.7 (i)]. Here the proof uses the quotient by z and does not need flatness. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.root_sub_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Theorem 14.30.4, part 1: if R is a local ring of characteristic p and the residue of b is the p-th power of the residue of a, then eta - a lies in the maximal ideal of R[X]/(X^p - b). So the residue of eta is the residue of a. The uniqueness of a is not in Lean. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.isRegularLocalRing_of_isRegularLocalRing_adjoinRoot
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Theorem 14.30.4, part 4, the regularity of R0: if R is a noetherian local ring of characteristic p, the residue of b is the p-th power of the residue of a, and R[X]/(X^p - b) is a regular local ring, then R is a regular local ring. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0DependentMove.isRegularLocalRing_adjoinRoot_iff_and
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.30 of the handbook. Theorem 14.30.4, parts 3 and 4, for the ring R0[eta] = R0[X]/(X^p - c): if R0 is a noetherian local ring of characteristic p and the residue of c is the p-th power of the residue of a, then R0[eta] is a regular local ring if and only if R0 is a regular local ring and c - a^p is not in the square of the maximal ideal. The claim R'''' = R0[eta] of part 3 needs that a regular local ring is normal and is not in Lean. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T9Assembly.TaylorBound
       kind: statement
       status: proved
