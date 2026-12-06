@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.38 - 2026-12-07
+
+This release adds the module `Singularity/Valuation/T0SplitTruncation.lean` for Target T0, which proves parts 3 and 4 of Theorem 14.38.3 of the handbook for local rings: under a flat local map with the same residue field and mR = m', the truncations R/m^N and the ideals that contain a power of the maximal ideal correspond. It also adds `Singularity/Valuation/T5IsolationCriterion.lean` for Target T5. The split descent, the kernels K3, G and P and Res(p,4) stay open.
+
 ### Added
 
 - Add `Singularity/Valuation/T5IsolationCriterion.lean` for Target T5 (milestone S13, issue #678), Theorem 9.87.5 of the handbook (the isolation criterion) with the conclusions of the repair R2 (b) of the referee report on the note "tstar". `Singularity.T5IsolationCriterion.isolationCriterion_of_completionFlatness` proves the named statement `T5RationalKrasnerTower.IsolationCriterion` from the smaller named statement `CompletionFlatness`: a local map $S \to T$ of local rings essentially of finite type over $k$, with $S$ normal, $T$ regular with residue field $k$, $\mathfrak{m}_S T = \mathfrak{m}_T$ and $\dim S = \dim T$, is flat. This is the completion step of the proof, with (S4) and (S5). The rest of the proof is in Lean: the finitely generated ring $C_1$ (`exists_fg_isFractionRing`), its finite normalization, the dimension count by the formula D1 (`ringKrullDim_eq_trdeg`) and the step $S_1 = T \cap F$, where faithful flatness replaces the henselization of Lemma 9.87.3 (`bijective_of_flat`, `isolation_of_completionFlatness`). `Singularity.Algebra.finite_integralClosure` now allows $k$ and $A$ in different universes. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
