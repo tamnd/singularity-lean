@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/General/G6Defect/BaseChangeExcluded.lean` (G6-14, issue #1387, target G6) for note 50, the excluded case `(p + 1) g_1 = p g_2` of the base change test. It states the corrected Theorem 4.1 of note 50 for every first open block `J` as the named `Prop`s `BaseChangeTestCaseAllData` and `BaseChangeTestCaseAllDataGenerators` (handbook Volume 10, Chapter 6), with the conjunct `λ'_J ≥ min(V_J, N_J)`. It proves that these give the existing `BaseChangeTestCase` and `BaseChangeTestCaseGenerators` (the case `J = 1`, `baseChangeTestCase_of_allData` and `baseChangeTestCaseGenerators_of_allData`), and that in the excluded case some `c ∈ E'` has `ν(w - c) > a_1` (`exists_lt_addVal_of_allData_excluded`), so note 44, Theorem 3.1(1) does not extend. It proves Fact (R1) (`exists_firstOpenBlock`), the block inequalities `a_J < min(V_J, N_J)`, `a_1 < a_J` and `a_J ∉ ℚΓ`, the existence of the perfection levels in `k((x^ℝ))` (`exists_isPerfectionLevel_hahn`), and the part of Proposition 5.3 on `g`: every `J ≥ 1` occurs (`exists_admissibleGap_firstOpenBlock`). It proves the two helpers of note 50, Section 7.2: form (0) with `F' = F` gives form (A) (`cDoublePrimeA_of_zeroSameField`), and the forms (A), (B) and (0) hold for a non-prime `p` (`cDoublePrimeA_of_not_prime`, `cDoublePrimeB_of_not_prime`, `cDoublePrimeZero_of_not_prime`). Theorem 4.1 itself, Lemma 2.1 and Corollary 2.2 of note 50 (handbook Lemma 6.1.2 and Theorem 6.3.2), the forms for a prime `p`, and the data other than `g` in Proposition 5.3 are not in Lean. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
 ## 0.10.40 - 2026-12-07
 
 This release adds modules for Target T7 and the general programme. For Target T7 it adds T7AbhyankarSubfield, the algebraic and arithmetic core of the Abhyankar subfields and the tie line (handbook Section 11.54), with the leading vector over K and the steps for b_1, b_2 and b_3. For the general programme it adds InseparableModel (G7-7).

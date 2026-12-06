@@ -45202,6 +45202,76 @@ status:
       target: G6
       status: proved
       note: 'Target G6, note 44, fact (F5), issue #1364. For c in Q + Q sqrt 2 and p >= 2, c + sqrt 3 / p is not of the form g + m sqrt 3 with g in Q + Q sqrt 2 and m an integer. The companion a1_not_mem_ratGamma gives c + sqrt 3 / p not in Q + Q sqrt 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.BaseChangeTestCaseAllData
+      kind: statement
+      target: G6.1
+      status: open
+      note: 'Target G6.1(c''), note 50, Theorem 4.1 and Section 7.1, issue #1387. In the test case of note 44 with no condition on g_1, g_2, let J be the first block that does not cancel. The base E'' = k(u, v, t) has the distances lambda''_0 = ... = lambda''_{J-1} = a_J < lambda''_J with lambda''_J >= min(V_J, N_J), the word begins with H^(J-1) D, and (E'', w) is not a witness of D_3. This is a definition of a proposition, not an axiom. It is proved on paper (note 50, checked in 50a), not in Lean.'
+    - name: Singularity.General.G6Defect.BaseChangeTestCaseAllDataGenerators
+      kind: statement
+      target: G6.1
+      status: open
+      note: 'Target G6.1(c''), note 50, Corollary 5.1 and Section 7.2, issue #1387. The same for each generator w'' of F over E'', with the letter D at level 0 for J = 1 and a degree p^e with 2 <= e <= J for J >= 2. This is a definition of a proposition, not an axiom. It is proved on paper, not in Lean.'
+    - name: Singularity.General.G6Defect.CDoublePrimeZeroSameField
+      kind: statement
+      target: G6.1
+      status: open
+      note: 'Target G6.1(c''), the form (0) with F'' = F, note 50, Section 7.3, issue #1387. F itself has a step with the letter X or C at level 0. It gives the forms (A), (B) and (0). This is a definition of a proposition, not an axiom. It is open for each m >= 3.'
+    - name: Singularity.General.G6Defect.baseChangeTestCase_of_allData
+      kind: theorem
+      target: G6.1
+      status: proved
+      note: 'Target G6.1(c''), note 50, Section 7.1 (fix F3 of 50a), issue #1387. The case J = 1 of BaseChangeTestCaseAllData gives BaseChangeTestCase. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.baseChangeTestCaseGenerators_of_allData
+      kind: theorem
+      target: G6.1
+      status: proved
+      note: 'Target G6.1(c''), note 50, Section 7.2, issue #1387. The case J = 1 of BaseChangeTestCaseAllDataGenerators gives BaseChangeTestCaseGenerators. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.exists_lt_addVal_of_allData_excluded
+      kind: theorem
+      target: G6.1
+      status: proved
+      note: 'Target G6.1(c''), note 50, Section 5.2, issue #1387. Given BaseChangeTestCaseAllData, in the excluded case (p + 1) g_1 = p g_2 some c in E'' has v(w - c) > a_1, so the bound of note 44, Theorem 3.1(1) fails for these data. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.exists_firstOpenBlock
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 50, fact (R1) (note 44b, Lemma 1.0), issue #1387. For admissible data and p >= 2 the first block J >= 1 with p g_{J+1} != p g_1 + g_J exists. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.exists_admissibleGap_firstOpenBlock
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 50, Proposition 5.3, the part on g, issue #1387. For p >= 2 and J >= 1 some admissible sequence g has J as its first block that does not cancel. The other data are not built in Lean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.testAJ_not_mem_ratGamma
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 50, fact (R4), issue #1387. For admissible data a_J is not in Q + Q sqrt 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.testAJ_ne_gamma_add_int_mul_alpha_div
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 50, proof of Theorem 4.1(1), issue #1387. For admissible data, p >= 2 and i < J, a_J is not of the form g + m sqrt 3 / p^i with g in Q + Q sqrt 2 and m an integer, so a_J is not in G_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.testAJ_lt_min
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 50, (R3) and proof of Theorem 4.1(2), issue #1387. For admissible data, if the block J does not cancel, then a_J < min(V_J, N_J). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.testA1_lt_testAJ
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, note 50, Section 5.2, issue #1387. In the excluded case (p + 1) g_1 = p g_2 with J >= 2, a_1 < a_J. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.cDoublePrimeA_of_zeroSameField
+      kind: theorem
+      target: G6.1
+      status: proved
+      note: 'Target G6.1(c''), note 50, Section 7.3, issue #1387. The form (0) with F'' = F implies the form (A) (take the level j = 0); cDoublePrimeZero_of_zeroSameField gives the form (0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.cDoublePrimeA_of_not_prime
+      kind: theorem
+      target: G6.1
+      status: proved
+      note: 'Target G6.1(c''), note 50, Section 7.3, issue #1387. The form (A) holds vacuously for p not prime: for p != 0 there is no field of characteristic p, and for p = 0 no step has degree 0. cDoublePrimeB_of_not_prime and cDoublePrimeZero_of_not_prime give the forms (B) and (0). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5TheoremB.exists_algEquiv_apply_eq
       kind: theorem
       status: proved
