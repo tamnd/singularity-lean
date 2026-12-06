@@ -26,6 +26,7 @@ Let `A ⊆ T` be regular local rings of dimension 2 with the same fraction field
 * `IsQuadraticTransform`: Volume 5, Definition 1.1.2, for local subrings of a field `K`.
 * `exists_isQuadraticTransform_of_ne`: Volume 9, Lemma 12.5.3. If `A ≠ T`, then a quadratic transform `B` of `A` is dominated by `T` and is a regular local ring of dimension 2.
 * `exists_quadraticTransform_chain`: Volume 9, Theorem 12.5.4. `Relation.ReflTransGen IsQuadraticTransform A T`.
+* `exists_regular_quadraticTransform_chain`: the same, with each ring of the chain dominated by `T` and a regular local ring of dimension 2.
 
 ## The choices
 
@@ -927,11 +928,14 @@ theorem exists_denominator_of_le {A B T : LocalSubring K} (hAT : A ≤ T) (hBT :
 /-- **The theorem of Zariski and Abhyankar**, [Abh56, Theorem 3], [CP19, Proposition 4.2]. Let
 `A ≤ T` be local subrings of a field `K` that are regular local rings of dimension 2, with `K`
 the fraction field of `A`. Then `T` is reached from `A` by a finite sequence of quadratic
-transforms. -/
-theorem exists_quadraticTransform_chain {A T : LocalSubring K} (hAT : A ≤ T)
+transforms. Each ring in the sequence is dominated by `T` and is a regular local ring of
+dimension 2. -/
+theorem exists_regular_quadraticTransform_chain {A T : LocalSubring K} (hAT : A ≤ T)
     [IsFractionRing A.toSubring K] [IsRegularLocalRing A.toSubring]
     [IsRegularLocalRing T.toSubring] (hA : ringKrullDim A.toSubring = 2)
-    (hT : ringKrullDim T.toSubring = 2) : Relation.ReflTransGen IsQuadraticTransform A T := by
+    (hT : ringKrullDim T.toSubring = 2) :
+    Relation.ReflTransGen (fun B C : LocalSubring K => IsQuadraticTransform B C ∧ C ≤ T ∧
+      IsRegularLocalRing C.toSubring ∧ ringKrullDim C.toSubring = 2) A T := by
   obtain ⟨u, w, huw⟩ := exists_span_pair_eq_maximalIdeal hT
   have hum : u ∈ maximalIdeal T.toSubring := huw ▸ subset_span (Set.mem_insert _ _)
   have hwm : w ∈ maximalIdeal T.toSubring := huw ▸ subset_span (Set.mem_insert_of_mem _ rfl)
@@ -941,7 +945,8 @@ theorem exists_quadraticTransform_chain {A T : LocalSubring K} (hAT : A ≤ T)
         ((u * b : T.toSubring) : K) ∈ A.toSubring → b ∉ maximalIdeal T.toSubring ^ (k + 1) →
         (e : K) ∈ A.toSubring → ((w * e : T.toSubring) : K) ∈ A.toSubring →
         e ∉ maximalIdeal T.toSubring ^ (l + 1) →
-        Relation.ReflTransGen IsQuadraticTransform A T by
+        Relation.ReflTransGen (fun B C : LocalSubring K => IsQuadraticTransform B C ∧ C ≤ T ∧
+          IsRegularLocalRing C.toSubring ∧ ringKrullDim C.toSubring = 2) A T by
     have hden : ∀ v : T.toSubring, ∃ b : T.toSubring, ∃ k : ℕ, (b : K) ∈ A.toSubring ∧
         ((v * b : T.toSubring) : K) ∈ A.toSubring ∧ b ∉ maximalIdeal T.toSubring ^ (k + 1) := by
       intro v
@@ -994,8 +999,20 @@ theorem exists_quadraticTransform_chain {A T : LocalSubring K} (hAT : A ≤ T)
         omega
       · have := hk' hu
         omega
-    exact Relation.ReflTransGen.head hAB (ih B hBT (isFractionRing_of_le hAB.1.1) hregB hB b' e'
+    exact Relation.ReflTransGen.head ⟨hAB, hBT, hregB, hB⟩ (ih B hBT (isFractionRing_of_le hAB.1.1) hregB hB b' e'
       k' l' hlt hb'B hub'B hb'k he'B hwe'B he'l)
+
+/-- **The theorem of Zariski and Abhyankar**, [Abh56, Theorem 3], [CP19, Proposition 4.2]. Let
+`A ≤ T` be local subrings of a field `K` that are regular local rings of dimension 2, with `K`
+the fraction field of `A`. Then `T` is reached from `A` by a finite sequence of quadratic
+transforms. -/
+theorem exists_quadraticTransform_chain {A T : LocalSubring K} (hAT : A ≤ T)
+    [IsFractionRing A.toSubring K] [IsRegularLocalRing A.toSubring]
+    [IsRegularLocalRing T.toSubring] (hA : ringKrullDim A.toSubring = 2)
+    (hT : ringKrullDim T.toSubring = 2) : Relation.ReflTransGen IsQuadraticTransform A T :=
+  Relation.ReflTransGen.mono (r := fun B C : LocalSubring K => IsQuadraticTransform B C ∧ C ≤ T ∧
+      IsRegularLocalRing C.toSubring ∧ ringKrullDim C.toSubring = 2) (p := IsQuadraticTransform)
+    (fun _ _ h => h.1) A T (exists_regular_quadraticTransform_chain hAT hA hT)
 
 end Factorization
 
