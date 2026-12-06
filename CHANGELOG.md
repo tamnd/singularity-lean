@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.25 - 2026-12-06
+
+This release adds three modules. For Target T5 it adds the chart state of Theorem 3.58.7 and the closure-form leaves of Sections 6.1 and 9.16. For Target T8 it adds the identities in characteristic p behind handbook Section 12.30: the rewritings of the test polynomial F = (w^2 - y^3)^p + y^(2p-3) w^2 z^p + x y^(3p) in the beta chart (Lemma 12.30.3), the hidden p-th power on the face (Example 12.30.5), and the Artin-Schreier substitution and cycle formula used for the removal of hidden p-th powers (Theorem 12.30.33, Lemmas 12.30.36 and 12.30.37).
+
 ### Added
 
 - Add `Singularity/Valuation/T5ClosureFormLeaves.lean` for Target T5 (milestone S13, issue #678), Sections 6.1, 9.16 and 9.71 of the handbook. `Singularity.T5ExchangeFailureHahn.finiteOverClosedIsClosed_holds` proves the named statement `FiniteOverClosedIsClosed` ((F1) of Section 6.1): if `L` is a closed subfield of `HahnSeries ℝ k` and `y` is algebraic over `L`, then `L(y)` is closed. `algebraicPartInfiniteSecond_of` reduces `AlgebraicPartInfiniteSecond` (Theorem 9.71.9, part 3) to the named statement `SecondLevelTowerDegree` (Theorem 9.71.9, part 2). `separablePartDegree_of` reduces `SeparablePartDegree` (Theorem 9.16.2, part 3) to the named statements `AlgebraicPartSeparable` (Theorem 9.16.2, part 1) and `AlgebraicPartLinearDisjoint` (Theorem 9.16.2, part 3, first claim). `exchangeFailureFieldExists_of_leaves` proves `ExchangeFailureFieldExists` from `CriterionPartThree` and these three named statements only.
