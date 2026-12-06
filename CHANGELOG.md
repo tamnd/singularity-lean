@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/EtaleExchange.lean` and the folder `Singularity/Valuation/EtaleExchange` for Target T5 (milestone S13, issue #678), Sections 9.10 and 9.11 of the handbook. `Singularity.T5EtaleExchange.IsBoundedDerivation.mem_powClosure_of_eq_zero` proves Lemma 9.10.1, part 2, and `Singularity.T5EtaleExchange.finite_separable_of_root` proves Theorem 9.10.3, part 3, both with the fact (F1) as a hypothesis. `Singularity.T5ExchangeFailureHahn.criterionPartThree_of` proves the named statement `CriterionPartThree` (Theorem 9.11.3, part 3, for $F_{ex}$) from three smaller named statements: `CompletionDerivation` (Lemma 9.10.1, part 1), `EtaleExchangeRoot` (Theorem 9.10.3, parts 1 and 2) and `FiniteOverClosedIsClosed` ((F1)). The axioms are propext, Classical.choice and Quot.sound.
+
 ## 0.10.25 - 2026-12-06
 
 This release adds three modules. For Target T5 it adds the chart state of Theorem 3.58.7 and the closure-form leaves of Sections 6.1 and 9.16. For Target T8 it adds the identities in characteristic p behind handbook Section 12.30: the rewritings of the test polynomial F = (w^2 - y^3)^p + y^(2p-3) w^2 z^p + x y^(3p) in the beta chart (Lemma 12.30.3), the hidden p-th power on the face (Example 12.30.5), and the Artin-Schreier substitution and cycle formula used for the removal of hidden p-th powers (Theorem 12.30.33, Lemmas 12.30.36 and 12.30.37).

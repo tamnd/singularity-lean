@@ -836,6 +836,7 @@ import Singularity.Valuation.T5SecondLevelImmediate
 import Singularity.Valuation.T5ClosureFormParts
 import Singularity.Valuation.HahnAlgClosed
 import Singularity.Valuation.T5ClosureFormLeaves
+import Singularity.Valuation.EtaleExchange
 import Singularity.Valuation.T5ChartState
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5FullGoodRing

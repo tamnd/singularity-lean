@@ -34717,6 +34717,38 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook. ExchangeFailureFieldExists p for a prime p from CriterionPartThree, FiniteOverClosedIsClosed, SeparablePartDegree and AlgebraicPartInfiniteSecond only, without HahnAlgClosed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5EtaleExchange.IsBoundedDerivation
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.10.1, part 1, of the handbook, the conclusion. The map D is a derivation of L_V, the closure of K(V), that kills the subfield K, has D V = 1 and satisfies ν(D y) ≥ ν(y) - Λ.'
+    - name: Singularity.T5EtaleExchange.CompletionDerivation
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.10.1, part 1, of the handbook, the derivation of a completion: if ν(V - a) ≤ Λ for each a algebraic over K, then L_V has a bounded derivation over K with D V = 1. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5EtaleExchange.EtaleExchangeRoot
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.10.3, parts 1 and 2, of the handbook, the étale exchange: if D ℓ ≠ 0, then there is V′ with V′ ∈ L_V and V ∈ L_{V′} that is a simple root of a polynomial with coefficients in K(ℓ). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5EtaleExchange.IsBoundedDerivation.eq_zero_of_isInClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.10 of the handbook. A bounded derivation is continuous: if y ∈ L_V is a limit of elements of a subfield that D kills, then D y = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5EtaleExchange.IsBoundedDerivation.mem_powClosure_of_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.10.1, part 2, of the handbook, the inclusion ker ∂ ⊆ L^p(x), from the fact (F1) as a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5EtaleExchange.finite_separable_of_root
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.10.3, part 3, of the handbook, from parts 1 and 2 and the fact (F1) as hypotheses: L_V is finite and separable over L_ℓ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.criterionPartThree_of
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.11 of the handbook, Theorem 9.11.3, part 3, for F_ex. The named statement CriterionPartThree from CompletionDerivation (Lemma 9.10.1, part 1), EtaleExchangeRoot (Theorem 9.10.3, parts 1 and 2) and FiniteOverClosedIsClosed ((F1)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_of_etaleExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook. ExchangeFailureFieldExists p for a prime p from CompletionDerivation, EtaleExchangeRoot, FiniteOverClosedIsClosed, SeparablePartDegree and AlgebraicPartInfiniteSecond. CriterionPartThree is not a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5CoefficientCriterion.mem_of_eval_eq_zero
       kind: theorem
       status: proved
@@ -35956,7 +35988,7 @@ status:
     - name: Singularity.T5ExchangeFailureHahn.CriterionPartThree
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series. Theorem 9.11.3, part 3, for F_ex: if F ⊆ L_V for some V ∈ F̂, then some tᵢ is not in F̂^p(x), and for each tᵢ ∉ F̂^p(x) the field F̂ is finite and separable over L_{tᵢ}. This is a definition of a proposition, not an axiom.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series. Theorem 9.11.3, part 3, for F_ex: if F ⊆ L_V for some V ∈ F̂, then some tᵢ is not in F̂^p(x), and for each tᵢ ∉ F̂^p(x) the field F̂ is finite and separable over L_{tᵢ}. This is a definition of a proposition, not an axiom. T5ExchangeFailureHahn.criterionPartThree_of proves it from the named statements CompletionDerivation (Lemma 9.10.1, part 1), EtaleExchangeRoot (Theorem 9.10.3, parts 1 and 2) and FiniteOverClosedIsClosed ((F1)).'
     - name: Singularity.T5ExchangeFailureHahn.FirstGeneratorTranscendental
       kind: statement
       status: open
