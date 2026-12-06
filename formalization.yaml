@@ -42487,7 +42487,7 @@ status:
     - name: Singularity.T5RationalKrasnerTower.IsolationCriterion
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Theorem 9.87.5 of the handbook with the conclusions of its proof (the repair R2 (b)): T ∩ F is essentially of finite type, T is flat over T ∩ F and dim (T ∩ F) = dim T. The referee calls it Iso_9_87_5. This is a definition of a proposition, not an axiom.'
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Theorem 9.87.5 of the handbook with the conclusions of its proof (the repair R2 (b)): T ∩ F is essentially of finite type, T is flat over T ∩ F and dim (T ∩ F) = dim T. The referee calls it Iso_9_87_5. This is a definition of a proposition, not an axiom. T5IsolationCriterion.isolationCriterion_of_completionFlatness proves it from the smaller named statement CompletionFlatness (the completion step of the proof).'
     - name: Singularity.T5RationalKrasnerTower.KrasnerChartStates
       kind: statement
       status: open
@@ -46292,3 +46292,39 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 7, of the handbook. QFChartChoices gives LemmaQFChoices for a valuation ring of dimension 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.CompletionFlatness
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), the completion step of the proof of Theorem 9.87.5 of the handbook. Let S → T be a local map of local rings essentially of finite type over k, with S a normal domain, T regular with residue field k, m_S T = m_T and dim S = dim T. Then T is flat over S. It uses (S4) [Mat, Theorem 8.4], (S5) [EGA4, Scholie 7.8.3] and the faithful flatness of T → T̂. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5IsolationCriterion.trdeg_residueField_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). If each element of a local k-algebra R is congruent to an element of k modulo m_R, then trdeg_k κ(R) = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.ringKrullDim_eq_trdeg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). A local domain essentially of finite type over k with residue field k has dimension trdeg_k R, by the formula D1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.trdeg_localization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). A localization of a domain N at a submonoid of non-zero-divisors has the same transcendence degree over k as N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.exists_fg_isFractionRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Step 1 of the proof of Theorem 9.87.5 of the handbook. A k-subalgebra R of a finitely generated field F with fraction field F contains a finitely generated k-algebra C with fraction field F that holds a given finite subset of R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.comap_map_of_flat
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). A flat local homomorphism S → T of local rings is faithfully flat, so I T ∩ S = I for each ideal I of S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.bijective_of_flat
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Step 4 of the proof of Theorem 9.87.5 of the handbook. If a flat local homomorphism S → T factors through a domain R whose elements are fractions of elements of S, then S → R is bijective. Faithful flatness replaces the henselization of Lemma 9.87.3 here. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.isolation_of_completionFlatness
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Steps 2 to 5 of the proof of Theorem 9.87.5 of the handbook. For a local map ψ from a normal local subring R of F with fraction field F to a regular local ring T with residue field k, whose image of finitely many elements generates m_T, CompletionFlatness gives that R is essentially of finite type, T is flat over R and dim R = dim T. Faithful flatness replaces the henselization of Lemma 9.87.3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.isolationCriterion_of_completionFlatness
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.87.5 of the handbook with the repair R2 (b) of the referee report on the note tstar. CompletionFlatness gives IsolationCriterion. The axioms are propext, Classical.choice and Quot.sound.'

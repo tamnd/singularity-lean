@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5IsolationCriterion.lean` for Target T5 (milestone S13, issue #678), Theorem 9.87.5 of the handbook (the isolation criterion) with the conclusions of the repair R2 (b) of the referee report on the note "tstar". `Singularity.T5IsolationCriterion.isolationCriterion_of_completionFlatness` proves the named statement `T5RationalKrasnerTower.IsolationCriterion` from the smaller named statement `CompletionFlatness`: a local map $S \to T$ of local rings essentially of finite type over $k$, with $S$ normal, $T$ regular with residue field $k$, $\mathfrak{m}_S T = \mathfrak{m}_T$ and $\dim S = \dim T$, is flat. This is the completion step of the proof, with (S4) and (S5). The rest of the proof is in Lean: the finitely generated ring $C_1$ (`exists_fg_isFractionRing`), its finite normalization, the dimension count by the formula D1 (`ringKrullDim_eq_trdeg`) and the step $S_1 = T \cap F$, where faithful flatness replaces the henselization of Lemma 9.87.3 (`bijective_of_flat`, `isolation_of_completionFlatness`). `Singularity.Algebra.finite_integralClosure` now allows $k$ and $A$ in different universes. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
 ## 0.10.37 - 2026-12-07
 
 This release adds five modules. For Target T5 on Lemma 9.100.5 (Lemma QF) of the handbook, T5QFChartCore unifies `QFChartInput` and `ChartData` through `QFChartCore`, and T5QFChartSplit splits `QFChartCore` into one named statement per choice and proves `HenselizationIn` in rank one. For Target T7, T7KummerChart proves the algebraic core of the Kummer charts of Sections 11.56 and 11.58. It also proves the Taylor isometry of note 44 and states its change of base for target G6, proves Theorem 7.1 of note 45 from one cited standard fact for target G8, and proves the linear algebra of p-closed derivations for target G5.
