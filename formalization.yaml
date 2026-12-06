@@ -45671,6 +45671,156 @@ status:
       target: G9.5
       status: open
       note: 'Target G9.5(a)'', issue #1349. The order p reduction core for Z/p in valuative local form, in transcendence degree n over a perfect field of characteristic p: each sigma-stable affine model with a regular center at a sigma-stable valuation is contained in a sigma-stable affine model with a regular center at which sigma is in state (E1) or (T). This is a definition of a proposition, not an axiom. It is a conjecture for each n >= 2.'
+    - name: Singularity.General.G9Descent.pElements
+      kind: definition
+      target: G9.4
+      status: proved
+      note: 'G9-1, issue #1351. Definition: the set of the elements of p-power order of a group. For a stabilizer this is the set P_x of note 41, Section 1.1.'
+    - name: Singularity.General.G9Descent.sylow_mul_eq_top_of_index_pow
+      kind: theorem
+      target: G9.4
+      status: proved
+      note: 'G9-1, issue #1351. The Sylow normal form: if H has index p^a in a finite group G and P is a p-Sylow subgroup, then P H = G (note 41, Lemma 1.1; handbook Lemma 9.1.2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.coe_sylow_eq_pElements
+      kind: theorem
+      target: G9.4
+      status: proved
+      note: 'G9-1, issue #1351. A normal p-Sylow subgroup is the set of the p-elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.pElements_isSubgroup_iff_normal_sylow
+      kind: theorem
+      target: G9.4
+      status: proved
+      note: 'G9-1, issue #1351. The p-elements of a finite group form a subgroup if and only if there is a normal p-Sylow subgroup. This is the condition (NpS) of note 41 (handbook Definition 9.1.1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.exists_complement_of_normal_sylow
+      kind: theorem
+      target: G9.4
+      status: proved
+      note: 'G9-1, issue #1351. A normal p-Sylow subgroup P of a finite group G has a complement H of order [G : P], prime to p, so G = P semidirect H (note 41, Lemma 1.3; handbook Lemma 9.1.4, existence part, from the Schur-Zassenhaus theorem of Mathlib). The conjugacy of complements is not stated, because Mathlib does not have it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.complementMulEquivQuotient
+      kind: definition
+      target: G9.4
+      status: proved
+      note: 'G9-1, issue #1351. Definition: the isomorphism G / P = H for a complement H of a normal subgroup P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.exists_normal_sylow_of_le
+      kind: theorem
+      target: G9.4
+      status: proved
+      note: 'G9-1, issue #1351. If G has a normal p-Sylow subgroup P, then each subgroup U has a normal p-Sylow subgroup, and its p-elements are the elements of U and P (note 41, Lemma 1.4, group part; handbook Lemma 9.1.5). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.eq_bot_or_top_of_mul_mem
+      kind: theorem
+      target: G9.6
+      status: proved
+      note: 'G9-2, issue #1352. Let F be a field with F_p[zeta] = F. An additive subgroup N of F with zeta N in N is 0 or F (note 41, proof of Proposition 1.12). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.adjoin_eq_top_of_generator
+      kind: theorem
+      target: G9.6
+      status: proved
+      note: 'G9-2, issue #1352. A generator zeta of the units of a finite field F has F_p[zeta] = F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.mulLeftAddEquiv
+      kind: definition
+      target: G9.6
+      status: proved
+      note: 'G9-2, issue #1352. Definition: multiplication by a nonzero element, as an automorphism of the additive group of a field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.fibre_eq_bot_or_top
+      kind: theorem
+      target: G9.6
+      status: proved
+      note: 'G9-2, issue #1352. The algebraic step of note 41, Proposition 1.12 (handbook Proposition 9.1.17): an additive subgroup N of F_(p^2) with zeta N = N, for a generator zeta of the units, is 0 or F_(p^2). The geometric step (the fibre at the origin is zeta-stable) needs stacks and is not in Lean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.zmodSqLinearEquiv
+      kind: definition
+      target: G9.6
+      status: proved
+      note: 'G9-2, issue #1352. Definition: an F_p-linear isomorphism (Z/p)^2 = F_(p^2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.eq_bot_or_top_of_forall_map_eq
+      kind: theorem
+      target: G9.6
+      status: proved
+      note: 'G9-2, issue #1352. An additive subgroup of (Z/p)^2 that each automorphism maps to itself is 0 or (Z/p)^2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.IsIsoInvariantRule
+      kind: definition
+      target: G9.6
+      status: proved
+      note: 'G9-2, issue #1352. Definition: a rule that picks an additive subgroup of each additive commutative group is compatible with isomorphisms.'
+    - name: Singularity.General.G9Descent.rule_eq_bot_or_top
+      kind: theorem
+      target: G9.6
+      status: proved
+      note: 'G9-2, issue #1352. A rule compatible with isomorphisms picks 0 or all of (Z/p)^2 (the group form of note 41, Proposition 1.12). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.card_rule_ne
+      kind: theorem
+      target: G9.6
+      status: proved
+      note: 'G9-2, issue #1352. A rule compatible with isomorphisms never picks a subgroup of order p of (Z/p)^2. So there is no canonical normal subgroup of order p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.det2
+      kind: definition
+      target: G9.5
+      status: proved
+      note: 'G9-3, issue #1353. Definition: the determinant a1 b2 - a2 b1 of two vectors of Z^2.'
+    - name: Singularity.General.G9Descent.IsQuadrantFan
+      kind: structure
+      target: G9.5
+      status: proved
+      note: 'G9-3, issue #1353. Definition: the rays w 0, ..., w m are a smooth subdivision of the quadrant, with w 0 = e1, w m = e2, the rays in the quadrant and det (w i) (w (i + 1)) = 1.'
+    - name: Singularity.General.G9Descent.fanExt
+      kind: definition
+      target: G9.5
+      status: proved
+      note: 'G9-3, issue #1353. Definition: the rays after completion by (-1, -1), the fan of a smooth complete toric surface.'
+    - name: Singularity.General.G9Descent.fanC
+      kind: definition
+      target: G9.5
+      status: proved
+      note: 'G9-3, issue #1353. Definition: the integer c_i = det (w (i - 1)) (w (i + 1)) of note 41, proof of Theorem 2.6, with w (-1) = w (m + 1) = (-1, -1).'
+    - name: Singularity.General.G9Descent.omegaForm
+      kind: definition
+      target: G9.5
+      status: proved
+      note: 'G9-3, issue #1353. Definition: the linear form omega(w) = w2 l1 - w1 l2 with values in a field. A ray w is special if omega(w) = 0.'
+    - name: Singularity.General.G9Descent.IsQuadrantFan.fanExt_add_fanExt
+      kind: theorem
+      target: G9.5
+      status: proved
+      note: 'G9-3, issue #1353. The relation w (i - 1) + w (i + 1) = c_i w i after the completion by (-1, -1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.IsQuadrantFan.exists_removable
+      kind: theorem
+      target: G9.5
+      status: proved
+      note: 'G9-3, issue #1353. For m >= 2 some interior ray is the sum of its two neighbours. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.IsQuadrantFan.remove
+      kind: theorem
+      target: G9.5
+      status: proved
+      note: 'G9-3, issue #1353. The removal of such a ray gives a smooth subdivision with one ray less. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.IsQuadrantFan.sum_fanC
+      kind: theorem
+      target: G9.5
+      status: proved
+      note: 'G9-3, issue #1353. The sum of the c_i for 0 <= i <= m is 3 m - 5 (note 41, proof of Theorem 2.6). The proof is a combinatorial induction, with no toric geometry. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.IsQuadrantFan.special_iff_odd
+      kind: theorem
+      target: G9.5
+      status: proved
+      note: 'G9-3, issue #1353. If each cone has a special ray and l1, l2 are nonzero, then the special rays are the rays of odd index. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.IsQuadrantFan.five_sub_mul_ge_two
+      kind: theorem
+      target: G9.5
+      status: proved
+      note: 'G9-3, issue #1353. If each cone has a special ray and l1 is not l2, then m = 2 k and (5 - p) (k - 1) >= 2 in characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.IsQuadrantFan.exists_cone_without_special
+      kind: theorem
+      target: G9.5
+      status: proved
+      note: 'G9-3, issue #1353. Theorem 2.6 (ii) of note 41 on fans (handbook Theorem 9.2.9, part 2): for p >= 5 and l1, l2 nonzero with l1 not l2, each smooth subdivision of the quadrant has a cone without a special ray. With Lemma 2.5 of note 41 (handbook Lemma 9.2.8, not in Lean) this gives handbook Theorem 9.2.13, which refutes the old G9.5(a) for surfaces. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G9Descent.exists_fan_of_eq
+      kind: theorem
+      target: G9.5
+      status: proved
+      note: 'G9-3, issue #1353. Theorem 2.6 (i) of note 41 on fans (handbook Theorem 9.2.9, part 1): for l1 = l2 the fan e1, (1, 1), e2 has a special ray in each cone. The axioms are propext and Quot.sound.'
+    - name: Singularity.General.G9Descent.exists_fan_of_three
+      kind: theorem
+      target: G9.5
+      status: proved
+      note: 'G9-3, issue #1353. Theorem 2.6 (iii) of note 41 on fans (handbook Theorem 9.2.9, part 3): in characteristic 3 with l2 = 2 l1 the fan e1, (2, 1), (1, 1), (1, 2), e2 has a special ray in each cone. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.General.G9
       kind: statement
       target: G9
