@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.General.G4LayerI.Kernels
+import Singularity.General.G4LayerI.Parts
 
 /-!
 # G4. Layer I
@@ -17,4 +18,5 @@ This is the root file of the folder `Singularity/General/G4LayerI`, the Lean wor
 ## Files
 
 * `Kernels.lean`: the kernels K2 and K3 in every dimension, and their relation to G4 and to the assembly.
+* `Parts.lean`: the cells `(r, s)` with `2 ≤ s` and their parts (the complete part, `Z(r, s)` and `N(r, s)`), the trichotomy, and K3 as local uniformization on the open parts.
 -/
