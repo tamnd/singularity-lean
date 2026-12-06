@@ -240,7 +240,7 @@ theorem finiteOverClosedIsClosed_holds : FiniteOverClosedIsClosed.{u} := by
 
 /-- **Theorem 9.71.9, part 2, for the Lean form of Setting 9.71.6, with the elements `rₙ` of Step 8 of the proof of Theorem 9.71.8.** Put `U = k(x, t₂)` and `N(U) = h(U)`. For each `n ≥ 2` there is `r ∈ F^h` that is algebraic over `U` with `[N(U)(r) : N(U)] = Qₙ/q₁`. The handbook takes the root `r = rₙ` of `Rₙ(X) - t₂` near `sₙ` of Step 8. Krasner's lemma with the approximation `sₙ ∈ F^h` gives `rₙ ∈ F^h` (Step 8), and Theorem 9.71.9, part 2, gives the degree, by the bound on the roots of `Dₙ` (Theorem 9.71.9, part 1) and Kaplansky's lemma.
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean. -/
+This is a definition of a proposition, not an axiom. `secondLevelTowerDegree_holds` in `Singularity.Valuation.T5SecondLevelDegree` proves it. -/
 def SecondLevelTowerDegree (p : ℕ) : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)]
     (S : FexSetting p k) (n : ℕ), 2 ≤ n →
@@ -314,7 +314,7 @@ theorem algebraicPartInfiniteSecond_of {p : ℕ} (hT : SecondLevelTowerDegree.{u
 
 /-- **Theorem 9.16.2, part 1, for the Lean form of Setting 9.71.6: `A(U)` is separable over `N(U)`.** Put `U = k(x, t₂)` and `N(U) = h(U)`. Each `z ∈ F^h` that is algebraic over `U` is separable over `N(U)`.
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean. -/
+This is a definition of a proposition, not an axiom. `algebraicPartSeparable_holds` in `Singularity.Valuation.T5AlgebraicPart` proves it. -/
 def AlgebraicPartSeparable (p : ℕ) : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)]
     (S : FexSetting p k) (z : S.Om),
@@ -324,7 +324,7 @@ def AlgebraicPartSeparable (p : ℕ) : Prop :=
 
 /-- **Theorem 9.16.2, part 3, first claim, for the Lean form of Setting 9.71.6: `A(U)` and `L` are linearly disjoint over `N(U)`.** Put `U = k(x, t₂)`, `N(U) = h(U)` and `L = L_{t₂}`. A family of elements of `A(U)` that is linearly independent over `N(U)` is linearly independent over `L` in `𝕄`. The handbook proves it from Fact A of Section 9.16 (`N(U)` is separably closed in its completion `L`, by Krasner's lemma) and Lemma 9.16.1, part 2 ([Lan02]).
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean. -/
+This is a definition of a proposition, not an axiom. `algebraicPartLinearDisjoint_holds` in `Singularity.Valuation.T5AlgebraicPart` proves it. -/
 def AlgebraicPartLinearDisjoint (p : ℕ) : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)]
     (S : FexSetting p k) {ι : Type u} (f : ι → S.Om),

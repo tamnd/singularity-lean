@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Prove the three remaining leaves of the existence of `F_ex` besides `CriterionPartThree`, for Target T5 (milestone S13, issue #678), Volume 9, Sections 9.16 and 9.71 of the handbook. `Singularity/Valuation/SeparablyClosedDisjoint.lean` proves Lemma 9.16.1, part 2 ([Lan02]) as `Singularity.SeparablyClosedDisjoint.linearIndependent_of_separablyClosed`. In `Singularity/Valuation/T5AlgebraicPart.lean`, `Singularity.T5ExchangeFailureHahn.algebraicPartSeparable_holds` proves the named statement `AlgebraicPartSeparable` (Theorem 9.16.2, part 1), and `algebraicPartLinearDisjoint_holds` proves `AlgebraicPartLinearDisjoint` (Theorem 9.16.2, part 3, first claim) with Fact A of Section 9.16. In `Singularity/Valuation/T5SecondLevelDegree.lean`, `secondLevelTowerDegree_holds` proves `SecondLevelTowerDegree` (Theorem 9.71.9, part 2) with the elements `rₙ = sₙ + vₙ` of Step 8 of the proof of Theorem 9.71.8, Theorem 9.71.9, part 1 (`FexSetting.lt_orderTop_of_stepEightD_eq_zero`), Krasner's lemma and Kaplansky's lemma (`orderTop_eval_eq_of_kaplansky`). `exchangeFailureFieldExists_of_criterionPartThree` proves `ExchangeFailureFieldExists` from `CriterionPartThree` (Theorem 9.11.3, part 3) only. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
 ## 0.10.26 - 2026-12-06
 
 This release adds modules for Targets T7 and T5. For Target T7 (case D) it adds T7MonomialVariables, the toric chart and the criterion of no ties of handbook Section 11.49, and T7RigidShape, the components of a value, the class of row zero and the contraction of supports of Section 11.47. For Target T5 it adds the etale exchange of Sections 9.10 and 9.11 and the levels, special states and residues of the exchange failure field (Sections 9.71, 9.87, 9.90 and 9.92).

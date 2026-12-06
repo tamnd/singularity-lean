@@ -40215,8 +40215,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. (F1) of Section 6.1 [Kuh-book]: the named statement FiniteOverClosedIsClosed holds. If L is closed and y is algebraic over L, then L(y) is closed. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5ExchangeFailureHahn.SecondLevelTowerDegree
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 2, with the elements r_n of Step 8 of the proof of Theorem 9.71.8: for each n ≥ 2 there is r in F^h, algebraic over U = k(x, t₂), with [N(U)(r) : N(U)] = Q_n/q_1. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 2, with the elements r_n of Step 8 of the proof of Theorem 9.71.8: for each n ≥ 2 there is r in F^h, algebraic over U = k(x, t₂), with [N(U)(r) : N(U)] = Q_n/q_1. This is a definition of a proposition, not an axiom. It is proved by T5ExchangeFailureHahn.secondLevelTowerDegree_holds.'
     - name: Singularity.T5ExchangeFailureHahn.FexSetting.lt_Qn_div
       kind: theorem
       status: proved
@@ -40231,12 +40231,12 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 3: the named statement AlgebraicPartInfiniteSecond from SecondLevelTowerDegree (Theorem 9.71.9, part 2). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5ExchangeFailureHahn.AlgebraicPartSeparable
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. Theorem 9.16.2, part 1, for F_ex with U = k(x, t₂): each element of F^h that is algebraic over U is separable over N(U) = h(U). This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. Theorem 9.16.2, part 1, for F_ex with U = k(x, t₂): each element of F^h that is algebraic over U is separable over N(U) = h(U). This is a definition of a proposition, not an axiom. It is proved by T5ExchangeFailureHahn.algebraicPartSeparable_holds.'
     - name: Singularity.T5ExchangeFailureHahn.AlgebraicPartLinearDisjoint
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. Theorem 9.16.2, part 3, first claim, for F_ex with U = k(x, t₂) and L = L_{t₂}: A(U) and L are linearly disjoint over N(U). The handbook proves it from Fact A of Section 9.16 and Lemma 9.16.1, part 2 [Lan02]. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the leaves of condition (C) for the field F_ex in a field of Hahn series. Theorem 9.16.2, part 3, first claim, for F_ex with U = k(x, t₂) and L = L_{t₂}: A(U) and L are linearly disjoint over N(U). The handbook proves it from Fact A of Section 9.16 and Lemma 9.16.1, part 2 [Lan02]. This is a definition of a proposition, not an axiom. It is proved by T5ExchangeFailureHahn.algebraicPartLinearDisjoint_holds.'
     - name: Singularity.T5ExchangeFailureHahn.separablePartDegree_of
       kind: theorem
       status: proved
@@ -40869,3 +40869,91 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 6, of the handbook: the doubled Pell arc has the bound sqrt 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SeparablyClosedDisjoint.mem_bot_of_mem_adjoin_simple
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.16 of the handbook, a general fact of field theory. K is algebraically closed in K(t): if t is transcendental over K and c in K(t) is algebraic over K, then c is in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SeparablyClosedDisjoint.isSeparable_of_isSeparable_adjoin_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.16 of the handbook, a general fact of field theory. A step of the proof of Theorem 9.16.2, part 1: if t is transcendental over K and z is algebraic over K and separable over K(t), then z is separable over K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SeparablyClosedDisjoint.linearIndependent_of_separablyClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.16 of the handbook, a general fact of field theory. Lemma 9.16.1, part 2 [Lan02]: if K is separably closed in E, then a family of elements separable over K that is linearly independent over K is linearly independent over E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.transcendental_u₁_baseIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.16 of the handbook, the algebraic part A(U) for the field F_ex in a field of Hahn series. t₁ is transcendental over U = k(x, t₂), by the exchange in the transcendence basis (x, t₁, t₂). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.isSeparable_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.16 of the handbook, the algebraic part A(U) for the field F_ex in a field of Hahn series. Theorem 9.16.2, part 1, for one setting: each element of F^h that is algebraic over U = k(x, t₂) is separable over N(U). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.algebraicPartSeparable_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.16 of the handbook, the algebraic part A(U) for the field F_ex in a field of Hahn series. Theorem 9.16.2, part 1: the named statement AlgebraicPartSeparable holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.henselization_le_OmClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.16 of the handbook, the algebraic part A(U) for the field F_ex in a field of Hahn series. N(U) lies in L = L_{t₂}, because the closure of U in Ω is henselian. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.mem_of_isSeparable_of_mem_Lu
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.16 of the handbook, the algebraic part A(U) for the field F_ex in a field of Hahn series. Fact A of Section 9.16 for N(U): N(U) is separably closed in L = L_{t₂}, by Krasner''s lemma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.algebraicPartLinearDisjoint_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.16 of the handbook, the algebraic part A(U) for the field F_ex in a field of Hahn series. Theorem 9.16.2, part 3, first claim: the named statement AlgebraicPartLinearDisjoint holds, from part 1, Fact A and Lemma 9.16.1, part 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.separablePartDegree_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.16 of the handbook, the algebraic part A(U) for the field F_ex in a field of Hahn series. Theorem 9.16.2, part 3: the named statement SeparablePartDegree holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.orderTop_eval_eq_of_kaplansky
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of A(U) over N(U) for the field F_ex in a field of Hahn series. The valued conjugation (Kaplansky''s lemma [Kap42], as in the proof of Lemma 9.5.45): if nu(y - γ) < nu(y - z) for each γ algebraic over K, and T(y) = T(z) = t for a polynomial T over K, then nu(P(z)) = nu(P(y)) for each polynomial P over K(t). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.sumTP
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of A(U) over N(U) for the field F_ex in a field of Hahn series. The polynomial sum_{j < n} a_j T_{n,n-1-j}(X) - t over a ring, for the polynomial R_n(X) - t₂ of Step 8 of the proof of Theorem 9.71.8.'
+    - name: Singularity.T5ExchangeFailureHahn.monic_sumTP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of A(U) over N(U) for the field F_ex in a field of Hahn series. Over a domain, with each q_i ≥ 2 and a_0 = 1, the polynomial sum_{j < n} a_j T_{n,n-1-j}(X) - t is monic of degree q_n q_{n-1} ... q_2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.stepEightD
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of A(U) over N(U) for the field F_ex in a field of Hahn series. The additive map D_n(w) = sum_{j < n} m_j B_{n,n-1-j}(w) of Step 8 of the proof of Theorem 9.71.8. This local name is not the object D_n of Sections 9.85 to 9.87.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.exists_stepEight_v
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of A(U) over N(U) for the field F_ex in a field of Hahn series. Step 8 of the proof of Theorem 9.71.8: there is v_n with D_n(v_n) = t₂ - a_n and nu(v_n) = θ_n + σ_{n+1}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.stepEightD_ne_zero_of_kap_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of A(U) over N(U) for the field F_ex in a field of Hahn series. Step 8 of the proof of Theorem 9.71.8: if nu(w) > κ_n, then D_n(w) ≠ 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.lt_orderTop_of_stepEightD_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of A(U) over N(U) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 1: each root w of D_n has nu(w) > μ_n = 1/Q_n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.monic_GU
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of A(U) over N(U) for the field F_ex in a field of Hahn series. The polynomial R_n(X) - t₂ over U = k(x, t₂) is monic of degree Q_n/q_1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.separable_GU
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of A(U) over N(U) for the field F_ex in a field of Hahn series. The polynomial R_n(X) - t₂ over U = k(x, t₂) is separable: its derivative is a nonzero constant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.secondLevelTowerDegree_of
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of A(U) over N(U) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 2, for one setting, with the element r_n = s_n + v_n of Step 8 of the proof of Theorem 9.71.8: for n ≥ 2, r_n is in F^h, r_n is algebraic over U and [N(U)(r_n) : N(U)] = Q_n/q_1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.secondLevelTowerDegree_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of A(U) over N(U) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 2: the named statement SecondLevelTowerDegree holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_of_criterionPartThree
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of A(U) over N(U) for the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p from the named statement CriterionPartThree (Theorem 9.11.3, part 3) only. The axioms are propext, Classical.choice and Quot.sound.'
