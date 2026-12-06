@@ -274,7 +274,7 @@ theorem IsSplit.exists_lt_val_sub_pow (hs : IsSplit k p v z₁ z₂ D₁ D₂ r�
   by_cases hσ : ∃ h : N, h ^ p = σ
   · obtain ⟨h, rfl⟩ := hσ
     exact ⟨h, by rw [sub_self, AddValuation.map_zero]; exact lt_of_lt_of_le h₁ le_top⟩
-  · push_neg at hσ
+  · push Not at hσ
     obtain ⟨_, ⟨h, rfl⟩, hlt⟩ := (lt_isLUB_iff (hs.isDist σ hσ)).mp (lt_min h₁ h₂)
     exact ⟨h, hlt⟩
 
@@ -308,7 +308,7 @@ theorem IsSplit.val_le_add_left (hs : IsSplit k p v z₁ z₂ D₁ D₂ r₁ r�
   · obtain ⟨h, rfl⟩ := hg
     rw [apply_pow_eq_zero, AddValuation.map_zero, WithTop.top_add]
     exact le_top
-  · push_neg at hg
+  · push Not at hg
     exact ((hs.isDist g hg).val_le hp).trans (min_le_left _ _)
 
 /-- **Exercise 3 of Section 11.41, second claim** (Volume 9 of the handbook), for `D₂`. -/
@@ -346,11 +346,10 @@ theorem coord_D_eq {B : Finset N} (hB : IsPBasis k p B) (b₀ : B) (D : Derivati
     change (T7PairCriterion.dBasis hB).coord b₀ (KaehlerDifferential.D k N b) = D b
     rw [← T7PairCriterion.dBasis_apply hB ⟨b, hb⟩, Module.Basis.coord_apply,
       Module.Basis.repr_self, Finsupp.single_apply]
-    by_cases hb₀ : b = (b₀ : N)
-    · have : (⟨b, hb⟩ : B) = b₀ := Subtype.ext hb₀
-      rw [if_pos this, ← this, h₀]
-    · have : (⟨b, hb⟩ : B) ≠ b₀ := fun h => hb₀ (congrArg Subtype.val h)
-      rw [if_neg this, h₁ b hb hb₀]
+    split_ifs with h
+    · have hb₀ : b = (b₀ : N) := congrArg Subtype.val h
+      rw [hb₀, h₀]
+    · rw [h₁ b hb fun e => h (Subtype.ext e)]
   rw [← h]
   rfl
 
@@ -405,12 +404,14 @@ theorem IsSplit.mulRight (hs : IsSplit k p v z₁ z₂ D₁ D₂ r₁ r₂) {c :
       rcases hy with h | h
       · rw [h]
         exact IntermediateField.subset_adjoin _ _ (by simp)
-      · have hmem : (c⁻¹) ^ p * (c ^ p * z₂) ∈ IntermediateField.adjoin (pSubring (K := N) k p)
+      · rw [h]
+        have hmem : (c⁻¹) ^ p * (c ^ p * z₂) ∈ IntermediateField.adjoin (pSubring (K := N) k p)
             (({z₁, c ^ p * z₂} : Finset N) : Set N) :=
-          mul_mem (IntermediateField.algebraMap_mem _ ⟨c⁻¹ ^ p, pow_mem_pSubring _⟩)
+          mul_mem (IntermediateField.algebraMap_mem _
+            (⟨c⁻¹ ^ p, pow_mem_pSubring _⟩ : pSubring (K := N) k p))
             (IntermediateField.subset_adjoin _ _ (by simp))
-        rwa [← mul_assoc, ← mul_pow, inv_mul_cancel₀ hc, one_pow, one_mul, ← h] at hmem
-    · haveI : NeZero p := ⟨hp.out.ne_zero⟩
+        rwa [← mul_assoc, ← mul_pow, inv_mul_cancel₀ hc, one_pow, one_mul] at hmem
+    · have : NeZero p := ⟨hp.out.ne_zero⟩
       rw [finrank_kaehler_eq_card hs.isPBasis, Finset.card_pair hs.ne, Finset.card_pair hne]
   apply_left_left := hs.apply_left_left
   apply_left_right := by rw [apply_pow_mul, hs.apply_left_right, mul_zero]
@@ -467,8 +468,15 @@ theorem isWellSplit_comm :
     IsWellSplit k p v z₁ z₂ D₁ D₂ r₁ r₂ ↔ IsWellSplit k p v z₂ z₁ D₂ D₁ r₂ r₁ :=
   ⟨IsWellSplit.swap, IsWellSplit.swap⟩
 
-variable [hp : Fact p.Prime] [CharP N p] [CharP k p] [PerfectRing k p]
+variable [hp : Fact p.Prime] [CharP N p]
 
+/-- **Proposition 11.43.7, part 1** (Volume 9 of the handbook). If `N` is split by `(z₁, z₂)` with `(r₁, r₂)`, then `v z₂ ≤ r₂`. The handbook uses `π`; here `d_N(z₂) = r₂` and `v z₂ ≤ d_N(z₂)` suffice. -/
+theorem IsWellSplit.val_le_right (hs : IsWellSplit k p v z₁ z₂ D₁ D₂ r₁ r₂) : v z₂ ≤ r₂ :=
+  hs.toIsSplit.isDist_right.val_le hp.out.ne_zero
+
+variable [CharP k p] [PerfectRing k p]
+
+omit [CharP N p] in
 /-- The choice of `g` in the proof of Theorem 11.41.6, part 1. For `A ≠ 0` there is `g ≠ 0` such that `g ^ p A` has the value `0` and the residue `1`. It uses the value group `ℤ[1/p]`, the residue field `k` and the perfect field `k`. -/
 theorem IsWellSplit.exists_val_mul_sub_one_pos (hs : IsWellSplit k p v z₁ z₂ D₁ D₂ r₁ r₂) {A : N}
     (hA : A ≠ 0) : ∃ g : N, g ≠ 0 ∧ 0 < v (g ^ p * A - 1) := by
@@ -574,25 +582,26 @@ theorem IsWellSplit.normalForm_tie (hs : IsWellSplit k p v z₁ z₂ D₁ D₂ r
     rintro rfl
     rw [map_zero, sub_zero, hu0] at hκ
     exact lt_irrefl _ hκ
-  obtain ⟨h, hh⟩ := hs.toIsSplit.exists_lt_val_sub_pow
-    (σ := g ^ p * s - z₁ - algebraMap k N κ * q) (c := (r₁ : WithTop ℝ)) ?_ ?_
-  · have e₁ : D₁ (g ^ p * s - h ^ p) = g ^ p * D₁ s := by
-      rw [map_sub, apply_pow_mul, apply_pow_eq_zero, sub_zero]
-    have e₂ : D₂ (g ^ p * s - h ^ p) = g ^ p * D₂ s := by
-      rw [map_sub, apply_pow_mul, apply_pow_eq_zero, sub_zero]
-    have e : g ^ p * s - h ^ p - z₁ - algebraMap k N κ * q =
-        g ^ p * s - z₁ - algebraMap k N κ * q - h ^ p := by ring
-    refine ⟨g, h, κ, hg0, hκ0, by rwa [e], by rw [e₁, hg1], by rw [e₂, hgB], ?_⟩
-    refine hs.toIsSplit.isDist_of_val_eq_zero (by rw [e₁, hg1]) ?_
-    rw [e₂, hgB, ← WithTop.coe_add, sub_add_cancel]
-  · rw [map_sub, map_sub, apply_pow_mul, apply_algebraMap_mul, hq₁, mul_zero, sub_zero,
+  have hc₁ : (r₁ : WithTop ℝ) < v (D₁ (g ^ p * s - z₁ - algebraMap k N κ * q)) + r₁ := by
+    rw [D₁.map_sub, D₁.map_sub, apply_pow_mul, apply_algebraMap_mul, hq₁, mul_zero, sub_zero,
       hs.apply_left_left]
     exact coe_lt_add_coe hg r₁
-  · have e : D₂ (g ^ p * s - z₁ - algebraMap k N κ * q) = (u - algebraMap k N κ) * D₂ q := by
-      rw [map_sub, map_sub, apply_pow_mul, apply_algebraMap_mul, hs.apply_right_left, sub_zero,
+  have hc₂ : (r₁ : WithTop ℝ) < v (D₂ (g ^ p * s - z₁ - algebraMap k N κ * q)) + r₂ := by
+    have e : D₂ (g ^ p * s - z₁ - algebraMap k N κ * q) = (u - algebraMap k N κ) * D₂ q := by
+      rw [D₂.map_sub, D₂.map_sub, apply_pow_mul, apply_algebraMap_mul, hs.apply_right_left, sub_zero,
         sub_mul, hu, div_mul_cancel₀ _ hDq]
     rw [e, v.map_mul, hq₂, add_assoc, ← WithTop.coe_add, sub_add_cancel]
     exact coe_lt_add_coe hκ r₁
+  obtain ⟨h, hh⟩ := hs.toIsSplit.exists_lt_val_sub_pow hc₁ hc₂
+  have e₁ : D₁ (g ^ p * s - h ^ p) = g ^ p * D₁ s := by
+    rw [map_sub, apply_pow_mul, apply_pow_eq_zero, sub_zero]
+  have e₂ : D₂ (g ^ p * s - h ^ p) = g ^ p * D₂ s := by
+    rw [map_sub, apply_pow_mul, apply_pow_eq_zero, sub_zero]
+  have e : g ^ p * s - h ^ p - z₁ - algebraMap k N κ * q =
+      g ^ p * s - z₁ - algebraMap k N κ * q - h ^ p := by ring
+  refine ⟨g, h, κ, hg0, hκ0, by rwa [e], by rw [e₁, hg1], by rw [e₂, hgB], ?_⟩
+  refine hs.toIsSplit.isDist_of_val_eq_zero (by rw [e₁, hg1]) ?_
+  rw [e₂, hgB, ← WithTop.coe_add, sub_add_cancel]
 
 /-- **Lemma 11.43.1, part 3** (Volume 9 of the handbook). The normal form with a tie for the order `(z₂, z₁)`. If `q` is a corrector for `(D₂, D₁)` with `(r₂, r₁)`, then there are `g ≠ 0`, `h` and `κ ≠ 0` with `s' = g ^ p s - h ^ p = z₂ + κ q + b''` and `v b'' > r₂`. -/
 theorem IsWellSplit.normalForm_tie_swap (hs : IsWellSplit k p v z₁ z₂ D₁ D₂ r₁ r₂) {s q : N}
@@ -648,10 +657,6 @@ theorem IsWellSplit.distSet_eq (hs : IsWellSplit k p v z₁ z₂ D₁ D₂ r₁ 
       rw [val_pow_coe v hve, ← WithTop.coe_add]
       congr 1
       rw [mul_comm, div_mul_cancel₀ _ hp', sub_add_cancel]
-
-/-- **Proposition 11.43.7, part 1** (Volume 9 of the handbook). If `N` is split by `(z₁, z₂)` with `(r₁, r₂)`, then `v z₂ ≤ r₂`. The handbook uses `π`; here `d_N(z₂) = r₂` and `v z₂ ≤ d_N(z₂)` suffice. -/
-theorem IsWellSplit.val_le_right (hs : IsWellSplit k p v z₁ z₂ D₁ D₂ r₁ r₂) : v z₂ ≤ r₂ :=
-  hs.toIsSplit.isDist_right.val_le hp.out.ne_zero
 
 end WellSplit
 
@@ -717,7 +722,44 @@ theorem val_root_of_le_of_lt {K : Type*} [Field K] (w : AddValuation K (WithTop 
     (hθ : θ ^ p = z + b) : w θ = ((β / p : ℝ) : WithTop ℝ) :=
   val_root_eq hp w (by rw [hθ]; exact val_add_of_le_of_lt w hz hβ hb)
 
-variable [hp : Fact p.Prime] [CharP N p] [CharP k p] [PerfectRing k p]
+/-- **Theorem 11.43.3, part 1, the balance of `N'`** (Volume 9 of the handbook). In part 1 the second element `z_b` and the number `r` do not change. So if `N' ⊇ N` is well split by `(θ', z_b)` with `(0, r)`, as Theorem 11.41.6 says, and the valuation `w` of `N'` extends `v`, then `N'` is balanced by `(θ', z_b)` with `(0, r)`. The split of `N'` rests on Section 6.19, so it is a hypothesis here. -/
+theorem IsBalanced.of_isWellSplit_first (hb : IsBalanced k p v z₀ zb D₀ Db r) {N' : Type*}
+    [Field N'] [DecidableEq N'] [Algebra N N'] [Algebra k N'] (w : AddValuation N' (WithTop ℝ))
+    (hw : ∀ a : N, w (algebraMap N N' a) = v a) {θ' : N'} {D₀' Db' : Derivation k N' N'}
+    (hs' : IsWellSplit k p w θ' (algebraMap N N' zb) D₀' Db' 0 r) :
+    IsBalanced k p w θ' (algebraMap N N' zb) D₀' Db' r :=
+  { hs' with
+    mem_zInvP := hb.mem_zInvP
+    nonneg := hb.nonneg
+    val_eq := by rw [hw, hb.val_eq] }
+
+variable [hp : Fact p.Prime]
+
+/-- **Theorem 11.43.3, part 2, the new root** (Volume 9 of the handbook). Let `N` be balanced with `(0, r)`, let `v s' = r / 2` as in `IsBalanced.normalForm_second`, and let `θ'` be a `p`-th root of `s'` in an extension `E` with a valuation `w` that extends `v`. Then `w θ' = (r / p) / 2`, `r / p ∈ ℤ[1/p]` and `r / p ≥ 0`. So the new pair `(z₀, θ')` with `(0, r / p)` has the balance condition. -/
+theorem IsBalanced.val_root_second (hb : IsBalanced k p v z₀ zb D₀ Db r) {E : Type*} [Field E]
+    [Algebra N E] (w : AddValuation E (WithTop ℝ)) (hw : ∀ a : N, w (algebraMap N E a) = v a)
+    {s' : N} (hs' : v s' = ((r / 2 : ℝ) : WithTop ℝ)) {θ : E} (hθ : θ ^ p = algebraMap N E s') :
+    w θ = ((r / p / 2 : ℝ) : WithTop ℝ) ∧ r / p ∈ zInvP p ∧ 0 ≤ r / p := by
+  refine ⟨?_, div_mem_zInvP hp.out.ne_zero hb.mem_zInvP, div_nonneg hb.nonneg (Nat.cast_nonneg p)⟩
+  rw [val_root_eq hp.out.ne_zero w (by rw [hθ, hw, hs'])]
+  congr 1
+  ring
+
+/-- **Theorem 11.43.3, part 2, the balance of `N'`** (Volume 9 of the handbook). If `N' ⊇ N` is well split by `(z₀, θ')` with `(0, r / p)`, as Theorem 11.41.6 and Lemma 11.43.1 say, the valuation `w` of `N'` extends `v`, and `θ' ^ p = s'` with `v s' = r / 2`, then `N'` is balanced by `(z₀, θ')` with `(0, r / p)`. The split of `N'` rests on Section 6.19, so it is a hypothesis here. -/
+theorem IsBalanced.of_isWellSplit_second (hb : IsBalanced k p v z₀ zb D₀ Db r) {N' : Type*}
+    [Field N'] [DecidableEq N'] [Algebra N N'] [Algebra k N'] (w : AddValuation N' (WithTop ℝ))
+    (hw : ∀ a : N, w (algebraMap N N' a) = v a) {s' : N}
+    (hv : v s' = ((r / 2 : ℝ) : WithTop ℝ)) {θ' : N'} (hθ : θ' ^ p = algebraMap N N' s')
+    {D₀' Db' : Derivation k N' N'}
+    (hs' : IsWellSplit k p w (algebraMap N N' z₀) θ' D₀' Db' 0 (r / p)) :
+    IsBalanced k p w (algebraMap N N' z₀) θ' D₀' Db' (r / p) :=
+  have h := hb.val_root_second w hw hv hθ
+  { hs' with
+    mem_zInvP := h.2.1
+    nonneg := h.2.2
+    val_eq := h.1 }
+
+variable [CharP N p] [CharP k p] [PerfectRing k p]
 
 /-- **Theorem 11.43.3, part 1** (Volume 9 of the handbook). Let `N` be balanced by `(z₀, z_b)` with `(0, r)`, let `s` not be a `p`-th power, and let `v (D₀ s) ≤ v (D_b s) + r` (first kind or a tie). Then there are `g ≠ 0`, `h` and `κ ∈ k` such that `s' = g ^ p s - h ^ p = z₀ + κ z_b⁻¹ + b''` with `v b'' > 0`. Here `κ = 0` if and only if there is no tie. Also `v (D₀ s') = 0` and `d_N(s') = 0`. -/
 theorem IsBalanced.normalForm_first (hb : IsBalanced k p v z₀ zb D₀ Db r) {s : N}
@@ -751,45 +793,10 @@ theorem IsBalanced.normalForm_second (hb : IsBalanced k p v z₀ zb D₀ Db r) {
   rw [← e]
   exact val_add_of_le_of_lt v hb.val_eq (by linarith [hb.nonneg]) h1
 
-/-- **Theorem 11.43.3, part 2, the new root** (Volume 9 of the handbook). Let `N` be balanced with `(0, r)`, let `v s' = r / 2` as in `IsBalanced.normalForm_second`, and let `θ'` be a `p`-th root of `s'` in an extension `E` with a valuation `w` that extends `v`. Then `w θ' = (r / p) / 2`, `r / p ∈ ℤ[1/p]` and `r / p ≥ 0`. So the new pair `(z₀, θ')` with `(0, r / p)` has the balance condition. -/
-theorem IsBalanced.val_root_second (hb : IsBalanced k p v z₀ zb D₀ Db r) {E : Type*} [Field E]
-    [Algebra N E] (w : AddValuation E (WithTop ℝ)) (hw : ∀ a : N, w (algebraMap N E a) = v a)
-    {s' : N} (hs' : v s' = ((r / 2 : ℝ) : WithTop ℝ)) {θ : E} (hθ : θ ^ p = algebraMap N E s') :
-    w θ = ((r / p / 2 : ℝ) : WithTop ℝ) ∧ r / p ∈ zInvP p ∧ 0 ≤ r / p := by
-  refine ⟨?_, div_mem_zInvP hp.out.ne_zero hb.mem_zInvP, div_nonneg hb.nonneg (Nat.cast_nonneg p)⟩
-  rw [val_root_eq hp.out.ne_zero w (by rw [hθ, hw, hs'])]
-  congr 1
-  ring
-
 /-- **Theorem 11.43.3, part 3** (Volume 9 of the handbook). If `N` is balanced, then `D(N) = ℤ[1/p]`. -/
 theorem IsBalanced.distSet_eq (hb : IsBalanced k p v z₀ zb D₀ Db r) :
     distSet v p = (fun x : ℝ => (x : WithTop ℝ)) '' (zInvP p : Set ℝ) :=
   hb.toIsWellSplit.distSet_eq (zero_mem _) hb.mem_zInvP
-
-/-- **Theorem 11.43.3, part 1, the balance of `N'`** (Volume 9 of the handbook). In part 1 the second element `z_b` and the number `r` do not change. So if `N' ⊇ N` is well split by `(θ', z_b)` with `(0, r)`, as Theorem 11.41.6 says, and the valuation `w` of `N'` extends `v`, then `N'` is balanced by `(θ', z_b)` with `(0, r)`. The split of `N'` rests on Section 6.19, so it is a hypothesis here. -/
-theorem IsBalanced.of_isWellSplit_first (hb : IsBalanced k p v z₀ zb D₀ Db r) {N' : Type*}
-    [Field N'] [DecidableEq N'] [Algebra N N'] [Algebra k N'] (w : AddValuation N' (WithTop ℝ))
-    (hw : ∀ a : N, w (algebraMap N N' a) = v a) {θ' : N'} {D₀' Db' : Derivation k N' N'}
-    (hs' : IsWellSplit k p w θ' (algebraMap N N' zb) D₀' Db' 0 r) :
-    IsBalanced k p w θ' (algebraMap N N' zb) D₀' Db' r :=
-  { hs' with
-    mem_zInvP := hb.mem_zInvP
-    nonneg := hb.nonneg
-    val_eq := by rw [hw, hb.val_eq] }
-
-/-- **Theorem 11.43.3, part 2, the balance of `N'`** (Volume 9 of the handbook). If `N' ⊇ N` is well split by `(z₀, θ')` with `(0, r / p)`, as Theorem 11.41.6 and Lemma 11.43.1 say, the valuation `w` of `N'` extends `v`, and `θ' ^ p = s'` with `v s' = r / 2`, then `N'` is balanced by `(z₀, θ')` with `(0, r / p)`. The split of `N'` rests on Section 6.19, so it is a hypothesis here. -/
-theorem IsBalanced.of_isWellSplit_second (hb : IsBalanced k p v z₀ zb D₀ Db r) {N' : Type*}
-    [Field N'] [DecidableEq N'] [Algebra N N'] [Algebra k N'] (w : AddValuation N' (WithTop ℝ))
-    (hw : ∀ a : N, w (algebraMap N N' a) = v a) {s' : N}
-    (hv : v s' = ((r / 2 : ℝ) : WithTop ℝ)) {θ' : N'} (hθ : θ' ^ p = algebraMap N N' s')
-    {D₀' Db' : Derivation k N' N'}
-    (hs' : IsWellSplit k p w (algebraMap N N' z₀) θ' D₀' Db' 0 (r / p)) :
-    IsBalanced k p w (algebraMap N N' z₀) θ' D₀' Db' (r / p) :=
-  have h := hb.val_root_second w hw hv hθ
-  { hs' with
-    mem_zInvP := h.2.1
-    nonneg := h.2.2
-    val_eq := h.1 }
 
 end Balanced
 
@@ -805,15 +812,19 @@ theorem adjoin_pSubring_eq {s g : N} (hg : g ≠ 0) (h : N) :
       IntermediateField.adjoin (pSubring (K := N) k p) {s} := by
   apply le_antisymm
   · rw [IntermediateField.adjoin_simple_le_iff]
-    exact sub_mem (mul_mem (IntermediateField.algebraMap_mem _ ⟨g ^ p, pow_mem_pSubring g⟩)
+    exact sub_mem (mul_mem (IntermediateField.algebraMap_mem _
+      (⟨g ^ p, pow_mem_pSubring g⟩ : pSubring (K := N) k p))
       (IntermediateField.mem_adjoin_simple_self _ s))
-      (IntermediateField.algebraMap_mem _ ⟨h ^ p, pow_mem_pSubring h⟩)
+      (IntermediateField.algebraMap_mem _
+      (⟨h ^ p, pow_mem_pSubring h⟩ : pSubring (K := N) k p))
   · rw [IntermediateField.adjoin_simple_le_iff]
     have hmem : g⁻¹ ^ p * ((g ^ p * s - h ^ p) + h ^ p) ∈
         IntermediateField.adjoin (pSubring (K := N) k p) {g ^ p * s - h ^ p} :=
-      mul_mem (IntermediateField.algebraMap_mem _ ⟨g⁻¹ ^ p, pow_mem_pSubring _⟩)
+      mul_mem (IntermediateField.algebraMap_mem _
+        (⟨g⁻¹ ^ p, pow_mem_pSubring _⟩ : pSubring (K := N) k p))
         (add_mem (IntermediateField.mem_adjoin_simple_self _ _)
-          (IntermediateField.algebraMap_mem _ ⟨h ^ p, pow_mem_pSubring h⟩))
+          (IntermediateField.algebraMap_mem _
+      (⟨h ^ p, pow_mem_pSubring h⟩ : pSubring (K := N) k p)))
     rwa [sub_add_cancel, ← mul_assoc, ← mul_pow, inv_mul_cancel₀ hg, one_pow, one_mul] at hmem
 
 variable {E : Type*} [Field E] [Algebra N E]
@@ -823,6 +834,7 @@ theorem root_pow_eq [CharP E p] {θ : E} {s : N} (hθ : θ ^ p = algebraMap N E 
     (algebraMap N E g * θ - algebraMap N E h) ^ p = algebraMap N E (g ^ p * s - h ^ p) := by
   rw [sub_pow_char, mul_pow, hθ, map_sub, map_mul, map_pow, map_pow]
 
+omit hp in
 /-- **Theorem 11.41.6, last claim, second part** (Volume 9 of the handbook). For `g ≠ 0` we have `N(θ) = N(θ')` with `θ' = g θ - h`. -/
 theorem adjoin_root_eq {θ : E} {g : N} (hg : g ≠ 0) (h : N) :
     IntermediateField.adjoin N {algebraMap N E g * θ - algebraMap N E h} =
@@ -876,6 +888,7 @@ theorem IsWellSplit.isBalanced_mulRight (hs : IsWellSplit k p v z₀ zb D₀ Db 
         congr 1
         ring }
 
+omit hp in
 /-- **Exercise 6 of Section 11.43, first claim** (Volume 9 of the handbook). If `N` is balanced by `(z₀, z_b)` with `(0, r)` and `e ≠ 0` has `v e = ε`, then `d_N(e ^ p z_b) = r + p ε`. -/
 theorem IsBalanced.isDist_pow_mul (hb : IsBalanced k p v z₀ zb D₀ Db r) {e : N} (he : e ≠ 0)
     {ε : ℝ} (hε : v e = ε) : IsDist v p (e ^ p * zb) ((r + p * ε : ℝ) : WithTop ℝ) := by
@@ -939,10 +952,10 @@ theorem IsBaseChain.exists_step [CharP K p] [IsPurelyInseparable K E] {M : Inter
     {n : ℕ} (hM : IsBaseChain p M n) (hne : M ≠ ⊤) :
     ∃ M' : IntermediateField K E, IsBaseChain p M' (n + 1) ∧ M < M' := by
   classical
-  haveI : ExpChar K p := ExpChar.prime hp.out
+  have : ExpChar K p := ExpChar.prime hp.out
   obtain ⟨β, hβ⟩ : ∃ β : E, β ∉ M := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hne (eq_top_iff.mpr fun x _ => h x)
   have hex : ∃ e : ℕ, β ^ p ^ e ∈ M := by
     obtain ⟨m, c, hc⟩ := IsPurelyInseparable.pow_mem K p β
@@ -980,8 +993,8 @@ theorem exists_isBaseChain [CharP K p] [IsPurelyInseparable K E] [FiniteDimensio
       by_contra h
       exact hlt.ne (IntermediateField.eq_of_le_of_finrank_le hlt.le (not_lt.mp h))
     have h2 : finrank K M' ≤ finrank K E := by
-      rw [← IntermediateField.finrank_top']
-      exact IntermediateField.finrank_le_of_le_right le_top
+      have h := IntermediateField.finrank_le_of_le_right (le_top : M' ≤ ⊤)
+      rwa [IntermediateField.finrank_top'] at h
     exact ih _ (by omega) M' (n + 1) hM' rfl
 
 end Chain
