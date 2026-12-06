@@ -45236,3 +45236,87 @@ status:
       target: G9
       status: open
       note: 'Target G9, issue #1349. For each prime p and each n, ZModPReductionInDim p n (G9.5(a)'', note 41). This is a definition of a proposition, not an axiom. The form with state (E1) only is false for n = 2 and p >= 5 (note 41, Theorem 2.10). The rest of G9 needs stacks and has no Lean form.'
+    - name: Singularity.T5ChartSolves.HasChartExpansion
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.85.12 and Theorem 9.85.14, Step 4, of the handbook. Definition: s q(omega) = s_V p(omega) with polynomials p, q over R_V with constant term 1.'
+    - name: Singularity.T5ChartSolves.aeval_mem_of_isPolynomialChart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.85.12, of the handbook. A polynomial in omega over R_V lies in the polynomial chart T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.aeval_ne_zero_of_coeff_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.85.12, of the handbook. A polynomial over R_V with constant term 1 does not vanish at a transcendental omega. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.inv_aeval_mem_of_isPolynomialChart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.85.12, of the handbook. The inverse of a polynomial in omega over R_V with constant term 1 lies in the polynomial chart T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.exists_unit_of_hasChartExpansion
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.85.12, of the handbook. A chart expansion s = s_V u_P / u_Q gives s = s_V e with a unit e of the chart T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.monomial_and_dividesIn_of_chart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Step 4, of the handbook. The monomials and the divisibility go from R_V to the chart T through the chart expansions. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.exists_chartPoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.85.12, of the handbook. P(t) = P(b) p(omega) with p = 1 + sum of c_{P,i} X^i over R_V, for t = b + pi omega. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.hasChartExpansion_of_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.85.12, of the handbook. P(t)/Q(t) has a chart expansion with s_V = P(b)/Q(b) if the coefficients c_{P,i} and c_{Q,i} lie in R_V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.sigmaV
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Step 3, of the handbook. Definition: the set Sigma_V of 1, the quotients P_s(b)/Q_s(b) and the nonzero coefficients c_{P,i}.'
+    - name: Singularity.T5ChartSolves.one_mem_sigmaV
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Step 3, of the handbook. 1 lies in Sigma_V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.quot_mem_sigmaV
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Step 3, of the handbook. The quotients P_s(b)/Q_s(b) lie in Sigma_V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.num_coeff_mem_sigmaV
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Step 3, of the handbook. The nonzero coefficients of the numerators lie in Sigma_V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.den_coeff_mem_sigmaV
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Step 3, of the handbook. The nonzero coefficients of the denominators lie in Sigma_V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.ne_zero_of_mem_sigmaV
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Step 3, of the handbook. The elements of Sigma_V are not zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.approxCoeff_mem_of_ordered
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Step 3, of the handbook. Rule (C) for the coefficients c_{P,i}: they lie in R_V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.ChartData
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Steps 1 to 3, of the handbook. The data of Steps 1 to 3 for the chart of R_V and omega: the set Sigma prime, the chart expansions, and the monomials s_V totally ordered by divisibility in R_V. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ChartSolves.chartSolves_of_chartData
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Steps 1 to 4, of the handbook. ChartData gives the named statement ChartSolves, a part of QFStepFourData. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.exists_problemSet
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Step 1, of the handbook. The finite set Sigma prime that holds 1, D_0, P and generators of A_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.chartData_of_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Step 3, of the handbook. ChartData from a state of V in which Sigma_V is monomial and totally ordered by divisibility. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.exists_chartData_of_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Step 3, of the handbook. ChartData from one use of M(V). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartSolves.chartSolves_of_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Steps 1 to 4, of the handbook. ChartSolves from Step 1, the approximation of Step 2 and the state of Step 3. The axioms are propext, Classical.choice and Quot.sound.'
