@@ -40,6 +40,7 @@ The Hahn field `𝓗` is not in Lean. So the direct sum `𝓗 = ⊕_ρ x ^ ρ �
 * Lemma 11.47.3, Theorems 11.47.4 and 11.47.5, and Corollaries 11.47.7 and 11.47.9 use the claim of Lemma 11.42.11, and are not in Lean.
 * Theorem 11.47.6, parts 1, 3 and 4, uses the Hahn field and Lemma 6.10.1, and is not in Lean. Only the identity of part 2 is.
 * Theorem 11.47.8 is in Lean at the level of its steps. The facts of Steps 5 and 6 about the arc `ψ` (that `Ls` is finite and that each exponent of `ψ` outside `α` has the form of Step 6) are hypotheses of `finite_of_contraction`, and its docstring says so.
+* In Exercise 3, the claims that the pairs `0` and `1` do not stop and that the pair `2` stops are not in Lean. Only `F_1`, `F_2`, the exponents and the values are. In Exercise 6, the conclusions from Theorem 11.47.5 are not in Lean.
 * Exercises 4 and 5 and Problem 11.47.11 are not in Lean. The problem is open.
 
 ## References
