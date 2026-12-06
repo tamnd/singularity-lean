@@ -15128,12 +15128,12 @@ status:
       note: "Volume 9, Definition 6.11.7 of the handbook, the analytic regime. The degree of F over F^p is p ^ (m + 1)."
     - name: Singularity.StepByPthRootStatement
       kind: statement
-      status: open
-      note: "The statement (UP) of Volume 9, Section 6.11 of the handbook for one valued field F over k, in the form of the file with F^p(s) in place of F(s^{1/p}). If F is a rational complete field of rational rank m of the analytic regime, then each s that is not a p-th power is good. This is a definition of a proposition, not an axiom. It is not proved, and it is open for m >= 3."
+      status: proved
+      note: "The statement (UP) of Volume 9, Section 6.11 of the handbook for one valued field F over k, in the form of the file with F^p(s) in place of F(s^{1/p}). If F is a rational complete field of rational rank m of the analytic regime, then each s that is not a p-th power is good. This is a definition of a proposition, not an axiom. T3StepByPthRootProof.stepByPthRootProblem_holds proves it for each m (Volume 9, Theorem 7.12.7 of the handbook, with Proposition 7.12.27, Theorem 7.14.1, part 2)."
     - name: Singularity.StepByPthRootProblem
       kind: statement
-      status: open
-      note: "Target T3 of the milestone HR2 in the form of Problem 6.11.13 of Volume 9 of the handbook. StepByPthRootStatement for each prime p, each algebraically closed field k of characteristic p, each field F over k and each valuation of F with values in the nonnegative reals. Problem 6.11.13 is this statement for m >= 3, and it is open. For m = 1 and m = 2 the handbook has it only through quoted theorems (Remark 6.11.14, part 2), and these cases are not in Lean. This is a definition of a proposition, not an axiom. The relation to LocalUniformizationWildCorankOne (Theorem 6.11.10) is not proved."
+      status: proved
+      note: "Target T3 of the milestone HR2 in the form of Problem 6.11.13 of Volume 9 of the handbook. StepByPthRootStatement for each prime p, each algebraically closed field k of characteristic p, each field F over k and each valuation of F with values in the nonnegative reals. Problem 6.11.13 is this statement for m >= 3. T3StepByPthRootProof.stepByPthRootProblem_holds proves it in Lean for each p and m (issue #1035), by Volume 9, Theorem 7.12.7 of the handbook, with Proposition 7.12.27 (Theorem 7.14.1, part 2). For m = 1 and m = 2 the handbook also has it through quoted theorems (Remark 6.11.14, part 2). This is a definition of a proposition, not an axiom. The relation to LocalUniformizationWildCorankOne (Theorem 6.11.10) is not proved."
     - name: Singularity.T3StepCriterion.frobeniusToBase
       kind: definition
       status: proved

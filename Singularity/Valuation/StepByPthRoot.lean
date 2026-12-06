@@ -33,8 +33,8 @@ The valuations are multiplicative, as in the other files of the repository. A la
 * `Singularity.IsGoodElement k v p m s`: the element `s` is in the set `S` of Section 6.11. The element `s` is not a `p`-th power, and `F^p(s)` has a rational coordinate system with the same `m`.
 * `Singularity.IsRationalCompleteField k v m`: the field `F` with the valuation `v` is a rational complete field of rational rank `m` (Definition 6.11.7).
 * `Singularity.IsAnalyticRegime F p m`: the degree of `F` over `F^p` is `p ^ (m + 1)`.
-* `Singularity.StepByPthRootStatement k p v m`: (UP) for the one field `F`. This is a definition of a proposition. It is not proved.
-* `Singularity.StepByPthRootProblem p m`: (UP) for all fields over all algebraically closed fields of characteristic `p`. Problem 6.11.13 is this statement for `m ≥ 3`. It is not proved.
+* `Singularity.StepByPthRootStatement k p v m`: (UP) for the one field `F`. This is a definition of a proposition. This file does not prove it. `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds` proves it in Lean for each field.
+* `Singularity.StepByPthRootProblem p m`: (UP) for all fields over all algebraically closed fields of characteristic `p`. Problem 6.11.13 is this statement for `m ≥ 3`. This file does not prove it. `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds` proves it in Lean for each `p` and `m`.
 
 ## Main results
 
@@ -263,14 +263,14 @@ def IsAnalyticRegime (p m : ℕ) : Prop :=
   Module.finrank (pthPowers F p) F = p ^ (m + 1)
 
 variable (k) in
-/-- **The step by a `p`-th root for one field.** The statement (UP) of Volume 9, Section 6.11 of the handbook, for the one valued field `(F, v)` over `k`, in the form of this file. If `F` is a rational complete field of rational rank `m` of the analytic regime, then each element `s` that is not a `p`-th power is good. This is a definition of a proposition. It is not proved, and it is open for `m ≥ 3`. -/
+/-- **The step by a `p`-th root for one field.** The statement (UP) of Volume 9, Section 6.11 of the handbook, for the one valued field `(F, v)` over `k`, in the form of this file. If `F` is a rational complete field of rational rank `m` of the analytic regime, then each element `s` that is not a `p`-th power is good. This is a definition of a proposition. This file does not prove it. `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds` proves it in Lean for each `m`, by Volume 9, Theorem 7.12.7 of the handbook, with Proposition 7.12.27 for a finitely generated value group (Theorem 7.14.1, part 2). -/
 def StepByPthRootStatement (p : ℕ) (v : Valuation F ℝ≥0) (m : ℕ) : Prop :=
   IsRationalCompleteField k v m → IsAnalyticRegime F p m →
     ∀ s : F, (∀ b : F, b ^ p ≠ s) → IsGoodElement k v p m s
 
 end Statement
 
-/-- **The step by a `p`-th root.** The statement (UP) of Volume 9, Section 6.11 of the handbook, in the form of this file: for each prime `p`, each algebraically closed field `k` of characteristic `p`, each field `F` over `k` and each valuation `v` of `F` with values in `ℝ≥0`, `StepByPthRootStatement k p v m` holds. Problem 6.11.13 of the handbook is this statement for `m ≥ 3`, and it is Target T3 of the milestone HR2. This is a definition of a proposition. It is not proved, and it is open for each `m ≥ 3`. -/
+/-- **The step by a `p`-th root.** The statement (UP) of Volume 9, Section 6.11 of the handbook, in the form of this file: for each prime `p`, each algebraically closed field `k` of characteristic `p`, each field `F` over `k` and each valuation `v` of `F` with values in `ℝ≥0`, `StepByPthRootStatement k p v m` holds. Problem 6.11.13 of the handbook is this statement for `m ≥ 3`, and it is Target T3 of the milestone HR2. This is a definition of a proposition. This file does not prove it. `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds` proves it in Lean for each `p` and `m` (#1035), by Volume 9, Theorem 7.12.7 of the handbook, with Proposition 7.12.27 for a finitely generated value group (Theorem 7.14.1, part 2). -/
 def StepByPthRootProblem (p m : ℕ) : Prop :=
   p.Prime → ∀ (k F : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     (v : Valuation F ℝ≥0), StepByPthRootStatement k p v m
