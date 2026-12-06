@@ -72,6 +72,17 @@ end Identity
 
 /-! ### The element `a` is not a `p`-th power -/
 
+section PowChar
+
+variable {R A M : Type*} [CommRing R] [CommRing A] [Algebra R A] [AddCommGroup M] [Module A M]
+  [Module R M] {p : ℕ} [CharP A p]
+
+/-- A derivation kills `p`-th powers in characteristic `p`. -/
+theorem derivation_pow_eq_zero (D : Derivation R A M) (x : A) : D (x ^ p) = 0 := by
+  rw [Derivation.leibniz_pow, ← Nat.cast_smul_eq_nsmul A, CharP.cast_eq_zero, zero_smul]
+
+end PowChar
+
 section NotPow
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K] {p : ℕ} [hp : Fact p.Prime] [CharP K p]
@@ -87,11 +98,6 @@ theorem hermitianA_mul {u₁ u₂ : K} (hD : u₂ ^ (p ^ 2) - u₂ ≠ 0) :
   div_mul_cancel₀ _ hD
 
 omit hp in
-/-- A derivation kills `p`-th powers in characteristic `p`. -/
-theorem derivation_pow_char (D : Derivation k K K) (x : K) : D (x ^ p) = 0 := by
-  rw [Derivation.leibniz_pow, nsmul_eq_mul, CharP.cast_eq_zero, zero_mul]
-
-omit hp in
 /-- **The derivative of `a`** (proof of Lemma 11.46.4, part 1, Volume 9 of the handbook). Let `∂` be a derivation of `K` over `k` with `∂ u₁ = 1` and `∂ u₂ = 0`, for example `d / du₁`. Then `∂ a = 1 / (u₂ ^ (p ^ 2) - u₂)`. -/
 theorem derivation_hermitianA (D : Derivation k K K) {u₁ u₂ : K} (h1 : D u₁ = 1) (h2 : D u₂ = 0)
     (hD : u₂ ^ (p ^ 2) - u₂ ≠ 0) :
@@ -99,9 +105,9 @@ theorem derivation_hermitianA (D : Derivation k K K) {u₁ u₂ : K} (h1 : D u�
   have h := congrArg D (hermitianA_mul (p := p) (u₁ := u₁) hD)
   have hp2 : D (u₂ ^ (p ^ 2)) = 0 := by
     rw [pow_two, pow_mul]
-    exact derivation_pow_char D _
+    exact derivation_pow_eq_zero D _
   rw [Derivation.leibniz, map_sub, hp2, h2, sub_zero, smul_zero, zero_add, map_add,
-    derivation_pow_char, h1, zero_add, smul_eq_mul] at h
+    derivation_pow_eq_zero (p := p), h1, zero_add, smul_eq_mul] at h
   rw [eq_div_iff hD, mul_comm, h]
 
 omit hp in
@@ -418,7 +424,7 @@ theorem irreducible_hermitianG_poly :
     simp only [map_sub, map_add, map_pow, aeval_X, aeval_C]
     linear_combination hx
   obtain ⟨y, rfl⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
-  apply pow_add_self_ne_hermitianC y
+  apply pow_add_self_ne_hermitianC (p := p) y
   apply IsFractionRing.injective R K
   rw [map_add, map_pow]
   linear_combination hx
@@ -479,6 +485,7 @@ theorem pow_add_ne_hermitianC₃ {n : ℕ} (hn : p = n + 1) (z : MvPolynomial (F
     rw [X_dvd_iff, coeff_C_zero] at h4
     exact specialC_ne_zero h4
 
+omit [CharP k p] in
 /-- The polynomial `X₃ W ^ p + X₃ ^ p W - (U ^ p V + U V ^ p)` in `W` over `k[U, V, X₃]` is primitive. A common divisor of `X₃` and `U ^ p V + U V ^ p` is a unit. -/
 theorem isPrimitive_hermitianF_poly :
     (C (MvPolynomial.X 2) * X ^ p + C (MvPolynomial.X 2 ^ p) * X - C (hermitianC₃ k p) :
@@ -566,10 +573,6 @@ section Relation
 variable {R A M : Type*} [CommRing R] [CommRing A] [Algebra R A] [AddCommGroup M] [Module A M]
   [Module R M] {p : ℕ} [CharP A p]
 
-/-- A derivation kills `p`-th powers in characteristic `p`. -/
-theorem derivation_pow_eq_zero (D : Derivation R A M) (x : A) : D (x ^ p) = 0 := by
-  rw [Derivation.leibniz_pow, ← Nat.cast_smul_eq_nsmul A, CharP.cast_eq_zero, zero_smul]
-
 /-- **Proposition 11.46.3, part 2, the relation** (Volume 9 of the handbook). If `W ^ p + W = U ^ p V + U V ^ p` in a ring of characteristic `p`, then each derivation `d` has `dW = V ^ p dU + U ^ p dV`. With the Kähler differentials of `E'` this is `dw = v ^ p du + u ^ p dv` on the surface `X`. -/
 theorem derivation_hermitian (D : Derivation R A M) {U V W : A}
     (h : W ^ p + W = U ^ p * V + U * V ^ p) : D W = V ^ p • D U + U ^ p • D V := by
@@ -584,29 +587,33 @@ section Partials
 
 variable {k : Type*} [Field k] {p : ℕ} [hp : Fact p.Prime] [CharP k p]
 
+omit hp in
 /-- **Proposition 11.46.3, proof of part 1, `∂F / ∂W = X₃ ^ p`** (Volume 9 of the handbook). -/
 theorem pderiv_hermitianF_zero :
     MvPolynomial.pderiv 0 (hermitianF k p) = MvPolynomial.X 3 ^ p := by
   simp only [hermitianF, map_add, map_sub, Derivation.leibniz, derivation_pow_eq_zero]
-  simp [MvPolynomial.pderiv_X_of_ne]
+  simp
 
+omit hp in
 /-- **Proposition 11.46.3, proof of part 1, `∂F / ∂U = -V ^ p`** (Volume 9 of the handbook). -/
 theorem pderiv_hermitianF_one :
     MvPolynomial.pderiv 1 (hermitianF k p) = -MvPolynomial.X 2 ^ p := by
   simp only [hermitianF, map_add, map_sub, Derivation.leibniz, derivation_pow_eq_zero]
-  simp [MvPolynomial.pderiv_X_of_ne]
+  simp
 
+omit hp in
 /-- **Proposition 11.46.3, proof of part 1, `∂F / ∂V = -U ^ p`** (Volume 9 of the handbook). -/
 theorem pderiv_hermitianF_two :
     MvPolynomial.pderiv 2 (hermitianF k p) = -MvPolynomial.X 1 ^ p := by
   simp only [hermitianF, map_add, map_sub, Derivation.leibniz, derivation_pow_eq_zero]
-  simp [MvPolynomial.pderiv_X_of_ne]
+  simp
 
+omit hp in
 /-- **Proposition 11.46.3, proof of part 1, `∂F / ∂X₃ = W ^ p`** (Volume 9 of the handbook). -/
 theorem pderiv_hermitianF_three :
     MvPolynomial.pderiv 3 (hermitianF k p) = MvPolynomial.X 0 ^ p := by
   simp only [hermitianF, map_add, map_sub, Derivation.leibniz, derivation_pow_eq_zero]
-  simp [MvPolynomial.pderiv_X_of_ne]
+  simp
 
 /-- **Proposition 11.46.3, proof of part 1, the partial derivatives vanish together only at `0`** (Volume 9 of the handbook). For `x ∈ k ^ 4` all four partial derivatives of `F` vanish at `x` if and only if `x = 0`. So the projective surface `F = 0` is smooth. -/
 theorem eval_pderiv_hermitianF_eq_zero_iff (x : Fin 4 → k) :
@@ -622,8 +629,7 @@ theorem eval_pderiv_hermitianF_eq_zero_iff (x : Fin 4 → k) :
     rw [pderiv_hermitianF_one] at h1
     rw [pderiv_hermitianF_two] at h2
     rw [pderiv_hermitianF_three] at h3
-    simp only [map_pow, map_neg, MvPolynomial.eval_X, neg_eq_zero, pow_eq_zero_iff hp0] at h0 h1 h2
-      h3
+    simp only [map_pow, map_neg, MvPolynomial.eval_X, neg_eq_zero, pow_eq_zero_iff hp0] at h0 h1 h2 h3
     funext j
     fin_cases j <;> simp [h0, h1, h2, h3]
   · rintro rfl i
@@ -631,22 +637,25 @@ theorem eval_pderiv_hermitianF_eq_zero_iff (x : Fin 4 → k) :
       simp [pderiv_hermitianF_zero, pderiv_hermitianF_one, pderiv_hermitianF_two,
         pderiv_hermitianF_three, hp0]
 
+omit hp in
 /-- **Proposition 11.46.3, proof of part 2, `∂G / ∂w = 1`** (Volume 9 of the handbook). -/
 theorem pderiv_hermitianG_zero : MvPolynomial.pderiv 0 (hermitianG k p) = 1 := by
   simp only [hermitianG, map_add, map_sub, Derivation.leibniz, derivation_pow_eq_zero]
-  simp [MvPolynomial.pderiv_X_of_ne]
+  simp
 
+omit hp in
 /-- **Proposition 11.46.3, proof of part 2, `∂G / ∂u = -v ^ p`** (Volume 9 of the handbook). -/
 theorem pderiv_hermitianG_one :
     MvPolynomial.pderiv 1 (hermitianG k p) = -MvPolynomial.X 2 ^ p := by
   simp only [hermitianG, map_add, map_sub, Derivation.leibniz, derivation_pow_eq_zero]
-  simp [MvPolynomial.pderiv_X_of_ne]
+  simp
 
+omit hp in
 /-- **Proposition 11.46.3, proof of part 2, `∂G / ∂v = -u ^ p`** (Volume 9 of the handbook). -/
 theorem pderiv_hermitianG_two :
     MvPolynomial.pderiv 2 (hermitianG k p) = -MvPolynomial.X 1 ^ p := by
   simp only [hermitianG, map_add, map_sub, Derivation.leibniz, derivation_pow_eq_zero]
-  simp [MvPolynomial.pderiv_X_of_ne]
+  simp
 
 omit hp [CharP k p] in
 /-- **Proposition 11.46.3, part 1, the degree** (Volume 9 of the handbook). The form `F` is homogeneous of degree `p + 1`. -/
