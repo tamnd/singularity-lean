@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T0DependentMove.lean` for Target T0 (milestone S17, issue #702), Volume 9, Section 14.30 of the handbook. For a ring `R` of characteristic $p$, `Singularity.T0DependentMove.rootDerivation` is the derivation $\partial$ of $R[X]/(X^p - c)$ with $\partial(R) = 0$ and $\partial(\eta) = 1$ (property (P3), Lemma 14.30.3), `eq_smul_rootDerivation` proves its uniqueness, and `rootDerivation_eq_zero_iff` proves that its kernel is `R` (property (P4)). `algebraMap_mem_of_sum_mem` and `eq_closure_of_derivation_mem` prove the fact (F2), and `derivation_mem_iff_eq_closure` and `rootDerivation_mem_iff` prove Theorem 14.30.4, part 2: a subring $B \ni \eta$ with $B \cap F = R_0$ is $R_0[\eta]$ if and only if $\partial(B) \subseteq B$. `isRegularLocalRing_adjoinRoot_iff_and` proves Theorem 14.30.4, parts 3 and 4, for $R_0[\eta]$: it is regular if and only if $R_0$ is regular and $c - a^p \notin \mathfrak{m}_0^2$. The direction that gives the regularity of $R_0$ (`isRegularLocalRing_of_isRegularLocalRing_adjoinRoot`) does not use flatness. `root_sub_mem_maximalIdeal` proves part 1, and `sub_pow_ne_pow` proves a step of Theorem 14.30.5. The claim $R' = R_0[\eta]$ of part 3, Theorem 14.30.5 and the rest of the section are not in Lean. This does not prove kernel K3, kernel G, kernel P or T0.
+
 ## 0.10.29 - 2026-12-06
 
 This release adds modules for Target T5. The exchange failure field F_ex now exists in Lean for every prime p with no hypothesis: CompletionDerivation (Lemma 9.10.1, part 1) and EtaleExchangeRoot (Theorem 9.10.3, parts 1 and 2) are proved, so CriterionPartThree, ClosureFormFails and ExchangeFailureFieldExists hold. FullPDegreeTauOneEmpty is proved (handbook Section 9.93), so (CT), (CT_h) and (CT_bi) hold, (O1-bi, cont) is empty, and (N2) is equivalent to (N2-disc). T5GoodPairPDegree reduces the henselian good pair result of Section 9.94 to Theorem B (BoundedPartialDerivations).
