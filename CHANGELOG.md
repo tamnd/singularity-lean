@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.17 - 2026-12-06
+
+This release adds two T7 modules for case D of Target T7: the termination of the Newton process (handbook Section 11.40) and the exponent and lattice core of the toric Newton steps (Section 11.42).
+
 ### Added
 
 - Prove the exponent and lattice core of the toric Newton steps for case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7ToricStep.lean` (Volume 9, Section 11.42). `Singularity.T7ToricStep.exists_toricChart` is Proposition 11.42.2, part 1: a toric step exists at a pair with a(r₀) = 1. `Singularity.T7ToricStep.stepColumn_eq_of_vecMul_eq` and `Singularity.T7ToricStep.isLeadingStepPoint_iff` are part 4: the exponents of f₁ do not depend on B, and the toric step is the chain step in the Laurent exponents of x, so the height bounds of Lemma 11.40.3 and Corollary 11.40.4 apply. `Singularity.T7ToricStep.image_add_valuation_eq` is part 5: the distance of t to k(x) drops by exactly w(n). `Singularity.T7ToricStep.sum_le_of_caseA` and `Singularity.T7ToricStep.sum_le_of_caseB` are the bounds of Lemma 11.42.5 and Theorem 11.42.7, and `Singularity.T7ToricStep.eq_chainBasis_of_unique` and `Singularity.T7ToricStep.nsmul_le_sum_of_unique` are the case m = 1 of Proposition 11.42.13. The Hahn field and arc parts of Lemmas 11.42.3, 11.42.4, 11.42.6 and 11.42.11 stay open.
