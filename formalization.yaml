@@ -34696,7 +34696,7 @@ status:
     - name: Singularity.T5HahnAlgClosed.exists_isGood_root
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 1, of the handbook, [Kap42] and MacLane. Each polynomial of degree at least 1 over HahnSeries R K has a root, by Zorn's lemma on good series. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 1, of the handbook, [Kap42] and MacLane. Each polynomial of degree at least 1 over HahnSeries R K has a root, by Zorn''s lemma on good series. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5HahnAlgClosed.isAlgClosed_hahnSeries
       kind: theorem
       status: proved
