@@ -4,6 +4,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.37 - 2026-12-07
+
+This release adds five modules. For Target T5 on Lemma 9.100.5 (Lemma QF) of the handbook, T5QFChartCore unifies `QFChartInput` and `ChartData` through `QFChartCore`, and T5QFChartSplit splits `QFChartCore` into one named statement per choice and proves `HenselizationIn` in rank one. For Target T7, T7KummerChart proves the algebraic core of the Kummer charts of Sections 11.56 and 11.58. It also proves the Taylor isometry of note 44 and states its change of base for target G6, proves Theorem 7.1 of note 45 from one cited standard fact for target G8, and proves the linear algebra of p-closed derivations for target G5.
+
+All modules use only the standard axioms.
+
 ### Added
 
 - Prove the algebraic core of the Kummer charts for Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7KummerChart/Plane.lean` (Volume 9, Section 11.56) and `Singularity/Valuation/T7KummerChart/Toric.lean` (Volume 9, Section 11.58), with the root file `Singularity/Valuation/T7KummerChart.lean`. `Singularity.T7KummerChart.reduces_of_le_three` is Lemma 11.56.2, Step 2, for `n = 2` and `n = 3`, and `Singularity.T7KummerChart.not_reduces_five` shows that it fails for `n = 5` (Exercise 2). `Singularity.T7KummerChart.span_kummer_unit_sup`, `Singularity.T7KummerChart.adjoin_kummer_root_eq` and `Singularity.T7KummerChart.kummer_logVector` are the generators, the field and the log vectors of the Kummer chart, and `Singularity.T7KummerChart.finrank_cube_root` is Example 11.56.5. `Singularity.T7KummerChart.zeta_pow_eq_unit`, `Singularity.T7KummerChart.span_toric_sup` and `Singularity.T7KummerChart.exists_toricMatrix` are Steps 2, 3 and 4 of Theorem 11.58.1, and `Singularity.T7KummerChart.index_dvd_prod` is its part 3. `Singularity.T7KummerChart.exists_tame_decomposition` is the arithmetic of Proposition 11.58.5, and `Singularity.T7KummerChart.finrank_adjoin_of_prime` is Corollary 11.58.6 by the criterion of Eisenstein. The modules also prove Theorem 11.58.7 and Corollary 11.58.8 in algebraic form, the examples and the exercises. The blow-ups, the toric processes, the henselization and the theorem of Ostrowski are hypotheses. The divisibility of the degree in Corollary 11.58.6 is not proved, because the reasoning of the handbook gives only a bound. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
