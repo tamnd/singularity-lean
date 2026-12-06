@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.18 - 2026-12-06
+
+This release adds five modules. For Target T0 it adds the p-th root test and the lemma on exceptional primes (handbook Sections 14.19 and 14.20). For Target T5 it adds the field F_ex of Setting 9.71.6, M along a value-transcendental family (Section 9.84) and the descent of states (Sections 9.85 and 9.86). For Target T8 it adds the affine independence lemma of the note on re-toricization.
+
 ### Added
 
 - Prove the pair criterion for case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7PairCriterion.lean` (Volume 9, Section 11.44). `Singularity.T7PairCriterion.pair_criterion` is Theorem 11.44.4, part 2: if L has a finite p-basis over k and E/L is finite separable, then for a ∉ kE^p some g ∈ L lies in kE^p(a) \ kE^p if and only if E·da ∩ Ω_L ≠ 0. `Singularity.T7PairCriterion.exists_pair_iff` adds condition (a), `Singularity.T7PairCriterion.algebraMap_mem_pSubring_iff` is part 1 (L ∩ kE^p = kL^p), and `Singularity.T7PairCriterion.finrank_adjoin_eq_and_adjoin_eq` is part 3. `Singularity.T7PairCriterion.mem_adjoin_iff` is Lemma 11.29.1, statement 3, and `Singularity.T7PairCriterion.pair_of_surjective` is the field part of Corollary 11.44.7. `Singularity.T7PairCriterion.free_of_index_ne_zero` and `Singularity.T7PairCriterion.index_range_eq_zero_of_not_fg` are the group parts of Theorem 11.44.2, part 3, and Corollary 11.44.3, part 1, and `Singularity.T7PairCriterion.tsum_exampleExp` is part of Exercise 6. The valuations, the good rings and the toric processes stay open.
