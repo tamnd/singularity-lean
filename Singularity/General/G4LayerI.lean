@@ -1,0 +1,20 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.General.G4LayerI.Kernels
+
+/-!
+# G4. Layer I
+
+This is the root file of the folder `Singularity/General/G4LayerI`, the Lean work on target G4 (Layer I: local uniformization over the algebraically closed fields in every dimension, with the cells and their parts). The statement `Singularity.General.G4` is in `Singularity/General/Targets.lean`.
+
+* Target: G4.
+* Handbook: Volume 10, Chapter 4.
+* Status: G4 is open for each `m ≥ 4`.
+* Source: the target tree, tracking issue #1235.
+
+## Files
+
+* `Kernels.lean`: the kernels K2 and K3 in every dimension, and their relation to G4 and to the assembly.
+-/
