@@ -41569,3 +41569,243 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.50.6 of the handbook: M_4 = (12, -8) for the Pell arc. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.51.1 of the handbook: the free rank h(Gamma) of an abelian group, the rank of Hom(Gamma, Z). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.pRank
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.51.1 of the handbook: rho(Gamma), the dimension of Gamma / p Gamma over F_p, written as the tensor product F_p tensor Gamma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.IsDivisibleBy
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 4, of the handbook: the group Gamma is n-divisible, that is, Gamma = n Gamma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.exists_dual_injective
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 1, of the handbook: for a torsion-free group of finite rational rank, the restriction of Hom(Gamma, Z) to a maximal linearly independent family is injective. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.free_finite_dual
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 1, of the handbook: for a torsion-free group of finite rational rank n, Hom(Gamma, Z) is free of finite rank. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_le_finrank
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 1, of the handbook: h(Gamma) is at most the rational rank n. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_congr
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.51.1 of the handbook: h is invariant under isomorphism. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_pi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 3, of the handbook: h(Z^s) = s. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_prod
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 3, of the handbook: h(A + B) = h(A) + h(B) for torsion-free groups of finite rational rank. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_prod_pi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 3, of the handbook: h(A + Z^s) = h(A) + s. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.le_freeRank_of_equiv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 1, of the handbook: if Gamma is isomorphic to A + Z^s, then s <= h(Gamma). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.exists_split
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 1, of the handbook: a torsion-free group of finite rational rank is A + B with B isomorphic to Z^h(Gamma) and h(A) = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.one_tmul_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.51.1 of the handbook: 1 tensor x is 0 in F_p tensor Gamma if and only if x lies in p Gamma, so the tensor product is Gamma / p Gamma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.linearIndependent_of_one_tmul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 2, of the handbook: elements whose classes in Gamma / p Gamma are linearly independent over F_p are linearly independent over Z. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.finite_and_pRank_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 2, of the handbook: Gamma / p Gamma is finite and rho(Gamma) <= n. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.pRank_le_finrank
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 2, of the handbook: rho(Gamma) <= n. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.pRank_congr
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.51.1 of the handbook: rho is invariant under isomorphism. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.pRank_pi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 3, of the handbook: rho(Z^s) = s. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.pRank_prod_pi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 3, of the handbook: rho(A + Z^s) = rho(A) + s. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_le_pRank
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 2, of the handbook: h(Gamma) <= rho(Gamma) for a torsion-free group of finite rational rank. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_eq_zero_of_divisible
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 4, of the handbook: if Gamma = n Gamma with n >= 2, then h(Gamma) = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.pRank_eq_zero_of_divisible
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 4, of the handbook: if Gamma = p Gamma, then rho(Gamma) = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.pRank_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 4, of the handbook: rho(Gamma) = 0 if and only if Gamma = p Gamma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.divisible_pi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.51.5 and Exercise 7 of Section 11.51 of the handbook: a product of n-divisible groups is n-divisible. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.eq_of_divisible
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 7 of Section 11.51 of the handbook: if A <= B, p B is in A and A is p-divisible, then A = B. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_eq_one_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 4, of the handbook, the case n = 1: a torsion-free group of rational rank 1 has h = 1 if and only if it is cyclic. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_le_one_and_pRank_le_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 4, and Exercise 2 of Section 11.51 of the handbook: a torsion-free group of rational rank 1 has h <= 1 and rho <= 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_eq_of_injective
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 5, of the handbook, in a general form: if f : A -> B is injective and f (g x) = n x with n /= 0, then h(A) = h(B) and the rational ranks are equal. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_eq_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.2, part 5, of the handbook: if Gamma <= Gamma'' and n Gamma'' is in Gamma with n /= 0, then h(Gamma) = h(Gamma'') and the rational ranks are equal. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_tower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.51.4, part 2, of the handbook, in group form: h is constant along a chain Gamma_0 <= Gamma_1 <= ... with p Gamma_(i+1) in Gamma_i. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.equiv_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.3, part 1, of the handbook, in group form: if no nonzero integer combination of delta_1, ..., delta_r lies in A, then A + sum Z delta_j is isomorphic to A + Z^r. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.3, part 2, of the handbook, in group form: h(A + sum Z delta_j) = h(A) + r and rho(A + sum Z delta_j) = rho(A) + r. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.le_freeRank_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.51.4, part 1, of the handbook, in group form: h(A + sum Z delta_j) >= r. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.not_eq_sup_of_freeRank_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.51.4, part 3, of the handbook, in group form: if h(Gamma_0) < r, then no member of the chain has the form A + sum of r independent Z delta_j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.pRank_prod_lt_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.3, part 3, of the handbook, in group form: for A of rational rank 1, rho(A + Z^r) < r + 1 if and only if A = p A. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_prod_of_divisible
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.51.3, part 3, of the handbook, the values: if A = p A, then h(A + Z^r) = rho(A + Z^r) = r. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.ZInv
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.51.5 of the handbook: the group Z[1 / l]. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.divisible_zInv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.51.5 of the handbook: Z[1 / l] is l-divisible. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_zInv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.51.5, part 3, of the handbook: h(Z[1 / l]) = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_pi_zInv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.51.5, part 2, of the handbook, in group form: h = rho = 0 for the group Z[1 / p]^m. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.pRank_zInv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.51.5, part 3, of the handbook: if p does not divide l, then rho(Z[1 / l]) = 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_example_three
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.51.5, part 3, of the handbook, in group form: for p not dividing l, the group Z[1 / p] + Z[1 / l] + Z has h = 1 and rho = 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_example_four
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.51.5, part 4, of the handbook, in group form: the group Z[1 / p]^2 + Z has h = rho = 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.freeRank_example_delta
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.51.10, part 6, of the handbook, in group form: the group Z[1 / p] + Z^2 has h = rho = 2. The claim of Corollary 6.10.17 is not used. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.nilpotent_tensor
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.51.8, part 2, of the handbook: the element theta tensor 1 - sum b_i tensor c_i of E'' tensor_F K is nonzero and its p-th power is 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.minor_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.51.9 of the handbook, the linear algebra: the minors alpha_i beta_j - alpha_j beta_i are 0, so dg_e wedge dg_e'' = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.derivation_sum_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.51.9 of the handbook: D(sum g_e y_e^p) = sum y_e^p D g_e for each derivation D. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.not_pow_of_derivation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.51.6, part 1, of the handbook, the first claim: if a derivation kills A and B and A D y /= 0, then A y + B is not a p-th power. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.exists_mul_eq_one_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.51.7, part 1, of the handbook: if p does not divide d, there are 1 <= s < p and n with s d = 1 + p n. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.pow_eq_of_mul_eq_one_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.51.7, part 1, of the handbook: if s d = 1 + p n, then (y^d H)^s = y H^s (y^n)^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.exercise_three_ker
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.51 of the handbook: for coprime u, v, e_1 v - e_2 u = 0 if and only if e lies in Z(u, v). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.exercise_three_surj
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.51 of the handbook: for coprime u, v, the map e -> e_1 v - e_2 u is onto Z. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.exercise_three
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.51 of the handbook: (c + L) meets p Z^2 if and only if p divides c_1 v - c_2 u. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.exercise_three_cases
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.51 of the handbook: the two cases N = {(1, 0), (0, 1)} and N = {(p, 0), (0, p)}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.exercise_four
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 4 of Section 11.51 of the handbook: for delta_1 /= delta_2 one of the two conditions of Theorem 11.51.6 holds. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.exercise_six
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.51 of the handbook: if theta^p = g z^p and z /= 0, then (theta / z)^p = g. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.derivation_UW
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.51.10, part 1, of the handbook: if W^p + W = U^p V + U V^p, then d(UW) = (W + U V^p) dU + U^(p+1) dV. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.minor_UW
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.51.10, part 1, of the handbook: d(UW) wedge dV = (W + U V^p) dU wedge dV, written with 2 x 2 minors. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.add_ne_zero_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.51.10, part 2, of the handbook: if U, V are algebraically independent and W^p + W = U^p V + U V^p, then W + U V^p /= 0, for each prime p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7FreeRank.div_pow_eq_of_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.51.10, parts 3 and 5, of the handbook: the identities (theta / x_3)^p = q^p U W + V and g = x_3^(-p) a_1 = q^p U W + V. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
