@@ -386,6 +386,424 @@ theorem piPart_toricSeq {p : ℕ} [Fact p.Prime] [CharP k p] (F₀ : k[(κ → �
 
 end NormalForm
 
+/-! ### The unit factor (Lemma 11.45.1, parts 2 to 4) -/
+
+section Unit
+
+variable {k M Γ : Type*} [Field k] [AddCommMonoid M] [AddCommGroup Γ] [LinearOrder Γ]
+  [IsOrderedAddMonoid Γ]
+
+omit [AddCommMonoid M] in
+theorem SuppIn.coeff_eq_zero {S : M → Prop} {P : k[M]} (h : SuppIn S P) {a : M} (ha : ¬ S a) :
+    P.coeff a = 0 := by
+  by_contra hne
+  exact ha (h a (Finsupp.mem_support_iff.2 hne))
+
+/-- **A unit form** for the weight `W`. The constant term of `U` is `u`, and each other term of `U` has a positive value. This is the shape of `U_j` in Lemma 11.45.1, part 2. -/
+def IsUnitForm (W : M →+ Γ) (u : k) (U : k[M]) : Prop :=
+  SuppIn (fun a => 0 < W a) (U - single 0 u)
+
+omit [IsOrderedAddMonoid Γ] in
+theorem isUnitForm_single (W : M →+ Γ) (u : k) : IsUnitForm W u (single 0 u) := by
+  rw [IsUnitForm, sub_self]
+  exact suppIn_zero _
+
+omit [IsOrderedAddMonoid Γ] in
+theorem isUnitForm_one (W : M →+ Γ) : IsUnitForm W (1 : k) 1 := by
+  rw [one_def]
+  exact isUnitForm_single W 1
+
+theorem IsUnitForm.mul {W : M →+ Γ} {u v : k} {U V : k[M]} (hU : IsUnitForm W u U)
+    (hV : IsUnitForm W v V) : IsUnitForm W (u * v) (U * V) := by
+  have hs : single (0 : M) (u * v) = single 0 u * single 0 v := by
+    rw [single_mul_single, zero_add]
+  have h : U * V - single 0 (u * v) = single 0 u * (V - single 0 v) +
+      (U - single 0 u) * single 0 v + (U - single 0 u) * (V - single 0 v) := by
+    rw [hs]
+    ring
+  rw [IsUnitForm, h]
+  refine (((suppIn_single (S := fun a : M => a = 0) rfl u).mul hV ?_).add
+    (SuppIn.mul hU (suppIn_single (S := fun a : M => a = 0) rfl v) ?_)).add
+    (SuppIn.mul hU hV ?_)
+  · rintro a b rfl hb
+    rwa [zero_add]
+  · rintro a b ha rfl
+    rwa [add_zero]
+  · intro a b ha hb
+    rw [map_add]
+    exact add_pos ha hb
+
+theorem IsUnitForm.pow {W : M →+ Γ} {u : k} {U : k[M]} (hU : IsUnitForm W u U) (n : ℕ) :
+    IsUnitForm W (u ^ n) (U ^ n) := by
+  induction n with
+  | zero =>
+    rw [pow_zero, pow_zero]
+    exact isUnitForm_one W
+  | succ n ih =>
+    rw [pow_succ, pow_succ]
+    exact ih.mul hU
+
+/-- The product with a unit form keeps the lower bound `m` of the values. -/
+theorem IsUnitForm.suppIn_mul {W : M →+ Γ} {u : k} {U P : k[M]} (hU : IsUnitForm W u U) {m : Γ}
+    (hP : SuppIn (fun a => m ≤ W a) P) : SuppIn (fun a => m ≤ W a) (U * P) := by
+  have h : U * P = single 0 u * P + (U - single 0 u) * P := by ring
+  rw [h]
+  refine ((suppIn_single (S := fun a : M => a = 0) rfl u).mul hP ?_).add (SuppIn.mul hU hP ?_)
+  · rintro a b rfl hb
+    rwa [zero_add]
+  · intro a b ha hb
+    rw [map_add]
+    exact (lt_add_of_pos_of_le ha hb).le
+
+/-- **The terms of smallest value** (Volume 9, the proof of Lemma 11.45.1, part 3, of the handbook). If each term of `P` has a value at least `m`, then the terms of `U P` of a value at most `m` are those of `u P`. -/
+theorem IsUnitForm.coeff_mul {W : M →+ Γ} {u : k} {U P : k[M]} (hU : IsUnitForm W u U) {m : Γ}
+    (hP : SuppIn (fun a => m ≤ W a) P) {a : M} (ha : W a ≤ m) :
+    (U * P).coeff a = u * P.coeff a := by
+  have h : U * P = single 0 u * P + (U - single 0 u) * P := by ring
+  have h2 : ((U - single 0 u) * P).coeff a = 0 := by
+    refine (SuppIn.mul hU hP (S'' := fun a => m < W a) fun b d hb hd => ?_).coeff_eq_zero
+      (not_lt.2 ha)
+    rw [map_add]
+    exact lt_add_of_pos_of_le hb hd
+  rw [h, coeff_add, Finsupp.add_apply, h2, add_zero, coeff_single_zero_mul]
+
+theorem IsUnitForm.coeff_mul_of_mem {W : M →+ Γ} {u : k} {U P : k[M]} (hU : IsUnitForm W u U)
+    {a : M} (ha : a ∈ leadingLine W P.coeff.support) : (U * P).coeff a = u * P.coeff a :=
+  hU.coeff_mul (fun b hb => (mem_leadingLine.1 ha).2 b hb) le_rfl
+
+/-- **Lemma 11.45.1, part 3, the leading line** (Volume 9 of the handbook). If `U` is a unit form with `u ≠ 0`, then `U P` and `P` have the same leading line. -/
+theorem IsUnitForm.leadingLine_mul {W : M →+ Γ} {u : k} (hu : u ≠ 0) {U : k[M]}
+    (hU : IsUnitForm W u U) (P : k[M]) :
+    leadingLine W (U * P).coeff.support = leadingLine W P.coeff.support := by
+  rcases P.coeff.support.eq_empty_or_nonempty with h0 | hne
+  · have hP : P = 0 := by
+      ext a
+      simp [Finsupp.support_eq_empty.1 h0]
+    rw [hP, mul_zero]
+  obtain ⟨a₀, ha₀, hmin⟩ := exists_min_image P.coeff.support W hne
+  have hP : SuppIn (fun a => W a₀ ≤ W a) P := hmin
+  have hUP := hU.suppIn_mul hP
+  have key : ∀ Q : k[M], SuppIn (fun a => W a₀ ≤ W a) Q → a₀ ∈ Q.coeff.support →
+      ∀ a, a ∈ leadingLine W Q.coeff.support ↔ a ∈ Q.coeff.support ∧ W a = W a₀ := by
+    intro Q hQ h₀ a
+    rw [mem_leadingLine]
+    constructor
+    · rintro ⟨ha, h⟩
+      exact ⟨ha, le_antisymm (h a₀ h₀) (hQ a ha)⟩
+    · rintro ⟨ha, hm⟩
+      exact ⟨ha, fun b hb => hm ▸ hQ b hb⟩
+  have h₀ : a₀ ∈ (U * P).coeff.support := by
+    rw [Finsupp.mem_support_iff, hU.coeff_mul hP le_rfl]
+    exact mul_ne_zero hu (Finsupp.mem_support_iff.1 ha₀)
+  ext a
+  rw [key _ hUP h₀, key P hP ha₀]
+  refine and_congr_left fun hm => ?_
+  rw [Finsupp.mem_support_iff, Finsupp.mem_support_iff, hU.coeff_mul hP hm.le]
+  exact ⟨fun h h0 => h (by rw [h0, mul_zero]), fun h => mul_ne_zero hu h⟩
+
+/-- **Lemma 11.45.1, part 4, the second claim** (Volume 9 of the handbook). If `U` is a unit form with `u ≠ 0`, then `U P = 0` if and only if `P = 0`. -/
+theorem IsUnitForm.mul_eq_zero_iff {W : M →+ Γ} {u : k} (hu : u ≠ 0) {U : k[M]}
+    (hU : IsUnitForm W u U) (P : k[M]) : U * P = 0 ↔ P = 0 := by
+  refine ⟨fun h => ?_, fun h => by rw [h, mul_zero]⟩
+  by_contra hP
+  obtain ⟨a₀, ha₀, hmin⟩ := exists_min_image P.coeff.support W
+    (Finsupp.support_nonempty_iff.2 fun h' => hP (by ext a; simp [h']))
+  have h1 := hU.coeff_mul (m := W a₀) hmin (a := a₀) le_rfl
+  rw [h, coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at h1
+  exact mul_ne_zero hu (Finsupp.mem_support_iff.1 ha₀) h1.symm
+
+end Unit
+
+section Weight
+
+variable {κ : Type*} {Γ : Type*} [AddCommGroup Γ]
+
+/-- **The weight `w_{1,j}` of the chart `j`** (Volume 9, Section 11.42, of the handbook). The value of `x ^ A t ^ l` is `w(A) + l τ`, with `τ = w(n_j)` for the pair `j`. -/
+def rowWeight (w : (κ → ℤ) →+ Γ) (τ : Γ) : (κ → ℤ) × ℕ →+ Γ :=
+  AddMonoidHom.mk' (fun a => w a.1 + a.2 • τ) fun a b => by
+    simp only [Prod.fst_add, Prod.snd_add, map_add, add_nsmul]
+    abel
+
+theorem rowWeight_apply (w : (κ → ℤ) →+ Γ) (τ : Γ) (a : (κ → ℤ) × ℕ) :
+    rowWeight w τ a = w a.1 + a.2 • τ :=
+  rfl
+
+end Weight
+
+section UnitSeq
+
+variable {κ : Type*} {k : Type*} [Field k] {Γ : Type*} [AddCommGroup Γ] [LinearOrder Γ]
+  [IsOrderedAddMonoid Γ]
+
+/-- **Lemma 11.45.1, part 2, the step** (Volume 9 of the handbook). The substitution `t = x ^ n (c + t')` sends a unit form for `w_{1}` with `τ = w(n)` to a unit form for each `τ' ≥ 0`, with the same constant term. -/
+theorem IsUnitForm.substT_chainY {w : (κ → ℤ) →+ Γ} {u : k} {U : k[(κ → ℤ) × ℕ]} (n : κ → ℤ) (c : k)
+    (hU : IsUnitForm (rowWeight w (w n)) u U) {τ : Γ} (hτ : 0 ≤ τ) :
+    IsUnitForm (rowWeight w τ) u (substT (chainY n c) U) := by
+  have h : substT (chainY n c) U - single 0 u = substT (chainY n c) (U - single 0 u) := by
+    simp only [map_sub, substT_single, Prod.fst_zero, Prod.snd_zero, pow_zero, mul_one,
+      Prod.mk_zero_zero]
+  rw [IsUnitForm, h]
+  refine (suppIn_substT n c _).mono ?_
+  rintro b ⟨a, ha, h1, -⟩
+  have h2 := hU a ha
+  simp only [rowWeight_apply] at h2 ⊢
+  rw [h1, map_add, map_nsmul]
+  exact lt_add_of_lt_of_nonneg h2 (nsmul_nonneg hτ _)
+
+omit [IsOrderedAddMonoid Γ] in
+theorem isUnitForm_chainC {w : (κ → ℤ) →+ Γ} {τ : Γ} (hτ : 0 < τ) (c : k) :
+    IsUnitForm (rowWeight w τ) c (chainC c) := by
+  rw [IsUnitForm, chainC, add_sub_cancel_left]
+  exact suppIn_single (by simpa [rowWeight_apply] using hτ) 1
+
+variable (n : ℕ → κ → ℤ) (c : ℕ → k) (N : ℕ → ℕ)
+
+/-- **Lemma 11.45.1, part 2** (Volume 9 of the handbook). If `w(n_i) > 0` for each `i`, then the constant term of `U_j` is `u_j = ∏_{i < j} c_i ^ {N_i}`, and each other term `x ^ A t_j ^ l` of `U_j` has `w(A) + l w(n_j) > 0`. -/
+theorem isUnitForm_unitSeq {w : (κ → ℤ) →+ Γ} (hn : ∀ i, 0 < w (n i)) (j : ℕ) :
+    IsUnitForm (rowWeight w (w (n j))) (∏ i ∈ range j, c i ^ N i) (unitSeq n c N j) := by
+  induction j with
+  | zero =>
+    rw [unitSeq, prod_range_zero]
+    exact isUnitForm_one _
+  | succ j ih =>
+    rw [unitSeq, prod_range_succ, mul_comm (∏ i ∈ range j, c i ^ N i)]
+    exact ((isUnitForm_chainC (hn (j + 1)) (c j)).pow (N j)).mul
+      (ih.substT_chainY (n j) (c j) (hn (j + 1)).le)
+
+theorem prod_ne_zero_of_ne_zero (hc : ∀ i, c i ≠ 0) (j : ℕ) : ∏ i ∈ range j, c i ^ N i ≠ 0 :=
+  prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (hc i)
+
+/-- **Lemma 11.45.1, part 3, the leading line** (Volume 9 of the handbook). For the weight `w_{1,j}`, the polynomials `F_j'` and `π(Ψ_j)` have the same leading line. -/
+theorem leadingLine_piPart_toricSeq {p : ℕ} [Fact p.Prime] [CharP k p] {w : (κ → ℤ) →+ Γ}
+    (hn : ∀ i, 0 < w (n i)) (hc : ∀ i, c i ≠ 0) (F₀ : k[(κ → ℤ) × ℕ]) (j : ℕ) :
+    leadingLine (rowWeight w (w (n j))) (piPart p (toricSeq n c N p F₀ j)).coeff.support =
+      leadingLine (rowWeight w (w (n j))) (piPart p (taylorPoly n c F₀ j)).coeff.support := by
+  rw [piPart_toricSeq]
+  exact ((isUnitForm_unitSeq n c N hn j).pow p).leadingLine_mul
+    (pow_ne_zero _ (prod_ne_zero_of_ne_zero c N hc j)) _
+
+/-- **Lemma 11.45.1, part 3, the coefficients** (Volume 9 of the handbook). On the leading line, the coefficients of `F_j'` are those of `π(Ψ_j)` times `u_j ^ p`. -/
+theorem coeff_piPart_toricSeq {p : ℕ} [Fact p.Prime] [CharP k p] {w : (κ → ℤ) →+ Γ}
+    (hn : ∀ i, 0 < w (n i)) (F₀ : k[(κ → ℤ) × ℕ]) (j : ℕ) {a : (κ → ℤ) × ℕ}
+    (ha : a ∈ leadingLine (rowWeight w (w (n j))) (piPart p (taylorPoly n c F₀ j)).coeff.support) :
+    (piPart p (toricSeq n c N p F₀ j)).coeff a =
+      (∏ i ∈ range j, c i ^ N i) ^ p * (piPart p (taylorPoly n c F₀ j)).coeff a := by
+  rw [piPart_toricSeq]
+  exact ((isUnitForm_unitSeq n c N hn j).pow p).coeff_mul_of_mem ha
+
+/-- **Lemma 11.45.1, part 4, the second claim** (Volume 9 of the handbook). `F_j ∈ k[x^{±p}, t_j^p]` if and only if `π(Ψ_j) = 0`. -/
+theorem suppIn_toricSeq_iff {p : ℕ} [Fact p.Prime] [CharP k p] {w : (κ → ℤ) →+ Γ}
+    (hn : ∀ i, 0 < w (n i)) (hc : ∀ i, c i ≠ 0) (F₀ : k[(κ → ℤ) × ℕ]) (j : ℕ) :
+    SuppIn (IsLat p) (toricSeq n c N p F₀ j) ↔ piPart p (taylorPoly n c F₀ j) = 0 := by
+  rw [← piPart_eq_zero_iff, piPart_toricSeq]
+  exact ((isUnitForm_unitSeq n c N hn j).pow p).mul_eq_zero_iff
+    (pow_ne_zero _ (prod_ne_zero_of_ne_zero c N hc j)) _
+
+end UnitSeq
+
+/-! ### The leading line in `ℤ ^ (m + 1)` (Lemma 11.45.1, parts 3 and 4) -/
+
+section Vec
+
+variable {κ : Type*} {Γ : Type*} [AddCommGroup Γ]
+
+/-- The exponent `(A, l)` of `x ^ A t ^ l` as a vector of `ℤ ^ (m + 1)`, with the index `none` for `t`. This is the form of the exponents in `Singularity.T7NewtonHeight`. -/
+def toVec (a : (κ → ℤ) × ℕ) : Option κ → ℤ :=
+  fun o => o.elim (a.2 : ℤ) a.1
+
+theorem toVec_injective : Function.Injective (toVec (κ := κ)) := by
+  intro a b h
+  have h1 : a.1 = b.1 := funext fun i => congrFun h (some i)
+  have h2 : (a.2 : ℤ) = b.2 := congrFun h none
+  exact Prod.ext h1 (by exact_mod_cast h2)
+
+/-- The embedding `toVec`. -/
+def toVecEmb : (κ → ℤ) × ℕ ↪ (Option κ → ℤ) :=
+  ⟨toVec, toVec_injective⟩
+
+/-- **The weight on `ℤ ^ (m + 1)`** with the value `τ` at `t`. On the exponents of `Singularity.T7NewtonHeight` it is the weight `w_{1,j}` of the chart `j`. -/
+def optWeight (w : (κ → ℤ) →+ Γ) (τ : Γ) : (Option κ → ℤ) →+ Γ :=
+  AddMonoidHom.mk' (fun α => w (fun i => α (some i)) + α none • τ) fun α β => by
+    have h : (fun i => (α + β) (some i)) = (fun i => α (some i)) + fun i => β (some i) := rfl
+    show w (fun i => (α + β) (some i)) + (α + β) none • τ =
+      (w (fun i => α (some i)) + α none • τ) + (w (fun i => β (some i)) + β none • τ)
+    rw [h, map_add, Pi.add_apply, add_zsmul]
+    abel
+
+theorem optWeight_toVec (w : (κ → ℤ) →+ Γ) (τ : Γ) (a : (κ → ℤ) × ℕ) :
+    optWeight w τ (toVec a) = rowWeight w τ a := by
+  show w (fun i => a.1 i) + ((a.2 : ℤ)) • τ = w a.1 + a.2 • τ
+  rw [natCast_zsmul]
+
+end Vec
+
+section Bridge
+
+variable {κ : Type*} {Γ : Type*} [AddCommGroup Γ] [LinearOrder Γ] {k : Type*} [Field k]
+
+/-- The exponents of `P` as a finite set of `ℤ ^ (m + 1)`. -/
+def lineData (P : k[(κ → ℤ) × ℕ]) : Finset (Option κ → ℤ) :=
+  P.coeff.support.map toVecEmb
+
+/-- The coefficients of `P` as a function on `ℤ ^ (m + 1)`. -/
+noncomputable def lineCoeff (P : k[(κ → ℤ) × ℕ]) (α : Option κ → ℤ) : k :=
+  P.coeff (fun i => α (some i), (α none).toNat)
+
+theorem lineCoeff_toVec (P : k[(κ → ℤ) × ℕ]) (a : (κ → ℤ) × ℕ) :
+    lineCoeff P (toVec a) = P.coeff a := by
+  show P.coeff (fun i => a.1 i, ((a.2 : ℤ)).toNat) = P.coeff a
+  simp
+
+omit [AddCommGroup Γ] in
+theorem leadingLine_map {A B : Type*} (W : B → Γ) (f : A ↪ B) (S : Finset A) :
+    leadingLine W (S.map f) = (leadingLine (W ∘ f) S).map f := by
+  ext b
+  constructor
+  · intro hb'
+    obtain ⟨hb, h⟩ := mem_leadingLine.1 hb'
+    obtain ⟨a, ha, rfl⟩ := mem_map.1 hb
+    exact mem_map.2
+      ⟨a, mem_leadingLine.2 ⟨ha, fun a' ha' => h (f a') (mem_map_of_mem f ha')⟩, rfl⟩
+  · intro hb'
+    obtain ⟨a, ha, rfl⟩ := mem_map.1 hb'
+    obtain ⟨ha, h⟩ := mem_leadingLine.1 ha
+    refine mem_leadingLine.2 ⟨mem_map_of_mem f ha, fun b' hb' => ?_⟩
+    obtain ⟨a', ha', rfl⟩ := mem_map.1 hb'
+    exact h a' ha'
+
+theorem leadingLine_lineData (w : (κ → ℤ) →+ Γ) (τ : Γ) (P : k[(κ → ℤ) × ℕ]) :
+    leadingLine (optWeight w τ) (lineData P) =
+      (leadingLine (rowWeight w τ) P.coeff.support).map toVecEmb := by
+  have h : (⇑(optWeight w τ) ∘ ⇑toVecEmb) = ⇑(rowWeight w τ) :=
+    funext fun a => optWeight_toVec w τ a
+  rw [lineData, leadingLine_map, h]
+
+/-- The height of the leading line is at most `d` if each exponent of `P` has `l ≤ d`. -/
+theorem height_le_of_suppIn {P : k[(κ → ℤ) × ℕ]} {d : ℕ} (hP : SuppIn (fun a => a.2 ≤ d) P)
+    (w : (κ → ℤ) →+ Γ) (τ : Γ) : height none (leadingLine (optWeight w τ) (lineData P)) ≤ d := by
+  refine Finset.sup_le fun α hα => ?_
+  obtain ⟨a, ha, rfl⟩ := mem_map.1 (mem_leadingLine.1 hα).1
+  show ((a.2 : ℤ)).toNat ≤ d
+  simpa using hP a ha
+
+variable {ι κ' : Type*} (bs : Module.Basis (Option κ') ℤ (ι → ℤ)) {w : (ι → ℤ) →+ Γ}
+  {F F' : Finset (ι → ℤ)} {u u' : (ι → ℤ) → k} {α₀ : ι → ℤ} {a : k}
+
+/-- If two finite sets have the same leading line, with coefficients that differ by the factor `a`, then their polynomials `q` differ by the factor `a`. -/
+theorem linePoly_eq_C_mul (hF : leadingLine w F' = leadingLine w F)
+    (hu : ∀ α ∈ leadingLine w F, u' α = a * u α) :
+    linePoly bs w F' u' α₀ = Polynomial.C a * linePoly bs w F u α₀ := by
+  rw [linePoly, linePoly, hF, mul_sum]
+  refine sum_congr rfl fun α hα => ?_
+  rw [hu α hα, Polynomial.C_mul, mul_assoc]
+
+/-- The nondegeneracy depends only on the leading line and on its polynomial `q` up to a factor `a ≠ 0`. -/
+theorem isDegenerate_congr {p : ℕ} {c : k} (ha : a ≠ 0) (hF : leadingLine w F' = leadingLine w F)
+    (hu : ∀ α ∈ leadingLine w F, u' α = a * u α) :
+    IsDegenerate bs p w F' u' α₀ c ↔ IsDegenerate bs p w F u α₀ c := by
+  have h : ∀ x y : k, (chartC bs α₀ : k) * (a * x) + c * (a * y) =
+      a * ((chartC bs α₀ : k) * x + c * y) := fun x y => by ring
+  simp only [IsDegenerate, linePoly_eq_C_mul bs hF hu, Polynomial.derivative_C_mul,
+    Polynomial.eval_mul, Polynomial.eval_C, h, mul_eq_zero, ha, false_or]
+
+end Bridge
+
+section Indep
+
+variable {κ : Type*} {k : Type*} [Field k] {Γ : Type*} [AddCommGroup Γ] [LinearOrder Γ]
+  [IsOrderedAddMonoid Γ] (n : ℕ → κ → ℤ) (c : ℕ → k) (N : ℕ → ℕ) {p : ℕ} [Fact p.Prime]
+  [CharP k p] {w : (κ → ℤ) →+ Γ}
+
+theorem leadingLine_lineData_toricSeq (hn : ∀ i, 0 < w (n i)) (hc : ∀ i, c i ≠ 0)
+    (F₀ : k[(κ → ℤ) × ℕ]) (j : ℕ) :
+    leadingLine (optWeight w (w (n j))) (lineData (piPart p (toricSeq n c N p F₀ j))) =
+      leadingLine (optWeight w (w (n j))) (lineData (piPart p (taylorPoly n c F₀ j))) := by
+  rw [leadingLine_lineData, leadingLine_lineData, leadingLine_piPart_toricSeq n c N hn hc]
+
+theorem lineCoeff_toricSeq (hn : ∀ i, 0 < w (n i)) (F₀ : k[(κ → ℤ) × ℕ]) (j : ℕ)
+    {α : Option κ → ℤ}
+    (hα : α ∈ leadingLine (optWeight w (w (n j))) (lineData (piPart p (taylorPoly n c F₀ j)))) :
+    lineCoeff (piPart p (toricSeq n c N p F₀ j)) α =
+      (∏ i ∈ range j, c i ^ N i) ^ p * lineCoeff (piPart p (taylorPoly n c F₀ j)) α := by
+  rw [leadingLine_lineData] at hα
+  obtain ⟨a, ha, rfl⟩ := mem_map.1 hα
+  exact (lineCoeff_toVec _ a).trans
+    ((coeff_piPart_toricSeq n c N hn F₀ j ha).trans
+      (congrArg (fun x => (∏ i ∈ range j, c i ^ N i) ^ p * x) (lineCoeff_toVec _ a).symm))
+
+/-- **Lemma 11.45.1, part 3** (Volume 9 of the handbook). The pair `j` of the formal toric process is degenerate for the residue `c'` if and only if the leading line of `π(Ψ_j)` is degenerate for `c'`. Here `bs` is the basis of the chart, for example `chainBasis (n j)`. -/
+theorem isDegenerate_toricSeq_iff [Fintype κ] (bs : Module.Basis (Option κ) ℤ (Option κ → ℤ))
+    (hn : ∀ i, 0 < w (n i)) (hc : ∀ i, c i ≠ 0) (F₀ : k[(κ → ℤ) × ℕ]) (j : ℕ)
+    {α₀ : Option κ → ℤ} {c' : k} :
+    IsDegenerate bs p (optWeight w (w (n j))) (lineData (piPart p (toricSeq n c N p F₀ j)))
+        (lineCoeff (piPart p (toricSeq n c N p F₀ j))) α₀ c' ↔
+      IsDegenerate bs p (optWeight w (w (n j))) (lineData (piPart p (taylorPoly n c F₀ j)))
+        (lineCoeff (piPart p (taylorPoly n c F₀ j))) α₀ c' :=
+  isDegenerate_congr bs (pow_ne_zero _ (prod_ne_zero_of_ne_zero c N hc j))
+    (leadingLine_lineData_toricSeq n c N hn hc F₀ j)
+    fun _ hα => lineCoeff_toricSeq n c N hn F₀ j hα
+
+/-- **Lemma 11.45.1, part 3, the last claim** (Volume 9 of the handbook). For two families of choices `N` and `N'`, the pairs `j` have the same leading line, so the same kind and the same height, and one is degenerate if and only if the other is. So these data do not depend on the choices `N_i`. -/
+theorem toricSeq_indep [Fintype κ] (bs : Module.Basis (Option κ) ℤ (Option κ → ℤ))
+    (N' : ℕ → ℕ) (hn : ∀ i, 0 < w (n i)) (hc : ∀ i, c i ≠ 0) (F₀ : k[(κ → ℤ) × ℕ]) (j : ℕ)
+    {α₀ : Option κ → ℤ} {c' : k} :
+    leadingLine (optWeight w (w (n j))) (lineData (piPart p (toricSeq n c N p F₀ j))) =
+        leadingLine (optWeight w (w (n j))) (lineData (piPart p (toricSeq n c N' p F₀ j))) ∧
+      (IsDegenerate bs p (optWeight w (w (n j))) (lineData (piPart p (toricSeq n c N p F₀ j)))
+          (lineCoeff (piPart p (toricSeq n c N p F₀ j))) α₀ c' ↔
+        IsDegenerate bs p (optWeight w (w (n j))) (lineData (piPart p (toricSeq n c N' p F₀ j)))
+          (lineCoeff (piPart p (toricSeq n c N' p F₀ j))) α₀ c') :=
+  ⟨(leadingLine_lineData_toricSeq n c N hn hc F₀ j).trans
+      (leadingLine_lineData_toricSeq n c N' hn hc F₀ j).symm,
+    (isDegenerate_toricSeq_iff n c N bs hn hc F₀ j).trans
+      (isDegenerate_toricSeq_iff n c N' bs hn hc F₀ j).symm⟩
+
+omit [Fact p.Prime] [CharP k p] [IsOrderedAddMonoid Γ] [LinearOrder Γ] in
+theorem suppIn_row_le_pow {Y : k[(κ → ℤ) × ℕ]} (hY : SuppIn (fun b => b.2 ≤ 1) Y) (l : ℕ) :
+    SuppIn (fun b => b.2 ≤ l) (Y ^ l) := by
+  induction l with
+  | zero =>
+    rw [pow_zero]
+    exact suppIn_one (by simp)
+  | succ l ih =>
+    rw [pow_succ]
+    refine ih.mul hY fun a b ha hb => ?_
+    rw [Prod.snd_add]
+    omega
+
+omit [Fact p.Prime] [CharP k p] [IsOrderedAddMonoid Γ] [LinearOrder Γ] in
+/-- The degree of `Ψ_j` in `T` is at most the degree of `F₀` in `t`. -/
+theorem suppIn_row_taylorPoly {F₀ : k[(κ → ℤ) × ℕ]} {d : ℕ} (hd : SuppIn (fun a => a.2 ≤ d) F₀)
+    (j : ℕ) : SuppIn (fun a => a.2 ≤ d) (taylorPoly n c F₀ j) := by
+  have hY : SuppIn (fun b => b.2 ≤ 1) (arcPart n c j + single (arcM n j, 1) (1 : k)) :=
+    (suppIn_sum _ _ fun i _ => suppIn_single (by simp) _).add (suppIn_single (S := fun b : (κ → ℤ) × ℕ => b.2 ≤ 1) le_rfl _)
+  rw [taylorPoly, substT_eq_sum]
+  refine suppIn_sum _ _ fun a ha => ?_
+  refine (suppIn_single (S := fun b => b.2 = 0) rfl _).mul (suppIn_row_le_pow hY a.2) ?_
+  intro b e hb he
+  rw [Prod.snd_add, hb, zero_add]
+  exact he.trans (hd a ha)
+
+omit [Fact p.Prime] [CharP k p] [IsOrderedAddMonoid Γ] [LinearOrder Γ] in
+theorem suppIn_of_piPart {S : (κ → ℤ) × ℕ → Prop} {P : k[(κ → ℤ) × ℕ]} (h : SuppIn S P) :
+    SuppIn S (piPart p P) := by
+  intro a ha
+  apply h a
+  rw [Finsupp.mem_support_iff] at ha ⊢
+  rw [coeff_piPart] at ha
+  intro h0
+  simp [h0] at ha
+
+/-- **Lemma 11.45.1, part 4, the first claim** (Volume 9 of the handbook). If each exponent `(A, l)` of `F₀` has `l ≤ d`, then the height `h_j` of the leading line of `F_j'` is at most `d`. -/
+theorem height_toricSeq_le (hn : ∀ i, 0 < w (n i)) (hc : ∀ i, c i ≠ 0) {F₀ : k[(κ → ℤ) × ℕ]}
+    {d : ℕ} (hd : SuppIn (fun a => a.2 ≤ d) F₀) (j : ℕ) :
+    height none (leadingLine (optWeight w (w (n j)))
+      (lineData (piPart p (toricSeq n c N p F₀ j)))) ≤ d := by
+  rw [leadingLine_lineData_toricSeq n c N hn hc]
+  exact height_le_of_suppIn (suppIn_of_piPart (suppIn_row_taylorPoly n c hd j)) _ _
+
+end Indep
+
 end T7BoundedArcs
 
 end Singularity
