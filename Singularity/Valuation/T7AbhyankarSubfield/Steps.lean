@@ -68,7 +68,7 @@ theorem exists_det2_eq_one {n : Fin 2 → ℤ} (hn : Int.gcd (n 0) (n 1) = 1) :
   refine ⟨![-Int.gcdB (n 0) (n 1), Int.gcdA (n 0) (n 1)], ?_⟩
   have h := Int.gcd_eq_gcd_ab (n 0) (n 1)
   rw [hn] at h
-  simp only [det2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+  simp only [det2, Matrix.cons_val_zero, Matrix.cons_val_one]
   push_cast at h
   linarith
 
@@ -281,13 +281,14 @@ theorem laurent_ne_zero {F : Type*} [Field F] [Algebra F E] {t : E} (ht : Transc
   have hP0 : P ≠ 0 := by
     intro h0
     have hc := congrArg (fun Q => coeff Q (k i₀ + M).toNat) h0
-    simp only [hP, finset_sum_coeff, coeff_C_mul_X_pow, coeff_zero] at hc
+    simp only [hP, finsetSum_coeff, coeff_C_mul_X_pow, coeff_zero] at hc
     rw [Finset.sum_eq_single i₀] at hc
-    · simp only [if_true] at hc
+    · simp only [ite_true] at hc
       exact hg i₀ hi₀ hc
     · intro i hi hne
-      rw [if_neg]
+      rw [ite_eq_right_iff]
       intro h
+      exfalso
       apply hne
       apply hk hi hi₀
       have h' := congrArg (fun x : ℕ => (x : ℤ)) h
@@ -425,11 +426,17 @@ theorem b2_identity_theta (hW : W ^ p + W = U ^ p * V + U * V ^ p) :
   rw [b2_identity hW]
   refine ⟨fun hB => ?_, fun hA => ?_⟩
   · rw [div_pow]
-    have : (x₃ * (1 + x₂ * U)) ^ p ≠ 0 := pow_ne_zero _ hB
-    field_simp
+    have h : (x₃ * (1 + x₂ * U)) ^ p ≠ 0 := pow_ne_zero _ hB
+    have key : (x₃ * (1 + x₂ * U)) ^ p * ((x₂ * (1 + x₃ * V)) ^ p / (x₃ * (1 + x₂ * U)) ^ p) =
+        (x₂ * (1 + x₃ * V)) ^ p := by
+      rw [mul_div_assoc', mul_div_cancel_left₀ _ h]
+    linear_combination (-U) * key
   · rw [div_pow]
-    have : (x₂ * (1 + x₃ * V)) ^ p ≠ 0 := pow_ne_zero _ hA
-    field_simp
+    have h : (x₂ * (1 + x₃ * V)) ^ p ≠ 0 := pow_ne_zero _ hA
+    have key : (x₂ * (1 + x₃ * V)) ^ p * ((x₃ * (1 + x₂ * U)) ^ p / (x₂ * (1 + x₃ * V)) ^ p) =
+        (x₃ * (1 + x₂ * U)) ^ p := by
+      rw [mul_div_assoc', mul_div_cancel_left₀ _ h]
+    linear_combination (-V) * key
 
 omit hp [CharP E p] in
 /-- **Example 11.54.7, part 2, and Exercise 2** (Volume 9 of the handbook). Let `θ B = A`. Then `x₂ (1 + x₃ V - θ x₃ U) = θ x₃`. If `θ x₃ ≠ 0`, the factor is not `0`, and `x₂ = θ x₃ / (1 + x₃ V - θ x₃ U)`. -/
@@ -569,7 +576,7 @@ theorem dvd_of_derivation_zpow {K : Type*} [Field K] [Algebra K E] (D : Derivati
       smul_zero, add_zero]
   rw [Derivation.leibniz, Derivation.map_algebraMap, smul_zero, add_zero, Derivation.leibniz_pow,
     hy, smul_eq_mul, nsmul_eq_mul, smul_eq_mul, mul_one] at hD
-  have hg' : algebraMap K E g ≠ 0 := (map_ne_zero _).2 hg
+  have hg' : algebraMap K E g ≠ 0 := (_root_.map_ne_zero _).2 hg
   have hn0 : (n : E) = 0 := by
     rcases mul_eq_zero.1 hD with h | h
     · exact absurd h hg'
