@@ -35720,7 +35720,7 @@ status:
     - name: Singularity.T5ExchangeFailureHahn.TowerDegree
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. Theorem 9.71.8, part 1: [K⁽⁰⁾(sₙ) : K⁽⁰⁾] = Qₙ for each n, with K⁽⁰⁾ = h(k(x, t₁)). The handbook proves it with Lemma 9.5.45 for each step. This is a definition of a proposition, not an axiom.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. Theorem 9.71.8, part 1: [K⁽⁰⁾(sₙ) : K⁽⁰⁾] = Qₙ for each n, with K⁽⁰⁾ = h(k(x, t₁)). The handbook proves it with Lemma 9.5.45 for each step. This is a definition of a proposition, not an axiom. T5ExchangeFailureHahn.towerDegree_of_firstLevelAlgebraicDistance proves it from the named statement FirstLevelAlgebraicDistance.'
     - name: Singularity.T5ExchangeFailureHahn.noAlgebraicPointNear_of_towerDegree
       kind: theorem
       status: proved
@@ -35733,6 +35733,82 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and three named statements: TowerDegree, SecondLevelImmediate and ClosureFormFails.'
+    - name: Singularity.T5ExchangeFailureHahn.TP
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. The tower polynomials over a ring: T_{n,0} = X and T_{n,j+1} = T_{n,j}^{q(n-j)} - z T_{n,j} + c(n-j).'
+    - name: Singularity.T5ExchangeFailureHahn.derivative_TP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. If each q(i) is 0 in the ring, then the derivative of T_{n,j} is the constant (-z)^j.'
+    - name: Singularity.T5ExchangeFailureHahn.monic_TP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. Over a domain, with each q(i) ≥ 2, T_{n,j} is monic of degree q(n) q(n-1) ⋯ q(n-j+1).'
+    - name: Singularity.T5ExchangeFailureHahn.valuation_eval_eq_of_lt_roots
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. Kaplansky''s lemma for a valuation v on an algebraically closed field: if v(y - z) < v(y - γ) for each root γ of G, then v(G(z)) = v(G(y)).'
+    - name: Singularity.T5ExchangeFailureHahn.eval_eq_zero_of_conj_of_valued
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. The uniqueness of the extension of a valued embedding to the henselization, as in the proof of Lemma 9.5.45: let s be separable over B and let s'' be a conjugate of s over B such that the B-isomorphism B(s) → B(s'') preserves the valuation ring W of the algebraically closed field Ω. Then each polynomial over h(B) with the root s has the root s''.'
+    - name: Singularity.T5ExchangeFailureHahn.natDegree_minpoly_eq_of_roots
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. If each root of a monic separable polynomial G with the root x is a root of the minimal polynomial of x, then the minimal polynomial of x has the degree of G.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.IsFar
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. For one setting: each β in the Hahn series that is algebraic over K₀ = k(x) has ν(t₁ - β) < 1 = dist(t₁, K₀).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.orderTop_s_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. If ν(t₁ - β) < 1 for each β algebraic over K₀, then ν(sₙ - β) < 1/Qₙ for each n and each β algebraic over K₀.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.lt_orderTop_of_Bop_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. The other roots sₙ + w of the tower polynomial Tₙ(X) - t₁ have ν(w) > 1/Qₙ.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.orderTop_eval_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. The valued conjugation over K₀(t₁): if sₙ + w is a root of Tₙ(X) - t₁, then ν(P(sₙ + w)) = ν(P(sₙ)) for each polynomial P with coefficients in K₀(t₁). The K₀-isomorphism K₀(sₙ) → K₀(sₙ + w) of the transcendental elements preserves the values by Kaplansky''s lemma, and it fixes t₁.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.finrank_eq_Qn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. Theorem 9.71.8, part 1, for one setting, from IsFar: [h(E)(sₙ) : h(E)] = Qₙ with E = k(x, t₁). The polynomial Tₙ(X) - t₁ over E is separable of degree Qₙ, and each of its roots is a conjugate of sₙ over h(E).'
+    - name: Singularity.T5ExchangeFailureHahn.FirstLevelAlgebraicDistance
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. For each setting, each β in the Hahn series that is algebraic over K₀ = k(x) has ν(t₁ - β) < 1. The handbook gets it from Lemma 9.5.47 (dist(t₁, K₀) = 1 and the approximation type of t₁ over K₀ is transcendental) and Lemma 9.6.1, part 1 (Kaplansky). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.towerDegree_of_firstLevelAlgebraicDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. FirstLevelAlgebraicDistance gives the named statement TowerDegree (Theorem 9.71.8, part 1).'
+    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_of_firstLevelAlgebraicDistance
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and three named statements: FirstLevelAlgebraicDistance, SecondLevelImmediate and ClosureFormFails. TowerDegree is not a hypothesis.'
+    - name: Singularity.T5ExchangeFailureHahn.finrank_henselization_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. The degree over the henselization: let G be a monic separable polynomial over E with the root s, and assume that each root r of G has g(r) ∈ W ↔ g(s) ∈ W and g(r) = 0 ↔ g(s) = 0 for each g in E[X]. Then [h(E)(s) : h(E)] = deg G.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.GE
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. The tower polynomial Tₙ(X) - t₁ over E = k(x, t₁).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.monic_GE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. Tₙ(X) - t₁ is monic of degree Qₙ.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.separable_GE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. Tₙ(X) - t₁ is separable over E: its derivative is the constant (-z)ⁿ ≠ 0.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.coe_aeval_GE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. The value of Tₙ(r) - t₁ in the Hahn series, for r in Ω, is Bₙ,ₙ(r - sₙ).'
     - name: Singularity.T5KindOne.laurentMonomial_mul_pi
       kind: theorem
       status: proved

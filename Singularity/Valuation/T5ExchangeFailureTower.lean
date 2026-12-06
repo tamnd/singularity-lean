@@ -28,7 +28,7 @@ This file is part of the Lean work on Target T5 (milestone S13, issue #678). It 
 
 ## What is not proved
 
-* `TowerDegree` itself.
+* `TowerDegree` itself. `Singularity.Valuation.T5ExchangeFailureDegree` proves it from the smaller named statement `FirstLevelAlgebraicDistance` (`towerDegree_of_firstLevelAlgebraicDistance`).
 * `SecondLevelImmediate` (Theorem 9.71.8, part 4) and `ClosureFormFails` (Theorem 9.71.9, part 4). `HahnAlgClosed` ([Kap42]) stays a hypothesis of the final theorem.
 
 ## References

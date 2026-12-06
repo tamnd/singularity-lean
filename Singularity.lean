@@ -827,6 +827,7 @@ import Singularity.Valuation.T5ExchangeFailure
 import Singularity.Valuation.T5ExchangeFailureHahn
 import Singularity.Valuation.T5ExchangeFailureParts
 import Singularity.Valuation.T5ExchangeFailureTower
+import Singularity.Valuation.T5ExchangeFailureDegree
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5FullGoodRing
 import Singularity.Valuation.T5KindOneM
