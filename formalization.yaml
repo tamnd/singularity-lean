@@ -37191,8 +37191,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Corollary 9.84.7, part 4: a test for value-transcendence by a coordinate that vanishes on the values of K.'
     - name: Singularity.T5MAscent.ValueTranscendentalAscent
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Theorem 9.84.1, part 2, for one element: M goes up along a value-transcendental adjunction. Its proof in the handbook uses Lemma 11.31.2 and Proposition 11.31.4, which are not in Lean. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Theorem 9.84.1, part 2, for one element: M goes up along a value-transcendental adjunction. This is a definition of a proposition, not an axiom. Proved as T5ValueAscent.valueTranscendentalAscent.'
     - name: Singularity.T5MAscent.hasPropertyM_of_padding
       kind: theorem
       status: proved
@@ -37221,6 +37221,54 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along value-transcendental adjunctions. Proposition 9.84.8, part 1, and Exercise 3 of Section 9.84: the choice (f) fails for a large q.'
+    - name: Singularity.T5ValueAscent.exists_signChart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, Theorem 9.84.1, part 2, by one chart. Lemma 11.31.2, the part on the lattice (the sign chart): for a group map w from Z^iota to an ordered group and a finite set D of exponents, there are exponents beta_i with w(beta_i) > 0 and a basis r_l of the kernel such that each exponent is a sum of them, with nonnegative coefficients b_i(d) for each d in D with w(d) >= 0.'
+    - name: Singularity.T5ValueAscent.exists_signChart_valuation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, Theorem 9.84.1, part 2, by one chart. The sign chart for the map a to v(x^a) on Laurent monomials: monomials x^beta_i of value < 1 and monomials x^r_l of value 1.'
+    - name: Singularity.T5ValueAscent.isState_locSubalgebra
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, Theorem 9.84.1, part 2, by one chart. Lemma 11.31.2, the part on the ring: the localization L of k[G] at the elements of value 1, with a set D of at most trdeg_k F elements of value < 1 such that each generator is a constant modulo (D), gives a state (L, D).'
+    - name: Singularity.T5ValueAscent.exists_chart_of_rep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, Theorem 9.84.1, part 2, by one chart. The chart: from chart representations x^a phi / psi of the elements of a finite set T in the family x = (y, E), there is a state (L, D_L) of F such that each element of T is a monomial and each element of T of value at most 1 lies in L.'
+    - name: Singularity.T5ValueAscent.exists_polyRep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, Theorem 9.84.1, part 2, by one chart. Lemma 6.16.1 for one variable in the chart family: P(y) = x^a phi with phi of value 1, if the coefficients of P are monomials of a state of K.'
+    - name: Singularity.T5ValueAscent.exists_rep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, Theorem 9.84.1, part 2, by one chart. Each element of a finite set of nonzero elements of K(y) has a chart representation in the family (y, E) of a state (B, E) of K that M(K) gives.'
+    - name: Singularity.T5ValueAscent.exists_chart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, Theorem 9.84.1, part 2, by one chart. The chart step: M(K) and a finite set T of nonzero elements of F = K(y) give a state (L, D_L) of F in which each element of T is a monomial and each element of T of value at most 1 lies in L.'
+    - name: Singularity.T5ValueAscent.hasPropertyM_of_isValueTranscendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, Theorem 9.84.1, part 2, by one chart. Theorem 9.84.1, part 2, for one element: if the residue field of V is k and y is value-transcendental over K with F = K(y), then M(K) gives M(F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValueAscent.valueTranscendentalAscent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, Theorem 9.84.1, part 2, by one chart. Theorem 9.84.1, part 2, for one element: the named statement T5MAscent.ValueTranscendentalAscent holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValueAscent.hasPropertyM_of_padding'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, Theorem 9.84.1, part 2, by one chart. Proposition 9.84.6, part 2: M of the core gives M of the padding, without the hypothesis ValueTranscendentalAscent.'
+    - name: Singularity.T5ValueAscent.not_hasPropertyM_core'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, Theorem 9.84.1, part 2, by one chart. Proposition 9.84.6, part 2, the second form: if M fails for the padding, then M fails for the core, without the hypothesis ValueTranscendentalAscent.'
+    - name: Singularity.T5ValueAscent.hasPropertyM_of_kernelCase'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, Theorem 9.84.1, part 2, by one chart. Corollary 9.84.7, part 4: in the kernel case M of the field E_i gives M(F), without the hypothesis ValueTranscendentalAscent.'
     - name: Singularity.T5ExchangeCellFour.memClosure_of_isAlgebraic_base
       kind: theorem
       status: proved
