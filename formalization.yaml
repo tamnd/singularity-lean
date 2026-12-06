@@ -42214,6 +42214,36 @@ status:
       target: G10
       status: proved
       note: 'Target G10 of the general target tree. A sequence of blowups in the sense of Singularity.IsBlowupSequence is a sequence of blowups with a boundary that starts from the empty boundary. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G10Invariants.MohBoundInDim
+      kind: statement
+      target: G10.8
+      status: proved
+      note: 'Sub-target G10.8 of the general target tree, Moh''s bound in dimension n for the prime p: after a point blowup of a clean polynomial of order at least q = p^e, the residual order goes up by at most p^(e-1). This is a definition of a proposition, not an axiom. It is proved by mohBoundInDim_holds.'
+    - name: Singularity.General.G10Invariants.MohBoundNotDvdInDim
+      kind: statement
+      target: G10.8
+      status: proved
+      note: 'Sub-target G10.8 of the general target tree. If q = p^e does not divide the order of F, the residual order does not go up after a point blowup. This is a definition of a proposition, not an axiom. It is proved by mohBoundNotDvdInDim_holds.'
+    - name: Singularity.General.G10Invariants.mohBoundInDim_holds
+      kind: theorem
+      target: G10.8
+      status: proved
+      note: 'Sub-target G10.8 of the general target tree. Moh''s bound holds for each prime p and each n, from Singularity.residualOrderAlong_pointChart_le. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G10Invariants.mohBoundNotDvdInDim_holds
+      kind: theorem
+      target: G10.8
+      status: proved
+      note: 'Sub-target G10.8 of the general target tree. The case where q does not divide the order, from Singularity.residualOrderAlong_pointChart_le_of_not_dvd. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G10Invariants.moh_bound_of_mohBoundInDim
+      kind: theorem
+      target: G10.8
+      status: proved
+      note: 'Sub-target G10.8 of the general target tree. MohBoundInDim for each p and n gives Singularity.moh_bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G10Invariants.residualOrderAlong_pointChart_le_add_one_of_logJacobian
+      kind: theorem
+      target: G10.8
+      status: proved
+      note: 'Sub-targets G10.2 and G10.8 of the general target tree. The case e = 1 of Moh''s bound by the log-Jacobian route of note 03, Theorem 3.12, with no hypothesis F /= 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.classOEmpty_of_termination
       kind: theorem
       status: proved
