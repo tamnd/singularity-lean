@@ -19,6 +19,7 @@ This file is a step to Target T5 of the milestone S13 (issue #678). It proves Th
 * `exists_signChart_valuation`: the same statement for the map `a ↦ v(x^a)`, with Laurent monomials. The monomials `x^{β_i}` have value `< 1`, and the monomials `x^{r_l}` have value `1`.
 * `isState_locSubalgebra`: the regular chart ring. Let `L` be the localization of `k[G]` at the elements of value `1`, with the fraction field `F`. Let `D` be a finite set of elements of `L` of value `< 1`, with at most `trdeg_k F` elements, such that each element of `G` is a constant modulo the ideal `(D)`. Then `(L, D)` is a state.
 * `exists_chart`: the chart step. Let `F = K(y)` with `y` value-transcendental over `K`, and let M(`K`) hold. For each finite set `T` of nonzero elements of `F` there is a state `(L, D)` of `F` such that each element of `T` is a monomial of `(L, D)`, and each element of `T` of value at most `1` lies in `L`.
+* `hasPropertyM_of_isValueTranscendental`: Theorem 9.84.1, part 2, for one element, with the residue field `k` as the only hypothesis on `V`.
 * `valueTranscendentalAscent`: Theorem 9.84.1, part 2, for one element. The named statement `ValueTranscendentalAscent` holds.
 * `hasPropertyM_of_padding'`, `not_hasPropertyM_core'` and `hasPropertyM_of_kernelCase'`: Proposition 9.84.6, part 2, and Corollary 9.84.7, part 4, without the hypothesis `ValueTranscendentalAscent`.
 

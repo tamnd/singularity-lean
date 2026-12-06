@@ -28,7 +28,7 @@ The values are in multiplicative notation: a larger additive value is a smaller 
 
 ## What is not proved
 
-* Theorem 9.84.1, part 2, is the named statement `ValueTranscendentalAscent`. Its proof in the handbook uses Proposition 11.31.4 (M and MG), Lemma 11.31.2 (the sign chart of a good ring) and Lemma 6.16.1. Lemma 11.31.2 and Proposition 11.31.4 for a general corank are not in Lean. Lemma 3.45.17 for one variable is in Lean (`Singularity.PolynomialState.exists_isState_polynomial`), and the algebraic part of Lemma 6.16.1 is proved here.
+* Theorem 9.84.1, part 2, is the named statement `ValueTranscendentalAscent` here. It is proved in `Singularity.Valuation.T5ValueAscent` (`Singularity.T5ValueAscent.valueTranscendentalAscent`), with one chart and without Proposition 11.31.4. The same file has the forms of `hasPropertyM_of_padding`, `not_hasPropertyM_core` and `hasPropertyM_of_kernelCase` without this hypothesis. Theorem 9.84.1, part 2, for a family of `r` elements is not written in Lean.
 * Theorem 9.84.1, part 3, Corollary 9.84.3, Proposition 9.84.4 and Proposition 9.84.9.
 * Proposition 9.84.6, part 1, and Corollary 9.84.7, parts 2, 3 and 5. They are statements on the choices of Setting 9.71.6, which is not in Lean.
 
@@ -188,7 +188,7 @@ section Padding
 
 /-- **M goes up along a value-transcendental adjunction** (Volume 9, Theorem 9.84.1, part 2, of the handbook, for one element). Let `k` be algebraically closed, and let `(F, V)` be a valued function field over `k` of rank 1 with the residue field `k`. Let `K ⊆ F` be a subfield over `k` with a nontrivial valuation, and let `F = K(y)` with `y` value-transcendental over `K`. If M(`K`) holds, then M(`F`) holds.
 
-This is a definition of a proposition, not an axiom. The handbook proves it from Proposition 11.31.4 (M and MG), Lemma 3.45.17, Lemma 6.16.1 and Lemma 11.31.2 (the sign chart of a good ring). Lemma 11.31.2 and Proposition 11.31.4 for a general corank are not in Lean. The algebraic part of Lemma 6.16.1 and of Step 4 is proved in this file (`exists_valuation_aeval_eq`). The case of a family `y` of `r` elements follows by induction on `r`. -/
+This is a definition of a proposition, not an axiom. The handbook proves it from Proposition 11.31.4 (M and MG), Lemma 3.45.17, Lemma 6.16.1 and Lemma 11.31.2 (the sign chart of a good ring). It is proved in Lean as `Singularity.T5ValueAscent.valueTranscendentalAscent`, with one chart. The algebraic part of Lemma 6.16.1 and of Step 4 is proved in this file (`exists_valuation_aeval_eq`). The case of a family `y` of `r` elements follows by induction on `r`. -/
 def ValueTranscendentalAscent : Prop :=
   ∀ (k F : Type u) [Field k] [IsAlgClosed k] [Field F] [Algebra k F] (V : ValuationSubring F),
     (∀ a : k, algebraMap k F a ∈ V) → ringKrullDim V = 1 →
