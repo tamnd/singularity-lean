@@ -46404,3 +46404,63 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Theorem 9.87.5 of the handbook with the repair R2 (b) of the referee report on the note tstar. CompletionFlatness gives IsolationCriterion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.not_transcendental_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 of the handbook. If F is algebraic over k and G is finite over F, then no element of G is transcendental over a subfield V of G that contains k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.not_qfChartChoices_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 of the handbook. If F is algebraic over k, then QFChartChoices is false, because a level needs an element that is transcendental over V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.hres_self
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5 of the handbook. For k = F the residue hypothesis of qfChartCore_of_ringKrullDim holds with c = x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.isNontrivial_valuation_padic_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 of the handbook. The 2-adic valuation of Q_2 is not trivial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.exists_counterexample
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5 of the handbook. For F = k = Q_2 with its 2-adic valuation ring, which has dimension 1, and Omega the algebraic closure of Q_2, all hypotheses of qfChartCore_of_ringKrullDim hold and QFChartChoices is false. So the data of Setting (H) are missing hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.IsKrasnerTower
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.96.1 (R0), (R1) and (R4), Lemma 9.96.3 and Theorem 4.1.1 of the handbook. For each y not 0 there are G in Ext(F), a level V of G with M(V), and b in V with V inside F(b) and v(t - b) < v(y). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5QFLevelState.IsKrasnerTower.isDenseTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Example 9.96.5 and Theorem 9.96.14 of the handbook. A Krasner tower is a dense tower. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.exists_minpoly_of_mem_henselExt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Step 2, of the handbook. The minimal polynomial over F of an element of G in Ext(F) is monic, irreducible and the product of distinct linear factors over Omega. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.exists_isQFLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Steps 2 and 3, and Theorem 9.85.14, Step 2, of the handbook. A Krasner tower of t gives a level IsQFLevel for each finite set of nonzero elements of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.isMonomial_of_isLaterState
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Definition 3.45.2 of the handbook. A monomial of a state is a monomial of each later state. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.isTotallyOrderedByDivisibility_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 3.45 of the handbook. Total order by divisibility goes to a larger ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.IsQFChartRefinement
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Corollary 3.58.15, as Construction 9.96.9, Step 12, and Proposition 9.96.10 use it. Each state of V has a later state with a regular system of parameters (u, w), w not in u and u inside F. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5QFLevelState.exists_isQFState
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, parts 1 and 2, and Theorem 9.85.14, Step 3, of the handbook. M(V) and IsQFChartRefinement give a state IsQFState for each finite set Sigma_V of nonzero elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.exists_isQFLevel_isQFState
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5, parts 1 and 2, of the handbook. A Krasner tower and IsQFChartRefinement give the level and the state of QFChartChoices together. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFLevelState.exists_isQFLevel_isQFState_of_ringKrullDim
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5, parts 1 and 2, of the handbook. The level and the state for a valuation ring of dimension 1, with an element of B of value less than 1. The axioms are propext, Classical.choice and Quot.sound.'
