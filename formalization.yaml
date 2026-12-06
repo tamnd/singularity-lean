@@ -43984,3 +43984,88 @@ status:
       target: G8.2
       status: proved
       note: 'Sub-target G8.2 of the general target tree (issue #1287), note 31, Corollary 3.6, part 1, in topological form. If no component with generic point in A ∩ U meets L, then there is no bad chain, so (A^w) holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.PerfIndepTop
+      kind: statement
+      target: G6.1
+      status: open
+      note: 'Target G6.1(a), issue #1298. If (E_inf, t) is a step of degree p, it is independent. This is a definition of a proposition, not an axiom. It is known on paper (note 33, Theorem B(4)); the core over a field closed under p-th roots is isIndependent_of_perfect.'
+    - name: Singularity.General.G6Defect.PerfIndepDistance
+      kind: statement
+      target: G6.1
+      status: open
+      note: 'Target G6.1(b), issue #1298. A dependent level of the perfection tower raises the distance. This is a definition of a proposition, not an axiom. It is known on paper (note 33, Theorem B(1)).'
+    - name: Singularity.General.G6Defect.PerfIndepTerminates
+      kind: statement
+      target: G6.1
+      status: open
+      note: 'Target G6.1(c), issue #1298. Some level of the perfection tower has the letter I, X or C. This is a definition of a proposition, not an axiom. It is false in general (note 38, Theorems 2.1 and 3.4), so it is recorded, not a target.'
+    - name: Singularity.General.G6Defect.PerfectionTowerTerminates
+      kind: statement
+      target: G6.1
+      status: open
+      note: 'Target G6.1(c), Gap 1 of note 33 in the form of Corollary 6.1, issue #1298. The level cuts of a step of degree p are eventually constant. This is a definition of a proposition, not an axiom. It is false in general (note 38, Theorems 2.1 and 3.4), so it is recorded, not a target.'
+    - name: Singularity.General.G6Defect.IndepChain
+      kind: statement
+      target: G6.2
+      status: open
+      note: 'Target G6.2, issue #1298. The chains of independent steps of handbook Corollary 14.26.11 are finite. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.General.G6Defect.AlmostEtale
+      kind: statement
+      target: G6.3
+      status: open
+      note: 'Target G6.3, issue #1298. Local uniformization descends along a Galois Artin-Schreier extension with independent defect. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.General.G6Defect.HenselianDescent
+      kind: statement
+      target: G6.4
+      status: open
+      note: 'Target G6.4 (HD), issue #1298. Local uniformization descends from a finite extension inside the henselization. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.General.G6Defect.StepRootAscent
+      kind: statement
+      target: G6
+      status: open
+      note: 'Target G6, Gap 2 of note 33, issue #1298. Local uniformization goes up along the p-th root of a step generator. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.General.G6Defect.NormalizedTraceValuationLe
+      kind: statement
+      target: G6
+      status: open
+      note: 'Target G6, Lemma 3.1 of note 33, issue #1299. Over a henselian field the normalized trace of an extension of degree prime to p does not lower values. This is a definition of a proposition, not an axiom. It is proved on paper, not in Lean.'
+    - name: Singularity.General.G6Defect.PrimeToPKeepsKind
+      kind: statement
+      target: G6
+      status: open
+      note: 'Target G6, Theorem A of note 33, issue #1299. Base change of degree prime to p keeps the degree, the kind and the distance of a pseudo Cauchy sequence of degree p over a henselian field. This is a definition of a proposition, not an axiom. It is proved on paper, not in Lean.'
+    - name: Singularity.General.G6Defect.isIndependent_of_perfect
+      kind: theorem
+      target: G6.1
+      status: proved
+      note: 'Target G6.1(a), issue #1298. Over a field closed under p-th roots each pseudo Cauchy sequence of degree p is independent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.levelCut_mono
+      kind: theorem
+      target: G6.1
+      status: proved
+      note: 'Target G6.1(c), issue #1298. In characteristic p the level cuts of note 33, Corollary 6.1 increase with the level. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.not_hasLimitIn_of_retraction
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, Lemma 3.2 of note 33 in the abstract form, issue #1299. A valuation retraction from K'' to K sends a limit in K'' to a limit in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.isDependent_iff_of_retraction
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, Theorem A(2) of note 33 in the abstract form, issue #1299. With valuation retractions from K'' to K and from K''^(1/p) to K^(1/p), a pseudo Cauchy sequence in K with no limit in K is dependent over K'' if and only if it is dependent over K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.hasValuationRetraction_of_normalizedTrace
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, issue #1299. NormalizedTraceValuationLe gives a valuation retraction, the normalized trace. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.pseudoCauchy_noLimit_of_coprime_degree
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, Lemma 3.2 of note 33, issue #1299, with Lemma 3.1 (NormalizedTraceValuationLe) as a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.isDependent_iff_of_coprime_degree
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, Theorem A(2) of note 33, issue #1299, with Lemma 3.1 (NormalizedTraceValuationLe) as a hypothesis and with K^(1/p) henselian and [K''^(1/p) : K^(1/p)] prime to p as hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
