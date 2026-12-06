@@ -27225,6 +27225,62 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, Volume 9, Section 14.22 of the handbook. Lemma 14.22.8, the step on the normal hull: the integral closure of D in L and the integral closure B prime of C0 in L have the same local ring at the center of v. The existence of the normal affine model B and the claim on regularity are not in Lean. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KummerKeyPolynomials.keyPoly
+      kind: definition
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.23 of the handbook. Proposition 14.23.1, the definition of the key polynomial Q_n in R[u][X], with no roots of unity: the characteristic polynomial of P_n(C_u), where C_u is the matrix of the multiplication by T on R[u][T]/(T^(l^n) - u). This is the norm form of the product formula of the handbook, and keyPoly_map_eq_prod proves that the two agree. This is a definition. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KummerKeyPolynomials.keyPoly_monic
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.23 of the handbook. Proposition 14.23.1, part 1: Q_n is monic. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KummerKeyPolynomials.keyPoly_natDegree
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.23 of the handbook. Proposition 14.23.1, part 1: Q_n has degree l^n over each nontrivial commutative ring. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KummerKeyPolynomials.keyPoly_map
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.23 of the handbook. Q_n commutes with each ring map of the coefficients, so Q_n over k is the image of Q_n over the integers. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KummerKeyPolynomials.keyPoly_map_eq_prod
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.23 of the handbook. Proposition 14.23.1, the product formula: over a domain B with a primitive l^n-th root of unity zeta and a nonzero t, the substitution u = t^(l^n) turns Q_n into the product of X - P_n(zeta^j t) for j < l^n. The handbook takes B to be the Hahn field and t = u^(l^(-n)). This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KummerKeyPolynomials.keyPoly_map_eq_prod_nthRoots
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.23 of the handbook. Proposition 14.23.1, the product formula as a product over the group of l^n-th roots of unity, for l > 0. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KummerKeyPolynomials.keyPoly_zero
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.23 of the handbook. Proposition 14.23.1, part 1: Q_0 = X. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KummerKeyPolynomials.keyPoly_one
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.23 of the handbook. Proposition 14.23.1, part 1: Q_1 = X^l - u^(l - 1) for l > 0, over each commutative ring. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KummerKeyPolynomials.keyPoly_two_two
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.23 of the handbook. The formula after Proposition 14.23.1: for l = 2, Q_2 = X^4 - 2uX^2 - 4u^2X + u^2 - u^3, over each commutative ring. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KummerKeyPolynomials.reduction_two_one
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.24 of the handbook. Remark 14.24.2, the first identity: Q_1(U^2; U(1 + X_1)) = U^2 Q_0(U; X_1)(2 + X_1), so E_1 = 2 + X_1. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KummerKeyPolynomials.reduction_two_two
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.24 of the handbook. Remark 14.24.2, the second identity: Q_2(U^2; U(1 + X_1)) = U^4 Q_1(U; X_1)((X_1 + 2)^2 + U), so E_2 = (X_1 + 2)^2 + U. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KummerKeyPolynomials.exists_reduction_identity
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.24 of the handbook. Lemma 14.24.1, the reduction identity, over each commutative ring R for each l >= 2 and n >= 1: there is E_n in R[U][X_1] with Q_n(U^l; U^(l - 1)(1 + X_1)) = U^((l - 1) l^n) Q_(n-1)(U; X_1) E_n and E_n(0, 0) = l^(l^(n-1)). The handbook states it over k for a prime l other than p. The proof works over the complex numbers and transfers the identity to the integers by division by the monic Q_(n-1). This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KummerKeyPolynomials.isUnit_natCast_of_charP
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.24 of the handbook. A helper for Lemma 14.24.1: if R has prime characteristic p and l is a prime other than p, then l is a unit of R. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KummerKeyPolynomials.exists_reduction_identity_isUnit
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702, Volume 9, Section 14.24 of the handbook. Lemma 14.24.1 with the unit claim: if l is a unit of R, then E_n(0, 0) is a unit of R. With isUnit_natCast_of_charP this gives the claim that E_n(0, 0) is not zero in k for l other than p. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T9Assembly.TaylorBound
       kind: statement
       status: proved
