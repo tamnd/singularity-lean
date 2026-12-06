@@ -271,7 +271,167 @@ theorem s_mem_henselization [IsAlgClosed (HahnSeries ℝ k)] {N : IntermediateFi
     have hmem := T5OneStep.mem_of_krasner_of_isHenselianIn S.W.valuation hH le_rfl hsep hη hyO hK
     exact S.mem_map_ψ.2 hmem
 
+
+/-! ### The radii are bounded -/
+
+omit [CharP k p] in
+/-- `θₙ₊₁ < 2⁻ⁿ`, since `qₙ₊₁ ≥ 4 · 2ⁿ`. -/
+theorem θ_lt_pow (i : ℕ) : S.θ (i + 1) < (1 / 2 : ℝ) ^ i := by
+  have h := S.θ_lt (i + 1) (by omega)
+  have hqN : 4 * 2 ^ i ≤ qn S.q₁ (i + 1) := by
+    have h1 : 16 ^ (i + 1) ≤ qn S.q₁ (i + 1) := by
+      rw [qn, Nat.add_sub_cancel]
+      calc 16 ^ (i + 1) ≤ 16 ^ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (Nat.lt_two_pow_self)
+        _ ≤ S.q₁ ^ 2 ^ i := Nat.pow_le_pow_left S.le_q₁ _
+    have h2 : 4 * 2 ^ i ≤ 16 ^ (i + 1) := by
+      calc 4 * 2 ^ i ≤ 16 * 16 ^ i :=
+            Nat.mul_le_mul (by norm_num) (Nat.pow_le_pow_left (by norm_num) i)
+        _ = 16 ^ (i + 1) := by ring
+    omega
+  have hq : (4 * 2 ^ i : ℝ) ≤ qn S.q₁ (i + 1) := by exact_mod_cast hqN
+  have h2i : (0 : ℝ) < 2 ^ i := by positivity
+  have h1i : (1 : ℝ) ≤ 2 ^ i := one_le_pow₀ (by norm_num)
+  rw [kap] at h
+  have e1 : 1 / ((qn S.q₁ (i + 1) : ℝ) - 1) ≤ 1 / (3 * 2 ^ i) :=
+    one_div_le_one_div_of_le (by positivity) (by linarith)
+  have e2 : 1 / (qn S.q₁ (i + 1) : ℝ) ≤ 1 / (4 * 2 ^ i) :=
+    one_div_le_one_div_of_le (by positivity) hq
+  have e3 : 1 / (3 * 2 ^ i : ℝ) + 1 / (4 * 2 ^ i) < 1 / 2 ^ i := by
+    rw [div_add_div _ _ (by positivity) (by positivity), div_lt_div_iff₀ (by positivity) h2i]
+    nlinarith
+  rw [one_div_pow]
+  linarith
+
+omit [CharP k p] in
+/-- **The radii are bounded**: `ρₙ < 3` (Theorem 9.71.8, part 2, gives `ρ < 1/4`). -/
+theorem rho_lt_three (n : ℕ) :
+    (an k S.θ S.s (n + 1) - an k S.θ S.s n).orderTop < ((3 : ℝ) : WithTop ℝ) := by
+  rw [S.toFexData.orderTop_an_succ_sub n, WithTop.coe_lt_coe]
+  have h1 : ∑ i ∈ Finset.range n, S.θ (i + 1) ≤ 2 :=
+    le_trans (Finset.sum_le_sum fun i _ => (S.θ_lt_pow i).le) (sum_geometric_two_le n)
+  have h2 : sig S.q₁ S.ε (n + 1) < 1 := by
+    rw [sig]
+    exact lt_of_le_of_lt (div_le_self (S.ε_pos _).le (S.one_le_Qn _)) (S.ε_lt_one _)
+  linarith
+
+/-! ### Steps 5 and 7: the degrees of the tower -/
+
+omit [CharP k p] in
+/-- `n < Qₙ`, since each `qᵢ ≥ 2`. -/
+theorem lt_Qn (n : ℕ) : n < Qn S.q₁ n := by
+  induction n with
+  | zero => simp [Qn]
+  | succ n ih =>
+    have hq : 2 ≤ qn S.q₁ (n + 1) := le_trans (by norm_num) (S.le_q₁.trans (le_qn _ _))
+    rw [Qn, Finset.prod_range_succ, ← Qn]
+    nlinarith
+
+omit [CharP k p] in
+/-- **The degrees give an element outside `h(E(a))`.** Assume `[h(E)(sₙ) : h(E)] = Qₙ` for each `n`. Let `a ∈ Ω` be algebraic over `E`. Then some `sₙ` is not in `h(E(a))`. The field `h(E)(a)` is henselian, since it is algebraic over the henselian field `h(E)`, and it contains `E(a)`. So it contains `h(E(a))`, and it is finite over `h(E)`. -/
+theorem exists_not_mem_henselization [IsAlgClosed (HahnSeries ℝ k)]
+    (hT : ∀ n, Module.finrank (henselization S.W.valuation (baseIn k S.Om S.x S.u₁))
+      (adjoin (henselization S.W.valuation (baseIn k S.Om S.x S.u₁)) {S.sO n}) = Qn S.q₁ n)
+    {a : S.Om} (ha : IsAlgebraic (baseIn k S.Om S.x S.u₁) a) :
+    ∃ n, S.sO n ∉ henselization S.W.valuation (baseIn k S.Om S.x S.u₁ ⊔ adjoin k {a}) := by
+  have : IsAlgClosed S.Om := IsAlgClosure.isAlgClosed S.F
+  set E := baseIn k S.Om S.x S.u₁ with hEdef
+  set hE := henselization S.W.valuation E with hhE
+  have hEhE : E ≤ hE := (isHenselizationIn_henselization _ _).le
+  have hint : IsIntegral hE a := (T1Perturbation.isAlgebraic_of_le hEhE ha).isIntegral
+  have : FiniteDimensional hE (adjoin hE {a}) := adjoin.finiteDimensional hint
+  have : Algebra.IsAlgebraic hE (adjoin hE {a}) := Algebra.IsAlgebraic.of_finite _ _
+  obtain ⟨n, hn⟩ : ∃ n, Module.finrank hE (adjoin hE {a}) < Qn S.q₁ n :=
+    ⟨_, S.lt_Qn (Module.finrank hE (adjoin hE {a}))⟩
+  refine ⟨n, fun hmem => ?_⟩
+  have hL : IsHenselianIn S.W.valuation ((adjoin hE {a}).restrictScalars k) :=
+    isHenselianIn_restrictScalars_of_isAlgebraic S.W.valuation
+      (isHenselizationIn_henselization _ _).isHenselianIn _
+  have hle : E ⊔ adjoin k {a} ≤ (adjoin hE {a}).restrictScalars k := by
+    refine sup_le (fun c hc => ?_) ?_
+    · exact (adjoin hE {a}).algebraMap_mem ⟨c, hEhE hc⟩
+    · rw [adjoin_le_iff, Set.singleton_subset_iff]
+      exact mem_adjoin_simple_self hE a
+  have hmem' : S.sO n ∈ adjoin hE {a} :=
+    (isHenselizationIn_henselization _ _).le_of_isHenselianIn _ hL hle hmem
+  have hsub : adjoin hE {S.sO n} ≤ adjoin hE {a} := adjoin_simple_le_iff.2 hmem'
+  have h1 := finrank_le_of_le_right hsub
+  rw [hT n] at h1
+  omega
+
+/-- **Theorem 9.71.8, part 3** (Step 5 of its proof), from the degrees of the tower. `t₂ ∉ cl(t₁)`: each `α` algebraic over `E` has `ν(t₂ - α) < 3`. -/
+theorem noAlgebraicPointNear_of [IsAlgClosed (HahnSeries ℝ k)]
+    (hT : ∀ n, Module.finrank (henselization S.W.valuation (baseIn k S.Om S.x S.u₁))
+      (adjoin (henselization S.W.valuation (baseIn k S.Om S.x S.u₁)) {S.sO n}) = Qn S.q₁ n) :
+    ¬ MemClosure S.W (baseIn k S.Om S.x S.u₁) (algebraMap S.F S.Om S.u₂) := by
+  refine not_not.2 ⟨algebraMap S.F S.Om (S.x 0 ^ 3),
+    (_root_.map_ne_zero _).2 (pow_ne_zero _ (S.x_ne_zero 0)), fun a ha => ?_⟩
+  rw [W_le_iff]
+  have hx : ((algebraMap S.F S.Om (S.x 0 ^ 3) : S.Om) : HahnSeries ℝ k).orderTop =
+      ((3 : ℝ) : WithTop ℝ) := by
+    rw [coe_algebraMap_Om, SubmonoidClass.coe_pow, coe_x]
+    have h := orderTop_pow_of_eq (x := xM k 0) FexData.orderTop_xM_zero 3
+    rw [Nat.cast_ofNat, mul_one] at h
+    exact h
+  rw [hx]
+  by_contra hlt
+  rw [not_le] at hlt
+  obtain ⟨n, hn⟩ := S.exists_not_mem_henselization hT ha
+  refine hn (S.s_mem_henselization le_sup_left
+    ((le_sup_right : adjoin k {a} ≤ _) (mem_adjoin_simple_self k a)) (fun m => ?_) n)
+  have h1 : ((algebraMap S.F S.Om S.u₂ - a : S.Om) : HahnSeries ℝ k) =
+      S.t₂ - (a : HahnSeries ℝ k) := rfl
+  rw [h1] at hlt
+  have h2 : (an k S.θ S.s (m + 1) - an k S.θ S.s m).orderTop ≤
+      ((a : HahnSeries ℝ k) - S.t₂).orderTop := by
+    rw [show ((a : HahnSeries ℝ k) - S.t₂).orderTop = (S.t₂ - (a : HahnSeries ℝ k)).orderTop by
+      rw [← orderTop_neg, neg_sub]]
+    exact ((S.rho_lt_three m).trans hlt).le
+  exact le_orderTop_of_sub (y := S.t₂ - an k S.θ S.s m) (by rw [sub_sub_sub_cancel_right]; exact h2)
+    (S.t₂_lim m).ge
+
+/-- **Theorem 9.71.8, part 5** (Step 7 of its proof), from the degrees of the tower. Step 4 with `α = t₂` puts each `sₙ` into `F^h`, and for each `a` algebraic over `E` some `sₙ` is not in `h(E(a))`. -/
+theorem towerInHenselization_of [IsAlgClosed (HahnSeries ℝ k)]
+    (hT : ∀ n, Module.finrank (henselization S.W.valuation (baseIn k S.Om S.x S.u₁))
+      (adjoin (henselization S.W.valuation (baseIn k S.Om S.x S.u₁)) {S.sO n}) = Qn S.q₁ n) :
+    IsAlgebraicPartInfinite k S.F S.W (baseIn k S.Om S.x S.u₁) := by
+  intro a _ ha
+  obtain ⟨n, hn⟩ := S.exists_not_mem_henselization hT ha
+  have hle : baseIn k S.Om S.x S.u₁ ≤ (IsScalarTower.toAlgHom k S.F S.Om).fieldRange := by
+    rintro _ hc
+    obtain ⟨c, -, rfl⟩ := (mem_map _).1 hc
+    exact ⟨c, rfl⟩
+  exact ⟨S.sO n, S.s_mem_henselization hle ⟨S.u₂, rfl⟩ (fun m => (S.t₂_lim m).ge) n,
+    S.isAlgebraic_sO n, hn⟩
+
 end FexSetting
+
+/-! ### The named statement and the reduction -/
+
+/-- **Theorem 9.71.8, part 1, the degrees of the tower** (Volume 9 of the handbook). For each `n`, `[K⁽⁰⁾(sₙ) : K⁽⁰⁾] = Qₙ`, with `K⁽⁰⁾ = h(E)` and `E = k(x, t₁)`. Since `K⁽ⁿ⁾ = K⁽ⁿ⁻¹⁾(sₙ)`, this is `[K⁽ⁿ⁾ : K⁽⁰⁾] = Qₙ`. The handbook proves it with Lemma 9.5.45 for each step. This is a definition of a proposition, not an axiom. -/
+def TowerDegree (p : ℕ) : Prop :=
+  ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)]
+    (S : FexSetting p k) (n : ℕ),
+    Module.finrank (henselization S.W.valuation (baseIn k S.Om S.x S.u₁))
+      (adjoin (henselization S.W.valuation (baseIn k S.Om S.x S.u₁)) {S.sO n}) = Qn S.q₁ n
+
+/-- **Theorem 9.71.8, part 3, from the degrees of the tower.** -/
+theorem noAlgebraicPointNear_of_towerDegree {p : ℕ} (hT : TowerDegree.{u} p) :
+    NoAlgebraicPointNear.{u} p := by
+  intro k _ _ _ _ S
+  exact S.noAlgebraicPointNear_of (hT k S)
+
+/-- **Theorem 9.71.8, part 5, from the degrees of the tower.** -/
+theorem towerInHenselization_of_towerDegree {p : ℕ} (hT : TowerDegree.{u} p) :
+    TowerInHenselization.{u} p := by
+  intro k _ _ _ _ S
+  exact S.towerInHenselization_of (hT k S)
+
+/-- **The field `F_ex` exists**, from `HahnAlgClosed` ([Kap42]) and three named statements: `TowerDegree` (Theorem 9.71.8, part 1), `SecondLevelImmediate` (Theorem 9.71.8, part 4) and `ClosureFormFails` (Theorem 9.71.9, part 4). -/
+theorem exchangeFailureFieldExists_of_towerDegree {p : ℕ} (hp : p.Prime) (hH : T5CoefficientCriterion.HahnAlgClosed.{u})
+    (hT : TowerDegree.{u} p) (h4 : SecondLevelImmediate.{u} p) (hC : ClosureFormFails.{u} p) :
+    ExchangeFailureFieldExists.{u} p :=
+  exchangeFailureFieldExists hp hH (noAlgebraicPointNear_of_towerDegree hT) h4
+    (towerInHenselization_of_towerDegree hT) hC
 
 end T5ExchangeFailureHahn
 
