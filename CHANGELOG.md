@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/General/G7GroundField/InseparableModel.lean` (G7-7, issue #1289, target G7). It states the theorem of Kimura and Niitsuma [KN82] as the named hypothesis `KimuraNiitsuma` (a `Prop`, not an axiom) and proves parts of note 32, Theorem 4.3. The direction (4 ⇒ 1) is proved with no cited result: for a derivation `E` of a regular local ring `R'` with `p = 0`, `E^p = 0` and `E(y) = 1`, the ring of constants is local and, if it is Noetherian, regular (`isRegularLocalRing_constants`), by handbook Lemma 14.10.6 and flat descent. The direction (2 ⇒ 1) is proved with no hypothesis (`isRegularLocalRing_of_basis_pow`), and (1 ⇒ 2) is proved from `KimuraNiitsuma` (`exists_basis_pow_of_kimuraNiitsuma`, `isRegularLocalRing_constants_iff_of_kimuraNiitsuma`). The directions through (3), with the saturated derivation, are not in Lean. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
 ## 0.10.39 - 2026-12-07
 
 This release adds six modules. For Target T8, T8CleanedFaces proves the elementary algebra of Section 12.41 of the handbook: the order of a cleaned face of rank one at a singular zero lies between 2 and p - 1, the bound is attained, and the identities of the examples H_0 and H_9 hold. For Target T5, T5QFLevelState proves the level and state of Construction 9.96.9 from named statements, and T5CompletionFlatness proves the completion step of Theorem 9.87.5 from two smaller named statements. For target G7, three modules prove the solvable reduction of note 32, Proposition 3.8, the separable residue lemma 4.5 and the local step of Lemma 5.1 from a named ascent statement.

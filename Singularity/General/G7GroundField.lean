@@ -8,6 +8,7 @@ import Singularity.General.G7GroundField.EtaleDescent
 import Singularity.General.G7GroundField.SolvableReduction
 import Singularity.General.G7GroundField.SeparableResidue
 import Singularity.General.G7GroundField.SeparableBaseChange
+import Singularity.General.G7GroundField.InseparableModel
 
 /-!
 # Target G7 (ground field)
@@ -20,6 +21,7 @@ This is the root file of the folder `Singularity/General/G7GroundField`, the Lea
 * `Singularity.General.G7GroundField.SolvableReduction`: the descent along a finite Galois extension with a solvable group, or over a finite field, reduces to steps of prime degree (note 32, Proposition 3.8; sub-target G7.2.1).
 * `Singularity.General.G7GroundField.SeparableResidue`: for a separable residue field, `k ∩ κ^p = k^p`, so each step `k ⊆ k(a^{1/p})` is inert and `a ∉ K^p`; a rational place has `k` algebraically closed in `K` (note 32, Lemma 4.5 and Lemma 5.4(b); sub-target G7.2.2).
 * `Singularity.General.G7GroundField.SeparableBaseChange`: the local step of note 32, Lemma 5.1 (separable base change of a uniformizing model), from the named hypothesis `RegularAscent` ([Mat, Theorem 23.7 (ii)]; sub-target G7.4).
+* `Singularity.General.G7GroundField.InseparableModel`: the theorem of Kimura and Niitsuma as the named hypothesis `KimuraNiitsuma`, and the directions (1 ⇒ 2), (2 ⇒ 1) and (4 ⇒ 1) of note 32, Theorem 4.3 (sub-target G7.2.2).
 
 * Target: G7.
 * Handbook: Volume 10, Chapter 7.
