@@ -4,6 +4,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.30 - 2026-12-06
+
+This release adds modules for Targets T7, T8, T0 and T5. For Target T7 (case D) it adds T7RigidDegreeFour, the algebraic core of the rigid processes of degree three and four of handbook Section 11.50, and T7FreeRank, the free rank of a value group of Section 11.51. For Target T8 it adds T8HasseMaximalContact, for Target T0 it adds T0DependentMove, and for Target T5 it adds BoundedDerivationExtension and the proof of Theorem B in T5GoodPairPDegree.
+
+All modules use only the standard axioms. `PropertyMObstructedStep` stays open.
+
 ### Added
 
 - Prove the free rank of a value group for case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7FreeRank.lean` (Volume 9, Section 11.51). `Singularity.T7FreeRank.freeRank` is h(Γ), the rank of Hom(Γ, ℤ), and `Singularity.T7FreeRank.pRank` is ρ(Γ) = dim Γ/pΓ (Definition 11.51.1). `Singularity.T7FreeRank.exists_split`, `Singularity.T7FreeRank.freeRank_le_pRank`, `Singularity.T7FreeRank.pRank_le_finrank`, `Singularity.T7FreeRank.freeRank_prod_pi`, `Singularity.T7FreeRank.pRank_prod_pi`, `Singularity.T7FreeRank.pRank_eq_zero_iff`, `Singularity.T7FreeRank.freeRank_eq_one_iff` and `Singularity.T7FreeRank.freeRank_eq_of_le` are Lemma 11.51.2 for torsion-free groups of finite rational rank. `Singularity.T7FreeRank.freeRank_sup`, `Singularity.T7FreeRank.pRank_prod_lt_iff`, `Singularity.T7FreeRank.freeRank_tower` and `Singularity.T7FreeRank.not_eq_sup_of_freeRank_lt` are Lemma 11.51.3 and Theorem 11.51.4 in group form, and `Singularity.T7FreeRank.freeRank_example_three` and `Singularity.T7FreeRank.freeRank_example_four` compute h and ρ for the groups of Theorem 11.51.5. The module also proves the algebraic core of Theorem 11.51.6, Corollary 11.51.7, Proposition 11.51.8 (`Singularity.T7FreeRank.nilpotent_tensor`), Corollary 11.51.9 and Example 11.51.10, and Exercises 2, 3, 4, 6 and 7. Kuhlmann's theorem, the valuations and the field statements on p-bases stay open.
