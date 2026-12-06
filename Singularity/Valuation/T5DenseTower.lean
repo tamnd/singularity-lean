@@ -546,6 +546,7 @@ theorem hasPropertyMIn_of_isDenseTower (B : IntermediateField k F) {t : F}
   · exact Finset.mem_insert_of_mem (Finset.mem_union_right _ hs)
   · exact Finset.mem_insert_of_mem (Finset.mem_union_right _ hs')
 
+omit [Algebra k Ω] [IsScalarTower k F Ω] in
 /-- **The claim after Setting 9.85.11** (Volume 9 of the handbook), `F` has a state. Let `t ∈ F` be transcendental over `B` with `F = B(t)`, let `B` have a state and elements `π ≠ 0` of arbitrarily small value. Then `F` has a state. It is the state `R_B[w]_{(𝔪, w)}` of Lemma 9.85.12 with `w = t / π'` and `v(t) < v(π')`. -/
 theorem exists_isState_of_transcendental (B : IntermediateField k F) {t : F}
     (htr : Transcendental B t) (hadj : IntermediateField.adjoin B {t} = ⊤)
@@ -573,6 +574,7 @@ theorem exists_isState_of_transcendental (B : IntermediateField k F) {t : F}
     (inv_ne_zero hπ0) hw hRB
   exact ⟨R', D', hR'⟩
 
+omit [Algebra k Ω] [IsScalarTower k F Ω] in
 /-- **Elements of small value in rank one.** Let the valuation of `F` have rank one, and let `B ⊆ F` have an element `e ≠ 0` with `v(e) < 1`. Then `B` has elements `π ≠ 0` of arbitrarily small value: the powers of `e`. -/
 theorem exists_valuation_lt_of_rankOne [Algebra.IsAlgebraic F Ω]
     (hV : ringKrullDim (W.comap (algebraMap F Ω)) = 1) {B : IntermediateField k F} {e : B}

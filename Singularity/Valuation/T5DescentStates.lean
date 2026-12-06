@@ -61,8 +61,8 @@ Theorem 9.86.3, part 2, uses that `F^h/F` is immediate: for `z ∈ G` with `z �
 ## What is not proved
 
 * The henselization `S^h` of a state and the facts of `IsHenselizationOfStates` are not in Lean. The ring `R'_G` is not shown to be a state (Lemma 3.45.7, parts 2 and 5).
-* Corollary 9.86.4, items 4 and 5, and the special states of Theorem 9.85.14 at `F_ex` are not in Lean. Proposition 9.86.6, part 2, is the family form for the family `{G_n : n ≥ 2}`, with the hypothesis that each problem of `F_ex` is solved by a state of some `G_n` (Corollary 9.85.15, not in Lean).
-* M^h(`F_ex`) (Corollary 9.85.15) is not in Lean, so `questionAt_iff_hasPropertyM` takes it as a hypothesis.
+* Corollary 9.86.4, items 4 and 5, and the special states of Theorem 9.85.14 at `F_ex` are not in Lean. Proposition 9.86.6, part 2, is the family form for the family `{G_n : n ≥ 2}`, with the hypothesis that each problem of `F_ex` is solved by a state of some `G_n` (Corollary 9.85.15, proved in `Singularity.T5DenseTower` from named hypotheses on the tower).
+* `questionAt_iff_hasPropertyM` takes M^h(`F`) as a hypothesis. At `F_ex` the file `Singularity/Valuation/T5DenseTower.lean` proves it (Corollary 9.85.15) from the named hypotheses `IsFexTower` on the tower `F(r_n)`.
 * Proposition 9.86.8 is not in Lean. The affine models, the condition (Iso) and the rings `𝒪(A', I', ν')` of Theorem 14.15.6 are not in Lean. Its last step, the descent from `T` with `T ∩ F = B_𝔠`, is `solves_of_isDescendableBy` with `H = T`.
 * Question 9.85.25 is open. `DescentFromHenselization` is a definition of a proposition, not an axiom, and no theorem of the library assumes it.
 
