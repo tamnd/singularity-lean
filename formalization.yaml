@@ -34675,8 +34675,48 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.64 of the handbook. A series lies in the image of mapHom f if and only if its coefficients lie in the image of f.'
     - name: Singularity.T5CoefficientCriterion.HahnAlgClosed
       kind: statement
-      status: known
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 1, of the handbook, [Kap42] and MacLane. The Hahn field HahnSeries R K over an algebraically closed field K is algebraically closed. Mathlib does not have it. This is a definition of a proposition, not an axiom. The package does not prove it.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 1, of the handbook, [Kap42] and MacLane. The Hahn field HahnSeries R K over an algebraically closed field K is algebraically closed. Mathlib does not have it. This is a definition of a proposition, not an axiom. Singularity.T5HahnAlgClosed.hahnAlgClosed proves it.'
+    - name: Singularity.T5HahnAlgClosed.gaussVal_taylor
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 1, of the handbook, [Kap42] and MacLane. The Gauss value with v(X) = gamma does not change under the shift X to X + d when gamma <= v(d). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5HahnAlgClosed.tropVal_eq_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 1, of the handbook, [Kap42] and MacLane. The tropical polynomial F_a of P at a does not change near a: F_b(gamma) = F_a(gamma) for gamma <= v(b - a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5HahnAlgClosed.exists_newton_step
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 1, of the handbook, [Kap42] and MacLane. The Newton step. For Q with Q(0) nonzero and degree at least 1, the first slope g of the Newton polygon and a nonzero root z in K of the residual polynomial give v(Q(z t^g)) > v(Q(0)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5HahnAlgClosed.eval_eq_zero_of_maximal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 1, of the handbook, [Kap42] and MacLane. A maximal good series is a root of P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5HahnAlgClosed.exists_isGood_root
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 1, of the handbook, [Kap42] and MacLane. Each polynomial of degree at least 1 over HahnSeries R K has a root, by Zorn's lemma on good series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5HahnAlgClosed.isAlgClosed_hahnSeries
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 1, of the handbook, [Kap42] and MacLane. For an algebraically closed field K of any characteristic, HahnSeries R K is algebraically closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5HahnAlgClosed.hahnAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 1, of the handbook, [Kap42] and MacLane. The named statement HahnAlgClosed holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5HahnAlgClosed.exists_finset_of_isRoot
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 2, of the handbook, without the hypothesis HahnAlgClosed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5HahnAlgClosed.exchangeFailureFieldExists_of_closureFormFails
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook. ExchangeFailureFieldExists p for a prime p from ClosureFormFails only, without HahnAlgClosed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5HahnAlgClosed.exchangeFailureFieldExists_of_closureParts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook. ExchangeFailureFieldExists p for a prime p from CriterionPartThree, FiniteOverClosedIsClosed, SeparablePartDegree and AlgebraicPartInfiniteSecond only, without HahnAlgClosed. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5CoefficientCriterion.mem_of_eval_eq_zero
       kind: theorem
       status: proved

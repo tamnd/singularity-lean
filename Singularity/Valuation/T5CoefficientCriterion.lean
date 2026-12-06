@@ -35,7 +35,7 @@ The Hahn field is `M = HahnSeries ℝ k`, and its valuation is `HahnSeries.order
 
 ## What is not proved
 
-* Lemma 9.9.1, part 1 (`HahnAlgClosed`): the Hahn field `HahnSeries ℝ K` over an algebraically closed field `K` is algebraically closed. This is a theorem of the literature ([Kap42], MacLane), and Mathlib does not have it. It is a hypothesis of the results that use Lemma 9.9.1, part 2.
+* Lemma 9.9.1, part 1 (`HahnAlgClosed`): the Hahn field `HahnSeries ℝ K` over an algebraically closed field `K` is algebraically closed ([Kap42], MacLane). It is a hypothesis of the results here that use Lemma 9.9.1, part 2. The file `Singularity/Valuation/HahnAlgClosed/Basic.lean` proves it (`Singularity.T5HahnAlgClosed.hahnAlgClosed`), and `Singularity/Valuation/HahnAlgClosed/Consequences.lean` removes the hypothesis.
 * Theorem 9.11.10, parts 1 and 3 (`ClassOTwoSwap`): the class (O2) does not depend on the order of the generators. It is not in Lean, so the second claim of Corollary 9.64.7 takes it as a hypothesis.
 * The existence of the embedding `ι` (Theorem 9.23.1) is not in Lean. The results take `ι` as data.
 * Corollaries 9.64.4 and 9.64.5 are Theorem 9.64.1 for the data `(x, z, Y)` and `(x, Y, z)` of a generalized Hahn datum (Definition 9.37.1). Generalized Hahn data and Lemma 9.39.11 are not in Lean, so these corollaries are not stated here. Remark 9.64.2 (the converse direction), Proposition 9.64.9 and Part D (the family `C`, Definition 9.64.10 to Corollary 9.64.14) are not in this file.
@@ -168,7 +168,7 @@ theorem mem_fieldRange_mapHom_iff (f : K' →+* k) {θ : HahnSeries ℝ k} :
     · ext e
       exact hc e
 
-/-- **Lemma 9.9.1, part 1** (Volume 9 of the handbook; [Kap42], MacLane). For an algebraically closed field `K`, the Hahn field `HahnSeries ℝ K` is algebraically closed. This is a definition of a proposition, not an axiom. It is a theorem of the literature that Mathlib does not have. -/
+/-- **Lemma 9.9.1, part 1** (Volume 9 of the handbook; [Kap42], MacLane). For an algebraically closed field `K`, the Hahn field `HahnSeries ℝ K` is algebraically closed. This is a definition of a proposition, not an axiom. Mathlib does not have it. `Singularity.T5HahnAlgClosed.hahnAlgClosed` proves it. -/
 def HahnAlgClosed : Prop :=
   ∀ (K : Type u) [Field K] [IsAlgClosed K], IsAlgClosed (HahnSeries ℝ K)
 
