@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Add `Singularity/Valuation/T5FullGoodRing.lean` for Target T5 (milestone S13, issue #678), Lemma 11.31.3 of the handbook with `A = k` and corank 2. `Singularity.T5FullGoodRing.fullGoodRingOfPropertyM` proves the named statement `FullGoodRingOfPropertyM`. The proof uses the monomial transform of Lemma 5.13.7 two times, and it does not need the toric input [Ful93, 2.6]. So Theorem 9.77.2 and Corollary 9.77.3 hold with no named hypothesis. The module has the results of `T5KindOne` without the hypothesis `hL`: M gives kind (K1), M fails on the kinds (K2) to (K4), Question 9.74.6 has the answer no at each instance, and `propertyMKindTwo_iff_kindTwoEmptyClassOG` holds.
+- Add `Singularity/Valuation/T5KindOneM.lean` for Target T5 (milestone S13, issue #678), Theorem 9.66.6, part 3, of the handbook. `Singularity.T5KindOneM.hasPropertyM_of_isKindOne` proves that M holds on each pair of (O)_G of kind (K1) under (N1), (N2) and Theorem 9.8.4, and `hasPropertyM_of_isBiClosedPresentation` proves it from (N2) alone for bi-closed data. So Corollary 9.77.4, part 4, holds on (O)_G without the hypothesis `hK1` (`hasPropertyM_iff_isKindOne_of_isClassOG` and `hasPropertyM_iff_isKindOne`), and `propertyMClassOG_iff` is Corollary 9.77.4, part 1.
 
 ## 0.10.21 - 2026-12-06
 
