@@ -28,7 +28,7 @@ This file is the index of the target tree for resolution of singularities in cha
 * G7. Ground field. `G7`: for each prime `p` and each `m`, local uniformization in transcendence degree `m` over the algebraically closed fields gives it over each field of characteristic `p`. Open for `m ≥ 4`. `Singularity.General.GroundFieldInDim` and its forms are in `G7GroundField/Statements.lean`.
 * G8. Patching. `G8`: for each prime `p` and each `n`, `Singularity.T0Statements.PatchInDim p n`. Open for `n ≥ 4`.
 * G9. Descent and alterations. Statement: not yet. It will be resolution through regular alterations and descent along the steps of order `p`. Open.
-* G10. Invariants. Statement: not yet. Its form is not fixed. Open.
+* G10. Invariants. `Singularity.General.G10` in `G10Invariants/Statements.lean`: for each prime `p` and each `n`, each reduced hypersurface in a regular variety of dimension at most `n` over a perfect field has a resolving invariant. Open. Cossart's problem `IB_n` (G10.1), the monomial case (G10.5) and the degree `p` covers (G10.9) are in the same file.
 * G11. Arcs. `Singularity.General.G11` in `G11Arcs/PthPower.lean` is the present form: the statement G11.3(a) for the arcs of `z ^ p = f`. This form is proved (`Singularity.General.G11Arcs.g11`). The later sub-targets of G11 are open.
 * G12. Other approaches. Reserved.
 
