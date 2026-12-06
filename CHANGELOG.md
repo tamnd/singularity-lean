@@ -4,6 +4,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.34 - 2026-12-06
+
+This release adds modules for Targets T8, T5 and the general programme. For Target T8 it adds T8ItemNineRepair, the algebraic identities behind the repair at the germs of item 9 (handbook Section 12.39), and T8ReductionSpine, which records the chain from RelPrinc to T8 (handbook Corollary 12.36.18) with every logical link proved and the handbook theorems and open statements taken as explicit hypotheses. For Target T5 it adds T5LemmaQF and T5CPTwoPrime and marks the uses of statements refuted in handbook Section 9.104. For the general programme it adds the G6 defect modules and fixes formalization.yaml.
+
+All modules use only the standard axioms. RelPrinc and K5 stay open.
+
 ### Added
 
 - Add `Singularity/Valuation/T8ReductionSpine.lean` for Target T8 (milestone S16, issue #686), the reduction spine of Target T8 to the local statement `RelPrinc_{4, closed}` (handbook Definition 12.32.20). It states inputs and repairs in the language of schemes (`RelPrincInput`, `RelPrincInput.IsRepair`), the open statement `RelPrincFourClosed k`, its form `RelPrincFourClosedOn k P` for a class of inputs, and `T8(k)`, `Fund_4(k)` and `K2(k)` over one field (`TargetEightOver`, `FundFourOver`, `KernelTwoOver`). It proves `T8(k) <= Fund_4(k) <= K1(k) + K2(k)` over every field (Theorems 12.13.16, 12.7.13 and 12.13.17) from the faithful kernels and the proved projective bridge. Theorem 12.32.22 and Theorem 12.36.16 with Corollary 12.36.17 (proved in the handbook) are the named hypotheses `kernelOne_of_relPrinc` and `kernelTwo_of_relPrinc`, and K5 is `KFiveOver k` (open). From them it proves Corollary 12.36.18 (`targetEightOver_of_relPrinc`), Remark 12.36.19, parts 2 and 3, and `PatchFour p` from `RelPrinc_{4, closed}` over the algebraically closed fields and K5 (`patchFour_of_relPrinc_of_kFive`, `RelPrincRoute.patchFour`). The local cases of Sections 12.34 and 12.37 to 12.40 are listed in the module docstring and are not stated in Lean. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
