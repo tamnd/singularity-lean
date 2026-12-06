@@ -37,6 +37,14 @@ The main assembly (`targetT5_of_termination`) depends on these four named statem
 * `Singularity.T5Assembly.PurelyInseparableSecondLevel`: the purely inseparable step HR5 (Question 3.60.42).
 * `Singularity.T5HenselDescent.RestrictedHenselianSkeleton`: the restricted skeleton of T5-HR.
 
+Part T5-HR needs fewer open statements. `Singularity.T5SepNG.targetT5HR_of_sep` (Corollary 9.99.15) gives T5-HR from three research-open statements and from six formalization-open statements that are listed in the module doc of `Singularity.T5SepNG`. The three research-open statements are these:
+
+* `Singularity.T5TermSepHR.SeparableCellTwo`: (SEP) on cell 2.
+* `Singularity.T5SepNG.SeparableNoGoodPairTauTwo`: (SEP-NG) at `τ = 2` (Question 9.99.19).
+* `Singularity.T5SepNG.SeparableNoGoodPairTauOne`: (SEP-NG) at `τ = 1` (Question 9.99.18).
+
+This reduction does not use (TERM) or the purely inseparable step HR5. `Singularity.T5SepNG.henselianRationalTargetT5_iff_sep` proves that, relative to the formalization-open statements, T5-HR is equivalent to these three statements.
+
 Part T5-R alone is equivalent to three statements that are also open in the handbook (`propertyMSecondLevel_iff`): `Singularity.T5ClassO.ClassOTwoEmpty` (Question 9.11.18), `Singularity.T5TauAlgebraic.ClassONOneCl` (equivalently `Singularity.T5ClassO.ClassONOne`, (N1)) and `Singularity.T5HenselDescent.ClassONTwoDisc` (equivalently `Singularity.T5ClassO.ClassONTwo`, (N2)). The other research-open statements of the T5 files are `Singularity.T5KindOneM.KindOneClassOG` (Corollary 9.77.4) and `Singularity.T5KindOne.KindTwoEmptyClassOG` (equivalently `Singularity.T5KindsTwoToFour.PropertyMKindTwo`).
 
 These named statements are proved in the handbook or in the literature, but not in Lean (formalization-open). The main assembly does not use them. Some side results below take them as hypotheses:
