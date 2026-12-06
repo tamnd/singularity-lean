@@ -18,7 +18,7 @@ Thank you for your help. Read this file before you open a pull request.
 
 ## Statements
 
-A change to a file of `Singularity/Statements/` changes the meaning of the project. Such a change needs the label `type/statement`, a new line in `manifests/statements.sha256`, and a reason in the description.
+A change to a file of `Singularity/Statements/` changes the meaning of the project. Such a change needs the label `type/statement`, a new line in `manifests/statements.sha256`, and a reason in the description. The same rule applies to the other files in `manifests/statements.sha256`: the index `Singularity/General/Targets.lean` and the files that state the open kernels in `Singularity/Valuation/`. A change to a docstring of one of these files changes its hash too, so it needs a new line in the manifest.
 
 ## Writing
 
