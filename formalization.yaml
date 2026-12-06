@@ -41865,3 +41865,115 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.8.4 of the handbook (two against one). Corollary D of the referee report, the equivalence, with no hypothesis: (TERM) on (O) at tau = 1 holds if and only if (O) has no field with tau = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.nodalDiff
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lagrange interpolation under a shift, for the note tstar (rational Krasner towers). Definition: the number d_β = ∏_{γ ≠ β} (β - γ).'
+    - name: Singularity.Algebra.shiftProd
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lagrange interpolation under a shift, for the note tstar (rational Krasner towers). Definition: the polynomial u(Y) = ∏ (1 + (π/(b - γ)) Y) of Proposition 5.1.'
+    - name: Singularity.Algebra.coeff_zero_shiftProd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lagrange interpolation under a shift, for the note tstar (rational Krasner towers). The constant term of u(Y) is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.nodalDiff_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lagrange interpolation under a shift, for the note tstar (rational Krasner towers). d_β is not zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.prod_comp_shift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lagrange interpolation under a shift, for the note tstar (rational Krasner towers). Proposition 5.1, part 1: ∏ (b + πY - γ) = π d_b Y u(Y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.lagrange_comp_shift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lagrange interpolation under a shift, for the note tstar (rational Krasner towers). Lemma 6.1: H(b + πY) in the Lagrange basis, for deg H < |s|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.integralLifts
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lagrange interpolation under a shift, for the note tstar (rational Krasner towers). Definition: the polynomials whose coefficients are integral over R.'
+    - name: Singularity.Algebra.mem_integralLifts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lagrange interpolation under a shift, for the note tstar (rational Krasner towers). A polynomial lies in integralLifts R K if and only if each coefficient is integral over R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.comp_shift_mem_integralLifts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lagrange interpolation under a shift, for the note tstar (rational Krasner towers). Proposition 6.2, part 1: H(b + πY) has integral coefficients when H(β), d_b/d_β and π/(b - γ) are integral. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isIntegral_aeval_of_isIntegral_aeval
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lagrange interpolation under a shift, for the note tstar (rational Krasner towers). If H(b) is integral and β is a conjugate of b, then H(β) is integral. No embedding is used. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.span_insert_insert_eq_of_associated
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), generators of a maximal ideal under a flat local homomorphism, for the note tstar (rational Krasner towers). Step 2 of Theorem 7.1: if f ∈ (ω), ω ∈ (f) and g - ξ ∈ (ω), then (ξ, ω, Y) = (g, f, Y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isUnit_add_of_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), generators of a maximal ideal under a flat local homomorphism, for the note tstar (rational Krasner towers). In a local ring, a unit plus an element of the maximal ideal is a unit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.span_eq_maximalIdeal_of_flat
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), generators of a maximal ideal under a flat local homomorphism, for the note tstar (rational Krasner towers). Step 4 of Theorem 7.1, the repair R2 (c): for a flat local homomorphism A → B, a set of A whose image generates the maximal ideal of B generates the maximal ideal of A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RationalKrasnerTower.interRing
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Definition: the ring T ∩ F.'
+    - name: Singularity.T5RationalKrasnerTower.interHom
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Definition: the inclusion T ∩ F → T.'
+    - name: Singularity.T5RationalKrasnerTower.isLocalRing_interRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. If T is local, then T ∩ F is local, and T ∩ F → T is a local homomorphism. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RationalKrasnerTower.isFractionRing_interRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. If T contains a ring with fraction field F, then T ∩ F has fraction field F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RationalKrasnerTower.mem_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. An element of G that is integral over a subring of F inside the integrally closed ring T lies in T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RationalKrasnerTower.solves_of_span_eq_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Steps 4 and 5: if T is flat over T ∩ F, dim (T ∩ F) = dim T and at most dim T elements of T ∩ F generate the maximal ideal of T, then T ∩ F with the parameters D_T solves the problem. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RationalKrasnerTower.KrasnerData
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Definition: the data of Sections 4 to 6 of the note for a local ring T of G.'
+    - name: Singularity.T5RationalKrasnerTower.KrasnerData.exists_generators
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Step 2 with Propositions 5.1, part 3, and 6.2: the elements y, g and f = Φ(t_1)/(π ϖ′) of T ∩ F generate the maximal ideal of T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RationalKrasnerTower.KrasnerData.solves
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Steps 2, 4 and 5 together: a state with Krasner data that solves a problem descends to T ∩ F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RationalKrasnerTower.IsolationCriterion
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Theorem 9.87.5 of the handbook with the conclusions of its proof (the repair R2 (b)): T ∩ F is essentially of finite type, T is flat over T ∩ F and dim (T ∩ F) = dim T. The referee calls it Iso_9_87_5. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5RationalKrasnerTower.KrasnerChartStates
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Step 1 of the proof of Theorem 7.1 with Section 4: each problem of F is solved by a state of some G ∈ Ext(F) with Krasner data. It holds Proposition 4.2 with Zariski Main Theorem (the repair R1; the referee calls it ZMT_hyp), Proposition 5.1, part 2, and Lemma 9.85.12. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5RationalKrasnerTower.hasPropertyM_of_krasnerChartStates
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Theorem 7.1: if F has a state, IsolationCriterion and KrasnerChartStates give M(F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RationalKrasnerTower.stateDescent_of_krasnerChartStates
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 7.1 (Target T*) of the note tstar (rational Krasner towers), with the repairs R1 to R7 of its referee report. Theorem 7.1, last sentence: SD(G/F) for every G, under the same hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.hasPropertyM_fex_of_krasner
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Route 2 of the note tstar for F_ex (m = 2 in Lean). M(F_ex) from a state of F_ex, IsolationCriterion and KrasnerChartStates, in place of the six named statements of hasPropertyM_fex. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.stateDescent_fex_of_krasner
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Route 2 of the note tstar for F_ex (m = 2 in Lean). SD(G_n/F_ex) for every level n, under the same hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
