@@ -38,7 +38,7 @@ This file proves Steps 2, 4 and 5, and the algebraic cores of Propositions 5.1 a
 
 The roots of `Φ` are a `Finset` of `Ω` with `Φ = ∏ (X - β)` over `Ω`. So the roots are distinct (Lemma 3.1 of the note), and the note's conjugates `σ_β(y)` are the values `H(β)` of a polynomial `H` with `H(b) = y`. The factor `v/σ_β(v)` of Lemma 6.1 is the ratio `Φ'(b)/Φ'(β)` of the numbers `Singularity.Algebra.nodalDiff`. So no embedding of `G` is used. The numbers `π/(b - γ)` are those of Proposition 5.1, part 2. The note shows that they are integral over `C₁`, as roots of the polynomial `Ψ`. The coordinate `ξ = a/s` is given by polynomials `a = num(b)` and `s = den(b)`, with `s` a unit of `T` (Proposition 6.2, part 2, where `s` is a unit of `R_V`).
 
-Zariski's Main Theorem is used in Proposition 4.2, part 4, of the note. Mathlib has a form of it (`Algebra.ZariskisMainProperty`), but it is not bridged to the quasi-finite form of [Stacks, Tag 00Q9] that the note uses. So it is part of `KrasnerChartStates`.
+Zariski's Main Theorem is used in Proposition 4.2, part 4, of the note. The file `Singularity/Algebra/ChartZariskiMain.lean` bridges it to Mathlib's `Algebra.ZariskisMainProperty`, and `Singularity/Valuation/T5KrasnerChartParts.lean` splits `KrasnerChartStates` into its parts. There `T5KrasnerChartParts.krasnerChartStates_of_krasnerChoices` proves `KrasnerChartStates` from the smaller named statement `KrasnerChoices` (the choices of Section 4 with Proposition 4.2, parts 1 to 3, and Steps 1 to 4 of the proof of Theorem 9.85.14).
 
 ## References
 
@@ -490,7 +490,7 @@ def IsolationCriterion (W : ValuationSubring Ω) : Prop :=
       ringKrullDim (interRing T) = ringKrullDim T
 
 variable (k F) in
-/-- **Step 1 of the proof of Theorem 7.1 of the note "tstar", with the choices of Section 4.** Each problem `(A₀, D₀, P)` of `F` is solved by a state `(T, D_T)` of some field `G ∈ Ext(F)` with residue field `k` and with Krasner data. In the note, `G = F(b)`, `T = R_V[ω]_{(m, ω)}` over the chart state `R_V` of Section 4, and `D_T = D_K`. The statement holds the choices 1 to 12 of Section 4, Proposition 4.2 (the chart state and (QF), with Zariski's Main Theorem [Stacks, Tag 00Q9] in the form of the repair R1), Proposition 5.1, part 2, Lemma 9.85.12 of the handbook (`T` is a state of `G`) and Steps 1 to 4 of the proof of Theorem 9.85.14 of the handbook (`T` solves the problem). This is a named statement, not an axiom. -/
+/-- **Step 1 of the proof of Theorem 7.1 of the note "tstar", with the choices of Section 4.** Each problem `(A₀, D₀, P)` of `F` is solved by a state `(T, D_T)` of some field `G ∈ Ext(F)` with residue field `k` and with Krasner data. In the note, `G = F(b)`, `T = R_V[ω]_{(m, ω)}` over the chart state `R_V` of Section 4, and `D_T = D_K`. The statement holds the choices 1 to 12 of Section 4, Proposition 4.2 (the chart state and (QF), with Zariski's Main Theorem [Stacks, Tag 00Q9] in the form of the repair R1), Proposition 5.1, part 2, Lemma 9.85.12 of the handbook (`T` is a state of `G`) and Steps 1 to 4 of the proof of Theorem 9.85.14 of the handbook (`T` solves the problem). This is a named statement, not an axiom. `T5KrasnerChartParts.krasnerChartStates_of_krasnerChoices` proves it from the smaller named statement `T5KrasnerChartParts.KrasnerChoices`, with proofs of Proposition 4.2, part 4, Proposition 5.1, part 2, and Lemma 9.85.12. -/
 def KrasnerChartStates (W : ValuationSubring Ω) : Prop :=
   ∀ (A₀ : Subalgebra k F) (D₀ : Finset A₀), IsState (W.comap (algebraMap F Ω)) A₀ D₀ →
     ∀ P : Finset F, (∀ s ∈ P, s ≠ 0) →

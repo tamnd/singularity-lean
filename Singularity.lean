@@ -98,6 +98,7 @@ import Singularity.Algebra.AmChartType
 import Singularity.Algebra.RegularIntegrallyClosed
 import Singularity.Algebra.LagrangeShift
 import Singularity.Algebra.FlatMaximalIdeal
+import Singularity.Algebra.ChartZariskiMain
 import Singularity.Algebra.QuadraticTransform
 import Singularity.Algebra.MvHasse
 import Singularity.Algebra.DerivationIdealPow
@@ -859,6 +860,8 @@ import Singularity.Valuation.T5FexResidue
 import Singularity.Valuation.T5FexPropertyM
 import Singularity.Valuation.T5RationalKrasnerTower
 import Singularity.Valuation.T5FexKrasnerTower
+import Singularity.Valuation.T5PolynomialChart
+import Singularity.Valuation.T5KrasnerChartParts
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5FullGoodRing
 import Singularity.Valuation.T5KindOneM
