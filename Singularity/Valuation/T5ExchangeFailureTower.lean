@@ -302,7 +302,6 @@ theorem θ_lt_pow (i : ℕ) : S.θ (i + 1) < (1 / 2 : ℝ) ^ i := by
   rw [one_div_pow]
   linarith
 
-omit [CharP k p] in
 /-- **The radii are bounded**: `ρₙ < 3` (Theorem 9.71.8, part 2, gives `ρ < 1/4`). -/
 theorem rho_lt_three (n : ℕ) :
     (an k S.θ S.s (n + 1) - an k S.θ S.s n).orderTop < ((3 : ℝ) : WithTop ℝ) := by
