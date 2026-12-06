@@ -838,6 +838,9 @@ import Singularity.Valuation.T5SecondLevelImmediate
 import Singularity.Valuation.T5ClosureFormParts
 import Singularity.Valuation.HahnAlgClosed
 import Singularity.Valuation.T5ClosureFormLeaves
+import Singularity.Valuation.SeparablyClosedDisjoint
+import Singularity.Valuation.T5AlgebraicPart
+import Singularity.Valuation.T5SecondLevelDegree
 import Singularity.Valuation.EtaleExchange
 import Singularity.Valuation.T5ChartState
 import Singularity.Valuation.T5FexLevels
