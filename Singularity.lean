@@ -943,6 +943,7 @@ import Singularity.Valuation.T8KernelOneStageBeta
 import Singularity.Valuation.T8KernelOneAffineIndependence
 import Singularity.Valuation.T8KernelOneHiddenPthPowers
 import Singularity.Valuation.T8KernelOneGluingCounterexamples
+import Singularity.Valuation.T8HasseMaximalContact
 import Singularity.Valuation.T8FiniteFundamental
 import Singularity.Valuation.T8LUReg
 import Singularity.Valuation.T8Uniformity
