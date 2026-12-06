@@ -868,6 +868,7 @@ import Singularity.Valuation.T5FexResidue
 import Singularity.Valuation.T5FexPropertyM
 import Singularity.Valuation.T5RationalKrasnerTower
 import Singularity.Valuation.T5IsolationCriterion
+import Singularity.Valuation.T5CompletionFlatness
 import Singularity.Valuation.T5FexKrasnerTower
 import Singularity.Valuation.T5PolynomialChart
 import Singularity.Valuation.T5KrasnerChartParts
