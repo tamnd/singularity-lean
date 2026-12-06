@@ -44332,6 +44332,181 @@ status:
       target: G8.2
       status: proved
       note: 'Sub-target G8.2 of the general target tree (issue #1287), note 31, Corollary 3.6, part 1, in topological form. If no component with generic point in A ∩ U meets L, then there is no bad chain, so (A^w) holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.ProjectiveResolutionInDimOver
+      kind: statement
+      target: G8.11
+      status: open
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Definition 1.1. H_n(K) over one field k: each variety over k that is quasi-projective over k and has dimension at most n has a resolution whose source is quasi-projective over k, so a projective resolution that is an isomorphism over the regular locus. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G8Patching.ResolutionInDimOver
+      kind: statement
+      target: G8.11
+      status: open
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Definition 1.2. Res_n(K): ResolutionInDim over one field k. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G8Patching.LocalUniformizationInDimOver
+      kind: statement
+      target: G8.11
+      status: open
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Definition 1.3. LU(n)(K): LocalUniformizationInDim over one field k. Equivalent to Definition 1.3 of note 45 (the Lean form also asks that the model has fraction field K). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G8Patching.IsProjectiveBirational
+      kind: definition
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Section 1.1. A projective birational morphism over k with integral source: proper, quasi-projective source over k, and an isomorphism over a nonempty open set.'
+    - name: Singularity.General.G8Patching.RelResInput
+      kind: definition
+      target: G8.10
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Definition 1.4. An input (U, T, sigma : Y -> U) in dimension n over k: U regular integral quasi-projective of dimension n, T a finite set of closed points, Y integral and normal, sigma projective birational, Y regular outside the preimage of T.'
+    - name: Singularity.General.G8Patching.RelResInput.IsRepair
+      kind: definition
+      target: G8.10
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Definition 1.4. A repair of an input: a projective birational g : Y'' -> Y with Y'' regular that is an isomorphism over the complement of the preimage of T.'
+    - name: Singularity.General.G8Patching.RelResClosed
+      kind: statement
+      target: G8.10
+      status: open
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Definition 1.4. RelRes_{n,closed}(K): each input in dimension n over k has a repair. Proved on paper for n = 3 (note 45, Theorem 3.1), open for n = 4. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G8Patching.IsoProj
+      kind: statement
+      target: G8.4
+      status: open
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Definition 1.5. ISO^pr_n(K): an integral quasi-projective variety of dimension n over k with a projective birational regular modification has one that is an isomorphism over the regular locus. Proved on paper for n = 3 (note 45, Theorem 6.1). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G8Patching.ProjectiveResolutionInDim
+      kind: statement
+      target: G8.11
+      status: open
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Definition 1.1. H(p, n): H_n(K) for each field K of characteristic p. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G8Patching.resolutionInDim_iff_forall_over
+      kind: theorem
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45. ResolutionInDim p n is Res_n(K) for each field K of characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.localUniformizationInDim_iff_forall_over
+      kind: theorem
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45. LocalUniformizationInDim p n is LU(n)(K) for each field K of characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.AbhyankarTwoDimFactorization
+      kind: statement
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, F6 = CP19 Proposition 4.2 = Abh56 Theorem 3: a regular local ring of dimension 2 that dominates another one with the same fraction field is an iterated quadratic transform of it. Proved in abhyankarTwoDimFactorization. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G8Patching.abhyankarTwoDimFactorization
+      kind: theorem
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, F6 = CP19 Proposition 4.2. Proved from Singularity.Algebra.exists_regular_quadraticTransform_chain. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.IsPrincipalizingSequence
+      kind: definition
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, F7. A finite sequence of blowups along regular integral centres that lie in the locus where the transform of the ideal sheaf is not invertible.'
+    - name: Singularity.General.G8Patching.StrongPrincipalizationThree
+      kind: statement
+      target: G8.11
+      status: known
+      note: 'Target G8 of the general target tree (issue #1323), note 45, F7 = CP19 Proposition 4.4. Strong principalization of a nonzero ideal sheaf on a regular Noetherian irreducible excellent scheme of dimension 3 by a principalizing sequence of blowups. Cited. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G8Patching.LipmanSurfaces
+      kind: statement
+      target: G8.11
+      status: known
+      note: 'Target G8 of the general target tree (issue #1323), note 45, F8 = Lip78. H_2(K) for each field K, the consequence of the theorem of Lipman that note 45 uses. Cited. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G8Patching.ProjectiveInputsThree
+      kind: structure
+      target: G8.11
+      status: known
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Corollary 8.3. The inputs from the literature: F6 (CP19 Proposition 4.2, proved in Lean, default value), F7 (CP19 Proposition 4.4, cited) and F8 (Lip78, cited). CP19 Theorem 1.1 is not a field. The package does not construct a term.'
+    - name: Singularity.General.G8Patching.resolution_of_projectiveResolution
+      kind: statement
+      target: G8.11
+      status: known
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Theorem 7.1. H_n(K) gives Res_n(K) for each field k and each n. Proved in note 45, not in Lean: the proof needs the blowup form of projective birational morphisms (F1), the gluing of ideal sheaves (F3) and the extension of coherent ideal sheaves. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G8Patching.relResClosed_three
+      kind: statement
+      target: G8.10
+      status: known
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Theorem 3.1. F7 and F6 give RelRes_{3,closed}(K) for each field k. Proved in note 45 from the cited F6 and F7, not in Lean. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G8Patching.isoPr_three
+      kind: statement
+      target: G8.4
+      status: known
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Theorem 6.1. F7 and F6 give ISO^pr_3(K) for each field k. Proved in note 45 from the cited F6 and F7, not in Lean. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G8Patching.h_three_iff_lu_three
+      kind: statement
+      target: G8.11
+      status: known
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Theorem 6.2. F7, F6 and F8 give H_3(K) if and only if LU(3)(K), for each field k. Proved in note 45 from the cited F6, F7 and F8 (with note 31, Theorem 3.2), not in Lean. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G8Patching.projectiveResolutionInDimOver_mono
+      kind: theorem
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45. H_n(K) gives H_m(K) for each m <= n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.projectiveResolutionInDim_mono
+      kind: theorem
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, proof of Corollary 8.3. H(p, n) gives H(p, m) for each m <= n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.resolutionInDim_of_projectiveResolutionInDim
+      kind: theorem
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Theorem 7.1. With Theorem 7.1 as the hypothesis resolution_of_projectiveResolution, H(p, n) gives ResolutionInDim p n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.PatchStepProjInDim
+      kind: statement
+      target: G8.11
+      status: open
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Corollary 8.2. The projective step PatchStep^pr(p, n): local uniformization in each transcendence degree m <= n and H(p, n - 1) give H(p, n). Open for each n >= 4. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.General.G8Patching.patchStepProjInDim_of_projectiveResolutionInDim
+      kind: theorem
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45. H(p, n) gives PatchStepProjInDim p n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.projectiveResolutionInDim_of_patchStepProj
+      kind: theorem
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, proof of Corollary 8.3. H(p, 3), local uniformization in each transcendence degree m <= N and PatchStepProjInDim p m for 4 <= m <= N give H(p, m) for each m <= N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.patchInDim_of_patchStepProj
+      kind: theorem
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Section 11, R2. With Theorem 7.1 and H(p, 3) as hypotheses, PatchStepProjInDim p n for 4 <= n <= N gives PatchInDim p n for each n <= N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.projectiveResolutionInDim_le_three
+      kind: theorem
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, proof of Corollary 8.3. With ProjectiveInputsThree and Theorem 6.2 as hypotheses, local uniformization up to n <= 3 gives H(p, n). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.projectiveResolutionInDim_of_patchStepProj_inputs
+      kind: theorem
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, proof of Corollary 8.3. With ProjectiveInputsThree and Theorem 6.2 as hypotheses, local uniformization up to N and PatchStepProjInDim p m for 4 <= m <= N give H(p, m) for each m <= N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.patchInDim_of_patchStepProj_inputs
+      kind: theorem
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Corollary 8.3. With ProjectiveInputsThree (CP19 Propositions 4.2 and 4.4, Lip78), Theorem 6.2 and Theorem 7.1 as hypotheses, PatchStepProjInDim p n for 4 <= n <= N gives PatchInDim p n for each n <= N. CP19 Theorem 1.1 is not used. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.patchInDim_le_three
+      kind: theorem
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, the paragraph after Corollary 8.3. With ProjectiveInputsThree, Theorem 6.2 and Theorem 7.1 as hypotheses, PatchInDim p n holds for each n <= 3. CP19 Theorem 1.1 is not used. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.g8_of_patchStepProj
+      kind: theorem
+      target: G8
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Corollary 8.3. With ProjectiveInputsThree, Theorem 6.2 and Theorem 7.1 as hypotheses, PatchStepProjInDim p n for each prime p and each n >= 4 gives Singularity.General.G8. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G8Patching.projectiveResolutionInDim_three
+      kind: theorem
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Corollary 6.3. With localUniformization_three (from CP19 Theorem 1.1(i)), ProjectiveInputsThree and Theorem 6.2 as hypotheses, H(p, 3) holds for each prime p. The published proof of CP19 Theorem 1.1(i) uses Theorem 1.1(ii) for the completion of a local ring, which rests on the sketch in CP19 Proposition 4.6, Step 4 (referee report 45a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.KnownInputs.projectiveResolutionInDim_three
+      kind: theorem
+      target: G8.11
+      status: proved
+      note: 'Target G8 of the general target tree (issue #1323), note 45, Corollary 6.3. The same with the field luThree of KnownInputs. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.General.G6Defect.PerfIndepTop
       kind: statement
       target: G6.1
