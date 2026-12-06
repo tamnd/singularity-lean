@@ -456,7 +456,7 @@ theorem firstGeneratorInPowerField_holds (p : ℕ) : FirstGeneratorInPowerField.
 
 /-- **A finite extension of a closed subfield of `𝕄` is closed** (Volume 9, Section 6.1, fact (F1), and the start of Section 9.10 of the handbook, from [Kuh-book]). Let `L` be a closed subfield of `𝕄 = HahnSeries ℝ k`, and let `y ∈ 𝕄` be algebraic over `L`. Then `L(y)` is closed in `𝕄`. The handbook states it as: a finite extension of a complete valued field of rank one is complete, so a subfield of `𝕄` that is finite over a complete subfield is closed.
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean. -/
+This is a definition of a proposition, not an axiom. `finiteOverClosedIsClosed_holds` of `Singularity.Valuation.T5ClosureFormLeaves` proves it. -/
 def FiniteOverClosedIsClosed : Prop :=
   ∀ (k : Type u) [Field k] (L : Subfield (HahnSeries ℝ k)), (∀ y, IsInClosure L y → y ∈ L) →
     ∀ y : HahnSeries ℝ k, IsAlgebraic L y →
@@ -485,7 +485,7 @@ end FexSetting
 
 /-- **Theorem 9.16.2, part 3, for the Lean form of Setting 9.71.6.** Put `U = k(x, t₂)` and `L = L_{t₂}`. If `[A(U) : N(U)] = ∞`, in the form `IsAlgebraicPartInfinite`, then `L · A(U)` is infinite over `L`. The handbook proves that `A(U)` and `L` are linearly disjoint over `N(U)`, so `[L · A(U) : L] = [A(U) : N(U)]`. The proof uses that `A(U)` is separable over `N(U)` (part 1), that `N(U)` is separably closed in its completion `L` (Fact A of Section 9.16), and Lemma 9.16.1, part 2.
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean. -/
+This is a definition of a proposition, not an axiom. `separablePartDegree_of` of `Singularity.Valuation.T5ClosureFormLeaves` proves it from Theorem 9.16.2, parts 1 and 3 (`AlgebraicPartSeparable` and `AlgebraicPartLinearDisjoint`), which are not proved in Lean. -/
 def SeparablePartDegree (p : ℕ) : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)]
     (S : FexSetting p k), IsAlgebraicPartInfinite k S.F S.W (baseIn k S.Om S.x S.u₂) →
@@ -493,7 +493,7 @@ def SeparablePartDegree (p : ℕ) : Prop :=
 
 /-- **Theorem 9.71.9, part 3, for the Lean form of Setting 9.71.6.** `[A(U) : N(U)] = ∞` for `U = k(x, t₂)`, in the form `IsAlgebraicPartInfinite`. The handbook proves it with the elements `rₙ ∈ A(U)` of Step 8 of the proof of Theorem 9.71.8 and the degrees `[N(U)(rₙ) : N(U)] = Qₙ/q₁` of Theorem 9.71.9, part 2.
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean. -/
+This is a definition of a proposition, not an axiom. `algebraicPartInfiniteSecond_of` of `Singularity.Valuation.T5ClosureFormLeaves` proves it from Theorem 9.71.9, part 2 (`SecondLevelTowerDegree`), which is not proved in Lean. -/
 def AlgebraicPartInfiniteSecond (p : ℕ) : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)]
     (S : FexSetting p k), IsAlgebraicPartInfinite k S.F S.W (baseIn k S.Om S.x S.u₂)
