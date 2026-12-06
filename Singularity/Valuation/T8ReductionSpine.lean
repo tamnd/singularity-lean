@@ -16,22 +16,42 @@ of Volume 9 of the handbook, as a chain of named propositions and implications. 
   proved in Lean (`targetEightOver_of_fundFourOver`, `fundFourOver_of_kernels`), from the faithful
   forms of the kernels in `Singularity.T8KernelsQP` and the projective bridge
   `Singularity.T8RegularLocalUFD.weakPrincipalizationProjBridge`.
-* `RelPrinc_{4, closed}(k) ⇒ K1(k)` over every field: Theorem 12.32.22 and Remark 12.36.19,
+* `RelPrinc_{4, closed}(k) ⇒ K1(k)` over every field: Theorem 12.32.22 and Theorem 12.42.2,
   part 1. Proved in the handbook, given Theorem 12.32.17. Here it is the named hypothesis
   `kernelOne_of_relPrinc`.
-* `RelPrinc_{4, closed}(k) ⇒ K2(k)` for `k` algebraically closed: Theorem 12.36.16 and
-  Corollary 12.36.17. Proved in the handbook as an implication. Here it is the named hypothesis
-  `kernelTwo_of_relPrinc`. Over a field that is not algebraically closed this needs the recheck of
-  Remark 12.36.19, part 1, which the handbook does not claim (`kernelTwo_of_relPrinc_anyField`).
-* Corollary 12.36.18 (`RelPrinc_{4, closed}(k)` gives `Fund_4(k)` and `T8(k)` for `k`
-  algebraically closed) is proved in Lean from these two hypotheses
-  (`fundFourOver_of_relPrinc`, `targetEightOver_of_relPrinc`).
-* The other fields: the kernel K5 (Conjecture 12.13.2, open), with Remark 12.36.19, part 2, and
-  Theorem 12.13.14 (K5 from the open steps K5.1' and K5.2). Here K5 is `KFiveOver k` for one field
-  and `Singularity.T8AnyField.PatchFourOfAlgClosed p` for all fields of characteristic `p`.
+* `RelPrinc_{4, closed}(k) ⇒ K2(k)` over every field: Theorem 12.36.16 and Corollary 12.36.17,
+  stated for any field, with the audit of Proposition 12.42.1 and Theorem 12.42.2, part 2. Proved
+  in the handbook as an implication. Here it is the named hypothesis
+  `kernelTwo_of_relPrinc_anyField`. The older hypothesis `kernelTwo_of_relPrinc`, for `k`
+  algebraically closed, follows from it (`kernelTwo_of_relPrinc_of_anyField`).
+* Theorem 12.42.2, parts 3 and 4 (`RelPrinc_{4, closed}(k)` gives `Fund_4(k)` and `T8(k)` for
+  every field `k`) is proved in Lean from these two hypotheses
+  (`fundFourOver_of_relPrinc_anyField`, `targetEightOver_of_relPrinc_anyField`). Corollary 12.36.18
+  is the case of an algebraically closed field (`fundFourOver_of_relPrinc`,
+  `targetEightOver_of_relPrinc`).
+* Corollary 12.42.3, part 1 (`RelPrinc_{4, closed}` over every field of characteristic `p` gives
+  `PatchFour p`, with no descent) is proved in Lean from the same two hypotheses
+  (`patchFour_of_relPrinc_anyField`, `RelPrincRouteAnyField.patchFour`).
+* The kernel K5 (Conjecture 12.13.2) stays open. It starts from `T8(k̄)`, and nothing above passes
+  from `k̄` to `k` (Remark 12.36.19, part 2, and Remark 12.42.4, part 1). Theorem 12.13.14 reduces
+  it to the open steps K5.1' and K5.2. Here K5 is `KFiveOver k` for one field and
+  `Singularity.T8AnyField.PatchFourOfAlgClosed p` for all fields of characteristic `p`. The route
+  through `RelPrinc_{4, closed}` over the algebraically closed fields alone still needs it
+  (`patchFour_of_relPrinc_of_kFive`, `RelPrincRoute.patchFour`).
 
 The statement `RelPrinc_{4, closed}(k)` itself is open in characteristic `p`. It is
 `RelPrincFourClosed k` here, stated in the language of schemes.
+
+| Link | Handbook | Status in the handbook | Lean |
+| --- | --- | --- | --- |
+| `Fund_4(k) ⇒ T8(k)` | Theorem 12.13.16 | proved | proved |
+| `K1(k) + K2(k) ⇒ Fund_4(k)` | Theorems 12.7.13 and 12.13.17 | proved | proved |
+| `RelPrinc(k) ⇒ K1(k)`, every field | Theorems 12.32.22 and 12.42.2 | proved | hypothesis |
+| `RelPrinc(k) ⇒ K2(k)`, every field | Corollary 12.36.17, Theorem 12.42.2 | proved | hypothesis |
+| `RelPrinc(k) ⇒ Fund_4(k), T8(k)`, every field | Theorem 12.42.2 | proved | proved from the hypotheses |
+| `RelPrinc` over every field `⇒ PatchFour p` | Corollary 12.42.3 | proved | proved from the hypotheses |
+| `T8(k̄) ⇒ T8(k)` (K5) | Conjecture 12.13.2 | open | open |
+| `RelPrinc(k)` | Definition 12.32.20 | open | open |
 
 ## The local cases proved in the handbook
 
@@ -62,21 +82,32 @@ Corollary 12.37.11 gives K1 for one family of ideals on `𝔸^4`, in the strong 
 * `RelPrincFourClosedOn`: the same statement for a class of inputs.
 * `TargetEightOver`, `FundFourOver`, `KernelTwoOver`: `T8(k)`, `Fund_4(k)` and `K2(k)` over one
   field. `K1(k)` is `Singularity.WeakPrincipalizationFourQP k`.
-* `kernelOne_of_relPrinc`, `kernelTwo_of_relPrinc`, `kernelTwo_of_relPrinc_anyField`, `KFiveOver`:
-  the cited handbook implications, as propositions.
-* `RelPrincRoute`: the hypotheses of the route, as a structure in `Prop`.
+* `kernelOne_of_relPrinc`, `kernelTwo_of_relPrinc_anyField`, `kernelTwo_of_relPrinc`: the cited
+  handbook implications, as propositions.
+* `KFiveOver`: the kernel K5 for one field (open).
+* `RelPrincRouteAnyField`: the hypotheses of the route over every field, with no K5, as a
+  structure in `Prop`.
+* `RelPrincRoute`: the hypotheses of the route over the algebraically closed fields with K5, as a
+  structure in `Prop`.
 
 ## Main results
 
 * `targetEightOver_of_fundFourOver`, `fundFourOver_of_kernels`, `targetEightOver_of_kernels`,
   `kernelTwoOver_iff_fundFourOver`: the proved part of the spine.
+* `kernelTwo_of_relPrinc_of_anyField`: the hypothesis over every field gives the one over the
+  algebraically closed fields.
+* `fundFourOver_of_relPrinc_anyField`, `targetEightOver_of_relPrinc_anyField`: Theorem 12.42.2
+  from the cited implications.
 * `targetEightOver_of_relPrinc`: Corollary 12.36.18 from the cited implications.
+* `patchFour_of_relPrinc_anyField`, `RelPrincRouteAnyField.patchFour`: Corollary 12.42.3, part 1,
+  Target T8 over every field of characteristic `p` from `RelPrinc_{4, closed}` over every field of
+  characteristic `p`, with no K5.
 * `patchFour_of_relPrinc_of_kFive`, `RelPrincRoute.patchFour`: Target T8 over every field of
   characteristic `p` from `RelPrinc_{4, closed}` over the algebraically closed fields and K5.
 
 ## References
 
-* The handbook, Volume 9, Sections 12.7, 12.13, 12.32 and 12.34 to 12.40.
+* The handbook, Volume 9, Sections 12.7, 12.13, 12.32, 12.34 to 12.40 and 12.42.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -303,7 +334,7 @@ end Field
 
 /-! ### The cited implications from the local problem -/
 
-/-- **Theorem 12.32.22 of Volume 9 (Theorem C), with Remark 12.36.19, part 1.** Over every field
+/-- **Theorem 12.32.22 of Volume 9 (Theorem C), with Theorem 12.42.2, part 1.** Over every field
 `k`, `RelPrinc_{4, closed}(k)` gives the kernel K1 over `k`. Proved in the handbook, given
 Theorem 12.32.17. The handbook states the conclusion for an integral 4-fold. The Lean form of K1
 allows a scheme that is not connected, which is a finite disjoint union of integral regular
@@ -312,19 +343,28 @@ proposition. The package does not prove it. -/
 def kernelOne_of_relPrinc : Prop :=
   ∀ (k : Type u) [Field k], RelPrincFourClosed k → WeakPrincipalizationFourQP k
 
-/-- **Theorem 12.36.16 and Corollary 12.36.17 of Volume 9.** For `k` algebraically closed,
+/-- **Corollary 12.36.17 and Theorem 12.42.2, part 2, of Volume 9.** Over every field `k`,
+`RelPrinc_{4, closed}(k)` gives the kernel K2 over `k` for every triple and every choice in
+Step 2. Theorem 12.36.16 and Corollary 12.36.17 are stated for any field, and the audit of
+Proposition 12.42.1 checks that their proofs do not use that the field is algebraically closed.
+Proved in the handbook as an implication, given Theorems 12.21.2, 12.5.7 and 12.35.1 and
+[Stacks, Tag 0C5R]. This is a definition of a proposition. The package does not prove it. -/
+def kernelTwo_of_relPrinc_anyField : Prop :=
+  ∀ (k : Type u) [Field k], RelPrincFourClosed k → KernelTwoOver k
+
+/-- **Theorem 12.36.16 and Corollary 12.36.17 of Volume 9, for `k` algebraically closed.**
 `RelPrinc_{4, closed}(k)` gives the kernel K2 over `k` for every triple and every choice in
 Step 2. Proved in the handbook as an implication, given Theorems 12.21.2, 12.5.7 and 12.35.1 and
-[Stacks, Tag 0C5R]. This is a definition of a proposition. The package does not prove it. -/
+[Stacks, Tag 0C5R]. It is the special case of `kernelTwo_of_relPrinc_anyField`, by
+`kernelTwo_of_relPrinc_of_anyField`, and is kept for the route `RelPrincRoute`. This is a
+definition of a proposition. The package does not prove it. -/
 def kernelTwo_of_relPrinc : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k], RelPrincFourClosed k → KernelTwoOver k
 
-/-- **Remark 12.36.19, parts 1 and 3, of Volume 9.** Over every field `k`,
-`RelPrinc_{4, closed}(k)` gives the kernel K2 over `k`. This needs the recheck of Theorems 12.36.5
-to 12.36.16 over a field that is not algebraically closed, which the handbook does not claim. Open.
--/
-def kernelTwo_of_relPrinc_anyField : Prop :=
-  ∀ (k : Type u) [Field k], RelPrincFourClosed k → KernelTwoOver k
+/-- The hypothesis over every field gives the hypothesis over the algebraically closed fields. -/
+theorem kernelTwo_of_relPrinc_of_anyField (h : kernelTwo_of_relPrinc_anyField.{u}) :
+    kernelTwo_of_relPrinc.{u} :=
+  fun k _ _ hR => h k hR
 
 /-- **The kernel K5 (Conjecture 12.13.2 of Volume 9) for the field `k`.** `T8(k̄)` gives `T8(k)`,
 for the algebraic closure `k̄` of `k`. Open. Theorem 12.13.14 reduces it to Galois descent (K5.1',
@@ -351,12 +391,20 @@ theorem targetEightOver_of_relPrinc [IsAlgClosed k] (h1 : kernelOne_of_relPrinc.
     (h2 : kernelTwo_of_relPrinc.{u}) (hR : RelPrincFourClosed k) : TargetEightOver k :=
   targetEightOver_of_fundFourOver (fundFourOver_of_relPrinc h1 h2 hR)
 
-/-- **Remark 12.36.19, part 3, of Volume 9.** Over any field `k`, the cited Theorem 12.32.22, the
-open recheck `kernelTwo_of_relPrinc_anyField` and `RelPrinc_{4, closed}(k)` give `T8(k)`. -/
+/-- **Theorem 12.42.2, part 3, of Volume 9.** Over every field `k`, the cited Theorem 12.32.22,
+the cited Corollary 12.36.17 over any field and `RelPrinc_{4, closed}(k)` give `Fund_4(k)`. -/
+theorem fundFourOver_of_relPrinc_anyField (h1 : kernelOne_of_relPrinc.{u})
+    (h2 : kernelTwo_of_relPrinc_anyField.{u}) (hR : RelPrincFourClosed k) : FundFourOver k :=
+  fundFourOver_of_kernels (h1 k hR) (h2 k hR)
+
+/-- **Theorem 12.42.2, part 4, of Volume 9, and Remark 12.36.19, part 3.** Over every field `k`,
+the cited Theorem 12.32.22, the cited Corollary 12.36.17 over any field and
+`RelPrinc_{4, closed}(k)` give `T8(k)`. This is not K5: the hypothesis is `RelPrinc_{4, closed}`
+over `k` itself, not over its algebraic closure (Remark 12.42.4, part 1). -/
 theorem targetEightOver_of_relPrinc_anyField (h1 : kernelOne_of_relPrinc.{u})
     (h2 : kernelTwo_of_relPrinc_anyField.{u}) (hR : RelPrincFourClosed k) :
     TargetEightOver k :=
-  targetEightOver_of_kernels (h1 k hR) (h2 k hR)
+  targetEightOver_of_fundFourOver (fundFourOver_of_relPrinc_anyField h1 h2 hR)
 
 /-- **Remark 12.36.19, part 2, of Volume 9.** The cited Theorems 12.32.22 and 12.36.16,
 `RelPrinc_{4, closed}(k̄)` for the algebraic closure `k̄` of `k`, and K5 for `k` give `T8(k)`. -/
@@ -411,6 +459,43 @@ structure RelPrincRoute (p : ℕ) : Prop where
 /-- The route of #686 through the local problem gives `PatchFour p`. -/
 theorem RelPrincRoute.patchFour (h : RelPrincRoute.{u} p) : PatchFour.{u} p :=
   patchFour_of_relPrinc_of_kFive h.kernelOne h.kernelTwo h.relPrinc h.kFive
+
+/-- **Corollary 12.42.3, part 1, of Volume 9: no descent on the local route.** The cited
+Theorem 12.32.22, the cited Corollary 12.36.17 over any field and `RelPrinc_{4, closed}` over every
+field of characteristic `p` give `PatchFour p`. K5 is not a hypothesis. This is not a proof of K5:
+`RelPrinc_{4, closed}` is assumed over every field of characteristic `p`, not only over the
+algebraically closed ones (Remark 12.42.4, part 1). -/
+theorem patchFour_of_relPrinc_anyField (h1 : kernelOne_of_relPrinc.{u})
+    (h2 : kernelTwo_of_relPrinc_anyField.{u})
+    (hR : ∀ (k : Type u) [Field k] [CharP k p], RelPrincFourClosed k) : PatchFour.{u} p :=
+  (patchFour_iff_forall_targetEightOver p).2 fun k _ _ =>
+    targetEightOver_of_relPrinc_anyField h1 h2 (hR k)
+
+/-- **The route of #686 through the local problem over every field, with no K5.** The hypotheses
+of `patchFour_of_relPrinc_anyField`. This is a structure in `Prop`, not an axiom.
+* `kernelOne`: Theorem 12.32.22, proved in the handbook.
+* `kernelTwo`: Corollary 12.36.17 over any field, with Theorem 12.42.2, part 2, proved in the
+  handbook.
+* `relPrinc`: `RelPrinc_{4, closed}(k)` for every field of characteristic `p`, open. -/
+structure RelPrincRouteAnyField (p : ℕ) : Prop where
+  kernelOne : kernelOne_of_relPrinc.{u}
+  kernelTwo : kernelTwo_of_relPrinc_anyField.{u}
+  relPrinc : ∀ (k : Type u) [Field k] [CharP k p], RelPrincFourClosed k
+
+/-- The route of #686 through the local problem over every field gives `PatchFour p`
+(Corollary 12.42.3, part 1). -/
+theorem RelPrincRouteAnyField.patchFour (h : RelPrincRouteAnyField.{u} p) : PatchFour.{u} p :=
+  patchFour_of_relPrinc_anyField h.kernelOne h.kernelTwo h.relPrinc
+
+/-- The route over every field gives the hypotheses of the route over the algebraically closed
+fields. Its field `kFive` holds only because its conclusion `PatchFour p` holds: no descent from
+`k̄` to `k` is proved (Remark 12.36.19, part 2, and Remark 12.42.4, part 1). -/
+theorem RelPrincRouteAnyField.toRelPrincRoute (h : RelPrincRouteAnyField.{u} p) :
+    RelPrincRoute.{u} p where
+  kernelOne := h.kernelOne
+  kernelTwo := kernelTwo_of_relPrinc_of_anyField h.kernelTwo
+  relPrinc := fun k _ _ _ => h.relPrinc k
+  kFive := fun _ => h.patchFour
 
 end AllFields
 
