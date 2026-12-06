@@ -35248,7 +35248,7 @@ status:
     - name: Singularity.T5ExchangeFailureHahn.NoAlgebraicPointNear
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 3: t₂ is not in cl(t₁). This is a definition of a proposition, not an axiom.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 3: t₂ is not in cl(t₁). T5ExchangeFailureHahn.noAlgebraicPointNear_of_towerDegree proves it from TowerDegree. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailureHahn.SecondLevelImmediate
       kind: statement
       status: open
@@ -35260,7 +35260,7 @@ status:
     - name: Singularity.T5ExchangeFailureHahn.TowerInHenselization
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 5: [A(E) : N(E)] = ∞, in the form IsAlgebraicPartInfinite. This is a definition of a proposition, not an axiom.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 5: [A(E) : N(E)] = ∞, in the form IsAlgebraicPartInfinite. T5ExchangeFailureHahn.towerInHenselization_of_towerDegree proves it from TowerDegree. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailureHahn.ClosureFormFails
       kind: statement
       status: open
@@ -35289,6 +35289,50 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, parts of Theorem 9.71.8 and Lemma 9.5.47 for the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and four named statements: NoAlgebraicPointNear, SecondLevelImmediate, TowerInHenselization and ClosureFormFails.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.isAlgebraic_s
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. Each root sₙ of the tower is algebraic over each field B that contains x₁, x₂ and t₁.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.sO
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. The root sₙ as an element of the algebraic closure Ω of F in the Hahn series.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.s_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. Theorem 9.71.8, Step 4 of its proof: let N ⊇ k(x, t₁) be a field in Ω and let α ∈ N have ν(α - aₙ) ≥ ρₙ for each n. Then sₙ ∈ h(N) for each n. Each step is Krasner's lemma for Aₙ₊₁(X) - (sₙ - cₙ₊₁) over h(N).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.rho_lt_three
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. The radii ρₙ = ν(aₙ₊₁ - aₙ) are less than 3.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.exists_not_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. If [h(E)(sₙ) : h(E)] = Qₙ for each n, then for each a algebraic over E = k(x, t₁) some sₙ is not in h(E(a)). The field h(E)(a) is henselian and finite over h(E).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.noAlgebraicPointNear_of
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. Theorem 9.71.8, part 3 (Step 5 of its proof), for one setting, from the degrees of the tower: t₂ is not in cl(t₁).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.towerInHenselization_of
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. Theorem 9.71.8, part 5 (Step 7 of its proof), for one setting, from the degrees of the tower: IsAlgebraicPartInfinite.'
+    - name: Singularity.T5ExchangeFailureHahn.TowerDegree
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. Theorem 9.71.8, part 1: [K⁽⁰⁾(sₙ) : K⁽⁰⁾] = Qₙ for each n, with K⁽⁰⁾ = h(k(x, t₁)). The handbook proves it with Lemma 9.5.45 for each step. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.noAlgebraicPointNear_of_towerDegree
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. TowerDegree gives the named statement NoAlgebraicPointNear (Theorem 9.71.8, part 3).'
+    - name: Singularity.T5ExchangeFailureHahn.towerInHenselization_of_towerDegree
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. TowerDegree gives the named statement TowerInHenselization (Theorem 9.71.8, part 5).'
+    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_of_towerDegree
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and three named statements: TowerDegree, SecondLevelImmediate and ClosureFormFails.'
     - name: Singularity.T5KindOne.laurentMonomial_mul_pi
       kind: theorem
       status: proved
