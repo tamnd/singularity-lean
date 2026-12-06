@@ -39,8 +39,7 @@ The handbook uses that `F̂^p(x)` is closed. The proof here does not need it: it
 ## What is not proved
 
 * Target T5 is not proved.
-* The named statements `FiniteOverClosedIsClosed`, `SeparablePartDegree` and `AlgebraicPartInfiniteSecond` are not proved. So `FirstGeneratorTranscendental` is not proved.
-* The named statement `CriterionPartThree` (Theorem 9.11.3, part 3) is not proved. The handbook proves it with Lemma 9.10.1, Lemma 9.8.19 and the étale exchange of Theorem 9.10.3.
+* This file does not prove `FiniteOverClosedIsClosed`, `SeparablePartDegree`, `AlgebraicPartInfiniteSecond` or `CriterionPartThree`. Other modules prove them: `finiteOverClosedIsClosed_holds` (T5ClosureFormLeaves), `separablePartDegree_holds` (T5AlgebraicPart), `secondLevelTowerDegree_holds` (T5SecondLevelDegree) with `algebraicPartInfiniteSecond_of` (T5ClosureFormLeaves), and `criterionPartThree_holds` and `firstGeneratorTranscendental_holds` (EtaleExchange/ExchangeFailureHolds). So `FirstGeneratorTranscendental`, `CriterionPartThree` and `ExchangeFailureFieldExists` hold in Lean.
 
 ## References
 
@@ -485,7 +484,7 @@ end FexSetting
 
 /-- **Theorem 9.16.2, part 3, for the Lean form of Setting 9.71.6.** Put `U = k(x, t₂)` and `L = L_{t₂}`. If `[A(U) : N(U)] = ∞`, in the form `IsAlgebraicPartInfinite`, then `L · A(U)` is infinite over `L`. The handbook proves that `A(U)` and `L` are linearly disjoint over `N(U)`, so `[L · A(U) : L] = [A(U) : N(U)]`. The proof uses that `A(U)` is separable over `N(U)` (part 1), that `N(U)` is separably closed in its completion `L` (Fact A of Section 9.16), and Lemma 9.16.1, part 2.
 
-This is a definition of a proposition, not an axiom. `separablePartDegree_of` of `Singularity.Valuation.T5ClosureFormLeaves` proves it from Theorem 9.16.2, parts 1 and 3 (`AlgebraicPartSeparable` and `AlgebraicPartLinearDisjoint`), which are not proved in Lean. -/
+This is a definition of a proposition, not an axiom. `separablePartDegree_of` of `Singularity.Valuation.T5ClosureFormLeaves` proves it from Theorem 9.16.2, parts 1 and 3 (`AlgebraicPartSeparable` and `AlgebraicPartLinearDisjoint`). Both are proved in `Singularity.Valuation.T5AlgebraicPart`, and `separablePartDegree_holds` there proves this statement. -/
 def SeparablePartDegree (p : ℕ) : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)]
     (S : FexSetting p k), IsAlgebraicPartInfinite k S.F S.W (baseIn k S.Om S.x S.u₂) →
@@ -493,7 +492,7 @@ def SeparablePartDegree (p : ℕ) : Prop :=
 
 /-- **Theorem 9.71.9, part 3, for the Lean form of Setting 9.71.6.** `[A(U) : N(U)] = ∞` for `U = k(x, t₂)`, in the form `IsAlgebraicPartInfinite`. The handbook proves it with the elements `rₙ ∈ A(U)` of Step 8 of the proof of Theorem 9.71.8 and the degrees `[N(U)(rₙ) : N(U)] = Qₙ/q₁` of Theorem 9.71.9, part 2.
 
-This is a definition of a proposition, not an axiom. `algebraicPartInfiniteSecond_of` of `Singularity.Valuation.T5ClosureFormLeaves` proves it from Theorem 9.71.9, part 2 (`SecondLevelTowerDegree`), which is not proved in Lean. -/
+This is a definition of a proposition, not an axiom. `algebraicPartInfiniteSecond_of` of `Singularity.Valuation.T5ClosureFormLeaves` proves it from Theorem 9.71.9, part 2 (`SecondLevelTowerDegree`). `secondLevelTowerDegree_holds` of `Singularity.Valuation.T5SecondLevelDegree` proves that statement. -/
 def AlgebraicPartInfiniteSecond (p : ℕ) : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] [IsAlgClosed (HahnSeries ℝ k)]
     (S : FexSetting p k), IsAlgebraicPartInfinite k S.F S.W (baseIn k S.Om S.x S.u₂)
