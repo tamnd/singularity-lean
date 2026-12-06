@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.27 - 2026-12-06
+
+This release adds modules for Targets T8 and T5. For Target T8 it adds T8KernelOneGluingCounterexamples, the computational core of the two gluing counterexamples of the K1 programme (handbook Section 12.31): the facet normal (0, p, 5p, 5) and the failed test of Lemma T for C1, and the node example for C1', where the integral closures of the charts c_+ and c_- differ. For Target T5 it proves AlgebraicPartSeparable, AlgebraicPartLinearDisjoint and SecondLevelTowerDegree (Sections 9.16 and 9.71).
+
 ### Added
 
 - Add `Singularity/Valuation/T8KernelOneGluingCounterexamples.lean` for Target T8 (milestone S16, issue #686). It proves the computational core of the two gluing counterexamples of the K1 programme. For C1 (Example 2.1 of the research note on C1), `Singularity.T8KernelOneGluingCounterexamples.fA_eq_fB` relates the charts `F_B = z^p + x w + y^5` and `F_A = z^p + x w' - x y^2 + y^5` through `w' = w + y^2`, `facetB_le` and `facetB_directions` show that `(0, p, 5p, 5)` is a facet normal of `Γ(J_B)` with value `5p`, `lemmaT_fails_C1` is the failed test of Lemma T, and `closureB_not_shiftW_stable` shows that the shift does not preserve `J_B`-bar (`x w` is in it, `x w + x y^2` is not). For C1' (the node `F = z^p + y^2 - x^2 + w^3`, Section 5 of the note on C1'), `f0_plus` and `f0_minus` give the charts `c_+` and `c_-`, `xsq_not_inNewtonPlus` proves `x^2 ∉ Γ_+` for `a ≥ 3`, and `closurePlus_not_shiftY2_stable` proves that `y_-^2` is not in `J_{c_+}`-bar when `2 ≠ 0`, so the two integral closures differ. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
