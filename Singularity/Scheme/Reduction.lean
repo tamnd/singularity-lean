@@ -23,6 +23,7 @@ Let `X` be a variety over `k`, and let `X_1, ..., X_r` be the irreducible compon
 
 * `isProper_sigmaDesc`: a finite disjoint union of proper maps to one scheme is proper, if the source is quasi-separated.
 * `isIso_restrict_iSup`: isomorphisms over open sets glue.
+* `resolution_of_integralResolution`: the reduction over one field `k`.
 * `reductionToIntegral`: the proof of `ReductionToIntegral`.
 -/
 
@@ -243,8 +244,11 @@ lemma nonempty_irreducibleComponentOpen {Z : Set X} (hZ : Z ∈ irreducibleCompo
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **The reduction to integral varieties.** Let `X` be a variety over `k`. Resolve each irreducible component of `X`, and let `Y` be the disjoint union of the resolutions. Then the map `Y ⟶ X` is a resolution of `X`. -/
-theorem reductionToIntegral : ReductionToIntegral.{u} := by
-  intro p n hint k _ _ X f _ hX
+theorem resolution_of_integralResolution {k : Type u} [Field k] {n : ℕ}
+    (hint : ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f] [IsIntegral X],
+      topologicalKrullDim X ≤ n → ∃ (Y : Scheme.{u}) (π : Y ⟶ X), IsResolution π)
+    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f] (hX : topologicalKrullDim X ≤ n) :
+    ∃ (Y : Scheme.{u}) (π : Y ⟶ X), IsResolution π := by
   have := IsVariety.reduced (f := f)
   have := IsVariety.finiteType (f := f)
   have := IsVariety.quasiCompact (f := f)
@@ -259,7 +263,7 @@ theorem reductionToIntegral : ReductionToIntegral.{u} := by
   have hdim : ∀ Z : σ, topologicalKrullDim (Xc Z) ≤ n := fun Z =>
     ((j Z).isClosedEmbedding.isInducing.topologicalKrullDim_le).trans hX
   have hres : ∀ Z : σ, ∃ (Y : Scheme.{u}) (π : Y ⟶ Xc Z), IsResolution π := fun Z =>
-    @hint k _ _ (Xc Z) (j Z ≫ f) (hvar Z) inferInstance (hdim Z)
+    @hint (Xc Z) (j Z ≫ f) (hvar Z) inferInstance (hdim Z)
   choose Yc πc hπ using hres
   have : ∀ Z, IsProper (πc Z) := fun Z => (hπ Z).proper
   let π : (∐ Yc : Scheme.{u}) ⟶ X := Sigma.desc fun Z => πc Z ≫ j Z
@@ -380,6 +384,11 @@ theorem reductionToIntegral : ReductionToIntegral.{u} := by
     show π (Sigma.ι Yc Z u.1) ∈ regularLocus X
     rw [hπapp, hR]
     exact ⟨Z, (hmemU Z _).mp hU', hxW⟩
+
+/-- The proof of `ReductionToIntegral`, from `resolution_of_integralResolution`. -/
+theorem reductionToIntegral : ReductionToIntegral.{u} :=
+  fun _ _ hint k _ _ X f _ hX =>
+    resolution_of_integralResolution (fun X f _ _ hX => hint k X f hX) X f hX
 
 end Main
 
