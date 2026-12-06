@@ -43462,6 +43462,181 @@ status:
       kind: theorem
       status: proved
       note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. G5.2 gives G5.1 (note 02, Section 7.2; note 20, arrow 7), from the named hypotheses JacobsonDegreeP, SmoothQuotientInDim and MultiplicativeQuotientInDim. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.iterate_mem
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). An iterate of a derivation maps a D-stable ideal into itself. The axioms are propext and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.map_mem_mul
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Note 46, Theorem 3.1, step (2): a derivation that maps the ideals I and J into themselves maps J I into J I (Leibniz rule). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.conormalSpace
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Definition: the k-vector space I / J I. For I = J = m it is the cotangent space m / m^2, for J = m the conormal space I / m I.'
+    - name: Singularity.General.G5DegreeP.linearPart
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Definition: the k-linear map of I / J I that a derivation D with D(I) in I and D(J) in J gives (the linear part L of note 43, Section 1.1, for I = J = m).'
+    - name: Singularity.General.G5DegreeP.linearPart_mk
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). The linear part maps the class of a to the class of D(a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.linearPart_pow_mk
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). The n-th power of the linear part maps the class of a to the class of D^n(a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.linearPart_pow
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Note 30, Lemma 1.2; note 43, Section 1.1; note 46, Theorem 3.1, step (2): if D^p = c D and c is congruent to c_0 in k modulo J, then the linear part on I / J I has L^p = c_0 L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.exists_linearPart_pow
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). L^p = c_0 L for a p-closed derivation (IsPClosedDerivation) when A = k + J. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.finiteDimensional_conormalSpace
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). I / J I has finite dimension over k if I is finitely generated and A = k + J. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.pow_eq_mul_of_isRoot_charpoly
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Note 46, Theorem 3.1, step (4): if L^p = g L for an endomorphism L of a free module of finite rank over a commutative ring R, then each root mu of the characteristic polynomial in a field over R has mu^p = g mu (by base change to the field). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.exists_zmod_eq_of_pow_eq_self
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). In a field of characteristic p, the roots of x^p = x are the elements of F_p (count of the roots of X^p - X). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.exists_zmod_mul_of_pow_eq_mul
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). In a field of characteristic p, each root of x^p = c x is an F_p multiple of a fixed root rho nonzero of rho^(p-1) = c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.exists_zmod_mul_of_pow_eq_mul_of_ne_zero
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Two nonzero roots of x^p = c x have a ratio in F_p^*. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.eq_zero_of_pow_eq_zero_mul
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). The roots of x^p = 0 x are 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.pow_eq_of_isRoot_charpoly_linearPart
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Note 30, Lemma 1.2; note 43, Section 1.1: each eigenvalue mu of the linear part of a p-closed derivation (a root of its characteristic polynomial in a field over k) has mu^p = c_0 mu. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.exists_zmod_mul_of_isRoot_charpoly_linearPart
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Note 46, Theorem 3.1, step (4): in characteristic p, each eigenvalue of the linear part of a p-closed derivation is an F_p multiple of a fixed root rho nonzero of rho^(p-1) = c_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.exists_zmod_mul_of_isRoot_charpoly_linearPart_of_ne_zero
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Two nonzero eigenvalues of the linear part of a p-closed derivation have a ratio in F_p^*. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.eq_zero_of_isRoot_charpoly_linearPart
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). If c is in J (c_0 = 0), each eigenvalue of the linear part of a p-closed derivation is 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.linearPart_pow_mvPolynomial
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). The polynomial ring k[x_1, ..., x_n] with m = (x_i): the linear part of D on I / m I has L^p = c(0) L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.linearPart_pow_mvPowerSeries
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). The power series ring k[[x_1, ..., x_n]] with m = (x_i): the linear part of D on I / m I has L^p = c(0) L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.sub_constantCoeff_mem_ker_mvPowerSeries
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Each power series is congruent to its constant coefficient modulo (x_i). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.exists_zmod_mul_mvPowerSeries
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). For k[[x_1, ..., x_n]] in characteristic p: I / m I has finite dimension, and each eigenvalue of the linear part of a p-closed D on it is an F_p multiple of each root rho nonzero of rho^(p-1) = c(0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.range_linearPart_smul_le
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Referee report 46a, Section 6.1 (fix of note 46, Theorem 3.1, step (1)): the linear part of h D'''' with h in m has its image in the line spanned by the class of h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.finrank_range_linearPart_smul_le_one
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Referee report 46a, Section 6.1: the linear part of h D'''' with h in m has rank at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.not_exists_smul_of_two_le_finrank_range
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Referee report 46a, Section 6.1 (the fix of note 46, Theorem 3.1, step (1)): a derivation whose linear part on m / m^2 has rank at least 2 is not h D'''' with h in m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.natCast_ne_zero_of_prime
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). A prime q different from p is not zero in a field of characteristic p. The axioms are propext and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.mul_ne_of_pow_eq_mul
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Note 46, Theorem 3.1, step (4), the arithmetic: in characteristic p with p not 3, if s is not in the image of k, B is nonzero, (3s)^p = g (3s) and lambda_i^p = g lambda_i, then lambda_1 lambda_2 is not B s + 6 s^2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.caseThree_B_ne_zero
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Note 43, Theorem 5.2, step (3): if p is not 2 or 3, t_2 is nonzero and 4 t_2^2 + 9 t_2 t_3 + 9 t_3^2 = 0, then B = -(4/3) t_2 - 2 t_3 is nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.caseThreeQuadratic
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Definition: the quadratic factor T^2 + 5 s T + B s + 6 s^2 over k[[s]] of the characteristic polynomial of Lambda in note 46, Theorem 3.1, step (3) (chi_{A_s}(T) / T, fix F2 of the referee report 46a).'
+    - name: Singularity.General.G5DegreeP.false_of_isRoot_charpoly_of_dvd_charpoly_aux
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Note 46, Theorem 3.1, step (4), over an algebraically closed field that contains k[[s]]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.false_of_isRoot_charpoly_of_dvd_charpoly
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Note 46, Theorem 3.1, step (4): in characteristic p not 3, an endomorphism Lambda of a free module of finite rank over k[[s]] with Lambda^p = g Lambda does not have both the eigenvalue 3s and the factor T^2 + 5 s T + B s + 6 s^2 with B nonzero in its characteristic polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.false_of_charpoly_eq
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Note 46, Theorem 3.1, step (4): the characteristic polynomial of Lambda is not (T - 3s)(T^2 + 5 s T + B s + 6 s^2) with B nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.caseThree_false
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Note 46, Theorem 3.1, steps (3) and (4), for each prime p at least 5: with the case (iii) data and B = -(4/3) t_2 - 2 t_3, the characteristic polynomial of Lambda is not (T - 3s)(T^2 + 5 s T + B s + 6 s^2). Steps (1) to (3) (the tie field and the matrix of Lambda) are hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.chainChart
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Definition: the local ring at the center of the valuation of the chart R[z_2 / z_1] of the blowup of V(z_1, z_2).'
+    - name: Singularity.General.G5DegreeP.SingleChainStepInDim
+      kind: statement
+      target: G5.2
+      status: open
+      note: 'Sub-target G5.2 of the general target tree (G5.2-9, issue #1368). Note 43, Lemma 1.1 (the single chain step) in the model setting: for a saturated p-closed D_R with nilpotent linear part, z_1, z_2 part of a regular system of parameters with L(z_1) = z_2, L(z_2) = 0 and V(z_1, z_2) invariant, the blowup along the valuation is smooth unless nu(z_2) > nu(z_1), and then D_R'' extends D_R and the exceptional divisor is invariant. Proved on paper [P] (referee report 43a) from note 30, Theorem B (B2), not in Lean. This is a definition of a proposition, not an axiom.'
     - name: Singularity.General.G7GroundField.exists_sub_mem_pow
       kind: theorem
       target: G7.2.1
@@ -45564,11 +45739,11 @@ status:
     - name: Singularity.T5QFChartCore.exists_problemSet_forall
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Step 1, of the handbook. One set Sigma' serves all fields G. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Step 1, of the handbook. One set Sigma'' serves all fields G. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5QFChartCore.QFChartCore
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Theorem 9.85.14, Steps 2 and 3, and Lemma 9.100.5, Steps 1 to 6, of the handbook. The choices of the level b, the monomial pi, the polynomials of Lemma 9.85.12, the coefficients Xi, the state R_V and the Taylor chart, each with prescribed values, for a finite set Sigma'. This is a definition of a proposition, not an axiom.'
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Theorem 9.85.14, Steps 2 and 3, and Lemma 9.100.5, Steps 1 to 6, of the handbook. The choices of the level b, the monomial pi, the polynomials of Lemma 9.85.12, the coefficients Xi, the state R_V and the Taylor chart, each with prescribed values, for a finite set Sigma''. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5QFChartCore.approx_of_level
       kind: theorem
       status: proved
