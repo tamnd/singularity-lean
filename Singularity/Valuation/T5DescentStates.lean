@@ -36,7 +36,7 @@ The fields are `k ⊆ F ⊆ Ω`, and `W` is a valuation subring of `Ω`. The val
 * `isDescendableBy_iff` and `isDescendableBy_iff_isLaterState`: Lemma 9.86.2. The state `(R, D)` is `F`-descendable by `(S, D_S)` if and only if `(R'_G, D_S)` is later than `(R, D)`.
 * `solves_of_isDescendableBy`: Theorem 9.86.3, part 1. A descendable state that solves a problem of `F` gives the solving state `(S, D_S)` of `F`.
 * `exists_isDescendableBy`: Theorem 9.86.3, part 2. Under M(`F`), each state of each `G` in `F^h` is `F`-descendable by a state of `F` later than a given state.
-* `hasPropertyM_iff_forall_isDescendable` and `hasPropertyM_iff_exists_isDescendable`: Corollary 9.86.4, the equivalence of items 1, 2 and 3.
+* `hasPropertyM_iff_forall_isDescendable` and `hasPropertyM_iff_exists_isDescendable`: Corollary 9.86.4, the equivalence of items 1, 2 and 3, under M^h(`F`) and the hypothesis that `F^h/F` is immediate.
 * `hasPropertyM_iff_forall_stateDescent`: Proposition 9.86.6 in its family form. If each problem of `F` is solved by a state of a field of the family `𝒢`, then M(`F`) holds if and only if SD(`G/F`) holds for each `G ∈ 𝒢`. `hasPropertyM_iff_forall_stateDescent_of_hasPropertyMh` is part 1.
 * `stateDescent_of_forall_isDescendable`: the remark after Proposition 9.86.6. SD(`G/F`) holds if each state of `G` that solves a problem of `F` is `F`-descendable.
 * `hasPropertyMIn_singleton_of_hasPropertyM` and `hasPropertyMh_of_hasPropertyM`: Remark 9.85.26, item 1. If `F` has a state and M(`G`) holds for some `G ∈ Ext(F)`, then M^h(`F`) holds. `hasPropertyM_of_questionAt` is its consequence: a positive answer to Question 9.85.25 for `F` gives M(`F`) from M(`G`) (Question 3.59.15 for `G/F`).
@@ -291,8 +291,9 @@ theorem isMonomial_of_isMonomial_etaleRing (hDS : ∀ x ∈ DS, (x : F) ≠ 0) {
   rwa [div_mul_cancel₀ s hy0] at hmono
 
 /-- **Lemma 9.85.23** (Volume 9 of the handbook, the descent of étale states). Let `S ⊆ H` and `H ∩ F ⊆ S`, and let `(S, D_S)` be a state of `F`. Let `(A_0, D_0, P)` be a problem of `F` such that `A_0 ⊆ R'_G`, the elements of `D_0` and of `P` are monomials of `(R'_G, D_S)`, and `P` is totally ordered by divisibility in `R'_G`. Then `(S, D_S)` solves the problem. -/
-theorem solves_of_etale {W : ValuationSubring Ω} (hS : IsState (W.comap (algebraMap F Ω)) S DS) {A₀ : Subalgebra k F}
-    {D₀ : Finset A₀} {P : Finset F} (hA : ∀ a ∈ A₀, algebraMap F G a ∈ etaleRing H G)
+theorem solves_of_etale {W : ValuationSubring Ω} (hS : IsState (W.comap (algebraMap F Ω)) S DS)
+    {A₀ : Subalgebra k F} {D₀ : Finset A₀} {P : Finset F}
+    (hA : ∀ a ∈ A₀, algebraMap F G a ∈ etaleRing H G)
     (hD₀ : ∀ x ∈ D₀, IsMonomial (etaleRing H G) (paramsIn G hSH DS) (algebraMap F G (x : F)))
     (hP : ∀ s ∈ P, IsMonomial (etaleRing H G) (paramsIn G hSH DS) (algebraMap F G s))
     (hord : ∀ s ∈ P, ∀ s' ∈ P, DividesIn (etaleRing H G) (algebraMap F G s) (algebraMap F G s') ∨
@@ -488,7 +489,8 @@ theorem exists_isDescendableBy (hh : IsHenselizationOfStates k W hens)
     fun d _ => G.div_mem (d : G).2 (IntermediateField.algebraMap_mem G (c d))
   have hvinv : ∀ d, (v d)⁻¹ = algebraMap F Ω (c d) / ((d : G) : Ω) := fun d => inv_div _ _
   -- Step 2: one ring `S_1`, given by a finite set `T`.
-  set Z : Finset Ω := σ.image (fun a : R => (((a : R) : G) : Ω)) ∪ D.image v ∪ D.image (fun d => (v d)⁻¹)
+  set Z : Finset Ω := σ.image (fun a : R => (((a : R) : G) : Ω)) ∪ D.image v ∪
+    D.image (fun d => (v d)⁻¹)
     with hZ
   have hZW : ∀ z ∈ Z, z ∈ W ∧ z ∈ henselizationOver (F := F) W := by
     intro z hz
