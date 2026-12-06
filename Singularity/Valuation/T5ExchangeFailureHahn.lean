@@ -7,6 +7,7 @@ import Singularity.Valuation.T5CoefficientCriterion
 import Singularity.Valuation.T5RegimeANonempty
 import Singularity.Valuation.T5SettingSMain
 import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
+import Mathlib.Algebra.Field.ULift
 
 /-!
 # The field `F_ex` in a field of Hahn series, for Target T5
@@ -436,7 +437,7 @@ theorem transcendental_u₂
       (algebraMap S.F S.Om) (AlgEquiv.injective _) (RingHom.ext fun _ => rfl)
   have h3 := hy _ h2
   rw [sub_self, map_zero] at h3
-  exact hy0 ((Valuation.zero_iff _).1 (le_antisymm h3 zero_le'))
+  exact hy0 ((Valuation.zero_iff _).1 (le_antisymm h3 (zero_le _)))
 
 /-- **The distance of `t₂` from `E` is finite**, if `t₂ ∉ cl(t₁)`. -/
 theorem hasFiniteDistance_u₂
@@ -564,13 +565,14 @@ theorem exchangeFailureFieldExists_of {p : ℕ} (hp : p.Prime) (hH : HahnAlgClos
     (h3 : NoAlgebraicPointNear.{u} p) (h4 : SecondLevelImmediate.{u} p)
     (h6 : ReverseApproximation.{u} p) (h5 : TowerInHenselization.{u} p)
     (hC : ClosureFormFails.{u} p) : ExchangeFailureFieldExists.{u} p := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   let k := AlgebraicClosure (ULift.{u} (ZMod p))
-  haveI : IsAlgClosed (HahnSeries ℝ k) := hH k
+  have : IsAlgClosed (HahnSeries ℝ k) := hH k
   obtain ⟨S⟩ := hS k
-  haveI : IsAlgClosed S.Om := IsAlgClosure.isAlgClosed S.F
+  have : IsAlgClosed S.Om := IsAlgClosure.isAlgClosed S.F
   exact ⟨k, S.F, S.Om, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, S.V, S.W, 2, S.x,
+    inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, S.V,
+    S.W, 2, S.x,
     S.u₁, S.u₂, S.comap_W, S.algebraMap_mem_V, S.ringKrullDim_V,
     S.isExchangeFailureField h1 h3 h4 h6 h5 hC⟩
 
