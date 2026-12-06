@@ -1494,6 +1494,7 @@ theorem le_divisorExponent_of_logJacobian_le (hg : g ≠ 0) (hc : IsClean p g) {
 theorem logJacobianOrder_le_residualOrderAlong (hc : IsClean p g) :
     logJacobianOrder Δ g ≤ residualOrderAlong Δ p g := sorry
 
+omit [CharP k p] in
 /-- `Singularity/Invariant/LogJacobian.lean`: `d ≤ ρ + 1`. -/
 theorem residualOrderAlong_le_logJacobianOrder_add_one (hc : IsClean p g) :
     residualOrderAlong Δ p g ≤ logJacobianOrder Δ g + 1 := sorry
