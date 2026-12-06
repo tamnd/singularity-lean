@@ -2996,7 +2996,7 @@ theorem tauRhoCaseAExample_hyp :
     divisorExponent {0}
         (X 0 * X 2 ^ 2 + X 0 ^ 2 * X 1 ^ 3 : MvPolynomial (Fin 3) (ZMod 2)) = single 0 1 ∧
       residualFactor {0} (X 0 * X 2 ^ 2 + X 0 ^ 2 * X 1 ^ 3 : MvPolynomial (Fin 3) (ZMod 2)) =
-        X 2 ^ 2 + X 0 * X 1 ^ 3 ∧
+        (X 2 ^ 2 + X 0 * X 1 ^ 3 : MvPolynomial (Fin 3) (ZMod 2)) ∧
       ((divisorExponent {0}
           (X 0 * X 2 ^ 2 + X 0 ^ 2 * X 1 ^ 3 : MvPolynomial (Fin 3) (ZMod 2)) 0 : ZMod 2) •
           residualFactor {0} (X 0 * X 2 ^ 2 + X 0 ^ 2 * X 1 ^ 3 : MvPolynomial (Fin 3) (ZMod 2)) +
@@ -3004,7 +3004,8 @@ theorem tauRhoCaseAExample_hyp :
           (X 0 * X 2 ^ 2 + X 0 ^ 2 * X 1 ^ 3 : MvPolynomial (Fin 3) (ZMod 2))) = X 2 ^ 2) ∧
       pointChart 1 (![1, 0, 0] : Fin 3 → ZMod 2)
           (X 0 * X 2 ^ 2 + X 0 ^ 2 * X 1 ^ 3 : MvPolynomial (Fin 3) (ZMod 2)) =
-        X 1 ^ 2 * (X 1 * ((X 0 + 1) * X 2 ^ 2 + X 1 ^ 2 * (X 0 ^ 2 + 1))) ∧
+        X 1 ^ 2 * (X 1 * ((X 0 + 1) * X 2 ^ 2 + X 1 ^ 2 * (X 0 ^ 2 + 1)) :
+          MvPolynomial (Fin 3) (ZMod 2)) ∧
       blowupDivisor {0} 1 (![1, 0, 0] : Fin 3 → ZMod 2) = {1} := sorry
 
 /-- `Singularity/Invariant/LogJacobianDirectrixCaseA.lean`: Example 3.9.4 of Volume 7,
@@ -3814,28 +3815,6 @@ end Path
 
 end LogJacobianKangarooSmall
 
-section LogJacobianKangarooCounterexample
-
-open MvPolynomial Finsupp
-
-variable {σ k : Type*} [Field k] [DecidableEq σ] [DecidableEq k] [Fintype σ] (p : ℕ) [CharP k p]
-
-/-- `Singularity/Invariant/LogJacobianKangaroo.lean`: the kangaroo path conjecture (Conjecture
-3.11.3 of Volume 7, Section 3.11 of the handbook). -/
-def KangarooPathConjecture : Prop :=
-  ∀ (m : ℕ) (P Q R : Finset σ × MvPolynomial σ k), IsLogJacobianCaseA P →
-    Relation.TransGen (fun A B => RhoStep p m A B ∧ IsLogJacobianCaseB B) P Q →
-    RhoStep p m Q R → IsLogJacobianCaseA R →
-    logJacobianDirectrixCodim P.1 P.2 ≤ logJacobianDirectrixCodim R.1 R.2
-
-/-- `Singularity/Invariant/LogJacobianKangarooCounterexample.lean`: the kangaroo path conjecture
-is false for `p = 2`, three variables and the field `ZMod 2` (Example 3.11.6 of Volume 7, Section
-3.11 of the handbook). -/
-theorem KangarooCounterexample.not_kangarooPathConjecture :
-    ¬ KangarooPathConjecture (σ := Fin 3) (k := ZMod 2) 2 := sorry
-
-end LogJacobianKangarooCounterexample
-
 section LogJacobianKangarooExample
 
 open MvPolynomial Finsupp
@@ -3886,6 +3865,36 @@ theorem kangarooExample :
 end KangarooExample
 
 end LogJacobianKangarooExample
+
+section LogJacobianKangarooCounterexample
+
+open MvPolynomial Finsupp
+
+variable {σ k : Type*} [Field k] [DecidableEq σ] [DecidableEq k] [Fintype σ] (p : ℕ) [CharP k p]
+
+/-- `Singularity/Invariant/LogJacobianKangaroo.lean`: the kangaroo path conjecture (Conjecture
+3.11.3 of Volume 7, Section 3.11 of the handbook). -/
+def KangarooPathConjecture : Prop :=
+  ∀ (m : ℕ) (P Q R : Finset σ × MvPolynomial σ k), IsLogJacobianCaseA P →
+    Relation.TransGen (fun A B => RhoStep p m A B ∧ IsLogJacobianCaseB B) P Q →
+    RhoStep p m Q R → IsLogJacobianCaseA R →
+    logJacobianDirectrixCodim P.1 P.2 ≤ logJacobianDirectrixCodim R.1 R.2
+
+namespace KangarooCounterexample
+
+/-- `Singularity/Invariant/LogJacobianKangarooCounterexample.lean`: `2` is a prime. The theorem
+below uses this instance, as in the solution. -/
+instance factPrimeTwo : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+
+/-- `Singularity/Invariant/LogJacobianKangarooCounterexample.lean`: the kangaroo path conjecture
+is false for `p = 2`, three variables and the field `ZMod 2` (Example 3.11.6 of Volume 7, Section
+3.11 of the handbook). -/
+theorem not_kangarooPathConjecture :
+    ¬ KangarooPathConjecture (σ := Fin 3) (k := ZMod 2) 2 := sorry
+
+end KangarooCounterexample
+
+end LogJacobianKangarooCounterexample
 
 section LogJacobianCurveRuns
 
