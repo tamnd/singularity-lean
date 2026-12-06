@@ -830,6 +830,7 @@ import Singularity.Valuation.T5ExchangeFailureParts
 import Singularity.Valuation.T5ExchangeFailureTower
 import Singularity.Valuation.T5ExchangeFailureDegree
 import Singularity.Valuation.T5FirstLevelDistance
+import Singularity.Valuation.T5ClosureFormFails
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5FullGoodRing
 import Singularity.Valuation.T5KindOneM
