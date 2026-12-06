@@ -35643,12 +35643,12 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and the six named statements of this file.'
     - name: Singularity.T5ExchangeFailureHahn.FirstLevelImmediate
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Lemma 9.5.47, part 2, for g₀: t₁ is transcendental over k(x) and k(x, t₁)/k(x) is immediate. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Lemma 9.5.47, part 2, for g₀: t₁ is transcendental over k(x) and k(x, t₁)/k(x) is immediate. It is proved by T5ExchangeFailureHahn.firstLevelImmediate_holds. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailureHahn.NoAlgebraicPointNear
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 3: t₂ is not in cl(t₁). T5ExchangeFailureHahn.noAlgebraicPointNear_of_towerDegree proves it from TowerDegree. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 3: t₂ is not in cl(t₁). T5ExchangeFailureHahn.noAlgebraicPointNear_of_towerDegree proves it from TowerDegree. It is proved by T5ExchangeFailureHahn.noAlgebraicPointNear_holds. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailureHahn.SecondLevelImmediate
       kind: statement
       status: open
@@ -35659,8 +35659,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 6: for n ≥ 1 there is bₙ algebraic over k(x, t₂) with ν(t₁ - bₙ) = n + θₙ + σₙ₊₁. It is proved by T5ExchangeFailureHahn.reverseApproximation_holds. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailureHahn.TowerInHenselization
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 5: [A(E) : N(E)] = ∞, in the form IsAlgebraicPartInfinite. T5ExchangeFailureHahn.towerInHenselization_of_towerDegree proves it from TowerDegree. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 5: [A(E) : N(E)] = ∞, in the form IsAlgebraicPartInfinite. T5ExchangeFailureHahn.towerInHenselization_of_towerDegree proves it from TowerDegree. It is proved by T5ExchangeFailureHahn.towerInHenselization_holds. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailureHahn.ClosureFormFails
       kind: statement
       status: open
@@ -35719,8 +35719,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. Theorem 9.71.8, part 5 (Step 7 of its proof), for one setting, from the degrees of the tower: IsAlgebraicPartInfinite.'
     - name: Singularity.T5ExchangeFailureHahn.TowerDegree
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. Theorem 9.71.8, part 1: [K⁽⁰⁾(sₙ) : K⁽⁰⁾] = Qₙ for each n, with K⁽⁰⁾ = h(k(x, t₁)). The handbook proves it with Lemma 9.5.45 for each step. This is a definition of a proposition, not an axiom. T5ExchangeFailureHahn.towerDegree_of_firstLevelAlgebraicDistance proves it from the named statement FirstLevelAlgebraicDistance.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the Krasner lemma for the tower of the field F_ex in a field of Hahn series. Theorem 9.71.8, part 1: [K⁽⁰⁾(sₙ) : K⁽⁰⁾] = Qₙ for each n, with K⁽⁰⁾ = h(k(x, t₁)). The handbook proves it with Lemma 9.5.45 for each step. This is a definition of a proposition, not an axiom. T5ExchangeFailureHahn.towerDegree_of_firstLevelAlgebraicDistance proves it from the named statement FirstLevelAlgebraicDistance. It is proved by T5ExchangeFailureHahn.towerDegree_holds.'
     - name: Singularity.T5ExchangeFailureHahn.noAlgebraicPointNear_of_towerDegree
       kind: theorem
       status: proved
@@ -35779,8 +35779,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. Theorem 9.71.8, part 1, for one setting, from IsFar: [h(E)(sₙ) : h(E)] = Qₙ with E = k(x, t₁). The polynomial Tₙ(X) - t₁ over E is separable of degree Qₙ, and each of its roots is a conjugate of sₙ over h(E).'
     - name: Singularity.T5ExchangeFailureHahn.FirstLevelAlgebraicDistance
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. For each setting, each β in the Hahn series that is algebraic over K₀ = k(x) has ν(t₁ - β) < 1. The handbook gets it from Lemma 9.5.47 (dist(t₁, K₀) = 1 and the approximation type of t₁ over K₀ is transcendental) and Lemma 9.6.1, part 1 (Kaplansky). This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. For each setting, each β in the Hahn series that is algebraic over K₀ = k(x) has ν(t₁ - β) < 1. The handbook gets it from Lemma 9.5.47 (dist(t₁, K₀) = 1 and the approximation type of t₁ over K₀ is transcendental) and Lemma 9.6.1, part 1 (Kaplansky). It is proved by T5ExchangeFailureHahn.firstLevelAlgebraicDistance_holds. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailureHahn.towerDegree_of_firstLevelAlgebraicDistance
       kind: theorem
       status: proved
@@ -35789,6 +35789,50 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of the tower of the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and three named statements: FirstLevelAlgebraicDistance, SecondLevelImmediate and ClosureFormFails. TowerDegree is not a hypothesis.'
+    - name: Singularity.T5ExchangeFailureHahn.orderTop_seqSeries_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first level of the field F_ex in a field of Hahn series. Proof of Lemma 9.5.47, part 2: let e be strictly increasing with e j < 1 for each j, and let the support of c be locally finite. Then ν(∑ⱼ t^{eⱼ} - c) < 1.'
+    - name: Singularity.T5ExchangeFailureHahn.isInClosure_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first level of the field F_ex in a field of Hahn series. Each element of the henselization of K₀ = k(x) in the Hahn series lies in the closure of K_Γ, since this closure is henselian (Lemma 3.57.1, part 1) and contains K₀.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.partialSum_mem_kx
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first level of the field F_ex in a field of Hahn series. The partial sums of t₁ lie in K₀ = k(x).'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.isFar
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first level of the field F_ex in a field of Hahn series. Lemma 9.5.47, part 2, and Lemma 9.6.1, part 1, for one setting: each β algebraic over K₀ = k(x) has ν(t₁ - β) < 1. The henselization h of K₀ is algebraically maximal (fact (M1) of Section 3.55), so β has a best approximation b in h (Kaplansky, Theorem 3). If ν(t₁ - β) ≥ 1, then the partial sums of t₁ give ν(t₁ - b) ≥ 1. But b lies in the closure of K_Γ, so its support is locally finite, and ν(t₁ - b) < 1.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.transcendental_t₁
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first level of the field F_ex in a field of Hahn series. t₁ is transcendental over K₀ = k(x).'
+    - name: Singularity.T5ExchangeFailureHahn.firstLevelAlgebraicDistance_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first level of the field F_ex in a field of Hahn series. The named statement FirstLevelAlgebraicDistance (Lemma 9.5.47, part 2, and Lemma 9.6.1, part 1) holds.'
+    - name: Singularity.T5ExchangeFailureHahn.towerDegree_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first level of the field F_ex in a field of Hahn series. The named statement TowerDegree (Theorem 9.71.8, part 1) holds.'
+    - name: Singularity.T5ExchangeFailureHahn.firstLevelImmediate_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first level of the field F_ex in a field of Hahn series. The named statement FirstLevelImmediate (Lemma 9.5.47, part 2, for g₀) holds.'
+    - name: Singularity.T5ExchangeFailureHahn.noAlgebraicPointNear_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first level of the field F_ex in a field of Hahn series. The named statement NoAlgebraicPointNear (Theorem 9.71.8, part 3) holds.'
+    - name: Singularity.T5ExchangeFailureHahn.towerInHenselization_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first level of the field F_ex in a field of Hahn series. The named statement TowerInHenselization (Theorem 9.71.8, part 5) holds.'
+    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_of_secondLevelImmediate
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the first level of the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and two named statements: SecondLevelImmediate and ClosureFormFails. FirstLevelAlgebraicDistance is not a hypothesis.'
     - name: Singularity.T5ExchangeFailureHahn.finrank_henselization_adjoin_eq
       kind: theorem
       status: proved
