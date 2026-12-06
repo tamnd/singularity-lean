@@ -41017,3 +41017,51 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of A(U) over N(U) for the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p from the named statement CriterionPartThree (Theorem 9.11.3, part 3) only. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5GoodPairPDegree.hasFiniteDistance_of_derivation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). A bounded derivation gives a finite distance (Volume 9, Lemma 9.13.6 of the handbook). Let D be a derivation of K over k with v(D z) ≤ v(e) v(z) for each z and e ≠ 0. If D is zero on the set S and D t = 1, then the distance of t from k(S) is finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5GoodPairPDegree.HasBoundedPartials
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). The field K'''' = k(X, u, v) in Ω has derivations ∂_u and ∂_v over k(X) with ∂_u u = 1, ∂_u v = 0, ∂_v u = 0 and ∂_v v = 1, and each of them has a bound w(∂ z) ≤ w(e) w(z) for a nonzero e.'
+    - name: Singularity.T5GoodPairPDegree.BoundedPartialDerivations
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Theorem B of the referee report. Let W have rank one. If the distance of u from k(X)^ac is finite and v has a finite distance and the transcendental type over k(X, u), then k(X, u, v) has bounded partial derivatives ∂_u and ∂_v (Lemma 9.4.2 of the handbook and Theorem A of the report). This is a definition of a proposition, not an axiom. It is open in Lean.'
+    - name: Singularity.T5GoodPairPDegree.not_isDiscontinuous_fieldIn_of_isHenselianGoodPair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Theorem C of the referee report, under Theorem B. Let F be immediate over K₀, let (C) fail, and let (u, v) be a henselian good pair of N₂. Then K₀(u, v) with the presentation (u, v) has full p-degree: the distances of u from K₀(u^p, v) and of v from K₀(u, v^p) are finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5GoodPairPDegree.not_isHenselianGoodPair_of_isDiscontinuous
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Corollary E of the referee report, the p-degree form, under Theorem B. If (C) fails and K₀(u, v) with the presentation (u, v) is discontinuous, then (u, v) is not a henselian good pair of N₂. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5GoodPairPDegree.not_exists_isHenselianGoodPair_of_isClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Corollary D of the referee report, at one field. Under Theorem B, Theorem 9.8.4 and FullPDegreeTauOneEmpty, no field of (O) with τ = 1 has a henselian good pair. The proof applies FullPDegreeTauOneEmpty to K₀(u, v). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5GoodPairPDegree.classOTauOneEmpty_of_algebraicTypeTerminationClassOTauOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Corollary D of the referee report. Under Theorem B, Theorem 9.8.4 and FullPDegreeTauOneEmpty, (TERM)_{(O),τ=1} gives ClassOTauOneEmpty. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5GoodPairPDegree.algebraicTypeTerminationClassOTauOne_of_classOTauOneEmpty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). If (O) has no field with τ = 1, then (TERM)_{(O),τ=1} holds with no content. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5GoodPairPDegree.algebraicTypeTerminationClassOTauOne_iff_classOTauOneEmpty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). Corollary D of the referee report, the equivalence. Under Theorem B, Theorem 9.8.4 and FullPDegreeTauOneEmpty, (TERM)_{(O),τ=1} holds if and only if (O) has no field with τ = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5GoodPairPDegree.algebraicTypeTerminationClassOTauOne_of_classOEmpty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). If (O) is empty, then (TERM)_{(O),τ=1} holds with no content. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5GoodPairPDegree.algebraicTypeTerminationClassOTauOne_of_weakSecondLevelExchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). WSLE gives (TERM)_{(O),τ=1}. WSLE is equivalent to ClassOEmpty (Corollary 9.46.2, part 2), and an empty class (O) makes (TERM)_{(O),τ=1} true with no content. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5GoodPairPDegree.terminationClassOTauOne_of_exchange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the referee report on the henselian good pairs (Theorems B and C and Corollary D). In T5FrobeniusGrading.T5OpenHypotheses, the field exchange (WSLE) gives the field terminationClassOTauOne. The axioms are propext, Classical.choice and Quot.sound.'

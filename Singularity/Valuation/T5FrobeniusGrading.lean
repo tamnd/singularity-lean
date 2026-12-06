@@ -602,14 +602,14 @@ theorem henselianRationalSecondLevel_of_restrictedSkeleton
 
 /-- **The open hypotheses of Target T5 without the grading.** The open hypotheses of the descent, the weak second level exchange (WSLE), (TERM) on cell 4 with `τ = 2`, (TERM) on the fields of (O) with `τ = 1`, the purely inseparable step (HR5) and the restricted skeleton of T5-HR. The grading (HR3c) is not here, because `approximateFrobeniusGrading_holds` proves it.
 
-Each field is a live statement: none is known to be false. The structure had the fields `SecondLevelExchange p`, `AlgebraicTypeTermination p` and `HenselianSkeleton p`. The first two are false at `τ = 1` (handbook Theorem 9.71.8), and the third is true with no content. The fields `exchange`, `terminationTauTwo`, `terminationClassOTauOne` and `skeleton` replace them. The restricted skeleton is a new named open statement: the paper route does not prove it at `τ = 1`. -/
+Each field is a live statement: none is known to be false. The field `terminationClassOTauOne` follows from the field `exchange` (`Singularity.T5GoodPairPDegree.terminationClassOTauOne_of_exchange`). The structure had the fields `SecondLevelExchange p`, `AlgebraicTypeTermination p` and `HenselianSkeleton p`. The first two are false at `τ = 1` (handbook Theorem 9.71.8), and the third is true with no content. The fields `exchange`, `terminationTauTwo`, `terminationClassOTauOne` and `skeleton` replace them. The restricted skeleton is a new named open statement: the paper route does not prove it at `τ = 1`. -/
 structure T5OpenHypotheses (p : ℕ) : Prop
     extends T5AssemblyDischarged.T5DescentOpenHypotheses.{u} p where
   /-- The statement WSLE (`Singularity.T5CellThree.WeakSecondLevelExchange`). It is equivalent to "(O) is empty". -/
   exchange : T5CellThree.WeakSecondLevelExchange.{u} p
   /-- HR4 on cell 4 with `τ = 2`. -/
   terminationTauTwo : T5HenselDescent.AlgebraicTypeTerminationTauTwo.{u} p
-  /-- HR4 on the fields of (O) with `τ = 1`. -/
+  /-- HR4 on the fields of (O) with `τ = 1`. This field follows from the field `exchange`: WSLE is equivalent to "(O) is empty", and an empty class (O) makes this statement true with no content (`Singularity.T5GoodPairPDegree.terminationClassOTauOne_of_exchange`). Under Theorem 9.8.4, the negative answer to Question 9.11.21 and Theorem B of the referee report on the henselian good pairs, it is equivalent to "(O) has no field with `τ = 1`" (`Singularity.T5GoodPairPDegree.algebraicTypeTerminationClassOTauOne_iff_classOTauOneEmpty`). -/
   terminationClassOTauOne : T5ClassO.AlgebraicTypeTerminationClassOTauOne.{u} p
   /-- HR5. -/
   inseparable : T5Assembly.PurelyInseparableSecondLevel.{u} p
