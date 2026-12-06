@@ -279,7 +279,8 @@ theorem orderTop_pseudoLimit_sub (a : ℕ → HahnSeries ℝ k)
     h (Nat.lt_succ_self n)
   obtain ⟨r, hr⟩ := WithTop.ne_top_iff_exists.1 (hlt.trans_le le_top).ne
   apply le_antisymm
-  · apply orderTop_le_of_coeff_ne_zero (g := r)
+  · rw [← hr]
+    apply orderTop_le_of_coeff_ne_zero (g := r)
     have hr' : ((r : ℝ) : WithTop ℝ) < (a (n + 1 + 1) - a (n + 1)).orderTop := by
       rw [hr]
       exact hlt
@@ -720,7 +721,8 @@ theorem nonempty (hp : p.Prime) [IsAlgClosed (HahnSeries ℝ k)] : Nonempty (Fex
       ∀ n, s (n + 1) = root (n + 1) (s n - cn k (p ^ 4) ε (n + 1)) :=
     ⟨fun n => Nat.rec (seqSeries ε hεmono (fun _ => 1))
       (fun n y => root (n + 1) (y - cn k (p ^ 4) ε (n + 1))) n, rfl, fun _ => rfl⟩
-  refine ⟨{ q₁ := p ^ 4, r := 4, q₁_eq := rfl, le_q₁ := h16, ε := ε, ε_mono := hεmono,
+  refine ⟨{
+    q₁ := p ^ 4, r := 4, q₁_eq := rfl, le_q₁ := h16, ε := ε, ε_mono := hεmono,
     ε_zero_pos := (hεp 0).1, ε_lt_one := fun j => (hεp j).2.1, one_sub_lt_ε := ?_,
     ε_div_mem := fun j => (hεp j).2.2, θ := θ, θ_mem := fun n _ => hθm n,
     kap_lt_θ := fun n _ => (hθb n).1, θ_lt := fun n _ => (hθb n).2, s := s, s_zero := hs0,
@@ -748,7 +750,6 @@ theorem orderTop_an_succ_sub (hT : TowerValuation.{u} p) (D : FexData p k) (n : 
 theorem strictMono_rho (hT : TowerValuation.{u} p) (D : FexData p k) :
     StrictMono fun n => (an k D.θ D.s (n + 1) - an k D.θ D.s n).orderTop := by
   refine strictMono_nat_of_lt_succ fun n => ?_
-  simp only
   rw [orderTop_an_succ_sub hT, orderTop_an_succ_sub hT, WithTop.coe_lt_coe, Finset.sum_range_succ]
   have hq1 : 1 ≤ D.q₁ := le_trans (by norm_num) D.le_q₁
   have hq : (16 : ℝ) ≤ qn D.q₁ (n + 1) := by exact_mod_cast D.le_q₁.trans (le_qn _ _)
