@@ -95,7 +95,7 @@ def logHom : Additive Kˣ →+ M where
 
 theorem logForm_zpow (u : Kˣ) (n : ℤ) :
     logForm D ((u ^ n : Kˣ) : K) = n • logForm D (u : K) :=
-  (logHom D).map_zsmul (Additive.ofMul u) n
+  map_zsmul (logHom D) n (Additive.ofMul u)
 
 theorem logForm_prod_zpow {ι : Type*} (s : Finset ι) (u : ι → Kˣ) (c : ι → ℤ) :
     logForm D ((∏ i ∈ s, u i ^ c i : Kˣ) : K) = ∑ i ∈ s, c i • logForm D (u i : K) := by
@@ -109,7 +109,7 @@ theorem logForm_prod_zpow {ι : Type*} (s : Finset ι) (u : ι → Kˣ) (c : ι 
 variable {n : ℕ}
 
 theorem logForm_toricMonomial (Y : Fin n → Kˣ) (c : Fin n → ℤ) :
-    logForm D (toricMonomial Y c : K) = ∑ i, c i • logForm D (Y i : K) :=
+    logForm D ((toricMonomial Y c : Kˣ) : K) = ∑ i, c i • logForm D (Y i : K) :=
   logForm_prod_zpow D _ Y c
 
 end LogForm
@@ -158,7 +158,7 @@ theorem single_vecMul_eq {C : Matrix (Fin n) (Fin n) ℤ} (i l : Fin n) :
 `dY_i / Y_i = ∑_l C_(i l) dx'_l / x'_l`. -/
 theorem logForm_eq_sum_chart (Y : Fin n → Kˣ) {B C : Matrix (Fin n) (Fin n) ℤ} (hCB : C * B = 1)
     (i : Fin n) :
-    logForm D (Y i : K) = ∑ l, C i l • logForm D (toricMonomial Y (B l) : K) := by
+    logForm D (Y i : K) = ∑ l, C i l • logForm D ((toricMonomial Y (B l) : Kˣ) : K) := by
   have h := toricMonomial_eq_chart Y hCB (Pi.single i 1)
   rw [toricMonomial_single] at h
   rw [h, logForm_prod_zpow]
@@ -204,12 +204,13 @@ absent and `s = (1, …, 1, ζ)`, because `dt' = ζ dζ / ζ` (`smul_logForm_eq_
 theorem repr_chart {A : Type*} [CommRing A] [Algebra A K] {κ : Type*} [Fintype κ]
     (Y : Fin n → Kˣ) {B C : Matrix (Fin n) (Fin n) ℤ} (hCB : C * B = 1) (s : Fin n → Aˣ)
     (η : κ → M) (b : Module.Basis (Fin n ⊕ κ) K M)
-    (hb : ∀ l, b (Sum.inl l) = algebraMap A K (s l) • logForm D (toricMonomial Y (B l) : K))
+    (hb : ∀ l, b (Sum.inl l) =
+      algebraMap A K (s l) • logForm D ((toricMonomial Y (B l) : Kˣ) : K))
     (hbη : ∀ k, b (Sum.inr k) = η k) (φ : Fin n → A) (ψ : κ → A) :
     ⇑(b.repr (∑ i, algebraMap A K (φ i) • logForm D (Y i : K) +
         ∑ k, algebraMap A K (ψ k) • η k)) =
       algebraMap A K ∘ Sum.elim (chartMatrix C s *ᵥ φ) ψ := by
-  have hx : ∀ l, logForm D (toricMonomial Y (B l) : K) =
+  have hx : ∀ l, logForm D ((toricMonomial Y (B l) : Kˣ) : K) =
       algebraMap A K (((s l)⁻¹ : Aˣ) : A) • b (Sum.inl l) := by
     intro l
     rw [hb, smul_smul, ← map_mul, Units.inv_mul, map_one, one_smul]
@@ -275,7 +276,7 @@ def quadB : Matrix (Fin 2) (Fin 2) ℤ := !![1, -1; 0, 1]
 def quadC : Matrix (Fin 2) (Fin 2) ℤ := !![1, 1; 0, 1]
 
 theorem quadC_mul_quadB : quadC * quadB = 1 := by
-  simp [quadB, quadC, mul_fin_two, one_fin_two]
+  simp [quadB, quadC, one_fin_two]
 
 /-- **Exercise 1.** For `x'_1 = Y_1 / Y_2` and `x'_2 = Y_2`, the log vector `(φ_1, φ_2)` becomes
 `(φ_1, φ_1 + φ_2)`: `x'_1 ∂_(x'_1) = Y_1 ∂_(Y_1)` and
@@ -283,7 +284,7 @@ theorem quadC_mul_quadB : quadC * quadB = 1 := by
 theorem quadChart_mulVec {A : Type*} [CommRing A] (φ₁ φ₂ : A) :
     chartMatrix quadC (1 : Fin 2 → Aˣ) *ᵥ ![φ₁, φ₂] = ![φ₁, φ₁ + φ₂] := by
   ext l
-  fin_cases l <;> simp [chartMatrix, quadC, mulVec, dotProduct, Fin.sum_univ_two, diagonal_mul]
+  fin_cases l <;> simp [chartMatrix, quadC, mulVec, dotProduct, Fin.sum_univ_two]
 
 /-- The exponent matrix of the quadratic transform `x'_1 = Y_1`, `x'_2 = Y_2 / Y_1` of
 Example 11.49.7. -/
@@ -293,14 +294,14 @@ def quadB' : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; -1, 1]
 def quadC' : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 1, 1]
 
 theorem quadC'_mul_quadB' : quadC' * quadB' = 1 := by
-  simp [quadB', quadC', mul_fin_two, one_fin_two]
+  simp [quadB', quadC', one_fin_two]
 
 /-- **Example 11.49.7, the transform.** For `x'_1 = y` and `x'_2 = z⁺ = z / y`, the log
 derivations are `y ∂_y + z ∂_z` and `z ∂_z`, so `(φ_1, φ_2)` becomes `(φ_1 + φ_2, φ_2)`. -/
 theorem quadChart'_mulVec {A : Type*} [CommRing A] (φ₁ φ₂ : A) :
     chartMatrix quadC' (1 : Fin 2 → Aˣ) *ᵥ ![φ₁, φ₂] = ![φ₁ + φ₂, φ₂] := by
   ext l
-  fin_cases l <;> simp [chartMatrix, quadC', mulVec, dotProduct, Fin.sum_univ_two, diagonal_mul]
+  fin_cases l <;> simp [chartMatrix, quadC', mulVec, dotProduct, Fin.sum_univ_two]
 
 end Chart
 
@@ -321,8 +322,9 @@ theorem span_range_mul_of_isUnit {ι : Type*} (m : A) (v : ι → A) {j : ι} (h
     obtain ⟨u, hu⟩ := hj
     have h : m = (m * v j) * ((u⁻¹ : Aˣ) : A) := by
       rw [← hu, mul_assoc, Units.mul_inv, mul_one]
-    rw [h]
-    exact Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨j, rfl⟩)
+    have hmem := Ideal.mul_mem_right ((u⁻¹ : Aˣ) : A) _
+      (Ideal.subset_span ⟨j, rfl⟩ : m * v j ∈ Ideal.span (Set.range fun i => m * v i))
+    rwa [← h] at hmem
 
 /-- If `b` is a unit, then `(m a, m b) = (m)`. -/
 theorem span_pair_mul_of_isUnit (m a b : A) (hb : IsUnit b) :
@@ -381,8 +383,8 @@ theorem eq_of_mul_prod_zpow_eq {G ι : Type*} [CommGroup G] [Fintype ι] (H : Su
     e = e' := by
   have hmem : ∏ i, γ i ^ (e - e') i ∈ H := by
     have h1 : ∏ i, γ i ^ (e - e') i = h' * h⁻¹ := by
-      simp only [Pi.sub_apply, zpow_sub, Finset.prod_div_distrib]
-      rw [div_eq_iff_eq_mul]
+      simp only [Pi.sub_apply, zpow_sub, Finset.prod_mul_distrib, Finset.prod_inv_distrib]
+      rw [mul_inv_eq_iff_eq_mul]
       calc ∏ i, γ i ^ e i = h⁻¹ * (h * ∏ i, γ i ^ e i) := by rw [inv_mul_cancel_left]
         _ = h⁻¹ * (h' * ∏ i, γ i ^ e' i) := by rw [heq]
         _ = h' * h⁻¹ * ∏ i, γ i ^ e' i := by rw [mul_left_comm, ← mul_assoc]
@@ -437,7 +439,7 @@ theorem sum_ne_zero_of_injOn {K Γ₀ N : Type*} [Ring K] [LinearOrderedCommMono
   obtain ⟨j, -, hj, hmax⟩ := valuation_sum_of_injOn v s ⟨e₀, he₀⟩ f hf
   intro h0
   rw [h0, map_zero] at hj
-  exact hf₀ (le_antisymm (hj ▸ hmax e₀ he₀) zero_le')
+  exact hf₀ (le_antisymm (hj ▸ hmax e₀ he₀) zero_le)
 
 /-- **Proposition 11.49.3, part 1, the independence.** Let `v` be a valuation on `K ⊇ F`. Assume
 that the value of each nonzero `g ∈ F` is a unit in a subgroup `H`, that the value of `z_i` is a
@@ -486,7 +488,7 @@ theorem exists_mem_Nplus {F E ι : Type*} [CommRing F] [CommRing E] [Algebra F E
     (z : ι → E) (ha : ¬ ∃ b : E, b ^ p = ∑ e ∈ s, algebraMap F E (f e) * ∏ i, z i ^ e i) :
     ∃ e ∈ s, f e ≠ 0 ∧ ((¬ ∀ i, p ∣ e i) ∨ ¬ ∃ g : F, g ^ p = f e) := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   apply ha
   have hterm : ∀ e ∈ s, ∃ b : E, b ^ p = algebraMap F E (f e) * ∏ i, z i ^ e i := by
     intro e he
@@ -519,11 +521,11 @@ theorem coeff_X_mul_pderiv {σ R : Type*} [CommSemiring R] (j : σ) (P : MvPolyn
   · rw [MvPolynomial.pderiv_monomial, MvPolynomial.coeff_X_mul']
     simp only [MvPolynomial.coeff_monomial]
     by_cases he : j ∈ e.support
-    · rw [if_pos he]
+    · simp only [he, ↓reduceIte]
       by_cases hs : s = e
       · subst hs
         simp [mul_comm]
-      · rw [if_neg hs, mul_zero]
+      · simp only [hs, ↓reduceIte, mul_zero]
         split_ifs with heq
         · have hsj : s j = 0 := by
             by_contra hsj
@@ -531,17 +533,16 @@ theorem coeff_X_mul_pderiv {σ R : Type*} [CommSemiring R] (j : σ) (P : MvPolyn
             ext i
             have h := DFunLike.congr_fun heq i
             have hej := Finsupp.mem_support_iff.mp he
-            simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply] at h
             by_cases hij : j = i
             · subst hij
-              simp only [if_true] at h
+              simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_eq_same] at h
               omega
-            · simpa [hij] using h
+            · simpa [Finsupp.single_apply, hij] using h
           simp [hsj]
         · rfl
-    · rw [if_neg he, Finsupp.notMem_support_iff.mp he]
-      simp
-  · rw [map_add, mul_add, MvPolynomial.coeff_add, MvPolynomial.coeff_add, hP, hQ, mul_add]
+    · simp only [he, ↓reduceIte]
+      simp [Finsupp.notMem_support_iff.mp he]
+  · simp only [map_add, mul_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hP, hQ]
 
 variable {A : Type*} [CommRing A]
 
@@ -619,6 +620,7 @@ theorem span_derivation_monomial_le {κ ι : Type*} (δ : κ → Derivation R A 
   rintro _ ⟨k, rfl⟩
   rw [SetLike.mem_coe, Ideal.mem_span_singleton']
   refine ⟨((ε⁻¹ : Aˣ) : A) * (δ k ε + ε * ∑ i ∈ s, (α i : A) * c k i), ?_⟩
+  beta_reduce
   rw [derivation_unit_mul_monomial (δ k) s (ε : A) u (c k) α (hu k)]
   linear_combination ((∏ i ∈ s, u i ^ α i) * (δ k ε + ε * ∑ i ∈ s, (α i : A) * c k i)) *
     ε.inv_mul

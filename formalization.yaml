@@ -40405,3 +40405,251 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.92 of the handbook, M(F_ex) for m = 2 from chart states. Theorem 9.92.5, last sentence: SD(G_n/F_ex) for every level n, under the same named statements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.logForm
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.49, the log forms, of the handbook: the log form D y / y of an element y of K for a derivation D with values in a K-module of forms. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.smul_logForm
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.49, the log forms, of the handbook: y (D y / y) = D y for y not 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.smul_logForm_eq_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.49.1, part 2, case (a), of the handbook: dt'' = zeta (d zeta / zeta) for t'' = zeta - c with a constant c. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.logForm_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.49, the log forms, of the handbook: the log form of 1 is 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.logForm_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.49, the log forms, of the handbook: d(ab)/(ab) = da/a + db/b for a and b not 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.logHom
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.49, the log forms, of the handbook: the log form as an additive map on the units of K. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.logForm_zpow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.49, the log forms, of the handbook: d(u^n)/u^n = n du/u for a unit u and an integer n. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.logForm_prod_zpow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.49, the log forms, of the handbook: the log form of a product of integer powers of units is the sum of the multiples of the log forms. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.logForm_toricMonomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.49.1, part 2, of the handbook: d(Y^c)/Y^c = sum of c_j dY_j/Y_j for a Laurent monomial Y^c. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.toricMonomial_eq_chart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.49.1, part 1, of the handbook: if C B = 1 and x''_l = Y^(B l), then Y^c = product of x''_l^((c C)_l) for each Laurent monomial. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.exists_chart_caseB
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.49.1, part 1, case (b), of the handbook: for an injective value map w and a finite set S with w > 0 on S, there is a unimodular chart with w(beta_l) > 0 such that each Y^c with c in S is a monomial x''^b with b in N^m and b not 0. Uses the lattice lemma (Lemma 3.50.2) from LatticeLemmaOrdered. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.single_vecMul_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.49.1, part 2, of the handbook: the row of C at the unit vector e_i is the row C i. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.logForm_eq_sum_chart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.49.1, part 2, of the handbook: if C B = 1 and x''_l = Y^(B l), then dY_i/Y_i = sum of C_(i l) dx''_l/x''_l. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.chartMatrix
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.49.1, part 2, of the handbook: the matrix M = diag(s^-1) C^T of the change of the log vector, with s = (1, ..., 1, zeta) in case (a) and s = 1 in case (b). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.isUnit_det_chartMatrix
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.49.1, part 2, of the handbook: the matrix M of the chart has a unit determinant, so M is in GL(R''). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.repr_sum_smul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.49.1, part 2, of the handbook: the coordinates of sum of phi_j omega_j in a basis b are A phi when omega_j = sum of A_(k j) b_k. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.repr_chart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.49.1, part 2, of the handbook: in the basis s_l dx''_l/x''_l and eta_k of the forms, the log vector (phi, psi) of a form becomes (M phi, psi) with M = diag(s^-1) C^T. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.span_range_mulVec_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.49.1, part 2, of the handbook: the ideal generated by the components of A phi lies in the ideal generated by the components of phi. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.span_range_mulVec
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.49.1, part 2, of the handbook: a matrix with a unit determinant keeps the ideal generated by the components of a vector. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.span_range_sumElim_mulVec
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.49.1, part 2, of the handbook: a matrix with a unit determinant on the log components keeps the ideal generated by all the components. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.span_chart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.49.1, part 2, of the handbook: J_(D'')(f) = J_D(f) R'', the components of (M phi, psi) and of (phi, psi) generate the same ideal. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.quadB
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 1 of Section 11.49 of the handbook: the exponent matrix of the chart x''_1 = Y_1/Y_2, x''_2 = Y_2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.quadC
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 1 of Section 11.49 of the handbook: the inverse matrix, Y_1 = x''_1 x''_2 and Y_2 = x''_2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.quadC_mul_quadB
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 1 of Section 11.49 of the handbook: the two matrices of the chart are inverse. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.quadChart_mulVec
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 1 of Section 11.49 of the handbook: for x''_1 = Y_1/Y_2 and x''_2 = Y_2 the log vector (phi_1, phi_2) becomes (phi_1, phi_1 + phi_2). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.quadB'
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.7 of the handbook: the exponent matrix of the quadratic transform x''_1 = y, x''_2 = z/y. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.quadC'
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.7 of the handbook: the inverse matrix, y = x''_1 and z = x''_1 x''_2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.quadC'_mul_quadB'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.7 of the handbook: the two matrices of the quadratic transform are inverse. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.quadChart'_mulVec
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.7 of the handbook: for x''_1 = y and x''_2 = z/y the log vector (phi_1, phi_2) becomes (phi_1 + phi_2, phi_2). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.span_range_mul_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.49.3, part 3, of the handbook: if one factor v_j is a unit, then the elements m v_i generate the ideal (m). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.span_pair_mul_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.49 of the handbook: if b is a unit, then (m a, m b) = (m). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.isUnit_add_of_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.49.3, part 3, of the handbook: in a local ring a unit plus an element of the maximal ideal is a unit. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.span_logVector_dominant
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.49.3, part 3, of the handbook: in a local ring, if phi = m (w* + sum of mu_e w_e) with a unit component of w* and all mu_e in the maximal ideal, then the components of phi generate m R''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.eq_of_add_sum_zsmul_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.49.3, part 2, of the handbook: if the gamma_i are independent modulo H, h, h'' are in H and h + w(e) = h'' + w(e''), then e = e''. So the values V(e) are pairwise distinct. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.eq_of_mul_prod_zpow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.49.3, parts 1 and 2, of the handbook: the multiplicative form of the absence of ties, for the values of a valuation. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.sum_zsmul_mem_imp_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.49.3, part 2, of the handbook: the independence of the gamma_i modulo H follows from the linear independence over Z of their classes in Gamma/H. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.existsUnique_min_of_injOn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.49.3, part 2, of the handbook: if V is injective on a finite nonempty set, then exactly one element has the least value. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.valuation_sum_of_injOn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 2 of Section 11.49 of the handbook: if the values of the terms are pairwise distinct, then the value of the sum is the extreme value of the terms. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.sum_ne_zero_of_injOn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 2 of Section 11.49 of the handbook: if the values of the terms are pairwise distinct and one term has a nonzero value, then the sum is not 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.algebraicIndependent_of_values
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.49.3, part 1, of the handbook: if the values of the z_j are independent modulo the values of F, then z is algebraically independent over F. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.exists_mem_Nplus
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.49.3, part 1, of the handbook: in characteristic p, if a = sum of f_e z^e is not a p-th power, then the set N+ is not empty. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.coeff_X_mul_pderiv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.49.3, the log vector, of the handbook: the coefficient of z^e in z_j d_j a is e_j f_e. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.span_logVector_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.49.3, the log vector, of the handbook: if e is in p N^(m-1), then the components of v_e generate the ideal of the components delta_i f_e. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.span_logVector_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.49.3, the log vector, of the handbook: over a field of characteristic p, if p does not divide e_j, then the components of v_e generate J(f_e) + f_e R. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.derivation_prod_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.49 of the handbook: if delta(u_i) = c_i u_i, then delta(u^alpha) = u^alpha sum of alpha_i c_i. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.derivation_unit_mul_monomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.49 of the handbook: delta(eps u^alpha) = u^alpha (delta eps + eps sum of alpha_i c_i). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.span_derivation_monomial_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 and Lemma 11.49.2, part 1, of the handbook: J_D(eps u^alpha) lies in eps u^alpha R for a unit eps. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.span_derivation_monomial_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 and Lemma 11.49.2, part 1, of the handbook: in a local ring J_D(eps u^alpha) = eps u^alpha R if one sum of alpha_i c_i is a unit and delta eps is in the maximal ideal, as for p not dividing alpha_j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.exercise1_span
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 1 of Section 11.49 of the handbook: for f = Y_1 + Y_2 the new log vector (x''_1 x''_2, x''_1 x''_2 + x''_2) generates x''_2 R''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.example6_deriv_y
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.6 of the handbook: in characteristic p, y d_y(y^(p-1) W) = -y^(p-1)(W + z^p y^(p^2-1)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.example6_W
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.6 of the handbook: if W^p + W = z + z^p y^(p^2-1), then W + z^p y^(p^2-1) = W^p + 2W - z. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.example6_W_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.6 of the handbook: for W = z v, W^p + 2W - z = z(z^(p-1) v^p + 2v - 1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.example6_deriv_z
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.6 of the handbook: z d_z(y^(p-1) W) = y^(p-1) z. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.example6_deriv_y_second
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.6 of the handbook: in characteristic p, y d_y(y^(2p) z) = 2p y^(2p) z = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.example6_span
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.6 of the handbook: the log vector of y^(p-1) W generates I_(p,0) = y^(p-1) z S_1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.example7_deriv_y
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.7 and Exercise 4 of the handbook: y d_y(W + y) = y - z^p y^(p^2-1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.example7_logVector
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.7 and Exercise 4 of the handbook: with z = y z+, y - z^p y^(p^2-1) + z = y(1 + z+ - z+^p y^(p^2+p-2)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.example7_W_add_y
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.7 of the handbook: with W = z v and z = y z+, W + y = y(1 + z+ v). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.example7_span
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.7 and Exercise 4 of the handbook: J_(D_1)(W + y) = y R_1 if z+ is in the maximal ideal. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.example8_expand
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.8 of the handbook: (s + tau x_2^p)^2 = s^2 + 2 s tau x_2^p + tau^2 x_2^(2p). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.example8_deriv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.8 and Exercise 5 of the handbook: phi_D(a) = 2(s + tau x_2^p)(s, tau x_2^p, 0, 0). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7MonomialVariables.example8_span
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.8 of the handbook: if tau x_2^p = s mu with mu in the maximal ideal of R'' and 2 a unit, then J_(D'')(a) = s^2 R''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
