@@ -43858,6 +43858,138 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 4, of the handbook: w(M_i) = 1 - theta^i, w(n_i) = theta^i (2 - sqrt 2) > 0 and w(M_i) tends to 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.valuation_sub_eq_gap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.57 and Lemma 6.23.2, part 1: for a pseudo Cauchy sequence d, v(d_(n+k+1) - d_n) = gamma_n = v(d_(n+1) - d_n). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.valuation_sub_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.57: v(d_l - d_n) = gamma_n for n < l. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.isPseudoLimit_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.57: z is a limit of d if and only if v(z - d_n) = gamma_n for each n. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.gap_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.57: the values gamma_n of a pseudo Cauchy sequence are not 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.valuation_sub_succ
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.57.1 of the handbook: if v(theta - d_n) is not gamma_n, then v(theta - d_(n+1)) is the larger of the two in the multiplicative order. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.exists_eventually_eq_of_not_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.57.1 of the handbook, part 1: if theta is no limit, then v(theta - d_n) is a constant delta for all large n, delta is additively smaller than some gamma_n0, and v(z - theta) = delta for each limit z. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.isPseudoLimit_iff_eventually_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.57, Exercise 1, of the handbook: z is a limit if and only if v(z - d_n) increases strictly in the additive order for all large n. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.eventually_prod_eq_of_not_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.57.1 of the handbook, part 2: if no element of a multiset s is a limit, then the value of the product of the d_n - theta is a constant beta, not 0, for all large n, and the same at each limit. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.eventually_prod_eq_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.57.1 of the handbook, part 2: the value of the product of the d_n - theta is beta gamma_n^k for all large n, with k the number of limits in s. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.pow_lt_pow_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.57.1 of the handbook: a < b with 0 < a gives a^k < b^k for k >= 1 in a linearly ordered commutative group with zero. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.eventually_valuation_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.57.1 of the handbook, part 2: over an algebraically closed field, if no root of h is a limit, then v(h(d_n)) is a constant beta, not 0, for all large n, and v(h(z)) = beta at each limit z. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.eventually_valuation_eval_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.57.1 of the handbook, part 2: if some root of h is a limit, then v(h(d_n)) increases strictly in the additive order for all large n. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.eventually_const_or_strictAnti
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Kaplansky''s lemma after Lemma 11.57.1 of the handbook: the values v(h(d_n)) are eventually constant or eventually strictly monotone. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.isAlgebraic_of_mem_roots
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Theorem 11.57.3 of the handbook: the roots of a nonzero polynomial over F are algebraic over F. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.valuation_aeval_eq_of_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.57.3 of the handbook, part 2: if no element algebraic over F is a limit, then for each f not 0 the values v(f(c_n)) are eventually a constant beta, not 0, and v(f(z)) = beta at each limit z. Proposition 11.57.2, part 1, is the hypothesis. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.isTranscendentalType_of_forall_not_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.57.3 of the handbook, part 1: if no element algebraic over F is a limit, then c is of transcendental type over F, by the factorization over an algebraic closure. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.isTranscendentalType_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.57.3 of the handbook, part 1: for F algebraic over K, if no element algebraic over K is a limit, then c is of transcendental type over F. Proposition 11.57.2, part 1, is the hypothesis. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.exists_gap_lt_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.57.2, part 2, of the handbook: from part 1: if z is a limit and theta is not, then v(z - theta) is additively smaller than some gamma_j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.exists_valuation_sub_lt_of_unbounded
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.57.8 of the handbook, part 1: if the values gamma_n are unbounded, then each limit has elements d_n at arbitrarily large distance. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.isTranscendentalType_of_unbounded
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.57.8 of the handbook, part 1: a pseudo Cauchy sequence in K with unbounded values and no limit in K is of transcendental type over each algebraic extension of K. Lemma 11.57.7 is the hypothesis. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.valuation_frob_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.57.7 of the handbook: in characteristic p, v(theta^(p^e) - c^(p^e)) = v(theta - c)^(p^e). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.valuation_eval_eq_of_close
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.57.7 of the handbook, Step 2: the Taylor argument: if c is close to y in the sense of the Hasse derivatives, then v(g(c)) = v(g(y)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.exists_ne_zero_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.57.7 of the handbook: a finite family of nonzero values has a nonzero lower bound. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.exists_valuation_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.57.7 of the handbook, Step 2: if y has elements of S at arbitrarily large distance and g(y) is not 0, then some c in S has v(g(c)) = v(g(y)). So K(y) has the value group of K. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.close_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.57.7 of the handbook: if theta has elements of S at arbitrarily large distance, then so has theta^(p^i). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.eval_map_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.57.7 of the handbook: the value of a polynomial over a subfield S at a point of S is in S. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.mem_of_close
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.57.7 of the handbook: the descent from theta^(p^e) to theta. Krasner''s lemma (Step 1) and Volume 5, Proposition 4.5.23, are the hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.mem_range_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.57.8 of the handbook, part 2: algebraic maximality in the form for elements: an element of an algebraic immediate extension lies in K. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.mem_henselization_of_isImmediate
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.57.8 of the handbook, part 2: the case of the henselization of a monomial field, from isAlgebraicallyMaximalIn_henselization_of_hasFreeValues. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.example9_other_root
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.57.9 of the handbook: in characteristic 2, theta + 1 is the other root of X^2 + X + x_1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.example9_factor
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.57.9 of the handbook: in characteristic 2, (X - theta_J)(X - theta''_J) = Y^2 + c'' m Y + c''^2 m^2 x_1 with Y = X - P, a polynomial over k(x). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.example10_trunc
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.57.10 and Section 11.57, Exercise 5, of the handbook: in characteristic 2 the truncations theta_<j satisfy theta_<j^2 + theta_<j = x_1 + x_1^(2^j). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7TranscendentalType.exercise3_frob
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.57, Exercise 3, of the handbook: in characteristic p, y^p = x_1 gives (y - c)^p = x_1 - c^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5LemmaQF.exists_lt_of_finset
       kind: theorem
       status: proved
