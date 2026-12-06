@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5KrasnerTower.lean` for Target T5 (milestone S13, issue #678), Definition 9.96.1, Lemmas 9.96.3 and 9.96.6, Construction 9.96.9 and Corollary 3.58.15 of the handbook. It proves `IsKrasnerTower` from the smaller named statements `HasKrasnerApprox` and `LevelsHavePropertyM` (`isKrasnerTower_of_hasKrasnerApprox`), and `IsQFChartRefinement` from the named statement `IsLevelChart` (`isQFChartRefinement_of_isLevelChart`). It adds the bound `v(π) ≥ κ` of Construction 9.96.9, Step 3, as `IsQFLevelKappa`. The bound does not follow from `IsKrasnerTower`, so `exists_isQFLevelKappa` takes the tower with (R3) (`IsKrasnerTowerKappa`) and the missing hypothesis that the values of `B` are dense, and it chooses `b` before `π`. The axioms are propext, Classical.choice and Quot.sound.
+
 ## 0.10.40 - 2026-12-07
 
 This release adds modules for Target T7 and the general programme. For Target T7 it adds T7AbhyankarSubfield, the algebraic and arithmetic core of the Abhyankar subfields and the tie line (handbook Section 11.54), with the leading vector over K and the steps for b_1, b_2 and b_3. For the general programme it adds InseparableModel (G7-7).
