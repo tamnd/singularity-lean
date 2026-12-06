@@ -4,6 +4,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.36 - 2026-12-06
+
+This release adds three modules for Target T5 on Lemma 9.100.5 (Lemma QF) and Theorem 9.85.14 of the handbook. T5LemmaQFSteps proves the expansion of Step 4 and Steps 5 to 7. T5ChartSolves proves `ChartSolves` from `ChartData`. T5ConstructionQF proves Step 3 and Lemma 9.100.4, part 2 (d), and reduces `QFStepFourData` and `LemmaQFChoices` to `QFChartInput`. It also adds the projective step of note 45 for target G8, states the targets G1, G2, G6 and G9, pins the statement files of T7, G5, Moh and the quasi-ordinary core, and updates T8ReductionSpine to handbook Section 12.42.
+
+All modules use only the standard axioms.
+
 ### Added
 
 - Add `Singularity/Valuation/T5ChartSolves.lean` for Target T5 (milestone S13, issue #678), Theorem 9.85.14, Steps 1 to 4, of the handbook. It proves the named statement `ChartSolves`, a part of `QFStepFourData`, from the named statement `ChartData`, the data of Steps 1 to 3 (`chartSolves_of_chartData`). It proves Step 1 (`exists_problemSet`), the expansion of Lemma 9.85.12 (`hasChartExpansion_of_approx`) and Step 3 from a state of `V` or from M(`V`) (`chartData_of_approx`, `exists_chartData_of_hasPropertyM`).
