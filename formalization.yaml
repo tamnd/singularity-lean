@@ -34376,7 +34376,7 @@ status:
     - name: Singularity.T5ExchangeFailure.ExchangeFailureFieldExists
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. The field F_ex of Setting 9.71.6 exists, with the properties (F1) to (F4). It carries the construction of Theorems 9.71.8 and 9.71.9, which is not in Lean. This is a definition of a proposition, not an axiom.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. The field F_ex of Setting 9.71.6 exists, with the properties (F1) to (F4). T5ExchangeFailureHahn.exchangeFailureFieldExists_of reduces it to HahnAlgClosed and six named parts of Lemma 9.5.47, Theorem 9.71.8 and Theorem 9.71.9. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailure.not_isHenselianGoodPair
       kind: theorem
       status: proved
@@ -34417,6 +34417,82 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. SLE is false if ExchangeFailureFieldExists, Theorem 9.8.4 and Theorem 9.4.10, part A4, hold.'
+    - name: Singularity.T5ExchangeFailureHahn.FexData
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. The choices (b) to (g) of Setting 9.71.6 for m = 2, γ = (1, √2) and z = x₁, inside HahnSeries ℝ k.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. The choices of Setting 9.71.6 with a pseudo-limit t₂ of (aₙ).'
+    - name: Singularity.T5ExchangeFailureHahn.orderTop_pseudoLimit_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. A sequence of Hahn series whose orders ν(aₙ₊₁ - aₙ) increase strictly has a pseudo-limit t with ν(t - aₙ) = ν(aₙ₊₁ - aₙ).'
+    - name: Singularity.T5ExchangeFailureHahn.FexData.nonempty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. The choices (b) to (g) of Setting 9.71.6 exist, with q₁ = p⁴, if HahnSeries ℝ k is algebraically closed.'
+    - name: Singularity.T5ExchangeFailureHahn.FexData.orderTop_s
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Step 1 of the proof of Theorem 9.71.8: each root sₙ has ν(sₙ) = σₙ = εₙ/Qₙ.'
+    - name: Singularity.T5ExchangeFailureHahn.FexData.strictMono_rho
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 2, first half: the orders ρₙ = ν(aₙ₊₁ - aₙ) increase strictly.'
+    - name: Singularity.T5ExchangeFailureHahn.FexData.nonempty_fexSetting
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Setting 9.71.6 can be filled in, with the pseudo-limit t₂, if HahnSeries ℝ k is algebraically closed.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.isValueIndependent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. The values 1 and √2 of x₁ and x₂ are linearly independent over ℚ.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.ringKrullDim_V
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. The valuation ring V of F has rank one.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.hasFiniteDistance_u₁
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Lemma 9.5.47, part 1, for g₀: the distance of t₁ from k(x) is finite.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.isInClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Property (F2): F lies in cl(t₂), from the reverse approximation of Theorem 9.71.8, part 6.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.isExchangeFailureField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. The field of a setting has the properties IsExchangeFailureField, from the six named statements of this file.'
+    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_of
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and the six named statements of this file.'
+    - name: Singularity.T5ExchangeFailureHahn.FirstLevelImmediate
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Lemma 9.5.47, part 2, for g₀: t₁ is transcendental over k(x) and k(x, t₁)/k(x) is immediate. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.NoAlgebraicPointNear
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 3: t₂ is not in cl(t₁). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.SecondLevelImmediate
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 4: F/E is immediate. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.ReverseApproximation
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 6: for n ≥ 1 there is bₙ algebraic over k(x, t₂) with ν(t₁ - bₙ) = n + θₙ + σₙ₊₁. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.TowerInHenselization
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.8, part 5: [A(E) : N(E)] = ∞, in the form IsAlgebraicPartInfinite. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ExchangeFailureHahn.ClosureFormFails
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. Theorem 9.71.9, part 4: condition (C) fails. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5KindOne.laurentMonomial_mul_pi
       kind: theorem
       status: proved

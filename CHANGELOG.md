@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5ExchangeFailureHahn.lean` for Target T5 (milestone S13, issue #678), Section 9.71 of the handbook. It builds the field F_ex of Setting 9.71.6 in a field of Hahn series. The choices of the setting, Step 1 of Theorem 9.71.8 and the pseudo-limit t₂ are proved. `exchangeFailureFieldExists_of` proves `ExchangeFailureFieldExists` from `HahnAlgClosed` and six named parts of Lemma 9.5.47, Theorem 9.71.8 and Theorem 9.71.9.
+
 ## 0.10.17 - 2026-12-06
 
 This release adds two T7 modules for case D of Target T7: the termination of the Newton process (handbook Section 11.40) and the exponent and lattice core of the toric Newton steps (Section 11.42).
