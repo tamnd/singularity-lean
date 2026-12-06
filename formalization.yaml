@@ -43157,7 +43157,7 @@ status:
     - name: Singularity.T5SepOpen.ClosureCoordinateIn
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Theorem 9.51.2, part 2, at an element u of Omega with the closure form of condition (C) and u not in cl(k(x)): each finite immediate extension L of N2 is in the closure of k(x, v) for some v in L. It gives ClosureCoordinate and ConditionCHenselianRational. The proof in the handbook uses the completion of L, Section 9.10 and Theorem 4.1.2, which are not in Mathlib or in this project. This is a definition of a proposition, not an axiom. It is not proved in Lean (formalization-open).'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Theorem 9.51.2, part 2, at an element u of Omega with the closure form of condition (C) and u not in cl(k(x)): each finite immediate extension L of N2 is in the closure of k(x, v) for some v in L. It gives ClosureCoordinate and ConditionCHenselianRational. It follows from the smaller named statement T5ClosureCoordinate.CompletionCoordinateIn (closureCoordinateIn_of_completionCoordinateIn). The proof in the handbook uses the completion of L, Section 9.10 and Theorem 4.1.2, which are not in Mathlib or in this project. This is a definition of a proposition, not an axiom. It is not proved in Lean (formalization-open).'
     - name: Singularity.T5SepOpen.isGeneratingGoodPair_of_not_hasFiniteDistance
       kind: theorem
       status: proved
@@ -43222,6 +43222,62 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.50, 9.51 and 9.99 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), ClosureCoordinateIn, (SEP), (SEP-NG) at tau = 2 and (SEP-NG) at tau = 1. This is not a proof of Target T5: the hypotheses are not proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ClosurePerturbation.exists_valuation_sub_le_of_limit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.10.2 of the handbook, one step. If w(y) <= w(eta - a) for each a algebraic over K, w(eta'' - eta) < w(y) and a is a limit of K(eta), then there is d in K(eta'') with w(a - d) <= delta w(a), delta = w((eta'' - eta)/y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ClosurePerturbation.exists_valuation_sub_le_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.10.2 of the handbook, the iteration: w(a - d) <= delta^n w(a) for some d in K(eta''). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ClosurePerturbation.limit_of_near
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.10.2 of the handbook, in the closure form inside an algebraically closed field with an archimedean value group. Each limit of K(eta) in a set closed under the subtraction of elements of K(eta'') is a limit of K(eta''). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ClosurePerturbation.le_valuation_sub_of_near
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.10.2 of the handbook. The near element eta'' has the same bound for the distance from the algebraic closure of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ClosurePerturbation.mem_adjoin_simple_iff_mem_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), The field k(S)(eta) is the field k(S, eta). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ClosurePerturbation.limit_adjoin_insert_of_near
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.10.2 of the handbook, over k(S): for an intermediate field M that contains S and eta'', each limit of k(S, eta) in M is a limit of k(S, eta''). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ClosureCoordinate.CompletionCoordinateIn
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.10 and 9.51 of the handbook. Steps 1 and 2 of the proof of Theorem 9.51.2 (Proposition 9.51.1, part 4, Lemma 9.10.7, Proposition 9.10.8) in the closure form: under the hypotheses of ClosureCoordinateIn there is v'' in Omega, a limit of L, with a finite distance from k(x)^ac, such that L is in the closure of k(x, v''). It gives ClosureCoordinateIn. The proof in the handbook uses the completion, the Krasner lemma in it and Theorem 4.1.2. This is a definition of a proposition, not an axiom. It is not proved in Lean (formalization-open).'
+    - name: Singularity.T5ClosureCoordinate.exists_closureCoordinate_of_near
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.51 of the handbook, Step 3 of the proof of Theorem 9.51.2 with Lemma 9.10.2: a coordinate v'' in the closure of L with a finite distance gives v in L with L in the closure of k(S, v). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ClosureCoordinate.closureCoordinateIn_of_completionCoordinateIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.51 of the handbook. CompletionCoordinateIn gives ClosureCoordinateIn (Step 3 of the proof of Theorem 9.51.2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ClosureCoordinate.exists_closureCoordinate_of_dense
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.51 of the handbook. The conclusion of ClosureCoordinateIn when each element of L is a limit of N2, for example L = N2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ClosureCoordinate.mem_henselization_of_isSeparable_of_dense
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook, Theorem 9.99.13, part 3, elementwise. If k(x) is dense in F, then each element of a finite immediate extension L of N2 that is separable over N2 lies in N2. The proof uses Theorem 9.99.13, part 1, and the Krasner lemma for the henselian field N2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ClosureCoordinate.isPurelyInseparable_of_dense
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook, Theorem 9.99.13, part 3. If k(x) is dense in F, then L/N2 is purely inseparable for each finite immediate extension L of N2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ClosureCoordinate.targetT5HR_of_sep_of_completion
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Corollary 9.99.15, (b) implies (a), from (SEP), (SEP-NG) at tau = 2 and tau = 1, and CompletionCoordinateIn. The hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ClosureCoordinate.targetT5_of_sep_of_completion
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), CompletionCoordinateIn, (SEP), (SEP-NG) at tau = 2 and (SEP-NG) at tau = 1. This is not a proof of Target T5: the hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.ChartZariskiMain.finite_quotient
       kind: theorem
       status: proved

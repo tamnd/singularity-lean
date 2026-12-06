@@ -45,9 +45,9 @@ The proof of `ClosureCoordinateIn` in the handbook takes the completion `L̂` of
 
 ## What is not proved
 
-* `ClosureCoordinateIn` (see above).
+* `ClosureCoordinateIn` (see above). The file `Singularity.T5ClosureCoordinate` reduces it to the smaller named statement `Singularity.T5ClosureCoordinate.CompletionCoordinateIn`.
 * Lemma 9.99.3, part 3: if `τ = 2`, then (C) fails. It needs the `p`-degree of the completion `F̂` (facts (T1) and (T5) of Section 9.99, Theorem 9.94.7 and Theorem 9.93.2, part 2). They are not in Lean.
-* Theorem 9.99.13, part 3: for `m ≥ 2`, `L/N₂` is purely inseparable (Theorem 9.50.16, part 3). It needs that a henselian field of rank one is separably closed in its completion. This is not in Mathlib.
+* Theorem 9.99.13, part 3: for `m ≥ 2`, `L/N₂` is purely inseparable (Theorem 9.50.16, part 3). The file `Singularity.T5ClosureCoordinate` proves it (`Singularity.T5ClosureCoordinate.isPurelyInseparable_of_dense`) with the Krasner lemma in `Ω`, with no completion.
 
 ## References
 
