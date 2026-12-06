@@ -45488,7 +45488,7 @@ status:
     - name: Singularity.T5ChartSolves.ChartData
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Steps 1 to 3, of the handbook. The data of Steps 1 to 3 for the chart of R_V and omega: the set Sigma prime, the chart expansions, and the monomials s_V totally ordered by divisibility in R_V. This is a definition of a proposition, not an axiom.'
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Steps 1 to 3, of the handbook. The data of Steps 1 to 3 for the chart of R_V and omega: the set Sigma prime, the chart expansions, and the monomials s_V totally ordered by divisibility in R_V. It follows for each problem from the smaller named statement QFChartCore (T5QFChartCore.exists_chartData_of_qfChartCore). This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ChartSolves.chartSolves_of_chartData
       kind: theorem
       status: proved
@@ -45552,7 +45552,7 @@ status:
     - name: Singularity.T5ConstructionQF.QFChartInput
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 4, with Construction 9.96.9, Lemma 9.100.4 and Theorem 9.85.14 of the handbook: QFStepFourData with the bound (3b), the Taylor point of Lemma 4.6.12 and Lemma 9.100.4 (d) in place of their consequences. This is a definition of a proposition, not an axiom.'
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 4, with Construction 9.96.9, Lemma 9.100.4 and Theorem 9.85.14 of the handbook: QFStepFourData with the bound (3b), the Taylor point of Lemma 4.6.12 and Lemma 9.100.4 (d) in place of their consequences. It follows from the smaller named statement QFChartCore (T5QFChartCore.qfChartInput_of_qfChartCore). This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ConstructionQF.qfStepFourData_of_qfChartInput
       kind: theorem
       status: proved
@@ -45561,3 +45561,31 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 7, of the handbook. QFChartInput gives LemmaQFChoices. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartCore.exists_problemSet_forall
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Step 1, of the handbook. One set Sigma' serves all fields G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartCore.QFChartCore
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Theorem 9.85.14, Steps 2 and 3, and Lemma 9.100.5, Steps 1 to 6, of the handbook. The choices of the level b, the monomial pi, the polynomials of Lemma 9.85.12, the coefficients Xi, the state R_V and the Taylor chart, each with prescribed values, for a finite set Sigma'. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5QFChartCore.approx_of_level
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Step 2, of the handbook. The equation t = b + pi omega in the form of Lemma 9.85.12. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartCore.exists_chartData_of_qfChartCore
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Steps 1 to 3, of the handbook. QFChartCore gives ChartData for each problem. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartCore.qfChartInput_of_qfChartCore
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 4, with Construction 9.96.9 and Theorem 9.85.14, of the handbook. QFChartCore gives QFChartInput. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartCore.qfStepFourData_of_qfChartCore
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 4, of the handbook. QFChartCore gives QFStepFourData. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChartCore.lemmaQFChoices_of_qfChartCore
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 7, of the handbook. QFChartCore gives LemmaQFChoices. The axioms are propext, Classical.choice and Quot.sound.'
