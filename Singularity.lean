@@ -355,6 +355,7 @@ import Singularity.Valuation.T7RigidDegreeFour
 import Singularity.Valuation.T7FreeRank
 import Singularity.Valuation.T7GoodRings
 import Singularity.Valuation.T7RigidDegreeEight
+import Singularity.Valuation.T7ConstantHeight
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof

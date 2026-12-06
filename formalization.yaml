@@ -44333,3 +44333,407 @@ status:
       kind: theorem
       status: proved
       note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. Note 20, G2.3, (i) iff (ii) in the form with a regular center: with the theorem of Temkin, LocalUniformizationCellAlgClosed p r s is equivalent to PthRootAscentCell p r s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.dig
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the digit of n at the place a in base p, n / p^a mod p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.dig_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the digit at the place 0 is n mod p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.dig_succ
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the digit of n at the place a + 1 is the digit of n / p at the place a. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.dig_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: each digit is less than p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.dig_zero_left
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: each digit of 0 is 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.dig_eq_zero_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the digit of n at the place a is 0 if n < p^a. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.dig_eq_zero_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: for p >= 2 the digit of n at a place a > n is 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.DigitLE
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the order l <= l'' on the base p digits: each digit of l is at most the digit of l'' at the same place. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.DigitLT
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the strict order on the base p digits. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.digitLE_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: for p >= 2 the order on the digits checks all places. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.digitLE_iff_mod_div
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the recursive form of the order on the digits, with the last digit and the quotient by p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.digitLE_refl
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the order on the digits is reflexive. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.digitLE_zero_left
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: 0 is below each number in the order on the digits. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.DigitLE.trans
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the order on the digits is transitive. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.eq_of_forall_dig_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: two numbers with the same base p digits are equal. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.le_of_digitLE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: l <= l'' in the order on the digits gives l <= l''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.DigitLE.antisymm
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the order on the digits is antisymmetric. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.lt_of_digitLT
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: l < l'' in the order on the digits gives l < l''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.dig_add_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: adding p^b to l adds 1 to the digit at the place b if that digit is less than p - 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.digitLE_add_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: l is below l + p^b in the order on the digits if the digit of l at b is less than p - 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.digitLE_add_pow_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: if l <= z in the order on the digits and the digit of l at b is less than the digit of z, then l + p^b <= z. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.exists_digit_step
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: if l is strictly below l'' in the order on the digits, then there is a place b with l + p^b below l''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.not_dvd_of_digitLE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: if l <= l'' in the order on the digits and p does not divide l, then p does not divide l''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.eq_or_eq_of_digitLE_add_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: if l <= l'' <= l + p^a in the order on the digits, then l'' = l or l'' = l + p^a. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.digitLE_one_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: 1 <= l in the order on the digits if and only if p does not divide l, for p >= 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.dvd_choose_of_lt_prime
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: for a prime p and a < p, p divides C(a, b) if and only if a < b. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.not_dvd_choose_iff_digitLE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the theorem of Lucas as the setting uses it: C(l'', l) is not 0 mod p if and only if l <= l'' in the order on the digits. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.choose_cast_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: C(l'', l) is not 0 in a ring of characteristic p if l <= l'' in the order on the digits. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.choose_cast_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: C(l'', l) is 0 in a ring of characteristic p if l is not below l'' in the order on the digits. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.upSet
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 of the handbook: the set U(l) of the z in Z with l strictly below z in the order on the digits. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.mem_upSet
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 of the handbook: the membership in U(l). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.CondOne
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 of the handbook: the property (C1) of a level: each z in U(l) is l + p^a with a digit of l at a less than p - 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.CondTwo
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 of the handbook: the property (C2) of a level: if p divides l, then some z in U(l) is l + p^a with a >= 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.IsLevel
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 of the handbook: a level: l < h with U(l) not empty and the properties (C1) and (C2). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.oddCands
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.55.3 of the handbook: the set O of the l < h with p not dividing l and U(l) not empty. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.evenCands
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.55.3 of the handbook: the set E of the l < h with p dividing l and U(l) not empty. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.chosenLevel
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.55.3 of the handbook: the level that the proof chooses: the largest element of O if O is not empty, and the largest element of E otherwise. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.lt_pow_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.55.3 of the handbook: p^a <= z gives a < z for p >= 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.isLevel_chosenLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 of the handbook: for h >= 2 and Z in {1, ..., h} with h in Z, chosenLevel is a level. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.exists_level
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 of the handbook: for h >= 2 and Z in {1, ..., h} with h in Z there is a level l < h with (C1) and (C2). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.not_isLevel_of_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 and Section 11.55, Exercise 6, of the handbook: for h = 1 there is no level. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.eval_add_eq_sum_hasseDeriv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.4 of the handbook: Taylor''s formula F(phi + eta) = sum of F^[i](phi) eta^i with the Hasse derivatives. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.hasseDeriv_eval_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.4 of the handbook: Taylor''s formula for the Hasse derivative of order l, with the coefficients C(i + l, l). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.hasseDeriv_eval_add_filter
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.4 of the handbook: in characteristic p the sum of hasseDeriv_eval_add runs over the l'' with l <= l'' in the order on the digits. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.projL
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.4 of the handbook: the projection pi_l, equal to pi if p divides l and to the identity otherwise. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.row
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.4 of the handbook: the row H_l = pi_l(F^[l](phi)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.row_eval_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.4 of the handbook: H_l(phi + eta) = sum over l'' >= l in the order on the digits of C(l'', l) pi_l(H_l''(phi) eta^(l'' - l)), for a projection pi that is linear over the p-th powers. The projection is abstract, since the Hahn field is not in Lean. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.wordVec
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the vector u-bar = sum of p^(i-1) sigma_i of a word u. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.wordVec_nil
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the vector of the empty word is 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.wordVec_cons
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the vector of sigma u is sigma + p u-bar. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.wordVec_append_singleton
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the vector of u sigma is u-bar + p^r sigma, with r the length of u. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.wordVec_bounds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: each coordinate of u-bar is in [0, p^r). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.compSupp
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 4, of the handbook: the exponents B with p B + sigma in S, the support of the component phi_sigma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.wordSupp
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 4, of the handbook: the exponents B with p^r B + u-bar in S, the support of psi_u. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.wordSupp_nil
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 4, of the handbook: the support for the empty word is S. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.wordSupp_append_singleton
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 4, of the handbook: the support for u sigma is the support of the component sigma of the support for u. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_word
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the contraction q (Lambda - w(A)) <= Lambda - w(A'') for one step q A = q L + A'' - U. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.abs_le_of_word_step
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the bound on the coordinates of A from the bounds on L, A'' and U. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.finite_of_contraction_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: a set of exponents with values in [gamma_0, Lambda) that is closed under the steps q A = q L + A'' - U, q >= 2, is finite. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.finite_of_contraction_words
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the contraction of supports for words of any length and each p >= 2. The facts on the supports of Hahn series are hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.not_injective_of_contraction_words
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the exponents of an arc cannot satisfy the closure of finite_of_contraction_words. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.tauCls
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the class tau(sigma) = rho - sigma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.kappaCls
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the vector kappa(sigma) = (sigma + tau(sigma) - rho) / p, with coordinates 0 and 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.smul_kappaCls
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: sigma + tau(sigma) = rho + p kappa(sigma). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.weight_kappaCls
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: p w(kappa(sigma)) = w(sigma) + w(tau(sigma)) - w(rho). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.mul_sum_frob
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the identity (E) of Section 11.55 of the handbook: in characteristic p, (sum x^sigma e_sigma^p)(sum x^tau b_tau^p) = sum x^rho (sum x^kappa(sigma) e_sigma b_tau(sigma))^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.mul_frob_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: (sum x^rho b_rho^p) c^p = sum x^rho (b_rho c)^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.bound_A_step
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.2 of the handbook: the bound on A_(i+1) at the level s + 1 gives the bound at the level s after division by p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.bound_word_one_step
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.2 of the handbook: the bound for a word of length 1 from the bound on A_0 and (E). The facts of the Hahn field are hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.bound_word_step
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.2 of the handbook: the bound for the word u sigma at the level s from the bound for u at the level s + 1 and (E). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.eventually_const_of_antitone
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5 of the handbook: an antitone sequence of natural numbers is constant from some index on. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.heights_eventually_one_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5 of the handbook: the heights are 1 from some pair on if and only if they do not keep a constant value h >= 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 2, of the handbook: the term l'' of Taylor''s formula has a value larger than w(X_h). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_three
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 3, of the handbook: the bound on the term l'''' of Taylor''s formula for the row l''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_four_low
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 4, of the handbook: the bound on the terms of the rows up to h. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_four_high
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 4, of the handbook: the bound on the terms of the rows above h. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.deep_bound_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 5, of the handbook: the statement (M) for a general degree d: a gamma_j >= b Lambda + c gamma_J for a = b + c, c >= 1 and a <= d. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.exists_deep_index_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 5, of the handbook: the existence of a deep index j >= J with d (Lambda - gamma_j) <= Lambda - gamma_J and d (Lambda - gamma_j) < delta. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_seven_high
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 7, of the handbook: the bound on the terms above h, from (M). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_seven_low
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 7, of the handbook: the bound on the terms of the rows that are not critical. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_seven_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 7 (i), of the handbook: with (C1), l < l'' <= l'''' in the order on the digits and l'''' in Z give l'''' in U(l) and l'' = l''''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_seven_not_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 7 (ii), of the handbook: with (C1) there is no chain l < z < l'''' in the order on the digits with l'''' in Z. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_six_inj
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 6, of the handbook: l + p^a = l + p^b if and only if a = b, and l + p^a <= l + p^b if and only if a <= b. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_nine_values
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 9, of the handbook: the values w(X_z) - w(X_L) = (p^a* - p^a) Lambda and beta + (h - l) Lambda - w(X_L) = p^a* Lambda. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_ten_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 10, of the handbook: p divides l + p^a if p divides l and a >= 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_ten_choose
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 10, of the handbook: C(l + 1, l) = 1 in characteristic p if p divides l. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_ten_values
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 10, of the handbook: the bound (L - z) Lambda / p on the values of the A. The facts of the Hahn field are hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_ten_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 10, of the handbook: (L - z) Lambda / p = (p^s - p^t) Lambda and (L - l) Lambda / p = p^s Lambda. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.step_ten_word
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 10, of the handbook: the bound for the word sigma in Lemma 11.55.2 with s = a* - 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.example8_card
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.55.8 of the handbook: the 128 sets Z for h = 8 fall into groups of 64, 32, 16, 8 and 8 sets. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.example8_group_seven
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.55.8 of the handbook: for 7 in Z the level is 5 with U = {7}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.example8_group_five
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.55.8 of the handbook: for 7 not in Z and 5 in Z the level is 1 with 5 in U and U in {3, 5}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.example8_group_three
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.55.8 of the handbook: for 3 in Z and 5, 7 not in Z the level is 1 with U = {3}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.example8_group_six
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.55.8 of the handbook: for 6 in Z and 3, 5, 7 not in Z the levels 4 and 2 work with U = {6}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.example8_group_powers
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.55.8 of the handbook: for Z in {1, 2, 4, 8} the level is 0 with U = Z and a* = 3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.exercise1_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 1, of the handbook: for p = 3 the l'' <= 20 above 2 in the order on the digits are 2, 5, 8, 11, 14, 17, 20, and 3 divides none of them. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.exercise1_three
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 1, of the handbook: for p = 3 the l'' <= 20 above 3 in the order on the digits are 3 to 8 and 12 to 17. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.exercise2_levels
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 2, of the handbook: the levels for p = 2, h = 8 and four sets Z. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.exercise2_six
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 2, of the handbook: for Z = {6, 7, 8} the number 6 satisfies (C1) but not (C2). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.exercise3_levels
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 3, of the handbook: the levels for p = 2 and Z = {h} with h = 6, 7, 8. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ConstantHeight.exercise5_cube
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 5, of the handbook: (zeta - c)^3 = zeta^3 - c^3 in characteristic 3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
