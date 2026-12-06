@@ -816,8 +816,10 @@ theorem orderTop_gs (n : ℕ) : (D.gs n).orderTop = (sig D.q₁ D.ε n : ℝ) :=
 theorem prime_of (D' : FexData p k) [CharP k p] : p.Prime := by
   refine (CharP.char_is_prime_or_zero k p).resolve_right fun h0 => ?_
   have h := D'.le_q₁
-  rw [D'.q₁_eq, h0] at h
-  rcases Nat.eq_zero_or_pos D'.r with hr | hr
+  rw [D'.q₁_eq] at h
+  obtain ⟨r, hr⟩ : ∃ r, r = D'.r := ⟨_, rfl⟩
+  rw [← hr, h0] at h
+  rcases Nat.eq_zero_or_pos r with hr | hr
   · rw [hr, pow_zero] at h
     omega
   · rw [zero_pow hr.ne'] at h
