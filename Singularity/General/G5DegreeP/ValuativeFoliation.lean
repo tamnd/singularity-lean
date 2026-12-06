@@ -288,7 +288,7 @@ section Statements
 
 /-- **G5.1. InsDesc: the descent along one step of degree `p`, model form** (note 20, Section 6; note 02, Section 7.1, `G6_m(p)`). Let `k` be an algebraically closed field of characteristic `p`, let `M/k` be a function field of transcendence degree `m`, and let `V` be a valuation of `M/k` of rank 1 with residue field `k`. Let `M'` be a subfield with `k ⊆ M'`, `M ^ p ⊆ M'` and `[M : M'] = p`, and let `B ⊆ V` be an affine model of `M/k` with a regular local ring at the center of `V`. Then the restriction of `V` to `M'` has a regular center on an affine model of `M'/k` that contains `B ∩ M'`.
 
-Rank 1 is `ringKrullDim V = 1`. Residue field `k` is `residueTrdeg k V = 0`. It is a definition of a proposition, not an axiom. It is open for each `m ≥ 4`. By note 02, Proposition 7.1.1 [U], it is equivalent to G5 given Temkin's theorem (issue G5.1-1). -/
+Rank 1 is `ringKrullDim V = 1`. Residue field `k` is `residueTrdeg k V = 0`. The containment `B ∩ M' ⊆ A` of the descent model `A` is part of the statement: the set `{x : M' | (x : M) ∈ B}` is the set `S` of `Singularity.HasRegularCenter`, which asks for `S ⊆ A`. Without the containment, no proof of local uniformization from G5.1 is known (handbook Volume 10, Section 5.1; the comment of the G5.1-2 research on issue #1236). It is a definition of a proposition, not an axiom. It is open for each `m ≥ 4`. By note 02, Proposition 7.1.1 [U], it is equivalent to G5 given Temkin's theorem (issue G5.1-1). -/
 def InsDescInDim (p m : ℕ) : Prop :=
   ∀ (k M : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field M] [Algebra k M],
     IsFunctionField k M → Algebra.trdeg k M = m →
