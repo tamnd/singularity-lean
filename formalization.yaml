@@ -36857,6 +36857,58 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Core R (Lemma 6.1 of the research note on Core R, the last claim). If v_c(D) < v_c(G) at each center, K does not meet the preimage of Supp G.'
+    - name: Singularity.T8KernelOneAffineIndependence.IsSingularTorusZero
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Definition: x is a point of the torus where f and all its partial derivatives vanish.'
+    - name: Singularity.T8KernelOneAffineIndependence.eval_monomial_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. On the torus, c x^s vanishes only if c = 0.'
+    - name: Singularity.T8KernelOneAffineIndependence.X_mul_pderiv_monomial
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. The Euler identity X_j d_j(c x^s) = s_j c x^s.'
+    - name: Singularity.T8KernelOneAffineIndependence.eval_X_mul_pderiv_monomial
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. The Euler identity at a point.'
+    - name: Singularity.T8KernelOneAffineIndependence.eq_zero_of_isSingularTorusZero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Lemma 4.1, strong form. If the differences n_i - n_0, cast to K, are linearly independent, then at a singular torus zero of sum c_i x^(n_i) every c_i is zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8KernelOneAffineIndependence.not_isSingularTorusZero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Lemma 4.1 as stated in the note: with all c_i nonzero, sum c_i x^(n_i) has no singular torus zero.'
+    - name: Singularity.T8KernelOneAffineIndependence.not_isSingularTorusZero_of_exists_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Lemma 4.1 for faces: with some c_i nonzero, sum c_i x^(n_i) has no singular torus zero.'
+    - name: Singularity.T8KernelOneAffineIndependence.linearIndependent_of_minor
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Three exponent vectors are affinely independent over K if a 2 x 2 minor of their differences is nonzero in K.'
+    - name: Singularity.T8KernelOneAffineIndependence.thirty_ne_zero_of_prime
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. 30 is not zero in a field of prime characteristic p >= 7.'
+    - name: Singularity.T8KernelOneAffineIndependence.six_ne_zero_of_prime
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. 6 is not zero in a field of prime characteristic p >= 5.'
+    - name: Singularity.T8KernelOneAffineIndependence.caseS_faceFlat_not_isSingularTorusZero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Lemma 5.2, part 1: in characteristic p >= 7, c_0 b^2 u^12 + c_1 u^(2p) t^p + c_2 u^15 with some c_i nonzero has no singular torus zero (the minor is -30). So F-flat of case (S) and its faces are non-degenerate.'
+    - name: Singularity.T8KernelOneAffineIndependence.caseR_faceFlat_not_isSingularTorusZero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Corollary 5.7: in characteristic p >= 7, c_0 b^2 u^12 + c_1 u^(2p) t^p + c_2 x u^15 with some c_i nonzero has no singular torus zero (the minor is -30). So F-flat of case (R) and its faces are non-degenerate.'
+    - name: Singularity.T8KernelOneAffineIndependence.faceTwo_not_isSingularTorusZero
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Lemma 5.3, part 1: if 6 is not zero in K, c_0 z''^p + c_1 w''^2 + c_2 y^3 with some c_i nonzero has no singular torus zero (the minor is -6).'
     - name: Singularity.exists_mul_mem_span_singleton_of_map_mem
       kind: theorem
       status: proved
