@@ -87,6 +87,8 @@ import Mathlib.RingTheory.Valuation.RamificationGroup
 
 This file is the challenge of `lake comparator` (spec 14, row Q4). It states again, with `sorry`, the theorems of the package that prove a statement of `Singularity/Statements/`. It imports the statement files, and the Mathlib files that `Singularity/Valuation/Abhyankar/Basic.lean`, `Singularity/Valuation/ZariskiRiemann.lean`, `Singularity/Valuation/KeyPolynomial/Basic.lean`, `Singularity/Threefold/Polyhedron/Basic.lean`, `Singularity/Invariant/Order.lean`, `Singularity/Invariant/Residual.lean`, `Singularity/Invariant/RigidLayer.lean`, `Singularity/Invariant/LogJacobian.lean`, `Singularity/Invariant/Newton.lean`, `Singularity/Invariant/FrobeniusNewton.lean`, `Singularity/Algebra/MvHasse.lean` and `Singularity/Alteration/Basic.lean`, `Singularity/Valuation/LatticeLemma.lean`, `Singularity/Valuation/LatticeLemmaOrdered.lean`, `Singularity/Valuation/LocalUniformizationMonomial.lean`, `Singularity/Valuation/Uniformization/MonomialGroundField.lean`, `Singularity/Valuation/EtaleRegular.lean`, `Singularity/Valuation/EtaleGenerator.lean`, `Singularity/Valuation/Extension/EtaleGeneratorExistence.lean`, `Singularity/Valuation/Uniformization/MonomialFiniteExtension.lean`, `Singularity/Valuation/DegreePTowers.lean`, `Singularity/Valuation/InertiaField.lean` and `Singularity/Valuation/AbhyankarSubfield.lean` import. A statement that uses a definition of the package states this definition again, with the same name and the same body. The file `comparator.json` names these theorems, and the comparator checks that the theorems of the same names in `Singularity` have the same types, use only the permitted axioms, and are accepted by the kernel.
 
+The section `GeneralTargets` at the end states again the assembly G2.1 (`T0OpenInDim.resolutionInDim_of_openKernelsInDim`) and the theorem `General.G0_of_G4_G7_G8`, with the definitions that their statements use: `rationalRank`, `residueTrdeg`, `LocalUniformizationAlgClosedInDim`, `LocalUniformizationCellAlgClosed`, `T0Statements.PatchInDim`, `T0OpenInDim.T0OpenKernelsInDim` and the targets `General.G0`, `G4`, `G7` and `G8`. The comparator checks that each of these definitions has the same body in the library. `General.G0` is a definition, so it is checked this way and is not in `theorem_names`.
+
 This file is not part of the library `Singularity`, and no module of the library imports it. Do not change a statement here without the same change in the proof.
 -/
 
@@ -3941,5 +3943,79 @@ theorem logJacobianOrder_localPoint_isolatedPoint :
 end CurveRuns
 
 end LogJacobianCurveRuns
+
+section GeneralTargets
+
+open IsLocalRing TensorProduct
+
+section Invariants
+
+variable {K : Type*} [Field K]
+
+/-- `Singularity/Valuation/LocalUniformizationCells.lean`: the rational rank of a valuation subring. -/
+noncomputable def rationalRank (V : ValuationSubring K) : Cardinal :=
+  Module.rank ℚ (ℚ ⊗[ℤ] Additive V.ValueGroupˣ)
+
+variable (k : Type*) [Field k] in
+/-- `Singularity/Valuation/LocalUniformizationCells.lean`: the transcendence degree of the residue field over `k`. -/
+noncomputable def residueTrdeg (V : ValuationSubring K) [Algebra k V] : Cardinal :=
+  Algebra.trdeg k (ResidueField V)
+
+end Invariants
+
+/-- `Singularity/Valuation/T6Statements.lean`: local uniformization in transcendence degree `n` over the algebraically closed fields of characteristic `p`. -/
+def LocalUniformizationAlgClosedInDim (p n : ℕ) : Prop :=
+  ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
+    IsFunctionField k K → Algebra.trdeg k K = n →
+      ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K], HasLocalUniformization k V
+
+/-- `Singularity/Valuation/T6Statements.lean`: the cell `(r, s)` over the algebraically closed fields of characteristic `p`. -/
+def LocalUniformizationCellAlgClosed (p r s : ℕ) : Prop :=
+  ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
+    IsFunctionField k K → Algebra.trdeg k K = (r + s : ℕ) →
+      ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],
+        ringKrullDim V = 1 → residueTrdeg k V = 0 → rationalRank V = r →
+          HasLocalUniformization k V
+
+/-- `Singularity/Valuation/T0Statements.lean`: the patching statement in dimension `n`. -/
+def T0Statements.PatchInDim (p n : ℕ) : Prop :=
+  (∀ m ≤ n, LocalUniformizationInDim.{u} p m) → ResolutionInDim.{u} p n
+
+/-- `Singularity/Valuation/T0OpenInDim.lean`: the open kernels in dimension `n`. -/
+structure T0OpenInDim.T0OpenKernelsInDim (p n : ℕ) : Prop where
+  two : LocalUniformizationInDim.{u} p 2
+  three : LocalUniformizationInDim.{u} p 3
+  cell : ∀ m, 4 ≤ m → m ≤ n → ∀ r s : ℕ, r + s = m → 1 ≤ r → 2 ≤ s →
+    LocalUniformizationCellAlgClosed.{u} p r s
+  ground : ∀ m, 4 ≤ m → m ≤ n →
+    LocalUniformizationAlgClosedInDim.{u} p m → LocalUniformizationInDim.{u} p m
+  patch : T0Statements.PatchInDim.{u} p n
+
+/-- `Singularity/Valuation/T0OpenInDim.lean`: the assembly G2.1. The open kernels in dimension `n` give resolution in dimension `n`. -/
+theorem T0OpenInDim.resolutionInDim_of_openKernelsInDim {p n : ℕ} (hp : p.Prime)
+    (h : T0OpenInDim.T0OpenKernelsInDim.{u} p n) : ResolutionInDim.{u} p n := sorry
+
+/-- `Singularity/General/Targets.lean`: the top target G0, resolution in every dimension. -/
+def General.G0 : Prop :=
+  ∀ p n : ℕ, p.Prime → ResolutionInDim.{u} p n
+
+/-- `Singularity/General/Targets.lean`: the target G4, Layer I. -/
+def General.G4 : Prop :=
+  ∀ p m : ℕ, p.Prime → LocalUniformizationAlgClosedInDim.{u} p m
+
+/-- `Singularity/General/Targets.lean`: the target G7, the ground field. -/
+def General.G7 : Prop :=
+  ∀ p m : ℕ, p.Prime →
+    LocalUniformizationAlgClosedInDim.{u} p m → LocalUniformizationInDim.{u} p m
+
+/-- `Singularity/General/Targets.lean`: the target G8, patching. -/
+def General.G8 : Prop :=
+  ∀ p n : ℕ, p.Prime → T0Statements.PatchInDim.{u} p n
+
+/-- `Singularity/General/Targets.lean`: G4, G7 and G8 give G0. -/
+theorem General.G0_of_G4_G7_G8 (h4 : General.G4.{u}) (h7 : General.G7.{u})
+    (h8 : General.G8.{u}) : General.G0.{u} := sorry
+
+end GeneralTargets
 
 end Singularity
