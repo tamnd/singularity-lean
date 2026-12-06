@@ -45320,3 +45320,55 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Theorem 9.85.14, Steps 1 to 4, of the handbook. ChartSolves from Step 1, the approximation of Step 2 and the state of Step 3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ConstructionQF.InChartRing
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.4 of the handbook. Definition: r lies in the image of R_0 = k[u]_(u), that is, r q(u) = p(u) with q(0) not 0.'
+    - name: Singularity.T5ConstructionQF.aeval_sub_constantCoeff_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.4 of the handbook. For a polynomial p over k, p(g) - p(0) lies in the ideal of the g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ConstructionQF.exists_residue_of_inChartRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.4 (d) of the handbook. Each element of R_0 = k[u]_(u) is a constant of k modulo (u). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ConstructionQF.valuation_algebraMap_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.4 of the handbook. A nonzero constant of k has value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ConstructionQF.mem_span_of_inChartRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.4 (d) of the handbook. An element of R_0 of positive value lies in (u). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ConstructionQF.eval_mem_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 3, of the handbook. A polynomial over a subfield takes values in the subfield at its points. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ConstructionQF.valuation_lt_of_step3
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 3, of the handbook. The bound (3b) gives nu(t_2 - a) > nu(t_2 - alpha_0) and nu(d) > nu(t_2 - alpha_0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ConstructionQF.step4CQ
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.4, part 1, of the handbook. Definition: the element c_(Q,j) = Q^[j](c) l^j / Q(c).'
+    - name: Singularity.T5ConstructionQF.qfSigmaPlus
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.4, part 2, and Lemma 9.100.5, Step 4, of the handbook. Definition: the set Sigma_+ of the zeta_j and theta for each least term, and the c_(Q,j).'
+    - name: Singularity.T5ConstructionQF.exists_epsilon_of_taylor
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.4, part 1, and part 2 (b), of the handbook. The Taylor point of Lemma 4.6.12 and R_0 give Q(c) not 0 and Q(V_0) = Q(c) epsilon_Q with epsilon_Q congruent to 1 modulo (u). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ConstructionQF.QFChartInput
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 4, with Construction 9.96.9, Lemma 9.100.4 and Theorem 9.85.14 of the handbook: QFStepFourData with the bound (3b), the Taylor point of Lemma 4.6.12 and Lemma 9.100.4 (d) in place of their consequences. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ConstructionQF.qfStepFourData_of_qfChartInput
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 3 and 4, with Lemma 9.100.4, part 1, part 2 (b) and (d), of the handbook. QFChartInput gives QFStepFourData. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ConstructionQF.lemmaQFChoices_of_qfChartInput
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 7, of the handbook. QFChartInput gives LemmaQFChoices. The axioms are propext, Classical.choice and Quot.sound.'
