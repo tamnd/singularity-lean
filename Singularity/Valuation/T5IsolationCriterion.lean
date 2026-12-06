@@ -28,6 +28,7 @@ Lemma 9.87.3, Proposition 9.87.4 and the other direction of Theorem 9.87.5 use t
 
 ## Main results
 
+* `trdeg_localization`: a localization of a domain has the same transcendence degree.
 * `ringKrullDim_eq_trdeg`: a local domain essentially of finite type over `k` with residue field `k` has dimension `trdeg_k R`.
 * `exists_fg_isFractionRing`: the ring `C_1` of step 1.
 * `bijective_of_flat`: step 4, by faithful flatness.
@@ -93,6 +94,16 @@ theorem ringKrullDim_eq_trdeg [IsDomain R] [Algebra.EssFiniteType k R]
   simpa using h
 
 end Dimension
+
+/-- A localization `S` of a domain `N` at a submonoid of non-zero-divisors has the same transcendence degree over `k` as `N`. -/
+theorem trdeg_localization (k : Type w) [Field k] {N : Type u} [CommRing N] [IsDomain N]
+    [Algebra k N] (M : Submonoid N) (hM : M ≤ nonZeroDivisors N) (S : Type v) [CommRing S]
+    [IsDomain S] [Algebra N S] [Algebra k S] [IsScalarTower k N S] [IsLocalization M S] :
+    (Algebra.trdeg k S).toENat = (Algebra.trdeg k N).toENat := by
+  have : FaithfulSMul N S :=
+    (faithfulSMul_iff_algebraMap_injective N S).mpr (IsLocalization.injective S hM)
+  have : Algebra.IsAlgebraic N S := IsLocalization.isAlgebraic S M
+  exact trdeg_toENat_eq_of_isAlgebraic k N S
 
 /-! ### A finitely generated subring with fraction field `F` -/
 
@@ -175,6 +186,7 @@ theorem bijective_of_flat {N : Type*} {S : Type u} {R : Type*} {T : Type v} [Com
     refine ⟨c, mul_right_cancel₀ hb ?_⟩
     rw [hxab, ← map_mul, hc]
 
+set_option maxHeartbeats 400000 in
 /-- **Steps 2 to 5 of the proof of Theorem 9.87.5.** Let `R` be a normal local `k`-subalgebra of a field `F` with fraction field `F`, where `F` is finitely generated over `k`. Let `T` be a regular local ring, essentially of finite type over `k`, with residue field `k`, and let `ψ : R → T` be a local `k`-homomorphism. Suppose that the images of finitely many elements of `R` generate `m_T`, and that `trdeg_k F = trdeg_k T`. If `CompletionFlatness` holds, then `R` is essentially of finite type over `k`, `T` is flat over `R`, and `dim R = dim T`. -/
 theorem isolation_of_completionFlatness {k : Type w} [Field k]
     (h : CompletionFlatness.{u, v, w} k) {F : Type u} [Field F] [Algebra k F]
@@ -282,11 +294,7 @@ theorem isolation_of_completionFlatness {k : Type w} [Field k]
     have : Algebra.IsAlgebraic N F := IsLocalization.isAlgebraic F (nonZeroDivisors N)
     exact trdeg_toENat_eq_of_isAlgebraic k N F
   have h2 : (Algebra.trdeg k S₁).toENat = (Algebra.trdeg k N).toENat := by
-    have : FaithfulSMul N S₁ := (faithfulSMul_iff_algebraMap_injective N S₁).mpr
-      (IsLocalization.injective (M := q.primeCompl) (Localization.AtPrime q)
-        q.primeCompl_le_nonZeroDivisors)
-    have : Algebra.IsAlgebraic N S₁ := IsLocalization.isAlgebraic S₁ q.primeCompl
-    exact trdeg_toENat_eq_of_isAlgebraic k N S₁
+    exact trdeg_localization k q.primeCompl q.primeCompl_le_nonZeroDivisors S₁
   have hdim : ringKrullDim S₁ = ringKrullDim T := by
     rw [ringKrullDim_eq_trdeg k (R := S₁) hresS, ringKrullDim_eq_trdeg k (R := T) hres, h2, ← h1, htr]
   -- Step 4: faithful flatness gives `S₁ ≅ R`.

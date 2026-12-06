@@ -46304,6 +46304,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678). A local domain essentially of finite type over k with residue field k has dimension trdeg_k R, by the formula D1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5IsolationCriterion.trdeg_localization
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). A localization of a domain N at a submonoid of non-zero-divisors has the same transcendence degree over k as N. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5IsolationCriterion.exists_fg_isFractionRing
       kind: theorem
       status: proved
