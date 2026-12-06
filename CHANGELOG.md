@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5ChartState.lean` for Target T5 (milestone S13, issue #678), Theorem 3.58.7 of the handbook in chart form. `Singularity.T5ChartState.stepOfTranscendentalType_chart` exports the chart $t' = (t - c)/\mu$, the chart ring $R_E[t']$ localized with the parameters from the base, and an enlarged set $\Sigma_E$ (Lemma 3.1 of the note q65 and repair R1). `exists_chartRelation` and `existsUnique_sum_pow_mul_aeval` prove the algebraic core of Lemma 3.2 and of (QF) in Proposition 3.3 of the note q65.
+
 ## 0.10.24 - 2026-12-06
 
 This release adds three modules. For Target T5 it proves that the Hahn field over an algebraically closed field is algebraically closed (Lemma 9.9.1, part 1), so this is no longer a named hypothesis anywhere in the library. It also proves Theorem 9.71.9, part 7, and the existence of F_ex now rests on four named statements about closures only. For Target T7 it proves the field of the line for case D.
