@@ -873,6 +873,8 @@ import Singularity.Valuation.T5PDegreeCompletion
 import Singularity.Valuation.T5ExchangeCellFour
 import Singularity.Valuation.T5PurelyInseparableApproximation
 import Singularity.Valuation.T5FirstCoordinate
+import Singularity.Valuation.T5CapturedRoot
+import Singularity.Valuation.T5SupportedModification
 import Singularity.Valuation.T8Statements
 import Singularity.Valuation.T8Models
 import Singularity.Valuation.T6Statements
