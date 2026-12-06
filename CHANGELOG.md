@@ -4,6 +4,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.33 - 2026-12-06
+
+This release adds modules for the general programme and for Targets T5 and T7. For the general programme it states G5 in model form and proves that G4 and G5 are equivalent given G3 and G7, so that G0 follows from G3, G5, G7 and G8. It adds the valuative foliation definitions with the statements of G5.1 and G5.2, the statements of G10 with Moh's bound as G10.8, the etale descent lemma of G7.2.1, and the split of the complete part out of the cells of Layer I. For Target T5 it proves four named statements of T5SepNG, and for Target T7 it adds the good rings and leading vectors of case D.
+
+All modules use only the standard axioms.
+
 ### Added
 
 - Prove the algebraic core of the rigid processes up to degree eight for case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7RigidDegreeEight.lean` (Volume 9, Section 11.52). `Singularity.T7RigidDegreeEight.finite_of_contraction_square` and `Singularity.T7RigidDegreeEight.fourth_class_zero` are Lemma 11.52.1, the contraction of supports. `Singularity.T7RigidDegreeEight.hasseDeriv_degree_eight` and `Singularity.T7RigidDegreeEight.taylor_degree_eight` are the Hasse derivatives and the Taylor identities of the setting in characteristic 2, and `Singularity.T7RigidDegreeEight.rho_formula` is the formula for R. `Singularity.T7RigidDegreeEight.deep_bound` and `Singularity.T7RigidDegreeEight.exercise5_triples` are the statement (M) and the triples of Exercise 5. `Singularity.T7RigidDegreeEight.square_tie`, `Singularity.T7RigidDegreeEight.quartic_tie`, `Singularity.T7RigidDegreeEight.height_six_theta` and `Singularity.T7RigidDegreeEight.step_six_eight` are the identities of the proofs of Theorems 11.52.2 to 11.52.5. The module also proves the inequalities of the proofs, the identities of Corollary 11.52.6 and Examples 11.52.8 and 11.52.9, and Exercises 2 to 6. The processes and the Hahn field are not in Lean, so Theorems 11.52.2 to 11.52.5 are not proved as whole statements.
