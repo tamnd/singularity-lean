@@ -37381,6 +37381,178 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.84 of the handbook, M along a value-transcendental family. Theorem 9.84.1, part 2: if the residue field of V is k and F = K(y_1, ..., y_r) with y value-transcendental over K, then M(K) gives M(F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5DescentStates.isScalarTower_intermediateField
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Instance: the tower k, G, Omega for an intermediate field G of Omega over F.'
+    - name: Singularity.T5DescentStates.Solves
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Definition: a state (S, D_S) of F solves the problem (A_0, D_0, P) of F.'
+    - name: Singularity.T5DescentStates.SolvesIn
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Definition: a state (R, D) of a field G over F solves the problem (A_0, D_0, P) of F, as in the Setting of Section 9.86.'
+    - name: Singularity.T5DescentStates.hasPropertyM_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. The property M in the language of problems: F has a state, and each problem of F is solved by a state of F.'
+    - name: Singularity.T5DescentStates.henselExt
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Definition: the set Ext(F) of the intermediate fields G that are finite over F and lie in the henselization F^h.'
+    - name: Singularity.T5DescentStates.HasPropertyMIn
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Definition: F has a state, and each problem of F is solved by a state of some field of a family of fields.'
+    - name: Singularity.T5DescentStates.HasPropertyMh
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Definition 9.85.13: the property M^h, that is HasPropertyMIn for the family Ext(F).'
+    - name: Singularity.T5DescentStates.StateDescent
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Definition 14.17.13: the descent of states SD(G/F). Each problem of F that is solved by a state of G is solved by a state of F.'
+    - name: Singularity.T5DescentStates.HasPropertyMIn.mono
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. The relative property M is monotone in the family of fields.'
+    - name: Singularity.T5DescentStates.hasPropertyM_iff_forall_stateDescent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Proposition 9.86.6, the family form: if each problem of F is solved by a state of a field of the family, then M(F) holds if and only if SD(G/F) holds for each field G of the family. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5DescentStates.hasPropertyM_iff_forall_stateDescent_of_hasPropertyMh
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Proposition 9.86.6, part 1: under M^h(F), M(F) holds if and only if SD(G/F) holds for each G in Ext(F).'
+    - name: Singularity.T5DescentStates.QuestionAt
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Definition: Question 9.85.25 at the field F. M^h(F) implies M(F).'
+    - name: Singularity.T5DescentStates.questionAt_iff_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Remark 9.85.26, item 2: under M^h(F), Question 9.85.25 at F is equivalent to M(F). At F_ex the hypothesis M^h(F_ex) is Corollary 9.85.15, which is not in Lean.'
+    - name: Singularity.T5DescentStates.DescentFromHenselization
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Question 9.85.25: for each valued function field F over an algebraically closed field k of characteristic p, of rank one with the residue field k, M^h(F) implies M(F). This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5DescentStates.etaleRing
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Definition: the ring R prime of G, the intersection of a k-subalgebra H of Omega with G (Lemma 3.45.7, part 4, with H in the place of S^h).'
+    - name: Singularity.T5DescentStates.mem_etaleRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. The membership in the ring R prime of G.'
+    - name: Singularity.T5DescentStates.algebraMap_mem_etaleRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. An element of F lies in the ring R prime of G if and only if it lies in H.'
+    - name: Singularity.T5DescentStates.toEtale
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Definition: the embedding of S into the ring R prime of G, if S is in H.'
+    - name: Singularity.T5DescentStates.coe_toEtale
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. The embedding of S into the ring R prime of G is the map from F to G.'
+    - name: Singularity.T5DescentStates.paramsIn
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Definition: the set D_S as a set of elements of the ring R prime of G.'
+    - name: Singularity.T5DescentStates.params_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. The elements of the set D_S in the ring R prime of G are not zero.'
+    - name: Singularity.T5DescentStates.isMonomial_etaleRing_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. A monomial of (S, D_S) is a monomial of (R prime of G, D_S).'
+    - name: Singularity.T5DescentStates.exists_of_isMonomial_etaleRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. A monomial of (R prime of G, D_S) is a unit of H times a monomial of (S, D_S).'
+    - name: Singularity.T5DescentStates.isMonomial_of_isMonomial_etaleRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Lemma 9.85.23, the monomials: if the intersection of H with F is in S, an element of F that is a monomial of (R prime of G, D_S) is a monomial of (S, D_S).'
+    - name: Singularity.T5DescentStates.solves_of_etale
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Lemma 9.85.23, the descent of etale states: a problem of F that (R prime of G, D_S) solves is solved by (S, D_S). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5DescentStates.IsDescendableBy
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Definition 9.86.1: the state (R, D) of G is F-descendable by the state (S, D_S) of F, with H in the place of S^h.'
+    - name: Singularity.T5DescentStates.isDescendableBy_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Lemma 9.86.2: (R, D) is F-descendable by (S, D_S) if and only if R is in R prime of G and each element of D is a monomial of (R prime of G, D_S).'
+    - name: Singularity.T5DescentStates.isDescendableBy_iff_isLaterState
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Lemma 9.86.2, the form with states: if (R prime of G, D_S) is a state, then (R, D) is F-descendable by (S, D_S) if and only if (R prime of G, D_S) is later than (R, D).'
+    - name: Singularity.T5DescentStates.solves_of_isDescendableBy
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Theorem 9.86.3, part 1: a state of G that solves a problem of F and is F-descendable by (S, D_S) gives that (S, D_S) solves the problem.'
+    - name: Singularity.T5DescentStates.IsHenselizationOfStates
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Definition: the map from the states S of F to the rings S^h has the properties of the henselization that Section 9.86 uses (Lemma 3.45.7, parts 1 and 4, and Steps 1 and 3 of the proof of Lemma 3.45.8). The henselization of a state is not in Lean.'
+    - name: Singularity.T5DescentStates.IsDescendable
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Definition 9.86.1: the state (R, D) of G is F-descendable by some state of F.'
+    - name: Singularity.T5DescentStates.exists_solves_of_isDescendable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Theorem 9.86.3, part 1, with the henselization: an F-descendable state of G that solves a problem of F gives a state of F that solves it.'
+    - name: Singularity.T5DescentStates.stateDescent_of_forall_isDescendable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. The remark after Proposition 9.86.6: SD(G/F) holds if each state of G that solves a problem of F is F-descendable.'
+    - name: Singularity.T5DescentStates.valuation_eq_one_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. The units of the ring of a state have value 1.'
+    - name: Singularity.T5DescentStates.exists_isDescendableBy
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Theorem 9.86.3, part 2: under M(F), for G in F^h on which F^h/F is immediate, each state of G is F-descendable by a state of F later than a given state. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5DescentStates.hasPropertyM_iff_forall_isDescendable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Corollary 9.86.4, items 1 and 2: under M^h(F) and the immediacy of F^h/F, M(F) holds if and only if each state of each G in Ext(F) is F-descendable.'
+    - name: Singularity.T5DescentStates.hasPropertyM_iff_exists_isDescendable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Corollary 9.86.4, items 1 and 3: under M^h(F) and the immediacy of F^h/F, M(F) holds if and only if each problem of F is solved by an F-descendable state of some G in Ext(F).'
+    - name: Singularity.T5DescentStates.hasPropertyM_iff_etale
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Corollary 9.85.24: if F has a state, M(F) holds if and only if the etale form of M^h(F) holds.'
+    - name: Singularity.T5DescentStates.valuation_algebraMap_eq_one_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. The units of the ring of a state of F map to elements of value 1 of G.'
+    - name: Singularity.T5DescentStates.hasPropertyMIn_singleton_of_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Remark 9.85.26, item 1, the first step: if F has a state and M(G) holds, each problem of F is solved by a state of G.'
+    - name: Singularity.T5DescentStates.hasPropertyMh_of_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Remark 9.85.26, item 1: if F has a state and M(G) holds for some G in Ext(F), then M^h(F) holds.'
+    - name: Singularity.T5DescentStates.hasPropertyM_of_questionAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. Remark 9.85.26, item 1, the consequence: a positive answer to Question 9.85.25 at F gives M(F) from M(G) for G in Ext(F).'
+    - name: Singularity.T5DescentStates.exists_valuation_sub_lt_of_rankOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.85 and 9.86 of the handbook, the descent of states from the henselization. In rank one, F^h/F is immediate: each z not zero in F^h has c in F with w(z - c) less than w(z) (Lemma 4.5.1). This is the hypothesis of Theorem 9.86.3, part 2.'
     - name: Singularity.T5ExchangeCellFour.memClosure_of_isAlgebraic_base
       kind: theorem
       status: proved
