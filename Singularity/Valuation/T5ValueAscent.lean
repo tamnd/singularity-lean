@@ -476,6 +476,32 @@ theorem zero_notMem_of_isRegularSystemOfParameters {R : Type*} [CommRing R] [IsL
   have hpos : 0 < s.card := Finset.card_pos.2 ⟨0, h0⟩
   omega
 
+/-- The parameters of a state are not `0`. -/
+theorem ne_zero_of_isState {W : ValuationSubring F} {B : Subalgebra k F} {E : Finset B}
+    (hB : IsState W B E) {e : B} (he : e ∈ E) : e ≠ 0 := by
+  classical
+  obtain ⟨hBreg, hBess, -, -, -, U, -, hrs0⟩ := hB
+  have hrs : IsRegularSystemOfParameters (E ∪ U) := by convert hrs0
+  have := hBreg
+  have := hBess
+  have : IsNoetherianRing B := isNoetherianRing_of_essFiniteType k B
+  intro h0
+  exact zero_notMem_of_isRegularSystemOfParameters hrs (h0 ▸ Finset.mem_union_left U he)
+
+/-- The ring of a state contains the localization of itself at the elements of value `1`. -/
+theorem locSubalgebra_le_of_isState {L : Subalgebra k F} {D : Finset L} (hL : IsState V L D) :
+    locSubalgebra V L ≤ L := by
+  rintro _ ⟨a, ha, b, hb, hvb, rfl⟩
+  have hu : IsUnit (⟨b, hb⟩ : L) := by
+    by_contra h
+    have h1 := hL.2.2.2.2.1 ⟨b, hb⟩ h
+    rw [show ((⟨b, hb⟩ : L) : F) = b from rfl, hvb] at h1
+    exact lt_irrefl _ h1
+  obtain ⟨w, hw⟩ := hu.exists_right_inv
+  have hbw : b * (w : F) = 1 := congrArg Subtype.val hw
+  rw [div_eq_mul_inv, inv_eq_of_mul_eq_one_right hbw]
+  exact L.mul_mem ha w.2
+
 /-- A power of a nonzero element with a sum of exponents is a product of powers. -/
 theorem zpow_sum_of_ne_zero {x : F} (hx : x ≠ 0) {J : Type*} (s : Finset J) (f : J → ℤ) :
     x ^ (∑ j ∈ s, f j) = ∏ j ∈ s, x ^ f j := by
@@ -871,7 +897,258 @@ theorem exists_chart_of_rep (hk : ∀ c : k, algebraMap k F c ∈ V)
     rw [hrep' a]
     ring
 
+/-- **A polynomial in the chart family** (Volume 9, Lemma 6.16.1 of the handbook, for one variable). Let `y` be value-transcendental over `K`, let `(B, E)` be a state of `K`, and let each coefficient of `P ≠ 0` be a monomial of `(B, E)`. Then `P(y) = x^a φ` in the family `x = (y, E)`, with `φ` of value `1` in the ring `chartGen V B x D` for a finite set `D` of exponents. -/
+theorem exists_polyRep {K : IntermediateField k F} {y : F}
+    (hy : IsValueTranscendental K V.valuation y) {B : Subalgebra k K} {E : Finset B}
+    (hx0 : ∀ o, chartFamily E y o ≠ 0)
+    (hBv1 : ∀ a : B, IsUnit a → V.valuation ((a : K) : F) = 1) {P : K[X]} (hP : P ≠ 0)
+    (hPm : ∀ c ∈ P.coeffs, IsMonomial B E c) :
+    ∃ (a : Option E → ℤ) (Dp : Finset (Option E → ℤ)) (φ : F),
+      aeval y P = laurentMonomial (chartFamily E y) a * φ ∧ V.valuation φ = 1 ∧
+        φ ∈ chartGen V B (chartFamily E y) Dp := by
+  classical
+  set x := chartFamily E y with hx
+  have hmono : ∀ n : ℕ, ∃ (w : B) (α : B → ℤ), n ∈ P.support →
+      IsUnit w ∧ P.coeff n = (w : K) * ∏ e ∈ E, (e : K) ^ α e := by
+    intro n
+    by_cases hn : n ∈ P.support
+    · obtain ⟨w, hw, α, hα⟩ := hPm _ (Polynomial.mem_coeffs_iff.mpr ⟨n, hn, rfl⟩)
+      exact ⟨w, α, fun _ => ⟨hw, hα⟩⟩
+    · exact ⟨1, 0, fun h => absurd h hn⟩
+  choose w α hwα using hmono
+  set expo : ℕ → Option E → ℤ := fun n o => o.elim (n : ℤ) fun e => α n e with hexpo
+  have hterm : ∀ n ∈ P.support, algebraMap K F (P.coeff n) * y ^ n =
+      ((w n : K) : F) * laurentMonomial x (expo n) := by
+    intro n hn
+    obtain ⟨-, hc⟩ := hwα n hn
+    have h1 : ∏ e : E, x (some e) ^ expo n (some e) =
+        algebraMap K F (∏ e ∈ E, ((e : B) : K) ^ α n e) := by
+      rw [map_prod, ← Finset.prod_coe_sort E]
+      refine Finset.prod_congr rfl fun e _ => ?_
+      rw [map_zpow₀]
+      rfl
+    have h2 : x none ^ expo n none = y ^ n := zpow_natCast y n
+    have h3 : algebraMap K F ((w n : B) : K) = ((w n : K) : F) := rfl
+    rw [laurentMonomial, Fintype.prod_option, h1, h2, hc, map_mul, h3]
+    ring
+  have hsum : aeval y P = ∑ n ∈ P.support, ((w n : K) : F) * laurentMonomial x (expo n) := by
+    rw [aeval_def, eval₂_eq_sum, Polynomial.sum_def]
+    exact Finset.sum_congr rfl hterm
+  have hvterm : ∀ n ∈ P.support, V.valuation (algebraMap K F (P.coeff n) * y ^ n) =
+      V.valuation (laurentMonomial x (expo n)) := fun n hn => by
+    rw [hterm n hn, map_mul, hBv1 _ (hwα n hn).1, one_mul]
+  obtain ⟨j0, hj0, -, hmax⟩ := T5MAscent.exists_valuation_aeval_eq hy hP
+  obtain ⟨h1, h2, h3⟩ := sum_eq_mul_of_max (V := V) hx0 P.support (fun n => ((w n : K) : F))
+    expo hj0 (fun n hn => hBv1 _ (hwα n hn).1) (fun n hn hne => by
+      rw [← hvterm n hn, ← hvterm j0 hj0]
+      exact hmax n hn hne)
+  refine ⟨expo j0, P.support.image (fun n => expo n - expo j0), _, hsum.trans h1, h2, ?_⟩
+  refine Subalgebra.sum_mem _ fun n hn => Subalgebra.mul_mem _ ?_ ?_
+  · exact Algebra.subset_adjoin (Or.inl ⟨w n, rfl⟩)
+  · exact Algebra.subset_adjoin (Or.inr ⟨_, Finset.mem_image_of_mem _ hn, h3 n hn, rfl⟩)
+
+/-- **The chart representations** (Volume 9, Theorem 9.84.1, part 2, of the handbook, the first step of the proof). Let `F = K(y)` with `y` value-transcendental over `K`, and let M(`K`) hold. For each finite set `T` of nonzero elements of `F` there are a state `(B, E)` of `K` and a finite set `D` of exponents such that each element of `T` has a chart representation in the family `x = (y, E)`. -/
+theorem exists_rep {K : IntermediateField k F} {y : F}
+    (hy : IsValueTranscendental K V.valuation y) (htop : IntermediateField.adjoin K {y} = ⊤)
+    (hM : HasPropertyM k (V.comap (algebraMap K F))) (T : Finset F) (hT0 : ∀ z ∈ T, z ≠ 0) :
+    ∃ (B : Subalgebra k K) (E : Finset B) (D : Finset (Option E → ℤ)),
+      IsState (V.comap (algebraMap K F)) B E ∧ ∀ z ∈ T, IsChartRep V B (chartFamily E y) D z := by
+  classical
+  have hgen : ∀ z : T, ∃ P Q : K[X], P ≠ 0 ∧ Q ≠ 0 ∧ (z : F) = aeval y P / aeval y Q := by
+    intro z
+    have hz : (z : F) ∈ IntermediateField.adjoin K {y} := by
+      rw [htop]
+      exact (IntermediateField.mem_top : (z : F) ∈ (⊤ : IntermediateField K F))
+    obtain ⟨P, Q, hPQ⟩ := (IntermediateField.mem_adjoin_simple_iff K _).mp hz
+    refine ⟨P, Q, ?_, ?_, hPQ⟩
+    · rintro rfl
+      exact hT0 z z.2 (by rw [hPQ, map_zero, zero_div])
+    · rintro rfl
+      exact hT0 z z.2 (by rw [hPQ, map_zero, div_zero])
+  choose P Q hP hQ hPQ using hgen
+  set C : Finset K := Finset.univ.biUnion (fun z : T => (P z).coeffs ∪ (Q z).coeffs) with hC
+  have hcoeff0 : ∀ R : K[X], ∀ c ∈ R.coeffs, c ≠ 0 := fun R c hc => by
+    obtain ⟨n, hn, rfl⟩ := Polynomial.mem_coeffs_iff.mp hc
+    exact Polynomial.mem_support_iff.mp hn
+  have hC0 : ∀ c ∈ C, c ≠ 0 := by
+    intro c hc
+    obtain ⟨z, -, hc⟩ := Finset.mem_biUnion.mp hc
+    rcases Finset.mem_union.mp hc with hc | hc
+    · exact hcoeff0 _ c hc
+    · exact hcoeff0 _ c hc
+  obtain ⟨A0, D0, h0⟩ := hM.1
+  obtain ⟨B, E, ⟨hB, -, -⟩, hCm, -⟩ := hM.2 A0 D0 h0 C hC0
+  have hx0 : ∀ o, chartFamily E y o ≠ 0 := by
+    rintro (_ | e)
+    · exact hy.1
+    · intro h
+      exact ne_zero_of_isState hB e.2 (Subtype.ext (Subtype.ext h))
+  have hBv1 : ∀ a : B, IsUnit a → V.valuation (((a : K) : F)) = 1 := fun a ha =>
+    (valuation_comap_eq_one_iff (algebraMap K F) (a : K)).mp (hB.valuation_eq_one_of_isUnit ha)
+  have hrepP : ∀ z : T, ∃ (a : Option E → ℤ) (Dp : Finset (Option E → ℤ)) (φ : F),
+      aeval y (P z) = laurentMonomial (chartFamily E y) a * φ ∧ V.valuation φ = 1 ∧
+        φ ∈ chartGen V B (chartFamily E y) Dp := fun z =>
+    exists_polyRep hy hx0 hBv1 (hP z) fun c hc => hCm c
+      (Finset.mem_biUnion.mpr ⟨z, Finset.mem_univ _, Finset.mem_union_left _ hc⟩)
+  have hrepQ : ∀ z : T, ∃ (a : Option E → ℤ) (Dp : Finset (Option E → ℤ)) (φ : F),
+      aeval y (Q z) = laurentMonomial (chartFamily E y) a * φ ∧ V.valuation φ = 1 ∧
+        φ ∈ chartGen V B (chartFamily E y) Dp := fun z =>
+    exists_polyRep hy hx0 hBv1 (hQ z) fun c hc => hCm c
+      (Finset.mem_biUnion.mpr ⟨z, Finset.mem_univ _, Finset.mem_union_right _ hc⟩)
+  choose aP DP φP hφPeq hφPv hφPm using hrepP
+  choose aQ DQ φQ hφQeq hφQv hφQm using hrepQ
+  refine ⟨B, E, Finset.univ.biUnion (fun z : T => insert (aP z - aQ z) (DP z ∪ DQ z)), hB,
+    fun z hz => ?_⟩
+  set z' : T := ⟨z, hz⟩
+  have hsub : insert (aP z' - aQ z') (DP z' ∪ DQ z') ⊆
+      Finset.univ.biUnion (fun z : T => insert (aP z - aQ z) (DP z ∪ DQ z)) :=
+    Finset.subset_biUnion_of_mem (fun z : T => insert (aP z - aQ z) (DP z ∪ DQ z))
+      (Finset.mem_univ z')
+  refine ⟨aP z' - aQ z', hsub (Finset.mem_insert_self _ _), φP z', φQ z', ?_, hφPv z', hφQv z',
+    chartGen_mono (hsub.trans' ((Finset.subset_union_left).trans (Finset.subset_insert _ _)))
+      (hφPm z'),
+    chartGen_mono (hsub.trans' ((Finset.subset_union_right).trans (Finset.subset_insert _ _)))
+      (hφQm z')⟩
+  have hz' : z = (z' : F) := rfl
+  rw [hz', hPQ z', hφPeq, hφQeq, laurentMonomial_sub hx0]
+  ring
+
+/-- **The chart step** (Volume 9, Theorem 9.84.1, part 2, of the handbook, and Lemma 11.31.2 in the form used here). Let `F = K(y)` with `y` value-transcendental over `K`, and let M(`K`) hold. Let `T` be a finite set of nonzero elements of `F`, and let `σ_0` be a finite set of elements of `V` whose residue differences are `0` or lie in `T`. There is a state `(L, D_L)` of `F` such that `σ_0 ⊆ L`, each element of `T` is a monomial of `(L, D_L)`, and each element of `T` of value at most `1` lies in `L`. -/
+theorem exists_chart (hk : ∀ c : k, algebraMap k F c ∈ V)
+    (hres : ∀ y ∈ V, ∃ c : k, V.valuation (y - algebraMap k F c) < 1)
+    {K : IntermediateField k F} {y : F} (hy : IsValueTranscendental K V.valuation y)
+    (htop : IntermediateField.adjoin K {y} = ⊤) (hM : HasPropertyM k (V.comap (algebraMap K F)))
+    (T : Finset F) (hT0 : ∀ z ∈ T, z ≠ 0) (σ0 : Finset F)
+    (hσ0 : ∀ g ∈ σ0, g ∈ V ∧ ∃ c : k, V.valuation (g - algebraMap k F c) < 1 ∧
+      (g - algebraMap k F c = 0 ∨ g - algebraMap k F c ∈ T)) :
+    ∃ (L : Subalgebra k F) (DL : Finset L), IsState V L DL ∧ (∀ g ∈ σ0, g ∈ L) ∧
+      (∀ z ∈ T, IsMonomial L DL z) ∧ ∀ z ∈ T, V.valuation z ≤ 1 → z ∈ L := by
+  obtain ⟨B, E, D, hB, hT⟩ := exists_rep hy htop hM T hT0
+  exact exists_chart_of_rep hk hres hy.1 (T5MAscent.transcendental hy) htop hB D T hT σ0 hσ0
+
 end Chart
+
+/-! ### Theorem 9.84.1, part 2 -/
+
+section Ascent
+
+variable {k F : Type u} [Field k] [Field F] [Algebra k F] {V : ValuationSubring F}
+
+/-- **M goes up along a value-transcendental adjunction** (Volume 9, Theorem 9.84.1, part 2, of the handbook, for one element). Let the residue field of `V` be `k`, and let `F = K(y)` with `y` value-transcendental over `K`. If M(`K`) holds, then M(`F`) holds. This form does not need the hypotheses of `ValueTranscendentalAscent` on `k`, on the rank of `V`, on the finite generation of `F` or on the valuation of `K`. -/
+theorem hasPropertyM_of_isValueTranscendental (hk : ∀ c : k, algebraMap k F c ∈ V)
+    (hres : ∀ y ∈ V, ∃ c : k, V.valuation (y - algebraMap k F c) < 1)
+    {K : IntermediateField k F} {y : F} (hy : IsValueTranscendental K V.valuation y)
+    (htop : IntermediateField.adjoin K {y} = ⊤)
+    (hM : HasPropertyM k (V.comap (algebraMap K F))) : HasPropertyM k V := by
+  classical
+  refine ⟨?_, fun A0 D0 hA0 S hS0 => ?_⟩
+  · obtain ⟨L, DL, hL, -⟩ := exists_chart hk hres hy htop hM ∅
+      (fun _ h => absurd h (Finset.notMem_empty _)) ∅
+      (fun _ h => absurd h (Finset.notMem_empty _))
+    exact ⟨L, DL, hL⟩
+  obtain ⟨-, hA0ess, -, hA0V, -, -⟩ := id hA0
+  have := hA0ess
+  obtain ⟨σA, hσA⟩ := exists_map_mem_locSubalgebra (V := V) A0 (AlgHom.id k F)
+    fun a ha => hA0.valuation_eq_one_of_isUnit ha
+  set σ0 : Finset F := σA.image (fun a : A0 => (a : F)) with hσ0
+  have hcf : ∀ g : F, ∃ c : k, g ∈ V → V.valuation (g - algebraMap k F c) < 1 := by
+    intro g
+    by_cases hg : g ∈ V
+    · obtain ⟨c, hc⟩ := hres g hg
+      exact ⟨c, fun _ => hc⟩
+    · exact ⟨0, fun h => absurd h hg⟩
+  choose cf hcf using hcf
+  set T : Finset F := ((σ0.image fun g => g - algebraMap k F (cf g)).filter (· ≠ 0)) ∪
+    D0.image (fun d : A0 => (d : F)) ∪ S ∪ (S ×ˢ S).image (fun p => p.1 / p.2) with hT
+  have hT0 : ∀ z ∈ T, z ≠ 0 := by
+    intro z hz
+    rcases Finset.mem_union.mp hz with hz | hz
+    · rcases Finset.mem_union.mp hz with hz | hz
+      · rcases Finset.mem_union.mp hz with hz | hz
+        · exact (Finset.mem_filter.mp hz).2
+        · obtain ⟨d, hd, rfl⟩ := Finset.mem_image.mp hz
+          intro h
+          exact ne_zero_of_isState hA0 hd (Subtype.ext h)
+      · exact hS0 z hz
+    · obtain ⟨⟨s, s'⟩, hss, rfl⟩ := Finset.mem_image.mp hz
+      obtain ⟨hs, hs'⟩ := Finset.mem_product.mp hss
+      exact div_ne_zero (hS0 s hs) (hS0 s' hs')
+  have hσ0' : ∀ g ∈ σ0, g ∈ V ∧ ∃ c : k, V.valuation (g - algebraMap k F c) < 1 ∧
+      (g - algebraMap k F c = 0 ∨ g - algebraMap k F c ∈ T) := by
+    intro g hg
+    have hgV : g ∈ V := by
+      obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hg
+      exact hA0V a
+    refine ⟨hgV, cf g, hcf g hgV, ?_⟩
+    by_cases h0 : g - algebraMap k F (cf g) = 0
+    · exact Or.inl h0
+    · exact Or.inr (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
+        (Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hg, h0⟩))))
+  obtain ⟨L, DL, hL, hσL, hTm, hTL⟩ := exists_chart hk hres hy htop hM T hT0 σ0 hσ0'
+  have hA0L : A0 ≤ L := by
+    intro a ha
+    have h1 := hσA L (fun a' ha' => hσL _ (Finset.mem_image_of_mem _ ha')) ⟨a, ha⟩
+    exact locSubalgebra_le_of_isState hL h1
+  have hquot : ∀ a ∈ S, ∀ b ∈ S, a / b ∈ T := fun a ha b hb =>
+    Finset.mem_union_right _ (Finset.mem_image.mpr ⟨(a, b), Finset.mem_product.mpr ⟨ha, hb⟩, rfl⟩)
+  refine ⟨L, DL, ⟨hL, hA0L, fun d hd => hTm _ ?_⟩, fun s hs => hTm s ?_, ?_⟩
+  · exact Finset.mem_union_left _ (Finset.mem_union_left _
+      (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hd)))
+  · exact Finset.mem_union_left _ (Finset.mem_union_right _ hs)
+  · intro s hs s' hs'
+    rcases le_or_gt (V.valuation (s' / s)) 1 with h | h
+    · exact Or.inl (hTL _ (hquot s' hs' s hs) h)
+    · refine Or.inr (hTL _ (hquot s hs s' hs') ?_)
+      rw [← inv_div, map_inv₀]
+      exact (inv_le_one₀ (zero_lt_one.trans h)).mpr h.le
+
+/-- **M goes up along a value-transcendental adjunction** (Volume 9, Theorem 9.84.1, part 2, of the handbook, for one element). The named statement `ValueTranscendentalAscent` holds. -/
+theorem valueTranscendentalAscent : ValueTranscendentalAscent.{u} := by
+  intro k F _ _ _ _ V hk _ hres _ K y _ hy htop hM
+  exact hasPropertyM_of_isValueTranscendental hk hres hy htop hM
+
+end Ascent
+
+/-! ### The padding and the kernel case -/
+
+section Padding
+
+variable {k F : Type u} [Field k] [IsAlgClosed k] [Field F] [Algebra k F] {V : ValuationSubring F}
+
+/-- **M of the core gives M of the padding** (Volume 9, Proposition 9.84.6, part 2, of the handbook). This is `Singularity.T5MAscent.hasPropertyM_of_padding` without the hypothesis `ValueTranscendentalAscent`. -/
+theorem hasPropertyM_of_padding' (hk : ∀ a : k, algebraMap k F a ∈ V) (hV : ringKrullDim V = 1)
+    (hres : ∀ y ∈ V, ∃ c : k, V.valuation (y - algebraMap k F c) < 1)
+    (hfg : (⊤ : IntermediateField k F).FG) {F₀ : IntermediateField k F} {y : F}
+    (hnt : ∃ a : F₀, a ≠ 0 ∧ V.valuation (algebraMap F₀ F a) < 1) (H : Set V.ValueGroup)
+    (hy0 : y ≠ 0)
+    (hH : ∀ a : F₀, a ≠ 0 → ∃ N : ℕ, 0 < N ∧ V.valuation (algebraMap F₀ F a) ^ N ∈ H)
+    (hyH : ∀ n : ℕ, 0 < n → V.valuation y ^ n ∉ H) (htop : IntermediateField.adjoin F₀ {y} = ⊤)
+    (hM : HasPropertyM k (V.comap (algebraMap F₀ F))) : HasPropertyM k V :=
+  hasPropertyM_of_padding valueTranscendentalAscent hk hV hres hfg hnt H hy0 hH hyH htop hM
+
+/-- **If M fails for the padding, then M fails for the core** (Volume 9, Proposition 9.84.6, part 2, of the handbook, the second form). This is `Singularity.T5MAscent.not_hasPropertyM_core` without the hypothesis `ValueTranscendentalAscent`. -/
+theorem not_hasPropertyM_core' (hk : ∀ a : k, algebraMap k F a ∈ V) (hV : ringKrullDim V = 1)
+    (hres : ∀ y ∈ V, ∃ c : k, V.valuation (y - algebraMap k F c) < 1)
+    (hfg : (⊤ : IntermediateField k F).FG) {F₀ : IntermediateField k F} {y : F}
+    (hnt : ∃ a : F₀, a ≠ 0 ∧ V.valuation (algebraMap F₀ F a) < 1) (H : Set V.ValueGroup)
+    (hy0 : y ≠ 0)
+    (hH : ∀ a : F₀, a ≠ 0 → ∃ N : ℕ, 0 < N ∧ V.valuation (algebraMap F₀ F a) ^ N ∈ H)
+    (hyH : ∀ n : ℕ, 0 < n → V.valuation y ^ n ∉ H) (htop : IntermediateField.adjoin F₀ {y} = ⊤)
+    (hnot : ¬ HasPropertyM k V) : ¬ HasPropertyM k (V.comap (algebraMap F₀ F)) :=
+  not_hasPropertyM_core valueTranscendentalAscent hk hV hres hfg hnt H hy0 hH hyH htop hnot
+
+/-- **The kernel case is a padding** (Volume 9, Corollary 9.84.7, part 4, of the handbook). This is `Singularity.T5MAscent.hasPropertyM_of_kernelCase` without the hypothesis `ValueTranscendentalAscent`. -/
+theorem hasPropertyM_of_kernelCase' (hk : ∀ a : k, algebraMap k F a ∈ V)
+    (hV : ringKrullDim V = 1)
+    (hres : ∀ y ∈ V, ∃ c : k, V.valuation (y - algebraMap k F c) < 1)
+    (hfg : (⊤ : IntermediateField k F).FG) {E : IntermediateField k F} {y : F}
+    (hnt : ∃ a : E, a ≠ 0 ∧ V.valuation (algebraMap E F a) < 1) (lam : V.ValueGroup → ℤ)
+    (hy0 : y ≠ 0) (hE : ∀ a : E, a ≠ 0 → lam (V.valuation (algebraMap E F a)) = 0)
+    (hlam : ∀ n : ℕ, lam (V.valuation y ^ n) = n) (htop : IntermediateField.adjoin E {y} = ⊤)
+    (hM : HasPropertyM k (V.comap (algebraMap E F))) : HasPropertyM k V :=
+  hasPropertyM_of_kernelCase valueTranscendentalAscent hk hV hres hfg hnt lam hy0 hE hlam htop hM
+
+end Padding
 
 end T5ValueAscent
 
