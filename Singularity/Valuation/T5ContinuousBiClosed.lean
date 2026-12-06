@@ -38,7 +38,7 @@ Each of these statements is a definition of a proposition, not an axiom.
 
 * The implication from (CT) to (CT`_h`) (Theorem 9.73.11, part 1) uses Lemma 9.73.5, part 5: for a henselian presentation `(a, b)`, the field `K₀(a, b)` has full `p`-degree. This needs the `p`-degree of the completion, which is not in Lean in this form.
 * The equivalence of (CT`_h`) with (N1') and (CT`_{bi}`) (Theorem 9.73.11, part 1) uses Corollary 9.73.7, which is not in Lean.
-* The claims under FIN in parts 5 and 6 are relative to [KT18, Lemma 2.4] and use Corollary 9.15.18, which is not in Lean. The last claims of part 7 are remarks on the routes to M.
+* The claims under FIN in parts 5 and 6 are relative to [KT18, Lemma 2.4] and use Corollary 9.15.18, which is not in Lean. Warning (Section 9.104 of the handbook): the field `F_π` with `δ = 2` refutes the forward direction of [KT18, Lemma 2.4](b) in characteristic `p`, Theorem 9.15.17, parts 3, 4 (first claim) and 5 (first claim), and the implication of Corollary 9.15.18, part 1, off (O). So these claims under FIN are open at `δ = 2`. The results of this file do not use them, and they stay sound. The last claims of part 7 are remarks on the routes to M.
 * The statements (CT), (CT`_h`) and (CT`_{bi}`) are not proved in this file. `Singularity.T5TauOnePDegree` proves them from `FullPDegreeTauOneEmpty`, which it also proves.
 
 ## References

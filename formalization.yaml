@@ -35741,11 +35741,11 @@ status:
     - name: Singularity.T5ContinuousBiClosed.classOTauOneFullEmpty_of_continuousTemkinHenselian
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 5 (without the claims under FIN). (CT_h) and (TERM)_{(O),τ=1} give that (O) has no field with τ = 1 and full p-degree.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 5 (without the claims under FIN). (CT_h) and (TERM)_{(O),τ=1} give that (O) has no field with τ = 1 and full p-degree. Warning (handbook Section 9.104): the field F_π with δ = 2 refutes the forward direction of [KT18, Lemma 2.4](b) in characteristic p and Theorem 9.15.17, parts 3 to 5 (first claims). So the claims under FIN are open at δ = 2. This theorem does not use them.'
     - name: Singularity.T5ContinuousBiClosed.continuousTemkinHenselian_iff
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 6 (without the claims under FIN). Under (TERM)_{(O),τ=1}, (CT_h) holds if and only if (O) has no field with τ = 1 and full p-degree.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 6 (without the claims under FIN). Under (TERM)_{(O),τ=1}, (CT_h) holds if and only if (O) has no field with τ = 1 and full p-degree. Warning (handbook Section 9.104): the field F_π with δ = 2 refutes the forward direction of [KT18, Lemma 2.4](b) in characteristic p and Theorem 9.15.17, parts 3 to 5 (first claims). So the claims under FIN are open at δ = 2. This theorem does not use them.'
     - name: Singularity.T5TauOnePDegree.pow_mem_of_adjoin_eq_top
       kind: theorem
       status: proved
@@ -36737,7 +36737,7 @@ status:
     - name: Singularity.T5KindOne.k2Empty_of_dichotomy
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Theorem 9.77.7, part 4 (Volume 9 of the handbook), in conditional form. Each pair of kind (K2) lies in (K2-cont) or in (K2-disc). Let a pair of (K2-cont) give a CT field, as part 2 says, and let a pair of (K2-disc) give a failure of FIN at k(x, s), as part 3 (b) says. Then (CT) and FIN₍K2₎ make (K2) empty. Parts 2 and 3 rest on Theorem 9.12.2, Lemma 9.11.11 and [KT18, Lemma 2.4], and they are the hypotheses hcont and hdisc.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.77 of the handbook, M forces the kind (K1). Theorem 9.77.7, part 4 (Volume 9 of the handbook), in conditional form. Each pair of kind (K2) lies in (K2-cont) or in (K2-disc). Let a pair of (K2-cont) give a CT field, as part 2 says, and let a pair of (K2-disc) give a failure of FIN at k(x, s), as part 3 (b) says. Then (CT) and FIN₍K2₎ make (K2) empty. Parts 2 and 3 rest on Theorem 9.12.2, Lemma 9.11.11 and [KT18, Lemma 2.4], and they are the hypotheses hcont and hdisc. Warning (handbook Section 9.104): the field F_π with δ = 2 refutes Theorem 9.15.17, part 5 (first claim), and the forward direction of [KT18, Lemma 2.4](b) in characteristic p. Part 3 (b), the hypothesis hdisc, is open at δ = 2. The conditional theorem stays sound.'
     - name: Singularity.T5KindOne.exists_valuation_sub_lt_of_isImmediateOver
       kind: theorem
       status: proved

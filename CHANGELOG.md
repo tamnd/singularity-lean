@@ -12,6 +12,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Fixed
 
+- Mark the uses of the statements that the field `F_π` with `δ = 2` refutes (handbook Section 9.104, Target T5, milestone S13, issue #678). The docstrings of `Singularity/Valuation/T5ContinuousBiClosed.lean` (the claims under FIN of Theorem 9.73.11, parts 5 and 6) and of `Singularity.T5KindOne.k2Empty_of_dichotomy` (the hypothesis `hdisc`, Theorem 9.77.7, part 3 (b)) now say that Theorem 9.15.17, parts 3 to 5, and the forward direction of [KT18, Lemma 2.4](b) in characteristic `p` are false, so these inputs are open at `δ = 2`. The notes of the three nodes in `formalization.yaml` say the same. No Lean statement or proof changes.
+
 - Fix `formalization.yaml` (G1.4, tracking issue #1232). Add the missing entries for `Singularity.General.G3`, `Singularity.General.G7GroundField.g7_iff_ground` and the declarations of `Singularity/General/G4LayerI/Kernels.lean` (with `G4_iff_kernelThreeEveryDim` and the G4-4 split), each with the key `target`. Fix three entries that did not follow the schema: `T3CaseDAtMostM.IsHRFamily` (status `statement` becomes `proved`), `T3HRSmall.CompletionIsAlgClosed` (kind `statement`, status `known`) and `T3ChartStepInput.stepInput` (kind `def` becomes `definition`).
 
 ## 0.10.33 - 2026-12-06
