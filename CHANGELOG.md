@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5GoodPairPDegree.lean` for Target T5 (milestone S13, issue #678), the referee report on the henselian good pairs. `hasFiniteDistance_of_derivation` proves that a bounded derivation that is zero on a set `S` and sends `t` to 1 gives a finite distance of `t` from `k(S)`. Under Theorem B of the report (`BoundedPartialDerivations`, a named open statement), `not_isDiscontinuous_fieldIn_of_isHenselianGoodPair` proves Theorem C: if (C) fails, a henselian good pair `(u, v)` gives a field `K₀(u, v)` with full `p`-degree. With Theorem 9.8.4 and `FullPDegreeTauOneEmpty` as hypotheses, `algebraicTypeTerminationClassOTauOne_iff_classOTauOneEmpty` proves that (TERM) on (O) at `τ = 1` is equivalent to `ClassOTauOneEmpty`. `terminationClassOTauOne_of_exchange` proves that the field `terminationClassOTauOne` of `T5OpenHypotheses` follows from the field `exchange`.
+
 ## 0.10.28 - 2026-12-06
 
 This release adds the module T0RationalDescent for Target T0. It proves that base change of a Noetherian local algebra with residue field K along a finite field extension keeps the ring local and keeps its Krull dimension, its embedding dimension and its regularity (Lemma 14.28.2 of the handbook). Kernels K3, G and P stay open.
