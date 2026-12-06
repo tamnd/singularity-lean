@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5CompletionKrullDim.lean` for Target T5 (milestone S13, issue #678), box G71. `Singularity.T5CompletionKrullDim.completionKrullDim` proves the named statement `T5CompletionFlatness.CompletionKrullDim`: a Noetherian local ring and its completion have the same dimension [Mat, Theorem 15.1], [Stacks, Tag 07NV]. The module first proves that the completion of a Noetherian local ring is Noetherian (`isNoetherianRing_adicCompletion`, [Mat, Theorem 8.12]), which Mathlib does not have: the completion is a quotient of a ring of power series, by (S4) for the map of completions (`adicMap_surjective`). Then the flat map $A \to \hat A$ has going down, and the dimension formula of Mathlib (`Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`) gives $\dim \hat A = \dim A$ because $m_A \hat A = m_{\hat A}$. `completionFlatness_of_completionNormal'` and `isolationCriterion_of_completionNormal'` give `CompletionFlatness` and Theorem 9.87.5 (the isolation criterion) from the single named statement `CompletionNormal`. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
 ## 0.10.40 - 2026-12-07
 
 This release adds modules for Target T7 and the general programme. For Target T7 it adds T7AbhyankarSubfield, the algebraic and arithmetic core of the Abhyankar subfields and the tie line (handbook Section 11.54), with the leading vector over K and the steps for b_1, b_2 and b_3. For the general programme it adds InseparableModel (G7-7).
