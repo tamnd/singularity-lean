@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5QFTaylorCoeff.lean` for Target T5 (milestone S13, issue #678), Construction 9.96.9, Step 5, and Lemma 9.100.5, Steps 3 and 4, of the handbook. It proves the claim `ν(θ) > 0` of Step 4 (`valuation_theta_lt_one`), the bound (3b) from (3a) (`valuation_sub_lt_of_eq_add_mul`), `QFStepThreeChoice` from the data of Lemma 9.100.3 (`qfStepThreeChoice_of_lift`) and the Taylor condition for a constant `Q` (`taylor_condition_of_natDegree_eq_zero`). `QFTaylorChoice` asks for one ring `R_V` for each small `d`, which is stronger than the handbook, where `d` comes before `R_V`. So the file adds the weaker named statement `QFTaylorChoiceOne` with one `d` and proves `QFChartCore` from it (`qfChartCore_of_qfChartChoicesOne`, `qfChartCore_of_qfChartChoicesOne_of_ringKrullDim`). For Step 5 it proves that the coefficients of `Ψ_π`, `χ_v` and `χ_{1/v}` have value at least `0` from the bounds of Lemma 9.96.6 (`coeff_psiPoly_mem`, `coeff_chiPoly_mem`, `coeff_chiInvPoly_mem`), proves rule (C) (`mem_of_dividesIn_one`) and gives `QFCoeffChoice` from the rationality of `Ξ` and its comparability in `R_V` (`qfCoeffChoice_of_comparable`). The axioms are propext, Classical.choice and Quot.sound.
+
 ## 0.10.40 - 2026-12-07
 
 This release adds modules for Target T7 and the general programme. For Target T7 it adds T7AbhyankarSubfield, the algebraic and arithmetic core of the Abhyankar subfields and the tie line (handbook Section 11.54), with the leading vector over K and the steps for b_1, b_2 and b_3. For the general programme it adds InseparableModel (G7-7).

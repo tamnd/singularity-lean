@@ -882,6 +882,7 @@ import Singularity.Valuation.T5ConstructionQF
 import Singularity.Valuation.T5QFChartCore
 import Singularity.Valuation.T5QFChartSplit
 import Singularity.Valuation.T5QFLevelState
+import Singularity.Valuation.T5QFTaylorCoeff
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5FullGoodRing
 import Singularity.Valuation.T5KindOneM

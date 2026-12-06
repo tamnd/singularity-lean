@@ -46936,3 +46936,79 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Proposition 11.54.8, part 2: if 3 is not zero, the cubic X^3 + x2^3 = theta Z^3 is smooth. Its genus is not in Lean. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.valuation_sub_lt_of_eq_add_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 3, of the handbook. If t = a + d Z with d nonzero and v(Z) < 1, then v(t - a) < v(d): the bound (3b) from (3a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.taylor_condition_of_natDegree_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 4, and Lemma 4.6.12 of the handbook. For a nonzero constant Q each point c is a Taylor point of Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.valuation_theta_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 4, of the handbook. The claim nu(theta) > 0 for theta = d Q(c)^2 / varpi_0, where varpi_0 is a Taylor term of J of largest value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.qfStepThreeChoice_of_lift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 3 and 4, and Lemma 9.100.3 of the handbook. QFStepThreeChoice from the data with nu(Z_1) > 0 in place of the bound (3b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.QFTaylorChoiceOne
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Steps 1 to 4, and Remark 9.100.6 of the handbook. QFTaylorChoice with one element d, chosen before the chart and the ring R_V, as in the handbook. It is open: it needs Lemmas 4.6.10, 4.6.12, 9.100.3 and 9.100.4 for the ring of IsQFState. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5QFTaylorCoeff.QFChartChoicesOne
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5 of the handbook. QFChartChoices with QFTaylorChoiceOne in place of QFTaylorChoice. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5QFTaylorCoeff.qfTaylorChoiceOne_of_qfTaylorChoice
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Step 3, of the handbook. QFTaylorChoice gives QFTaylorChoiceOne when the value group is archimedean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.qfChartChoicesOne_of_qfChartChoices
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5 of the handbook. QFChartChoices gives QFChartChoicesOne when the value group is archimedean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.qfChartCore_of_qfChartChoicesOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5 of the handbook. QFChartChoicesOne gives QFChartCore from HenselizationIn and the residue field k, without the archimedean property. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.qfChartCore_of_qfChartChoicesOne_of_ringKrullDim
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5 of the handbook. QFChartChoicesOne gives QFChartCore for a valuation ring of dimension 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.X_sub_C_mem_lifts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Step 5, of the handbook. X - r with r in the valuation ring has its coefficients in the valuation ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.coeff_mem_of_mem_lifts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Step 5, of the handbook. A polynomial that lifts to the valuation ring has its coefficients in it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.coeff_prod_X_sub_C_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Step 5, of the handbook. The coefficients of a product of factors X - r_i with r_i integral are integral. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.coeff_psiPoly_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Step 5, and Lemma 9.96.6, part 2, of the handbook. If nu(pi) >= nu(beta - beta'') for distinct roots, the coefficients of Psi_pi have value at least 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.coeff_chiPoly_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Step 5, and Lemma 9.96.6, part 3, of the handbook. If nu(Phi''(beta)) = nu(varpi) for each root, the coefficients of chi_v have value at least 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.coeff_chiInvPoly_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Step 5, and Lemma 9.96.6, part 3, of the handbook. If nu(Phi''(beta)) = nu(varpi) for each root, the coefficients of chi_(1/v) have value at least 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.mem_of_dividesIn_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Section 3.45 of the handbook, rule (C). In a dominated ring, an element of value at least 0 that is comparable with 1 for divisibility lies in the ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFTaylorCoeff.qfXi
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Step 5, of the handbook. The set Xi of the coefficients of Psi_pi, chi_v and chi_(1/v).'
+    - name: Singularity.T5QFTaylorCoeff.qfCoeffChoice_of_comparable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Steps 5 and 6, and Lemma 9.96.6 of the handbook. QFCoeffChoice from the bounds of Lemma 9.96.6, the rationality of Xi and the comparability of Xi with 1 in R_V. QFCoeffChoice is not true for each ring R_V: the set sigmaV of IsQFState does not hold Xi. The axioms are propext, Classical.choice and Quot.sound.'
