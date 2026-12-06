@@ -29117,6 +29117,290 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.44 of the handbook: the bound of Example 11.44.9 is the sum of (sqrt 2 - 1)^(j+1), which is 1 / sqrt 2.'
+    - name: Singularity.T7SplitFields.zInvP
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: the ring Z[1/p] as a subring of the reals.'
+    - name: Singularity.T7SplitFields.mem_zInvP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: x is in Z[1/p] if and only if x p^n is an integer for some n.'
+    - name: Singularity.T7SplitFields.div_mem_zInvP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: if x is in Z[1/p], then x / p is in Z[1/p].'
+    - name: Singularity.T7SplitFields.two_div_pow_mem_zInvP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.43.4, part 1 of the handbook: the number 2 / p^j is in Z[1/p] and is not negative.'
+    - name: Singularity.T7SplitFields.two_div_pow_div
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.43.4, part 1 of the handbook: a step of the second kind takes 2 / p^j to 2 / p^(j+1), and half of 2 / p^j is 1 / p^j.'
+    - name: Singularity.T7SplitFields.exists_val_eq_coe
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: a nonzero element has a real value.'
+    - name: Singularity.T7SplitFields.val_pow_coe
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: if v x = a, then v (x^n) = n a.'
+    - name: Singularity.T7SplitFields.ne_zero_of_val_eq_coe
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: an element with a real value is not zero.'
+    - name: Singularity.T7SplitFields.val_inv_coe
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: if v x = a, then v (x^-1) = -a.'
+    - name: Singularity.T7SplitFields.coe_lt_add_coe
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: if x > 0, then r < x + r in the reals with top.'
+    - name: Singularity.T7SplitFields.eq_coe_sub_of_add_coe_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: if x + a = b, then x = b - a in the reals with top.'
+    - name: Singularity.T7SplitFields.val_eq_zero_of_pos_sub_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6 of the handbook: if v (x - 1) > 0, then v x = 0.'
+    - name: Singularity.T7SplitFields.val_root_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.43.3 of the handbook: if w (theta^p) = beta, then w theta = beta / p.'
+    - name: Singularity.T7SplitFields.IsDist
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: the distance d_N(g) = dist(g, N^p) is d, as the supremum of v (g - h^p).'
+    - name: Singularity.T7SplitFields.distSet
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: the set D(N) of the distances of the elements that are not p-th powers.'
+    - name: Singularity.T7SplitFields.IsDist.unique
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: the distance is unique.'
+    - name: Singularity.T7SplitFields.IsDist.val_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: the distance of g is at least v g.'
+    - name: Singularity.T7SplitFields.apply_pow_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: a k-derivation is zero on p-th powers.'
+    - name: Singularity.T7SplitFields.apply_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: D (g^p x) = g^p D x.'
+    - name: Singularity.T7SplitFields.apply_algebraMap_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: D (c x) = c D x for c in k.'
+    - name: Singularity.T7SplitFields.ne_pow_of_apply_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: an element with D g not zero is not a p-th power.'
+    - name: Singularity.T7SplitFields.IsSplit
+      kind: structure
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.41.3, part 1 of the handbook: N is split by (z_1, z_2) with (r_1, r_2).'
+    - name: Singularity.T7SplitFields.IsSplit.swap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.43.1, part 1 of the handbook: the order of the p-basis of a split field does not matter.'
+    - name: Singularity.T7SplitFields.isSplit_comm
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.43.1, part 1 of the handbook: the order of the p-basis of a split field does not matter.'
+    - name: Singularity.T7SplitFields.IsSplit.ne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.41.3 of the handbook: the two elements of the p-basis are different.'
+    - name: Singularity.T7SplitFields.IsSplit.right_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.41.3 of the handbook: the second element of the p-basis is not zero.'
+    - name: Singularity.T7SplitFields.IsSplit.exists_lt_val_sub_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6 of the handbook: the choice of h with v (sigma - h^p) larger than a given bound.'
+    - name: Singularity.T7SplitFields.IsSplit.isDist_of_val_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6 of the handbook: if v (D_1 x) = 0 and r_1 is at most v (D_2 x) + r_2, then d_N(x) = r_1.'
+    - name: Singularity.T7SplitFields.IsSplit.isDist_left
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.41 of the handbook: d_N(z_1) = r_1.'
+    - name: Singularity.T7SplitFields.IsSplit.isDist_right
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.41 of the handbook: d_N(z_2) = r_2.'
+    - name: Singularity.T7SplitFields.IsSplit.val_le_add_left
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.41 of the handbook: v h is at most v (D_1 h) + r_1.'
+    - name: Singularity.T7SplitFields.IsSplit.val_le_add_right
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.41 of the handbook: v h is at most v (D_2 h) + r_2.'
+    - name: Singularity.T7SplitFields.IsSplit.exists_apply_left_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.41 of the handbook: the bound is sharp, so the norm of D_1 is -r_1.'
+    - name: Singularity.T7SplitFields.IsSplit.val_le_left
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.41 of the handbook: v z_1 is at most r_1.'
+    - name: Singularity.T7SplitFields.IsSplit.isDist_pow_mul_right
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.43 of the handbook: the distance of e^p z_2 is v (e^p) + r_2.'
+    - name: Singularity.T7SplitFields.coord_D_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41, condition (K3) of the handbook: the coordinate of dg at b_0 is D g for the dual derivation D.'
+    - name: Singularity.T7SplitFields.IsSplit.mem_pSubring_of_apply_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41, condition (K3) of the handbook: if D_1 g = D_2 g = 0, then g is in k N^p.'
+    - name: Singularity.T7SplitFields.IsSplit.exists_pow_of_apply_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41, condition (K3) of the handbook: over a perfect field k, if D_1 g = D_2 g = 0, then g is a p-th power.'
+    - name: Singularity.T7SplitFields.IsSplit.mulRight
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.43.7, part 2 of the handbook: N is split by (z_1, c^p z_2) with (r_1, r_2 + v (c^p)).'
+    - name: Singularity.T7SplitFields.IsWellSplit
+      kind: structure
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.41.3, part 2 of the handbook: N is well split, without the conditions on the Hahn field and on pi.'
+    - name: Singularity.T7SplitFields.IsCorrector
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.41.3, part 3 of the handbook: q is a corrector, without the condition on pi.'
+    - name: Singularity.T7SplitFields.IsWellSplit.swap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.43.1, part 1 of the handbook: the order of the p-basis of a well split field does not matter.'
+    - name: Singularity.T7SplitFields.isWellSplit_comm
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.43.1, part 1 of the handbook: the order of the p-basis of a well split field does not matter.'
+    - name: Singularity.T7SplitFields.IsWellSplit.val_le_right
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.43.7, part 1 of the handbook: v z_2 is at most r_2.'
+    - name: Singularity.T7SplitFields.IsWellSplit.exists_val_mul_sub_one_pos
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6, part 1 of the handbook: for A not zero there is g not zero such that g^p A has value 0 and residue 1.'
+    - name: Singularity.T7SplitFields.IsWellSplit.normalForm_left
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6, part 1 of the handbook: the normal form z_1 + b'''' with v b'''' > r_1, and d_N(s'') = r_1.'
+    - name: Singularity.T7SplitFields.IsWellSplit.normalForm_right
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6, part 2 of the handbook: the normal form z_2 + b'''' with v b'''' > r_2, and d_N(s'') = r_2.'
+    - name: Singularity.T7SplitFields.IsWellSplit.normalForm_tie
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6, part 3 of the handbook: the normal form z_1 + kappa q + b'''' with kappa not zero and v b'''' > r_1.'
+    - name: Singularity.T7SplitFields.IsWellSplit.normalForm_tie_swap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.43.1, part 3 of the handbook: the normal form with a tie for the order (z_2, z_1).'
+    - name: Singularity.T7SplitFields.IsWellSplit.distSet_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6 and Theorem 11.43.3, part 3 of the handbook: D(N) = Z[1/p] for a well split field with numbers in Z[1/p].'
+    - name: Singularity.T7SplitFields.IsSplit.isCorrector_inv_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.43.1, part 2 and Exercise 6 of Section 11.41 of the handbook: z_2^-1 is a corrector if and only if r_1 - r_2 = -2 v z_2.'
+    - name: Singularity.T7SplitFields.IsBalanced
+      kind: structure
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.43.2 of the handbook: N is balanced by (z_0, z_b) with (0, r).'
+    - name: Singularity.T7SplitFields.IsBalanced.isCorrector_inv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.43.2 of the handbook: z_b^-1 is a corrector of a balanced field.'
+    - name: Singularity.T7SplitFields.val_add_of_le_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.43 of the handbook: if v z = beta, beta is at most r and v b > r, then v (z + b) = beta.'
+    - name: Singularity.T7SplitFields.val_root_of_le_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.43 of the handbook: the p-th root of z_b + b'''' has value v z_b / p.'
+    - name: Singularity.T7SplitFields.IsBalanced.of_isWellSplit_first
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.43.3, part 1 of the handbook: if N'' is well split by (theta'', z_b) with (0, r), then N'' is balanced.'
+    - name: Singularity.T7SplitFields.IsBalanced.val_root_second
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.43.3, part 2 of the handbook: the new root has value (r / p) / 2, and r / p is in Z[1/p] and is not negative.'
+    - name: Singularity.T7SplitFields.IsBalanced.of_isWellSplit_second
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.43.3, part 2 of the handbook: if N'' is well split by (z_0, theta'') with (0, r / p), then N'' is balanced.'
+    - name: Singularity.T7SplitFields.IsBalanced.normalForm_first
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.43.3, part 1 of the handbook: the normal form z_0 + kappa z_b^-1 + b'''' with v b'''' > 0, and kappa = 0 if and only if there is no tie.'
+    - name: Singularity.T7SplitFields.IsBalanced.normalForm_second
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.43.3, part 2 of the handbook: the normal form z_b + b'''' with v b'''' > r and v s'' = r / 2.'
+    - name: Singularity.T7SplitFields.IsBalanced.distSet_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.43.3, part 3 of the handbook: D(N) = Z[1/p] for a balanced field.'
+    - name: Singularity.T7SplitFields.adjoin_pSubring_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6 of the handbook: k N^p(s'') = k N^p(s) for s'' = g^p s - h^p with g not zero.'
+    - name: Singularity.T7SplitFields.root_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6 of the handbook: g theta - h is a p-th root of g^p s - h^p.'
+    - name: Singularity.T7SplitFields.adjoin_root_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6 of the handbook: N(theta) = N(g theta - h) for g not zero.'
+    - name: Singularity.T7SplitFields.IsWellSplit.isBalanced_mulRight
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.43.7, part 2 of the handbook: a balancing factor y = c^p gives the balanced pair (z_0, y z_b) with (0, 2r - 2 v z_b).'
+    - name: Singularity.T7SplitFields.IsBalanced.isDist_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.43 of the handbook: the distance of e^p z_b is r + p v e.'
+    - name: Singularity.T7SplitFields.IsBalanced.isBalanced_pow_mul_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.43 of the handbook: (z_0, e^p z_b) is balanced with (0, r + p v e) if and only if v e = 0.'
+    - name: Singularity.T7SplitFields.IsBaseChain
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.43 of the handbook: a chain of base steps M to M(alpha) with alpha not in M and alpha^p in M.'
+    - name: Singularity.T7SplitFields.finrank_baseStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.43.4 of the handbook: a base step has degree p.'
+    - name: Singularity.T7SplitFields.IsBaseChain.exists_step
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.43.4 of the handbook: a field that is not all of E has one more base step.'
+    - name: Singularity.T7SplitFields.exists_isBaseChain
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.43.4, part 4 of the handbook: each finite purely inseparable extension is reached by a chain of base steps.'
     - name: Singularity.T8Nagata.div_mem_centerLocalRing
       kind: theorem
       status: proved
