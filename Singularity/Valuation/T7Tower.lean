@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T7ClassGeneral
+import Singularity.Valuation.T7Statements
 import Singularity.Valuation.T7MonomialJacobian
 import Singularity.Threefold.InseparableStep.PurelyInseparableStepStatement
 import Singularity.Threefold.InseparableStep.Equation
@@ -16,11 +17,7 @@ This file is part of the Lean work on Target T7 (milestone S14, issue #685). It 
 
 Let `k` be an algebraically closed field of characteristic `p`, and let `(F, ν)` be in the class `C(n, k)` (`Singularity.IsInT7Class k n V`). The theorem of Temkin is the hypothesis `Singularity.localUniformization_inseparable`, as in `Singularity.hasLocalUniformization_of_regularCenterInseparableStep`. The library does not prove it.
 
-Target T7 (`Singularity.LocalUniformizationPthRootStep p n`) asks that local uniformization of `ν` on `K` passes to `K(a ^ (1/p))`. The tower needs a step with a regular center: if `ν` has a regular center on an affine model of `K/k` that contains `s`, then the extension of `ν` has a regular center on an affine model of `K(a ^ (1/p))/k` that contains `s`. This is Target T7 with a regular center (Definition 11.1.3 of the textbook), the statement `Singularity.RegularCenterPthRootStep p n` of this file. The class `C(n, k)` is a hypothesis on the field below the step, as in Target T7.
-
-## Main definitions
-
-* `Singularity.RegularCenterPthRootStep p n`: Target T7 with a regular center (Definition 11.1.3 of the textbook). It is a `Prop`, not an axiom.
+Target T7 (`Singularity.LocalUniformizationPthRootStep p n`) asks that local uniformization of `ν` on `K` passes to `K(a ^ (1/p))`. The tower needs a step with a regular center: if `ν` has a regular center on an affine model of `K/k` that contains `s`, then the extension of `ν` has a regular center on an affine model of `K(a ^ (1/p))/k` that contains `s`. This is Target T7 with a regular center (Definition 11.1.3 of the textbook), the statement `Singularity.RegularCenterPthRootStep p n` of `Singularity/Valuation/T7Statements.lean`. The class `C(n, k)` is a hypothesis on the field below the step, as in Target T7.
 
 ## Main results
 
@@ -59,25 +56,6 @@ open IntermediateField Module
 universe u
 
 namespace Singularity
-
-section Statement
-
-/-- **Target T7 with a regular center** (Definition 11.1.3 of the textbook), for the transcendence degree `n`. Let `k` be an algebraically closed field with `CharP k p`, let `K` be a function field over `k` with `trdeg_k K = n`, and let `V` be a valuation of `K/k` of rank 1 with residue field `k`. Let `a ∈ K` not be a `p`-th power, let `L` be an extension of `K` and of `k` with `z ∈ L`, `z ^ p = a` and `L = K[z]`, and let `W` be a valuation subring of `L` over `V`. Let `s ⊆ K` be finite. If `V` has a regular center on an affine model of `K/k` that contains `s`, then `W` has a regular center on an affine model of `L/k` that contains the image of `s`.
-
-The hypotheses on `K`, `V`, `a`, `L`, `z` and `W` are the hypotheses of `Singularity.LocalUniformizationPthRootStep`. This is a definition of a proposition, not an axiom. It gives Target T7 (`Singularity.localUniformizationPthRootStep_of_regularCenterPthRootStep`). It is open for `n ≥ 4` and `p` prime. -/
-def RegularCenterPthRootStep (p n : ℕ) : Prop :=
-  ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
-    IsFunctionField k K → Algebra.trdeg k K = n →
-      ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],
-        ringKrullDim V = 1 → Function.Surjective (algebraMap k (IsLocalRing.ResidueField V)) →
-          ∀ a : K, (∀ b : K, b ^ p ≠ a) →
-            ∀ (L : Type u) [Field L] [Algebra K L] [Algebra k L] [IsScalarTower k K L] (z : L),
-              z ^ p = algebraMap K L a → Algebra.adjoin K {z} = ⊤ →
-                ∀ W : ValuationSubring L, W.comap (algebraMap K L) = V →
-                  ∀ s : Finset K, HasRegularCenter k V (s : Set K) →
-                    HasRegularCenter k W (algebraMap K L '' (s : Set K))
-
-end Statement
 
 section Exercise
 

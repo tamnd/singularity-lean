@@ -13,9 +13,10 @@ This file proves easy facts on the definitions of `Singularity.General.G6Defect.
 * `isIndependent_of_perfect`: over a field that is closed under `p`-th roots, each pseudo Cauchy sequence of degree `p` is independent. This is the core of G6.1(a) (note 33, Theorem B(4)). It is not the full statement `PerfIndepTop`, because that statement asks for the henselization of `E_∞`.
 * `distanceCut_mono`: a larger field gives a larger distance cut.
 * `levelCut_zero`: the level cut at level `0` is the distance cut.
+* `G6_of_G4`: G4 gives G6, because the field `F` of a step of degree `p` is a function field over the algebraically closed field `k` of transcendence degree `m`.
 * `levelCut_mono`: in characteristic `p` the level cuts increase with the level. On paper this is `σ_j ≤ σ_{j+1}` of note 33, Corollary 6.1.
 
-* Target: G6.1.
+* Target: G6, G6.1.
 * Handbook: Volume 10, Chapter 6.
 * Status: proved. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * Source: note 33, Sections 4 and 6.3; tracking issue #1237.
@@ -57,5 +58,12 @@ theorem levelCut_subset_succ {p : ℕ} [Fact p.Prime] [CharP Ω p] (E : Intermed
 theorem levelCut_mono {p : ℕ} [Fact p.Prime] [CharP Ω p] (E : IntermediateField k Ω) (t : Ω) :
     Monotone (levelCut W E t p) :=
   monotone_nat_of_le_succ (levelCut_subset_succ W E t)
+
+/-- **G4 gives G6.** The restriction of `W` to the field `F` of a step of degree `p` of a pair of `K3_m` is a valuation of the function field `F/k` of transcendence degree `m`, and `k` is algebraically closed. So G4 gives it local uniformization. -/
+theorem G6_of_G4 (h4 : G4.{u}) : G6.{u} := by
+  intro p m hp k Ω _ _ _ _ _ _ W F E t hstep
+  obtain ⟨⟨_, _, hF, r, s, hrs, -, -, hcell, -⟩, -⟩ := hstep
+  intro _ _
+  exact h4 p m hp k F hF (hcell.1.trans (by rw [hrs])) _
 
 end Singularity.General.G6Defect

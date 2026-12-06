@@ -1007,6 +1007,7 @@ import Singularity.Valuation.T0DependentMove
 import Singularity.Valuation.T0DimensionCount
 import Singularity.Valuation.T6Proof
 import Singularity.Valuation.T6DefectOneCell
+import Singularity.Valuation.T7Statements
 import Singularity.Valuation.T7Tower
 import Singularity.Valuation.T7Proof
 import Singularity.Valuation.T7OpenProblems
