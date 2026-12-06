@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.28 - 2026-12-06
+
+This release adds the module T0RationalDescent for Target T0. It proves that base change of a Noetherian local algebra with residue field K along a finite field extension keeps the ring local and keeps its Krull dimension, its embedding dimension and its regularity (Lemma 14.28.2 of the handbook). Kernels K3, G and P stay open.
+
 ### Added
 
 - Add `Singularity/Valuation/T0RationalDescent.lean` for Target T0 (milestone S17, issue #702), Volume 9, Section 14.28 of the handbook. For a field `K`, a finite field extension `L` and a `K`-algebra `S`, `Singularity.T0RationalDescent.ringKrullDim_tensorProduct` proves $\dim L \otimes_K S = \dim S$, and `module_free`, `module_finite` and `comap_map_eq` prove the claims of Lemma 14.28.2, parts 2 and 3, on the algebra over `S`. For a local ring `S` with the residue field `K`, `isLocalRing_tensorProduct` and `maximalIdeal_tensorProduct` prove that $L \otimes_K S$ is local with the maximal ideal $\mathfrak{m}(L \otimes_K S)$, `spanFinrank_maximalIdeal_tensorProduct` proves that the embedding dimensions agree, and `isRegularLocalRing_tensorProduct_iff` proves Lemma 14.28.2, part 4: for noetherian `S`, $L \otimes_K S$ is regular if and only if `S` is regular. `isLocalRing_of_isField` gives the local ring when $L \otimes_K \kappa$ is a field. `valuation_eq_one_of_isIntegral` proves the first step of the proof of Lemma 14.28.1, part 1. The rest of Lemma 14.28.1 and part 1 of Lemma 14.28.2 are not in Lean. This does not prove kernel G, kernel K3, kernel P or T0.
