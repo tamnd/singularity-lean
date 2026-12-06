@@ -6,6 +6,14 @@ import Singularity.Valuation.T7ToricStep
 import Mathlib.Algebra.MonoidAlgebra.Support
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Algebra.CharP.Lemmas
+import Mathlib.Topology.Order.OrderClosed
+import Mathlib.Algebra.Polynomial.HasseDeriv
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Data.Nat.Choose.Lucas
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # Bounded arcs and the toric process (Target T7)
@@ -803,6 +811,751 @@ theorem height_toricSeq_le (hn : ∀ i, 0 < w (n i)) (hc : ∀ i, c i ≠ 0) {F�
   exact height_le_of_suppIn (suppIn_of_piPart (suppIn_row_taylorPoly n c hd j)) _ _
 
 end Indep
+
+/-! ### Case A below the bound (Theorem 11.45.2) -/
+
+section CaseA
+
+variable {κ : Type*} {k : Type*} [Field k] {Γ : Type*} [AddCommGroup Γ] [LinearOrder Γ]
+  [IsOrderedAddMonoid Γ] (n : ℕ → κ → ℤ) (c : ℕ → k) {w : (κ → ℤ) →+ Γ}
+
+/-- The value `γ_j = w(M_{j+1})` is positive. -/
+theorem arcValue_pos (hn : ∀ i, 0 < w (n i)) (j : ℕ) : 0 < w (arcM n (j + 1)) := by
+  rw [arcM, map_sum]
+  exact sum_pos (fun i _ => hn i) (nonempty_range_iff.2 (Nat.succ_ne_zero j))
+
+/-- The values `γ_j = w(M_{j+1})` increase. -/
+theorem arcValue_mono (hn : ∀ i, 0 < w (n i)) {j j' : ℕ} (h : j ≤ j') :
+    w (arcM n (j + 1)) ≤ w (arcM n (j' + 1)) := by
+  induction h with
+  | refl => exact le_rfl
+  | step _ ih =>
+    refine ih.trans ?_
+    rw [arcM_succ n (_ + 1), map_add]
+    exact (lt_add_of_pos_right _ (hn _)).le
+
+omit [LinearOrder Γ] [IsOrderedAddMonoid Γ] in
+theorem le_nsmul_self {Γ : Type*} [AddCommGroup Γ] [LinearOrder Γ] [IsOrderedAddMonoid Γ]
+    {γ : Γ} (hγ : 0 ≤ γ) {l : ℕ} (hl : l ≠ 0) : γ ≤ l • γ := by
+  obtain ⟨l, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hl
+  rw [succ_nsmul]
+  exact le_add_of_nonneg_left (nsmul_nonneg hγ l)
+
+/-- **The rows of `Ψ_j`** (Volume 9, the remark after Lemma 11.45.1, of the handbook). If each exponent `(A, l)` of `F₀` has `w(A) ≥ 0`, then each term `x ^ B T ^ l` of `Ψ_j` has the value at least `l γ_j` for the weight `w_{1,j}`. -/
+theorem suppIn_rowValue_taylorPoly (hn : ∀ i, 0 < w (n i)) {F₀ : k[(κ → ℤ) × ℕ]}
+    (hF : ∀ a ∈ F₀.coeff.support, 0 ≤ w a.1) (j : ℕ) :
+    SuppIn (fun b => b.2 • w (arcM n (j + 1)) ≤ rowWeight w (w (n j)) b)
+      (taylorPoly n c F₀ j) := by
+  have hS : ∀ a b : (κ → ℤ) × ℕ, a.2 • w (arcM n (j + 1)) ≤ rowWeight w (w (n j)) a →
+      b.2 • w (arcM n (j + 1)) ≤ rowWeight w (w (n j)) b →
+      (a + b).2 • w (arcM n (j + 1)) ≤ rowWeight w (w (n j)) (a + b) := by
+    intro a b ha hb
+    rw [Prod.snd_add, add_nsmul, map_add]
+    exact add_le_add ha hb
+  have hY : SuppIn (fun b => b.2 • w (arcM n (j + 1)) ≤ rowWeight w (w (n j)) b)
+      (arcPart n c j + single (arcM n j, 1) (1 : k)) := by
+    refine (suppIn_sum _ _ fun i _ => suppIn_single ?_ _).add (suppIn_single ?_ _)
+    · simp only [rowWeight_apply, zero_nsmul, add_zero]
+      exact (arcValue_pos n hn i).le
+    · simp only [rowWeight_apply, one_nsmul, arcM_succ, map_add, le_refl]
+  rw [taylorPoly, substT_eq_sum]
+  refine suppIn_sum _ _ fun a ha => ?_
+  refine SuppIn.mul (suppIn_single ?_ _) (SuppIn.pow ?_ hS hY a.2) hS
+  · simp only [rowWeight_apply, zero_nsmul, add_zero]
+    exact hF a ha
+  · simp
+
+/-- **The Taylor polynomials stabilize** (Volume 9, the proof of Theorem 11.45.2, of the handbook). The terms `x ^ B` of the row `0` of `Ψ_j` with `w(B) < γ_j` are those of `Ψ_{j+1}`. So they are the terms of `f̂ = F₀(x, ψ)` with `w(B) < γ_j`. -/
+theorem coeff_taylorPoly_succ (hn : ∀ i, 0 < w (n i)) {F₀ : k[(κ → ℤ) × ℕ]}
+    (hF : ∀ a ∈ F₀.coeff.support, 0 ≤ w a.1) (j : ℕ) {B : κ → ℤ}
+    (hB : w B < w (arcM n (j + 1))) :
+    (taylorPoly n c F₀ (j + 1)).coeff (B, 0) = (taylorPoly n c F₀ j).coeff (B, 0) := by
+  have hinv := suppIn_rowValue_taylorPoly n c hn hF j
+  have hD : SuppIn (fun b => b.2 ≠ 0 ∨ w (arcM n (j + 1)) ≤ w b.1)
+      (substT (chainY (n j) (c j)) (taylorPoly n c F₀ j) - taylorPoly n c F₀ j) := by
+    rw [eq_sum_single (taylorPoly n c F₀ j), map_sum, ← sum_sub_distrib]
+    refine suppIn_sum _ _ fun a ha => ?_
+    by_cases h2 : a.2 = 0
+    · have : substT (chainY (n j) (c j)) (single a ((taylorPoly n c F₀ j).coeff a)) =
+          single a ((taylorPoly n c F₀ j).coeff a) := by
+        rw [substT_single, h2, pow_zero, mul_one]
+        congr 1
+        exact Prod.ext rfl h2.symm
+      rw [this, sub_self]
+      exact suppIn_zero _
+    refine SuppIn.sub ?_
+      (suppIn_single (S := fun b => b.2 ≠ 0 ∨ w (arcM n (j + 1)) ≤ w b.1) (Or.inl h2) _)
+    rw [substT_single]
+    refine (suppIn_single (S := fun b => b = (a.1, 0)) rfl _).mul
+      (suppIn_chainY_pow (n j) (c j) a.2) ?_
+    rintro b d rfl ⟨hd, -⟩
+    right
+    have h3 : a.2 • w (arcM n (j + 1)) ≤ rowWeight w (w (n j)) a := hinv a ha
+    rw [rowWeight_apply] at h3
+    rw [Prod.fst_add, hd, map_add, map_nsmul]
+    exact (le_nsmul_self (arcValue_pos n hn j).le h2).trans h3
+  have h := hD.coeff_eq_zero (a := (B, 0))
+    fun h => h.elim (fun h' => h' rfl) fun h' => absurd hB (not_lt.2 h')
+  rw [coeff_sub, Finsupp.sub_apply, sub_eq_zero] at h
+  rw [taylorPoly_succ]
+  exact h
+
+theorem coeff_taylorPoly_of_le (hn : ∀ i, 0 < w (n i)) {F₀ : k[(κ → ℤ) × ℕ]}
+    (hF : ∀ a ∈ F₀.coeff.support, 0 ≤ w a.1) {j j' : ℕ} (hj : j ≤ j') {B : κ → ℤ}
+    (hB : w B < w (arcM n (j + 1))) :
+    (taylorPoly n c F₀ j').coeff (B, 0) = (taylorPoly n c F₀ j).coeff (B, 0) := by
+  induction hj with
+  | refl => rfl
+  | step hle ih =>
+    rw [coeff_taylorPoly_succ n c hn hF _ (hB.trans_le (arcValue_mono n hn hle)), ih]
+
+/-- **Theorem 11.45.2, for `π(Ψ_j)`** (Volume 9 of the handbook). Let `w` be injective, let the exponents `(A, l)` of `F₀` have `w(A) ≥ 0`, and let `Ê ∉ p ℤ ^ m` with `w(Ê) < γ_j`. Assume that `x ^ Ê` is a term of the row `0` of `Ψ_j`, and that the row `0` of `Ψ_j` has no term `x ^ B` with `B ∉ p ℤ ^ m` and `w(B) < w(Ê)`. By `coeff_taylorPoly_of_le` these terms are those of `f̂ = F₀(x, ψ)`, so this says that `Ê` is the initial exponent of `π(f̂)` and `κ = w(Ê) < γ_j`. Then the leading line of `π(Ψ_j)` is the one point `(Ê, 0)`. -/
+theorem leadingLine_piPart_taylorPoly_eq (hn : ∀ i, 0 < w (n i)) {F₀ : k[(κ → ℤ) × ℕ]}
+    (hF : ∀ a ∈ F₀.coeff.support, 0 ≤ w a.1) (hw : Function.Injective w) {p : ℕ}
+    {E : κ → ℤ} (hE : ¬ ∀ i, (p : ℤ) ∣ E i) (j : ℕ) (hEj : w E < w (arcM n (j + 1)))
+    (hu : (taylorPoly n c F₀ j).coeff (E, 0) ≠ 0)
+    (hmin : ∀ B, w B < w E → (¬ ∀ i, (p : ℤ) ∣ B i) → (taylorPoly n c F₀ j).coeff (B, 0) = 0) :
+    leadingLine (rowWeight w (w (n j))) (piPart p (taylorPoly n c F₀ j)).coeff.support =
+      {(E, 0)} := by
+  classical
+  have hinv := suppIn_rowValue_taylorPoly n c hn hF j
+  have hcoef : ∀ b, b ∈ (piPart p (taylorPoly n c F₀ j)).coeff.support →
+      ¬ IsLat p b ∧ b ∈ (taylorPoly n c F₀ j).coeff.support := by
+    intro b hb
+    rw [Finsupp.mem_support_iff, coeff_piPart] at hb
+    by_cases hl : IsLat p b
+    · simp [hl] at hb
+    · simp only [hl, ↓reduceIte] at hb
+      exact ⟨hl, Finsupp.mem_support_iff.2 hb⟩
+  have hE0 : (E, 0) ∈ (piPart p (taylorPoly n c F₀ j)).coeff.support := by
+    have hl : ¬ IsLat p (E, 0) := fun h => hE h.1
+    rw [Finsupp.mem_support_iff, coeff_piPart]
+    simpa [hl] using hu
+  have hWE : rowWeight w (w (n j)) (E, 0) = w E := by simp [rowWeight_apply]
+  have key : ∀ b ∈ (piPart p (taylorPoly n c F₀ j)).coeff.support,
+      w E ≤ rowWeight w (w (n j)) b ∧ (rowWeight w (w (n j)) b ≤ w E → b = (E, 0)) := by
+    intro b hb
+    obtain ⟨hl, hb'⟩ := hcoef b hb
+    by_cases h2 : b.2 = 0
+    · have hb1 : rowWeight w (w (n j)) b = w b.1 := by simp [rowWeight_apply, h2]
+      have hnot : ¬ ∀ i, (p : ℤ) ∣ b.1 i := fun h => hl ⟨h, by rw [h2]; exact dvd_zero p⟩
+      have hge : w E ≤ w b.1 := by
+        by_contra hlt
+        have h0 := hmin b.1 (not_le.1 hlt) hnot
+        have hbeq : b = (b.1, 0) := Prod.ext rfl h2
+        rw [← hbeq] at h0
+        exact Finsupp.mem_support_iff.1 hb' h0
+      refine ⟨hb1 ▸ hge, fun hle => ?_⟩
+      rw [hb1] at hle
+      exact Prod.ext (hw (le_antisymm hle hge)) h2
+    · have hlt : w E < rowWeight w (w (n j)) b :=
+        hEj.trans_le ((le_nsmul_self (arcValue_pos n hn j).le h2).trans (hinv b hb'))
+      exact ⟨hlt.le, fun hle => absurd hlt (not_lt.2 hle)⟩
+  ext b
+  rw [mem_leadingLine, mem_singleton]
+  constructor
+  · rintro ⟨hb, h⟩
+    exact (key b hb).2 (hWE ▸ h _ hE0)
+  · rintro rfl
+    exact ⟨hE0, fun b hb => hWE ▸ (key b hb).1⟩
+
+/-- **Theorem 11.45.2** (Volume 9 of the handbook). Under the hypotheses of `leadingLine_piPart_taylorPoly_eq`, with `w(n_i) > 0` and `c_i ≠ 0`, the leading line of `F_j'` for the weight `w_{1,j}` is the one point `(Ê, 0)`, for each choice of the `N_i`. -/
+theorem leadingLine_piPart_toricSeq_eq (N : ℕ → ℕ) (hn : ∀ i, 0 < w (n i)) (hc : ∀ i, c i ≠ 0)
+    {F₀ : k[(κ → ℤ) × ℕ]} (hF : ∀ a ∈ F₀.coeff.support, 0 ≤ w a.1) (hw : Function.Injective w)
+    {p : ℕ} [Fact p.Prime] [CharP k p] {E : κ → ℤ} (hE : ¬ ∀ i, (p : ℤ) ∣ E i) (j : ℕ)
+    (hEj : w E < w (arcM n (j + 1))) (hu : (taylorPoly n c F₀ j).coeff (E, 0) ≠ 0)
+    (hmin : ∀ B, w B < w E → (¬ ∀ i, (p : ℤ) ∣ B i) → (taylorPoly n c F₀ j).coeff (B, 0) = 0) :
+    leadingLine (rowWeight w (w (n j))) (piPart p (toricSeq n c N p F₀ j)).coeff.support =
+      {(E, 0)} := by
+  rw [leadingLine_piPart_toricSeq n c N hn hc]
+  exact leadingLine_piPart_taylorPoly_eq n c hn hF hw hE j hEj hu hmin
+
+/-- **Theorem 11.45.2, the nondegeneracy** (Volume 9 of the handbook). Under the hypotheses of `leadingLine_piPart_toricSeq_eq`, the pair `j` is nondegenerate in the chart `chainBasis (n_j)`, for each residue `c'`. So the pair `j` stops. -/
+theorem not_isDegenerate_toricSeq [Fintype κ] (N : ℕ → ℕ) (hn : ∀ i, 0 < w (n i))
+    (hc : ∀ i, c i ≠ 0) {F₀ : k[(κ → ℤ) × ℕ]} (hF : ∀ a ∈ F₀.coeff.support, 0 ≤ w a.1)
+    (hw : Function.Injective w) {p : ℕ} [Fact p.Prime] [CharP k p] {E : κ → ℤ}
+    (hE : ¬ ∀ i, (p : ℤ) ∣ E i) (j : ℕ) (hEj : w E < w (arcM n (j + 1)))
+    (hu : (taylorPoly n c F₀ j).coeff (E, 0) ≠ 0)
+    (hmin : ∀ B, w B < w E → (¬ ∀ i, (p : ℤ) ∣ B i) → (taylorPoly n c F₀ j).coeff (B, 0) = 0)
+    (c' : k) :
+    ¬ IsDegenerate (chainBasis (n j)) p (optWeight w (w (n j)))
+      (lineData (piPart p (toricSeq n c N p F₀ j)))
+      (lineCoeff (piPart p (toricSeq n c N p F₀ j))) (toVec (E, 0)) c' := by
+  rw [isDegenerate_toricSeq_iff n c N _ hn hc]
+  intro h
+  have hL : leadingLine (optWeight w (w (n j))) (lineData (piPart p (taylorPoly n c F₀ j))) =
+      {toVec (E, 0)} := by
+    rw [leadingLine_lineData, leadingLine_piPart_taylorPoly_eq n c hn hF hw hE j hEj hu hmin,
+      map_singleton]
+    rfl
+  have hkind : ¬ ∀ i, (p : ℤ) ∣ chartB (chainBasis (n j)) (toVec (E, 0)) i := by
+    intro hd
+    refine hE fun i => ?_
+    have := hd i
+    rw [chartB, chainBasis_repr_some] at this
+    simpa [toVec] using this
+  have h1 := h.1 hkind
+  rw [linePoly, hL, sum_singleton, sub_self, Int.toNat_zero, pow_zero, mul_one,
+    Polynomial.eval_C, lineCoeff_toVec, coeff_piPart] at h1
+  have hl : ¬ IsLat p (E, 0) := fun h => hE h.1
+  simp only [hl, ↓reduceIte] at h1
+  exact hu h1
+
+/-- The index `j₀` of Theorem 11.45.2 exists: if `γ_j → Λ` and `κ < Λ`, then `κ < γ_j` for some `j`. -/
+theorem exists_lt_of_tendsto {R : Type*} [TopologicalSpace R] [LinearOrder R]
+    [OrderClosedTopology R] {γ : ℕ → R} {Λ κ' : R} (hγ : Filter.Tendsto γ Filter.atTop (nhds Λ))
+    (hκ : κ' < Λ) : ∃ j, κ' < γ j :=
+  (hγ.eventually (lt_mem_nhds hκ)).exists
+
+end CaseA
+
+/-! ### Constant height (Lemma 11.45.3) -/
+
+section ConstantHeight
+
+open Polynomial
+
+variable {k : Type*} [Field k]
+
+/-- **The polynomial of Lemma 11.45.3, part 1** (Volume 9 of the handbook). If `deg q ≤ h ≤ ord_c q` and `q ≠ 0`, then `deg q = h` and `q = u (ζ - c) ^ h`. -/
+theorem eq_C_mul_pow_of_le_rootMultiplicity {q : k[X]} (hq : q ≠ 0) {c : k} {h : ℕ}
+    (hdeg : q.natDegree ≤ h) (hμ : h ≤ q.rootMultiplicity c) :
+    q.natDegree = h ∧ q = C q.leadingCoeff * (X - C c) ^ h := by
+  have he : q.natDegree = h :=
+    le_antisymm hdeg (hμ.trans (T7NewtonHeight.rootMultiplicity_le_natDegree' c q))
+  obtain ⟨r, hr⟩ := (pow_dvd_pow (X - C c) hμ).trans (pow_rootMultiplicity_dvd q c)
+  have hr0 : r ≠ 0 := by
+    rintro rfl
+    rw [mul_zero] at hr
+    exact hq hr
+  have hdr : q.natDegree = h + r.natDegree := by
+    rw [hr, natDegree_mul (pow_ne_zero _ (X_sub_C_ne_zero c)) hr0, natDegree_pow,
+      natDegree_X_sub_C, mul_one]
+  obtain ⟨r0, rfl⟩ : ∃ r0, r = C r0 := ⟨r.coeff 0, eq_C_of_natDegree_eq_zero (by omega)⟩
+  refine ⟨he, ?_⟩
+  rw [hr, Polynomial.leadingCoeff_mul, leadingCoeff_pow, leadingCoeff_X_sub_C, one_pow, one_mul,
+    leadingCoeff_C, mul_comm]
+
+variable {κ : Type*} [Fintype κ] {Γ : Type*} [AddCommGroup Γ] [LinearOrder Γ]
+  [IsOrderedAddMonoid Γ] {n : κ → ℤ} {w : (Option κ → ℤ) →+ Γ} {F : Finset (Option κ → ℤ)}
+  {u : (Option κ → ℤ) → k} {α₀ : Option κ → ℤ}
+
+omit [IsOrderedAddMonoid Γ] in
+theorem chartC_chainBasis (α : Option κ → ℤ) : chartC (chainBasis n) α = α none :=
+  chainBasis_repr_none n α
+
+omit [IsOrderedAddMonoid Γ] in
+theorem chartB_chainBasis (α : Option κ → ℤ) (i : κ) :
+    chartB (chainBasis n) α i = α (some i) + α none * n i :=
+  chainBasis_repr_some n α i
+
+omit [IsOrderedAddMonoid Γ] in
+/-- The degree of `q` is at most `h - l₀`, where `l₀ = α₀_t` is the lowest point and `h` is the height of the line. -/
+theorem natDegree_linePoly_le (h0 : 0 ≤ α₀ none) :
+    (linePoly (chainBasis n) w F u α₀).natDegree ≤
+      height none (leadingLine w F) - (α₀ none).toNat := by
+  refine natDegree_sum_le_of_forall_le _ _ fun α hα => (natDegree_C_mul_X_pow_le _ _).trans ?_
+  have hh : (α none).toNat ≤ height none (leadingLine w F) :=
+    le_sup (f := fun α : Option κ → ℤ => (α none).toNat) hα
+  rw [chartC_chainBasis, chartC_chainBasis]
+  omega
+
+/-- **Lemma 11.45.3, part 1** (Volume 9 of the handbook). Let the leading line of `F` in the chart `chainBasis n` be of the first kind and degenerate for `c ≠ 0`, with lowest point `α₀`, and let the exponents of `F` have `α_t ≥ 0`. Let `(e, h)` be a point of the leading line of `f₁'` with `h` the height of the line of `F`, that is, `h_{j+1} = h_j = h`. Then `l₀ = α₀_t = 0`, `deg q = h` and `q = u (ζ - c) ^ h` with `u ≠ 0`. -/
+theorem eq_pow_of_isLeadingStepPoint {p N : ℕ} {c : k} (hc : c ≠ 0) {τ : Γ} (hτ : 0 < τ)
+    (h₀ : α₀ ∈ leadingLine w F) (hlow : ∀ α ∈ leadingLine w F, α₀ none ≤ α none)
+    (hr : w (chainBasis n none) = 0) (hx : ∀ α : Option κ → ℤ, α none = 0 → w α = 0 → α = 0)
+    (hu : u α₀ ≠ 0) (hF0 : ∀ α ∈ F, 0 ≤ α none) (hN : 0 ≤ (p : ℤ) * N + α₀ none)
+    (hk : ¬ ∀ i, (p : ℤ) ∣ chartB (chainBasis n) α₀ i) {e : κ → ℤ}
+    (hlead : IsLeadingStepPoint (chainBasis n) w F u p N c τ e (height none (leadingLine w F))) :
+    α₀ none = 0 ∧
+      (linePoly (chainBasis n) w F u α₀).natDegree = height none (leadingLine w F) ∧
+      (linePoly (chainBasis n) w F u α₀).rootMultiplicity c = height none (leadingLine w F) ∧
+      linePoly (chainBasis n) w F u α₀ =
+        C (linePoly (chainBasis n) w F u α₀).leadingCoeff *
+          (X - C c) ^ height none (leadingLine w F) := by
+  have hlow' : ∀ α ∈ leadingLine w F, chartC (chainBasis n) α₀ ≤ chartC (chainBasis n) α := by
+    intro α hα
+    rw [chartC_chainBasis, chartC_chainBasis]
+    exact hlow α hα
+  have hN' : 0 ≤ (p : ℤ) * N + chartC (chainBasis n) α₀ := by
+    rw [chartC_chainBasis]
+    exact hN
+  obtain ⟨hμK, hμ⟩ := exists_isStepPoint_of_not_dvd hc h₀ hlow' hr hx hu hN' hk
+  have hj := le_of_isLeadingStepPoint hτ h₀ hr hμ hlead
+  have h0 := hF0 α₀ (mem_leadingLine.1 h₀).1
+  have hK := natDegree_linePoly_le (n := n) (w := w) (F := F) (u := u) h0
+  have hq := linePoly_ne_zero (o := none) h₀ hlow' hr hx hu
+  have hh0 : (α₀ none).toNat ≤ height none (leadingLine w F) :=
+    le_sup (f := fun α : Option κ → ℤ => (α none).toNat) h₀
+  have hl0 : α₀ none = 0 := by omega
+  have hK' : (linePoly (chainBasis n) w F u α₀).natDegree ≤ height none (leadingLine w F) := by
+    omega
+  obtain ⟨hd, he⟩ := eq_C_mul_pow_of_le_rootMultiplicity hq hK' hj
+  exact ⟨hl0, hd, by omega, he⟩
+
+/-- **Lemma 11.45.3, part 2** (Volume 9 of the handbook). If `(e₀, μ)` with `e₀ = b(α₀)` is a point of `f₁'` and `(e, μ)` is a point of the leading line of `f₁'`, then `e = e₀`, and its value is `w(α₀) + μ τ`. With `μ = h`, the lowest point of the new line is `(E_j, h)`, so `E_{j+1} = E_j + h n_{j+1}` (`chartB_toVec`) and `g_{j+1} = g_j + h w(n_{j+1})`. -/
+theorem eq_chartB_of_isLeadingStepPoint {ι : Type*} {bs : Module.Basis (Option κ) ℤ (ι → ℤ)}
+    {w : (ι → ℤ) →+ Γ} {F : Finset (ι → ℤ)} {u : (ι → ℤ) → k} {α₀ : ι → ℤ} {o : ι}
+    {p N : ℕ} {c : k} {τ : Γ} (h₀ : α₀ ∈ leadingLine w F) (hr : w (bs none) = 0)
+    (hx : ∀ α : ι → ℤ, α o = 0 → w α = 0 → α = 0) {μ : ℕ}
+    (hμ : IsStepPoint bs F u p N c (chartB bs α₀) μ) {e : κ → ℤ}
+    (h : IsLeadingStepPoint bs w F u p N c τ e μ) :
+    e = chartB bs α₀ ∧ stepWeight bs w τ e μ = w α₀ + μ • τ := by
+  have hle := h.2 _ _ hμ
+  obtain ⟨α, hα, rfl⟩ := exists_of_isStepPoint h.1
+  rw [stepWeight, stepWeight, ← map_eq_map_sum_chartB bs w hr,
+    ← map_eq_map_sum_chartB bs w hr] at hle
+  have hwα : w α ≤ w α₀ := le_of_add_le_add_right hle
+  have hmin := (mem_leadingLine.1 h₀).2 α hα
+  have hαL : α ∈ leadingLine w F :=
+    mem_leadingLine.2 ⟨hα, fun b hb => hwα.trans ((mem_leadingLine.1 h₀).2 b hb)⟩
+  have hb := (mem_leadingLine_iff bs hr hx h₀ hα).1 hαL
+  refine ⟨hb, ?_⟩
+  rw [stepWeight, ← map_eq_map_sum_chartB bs w hr, le_antisymm hwα hmin]
+
+omit [IsOrderedAddMonoid Γ] in
+/-- The new exponent: in the chart `chainBasis n'` the point `x ^ e t ^ h` has `b = e + h n'`. So `E_{j+1} = E_j + h n_{j+1}`. -/
+theorem chartB_toVec (n' : κ → ℤ) (e : κ → ℤ) (h : ℕ) :
+    chartB (chainBasis n') (toVec (e, h)) = e + h • n' := by
+  funext i
+  rw [chartB_chainBasis, Pi.add_apply, Pi.smul_apply, nsmul_eq_mul]
+  rfl
+
+omit [IsOrderedAddMonoid Γ] in
+/-- **Lemma 11.45.3, the last claim, first part** (Volume 9 of the handbook). Let the exponents of `F` lie outside `p ℤ ^ (m + 1)`, and let the leading line be of the second kind. Then no point `α` of the line has `p ∣ α_t`. -/
+theorem not_dvd_of_second_kind {p : ℕ} (hr : w (chainBasis n none) = 0)
+    (hx : ∀ α : Option κ → ℤ, α none = 0 → w α = 0 → α = 0)
+    (hFp : ∀ α ∈ F, ¬ ∀ o, (p : ℤ) ∣ α o) (h₀ : α₀ ∈ leadingLine w F)
+    (hk : ∀ i, (p : ℤ) ∣ chartB (chainBasis n) α₀ i) {α : Option κ → ℤ}
+    (hα : α ∈ leadingLine w F) : ¬ (p : ℤ) ∣ α none := by
+  intro hd
+  have hαF := (mem_leadingLine.1 hα).1
+  have hb := (mem_leadingLine_iff (chainBasis n) hr hx h₀ hαF).1 hα
+  refine hFp α hαF fun o => ?_
+  cases o with
+  | none => exact hd
+  | some i =>
+    have h1 := hk i
+    rw [← hb, chartB_chainBasis] at h1
+    have h2 : (p : ℤ) ∣ α none * n i := dvd_mul_of_dvd_left hd _
+    have h3 := dvd_sub h1 h2
+    rwa [add_sub_cancel_right] at h3
+
+omit [IsOrderedAddMonoid Γ] in
+/-- **Lemma 11.45.3, the last claim** (Volume 9 of the handbook). A leading line of the second kind and of height `1` is the one point `α₀`, and it is nondegenerate for each `c`. So the pair stops. -/
+theorem second_kind_height_one {p : ℕ} [Fact p.Prime] (hr : w (chainBasis n none) = 0)
+    (hx : ∀ α : Option κ → ℤ, α none = 0 → w α = 0 → α = 0)
+    (hFp : ∀ α ∈ F, ¬ ∀ o, (p : ℤ) ∣ α o) (hF0 : ∀ α ∈ F, 0 ≤ α none)
+    (h₀ : α₀ ∈ leadingLine w F) (hk : ∀ i, (p : ℤ) ∣ chartB (chainBasis n) α₀ i)
+    (hh : height none (leadingLine w F) = 1) (hu : u α₀ ≠ 0) (c : k) :
+    leadingLine w F = {α₀} ∧ ¬ IsDegenerate (chainBasis n) p w F u α₀ c := by
+  have hone : ∀ α ∈ leadingLine w F, α none = 1 := by
+    intro α hα
+    have h1 : (α none).toNat ≤ 1 :=
+      hh ▸ le_sup (f := fun α : Option κ → ℤ => (α none).toNat) hα
+    have h2 := hF0 α (mem_leadingLine.1 hα).1
+    have h3 := not_dvd_of_second_kind hr hx hFp h₀ hk hα
+    have h4 : α none ≠ 0 := fun h => h3 (h ▸ dvd_zero _)
+    omega
+  have hL : leadingLine w F = {α₀} := by
+    ext α
+    rw [mem_singleton]
+    refine ⟨fun hα => ?_, fun h => h ▸ h₀⟩
+    have hb := (mem_leadingLine_iff (chainBasis n) hr hx h₀ (mem_leadingLine.1 hα).1).1 hα
+    funext o
+    cases o with
+    | none => rw [hone α hα, hone α₀ h₀]
+    | some i =>
+      have h1 := congrFun hb i
+      rw [chartB_chainBasis, chartB_chainBasis, hone α hα, hone α₀ h₀] at h1
+      omega
+  refine ⟨hL, fun h => hu ?_⟩
+  have h2 := h.2 hk
+  rw [linePoly, hL, sum_singleton, sub_self, Int.toNat_zero, pow_zero, mul_one, derivative_C,
+    eval_C, eval_zero, mul_zero, add_zero, chartC_chainBasis, hone α₀ h₀, Int.cast_one,
+    one_mul] at h2
+  exact h2
+
+end ConstantHeight
+
+/-! ### Hasse derivatives and the theorem of Lucas -/
+
+section Hasse
+
+open Polynomial
+
+variable {R : Type*} [CommRing R]
+
+/-- **Exercise 11.45.3, the first claim** (Volume 9 of the handbook). `(g^{[1]})^{[l]} = (l + 1) g^{[l+1]}`, that is, `(g^{[1]})^{[l-1]} = l g^{[l]}`. -/
+theorem hasseDeriv_derivative (l : ℕ) (g : R[X]) :
+    hasseDeriv l (derivative g) = (l + 1) • hasseDeriv (l + 1) g := by
+  have h := congrArg (fun φ => φ g) (hasseDeriv_comp (R := R) l 1)
+  simp only [LinearMap.coe_comp, Function.comp_apply, hasseDeriv_one', LinearMap.smul_apply] at h
+  rw [h, Nat.choose_succ_self_right]
+
+/-- If `p ∤ l`, then `l` is a unit in a ring of characteristic `p`. -/
+theorem isUnit_natCast_of_not_dvd {p : ℕ} [Fact p.Prime] [CharP R p] {l : ℕ} (hl : ¬ p ∣ l) :
+    IsUnit (l : R) := by
+  have h : (l : ZMod p) ≠ 0 := fun h => hl ((CharP.cast_eq_zero_iff (ZMod p) p l).1 h)
+  have := (IsUnit.mk0 _ h).map (ZMod.castHom (dvd_refl p) R)
+  rwa [map_natCast] at this
+
+/-- **Exercise 11.45.3, the second claim** (Volume 9 of the handbook). If `∂g/∂t = 0`, then `g^{[l]} = 0` for each `l` with `p ∤ l`. So the rows `l` with `p ∤ l` of `F₀` are empty in Step 1 of the proof of Theorem 11.45.7. -/
+theorem hasseDeriv_eq_zero_of_derivative_eq_zero {p : ℕ} [Fact p.Prime] [CharP R p] {g : R[X]}
+    (hg : derivative g = 0) {l : ℕ} (hl : ¬ p ∣ l) : hasseDeriv l g = 0 := by
+  rcases l with _ | l
+  · exact absurd (dvd_zero p) hl
+  · have h := hasseDeriv_derivative l g
+    rw [hg, map_zero] at h
+    have hu := isUnit_natCast_of_not_dvd (R := R) hl
+    ext n
+    have h2 := congrArg (fun P => P.coeff n) h
+    simp only [Polynomial.coeff_zero, Polynomial.coeff_smul] at h2
+    rw [nsmul_eq_mul] at h2
+    rw [Polynomial.coeff_zero]
+    exact hu.mul_right_eq_zero.1 h2.symm
+
+/-- **The algebra of Lemma 11.45.6, part 3** (Volume 9 of the handbook). If `p ∤ l` and `g^{[l]} ≠ 0`, then `(g^{[1]})^{[l-1]} ≠ 0`, so `g^{[1]} ≠ 0`. -/
+theorem hasseDeriv_derivative_ne_zero {p : ℕ} [Fact p.Prime] [CharP R p] {g : R[X]} {l : ℕ}
+    (hl : ¬ p ∣ l) (hg : hasseDeriv l g ≠ 0) :
+    hasseDeriv (l - 1) (derivative g) ≠ 0 ∧ derivative g ≠ 0 := by
+  rcases l with _ | l
+  · exact absurd (dvd_zero p) hl
+  · have hu := isUnit_natCast_of_not_dvd (R := R) hl
+    have h1 : hasseDeriv l (derivative g) ≠ 0 := by
+      rw [hasseDeriv_derivative]
+      intro h0
+      apply hg
+      ext n
+      have h2 := congrArg (fun P => P.coeff n) h0
+      simp only [Polynomial.coeff_zero, Polynomial.coeff_smul] at h2
+      rw [nsmul_eq_mul] at h2
+      rw [Polynomial.coeff_zero]
+      exact hu.mul_right_eq_zero.1 h2
+    refine ⟨h1, fun h0 => h1 ?_⟩
+    rw [h0, map_zero]
+
+/-- **The binomial coefficients of Theorem 11.45.7** (Volume 9 of the handbook). If `p ∣ h` and `p ∤ l`, then `p ∣ C(h, l)`. So in characteristic `p` the coefficient of `ζ ^ l` in `(ζ - c) ^ h` is `0`. -/
+theorem prime_dvd_choose_of_dvd {p h l : ℕ} (hp : p.Prime) (hh : p ∣ h) (hl : ¬ p ∣ l) :
+    p ∣ h.choose l := by
+  rcases l with _ | l
+  · exact absurd (dvd_zero p) hl
+  rcases h with _ | h
+  · simp
+  have e := Nat.add_one_mul_choose_eq h l
+  have : p ∣ (h + 1).choose (l + 1) * (l + 1) := e ▸ dvd_mul_of_dvd_left hh _
+  exact (hp.dvd_mul.1 this).resolve_right hl
+
+/-- **Exercise 11.45.3, the last claim** (Volume 9 of the handbook). If `p ^ e` is the exact power of `p` that divides `l`, then `p ∤ C(l, p ^ e)`. The proof uses the theorem of Lucas. -/
+theorem not_dvd_choose_pow {p : ℕ} [hp : Fact p.Prime] {e l : ℕ} (he : p ^ e ∣ l)
+    (he' : ¬ p ^ (e + 1) ∣ l) : ¬ p ∣ l.choose (p ^ e) := by
+  induction e generalizing l with
+  | zero => simpa using he'
+  | succ e ih =>
+    obtain ⟨l', rfl⟩ : p ∣ l := (dvd_pow_self p (Nat.succ_ne_zero e)).trans he
+    have h1 : p ^ e ∣ l' := by
+      rw [pow_succ'] at he
+      exact Nat.dvd_of_mul_dvd_mul_left hp.out.pos he
+    have h2 : ¬ p ^ (e + 1) ∣ l' := fun h => he' (by rw [pow_succ' p (e + 1)]; exact mul_dvd_mul_left p h)
+    have hL := Choose.choose_modEq_choose_mod_mul_choose_div_nat (n := p * l') (k := p ^ (e + 1))
+      (p := p)
+    rw [pow_succ', Nat.mul_mod_right, Nat.mul_mod_right, Nat.choose_self, one_mul,
+      Nat.mul_div_cancel_left _ hp.out.pos, Nat.mul_div_cancel_left _ hp.out.pos] at hL
+    intro hd
+    exact ih h1 h2 (Nat.modEq_zero_iff_dvd.1 (hL.symm.trans (Nat.modEq_zero_iff_dvd.2 (by
+      rwa [pow_succ'] at hd))))
+
+/-- **Theorem 11.45.7, part 2, the last claim** (Volume 9 of the handbook). In characteristic `p`, `(ζ - c) ^ (p m) = (ζ ^ p - c ^ p) ^ m`. -/
+theorem X_sub_C_pow_mul {k : Type*} [CommRing k] {p : ℕ} [Fact p.Prime] [CharP k p] (c : k)
+    (m : ℕ) : (X - C c) ^ (p * m) = (X ^ p - C (c ^ p)) ^ m := by
+  rw [pow_mul, sub_pow_char, ← C_pow]
+
+end Hasse
+
+section Rigid
+
+open Polynomial
+
+variable {k : Type*} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p]
+
+omit [Fact p.Prime] in
+/-- **Step 3 of the proof of Theorem 11.45.7** (Volume 9 of the handbook). If `q` has no term `ζ ^ l` with `l ≥ 2` and `p ∤ l`, and the coefficient of `ζ` is not `0`, then `q' = u_1` is a nonzero constant. So `ord_c q ≤ 1` for each `c`. -/
+theorem rootMultiplicity_le_one {q : k[X]} (hrow : ∀ l, 2 ≤ l → ¬ p ∣ l → q.coeff l = 0)
+    (h1 : q.coeff 1 ≠ 0) (c : k) : q.rootMultiplicity c ≤ 1 := by
+  have hq : q ≠ 0 := fun h => h1 (by rw [h, Polynomial.coeff_zero])
+  have hd : derivative q = C (q.coeff 1) := by
+    ext n
+    rw [Polynomial.coeff_derivative, Polynomial.coeff_C]
+    rcases n with _ | n
+    · simp
+    · simp only [Nat.succ_ne_zero, ↓reduceIte]
+      by_cases hp : p ∣ n + 2
+      · have : ((n + 1 : ℕ) : k) + 1 = 0 := by
+          exact_mod_cast (CharP.cast_eq_zero_iff k p _).2 hp
+        rw [this, mul_zero]
+      · rw [hrow (n + 2) (by omega) hp, zero_mul]
+  by_contra hlt
+  push Not at hlt
+  obtain ⟨r, hr⟩ := (le_rootMultiplicity_iff hq).1 hlt
+  have : (derivative q).eval c = 0 := by
+    rw [hr]
+    simp [derivative_mul, derivative_pow]
+  rw [hd, eval_C] at this
+  exact h1 this
+
+/-- **The rigid shape, Theorem 11.45.7, parts 1 and 2** (Volume 9 of the handbook). Let `q = u (ζ - c) ^ h` with `u ≠ 0` be the polynomial of a line of the first kind, as in Lemma 11.45.3. Assume Step 1 of the proof: `q` has no term `ζ ^ l` with `l ≥ 2` and `p ∤ l`. Assume `ord_c q ≥ 2`. In the handbook this holds because `h_{j+1} = h* ≥ 2` (Corollary 11.45.5 and Lemma 11.40.3, part 2). Then each term of `q` has its exponent in `p ℕ`, `p ∣ h`, `p ≤ h`, and `q = u (ζ ^ p - c ^ p) ^ (h / p)`. Step 1 and `ord_c q ≥ 2` are hypotheses here. In the handbook they come from Lemma 11.45.6 and Corollary 11.45.5, which use the claim of Lemma 11.42.11. -/
+theorem rigid_line {q : k[X]} {u c : k} {h : ℕ} (hq : q = C u * (X - C c) ^ h) (hu : u ≠ 0)
+    (hrow : ∀ l, 2 ≤ l → ¬ p ∣ l → q.coeff l = 0) (hμ : 2 ≤ q.rootMultiplicity c) :
+    (∀ l, ¬ p ∣ l → q.coeff l = 0) ∧ p ∣ h ∧ p ≤ h ∧ q = C u * (X ^ p - C (c ^ p)) ^ (h / p) := by
+  have hall : ∀ l, ¬ p ∣ l → q.coeff l = 0 := by
+    intro l hl
+    rcases l with _ | _ | l
+    · exact absurd (dvd_zero p) hl
+    · by_contra h1
+      have := rootMultiplicity_le_one hrow h1 c
+      omega
+    · exact hrow _ (by omega) hl
+  have hmon : ((X - C c) ^ h).Monic := (monic_X_sub_C c).pow h
+  have hdeg : ((X - C c) ^ h).natDegree = h := by
+    rw [(monic_X_sub_C c).natDegree_pow, natDegree_X_sub_C, mul_one]
+  have hcoeff : q.coeff h = u := by
+    have h1 := hmon.coeff_natDegree
+    rw [hdeg] at h1
+    rw [hq, Polynomial.coeff_C_mul, h1, mul_one]
+  have hdvd : p ∣ h := by
+    by_contra hph
+    exact hu (hcoeff ▸ hall h hph)
+  have hh : h ≠ 0 := by
+    rintro rfl
+    rw [hq, pow_zero, mul_one, rootMultiplicity_C] at hμ
+    omega
+  refine ⟨hall, hdvd, Nat.le_of_dvd (Nat.pos_of_ne_zero hh) hdvd, ?_⟩
+  rw [hq, ← X_sub_C_pow_mul, Nat.mul_div_cancel' hdvd]
+
+/-- **Exercise 11.45.4, the arithmetic** (Volume 9 of the handbook). If `p = 2`, `p ∣ h*`, `p ≤ h*` and `h* ≤ deg_t F₀ ≤ 3`, then `h* = 2`. -/
+theorem eq_two_of_char_two {h : ℕ} (hp : p = 2) (hdvd : p ∣ h) (hle : p ≤ h) (h3 : h ≤ 3) :
+    h = 2 := by
+  subst hp
+  omega
+
+end Rigid
+
+section Limits
+
+open Filter Topology
+
+/-- **The constant height** (Volume 9 of the handbook, Lemma 11.42.5, part 2, as used in Step 3 of the proof of Theorem 11.45.7). A decreasing sequence of natural numbers is constant from some index `J` on. -/
+theorem exists_forall_eq {h : ℕ → ℕ} (hle : ∀ j, h (j + 1) ≤ h j) : ∃ J, ∀ j, J ≤ j → h j = h J := by
+  classical
+  have hanti : Antitone h := antitone_nat_of_succ_le hle
+  have hex : ∃ v, ∃ J, h J = v := ⟨h 0, 0, rfl⟩
+  obtain ⟨J, hJ⟩ := Nat.find_spec hex
+  refine ⟨J, fun j hj => le_antisymm (hanti hj) ?_⟩
+  rw [hJ]
+  exact Nat.find_min' hex ⟨j, rfl⟩
+
+/-- **Theorem 11.45.7, part 3, the sum** (Volume 9 of the handbook). If `g_{j+1} = g_j + h* (γ_{j+1} - γ_j)` for `j ≥ J`, then `g_j = g_J + h* (γ_j - γ_J)` for `j ≥ J`. -/
+theorem eq_add_mul_sub {g γ : ℕ → ℝ} {H : ℝ} {J : ℕ}
+    (hg : ∀ j, J ≤ j → g (j + 1) = g j + H * (γ (j + 1) - γ j)) :
+    ∀ j, J ≤ j → g j = g J + H * (γ j - γ J) := by
+  intro j hj
+  induction j, hj using Nat.le_induction with
+  | base => ring
+  | succ j hj ih =>
+    rw [hg j hj, ih]
+    ring
+
+/-- **Step 1 of the proof of Theorem 11.45.7** (Volume 9 of the handbook). If `γ_j → Λ` and `β₁ - β_l < (l - 1) Λ`, then `β₁ + γ_j < β_l + l γ_j` for all large `j`. The inequality `β₁ - β_l < (l - 1) Λ` is Lemma 11.45.6, part 3, a claim through Lemma 11.42.11, and it is a hypothesis here. -/
+theorem eventually_lt_add_mul {γ : ℕ → ℝ} {Λ β₁ β : ℝ} {l : ℕ}
+    (hγ : Tendsto γ atTop (𝓝 Λ)) (h : β₁ - β < (l - 1) * Λ) :
+    ∀ᶠ j in atTop, β₁ + γ j < β + l * γ j := by
+  have hT : Tendsto (fun j => ((l : ℝ) - 1) * γ j) atTop (𝓝 (((l : ℝ) - 1) * Λ)) :=
+    hγ.const_mul _
+  filter_upwards [hT.eventually (lt_mem_nhds h)] with j hj
+  linarith
+
+/-- **Theorem 11.45.7, part 4, the limit** (Volume 9 of the handbook). If `γ_j → Λ` and `g_J + h* (γ_j - γ_J) < β₁ + γ_j` for all large `j`, then `g_∞ = g_J + h* (Λ - γ_J) ≤ β₁ + Λ`. -/
+theorem le_of_eventually_lt {γ : ℕ → ℝ} {Λ g β : ℝ} {H : ℝ} {J : ℕ}
+    (hγ : Tendsto γ atTop (𝓝 Λ)) (h : ∀ᶠ j in atTop, g + H * (γ j - γ J) < β + γ j) :
+    g + H * (Λ - γ J) ≤ β + Λ :=
+  le_of_tendsto_of_tendsto (((hγ.sub_const (γ J)).const_mul H).const_add g) (hγ.const_add β)
+    (h.mono fun _ hj => hj.le)
+
+/-- **Theorem 11.45.7, part 3, the limit** (Volume 9 of the handbook). If `γ_j → Λ`, then `g_J + h* (γ_j - γ_J) → g_J + h* (Λ - γ_J) = g_∞`. -/
+theorem tendsto_add_mul_sub {γ : ℕ → ℝ} {Λ g : ℝ} {H : ℝ} {J : ℕ}
+    (hγ : Tendsto γ atTop (𝓝 Λ)) :
+    Tendsto (fun j => g + H * (γ j - γ J)) atTop (𝓝 (g + H * (Λ - γ J))) :=
+  ((hγ.sub_const (γ J)).const_mul H).const_add g
+
+end Limits
+
+/-! ### The tree of degenerate paths -/
+
+section Tree
+
+variable {α : Type*}
+
+/-- A path of the tree: each entry `l[i]` is a child of the prefix `l.take i` for the relation `D`. In Lemma 11.45.9, `D l (n, c)` says that after the prefix `l` the polynomial `π(Ψ_i)` is not `0`, its leading line is degenerate for `c`, and `n` is the next exponent. -/
+def IsPath (D : List α → α → Prop) (l : List α) : Prop :=
+  ∀ i (hi : i < l.length), D (l.take i) l[i]
+
+/-- The node `l` has descendants of each depth. -/
+def Extends (D : List α → α → Prop) (l : List α) : Prop :=
+  ∀ d, ∃ r, IsPath D (l ++ r) ∧ d ≤ r.length
+
+/-- If each node has finitely many children and `l` has descendants of each depth, then some child of `l` has descendants of each depth. This is the step of the lemma of König. -/
+theorem exists_child_extends {D : List α → α → Prop} (hfin : ∀ l, Set.Finite {a | D l a})
+    {l : List α} (hl : Extends D l) : ∃ a, D l a ∧ Extends D (l ++ [a]) := by
+  by_contra H
+  push Not at H
+  have hb : ∀ a ∈ (hfin l).toFinset, ∃ d, ∀ r, IsPath D (l ++ [a] ++ r) → r.length < d := by
+    intro a ha
+    have h := H a ((hfin l).mem_toFinset.1 ha)
+    simp only [Extends, not_forall, not_exists, not_and, not_le] at h
+    exact h
+  choose! d hd using hb
+  obtain ⟨r, hr, hlen⟩ := hl ((hfin l).toFinset.sup d + 1)
+  obtain ⟨a, r', rfl⟩ : ∃ a r', r = a :: r' := by
+    rcases r with _ | ⟨a, r'⟩
+    · simp at hlen
+    · exact ⟨a, r', rfl⟩
+  have hD : D l a := by
+    have := hr l.length (by simp)
+    simpa using this
+  have ha : a ∈ (hfin l).toFinset := (hfin l).mem_toFinset.2 hD
+  have h1 := hd a ha r' (by simpa using hr)
+  have h2 := Finset.le_sup (f := d) ha
+  simp only [List.length_cons] at hlen
+  omega
+
+/-- **Lemma 11.45.9, part 3** (Volume 9 of the handbook). Let each node of the tree have finitely many children. If the tree has no infinite branch, then there is a depth `d` such that each path has a length less than `d`. This is the lemma of König, in the form: an infinite tree with finite branching has an infinite branch. -/
+theorem exists_bound_of_finite {D : List α → α → Prop} (hfin : ∀ l, Set.Finite {a | D l a})
+    (hinf : ∀ f : ℕ → α, ∃ i, ¬ D ((List.range i).map f) (f i)) :
+    ∃ d, ∀ l, IsPath D l → l.length < d := by
+  by_contra H
+  push Not at H
+  have h0 : Extends D [] := fun d => by
+    obtain ⟨l, hl, hd⟩ := H d
+    exact ⟨l, by simpa using hl, hd⟩
+  let next : {l // Extends D l} → {l // Extends D l} := fun l =>
+    ⟨l.1 ++ [(exists_child_extends hfin l.2).choose], (exists_child_extends hfin l.2).choose_spec.2⟩
+  let L : ℕ → {l // Extends D l} := fun n => next^[n] ⟨[], h0⟩
+  let f : ℕ → α := fun n => (exists_child_extends hfin (L n).2).choose
+  have hL : ∀ n, (L n).1 = (List.range n).map f := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      simp only [L, Function.iterate_succ_apply'] at ih ⊢
+      rw [List.range_succ, List.map_append, ← ih]
+      rfl
+  obtain ⟨i, hi⟩ := hinf f
+  apply hi
+  rw [← hL i]
+  exact (exists_child_extends hfin (L i).2).choose_spec.1
+
+/-- **Lemma 11.45.9, part 1, the exponents** (Volume 9 of the handbook). Let `w` be injective. The exponents `n` such that two points `(A, l)` and `(A', l')` of a finite set with `l ≠ l'` have the same value `w(A) + l w(n)` form a finite set. With the finiteness of the roots of `q` or `Q'`, this gives that each node of the tree has finitely many children. -/
+theorem finite_candidates {κ Γ : Type*} [AddCommGroup Γ] (S : Finset ((κ → ℤ) × ℕ))
+    (w : (κ → ℤ) →+ Γ) (hw : Function.Injective w) :
+    {n : κ → ℤ | ∃ a ∈ S, ∃ b ∈ S, a.2 ≠ b.2 ∧ w a.1 + a.2 • w n = w b.1 + b.2 • w n}.Finite := by
+  have hsub : {n : κ → ℤ | ∃ a ∈ S, ∃ b ∈ S, a.2 ≠ b.2 ∧ w a.1 + a.2 • w n = w b.1 + b.2 • w n} ⊆
+      ⋃ a ∈ S, ⋃ b ∈ S, {n | a.2 ≠ b.2 ∧ a.1 + a.2 • n = b.1 + b.2 • n} := by
+    rintro n ⟨a, ha, b, hb, hne, h⟩
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
+    refine ⟨a, ha, b, hb, hne, hw ?_⟩
+    rw [map_add, map_add, map_nsmul, map_nsmul]
+    exact h
+  refine Set.Finite.subset (Set.Finite.biUnion S.finite_toSet fun a _ =>
+    Set.Finite.biUnion S.finite_toSet fun b _ => Set.Subsingleton.finite ?_) hsub
+  rintro n ⟨hne, hn⟩ n' ⟨-, hn'⟩
+  funext i
+  have h1 := congrFun hn i
+  have h2 := congrFun hn' i
+  simp only [Pi.add_apply, Pi.smul_apply] at h1 h2
+  rw [nsmul_eq_mul, nsmul_eq_mul] at h1 h2
+  have h3 : ((a.2 : ℤ) - b.2) * (n i - n' i) = 0 := by linear_combination h1 - h2
+  rcases mul_eq_zero.1 h3 with h | h
+  · exact absurd (by omega) hne
+  · linarith
+
+end Tree
+
+/-! ### Example 11.45.10 -/
+
+section Example
+
+/-- The exponents `n_j` of the Pell arc of Example 11.44.9. For `w(e_1) = 1` and `w(e_2) = √2` they have the value `(√2 - 1) ^ (j + 1)`. -/
+def pellVec : ℕ → ℤ × ℤ
+  | 0 => (-1, 1)
+  | j + 1 => (2 * (pellVec j).2 - (pellVec j).1, (pellVec j).1 - (pellVec j).2)
+
+/-- The value of `n_j` is `(√2 - 1) ^ (j + 1)`. -/
+theorem pellVec_val (j : ℕ) :
+    ((pellVec j).1 : ℝ) + (pellVec j).2 * Real.sqrt 2 = (Real.sqrt 2 - 1) ^ (j + 1) := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  induction j with
+  | zero => simp [pellVec]; ring
+  | succ j ih =>
+    rw [pow_succ, ← ih]
+    simp only [pellVec, Int.cast_sub, Int.cast_mul, Int.cast_ofNat]
+    linear_combination (-(pellVec j).2 : ℝ) * hs
+
+/-- The first exponents `n_0, ..., n_6` of the Pell arc. -/
+theorem pellVec_list : (List.range 7).map pellVec =
+    [(-1, 1), (3, -2), (-7, 5), (17, -12), (-41, 29), (99, -70), (-239, 169)] := by
+  decide
+
+/-- The partial sums `M_j = n_0 + ... + n_{j-1}` of the Pell arc. -/
+def pellM (j : ℕ) : ℤ × ℤ := ∑ i ∈ range j, pellVec i
+
+/-- **Example 11.45.10** (Volume 9 of the handbook). `M_1 = (-1, 1)`, `M_2 = (2, -1)`, `M_3 = (-5, 4)`, and so on up to `M_7`. -/
+theorem pellM_list : (List.range 7).map (fun j => pellM (j + 1)) =
+    [(-1, 1), (2, -1), (-5, 4), (12, -8), (-29, 21), (70, -49), (-169, 120)] := by
+  decide
+
+/-- **Example 11.45.10, the remark for `p = 3`** (Volume 9 of the handbook). None of `M_1, ..., M_7` lies in `3 ℤ ^ 2`. -/
+theorem pellM_not_mem_three : ∀ j ∈ range 7, ¬ ((3 : ℤ) ∣ (pellM (j + 1)).1 ∧ (3 : ℤ) ∣ (pellM (j + 1)).2) := by
+  decide
+
+/-- **Example 11.45.10, the remark for `p = 2`** (Volume 9 of the handbook). The classes of `M_1, ..., M_4` modulo `2` are the four classes. -/
+theorem pellM_mod_two : ((List.range 4).map fun j => ((pellM (j + 1)).1 % 2, (pellM (j + 1)).2 % 2)) =
+    [(1, 1), (0, 1), (1, 0), (0, 0)] := by
+  decide
+
+/-- **Example 11.45.10 for `p = 3` and `J = 3`** (Volume 9 of the handbook). `D = (5, 1)` works: `D + M_{i+1} ∉ 3 ℤ ^ 2` and `D + M_{i+1} ∈ ℕ ^ 2` for each `i < 3`. -/
+theorem example_D : ∀ j ∈ range 3, ¬ ((3 : ℤ) ∣ 5 + (pellM (j + 1)).1 ∧ (3 : ℤ) ∣ 1 + (pellM (j + 1)).2) ∧
+    0 ≤ 5 + (pellM (j + 1)).1 ∧ 0 ≤ 1 + (pellM (j + 1)).2 := by
+  decide
+
+/-- **The bound of the Pell arc** (Volume 9 of the handbook, Example 11.44.9). `Λ = Σ_j w(n_j) = 1 / √2`. -/
+theorem hasSum_pellVec :
+    HasSum (fun j => ((pellVec j).1 : ℝ) + (pellVec j).2 * Real.sqrt 2) (1 / Real.sqrt 2) := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have h1 : 1 < Real.sqrt 2 := by
+    rw [show (1 : ℝ) = Real.sqrt 1 by simp]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have h2 : Real.sqrt 2 < 2 := by nlinarith
+  have hg := hasSum_geometric_of_lt_one (r := Real.sqrt 2 - 1) (by linarith) (by linarith)
+  have hg' := hg.mul_left (Real.sqrt 2 - 1)
+  have hne : Real.sqrt 2 - 1 ≠ 0 := by linarith
+  have hs0 : Real.sqrt 2 ≠ 0 := by positivity
+  have e : 1 - (Real.sqrt 2 - 1) = Real.sqrt 2 * (Real.sqrt 2 - 1) := by linear_combination -hs
+  simp only [funext pellVec_val, pow_succ']
+  convert hg' using 1
+  rw [e]
+  field_simp
+
+/-- **Exercise 11.45.5, the last claim** (Volume 9 of the handbook). `17 - 7 √2 > Λ = 1 / √2`. -/
+theorem exercise_five : 1 / Real.sqrt 2 < 17 - 7 * Real.sqrt 2 := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have h1 : 1 < Real.sqrt 2 := by
+    rw [show (1 : ℝ) = Real.sqrt 1 by simp]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have h2 : Real.sqrt 2 < 3 / 2 := by nlinarith
+  rw [div_lt_iff₀ (by linarith)]
+  nlinarith
+
+end Example
 
 end T7BoundedArcs
 
