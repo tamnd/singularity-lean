@@ -42964,3 +42964,43 @@ status:
       kind: theorem
       status: proved
       note: 'Sub-targets G5.1 and G5.2 of the general target tree (issue #1270), note 02, Section 7.2. G5.2 gives G5.1 (note 02, Section 7.2; note 20, arrow 7), from the named hypotheses JacobsonDegreeP, SmoothQuotientInDim and MultiplicativeQuotientInDim. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G7GroundField.exists_sub_mem_pow
+      kind: theorem
+      target: G7.2.1
+      status: proved
+      note: 'Sub-target G7.2.1 of the general target tree (issue #1290), note 32, Lemma 3.4. For a local map R -> S with m S = n and a surjective residue map, each element of S is congruent modulo n^N to the image of an element of R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G7GroundField.comap_maximalIdeal_pow
+      kind: theorem
+      target: G7.2.1
+      status: proved
+      note: 'Sub-target G7.2.1 of the general target tree (issue #1290), note 32, Lemma 3.4. For a flat local map with m S = n, the preimage of n^N is m^N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G7GroundField.quotientMap_pow_bijective
+      kind: theorem
+      target: G7.2.1
+      status: proved
+      note: 'Sub-target G7.2.1 of the general target tree (issue #1290), note 32, Lemma 3.4. First claim of the lemma: for a flat local map R -> S with m S = n and a surjective (so bijective) residue map, R/m^N -> S/n^N is bijective for each N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G7GroundField.quotientPowEquiv
+      kind: definition
+      target: G7.2.1
+      status: proved
+      note: 'Sub-target G7.2.1 of the general target tree (issue #1290), note 32, Lemma 3.4. The ring isomorphism R/m^N = S/n^N of quotientMap_pow_bijective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G7GroundField.comap_map_eq
+      kind: theorem
+      target: G7.2.1
+      status: proved
+      note: 'Sub-target G7.2.1 of the general target tree (issue #1290), note 32, Lemma 3.4. For a flat local map, the contraction of I S is I for each ideal I of R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G7GroundField.map_comap_eq
+      kind: theorem
+      target: G7.2.1
+      status: proved
+      note: 'Sub-target G7.2.1 of the general target tree (issue #1290), note 32, Lemma 3.4. For a local map R -> S with S noetherian, m S = n and a surjective residue map, the extension of the contraction of an ideal J with radical n is J. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G7GroundField.radicalEqEquiv
+      kind: definition
+      target: G7.2.1
+      status: proved
+      note: 'Sub-target G7.2.1 of the general target tree (issue #1290), note 32, Lemma 3.4. Second claim of the lemma: for a flat local map R -> S with S noetherian, m S = n and a surjective residue map, I -> I S and J -> contraction of J are inverse bijections between the ideals of R with radical m and the ideals of S with radical n. R need not be noetherian. The statement on blow-ups is not formalized. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G7GroundField.radicalEqEquivOfFormallyUnramified
+      kind: definition
+      target: G7.2.1
+      status: proved
+      note: 'Sub-target G7.2.1 of the general target tree (issue #1290), note 32, Lemma 3.4. radicalEqEquiv for an essentially etale local map (flat, formally unramified, essentially of finite type) with a surjective residue map and a noetherian target, with m S = n from Algebra.FormallyUnramified.map_maximalIdeal of Mathlib. The axioms are propext, Classical.choice and Quot.sound.'
