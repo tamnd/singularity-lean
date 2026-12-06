@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Changed
+
+- Update `Singularity/Valuation/T8ReductionSpine.lean` for Target T8 (milestone S16, issue #686) to handbook Section 12.42. `kernelTwo_of_relPrinc_anyField` (Corollary 12.36.17 over any field, Theorem 12.42.2, part 2) is now proved in the handbook and stays a named hypothesis, with status known, and `kernelTwo_of_relPrinc_of_anyField` derives the algebraically closed form `kernelTwo_of_relPrinc` from it. New `fundFourOver_of_relPrinc_anyField` (Theorem 12.42.2, part 3), `patchFour_of_relPrinc_anyField` and the route `RelPrincRouteAnyField` with `RelPrincRouteAnyField.patchFour` (Corollary 12.42.3, part 1: `RelPrinc_{4, closed}` over every field of characteristic `p` gives `PatchFour p` with no K5), and `RelPrincRouteAnyField.toRelPrincRoute`. `targetEightOver_of_relPrinc_anyField` is now Theorem 12.42.2, part 4. K5 stays open (Remark 12.36.19, part 2). The axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
 ## 0.10.35 - 2026-12-06
 
 This release adds modules for Target T7 and the general programme. For Target T7 it adds T7ConstantHeight, the combinatorial and algebraic core of the constant heights along bounded arcs (handbook Section 11.55), and T7TranscendentalType, the parts of the transcendental type over the henselization that do not need the Hahn field (handbook Section 11.57). For the general programme it adds FrobeniusSandwich, the true parts of the Frobenius sandwich G2.3.

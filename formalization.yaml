@@ -39461,11 +39461,15 @@ status:
     - name: Singularity.T8ReductionSpine.kernelTwo_of_relPrinc
       kind: statement
       status: known
-      note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Theorem 12.36.16 and Corollary 12.36.17: for k algebraically closed, RelPrinc_{4, closed}(k) gives K2 over k. Proved in the handbook as an implication. This is a definition of a proposition. The package does not prove it.'
+      note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Theorem 12.36.16 and Corollary 12.36.17: for k algebraically closed, RelPrinc_{4, closed}(k) gives K2 over k. Proved in the handbook as an implication. It follows from kernelTwo_of_relPrinc_anyField. This is a definition of a proposition. The package does not prove it.'
     - name: Singularity.T8ReductionSpine.kernelTwo_of_relPrinc_anyField
       kind: statement
-      status: open
-      note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Remark 12.36.19, parts 1 and 3: RelPrinc_{4, closed}(k) gives K2 over every field. Needs a recheck that the handbook does not claim. Open.'
+      status: known
+      note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Corollary 12.36.17 and Theorem 12.42.2, part 2: over every field, RelPrinc_{4, closed}(k) gives K2 over k. Corollary 12.36.17 is stated for any field, with the audit of Proposition 12.42.1. Proved in the handbook as an implication. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.T8ReductionSpine.kernelTwo_of_relPrinc_of_anyField
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). kernelTwo_of_relPrinc_anyField gives kernelTwo_of_relPrinc, the case of an algebraically closed field. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.KFiveOver
       kind: statement
       status: open
@@ -39478,10 +39482,14 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Corollary 12.36.18: for k algebraically closed, the cited implications and RelPrinc_{4, closed}(k) give T8(k). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8ReductionSpine.fundFourOver_of_relPrinc_anyField
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Theorem 12.42.2, part 3: over every field, kernelOne_of_relPrinc, kernelTwo_of_relPrinc_anyField and RelPrinc_{4, closed}(k) give Fund_4(k). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.targetEightOver_of_relPrinc_anyField
       kind: theorem
       status: proved
-      note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Remark 12.36.19, part 3: kernelOne_of_relPrinc, the open kernelTwo_of_relPrinc_anyField and RelPrinc_{4, closed}(k) give T8(k). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Theorem 12.42.2, part 4, and Remark 12.36.19, part 3: over every field, kernelOne_of_relPrinc, kernelTwo_of_relPrinc_anyField and RelPrinc_{4, closed}(k) give T8(k). Not K5: the hypothesis is over k itself. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.targetEightOver_of_relPrinc_of_kFive
       kind: theorem
       status: proved
@@ -39506,6 +39514,22 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). RelPrincRoute p gives PatchFour p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8ReductionSpine.patchFour_of_relPrinc_anyField
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Corollary 12.42.3, part 1: kernelOne_of_relPrinc, kernelTwo_of_relPrinc_anyField and RelPrinc_{4, closed} over every field of characteristic p give PatchFour p, with no K5. Not a proof of K5 (Remark 12.42.4, part 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8ReductionSpine.RelPrincRouteAnyField
+      kind: statement
+      status: open
+      note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). The hypotheses of the route over every field, with no K5: kernelOne (Theorem 12.32.22, proved in the handbook), kernelTwo (Corollary 12.36.17 over any field and Theorem 12.42.2, part 2, proved in the handbook) and relPrinc over every field of characteristic p (open). This is a structure in Prop, not an axiom.'
+    - name: Singularity.T8ReductionSpine.RelPrincRouteAnyField.patchFour
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Corollary 12.42.3, part 1: RelPrincRouteAnyField p gives PatchFour p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8ReductionSpine.RelPrincRouteAnyField.toRelPrincRoute
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). RelPrincRouteAnyField p gives RelPrincRoute p. Its K5 field holds only because PatchFour p holds; no descent is proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T0Open.T0OpenKernelsFour
       kind: statement
       status: open
