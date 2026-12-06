@@ -98,10 +98,10 @@ theorem dvd_of_isLeast (Γ : AddSubgroup ℝ) (hd0 : 0 < d) (hdΓ : (d : ℝ) * 
   have hrΓ : (r : ℝ) * δ ∈ Γ := by
     have hjr : (r : ℝ) * δ = (j : ℝ) * δ - (j / d : ℤ) • ((d : ℝ) * δ) := by
       rw [zsmul_eq_mul]
-      have := Int.ediv_add_emod j d
+      have := Int.emod_add_mul_ediv j d
       rw [← hr] at this
       have h' : (r : ℝ) = j - (d : ℤ) * (j / d : ℤ) := by
-        rw [eq_sub_iff_add_eq, add_comm]
+        rw [eq_sub_iff_add_eq]
         exact_mod_cast this
       rw [h']
       push_cast
@@ -131,7 +131,7 @@ theorem weight_eq_zero_iff (he : LinearIndependent ℤ e) (hq : (d : ℝ) * δ =
       rw [this]
       refine neg_mem (sum_mem fun i _ => ?_)
       rw [← zsmul_eq_mul]
-      exact zsmul_mem (subset_span ⟨i, rfl⟩) _
+      exact zsmul_mem (subset_span (Set.mem_range_self i)) _
     obtain ⟨j, hj⟩ := hmin _ hmem
     refine ⟨j, ?_⟩
     have hsum : ∑ i, ((j * q i + c (some i) : ℤ) : ℝ) * e i = 0 := by
@@ -257,7 +257,7 @@ def toZ (c : Option (Fin m) → ℕ) : Option (Fin m) → ℤ := fun o => c o
 theorem toZ_injective : Function.Injective (toZ (m := m)) := by
   intro c c' h
   funext o
-  exact_mod_cast congrFun h o
+  exact_mod_cast (show ((c o : ℕ) : ℤ) = c' o from congrFun h o)
 
 /-- **Theorem 11.54.3, part 1, positive weights** (Volume 9 of the handbook). If all the values `ν(Y_j)` are positive, then `c < c'` for the order by components gives `w(c) < w(c')`. -/
 theorem weight_lt_of_lt (hepos : ∀ i, 0 < e i) (hδ : 0 < δ) {c c' : Option (Fin m) → ℕ}
@@ -291,8 +291,8 @@ theorem exists_min_weight (hepos : ∀ i, 0 < e i) (hδ : 0 < δ) (N : Set (Opti
   have hne : ((fun c => weight e δ (toZ c)) '' N).Nonempty := hN.image _
   obtain ⟨c, hc, hcw⟩ := hwf.min_mem hne
   refine ⟨c, hc, fun c' hc' => ?_⟩
-  rw [hcw]
-  exact hwf.min_le hne ⟨c', hc', rfl⟩
+  calc weight e δ (toZ c) = hwf.min hne := hcw
+    _ ≤ weight e δ (toZ c') := hwf.min_le hne ⟨c', hc', rfl⟩
 
 /-- **Theorem 11.54.3, part 1, `T ⊆ G`** (Volume 9 of the handbook). An element of `N` of least value is a minimal element of `N` for the order by components. -/
 theorem minimal_of_min_weight (hepos : ∀ i, 0 < e i) (hδ : 0 < δ) {N : Set (Option (Fin m) → ℕ)}
@@ -437,21 +437,21 @@ theorem poly_ne_zero {k : Type*} [Field k] (hd : 0 < d) (T : Finset (Option (Fin
     simp
   have hνcs : ν cs = 0 := by
     have h := congrFun (hT cs hcs) none
-    simp only [Pi.add_apply, Pi.smul_apply, r0_none, smul_eq_mul, self_eq_add_right,
-      mul_eq_zero, Nat.cast_eq_zero] at h
-    rcases h with h | h
-    · exact h
+    simp only [Pi.add_apply, Pi.smul_apply, r0_none, smul_eq_mul] at h
+    have h' : (ν cs : ℤ) * d = 0 := by linarith
+    rcases mul_eq_zero.1 h' with h | h
+    · exact_mod_cast h
     · omega
   intro h0
   have hc := congrArg (fun P => coeff P 0) h0
-  simp only [finset_sum_coeff, coeff_C_mul_X_pow, coeff_zero] at hc
+  simp only [finsetSum_coeff, coeff_C_mul_X_pow, coeff_zero] at hc
   rw [Finset.sum_eq_single cs] at hc
   · simp [hνcs] at hc
     exact ha hc
   · intro g hg hne
-    rw [if_neg]
+    rw [ite_eq_right_iff]
     intro h
-    exact hne (hν g hg h.symm)
+    exact absurd (hν g hg h.symm) hne
   · intro h; exact absurd hcs h
 
 /-- **Theorem 11.54.3, part 4, the independent case** (Volume 9 of the handbook). Let `g = c* + ν_g r₀` for `g ∈ T`, with `c* ∈ T` and `a_(c*) ≠ 0`, let `c ≠ 0`, and let `c*` and `r₀` be linearly independent in `k ^ (m + 1)`. Then `Λ_K(f) = 0` if and only if `c` is a root of `P` of multiplicity at least `2`. -/
@@ -487,7 +487,7 @@ theorem theorem3_part4_pow {k : Type*} [Field k] (p : ℕ) [Fact p.Prime] [CharP
     refine Finset.sum_eq_zero fun g hg => ?_
     rw [(CharP.intCast_eq_zero_iff k p _).2 (hpn g hg), mul_zero, zero_mul]
   have h1 : ∑ g ∈ T, a g * c ^ n g = (∑ g ∈ T, (frobeniusEquiv k p).symm (a g) * c ^ (n g / p)) ^ p := by
-    rw [Finset.sum_pow_char]
+    rw [sum_pow_char]
     refine Finset.sum_congr rfl fun g hg => ?_
     rw [mul_pow, frobeniusEquiv_symm_pow_p, ← zpow_natCast, ← zpow_mul, Int.ediv_mul_cancel (hpn g hg)]
   rw [h2, zero_smul, add_zero, h1]
@@ -528,7 +528,8 @@ theorem corollary4_shift (j : ℤ) {p : ℕ} (hp : 1 ≤ p) : ∃ j' : ℕ, 0 �
   refine ⟨j.natAbs, ?_⟩
   have h1 : (j.natAbs : ℤ) ≤ p * j.natAbs := by
     have : (1 : ℤ) ≤ p := by exact_mod_cast hp
-    nlinarith [Int.natAbs_nonneg j]
+    have h0 : (0 : ℤ) ≤ j.natAbs := by positivity
+    nlinarith
   have h2 : -j ≤ (j.natAbs : ℤ) := by omega
   linarith
 
@@ -549,8 +550,8 @@ theorem corollary4 (he : LinearIndependent ℤ e) (hq : (d : ℝ) * δ = ∑ i, 
 theorem exercise4_example {k N : Type*} [Field k] [AddCommGroup N] [Module k N] (p : ℕ)
     [CharP k p] (c : k) (v r : N) :
     (-c ^ p * c ^ 0) • (v + ((0 : ℕ) : k) • r) + (1 * c ^ p) • (v + (p : k) • r) = 0 := by
-  rw [CharP.cast_eq_zero, Nat.cast_zero, zero_smul, zero_smul, add_zero, add_zero, pow_zero,
-    mul_one, one_mul, neg_smul, neg_add_cancel]
+  rw [CharP.cast_eq_zero k p, Nat.cast_zero, zero_smul, add_zero, pow_zero, mul_one, one_mul,
+    neg_smul, neg_add_cancel]
 
 end LeadingVector
 
@@ -558,10 +559,10 @@ end LeadingVector
 
 section Bracket
 
-variable {R : Type*} [CommRing R] [IsLocalRing R]
+variable {R : Type*} [CommRing R] [IsLocalRing R] {ι : Type*} [DecidableEq ι]
 
 /-- **Theorem 11.54.3, part 2, the residue** (Volume 9 of the handbook). In a local ring `R` (the completion `R̂'` of the chart), let `M_g` lie in the maximal ideal for `g ∈ G \ T` (these are the monomials `Y ^ (g - c*)` of positive value). Then the residue of the component `∑_(g ∈ T) ζ ^ (ν_g) ψ_g + ∑_(g ∈ G \ T) M_g ψ_g` is `∑_(g ∈ T) c_ζ ^ (ν_g) ψ̄_g`. -/
-theorem bracket_residue {ι : Type*} (G T : Finset ι) (ψ : ι → R) (ζ : R) (ν : ι → ℕ) (M : ι → R)
+theorem bracket_residue (G T : Finset ι) (ψ : ι → R) (ζ : R) (ν : ι → ℕ) (M : ι → R)
     (hM : ∀ g ∈ G \ T, M g ∈ IsLocalRing.maximalIdeal R) :
     IsLocalRing.residue R (∑ g ∈ T, ζ ^ ν g * ψ g + ∑ g ∈ G \ T, M g * ψ g) =
       ∑ g ∈ T, IsLocalRing.residue R ζ ^ ν g * IsLocalRing.residue R (ψ g) := by
@@ -580,13 +581,12 @@ theorem span_mul_eq_of_isUnit {S : Type*} [CommRing S] {ι : Type*} (x : S) (b :
     rintro _ ⟨i, rfl⟩
     exact Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self x)
   · rw [Ideal.span_singleton_le_iff_mem]
-    have : x = x * b j * ↑hj.unit⁻¹ := by
-      rw [mul_assoc, IsUnit.mul_val_inv, mul_one]
-    rw [this]
-    exact Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨j, rfl⟩)
+    have hmem : x * b j * ↑hj.unit⁻¹ ∈ Ideal.span (Set.range fun i => x * b i) :=
+      Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨j, rfl⟩)
+    rwa [mul_assoc, IsUnit.mul_val_inv, mul_one] at hmem
 
 /-- **Theorem 11.54.3, part 2, the algebraic core** (Volume 9 of the handbook). Let `R` be a local ring (the completion `R̂'`), let `M_g` lie in the maximal ideal for `g ∈ G \ T`, and let the residues of the components of `ψ_g` be `a_g g` for `g ∈ T`. Let `B_j = ∑_(g ∈ T) ζ ^ (ν_g) ψ_(g j) + ∑_(g ∈ G \ T) M_g ψ_(g j)` be the bracket. Then the residue of `B_j` is the component `Λ_j = ∑_(g ∈ T) a_g c_ζ ^ (ν_g) g_j` of the leading vector, and if `Λ_j ≠ 0` for one `j`, the components `Y B_j` generate the ideal `(Y)`, that is, `J_D(f) R̂' = Y ^ (c*) R̂'`. The descent to `R'`, Lemma 11.49.1 and Theorem 11.35.3 are not in Lean. -/
-theorem theorem3_part2_core {ι κ : Type*} (G T : Finset ι) (ψ : ι → κ → R) (ζ : R) (ν : ι → ℕ)
+theorem theorem3_part2_core {κ : Type*} (G T : Finset ι) (ψ : ι → κ → R) (ζ : R) (ν : ι → ℕ)
     (M : ι → R) (hM : ∀ g ∈ G \ T, M g ∈ IsLocalRing.maximalIdeal R)
     (a : ι → IsLocalRing.ResidueField R) (w : ι → κ → IsLocalRing.ResidueField R)
     (hψ : ∀ g ∈ T, ∀ j, IsLocalRing.residue R (ψ g j) = a g * w g j) (Y : R) (j₀ : κ)

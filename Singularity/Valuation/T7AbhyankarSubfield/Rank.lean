@@ -48,7 +48,8 @@ theorem linearIndependent_of_span_eq {n : ℕ} {e a : Fin n → ℝ} (he : Linea
     (h : span ℤ (Set.range a) = span ℤ (Set.range e)) : LinearIndependent ℤ a := by
   have heQ : LinearIndependent ℚ e := (LinearIndependent.iff_fractionRing ℤ ℚ).1 he
   have hQ : span ℚ (Set.range a) = span ℚ (Set.range e) := by
-    rw [← Submodule.span_span_of_tower ℤ (Set.range a), h, Submodule.span_span_of_tower]
+    rw [← Submodule.span_span_of_tower (R := ℤ) (S := ℚ) (s := Set.range a), h,
+      Submodule.span_span_of_tower]
   have haQ : LinearIndependent ℚ a := by
     rw [linearIndependent_iff_card_eq_finrank_span] at heQ ⊢
     rw [Set.finrank, hQ]
@@ -72,9 +73,9 @@ theorem exists_pos_basis {n : ℕ} (e : Fin (n + 1) → ℝ) (he : LinearIndepen
   have hpos : ∀ i, 0 < e' i := by
     intro i
     by_cases hi : i = 0
-    · simp only [he', hi, if_true]
+    · simp only [he', hi, ite_true]
       exact hapos
-    · simp only [he', hi, if_false]
+    · simp only [he', hi, ite_false]
       have h1 : |e i| ≤ ∑ j, |e j| :=
         Finset.single_le_sum (f := fun j => |e j|) (fun j _ => abs_nonneg _) (Finset.mem_univ i)
       have h2 : -|e i| ≤ e i := neg_abs_le _
@@ -89,9 +90,9 @@ theorem exists_pos_basis {n : ℕ} (e : Fin (n + 1) → ℝ) (he : LinearIndepen
       rintro _ ⟨i, rfl⟩
       have h0m : e 0 ∈ span ℤ (Set.range e) := subset_span ⟨0, rfl⟩
       by_cases hi : i = 0
-      · simp only [he', hi, if_true]
+      · simp only [he', hi, ite_true]
         exact ha_mem _ h0m
-      · simp only [he', hi, if_false]
+      · simp only [he', hi, ite_false]
         exact add_mem (subset_span ⟨i, rfl⟩) (hNmem _ (ha_mem _ h0m))
     · rw [Submodule.span_le]
       rintro _ ⟨i, rfl⟩
@@ -102,7 +103,7 @@ theorem exists_pos_basis {n : ℕ} (e : Fin (n + 1) → ℝ) (he : LinearIndepen
         · rw [← h]; exact ha'
         · have : e 0 = -|e 0| := by rw [h, neg_neg]
           rw [this]; exact neg_mem ha'
-      · have hi' : e i = e' i - N * |e 0| := by simp only [he', hi, if_false]; ring
+      · have hi' : e i = e' i - N * |e 0| := by simp only [he', hi, ite_false]; ring
         rw [hi']
         exact sub_mem (subset_span ⟨i, rfl⟩) (hNmem _ ha')
   exact ⟨e', hpos, linearIndependent_of_span_eq he hspan, hspan⟩
@@ -187,7 +188,7 @@ theorem val_mem_valueGroup {c : K} (hc : c ≠ 0) :
 /-- `Γ_K ⊆ Γ_E`. -/
 theorem valueGroup_le : valueGroup v K ≤ valueGroup v E := by
   rintro _ ⟨c, hc, hv⟩
-  exact ⟨algebraMap K E c, (map_ne_zero _).2 hc, by simpa using hv⟩
+  exact ⟨algebraMap K E c, (_root_.map_ne_zero _).2 hc, by simpa using hv⟩
 
 end ValueGroup
 
@@ -255,7 +256,7 @@ theorem val_mem_of_adjoin_eq_top (A : AddSubgroup ℝ)
     (hgen : IntermediateField.adjoin K {y} = ⊤) {x : E} (hx : x ≠ 0) :
     ∃ a ∈ A, ∃ j : ℤ, v x = ((a + j * δ : ℝ) : WithTop ℝ) := by
   have hmem : x ∈ IntermediateField.adjoin K {y} := by rw [hgen]; exact IntermediateField.mem_top
-  obtain ⟨r, s, hrs⟩ := IntermediateField.mem_adjoin_simple_iff.1 hmem
+  obtain ⟨r, s, hrs⟩ := (IntermediateField.mem_adjoin_simple_iff K x).1 hmem
   have hs0 : aeval y s ≠ 0 := by
     intro h; rw [h, div_zero] at hrs; exact hx hrs
   have hr0 : aeval y r ≠ 0 := by
@@ -344,7 +345,7 @@ theorem finrank_eq_of_codim_one (S : Submodule ℚ ℝ) [FiniteDimensional ℚ S
     (hQ'S : Q' ≤ S) {m : ℕ} (hQ' : finrank ℚ Q' + 1 = m) {δ : ℝ} (hδ : δ ∉ Q') (hδS : δ ∈ S)
     (hS : finrank ℚ S ≤ m) : finrank ℚ S = m := by
   have hδ0 : δ ≠ 0 := by rintro rfl; exact hδ Q'.zero_mem
-  haveI : FiniteDimensional ℚ Q' := Submodule.finiteDimensional_of_le hQ'S
+  have : FiniteDimensional ℚ Q' := Submodule.finiteDimensional_of_le hQ'S
   have hinf : Q' ⊓ span ℚ {δ} = ⊥ := by
     rw [eq_bot_iff]
     intro x ⟨hxQ, hxδ⟩
@@ -388,7 +389,7 @@ theorem exists_nsmul_mem_of_mem_span (A : AddSubgroup ℝ) {x : ℝ} (hx : x ∈
     exact A.nsmul_mem ha k
   induction hx using Submodule.span_induction with
   | mem x h => exact ⟨1, one_pos, by simpa using h⟩
-  | zero => exact ⟨1, one_pos, by simpa using A.zero_mem⟩
+  | zero => exact ⟨1, one_pos, by simp⟩
   | add x y _ _ hx hy =>
     obtain ⟨n, hn, hnx⟩ := hx
     obtain ⟨n', hn', hny⟩ := hy
@@ -433,8 +434,6 @@ theorem infinite_quotient_of_pDivisible (A B : AddSubgroup ℝ) (hAB : A ≤ B) 
       refine ⟨z, ?_⟩
       rw [← hy, ← hz, smul_smul]
       congr 1
-      push_cast
-      ring
   set i₀ : Fin m := ⟨0, hm⟩
   set a₀ : A := bA i₀
   set x₀ : B := ⟨a₀, hAB a₀.2⟩
