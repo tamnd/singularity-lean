@@ -1,0 +1,5 @@
+D^5(z_j): [True, True, True, True]
+c_{uD} = -u2^2 + 2*u1*u3 + u1^2*u2 + -2*u0*u2^2 + -u0*u1*u3 + u1^4 + u0*u1^2*u2 + -u0^2*u2^2 + 2*u0^2*u1*u3  ord 2
+check j 0 True
+check j 1 True
+check j 2 True
