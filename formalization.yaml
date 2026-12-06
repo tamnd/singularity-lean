@@ -39212,7 +39212,7 @@ status:
     - name: Singularity.T5FullGoodRing.hasPropertyM_iff_isKindOne
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Corollary 9.77.4, part 4. Let M hold on each pair of kind (K1) (the hypothesis hK1). Then M(F) holds if and only if the pair has kind (K1). The other direction has no named hypothesis. On (O)_G, Theorem 9.66.6, part 3, gives hK1 under (N1), (N2) and Theorem 9.8.4, and T5KindOneM.hasPropertyM_iff_isKindOne is the form without hK1.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Corollary 9.77.4, part 4. Let M hold on each pair of kind (K1) (the hypothesis hK1). Then M(F) holds if and only if the pair has kind (K1). The other direction has no named hypothesis. On (O)_G, Theorem 9.66.6, part 3, gives hK1 under (N1) and (N2), and T5KindOneM.hasPropertyM_iff_isKindOne is the form without hK1.'
     - name: Singularity.T5FullGoodRing.isKindOne_of_isClassOG_of_hasPropertyM
       kind: theorem
       status: proved
@@ -39240,11 +39240,11 @@ status:
     - name: Singularity.T5KindOneM.hasPresentationM_of_classONOne_of_classONTwo
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Theorem 9.66.6, part 3, at K''. Assume Theorem 9.8.4 (T5HenselDescent.TwoAgainstOne), (N1) and (N2). Then M(K'') holds for each henselian presentation of a pair of (O)_G. Theorem 9.8.4 gives τ(K'') = 1, (N1) makes the data bi-closed, and (N2) gives M. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Theorem 9.66.6, part 3, at K''. Assume (N1) in the form of Definition 9.8.1 (T5TauAlgebraic.ClassONOneCl) and (N2). Then M(K'') holds for each henselian presentation of a pair of (O)_G. Lemma 9.60.1 gives τ(K'') = 1 (T5TauAlgebraic.isTauOneIn_fieldIn), so Theorem 9.8.4 is not used. (N1) makes the data bi-closed, and (N2) gives M. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5KindOneM.hasPresentationM_of_isBiClosedPresentation
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Theorem 9.66.6, part 3, at K'', the bi-closed case. Assume (N2). Then M(K'') holds for each bi-closed henselian presentation of a pair of (O)_G. (N1) and Theorem 9.8.4 are not used. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Theorem 9.66.6, part 3, at K'', the bi-closed case. Assume (N2). Then M(K'') holds for each bi-closed henselian presentation of a pair of (O)_G. (N1) is not used. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5KindOneM.isHenselianPresentation_of_le
       kind: theorem
       status: proved
@@ -39256,7 +39256,7 @@ status:
     - name: Singularity.T5KindOneM.hasPropertyM_of_isKindOne
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Theorem 9.66.6, part 3. Assume Theorem 9.8.4 (T5HenselDescent.TwoAgainstOne), (N1) (T5ClassO.ClassONOne) and (N2) (T5ClassO.ClassONTwo). Then M holds on each pair of (O)_G of kind (K1). The three hypotheses are open named statements. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Theorem 9.66.6, part 3. Assume (N1) in the form of Definition 9.8.1 (T5TauAlgebraic.ClassONOneCl) and (N2) (T5ClassO.ClassONTwo). Then M holds on each pair of (O)_G of kind (K1). The two hypotheses are open named statements. Theorem 9.8.4 (T5HenselDescent.TwoAgainstOne) is not used: Lemma 9.60.1 gives τ(K'') = 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5KindOneM.hasPropertyM_of_isBiClosedPresentation
       kind: theorem
       status: proved
@@ -39264,15 +39264,15 @@ status:
     - name: Singularity.T5KindOneM.hasPropertyM_iff_isKindOne_of_isClassOG
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Corollary 9.77.4, part 4. Assume Theorem 9.8.4, (N1) and (N2). Then a pair of (O)_G has M if and only if it has kind (K1). The hypothesis hK1 of T5FullGoodRing.hasPropertyM_iff_isKindOne is not needed. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Corollary 9.77.4, part 4. Assume (N1) in the form of Definition 9.8.1 and (N2). Theorem 9.8.4 is not used. Then a pair of (O)_G has M if and only if it has kind (K1). The hypothesis hK1 of T5FullGoodRing.hasPropertyM_iff_isKindOne is not needed. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5KindOneM.hasPropertyM_iff_isKindOne
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Corollary 9.77.4, part 4, for a pair of 𝒫_m. This is T5FullGoodRing.hasPropertyM_iff_isKindOne with the hypothesis hK1 replaced by Theorem 9.8.4, (N1), (N2) and the condition that the pair is in (O)_G. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Corollary 9.77.4, part 4, for a pair of 𝒫_m. This is T5FullGoodRing.hasPropertyM_iff_isKindOne with the hypothesis hK1 replaced by (N1) in the form of Definition 9.8.1, (N2) and the condition that the pair is in (O)_G. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5KindOneM.propertyMClassOG_iff
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Corollary 9.77.4, part 1. Assume Theorem 9.8.4. Then GAP_m holds for each m if and only if (N1) and (N2) hold and KindOneClassOG holds for each m. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Corollary 9.77.4, part 1, with no named hypothesis. GAP_m holds for each m if and only if (N1) in the form of Definition 9.8.1 (T5TauAlgebraic.ClassONOneCl) and (N2) hold and KindOneClassOG holds for each m. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7BoundedArcs.piPart
       kind: definition
       status: proved
@@ -39453,3 +39453,71 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 5, the last claim, of the handbook: 17 - 7 sqrt(2) > Lambda.'
+    - name: Singularity.T5TauAlgebraic.forall_memClosure_iff_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. Lemma 9.60.1. Let E ⊆ G be subfields of Ω with G/E algebraic. Then E ⊆ cl(B) if and only if G ⊆ cl(B). The closure is algebraically closed in Ω (Lemma 9.8.2, part 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TauAlgebraic.isInClosure_iff_forall_mem_fieldRange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. F ⊆ cl(B) if and only if each element of ι F lies in cl(B). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TauAlgebraic.isAlgebraic_fieldRange
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. If Ω is algebraic over F, then each element of Ω is algebraic over ι F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TauAlgebraic.isInClosure_iff_forall_memClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. Lemma 9.60.1 in Ω. If Ω is algebraic over F, then F ⊆ cl(B) if and only if Ω ⊆ cl(B). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TauAlgebraic.isInClosure_iff_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. Lemma 9.60.1 for two fields. If Ω is algebraic over F and over G, then F ⊆ cl(B) if and only if G ⊆ cl(B). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TauAlgebraic.IsTauOneIn
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. The invariant τ_X(F) is 1 (Definition 9.8.1, in Ω): F ⊆ cl(K₀(c)) for some c ∈ Ω, and F ⊄ cl(K₀), with K₀ = k(X).'
+    - name: Singularity.T5TauAlgebraic.isTauOneIn_iff_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. Lemma 9.60.1, the invariant. If Ω is algebraic over F and over G, then τ_X(F) = 1 if and only if τ_X(G) = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TauAlgebraic.ClassONOneCl
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. The statement (N1) of Section 9.46 with τ as in Definition 9.8.1: the data of each field of (O) with τ(F) = 1 are bi-closed. This is a definition of a proposition, not an axiom. It gives T5ClassO.ClassONOne, and the two are equivalent under Theorem 9.8.4.'
+    - name: Singularity.T5TauAlgebraic.isTauOneIn_fieldIn_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. Lemma 9.60.1 at K''''. For a henselian presentation, τ(K'''') = 1 if and only if τ_x(F) = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TauAlgebraic.isTauOneIn_fieldIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. Lemma 9.74.3, part 1, the invariant, by Lemma 9.60.1. For a pair of (O)_G and a henselian presentation, τ(K'''') = 1 in the form of Definition 9.8.1. Theorem 9.8.4 is not used. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TauAlgebraic.isDescentDatum_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. Theorem 9.66.6, part 1, the transfer of data. Let K ⊆ ι F with h(K) = h(ι F). A datum of Theorem 9.4.6 for K is a datum for F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TauAlgebraic.isClassO_fieldIn_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. Theorem 9.66.6, part 1, the class (O). Let (F, x) be a pair of (O)_G and let (t₁'''', t₂'''') be a henselian presentation with K'''' ⊆ ι F. Then K'''' lies in (O), with no named hypothesis. (C) and data of Theorem 9.4.6 go from K'''' to F, and a generating good pair of K'''' is an exchange pair (Proposition 9.46.1, part 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TauAlgebraic.isClassO_and_isTauOneIn_fieldIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. Theorem 9.66.6, part 1. For a pair of (O)_G and a henselian presentation with K'''' ⊆ ι F, K'''' lies in (O) and τ(K'''') = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TauAlgebraic.isClassOG_of_isClassO_of_isTauOneIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. Proposition 9.66.7, part 1, with τ as in Definition 9.8.1. A field of (O) with τ = 1 is a pair of (O)_G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TauAlgebraic.classONOne_of_classONOneCl
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. ClassONOneCl gives T5ClassO.ClassONOne, with no named hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TauAlgebraic.classONOneCl_iff_classONOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. Under Theorem 9.8.4 (T5HenselDescent.TwoAgainstOne), ClassONOneCl is equivalent to T5ClassO.ClassONOne. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5TauAlgebraic.classONOneCl_of_propertyMClassOG
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. Proposition 9.66.7, part 3, for (N1) in the form of Definition 9.8.1. GAP_m for each m gives ClassONOneCl. The axioms are propext, Classical.choice and Quot.sound.'
