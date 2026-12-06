@@ -819,6 +819,7 @@ import Singularity.Valuation.T5CoefficientCriterion
 import Singularity.Valuation.T5FarFirstCoordinate
 import Singularity.Valuation.T5ConditionC
 import Singularity.Valuation.T5KindsTwoToFour
+import Singularity.Valuation.T5TauAlgebraic
 import Singularity.Valuation.T5ContinuousBiClosed
 import Singularity.Valuation.T5DensePurelyInseparable
 import Singularity.Valuation.T5FrobeniusLadder

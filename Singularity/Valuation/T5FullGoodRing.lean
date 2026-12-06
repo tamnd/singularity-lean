@@ -719,7 +719,7 @@ theorem not_kinds_of_hasPropertyM (hp : p.Prime)
   T5KindOne.not_kinds_of_hasPropertyM (fullGoodRingOfPropertyM p) hp hW hk hV hres hfg hm htr hx
     hfree hfull hM
 
-/-- **Corollary 9.77.4, part 4** (Volume 9 of the handbook). Let M hold on each pair of kind (K1), as Theorem 9.66.6, part 3, gives under (N1) and (N2). Then M(`F`) holds if and only if the pair has kind (K1). The conclusion of Theorem 9.66.6, part 3, at this pair is the hypothesis `hK1`. On (O)_G, `Singularity.T5KindOneM.hasPropertyM_iff_isKindOne` is this result without `hK1`, under (N1), (N2) and Theorem 9.8.4. -/
+/-- **Corollary 9.77.4, part 4** (Volume 9 of the handbook). Let M hold on each pair of kind (K1), as Theorem 9.66.6, part 3, gives under (N1) and (N2). Then M(`F`) holds if and only if the pair has kind (K1). The conclusion of Theorem 9.66.6, part 3, at this pair is the hypothesis `hK1`. On (O)_G, `Singularity.T5KindOneM.hasPropertyM_iff_isKindOne` is this result without `hK1`, under (N1) and (N2). -/
 theorem hasPropertyM_iff_isKindOne (hp : p.Prime)
     (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
     (hV : ringKrullDim V = 1)
