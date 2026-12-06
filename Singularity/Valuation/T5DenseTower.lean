@@ -5,6 +5,8 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Valuation.T5DescentStates
 import Singularity.Valuation.T9TaylorBound
 import Singularity.Valuation.PolynomialState
+import Singularity.Valuation.T5Bridge
+import Singularity.Valuation.T5Perturb
 
 /-!
 # The limit step along a dense tower, for Target T5
@@ -21,6 +23,7 @@ The fields are `k ⊆ F ⊆ Ω`, and `W` is a valuation subring of `Ω`. The val
 * `Singularity.T5DenseTower.IsApprox`: the hypotheses 1 and 2 of Lemma 9.85.12 for one polynomial, in the form that the proof uses.
 * `Singularity.T5DenseTower.IsLevel`: a level of a dense tower (Setting 9.85.11 and Remark 9.85.16).
 * `Singularity.T5DenseTower.IsDenseTower`: the levels contain elements as close to `t` as we like (the density hypothesis of Setting 9.85.11).
+* `Singularity.T5DenseTower.IsFexTower`: the tower `F(r_n)` at `F_ex`, with one named hypothesis for each handbook statement that the paragraph "At `F_ex`" after Setting 9.85.11 uses.
 
 ## Main results
 
@@ -28,12 +31,15 @@ The fields are `k ⊆ F ⊆ Ω`, and `W` is a valuation subring of `Ω`. The val
 * `Singularity.T5DenseTower.exists_isState_of_approx`: Steps 3 and 4 of the proof of Theorem 9.85.14, at one level.
 * `Singularity.T5DenseTower.hasPropertyMIn_of_isDenseTower`: Theorem 9.85.14, for a family of levels.
 * `Singularity.T5DenseTower.hasPropertyMh_of_isDenseTower`: Theorem 9.85.14, the property M^h(`F`).
-* `Singularity.T5DenseTower.exists_isState_of_isDenseTower`: the claim after Setting 9.85.11, `F` has a state.
+* `Singularity.T5DenseTower.exists_isState_of_transcendental`: the claim after Setting 9.85.11, `F` has a state.
 * `Singularity.T5DenseTower.questionAt_iff_hasPropertyM_of_isDenseTower`: Remark 9.85.26, item 2, for a field with a dense tower.
+* `Singularity.T5DenseTower.isLevel_of_le`: a level from a subfield `L` of `Ω` (Remark 9.85.16).
+* `Singularity.T5DenseTower.hasPropertyMh_of_isFexTower`: Corollary 9.85.15, M^h(`F_ex`), from the named hypotheses `IsFexTower`.
+* `Singularity.T5DenseTower.questionAt_iff_hasPropertyM_of_isFexTower`: Remark 9.85.26, item 2, at `F_ex`: Question 9.85.25 at `F_ex` is equivalent to M(`F_ex`).
 
 ## What is not proved
 
-The construction of the tower `r_n` of Section 9.71 is not in Lean (`Singularity.T5ExchangeFailure.ExchangeFailureFieldExists`). So at `F_ex` the tower is an input: the statements at `F_ex` take the levels `F(r_n)` as named hypotheses, after the handbook statements that give them.
+The construction of the tower `r_n` of Section 9.71 is not in Lean (`Singularity.T5ExchangeFailure.ExchangeFailureFieldExists`). So at `F_ex` the tower is an input: the statements at `F_ex` take the levels `F(r_n)` as the named hypotheses of `IsFexTower`, after the handbook statements that give them (Step 8 of the proof of Theorem 9.71.8, Theorem 9.71.8, part 6, and Theorem 3.48.7 or Theorem 4.1.1). M(`U`) for the base `U = k(x, t_2)` is also a hypothesis (Theorem 3.48.7 or Theorem 4.1.1).
 
 ## References
 
@@ -540,7 +546,229 @@ theorem hasPropertyMIn_of_isDenseTower (B : IntermediateField k F) {t : F}
   · exact Finset.mem_insert_of_mem (Finset.mem_union_right _ hs)
   · exact Finset.mem_insert_of_mem (Finset.mem_union_right _ hs')
 
+/-- **The claim after Setting 9.85.11** (Volume 9 of the handbook), `F` has a state. Let `t ∈ F` be transcendental over `B` with `F = B(t)`, let `B` have a state and elements `π ≠ 0` of arbitrarily small value. Then `F` has a state. It is the state `R_B[w]_{(𝔪, w)}` of Lemma 9.85.12 with `w = t / π'` and `v(t) < v(π')`. -/
+theorem exists_isState_of_transcendental (B : IntermediateField k F) {t : F}
+    (htr : Transcendental B t) (hadj : IntermediateField.adjoin B {t} = ⊤)
+    (hB : ∃ (A : Subalgebra k B) (D : Finset A),
+      IsState ((W.comap (algebraMap F Ω)).comap (algebraMap B F)) A D)
+    (hsmall : ∀ y : Ω, y ≠ 0 → ∃ π : B, π ≠ 0 ∧
+      W.valuation (algebraMap F Ω π) < W.valuation y) :
+    ∃ (A : Subalgebra k F) (D : Finset A), IsState (W.comap (algebraMap F Ω)) A D := by
+  obtain ⟨RB, DB, hRB⟩ := hB
+  have ht0 : t ≠ 0 := fun h => htr ⟨X, X_ne_zero, by rw [h, aeval_X]⟩
+  have hT0 : algebraMap F Ω t ≠ 0 := (_root_.map_ne_zero _).mpr ht0
+  obtain ⟨π, hπ0, hπ⟩ := hsmall _ (inv_ne_zero hT0)
+  have hw : (W.comap (algebraMap F Ω)).valuation
+      ((t - algebraMap B F 0) / algebraMap B F π⁻¹) < 1 := by
+    rw [map_zero, sub_zero, map_inv₀, div_inv_eq_mul, valuation_comap_lt_one_iff, map_mul,
+      Valuation.map_mul]
+    rw [Valuation.map_inv] at hπ
+    have hv0 : 0 < W.valuation (algebraMap F Ω t) :=
+      zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hT0)
+    calc W.valuation (algebraMap F Ω t) * W.valuation (algebraMap F Ω (algebraMap B F π))
+        < W.valuation (algebraMap F Ω t) * (W.valuation (algebraMap F Ω t))⁻¹ :=
+          mul_lt_mul_of_pos_left hπ hv0
+      _ = 1 := mul_inv_cancel₀ hv0.ne'
+  obtain ⟨R', D', hR', -⟩ := exists_isState_approx (k := k) (W.comap (algebraMap F Ω)) htr hadj
+    (inv_ne_zero hπ0) hw hRB
+  exact ⟨R', D', hR'⟩
+
+/-- **Elements of small value in rank one.** Let the valuation of `F` have rank one, and let `B ⊆ F` have an element `e ≠ 0` with `v(e) < 1`. Then `B` has elements `π ≠ 0` of arbitrarily small value: the powers of `e`. -/
+theorem exists_valuation_lt_of_rankOne [Algebra.IsAlgebraic F Ω]
+    (hV : ringKrullDim (W.comap (algebraMap F Ω)) = 1) {B : IntermediateField k F} {e : B}
+    (he0 : e ≠ 0) (he : W.valuation (algebraMap F Ω e) < 1) :
+    ∀ y : Ω, y ≠ 0 → ∃ π : B, π ≠ 0 ∧ W.valuation (algebraMap F Ω π) < W.valuation y := by
+  intro y hy
+  obtain ⟨n, hn⟩ := exists_valuation_pow_lt_of_comap_eq rfl hV he hy
+  refine ⟨e ^ n, pow_ne_zero n he0, ?_⟩
+  rw [SubmonoidClass.coe_pow, map_pow, map_pow]
+  exact hn
+
+/-- **Theorem 9.85.14** (Volume 9 of the handbook, the limit step), the property M^h(`F`). Let `t ∈ F` be transcendental over `B ⊆ F` with `F = B(t)`, let `B` have a state and elements `π ≠ 0` of arbitrarily small value, and let the fields `G ∈ Ext(F)` carry a dense tower. Then M^h(`F`) holds. -/
+theorem hasPropertyMh_of_isDenseTower (B : IntermediateField k F) {t : F}
+    (htr : Transcendental B t) (hadj : IntermediateField.adjoin B {t} = ⊤)
+    (hB : ∃ (A : Subalgebra k B) (D : Finset A),
+      IsState ((W.comap (algebraMap F Ω)).comap (algebraMap B F)) A D)
+    (hsmall : ∀ y : Ω, y ≠ 0 → ∃ π : B, π ≠ 0 ∧
+      W.valuation (algebraMap F Ω π) < W.valuation y)
+    (hdense : IsDenseTower W B t (henselExt F W)) : HasPropertyMh k F W :=
+  hasPropertyMIn_of_isDenseTower B htr hadj (exists_isState_of_transcendental B htr hadj hB hsmall)
+    hsmall hdense
+
+/-- **Remark 9.85.26, item 2** (Volume 9 of the handbook), for a field with a dense tower. In the setting of Theorem 9.85.14, a positive answer to Question 9.85.25 at `F` is equivalent to M(`F`). -/
+theorem questionAt_iff_hasPropertyM_of_isDenseTower (B : IntermediateField k F) {t : F}
+    (htr : Transcendental B t) (hadj : IntermediateField.adjoin B {t} = ⊤)
+    (hB : ∃ (A : Subalgebra k B) (D : Finset A),
+      IsState ((W.comap (algebraMap F Ω)).comap (algebraMap B F)) A D)
+    (hsmall : ∀ y : Ω, y ≠ 0 → ∃ π : B, π ≠ 0 ∧
+      W.valuation (algebraMap F Ω π) < W.valuation y)
+    (hdense : IsDenseTower W B t (henselExt F W)) :
+    QuestionAt k F W ↔ HasPropertyM k (W.comap (algebraMap F Ω)) :=
+  questionAt_iff_hasPropertyM (hasPropertyMh_of_isDenseTower B htr hadj hB hsmall hdense)
+
+/-! ### Levels from subfields of `Ω` -/
+
+/-- The subfield `L ⊆ Ω` with `L ⊆ G`, seen as a subfield of `G`, is isomorphic to `L`. -/
+noncomputable def comapEquiv (L : IntermediateField k Ω) (hLG : ∀ z ∈ L, z ∈ G) :
+    L.comap (IsScalarTower.toAlgHom k G Ω) ≃ₐ[k] L where
+  toFun z := ⟨((z : G) : Ω), z.2⟩
+  invFun y := ⟨⟨y, hLG y y.2⟩, y.2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_mul' _ _ := rfl
+  map_add' _ _ := rfl
+  commutes' c := Subtype.ext (IsScalarTower.algebraMap_apply k G Ω c).symm
+
+/-- **A level from a subfield of `Ω`** (Remark 9.85.16 of the handbook). Let `L ⊆ Ω` be a subfield with `B ⊆ L ⊆ G`, with `t` transcendental over `L`, with `G ⊆ L(t)` and with M(`L`). Then `L`, seen as a subfield of `G`, is a level. -/
+theorem isLevel_of_le {B : IntermediateField k F} {t : F} (L : IntermediateField k Ω)
+    (hLG : ∀ z ∈ L, z ∈ G) (hB : ∀ x : B, algebraMap F Ω x ∈ L)
+    (htr : Transcendental L (algebraMap F Ω t))
+    (hG : ∀ z ∈ G, z ∈ IntermediateField.adjoin L {algebraMap F Ω t})
+    (hM : HasPropertyM k (W.comap (algebraMap L Ω))) :
+    IsLevel W B t G (L.comap (IsScalarTower.toAlgHom k G Ω)) := by
+  let V := L.comap (IsScalarTower.toAlgHom k G Ω)
+  let e : V ≃ₐ[k] L := comapEquiv L hLG
+  have hmapV : ∀ (p : V[X]) (z : G), algebraMap G Ω (aeval z p) =
+      aeval (algebraMap G Ω z) (p.map (e : V →+* L)) := by
+    intro p z
+    have hf : (algebraMap G Ω).comp (algebraMap V G) = (algebraMap L Ω).comp (e : V →+* L) :=
+      RingHom.ext fun _ => rfl
+    rw [aeval_def, aeval_def, eval₂_map, hom_eval₂, hf]
+  have hmapL : ∀ (p : L[X]) (z : G), algebraMap G Ω (aeval z (p.map (e.symm : L →+* V))) =
+      aeval (algebraMap G Ω z) p := by
+    intro p z
+    have hf : (algebraMap G Ω).comp ((algebraMap V G).comp (e.symm : L →+* V)) =
+        algebraMap L Ω := RingHom.ext fun _ => rfl
+    rw [aeval_def, aeval_def, eval₂_map, hom_eval₂, hf]
+  refine ⟨fun x => hB x, ?_, ?_, ?_⟩
+  · rw [eq_top_iff]
+    intro z _
+    obtain ⟨p, q, hpq⟩ := (IntermediateField.mem_adjoin_simple_iff L _).mp (hG z z.2)
+    refine (IntermediateField.mem_adjoin_simple_iff V _).mpr
+      ⟨p.map (e.symm : L →+* V), q.map (e.symm : L →+* V), ?_⟩
+    apply (algebraMap G Ω).injective
+    rw [map_div₀, hmapL, hmapL]
+    exact hpq
+  · rintro ⟨p, hp0, hp⟩
+    refine htr ⟨p.map (e : V →+* L), (Polynomial.map_ne_zero_iff (e : V →+* L).injective).mpr hp0,
+      ?_⟩
+    have h := hmapV p (algebraMap F G t)
+    rw [hp, map_zero] at h
+    exact h.symm
+  · exact T5Perturb.hasPropertyM_of_algEquiv (e := e.symm)
+      (fun _ => Iff.rfl) hM
+
 end Tower
+
+/-! ### The tower `F(r_n)` at `F_ex` -/
+
+section Fex
+
+variable {k F Ω : Type*} [Field k] [Field F] [Field Ω] [Algebra k F] [Algebra F Ω] [Algebra k Ω]
+  [IsScalarTower k F Ω] {W : ValuationSubring Ω}
+
+variable (k) in
+/-- **The tower `F(r_n)` at `F_ex`** (Volume 9 of the handbook, the paragraph "At `F_ex`" after Setting 9.85.11, and Remark 9.85.16). The field `F = k(x, t_1, t_2)` is `F_ex`, the base is `U = k(x, t_2)`, and `t = t_1`. For each `n` the family gives the field `G n = F(r_n)` and its subfield `L n = K_0(r_n)`, with `K_0 = k(x)`. The construction of `r_n` is not in Lean, so the properties of the levels are hypotheses. Each field names the handbook statement that gives it. -/
+structure IsFexTower (W : ValuationSubring Ω) {m : ℕ} (x : Fin m → F) (t₁ t₂ : F)
+    (G : ℕ → IntermediateField F Ω) (L : ℕ → IntermediateField k Ω) : Prop where
+  /-- Step 8 of the proof of Theorem 9.71.8: `r_n ∈ A(U) ⊆ F^h`, so `F(r_n)` is finite over `F` and lies in `F^h`. -/
+  mem_henselExt : ∀ n, G n ∈ henselExt F W
+  /-- The field `K_0(r_n)` lies in `F(r_n)`. -/
+  le : ∀ n, ∀ z ∈ L n, z ∈ G n
+  /-- The field `K_0(r_n)` contains `K_0 = k(x)`. -/
+  mem_x : ∀ n i, algebraMap F Ω (x i) ∈ L n
+  /-- Step 8 of the proof of Theorem 9.71.8: `t_2 = R_n(r_n)` lies in `K_0(r_n)`. -/
+  mem_t₂ : ∀ n, algebraMap F Ω t₂ ∈ L n
+  /-- The field `F(r_n)` is `K_0(r_n)(t_1)`, since `F = K_0(t_1, t_2)` and `t_2 ∈ K_0(r_n)`. -/
+  le_adjoin : ∀ n, ∀ z ∈ G n, z ∈ IntermediateField.adjoin (L n) {algebraMap F Ω t₁}
+  /-- The element `t_1` is transcendental over `K_0(r_n)`, since `K_0(r_n)` is algebraic over `U` (Step 8 of the proof of Theorem 9.71.8) and `t_1` is transcendental over `U`. -/
+  transcendental : ∀ n, Transcendental (L n) (algebraMap F Ω t₁)
+  /-- Theorem 3.48.7 (for `m = 2`) or Theorem 4.1.1 (a value group of corank one): M(`K_0(r_n)`). -/
+  hasPropertyM : ∀ n, HasPropertyM k (W.comap (algebraMap (L n) Ω))
+  /-- Theorem 9.71.8, part 6: the elements `b_n = S_{n,0}(r_n) ∈ K_0(r_n)` have `v(t_1 - b_n) → 0`. -/
+  dense : ∀ y : Ω, y ≠ 0 → ∃ n, ∃ b ∈ L n, W.valuation (algebraMap F Ω t₁ - b) < W.valuation y
+
+variable {m : ℕ} {x : Fin m → F} {t₁ t₂ : F}
+
+/-- The base `U = k(x, t_2)` of the tower at `F_ex`. -/
+abbrev fexBase (x : Fin m → F) (t₂ : F) : IntermediateField k F :=
+  IntermediateField.adjoin k (insert t₂ (Set.range x))
+
+omit [Algebra k Ω] [IsScalarTower k F Ω] in
+/-- At `F_ex` the field `F` is `U(t_1)`. -/
+theorem adjoin_fexBase_eq_top (h : IsRationalSecondLevel k (W.comap (algebraMap F Ω)) x t₁ t₂) :
+    IntermediateField.adjoin (fexBase (k := k) x t₂) {t₁} = ⊤ := by
+  rw [← IntermediateField.restrictScalars_eq_top_iff (K := k), fexBase,
+    IntermediateField.adjoin_adjoin_left, Set.union_singleton, Set.insert_comm]
+  exact h.2.2.2.2.2.2
+
+/-- **The tower `F(r_n)` is a dense tower** (Volume 9, the paragraph "At `F_ex`" after Setting 9.85.11, and Remark 9.85.16 of the handbook). -/
+theorem IsFexTower.isDenseTower {G : ℕ → IntermediateField F Ω} {L : ℕ → IntermediateField k Ω}
+    (hT : IsFexTower k W x t₁ t₂ G L) : IsDenseTower W (fexBase (k := k) x t₂) t₁ (henselExt F W) := by
+  intro y hy
+  obtain ⟨n, b, hb, hlt⟩ := hT.dense y hy
+  have hU : fexBase (k := k) x t₂ ≤ (L n).comap (IsScalarTower.toAlgHom k F Ω) := by
+    rw [fexBase, IntermediateField.adjoin_le_iff]
+    exact Set.insert_subset_iff.mpr ⟨hT.mem_t₂ n, Set.range_subset_iff.mpr (hT.mem_x n)⟩
+  exact ⟨G n, hT.mem_henselExt n, _, isLevel_of_le (L n) (hT.le n) (fun u => hU u.2)
+    (hT.transcendental n) (hT.le_adjoin n) (hT.hasPropertyM n), ⟨⟨b, hT.le n b hb⟩, hb⟩, hlt⟩
+
+omit [Algebra k Ω] [IsScalarTower k F Ω] in
+/-- At `F_ex` with `m ≥ 1` the base `U` has an element `e ≠ 0` with `v(e) < 1`: one of `x_0` and `x_0⁻¹`. -/
+theorem exists_fexBase_valuation_lt_one (hm : 0 < m)
+    (h : IsRationalSecondLevel k (W.comap (algebraMap F Ω)) x t₁ t₂) :
+    ∃ e : fexBase (k := k) x t₂, e ≠ 0 ∧ W.valuation (algebraMap F Ω e) < 1 := by
+  set i : Fin m := ⟨0, hm⟩
+  have hx0 : x i ≠ 0 := h.1.1 i
+  have hxU : x i ∈ fexBase (k := k) x t₂ :=
+    IntermediateField.subset_adjoin _ _ (Set.mem_insert_of_mem _ (Set.mem_range_self i))
+  have hne : (W.comap (algebraMap F Ω)).valuation (x i) ≠ 1 := by
+    intro h1
+    have hprod : ∏ j, x j ^ (Pi.single i 1 : Fin m → ℤ) j = x i := by
+      rw [Finset.prod_eq_single i (fun j _ hj => by rw [Pi.single_eq_of_ne hj, zpow_zero])
+        (fun hi => absurd (Finset.mem_univ i) hi), Pi.single_eq_same, zpow_one]
+    have h0 := h.1.2 (Pi.single i 1) (by rw [hprod]; exact h1)
+    have := congrFun h0 i
+    rw [Pi.single_eq_same, Pi.zero_apply] at this
+    exact one_ne_zero this
+  have hv0 : 0 < (W.comap (algebraMap F Ω)).valuation (x i) :=
+    zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hx0)
+  rcases lt_or_gt_of_ne hne with hlt | hgt
+  · refine ⟨⟨x i, hxU⟩, fun h0 => hx0 (congrArg Subtype.val h0), ?_⟩
+    exact (valuation_comap_lt_one_iff _ _ _).mp hlt
+  · refine ⟨⟨x i, hxU⟩⁻¹, inv_ne_zero fun h0 => hx0 (congrArg Subtype.val h0), ?_⟩
+    rw [← valuation_comap_lt_one_iff]
+    change (W.comap (algebraMap F Ω)).valuation (x i)⁻¹ < 1
+    rw [Valuation.map_inv]
+    exact (inv_lt_one₀ hv0).mpr hgt
+
+/-- **Corollary 9.85.15** (Volume 9 of the handbook, the non-uniform ascent at `F_ex`), in the form of Remark 9.85.16. Let `F = k(x, t_1, t_2)` carry the data of Part T5-R with `m ≥ 1`, let the valuation have rank one, and let `F(r_n)` be a tower as in `IsFexTower`. Let M(`U`) hold for `U = k(x, t_2)` (Theorem 3.48.7 or Theorem 4.1.1). Then M^h(`F`) holds. -/
+theorem hasPropertyMh_of_isFexTower [Algebra.IsAlgebraic F Ω]
+    (hk : ∀ a : k, algebraMap k F a ∈ W.comap (algebraMap F Ω))
+    (hV : ringKrullDim (W.comap (algebraMap F Ω)) = 1) (hm : 0 < m)
+    (h : IsRationalSecondLevel k (W.comap (algebraMap F Ω)) x t₁ t₂)
+    (hU : HasPropertyM k ((W.comap (algebraMap F Ω)).comap
+      (algebraMap (fexBase (k := k) x t₂) F)))
+    {G : ℕ → IntermediateField F Ω} {L : ℕ → IntermediateField k Ω}
+    (hT : IsFexTower k W x t₁ t₂ G L) : HasPropertyMh k F W := by
+  obtain ⟨e, he0, he⟩ := exists_fexBase_valuation_lt_one hm h
+  exact hasPropertyMh_of_isDenseTower _ (T5Bridge.transcendental_swap hk h)
+    (adjoin_fexBase_eq_top h) hU.exists_isState (exists_valuation_lt_of_rankOne hV he0 he)
+    hT.isDenseTower
+
+/-- **Remark 9.85.26, item 2** (Volume 9 of the handbook), at `F_ex`. Under the hypotheses of Corollary 9.85.15, a positive answer to Question 9.85.25 at `F_ex` is equivalent to M(`F_ex`). -/
+theorem questionAt_iff_hasPropertyM_of_isFexTower [Algebra.IsAlgebraic F Ω]
+    (hk : ∀ a : k, algebraMap k F a ∈ W.comap (algebraMap F Ω))
+    (hV : ringKrullDim (W.comap (algebraMap F Ω)) = 1) (hm : 0 < m)
+    (h : IsRationalSecondLevel k (W.comap (algebraMap F Ω)) x t₁ t₂)
+    (hU : HasPropertyM k ((W.comap (algebraMap F Ω)).comap
+      (algebraMap (fexBase (k := k) x t₂) F)))
+    {G : ℕ → IntermediateField F Ω} {L : ℕ → IntermediateField k Ω}
+    (hT : IsFexTower k W x t₁ t₂ G L) :
+    QuestionAt k F W ↔ HasPropertyM k (W.comap (algebraMap F Ω)) :=
+  questionAt_iff_hasPropertyM (hasPropertyMh_of_isFexTower hk hV hm h hU hT)
+
+end Fex
 
 end T5DenseTower
 

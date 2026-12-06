@@ -41,6 +41,118 @@ sources:
     relationship: copied
     note: The definition Scheme.HasResolution is copied to Singularity/Bridge/FormalConjectures.lean under the Apache License 2.0.
     author_endorsement: false
+    - name: Singularity.T5DenseTower.exists_common_bound
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. A finite family of downward closed properties of values, each with a value not zero, has a common value not zero and at most 1.'
+    - name: Singularity.T5DenseTower.exists_valuation_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Continuity of a polynomial: if f(z) is not zero, then v(f(y)) = v(f(z)) for y close enough to z.'
+    - name: Singularity.T5DenseTower.approxCoeff
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the coefficient c_{P,i} = P^[i](b) pi^i / P(b) of Lemma 9.85.12.'
+    - name: Singularity.T5DenseTower.approxCoeff_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. The coefficient c_{P,0} is 1.'
+    - name: Singularity.T5DenseTower.aeval_div_eq_one_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. The Taylor formula P(t)/P(b) = 1 + sum over i of c_{P,i} w^i with w = (t - b)/pi.'
+    - name: Singularity.T5DenseTower.exists_isState_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Lemma 9.85.12, the approximation step: the state R_V[w] of G = V(t), in which P(t)/P(b) is a unit.'
+    - name: Singularity.T5DenseTower.IsApprox
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the hypotheses 1 and 2 of Lemma 9.85.12 for one polynomial.'
+    - name: Singularity.T5DenseTower.exists_isState_of_approx
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Theorem 9.85.14, Steps 3 and 4: one use of M(V) gives a state of G = V(t) that solves a problem whose elements are quotients of approximated polynomials.'
+    - name: Singularity.T5DenseTower.IsLevel
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: a level of a dense tower, a field G over F with a subfield V that contains B, with G = V(t), t transcendental over V and M(V) (Setting 9.85.11 and Remark 9.85.16).'
+    - name: Singularity.T5DenseTower.IsDenseTower
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the levels of a family contain elements as close to t as we like (the density hypothesis of Setting 9.85.11).'
+    - name: Singularity.T5DenseTower.levelMap
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the map from B to the subfield V of a level.'
+    - name: Singularity.T5DenseTower.algebraMap_levelMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. The map from B to V commutes with the maps to G.'
+    - name: Singularity.T5DenseTower.aeval_map_levelMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. A polynomial over B, moved to V, has the same value at t.'
+    - name: Singularity.T5DenseTower.algebraMap_eval_map_levelMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. A polynomial over B, moved to V and evaluated at y, has the same value in Omega.'
+    - name: Singularity.T5DenseTower.hasPropertyMIn_of_isDenseTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Theorem 9.85.14, the limit step, for a family of levels: each problem of F is solved by a state of some level. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5DenseTower.exists_isState_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. The claim after Setting 9.85.11: if F = B(t) with t transcendental over B, B has a state and elements of arbitrarily small value, then F has a state.'
+    - name: Singularity.T5DenseTower.exists_valuation_lt_of_rankOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. In rank one, a subfield with an element e not zero and v(e) less than 1 has elements of arbitrarily small value.'
+    - name: Singularity.T5DenseTower.hasPropertyMh_of_isDenseTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Theorem 9.85.14, the limit step: M^h(F) along a dense tower in Ext(F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5DenseTower.questionAt_iff_hasPropertyM_of_isDenseTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Remark 9.85.26, item 2, for a field with a dense tower: Question 9.85.25 at F is equivalent to M(F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5DenseTower.comapEquiv
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: a subfield L of Omega with L in G, seen as a subfield of G, is isomorphic to L.'
+    - name: Singularity.T5DenseTower.isLevel_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Remark 9.85.16: a subfield L of Omega with B in L, L in G, G in L(t), t transcendental over L and M(L) gives a level.'
+    - name: Singularity.T5DenseTower.IsFexTower
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the tower F(r_n) at F_ex (the paragraph At F_ex after Setting 9.85.11 and Remark 9.85.16), with one named hypothesis for each handbook statement that it uses: Step 8 of the proof of Theorem 9.71.8, Theorem 9.71.8, part 6, and Theorem 3.48.7 or Theorem 4.1.1.'
+    - name: Singularity.T5DenseTower.fexBase
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Definition: the base U = k(x, t_2) of the tower at F_ex.'
+    - name: Singularity.T5DenseTower.adjoin_fexBase_eq_top
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. At F_ex the field F is U(t_1).'
+    - name: Singularity.T5DenseTower.IsFexTower.isDenseTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. The tower F(r_n) at F_ex is a dense tower over U = k(x, t_2) for t_1.'
+    - name: Singularity.T5DenseTower.exists_fexBase_valuation_lt_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. At F_ex with m at least 1 the base U has an element e not zero with v(e) less than 1.'
+    - name: Singularity.T5DenseTower.hasPropertyMh_of_isFexTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Corollary 9.85.15, the non-uniform ascent at F_ex: M^h(F_ex) from the named hypotheses IsFexTower and M(U). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5DenseTower.questionAt_iff_hasPropertyM_of_isFexTower
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, the limit step along a dense tower. Remark 9.85.26, item 2, at F_ex: under the hypotheses of Corollary 9.85.15, Question 9.85.25 at F_ex is equivalent to M(F_ex). The axioms are propext, Classical.choice and Quot.sound.'
 classification:
   arxiv: [math.AG]
   msc2020: [14E15, 14B05, 13H05]

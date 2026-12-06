@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Add `Singularity/Valuation/T5ExchangeFailureParts.lean` for Target T5 (milestone S13, issue #678), Section 9.71 of the handbook. `Singularity.T5ExchangeFailureHahn.reverseApproximation_holds` proves the named statement `ReverseApproximation` (Theorem 9.71.8, part 6). `Singularity.T5ExchangeFailureHahn.FexSetting.isImmediateOver_first` and `Singularity.T5ExchangeFailureHahn.FexSetting.exists_transcendental` prove Lemma 9.5.47, part 2, for a good choice of the setting. `Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists` proves `ExchangeFailureFieldExists` from `HahnAlgClosed` and four named statements, so `FirstLevelImmediate` and `ReverseApproximation` are no longer hypotheses.
+- Add `Singularity/Valuation/T5DenseTower.lean` for Target T5 (milestone S13, issue #678), Section 9.85, Part C, of the handbook. It proves Lemma 9.85.12, Theorem 9.85.14 in the form of Remark 9.85.16, and the claim after Setting 9.85.11. At `F_ex` it proves Corollary 9.85.15, M^h(`F_ex`), from the named hypotheses `IsFexTower` on the tower `F(r_n)` and M(`k(x, t_2)`), and so Question 9.85.25 at `F_ex` is equivalent to M(`F_ex`).
 
 ## 0.10.18 - 2026-12-06
 
