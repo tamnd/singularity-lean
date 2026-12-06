@@ -4,6 +4,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.35 - 2026-12-06
+
+This release adds modules for Target T7 and the general programme. For Target T7 it adds T7ConstantHeight, the combinatorial and algebraic core of the constant heights along bounded arcs (handbook Section 11.55), and T7TranscendentalType, the parts of the transcendental type over the henselization that do not need the Hahn field (handbook Section 11.57). For the general programme it adds FrobeniusSandwich, the true parts of the Frobenius sandwich G2.3.
+
+All modules use only the standard axioms. PropertyMObstructedStep stays open.
+
 ### Added
 
 - Prove the parts of the transcendental type over the henselization that do not need the Hahn field for case D of Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7TranscendentalType.lean` (Volume 9, Section 11.57). `Singularity.T7TranscendentalType.exists_eventually_eq_of_not_isPseudoLimit` is Lemma 11.57.1, part 1, and `Singularity.T7TranscendentalType.eventually_valuation_eval_eq` and `Singularity.T7TranscendentalType.eventually_valuation_eval_lt` are Lemma 11.57.1, part 2, Kaplansky's lemma on the roots along a pseudo Cauchy sequence. `Singularity.T7TranscendentalType.isTranscendentalType_of_isAlgebraic` is the deduction of Theorem 11.57.3: if no algebraic element is a limit, then the value of each polynomial is eventually constant, by the factorization over an algebraic closure. `Singularity.T7TranscendentalType.mem_of_close` is Lemma 11.57.7, with Krasner's lemma and Volume 5, Proposition 4.5.23, as hypotheses. The module also proves Exercise 1, Proposition 11.57.2, part 2, from part 1, the forms of Theorem 11.57.8 that Lean has, and the identities of Examples 11.57.9 and 11.57.10 and Exercises 3 and 5. Proposition 11.57.2, part 1, needs the Hahn field, so it is a hypothesis.
