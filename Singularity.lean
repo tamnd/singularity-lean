@@ -834,6 +834,7 @@ import Singularity.Valuation.T5ValueAscent
 import Singularity.Valuation.T5ValueAscentFamily
 import Singularity.Valuation.T5DescentStates
 import Singularity.Valuation.T5DenseTower
+import Singularity.Valuation.T5PDegreeCompletion
 import Singularity.Valuation.T5ExchangeCellFour
 import Singularity.Valuation.T5PurelyInseparableApproximation
 import Singularity.Valuation.T5FirstCoordinate

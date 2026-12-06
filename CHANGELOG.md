@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5PDegreeCompletion.lean` for Target T5 (milestone S13, issue #678), Section 9.85, Part A, of the handbook, the `p`-degree of the completion. The setting is a complete valued field `Ω` of characteristic `p`, and `K̂` is the closure of `K` in `Ω`. `Singularity.T5PDegreeCompletion.isClosed_of_finiteDimensional` proves Lemma 9.85.1: a finite extension of a complete field is closed. `asIF_eq_adjoin_and_pDegree_eq'` proves Lemma 9.85.2: if the value group of `K` is cyclic, then `K̂ = K̂^p(π)` and `[K̂ : K̂^p] = p`. `pDegree_topologicalClosure_le` and `pDegree_topologicalClosure_le_pow` prove Theorem 9.85.3, `[F̂ : F̂^p] ≤ [K̂ : K̂^p] p^r`, with the case of the trivial valuation. `pDegree_topologicalClosure_le_pow_trdeg` proves the text after it: a finitely generated field `K` of transcendence degree `n` has `[K̂ : K̂^p] ≤ p^n`. `le_of_subset_closure_cyclic` and `not_subset_closure_cyclic_two` prove Theorem 9.85.4, part 1, and the claim of part 2 on a pair `(K, y)`, from the named statement `CompletionPDegreeLowerBound`, which is Theorem 9.71.9, part 6, at `F_ex`. The claim that `F_ex` has no flag needs Proposition 9.84.4 and stays open.
+
 ## 0.10.20 - 2026-12-06
 
 This release adds the module T0EquivariantDescent for Target T0: the commutative algebra of the equivariant form of the descent (handbook Section 14.21).

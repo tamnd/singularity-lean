@@ -38653,3 +38653,75 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.79 of the handbook, the exchange field lies in cell 4. Proposition 9.79.16, the first step: if (B, eta) is a datum of Theorem 9.4.6 and x is algebraic over B, then B is algebraic over E. It uses Theorem 9.8.4 as a hypothesis.'
+    - name: Singularity.T5PDegreeCompletion.powField
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. The field L^p inside the ambient field, the image of L under the Frobenius map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.pDegree_eq_finrank
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. The p-degree [L : L^p] is the dimension of L over the subfield L^p of the ambient field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.pDegree_eq_one_of_perfect
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. A perfect field k has [k : k^p] = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.finiteDimensional_sup_adjoin_and_finrank_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. If E is finite over A and x^p is in A for each x in a finite set s, then [E(s) : A] is at most [E : A] p^|s|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.isClosed_submodule
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. A subspace of finite dimension over a complete subfield with a valuation that is not trivial is closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.isClosed_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. Lemma 9.85.1: a finite extension of a complete field with a valuation that is not trivial is closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.completeSpace_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. Lemma 9.85.1: a finite extension of a complete field with a valuation that is not trivial is complete. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.topologicalClosure_eq_of_trivial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. The first step of the proof of Theorem 9.85.3: if the valuation is trivial on F and k is in F, then the closure of F is k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.pDegree_eq_finrank_of_subset_closure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. The core of the count of Theorem 9.85.3: if a finite extension L of C^p lies in a closed field C and is dense in C, then L = C and [C : C^p] = [L : C^p]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.pDegree_topologicalClosure_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. Theorem 9.85.3 for a valuation that is not trivial: if F is in the closure of K(y_1, ..., y_r), then [F^ : F^^p] is at most [K^ : K^^p] p^r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.pDegree_topologicalClosure_le_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. Theorem 9.85.3 as stated, with the case of the trivial valuation (repair R1): [F^ : F^^p] is at most p^(e+r). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.pDegree_topologicalClosure_le_pDegree
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. The text after Theorem 9.85.3: [K^ : K^^p] is at most [K : K^p]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.pDegree_topologicalClosure_le_pow_trdeg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. The text after Theorem 9.85.3: a finitely generated field K of transcendence degree n over a perfect field has [K^ : K^^p] at most p^n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.asIF_eq_adjoin_and_pDegree_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. Lemma 9.85.2 for a generator pi with v(pi) < 1: if the value group of K is cyclic and generated by v(pi), then K^ = K^^p(pi) and [K^ : K^^p] = p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.asIF_eq_adjoin_and_pDegree_eq'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. Lemma 9.85.2: if the value group of K is cyclic, not zero and generated by v(pi), then K^ = K^^p(pi) and [K^ : K^^p] = p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.CompletionPDegreeLowerBound
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. The named statement p^(m+1) at most [F^ : F^^p]. At F_ex it is Theorem 9.71.9, part 6, which is not in Lean. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5PDegreeCompletion.le_of_subset_closure_cyclic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. Theorem 9.85.4, part 1, relative to the named statement CompletionPDegreeLowerBound: if F is in the closure of K(y_1, ..., y_r) with a cyclic value group of K, then r is at least m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PDegreeCompletion.not_subset_closure_cyclic_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.85 of the handbook, Part A, the p-degree of the completion. Theorem 9.85.4, part 2, the claim on a pair (K, y), relative to the named statement CompletionPDegreeLowerBound with m = 2: F is not in the closure of K(y). The axioms are propext, Classical.choice and Quot.sound.'
