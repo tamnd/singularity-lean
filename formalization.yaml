@@ -39136,7 +39136,7 @@ status:
     - name: Singularity.T5FullGoodRing.hasPropertyM_iff_isKindOne
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Corollary 9.77.4, part 4. Let M hold on each pair of kind (K1) (the hypothesis hK1, from Theorem 9.66.6, part 3, which is not in Lean). Then M(F) holds if and only if the pair has kind (K1). The other direction has no named hypothesis.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Corollary 9.77.4, part 4. Let M hold on each pair of kind (K1) (the hypothesis hK1). Then M(F) holds if and only if the pair has kind (K1). The other direction has no named hypothesis. On (O)_G, Theorem 9.66.6, part 3, gives hK1 under (N1), (N2) and Theorem 9.8.4, and T5KindOneM.hasPropertyM_iff_isKindOne is the form without hK1.'
     - name: Singularity.T5FullGoodRing.isKindOne_of_isClassOG_of_hasPropertyM
       kind: theorem
       status: proved
@@ -39153,3 +39153,47 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 11.31.3 of the handbook, full good rings of corank 2 from M. Corollary 9.77.3, part 3, for Question 9.74.6, with no named hypothesis. A positive answer to Question 9.74.6 (T5KindsTwoToFour.PropertyMKindTwo) is the same as (K2-EMPTY) on (O)_G.'
+    - name: Singularity.T5KindOneM.KindOneClassOG
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Each pair of (O)_G has kind (K1) (Volume 9, Corollary 9.77.4, part 1, of the handbook). For each pair (F, x) of (O)_G with this m, there are a, b ∈ F with F ⊆ h(K₀(a, b)). This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5KindOneM.hasPresentationM_of_isClassO
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Theorem 9.66.6, part 1, in the reduced form. Let (F, x) be a pair of (O)_G and let (t₁'', t₂'') be a henselian presentation. If M(K'') holds when K'' is in (O), then M(K'') holds. A transcendental type gives a henselian good pair with M, a generating good pair gives cell 3, and a field of cell 4 outside (O) has (C) or a datum of Theorem 9.4.6. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KindOneM.hasPresentationM_of_classONOne_of_classONTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Theorem 9.66.6, part 3, at K''. Assume Theorem 9.8.4 (T5HenselDescent.TwoAgainstOne), (N1) and (N2). Then M(K'') holds for each henselian presentation of a pair of (O)_G. Theorem 9.8.4 gives τ(K'') = 1, (N1) makes the data bi-closed, and (N2) gives M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KindOneM.hasPresentationM_of_isBiClosedPresentation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Theorem 9.66.6, part 3, at K'', the bi-closed case. Assume (N2). Then M(K'') holds for each bi-closed henselian presentation of a pair of (O)_G. (N1) and Theorem 9.8.4 are not used. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KindOneM.isHenselianPresentation_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Theorem 9.66.6, part 1, the presentation. Let a, b ∈ F with F ⊆ h(K₀(a, b)). Then (ι a, ι b) is a henselian presentation of N₂. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KindOneM.hasPropertyM_of_hasPresentationM_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Theorem 9.66.6, part 2, M goes up. Let F be a function field, and let a, b ∈ F with F ⊆ h(K₀(a, b)). Then M(K₀(ι a, ι b)) gives M(F), by a valued isomorphism and Lemma 3.45.8 (T9Tower.hasPropertyM_of_le_henselization). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KindOneM.hasPropertyM_of_isKindOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Theorem 9.66.6, part 3. Assume Theorem 9.8.4 (T5HenselDescent.TwoAgainstOne), (N1) (T5ClassO.ClassONOne) and (N2) (T5ClassO.ClassONTwo). Then M holds on each pair of (O)_G of kind (K1). The three hypotheses are open named statements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KindOneM.hasPropertyM_of_isBiClosedPresentation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Theorem 9.66.6, part 3, the bi-closed case. Assume (N2). Let (F, x) be a pair of (O)_G, and let a, b ∈ F with F ⊆ h(K₀(a, b)) such that (ι a, ι b) is bi-closed. Then M(F) holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KindOneM.hasPropertyM_iff_isKindOne_of_isClassOG
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Corollary 9.77.4, part 4. Assume Theorem 9.8.4, (N1) and (N2). Then a pair of (O)_G has M if and only if it has kind (K1). The hypothesis hK1 of T5FullGoodRing.hasPropertyM_iff_isKindOne is not needed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KindOneM.hasPropertyM_iff_isKindOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Corollary 9.77.4, part 4, for a pair of 𝒫_m. This is T5FullGoodRing.hasPropertyM_iff_isKindOne with the hypothesis hK1 replaced by Theorem 9.8.4, (N1), (N2) and the condition that the pair is in (O)_G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5KindOneM.propertyMClassOG_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Corollary 9.77.4, part 1. Assume Theorem 9.8.4. Then GAP_m holds for each m if and only if (N1) and (N2) hold and KindOneClassOG holds for each m. The axioms are propext, Classical.choice and Quot.sound.'

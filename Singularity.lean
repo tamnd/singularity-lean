@@ -828,6 +828,7 @@ import Singularity.Valuation.T5ExchangeFailureParts
 import Singularity.Valuation.T5ExchangeFailureTower
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5FullGoodRing
+import Singularity.Valuation.T5KindOneM
 import Singularity.Valuation.T5KrasnerClass
 import Singularity.Valuation.T5StepCriterion
 import Singularity.Valuation.T5SeparableCellTwo
