@@ -2115,6 +2115,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 8.4.8, part 2: clause (R1) holds at w for the trivial frame under HasClosedChartsAt, from Proposition 7.3.8(1) (LinkFrame.isOpen_tube) and Lemma 8.4.5 (LinkFrame.levelFibre_eq_singleton).'
+    - name: Singularity.LinkFrame.isGradedBy_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Every additive subgroup is graded by the constant family of weight spaces equal to the whole group. A helper for the trivial torus of Definition 12.1.1.'
+    - name: Singularity.LinkFrame.trivialFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 12.1.1: the trivial frame on a normal integral variety Y with an invertible ideal pi such that Y is regular off V(pi), with the trivial torus, whose only weight space is the function field, and the trivial chain.'
+    - name: Singularity.LinkFrame.isTrivial_trivialFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 12.1.1: the trivial frame has the trivial torus and the trivial chain.'
+    - name: Singularity.LinkFrame.n_le_of_topologicalKrullDim_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The effective dimension n(A) of a link frame is at most the dimension of its variety, from trdeg_k K = n(A) + j(A) (Lemma 11.1.2(4)) and dim X = trdeg_k K. Used for the trivial frames in Exercise 12.6.1 and Step 1 of the proof of Theorem 8.5.1.'
+    - name: Singularity.GlobalRTrivialInDim.exists_controls
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The absolute form of global property (R) for the trivial frame on (Y, pi), Y of dimension at most n: every ideal J supported in V(pi) is controlled at every point of the link L(Y, pi) by one ideal I supported in V(pi). This is how global property (R) enters Proposition 12.1.2 and Step 2 of the proof of Theorem 12.3.1.'
     - name: Singularity.Toric.cone
       kind: definition
       status: proved

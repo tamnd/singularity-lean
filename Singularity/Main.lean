@@ -67,6 +67,7 @@ import Singularity.Frames.Integral
 import Singularity.Frames.OneBlowupMain
 import Singularity.Frames.ReductionMain
 import Singularity.Frames.PropertyRCases
+import Singularity.Frames.TrivialFrames
 import Singularity.Frames.Toric
 import Singularity.Reduction.StrongResolution
 import Singularity.Reduction.Principalization
