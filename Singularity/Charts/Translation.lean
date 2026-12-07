@@ -9,7 +9,7 @@ import Singularity.Flows.Radius
 /-!
 # The radius of a coordinate translation
 
-This file proves Lemma 20.1.9(a) of Volume 10. Let `α` be a coordinate translation along the coordinate `ξ_l` of a regular local chart of `L`, with normalizer `n_l`. Its radius `r(α)` is the supremum of the `ρ > 0` at which `α` is norm-nonincreasing (Definition 20.1.7(c)). The set of such `ρ` is empty or the interval `(0, r(α)]`, and `r(α) ≤ |ξ_l| / |n_l| ≤ 1`, with `r(α) ≤ |y_j| < 1` along a non-monomial coordinate `y_j`.
+This file proves Lemma 20.1.9 of Volume 10. Let `α` be a coordinate translation along the coordinate `ξ_l` of a regular local chart of `L`, with normalizer `n_l`. Its radius `r(α)` is the supremum of the `ρ > 0` at which `α` is norm-nonincreasing (Definition 20.1.7(c)). The set of such `ρ` is empty or the interval `(0, r(α)]`, and `r(α) ≤ |ξ_l| / |n_l| ≤ 1`, with `r(α) ≤ |y_j| < 1` along a non-monomial coordinate `y_j`.
 
 ## Main definitions and results
 
@@ -17,10 +17,11 @@ This file proves Lemma 20.1.9(a) of Volume 10. Let `α` be a coordinate translat
 * `Charts.IsCoordinateTranslation.radius`: the radius `r(α)`, the radius of this Hasse-Schmidt map in the sense of Definition 18.3.2.
 * `Charts.IsCoordinateTranslation.isNormNonincreasingAt_iff`: `α` is norm-nonincreasing at `ρ` exactly when `ρ ≤ r(α)`.
 * `Charts.IsCoordinateTranslation.radius_le`, `Charts.IsCoordinateTranslation.radius_le_one`, `Charts.IsCoordinateTranslation.radius_le_absVal_y`: the bounds of Lemma 20.1.9(a).
+* `HasseSchmidtMap.isIsometricAt_of_isFractionRing`, `Charts.IsCoordinateTranslation.isNormNonincreasingAt_of_isFractionRing`: Lemma 20.1.9(b), it is enough to test a ring whose fraction field is `L`.
 
 ## The choices
 
-The radius is the radius of Definition 18.3.2, `Singularity.HasseSchmidtMap.radius` of `Singularity/Flows/Radius.lean`, for the absolute value of `Ω` restricted to `L`, so it takes values in `[0, ∞]`. It is defined from the proof that `α` is a coordinate translation, which provides the constant term that a Hasse-Schmidt map needs; it depends only on `α`. The statement about tight translations in Lemma 20.1.9(a) and part (b) are not proved here.
+The radius is the radius of Definition 18.3.2, `Singularity.HasseSchmidtMap.radius` of `Singularity/Flows/Radius.lean`, for the absolute value of `Ω` restricted to `L`, so it takes values in `[0, ∞]`. It is defined from the proof that `α` is a coordinate translation, which provides the constant term that a Hasse-Schmidt map needs; it depends only on `α`. Part (b) is proved for any Hasse-Schmidt map of a field and any ring with that fraction field, by induction on the degree, which avoids inverting `1 + G` in `L⟦X⟧`. The statement about tight translations in Lemma 20.1.9(a) is not proved here.
 -/
 
 open NNReal ENNReal
@@ -28,6 +29,57 @@ open NNReal ENNReal
 universe u
 
 namespace Singularity
+
+namespace HasseSchmidtMap
+
+variable {K : Type*} [Field K] {v : Valuation K ℝ≥0} (θ : HasseSchmidtMap K)
+
+/-- If `b f = a` with `b ≠ 0`, and `a` and `b` satisfy the bound of Definition 18.3.2 at `Λ`, then so does `f`. The proof is by induction on `m`, from the Leibniz formula `θ_m(a) = b θ_m(f) + Σ_{i ≥ 1} θ_i(b) θ_{m - i}(f)`. -/
+theorem coeff_mul_pow_le_of_mul_eq {Λ : ℝ≥0} {a b f : K} (hb : b ≠ 0) (hab : b * f = a)
+    (ha : ∀ m, v (θ.coeff m a) * Λ ^ m ≤ v a) (hb' : ∀ m, v (θ.coeff m b) * Λ ^ m ≤ v b)
+    (m : ℕ) : v (θ.coeff m f) * Λ ^ m ≤ v f := by
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+  rcases Nat.eq_zero_or_pos m with rfl | hm
+  · simp only [coeff_zero_apply, pow_zero, mul_one, le_refl]
+  rcases eq_or_ne Λ 0 with rfl | hΛ
+  · simp [zero_pow hm.ne']
+  have hvb : 0 < v b := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff v).2 hb)
+  have hΛm : 0 < Λ ^ m := pow_pos (pos_iff_ne_zero.2 hΛ) m
+  have key : b * θ.coeff m f = θ.coeff m a -
+      ∑ i ∈ Finset.range m, θ.coeff (i + 1) b * θ.coeff (m - (i + 1)) f := by
+    have := θ.coeff_mul m b f
+    rw [hab, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Finset.sum_range_succ'] at this
+    simp only [coeff_zero_apply, Nat.sub_zero] at this
+    rw [this]
+    ring
+  have hbound : v (b * θ.coeff m f) ≤ v b * v f / Λ ^ m := by
+    rw [key]
+    refine Valuation.map_sub_le v ?_ (Valuation.map_sum_le v fun i hi => ?_)
+    · rw [le_div_iff₀ hΛm, ← map_mul, hab]
+      exact ha m
+    · have hi : i < m := Finset.mem_range.1 hi
+      rw [le_div_iff₀ hΛm, map_mul, ← Nat.add_sub_cancel' hi, pow_add,
+        Nat.add_sub_cancel' hi]
+      calc v (θ.coeff (i + 1) b) * v (θ.coeff (m - (i + 1)) f) * (Λ ^ (i + 1) * Λ ^ (m - (i + 1)))
+          = (v (θ.coeff (i + 1) b) * Λ ^ (i + 1)) *
+            (v (θ.coeff (m - (i + 1)) f) * Λ ^ (m - (i + 1))) := by ring
+        _ ≤ v b * v f := mul_le_mul' (hb' (i + 1)) (ih _ (by omega))
+  rw [le_div_iff₀ hΛm, map_mul, mul_assoc] at hbound
+  exact le_of_mul_le_mul_left hbound hvb
+
+/-- The subring criterion of Lemma 20.1.9(b) of Volume 10 for a Hasse-Schmidt map: if `K` is the fraction field of `R`, it is enough to check the bound of Definition 18.3.2 at `Λ` on the elements of `R`. -/
+theorem isIsometricAt_of_isFractionRing (R : Type*) [CommRing R] [Algebra R K]
+    [IsFractionRing R K] {Λ : ℝ≥0}
+    (h : ∀ (g : R) (m : ℕ), v (θ.coeff m (algebraMap R K g)) * Λ ^ m ≤ v (algebraMap R K g)) :
+    θ.IsIsometricAt v Λ := by
+  intro f m
+  obtain ⟨a, b, -, rfl⟩ := IsFractionRing.div_surjective (A := R) f
+  by_cases hb0 : algebraMap R K b = 0
+  · simp [hb0]
+  exact θ.coeff_mul_pow_le_of_mul_eq hb0 (mul_div_cancel₀ _ hb0) (h a) (h b) m
+
+end HasseSchmidtMap
 
 namespace Charts
 
@@ -196,6 +248,18 @@ theorem isNormNonincreasingAt_iff (hσ : IsRegularLocalChart L C)
     IsNormNonincreasingAt L α ρ ↔ (ρ : ℝ≥0∞) ≤ h.radius :=
   ⟨h.le_radius, fun hρ => h.isNormNonincreasingAt_radius.mono
     (ENNReal.le_toNNReal_of_coe_le hρ (ne_top_of_le_ne_top one_ne_top (h.radius_le_one hσ)))⟩
+
+/-- Lemma 20.1.9(b) of Volume 10: if `L` is the fraction field of `D`, for instance a subalgebra `D` of `L` with `Frac D = L`, and `|coeff_e α(f)| ρ^e ≤ |f|` for all `f ∈ D` and `e`, then `α` is norm-nonincreasing at `ρ`. -/
+theorem isNormNonincreasingAt_of_isFractionRing (h : IsCoordinateTranslation L C l α)
+    (D : Type*) [CommRing D] [Algebra D L] [IsFractionRing D L] {ρ : ℝ≥0}
+    (hD : ∀ (g : D) (e : ℕ), absVal (seriesCoeff L α e (algebraMap D L g)) * ρ ^ e ≤
+      absVal ((algebraMap D L g : L) : HahnSeries ℝ κ)) :
+    IsNormNonincreasingAt L α ρ :=
+  (h.isIsometricAt_iff ρ).1 (h.toHasseSchmidtMap.isIsometricAt_of_isFractionRing D fun g e => by
+    have := hD g e
+    simp only [seriesCoeff, ofAmbient_coe] at this
+    simp only [Valuation.comap_apply, HasseSchmidtMap.coeff_apply]
+    exact this)
 
 end IsCoordinateTranslation
 
