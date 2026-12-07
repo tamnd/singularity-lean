@@ -359,6 +359,7 @@ import Singularity.Valuation.T7ConstantHeight
 import Singularity.Valuation.T7TranscendentalType
 import Singularity.Valuation.T7KummerChart
 import Singularity.Valuation.T7AbhyankarSubfield
+import Singularity.Valuation.T7HenselianDescent
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof
@@ -874,6 +875,7 @@ import Singularity.Valuation.T5FexPropertyM
 import Singularity.Valuation.T5RationalKrasnerTower
 import Singularity.Valuation.T5IsolationCriterion
 import Singularity.Valuation.T5CompletionFlatness
+import Singularity.Valuation.T5CompletionKrullDim
 import Singularity.Valuation.T5FexKrasnerTower
 import Singularity.Valuation.T5PolynomialChart
 import Singularity.Valuation.T5KrasnerChartParts
@@ -1006,6 +1008,8 @@ import Singularity.Valuation.T8RelativeUniformization
 import Singularity.Valuation.T8ReductionSpine
 import Singularity.Valuation.T8GermsDE
 import Singularity.Valuation.T8CurveInvariant
+import Singularity.Valuation.T8ProductValuations
+import Singularity.Valuation.T8PreparationCusp
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction
