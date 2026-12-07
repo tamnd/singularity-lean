@@ -48,7 +48,12 @@ variable (K p) in
 abbrev pthPowerField : Subfield K := (frobenius K p).fieldRange
 
 theorem pow_mem_pthPowerField (c : K) : c ^ p ∈ pthPowerField K p :=
-  ⟨c, frobenius_def K p c⟩
+  ⟨c, frobenius_def p c⟩
+
+@[simp]
+theorem algebraMap_pthPowerField (x : pthPowerField K p) :
+    algebraMap (pthPowerField K p) K x = x :=
+  rfl
 
 /-- The element `b^p` as an element of `K^p`. -/
 def pthPowerOf (b : K) : pthPowerField K p := ⟨b ^ p, pow_mem_pthPowerField b⟩
@@ -71,7 +76,7 @@ theorem minpoly_eq {b : K} (hb : ∀ c : K, c ^ p ≠ b) :
     (monic_X_pow_sub_C _ hp.out.ne_zero)).symm
   simp [pthPowerOf]
 
-theorem isIntegral_pthPowerField {b : K} (hb : ∀ c : K, c ^ p ≠ b) :
+theorem isIntegral_pthPowerField (b : K) :
     IsIntegral (pthPowerField K p) b :=
   ⟨X ^ p - C (pthPowerOf b), monic_X_pow_sub_C _ hp.out.ne_zero, by simp [pthPowerOf]⟩
 
@@ -84,6 +89,7 @@ theorem eq_zero_of_sum_pow_mul_eq_zero {b : K} (hb : ∀ c : K, c ^ p ≠ b) (d 
   have hQ : aeval b Q = 0 := by
     rw [← h, Finset.sum_range]
     simp [Q, e]
+    rfl
   have hQ0 : Q = 0 := by
     by_contra hne
     have h1 := minpoly.degree_le_of_ne_zero F b hne hQ
@@ -91,13 +97,13 @@ theorem eq_zero_of_sum_pow_mul_eq_zero {b : K} (hb : ∀ c : K, c ^ p ≠ b) (d 
     exact absurd (h1.trans_lt (degree_sum_fin_lt e)) (lt_irrefl _)
   intro j hj
   have h2 : Q.coeff j = e ⟨j, hj⟩ := by
-    simp only [Q, finset_sum_coeff, coeff_C_mul_X_pow]
+    simp only [Q, finsetSum_coeff, coeff_C_mul_X_pow]
     rw [Finset.sum_eq_single ⟨j, hj⟩]
     · simp
     · intro i _ hi
-      rw [if_neg]
+      simp only [ite_eq_right_iff]
       intro hij
-      exact hi (Fin.ext hij.symm)
+      exact absurd (Fin.ext hij.symm) hi
     · simp
   rw [hQ0, coeff_zero] at h2
   have h3 : d j ^ p = 0 := congrArg Subtype.val h2.symm
@@ -121,6 +127,7 @@ section Derivative
 def phiG (p : ℕ) (c : ℕ → K) (b : K) : K :=
   ∑ j ∈ Finset.range p, (j : K) * c j ^ p * b ^ (j - 1)
 
+omit hp in
 /-- **Lemma 11.63.4, part 1.** For each derivation `δ` of `K` with values in a `K`-module, `δ(∑_{j < p} c_j^p b^j) = φ_g δ b`. -/
 theorem derivation_eq_phiG_smul {R M : Type*} [CommRing R] [Algebra R K] [AddCommGroup M]
     [Module K M] [Module R M] [IsScalarTower R K M] (D : Derivation R K M) (c : ℕ → K) (b : K) :
@@ -134,6 +141,7 @@ theorem derivation_eq_phiG_smul {R M : Type*} [CommRing R] [Algebra R K] [AddCom
   congr 1
   ring
 
+omit hp in
 /-- **Lemma 11.63.4, part 1, the differentials.** `dg = φ_g db` in `Ω_K`. -/
 theorem kaehler_eq_phiG_smul (R : Type*) [CommRing R] [Algebra R K] (c : ℕ → K) (b : K) :
     KaehlerDifferential.D R K (∑ j ∈ Finset.range p, c j ^ p * b ^ j) =
@@ -145,14 +153,18 @@ theorem phiG_eq_sum (c : ℕ → K) (b : K) :
     phiG p c b = ∑ j ∈ Finset.range p,
       (if j + 1 < p then ((j + 1 : ℕ) : K) * c (j + 1) else 0) ^ p * b ^ j := by
   obtain ⟨q, hq⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.sub_add_cancel hp.out.one_le).symm⟩
+  have hp0 : p ≠ 0 := hp.out.ne_zero
   have hcast : ∀ n : ℕ, ((n : K)) ^ p = n := fun n => by
-    rw [← frobenius_def, map_natCast]
-  rw [phiG, hq, Finset.sum_range_succ', Finset.sum_range_succ]
-  simp only [Nat.cast_zero, zero_mul, add_zero, lt_self_iff_false, if_false,
-    zero_pow (by rw [← hq]; exact hp.out.ne_zero), zero_mul, add_zero]
+    rw [← frobenius_def p, map_natCast]
+  rw [phiG]
+  conv_lhs => rw [hq, Finset.sum_range_succ']
+  conv_rhs => rw [hq, Finset.sum_range_succ]
+  rw [← hq]
+  simp only [Nat.cast_zero, zero_mul, add_zero, lt_self_iff_false, ↓reduceIte, zero_pow hp0]
   refine Finset.sum_congr rfl fun j hj => ?_
-  have hj' : j + 1 < q + 1 := by simpa using hj
-  rw [if_pos hj', mul_pow, ← hq, hcast, Nat.add_sub_cancel]
+  have hj' : j + 1 < p := by rw [hq]; simpa using hj
+  simp only [hj', ↓reduceIte]
+  rw [mul_pow, hcast, Nat.add_sub_cancel]
 
 /-- **Lemma 11.63.4, part 1, `φ_g ≠ 0`.** If `b ∉ K^p` and `g = ∑_{j < p} c_j^p b^j ∉ K^p`, then `φ_g ≠ 0`. -/
 theorem phiG_ne_zero {b : K} (hb : ∀ c : K, c ^ p ≠ b) (c : ℕ → K)
@@ -163,9 +175,9 @@ theorem phiG_ne_zero {b : K} (hb : ∀ c : K, c ^ p ≠ b) (c : ℕ → K)
   have hc : ∀ i, 1 ≤ i → i < p → c i = 0 := by
     intro i hi1 hip
     have := hd (i - 1) (by omega)
-    rw [if_pos (by omega), Nat.sub_add_cancel hi1] at this
+    simp only [Nat.sub_add_cancel hi1, hip, ↓reduceIte] at this
     refine (mul_eq_zero.mp this).resolve_left ?_
-    rw [Ne, CharP.cast_eq_zero_iff K p]
+    rw [CharP.cast_eq_zero_iff K p]
     exact Nat.not_dvd_of_pos_of_lt (by omega) hip
   refine hg (c 0) ?_
   rw [Finset.sum_eq_single 0]
@@ -197,9 +209,9 @@ theorem isPrincipal_map_mulLeft_iff {a : K} (ha : a ≠ 0) (N : Submodule R K) :
   · rintro ⟨e, he⟩
     refine ⟨a⁻¹ * e, ?_⟩
     have h1 : N = (N.map (LinearMap.mulLeft R a)).map (LinearMap.mulLeft R a⁻¹) := by
-      rw [Submodule.map_comp.symm.trans rfl]
       rw [← Submodule.map_comp]
-      convert (Submodule.map_id N).symm
+      conv_lhs => rw [← Submodule.map_id N]
+      congr 1
       ext x
       simp [inv_mul_cancel_left₀ ha]
     rw [h1, he, Submodule.map_span, Set.image_singleton]
@@ -215,6 +227,7 @@ theorem logJacobian_eq_map_of {A : Type*} [CommRing A] [Algebra A K]
   congr 1
   exact Set.image_congr fun δ hδ => h δ hδ
 
+omit hp in
 /-- **Lemma 11.63.4, part 2.** `J_𝒟(g) = φ_g J_𝒟(b)` for `g = ∑_{j < p} c_j^p b^j`. -/
 theorem logJacobian_eq_map {A : Type*} [CommRing A] [Algebra A K] (D : Set (Derivation A K K))
     (c : ℕ → K) (b : K) :
@@ -241,11 +254,11 @@ section Field
 theorem memPthAdjoin_mem_adjoin {b g : K} (hg : MemPthAdjoin p b g) :
     g ∈ IntermediateField.adjoin (pthPowerField K p) {b} := by
   obtain ⟨c, rfl⟩ := hg
-  refine IntermediateField.sum_mem _ fun j _ => ?_
-  refine IntermediateField.mul_mem _ ?_ ?_
+  refine sum_mem fun j _ => ?_
+  refine mul_mem ?_ ?_
   · exact IntermediateField.algebraMap_mem _ (⟨c j ^ p, pow_mem_pthPowerField _⟩ :
       pthPowerField K p)
-  · exact IntermediateField.pow_mem (IntermediateField.mem_adjoin_simple_self _ b) j
+  · exact pow_mem (IntermediateField.mem_adjoin_simple_self _ b) j
 
 /-- **Lemma 11.63.4, part 3.** If `b ∉ K^p` and `g ∈ K^p(b) \ K^p`, then `K^p(g) = K^p(b)`. -/
 theorem adjoin_eq_adjoin {b g : K} (hb : ∀ c : K, c ^ p ≠ b) (hgm : MemPthAdjoin p b g)
@@ -253,8 +266,8 @@ theorem adjoin_eq_adjoin {b g : K} (hb : ∀ c : K, c ^ p ≠ b) (hgm : MemPthAd
     IntermediateField.adjoin (pthPowerField K p) {g} =
       IntermediateField.adjoin (pthPowerField K p) {b} := by
   set F := pthPowerField K p
-  have hint := isIntegral_pthPowerField hb
-  haveI : FiniteDimensional F (IntermediateField.adjoin F {b}) :=
+  have hint := isIntegral_pthPowerField b
+  have : FiniteDimensional F (IntermediateField.adjoin F {b}) :=
     IntermediateField.adjoin.finiteDimensional hint
   have hle : IntermediateField.adjoin F {g} ≤ IntermediateField.adjoin F {b} :=
     IntermediateField.adjoin_simple_le_iff.mpr (memPthAdjoin_mem_adjoin hgm)
@@ -267,8 +280,9 @@ theorem adjoin_eq_adjoin {b g : K} (hb : ∀ c : K, c ^ p ≠ b) (hgm : MemPthAd
       IntermediateField.mem_bot]
     rintro ⟨⟨e, c, hc⟩, he⟩
     refine hg c ?_
-    rw [← he, ← hc, frobenius_def]
-    rfl
+    rw [← he]
+    show c ^ p = e
+    rw [← hc, frobenius_def]
   refine IntermediateField.eq_of_le_of_finrank_eq hle ?_
   rw [hfb]
   exact ((Nat.dvd_prime hp.out).mp hdvd).resolve_left hne
@@ -279,6 +293,7 @@ end Field
 
 section Exercise4
 
+omit hp in
 /-- **Exercise 4 of Section 11.63, the derivative.** For `g = b^2 + c^p b`, `δ g = (2 b + c^p) δ b` for each derivation `δ`. -/
 theorem exercise_11_63_4_derivation {A : Type*} [CommRing A] [Algebra A K]
     (δ : Derivation A K K) (b c : K) : δ (b ^ 2 + c ^ p * b) = (2 * b + c ^ p) * δ b := by
@@ -299,7 +314,7 @@ theorem exercise_11_63_4_ne_zero (hp3 : 3 ≤ p) {b : K} (hb : ∀ e : K, e ^ p 
     have := Nat.le_of_dvd two_pos this
     omega
   have h2p : (2 : K) ^ p = 2 := by
-    rw [← frobenius_def, map_ofNat]
+    rw [← frobenius_def p, map_ofNat]
   have hodd : Odd p := hp.out.odd_of_ne_two (by omega)
   refine hb (-c / 2) ?_
   rw [div_pow, h2p, neg_pow, hodd.neg_one_pow]

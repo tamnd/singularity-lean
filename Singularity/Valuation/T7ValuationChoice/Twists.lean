@@ -67,12 +67,10 @@ noncomputable def polyTwist : Kˣ →* (K[X] ≃ₐ[K] K[X]) where
     simp only [mul_comp, C_comp, X_comp, Units.val_mul, C_mul]
     ring
 
-attribute [local instance] IsFractionRing.idem in
 /-- **Lemma 11.63.2, part 1, the twists.** For a unit `c` of `K`, `twist c` is the automorphism of `K(t)` over `K` with `t ↦ c t`. The map `c ↦ twist c` is a homomorphism of groups. -/
 noncomputable def twist : Kˣ →* (RatFunc K ≃ₐ[K] RatFunc K) :=
   (IsFractionRing.fieldEquivOfAlgEquivHom K (RatFunc K)).comp polyTwist
 
-attribute [local instance] IsFractionRing.idem in
 /-- The twist extends the twist of `K[X]`. -/
 theorem twist_algebraMap_polynomial (c : Kˣ) (q : K[X]) :
     twist c (algebraMap K[X] (RatFunc K) q) = algebraMap K[X] (RatFunc K) (polyTwistEquiv c q) :=
@@ -173,10 +171,8 @@ theorem comap_monoTwist_X (v : Valuation (RatFunc K) Γ₀) {m : ℕ} (x : Fin m
       (∏ i, v (algebraMap K (RatFunc K) (x i)) ^ n i) * v RatFunc.X := by
   rw [Valuation.comap_apply]
   rw [show ((monoTwist x n : RatFunc K ≃ₐ[K] RatFunc K) : RatFunc K →+* RatFunc K) RatFunc.X =
-      monoTwist x n RatFunc.X from rfl, monoTwist_X, map_mul, map_prod]
-  congr 1
-  refine Finset.prod_congr rfl fun i _ => ?_
-  rw [map_zpow₀, map_zpow₀]
+      monoTwist x n RatFunc.X from rfl, monoTwist_X]
+  simp only [map_mul, map_prod, map_zpow₀]
 
 /-- **Lemma 11.63.2, part 2, the value group.** For each ring automorphism `φ` of a field, the valuation `ν ∘ φ` has the same values as `ν`. So `ν_n` has the value group `Γ` of `ν`. -/
 theorem range_comap_twist {E : Type*} [Field E] (v : Valuation E Γ₀) (φ : E ≃+* E) :
@@ -228,8 +224,9 @@ theorem exercise_11_63_1 (x : Fin 3 → Kˣ) (f : RatFunc K) :
   refine ⟨?_, (monoTwist_neg x _ f).2⟩
   have hm : monomialUnit x ![0, 0, 1] = x 2 := by
     simp [monomialUnit, Fin.prod_univ_three]
-  have h := twist_a (monomialUnit x ![0, 0, 1]) (x 0 : K) 3
-  rw [hm] at h
+  have h := twist_a (x 2) (x 0 : K) 3
+  rw [show (3 : ℕ) ^ 2 = 9 from rfl] at h
+  rw [monoTwist, hm]
   exact h
 
 end Element
@@ -239,7 +236,7 @@ end Element
 section Values
 
 /-- The value `τ_n = τ + w(n)` of `t` for the twist `ν_n`, where `τ = c₁ γ₁ + c₂ γ₂ + c₃ γ₃` and `w(n) = n₁ γ₁ + n₂ γ₂ + n₃ γ₃`. -/
-def twistValue (γ₁ γ₂ γ₃ : ℝ) (c₁ c₂ c₃ : ℚ) (n₁ n₂ n₃ : ℤ) : ℝ :=
+noncomputable def twistValue (γ₁ γ₂ γ₃ : ℝ) (c₁ c₂ c₃ : ℚ) (n₁ n₂ n₃ : ℤ) : ℝ :=
   (c₁ • γ₁ + c₂ • γ₂ + c₃ • γ₃) + ((n₁ : ℝ) * γ₁ + (n₂ : ℝ) * γ₂ + (n₃ : ℝ) * γ₃)
 
 /-- **Lemma 11.63.2, part 2.** `τ_n = (c₁ + n₁) γ₁ + (c₂ + n₂) γ₂ + (c₃ + n₃) γ₃`. -/
