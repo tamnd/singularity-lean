@@ -2027,6 +2027,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. The homeomorphism of Theorem 7.3.5 is the restriction map.'
+    - name: Singularity.LinkPoint.image_comap_setOf_centre_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The tube of a set F of Y in the link of X is the image of the points of the link of Y centred in F.'
+    - name: Singularity.LinkPoint.isOpen_setOf_liesOver_centre_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.8(1) for models: the tube of a closed set of Y is open in the link of X.'
+    - name: Singularity.LinkPoint.isClosed_setOf_liesOver_centre_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.8(2) for models: the tube of an open set of Y is closed in the link of X.'
+    - name: Singularity.LinkPoint.isOpen_setOf_liesOver_centre_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.8(1) for models: the tube of a closed point of Y is open in the link of X.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
