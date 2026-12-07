@@ -19,6 +19,7 @@ Corollary 8.5.2 is Proposition 8.4.3, Theorem 8.5.1 and Corollary 8.1.6. Proposi
 * `OneBlowupMonomialInDim.exists_isStrongResolution`: Corollary 8.1.6, `OB_n(k)` gives a strong resolution of every variety of dimension at most `n`.
 * `oneBlowup_of_statements`: Corollary 8.5.2, Statements M, F and C give `OB_n(k)`.
 * `exists_isStrongResolution_of_statements`: Corollary 8.5.2, Statements M, F and C give a strong resolution of every variety of dimension at most `n`.
+* `linkPatchingInDim_of_statements`: the field `linkPatching` of `PatchedKernelsInDim` from Corollary 8.5.2.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology
@@ -87,5 +88,15 @@ theorem exists_isStrongResolution_of_statements {p n : ℕ} [Fact p.Prime]
     (f : X ⟶ Spec (.of k)) [IsVariety X f] (hX : topologicalKrullDim X ≤ n) :
     ∃ (W : Scheme.{u}) (π : W ⟶ X) (J : X.IdealSheafData), IsStrongResolution π J :=
   (oneBlowup_of_statements hL ha hb hc hP hfac hin k hk).exists_isStrongResolution hopen X f hX
+
+/-- The field `linkPatching` of `PatchedKernelsInDim` from Corollary 8.5.2. Given parts (a), (b) and (c) of Question 8.4.3, Statement P, the inputs of Theorem 12.3.1 and open regular loci over fields, Statements M, F and C give a strong resolution of every integral variety of dimension at most `n` over an F-finite field of characteristic `p`. -/
+theorem linkPatchingInDim_of_statements {p n : ℕ} [Fact p.Prime]
+    (hopen : RegularLocusOpenOverFields.{u}) (ha : ChartNearFibreOfLinkInputsFFiniteInDim.{u} p n)
+    (hb : ChartsOverBoxesOfLinkInputsFFiniteInDim.{u} p n)
+    (hc : NewFlowOfLinkInputsFFiniteInDim.{u} p n) (hP : FramePatchingInDim.{u} p n)
+    (hfac : RegularLocalRingsFactorial.{u}) (hin : OneBlowup.OneBlowupInputsFFiniteInDim.{u} p n) :
+    LinkPatchingInDim.{u} p n :=
+  fun hL k _ _ hk X f _ _ hX =>
+    exists_isStrongResolution_of_statements hopen hL ha hb hc hP hfac hin k hk X f hX
 
 end Singularity

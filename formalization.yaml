@@ -1003,6 +1003,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Corollary 8.5.2, second part: under the same hypotheses and open regular loci, every variety of dimension at most n over an F-finite field of characteristic p has a strong resolution.'
+    - name: Singularity.linkPatchingInDim_of_statements
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The field linkPatching of PatchedKernelsInDim from Corollary 8.5.2: parts (a), (b) and (c) of Question 8.4.3, Statement P, the inputs of Theorem 12.3.1 and open regular loci give LinkPatchingInDim.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
