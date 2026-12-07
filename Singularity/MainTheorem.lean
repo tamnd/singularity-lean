@@ -22,4 +22,5 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 
 * `resolution_of_statements`: Theorem 22.1.1.
 * `logResolution_of_statements`, `monomialPrincipalization_of_statements`: Corollaries 22.2.1 and 22.2.2.
+* `resolution_of_perfect`: Corollary 22.2.3.
 -/

@@ -6,6 +6,7 @@ import Singularity.Frames.Reduction
 import Singularity.Frames.ReductionMain
 import Singularity.MainTheorem.Inputs
 import Singularity.Reduction.Principalization
+import Singularity.Scheme.RegularLocus
 
 /-!
 # The main theorem, conditional form
@@ -28,10 +29,7 @@ The proof follows the book. The positive answer to Question 8.4.3 gives property
 
 The book assumes that `k` is F-finite of characteristic `p`. The deduction does not use this, so `resolution_of_statements` holds for every field `k`.
 
-Two hypotheses of `resolution_of_statements` are not hypotheses of the book. Both are results that the book proves and the main line does not prove yet.
-
-* `OneBlowup.OneBlowupInputsOver p n k` is Steps 1 to 5 of the proof of Theorem 12.3.1 over `k`.
-* `RegularLocusOpenOverFields` says that the regular locus of a scheme locally of finite type over a field is open (EGA IV 7.8.3). It is proved as `Singularity.regularLocusOpenOverFields` in `Singularity/Scheme/LinkPatching.lean`, outside the main line.
+One hypothesis of `resolution_of_statements` is not a hypothesis of the book: `OneBlowup.OneBlowupInputsOver p n k`, Steps 1 to 5 of the proof of Theorem 12.3.1 over `k`, which the book proves and the main line does not prove yet. The singular locus of a variety is closed by `regularLocus_isOpen_of_field` (EGA IV 7.8.3).
 
 The blowup `Bl_J X → X` of the book is projective. `IsBlowup` characterizes the blowup by its universal property and does not give properness, so the conclusions ask for a proper blowup, as `IsStrongResolutionOfPair` and `IsStrongResolution` do.
 
@@ -69,10 +67,9 @@ structure ResolutionConclusionsOver (n : ℕ) (k : Type u) [Field k] : Prop wher
             (E.support : Set W) = π.base ⁻¹' B.support ∧ IsSncDivisor E ∧
               ∀ y : W, IsMonomialIn (stalkIdeal E y) (pullbackIdealAt π I y)
 
-/-- The conclusions of Theorem 22.1.1 from the conclusion of Theorem 12.3.1 over `k`. Conclusion (3) is Corollary 8.1.7, conclusion (1) is its case `I = B`, and conclusion (2) is Corollary 8.1.6: conclusion (1) for the pair `(X, Sing X)`, whose boundary is the vanishing ideal of the singular locus. The singular locus is closed by `hopen` and has empty interior because a variety is reduced. -/
+/-- The conclusions of Theorem 22.1.1 from the conclusion of Theorem 12.3.1 over `k`. Conclusion (3) is Corollary 8.1.7, conclusion (1) is its case `I = B`, and conclusion (2) is Corollary 8.1.6: conclusion (1) for the pair `(X, Sing X)`, whose boundary is the vanishing ideal of the singular locus. The singular locus is closed (`regularLocus_isOpen_of_field`) and has empty interior because a variety is reduced. -/
 theorem ResolutionConclusionsOver.of_oneBlowupMonomialInDim {n : ℕ} {k : Type u} [Field k]
-    (h : OneBlowupMonomialInDim.{u} n k) (hopen : RegularLocusOpenOverFields.{u}) :
-    ResolutionConclusionsOver n k where
+    (h : OneBlowupMonomialInDim.{u} n k) : ResolutionConclusionsOver n k where
   oneBlowup X f _ hX B hB hint :=
     let ⟨W, π, J, hJ, _⟩ := h.exists_monomialPrincipalization X f hX hB hint (I := B) subset_rfl
     ⟨W, π, J, hJ⟩
@@ -80,7 +77,7 @@ theorem ResolutionConclusionsOver.of_oneBlowupMonomialInDim {n : ℕ} {k : Type 
     have : LocallyOfFiniteType f := IsVariety.finiteType
     have : IsReduced X := IsVariety.reduced (f := f)
     have := Reduction.isNoetherian_of_isVariety f
-    let Z : TopologicalSpace.Closeds X := ⟨(regularLocus X)ᶜ, (hopen k X f).isClosed_compl⟩
+    let Z : TopologicalSpace.Closeds X := ⟨(regularLocus X)ᶜ, (regularLocus_isOpen_of_field X f).isClosed_compl⟩
     have hB : ((Scheme.IdealSheafData.vanishingIdeal Z).support : Set X) = (regularLocus X)ᶜ := by
       simp [Z]
     obtain ⟨W, π, J, hJ, -⟩ := h.exists_monomialPrincipalization X f hX hB.ge
@@ -100,11 +97,10 @@ theorem oneBlowupMonomialInDim_of_mainInputsOver {p n : ℕ} [Fact p.Prime] {k :
 
 /-- Theorem 22.1.1, resolution over F-finite fields, conditional form. Let `k` be an F-finite field of characteristic `p > 0` and `n ≥ 0`. Assume Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)`, and assume that Question 8.4.3 has a positive answer for `k` and `n` (together `MainInputsOver p n k`). Then conclusions (1), (2) and (3) hold over `k` (`ResolutionConclusionsOver n k`).
 
-Two further hypotheses are results that the book proves and the main line does not prove yet: Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` (`hin`) and the openness of the regular locus over a field (`hopen`). The book assumes that `k` is F-finite of characteristic `p`. The deduction uses neither assumption, so the theorem is stated for every field `k`, which is stronger. -/
+A further hypothesis is a result that the book proves and the main line does not prove yet: Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` (`hin`). The book assumes that `k` is F-finite of characteristic `p`. The deduction uses neither assumption, so the theorem is stated for every field `k`, which is stronger. -/
 theorem resolution_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
-    (h : MainInputsOver p n k)
-    (hin : OneBlowup.OneBlowupInputsOver p n k) (hopen : RegularLocusOpenOverFields.{u}) :
+    (h : MainInputsOver p n k) (hin : OneBlowup.OneBlowupInputsOver p n k) :
     ResolutionConclusionsOver n k :=
-  .of_oneBlowupMonomialInDim (oneBlowupMonomialInDim_of_mainInputsOver h hin) hopen
+  .of_oneBlowupMonomialInDim (oneBlowupMonomialInDim_of_mainInputsOver h hin)
 
 end Singularity

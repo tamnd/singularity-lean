@@ -52497,7 +52497,7 @@ status:
     - name: Singularity.resolution_of_FU_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(b) of the handbook (map node SG0V10010P): over a field of class (FU), the hypotheses of Theorem 22.1.1 for every F-finite separably placed subfield give a strong resolution by one blowup of every reduced separated scheme of finite type of dimension at most n. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 and the openness of regular loci over fields are named hypotheses.'
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(b) of the handbook (map node SG0V10010P): over a field of class (FU), the hypotheses of Theorem 22.1.1 for every F-finite separably placed subfield give a strong resolution by one blowup of every reduced separated scheme of finite type of dimension at most n. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 are a named hypothesis.'
     - name: Singularity.pClosure
       kind: definition
       status: proved
@@ -52705,7 +52705,7 @@ status:
     - name: Singularity.ResolutionConclusionsOver.of_oneBlowupMonomialInDim
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. The conclusions of Theorem 22.1.1 over k from the conclusion of Theorem 12.3.1 over k, by Corollaries 8.1.6 and 8.1.7, given that regular loci over fields are open.'
+      note: 'Milestone M6, issue #1436. The conclusions of Theorem 22.1.1 over k from the conclusion of Theorem 12.3.1 over k, by Corollaries 8.1.6 and 8.1.7.'
     - name: Singularity.oneBlowupMonomialInDim_of_mainInputsOver
       kind: theorem
       status: proved
@@ -52713,7 +52713,7 @@ status:
     - name: Singularity.resolution_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.1 of Volume 10 (map node SG0V10010M), conditional form: Statements M_n(k), F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3). Steps 1 to 5 of the proof of Theorem 12.3.1 over k and the openness of regular loci over fields, which the book proves, are named hypotheses. The book assumes k F-finite of characteristic p; the Lean theorem holds for every field k.'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.1 of Volume 10 (map node SG0V10010M), conditional form: Statements M_n(k), F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3). Steps 1 to 5 of the proof of Theorem 12.3.1 over k, which the book proves, are a named hypothesis. The book assumes k F-finite of characteristic p; the Lean theorem holds for every field k.'
     - name: Singularity.IsStrongResolutionOfPair.exists_isIso_compl
       kind: theorem
       status: proved
@@ -52729,11 +52729,27 @@ status:
     - name: Singularity.logResolution_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Corollary 22.2.1 of Volume 10 (map node SG0V102203), log resolution, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 over k and the openness of regular loci over fields are named hypotheses, k may be any field, and properness of the blowup is stated separately.'
+      note: 'Milestone M6, issue #1436. Corollary 22.2.1 of Volume 10 (map node SG0V102203), log resolution, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 over k are a named hypothesis, k may be any field, and properness of the blowup is stated separately.'
     - name: Singularity.monomialPrincipalization_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Corollary 22.2.2 of Volume 10 (map node SG0V102204), monomial principalization, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 over k and the openness of regular loci over fields are named hypotheses, k may be any field, and properness of the blowup is stated separately.'
+      note: 'Milestone M6, issue #1436. Corollary 22.2.2 of Volume 10 (map node SG0V102204), monomial principalization, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 over k are a named hypothesis, k may be any field, and properness of the blowup is stated separately.'
+    - name: Singularity.SncComponentsRegular
+      kind: statement
+      status: known
+      note: 'Milestone M6, issue #1436. Lemma 8.1.2(1) of Volume 10 (map node SG0V100801), the part that Corollary 22.2.3 uses: the irreducible components of an snc divisor on a locally Noetherian scheme, with their reduced structure, are regular. The book proves it after Definition 8.1.1. This is a definition of a proposition.'
+    - name: Singularity.IsSmoothWithComponents
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1436. A scheme W over k is smooth over k, and so is every irreducible component of the support of an ideal sheaf D on W, with its reduced structure.'
+    - name: Singularity.IsSmoothWithComponents.of_isRegularScheme
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. A regular scheme locally of finite type over a perfect field is smooth, and so are the components of an snc divisor on it, given Lemma 8.1.2(1).'
+    - name: Singularity.resolution_of_perfect
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Corollary 22.2.3 of Volume 10 (map node SG0V10010N), perfect ground fields: under the hypotheses of Theorem 22.1.1 over a perfect field k, the conclusions of Theorem 22.1.1 hold, and every regular W proper over a variety over k is smooth over k with the components of each snc divisor on it smooth over k. This covers W and the divisor of each conclusion of Theorem 22.1.1 and Corollaries 22.2.1 and 22.2.2. Steps 1 to 5 of the proof of Theorem 12.3.1 over k and Lemma 8.1.2(1) are named hypotheses.'
     - name: Singularity.isSeparablyPlaced_iff
       kind: theorem
       status: proved
