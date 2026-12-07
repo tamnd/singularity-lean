@@ -24,6 +24,7 @@ import Singularity.Statements.GlobalR
 import Singularity.Statements.CubeFrame
 import Singularity.Statements.Codim
 import Singularity.Statements.PropertyR
+import Singularity.Statements.Toric
 import Singularity.Statements.OneBlowup
 import Singularity.Statements.LinkPatching
 import Singularity.Statements.Reduction
