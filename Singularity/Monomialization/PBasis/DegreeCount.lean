@@ -22,6 +22,10 @@ The proof of (a) has three steps. The set `{x_i}` is a `p`-basis of `K` over `k`
 * `Singularity.isPBasis_union`: a finite `p`-basis of `k` that stays `p`-independent in `K`, together with a finite `p`-basis of `K` over `k`, is a `p`-basis of `K`.
 * `Singularity.isPBasis_union_of_algebraicIndependent`, `Singularity.pDegree_eq_card_add`: Theorem 3.2.4(a).
 * `Singularity.pDegree_eq_card_add_of_isTranscendenceBasis`: Theorem 3.2.4(c), with a transcendence basis indexed by a finite type.
+* `Singularity.pDegree_eq_trdeg_add`: Theorem 3.2.4(c), `pdeg L = trdeg_k L + pdeg k` for `L / k` essentially of finite type. That `L` is F-finite is `Singularity.isFFiniteField_of_essFiniteType` in `Singularity/AllFields/FUExamples.lean`.
+* `Singularity.finrank_frobenius_fieldRange_eq_pow`: `[K : K^p] = p ^ pdeg K` for an F-finite field `K` (Theorem 3.2.3(c)).
+* `Singularity.pDegree_eq_of_isAbsolutePBasis`: a finite family that is an absolute `p`-basis has `pdeg K` members.
+* `Singularity.finrank_frobenius_fieldRange_eq_pow_trdeg_add`, `Singularity.finrank_frobenius_fieldRange_eq_pow_add`: the rank count of Theorem 3.2.4(c), `[K : K^p] = p ^ (d + s)` for `d = trdeg_k K` and `s = pdeg k`.
 
 ## What is not here
 
@@ -202,5 +206,83 @@ theorem pDegree_eq_card_add_of_isTranscendenceBasis [Fact p.Prime] [CharP k p] [
   exact pDegree_eq_card_add hk ht'
 
 end FinitelyGenerated
+
+section Trdeg
+
+universe u
+
+variable {k L : Type u} [Field k] [Field L] [Algebra k L]
+
+/-- Theorem 3.2.4(c) in the form with the transcendence degree: let `k` be F-finite and let `L / k` be essentially of finite type, for example a finitely generated field extension. Then `pdeg L = trdeg_k L + pdeg k`. -/
+theorem pDegree_eq_trdeg_add [Fact p.Prime] [CharP k p] [CharP L p] [Algebra.EssFiniteType k L]
+    (hk : IsFFiniteField k p) :
+    pDegree L p = (Algebra.trdeg k L).toNat + pDegree k p := by
+  obtain ⟨s, hs⟩ := exists_finset_isTranscendenceBasis k L
+  rw [pDegree_eq_card_add_of_isTranscendenceBasis hk hs, ← hs.cardinalMk_eq_trdeg,
+    Cardinal.mk_fintype, Cardinal.toNat_natCast]
+
+end Trdeg
+
+section Rank
+
+variable {K : Type*} [Field K]
+
+/-- `[K : K^p]` is the same over the subfield and over the subring of `p`-th powers. -/
+theorem finrank_frobenius_fieldRange_eq [ExpChar K p] :
+    finrank (frobenius K p).fieldRange K = finrank (frobenius K p).range K := by
+  rw [finrank, finrank, rank_frobenius_range_eq]
+
+/-- For an F-finite field `K`, `[K : K^p] = p ^ pdeg K` (Theorem 3.2.3(c)). -/
+theorem finrank_frobenius_fieldRange_eq_pow [Fact p.Prime] [CharP K p] (hK : IsFFiniteField K p) :
+    finrank (frobenius K p).fieldRange K = p ^ (pDegree K p).toNat := by
+  obtain ⟨B, hB⟩ := isFFiniteField_iff_hasPBasis.mp hK
+  rw [finrank_frobenius_fieldRange_eq, finrank_frobenius_range_eq hB, IsPBasis.pDegree_eq hB,
+    ENat.toNat_natCast]
+
+/-- A finite family `τ` that is an absolute `p`-basis of `K` (`IsAbsolutePBasis`, Definition 3.2.1) has `pdeg K` members: `pdeg K = |ι|` (Theorem 3.2.3(b) and (c) for finite bases). -/
+theorem pDegree_eq_of_isAbsolutePBasis [hp : Fact p.Prime] [CharP K p] {ι : Type*} [Fintype ι]
+    {τ : ι → K} (h : IsAbsolutePBasis p τ) : pDegree K p = Fintype.card ι := by
+  classical
+  let b := Basis.mk h.1 h.2.ge
+  have hfin : finrank (frobenius K p).fieldRange K = p ^ Fintype.card ι := by
+    rw [finrank_eq_card_basis b, Fintype.card_fun, Fintype.card_fin]
+  have hK : IsFFiniteField K p := by
+    have : Module.Finite (frobenius K p).fieldRange K := .of_basis b
+    rw [isFFiniteField_iff_rank_lt]
+    exact Module.rank_lt_aleph0 _ _
+  obtain ⟨B, hB⟩ := isFFiniteField_iff_hasPBasis.mp hK
+  rw [finrank_frobenius_fieldRange_eq, finrank_frobenius_range_eq hB] at hfin
+  rw [IsPBasis.pDegree_eq hB, Nat.pow_right_injective hp.out.two_le hfin]
+
+end Rank
+
+section Count
+
+universe u
+
+variable {k K : Type u} [Field k] [Field K] [Algebra k K]
+
+/-- Theorem 3.2.4(c), the rank count: let `k` be F-finite and let `K / k` be essentially of finite type, for example the function field of an integral scheme of finite type over `k`. Then `[K : K^p] = p ^ (trdeg_k K + pdeg k)`. -/
+theorem finrank_frobenius_fieldRange_eq_pow_trdeg_add [Fact p.Prime] [CharP k p] [CharP K p]
+    [Algebra.EssFiniteType k K] (hk : IsFFiniteField k p) :
+    finrank (frobenius K p).fieldRange K =
+      p ^ ((Algebra.trdeg k K).toNat + (pDegree k p).toNat) := by
+  have hK : IsFFiniteField K p := by
+    rw [← pDegree_lt_top_iff, pDegree_eq_trdeg_add hk]
+    exact ENat.add_lt_top.mpr ⟨ENat.natCast_lt_top _, pDegree_lt_top_iff.mpr hk⟩
+  obtain ⟨s, hs⟩ := ENat.ne_top_iff_exists.mp (pDegree_lt_top_iff.mpr hk).ne
+  rw [finrank_frobenius_fieldRange_eq_pow hK,
+    pDegree_eq_trdeg_add hk, ← hs, ← Nat.cast_add]
+  simp only [ENat.toNat_natCast]
+
+/-- Theorem 3.2.4(c), the rank count with named degrees: if `k` is F-finite with `pdeg k = s` and `K / k` is essentially of finite type with `trdeg_k K = d`, then `[K : K^p] = p ^ (d + s)`. -/
+theorem finrank_frobenius_fieldRange_eq_pow_add [Fact p.Prime] [CharP k p] [CharP K p]
+    [Algebra.EssFiniteType k K] (hk : IsFFiniteField k p) {d s : ℕ}
+    (hd : Algebra.trdeg k K = d) (hs : pDegree k p = s) :
+    finrank (frobenius K p).fieldRange K = p ^ (d + s) := by
+  rw [finrank_frobenius_fieldRange_eq_pow_trdeg_add hk, hd, hs, Cardinal.toNat_natCast,
+    ENat.toNat_natCast]
+
+end Count
 
 end Singularity
