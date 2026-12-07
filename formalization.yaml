@@ -54106,6 +54106,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(c) of the handbook: for k F-finite and L/k finitely generated with a finite transcendence basis t, pdeg L = |t| + pdeg k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pDegree_eq_trdeg_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(c) of the handbook: for k F-finite and L/k essentially of finite type, pdeg L = trdeg_k L + pdeg k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.finrank_frobenius_fieldRange_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 3.2 of the handbook: [K : K^p] is the same over the subfield and over the subring of p-th powers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.finrank_frobenius_fieldRange_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3(c) of the handbook: for an F-finite field K, [K : K^p] = p^(pdeg K). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pDegree_eq_of_isAbsolutePBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3(b) and (c) of the handbook: a finite family that is an absolute p-basis of K has pdeg K members. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.finrank_frobenius_fieldRange_eq_pow_trdeg_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(c) of the handbook, the rank count: for k F-finite and K/k essentially of finite type, [K : K^p] = p^(trdeg_k K + pdeg k). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.finrank_frobenius_fieldRange_eq_pow_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(c) of the handbook, the rank count: for k F-finite with pdeg k = s and K/k essentially of finite type with trdeg_k K = d, [K : K^p] = p^(d + s). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.MainInputsOver
       kind: definition
       status: proved
