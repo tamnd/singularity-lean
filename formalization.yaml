@@ -1043,6 +1043,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Step (5a) after Question 8.4.3: clause (R2) for i = 0 holds at every point of the link of every frame, with no auxiliary variables and W the given ideal, given NormalizedBlowupStalksEmbed.'
+    - name: Singularity.LinkFrame.newFlowAt_of_codim_nonpos
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Step 3 after Question 8.4.3: clause (R3) holds at a point whose centre has codimension 0, where it asks for nothing.'
+    - name: Singularity.LinkFrame.centre_mem_boundary_support
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The centre of a point of the link lies in the support of the boundary, since the boundary has norm exp(-1) < 1 there.'
+    - name: Singularity.LinkFrame.codim_le_m
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.10: the codimension at a point of the support of the boundary is at most m(A).'
+    - name: Singularity.LinkFrame.newFlowAt_of_m_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Clause (R3) holds at every point of the link of a frame with m(A) = 0.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
