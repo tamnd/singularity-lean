@@ -71,7 +71,7 @@ theorem exists_boundarySection_of_controls_everywhere [IsLocallyNoetherian Y₁]
     (hcontrol : ∀ w : LinkPoint Y π, ControlsAt p π I J w.toBethPoint)
     (hcentre : ∀ y : Y₁, f y ∈ π.support → ∃ (w : LinkPoint Y π) (w' : BethPoint Y₁),
       w'.LiesOver f w.toBethPoint ∧ w'.centre = y)
-    (hstep : ∀ w : LinkPoint Y π, IsStepAt f π I J w.toBethPoint)
+    (hstep : ∀ w : LinkPoint Y π, IsStepAt p f π I J w.toBethPoint)
     (hlog : ∀ y : Y₁, f y ∈ π.support → IsLogRegular (Y₁.presheaf.stalk y) (pullbackIdealAt f π y))
     (hK : KatoBoundarySections.{u})
     (y : Y₁) : pullbackIdealAt f J y = ⊤ ∨
@@ -98,7 +98,7 @@ theorem principal_of_controls_everywhere [IsLocallyNoetherian Y₁] {p : ℕ} {f
     (hcontrol : ∀ w : LinkPoint Y π, ControlsAt p π I J w.toBethPoint)
     (hcentre : ∀ y : Y₁, f y ∈ π.support → ∃ (w : LinkPoint Y π) (w' : BethPoint Y₁),
       w'.LiesOver f w.toBethPoint ∧ w'.centre = y)
-    (hstep : ∀ w : LinkPoint Y π, IsStepAt f π I J w.toBethPoint)
+    (hstep : ∀ w : LinkPoint Y π, IsStepAt p f π I J w.toBethPoint)
     (hlog : ∀ y : Y₁, f y ∈ π.support → IsLogRegular (Y₁.presheaf.stalk y) (pullbackIdealAt f π y))
     (hK : KatoBoundarySections.{u}) :
     IsInvertibleInverseImage f J := fun y => by
