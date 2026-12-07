@@ -55490,3 +55490,19 @@ status:
       kind: statement
       status: known
       note: 'Milestone M3, issue #1433. Volume 10, Appendix A.4.15 of the handbook, Kaplansky uniqueness theorem [Kap42, Theorem 5], stated in the book as Theorem 5.2.4: under hypothesis A, two maximal immediate extensions are isomorphic as valued fields, and every immediate extension embeds into every maximal immediate extension. The book cites it. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.KrullBound
+      kind: statement
+      status: known
+      note: 'Milestone M3, issue #1433. Volume 10, Appendix A.4.14 of the handbook, the bound of Krull [Kru32]: for every valued field (K, v) there is a cardinal Theta such that every immediate extension of (K, v) has cardinality at most Theta. The book cites it for Corollary 4.6.5(c). This is a definition of a proposition.'
+    - name: Singularity.Monomialization.isImmediate_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(a) of the handbook, first statement, as a criterion: an extension (L, w) of (K, v) is immediate if and only if every nonzero y in L has some c in K with w(y - c) < w(y) in multiplicative notation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsImmediate.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.6 of the handbook: an immediate extension of an immediate extension is immediate, as used in the proof of Corollary 4.6.5(c). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_isMaximalImmediateExtension
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.6.5(c) of the handbook [Kap42, Theorem 4], [Kru32]: every valued field has a maximal immediate extension. It is proved from the named input KrullBound (Appendix A.4.14) and Zorn lemma, over a fixed algebraically closed field of large transcendence degree. The axioms are propext, Classical.choice and Quot.sound.'
