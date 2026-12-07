@@ -359,6 +359,7 @@ import Singularity.Valuation.T7ConstantHeight
 import Singularity.Valuation.T7TranscendentalType
 import Singularity.Valuation.T7KummerChart
 import Singularity.Valuation.T7AbhyankarSubfield
+import Singularity.Valuation.T7HenselianDescent
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof
