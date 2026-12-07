@@ -54122,6 +54122,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.9 of the handbook, second claim (map node SG0V10230C): for every y in F_p[[s]], the set {s, y} lies in the closure K_{s}, which is F-finite with K/K_{s} separable.'
+    - name: Singularity.IsFFinite.localization
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.10 of the handbook, from Proposition 3.4.2(b): a localization of an F-finite ring is F-finite.'
+    - name: Singularity.FrobeniusTwist
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.10 of the handbook: a field k as an algebra over itself through the Frobenius, a copy of the extension k^{1/p} of k.'
+    - name: Singularity.preservesPIndep_of_isGeometricallyRegular
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.10 of the handbook, the step cited from Stacks Tag 07EQ, for an F-finite base: a field extension K of an F-finite field k that is geometrically regular over k is separable over k.'
+    - name: Singularity.IsRegularAlgebra.isGeometricallyRegular_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.10 of the handbook: if K is a regular A-algebra and an algebra over kappa(q) compatibly with A, then the fibre kappa(q) tensor_A K is K, so K is geometrically regular over kappa(q).'
+    - name: Singularity.PreservesPIndep.isSeparablyPlaced
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.10 of the handbook: if K is separable over k and k is isomorphic to a subfield E of K compatibly with k to K, then E is separably placed in K.'
+    - name: Singularity.regularMap_factors_fFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.10 of the handbook (map node SG0V10230D): for a regular map from an F-finite ring A to a field K, the kernel q is a minimal prime, the map factors through kappa(q), and its image is F-finite and separably placed in K. The book assumes A Noetherian, which the proof does not use. The last assertion, on schemes, is not stated.'
     - name: Singularity.QuestionOwnHull
       kind: statement
       status: open
