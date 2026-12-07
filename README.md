@@ -14,6 +14,9 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Singularity/Statements/Main.lean` | `ResolutionInDim`, `ResolutionOfSingularities` and `ResolutionDimFourCharP` |
 | `Singularity/Statements/Core.lean` | the purely inseparable hypersurfaces $z^p + g = 0$, the core case of route R5 |
 | `Singularity/Statements/Embedded.lean` | `EmbeddedResolutionSurface`, the embedded resolution of surfaces [CJS20], with simple normal crossings, permissible centers and the strict transform |
+| `Singularity/Statements/Blowup.lean` | the blowup of a scheme along an ideal sheaf by its universal property: `IsInvertibleInverseImage`, `IsBlowup`, `isBlowup_id_top`, `singularLocusIn` and `supportCompl` |
+| `Singularity/Statements/FFinite.lean` | F-finite fields (`IsFFiniteField`): the Frobenius is a finite ring map. A perfect field is F-finite |
+| `Singularity/Statements/StrongResolution.lean` | resolution by one blowup: `IsStrongResolution`, `StrongResolutionInDim`, the integral F-finite form `IntegralStrongResolutionFFiniteInDim`, and the F-finite and perfect forms `ResolutionFFiniteInDim` and `ResolutionPerfectInDim` of `ResolutionInDim` |
 | `Singularity/Statements/LocalUniformization.lean` | local uniformization of valuations of function fields: `HasLocalUniformization`, `IsAbhyankarValuation`, the known cases of Knaf-Kuhlmann [KK05], Temkin [Tem13] and Cossart-Piltant, and the open cases `LocalUniformizationFour` and `resolution_of_localUniformization_four` |
 | `Singularity/Statements/Fundamental.lean` | the global step in dimension 4 (Section 3.24 of Volume 9): models in the sense of Zariski, `PILU_4`, `Fund_4`, `Res_4^pr`, and Theorems 3.24.4 and 3.24.5 |
 | `Singularity/Statements/Principalization.lean` | weak principalization `Princ_4^w` and `Princ_4^vw`, embedded resolution of 3-folds with boundary `Emb_3^bd` and `Emb_3^bd,iso`, and Theorems 3.29.11 and 3.29.12 (Section 3.29 of Volume 9) |
