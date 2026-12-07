@@ -4,6 +4,32 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.2 - 2026-12-08
+
+Theorem 12.3.1 is proved for a general ideal from two named inputs, Theorem 8.5.1 and Corollary 8.5.2 are proved, and the normalized link is a compact Hausdorff space. The toric statements of Part II and the first control results of Chapter 9 are in.
+
+### Added
+
+- Prove Lemma 12.2.4 (#1471), Lemma 12.2.5 for blowups (#1473), Proposition 12.2.6 (#1474) and Lemma 12.3.2 (#1476). Name the scheme-level inputs of Lemmas 12.2.2 and 12.2.4 (#1477).
+- Prove Theorem 12.3.1 for the unit ideal (#1478) and for a general ideal from the named inputs `OneBlowupInputsFFiniteInDim` and `RegularLocalRingsFactorial` (#1485).
+- Prove Corollary 10.2.2 and formalize the examples of Section 10.5 (#1479), and Proposition 10.2.4, the abstract patching theorem in rank one (#1483).
+- Prove the Gauss lemma for polynomials, Theorem 7.2.4 (#1480), Proposition 7.1.6 (#1484), Lemma 7.4.2(1) (#1488), Theorem 7.4.1, the normalized link is compact and Hausdorff (#1490, #1494), Theorem 7.3.7 (#1494) and Proposition 7.3.8 for the identity model (#1497).
+- Prove Proposition 8.1.10, descent from the normalization (#1481), Theorem 8.5.1 and Corollary 8.5.2 (#1486), the link patching field from Corollary 8.5.2 (#1487), Proposition 8.4.8 from closed charts (#1492) and Lemma 8.4.5 (#1495).
+- Prove clause (R2) of property (R) for i = 0 (#1489) and clause (R3) in codimension 0 (#1491).
+- Put the arcs of z^p = f on the main line (#1493).
+- State cones, fans, star and projective subdivisions and the toric resolution statements of Sections 6.4 and 6.5 (#1496).
+- Definition 9.1.1, Kato's theorem as the named hypothesis `KatoOpenness`, and Lemma 9.1.5 (#1498).
+
+### Changed
+
+- Split Question 8.4.3 into parts (a), (b) and (c) and rewire Corollary 8.5.2 (#1475).
+- Use the proved abstract patching theorem in Proposition 11.3.6 and Theorem 11.2.4 (#1472).
+- Register `Singularity/Link` as a main-line folder in the layout check (#1482).
+
+### Removed
+
+- The hypothesis `LevelFibreOfTrivial`, now proved as Lemma 8.4.5 (#1495).
+
 ## 0.11.1 - 2026-12-08
 
 The abstract patching theorem, Theorem 10.2.1 of the handbook, is proved with no hypotheses beyond P1 to P8, and its axioms are propext, Classical.choice and Quot.sound. Theorem 11.2.4 is proved from Statement P, now split into its seven clauses.
