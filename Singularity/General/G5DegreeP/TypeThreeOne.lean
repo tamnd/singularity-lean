@@ -37,7 +37,7 @@ This file formalizes note 51, Lemma 1.1, and the trace analogue of note 51, Sect
 
 ## Open parts
 
-* Lemma 2.5: `div(D)|_C` modulo `x ^ (K + 1)` does not depend on the parameters. Here `div` is computed in the parameters of the flag.
+* Lemma 2.5 is in `DivergenceClass.lean` (`X_pow_dvd_restrictAxis_divergenceIn_sub`), in the sharp form of note 53, Section 5. Here `div` is computed in the parameters of the flag.
 * Theorem 2.4 (the blowups) is not formalized. So the step from "not a tie pattern" to "the point ends after `2 + K` blowups" is not formalized.
 
 ## References

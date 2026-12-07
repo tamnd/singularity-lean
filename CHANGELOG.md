@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/General/G5DegreeP/DivergenceClass.lean` for target G5.2 (issue G5.2-12, #1426), note 53, Section 5, the sharp form of note 51, Lemma 2.5 (handbook Volume 10, Proposition 5.10.23). It proves Jacobi's formula for a derivation and Lemma 5.1 (b): for commuting derivations and a change of parameters `z` with Jacobian determinant `U` a unit, `U div_z(D) = U div(D) + D(U)`. If a curve `C` is invariant and `D|_C = g ∂_x`, then `div(D)|_C` changes only modulo `(g)` under a change of parameters (Proposition 5.2 (a)). Multiplying `D` by a unit `u` multiplies the class by `u|_C`, and adding a field `E` with `C ⊆ Sing E` adds `div(E)|_C` (Proposition 5.2 (b)). The change `z'₂ = (1 + z₁) z₂` changes `div(D)|_C` by `g / (1 + x)`, so `(g)` is the least ideal that works, and in characteristic `p` the change `g` itself never occurs (Proposition 5.2 (c)). Note 51, Lemma 2.5 and Corollary 2.6 now hold in all parameters. At the point `Q'` of note 53 (`p = 7`) the class along the head curve is `2 x` modulo `x ^ 2`, and along the `w` axis it is `0`, so the test of Corollary 2.6 depends on the flag. Lemma 5.1 (a) and the converse inclusion of Proposition 5.2 (c) are not formalized. The module uses only the axioms propext, Classical.choice and Quot.sound.
+
 ## 0.10.47 - 2026-12-07
 
 This release adds the Kaplansky folder for Target T5 (milestone S13, issue #678): the core of the theory of pseudo Cauchy sequences of Kaplansky for a valuation of any rank, with Lemmas 5 and 8 and Theorems 2 and 3, and a bridge to the existing statements. It also adds T5ChangeOfValueBasis, which reduces (BC) to the smaller statement ValuedBasisShift, and T7ValuationChoice for Target T7 (Section 11.63).
