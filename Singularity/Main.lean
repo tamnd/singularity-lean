@@ -82,6 +82,7 @@ import Singularity.Monomialization.Valuation
 import Singularity.Monomialization.Basic
 import Singularity.Monomialization.Chart
 import Singularity.Monomialization.Induction
+import Singularity.Monomialization.OneVariable
 import Singularity.Monomialization.Thick
 import Singularity.Monomialization.Statements
 import Singularity.Flows.Radius
@@ -111,7 +112,7 @@ A file of the main line goes in one folder for each part of the book (see `docs/
 * Frames and property (R) on the link (`Singularity/Frames`).
 * The Frobenius, absolute `p`-bases, the `p`-degree, absolute derivations and F-finite rings of Chapter 3 (`Singularity/Monomialization/PBasis`).
 * Valuations, extensions, the henselization and immediate extensions of Chapter 4, as definitions (`Singularity/Monomialization/Valuation`).
-* The big field `Ω` of Proposition 14.1.1 and function fields in it, Definition 13.1.1 (`Singularity/Monomialization/Basic`), the condition `LM_d(Ω)` of Definition 13.1.7 (`Singularity/Monomialization/Chart`), terminal pairs, Definition 14.2.1 (`Singularity/Monomialization/Induction`), bounded derivations, Definition 17.1.1 (`Singularity/Monomialization/Thick`), and the open Statement T, Statement 17.2.9 (`Singularity/Monomialization/Statements`).
+* The big field `Ω` of Proposition 14.1.1 and function fields in it, Definition 13.1.1 (`Singularity/Monomialization/Basic`), the condition `LM_d(Ω)` of Definition 13.1.7 (`Singularity/Monomialization/Chart`), terminal pairs, one variable states and the one variable property, Definitions 14.2.1 to 14.3.2 (`Singularity/Monomialization/Induction`), the disc, the potential, resolving charts, power approximants and Krasner pairs of Chapter 15 (`Singularity/Monomialization/OneVariable`), bounded derivations, Definition 17.1.1 (`Singularity/Monomialization/Thick`), and the open Statements O, X and T, Statements 16.5.6, 16.6.4 and 17.2.9 (`Singularity/Monomialization/Statements`).
 * The reduction to local statements of Chapter 8: strong resolutions of a pair, monomial principalization and boundary pairs (`Singularity/Reduction`).
 * The vocabulary of stable charts of Chapters 20 and 21 beyond Statement C (`Singularity/Charts`).
 * The main theorem of Chapter 22 and the questions of Section 25.2 (`Singularity/MainTheorem`).

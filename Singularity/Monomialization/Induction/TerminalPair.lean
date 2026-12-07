@@ -9,7 +9,7 @@ import Singularity.Monomialization.Basic.Setting
 
 Definition 14.2.1 of Volume 10 of the handbook. A terminal pair for a function field `K` in `Ω` is a function field `l` in `Ω` of transcendence degree one less, and an element `T ∈ Ω`, such that `l(T)` and `K` have the same henselization in `Ω` and `l` has the rational rank and the residue transcendence degree of `K`. Neither `l ⊆ K` nor `T ∈ K` is required.
 
-The henselization `F^h` of a subfield `F` of `Ω` is `Singularity.Charts.henselization F` of `Singularity/Statements/StableChart.lean`: the elements of `Ω` separable algebraic over `F` that are limits of elements of `F`, the characterization of Lemma 20.2.5. The field `l(T)` is `Singularity.Charts.adjoinTuple l` applied to the one element tuple `T`.
+The henselization `F^h` of a subfield `F` of `Ω` is `Singularity.Charts.henselization F` of `Singularity/Statements/StableChart.lean`: the elements of `Ω` separable algebraic over `F` that are limits of elements of `F`, the characterization of Lemma 20.2.5. The field `l(T)` is `adjoinOne l T`.
 
 ## Main definitions
 
@@ -29,7 +29,7 @@ structure IsTerminalPair (K l : IntermediateField k (HahnSeries ℝ κ)) (T : Ha
     Prop where
   isFunctionFieldIn : IsFunctionFieldIn l
   trdeg_add_one : Algebra.trdeg k l + 1 = Algebra.trdeg k K
-  henselization_eq : henselization (adjoinTuple l fun _ : Unit => T) = henselization K
+  henselization_eq : henselization (adjoinOne l T) = henselization K
   ratRank_eq : ratRank l = ratRank K
   residueTrdeg_eq : residueTrdeg l = residueTrdeg K
 
