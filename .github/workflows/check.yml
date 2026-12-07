@@ -33,7 +33,9 @@ jobs:
       - name: statement hashes
         run: sha256sum --check --strict manifests/statements.sha256
       - name: formalization.yaml
-        run: python3 scripts/formalization.py
+        run: |
+          python3 -c 'import yaml' 2>/dev/null || sudo apt-get install -y -q python3-yaml
+          python3 scripts/formalization.py
 
   workflows:
     name: workflow lint

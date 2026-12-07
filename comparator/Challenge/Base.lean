@@ -1182,7 +1182,7 @@ open Polynomial Pointwise
 /-- `Singularity/Invariant/Newton.lean`: an exponent vector as a point of `σ → ℝ`. -/
 noncomputable def expToReal {σ : Type*} : (σ →₀ ℕ) →+ (σ → ℝ) where
   toFun d i := d i
-  map_zero' := by ext; simp
+  map_zero' := by ext; exact Nat.cast_zero
   map_add' a b := by ext; simp
 
 /-- `Singularity/Invariant/Newton.lean`: the positive orthant of `σ → ℝ`. -/

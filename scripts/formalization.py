@@ -1,6 +1,6 @@
 """Check that formalization.yaml can be read and that each status value is allowed.
 
-The script loads formalization.yaml with a YAML parser and prints the parse error if there is one. Then it checks each entry of `status.main_results`: the entry is a mapping with a `name`, and its `status` is one of the allowed values. The script exits with code 1 when it finds a fault. It needs PyYAML, which the Ubuntu runners of GitHub have.
+The script loads formalization.yaml with a YAML parser and prints the parse error if there is one. Then it checks each entry of `status.main_results`: the entry is a mapping with a `name`, and its `status` is one of the allowed values. The script exits with code 1 when it finds a fault. It needs PyYAML. The CI step installs the package python3-yaml if it is not there.
 """
 
 import pathlib
