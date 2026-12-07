@@ -54750,6 +54750,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(a) of the handbook: the coordinates x, y form a regular system of parameters.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.coords_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(a) of the handbook: the coordinates z, y of a regular local chart are r + c distinct elements of its ring. Used by Theorem 13.1.11.'
+    - name: Singularity.Monomialization.statementM_of_hasLM
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.1.11 of the handbook, with Proposition 13.1.10(b): if a function field K over k with a real absolute value whose valuation ring is V embeds isometrically in a big field onto a subfield with local monomialization, then the conclusion of Statement M holds for V. Used by Theorem 17.5.1.'
     - name: Singularity.Monomialization.hasMonomialDenominators_trans
       kind: theorem
       status: proved
@@ -55658,14 +55666,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.4.2 of the handbook in one big field: Statements O and X in transcendence degree d for 1 <= d <= n - 1 and Statement T_n give LM_m for 1 <= m <= n, from Corollary 14.4.2, Theorem 17.4.1 (oneVariableProperty_of_statementO_X) and Theorem 17.2.3 (exists_isTerminalPair_of_not_hasBoundedDerivations). Used by Theorem 17.5.1.'
-    - name: Singularity.Monomialization.StatementMOfLM
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.1.11 of the handbook, with Proposition 13.1.10(b): if a function field K over k with a rank one valuation ring V embeds isometrically in a big field onto a subfield with local monomialization, then the conclusion of Statement M holds for V. The book proves it. This is a definition of a proposition.'
     - name: Singularity.Monomialization.MonomializationInputs
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Lemma 13.1.8, Proposition 14.3.5(b), Corollary 14.4.2, Theorem 17.1.6, Proposition 17.2.2 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, Proposition 14.1.1(b) and Theorem 13.1.11.'
+      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Lemma 13.1.8, Proposition 14.3.5(b), Corollary 14.4.2, Theorem 17.1.6, Proposition 17.2.2 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, and Proposition 14.1.1(b).'
     - name: Singularity.Monomialization.exists_isBigFieldConstants
       kind: theorem
       status: proved
@@ -55673,7 +55677,7 @@ status:
     - name: Singularity.Monomialization.monomialization_of_perfect
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.5.1 of the handbook for one n: over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1 and Statement T_n give M_n(k), from Corollary 17.4.2 (lm_of_statements), Proposition 14.1.1(b) and Theorem 13.1.11, with the inputs in MonomializationInputs. Used by Theorems 22.1.3 and 22.1.4.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.5.1 of the handbook for one n: over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1 and Statement T_n give M_n(k), from Corollary 17.4.2 (lm_of_statements), Proposition 14.1.1(b) and Theorem 13.1.11 (statementM_of_hasLM), with the inputs in MonomializationInputs. Used by Theorems 22.1.3 and 22.1.4.'
     - name: Singularity.Monomialization.monomialization_shift
       kind: theorem
       status: proved
