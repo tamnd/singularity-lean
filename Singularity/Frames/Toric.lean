@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Frames.Toric.Multiplicity
 import Singularity.Frames.Toric.PerronZariski
 import Singularity.Frames.Toric.Projective
+import Singularity.Frames.Toric.ProjectiveFan
 import Singularity.Frames.Toric.ProjectiveTrans
 import Singularity.Frames.Toric.RegularSubdivision
 import Singularity.Frames.Toric.StarFan
@@ -30,4 +31,5 @@ This folder proves the combinatorial theorems of toric resolution, Sections 6.4 
 * `RegularSubdivisionExists.simplicial`: Theorem 6.5.3(3) for fans of simplicial cones.
 * `polyhedralSupportingFace`: rational supporting faces of rational polyhedral cones.
 * `starSubdivisionIsFan`: Theorem 6.4.5(1).
+* `starSubdivisionProjective`: Theorem 6.5.3(1).
 -/
