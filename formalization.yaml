@@ -1547,6 +1547,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: the ideal π B[t] of the boundary over U_x × 𝔸^S is graded by the weights K_ℓ t^a.'
+    - name: Singularity.affineSpaceFieldEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: K_S = K(t) is the field of fractions of K[t], by P ↦ P(t).'
+    - name: Singularity.affineSpaceFieldEquiv_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the identification of K(t) with the fractions of K[t] sends P to P(t).'
+    - name: Singularity.ringHom_ext_affineSpaceField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: two ring maps from K(t) that agree on ι K and on the t_i are equal.'
+    - name: Singularity.constantCoeff_comp_eval₂Hom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the constant term of the image of P ∈ K[t] under t_i ↦ s_i is P(t) when the constant terms of ψ(g) and s_i are ι(g) and t_i.'
+    - name: Singularity.affineSpaceFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the extension of a ring map ψ : K → K(t)⟦ε⟧ to K(t) by t_i ↦ s_i, when the constant terms are ι(g) and t_i.'
+    - name: Singularity.affineSpaceFlow_eval₂Hom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the extension of ψ maps P(t) to P evaluated by ψ at the s_i.'
+    - name: Singularity.affineSpaceFlow_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the extension of ψ maps ι(g) to ψ(g).'
+    - name: Singularity.affineSpaceFlow_var
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the extension of ψ maps t_i to s_i.'
+    - name: Singularity.constantCoeff_affineSpaceFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the constant term of the extension of ψ is the identity.'
+    - name: Singularity.LinkFrame.cubeFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the flow θ_i^S of the cube frame, θ_i extended to K(t) by θ_i^S(t_v) = t_v.'
+    - name: Singularity.LinkFrame.cubeFlow_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: θ_i^S(ι(g)) is θ_i(g) with ι applied to the coefficients.'
+    - name: Singularity.LinkFrame.cubeFlow_var
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: θ_i^S(t_v) = t_v.'
+    - name: Singularity.LinkFrame.constantCoeff_cubeFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the constant term of θ_i^S is the identity.'
+    - name: Singularity.LinkFrame.cubeTranslation
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the translation τ_v(g) = g|_(t_v ↦ t_v + ε) of the cube frame.'
+    - name: Singularity.LinkFrame.cubeTranslation_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: τ_v fixes ι(g).'
+    - name: Singularity.LinkFrame.cubeTranslation_var
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: τ_v(t_u) = t_u + ε if u = v, and t_u otherwise.'
+    - name: Singularity.LinkFrame.constantCoeff_cubeTranslation
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the constant term of τ_v is the identity.'
     - name: Singularity.BethPoint.NormLE.comap
       kind: theorem
       status: proved

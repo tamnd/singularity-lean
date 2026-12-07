@@ -51,6 +51,7 @@ import Singularity.Frames.CubeLink
 import Singularity.Frames.CubeMaps
 import Singularity.Frames.CubeVariety
 import Singularity.Frames.CubeField
+import Singularity.Frames.CubeFlow
 import Singularity.Frames.CubeGraded
 import Singularity.Frames.CubeWeight
 import Singularity.Frames.CubeRestrict
