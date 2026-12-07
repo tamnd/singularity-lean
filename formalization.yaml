@@ -1691,6 +1691,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.3.8(2) for the identity model W = X: the points of the normalized link centred in an open set form a closed set.'
+    - name: Singularity.seminormOfValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5. The multiplicative seminorm b -> v(psi(b)) on a ring B given by a valuation v of a field with values in the nonnegative reals and a ring map psi from B to the field.'
+    - name: Singularity.BethPoint.valuation
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5. The absolute value of a point w of X^beth on the field kappa(xi_w), the fraction field of the local ring at the centre modulo the kernel of the seminorm, as a valuation with values in the nonnegative reals.'
+    - name: Singularity.BethPoint.valuationRing
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5. The valuation ring of the valuation of a point w of X^beth.'
+    - name: Singularity.BethPoint.toSpec
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5. The morphism from the spectrum of the valuation ring of w to X, through the local ring at the centre. The map from the local ring to the valuation ring is local because the seminorm is less than 1 on the maximal ideal.'
+    - name: Singularity.BethPoint.toSpecField
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5. The morphism from the spectrum of the field kappa(xi_w) to X.'
+    - name: Singularity.BethPoint.ofSpec
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5. The point of Y^beth given by a valuation v of a field K and a morphism l from the spectrum of the valuation ring of v to Y: its centre is the image of the closed point and its seminorm is v on the image of the local ring at the centre.'
+    - name: Singularity.BethPoint.seminorm_eq_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5. The seminorm of w is its valuation on the image of the local ring at the centre in kappa(xi_w).'
+    - name: Singularity.BethPoint.toSpec_closedPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5. The morphism toSpec w sends the closed point to the centre of w.'
+    - name: Singularity.BethPoint.map_toSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5. The composite of Spec kappa(xi_w) -> Spec of the valuation ring -> X is toSpecField w.'
+    - name: Singularity.BethPoint.liesOver_ofSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5. If l from the spectrum of the valuation ring of w to Y lifts toSpec w along p from Y to X, then ofSpec of the valuation of w and l lies over w. This turns the valuative criterion into points of the link.'
+    - name: Singularity.BethPoint.ofSpec_toSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5. The point of X^beth given by the valuation of w and toSpec w is w.'
     - name: Singularity.LinkPoint.eq_of_idealNorm_eq
       kind: theorem
       status: proved
