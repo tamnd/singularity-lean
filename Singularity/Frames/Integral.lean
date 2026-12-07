@@ -49,14 +49,14 @@ theorem isInvertibleInverseImage_comp {W X₁ X' : Scheme.{u}} {h : W ⟶ X₁} 
         exact congrArg (fun φ => Ideal.map φ (stalkIdeal π ((h ≫ p) w))) e
     _ = _ := by rw [heq, Ideal.map_span, Set.image_singleton]
 
-/-- Proposition 8.1.10, descent from the normalization. Let `ν : X̃ ⟶ X` be proper and surjective and `π` an ideal sheaf on `X̃` with support `ν⁻¹(B)`, and let `p : X₁ ⟶ X̃` be proper with the inverse image of `π` invertible on `X₁`. Let `h : W ⟶ X₁` be a strong resolution of `X₁` with boundary the preimage of the support of `π`: `h` is proper and injective on stalks, `W` is regular, and `E` is an snc divisor on `W` whose support is the preimage of the support of `π`. Assume that `h ≫ p` is the blowup of `X̃` along an ideal `J` whose support lies in that of `π` (Steps 1 to 3 of the proof), and let `Q`, `𝔟` and `hdesc` be as in Proposition 12.2.6. Then `h ≫ p ≫ ν` is a strong resolution of `(X, B)` by one blowup: the blowup of `X` along an ideal sheaf with the support of `B`, proper with a regular source, with the preimage of the support of `B` the support of an snc divisor. -/
+/-- Proposition 8.1.10, descent from the normalization. Let `ν : X̃ ⟶ X` be proper and surjective and `π` an ideal sheaf on `X̃` with support `ν⁻¹(B)`, and let `p : X₁ ⟶ X̃` be proper with the inverse image of `π` invertible on `X₁`. Let `h : W ⟶ X₁` be a strong resolution of `X₁` with boundary the preimage of the support of `π`: `h` is proper and injective on stalks, `W` is regular, and `E` is an snc divisor on `W` whose support is the preimage of the support of `π`. Assume that `h ≫ p` is the blowup of `X̃` along an ideal `J` whose support lies in that of `π` (Steps 1 to 3 of the proof), and let `Q`, `𝔟`, `hQe` and `hdesc` be as in Proposition 12.2.6. Then `h ≫ p ≫ ν` is a strong resolution of `(X, B)` by one blowup: the blowup of `X` along an ideal sheaf with the support of `B`, proper with a regular source, with the preimage of the support of `B` the support of an snc divisor. -/
 theorem oneBlowup_of_integral {X X' X₁ W : Scheme.{u}} {ν : X' ⟶ X} {p : X₁ ⟶ X'}
-    {h : W ⟶ X₁} [IsProper ν] [IsProper p] [IsProper h] (hν : Function.Surjective ν.base)
+    {h : W ⟶ X₁} [IsProper ν] [IsAffineHom ν] [IsProper p] [IsProper h] (hν : Function.Surjective ν.base)
     {B : X.IdealSheafData} {π Q J 𝔟 : X'.IdealSheafData}
     (hπ : (π.support : Set X') = ν.base ⁻¹' B.support) {s : ℕ} (hs : 1 ≤ s)
     (hQ : ∀ x, stalkIdeal Q x = stalkIdeal π x ^ s)
     (h𝔟 : ∀ x, stalkIdeal 𝔟 x = stalkIdeal Q x * stalkIdeal J x)
-    (hdesc : ConductorLifts ν Q)
+    (hQe : Q ≤ (conductorSheaf ν).comap ν) (hdesc : ConductorLifts ν Q)
     (hpπ : IsInvertibleInverseImage p π) (hW : IsRegularScheme W)
     (hinj : ∀ w, Function.Injective (h.stalkMap w).hom) {E : W.IdealSheafData}
     (hE : (E.support : Set W) = h.base ⁻¹' (p.base ⁻¹' π.support)) (hsnc : IsSncDivisor E)
@@ -68,7 +68,7 @@ theorem oneBlowup_of_integral {X X' X₁ W : Scheme.{u}} {ν : X' ⟶ X} {p : X�
   have hdom : ∀ w, IsDomain (W.presheaf.stalk w) := fun w => by
     have := hW w
     exact Algebra.isDomain_of_isRegularLocalRing _
-  obtain ⟨𝔞, h𝔞, hbl, hpre⟩ := strongResolution_of_resolution_X1 hν hπ hs hQ h𝔟 hdesc hJ hg
+  obtain ⟨𝔞, h𝔞, hbl, hpre⟩ := strongResolution_of_resolution_X1 hν hπ hs hQ h𝔟 hQe hdesc hJ hg
     (isInvertibleInverseImage_comp hpπ hdom hinj)
   exact ⟨𝔞, h𝔞, hbl, hW, inferInstance, E, by rw [hpre, hE]; rfl, hsnc⟩
 

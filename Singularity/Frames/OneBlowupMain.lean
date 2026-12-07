@@ -147,13 +147,14 @@ theorem radical_pullbackIdealAt_le {X Y : Scheme.{u}} (f : Y ⟶ X) {I J : X.Ide
   (Ideal.radical_mono ((Ideal.map_mono (h (f y))).trans (Ideal.map_radical_le _))).trans
     (Ideal.radical_idem _).le
 
-/-- Theorem 12.3.1, one blowup from global property (R). Let `ν : X̃ ⟶ X` be proper and surjective, `π` an ideal sheaf on `X̃` with support `ν⁻¹(B)`, and `𝒥` an ideal sheaf on `X` with `V(𝒥) ⊆ B`. Let `g : W ⟶ X̃` be the output of Steps 1 to 5 of the proof: `g` is proper, `W` is regular, `g` is the blowup along an ideal `J` whose support lies in the support of `π`, the inverse images of `π` and `𝒥` on `W` are invertible, and `E` is an snc divisor on `W` with support the preimage of the support of `π` and with `E ⊆ √(B 𝒪_W)` at every point. Let `Q`, `𝔟` and `hdesc` be as in Proposition 12.2.6. Then `g ≫ ν` is the blowup of `X` along an ideal sheaf `𝔞` with the support of `B`, it is proper, the preimage of the support of `B` is the support of `E`, and `𝒥 𝒪_W` is a monomial in the components of `E` at every point (Lemma 12.3.3). This is the conclusion of `OneBlowupMonomialInDim`. -/
-theorem strongResolution_of_hasGlobalR {X X' W : Scheme.{u}} {ν : X' ⟶ X} {g : W ⟶ X'} [IsProper ν] [IsProper g]
+/-- Theorem 12.3.1, one blowup from global property (R). Let `ν : X̃ ⟶ X` be proper and surjective, `π` an ideal sheaf on `X̃` with support `ν⁻¹(B)`, and `𝒥` an ideal sheaf on `X` with `V(𝒥) ⊆ B`. Let `g : W ⟶ X̃` be the output of Steps 1 to 5 of the proof: `g` is proper, `W` is regular, `g` is the blowup along an ideal `J` whose support lies in the support of `π`, the inverse images of `π` and `𝒥` on `W` are invertible, and `E` is an snc divisor on `W` with support the preimage of the support of `π` and with `E ⊆ √(B 𝒪_W)` at every point. Let `Q`, `𝔟`, `hQe` and `hdesc` be as in Proposition 12.2.6. Then `g ≫ ν` is the blowup of `X` along an ideal sheaf `𝔞` with the support of `B`, it is proper, the preimage of the support of `B` is the support of `E`, and `𝒥 𝒪_W` is a monomial in the components of `E` at every point (Lemma 12.3.3). This is the conclusion of `OneBlowupMonomialInDim`. -/
+theorem strongResolution_of_hasGlobalR {X X' W : Scheme.{u}} {ν : X' ⟶ X} {g : W ⟶ X'} [IsProper ν]
+    [IsAffineHom ν] [IsProper g]
     (hν : Function.Surjective ν.base) {B : X.IdealSheafData} {π Q J 𝔟 : X'.IdealSheafData}
     (hπ : (π.support : Set X') = ν.base ⁻¹' B.support) {s : ℕ} (hs : 1 ≤ s)
     (hQ : ∀ x, stalkIdeal Q x = stalkIdeal π x ^ s)
     (h𝔟 : ∀ x, stalkIdeal 𝔟 x = stalkIdeal Q x * stalkIdeal J x)
-    (hdesc : ConductorLifts ν Q)
+    (hQe : Q ≤ (conductorSheaf ν).comap ν) (hdesc : ConductorLifts ν Q)
     (hJ : (J.support : Set X') ⊆ π.support) (hg : IsBlowup g J)
     (hgπ : IsInvertibleInverseImage g π) (hW : IsRegularScheme W) {E : W.IdealSheafData}
     (hE : (E.support : Set W) = g.base ⁻¹' π.support) (hsnc : IsSncDivisor E)
@@ -165,30 +166,31 @@ theorem strongResolution_of_hasGlobalR {X X' W : Scheme.{u}} {ν : X' ⟶ X} {g 
         ∃ E : W.IdealSheafData, (E.support : Set W) = (g ≫ ν).base ⁻¹' B.support ∧
           IsSncDivisor E ∧ ∀ y, IsMonomialIn (stalkIdeal E y) (pullbackIdealAt (g ≫ ν) 𝒥 y) := by
   obtain ⟨𝔞, h𝔞, hbl, hpre⟩ :=
-    strongResolution_of_resolution_X1 hν hπ hs hQ h𝔟 hdesc hJ hg hgπ
+    strongResolution_of_resolution_X1 hν hπ hs hQ h𝔟 hQe hdesc hJ hg hgπ
   refine ⟨𝔞, h𝔞, hbl, hW, inferInstance, E, by rw [hpre, hE], hsnc, fun y => ?_⟩
   have := hW y
   exact isMonomialIn_of_le_radical (hsnc y) (h𝒥 y) ((hEB y).trans
     (radical_pullbackIdealAt_le _ (stalkIdeal_le_radical_of_support_subset h𝒥B) y))
 
-/-- Steps 1 to 5 of the proof of Theorem 12.3.1, with the scheme-level forms of Lemmas 12.2.2 and 12.2.4, over the field `k` in dimension at most `n`. Let every trivial link frame over `k` of dimension at most `n` have global property (R), let `X` be a variety over `k` of dimension at most `n`, `B` a boundary that contains the singular locus and `𝒥` an ideal sheaf with `V(𝒥) ⊆ B`. Then there are a proper surjective `ν : X̃ ⟶ X` (the normalization), an ideal sheaf `π` on `X̃` with support `ν⁻¹(B)`, and a proper `g : W ⟶ X̃` with `W` regular such that:
+/-- Steps 1 to 5 of the proof of Theorem 12.3.1, with the scheme-level forms of Lemmas 12.2.2 and 12.2.4, over the field `k` in dimension at most `n`. Let every trivial link frame over `k` of dimension at most `n` have global property (R), let `X` be a variety over `k` of dimension at most `n`, `B` a boundary that contains the singular locus and `𝒥` an ideal sheaf with `V(𝒥) ⊆ B`. Then there are a proper, affine and surjective `ν : X̃ ⟶ X` (the normalization), an ideal sheaf `π` on `X̃` with support `ν⁻¹(B)`, and a proper `g : W ⟶ X̃` with `W` regular such that:
 
 * `g` is the blowup along an ideal `J` whose support lies in the support of `π` (Proposition 12.1.4 and Lemma 12.2.2);
 * the inverse images of `π` and `𝒥` on `W` are invertible (Steps 3 and 4);
 * the preimage of the support of `π` is the support of an snc divisor `E` that lies in the radical of `B 𝒪_W` (Step 4);
-* for `Q = π ^ s` with `s ≥ 1` and `𝔟 = Q J`, the inputs of Lemma 12.2.4 hold for the ideal sheaves inside `Q` (`ConductorLifts ν Q`). -/
+* for `Q = π ^ s` with `s ≥ 1` and `𝔟 = Q J`, `Q` lies in `𝔢 𝒪_X̃` for the conductor ideal sheaf `𝔢` of `ν` (Lemma 12.2.1), and the lifting input of Lemma 12.2.4 holds for the ideal sheaves inside `Q` (`ConductorLifts ν Q`). -/
 def OneBlowupInputsOver (p n : ℕ) (k : Type u) [Field k] : Prop :=
   GlobalRTrivialInDim p n k →
     ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f], topologicalKrullDim X ≤ n →
       ∀ B : X.IdealSheafData, (regularLocus X)ᶜ ⊆ (B.support : Set X) →
         interior (B.support : Set X) = ∅ →
         ∀ 𝒥 : X.IdealSheafData, (𝒥.support : Set X) ⊆ B.support →
-          ∃ (X' W : Scheme.{u}) (ν : X' ⟶ X) (g : W ⟶ X') (_ : IsProper ν) (_ : IsProper g)
+          ∃ (X' W : Scheme.{u}) (ν : X' ⟶ X) (g : W ⟶ X') (_ : IsProper ν) (_ : IsAffineHom ν)
+            (_ : IsProper g)
             (π Q J 𝔟 : X'.IdealSheafData) (s : ℕ) (E : W.IdealSheafData),
             Function.Surjective ν.base ∧ (π.support : Set X') = ν.base ⁻¹' B.support ∧
             1 ≤ s ∧ (∀ x, stalkIdeal Q x = stalkIdeal π x ^ s) ∧
             (∀ x, stalkIdeal 𝔟 x = stalkIdeal Q x * stalkIdeal J x) ∧
-            ConductorLifts ν Q ∧
+            Q ≤ (conductorSheaf ν).comap ν ∧ ConductorLifts ν Q ∧
             (J.support : Set X') ⊆ π.support ∧ IsBlowup g J ∧ IsInvertibleInverseImage g π ∧
             IsRegularScheme W ∧ (E.support : Set W) = g.base ⁻¹' π.support ∧
             IsSncDivisor E ∧ (∀ y, stalkIdeal E y ≤ (pullbackIdealAt (g ≫ ν) B y).radical) ∧
@@ -203,9 +205,9 @@ theorem oneBlowupMonomialInDim_of_inputsOver {p n : ℕ} {k : Type u} [Field k]
     (h : OneBlowupInputsOver p n k) (hR : GlobalRTrivialInDim p n k) :
     OneBlowupMonomialInDim.{u} n k := by
   intro X f _ hX B hB hint 𝒥 h𝒥B
-  obtain ⟨X', W, ν, g, _, _, π, Q, J, 𝔟, s, E, hν, hπ, hs, hQ, h𝔟, hdesc, hJ, hg, hgπ, hW, hE,
-    hsnc, hEB, h𝒥⟩ := h hR X f hX B hB hint 𝒥 h𝒥B
-  exact ⟨W, g ≫ ν, strongResolution_of_hasGlobalR hν hπ hs hQ h𝔟 hdesc hJ hg hgπ hW hE
+  obtain ⟨X', W, ν, g, _, _, _, π, Q, J, 𝔟, s, E, hν, hπ, hs, hQ, h𝔟, hQe, hdesc, hJ, hg, hgπ, hW,
+    hE, hsnc, hEB, h𝒥⟩ := h hR X f hX B hB hint 𝒥 h𝒥B
+  exact ⟨W, g ≫ ν, strongResolution_of_hasGlobalR hν hπ hs hQ h𝔟 hQe hdesc hJ hg hgπ hW hE
     hsnc hEB h𝒥B h𝒥⟩
 
 /-- Theorem 12.3.1 over F-finite fields, from Steps 1 to 5 of its proof (`OneBlowupInputsFFiniteInDim`). -/

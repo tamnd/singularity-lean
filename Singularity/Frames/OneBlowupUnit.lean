@@ -38,13 +38,14 @@ theorem pullbackIdealAt_top {X Y : Scheme.{u}} (f : Y ⟶ X) (y : Y) :
     pullbackIdealAt f ⊤ y = ⊤ := by
   rw [pullbackIdealAt, stalkIdeal_top, Ideal.map_top]
 
-/-- Theorem 12.3.1 for the unit ideal. Let `ν : X̃ ⟶ X` be proper and surjective and `π` an ideal sheaf on `X̃` with support `ν⁻¹(B)`. Let `g : W ⟶ X̃` be the output of Proposition 12.1.4: `g` is proper, `W` is regular, `g` is the blowup along an ideal `J` whose support lies in the support of `π`, the inverse image of `π` on `W` is invertible, and `E` is an snc divisor on `W` whose support is the preimage of the support of `π`. Let `Q`, `𝔟` and `hdesc` be as in Proposition 12.2.6 (`strongResolution_of_resolution_X1`). Then `g ≫ ν` is the blowup of `X` along an ideal sheaf `𝔞` with the support of `B`, it is proper, the preimage of the support of `B` is the support of the snc divisor `E`, and the inverse image of the unit ideal is a monomial along `E`. This is the conclusion of `OneBlowupMonomialInDim` for `𝒥 = 𝒪`. -/
+/-- Theorem 12.3.1 for the unit ideal. Let `ν : X̃ ⟶ X` be proper and surjective and `π` an ideal sheaf on `X̃` with support `ν⁻¹(B)`. Let `g : W ⟶ X̃` be the output of Proposition 12.1.4: `g` is proper, `W` is regular, `g` is the blowup along an ideal `J` whose support lies in the support of `π`, the inverse image of `π` on `W` is invertible, and `E` is an snc divisor on `W` whose support is the preimage of the support of `π`. Let `Q`, `𝔟`, `hQe` and `hdesc` be as in Proposition 12.2.6 (`strongResolution_of_resolution_X1`). Then `g ≫ ν` is the blowup of `X` along an ideal sheaf `𝔞` with the support of `B`, it is proper, the preimage of the support of `B` is the support of the snc divisor `E`, and the inverse image of the unit ideal is a monomial along `E`. This is the conclusion of `OneBlowupMonomialInDim` for `𝒥 = 𝒪`. -/
 theorem strongResolution_of_hasGlobalR_top {X X' W : Scheme.{u}} {ν : X' ⟶ X} {g : W ⟶ X'}
-    [IsProper ν] [IsProper g] (hν : Function.Surjective ν.base) {B : X.IdealSheafData}
-    {π Q J 𝔟 : X'.IdealSheafData} (hπ : (π.support : Set X') = ν.base ⁻¹' B.support) {s : ℕ}
-    (hs : 1 ≤ s) (hQ : ∀ x, stalkIdeal Q x = stalkIdeal π x ^ s)
+    [IsProper ν] [IsAffineHom ν] [IsProper g] (hν : Function.Surjective ν.base)
+    {B : X.IdealSheafData} {π Q J 𝔟 : X'.IdealSheafData}
+    (hπ : (π.support : Set X') = ν.base ⁻¹' B.support) {s : ℕ} (hs : 1 ≤ s)
+    (hQ : ∀ x, stalkIdeal Q x = stalkIdeal π x ^ s)
     (h𝔟 : ∀ x, stalkIdeal 𝔟 x = stalkIdeal Q x * stalkIdeal J x)
-    (hdesc : ConductorLifts ν Q)
+    (hQe : Q ≤ (conductorSheaf ν).comap ν) (hdesc : ConductorLifts ν Q)
     (hJ : (J.support : Set X') ⊆ π.support) (hg : IsBlowup g J)
     (hgπ : IsInvertibleInverseImage g π) (hW : IsRegularScheme W) {E : W.IdealSheafData}
     (hE : (E.support : Set W) = g.base ⁻¹' π.support) (hsnc : IsSncDivisor E) :
@@ -53,7 +54,7 @@ theorem strongResolution_of_hasGlobalR_top {X X' W : Scheme.{u}} {ν : X' ⟶ X}
         ∃ E : W.IdealSheafData, (E.support : Set W) = (g ≫ ν).base ⁻¹' B.support ∧
           IsSncDivisor E ∧ ∀ y, IsMonomialIn (stalkIdeal E y) (pullbackIdealAt (g ≫ ν) ⊤ y) := by
   obtain ⟨𝔞, h𝔞, hbl, hpre⟩ :=
-    strongResolution_of_resolution_X1 hν hπ hs hQ h𝔟 hdesc hJ hg hgπ
+    strongResolution_of_resolution_X1 hν hπ hs hQ h𝔟 hQe hdesc hJ hg hgπ
   refine ⟨𝔞, h𝔞, hbl, hW, inferInstance, E, by rw [hpre, hE], hsnc, fun y => ?_⟩
   rw [pullbackIdealAt_top]
   exact isMonomialIn_top (hsnc y)
