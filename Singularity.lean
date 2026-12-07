@@ -5,6 +5,8 @@ import Singularity.Statements.Embedded
 import Singularity.Statements.Blowup
 import Singularity.Statements.FFinite
 import Singularity.Statements.StrongResolution
+import Singularity.Statements.FunctionField
+import Singularity.Statements.Monomialization
 import Singularity.Statements.LocalUniformization
 import Singularity.Statements.Fundamental
 import Singularity.Statements.Principalization
