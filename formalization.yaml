@@ -2213,7 +2213,11 @@ status:
     - name: Singularity.OneBlowup.principal_of_controls_everywhere
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Lemma 12.3.2: under the same hypotheses the inverse image of J on the normalized blowup along step(I, J) is invertible.'
+      note: 'Milestone M2, issue #1432. Lemma 12.3.2: if I controls J at every point of the link and f has the property IsStepAt of step(I, J), the local rings of the source are domains and the inverse image of pi is invertible, then the inverse image of J is invertible. Lemma 8.2.4(3) is proved from the cited result A.1.16 (DominatingDVR.exists_linkPoint_centre) and Proposition 9.3.5(3) by isPrincipal_of_controlsAt; Proposition 9.1.2(c) and Lemma 9.1.8 are not needed.'
+    - name: Singularity.OneBlowup.exists_step_isInvertibleInverseImage
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Step 3 of the proof of Theorem 12.3.1: on an integral normal Noetherian scheme with an invertible boundary pi, if I controls J at every point of the link, the step I1 = step(I, J) is admissible and J has an invertible inverse image on every normalized blowup along I1. The inputs are Proposition 6.2.10(1) (NormalizedBlowupComposition), Proposition 9.3.5(1) (TaylorIdealOnLocus) and A.1.16 (DominatingDVR).'
     - name: Singularity.OneBlowup.isMonomialIn_top
       kind: theorem
       status: proved
