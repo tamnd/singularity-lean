@@ -49352,7 +49352,7 @@ status:
     - name: Singularity.T5ChangeOfValueBasis.ValuedBasisShift
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, part 2, with the translation (c) and Lemmas 9.118.6 to 9.118.8. For an HGP_y of N2 and eps in N2^m with v(eps_i) < 1, there is a valued automorphism sigma of Omega over k with sigma(N2) = N2 and sigma(y_i) = y_i (1 + eps_i). This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open): it needs the Kaplansky embedding into Hahn series [Kap42], pseudo Cauchy sequences of transcendental type and Theorem 9.113.15.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, part 2, with the translation (c) and Lemmas 9.118.6 to 9.118.8. For an HGP_y of N2 and eps in N2^m with v(eps_i) < 1, there is a valued automorphism sigma of Omega over k with sigma(N2) = N2 and sigma(y_i) = y_i (1 + eps_i). This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open): it needs the Kaplansky embedding into Hahn series [Kap42], pseudo Cauchy sequences of transcendental type and Theorem 9.113.15. T5ValuedShift.valuedBasisShift_of_generation proves it from the four named statements T5ValuedShift.HGPSettingB, T5ValuedShift.TwoLevelSubstitution, T5ValuedShift.HenselizationEmbedding and T5ValuedShift.DenseHenselizationEq.'
     - name: Singularity.T5ChangeOfValueBasis.exists_adjoin_range_eq
       kind: theorem
       status: proved
@@ -49465,3 +49465,111 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Theorem 3 inside Omega, in the form PseudoCauchyTranscendental of T1ApproximationType. The proof goes through K(gamma) for a root gamma that is a pseudo limit, and does not use best approximations. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.pow_mem_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, the extension to Omega. For n /= 0, a^n lies in a valuation ring W if and only if a lies in W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.comap_comap_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, the extension to Omega. The restriction of a valuation ring of Omega to E through an intermediate field L is its restriction to E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.valuationSubring_eq_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, the extension to Omega. Let Omega be algebraically closed and algebraic over a henselian field E. Two valuation rings of Omega with the same restriction to E are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.valuation_eq_one_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, the extension to Omega. If x /= 0 and x and its inverse lie in W, then w(x) = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.valuation_apply_eq_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, the extension to Omega. A ring map of Omega that keeps W and the values on N keeps all values, if Omega is algebraic over N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.exists_algEquiv_extend
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, the extension to Omega. A valued k-embedding of a henselian field N into Omega with image N extends to a valued automorphism of Omega over k that maps N onto N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.IsSettingB
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Setting B inside Omega for the data (y, t1, t2): free values of y, t1 and t2 transcendental, K immediate over k(y), finite distances lambda1 and lambda2, and the transcendental type of t2 over k(y, t1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.IsSmallShift
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Lemma 9.118.7, the hypothesis l > C, with an element gamma such that l - C >= nu(gamma) > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.HGPSettingB
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Lemma 9.118.6, the parts that need full p-degree: an HGP_y (s1, s2) of N2 gives the transcendence of s1 over k(y), the two finite distances and the transcendental type of s2 over k(y, s1). This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open). It needs Theorem 9.85.3 and Lemma 9.118.2.'
+    - name: Singularity.T5ValuedShift.laurentMonomial_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Lemma 9.118.6. A Laurent monomial in y lies in k(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.isImmediateOver_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Lemma 9.118.6, the first step. Each field between k(y) and N2 is immediate over k(y), for a value basis y of N2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.isSettingB_of_hgpSettingB
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Lemma 9.118.6. HGPSettingB gives Setting B for (y, s1, s2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.transcendental_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, step (c). A translation by an element of the base keeps the transcendence. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.adjoin_insert_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, step (c). A translation by an element c of k(S) does not change k(S, t). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.hasFiniteDistance_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, step (c). A translation by an element of the base keeps a finite distance. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.hasTranscendentalApproximationType_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, step (c). A translation by an element of the base keeps the transcendental type. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.IsSettingB.sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, step (c). Setting B for (y, s1, s2) gives Setting B for (y, s1 - c1, s2 - c2), with c1 in k(y) and c2 in k(y, s1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.exists_mem_near
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, step (c). If the value group is archimedean and dist(t, E) is finite, then for w(eta) < 1 there is c1 in E with w(t - c1) w(eta) <= w(t - c) for each c in E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.exists_isSmallShift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, step (c). A translation of (s1, s2) gives the hypothesis l > C of Lemma 9.118.7 (IsSmallShift), if some eps_i is not zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.TwoLevelSubstitution
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Lemma 9.118.7 inside Omega: in Setting B, with eps_i in N2 and l > C, the substitution y_i -> y_i (1 + eps_i), s1 -> s1, s2 -> s2 is a valued k-embedding sigma of k(y, s1, s2) into Omega with w(sigma b - b) <= w(gamma) w(b). This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open). It needs the Kaplansky embedding into Hahn series [Kap42, Theorem 5] and pseudo Cauchy sequences of transcendental type.'
+    - name: Singularity.T5ValuedShift.HenselizationEmbedding
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Lemma 9.118.8, part 1, and Volume 9, Theorem 4.2.11, part 1: a valued k-embedding of K into an algebraically closed Omega extends to a valued k-embedding of the henselization of K, whose image is a henselization of the image of K. This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open).'
+    - name: Singularity.T5ValuedShift.DenseHenselizationEq
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Lemma 9.118.8, part 2, the last step: in the data of ValuedBasisShift, if N'' is the henselization of sigma(K), N'' is in N2 and N2 is in the closure of N'', then N'' = N2. This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open). It needs Theorem 9.113.15 and the transcendence degree.'
+    - name: Singularity.T5ValuedShift.valuation_sub_le_of_dense
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Lemma 9.118.8, the estimate (**). The estimate w(tau b - b) <= w(gamma) w(b) on K passes to a field in the closure of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.fieldRange_le_of_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Lemma 9.118.8, part 2. An embedding that maps the generators of k(S) into N maps k(S) into N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.exists_mem_sub_lt_of_valuation_sub_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Lemma 9.118.8, part 2, the iteration b_(j+1) = b_j - sigma(b_j). If sigma maps N into N and w(sigma b - b) <= w(gamma) w(b) with w(gamma) < 1, then N lies in the closure of sigma(N). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.valuedBasisShift_of_generation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, part 2. HGPSettingB, TwoLevelSubstitution, HenselizationEmbedding and DenseHenselizationEq give T5ChangeOfValueBasis.ValuedBasisShift. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ValuedShift.changeOfValueBasis_of_generation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9 and Corollary 9.118.10. The four named statements of valuedBasisShift_of_generation give T5ChangeOfValueBasis.ChangeOfValueBasis (BC). The axioms are propext, Classical.choice and Quot.sound.'
