@@ -53017,7 +53017,7 @@ status:
     - name: Singularity.TaylorIdealSheaf
       kind: statement
       status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) of the handbook with the extension from the proof of 9.3.5(2): on a normalized blowup along s there is an ideal sheaf that contains the inverse image of J and whose stalk at every log regular point is the Taylor coefficient ideal of J. This is a definition of a proposition.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) of the handbook with the extension from the proof of 9.3.5(2): on a normalized blowup along s there is an ideal sheaf that contains the inverse image of J and whose stalk at every log regular point is the Taylor coefficient ideal of J. It follows from TaylorIdealOnLocus by taylorIdealSheaf_of_taylorIdealOnLocus. This is a definition of a proposition.'
     - name: Singularity.BethPoint.LiesOver.comp
       kind: theorem
       status: proved
@@ -53050,6 +53050,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) and (2) of the handbook, the step: for admissible s and J there is an admissible ideal whose normalized blowups have the property IsStepAt at every point of the link, given NormalizedBlowupUniversal, NormalizedBlowupComposition, NormalizedBlowupIsoOffSupport and TaylorIdealSheaf. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.comap_map_of_isOpenImmersion
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(2) of the handbook, the extension of the Taylor ideal: the restriction to U of the push-forward of an ideal sheaf on U along a quasi-compact open immersion is the ideal sheaf itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.stalkIdeal_map_of_isOpenImmersion
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(2) of the handbook: the stalks of the push-forward of an ideal sheaf along a quasi-compact open immersion at the points of the open set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorIdealOnLocus
+      kind: statement
+      status: known
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) of the handbook: on the log regular locus U of a normalized blowup along s, which is open, there is a coherent ideal whose stalk at every point of U is the Taylor coefficient ideal of J. This is a definition of a proposition.'
+    - name: Singularity.taylorIdealSheaf_of_taylorIdealOnLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(2) of the handbook: for Noetherian X the Taylor ideal on the log regular locus extends to an ideal sheaf on the normalized blowup that contains the inverse image of J, so TaylorIdealSheaf follows from TaylorIdealOnLocus. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isStepAt_of_taylorIdealOnLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) and (2) of the handbook, the step, given NormalizedBlowupUniversal, NormalizedBlowupComposition, NormalizedBlowupIsoOffSupport and Proposition 9.3.5(1) in the form TaylorIdealOnLocus. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pSubring_bot
       kind: theorem
       status: proved
