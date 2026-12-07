@@ -51958,3 +51958,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 3.2.6 of the handbook: for L/M separable algebraic, pdeg L = pdeg M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isPBasis_of_isPIndependent_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 3.2 of the handbook: a finite p-independent set S with K = L(S) for L = k K^p is a p-basis of K over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isPBasis_union
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(a) of the handbook, the tower step: a finite p-basis of k that stays p-independent in K, together with a finite p-basis of K over k, is a p-basis of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isPBasis_union_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(a) of the handbook: for t algebraically independent over k and K separable algebraic over k(t), a finite p-basis B of k gives the p-basis B together with t of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pDegree_eq_card_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(a) of the handbook: for t_1, ..., t_d algebraically independent over the F-finite field k and K separable algebraic over k(t), pdeg K = d + pdeg k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pDegree_eq_card_add_of_isTranscendenceBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(c) of the handbook: for k F-finite and L/k finitely generated with a finite transcendence basis t, pdeg L = |t| + pdeg k. The axioms are propext, Classical.choice and Quot.sound.'
