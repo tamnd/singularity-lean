@@ -4,6 +4,25 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.1 - 2026-12-08
+
+The abstract patching theorem, Theorem 10.2.1 of the handbook, is proved with no hypotheses beyond P1 to P8, and its axioms are propext, Classical.choice and Quot.sound. Theorem 11.2.4 is proved from Statement P, now split into its seven clauses.
+
+### Added
+
+- Prove Proposition 10.4.4, filling near a level fibre (#1459), Proposition 10.4.3, point fillings and joins give spheres (#1462), and the abstract patching theorem with no hypotheses, `Singularity.Patching.abstractPatchingTheorem` (#1469).
+- Prove Proposition 11.3.3 (P3) for the patching system of a frame (#1460).
+- Split Statement P into clauses (a) to (g) on a frame system and prove Theorem 11.2.4 from it by the triple induction, with Proposition 11.2.3(3) (#1461).
+- Prove the conductor algebra of Lemma 12.2.1 (#1463), the local algebra of Lemma 12.2.5 (#1465) and the Veronese identity of Lemma 12.2.2 (#1468).
+
+### Changed
+
+- Clause (R2) of property (R) and hypothesis P4 ask for points in the interior of the set where the model sees the given ideal, Vis°, and not in the interior of the valid locus. The old form fails for the trivial frame of (A^2, (x)) with J = (x, y) (#1464, #1466, #1467).
+
+### Removed
+
+- `abstractPatchingTheorem_of_steps`, which nothing used after #1469.
+
 ## 0.11.0 - 2026-12-08
 
 This release closes milestone M0 of the new main line (issue #1438). Resolution in every dimension, in its one blowup form over F-finite fields, is assembled with no `sorry` from five named fields, and the three local statements and the link inputs are stated. The default build is now only the main line. It also starts milestones M1 (the abstract patching theorem, issue #1431) and M2 (frames and one blowup from property (R), issue #1432).
