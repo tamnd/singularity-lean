@@ -23,6 +23,7 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Singularity/Statements/LocalUniformization.lean` | local uniformization of valuations of function fields: `HasLocalUniformization`, `IsAbhyankarValuation`, the known cases of Knaf-Kuhlmann [KK05], Temkin [Tem13] and Cossart-Piltant, and the open cases `LocalUniformizationFour` and `resolution_of_localUniformization_four` |
 | `Singularity/Statements/Fundamental.lean` | the global step in dimension 4 (Section 3.24 of Volume 9): models in the sense of Zariski, `PILU_4`, `Fund_4`, `Res_4^pr`, and Theorems 3.24.4 and 3.24.5 |
 | `Singularity/Statements/Principalization.lean` | weak principalization `Princ_4^w` and `Princ_4^vw`, embedded resolution of 3-folds with boundary `Emb_3^bd` and `Emb_3^bd,iso`, and Theorems 3.29.11 and 3.29.12 (Section 3.29 of Volume 9) |
+| `Singularity/Statements/Patching.lean` | patching systems (Definitions 10.1.1, 10.1.2, 10.1.4, 10.1.7 and 10.1.8 of Volume 10), the hypotheses P1 to P8 of Definition 10.1.9 (`PatchingSystem.Hypotheses`) and the abstract patching theorem `AbstractPatchingTheorem` (Theorem 10.2.1) |
 | `Singularity/Fidelity/Positive.lean` | check F2: the identity of a regular scheme is a resolution |
 | `Singularity/Fidelity/Negative.lean` | check F3: the codiagonal $X \sqcup X \to X$ is not a resolution |
 | `Singularity/Fidelity/Core.lean` | the core problem P1 is a special case of the main statement |
@@ -1074,6 +1075,17 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Singularity/Example/CleanBlowupExamples.lean` | Volume 6, Examples 4.3.3 and 4.3.5 of the handbook, the polynomial computations. The orders, the residual factors and the charts of the blowup in characteristic 2 (`example_4_3_3_strictTransform`) |
 | `Singularity/Example/CleanBlowupExample436.lean` | Volume 6, Example 4.3.6 of the handbook, the polynomial computations in characteristic 3. The order 6, the residual factor, the zeros of the derivatives and the chart at the point $(1, 0, 0)$ with the new order 7 (`example_4_3_6_strictTransform`) |
 | `Singularity/Example/CleanBlowupOmega.lean` | Volume 6, Examples 4.3.3, 4.3.5 and 4.3.6 of the handbook, the invariants $\omega$ and $\iota$ from the definitions: $\omega = 2$ and $\iota = (2, 2, 2)$ at $x$ and at $x'$ in Example 4.3.3 (`example_4_3_3_cpIota`, `example_4_3_3_cpIota'`), the values at the origins of the four charts of Example 4.3.5 (`example_4_3_5_cpIota_0` to `example_4_3_5_cpIota_3`), and $\omega = 3$ and $\iota = (3, 3, 2)$ at $x$ and at $x'$ in Example 4.3.6 (`example_4_3_6_cpIota`, `example_4_3_6_cpIota'`) |
+| `Singularity/Patching.lean` | the root file of the abstract patching theorem, Chapter 10 of Volume 10 |
+| `Singularity/Patching/Basic.lean` | Lemma 10.1.3 of Volume 10, the matching calculus, with its interior forms, and the first facts on log functions and valid loci |
+| `Singularity/Patching/PL.lean` | PL functions: constants, coordinates, sums, differences, multiples, max, min and pullbacks, the weighted log function $\lambda + \psi^+ + \psi^-$, and the functions seen by every model (Remark 10.1.5) |
+| `Singularity/Patching/Saturated.lean` | level fibres, saturated sets and independent levels: closure under intersections with sublevel sets, and `hasIndepLevels_zero` |
+| `Singularity/Patching/Elementary.lean` | Lemma 10.3.1: positive sublevels, no saturated set has `D` independent levels, a new independent level near a fibre, independent values, and bump functions |
+| `Singularity/Patching/Cutoff.lean` | Lemma 10.3.2, the cutoff function `exists_cutoff` |
+| `Singularity/Patching/Collar.lean` | Lemma 10.3.4, the collar of a box `exists_collar`, and the box sets and their boundaries |
+| `Singularity/Patching/Glue.lean` | Lemma 10.3.5, gluing two models along an overlap (`glue_interior`, `glue_collar`) |
+| `Singularity/Patching/Four.lean` | Definition 10.4.1, the statements `SphereFilling`, `HypersurfaceJoin`, `PointFilling` and `GlobalModels`, the vacuous case of `SphereFilling`, and the statements of Propositions 10.4.2, 10.4.3 and 10.4.4 as named hypotheses |
+| `Singularity/Patching/Global.lean` | Proposition 10.4.5, `globalModels_of_hypersurfaceJoin`: `Hyp(0, k)` gives `Glob(k)` |
+| `Singularity/Patching/Main.lean` | the descending induction and Theorem 10.2.1 from Propositions 10.4.2, 10.4.3 and 10.4.4 (`abstractPatchingTheorem_of_steps`) |
 | `base/SingularityBase/Bridge.lean` | the bridge: the statement of the project implies the statement of formal-conjectures |
 | `base/SingularityBase/CharZero.lean` | `integralResolutionInDim_zero` and `resolutionInDim_charZero`, characteristic 0 from resolutionorg/hironaka |
 | `scripts/Export.lean` | writes the record of the build: each declaration, its type and its axioms |
