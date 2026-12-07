@@ -3,9 +3,10 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.PBasis.Basic
+import Singularity.Monomialization.PBasis.MacLane
 
 /-!
 # `p`-bases
 
-Chapter 3 of Volume 10 of the handbook: the Frobenius, absolute `p`-bases, the `p`-degree, absolute derivations and F-finite rings.
+Chapter 3 of Volume 10 of the handbook: the Frobenius, absolute `p`-bases, the `p`-degree, absolute derivations, F-finite rings and Mac Lane's separability criterion.
 -/

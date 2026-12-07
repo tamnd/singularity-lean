@@ -67,12 +67,12 @@ theorem pSubring_bot [Fact p.Prime] [CharP K p] :
     exact Subring.subset_closure (Or.inr ⟨a, rfl⟩)
 
 /-- Two equal subrings give the same linear independence. -/
-private theorem linearIndependent_subring_congr {S T : Subring K} (h : S = T) {ι : Type*}
+theorem linearIndependent_subring_congr {S T : Subring K} (h : S = T) {ι : Type*}
     (v : ι → K) : LinearIndependent S v ↔ LinearIndependent T v := by
   subst h; rfl
 
 /-- Two equal subrings give the same span. -/
-private theorem span_subring_eq_top_congr {S T : Subring K} (h : S = T) (s : Set K) :
+theorem span_subring_eq_top_congr {S T : Subring K} (h : S = T) (s : Set K) :
     ⊤ ≤ Submodule.span S s ↔ ⊤ ≤ Submodule.span T s := by
   subst h; rfl
 
