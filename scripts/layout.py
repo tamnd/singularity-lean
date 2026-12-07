@@ -1,64 +1,142 @@
-"""Check the layout of the Lean library.
+"""Check the layout of the Lean library and the separation of the main line from the archive.
 
-The script checks three rules and prints each fault.
+The library has two source trees. The folder `Singularity` holds the main line and the older folders that have not moved yet. The folder `Archive/Singularity` holds the folders that have moved to the archive. A moved file keeps its module name: `Archive/Singularity/Curves/Affine.lean` is the module `Singularity.Curves.Affine`. The globs of the library `SingularityArchive` in `lakefile.toml` say which folders have moved, and Lake looks for the modules of these folders in `Archive`.
 
-1. Each Lean file in `Singularity` starts with a module docstring (`/-!`).
-2. Each folder two levels below `Singularity` (for example `Singularity/Alteration/NodeBlowup`) has a root file with the same name (`Singularity/Alteration/NodeBlowup.lean`), and the root file imports each Lean file of the folder.
-3. `Singularity.lean` imports each Lean file of `Singularity`, directly or through other files.
+The script checks these rules and prints each fault.
 
-The folder `Singularity/WIP` is not checked. The script exits with code 1 when it finds a fault.
+1. Each Lean file starts with a module docstring (`/-!`).
+2. Each folder two levels below `Singularity`, in either tree (for example `Singularity/Alteration/NodeBlowup`), has a root file with the same name (`Singularity/Alteration/NodeBlowup.lean`), and the root file imports each Lean file of the folder.
+3. `Singularity.lean` imports each Lean file of both trees, directly or through other files, so that `lake build SingularityArchive` builds everything.
+4. The main line, the import closure of `Singularity/Main.lean`, imports nothing from the archive. Each module of the main line lies in a folder of the main line (`MAIN_FOLDERS`) or is one of the older modules in `MAIN_MODULES`. Each file of a folder in `MAIN_ONLY` belongs to the main line.
+5. Each file of `Archive/Singularity` lies in a folder that the archive claims, no file of `Singularity` lies in such a folder, and no module has a file in both trees.
+
+The folder `Singularity/WIP` is not checked. The script needs no Lean, and exits with code 1 when it finds a fault.
 """
 
 import pathlib
 import re
 import sys
+import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LIB = ROOT / "Singularity"
-IMPORT = re.compile(r"^import\s+(Singularity(?:\.\w+)+)\s*$", re.M)
+ARCHIVE = ROOT / "Archive"
+TREES = [ROOT, ARCHIVE]
+IMPORT = re.compile(r"^import\s+(Singularity(?:\.\w+)*)\s*$", re.M)
+
+# The folders of the main line, one for each part of the book. Rule 4 allows the main line to use their modules.
+MAIN_FOLDERS = {"Statements", "Scheme", "Patching", "Frames", "Reduction", "Monomialization", "Flows", "Charts", "MainTheorem"}
+# The folders whose files all belong to the main line. `Singularity/Scheme` is not here, since some of its older files are not used by the main line yet.
+MAIN_ONLY = MAIN_FOLDERS - {"Scheme"}
+# Older modules outside these folders that the main line uses. A new entry needs a reason in the pull request.
+MAIN_MODULES = {"Singularity.Main", "Singularity.Algebra.Regular", "Singularity.Hypotheses.Integral"}
+MAIN_ROOT = "Singularity.Main"
 
 
-def module(path):
-    return ".".join(path.relative_to(ROOT).with_suffix("").parts)
+def archive_globs():
+    config = tomllib.loads((ROOT / "lakefile.toml").read_text(encoding="utf-8"))
+    for lib in config.get("lean_lib", []):
+        if lib.get("name") == "SingularityArchive":
+            return [g for g in lib.get("globs", []) if g.startswith("Singularity")]
+    return []
+
+
+def matches(glob, mod):
+    if glob.endswith(".+"):
+        return mod.startswith(glob[:-2] + ".")
+    if glob.endswith(".*"):
+        return mod == glob[:-2] or mod.startswith(glob[:-2] + ".")
+    return mod == glob
+
+
+def module(path, tree):
+    return ".".join(path.relative_to(tree).with_suffix("").parts)
 
 
 def imports(path):
     return IMPORT.findall(path.read_text(encoding="utf-8"))
 
 
+def lean_files(tree):
+    lib = tree / "Singularity"
+    if not lib.exists():
+        return []
+    return sorted(p for p in lib.rglob("*.lean") if "WIP" not in p.relative_to(lib).parts)
+
+
+def closure(roots, known):
+    """The modules that `roots` import, directly or not, with the module that first imports each."""
+    parent = {}
+    todo = [(r, None) for r in roots]
+    while todo:
+        m, by = todo.pop()
+        if m in parent or m not in known:
+            continue
+        parent[m] = by
+        todo.extend((i, m) for i in imports(known[m]))
+    return parent
+
+
+def chain(m, parent):
+    out = [m]
+    while parent.get(out[-1]):
+        out.append(parent[out[-1]])
+    return " <- ".join(out)
+
+
 def main():
     faults = []
-    files = [p for p in LIB.rglob("*.lean") if "WIP" not in p.relative_to(LIB).parts]
-    for p in sorted(files):
-        if "/-!" not in p.read_text(encoding="utf-8"):
-            faults.append(f"{p.relative_to(ROOT)}: the file has no module docstring (/-!)")
-    folders = {p.parent for p in files if len(p.relative_to(LIB).parts) >= 3}
-    for d in sorted(folders):
-        root = d.with_suffix(".lean")
-        if not root.exists():
-            faults.append(f"{d.relative_to(ROOT)}: the folder has no root file {root.relative_to(ROOT)}")
-            continue
-        have = set(imports(root))
-        for p in sorted(d.glob("*.lean")):
-            if module(p) not in have:
-                faults.append(f"{root.relative_to(ROOT)}: the root file does not import {module(p)}")
-    known = {module(p): p for p in files}
-    seen = set()
-    todo = imports(ROOT / "Singularity.lean")
-    while todo:
-        m = todo.pop()
-        if m in seen or m not in known:
-            continue
-        seen.add(m)
-        todo.extend(imports(known[m]))
-    for m in sorted(set(known) - seen):
+    globs = archive_globs()
+    claimed = lambda m: any(matches(g, m) for g in globs)
+    known = {}
+    archived = set()
+    for tree in TREES:
+        for p in lean_files(tree):
+            m = module(p, tree)
+            rel = p.relative_to(ROOT)
+            if "/-!" not in p.read_text(encoding="utf-8"):
+                faults.append(f"{rel}: the file has no module docstring (/-!)")
+            if tree == ARCHIVE:
+                if not claimed(m):
+                    faults.append(f"{rel}: no glob of the library SingularityArchive in lakefile.toml claims {m}, so Lake cannot build it")
+                archived.add(m)
+            elif claimed(m):
+                faults.append(f"{rel}: the folder has moved to Archive/{rel.parent}, so Lake looks for {m} there; move the file")
+            if m in known:
+                faults.append(f"{rel}: the module {m} has a file in both Singularity and Archive/Singularity")
+            known[m] = p
+    for tree in TREES:
+        lib = tree / "Singularity"
+        files = lean_files(tree)
+        folders = {p.parent for p in files if len(p.relative_to(lib).parts) >= 3}
+        for d in sorted(folders):
+            root = d.with_suffix(".lean")
+            if not root.exists():
+                faults.append(f"{d.relative_to(ROOT)}: the folder has no root file {root.relative_to(ROOT)}")
+                continue
+            have = set(imports(root))
+            for p in sorted(d.glob("*.lean")):
+                if module(p, tree) not in have:
+                    faults.append(f"{root.relative_to(ROOT)}: the root file does not import {module(p, tree)}")
+    everything = closure(imports(ROOT / "Singularity.lean"), known)
+    for m in sorted(set(known) - set(everything)):
         faults.append(f"Singularity.lean: the library does not import {m}")
+    if MAIN_ROOT not in known:
+        faults.append(f"{MAIN_ROOT}: the root of the main line is missing")
+    main_line = closure([MAIN_ROOT], known)
+    for m in sorted(main_line):
+        if m in archived:
+            faults.append(f"the main line imports the archive module {m}: {chain(m, main_line)}")
+        elif m not in MAIN_MODULES and m.split(".")[1] not in MAIN_FOLDERS:
+            faults.append(f"the main line imports {m}, which is outside the folders of the main line: {chain(m, main_line)}")
+    for m in sorted(known):
+        if m.split(".")[1] in MAIN_ONLY and m not in main_line:
+            faults.append(f"Singularity/Main.lean: the main line does not import {m}; import it in Singularity/Main.lean or in a file of the main line")
     for f in faults:
         print(f)
     if faults:
         print(f"{len(faults)} layout faults")
         return 1
-    print("the layout of the library is correct")
+    print(f"the layout of the library is correct: {len(main_line)} modules in the main line, {len(known) - len(main_line)} outside it, {len(archived)} of them in Archive")
     return 0
 
 

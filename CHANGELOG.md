@@ -4,6 +4,11 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Changed
+
+- The default build is now the main line only: the library `SingularityMain`, the import closure of the new root `Singularity/Main.lean`, with 47 modules. The rest of the library is the archive, which `lake build SingularityArchive` builds. The folders `Bridge`, `Curves`, `Example`, `Fidelity`, `Known` and `Portfolio` moved to `Archive/Singularity` and keep their module names. The tag `archive/2026-12-07` marks the last commit before the change. `docs/layout.md` describes the layout (issue #1438, item L0.5).
+- The workflow `build` builds the main line on each pull request, with a cache of `.lake/build`. The new workflow `archive` builds everything each week. `scripts/layout.py` checks that the main line imports nothing from the archive. The entries of `formalization.yaml` that the archive declares have the key `archive: true`.
+
 ## 0.10.49 - 2026-12-07
 
 This release starts milestone M0 of the new main line (issue #1438). It adds the statement layer for resolution in every dimension in its one blowup form, and the first two of the three local statements, each over F-finite fields with a perfect form. The new statements are definitions of propositions, and none of them is proved here.

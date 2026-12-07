@@ -95,27 +95,27 @@ universe u
 
 namespace Singularity
 
-/-- `Singularity/Known/DimZero.lean`: resolution in dimension 0, in each characteristic. -/
+/-- `Archive/Singularity/Known/DimZero.lean`: resolution in dimension 0, in each characteristic. -/
 theorem resolutionInDim_dim_zero (p : ℕ) : ResolutionInDim.{u} p 0 := sorry
 
-/-- `Singularity/Curves/Resolution.lean`: resolution of curves, in each characteristic. -/
+/-- `Archive/Singularity/Curves/Resolution.lean`: resolution of curves, in each characteristic. -/
 theorem Curves.resolutionInDim_one (p : ℕ) : ResolutionInDim.{u} p 1 := sorry
 
-/-- `Singularity/Fidelity/Core.lean`: the core problem P1 is a special case of the main statement. -/
+/-- `Archive/Singularity/Fidelity/Core.lean`: the core problem P1 is a special case of the main statement. -/
 theorem purelyInseparableHypersurfaceResolution_of_resolutionInDim {p n : ℕ} (hp : p ≠ 0)
     (h : ResolutionInDim.{u} p n) : PurelyInseparableHypersurfaceResolution.{u} p n := sorry
 
-/-- `Singularity/Fidelity/Core.lean`: the first open case implies P1 in dimension 4. -/
+/-- `Archive/Singularity/Fidelity/Core.lean`: the first open case implies P1 in dimension 4. -/
 theorem purelyInseparableHypersurfaceResolution_four (h : ResolutionDimFourCharP.{u}) (p : ℕ)
     (hp : p.Prime) : PurelyInseparableHypersurfaceResolution.{u} p 4 := sorry
 
 open AlgebraicGeometry CategoryTheory
 
-/-- `Singularity/Fidelity/Embedded.lean`: the identity is an embedded resolution of the empty subscheme of a regular scheme. -/
+/-- `Archive/Singularity/Fidelity/Embedded.lean`: the identity is an embedded resolution of the empty subscheme of a regular scheme. -/
 theorem Fidelity.isEmbeddedResolution_id_top {Z : Scheme.{u}} (hZ : IsRegularScheme Z) :
     IsEmbeddedResolution (⊤ : Z.IdealSheafData) (𝟙 Z) ⊤ ⊤ := sorry
 
-/-- `Singularity/Fidelity/Embedded.lean`: the zero ideal sheaf on a nonempty regular scheme is not a divisor with simple normal crossings. -/
+/-- `Archive/Singularity/Fidelity/Embedded.lean`: the zero ideal sheaf on a nonempty regular scheme is not a divisor with simple normal crossings. -/
 theorem Fidelity.not_isSncDivisor_bot {Z : Scheme.{u}} (hZ : IsRegularScheme Z) (z : Z) :
     ¬ IsSncDivisor (⊥ : Z.IdealSheafData) := sorry
 
@@ -137,19 +137,19 @@ section LocalUniformization
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
-/-- `Singularity/Fidelity/LocalUniformization.lean`: the trivial valuation of a function field has local uniformization. -/
+/-- `Archive/Singularity/Fidelity/LocalUniformization.lean`: the trivial valuation of a function field has local uniformization. -/
 theorem Fidelity.hasLocalUniformization_top (hK : IsFunctionField k K) :
     HasLocalUniformization k (⊤ : ValuationSubring K) := sorry
 
-/-- `Singularity/Fidelity/LocalUniformization.lean`: a valuation subring with local uniformization over `k` contains `k`. -/
+/-- `Archive/Singularity/Fidelity/LocalUniformization.lean`: a valuation subring with local uniformization over `k` contains `k`. -/
 theorem Fidelity.algebraMap_mem_of_hasLocalUniformization {V : ValuationSubring K}
     (h : HasLocalUniformization k V) (a : k) : algebraMap k K a ∈ V := sorry
 
-/-- `Singularity/Fidelity/LocalUniformization.lean`: a field with a valuation that has local uniformization over `k` is a function field over `k`. -/
+/-- `Archive/Singularity/Fidelity/LocalUniformization.lean`: a field with a valuation that has local uniformization over `k` is a function field over `k`. -/
 theorem Fidelity.isFunctionField_of_hasLocalUniformization {V : ValuationSubring K}
     (h : HasLocalUniformization k V) : IsFunctionField k K := sorry
 
-/-- `Singularity/Fidelity/LocalUniformization.lean`: local uniformization implies that the center is regular on one affine model. -/
+/-- `Archive/Singularity/Fidelity/LocalUniformization.lean`: local uniformization implies that the center is regular on one affine model. -/
 theorem Fidelity.exists_regularCenter_of_hasLocalUniformization {V : ValuationSubring K}
     (h : HasLocalUniformization k V) :
     ∃ (A : Subalgebra k K) (hA : ∀ a : A, (a : K) ∈ V), IsAffineModel A ∧
@@ -159,24 +159,24 @@ end LocalUniformization
 
 section Fundamental
 
-/-- `Singularity/Fidelity/Fundamental.lean`: the conclusion of `Fund_n` holds when the two models are the same. -/
+/-- `Archive/Singularity/Fidelity/Fundamental.lean`: the conclusion of `Fund_n` holds when the two models are the same. -/
 theorem Fidelity.fundamental_self {k K : Type*} [Field k] [Field K] [Algebra k K]
     {M : Set (Subalgebra k K)} (hM : IsCompleteNormalModel k M) :
     ∃ W : Set (Subalgebra k K), IsCompleteNormalModel k W ∧ ModelDominates W M ∧
       ModelDominates W M ∧ ∀ V : ValuationSubring K,
         HasRegularCenterOn V M ∨ HasRegularCenterOn V M → HasRegularCenterOn V W := sorry
 
-/-- `Singularity/Fidelity/Fundamental.lean`: `LU_n` implies `PILU_n` (Theorem 3.24.5, second half of the proof). -/
+/-- `Archive/Singularity/Fidelity/Fundamental.lean`: `LU_n` implies `PILU_n` (Theorem 3.24.5, second half of the proof). -/
 theorem Fidelity.pilu_of_affineLocalUniformization {p n : ℕ} (hp : p.Prime)
     (h : AffineLocalUniformizationInDim.{u} p n) :
     PurelyInseparableLocalUniformizationInDim.{u} p n := sorry
 
-/-- `Singularity/Fidelity/Fundamental.lean`: local uniformization in transcendence degree `n` implies `PILU_n`. -/
+/-- `Archive/Singularity/Fidelity/Fundamental.lean`: local uniformization in transcendence degree `n` implies `PILU_n`. -/
 theorem Fidelity.pilu_of_localUniformization {p n : ℕ} (hp : p.Prime)
     (h : LocalUniformizationInDim.{u} p n) : PurelyInseparableLocalUniformizationInDim.{u} p n :=
   sorry
 
-/-- `Singularity/Fidelity/Fundamental.lean`: Theorem 3.24.4 implies one direction of Theorem 3.24.5. -/
+/-- `Archive/Singularity/Fidelity/Fundamental.lean`: Theorem 3.24.4 implies one direction of Theorem 3.24.5. -/
 theorem Fidelity.pilu_fundamental_of_resolution
     (h : resolution_iff_weakLocalUniformization_fundamental_four.{u}) {p : ℕ} (hp : p.Prime)
     (hres : RegularModificationInDim.{u} p 4) :
@@ -186,24 +186,24 @@ end Fundamental
 
 section Principalization
 
-/-- `Singularity/Fidelity/Principalization.lean`: the identity is a weak principalization of the unit ideal sheaf of a regular scheme. -/
+/-- `Archive/Singularity/Fidelity/Principalization.lean`: the identity is a weak principalization of the unit ideal sheaf of a regular scheme. -/
 theorem Fidelity.isWeakPrincipalization_id_top {U : Scheme.{u}} (hU : IsRegularScheme U) :
     IsWeakPrincipalization (⊤ : U.IdealSheafData) (𝟙 U) := sorry
 
-/-- `Singularity/Fidelity/Principalization.lean`: the zero ideal sheaf on a nonempty scheme has no very weak principalization. -/
+/-- `Archive/Singularity/Fidelity/Principalization.lean`: the zero ideal sheaf on a nonempty scheme has no very weak principalization. -/
 theorem Fidelity.not_isVeryWeakPrincipalization_bot {U W : Scheme.{u}} (σ : W ⟶ U) (u : U) :
     ¬ IsVeryWeakPrincipalization (⊥ : U.IdealSheafData) σ := sorry
 
-/-- `Singularity/Fidelity/Principalization.lean`: `Princ_4^w` implies `Princ_4^vw`. -/
+/-- `Archive/Singularity/Fidelity/Principalization.lean`: `Princ_4^w` implies `Princ_4^vw`. -/
 theorem Fidelity.veryWeakPrincipalizationFour_of_weakPrincipalizationFour (k : Type u) [Field k]
     (h : WeakPrincipalizationFour k) : VeryWeakPrincipalizationFour k := sorry
 
-/-- `Singularity/Fidelity/Principalization.lean`: the identity is an embedded resolution of the empty hypersurface with a boundary with simple normal crossings. -/
+/-- `Archive/Singularity/Fidelity/Principalization.lean`: the identity is an embedded resolution of the empty hypersurface with a boundary with simple normal crossings. -/
 theorem Fidelity.isBoundaryResolutionIso_id_top {Y : Scheme.{u}} (hY : IsRegularScheme Y)
     {E : Y.IdealSheafData} (hE : IsSncDivisor E) :
     IsBoundaryResolutionIso (⊤ : Y.IdealSheafData) E (𝟙 Y) ⊤ E := sorry
 
-/-- `Singularity/Fidelity/Principalization.lean`: `Emb_3^bd,iso` implies `Emb_3^bd`. -/
+/-- `Archive/Singularity/Fidelity/Principalization.lean`: `Emb_3^bd,iso` implies `Emb_3^bd`. -/
 theorem Fidelity.embeddedResolutionThreefoldBoundary_of_iso (k : Type u) [Field k]
     (h : EmbeddedResolutionThreefoldBoundaryIso k) : EmbeddedResolutionThreefoldBoundary k := sorry
 

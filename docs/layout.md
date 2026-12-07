@@ -1,30 +1,129 @@
 # The layout of the Lean library
 
-This file lists the folders of `Singularity`, their topics, the handbook volumes they prove, and the milestone or track that changes them. The milestones are the issues of the map repository tamnd/singularity. When you add a file, put it in the folder of its topic. When a topic has a subfolder, put the file in the subfolder.
+The library has a main line and an archive. The main line is the code that the proof of the main theorem uses, and the only code that the default build and the build of each pull request compile. The archive is everything else: the older work of the tracks S0 to S9, T1 to T8 and G0 to G12. It still builds, once a week, but a pull request does not wait for it. This file describes the two parts, the rules for each, the checks of the CI and the folders.
+
+The tag `archive/2026-12-07` marks the last commit before the split. Each file of the archive can be read at that tag with its full history.
+
+## The main line
+
+The main line is the import closure of `Singularity/Main.lean`. It is the library `SingularityMain` in `lakefile.toml`, and it is the only default target, so `lake build` builds the main line and nothing else. On 2026-12-07 it had 47 modules and 6,663 lines: `Singularity/Main.lean`, the 24 files of `Singularity/Statements`, the 11 files of `Singularity/Patching` and its root file, the 3 files of `Singularity/Frames`, the files `Scheme/Components`, `Scheme/Reduction`, `Scheme/OneBlowup`, `Scheme/FFiniteResolution` and `Scheme/PatchedResolution`, and the two older modules `Algebra/Regular` and `Hypotheses/Integral`, which they import. The main theorem so far is `resolutionInDim_of_patchedKernelsInDim` in `Singularity/Scheme/PatchedResolution.lean`.
+
+All the code of the main line stays under the root `Singularity` and in the namespace `Singularity`. There is one folder for each part of the book:
+
+| Folder | Contents |
+| --- | --- |
+| `Singularity/Statements` | The statements, pinned by their hashes in `manifests/statements.sha256` |
+| `Singularity/Scheme` | The bridges between the statements and the schemes of Mathlib |
+| `Singularity/Patching` | Chapter 10 |
+| `Singularity/Frames` | Chapters 8, 9, 11 and 12 |
+| `Singularity/Reduction` | Chapters 8, 9, 11 and 12 |
+| `Singularity/Monomialization` | Later |
+| `Singularity/Flows` | Later |
+| `Singularity/Charts` | Later |
+| `Singularity/MainTheorem` | Later |
+
+There is no folder `V10` and no namespace `V10`, even where the file lists of the plan use one. A file of the plan named `V10/X.lean` goes to the folder of its part.
+
+A new file of the main line goes to the folder of its part, and `Singularity/Main.lean` or another file of the main line imports it. Each file of the folders `Statements`, `Patching`, `Frames`, `Reduction`, `Monomialization`, `Flows`, `Charts` and `MainTheorem` must belong to the main line. The folder `Scheme` also holds older files that the main line does not use yet, so this rule does not apply to it. The main line may import a module outside these folders only if the module is listed in `MAIN_MODULES` in `scripts/layout.py`. Today these are `Singularity.Algebra.Regular` and `Singularity.Hypotheses.Integral`. A new entry needs a reason in the pull request.
+
+## The archive
+
+### How it works
+
+The files of the archive move to the folder `Archive/Singularity` and keep their module names. The file `Archive/Singularity/Curves/Affine.lean` is still the module `Singularity.Curves.Affine`, and each `import` line, in this package, in the base package and in the open branches, stays valid. So do the names in `comparator.json` and in `formalization.yaml`, since no declaration changes its name either.
+
+`lakefile.toml` has three libraries, and their order matters:
+
+1. `Singularity`, with the umbrella `Singularity.lean`. It covers all the modules `Singularity.*`, and the umbrella imports the main line and the archive. It is not a default target.
+2. `SingularityMain`, with the root `Singularity.Main`. This is the main line and the default target.
+3. `SingularityArchive`, with the source folder `Archive`, the root `Archive/SingularityArchive.lean` and one glob for each moved folder, for example `Singularity.Curves.+`. Its root imports the umbrella, so `lake build SingularityArchive` builds everything. It is not a default target.
+
+Lake allows libraries whose module trees overlap. When two libraries can build a module, the library declared last in `lakefile.toml` builds it, and Lake looks for the file in the source folder of that library. So the globs of `SingularityArchive` send each module of a moved folder to `Archive`, and every other module `Singularity.*` stays with the library `Singularity` and its files in `Singularity`. A module of the main line can import a module of the archive as far as Lake is concerned. The check of the main line below forbids it.
+
+The archive cannot be a library named `Archive` with modules `Archive.*`, which would be the usual name. Mathlib declares a library `Archive`, and Lake then looks for each module `Archive.*` in the Mathlib package. This is why the modules keep their names and the library is named `SingularityArchive`.
+
+Two mistakes are easy to make and fail in Lake with an unclear message. A new file at the old place of a moved folder, for example `Singularity/Curves/New.lean`, does not build, because Lake looks for it in `Archive/Singularity/Curves`. A module with a file in both trees builds from the copy in `Archive` and ignores the other. `scripts/layout.py` reports both.
+
+### What moved and what stayed
+
+On 2026-12-07 the library had 1,334 modules and 460,376 lines, and 1,287 modules with 453,713 lines were outside the main line. The folders without recent work moved to `Archive/Singularity`:
+
+| Folder | Modules | Last work |
+| --- | --- | --- |
+| `Bridge` | 1 | No change since 2026-12-04 on main, in an open pull request or on a recent branch |
+| `Curves` | 2 | The same |
+| `Example` | 15 | The same |
+| `Fidelity` | 7 | The same |
+| `Known` | 1 | The same |
+| `Portfolio` | 1 | The same |
+
+These are 27 modules and 7,048 lines. The folders that are outside the main line but still have work in progress stay in `Singularity` for now, so that the open branches and pull requests that change them do not have to move their files:
+
+| Folder | Modules outside the main line | Why it stays |
+| --- | --- | --- |
+| `Valuation` | 831 | Targets T5, T7 and T8 and pull request #501 |
+| `Algebra` | 148 | Target T8 and branches of T5 and G8 |
+| `Invariant` | 106 | A change on 2026-12-07 (#1404) |
+| `Surface` | 56 | Target T8 |
+| `General` | 55 | The G tracks |
+| `Alteration` | 27 | Pull request #793 |
+| `Threefold` | 25 | A branch of S6 |
+| `Scheme` | 12 | The main line uses the other files of the folder, and targets G8 and T8 change these |
+
+`Singularity/Hypotheses` stays because its only file is in the main line. The default build does not compile these folders either: only the archive build and the umbrella do. They are part of the archive in all but their place on disk.
+
+### How to move a folder
+
+When the work in a folder ends, move it in a pull request of its own with the labels `area/lean` and `type/refactor`:
+
+1. `git mv Singularity/X Archive/Singularity/X` and, if there is one, `git mv Singularity/X.lean Archive/Singularity/X.lean`.
+2. Add the glob `"Singularity.X.+"` to the library `SingularityArchive` in `lakefile.toml`, and `"Singularity.X"` too if the folder has a root file.
+3. Run `python3 scripts/layout.py`.
+
+No import, no declaration and no proof changes. Add `archive: true` to the entries of `formalization.yaml` that the folder declares.
+
+A folder of the main line never moves to the archive. A module of the archive that the main line comes to need moves back to the folder of its part, in the same way in reverse.
+
+### formalization.yaml
+
+An entry of `status.main_results` whose declaration is in a module of `Archive` has the key `archive: true`. On 2026-12-07 these were 140 of the 12,317 entries.
 
 ## Rules
 
 1. Each Lean file starts with the copyright header, then the imports, then a module docstring (`/-!`). The docstring names the handbook items that the file proves, lists the main results, and says what is not proved.
-2. Each folder two levels below `Singularity`, for example `Singularity/Alteration/NodeBlowup`, has a root file with the same name, for example `Singularity/Alteration/NodeBlowup.lean`. The root file imports each file of the folder and lists the files in its docstring.
-3. `Singularity.lean` imports each file of the library, directly or through a root file.
-4. A move of files is a refactor PR with the labels `area/lean` and `type/refactor`. It moves files and changes imports only. It does not change a declaration name or a proof.
+2. Each folder two levels below `Singularity`, in `Singularity` or in `Archive/Singularity`, for example `Singularity/Alteration/NodeBlowup`, has a root file with the same name, for example `Singularity/Alteration/NodeBlowup.lean`. The root file imports each file of the folder and lists the files in its docstring.
+3. `Singularity.lean` imports each file of the library, in both trees, directly or through a root file.
+4. The main line imports no module of the archive, and each of its modules lies in a folder of the main line or is listed in `MAIN_MODULES`. Each file of a folder of the main line other than `Scheme` belongs to the main line.
+5. Each file of `Archive/Singularity` lies in a folder that a glob of `SingularityArchive` claims, no file of `Singularity` lies in such a folder, and no module has a file in both trees.
+6. A move of files is a refactor PR with the labels `area/lean` and `type/refactor`. It moves files and changes imports and globs only. It does not change a declaration name or a proof.
 
-The script `scripts/layout.py` checks the rules 1 to 3. The CI job "style, scan and hashes" runs it on each PR.
+The script `scripts/layout.py` checks the rules 1 to 5. It reads the import lines and `lakefile.toml` and needs no Lean, so it takes less than a second.
+
+## Builds and CI
+
+| What | Command | When |
+| --- | --- | --- |
+| The main line | `lake build`, the same as `lake build SingularityMain` | Each pull request and each push to main, in the workflow `build` |
+| Everything | `lake build SingularityArchive`, or `lake build Singularity` | Each Sunday and on demand, in the workflow `archive`, and in the weekly workflow `trust` |
+| The layout and the separation | `python3 scripts/layout.py` | Each pull request, in the workflow `check` |
+
+The workflow `build` gets the Mathlib cache with `lake exe cache get`, restores `.lake/build` with `actions/cache` under a key made of the toolchain, the manifest and a hash of the Lean files of `Singularity`, and builds `SingularityMain`. When the key does not match, it restores the newest cache with the same toolchain and manifest, and Lake rebuilds only what changed. Then it writes the record of the main line with `scripts/Export.lean` and checks the axioms. The workflow `archive` does the same for everything, with its own cache, and uploads the full record as `lean-record-full`. The workflow `trust` builds `SingularityArchive` and checks every module with leanchecker, lean4lean, nanoda and the comparator, so its checks still cover the archive.
 
 ## Folders
+
 
 | Folder | Topic | Handbook | Milestone or track |
 | --- | --- | --- | --- |
 | `Singularity/Statements` | The main statements and their vocabulary: regular schemes, resolutions, varieties | Volume 0 | S0 |
-| `Singularity/Fidelity` | The proofs that the core problems are special cases of the main statements | Volume 0 | S0 |
-| `Singularity/Bridge` | The comparison with the statements of other projects | Volume 0 | S1 |
+| `Archive/Singularity/Fidelity` | The proofs that the core problems are special cases of the main statements | Volume 0 | S0 |
+| `Archive/Singularity/Bridge` | The comparison with the statements of other projects | Volume 0 | S1 |
 | `Singularity/Hypotheses` | Named hypotheses and the reductions to them | Volume 0 | S1 |
-| `Singularity/Known` | The known cases of resolution (dimension 0) | Volume 0 | S2 |
-| `Singularity/Curves` | Curves: normalization and resolution in dimension 1 | Volume 1 | S2 |
+| `Archive/Singularity/Known` | The known cases of resolution (dimension 0) | Volume 0 | S2 |
+| `Archive/Singularity/Curves` | Curves: normalization and resolution in dimension 1 | Volume 1 | S2 |
 | `Singularity/Algebra` | Commutative algebra: regular rings, Cohen structure, excellence, Frobenius, multiplicity, derivations | Volume 1 | S1 to S3 |
 | `Singularity/Scheme` | Schemes: dimension, regular locus, patching | Volume 1 | S2 and S3 |
 | `Singularity/Invariant` | The invariants of resolution: order, log-Jacobian, the residual order | Volumes 2, 6 and 7 | S3, S6 and S7 |
-| `Singularity/Example` | Computed examples of the handbook | Volumes 1 and 4 | S3 and S4 |
+| `Archive/Singularity/Example` | Computed examples of the handbook | Volumes 1 and 4 | S3 and S4 |
 | `Singularity/Surface` | Surfaces: blowups, the embedded resolution of curves, the theorem of Lipman, the ADE examples | Volume 4 | S4 |
 | `Singularity/Surface/Blowup` | The blowup of an ideal: the Rees algebra, its charts, and the blowup as `Proj` | Volume 4, Section 1.1 | S4 |
 | `Singularity/Surface/Regular` | The regular points of surfaces: the criterion of Lemma 2.3.1 and its uses | Volume 4, Section 2.3, and Volume 1, Example 1.2.11 | S4 |
@@ -42,7 +141,7 @@ The script `scripts/layout.py` checks the rules 1 to 3. The CI job "style, scan 
 | `Singularity/Alteration` | The theorem of de Jong | Volume 8 | S8 |
 | `Singularity/Alteration/NodeBlowup` | The node and the charts of its blowup | Volume 8, Chapter 2 | S8 |
 | `Singularity/Alteration/Moduli` | The moduli of stable curves as a named hypothesis | Volume 8, Section 2.2 | S8 |
-| `Singularity/Portfolio` | Results of the research notes that have no handbook number yet | Research notes | S7 |
+| `Archive/Singularity/Portfolio` | Results of the research notes that have no handbook number yet | Research notes | S7 |
 | `Singularity/General` | The general targets G0 to G11 of the target tree: the index `Targets.lean` and one subfolder for each target (`G2Reductions`, `G3Known`, `G4LayerI`, `G5DegreeP`, `G6Defect`, `G7GroundField`, `G8Patching`, `G9Descent`, `G10Invariants` and `G11Arcs`) | Volume 10 | G0 to G11 |
 | `Singularity/Patching` | The abstract patching theorem: patching systems, the lemmas of Section 10.3 and the descending induction of Section 10.4 | Volume 10, Chapter 10 | M1 |
 | `Singularity/Frames` | Link frames, global property (R), the lexicographic induction and the one blowup theorem | Volume 10, Chapters 9, 11 and 12 | M2 |

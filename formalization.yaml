@@ -1,4 +1,5 @@
 # The metadata of this formalization. The keys follow the formalization.yaml schema of version 0.4 that resolutionorg/hironaka uses.
+# An entry with the extra key `archive: true` is declared in a module of the archive, a file of the folder Archive (docs/layout.md). The default build does not build it.
 # An entry with the extra key `target` belongs to the general target tree G0 to G12 (tracking issue #1227). The value is the id of its target or sub-target, for example G2.1, and the key `status` gives its status.
 version: "0.4"
 project:
@@ -40,7 +41,7 @@ sources:
     type: code
     location: https://github.com/google-deepmind/formal-conjectures
     relationship: copied
-    note: The definition Scheme.HasResolution is copied to Singularity/Bridge/FormalConjectures.lean under the Apache License 2.0.
+    note: The definition Scheme.HasResolution is copied to Archive/Singularity/Bridge/FormalConjectures.lean under the Apache License 2.0.
     author_endorsement: false
 classification:
   arxiv: [math.AG]
@@ -559,9 +560,11 @@ status:
       status: known
       note: 'Target T8, issue #686, [CJS20] and Section 12.18 of Volume 9 of the handbook. Theorem 0.3 of [CJS20], Hypothesis 12.18.86 of the handbook: the same with a boundary, by blowups along regular centers that contain the strict transform, ending with a regular strict transform that has normal crossings with a simple normal crossings boundary. This is a definition of a proposition. The package does not prove it.'
     - name: Singularity.Fidelity.isEmbeddedResolution_id_top
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Fidelity.not_isSncDivisor_bot
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.isPermissible_vanishingIdeal_singleton
@@ -598,15 +601,19 @@ status:
       status: open
       note: Local uniformization in transcendence degree at most 4 gives resolution in dimension 4 (node SG0000001J).
     - name: Singularity.Fidelity.hasLocalUniformization_top
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Fidelity.algebraMap_mem_of_hasLocalUniformization
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Fidelity.isFunctionField_of_hasLocalUniformization
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Fidelity.exists_regularCenter_of_hasLocalUniformization
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.PurelyInseparableLocalUniformizationFour
@@ -670,30 +677,39 @@ status:
       status: known
       note: 'Target T8, issue #686 (Theorem C of the research note on the core of K1, Theorem 12.16.38). Over an algebraically closed field, K1^log implies WeakPrincipalizationFourQP. The proof uses quasi-projectivity and Lemma 12.7.22. This is a definition of a proposition. The package does not prove it.'
     - name: Singularity.Fidelity.fundamental_self
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Fidelity.pilu_of_affineLocalUniformization
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Fidelity.pilu_of_localUniformization
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Fidelity.pilu_fundamental_of_resolution
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Fidelity.isWeakPrincipalization_id_top
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Fidelity.not_isVeryWeakPrincipalization_bot
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Fidelity.veryWeakPrincipalizationFour_of_weakPrincipalizationFour
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Fidelity.isBoundaryResolutionIso_id_top
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Fidelity.embeddedResolutionThreefoldBoundary_of_iso
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.hasLocalUniformization_of_trdeg_le_one
@@ -5424,18 +5440,23 @@ status:
       status: proved
       note: Part 4 of MacLane-Vaquié with three cases. A finite chain reaches ν, or ν has no key polynomial and is the limit of an infinite chain or of a continuous family over a valuation of the chain.
     - name: Singularity.Fidelity.isResolution_id
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Fidelity.not_isResolution_codiag
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.resolutionInDim_dim_zero
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.purelyInseparableHypersurfaceResolution_of_resolutionInDim
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.purelyInseparableHypersurfaceResolution_four
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Base.integralResolutionInDim_zero
@@ -5458,6 +5479,7 @@ status:
       kind: theorem
       status: proved
     - name: Singularity.Curves.resolutionInDim_one
+      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Base.fcResolutionInDim_of_resolutionInDim
@@ -6213,6 +6235,7 @@ status:
       status: proved
       note: 'Volume 6, Lemma 2.3.2 of the handbook, the order at a point.'
     - name: Singularity.Examples.example_4_3_3_strictTransform
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.3 of the handbook, the chart of the blowup.'
@@ -6257,70 +6280,87 @@ status:
       status: proved
       note: 'Volume 1, Proposition 3.3.15 of the handbook, the dimension.'
     - name: Singularity.Examples.example_4_3_6_strictTransform
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.6 of the handbook, the chart.'
     - name: Singularity.Examples.example_4_3_3_cpOmega
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.3 of the handbook. The invariant omega is 2 at the point x.'
     - name: Singularity.Examples.example_4_3_3_cpIota
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.3 of the handbook. The invariant iota is (2, 2, 2) at the point x.'
     - name: Singularity.Examples.example_4_3_3_cpOmega'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.3 of the handbook. The invariant omega is 2 at the point x prime.'
     - name: Singularity.Examples.example_4_3_3_cpIota'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.3 of the handbook. The invariant iota is (2, 2, 2) at the point x prime.'
     - name: Singularity.Examples.example_4_3_5_cpOmega_0
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.5 of the handbook. The invariant omega is 2 at the origin of the first chart.'
     - name: Singularity.Examples.example_4_3_5_cpOmega_1
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.5 of the handbook. The invariant omega is 0 at the origin of the second chart.'
     - name: Singularity.Examples.example_4_3_5_cpOmega_2
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.5 of the handbook. The invariant omega is 2 at the origin of the third chart.'
     - name: Singularity.Examples.example_4_3_5_cpOmega_3
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.5 of the handbook. The invariant omega is 2 at the origin of the fourth chart.'
     - name: Singularity.Examples.example_4_3_5_cpIota_0
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.5 of the handbook. The invariant iota is (2, 2, 2) at the origin of the first chart.'
     - name: Singularity.Examples.example_4_3_5_cpIota_1
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.5 of the handbook. The invariant iota is (2, 0, 1) at the origin of the second chart.'
     - name: Singularity.Examples.example_4_3_5_cpIota_2
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.5 of the handbook. The invariant iota is (2, 2, 2) at the origin of the third chart.'
     - name: Singularity.Examples.example_4_3_5_cpIota_3
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.5 of the handbook. The invariant iota is (2, 2, 2) at the origin of the fourth chart.'
     - name: Singularity.Examples.example_4_3_6_cpOmega
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.6 of the handbook. The invariant omega is 3 at the point x.'
     - name: Singularity.Examples.example_4_3_6_cpIota
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.6 of the handbook. The invariant iota is (3, 3, 2) at the point x.'
     - name: Singularity.Examples.example_4_3_6_cpOmega'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.6 of the handbook. The invariant omega is 3 at the point x prime in characteristic 3.'
     - name: Singularity.Examples.example_4_3_6_cpIota'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.3.6 of the handbook. The invariant iota is (3, 3, 2) at the point x prime in characteristic 3.'
@@ -9333,22 +9373,27 @@ status:
       status: proved
       note: Volume 2, Example 3.3.9 of the handbook, the arithmetic. The order at the intersection of the last two divisors grows without bound.
     - name: Singularity.DerivativeIdeals.derivIdeal_xy_sub_z_pow
+      archive: true
       kind: theorem
       status: proved
       note: Volume 2, Example 2.3.4 of the handbook. If n is at least 1 and not 0 in k, then D(xy - z^n) = (x, y, z^(n-1)).
     - name: Singularity.DerivativeIdeals.coeffIdeal_H
+      archive: true
       kind: theorem
       status: proved
       note: Volume 2, Examples 2.3.4 and 3.2.8 of the handbook, on H = (x = 0). For n at least 2, (z^n) + (y, z^(n-1))^2 = (y^2, y z^(n-1), z^n).
     - name: 'Singularity.DerivativeIdeals.coeffIdeal_H'''
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 3.2.8 of the handbook, on H'' = (x = y). For n at least 2, (y^2 - z^n) + (y, z^(n-1))^2 = (y^2, y z^(n-1), z^n).'
     - name: Singularity.DerivativeIdeals.derivIdeal_charPExample
+      archive: true
       kind: theorem
       status: proved
       note: Volume 2, Example 2.4.2 of the handbook. In characteristic p, D(x^p + y^(p+1)) = (x^p, y^p).
     - name: Singularity.DerivativeIdeals.le_idealOrd_derivIdeal_iterate_charPExample
+      archive: true
       kind: theorem
       status: proved
       note: Volume 2, Example 2.4.2 of the handbook. In characteristic p, each D^j(x^p + y^(p+1)) has order at least p at the origin.
@@ -10309,298 +10354,372 @@ status:
       status: proved
       note: Volume 6, Example 3.1.11 of the handbook. Over F_p(t) the vertex (1, 0) of z^p + t x^p + y^(p+1) is not solvable, and z attains the characteristic polyhedron.
     - name: Singularity.Examples.eval_pderiv_xyw_eq_zero_iff
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 2.3.4 of the handbook. The partial derivatives of x y w vanish together at a point exactly when two coordinates are 0.
     - name: Singularity.Examples.pow_ne_xyw
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 2.3.4 of the handbook. In characteristic p the polynomial x y w is not a p-th power.
     - name: Singularity.Examples.pow_ne_X_mul_X_mul_X
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 2.3.4 of the handbook. In characteristic p the power series x y w is not a p-th power.
     - name: Singularity.Examples.ord_X_pow_add_xyw
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 2.3.4 of the handbook. Over a field the order of z^p + x y w at the origin is min(p, 3).
     - name: Singularity.Examples.ord_X_add_C_mul_xyw
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 2.3.4 of the handbook. Over a field the order of (x + a) y w at the origin is 2 for a nonzero a.
     - name: Singularity.Examples.example_3_3_1_chart
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.1 of the handbook. In characteristic 2 the chart substitution sends f to u_1^2 times the series of the handbook.
     - name: Singularity.Examples.example_3_3_2_combination
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.2 of the handbook. The point w is 8/15 v_1 + 2/15 v_2 + 1/3 v_3, and the weights add up to 1.
     - name: Singularity.Examples.taylor_example_3_3_3
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.3 of the handbook. In characteristic 3 the translation by -u_1 - u_1 u_2 sends X^3 + f to X^3 + u_2^4 + u_3^5.
     - name: Singularity.Examples.example_3_3_4_chart
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.4 of the handbook. In characteristic 2 the chart substitution sends u_1^3 + u_2^3 + u_3^3 to u_1^2 (u_1 g).
     - name: Singularity.Examples.example_3_2_8_residualFactor
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.8 of the handbook. For f = u_1 u_2 u_3 and E = div(u_1 u_2 u_3) the residual factor is G = 1.
     - name: Singularity.Examples.example_3_2_8_cpOmega
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.8 of the handbook. For f = u_1 u_2 u_3 and E = div(u_1 u_2 u_3), omega = 0.
     - name: Singularity.Examples.example_3_2_8_ord
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.8 of the handbook. The order of u_1 u_2 u_3 is 3.
     - name: Singularity.Examples.example_3_2_8_cpIota
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.8 of the handbook. For h = Z^3 + u_1 u_2 u_3 and E = div(u_1 u_2 u_3), iota = (3, 0, 1).
     - name: Singularity.Examples.example_3_2_8_chart
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.8 of the handbook. The u_1-chart with translations t sends u_1 u_2 u_3 to u_1^3 (u_2 + t_2)(u_3 + t_3).
     - name: Singularity.Examples.example_3_2_8_translate
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.8 of the handbook. In characteristic 3, if c^3 = s t, then Z ↦ Z - c sends Z^3 + (u_2 + s)(u_3 + t) to Z^3 + u_2 u_3 + t u_2 + s u_3.
     - name: Singularity.Examples.example_3_2_15_clean
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.15 of the handbook. In characteristic 2, for g = u_1 + u_1 u_2, g^2 + f = u_1^3 u_2 + u_2^5 + u_2^3 u_3^2.
     - name: Singularity.Examples.example_3_2_15_ord
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.15 of the handbook. The order of the clean part f^cl is 4.
     - name: Singularity.Examples.example_3_2_15_initialForm
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.15 of the handbook. The initial form of f^cl is U_1^3 U_2.
     - name: Singularity.Examples.example_3_2_15_residualFactor_01
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.15 of the handbook. For E = div(u_1 u_2) the residual factor of f^cl is u_1^3 + u_2^4 + u_2^2 u_3^2.
     - name: Singularity.Examples.example_3_2_15_epsilon_01
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.15 of the handbook. For E = div(u_1 u_2), epsilon = 3.
     - name: Singularity.Examples.example_3_2_15_cpOmega_01
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.15 of the handbook. For E = div(u_1 u_2), omega = 3.
     - name: Singularity.Examples.example_3_2_15_residualFactor_0
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.15 of the handbook. For E = div(u_1) the residual factor of f^cl is f^cl.
     - name: Singularity.Examples.example_3_2_15_epsilon_0
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.15 of the handbook. For E = div(u_1), epsilon = 4.
     - name: Singularity.Examples.example_3_2_15_cpOmega_0
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.15 of the handbook. For E = div(u_1), omega = 3.
     - name: Singularity.Examples.example_3_2_15_residualFactor_empty
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.15 of the handbook. For the empty divisor the residual factor of f^cl is f^cl.
     - name: Singularity.Examples.example_3_2_15_epsilon_empty
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.15 of the handbook. For the empty divisor, epsilon = 4.
     - name: Singularity.Examples.example_3_2_15_cpOmega_empty
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.15 of the handbook. For the empty divisor, omega = 3.
     - name: Singularity.Examples.example_3_2_16_ord
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.16 of the handbook. The order of f = u_1^2 u_2 + u_1^3 u_3 is 3.
     - name: Singularity.Examples.example_3_2_16_residualFactor_0
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.16 of the handbook. For E = div(u_1) the residual factor is G = u_2 + u_1 u_3.
     - name: Singularity.Examples.example_3_2_16_residualFactor_01
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.16 of the handbook. For E = div(u_1 u_2) the residual factor is G = u_2 + u_1 u_3.
     - name: Singularity.Examples.example_3_2_16_epsilon_0
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.16 of the handbook. For E = div(u_1), epsilon = 1.
     - name: Singularity.Examples.example_3_2_16_epsilon_01
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.16 of the handbook. For E = div(u_1 u_2), epsilon = 1.
     - name: Singularity.Examples.example_3_2_16_cpOmega_0
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.16 of the handbook. For E = div(u_1), omega = 0.
     - name: Singularity.Examples.example_3_2_16_cpIota_0
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.16 of the handbook. For E = div(u_1), iota = (3, 0, 1).
     - name: Singularity.Examples.example_3_2_16_cpOmega_01
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.16 of the handbook. For E = div(u_1 u_2), omega = 1.
     - name: Singularity.Examples.example_3_2_16_cpIota_01
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.2.16 of the handbook. For E = div(u_1 u_2), iota = (3, 1, 2), where the value 2 of kappa stands for kappa at least 2.
     - name: Singularity.Examples.example_3_3_5_chart_identity
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. In characteristic 3, (u_2 + 1)^4 - (u_2 + 1) = u_2^4 + u_2^3.
     - name: Singularity.Examples.example_3_3_5_cube
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. In characteristic 3, (z + w)^3 = z^3 + w^3. This is the cleaning step.
     - name: Singularity.Examples.example_3_3_5_initialForm_cube
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. In characteristic 3, (U_2 - U_1)^3 = U_2^3 - U_1^3.
     - name: Singularity.Examples.example_3_3_5_chart_identity_two
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. In characteristic 3, (u_2 - 1)^4 - (u_2 - 1) = u_2^4 + 2 u_2^3 + u_2 + 2.
     - name: Singularity.Examples.example_3_3_5_residualFactor
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. For E = div(u_1 u_2 u_3) the residual factor of f is G = u_2^3 - u_1^3 + u_3^4.
     - name: Singularity.Examples.example_3_3_5_epsilon
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. At x, epsilon = 3.
     - name: Singularity.Examples.example_3_3_5_cpOmega
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. At x, omega = 3.
     - name: Singularity.Examples.example_3_3_5_ord
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. At x, the order of f is 6.
     - name: Singularity.Examples.example_3_3_5_cpIota
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. At x, iota = (3, 3, 2), where the value 2 of kappa stands for kappa at least 2.
     - name: Singularity.Examples.example_3_3_5_chart
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. In characteristic 3, the u_1-chart at t = (1, 0) sends f to u_1^3 times the series of the handbook.
     - name: Singularity.Examples.example_3_3_5_blowupDivisor
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. At t = (1, 0) of the u_1-chart the new divisor is div(u_1 u_3).
     - name: Singularity.Examples.example_3_3_5_residualFactor'
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. At x' the residual factor of the clean part f' for E' = div(u_1 u_3) is u_2^4 + u_1 u_2 u_3^4 + u_1 u_3^4.
     - name: Singularity.Examples.example_3_3_5_epsilon'
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. At x', epsilon = 4.
     - name: Singularity.Examples.example_3_3_5_cpOmega'
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. In characteristic 3, omega = 3 at x'.
     - name: Singularity.Examples.example_3_3_5_ord'
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. At x', the order of f' is 7.
     - name: Singularity.Examples.example_3_3_5_cpIota'
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.5 of the handbook. In characteristic 3, iota = (3, 3, 2) at x', where the value 2 of kappa stands for kappa at least 2.
     - name: Singularity.Examples.example_3_3_6_residualFactor
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.6 of the handbook. For E = div(u_1) the residual factor of f = u_1^2 u_2 + u_1^2 u_3^2 is G = u_2 + u_3^2.
     - name: Singularity.Examples.example_3_3_6_epsilon
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.6 of the handbook. At x, epsilon = 1.
     - name: Singularity.Examples.example_3_3_6_cpOmega
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.6 of the handbook. At x, omega = 0.
     - name: Singularity.Examples.example_3_3_6_ord
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.6 of the handbook. At x, the order of f is 3.
     - name: Singularity.Examples.example_3_3_6_cpIota
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.6 of the handbook. At x, iota = (3, 0, 1).
     - name: Singularity.Examples.example_3_3_6_chart
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.6 of the handbook. The u_3-chart at the origin sends f to u_3^3 (u_1'^2 u_2' + u_1'^2 u_3).
     - name: Singularity.Examples.example_3_3_6_blowupDivisor
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.6 of the handbook. At the origin of the u_3-chart the new divisor is div(u_1' u_3).
     - name: Singularity.Examples.example_3_3_6_residualFactor'
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.6 of the handbook. At x' the residual factor for E' = div(u_1' u_3) is u_2' + u_3.
     - name: Singularity.Examples.example_3_3_6_epsilon'
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.6 of the handbook. At x', epsilon = 1.
     - name: Singularity.Examples.example_3_3_6_cpOmega'
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.6 of the handbook. At x', omega = 0.
     - name: Singularity.Examples.example_3_3_6_ord'
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.6 of the handbook. At x', the order is 3.
     - name: Singularity.Examples.example_3_3_6_cpIota'
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.6 of the handbook. At x', iota = (3, 0, 1), the value at x.
     - name: Singularity.Examples.example_3_3_6_curve_chart
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.6 of the handbook. In the u_1-chart of the blowup of Y, u_1^2 u_1 (v' + a) = u_1^3 (v' + a).
     - name: Singularity.Examples.example_3_3_6_translate
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.6 of the handbook. In characteristic 3, if b^3 = a, then Z^3 + v' + a = (Z + b)^3 + v'.
     - name: Singularity.Examples.example_3_3_6_v_chart
+      archive: true
       kind: theorem
       status: proved
       note: Volume 6, Example 3.3.6 of the handbook. In the v-chart of the blowup of Y, the strict transform of Z^3 + u_1^2 v is Z'^3 + u_1'^2.
     - name: Singularity.Example.cusp_normalization
+      archive: true
       kind: theorem
       status: proved
       note: Volume 1, Example 2.5.8 of the handbook. The field of fractions of k[t^2, t^3] is k(t), and k[t] is its integral closure in k(t).
     - name: Singularity.Example.mul_mem_cusp_iff
+      archive: true
       kind: theorem
       status: proved
       note: Volume 1, Example 2.5.8 of the handbook. The conductor of k[t^2, t^3] in k[t] is t^2 k[t].
     - name: Singularity.Example.node_normalization
+      archive: true
       kind: theorem
       status: proved
       note: Volume 1, Example 2.5.9 of the handbook. The field of fractions of k[t^2 - 1, t^3 - t] is k(t), and k[t] is its integral closure in k(t). The kernel that presents the node as a quotient is not proved.
     - name: Singularity.Example.mul_mem_node_iff
+      archive: true
       kind: theorem
       status: proved
       note: Volume 1, Example 2.5.9 of the handbook. If 2 is not 0 in k, the conductor of k[t^2 - 1, t^3 - t] in k[t] is (t^2 - 1) k[t].
     - name: Singularity.Example.umbrella_normalization
+      archive: true
       kind: theorem
       status: proved
       note: Volume 1, Example 2.5.10 of the handbook. The subalgebra k[y, yt, t^2] of k[y, t] has the same field of fractions, and k[y, t] is its integral closure. The kernel that presents the umbrella as a quotient is not proved.
     - name: Singularity.Example.order_cusp
+      archive: true
       kind: theorem
       status: proved
       note: Volume 1, Example 3.2.6 of the handbook. In the local ring of k[x, y] at the origin, the order of y^2 - x^3 is 2.
     - name: Singularity.Example.not_perfectRing_ratFunc
+      archive: true
       kind: theorem
       status: proved
       note: Volume 1, Example 6.1.4 of the handbook. The field F_p(t) is not perfect. The file also has perfectRing_of_finite and perfectRing_of_isAlgClosed.
@@ -10613,10 +10732,12 @@ status:
       status: proved
       note: Volume 1, Example 4.1.10 of the handbook. For I = k x 0 in k x k, the intersection of the powers of I is I, and I is not 0.
     - name: Singularity.Example.cusp_strict_inter
+      archive: true
       kind: theorem
       status: proved
       note: Volume 1, Example 1.10.7 of the handbook. The strict transform u^2 - x of the cusp meets the exceptional divisor x = 0 in the ideal (x, u^2).
     - name: Singularity.Example.cone_chart_x
+      archive: true
       kind: theorem
       status: proved
       note: Volume 1, Example 1.10.8 of the handbook. In the chart for x of the blowup of the cone xy = z^2, y = x v^2 and (x, y, z) = (x).
@@ -10905,82 +11026,102 @@ status:
       status: proved
       note: Volume 6, Proposition 4.3.4 part 2 of the handbook. At the origin of the x_j-chart, the projected polyhedron of Z'^p + g' is the characteristic polyhedron, so (x; Z') is well adapted.
     - name: 'Singularity.CharZeroExamples.bm_strict_inter'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 1.2.2 of the handbook. The strict transform (x1 - y1^2, x1 + z1^2 - w1^3) meets the plane x1 = y1 = 0 in the cuspidal curve z1^2 = w1^3.'
     - name: 'Singularity.CharZeroExamples.bm_chart_second'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 1.2.2 of the handbook. In the chart of the blowup, x^4 + x z^2 - w^3 = x1^3 (x1 + z1^2 - w1^3).'
     - name: 'Singularity.CharZeroExamples.cusp_total_u'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 1.3.2 of the handbook. After the three blowups, y^2 - x^3 = x2^6 u^3 (u - 1) in the chart of u.'
     - name: 'Singularity.CharZeroExamples.cusp_total_v'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 1.3.2 of the handbook. After the three blowups, y^2 - x^3 = v^2 y1^6 (1 - v) in the chart of v.'
     - name: 'Singularity.CharZeroExamples.cusp_step_three_disjoint'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 1.3.2 of the handbook. On the last exceptional curve, E2 and C3 do not meet, and E1 and C3 do not meet.'
     - name: 'Singularity.CharZeroExamples.whitneyEq_singular_iff'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 1.3.3 (1) of the handbook. If 2 is not 0, the common zeros of x^2 - y^2 z and its partial derivatives are the points with x = y = 0.'
     - name: 'Singularity.CharZeroExamples.ord_whitneyEq'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 1.3.3 (1) of the handbook. The order of x^2 - y^2 z at the origin is 2.'
     - name: 'Singularity.CharZeroExamples.ord_whitneyEq_translate'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 1.3.3 (1) and (2) of the handbook. At the point (0, 0, c), the translate x^2 - c y^2 - y^2 t has order 2.'
     - name: 'Singularity.CharZeroExamples.derivIdeal_whitneyEq'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 3.2.6 of the handbook. If 2 is not 0, D(x^2 - y^2 z) = (x, yz, y^2).'
     - name: 'Singularity.CharZeroExamples.derivIdeal_derivIdeal_whitneyEq'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 3.2.6 of the handbook. If 2 is not 0, D^2(x^2 - y^2 z) is the unit ideal.'
     - name: 'Singularity.CharZeroExamples.coeffIdeal_whitney'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 3.2.6 of the handbook. On H = (x = 0), (y^2 z) + (yz, y^2)^2 = (y^2 z, y^4).'
     - name: 'Singularity.CharZeroExamples.coeffIdeal_whitney_eq_mul'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 3.2.6 of the handbook. (y^2 z, y^4) = (y^2) (z, y^2).'
     - name: 'Singularity.CharZeroExamples.idealOrd_coeffIdeal_whitney'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 3.2.6 of the handbook. The coefficient ideal (y^2 z, y^4) has order 3 at the origin.'
     - name: 'Singularity.CharZeroExamples.idealOrd_coeffIdeal_whitney_translate'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 3.2.6 of the handbook. For c not 0, the ideal (y^2 (c + t), y^4) has order 2 at the origin.'
     - name: 'Singularity.CharZeroExamples.idealOrd_transform_whitney'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 3.2.6 of the handbook. The transform (z, y^2) has order 1 at the origin.'
     - name: 'Singularity.CharZeroExamples.sub_not_mem_mc'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 2.3.5 of the handbook. The element y - x is not in MC(I) = (y, x^4).'
     - name: 'Singularity.CharZeroExamples.ord_restrict_H'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 2.3.5 of the handbook. The restriction of y^2 - x^5 to y = 0 has order 5.'
     - name: 'Singularity.CharZeroExamples.ord_restrict_H'''
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 2.3.5 of the handbook. The restriction of y^2 - x^5 to y = x has order 2.'
     - name: 'Singularity.CharZeroExamples.derivIdeal_transform'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 2.3.5 of the handbook. If 2 and 3 are not 0, D(y1^2 - x^3) = (y1, x^2).'
     - name: 'Singularity.CharZeroExamples.mc_chain_transform'
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 2, Example 2.3.5 of the handbook. If 2 and 3 are not 0, (y1) is in (y1, x^3), and (y1, x^3) is in D(y1^2 - x^3).'

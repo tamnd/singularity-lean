@@ -13,7 +13,7 @@ Run this file after `lake build`:
 lake env lean --run scripts/Export.lean <commit> <mathlib commit> <date> [module] > lean.json
 ```
 
-It imports the module, `Singularity` by default, and writes one JSON object for each declaration in the namespace `Singularity`: its kind, its file, its line, its type and the axioms that it uses. The toolchain `sing index` of singularity-agent reads this record. A declaration that uses `sorryAx` gets the status `stated` and never `proved`.
+It imports the module, `Singularity` by default (the main line and the archive; the build of each pull request passes `Singularity.Main`), and writes one JSON object for each declaration in the namespace `Singularity`: its kind, its file, its line, its type and the axioms that it uses. The toolchain `sing index` of singularity-agent reads this record. A declaration that uses `sorryAx` gets the status `stated` and never `proved`.
 -/
 
 open Lean Meta
@@ -29,13 +29,16 @@ def kindOf : ConstantInfo → Option String
 def keep (env : Environment) (n : Name) : Bool :=
   (`Singularity).isPrefixOf n && !n.isInternalDetail && !isAuxRecursor env n && !isNoConfusion env n
 
-def fileOf (env : Environment) (n : Name) : String :=
+/-- The source file of the module of `n`, relative to the root of the repository. A module of the archive keeps its name but has its file under `Archive/`, so the file is looked up there first. Run the script from the root of the repository. -/
+def fileOf (env : Environment) (n : Name) : IO String :=
   match env.getModuleIdxFor? n with
-  | some idx =>
+  | some idx => do
     let m := env.header.moduleNames[idx.toNat]!
     let path := (m.toString.replace "." "/") ++ ".lean"
-    if (`SingularityBase).isPrefixOf m then "base/" ++ path else path
-  | none => ""
+    if (`SingularityBase).isPrefixOf m then return "base/" ++ path
+    if ← System.FilePath.pathExists ("Archive/" ++ path) then return "Archive/" ++ path
+    return path
+  | none => return ""
 
 def entry (env : Environment) (n : Name) (info : ConstantInfo) (kind : String) : CoreM Json := do
   let axioms ← collectAxioms n
@@ -43,9 +46,10 @@ def entry (env : Environment) (n : Name) (info : ConstantInfo) (kind : String) :
     | some r => r.range.pos.line
     | none => 0
   let ty ← MetaM.run' (do return toString (← ppExpr info.type))
+  let file ← fileOf env n
   return Json.mkObj [
     ("kind", kind),
-    ("file", fileOf env n),
+    ("file", file),
     ("line", line),
     ("axioms", toJson (axioms.map Name.toString |>.qsort (· < ·))),
     ("type", ty)]
