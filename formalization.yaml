@@ -2999,6 +2999,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.2.5(1) of Volume 10: the inverse image of J on the normalized blowup along J of a locally Noetherian scheme is invertible when the support of J is nowhere dense.'
+    - name: Singularity.closure_mem_irreducibleComponents_of_isOpenImmersion_of_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A point in an open set on which a morphism is an open immersion is a generic point of an irreducible component if its image is.'
+    - name: Singularity.closure_mem_irreducibleComponents_of_isIso_restrict_of_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A point over an open set over which a morphism is an isomorphism is a generic point of an irreducible component if its image is.'
+    - name: Singularity.dense_of_forall_closure_mem_irreducibleComponents
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A set of points of a scheme that holds the generic point of every irreducible component is dense.'
+    - name: Singularity.IsNormalizedBlowup.hom_ext
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.5(2) of Volume 10, uniqueness: a morphism from a reduced locally Noetherian scheme that preserves generic points and has an invertible inverse image of J factors through the normalized blowup along J in at most one way, when the support of J is nowhere dense.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
