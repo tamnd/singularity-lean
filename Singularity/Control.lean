@@ -29,10 +29,10 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 ## Main results
 
 * `LogChart.radical_eq_of_isInteriorElement`: condition 3 of Definition 9.1.1 holds for every interior element.
-* `isOpen_logRegularLocus`: the log regular locus is open, given Kato's theorem `KatoOpenness` (Proposition 9.1.2(a)).
+* `isOpen_logRegularLocus`: the log regular locus is open (Proposition 9.1.2(a)), given Appendix A.3.2 with the openness of A.3.1(b) as the named hypothesis `KatoChartNear`.
 * `LogChart.exists_eq_unit_mul_mono`, `LogChart.exists_isInteriorElement_of_eq_span`: Lemma 9.1.8, given Kato's theorem `KatoBoundarySections`.
 * `isAdicComplete_varIdeal`: `R[[N]]` is complete and separated for the ideal of the variables.
-* `existsUnique_isLogTaylorMap_of_logLifting`: Theorem 9.1.4, existence and uniqueness of log Taylor maps, given its Step 3, the lifting property, as the named hypothesis `LogLifting`.
+* `existsUnique_isLogTaylorMap_of_logPBasisAt`: Theorem 9.1.4, existence and uniqueness of log Taylor maps, given its Step 2 as the named hypothesis `LogPBasisAt`.
 * `LogChart.hasLogLifting_of_isLogPBasis`: Theorem 9.1.4, Step 3, the lifting property from a log `p`-basis (`LogChart.IsLogPBasis`, the relative Frobenius `F_*A ⊗_A R → R` is bijective).
 * `taylorCoeffIdeal_eq_span_generators`: Lemma 9.1.5.
 * `taylorCoeffIdeal_eq_of_isLogTaylorMap`: Lemma 9.1.6(1), the Taylor coefficient ideal does not depend on the choices.
@@ -43,8 +43,8 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `controls_iff_gaussIdealValue`: control is the equality `|J|_η = |J|_w` (Proposition 9.2.4).
 * `controlsAt_trans`: transitivity of control (Proposition 9.3.7), given the remark after it as the named hypothesis `TaylorValueTransfer`.
 * `taylorCoeffIdeal_map_eq_of_isLogRefinementMap`: Proposition 9.3.3 along the log refinement map `R → R'` of Proposition 9.1.2(c).
-* `modelLogLifting_of_logLifting`: for `X` of finite type over an F-finite field the lifting property at the local rings of the models (`ModelLogLifting`) follows from `LogLifting`.
-* `taylorValueTransfer`, `controlsAt_trans_of_logLifting`: the remark after Proposition 9.3.7 and Proposition 9.3.7 itself for an integral normal scheme of finite type over an F-finite field, from Proposition 6.2.5(1), (2) (`IsNormalizedBlowup.universalProperty`), Theorem 6.2.4 for normalized blowups (`NormalizedBlowupExists`), Kato's results `KatoBoundarySections` and `KatoLogRefinement` (Proposition 9.1.2(c)), `LogLifting`, Lemma 9.1.6(3) (`TaylorCoeffBoundaryGenerated`) and Proposition 9.3.5(1) (`TaylorIdealOnLocus`).
+* `modelLogLifting_of_logPBasisAt`: for `X` of finite type over an F-finite field the lifting property at the local rings of the models (`ModelLogLifting`) follows from `LogPBasisAt`.
+* `taylorValueTransfer`, `controlsAt_trans_of_logPBasisAt`: the remark after Proposition 9.3.7 and Proposition 9.3.7 itself for an integral normal scheme of finite type over an F-finite field, from Proposition 6.2.5(1), (2) (`IsNormalizedBlowup.universalProperty`), Theorem 6.2.4 for normalized blowups (`NormalizedBlowupExists`), Kato's results `KatoBoundarySections` and `KatoLogRefinement` (Proposition 9.1.2(c)), `LogPBasisAt`, Lemma 9.1.6(3) (`TaylorCoeffBoundaryGenerated`) and Proposition 9.3.5(1) (`TaylorIdealOnLocus`).
 * `isPrincipal_of_controlsAt`: the step makes a controlled ideal principal (Proposition 9.3.5(3), "only if"), given the property `IsStepAt` of the step.
 * `LogChart.mapEquiv`, `taylorCoeffIdeal_mapEquiv`: log charts, log Taylor maps and Taylor coefficient ideals are transported along isomorphisms of local rings.
 * `exists_eq_span_singleton_of_mul_eq_span_singleton`: fact (b) of the proof of Proposition 6.1.6 in a local ring.

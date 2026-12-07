@@ -11,7 +11,7 @@ import Mathlib.RingTheory.MvPowerSeries.Inverse
 
 Theorem 9.1.4 of Volume 10 of the handbook says that a log regular local ring `R` of a normal integral scheme of finite type over an F-finite field has exactly one log Taylor map for given data. Step 3 of its proof is the lifting property: a ring map from `R` to a complete separated `𝔽_p`-algebra `S` is determined by its values on the `e^a`, the `y_l` and the `b_m` and by its reduction modulo the defining ideal of `S`, and any compatible choice of these values is realized. Step 4 applies it to `S = R[[N]]`.
 
-The lifting property rests on Steps 1 and 2 of the proof: the completion of `R` is `κ[[Q ⊕ ℕ^c]]`, and a rank count with Kunz's formula `[K : K^p] = p^(trdeg K) [k : k^p]` shows that the `e^a`, `y_l` and `b_m` form a log `p`-basis. Neither is within reach of the present library: the first needs Cohen's structure theorem and the second the dimension formula for schemes of finite type over a field. So the lifting property is the named hypothesis `LogLifting p`, in the book's form, and this file proves Step 4 from it.
+The lifting property rests on Step 2 of the proof, that the `e^a`, `y_l` and `b_m` form a log `p`-basis. Step 3 itself, the lifting property from a log `p`-basis, is `LogChart.hasLogLifting_of_isLogPBasis` in `Singularity.Control.LogPBasis`, and Step 2 is the named hypothesis `LogPBasisAt p` there. This file proves Step 4 from the lifting property.
 
 The hypothesis `LogChart.HasLogLifting p C b` is the lifting property of the ring `R` for the data `C` and `b`. A ring map `A = 𝔽_p[Q][Y, B] → S` is the same as a map `e : Q → S` with `e 0 = 1` and `e (a + a') = e a e a'` together with elements `y_l` and `z_m` of `S`, so the property is stated with these values. Completeness and separatedness of `S` for the ideal `𝔫` is `IsAdicComplete 𝔫 S`, and `S` is an `𝔽_p`-algebra when `p = 0` in `S`.
 
@@ -20,14 +20,13 @@ The hypothesis `LogChart.HasLogLifting p C b` is the lifting property of the rin
 * `onePlusX i`: the unit `1 + X_i` of `R[[N]]`.
 * `monoUnit f a`: the unit `∏ (1 + X_(f i))^(a_i)` of `R[[N]]` for `a ∈ ℤ^r`.
 * `LogChart.HasLogLifting p C b`: the lifting property of `R` for the data `C` and `b`.
-* `LogLifting p`: Theorem 9.1.4, Step 3, the lifting property of the log regular local rings of a normal scheme of finite type over an F-finite field.
 
 ## Main results
 
 * `LogChart.isLogTaylorMap_iff`: a log Taylor map is a lift in the sense of Step 3 for `S = R[[N]]`.
 * `IsLogTaylorMap.map_mono_eq`: `τ(e^a) = e^a ∏ (1 + X_i)^(a_i)`, with negative exponents allowed.
 * `LogChart.existsUnique_isLogTaylorMap`: Theorem 9.1.4, Step 4, from the lifting property.
-* `existsUnique_isLogTaylorMap_of_logLifting`: Theorem 9.1.4, the existence and uniqueness of log Taylor maps, from `LogLifting p`.
+* `natCast_eq_zero_stalk`: `p = 0` in the local rings of a scheme over a field of characteristic `p`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing MvPowerSeries
@@ -171,37 +170,11 @@ theorem LogChart.existsUnique_isLogTaylorMap {p : ℕ} (hL : C.HasLogLifting p b
   exact ⟨τ, LogChart.isLogTaylorMap_iff.mpr hτ,
     fun τ' h' => huniq τ' (LogChart.isLogTaylorMap_iff.mp h')⟩
 
-/-- Theorem 9.1.4, Step 3, the lifting property. The handbook proves it from the structure of the completion and from Kunz's formula, which are not formalized here. Let `W` be a normal scheme of finite type over an F-finite field `k` of characteristic `p`, `π` a nonzero ideal sheaf on `W`, and `R` the local ring of `W` at a point `x`. For every log chart `C` of `R` for `π R` and every family `b` of elements of `R` that lift an absolute `p`-basis of the residue field, `R` has the lifting property for `C` and `b`. -/
-def LogLifting (p : ℕ) [Fact p.Prime] : Prop :=
-  ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
-  ∀ (W : Scheme.{u}) (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f],
-    (∀ x : W, IsDomain (W.presheaf.stalk x)) → (∀ x : W, IsIntegrallyClosed (W.presheaf.stalk x)) →
-    ∀ π : W.IdealSheafData, π ≠ ⊥ →
-    ∀ (x : W) (C : LogChart (W.presheaf.stalk x) (stalkIdeal π x)) (s : ℕ)
-      (b : Fin s → W.presheaf.stalk x),
-      (∃ _ : ExpChar (ResidueField (W.presheaf.stalk x)) p,
-        IsAbsolutePBasis p (fun m => residue _ (b m))) →
-      C.HasLogLifting p b
-
 /-- `p = 0` in the local rings of a scheme over a field of characteristic `p`. -/
 theorem natCast_eq_zero_stalk {p : ℕ} (k : Type u) [Field k] [CharP k p] {W : Scheme.{u}}
     (f : W ⟶ Spec (.of k)) (x : W) : (p : W.presheaf.stalk x) = 0 := by
   let φ : k →+* W.presheaf.stalk x :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ W.presheaf.germ ⊤ x trivial).hom
   rw [← map_natCast φ, CharP.cast_eq_zero, map_zero]
-
-/-- Theorem 9.1.4, given the lifting property: the local ring `R` of a normal scheme of finite type over an F-finite field, with a log chart `C` for `π R` and lifts `b` of an absolute `p`-basis of the residue field, has exactly one log Taylor map for `C` and `b`. -/
-theorem existsUnique_isLogTaylorMap_of_logLifting {p : ℕ} [Fact p.Prime] (hL : LogLifting.{u} p)
-    (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) {W : Scheme.{u}}
-    (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f]
-    (hd : ∀ x : W, IsDomain (W.presheaf.stalk x))
-    (hn : ∀ x : W, IsIntegrallyClosed (W.presheaf.stalk x)) {π : W.IdealSheafData} (hπ : π ≠ ⊥)
-    (x : W) (C : LogChart (W.presheaf.stalk x) (stalkIdeal π x)) {s : ℕ}
-    (b : Fin s → W.presheaf.stalk x)
-    (hb : ∃ _ : ExpChar (ResidueField (W.presheaf.stalk x)) p,
-      IsAbsolutePBasis p (fun m => residue _ (b m))) :
-    ∃! τ : W.presheaf.stalk x →+* MvPowerSeries (Fin C.rank ⊕ Fin C.dim ⊕ Fin s) _,
-      IsLogTaylorMap C b τ :=
-  C.existsUnique_isLogTaylorMap (hL k hk W f hd hn π hπ x C s b hb) (natCast_eq_zero_stalk k f x)
 
 end Singularity

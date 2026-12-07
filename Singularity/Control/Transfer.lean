@@ -15,7 +15,7 @@ This file proves Lemma 9.3.6 of Volume 10 of the handbook, the comparison of log
 
 The proof is the book's. Every `φ(e^a)` is a boundary section `u_a e'^(c_a)` of `R'`, so `τ'(φ(e^a)) = φ(e^a) W_a` with `W_a ∈ 1 + (N')` and `W` multiplicative. Since `Q` generates `ℤ^r`, `W` extends to a group map on `ℤ^r`. The substitution `σ : R[[N]] → R'[[N']]` that is `φ` on coefficients and sends `X_i`, `Y_l`, `Z_m` to `W_(ε_i) - 1`, `τ'(φ(y_l)) - φ(y_l)` and `τ'(φ(b_m)) - φ(b_m)` satisfies `σ ∘ τ = τ' ∘ φ` by the lifting property of `R`, and the coefficients of `σ(g)` are `R'`-linear combinations of the `φ` of the coefficients of `g`.
 
-The lifting property of `R` is the hypothesis `C.HasLogLifting p b`, given for normal schemes of finite type over an F-finite field by `LogLifting p`. The description of the boundary sections of `R'` (Lemma 9.1.8) is `KatoBoundarySections`. The book's hypothesis that `V(φ(m) R') ⊆ V(π' R')` for every boundary section `m = u e^a` of `R` is stated as `P' ⊆ √(φ(e^a) R')` for every `a ∈ Q`, which is the same because `u` is a unit.
+The lifting property of `R` is the hypothesis `C.HasLogLifting p b`, given for normal schemes of finite type over an F-finite field by `hasLogLifting_of_logPBasisAt` from `LogPBasisAt p`. The description of the boundary sections of `R'` (Lemma 9.1.8) is `KatoBoundarySections`. The book's hypothesis that `V(φ(m) R') ⊆ V(π' R')` for every boundary section `m = u e^a` of `R` is stated as `P' ⊆ √(φ(e^a) R')` for every `a ∈ Q`, which is the same because `u` is a unit.
 
 ## Main results
 

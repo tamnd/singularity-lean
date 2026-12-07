@@ -8,17 +8,17 @@ import Singularity.Statements.FFinite
 /-!
 # Log regular points
 
-This file develops Definition 9.1.1 of Volume 10 of the handbook, log regular local rings in chart form, and states Kato's theorem that the log regular locus is open (Proposition 9.1.2(a)).
+This file develops Definition 9.1.1 of Volume 10 of the handbook, log regular local rings in chart form, and proves that the log regular locus is open (Proposition 9.1.2(a)) from Appendix A.3.2.
 
 The chart `LogChart R P` of `Singularity.Statements.Control` records a toric monoid `Q`, the monomials `e^a` for `a ∈ Q`, and regular parameters of `R / I_Q`. The first facts below are the remarks after Definition 9.1.1: `Q` has no units, `e^a` divides `e^b` when `b - a ∈ Q`, condition 3 of the definition holds for one interior element exactly when it holds for all of them, and the boundary ideal `P` lies in the radical of every `e^a R`, so `V(e^a) ⊆ V(P)`.
 
-Kato's theorem (Proposition 9.1.2, [Kat94], [Niz06, Section 4]) is not proved here. It is the statement `KatoOpenness`, a named hypothesis, and `isOpen_logRegularLocus` takes it as one.
+Appendix A.3.2 (charts spread out, [Kat94, (7.1), (11.6)]), together with the openness of A.3.1(b), is not proved here. It is the statement `KatoChartNear`, a named hypothesis: a chart at `x` extends to sections on a neighbourhood `V₀`, and on a smaller neighbourhood `V` every point is log regular and every boundary section is a unit times a monomial of the chart. The openness of the log regular locus, `isOpen_logRegularLocus`, follows.
 
 ## Main definitions
 
 * `IsLogRegularAt π x`: the local ring of `W` at `x` is log regular for the ideal sheaf `π`.
 * `logRegularLocus π`: the set of these points.
-* `KatoOpenness p`: Kato's theorem, the log regular locus of a normal integral scheme of finite type over an F-finite field is open.
+* `KatoChartNear p`: Appendix A.3.2 with the openness of A.3.1(b): near a log regular point, the monomials of a chart are regular functions, every point is log regular, and every boundary section is a unit times a monomial.
 
 ## Main results
 
@@ -27,7 +27,7 @@ Kato's theorem (Proposition 9.1.2, [Kat94], [Niz06, Section 4]) is not proved he
 * `LogChart.mono_dvd`: `e^a ∣ e^b` when `b - a ∈ Q`.
 * `LogChart.radical_eq_of_isInteriorElement`: condition 3 holds for every interior element.
 * `LogChart.le_radical_span_mono`: `P ⊆ √(e^a R)` for every `a ∈ Q`.
-* `isOpen_logRegularLocus`: the log regular locus is open, given Kato's theorem.
+* `isOpen_logRegularLocus`: the log regular locus is open, given `KatoChartNear`.
 -/
 
 open AlgebraicGeometry IsLocalRing
@@ -102,19 +102,31 @@ def IsLogRegularAt (π : W.IdealSheafData) (x : W) : Prop :=
 def logRegularLocus (π : W.IdealSheafData) : Set W :=
   {x | IsLogRegularAt π x}
 
-/-- Kato's theorem, Proposition 9.1.2(a) ([Kat94]; [Niz06, Section 4]), as a named hypothesis: for a scheme `W` of finite type over an F-finite field of characteristic `p` whose local rings are integrally closed domains, and an ideal sheaf `π ≠ 0`, the log regular locus of `W` for `π` is open. It is not proved here. -/
-def KatoOpenness (p : ℕ) [Fact p.Prime] : Prop :=
+/-- Charts spread out, Appendix A.3.2 of Volume 10 of the handbook ([Kat94, (7.1), (11.6)]; [Niz06, Proposition 2.6]), with the openness of A.3.1(b), as a named hypothesis. Let `W` be a scheme of finite type over an F-finite field of characteristic `p` whose local rings are integrally closed domains, `π ≠ 0` an ideal sheaf on `W`, and `C = (Q, e)` a log chart of the local ring of `W` at `x` for `π`. Then there is an open neighbourhood `V₀` of `x` on which every `e^a`, `a ∈ Q`, is a regular function, with `e^0 = 1` and `e^(a + b) = e^a e^b`. A.3.2 takes the log structure `N` on `V₀` associated with `a ↦ e^a`, and says: if `(V₀, N)` is log regular at `z ∈ V₀`, then the local ring at `z` is log regular for `π` and every boundary section of it has the form `u e^a` with `u` a unit and `a ∈ Q`. The set of such `z` contains `x`, and by the openness of the log regular locus of `N` (A.3.1(b)) it contains an open neighbourhood `V` of `x`. This is the statement here: every `z ∈ V` is log regular for `π`, and every nonzero `g` in the local ring at `z` with `π_z ⊆ √(g)` is `u e^a`. It is not proved here. -/
+def KatoChartNear (p : ℕ) [Fact p.Prime] : Prop :=
   ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
   ∀ (W : Scheme.{u}) (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f],
     (∀ x : W, IsDomain (W.presheaf.stalk x)) → (∀ x : W, IsIntegrallyClosed (W.presheaf.stalk x)) →
-    ∀ π : W.IdealSheafData, π ≠ ⊥ → IsOpen (logRegularLocus π)
+    ∀ π : W.IdealSheafData, π ≠ ⊥ →
+    ∀ (x : W) (C : LogChart (W.presheaf.stalk x) (stalkIdeal π x)),
+      ∃ (V₀ : W.Opens) (hx : x ∈ V₀) (e : C.monoid → Γ(W, V₀)),
+        (∀ a, (W.presheaf.germ V₀ x hx).hom (e a) = C.mono a) ∧ e 0 = 1 ∧
+        (∀ a b, e (a + b) = e a * e b) ∧
+        ∃ V : W.Opens, x ∈ V ∧ ∃ hV : V ≤ V₀, ∀ (z : W) (hz : z ∈ V), IsLogRegularAt π z ∧
+          ∀ g : W.presheaf.stalk z, g ≠ 0 → stalkIdeal π z ≤ (Ideal.span {g}).radical →
+            ∃ (u : (W.presheaf.stalk z)ˣ) (a : C.monoid),
+              g = u * (W.presheaf.germ V₀ z (hV hz)).hom (e a)
 
-/-- Proposition 9.1.2(a), first sentence: the log regular locus is open, given Kato's theorem. -/
-theorem isOpen_logRegularLocus {p : ℕ} [Fact p.Prime] (hK : KatoOpenness.{u} p)
+/-- Proposition 9.1.2(a), first sentence: the log regular locus is open, given A.3.2 with the openness of A.3.1(b) (`KatoChartNear`). Every point `x` of the locus has a chart, and `KatoChartNear` gives an open neighbourhood of `x` inside the locus. -/
+theorem isOpen_logRegularLocus {p : ℕ} [Fact p.Prime] (hK : KatoChartNear.{u} p)
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (f : W ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] (hd : ∀ x : W, IsDomain (W.presheaf.stalk x))
     (hn : ∀ x : W, IsIntegrallyClosed (W.presheaf.stalk x)) {π : W.IdealSheafData}
-    (hπ : π ≠ ⊥) : IsOpen (logRegularLocus π) :=
-  hK k hk W f hd hn π hπ
+    (hπ : π ≠ ⊥) : IsOpen (logRegularLocus π) := by
+  rw [isOpen_iff_forall_mem_open]
+  intro x hx
+  obtain ⟨C⟩ : Nonempty (LogChart (W.presheaf.stalk x) (stalkIdeal π x)) := hx
+  obtain ⟨V₀, hx₀, e, he, he₀, hadd, V, hxV, hVV₀, hV⟩ := hK k hk W f hd hn π hπ x C
+  exact ⟨V, fun z hz => (hV z hz).1, V.isOpen, hxV⟩
 
 end Singularity
