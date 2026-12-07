@@ -3091,6 +3091,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.2.5(2) of Volume 10, uniqueness: a morphism from a reduced locally Noetherian scheme that preserves generic points and has an invertible inverse image of J factors through the normalized blowup along J in at most one way, when the support of J is nowhere dense.'
+    - name: Singularity.exists_eq_bot_of_mem_irreducibleComponents
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The generic point of an irreducible component through a point whose local ring is a domain is the image of the zero ideal of that local ring.'
+    - name: Singularity.eq_of_mem_irreducibleComponents_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A point of a scheme whose local ring is a domain lies on only one irreducible component.'
+    - name: Singularity.exists_isIrreducible_open_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A point of a locally Noetherian scheme whose local ring is a domain has an irreducible open neighbourhood.'
+    - name: Singularity.isIso_of_isIntegralHom_of_isIso_morphismRestrict_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. An integral morphism from a reduced scheme to a locally Noetherian scheme whose local rings are integrally closed domains is an isomorphism if it is an isomorphism over a dense open set with dense inverse image. Used for Proposition 6.2.5.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
