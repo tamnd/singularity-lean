@@ -783,6 +783,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 11.3.3: the patching system of a frame satisfies P3 on its base level with the bound trdeg_k K.'
+    - name: Singularity.OneBlowup.conductor
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 12.2.1 on an affine open: the conductor of S over R, the annihilator of the R-module S / R.'
+    - name: Singularity.OneBlowup.coe_map_conductor
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 12.2.1: the conductor is also an ideal of S, since the ideal of S that it generates is its image.'
+    - name: Singularity.OneBlowup.comap_le_conductor
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 12.2.1: the conductor is the largest ideal of S contained in R.'
+    - name: Singularity.OneBlowup.map_comap_eq_of_le_map_conductor
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. An ideal of S inside the conductor is the extension of its preimage in R, which lies in the conductor. This is the algebra behind Lemma 12.2.4.'
+    - name: Singularity.OneBlowup.notMem_zeroLocus_conductor_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 12.2.1: for S finite over R the conductor commutes with localization, so its zero locus is the support of S / R.'
+    - name: Singularity.OneBlowup.isLocalization_atPrime_of_mem_conductor
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 12.2.1: away from the zero locus of the conductor the local rings of S are local rings of R.'
+    - name: Singularity.OneBlowup.exists_pow_le_conductor
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 12.2.1: if the zero locus of the conductor lies in the zero locus of a finitely generated ideal I, then a power of I lies in the conductor.'
     - name: Singularity.reduction_of_globalR
       kind: theorem
       status: proved
