@@ -499,6 +499,7 @@ import Singularity.Algebra.CohenMap
 import Singularity.Algebra.CohenQuotient
 import Singularity.Algebra.CohenRegular
 import Singularity.Algebra.CoefficientFieldCharZero
+import Singularity.Algebra.CoefficientFieldLift
 import Singularity.Algebra.CoefficientFieldPerfect
 import Singularity.Algebra.CoefficientFieldSmooth
 import Singularity.Algebra.CohenStructure
