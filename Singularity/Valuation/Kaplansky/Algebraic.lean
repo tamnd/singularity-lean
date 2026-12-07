@@ -44,12 +44,14 @@ open Filter Polynomial
 
 namespace Singularity.Kaplansky
 
-variable {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀}
-  {a : ℕ → K}
+variable {ι K Γ₀ : Type*} [LinearOrder ι] [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] [Field K]
+  [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀} {a : ι → K}
 
+omit [SuccOrder ι] [NoMaxOrder ι] in
 theorem evalVal_zero : evalVal v a 0 = 0 := by
   simpa using evalVal_C (v := v) (a := a) 0
 
+omit [SuccOrder ι] [NoMaxOrder ι] in
 theorem evalVal_one : evalVal v a 1 = 1 := by
   simpa using evalVal_C (v := v) (a := a) 1
 
@@ -60,6 +62,7 @@ structure IsMinimalPoly (q : K[X]) : Prop where
   not_valEventuallyConst : ¬ ValEventuallyConst v a q
   valEventuallyConst_of_lt : ∀ f : K[X], f.natDegree < q.natDegree → ValEventuallyConst v a f
 
+omit [SuccOrder ι] [NoMaxOrder ι] in
 /-- A sequence of algebraic type has a minimal polynomial. -/
 theorem exists_isMinimalPoly (h : IsAlgebraicType v a) : ∃ q, IsMinimalPoly v a q := by
   classical
@@ -90,6 +93,7 @@ namespace IsMinimalPoly
 variable {q : K[X]} (hq : IsMinimalPoly v a q)
 include hq
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem natDegree_pos : 0 < q.natDegree := by
   by_contra h
   push Not at h
@@ -97,18 +101,22 @@ theorem natDegree_pos : 0 < q.natDegree := by
   rw [eq_C_of_natDegree_eq_zero (Nat.le_zero.1 h)]
   exact valEventuallyConst_C _
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem ne_one : q ≠ 1 := by
   intro h
   have := hq.natDegree_pos
   rw [h, natDegree_one] at this
   exact lt_irrefl 0 this
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem ne_zero : q ≠ 0 :=
   hq.monic.ne_zero
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem hasseConst : HasseConst v a q :=
   hasseConst_of_lt hq.valEventuallyConst_of_lt
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 /-- The polynomials of degree smaller than `deg q` have eventually constant values, and so have their Hasse derivatives. -/
 theorem hasseConst_of_lt {f : K[X]} (hf : f.natDegree < q.natDegree) : HasseConst v a f :=
   Kaplansky.hasseConst_of_lt fun g hg => hq.valEventuallyConst_of_lt g (hg.trans hf)
@@ -138,7 +146,7 @@ theorem one_lt_natDegree (ha : IsPseudoCauchy v a) (hnl : ∀ y : K, ¬ IsPseudo
 
 /-- **The value of the minimal polynomial decreases strictly.** Eventually `v (q (a n)) = δ n` with `δ` strictly decreasing. -/
 theorem exists_strictAnti (ha : IsPseudoCauchy v a) :
-    ∃ δ : ℕ → Γ₀, StrictAnti δ ∧ ∀ᶠ n in atTop, v (q.eval (a n)) = δ n := by
+    ∃ δ : ι → Γ₀, StrictAnti δ ∧ ∀ᶠ n in atTop, v (q.eval (a n)) = δ n := by
   rcases ha.valEventuallyConst_or_strictAnti hq.hasseConst with h | h
   · exact absurd h hq.not_valEventuallyConst
   · exact h
@@ -153,9 +161,11 @@ variable {q : K[X]}
 noncomputable abbrev rep (hq : IsMinimalPoly v a q) : AdjoinRoot q →ₗ[K] K[X] :=
   AdjoinRoot.modByMonicHom hq.monic
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem rep_mk (hq : IsMinimalPoly v a q) (f : K[X]) : rep hq (AdjoinRoot.mk q f) = f %ₘ q :=
   AdjoinRoot.modByMonicHom_mk hq.monic f
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem mk_rep (hq : IsMinimalPoly v a q) (y : AdjoinRoot q) : AdjoinRoot.mk q (rep hq y) = y :=
   AdjoinRoot.mk_leftInverse hq.monic y
 
@@ -165,6 +175,7 @@ theorem natDegree_rep_lt (hq : IsMinimalPoly v a q) (y : AdjoinRoot q) :
   rw [rep_mk]
   exact natDegree_modByMonic_lt f hq.monic hq.ne_one
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem rep_mk_of_lt (hq : IsMinimalPoly v a q) {f : K[X]} (hf : f.natDegree < q.natDegree) :
     rep hq (AdjoinRoot.mk q f) = f := by
   rw [rep_mk, (modByMonic_eq_self_iff hq.monic).2 (degree_lt_degree hf)]
@@ -243,11 +254,13 @@ theorem isPseudoLimit_root [Fact (Irreducible q)] (ha : IsPseudoCauchy v a) (hq 
   rw [AdjoinRoot.algebraMap_eq, ← AdjoinRoot.mk_C, ← AdjoinRoot.mk_X, ← map_sub,
     adjoinRootValuation_mk ha hq (by rw [natDegree_X_sub_C]; exact h1), ha.evalVal_X_sub_C]
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 /-- The degree of `K[X] / (q)` over `K` is `deg q`. -/
 theorem finrank_adjoinRoot (hq : IsMinimalPoly v a q) :
     Module.finrank K (AdjoinRoot q) = q.natDegree := by
   rw [(AdjoinRoot.powerBasis hq.ne_zero).finrank, AdjoinRoot.powerBasis_dim]
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem finite_adjoinRoot (hq : IsMinimalPoly v a q) : Module.Finite K (AdjoinRoot q) :=
   (AdjoinRoot.powerBasis hq.ne_zero).finite
 
@@ -310,8 +323,9 @@ section Roots
 
 variable {L : Type*} [Field L] [Algebra K L] {u : Valuation L Γ₀}
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 /-- A product of factors `b n - γ` with eventually constant values has an eventually constant value. -/
-theorem exists_eventually_eval_prod_eq {b : ℕ → L} (s : Multiset L)
+theorem exists_eventually_eval_prod_eq {b : ι → L} (s : Multiset L)
     (hs : ∀ γ ∈ s, ∃ c, ∀ᶠ n in atTop, u (b n - γ) = c) :
     ∃ c, ∀ᶠ n in atTop, u ((s.map fun γ => X - C γ).prod.eval (b n)) = c := by
   induction s using Multiset.induction_on with
@@ -338,11 +352,11 @@ theorem exists_root_isPseudoLimit (hu : Extends v u) (ha : IsPseudoCauchy v a) {
     have hγq : aeval γ q = 0 := by
       rw [aeval_def, ← eval_map, ← hQ]
       exact (mem_roots hQm.ne_zero).1 hγ
-    rcases eventually_const_or_eq u (b := fun n => algebraMap K L (a n)) (N := 0)
-      (fun m n _ hmn => by rw [← map_sub, hu, ha.valuation_sub_eq_gap hmn])
+    rcases eventually_const_or_forall_eq u (b := fun n => algebraMap K L (a n))
+      (fun m n hmn => by rw [← map_sub, hu, ha.valuation_sub_eq_gap hmn])
       ha.gap_strictAnti γ with ⟨M, c, hM⟩ | hlim
     · exact ⟨c, eventually_atTop.2 ⟨M, fun n hn => by rw [u.map_sub_swap]; exact (hM n hn).1⟩⟩
-    · exact absurd ((ha.isPseudoLimit_map_iff hu).2 fun n => hlim n (Nat.zero_le n)) (hcon γ hγq)
+    · exact absurd ((ha.isPseudoLimit_map_iff hu).2 hlim) (hcon γ hγq)
   obtain ⟨c, hc⟩ := exists_eventually_eval_prod_eq Q.roots hfac
   refine ⟨c, hc.mono fun n hn => ?_⟩
   rw [← hu, ← eval₂_at_apply, ← eval_map, ← hQ, ← hn, ← hprod]
@@ -353,7 +367,7 @@ section Main
 
 universe w
 
-variable {K : Type w} [Field K] {v : Valuation K Γ₀} {a : ℕ → K}
+variable {K : Type w} [Field K] {v : Valuation K Γ₀} {a : ι → K}
 
 /-- **Theorem 3 of [Kap42]**, and the handbook, Volume 9, Theorem 4.2.6. Let `a` be a pseudo Cauchy sequence of algebraic type with no pseudo limit in `K`. Then `K` has a proper immediate algebraic extension `(L, w)` in which `a` has a pseudo limit. The extension is `K[X] / (q)` for the minimal polynomial `q` of `a`. -/
 theorem exists_immediate_algebraic (ha : IsPseudoCauchy v a) (hal : IsAlgebraicType v a)

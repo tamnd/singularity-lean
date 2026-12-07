@@ -13,7 +13,7 @@ import Singularity.Valuation.Kaplansky.Bridge
 /-!
 # Pseudo Cauchy sequences after Kaplansky
 
-This file imports the formalization of the core of the theory of pseudo Cauchy sequences of [Kap42], in the folder `Singularity/Valuation/Kaplansky/`. The valuations are multiplicative, with values in a linearly ordered commutative group with zero, and the rank is arbitrary. The sequences are indexed by `ℕ`.
+This file imports the formalization of the core of the theory of pseudo Cauchy sequences of [Kap42], in the folder `Singularity/Valuation/Kaplansky/`. The valuations are multiplicative, with values in a linearly ordered commutative group with zero, and the rank is arbitrary. The sequences are indexed by a linearly ordered type `ι` with a successor function, no largest element and an element. This covers the ordinals below a limit ordinal of [Kap42] and the sequences indexed by `ℕ` of the other files of the repository. The file `Bridge` uses `ι = ℕ`.
 
 ## The files
 

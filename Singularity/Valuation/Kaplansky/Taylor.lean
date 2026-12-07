@@ -27,13 +27,14 @@ Write `f_j` for the `j`-th Hasse derivative of `f`. The Taylor expansion at a ce
 * I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942), 303 to 321, Lemmas 5 to 8.
 -/
 
-open Filter Polynomial
+open Filter Polynomial Order
 
 namespace Singularity.Kaplansky
 
 section Field
 
-variable {L Γ₀ : Type*} [Field L] [LinearOrderedCommGroupWithZero Γ₀] (u : Valuation L Γ₀)
+variable {ι L Γ₀ : Type*} [LinearOrder ι] [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] [Field L]
+  [LinearOrderedCommGroupWithZero Γ₀] (u : Valuation L Γ₀)
 
 /-- The Hasse derivative of order `deg f` is the leading coefficient. -/
 theorem eval_hasseDeriv_natDegree (f : L[X]) (x : L) :
@@ -45,7 +46,7 @@ theorem eval_hasseDeriv_natDegree (f : L[X]) (x : L) :
     Nat.cast_one, one_mul, leadingCoeff]
 
 /-- **Lemma 8 of [Kap42] at a fixed center.** Let `u (b n - x) = g n` with `g` strictly decreasing, and let `f ≠ 0`. Then `u (f (b n)) = c * g n ^ j` eventually, for some `c ≠ 0` and `j ≤ deg f`. -/
-theorem exists_eventually_valuation_eval_eq_mul_pow {b : ℕ → L} {g : ℕ → Γ₀} (hg : StrictAnti g)
+theorem exists_eventually_valuation_eval_eq_mul_pow {b : ι → L} {g : ι → Γ₀} (hg : StrictAnti g)
     {x : L} (hx : ∀ n, u (b n - x) = g n) {f : L[X]} (hf : f ≠ 0) :
     ∃ c : Γ₀, c ≠ 0 ∧ ∃ j ≤ f.natDegree, ∀ᶠ n in atTop, u (f.eval (b n)) = c * g n ^ j := by
   classical
@@ -73,7 +74,7 @@ theorem exists_eventually_valuation_eval_eq_mul_pow {b : ℕ → L} {g : ℕ →
     · exact hn k (Finset.mem_filter.2 ⟨hk.1, hck⟩) hk.2
 
 /-- **Lemma 8 of [Kap42] at a moving center.** Let `g` be strictly decreasing, let `deg f ≥ 1`, and let `u (f_j (b n)) = β j` eventually for each `1 ≤ j ≤ deg f`. Then there are `c ≠ 0` and `j ≥ 1` such that eventually `u (f(z) - f(b n)) = c * g n ^ j` for each `z` with `u (z - b n) = g n`. -/
-theorem exists_eventually_valuation_eval_sub_eval {b : ℕ → L} {g : ℕ → Γ₀} (hg : StrictAnti g)
+theorem exists_eventually_valuation_eval_sub_eval {b : ι → L} {g : ι → Γ₀} (hg : StrictAnti g)
     {f : L[X]} (hf : 0 < f.natDegree) (β : ℕ → Γ₀)
     (hβ : ∀ j ∈ Finset.Icc 1 f.natDegree, ∀ᶠ n in atTop, u ((hasseDeriv j f).eval (b n)) = β j) :
     ∃ c : Γ₀, c ≠ 0 ∧ ∃ j, 1 ≤ j ∧ ∀ᶠ n in atTop, ∀ z, u (z - b n) = g n →
@@ -105,20 +106,22 @@ end Field
 
 section Sequence
 
-variable {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀}
-  {a : ℕ → K}
+variable {ι K Γ₀ : Type*} [LinearOrder ι] [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] [Field K]
+  [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀} {a : ι → K}
 
 variable (v a) in
 /-- The Hasse derivatives `f_j` of order `j ≥ 1` have eventually constant values along `a`. -/
 def HasseConst (f : K[X]) : Prop :=
   ∀ j ∈ Finset.Icc 1 f.natDegree, ValEventuallyConst v a (hasseDeriv j f)
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 /-- If each polynomial of degree smaller than `deg f` has an eventually constant value, then the Hasse derivatives of `f` of order `j ≥ 1` have eventually constant values. -/
 theorem hasseConst_of_lt {f : K[X]}
     (h : ∀ g : K[X], g.natDegree < f.natDegree → ValEventuallyConst v a g) : HasseConst v a f :=
   fun j hj => h _ (lt_of_le_of_lt (natDegree_hasseDeriv_le f j)
     (by have := (Finset.mem_Icc.1 hj).1; have := (Finset.mem_Icc.1 hj).2; omega))
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem HasseConst.sub_C {f : K[X]} (hf : HasseConst v a f) (c : K) : HasseConst v a (f - C c) := by
   intro j hj
   rw [natDegree_sub_C] at hj
@@ -128,7 +131,7 @@ theorem HasseConst.sub_C {f : K[X]} (hf : HasseConst v a f) (c : K) : HasseConst
 /-- For `f` of degree `≥ 1` whose Hasse derivatives have eventually constant values along a pseudo Cauchy sequence `a`, the sequence `f (a n)` is eventually pseudo Cauchy: `v (f (a n) - f (a m)) = δ m` for `N ≤ m < n`, with `δ` strictly decreasing. -/
 theorem IsPseudoCauchy.exists_strictAnti_sub (ha : IsPseudoCauchy v a) {f : K[X]}
     (hf : 0 < f.natDegree) (hH : HasseConst v a f) :
-    ∃ δ : ℕ → Γ₀, StrictAnti δ ∧ ∃ N, ∀ m n, N ≤ m → m < n →
+    ∃ δ : ι → Γ₀, StrictAnti δ ∧ ∃ N, ∀ m n, N ≤ m → m < n →
       v (f.eval (a n) - f.eval (a m)) = δ m := by
   obtain ⟨c, hc, j, hj, hev⟩ := exists_eventually_valuation_eval_sub_eval v ha.gap_strictAnti hf
     (fun j => evalVal v a (hasseDeriv j f)) fun j hj => (hH j hj).eventually_eq
@@ -139,7 +142,7 @@ theorem IsPseudoCauchy.exists_strictAnti_sub (ha : IsPseudoCauchy v a) {f : K[X]
 /-- **Lemma 8 of [Kap42].** For `f` whose Hasse derivatives of order `j ≥ 1` have eventually constant values along a pseudo Cauchy sequence `a`, the value `v (f (a n))` is eventually constant or eventually a strictly decreasing sequence. -/
 theorem IsPseudoCauchy.valEventuallyConst_or_strictAnti (ha : IsPseudoCauchy v a) {f : K[X]}
     (hH : HasseConst v a f) :
-    ValEventuallyConst v a f ∨ ∃ δ : ℕ → Γ₀, StrictAnti δ ∧ ∀ᶠ n in atTop, v (f.eval (a n)) = δ n := by
+    ValEventuallyConst v a f ∨ ∃ δ : ι → Γ₀, StrictAnti δ ∧ ∀ᶠ n in atTop, v (f.eval (a n)) = δ n := by
   rcases Nat.eq_zero_or_pos f.natDegree with h0 | hpos
   · rw [eq_C_of_natDegree_eq_zero h0]
     exact Or.inl (valEventuallyConst_C _)
@@ -164,12 +167,13 @@ theorem IsPseudoCauchy.eventually_evalVal_sub_lt (ha : IsPseudoCauchy v a) {f : 
     exact ⟨valEventuallyConst_C _, zero_lt_iff.2 hne⟩
   obtain ⟨δ, hδ, N, hN⟩ := ha.exists_strictAnti_sub hpos hH
   have hval : ∀ n, N ≤ n → ∀ᶠ m in atTop, v ((f - C (f.eval (a n))).eval (a m)) = δ n :=
-    fun n hn => eventually_atTop.2 ⟨n + 1, fun m hm => by
-      rw [eval_sub, eval_C, hN n m hn (by omega)]⟩
+    fun n hn => eventually_atTop.2 ⟨succ n, fun m hm => by
+      rw [eval_sub, eval_C, hN n m hn (succ_le_iff.1 hm)]⟩
   have hlt : ∀ᶠ n in atTop, δ n < evalVal v a f := by
-    refine (eventually_lt_and_eq v (y := fun n => f.eval (a (n + 1))) (w := fun n => f.eval (a n))
-      hδ (eventually_atTop.2 ⟨N, fun n hn => hN n (n + 1) hn (Nat.lt_succ_self n)⟩)
-      hf.eventually_eq ((tendsto_add_atTop_nat 1).eventually hf.eventually_eq)).2
+    refine (eventually_lt_and_eq v (y := fun n => f.eval (a (succ n))) (w := fun n => f.eval (a n))
+      hδ (eventually_atTop.2 ⟨N, fun n hn => hN n (succ n) hn (lt_succ n)⟩)
+      hf.eventually_eq
+      ((tendsto_atTop_mono le_succ tendsto_id).eventually hf.eventually_eq)).2
   filter_upwards [hlt, eventually_ge_atTop N] with n hn hNn
   exact ⟨⟨_, hval n hNn⟩, by rw [evalVal_eq (hval n hNn)]; exact hn⟩
 
@@ -177,8 +181,9 @@ end Sequence
 
 section Extension
 
-variable {K L Γ₀ : Type*} [Field K] [Field L] [Algebra K L] [LinearOrderedCommGroupWithZero Γ₀]
-  {v : Valuation K Γ₀} {u : Valuation L Γ₀} {a : ℕ → K}
+variable {ι K L Γ₀ : Type*} [LinearOrder ι] [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] [Field K]
+  [Field L] [Algebra K L] [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀}
+  {u : Valuation L Γ₀} {a : ι → K}
 
 /-- **The value at a pseudo limit.** Let `(L, u)` extend `(K, v)`, let `a` be pseudo Cauchy, and let `x ∈ L` be a pseudo limit of `a`. Let the value of `f` and of its Hasse derivatives of order `j ≥ 1` be eventually constant along `a`. Then `u (f(x))` is the eventual value of `v (f (a n))`. -/
 theorem IsPseudoCauchy.valuation_aeval_eq_evalVal (hu : Extends v u) (ha : IsPseudoCauchy v a)
@@ -188,7 +193,7 @@ theorem IsPseudoCauchy.valuation_aeval_eq_evalVal (hu : Extends v u) (ha : IsPse
   rcases Nat.eq_zero_or_pos f.natDegree with h0 | hpos
   · rw [eq_C_of_natDegree_eq_zero h0, aeval_C, hu, evalVal_C]
   have hx' := (ha.isPseudoLimit_map_iff hu).1 hx
-  have hmap : ∀ (g : K[X]) (n : ℕ),
+  have hmap : ∀ (g : K[X]) (n : ι),
       u ((g.map (algebraMap K L)).eval (algebraMap K L (a n))) = v (g.eval (a n)) := fun g n => by
     rw [eval_map, eval₂_at_apply, hu]
   have hdeg : (f.map (algebraMap K L)).natDegree = f.natDegree := natDegree_map_eq_of_injective (algebraMap K L).injective f

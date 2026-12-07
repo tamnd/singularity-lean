@@ -52797,7 +52797,7 @@ status:
     - name: Singularity.Kaplansky.IsPseudoCauchy
       kind: definition
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). A pseudo Cauchy sequence for a valuation of any rank: v(a tau - a sigma) < v(a sigma - a rho) for rho < sigma < tau. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). A pseudo Cauchy sequence for a valuation of any rank: v(a tau - a sigma) < v(a sigma - a rho) for rho < sigma < tau. The index type is linearly ordered, with a successor function and no largest element, as the ordinals below a limit ordinal of Kaplansky or the natural numbers. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Kaplansky.IsPseudoLimit
       kind: definition
       status: proved

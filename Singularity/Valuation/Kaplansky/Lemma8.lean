@@ -27,8 +27,8 @@ open Filter Polynomial
 
 namespace Singularity.Kaplansky
 
-variable {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀}
-  {a : ℕ → K}
+variable {ι K Γ₀ : Type*} [LinearOrder ι] [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] [Field K]
+  [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀} {a : ι → K}
 
 /-- **The value of a polynomial along a pseudo Cauchy sequence.** For `f ≠ 0`, eventually `v (f (a n)) = c * gap n ^ j` with `c ≠ 0` and `j ≤ deg f`. -/
 theorem IsPseudoCauchy.exists_eventually_valuation_eval_eq_mul_gap_pow (ha : IsPseudoCauchy v a)
@@ -59,7 +59,7 @@ theorem IsPseudoCauchy.exists_eventually_valuation_eval_eq_mul_gap_pow (ha : IsP
 /-- **Lemma 8 of [Kap42].** Along a pseudo Cauchy sequence `a`, the value `v (f (a n))` of each polynomial `f` is eventually constant, or eventually a strictly decreasing sequence. -/
 theorem IsPseudoCauchy.valEventuallyConst_or_eventually_strictAnti (ha : IsPseudoCauchy v a)
     (f : K[X]) :
-    ValEventuallyConst v a f ∨ ∃ δ : ℕ → Γ₀, StrictAnti δ ∧ ∀ᶠ n in atTop, v (f.eval (a n)) = δ n := by
+    ValEventuallyConst v a f ∨ ∃ δ : ι → Γ₀, StrictAnti δ ∧ ∀ᶠ n in atTop, v (f.eval (a n)) = δ n := by
   by_cases hf : f = 0
   · subst hf
     exact Or.inl ⟨0, Eventually.of_forall fun n => by simp⟩
@@ -71,7 +71,7 @@ theorem IsPseudoCauchy.valEventuallyConst_or_eventually_strictAnti (ha : IsPseud
 /-- A pseudo Cauchy sequence is of algebraic type if and only if some polynomial has an eventually strictly decreasing value along it. -/
 theorem IsPseudoCauchy.isAlgebraicType_iff (ha : IsPseudoCauchy v a) :
     IsAlgebraicType v a ↔
-      ∃ f : K[X], ∃ δ : ℕ → Γ₀, StrictAnti δ ∧ ∀ᶠ n in atTop, v (f.eval (a n)) = δ n := by
+      ∃ f : K[X], ∃ δ : ι → Γ₀, StrictAnti δ ∧ ∀ᶠ n in atTop, v (f.eval (a n)) = δ n := by
   constructor
   · intro h
     unfold IsAlgebraicType IsTranscendentalType at h
