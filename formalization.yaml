@@ -1659,6 +1659,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Part of Theorem 6.5.3(3) for simplicial fans: along a star sequence of a fan of simplicial cones, every fan is a fan of simplicial cones that subdivides the first fan, and every regular cone of the first fan is a cone of it.'
+    - name: Singularity.Toric.IsPrimitive.eq_of_toReal_eq_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Two primitive integer vectors on the same ray are equal.'
+    - name: Singularity.Toric.isPrimitive_prim
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Dividing a nonzero integer vector by the gcd of its entries gives a primitive vector on the same ray.'
+    - name: Singularity.Toric.IsSimplicial.exists_isPrimGens
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A simplicial cone is spanned by primitive linearly independent integer vectors.'
+    - name: Singularity.Toric.IsPrimGens.eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The primitive linearly independent generators of a simplicial cone are unique.'
+    - name: Singularity.Toric.eq_sum_crd
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A point in the span of linearly independent integer vectors is the combination of them with its rational coordinates.'
+    - name: Singularity.Toric.latticePoints_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The half-open parallelepiped spanned by finitely many integer vectors has finitely many lattice points.'
+    - name: Singularity.Toric.isRegular_cone_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The cone on primitive linearly independent integer vectors is regular exactly when the half-open parallelepiped they span has no lattice point but 0.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
