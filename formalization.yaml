@@ -55322,10 +55322,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Step 5 of the proof of Corollary 22.2.5 of Volume 10: a ring isomorphism of local rings maps a regular system of parameters to a regular system of parameters.'
+    - name: Singularity.dvd_prod_pow_of_span_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Step 5 of the proof of Corollary 22.2.5 of Volume 10: a generator of the ideal of a monomial in a subset t of s divides a power of the product of s.'
+    - name: Singularity.exists_forall_eq_div_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Step 2 of the proof of Corollary 22.2.5 and Step 1 of the proof of Proposition 22.3.2 of Volume 10: for a domain A with fraction field K and a finite set Psi of nonzero elements of K, there is a nonzero g in A such that each psi is a quotient a / b of divisors of g.'
+    - name: Singularity.exists_monomial_of_isIso_over
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Steps 4 and 5 of the proof of Corollary 22.2.5 and Step 3 of the proof of Proposition 22.3.2 of Volume 10: let A in V be an affine model of K/k, V a valuation ring of any rank, g in A nonzero, and Psi a finite set of quotients of divisors of g. If sigma : W -> Spec A is universally closed of finite type from a regular integral scheme, an isomorphism over a nonempty open set, and at each point of W the image of g divides a power of the product of a regular system of parameters, then the conclusion of Statement M holds for A, V and Psi.'
     - name: Singularity.IsRegularSystemOfParameters.exists_eq_unit_mul_prod_pow
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Step 5 of the proof of Corollary 22.2.5 of Volume 10: in a regular local ring, a nonzero divisor of a generator of the ideal of a monomial in part of a regular system of parameters s is a unit times a monomial in s, because the ring is factorial and the members of s are prime.'
+      note: 'Milestone M6, issue #1436. Step 5 of the proof of Corollary 22.2.5 of Volume 10: in a regular local ring, a nonzero divisor of a power of the product of a regular system of parameters s is a unit times a monomial in s, because the ring is factorial and the members of s are prime.'
     - name: Singularity.exists_div_eq_unit_mul_prod_zpow
       kind: theorem
       status: proved
