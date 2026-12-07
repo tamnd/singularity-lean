@@ -24,7 +24,8 @@ This file states property (R) at a valuative point of the link of a frame (Defin
 * `LinkFrame.NewFlowAt p A w`: clause (R3) of property (R) at `w`.
 * `LinkFrame.HasPropertyRAt p A w`: the frame `A` has property (R) at `w`.
 * `PropertyRAtInDim p n k`: every link frame over `k` of effective dimension at most `n` has property (R) at every valuative point of its link.
-* `ChartNearFibreOfLinkInputsFFiniteInDim p n`, `ChartsOverBoxesOfLinkInputsFFiniteInDim p n`, `NewFlowOfLinkInputsFFiniteInDim p n`: parts (a), (b) and (c) of Question 8.4.3 over F-finite fields of characteristic `p`.
+* `ChartNearFibreOfLinkInputsOver p n k`, `ChartsOverBoxesOfLinkInputsOver p n k`, `NewFlowOfLinkInputsOver p n k`: parts (a), (b) and (c) of Question 8.4.3 for `k` and `n`.
+* `ChartNearFibreOfLinkInputsFFiniteInDim p n`, `ChartsOverBoxesOfLinkInputsFFiniteInDim p n`, `NewFlowOfLinkInputsFFiniteInDim p n`: parts (a), (b) and (c) of Question 8.4.3 for every F-finite field of characteristic `p`.
 
 ## The choices
 
@@ -36,7 +37,7 @@ The hypothesis of (R2) asks that each point of `L_{[i]}` over `Fib(w)` with `(�
 
 Clause (R3) asks for an approximate additive flow `θ` at a valuation `v` equivalent to `w`. The book asks that `θ` is compatible with `π` and normalized by the flows of the chain. The sources do not define normalization, and `LinkFrame` does not state it either, so it is left out. Compatibility with `π` and with the torus is `IsChainExtension`: `θ` maps `K_ℓ` into `K_{ℓ + m χ}` in degree `m` for a character `χ`, and `|θ_m(g)|_w Λ^m ≤ |π|_w` for the germs `g` of `π` at the centre of `w`. It is stated at `w` only, because `θ` is given at a valuation and not on `X`. The orbit field of the chain followed by `θ` must have larger transcendence degree than the orbit field of the chain, at the centre of `w`. The characteristic of `K` is `p` because `K` contains `k`, so `IsApproximateAdditiveFlow` is stated under the hypothesis `ExpChar K p`.
 
-Question 8.4.3 assumes Statements M, F and C for transcendence degree at most `n` over `k`, and asks one part for each clause: part (a) for (R1), part (b) for (R2) and part (c) for (R3). A positive answer to the question is a positive answer to all three parts. Each part is stated with `LinkInputsFFinite p n`, the three statements over all F-finite fields of characteristic `p`, as `LinkInputsGiveGlobalRFFiniteInDim` is.
+Question 8.4.3 assumes Statements M, F and C for transcendence degree at most `n` over `k`, and asks one part for each clause: part (a) for (R1), part (b) for (R2) and part (c) for (R3). A positive answer to the question is a positive answer to all three parts. Each part is stated for one field `k`, with `LinkInputsOver p k n`, the three statements over `k`, as in the book. The forms over F-finite fields ask the part for each F-finite field of characteristic `p`.
 -/
 
 open AlgebraicGeometry CategoryTheory NNReal PowerSeries
@@ -132,19 +133,31 @@ end LinkFrame
 def PropertyRAtInDim (p n : ℕ) (k : Type u) [Field k] : Prop :=
   ∀ A : LinkFrame.{u} k, A.n ≤ n → ∀ w : A.Link, w.IsValuative → A.HasPropertyRAt p w
 
-/-- Part (a) of Question 8.4.3 over F-finite fields, open in the book. If Statements M, F and C hold over F-finite fields of characteristic `p` in transcendence degree at most `n`, then over every F-finite field `k` of characteristic `p` every link frame of effective dimension at most `n` satisfies clause (R1) at every valuative point of its link. -/
-def ChartNearFibreOfLinkInputsFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
-  LinkInputsFFinite.{u} p n → ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
+/-- Part (a) of Question 8.4.3 for `k` and `n`, open in the book. If Statements `M_n(k)`, `F_n(k)` and `C_n(k)` hold, then every link frame over `k` of effective dimension at most `n` satisfies clause (R1) at every valuative point of its link. -/
+def ChartNearFibreOfLinkInputsOver (p n : ℕ) [Fact p.Prime] (k : Type u) [Field k] : Prop :=
+  LinkInputsOver p k n →
     ∀ A : LinkFrame.{u} k, A.n ≤ n → ∀ w : A.Link, w.IsValuative → A.ChartNearFibreAt p w
 
-/-- Part (b) of Question 8.4.3 over F-finite fields, open in the book. If Statements M, F and C hold over F-finite fields of characteristic `p` in transcendence degree at most `n`, then over every F-finite field `k` of characteristic `p` every link frame of effective dimension at most `n` satisfies clause (R2) at every valuative point of its link. -/
-def ChartsOverBoxesOfLinkInputsFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
-  LinkInputsFFinite.{u} p n → ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
+/-- Part (b) of Question 8.4.3 for `k` and `n`, open in the book. If Statements `M_n(k)`, `F_n(k)` and `C_n(k)` hold, then every link frame over `k` of effective dimension at most `n` satisfies clause (R2) at every valuative point of its link. -/
+def ChartsOverBoxesOfLinkInputsOver (p n : ℕ) [Fact p.Prime] (k : Type u) [Field k] : Prop :=
+  LinkInputsOver p k n →
     ∀ A : LinkFrame.{u} k, A.n ≤ n → ∀ w : A.Link, w.IsValuative → A.ChartsOverBoxesAt p w
 
-/-- Part (c) of Question 8.4.3 over F-finite fields, open in the book. If Statements M, F and C hold over F-finite fields of characteristic `p` in transcendence degree at most `n`, then over every F-finite field `k` of characteristic `p` every link frame of effective dimension at most `n` satisfies clause (R3) at every valuative point of its link. -/
-def NewFlowOfLinkInputsFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
-  LinkInputsFFinite.{u} p n → ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
+/-- Part (c) of Question 8.4.3 for `k` and `n`, open in the book. If Statements `M_n(k)`, `F_n(k)` and `C_n(k)` hold, then every link frame over `k` of effective dimension at most `n` satisfies clause (R3) at every valuative point of its link. -/
+def NewFlowOfLinkInputsOver (p n : ℕ) [Fact p.Prime] (k : Type u) [Field k] : Prop :=
+  LinkInputsOver p k n →
     ∀ A : LinkFrame.{u} k, A.n ≤ n → ∀ w : A.Link, w.IsValuative → A.NewFlowAt p w
+
+/-- Part (a) of Question 8.4.3 over F-finite fields: part (a) for every F-finite field `k` of characteristic `p` and `n`. -/
+def ChartNearFibreOfLinkInputsFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
+  ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p → ChartNearFibreOfLinkInputsOver p n k
+
+/-- Part (b) of Question 8.4.3 over F-finite fields: part (b) for every F-finite field `k` of characteristic `p` and `n`. -/
+def ChartsOverBoxesOfLinkInputsFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
+  ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p → ChartsOverBoxesOfLinkInputsOver p n k
+
+/-- Part (c) of Question 8.4.3 over F-finite fields: part (c) for every F-finite field `k` of characteristic `p` and `n`. -/
+def NewFlowOfLinkInputsFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
+  ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p → NewFlowOfLinkInputsOver p n k
 
 end Singularity

@@ -17,7 +17,7 @@ This file states two open questions of Section 25.2 of Volume 10, which ask how 
 
 ## The choices
 
-Each question assumes the hypotheses of Theorem 22.1.1 for one F-finite field `k`. Here they are `MainInputsFFinite p n`, which holds them over every F-finite field of characteristic `p` at once and also holds two results that the book proves (see `Singularity/MainTheorem/Inputs.lean`). So the hypothesis is stronger than in the book, and a positive answer to a question of the book gives a positive answer to the question here.
+Each question assumes the hypotheses of Theorem 22.1.1 for one F-finite field `k`, which are `MainInputsOver p n k`.
 
 The blowup `Bl_J M → M` of the book is a projective morphism. `IsBlowup` characterizes the blowup by its universal property and does not include properness, so both questions ask for a proper blowup, as `IsStrongResolution` does.
 -/
@@ -30,11 +30,9 @@ namespace Singularity
 
 /-- Question 25.2.6, embedded resolution by one blowup, open in the book. Assume the hypotheses of Theorem 22.1.1. Let `k` be an F-finite field of characteristic `p`, `M` a regular separated scheme of finite type over `k` with `dim M ≤ n`, and `X` a reduced closed subscheme of `M`. Is there an ideal sheaf `J` on `M` such that the blowup `π : M' ⟶ M` along `J` is an embedded resolution of `X ⊆ M` (Definition 1.2.3)?
 
-The embedded resolution is `IsEmbeddedResolution X π U E` with `U` the complement of the singular locus of `X`, so that `π` is an isomorphism over `M ∖ Sing X` and the support of `E` is `π⁻¹(Sing X)`, as in Definition 1.2.3. The density of `π⁻¹(M ∖ Sing X)` and the regularity of the strict transform follow from the fields of `IsEmbeddedResolution`.
-
-The hypotheses are stronger than in the book: `MainInputsFFinite p n` holds the hypotheses of Theorem 22.1.1 for every F-finite field of characteristic `p`, not only for `k`. -/
+The embedded resolution is `IsEmbeddedResolution X π U E` with `U` the complement of the singular locus of `X`, so that `π` is an isomorphism over `M ∖ Sing X` and the support of `E` is `π⁻¹(Sing X)`, as in Definition 1.2.3. The density of `π⁻¹(M ∖ Sing X)` and the regularity of the strict transform follow from the fields of `IsEmbeddedResolution`. -/
 def QuestionEmbedded (p n : ℕ) [Fact p.Prime] : Prop :=
-  MainInputsFFinite.{u} p n → ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
+  ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p → MainInputsOver p n k →
     ∀ (M : Scheme.{u}) (f : M ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f]
       [IsSeparated f], IsRegularScheme M → topologicalKrullDim M ≤ n →
       ∀ X : M.IdealSheafData, IsReduced X.subscheme →
@@ -44,11 +42,9 @@ def QuestionEmbedded (p n : ℕ) [Fact p.Prime] : Prop :=
 
 /-- Question 25.2.11, non-separated schemes, open in the book. Assume the hypotheses of Theorem 22.1.1. Let `k` be an F-finite field of characteristic `p` and `X` a reduced scheme of finite type over `k` with `dim X ≤ n`, not necessarily separated. Is there an ideal sheaf `J` on `X` with `V(J) = Sing X` such that the blowup `W` of `X` along `J` is regular and the preimage of `Sing X` in `W` is an snc divisor?
 
-The snc divisor is an ideal sheaf `E` on `W` with support the preimage of `Sing X` and `IsSncDivisor E`, as in `IsStrongResolution`.
-
-The hypotheses are stronger than in the book: `MainInputsFFinite p n` holds the hypotheses of Theorem 22.1.1 for every F-finite field of characteristic `p`, not only for `k`. -/
+The snc divisor is an ideal sheaf `E` on `W` with support the preimage of `Sing X` and `IsSncDivisor E`, as in `IsStrongResolution`. -/
 def QuestionNonSeparated (p n : ℕ) [Fact p.Prime] : Prop :=
-  MainInputsFFinite.{u} p n → ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
+  ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p → MainInputsOver p n k →
     ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsReduced X] [LocallyOfFiniteType f]
       [QuasiCompact f], topologicalKrullDim X ≤ n →
       ∃ (W : Scheme.{u}) (π : W ⟶ X) (J : X.IdealSheafData),

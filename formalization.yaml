@@ -986,15 +986,15 @@ status:
     - name: Singularity.ChartNearFibreOfLinkInputsFFiniteInDim
       kind: statement
       status: open
-      note: 'Milestone M2, issue #1432. Question 8.4.3(a) over F-finite fields: Statements M, F and C over F-finite fields give clause (R1) at every valuative point of every link frame of effective dimension at most n. This is a definition of a proposition.'
+      note: 'Milestone M2, issue #1432. Question 8.4.3(a) over F-finite fields: for every F-finite field k, Statements M_n(k), F_n(k) and C_n(k) give clause (R1) at every valuative point of every link frame of effective dimension at most n. This is a definition of a proposition.'
     - name: Singularity.ChartsOverBoxesOfLinkInputsFFiniteInDim
       kind: statement
       status: open
-      note: 'Milestone M2, issue #1432. Question 8.4.3(b) over F-finite fields: Statements M, F and C over F-finite fields give clause (R2) at every valuative point of every link frame of effective dimension at most n. This is a definition of a proposition.'
+      note: 'Milestone M2, issue #1432. Question 8.4.3(b) over F-finite fields: for every F-finite field k, Statements M_n(k), F_n(k) and C_n(k) give clause (R2) at every valuative point of every link frame of effective dimension at most n. This is a definition of a proposition.'
     - name: Singularity.NewFlowOfLinkInputsFFiniteInDim
       kind: statement
       status: open
-      note: 'Milestone M2, issue #1432. Question 8.4.3(c) over F-finite fields: Statements M, F and C over F-finite fields give clause (R3) at every valuative point of every link frame of effective dimension at most n. This is a definition of a proposition.'
+      note: 'Milestone M2, issue #1432. Question 8.4.3(c) over F-finite fields: for every F-finite field k, Statements M_n(k), F_n(k) and C_n(k) give clause (R3) at every valuative point of every link frame of effective dimension at most n. This is a definition of a proposition.'
     - name: Singularity.FramePatchingInDim
       kind: statement
       status: open
@@ -52230,18 +52230,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(c) of the handbook: for k F-finite and L/k finitely generated with a finite transcendence basis t, pdeg L = |t| + pdeg k. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.MainInputsFFinite
+    - name: Singularity.MainInputsOver
       kind: definition
       status: proved
-      note: 'Milestone M6, issue #1436. The hypotheses of Theorem 22.1.1 of Volume 10: Statements M, F, C and P and parts (a), (b) and (c) of Question 8.4.3 over every F-finite field of characteristic p, stronger than the hypotheses of the book for one field k, with Steps 1 to 5 of Theorem 12.3.1 and the openness of the regular locus over a field, which the book proves.'
+      note: 'Milestone M6, issue #1436. The hypotheses of Theorem 22.1.1 of Volume 10 for one field k: Statements M_n(k), F_n(k), C_n(k) and P_n(k) and parts (a), (b) and (c) of Question 8.4.3 for k and n.'
     - name: Singularity.QuestionEmbedded
       kind: statement
       status: open
-      note: 'Milestone M6, issue #1436. Question 25.2.6 of Volume 10, embedded resolution by one blowup, under MainInputsFFinite. This is a definition of a proposition. The package does not prove it.'
+      note: 'Milestone M6, issue #1436. Question 25.2.6 of Volume 10, embedded resolution by one blowup, under MainInputsOver. This is a definition of a proposition. The package does not prove it.'
     - name: Singularity.QuestionNonSeparated
       kind: statement
       status: open
-      note: 'Milestone M6, issue #1436. Question 25.2.11 of Volume 10, strong resolution of a reduced non-separated scheme of finite type by one blowup, under MainInputsFFinite. This is a definition of a proposition. The package does not prove it.'
+      note: 'Milestone M6, issue #1436. Question 25.2.11 of Volume 10, strong resolution of a reduced non-separated scheme of finite type by one blowup, under MainInputsOver. This is a definition of a proposition. The package does not prove it.'
     - name: Singularity.ResolutionOver
       kind: definition
       status: proved
@@ -52314,3 +52314,43 @@ status:
       kind: statement
       status: open
       note: 'Milestone M7, issue #1437. Volume 10, Section 25.2 of the handbook: the question whether the separable hull of {s, y} in K = F_p(t_1, t_2, ...)((s)) is F-finite, with a positive answer. Proposition 25.2.5 answers it in the negative, which the package does not prove yet. This is a definition of a proposition.'
+    - name: Singularity.LinkInputsOver
+      kind: statement
+      status: open
+      note: 'Milestone M6, issue #1436. Statements M_n(k), F_n(k) and C_n(k) over one field k, the hypotheses of Question 8.4.3 for k and n. This is a definition of a proposition.'
+    - name: Singularity.LinkInputsFFinite.over
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. The inputs at the link over F-finite fields give the inputs over each F-finite field.'
+    - name: Singularity.ChartNearFibreOfLinkInputsOver
+      kind: statement
+      status: open
+      note: 'Milestone M6, issue #1436. Question 8.4.3(a) for k and n: Statements M_n(k), F_n(k) and C_n(k) give clause (R1) at every valuative point of every link frame over k of effective dimension at most n. This is a definition of a proposition.'
+    - name: Singularity.ChartsOverBoxesOfLinkInputsOver
+      kind: statement
+      status: open
+      note: 'Milestone M6, issue #1436. Question 8.4.3(b) for k and n: Statements M_n(k), F_n(k) and C_n(k) give clause (R2) at every valuative point of every link frame over k of effective dimension at most n. This is a definition of a proposition.'
+    - name: Singularity.NewFlowOfLinkInputsOver
+      kind: statement
+      status: open
+      note: 'Milestone M6, issue #1436. Question 8.4.3(c) for k and n: Statements M_n(k), F_n(k) and C_n(k) give clause (R3) at every valuative point of every link frame over k of effective dimension at most n. This is a definition of a proposition.'
+    - name: Singularity.FramePatchingOver
+      kind: statement
+      status: open
+      note: 'Milestone M6, issue #1436. Statement P_n(k) (frame patching, map node SG0V10110G) over one field k: every link frame over k with n(A) at most n has a patching system of the frame with clauses (a) to (g). FramePatchingInDim is this statement for every F-finite field of characteristic p. This is a definition of a proposition.'
+    - name: Singularity.OneBlowup.OneBlowupInputsOver
+      kind: statement
+      status: known
+      note: 'Milestone M6, issue #1436. Steps 1 to 5 of the proof of Theorem 12.3.1 over one field k, with the scheme-level forms of Lemmas 12.2.2 and 12.2.4. OneBlowupInputsFFiniteInDim is this statement for every F-finite field of characteristic p. The book proves it. This is a definition of a proposition.'
+    - name: Singularity.OneBlowup.oneBlowupMonomialInDim_of_inputsOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Theorem 12.3.1 over one field k from Steps 1 to 5 of its proof.'
+    - name: Singularity.hasGlobalR_of_hasPropertyRAt_over
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Theorem 11.2.4 over one field k from Statement P_n(k) and the abstract patching theorem, by lexicographic induction on mu.'
+    - name: Singularity.propertyRAtInDim_of_linkInputsOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Positive answers to parts (a), (b) and (c) of Question 8.4.3 for k and n, with Statements M_n(k), F_n(k) and C_n(k), give property (R) at every valuative point of every link frame over k of effective dimension at most n.'

@@ -12,6 +12,6 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 
 ## Main definitions
 
-* `MainInputsFFinite`: the hypotheses of Theorem 22.1.1.
+* `MainInputsOver`: the hypotheses of Theorem 22.1.1 for one field.
 * `QuestionEmbedded`, `QuestionNonSeparated`: Questions 25.2.6 and 25.2.11.
 -/
