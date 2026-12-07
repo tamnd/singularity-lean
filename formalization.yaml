@@ -971,6 +971,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 7.2.4: the Gauss seminorm is bounded by 1 if v is and every radius is at most 1.'
+    - name: Singularity.stalkIdeal_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The stalk of a sum of ideal sheaves is the sum of the stalks, from the stalk on one affine open. Used for Proposition 7.1.6(2).'
+    - name: Singularity.stalkIdeal_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The stalk of a product of ideal sheaves is the product of the stalks. Used for Proposition 7.1.6(2).'
+    - name: Singularity.seminormIdeal_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.6(2) for rings: for a multiplicative seminorm bounded by 1, the norm of a product of ideals is the product of the norms. No finiteness is needed.'
+    - name: Singularity.seminormIdeal_le_of_integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.6(3) for rings: if f^N + a_1 f^(N-1) + ... + a_N = 0 with a_i in I^i, then v(f) <= |I|. Mathlib has no integral closure of an ideal, so the statement is for one integral equation.'
+    - name: Singularity.BethPoint.exists_idealNorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.6(1): on a locally Noetherian scheme, |J|_w is the value of an element of the stalk of J at the centre.'
+    - name: Singularity.BethPoint.idealNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.6(2): |IJ|_w = |I|_w |J|_w. The same file has idealNorm_sup (the maximum), idealNorm_pow and idealNorm_mono.'
+    - name: Singularity.BethPoint.idealNorm_lt_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.6(4): on a locally Noetherian scheme, |J|_w < 1 if and only if the centre of w is in the support of J. BethPoint has no kernel point, so the second half is idealNorm_eq_zero_iff: |J|_w = 0 if and only if the stalk of J is in the kernel of the seminorm.'
     - name: Singularity.reduction_of_globalR
       kind: theorem
       status: proved

@@ -52,6 +52,8 @@ import Singularity.Frames.Principalization
 import Singularity.Frames.OneBlowupUnit
 import Singularity.Frames.Integral
 import Singularity.Link.Gauss
+import Singularity.Scheme.StalkIdeal
+import Singularity.Link.IdealNorm
 
 /-!
 # The main line

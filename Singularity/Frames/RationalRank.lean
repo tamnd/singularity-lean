@@ -7,6 +7,7 @@ import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Singularity.Frames.FramePatching
+import Singularity.Link.IdealNorm
 
 /-!
 # The rational rank bound for the patching system of a frame
@@ -15,13 +16,12 @@ This file proves Proposition 11.3.3: the patching system `G(A)` of a link frame 
 
 ## The proof
 
-Let `w` be a point of the link with centre `z` and seminorm `v` on `𝒪_{X,z}`. Since `v ≤ 1`, the seminorm is nonarchimedean: `v(a + b)^m ≤ (m + 1) max(v a, v b)^m` for every `m` by the binomial formula, and `(m + 1)^{1/m}` tends to `1` (`Singularity.seminorm_add_le_max`). So the norm of a finitely generated ideal is the seminorm of one of its elements (`Singularity.exists_seminormIdeal_eq`). The local ring `𝒪_{X,z}` is noetherian, so every value `log |J|_w` is a value `log v(g)` with `v(g) > 0`, and the values at `w` of the PL functions on `L_∅` lie in the `ℚ`-span of these logarithms.
+Let `w` be a point of the link with centre `z` and seminorm `v` on `𝒪_{X,z}`. Since `v ≤ 1`, the seminorm is nonarchimedean: `v(a + b)^m ≤ (m + 1) max(v a, v b)^m` for every `m` by the binomial formula, and `(m + 1)^{1/m}` tends to `1` (`Singularity.seminorm_add_le_max`). So the norm of a finitely generated ideal is the seminorm of one of its elements (`Singularity.exists_seminormIdeal_eq`). Both are in `Singularity.Link.IdealNorm`. The local ring `𝒪_{X,z}` is noetherian, so every value `log |J|_w` is a value `log v(g)` with `v(g) > 0`, and the values at `w` of the PL functions on `L_∅` lie in the `ℚ`-span of these logarithms.
 
 Let `g_1, ..., g_N` be elements of `𝒪_{X,z}` with `v(g_i) > 0` whose logarithms `log v(g_i)` are linearly independent over `ℚ`. Then the `g_i` are algebraically independent over `k` (`Singularity.algebraicIndependent_of_linearIndependent_log`). The seminorm is `1` on the nonzero elements of `k`, so the monomials of a nonzero polynomial take pairwise distinct seminorms at `g`, and the largest one dominates the sum. The map `𝒪_{X,z} → K` is an injective map of `k`-algebras, so `N ≤ trdeg_k K`. This is finite, since `K` is the fraction field of a `k`-algebra of finite type (`Singularity.LinkFrame.trdeg_lt_aleph0`). A linear algebra step finishes the proof (`Singularity.card_le_of_linearIndependent_mem_span`).
 
 ## Main results
 
-* `Singularity.seminorm_add_le_max`: a multiplicative seminorm bounded by `1` is nonarchimedean.
 * `Singularity.algebraicIndependent_of_linearIndependent_log`: elements whose log seminorms are independent over `ℚ` are algebraically independent.
 * `Singularity.LinkFrame.FrameSystem.rationalRank`: P3 for the patching system of a frame (Proposition 11.3.3).
 -/
@@ -35,64 +35,6 @@ namespace Singularity
 section Seminorm
 
 variable {R : Type*} [CommRing R] (v : MulRingSeminorm R)
-
-/-- The binomial bound `v(a + b)^m ≤ (m + 1) max(v a, v b)^m` for a multiplicative seminorm bounded by `1`. -/
-theorem seminorm_add_pow_le (hv : ∀ x, v x ≤ 1) (a b : R) (m : ℕ) :
-    v (a + b) ^ m ≤ (m + 1) * max (v a) (v b) ^ m := by
-  rw [← map_pow, add_pow]
-  calc v (∑ i ∈ Finset.range (m + 1), a ^ i * b ^ (m - i) * (m.choose i : R))
-      ≤ ∑ i ∈ Finset.range (m + 1), v (a ^ i * b ^ (m - i) * (m.choose i : R)) :=
-        Finset.le_sum_of_subadditive v (map_zero v).le (map_add_le_add v) _ _
-    _ ≤ ∑ _i ∈ Finset.range (m + 1), max (v a) (v b) ^ m := by
-        refine Finset.sum_le_sum fun i hi => ?_
-        have hi : i ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-        rw [map_mul, map_mul, map_pow, map_pow]
-        calc v a ^ i * v b ^ (m - i) * v (m.choose i : R)
-            ≤ max (v a) (v b) ^ i * max (v a) (v b) ^ (m - i) * 1 := by
-              gcongr
-              · exact le_max_left _ _
-              · exact le_max_right _ _
-              · exact hv _
-          _ = max (v a) (v b) ^ m := by rw [mul_one, ← pow_add, Nat.add_sub_cancel' hi]
-    _ = (m + 1) * max (v a) (v b) ^ m := by simp
-
-/-- A multiplicative seminorm bounded by `1` is nonarchimedean. -/
-theorem seminorm_add_le_max (hv : ∀ x, v x ≤ 1) (a b : R) : v (a + b) ≤ max (v a) (v b) := by
-  have hM : 0 ≤ max (v a) (v b) := le_max_of_le_left (apply_nonneg v a)
-  rcases hM.eq_or_lt with h0 | hpos
-  · have h := seminorm_add_pow_le v hv a b 1
-    rw [← h0] at h
-    simpa [← h0] using h
-  refine le_of_forall_gt_imp_ge_of_dense fun c hc => ?_
-  obtain ⟨m, hm⟩ := Real.exists_natCast_add_one_lt_pow_of_one_lt ((one_lt_div hpos).mpr hc)
-  rw [div_pow, lt_div_iff₀ (pow_pos hpos m)] at hm
-  have hm0 : m ≠ 0 := by
-    rintro rfl
-    simp at hm
-  exact le_of_pow_le_pow_left₀ hm0 (hpos.trans hc).le ((seminorm_add_pow_le v hv a b m).trans hm.le)
-
-/-- The norm of a finitely generated ideal for a multiplicative seminorm bounded by `1` is the seminorm of one of its elements. -/
-theorem exists_seminormIdeal_eq (hv : ∀ x, v x ≤ 1) {I : Ideal R} (hI : I.FG) :
-    ∃ g ∈ I, seminormIdeal v I = v g := by
-  classical
-  obtain ⟨s, rfl⟩ := hI
-  obtain ⟨g, hg, hmax⟩ := (insert 0 s).exists_max_image v (Finset.insert_nonempty 0 s)
-  have hgI : g ∈ Ideal.span (s : Set R) := by
-    rcases Finset.mem_insert.mp hg with rfl | hg
-    · exact zero_mem _
-    · exact Ideal.subset_span hg
-  have hle : ∀ f ∈ Ideal.span (s : Set R), v f ≤ v g := by
-    intro f hf
-    induction hf using Submodule.span_induction with
-    | mem x hx => exact hmax x (Finset.mem_insert_of_mem hx)
-    | zero => simp
-    | add x y _ _ hx hy => exact (seminorm_add_le_max v hv x y).trans (max_le hx hy)
-    | smul r x _ hx =>
-      rw [smul_eq_mul, map_mul]
-      exact (mul_le_of_le_one_left (apply_nonneg v x) (hv r)).trans hx
-  refine ⟨g, hgI, le_antisymm (ciSup_le fun f => hle f f.2) ?_⟩
-  exact le_ciSup (f := fun f : Ideal.span (s : Set R) => v f)
-    ⟨v g, by rintro _ ⟨f, rfl⟩; exact hle f f.2⟩ ⟨g, hgI⟩
 
 /-- Let `v` be a multiplicative seminorm bounded by `1` on a `k`-algebra `R`. Elements `g_i` of `R` with `v(g_i) > 0` whose logarithms `log v(g_i)` are linearly independent over `ℚ` are algebraically independent over `k`. -/
 theorem algebraicIndependent_of_linearIndependent_log {k : Type*} [Field k] [Algebra k R]
