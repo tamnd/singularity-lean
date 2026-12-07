@@ -17,9 +17,7 @@ This file proves the compactness half of Theorem 7.4.1 of Volume 10: for a quasi
 * `Singularity.BethPoint.tendsto_idealNorm_ofSeminorm`: if points `w` of `X^beth` are eventually centred in `U` and their seminorms converge to `v` on `Γ(X, U)`, then `|J|_w` converges to `|J|` at `ofSeminorm v` for every ideal sheaf `J`.
 * `Singularity.LinkPoint.compactSpace`: Theorem 7.4.1, compactness. An ultrafilter on `L(X, π)` has its centres eventually in an affine open set `U`, since `X` is quasi-compact. Its seminorms on `Γ(X, U)` converge to a bounded seminorm `v` by Lemma 7.4.2(1) (`Singularity.isCompact_range_coe_boundedSeminorm`), and the ultrafilter converges to `ofSeminorm v`. The condition `|π| = e⁻¹` passes to the limit.
 
-## What is not proved
-
-The book shows that `L(X, π)` is also Hausdorff, which needs the norms of ideal sheaves to separate points. That is not in this file.
+The book shows that `L(X, π)` is also Hausdorff, since the norms of ideal sheaves separate points. That half is `Singularity.LinkPoint.t2Space` in `Singularity.Link.Separation`.
 -/
 
 open AlgebraicGeometry CategoryTheory Filter Topology IsLocalRing
