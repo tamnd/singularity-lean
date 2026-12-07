@@ -1953,8 +1953,8 @@ status:
       note: 'Milestone M2, issue #1432. Theorem 6.4.5(1), combinatorial part: the star subdivision at a primitive vector of the support is a fan that subdivides the fan. Proved as Singularity.starSubdivisionIsFan. This is a definition of a proposition.'
     - name: Singularity.StarSubdivisionProjective
       kind: statement
-      status: open
-      note: 'Milestone M2, issue #1432. Theorem 6.5.3(1): the star subdivision at a primitive vector of the support is projective over the fan. Not yet proved here. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.5.3(1): the star subdivision at a primitive vector of the support is projective over the fan. Proved as Singularity.starSubdivisionProjective. This is a definition of a proposition.'
     - name: Singularity.ProjectiveOverTrans
       kind: statement
       status: proved
@@ -2215,6 +2215,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 6.4.5(1): for a fan and a primitive vector v in its support, the star subdivision at v is a fan that subdivides the fan.'
+    - name: Singularity.Toric.ratToReal_sum_dotProduct
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. The real form of a sum of rational forms, evaluated at a point, is the sum of the values.'
+    - name: Singularity.Toric.exists_rat_face_functional
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. A face of a rational polyhedral cone is cut out by a rational form in the dual cone, the sum of rational supporting forms given by PolyhedralSupportingFace.'
+    - name: Singularity.Toric.starHeight_spec_of_isFan
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. In a fan, on a cone that contains v and u, the height of u over v is the largest a at least 0 with u - a v in the cone.'
+    - name: Singularity.Toric.exists_height_functional_of_isFan
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. For a face tau of a cone of a fan that contains v but tau does not, a rational form at least the height on the cone, with equality exactly on tau + v, and vanishing exactly on tau.'
+    - name: Singularity.starSubdivisionProjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.5.3(1): for a fan and a primitive vector v in its support, the star subdivision at v is projective over the fan.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
