@@ -12,7 +12,7 @@ This file states the global step of resolution of 4-folds: the fundamental theor
 
 ## Main definitions
 
-* `centerLocalRing`: the local ring of an affine model at the center of a valuation, as a subset of the function field.
+* `centerLocalRing` (now in `Singularity/Statements/FunctionField.lean`): the local ring of an affine model at the center of a valuation, as a subset of the function field.
 * `IsCompleteNormalModel`: a complete normal model of a function field, as a finite set of affine models in the sense of Zariski.
 * `ModelDominates`: a birational morphism of models, as domination of local rings.
 * `HasRegularCenterOn`: a valuation has a regular center on a model.
@@ -56,10 +56,6 @@ namespace Singularity
 section Model
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
-
-/-- The local ring of the affine model `B` at the center of the valuation subring `V`, as a subset of `K`: the fractions `a / s` with `a` and `s` in `B` and `s` a unit of `V`. If `B ⊆ V`, this is the localization of `B` at the prime `m_V ∩ B`. -/
-def centerLocalRing (V : ValuationSubring K) (B : Subalgebra k K) : Set K :=
-  {z | ∃ a ∈ B, ∃ s ∈ B, s ≠ 0 ∧ s⁻¹ ∈ V ∧ z = a / s}
 
 variable (k) in
 /-- The set `M` of affine models of `K/k` is a complete normal model of `K` in the sense of Zariski ([ZS60, Chapter VI, Section 17]):

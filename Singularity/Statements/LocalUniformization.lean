@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Statements.FunctionField
 import Singularity.Statements.Main
 import Mathlib.FieldTheory.PurelyInseparable.Basic
 import Mathlib.FieldTheory.TranscendentalSeparable
@@ -14,13 +15,10 @@ import Mathlib.RingTheory.Valuation.ValuationSubring
 /-!
 # Local uniformization
 
-This file states local uniformization of valuations of function fields, the known cases and two open cases. The text is in Volume 3 of the handbook (nodes SG0000001E, SG0000001F, SG0000001G, SG0000001H and SG0000001J). The statements are definitions of propositions. This file does not prove them.
+This file states local uniformization of valuations of function fields, the known cases and two open cases. The function fields, their affine models and the center of a valuation on a model (`IsFunctionField`, `IsAffineModel` and `valuationCenter`) are in `Singularity/Statements/FunctionField.lean`. The text is in Volume 3 of the handbook (nodes SG0000001E, SG0000001F, SG0000001G, SG0000001H and SG0000001J). The statements are definitions of propositions. This file does not prove them.
 
 ## Main definitions
 
-* `IsFunctionField`: a finitely generated field extension `K` of `k`.
-* `IsAffineModel`: a finitely generated `k`-subalgebra `A` of `K` with fraction field `K`.
-* `valuationCenter`: the center `m_V ∩ A` of a valuation subring `V` on such a model.
 * `HasRegularCenter`: there is an affine model that contains a given set, on which the center of `V` is a regular point.
 * `HasLocalUniformization`: for each finite subset `s` of `V`, there is an affine model that contains `s`, on which the center of `V` is a regular point.
 * `IsAbhyankarValuation`: equality holds in the inequality of Abhyankar (node SG0000000Y).
@@ -34,8 +32,6 @@ This file states local uniformization of valuations of function fields, the know
 ## The choices
 
 A valuation of `K/k` is a valuation subring `V` of `K` together with a structure `Algebra k V` such that `k → V → K` is the map `k → K` (`IsScalarTower k V K`). Such a structure exists if and only if `V` contains the image of `k`, and then it is unique, because `V → K` is injective. A valuation is trivial on `k` if and only if its valuation subring contains `k`, so this is the usual notion. The structure on `V` gives the structure of a `k`-algebra on the residue field of `V`. The inequality of Abhyankar in `Singularity/Valuation/Abhyankar.lean` (`Singularity.abhyankar_inequality`) uses the same hypotheses, and `IsAbhyankarValuation` uses the same expression. A statement file imports only Mathlib and other statement files, so the expression is written here again.
-
-The field `K` is a function field over `k` if it is finitely generated over `k` as a field extension: `(⊤ : IntermediateField k K).FG`. Mathlib also has `Algebra.EssFiniteType k K`, and `IntermediateField.fg_top_iff` shows that the two notions agree.
 
 Definition 4.1.1 of Volume 3 of the handbook uses models that are varieties: a valuation `v` of `K/k` has local uniformization if for each model `X` of `K/k` on which `v` has a center, there are a model `X'` and a proper birational morphism `X' → X` such that the center of `v` on `X'` is a regular point. Here the models are affine. `HasRegularCenter k V S` asks for a finitely generated `k`-subalgebra `A` of `K` with fraction field `K`, `S ⊆ A` and `A ⊆ V`, such that the localization of `A` at the prime `m_V ∩ A` is a regular local ring. `HasLocalUniformization k V` asks for `HasRegularCenter k V s` for each finite subset `s` of `V`. This is the form of Zariski [Zar40]. Knaf-Kuhlmann [KK05] state it in the same form: for each finite set `Z ⊆ 𝒪_v` there is a model on which `v` is centered at a regular point `x` with `Z ⊆ 𝒪_{X,x}`. A regular local ring is the class `IsRegularLocalRing` of Mathlib, as in `Singularity/Statements/Basic.lean`.
 
@@ -70,29 +66,7 @@ namespace Singularity
 
 section Model
 
-variable (k K : Type*) [Field k] [Field K] [Algebra k K]
-
-/-- The field `K` is a function field over `k`: it is finitely generated over `k` as a field extension. The transcendence degree can be any finite number. -/
-def IsFunctionField : Prop :=
-  (⊤ : IntermediateField k K).FG
-
-variable {k K}
-
-/-- The `k`-subalgebra `A` of `K` is an affine model of `K/k`: it is finitely generated over `k`, and `K` is the fraction field of `A`. Then `Spec A` is an integral affine variety over `k` with function field `K`. -/
-def IsAffineModel (A : Subalgebra k K) : Prop :=
-  A.FG ∧ IsFractionRing A K
-
-/-- The center of the valuation subring `V` on the affine model `Spec A`, where `A ⊆ V`: the prime ideal `m_V ∩ A` of `A`, the inverse image of the maximal ideal of `V`. -/
-def valuationCenter (V : ValuationSubring K) (A : Subalgebra k K) (h : ∀ a : A, (a : K) ∈ V) :
-    Ideal A :=
-  (maximalIdeal V).comap ((A.val : A →+* K).codRestrict V h)
-
-/-- The center of a valuation subring on an affine model is a prime ideal, because it is the inverse image of a maximal ideal. -/
-instance isPrime_valuationCenter (V : ValuationSubring K) (A : Subalgebra k K)
-    (h : ∀ a : A, (a : K) ∈ V) : (valuationCenter V A h).IsPrime :=
-  Ideal.IsPrime.comap _
-
-variable (k)
+variable (k : Type*) {K : Type*} [Field k] [Field K] [Algebra k K]
 
 /-- The valuation subring `V` of `K` has a regular center on an affine model of `K/k` that contains the set `S`: there is an affine model `A` of `K/k` with `S ⊆ A` and `A ⊆ V` such that the localization of `A` at the center `m_V ∩ A` is a regular local ring. -/
 def HasRegularCenter (V : ValuationSubring K) (S : Set K) : Prop :=
