@@ -44,8 +44,8 @@ open Filter Polynomial
 
 namespace Singularity.Kaplansky
 
-variable {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀}
-  {a : ℕ → K}
+variable {ι K Γ₀ : Type*} [LinearOrder ι] [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] [Field K]
+  [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀} {a : ι → K}
 
 theorem evalVal_zero : evalVal v a 0 = 0 := by
   simpa using evalVal_C (v := v) (a := a) 0
@@ -138,7 +138,7 @@ theorem one_lt_natDegree (ha : IsPseudoCauchy v a) (hnl : ∀ y : K, ¬ IsPseudo
 
 /-- **The value of the minimal polynomial decreases strictly.** Eventually `v (q (a n)) = δ n` with `δ` strictly decreasing. -/
 theorem exists_strictAnti (ha : IsPseudoCauchy v a) :
-    ∃ δ : ℕ → Γ₀, StrictAnti δ ∧ ∀ᶠ n in atTop, v (q.eval (a n)) = δ n := by
+    ∃ δ : ι → Γ₀, StrictAnti δ ∧ ∀ᶠ n in atTop, v (q.eval (a n)) = δ n := by
   rcases ha.valEventuallyConst_or_strictAnti hq.hasseConst with h | h
   · exact absurd h hq.not_valEventuallyConst
   · exact h
@@ -311,7 +311,7 @@ section Roots
 variable {L : Type*} [Field L] [Algebra K L] {u : Valuation L Γ₀}
 
 /-- A product of factors `b n - γ` with eventually constant values has an eventually constant value. -/
-theorem exists_eventually_eval_prod_eq {b : ℕ → L} (s : Multiset L)
+theorem exists_eventually_eval_prod_eq {b : ι → L} (s : Multiset L)
     (hs : ∀ γ ∈ s, ∃ c, ∀ᶠ n in atTop, u (b n - γ) = c) :
     ∃ c, ∀ᶠ n in atTop, u ((s.map fun γ => X - C γ).prod.eval (b n)) = c := by
   induction s using Multiset.induction_on with
@@ -338,11 +338,11 @@ theorem exists_root_isPseudoLimit (hu : Extends v u) (ha : IsPseudoCauchy v a) {
     have hγq : aeval γ q = 0 := by
       rw [aeval_def, ← eval_map, ← hQ]
       exact (mem_roots hQm.ne_zero).1 hγ
-    rcases eventually_const_or_eq u (b := fun n => algebraMap K L (a n)) (N := 0)
-      (fun m n _ hmn => by rw [← map_sub, hu, ha.valuation_sub_eq_gap hmn])
+    rcases eventually_const_or_forall_eq u (b := fun n => algebraMap K L (a n))
+      (fun m n hmn => by rw [← map_sub, hu, ha.valuation_sub_eq_gap hmn])
       ha.gap_strictAnti γ with ⟨M, c, hM⟩ | hlim
     · exact ⟨c, eventually_atTop.2 ⟨M, fun n hn => by rw [u.map_sub_swap]; exact (hM n hn).1⟩⟩
-    · exact absurd ((ha.isPseudoLimit_map_iff hu).2 fun n => hlim n (Nat.zero_le n)) (hcon γ hγq)
+    · exact absurd ((ha.isPseudoLimit_map_iff hu).2 hlim) (hcon γ hγq)
   obtain ⟨c, hc⟩ := exists_eventually_eval_prod_eq Q.roots hfac
   refine ⟨c, hc.mono fun n hn => ?_⟩
   rw [← hu, ← eval₂_at_apply, ← eval_map, ← hQ, ← hn, ← hprod]
@@ -353,7 +353,7 @@ section Main
 
 universe w
 
-variable {K : Type w} [Field K] {v : Valuation K Γ₀} {a : ℕ → K}
+variable {K : Type w} [Field K] {v : Valuation K Γ₀} {a : ι → K}
 
 /-- **Theorem 3 of [Kap42]**, and the handbook, Volume 9, Theorem 4.2.6. Let `a` be a pseudo Cauchy sequence of algebraic type with no pseudo limit in `K`. Then `K` has a proper immediate algebraic extension `(L, w)` in which `a` has a pseudo limit. The extension is `K[X] / (q)` for the minimal polynomial `q` of `a`. -/
 theorem exists_immediate_algebraic (ha : IsPseudoCauchy v a) (hal : IsAlgebraicType v a)

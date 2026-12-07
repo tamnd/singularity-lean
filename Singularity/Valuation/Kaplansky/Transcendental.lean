@@ -80,8 +80,8 @@ theorem valuation_div_sub_div_lt {P Q p q : L} (hP : u (P - p) < u P) (hQ : u (Q
 
 end Div
 
-variable {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀}
-  {a : ℕ → K}
+variable {ι K Γ₀ : Type*} [LinearOrder ι] [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] [Field K]
+  [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀} {a : ι → K}
 
 /-- **The valuation of `K[X]` given by a pseudo Cauchy sequence of transcendental type.** The value of `f` is the eventual value of `v (f (a n))`. -/
 noncomputable def polyValuation (ht : IsTranscendentalType v a) : Valuation K[X] Γ₀ where
