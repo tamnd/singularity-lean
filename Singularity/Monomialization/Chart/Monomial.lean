@@ -20,7 +20,7 @@ The local ring of an affine model `B` at its centre is `R_B = {g / h : g, h ∈ 
 
 ## Choices
 
-The lemmas about `R_B` ask only `|b| ≤ 1` on `B`, which every affine model satisfies (`IsAffineModelIn`). Parts (a) and (c) to (e) of Lemma 13.1.8 need that `R_C` is a regular local ring, and are not proved here.
+The lemmas about `R_B` ask only `|b| ≤ 1` on `B`, which every affine model satisfies (`IsAffineModelIn`). Part (a) of Lemma 13.1.8 is `IsRegularLocalChart.isRegularLocalRing` of `Chart/Regular.lean`. Parts (c) to (e) need that a regular local ring is factorial, and are not proved here.
 -/
 
 open NNReal
