@@ -44341,7 +44341,202 @@ status:
       kind: theorem
       target: G5.2
       status: proved
-      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6: for a (3,1) flag, if ord_x div(D) along the head curve is K, then (K, c) with c_v = [x^K] psi_v(x, 0) is not a tie pattern. Theorem 2.4 (the blowups) and Lemma 2.5 (independence of the parameters) are not formalized. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6: for a (3,1) flag, if ord_x div(D) along the head curve is K, then (K, c) with c_v = [x^K] psi_v(x, 0) is not a tie pattern. Theorem 2.4 (the blowups) is not formalized. Lemma 2.5 is in DivergenceClass (G5.2-12). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.vectorField
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Section 5: the field with components F in commuting derivations P, the sum of F k times P k.'
+    - name: Singularity.General.G5DegreeP.divergence
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Section 5: the divergence of the field with components F, the sum of P k (F k).'
+    - name: Singularity.General.G5DegreeP.jacobian
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Section 5: the Jacobian matrix (P j (z i)) of a family of parameters z.'
+    - name: Singularity.General.G5DegreeP.newPartial
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Section 5: the partial derivatives in the new parameters z, the sum of (J^-1) j i times P j.'
+    - name: Singularity.General.G5DegreeP.divergenceIn
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Section 5: the divergence of a field in the parameters z.'
+    - name: Singularity.General.G5DegreeP.newPartial_apply_self
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). The new partial derivatives are dual to the new parameters: d''_i z_l = delta_il when the Jacobian determinant is a unit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.vectorField_newPartial
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). The field written in the new parameters is the same derivation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.derivation_det
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Jacobi''s formula: D(det M) = tr(adj M D M) for a derivation D of a commutative ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.det_mul_divergenceIn
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Lemma 5.1 (b): U div_z(D) = U div(D) + D(U), with U the Jacobian determinant of the change of parameters z, a unit, and P commuting derivations. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.divergenceIn_eq
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Lemma 5.1 (b): div_z(D) = div(D) + D(U) / U. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.divergenceIn_smul
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Lemma 5.1 (c) in any parameters: div_z(uD) = u div_z(D) + D(u). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.divergenceIn_add
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Adding fields: div_z(D + E) = div_z(D) + div_z(E). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.RestrictsTo
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Section 5: the curve phi : A -> B is invariant and D restricts to g delta on it, phi (D f) = g delta (phi f) for all f.'
+    - name: Singularity.General.G5DegreeP.restrict_divergenceIn_sub
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Proposition 5.2 (a): phi(U) (div_z(D)|_C - div(D)|_C) = g delta(phi U). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.restrict_divergenceIn_sub_mem
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Proposition 5.2 (a): if C is invariant with D|_C = g d_x, a change of parameters changes div(D)|_C only modulo (g). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.mk_restrict_divergenceIn_eq
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Proposition 5.2 (a): the class of div_z(D)|_C in O_C / (g) is the same for all parameters z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.restrict_divergenceIn_sub_mem_of_mem
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Proposition 5.2 (a): if g lies in an ideal I, then div(D)|_C modulo I does not depend on the parameters. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.restrict_divergenceIn_of_zero
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Proposition 5.2 (d): if g = 0 (C in Sing D), then div(D)|_C does not depend on the parameters. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.span_unit_mul_eq
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Proposition 5.2 (b): (v g) = (g) for a unit v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.mk_restrict_divergenceIn_smul
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Proposition 5.2 (b): multiplying D by a unit u multiplies the class of div(D)|_C modulo (g) by u|_C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.mk_restrict_divergenceIn_add
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Section 5: adding a field E with C in Sing E keeps g and adds div(E)|_C to the class modulo (g). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.axisHom
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). The restriction of k[[z]] to the z_i axis, as a ring map to k[[x]].'
+    - name: Singularity.General.G5DegreeP.pderiv_comm
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). The partial derivatives of k[[z]] commute. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.restrictsTo_axis
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). If D(z_l) vanishes on the z_i axis for l /= i, the axis is invariant and D restricts to g d_x with g = D(z_i)|_C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.X_pow_dvd_restrictAxis_divergenceIn_sub
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 51, Lemma 2.5 (sharp form of note 53, Section 5): for a (3,1) flag with psi_1(x, 0) in (x^K), div_z(D) along the head curve modulo x^(K+1) is the same in all parameters z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.coeff_restrictAxis_divergenceIn_threeOne_flagOrder
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 51, Corollary 2.6 in any parameters: the coefficient of x^K in div_z(D) along the head curve is (K+1) c_1 + c_2 + c_3 + c_w, and div_z(D)|_C lies in (x^K). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.not_isTiePatternThreeOne_of_order_divergenceIn_eq
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 51, Corollary 2.6 in any parameters: if ord_x div_z(D)|_C = K for some parameters z, then (K, c) is not a tie pattern. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.witnessChange
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Proposition 5.2 (c): the change of parameters z''_2 = (1 + z_1) z_2, z''_i = z_i otherwise.'
+    - name: Singularity.General.G5DegreeP.det_jacobian_witness
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). The Jacobian determinant of witnessChange is 1 + z_1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.one_add_X_mul_restrict_witness_sub
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Proposition 5.2 (c): if the z_1 axis is invariant with D|_C = g d_x, witnessChange changes div(D)|_C by g / (1 + x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.span_restrict_witness_sub
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Proposition 5.2 (c): the change by witnessChange generates the ideal (g). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.order_restrict_witness_sub
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Proposition 5.2 (c): the change by witnessChange has the order of g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.isLeast_span_restrict
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Proposition 5.2 (c), no smaller ideal: (g) is the least ideal of k[[x]] that contains the change of div(D)|_C for each change of parameters. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.constantCoeff_eq_zero_of_derivative_eq_self
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Proposition 5.2 (c): in characteristic p, a power series v with v'' = v has constant coefficient 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.restrict_divergenceIn_sub_ne
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Proposition 5.2 (c): in characteristic p with g /= 0, no change of parameters changes div(D)|_C by g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.fieldQ'
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Remark (1): the field at the point Q'' (p = 7) in the flag parameters.'
+    - name: Singularity.General.G5DegreeP.fieldQ'_isFlagThreeOne
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Remark (1): the parameters z_1, z_2, z_3, w are a (3,1) flag for the field at Q''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.fieldQ'_head
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Remark (1): at Q'', along the head curve g = -3 x^2 and div_z(D)|_C = 2 x modulo x^2 in all parameters z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.fieldQ'_wAxis
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-12, issue #1426). Note 53, Remark (1): at Q'', the w axis lies in Sing D and div_z(D) restricted to it is 0 in all parameters z. So the class depends on the curve and the test of note 51, Corollary 2.6 depends on the flag. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.General.G7GroundField.exists_sub_mem_pow
       kind: theorem
       target: G7.2.1
