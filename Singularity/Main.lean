@@ -89,6 +89,7 @@ import Singularity.Monomialization.OneVariable
 import Singularity.Monomialization.Thick
 import Singularity.Monomialization.Statements
 import Singularity.Flows.Radius
+import Singularity.Flows.Taylor
 import Singularity.Flows.Thick
 import Singularity.Flows.Questions
 import Singularity.Charts.Large
