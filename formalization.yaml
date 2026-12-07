@@ -959,6 +959,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(d): a flow stable at a chart is stable at each toric refinement of the chart.'
+    - name: Singularity.Charts.IsToricRefinement.ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): the new monomial coordinates of a toric refinement of a chart with nonzero monomial coordinates are nonzero.'
+    - name: Singularity.Charts.IsToricRefinement.isInCoordIdeal_z
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): each old monomial coordinate lies in the ideal (z2, y) of the ring of a toric refinement.'
+    - name: Singularity.Charts.IsToricRefinement.order_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): the orders of the new monomial coordinates of a toric refinement are linearly independent over the integers when those of the old ones are.'
+    - name: Singularity.Charts.IsToricRefinement.exists_residue_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): a toric refinement of a monomial chart has the residue field of the chart.'
+    - name: Singularity.Charts.IsToricRefinement.isMonomialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): a toric refinement of a monomial chart of L is a monomial chart of L, with maximal ideal (z2, y).'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open
@@ -54210,10 +54230,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.2(b) of the handbook: the new monomial coordinates lie in the model of the refined chart.'
-    - name: Singularity.Monomialization.ring_subset_refine
-      kind: theorem
-      status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.2(b) of the handbook, item 1: the chart ring lies in the ring of the refined chart.'
     - name: Singularity.Monomialization.absVal_le_one_refine
       kind: theorem
       status: proved
@@ -54226,6 +54242,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.2(b) of the handbook: every element of B[x''] is congruent to an element of B modulo the coordinate ideal of the refined chart.'
+    - name: Singularity.Monomialization.exists_residue_eq_refine
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 13.2.2(b) and Lemma 20.3.3(a): every element of the ring of the refined chart has the residue of an element of the chart ring.'
+    - name: Singularity.Monomialization.isMonomialChart_refine
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 13.2.2(b) and Lemma 20.3.3(a): the refined chart is a monomial chart when the new monomial coordinates are nonzero, lie in L, have absolute value less than 1 and independent orders, the old ones lie in the new coordinate ideal, and the new residue coordinates satisfy (C3).'
     - name: Singularity.Monomialization.zMonomial
       kind: definition
       status: proved
