@@ -361,6 +361,7 @@ import Singularity.Valuation.T7KummerChart
 import Singularity.Valuation.T7AbhyankarSubfield
 import Singularity.Valuation.T7HenselianDescent
 import Singularity.Valuation.T7Rulings
+import Singularity.Valuation.T7ValuationChoice
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof
