@@ -2065,8 +2065,8 @@ status:
       note: 'Milestone M2, issue #1432. Theorem 6.5.3(2): projective subdivisions compose. Proved as Singularity.projectiveOverTrans. This is a definition of a proposition.'
     - name: Singularity.RegularSubdivisionExists
       kind: statement
-      status: open
-      note: 'Milestone M2, issue #1432. Theorem 6.5.3(3): every fan has a regular projective subdivision by a sequence of star subdivisions, in every characteristic. Proved for fans of simplicial cones as Singularity.RegularSubdivisionExists.simplicial; the general case is not yet proved here. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.5.3(3): every fan has a regular projective subdivision by a sequence of star subdivisions, in every characteristic. Proved as Singularity.regularSubdivisionExists. This is a definition of a proposition.'
     - name: Singularity.PolyhedralSupportingFace
       kind: statement
       status: proved
@@ -2347,6 +2347,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Second half of Theorem 6.5.3(3) for all fans: along a star sequence of a fan F, each fan is a fan that subdivides F, is projective over F and keeps the regular cones of F.'
+    - name: Singularity.Toric.coneDim
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. The dimension of a cone, the dimension of its linear span.'
+    - name: Singularity.Toric.coneDim_le
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. The dimension of a cone in r-space is at most r.'
+    - name: Singularity.Toric.sum_mem_intrinsicInterior_cone
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. A positive combination of a finite set of integer vectors lies in the relative interior of their cone, since a surjective linear map of finite dimensional spaces is open.'
+    - name: Singularity.Toric.IsRegular.isSimplicial
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. A regular cone is simplicial.'
+    - name: Singularity.Toric.exists_primitive_mem_intrinsicInterior
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. A rational polyhedral cone that contains no line and is not simplicial has a primitive vector in its relative interior, the primitive part of the sum of its generators.'
+    - name: Singularity.Toric.notMem_span_of_isFace
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. A point of a cone outside a face is outside the span of the face.'
+    - name: Singularity.Toric.coneDim_lt_sup
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. Adding a vector outside the span of a cone raises its dimension.'
+    - name: Singularity.Toric.isSimplicial_sup_hull_of_notMem_span
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. Adding to a simplicial cone a vector outside its span gives a simplicial cone.'
+    - name: Singularity.Toric.nsKey
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. The key of a cone: 0 for a simplicial cone, and r + 1 minus its dimension otherwise.'
+    - name: Singularity.Toric.fanKey
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. The multiset of the keys of the cones of a finite set of cones.'
+    - name: Singularity.Toric.nsKey_sup_lt
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. A new cone of the star subdivision at a cone tau that is not simplicial, of least dimension among such cones, has smaller key than tau.'
+    - name: Singularity.Toric.fanKey_lt
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. A star subdivision at a vector of a cone that is not simplicial, of least dimension among such cones, lowers the multiset of keys in the Dershowitz-Manna order.'
+    - name: Singularity.IsStarSequence.exists_isRegularFan_of_isFan
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Existence part of Theorem 6.5.3(3): every fan has a star sequence at primitive vectors in the relative interiors of cones that are not regular, ending in a regular fan.'
+    - name: Singularity.regularSubdivisionExists
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.5.3(3): every fan has a star sequence ending in a regular fan, and along every star sequence each fan subdivides F, is projective over F and keeps the regular cones of F.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved

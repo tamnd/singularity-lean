@@ -7,6 +7,7 @@ import Singularity.Frames.Toric.PerronZariski
 import Singularity.Frames.Toric.Projective
 import Singularity.Frames.Toric.ProjectiveFan
 import Singularity.Frames.Toric.ProjectiveTrans
+import Singularity.Frames.Toric.RegularFan
 import Singularity.Frames.Toric.RegularSubdivision
 import Singularity.Frames.Toric.StarFan
 import Singularity.Frames.Toric.StarSequence
@@ -34,4 +35,5 @@ This folder proves the combinatorial theorems of toric resolution, Sections 6.4 
 * `starSubdivisionIsFan`: Theorem 6.4.5(1).
 * `starSubdivisionProjective`: Theorem 6.5.3(1).
 * `IsStarSequence.fan`: the second half of Theorem 6.5.3(3).
+* `regularSubdivisionExists`: Theorem 6.5.3(3).
 -/
