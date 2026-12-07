@@ -3,11 +3,13 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.AllFields.FU
+import Singularity.AllFields.Hull
+import Singularity.Monomialization.PBasis.Degree
 
 /-!
 # The closure of a `p`-independent set
 
-Definition 23.2.3, Proposition 23.2.4 and Corollary 23.2.5 of Volume 10 of the handbook. For a finite `p`-independent subset `B₀` of a field `K` of characteristic `p`, the closure is `K_{B₀} = ⋂_{e ≥ 1} K^{p^e}(B₀)`. Proposition 23.2.4 shows that it is the largest F-finite subfield with `p`-basis `B₀` over which `K` is separable, and Corollary 23.2.5 turns membership in class (FU) into a computation with these closures.
+Definition 23.2.3, Proposition 23.2.4, Corollary 23.2.5 and Proposition 23.2.6 of Volume 10 of the handbook. For a finite `p`-independent subset `B₀` of a field `K` of characteristic `p`, the closure is `K_{B₀} = ⋂_{e ≥ 1} K^{p^e}(B₀)`. Proposition 23.2.4 shows that it is the largest F-finite subfield with `p`-basis `B₀` over which `K` is separable, and Corollary 23.2.5 turns membership in class (FU) into a computation with these closures.
 
 ## Main definitions
 
@@ -20,6 +22,9 @@ Definition 23.2.3, Proposition 23.2.4 and Corollary 23.2.5 of Volume 10 of the h
 * `le_pClosure`: Proposition 23.2.4(3), every subfield with `p`-basis `B₀` lies in `K_{B₀}`.
 * `pClosure_spec`: Proposition 23.2.4, `K_{B₀}` is the largest separably placed subfield with `p`-basis `B₀`.
 * `exists_fFinite_iff_exists_pClosure`, `isFU_iff_exists_pClosure`: Corollary 23.2.5.
+* `pDegree_sepHull_le`, `isFFiniteField_sepHull`: Proposition 23.2.6(b), `pdeg C_K(S) ≤ pdeg E` for every separably placed `E ⊇ S`.
+* `isFU_iff_sepHull_fFinite`: Proposition 23.2.6(d), `K` is in class (FU) if and only if `C_K(S)` is F-finite for every finite `S`.
+* `sepHull_le_pClosure`, `sepHull_le_le_pClosure`: Proposition 23.2.6(e), `C_K(S) ⊆ E ⊆ K_{B₀}`.
 
 ## The choices
 
@@ -28,6 +33,12 @@ The definition makes sense for every finite set `B₀`, and the book uses it onl
 ## The proof
 
 The book writes `y ∈ K_{B₀}` as `∑ c_α^p b^α` with `c_α ∈ K` and shows `c_α ∈ K^{p^e}(B₀)` by splitting the exponents of an expansion over `K^{p^{e+1}}`. The proof here uses the same uniqueness of expansions with a shortcut: `K^{p^{e+1}}(B₀)` lies in `E^p(B₀)` for `E = K^{p^e}(B₀)`, and every element of `E^p(B₀)` is `∑ d_α^p b^α` with `d_α ∈ E` (`exists_expansion`), so `c_α = d_α ∈ E`. Part (3) does not use the separability of `K / K₀`, which the book uses only to know that `B₀` is `p`-independent in `K`.
+
+For Proposition 23.2.6(b) the book extends a `p`-basis of `C_K(S)` to one of `E` by Theorem 3.2.7. The proof here only needs that a `p`-independent set of `C_K(S)` stays `p`-independent in `K` (`IsPIndependent.image_of_preservesPIndep`), hence in `E` (`IsPIndependent.of_image`), so it has at most `pdeg E` elements.
+
+## What is not here
+
+The first claim of Proposition 23.2.6(a) is `sepHull_le`. Its second claim, that `E / C_K(S)` is separable, is not in Lean. Part (c) is the case `E = ⊤` of (b), up to the equality `pdeg ⊤ = pdeg K`, which is not in Lean.
 -/
 
 open Singularity.Algebra
@@ -234,5 +245,66 @@ theorem exists_fFinite_iff_exists_pClosure (S : Set K) :
 theorem isFU_iff_exists_pClosure : IsFU p K ↔
     ∀ S : Finset K, ∃ B₀ : Finset K, IsPIndependent (⊥ : Subfield K) p B₀ ∧ (S : Set K) ⊆ pClosure p B₀ :=
   forall_congr' fun S => exists_fFinite_iff_exists_pClosure (S : Set K)
+
+/-- A subfield `H ⊆ E` of `K` with `K / H` separable has `pdeg H ≤ pdeg E`: a `p`-independent set of `H` stays `p`-independent in `K`, so in `E`. -/
+private theorem pDegree_le_of_le {H E : Subfield K} (hHE : H ≤ E) (hH : IsSeparablyPlaced p H) :
+    pDegree H p ≤ pDegree E p := by
+  classical
+  by_cases hE : IsFFiniteField E p
+  swap
+  · rw [← pDegree_lt_top_iff, not_lt_top_iff] at hE
+    exact hE ▸ le_top
+  obtain ⟨BE, hBE⟩ := isFFiniteField_iff_hasPBasis.1 hE
+  have key (T : Finset H) (hT : IsPIndependent (⊥ : Subfield H) p T) : T.card ≤ BE.card := by
+    have hTE : IsPIndependent (⊥ : Subfield E) p (T.image (Subfield.inclusion hHE)) := by
+      refine IsPIndependent.of_image (k := E) (K := K) ?_
+      rw [Finset.image_image]
+      exact IsPIndependent.image_of_preservesPIndep hH hT
+    have h := IsPIndependent.pow_card_le hE hTE
+    rw [Finset.card_image_of_injective _ (Subfield.inclusion hHE).injective,
+      finrank_frobenius_range_eq hBE] at h
+    exact (Nat.pow_le_pow_iff_right hp.out.one_lt).1 h
+  by_cases hH' : IsFFiniteField H p
+  · obtain ⟨BH, hBH⟩ := isFFiniteField_iff_hasPBasis.1 hH'
+    rw [IsPBasis.pDegree_eq hBH, IsPBasis.pDegree_eq hBE]
+    exact_mod_cast key BH hBH.1
+  · obtain ⟨T, hT, hcard⟩ := exists_isPIndependent_card hH' (BE.card + 1)
+    exact absurd (key T hT) (by omega)
+
+/-- **The hull and the closure** (Proposition 23.2.6(b)). If `E ⊇ S` is a subfield with `K / E` separable, then `pdeg C_K(S) ≤ pdeg E`. -/
+theorem pDegree_sepHull_le {S : Set K} {E : Subfield K} (hS : S ⊆ E) (hE : IsSeparablyPlaced p E) :
+    pDegree (sepHull p S) p ≤ pDegree E p :=
+  pDegree_le_of_le (sepHull_le hS hE) ((sepHull_spec S).1.2)
+
+/-- **The hull and the closure** (Proposition 23.2.6(b)). If some subfield `E ⊇ S` with `K / E` separable is F-finite, then `C_K(S)` is F-finite. -/
+theorem isFFiniteField_sepHull {S : Set K} {E : Subfield K} (hS : S ⊆ E)
+    (hE : IsSeparablyPlaced p E) (hF : IsFFiniteField E p) : IsFFiniteField (sepHull p S) p := by
+  rw [← pDegree_lt_top_iff] at hF ⊢
+  exact (pDegree_sepHull_le hS hE).trans_lt hF
+
+/-- **The hull and the closure** (Proposition 23.2.6(d)). The field `K` is in class (FU) if and only if the hull `C_K(S)` is F-finite for every finite `S ⊆ K`. -/
+theorem isFU_iff_sepHull_fFinite : IsFU p K ↔ ∀ S : Finset K, IsFFiniteField (sepHull p (S : Set K)) p :=
+  ⟨fun hK S => by
+    obtain ⟨K₀, hS, hF, hsep⟩ := hK S
+    exact isFFiniteField_sepHull hS hsep hF,
+  fun h S => ⟨_, subset_sepHull _, h S, (sepHull_spec _).1.2⟩⟩
+
+/-- **The hull and the closure** (Proposition 23.2.6(e)). If `C_K(S)` has a finite `p`-basis `B`, with image `B₀` in `K`, then `B₀` is `p`-independent in `K` and `C_K(S) ⊆ K_{B₀}`. -/
+theorem sepHull_le_pClosure {S : Set K} {B : Finset (sepHull p S)}
+    (hB : IsPBasis (⊥ : Subfield (sepHull p S)) p B) :
+    IsPIndependent (⊥ : Subfield K) p (B.map (Function.Embedding.subtype _)) ∧
+      sepHull p S ≤ pClosure p (B.map (Function.Embedding.subtype _)) := by
+  classical
+  refine ⟨?_, le_pClosure hB⟩
+  have himage : B.map (Function.Embedding.subtype _) = B.image (algebraMap (sepHull p S) K) := by
+    rw [Finset.map_eq_image]
+    rfl
+  exact himage ▸ IsPIndependent.image_of_preservesPIndep (sepHull_spec S).1.2 hB.1
+
+/-- **The hull and the closure** (Proposition 23.2.6(e)). A subfield `E ⊇ S` with `K / E` separable and with a finite `p`-basis `B`, with image `B₀` in `K`, satisfies `C_K(S) ⊆ E ⊆ K_{B₀}`. -/
+theorem sepHull_le_le_pClosure {S : Set K} {E : Subfield K} (hS : S ⊆ E)
+    (hE : IsSeparablyPlaced p E) {B : Finset E} (hB : IsPBasis (⊥ : Subfield E) p B) :
+    sepHull p S ≤ E ∧ E ≤ pClosure p (B.map (Function.Embedding.subtype _)) :=
+  ⟨sepHull_le hS hE, le_pClosure hB⟩
 
 end Singularity

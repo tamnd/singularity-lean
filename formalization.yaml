@@ -52594,6 +52594,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.7 of the handbook, the criterion of Mac Lane, conditions (i), (iii) and (iv), for a field k with a finite p-basis. Condition (ii) is not in Lean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPIndependent.of_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Proposition 23.2.6(b) of the handbook: a finite subset of k whose image in K is p-independent is p-independent in k.'
     - name: Singularity.exists_isPBasis_superset_image
       kind: theorem
       status: proved
@@ -52758,6 +52762,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Corollary 23.2.5 of the handbook: K is in class (FU) if and only if every finite subset of K lies in K_{B_0} for some finite p-independent set B_0.'
+    - name: Singularity.pDegree_sepHull_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.6(b) of the handbook (map node SG0V10230A): pdeg C_K(S) <= pdeg E for every subfield E containing S with K/E separable.'
+    - name: Singularity.isFFiniteField_sepHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.6(b) of the handbook (map node SG0V10230A): if some subfield E containing S with K/E separable is F-finite, then C_K(S) is F-finite.'
+    - name: Singularity.isFU_iff_sepHull_fFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.6(d) of the handbook (map node SG0V10230A): K is in class (FU) if and only if C_K(S) is F-finite for every finite subset S.'
+    - name: Singularity.sepHull_le_pClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.6(e) of the handbook (map node SG0V10230A): if C_K(S) has a finite p-basis with image B_0 in K, then B_0 is p-independent in K and C_K(S) lies in K_{B_0}.'
+    - name: Singularity.sepHull_le_le_pClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.6(e) of the handbook (map node SG0V10230A): a subfield E containing S with K/E separable and a finite p-basis with image B_0 satisfies C_K(S) <= E <= K_{B_0}.'
     - name: Singularity.IsOwnHull
       kind: definition
       status: proved
