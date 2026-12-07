@@ -53958,6 +53958,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Worked example 23.2.8(i) of the handbook with N = 0: the set {s} is p-independent in K = L((s)).'
+    - name: Singularity.InfLaurent.transcendental_s
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.9 of the handbook: the variable s of K = L((s)) is transcendental over F_p.'
+    - name: Singularity.trdeg_eq_of_pDegree_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.9 of the handbook, from Theorem 3.2.4(c): an F-finite subfield M of a field finitely generated over F_p has trdeg_{F_p} M = pdeg M.'
+    - name: Singularity.not_exists_finiteType_separablyPlaced
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.9 of the handbook, first claim (map node SG0V10230C): for y in F_p[[s]] transcendental over F_p(s), no subfield K_1 of K = L((s)) finitely generated over F_p with s, y in K_1 is separably placed in K.'
     - name: Singularity.InfLaurent.ofPowerSeries_mem_pClosure
       kind: theorem
       status: proved
