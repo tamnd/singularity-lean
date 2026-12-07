@@ -16,6 +16,14 @@ import Singularity.Statements.Fundamental
 import Singularity.Statements.Principalization
 import Singularity.Statements.PrincipalizationQP
 import Singularity.Statements.Patching
+import Singularity.Statements.Link
+import Singularity.Statements.Control
+import Singularity.Statements.Frame
+import Singularity.Statements.GlobalR
+import Singularity.Statements.OneBlowup
+import Singularity.Frames.GlobalR
+import Singularity.Frames.Lex
+import Singularity.Frames.OneBlowup
 import Singularity.Algebra.Regular
 import Singularity.Algebra.RegularSystem
 import Singularity.Algebra.RegularComponent

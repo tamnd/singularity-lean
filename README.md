@@ -27,6 +27,11 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Singularity/Statements/Fundamental.lean` | the global step in dimension 4 (Section 3.24 of Volume 9): models in the sense of Zariski, `PILU_4`, `Fund_4`, `Res_4^pr`, and Theorems 3.24.4 and 3.24.5 |
 | `Singularity/Statements/Principalization.lean` | weak principalization `Princ_4^w` and `Princ_4^vw`, embedded resolution of 3-folds with boundary `Emb_3^bd` and `Emb_3^bd,iso`, and Theorems 3.29.11 and 3.29.12 (Section 3.29 of Volume 9) |
 | `Singularity/Statements/Patching.lean` | patching systems (Definitions 10.1.1, 10.1.2, 10.1.4, 10.1.7 and 10.1.8 of Volume 10), the hypotheses P1 to P8 of Definition 10.1.9 (`PatchingSystem.Hypotheses`) and the abstract patching theorem `AbstractPatchingTheorem` (Theorem 10.2.1) |
+| `Singularity/Statements/Link.lean` | points of the space $X^\beth$ of Thuillier (`BethPoint`), the norm of an ideal sheaf at a point, and the normalized link `LinkPoint` with its topology |
+| `Singularity/Statements/Control.lean` | Chapter 9 of Volume 10: log charts (`LogChart`), log Taylor maps, the Taylor coefficient ideal, normalized blowups, and control `ControlsAt` of an ideal at a point of the link |
+| `Singularity/Statements/Frame.lean` | link frames (`LinkFrame`, Definitions 11.1.1 and 11.1.4 of Volume 10), their stable ideals, invariants `n` and `j`, and level fibres |
+| `Singularity/Statements/GlobalR.lean` | global property (R) of a link frame (`LinkFrame.HasGlobalR`, Definition 11.1.9 of Volume 10) |
+| `Singularity/Statements/OneBlowup.lean` | Theorem 12.3.1 of Volume 10: global property (R) for trivial frames gives one blowup that resolves `X` and makes an ideal monomial (`StrongResolutionOfGlobalRFFiniteInDim`) |
 | `Singularity/Fidelity/Positive.lean` | check F2: the identity of a regular scheme is a resolution |
 | `Singularity/Fidelity/Negative.lean` | check F3: the codiagonal $X \sqcup X \to X$ is not a resolution |
 | `Singularity/Fidelity/Core.lean` | the core problem P1 is a special case of the main statement |
@@ -34,6 +39,9 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Singularity/Fidelity/Embedded.lean` | the identity is an embedded resolution of the empty subscheme, and the zero ideal sheaf is not a divisor with simple normal crossings |
 | `Singularity/Fidelity/Fundamental.lean` | a model dominates itself, `LU_n` implies `PILU_n`, Theorem 3.24.4 implies one direction of Theorem 3.24.5, and the identity of a regular scheme is a regular modification |
 | `Singularity/Fidelity/Principalization.lean` | the identity principalizes the unit ideal, the zero ideal has no principalization, `Princ_4^w` implies `Princ_4^vw`, and `Emb_3^bd,iso` implies `Emb_3^bd` |
+| `Singularity/Frames/GlobalR.lean` | the absolute form of global property (R): one stable ideal controls a stable ideal on the whole link (`HasGlobalR.exists_controls_univ`) |
+| `Singularity/Frames/Lex.lean` | Lemma 11.2.1 of Volume 10: induction on an invariant in $\mathbb{N}^3$ with the lexicographic order (`lex_induction`) |
+| `Singularity/Frames/OneBlowup.lean` | Theorem 12.3.1 of Volume 10 gives a strong resolution when the singular locus is the support of an ideal sheaf |
 | `Singularity/Algebra/Regular.lean` | regular local rings: the quotient by a parameter, a regular local ring is a domain, and in dimension 1 regular is the same as integrally closed |
 | `Singularity/Algebra/RegularSystem.lean` | Volume 1, Corollary 1.2.7 of the handbook. If $x_1, \dots, x_d$ generate the maximal ideal of a regular local ring of dimension $d$, then $R/(x_1, \dots, x_i)$ is regular of dimension $d - i$ for each $i \le d$ (`isRegularLocalRing_quotient_span_range`) |
 | `Singularity/Algebra/RegularComponent.lean` | Volume 1, Corollary 1.3.4 of the handbook, in affine form. If $A_\mathfrak{q}$ is a regular local ring, then exactly one minimal prime of $A$ is contained in $\mathfrak{q}$ (`existsUnique_minimalPrimes_le_of_isRegularLocalRing`) |
