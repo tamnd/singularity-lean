@@ -185,6 +185,7 @@ import Singularity.Scheme.OneBlowup
 import Singularity.Scheme.NormalizedBlowupIso
 import Singularity.Scheme.GenericPoints
 import Singularity.Scheme.NormalizedBlowupGeneric
+import Singularity.Scheme.NormalIsoCriterion
 import Singularity.Scheme.NormalizedBlowupUniversal
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
