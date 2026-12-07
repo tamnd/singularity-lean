@@ -4,9 +4,10 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Chart.LocalMonomialization
 import Singularity.Monomialization.Chart.Monomial
+import Singularity.Monomialization.Chart.Toric
 
 /-!
 # Charts and local monomialization
 
-Section 13.1 of Volume 10 of the handbook: the condition `LM_d(Ω)` of Definition 13.1.7 (`Chart/LocalMonomialization.lean`), and the units of a chart, Lemma 13.1.8(b), with products and powers of monomials (`Chart/Monomial.lean`). Charts, monomials and local monomialization of one field are `Singularity.Charts.Chart`, `Singularity.Charts.IsMonomialChart` and `Singularity.Charts.HasLM` of `Singularity/Statements/StableChart.lean`.
+Section 13.1 of Volume 10 of the handbook: the condition `LM_d(Ω)` of Definition 13.1.7 (`Chart/LocalMonomialization.lean`), and the units of a chart, Lemma 13.1.8(b), with products and powers of monomials (`Chart/Monomial.lean`), and the bookkeeping for toric charts, Lemma 13.2.1 (`Chart/Toric.lean`). Charts, monomials and local monomialization of one field are `Singularity.Charts.Chart`, `Singularity.Charts.IsMonomialChart` and `Singularity.Charts.HasLM` of `Singularity/Statements/StableChart.lean`.
 -/
