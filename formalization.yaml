@@ -2103,10 +2103,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 8.4.8, part 1: under HasChartsAt every stable J is controlled at w by a stable I.'
-    - name: Singularity.TubesOfClosedPointsOpen
-      kind: statement
-      status: known
-      note: 'Milestone M2, issue #1432. Proposition 7.3.8(1) for normalized blowups along stable ideals: the tube of a closed point is open in the link. The book proves it; Lean lacks the reduction map. This is a definition of a proposition.'
+    - name: Singularity.LinkFrame.isOpen_tube
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.8(1) for normalized blowups along stable ideals: the tube of a closed point is open in the link. The normalized blowup is proper and an isomorphism off the support of the ideal (IsNormalizedBlowup.isIso_restrict_supportCompl), so this is LinkPoint.isOpen_setOf_liesOver_centre_eq. This replaces the named hypothesis TubesOfClosedPointsOpen.'
     - name: Singularity.LinkFrame.levelFibre_eq_singleton
       kind: theorem
       status: proved
@@ -2114,7 +2114,7 @@ status:
     - name: Singularity.LinkFrame.chartNearFibreAt_of_hasClosedChartsAt
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 8.4.8, part 2: clause (R1) holds at w for the trivial frame under HasClosedChartsAt, from TubesOfClosedPointsOpen and Lemma 8.4.5 (LinkFrame.levelFibre_eq_singleton).'
+      note: 'Milestone M2, issue #1432. Proposition 8.4.8, part 2: clause (R1) holds at w for the trivial frame under HasClosedChartsAt, from Proposition 7.3.8(1) (LinkFrame.isOpen_tube) and Lemma 8.4.5 (LinkFrame.levelFibre_eq_singleton).'
     - name: Singularity.Toric.cone
       kind: definition
       status: proved
