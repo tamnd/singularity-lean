@@ -50762,3 +50762,83 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 10.2.1 of the handbook, the abstract patching theorem, for every patching system that satisfies P1 to P8. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.exists_visible_univ
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Corollary 10.2.2 of the handbook: for every log function on the base some model sees it at every point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.Examples.PatchingData
+      kind: structure
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 10.5 of the handbook: the data and axioms of a patching system without the compactness of the spaces.'
+    - name: Singularity.Patching.Examples.PatchingData.Hypotheses
+      kind: structure
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 10.5 of the handbook: the hypotheses P1 to P8 of Definition 10.1.9 for patching data, word for word.'
+    - name: Singularity.Patching.Examples.PatchingData.toSystem
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 10.5 of the handbook: patching data with compact spaces form a patching system.'
+    - name: Singularity.Patching.Examples.PatchingData.hypotheses_toSystem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 10.5 of the handbook: the hypotheses of patching data with compact spaces carry over to the patching system. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.Examples.PatchingData.exists_visible_univ_of_compactSpace
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Corollary 10.2.2 of the handbook for patching data with compact spaces. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.Examples.simpleData
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 10.5 of the handbook: patching data over a base space in which every model sees every function on its valid locus.'
+    - name: Singularity.Patching.Examples.thresholdData
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 10.5.1 and 10.5.2 of the handbook: the threshold data over a set of reals.'
+    - name: Singularity.Patching.Examples.thresholdData_hypotheses_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 10.5.1 and 10.5.2 of the handbook: over nonnegative reals the threshold data satisfy P1 to P7, with D = 2 in P3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.Examples.thresholdData_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 10.5.1 of the handbook: over positive reals the threshold data satisfy P1 to P8, with D = 2 in P3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.Examples.thresholdData_vis_ne_univ
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 10.5.1 and 10.5.2 of the handbook: if the set has elements below every positive number, no model of the threshold data is valid everywhere. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.Examples.nonCompact
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 10.5.1 of the handbook: compactness is needed. There are patching data without compact spaces that satisfy P1 to P8 and for which the conclusion of the abstract patching theorem fails. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.Examples.ChartsNearFibres
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 10.5.2 of the handbook: P8 of Definition 10.1.9 for a patching system.'
+    - name: Singularity.Patching.Examples.chartsSystem
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 10.5.2 of the handbook: the threshold data over the closed unit interval as a patching system.'
+    - name: Singularity.Patching.Examples.not_chartsNearFibres
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 10.5.2 of the handbook: P8 fails at the point 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.Examples.chartsNearFibres_needed
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 10.5.2 of the handbook: P8 is needed. A patching system satisfies P1 to P7, P8 fails, and the conclusion of the abstract patching theorem fails. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.Examples.Gluing
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 10.5.3 of the handbook: P1 of Definition 10.1.9 for a patching system.'
+    - name: Singularity.Patching.Examples.gluingSystem
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 10.5.3 of the handbook: the patching system over two points with two models.'
+    - name: Singularity.Patching.Examples.not_gluing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 10.5.3 of the handbook: P1 fails. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.Examples.gluing_needed
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 10.5.3 of the handbook: P1 is needed. A patching system satisfies P2 to P8, with D = 1 in P3, P1 fails, and the conclusion of the abstract patching theorem fails. The axioms are propext, Classical.choice and Quot.sound.'

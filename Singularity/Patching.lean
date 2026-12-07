@@ -16,6 +16,7 @@ import Singularity.Patching.PointFilling
 import Singularity.Patching.SphereFilling
 import Singularity.Patching.Global
 import Singularity.Patching.Main
+import Singularity.Patching.Examples
 
 /-!
 # The abstract patching theorem
@@ -34,4 +35,8 @@ This folder formalizes Chapter 10 of Volume 10 of the handbook, the abstract pat
 * `PatchingSystem.pointFilling`, `Patching.pointFillingHolds`: Proposition 10.4.4.
 * `PatchingSystem.globalModels_of_hypersurfaceJoin`: Proposition 10.4.5.
 * `Patching.abstractPatchingTheorem`: Theorem 10.2.1, the abstract patching theorem.
+* `Patching.exists_visible_univ`: Corollary 10.2.2.
+* `Examples.nonCompact`: Example 10.5.1, compactness is needed.
+* `Examples.chartsNearFibres_needed`: Example 10.5.2, P8 is needed.
+* `Examples.gluing_needed`: Example 10.5.3, P1 is needed.
 -/
