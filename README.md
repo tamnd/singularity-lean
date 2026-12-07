@@ -46,7 +46,8 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Archive/Singularity/Fidelity/Embedded.lean` | the identity is an embedded resolution of the empty subscheme, and the zero ideal sheaf is not a divisor with simple normal crossings |
 | `Archive/Singularity/Fidelity/Fundamental.lean` | a model dominates itself, `LU_n` implies `PILU_n`, Theorem 3.24.4 implies one direction of Theorem 3.24.5, and the identity of a regular scheme is a regular modification |
 | `Archive/Singularity/Fidelity/Principalization.lean` | the identity principalizes the unit ideal, the zero ideal has no principalization, `Princ_4^w` implies `Princ_4^vw`, and `Emb_3^bd,iso` implies `Emb_3^bd` |
-| `Singularity/Frames/GlobalR.lean` | the absolute form of global property (R): one stable ideal controls a stable ideal on the whole link (`HasGlobalR.exists_controls_univ`) |
+| `Singularity/Frames/GlobalR.lean` | the absolute form of global property (R): one stable ideal controls a stable ideal on the whole link (`HasGlobalR.exists_controls_univ`), with no hypothesis on the unit ideal |
+| `Singularity/Frames/StableIdeals.lean` | Proposition 11.1.5 of Volume 10: `𝒪_X` and `π` are stable, and sums, products and powers of stable ideals are stable (`LinkFrame.isStable_top`, `LinkFrame.isStable_boundary`, `LinkFrame.IsStable.sup`, `LinkFrame.IsStable.mul`, `LinkFrame.IsStable.pow`) |
 | `Singularity/Frames/Lex.lean` | Lemma 11.2.1 of Volume 10: induction on an invariant in $\mathbb{N}^3$ with the lexicographic order (`lex_induction`) |
 | `Singularity/Frames/OneBlowup.lean` | Theorem 12.3.1 of Volume 10 gives a strong resolution when the singular locus is the support of an ideal sheaf |
 | `Singularity/Frames/LinkPatching.lean` | the field `linkPatching` of `PatchedKernelsInDim` from global property (R) for trivial frames and Theorem 12.3.1 of Volume 10, given that regular loci over fields are open (`linkPatchingInDim_of_globalR`) |

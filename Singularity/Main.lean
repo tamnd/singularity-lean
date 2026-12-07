@@ -39,6 +39,7 @@ import Singularity.Patching
 import Singularity.Control
 import Singularity.Frames.Lex
 import Singularity.Frames.GlobalR
+import Singularity.Frames.StableIdeals
 import Singularity.Frames.OneBlowup
 import Singularity.Frames.LinkPatching
 import Singularity.Frames.Reduction
