@@ -69,7 +69,7 @@ variable {σ R : Type*} [CommSemiring R]
 /-- An exponent vector as a point of `σ → ℝ`. This is an additive map. -/
 noncomputable def expToReal : (σ →₀ ℕ) →+ (σ → ℝ) where
   toFun d i := d i
-  map_zero' := by ext; simp
+  map_zero' := by ext; exact Nat.cast_zero
   map_add' a b := by ext; simp
 
 @[simp]

@@ -1,6 +1,6 @@
 name: check
 
-# Check the writing rules, the escape hatches of the main tree, the hashes of the statement files and the workflows. These checks are fast and do not need Lean.
+# Check the writing rules, the escape hatches of the main tree, the hashes of the statement files, the file formalization.yaml and the workflows. These checks are fast and do not need Lean.
 on:
   push:
     branches: [main]
@@ -32,6 +32,10 @@ jobs:
         run: python3 scripts/layout.py
       - name: statement hashes
         run: sha256sum --check --strict manifests/statements.sha256
+      - name: formalization.yaml
+        run: |
+          python3 -c 'import yaml' 2>/dev/null || sudo apt-get install -y -q python3-yaml
+          python3 scripts/formalization.py
 
   workflows:
     name: workflow lint

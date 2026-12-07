@@ -2519,7 +2519,6 @@ status:
       kind: definition
       status: proved
       note: 'For each polynomial P over K, the value of P(a) is constant for a in K close enough to theta. Volume 9, Definition 3.58.2 of the handbook.'
-    - name: Singularity.ImmediateOver.exists_valuation_sub_lt
     - name: Singularity.ImmediateOver.exists_valuation_sub_lt_of_forall_ne
       kind: theorem
       status: proved

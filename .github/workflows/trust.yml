@@ -2,9 +2,9 @@ name: trust
 
 # Replay each declaration of the two packages in the Lean kernel, in a fresh environment, with leanchecker of the toolchain. The replay covers the imports too: Mathlib, and for the base package the modules of resolutionorg/hironaka that it imports. leanchecker uses the kernel of Lean itself, so it finds an environment that a tactic or a metaprogram has changed, but it is not an independent kernel.
 #
-# The job lean4lean checks each declaration of the package Singularity again with lean4lean, a type checker for Lean written in Lean. It checks the declarations of each module and takes the imports of the module as correct, so it does not check Mathlib again. lean4lean follows the design of the C++ kernel, so it is a second implementation but not an independent design. This is check Q3 of spec 14.
+# The job lean4lean checks each declaration of the package Singularity again with lean4lean, a type checker for Lean written in Lean. It checks the declarations of each module and takes the imports of the module as correct, so it does not check Mathlib again. Each module gets its own lean4lean process, and the modules are split into 4 parts that run on 4 runners. lean4lean follows the design of the C++ kernel, so it is a second implementation but not an independent design. This is check Q3 of spec 14.
 #
-# The job nanoda exports the declarations of the package Singularity with leanexport, together with all the declarations that they use, Mathlib included. nanoda, a type checker for Lean written in Rust, then checks the export. nanoda is built from a pinned commit of ammkrn/nanoda_lib. This is also check Q3.
+# The job nanoda exports the declarations of the package Singularity with leanexport, together with all the declarations that they use, Mathlib included. nanoda, a type checker for Lean written in Rust, then checks the export. nanoda is built from a pinned commit of ammkrn/nanoda_lib. It runs with 1 thread, because with 4 threads it needs more memory than the runner has. This is also check Q3.
 #
 # The job nanoda-base does the same for the package SingularityBase. It exports the declarations of the modules of SingularityBase, together with all the declarations that they use: the theorems of resolutionorg/hironaka, the declarations of Singularity and Mathlib. nanoda then checks the export. This is check Q3 for the base package.
 #
@@ -90,10 +90,20 @@ jobs:
           echo "the replay took $(( $(date +%s) - start )) s"
 
   lean4lean:
-    name: lean4lean on the modules of Singularity
+    name: lean4lean on the modules of Singularity (part ${{ matrix.part }} of 4)
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 350
+    # lean4lean needs 20 to 60 seconds and 2 to 6 GB of memory for most modules, because it loads the imports of the module. A few modules with proofs by decide +kernel need more time. The package has more than 1200 modules. So the check runs in 4 parts. Each part builds the package and checks each fourth module of the sorted list.
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
     env:
+      L4L_PARTS: 4
+      # The number of lean4lean processes that run at the same time.
+      L4L_JOBS: 3
+      # Modules that lean4lean checks alone, after the other modules of the part, because they need much memory. lean4lean needs about 64 minutes and 15 GB of memory for GermW5Rises, because of the 4 proofs by decide +kernel of checkN₄.
+      L4L_ALONE: Singularity.Invariant.GermW5Rises
       # The last commit of lean4lean on the toolchain v4.35.0 of this package.
       LEAN4LEAN_REV: b3ad4b39d94526395d2f39682208c7bd6fb0c1f3
     steps:
@@ -115,21 +125,37 @@ jobs:
           git clone -q https://github.com/digama0/lean4lean "$RUNNER_TEMP/lean4lean"
           git -C "$RUNNER_TEMP/lean4lean" checkout -q "$LEAN4LEAN_REV"
           cd "$RUNNER_TEMP/lean4lean"
+          # lean4lean checks each module whose name starts with the argument. With the argument Singularity it checks all the modules of the package in one process, and that process needs more memory than the runner has. This change makes lean4lean check only the module with the exact name. The kernel checks do not change.
+          sed -i 's/if target.isPrefixOf m then/if target == m then/' Main.lean
+          grep -q 'if target == m then' Main.lean
           lake build lean4lean
       - name: check
         run: |
           start=$(date +%s)
-          mods=$( (echo Singularity; find Singularity -name '*.lean' | sed 's/\.lean$//; s#/#.#g') | sort)
-          for m in $mods; do
-            echo "== $m"
-            lake env "$RUNNER_TEMP/lean4lean/.lake/build/bin/lean4lean" "$m"
-          done
+          (echo Singularity; find Singularity -name '*.lean' | sed 's/\.lean$//; s#/#.#g') | sort | awk -v n="$L4L_PARTS" -v k="${{ matrix.part }}" 'NR % n == k' > "$RUNNER_TEMP/modules.txt"
+          echo "$L4L_ALONE" | tr ' ' '\n' | grep . > "$RUNNER_TEMP/alone.txt"
+          grep -vxF -f "$RUNNER_TEMP/alone.txt" "$RUNNER_TEMP/modules.txt" > "$RUNNER_TEMP/shared.txt" || true
+          grep -xF -f "$RUNNER_TEMP/alone.txt" "$RUNNER_TEMP/modules.txt" > "$RUNNER_TEMP/single.txt" || true
+          : > "$RUNNER_TEMP/failed.txt"
+          LEAN_PATH=$(lake env printenv LEAN_PATH)
+          export LEAN_PATH
+          # The single quotes are on purpose: the shell of each process expands RUNNER_TEMP.
+          # shellcheck disable=SC2016
+          xargs -P "$L4L_JOBS" -I{} sh -c '"$RUNNER_TEMP/lean4lean/.lake/build/bin/lean4lean" {} > "$RUNNER_TEMP/l4l-{}.log" 2>&1 || echo {} >> "$RUNNER_TEMP/failed.txt"' < "$RUNNER_TEMP/shared.txt"
+          # shellcheck disable=SC2016
+          xargs -P 1 -I{} sh -c '"$RUNNER_TEMP/lean4lean/.lake/build/bin/lean4lean" {} > "$RUNNER_TEMP/l4l-{}.log" 2>&1 || echo {} >> "$RUNNER_TEMP/failed.txt"' < "$RUNNER_TEMP/single.txt"
+          echo "lean4lean checked $(grep -h '^checked' "$RUNNER_TEMP"/l4l-*.log | awk '{s += $2} END {print s}') declarations in $(wc -l < "$RUNNER_TEMP/modules.txt") modules"
           echo "the check took $(( $(date +%s) - start )) s"
+          if [ -s "$RUNNER_TEMP/failed.txt" ]; then
+            while read -r m; do echo "== $m"; cat "$RUNNER_TEMP/l4l-$m.log"; done < "$RUNNER_TEMP/failed.txt"
+            echo "lean4lean failed on $(wc -l < "$RUNNER_TEMP/failed.txt") modules"
+            exit 1
+          fi
 
   nanoda:
     name: nanoda on the export of Singularity
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 350
     env:
       # The head of the branch master of ammkrn/nanoda_lib on 2026-11-24, a merge of 2026-11-07. The toolchain v4.35.0 bundles the older commit 3a2407216ee84a75f9e1aead6803d0578be06ae7.
       NANODA_REV: 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
@@ -161,13 +187,14 @@ jobs:
           lake env leanexport Singularity -- "${decls[@]}" > "$RUNNER_TEMP/export.ndjson"
           echo "the export has $(wc -l < "$RUNNER_TEMP/export.ndjson") lines and $(du -h "$RUNNER_TEMP/export.ndjson" | cut -f1)"
           echo "the export took $(( $(date +%s) - start )) s"
+      # With 4 threads nanoda needs about 27 GB of memory for this export, and the runner has 16 GB. With 1 thread it needs about 8.5 GB. The check is the same with 1 thread, but it takes longer.
       - name: check
         run: |
           cat > "$RUNNER_TEMP/nanoda.json" <<EOF
           {
             "export_file_path": "$RUNNER_TEMP/export.ndjson",
             "use_stdin": false,
-            "num_threads": 4,
+            "num_threads": 1,
             "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
             "unpermitted_axiom_hard_error": true,
             "nat_extension": true,
@@ -258,7 +285,7 @@ jobs:
   comparator:
     name: lake comparator --paranoid against Singularity/Statements
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
