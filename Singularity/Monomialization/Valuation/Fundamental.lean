@@ -17,6 +17,7 @@ The inequality is Theorem 3.1.2 of Volume 3, `Singularity.ValuationSubring.sum_c
 ## Main results
 
 * `Singularity.Monomialization.ramificationIndex_pos`, `Singularity.Monomialization.inertiaDegree_pos`: for `L / K` finite, `e` and `f` are finite and positive.
+* `Singularity.Monomialization.ramificationIndex_mul_inertiaDegree_le_finrank`, `Singularity.Monomialization.one_le_defect`: for one extension, `e f ≤ [L : K]`, so the defect is at least `1`.
 * `Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_le_finrank_of_injective`: `∑ e_i f_i ≤ [L : K]` for a finite family of distinct extensions.
 * `Singularity.Monomialization.finite_setOf_isExtension` and `Singularity.Monomialization.ncard_setOf_isExtension_le`: `v` has at most `[L : K]` extensions to `L`.
 * `Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_le_finrank`: Theorem 4.4.3, `∑ e_i f_i ≤ [L : K]` over all the extensions of `v`.
@@ -113,6 +114,22 @@ theorem sum_ramificationIndex_mul_inertiaDegree_le_finrank_of_injective {σ : Ty
     (fun i l => (hext i).trans (hext l).symm) (fun i => valueGroupImage K (W i))
     (fun i => mem_valueGroupImage (W i)) (F := fun i => residueImage K (W i))
     (fun i => exists_algebraMap_residueImage_eq (W i))
+
+variable (K) in
+/-- **Theorem 4.4.3 for one extension.** For `L / K` finite and `w` a valuation of `L`, `e(w / v) f(w / v) ≤ [L : K]`, where `v` is the restriction of `w` to `K`. -/
+theorem ramificationIndex_mul_inertiaDegree_le_finrank (W : ValuationSubring L) :
+    ramificationIndex K W * inertiaDegree K W ≤ Module.finrank K L := by
+  simpa using sum_ramificationIndex_mul_inertiaDegree_le_finrank_of_injective
+    (W.comap (algebraMap K L)) (fun _ : Unit => W) (fun _ _ _ => Subsingleton.elim _ _)
+    fun _ => rfl
+
+variable (K) in
+/-- For `L / K` finite, the defect `d(w / v)` of Definition 4.4.2 is at least `1`. -/
+theorem one_le_defect (W : ValuationSubring L) : 1 ≤ defect K W := by
+  have he := ramificationIndex_pos K W
+  have hf := inertiaDegree_pos K W
+  rw [defect, one_le_div (by positivity)]
+  exact_mod_cast ramificationIndex_mul_inertiaDegree_le_finrank K W
 
 /-- A finite set of distinct extensions of `v` to `L` has at most `[L : K]` elements. -/
 theorem card_le_finrank_of_isExtension (V : ValuationSubring K) (t : Finset (ValuationSubring L))

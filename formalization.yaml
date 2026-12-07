@@ -53894,6 +53894,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, the fundamental inequality for a finite family of distinct extensions, from Theorem 3.1.2 of Volume 3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ramificationIndex_mul_inertiaDegree_le_finrank
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook for one extension: e f <= [L:K]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.one_le_defect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.2 of the handbook: for L/K finite the defect is at least 1, from Theorem 4.4.3. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.card_le_finrank_of_isExtension
       kind: theorem
       status: proved
@@ -53918,6 +53926,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, the case of equality for v discrete of rank one and L/K separable, given the named input FundamentalEquality. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_defect_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, a step: if [L:K], e and f are powers of p, so is the defect. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isPGroup_quotient_valueGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, Step 1, a step: for L/K purely inseparable the quotient of value groups is a p-group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isPurelyInseparable_residueImage
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, Step 1, a step: for L/K purely inseparable the residue field extension is purely inseparable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_defect_eq_pow_of_isPurelyInseparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, Step 1: for L/K finite and purely inseparable of characteristic exponent p, the defect is a power of p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.OstrowskiLemma
+      kind: statement
+      status: known
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.4 of the handbook, Ostrowski lemma (Corollary 4.5.5), as a named input: over a henselian field with residue characteristic exponent p the defect of a finite extension is a power of p. The book deduces it from ramification theory, Appendix A.4.12 [EP, Theorems 5.2.7, 5.2.9 and 5.3.3]. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.isDefectless_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.4 of the handbook, residue characteristic zero: a henselian field with residue field of characteristic 0 is defectless, given the named input OstrowskiLemma. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsExtension
       kind: definition
       status: proved
