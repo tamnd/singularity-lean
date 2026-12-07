@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Algebra.FrobeniusPushforward
 import Singularity.Algebra.PBasisRing
 import Singularity.Algebra.KunzRegular
 import Singularity.Algebra.MultiplicityRegular
@@ -17,7 +18,7 @@ This file is general algebra for Target T7 (tamnd/singularity-lean#685, item B3.
 
 ## Main results
 
-* `Singularity.Algebra.FrobeniusPushforward R p`: the ring `R` as an `R`-algebra through the Frobenius `r ↦ r ^ p`. This is the module `F_* R`. It is flat if `R` is a regular local ring (`flat_frobeniusPushforward`, the theorem of Kunz of `Singularity/Algebra/KunzRegular.lean`).
+* `Singularity.Algebra.flat_frobeniusPushforward`: the module `F_* R` (`Singularity.Algebra.FrobeniusPushforward R p` of `Singularity/Algebra/FrobeniusPushforward.lean`) is flat if `R` is a regular local ring (the theorem of Kunz of `Singularity/Algebra/KunzRegular.lean`).
 * `Singularity.Algebra.IsWeaklyRegular.map_pow_char`: the `p`-th powers of a weakly regular sequence of a regular local ring are a weakly regular sequence.
 * `Singularity.Algebra.isWeaklyRegular_ofFn_of_span_eq`: a regular system of parameters is a weakly regular sequence.
 * `Singularity.Algebra.mem_of_mul_mem_span_pow`: `z_1` is a nonzerodivisor modulo `(z_2^p, …, z_n^p)`.
@@ -44,32 +45,6 @@ universe u
 open IsLocalRing Ideal Finset RingTheory.Sequence
 
 namespace Singularity.Algebra
-
-/-! ### The Frobenius push-forward -/
-
-/-- The ring `R` as an `R`-algebra through the Frobenius `r ↦ r ^ p`. This is the module `F_* R`. -/
-def FrobeniusPushforward (R : Type u) (_p : ℕ) : Type u := R
-
-namespace FrobeniusPushforward
-
-variable (R : Type u) [CommRing R] (p : ℕ) [Fact p.Prime] [CharP R p]
-
-instance : CommRing (FrobeniusPushforward R p) := inferInstanceAs (CommRing R)
-
-/-- The identity map from `R` to `F_* R`. -/
-def of : R ≃+* FrobeniusPushforward R p := RingEquiv.refl R
-
-instance : Algebra R (FrobeniusPushforward R p) :=
-  ((of R p).toRingHom.comp (frobenius R p)).toAlgebra
-
-variable {R p}
-
-theorem smul_of (a b : R) : a • of R p b = of R p (a ^ p * b) := rfl
-
-theorem symm_smul (a : R) (x : FrobeniusPushforward R p) :
-    (of R p).symm (a • x) = a ^ p * (of R p).symm x := rfl
-
-end FrobeniusPushforward
 
 open FrobeniusPushforward
 

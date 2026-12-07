@@ -53386,6 +53386,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook: a local ring of a normal scheme of finite type over an F-finite field, with a log chart and lifts of an absolute p-basis of the residue field, has exactly one log Taylor map, given LogLifting. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.relativeFrobenius
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.1 of the handbook, before Theorem 9.1.4: the relative Frobenius from F_*A tensor_A R to R, a tensor g to a g^p, for a map A to R of rings of characteristic p.'
+    - name: Singularity.Algebra.existsUnique_of_bijective_relativeFrobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook: if the relative Frobenius of R over A is bijective, R is the pushout of A to R along the Frobenius of A, so a ring map from R is fixed by its restriction to A and its values on p-th powers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.formallySmooth_of_bijective_relativeFrobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook: if the relative Frobenius of R over A is bijective, R is formally smooth over A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.formallyUnramified_of_bijective_relativeFrobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook: if the relative Frobenius of R over A is bijective, R is formally unramified over A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.existsUnique_lift_of_bijective_relativeFrobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook in general form: if the relative Frobenius of R over A is bijective and S is an A-algebra, complete and separated for an ideal n, each A-algebra map from R to S/n lifts to exactly one A-algebra map from R to S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.CoordRing
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.1 of the handbook, before Theorem 9.1.4: the ring A = F_p[Q][Y_1, ..., Y_c, B_1, ..., B_s] of a log chart.'
+    - name: Singularity.LogChart.coordMap
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.1 of the handbook, before Theorem 9.1.4: the ring map from A to R sending e^a, Y_l and B_m to e^a, y_l and b_m.'
+    - name: Singularity.LogChart.IsLogPBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.1 of the handbook, before Theorem 9.1.4: the e^a, the y_l and the b_m form a log p-basis of R, that is, the relative Frobenius from F_*A tensor_A R to R is bijective.'
+    - name: Singularity.LogChart.hasLogLifting_of_isLogPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook: a local ring of characteristic p in which the e^a, the y_l and the b_m form a log p-basis has the lifting property HasLogLifting. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_eq_prod_zpow
       kind: theorem
       status: proved
