@@ -44,9 +44,7 @@ theorem strongResolution_of_hasGlobalR_top {X X' W : Scheme.{u}} {ν : X' ⟶ X}
     {π Q J 𝔟 : X'.IdealSheafData} (hπ : (π.support : Set X') = ν.base ⁻¹' B.support) {s : ℕ}
     (hs : 1 ≤ s) (hQ : ∀ x, stalkIdeal Q x = stalkIdeal π x ^ s)
     (h𝔟 : ∀ x, stalkIdeal 𝔟 x = stalkIdeal Q x * stalkIdeal J x)
-    (hdesc : ∀ 𝔟' : X'.IdealSheafData, (∀ x, stalkIdeal 𝔟' x ≤ stalkIdeal Q x) →
-      ∃ 𝔞 : X.IdealSheafData, (𝔞.support : Set X) = ν.base '' 𝔟'.support ∧
-        ∀ {Y : Scheme.{u}} (h : Y ⟶ X'), IsBlowup h 𝔟' → IsBlowup (h ≫ ν) 𝔞)
+    (hdesc : BlowupsDescend ν Q)
     (hJ : (J.support : Set X') ⊆ π.support) (hg : IsBlowup g J)
     (hgπ : IsInvertibleInverseImage g π) (hW : IsRegularScheme W) {E : W.IdealSheafData}
     (hE : (E.support : Set W) = g.base ⁻¹' π.support) (hsnc : IsSncDivisor E) :

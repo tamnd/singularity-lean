@@ -1287,10 +1287,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. A power of an ideal sheaf with invertible inverse image has invertible inverse image. Step 2 of Proposition 12.2.6.'
+    - name: Singularity.OneBlowup.support_map_of_isProper
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 12.2.4, the support claim: the support of the pushforward of an ideal sheaf along a proper morphism is the image of its support.'
+    - name: Singularity.OneBlowup.BlowupsDescend
+      kind: statement
+      status: known
+      note: 'Milestone M2, issue #1432. Lemma 12.2.4, the blowup part: a blowup along an ideal sheaf inside Q, followed by nu, is the blowup of X along the pushforward of the ideal. The book proves it with relative Proj of Rees algebras, which Mathlib lacks over a non-affine base. This is a definition of a proposition.'
     - name: Singularity.OneBlowup.strongResolution_of_resolution_X1
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 12.2.6, descent of a resolution of X1: the blowup along J that makes pi invertible is the blowup of X along an ideal with the support of B. The scheme-level forms of Lemma 12.2.2 (g is the blowup along J) and Lemma 12.2.4 (ideals inside pi^s descend to X) are named hypotheses. Lemma 12.2.2 needs relative Proj over a non-affine base, which Mathlib lacks. Lemma 12.2.4 needs maps into the normalization: a morphism T to X that makes the inverse image of an ideal inside the conductor invertible lifts to the normalization, which takes gluing ring maps over affine opens of X (Mathlib only has maps out of the normalization).'
+      note: 'Milestone M2, issue #1432. Proposition 12.2.6, descent of a resolution of X1: the blowup along J that makes pi invertible is the blowup of X along the pushforward of Q J, an ideal with the support of B. The scheme-level forms of Lemma 12.2.2 (g is the blowup along J) and of the blowup part of Lemma 12.2.4 (BlowupsDescend) are named hypotheses. Lemma 12.2.2 needs relative Proj over a non-affine base, which Mathlib lacks. Lemma 12.2.4 needs maps into the normalization: a morphism T to X that makes the inverse image of an ideal inside the conductor invertible lifts to the normalization, which takes gluing ring maps over affine opens of X (Mathlib only has maps out of the normalization).'
     - name: Singularity.OneBlowup.ne_zero_of_le_radical
       kind: theorem
       status: proved
