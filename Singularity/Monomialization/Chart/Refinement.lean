@@ -23,6 +23,8 @@ The proof follows the book. Every element of `B[x']` is congruent to an element 
 
 ## Main results
 
+* `isMonomialChart_refine`: the chart `C.refine z' w'` is a monomial chart under conditions on `z'` and `w'`, which `Charts.IsToricRefinement.isMonomialChart` also uses.
+* `exists_residue_eq_refine`: the residue field of `C.refine z' w'` is that of `C`.
 * `isMonomialChart_toricChart`: the chart `C'` of Proposition 13.2.2(b) is a monomial chart.
 * `hasMonomialDenominators_toricChart`: Proposition 13.2.2(b), item 2, `C'` has monomial denominators over `R_C`.
 * `isAdapted_toricChart`: Proposition 13.2.2(b), item 3, for one monomial.
@@ -216,10 +218,6 @@ theorem model_le_refine : C.model ≤ (C.refine z' w').model :=
 theorem z_mem_refine_model (j : Fin C.r) : z' j ∈ (C.refine z' w').model :=
   Algebra.subset_adjoin (Or.inr ⟨j, rfl⟩)
 
-/-- The ring `R_C` lies in the ring `R_{C'}` of `C' = C.refine z' w'`, the local ring of `R_C[z']` at its centre (Proposition 13.2.2(b), item 1). -/
-theorem ring_subset_refine : C.ring ⊆ (C.refine z' w').ring :=
-  localRing_mono model_le_refine
-
 /-- If `|b| ≤ 1` on the model `B` of `C` and `|z'_j| ≤ 1`, then `|b| ≤ 1` on `B[z']`. -/
 theorem absVal_le_one_refine (hA : ∀ a ∈ C.model, absVal a ≤ 1) (hz' : ∀ j, absVal (z' j) ≤ 1)
     {a : HahnSeries ℝ κ} (ha : a ∈ (C.refine z' w').model) : absVal a ≤ 1 := by
@@ -273,6 +271,70 @@ theorem exists_sub_isInCoordIdeal_refine {a : HahnSeries ℝ κ}
     rw [show x * y - x₀ * y₀ = y * (x - x₀) + x₀ * (y - y₀) by ring]
     exact (hx.mul_left (mem_localRing_of_mem hy')).add
       (hy.mul_left (mem_localRing_of_mem (model_le_refine hx₀)))
+
+/-- The residues of the elements of `R_{C'}`, for `C' = C.refine z' w'`, are residues of elements of `R_C`, so the residue fields agree, when `|b| ≤ 1` on the model of `C` and `|z'_j|, |y_j| < 1` (proof of Proposition 13.2.2(b) and of Lemma 20.3.3(a)). An element `a / s` of `R_{C'}` has `a ≡ a₀` and `s ≡ s₀` modulo `(z', y)` with `a₀, s₀` in the model of `C`, and then `residue (a / s) = residue (a₀ / s₀)`. -/
+theorem exists_residue_eq_refine (hA : ∀ a ∈ C.model, absVal a ≤ 1)
+    (hz' : ∀ j, absVal (z' j) < 1) (hy : ∀ j, absVal (C.y j) < 1) {f : HahnSeries ℝ κ}
+    (hf : f ∈ (C.refine z' w').ring) : ∃ f₀ ∈ C.ring, residue f = residue f₀ := by
+  obtain ⟨a, ha, s, hs, hs1, rfl⟩ := hf
+  have habs : ∀ a ∈ (C.refine z' w').model, absVal a ≤ 1 := fun a ha =>
+    absVal_le_one_refine hA (fun j => (hz' j).le) ha
+  obtain ⟨a₀, ha₀, had⟩ := exists_sub_isInCoordIdeal_refine ha
+  obtain ⟨s₀, hs₀, hsd⟩ := exists_sub_isInCoordIdeal_refine hs
+  have hadl : absVal (a - a₀) < 1 :=
+    IsInCoordIdeal.absVal_lt_one (C := C.refine z' w') habs hz' hy had
+  have hsdl : absVal (s - s₀) < 1 :=
+    IsInCoordIdeal.absVal_lt_one (C := C.refine z' w') habs hz' hy hsd
+  have hs₀1 : absVal s₀ = 1 := by
+    rw [show s₀ = s - (s - s₀) by ring, Valuation.map_sub_eq_of_lt_left _ (by rwa [hs1]), hs1]
+  refine ⟨a₀ / s₀, ⟨a₀, ha₀, s₀, hs₀, hs₀1, rfl⟩, ?_⟩
+  rw [residue_div (habs a ha) hs1, residue_div (hA a₀ ha₀) hs₀1,
+    residue_eq_of_absVal_sub_lt_one hadl, residue_eq_of_absVal_sub_lt_one hsdl]
+
+/-- The chart `C.refine z' w'` is a monomial chart of `L` when `C` is one, the `z'_j ∈ L` are nonzero with `|z'_j| < 1` and independent orders, each `z_i` lies in the ideal `(z', y)` of the new ring `R'`, and `w'` satisfies (C3) in `R'` (proof of Proposition 13.2.2(b) and of Lemma 20.3.3(a)). By `exists_sub_isInCoordIdeal_refine`, an element of `R'` of absolute value less than `1` lies in `(z, y) + (z') ⊆ (z', y)`, which is (C1). -/
+theorem isMonomialChart_refine {L : IntermediateField k (HahnSeries ℝ κ)} (hC : IsMonomialChart L C)
+    (hz'L : ∀ j, z' j ∈ L) (hz'1 : ∀ j, absVal (z' j) < 1) (hz'0 : ∀ j, z' j ≠ 0)
+    (hzI : ∀ i, IsInCoordIdeal (C.refine z' w') (C.z i))
+    (hord : LinearIndependent ℤ fun j => (z' j).order) (hw : ∀ l, w' l ∈ (C.refine z' w').ring)
+    (hwi : AlgebraicIndependent k fun l => residue (w' l))
+    (hws : ∀ f ∈ (C.refine z' w').ring,
+      IsSeparable (IntermediateField.adjoin k (Set.range fun l => residue (w' l))) (residue f)) :
+    IsMonomialChart L (C.refine z' w') := by
+  have hmodel : IsAffineModelIn L (C.refine z' w').model :=
+    isAffineModelIn_refine hC.model hz'L fun j => (hz'1 j).le
+  have habs : ∀ a ∈ (C.refine z' w').model, absVal a ≤ 1 := hmodel.2.2.2
+  have hR : C.ring ⊆ (C.refine z' w').ring := C.ring_subset_refine z' w'
+  exact
+  { model := hmodel
+    z_mem := fun j => mem_localRing_of_mem (z_mem_refine_model (C := C) (w' := w') j)
+    y_mem := fun j => hR (hC.y_mem j)
+    w_mem := hw
+    z_ne_zero := hz'0
+    absVal_z_lt_one := hz'1
+    absVal_y_lt_one := hC.absVal_y_lt_one
+    maximalIdeal := by
+      intro f hf
+      refine ⟨fun hf1 => ?_, fun h => IsInCoordIdeal.absVal_lt_one (C := C.refine z' w') habs hz'1
+        hC.absVal_y_lt_one h⟩
+      obtain ⟨a, ha, s, hs, hs1, rfl⟩ := hf
+      have ha1 : absVal a < 1 := by rwa [map_div₀, hs1, div_one] at hf1
+      obtain ⟨a₀, ha₀, had⟩ := exists_sub_isInCoordIdeal_refine ha
+      have hadl : absVal (a - a₀) < 1 :=
+        IsInCoordIdeal.absVal_lt_one (C := C.refine z' w') habs hz'1 hC.absVal_y_lt_one had
+      have ha₀1 : absVal a₀ < 1 := by
+        rw [show a₀ = a + -(a - a₀) by ring]
+        exact absVal.map_add_lt ha1 (by rwa [Valuation.map_neg])
+      have hc : IsInCoordIdeal C a₀ := (hC.maximalIdeal a₀ (mem_localRing_of_mem ha₀)).1 ha₀1
+      have hc' : IsInCoordIdeal (C.refine z' w') a₀ :=
+        hc.of_subset hR hzI (isInCoordIdeal_y (C := C.refine z' w'))
+      rw [show a / s = s⁻¹ * (a₀ + (a - a₀)) by ring]
+      exact (hc'.add had).mul_left (inv_mem_localRing (mem_localRing_of_mem hs) hs1)
+    residue_algebraicIndependent := hwi
+    residue_isSeparable := hws
+    card_eq_trdeg := hC.card_eq_trdeg
+    order_linearIndependent := hord
+    r_eq := hC.r_eq
+    s_eq := hC.s_eq }
 
 end Refine
 
@@ -386,67 +448,20 @@ theorem isMonomialChart_toricChart (hC : IsMonomialChart L C)
     (b : Module.Basis (Fin C.r) ℤ (Fin C.r → ℤ)) (hb : ∀ j, absVal (zMonomial C (b j)) < 1)
     (hα : ∀ i j, 1 ≤ b.repr (Pi.single i 1) j) : IsMonomialChart L (toricChart C b) := by
   have hz := hC.z_ne_zero
-  have hzL : ∀ i, C.z i ∈ L := fun i => hC.model.localRing_subset (hC.z_mem i)
-  have hz'L : ∀ j, zMonomial C (b j) ∈ L := fun j =>
-    prod_mem fun i _ => zpow_mem (hzL i) _
-  have hmodel : IsAffineModelIn L (toricChart C b).model :=
-    isAffineModelIn_refine hC.model hz'L fun j => (hb j).le
-  have habs : ∀ a ∈ (toricChart C b).model, absVal a ≤ 1 := hmodel.2.2.2
-  have hR : C.ring ⊆ (toricChart C b).ring := ring_subset_refine
-  exact
-  { model := hmodel
-    z_mem := fun j => mem_localRing_of_mem (z_mem_refine_model (C := C) (w' := C.w) j)
-    y_mem := fun j => hR (hC.y_mem j)
-    w_mem := fun l => hR (hC.w_mem l)
-    z_ne_zero := fun j => zMonomial_ne_zero hz (b j)
-    absVal_z_lt_one := hb
-    absVal_y_lt_one := hC.absVal_y_lt_one
-    maximalIdeal := by
-      intro f hf
-      refine ⟨fun hf1 => ?_, fun h => IsInCoordIdeal.absVal_lt_one (C := toricChart C b) habs hb
-        hC.absVal_y_lt_one h⟩
-      obtain ⟨a, ha, s, hs, hs1, rfl⟩ := hf
-      have ha1 : absVal a < 1 := by rwa [map_div₀, hs1, div_one] at hf1
-      obtain ⟨a₀, ha₀, had⟩ := exists_sub_isInCoordIdeal_refine ha
-      have hadl : absVal (a - a₀) < 1 :=
-        IsInCoordIdeal.absVal_lt_one (C := toricChart C b) habs hb hC.absVal_y_lt_one had
-      have ha₀1 : absVal a₀ < 1 := by
-        rw [show a₀ = a + -(a - a₀) by ring]
-        exact absVal.map_add_lt ha1 (by rwa [Valuation.map_neg])
-      have hc : IsInCoordIdeal C a₀ := (hC.maximalIdeal a₀ (mem_localRing_of_mem ha₀)).1 ha₀1
-      have hc' : IsInCoordIdeal (toricChart C b) a₀ :=
-        hc.of_subset hR (isInCoordIdeal_toricChart_z hz b hα)
-          (isInCoordIdeal_y (C := toricChart C b))
-      rw [show a / s = s⁻¹ * (a₀ + (a - a₀)) by ring]
-      exact (hc'.add had).mul_left (inv_mem_localRing (mem_localRing_of_mem hs) hs1)
-    residue_algebraicIndependent := hC.residue_algebraicIndependent
-    residue_isSeparable := by
-      intro f hf
-      obtain ⟨a, ha, s, hs, hs1, rfl⟩ := hf
-      obtain ⟨a₀, ha₀, had⟩ := exists_sub_isInCoordIdeal_refine ha
-      obtain ⟨s₀, hs₀, hsd⟩ := exists_sub_isInCoordIdeal_refine hs
-      have hadl : absVal (a - a₀) < 1 :=
-        IsInCoordIdeal.absVal_lt_one (C := toricChart C b) habs hb hC.absVal_y_lt_one had
-      have hsdl : absVal (s - s₀) < 1 :=
-        IsInCoordIdeal.absVal_lt_one (C := toricChart C b) habs hb hC.absVal_y_lt_one hsd
-      have hs₀1 : absVal s₀ = 1 := by
-        rw [show s₀ = s - (s - s₀) by ring, Valuation.map_sub_eq_of_lt_left _ (by rwa [hs1]),
-          hs1]
-      have hres : residue (a / s) = residue (a₀ / s₀) := by
-        rw [residue_div (habs a ha) hs1, residue_div (hC.model.2.2.2 a₀ ha₀) hs₀1,
-          residue_eq_of_absVal_sub_lt_one hadl, residue_eq_of_absVal_sub_lt_one hsdl]
-      rw [hres]
-      exact hC.residue_isSeparable _ ⟨a₀, ha₀, s₀, hs₀, hs₀1, rfl⟩
-    card_eq_trdeg := hC.card_eq_trdeg
-    order_linearIndependent := by
-      have h := b.linearIndependent.map' (zOrder C).toIntLinearMap
-        (LinearMap.ker_eq_bot.2 (zOrder_injective hC.order_linearIndependent))
-      have heq : ⇑(zOrder C).toIntLinearMap ∘ ⇑b = fun j => (zMonomial C (b j)).order :=
-        funext fun j => (order_zMonomial hz (b j)).symm
-      rw [heq] at h
-      exact h
-    r_eq := hC.r_eq
-    s_eq := hC.s_eq }
+  have hR : C.ring ⊆ (toricChart C b).ring := C.ring_subset_refine _ _
+  refine isMonomialChart_refine (z' := fun j => zMonomial C (b j)) (w' := C.w) hC
+    (fun j => prod_mem fun i _ => zpow_mem (hC.model.localRing_subset (hC.z_mem i)) _) hb
+    (fun j => zMonomial_ne_zero hz (b j)) (isInCoordIdeal_toricChart_z hz b hα) ?_
+    (fun l => hR (hC.w_mem l)) hC.residue_algebraicIndependent fun f hf => ?_
+  · have h := b.linearIndependent.map' (zOrder C).toIntLinearMap
+      (LinearMap.ker_eq_bot.2 (zOrder_injective hC.order_linearIndependent))
+    have heq : ⇑(zOrder C).toIntLinearMap ∘ ⇑b = fun j => (zMonomial C (b j)).order :=
+      funext fun j => (order_zMonomial hz (b j)).symm
+    rw [heq] at h
+    exact h
+  · obtain ⟨f₀, hf₀, he⟩ := exists_residue_eq_refine hC.model.2.2.2 hb hC.absVal_y_lt_one hf
+    rw [he]
+    exact hC.residue_isSeparable f₀ hf₀
 
 /-- Products `∏_j z_j^{α_j}` with all `α_j ≥ 0` of elements of `R_B` lie in `R_B`. -/
 theorem prod_zpow_mem_localRing {A : Subalgebra k (HahnSeries ℝ κ)} {ι : Type*} [Fintype ι]
@@ -529,7 +544,7 @@ theorem hasMonomialDenominators_toricChart (hC : IsMonomialChart L C)
       t * (∏ i, C.z i) ^ N ∈ C.ring := fun t ht =>
     exists_mul_pow_mem_of_refine hC.z_mem
       (fun j => exists_zMonomial_mul_pow_mem hz hC.z_mem (b j)) ht
-  refine ⟨ring_subset_refine, fun f hf => ?_⟩
+  refine ⟨C.ring_subset_refine _ _, fun f hf => ?_⟩
   obtain ⟨t, ht, u, hu, hu1, rfl⟩ := hf
   obtain ⟨M, hM⟩ := key t ht
   obtain ⟨M', hM'⟩ := key u hu
@@ -555,7 +570,7 @@ theorem isAdapted_toricChart (hC : IsMonomialChart L C)
   have hC' := isMonomialChart_toricChart hC b hb hα
   have hA := hC.model.2.2.2
   have he' : IsUnitIn (toricChart C b).ring e :=
-    isUnitIn_of_ring_subset hA hC'.model.2.2.2 ring_subset_refine he
+    isUnitIn_of_ring_subset hA hC'.model.2.2.2 (C.ring_subset_refine _ _) he
   have hz'mem : ∀ j, zMonomial C (b j) ∈ (toricChart C b).ring := hC'.z_mem
   have hz' : ∀ j, zMonomial C (b j) ≠ 0 := hC'.z_ne_zero
   have hx : zMonomial C a = ∏ j, zMonomial C (b j) ^ b.repr a j := zMonomial_basis hz b a
@@ -625,7 +640,7 @@ theorem exists_toricRefinement (hC : IsMonomialChart L C) (Ψ : Finset (HahnSeri
         rw [zMonomial_single]
         exact hC.absVal_z_lt_one i))
   have hC' := isMonomialChart_toricChart hC b hb hα
-  have hR : C.ring ⊆ (toricChart C b).ring := ring_subset_refine
+  have hR : C.ring ⊆ (toricChart C b).ring := C.ring_subset_refine _ _
   have hx : ∀ i, C.z i = ∏ j, zMonomial C (b j) ^ b.repr (Pi.single i 1) j := fun i => by
     rw [← zMonomial_basis hz b, zMonomial_single]
   have hD := hasMonomialDenominators_toricChart hC b hb hα
