@@ -311,8 +311,8 @@ theorem eventually_const_or_forall_eq {b : ι → L} {δ : ι → Γ₀}
   · exact Or.inr h
   push Not at h
   obtain ⟨N, hN⟩ := h
-  exact (eventually_const_or_eq u (N := N) (fun m n _ => hb m n) hδ y).resolve_right
-    fun h' => hN (h' N le_rfl)
+  exact Or.inl ((eventually_const_or_eq u (N := N) (fun m n _ => hb m n) hδ y).resolve_right
+    fun h' => hN (h' N le_rfl))
 
 /-- **The absorption lemma.** Let `u (y n - w n) = δ n` eventually with `δ` strictly decreasing, let `u (w n) = β` eventually, and let `u (y n) = d` eventually. Then `d = β`, and `δ n < β` eventually. -/
 theorem eventually_lt_and_eq [Nonempty ι] {y w : ι → L} {δ : ι → Γ₀} (hδ : StrictAnti δ)
