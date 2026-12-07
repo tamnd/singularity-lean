@@ -2,6 +2,9 @@ import Singularity.Statements.Basic
 import Singularity.Statements.Main
 import Singularity.Statements.Core
 import Singularity.Statements.Embedded
+import Singularity.Statements.Blowup
+import Singularity.Statements.FFinite
+import Singularity.Statements.StrongResolution
 import Singularity.Statements.LocalUniformization
 import Singularity.Statements.Fundamental
 import Singularity.Statements.Principalization

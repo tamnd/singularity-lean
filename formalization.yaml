@@ -90,6 +90,38 @@ status:
       kind: definition
       status: proved
       note: 'Target T8, issue #686, [CJS20] and Section 12.18 of Volume 9 of the handbook. The open complement of the support of an ideal sheaf.'
+    - name: Singularity.IsFFiniteField
+      kind: definition
+      status: proved
+      note: 'Milestone M0, issue #1438. A field k of characteristic exponent p is F-finite when k is a finite module over its subfield of p-th powers, that is, when the Frobenius of k is a finite ring map.'
+    - name: Singularity.isFFiniteField_of_perfectRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M0, issue #1438. A perfect field is F-finite, since its Frobenius is surjective.'
+    - name: Singularity.IsStrongResolution
+      kind: definition
+      status: proved
+      note: 'Milestone M0, issue #1438. Resolution by one blowup: the morphism is the blowup of an ideal sheaf whose support lies in the singular locus, the blown up scheme is regular, the morphism is proper, and the preimage of the support of the ideal is the support of a simple normal crossings divisor.'
+    - name: Singularity.isStrongResolution_id_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M0, issue #1438. A regular locally Noetherian scheme is resolved by the identity, the blowup of the unit ideal sheaf.'
+    - name: Singularity.StrongResolutionInDim
+      kind: statement
+      status: open
+      note: 'Milestone M0, issue #1438. Each variety of dimension at most n over a field of characteristic p is resolved by one blowup. This is a definition of a proposition. Open for n at least 4.'
+    - name: Singularity.IntegralStrongResolutionFFiniteInDim
+      kind: statement
+      status: open
+      note: 'Milestone M0, issue #1438. The same for integral varieties over F-finite fields. This is the form that the main line of the library proves. Open for n at least 4.'
+    - name: Singularity.ResolutionFFiniteInDim
+      kind: statement
+      status: open
+      note: 'Milestone M0, issue #1438. Resolution of singularities of varieties of dimension at most n over F-finite fields of characteristic p. Open for n at least 4.'
+    - name: Singularity.ResolutionPerfectInDim
+      kind: statement
+      status: open
+      note: 'Milestone M0, issue #1438. Resolution of singularities of varieties of dimension at most n over perfect fields of characteristic p. Open for n at least 4.'
     - name: Singularity.completeTransform
       kind: definition
       status: proved
