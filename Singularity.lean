@@ -189,6 +189,7 @@ import Singularity.Curves.Affine
 import Singularity.Scheme.Components
 import Singularity.Scheme.Reduction
 import Singularity.Scheme.OneBlowup
+import Singularity.Scheme.NormalizedBlowupExists
 import Singularity.Scheme.NormalizedBlowupIso
 import Singularity.Scheme.Normalization
 import Singularity.Scheme.GenericPoints
