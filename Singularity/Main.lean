@@ -127,6 +127,7 @@ import Singularity.AllFields.FUExamples
 import Singularity.AllFields.FiniteType
 import Singularity.AllFields.PClosure
 import Singularity.AllFields.Questions
+import Singularity.AllFields.RegularMap
 import Singularity.AllFields.SeparableDescent
 
 /-!
