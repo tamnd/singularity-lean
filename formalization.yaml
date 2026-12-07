@@ -53793,7 +53793,7 @@ status:
     - name: Singularity.taylorValueTransfer
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook, TaylorValueTransfer, for an integral normal Noetherian scheme of finite type over an F-finite field, from NormalizedBlowupUniversal, NormalizedBlowupExists, KatoBoundarySections, LogLifting, KatoLogRefinement, TaylorCoeffBoundaryGenerated and TaylorIdealOnLocus, through two normalized blowups over the model of t, Proposition 9.3.3 twice and Lemma 9.3.6. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook, TaylorValueTransfer, for an integral normal Noetherian scheme of finite type over an F-finite field, from NormalizedBlowupExists, KatoBoundarySections, LogLifting, KatoLogRefinement, TaylorCoeffBoundaryGenerated and TaylorIdealOnLocus, through two normalized blowups over the model of t, Proposition 9.3.3 twice and Lemma 9.3.6. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.controlsAt_trans_of_logLifting
       kind: theorem
       status: proved
