@@ -871,6 +871,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(b): an isometric automorphism g of the Hahn field has g(Hens(D)) = Hens(g(D)).'
+    - name: Singularity.Charts.IsTorusFlow.moves_eqOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.8(a): for a torus flow for T_i over L_0 with g(T_i) = T_i (1 + a_l), the move by the first tuple followed by the move by the second agrees on L_0(T) with the move by their product for the constant e_l.'
+    - name: Singularity.Charts.IsTorusFlow.hasGroupLaw
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.8(a): a torus flow for T_i over L_0 has the group law on L_0(T), with constant e_l.'
+    - name: Singularity.Charts.areNear_of_moves
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.8(b): if |g(f) - f| <= theta |f| on L with theta < 1, the move by one tuple followed by the move by a second is near the move by any tuple.'
+    - name: Singularity.Charts.hasGroupLaw_of_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.8(b): if |g(f) - f| <= theta |f| on L with theta < 1, then g has the group law with constant 0.'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open
