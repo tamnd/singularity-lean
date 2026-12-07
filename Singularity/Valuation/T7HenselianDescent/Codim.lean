@@ -44,7 +44,8 @@ theorem eq_zero_of_forall_pow_dvd {p : ℕ} (hp : 2 ≤ p) {n : ℤ} (h : ∀ k 
   obtain ⟨m, hm⟩ := h n.natAbs
   have hm0 : m ≠ 0 := by rintro rfl; simp at hm; exact hn hm
   have h1 : n.natAbs = p ^ n.natAbs * m.natAbs := by
-    rw [hm, Int.natAbs_mul, Int.natAbs_pow, Int.natAbs_natCast]
+    conv_lhs => rw [hm]
+    rw [Int.natAbs_mul, Int.natAbs_pow, Int.natAbs_natCast]
   have h2 : n.natAbs < p ^ n.natAbs := Nat.lt_pow_self (by omega)
   have h3 : 1 ≤ m.natAbs := Int.natAbs_pos.2 hm0
   have h4 : p ^ n.natAbs ≤ p ^ n.natAbs * m.natAbs := Nat.le_mul_of_pos_right _ h3
@@ -73,7 +74,7 @@ theorem eq_zero_of_pDivisible {p e : ℕ} (hp : 2 ≤ p) (he : 0 < e) (δ : G �
     | succ k ih =>
       obtain ⟨h₁, rfl⟩ := hG g
       obtain ⟨h₂, rfl⟩ := ih h₁
-      exact ⟨h₂, by rw [pow_succ, mul_nsmul']⟩
+      exact ⟨h₂, by rw [pow_succ', mul_smul]⟩
   obtain ⟨h, rfl⟩ := hpk g
   obtain ⟨m, hm⟩ := hδ h
   refine ⟨m, ?_⟩
@@ -81,7 +82,7 @@ theorem eq_zero_of_pDivisible {p e : ℕ} (hp : 2 ≤ p) (he : 0 < e) (δ : G �
   have : (n : ℚ) * c = ((p : ℤ) ^ k * m : ℤ) * c := by
     rw [← hn, map_nsmul, nsmul_eq_mul]
     push_cast
-    rw [← hm]
+    rw [mul_left_comm, hm]
     ring
   exact_mod_cast mul_right_cancel₀ hc this
 
@@ -122,7 +123,7 @@ variable {G : Type*} [AddCommGroup G]
 theorem not_dvd_card_of_pDivisible [Finite G] {p : ℕ} (hp : p.Prime)
     (hG : ∀ g : G, ∃ h, p • h = g) : ¬ p ∣ Nat.card G := by
   intro hdvd
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   obtain ⟨g, hg⟩ := exists_prime_addOrderOf_dvd_card' p hdvd
   have hsurj : Function.Surjective fun h : G => p • h := fun g => hG g
   have hinj : Function.Injective fun h : G => p • h := Finite.injective_iff_surjective.2 hsurj
@@ -134,8 +135,8 @@ theorem not_dvd_card_of_pDivisible [Finite G] {p : ℕ} (hp : p.Prime)
 /-- Theorem 11.60.1, part 2. A subgroup of finite index of a `p`-divisible group has an index prime to `p`. -/
 theorem not_dvd_index_of_pDivisible {p : ℕ} (hp : p.Prime) (hG : ∀ g : G, ∃ h, p • h = g)
     (H : AddSubgroup G) (hH : H.index ≠ 0) : ¬ p ∣ H.index := by
-  haveI : H.FiniteIndex := ⟨hH⟩
-  haveI : Finite (G ⧸ H) := AddSubgroup.finite_quotient_of_finiteIndex
+  have : H.FiniteIndex := ⟨hH⟩
+  have : Finite (G ⧸ H) := AddSubgroup.finite_quotient_of_finiteIndex
   rw [AddSubgroup.index]
   refine not_dvd_card_of_pDivisible hp fun q => ?_
   induction q using QuotientAddGroup.induction_on with
@@ -151,7 +152,7 @@ theorem pDivisible_of_finiteIndex {p : ℕ} (hp : p.Prime) (hG : ∀ g : G, ∃ 
     fun γ => AddSubgroup.nsmul_index_mem H γ).1 hG
 
 /-- Theorem 11.60.1, part 2. If the local degree is `n = e p^s` with `p ∤ e`, then `p ∣ n` if and only if the defect `p^s` is nontrivial. -/
-theorem dvd_iff_of_eq_mul_pow {p e s n : ℕ} (hp : p.Prime) (hpe : ¬ p ∣ e)
+theorem dvd_iff_of_eq_mul_pow {p e s n : ℕ} (hpe : ¬ p ∣ e)
     (hn : n = e * p ^ s) : p ∣ n ↔ s ≠ 0 := by
   subst hn
   constructor
@@ -225,19 +226,18 @@ variable {E : Type*} [Field E]
 /-- Corollary 11.60.4. For `Φ = (A + B w)/(C + D w)`, `D Φ - B = (A D - B C)/(C + D w)`. -/
 theorem mobius_sub {A B C D w Φ : E} (hden : C + D * w ≠ 0) (hΦ : Φ = (A + B * w) / (C + D * w)) :
     D * Φ - B = (A * D - B * C) / (C + D * w) := by
-  subst hΦ
-  field_simp
-  ring
+  have hΦ' : Φ * (C + D * w) = A + B * w := by rw [hΦ, div_mul_cancel₀ _ hden]
+  rw [eq_div_iff hden]
+  linear_combination D * hΦ'
 
 /-- Corollary 11.60.4. If `A D - B C ≠ 0`, then `w = (A - C Φ)/(D Φ - B)`. -/
 theorem mobius_inv {A B C D w Φ : E} (hden : C + D * w ≠ 0) (hdet : A * D - B * C ≠ 0)
     (hΦ : Φ = (A + B * w) / (C + D * w)) : w = (A - C * Φ) / (D * Φ - B) := by
   have hs := mobius_sub hden hΦ
   have hne : D * Φ - B ≠ 0 := by rw [hs]; exact div_ne_zero hdet hden
+  have hΦ' : Φ * (C + D * w) = A + B * w := by rw [hΦ, div_mul_cancel₀ _ hden]
   rw [eq_div_iff hne]
-  subst hΦ
-  field_simp
-  ring
+  linear_combination hΦ'
 
 /-- Corollary 11.60.4. If `A, B, C, D` lie in `F(S)`, then `F(S, Φ) = F(S, w)`. In the handbook `F = F'_1`, `S = {z^{n'}}` and `w = z^n`, so `E' = F'_1(z^n, z^{n'}) = F'_1(Φ, z^{n'})`. -/
 theorem adjoin_insert_mobius {F : Type*} [Field F] [Algebra F E] (S : Set E)
@@ -306,8 +306,8 @@ theorem example_b_not_pow {R : Type*} [CommRing R] [Algebra R E] {p : ℕ} [Char
   refine not_pow_of_derivation D ?_ x
   have hΦ : D (Φ ^ p) = 0 := by
     rw [Derivation.leibniz_pow, nsmul_eq_mul, CharP.cast_eq_zero, zero_mul]
-  rw [map_add, Derivation.leibniz, hU, hV, hΦ, smul_zero, smul_zero, add_zero]
-  exact one_ne_zero
+  rw [map_add, Derivation.leibniz, hU, hV, hΦ]
+  simp
 
 end FirstTestCase
 

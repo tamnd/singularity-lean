@@ -60,6 +60,7 @@ theorem algEquiv_apply_eq_of_pow_eq_one {m : ℕ} [NeZero m] {ω : F} (hω : IsP
   obtain ⟨j, -, rfl⟩ := h.eq_pow_of_pow_eq_one hc
   rw [map_pow, AlgEquiv.commutes]
 
+omit [Fintype ι] [∀ i, NeZero (n i)] in
 /-- **Theorem 11.59.8, part 1, the Kummer ratio.** If `X_i ^ n_i = s_i ∈ F`, then `σ(X_i) / X_i` is an `n_i`-th root of unity. -/
 theorem kummer_ratio_pow (hX : ∀ i, ξ i ^ n i = algebraMap F L (s i)) (hX0 : ∀ i, ξ i ≠ 0)
     (σ : L ≃ₐ[F] L) (i : ι) : (σ (ξ i) / ξ i) ^ n i = 1 := by
@@ -90,6 +91,7 @@ noncomputable def kummerHom (hζ : ∀ i, IsPrimitiveRoot (ζ i) (n i))
     simp only [AlgEquiv.mul_apply, Units.val_mk0, Pi.mul_apply, Subgroup.coe_mul, Units.val_mul, h2]
     field_simp
 
+omit [Fintype ι] in
 /-- **Theorem 11.59.8, part 1, the Kummer map is injective** (Volume 9 of the handbook). If the `X_i` generate `L` over `F`, then an automorphism with `σ(X_i) = X_i` for each `i` is the identity. -/
 theorem kummerHom_injective (hζ : ∀ i, IsPrimitiveRoot (ζ i) (n i))
     (hX : ∀ i, ξ i ^ n i = algebraMap F L (s i)) (hX0 : ∀ i, ξ i ≠ 0)
@@ -102,7 +104,7 @@ theorem kummerHom_injective (hζ : ∀ i, IsPrimitiveRoot (ζ i) (n i))
     simp only [kummerHom, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_mk0, Pi.one_apply,
       OneMemClass.coe_one, Units.val_one] at h
     rwa [div_eq_one_iff_eq (hX0 i)] at h
-  apply AlgEquiv.coe_algHom_injective
+  apply AlgEquiv.coe_toAlgHom_injective
   refine AlgHom.ext_of_adjoin_eq_top hadj ?_
   rintro _ ⟨i, rfl⟩
   simp [hfix i]
@@ -135,6 +137,7 @@ theorem isSplittingField_kummer (hζ : ∀ i, IsPrimitiveRoot (ζ i) (n i))
     rw [map_prod]
     exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hX i])
 
+omit [Fintype ι] [∀ i, NeZero (n i)] in
 /-- **Theorem 11.59.8, part 1, separability** (Volume 9 of the handbook). If `p ∤ n_i` and `s_i ≠ 0`, then `L/F` is separable. -/
 theorem isSeparable_kummer {p : ℕ} [CharP F p] (hp : ∀ i, ¬ p ∣ n i) (hs : ∀ i, s i ≠ 0)
     (hX : ∀ i, ξ i ^ n i = algebraMap F L (s i)) (hadj : Algebra.adjoin F (Set.range ξ) = ⊤) :
@@ -148,9 +151,11 @@ theorem isSeparable_kummer {p : ℕ} [CharP F p] (hp : ∀ i, ¬ p ∣ n i) (hs 
     intro x _
     have hx : x ∈ Algebra.adjoin F (Set.range ξ) := hadj ▸ Algebra.mem_top
     exact IntermediateField.algebra_adjoin_le_adjoin F _ hx
-  exact Algebra.IsSeparable.of_algHom (E' := IntermediateField.adjoin F (Set.range ξ))
+  exact Algebra.IsSeparable.of_algHom (E' := IntermediateField.adjoin F (Set.range ξ)) F
     ((IntermediateField.equivOfEq htop).trans IntermediateField.topEquiv).symm.toAlgHom
 
+omit [Fintype ι] in
+/-- **Theorem 11.59.8, part 1, a helper.** A radical `ξ_i` with `ξ_i ^ n_i = s_i ≠ 0` is not zero. -/
 theorem ne_zero_of_pow_eq (hs : ∀ i, s i ≠ 0) (hX : ∀ i, ξ i ^ n i = algebraMap F L (s i))
     (i : ι) : ξ i ≠ 0 := by
   intro h
@@ -240,7 +245,7 @@ include hz huv
 /-- **Theorem 11.59.9, the monomials** (Volume 9 of the handbook). Under condition (D), `det(s, v) = (k_s + 1) d`, so `z^s = X^((k_s + 1) d) y^(β_s)` with `β_s = det(u, s)`. -/
 theorem zmon_of_conditionD {s : Fin 2 → ℤ} {k d : ℤ} (hk : det2 s v = (k + 1) * d) :
     zmon z s = (zmon z u ^ d) ^ (k + 1) * zmon z v ^ det2 u s := by
-  rw [zmon_dictionary hz huv, hk, mul_comm, zpow_mul]
+  rw [zmon_dictionary hz huv, hk, ← zpow_mul, mul_comm d (k + 1)]
 
 /-- **Theorem 11.59.9, (11.59.2)** (Volume 9 of the handbook). With `η = a_(s*) z^(s*) / Φ` and `d = det(s*, v)`, we have `X^d = η Φ / (a_(s*) y^(β*))`. -/
 theorem pow_d_eq {sStar : Fin 2 → ℤ} {aStar Φ : E} (ha : aStar ≠ 0) (hΦ : Φ ≠ 0) :
@@ -271,18 +276,14 @@ theorem kappa_mul_eta_pow {sStar s : Fin 2 → ℤ} {aStar a Φ : E} (ha : aStar
   have hy : zmon z v ≠ 0 := by
     simp only [zmon]
     exact mul_ne_zero (zpow_ne_zero _ (hz 0)) (zpow_ne_zero _ (hz 1))
-  rw [zmon_of_conditionD hz huv hk, zmon_dictionary hz huv sStar]
-  set d := det2 sStar v
-  set β := det2 u sStar
-  set Xd := zmon z u ^ d
-  set B := zmon z v ^ β
-  have hB : B ≠ 0 := zpow_ne_zero _ hy
-  have hXd : Xd ≠ 0 := zpow_ne_zero _ hX
-  rw [zpow_sub₀ hy, mul_comm (k + 1) β, zpow_mul, div_zpow, mul_zpow, mul_zpow, div_zpow,
+  rw [zmon_of_conditionD hz huv hk, zmon_dictionary hz huv sStar, zpow_sub₀ hy,
+    mul_comm (k + 1) (det2 u sStar), zpow_mul, div_zpow, div_zpow, mul_zpow, mul_zpow,
     zpow_add_one₀ ha, zpow_add_one₀ hΦ]
-  have hAk : aStar ^ k ≠ 0 := zpow_ne_zero _ ha
-  have hΦk : Φ ^ k ≠ 0 := zpow_ne_zero _ hΦ
-  have hBk : B ^ (k + 1) ≠ 0 := zpow_ne_zero _ hB
+  have h1 : zmon z v ^ det2 u sStar ≠ 0 := zpow_ne_zero _ hy
+  have h2 : zmon z u ^ det2 sStar v ≠ 0 := zpow_ne_zero _ hX
+  have h3 : (zmon z v ^ det2 u sStar) ^ (k + 1) ≠ 0 := zpow_ne_zero _ h1
+  have h4 : aStar ^ k ≠ 0 := zpow_ne_zero _ ha
+  have h5 : Φ ^ k ≠ 0 := zpow_ne_zero _ hΦ
   field_simp
 
 omit hz huv in
@@ -302,8 +303,8 @@ theorem sum_kappa_mul_eta_pow (S : Finset (Fin 2 → ℤ)) (a : (Fin 2 → ℤ) 
   rw [Finset.sum_congr rfl fun s hs => kappa_mul_eta_pow hz huv ha hΦ (hk s hs), ← Finset.sum_div,
     div_self hΦ]
 
-/-- **Theorem 11.59.9, `P(η) = 0`** (Volume 9 of the handbook). If `η + ∑_(s ≠ s*) κ_s η^(k_s + 1) = 1`, then `P(η) = η^N (η + ∑_(s ≠ s*) κ_s η^(k_s + 1) - 1) = 0`. The first identity is `sum_kappa_mul_eta_pow` with the term `κ_(s*) η = η` split off. -/
 omit hz huv in
+/-- **Theorem 11.59.9, `P(η) = 0`** (Volume 9 of the handbook). If `η + ∑_(s ≠ s*) κ_s η^(k_s + 1) = 1`, then `P(η) = η^N (η + ∑_(s ≠ s*) κ_s η^(k_s + 1) - 1) = 0`. The first identity is `sum_kappa_mul_eta_pow` with the term `κ_(s*) η = η` split off. -/
 theorem hensel_polynomial_eval (S : Finset (Fin 2 → ℤ)) {sStar : Fin 2 → ℤ} (hs : sStar ∈ S)
     (η : E) (c : (Fin 2 → ℤ) → E) (hc : c sStar = η) (hsum : ∑ s ∈ S, c s = 1) (N : ℕ) :
     η ^ N * (η + ∑ s ∈ S.erase sStar, c s - 1) = 0 := by
@@ -322,8 +323,8 @@ theorem residue_polynomial_simple_root {k : Type*} [Field k] (N : ℕ) :
 
 section Phi4
 
-/-- **Corollary 11.59.10, the three regimes** (Volume 9 of the handbook). The values of the terms of `Φ_4` are `3 γ_2`, `3 γ_3` and `γ_2 + γ_3`. The value `3 γ_2` is the least if `γ_3 > 2 γ_2`, `3 γ_3` is the least if `γ_2 > 2 γ_3`, and `γ_2 + γ_3` is the least in the middle regime. -/
-theorem phi4_regimes (γ₂ γ₃ : ℝ) :
+/-- **Corollary 11.59.10, the three regimes** (Volume 9 of the handbook). The values of the terms of `Φ_4` are `3 γ_2`, `3 γ_3` and `γ_2 + γ_3`. The value `3 γ_2` is the least if `γ_3 > 2 γ_2`, `3 γ_3` is the least if `γ_2 > 2 γ_3`, and `γ_2 + γ_3` is the least in the middle regime. The values are positive, as in the handbook. -/
+theorem phi4_regimes {γ₂ γ₃ : ℝ} (h₂ : 0 < γ₂) (h₃ : 0 < γ₃) :
     (2 * γ₂ < γ₃ → 3 * γ₂ < γ₂ + γ₃ ∧ 3 * γ₂ < 3 * γ₃) ∧
     (2 * γ₃ < γ₂ → 3 * γ₃ < γ₂ + γ₃ ∧ 3 * γ₃ < 3 * γ₂) ∧
     (γ₃ < 2 * γ₂ → γ₂ < 2 * γ₃ → γ₂ + γ₃ < 3 * γ₂ ∧ γ₂ + γ₃ < 3 * γ₃) := by
