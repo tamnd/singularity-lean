@@ -1747,6 +1747,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.1.5. The point of X^beth given by the valuation of w and toSpec w is w.'
+    - name: Singularity.BethPoint.kernelPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.6(4). The kernel point xi_w of a point w of X^beth: the image of the point of Spec kappa(xi_w) in X.'
+    - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The kernel point of w lies in the basic open set of a section f over an affine open set containing the centre exactly when |f|_w is not 0.'
+    - name: Singularity.BethPoint.idealNorm_eq_zero_iff_kernelPoint_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.6(4), second half: |J|_w = 0 if and only if the kernel point xi_w is in the support of J.'
+    - name: Singularity.BethPoint.range_toSpecField_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. If |J|_w is not 0, the morphism Spec kappa(xi_w) -> X lands in the complement of the support of J. Used in Theorem 7.3.5 with J = pi.'
     - name: Singularity.LinkPoint.eq_of_idealNorm_eq
       kind: theorem
       status: proved

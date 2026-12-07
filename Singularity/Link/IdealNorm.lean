@@ -25,7 +25,7 @@ A multiplicative seminorm `v` bounded by `1` is nonarchimedean, since `v(a + b)^
 
 ## What is not proved
 
-A point of `X^beth` in `Singularity.BethPoint` has no field for the point `ξ_w` of its kernel. So the second half of Proposition 7.1.6(4) is stated as `Singularity.BethPoint.idealNorm_eq_zero_iff`: `|J|_w = 0` if and only if `J_x` is in the kernel of the seminorm. Mathlib has no integral closure of an ideal, so Proposition 7.1.6(3) is stated for one integral equation.
+A point of `X^beth` in `Singularity.BethPoint` has no field for the point `ξ_w` of its kernel. So the second half of Proposition 7.1.6(4) is stated here as `Singularity.BethPoint.idealNorm_eq_zero_iff`: `|J|_w = 0` if and only if `J_x` is in the kernel of the seminorm. The form with the point `ξ_w` is `Singularity.BethPoint.idealNorm_eq_zero_iff_kernelPoint_mem` in `Singularity/Link/ValuationRing.lean`. Mathlib has no integral closure of an ideal, so Proposition 7.1.6(3) is stated for one integral equation.
 -/
 
 open AlgebraicGeometry IsLocalRing
