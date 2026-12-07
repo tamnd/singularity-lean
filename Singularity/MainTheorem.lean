@@ -6,6 +6,7 @@ import Singularity.MainTheorem.Conditional
 import Singularity.MainTheorem.Corollaries
 import Singularity.MainTheorem.Inputs
 import Singularity.MainTheorem.Questions
+import Singularity.MainTheorem.SmallDim
 
 /-!
 # The main theorem
@@ -23,4 +24,5 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `resolution_of_statements`: Theorem 22.1.1.
 * `logResolution_of_statements`, `monomialPrincipalization_of_statements`: Corollaries 22.2.1 and 22.2.2.
 * `resolution_of_perfect`: Corollary 22.2.3.
+* `statementM_one_and_statementF_one`: Proposition 22.3.1, Statements `M_1(k)` and `F_1(k)` for every field `k`.
 -/
