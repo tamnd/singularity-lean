@@ -48,6 +48,7 @@ import Singularity.Frames.Twist
 import Singularity.Frames.BlowupTwist
 import Singularity.Frames.Descent
 import Singularity.Frames.Veronese
+import Singularity.Frames.Principalization
 
 /-!
 # The main line
