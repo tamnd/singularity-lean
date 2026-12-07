@@ -53570,6 +53570,46 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.3.1 of the handbook: a valuation of K trivial on k is an Abhyankar valuation if its corank is 0.'
+    - name: Singularity.Monomialization.valuationResidueTrdeg_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.1.3 of the handbook: the residue transcendence degree s(v) is trdeg_k of the residue field for every k-algebra structure on the valuation ring compatible with K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuationRationalRank_add_valuationResidueTrdeg_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the inequality of Abhyankar for function fields: rr(v) + s(v) <= trdeg_k K, from abhyankar_inequality of Volume 3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.trdeg_lt_aleph0_of_isFunctionField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, a step: a finitely generated field extension has finite transcendence degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuationRationalRank_add_valuationResidueTrdeg_add_valuationCorank
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.3.1 and Theorem 4.3.2 of the handbook: for K/k finitely generated, rr(v) + s(v) + cork(v) = trdeg_k K, so the corank is the difference of the book. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isAbhyankarValuation_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.3.1 of the handbook: for K/k finitely generated, v is an Abhyankar valuation if and only if rr(v) + s(v) = trdeg_k K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isAbhyankarValuation_iff_toValuationSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.3.1 of the handbook: an Abhyankar valuation in the sense of Volume 10 is one in the sense of Singularity.IsAbhyankarValuation of Volume 3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.AbhyankarLocalInequality
+      kind: statement
+      status: known
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the local form [Abh56, Theorem 1], as a named input: for a Noetherian local domain R dominated by v, rr(v) + trdeg of the residue field of v over R/m <= dim R. The book proves it with the Hilbert-Samuel polynomial [AM69, Theorem 11.14], which Mathlib does not have. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.AbhyankarLocalEquality
+      kind: statement
+      status: known
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality of the local form, Appendix A.4.3 [Abh56, Theorem 1], as a named input: the value group is free of rank rr(v) and the residue field is finitely generated over R/m. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.IsAbhyankarValuation.exists_basis_valueGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality for function fields: the value group of an Abhyankar valuation is free of rank rr(v), from Corollary 2.2.4 of Volume 3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsAbhyankarValuation.fg_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality for function fields: the residue field of an Abhyankar valuation is finitely generated over k, from Corollary 2.2.4 of Volume 3. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsExtension
       kind: definition
       status: proved

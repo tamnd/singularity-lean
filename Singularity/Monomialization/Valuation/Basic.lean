@@ -24,13 +24,13 @@ The centre of a valuation on an affine model, Definition 4.2.1, is `Singularity.
 
 ## Choices
 
-The corank is a natural number. The book takes `K / k` finitely generated, and then `rr(v) + s(v) ≤ trdeg_k K` by Abhyankar's inequality, Theorem 4.3.2, so the difference is a natural number. The definition reads the three cardinals as natural numbers and subtracts with truncation, so it agrees with the book under these hypotheses. Abhyankar's inequality is not proved here.
+The corank is a natural number. The book takes `K / k` finitely generated, and then `rr(v) + s(v) ≤ trdeg_k K` by Abhyankar's inequality, Theorem 4.3.2, so the difference is a natural number. The definition reads the three cardinals as natural numbers and subtracts with truncation, so it agrees with the book under these hypotheses. Abhyankar's inequality and this agreement are `Singularity.Monomialization.valuationRationalRank_add_valuationResidueTrdeg_le` and `Singularity.Monomialization.valuationRationalRank_add_valuationResidueTrdeg_add_valuationCorank` of `Singularity/Monomialization/Valuation/Abhyankar.lean`.
 
 The rank counts the convex subgroups in `ℕ∞`. A set of infinite cardinality counts as `⊤`, the value "infinite" of the book.
 
 ## What is not proved
 
-This file makes definitions only. Proposition 4.1.4 is proved in `Singularity/Monomialization/Valuation/Structure.lean`. Abhyankar's inequality and the other theorems of Sections 4.1 to 4.3 are not proved here.
+This file makes definitions only. Proposition 4.1.4 is proved in `Singularity/Monomialization/Valuation/Structure.lean`, and Abhyankar's inequality, Theorem 4.3.2, in `Singularity/Monomialization/Valuation/Abhyankar.lean`.
 -/
 
 open IsLocalRing TensorProduct
