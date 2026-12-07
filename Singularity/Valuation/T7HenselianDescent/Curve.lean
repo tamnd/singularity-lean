@@ -43,8 +43,8 @@ variable {E : Type*} [Field E] {p : ℕ}
 theorem curve_w (hp : 1 ≤ p) {x₂ x₃ : E} (hx₂ : x₂ ≠ 0) :
     (x₃ / x₂) ^ p + x₃ / x₂ = (x₃ ^ p + x₂ ^ (p - 1) * x₃) / x₂ ^ p := by
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
-  rw [Nat.add_sub_cancel]
-  field_simp
+  obtain ⟨w, rfl⟩ : ∃ w, x₃ = w * x₂ := ⟨x₃ / x₂, (div_mul_cancel₀ _ hx₂).symm⟩
+  rw [Nat.add_sub_cancel, mul_div_cancel_right₀ _ hx₂, eq_div_iff (pow_ne_zero _ hx₂)]
   ring
 
 /-- Proposition 11.60.6, part 2. `x₂^p = Φ₂/(w^p + w)`, so `E' = K₀(w)(x₂)` is purely inseparable over `K₀(w)`. -/
@@ -118,6 +118,7 @@ theorem curve_x3_eq {x₂ x₃ c : E} (hx₂ : x₂ ≠ 0) (hc0 : c ≠ 0)
   calc x₃ * (s ^ q + 1) = -(x₂ * (s ^ q + 1) * s) * s ^ q := by rw [hx₃]; ring
     _ = c * s ^ q := by rw [h']; ring
 
+omit hp in
 /-- Proposition 11.60.6, part 2. Over `K₀(c)` the curve `x₃^p + x₂^{p-1} x₃ - c^p` has the point `(0, c)`, where it and both partial derivatives vanish. So it is not smooth. -/
 theorem curve_singular {K : Type*} [Field K] [CharP K p] (hp3 : 3 ≤ p) (c : K) :
     let F : MvPolynomial (Fin 2) K :=
@@ -131,8 +132,8 @@ theorem curve_singular {K : Type*} [Field K] [CharP K p] (hp3 : 3 ≤ p) (c : K)
   have h2 : p - 1 - 1 ≠ 0 := by omega
   refine ⟨?_, ?_, ?_⟩
   · simp [F, P, zero_pow h1]
-  · simp [F, P, MvPolynomial.pderiv_X, Derivation.leibniz_pow, Pi.single_apply, zero_pow h2]
-  · simp [F, P, MvPolynomial.pderiv_X, Derivation.leibniz_pow, Pi.single_apply, zero_pow h1,
+  · simp [F, P, MvPolynomial.pderiv_X, Derivation.leibniz_pow, zero_pow h2]
+  · simp [F, P, MvPolynomial.pderiv_X, Derivation.leibniz_pow, zero_pow h1,
       CharP.cast_eq_zero]
 
 end CurveOfPhi2
@@ -196,7 +197,7 @@ theorem curve_part3_dvd {p : ℕ} [CharP E p] {g y U V r : E} (hg : g ≠ 0) (hy
   refine dvd_of_derivation_mul_zpow D hg hy hDg hDy
     (derivation_eq_zero_of_mem_closure D _ ?_ _ hmem)
   rintro s (rfl | ⟨x, rfl⟩)
-  · rw [map_add, D.leibniz, hDU, hDV, hpow, smul_zero, smul_zero, add_zero]
+  · simp only [map_add, D.leibniz, hDU, hDV, hpow, smul_zero, add_zero]
   · exact hpow x
 
 /-- Proposition 11.60.6, part 3, the ratio `r^p = β/α`. Let `D₁, D₂` be derivations with `D_i y = 0`, `D₁ U = 1`, `D₁ V = 0`, `D₂ U = 0`, `D₂ V = 1`, and let `D_i f₀ = λ D_i b_R` with `λ ≠ 0` for `f₀ = g y^j` and `b_R = U + r^p V`. Then `D₁ g ≠ 0` and `r^p D₁ g = D₂ g`. In the handbook `D_i` are the coordinates on `dU, dV` of the basis of `Ω_{E'}`, so `D_i g ∈ K` and `r^p ∈ K`. -/
@@ -210,16 +211,15 @@ theorem curve_part3_ratio {p : ℕ} [CharP E p] (D₁ D₂ : Derivation R E E) {
     rw [Derivation.leibniz_pow, nsmul_eq_mul, CharP.cast_eq_zero, zero_mul]
   have hzpow : ∀ (D : Derivation R E E), D y = 0 → D (y ^ j) = 0 := fun D hD => by
     rw [derivation_zpow D hy, hD, mul_zero, mul_zero, mul_zero]
-  rw [D₁.leibniz, hzpow D₁ h1y, smul_zero, zero_add, smul_eq_mul, map_add, D₁.leibniz,
-    h1U, h1V, hpow, smul_zero, smul_zero, add_zero, mul_one] at h1
-  rw [D₂.leibniz, hzpow D₂ h2y, smul_zero, zero_add, smul_eq_mul, map_add, D₂.leibniz,
-    h2U, h2V, hpow, smul_zero, smul_eq_mul, mul_one, add_zero, zero_add] at h2
+  simp only [D₁.leibniz, hzpow D₁ h1y, map_add, h1U, h1V, hpow D₁, smul_eq_mul]
+    at h1
+  simp only [D₂.leibniz, hzpow D₂ h2y, map_add, h2U, h2V, hpow D₂, zero_add, smul_eq_mul,
+    mul_one] at h2
   have hyj : y ^ j ≠ 0 := zpow_ne_zero j hy
   refine ⟨fun h0 => hμ ?_, ?_⟩
-  · rw [← h1, h0, mul_zero]
+  · linear_combination -h1 + y ^ j * h0
   · apply mul_left_cancel₀ hyj
-    rw [h2, ← h1]
-    ring
+    linear_combination r ^ p * h1 - h2
 
 end Differentials
 
@@ -246,7 +246,7 @@ theorem val_eta0 {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Val
     (hp : 2 ≤ p) {ξ : E} (hξ : v ξ < 1) : v (1 + ξ ^ (p - 1)) = 1 := by
   apply Valuation.map_one_add_of_lt
   rw [map_pow]
-  exact pow_lt_one₀ zero_le' hξ (by omega)
+  exact pow_lt_one₀ zero_le hξ (by omega)
 
 variable {G : Type*} [AddCommGroup G]
 
@@ -262,8 +262,7 @@ theorem zsmul_mem_iff_dvd (H : AddSubgroup G) {γ : G} {d : ℕ} (hd : 0 < d) (h
       have : (N % d) • γ = N • γ - (N / d) • ((d : ℤ) • γ) := by
         rw [smul_smul, ← sub_smul]
         congr 1
-        have := Int.emod_add_ediv N d
-        linarith
+        linear_combination Int.emod_def N (d : ℤ)
       rw [this, natCast_zsmul]
       exact sub_mem hN (zsmul_mem hdγ _)
     by_contra hdvd
