@@ -1543,6 +1543,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 6.4.5(1) for simplicial fans: for a fan of simplicial cones and a primitive vector v in its support, the star subdivision at v is a fan of simplicial cones that subdivides the fan.'
+    - name: Singularity.Toric.starHeight
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The height of u over x in a set of cones: the largest a at least 0 such that u - a x lies in a cone that contains x and u, and 0 if there is no such cone.'
+    - name: Singularity.Toric.sub_mem_of_fan
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. In a fan, if u lies in two cones, x lies in the second and u - a x lies in the second with a at least 0, then a = 0, or x and u - a x lie in the first cone.'
+    - name: Singularity.Toric.starHeight_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The height over x vanishes on the cones of a fan that do not contain x.'
+    - name: Singularity.Toric.exists_greatest
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. In a simplicial cone that contains x and u with x nonzero, there is a largest b at least 0 with u - b x in the cone.'
+    - name: Singularity.Toric.starHeight_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. In a simplicial fan, on a cone that contains a nonzero x and u, the height of u over x is the largest a at least 0 with u - a x in the cone.'
+    - name: Singularity.Toric.exists_height_functional
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. For a face of a simplicial cone of a simplicial fan that contains x but not in the face, a rational linear form at least the height on the cone, equal to it exactly on the face plus the ray of x, and vanishing exactly on the face.'
+    - name: Singularity.StarSubdivisionProjective.simplicial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.5.3(1) for simplicial fans: for a fan of simplicial cones and a primitive vector v in its support, the star subdivision at v is projective over the fan, with the height over v as support function.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
