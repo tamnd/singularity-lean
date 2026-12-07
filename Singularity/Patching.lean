@@ -33,5 +33,5 @@ This folder formalizes Chapter 10 of Volume 10 of the handbook, the abstract pat
 * `PatchingSystem.sphereFilling_of_pointFilling`, `Patching.sphereFillingOfPointFilling`: Proposition 10.4.3.
 * `PatchingSystem.pointFilling`, `Patching.pointFillingHolds`: Proposition 10.4.4.
 * `PatchingSystem.globalModels_of_hypersurfaceJoin`: Proposition 10.4.5.
-* `Patching.abstractPatchingTheorem_of_steps`: Theorem 10.2.1, from the statements of Propositions 10.4.2, 10.4.3 and 10.4.4.
+* `Patching.abstractPatchingTheorem`: Theorem 10.2.1, the abstract patching theorem.
 -/

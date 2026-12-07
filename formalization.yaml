@@ -50492,8 +50492,8 @@ status:
       note: 'Milestone M1, issue #1431. Volume 10, Definition 10.1.9 of the handbook. The hypotheses P1 to P8 on a patching system, with D the bound of P3.'
     - name: Singularity.Patching.AbstractPatchingTheorem
       kind: statement
-      status: open
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 10.2.1 of the handbook, the abstract patching theorem. This is a definition of a proposition, not an axiom. It is proved in the handbook. In Lean it is proved from the three named statements HypersurfaceJoinOfSphereFilling, SphereFillingOfPointFilling and PointFillingHolds (Propositions 10.4.2, 10.4.3 and 10.4.4), by Singularity.Patching.abstractPatchingTheorem_of_steps.'
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 10.2.1 of the handbook, the abstract patching theorem. This is a definition of a proposition, not an axiom. It is proved as Singularity.Patching.abstractPatchingTheorem.'
     - name: Singularity.Patching.PatchingSystem.eq_empty_of_indepLevels_ge
       kind: theorem
       status: proved
@@ -50650,7 +50650,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 10.4 of the handbook, the descending induction: the implications of Propositions 10.4.2, 10.4.3 and 10.4.4 give Sph(i, k) for i + 1 at most k. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Patching.abstractPatchingTheorem_of_steps
+    - name: Singularity.Patching.abstractPatchingTheorem
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 10.2.1 of the handbook, the abstract patching theorem, from the named statements HypersurfaceJoinOfSphereFilling, SphereFillingOfPointFilling and PointFillingHolds of Propositions 10.4.2, 10.4.3 and 10.4.4. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 10.2.1 of the handbook, the abstract patching theorem, for every patching system that satisfies P1 to P8. The axioms are propext, Classical.choice and Quot.sound.'
