@@ -13,6 +13,7 @@ import Singularity.Control.PowerSeriesAdic
 import Singularity.Control.Step
 import Singularity.Control.StepConstruction
 import Singularity.Control.StepFactorization
+import Singularity.Control.TaylorSheaf
 import Singularity.Control.TaylorCoeff
 import Singularity.Control.Transfer
 import Singularity.Control.Transitivity
@@ -42,4 +43,5 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `LogChart.mapEquiv`, `taylorCoeffIdeal_mapEquiv`: log charts, log Taylor maps and Taylor coefficient ideals are transported along isomorphisms of local rings.
 * `exists_eq_span_singleton_of_mul_eq_span_singleton`: fact (b) of the proof of Proposition 6.1.6 in a local ring.
 * `exists_isStepAt`: the step exists and has the property `IsStepAt` at every point of the link (Proposition 9.3.5(1), (2)), from the named hypotheses `NormalizedBlowupUniversal`, `NormalizedBlowupComposition`, `NormalizedBlowupIsoOffSupport` and `TaylorIdealSheaf` for Propositions 6.2.5(1), (2), 6.2.10(1), the remark after Definition 6.2.2 and Proposition 9.3.5(1).
+* `taylorIdealSheaf_of_taylorIdealOnLocus`, `exists_isStepAt_of_taylorIdealOnLocus`: the extension of the Taylor ideal from the log regular locus in the proof of Proposition 9.3.5(2), so that the step needs Proposition 9.3.5(1) only in the form of the book, `TaylorIdealOnLocus`.
 -/
