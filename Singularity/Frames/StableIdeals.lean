@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Link.IdealNorm
+import Singularity.Control.Step
 import Singularity.Statements.Frame
 
 /-!
@@ -12,7 +12,7 @@ This file proves Proposition 11.1.5 of Volume 10: the ideals `π` and `𝒪_X` o
 
 ## The proof
 
-Write `θ = θ_i` and `Λ = Λ_i`. For a germ `g` of a stable ideal `J` at the centre of `w`, `|θ_a(g)|_w Λ^a ≤ |J|_w` for every `a ≥ 0`: for `a = 0` because `θ_0(g) = g` and `|g|_w ≤ |J|_w`, and for `a ≥ 1` by stability (`LinkFrame.IsStable.normLE_coeff`). The ideal `π` is stable by condition (C3) of the frame and `𝒪_X` by condition (C2). For a sum, `θ_m(g + h) = θ_m(g) + θ_m(h)`, and `|J + J'|_w = max(|J|_w, |J'|_w)` (Proposition 7.1.6). For a product, `θ_m(gh) = Σ_{a + b = m} θ_a(g) θ_b(h)` has norm at most `|J|_w |J'|_w Λ^(-m) = |JJ'|_w Λ^(-m)`, and a germ of `JJ'` is a finite sum of such products. The bounds are stated with `BethPoint.NormLE`, and the non-archimedean inequality for it is `BethPoint.NormLE.add`.
+Write `θ = θ_i` and `Λ = Λ_i`. For a germ `g` of a stable ideal `J` at the centre of `w`, `|θ_a(g)|_w Λ^a ≤ |J|_w` for every `a ≥ 0`: for `a = 0` because `θ_0(g) = g` and `|g|_w ≤ |J|_w`, and for `a ≥ 1` by stability (`LinkFrame.IsStable.normLE_coeff`). The ideal `π` is stable by condition (C3) of the frame and `𝒪_X` by condition (C2). Condition (C2) follows from (C3), because `π` is invertible with `|π|_w = e^(-1) > 0` (`LinkFrame.flow_bounded`). For a sum, `θ_m(g + h) = θ_m(g) + θ_m(h)`, and `|J + J'|_w = max(|J|_w, |J'|_w)` (Proposition 7.1.6). For a product, `θ_m(gh) = Σ_{a + b = m} θ_a(g) θ_b(h)` has norm at most `|J|_w |J'|_w Λ^(-m) = |JJ'|_w Λ^(-m)`, and a germ of `JJ'` is a finite sum of such products. The bounds are stated with `BethPoint.NormLE`, and the non-archimedean inequality for it is `BethPoint.NormLE.add`.
 
 The sections of `J + J'` and `JJ'` on a torus stable affine open set are the sum and the product of the sections of `J` and `J'`. A sum of graded subgroups is graded, and so is the product of two graded ideals, since `K_ℓ K_m ⊆ K_{ℓ+m}` (`IsGradedBy.sup`, `isGradedBy_map_mul`).
 
@@ -20,6 +20,7 @@ The sections of `J + J'` and `JJ'` on a torus stable affine open set are the sum
 
 * `BethPoint.NormLE.add`, `BethPoint.NormLE.mul`, `BethPoint.NormLE.sum`: the bound `|q|_w ≤ c` for sums and products of rational functions.
 * `IsGradedBy.sup`, `isGradedBy_map_mul`: sums of graded subgroups and products of graded ideals are graded.
+* `LinkFrame.flow_bounded`: condition (C2) of Definition 11.1.4 follows from (C3).
 * `LinkFrame.isStable_top`, `LinkFrame.isStable_boundary`: Proposition 11.1.5(2), `𝒪_X` and `π` are stable.
 * `LinkFrame.IsStable.sup`, `LinkFrame.IsStable.mul`, `LinkFrame.IsStable.pow`: Proposition 11.1.5(3).
 
@@ -91,6 +92,22 @@ theorem NormLE.mul {q q' : X.functionField} {c c' : ℝ} (h : w.NormLE q c) (h' 
           mul_le_mul ha ha' (apply_nonneg _ _) (mul_nonneg hc hb.le)
       _ = c * c' * (w.seminorm b * w.seminorm b') := by ring
 
+theorem NormLE.neg {q : X.functionField} {c : ℝ} (h : w.NormLE q c) : w.NormLE (-q) c := by
+  obtain ⟨a, b, hb, hq, ha⟩ := h
+  exact ⟨-a, b, hb, by rw [map_neg, ← hq, neg_mul], by rwa [map_neg_eq_map]⟩
+
+/-- Division by a germ `a` with `|a|_w > 0`: `|q|_w ≤ c` if `|a q|_w ≤ |a|_w c`. -/
+theorem NormLE.of_algebraMap_mul {a : X.presheaf.stalk w.centre} (ha : 0 < w.seminorm a)
+    {q : X.functionField} {c : ℝ} (h : w.NormLE (algebraMap _ _ a * q) (w.seminorm a * c)) :
+    w.NormLE q c := by
+  obtain ⟨a', b', hb', hq, ha'⟩ := h
+  refine ⟨a', a * b', by rw [map_mul]; exact mul_pos ha hb', ?_, ?_⟩
+  · rw [map_mul, ← hq]
+    ring
+  · rw [map_mul]
+    calc w.seminorm a' ≤ w.seminorm a * c * w.seminorm b' := ha'
+      _ = c * (w.seminorm a * w.seminorm b') := by ring
+
 theorem NormLE.sum {ι : Type*} {s : Finset ι} {q : ι → X.functionField} {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ i ∈ s, w.NormLE (q i) c) : w.NormLE (∑ i ∈ s, q i) c := by
   classical
@@ -161,9 +178,51 @@ theorem IsStable.normLE_coeff {J : A.X.IdealSheafData} (hJ : A.IsStable J) (i : 
   · exact hJ.2.2 i w f hf m hm
 
 variable (A) in
+/-- Proposition 11.1.5(2): the boundary `π` is stable. This is condition (C3) of the frame. -/
+theorem isStable_boundary : A.IsStable A.boundary :=
+  ⟨A.boundary_graded, subset_rfl, A.flow_boundary⟩
+
+/-- Condition (C2) of Definition 11.1.4 follows from (C3), because `π` is invertible and `|π|_w = e^(-1) > 0` on the link: `|θ_{i,m}(g)|_w Λ_i^m ≤ 1` for every germ `g` at the centre of a point `w` of the link and every `m ≥ 0`. Let `a` generate `π` at the centre, so that `|a|_w = |π|_w > 0`. Then `a θ_m(g) = θ_m(a g) - ∑ θ_b(a) θ_{m-b}(g)`, the sum over `1 ≤ b ≤ m`. By (C3) for `a g` and for `a`, and by induction on `m`, every term has norm at most `|a|_w Λ_i^(-m)`. -/
+theorem flow_bounded (i : Fin A.chainLength) (w : A.Link) (g : A.X.presheaf.stalk w.centre)
+    (m : ℕ) : w.NormLE (coeff m (A.flow i (algebraMap _ _ g))) (1 / A.radius i ^ m) := by
+  obtain ⟨a, -, ha⟩ := A.boundary_invertible w.centre
+  have hΛ := A.radius_pos i
+  have hmem : a ∈ stalkIdeal A.boundary w.centre := by
+    rw [ha]
+    exact Ideal.mem_span_singleton_self a
+  have hna : w.idealNorm A.boundary = w.seminorm a := by
+    rw [BethPoint.idealNorm, BethPoint.norm, ha, seminormIdeal_span_singleton w.le_one]
+  have hpos : 0 < w.seminorm a := by
+    rw [← hna, w.idealNorm_boundary]
+    exact Real.exp_pos _
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+  refine BethPoint.NormLE.of_algebraMap_mul hpos ?_
+  have hsplit : algebraMap _ A.X.functionField a * coeff m (A.flow i (algebraMap _ _ g)) =
+      coeff m (A.flow i (algebraMap _ _ (a * g))) - ∑ p ∈ (Finset.antidiagonal m).erase (0, m),
+        coeff p.1 (A.flow i (algebraMap _ _ a)) * coeff p.2 (A.flow i (algebraMap _ _ g)) := by
+    rw [map_mul, map_mul, coeff_mul,
+      ← Finset.add_sum_erase _ _ (show ((0, m) : ℕ × ℕ) ∈ Finset.antidiagonal m by simp)]
+    dsimp only
+    rw [coeff_zero_eq_constantCoeff_apply, A.constantCoeff_flow]
+    ring
+  have hc : 0 ≤ w.seminorm a * (1 / A.radius i ^ m) := by positivity
+  rw [hsplit, sub_eq_add_neg]
+  refine BethPoint.NormLE.add (((A.isStable_boundary.normLE_coeff i w
+    (Ideal.mul_mem_right g _ hmem) m).mono (le_of_eq (by rw [hna]; ring)))) ?_
+  refine (BethPoint.NormLE.sum hc fun p hp => ?_).neg
+  rw [Finset.mem_erase, Finset.mem_antidiagonal] at hp
+  have hlt : p.2 < m := by
+    have h1 : p.1 ≠ 0 := fun h0 => hp.1 (Prod.ext h0 (by simp only; omega))
+    omega
+  convert (A.isStable_boundary.normLE_coeff i w hmem p.1).mul (ih p.2 hlt) using 1
+  rw [hna, ← hp.2, pow_add]
+  field_simp
+
+variable (A) in
 /-- Proposition 11.1.5(2): the unit ideal is stable. This is condition (C2) of the frame. -/
 theorem isStable_top : A.IsStable ⊤ := by
-  refine ⟨fun x => ?_, by simp, fun i w f _ m hm => ?_⟩
+  refine ⟨fun x => ?_, by simp, fun i w f _ m _ => ?_⟩
   · have h : ((⊤ : A.X.IdealSheafData).ideal (A.stableOpen x)).toAddSubgroup.map
         (sectionsToFunctionField (A.stableOpen x : A.X.Opens) x (A.mem_stableOpen x)).toAddMonoidHom =
         (sectionsToFunctionField (A.stableOpen x : A.X.Opens) x (A.mem_stableOpen x)).range.toAddSubgroup := by
@@ -173,12 +232,7 @@ theorem isStable_top : A.IsStable ⊤ := by
     rw [h]
     exact A.graded x
   · rw [BethPoint.idealNorm_top]
-    exact A.flow_bounded i w f m hm
-
-variable (A) in
-/-- Proposition 11.1.5(2): the boundary `π` is stable. This is condition (C3) of the frame. -/
-theorem isStable_boundary : A.IsStable A.boundary :=
-  ⟨A.boundary_graded, subset_rfl, A.flow_boundary⟩
+    exact A.flow_bounded i w f m
 
 /-- Proposition 11.1.5(3): the sum of two stable ideals is stable. -/
 theorem IsStable.sup {I J : A.X.IdealSheafData} (hI : A.IsStable I) (hJ : A.IsStable J) :
