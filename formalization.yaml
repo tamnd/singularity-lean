@@ -2414,6 +2414,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 12.1.2 of Volume 10, the log regular model: from global property (R) of the trivial frames, Proposition 6.2.5 (IsNormalizedBlowup.universalProperty) and Appendix A.1.16 (DominatingDVR), an ideal I supported in V(pi) such that every normalized blowup along I is log regular for pi over V(pi) and regular elsewhere.'
+    - name: Singularity.GlobalRTrivialInDim.exists_toric_model
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Step 1 of the proof of Proposition 12.1.4 on one component: from global property (R) of the trivial frames, an ideal I supported in V(pi) such that every normalized blowup Y along I has a normalized blowup Y2 along an ideal I2 supported over V(pi), with Y2 regular and the preimage of V(pi) the support of an snc divisor. The inputs are Proposition 12.1.2 with Appendix A.1.16 (DominatingDVR) and the cited Theorem 12.1.3 (ToricResolutionOfLogRegular).'
     - name: Singularity.Toric.cone
       kind: definition
       status: proved
