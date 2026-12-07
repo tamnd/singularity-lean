@@ -60,9 +60,11 @@ variable {π : W ⟶ X} {J B : X.IdealSheafData} [IsLocallyNoetherian X]
 /-- Proposition 8.1.4(3). The singular locus of `X` lies in the support of the center `J` of a strong resolution: off the support of `J` the blowup is an isomorphism onto its image, and `W` is regular. -/
 theorem compl_regularLocus_subset (h : IsStrongResolutionOfPair π J B) :
     (regularLocus X)ᶜ ⊆ J.support :=
-  fun _ hx hxJ => hx (h.isBlowup.supportCompl_subset_regularLocus h.regular hxJ)
+  fun _ hx => Classical.not_not.1 fun hxJ =>
+    hx (h.isBlowup.supportCompl_subset_regularLocus h.regular hxJ)
 
 /-- If the support of `B` has empty interior, then the complement of the support of the center `J` is nonempty in a nonempty scheme. -/
+omit [IsLocallyNoetherian X] in
 theorem nonempty_supportCompl [Nonempty X] (h : IsStrongResolutionOfPair π J B)
     (hint : interior (B.support : Set X) = ∅) : (supportCompl J : Set X).Nonempty := by
   obtain ⟨x, hx⟩ := (interior_eq_empty_iff_dense_compl.1 hint).nonempty
