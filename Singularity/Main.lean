@@ -28,6 +28,7 @@ import Singularity.Statements.OneBlowup
 import Singularity.Statements.CubeFrame
 import Singularity.Statements.Codim
 import Singularity.Statements.PropertyR
+import Singularity.Statements.Toric
 import Singularity.Statements.LinkPatching
 import Singularity.Statements.Reduction
 import Singularity.Statements.FramePatching
