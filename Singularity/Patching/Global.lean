@@ -12,6 +12,7 @@ This file proves Proposition 10.4.5 of Volume 10 of the handbook: P1, P7 on `L_�
 
 ## Main results
 
+* `PatchingSystem.GlobalHypotheses`: the hypotheses used here, P1, P7 on `L_∅` with no family, and P8, with `PatchingSystem.Hypotheses.globalHypotheses`.
 * `PatchingSystem.hypersurfaceJoin_zero`: `Hyp(0, k)` in the form used here, on `L_∅` with no box.
 * `PatchingSystem.exists_principal`: P7 with no family, on `L_∅`.
 * `PatchingSystem.exists_bump_lt`: a bump with a negative bound on the fibre.
@@ -33,6 +34,30 @@ variable {G : PatchingSystem.{u, v}} {D : ℕ}
 
 open PLFun
 
+variable (G) in
+/-- The hypotheses of Proposition 10.4.5: P1, P7 on `L_∅ = L_{[0]}` with no family besides `K₀`, and P8. -/
+structure GlobalHypotheses : Prop where
+  /-- P1. -/
+  gluing : G.GluingProperty
+  /-- P7 on `L_∅` with `n = 0`. -/
+  principalization : ∀ (K₀ : Set (G.L ∅)) (ψ : G.PLFun ∅) (f : G.L ∅ → ℝ) (s₀ : G.M ∅),
+    f ∈ G.Φ ∅ → G.IsSaturated K₀ → K₀ ⊆ interior (G.VisPL s₀ ψ) →
+    ∃ t₀ : G.M ∅, K₀ ⊆ interior (G.Vis t₀ f) ∩ interior (G.Vis t₀ (G.logFn s₀)) ∧
+      K₀ ∩ interior (G.Vis s₀ f) ⊆ interior (G.Vis s₀ (G.logFn t₀))
+  /-- P8. -/
+  chartsNearFibres : ∀ (w : G.L ∅) (f : G.L ∅ → ℝ), f ∈ G.Φ ∅ →
+    ∃ s : G.M ∅, G.levelFibre w ⊆ interior (G.Vis s f)
+
+/-- P1 to P8 contain the hypotheses of Proposition 10.4.5. -/
+theorem Hypotheses.globalHypotheses (hG : G.Hypotheses D) : G.GlobalHypotheses where
+  gluing := hG.gluingProperty
+  principalization := by
+    intro K₀ ψ f s₀ hf hK₀ h
+    obtain ⟨t₀, -, h0, -⟩ := hG.familyPrincipalization 0 0 K₀ Fin.elim0 ψ (-1) 0 f s₀ Fin.elim0
+      (by norm_num) hf hK₀ (fun l => l.elim0) h (fun l => l.elim0) (fun l => l.elim0)
+    exact ⟨t₀, h0⟩
+  chartsNearFibres := hG.chartsNearFibres
+
 /-- `Hyp(0, k)` on `L_∅`. For `i = 0` the box sets are the sets themselves and the boundary condition is empty. Only the first two conclusions are kept. -/
 theorem hypersurfaceJoin_zero {k : ℕ} (hJ : G.HypersurfaceJoin 0 k) {K : Set (G.L ∅)}
     (hK : G.IsSaturated K) (hKk : G.HasIndepLevels K k) (ψ : G.PLFun ∅) {x y : ℝ} (hxy : x < y)
@@ -53,13 +78,12 @@ theorem hypersurfaceJoin_zero {k : ℕ} (hJ : G.HypersurfaceJoin 0 k) {K : Set (
   exact ⟨x', hxx', hx'y'.trans hy'y, r, hr1, hr2⟩
 
 /-- P7 with no family, on `L_∅`: a model valid on a neighbourhood of a saturated set `K₀` gives a model that sees a given log function there. -/
-theorem exists_principal (hG : G.Hypotheses D) {K₀ : Set (G.L ∅)} (hK₀ : G.IsSaturated K₀)
+theorem exists_principal (hG : G.GlobalHypotheses) {K₀ : Set (G.L ∅)} (hK₀ : G.IsSaturated K₀)
     {s₀ : G.M ∅} (hs₀ : K₀ ⊆ interior (G.Val s₀)) {f : G.L ∅ → ℝ} (hf : f ∈ G.Φ ∅) :
     ∃ t : G.M ∅, K₀ ⊆ interior (G.Vis t f) := by
   have h0 : K₀ ⊆ interior (G.VisPL s₀ (const 0)) :=
     hs₀.trans ((isUnivSeen_const 0).interior_val_subset s₀)
-  obtain ⟨t₀, -, ⟨h1, -⟩, -⟩ := hG.familyPrincipalization 0 0 K₀ Fin.elim0 (const 0) (-1) 0 f
-    s₀ Fin.elim0 (by norm_num) hf hK₀ (fun l => l.elim0) h0 (fun l => l.elim0) (fun l => l.elim0)
+  obtain ⟨t₀, h1, -⟩ := hG.principalization K₀ (const 0) f s₀ hf hK₀ h0
   exact ⟨t₀, fun z hz => (h1 hz).1⟩
 
 /-- A bump at `w` (Lemma 10.3.1(e)) with a negative bound `c` on the fibre. -/
@@ -89,7 +113,7 @@ theorem IsSaturated.inter_exists_le {S : Finset Var} {ι : Type*} {K : Set (G.L 
     exact ⟨u, hu, by rw [(β u).eval_eq_of_mem_levelFibre h]; exact hle⟩
 
 /-- The first part of Proposition 10.4.5: P1, P7 on `L_∅`, P8 and `Hyp(0, k)` give a model that sees `λ` on `K`. -/
-theorem exists_model_of_hypersurfaceJoin (hG : G.Hypotheses D) {k : ℕ}
+theorem exists_model_of_hypersurfaceJoin (hG : G.GlobalHypotheses) {k : ℕ}
     (hJ : G.HypersurfaceJoin 0 k) {K : Set (G.L ∅)} (hK : G.IsSaturated K)
     (hKk : G.HasIndepLevels K k) {lam : G.L ∅ → ℝ} (hlam : lam ∈ G.Φ ∅) :
     ∃ s : G.M ∅, K ⊆ interior (G.Vis s lam) := by
@@ -142,7 +166,7 @@ theorem exists_model_of_hypersurfaceJoin (hG : G.Hypotheses D) {k : ℕ}
       have hw : ∀ (s : G.M ∅) (z : G.L ∅), z ∈ interior (G.Vis s (G.weight lam ψ)) →
           z ∈ interior (G.Vis s lam) ∧ z ∈ interior (G.VisPL s ψ) := fun s z hz => by
         rwa [interior_vis_weight s hlam] at hz
-      obtain ⟨r', hr's, hr'r⟩ := glue_interior hG (K := K') ψ hxx' (s := t₀) (t := r)
+      obtain ⟨r', hr's, hr'r⟩ := glue_interior_of hG.gluing (K := K') ψ hxx' (s := t₀) (t := r)
         (fun z hz => (hw t₀ z (ht₀ ⟨hz.1, le_trans hz.2 hx'y.le⟩)).2)
         (fun z hz => (hw r z (hr1 hz)).2)
         (fun z hz => mem_interior_mt_symm (hr2 hz))
@@ -162,7 +186,7 @@ theorem exists_model_of_hypersurfaceJoin (hG : G.Hypotheses D) {k : ℕ}
   exact ⟨u, hu, le_of_lt hlt⟩
 
 /-- Proposition 10.4.5 (global models). P1, P7 on `L_∅`, P8 and `Hyp(0, k)` imply `Glob(k)`. -/
-theorem globalModels_of_hypersurfaceJoin (hG : G.Hypotheses D) {k : ℕ}
+theorem globalModels_of_hypersurfaceJoin (hG : G.GlobalHypotheses) {k : ℕ}
     (hJ : G.HypersurfaceJoin 0 k) : G.GlobalModels k := by
   intro K hK hKk lam hlam
   refine ⟨exists_model_of_hypersurfaceJoin hG hJ hK hKk hlam, fun ψ a' a s₀ ha h₀ => ?_⟩
@@ -178,7 +202,7 @@ theorem globalModels_of_hypersurfaceJoin (hG : G.Hypotheses D) {k : ℕ}
   have hw : ∀ (s : G.M ∅) (z : G.L ∅), z ∈ interior (G.Vis s (G.weight lam ψ)) →
       z ∈ interior (G.Vis s lam) ∧ z ∈ interior (G.VisPL s ψ) := fun s z hz => by
     rwa [interior_vis_weight s hlam] at hz
-  obtain ⟨r', hr's, hr'r⟩ := glue_interior hG (K := K) ψ hax' (s := s₀) (t := r)
+  obtain ⟨r', hr's, hr'r⟩ := glue_interior_of hG.gluing (K := K) ψ hax' (s := s₀) (t := r)
     (fun z hz => (h₀ ⟨hz.1, le_trans hz.2 hx'a.le⟩).2)
     (fun z hz => (hw r z (hr1 hz)).2)
     (fun z hz => mem_interior_mt_symm (hr2 hz))

@@ -50866,3 +50866,51 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 10.5.3 of the handbook: P1 is needed. A patching system satisfies P2 to P8, with D = 1 in P3, P1 fails, and the conclusion of the abstract patching theorem fails. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.GluingProperty
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.5 of the handbook: the gluing hypothesis P1 of Definition 10.1.9 on its own.'
+    - name: Singularity.Patching.PatchingSystem.glue_interior_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.5(a) of the handbook, gluing two models with interiors, from P1 alone. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.GlobalHypotheses
+      kind: structure
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.5 of the handbook: its hypotheses P1, P7 on L_0 with no family, and P8.'
+    - name: Singularity.Patching.PatchingSystem.Hypotheses.globalHypotheses
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.5 of the handbook: P1 to P8 contain its hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.RankOneHypotheses
+      kind: structure
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.2.4 of the handbook: its hypotheses P1, P3 with D = 1, P7 on L_0 with no family, and P8.'
+    - name: Singularity.Patching.PatchingSystem.Hypotheses.rankOneHypotheses
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.2.4 of the handbook: P1 to P8 with D at most 1 contain its hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.RankOneHypotheses.exists_eval_eq_rat
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.2.4 of the handbook, Step 1: under P3 with D = 1 every PL function takes rational values on L_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.RankOneHypotheses.exists_join
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.2.4 of the handbook, Step 2: two models glue across an irrational level of a PL function over a compact set, where nothing has to match. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.RankOneHypotheses.hypersurfaceJoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.2.4 of the handbook: Hyp(0, k) holds for every k under its hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.RankOneHypotheses.globalModels
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.2.4 of the handbook: Glob(k) holds for every k under its hypotheses, by Proposition 10.4.5. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.rankOne_patching
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.2.4 of the handbook, the case D = 1: P1, P3 with D = 1, P7 on L_0 with no family, and P8 give the conclusion of Theorem 10.2.1. The proof does not use P2, P4, P5 or P6. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.exists_visible_univ_of_rankOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.2.4 of the handbook, the absolute form: under its hypotheses every log function on L_0 is seen everywhere by one model. The axioms are propext, Classical.choice and Quot.sound.'

@@ -55,7 +55,7 @@ theorem globalModels_zero_of_steps (hG : G.Hypotheses D)
     (h₃ : ∀ i k : ℕ, G.PointFilling i k → G.HypersurfaceJoin (i + 1) k → G.SphereFilling i k)
     (h₄ : ∀ i k : ℕ, i + 1 ≤ k → G.PointFilling i k) :
     G.GlobalModels 0 :=
-  globalModels_of_hypersurfaceJoin hG
+  globalModels_of_hypersurfaceJoin hG.globalHypotheses
     (h₂ 0 0 (sphereFilling_of_steps hG h₂ h₃ h₄ D 1 0 (by omega) le_rfl))
 
 end PatchingSystem

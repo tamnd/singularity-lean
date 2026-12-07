@@ -11,6 +11,8 @@ This file proves Lemma 10.3.5 of Volume 10 of the handbook: the gluing hypothesi
 
 ## Main results
 
+* `PatchingSystem.GluingProperty`: the gluing hypothesis P1 on its own, and `PatchingSystem.Hypotheses.gluingProperty`.
+* `PatchingSystem.glue_interior_of`: (a) from P1 alone.
 * `PatchingSystem.glue_interior`: (a), two models that see a PL function `ψ` on a neighbourhood of `K ∩ {ψ ≤ c}`, resp. of `K ∩ {ψ ≥ b}`, and match on a neighbourhood of the band, glue to one model.
 * `PatchingSystem.glue_collar`: (b), gluing along a level of a universally seen PL function over a compact set.
 -/
@@ -29,8 +31,21 @@ variable {G : PatchingSystem.{u, v}} {S : Finset Var} {D : ℕ}
 
 open PLFun
 
-/-- Lemma 10.3.5(a), gluing with interiors. -/
-theorem glue_interior (hG : G.Hypotheses D) {K : Set (G.L S)} (ψ : G.PLFun S) {b c : ℝ}
+variable (G) in
+/-- The gluing hypothesis P1 on its own: two models that match on a band of a PL function glue to one model. It is the field `gluing` of `Hypotheses`. -/
+def GluingProperty : Prop :=
+  ∀ {S : Finset Var} (C : Set (G.L S)) (ψ : G.PLFun S) (x y : ℝ) (s t : G.M S), x < y →
+    C ∩ {z | ψ.eval z ≤ y} ⊆ G.VisPL s ψ → C ∩ {z | x ≤ ψ.eval z} ⊆ G.VisPL t ψ →
+    C ∩ {z | x ≤ ψ.eval z ∧ ψ.eval z ≤ y} ⊆ G.Mt s t →
+    ∃ r : G.M S, C ∩ {z | ψ.eval z ≤ y} ⊆ G.Mt r s ∧ C ∩ {z | x ≤ ψ.eval z} ⊆ G.Mt r t
+
+/-- P1 as a field of `Hypotheses`. -/
+theorem Hypotheses.gluingProperty (hG : G.Hypotheses D) : G.GluingProperty := by
+  intro S C ψ x y s t hxy hs ht hst
+  exact hG.gluing C ψ x y s t hxy hs ht hst
+
+/-- Lemma 10.3.5(a), gluing with interiors, from P1 alone. -/
+theorem glue_interior_of (hglue : G.GluingProperty) {K : Set (G.L S)} (ψ : G.PLFun S) {b c : ℝ}
     (hbc : b < c) {s t : G.M S}
     (hs : K ∩ {z | ψ.eval z ≤ c} ⊆ interior (G.VisPL s ψ))
     (ht : K ∩ {z | b ≤ ψ.eval z} ⊆ interior (G.VisPL t ψ))
@@ -64,7 +79,7 @@ theorem glue_interior (hG : G.Hypotheses D) {K : Set (G.L S)} (ψ : G.PLFun S) {
       · exact Or.inl h
       · rw [not_or, not_lt, not_lt] at h
         exact Or.inr (hst ⟨hz, by linarith [h.1], by linarith [h.2]⟩)
-  obtain ⟨r, hrs, hrt⟩ := hG.gluing C' ψ x y s t hxy
+  obtain ⟨r, hrs, hrt⟩ := hglue C' ψ x y s t hxy
     (fun z hz => by
       rcases hz.1.1 with h | h
       · exact absurd hz.2 (not_le.mpr h)
@@ -98,6 +113,16 @@ theorem glue_interior (hG : G.Hypotheses D) {K : Set (G.L S)} (ψ : G.PLFun S) {
       have h2 : z ∈ interior (G.Mt s t) :=
         hst ⟨hz.1, hz.2, by linarith [not_lt.mp h]⟩
       exact mem_interior_mt_trans h1 h2
+
+/-- Lemma 10.3.5(a), gluing with interiors. -/
+theorem glue_interior (hG : G.Hypotheses D) {K : Set (G.L S)} (ψ : G.PLFun S) {b c : ℝ}
+    (hbc : b < c) {s t : G.M S}
+    (hs : K ∩ {z | ψ.eval z ≤ c} ⊆ interior (G.VisPL s ψ))
+    (ht : K ∩ {z | b ≤ ψ.eval z} ⊆ interior (G.VisPL t ψ))
+    (hst : K ∩ {z | b ≤ ψ.eval z ∧ ψ.eval z ≤ c} ⊆ interior (G.Mt s t)) :
+    ∃ r : G.M S, K ∩ {z | ψ.eval z ≤ c} ⊆ interior (G.Mt r s) ∧
+      K ∩ {z | b ≤ ψ.eval z} ⊆ interior (G.Mt r t) :=
+  glue_interior_of hG.gluingProperty ψ hbc hs ht hst
 
 /-- Lemma 10.3.5(b), gluing along a level of a universally seen PL function over a compact set. -/
 theorem glue_collar (hG : G.Hypotheses D) {C : Set (G.L S)} (hC : IsCompact C)
