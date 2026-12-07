@@ -710,7 +710,7 @@ status:
     - name: Singularity.hasGlobalR_of_hasPropertyRAt
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P, Propositions 11.3.3, 11.3.6 and 11.4.1 and the abstract patching theorem give Theorem 11.2.4, by lexicographic induction on mu over the frames of effective dimension at most n. The abstract patching theorem (Theorem 10.2.1) is a hypothesis.'
+      note: 'Milestone M2, issue #1432. Statement P, Propositions 11.3.3, 11.3.6 and 11.4.1 and the abstract patching theorem give Theorem 11.2.4, by lexicographic induction on mu over the frames of effective dimension at most n.'
     - name: Singularity.Patching.PatchingSystem.LocalBoxAt
       kind: definition
       status: proved
@@ -766,7 +766,7 @@ status:
     - name: Singularity.LinkFrame.FrameSystem.hasGlobalR
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 11.3.6: if the patching system of a frame satisfies P1 to P8, the frame has global property (R). The abstract patching theorem (Theorem 10.2.1) is a hypothesis.'
+      note: 'Milestone M2, issue #1432. Proposition 11.3.6: if the patching system of a frame satisfies P1 to P8, the frame has global property (R), by the abstract patching theorem (Theorem 10.2.1).'
     - name: Singularity.seminorm_add_le_max
       kind: theorem
       status: proved
