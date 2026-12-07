@@ -1719,6 +1719,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The cone on primitive linearly independent integer vectors is regular exactly when the half-open parallelepiped they span has no lattice point but 0.'
+    - name: Singularity.Toric.sum_mem_intrinsicInterior
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. A positive combination of linearly independent integer vectors lies in the relative interior of the cone they span.'
+    - name: Singularity.Toric.latticePoints_ncard_lt
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. For v a combination of a set K of generators with coefficients strictly between 0 and 1 and v outside the cone on t, the half-open parallelepiped of t and v has fewer lattice points than that of t and K.'
+    - name: Singularity.Toric.exists_star_vector
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. A fan of simplicial cones that is not regular has a primitive vector in the relative interior of a cone of the fan that is not regular, with coefficients strictly between 0 and 1.'
+    - name: Singularity.Toric.fanMult_lt
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. One star subdivision of a simplicial fan at such a vector lowers the multiset of the multiplicities of its cones in the Dershowitz-Manna order.'
+    - name: Singularity.IsStarSequence.exists_isRegularFan
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The existence part of Theorem 6.5.3(3) for fans of simplicial cones: such a fan has a sequence of star subdivisions at primitive vectors in the relative interiors of cones that are not regular, ending in a regular fan.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved

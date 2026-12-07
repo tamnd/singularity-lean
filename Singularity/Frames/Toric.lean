@@ -7,6 +7,7 @@ import Singularity.Frames.Toric.PerronZariski
 import Singularity.Frames.Toric.Projective
 import Singularity.Frames.Toric.StarSequence
 import Singularity.Frames.Toric.StarSubdivision
+import Singularity.Frames.Toric.Termination
 
 /-!
 # Toric resolution
@@ -20,4 +21,5 @@ This folder proves the combinatorial theorems of toric resolution, Sections 6.4 
 * `StarSubdivisionProjective.simplicial`: Theorem 6.5.3(1) for fans of simplicial cones.
 * `IsStarSequence.simplicial`: part of Theorem 6.5.3(3) for fans of simplicial cones.
 * `Toric.isRegular_cone_iff`: a simplicial cone is regular exactly when its parallelepiped has no lattice point but 0.
+* `IsStarSequence.exists_isRegularFan`: the existence part of Theorem 6.5.3(3) for fans of simplicial cones.
 -/
