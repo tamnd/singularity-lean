@@ -893,6 +893,7 @@ import Singularity.Valuation.T5QFTaylorCoeff
 import Singularity.Valuation.T5KrasnerTower
 import Singularity.Valuation.T5RSplit
 import Singularity.Valuation.T5QThree
+import Singularity.Valuation.T5QFChain
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5FullGoodRing
 import Singularity.Valuation.T5KindOneM

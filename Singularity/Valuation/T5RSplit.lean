@@ -62,7 +62,7 @@ variable {k F Ω : Type*} [Field k] [Field F] [Field Ω] [Algebra k F] [Algebra 
   [IsScalarTower k F Ω]
 
 variable (k) in
-/-- **The open parts of Setting (H)** (Volume 9 of the handbook: Definition 9.96.1, Construction 9.96.9 and Lemma 9.100.5; leaf R-L9100). The element `t` has a Krasner tower over `B` (`T5QFLevelState.IsKrasnerTower`), and for each level `V` of `IsQFLevel` the charts of `V` refine each state to a state with the Taylor data (`QFTaylorChoice`) and the coefficients (`QFCoeffChoice`) of this level (`T5QFLevelState.IsQFChartRefinement`). This is a definition of a proposition, not an axiom. It is open in Lean. -/
+/-- **The open parts of Setting (H)** (Volume 9 of the handbook: Definition 9.96.1, Construction 9.96.9 and Lemma 9.100.5; leaf R-L9100). The element `t` has a Krasner tower over `B` (`T5QFLevelState.IsKrasnerTower`), and for each level `V` of `IsQFLevel` the charts of `V` refine each state to a state with the Taylor data (`QFTaylorChoice`) and the coefficients (`QFCoeffChoice`) of this level (`T5QFLevelState.IsQFChartRefinement`). This is a definition of a proposition, not an axiom. It asks for the charts of every `π` with `v(π) < v(t - b)`, which is more than the handbook gives: `T5QFChain.not_qfSettingH_of_level` proves that it fails as soon as a level has an element that generates it over `F` and has a second conjugate over `F`. The corrected form is `T5QFChain.QFSettingHOne`. -/
 def QFSettingH (W : ValuationSubring Ω) (B : IntermediateField k F) (t : F) : Prop :=
   T5QFLevelState.IsKrasnerTower W B t ∧
     ∀ (S : Finset F) (G : IntermediateField F Ω), G ∈ henselExt F W →
@@ -206,7 +206,7 @@ end Facts
 
 section Chain
 
-/-- **The QF chain on the data of T5-R** (Volume 9 of the handbook: Lemma 9.100.5 with Construction 9.96.9 and Theorem 9.100.12; leaf R-L9100). For each field of the data of T5-R in the class `T5CPTwoPrime.krasnerClassGeTwo` there is a pair `(E_j, t_i)` of the data (`T5SupportedModification.IsLevelPair`) with the open parts of Setting (H) (`QFSettingH`). In the handbook this is the pair of the Krasner order: `t_i` is Krasner approximable over `E_j`. This is a definition of a proposition, not an axiom. It is open in Lean. -/
+/-- **The QF chain on the data of T5-R** (Volume 9 of the handbook: Lemma 9.100.5 with Construction 9.96.9 and Theorem 9.100.12; leaf R-L9100). For each field of the data of T5-R in the class `T5CPTwoPrime.krasnerClassGeTwo` there is a pair `(E_j, t_i)` of the data (`T5SupportedModification.IsLevelPair`) with the open parts of Setting (H) (`QFSettingH`). In the handbook this is the pair of the Krasner order: `t_i` is Krasner approximable over `E_j`. This is a definition of a proposition, not an axiom. By `T5QFChain.not_qfSettingH_of_level` it fails on each pair with a level of degree at least 2, which the Krasner pair of the handbook has. The corrected forms are `T5QFChain.QFChainSettingHOne` and `T5QFChain.QFChainChoices`. -/
 def QFChainSettingH (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
@@ -336,7 +336,7 @@ theorem propertyMSecondLevel_iff_classORBiM (h : CorollaryInputs.{u} p) :
 * `h₂`: (SEP-NG) at `τ = 2` (`T5SepNG.SeparableNoGoodPairTauTwo`, leaf HR-NG2).
 * `h₁`: (SEP-NG) at `τ = 1` (`T5SepNG.SeparableNoGoodPairTauOne`, leaf HR-NG1).
 
-The leaf R-CP2 is not a hypothesis: Corollary 9.100.17 gives it from the QF chain (`classONTwoDisc_of_corollaryInputs`). -/
+The leaf R-CP2 is not a hypothesis: Corollary 9.100.17 gives it from the QF chain (`classONTwoDisc_of_corollaryInputs`). The hypothesis `hQF` fails in the situation of the handbook (`T5QFChain.not_qfSettingH_of_level`); `T5QFChain.targetT5_of_qfChainChoices` is this theorem with the corrected leaf `T5QFChain.QFChainChoices`. -/
 theorem targetT5_of_classORBiM (hO2 : ClassOTwoEmpty.{u} p)
     (hN1 : T5TauAlgebraic.ClassONOneCl.{u} p) (hR : ClassORBiM.{u} p)
     (hQF : QFChainSettingH.{u} p)
