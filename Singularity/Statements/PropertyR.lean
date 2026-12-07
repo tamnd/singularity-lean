@@ -27,7 +27,9 @@ This file states property (R) at a valuative point of the link of a frame (Defin
 
 The three clauses are stated as in the book. Control `I ▷_w J` is `ControlsAt` with the boundary of the frame, the level fibre is `LinkFrame.levelFibre`, and the stable chart relation is `LinkFrame.StableChartRel` (Definition 11.1.8).
 
-Clause (R2) speaks of the cube frames `A_{[i]}` and `A_{[i] ∪ U}`. A cube frame is data that is unique up to isomorphism (see `Singularity.Statements.CubeFrame`). The clause takes any cube frame `C` for `[i]` and the stable ideal `Ξ` on it, and asks for a cube frame `C'` for `[i] ∪ U` with a map `q` to `C` that commutes with the projections and the coordinates. The restriction `Ξ|` of `Ξ` is the pullback of `Ξ` along `q`, and the ideal `J` of `A` is read on `C'` as its pullback along the projection. Both are stated on stalks. A point of the link of `C` lies over `Fib(w)` if it lies over a point of `Fib(w)` for the projection. The interior of the good locus is taken in the link of `C`.
+Clause (R2) speaks of the cube frames `A_{[i]}` and `A_{[i] ∪ U}`. A cube frame is data that is unique up to isomorphism (see `Singularity.Statements.CubeFrame`). The clause takes any cube frame `C` for `[i]` and the stable ideal `Ξ` on it, and asks for a cube frame `C'` for `[i] ∪ U` with a map `q` to `C` that commutes with the projections and the coordinates. The restriction `Ξ|` of `Ξ` is the pullback of `Ξ` along `q`, and the ideal `J` of `A` is read on `C` and on `C'` as its pullbacks `J₀` and `J'` along the projections. All three are stated on stalks. A point of the link of `C` lies over `Fib(w)` if it lies over a point of `Fib(w)` for the projection.
+
+The hypothesis of (R2) asks that `Ξ` controls `J₀` on a neighbourhood of the points over `Fib(w)` with `(ℓ_l(z))_{l < i} ∈ Q`, and the interior is taken in the link of `C`. It does not ask only that these points lie in the interior of the good locus of `Ξ`. With that weaker hypothesis (R2) fails for the trivial frame of `(𝔸², V(x))` with `J = (x, y)` and `Ξ = 𝒪`.
 
 Clause (R3) asks for an approximate additive flow `θ` at a valuation `v` equivalent to `w`. The book asks that `θ` is compatible with `π` and normalized by the flows of the chain. The sources do not define normalization, and `LinkFrame` does not state it either, so it is left out. Compatibility with `π` and with the torus is `IsChainExtension`: `θ` maps `K_ℓ` into `K_{ℓ + m χ}` in degree `m` for a character `χ`, and `|θ_m(g)|_w Λ^m ≤ |π|_w` for the germs `g` of `π` at the centre of `w`. It is stated at `w` only, because `θ` is given at a valuation and not on `X`. The orbit field of the chain followed by `θ` must have larger transcendence degree than the orbit field of the chain, at the centre of `w`. The characteristic of `K` is `p` because `K` contains `k`, so `IsApproximateAdditiveFlow` is stated under the hypothesis `ExpChar K p`.
 
@@ -73,14 +75,15 @@ def IsChainExtension (w : A.Link) (θ : A.X.functionField →+* PowerSeries A.X.
   ∀ g ∈ stalkIdeal A.boundary w.centre, ∀ m : ℕ, 0 < m →
     w.NormLE (coeff m (θ (algebraMap _ _ g))) (w.idealNorm A.boundary / (Λ : ℝ) ^ m)
 
-/-- Clause (R2) of property (R) at the point `w` (Definition 8.4.1): charts over boxes on cube frames. Let `i ≥ 0`, `Q ⊆ (-1, 0)^i` compact and nonempty, `B` a box, `C` a cube frame for `[i]`, and `Ξ` a stable ideal of `C` such that every point `z` over `Fib(w)` with `(ℓ_l(z))_{l < i} ∈ Q` lies in the interior of the good locus of `Ξ`. Let `J` be a stable ideal of `A`. Then there are a finite set `U` of auxiliary variables, values `c_u ∈ (-N_u, 0)`, a cube frame `C'` for `[i] ∪ U` over `C`, and a stable ideal `W` of `C'`, such that every point `z` over `Fib(w)` with `ℓ_U(z) = c` and `(ℓ_l(z))_{l < i} ∈ B` has `W ▷_z J`, and `ρ(Ξ|, W; z)` if moreover `(ℓ_l(z))_{l < i} ∈ Q`. -/
+/-- Clause (R2) of property (R) at the point `w` (Definition 8.4.1): charts over boxes on cube frames. Let `i ≥ 0`, `Q ⊆ (-1, 0)^i` compact and nonempty, `B` a box, `C` a cube frame for `[i]`, `Ξ` a stable ideal of `C` and `J` a stable ideal of `A`, read on `C` as its pullback `J₀` along the projection. Assume that every point `z` over `Fib(w)` with `(ℓ_l(z))_{l < i} ∈ Q` lies in the interior of the set where `Ξ` controls `J₀`. Then there are a finite set `U` of auxiliary variables, values `c_u ∈ (-N_u, 0)`, a cube frame `C'` for `[i] ∪ U` over `C`, and a stable ideal `W` of `C'`, such that every point `z` over `Fib(w)` with `ℓ_U(z) = c` and `(ℓ_l(z))_{l < i} ∈ B` has `W ▷_z J`, and `ρ(Ξ|, W; z)` if moreover `(ℓ_l(z))_{l < i} ∈ Q`. -/
 def ChartsOverBoxesAt (p : ℕ) (w : A.Link) : Prop :=
   ∀ (i : ℕ) (Q : Set (Fin i → ℝ)) (B : Patching.Box)
-    (C : A.CubeFrame (Patching.cubeVars i)) (Ξ : C.frame.X.IdealSheafData),
+    (C : A.CubeFrame (Patching.cubeVars i)) (Ξ : C.frame.X.IdealSheafData)
+    (J : A.X.IdealSheafData) (J₀ : C.frame.X.IdealSheafData),
     IsCompact Q → Q.Nonempty → (∀ r ∈ Q, ∀ l, -1 < r l ∧ r l < 0) → C.frame.IsStable Ξ →
+    A.IsStable J → (∀ z, stalkIdeal J₀ z = pullbackIdealAt C.proj J z) →
     (∀ z : C.frame.Link, C.IsOver (A.levelFibre w) z → C.cubeCoords i z ∈ Q →
-      z ∈ interior {z' : C.frame.Link | IsGoodAt p C.frame.boundary Ξ z'.toBethPoint}) →
-    ∀ J : A.X.IdealSheafData, A.IsStable J →
+      z ∈ interior {z' : C.frame.Link | ControlsAt p C.frame.boundary Ξ J₀ z'.toBethPoint}) →
     ∃ (U : Finset Patching.Var) (c : Patching.Var → ℝ)
       (C' : A.CubeFrame (Patching.cubeVars i ∪ U)) (q : C'.frame.X ⟶ C.frame.X),
       (∀ u ∈ U, u.IsAux) ∧ (∀ u ∈ U, -u.bound < c u ∧ c u < 0) ∧ C'.Restricts C q ∧
