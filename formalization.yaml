@@ -53402,6 +53402,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.4(2) of the handbook (map node SG0V102308): K/K_{B_0} is separable for a finite p-independent set B_0.'
+    - name: Singularity.mem_of_expansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Lemma 23.1.2(c) of the handbook (map node SG0V102302): if E is separably placed in K, B_0 is a finite subset of E that is p-independent in K and z in E is sum of c_alpha^p b^alpha with c_alpha in K, then every c_alpha lies in E.'
     - name: Singularity.le_pClosure
       kind: theorem
       status: proved
