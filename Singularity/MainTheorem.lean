@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.MainTheorem.CenterLift
 import Singularity.MainTheorem.Conditional
 import Singularity.MainTheorem.Corollaries
 import Singularity.MainTheorem.Inputs
@@ -26,5 +27,6 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `resolution_of_finiteType_over_perfect`: Theorem 22.1.4, over fields finitely generated over a perfect field.
 * `logResolution_of_statements`, `monomialPrincipalization_of_statements`: Corollaries 22.2.1 and 22.2.2.
 * `resolution_of_perfect`: Corollary 22.2.3.
+* `exists_valuationSubring_lift_spec`: the center of a valuation of any rank on a modification of `Spec A`, Step 4 of the proof of Corollary 22.2.5.
 * `statementM_one_and_statementF_one`: Proposition 22.3.1, Statements `M_1(k)` and `F_1(k)` for every field `k`.
 -/

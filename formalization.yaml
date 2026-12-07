@@ -54698,6 +54698,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Corollary 22.2.3 of Volume 10 (map node SG0V10010N), perfect ground fields: under the hypotheses of Theorem 22.1.1 over a perfect field k, the conclusions of Theorem 22.1.1 hold, and every regular W proper over a variety over k is smooth over k with the components of each snc divisor on it smooth over k. This covers W and the divisor of each conclusion of Theorem 22.1.1 and Corollaries 22.2.1 and 22.2.2. Steps 1 to 5 of the proof of Theorem 12.3.1 over k and Lemma 8.1.2(1) are named hypotheses.'
+    - name: Singularity.exists_valuationSubring_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Step 4 of the proof of Corollary 22.2.5 of Volume 10, the valuative criterion over an open set: if p : Y -> X is universally closed and an isomorphism over an open set U, and V is a valuation ring of a field K, then a morphism Spec V -> X whose generic point maps into U lifts to Y.'
+    - name: Singularity.exists_valuationSubring_lift_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Step 4 of the proof of Corollary 22.2.5 of Volume 10: for a domain A with fraction field K, a universally closed p : Y -> Spec A that is an isomorphism over a nonempty open set, and a valuation ring V of K of any rank containing A, the morphism Spec V -> Spec A lifts to Y. The image of the closed point is the center of V on Y.'
     - name: Singularity.isAffineModel_integralClosureModel
       kind: theorem
       status: proved
