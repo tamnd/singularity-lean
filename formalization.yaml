@@ -646,7 +646,7 @@ status:
     - name: Singularity.LinkFrame.ChartsOverBoxesAt
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 8.4.1, clause (R2) of property (R) at a point: charts over boxes on cube frames with the stable chart relation.'
+      note: 'Milestone M2, issue #1432. Definition 8.4.1, clause (R2) of property (R) at a point: charts over boxes on cube frames with the stable chart relation. The hypothesis is control of J by the stable ideal of the cube frame near the points over the level fibre, not the good locus of that ideal.'
     - name: Singularity.LinkFrame.HasPropertyRAt
       kind: definition
       status: proved
