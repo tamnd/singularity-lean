@@ -16,7 +16,7 @@ Let `ν : X̃ ⟶ X` be the normalization, `π` the pullback of the ideal of `B`
 3. For `s` large, `π ^ s` lies in the conductor, and so does `𝔟`. Lemma 12.2.4 gives an ideal `𝔞` on `X` whose blowup is `g ≫ ν`, with support `ν(V(𝔟))`.
 4. For `s ≥ 1` the support of `𝔟` is the support of `π`, which is `ν⁻¹(B)`. Since `ν` is surjective, the support of `𝔞` is `B`, and the preimage of `B` in `W` is the preimage of the support of `π`.
 
-Lean has the algebra of Lemmas 12.2.2 and 12.2.4 (`veronese_eq_pow`, `comap_pow_of_le_map_conductor`) but not their scheme-level forms, which need Proj of a Rees algebra and the normalization of a scheme. So Step 1 enters as the hypothesis that `g` is the blowup along `J`, and Steps 3 and 4 enter as the hypothesis that every ideal inside `π ^ s` descends to `X` in the sense of Lemma 12.2.4. The rest of the proof is here.
+Lean has the algebra of Lemmas 12.2.2 and 12.2.4 (`veronese_eq_pow`, `comap_pow_of_le_map_conductor`) but not their scheme-level forms. Lemma 12.2.2 needs relative Proj over a non-affine base, which Mathlib does not have. Lemma 12.2.4 needs maps into the normalization: a morphism `T ⟶ X` that makes the inverse image of an ideal inside the conductor invertible lifts to `X̃`, by gluing ring maps over the affine opens of `X`. Mathlib's `Scheme.Hom.normalization` only has the universal property for maps out of it. So Step 1 enters as the hypothesis that `g` is the blowup along `J`, and Steps 3 and 4 enter as the hypothesis that every ideal inside `π ^ s` descends to `X` in the sense of Lemma 12.2.4. The rest of the proof is here.
 
 ## Main results
 
