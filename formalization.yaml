@@ -255,6 +255,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. An absolutely thick valuation is thick over every k.'
+    - name: Singularity.HahnField.orderTop_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. For a pseudo Cauchy family of Hahn series, v(a sigma - a rho) does not depend on sigma > rho.'
+    - name: Singularity.HahnField.limit
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. The limit of a pseudo Cauchy family of Hahn series, built coefficient by coefficient in the proof of Theorem 5.1.5(a).'
+    - name: Singularity.HahnField.orderTop_limit_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Theorem 5.1.5(a): v(limit - a rho) = v(a sigma - a rho) for rho < sigma, when the index set has no largest element.'
+    - name: Singularity.HahnField.exists_orderTop_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Theorem 5.1.5(a) for the order of Hahn series over any ring of coefficients: a pseudo Cauchy family has a limit.'
+    - name: Singularity.HahnField.exists_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Theorem 5.1.5(a) for any valuation of the Hahn field that compares as the order: every pseudo Cauchy sequence of Definition 4.6.1 has a limit.'
+    - name: Singularity.HahnField.toValuation_addVal_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The valuation HahnSeries.addVal compares as the order, reversed, in multiplicative form.'
+    - name: Singularity.HahnField.exists_isPseudoLimit_addVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Theorem 5.1.5(a): in the Hahn field R((t^Gamma)) every pseudo Cauchy sequence has a limit. That the field is maximally complete in the sense of Definition 4.6.3 is Corollary 4.6.5(a), not proved here.'
+    - name: Singularity.Charts.absVal_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The absolute value exp(-ord f) of the field of Definition 5.2.2 compares as the order, reversed.'
+    - name: Singularity.Charts.exists_isPseudoLimit_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Theorem 5.1.5(a) for the field of Definition 5.2.2 with its absolute value: every pseudo Cauchy sequence has a limit.'
     - name: Singularity.ApproximateAdditiveFlowFFiniteInDim.perfect
       kind: theorem
       status: proved
