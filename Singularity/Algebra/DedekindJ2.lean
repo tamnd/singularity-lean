@@ -2,9 +2,9 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Algebra.Normalization
 import Singularity.Scheme.RegularLocusJ2
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.Polynomial.IsIntegral
 import Mathlib.RingTheory.Algebraic.Integral
 import Mathlib.RingTheory.DedekindDomain.Basic
 
@@ -22,7 +22,6 @@ The second case uses only that `A` is a regular domain of characteristic `0` tha
 
 ## Main results
 
-* `Singularity.Algebra.isIntegrallyClosed_mvPolynomial`: a polynomial ring in finitely many variables over an integrally closed domain is integrally closed.
 * `Singularity.Algebra.exists_ne_zero_basicOpen_subset_regularLocus_of_isAlgebraic`: generic regularity for a domain of finite type and algebraic over a regular integrally closed domain of characteristic `0`.
 * `Singularity.Algebra.exists_ne_zero_basicOpen_subset_regularLocus_of_injective`: generic regularity for a domain of finite type over a regular integrally closed domain `R` of characteristic `0`, when the map from `R` is injective.
 * `Singularity.Algebra.exists_ne_zero_basicOpen_subset_regularLocus_of_isDedekindDomain`: generic regularity for a domain of finite type over a Dedekind domain whose field of fractions has characteristic `0`.
@@ -48,21 +47,6 @@ open scoped nonZeroDivisors
 universe u
 
 namespace Singularity.Algebra
-
-/-- A polynomial ring in `n` variables over an integrally closed domain is integrally closed. The proof is by induction on `n`, with the case of one variable from Mathlib. -/
-theorem isIntegrallyClosed_mvPolynomial_fin (R : Type*) [CommRing R] [IsDomain R]
-    [IsIntegrallyClosed R] (n : ℕ) : IsIntegrallyClosed (MvPolynomial (Fin n) R) := by
-  induction n with
-  | zero => exact IsIntegrallyClosed.of_equiv (MvPolynomial.isEmptyRingEquiv R (Fin 0)).symm
-  | succ n ih =>
-    exact IsIntegrallyClosed.of_equiv (MvPolynomial.finSuccEquiv R n).symm.toRingEquiv
-
-/-- A polynomial ring in finitely many variables over an integrally closed domain is integrally closed. -/
-theorem isIntegrallyClosed_mvPolynomial (R : Type*) [CommRing R] [IsDomain R]
-    [IsIntegrallyClosed R] (σ : Type*) [Finite σ] : IsIntegrallyClosed (MvPolynomial σ R) := by
-  obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin σ
-  have := isIntegrallyClosed_mvPolynomial_fin R n
-  exact IsIntegrallyClosed.of_equiv (MvPolynomial.renameEquiv R e).symm.toRingEquiv
 
 /-- Generic regularity over a regular base, for an algebraic extension. Let `R` be a regular domain of characteristic `0` that is integrally closed. Let `D` be a domain of finite type over `R`, such that `R → D` is injective and `D` is algebraic over `R`. Then there is `f ≠ 0` in `D` such that `D(f)` is in the regular locus of `D`.
 

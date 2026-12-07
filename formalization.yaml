@@ -1119,6 +1119,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.3.1 (D1): p_RS p_TS = p_RT.'
+    - name: Singularity.injective_stalkMap_of_flat
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the maps of local rings of a flat morphism are injective.'
+    - name: Singularity.stalkEquivLocalization
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the local ring of an affine scheme Y at a prime p of Γ(Y, ⊤) is the localization at p.'
+    - name: Singularity.isOpenImmersion_affineSpace_map
+      kind: instance
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the map 𝔸(n; Y) → 𝔸(n; X) induced by an open immersion is an open immersion.'
+    - name: Singularity.exists_affineSpace_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: a point of 𝔸(n; X) over an open set U of X comes from 𝔸(n; U).'
+    - name: Singularity.exists_ringEquiv_stalk_affineSpace
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the local ring of 𝔸(n; X) over an affine open set Spec B is a localization of B[t] at a prime.'
+    - name: Singularity.isVariety_affineSpace
+      kind: instance
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: X_S = X × 𝔸^S is a variety.'
+    - name: Singularity.isIntegrallyClosed_stalk_affineSpace
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the local rings of X × 𝔸^S are integrally closed.'
+    - name: Singularity.mem_regularLocus_affineSpace
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the points of X × 𝔸^S over the regular locus of X are regular.'
+    - name: Singularity.compl_support_comap_subset_regularLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: X × 𝔸^S is regular off π𝒪.'
+    - name: Singularity.exists_stalkIdeal_comap_eq_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the boundary π𝒪 of X × 𝔸^S is invertible.'
     - name: Singularity.BethPoint.NormLE.comap
       kind: theorem
       status: proved

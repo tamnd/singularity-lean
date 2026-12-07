@@ -7,6 +7,7 @@ import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import Mathlib.RingTheory.Algebraic.Integral
 import Mathlib.FieldTheory.Perfect
+import Mathlib.RingTheory.Polynomial.IsIntegral
 
 /-!
 # Finiteness of the normalization, the separable case
@@ -20,6 +21,8 @@ The proof has three steps.
 3. An element of `Frac A` that is integral over `A` is integral over `P`, because `A` is integral over `P`. Thus the integral closure of `A` is a `P`-submodule of a Noetherian `P`-module, so it is finite over `P`, and so it is finite over `A`.
 
 The general case in characteristic `p` needs a purely inseparable extension of `Frac P`. It is in `Singularity/Algebra/NormalizationCharP.lean`, which uses `finite_integralClosure_of_finite_of_finite` from this file.
+
+The file also proves that a polynomial ring in finitely many variables over an integrally closed domain is integrally closed (`isIntegrallyClosed_mvPolynomial`), by induction on the number of variables from the case of one variable in Mathlib.
 -/
 
 open Module
@@ -72,5 +75,20 @@ theorem finite_integralClosure_of_charZero (k A : Type u) [Field k] [CharZero k]
   have : Algebra.IsSeparable (FractionRing (MvPolynomial (Fin s) k)) (FractionRing A) :=
     Algebra.IsAlgebraic.isSeparable_of_perfectField
   exact finite_integralClosure_of_finite (MvPolynomial (Fin s) k) A
+
+/-- A polynomial ring in `n` variables over an integrally closed domain is integrally closed. The proof is by induction on `n`, with the case of one variable from Mathlib. -/
+theorem isIntegrallyClosed_mvPolynomial_fin (R : Type*) [CommRing R] [IsDomain R]
+    [IsIntegrallyClosed R] (n : ℕ) : IsIntegrallyClosed (MvPolynomial (Fin n) R) := by
+  induction n with
+  | zero => exact IsIntegrallyClosed.of_equiv (MvPolynomial.isEmptyRingEquiv R (Fin 0)).symm
+  | succ n ih =>
+    exact IsIntegrallyClosed.of_equiv (MvPolynomial.finSuccEquiv R n).symm.toRingEquiv
+
+/-- A polynomial ring in finitely many variables over an integrally closed domain is integrally closed. -/
+theorem isIntegrallyClosed_mvPolynomial (R : Type*) [CommRing R] [IsDomain R]
+    [IsIntegrallyClosed R] (σ : Type*) [Finite σ] : IsIntegrallyClosed (MvPolynomial σ R) := by
+  obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin σ
+  have := isIntegrallyClosed_mvPolynomial_fin R n
+  exact IsIntegrallyClosed.of_equiv (MvPolynomial.renameEquiv R e).symm.toRingEquiv
 
 end Singularity.Algebra
