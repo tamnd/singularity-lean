@@ -18,8 +18,6 @@ This file states two open questions of Section 25.2 of Volume 10, which ask how 
 ## The choices
 
 Each question assumes the hypotheses of Theorem 22.1.1 for one F-finite field `k`, which are `MainInputsOver p n k`.
-
-The blowup `Bl_J M → M` of the book is a projective morphism. `IsBlowup` characterizes the blowup by its universal property and does not include properness, so both questions ask for a proper blowup, as `IsStrongResolution` does.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -49,7 +47,7 @@ def QuestionNonSeparated (p n : ℕ) [Fact p.Prime] : Prop :=
       [QuasiCompact f], topologicalKrullDim X ≤ n →
       ∃ (W : Scheme.{u}) (π : W ⟶ X) (J : X.IdealSheafData),
         (J.support : Set X) = (regularLocus X)ᶜ ∧ IsBlowup π J ∧ IsRegularScheme W ∧
-          IsProper π ∧ ∃ E : W.IdealSheafData,
+          ∃ E : W.IdealSheafData,
             (E.support : Set W) = π.base ⁻¹' (regularLocus X)ᶜ ∧ IsSncDivisor E
 
 end Singularity

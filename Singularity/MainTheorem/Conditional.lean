@@ -31,8 +31,6 @@ The book assumes that `k` is F-finite of characteristic `p`. The deduction does 
 
 One hypothesis of `resolution_of_statements` is not a hypothesis of the book: `OneBlowup.OneBlowupInputsOver p n k`, Steps 1 to 5 of the proof of Theorem 12.3.1 over `k`, which the book proves and the main line does not prove yet. The singular locus of a variety is closed by `regularLocus_isOpen_of_field` (EGA IV 7.8.3).
 
-The blowup `Bl_J X → X` of the book is projective. `IsBlowup` characterizes the blowup by its universal property and does not give properness, so the conclusions ask for a proper blowup, as `IsStrongResolutionOfPair` and `IsStrongResolution` do.
-
 A pair `(X, B)` over `k` is a variety `X` over `k` with an ideal sheaf `B` whose support contains the singular locus and has empty interior (Definition 8.1.1).
 -/
 

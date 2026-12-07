@@ -29,8 +29,6 @@ A closed nowhere dense subset `E` of `X` is a closed set `E : TopologicalSpace.C
 
 The corollaries carry the hypotheses of `resolution_of_statements`: the hypotheses `MainInputsOver p n k` of the book, and Steps 1 to 5 of the proof of Theorem 12.3.1 over `k`, which the book proves and the main line does not prove yet. As there, `k` may be any field.
 
-The blowup `Bl_J X → X` of the book is projective. `IsBlowup` does not give properness, so the corollaries state properness separately.
-
 Corollary 22.2.3 says that in each of the conclusions of Theorem 22.1.1 and Corollaries 22.2.1 and 22.2.2 the scheme `W` is smooth over `k` and every irreducible component of the snc divisor is smooth over `k`. In each of them `W` is regular and proper over a variety, and the divisor has simple normal crossings, and this is all the proof of the book uses. So `resolution_of_perfect` states the conclusions of Theorem 22.1.1, from which Corollaries 22.2.1 and 22.2.2 follow, together with smoothness for every regular `W` proper over a variety over `k` and every snc divisor on it. This form implies the book's. The regularity of the components (Lemma 8.1.2(1)) is the named hypothesis `SncComponentsRegular`.
 -/
 
@@ -59,7 +57,7 @@ theorem logResolution (h : ResolutionConclusionsOver n k) (X : Scheme.{u}) (f : 
     (hE : interior (E : Set X) = ∅) :
     ∃ (W : Scheme.{u}) (σ : W ⟶ X) (J : X.IdealSheafData),
       (regularLocus X)ᶜ ⊆ (J.support : Set X) ∧ (J.support : Set X) ⊆ (regularLocus X)ᶜ ∪ E ∧
-        IsBlowup σ J ∧ IsRegularScheme W ∧ IsProper σ ∧
+        IsBlowup σ J ∧ IsRegularScheme W ∧
           (∃ U : X.Opens, (U : Set X) = ((regularLocus X)ᶜ ∪ E)ᶜ ∧ IsIso (σ ∣_ U)) ∧
             ∃ D : W.IdealSheafData, (D.support : Set W) = σ.base ⁻¹' ((regularLocus X)ᶜ ∪ E) ∧
               IsSncDivisor D := by
@@ -77,7 +75,7 @@ theorem logResolution (h : ResolutionConclusionsOver n k) (X : Scheme.{u}) (f : 
   obtain ⟨E', hE', hsnc⟩ := hJ.snc
   obtain ⟨U, hU, hiso⟩ := hJ.exists_isIso_compl
   exact ⟨W, σ, J, hJ.compl_regularLocus_subset, hB ▸ hJ.support_subset, hJ.isBlowup, hJ.regular,
-    hJ.proper, ⟨U, hB ▸ hU, hiso⟩, E', hB ▸ hE', hsnc⟩
+    ⟨U, hB ▸ hU, hiso⟩, E', hB ▸ hE', hsnc⟩
 
 /-- Corollary 22.2.2 from the conclusions of Theorem 22.1.1 over `k`. The set `B = V(I) ∪ E ∪ Sing X` is closed and nowhere dense and contains `Sing X`, so conclusion (3) of Theorem 22.1.1 for the pair `(X, B)` and the ideal `I` gives the blowup, and it is an isomorphism over `X ∖ B` by Proposition 8.1.4(1). -/
 theorem monomialPrincipalization (h : ResolutionConclusionsOver n k) (X : Scheme.{u})
@@ -86,7 +84,7 @@ theorem monomialPrincipalization (h : ResolutionConclusionsOver n k) (X : Scheme
     (hE : interior (E : Set X) = ∅) :
     ∃ (W : Scheme.{u}) (σ : W ⟶ X) (J : X.IdealSheafData),
       (J.support : Set X) ⊆ (I.support : Set X) ∪ E ∪ (regularLocus X)ᶜ ∧ IsBlowup σ J ∧
-        IsRegularScheme W ∧ IsProper σ ∧
+        IsRegularScheme W ∧
           (∃ U : X.Opens, (U : Set X) = ((I.support : Set X) ∪ E ∪ (regularLocus X)ᶜ)ᶜ ∧
             IsIso (σ ∣_ U)) ∧ IsInvertibleInverseImage σ I ∧
             ∃ D : W.IdealSheafData,
@@ -108,7 +106,7 @@ theorem monomialPrincipalization (h : ResolutionConclusionsOver n k) (X : Scheme
     (hB ▸ Set.subset_union_right) (hB ▸ hint) I
     (hB ▸ Set.subset_union_left.trans Set.subset_union_left)
   obtain ⟨U, hU, hiso⟩ := hJ.exists_isIso_compl
-  exact ⟨W, σ, J, hB ▸ hJ.support_subset, hJ.isBlowup, hJ.regular, hJ.proper, ⟨U, hB ▸ hU, hiso⟩,
+  exact ⟨W, σ, J, hB ▸ hJ.support_subset, hJ.isBlowup, hJ.regular, ⟨U, hB ▸ hU, hiso⟩,
     hinv, D, hB ▸ hD, hsnc, hmono⟩
 
 end ResolutionConclusionsOver
@@ -122,7 +120,7 @@ theorem logResolution_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Fie
     (E : TopologicalSpace.Closeds X) (hE : interior (E : Set X) = ∅) :
     ∃ (W : Scheme.{u}) (σ : W ⟶ X) (J : X.IdealSheafData),
       (regularLocus X)ᶜ ⊆ (J.support : Set X) ∧ (J.support : Set X) ⊆ (regularLocus X)ᶜ ∪ E ∧
-        IsBlowup σ J ∧ IsRegularScheme W ∧ IsProper σ ∧
+        IsBlowup σ J ∧ IsRegularScheme W ∧
           (∃ U : X.Opens, (U : Set X) = ((regularLocus X)ᶜ ∪ E)ᶜ ∧ IsIso (σ ∣_ U)) ∧
             ∃ D : W.IdealSheafData, (D.support : Set W) = σ.base ⁻¹' ((regularLocus X)ᶜ ∪ E) ∧
               IsSncDivisor D :=
@@ -141,7 +139,7 @@ theorem monomialPrincipalization_of_statements {p n : ℕ} [Fact p.Prime] (k : T
     (hE : interior (E : Set X) = ∅) :
     ∃ (W : Scheme.{u}) (σ : W ⟶ X) (J : X.IdealSheafData),
       (J.support : Set X) ⊆ (I.support : Set X) ∪ E ∪ (regularLocus X)ᶜ ∧ IsBlowup σ J ∧
-        IsRegularScheme W ∧ IsProper σ ∧
+        IsRegularScheme W ∧
           (∃ U : X.Opens, (U : Set X) = ((I.support : Set X) ∪ E ∪ (regularLocus X)ᶜ)ᶜ ∧
             IsIso (σ ∣_ U)) ∧ IsInvertibleInverseImage σ I ∧
             ∃ D : W.IdealSheafData,

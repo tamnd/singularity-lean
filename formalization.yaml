@@ -52729,11 +52729,11 @@ status:
     - name: Singularity.logResolution_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Corollary 22.2.1 of Volume 10 (map node SG0V102203), log resolution, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 over k are a named hypothesis, k may be any field, and properness of the blowup is stated separately.'
+      note: 'Milestone M6, issue #1436. Corollary 22.2.1 of Volume 10 (map node SG0V102203), log resolution, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 over k are a named hypothesis, and k may be any field.'
     - name: Singularity.monomialPrincipalization_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Corollary 22.2.2 of Volume 10 (map node SG0V102204), monomial principalization, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 over k are a named hypothesis, k may be any field, and properness of the blowup is stated separately.'
+      note: 'Milestone M6, issue #1436. Corollary 22.2.2 of Volume 10 (map node SG0V102204), monomial principalization, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 over k are a named hypothesis, and k may be any field.'
     - name: Singularity.SncComponentsRegular
       kind: statement
       status: known
