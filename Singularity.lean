@@ -8,6 +8,8 @@ import Singularity.Statements.StrongResolution
 import Singularity.Statements.FunctionField
 import Singularity.Statements.Monomialization
 import Singularity.Statements.Flow
+import Singularity.Statements.StableChart
+import Singularity.Statements.LinkInputs
 import Singularity.Statements.LocalUniformization
 import Singularity.Statements.Fundamental
 import Singularity.Statements.Principalization
