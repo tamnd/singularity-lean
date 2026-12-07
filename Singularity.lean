@@ -846,6 +846,7 @@ import Singularity.Valuation.T5ClosureCoordinate
 import Singularity.Valuation.T5CompletionCoordinate
 import Singularity.Valuation.T5PerfectDescent
 import Singularity.Valuation.T5FirstLevelExtension
+import Singularity.Valuation.T5PerfectDensity
 import Singularity.Valuation.BoundedDerivationExtension
 import Singularity.Valuation.T5DensePurelyInseparable
 import Singularity.Valuation.T5FrobeniusLadder

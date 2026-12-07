@@ -41,7 +41,7 @@ Part T5-HR needs fewer open statements. `Singularity.T5SepNG.targetT5HR_of_sep` 
 
 * `Singularity.T5TermSepHR.SeparableCellTwo`: (SEP) on cell 2.
 * `Singularity.T5SepNG.SeparableNoGoodPairTauTwo`: (SEP-NG) at `τ = 2` (Question 9.99.19).
-* `Singularity.T5SepNG.SeparableNoGoodPairTauOne`: (SEP-NG) at `τ = 1` (Question 9.99.18).
+* `Singularity.T5SepNG.SeparableNoGoodPairTauOne`: (SEP-NG) at `τ = 1` (Question 9.99.18). Section 9.112 of the handbook answers it, and `Singularity.T5PerfectDensity.separableNoGoodPairTauOne_holds` proves it.
 
 This reduction does not use (TERM) or the purely inseparable step HR5. `Singularity.T5SepNG.henselianRationalTargetT5_iff_sep` proves that, relative to the formalization-open statements, T5-HR is equivalent to these three statements.
 
@@ -54,7 +54,6 @@ These named statements are proved in the handbook or in the literature, but not 
 * `Singularity.T5FirstLevel.CompletionRootClosed` (Corollary 9.59.5, part 1, from Corollary 9.24.8).
 * `Singularity.T5FirstCoordinate.SeparableOverFirstLevelOfGenerator` (Proposition 9.59.13, part 1).
 * `Singularity.T5FarFirstCoordinate.GoodPairOfSecondGeneratorSep` (Proposition 9.48.8, part (b), relative to [ER2, Lemma 4.6]).
-* `Singularity.T5FarFirstCoordinate.FirstLevelOfFiniteExtension` (Proposition 9.24.26, part 2, relative to Theorem 4.1.2).
 
 The statements `SecondLevelExchange`, `AlgebraicTypeTermination` and `AlgebraicTypeTerminationCellFour` are false (Theorem 9.71.8). This file uses them only in their refutations.
 
@@ -1050,40 +1049,6 @@ theorem not_isSepAlgMaximal_of_isHenselianPresentation (hGS : GoodPairOfSecondGe
   T5FarFirstCoordinate.not_isSepAlgMaximal_of_isHenselianPresentation
     (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hGS := hGS) (hp := hp) (hW := hW) (hk := hk)
     (hV := hV) (hO := hO) (hP := hP)
-
-end
-
-section
-
-variable {p : ℕ} {k F Ω : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
-  [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
-  [IsScalarTower k F Ω] {V : ValuationSubring F} {W : ValuationSubring Ω} {m : ℕ}
-  {x : Fin m → F} {t₁ t₂ : F}
-
-/-- `T5FarFirstCoordinate.not_finAtE_and_centerConditionE` with `TwoAgainstOne` discharged. -/
-theorem not_finAtE_and_centerConditionE (hFL : FirstLevelOfFiniteExtension.{u} p) (hp : p.Prime)
-    (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
-    (hV : ringKrullDim V = 1) (hO : IsClassOTwo k V W x t₁ t₂) :
-    ¬ (FinAtE k W x t₁ ∧ CenterConditionE k W x t₁) :=
-  T5FarFirstCoordinate.not_finAtE_and_centerConditionE
-    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hFL := hFL) (hp := hp) (hW := hW) (hk := hk)
-    (hV := hV) (hO := hO)
-
-/-- `T5FarFirstCoordinate.end_of_isCenterChain_of_finAtE` with `TwoAgainstOne` discharged. -/
-theorem end_of_isCenterChain_of_finAtE (hFL : FirstLevelOfFiniteExtension.{u} p) (hp : p.Prime)
-    (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
-    (hV : ringKrullDim V = 1) (hO : IsClassOTwo k V W x t₁ t₂) (hF : FinAtE k W x t₁) {j : ℕ}
-    {L : IntermediateField k Ω} {w : Ω}
-    (h : IsCenterChain W (henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange) (firstLevel k W (algebraMap F Ω ∘ x) (algebraMap F Ω t₁)) (algebraMap F Ω t₂) j L w)
-    (hend : IsGoodOver W L w ∨ ¬ ∃ β, IsCenter W (henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange) L w β) :
-    (∃ A : IntermediateField k Ω, ∃ hA : firstLevel k W (algebraMap F Ω ∘ x) (algebraMap F Ω t₁) ≤ A, (∀ z, z ∈ A ↔ z ∈ henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange ∧ IsAlgebraic (adjoin k (insert (algebraMap F Ω t₁) (Set.range (algebraMap F Ω ∘ x)))) z) ∧ j ≤ finrank (firstLevel k W (algebraMap F Ω ∘ x) (algebraMap F Ω t₁)) (extendScalars hA))
-      ∧ ¬ IsGoodOver W L w ∧
-      (¬ ∃ β, IsCenter W (henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange) L w β)
-      ∧ HasFiniteDistance W L w ∧ ¬ HasTranscendentalApproximationType W L w ∧
-      T5Isoclinic.HasNoBestApprox W.valuation L w :=
-  T5FarFirstCoordinate.end_of_isCenterChain_of_finAtE
-    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hFL := hFL) (hp := hp) (hW := hW) (hk := hk)
-    (hV := hV) (hO := hO) (hF := hF) (h := h) (hend := hend)
 
 end
 

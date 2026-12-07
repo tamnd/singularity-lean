@@ -43051,14 +43051,6 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FarFirstCoordinate.not_isSepAlgMaximal_of_isHenselianPresentation with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5Unconditional.FarFirstCoordinate.not_finAtE_and_centerConditionE
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FarFirstCoordinate.not_finAtE_and_centerConditionE with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5Unconditional.FarFirstCoordinate.end_of_isCenterChain_of_finAtE
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FarFirstCoordinate.end_of_isCenterChain_of_finAtE with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.FirstCoordinate.dichotomy
       kind: theorem
       status: proved
@@ -43233,8 +43225,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. The statement (SEP-NG) of Definition 9.99.1, part 3: for each NG base, each finite separable immediate extension L of N2 is h(k(x, t1'', t2'')) with t1'', t2'' in L. This is a definition of a proposition, not an axiom. It is open.'
     - name: Singularity.T5SepNG.SeparableNoGoodPairTauOne
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. The statement (SEP-NG) at tau = 1 (Question 9.99.18). The field F_ex is such a base, so the statement is not vacuous. Theorem 9.112.9 of the handbook gives it, and in Lean it follows from the smaller named statements T5PerfectDescent.PerfectDensityOfClosure and T5FarFirstCoordinate.FirstLevelOfFiniteExtension (T5PerfectDescent.separableNoGoodPairTauOne_of_perfectDensity). FirstLevelOfFiniteExtension is proved, so PerfectDensityOfClosure alone gives it (T5FirstLevelExtension.separableNoGoodPairTauOne_of_perfectDensityOfClosure). This is a definition of a proposition, not an axiom. It is open in the handbook (research-open).'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. The statement (SEP-NG) at tau = 1 (Question 9.99.18). The field F_ex is such a base, so the statement is not vacuous. Theorem 9.112.9 of the handbook gives it, and in Lean it follows from the smaller named statements T5PerfectDescent.PerfectDensityOfClosure and T5FarFirstCoordinate.FirstLevelOfFiniteExtension (T5PerfectDescent.separableNoGoodPairTauOne_of_perfectDensity). FirstLevelOfFiniteExtension is proved, so PerfectDensityOfClosure alone gives it (T5FirstLevelExtension.separableNoGoodPairTauOne_of_perfectDensityOfClosure). PerfectDensityOfClosure is proved too. This is a definition of a proposition, not an axiom. Proved as T5PerfectDensity.separableNoGoodPairTauOne_holds (issue #678).'
     - name: Singularity.T5SepNG.SeparableNoGoodPairTauTwo
       kind: statement
       status: open
@@ -43505,8 +43497,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. The swapped data (x, t2, t1) of an NG base are an NG base. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5PerfectDescent.PerfectDensityOfClosure
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Proposition 9.112.7 after its first sentence, inside Omega: if (x, t1, t2) are data of T5-R and F is in the closure of k(x, t2), then each z in N2 = h(F) is a limit of elements b of Omega with b^(p^e) in N2 and algebraic over k(x, t2). In the handbook this is N2 in P(A-hat). The proof in the handbook uses Lemma 9.102.20 and Theorem 9.103.4 in the completion. This is a definition of a proposition, not an axiom. It is not proved in Lean (formalization-open).'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Proposition 9.112.7 after its first sentence, inside Omega: if (x, t1, t2) are data of T5-R and F is in the closure of k(x, t2), then each z in N2 = h(F) is a limit of elements b of Omega with b^(p^e) in N2 and algebraic over k(x, t2). In the handbook this is N2 in P(A-hat). The proof in the handbook uses Lemma 9.102.20 and Theorem 9.103.4 in the completion. This is a definition of a proposition, not an axiom. Proved as T5PerfectDensity.perfectDensityOfClosure_holds (issue #678).'
     - name: Singularity.T5PerfectDescent.exists_isHenselizationIn_of_isAlgebraic
       kind: theorem
       status: proved
@@ -43518,7 +43510,7 @@ status:
     - name: Singularity.T5PerfectDescent.separableNoGoodPairTauOne_of_perfectDensity
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Theorem 9.112.9: PerfectDensityOfClosure and T5FarFirstCoordinate.FirstLevelOfFiniteExtension give T5SepNG.SeparableNoGoodPairTauOne. The hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Theorem 9.112.9: PerfectDensityOfClosure and T5FarFirstCoordinate.FirstLevelOfFiniteExtension give T5SepNG.SeparableNoGoodPairTauOne. Both hypotheses are proved, in T5PerfectDensity and T5FirstLevelExtension. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5PerfectDescent.targetT5HR_of_sep_of_perfectDensity
       kind: theorem
       status: proved
@@ -43554,7 +43546,7 @@ status:
     - name: Singularity.T5FirstLevelExtension.separableNoGoodPairTauOne_of_perfectDensityOfClosure
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Theorem 9.112.9: T5PerfectDescent.PerfectDensityOfClosure gives T5SepNG.SeparableNoGoodPairTauOne. The hypothesis is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Theorem 9.112.9: T5PerfectDescent.PerfectDensityOfClosure gives T5SepNG.SeparableNoGoodPairTauOne. T5PerfectDensity.perfectDensityOfClosure_holds proves the hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5FirstLevelExtension.targetT5HR_of_sep_of_perfectDensityOfClosure
       kind: theorem
       status: proved
@@ -43571,6 +43563,50 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), CompletionCoordinateIn, (SEP), (SEP-NG) at tau = 2 and PerfectDensityOfClosure. This is not a proof of Target T5: the hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.exists_isHenselianGoodPair_of_isCenterChain
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook. Proposition 9.63.6, part 2, the end of the chain: T5FarFirstCoordinate.exists_isHenselianGoodPair_of_isCenterChain without the hypothesis FirstLevelOfFiniteExtension, which is proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.exists_isHenselianGoodPair_of_finAtE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook. Proposition 9.63.6, part 2: with FIN at E and (CN_E), N2 has a henselian good pair. This is T5FarFirstCoordinate.exists_isHenselianGoodPair_of_finAtE without the hypothesis FirstLevelOfFiniteExtension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.not_finAtE_and_centerConditionE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook. Corollary 9.63.7, part 1, on side E: for F in (O2), FIN at E and (CN_E) do not both hold. This is T5FarFirstCoordinate.not_finAtE_and_centerConditionE without the hypotheses TwoAgainstOne and FirstLevelOfFiniteExtension, which are proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.end_of_isCenterChain_of_finAtE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook. Corollary 9.63.7, part 2, on side E. This is T5FarFirstCoordinate.end_of_isCenterChain_of_finAtE without the hypotheses TwoAgainstOne and FirstLevelOfFiniteExtension, which are proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.exists_valuation_sub_le_mul_of_le_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.103.3 of the handbook (the lemma of Ax), in the trace form. Let F be perfect, let alpha be integral over F, let each conjugate beta of alpha over F have v(beta - alpha) at most delta, and let conjugate elements of F(alpha) have the same value. If l is at least 1 and each value is at most a power of l, then some a in F has v(alpha - a) at most l delta. The values are in a linearly ordered commutative group with zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.perfectDensityOfClosure_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Proposition 9.112.7 of the handbook, after its first sentence, with Lemma 9.102.20, Lemma 9.103.3 and Theorem 9.103.4. The named statement T5PerfectDescent.PerfectDensityOfClosure holds for each p. The proof stays inside Omega: an element z of N2 is near some alpha algebraic over k(x, t2), the conjugates of alpha over the perfect closure K of A are conjugates over the henselian field N2, and the lemma of Ax gives an element of K near alpha. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.separableNoGoodPairTauOne_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.112.9 of the handbook. The named statement T5SepNG.SeparableNoGoodPairTauOne, (SEP-NG) at tau = 1, holds for each p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.targetT5HR_of_sep_of_coordinateStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Corollary 9.99.15, (b) implies (a), from (SEP), (SEP-NG) at tau = 2 and CoordinateStepIn. The hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.targetT5_of_sep_of_coordinateStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), CoordinateStepIn, (SEP) and (SEP-NG) at tau = 2. This is not a proof of Target T5: the hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.targetT5HR_of_sep_of_completion
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Corollary 9.99.15, (b) implies (a), from (SEP), (SEP-NG) at tau = 2 and CompletionCoordinateIn. The hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.targetT5_of_sep_of_completion
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), CompletionCoordinateIn, (SEP) and (SEP-NG) at tau = 2. This is not a proof of Target T5: the hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.ChartZariskiMain.finite_quotient
       kind: theorem
       status: proved
