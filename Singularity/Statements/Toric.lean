@@ -26,6 +26,7 @@ This file sets up the combinatorics of toric geometry (Definitions 6.4.1, 6.4.2,
 * `Toric.IsRegularFan F`, `Toric.IsProjectiveOver F' F`: Definition 6.5.1.
 * `Toric.IsStarSequence F n Fs v`: a sequence of star subdivisions as in Theorem 6.5.3(3).
 * `StarSubdivisionIsFan`, `StarSubdivisionProjective`, `ProjectiveOverTrans`, `RegularSubdivisionExists`, `PerronZariskiBases`: the theorems above, as propositions.
+* `PolyhedralSupportingFace`: a cone spanned by finitely many integer vectors has a rational supporting face through each boundary point, in the direction leaving the cone.
 
 ## The choices
 
@@ -176,6 +177,13 @@ def RegularSubdivisionExists : Prop :=
     ∀ n Fs v, IsStarSequence F n Fs v → ∀ i ≤ n,
       IsFan (Fs i) ∧ Subdivides (Fs i) F ∧ IsProjectiveOver (Fs i) F ∧
         ∀ σ ∈ F, Toric.IsRegular σ → σ ∈ Fs i
+
+/-- A supporting face of a rational polyhedral cone: if `x` lies in the cone `⟨s⟩` spanned by finitely many integer vectors and `x - ε v` leaves the cone for every `ε > 0`, then some rational `m ∈ ⟨s⟩^∨` vanishes at `x` and is positive at `v`. So the face `⟨s⟩ ∩ m^⊥` contains `x` but not `v`. This is the form of Farkas' lemma used for star subdivisions of fans whose cones are not simplicial. -/
+def PolyhedralSupportingFace : Prop :=
+  ∀ (r : ℕ) (s : Finset (Fin r → ℤ)) (x : Fin r → ℝ) (v : Fin r → ℤ), x ∈ cone s →
+    (∀ ε : ℝ, 0 < ε → x - ε • toReal v ∉ cone s) →
+      ∃ m : Fin r → ℚ, (fun i => (m i : ℝ)) ∈ dual (cone s) ∧
+        (fun i => (m i : ℝ)) ⬝ᵥ x = 0 ∧ 0 < (fun i => (m i : ℝ)) ⬝ᵥ toReal v
 
 /-- Theorem 6.5.5 (Perron-Zariski bases), with `ℓ = -log λ`. For an additive map `ℓ : ℤ^m → ℝ` and a finite set `S` with `ℓ(a) > 0` for `a ∈ S`, there are `r' ≤ m` and a basis `b` of `ℤ^m` such that the `b_j` with `j ≥ r'` form a basis of `ker ℓ`, `ℓ(b_j) > 0` for `j < r'`, and every `a ∈ S` has coordinates `c_j ≥ 1` in `b` for `j < r'`. -/
 def PerronZariskiBases : Prop :=
