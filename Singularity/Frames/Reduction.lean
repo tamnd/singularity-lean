@@ -4,43 +4,98 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Frames.Lex
 import Singularity.Frames.LinkPatching
+import Singularity.Frames.RationalRank
 import Singularity.Statements.Reduction
 
 /-!
 # Global property (R) and the reduction theorem from property (R) at points
 
-This file proves Theorem 11.2.4 from Statement P by lexicographic induction, Theorem 8.5.1 from Theorems 11.2.4 and 12.3.1, and the field `linkPatching` of `PatchedKernelsInDim` from Question 8.4.3, Statement P and Theorem 12.3.1.
+This file proves Proposition 11.2.3(3), Theorem 11.2.4 from Statement P and the abstract patching theorem by lexicographic induction, Theorem 8.5.1 from Theorems 11.2.4 and 12.3.1, and the field `linkPatching` of `PatchedKernelsInDim` from Question 8.4.3, Statement P and Theorem 12.3.1.
 
 ## Main results
 
-* `hasGlobalR_of_hasPropertyRAt`: Statement P gives Theorem 11.2.4.
+* `LinkFrame.mu_lt_of_mem_roundClass`, `LinkFrame.mu_lt_of_mem_closureClass`: Proposition 11.2.3(3).
+* `hasGlobalR_of_hasPropertyRAt`: Statement P and the abstract patching theorem give Theorem 11.2.4.
 * `reduction_of_globalR`: Theorems 11.2.4 and 12.3.1 give Theorem 8.5.1.
-* `oneBlowup_of_propertyRAt`: Statement P and Theorem 12.3.1 give Theorem 8.5.1.
+* `oneBlowup_of_propertyRAt`: Statement P, the abstract patching theorem and Theorem 12.3.1 give Theorem 8.5.1.
 * `linkInputsGiveGlobalR_of_propertyRAt`: Question 8.4.3 and Theorem 11.2.4 give `LinkInputsGiveGlobalRFFiniteInDim`.
-* `linkPatchingInDim_of_propertyRAt`: Question 8.4.3, Statement P and Theorem 12.3.1 give `LinkPatchingInDim`, given that regular loci over fields are open.
+* `linkPatchingInDim_of_propertyRAt`: Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1 give `LinkPatchingInDim`, given that regular loci over fields are open.
+
+## The proof of Theorem 11.2.4
+
+The induction runs over the frames `A` with `n(A) ≤ n`. Statement P gives a patching system `G` of `A` with clauses (a) to (g). P1 and P2 are clauses (b) and (c), and P3 is Proposition 11.3.3. At a valuative point of `L(A)`, property (R) gives P4 and P8 (Proposition 11.4.1); at the other points clause (d) gives them, since the frames of `B_cl(A)` have smaller `μ` and effective dimension at most `n`. Clause (f) gives P5 and P7 when `m(A) = 0`, and clause (e) when `m(A) ≥ 1`. Clause (g) gives P6. Then Proposition 11.3.6 gives global property (R) for `A`. The abstract patching theorem (Theorem 10.2.1) is a hypothesis.
 -/
 
 universe u
 
 namespace Singularity
 
-/-- Theorem 11.2.4 from Statement P. The induction step `FramePatchingInDim` and lexicographic induction on `μ(A) = (n(A), m(A), j(A))` (Lemma 11.2.1), over the frames of effective dimension at most `n`, give global property (R) for all of them. -/
-theorem hasGlobalR_of_hasPropertyRAt {p n : ℕ} [Fact p.Prime] (hP : FramePatchingInDim.{u} p n) :
+namespace LinkFrame
+
+variable {k : Type u} [Field k] {A B : LinkFrame.{u} k}
+
+/-- Proposition 11.2.3(3) for `B_rd(A)`: a frame of `B_rd(A)` has smaller invariant `μ`. -/
+theorem mu_lt_of_mem_roundClass (hB : B ∈ A.roundClass) : B.mu < A.mu := by
+  obtain ⟨hn, hm⟩ := hB
+  simp only [mu, Prod.Lex.toLex_lt_toLex, hn, lt_irrefl, true_and, false_or]
+  exact Or.inl hm
+
+/-- Proposition 11.2.3(3) for `B_cl(A)`: a frame of `B_cl(A)` has smaller invariant `μ`. -/
+theorem mu_lt_of_mem_closureClass (hB : B ∈ A.closureClass) : B.mu < A.mu := by
+  obtain ⟨hn, hnj, hm⟩ := hB
+  simp only [mu, Prod.Lex.toLex_lt_toLex]
+  rcases hn.lt_or_eq with hn | hn
+  · exact Or.inl hn
+  · refine Or.inr ⟨hn, ?_⟩
+    rcases hm.lt_or_eq with hm | hm
+    · exact Or.inl hm
+    · exact Or.inr ⟨hm, by omega⟩
+
+end LinkFrame
+
+/-- Theorem 11.2.4 from Statement P and the abstract patching theorem (Theorem 10.2.1). The induction is lexicographic induction on `μ(A) = (n(A), m(A), j(A))` (Lemma 11.2.1), over the frames of effective dimension at most `n`. For each frame, Statement P gives a patching system with clauses (a) to (g). With Propositions 11.3.3 (P3) and 11.4.1 (P4 and P8 at valuative points) it satisfies P1 to P8, and Proposition 11.3.6 gives global property (R). -/
+theorem hasGlobalR_of_hasPropertyRAt {p n : ℕ} [Fact p.Prime]
+    (hT : Patching.AbstractPatchingTheorem.{u, u}) (hP : FramePatchingInDim.{u} p n) :
     GlobalROfPropertyRAtFFiniteInDim.{u} p n := by
   intro k _ _ hk hR A hA
-  exact lex_induction (F := {A : LinkFrame.{u} k // A.n ≤ n}) (fun B => B.1.mu)
-    (P := fun B => B.1.HasGlobalR p)
-    (fun B ih => hP k hk hR B.1 B.2 fun C hC hlt => ih ⟨C, hC⟩ hlt) ⟨A, hA⟩
+  refine lex_induction (F := {A : LinkFrame.{u} k // A.n ≤ n}) (fun B => B.1.mu)
+    (P := fun B => B.1.HasGlobalR p) (fun B ih => ?_) ⟨A, hA⟩
+  obtain ⟨A, hA⟩ := B
+  obtain ⟨G, -, hglue, hslice, hnv, hrd, hcz, hcl⟩ := hP k hk A hA
+  have hcl' : ∀ C ∈ A.closureClass, C.HasPropertyRAtValuative p ∧ C.HasGlobalR p :=
+    fun C hC => ⟨hR C (hC.1.trans hA),
+      ih ⟨C, hC.1.trans hA⟩ (LinkFrame.mu_lt_of_mem_closureClass hC)⟩
+  have hpt : ∀ w, G.sys.LocalBoxAt w ∧ G.sys.ChartsNearFibreAt w := by
+    intro w
+    by_cases hw : (G.link w).IsValuative
+    · exact ⟨G.localBoxAt_of_hasPropertyRAt (hR A hA _ hw),
+        G.chartsNearFibreAt_of_hasPropertyRAt (hR A hA _ hw)⟩
+    · exact hnv hcl' w hw
+  have hext : G.sys.Extension ∧ G.sys.FamilyPrincipalization := by
+    rcases Nat.eq_zero_or_pos A.m with h0 | hpos
+    · exact hcz h0 (hR A hA)
+    · exact hrd hpos (hR A hA) fun C hC =>
+        ih ⟨C, hC.1.le.trans hA⟩ (LinkFrame.mu_lt_of_mem_roundClass hC)
+  exact G.hasGlobalR hT
+    { gluing := hglue
+      sliceGluing := hslice
+      rationalRank := G.rationalRank
+      localBox := fun i w => (hpt w).1 i
+      extension := hext.1
+      thickening := hcl fun C hC => (hcl' C hC).2
+      familyPrincipalization := hext.2
+      chartsNearFibres := fun w => (hpt w).2 }
 
 /-- Theorem 8.5.1 from Theorems 11.2.4 and 12.3.1. Theorem 11.2.4 gives global property (R) for every frame of effective dimension at most `n`, in particular for the trivial ones, and Theorem 12.3.1 turns it into one blowup. -/
 theorem reduction_of_globalR {p n : ℕ} [Fact p.Prime] (h11 : GlobalROfPropertyRAtFFiniteInDim.{u} p n)
     (h12 : StrongResolutionOfGlobalRFFiniteInDim.{u} p n) : ReductionFFiniteInDim.{u} p n :=
   fun k _ _ hk hR => h12 k hk fun A _ hA => h11 k hk hR A hA
 
-/-- Theorem 8.5.1 from Statement P and Theorem 12.3.1. -/
-theorem oneBlowup_of_propertyRAt {p n : ℕ} [Fact p.Prime] (hP : FramePatchingInDim.{u} p n)
+/-- Theorem 8.5.1 from Statement P, the abstract patching theorem and Theorem 12.3.1. -/
+theorem oneBlowup_of_propertyRAt {p n : ℕ} [Fact p.Prime]
+    (hT : Patching.AbstractPatchingTheorem.{u, u}) (hP : FramePatchingInDim.{u} p n)
     (h12 : StrongResolutionOfGlobalRFFiniteInDim.{u} p n) : ReductionFFiniteInDim.{u} p n :=
-  reduction_of_globalR (hasGlobalR_of_hasPropertyRAt hP) h12
+  reduction_of_globalR (hasGlobalR_of_hasPropertyRAt hT hP) h12
 
 /-- Question 8.4.3 and Theorem 11.2.4 give global property (R) for the trivial frames from the inputs at the link. -/
 theorem linkInputsGiveGlobalR_of_propertyRAt {p n : ℕ} [Fact p.Prime]
@@ -48,12 +103,12 @@ theorem linkInputsGiveGlobalR_of_propertyRAt {p n : ℕ} [Fact p.Prime]
     LinkInputsGiveGlobalRFFiniteInDim.{u} p n :=
   fun hL k _ _ hk A _ hA => h11 k hk (h8 hL k hk) A hA
 
-/-- The field `linkPatching` of `PatchedKernelsInDim` from Question 8.4.3, Statement P and Theorem 12.3.1, given that regular loci over fields are open. -/
+/-- The field `linkPatching` of `PatchedKernelsInDim` from Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1, given that regular loci over fields are open. -/
 theorem linkPatchingInDim_of_propertyRAt {p n : ℕ} [Fact p.Prime]
     (hopen : RegularLocusOpenOverFields.{u}) (h8 : PropertyRAtOfLinkInputsFFiniteInDim.{u} p n)
-    (hP : FramePatchingInDim.{u} p n) (h12 : StrongResolutionOfGlobalRFFiniteInDim.{u} p n) :
-    LinkPatchingInDim.{u} p n :=
+    (hT : Patching.AbstractPatchingTheorem.{u, u}) (hP : FramePatchingInDim.{u} p n)
+    (h12 : StrongResolutionOfGlobalRFFiniteInDim.{u} p n) : LinkPatchingInDim.{u} p n :=
   linkPatchingInDim_of_globalR hopen
-    (linkInputsGiveGlobalR_of_propertyRAt h8 (hasGlobalR_of_hasPropertyRAt hP)) h12
+    (linkInputsGiveGlobalR_of_propertyRAt h8 (hasGlobalR_of_hasPropertyRAt hT hP)) h12
 
 end Singularity

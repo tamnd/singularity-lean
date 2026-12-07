@@ -662,19 +662,55 @@ status:
     - name: Singularity.FramePatchingInDim
       kind: statement
       status: open
-      note: 'Milestone M2, issue #1432. Statement P (frame patching): the frame patching inputs of Chapter 11, Questions 11.3.4, 11.3.5, 11.4.2, 11.4.6, 11.4.7 and 11.4.9 and the round and closure frames, which no source proves. It is stated as the induction step of Theorem 11.2.4: property (R) at valuative points of all frames of effective dimension at most n and global property (R) of the frames of smaller invariant mu give global property (R). This is a definition of a proposition.'
+      note: 'Milestone M2, issue #1432. Statement P (frame patching, map node SG0V10110G): every frame A with n(A) at most n has a patching system of the frame with (a) base change V5, (b) gluing P1 (Question 11.3.4), (c) slice gluing P2 (Question 11.3.5), (d) P4 and P8 at non-valuative points (Question 11.4.2), (e) P5 and P7 for round frames (Question 11.4.6), (f) P5 and P7 in codimension zero (Question 11.4.7) and (g) P6 from closure frames (Question 11.4.9). This is a definition of a proposition.'
+    - name: Singularity.LinkFrame.HasPropertyRAtValuative
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Property (R) at every valuative point of the link of a frame.'
+    - name: Singularity.LinkFrame.roundClass
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The class B_rd(A) of Statement P: frames B with n(B) = n(A) and m(B) < m(A).'
+    - name: Singularity.LinkFrame.closureClass
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The class B_cl(A) of Statement P: frames B with n(B) at most n(A), n(B) + j(B) < n(A) + j(A) and m(B) at most m(A).'
+    - name: Singularity.LinkFrame.FrameSystem.NonValuative
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Clause (d) of Statement P, Question 11.4.2: P4 and P8 at the non-valuative points of the link. This is a definition of a proposition.'
+    - name: Singularity.LinkFrame.FrameSystem.Round
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Clause (e) of Statement P, Question 11.4.6: P5 and P7 for frames of positive codimension. This is a definition of a proposition.'
+    - name: Singularity.LinkFrame.FrameSystem.CodimZero
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Clause (f) of Statement P, Question 11.4.7: P5 and P7 for frames of codimension zero. This is a definition of a proposition.'
+    - name: Singularity.LinkFrame.FrameSystem.Closure
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Clause (g) of Statement P, Question 11.4.9: P6 from global property (R) of the closure frames. This is a definition of a proposition.'
+    - name: Singularity.LinkFrame.mu_lt_of_mem_roundClass
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.2.3(3) for the class B_rd(A).'
+    - name: Singularity.LinkFrame.mu_lt_of_mem_closureClass
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.2.3(3) for the class B_cl(A).'
     - name: Singularity.GlobalROfPropertyRAtFFiniteInDim
       kind: statement
       status: open
-      note: 'Milestone M2, issue #1432. Theorem 11.2.4 over F-finite fields: property (R) at every valuative point of every link frame of effective dimension at most n gives global property (R) for all of them. Proved from Statement P by hasGlobalR_of_hasPropertyRAt. This is a definition of a proposition.'
+      note: 'Milestone M2, issue #1432. Theorem 11.2.4 over F-finite fields: property (R) at every valuative point of every link frame of effective dimension at most n gives global property (R) for all of them. Proved from Statement P and the abstract patching theorem by hasGlobalR_of_hasPropertyRAt. This is a definition of a proposition.'
     - name: Singularity.ReductionFFiniteInDim
       kind: statement
       status: open
-      note: 'Milestone M2, issue #1432. Theorem 8.5.1 over F-finite fields: property (R) at every valuative point of every link frame of effective dimension at most n gives one blowup that resolves every variety of dimension at most n, with a given ideal monomial along the exceptional divisor. Proved from Statement P and Theorem 12.3.1 by oneBlowup_of_propertyRAt. This is a definition of a proposition.'
+      note: 'Milestone M2, issue #1432. Theorem 8.5.1 over F-finite fields: property (R) at every valuative point of every link frame of effective dimension at most n gives one blowup that resolves every variety of dimension at most n, with a given ideal monomial along the exceptional divisor. Proved from Statement P, the abstract patching theorem and Theorem 12.3.1 by oneBlowup_of_propertyRAt. This is a definition of a proposition.'
     - name: Singularity.hasGlobalR_of_hasPropertyRAt
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P gives Theorem 11.2.4, by lexicographic induction on mu over the frames of effective dimension at most n.'
+      note: 'Milestone M2, issue #1432. Statement P, Propositions 11.3.3, 11.3.6 and 11.4.1 and the abstract patching theorem give Theorem 11.2.4, by lexicographic induction on mu over the frames of effective dimension at most n. The abstract patching theorem (Theorem 10.2.1) is a hypothesis.'
     - name: Singularity.Patching.PatchingSystem.LocalBoxAt
       kind: definition
       status: proved
@@ -683,6 +719,30 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. P8 of Definition 10.1.9 at one point of the base level of a patching system.'
+    - name: Singularity.Patching.PatchingSystem.BaseChange
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. (V5) of Definition 10.1.2 (base change) as a named proposition. Every patching system satisfies it.'
+    - name: Singularity.Patching.PatchingSystem.Gluing
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. P1 of Definition 10.1.9 (gluing) as a named proposition.'
+    - name: Singularity.Patching.PatchingSystem.SliceGluing
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. P2 of Definition 10.1.9 (slice gluing) as a named proposition.'
+    - name: Singularity.Patching.PatchingSystem.Extension
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. P5 of Definition 10.1.9 (extension by a variable) as a named proposition.'
+    - name: Singularity.Patching.PatchingSystem.Thickening
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. P6 of Definition 10.1.9 (independent thickening) as a named proposition.'
+    - name: Singularity.Patching.PatchingSystem.FamilyPrincipalization
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. P7 of Definition 10.1.9 (family principalization) as a named proposition.'
     - name: Singularity.LinkFrame.FrameSystem
       kind: definition
       status: proved
@@ -730,7 +790,7 @@ status:
     - name: Singularity.oneBlowup_of_propertyRAt
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P and Theorem 12.3.1 give Theorem 8.5.1.'
+      note: 'Milestone M2, issue #1432. Statement P, the abstract patching theorem and Theorem 12.3.1 give Theorem 8.5.1.'
     - name: Singularity.linkInputsGiveGlobalR_of_propertyRAt
       kind: theorem
       status: proved
@@ -738,7 +798,7 @@ status:
     - name: Singularity.linkPatchingInDim_of_propertyRAt
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Question 8.4.3, Statement P and Theorem 12.3.1 give the field linkPatching of PatchedKernelsInDim, under the hypothesis RegularLocusOpenOverFields.'
+      note: 'Milestone M2, issue #1432. Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1 give the field linkPatching of PatchedKernelsInDim, under the hypothesis RegularLocusOpenOverFields.'
     - name: Singularity.completeTransform
       kind: definition
       status: proved
