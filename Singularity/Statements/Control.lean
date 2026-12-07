@@ -2,7 +2,9 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Mathlib.AlgebraicGeometry.Morphisms.Integral
+import Mathlib.AlgebraicGeometry.Morphisms.Finite
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.RingTheory.MvPowerSeries.Basic
 import Mathlib.RingTheory.KrullDimension.Basic
 import Singularity.Statements.Blowup
@@ -23,6 +25,11 @@ This file states the language of Chapter 9: log regular local rings in chart for
 * `IsLogTaylorMap C b τ`: `τ` is a log Taylor map for the chart `C` and the lifts `b` of a `p`-basis of the residue field.
 * `taylorCoeffIdeal τ J`: the Taylor coefficient ideal `Tc_R(J)`.
 * `IsNormalization ν` and `IsNormalizedBlowup f I`: `f` is the normalized blowup of `X` along `I`.
+
+## Main results
+
+* `IsNormalizedBlowup.isProper`: a normalized blowup is proper.
+* `IsNormalizedBlowup.isLocallyNoetherian`: the source of a normalized blowup is locally Noetherian.
 * `Controls p f π J w`: the model `f : Y ⟶ X` controls `J` at `w`.
 * `ControlsAt p π I J w`: `I ▷_w J`, the normalized blowup of `I` controls `J` at `w`.
 * `IsGoodAt` and `IsEquivalentAt`: `I` is good at `w`, and `I ∼_w I'`.
@@ -37,7 +44,7 @@ The interior of `Q` is the set of `a ∈ Q` such that for every `b ∈ Q` some m
 
 A log Taylor map is a ring map `τ : R → R⟦X, Y, Z⟧` with constant coefficient the identity, `τ(e^a) = e^a ∏ (1 + X_i)^(a_i)` for `a ∈ Q`, `τ(y_l) = y_l + Y_l` and `τ(b_m) = b_m + Z_m`. The exponents `a_i` can be negative, so the first condition is written with both sides multiplied by `∏ (1 + X_i)^(-a_i)` over the negative `a_i`. For `a` a basis vector of `ℤ^r` in `Q` it is the condition `τ(e_i) = e_i (1 + X_i)` of the book.
 
-The normalized blowup `X_I` is the normalization of the blowup of `X` along `I`. Mathlib has no normalization of a scheme, so `IsNormalization ν` characterizes it: the local rings of the source are integrally closed domains, `ν` is integral, and `ν` is an isomorphism over a dense open set whose inverse image is dense. Over a reduced Noetherian scheme this is the normalization: the source is then integral and birational over the target, and integrally closed in the common total ring of fractions.
+The normalized blowup `X_I` is the normalization of the blowup of `X` along `I`. Mathlib has no normalization of a scheme, so `IsNormalization ν` characterizes it: the local rings of the source are integrally closed domains, `ν` is finite, and `ν` is an isomorphism over a dense open set whose inverse image is dense. Over a reduced Noetherian scheme this is the normalization: the source is then integral and birational over the target, and integrally closed in the common total ring of fractions. Finiteness is part of the definition because Mathlib lacks finiteness of normalization for excellent schemes, so any constructor must prove it. In the book the schemes are of finite type over an F-finite field, hence excellent, and their normalization is finite. Finiteness makes the normalized blowup proper (`Singularity.IsNormalizedBlowup.isProper`) and its source locally Noetherian when `X` is (`Singularity.IsNormalizedBlowup.isLocallyNoetherian`).
 
 Control is stated for a model `f : Y ⟶ X` and a point `w` of `X^beth`. A point `w'` of `Y` lies over `w`; when `f` is a normalized blowup along an ideal `I` with `π ⊆ √I`, and `w` lies on the normalized link, there is exactly one such `w'`, because `f` is proper and an isomorphism over the generic point of the support of `w`. Its centre is the centre of `w` on `Y`. `f` controls `J` at `w` if the local ring `R` at this centre has a log chart for the boundary `π R`, a log Taylor map `τ` for the chart and a lift of an absolute `p`-basis of the residue field, and `|Tc_R(J)|_w' ≤ |J R|_w'`. By Theorem 9.1.4 and Lemma 9.1.6 the log Taylor map exists and the Taylor coefficient ideal does not depend on the choices, so asking for one chart and one log Taylor map is the same as asking for all of them.
 
@@ -109,16 +116,43 @@ section Blowup
 
 variable {X : Scheme.{u}}
 
-/-- The morphism `ν : Y ⟶ B` is the normalization of `B`: the local rings of `Y` are integrally closed domains, `ν` is integral, and `ν` is an isomorphism over a dense open subset `U` of `B` whose inverse image is dense in `Y`. -/
+/-- The morphism `ν : Y ⟶ B` is the normalization of `B`: the local rings of `Y` are integrally closed domains, `ν` is finite, and `ν` is an isomorphism over a dense open subset `U` of `B` whose inverse image is dense in `Y`. Finiteness is part of the definition because Mathlib lacks finiteness of normalization for excellent schemes, so any constructor must prove it. -/
 structure IsNormalization {Y B : Scheme.{u}} (ν : Y ⟶ B) : Prop where
   isDomain : ∀ y : Y, IsDomain (Y.presheaf.stalk y)
   isIntegrallyClosed : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y)
-  isIntegralHom : IsIntegralHom ν
+  isFinite : IsFinite ν
   birational : ∃ U : B.Opens, Dense (U : Set B) ∧ Dense ((ν ⁻¹ᵁ U : Y.Opens) : Set Y) ∧ IsIso (ν ∣_ U)
+
+/-- A normalization is integral. -/
+theorem IsNormalization.isIntegralHom {Y B : Scheme.{u}} {ν : Y ⟶ B} (h : IsNormalization ν) :
+    IsIntegralHom ν := by
+  have := h.isFinite
+  infer_instance
+
+/-- The source of the normalization of a locally Noetherian scheme is locally Noetherian, since a finite morphism is of finite type. -/
+theorem IsNormalization.isLocallyNoetherian {Y B : Scheme.{u}} {ν : Y ⟶ B} (h : IsNormalization ν)
+    [IsLocallyNoetherian B] : IsLocallyNoetherian Y := by
+  have := h.isFinite
+  exact LocallyOfFiniteType.isLocallyNoetherian ν
 
 /-- The morphism `f : Y ⟶ X` is the normalized blowup `Bl^ν_I X` of `X` along `I`: the normalization of the blowup of `X` along `I`, followed by the blowup. -/
 def IsNormalizedBlowup {Y : Scheme.{u}} (f : Y ⟶ X) (I : X.IdealSheafData) : Prop :=
   ∃ (B : Scheme.{u}) (b : B ⟶ X) (ν : Y ⟶ B), IsBlowup b I ∧ IsNormalization ν ∧ ν ≫ b = f
+
+/-- A normalized blowup is proper: the blowup is proper and the normalization is finite. -/
+theorem IsNormalizedBlowup.isProper {Y : Scheme.{u}} {f : Y ⟶ X} {I : X.IdealSheafData}
+    (h : IsNormalizedBlowup f I) : IsProper f := by
+  obtain ⟨B, b, ν, hb, hν, rfl⟩ := h
+  have := hb.isProper
+  have := hν.isFinite
+  infer_instance
+
+/-- The source of a normalized blowup is locally Noetherian: the blowup has a locally Noetherian source and the normalization is finite. -/
+theorem IsNormalizedBlowup.isLocallyNoetherian {Y : Scheme.{u}} {f : Y ⟶ X}
+    {I : X.IdealSheafData} (h : IsNormalizedBlowup f I) : IsLocallyNoetherian Y := by
+  obtain ⟨B, b, ν, hb, hν, rfl⟩ := h
+  have := hb.locallyNoetherian
+  exact hν.isLocallyNoetherian
 
 /-- The stalk of the inverse image of the ideal sheaf `J` under `f` at `y`: the ideal of `𝒪_{Y,y}` generated by the stalk of `J` at `f y`. -/
 noncomputable def pullbackIdealAt {Y : Scheme.{u}} (f : Y ⟶ X) (J : X.IdealSheafData) (y : Y) :
