@@ -82,6 +82,7 @@ import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.FU
 import Singularity.AllFields.PClosure
 import Singularity.AllFields.Questions
+import Singularity.AllFields.SeparableDescent
 
 /-!
 # The main line
