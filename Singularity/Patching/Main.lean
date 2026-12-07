@@ -19,6 +19,7 @@ Propositions 10.4.2, 10.4.3 and 10.4.4 are proved as `Patching.hypersurfaceJoinO
 * `PatchingSystem.sphereFilling_of_steps`: the descending induction.
 * `PatchingSystem.globalModels_zero_of_steps`: `Glob(0)`.
 * `Patching.abstractPatchingTheorem`: Theorem 10.2.1, the abstract patching theorem.
+* `Patching.exists_visible_univ`: Corollary 10.2.2, the absolute form.
 -/
 
 universe u v
@@ -76,6 +77,16 @@ theorem abstractPatchingTheorem : AbstractPatchingTheorem.{u, v} := by
     exact ⟨h.1.2, h.2⟩)
   exact ⟨s, eq_univ_of_univ_subset (hs.trans interior_subset),
     fun z hz => hss₀ ⟨mem_univ z, hz⟩⟩
+
+/-- Corollary 10.2.2, the absolute form of the abstract patching theorem: for every log function `λ` on `L_∅` some model sees `λ` at every point. -/
+theorem exists_visible_univ {G : PatchingSystem.{u, v}} {D : ℕ} (hG : G.Hypotheses D)
+    {lam : G.L ∅ → ℝ} (hlam : lam ∈ G.Φ ∅) : ∃ s : G.M ∅, G.Vis s lam = univ := by
+  obtain ⟨s, hs, -⟩ := abstractPatchingTheorem G D hG lam (fun _ => 0) (fun _ => 0) hlam
+    (G.zero_mem ∅) (G.zero_mem ∅) (-2) (-1) (by norm_num) (G.nonempty ∅).some
+    (fun z hz => by
+      have h : (0 : ℝ) - 0 ≤ -1 := hz
+      norm_num at h)
+  exact ⟨s, hs⟩
 
 end Patching
 
