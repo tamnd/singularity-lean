@@ -1,0 +1,360 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Mathlib.FieldTheory.AlgebraicClosure
+import Singularity.Charts.RadiusPos
+import Singularity.Monomialization.OneVariable.Disc
+
+/-!
+# Adjoining an algebraic element to the base of a state
+
+Proposition 15.1.5(a), (b) and (c) of Volume 10 of the handbook. Each step of the one variable induction replaces the base `l` of a state `(l, U)` by `l(a)` for an element `a` algebraic over `l`, and sometimes `U` by `U - a`. This file shows that the result is again a state under the conditions of the book.
+
+The book reads the invariance of the rational rank and of the residue transcendence degree off the fundamental inequality. Here both are proved directly for any subfields `F ⊆ G` of `Ω` with `G` algebraic over `F`. The order of a non-zero element `g` algebraic over `F` is a rational combination of orders of elements of `F`, because two terms of a polynomial relation for `g` have the same order. The residue of such a `g` with `|g| ≤ 1` is algebraic over the residue field of `F`: dividing the relation by its largest coefficient and taking residues gives a non-zero relation over that residue field.
+
+## Main results
+
+* `ratRank_eq_of_isAlgebraic` and `residueTrdeg_eq_of_isAlgebraic`: `rr(G) = rr(F)` and `s(G) = s(F)` when `F ⊆ G` and `G` is algebraic over `F`.
+* `isFunctionFieldIn_adjoinOne` and `trdeg_adjoinOne_of_isAlgebraic`: Proposition 15.1.5(a), `l(a)` is a function field in `Ω` with the transcendence degree of `l`.
+* `IsState.ratRank_adjoinOne_adjoinOne` and `IsState.residueTrdeg_adjoinOne_adjoinOne`: Proposition 15.1.5(a), `rr(l(a)(U)) = rr(l(a))` and `s(l(a)(U)) = s(l(a))`.
+* `IsState.adjoin_algebraic`: Proposition 15.1.5(b), `(l(a), U)` is a state if `|U| < 1` or `dist(U, l(a)) = 1`.
+* `IsState.adjoin_algebraic_sub`: Proposition 15.1.5(c), `(l(a), U - a)` is a state if `|U - a| < 1`.
+-/
+
+open Polynomial
+
+universe u
+
+namespace Singularity.Monomialization
+
+open Charts
+
+variable {k : Type u} [Field k]
+
+section Algebraic
+
+variable {E : Type*} [Field E] [Algebra k E] {F G : IntermediateField k E}
+
+/-- An element of the subfield generated over `k` by a set `T` is algebraic over `F` when every element of `T` is. -/
+theorem isAlgebraic_of_mem_adjoin {T : Set E} (hT : ∀ t ∈ T, IsAlgebraic F t) {x : E}
+    (hx : x ∈ IntermediateField.adjoin k T) : IsAlgebraic F x := by
+  have hle : IntermediateField.adjoin k T ≤ (algebraicClosure F E).restrictScalars k :=
+    IntermediateField.adjoin_le_iff.2 fun t ht =>
+      (IntermediateField.mem_restrictScalars k).2 (mem_algebraicClosure_iff.2 (hT t ht))
+  exact mem_algebraicClosure_iff.1 ((IntermediateField.mem_restrictScalars k).1 (hle hx))
+
+/-- An element algebraic over a subfield `F` is algebraic over every larger subfield. -/
+theorem isAlgebraic_of_le (h : F ≤ G) {x : E} (hx : IsAlgebraic F x) : IsAlgebraic G x := by
+  let _ : Algebra F G := (IntermediateField.inclusion h).toAlgebra
+  have : IsScalarTower F G E := .of_algebraMap_eq fun _ => rfl
+  exact hx.extendScalars (IntermediateField.inclusion h).injective
+
+/-- If `F ⊆ G` and `G` is algebraic over `F`, an element algebraic over `G` is algebraic over `F`. -/
+theorem isAlgebraic_trans (h : F ≤ G) (hG : ∀ y ∈ G, IsAlgebraic F y) {x : E}
+    (hx : IsAlgebraic G x) : IsAlgebraic F x := by
+  let _ : Algebra F G := (IntermediateField.inclusion h).toAlgebra
+  have : IsScalarTower F G E := .of_algebraMap_eq fun _ => rfl
+  have : Algebra.IsAlgebraic F G := ⟨fun y =>
+    (isAlgebraic_algHom_iff (IsScalarTower.toAlgHom F G E) Subtype.val_injective).1 (hG y y.2)⟩
+  exact hx.restrictScalars F
+
+/-- If `F ⊆ G` and `G` is algebraic over `F`, then `trdeg_k G = trdeg_k F`. -/
+theorem trdeg_eq_of_isAlgebraic (h : F ≤ G) (hG : ∀ y ∈ G, IsAlgebraic F y) :
+    Algebra.trdeg k G = Algebra.trdeg k F := by
+  let _ : Algebra F G := (IntermediateField.inclusion h).toAlgebra
+  have : IsScalarTower F G E := .of_algebraMap_eq fun _ => rfl
+  have : IsScalarTower k F G := .of_algebraMap_eq fun _ => rfl
+  have : Algebra.IsAlgebraic F G := ⟨fun y =>
+    (isAlgebraic_algHom_iff (IsScalarTower.toAlgHom F G E) Subtype.val_injective).1 (hG y y.2)⟩
+  rw [← trdeg_add_eq k F (A := G), trdeg_eq_zero (R := F) (A := G), add_zero]
+
+end Algebraic
+
+variable {κ : Type u} [Field κ] [Algebra k κ]
+
+section Residue
+
+/-- A non-zero `f` with `|f| ≤ 1` has `ord f ≥ 0`. -/
+theorem order_nonneg_of_absVal_le_one {f : HahnSeries ℝ κ} (hf : f ≠ 0) (h : absVal f ≤ 1) :
+    0 ≤ f.order := by
+  rw [absVal_of_ne_zero hf, Real.toNNReal_le_one, Real.exp_le_one_iff] at h
+  linarith
+
+/-- Two non-zero elements with the same absolute value have the same order. -/
+theorem order_eq_of_absVal_eq {f g : HahnSeries ℝ κ} (hf : f ≠ 0) (hg : g ≠ 0)
+    (h : absVal f = absVal g) : f.order = g.order := by
+  rw [absVal_of_ne_zero hf, absVal_of_ne_zero hg,
+    Real.toNNReal_eq_toNNReal_iff (Real.exp_pos _).le (Real.exp_pos _).le] at h
+  exact neg_inj.1 (Real.exp_eq_exp.1 h)
+
+/-- The residue map is multiplicative on the closed unit ball `|f| ≤ 1`. -/
+theorem residue_mul {x y : HahnSeries ℝ κ} (hx : absVal x ≤ 1) (hy : absVal y ≤ 1) :
+    residue (x * y) = residue x * residue y := by
+  rcases eq_or_ne x 0 with rfl | hx0
+  · simp [residue]
+  rcases eq_or_ne y 0 with rfl | hy0
+  · simp [residue]
+  have ox := order_nonneg_of_absVal_le_one hx0 hx
+  have oy := order_nonneg_of_absVal_le_one hy0 hy
+  have oxy := HahnSeries.order_mul hx0 hy0
+  unfold residue
+  rcases ox.lt_or_eq with ox | ox
+  · rw [HahnSeries.coeff_eq_zero_of_lt_order ox, zero_mul,
+      HahnSeries.coeff_eq_zero_of_lt_order (by rw [oxy]; linarith)]
+  rcases oy.lt_or_eq with oy | oy
+  · rw [HahnSeries.coeff_eq_zero_of_lt_order oy, mul_zero,
+      HahnSeries.coeff_eq_zero_of_lt_order (by rw [oxy]; linarith)]
+  have := HahnSeries.coeff_mul_order_add_order x y
+  rwa [HahnSeries.leadingCoeff_eq, HahnSeries.leadingCoeff_eq, ← ox, ← oy, add_zero] at this
+
+/-- The residue map commutes with powers on the closed unit ball `|f| ≤ 1`. -/
+theorem residue_pow {x : HahnSeries ℝ κ} (hx : absVal x ≤ 1) (n : ℕ) :
+    residue (x ^ n) = residue x ^ n := by
+  induction n with
+  | zero => simp [residue, HahnSeries.coeff_one]
+  | succ n ih =>
+    rw [pow_succ, residue_mul ((map_pow absVal x n).trans_le (pow_le_one₀ (by positivity) hx)) hx, ih,
+      pow_succ]
+
+/-- The residue of an element `g` with `|g| ≤ 1` algebraic over a subfield `F` is algebraic over the residue field `κ_F`. -/
+theorem isAlgebraic_residue_of_isAlgebraic {F : IntermediateField k (HahnSeries ℝ κ)}
+    {g : HahnSeries ℝ κ} (hg : absVal g ≤ 1) (ha : IsAlgebraic F g) :
+    IsAlgebraic (IntermediateField.adjoin k (residueSet F)) (residue g) := by
+  obtain ⟨p, hp, hpg⟩ := ha
+  obtain ⟨j, hj, hmax⟩ := Finset.exists_max_image p.support
+    (fun i => absVal (p.coeff i : HahnSeries ℝ κ)) (support_nonempty.2 hp)
+  have hu : p.coeff j ≠ 0 := mem_support_iff.1 hj
+  have hpos : 0 < absVal (p.coeff j : HahnSeries ℝ κ) :=
+    pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 (by simpa using hu))
+  set q := C (p.coeff j)⁻¹ * p with hq
+  have hqj : q.coeff j = 1 := by rw [hq, coeff_C_mul, inv_mul_cancel₀ hu]
+  have hq1 : ∀ i, absVal (q.coeff i : HahnSeries ℝ κ) ≤ 1 := by
+    intro i
+    rw [hq, coeff_C_mul, IntermediateField.coe_mul, IntermediateField.coe_inv, map_mul, map_inv₀,
+      inv_mul_le_one₀ hpos]
+    rcases eq_or_ne (p.coeff i) 0 with h0 | h0
+    · simp [h0]
+    · exact hmax i (mem_support_iff.2 h0)
+  have hqg : aeval g q = 0 := by rw [hq, map_mul, hpg, mul_zero]
+  have hmem : ∀ i, residue (q.coeff i : HahnSeries ℝ κ) ∈ IntermediateField.adjoin k (residueSet F) :=
+    fun i => IntermediateField.subset_adjoin k _ ⟨_, ⟨(q.coeff i).2, hq1 i⟩, rfl⟩
+  refine ⟨∑ i ∈ Finset.range (q.natDegree + 1), monomial i ⟨_, hmem i⟩, fun hR => ?_, ?_⟩
+  · have hjq : j ∈ Finset.range (q.natDegree + 1) :=
+      Finset.mem_range_succ_iff.2 (le_natDegree_of_ne_zero (by rw [hqj]; exact one_ne_zero))
+    have := congrArg (fun r => ((r.coeff j : IntermediateField.adjoin k (residueSet F)) : κ)) hR
+    simp only [finsetSum_coeff, coeff_monomial, Finset.sum_ite_eq', hjq, ite_true, coeff_zero,
+      IntermediateField.coe_zero, hqj, IntermediateField.coe_one, residue] at this
+    simp at this
+  · have hterm : ∀ i, residue (q.coeff i • g ^ i) = residue (q.coeff i : HahnSeries ℝ κ) * residue g ^ i :=
+      fun i => by
+        rw [Algebra.smul_def, IntermediateField.algebraMap_apply,
+          residue_mul (hq1 i) ((map_pow absVal g i).trans_le (pow_le_one₀ (by positivity) hg)),
+          residue_pow hg]
+    rw [aeval_eq_sum_range] at hqg
+    have := congrArg residue hqg
+    simp only [residue, HahnSeries.coeff_sum, HahnSeries.coeff_zero] at this
+    simp only [map_sum, aeval_monomial, IntermediateField.algebraMap_apply]
+    rw [← this]
+    exact Finset.sum_congr rfl fun i _ => (hterm i).symm
+
+end Residue
+
+section Invariants
+
+variable {F G : IntermediateField k (HahnSeries ℝ κ)}
+
+/-- The order of a non-zero element `g` algebraic over `F` lies in the `ℚ`-span of the orders of the non-zero elements of `F`. -/
+theorem order_mem_span_of_isAlgebraic {g : HahnSeries ℝ κ} (hg : g ≠ 0) (ha : IsAlgebraic F g) :
+    g.order ∈ Submodule.span ℚ {x : ℝ | ∃ f ∈ F, f ≠ 0 ∧ f.order = x} := by
+  classical
+  obtain ⟨p, hp, hpg⟩ := ha
+  rw [aeval_def, eval₂_eq_sum, Polynomial.sum_def] at hpg
+  set t : ℕ → HahnSeries ℝ κ := fun i => (p.coeff i : HahnSeries ℝ κ) * g ^ i with ht
+  replace hpg : ∑ i ∈ p.support, t i = 0 := hpg
+  have hc : ∀ i ∈ p.support, (p.coeff i : HahnSeries ℝ κ) ≠ 0 := fun i hi => by
+    simpa using mem_support_iff.1 hi
+  have ht0 : ∀ i ∈ p.support, t i ≠ 0 := fun i hi =>
+    mul_ne_zero (hc i hi) (pow_ne_zero _ hg)
+  have hord : ∀ i ∈ p.support, (t i).order = (p.coeff i : HahnSeries ℝ κ).order + i * g.order :=
+    fun i hi => by
+      rw [ht, HahnSeries.order_mul (hc i hi) (pow_ne_zero _ hg),
+        HahnSeries.order_pow, nsmul_eq_mul]
+  obtain ⟨i, hi, j, hj, hij, heq⟩ : ∃ i ∈ p.support, ∃ j ∈ p.support, i ≠ j ∧
+      absVal (t i) = absVal (t j) := by
+    by_contra hne
+    simp only [not_exists, not_and] at hne
+    obtain ⟨j, hj, hmax⟩ := Finset.exists_max_image p.support (fun i => absVal (t i))
+      (support_nonempty.2 hp)
+    have := Valuation.map_sum_eq_of_lt absVal hj fun i hi => by
+      rw [Finset.mem_sdiff, Finset.mem_singleton] at hi
+      exact lt_of_le_of_ne (hmax i hi.1) (hne i hi.1 j hj hi.2)
+    rw [hpg, map_zero] at this
+    exact (Valuation.ne_zero_iff _).2 (ht0 j hj) this.symm
+  have key := order_eq_of_absVal_eq (ht0 i hi) (ht0 j hj) heq
+  rw [hord i hi, hord j hj] at key
+  have hij' : (i : ℝ) - j ≠ 0 := sub_ne_zero.2 (Nat.cast_injective.ne hij)
+  have hg' : g.order = (((i : ℚ) - j)⁻¹ : ℚ) •
+      ((p.coeff j : HahnSeries ℝ κ).order - (p.coeff i : HahnSeries ℝ κ).order) := by
+    rw [Rat.smul_def]
+    push_cast
+    field_simp
+    linarith
+  rw [hg']
+  exact Submodule.smul_mem _ _ (Submodule.sub_mem _
+    (Submodule.subset_span ⟨_, (p.coeff j).2, hc j hj, rfl⟩)
+    (Submodule.subset_span ⟨_, (p.coeff i).2, hc i hi, rfl⟩))
+
+/-- If `F ⊆ G` and `G` is algebraic over `F`, then `rr(G) = rr(F)`. -/
+theorem ratRank_eq_of_isAlgebraic (h : F ≤ G) (hG : ∀ y ∈ G, IsAlgebraic F y) :
+    ratRank G = ratRank F := by
+  have hspan : Submodule.span ℚ {x : ℝ | ∃ f ∈ G, f ≠ 0 ∧ f.order = x} =
+      Submodule.span ℚ {x : ℝ | ∃ f ∈ F, f ≠ 0 ∧ f.order = x} := by
+    refine le_antisymm (Submodule.span_le.2 ?_) (Submodule.span_mono ?_)
+    · rintro _ ⟨g, hg, hg0, rfl⟩
+      exact order_mem_span_of_isAlgebraic hg0 (hG g hg)
+    · rintro _ ⟨f, hf, hf0, rfl⟩
+      exact ⟨f, h hf, hf0, rfl⟩
+  exact congrArg (fun S : Submodule ℚ ℝ => Module.rank ℚ S) hspan
+
+/-- If `F ⊆ G` and `G` is algebraic over `F`, then `s(G) = s(F)`. -/
+theorem residueTrdeg_eq_of_isAlgebraic (h : F ≤ G) (hG : ∀ y ∈ G, IsAlgebraic F y) :
+    residueTrdeg G = residueTrdeg F := by
+  have hle : IntermediateField.adjoin k (residueSet F) ≤ IntermediateField.adjoin k (residueSet G) :=
+    IntermediateField.adjoin_le_iff.2 fun _ ⟨f, hf, hr⟩ =>
+      IntermediateField.subset_adjoin k _ ⟨f, ⟨h hf.1, hf.2⟩, hr⟩
+  refine trdeg_eq_of_isAlgebraic hle fun y hy => isAlgebraic_of_mem_adjoin ?_ hy
+  rintro _ ⟨g, ⟨hg, hg1⟩, rfl⟩
+  exact isAlgebraic_residue_of_isAlgebraic hg1 (hG g hg)
+
+end Invariants
+
+section AdjoinOne
+
+variable {L l : IntermediateField k (HahnSeries ℝ κ)} {U a : HahnSeries ℝ κ}
+
+/-- The subfield `L` lies in `L(U)`. -/
+theorem le_adjoinOne (L : IntermediateField k (HahnSeries ℝ κ)) (U : HahnSeries ℝ κ) :
+    L ≤ adjoinOne L U :=
+  fun _ hx => IntermediateField.subset_adjoin k _ (Or.inl hx)
+
+/-- The element `U` lies in `L(U)`. -/
+theorem mem_adjoinOne_self : U ∈ adjoinOne L U :=
+  IntermediateField.subset_adjoin k _ (Or.inr ⟨(), rfl⟩)
+
+/-- Every element of `L(a)` is algebraic over `L` when `a` is. -/
+theorem isAlgebraic_of_mem_adjoinOne (ha : IsAlgebraic L a) {x : HahnSeries ℝ κ}
+    (hx : x ∈ adjoinOne L a) : IsAlgebraic L x := by
+  refine isAlgebraic_of_mem_adjoin ?_ hx
+  rintro t (ht | ⟨_, rfl⟩)
+  · exact isAlgebraic_algebraMap (⟨t, ht⟩ : L)
+  · exact ha
+
+/-- Translating by an element `a ∈ L` does not change the field: `L(U - a) = L(U)`. -/
+theorem adjoinOne_sub_eq (ha : a ∈ L) : adjoinOne L (U - a) = adjoinOne L U := by
+  refine le_antisymm (IntermediateField.adjoin_le_iff.2 ?_) (IntermediateField.adjoin_le_iff.2 ?_)
+  · rintro t (ht | ⟨_, rfl⟩)
+    · exact le_adjoinOne L U ht
+    · exact sub_mem mem_adjoinOne_self (le_adjoinOne L U ha)
+  · rintro t (ht | ⟨_, rfl⟩)
+    · exact le_adjoinOne L _ ht
+    · have := add_mem (mem_adjoinOne_self (L := L) (U := U - a)) (le_adjoinOne L _ ha)
+      rwa [sub_add_cancel] at this
+
+/-- Proposition 15.1.5(a), `l(a)` is a function field in `Ω` if `l` is. -/
+theorem isFunctionFieldIn_adjoinOne (hl : IsFunctionFieldIn l) (a : HahnSeries ℝ κ) :
+    IsFunctionFieldIn (adjoinOne l a) := by
+  classical
+  obtain ⟨⟨S, hS⟩, f, hf, hf0, hf1⟩ := hl
+  have hSl : ∀ x ∈ (S : Set (HahnSeries ℝ κ)), x ∈ l := fun x hx =>
+    hS ▸ IntermediateField.subset_adjoin k _ hx
+  refine ⟨⟨insert a S, le_antisymm (IntermediateField.adjoin_le_iff.2 ?_)
+    (IntermediateField.adjoin_le_iff.2 ?_)⟩, f, le_adjoinOne l a hf, hf0, hf1⟩
+  · intro x hx
+    rw [Finset.coe_insert] at hx
+    rcases hx with rfl | hx
+    · exact mem_adjoinOne_self
+    · exact le_adjoinOne l a (hSl x hx)
+  · have hl : l ≤ IntermediateField.adjoin k ((insert a S : Finset _) : Set (HahnSeries ℝ κ)) :=
+      hS ▸ IntermediateField.adjoin_le_iff.2 fun x hx =>
+        IntermediateField.subset_adjoin k _ (by rw [Finset.coe_insert]; exact Set.mem_insert_of_mem _ hx)
+    rintro x (hx | ⟨_, rfl⟩)
+    · exact hl hx
+    · exact IntermediateField.subset_adjoin k _ (by simp)
+
+/-- Proposition 15.1.5(a), `trdeg_k l(a) = trdeg_k l` for `a` algebraic over `l`. -/
+theorem trdeg_adjoinOne_of_isAlgebraic (ha : IsAlgebraic l a) :
+    Algebra.trdeg k (adjoinOne l a) = Algebra.trdeg k l :=
+  trdeg_eq_of_isAlgebraic (le_adjoinOne l a) fun _ hy => isAlgebraic_of_mem_adjoinOne ha hy
+
+/-- The rational rank does not change under `l ↦ l(a)` for `a` algebraic over `l`. -/
+theorem ratRank_adjoinOne_of_isAlgebraic (ha : IsAlgebraic l a) :
+    ratRank (adjoinOne l a) = ratRank l :=
+  ratRank_eq_of_isAlgebraic (le_adjoinOne l a) fun _ hy => isAlgebraic_of_mem_adjoinOne ha hy
+
+/-- The residue transcendence degree does not change under `l ↦ l(a)` for `a` algebraic over `l`. -/
+theorem residueTrdeg_adjoinOne_of_isAlgebraic (ha : IsAlgebraic l a) :
+    residueTrdeg (adjoinOne l a) = residueTrdeg l :=
+  residueTrdeg_eq_of_isAlgebraic (le_adjoinOne l a) fun _ hy => isAlgebraic_of_mem_adjoinOne ha hy
+
+/-- The field `l(U)` lies in `l(a)(U)`. -/
+theorem adjoinOne_le_adjoinOne_adjoinOne : adjoinOne l U ≤ adjoinOne (adjoinOne l a) U := by
+  refine IntermediateField.adjoin_le_iff.2 ?_
+  rintro t (ht | ⟨_, rfl⟩)
+  · exact le_adjoinOne _ U (le_adjoinOne l a ht)
+  · exact mem_adjoinOne_self
+
+/-- Every element of `l(a)(U)` is algebraic over `l(U)` when `a` is algebraic over `l`. -/
+theorem isAlgebraic_of_mem_adjoinOne_adjoinOne (ha : IsAlgebraic l a) {x : HahnSeries ℝ κ}
+    (hx : x ∈ adjoinOne (adjoinOne l a) U) : IsAlgebraic (adjoinOne l U) x := by
+  refine isAlgebraic_of_mem_adjoin ?_ hx
+  rintro t (ht | ⟨_, rfl⟩)
+  · exact isAlgebraic_of_le (le_adjoinOne l U) (isAlgebraic_of_mem_adjoinOne ha ht)
+  · exact isAlgebraic_algebraMap (⟨U, mem_adjoinOne_self⟩ : adjoinOne l U)
+
+/-- An element transcendental over `l` stays transcendental over `l(a)` for `a` algebraic over `l`. -/
+theorem transcendental_adjoinOne (hU : Transcendental l U) (ha : IsAlgebraic l a) :
+    Transcendental (adjoinOne l a) U := fun hU' =>
+  hU (isAlgebraic_trans (le_adjoinOne l a) (fun _ hy => isAlgebraic_of_mem_adjoinOne ha hy) hU')
+
+/-- Proposition 15.1.5(a), `rr(l(a)(U)) = rr(l(a))` for a state `(l, U)` and `a` algebraic over `l`. -/
+theorem IsState.ratRank_adjoinOne_adjoinOne (h : IsState l U) (ha : IsAlgebraic l a) :
+    ratRank (adjoinOne (adjoinOne l a) U) = ratRank (adjoinOne l a) := by
+  rw [ratRank_eq_of_isAlgebraic adjoinOne_le_adjoinOne_adjoinOne fun _ hy =>
+    isAlgebraic_of_mem_adjoinOne_adjoinOne ha hy, h.ratRank_eq, ratRank_adjoinOne_of_isAlgebraic ha]
+
+/-- Proposition 15.1.5(a), `s(l(a)(U)) = s(l(a))` for a state `(l, U)` and `a` algebraic over `l`. -/
+theorem IsState.residueTrdeg_adjoinOne_adjoinOne (h : IsState l U) (ha : IsAlgebraic l a) :
+    residueTrdeg (adjoinOne (adjoinOne l a) U) = residueTrdeg (adjoinOne l a) := by
+  rw [residueTrdeg_eq_of_isAlgebraic adjoinOne_le_adjoinOne_adjoinOne fun _ hy =>
+    isAlgebraic_of_mem_adjoinOne_adjoinOne ha hy, h.residueTrdeg_eq,
+    residueTrdeg_adjoinOne_of_isAlgebraic ha]
+
+/-- Proposition 15.1.5(b), `(l(a), U)` is a state if `(l, U)` is one, `a` is algebraic over `l`, and `|U| < 1` or `dist(U, l(a)) = 1`. -/
+theorem IsState.adjoin_algebraic (h : IsState l U) (ha : IsAlgebraic l a)
+    (hU : absVal U < 1 ∨ distance (adjoinOne l a) U = 1) : IsState (adjoinOne l a) U where
+  isFunctionFieldIn := isFunctionFieldIn_adjoinOne h.isFunctionFieldIn a
+  transcendental := transcendental_adjoinOne h.transcendental ha
+  ratRank_eq := h.ratRank_adjoinOne_adjoinOne ha
+  residueTrdeg_eq := h.residueTrdeg_adjoinOne_adjoinOne ha
+  absVal_lt_or := hU.imp_right fun (hd : distance (adjoinOne l a) U = 1) =>
+    ⟨le_antisymm h.absVal_le_one (hd.symm.le.trans distance_le_absVal),
+      fun _ hc => hd.symm.le.trans (distance_le hc)⟩
+
+/-- Proposition 15.1.5(c), `(l(a), U - a)` is a state if `(l, U)` is one, `a` is algebraic over `l`, and `|U - a| < 1`. -/
+theorem IsState.adjoin_algebraic_sub (h : IsState l U) (ha : IsAlgebraic l a)
+    (hUa : absVal (U - a) < 1) : IsState (adjoinOne l a) (U - a) where
+  isFunctionFieldIn := isFunctionFieldIn_adjoinOne h.isFunctionFieldIn a
+  transcendental := fun h' => transcendental_adjoinOne h.transcendental ha
+    (isAlgebraic_of_mem_adjoinOne h' (by rw [adjoinOne_sub_eq mem_adjoinOne_self]; exact mem_adjoinOne_self))
+  ratRank_eq := by
+    rw [adjoinOne_sub_eq mem_adjoinOne_self]
+    exact h.ratRank_adjoinOne_adjoinOne ha
+  residueTrdeg_eq := by
+    rw [adjoinOne_sub_eq mem_adjoinOne_self]
+    exact h.residueTrdeg_adjoinOne_adjoinOne ha
+  absVal_lt_or := Or.inl hUa
+
+end AdjoinOne
+
+end Singularity.Monomialization

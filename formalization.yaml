@@ -54458,6 +54458,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.1.5(e) of the handbook: for a in l, rds(l, psi(Y + a)) = rds(l, psi).'
+    - name: Singularity.Monomialization.ratRank_eq_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, If F is contained in G and G is algebraic over F, then rr(G) = rr(F); used for Proposition 15.1.5(a) of the handbook.'
+    - name: Singularity.Monomialization.residueTrdeg_eq_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, If F is contained in G and G is algebraic over F, then s(G) = s(F); used for Proposition 15.1.5(a) of the handbook.'
+    - name: Singularity.Monomialization.isFunctionFieldIn_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.1.5(a) of the handbook: l(a) is a function field in Omega if l is.'
+    - name: Singularity.Monomialization.trdeg_adjoinOne_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.1.5(a) of the handbook: trdeg l(a) = trdeg l for a algebraic over l.'
+    - name: Singularity.Monomialization.IsState.ratRank_adjoinOne_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.1.5(a) of the handbook: rr(l(a)(U)) = rr(l(a)) for a state (l, U) and a algebraic over l.'
+    - name: Singularity.Monomialization.IsState.residueTrdeg_adjoinOne_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.1.5(a) of the handbook: s(l(a)(U)) = s(l(a)) for a state (l, U) and a algebraic over l.'
+    - name: Singularity.Monomialization.IsState.adjoin_algebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.1.5(b) of the handbook: (l(a), U) is a state if |U| < 1 or dist(U, l(a)) = 1.'
+    - name: Singularity.Monomialization.IsState.adjoin_algebraic_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.1.5(c) of the handbook: (l(a), U - a) is a state if |U - a| < 1.'
     - name: Singularity.Monomialization.IsResolvingChart
       kind: definition
       status: proved
