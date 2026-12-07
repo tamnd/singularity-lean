@@ -6,6 +6,8 @@ import Mathlib.RingTheory.Support
 import Mathlib.RingTheory.Spectrum.Prime.Basic
 import Mathlib.RingTheory.Finiteness.Ideal
 import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib.RingTheory.Localization.Ideal
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The conductor
@@ -24,6 +26,7 @@ This file proves the algebra of Lemma 12.2.1 of Volume 10 on an affine open. Let
 * `Singularity.OneBlowup.notMem_zeroLocus_conductor_iff`: for `S` finite over `R`, the conductor is not in `p` if and only if `S / R` vanishes at `p`, so the closed set `V(𝔢)` is the support of `S / R`.
 * `Singularity.OneBlowup.isLocalization_atPrime_of_mem_conductor`: away from `V(𝔢)` the local rings of `S` are local rings of `R`.
 * `Singularity.OneBlowup.exists_pow_le_conductor`: if `V(𝔢) ⊆ V(I)` with `I` finitely generated, then `I ^ N ⊆ 𝔢` for some `N`.
+* `Singularity.OneBlowup.conductor_eq_map_conductor`: for `S` finite over `R`, the conductor of `S_f` over `R_f` is the image of the conductor of `S` over `R`.
 -/
 
 namespace Singularity.OneBlowup
@@ -156,5 +159,76 @@ theorem exists_pow_le_conductor {I : Ideal R} (hI : I.FG)
     ∃ N : ℕ, I ^ N ≤ conductor R S :=
   Ideal.exists_pow_le_of_le_radical_of_fg ((PrimeSpectrum.zeroLocus_subset_zeroLocus_iff _ _).1 h)
     hI
+
+section Localization
+
+variable {R' S' : Type*} [CommRing R'] [CommRing S'] [Algebra R R'] [Algebra S S']
+  [Algebra R' S'] [Algebra R S'] [IsScalarTower R R' S'] [IsScalarTower R S S']
+
+/-- The image of the conductor of `S` over `R` lies in the conductor of `S_f` over `R_f`. -/
+theorem map_conductor_le_conductor (f : R) [IsLocalization.Away f R']
+    [IsLocalization.Away (algebraMap R S f) S'] :
+    (conductor R S).map (algebraMap R R') ≤ conductor R' S' := by
+  refine Ideal.map_le_iff_le_comap.2 fun c hc => Ideal.mem_comap.2 <| mem_conductor_iff.2 fun s' => ?_
+  obtain ⟨n, s, hs⟩ := IsLocalization.Away.surj (algebraMap R S f) s'
+  obtain ⟨r, hr⟩ := mem_conductor_iff.1 hc s
+  have hu : IsUnit (algebraMap R S' f ^ n) := by
+    rw [IsScalarTower.algebraMap_apply R S S']
+    exact IsLocalization.Away.algebraMap_pow_isUnit _ n
+  refine ⟨IsLocalization.mk' R' r (⟨f ^ n, n, rfl⟩ : Submonoid.powers f), hu.mul_left_inj.1 ?_⟩
+  have h1 := congrArg (algebraMap R' S')
+    (IsLocalization.mk'_spec R' r (⟨f ^ n, n, rfl⟩ : Submonoid.powers f))
+  have hr' := congrArg (algebraMap S S') hr
+  simp only [map_mul, map_pow, ← IsScalarTower.algebraMap_apply] at h1 hr' hs ⊢
+  linear_combination h1 + hr' - algebraMap R S' c * hs
+
+/-- Lemma 12.2.1, the conductor commutes with localization. For `S` finite over `R`, the conductor of `S_f` over `R_f` is the image of the conductor of `S` over `R`. An element `c / fⁿ` of the conductor of `S_f` multiplies each of finitely many generators of `S` into `R_f`, so some `f ^ E c` multiplies them into `R`. -/
+theorem conductor_eq_map_conductor [Module.Finite R S] (f : R) [IsLocalization.Away f R']
+    [IsLocalization.Away (algebraMap R S f) S'] :
+    conductor R' S' = (conductor R S).map (algebraMap R R') := by
+  refine le_antisymm (fun c' hc' => ?_) (map_conductor_le_conductor f)
+  obtain ⟨n, c, hc⟩ := IsLocalization.Away.surj f c'
+  have key : ∀ t : S, ∃ k : ℕ, algebraMap R S (f ^ k * c) * t ∈ Set.range (algebraMap R S) := by
+    intro t
+    obtain ⟨r', hr'⟩ := mem_conductor_iff.1 hc' (algebraMap S S' t)
+    obtain ⟨a, r, hr⟩ := IsLocalization.Away.surj f r'
+    have h : algebraMap S S' (algebraMap R S (f ^ a * c) * t) =
+        algebraMap S S' (algebraMap R S (f ^ n * r)) := by
+      have hc1 := congrArg (algebraMap R' S') hc
+      have hr1 := congrArg (algebraMap R' S') hr
+      simp only [map_mul, map_pow, ← IsScalarTower.algebraMap_apply] at hc1 hr1 hr' ⊢
+      linear_combination -(algebraMap R S' f ^ a * algebraMap S S' t) * hc1 +
+        algebraMap R S' f ^ n * hr1 - (algebraMap R S' f ^ n * algebraMap R S' f ^ a) * hr'
+    obtain ⟨m, hm⟩ := IsLocalization.Away.exists_of_eq (algebraMap R S f) h
+    refine ⟨m + a, f ^ m * (f ^ n * r), ?_⟩
+    simp only [map_mul, map_pow] at hm ⊢
+    linear_combination -hm
+  choose k hk using key
+  obtain ⟨T, hT⟩ := Module.Finite.fg_top (R := R) (M := S)
+  have hmem : f ^ T.sup k * c ∈ conductor R S := by
+    refine mem_conductor_iff.2 fun s => ?_
+    have hs : s ∈ Submodule.span R (T : Set S) := hT ▸ Submodule.mem_top
+    induction hs using Submodule.span_induction with
+    | mem t ht =>
+      obtain ⟨r, hr⟩ := hk t
+      refine ⟨f ^ (T.sup k - k t) * r, ?_⟩
+      rw [map_mul, hr, ← mul_assoc, ← map_mul, ← mul_assoc, ← pow_add,
+        Nat.sub_add_cancel (Finset.le_sup ht)]
+    | zero => exact ⟨0, by rw [map_zero, mul_zero]⟩
+    | add x y _ _ hx hy =>
+      obtain ⟨a, ha⟩ := hx
+      obtain ⟨b, hb⟩ := hy
+      exact ⟨a + b, by rw [map_add, ha, hb, mul_add]⟩
+    | smul a x _ hx =>
+      obtain ⟨b, hb⟩ := hx
+      exact ⟨a * b, by rw [map_mul, hb, Algebra.smul_def, mul_left_comm]⟩
+  have hu : IsUnit (algebraMap R R' f ^ n) := IsLocalization.Away.algebraMap_pow_isUnit f n
+  have hE : IsUnit (algebraMap R R' (f ^ T.sup k)) := by
+    rw [map_pow]
+    exact IsLocalization.Away.algebraMap_pow_isUnit f _
+  rw [← Ideal.mul_unit_mem_iff_mem _ hu, hc, ← Ideal.unit_mul_mem_iff_mem _ hE, ← map_mul]
+  exact Ideal.mem_map_of_mem _ hmem
+
+end Localization
 
 end Singularity.OneBlowup

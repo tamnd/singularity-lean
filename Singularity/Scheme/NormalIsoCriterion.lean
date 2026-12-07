@@ -17,6 +17,7 @@ A point `x` whose local ring is a domain lies on only one irreducible component:
 * `Singularity.eq_of_mem_irreducibleComponents_of_isDomain`: a point whose local ring is a domain lies on only one irreducible component.
 * `Singularity.exists_isIrreducible_open_of_isDomain`: such a point of a locally Noetherian scheme has an irreducible open neighbourhood.
 * `Singularity.isIso_of_isIntegralHom_of_isIso_morphismRestrict_of_isDomain`: the isomorphism criterion over a normal locally Noetherian scheme.
+* `Singularity.isIso_morphismRestrict_of_isDomain`: the same criterion over an open set on which the local rings are integrally closed domains.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology TopologicalSpace
@@ -126,5 +127,30 @@ theorem isIso_of_isIntegralHom_of_isIso_morphismRestrict_of_isDomain (g : Y ⟶ 
   have := hD x
   obtain ⟨V, hxV, hV⟩ := exists_isIrreducible_open_of_isDomain x
   exact Opens.mem_iSup.mpr ⟨⟨V, hV⟩, hxV⟩
+
+/-- An integral morphism `g : Y ⟶ X` from a reduced scheme to a locally Noetherian scheme, which is an isomorphism over a dense open set `U` with dense inverse image, is an isomorphism over every open set `V` on which the local rings of `X` are integrally closed domains. This is `isIso_of_isIntegralHom_of_isIso_morphismRestrict_of_isDomain` for the restriction of `g` over `V`. -/
+theorem isIso_morphismRestrict_of_isDomain (g : Y ⟶ X) [IsIntegralHom g] [IsReduced Y]
+    [IsLocallyNoetherian X] (V : X.Opens) (hD : ∀ x ∈ V, IsDomain (X.presheaf.stalk x))
+    (hX : ∀ x ∈ V, IsIntegrallyClosed (X.presheaf.stalk x)) (U : X.Opens) [IsIso (g ∣_ U)]
+    (hU : Dense (U : Set X)) (hd : Dense (g ⁻¹ᵁ U : Set Y)) : IsIso (g ∣_ V) := by
+  let U' : V.toScheme.Opens := V.ι ⁻¹ᵁ U
+  have : IsIso (g ∣_ V ∣_ U') := by
+    have : IsIso (g ∣_ V.ι ''ᵁ U') :=
+      Reduction.isIso_restrict_of_le g (by rintro _ ⟨y, hy, rfl⟩; exact hy)
+    exact ((MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff
+      (morphismRestrictRestrict g V U')).mpr this
+  have hset : (((g ∣_ V) ⁻¹ᵁ U' : (g ⁻¹ᵁ V).toScheme.Opens) : Set (g ⁻¹ᵁ V).toScheme) =
+      (g ⁻¹ᵁ V).ι ⁻¹' (g ⁻¹ᵁ U : Set Y) := by
+    ext y
+    show V.ι ((g ∣_ V) y) ∈ U ↔ g ((g ⁻¹ᵁ V).ι y) ∈ U
+    rw [← Scheme.Hom.comp_apply, morphismRestrict_ι, Scheme.Hom.comp_apply]
+  refine isIso_of_isIntegralHom_of_isIso_morphismRestrict_of_isDomain (g ∣_ V) (fun v => ?_)
+    (fun v => ?_) U' (hU.preimage V.ι.isOpenEmbedding.isOpenMap)
+    (by rw [hset]; exact hd.preimage (g ⁻¹ᵁ V).ι.isOpenEmbedding.isOpenMap)
+  · have := hD (V.ι v) v.2
+    let e := (asIso (V.ι.stalkMap v)).commRingCatIsoToRingEquiv
+    exact e.symm.injective.isDomain e.symm.toRingHom
+  · have := hX (V.ι v) v.2
+    exact IsIntegrallyClosed.of_equiv (asIso (V.ι.stalkMap v)).commRingCatIsoToRingEquiv
 
 end Singularity
