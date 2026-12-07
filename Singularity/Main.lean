@@ -61,6 +61,7 @@ import Singularity.Link.IdealNorm
 import Singularity.Link.Seminorms
 import Singularity.Link.Compact
 import Singularity.Link.Separation
+import Singularity.Link.Tubes
 import Singularity.General.G11Arcs.PthPower
 
 /-!
