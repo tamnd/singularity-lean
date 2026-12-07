@@ -73,6 +73,7 @@ import Singularity.Link.Compact
 import Singularity.Link.Separation
 import Singularity.Link.Tubes
 import Singularity.Link.Restrict
+import Singularity.Link.Models
 import Singularity.Link.ValuationRing
 import Singularity.General.G11Arcs.PthPower
 import Singularity.Monomialization.PBasis
