@@ -10,6 +10,7 @@ import Singularity.Statements.Monomialization
 import Singularity.Statements.Flow
 import Singularity.Statements.StableChart
 import Singularity.Statements.LinkInputs
+import Singularity.Statements.PatchedKernels
 import Singularity.Statements.LocalUniformization
 import Singularity.Statements.Fundamental
 import Singularity.Statements.Principalization
@@ -124,6 +125,7 @@ import Singularity.Scheme.Components
 import Singularity.Scheme.Reduction
 import Singularity.Scheme.OneBlowup
 import Singularity.Scheme.FFiniteResolution
+import Singularity.Scheme.PatchedResolution
 import Singularity.Scheme.RegularLocus
 import Singularity.Scheme.SmoothRegular
 import Singularity.Scheme.RegularSmooth
