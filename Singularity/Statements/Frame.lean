@@ -28,10 +28,10 @@ The torus is `T = Spec k[Λ]` with `Λ = ℤ^r`. A `T`-variety is a normal varie
 
 An ideal sheaf `J` is invariant if its sections on each `U_x` form a graded ideal. The book also allows stable ideals on `T`-stable open subsets of normalized blowups of `X`. Global property (R) and the level fibre only use stable ideals on `X`, so this file states stable ideals on `X` only.
 
-A chain is a list of ring maps `θ_i : K → K⟦T⟧` with radii `Λ_i > 0`. The book asks that `θ_i` has constant term the identity, is `T`-equivariant up to a character, maps `π` into `π K⟦T⟧`, and normalizes the later flows of the chain. The sources describe chains in words only, and the book calls its formulation a proposal (Section 11.1 and the doubtful points of Part III). The structure below states conditions (C1), (C2) and (C3) of Definition 11.1.4 and makes these choices.
+A chain is a list of ring maps `θ_i : K → K⟦T⟧` with radii `Λ_i > 0`. The book asks that `θ_i` has constant term the identity, is `T`-equivariant up to a character, maps `π` into `π K⟦T⟧`, and normalizes the later flows of the chain. The sources describe chains in words only, and the book calls its formulation a proposal (Section 11.1 and the doubtful points of Part III). The structure below states conditions (C1) and (C3) of Definition 11.1.4, from which (C2) follows, and makes these choices.
 
 1. Equivariance up to a character `χ_i ∈ Λ` (C1) means that `T` acts on the variable `T` with weight `χ_i`: the coefficient `θ_{i,m}` maps `K_ℓ` into `K_{ℓ + m χ_i}`.
-2. Boundedness (C2) is `|θ_{i,m}(g)|_w Λ_i^m ≤ 1` for every point `w` of the link, every `g` in the local ring at its centre and `m ≥ 1`. It says that the unit ideal is stable.
+2. Boundedness (C2) is `|θ_{i,m}(g)|_w Λ_i^m ≤ 1` for every point `w` of the link, every `g` in the local ring at its centre and `m ≥ 1`. It says that the unit ideal is stable. It is not a field: it follows from (C3), because `π` is invertible and `|π|_w = e^(-1) > 0` on the link. If `a` generates `π` at the centre, then `a θ_m(g) = θ_m(a g) - ∑_{b ≥ 1} θ_b(a) θ_{m-b}(g)`, and induction on `m` gives the bound (`LinkFrame.flow_bounded` in `Frames/StableIdeals.lean`).
 3. Compatibility with `π` (C3) is stated as stability of `π` itself: `|θ_{i,m}(g)|_w Λ_i^m ≤ |π|_w` for every point `w` of the link and every germ `g` of `π` at its centre. The literal condition `θ_i(π) ⊆ π K⟦T⟧` is empty at the generic point, where `π K = K`.
 4. The condition that `θ_i` normalizes `θ_{i'}` for `i < i'` is not stated. The sources do not define it. So the frames of this file are more general than the frames of the book whenever the chain is not trivial. For the trivial chain, which is the case of Chapter 12, nothing changes.
 
@@ -72,7 +72,7 @@ end FunctionField
 
 * `X` is a normal integral variety over `k` with an action of the split torus `T = Spec k[ℤ^r]`, given by the weight decomposition `K_ℓ` of the function field `K` and by a cover of `X` by affine open sets `U_x ∋ x` whose rings of sections are graded.
 * The boundary `π` is an invertible ideal sheaf, stable under the torus, and `X` is regular outside its support.
-* The chain `c` is a family of ring maps `θ_i : K → K⟦T⟧` with radii `Λ_i > 0`. Each `θ_i` has constant term the identity, maps `K_ℓ` into `K_{ℓ + m χ_i}` in degree `m` for a character `χ_i` (C1), and satisfies, for every point `w` of the link `L(X, π)` and every `m ≥ 1`, `|θ_{i,m}(g)|_w Λ_i^m ≤ 1` for every `g` in the local ring at the centre of `w` (C2) and `|θ_{i,m}(g)|_w Λ_i^m ≤ |π|_w` for every germ `g` of `π` at the centre of `w` (C3).
+* The chain `c` is a family of ring maps `θ_i : K → K⟦T⟧` with radii `Λ_i > 0`. Each `θ_i` has constant term the identity, maps `K_ℓ` into `K_{ℓ + m χ_i}` in degree `m` for a character `χ_i` (C1), and satisfies, for every point `w` of the link `L(X, π)` and every `m ≥ 1`, `|θ_{i,m}(g)|_w Λ_i^m ≤ |π|_w` for every germ `g` of `π` at the centre of `w` (C3). Condition (C2), `|θ_{i,m}(g)|_w Λ_i^m ≤ 1` for every `g` in the local ring at the centre of `w`, follows from (C3) and is not a field.
 
 The condition of the book that `θ_i` normalizes the later flows is not part of the structure (see the module docstring). -/
 structure LinkFrame (k : Type u) [Field k] where
@@ -113,8 +113,6 @@ structure LinkFrame (k : Type u) [Field k] where
   constantCoeff_flow : ∀ i g, constantCoeff (flow i g) = g
   flow_weight : ∀ i, ∃ χ : Fin rank → ℤ, ∀ ℓ g (m : ℕ), g ∈ weight ℓ →
     coeff m (flow i g) ∈ weight (ℓ + (m : ℤ) • χ)
-  flow_bounded : ∀ i (w : LinkPoint X boundary) (g : X.presheaf.stalk w.centre),
-    ∀ m : ℕ, 0 < m → w.NormLE (coeff m (flow i (algebraMap _ _ g))) (1 / radius i ^ m)
   flow_boundary : ∀ i (w : LinkPoint X boundary), ∀ g ∈ stalkIdeal boundary w.centre,
     ∀ m : ℕ, 0 < m → w.NormLE (coeff m (flow i (algebraMap _ _ g)))
       (w.idealNorm boundary / radius i ^ m)
