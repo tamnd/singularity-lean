@@ -52,6 +52,7 @@ import Singularity.Scheme.StalkIdeal
 import Singularity.Link.IdealNorm
 import Singularity.Link.Seminorms
 import Singularity.Link.Compact
+import Singularity.Link.Separation
 import Singularity.Algebra.Regular
 import Singularity.Algebra.RegularSystem
 import Singularity.Algebra.RegularComponent
