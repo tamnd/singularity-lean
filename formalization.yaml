@@ -3499,6 +3499,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.2.5(1) and (2), the universal property of the normalized blowup, over a locally Noetherian scheme.'
+    - name: Singularity.idealSheaf_comap_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The pull back of a product of ideal sheaves is the product of the pull backs.'
+    - name: Singularity.idealSheaf_comap_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The pull back of a power of an ideal sheaf is the power of the pull back.'
+    - name: Singularity.compositeIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.7 of Volume 10, the ideal K_d of the local sections f with f O_{X_1} contained in J^d J1, the push forward along p of the ideal sheaf J^d O_{X_1} J1, for an ideal sheaf J1 on X_1.'
+    - name: Singularity.comap_compositeIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.7(1), the easy inclusion: K_d O_{X_1} is contained in J^d J1, for an ideal sheaf J1 on X_1.'
+    - name: Singularity.pullbackIdealAt_compositeIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.7(1), the easy inclusion at a point of X_1.'
+    - name: Singularity.le_compositeIdeal_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.7: an ideal sheaf K lies in K_d if and only if K O_{X_1} lies in J^d J1, for an ideal sheaf J1 on X_1.'
+    - name: Singularity.pow_mul_compositeIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.7, Step 1 of the proof: J^m K_d is contained in K_{m+d}.'
+    - name: Singularity.mul_mem_compositeIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.7, Step 1 of the proof on the sections over an affine open set.'
+    - name: Singularity.mem_ideal_map_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A section on an affine open set U lies in the push forward of an ideal sheaf if and only if its pull back to each member of an affine open cover of the preimage of U lies in the ideal sheaf.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
