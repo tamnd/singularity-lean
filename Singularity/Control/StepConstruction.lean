@@ -24,6 +24,7 @@ Proposition 6.2.5(1) and (2) is proved (`IsNormalizedBlowup.universalProperty`).
 
 * `NormalizedBlowupComposition`: Proposition 6.2.10(1), the composition of normalized blowups, as a named hypothesis.
 * `TaylorIdealSheaf p π s J`: Proposition 9.3.5(1) with the extension `𝔗₀` of its proof, as a named hypothesis.
+* `NormalizedBlowupExists`: Definition 6.2.2 with Theorem 6.2.4, an integral Noetherian scheme locally of finite type over a field has a normalized blowup along every ideal whose support is nowhere dense, as a named hypothesis.
 
 ## Main results
 
@@ -49,6 +50,12 @@ def NormalizedBlowupComposition (X : Scheme.{u}) : Prop :=
     ∃ d₀ : ℕ, ∀ d ≥ d₀, ∃ J'' : X.IdealSheafData,
       (∀ z : Z, pullbackIdealAt g J'' z = pullbackIdealAt g J z ^ d * stalkIdeal J' z) ∧
       (J''.support : Set X) ⊆ (J.support : Set X) ∪ g '' (J'.support : Set Z)
+
+/-- Definition 6.2.2 of Volume 10 of the handbook with Theorem 6.2.4 and the remark after it, as a named hypothesis: an integral Noetherian scheme `X` locally of finite type over a field `k` has a normalized blowup along every ideal sheaf `J` whose support is nowhere dense. The book argues that `X` is quasi-excellent, so the blowup `Bl_J X` is quasi-excellent and its normalization is finite (Theorem 6.2.4); hence `Bl^ν_J X` is Noetherian. -/
+def NormalizedBlowupExists : Prop :=
+  ∀ (k : Type u) [Field k] (X : Scheme.{u}) [IsIntegral X] [IsNoetherian X]
+    (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] (J : X.IdealSheafData),
+    IsNowhereDense (J.support : Set X) → ∃ (Y : Scheme.{u}) (ρ : Y ⟶ X), IsNormalizedBlowup ρ J
 
 /-- Proposition 9.3.5(1) of Volume 10 of the handbook with the extension `𝔗₀` from the proof of Proposition 9.3.5(2), as a named hypothesis for the ideals `s` and `J`. For every normalized blowup `g : Z ⟶ X` along `s` there is an ideal sheaf `𝔗₀` on `Z` that contains `J 𝒪_Z` and whose stalk at every log regular point `z` is the Taylor coefficient ideal `Tc_{𝒪_{Z,z}}(J)`, for every log chart for `π 𝒪_{Z,z}`, every choice of lifts of an absolute `p`-basis of the residue field and every log Taylor map. The book proves it for `X` of finite type over an F-finite field of characteristic `p`, from Theorem 9.1.4 and Lemmas 9.1.5 and 9.1.6. The theorem `taylorIdealSheaf_of_taylorIdealOnLocus` derives it from Proposition 9.3.5(1) in the form of the book. -/
 def TaylorIdealSheaf (p : ℕ) (π s J : X.IdealSheafData) : Prop :=
