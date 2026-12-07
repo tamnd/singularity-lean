@@ -15,6 +15,7 @@ import Singularity.Statements.LocalUniformization
 import Singularity.Statements.Fundamental
 import Singularity.Statements.Principalization
 import Singularity.Statements.PrincipalizationQP
+import Singularity.Statements.Patching
 import Singularity.Algebra.Regular
 import Singularity.Algebra.RegularSystem
 import Singularity.Algebra.RegularComponent
@@ -1065,3 +1066,4 @@ import Singularity.Valuation.T3KernelTwo
 import Singularity.Valuation.T0Open
 import Singularity.Valuation.T0OpenInDim
 import Singularity.General
+import Singularity.Patching

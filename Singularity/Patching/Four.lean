@@ -1,0 +1,146 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Patching.Elementary
+
+/-!
+# The four statements of the proof
+
+This file states Definition 10.4.1 of Volume 10 of the handbook, the four statements of the descending induction, and the three implications between them that the proof of Section 10.4 establishes. From here on "sees" and "matches" mean the interior versions: a set is contained in the interior of the visible set, resp. of the matching set. Log functions on `L_∅` are pulled back to `L_{[i]}` along the base projection.
+
+## Main definitions
+
+* `PatchingSystem.SphereFilling i k`: `Sph(i, k)`, filling spheres.
+* `PatchingSystem.HypersurfaceJoin i k`: `Hyp(i, k)`, joining across a hypersurface.
+* `PatchingSystem.PointFilling i k`: `Pt(i, k)`, filling near one level fibre.
+* `PatchingSystem.GlobalModels k`: `Glob(k)`, global models.
+* `Patching.HypersurfaceJoinOfSphereFilling`: the statement of Proposition 10.4.2.
+* `Patching.SphereFillingOfPointFilling`: the statement of Proposition 10.4.3.
+* `Patching.PointFillingHolds`: the statement of Proposition 10.4.4.
+
+## Main results
+
+* `PatchingSystem.boxSet_zero`, `PatchingSystem.boxBoundary_zero`: for `i = 0` the box set is the set itself and its boundary is empty.
+* `PatchingSystem.sphereFilling_of_le`: `Sph(i, k)` is vacuous for `k ≥ D`, by Lemma 10.3.1(b).
+-/
+
+universe u v
+
+open Set
+
+namespace Singularity
+
+namespace Patching
+
+/-- A fixed box, `[-3/4, -1/4]` in every coordinate. It is used where the box does not matter, for `i = 0`. -/
+noncomputable def Box.std : Box :=
+  ⟨fun _ => -3 / 4, fun _ => -1 / 4, fun _ => by norm_num, fun _ => by norm_num,
+    fun _ => by norm_num⟩
+
+namespace PatchingSystem
+
+variable (G : PatchingSystem.{u, v})
+
+/-- `Sph(i, k)`, filling spheres. For a saturated `K` with `k` independent levels, a box `B`, `Ξ ∈ M_{[i+1]}` and `λ ∈ Φ_∅`: if `Ξ` sees `λ` on `∂Box_{i+1}(K, B)`, then some `Ξ'` sees `λ` on `Box_{i+1}(K, B)` and matches `Ξ` on `∂Box_{i+1}(K, B)`. -/
+def SphereFilling (i k : ℕ) : Prop :=
+  ∀ K : Set (G.L ∅), G.IsSaturated K → G.HasIndepLevels K k →
+  ∀ (B : Box) (Ξ : G.M (cubeVars (i + 1))) (lam : G.L ∅ → ℝ), lam ∈ G.Φ ∅ →
+    G.boxBoundary (i + 1) K B ⊆ interior (G.Vis Ξ (fun z => lam (G.base z))) →
+    ∃ Ξ' : G.M (cubeVars (i + 1)),
+      G.boxSet (i + 1) K B ⊆ interior (G.Vis Ξ' (fun z => lam (G.base z))) ∧
+      G.boxBoundary (i + 1) K B ⊆ interior (G.Mt Ξ' Ξ)
+
+/-- `Hyp(i, k)`, joining across a hypersurface. For a saturated `K` with `k` independent levels, a box `B`, `ψ ∈ PL_∅`, `x < y`, `λ ∈ Φ_∅` and `s, t ∈ M_{[i]}`, with `λ' = λ + ψ⁺ + ψ⁻`: if `s` sees `λ'` on `Box_i(K ∩ {ψ ≤ y}, B)`, `t` sees `λ'` on `Box_i(K ∩ {ψ ≥ x}, B)` and `s` matches `t` on `∂Box_i(K ∩ {x ≤ ψ ≤ y}, B)`, then there are `x < x' < y' < y` and `r` that sees `λ'` on `Box_i(K ∩ {ψ ≥ x}, B)`, matches `s` on `Box_i(K ∩ {x ≤ ψ ≤ x'}, B)`, and matches `t` on `Box_i(K ∩ {ψ ≥ y'}, B)` and on `∂Box_i(K ∩ {ψ ≥ x}, B)`. -/
+def HypersurfaceJoin (i k : ℕ) : Prop :=
+  ∀ K : Set (G.L ∅), G.IsSaturated K → G.HasIndepLevels K k →
+  ∀ (B : Box) (ψ : G.PLFun ∅) (x y : ℝ), x < y → ∀ lam : G.L ∅ → ℝ, lam ∈ G.Φ ∅ →
+  ∀ s t : G.M (cubeVars i),
+    G.boxSet i (K ∩ {z | ψ.eval z ≤ y}) B ⊆
+      interior (G.Vis s (fun z => G.weight lam ψ (G.base z))) →
+    G.boxSet i (K ∩ {z | x ≤ ψ.eval z}) B ⊆
+      interior (G.Vis t (fun z => G.weight lam ψ (G.base z))) →
+    G.boxBoundary i (K ∩ {z | x ≤ ψ.eval z ∧ ψ.eval z ≤ y}) B ⊆ interior (G.Mt s t) →
+    ∃ (x' y' : ℝ) (r : G.M (cubeVars i)), x < x' ∧ x' < y' ∧ y' < y ∧
+      G.boxSet i (K ∩ {z | x ≤ ψ.eval z}) B ⊆
+        interior (G.Vis r (fun z => G.weight lam ψ (G.base z))) ∧
+      G.boxSet i (K ∩ {z | x ≤ ψ.eval z ∧ ψ.eval z ≤ x'}) B ⊆ interior (G.Mt r s) ∧
+      G.boxSet i (K ∩ {z | y' ≤ ψ.eval z}) B ⊆ interior (G.Mt r t) ∧
+      G.boxBoundary i (K ∩ {z | x ≤ ψ.eval z}) B ⊆ interior (G.Mt r t)
+
+/-- `Pt(i, k)`, filling near one level fibre. For a saturated `K` with `k` independent levels and `w ∈ K` there is `Ψ ∈ Φ_∅` such that for every box `B`, `Ξ ∈ M_{[i+1]}` and `λ ∈ Φ_∅`: if `Ξ` sees `λ` and `Ψ` on `∂Box_{i+1}(Fib(w), B)`, then some `Ξ'` sees `λ` on `Box_{i+1}(Fib(w), B)` and matches `Ξ` on `∂Box_{i+1}(Fib(w), B)`. -/
+def PointFilling (i k : ℕ) : Prop :=
+  ∀ K : Set (G.L ∅), G.IsSaturated K → G.HasIndepLevels K k → ∀ w ∈ K,
+  ∃ Ψ ∈ G.Φ ∅, ∀ (B : Box) (Ξ : G.M (cubeVars (i + 1))) (lam : G.L ∅ → ℝ), lam ∈ G.Φ ∅ →
+    G.boxBoundary (i + 1) (G.levelFibre w) B ⊆
+      interior (G.Vis Ξ (fun z => lam (G.base z))) ∩
+        interior (G.Vis Ξ (fun z => Ψ (G.base z))) →
+    ∃ Ξ' : G.M (cubeVars (i + 1)),
+      G.boxSet (i + 1) (G.levelFibre w) B ⊆ interior (G.Vis Ξ' (fun z => lam (G.base z))) ∧
+      G.boxBoundary (i + 1) (G.levelFibre w) B ⊆ interior (G.Mt Ξ' Ξ)
+
+/-- `Glob(k)`, global models. For a saturated `K` with `k` independent levels and `λ ∈ Φ_∅`, some model sees `λ` on `K`; and for `ψ ∈ PL_∅`, `a' < a` and `s₀` that sees `λ` and `ψ` on `K ∩ {ψ ≤ a}`, some `s` sees `λ` on `K` and matches `s₀` on `K ∩ {ψ ≤ a'}`. -/
+def GlobalModels (k : ℕ) : Prop :=
+  ∀ K : Set (G.L ∅), G.IsSaturated K → G.HasIndepLevels K k →
+  ∀ lam : G.L ∅ → ℝ, lam ∈ G.Φ ∅ →
+    (∃ s : G.M ∅, K ⊆ interior (G.Vis s lam)) ∧
+    ∀ (ψ : G.PLFun ∅) (a' a : ℝ) (s₀ : G.M ∅), a' < a →
+      K ∩ {z | ψ.eval z ≤ a} ⊆ interior (G.Vis s₀ lam) ∩ interior (G.VisPL s₀ ψ) →
+      ∃ s : G.M ∅, K ⊆ interior (G.Vis s lam) ∧
+        K ∩ {z | ψ.eval z ≤ a'} ⊆ interior (G.Mt s s₀)
+
+variable {G}
+
+theorem base_zero (z : G.L (cubeVars 0)) : G.base z = z :=
+  G.proj_self _ z
+
+/-- For `i = 0` the box set over `K` is `K`. -/
+theorem boxSet_zero (K : Set (G.L ∅)) (B : Box) : G.boxSet 0 K B = K := by
+  ext z
+  constructor
+  · rintro ⟨h, -⟩
+    rwa [base_zero] at h
+  · intro h
+    refine ⟨?_, fun l hl => absurd hl (Nat.not_lt_zero l)⟩
+    rw [base_zero]
+    exact h
+
+/-- For `i = 0` the boundary of a box set is empty. -/
+theorem boxBoundary_zero (K : Set (G.L ∅)) (B : Box) : G.boxBoundary 0 K B = ∅ := by
+  ext z
+  constructor
+  · rintro ⟨-, l, hl, -⟩
+    exact absurd hl (Nat.not_lt_zero l)
+  · intro h
+    exact h.elim
+
+/-- `Sph(i, k)` holds for `k ≥ D`: by Lemma 10.3.1(b) the set `K` is empty. -/
+theorem sphereFilling_of_le {D : ℕ} (hG : G.Hypotheses D) {i k : ℕ} (hk : D ≤ k) :
+    G.SphereFilling i k := by
+  intro K _ hKk B Ξ lam _ _
+  have he : K = ∅ := eq_empty_of_indepLevels_ge hG hKk hk
+  subst he
+  exact ⟨Ξ, fun z hz => (notMem_empty _ hz.1).elim, fun z hz => (notMem_empty _ hz.1.1).elim⟩
+
+end PatchingSystem
+
+open PatchingSystem
+
+/-- The statement of Proposition 10.4.2 (spheres give joins): `Sph(i, k + 1)` implies `Hyp(i, k)`. The book proves it from P1 and P2 with Lemmas 10.3.1(c), 10.3.5(a) and 10.3.6. It is not yet formalized and is a hypothesis of `Patching.abstractPatchingTheorem_of_steps`. -/
+def HypersurfaceJoinOfSphereFilling : Prop :=
+  ∀ (G : PatchingSystem.{u, v}) (D : ℕ), G.Hypotheses D → ∀ i k : ℕ,
+    G.SphereFilling i (k + 1) → G.HypersurfaceJoin i k
+
+/-- The statement of Proposition 10.4.3 (point fillings and joins give spheres): `Pt(i, k)` and `Hyp(i + 1, k)` imply `Sph(i, k)`. The book proves it from P1 and P7 with Lemmas 10.3.1(e), 10.3.2, 10.3.4 and 10.3.5. It is not yet formalized and is a hypothesis of `Patching.abstractPatchingTheorem_of_steps`. -/
+def SphereFillingOfPointFilling : Prop :=
+  ∀ (G : PatchingSystem.{u, v}) (D : ℕ), G.Hypotheses D → ∀ i k : ℕ,
+    G.PointFilling i k → G.HypersurfaceJoin (i + 1) k → G.SphereFilling i k
+
+/-- The statement of Proposition 10.4.4 (filling near a level fibre): `Pt(i, k)` holds whenever `i + 1 ≤ k`. The book proves it from P1, P2, P4, P5 and P6 with Lemmas 10.3.1(a), 10.3.1(d) and 10.3.6. It is not yet formalized and is a hypothesis of `Patching.abstractPatchingTheorem_of_steps`. -/
+def PointFillingHolds : Prop :=
+  ∀ (G : PatchingSystem.{u, v}) (D : ℕ), G.Hypotheses D → ∀ i k : ℕ, i + 1 ≤ k →
+    G.PointFilling i k
+
+end Patching
+
+end Singularity

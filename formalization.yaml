@@ -49925,3 +49925,87 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9 and Corollary 9.118.10. The four named statements of valuedBasisShift_of_generation give T5ChangeOfValueBasis.ChangeOfValueBasis (BC). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definitions 10.1.1 and 10.1.2 of the handbook. A patching system: compact Hausdorff spaces over finite sets of variables with functorial projections, log functions, models with restrictions, visible sets and the radius relation, with the axioms D1 to D4 and V1 to V5.'
+    - name: Singularity.Patching.PatchingSystem.Hypotheses
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 10.1.9 of the handbook. The hypotheses P1 to P8 on a patching system, with D the bound of P3.'
+    - name: Singularity.Patching.AbstractPatchingTheorem
+      kind: statement
+      status: open
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 10.2.1 of the handbook, the abstract patching theorem. This is a definition of a proposition, not an axiom. It is proved in the handbook. In Lean it is proved from the three named statements HypersurfaceJoinOfSphereFilling, SphereFillingOfPointFilling and PointFillingHolds (Propositions 10.4.2, 10.4.3 and 10.4.4), by Singularity.Patching.abstractPatchingTheorem_of_steps.'
+    - name: Singularity.Patching.PatchingSystem.eq_empty_of_indepLevels_ge
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.1(b) of the handbook: a saturated set with at least D independent levels is empty. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.exists_level_indep
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.1(c) of the handbook: for a set with k independent levels, a PL function and x < y, some level c in (x, y) of the function cuts out a subset with k + 1 independent levels. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.exists_bump
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.1(e) of the handbook, bumps: a PL function that is negative on a level fibre and whose set where it is at most 0 lies in a given open neighbourhood of the fibre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.exists_cutoff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.2 of the handbook, the cutoff: from a universally seen PL function, a log function and f1 < f2, a log function that each model sees in the interior of its valid locus where the PL function is below f1, and such that a model that sees it at a point where the PL function is above f2 also sees the given log function there. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.exists_collar
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.4 of the handbook, the collar of a box: a universally seen PL function that is at most 0 on the boundary of the box, whose small sublevel sets lie in a given neighbourhood of the boundary and whose superlevel sets are smaller boxes. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.glue_interior
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.5(a) of the handbook, gluing two models with interiors. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.glue_collar
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.5(b) of the handbook, gluing along a level of a universally seen PL function over a compact set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.SphereFilling
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 10.4.1 of the handbook, the statement Sph(i, k).'
+    - name: Singularity.Patching.PatchingSystem.HypersurfaceJoin
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 10.4.1 of the handbook, the statement Hyp(i, k).'
+    - name: Singularity.Patching.PatchingSystem.PointFilling
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 10.4.1 of the handbook, the statement Pt(i, k).'
+    - name: Singularity.Patching.PatchingSystem.GlobalModels
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 10.4.1 of the handbook, the statement Glob(k).'
+    - name: Singularity.Patching.HypersurfaceJoinOfSphereFilling
+      kind: statement
+      status: open
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.2 of the handbook: Sph(i, k + 1) implies Hyp(i, k). This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open). It needs Lemma 10.3.6, the slicing lemma, which is not formalized.'
+    - name: Singularity.Patching.SphereFillingOfPointFilling
+      kind: statement
+      status: open
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook: Pt(i, k) and Hyp(i + 1, k) imply Sph(i, k). This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open).'
+    - name: Singularity.Patching.PointFillingHolds
+      kind: statement
+      status: open
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook: Pt(i, k) holds for i + 1 at most k. This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open). It needs Lemma 10.3.6, the slicing lemma, which is not formalized.'
+    - name: Singularity.Patching.PatchingSystem.sphereFilling_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 10.4 of the handbook, the vacuous case: Sph(i, k) holds for k at least D, by Lemma 10.3.1(b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.globalModels_of_hypersurfaceJoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.5 of the handbook: Hyp(0, k) implies Glob(k). The proof uses finite subcovers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.sphereFilling_of_steps
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 10.4 of the handbook, the descending induction: the implications of Propositions 10.4.2, 10.4.3 and 10.4.4 give Sph(i, k) for i + 1 at most k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.abstractPatchingTheorem_of_steps
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 10.2.1 of the handbook, the abstract patching theorem, from the named statements HypersurfaceJoinOfSphereFilling, SphereFillingOfPointFilling and PointFillingHolds of Propositions 10.4.2, 10.4.3 and 10.4.4. The axioms are propext, Classical.choice and Quot.sound.'
