@@ -771,6 +771,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.9(a): the radius of a coordinate translation along a non-monomial coordinate y_j of a regular local chart is at most |y_j|, so less than 1.'
+    - name: Singularity.HasseSchmidtMap.coeff_mul_pow_le_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, If b f = a with b nonzero and a, b satisfy the bound of Definition 18.3.2 at Lambda for a Hasse-Schmidt map, then so does f. The induction step of Lemma 20.1.9(b).'
+    - name: Singularity.HasseSchmidtMap.isIsometricAt_of_isFractionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.9(b) for a Hasse-Schmidt map of a field K: if K is the fraction field of R, the bound of Definition 18.3.2 at Lambda holds on K once it holds on R.'
+    - name: Singularity.Charts.IsCoordinateTranslation.isNormNonincreasingAt_of_isFractionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.9(b): a coordinate translation is norm-nonincreasing at rho once the bound holds on a ring D whose fraction field is L.'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open
