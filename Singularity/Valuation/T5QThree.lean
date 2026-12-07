@@ -147,7 +147,7 @@ variable {p : ℕ}
 * `hS`: (SEP) on cell 2 (`T5TermSepHR.SeparableCellTwo`, leaf HR-SEP2).
 * `h₂`: (SEP-NG) at `τ = 2` (`T5SepNG.SeparableNoGoodPairTauTwo`, leaf HR-NG2).
 
-This is not a proof of Target T5: the hypotheses are not proved. -/
+This is not a proof of Target T5: the hypotheses are not proved. The hypothesis `hQF` fails in the situation of the handbook (`T5QFChain.not_qfSettingH_of_level`); `T5QFChain.targetT5_of_qfChainChoices'` is this theorem with the corrected leaf `T5QFChain.QFChainChoices`. -/
 theorem targetT5_of_classORBiM' (hO2 : ClassOTwoEmpty.{u} p) (hQ3 : ClassQThreeEmpty.{u} p)
     (hR : ClassORBiM.{u} p) (hQF : QFChainSettingH.{u} p)
     (h5 : ∀ (k : Type u) [Field k], T5CompletionFlatness.CompletionNormal.{u, u} k)
