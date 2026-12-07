@@ -87,6 +87,7 @@ import Singularity.Flows.Radius
 import Singularity.Flows.Thick
 import Singularity.Charts.Large
 import Singularity.Charts.Stable
+import Singularity.Charts.Questions
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.FU
