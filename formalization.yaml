@@ -3183,6 +3183,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. An integral morphism from a reduced scheme to a locally Noetherian scheme whose local rings are integrally closed domains is an isomorphism if it is an isomorphism over a dense open set with dense inverse image. Used for Proposition 6.2.5.'
+    - name: Singularity.isIso_morphismRestrict_of_comp_eq_ι
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A separated morphism from a reduced scheme with a section of dense image over an open set is an isomorphism over that open set. Used for Proposition 6.2.5(2).'
+    - name: Singularity.IsBlowup.mem_of_closure_mem_irreducibleComponents
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A lift to the blowup of a morphism that preserves generic points maps the generic point of every irreducible component into every dense open set. Used for Proposition 6.2.5(2).'
+    - name: Singularity.IsNormalizedBlowup.exists_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.5(2), existence: a morphism from a normal locally Noetherian scheme that preserves generic points and has an invertible inverse image of J factors through the normalized blowup along J.'
+    - name: Singularity.IsNormalizedBlowup.universalProperty
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.5(1) and (2), the universal property of the normalized blowup, over a locally Noetherian scheme.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
