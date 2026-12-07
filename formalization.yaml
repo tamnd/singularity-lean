@@ -714,7 +714,7 @@ status:
     - name: Singularity.Patching.PatchingSystem.LocalBoxAt
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. P4 of Definition 10.1.9 at one point of the base level of a patching system.'
+      note: 'Milestone M2, issue #1432. P4 of Definition 10.1.9 at one point of the base level of a patching system, with the hypothesis that the points over the level fibre lie in the interior of the set where the model sees the log function.'
     - name: Singularity.Patching.PatchingSystem.ChartsNearFibreAt
       kind: definition
       status: proved
