@@ -2695,6 +2695,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 6.5.3(3): every fan has a star sequence ending in a regular fan, and along every star sequence each fan subdivides F, is projective over F and keeps the regular cones of F.'
+    - name: Singularity.Algebra.exists_mul_mem_range_of_finite_integralClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. If the integral closure of a domain A in its fraction field is a finite A-module, a nonzero g in A multiplies the integral closure into A.'
+    - name: Singularity.Algebra.finite_integralClosure_of_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Finiteness of the integral closure of A is invariant under isomorphisms of A-algebras.'
+    - name: Singularity.Algebra.exists_isIntegrallyClosed_away
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. If the integral closure of a domain A in its fraction field is a finite A-module, then A_g is integrally closed for some nonzero g. Used for Theorem 6.2.4.'
+    - name: Singularity.isIntegrallyClosed_stalk_of_isAffineOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The local rings of an integral scheme at the points of an affine open set with integrally closed ring of sections are integrally closed.'
+    - name: Singularity.fromSpecStalk_genericPoint_preimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The inverse image of a nonempty open set of an integral scheme under the morphism from the spectrum of the function field is the whole spectrum.'
+    - name: Singularity.functionFieldAlgEquiv
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. The function field of an integral scheme and the sections over the inverse image of a nonempty open set U in the spectrum of the function field are isomorphic as algebras over the sections over U.'
+    - name: Singularity.isNormalization_fromNormalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 6.2.4 for integral schemes: the relative normalization of the generic point of an integral quasi-separated scheme is a normalization when the integral closures of the rings of sections of affine open sets are finite.'
+    - name: Singularity.exists_isNormalization_of_locallyOfFiniteType
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 6.2.4 for integral schemes of finite type over a field: an integral quasi-separated scheme locally of finite type over a field has a finite birational normalization with integrally closed local rings, by the theorem of E. Noether.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved

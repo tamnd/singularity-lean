@@ -134,6 +134,7 @@ import Singularity.Algebra.FlatDescent
 import Singularity.Algebra.RegularLocusField
 import Singularity.Algebra.Normalization
 import Singularity.Algebra.NormalizationCharP
+import Singularity.Algebra.GenericNormality
 import Singularity.Scheme.NormalDimOne
 import Singularity.Scheme.AffineDimension
 import Singularity.Scheme.Dimension
@@ -186,6 +187,7 @@ import Singularity.Scheme.Components
 import Singularity.Scheme.Reduction
 import Singularity.Scheme.OneBlowup
 import Singularity.Scheme.NormalizedBlowupIso
+import Singularity.Scheme.Normalization
 import Singularity.Scheme.GenericPoints
 import Singularity.Scheme.NormalizedBlowupGeneric
 import Singularity.Scheme.NormalIsoCriterion
