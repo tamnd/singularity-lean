@@ -16,6 +16,7 @@ import Singularity.Patching.PointFilling
 import Singularity.Patching.SphereFilling
 import Singularity.Patching.Global
 import Singularity.Patching.Main
+import Singularity.Patching.RankOne
 import Singularity.Patching.Examples
 
 /-!
@@ -28,7 +29,7 @@ This folder formalizes Chapter 10 of Volume 10 of the handbook, the abstract pat
 * `Patching.exists_pos_sublevel_subset`, `PatchingSystem.eq_empty_of_indepLevels_ge`, `PatchingSystem.exists_level_indep`, `PatchingSystem.exists_indep_values`, `PatchingSystem.exists_bump`: Lemma 10.3.1.
 * `PatchingSystem.exists_cutoff`: Lemma 10.3.2.
 * `PatchingSystem.exists_collar`, `PatchingSystem.exists_collarFn`: Lemma 10.3.4.
-* `PatchingSystem.glue_interior`, `PatchingSystem.glue_collar`: Lemma 10.3.5.
+* `PatchingSystem.glue_interior`, `PatchingSystem.glue_interior_of`, `PatchingSystem.glue_collar`: Lemma 10.3.5.
 * `PatchingSystem.slice_one`, `PatchingSystem.slice`, `PatchingSystem.slice_interior`: Lemma 10.3.6.
 * `PatchingSystem.hypersurfaceJoin_of_sphereFilling`, `Patching.hypersurfaceJoinOfSphereFilling`: Proposition 10.4.2.
 * `PatchingSystem.sphereFilling_of_pointFilling`, `Patching.sphereFillingOfPointFilling`: Proposition 10.4.3.
@@ -36,6 +37,7 @@ This folder formalizes Chapter 10 of Volume 10 of the handbook, the abstract pat
 * `PatchingSystem.globalModels_of_hypersurfaceJoin`: Proposition 10.4.5.
 * `Patching.abstractPatchingTheorem`: Theorem 10.2.1, the abstract patching theorem.
 * `Patching.exists_visible_univ`: Corollary 10.2.2.
+* `Patching.rankOne_patching`, `Patching.exists_visible_univ_of_rankOne`: Proposition 10.2.4, the case `D = 1` from P1, P3, P7 on `L_∅` and P8 alone.
 * `Examples.nonCompact`: Example 10.5.1, compactness is needed.
 * `Examples.chartsNearFibres_needed`: Example 10.5.2, P8 is needed.
 * `Examples.gluing_needed`: Example 10.5.3, P1 is needed.
