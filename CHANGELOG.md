@@ -4,6 +4,16 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.49 - 2026-12-07
+
+This release starts milestone M0 of the new main line (issue #1438). It adds the statement layer for resolution in every dimension in its one blowup form, and the first two of the three local statements, each over F-finite fields with a perfect form. The new statements are definitions of propositions, and none of them is proved here.
+
+### Added
+
+- Add `Singularity/Statements/Blowup.lean`, `Singularity/Statements/FFinite.lean` and `Singularity/Statements/StrongResolution.lean` (#1439). `IsBlowup` and `IsInvertibleInverseImage` move out of a proof file into the statement layer. `IsFFiniteField k p` says that the Frobenius of `k` is a finite ring map, and `isFFiniteField_of_perfectRing` shows that a perfect field is one. `IsStrongResolution π J` says that `π` is the blowup of an ideal sheaf `J` supported in the singular locus, where `π` is proper, its source is regular and the inverse image of the support is a simple normal crossings divisor. `StrongResolutionInDim`, `IntegralStrongResolutionFFiniteInDim`, `ResolutionFFiniteInDim` and `ResolutionPerfectInDim` are the forms of the main statement that the new main line passes through.
+- Add `Singularity/Statements/FunctionField.lean` and `Singularity/Statements/Monomialization.lean` (#1440). The first file holds the function field vocabulary that the local statements share: `IsFunctionField`, `IsAffineModel`, `valuationCenter` and `centerLocalRing`, moved without change from `LocalUniformization.lean` and `Fundamental.lean`. The second states rank one monomialization, `RankOneMonomializationOver k n`, with its F-finite and perfect forms.
+- Add `Singularity/Statements/Flow.lean` (#1441), which states approximate additive flows: `IsAbsolutePBasis`, `IsAbsolutelyThick`, `IsApproximateFlow`, `IsApproximateAdditiveFlow` and the propositions `ApproximateAdditiveFlowOver`, `ApproximateAdditiveFlowFFiniteInDim` and `ApproximateAdditiveFlowPerfectInDim`.
+
 ## 0.10.48 - 2026-12-07
 
 This release adds the folder T5ValuedShift for Target T5 (milestone S13, issue #678). It proves the leaf ValuedBasisShift (Theorem 9.118.9, part 2, of the handbook) from four smaller named statements, one for each outside input. It also adds DivergenceClass for target G5.2 (note 53, Section 5).
