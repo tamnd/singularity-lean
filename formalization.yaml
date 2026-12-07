@@ -53682,18 +53682,6 @@ status:
       kind: statement
       status: known
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook at the local rings of the normalized blowups of admissible ideals: the lifting property for every log chart and every lift of a p-basis. When X is of finite type over an F-finite field it follows from LogLifting by modelLogLifting_of_logLifting. This is a definition of a proposition.'
-    - name: Singularity.StepFactorization
-      kind: statement
-      status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Propositions 9.3.5, 6.2.5(2) and 9.1.2(c) of the handbook as used in the proof of Proposition 9.3.7: if t controls s at w, there is a normalized blowup of an admissible ideal (the step) with a point whose local ring R2 is log regular, a log refinement map from R_t to R2 and a ring map from R_s to R2, both preserving values and inverse images of ideal sheaves. The package does not prove it yet. This is a definition of a proposition.'
-    - name: Singularity.taylorValueTransfer
-      kind: theorem
-      status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook, TaylorValueTransfer, from KatoBoundarySections, ModelLogLifting, p = 0 on X and StepFactorization, by Proposition 9.3.3 and Lemma 9.3.6. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.controlsAt_trans_of_stepFactorization
-      kind: theorem
-      status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.7 of the handbook, transitivity of control, from KatoBoundarySections, ModelLogLifting, p = 0 on X and StepFactorization. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.taylorCoeffIdeal_eq_of_isLogTaylorMap
       kind: theorem
       status: proved
@@ -53758,6 +53746,10 @@ status:
       kind: statement
       status: known
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.10(1) of the handbook, the composition of normalized blowups: for d at least some d0 the ideal p_*(J^d J2) pulls back to J^d J2 on the normalized blowup of J, with support inside V(J) and the image of V(J2). This is a definition of a proposition.'
+    - name: Singularity.NormalizedBlowupExists
+      kind: statement
+      status: known
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.2 and Theorem 6.2.4 of the handbook with the remark after it: an integral Noetherian scheme locally of finite type over a field has a normalized blowup along every ideal sheaf whose support is nowhere dense, since the normalization of the blowup is finite. This is a definition of a proposition.'
     - name: Singularity.TaylorIdealSheaf
       kind: statement
       status: known
@@ -53818,18 +53810,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 9.1.1 of the handbook: an ideal of a local ring that has a log chart is not zero, since it has the radical of a monomial, which is a nonzerodivisor. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.hasLogLifting_of_logLifting
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook in the form used on the models: for a normal scheme of finite type over an F-finite field, a morphism to V and an ideal sheaf on V, LogLifting gives the lifting property for every log chart of the inverse image of the ideal sheaf. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.modelLogLifting_of_logLifting
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook at the local rings of the models: for X of finite type over an F-finite field, LogLifting applied to a normalized blowup and the inverse image of the boundary gives ModelLogLifting. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.taylorValueTransfer_of_logLifting
+    - name: Singularity.IsAbsolutePBasis.comp_equiv
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook, TaylorValueTransfer, for X of finite type over an F-finite field, from KatoBoundarySections, LogLifting and StepFactorization. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 3.2.1 of the handbook: a finite absolute p-basis stays a p-basis when its index set is changed along a bijection. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isAbsolutePBasis_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook, its setting: at every point of a scheme locally of finite type over an F-finite field of characteristic p the residue field is F-finite, so it has a finite absolute p-basis, which lifts to the local ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsAdmissible.stalkIdeal_le_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.3.1 of the handbook: for an admissible J the stalk of the boundary lies in the radical of the stalk of J. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_support_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.2 of the handbook: a point lies in the support of the inverse image of an ideal sheaf exactly when its image lies in the support of the ideal sheaf. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.PreservesGenericPoints.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the paragraph before Proposition 6.2.5 of the handbook: the composite of two morphisms that preserve generic points preserves generic points. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.isNoetherian
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.2 of the handbook: the source of a normalized blowup of a Noetherian scheme is Noetherian, since it is locally Noetherian and proper over the base. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.isReduced
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.2 of the handbook: the source of a normalized blowup is reduced, since its local rings are domains. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the remark after Definition 6.2.2 of the handbook: the normalized blowup of an integral normal locally Noetherian scheme along an ideal sheaf whose support is nowhere dense is integral, since it is an isomorphism over the dense complement of the support. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.KatoLogRefinement
+      kind: statement
+      status: known
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook, Kato [Kat94, (10.3)], item A.3.3 of Appendix A: at a point of a normal locally Noetherian scheme with a log chart for the inverse image of an ideal sheaf, the normalized blowup of an ideal generated there by boundary sections is a log refinement, so the map of local rings is a log refinement map for some log chart of the local ring upstairs. This is a definition of a proposition.'
+    - name: Singularity.TaylorCoeffBoundaryGenerated
+      kind: statement
+      status: known
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.6(3) of the handbook: at a point of a normal scheme of finite type over an F-finite field with a log chart and a log Taylor map, every Taylor coefficient ideal, and every ideal I with Tc(I) = I, is generated by the monomials it contains. The book proves it on the completion of Step 1 of the proof of Theorem 9.1.4. This is a definition of a proposition.'
+    - name: Singularity.taylorCoeffIdeal_eq_span_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.6(3) of the handbook in the form used on the models: for a log chart of the inverse image of an ideal sheaf along a morphism, the Taylor coefficient ideal is generated by the monomials it contains, given TaylorCoeffBoundaryGenerated. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.taylorValueTransfer
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook, TaylorValueTransfer, for an integral normal Noetherian scheme of finite type over an F-finite field, from NormalizedBlowupExists, KatoBoundarySections, LogLifting, KatoLogRefinement, TaylorCoeffBoundaryGenerated and TaylorIdealOnLocus, through two normalized blowups over the model of t, Proposition 9.3.3 twice and Lemma 9.3.6. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.controlsAt_trans_of_logLifting
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.7 of the handbook, transitivity of control, for X of finite type over an F-finite field, from KatoBoundarySections, LogLifting and StepFactorization. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.7 of the handbook, transitivity of control, for an integral normal Noetherian scheme of finite type over an F-finite field, from the inputs of taylorValueTransfer. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pSubring_bot
       kind: theorem
       status: proved
