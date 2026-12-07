@@ -4,6 +4,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.46 - 2026-12-07
+
+This release adds three modules for Target T5 (milestone S13, issue #678). T5QFChain proves that the old leaf QFChainSettingH fails in the setting of the handbook, and replaces it with the corrected leaf QFChainChoices. T5SepNGTauTwo reduces the leaf HR-NG2 to (O2) = ∅ and (MG)₂. T5SepCellTwoArithmetic proves the elementary arithmetic of handbook Section 9.120.
+
+All modules use only the standard axioms. QFChainChoices, SeparableCellTwo and (MG)₂ stay open.
+
 ### Added
 
 - Add `Singularity/Valuation/T5SepNGTauTwo.lean` and `Singularity/Valuation/T5SepCellTwoArithmetic.lean` for Target T5 (milestone S13, issue #678). `T5SepNGTauTwo` reduces the leaf HR-NG2 (`SeparableNoGoodPairTauTwo`, (SEP-NG) at `τ = 2`) along Sections 9.113 and 9.118 of the handbook. It proves Theorem 9.113.9, part 3 (an NG base with `τ = 2` lies in (O2) or has M), Corollary 9.113.10 (if (O2) and the class X are empty, each NG base has `τ = 1`), Corollary 9.118.12, part 3, under (BC) (`classXEmpty_iff_narrowMGTwoFree`) and Remark 9.118.18. So HR-NG2 follows from (O2) = ∅ and the named statement `MGTwo` ((MG)₂, Definition 9.113.8, part 2), or from (O2) = ∅, `NarrowMGTwoFree` (narrow (MG)₂^free, Definition 9.118.3) and `ChangeOfValueBasis` ((BC), Corollary 9.118.10). `targetT5_of_mgTwo` and `targetT5_of_narrowMGTwoFree` state Target T5 with HR-NG2 replaced in this way. `MGTwo`, `ClassXEmpty`, `NGTwoEmpty` and `NarrowMGTwoFree` are research-open. `ChangeOfValueBasis` is proved in the handbook but not in Lean. `T5SepCellTwoArithmetic` compares `SeparableCellTwo` with Theorem 9.120.5: the Lean statement is (SEP) on all of cell 2, and Theorem 9.120.5 is only HR on the data of Theorem 9.28.23 for the additive classes `r₁t₁^p + r₂t₂^p`, so `SeparableCellTwo` stays open. The module proves the elementary part of Section 9.120: Lemma 9.120.1 on `Γ = ℤ + ℤ√2` and the unit `ε = √2 - 1`, Lemma 9.120.2, part 1, the counting steps of Lemmas 9.120.3 and 9.120.4 and of Theorem 9.120.5, Example 9.120.9, parts 1 to 3, and Remark 9.120.10. Both modules use only the axioms propext, Classical.choice and Quot.sound.
