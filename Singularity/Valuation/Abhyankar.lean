@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.Abhyankar.Basic
+import Singularity.Valuation.Abhyankar.Corank
 import Singularity.Valuation.Abhyankar.Equality
 import Singularity.Valuation.Abhyankar.Residue
 import Singularity.Valuation.Abhyankar.ValueGroupSum
@@ -32,4 +33,5 @@ The files `Singularity/Valuation/AbhyankarSubfield.lean` and `Singularity/Valuat
 * `Singularity.Valuation.Abhyankar.ResidueField`: the residue field of an Abhyankar valuation is finitely generated (Corollary 2.2.4, the part on the residue field).
 * `Singularity.Valuation.Abhyankar.RankOne`: an Abhyankar valuation of rational rank one has the value group `ℤ` (Corollary 2.2.4, the last claim).
 * `Singularity.Valuation.Abhyankar.ResidueSeparable`: the residue field of an Abhyankar valuation is separable over the residue field of the monomial subfield (Volume 5, a step of the proof of Theorem 2.2.1).
+* `Singularity.Valuation.Abhyankar.Corank`: the case of equality of Abhyankar's inequality for function fields in the language of Volume 10 (Theorem 4.3.2 there), from Corollary 2.2.4.
 -/
