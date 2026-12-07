@@ -45,5 +45,6 @@ theorem _root_.Singularity.IsBlowup.of_mul {Y : Scheme.{u}} {f : Y ⟶ X}
   locallyNoetherian := hf.locallyNoetherian
   invertible := (isInvertibleInverseImage_mul_iff f hP).2 ⟨hc, hf.invertible⟩
   universal T _ g hg := hf.universal T g ((isInvertibleInverseImage_mul_iff g hP).1 hg).2
+  isProper := hf.isProper
 
 end Singularity.OneBlowup

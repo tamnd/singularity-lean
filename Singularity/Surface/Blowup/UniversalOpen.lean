@@ -36,7 +36,9 @@ needs no restriction of ideal sheaves.
 
 ## Main results
 
-* `Singularity.isBlowupOver_top_iff`: the blowup over `X` is `Singularity.IsBlowup`.
+* `Singularity.isBlowupOver_top_iff`: for a locally Noetherian `X`, the blowup over `X` is
+  `Singularity.IsBlowup`.
+* `Singularity.IsBlowupOver.isProper_of_top`: a blowup of a locally Noetherian scheme is proper.
 * `Singularity.IsBlowupOver.hom_ext`, `Singularity.IsBlowup.hom_ext`: the uniqueness.
 * `Singularity.IsBlowupOver.restrict`, `Singularity.IsBlowup.restrict`: the restriction to a
   smaller open set.
@@ -80,8 +82,8 @@ variable {X Y : Scheme.{u}}
 /-- The morphism `f : Y ⟶ X` is the blowup of the open set `U` of `X` along the ideal sheaf `D`.
 The scheme `Y` is locally Noetherian, the image of `f` is in `U`, the inverse image of `D` on `Y`
 is invertible, and each morphism `g : T ⟶ X` from a locally Noetherian scheme with image in `U` and
-with an invertible inverse image of `D` is `h ≫ f` for exactly one `h : T ⟶ Y`. For `U = X` this is
-`Singularity.IsBlowup` (`Singularity.isBlowupOver_top_iff`). -/
+with an invertible inverse image of `D` is `h ≫ f` for exactly one `h : T ⟶ Y`. For `U = X` and a
+locally Noetherian `X` this is `Singularity.IsBlowup` (`Singularity.isBlowupOver_top_iff`). -/
 structure IsBlowupOver (f : Y ⟶ X) (D : X.IdealSheafData) (U : X.Opens) : Prop where
   locallyNoetherian : IsLocallyNoetherian Y
   range_subset : Set.range f ⊆ (U : Set X)
@@ -91,13 +93,15 @@ structure IsBlowupOver (f : Y ⟶ X) (D : X.IdealSheafData) (U : X.Opens) : Prop
 
 variable {f : Y ⟶ X} {D : X.IdealSheafData} {U : X.Opens}
 
-/-- The blowup over the open set `X` is the blowup of `X`. -/
-theorem isBlowupOver_top_iff : IsBlowupOver f D ⊤ ↔ IsBlowup f D := by
-  constructor
-  · intro h
-    exact ⟨h.locallyNoetherian, h.invertible, fun T _ g hg => h.universal T g (by simp) hg⟩
-  · intro h
-    exact ⟨h.locallyNoetherian, by simp, h.invertible, fun T _ g _ hg => h.universal T g hg⟩
+/-- The blowup of `X` is the blowup over the open set `X`. -/
+theorem IsBlowup.isBlowupOver_top (hf : IsBlowup f D) : IsBlowupOver f D ⊤ :=
+  ⟨hf.locallyNoetherian, by simp, hf.invertible, fun T _ g _ hg => hf.universal T g hg⟩
+
+/-- A proper blowup over the open set `X` is the blowup of `X`. Properness is automatic when `X` is
+locally Noetherian (`Singularity.IsBlowupOver.isProper_of_top`). -/
+theorem IsBlowupOver.isBlowup_of_top (hf : IsBlowupOver f D ⊤) (hp : IsProper f) :
+    IsBlowup f D :=
+  ⟨hf.locallyNoetherian, hf.invertible, fun T _ g hg => hf.universal T g (by simp) hg, hp⟩
 
 /-- The morphism of the universal property of the blowup `f` over `U`: for `g : T ⟶ X` with image
 in `U` and with an invertible inverse image of `D`, the morphism `h : T ⟶ Y` with `h ≫ f = g`. -/
@@ -127,7 +131,7 @@ scheme and let `h₁ h₂ : T ⟶ Y` be two morphisms with `h₁ ≫ f = h₂ �
 theorem IsBlowup.hom_ext (hf : IsBlowup f D) {T : Scheme.{u}} [IsLocallyNoetherian T]
     {h₁ h₂ : T ⟶ Y} (hg : IsInvertibleInverseImage (h₁ ≫ f) D) (e : h₁ ≫ f = h₂ ≫ f) :
     h₁ = h₂ :=
-  (isBlowupOver_top_iff.2 hf).hom_ext hg e
+  (hf.isBlowupOver_top).hom_ext hg e
 
 /-- **The restriction of a blowup to an open set.** Let `f` be the blowup over `U` and let `V ⊆ U`
 be open. Then the restriction of `f` to the open subscheme `f⁻¹(V)` of `Y` is the blowup over `V`.
@@ -165,7 +169,7 @@ theorem IsBlowupOver.restrict (hf : IsBlowupOver f D U) {V : X.Opens} (hVU : V �
 `f⁻¹(V)` of `Y` is the blowup over `V`. -/
 theorem IsBlowup.restrict (hf : IsBlowup f D) (V : X.Opens) :
     IsBlowupOver ((f ⁻¹ᵁ V).ι ≫ f) D V :=
-  (isBlowupOver_top_iff.2 hf).restrict le_top
+  (hf.isBlowupOver_top).restrict le_top
 
 /-- **Two blowups over `U` are isomorphic over `X`.** If `f : Y ⟶ X` and `f' : Y' ⟶ X` are blowups
 over `U`, then there is an isomorphism `e : Y ≅ Y'` with `e.hom ≫ f' = f`. -/
@@ -189,7 +193,7 @@ theorem IsBlowupOver.exists_iso {Y' : Scheme.{u}} {f' : Y' ⟶ X} (hf : IsBlowup
 along `D`, then there is an isomorphism `e : Y ≅ Y'` with `e.hom ≫ f' = f`. -/
 theorem IsBlowup.exists_iso {Y' : Scheme.{u}} {f' : Y' ⟶ X} (hf : IsBlowup f D)
     (hf' : IsBlowup f' D) : ∃ e : Y ≅ Y', e.hom ≫ f' = f :=
-  (isBlowupOver_top_iff.2 hf).exists_iso (isBlowupOver_top_iff.2 hf')
+  (hf.isBlowupOver_top).exists_iso (hf'.isBlowupOver_top)
 
 end Over
 
@@ -269,6 +273,30 @@ theorem isBlowupOver_blowupScheme [IsLocallyNoetherian X] (D : X.IdealSheafData)
       rw [← Category.assoc, hh, hg']
     · beta_reduce at hk
       rw [← cancel_mono hU.fromSpec, Category.assoc, hk, hg']
+
+/-- **A blowup is proper.** Let `X` be locally Noetherian and let `f : Y ⟶ X` be a blowup over the
+open set `X` along `D`. Then `f` is proper. Over an affine open set `U` of `X`, the restriction of
+`f` is a blowup over `U`, so by uniqueness it is isomorphic to the blowup
+`Proj S ⟶ Spec Γ(X, U)` of the Rees algebra `S` of `D(U)`, which is proper because `Γ(X, U)` is
+Noetherian. Properness is local on the target. -/
+theorem IsBlowupOver.isProper_of_top [IsLocallyNoetherian X] {Y : Scheme.{u}} {f : Y ⟶ X}
+    {D : X.IdealSheafData} (hf : IsBlowupOver f D ⊤) : IsProper f := by
+  rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @IsProper) _ (iSup_affineOpens_eq_top X)]
+  intro U
+  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian U
+  have hU : IsAffineOpen U.1 := U.2
+  obtain ⟨e, he⟩ := (hf.restrict le_top).exists_iso (isBlowupOver_blowupScheme D hU)
+  have h : f ∣_ U.1 = e.hom ≫ Algebra.blowupSchemeToSpec (D.ideal U) ≫ hU.isoSpec.inv := by
+    rw [← cancel_mono U.1.ι, morphismRestrict_ι, Category.assoc, Category.assoc,
+      IsAffineOpen.isoSpec_inv_ι]
+    exact he.symm
+  rw [h]
+  infer_instance
+
+/-- For a locally Noetherian scheme `X`, the blowup over the open set `X` is the blowup of `X`. -/
+theorem isBlowupOver_top_iff [IsLocallyNoetherian X] {Y : Scheme.{u}} {f : Y ⟶ X}
+    {D : X.IdealSheafData} : IsBlowupOver f D ⊤ ↔ IsBlowup f D :=
+  ⟨fun h => h.isBlowup_of_top h.isProper_of_top, IsBlowup.isBlowupOver_top⟩
 
 end Affine
 
