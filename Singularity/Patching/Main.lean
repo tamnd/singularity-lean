@@ -9,7 +9,7 @@ import Singularity.Patching.Global
 
 This file assembles the proof of Theorem 10.2.1 of Volume 10 of the handbook from the four statements of Definition 10.4.1. The descending induction on the number of independent levels gives `Sph(i, k)` for all `i + 1 ≤ k`, from Propositions 10.4.2, 10.4.3 and 10.4.4 and the vacuous case `k ≥ D`. Then `Sph(0, 1)` gives `Hyp(0, 0)`, Proposition 10.4.5 gives `Glob(0)`, and `Glob(0)` for `K = L_∅` and `ψ = α - β` is the theorem.
 
-Propositions 10.4.2, 10.4.3 and 10.4.4 are not yet formalized. They enter as the hypotheses `HypersurfaceJoinOfSphereFilling`, `SphereFillingOfPointFilling` and `PointFillingHolds`. Everything else in the proof, including Proposition 10.4.5, is proved.
+Propositions 10.4.3 and 10.4.4 are not yet formalized. They enter as the hypotheses `SphereFillingOfPointFilling` and `PointFillingHolds`, together with `HypersurfaceJoinOfSphereFilling` for Proposition 10.4.2, which is proved as `Patching.hypersurfaceJoinOfSphereFilling` in `Singularity.Patching.HypersurfaceJoin`. Everything else in the proof, including Proposition 10.4.5, is proved.
 
 ## Main results
 

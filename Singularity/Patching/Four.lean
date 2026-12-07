@@ -126,7 +126,7 @@ end PatchingSystem
 
 open PatchingSystem
 
-/-- The statement of Proposition 10.4.2 (spheres give joins): `Sph(i, k + 1)` implies `Hyp(i, k)`. The book proves it from P1 and P2 with Lemmas 10.3.1(c), 10.3.5(a) and 10.3.6. It is not yet formalized and is a hypothesis of `Patching.abstractPatchingTheorem_of_steps`. -/
+/-- The statement of Proposition 10.4.2 (spheres give joins): `Sph(i, k + 1)` implies `Hyp(i, k)`. The book proves it from P1 and P2 with Lemmas 10.3.1(c), 10.3.5(a) and 10.3.6. It is proved as `Patching.hypersurfaceJoinOfSphereFilling` in `Singularity.Patching.HypersurfaceJoin`. -/
 def HypersurfaceJoinOfSphereFilling : Prop :=
   ∀ (G : PatchingSystem.{u, v}) (D : ℕ), G.Hypotheses D → ∀ i k : ℕ,
     G.SphereFilling i (k + 1) → G.HypersurfaceJoin i k
