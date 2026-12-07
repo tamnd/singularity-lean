@@ -486,7 +486,7 @@ status:
     - name: Singularity.LinkFrame
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definitions 11.1.1 and 11.1.4. A link frame over k: a normal integral variety with a split torus action given by weight subgroups of the function field and a stable affine cover, an invertible stable boundary off which X is regular, and a chain of flows with radii, equivariant for a character and bounded on the boundary. The condition that a flow normalizes the later flows is left out.'
+      note: 'Milestone M2, issue #1432. Definitions 11.1.1 and 11.1.4. A link frame over k: a normal integral variety with a split torus action given by weight subgroups of the function field and a stable affine cover, an invertible stable boundary off which X is regular, and a chain of flows with radii satisfying (C1) to (C3): equivariant for a character, bounded by the radii on the local rings, and bounded on the boundary. The condition that a flow normalizes the later flows is left out.'
     - name: Singularity.LinkFrame.IsStable
       kind: definition
       status: proved
@@ -502,7 +502,71 @@ status:
     - name: Singularity.LinkFrame.HasGlobalR.exists_controls_univ
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. The Remark after Definition 11.1.9: if the unit ideal is stable, global property (R) gives one stable ideal that controls a given stable ideal at every point of the link.'
+      note: 'Milestone M2, issue #1432. The Remark after Definition 11.1.9: global property (R) gives one stable ideal that controls a given stable ideal at every point of the link. The unit ideal is stable by Proposition 11.1.5(2).'
+    - name: Singularity.BethPoint.seminorm_le_idealNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A germ of J at the centre of w has value at most |J|_w.'
+    - name: Singularity.BethPoint.normLE_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. An element g of the local ring at the centre has |g|_w <= |g|_w as a rational function.'
+    - name: Singularity.BethPoint.normLE_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The rational function 0 has |0|_w <= c for every c >= 0.'
+    - name: Singularity.BethPoint.NormLE.nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A bound |q|_w <= c has c >= 0.'
+    - name: Singularity.BethPoint.NormLE.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A bound |q|_w <= c gives |q|_w <= d for every d >= c.'
+    - name: Singularity.BethPoint.NormLE.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The non-archimedean inequality for rational functions: |q|_w <= c and |r|_w <= c give |q + r|_w <= c.'
+    - name: Singularity.BethPoint.NormLE.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. |q|_w <= c and |r|_w <= d give |q r|_w <= c d.'
+    - name: Singularity.BethPoint.NormLE.sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A finite sum of rational functions with |q_i|_w <= c has |sum q_i|_w <= c, for c >= 0.'
+    - name: Singularity.IsGradedBy.sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The sum of two graded subgroups of the function field is graded.'
+    - name: Singularity.isGradedBy_map_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The image of the product of two ideals with graded images is graded, when K_l K_m is contained in K_{l+m}.'
+    - name: Singularity.LinkFrame.IsStable.normLE_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The bound of a stable ideal in every degree a >= 0, with theta_{i,0}(f) = f for a = 0. Used in the proof of Proposition 11.1.5.'
+    - name: Singularity.LinkFrame.isStable_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.1.5(2): the unit ideal is stable, by condition (C2) of the frame.'
+    - name: Singularity.LinkFrame.isStable_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.1.5(2): the boundary pi is stable, by condition (C3) of the frame.'
+    - name: Singularity.LinkFrame.IsStable.sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.1.5(3): the sum of two stable ideals is stable.'
+    - name: Singularity.LinkFrame.IsStable.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.1.5(3): the product of two stable ideals is stable.'
+    - name: Singularity.LinkFrame.IsStable.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.1.5(3): every power of a stable ideal is stable.'
     - name: Singularity.lex_induction
       kind: theorem
       status: proved

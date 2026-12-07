@@ -30,6 +30,7 @@ import Singularity.Statements.LinkPatching
 import Singularity.Statements.Reduction
 import Singularity.Statements.FramePatching
 import Singularity.Frames.GlobalR
+import Singularity.Frames.StableIdeals
 import Singularity.Frames.Lex
 import Singularity.Frames.OneBlowup
 import Singularity.Frames.LinkPatching
