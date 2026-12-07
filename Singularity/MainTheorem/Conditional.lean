@@ -1,0 +1,110 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Frames.Reduction
+import Singularity.Frames.ReductionMain
+import Singularity.MainTheorem.Inputs
+import Singularity.Reduction.Principalization
+
+/-!
+# The main theorem, conditional form
+
+This file proves Theorem 22.1.1 of Volume 10: over an F-finite field `k`, Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)` and a positive answer to Question 8.4.3 for `k` and `n` give `OB_n(k)`, resolution of every variety of dimension at most `n` by one blowup along an ideal with the singular locus as support, and the monomial form of `OB_n(k)`.
+
+The proof follows the book. The positive answer to Question 8.4.3 gives property (R) at every valuative point (`propertyRAtInDim_of_linkInputsOver`), Statement `P_n(k)` and Theorem 11.2.4 give global property (R) (`hasGlobalR_of_hasPropertyRAt_over`), Theorem 12.3.1 gives one blowup with the monomial clause (`OneBlowup.oneBlowupMonomialInDim_of_inputsOver`), and Corollaries 8.1.6 and 8.1.7 give the three conclusions.
+
+## Main definitions
+
+* `ResolutionConclusionsOver n k`: conclusions (1), (2) and (3) of Theorem 22.1.1 for `k` and `n`.
+
+## Main results
+
+* `ResolutionConclusionsOver.of_oneBlowupMonomialInDim`: the three conclusions from Theorem 12.3.1 over `k`.
+* `oneBlowupMonomialInDim_of_mainInputsOver`: the hypotheses of Theorem 22.1.1 give the conclusion of Theorem 12.3.1 over `k`.
+* `resolution_of_statements`: Theorem 22.1.1.
+
+## The choices
+
+The book assumes that `k` is F-finite of characteristic `p`. The deduction does not use this, so `resolution_of_statements` holds for every field `k`.
+
+Two hypotheses of `resolution_of_statements` are not hypotheses of the book. Both are results that the book proves and the main line does not prove yet.
+
+* `OneBlowup.OneBlowupInputsOver p n k` is Steps 1 to 5 of the proof of Theorem 12.3.1 over `k`.
+* `RegularLocusOpenOverFields` says that the regular locus of a scheme locally of finite type over a field is open (EGA IV 7.8.3). It is proved as `Singularity.regularLocusOpenOverFields` in `Singularity/Scheme/LinkPatching.lean`, outside the main line.
+
+The blowup `Bl_J X → X` of the book is projective. `IsBlowup` characterizes the blowup by its universal property and does not give properness, so the conclusions ask for a proper blowup, as `IsStrongResolutionOfPair` and `IsStrongResolution` do.
+
+A pair `(X, B)` over `k` is a variety `X` over `k` with an ideal sheaf `B` whose support contains the singular locus and has empty interior (Definition 8.1.1).
+-/
+
+open AlgebraicGeometry CategoryTheory
+
+universe u
+
+namespace Singularity
+
+/-- The conclusions of Theorem 22.1.1 for the field `k` and `n`.
+
+1. `OB_n(k)`: every pair `(X, B)` over `k` with `dim X ≤ n` has a strong resolution by one blowup.
+2. Every variety `X` over `k` with `dim X ≤ n` has a resolution `σ : W ⟶ X` in the sense of Definition 8.1.5 that is the blowup along an ideal sheaf `J` with `V(J) = Sing X`, such that `W` is regular, `σ` is an isomorphism over `X ∖ Sing X` and `σ⁻¹(Sing X)` is an snc divisor of `W`.
+3. For every pair `(X, B)` over `k` with `dim X ≤ n` and every ideal sheaf `I` with `V(I) ⊆ B`, there is a strong resolution `σ : W ⟶ X` of `(X, B)` such that `I 𝒪_W` is invertible and is generated at every point of `W` by a monomial in local equations of the components of `σ⁻¹(B)`. -/
+structure ResolutionConclusionsOver (n : ℕ) (k : Type u) [Field k] : Prop where
+  /-- Conclusion (1), `OB_n(k)`. -/
+  oneBlowup : ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f],
+    topologicalKrullDim X ≤ n → ∀ B : X.IdealSheafData, (regularLocus X)ᶜ ⊆ (B.support : Set X) →
+      interior (B.support : Set X) = ∅ →
+        ∃ (W : Scheme.{u}) (π : W ⟶ X) (J : X.IdealSheafData), IsStrongResolutionOfPair π J B
+  /-- Conclusion (2), resolution by one blowup along an ideal with the singular locus as support. -/
+  resolution : ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f],
+    topologicalKrullDim X ≤ n →
+      ∃ (W : Scheme.{u}) (π : W ⟶ X) (J : X.IdealSheafData),
+        (J.support : Set X) = (regularLocus X)ᶜ ∧ IsStrongResolution π J ∧ IsResolution π
+  /-- Conclusion (3), the monomial form of `OB_n(k)`. -/
+  monomial : ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f],
+    topologicalKrullDim X ≤ n → ∀ B : X.IdealSheafData, (regularLocus X)ᶜ ⊆ (B.support : Set X) →
+      interior (B.support : Set X) = ∅ → ∀ I : X.IdealSheafData, (I.support : Set X) ⊆ B.support →
+        ∃ (W : Scheme.{u}) (π : W ⟶ X) (J : X.IdealSheafData), IsStrongResolutionOfPair π J B ∧
+          IsInvertibleInverseImage π I ∧ ∃ E : W.IdealSheafData,
+            (E.support : Set W) = π.base ⁻¹' B.support ∧ IsSncDivisor E ∧
+              ∀ y : W, IsMonomialIn (stalkIdeal E y) (pullbackIdealAt π I y)
+
+/-- The conclusions of Theorem 22.1.1 from the conclusion of Theorem 12.3.1 over `k`. Conclusion (3) is Corollary 8.1.7, conclusion (1) is its case `I = B`, and conclusion (2) is Corollary 8.1.6: conclusion (1) for the pair `(X, Sing X)`, whose boundary is the vanishing ideal of the singular locus. The singular locus is closed by `hopen` and has empty interior because a variety is reduced. -/
+theorem ResolutionConclusionsOver.of_oneBlowupMonomialInDim {n : ℕ} {k : Type u} [Field k]
+    (h : OneBlowupMonomialInDim.{u} n k) (hopen : RegularLocusOpenOverFields.{u}) :
+    ResolutionConclusionsOver n k where
+  oneBlowup X f _ hX B hB hint :=
+    let ⟨W, π, J, hJ, _⟩ := h.exists_monomialPrincipalization X f hX hB hint (I := B) subset_rfl
+    ⟨W, π, J, hJ⟩
+  resolution X f _ hX := by
+    have : LocallyOfFiniteType f := IsVariety.finiteType
+    have : IsReduced X := IsVariety.reduced (f := f)
+    have := Reduction.isNoetherian_of_isVariety f
+    let Z : TopologicalSpace.Closeds X := ⟨(regularLocus X)ᶜ, (hopen k X f).isClosed_compl⟩
+    have hB : ((Scheme.IdealSheafData.vanishingIdeal Z).support : Set X) = (regularLocus X)ᶜ := by
+      simp [Z]
+    obtain ⟨W, π, J, hJ, -⟩ := h.exists_monomialPrincipalization X f hX hB.ge
+      (by rw [hB]; exact interior_compl_regularLocus_of_isReduced X) subset_rfl
+    exact ⟨W, π, J, (hJ.support_subset.trans hB.le).antisymm hJ.compl_regularLocus_subset,
+      hJ.isStrongResolution hB, hJ.isResolution hB⟩
+  monomial X f _ hX _ hB hint _ hI := h.exists_monomialPrincipalization X f hX hB hint hI
+
+/-- The hypotheses of Theorem 22.1.1 give the conclusion of Theorem 12.3.1 over `k`. The positive answer to Question 8.4.3 gives property (R) at every valuative point, Statement `P_n(k)` and Theorem 11.2.4 give global property (R) of every link frame over `k` with `n(A) ≤ n`, in particular of the trivial ones, and Theorem 12.3.1 with Steps 1 to 5 of its proof gives one blowup. -/
+theorem oneBlowupMonomialInDim_of_mainInputsOver {p n : ℕ} [Fact p.Prime] {k : Type u} [Field k]
+    (h : MainInputsOver p n k) (hin : OneBlowup.OneBlowupInputsOver p n k) :
+    OneBlowupMonomialInDim.{u} n k :=
+  OneBlowup.oneBlowupMonomialInDim_of_inputsOver hin fun A _ hA =>
+    hasGlobalR_of_hasPropertyRAt_over h.framePatching
+      (propertyRAtInDim_of_linkInputsOver h.chartNearFibre h.chartsOverBoxes h.newFlow
+        h.linkInputs) A hA
+
+/-- Theorem 22.1.1, resolution over F-finite fields, conditional form. Let `k` be an F-finite field of characteristic `p > 0` and `n ≥ 0`. Assume Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)`, and assume that Question 8.4.3 has a positive answer for `k` and `n` (together `MainInputsOver p n k`). Then conclusions (1), (2) and (3) hold over `k` (`ResolutionConclusionsOver n k`).
+
+Two further hypotheses are results that the book proves and the main line does not prove yet: Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` (`hin`) and the openness of the regular locus over a field (`hopen`). The book assumes that `k` is F-finite of characteristic `p`. The deduction uses neither assumption, so the theorem is stated for every field `k`, which is stronger. -/
+theorem resolution_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
+    (h : MainInputsOver p n k)
+    (hin : OneBlowup.OneBlowupInputsOver p n k) (hopen : RegularLocusOpenOverFields.{u}) :
+    ResolutionConclusionsOver n k :=
+  .of_oneBlowupMonomialInDim (oneBlowupMonomialInDim_of_mainInputsOver h hin) hopen
+
+end Singularity

@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.MainTheorem.Conditional
 import Singularity.MainTheorem.Inputs
 import Singularity.MainTheorem.Questions
 
@@ -13,5 +14,10 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 ## Main definitions
 
 * `MainInputsOver`: the hypotheses of Theorem 22.1.1 for one field.
+* `ResolutionConclusionsOver`: the conclusions of Theorem 22.1.1 for one field.
 * `QuestionEmbedded`, `QuestionNonSeparated`: Questions 25.2.6 and 25.2.11.
+
+## Main results
+
+* `resolution_of_statements`: Theorem 22.1.1.
 -/
