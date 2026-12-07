@@ -11,6 +11,7 @@ import Singularity.Patching.Collar
 import Singularity.Patching.Glue
 import Singularity.Patching.Slice
 import Singularity.Patching.Four
+import Singularity.Patching.HypersurfaceJoin
 import Singularity.Patching.Global
 import Singularity.Patching.Main
 
@@ -26,6 +27,7 @@ This folder formalizes Chapter 10 of Volume 10 of the handbook, the abstract pat
 * `PatchingSystem.exists_collar`: Lemma 10.3.4.
 * `PatchingSystem.glue_interior`, `PatchingSystem.glue_collar`: Lemma 10.3.5.
 * `PatchingSystem.slice_one`, `PatchingSystem.slice`, `PatchingSystem.slice_interior`: Lemma 10.3.6.
+* `PatchingSystem.hypersurfaceJoin_of_sphereFilling`, `Patching.hypersurfaceJoinOfSphereFilling`: Proposition 10.4.2.
 * `PatchingSystem.globalModels_of_hypersurfaceJoin`: Proposition 10.4.5.
 * `Patching.abstractPatchingTheorem_of_steps`: Theorem 10.2.1, from the statements of Propositions 10.4.2, 10.4.3 and 10.4.4.
 -/

@@ -50222,6 +50222,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.6(b) of the handbook, the interior form of slicing over a set and a subset. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.mem_boxSet_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 10.4 of the handbook: a point of L_[i+1] lies in Box_(i+1)(K, B) exactly when its image lies in Box_i(K, B) and its coordinate l_i lies in the i-th interval of B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.mem_boxBoundary_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 10.4 of the handbook: a point of Box_(i+1)(K, B) over the boundary of Box_i(K, B) lies in the boundary of Box_(i+1)(K, B). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.hypersurfaceJoin_of_sphereFilling
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.2 of the handbook: under P1 and P2, Sph(i, k + 1) implies Hyp(i, k). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.hypersurfaceJoinOfSphereFilling
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.2 of the handbook: the statement HypersurfaceJoinOfSphereFilling holds. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.SphereFilling
       kind: definition
       status: proved
@@ -50240,8 +50256,8 @@ status:
       note: 'Milestone M1, issue #1431. Volume 10, Definition 10.4.1 of the handbook, the statement Glob(k).'
     - name: Singularity.Patching.HypersurfaceJoinOfSphereFilling
       kind: statement
-      status: open
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.2 of the handbook: Sph(i, k + 1) implies Hyp(i, k). This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open). Lemma 10.3.6, the slicing lemma, which it needs, is proved as Singularity.Patching.PatchingSystem.slice_one and Singularity.Patching.PatchingSystem.slice.'
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.2 of the handbook: Sph(i, k + 1) implies Hyp(i, k). This is a definition of a proposition, not an axiom. It is proved as Singularity.Patching.hypersurfaceJoinOfSphereFilling.'
     - name: Singularity.Patching.SphereFillingOfPointFilling
       kind: statement
       status: open
