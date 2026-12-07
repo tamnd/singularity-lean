@@ -59,7 +59,7 @@ theorem pullbackIdealAt_eq_top_of_not_mem {f : Y₁ ⟶ Y} {π J : Y.IdealSheafD
 
 /-- Lemma 12.3.2, control everywhere gives principalization, in boundary section form. Let `J` be admissible for `π` and `I ▷_w J` at every point `w` of the link `L(Y, π)`, and let `f : Y₁ ⟶ Y` be the normalized blowup along the step `I₁ = step(I, J)`, given by the properties used in the proof:
 
-* `hcentre`, Lemma 8.2.4(3): every point of `Y₁` over the support of `π` is the centre of a point over a point of the link;
+* `hcentre`, Lemma 8.2.4(3): every point of `Y₁` over the support of `π` is the centre of a point over a point of the link, proved from the cited result A.1.16 as `DominatingDVR.exists_linkPoint_centre`;
 * `hstep`, Propositions 9.3.5(1), 9.3.5(2) and 6.2.5: `f` has the property `IsStepAt` of the step at every point of the link, from which `isPrincipal_of_controlsAt` proves Proposition 9.3.5(3);
 * `hlog`, Proposition 9.1.2(c): every point of `Y₁` over the support of `π` is log regular for the inverse image of `π`;
 * `hK`, Kato's theorem `KatoBoundarySections`, from which `LogChart.span_eq_span_mono` proves Lemma 9.1.8.
