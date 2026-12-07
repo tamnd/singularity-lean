@@ -76,6 +76,7 @@ import Singularity.Frames.Toric
 import Singularity.Reduction.StrongResolution
 import Singularity.Reduction.Principalization
 import Singularity.Reduction.BoundaryPair
+import Singularity.Reduction.LinkCentre
 import Singularity.Link.Gauss
 import Singularity.Scheme.StalkIdeal
 import Singularity.Scheme.LocallyPrincipal
@@ -89,6 +90,7 @@ import Singularity.Link.Tubes
 import Singularity.Link.Restrict
 import Singularity.Link.Models
 import Singularity.Link.ValuationRing
+import Singularity.Link.DominatingDVR
 import Singularity.General.G11Arcs.PthPower
 import Singularity.Monomialization.PBasis
 import Singularity.Monomialization.Valuation

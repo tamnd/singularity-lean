@@ -19,7 +19,7 @@ This file states Definition 8.2.1 of Volume 10, a boundary pair `(Y, π)`, and p
 
 ## What is not proved
 
-Part 1 of Lemma 8.2.4 says that the blowup `W` is integral and that `σ` is projective. The library does not prove that a morphism with the universal property of `IsBlowup` is projective, or that it is dominant. Part 3 says that each point of `W` over the boundary is the centre of a point of the link. Its proof needs a discrete valuation ring that dominates a Noetherian local domain [EGA2, 7.1.7], which Mathlib does not have, and the comparison of links along a model (Theorem 7.3.5). Lemma 12.3.2 takes part 3 as a hypothesis (`Singularity/Frames/Principalization.lean`).
+Part 1 of Lemma 8.2.4 says that the blowup `W` is integral and that `σ` is projective. The library does not prove that a morphism with the universal property of `IsBlowup` is projective, or that it is dominant. Part 3 says that each point of `W` over the boundary is the centre of a point of the link. It is proved in `Singularity/Reduction/LinkCentre.lean` (`DominatingDVR.exists_linkPoint_centre`) from the cited result A.1.16, a discrete valuation ring that dominates a Noetherian local domain [EGA2, 7.1.7], which Mathlib does not have.
 -/
 
 open AlgebraicGeometry CategoryTheory

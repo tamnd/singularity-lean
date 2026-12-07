@@ -511,6 +511,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Lemma 8.2.4(2) of Volume 10: a blowup along an ideal supported in the boundary is regular if and only if it is regular over the boundary.'
+    - name: Singularity.DominatingDVR
+      kind: statement
+      status: known
+      note: 'Milestone M2, issue #1432. Volume 10, Appendix A.1.16 [EGA2, (7.1.7)], as a named input: a Noetherian local domain that is not a field is dominated by a discrete valuation ring of its fraction field. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.DominatingDVR.exists_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. From A.1.16, a valuation of the fraction field with values in Z^m0 that is at most 1 on R and smaller than 1 on the maximal ideal.'
+    - name: Singularity.DominatingDVR.exists_seminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The seminorm of Lemma 8.2.4(3) of Volume 10, from A.1.16: for a nonzero t in the maximal ideal, a multiplicative seminorm at most 1, smaller than 1 on the maximal ideal, with |t| = e^-1.'
+    - name: Singularity.DominatingDVR.exists_linkPoint_centre
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 8.2.4(3) of Volume 10, from A.1.16: if the inverse image of pi is invertible, every point over the support of pi is the centre of a point over a point of the link L(Y, pi).'
     - name: Singularity.IntegralStrongResolutionFFiniteInDim.resolutionFFiniteInDim
       kind: theorem
       status: proved
