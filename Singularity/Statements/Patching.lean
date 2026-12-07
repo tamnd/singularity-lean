@@ -241,12 +241,12 @@ structure Hypotheses (D : ℕ) : Prop where
   /-- P3 (rational rank at most `D`). At each point of `L_∅` the values of the PL functions span a `ℚ`-vector space of dimension at most `D`. -/
   rationalRank : ∀ (w : G.L ∅) (n : ℕ) (ψ : Fin n → G.PLFun ∅),
     LinearIndependent ℚ (fun j => (ψ j).eval w) → n ≤ D
-  /-- P4 (local box condition). A chart over a box near one level fibre, after freezing finitely many auxiliary variables. -/
+  /-- P4 (local box condition). If `Ξ` sees `f` on a neighbourhood of the points over one level fibre with cube coordinates in `Q`, there is a chart over a box near that fibre, after freezing finitely many auxiliary variables. -/
   localBox : ∀ (i : ℕ) (w : G.L ∅) (Ξ : G.M (cubeVars i)) (f : G.L ∅ → ℝ), f ∈ G.Φ ∅ →
     ∀ (Q : Set (Fin i → ℝ)) (B : Box), IsCompact Q → Q.Nonempty →
     (∀ r ∈ Q, ∀ l, -1 < r l ∧ r l < 0) →
     (∀ z : G.L (cubeVars i), G.base z ∈ G.levelFibre w → G.cubeCoords i z ∈ Q →
-      z ∈ interior (G.Val Ξ)) →
+      z ∈ interior (G.Vis Ξ (fun z => f (G.base z)))) →
     ∃ (U : Finset Var) (c : Var → ℝ) (W : G.M (cubeVars i ∪ U)),
       (∀ u ∈ U, u.IsAux) ∧ (∀ u ∈ U, -u.bound < c u ∧ c u < 0) ∧
       ∀ z : G.L (cubeVars i ∪ U), G.base z ∈ G.levelFibre w →

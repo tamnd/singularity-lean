@@ -241,8 +241,8 @@ theorem exists_fillInv_start (hG : G.Hypotheses D) {i : ℕ} {w : G.L ∅} (B : 
       obtain ⟨l, hl⟩ := Set.mem_iUnion.1 hq.2
       exact ⟨l, hl⟩)⟩
   have hQΞ : ∀ z : G.L (cubeVars (i + 1)), G.base z ∈ G.levelFibre w →
-      G.cubeCoords (i + 1) z ∈ Q → z ∈ interior (G.Val Ξ) := fun z hb hq =>
-    interior_vis_subset_val Ξ hFR (hAN z (hQA z hb hq).1 (hQA z hb hq).2)
+      G.cubeCoords (i + 1) z ∈ Q → z ∈ N := fun z hb hq =>
+    hAN z (hQA z hb hq).1 (hQA z hb hq).2
   obtain ⟨U, c, W, hUaux, hcU, hW⟩ := hG.localBox (i + 1) w Ξ F hF Q B hQc hQne hQb hQΞ
   have hRU : cubeVars (i + 1) ⊆ cubeVars (i + 1) ∪ U := Finset.subset_union_left
   have hFS : (fun z => F (G.base z)) ∈ G.Φ (cubeVars (i + 1) ∪ U) := comp_base_mem hF
