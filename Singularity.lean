@@ -22,6 +22,7 @@ import Singularity.Statements.Control
 import Singularity.Statements.Frame
 import Singularity.Statements.GlobalR
 import Singularity.Statements.CubeFrame
+import Singularity.Statements.Codim
 import Singularity.Statements.OneBlowup
 import Singularity.Statements.LinkPatching
 import Singularity.Frames.GlobalR
