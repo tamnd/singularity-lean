@@ -53226,6 +53226,82 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.7 of the handbook: LM_d, every function field in the big field of transcendence degree d has local monomialization.'
+    - name: Singularity.Monomialization.mem_localRing_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.3 of the handbook: an affine model lies in its local ring at the centre.'
+    - name: Singularity.Monomialization.one_mem_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.3 of the handbook: the local ring at the centre contains 1.'
+    - name: Singularity.Monomialization.mul_mem_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.3 of the handbook: the local ring at the centre is closed under products.'
+    - name: Singularity.Monomialization.pow_mem_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.3 of the handbook: the local ring at the centre is closed under powers.'
+    - name: Singularity.Monomialization.absVal_le_one_of_mem_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.3 of the handbook: the local ring at the centre is dominated by the valuation ring.'
+    - name: Singularity.Monomialization.inv_mem_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(b) of the handbook: an element of the local ring of absolute value 1 has its inverse in the ring.'
+    - name: Singularity.Monomialization.isUnitIn_localRing_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(b) of the handbook: the units of a chart ring are its elements of absolute value 1.'
+    - name: Singularity.Monomialization.not_isUnitIn_localRing_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(b) of the handbook: the maximal ideal of a chart ring is the set of its elements of absolute value less than 1.'
+    - name: Singularity.Monomialization.isUnitIn_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.5 of the handbook: units of the local ring are closed under products.'
+    - name: Singularity.Monomialization.isUnitIn_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.5 of the handbook: units of the local ring are closed under inverses.'
+    - name: Singularity.Monomialization.isUnitIn_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.5 of the handbook: 1 is a unit of the local ring.'
+    - name: Singularity.Monomialization.isMonomial_of_isUnitIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.5 of the handbook: units of a chart are monomials.'
+    - name: Singularity.Monomialization.isMonomial_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.5 of the handbook: 1 is a monomial.'
+    - name: Singularity.Monomialization.isMonomial_z
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.5 of the handbook: the monomial coordinates are monomials.'
+    - name: Singularity.Monomialization.isMonomial_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.5 of the handbook: products of monomials are monomials.'
+    - name: Singularity.Monomialization.isMonomial_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.5 of the handbook: inverses of monomials are monomials.'
+    - name: Singularity.Monomialization.isMonomial_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.5 of the handbook: powers of monomials are monomials.'
+    - name: Singularity.Monomialization.isMonomial_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.5 of the handbook: integral powers of monomials are monomials.'
+    - name: Singularity.Monomialization.isMonomial_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.5 of the handbook: finite products of monomials are monomials.'
     - name: Singularity.Monomialization.IsTerminalPair
       kind: definition
       status: proved
