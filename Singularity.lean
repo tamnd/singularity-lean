@@ -33,6 +33,7 @@ import Singularity.Frames.GlobalR
 import Singularity.Frames.StableIdeals
 import Singularity.Frames.CubeLink
 import Singularity.Frames.CubeMaps
+import Singularity.Frames.CubeVariety
 import Singularity.Frames.CubeRestrict
 import Singularity.Frames.Lex
 import Singularity.Frames.OneBlowup
