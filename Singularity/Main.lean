@@ -58,6 +58,7 @@ import Singularity.Link.Gauss
 import Singularity.Scheme.StalkIdeal
 import Singularity.Link.IdealNorm
 import Singularity.Link.Seminorms
+import Singularity.Link.Compact
 
 /-!
 # The main line
