@@ -2,12 +2,13 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Monomialization.PBasis.Taylor
 import Singularity.Statements.Flow
 
 /-!
 # Hasse-Schmidt maps
 
-This file states Definition 18.2.1 of Volume 10. A Hasse-Schmidt map of a ring `K` is a ring map `θ : K → K⟦T⟧`, `θ g = Σ θ_m(g) T^m`, whose constant term is the identity. Its coefficients `θ_m` are additive and satisfy the Leibniz formula `θ_m(gh) = Σ_{i+j=m} θ_i(g) θ_j(h)`. In particular `θ_1` is a derivation.
+This file states Definitions 18.2.1 and 18.2.2 of Volume 10 and proves Lemma 18.2.3. A Hasse-Schmidt map of a ring `K` is a ring map `θ : K → K⟦T⟧`, `θ g = Σ θ_m(g) T^m`, whose constant term is the identity. Its coefficients `θ_m` are additive and satisfy the Leibniz formula `θ_m(gh) = Σ_{i+j=m} θ_i(g) θ_j(h)`. In particular `θ_1` is a derivation.
 
 The flows of `Singularity/Statements/Flow.lean` are plain ring maps `K →+* K⟦X⟧` with the identity as constant term. An approximate flow gives a Hasse-Schmidt map (`Singularity.IsApproximateFlow.toHasseSchmidtMap`).
 
@@ -17,11 +18,16 @@ The flows of `Singularity/Statements/Flow.lean` are plain ring maps `K →+* K�
 * `Singularity.HasseSchmidtMap.coeff θ m`: the coefficient `θ_m`, an additive map `K → K`.
 * `Singularity.HasseSchmidtMap.derivation θ`: the derivation `θ_1`.
 * `Singularity.HasseSchmidtMap.refl K`: the identity `θ g = g`.
+* `Singularity.HasseSchmidtMap.IsIterative θ`: Definition 18.2.2, `θ_m ∘ θ_l = C(m + l, l) θ_{m + l}`.
 
 ## Main results
 
 * `Singularity.HasseSchmidtMap.coeff_mul`: the Leibniz formula for the coefficients.
 * `Singularity.HasseSchmidtMap.injective`: a Hasse-Schmidt map is injective.
+* `Singularity.HasseSchmidtMap.IsIterative.coeff_comm`: the coefficients of an iterative map commute.
+* `Singularity.HasseSchmidtMap.isIterative_refl`: the identity is iterative.
+* `Singularity.HasseSchmidtMap.map_perfect`: Lemma 18.2.3, a Hasse-Schmidt map fixes every perfect subfield. It is Theorem 3.3.5(d) (`Singularity.map_eq_C_of_perfectRing`) in one variable; that theorem covers any number of variables.
+* `Singularity.HasseSchmidtMap.map_algebraMap`, `Singularity.HasseSchmidtMap.map_smul_of_perfectRing`: a Hasse-Schmidt map of a field over a perfect field `k` fixes `k`, so it is `k`-linear.
 -/
 
 open PowerSeries
@@ -84,6 +90,20 @@ def refl : HasseSchmidtMap K where
 theorem refl_coeff (m : ℕ) (g : K) : (refl K).coeff m g = if m = 0 then g else 0 :=
   PowerSeries.coeff_C m g
 
+/-- Definition 18.2.2: `θ` is iterative if `θ_m ∘ θ_l = C(m + l, l) θ_{m + l}` for all `m, l ≥ 0`. Comparing coefficients, this says `θ^{(s)} ∘ θ^{(t)} = θ^{(s + t)}`: `θ` is a coaction of the additive formal group. -/
+def IsIterative : Prop :=
+  ∀ (m l : ℕ) (g : K), θ.coeff m (θ.coeff l g) = ((m + l).choose l : K) * θ.coeff (m + l) g
+
+/-- The coefficients of an iterative map commute, `θ_m θ_l = θ_l θ_m`, since `C(m + l, l)` is symmetric in `m` and `l`. -/
+theorem IsIterative.coeff_comm {θ : HasseSchmidtMap K} (h : θ.IsIterative) (m l : ℕ) (g : K) :
+    θ.coeff m (θ.coeff l g) = θ.coeff l (θ.coeff m g) := by
+  rw [h m l, h l m, add_comm l m, Nat.choose_symm_add]
+
+/-- The identity Hasse-Schmidt map is iterative. -/
+theorem isIterative_refl : (refl K).IsIterative := fun m l g => by
+  simp only [refl_coeff]
+  by_cases hm : m = 0 <;> by_cases hl : l = 0 <;> simp [hm, hl]
+
 end HasseSchmidtMap
 
 /-- An approximate flow is a Hasse-Schmidt map. -/
@@ -91,6 +111,33 @@ def IsApproximateFlow.toHasseSchmidtMap {K : Type*} [Field K] {v : Valuation K N
     {θ : K →+* K⟦X⟧} {Λ : NNReal} (h : IsApproximateFlow v θ Λ) : HasseSchmidtMap K where
   toRingHom := θ
   constantCoeff_apply' := h.constantCoeff_eq
+
+namespace HasseSchmidtMap
+
+variable {K : Type*} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p] (θ : HasseSchmidtMap K)
+
+/-- Lemma 18.2.3: a Hasse-Schmidt map fixes every element of a perfect subfield `F`, `θ c = c`. This is Theorem 3.3.5(d), `Singularity.map_eq_C_of_perfectRing`, which treats any number of variables, for one variable. -/
+theorem map_perfect (F : Subfield K) [PerfectRing F p] {c : K} (hc : c ∈ F) :
+    θ.toRingHom c = C c :=
+  map_eq_C_of_perfectRing (σ := Unit) θ.toRingHom θ.constantCoeff_apply' F hc
+
+/-- Lemma 18.2.3 over a perfect field `k`: a Hasse-Schmidt map of a field `K` over `k` fixes the image of `k`. -/
+theorem map_algebraMap {k : Type*} [Field k] [CharP k p] [Algebra k K] [PerfectRing k p]
+    (c : k) :
+    θ.toRingHom (algebraMap k K c) = C (algebraMap k K c) := by
+  have : PerfectRing (algebraMap k K).fieldRange p :=
+    PerfectRing.ofSurjective _ p fun ⟨_, a, rfl⟩ => by
+      obtain ⟨b, rfl⟩ := surjective_frobenius k p a
+      exact ⟨⟨algebraMap k K b, b, rfl⟩, Subtype.ext (by simp [frobenius_def])⟩
+  exact θ.map_perfect p _ (RingHom.mem_fieldRange.mpr ⟨c, rfl⟩)
+
+/-- A Hasse-Schmidt map of a field `K` over a perfect field `k` is `k`-linear, `θ (c g) = c θ(g)`. -/
+theorem map_smul_of_perfectRing {k : Type*} [Field k] [CharP k p] [Algebra k K] [PerfectRing k p]
+    (c : k) (g : K) :
+    θ.toRingHom (c • g) = c • θ.toRingHom g := by
+  rw [Algebra.smul_def, map_mul, θ.map_algebraMap p, Algebra.smul_def, PowerSeries.algebraMap_apply]
+
+end HasseSchmidtMap
 
 end Singularity
 

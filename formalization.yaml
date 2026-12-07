@@ -215,6 +215,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The coefficients of the identity Hasse-Schmidt map.'
+    - name: Singularity.HasseSchmidtMap.IsIterative
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Definition 18.2.2: a Hasse-Schmidt map is iterative if theta_m composed with theta_l is the binomial coefficient C(m + l, l) times theta_{m + l}.'
+    - name: Singularity.HasseSchmidtMap.IsIterative.coeff_comm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficients of an iterative Hasse-Schmidt map commute.'
+    - name: Singularity.HasseSchmidtMap.isIterative_refl
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The identity Hasse-Schmidt map is iterative.'
+    - name: Singularity.HasseSchmidtMap.map_perfect
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.2.3: a Hasse-Schmidt map fixes every element of a perfect subfield. It is Theorem 3.3.5(d) in one variable.'
+    - name: Singularity.HasseSchmidtMap.map_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.2.3 over a perfect field k: a Hasse-Schmidt map of a field over k fixes the image of k.'
+    - name: Singularity.HasseSchmidtMap.map_smul_of_perfectRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.2.3: a Hasse-Schmidt map of a field over a perfect field k is k-linear.'
     - name: Singularity.IsApproximateFlow.toHasseSchmidtMap
       kind: definition
       status: proved
