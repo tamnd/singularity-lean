@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Control.ChartEquiv
 import Singularity.Control.Step
 import Singularity.Link.Models
+import Singularity.Scheme.GenericPoints
 import Singularity.Scheme.NormalizedBlowupIso
 
 /-!
@@ -20,7 +21,6 @@ The inputs from Chapter 6 and Proposition 9.3.5(1) enter as named hypotheses wit
 
 ## Main definitions
 
-* `PreservesGenericPoints h`: `h` maps generic points of irreducible components to generic points of irreducible components.
 * `NormalizedBlowupUniversal`: Proposition 6.2.5(1) and (2), the universal property of the normalized blowup, as a named hypothesis.
 * `NormalizedBlowupComposition`: Proposition 6.2.10(1), the composition of normalized blowups, as a named hypothesis.
 * `TaylorIdealSheaf p π s J`: Proposition 9.3.5(1) with the extension `𝔗₀` of its proof, as a named hypothesis.
@@ -40,11 +40,6 @@ universe u
 namespace Singularity
 
 variable {X Y Z : Scheme.{u}}
-
-/-- The morphism `h : W ⟶ X` preserves generic points (before Proposition 6.2.5 of Volume 10 of the handbook): it maps the generic point of every irreducible component of `W` to the generic point of an irreducible component of `X`. -/
-def PreservesGenericPoints {W : Scheme.{u}} (h : W ⟶ X) : Prop :=
-  ∀ x : W, closure ({x} : Set W) ∈ irreducibleComponents W →
-    closure ({h x} : Set X) ∈ irreducibleComponents X
 
 /-- Proposition 6.2.5(1) and (2) of Volume 10 of the handbook, the universal property of the normalized blowup, as a named hypothesis. Let `X` be a reduced Noetherian scheme, `J` an ideal sheaf whose support is nowhere dense and `ρ : Y ⟶ X` a normalized blowup along `J`.
 

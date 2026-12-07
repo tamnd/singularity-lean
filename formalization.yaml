@@ -2879,6 +2879,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 7.3.5 input for normalized blowups: a normalized blowup of an integral locally Noetherian scheme with integrally closed local rings along I is an isomorphism over the complement of the support of I. The blowup is an isomorphism there and the normalization is finite and birational onto a normal scheme.'
+    - name: Singularity.exists_isOpen_subset_of_mem_irreducibleComponents
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. An irreducible component of a locally Noetherian scheme contains a nonempty open set. Used for Proposition 6.2.5.'
+    - name: Singularity.mem_of_dense_of_closure_mem_irreducibleComponents
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A generic point of an irreducible component of a locally Noetherian scheme lies in every dense open set. Used for Proposition 6.2.5.'
+    - name: Singularity.notMem_of_isNowhereDense_of_closure_mem_irreducibleComponents
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A generic point of an irreducible component of a locally Noetherian scheme lies in no closed nowhere dense set. Used for Proposition 6.2.5.'
+    - name: Singularity.exists_specializes_closure_mem_irreducibleComponents
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Every point of a scheme is a specialization of the generic point of an irreducible component.'
+    - name: Singularity.PreservesGenericPoints.exists_specializes_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. If h preserves generic points and the support of J is nowhere dense, every point of the source is a specialization of a point that h maps off the support of J.'
+    - name: Singularity.stalkIdeal_eq_map_stalkSpecializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The stalk of an ideal sheaf at a generization is the image of the stalk under the specialization map.'
+    - name: Singularity.pullbackIdealAt_eq_map_stalkSpecializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The inverse image of an ideal sheaf at a generization is the image of the inverse image under the specialization map.'
+    - name: Singularity.isInvertibleInverseImage_of_principal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A principal inverse image of an ideal sheaf is invertible when the local rings of the source are domains and every point has a generization that maps off the support. Used for Proposition 6.2.5.'
+    - name: Singularity.PreservesGenericPoints.isInvertibleInverseImage_of_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.5(2), the converse direction: a morphism from a scheme with domain local rings that preserves generic points and factors through a morphism with an invertible inverse image of J has an invertible inverse image of J.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
@@ -53325,7 +53361,7 @@ status:
     - name: Singularity.PreservesGenericPoints
       kind: definition
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, the paragraph before Proposition 6.2.5 of the handbook: a morphism preserves generic points if it maps generic points of irreducible components to generic points of irreducible components.'
+      note: 'Milestone M1, issue #1431. Volume 10, the paragraph before Proposition 6.2.5 of the handbook: a morphism preserves generic points if it maps generic points of irreducible components to generic points of irreducible components. Defined in Singularity/Scheme/GenericPoints.lean.'
     - name: Singularity.NormalizedBlowupUniversal
       kind: statement
       status: known

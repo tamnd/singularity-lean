@@ -182,6 +182,7 @@ import Singularity.Scheme.Components
 import Singularity.Scheme.Reduction
 import Singularity.Scheme.OneBlowup
 import Singularity.Scheme.NormalizedBlowupIso
+import Singularity.Scheme.GenericPoints
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
 import Singularity.Scheme.RegularLocus
