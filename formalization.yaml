@@ -49198,3 +49198,75 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.105.53, part 2, Corollary 9.118.12, part 3, and Remark 9.118.18 of the handbook. T5SepNGTauTwo.targetT5_of_narrowMGTwoFree with ChangeOfValueBasis replaced by ValuedBasisShift. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.IsPseudoCauchy
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). A pseudo Cauchy sequence for a valuation of any rank: v(a tau - a sigma) < v(a sigma - a rho) for rho < sigma < tau. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.IsPseudoLimit
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). A pseudo limit x of a sequence a: v(x - a rho) = v(a sigma - a rho) for rho < sigma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.IsTranscendentalType
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). A sequence of transcendental type: for each polynomial f, the value v(f(a n)) is eventually constant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.IsImmediate
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). An immediate extension: the valuation w of L extends v, and each y /= 0 in L has c in K with w(y - c) < w(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.exists_eventually_dominant
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Lemma 5. Among the terms c_j * g(n)^j with g strictly decreasing and c_j /= 0, one term is eventually the strictly largest. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.exists_eventually_valuation_eval_eq_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). The Taylor step of Lemma 8 at a pseudo limit x: for f /= 0, eventually u(f(b n)) = c * g(n)^j with c /= 0 and j <= deg f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.IsPseudoCauchy.valuation_aeval_eq_evalVal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Lemma 8 at a pseudo limit in an extension: if the values of f and of its Hasse derivatives are eventually constant along a, then u(f(x)) is the eventual value of v(f(a n)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.IsPseudoCauchy.exists_eventually_valuation_eval_eq_mul_gap_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Lemma 8 for each polynomial f /= 0: eventually v(f(a n)) = c * gap(n)^j with c /= 0 and j <= deg f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.IsPseudoCauchy.valEventuallyConst_or_eventually_strictAnti
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Lemma 8: the value v(f(a n)) is eventually constant or eventually strictly decreasing. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.exists_immediate_transcendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Theorem 2. A pseudo Cauchy sequence of transcendental type gives an immediate extension K(X) in which X is a pseudo limit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.exists_algHom_ratFunc
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Theorem 2, uniqueness. For each pseudo limit x of a sequence of transcendental type in a valued extension L, there is a valued K-embedding of K(X) into L with X to x. This is the embedding step of Lemma 3.58.3, part 3, that Lemma 9.118.7 of the handbook uses for ValuedBasisShift. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.exists_immediate_algebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Theorem 3. A pseudo Cauchy sequence of algebraic type with no pseudo limit in K gives a proper immediate finite extension K[X]/(q) in which the root of q is a pseudo limit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.exists_algHom_adjoinRoot
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Theorem 3, uniqueness. Each root x of the minimal polynomial q that is a pseudo limit in a valued extension L gives a valued K-embedding of K[X]/(q) into L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.exists_root_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Theorem 3. If the minimal polynomial q splits in a valued extension L, some root of q in L is a pseudo limit of the sequence. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.IsAlgebraicallyMaximal.isTranscendentalType
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Theorem 3. In an algebraically maximal valued field, each pseudo Cauchy sequence with no pseudo limit is of transcendental type. This is the input [Kap42, Thm 3] of QFChainChoices. QFChainChoices stays open. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.IsAlgebraicallyMaximal.pseudoCauchyTranscendental
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Theorem 3 in the form of the hypothesis PseudoCauchyTranscendental of T1ApproximationType. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.isTranscendentalType_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Theorem 3 inside an algebraically closed field Omega: if K is algebraically maximal in Omega (IsAlgebraicallyMaximalIn), each pseudo Cauchy sequence in K with no pseudo limit in K is of transcendental type. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.pseudoCauchyTranscendental_of_isAlgebraicallyMaximalIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Theorem 3 inside Omega, in the form PseudoCauchyTranscendental of T1ApproximationType. The proof goes through K(gamma) for a root gamma that is a pseudo limit, and does not use best approximations. The axioms are propext, Classical.choice and Quot.sound.'
