@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/General/G5DegreeP/TypeThreeOne.lean` and `Singularity/General/G5DegreeP/NotFlagAdapted.lean` (G5.2-11, issue #1409, target G5) for research note 51 (handbook Volume 10, Section 5.9). The first module proves Lemma 1.1: in characteristic `p`, an endomorphism with `L ^ p = c L` is nilpotent or semisimple, and a Jordan chain of length `r ≥ 2` gives `c = 0`, the eigenvalue `0`, `L ^ p = 0` and `r ≤ p` (`eq_zero_of_jordanChain`). For the linear part of a `p`-closed derivation of `k[[x₁, ..., x_n]]` this gives that type `(3,1)` means `J₃(0) ⊕ J₁(0)` and `p ≥ 3` (`linearPart_eq_zero_of_typeThreeOne`). It also defines a `(3,1)` flag in coordinates (`IsFlagThreeOne`, Definition 1.2) and proves Corollary 2.6: the divergence along the head curve is `((K + 1) c₁ + c₂ + c₃ + c_w) x ^ K + O(x ^ (K + 1))`, and the tie patterns (i) and (ii) of Theorem 2.4 make this coefficient zero (`not_isTiePatternThreeOne_of_order_eq`). The second module proves that `D₇ = z₂ ∂₁ + z₃ ∂₂ + z₄ ∂₃ + (z₁ z₃ + 4 z₂ ^ 2 + 2 z₁ ^ 3) ∂₄` has no smooth invariant formal hypersurface and no formal flag of type (4) when `3 ≠ 0` (`not_isFlagIn_fieldSeven`), because its degree 2 obstruction is `(0, -3)`, and that `D₇ ^ 7 = 0` in characteristic 7 (`isPClosedDerivation_derivSeven`). Lemma 2.5, Theorem 2.4, the saturation of `D₇`, `Sing(D₇) = {0}` and the point `Q` stay open. All declarations use only the standard axioms.
+
 ## 0.10.43 - 2026-12-07
 
 This release adds two modules for Target T8. T8ProductValuations proves the finite algebra of handbook Sections 12.47 to 12.51: the exponent-face lemma, the monomial rule for product valuations, the toric chart arithmetic of the non-cofinality example, and the value group and delta sums of Section 12.51. T8PreparationCusp proves the computations of Section 12.52 on the cusp family resolved by Theorem H.

@@ -44133,6 +44133,216 @@ status:
       target: G5.2
       status: proved
       note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). The field Y of note 48, Section 3, in the flag parameters u = (x, V, x - w + V, Q), has the components of classB_F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.fieldDerivation
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: the derivation sum_i F_i d_i of k[[z_1, z_2, z_3, z_4]] with D(z_i) = F_i (note 51, Section 3).'
+    - name: Singularity.General.G5DegreeP.fieldDerivation_apply
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). D(g) = sum_i F_i dg/dz_i for the field with components F_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.fieldDerivation_X
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). D(z_i) = F_i for the field with components F_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.linearCoeffMatrix
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: the matrix of the linear coefficients [z_j] z_i of four power series, used to say that z is a regular system of parameters.'
+    - name: Singularity.General.G5DegreeP.IsFlagIn
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: a formal flag of type (4) in the parameters z (note 51, Section 3; note 48, Section 1.3): z(0) = 0, the linear coefficient matrix of z is invertible, D(z_i) = sum over j at least i of a_ij z_j, a_(i,i+1)(0) nonzero and a_ii(0) = 0.'
+    - name: Singularity.General.G5DegreeP.linearCoeffMatrix_X
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). The linear coefficient matrix of the coordinates is the identity. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.isFlagIn_X_iff
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). A formal flag in the coordinates z = X is the same as IsFlagAdapted of TraceLemma.lean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.degTwoObstruction
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: the degree 2 obstruction of phi (note 51, Section 3): ([z_1^2] phi, [z_1 z_3] phi - [z_2^2] phi).'
+    - name: Singularity.General.G5DegreeP.degTwoObstruction_eq_zero_of_invariant
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: if ord phi is at least 2 and a power series y with y(0) = 0 and a nonzero linear part has D(y) = a y for D = z_2 d_1 + z_3 d_2 + z_4 d_3 + phi d_4, then the degree 2 obstruction of phi is 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.degTwoObstruction_eq_zero_of_isFlagIn
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: if D = z_2 d_1 + z_3 d_2 + z_4 d_3 + phi d_4 with ord phi at least 2 has a formal flag, then the degree 2 obstruction of phi is 0 (the last flag parameter defines a smooth invariant hypersurface). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.phiSeven
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: phi_7 = z_1 z_3 + 4 z_2^2 + 2 z_1^3, the last component of the example D_7 of note 51, Section 3.'
+    - name: Singularity.General.G5DegreeP.fieldSeven
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: the components (z_2, z_3, z_4, phi_7) of D_7 (note 51, Section 3).'
+    - name: Singularity.General.G5DegreeP.derivSeven
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: the derivation D_7 = z_2 d_1 + z_3 d_2 + z_4 d_3 + (z_1 z_3 + 4 z_2^2 + 2 z_1^3) d_4 of note 51, Section 3.'
+    - name: Singularity.General.G5DegreeP.two_le_order_phiSeven
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). ord phi_7 is at least 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.degTwoObstruction_phiSeven
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: the degree 2 obstruction of phi_7 is (0, -3). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.not_invariant_fieldSeven
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: if 3 is nonzero in k, then D_7 has no invariant power series y with y(0) = 0 and a nonzero linear part (no smooth invariant formal hypersurface through 0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.not_isFlagIn_fieldSeven
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: if 3 is nonzero in k, then D_7 has no formal flag of type (4) in any parameters. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.not_isFlagAdapted_fieldSeven
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: if 3 is nonzero in k, then D_7 is not flag adapted in the coordinates for any coefficients a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.three_ne_zero_of_charP_seven
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). 3 is nonzero in a field of characteristic 7. The axioms are propext and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.iterate_derivation_mul
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). The Leibniz rule for the n-th iterate of a derivation: D^n(ab) = sum over i + j = n of (n choose i) D^i(a) D^j(b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.iterate_derivation_mul_charP
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). In characteristic p, D^p(ab) = D^p(a) b + a D^p(b) for a derivation D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.iterate_derivSeven_eq_zero
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: in characteristic 7, D_7^7 = 0 on k[[z_1, z_2, z_3, z_4]]. On polynomials by the Leibniz rule in characteristic 7, and on power series by a weighted truncation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.isPClosedDerivation_derivSeven
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: in characteristic 7, D_7 is 7-closed (D_7^7 = 0 D_7). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.isSemisimple_of_pow_eq_smul
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Lemma 1.1: in characteristic p, an endomorphism L of a vector space with L^p = c L and c nonzero is semisimple (t^p - c t is separable). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.isNilpotent_or_isSemisimple_of_pow_eq_smul
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Lemma 1.1: in characteristic p, an endomorphism L with L^p = c L is nilpotent or semisimple. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.eq_zero_of_jordanChain
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Lemma 1.1: in characteristic p, if L^p = c L and L has a Jordan chain of length r at least 2 for the eigenvalue mu, then c = 0, mu = 0, L^p = 0 and r is at most p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.eq_zero_of_typeThreeOne
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Lemma 1.1, type (3,1): in characteristic p, if L^p = c L, L has a Jordan block of size 3 for mu and an eigenvector for nu, then mu = nu = 0, L^p = 0 and p is at least 3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.linearPart_isNilpotent_or_isSemisimple
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Lemma 1.1: the linear part of a p-closed derivation of k[[x_1, ..., x_n]] on I/mI (on m/m^2 for I = m) is nilpotent or semisimple, in characteristic p. Saturation is not used. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.linearPart_eq_zero_of_jordanChain
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Lemma 1.1: for the linear part L of a p-closed derivation of k[[x_1, ..., x_n]], a Jordan chain of length r at least 2 for mu gives mu = 0, L^p = 0 and r at most p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.linearPart_eq_zero_of_typeThreeOne
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Lemma 1.1, type (3,1): for the linear part L of a p-closed derivation of k[[x_1, ..., x_n]], a Jordan block of size 3 for mu and an eigenvector for nu give mu = nu = 0, L^p = 0 and p at least 3. So type (3,1) means J_3(0) + J_1(0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.IsFlagThreeOne
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: a (3,1) flag in the coordinates (note 51, Definition 1.2): D(z_1) = a_11 z_1 + a_12 z_2 + a_13 z_3, D(z_2) = a_22 z_2 + a_23 z_3, D(z_3) = a_33 z_3, D(w) = b w with a_12(0) = a_23(0) = 1.'
+    - name: Singularity.General.G5DegreeP.coeff_restrictAxis_jacobianTrace_threeOne
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, proof of Corollary 2.6: for a (3,1) flag, the coefficient of x^n in div(D) along the head curve C = V(z_2, z_3, w) is (n+1) [x^n] psi_1 + [x^n] psi_2 + [x^n] psi_3 + [x^n] psi_w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.restrictAxis_threeOne_zero
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6: for a (3,1) flag, D(z_1) restricted to the head curve is x psi_1(x, 0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.restrictAxis_threeOne_eq_zero
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Definition 1.2: for a (3,1) flag, D(z_2), D(z_3) and D(w) vanish on the head curve, so the head curve is invariant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.X_pow_dvd_restrictAxis_threeOne_zero
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6: for a (3,1) flag with psi_1(x, 0) in (x^K), D restricted to the head curve lies in x^(K+1) k[[x]] d_x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.X_pow_dvd_restrictAxis_jacobianTrace_threeOne
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6, lower terms: for a (3,1) flag with all psi_v(x, 0) in (x^K), div(D) along the head curve lies in (x^K). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.coeff_restrictAxis_jacobianTrace_threeOne_flagOrder
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6: for a (3,1) flag with K = min ord psi_v(x, 0) finite, the coefficient of x^K in div(D) along the head curve is (K+1) c_1 + c_2 + c_3 + c_w (traceLeading). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.X_pow_dvd_restrictAxis_jacobianTrace_threeOne_flagOrder
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6, lower terms: for a (3,1) flag with K = min ord psi_v(x, 0) finite, div(D) along the head curve lies in (x^K). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.IsTiePatternThreeOne
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: the tie patterns of note 51, Theorem 2.4: c_3 = c_w = 0, c_1 nonzero and either (i) K = -1 and c_2 = 0, or (ii) 2K + 1 = 0 and 2 c_2 + c_1 = 0 in k.'
+    - name: Singularity.General.G5DegreeP.sum_eq_zero_of_isTiePatternThreeOne
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6: in the tie patterns (i) and (ii), (K+1) c_1 + c_2 + c_3 + c_w = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.not_isTiePatternThreeOne_of_coeff_ne_zero
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6: for a (3,1) flag, if the coefficient of x^K in div(D) along the head curve is nonzero, then (K, c) with c_v = [x^K] psi_v(x, 0) is not a tie pattern. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.not_isTiePatternThreeOne_of_order_eq
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6: for a (3,1) flag, if ord_x div(D) along the head curve is K, then (K, c) with c_v = [x^K] psi_v(x, 0) is not a tie pattern. Theorem 2.4 (the blowups) and Lemma 2.5 (independence of the parameters) are not formalized. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.General.G7GroundField.exists_sub_mem_pow
       kind: theorem
       target: G7.2.1
