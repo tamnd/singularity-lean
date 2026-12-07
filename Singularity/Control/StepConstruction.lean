@@ -7,6 +7,7 @@ import Singularity.Control.Step
 import Singularity.Link.Models
 import Singularity.Scheme.GenericPoints
 import Singularity.Scheme.NormalizedBlowupIso
+import Singularity.Scheme.NormalizedBlowupLift
 
 /-!
 # The construction of the step
@@ -17,11 +18,10 @@ Let `g₀ : Z₀ ⟶ X` be the normalized blowup along `s`, and let `𝔗₀` be
 
 Let `f : Y ⟶ X` be a normalized blowup along `s t`. Then `(s t) 𝒪_Y` is invertible, so `s 𝒪_Y` is invertible by fact (b) of the proof of Proposition 6.1.6, and `f` factors through every normalized blowup `g : Z ⟶ X` along `s` (Proposition 6.2.5(2)), say `f = q ≫ g`. Two normalized blowups along `s` are isomorphic over `X`, by the uniqueness in Proposition 6.2.5(2), and the transport of log charts along the isomorphism of local rings shows that `Tc_R(J) 𝒪_Y = 𝔗₀ 𝒪_Y`. So `(s t) 𝒪_Y = (s 𝒪_Y)^(d + 1) Tc_R(J) 𝒪_Y`, and fact (b) shows that `Tc_R(J) 𝒪_Y` is principal. Every point of `Z` over a point `w` of the link is the restriction along `q` of the given point of `Y` over `w`, because `g` is proper and an isomorphism off the support of `π` (Proposition 7.3.5).
 
-The inputs from Chapter 6 and Proposition 9.3.5(1) enter as named hypotheses with the statements of the book.
+Proposition 6.2.5(1) and (2) is proved (`IsNormalizedBlowup.universalProperty`). Proposition 6.2.10(1) and Proposition 9.3.5(1) enter as named hypotheses with the statements of the book.
 
 ## Main definitions
 
-* `NormalizedBlowupUniversal`: Proposition 6.2.5(1) and (2), the universal property of the normalized blowup, as a named hypothesis.
 * `NormalizedBlowupComposition`: Proposition 6.2.10(1), the composition of normalized blowups, as a named hypothesis.
 * `TaylorIdealSheaf p π s J`: Proposition 9.3.5(1) with the extension `𝔗₀` of its proof, as a named hypothesis.
 
@@ -40,22 +40,6 @@ universe u
 namespace Singularity
 
 variable {X Y Z : Scheme.{u}}
-
-/-- Proposition 6.2.5(1) and (2) of Volume 10 of the handbook, the universal property of the normalized blowup, as a named hypothesis. Let `X` be a reduced Noetherian scheme, `J` an ideal sheaf whose support is nowhere dense and `ρ : Y ⟶ X` a normalized blowup along `J`.
-
-1. The ideal `J 𝒪_Y` is invertible, and `ρ` preserves generic points.
-2. Let `W` be a normal locally Noetherian scheme and `h : W ⟶ X` a morphism that preserves generic points. If `J 𝒪_W` is invertible, there is a unique morphism `k : W ⟶ Y` with `k ≫ ρ = h`. Conversely, if such a `k` exists, then `J 𝒪_W` is invertible.
-
-A scheme is normal when its local rings are integrally closed domains. The more precise form of statement 1, that exactly one point lies over each generic point, and statement 3 are not used here. -/
-def NormalizedBlowupUniversal : Prop :=
-  ∀ (X : Scheme.{u}) [IsReduced X] [IsNoetherian X] (J : X.IdealSheafData),
-    IsNowhereDense (J.support : Set X) → ∀ (Y : Scheme.{u}) (ρ : Y ⟶ X), IsNormalizedBlowup ρ J →
-      (IsInvertibleInverseImage ρ J ∧ PreservesGenericPoints ρ) ∧
-      ∀ (W : Scheme.{u}) [IsLocallyNoetherian W],
-        (∀ x : W, IsDomain (W.presheaf.stalk x) ∧ IsIntegrallyClosed (W.presheaf.stalk x)) →
-        ∀ h : W ⟶ X, PreservesGenericPoints h →
-          (IsInvertibleInverseImage h J → ∃! k : W ⟶ Y, k ≫ ρ = h) ∧
-          ((∃ k : W ⟶ Y, k ≫ ρ = h) → IsInvertibleInverseImage h J)
 
 /-- Proposition 6.2.10(1) of Volume 10 of the handbook for the scheme `X`, the composition of normalized blowups, as a named hypothesis. Let `J` be an ideal sheaf on `X` whose support is nowhere dense, `g : Z ⟶ X` a normalized blowup along `J`, and `J'` an ideal sheaf on `Z` whose support is nowhere dense. There is `d₀` such that for every `d ≥ d₀` the ideal `J''_d = g_*(J^d J')` of `𝒪_X` satisfies `J''_d 𝒪_Z = (J 𝒪_Z)^d J'` and `V(J''_d) ⊆ V(J) ∪ g(V(J'))`. The book proves it when `X` is a normal quasi-excellent Noetherian scheme. Statements 2 to 4 of the proposition are not used here. -/
 def NormalizedBlowupComposition (X : Scheme.{u}) : Prop :=
@@ -180,13 +164,12 @@ theorem stalkIdeal_map_eq_taylorCoeffIdeal {Z₀ : Scheme.{u}} {p : ℕ} {π J :
   rw [h.trans h₂]
   exact Ideal.map_of_equiv e.symm
 
-/-- Proposition 9.3.5(1) and (2) of Volume 10 of the handbook, the step. Let `X` be an integral normal Noetherian scheme, `π` an ideal sheaf whose support is nowhere dense, and `s` and `J` admissible ideals. Given Propositions 6.2.5(1), (2) and 6.2.10(1) (which the book proves for quasi-excellent `X`) and Proposition 9.3.5(1), there is an admissible ideal `s'`, the step `step(s, J)`, such that every normalized blowup along `s'` has the property `IsStepAt` at every point of the link `L(X, π)`. When `s` has no normalized blowup the property holds for `s' = s`, since it quantifies over the normalized blowups along `s`. -/
+/-- Proposition 9.3.5(1) and (2) of Volume 10 of the handbook, the step. Let `X` be an integral normal Noetherian scheme, `π` an ideal sheaf whose support is nowhere dense, and `s` and `J` admissible ideals. Given Proposition 6.2.10(1) (which the book proves for quasi-excellent `X`) and Proposition 9.3.5(1), and with Propositions 6.2.5(1) and (2) proved, there is an admissible ideal `s'`, the step `step(s, J)`, such that every normalized blowup along `s'` has the property `IsStepAt` at every point of the link `L(X, π)`. When `s` has no normalized blowup the property holds for `s' = s`, since it quantifies over the normalized blowups along `s`. -/
 theorem exists_isStepAt [IsIntegral X] [IsNoetherian X]
     (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     {p : ℕ} {π s J : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
     (hs : IsAdmissible π s) (hJ : IsAdmissible π J)
-    (hU : NormalizedBlowupUniversal.{u}) (hC : NormalizedBlowupComposition X)
-    (hT : TaylorIdealSheaf p π s J) :
+    (hC : NormalizedBlowupComposition X) (hT : TaylorIdealSheaf p π s J) :
     ∃ s' : X.IdealSheafData, IsAdmissible π s' ∧ ∀ (Y : Scheme.{u}) (f : Y ⟶ X),
       IsNormalizedBlowup f s' → ∀ w : LinkPoint X π, IsStepAt p f π s J w.toBethPoint := by
   by_cases hex : ∃ (Z₀ : Scheme.{u}) (g₀ : Z₀ ⟶ X), IsNormalizedBlowup g₀ s
@@ -196,7 +179,7 @@ theorem exists_isStepAt [IsIntegral X] [IsNoetherian X]
   have := hg₀.isLocallyNoetherian
   have hsN : IsNowhereDense (s.support : Set X) := hπ.mono hs
   obtain ⟨T, hJT, hTτ⟩ := hT Z₀ g₀ hg₀
-  obtain ⟨hinv₀, hgen₀⟩ := (hU X s hsN Z₀ g₀ hg₀).1
+  obtain ⟨hinv₀, hgen₀⟩ := (hg₀.universalProperty hsN).1
   have hTsupp : (T.support : Set Z₀) ⊆ g₀ ⁻¹' (π.support : Set X) := by
     intro z hz
     refine hJ (mem_support_of_pullbackIdealAt_ne_top fun h => stalkIdeal_ne_top_iff.mpr hz ?_)
@@ -216,22 +199,22 @@ theorem exists_isStepAt [IsIntegral X] [IsNoetherian X]
   intro Y f hf w Z g hg w₀ hw₀ C n b hb τ hτ w' hw'
   have := hf.isLocallyNoetherian
   have := hg.isLocallyNoetherian
-  obtain ⟨hinvf, hgenf⟩ := (hU X (s * t) (hπ.mono hadm) Y f hf).1
-  obtain ⟨hinvg, hgeng⟩ := (hU X s hsN Z g hg).1
+  obtain ⟨hinvf, hgenf⟩ := (hf.universalProperty (hπ.mono hadm)).1
+  obtain ⟨hinvg, hgeng⟩ := (hg.universalProperty hsN).1
   have hinvfs : IsInvertibleInverseImage f s := fun y => by
     obtain ⟨a, ha, h⟩ := hinvf y
     have h' : pullbackIdealAt f s y * pullbackIdealAt f t y = Ideal.span {a} := by
       rw [← pullbackIdealAt_mul]
       exact h
     exact exists_eq_span_singleton_of_mul_eq_span_singleton ha h'
-  obtain ⟨q, hq⟩ := (((hU X s hsN Z g hg).2 Y hf.isNormal f hgenf).1 hinvfs).exists
-  obtain ⟨k, hk⟩ := (((hU X s hsN Z₀ g₀ hg₀).2 Z hg.isNormal g hgeng).1 hinvg).exists
-  obtain ⟨k', hk'⟩ := (((hU X s hsN Z g hg).2 Z₀ hg₀.isNormal g₀ hgen₀).1 hinv₀).exists
+  obtain ⟨q, hq⟩ := (((hg.universalProperty hsN).2 Y hf.isNormal f hgenf).1 hinvfs).exists
+  obtain ⟨k, hk⟩ := (((hg₀.universalProperty hsN).2 Z hg.isNormal g hgeng).1 hinvg).exists
+  obtain ⟨k', hk'⟩ := (((hg.universalProperty hsN).2 Z₀ hg₀.isNormal g₀ hgen₀).1 hinv₀).exists
   have hkk' : k ≫ k' = 𝟙 Z :=
-    (((hU X s hsN Z g hg).2 Z hg.isNormal g hgeng).1 hinvg).unique
+    (((hg.universalProperty hsN).2 Z hg.isNormal g hgeng).1 hinvg).unique
       (by rw [Category.assoc, hk', hk]) (Category.id_comp g)
   have hk'k : k' ≫ k = 𝟙 Z₀ :=
-    (((hU X s hsN Z₀ g₀ hg₀).2 Z₀ hg₀.isNormal g₀ hgen₀).1 hinv₀).unique
+    (((hg₀.universalProperty hsN).2 Z₀ hg₀.isNormal g₀ hgen₀).1 hinv₀).unique
       (by rw [Category.assoc, hk, hk']) (Category.id_comp g₀)
   have : IsIso k := ⟨⟨k', hkk', hk'k⟩⟩
   have hcq : (w'.comap q).LiesOver g w.toBethPoint := by
