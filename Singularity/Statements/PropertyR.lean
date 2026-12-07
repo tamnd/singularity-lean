@@ -1,0 +1,118 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Statements.Codim
+import Singularity.Statements.CubeFrame
+import Singularity.Statements.Flow
+import Singularity.Statements.LinkInputs
+
+/-!
+# Property (R) at a point
+
+This file states property (R) at a valuative point of the link of a frame (Definition 8.4.1), and Proposition 8.4.3, which derives it from Statements M, F and C.
+
+## Main definitions
+
+* `LinkFrame.CubeFrame.logCoordOf C v z`: the coordinate `ℓ_v(z)` of a point of the link of a cube frame, and `0` if `v` is not a variable of the frame.
+* `LinkFrame.CubeFrame.cubeCoords C i z`: the vector `(ℓ_l(z))_{l < i}` of the first `i` cube coordinates.
+* `LinkFrame.CubeFrame.IsOver C s z`: the point `z` of the link of the cube frame lies over a point of the set `s` of the link of `A`.
+* `LinkFrame.IsChainExtension A w θ Λ`: the flow `θ` of radius `Λ` can extend the chain of `A` near `w`.
+* `LinkFrame.HasPropertyRAt p A w`: the frame `A` has property (R) at `w`.
+* `PropertyRAtInDim p n k`: every link frame over `k` of effective dimension at most `n` has property (R) at every valuative point of its link.
+* `PropertyRAtOfLinkInputsFFiniteInDim p n`: Proposition 8.4.3 over F-finite fields of characteristic `p`.
+
+## The choices
+
+The three clauses are stated as in the book. Control `I ▷_w J` is `ControlsAt` with the boundary of the frame, the level fibre is `LinkFrame.levelFibre`, and the stable chart relation is `LinkFrame.StableChartRel` (Definition 11.1.8).
+
+Clause (R2) speaks of the cube frames `A_{[i]}` and `A_{[i] ∪ U}`. A cube frame is data that is unique up to isomorphism (see `Singularity.Statements.CubeFrame`). The clause takes any cube frame `C` for `[i]` and the stable ideal `Ξ` on it, and asks for a cube frame `C'` for `[i] ∪ U` with a map `q` to `C` that commutes with the projections and the coordinates. The restriction `Ξ|` of `Ξ` is the pullback of `Ξ` along `q`, and the ideal `J` of `A` is read on `C'` as its pullback along the projection. Both are stated on stalks. A point of the link of `C` lies over `Fib(w)` if it lies over a point of `Fib(w)` for the projection. The interior of the good locus is taken in the link of `C`.
+
+Clause (R3) asks for an approximate additive flow `θ` at a valuation `v` equivalent to `w`. The book asks that `θ` is compatible with `π` and normalized by the flows of the chain. The sources do not define normalization, and `LinkFrame` does not state it either, so it is left out. Compatibility with `π` and with the torus is `IsChainExtension`: `θ` maps `K_ℓ` into `K_{ℓ + m χ}` in degree `m` for a character `χ`, and `|θ_m(g)|_w Λ^m ≤ |π|_w` for the germs `g` of `π` at the centre of `w`. It is stated at `w` only, because `θ` is given at a valuation and not on `X`. The orbit field of the chain followed by `θ` must have larger transcendence degree than the orbit field of the chain, at the centre of `w`. The characteristic of `K` is `p` because `K` contains `k`, so `IsApproximateAdditiveFlow` is stated under the hypothesis `ExpChar K p`.
+
+Proposition 8.4.3 assumes Statements M, F and C for transcendence degree at most `n` over `k`. It is stated with `LinkInputsFFinite p n`, the three statements over all F-finite fields of characteristic `p`, as `LinkInputsGiveGlobalRFFiniteInDim` is.
+-/
+
+open AlgebraicGeometry CategoryTheory NNReal PowerSeries
+
+universe u
+
+namespace Singularity
+
+namespace LinkFrame
+
+variable {k : Type u} [Field k]
+
+namespace CubeFrame
+
+variable {A : LinkFrame.{u} k} {S : Finset Patching.Var}
+
+open Classical in
+/-- The coordinate `ℓ_v(z) = log |t_v|_z` of a point of the link of a cube frame, and `0` if `v` is not a variable of the frame. -/
+noncomputable def logCoordOf (C : A.CubeFrame S) (v : Patching.Var) (z : C.frame.Link) : ℝ :=
+  if h : v ∈ S then C.logCoord ⟨v, h⟩ z else 0
+
+/-- The first `i` cube coordinates `(ℓ_l(z))_{l < i}` of a point of the link of a cube frame. -/
+noncomputable def cubeCoords (C : A.CubeFrame S) (i : ℕ) (z : C.frame.Link) : Fin i → ℝ :=
+  fun l => C.logCoordOf (Patching.Var.cube l) z
+
+/-- The point `z` of the link of the cube frame `C` lies over a point of the set `s` of the link of `A`, for the projection. -/
+def IsOver (C : A.CubeFrame S) (s : Set A.Link) (z : C.frame.Link) : Prop :=
+  ∃ w ∈ s, z.LiesOver C.proj w.toBethPoint
+
+end CubeFrame
+
+variable (A : LinkFrame.{u} k)
+
+/-- The flow `θ : K → K⟦T⟧` of radius `Λ` can extend the chain of `A` near the point `w`: `θ` is equivariant for the torus up to a character `χ`, mapping `K_ℓ` into `K_{ℓ + m χ}` in degree `m`, and it is compatible with the boundary at `w`: `|θ_m(g)|_w Λ^m ≤ |π|_w` for every germ `g` of `π` at the centre of `w` and every `m ≥ 1`. -/
+def IsChainExtension (w : A.Link) (θ : A.X.functionField →+* PowerSeries A.X.functionField)
+    (Λ : ℝ≥0) : Prop :=
+  (∃ χ : Fin A.rank → ℤ, ∀ ℓ g (m : ℕ), g ∈ A.weight ℓ →
+    coeff m (θ g) ∈ A.weight (ℓ + (m : ℤ) • χ)) ∧
+  ∀ g ∈ stalkIdeal A.boundary w.centre, ∀ m : ℕ, 0 < m →
+    w.NormLE (coeff m (θ (algebraMap _ _ g))) (w.idealNorm A.boundary / (Λ : ℝ) ^ m)
+
+/-- The frame `A` has property (R) at the point `w` of its link (Definition 8.4.1). The book asks it at valuative points.
+
+* (R1) For every stable ideal `J` there are a stable ideal `I` and an open set `N ⊇ Fib(w)` such that `I ▷_{w'} J` for every `w' ∈ N`.
+* (R2) Let `i ≥ 0`, `Q ⊆ (-1, 0)^i` compact and nonempty, `B` a box, `C` a cube frame for `[i]`, and `Ξ` a stable ideal of `C` such that every point `z` over `Fib(w)` with `(ℓ_l(z))_{l < i} ∈ Q` lies in the interior of the good locus of `Ξ`. Let `J` be a stable ideal of `A`. Then there are a finite set `U` of auxiliary variables, values `c_u ∈ (-N_u, 0)`, a cube frame `C'` for `[i] ∪ U` over `C`, and a stable ideal `W` of `C'`, such that every point `z` over `Fib(w)` with `ℓ_U(z) = c` and `(ℓ_l(z))_{l < i} ∈ B` has `W ▷_z J`, and `ρ(Ξ|, W; z)` if moreover `(ℓ_l(z))_{l < i} ∈ Q`.
+* (R3) If the codimension at `w` is positive, there is an approximate additive flow `θ` at a valuation equivalent to `w` that can extend the chain, and whose orbit field at the centre of `w` has larger transcendence degree than that of the chain. -/
+structure HasPropertyRAt (p : ℕ) (w : A.Link) : Prop where
+  chartNearFibre : ∀ J : A.X.IdealSheafData, A.IsStable J →
+    ∃ I : A.X.IdealSheafData, A.IsStable I ∧ ∃ N : Set A.Link, IsOpen N ∧ A.levelFibre w ⊆ N ∧
+      ∀ w' ∈ N, ControlsAt p A.boundary I J w'.toBethPoint
+  chartsOverBoxes : ∀ (i : ℕ) (Q : Set (Fin i → ℝ)) (B : Patching.Box)
+    (C : A.CubeFrame (Patching.cubeVars i)) (Ξ : C.frame.X.IdealSheafData),
+    IsCompact Q → Q.Nonempty → (∀ r ∈ Q, ∀ l, -1 < r l ∧ r l < 0) → C.frame.IsStable Ξ →
+    (∀ z : C.frame.Link, C.IsOver (A.levelFibre w) z → C.cubeCoords i z ∈ Q →
+      z ∈ interior {z' : C.frame.Link | IsGoodAt p C.frame.boundary Ξ z'.toBethPoint}) →
+    ∀ J : A.X.IdealSheafData, A.IsStable J →
+    ∃ (U : Finset Patching.Var) (c : Patching.Var → ℝ)
+      (C' : A.CubeFrame (Patching.cubeVars i ∪ U)) (q : C'.frame.X ⟶ C.frame.X),
+      (∀ u ∈ U, u.IsAux) ∧ (∀ u ∈ U, -u.bound < c u ∧ c u < 0) ∧ C'.Restricts C q ∧
+      ∃ Ξ' J' W : C'.frame.X.IdealSheafData, C'.frame.IsStable W ∧
+        (∀ z, stalkIdeal Ξ' z = pullbackIdealAt q Ξ z) ∧
+        (∀ z, stalkIdeal J' z = pullbackIdealAt C'.proj J z) ∧
+        ∀ z : C'.frame.Link, C'.IsOver (A.levelFibre w) z → (∀ u ∈ U, C'.logCoordOf u z = c u) →
+          (∀ l < i, C'.logCoordOf (Patching.Var.cube l) z ∈ Set.Icc (B.lo l) (B.hi l)) →
+          ControlsAt p C'.frame.boundary W J' z.toBethPoint ∧
+            (C'.cubeCoords i z ∈ Q → StableChartRel p C'.frame Ξ' W z)
+  newFlow : 0 < A.codim w.centre →
+    ∃ (v : Valuation A.X.functionField ℝ≥0)
+      (θ : A.X.functionField →+* PowerSeries A.X.functionField) (Λ : ℝ≥0),
+      w.IsEquivalentValuation v ∧ (∃ _ : ExpChar A.X.functionField p,
+        IsApproximateAdditiveFlow p v θ Λ) ∧ A.IsChainExtension w θ Λ ∧
+      A.orbitTrdeg A.flow w.centre < A.orbitTrdeg (Fin.snoc (α := fun _ => _) A.flow θ) w.centre
+
+end LinkFrame
+
+/-- Every link frame over `k` of effective dimension at most `n` has property (R) at every valuative point of its link. This is the hypothesis of Theorems 8.5.1 and 11.2.4. -/
+def PropertyRAtInDim (p n : ℕ) (k : Type u) [Field k] : Prop :=
+  ∀ A : LinkFrame.{u} k, A.n ≤ n → ∀ w : A.Link, w.IsValuative → A.HasPropertyRAt p w
+
+/-- Proposition 8.4.3 over F-finite fields. If Statements M, F and C hold over F-finite fields of characteristic `p` in transcendence degree at most `n`, then over every F-finite field `k` of characteristic `p` every link frame of effective dimension at most `n` has property (R) at every valuative point of its link. -/
+def PropertyRAtOfLinkInputsFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
+  LinkInputsFFinite.{u} p n →
+    ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p → PropertyRAtInDim p n k
+
+end Singularity

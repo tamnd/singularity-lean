@@ -33,6 +33,7 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Singularity/Statements/GlobalR.lean` | global property (R) of a link frame (`LinkFrame.HasGlobalR`, Definition 11.1.9 of Volume 10) |
 | `Singularity/Statements/CubeFrame.lean` | cube frames of a link frame (`LinkFrame.CubeFrame`, Definition 11.1.7 of Volume 10), their coordinates and link sets, and the stable chart relation `LinkFrame.StableChartRel` (Definition 11.1.8) |
 | `Singularity/Statements/Codim.lean` | the orbit field and the codimension of a link frame (`LinkFrame.orbitTrdeg`, `LinkFrame.codim`, `LinkFrame.m`, Definition 11.1.10 of Volume 10) and the invariant `LinkFrame.mu` (Definition 11.2.2) |
+| `Singularity/Statements/PropertyR.lean` | property (R) at a point of the link of a frame (`LinkFrame.HasPropertyRAt`, Definition 8.4.1 of Volume 10) and Proposition 8.4.3 (`PropertyRAtOfLinkInputsFFiniteInDim`) |
 | `Singularity/Statements/OneBlowup.lean` | Theorem 12.3.1 of Volume 10: global property (R) for trivial frames gives one blowup that resolves `X` and makes an ideal monomial (`StrongResolutionOfGlobalRFFiniteInDim`) |
 | `Singularity/Statements/LinkPatching.lean` | the patching at the link (`LinkPatchingInDim`) and the statement that the inputs at the link give global property (R) for trivial link frames (`LinkInputsGiveGlobalRFFiniteInDim`, Volume 10) |
 | `Archive/Singularity/Fidelity/Positive.lean` | check F2: the identity of a regular scheme is a resolution |
