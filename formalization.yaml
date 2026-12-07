@@ -53830,6 +53830,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.4 of the handbook: the lexicographic order on N^2, where the measure takes its values, is well founded.'
+    - name: Singularity.Monomialization.roots_comp_X_add_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.1.5(e) of the handbook: the zeros of psi(Y + b) are the zeros of psi moved by -b, with multiplicity.'
+    - name: Singularity.Monomialization.pot_map_inclusion_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.1.5(d) of the handbook: enlarging the base field does not raise the potential.'
+    - name: Singularity.Monomialization.disc_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.1.5(e) of the handbook: for a in F, B_F(U - a) = B_F(U) - a.'
+    - name: Singularity.Monomialization.pot_comp_X_add_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.1.5(e) of the handbook: for a in F, pot(F, U - a, psi(Y + a)) = pot(F, U, psi).'
+    - name: Singularity.Monomialization.rootDegreeSum_comp_X_add_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.1.5(e) of the handbook: for a in l, rds(l, psi(Y + a)) = rds(l, psi).'
     - name: Singularity.Monomialization.IsResolvingChart
       kind: definition
       status: proved
