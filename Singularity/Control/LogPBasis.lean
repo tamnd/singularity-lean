@@ -10,7 +10,7 @@ import Singularity.Algebra.RelativeFrobenius
 
 Let `R` be a local ring of characteristic `p` with a log chart `C` (monoid `Q`, monomials `e^a`, parameters `y_1, …, y_c`) and elements `b_1, …, b_s`. Before Theorem 9.1.4 of Volume 10 of the handbook the book sets `A = 𝔽_p[Q][Y_1, …, Y_c, B_1, …, B_s]` with the map `A → R` sending `e^a`, `Y_l`, `B_m` to `e^a`, `y_l`, `b_m`, and says that the `e^a`, `y_l`, `b_m` form a log `p`-basis of `R` if the relative Frobenius `F_*A ⊗_A R → R`, `a ⊗ g ↦ a g^p`, is bijective. Step 2 of the proof of Theorem 9.1.4 shows that this holds for a log regular local ring of a normal scheme of finite type over an F-finite field when the `b_m` lift an absolute `p`-basis of the residue field of the stratum.
 
-This file proves Step 3 of that proof: if the `e^a`, `y_l`, `b_m` form a log `p`-basis of `R`, then `R` has the lifting property `LogChart.HasLogLifting`.
+This file proves Step 3 of that proof: if the `e^a`, `y_l`, `b_m` form a log `p`-basis of `R`, then `R` has the lifting property `LogChart.HasLogLifting`. Step 2 is not proved here. It is the named hypothesis `LogPBasisAt p`, and with it the lifting property holds at the log regular local rings of a normal scheme of finite type over an F-finite field.
 
 ## Main definitions
 
@@ -18,11 +18,13 @@ This file proves Step 3 of that proof: if the `e^a`, `y_l`, `b_m` form a log `p`
 * `LogChart.coordLift`: the ring map `A → T` with `e^a ↦ e(a)`, `Y_l ↦ y_l` and `B_m ↦ z_m`.
 * `LogChart.coordMap p C b`: the ring map `A → R` with `e^a ↦ e^a`, `Y_l ↦ y_l` and `B_m ↦ b_m`.
 * `LogChart.IsLogPBasis p C b`: the `e^a`, `y_l` and `b_m` form a log `p`-basis of `R`.
+* `LogPBasisAt p`: Theorem 9.1.4, Step 2, as a named hypothesis: at the log regular local rings of a normal scheme of finite type over an F-finite field, the chart, the parameters and lifts of an absolute `p`-basis of the residue field form a log `p`-basis.
 
 ## Main results
 
 * `LogChart.ringHom_ext_coordRing`: a ring map out of `A` is determined by its values on the `e^a`, the `Y_l` and the `B_m`.
 * `LogChart.hasLogLifting_of_isLogPBasis`: Theorem 9.1.4, Step 3, the lifting property of `R` from a log `p`-basis.
+* `hasLogLifting_of_logPBasisAt`, `existsUnique_isLogTaylorMap_of_logPBasisAt`: the lifting property and Theorem 9.1.4, the existence and uniqueness of log Taylor maps, at the local rings of a normal scheme of finite type over an F-finite field, given Step 2 as the named hypothesis `LogPBasisAt p`.
 -/
 
 open MvPolynomial
@@ -149,5 +151,49 @@ theorem hasLogLifting_of_isLogPBasis [Fact p.Prime] [CharP R p] {b : Fin s → R
     exact congr(AlgHom.toRingHom $(hvu w' (AlgHom.ext fun x => congr($hw x))))
 
 end LogChart
+
+open AlgebraicGeometry IsLocalRing in
+/-- Theorem 9.1.4, Step 2, of Volume 10 of the handbook, as a named hypothesis. Let `W` be a normal scheme of finite type over an F-finite field `k` of characteristic `p`, `π` a nonzero ideal sheaf on `W`, and `R` the local ring of `W` at a point `x`. For every log chart `C` of `R` for `π R` and every family `b` of elements of `R` that lift an absolute `p`-basis of the residue field, the `e^a`, the `y_l` and the `b_m` form a log `p`-basis of `R`: the relative Frobenius `F_*A ⊗_A R → R` is bijective. The book proves it from the structure of the completion of `R` and from Kunz's formula. It is not proved here. -/
+def LogPBasisAt (p : ℕ) [Fact p.Prime] : Prop :=
+  ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
+  ∀ (W : Scheme.{u}) (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f],
+    (∀ x : W, IsDomain (W.presheaf.stalk x)) → (∀ x : W, IsIntegrallyClosed (W.presheaf.stalk x)) →
+    ∀ π : W.IdealSheafData, π ≠ ⊥ →
+    ∀ (x : W) (C : LogChart (W.presheaf.stalk x) (stalkIdeal π x)) (s : ℕ)
+      (b : Fin s → W.presheaf.stalk x),
+      (∃ _ : ExpChar (ResidueField (W.presheaf.stalk x)) p,
+        IsAbsolutePBasis p (fun m => residue _ (b m))) →
+      ∀ _ : CharP (W.presheaf.stalk x) p, C.IsLogPBasis p b
+
+open AlgebraicGeometry IsLocalRing in
+/-- Theorem 9.1.4, Step 3, at the local rings of a scheme, given Step 2: the local ring `R` of a normal scheme of finite type over an F-finite field, with a log chart `C` for `π R` and lifts `b` of an absolute `p`-basis of the residue field, has the lifting property for `C` and `b`. -/
+theorem hasLogLifting_of_logPBasisAt {p : ℕ} [Fact p.Prime] (hP : LogPBasisAt.{u} p)
+    (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (W : Scheme.{u})
+    (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f]
+    (hd : ∀ x : W, IsDomain (W.presheaf.stalk x))
+    (hn : ∀ x : W, IsIntegrallyClosed (W.presheaf.stalk x)) (π : W.IdealSheafData) (hπ : π ≠ ⊥)
+    (x : W) (C : LogChart (W.presheaf.stalk x) (stalkIdeal π x)) (s : ℕ)
+    (b : Fin s → W.presheaf.stalk x)
+    (hb : ∃ _ : ExpChar (ResidueField (W.presheaf.stalk x)) p,
+      IsAbsolutePBasis p (fun m => residue _ (b m))) : C.HasLogLifting p b := by
+  have : CharP (W.presheaf.stalk x) p :=
+    (CharP.charP_iff_prime_eq_zero Fact.out).mpr (natCast_eq_zero_stalk k f x)
+  exact LogChart.hasLogLifting_of_isLogPBasis (hP k hk W f hd hn π hπ x C s b hb this)
+
+open AlgebraicGeometry IsLocalRing in
+/-- Theorem 9.1.4, given its Step 2: the local ring `R` of a normal scheme of finite type over an F-finite field, with a log chart `C` for `π R` and lifts `b` of an absolute `p`-basis of the residue field, has exactly one log Taylor map for `C` and `b`. -/
+theorem existsUnique_isLogTaylorMap_of_logPBasisAt {p : ℕ} [Fact p.Prime]
+    (hP : LogPBasisAt.{u} p) (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p)
+    {W : Scheme.{u}} (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f]
+    (hd : ∀ x : W, IsDomain (W.presheaf.stalk x))
+    (hn : ∀ x : W, IsIntegrallyClosed (W.presheaf.stalk x)) {π : W.IdealSheafData} (hπ : π ≠ ⊥)
+    (x : W) (C : LogChart (W.presheaf.stalk x) (stalkIdeal π x)) {s : ℕ}
+    (b : Fin s → W.presheaf.stalk x)
+    (hb : ∃ _ : ExpChar (ResidueField (W.presheaf.stalk x)) p,
+      IsAbsolutePBasis p (fun m => residue _ (b m))) :
+    ∃! τ : W.presheaf.stalk x →+* MvPowerSeries (Fin C.rank ⊕ Fin C.dim ⊕ Fin s) _,
+      IsLogTaylorMap C b τ :=
+  C.existsUnique_isLogTaylorMap (hasLogLifting_of_logPBasisAt hP k hk W f hd hn π hπ x C s b hb)
+    (natCast_eq_zero_stalk k f x)
 
 end Singularity

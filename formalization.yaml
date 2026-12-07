@@ -53378,14 +53378,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 9.1.1 of the handbook: the log regular locus of a scheme for an ideal sheaf.'
-    - name: Singularity.KatoOpenness
+    - name: Singularity.KatoChartNear
       kind: statement
       status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook, the theorem of Kato [Kat94] and Nizioł: the log regular locus of a normal scheme of finite type over an F-finite field is open. The package does not prove it, and the main line takes it as a named hypothesis. This is a definition of a proposition.'
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook, charts spread out [Kat94, (7.1), (11.6)], with the openness of A.3.1(b) for the log structure of a chart: a log chart at a point of a normal scheme of finite type over an F-finite field extends to sections on a neighbourhood V_0, and on a smaller neighbourhood V every point is log regular for the ideal sheaf and every boundary section of its local ring is a unit times a monomial e^a of the chart. The package does not prove it, and the main line takes it as a named hypothesis. This is a definition of a proposition.'
     - name: Singularity.isOpen_logRegularLocus
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook: the log regular locus is open, given the theorem of Kato, KatoOpenness, as a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook: the log regular locus is open, given Appendix A.3.2 with the openness of A.3.1(b), KatoChartNear, as a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.taylorCoeffIdeal_mono
       kind: theorem
       status: proved
@@ -53614,10 +53614,6 @@ status:
       kind: statement
       status: known
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook, Step 3: the lifting property of a local ring R for a log chart and a family b. A ring map from R to a complete separated F_p-algebra S is determined by its reduction modulo the defining ideal of S and its values on the e^a, the y_l and the b_m, and every compatible choice of these values is realized. This is a definition of a proposition.'
-    - name: Singularity.LogLifting
-      kind: statement
-      status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook, Step 3: every local ring of a normal scheme of finite type over an F-finite field has the lifting property for every log chart and every family of lifts of an absolute p-basis of the residue field. The book proves it from the structure of the completion (Step 1) and from the formula of Kunz (Step 2), which are not in the library, so the main line takes it as a named hypothesis. This is a definition of a proposition.'
     - name: Singularity.LogChart.isLogTaylorMap_iff
       kind: theorem
       status: proved
@@ -53630,10 +53626,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook, Step 4: a local ring of characteristic p with the lifting property has exactly one log Taylor map for the given data. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.existsUnique_isLogTaylorMap_of_logLifting
-      kind: theorem
-      status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook: a local ring of a normal scheme of finite type over an F-finite field, with a log chart and lifts of an absolute p-basis of the residue field, has exactly one log Taylor map, given LogLifting. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.relativeFrobenius
       kind: definition
       status: proved
@@ -53670,6 +53662,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook: a local ring of characteristic p in which the e^a, the y_l and the b_m form a log p-basis has the lifting property HasLogLifting. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogPBasisAt
+      kind: statement
+      status: known
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook, Step 2: at every local ring of a normal scheme of finite type over an F-finite field of characteristic p, with a log chart for a nonzero ideal sheaf and lifts b of an absolute p-basis of the residue field, the e^a, the y_l and the b_m form a log p-basis. The book proves it from the structure of the completion (Step 1) and from the formula of Kunz, which are not in the library, so the main line takes it as a named hypothesis. This is a definition of a proposition.'
+    - name: Singularity.hasLogLifting_of_logPBasisAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook, Step 3, at the local rings of a normal scheme of finite type over an F-finite field: given Step 2 as LogPBasisAt, the local ring has the lifting property for every log chart and every family of lifts of an absolute p-basis of the residue field, by hasLogLifting_of_isLogPBasis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.existsUnique_isLogTaylorMap_of_logPBasisAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook: a local ring of a normal scheme of finite type over an F-finite field, with a log chart and lifts of an absolute p-basis of the residue field, has exactly one log Taylor map, given LogPBasisAt. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_eq_prod_zpow
       kind: theorem
       status: proved
@@ -53749,7 +53753,7 @@ status:
     - name: Singularity.ModelLogLifting
       kind: statement
       status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook at the local rings of the normalized blowups of admissible ideals: the lifting property for every log chart and every lift of a p-basis. When X is of finite type over an F-finite field it follows from LogLifting by modelLogLifting_of_logLifting. This is a definition of a proposition.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook at the local rings of the normalized blowups of admissible ideals: the lifting property for every log chart and every lift of a p-basis. When X is of finite type over an F-finite field it follows from LogPBasisAt by modelLogLifting_of_logPBasisAt. This is a definition of a proposition.'
     - name: Singularity.taylorCoeffIdeal_eq_of_isLogTaylorMap
       kind: theorem
       status: proved
@@ -53878,14 +53882,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 9.1.1 of the handbook: an ideal of a local ring that has a log chart is not zero, since it has the radical of a monomial, which is a nonzerodivisor. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.hasLogLifting_of_logLifting
+    - name: Singularity.hasLogLifting_of_logPBasisAt_comap
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook in the form used on the models: for a normal scheme of finite type over an F-finite field, a morphism to V and an ideal sheaf on V, LogLifting gives the lifting property for every log chart of the inverse image of the ideal sheaf. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.modelLogLifting_of_logLifting
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook in the form used on the models: for a normal scheme of finite type over an F-finite field, a morphism to V and an ideal sheaf on V, LogPBasisAt gives the lifting property for every log chart of the inverse image of the ideal sheaf. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.modelLogLifting_of_logPBasisAt
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook at the local rings of the models: for X of finite type over an F-finite field, LogLifting applied to a normalized blowup and the inverse image of the boundary gives ModelLogLifting. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook at the local rings of the models: for X of finite type over an F-finite field, LogPBasisAt applied to a normalized blowup and the inverse image of the boundary gives ModelLogLifting. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsAbsolutePBasis.comp_equiv
       kind: theorem
       status: proved
@@ -53933,8 +53937,8 @@ status:
     - name: Singularity.taylorValueTransfer
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook, TaylorValueTransfer, for an integral normal Noetherian scheme of finite type over an F-finite field, from NormalizedBlowupExists, KatoBoundarySections, LogLifting, KatoLogRefinement, TaylorCoeffBoundaryGenerated and TaylorIdealOnLocus, through two normalized blowups over the model of t, Proposition 9.3.3 twice and Lemma 9.3.6. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.controlsAt_trans_of_logLifting
+      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook, TaylorValueTransfer, for an integral normal Noetherian scheme of finite type over an F-finite field, from NormalizedBlowupExists, KatoBoundarySections, LogPBasisAt, KatoLogRefinement, TaylorCoeffBoundaryGenerated and TaylorIdealOnLocus, through two normalized blowups over the model of t, Proposition 9.3.3 twice and Lemma 9.3.6. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.controlsAt_trans_of_logPBasisAt
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.7 of the handbook, transitivity of control, for an integral normal Noetherian scheme of finite type over an F-finite field, from the inputs of taylorValueTransfer. The axioms are propext, Classical.choice and Quot.sound.'
