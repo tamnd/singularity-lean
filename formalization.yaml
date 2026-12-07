@@ -171,6 +171,90 @@ status:
       kind: statement
       status: open
       note: 'Milestone M0, issue #1438. Statement F over every perfect field of characteristic p.'
+    - name: Singularity.HasseSchmidtMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 18.2.1: a Hasse-Schmidt map of K is a ring map from K to power series over K whose constant term is the identity.'
+    - name: Singularity.HasseSchmidtMap.coeff
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The coefficient theta_m of a Hasse-Schmidt map, an additive map from K to K.'
+    - name: Singularity.HasseSchmidtMap.coeff_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The coefficient theta_m(g) is the coefficient of T^m in theta(g).'
+    - name: Singularity.HasseSchmidtMap.coeff_zero_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The coefficient theta_0 of a Hasse-Schmidt map is the identity.'
+    - name: Singularity.HasseSchmidtMap.coeff_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 18.2.1: the Leibniz formula theta_m(gh) = sum over i + j = m of theta_i(g) theta_j(h).'
+    - name: Singularity.HasseSchmidtMap.coeff_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The coefficients of theta(1) = 1.'
+    - name: Singularity.HasseSchmidtMap.injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A Hasse-Schmidt map is injective, since the constant term of theta(g) is g.'
+    - name: Singularity.HasseSchmidtMap.derivation
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The coefficient theta_1 of a Hasse-Schmidt map is an additive derivation of K.'
+    - name: Singularity.HasseSchmidtMap.derivation_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The derivation of a Hasse-Schmidt map is its coefficient theta_1.'
+    - name: Singularity.HasseSchmidtMap.refl
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The identity Hasse-Schmidt map, whose coefficients theta_m with m >= 1 are 0.'
+    - name: Singularity.HasseSchmidtMap.refl_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The coefficients of the identity Hasse-Schmidt map.'
+    - name: Singularity.IsApproximateFlow.toHasseSchmidtMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. An approximate flow is a Hasse-Schmidt map.'
+    - name: Singularity.HasseSchmidtMap.IsIsometricAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The condition of Definition 18.3.2 at Lambda: |theta_m g| Lambda^m <= |g| for all g and m.'
+    - name: Singularity.HasseSchmidtMap.radius
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 18.3.2: the radius of a Hasse-Schmidt map, the supremum of the Lambda > 0 with |theta_m g| Lambda^m <= |g| for all g and m.'
+    - name: Singularity.HasseSchmidtMap.IsIsometricAt.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The set of Definition 18.3.2 is closed downwards.'
+    - name: Singularity.HasseSchmidtMap.le_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Every Lambda of the set of Definition 18.3.2 is at most the radius.'
+    - name: Singularity.HasseSchmidtMap.radius_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The radius is at most R if every Lambda > 0 of the set of Definition 18.3.2 is at most R.'
+    - name: Singularity.HasseSchmidtMap.radius_refl
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The identity Hasse-Schmidt map has radius infinity.'
+    - name: Singularity.IsApproximateFlow.radius_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. One direction of Lemma 18.3.5: an approximate flow of radius Lambda has radius Lambda in the sense of Definition 18.3.2, by (F1) and (F3).'
+    - name: Singularity.IsThick
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 17.1.1: a rank one valuation of K is thick over k, or has bounded derivations, when every derivation of K over k is bounded.'
+    - name: Singularity.IsAbsolutelyThick.isThick
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. An absolutely thick valuation is thick over every k.'
     - name: Singularity.ApproximateAdditiveFlowFFiniteInDim.perfect
       kind: theorem
       status: proved
@@ -1008,7 +1092,7 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. K_l is nonzero if and only if it has a nonzero element.'
     - name: Singularity.LinkFrame.weightLattice
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Lemma 11.1.2(3): the weights l with K_l nonzero form a subgroup M_X of Z^r.'
     - name: Singularity.LinkFrame.mem_span_weights_iff

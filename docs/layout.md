@@ -18,7 +18,7 @@ All the code of the main line stays under the root `Singularity` and in the name
 | `Singularity/Frames` | Chapters 8, 9, 11 and 12 |
 | `Singularity/Reduction` | Chapters 8, 9, 11 and 12 |
 | `Singularity/Monomialization` | Later |
-| `Singularity/Flows` | Later |
+| `Singularity/Flows` | Chapters 17 and 18 |
 | `Singularity/Charts` | Later |
 | `Singularity/MainTheorem` | Later |
 
