@@ -53002,6 +53002,26 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 14.2.1 of the handbook: a terminal pair (l, T) for a function field K in the big field.'
+    - name: Singularity.Monomialization.IsThicknessConstant
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.4.1 of the handbook: a thickness constant for a p-basis of a function field in the big field.'
+    - name: Singularity.Monomialization.IsThickValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.4.1 of the handbook: a thick valuation, a p-basis with a thickness constant.'
+    - name: Singularity.Monomialization.pPowerDistance
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.6 of the handbook: the distance dist(a, l^p) from an element to the p-th powers.'
+    - name: Singularity.Monomialization.PPowerCriterionIn
+      kind: statement
+      status: open
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.6 of the handbook, the p-th power criterion in the thick case, in one big field. The book proves it; the proof is not formalized yet. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.PPowerCriterion
+      kind: statement
+      status: open
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.6 of the handbook, the p-th power criterion in the thick case over k, in every big field of Proposition 14.1.1. The book proves it; the proof is not formalized yet. This is a definition of a proposition.'
     - name: Singularity.Monomialization.HasBoundedDerivations
       kind: definition
       status: proved
