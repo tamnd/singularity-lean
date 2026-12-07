@@ -141,7 +141,7 @@ theorem mem_of_prod_pow_mem {G : Type*} [CommGroup G] {S : Subgroup G} {r : ℕ}
 
 /-- Lemma 20.3.3(a) of Volume 10, first part: the ring `R` of `C` lies in the ring `R'` of `C.refine z' w'`. -/
 theorem Chart.ring_subset_refine (C : Chart k κ) (z' : Fin C.r → HahnSeries ℝ κ)
-    (w' : Fin C.s → HahnSeries ℝ κ) : C.ring ⊆ (C.refine z' w').ring := by
+    (w' : Fin C.s → HahnSeries ℝ κ) : (C.ring : Set (HahnSeries ℝ κ)) ⊆ (C.refine z' w').ring := by
   rintro f ⟨a, ha, s, hs, h1, rfl⟩
   exact ⟨a, Algebra.subset_adjoin (Or.inl ha), s, Algebra.subset_adjoin (Or.inl hs), h1, rfl⟩
 
@@ -192,16 +192,16 @@ theorem IsToricRefinement.image_chartHensel_subset {L : IntermediateField k (Hah
     {C : Chart k κ} {z' : Fin C.r → HahnSeries ℝ κ} {w' : Fin C.s → HahnSeries ℝ κ}
     {M : Matrix (Fin C.r) (Fin C.r) ℕ} (hT : IsToricRefinement L C z' w' M) (hz : ∀ i, C.z i ≠ 0)
     {N : ℕ} {a : Fin N → HahnSeries ℝ κ} {h : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ}
-    (hh : IsIsometric h) (hR : ∀ f ∈ C.ring ∪ Set.range a, h f ∈ chartHensel (C.refine z' w') a)
+    (hh : IsIsometric h) (hR : ∀ f ∈ (C.ring : Set (HahnSeries ℝ κ)) ∪ Set.range a, h f ∈ chartHensel (C.refine z' w') a)
     (hq : ∀ i, h (C.z i) / C.z i ∈ chartHensel (C.refine z' w') a) :
     h '' chartHensel (C.refine z' w') a ⊆ chartHensel (C.refine z' w') a ∧
       ∀ j, h (z' j) / z' j ∈ chartHensel (C.refine z' w') a := by
-  obtain ⟨H, hH⟩ : ∃ H, H = hensClosure (Subring.closure ((C.refine z' w').ring ∪ Set.range a)) :=
+  obtain ⟨H, hH⟩ : ∃ H, H = hensClosure (Subring.closure (((C.refine z' w').ring : Set (HahnSeries ℝ κ)) ∪ Set.range a)) :=
     ⟨_, rfl⟩
   have hcs : chartHensel (C.refine z' w') a = H := by rw [hH]; rfl
   rw [hcs] at hR hq ⊢
   have hHc : IsHenselClosed H := by rw [hH]; exact isHenselClosed_hensClosure _
-  have hD : ∀ f ∈ (C.refine z' w').ring ∪ Set.range a, f ∈ H := fun f hf => by
+  have hD : ∀ f ∈ ((C.refine z' w').ring : Set (HahnSeries ℝ κ)) ∪ Set.range a, f ∈ H := fun f hf => by
     rw [hH]; exact le_hensClosure _ (Subring.subset_closure hf)
   have hzR : ∀ j, z' j ∈ (C.refine z' w').ring := fun j =>
     ⟨z' j, Algebra.subset_adjoin (Or.inr ⟨j, rfl⟩), 1, Subalgebra.one_mem _, by simp, by simp⟩
@@ -244,7 +244,7 @@ theorem IsToricRefinement.image_chartHensel_subset {L : IntermediateField k (Hah
         by simp⟩)
     | add x y _ _ hx hy => rw [map_add]; exact H.add_mem hx hy
     | mul x y _ _ hx hy => rw [map_mul]; exact H.mul_mem hx hy
-  have hcl : Subring.closure ((C.refine z' w').ring ∪ Set.range a) ≤
+  have hcl : Subring.closure (((C.refine z' w').ring : Set (HahnSeries ℝ κ)) ∪ Set.range a) ≤
       H.map (h.symm : HahnSeries ℝ κ →+* HahnSeries ℝ κ) := by
     refine Subring.closure_le.2 fun f hf => ?_
     rw [SetLike.mem_coe, Subring.mem_map_equiv, RingEquiv.symm_symm]
@@ -264,8 +264,8 @@ theorem IsToricRefinement.isStableAt {L : IntermediateField k (HahnSeries ℝ κ
     {M : Matrix (Fin C.r) (Fin C.r) ℕ} (hT : IsToricRefinement L C z' w' M) (hz : ∀ i, C.z i ≠ 0)
     {N : ℕ} {a : Fin N → HahnSeries ℝ κ} {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ}
     (hg : IsIsometric g)
-    (hR : ∀ f ∈ C.ring ∪ Set.range a, g f ∈ chartHensel (C.refine z' w') a)
-    (hR' : ∀ f ∈ C.ring ∪ Set.range a, g.symm f ∈ chartHensel (C.refine z' w') a)
+    (hR : ∀ f ∈ (C.ring : Set (HahnSeries ℝ κ)) ∪ Set.range a, g f ∈ chartHensel (C.refine z' w') a)
+    (hR' : ∀ f ∈ (C.ring : Set (HahnSeries ℝ κ)) ∪ Set.range a, g.symm f ∈ chartHensel (C.refine z' w') a)
     (hq : ∀ i, g (C.z i) / C.z i ∈ chartHensel (C.refine z' w') a)
     (hq' : ∀ i, g.symm (C.z i) / C.z i ∈ chartHensel (C.refine z' w') a) :
     IsStableAt (C.refine z' w') a g := by
@@ -282,7 +282,7 @@ theorem IsStableAt.toricRefinement {L : IntermediateField k (HahnSeries ℝ κ)}
   have hsub : chartHensel C a ⊆ chartHensel (C.refine z' w') a :=
     hensClosure_mono (Subring.closure_mono
       (Set.union_subset_union_left _ (C.ring_subset_refine z' w')))
-  have hRH : ∀ f ∈ C.ring ∪ Set.range a, f ∈ chartHensel C a := fun f hf =>
+  have hRH : ∀ f ∈ (C.ring : Set (HahnSeries ℝ κ)) ∪ Set.range a, f ∈ chartHensel C a := fun f hf =>
     le_hensClosure _ (Subring.subset_closure hf)
   have hs := h.symm hg
   refine hT.isStableAt hz hg (fun f hf => hsub ?_) (fun f hf => hsub ?_) (fun i => hsub (h.2 i))

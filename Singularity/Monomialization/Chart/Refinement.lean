@@ -44,22 +44,7 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
 section LocalRing
 
-variable {A B : Subalgebra k (HahnSeries ℝ κ)}
-
-/-- The local ring `R_B` is closed under sums (Definition 13.1.3). -/
-theorem add_mem_localRing {f g : HahnSeries ℝ κ} (hf : f ∈ localRing A) (hg : g ∈ localRing A) :
-    f + g ∈ localRing A := by
-  obtain ⟨a, ha, s, hs, hs1, rfl⟩ := hf
-  obtain ⟨b, hb, t, ht, ht1, rfl⟩ := hg
-  have hs0 : s ≠ 0 := fun h => by simp [h] at hs1
-  have ht0 : t ≠ 0 := fun h => by simp [h] at ht1
-  exact ⟨a * t + s * b, A.add_mem (A.mul_mem ha ht) (A.mul_mem hs hb), s * t, A.mul_mem hs ht,
-    by rw [map_mul, hs1, ht1, one_mul], div_add_div a b hs0 ht0⟩
-
-/-- A larger model has a larger local ring (Definition 13.1.3). -/
-theorem localRing_mono (h : A ≤ B) : localRing A ⊆ localRing B := by
-  rintro f ⟨a, ha, s, hs, hs1, rfl⟩
-  exact ⟨a, h ha, s, h hs, hs1, rfl⟩
+variable {A : Subalgebra k (HahnSeries ℝ κ)}
 
 end LocalRing
 
@@ -144,16 +129,16 @@ theorem IsInCoordIdeal.add {f g : HahnSeries ℝ κ} (hf : IsInCoordIdeal C f)
     (hg : IsInCoordIdeal C g) : IsInCoordIdeal C (f + g) := by
   obtain ⟨g₁, h₁, hg₁, hh₁, rfl⟩ := hf
   obtain ⟨g₂, h₂, hg₂, hh₂, rfl⟩ := hg
-  refine ⟨g₁ + g₂, h₁ + h₂, fun i => add_mem_localRing (hg₁ i) (hg₂ i),
-    fun j => add_mem_localRing (hh₁ j) (hh₂ j), ?_⟩
+  refine ⟨g₁ + g₂, h₁ + h₂, fun i => add_mem (hg₁ i) (hg₂ i),
+    fun j => add_mem (hh₁ j) (hh₂ j), ?_⟩
   simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib]
   ring
 
 theorem IsInCoordIdeal.mul_left {f e : HahnSeries ℝ κ} (he : e ∈ C.ring)
     (hf : IsInCoordIdeal C f) : IsInCoordIdeal C (e * f) := by
   obtain ⟨g, h, hg, hh, rfl⟩ := hf
-  refine ⟨fun i => e * g i, fun j => e * h j, fun i => mul_mem_localRing he (hg i),
-    fun j => mul_mem_localRing he (hh j), ?_⟩
+  refine ⟨fun i => e * g i, fun j => e * h j, fun i => mul_mem he (hg i),
+    fun j => mul_mem he (hh j), ?_⟩
   simp only [mul_add, Finset.mul_sum, mul_assoc]
 
 theorem isInCoordIdeal_sum {ι : Type*} (s : Finset ι) {f : ι → HahnSeries ℝ κ}
@@ -172,7 +157,7 @@ theorem isInCoordIdeal_z (i : Fin C.r) : IsInCoordIdeal C (C.z i) := by
     fun _ => mem_localRing_of_mem C.model.zero_mem, by simp⟩
   dsimp only
   split_ifs
-  · exact one_mem_localRing
+  · exact one_mem _
   · exact mem_localRing_of_mem C.model.zero_mem
 
 theorem isInCoordIdeal_y (j : Fin C.c) : IsInCoordIdeal C (C.y j) := by
@@ -181,7 +166,7 @@ theorem isInCoordIdeal_y (j : Fin C.c) : IsInCoordIdeal C (C.y j) := by
     fun j' => ?_, by simp⟩
   dsimp only
   split_ifs
-  · exact one_mem_localRing
+  · exact one_mem _
   · exact mem_localRing_of_mem C.model.zero_mem
 
 /-- The ideal `(z, y)` lies in the maximal ideal `{|f| < 1}`, when `|b| ≤ 1` on the model and `|z_i|, |y_j| < 1` (the easy half of (C1)). -/
@@ -199,7 +184,7 @@ theorem IsInCoordIdeal.absVal_lt_one (hA : ∀ a ∈ C.model, absVal a ≤ 1)
       (absVal_le_one_of_mem_localRing hA (hh j))) (hy j)
 
 /-- The ideal `(z, y)` of `C` lies in that of `C'` when `R_C ⊆ R_{C'}` and the coordinates of `C` lie in the ideal of `C'`. -/
-theorem IsInCoordIdeal.of_subset {C' : Chart k κ} (hR : C.ring ⊆ C'.ring)
+theorem IsInCoordIdeal.of_subset {C' : Chart k κ} (hR : C.ring ≤ C'.ring)
     (hz : ∀ i, IsInCoordIdeal C' (C.z i)) (hy : ∀ j, IsInCoordIdeal C' (C.y j))
     {f : HahnSeries ℝ κ} (hf : IsInCoordIdeal C f) : IsInCoordIdeal C' f := by
   obtain ⟨g, h, hg, hh, rfl⟩ := hf
@@ -303,7 +288,7 @@ theorem isMonomialChart_refine {L : IntermediateField k (HahnSeries ℝ κ)} (hC
   have hmodel : IsAffineModelIn L (C.refine z' w').model :=
     isAffineModelIn_refine hC.model hz'L fun j => (hz'1 j).le
   have habs : ∀ a ∈ (C.refine z' w').model, absVal a ≤ 1 := hmodel.2.2.2
-  have hR : C.ring ⊆ (C.refine z' w').ring := C.ring_subset_refine z' w'
+  have hR : C.ring ≤ (C.refine z' w').ring := C.ring_subset_refine z' w'
   exact
   { model := hmodel
     z_mem := fun j => mem_localRing_of_mem (z_mem_refine_model (C := C) (w' := w') j)
@@ -441,14 +426,14 @@ theorem isInCoordIdeal_toricChart_z (hz : ∀ i, C.z i ≠ 0)
     rw [mul_assoc, Finset.prod_erase_mul _ _ (Finset.mem_univ i), div_mul_cancel₀ _ hP]
   rw [he]
   exact (isInCoordIdeal_z (C := toricChart C b) i).mul_left
-    (mul_mem_localRing hq (prod_mem_localRing _ fun j _ => hz'mem j))
+    (mul_mem hq (prod_mem fun j _ => hz'mem j))
 
 /-- Proposition 13.2.2(b), the chart: let `C` be a monomial chart of `L` and `b` a basis of `ℤ^r` with `|x^{b_j}| < 1`, such that `x_i = x'^{α_i}` with all `α_{ij} ≥ 1`, where `x'_j = x^{b_j}`. Then `C' = (R_{C'}; x'; y; W)`, with `R_{C'}` the local ring of `R_C[x']` at its centre, is a monomial chart of `L`. -/
 theorem isMonomialChart_toricChart (hC : IsMonomialChart L C)
     (b : Module.Basis (Fin C.r) ℤ (Fin C.r → ℤ)) (hb : ∀ j, absVal (zMonomial C (b j)) < 1)
     (hα : ∀ i j, 1 ≤ b.repr (Pi.single i 1) j) : IsMonomialChart L (toricChart C b) := by
   have hz := hC.z_ne_zero
-  have hR : C.ring ⊆ (toricChart C b).ring := C.ring_subset_refine _ _
+  have hR : C.ring ≤ (toricChart C b).ring := C.ring_subset_refine _ _
   refine isMonomialChart_refine (z' := fun j => zMonomial C (b j)) (w' := C.w) hC
     (fun j => prod_mem fun i _ => zpow_mem (hC.model.localRing_subset (hC.z_mem i)) _) hb
     (fun j => zMonomial_ne_zero hz (b j)) (isInCoordIdeal_toricChart_z hz b hα) ?_
@@ -467,9 +452,9 @@ theorem isMonomialChart_toricChart (hC : IsMonomialChart L C)
 theorem prod_zpow_mem_localRing {A : Subalgebra k (HahnSeries ℝ κ)} {ι : Type*} [Fintype ι]
     {z : ι → HahnSeries ℝ κ} (hz : ∀ j, z j ∈ localRing A) {α : ι → ℤ} (hα : ∀ j, 0 ≤ α j) :
     ∏ j, z j ^ α j ∈ localRing A :=
-  prod_mem_localRing _ fun j _ => by
+  prod_mem fun j _ => by
     rw [← Int.toNat_of_nonneg (hα j), zpow_natCast]
-    exact pow_mem_localRing (hz j) _
+    exact pow_mem (hz j) _
 
 /-- `|x^a| < 1` exactly when `ω(a) = ord(x^a) > 0`. -/
 theorem absVal_zMonomial_lt_one_iff (hz : ∀ i, C.z i ≠ 0) (a : Fin C.r → ℤ) :
@@ -490,20 +475,20 @@ theorem exists_mul_pow_mem_of_refine {z' : Fin C.r → HahnSeries ℝ κ} {w' : 
     (ht : t ∈ (C.refine z' w').model) :
     ∃ M : ℕ, ∀ N, M ≤ N → t * (∏ i, C.z i) ^ N ∈ C.ring := by
   have hP : ∀ N, (∏ i, C.z i) ^ N ∈ C.ring := fun N =>
-    pow_mem_localRing (prod_mem_localRing _ fun i _ => hzmem i) N
+    pow_mem (prod_mem fun i _ => hzmem i) N
   induction ht using Algebra.adjoin_induction with
   | mem x hx =>
     rcases hx with hx | ⟨j, rfl⟩
-    · exact ⟨0, fun N _ => mul_mem_localRing (mem_localRing_of_mem hx) (hP N)⟩
+    · exact ⟨0, fun N _ => mul_mem (mem_localRing_of_mem hx) (hP N)⟩
     · exact hz' j
   | algebraMap c =>
-    exact ⟨0, fun N _ => mul_mem_localRing (mem_localRing_of_mem (C.model.algebraMap_mem c)) (hP N)⟩
+    exact ⟨0, fun N _ => mul_mem (mem_localRing_of_mem (C.model.algebraMap_mem c)) (hP N)⟩
   | add x y _ _ hx hy =>
     obtain ⟨M, hM⟩ := hx
     obtain ⟨M', hM'⟩ := hy
     refine ⟨max M M', fun N hN => ?_⟩
     rw [add_mul]
-    exact add_mem_localRing (hM N (le_of_max_le_left hN)) (hM' N (le_of_max_le_right hN))
+    exact add_mem (hM N (le_of_max_le_left hN)) (hM' N (le_of_max_le_right hN))
   | mul x y _ _ hx hy =>
     obtain ⟨M, hM⟩ := hx
     obtain ⟨M', hM'⟩ := hy
@@ -511,7 +496,7 @@ theorem exists_mul_pow_mem_of_refine {z' : Fin C.r → HahnSeries ℝ κ} {w' : 
     obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hN
     rw [show x * y * (∏ i, C.z i) ^ (M + M' + d) =
       (x * (∏ i, C.z i) ^ (M + d)) * (y * (∏ i, C.z i) ^ M') by ring]
-    exact mul_mem_localRing (hM _ (by omega)) (hM' _ le_rfl)
+    exact mul_mem (hM _ (by omega)) (hM' _ le_rfl)
 
 /-- Every Laurent monomial `x^a` has `x^a (x_1 ⋯ x_r)^N ∈ R_C` for all large `N`. -/
 theorem exists_zMonomial_mul_pow_mem (hz : ∀ i, C.z i ≠ 0) (hzmem : ∀ i, C.z i ∈ C.ring)
@@ -588,7 +573,7 @@ theorem isAdapted_toricChart (hC : IsMonomialChart L C)
   · rw [habs] at h1
     rcases lt_or_eq_of_le h1 with h1 | h1
     · rw [hx]
-      exact mul_mem_localRing he'.1 (prod_zpow_mem_localRing hz'mem fun j => by
+      exact mul_mem he'.1 (prod_zpow_mem_localRing hz'mem fun j => by
         linarith [ha ((absVal_zMonomial_lt_one_iff hz a).1 h1) j])
     · have h0 : a = 0 := zOrder_injective hC.order_linearIndependent
         (((absVal_zMonomial_eq_one_iff hz a).1 h1).trans (map_zero _).symm)
@@ -603,7 +588,7 @@ theorem isAdapted_toricChart (hC : IsMonomialChart L C)
       refine Finset.prod_congr rfl fun j _ => ?_
       rw [zpow_sub_one₀ (hz' j), div_eq_mul_inv]
     rw [hx, mul_div_assoc, h]
-    exact mul_mem_localRing he'.1 (prod_zpow_mem_localRing hz'mem fun j => by
+    exact mul_mem he'.1 (prod_zpow_mem_localRing hz'mem fun j => by
       linarith [hpos j])
 
 /-- Proposition 13.2.2(b), toric refinement: let `C = (R_C; x; y; W)` be a monomial chart of `L` and `Ψ` a finite set of monomials of `C`. There are a basis `b_1, …, b_r` of `ℤ^r` and the monomial chart `C' = (R_{C'}; x'; y; W)` of `L` with `x'_j = x^{b_j}`, the same corank and residue coordinates, and `R_{C'}` the local ring of `R_C[x']` at its centre (`toricChart C b`), such that:
@@ -616,7 +601,7 @@ The basis comes from Proposition 13.2.2(a) (`exists_basis_one_le_repr`) for `ω(
 theorem exists_toricRefinement (hC : IsMonomialChart L C) (Ψ : Finset (HahnSeries ℝ κ))
     (hΨ : ∀ ψ ∈ Ψ, IsMonomial C ψ) :
     ∃ b : Module.Basis (Fin C.r) ℤ (Fin C.r → ℤ), IsMonomialChart L (toricChart C b) ∧
-      C.ring ⊆ (toricChart C b).ring ∧
+      C.ring ≤ (toricChart C b).ring ∧
       (∀ i, C.z i = ∏ j, zMonomial C (b j) ^ b.repr (Pi.single i 1) j) ∧
       (∀ i j, 1 ≤ b.repr (Pi.single i 1) j) ∧ (toricChart C b).Dominates C ∧
       (∀ A : Subring (HahnSeries ℝ κ), HasMonomialDenominators C A →
@@ -648,7 +633,7 @@ theorem exists_toricRefinement (hC : IsMonomialChart L C) (Ψ : Finset (HahnSeri
         rw [zMonomial_single]
         exact hC.absVal_z_lt_one i))
   have hC' := isMonomialChart_toricChart hC b hb hα
-  have hR : C.ring ⊆ (toricChart C b).ring := C.ring_subset_refine _ _
+  have hR : C.ring ≤ (toricChart C b).ring := C.ring_subset_refine _ _
   have hx : ∀ i, C.z i = ∏ j, zMonomial C (b j) ^ b.repr (Pi.single i 1) j := fun i => by
     rw [← zMonomial_basis hz b, zMonomial_single]
   have hD := hasMonomialDenominators_toricChart hC b hb hα

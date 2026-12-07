@@ -145,9 +145,26 @@ def IsAffineModelIn (L : IntermediateField k (HahnSeries ℝ κ))
   A.FG ∧ (A : Set (HahnSeries ℝ κ)) ⊆ L ∧
     (∀ f ∈ L, ∃ a ∈ A, ∃ b ∈ A, b ≠ 0 ∧ f = a / b) ∧ ∀ a ∈ A, absVal a ≤ 1
 
-/-- The local ring `R_A` of an affine model `A` at its centre `{a ∈ A : |a| < 1}`: the quotients `a / s` with `a, s ∈ A` and `|s| = 1`. -/
-def localRing (A : Subalgebra k (HahnSeries ℝ κ)) : Set (HahnSeries ℝ κ) :=
-  {f | ∃ a ∈ A, ∃ s ∈ A, absVal s = 1 ∧ f = a / s}
+/-- The local ring `R_A` of an affine model `A` at its centre `{a ∈ A : |a| < 1}`: the quotients `a / s` with `a, s ∈ A` and `|s| = 1`, a `k`-subalgebra of `Ω`. -/
+def localRing (A : Subalgebra k (HahnSeries ℝ κ)) : Subalgebra k (HahnSeries ℝ κ) where
+  carrier := {f | ∃ a ∈ A, ∃ s ∈ A, absVal s = 1 ∧ f = a / s}
+  mul_mem' := by
+    rintro _ _ ⟨a, ha, s, hs, hs1, rfl⟩ ⟨b, hb, t, ht, ht1, rfl⟩
+    exact ⟨a * b, A.mul_mem ha hb, s * t, A.mul_mem hs ht, by rw [map_mul, hs1, ht1, one_mul],
+      div_mul_div_comm a s b t⟩
+  add_mem' := by
+    rintro _ _ ⟨a, ha, s, hs, hs1, rfl⟩ ⟨b, hb, t, ht, ht1, rfl⟩
+    have hs0 : s ≠ 0 := fun h => by simp [h] at hs1
+    have ht0 : t ≠ 0 := fun h => by simp [h] at ht1
+    exact ⟨a * t + s * b, A.add_mem (A.mul_mem ha ht) (A.mul_mem hs hb), s * t, A.mul_mem hs ht,
+      by rw [map_mul, hs1, ht1, one_mul], div_add_div a b hs0 ht0⟩
+  algebraMap_mem' c :=
+    ⟨algebraMap k _ c, A.algebraMap_mem c, 1, A.one_mem, map_one _, (div_one _).symm⟩
+
+/-- `f` lies in `R_A` when `f = a / s` with `a, s ∈ A` and `|s| = 1` (Definition 13.1.3). -/
+theorem mem_localRing {A : Subalgebra k (HahnSeries ℝ κ)} {f : HahnSeries ℝ κ} :
+    f ∈ localRing A ↔ ∃ a ∈ A, ∃ s ∈ A, absVal s = 1 ∧ f = a / s :=
+  Iff.rfl
 
 variable (k κ) in
 /-- The data of a chart `C = (R; z_1, …, z_r; y_1, …, y_c; w_1, …, w_s)` in `Ω`: an affine model `model` with ring `R = R_A`, the monomial coordinates `z`, the non-monomial coordinates `y` and the residue coordinates `w`. -/
@@ -182,7 +199,7 @@ def normalizer (C : Chart k κ) : C.Idx → HahnSeries ℝ κ :=
   Sum.elim C.z fun _ => 1
 
 /-- The ring `R = R_A` of a chart. -/
-def ring (C : Chart k κ) : Set (HahnSeries ℝ κ) :=
+def ring (C : Chart k κ) : Subalgebra k (HahnSeries ℝ κ) :=
   localRing C.model
 
 end Chart
@@ -213,7 +230,7 @@ structure IsMonomialChart (L : IntermediateField k (HahnSeries ℝ κ)) (C : Cha
   s_eq : (C.s : Cardinal) = residueTrdeg L
 
 /-- The element `e` is a unit of the ring `R`. -/
-def IsUnitIn (R : Set (HahnSeries ℝ κ)) (e : HahnSeries ℝ κ) : Prop :=
+def IsUnitIn (R : Subalgebra k (HahnSeries ℝ κ)) (e : HahnSeries ℝ κ) : Prop :=
   e ∈ R ∧ e ≠ 0 ∧ e⁻¹ ∈ R
 
 /-- `f` is a monomial of the chart `C` (Definition 20.1.4): `f = e z^m` with `e` a unit of `R` and `m ∈ ℤ^r`. -/
@@ -294,7 +311,7 @@ def hensClosure (D : Subring (HahnSeries ℝ κ)) : Subring (HahnSeries ℝ κ) 
 
 /-- The ring `H(C, a) = Hens(R[a])` of the chart `C` and the tuple `a` (Definition 20.2.5). -/
 def chartHensel (C : Chart k κ) {N : ℕ} (a : Fin N → HahnSeries ℝ κ) : Set (HahnSeries ℝ κ) :=
-  hensClosure (Subring.closure (C.ring ∪ Set.range a))
+  hensClosure (Subring.closure ((C.ring : Set (HahnSeries ℝ κ)) ∪ Set.range a))
 
 /-- `g` is a generic flow over `(L, a)` (Definition 20.2.7, read with Definition 20.3.6), for the class `G` of allowed automorphisms of `Ω`: `g` lies in `G`, fixes each `a_i`, and maps the henselization of `L(a)` onto itself. -/
 def IsGenericFlow (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop)

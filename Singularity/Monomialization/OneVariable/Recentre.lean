@@ -123,11 +123,11 @@ theorem resolvingChart_recentre (hU : Transcendental l U) (ψ : l[X]) (a : l) {�
     | mem x hx =>
       rcases hx with rfl | hx
       · rw [← sub_add_cancel x a]
-        exact add_mem_localRing (hden₀.1 (Algebra.subset_adjoin (Set.mem_insert _ _))) haR
+        exact add_mem (hden₀.1 (Algebra.subset_adjoin (Set.mem_insert _ _))) haR
       · exact hAR x hx
     | algebraMap r => exact hAR _ (A.algebraMap_mem r)
-    | add x y _ _ hx hy => exact add_mem_localRing hx hy
-    | mul x y _ _ hx hy => exact mul_mem_localRing hx hy
+    | add x y _ _ hx hy => exact add_mem hx hy
+    | mul x y _ _ hx hy => exact mul_mem hx hy
   have hdenB : HasMonomialDenominators C₀ (B.toSubring : Set (HahnSeries ℝ κ)) := by
     refine hasMonomialDenominators_trans hz₀ hBR hden₀ fun d hd => ?_
     obtain ⟨N, hN⟩ := mul_pow_mem_adjoin_insert ha₁ ha₂ haa hd
@@ -158,6 +158,6 @@ theorem resolvingChart_recentre (hU : Transcendental l U) (ψ : l[X]) (a : l) {�
     field_simp
     ring
   rw [hUa']
-  exact add_mem_localRing one_mem_localRing (mul_mem_localRing hβaR (hR hβmem))
+  exact add_mem (one_mem _) (mul_mem hβaR (hR hβmem))
 
 end Singularity.Monomialization

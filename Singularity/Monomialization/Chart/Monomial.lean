@@ -9,7 +9,7 @@ import Singularity.Statements.StableChart
 
 Definitions 13.1.3 and 13.1.5 and Lemma 13.1.8(b) of Volume 10 of the handbook, for the charts `Singularity.Charts.Chart` of `Singularity/Statements/StableChart.lean`.
 
-The local ring of an affine model `B` at its centre is `R_B = {g / h : g, h ∈ B, |h| = 1}` (`Singularity.Charts.localRing`). It is closed under products, it contains `B`, and if `|b| ≤ 1` on `B` then `|f| ≤ 1` on `R_B`. Lemma 13.1.8(b) says that the units of `R_B` are its elements of absolute value `1`. The monomials `e x^a` of a chart, with `e` a unit and `a ∈ ℤ^r`, are closed under products, inverses and integral powers once the monomial coordinates are non-zero.
+The local ring of an affine model `B` at its centre is `R_B = {g / h : g, h ∈ B, |h| = 1}` (`Singularity.Charts.localRing`), a `k`-subalgebra of `Ω` containing `B`, and if `|b| ≤ 1` on `B` then `|f| ≤ 1` on `R_B`. Lemma 13.1.8(b) says that the units of `R_B` are its elements of absolute value `1`. The monomials `e x^a` of a chart, with `e` a unit and `a ∈ ℤ^r`, are closed under products, inverses and integral powers once the monomial coordinates are non-zero.
 
 ## Main results
 
@@ -40,23 +40,6 @@ variable {A : Subalgebra k (HahnSeries ℝ κ)}
 /-- The model `B` lies in its local ring `R_B` (Definition 13.1.3). -/
 theorem mem_localRing_of_mem {a : HahnSeries ℝ κ} (ha : a ∈ A) : a ∈ localRing A :=
   ⟨a, ha, 1, A.one_mem, map_one _, (div_one a).symm⟩
-
-theorem one_mem_localRing : (1 : HahnSeries ℝ κ) ∈ localRing A :=
-  mem_localRing_of_mem A.one_mem
-
-/-- The local ring `R_B` is closed under products (Definition 13.1.3). -/
-theorem mul_mem_localRing {f g : HahnSeries ℝ κ} (hf : f ∈ localRing A) (hg : g ∈ localRing A) :
-    f * g ∈ localRing A := by
-  obtain ⟨a, ha, s, hs, hs1, rfl⟩ := hf
-  obtain ⟨b, hb, t, ht, ht1, rfl⟩ := hg
-  exact ⟨a * b, A.mul_mem ha hb, s * t, A.mul_mem hs ht, by rw [map_mul, hs1, ht1, one_mul],
-    div_mul_div_comm a s b t⟩
-
-theorem pow_mem_localRing {f : HahnSeries ℝ κ} (hf : f ∈ localRing A) (n : ℕ) :
-    f ^ n ∈ localRing A := by
-  induction n with
-  | zero => simpa using one_mem_localRing
-  | succ n ih => rw [pow_succ]; exact mul_mem_localRing ih hf
 
 /-- If `|b| ≤ 1` on `B`, then `|f| ≤ 1` on `R_B`: the local ring is dominated by the valuation ring (Definition 13.1.3). -/
 theorem absVal_le_one_of_mem_localRing (hA : ∀ a ∈ A, absVal a ≤ 1) {f : HahnSeries ℝ κ}
@@ -96,8 +79,8 @@ theorem not_isUnitIn_localRing_iff (hA : ∀ a ∈ A, absVal a ≤ 1) {f : HahnS
 /-- Units of `R_B` are closed under products. -/
 theorem isUnitIn_mul {e e' : HahnSeries ℝ κ} (he : IsUnitIn (localRing A) e)
     (he' : IsUnitIn (localRing A) e') : IsUnitIn (localRing A) (e * e') :=
-  ⟨mul_mem_localRing he.1 he'.1, mul_ne_zero he.2.1 he'.2.1, by
-    rw [mul_inv]; exact mul_mem_localRing he.2.2 he'.2.2⟩
+  ⟨mul_mem he.1 he'.1, mul_ne_zero he.2.1 he'.2.1, by
+    rw [mul_inv]; exact mul_mem he.2.2 he'.2.2⟩
 
 /-- Units of `R_B` are closed under inverses. -/
 theorem isUnitIn_inv {e : HahnSeries ℝ κ} (he : IsUnitIn (localRing A) e) :
@@ -105,7 +88,7 @@ theorem isUnitIn_inv {e : HahnSeries ℝ κ} (he : IsUnitIn (localRing A) e) :
   ⟨he.2.2, inv_ne_zero he.2.1, by rw [inv_inv]; exact he.1⟩
 
 theorem isUnitIn_one : IsUnitIn (localRing A) (1 : HahnSeries ℝ κ) :=
-  ⟨one_mem_localRing, one_ne_zero, by rw [inv_one]; exact one_mem_localRing⟩
+  ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 
 end LocalRing
 
