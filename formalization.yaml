@@ -54910,6 +54910,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Step 4 of the proof of Corollary 22.2.5 of Volume 10: for a domain A with fraction field K, a universally closed p : Y -> Spec A that is an isomorphism over a nonempty open set, and a valuation ring V of K of any rank containing A, the morphism Spec V -> Spec A lifts to Y. The image of the closed point is the center of V on Y.'
+    - name: Singularity.eq_genericPoint_of_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Step 4 of the proof of Corollary 22.2.5 of Volume 10: if sigma : W -> Spec A, W integral, is an isomorphism over a nonempty open set and l : Spec V -> W lifts Spec V -> Spec A, then l maps the generic point of Spec V to the generic point of W.'
+    - name: Singularity.exists_stalk_equiv_centerLocalRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Step 4 of the proof of Corollary 22.2.5 of Volume 10, the identification O_{W,w} = B_{m_V cap B}: for an affine model A of K/k, a valuation ring V of K of any rank containing A, a morphism sigma : W -> Spec A of finite type from an integral scheme that is an isomorphism over a nonempty open set, and a lift l : Spec V -> W, there is an affine model B with A in B in V such that the stalk of W at the image of the closed point is isomorphic to the local ring of B at the center of V, compatibly with A. The book takes B to be the coordinate ring of an affine neighbourhood of w; here B is its image in V, which is the same ring because the map is injective.'
     - name: Singularity.isAffineModel_integralClosureModel
       kind: theorem
       status: proved
