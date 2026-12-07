@@ -1043,6 +1043,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): a toric refinement of a toric refinement of a chart is a toric refinement of the chart, with the product of the exponent matrices.'
+    - name: Singularity.Charts.fg_fieldRange
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.3: the image of a subfield finitely generated over k under a k-embedding is finitely generated over k.'
+    - name: Singularity.Charts.trdeg_fieldRange
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.3: a k-embedding keeps the transcendence degree over k.'
+    - name: Singularity.Charts.HasLMAtAllEmbeddings.image
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.3: the image of a field with LM at all embeddings under a k-embedding has LM at all embeddings.'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open
