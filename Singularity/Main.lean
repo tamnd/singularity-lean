@@ -100,6 +100,7 @@ import Singularity.Charts.HahnField
 import Singularity.Charts.RadiusPos
 import Singularity.Charts.MonomialChart
 import Singularity.Charts.Translation
+import Singularity.Charts.HensClosure
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.FU
@@ -125,7 +126,7 @@ A file of the main line goes in one folder for each part of the book (see `docs/
 * Valuations, extensions, the henselization and immediate extensions of Chapter 4, as definitions (`Singularity/Monomialization/Valuation`).
 * The big field `Ω` of Proposition 14.1.1 and function fields in it, Definition 13.1.1 (`Singularity/Monomialization/Basic`), the condition `LM_d(Ω)` of Definition 13.1.7 and the units of a chart, Lemma 13.1.8(b), and the bookkeeping for toric charts, Lemma 13.2.1, and the lattice part of toric refinement, Proposition 13.2.2(a) (`Singularity/Monomialization/Chart`), terminal pairs, one variable states and the one variable property, Definitions 14.2.1 to 14.3.2 (`Singularity/Monomialization/Induction`), the disc, the potential, resolving charts, power approximants and Krasner pairs of Chapter 15, and Artin-Schreier defect and the `q`-adic expansion and MacLane degree, Definitions 16.1.1 and 16.3.1 (`Singularity/Monomialization/OneVariable`), thick valuations, Definition 16.4.1, the statement of the `p`-th power criterion, Theorem 16.4.6, and bounded derivations, Definition 17.1.1 (`Singularity/Monomialization/Thick`), and the open Statements O, X and T, Statements 16.5.6, 16.6.4 and 17.2.9 (`Singularity/Monomialization/Statements`).
 * The reduction to local statements of Chapter 8: strong resolutions of a pair, monomial principalization and boundary pairs (`Singularity/Reduction`).
-* The Hahn field of Chapter 5, the vocabulary of stable charts of Chapters 20 and 21 beyond Statement C, the radius of a coordinate translation of Lemma 20.1.9, and Corollary 21.1.5, positive radii from Statement C (`Singularity/Charts`).
+* The Hahn field of Chapter 5, the vocabulary of stable charts of Chapters 20 and 21 beyond Statement C, the radius of a coordinate translation of Lemma 20.1.9, the Hensel closure of Lemma 20.2.6(a) to (c), and Corollary 21.1.5, positive radii from Statement C (`Singularity/Charts`).
 * The main theorem of Chapter 22 and the questions of Section 25.2 (`Singularity/MainTheorem`).
 * The arcs of `z ^ p = f` over a perfect field, `arc_lift_iff` (`Singularity/General/G11Arcs/PthPower.lean`). This file imports only Mathlib, and the main line imports it so that the record of each build has this theorem.
 -/

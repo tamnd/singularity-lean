@@ -783,6 +783,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.9(b): a coordinate translation is norm-nonincreasing at rho once the bound holds on a ring D whose fraction field is L.'
+    - name: Singularity.Charts.IsIsometric.symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, The inverse of an isometric automorphism of the Hahn field is isometric.'
+    - name: Singularity.Charts.isHenselClosed_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.2.5: the Hahn field itself is Hensel closed, so the family defining the Hensel closure is not empty.'
+    - name: Singularity.Charts.isHenselClosed_sInf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(c): an intersection of Hensel closed subrings is Hensel closed.'
+    - name: Singularity.Charts.IsHenselClosed.map
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(b): the image of a Hensel closed subring under an isometric automorphism is Hensel closed.'
+    - name: Singularity.Charts.isHenselClosed_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.2.5: the valuation ring of the Hahn field is Hensel closed.'
+    - name: Singularity.Charts.le_hensClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(c): a subring lies in its Hensel closure.'
+    - name: Singularity.Charts.isHenselClosed_hensClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(c): the Hensel closure is Hensel closed.'
+    - name: Singularity.Charts.hensClosure_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(c): the Hensel closure of D lies in every Hensel closed subring containing D.'
+    - name: Singularity.Charts.hensClosure_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(c): for H Hensel closed, Hens(D) lies in H exactly when D does.'
+    - name: Singularity.Charts.hensClosure_le_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.2.5: a subring of the valuation ring has its Hensel closure in the valuation ring.'
+    - name: Singularity.Charts.hensClosure_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(a): the Hensel closure is monotone.'
+    - name: Singularity.Charts.IsHenselClosed.hensClosure_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(c): a Hensel closed subring is its own Hensel closure.'
+    - name: Singularity.Charts.hensClosure_hensClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(c): Hens(Hens(D)) = Hens(D).'
+    - name: Singularity.Charts.map_hensClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(b): an isometric automorphism g of the Hahn field has g(Hens(D)) = Hens(g(D)).'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open
