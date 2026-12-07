@@ -575,6 +575,22 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435. Definition 20.3.2: a toric refinement with exponent matrix M, z_i the product of the z''_j ^ M_ij with det M = ±1, |z''_j| < 1, and residue coordinates w'' in R'' that satisfy the residue condition (C3).'
+    - name: Singularity.QuestionRadiusPos
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435. Volume 10, Question 21.3.1 with a positive answer: over an F-finite k, every coordinate translation of a regular local chart of a finitely generated full subfield K with LM at all embeddings is norm-nonincreasing at some s > 0, so has positive radius. This is a definition of a proposition.'
+    - name: Singularity.QuestionShift
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435. Volume 10, Question 21.3.2, first part, with a positive answer: for k finitely generated of transcendence degree r over a perfect field, C^perf_{n + r} gives C_n(k). This is a definition of a proposition.'
+    - name: Singularity.QuestionPerfectToFFinite
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435. Volume 10, Question 21.3.2, second part, with a positive answer: C^perf_n gives C_n. The converse is Proposition 21.1.3. This is a definition of a proposition.'
+    - name: Singularity.QuestionStableRefinement
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435. Volume 10, Question 21.3.3 with a positive answer: at a finitely generated subfield of corank 0 over an F-finite k, every monomial chart is dominated by a monomial chart at which given generic flows with group laws are stable. This is a definition of a proposition.'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open
