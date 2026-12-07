@@ -622,7 +622,19 @@ status:
     - name: Singularity.IsNormalizedBlowup
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. The normalized blowup of X along an ideal sheaf: a blowup followed by a morphism characterized as the normalization (integrally closed local rings, integral, an isomorphism over a dense open set with dense preimage).'
+      note: 'Milestone M2, issue #1432. The normalized blowup of X along an ideal sheaf: a blowup followed by a morphism characterized as the normalization (integrally closed local rings, finite, an isomorphism over a dense open set with dense preimage). Milestone M1, issue #1431: the normalization is asked to be finite, as for the excellent schemes of the book, because Mathlib lacks finiteness of normalization.'
+    - name: Singularity.IsNormalizedBlowup.isProper
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A normalized blowup is proper: the blowup is proper and the normalization is finite.'
+    - name: Singularity.IsNormalizedBlowup.isLocallyNoetherian
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The source of a normalized blowup is locally Noetherian, since the blowup has a locally Noetherian source and the normalization is finite, hence of finite type.'
+    - name: Singularity.IsNormalization.isLocallyNoetherian
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The source of the normalization of a locally Noetherian scheme is locally Noetherian, since the normalization is finite.'
     - name: Singularity.ControlsAt
       kind: definition
       status: proved
