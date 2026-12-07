@@ -10,7 +10,7 @@ import Singularity.Statements.LinkInputs
 /-!
 # Property (R) at a point
 
-This file states property (R) at a valuative point of the link of a frame (Definition 8.4.1), and Question 8.4.3, which asks whether Statements M, F and C give it. The book treats Question 8.4.3 as open.
+This file states property (R) at a valuative point of the link of a frame (Definition 8.4.1), and the three parts of Question 8.4.3, which ask whether Statements M, F and C give clauses (R1), (R2) and (R3). The book treats Question 8.4.3 as open.
 
 ## Main definitions
 
@@ -18,10 +18,12 @@ This file states property (R) at a valuative point of the link of a frame (Defin
 * `LinkFrame.CubeFrame.cubeCoords C i z`: the vector `(ℓ_l(z))_{l < i}` of the first `i` cube coordinates.
 * `LinkFrame.CubeFrame.IsOver C s z`: the point `z` of the link of the cube frame lies over a point of the set `s` of the link of `A`.
 * `LinkFrame.IsChainExtension A w θ Λ`: the flow `θ` of radius `Λ` can extend the chain of `A` near `w`.
+* `LinkFrame.ChartNearFibreAt p A w`: clause (R1) of property (R) at `w`.
 * `LinkFrame.ChartsOverBoxesAt p A w`: clause (R2) of property (R) at `w`.
+* `LinkFrame.NewFlowAt p A w`: clause (R3) of property (R) at `w`.
 * `LinkFrame.HasPropertyRAt p A w`: the frame `A` has property (R) at `w`.
 * `PropertyRAtInDim p n k`: every link frame over `k` of effective dimension at most `n` has property (R) at every valuative point of its link.
-* `PropertyRAtOfLinkInputsFFiniteInDim p n`: Question 8.4.3 over F-finite fields of characteristic `p`.
+* `ChartNearFibreOfLinkInputsFFiniteInDim p n`, `ChartsOverBoxesOfLinkInputsFFiniteInDim p n`, `NewFlowOfLinkInputsFFiniteInDim p n`: parts (a), (b) and (c) of Question 8.4.3 over F-finite fields of characteristic `p`.
 
 ## The choices
 
@@ -33,7 +35,7 @@ The hypothesis of (R2) asks that `Ξ` controls `J₀` on a neighbourhood of the 
 
 Clause (R3) asks for an approximate additive flow `θ` at a valuation `v` equivalent to `w`. The book asks that `θ` is compatible with `π` and normalized by the flows of the chain. The sources do not define normalization, and `LinkFrame` does not state it either, so it is left out. Compatibility with `π` and with the torus is `IsChainExtension`: `θ` maps `K_ℓ` into `K_{ℓ + m χ}` in degree `m` for a character `χ`, and `|θ_m(g)|_w Λ^m ≤ |π|_w` for the germs `g` of `π` at the centre of `w`. It is stated at `w` only, because `θ` is given at a valuation and not on `X`. The orbit field of the chain followed by `θ` must have larger transcendence degree than the orbit field of the chain, at the centre of `w`. The characteristic of `K` is `p` because `K` contains `k`, so `IsApproximateAdditiveFlow` is stated under the hypothesis `ExpChar K p`.
 
-Question 8.4.3 assumes Statements M, F and C for transcendence degree at most `n` over `k`. It is stated with `LinkInputsFFinite p n`, the three statements over all F-finite fields of characteristic `p`, as `LinkInputsGiveGlobalRFFiniteInDim` is.
+Question 8.4.3 assumes Statements M, F and C for transcendence degree at most `n` over `k`, and asks one part for each clause: part (a) for (R1), part (b) for (R2) and part (c) for (R3). A positive answer to the question is a positive answer to all three parts. Each part is stated with `LinkInputsFFinite p n`, the three statements over all F-finite fields of characteristic `p`, as `LinkInputsGiveGlobalRFFiniteInDim` is.
 -/
 
 open AlgebraicGeometry CategoryTheory NNReal PowerSeries
@@ -75,6 +77,12 @@ def IsChainExtension (w : A.Link) (θ : A.X.functionField →+* PowerSeries A.X.
   ∀ g ∈ stalkIdeal A.boundary w.centre, ∀ m : ℕ, 0 < m →
     w.NormLE (coeff m (θ (algebraMap _ _ g))) (w.idealNorm A.boundary / (Λ : ℝ) ^ m)
 
+/-- Clause (R1) of property (R) at the point `w` (Definition 8.4.1): a chart near the level fibre. For every stable ideal `J` there are a stable ideal `I` and an open set `N ⊇ Fib(w)` such that `I ▷_{w'} J` for every `w' ∈ N`. -/
+def ChartNearFibreAt (p : ℕ) (w : A.Link) : Prop :=
+  ∀ J : A.X.IdealSheafData, A.IsStable J →
+    ∃ I : A.X.IdealSheafData, A.IsStable I ∧ ∃ N : Set A.Link, IsOpen N ∧ A.levelFibre w ⊆ N ∧
+      ∀ w' ∈ N, ControlsAt p A.boundary I J w'.toBethPoint
+
 /-- Clause (R2) of property (R) at the point `w` (Definition 8.4.1): charts over boxes on cube frames. Let `i ≥ 0`, `Q ⊆ (-1, 0)^i` compact and nonempty, `B` a box, `C` a cube frame for `[i]`, `Ξ` a stable ideal of `C` and `J` a stable ideal of `A`, read on `C` as its pullback `J₀` along the projection. Assume that every point `z` over `Fib(w)` with `(ℓ_l(z))_{l < i} ∈ Q` lies in the interior of the set where `Ξ` controls `J₀`. Then there are a finite set `U` of auxiliary variables, values `c_u ∈ (-N_u, 0)`, a cube frame `C'` for `[i] ∪ U` over `C`, and a stable ideal `W` of `C'`, such that every point `z` over `Fib(w)` with `ℓ_U(z) = c` and `(ℓ_l(z))_{l < i} ∈ B` has `W ▷_z J`, and `ρ(Ξ|, W; z)` if moreover `(ℓ_l(z))_{l < i} ∈ Q`. -/
 def ChartsOverBoxesAt (p : ℕ) (w : A.Link) : Prop :=
   ∀ (i : ℕ) (Q : Set (Fin i → ℝ)) (B : Patching.Box)
@@ -95,22 +103,24 @@ def ChartsOverBoxesAt (p : ℕ) (w : A.Link) : Prop :=
           ControlsAt p C'.frame.boundary W J' z.toBethPoint ∧
             (C'.cubeCoords i z ∈ Q → StableChartRel p C'.frame Ξ' W z)
 
-/-- The frame `A` has property (R) at the point `w` of its link (Definition 8.4.1). The book asks it at valuative points.
-
-* (R1) For every stable ideal `J` there are a stable ideal `I` and an open set `N ⊇ Fib(w)` such that `I ▷_{w'} J` for every `w' ∈ N`.
-* (R2) Charts over boxes on cube frames: `ChartsOverBoxesAt`.
-* (R3) If the codimension at `w` is positive, there is an approximate additive flow `θ` at a valuation equivalent to `w` that can extend the chain, and whose orbit field at the centre of `w` has larger transcendence degree than that of the chain. -/
-structure HasPropertyRAt (p : ℕ) (w : A.Link) : Prop where
-  chartNearFibre : ∀ J : A.X.IdealSheafData, A.IsStable J →
-    ∃ I : A.X.IdealSheafData, A.IsStable I ∧ ∃ N : Set A.Link, IsOpen N ∧ A.levelFibre w ⊆ N ∧
-      ∀ w' ∈ N, ControlsAt p A.boundary I J w'.toBethPoint
-  chartsOverBoxes : A.ChartsOverBoxesAt p w
-  newFlow : 0 < A.codim w.centre →
+/-- Clause (R3) of property (R) at the point `w` (Definition 8.4.1): a new flow. If the codimension at `w` is positive, there is an approximate additive flow `θ` at a valuation equivalent to `w` that can extend the chain, and whose orbit field at the centre of `w` has larger transcendence degree than that of the chain. -/
+def NewFlowAt (p : ℕ) (w : A.Link) : Prop :=
+  0 < A.codim w.centre →
     ∃ (v : Valuation A.X.functionField ℝ≥0)
       (θ : A.X.functionField →+* PowerSeries A.X.functionField) (Λ : ℝ≥0),
       w.IsEquivalentValuation v ∧ (∃ _ : ExpChar A.X.functionField p,
         IsApproximateAdditiveFlow p v θ Λ) ∧ A.IsChainExtension w θ Λ ∧
       A.orbitTrdeg A.flow w.centre < A.orbitTrdeg (Fin.snoc (α := fun _ => _) A.flow θ) w.centre
+
+/-- The frame `A` has property (R) at the point `w` of its link (Definition 8.4.1). The book asks it at valuative points.
+
+* (R1) A chart near the level fibre: `ChartNearFibreAt`.
+* (R2) Charts over boxes on cube frames: `ChartsOverBoxesAt`.
+* (R3) A new flow when the codimension is positive: `NewFlowAt`. -/
+structure HasPropertyRAt (p : ℕ) (w : A.Link) : Prop where
+  chartNearFibre : A.ChartNearFibreAt p w
+  chartsOverBoxes : A.ChartsOverBoxesAt p w
+  newFlow : A.NewFlowAt p w
 
 end LinkFrame
 
@@ -118,9 +128,19 @@ end LinkFrame
 def PropertyRAtInDim (p n : ℕ) (k : Type u) [Field k] : Prop :=
   ∀ A : LinkFrame.{u} k, A.n ≤ n → ∀ w : A.Link, w.IsValuative → A.HasPropertyRAt p w
 
-/-- Question 8.4.3 over F-finite fields, open in the book. If Statements M, F and C hold over F-finite fields of characteristic `p` in transcendence degree at most `n`, then over every F-finite field `k` of characteristic `p` every link frame of effective dimension at most `n` has property (R) at every valuative point of its link. -/
-def PropertyRAtOfLinkInputsFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
-  LinkInputsFFinite.{u} p n →
-    ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p → PropertyRAtInDim p n k
+/-- Part (a) of Question 8.4.3 over F-finite fields, open in the book. If Statements M, F and C hold over F-finite fields of characteristic `p` in transcendence degree at most `n`, then over every F-finite field `k` of characteristic `p` every link frame of effective dimension at most `n` satisfies clause (R1) at every valuative point of its link. -/
+def ChartNearFibreOfLinkInputsFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
+  LinkInputsFFinite.{u} p n → ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
+    ∀ A : LinkFrame.{u} k, A.n ≤ n → ∀ w : A.Link, w.IsValuative → A.ChartNearFibreAt p w
+
+/-- Part (b) of Question 8.4.3 over F-finite fields, open in the book. If Statements M, F and C hold over F-finite fields of characteristic `p` in transcendence degree at most `n`, then over every F-finite field `k` of characteristic `p` every link frame of effective dimension at most `n` satisfies clause (R2) at every valuative point of its link. -/
+def ChartsOverBoxesOfLinkInputsFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
+  LinkInputsFFinite.{u} p n → ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
+    ∀ A : LinkFrame.{u} k, A.n ≤ n → ∀ w : A.Link, w.IsValuative → A.ChartsOverBoxesAt p w
+
+/-- Part (c) of Question 8.4.3 over F-finite fields, open in the book. If Statements M, F and C hold over F-finite fields of characteristic `p` in transcendence degree at most `n`, then over every F-finite field `k` of characteristic `p` every link frame of effective dimension at most `n` satisfies clause (R3) at every valuative point of its link. -/
+def NewFlowOfLinkInputsFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
+  LinkInputsFFinite.{u} p n → ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
+    ∀ A : LinkFrame.{u} k, A.n ≤ n → ∀ w : A.Link, w.IsValuative → A.NewFlowAt p w
 
 end Singularity

@@ -643,6 +643,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. A flow can extend the chain of a frame near a point: it is equivariant for the torus up to a character and compatible with the boundary at the point. Normalization by the flows of the chain is not stated, since the sources do not define it.'
+    - name: Singularity.LinkFrame.ChartNearFibreAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 8.4.1, clause (R1) of property (R) at a point: for every stable ideal J some stable ideal controls J on an open set around the level fibre.'
+    - name: Singularity.LinkFrame.NewFlowAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 8.4.1, clause (R3) of property (R) at a point: when the codimension is positive, a new approximate additive flow that can extend the chain and raises the transcendence degree of the orbit field.'
     - name: Singularity.LinkFrame.ChartsOverBoxesAt
       kind: definition
       status: proved
@@ -655,10 +663,18 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Every link frame over k of effective dimension at most n has property (R) at every valuative point of its link. The hypothesis of Theorems 8.5.1 and 11.2.4.'
-    - name: Singularity.PropertyRAtOfLinkInputsFFiniteInDim
+    - name: Singularity.ChartNearFibreOfLinkInputsFFiniteInDim
       kind: statement
       status: open
-      note: 'Milestone M2, issue #1432. Question 8.4.3 over F-finite fields: Statements M, F and C over F-finite fields give property (R) at every valuative point of every link frame of effective dimension at most n. This is a definition of a proposition.'
+      note: 'Milestone M2, issue #1432. Question 8.4.3(a) over F-finite fields: Statements M, F and C over F-finite fields give clause (R1) at every valuative point of every link frame of effective dimension at most n. This is a definition of a proposition.'
+    - name: Singularity.ChartsOverBoxesOfLinkInputsFFiniteInDim
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Question 8.4.3(b) over F-finite fields: Statements M, F and C over F-finite fields give clause (R2) at every valuative point of every link frame of effective dimension at most n. This is a definition of a proposition.'
+    - name: Singularity.NewFlowOfLinkInputsFFiniteInDim
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Question 8.4.3(c) over F-finite fields: Statements M, F and C over F-finite fields give clause (R3) at every valuative point of every link frame of effective dimension at most n. This is a definition of a proposition.'
     - name: Singularity.FramePatchingInDim
       kind: statement
       status: open
@@ -911,14 +927,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P, the abstract patching theorem and Theorem 12.3.1 give Theorem 8.5.1.'
+    - name: Singularity.propertyRAtInDim_of_linkInputs
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Positive answers to parts (a), (b) and (c) of Question 8.4.3 give property (R) at every valuative point of every link frame of effective dimension at most n.'
     - name: Singularity.linkInputsGiveGlobalR_of_propertyRAt
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Question 8.4.3 and Theorem 11.2.4 give LinkInputsGiveGlobalRFFiniteInDim.'
+      note: 'Milestone M2, issue #1432. Parts (a), (b) and (c) of Question 8.4.3 and Theorem 11.2.4 give LinkInputsGiveGlobalRFFiniteInDim.'
     - name: Singularity.linkPatchingInDim_of_propertyRAt
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1 give the field linkPatching of PatchedKernelsInDim, under the hypothesis RegularLocusOpenOverFields.'
+      note: 'Milestone M2, issue #1432. Corollary 8.5.2: parts (a), (b) and (c) of Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1 give the field linkPatching of PatchedKernelsInDim, under the hypothesis RegularLocusOpenOverFields.'
     - name: Singularity.completeTransform
       kind: definition
       status: proved
