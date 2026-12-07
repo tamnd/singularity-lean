@@ -40,8 +40,8 @@ Let `k` be an algebraically closed field of characteristic `p > 0`, let `(x, t�
 
 ## What is not proved
 
-* `PerfectDensityOfClosure` (Proposition 9.112.7, through Lemma 9.102.20 and Theorem 9.103.4) is not proved. It is a definition of a proposition, not an axiom.
-* `Singularity.T5FarFirstCoordinate.FirstLevelOfFiniteExtension` (Proposition 9.24.26, part 2, relative to Theorem 4.1.2 and [Kuh10]) is not proved.
+* `PerfectDensityOfClosure` (Proposition 9.112.7, through Lemma 9.102.20 and Theorem 9.103.4) is not proved in this file. `Singularity.Valuation.T5PerfectDensity` proves it.
+* `Singularity.T5FarFirstCoordinate.FirstLevelOfFiniteExtension` (Proposition 9.24.26, part 2, relative to Theorem 4.1.2 and [Kuh10]) is not proved in this file. `Singularity.Valuation.T5FirstLevelExtension` proves it.
 * The other named statements of the top theorems are not proved here. Target T5 is not proved here.
 
 ## References
@@ -272,7 +272,7 @@ end Swap
 
 section Statement
 
-/-- **Perfect density from the closure** (Volume 9, Proposition 9.112.7 of the handbook, after its first sentence, inside `Ω`). Let `(x, t₁, t₂)` be data of T5-R with `F ⊆ cl(t₂)`, that is, `F ⊆ cl(k(x, t₂))`. Then `A = A_{N'}(t₂)`, the set of the elements of `N' = h(F)` that are algebraic over `k(x, t₂)`, is perfectly dense in `N'`: for each `z ∈ N'` and each `y ≠ 0` there are `b ∈ Ω` and `e` with `b ^ (p ^ e) ∈ A` and `v(z - b) < v(y)`. In the handbook this is `N' ⊆ P(Â)`. The handbook proves it with Lemma 9.102.20 and Theorem 9.103.4 in the completion `𝕄`. This is a definition of a proposition, not an axiom. It is not proved in Lean. -/
+/-- **Perfect density from the closure** (Volume 9, Proposition 9.112.7 of the handbook, after its first sentence, inside `Ω`). Let `(x, t₁, t₂)` be data of T5-R with `F ⊆ cl(t₂)`, that is, `F ⊆ cl(k(x, t₂))`. Then `A = A_{N'}(t₂)`, the set of the elements of `N' = h(F)` that are algebraic over `k(x, t₂)`, is perfectly dense in `N'`: for each `z ∈ N'` and each `y ≠ 0` there are `b ∈ Ω` and `e` with `b ^ (p ^ e) ∈ A` and `v(z - b) < v(y)`. In the handbook this is `N' ⊆ P(Â)`. The handbook proves it with Lemma 9.102.20 and Theorem 9.103.4 in the completion `𝕄`. This is a definition of a proposition, not an axiom. `Singularity.T5PerfectDensity.perfectDensityOfClosure_holds` proves it. -/
 def PerfectDensityOfClosure (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]

@@ -24,6 +24,7 @@ Let `k` be an algebraically closed field of characteristic `p > 0`, let `(x, t�
 * `exists_le_henselization_of_isT1Setting`: in the setting of Target T1, there is `s ∈ K` such that `x, s` are algebraically independent over `k` and `K ⊆ k(x, s)^h`. This is Theorem 4.1.2 of the handbook in the form of Theorem 4.6.15, part 1.
 * `exists_generator_of_finiteDimensional`: the statement in `Ω` alone.
 * `firstLevelOfFiniteExtension_holds`: the statement `FirstLevelOfFiniteExtension p` holds.
+* `exists_isHenselianGoodPair_of_isCenterChain`, `exists_isHenselianGoodPair_of_finAtE`, `not_finAtE_and_centerConditionE` and `end_of_isCenterChain_of_finAtE`: Proposition 9.63.6, part 2, and Corollary 9.63.7 of `Singularity.Valuation.T5FarFirstCoordinate` without the hypothesis `FirstLevelOfFiniteExtension`. The last two also have `TwoAgainstOne` discharged.
 * `separableNoGoodPairTauOne_of_perfectDensityOfClosure` and the four top theorems of `Singularity.Valuation.T5PerfectDescent` without the hypothesis `FirstLevelOfFiniteExtension`: (SEP-NG) at `τ = 1` follows from `PerfectDensityOfClosure` alone.
 
 ## The proof
@@ -382,6 +383,74 @@ theorem firstLevelOfFiniteExtension_holds (p : ℕ) : FirstLevelOfFiniteExtensio
     himm₁ hL hfin himmL
 
 end Extension
+
+/-! ### The theorems of Section 9.63 without `FirstLevelOfFiniteExtension` -/
+
+section CenterChain
+
+open T5Bridge T5Assembly T5CellThree T5ClassO T5HenselDescent T5ExchangeTauOne Module
+
+variable {p : ℕ} {k F Ω : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
+  [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
+  [IsScalarTower k F Ω] {V : ValuationSubring F} {W : ValuationSubring Ω} {m : ℕ}
+  {x : Fin m → F} {t₁ t₂ : F}
+
+/-- **Proposition 9.63.6, part 2, the end of the chain** (Volume 9 of the handbook). This is `Singularity.T5FarFirstCoordinate.exists_isHenselianGoodPair_of_isCenterChain` with the proved statement `FirstLevelOfFiniteExtension`. -/
+theorem exists_isHenselianGoodPair_of_isCenterChain
+    (hp : p.Prime) (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
+    (hV : ringKrullDim V = 1) (hd : IsRationalSecondLevel k V x t₁ t₂)
+    (hlam : HasFiniteDistance V (adjoin k (Set.range x)) t₁) (hF : FinAtE k W x t₁)
+    {j : ℕ} {L : IntermediateField k Ω} {w : Ω}
+    (h : IsCenterChain W (henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange)
+      (firstLevel k W (algebraMap F Ω ∘ x) (algebraMap F Ω t₁)) (algebraMap F Ω t₂) j L w)
+    (hg : IsGoodOver W L w) :
+    ∃ y ∈ L, IsHenselizationIn W.valuation (adjoin k (insert y (Set.range (algebraMap F Ω ∘ x)))) L ∧
+      IsHenselianGoodPair k W x y w :=
+  T5FarFirstCoordinate.exists_isHenselianGoodPair_of_isCenterChain
+    (firstLevelOfFiniteExtension_holds p) hp hW hk hV hd hlam hF h hg
+
+/-- **Proposition 9.63.6, part 2** (Volume 9 of the handbook). This is `Singularity.T5FarFirstCoordinate.exists_isHenselianGoodPair_of_finAtE` with the proved statement `FirstLevelOfFiniteExtension`. Let the data be data of T5-R with `λ₁ < ∞`, and assume FIN at `E` and (CN_E). Then `N₂` has a henselian good pair. -/
+theorem exists_isHenselianGoodPair_of_finAtE
+    (hp : p.Prime) (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
+    (hV : ringKrullDim V = 1) (hd : IsRationalSecondLevel k V x t₁ t₂)
+    (hlam : HasFiniteDistance V (adjoin k (Set.range x)) t₁) (hF : FinAtE k W x t₁)
+    (hC : CenterConditionE k W x t₁) :
+    ∃ y w, IsHenselianGoodPair k W x y w :=
+  T5FarFirstCoordinate.exists_isHenselianGoodPair_of_finAtE
+    (firstLevelOfFiniteExtension_holds p) hp hW hk hV hd hlam hF hC
+
+/-- **Corollary 9.63.7, part 1, on side `E`** (Volume 9 of the handbook). This is `Singularity.T5FarFirstCoordinate.not_finAtE_and_centerConditionE` with the proved statements `TwoAgainstOne` and `FirstLevelOfFiniteExtension`. Let `F` lie in (O2). Then FIN at `E` and (CN_E) do not both hold. -/
+theorem not_finAtE_and_centerConditionE (hp : p.Prime) (hW : W.comap (algebraMap F Ω) = V)
+    (hk : ∀ a : k, algebraMap k F a ∈ V) (hV : ringKrullDim V = 1)
+    (hO : IsClassOTwo k V W x t₁ t₂) :
+    ¬ (FinAtE k W x t₁ ∧ CenterConditionE k W x t₁) :=
+  T5FarFirstCoordinate.not_finAtE_and_centerConditionE (T5TwoAgainstOne.twoAgainstOne_holds p)
+    (firstLevelOfFiniteExtension_holds p) hp hW hk hV hO
+
+/-- **Corollary 9.63.7, part 2, on side `E`** (Volume 9 of the handbook). This is `Singularity.T5FarFirstCoordinate.end_of_isCenterChain_of_finAtE` with the proved statements `TwoAgainstOne` and `FirstLevelOfFiniteExtension`. Let `F` lie in (O2), and assume FIN at `E`. Let `(L, w)` be a term of index `j` of a center chain on side `E` that cannot be prolonged. Then `j ≤ [A(E) : N₁]`, `w` is not good over `L`, `w` has no center over `L`, the distance of `w` from `L` is finite, the type of `w` over `L` is not transcendental, and `ν(w - L)` has no largest element. -/
+theorem end_of_isCenterChain_of_finAtE (hp : p.Prime) (hW : W.comap (algebraMap F Ω) = V)
+    (hk : ∀ a : k, algebraMap k F a ∈ V) (hV : ringKrullDim V = 1)
+    (hO : IsClassOTwo k V W x t₁ t₂) (hF : FinAtE k W x t₁)
+    {j : ℕ} {L : IntermediateField k Ω} {w : Ω}
+    (h : IsCenterChain W (henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange)
+      (firstLevel k W (algebraMap F Ω ∘ x) (algebraMap F Ω t₁)) (algebraMap F Ω t₂) j L w)
+    (hend : IsGoodOver W L w ∨
+      ¬ ∃ β, IsCenter W (henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange)
+        L w β) :
+    (∃ A : IntermediateField k Ω, ∃ hA : firstLevel k W (algebraMap F Ω ∘ x)
+      (algebraMap F Ω t₁) ≤ A, (∀ z, z ∈ A ↔
+        z ∈ henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange ∧
+        IsAlgebraic (adjoin k (insert (algebraMap F Ω t₁) (Set.range (algebraMap F Ω ∘ x)))) z) ∧
+      j ≤ finrank (firstLevel k W (algebraMap F Ω ∘ x) (algebraMap F Ω t₁)) (extendScalars hA)) ∧
+    ¬ IsGoodOver W L w ∧
+    (¬ ∃ β, IsCenter W (henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange)
+      L w β) ∧
+    HasFiniteDistance W L w ∧ ¬ HasTranscendentalApproximationType W L w ∧
+    T5Isoclinic.HasNoBestApprox W.valuation L w :=
+  T5FarFirstCoordinate.end_of_isCenterChain_of_finAtE (T5TwoAgainstOne.twoAgainstOne_holds p)
+    (firstLevelOfFiniteExtension_holds p) hp hW hk hV hO hF h hend
+
+end CenterChain
 
 /-! ### The theorems of Section 9.112 without `FirstLevelOfFiniteExtension` -/
 
