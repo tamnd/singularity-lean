@@ -887,6 +887,7 @@ import Singularity.Valuation.T5QFChartSplit
 import Singularity.Valuation.T5QFLevelState
 import Singularity.Valuation.T5QFTaylorCoeff
 import Singularity.Valuation.T5KrasnerTower
+import Singularity.Valuation.T5RSplit
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5FullGoodRing
 import Singularity.Valuation.T5KindOneM
@@ -1001,6 +1002,8 @@ import Singularity.Valuation.T8CleanedFaces
 import Singularity.Valuation.T8ItemNineBlowupForm
 import Singularity.Valuation.T8RelativeUniformization
 import Singularity.Valuation.T8ReductionSpine
+import Singularity.Valuation.T8GermsDE
+import Singularity.Valuation.T8CurveInvariant
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction
