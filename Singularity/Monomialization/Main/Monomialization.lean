@@ -32,7 +32,7 @@ The book reads Theorem 13.1.11 for the abstract valued field `(K, |·|)`. Local 
 
 ## What is not proved
 
-Five results that the book proves are named inputs, collected in `MonomializationInputs`: Corollary 14.4.2 (`LMOfOneVariableTerminal`), Theorem 17.4.1 (`OneVariablePropertyOfStatements`) and Theorem 17.2.3 (`TerminalPairOfUnbounded`), which give Corollary 17.4.2, then Proposition 14.1.1(b) (`HasIsometricEmbeddings`) and Theorem 13.1.11 (`StatementMOfLM`).
+The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Lemma 13.1.8 (`MonomialDivisors`), Lemma 13.2.5 (`OneModelSuffices`), Proposition 14.3.5(b) (`OneVariablePropertyOfStates`), Corollary 14.4.2 (`LMOfOneVariableTerminal`), Theorem 17.2.3 (`TerminalPairOfUnbounded`) and Theorem 17.3.2 (`ResolvingChartsOfStatements`), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`) and Theorem 13.1.11 (`StatementMOfLM`).
 -/
 
 open NNReal
@@ -56,16 +56,26 @@ def StatementMOfLM (k : Type u) [Field k] : Prop :=
               ∃ (_ : IsRegularLocalRing R) (s : Finset R), IsRegularSystemOfParameters s ∧
                 ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ s, (x : K) ^ e x
 
-/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Corollary 14.4.2, Theorem 17.4.1 and Theorem 17.2.3, which give Corollary 17.4.2, then Proposition 14.1.1(b) and Theorem 13.1.11. -/
+/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Lemmas 13.1.8 and 13.2.5, Proposition 14.3.5(b), Corollary 14.4.2 and Theorems 17.2.3 and 17.3.2, which give Corollary 17.4.2, then Proposition 14.1.1(b) and Theorem 13.1.11. -/
 structure MonomializationInputs (p n : ℕ) (k : Type u) [Field k] [PerfectField k] [CharP k p] :
     Prop where
   /-- Corollary 14.4.2 in every big field. -/
   lmOfOneVariableTerminal :
     ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → LMOfOneVariableTerminal k κ n
-  /-- Theorem 17.4.1 in every big field, in transcendence degree `d` for `1 ≤ d ≤ n - 1`. -/
-  oneVariablePropertyOfStatements :
+  /-- Lemma 13.1.8(d) in every big field. -/
+  monomialDivisors :
+    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → MonomialDivisors k κ
+  /-- Lemma 13.2.5 in every big field. -/
+  oneModelSuffices :
+    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → OneModelSuffices k κ
+  /-- Proposition 14.3.5(b) in every big field, in transcendence degree `d` for `1 ≤ d ≤ n - 1`. -/
+  oneVariablePropertyOfStates :
     ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ →
-      ∀ d, 1 ≤ d → d ≤ n - 1 → OneVariablePropertyOfStatements k κ p d
+      ∀ d, 1 ≤ d → d ≤ n - 1 → OneVariablePropertyOfStates k κ d
+  /-- Theorem 17.3.2 in every big field, in transcendence degree `d` for `1 ≤ d ≤ n - 1`. -/
+  resolvingChartsOfStatements :
+    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ →
+      ∀ d, 1 ≤ d → d ≤ n - 1 → ResolvingChartsOfStatements k κ p d
   /-- Theorem 17.2.3 in every big field. -/
   terminalPairOfUnbounded :
     ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → TerminalPairOfUnbounded k κ
@@ -144,8 +154,9 @@ theorem monomialization_of_perfect {p n : ℕ} (k : Type u) [Field k] [PerfectFi
     rw [AlgHom.fieldRange_eq_map, ← ht, IntermediateField.adjoin_map]
     exact IntermediateField.fg_adjoin_of_finite (t.finite_toSet.image σ)
   have hLM : HasLM σ.fieldRange :=
-    lm_of_statements (h.lmOfOneVariableTerminal κ hκ) (h.oneVariablePropertyOfStatements κ hκ)
-      (h.terminalPairOfUnbounded κ hκ)
+    lm_of_statements (h.lmOfOneVariableTerminal κ hκ) (h.monomialDivisors κ hκ)
+      (h.oneModelSuffices κ hκ) (h.oneVariablePropertyOfStates κ hκ)
+      (h.resolvingChartsOfStatements κ hκ) (h.terminalPairOfUnbounded κ hκ)
       (fun d hd hd' => ⟨(hOX d hd hd').1 κ hκ, (hOX d hd hd').2 κ hκ⟩) (hT κ hκ)
       (Algebra.trdeg k K).toNat
       (Nat.one_le_iff_ne_zero.2 fun h0 => hpos (by rw [hm, h0, Nat.cast_zero]))
