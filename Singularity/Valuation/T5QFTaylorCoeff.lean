@@ -190,7 +190,9 @@ def QFTaylorChoiceOne (W : ValuationSubring Ω) {G : IntermediateField F Ω}
     W.valuation (algebraMap F Ω d) < δ ∧ QFStepThreeChoice W RV u wV t₂ K₀ d
 
 variable (k F) in
-/-- **The choices of `QFChartCore` with one element `d`** (Volume 9 of the handbook: Construction 9.96.9 and Lemma 9.100.5). `T5QFChartSplit.QFChartChoices` with `QFTaylorChoiceOne` in place of `QFTaylorChoice`. This is a named statement, not an axiom. -/
+/-- **The choices of `QFChartCore` with one element `d`** (Volume 9 of the handbook: Construction 9.96.9 and Lemma 9.100.5). `T5QFChartSplit.QFChartChoices` with `QFTaylorChoiceOne` in place of `QFTaylorChoice`. This is a named statement, not an axiom.
+
+This statement is false as stated: it fails if `F` is algebraic over `k` (`Singularity.T5RSplit.not_qfChartChoicesOne_of_isAlgebraic`), because it has no data of Setting (H). No top theorem of Target T5 takes it as a hypothesis. Use the Setting (H) forms, `Singularity.T5RSplit.qfChartChoices_of_settingH` and `Singularity.T5RSplit.lemmaQFChoices_of_settingH`. -/
 def QFChartChoicesOne (W : ValuationSubring Ω) : Prop :=
   ∀ S : Finset F, (∀ s ∈ S, s ≠ 0) →
     ∃ G ∈ henselExt F W, ∃ (V : IntermediateField k G) (Φ : F[X]) (roots : Finset Ω) (b : V)

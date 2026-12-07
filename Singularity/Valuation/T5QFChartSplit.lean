@@ -357,7 +357,7 @@ def QFCoeffChoice {G : IntermediateField F Ω}
 variable (k F) in
 /-- **The choices of `QFChartCore`, one by one** (Volume 9 of the handbook: Construction 9.96.9 and Lemma 9.100.5). For each finite set `Σ' ⊆ F^×` there are a field `G ∈ Ext(F)` and a level (`IsQFLevel`), and for this level a state `R_V` (`IsQFState`) with the Taylor data (`QFTaylorChoice`) and the coefficients (`QFCoeffChoice`). This is a named statement, not an axiom.
 
-This statement is false as stated: it fails if `F` is algebraic over `k` (`Singularity.T5QFLevelState.not_qfChartChoices_of_isAlgebraic`), because it has no data of Setting (H). No theorem of the library uses it as a hypothesis outside this file. Use its Setting (H) form, `Singularity.T5RSplit.qfChartChoices_of_settingH` and `Singularity.T5RSplit.lemmaQFChoices_of_settingH`. -/
+This statement is false as stated: it fails if `F` is algebraic over `k` (`Singularity.T5QFLevelState.not_qfChartChoices_of_isAlgebraic`), because it has no data of Setting (H). No top theorem of Target T5 takes it as a hypothesis. Use its Setting (H) form, `Singularity.T5RSplit.qfChartChoices_of_settingH` and `Singularity.T5RSplit.lemmaQFChoices_of_settingH`. -/
 def QFChartChoices (W : ValuationSubring Ω) : Prop :=
   ∀ S : Finset F, (∀ s ∈ S, s ≠ 0) →
     ∃ G ∈ henselExt F W, ∃ (V : IntermediateField k G) (Φ : F[X]) (roots : Finset Ω) (b : V)

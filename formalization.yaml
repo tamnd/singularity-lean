@@ -47149,6 +47149,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5 of the handbook. In rank one, with the residue field k, Setting (H) and QFSettingH give LemmaQFChoices. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.not_qfChartChoicesOne_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 of the handbook. If F is algebraic over k, then QFChartChoicesOne is false, because a level needs an element that is transcendental over V. So QFChartChoicesOne is false as stated, and the Setting (H) forms are the forms to use. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5RSplit.levelPair_facts
       kind: theorem
       status: proved

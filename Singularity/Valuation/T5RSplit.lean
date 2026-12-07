@@ -10,6 +10,7 @@ import Singularity.Valuation.T5CompletionFlatness
 import Singularity.Valuation.T5SupportedModification
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5LambdaTwoInfinite
+import Singularity.Valuation.T5QFTaylorCoeff
 
 /-!
 # The split of T5-R into (O2) and `R_bi`, for Target T5
@@ -18,7 +19,7 @@ This file is a step to Target T5 (milestone S13, issue #678). It links Corollary
 
 ## The Setting (H) form of `QFChartChoices`
 
-The statement `T5QFChartSplit.QFChartChoices` is false as stated (`T5QFLevelState.not_qfChartChoices_of_isAlgebraic`), because it has no data of Setting (H) of Section 9.96. No theorem of the library uses it as a hypothesis outside the file `T5QFChartSplit`. This file gives its Setting (H) form: a base `B ⊆ F` with `F = B(t)`, `t` transcendental over `B`, elements of `B` of small value, a Krasner tower (`T5QFLevelState.IsKrasnerTower`) and the charts of each level (`T5QFLevelState.IsQFChartRefinement`, with the Taylor data and the coefficients). The statement `QFSettingH` holds the two open parts. With them, `QFChartChoices` holds (`qfChartChoices_of_settingH`), and so does `T5CPTwoPrime.LemmaQFChoices` (`lemmaQFChoices_of_settingH`).
+The statement `T5QFChartSplit.QFChartChoices` is false as stated (`T5QFLevelState.not_qfChartChoices_of_isAlgebraic`), because it has no data of Setting (H) of Section 9.96. The same holds for the form `T5QFTaylorCoeff.QFChartChoicesOne` with one element `d` (`not_qfChartChoicesOne_of_isAlgebraic`). No top theorem of Target T5 takes either statement as a hypothesis. This file gives its Setting (H) form: a base `B ⊆ F` with `F = B(t)`, `t` transcendental over `B`, elements of `B` of small value, a Krasner tower (`T5QFLevelState.IsKrasnerTower`) and the charts of each level (`T5QFLevelState.IsQFChartRefinement`, with the Taylor data and the coefficients). The statement `QFSettingH` holds the two open parts. With them, `QFChartChoices` holds (`qfChartChoices_of_settingH`), and so does `T5CPTwoPrime.LemmaQFChoices` (`lemmaQFChoices_of_settingH`).
 
 ## The QF chain on the data of T5-R
 
@@ -31,6 +32,7 @@ The class `R_bi` of Definition 9.101.1, part 2, lies in (O1-bi, disc) (Corollary
 ## Main results
 
 * `qfChartChoices_of_settingH`, `lemmaQFChoices_of_settingH`: the Setting (H) form of `QFChartChoices`.
+* `not_qfChartChoicesOne_of_isAlgebraic`: `QFChartChoicesOne` is false if `F` is algebraic over `k`.
 * `levelPair_facts`, `hres_of_isRationalSecondLevel`, `corollaryInputsQF_of_settingH`: the QF chain on the data of T5-R.
 * `classONTwoDisc_iff`, `classONTwoDiscKrasner_of_corollaryInputs`, `classONTwoDisc_of_corollaryInputs`: the split of (N2-disc), and R-CP2 linked to it.
 * `propertyMSecondLevel_iff_classORBiM`: the Lean form of Corollary 9.105.53, part 2, with (N1) as a hypothesis.
@@ -100,6 +102,13 @@ theorem lemmaQFChoices_of_settingH [IsAlgClosed Ω] [Algebra.IsAlgebraic F Ω]
       W.valuation (algebraMap F Ω π) < W.valuation y)
     (hH : QFSettingH k W B t) : LemmaQFChoices k F W :=
   lemmaQFChoices_of_ringKrullDim hW hV hres (qfChartChoices_of_settingH B htr hadj hsmall hH)
+
+/-- **`QFChartChoicesOne` fails if `F` is algebraic over `k`.** As for `QFChartChoices` (`T5QFLevelState.not_qfChartChoices_of_isAlgebraic`), a level asks for an element `ω` of a field `G ∈ Ext(F)` that is transcendental over a subfield `V ⊇ k` of `G` (`T5QFLevelState.not_transcendental_of_isAlgebraic`). -/
+theorem not_qfChartChoicesOne_of_isAlgebraic [Algebra.IsAlgebraic k F] (W : ValuationSubring Ω) :
+    ¬ T5QFTaylorCoeff.QFChartChoicesOne k F W := by
+  intro h
+  obtain ⟨G, hG, V, _Φ, _roots, _b, _t₁, _π, ω, _πV, _num, _den, hlev, _⟩ := h ∅ (by simp)
+  exact T5QFLevelState.not_transcendental_of_isAlgebraic hG.1 V ω hlev.2.2.2.2.2.2.1
 
 end SettingH
 
