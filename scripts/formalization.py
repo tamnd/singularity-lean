@@ -1,6 +1,6 @@
 """Check that formalization.yaml can be read and that each status value is allowed.
 
-The script loads formalization.yaml with a YAML parser and prints the parse error if there is one. Then it checks each entry of `status.main_results`: the entry is a mapping with a `name`, and its `status` is one of the allowed values. The script exits with code 1 when it finds a fault. It needs PyYAML. The CI step installs the package python3-yaml if it is not there.
+The script loads formalization.yaml with a YAML parser and prints the parse error if there is one. Then it checks each entry of `status.main_results`: the entry is a mapping with a `name`, its `status` is one of the allowed values, and its key `archive`, if it has one, is `true`. The key `archive` marks a declaration of a module of the archive (docs/layout.md). The script exits with code 1 when it finds a fault. It needs PyYAML. The CI step installs the package python3-yaml if it is not there.
 """
 
 import pathlib
@@ -31,11 +31,14 @@ def main():
         status = entry.get("status")
         if status not in STATUSES:
             faults.append(f"formalization.yaml: {entry['name']}: status {status!r} is not one of {', '.join(sorted(STATUSES))}")
+        if "archive" in entry and entry["archive"] is not True:
+            faults.append(f"formalization.yaml: {entry['name']}: archive is {entry['archive']!r}, and the only allowed value is true")
     for fault in faults:
         print(fault)
     if faults:
         return 1
-    print(f"formalization.yaml: ok ({len(results)} entries)")
+    archived = sum(1 for e in results if isinstance(e, dict) and e.get("archive") is True)
+    print(f"formalization.yaml: ok ({len(results)} entries, {archived} of them in the archive)")
     return 0
 
 

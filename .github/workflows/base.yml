@@ -7,6 +7,7 @@ on:
     paths:
       - "base/**"
       - "Singularity/**"
+      - "Archive/**"
       - "Singularity.lean"
       - "manifests/base.yaml"
       - "scripts/**"
@@ -15,6 +16,7 @@ on:
     paths:
       - "base/**"
       - "Singularity/**"
+      - "Archive/**"
       - "Singularity.lean"
       - "manifests/base.yaml"
       - "scripts/**"

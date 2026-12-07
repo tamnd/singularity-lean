@@ -1,0 +1,50 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Statements.Basic
+import Singularity.Statements.Main
+import Singularity.Statements.Core
+import Singularity.Statements.Embedded
+import Singularity.Statements.Blowup
+import Singularity.Statements.FFinite
+import Singularity.Statements.StrongResolution
+import Singularity.Statements.FunctionField
+import Singularity.Statements.Monomialization
+import Singularity.Statements.Flow
+import Singularity.Statements.LocalUniformization
+import Singularity.Statements.Fundamental
+import Singularity.Statements.Principalization
+import Singularity.Statements.PrincipalizationQP
+import Singularity.Statements.StableChart
+import Singularity.Statements.LinkInputs
+import Singularity.Statements.PatchedKernels
+import Singularity.Statements.Patching
+import Singularity.Statements.Link
+import Singularity.Statements.Control
+import Singularity.Statements.Frame
+import Singularity.Statements.GlobalR
+import Singularity.Statements.OneBlowup
+import Singularity.Statements.CubeFrame
+import Singularity.Scheme.OneBlowup
+import Singularity.Scheme.FFiniteResolution
+import Singularity.Scheme.PatchedResolution
+import Singularity.Patching
+import Singularity.Frames.Lex
+import Singularity.Frames.GlobalR
+import Singularity.Frames.OneBlowup
+
+/-!
+# The main line
+
+This file is the root of the library `SingularityMain`, the only default target of the package. Its import closure is the main line: the code that the main theorem `resolutionInDim_of_patchedKernelsInDim` uses, the developments that feed its inputs, and the statement files of `Singularity/Statements`. A plain `lake build` builds this closure and nothing else.
+
+A file of the main line goes in one folder for each part of the book (see `docs/layout.md`), and this file imports it, directly or through another file of the main line. The check `scripts/layout.py` fails when a file of `Singularity/Statements` is outside this closure, and when the closure reaches a module of the archive.
+
+## Contents
+
+* The statements: each file of `Singularity/Statements`.
+* The bridges of `Singularity/Scheme`: a strong resolution is a resolution (`Singularity/Scheme/OneBlowup.lean`), and the integral strong form over F-finite fields gives resolution over F-finite and over perfect fields (`Singularity/Scheme/FFiniteResolution.lean`), and the assembly of resolution in every dimension from the patched kernels, `resolutionInDim_of_patchedKernelsInDim` (`Singularity/Scheme/PatchedResolution.lean`).
+* The abstract patching theorem of Chapter 10, `abstractPatchingTheorem_of_steps` (`Singularity/Patching`).
+* Frames and property (R) on the link (`Singularity/Frames`).
+-/

@@ -1,6 +1,6 @@
 name: build
 
-# Build the package on top of the Mathlib cache, check the axioms of each declaration, and upload the record of the build. The record is the input of sing index in tamnd/singularity.
+# Build the main line, the library SingularityMain with the root Singularity/Main.lean, on top of the Mathlib cache. Then check the axioms of each declaration of the main line and upload the record of the build. The archive is not built here: the workflow archive builds it each week. docs/layout.md describes the two libraries.
 on:
   push:
     branches: [main]
@@ -16,37 +16,32 @@ concurrency:
 
 jobs:
   build:
-    name: lake build and the axioms
+    name: lake build SingularityMain and the axioms
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: add swap space
-        # The full build and the export of the record use more memory than the hosted runner has. Without more swap, the runner can lose contact with the server and the job fails with no log. The size is 16 GB, or less when the disk has less free space.
-        run: |
-          free_gb=$(df --output=avail -BG / | tail -1 | tr -dc '0-9')
-          size=$((free_gb - 12))
-          if [ "$size" -gt 16 ]; then size=16; fi
-          if [ "$size" -ge 2 ]; then
-            sudo fallocate -l "${size}G" /swapfile-build
-            sudo chmod 600 /swapfile-build
-            sudo mkswap /swapfile-build
-            sudo swapon /swapfile-build
-          fi
-          free -h
-          df -h /
       - name: install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
           sh elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: get the Mathlib cache
         run: lake exe cache get
+      # The build of the package itself. The key changes with the toolchain, the manifest and the Lean files of the folder Singularity. When no key matches, the newest cache with the same toolchain and manifest is restored, and Lake rebuilds only the modules whose files changed.
+      - name: restore the build of the main line
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lake/build
+          key: lean-main-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ hashFiles('Singularity.lean', 'Singularity/**/*.lean') }}
+          restore-keys: |
+            lean-main-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
       - name: build
         # nice keeps some CPU time free for the runner process, so that it can keep contact with the server during the build.
-        run: nice -n 10 lake build
+        run: nice -n 10 lake build SingularityMain
       - name: check the manifest
         # lake-manifest.json is in the repository and pins Mathlib and its dependencies. Lake reads it and must not change it. A change here means that the pins in lakefile.toml and in the manifest do not agree.
         run: git diff --exit-code -- lake-manifest.json
@@ -55,7 +50,7 @@ jobs:
           COMMIT: ${{ github.sha }}
         run: |
           mkdir -p records
-          if ! lake env lean --run scripts/Export.lean "$COMMIT" v4.35.0 "$(date -u +%Y-%m-%d)" > records/lean.json; then
+          if ! lake env lean --run scripts/Export.lean "$COMMIT" v4.35.0 "$(date -u +%Y-%m-%d)" Singularity.Main > records/lean.json; then
             cat records/lean.json
             exit 1
           fi

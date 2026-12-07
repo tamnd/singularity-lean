@@ -1,6 +1,6 @@
 name = "Singularity"
 version = "0.1.0"
-defaultTargets = ["Singularity"]
+defaultTargets = ["SingularityMain"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -12,8 +12,31 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.35.0"
 
+# The layout of the libraries is described in docs/layout.md. Lake allows libraries whose module trees overlap: when two libraries can build a module, the library declared last in this file builds it. So the order of the three libraries below matters.
+
+# All the modules `Singularity.*`, with the umbrella `Singularity.lean`, which imports the main line and the archive. This library is not a default target. It is here so that Lake can build each module of the folder Singularity, and so that `lake build Singularity` still builds everything.
 [[lean_lib]]
 name = "Singularity"
+
+# The main line: the import closure of `Singularity/Main.lean`. This is the only default target, and the build on each pull request builds only this library.
+[[lean_lib]]
+name = "SingularityMain"
+roots = ["Singularity.Main"]
+
+# The archive: the modules outside the main line that have moved to the folder Archive. A moved module keeps its name, so `Archive/Singularity/Curves/Affine.lean` is still the module `Singularity.Curves.Affine`. Each moved folder needs one glob here. The root `SingularityArchive` imports the umbrella `Singularity`, so `lake build SingularityArchive` builds everything. This library is not a default target. The name `Archive` cannot be used, since Mathlib has a library with that name and claims the modules `Archive.*`.
+[[lean_lib]]
+name = "SingularityArchive"
+srcDir = "Archive"
+roots = ["SingularityArchive"]
+globs = [
+  "SingularityArchive",
+  "Singularity.Bridge.+",
+  "Singularity.Curves.+",
+  "Singularity.Example.+",
+  "Singularity.Fidelity.+",
+  "Singularity.Known.+",
+  "Singularity.Portfolio.+",
+]
 
 # The challenge of `lake comparator` (spec 14, row Q4), in comparator/Challenge.lean. It states the proved theorems again with `sorry`. It is not a default target, and the library Singularity does not import it.
 [[lean_lib]]

@@ -1,6 +1,6 @@
 name: check
 
-# Check the writing rules, the escape hatches of the main tree, the hashes of the statement files, the file formalization.yaml and the workflows. These checks are fast and do not need Lean.
+# Check the writing rules, the escape hatches of the main tree, the layout of the library and the separation of the main line from the archive, the hashes of the statement files, the file formalization.yaml and the workflows. These checks are fast and do not need Lean.
 on:
   push:
     branches: [main]
@@ -28,7 +28,8 @@ jobs:
         run: python3 scripts/style.py
       - name: escape hatches
         run: sh scripts/scan.sh
-      - name: library layout
+      # This step also checks, without Lean, that the main line (the import closure of Singularity/Main.lean) imports nothing from the archive.
+      - name: library layout and the main line
         run: python3 scripts/layout.py
       - name: statement hashes
         run: sha256sum --check --strict manifests/statements.sha256

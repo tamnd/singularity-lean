@@ -38,8 +38,9 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: get the Mathlib cache
         run: lake exe cache get
+      # The library SingularityArchive imports the umbrella Singularity.lean, so this builds the main line and the archive. The default target builds only the main line.
       - name: build
-        run: lake build
+        run: lake build SingularityArchive
       - name: replay
         run: |
           start=$(date +%s)
@@ -118,8 +119,9 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: get the Mathlib cache
         run: lake exe cache get
+      # The library SingularityArchive imports the umbrella Singularity.lean, so this builds the main line and the archive. The default target builds only the main line.
       - name: build
-        run: lake build
+        run: lake build SingularityArchive
       - name: build lean4lean
         run: |
           git clone -q https://github.com/digama0/lean4lean "$RUNNER_TEMP/lean4lean"
@@ -132,7 +134,8 @@ jobs:
       - name: check
         run: |
           start=$(date +%s)
-          (echo Singularity; find Singularity -name '*.lean' | sed 's/\.lean$//; s#/#.#g') | sort | awk -v n="$L4L_PARTS" -v k="${{ matrix.part }}" 'NR % n == k' > "$RUNNER_TEMP/modules.txt"
+          # The modules of the archive keep their names, but their files are in Archive/Singularity.
+          (echo Singularity; find Singularity -name '*.lean'; cd Archive && find Singularity -name '*.lean') | sed 's/\.lean$//; s#/#.#g' | sort | awk -v n="$L4L_PARTS" -v k="${{ matrix.part }}" 'NR % n == k' > "$RUNNER_TEMP/modules.txt"
           echo "$L4L_ALONE" | tr ' ' '\n' | grep . > "$RUNNER_TEMP/alone.txt"
           grep -vxF -f "$RUNNER_TEMP/alone.txt" "$RUNNER_TEMP/modules.txt" > "$RUNNER_TEMP/shared.txt" || true
           grep -xF -f "$RUNNER_TEMP/alone.txt" "$RUNNER_TEMP/modules.txt" > "$RUNNER_TEMP/single.txt" || true
@@ -171,8 +174,9 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: get the Mathlib cache
         run: lake exe cache get
+      # The library SingularityArchive imports the umbrella Singularity.lean, so this builds the main line and the archive. The default target builds only the main line.
       - name: build
-        run: lake build
+        run: lake build SingularityArchive
       - name: build nanoda
         run: |
           git clone -q https://github.com/ammkrn/nanoda_lib "$RUNNER_TEMP/nanoda_lib"
@@ -335,11 +339,11 @@ jobs:
           sudo apt-get install -y -q bubblewrap
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all true
-      # The sandbox of the comparator hides the home directories, binds the project directory base read-only and lets only base/.lake be written. The base package requires Singularity at the path "..", which is outside the sandbox. This step copies the sources of Singularity into base/.lake/singularity-src and changes the path of the require to that directory, so that the comparator builds Singularity in the sandbox too.
+      # The sandbox of the comparator hides the home directories, binds the project directory base read-only and lets only base/.lake be written. The base package requires Singularity at the path "..", which is outside the sandbox. This step copies the sources of Singularity, with the folder Archive, into base/.lake/singularity-src and changes the path of the require to that directory, so that the comparator builds Singularity in the sandbox too.
       - name: put Singularity in the sandbox
         run: |
           mkdir -p .lake/singularity-src
-          cp -R ../Singularity ../Singularity.lean ../lakefile.toml ../lean-toolchain ../comparator .lake/singularity-src/
+          cp -R ../Singularity ../Singularity.lean ../Archive ../lakefile.toml ../lean-toolchain ../comparator .lake/singularity-src/
           sed -i 's|^path = "\.\."$|path = ".lake/singularity-src"|' lakefile.toml
           grep -q '^path = ".lake/singularity-src"$' lakefile.toml
       # The Mathlib cache writes lake-manifest.json, which the comparator needs.
