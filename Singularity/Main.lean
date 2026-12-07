@@ -42,6 +42,7 @@ import Singularity.Frames.LinkPatching
 import Singularity.Frames.Reduction
 import Singularity.Frames.FramePatching
 import Singularity.Frames.RationalRank
+import Singularity.Frames.Conductor
 
 /-!
 # The main line
