@@ -623,6 +623,34 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.2.2. The invariant mu(A) = (n(A), m(A), j(A)) of a link frame, ordered lexicographically.'
+    - name: Singularity.LinkFrame.CubeFrame.logCoordOf
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The coordinate l_v(z) of a point of the link of a cube frame, and 0 if v is not a variable of the frame.'
+    - name: Singularity.LinkFrame.CubeFrame.cubeCoords
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The first i cube coordinates of a point of the link of a cube frame.'
+    - name: Singularity.LinkFrame.CubeFrame.IsOver
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. A point of the link of a cube frame lies over a point of a given set of the link of the frame.'
+    - name: Singularity.LinkFrame.IsChainExtension
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. A flow can extend the chain of a frame near a point: it is equivariant for the torus up to a character and compatible with the boundary at the point. Normalization by the flows of the chain is not stated, since the sources do not define it.'
+    - name: Singularity.LinkFrame.HasPropertyRAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 8.4.1. Property (R) at a point of the link: (R1) a chart near the level fibre, (R2) charts over boxes on cube frames with the stable chart relation, (R3) a new approximate additive flow that raises the transcendence degree of the orbit field when the codimension is positive.'
+    - name: Singularity.PropertyRAtInDim
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Every link frame over k of effective dimension at most n has property (R) at every valuative point of its link. The hypothesis of Theorems 8.5.1 and 11.2.4.'
+    - name: Singularity.PropertyRAtOfLinkInputsFFiniteInDim
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Proposition 8.4.3 over F-finite fields: Statements M, F and C over F-finite fields give property (R) at every valuative point of every link frame of effective dimension at most n. This is a definition of a proposition.'
     - name: Singularity.completeTransform
       kind: definition
       status: proved
