@@ -114,12 +114,14 @@ variable (v a) in
 def HasseConst (f : K[X]) : Prop :=
   ∀ j ∈ Finset.Icc 1 f.natDegree, ValEventuallyConst v a (hasseDeriv j f)
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 /-- If each polynomial of degree smaller than `deg f` has an eventually constant value, then the Hasse derivatives of `f` of order `j ≥ 1` have eventually constant values. -/
 theorem hasseConst_of_lt {f : K[X]}
     (h : ∀ g : K[X], g.natDegree < f.natDegree → ValEventuallyConst v a g) : HasseConst v a f :=
   fun j hj => h _ (lt_of_le_of_lt (natDegree_hasseDeriv_le f j)
     (by have := (Finset.mem_Icc.1 hj).1; have := (Finset.mem_Icc.1 hj).2; omega))
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem HasseConst.sub_C {f : K[X]} (hf : HasseConst v a f) (c : K) : HasseConst v a (f - C c) := by
   intro j hj
   rw [natDegree_sub_C] at hj

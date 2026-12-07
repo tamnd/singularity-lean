@@ -103,6 +103,7 @@ theorem ne_one : q ≠ 1 := by
   rw [h, natDegree_one] at this
   exact lt_irrefl 0 this
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem ne_zero : q ≠ 0 :=
   hq.monic.ne_zero
 
@@ -153,9 +154,11 @@ variable {q : K[X]}
 noncomputable abbrev rep (hq : IsMinimalPoly v a q) : AdjoinRoot q →ₗ[K] K[X] :=
   AdjoinRoot.modByMonicHom hq.monic
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem rep_mk (hq : IsMinimalPoly v a q) (f : K[X]) : rep hq (AdjoinRoot.mk q f) = f %ₘ q :=
   AdjoinRoot.modByMonicHom_mk hq.monic f
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem mk_rep (hq : IsMinimalPoly v a q) (y : AdjoinRoot q) : AdjoinRoot.mk q (rep hq y) = y :=
   AdjoinRoot.mk_leftInverse hq.monic y
 
@@ -310,6 +313,7 @@ section Roots
 
 variable {L : Type*} [Field L] [Algebra K L] {u : Valuation L Γ₀}
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 /-- A product of factors `b n - γ` with eventually constant values has an eventually constant value. -/
 theorem exists_eventually_eval_prod_eq {b : ι → L} (s : Multiset L)
     (hs : ∀ γ ∈ s, ∃ c, ∀ᶠ n in atTop, u (b n - γ) = c) :
