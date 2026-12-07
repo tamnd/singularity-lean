@@ -51290,3 +51290,111 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 9.1 of the handbook: Tc of the unit ideal is the unit ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.apply_eq_one_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.2 of the handbook: a multiplicative seminorm bounded by 1 is 1 on units. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seminormIdeal_span_eq_iSup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.2 of the handbook: the value of the ideal spanned by a set is the supremum of the values of its elements, for a multiplicative seminorm bounded by 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seminorm_sum_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.2 of the handbook: a finite sum of elements of value at most c has value at most c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seminorm_sum_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.2 of the handbook: a finite sum of elements of value less than c has value less than c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seminorm_add_eq_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.2 of the handbook: if v(y) < v(x) then v(x + y) = v(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.gaussValue
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.2.1 of the handbook: the Gauss point at one element, the supremum of the values of the Taylor coefficients.'
+    - name: Singularity.gaussIdealValue
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.2.1 of the handbook: the value of an ideal at the Gauss point.'
+    - name: Singularity.TaylorControls
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.2.3 of the handbook: the inequality of control for one seminorm and one Taylor map.'
+    - name: Singularity.gaussValue_add_le_max
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(1) of the handbook: the Gauss value is ultrametric. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.gaussValue_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(1) of the handbook: the Gauss value is at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.le_gaussValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(1) of the handbook: the Gauss value dominates the seminorm. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.gaussIdealValue_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(4) of the handbook: the value of J at the Gauss point is the value of Tc(J). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seminormIdeal_le_gaussIdealValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(4) of the handbook: the value of J is at most its value at the Gauss point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.taylorControls_iff_gaussIdealValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.4 of the handbook: control holds exactly when J has the same value at the seminorm and at the Gauss point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.taylorControls_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.5(2) of the handbook: control of two ideals gives control of their sum. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.taylorControls_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.5(4) of the handbook: the unit ideal is always controlled. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_coeff_eq_gaussValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(1) of the handbook: over a noetherian ring the supremum defining the Gauss value is attained. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.gaussValue_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(1) of the handbook: the Gauss value is multiplicative, by the Gauss lemma for a monomial order. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.taylorGaussSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.2.1 and Proposition 9.2.2(1) of the handbook: the Gauss point as a multiplicative seminorm.'
+    - name: Singularity.taylorGaussSeminorm_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(1) of the handbook: the Gauss point is bounded by 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.le_taylorGaussSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(1) of the handbook: the Gauss point dominates the seminorm. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seminormIdeal_taylorGaussSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(4) of the handbook: the value of J at the Gauss point is the value of Tc(J). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seminormIdeal_le_taylorGaussSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(4) of the handbook: the value of J is at most its value at the Gauss point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.taylorControls_iff_taylorGaussSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.4 of the handbook, for the Gauss seminorm. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.controls_iff_gaussIdealValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.4 of the handbook at a point of the link: a model controls J at w exactly when J has the same value at a point over w and at the Gauss point of a log Taylor map there. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.norm_le_gaussIdealValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(4) of the handbook at a point of the link: the value of J is at most its value at the Gauss point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorControls.eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.4 of the handbook: when control holds, the value of Tc(J) equals the value of J. The axioms are propext, Classical.choice and Quot.sound.'
