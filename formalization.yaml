@@ -1594,7 +1594,7 @@ status:
     - name: Singularity.RegularSubdivisionExists
       kind: statement
       status: open
-      note: 'Milestone M2, issue #1432. Theorem 6.5.3(3): every fan has a regular projective subdivision by a sequence of star subdivisions, in every characteristic. Not yet proved here. This is a definition of a proposition.'
+      note: 'Milestone M2, issue #1432. Theorem 6.5.3(3): every fan has a regular projective subdivision by a sequence of star subdivisions, in every characteristic. Proved for fans of simplicial cones as Singularity.RegularSubdivisionExists.simplicial; the general case is not yet proved here. This is a definition of a proposition.'
     - name: Singularity.PerronZariskiBases
       kind: statement
       status: proved
@@ -1783,6 +1783,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 6.5.3(2): if F1 subdivides F and is projective over F, and F2 subdivides F1 and is projective over F1, then F2 is projective over F, with support function the first plus a small rational multiple of the second.'
+    - name: Singularity.Toric.isProjectiveOver_self
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. A fan of simplicial cones is projective over itself, with support function 0.'
+    - name: Singularity.RegularSubdivisionExists.simplicial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.5.3(3) for fans of simplicial cones: a regular fan is reached by star subdivisions, and along every such sequence each fan is simplicial, subdivides F, is projective over F and keeps the regular cones of F. The general statement Singularity.RegularSubdivisionExists stays open.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
