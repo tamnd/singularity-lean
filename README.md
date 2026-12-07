@@ -1109,6 +1109,7 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Singularity/Patching/Slice.lean` | Lemma 10.3.6, slicing: a model on a larger set of variables gives one on a smaller set along the graphs of PL functions (`slice_one`, `slice`, `slice_interior`) |
 | `Singularity/Patching/HypersurfaceJoin.lean` | Proposition 10.4.2, spheres give joins: `Sph(i, k + 1)` implies `Hyp(i, k)` (`hypersurfaceJoin_of_sphereFilling`, `hypersurfaceJoinOfSphereFilling`) |
 | `Singularity/Patching/PointFilling.lean` | Proposition 10.4.4, filling near a level fibre: `Pt(i, k)` holds whenever `i + 1 ≤ k` (`pointFilling`, `pointFillingHolds`) |
+| `Singularity/Patching/SphereFilling.lean` | Proposition 10.4.3, point fillings and joins give spheres: `Pt(i, k)` and `Hyp(i + 1, k)` imply `Sph(i, k)` (`sphereFilling_of_pointFilling`, `sphereFillingOfPointFilling`) |
 | `Singularity/Patching/Four.lean` | Definition 10.4.1, the statements `SphereFilling`, `HypersurfaceJoin`, `PointFilling` and `GlobalModels`, the vacuous case of `SphereFilling`, and the statements of Propositions 10.4.2, 10.4.3 and 10.4.4 as named hypotheses |
 | `Singularity/Patching/Global.lean` | Proposition 10.4.5, `globalModels_of_hypersurfaceJoin`: `Hyp(0, k)` gives `Glob(k)` |
 | `Singularity/Patching/Main.lean` | the descending induction and Theorem 10.2.1 from Propositions 10.4.2, 10.4.3 and 10.4.4 (`abstractPatchingTheorem_of_steps`) |

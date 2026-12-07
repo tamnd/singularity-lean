@@ -131,7 +131,7 @@ def HypersurfaceJoinOfSphereFilling : Prop :=
   ∀ (G : PatchingSystem.{u, v}) (D : ℕ), G.Hypotheses D → ∀ i k : ℕ,
     G.SphereFilling i (k + 1) → G.HypersurfaceJoin i k
 
-/-- The statement of Proposition 10.4.3 (point fillings and joins give spheres): `Pt(i, k)` and `Hyp(i + 1, k)` imply `Sph(i, k)`. The book proves it from P1 and P7 with Lemmas 10.3.1(e), 10.3.2, 10.3.4 and 10.3.5. It is not yet formalized and is a hypothesis of `Patching.abstractPatchingTheorem_of_steps`. -/
+/-- The statement of Proposition 10.4.3 (point fillings and joins give spheres): `Pt(i, k)` and `Hyp(i + 1, k)` imply `Sph(i, k)`. The book proves it from P1 and P7 with Lemmas 10.3.1(e), 10.3.2, 10.3.4 and 10.3.5. It is proved as `Patching.sphereFillingOfPointFilling` in `Singularity.Patching.SphereFilling`. -/
 def SphereFillingOfPointFilling : Prop :=
   ∀ (G : PatchingSystem.{u, v}) (D : ℕ), G.Hypotheses D → ∀ i k : ℕ,
     G.PointFilling i k → G.HypersurfaceJoin (i + 1) k → G.SphereFilling i k

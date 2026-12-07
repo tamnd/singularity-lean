@@ -50526,6 +50526,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook: the statement PointFillingHolds holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.familyPrincipalization_finset
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, P7 for a family indexed by a finite set instead of Fin n, used in the proof of Proposition 10.4.3 of the handbook. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.exists_bump_of_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.1(e) of the handbook in the form of Step 2 of the proof of Proposition 10.4.3: a bump at a level fibre whose sublevel set pulls back into two given open sets over two compact sets. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.exists_local_fill
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook, Step 1: near one level fibre, a cutoff along a collar, P7 and Pt(i, k) give a model that is valid over the box and matches the given model on its boundary. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.exists_join
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook, Step 4: the local models are joined one bump at a time by Hyp(i + 1, k) and Lemma 10.3.5(a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.sphereFilling_of_pointFilling
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook: under P1 and P7, Pt(i, k) and Hyp(i + 1, k) imply Sph(i, k). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.sphereFillingOfPointFilling
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook: the statement SphereFillingOfPointFilling holds. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.SphereFilling
       kind: definition
       status: proved
@@ -50548,8 +50572,8 @@ status:
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.2 of the handbook: Sph(i, k + 1) implies Hyp(i, k). This is a definition of a proposition, not an axiom. It is proved as Singularity.Patching.hypersurfaceJoinOfSphereFilling.'
     - name: Singularity.Patching.SphereFillingOfPointFilling
       kind: statement
-      status: open
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook: Pt(i, k) and Hyp(i + 1, k) imply Sph(i, k). This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open).'
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook: Pt(i, k) and Hyp(i + 1, k) imply Sph(i, k). This is a definition of a proposition, not an axiom. It is proved as Singularity.Patching.sphereFillingOfPointFilling.'
     - name: Singularity.Patching.PointFillingHolds
       kind: statement
       status: proved
