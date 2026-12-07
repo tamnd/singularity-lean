@@ -9,20 +9,18 @@ import Singularity.Monomialization.Valuation.Extension
 /-!
 # Immediate extensions and limits of pseudo-Cauchy sequences
 
-This file proves Theorem 4.6.4(a) and one direction of Corollary 4.6.5(a) of Volume 10 of the handbook, for the definitions of `Singularity/Monomialization/Valuation/Extension.lean`. The other direction of Corollary 4.6.5(a) is proved from Theorem 4.6.4(c) and (d), which are a named input here.
+This file proves Theorem 4.6.4(a) and one direction of Corollary 4.6.5(a) of Volume 10 of the handbook, for the definitions of `Singularity/Monomialization/Valuation/Extension.lean`. The other direction of Corollary 4.6.5(a) needs Theorem 4.6.4(c) and (d), and it is in `Singularity/Monomialization/Valuation/KaplanskyExtension.lean`.
 
 ## Main results
 
 * `Singularity.Monomialization.exists_isPseudoCauchy_isPseudoLimit`: Theorem 4.6.4(a). Let `(L, w) / (K, v)` be immediate and `x ∈ L \ K`. Then `x` is a limit of a pseudo-Cauchy sequence in `K` that has no limit in `K`.
 * `Singularity.Monomialization.ApproxRecord.noMaxOrder`: the first statement of Theorem 4.6.4(a), in the form used for the sequence: the set `w(x - K)` has no largest element.
 * `Singularity.Monomialization.isMaximallyComplete_of_forall_exists_isPseudoLimit`: Corollary 4.6.5(a), the direction "if". If every pseudo-Cauchy sequence in `K` has a limit in `K`, then `(K, v)` is maximal.
-* `Singularity.Monomialization.isMaximallyComplete_iff`: Corollary 4.6.5(a), given the named input.
 * `Singularity.Monomialization.SatisfiesHypothesisA`: Definition 5.2.1, Kaplansky's hypothesis A.
 * `Singularity.Monomialization.IsMaximalImmediateExtension`: a maximal immediate extension.
 
 ## Named inputs
 
-* `Singularity.Monomialization.KaplanskyLimitExtension`: Theorem 4.6.4(c) and (d). A pseudo-Cauchy sequence in `K` without a limit in `K` has a limit in an immediate extension of `K`.
 * `Singularity.Monomialization.KaplanskyUniqueness`: Kaplansky's uniqueness theorem, Appendix A.4.15 [Kap42, Theorem 5], cited by the book.
 
 ## The proof
@@ -31,7 +29,7 @@ The book takes a well-ordered cofinal subset of `w(x - K)`. Here the sequence is
 
 ## What is not proved
 
-Parts (b), (c) and (d) of Theorem 4.6.4 are not proved here. The direction "only if" of Corollary 4.6.5(a) uses (c) and (d) through the named input `KaplanskyLimitExtension`. Corollary 4.6.5(b) is not proved. Corollary 4.6.5(c) is in `Singularity/Monomialization/Valuation/MaximalImmediate.lean`. Kaplansky's uniqueness theorem for maximal immediate extensions under hypothesis A [Kap42, Theorem 5] is cited by the book as Appendix A.4.15, and it is the named input `KaplanskyUniqueness`.
+Parts (b), (c) and (d) of Theorem 4.6.4, the direction "only if" of Corollary 4.6.5(a) and Corollary 4.6.5(b) are in `Singularity/Monomialization/Valuation/KaplanskyExtension.lean`. Corollary 4.6.5(c) is in `Singularity/Monomialization/Valuation/MaximalImmediate.lean`. Kaplansky's uniqueness theorem for maximal immediate extensions under hypothesis A [Kap42, Theorem 5] is cited by the book as Appendix A.4.15, and it is the named input `KaplanskyUniqueness`.
 
 ## References
 
@@ -239,10 +237,10 @@ theorem isPseudoCauchy_iff_of_isEquiv {Γ₁ : Type*} [LinearOrderedCommGroupWit
 
 variable [SuccOrder ι]
 
-/-- Equivalent valuations have the same limits in `K` of a sequence. -/
+/-- Equivalent valuations of `L` have the same limits of a sequence in `K`. -/
 theorem isPseudoLimit_iff_of_isEquiv {Γ₁ : Type*} [LinearOrderedCommGroupWithZero Γ₁]
-    {v₁ : Valuation K Γ₀} {v₂ : Valuation K Γ₁} (h : v₁.IsEquiv v₂) (a : ι → K) (y : K) :
-    IsPseudoLimit v₁ a y ↔ IsPseudoLimit v₂ a y :=
+    {w₁ : Valuation L Γ₀} {w₂ : Valuation L Γ₁} (h : w₁.IsEquiv w₂) (a : ι → K) (x : L) :
+    IsPseudoLimit w₁ a x ↔ IsPseudoLimit w₂ a x :=
   exists_congr fun _ => forall_congr' fun _ => imp_congr_right fun _ => Valuation.IsEquiv.eq_iff h
 
 /-- An element `y ∈ K` is a limit of a sequence for the restriction of `w` to `K` if and only if its image in `L` is a limit for `w`. -/
@@ -307,27 +305,6 @@ theorem isMaximallyComplete_of_forall_exists_isPseudoLimit (v : Valuation K Γ�
   obtain ⟨ι, _, _, _, _, _, a, hc, -, hno⟩ := exists_isPseudoCauchy_isPseudoLimit hext hW hx
   obtain ⟨y, hy⟩ := h ι a hc
   exact hno y hy
-
-variable (K) in
-/-- **Theorem 4.6.4(c) and (d) (Kaplansky [Kap42, Theorems 2 and 3])**, as a named input, in the form used by Corollary 4.6.5(a). Every pseudo-Cauchy sequence in `(K, v)` without a limit in `K` has a limit `x` in an immediate extension `(L, w)` of `(K, v)`. The book proves it with `L = K(T)` for a sequence of transcendental type (part (c)) and cites [Kap42, Theorem 3] for `L = K(a)`, `a` a root of a polynomial of least degree, for a sequence of algebraic type (part (d)). The ℕ-indexed forms of [Kap42, Theorems 2 and 3] are in `Singularity/Valuation/Kaplansky`. -/
-def KaplanskyLimitExtension (v : Valuation K Γ₀) : Prop :=
-  ∀ (ι : Type u) [LinearOrder ι] [SuccOrder ι] [WellFoundedLT ι] [NoMaxOrder ι] [Nonempty ι]
-    (a : ι → K), IsPseudoCauchy v a → (∀ y, ¬ IsPseudoLimit v a y) →
-    ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (W : ValuationSubring L) (x : L),
-      IsExtension v.valuationSubring W ∧ IsImmediate K W ∧ IsPseudoLimit W.valuation a x
-
-/-- **Corollary 4.6.5(a).** Given Theorem 4.6.4(c) and (d) (`KaplanskyLimitExtension`), the valued field `(K, v)` is maximal if and only if every pseudo-Cauchy sequence in `K` has a limit in `K`. The direction "if" does not use the named input: `isMaximallyComplete_of_forall_exists_isPseudoLimit`. -/
-theorem isMaximallyComplete_iff (v : Valuation K Γ₀) (hK : KaplanskyLimitExtension K v) :
-    IsMaximallyComplete v.valuationSubring ↔
-      ∀ (ι : Type u) [LinearOrder ι] [SuccOrder ι] [WellFoundedLT ι] [NoMaxOrder ι]
-        [Nonempty ι] (a : ι → K), IsPseudoCauchy v a → ∃ y, IsPseudoLimit v a y := by
-  refine ⟨fun hmax ι _ _ _ _ _ a ha => ?_, isMaximallyComplete_of_forall_exists_isPseudoLimit v⟩
-  by_contra hno
-  push Not at hno
-  obtain ⟨L, _, _, W, x, hext, hW, hx⟩ := hK ι a ha hno
-  obtain ⟨y, rfl⟩ := hmax L W hext hW x
-  exact hno y ((isPseudoLimit_iff_of_isEquiv (isEquiv_comap_of_isExtension hext) _ _).mp
-    ((isPseudoLimit_comap_iff _ _ _).mpr hx))
 
 end Kaplansky
 
