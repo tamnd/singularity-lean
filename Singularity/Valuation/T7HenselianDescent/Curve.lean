@@ -9,21 +9,16 @@ import Mathlib.Algebra.MvPolynomial.PDeriv
 /-!
 # The curve of `Φ₂` and the ruling by `x₂/x₃` (Section 11.60, second part)
 
-This file is part of the work on Target T7, box B7 of issue #685. It proves the algebraic and
-arithmetic core of Propositions 11.60.6 and 11.60.7 of the handbook, for
-`Φ₂ = x₃ (x₂^{p-1} + x₃^{p-1})`.
+This file is part of the work on Target T7, box B7 of issue #685. It proves the algebraic and arithmetic core of Propositions 11.60.6 and 11.60.7 of the handbook, for `Φ₂ = x₃ (x₂^{p-1} + x₃^{p-1})`.
 
 ## Main results
 
 * `curve_w`, `curve_x2_pow`: `w^p + w = Φ₂/x₂^p` for `w = x₃/x₂`, so `x₂^p ∈ K₀(w)`.
-* `curve_sub_pow`, `curve_s_pow`, `curve_x2_eq`, `curve_x3_eq`: the parametrization of
-  Proposition 11.60.6, part 2, over `K₀(c)` with `c^p = Φ₂`.
-* `curve_local_eq`: `x₃^p - Φ₂ = -x₂^{p-1} x₃`, so the maximal ideal at the point `x₂ = 0` is
-  `(x₂)`.
+* `curve_sub_pow`, `curve_s_pow`, `curve_x2_eq`, `curve_x3_eq`: the parametrization of Proposition 11.60.6, part 2, over `K₀(c)` with `c^p = Φ₂`.
+* `curve_local_eq`: `x₃^p - Φ₂ = -x₂^{p-1} x₃`, so the maximal ideal at the point `x₂ = 0` is `(x₂)`.
 * `curve_singular`: the curve `x₃^p + x₂^{p-1} x₃ - c^p` has the singular point `(0, c)`.
 * `one_le_genus`: `(p - 1)(p - 2)/2 ≥ 1` for `p ≥ 3`.
-* `derivation_zpow`, `derivation_eq_zero_of_mem_closure`, `dvd_of_derivation_mul_zpow`,
-  `curve_part3_ratio`: the differential argument of Proposition 11.60.6, part 3.
+* `derivation_zpow`, `derivation_eq_zero_of_mem_closure`, `dvd_of_derivation_mul_zpow`, `curve_part3_ratio`: the differential argument of Proposition 11.60.6, part 3.
 * `ruling_phi2`, `ruling_b5`, `val_eta0`: Proposition 11.60.7, part 1.
 * `zsmul_mem_iff_dvd`, `pSq_mem_iff_dvd`: Proposition 11.60.7, part 2.
 * `mem_sup_zmultiples_iff`, `ruling_part3`, `ruling_j_unique`, `ruling_line`: part 3.
@@ -31,14 +26,7 @@ arithmetic core of Propositions 11.60.6 and 11.60.7 of the handbook, for
 
 ## What is not proved here
 
-The cohomology of plane curves, the Jacobian criterion, regular projective models, genus, the
-lemma of Gauss for `K₀[x₂, x₃]`, Kähler differentials of function fields, and the extension of
-derivations along a finite separable extension are not in Mathlib in the form needed. The
-theorems take as hypotheses the derivations that the handbook gets from the basis
-`dU, dV, ω, dy` of `Ω_{E'}`, and the factor `λ` with `d f₀ = λ d b_R` from Section 11.54. The
-step from `r^p ∈ K` to `r ∈ K` uses `T7KummerChart.mem_range_of_pow_eq` and the algebraic
-closedness of `K` in `K(y)`, which is a hypothesis of the handbook proof. Theorem 11.54.3 and
-unobstructed steps are not used here.
+The cohomology of plane curves, the Jacobian criterion, regular projective models, genus, the Gauss lemma for `K₀[x₂, x₃]`, Kähler differentials of function fields, and the extension of derivations along a finite separable extension are not in Mathlib in the form needed. The theorems take as hypotheses the derivations that the handbook gets from the basis `dU, dV, ω, dy` of `Ω_{E'}`, and the factor `λ` with `d f₀ = λ d b_R` from Section 11.54. The step from `r^p ∈ K` to `r ∈ K` uses `T7KummerChart.mem_range_of_pow_eq` and the algebraic closedness of `K` in `K(y)`, which is a hypothesis of the handbook proof. Theorem 11.54.3 and unobstructed steps are not used here.
 -/
 
 namespace Singularity
@@ -59,23 +47,20 @@ theorem curve_w (hp : 1 ≤ p) {x₂ x₃ : E} (hx₂ : x₂ ≠ 0) :
   field_simp
   ring
 
-/-- Proposition 11.60.6, part 2. `x₂^p = Φ₂/(w^p + w)`, so `E' = K₀(w)(x₂)` is purely
-inseparable over `K₀(w)`. -/
+/-- Proposition 11.60.6, part 2. `x₂^p = Φ₂/(w^p + w)`, so `E' = K₀(w)(x₂)` is purely inseparable over `K₀(w)`. -/
 theorem curve_x2_pow (hp : 1 ≤ p) {x₂ x₃ : E} (hx₂ : x₂ ≠ 0)
     (hw : (x₃ / x₂) ^ p + x₃ / x₂ ≠ 0) :
     x₂ ^ p = (x₃ ^ p + x₂ ^ (p - 1) * x₃) / ((x₃ / x₂) ^ p + x₃ / x₂) := by
   rw [eq_div_iff hw, curve_w hp hx₂, mul_div_cancel₀ _ (pow_ne_zero p hx₂)]
 
-/-- Proposition 11.60.6, part 1. On the curve, `x₃^p - Φ₂ = -x₂^{p-1} x₃`. So the maximal ideal
-`(x₂, x₃^p - Φ₂)` of the point with `x₂ = 0` is `(x₂)`. -/
+/-- Proposition 11.60.6, part 1. On the curve, `x₃^p - Φ₂ = -x₂^{p-1} x₃`. So the maximal ideal `(x₂, x₃^p - Φ₂)` of the point with `x₂ = 0` is `(x₂)`. -/
 theorem curve_local_eq (x₂ x₃ : E) :
     x₃ ^ p - (x₃ ^ p + x₂ ^ (p - 1) * x₃) = -(x₂ ^ (p - 1) * x₃) := by
   ring
 
 variable [hp : Fact p.Prime] [CharP E p]
 
-/-- Proposition 11.60.6, part 2. In characteristic `p`, with `c^p = Φ₂`,
-`(x₃ - c)^p = -x₂^{p-1} x₃`. -/
+/-- Proposition 11.60.6, part 2. In characteristic `p`, with `c^p = Φ₂`, `(x₃ - c)^p = -x₂^{p-1} x₃`. -/
 theorem curve_sub_pow {x₂ x₃ c : E} (hc : c ^ p = x₃ ^ p + x₂ ^ (p - 1) * x₃) :
     (x₃ - c) ^ p = -(x₂ ^ (p - 1) * x₃) := by
   rw [sub_pow_char, hc]
@@ -133,8 +118,7 @@ theorem curve_x3_eq {x₂ x₃ c : E} (hx₂ : x₂ ≠ 0) (hc0 : c ≠ 0)
   calc x₃ * (s ^ q + 1) = -(x₂ * (s ^ q + 1) * s) * s ^ q := by rw [hx₃]; ring
     _ = c * s ^ q := by rw [h']; ring
 
-/-- Proposition 11.60.6, part 2. Over `K₀(c)` the curve `x₃^p + x₂^{p-1} x₃ - c^p` has the
-point `(0, c)`, where it and both partial derivatives vanish. So it is not smooth. -/
+/-- Proposition 11.60.6, part 2. Over `K₀(c)` the curve `x₃^p + x₂^{p-1} x₃ - c^p` has the point `(0, c)`, where it and both partial derivatives vanish. So it is not smooth. -/
 theorem curve_singular {K : Type*} [Field K] [CharP K p] (hp3 : 3 ≤ p) (c : K) :
     let F : MvPolynomial (Fin 2) K :=
       MvPolynomial.X 1 ^ p + MvPolynomial.X 0 ^ (p - 1) * MvPolynomial.X 1 -
@@ -153,8 +137,7 @@ theorem curve_singular {K : Type*} [Field K] [CharP K p] (hp3 : 3 ≤ p) (c : K)
 
 end CurveOfPhi2
 
-/-- Proposition 11.60.6, part 1. The arithmetic genus `(p - 1)(p - 2)/2` is at least `1` for
-`p ≥ 3`. -/
+/-- Proposition 11.60.6, part 1. The arithmetic genus `(p - 1)(p - 2)/2` is at least `1` for `p ≥ 3`. -/
 theorem one_le_genus {p : ℕ} (hp : 3 ≤ p) : 1 ≤ (p - 1) * (p - 2) / 2 := by
   rw [Nat.le_div_iff_mul_le (by norm_num)]
   have h1 : 2 ≤ p - 1 := by omega
@@ -174,8 +157,7 @@ theorem derivation_zpow {y : E} (hy : y ≠ 0) (j : ℤ) :
   rw [← smul_logForm D (zpow_ne_zero j hy), h, logForm, zsmul_eq_mul, smul_eq_mul,
     smul_eq_mul]
 
-/-- The elements with `D x = 0` form a subfield. So if `D` kills all `p`-th powers and `b`, it
-kills each element of the field `E^p(b)`. -/
+/-- The elements with `D x = 0` form a subfield. So if `D` kills all `p`-th powers and `b`, it kills each element of the field `E^p(b)`. -/
 theorem derivation_eq_zero_of_mem_closure (S : Set E) (hS : ∀ s ∈ S, D s = 0) :
     ∀ x ∈ Subfield.closure S, D x = 0 := by
   intro x hx
@@ -192,8 +174,7 @@ theorem derivation_eq_zero_of_mem_closure (S : Set E) (hS : ∀ s ∈ S, D s = 0
       exact ((mul_eq_zero.1 h.symm).resolve_left h0)
   | mul a b _ _ ha hb => rw [D.leibniz, ha, hb, smul_zero, smul_zero, add_zero]
 
-/-- Proposition 11.60.6, part 3, the step `p ∣ j`. Let `D` be a derivation with `D g = 0` and
-`D y = 1`, for example the derivative in `y` over `K`. If `D (g y^j) = 0`, then `p ∣ j`. -/
+/-- Proposition 11.60.6, part 3, the step `p ∣ j`. Let `D` be a derivation with `D g = 0` and `D y = 1`, for example the derivative in `y` over `K`. If `D (g y^j) = 0`, then `p ∣ j`. -/
 theorem dvd_of_derivation_mul_zpow {p : ℕ} [CharP E p] {g y : E} (hg : g ≠ 0) (hy : y ≠ 0)
     (hDg : D g = 0) (hDy : D y = 1) {j : ℤ} (h : D (g * y ^ j) = 0) : (p : ℤ) ∣ j := by
   rw [D.leibniz, hDg, smul_zero, add_zero, derivation_zpow D hy, hDy, mul_one, smul_eq_mul]
@@ -205,9 +186,7 @@ theorem dvd_of_derivation_mul_zpow {p : ℕ} [CharP E p] {g y : E} (hg : g ≠ 0
     exact (mul_eq_zero.1 this).resolve_right hne
   exact (CharP.intCast_eq_zero_iff E p j).1 hj
 
-/-- Proposition 11.60.6, part 3, `b_R ∉ E'^p` and `p ∣ j` together. If `D` kills `K ∋ U, V, g`,
-`D y = 1`, and `g y^j` lies in the field generated by the `p`-th powers and
-`b_R = U + r^p V`, then `p ∣ j`. -/
+/-- Proposition 11.60.6, part 3, `b_R ∉ E'^p` and `p ∣ j` together. If `D` kills `K ∋ U, V, g`, `D y = 1`, and `g y^j` lies in the field generated by the `p`-th powers and `b_R = U + r^p V`, then `p ∣ j`. -/
 theorem curve_part3_dvd {p : ℕ} [CharP E p] {g y U V r : E} (hg : g ≠ 0) (hy : y ≠ 0)
     (hDg : D g = 0) (hDy : D y = 1) (hDU : D U = 0) (hDV : D V = 0) {j : ℤ}
     (hmem : g * y ^ j ∈ Subfield.closure (insert (U + r ^ p * V) (Set.range (· ^ p)))) :
@@ -220,11 +199,7 @@ theorem curve_part3_dvd {p : ℕ} [CharP E p] {g y U V r : E} (hg : g ≠ 0) (hy
   · rw [map_add, D.leibniz, hDU, hDV, hpow, smul_zero, smul_zero, add_zero]
   · exact hpow x
 
-/-- Proposition 11.60.6, part 3, the ratio `r^p = β/α`. Let `D₁, D₂` be derivations with
-`D_i y = 0`, `D₁ U = 1`, `D₁ V = 0`, `D₂ U = 0`, `D₂ V = 1`, and let `D_i f₀ = λ D_i b_R` with
-`λ ≠ 0` for `f₀ = g y^j` and `b_R = U + r^p V`. Then `D₁ g ≠ 0` and `r^p D₁ g = D₂ g`. In the
-handbook `D_i` are the coordinates on `dU, dV` of the basis of `Ω_{E'}`, so `D_i g ∈ K` and
-`r^p ∈ K`. -/
+/-- Proposition 11.60.6, part 3, the ratio `r^p = β/α`. Let `D₁, D₂` be derivations with `D_i y = 0`, `D₁ U = 1`, `D₁ V = 0`, `D₂ U = 0`, `D₂ V = 1`, and let `D_i f₀ = λ D_i b_R` with `λ ≠ 0` for `f₀ = g y^j` and `b_R = U + r^p V`. Then `D₁ g ≠ 0` and `r^p D₁ g = D₂ g`. In the handbook `D_i` are the coordinates on `dU, dV` of the basis of `Ω_{E'}`, so `D_i g ∈ K` and `r^p ∈ K`. -/
 theorem curve_part3_ratio {p : ℕ} [CharP E p] (D₁ D₂ : Derivation R E E) {g y U V r μ : E}
     (hy : y ≠ 0) (hμ : μ ≠ 0) (h1y : D₁ y = 0) (h2y : D₂ y = 0) (h1U : D₁ U = 1)
     (h1V : D₁ V = 0) (h2U : D₂ U = 0) (h2V : D₂ V = 1) {j : ℤ}
@@ -252,24 +227,21 @@ section Ruling
 
 variable {E : Type*} [Field E] {p : ℕ}
 
-/-- Proposition 11.60.7, part 1. With `x₂ = ξ y` and `x₃ = y`,
-`Φ₂ = x₃ (x₂^{p-1} + x₃^{p-1}) = (1 + ξ^{p-1}) y^p`. -/
+/-- Proposition 11.60.7, part 1. With `x₂ = ξ y` and `x₃ = y`, `Φ₂ = x₃ (x₂^{p-1} + x₃^{p-1}) = (1 + ξ^{p-1}) y^p`. -/
 theorem ruling_phi2 (hp : 1 ≤ p) (ξ y : E) :
     y * ((ξ * y) ^ (p - 1) + y ^ (p - 1)) = (1 + ξ ^ (p - 1)) * y ^ p := by
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
   rw [Nat.add_sub_cancel]
   ring
 
-/-- Proposition 11.60.7, part 1. `b₅ = U + Φ₂^p V = U + η₀^p V y^{p²}` with
-`η₀ = 1 + ξ^{p-1}`. -/
+/-- Proposition 11.60.7, part 1. `b₅ = U + Φ₂^p V = U + η₀^p V y^{p²}` with `η₀ = 1 + ξ^{p-1}`. -/
 theorem ruling_b5 (hp : 1 ≤ p) (ξ y U V : E) :
     U + (y * ((ξ * y) ^ (p - 1) + y ^ (p - 1))) ^ p * V =
       U + (1 + ξ ^ (p - 1)) ^ p * V * y ^ (p ^ 2) := by
   rw [ruling_phi2 hp, mul_pow, ← pow_mul, sq]
   ring
 
-/-- Proposition 11.60.7, part 1. If `ν(ξ) > 0`, that is `v ξ < 1` multiplicatively, then
-`ν(η₀) = 0` for `η₀ = 1 + ξ^{p-1}` and `p ≥ 2`. -/
+/-- Proposition 11.60.7, part 1. If `ν(ξ) > 0`, that is `v ξ < 1` multiplicatively, then `ν(η₀) = 0` for `η₀ = 1 + ξ^{p-1}` and `p ≥ 2`. -/
 theorem val_eta0 {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation E Γ₀)
     (hp : 2 ≤ p) {ξ : E} (hξ : v ξ < 1) : v (1 + ξ ^ (p - 1)) = 1 := by
   apply Valuation.map_one_add_of_lt
@@ -278,8 +250,7 @@ theorem val_eta0 {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Val
 
 variable {G : Type*} [AddCommGroup G]
 
-/-- Proposition 11.60.7, part 2. If `d > 0` is least with `d • γ ∈ H`, then the integers `N` with
-`N • γ ∈ H` are the multiples of `d`. -/
+/-- Proposition 11.60.7, part 2. If `d > 0` is least with `d • γ ∈ H`, then the integers `N` with `N • γ ∈ H` are the multiples of `d`. -/
 theorem zsmul_mem_iff_dvd (H : AddSubgroup G) {γ : G} {d : ℕ} (hd : 0 < d) (hdγ : d • γ ∈ H)
     (hmin : ∀ n : ℕ, 0 < n → n < d → n • γ ∉ H) (N : ℤ) : N • γ ∈ H ↔ (d : ℤ) ∣ N := by
   constructor
@@ -305,8 +276,7 @@ theorem zsmul_mem_iff_dvd (H : AddSubgroup G) {γ : G} {d : ℕ} (hd : 0 < d) (h
     rw [mul_comm, mul_zsmul, natCast_zsmul]
     exact zsmul_mem hdγ k
 
-/-- Proposition 11.60.7, part 2. `p² γ₃ ∈ Γ_K` if and only if `d ∣ p²`. So if `d ∤ p²`, the last
-coordinates `0` and `p²` are not congruent modulo `d`. -/
+/-- Proposition 11.60.7, part 2. `p² γ₃ ∈ Γ_K` if and only if `d ∣ p²`. So if `d ∤ p²`, the last coordinates `0` and `p²` are not congruent modulo `d`. -/
 theorem pSq_mem_iff_dvd (H : AddSubgroup G) {γ : G} {d : ℕ} (hd : 0 < d) (hdγ : d • γ ∈ H)
     (hmin : ∀ n : ℕ, 0 < n → n < d → n • γ ∉ H) : (p ^ 2) • γ ∈ H ↔ d ∣ p ^ 2 := by
   rw [← natCast_zsmul, zsmul_mem_iff_dvd H hd hdγ hmin]
@@ -323,8 +293,7 @@ theorem mem_sup_zmultiples_iff (H : AddSubgroup G) (u x : G) :
   · rintro ⟨j, hj⟩
     exact ⟨_, hj, j • u, AddSubgroup.mem_zmultiples_iff.2 ⟨j, rfl⟩, sub_add_cancel x _⟩
 
-/-- Proposition 11.60.7, part 3. If `Γ_K = Γ_{F'_1} + ℤ (γ₂ - γ₃)`, then `p² γ₃ ∈ Γ_K` if and
-only if `-j γ₂ + (p² + j) γ₃ ∈ Γ_{F'_1}` for some `j ∈ ℤ`. -/
+/-- Proposition 11.60.7, part 3. If `Γ_K = Γ_{F'_1} + ℤ (γ₂ - γ₃)`, then `p² γ₃ ∈ Γ_K` if and only if `-j γ₂ + (p² + j) γ₃ ∈ Γ_{F'_1}` for some `j ∈ ℤ`. -/
 theorem ruling_part3 (H : AddSubgroup G) (p : ℤ) (γ₂ γ₃ : G) :
     (p ^ 2) • γ₃ ∈ H ⊔ AddSubgroup.zmultiples (γ₂ - γ₃) ↔
       ∃ j : ℤ, (-j) • γ₂ + (p ^ 2 + j) • γ₃ ∈ H := by
@@ -335,8 +304,7 @@ theorem ruling_part3 (H : AddSubgroup G) (p : ℤ) (γ₂ γ₃ : G) :
     abel
   rw [this]
 
-/-- Proposition 11.60.7, part 3. The vectors `(-j, p² + j)` and `(-j', p² + j')` are
-proportional if and only if `j = j'`, so `j` is determined by the line `ℓ`. -/
+/-- Proposition 11.60.7, part 3. The vectors `(-j, p² + j)` and `(-j', p² + j')` are proportional if and only if `j = j'`, so `j` is determined by the line `ℓ`. -/
 theorem ruling_j_unique {p : ℤ} (hp : p ≠ 0) (j j' : ℤ) :
     (-j) * (p ^ 2 + j') = (-j') * (p ^ 2 + j) ↔ j = j' := by
   constructor
@@ -346,8 +314,7 @@ theorem ruling_j_unique {p : ℤ} (hp : p ≠ 0) (j j' : ℤ) :
   · rintro rfl
     rfl
 
-/-- Proposition 11.60.7, part 3. On the line `ℚ(p - 1, 1)` we have `j = -p(p - 1)`, the vector
-`(-j, p² + j)` is `p (p - 1, 1)`, and the condition reads `p((p - 1) γ₂ + γ₃) ∈ Γ_{F'_1}`. -/
+/-- Proposition 11.60.7, part 3. On the line `ℚ(p - 1, 1)` we have `j = -p(p - 1)`, the vector `(-j, p² + j)` is `p (p - 1, 1)`, and the condition reads `p((p - 1) γ₂ + γ₃) ∈ Γ_{F'_1}`. -/
 theorem ruling_line (p : ℤ) (γ₂ γ₃ : G) :
     -(-(p * (p - 1))) = p * (p - 1) ∧ p ^ 2 + -(p * (p - 1)) = p * 1 ∧
       (-(-(p * (p - 1)))) • γ₂ + (p ^ 2 + -(p * (p - 1))) • γ₃ =
@@ -355,8 +322,7 @@ theorem ruling_line (p : ℤ) (γ₂ γ₃ : G) :
   refine ⟨neg_neg _, by ring, ?_⟩
   rw [neg_neg, show p ^ 2 + -(p * (p - 1)) = p by ring, zsmul_add, mul_zsmul]
 
-/-- Proposition 11.60.7, part 4. If the last coordinates of the elements of `T` are pairwise
-distinct and lie in `{0, q}`, then `T` has at most two elements. -/
+/-- Proposition 11.60.7, part 4. If the last coordinates of the elements of `T` are pairwise distinct and lie in `{0, q}`, then `T` has at most two elements. -/
 theorem card_le_two_of_lastCoord {α : Type*} (T : Finset α) (f : α → ℕ) (q : ℕ)
     (hinj : Set.InjOn f T) (hf : ∀ a ∈ T, f a = 0 ∨ f a = q) : T.card ≤ 2 := by
   classical

@@ -260,8 +260,7 @@ theorem eq_zero_of_conditionD_self {k d : ℤ} (hd : d ≠ 0) (h : d = (k + 1) *
   · exact h2
   · exact absurd h2 hd
 
-/-- **Theorem 11.59.9, `κ_s η^(k_s + 1) = a_s z^s / Φ`** (Volume 9 of the handbook). Let `η = a_(s*) z^(s*) / Φ`, `d = det(s*, v)`, `det(s, v) = (k_s + 1) d`, `β_s = det(u, s)`, `β* = β_(s*)`, and
-`κ_s = (a_s / a_(s*)) (Φ / a_(s*))^(k_s) y^(β_s - (k_s + 1) β*)`. Then `κ_s η^(k_s + 1) = a_s z^s / Φ`. -/
+/-- **Theorem 11.59.9, `κ_s η^(k_s + 1) = a_s z^s / Φ`** (Volume 9 of the handbook). Let `η = a_(s*) z^(s*) / Φ`, `d = det(s*, v)`, `det(s, v) = (k_s + 1) d`, `β_s = det(u, s)`, `β* = β_(s*)`, and `κ_s = (a_s / a_(s*)) (Φ / a_(s*))^(k_s) y^(β_s - (k_s + 1) β*)`. Then `κ_s η^(k_s + 1) = a_s z^s / Φ`. -/
 theorem kappa_mul_eta_pow {sStar s : Fin 2 → ℤ} {aStar a Φ : E} (ha : aStar ≠ 0) (hΦ : Φ ≠ 0)
     {k : ℤ} (hk : det2 s v = (k + 1) * det2 sStar v) :
     (a / aStar) * (Φ / aStar) ^ k * zmon z v ^ (det2 u s - (k + 1) * det2 u sStar) *
@@ -407,11 +406,11 @@ theorem example_part1_not_conditionD (v : Fin 2 → ℤ) (h1 : det2 ![3, 0] v �
     intro h
     apply hne
     rw [h, mul_zero]
-  have h4 := Int.natAbs_le_of_dvd_ne_zero h3 hv
-  rw [Int.natAbs_mul] at h4
-  have h5 : 0 < (v 1).natAbs := Int.natAbs_pos.2 hv
-  simp only [Int.reduceAbs] at h4
-  omega
+  obtain ⟨k, hk⟩ := h3
+  have h4 : v 1 * (3 * k - 1) = 0 := by linear_combination -hk
+  rcases mul_eq_zero.1 h4 with h | h
+  · exact hv h
+  · omega
 
 /-- **Example 11.59.11, part 1, the regimes** (Volume 9 of the handbook). The values of the terms of `x_2^3 + x_3 + x_2 x_3` are `3 γ_2`, `γ_3` and `γ_2 + γ_3`. For `γ_2 > 0` the term `x_2 x_3` is never dominant. If `γ_3 < 3 γ_2`, then `x_3` is dominant, and if `γ_3 > 3 γ_2`, then `x_2^3` is dominant. -/
 theorem example_part1_regimes {γ₂ γ₃ : ℝ} (h2 : 0 < γ₂) :
