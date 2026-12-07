@@ -1615,6 +1615,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: the constant term of τ_v is the identity.'
+    - name: Singularity.IsHomogeneousSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: a power series is homogeneous of weight w for the character χ of ε if its coefficient of ε^m has weight w + m χ.'
+    - name: Singularity.isHomogeneousSeries_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: a constant of weight w is a homogeneous series of weight w.'
+    - name: Singularity.isHomogeneousSeries_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: ε is a homogeneous series of weight w if 1 has weight w + χ.'
+    - name: Singularity.IsHomogeneousSeries.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: a sum of homogeneous series of weight w is homogeneous of weight w.'
+    - name: Singularity.IsHomogeneousSeries.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: a product of homogeneous series of weights w and w'' is homogeneous of weight w + w''.'
+    - name: Singularity.IsHomogeneousSeries.prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: a finite product of homogeneous series is homogeneous of the sum of the weights.'
+    - name: Singularity.IsHomogeneousSeries.of_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: if P Q = 1 and P is homogeneous of weight w with nonzero constant term, then Q is homogeneous of weight -w.'
+    - name: Singularity.IsHomogeneousSeries.zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: a ring map with constant term the identity that maps t to a homogeneous series of weight w maps t^a to one of weight a w.'
+    - name: Singularity.LinkFrame.one_mem_cubeWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: 1 lies in K_0 t^0.'
+    - name: Singularity.LinkFrame.affineSpaceVar_mem_cubeWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: t_u lies in K_0 t^(e_u).'
+    - name: Singularity.LinkFrame.isHomogeneousSeries_of_mem_cubeWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: a ring map K(t) → K(t)⟦ε⟧ with constant term the identity maps K_ℓ t^a to homogeneous series of weight (ℓ, a) if it does so on ι(K_ℓ) and on the t_v.'
+    - name: Singularity.LinkFrame.cubeFlow_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: condition (C1) for the flow θ_i^S of the cube frame, with character (χ_i, 0).'
+    - name: Singularity.LinkFrame.cubeTranslation_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: condition (C1) for the translation τ_v of the cube frame, with character (0, -e_v).'
     - name: Singularity.BethPoint.NormLE.comap
       kind: theorem
       status: proved
