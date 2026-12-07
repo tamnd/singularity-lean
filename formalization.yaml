@@ -2935,6 +2935,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.2.5(2), the converse direction: a morphism from a scheme with domain local rings that preserves generic points and factors through a morphism with an invertible inverse image of J has an invertible inverse image of J.'
+    - name: Singularity.closure_singleton_mem_irreducibleComponents_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. In a quasi-sober space the closure of a point is an irreducible component exactly when every generization of the point is a specialization of it.'
+    - name: Singularity.closure_mem_irreducibleComponents_of_isOpenImmersion
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A morphism that is an open immersion on an open set maps generic points of irreducible components in the set to generic points of irreducible components.'
+    - name: Singularity.closure_mem_irreducibleComponents_of_isIso_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A morphism that is an isomorphism over an open set maps generic points of irreducible components over the set to generic points of irreducible components.'
+    - name: Singularity.maximalIdeal_mem_minimalPrimes_stalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The maximal ideal of the local ring of a scheme at a generic point of an irreducible component is a minimal prime.'
+    - name: Singularity.IsInvertibleInverseImage.notMem_support
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A morphism with an invertible inverse image of J maps generic points of irreducible components off the support of J. Used for Proposition 6.2.5(1).'
+    - name: Singularity.IsNormalizedBlowup.preservesGenericPoints
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.5(1) of Volume 10: a normalized blowup of a locally Noetherian scheme preserves generic points.'
+    - name: Singularity.IsNormalizedBlowup.isInvertibleInverseImage
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.5(1) of Volume 10: the inverse image of J on the normalized blowup along J of a locally Noetherian scheme is invertible when the support of J is nowhere dense.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
