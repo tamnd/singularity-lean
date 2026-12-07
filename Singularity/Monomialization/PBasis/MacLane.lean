@@ -19,6 +19,7 @@ A subset `B` of `k` is `p`-independent in `K` when its image `B.image (algebraMa
 
 * `Singularity.isPIndependent_image_iff`: `B` is `p`-independent in `K` if and only if the images of the `p`-monomials of `B` are linearly independent over `K^p`.
 * `Singularity.IsPIndependent.image_of_preservesPIndep`: if `K / k` is separable, every `p`-independent finite subset of `k` stays `p`-independent in `K`.
+* `Singularity.IsPIndependent.of_image`: a finite subset of `k` whose image is `p`-independent in `K` is `p`-independent in `k`.
 * `Singularity.preservesPIndep_of_isPBasis`: if one finite `p`-basis of `k` is `p`-independent in `K`, then `K / k` is separable.
 * `Singularity.preservesPIndep_iff_isTranscendentalSeparable`: Definition 3.2.2 agrees with `Algebra.IsTranscendentalSeparable`, by the criterion of Mac Lane in `Singularity/Algebra/MacLaneCriterion.lean` and in Mathlib (Stacks, Tag 030W).
 * `Singularity.macLane_tfae`: Theorem 3.2.7, conditions (i), (iii) and (iv), for a field `k` with a finite `p`-basis.
@@ -88,6 +89,21 @@ theorem IsPIndependent.image_of_preservesPIndep [CharP k p] [CharP K p] [Decidab
     exact pow_eq_zero_iff hp.out.ne_zero |>.mp (congrArg Subtype.val this)
   · rw [Finset.sum_image fun x _ y _ hxy => hMinj hxy]
     simpa [hinv, hy, Subring.smul_def] using hg
+
+/-- **`p`-independence descends** to a subfield: if the image in `K` of a finite subset `B` of `k` is `p`-independent, then `B` is `p`-independent in `k`. -/
+theorem IsPIndependent.of_image [CharP k p] [CharP K p] [DecidableEq K] {B : Finset k}
+    (hB : IsPIndependent (⊥ : Subfield K) p (B.image (algebraMap k K))) :
+    IsPIndependent (⊥ : Subfield k) p B := by
+  classical
+  rw [isPIndependent_image_iff, Fintype.linearIndependent_iff] at hB
+  rw [IsPIndependent, linearIndependent_subring_congr (pSubring_bot p),
+    Fintype.linearIndependent_iff]
+  intro g hg α
+  choose y hy using fun α => exists_pow_eq (g α)
+  have h := hB (fun α => ⟨_, (frobenius K p).mem_range_self (algebraMap k K (y α))⟩) ?_ α
+  · apply Subtype.ext
+    simpa [← hy α, frobenius_def, hp.out.ne_zero] using congrArg Subtype.val h
+  · simpa [Subring.smul_def, frobenius_def, ← hy] using congrArg (algebraMap k K) hg
 
 /-- **One `p`-basis that stays `p`-independent gives separability** (Theorem 3.2.7, (iii) ⇒ (i)). If a finite `p`-basis `B` of `k` is `p`-independent in `K`, then `K / k` is separable in the sense of Definition 3.2.2. -/
 theorem preservesPIndep_of_isPBasis [CharP k p] [CharP K p] [DecidableEq K] {B : Finset k}
