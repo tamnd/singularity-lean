@@ -2,6 +2,8 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Control.Gauss
+import Singularity.Control.GaussPoint
 import Singularity.Control.LogRegular
 import Singularity.Control.TaylorCoeff
 
@@ -15,4 +17,7 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `LogChart.radical_eq_of_isInteriorElement`: condition 3 of Definition 9.1.1 holds for every interior element.
 * `isOpen_logRegularLocus`: the log regular locus is open, given Kato's theorem `KatoOpenness` (Proposition 9.1.2(a)).
 * `taylorCoeffIdeal_eq_span_generators`: Lemma 9.1.5.
+* `taylorGaussSeminorm`, `gaussValue_mul`: the Gauss point `η` is a multiplicative seminorm (Definition 9.2.1, Proposition 9.2.2(1)).
+* `gaussIdealValue_eq`, `norm_le_gaussIdealValue`: `|J|_η = |Tc(J)|_w ≥ |J|_w` (Proposition 9.2.2(4)).
+* `controls_iff_gaussIdealValue`: control is the equality `|J|_η = |J|_w` (Proposition 9.2.4).
 -/
