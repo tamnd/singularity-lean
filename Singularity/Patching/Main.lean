@@ -3,19 +3,22 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Patching.Global
+import Singularity.Patching.HypersurfaceJoin
+import Singularity.Patching.PointFilling
+import Singularity.Patching.SphereFilling
 
 /-!
 # The proof of the abstract patching theorem
 
 This file assembles the proof of Theorem 10.2.1 of Volume 10 of the handbook from the four statements of Definition 10.4.1. The descending induction on the number of independent levels gives `Sph(i, k)` for all `i + 1 ≤ k`, from Propositions 10.4.2, 10.4.3 and 10.4.4 and the vacuous case `k ≥ D`. Then `Sph(0, 1)` gives `Hyp(0, 0)`, Proposition 10.4.5 gives `Glob(0)`, and `Glob(0)` for `K = L_∅` and `ψ = α - β` is the theorem.
 
-Propositions 10.4.3 and 10.4.4 are not yet formalized. They enter as the hypotheses `SphereFillingOfPointFilling` and `PointFillingHolds`, together with `HypersurfaceJoinOfSphereFilling` for Proposition 10.4.2, which is proved as `Patching.hypersurfaceJoinOfSphereFilling` in `Singularity.Patching.HypersurfaceJoin`. Everything else in the proof, including Proposition 10.4.5, is proved.
+Propositions 10.4.2, 10.4.3 and 10.4.4 are proved as `Patching.hypersurfaceJoinOfSphereFilling`, `Patching.sphereFillingOfPointFilling` and `Patching.pointFillingHolds`, so the theorem holds for every patching system that satisfies P1 to P8.
 
 ## Main results
 
 * `PatchingSystem.sphereFilling_of_steps`: the descending induction.
 * `PatchingSystem.globalModels_zero_of_steps`: `Glob(0)`.
-* `Patching.abstractPatchingTheorem_of_steps`: Theorem 10.2.1, from Propositions 10.4.2, 10.4.3 and 10.4.4.
+* `Patching.abstractPatchingTheorem`: Theorem 10.2.1, the abstract patching theorem.
 -/
 
 universe u v
@@ -58,13 +61,12 @@ end PatchingSystem
 
 open PatchingSystem
 
-/-- Theorem 10.2.1, the abstract patching theorem, from the statements of Propositions 10.4.2, 10.4.3 and 10.4.4. -/
-theorem abstractPatchingTheorem_of_steps (h₂ : HypersurfaceJoinOfSphereFilling.{u, v})
-    (h₃ : SphereFillingOfPointFilling.{u, v}) (h₄ : PointFillingHolds.{u, v}) :
-    AbstractPatchingTheorem.{u, v} := by
+/-- Theorem 10.2.1, the abstract patching theorem. -/
+theorem abstractPatchingTheorem : AbstractPatchingTheorem.{u, v} := by
   intro G D hG lam α β hlam hα hβ x' x hx s₀ hs₀
   have hGl : G.GlobalModels 0 :=
-    globalModels_zero_of_steps hG (h₂ G D hG) (h₃ G D hG) (h₄ G D hG)
+    globalModels_zero_of_steps hG (hypersurfaceJoinOfSphereFilling G D hG)
+      (sphereFillingOfPointFilling G D hG) (pointFillingHolds G D hG)
   let ψ : G.PLFun ∅ := ⟨α, β, hα, hβ⟩
   obtain ⟨-, hrel⟩ := hGl univ isSaturated_univ (hasIndepLevels_zero univ) lam hlam
   obtain ⟨s, hs, hss₀⟩ := hrel ψ x' x s₀ hx (fun z hz => by

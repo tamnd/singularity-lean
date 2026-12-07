@@ -1115,7 +1115,7 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Singularity/Patching/SphereFilling.lean` | Proposition 10.4.3, point fillings and joins give spheres: `Pt(i, k)` and `Hyp(i + 1, k)` imply `Sph(i, k)` (`sphereFilling_of_pointFilling`, `sphereFillingOfPointFilling`) |
 | `Singularity/Patching/Four.lean` | Definition 10.4.1, the statements `SphereFilling`, `HypersurfaceJoin`, `PointFilling` and `GlobalModels`, the vacuous case of `SphereFilling`, and the statements of Propositions 10.4.2, 10.4.3 and 10.4.4 as named hypotheses |
 | `Singularity/Patching/Global.lean` | Proposition 10.4.5, `globalModels_of_hypersurfaceJoin`: `Hyp(0, k)` gives `Glob(k)` |
-| `Singularity/Patching/Main.lean` | the descending induction and Theorem 10.2.1 from Propositions 10.4.2, 10.4.3 and 10.4.4 (`abstractPatchingTheorem_of_steps`) |
+| `Singularity/Patching/Main.lean` | the descending induction and Theorem 10.2.1, the abstract patching theorem (`abstractPatchingTheorem`) |
 | `base/SingularityBase/Bridge.lean` | the bridge: the statement of the project implies the statement of formal-conjectures |
 | `base/SingularityBase/CharZero.lean` | `integralResolutionInDim_zero` and `resolutionInDim_charZero`, characteristic 0 from resolutionorg/hironaka |
 | `scripts/Export.lean` | writes the record of the build: each declaration, its type and its axioms |
