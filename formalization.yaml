@@ -523,6 +523,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 12.3.1 gives a strong resolution of a variety whose singular locus is the support of an ideal sheaf with empty interior.'
+    - name: Singularity.LinkPatchingInDim
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The type of the field linkPatching of PatchedKernelsInDim: Statements M, F and C over F-finite fields give strong resolution of integral varieties of dimension at most n over F-finite fields.'
+    - name: Singularity.LinkInputsGiveGlobalRFFiniteInDim
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Proposition 8.4.3 followed by Theorem 11.2.4: Statements M, F and C over F-finite fields give global property (R) for every trivial link frame of dimension at most n over every F-finite field. This is a definition of a proposition.'
+    - name: Singularity.RegularLocusOpenOverFields
+      kind: statement
+      status: proved
+      note: 'Milestone M2, issue #1432. The regular locus of a scheme locally of finite type over a field is open. The main line takes it as a hypothesis, and Singularity.regularLocusOpenOverFields proves it outside the main line. This is a definition of a proposition.'
+    - name: Singularity.regularLocusOpenOverFields
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Discharges RegularLocusOpenOverFields from regularLocus_isOpen_of_field.'
+    - name: Singularity.genericPoint_mem_regularLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The generic point of an integral scheme is regular.'
+    - name: Singularity.interior_compl_regularLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The singular locus of an integral scheme has empty interior, since the generic point is regular.'
+    - name: Singularity.exists_isStrongResolution_of_globalR
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 12.3.1 applied to the vanishing ideal of the singular locus gives a strong resolution of an integral variety.'
+    - name: Singularity.linkPatchingInDim_of_globalR
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. LinkInputsGiveGlobalRFFiniteInDim and Theorem 12.3.1 give the field linkPatching of PatchedKernelsInDim, under the hypothesis RegularLocusOpenOverFields.'
+    - name: Singularity.LinkInputsGiveGlobalRFFiniteInDim.linkPatchingInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. LinkInputsGiveGlobalRFFiniteInDim and Theorem 12.3.1 give the field linkPatching of PatchedKernelsInDim, with the openness of the regular locus discharged.'
     - name: Singularity.LinkFrame.CubeFrame
       kind: definition
       status: proved

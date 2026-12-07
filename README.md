@@ -33,6 +33,7 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Singularity/Statements/GlobalR.lean` | global property (R) of a link frame (`LinkFrame.HasGlobalR`, Definition 11.1.9 of Volume 10) |
 | `Singularity/Statements/CubeFrame.lean` | cube frames of a link frame (`LinkFrame.CubeFrame`, Definition 11.1.7 of Volume 10), their coordinates and link sets, and the stable chart relation `LinkFrame.StableChartRel` (Definition 11.1.8) |
 | `Singularity/Statements/OneBlowup.lean` | Theorem 12.3.1 of Volume 10: global property (R) for trivial frames gives one blowup that resolves `X` and makes an ideal monomial (`StrongResolutionOfGlobalRFFiniteInDim`) |
+| `Singularity/Statements/LinkPatching.lean` | the patching at the link (`LinkPatchingInDim`) and the statement that the inputs at the link give global property (R) for trivial link frames (`LinkInputsGiveGlobalRFFiniteInDim`, Volume 10) |
 | `Archive/Singularity/Fidelity/Positive.lean` | check F2: the identity of a regular scheme is a resolution |
 | `Archive/Singularity/Fidelity/Negative.lean` | check F3: the codiagonal $X \sqcup X \to X$ is not a resolution |
 | `Archive/Singularity/Fidelity/Core.lean` | the core problem P1 is a special case of the main statement |
@@ -43,6 +44,7 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Singularity/Frames/GlobalR.lean` | the absolute form of global property (R): one stable ideal controls a stable ideal on the whole link (`HasGlobalR.exists_controls_univ`) |
 | `Singularity/Frames/Lex.lean` | Lemma 11.2.1 of Volume 10: induction on an invariant in $\mathbb{N}^3$ with the lexicographic order (`lex_induction`) |
 | `Singularity/Frames/OneBlowup.lean` | Theorem 12.3.1 of Volume 10 gives a strong resolution when the singular locus is the support of an ideal sheaf |
+| `Singularity/Frames/LinkPatching.lean` | the field `linkPatching` of `PatchedKernelsInDim` from global property (R) for trivial frames and Theorem 12.3.1 of Volume 10, given that regular loci over fields are open (`linkPatchingInDim_of_globalR`) |
 | `Singularity/Algebra/Regular.lean` | regular local rings: the quotient by a parameter, a regular local ring is a domain, and in dimension 1 regular is the same as integrally closed |
 | `Singularity/Algebra/RegularSystem.lean` | Volume 1, Corollary 1.2.7 of the handbook. If $x_1, \dots, x_d$ generate the maximal ideal of a regular local ring of dimension $d$, then $R/(x_1, \dots, x_i)$ is regular of dimension $d - i$ for each $i \le d$ (`isRegularLocalRing_quotient_span_range`) |
 | `Singularity/Algebra/RegularComponent.lean` | Volume 1, Corollary 1.3.4 of the handbook, in affine form. If $A_\mathfrak{q}$ is a regular local ring, then exactly one minimal prime of $A$ is contained in $\mathfrak{q}$ (`existsUnique_minimalPrimes_le_of_isRegularLocalRing`) |
@@ -231,6 +233,7 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Singularity/Scheme/Embedded.lean` | a closed point is a permissible center, and a regular subscheme of codimension 1 is a divisor with simple normal crossings |
 | `Singularity/Scheme/PatchingChains.lean` | Volume 9, Theorem 3.67.4 of the handbook, in topological form. Let the closed sets `Γ i`, finite in number, be the closures of points. The condition (A^w) of Proposition 3.24.21 holds for their union if and only if there is no bad chain (`weakPatching_iff_not_hasBadChain`). A bad chain is a sequence of links from a set that meets `L` to a set that meets `A \ U`, and two sets are linked if they meet at a point of `A`. Also `weakPatching_of_subset` and `not_weakPatching_of_meets`. No scheme or valuation appears, and the file does not prove (A^w) for any model |
 | `Singularity/Scheme/RegularLocus.lean` | the regular locus of a scheme that is locally of finite type over a field of characteristic $0$ is open |
+| `Singularity/Scheme/LinkPatching.lean` | the field `linkPatching` of `PatchedKernelsInDim` from global property (R) for trivial frames, with the openness of the regular locus discharged (`regularLocusOpenOverFields`) |
 | `Singularity/Scheme/RegularLocusJ2.lean` | Volume 1, Sections 5.2 and 5.3 of the handbook, the J-1 and J-2 conditions. If $A$ is J-2, then the regular locus of a scheme locally of finite type over $A$ is open (`regularLocus_isOpen_of_isJ2`), and a ring whose quotients have resolutions is J-2 (`isJ2_of_resolution`) |
 | `Archive/Singularity/Curves/Resolution.lean` | `integralResolutionInDim_one` and `resolutionInDim_one`: each curve over a field of each characteristic has a resolution |
 | `Archive/Singularity/Known/DimZero.lean` | `resolutionInDim_dim_zero`, resolution in dimension 0 in each characteristic |

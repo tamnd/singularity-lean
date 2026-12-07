@@ -23,9 +23,11 @@ import Singularity.Statements.Frame
 import Singularity.Statements.GlobalR
 import Singularity.Statements.CubeFrame
 import Singularity.Statements.OneBlowup
+import Singularity.Statements.LinkPatching
 import Singularity.Frames.GlobalR
 import Singularity.Frames.Lex
 import Singularity.Frames.OneBlowup
+import Singularity.Frames.LinkPatching
 import Singularity.Algebra.Regular
 import Singularity.Algebra.RegularSystem
 import Singularity.Algebra.RegularComponent
@@ -138,6 +140,7 @@ import Singularity.Scheme.OneBlowup
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
 import Singularity.Scheme.RegularLocus
+import Singularity.Scheme.LinkPatching
 import Singularity.Scheme.SmoothRegular
 import Singularity.Scheme.RegularSmooth
 import Singularity.Scheme.RegularLocusJ2

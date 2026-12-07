@@ -26,6 +26,7 @@ import Singularity.Statements.Frame
 import Singularity.Statements.GlobalR
 import Singularity.Statements.OneBlowup
 import Singularity.Statements.CubeFrame
+import Singularity.Statements.LinkPatching
 import Singularity.Scheme.OneBlowup
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
@@ -33,6 +34,7 @@ import Singularity.Patching
 import Singularity.Frames.Lex
 import Singularity.Frames.GlobalR
 import Singularity.Frames.OneBlowup
+import Singularity.Frames.LinkPatching
 
 /-!
 # The main line
