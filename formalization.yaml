@@ -426,6 +426,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M0, issue #1438. The inputs at the link over F-finite fields give the inputs over perfect fields. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.PatchedKernelsInDim
+      kind: statement
+      status: open
+      note: 'Milestone M0, issue #1438. The five fields of the proof of resolution in dimension n over fields of characteristic p: Statements M, F and C over F-finite fields, the patching at the link, which turns the three local statements into strong resolution of integral varieties over F-finite fields, and the passage from resolution over F-finite fields to resolution over all fields. This is a definition of a proposition.'
+    - name: Singularity.resolutionInDim_of_patchedKernelsInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M0, issue #1438. The five fields of the proof give resolution of singularities in dimension n over fields of characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StrongResolutionInDim.linkPatching
+      kind: theorem
+      status: proved
+      note: 'Milestone M0, issue #1438. The strong form gives the field linkPatching: it gives strong resolution of integral varieties over F-finite fields without the inputs at the link. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StrongResolutionInDim.allFields
+      kind: theorem
+      status: proved
+      note: 'Milestone M0, issue #1438. The strong form gives the field allFields: it gives resolution over every field of characteristic p without resolution over F-finite fields. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.completeTransform
       kind: definition
       status: proved
