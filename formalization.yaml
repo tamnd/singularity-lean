@@ -52094,3 +52094,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(c) of the handbook: for k F-finite and L/k finitely generated with a finite transcendence basis t, pdeg L = |t| + pdeg k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.MainInputsFFinite
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1436. The hypotheses of Theorem 22.1.1 of Volume 10: Statements M, F, C and P and parts (a), (b) and (c) of Question 8.4.3 over every F-finite field of characteristic p, stronger than the hypotheses of the book for one field k, with Steps 1 to 5 of Theorem 12.3.1 and the openness of the regular locus over a field, which the book proves.'
+    - name: Singularity.QuestionEmbedded
+      kind: statement
+      status: open
+      note: 'Milestone M6, issue #1436. Question 25.2.6 of Volume 10, embedded resolution by one blowup, under MainInputsFFinite. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.QuestionNonSeparated
+      kind: statement
+      status: open
+      note: 'Milestone M6, issue #1436. Question 25.2.11 of Volume 10, strong resolution of a reduced non-separated scheme of finite type by one blowup, under MainInputsFFinite. This is a definition of a proposition. The package does not prove it.'

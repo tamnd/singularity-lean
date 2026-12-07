@@ -20,7 +20,7 @@ All the code of the main line stays under the root `Singularity` and in the name
 | `Singularity/Monomialization` | Later |
 | `Singularity/Flows` | Chapters 17 and 18 |
 | `Singularity/Charts` | Later |
-| `Singularity/MainTheorem` | Later |
+| `Singularity/MainTheorem` | Chapters 22 and 25 |
 
 There is no folder `V10` and no namespace `V10`, even where the file lists of the plan use one. A file of the plan named `V10/X.lean` goes to the folder of its part.
 

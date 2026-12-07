@@ -1,0 +1,17 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.MainTheorem.Inputs
+import Singularity.MainTheorem.Questions
+
+/-!
+# The main theorem
+
+This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finite fields from Statements M, F, C and P and Question 8.4.3, and the questions on its reach.
+
+## Main definitions
+
+* `MainInputsFFinite`: the hypotheses of Theorem 22.1.1.
+* `QuestionEmbedded`, `QuestionNonSeparated`: Questions 25.2.6 and 25.2.11.
+-/
