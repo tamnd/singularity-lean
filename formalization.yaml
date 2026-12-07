@@ -53422,6 +53422,82 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 15.1.2 of the handbook: the measure mu(l, U, psi), ordered lexicographically.'
+    - name: Singularity.Monomialization.distance_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 14.3.1 of the handbook: dist(U, F) <= |U - c| for every c in F.'
+    - name: Singularity.Monomialization.le_distance_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 14.3.1 of the handbook: r <= dist(U, F) exactly when r <= |U - c| for every c in F.'
+    - name: Singularity.Monomialization.exists_lt_of_distance_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 14.3.1 of the handbook: if dist(U, F) < r, some c in F has |U - c| < r.'
+    - name: Singularity.Monomialization.mem_disc_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 15.1.1 of the handbook: U lies in its disc B_F(U) when U is not in F.'
+    - name: Singularity.Monomialization.disc_anti
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.1.5(d) of the handbook, first half: the disc shrinks when the field grows.'
+    - name: Singularity.Monomialization.distance_le_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.3(a) of the handbook: the distance delta is at most |U|.'
+    - name: Singularity.Monomialization.IsState.absVal_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.3(a) of the handbook: |U| <= 1 for a state (l, U).'
+    - name: Singularity.Monomialization.IsState.distance_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.3(a) of the handbook: a state with |U| = 1 has distance 1.'
+    - name: Singularity.Monomialization.distance_le_of_isDense
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.3(b) of the handbook, for a field G in the closure of F: no c in G has |U - c| < dist(U, F).'
+    - name: Singularity.Monomialization.distance_eq_of_isDense
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.3(b) of the handbook, for a field G with F in G in the closure of F: dist(U, G) = dist(U, F).'
+    - name: Singularity.Monomialization.disc_eq_of_isDense
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.3(c) of the handbook, for a field G with F in G in the closure of F and U not in G: B_F(U) = B_G(U).'
+    - name: Singularity.Monomialization.disc_eq_of_attained
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.3(d) of the handbook: if the distance is attained, the disc is the open disc of radius delta.'
+    - name: Singularity.Monomialization.disc_eq_of_not_attained
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.3(d) of the handbook: if the distance is not attained, the disc is the closed disc of radius delta.'
+    - name: Singularity.Monomialization.HenselizationInClosure
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H1) of the handbook, as a named hypothesis: the henselization l^h lies in the closure of l. The proposition is not proved here.'
+    - name: Singularity.Monomialization.le_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook: l lies in its henselization l^h.'
+    - name: Singularity.Monomialization.not_mem_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook: an element transcendental over l is not in l^h, which is separable algebraic over l.'
+    - name: Singularity.Monomialization.distance_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.3(b) of the handbook: dist(U, l^h) = dist(U, l), from (H1) as a named hypothesis.'
+    - name: Singularity.Monomialization.IsState.disc_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.3(c) of the handbook: B_l(U) = B_{l^h}(U) for a state (l, U), from (H1) as a named hypothesis.'
+    - name: Singularity.Monomialization.measure_wellFounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.4 of the handbook: the lexicographic order on N^2, where the measure takes its values, is well founded.'
     - name: Singularity.Monomialization.IsResolvingChart
       kind: definition
       status: proved
