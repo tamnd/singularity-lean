@@ -51742,3 +51742,51 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.7 of the handbook, last claim: if K/k is separable and K is F-finite, a finite p-basis of k extends to a p-basis of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.rank_subring_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 3.2 of the handbook: two equal subrings give the same rank. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.rank_frobenius_range_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 3.2 of the handbook: [K : K^p] is the same over the subring and over the subfield of p-th powers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isFFiniteField_iff_rank_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 3.2 of the handbook: K is F-finite if and only if [K : K^p] is finite as a cardinal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.finrank_frobenius_range_eq_toNat
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 3.2 of the handbook: the finite degree [K : K^p] is the natural number of the cardinal degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.rank_frobenius_eq_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(b) of the handbook: for L/M finite, [L : L^p] = [M : M^p] as cardinals. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isFFiniteField_iff_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(b) of the handbook: for L/M finite, L is F-finite if and only if M is F-finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pDegree_eq_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(b) of the handbook: for L/M finite, pdeg L = pdeg M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isPIndependent_card
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3 of the handbook, Step 2: a field that is not F-finite has p-independent sets with any finite number of elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPIndependent.pow_card_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3 of the handbook, Step 2: in an F-finite field a finite p-independent set S has p^|S| at most [K : K^p]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isPBasis_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 3.2 of the handbook: two fields with the same ring k K^p give the same p-bases of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasis.image_of_isSeparable_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 3.2.6 of the handbook: for L/M separable algebraic, a finite p-basis of M is a p-basis of L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pDegree_eq_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 3.2.6 of the handbook: for L/M separable algebraic, pdeg L = pdeg M. The axioms are propext, Classical.choice and Quot.sound.'
