@@ -251,6 +251,7 @@ theorem exercise4 : ((2 : ℕ) : ℤ) * 2 = 1 + ((3 : ℕ) : ℤ) * 1 ∧ 1 ≤ 
   norm_num
 
 omit [CharP K p] [CharP E p] in
+/-- **Exercise 4 of Section 11.61, the adjoined field.** If `g ≠ 0`, then `K(g^2 y) = K(y)`. -/
 theorem exercise4_adjoin {y : E} {g : K} (hg : g ≠ 0) :
     IntermediateField.adjoin K {algebraMap K E (g ^ 2) * y} = IntermediateField.adjoin K {y} := by
   rw [mul_comm, IntermediateField.adjoin_simple_mul_algebraMap _ _ (pow_ne_zero _ hg)]
@@ -280,6 +281,7 @@ def Question3 (p : ℕ) (b : E) : Prop :=
       ∀ c : E, c ^ p ≠ h
 
 omit hp [CharP E p] in
+/-- **Proposition 11.61.2, statement 1 implies statement 2.** We forget the condition `ν(y) ≠ 0`. -/
 theorem question1_imp_question2 (v : Valuation E Γ₀) (b : E) :
     Question1 (k := k) v p b → Question2 (k := k) p b := by
   rintro ⟨K, y, hy, -, g, j, hg⟩

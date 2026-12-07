@@ -48255,3 +48255,547 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.7, part 4. If the last coordinates of the elements of T are pairwise distinct and lie in {0, q}, then T has at most two elements. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.derivative_eq_zero_of_aeval_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The derivative test for p-th powers. If y is transcendental over K, x ∈ K(y) and P(y) = x ^ p, then the derivative P'' is 0. This replaces the criterion g ∈ L^p ⇔ dg = 0 of the setting of Section 11.61 for the elements P(y). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.IsRuling
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. A field E has a ruling y over K if y is transcendental over K and E = K(y). This is the definition of the setting of Section 11.61.'
+    - name: Singularity.T7Rulings.forall_pow_ne_aeval
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. An element P(y) with P'' ≠ 0 is not a p-th power. If y is a ruling of E over K and P'' ≠ 0, then P(y) is not a p-th power in E. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.ruling_algebraMap_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. c y is a ruling. If y is a ruling of E over K and c ∈ K is not 0, then c y is a ruling of E over K. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.ruling_sub_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. y - c is a ruling. If y is a ruling of E over K and c ∈ K, then y - c is a ruling of E over K. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.forall_pow_ne_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. g y ^ j is not a p-th power for p ∤ j. If y is a ruling of E over K, g ≠ 0 and p ∤ j with j ∈ ℕ, then g y ^ j is not a p-th power. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.exists_mul_eq_one_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The number s of Lemma 11.61.1, part 2. If p ∤ j, there are s ∈ {1, …, p - 1} and n ∈ ℤ with s j = 1 + p n. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.zpow_identity
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The identity of Lemma 11.61.1, part 2. If s j = 1 + p n, then g^s y = (g y^j)^s (y^(-n))^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.IsOneTerm
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. A one-term element g y ^ j of E^p(b) over a ruling y: g ≠ 0, g y ^ j ∈ E^p(b) and g y ^ j is not a p-th power. This is the definition of the setting of Section 11.61.'
+    - name: Singularity.T7Rulings.pthPowers_eq_closure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The field E^p of a ruling. If y is a ruling of E over K, then E^p is the subfield that y ^ p and the elements c ^ p with c ∈ K generate. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.oneTerm_ruling
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Lemma 11.61.1, part 2. Let y be a ruling of E over K, let b not be a p-th power, and let g y ^ j be a one-term element of E^p(b) with p ∤ j. Take s and n with s j = 1 + p n (exists_mul_eq_one_add), and put h = g ^ s y. Then h ∈ E^p(b), h is not a p-th power, and h is a ruling of E over K. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.oneTerm_pthPowerAdjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Lemma 11.61.1, part 2, the fields. In the setting of oneTerm_ruling, E^p(h) = E^p(b), and E^p(b) is the subfield that h and the elements c ^ p with c ∈ K generate. Under the Frobenius map of a field Ω ⊇ E(b^{1/p}), this subfield is the image of K(h^{1/p}), so this is the equality L(b^{1/p}) = K(h^{1/p}) of the handbook. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.oneTerm_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Lemma 11.61.1, part 1. Let y be a ruling of E over K, let b not be a p-th power, and let g y ^ j be a one-term element of E^p(b) with p ∣ j. Then g ∈ E^p(b), g is not a p-th power, E^p(g) = E^p(b), and E^p(b) is the subfield that g, y ^ p and the c ^ p with c ∈ K generate. Under the Frobenius map this is the equality L(b^{1/p}) = K(g^{1/p})(y) of the handbook. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.exercise4
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Exercise 4 of Section 11.61. For p = 3 and j = 2 one can take s = 2 and n = 1, so h = g ^ 2 y, and K(h) = K(y). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.exercise4_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Exercise 4 of Section 11.61, the adjoined field. If g ≠ 0, then K(g^2 y) = K(y). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.Question1
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Statement 1 of Proposition 11.61.2: a ruling E = K(y) over a subfield K ⊇ k with ν(y) ≠ 0, that is v y ≠ 1, and a one-term element of E^p(b) over it.'
+    - name: Singularity.T7Rulings.Question2
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Statement 2 of Proposition 11.61.2: a ruling E = K(y) and a one-term element of E^p(b) over it.'
+    - name: Singularity.T7Rulings.Question3
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Statement 3 of Proposition 11.61.2: a ruling E = K(y) such that E^p(b) ∩ K has an element that is not a p-th power, or an element h ∈ E^p(b) that is not a p-th power and is a ruling of E over some subfield.'
+    - name: Singularity.T7Rulings.question1_imp_question2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Proposition 11.61.2, statement 1 implies statement 2. We forget the condition ν(y) ≠ 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.question2_imp_question3
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Proposition 11.61.2, statement 2 implies statement 3. This is Lemma 11.61.1, parts 1 and 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.question3_imp_question1
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Proposition 11.61.2, statement 3 implies statement 1. The hypothesis hres says that each element of value 1 has a residue c ∈ k, that is v (y - c) < 1. The hypothesis hk says that each element of k is a p-th power, as for a perfect field k. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.ruling_question_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Proposition 11.61.2. Under the hypotheses hres (residues in k) and hk (each element of k is a p-th power), the three forms of the ruling question are equivalent for each b that is not a p-th power. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.pow_sq_eq_pow_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The identity x^(p^2) = (x^p)^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.identity_11_61_1
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Identity (11.61.1). If W^p + W = U^p V + U V^p, then X₁ = U V^p - W satisfies X₁^p + X₁ = U^p (V^(p^2) - V). This is also the first part of Exercise 1 of Section 11.61. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.exercise1_W
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Exercise 1 of Section 11.61, second part. If θ^p (x₂^(p^2) - x₂) = x₃^p + x₃, then W = θ x₂^p - x₃ satisfies W^p + W = θ^p x₂ + θ x₂^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.exercise3_identity
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Exercise 3 of Section 11.61, the identity. If W^p + W = U^p v^p + U (v^p)^p, that is the Hermitian relation with V = v^p, then Z = W - U v satisfies Z^p + Z = U (v^(p^2) - v). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.derivation_pow_char
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. A derivation kills p-th powers. In characteristic p, D (a^p) = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.derivation_fStar
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The form d f_* of Theorem 11.61.4, part 1. For each derivation D, D f_* = (x₂^(p^2) - x₂)^(p - 1) D x₃ + (x₃^p + x₃)(x₂^(p^2) - x₂)^(p - 2) D x₂, where f_* = (x₃^p + x₃)(x₂^(p^2) - x₂)^(p - 1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.fStar_not_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Theorem 11.61.4, part 1, for f_*. Let x₃ be a ruling of E over K, as E'' = K(x₃) with K = F''_1(x₂), and let x₂ ∈ K with x₂^(p^2) ≠ x₂. Then f_* = (x₃^p + x₃)(x₂^(p^2) - x₂)^(p - 1) is not a p-th power in E. The proof uses the derivative in x₃, which is (x₂^(p^2) - x₂)^(p - 1) ≠ 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.algebraMap_sub_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. If x₂^(p^2) ≠ x₂ in K, then the image of x₂^(p^2) - x₂ in E is not zero. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.bStar_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The identity (x₃^p + x₃) / d * d^p = (x₃^p + x₃) d^(p-1) for d = x₂^(p^2) - x₂ ≠ 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.bStar_not_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Theorem 11.61.4, part 1, for b_*. In the setting of fStar_not_pow, b_* = (x₃^p + x₃)/(x₂^(p^2) - x₂) is not a p-th power in E. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.pthPowerAdjoin_fStar
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Theorem 11.61.4, part 1, the fields. E^p(f_*) = E^p(b_*), because f_* = (x₂^(p^2) - x₂)^p b_*. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.hermitianSwap
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The substitution of Theorem 11.61.4, part 2. On R[X₀, X₁, X₂] it maps X₀ ↦ X₀, X₁ ↦ X₁ and X₂ ↦ X₀ X₁^p - X₂. Read X₀, X₁, X₂ as U, V, W on one side and as T, x₂, x₃ on the other side: then U ↦ T, V ↦ x₂, W ↦ T x₂^p - x₃, and the inverse maps x₃ ↦ U V^p - W = X₁ of (11.61.1).'
+    - name: Singularity.T7Rulings.hermitianSwap_hermitianSwap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The substitution is an involution. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.hermitianEquiv
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The substitution as an algebra isomorphism.'
+    - name: Singularity.T7Rulings.hermitianRelation
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The affine Hermitian relation W^p + W - U^p V - U V^p, with U, V, W = X₀, X₁, X₂. Its zero set is the chart X₀ ≠ 0 of the Hermitian surface S, and its function field is F''_1.'
+    - name: Singularity.T7Rulings.bStarRelation
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The relation T^p (x₂^(p^2) - x₂) - (x₃^p + x₃) of θ = b_*^{1/p} over k[x₂, x₃], with T, x₂, x₃ = X₀, X₁, X₂.'
+    - name: Singularity.T7Rulings.hermitianSwap_relation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Theorem 11.61.4, part 2, the relations. The substitution maps the Hermitian relation to the relation of θ = b_*^{1/p}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.hermitianQuotientEquiv
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Theorem 11.61.4, part 2, the isomorphism. The coordinate ring R[U, V, W]/(W^p + W - U^p V - U V^p) of the affine Hermitian surface is isomorphic to R[T, x₂, x₃]/(T^p (x₂^(p^2) - x₂) - (x₃^p + x₃)) by U ↦ T, V ↦ x₂, W ↦ T x₂^p - x₃. The function fields of these domains are F''_1 and M = k(x₂, x₃, θ).'
+    - name: Singularity.T7Rulings.hermitianForm
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The Hermitian form G = X₀ W^p + X₀^p W - U^p V - U V^p in the homogeneous coordinates X₀, W, U, V = X 0, X 1, X 2, X 3 of ℙ^3. Its zero set is the Hermitian surface S.'
+    - name: Singularity.T7Rulings.pderiv_hermitianForm
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The partial derivatives of the Hermitian form. They are W^p, X₀^p, -V^p and -U^p, because p = 0 in R. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.hermitianForm_euler
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The Euler relation of the Hermitian form. ∑ Xᵢ ∂ᵢG = G. This is the Euler relation ∑ Xᵢ ∂ᵢG = (p + 1) G for the degree p + 1, since p + 1 = 1 in R. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.hermitianForm_isHomogeneous
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The Hermitian form has degree p + 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.hermitianForm_no_common_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The partial derivatives have no common zero. Over a domain, a common zero of the four partial derivatives of the Hermitian form is 0. So they have no common zero in ℙ^3, which is the hypothesis of the Jacobian criterion for the smoothness of S. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.card_forms_eq_choose
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The number of the forms of degree p - 3. The monomials of degree p - 3 in 4 variables are the multisets of size p - 3 in Fin 4. There are C(p, 3) of them. This is the dimension of H^0(ℙ^3, O(p - 3)), which is dim H^0(S, ω_S) by Theorem 11.61.4, part 3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.one_le_choose_three
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. C(p, 3) ≥ 1 for p ≥ 3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.exercise2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Exercise 2 of Section 11.61. The dimensions C(p, 3) for p = 3, 5, 7 are 1, 10 and 35. For p = 3 the degree p - 3 is 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.fStar_eq_mul_unit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The unit ε of Theorem 11.61.4. f_* = x₂^(p - 1) x₃ ε with ε = (1 + x₃^(p - 1))(1 - x₂^(p^2 - 1))^(p - 1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.valuation_epsilon
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The unit ε has the value 1. If ν(x₂), ν(x₃) > 0, that is v x₂ < 1 and v x₃ < 1, and m, n ≠ 0, then v ((1 + x₃^m)(1 - x₂^n)^k) = 1. With m = p - 1, n = p^2 - 1 and k = p - 1 this is the unit ε of fStar_eq_mul_unit. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.sub_pow_expand
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The expansion of (x^(m + 1) - x)^n. It is ∑_{r ≤ n} (-1)^(n - r) C(n, r) x^(m r + n). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.fStar_expand
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The support of f_*. f_* = ∑_{r ≤ p - 1} (-1)^(p - 1 - r) C(p - 1, r) (x₂^((p^2 - 1) r + p - 1) x₃^p + x₂^((p^2 - 1) r + p - 1) x₃). So each exponent of f_* in (x₂, x₃) has the form ((p^2 - 1) r + p - 1, j) with r ≤ p - 1 and j ∈ {1, p}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.exponent_dvd_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The exponents of f_* in p ℕ. For r ≤ p - 1, p ∣ (p^2 - 1) r + (p - 1) holds if and only if r = p - 1. The reason is (p^2 - 1) r + (p - 1) + (r + 1) = p (p r + 1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.exponent_mem_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Only one exponent of f_* lies in p ℕ^2. For r ≤ p - 1 and j ∈ {1, p}, the exponent ((p^2 - 1) r + p - 1, j) lies in p ℕ^2 if and only if r = p - 1 and j = p. This is the exponent ((p - 1) p^2, p). So the exponent (p - 1, 1) is not in p ℕ^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.exponent_top
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The exponent ((p - 1) p^2, p). (p^2 - 1)(p - 1) + (p - 1) = (p - 1) p^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.nsmul_add_nsmul_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Larger exponents have larger values. If γ₂, γ₃ > 0, a ≤ e₁, b ≤ e₂ and (a, b) ≠ (e₁, e₂), then a γ₂ + b γ₃ < e₁ γ₂ + e₂ γ₃. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.fStar_value_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Theorem 11.61.4, part 6, the least term. Let γ₂, γ₃ > 0. Each exponent ((p^2 - 1) r + p - 1, j) of f_* with r ≤ p - 1, j ∈ {1, p} and (r, j) ≠ (0, 1) has a larger value than (p - 1, 1). So the term x₂^(p - 1) x₃ is the only term of least value, and its exponent is not in p ℕ^2 (exponent_mem_iff). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.weight
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The weight n ↦ n₁ γ₂ + n₂ γ₃ of an exponent n ∈ ℤ^2. The value of z^n = x₂^{n₁} x₃^{n₂} is weight γ₂ γ₃ n.'
+    - name: Singularity.T7Rulings.weight_apply
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The formula weight γ₂ γ₃ n = n₁ γ₂ + n₂ γ₃. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.tieLine
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The tie line ℓ = {n ∈ ℤ^2 : n₁ γ₂ + n₂ γ₃ ∈ Q₁} of the setting of Section 11.53, for the ℚ-subspace Q₁ of the value group.'
+    - name: Singularity.T7Rulings.mem_tieLine
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. An exponent n is on the tie line if and only if n₁ γ₂ + n₂ γ₃ ∈ Q₁. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.sub_mem_tieLine
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Theorem 11.61.6, part 1, the ties. If ν(a_s) + w(s) = ν(a_{s''}) + w(s'') and ν(a_s), ν(a_{s''}) ∈ Q₁, then s - s'' ∈ ℓ. So two elements of S_min differ by a vector of ℓ. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.smul_mem_tieLine_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The tie line is saturated. For m ≠ 0, m n ∈ ℓ if and only if n ∈ ℓ. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.prepValue
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The values of the exponents of a standard preparation f = h^p z^{pM} b_Φ, as in the proof of Theorem 11.61.6, part 2. The exponent none is pM, of value base + κ_G, and the exponent some s is pM + ps, of value base + κ_V + p c_s. Here base = p ν(h) + w(pM), κ_G = ν(u^{κ_G}), κ_V = ν(u^{κ_V}) and c_s = ν(a_s z^s).'
+    - name: Singularity.T7Rulings.leastSet
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The set of the elements of least value of X for the value V: the set T of Theorem 11.53.5.'
+    - name: Singularity.T7Rulings.prepValue_none
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Theorem 11.61.6, part 2, the value of pM. For s ∈ S_min, V(pM) = V(pM + ps) + δ - p μ with δ = κ_G - κ_V. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.leastSet_subset
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Theorem 11.61.6, part 2, the set T. Let μ be the least value of the c_s on S'', taken at s₀. Then each element of T is pM or pM + ps with s ∈ S_min, that is c_s = μ. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.leastSet_subsingleton
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Theorem 11.61.6, part 3, the bookkeeping. Let S_min = {s₀}, so c_s = μ only for s = s₀. The hypothesis h11535 is Theorem 11.53.5, part 1: if pM and pM + p s₀ both lie in T, then their difference p s₀ lies in ℓ. If s₀ ∉ ℓ or p μ ≠ δ = κ_G - κ_V, then T has at most one element. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.dvd_of_not_forall_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Theorem 11.61.6, part 4, the divisibility. Let r₀ ∈ ℤ^m not lie in p ℤ^m, as a primitive vector. If p ∣ n r₀ᵢ for each i, then p ∣ n. With c_e - c_{e''} = (n_e - n_{e''}) r₀ ∈ p ℤ^4 this gives p ∣ n_e - n_{e''}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.frobenius_sum_zpow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Theorem 11.61.6, part 4, the Frobenius identity. In characteristic p, (∑ eᵢ x^{mᵢ})^p = ∑ eᵢ^p x^{p mᵢ} for a Laurent polynomial. So P(X) = ∑ ε̄_s^p X^{n_e} with p ∣ n_e is Q^p for Q = ∑ ε̄_s X^{n_e/p}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.derivation_bPhi
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Theorem 11.61.6, part 1, the form d b_Φ. For each derivation D in characteristic p, D(U + Φ^p V) = D U + Φ^p D V. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.b5_value_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Corollary 11.61.7, part 1, the values. If γ₃ < γ₂ and p ≥ 2, then the term x₃^p of Φ₂ = x₃ x₂^(p - 1) + x₃^p has a smaller value than x₂^(p - 1) x₃: p γ₃ < (p - 1) γ₂ + γ₃. So S_min = {(0, p)} and μ = p γ₃. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.phi2_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. The support of Φ₂^p. In characteristic p, (x₃ (x₂^(p - 1) + x₃^(p - 1)))^p = x₃^p x₂^(p (p - 1)) + x₃^(p^2). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.not_mem_span_of_fst_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. A point (0, q) off a line. If d₁ ≠ 0 and q ≠ 0, then (0, q) ∉ ℚ d. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.not_mem_span_of_snd_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. A point (q, 0) off a line. If d₂ ≠ 0 and q ≠ 0, then (q, 0) ∉ ℚ d. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.b5_lines
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Corollary 11.61.7, part 2, the lines. For p ≥ 2, the vector (0, p) does not lie on ℚ(p - 1, 1) or on ℚ(1, -1), and it lies on ℚ(0, 1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.gamma_ne_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Example 11.61.8, γ₂ ≠ γ₃. If γ₁, γ₂, γ₃ are linearly independent over ℚ, then γ₂ ≠ γ₃. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.b3_least
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Example 11.61.8, the least term of b_3. For b_3 = U + (x₂^3 + x₃^3)^p V, the term x₂^3 has the least value if γ₂ < γ₃, and x₃^3 has the least value if γ₃ < γ₂. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.b3_lines
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Example 11.61.8, the lines. (3, 0) lies on a line ℚ d with d₂ ≠ 0 for no such d, and (0, 3) lies on no line ℚ d with d₁ ≠ 0. So (3, 0) ∈ ℓ only for ℓ = ℚ(1, 0), and (0, 3) ∈ ℓ only for ℓ = ℚ(0, 1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.exercise5
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.61. Exercise 5 of Section 11.61. On ℓ = ℚ(1, -1) the points p(3, 0) and p(0, 3) of the support of b_3 differ by 3p (1, -1) ∈ ℓ. This does not matter: for γ₂ < γ₃ the set S_min = {(3, 0)} has one element, and (3, 0) ∉ ℓ, so Theorem 11.61.6, part 3, applies. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.prod_zpow_eq_zpow_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. A product of powers of one element is the power with the sum of the exponents. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.monomial_change
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Lemma 11.62.1, part 2, the monomials. If u_k = ∏_j u''_j^{M_kj} for the rows M_k of M, then u^α = u''^{Mᵀα} for each α. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.residue_mulVec
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Lemma 11.62.1, part 3, the residues. Taking residues commutes with an integer matrix: if δ'' g = Mᵀ δ g, then ω'' = M̄ᵀ ω. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.step_matrix_det
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Lemma 11.62.1, part 2, one step. The step (x_j, y_j) = (x_{j+1}, x_{j+1} y_{j+1}) has the matrix with rows (1, 0) and (1, 1), of determinant 1. The step with the exchange (x_j, y_j) = (y_{j+1}, x_{j+1} y_{j+1}) has the rows (0, 1) and (1, 1), of determinant -1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.residue_ne_zero_of_span_eq_top
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Lemma 11.62.1, part 3, ω_g ≠ 0. If the components of w generate the unit ideal of a local ring, then one of them is a unit, and the residue vector of w is not 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.derivation_unit_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Lemma 11.62.1, part 4, the derivative of ε u^α. If D m = a m, then D(ε m) = m (a ε + D ε). With D = δ_j and m = u^α, this is δ_j(ε u^α) = u^α(α_j ε + δ_j ε). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.isUnit_intCast_mul_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Lemma 11.62.1, part 4, a unit. In a local ring whose residue field has the characteristic p, the element a ε + x is a unit if p ∤ a, ε is a unit and x lies in the maximal ideal. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.zsmul_mem_iff_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Lemma 11.62.1, part 4, the nondegenerate elements. Let e : ℤ^2 ≅ Γ_F be the isomorphism α ↦ ν(u^α). Then ν(u^α) ∈ p Γ_F if and only if α ∈ p ℤ^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.derivation_add_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Lemma 11.62.1, part 4, the last claim. In characteristic p, D(g + c^p) = D g. So J_{D_i}(g + c^p) = J_{D_i}(g), ν_J(g + c^p) = ν_J(g) and ω_{g + c^p} = ω_g. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.reduce
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. The reduction ℤ^2 → 𝔽_p^2. Its kernel is p ℤ^2, and the image of a lattice L ⊇ p ℤ^2 is ℓ = L / p ℤ^2.'
+    - name: Singularity.T7Rulings.reduce_apply
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. The formula reduce p n = (n₁ mod p, n₂ mod p). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.reduce_surjective
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. The reduction ℤ^2 → 𝔽_p^2 is surjective. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.mem_ker_reduce
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. The kernel of the reduction is p ℤ^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.index_ker_reduce
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. The index of p ℤ^2 in ℤ^2 is p^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.index_squeeze_nat
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. The index squeeze. If a b = p^2, a ≤ p and b ≤ p, then a = p and b = p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.index_squeeze
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Theorem 11.62.2, part 1, the indices. Let p Γ_F ⊆ Γ_g ⊆ Γ_F with (Γ_F : p Γ_F) = p^2. If the fundamental inequality bounds both indices by p, then both indices are p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.card_map_reduce
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Theorem 11.62.2, part 1, the line. If p ℤ^2 ⊆ L and L has the index p, then ℓ = L / p ℤ^2 has p elements. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.eq_zmultiples_of_card
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. A line of 𝔽_p^2 is spanned by each nonzero vector. If ℓ has p elements and v ∈ ℓ is not 0, then ℓ = ℤ v. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.mem_lattice_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Theorem 11.62.2, part 2, a nondegenerate element. Let p ℤ^2 ⊆ L with index p, and let α ∈ L with α ∉ p ℤ^2. Then ℓ = L / p ℤ^2 is spanned by ᾱ, and L = p ℤ^2 + ℤ α. This is Γ_g = p Γ_F + ℤ ν(g) for g = ε u^α. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.derivation_sum_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Theorem 11.62.2, part 2, the form dh = φ dg. In characteristic p, D(∑_j c_j^p g^j) = (∑_j j c_j^p g^(j - 1)) D g. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.det2
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. The determinant det(v, w) = v₁ w₂ - v₂ w₁ of two vectors of R^2.'
+    - name: Singularity.T7Rulings.det2_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Dependence and the determinant. Over a field, for v ≠ 0, det(v, w) = 0 if and only if w is a multiple of v. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.zmultiples_eq_iff_det2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Theorem 11.62.2, part 3, over 𝔽_p. For nonzero v, v'' ∈ 𝔽_p^2, the lines ℤ v and ℤ v'' are equal if and only if det(v, v'') = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.liftVec
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. The image v ↦ v̄ of 𝔽_p^2 in k^2.'
+    - name: Singularity.T7Rulings.residue_lines_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Theorem 11.62.2, part 3. Let ω = c v̄ and ω'' = c'' v̄'' with c, c'' ∈ k^× and nonzero v, v'' ∈ 𝔽_p^2, as part 2 gives. Then ω and ω'' are dependent over k, that is det(ω, ω'') = 0, if and only if v and v'' span the same line of 𝔽_p^2. With the bijection between the lattices L ⊇ p ℤ^2 and the subgroups of 𝔽_p^2, this is Γ_g = Γ_{g''}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.leastSet_const_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Adding a constant to the values does not change the set of the elements of least value. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.leastSet_prepValue_base
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Proposition 11.62.3, part 2. The set T - pM does not depend on the standard preparation: the values V(e) - p ν(h) - w(pM) depend only on e - pM, so the set of least value does not depend on base = p ν(h) + w(pM). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.zpow_sign
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Proposition 11.62.3, part 3, the sign of r₀. If r₀ is replaced by -r₀, then c_ζ and n_e become c_ζ^(-1) and -n_e, and c_ζ^(n_e - n_e'') does not change. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.mulVec_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Proposition 11.62.3, part 4, an invertible matrix. If det N is a unit, then N w = 0 if and only if w = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.sum_smul_mulVec_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Proposition 11.62.3, part 4. The leading vector of a second preparation is ∑ a_i N ω_i, with the same coefficients a_i and the matrix N = M̄ᵀ. It is 0 if and only if ∑ a_i ω_i = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.x1_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. The identity x₁ = W^p - U^p V. If W^p + W = U^p V + U V^p, then U V^p - W = W^p - U^p V. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.wp_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. The identity W^p = x₁ + U^p V. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.x1_pow_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. The identity x₁^p + x₁ = U^p (V^(p^2) - V). In characteristic p, with x₁ = U V^p - W. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.up_eq_div
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. The field k(x₁, t). If V^(p^2) ≠ V, then U^p = (x₁^p + x₁)/(V^(p^2) - V). So k(x₁, V) contains U^p and W^p = x₁ + U^p V, and F''^p_1(V) = k(x₁, t). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.not_mem_zspan
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Theorem 11.62.4, part 2, the value of U. Let γ₁, τ be linearly independent over ℚ, and let p ≥ 2. If p ν(U) = γ₁ - τ, then ν(U) ∉ ℤ γ₁ + ℤ τ. So Γ_U ≠ Γ_{k(x₁, t)} = ℤ γ₁ + ℤ τ. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.coords_of_mem_span
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Theorem 11.62.4, part 2, the coordinates. Let γ₁, γ₂, γ₃ be linearly independent over ℚ. If τ = c₁ γ₁ + c₂ γ₂ + c₃ γ₃ lies in ℚ γ₁, then c₂ = c₃ = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.tie_false
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Theorem 11.62.4, part 3, the contradiction. Let γ₁, γ₃ be linearly independent over ℚ, let p ν(U) = γ₁ - τ and τ ∈ ℚ γ₁. Then δ = ν(U) - τ ∈ ℚ γ₁, and p^2 γ₃ = δ is impossible. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.caseC_value
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Theorem 11.62.4, part 4, case C. If δ = ν(U₁) - γ₁ and p^2 γ₃ = δ, then ν(U₁) = γ₁ + p^2 γ₃. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.none_mem_leastSet
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Corollary 11.62.5, part 3, pM ∈ T. If δ = κ_G - κ_V ≤ p μ and μ is the least value of the c_s, then pM has the least value: pM ∈ T and χ = 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.smul_add_smul_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Corollary 11.62.5, part 3, the leading vector. If a ≠ 0 and det(ω_U, ω_V) ≠ 0, then a ω_U + β ω_V ≠ 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.b5_split
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Proposition 11.62.6, the two degrees. In characteristic p, U + Φ₂^p V = g₀ + g₁ x₂^(p(p - 1)) with g₀ = U + x₃^(p^2) V and g₁ = x₃^p V. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.zero_modEq_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Proposition 11.62.6, the congruence. The degrees 0 and p(p - 1) are congruent modulo d if and only if d ∣ p(p - 1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.monoDeriv
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. The derivation δ_j = u_j ∂/∂u_j of k[u₁, u₂].'
+    - name: Singularity.T7Rulings.example7_g1
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Example 11.62.7, part 1. For g₁ = u₁ + u₂^p: (δ₁ g₁, δ₂ g₁) = (u₁, 0). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.example7_g2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Example 11.62.7, part 2. For g₂ = u₁^p (1 + u₂): (δ₁ g₂, δ₂ g₂) = (0, u₁^p u₂). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.example7_g3
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Example 11.62.7, part 3. For g₃ = u₁ + u₁^p u₂: (δ₁ g₃, δ₂ g₃) = (u₁, u₁^p u₂). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.example7_value
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Example 11.62.7, part 2, the values. With κ_{g₂} = (p, 1), ν_J(g₂) = p + √2 > p = ν(g₂). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.det2_neg_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Example 11.62.8, case B, the determinant. det(-a, b + p a) = -det(a, b). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.not_dvd_of_det2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Example 11.62.8, unimodular rows. If det(α, β) = ±1 and p ≥ 2, then α ∉ p ℤ^2. So U = u^α and V = u^β are nondegenerate. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.caseB_identities
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Example 11.62.8, case B, the identities. Let y U = 1 and z = U^p V. Then U V^p = z^p y^(p^2 - 1) and V = z y^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.exercise_11_62_1
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Exercise 1. For g = u₁ u₂: (δ₁ g, δ₂ g) = (u₁ u₂, u₁ u₂). So κ_g = (1, 1), ω_g = (1, 1) and ℓ_g = 𝔽_p (1, 1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.exercise_11_62_2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Exercise 2. In characteristic p, D(c^p g + φ^p) = c^p D g. So ν_J(c^p g + φ^p) = p ν(c) + ν_J(g) and ω_{c^p g + φ^p} = ε̄_c^p ω_g. For c ≠ 0, F^p(c^p g + φ^p) = F^p(g), in agreement with Theorem 11.62.2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.exercise_11_62_3
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Exercise 3. Let p ∤ j. In characteristic p, D(g^j) = j g^(j - 1) D g with j ≠ 0 in F, so ω_{g^j} is a nonzero multiple of ω_g. For g ≠ 0, F^p(g^j) = F^p(g). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.exercise_11_62_4
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Exercise 4, the coordinates. Let γ₁, γ₂, γ₃ be linearly independent over ℚ, p ν(U) = γ₁ - τ and τ = c₁ γ₁ + c₂ γ₂ + c₃ γ₃. If ν(U) - τ = p^2 γ₃, then c₁ = 1/(p + 1), c₂ = 0 and c₃ = -p^3/(p + 1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.not_mem_zpowInv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Exercise 4, the conclusion. For p ≥ 1, 1/(p + 1) ∉ ℤ[1/p]. So the tie of Exercise 4 does not occur. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7Rulings.exercise_11_62_5
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.62. Exercise 5. For p = 3 and p = 5, the integers d ≥ 1 for which Proposition 11.62.6 does not apply are the divisors of p(p - 1): 1, 2, 3, 6 and 1, 2, 4, 5, 10, 20. The identity Φ₂^p = x₃^(p^2) + x₃^p x₂^(p(p - 1)) is phi2_pow. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'

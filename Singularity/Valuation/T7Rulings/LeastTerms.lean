@@ -41,12 +41,14 @@ variable {Γ : Type*} [AddCommGroup Γ]
 def weight (γ₂ γ₃ : Γ) : ℤ × ℤ →+ Γ :=
   (zmultiplesHom Γ γ₂).comp (AddMonoidHom.fst ℤ ℤ) + (zmultiplesHom Γ γ₃).comp (AddMonoidHom.snd ℤ ℤ)
 
+/-- The formula `weight γ₂ γ₃ n = n₁ γ₂ + n₂ γ₃`. -/
 theorem weight_apply (γ₂ γ₃ : Γ) (n : ℤ × ℤ) : weight γ₂ γ₃ n = n.1 • γ₂ + n.2 • γ₃ := rfl
 
 /-- The **tie line** `ℓ = {n ∈ ℤ^2 : n₁ γ₂ + n₂ γ₃ ∈ Q₁}` of the setting of Section 11.53, for the `ℚ`-subspace `Q₁` of the value group. -/
 def tieLine [Module ℚ Γ] (Q : Submodule ℚ Γ) (γ₂ γ₃ : Γ) : AddSubgroup (ℤ × ℤ) :=
   Q.toAddSubgroup.comap (weight γ₂ γ₃)
 
+/-- An exponent `n` is on the tie line if and only if `n₁ γ₂ + n₂ γ₃ ∈ Q₁`. -/
 theorem mem_tieLine [Module ℚ Γ] {Q : Submodule ℚ Γ} {γ₂ γ₃ : Γ} {n : ℤ × ℤ} :
     n ∈ tieLine Q γ₂ γ₃ ↔ n.1 • γ₂ + n.2 • γ₃ ∈ Q :=
   Iff.rfl

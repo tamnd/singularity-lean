@@ -40,6 +40,7 @@ section Identities
 variable {A : Type*} [CommRing A] {p : ℕ} [hp : Fact p.Prime] [CharP A p]
 
 omit hp [CharP A p] in
+/-- The identity `x^(p^2) = (x^p)^p`. -/
 theorem pow_sq_eq_pow_pow (x : A) : x ^ (p ^ 2) = (x ^ p) ^ p := by
   rw [← pow_mul, sq]
 
@@ -111,11 +112,13 @@ theorem fStar_not_pow {x₃ : E} (hx : IsRuling K x₃) {x₂ : K} (hd : x₂ ^ 
   exact C_ne_zero.mpr (pow_ne_zero _ (sub_ne_zero.mpr hd))
 
 omit hp [CharP K p] in
+/-- If `x₂^(p^2) ≠ x₂` in `K`, then the image of `x₂^(p^2) - x₂` in `E` is not zero. -/
 theorem algebraMap_sub_ne_zero {x₂ : K} (hd : x₂ ^ (p ^ 2) ≠ x₂) :
     algebraMap K E (x₂ ^ (p ^ 2) - x₂) ≠ 0 :=
   (_root_.map_ne_zero _).mpr (sub_ne_zero.mpr hd)
 
 omit [CharP K p] in
+/-- The identity `(x₃^p + x₃) / d * d^p = (x₃^p + x₃) d^(p-1)` for `d = x₂^(p^2) - x₂ ≠ 0`. -/
 theorem bStar_mul_pow {x₃ : E} {x₂ : K} (hd : x₂ ^ (p ^ 2) ≠ x₂) :
     (x₃ ^ p + x₃) / algebraMap K E (x₂ ^ (p ^ 2) - x₂) * algebraMap K E (x₂ ^ (p ^ 2) - x₂) ^ p =
       (x₃ ^ p + x₃) * algebraMap K E ((x₂ ^ (p ^ 2) - x₂) ^ (p - 1)) := by

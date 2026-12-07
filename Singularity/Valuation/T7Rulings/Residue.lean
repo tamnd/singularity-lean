@@ -137,8 +137,10 @@ variable (p : ℕ)
 def reduce : ℤ × ℤ →+ ZMod p × ZMod p :=
   (Int.castAddHom (ZMod p)).prodMap (Int.castAddHom (ZMod p))
 
+/-- The formula `reduce p n = (n₁ mod p, n₂ mod p)`. -/
 theorem reduce_apply (n : ℤ × ℤ) : reduce p n = ((n.1 : ZMod p), (n.2 : ZMod p)) := rfl
 
+/-- The reduction `ℤ^2 → 𝔽_p^2` is surjective. -/
 theorem reduce_surjective : Function.Surjective (reduce p) := by
   rintro ⟨a, b⟩
   exact ⟨(a.cast, b.cast), by simp [reduce_apply]⟩
