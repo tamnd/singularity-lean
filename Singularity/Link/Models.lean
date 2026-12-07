@@ -9,9 +9,13 @@ import Singularity.Link.ValuationRing
 /-!
 # Points of the link over a model
 
-This file proves the surjectivity half of Theorem 7.3.5 of Volume 10. Let `p : Y ⟶ X` be universally closed and an isomorphism over an open set `U` that contains the complement of `V(π)`. Every point of the normalized link `L(X, π)` is the restriction of a point of `L(Y, π 𝒪_Y)`.
+This file proves Theorem 7.3.5 of Volume 10. Let `p : Y ⟶ X` be separated, universally closed and an isomorphism over an open set `U` that contains the complement of `V(π)`. The restriction map `L(Y, π 𝒪_Y) → L(X, π)` of normalized links is a bijection, and a homeomorphism when `Y` is quasi-compact and `X` and `Y` are locally Noetherian. Proper maps are separated and universally closed, so this covers proper maps that are isomorphisms off `V(π)`.
 
-The proof is the valuative criterion. A point `w` of `L(X, π)` is a morphism `Spec κ(ξ_w)° ⟶ X` (`BethPoint.toSpec`). Since `|π|_w ≠ 0`, the morphism `Spec κ(ξ_w) ⟶ X` lands in `U` (`BethPoint.range_toSpecField_subset`), so it lifts to `Y` through the inverse of `p` over `U`. The valuative criterion for the universally closed map `p` then lifts `Spec κ(ξ_w)° ⟶ X` to `Y`, and the lift is a point of `Y^beth` over `w` (`BethPoint.liesOver_ofSpec`).
+The proof is the valuative criterion. A point `w` of `L(X, π)` is a morphism `Spec κ(ξ_w)° ⟶ X` (`BethPoint.toSpec`). Since `|π|_w ≠ 0`, the morphism `Spec κ(ξ_w) ⟶ X` lands in `U` (`BethPoint.range_toSpecField_subset`), so it lifts to `Y` through the inverse of `p` over `U`. The valuative criterion for the universally closed map `p` then lifts `Spec κ(ξ_w)° ⟶ X` to `Y`, and the lift is a point of `Y^beth` over `w` (`BethPoint.liesOver_ofSpec`). This gives surjectivity.
+
+For injectivity, let `v` be a point of `L(Y, π 𝒪_Y)` over `w`. The map `p` induces a map of valuation rings `κ(ξ_w)° → κ(ξ_v)°` that preserves the valuations (`BethPoint.valuationRingMap`). The morphism of `v` and the base change of a lift `l` of the morphism of `w` are two lifts of the same square, which agree on the generic point because `p` is an isomorphism over `U`. By the valuative criterion for the separated map `p` they are equal, so `v` is the point given by `l` (`BethPoint.eq_ofSpec_of_lift`). Hence `v` depends only on `w`.
+
+The homeomorphism is a continuous bijection from a compact space to a Hausdorff space.
 
 ## Main results
 
@@ -19,6 +23,9 @@ The proof is the valuative criterion. A point `w` of `L(X, π)` is a morphism `S
 * `Singularity.eq_of_comp_eq_of_isIso_morphismRestrict`: such a lift is unique.
 * `Singularity.BethPoint.exists_toSpec_lift`: the valuative criterion for `w` with `|π|_w ≠ 0`.
 * `Singularity.LinkPoint.comap_surjective`: the restriction map `L(Y, π 𝒪_Y) → L(X, π)` is surjective.
+* `Singularity.BethPoint.eq_ofSpec_of_lift`: a point of `Y^beth` is determined by its restriction.
+* `Singularity.LinkPoint.comap_injective`, `Singularity.LinkPoint.comap_bijective`: the restriction map is injective, hence bijective.
+* `Singularity.LinkPoint.comapHomeomorph`: the restriction map is a homeomorphism.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -98,5 +105,252 @@ theorem comap_surjective (p : Y ⟶ X) [UniversallyClosed p] {U : X.Opens} [IsIs
   exact ⟨v, hv⟩
 
 end LinkPoint
+
+section Injective
+
+open IsLocalRing
+
+open scoped NNReal
+
+/-- A ring map `ψ` between the valuation rings of `ν_K` and `ν_L` with `ν_L ∘ ψ = ν_K` is local. -/
+theorem isLocalHom_of_valuation_eq {K L : Type u} [Field K] [Field L] {νK : Valuation K ℝ≥0}
+    {νL : Valuation L ℝ≥0} (ψ : νK.valuationSubring →+* νL.valuationSubring)
+    (hψ : ∀ x, νL (ψ x) = νK x) : IsLocalHom ψ := by
+  refine ⟨fun x hx => ?_⟩
+  by_contra hnx
+  have h1 : νK x < 1 := (valuation_lt_one_iff_mem_maximalIdeal νK x).mpr hnx
+  rw [← hψ x] at h1
+  exact (valuation_lt_one_iff_mem_maximalIdeal νL (ψ x)).mp h1 hx
+
+namespace BethPoint
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The point of `Y^beth` given by `Spec K° ⟶ Spec 𝒪_{Y,y} ⟶ Y` does not change under a map of
+valuation rings `ψ : K° → L°` with `ν_L ∘ ψ = ν_K`. -/
+theorem ofSpec_SpecMap_comp_fromSpecStalk {K L : Type u} [Field K] [Field L]
+    (νK : Valuation K ℝ≥0) (νL : Valuation L ℝ≥0) (ψ : νK.valuationSubring →+* νL.valuationSubring)
+    (hψ : ∀ x, νL (ψ x) = νK x) {y : Y}
+    (φ : Y.presheaf.stalk y ⟶ CommRingCat.of νK.valuationSubring) [IsLocalHom φ.hom] :
+    ofSpec νL (Spec.map (φ ≫ CommRingCat.ofHom ψ) ≫ Y.fromSpecStalk y) =
+      ofSpec νK (Spec.map φ ≫ Y.fromSpecStalk y) := by
+  have := isLocalHom_of_valuation_eq ψ hψ
+  have : IsLocalHom (φ ≫ CommRingCat.ofHom ψ).hom := by
+    rw [CommRingCat.hom_comp, CommRingCat.hom_ofHom]
+    infer_instance
+  have hc : (ofSpec νL (Spec.map (φ ≫ CommRingCat.ofHom ψ) ≫ Y.fromSpecStalk y)).centre =
+      (ofSpec νK (Spec.map φ ≫ Y.fromSpecStalk y)).centre := by
+    change (Spec.map (φ ≫ CommRingCat.ofHom ψ) ≫ Y.fromSpecStalk y) (closedPoint _) =
+      (Spec.map φ ≫ Y.fromSpecStalk y) (closedPoint _)
+    rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, Spec_closedPoint, Spec_closedPoint]
+  refine ext_of_germ hc fun U hU s => ?_
+  rw [ofSpec_seminorm, ofSpec_seminorm]
+  have e1 := congrArg (fun f => f.hom s)
+    (Scheme.germ_stalkClosedPointTo_Spec_fromSpecStalk (φ ≫ CommRingCat.ofHom ψ) U.1 hU)
+  have hU' : (ofSpec νK (Spec.map φ ≫ Y.fromSpecStalk y)).centre ∈ U.1 := hc ▸ hU
+  have e2 := congrArg (fun f => f.hom s)
+    (Scheme.germ_stalkClosedPointTo_Spec_fromSpecStalk φ U.1 hU')
+  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at e1 e2
+  erw [e1, e2]
+  rw [CommRingCat.hom_ofHom, hψ]
+
+/-- Base change of the valuation ring does not change the point of `Y^beth` given by a morphism
+`l : Spec K° ⟶ Y`: if `ψ : K° → L°` is a map of valuation rings with `ν_L ∘ ψ = ν_K`, then
+`Spec L° ⟶ Spec K° ⟶ Y` gives the same point as `l`. -/
+theorem ofSpec_SpecMap_comp {K L : Type u} [Field K] [Field L] (νK : Valuation K ℝ≥0)
+    (νL : Valuation L ℝ≥0) (ψ : νK.valuationSubring →+* νL.valuationSubring)
+    (hψ : ∀ x, νL (ψ x) = νK x) (l : Spec (CommRingCat.of νK.valuationSubring) ⟶ Y) :
+    ofSpec νL (Spec.map (CommRingCat.ofHom ψ) ≫ l) = ofSpec νK l := by
+  rw [← Scheme.Spec_stalkClosedPointTo_fromSpecStalk l, ← Category.assoc, ← Spec.map_comp]
+  exact ofSpec_SpecMap_comp_fromSpecStalk νK νL ψ hψ _
+
+variable (p : Y ⟶ X) (v : BethPoint Y)
+
+/-- The restriction of `v` along `p` has the seminorm of `v` composed with the map of local rings. -/
+theorem stalkValuation_comap :
+    (v.comap p).stalkValuation = v.stalkValuation.comap (p.stalkMap v.centre).hom :=
+  Valuation.ext fun _ => rfl
+
+/-- The kernel of the seminorm of the restriction of `v` is the preimage of the kernel for `v`. -/
+theorem supp_stalkValuation_comap :
+    (v.comap p).stalkValuation.supp = v.stalkValuation.supp.comap (p.stalkMap v.centre).hom :=
+  Ideal.ext fun _ => Iff.rfl
+
+/-- The map `𝒪_{X,p(c)} / ker → 𝒪_{Y,c} / ker` of the quotients by the kernels of the seminorms of
+the restriction of `v` along `p` and of `v`. It is injective. -/
+noncomputable def quotMap :
+    X.presheaf.stalk (v.comap p).centre ⧸ (v.comap p).stalkValuation.supp →+*
+      Y.presheaf.stalk v.centre ⧸ v.stalkValuation.supp :=
+  Ideal.quotientMap _ (p.stalkMap v.centre).hom (supp_stalkValuation_comap p v).le
+
+/-- The map of quotients is injective. -/
+theorem quotMap_injective : Function.Injective (quotMap p v) :=
+  Ideal.quotientMap_injective' (supp_stalkValuation_comap p v).ge
+
+/-- The map of quotients followed by the inclusion into `κ(ξ_v)` is injective. -/
+theorem algebraMap_comp_quotMap_injective :
+    Function.Injective ((algebraMap _ v.ValuationField).comp (quotMap p v)) :=
+  (IsFractionRing.injective _ _).comp (quotMap_injective p v)
+
+/-- The map of fields `κ(ξ_{p w}) → κ(ξ_w)` induced by `p`. -/
+noncomputable def fieldMap : (v.comap p).ValuationField →+* v.ValuationField :=
+  IsFractionRing.lift (algebraMap_comp_quotMap_injective p v)
+
+/-- The map of fields is compatible with the maps from the local rings. -/
+theorem fieldMap_toField (a : X.presheaf.stalk (v.comap p).centre) :
+    fieldMap p v ((v.comap p).toField a) = v.toField ((p.stalkMap v.centre).hom a) := by
+  rw [fieldMap, toField, RingHom.comp_apply, IsFractionRing.lift_algebraMap]
+  rfl
+
+/-- The map of fields preserves the valuations. -/
+theorem valuation_fieldMap (x : (v.comap p).ValuationField) :
+    v.valuation (fieldMap p v x) = (v.comap p).valuation x := by
+  obtain ⟨a, b, -, rfl⟩ := IsFractionRing.div_surjective
+    (X.presheaf.stalk (v.comap p).centre ⧸ (v.comap p).stalkValuation.supp) x
+  obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
+  obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective b
+  have h (c : X.presheaf.stalk (v.comap p).centre) :
+      algebraMap _ (v.comap p).ValuationField
+        (Ideal.Quotient.mk (v.comap p).stalkValuation.supp c) = (v.comap p).toField c :=
+    rfl
+  rw [map_div₀, map_div₀, map_div₀, h, h, fieldMap_toField, fieldMap_toField, valuation_toField,
+    valuation_toField, valuation_toField, valuation_toField, stalkValuation_comap]
+  rfl
+
+/-- The map of valuation rings `κ(ξ_{p w})° → κ(ξ_w)°` induced by `p`. -/
+noncomputable def valuationRingMap : (v.comap p).valuationRing →+* v.valuationRing :=
+  ((fieldMap p v).comp (v.comap p).valuationRing.subtype).codRestrict v.valuationRing fun x => by
+    rw [RingHom.comp_apply, Valuation.mem_valuationSubring_iff, ValuationSubring.coe_subtype,
+      valuation_fieldMap]
+    exact x.2
+
+/-- The map of valuation rings is the restriction of the map of fields. -/
+@[simp]
+theorem coe_valuationRingMap (x : (v.comap p).valuationRing) :
+    (valuationRingMap p v x : v.ValuationField) = fieldMap p v x :=
+  rfl
+
+/-- The map of valuation rings preserves the valuations. -/
+theorem valuation_valuationRingMap (x : (v.comap p).valuationRing) :
+    v.valuation (valuationRingMap p v x) = (v.comap p).valuation x :=
+  valuation_fieldMap p v x
+
+set_option backward.isDefEq.respectTransparency false in
+/-- `Spec κ(ξ_w)° ⟶ Y ⟶ X` factors through the morphism of the restriction of `w` along `p`. -/
+theorem toSpec_comp :
+    v.toSpec ≫ p = Spec.map (CommRingCat.ofHom (valuationRingMap p v)) ≫ (v.comap p).toSpec := by
+  rw [toSpec, toSpec, Category.assoc, ← Scheme.SpecMap_stalkMap_fromSpecStalk, ← Spec.map_comp_assoc,
+    ← Spec.map_comp_assoc]
+  congr 2
+  ext a
+  simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply,
+    coe_toValuationRing, coe_valuationRingMap]
+  exact (fieldMap_toField p v a).symm
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The key step of the injectivity in Theorem 7.3.5. Let `p : Y ⟶ X` be separated and an
+isomorphism over an open set `U` that contains the complement of `V(π)`, and let `v` be a point of
+`Y^beth` whose restriction `w` has `|π|_w ≠ 0`. If `l : Spec κ(ξ_w)° ⟶ Y` lifts the morphism of
+`w`, then `v` is the point given by `l`. The morphism of `v` and the base change of `l` are two lifts
+of the same square, which agree on the generic point because `p` is an isomorphism over `U`, so they
+are equal by the valuative criterion for the separated map `p`. -/
+theorem eq_ofSpec_of_lift [IsSeparated p] {U : X.Opens} [IsIso (p ∣_ U)] {π : X.IdealSheafData}
+    (hU : (π.support : Set X)ᶜ ⊆ U) (hv : (v.comap p).idealNorm π ≠ 0)
+    (l : Spec (CommRingCat.of (v.comap p).valuationRing) ⟶ Y) (hl : l ≫ p = (v.comap p).toSpec) :
+    v = ofSpec (v.comap p).valuation l := by
+  set ψ := CommRingCat.ofHom (valuationRingMap p v)
+  have hring : CommRingCat.ofHom (algebraMap (v.comap p).valuationRing (v.comap p).ValuationField) ≫
+      CommRingCat.ofHom (fieldMap p v) =
+      ψ ≫ CommRingCat.ofHom (algebraMap v.valuationRing v.ValuationField) := by
+    ext x
+    rfl
+  have hgen : Spec.map (CommRingCat.ofHom (algebraMap v.valuationRing v.ValuationField)) ≫
+      Spec.map ψ ≫ (v.comap p).toSpec =
+      Spec.map (CommRingCat.ofHom (fieldMap p v)) ≫ (v.comap p).toSpecField := by
+    rw [← map_toSpec, ← Spec.map_comp_assoc, ← Spec.map_comp_assoc, hring]
+  have hlift : Spec.map (CommRingCat.ofHom (algebraMap v.valuationRing v.ValuationField)) ≫
+      Spec.map ψ ≫ l =
+      Spec.map (CommRingCat.ofHom (algebraMap v.valuationRing v.ValuationField)) ≫ v.toSpec := by
+    refine eq_of_comp_eq_of_isIso_morphismRestrict p (U := U) ?_ ?_
+    · rw [Category.assoc, Category.assoc, Category.assoc, hl, toSpec_comp]
+    · rw [Category.assoc, Category.assoc, hl, hgen]
+      rintro _ ⟨t, rfl⟩
+      exact (v.comap p).range_toSpecField_subset hv |>.trans hU ⟨_, rfl⟩
+  have hU' : ValuativeCriterion.Uniqueness p := IsSeparated.valuativeCriterion p
+  let S : ValuativeCommSq p :=
+    { R := v.valuationRing
+      K := v.ValuationField
+      i₁ := Spec.map (CommRingCat.ofHom (algebraMap v.valuationRing v.ValuationField)) ≫ v.toSpec
+      i₂ := Spec.map ψ ≫ (v.comap p).toSpec
+      commSq := ⟨by rw [Category.assoc, toSpec_comp]⟩ }
+  have := hU' S
+  let L₁ : S.commSq.LiftStruct := ⟨v.toSpec, rfl, toSpec_comp p v⟩
+  let L₂ : S.commSq.LiftStruct := ⟨Spec.map ψ ≫ l, hlift, by rw [Category.assoc, hl]⟩
+  have h₁₂ : v.toSpec = Spec.map ψ ≫ l := congrArg CommSq.LiftStruct.l (Subsingleton.elim L₁ L₂)
+  calc v = ofSpec v.valuation v.toSpec := (ofSpec_toSpec v).symm
+    _ = ofSpec v.valuation (Spec.map ψ ≫ l) := by rw [h₁₂]
+    _ = ofSpec (v.comap p).valuation l :=
+      ofSpec_SpecMap_comp _ _ (valuationRingMap p v) (valuation_valuationRingMap p v) l
+
+end BethPoint
+
+namespace LinkPoint
+
+variable {π : X.IdealSheafData}
+
+/-- The injectivity half of Theorem 7.3.5: if `p : Y ⟶ X` is separated, universally closed and an
+isomorphism over an open set `U` that contains the complement of `V(π)`, then two points of
+`L(Y, π 𝒪_Y)` with the same restriction are equal. Both are the point given by a lift of the
+morphism of their common restriction. -/
+theorem comap_injective (p : Y ⟶ X) [IsSeparated p] [UniversallyClosed p] {U : X.Opens}
+    [IsIso (p ∣_ U)] (hU : (π.support : Set X)ᶜ ⊆ U) : Function.Injective (comap (π := π) p) := by
+  intro v₁ v₂ h
+  have hw : (comap p v₁).idealNorm π ≠ 0 := by
+    rw [(comap p v₁).idealNorm_boundary]
+    exact (Real.exp_pos _).ne'
+  obtain ⟨l, hl⟩ := (comap p v₁).toBethPoint.exists_toSpec_lift p hU hw
+  have key : ∀ v : LinkPoint Y (π.comap p), comap p v = comap p v₁ →
+      v.toBethPoint = BethPoint.ofSpec (comap p v₁).valuation l := by
+    intro v hv
+    have hv' := congrArg LinkPoint.toBethPoint hv
+    simp only [comap_toBethPoint] at hv'
+    have hw' : (v.toBethPoint.comap p).idealNorm π ≠ 0 := by
+      rw [hv']
+      exact hw
+    revert l
+    rw [comap_toBethPoint, ← hv']
+    intro l hl
+    exact BethPoint.eq_ofSpec_of_lift p v.toBethPoint hU hw' l hl
+  have hb : v₁.toBethPoint = v₂.toBethPoint := (key v₁ rfl).trans (key v₂ h.symm).symm
+  obtain ⟨v₁, h₁⟩ := v₁
+  obtain ⟨v₂, h₂⟩ := v₂
+  dsimp only at hb
+  subst hb
+  rfl
+
+/-- Theorem 7.3.5: if `p : Y ⟶ X` is separated, universally closed and an isomorphism over an open
+set that contains the complement of `V(π)`, the restriction map `L(Y, π 𝒪_Y) → L(X, π)` is a
+bijection. -/
+theorem comap_bijective (p : Y ⟶ X) [IsSeparated p] [UniversallyClosed p] {U : X.Opens}
+    [IsIso (p ∣_ U)] (hU : (π.support : Set X)ᶜ ⊆ U) : Function.Bijective (comap (π := π) p) :=
+  ⟨comap_injective p hU, comap_surjective p hU⟩
+
+/-- Theorem 7.3.5: if moreover `Y` is quasi-compact and locally Noetherian and `X` is locally
+Noetherian, the restriction map is a homeomorphism `L(Y, π 𝒪_Y) ≃ L(X, π)`, a continuous bijection
+from a compact space to a Hausdorff space. -/
+noncomputable def comapHomeomorph (p : Y ⟶ X) [IsSeparated p] [UniversallyClosed p] {U : X.Opens}
+    [IsIso (p ∣_ U)] (hU : (π.support : Set X)ᶜ ⊆ U) [CompactSpace Y] [IsLocallyNoetherian Y]
+    [IsLocallyNoetherian X] : LinkPoint Y (π.comap p) ≃ₜ LinkPoint X π :=
+  (continuous_comap p).homeoOfEquivCompactToT2 (f := Equiv.ofBijective _ (comap_bijective p hU))
+
+/-- The homeomorphism of Theorem 7.3.5 is the restriction map. -/
+@[simp]
+theorem comapHomeomorph_apply (p : Y ⟶ X) [IsSeparated p] [UniversallyClosed p] {U : X.Opens}
+    [IsIso (p ∣_ U)] (hU : (π.support : Set X)ᶜ ⊆ U) [CompactSpace Y] [IsLocallyNoetherian Y]
+    [IsLocallyNoetherian X] (v : LinkPoint Y (π.comap p)) : comapHomeomorph p hU v = comap p v :=
+  rfl
+
+end LinkPoint
+
+end Injective
 
 end Singularity

@@ -1931,6 +1931,86 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 7.3.5, surjectivity: the restriction map from the link of Y to the link of X is surjective.'
+    - name: Singularity.isLocalHom_of_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A map of valuation rings that preserves the valuations is local.'
+    - name: Singularity.BethPoint.ofSpec_SpecMap_comp_fromSpecStalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Base change of the valuation ring does not change the point of the Berkovich space, for morphisms through a stalk.'
+    - name: Singularity.BethPoint.ofSpec_SpecMap_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Base change of the valuation ring along a map that preserves the valuations does not change the point of the Berkovich space.'
+    - name: Singularity.BethPoint.stalkValuation_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The seminorm of the restriction of a point is the composite with the map of local rings.'
+    - name: Singularity.BethPoint.supp_stalkValuation_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The kernel of the seminorm of the restriction of a point is a preimage.'
+    - name: Singularity.BethPoint.quotMap
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. The map of quotients by the kernels of the seminorms induced by a morphism.'
+    - name: Singularity.BethPoint.quotMap_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The map of quotients is injective.'
+    - name: Singularity.BethPoint.algebraMap_comp_quotMap_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The map of quotients into the residue field is injective.'
+    - name: Singularity.BethPoint.fieldMap
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. The map of residue fields induced by a morphism.'
+    - name: Singularity.BethPoint.fieldMap_toField
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The map of residue fields is compatible with the maps from the local rings.'
+    - name: Singularity.BethPoint.valuation_fieldMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The map of residue fields preserves the valuations.'
+    - name: Singularity.BethPoint.valuationRingMap
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. The map of valuation rings induced by a morphism.'
+    - name: Singularity.BethPoint.coe_valuationRingMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The map of valuation rings is the restriction of the map of residue fields.'
+    - name: Singularity.BethPoint.valuation_valuationRingMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The map of valuation rings preserves the valuations.'
+    - name: Singularity.BethPoint.toSpec_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The morphism of a point composed with p factors through the morphism of its restriction.'
+    - name: Singularity.BethPoint.eq_ofSpec_of_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5, key step: for p separated and an isomorphism off the boundary, a point is the point given by a lift of the morphism of its restriction.'
+    - name: Singularity.LinkPoint.comap_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5, injectivity: the restriction map from the link of Y to the link of X is injective.'
+    - name: Singularity.LinkPoint.comap_bijective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5: the restriction map from the link of Y to the link of X is a bijection.'
+    - name: Singularity.LinkPoint.comapHomeomorph
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5: the restriction map from the link of Y to the link of X is a homeomorphism.'
+    - name: Singularity.LinkPoint.comapHomeomorph_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The homeomorphism of Theorem 7.3.5 is the restriction map.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
