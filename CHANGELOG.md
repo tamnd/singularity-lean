@@ -4,6 +4,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.45 - 2026-12-07
+
+This release adds T7Rulings for Target T7 (milestone S14, issue #685), the algebraic, lattice, valuation and arithmetic parts of handbook Sections 11.61 and 11.62: rulings and one-term elements, the Hermitian example, least terms and residue lines. It also adds T5QThree for Target T5.
+
+All modules use only the standard axioms. PropertyMObstructedStep stays open.
+
 ### Added
 
 - Prove the algebraic, lattice, valuation and arithmetic parts of Sections 11.61 and 11.62 (rulings, one-term elements, the Hermitian example, least terms and residue lines) for Target T7 (milestone S14, issue #685, Level 7, box B7) in `Singularity/Valuation/T7Rulings/Rulings.lean`, `Singularity/Valuation/T7Rulings/Hermitian.lean`, `Singularity/Valuation/T7Rulings/LeastTerms.lean` and `Singularity/Valuation/T7Rulings/Residue.lean` (Volume 9, Sections 11.61 and 11.62), with the root file `Singularity/Valuation/T7Rulings.lean`. `Singularity.T7Rulings.ruling_question_iff` is Proposition 11.61.2, `Singularity.T7Rulings.bStar_not_pow` is Theorem 11.61.4, part 1, and `Singularity.T7Rulings.residue_lines_iff` is the lattice core of Theorem 11.62.2. The geometry stays a hypothesis or is not in Lean, and Problems 11.61.9 and 11.62.10 stay open. We found no flaw in the handbook argument. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
