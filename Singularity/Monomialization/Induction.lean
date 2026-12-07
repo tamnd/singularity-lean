@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Induction.BigField
+import Singularity.Monomialization.Induction.GaussNorm
 import Singularity.Monomialization.Induction.Main
 import Singularity.Monomialization.Induction.Relative
 import Singularity.Monomialization.Induction.State
@@ -11,5 +12,5 @@ import Singularity.Monomialization.Induction.TerminalPair
 /-!
 # Induction on transcendence degree
 
-Chapter 14 of Volume 10 of the handbook: Lemma 14.1.2 on function fields in the big field (`Induction/BigField.lean`), terminal pairs, Definition 14.2.1 (`Induction/TerminalPair.lean`), one variable states and the one variable property, Definitions 14.3.1 and 14.3.2 (`Induction/State.lean`), Lemmas 14.2.3, 14.2.4 and 14.3.4 and Proposition 14.3.5(b), the relative statement (`Induction/Relative.lean`), and Theorem 14.4.1 and Corollary 14.4.2, the induction on transcendence degree (`Induction/Main.lean`).
+Chapter 14 of Volume 10 of the handbook: Lemma 14.1.2 on function fields in the big field (`Induction/BigField.lean`), item (H10) of Proposition 14.1.4 on Gauss norms (`Induction/GaussNorm.lean`), terminal pairs, Definition 14.2.1 (`Induction/TerminalPair.lean`), one variable states and the one variable property, Definitions 14.3.1 and 14.3.2 (`Induction/State.lean`), Lemmas 14.2.3, 14.2.4 and 14.3.4 and Proposition 14.3.5(b), the relative statement (`Induction/Relative.lean`), and Theorem 14.4.1 and Corollary 14.4.2, the induction on transcendence degree (`Induction/Main.lean`).
 -/
