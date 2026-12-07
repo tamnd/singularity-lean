@@ -15,7 +15,7 @@ The proof is the valuative criterion. A point `w` of `L(X, π)` is a morphism `S
 
 For injectivity, let `v` be a point of `L(Y, π 𝒪_Y)` over `w`. The map `p` induces a map of valuation rings `κ(ξ_w)° → κ(ξ_v)°` that preserves the valuations (`BethPoint.valuationRingMap`). The morphism of `v` and the base change of a lift `l` of the morphism of `w` are two lifts of the same square, which agree on the generic point because `p` is an isomorphism over `U`. By the valuative criterion for the separated map `p` they are equal, so `v` is the point given by `l` (`BethPoint.eq_ofSpec_of_lift`). Hence `v` depends only on `w`.
 
-The homeomorphism is a continuous bijection from a compact space to a Hausdorff space.
+The homeomorphism is a continuous bijection from a compact space to a Hausdorff space. It carries the tubes of closed and of open sets of `Y` in `L(Y, π 𝒪_Y)`, which are open and closed, to the tubes in `L(X, π)` (Proposition 7.3.8).
 
 ## Main results
 
@@ -26,6 +26,7 @@ The homeomorphism is a continuous bijection from a compact space to a Hausdorff 
 * `Singularity.BethPoint.eq_ofSpec_of_lift`: a point of `Y^beth` is determined by its restriction.
 * `Singularity.LinkPoint.comap_injective`, `Singularity.LinkPoint.comap_bijective`: the restriction map is injective, hence bijective.
 * `Singularity.LinkPoint.comapHomeomorph`: the restriction map is a homeomorphism.
+* `Singularity.LinkPoint.isOpen_setOf_liesOver_centre_mem`, `Singularity.LinkPoint.isClosed_setOf_liesOver_centre_mem`: Proposition 7.3.8 for models, the tube of a closed set of `Y` is open and the tube of an open set is closed.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -352,5 +353,55 @@ theorem comapHomeomorph_apply (p : Y ⟶ X) [IsSeparated p] [UniversallyClosed p
 end LinkPoint
 
 end Injective
+
+section Tubes
+
+namespace LinkPoint
+
+variable {π : X.IdealSheafData}
+
+/-- The points of `L(X, π)` that lift along `p` to a point of `Y^beth` centred in `F` are the
+restrictions of the points of `L(Y, π 𝒪_Y)` centred in `F`. -/
+theorem image_comap_setOf_centre_mem (p : Y ⟶ X) (F : Set Y) :
+    comap (π := π) p '' {v | v.centre ∈ F} =
+      {w | ∃ v : BethPoint Y, v.LiesOver p w.toBethPoint ∧ v.centre ∈ F} := by
+  ext w
+  constructor
+  · rintro ⟨v, hv, rfl⟩
+    exact ⟨v.toBethPoint, BethPoint.liesOver_comap p v.toBethPoint, hv⟩
+  · rintro ⟨v, hv, hF⟩
+    obtain ⟨v', rfl, hw⟩ := exists_comap_eq_of_liesOver hv
+    exact ⟨v', hF, hw⟩
+
+variable (p : Y ⟶ X) [IsSeparated p] [UniversallyClosed p] {U : X.Opens} [IsIso (p ∣_ U)]
+  (hU : (π.support : Set X)ᶜ ⊆ U) [CompactSpace Y] [IsLocallyNoetherian Y] [IsLocallyNoetherian X]
+include hU
+
+/-- Proposition 7.3.8(1) for a model `p : Y ⟶ X`, that is, `p` separated, universally closed and an
+isomorphism over an open set that contains the complement of `V(π)`, with `Y` quasi-compact and `X`,
+`Y` locally Noetherian: the tube of a closed set `F` of `Y`, the set of points of `L(X, π)` that
+lift to a point of `Y^beth` centred in `F`, is open. It is the image of the open tube of `F` in
+`L(Y, π 𝒪_Y)` under the homeomorphism of Theorem 7.3.5. -/
+theorem isOpen_setOf_liesOver_centre_mem {F : Set Y} (hF : IsClosed F) :
+    IsOpen {w : LinkPoint X π | ∃ v : BethPoint Y, v.LiesOver p w.toBethPoint ∧ v.centre ∈ F} := by
+  rw [← image_comap_setOf_centre_mem]
+  exact (comapHomeomorph p hU).isOpenMap _ (isOpen_tube_of_isClosed hF)
+
+/-- Proposition 7.3.8(2) for a model `p : Y ⟶ X`: the tube of an open set `V` of `Y` is closed in
+`L(X, π)`. -/
+theorem isClosed_setOf_liesOver_centre_mem {V : Set Y} (hV : IsOpen V) :
+    IsClosed {w : LinkPoint X π | ∃ v : BethPoint Y, v.LiesOver p w.toBethPoint ∧ v.centre ∈ V} := by
+  rw [← image_comap_setOf_centre_mem]
+  exact (comapHomeomorph p hU).isClosedMap _ (isClosed_tube_of_isOpen hV)
+
+/-- Proposition 7.3.8(1) for a model `p : Y ⟶ X` and a closed point `y₀` of `Y`: the tube of `y₀`
+is open in `L(X, π)`. -/
+theorem isOpen_setOf_liesOver_centre_eq {y₀ : Y} (hy₀ : IsClosed ({y₀} : Set Y)) :
+    IsOpen {w : LinkPoint X π | ∃ v : BethPoint Y, v.LiesOver p w.toBethPoint ∧ v.centre = y₀} :=
+  isOpen_setOf_liesOver_centre_mem p hU hy₀
+
+end LinkPoint
+
+end Tubes
 
 end Singularity
