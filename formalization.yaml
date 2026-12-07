@@ -1607,6 +1607,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 6.5.3(1) for simplicial fans: for a fan of simplicial cones and a primitive vector v in its support, the star subdivision at v is projective over the fan, with the height over v as support function.'
+    - name: Singularity.Toric.Subdivides.refl
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A set of cones subdivides itself.'
+    - name: Singularity.Toric.Subdivides.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Subdivision is transitive.'
+    - name: Singularity.Toric.exists_add_smul_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A point x in the relative interior of a cone can be moved a little away from any point u of the cone inside the cone: x + t (x - u) lies in the cone for some t greater than 0.'
+    - name: Singularity.Toric.IsFace.eq_of_mem_intrinsicInterior
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A face of a cone that meets the relative interior of the cone is the whole cone.'
+    - name: Singularity.Toric.IsRegular.of_isFace
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A face of a regular cone is regular.'
+    - name: Singularity.IsStarSequence.simplicial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Part of Theorem 6.5.3(3) for simplicial fans: along a star sequence of a fan of simplicial cones, every fan is a fan of simplicial cones that subdivides the first fan, and every regular cone of the first fan is a cone of it.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
