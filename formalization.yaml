@@ -979,6 +979,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): a toric refinement of a monomial chart of L is a monomial chart of L, with maximal ideal (z2, y).'
+    - name: Singularity.Charts.IsToricRefinement.exists_ne_zero_row
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): no row of the exponent matrix of a toric refinement is zero.'
+    - name: Singularity.Charts.IsToricRefinement.exists_ne_zero_col
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): no column of the exponent matrix of a toric refinement is zero.'
+    - name: Singularity.Charts.IsToricRefinement.z_eq_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): each old monomial coordinate is a monomial in the new ones, with integer exponents.'
+    - name: Singularity.Charts.IsToricRefinement.isMonomial_z
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): the old monomial coordinates are monomials of a toric refinement.'
+    - name: Singularity.Charts.IsToricRefinement.isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): every monomial of a monomial chart is a monomial of each of its toric refinements.'
+    - name: Singularity.Charts.IsToricRefinement.isAdapted
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): every adapted monomial of a monomial chart is an adapted monomial of each of its toric refinements.'
+    - name: Singularity.Charts.IsToricRefinement.exists_eq_zMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): the new monomial coordinates of a toric refinement are Laurent monomials in the old ones.'
+    - name: Singularity.Charts.IsToricRefinement.hasMonomialDenominators
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): a toric refinement of a monomial chart has monomial denominators over the chart ring.'
+    - name: Singularity.Charts.IsToricRefinement.hasMonomialDenominators_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): a toric refinement of a monomial chart has monomial denominators over every ring over which the chart has them.'
+    - name: Singularity.Charts.IsToricRefinement.dominates
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): a toric refinement of a monomial chart dominates the chart.'
+    - name: Singularity.Charts.IsToricRefinement.refine_model_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): refining a toric refinement by z3 gives the model of the refinement of the chart by z3.'
+    - name: Singularity.Charts.IsToricRefinement.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): a toric refinement of a toric refinement of a chart is a toric refinement of the chart, with the product of the exponent matrices.'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open
@@ -54430,6 +54478,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Proposition 13.2.2(b) and Lemma 20.3.3(a): every element of the ring of the refined chart has the residue of an element of the chart ring.'
+    - name: Singularity.Monomialization.hasMonomialDenominators_refine
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 13.2.2(b) and Lemma 20.3.3(a): the refined chart has monomial denominators over the chart ring when both are monomial charts, the old monomial coordinates are monomials of the refined chart and the new ones are Laurent monomials in the old ones.'
     - name: Singularity.Monomialization.isMonomialChart_refine
       kind: theorem
       status: proved
