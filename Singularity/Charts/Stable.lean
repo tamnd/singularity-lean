@@ -145,21 +145,38 @@ theorem Chart.ring_subset_refine (C : Chart k κ) (z' : Fin C.r → HahnSeries �
   rintro f ⟨a, ha, s, hs, h1, rfl⟩
   exact ⟨a, Algebra.subset_adjoin (Or.inl ha), s, Algebra.subset_adjoin (Or.inl hs), h1, rfl⟩
 
-/-- The new coordinates `z'_j` of a toric refinement of a chart with `z_i ≠ 0` are nonzero: if `z'_j = 0`, the column `j` of the exponent matrix vanishes, since `z_i = ∏_l z'_l ^ M_il ≠ 0`, and then its determinant is `0`, not a unit. -/
+/-- No row of the exponent matrix of a toric refinement is zero, since its determinant is a unit. -/
+theorem IsToricRefinement.exists_ne_zero_row {L : IntermediateField k (HahnSeries ℝ κ)}
+    {C : Chart k κ} {z' : Fin C.r → HahnSeries ℝ κ} {w' : Fin C.s → HahnSeries ℝ κ}
+    {M : Matrix (Fin C.r) (Fin C.r) ℕ} (hT : IsToricRefinement L C z' w' M) (i : Fin C.r) :
+    ∃ j, M i j ≠ 0 := by
+  by_contra h
+  simp only [not_exists, not_not] at h
+  have hdet := hT.isUnit_det
+  rw [Matrix.det_eq_zero_of_row_eq_zero i fun j => by simp [h j]] at hdet
+  exact not_isUnit_zero hdet
+
+/-- No column of the exponent matrix of a toric refinement is zero, since its determinant is a unit. -/
+theorem IsToricRefinement.exists_ne_zero_col {L : IntermediateField k (HahnSeries ℝ κ)}
+    {C : Chart k κ} {z' : Fin C.r → HahnSeries ℝ κ} {w' : Fin C.s → HahnSeries ℝ κ}
+    {M : Matrix (Fin C.r) (Fin C.r) ℕ} (hT : IsToricRefinement L C z' w' M) (j : Fin C.r) :
+    ∃ i, M i j ≠ 0 := by
+  by_contra h
+  simp only [not_exists, not_not] at h
+  have hdet := hT.isUnit_det
+  rw [Matrix.det_eq_zero_of_column_eq_zero j fun i => by simp [h i]] at hdet
+  exact not_isUnit_zero hdet
+
+/-- The new coordinates `z'_j` of a toric refinement of a chart with `z_i ≠ 0` are nonzero: the column `j` of the exponent matrix has an entry `M_ij ≠ 0`, and `z_i = ∏_l z'_l ^ M_il ≠ 0`. -/
 theorem IsToricRefinement.ne_zero {L : IntermediateField k (HahnSeries ℝ κ)} {C : Chart k κ}
     {z' : Fin C.r → HahnSeries ℝ κ} {w' : Fin C.s → HahnSeries ℝ κ}
     {M : Matrix (Fin C.r) (Fin C.r) ℕ} (hT : IsToricRefinement L C z' w' M) (hz : ∀ i, C.z i ≠ 0)
     (j : Fin C.r) : z' j ≠ 0 := by
+  obtain ⟨i, hi⟩ := hT.exists_ne_zero_col j
   intro hj
-  have hcol : ∀ i, M i j = 0 := by
-    intro i
-    by_contra hne
-    exact hz i (by
-      rw [hT.z_eq i]
-      exact Finset.prod_eq_zero (Finset.mem_univ j) (by rw [hj, zero_pow hne]))
-  have hdet := hT.isUnit_det
-  rw [Matrix.det_eq_zero_of_column_eq_zero j fun i => by simp [hcol i]] at hdet
-  exact not_isUnit_zero hdet
+  exact hz i (by
+    rw [hT.z_eq i]
+    exact Finset.prod_eq_zero (Finset.mem_univ j) (by rw [hj, zero_pow hi]))
 
 /-- An isometric automorphism `g` that maps an affine model `A` into a Hensel closed subring `H` maps the local ring `R_A` into `H`: for `f / u` with `|u| = 1`, `g(u) ∈ H` has absolute value `1`, so `g(u)⁻¹ ∈ H`. -/
 theorem map_mem_of_mem_localRing {A : Subalgebra k (HahnSeries ℝ κ)}

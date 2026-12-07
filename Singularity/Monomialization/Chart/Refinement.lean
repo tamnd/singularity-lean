@@ -26,7 +26,7 @@ The proof follows the book. Every element of `B[x']` is congruent to an element 
 * `isMonomialChart_refine`: the chart `C.refine z' w'` is a monomial chart under conditions on `z'` and `w'`, which `Charts.IsToricRefinement.isMonomialChart` also uses.
 * `exists_residue_eq_refine`: the residue field of `C.refine z' w'` is that of `C`.
 * `isMonomialChart_toricChart`: the chart `C'` of Proposition 13.2.2(b) is a monomial chart.
-* `hasMonomialDenominators_toricChart`: Proposition 13.2.2(b), item 2, `C'` has monomial denominators over `R_C`.
+* `hasMonomialDenominators_toricChart`: Proposition 13.2.2(b), item 2, `C'` has monomial denominators over `R_C`, through `hasMonomialDenominators_refine`.
 * `isAdapted_toricChart`: Proposition 13.2.2(b), item 3, for one monomial.
 * `exists_toricRefinement`: Proposition 13.2.2(b).
 * `residue_mul`, `residue_div`: the residue is multiplicative on elements of absolute value at most `1`.
@@ -528,22 +528,19 @@ theorem exists_zMonomial_mul_pow_mem (hz : ∀ i, C.z i ≠ 0) (hzmem : ∀ i, C
       (Finset.mem_univ i)
   omega
 
-/-- Proposition 13.2.2(b), item 2: the chart `C'` has monomial denominators over `R_C`. An element of `R_{C'}` is `t / u` with `t, u ∈ B[x']` and `|u| = 1`; for `M` large, `b = u (x_1 ⋯ x_r)^M` and `(t / u) b = t (x_1 ⋯ x_r)^M` lie in `R_C`, and `b` is a monomial of `C'`. -/
-theorem hasMonomialDenominators_toricChart (hC : IsMonomialChart L C)
-    (b : Module.Basis (Fin C.r) ℤ (Fin C.r → ℤ)) (hb : ∀ j, absVal (zMonomial C (b j)) < 1)
-    (hα : ∀ i j, 1 ≤ b.repr (Pi.single i 1) j) :
-    HasMonomialDenominators (toricChart C b) C.ring := by
+/-- The chart `C' = C.refine z' w'` has monomial denominators over `R_C` when `C` and `C'` are monomial charts, the `z_i` are monomials of `C'` and every `z'_j` is a Laurent monomial `z^a` in the coordinates of `C` (proof of Proposition 13.2.2(b), item 2, and of Lemma 20.3.3(a)). An element of `R_{C'}` is `t / u` with `t, u ∈ B[z']` and `|u| = 1`; for `M` large, `b = u (z_1 ⋯ z_r)^M` and `(t / u) b = t (z_1 ⋯ z_r)^M` lie in `R_C`, and `b` is a monomial of `C'`. -/
+theorem hasMonomialDenominators_refine {z' : Fin C.r → HahnSeries ℝ κ}
+    {w' : Fin C.s → HahnSeries ℝ κ} (hC : IsMonomialChart L C)
+    (hC' : IsMonomialChart L (C.refine z' w')) (hmon : ∀ i, IsMonomial (C.refine z' w') (C.z i))
+    (hz'C : ∀ j, ∃ a, z' j = zMonomial C a) : HasMonomialDenominators (C.refine z' w') C.ring := by
   have hz := hC.z_ne_zero
-  have hC' := isMonomialChart_toricChart hC b hb hα
   have hz' := hC'.z_ne_zero
-  have hmon : ∀ i, IsMonomial (toricChart C b) (C.z i) := fun i =>
-    ⟨1, isUnitIn_one, b.repr (Pi.single i 1), by
-      rw [one_mul, ← zMonomial_single i]
-      exact zMonomial_basis hz b _⟩
-  have key : ∀ t ∈ (toricChart C b).model, ∃ M : ℕ, ∀ N, M ≤ N →
+  have key : ∀ t ∈ (C.refine z' w').model, ∃ M : ℕ, ∀ N, M ≤ N →
       t * (∏ i, C.z i) ^ N ∈ C.ring := fun t ht =>
-    exists_mul_pow_mem_of_refine hC.z_mem
-      (fun j => exists_zMonomial_mul_pow_mem hz hC.z_mem (b j)) ht
+    exists_mul_pow_mem_of_refine hC.z_mem (fun j => by
+      obtain ⟨a, ha⟩ := hz'C j
+      rw [ha]
+      exact exists_zMonomial_mul_pow_mem hz hC.z_mem a) ht
   refine ⟨C.ring_subset_refine _ _, fun f hf => ?_⟩
   obtain ⟨t, ht, u, hu, hu1, rfl⟩ := hf
   obtain ⟨M, hM⟩ := key t ht
@@ -559,6 +556,17 @@ theorem hasMonomialDenominators_toricChart (hC : IsMonomialChart L C)
   · rw [show t / u * (u * (∏ i, C.z i) ^ max M M') = t * (∏ i, C.z i) ^ max M M' by
       field_simp]
     exact hM _ (le_max_left _ _)
+
+/-- Proposition 13.2.2(b), item 2: the chart `C'` has monomial denominators over `R_C`. -/
+theorem hasMonomialDenominators_toricChart (hC : IsMonomialChart L C)
+    (b : Module.Basis (Fin C.r) ℤ (Fin C.r → ℤ)) (hb : ∀ j, absVal (zMonomial C (b j)) < 1)
+    (hα : ∀ i j, 1 ≤ b.repr (Pi.single i 1) j) :
+    HasMonomialDenominators (toricChart C b) C.ring :=
+  hasMonomialDenominators_refine (z' := fun j => zMonomial C (b j)) (w' := C.w) hC
+    (isMonomialChart_toricChart hC b hb hα) (fun i =>
+      ⟨1, isUnitIn_one, b.repr (Pi.single i 1), by
+        rw [one_mul, ← zMonomial_single i]
+        exact zMonomial_basis hC.z_ne_zero b _⟩) fun j => ⟨b j, rfl⟩
 
 /-- Proposition 13.2.2(b), adaptedness: a monomial `m = e x^a` of `C`, with `e` a unit of `R_C`, is an adapted monomial of `C'` when the coordinates of `a` in the basis `b` are at least `1` as soon as `|m| < 1`. If `|m| = 1` then `a = 0` by (C2), and `m = e` is a unit; if `|m| < 1` then `m = e x'^α` with `α` positive. -/
 theorem isAdapted_toricChart (hC : IsMonomialChart L C)
