@@ -6,8 +6,10 @@ import Singularity.General.G5DegreeP.CaseThree
 import Singularity.General.G5DegreeP.ChainStep
 import Singularity.General.G5DegreeP.LinearPart
 import Singularity.General.G5DegreeP.Model
+import Singularity.General.G5DegreeP.NotFlagAdapted
 import Singularity.General.G5DegreeP.Statements
 import Singularity.General.G5DegreeP.TraceLemma
+import Singularity.General.G5DegreeP.TypeThreeOne
 import Singularity.General.G5DegreeP.ValuativeFoliation
 
 /-!
@@ -26,7 +28,9 @@ This is the root file of the folder `Singularity/General/G5DegreeP`, the Lean wo
 * `ChainStep.lean`: note 43, Lemma 1.1 (the single chain step) as a proposition, `SingleChainStepInDim`.
 * `LinearPart.lean`: the linear part `L` of a derivation on `I / J I` (`linearPart`). For a `p`-closed derivation, `L ^ p = c₀ L` (`linearPart_pow`), and the nonzero eigenvalues are `𝔽_p^*` multiples of one another (`exists_zmod_mul_of_isRoot_charpoly_linearPart`). A field `h D''` with `h ∈ m` has a linear part of rank at most `1` (`finrank_range_linearPart_smul_le_one`, the fix F1 of the referee report 46a).
 * `Model.lean`: the arrows between G5 and Layer I (handbook Volume 10, Theorem 5.1.11, parts 3 and 4). G4 gives G5 (`G5_of_G4`). G5 and the theorem of Temkin give the cells and `KernelThreeEveryDim`. G5 with G3 and G7 gives G4 (`G4_of_G3_G5_G7`), and with G8 also G0 (`G0_of_G3_G5_G7_G8`).
+* `NotFlagAdapted.lean`: note 51, Section 3 (the example `D₇` at `p = 7`). A smooth invariant formal hypersurface of `D = z₂ ∂₁ + z₃ ∂₂ + z₄ ∂₃ + φ ∂₄` with `ord φ ≥ 2` forces the degree 2 obstruction of `φ` to vanish (`degTwoObstruction_eq_zero_of_invariant`). For `D₇` it is `(0, -3)`, so `D₇` has no formal flag when `3 ≠ 0` (`not_isFlagIn_fieldSeven`, `not_isFlagAdapted_fieldSeven`). In characteristic 7, `D₇ ^ 7 = 0` (`isPClosedDerivation_derivSeven`).
 * `Statements.lean`: `p`-closed derivations and foliations, the saturation, the smooth and the multiplicative final forms, the statements `InsDescInDim` (G5.1) and `ValFolInDim` (G5.2), and the three named hypotheses of the arrow G5.2 to G5.1. The file is in `manifests/statements.sha256`.
 * `TraceLemma.lean`: note 48, Lemmas 2.1 (a), (c) and 2.2 and Corollary 2.3 (the trace lemma). For a field flag adapted of type (4) and a smooth curve `C ⊆ Sing D`, the trace of the Jacobian matrix along `C` is `((K + 1) c₁ + c₂ + c₃ + c₄) s ^ K + O(s ^ (K + 1))`, the three exceptional patterns of note 37, Theorem 4.2 make this coefficient zero, so `K ≤ ord_C tr`, and a flag with `K = ord_C tr` is not exceptional. The worked example of note 48, Section 3 has `K = 1`.
+* `TypeThreeOne.lean`: note 51, Lemma 1.1 and Corollary 2.6. The linear part of a `p`-closed derivation is nilpotent or semisimple, and a Jordan block of size `r ≥ 2` forces `L ^ p = 0` and `r ≤ p`, so type `(3,1)` means `J₃(0) ⊕ J₁(0)` and `p ≥ 3` (`linearPart_eq_zero_of_typeThreeOne`). For a `(3,1)` flag, the divergence along the head curve is `((K + 1) c₁ + c₂ + c₃ + c_w) x ^ K + O(x ^ (K + 1))`, and the tie patterns (i) and (ii) of Theorem 2.4 make this coefficient zero.
 * `ValuativeFoliation.lean`: the lemmas on the definitions of `Statements.lean`, and the arrow `insDesc_of_valFol` (G5.2 gives G5.1) from three named hypotheses.
 -/
