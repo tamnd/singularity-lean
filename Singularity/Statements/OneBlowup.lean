@@ -50,6 +50,6 @@ def StrongResolutionOfGlobalRFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
             (𝔞.support : Set X) = B.support ∧ IsBlowup π 𝔞 ∧ IsRegularScheme W ∧ IsProper π ∧
               ∃ E : W.IdealSheafData, (E.support : Set W) = π.base ⁻¹' (B.support : Set X) ∧
                 IsSncDivisor E ∧
-                  ∀ y : W, IsMonomialIn (stalkIdeal E y) (pullbackStalkIdeal π 𝒥 y)
+                  ∀ y : W, IsMonomialIn (stalkIdeal E y) (pullbackIdealAt π 𝒥 y)
 
 end Singularity
