@@ -3,12 +3,11 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.HahnAlgClosed.NewtonStep
-import Singularity.Valuation.T5CoefficientCriterion
 
 /-!
 # The Hahn field over an algebraically closed field is algebraically closed
 
-This file is part of the Lean work on Target T5 (milestone S13, issue #678). It proves Lemma 9.9.1, part 1, of the handbook (Volume 9): for an algebraically closed field `K` of any characteristic, the Hahn field `H = HahnSeries ℝ K` is algebraically closed ([Kap42], MacLane). So the named statement `Singularity.T5CoefficientCriterion.HahnAlgClosed` holds.
+This file is part of the Lean work on Target T5 (milestone S13, issue #678). It proves Lemma 9.9.1, part 1, of the handbook (Volume 9): for an algebraically closed field `K` of any characteristic, the Hahn field `H = HahnSeries ℝ K` is algebraically closed ([Kap42], MacLane). This is also Proposition 14.1.1(a) of Volume 10 (milestone M4, issue #1434), and the instance makes `HahnSeries ℝ κ` algebraically closed, so also separably closed, for each algebraically closed `κ`. The named statement `Singularity.T5CoefficientCriterion.HahnAlgClosed` follows in `Singularity.Valuation.HahnAlgClosed.Consequences`.
 
 ## The proof
 
@@ -23,11 +22,10 @@ Fix `P ∈ H[X]` with `deg P ≥ 1`, and let `F_a(γ) = gaussVal γ (P(X + a))` 
 
 * `exists_isGood_root`: each `P ∈ H[X]` with `deg P ≥ 1` has a root in `H`.
 * `isAlgClosed_hahnSeries`: Lemma 9.9.1, part 1, for `HahnSeries ℝ K`. It is also an instance.
-* `hahnAlgClosed`: the named statement `HahnAlgClosed` holds.
 
 ## References
 
-* The handbook, Volume 9, Lemma 9.9.1.
+* The handbook, Volume 9, Lemma 9.9.1, and Volume 10, Proposition 14.1.1(a).
 * S. MacLane, The universality of formal power series fields, Bull. Amer. Math. Soc. 45 (1939).
 * [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942).
 -/
@@ -303,10 +301,6 @@ theorem isAlgClosed_hahnSeries (K : Type*) [Field K] [IsAlgClosed K] :
 instance instIsAlgClosedHahnSeries (K : Type*) [Field K] [IsAlgClosed K] :
     IsAlgClosed (HahnSeries ℝ K) :=
   isAlgClosed_hahnSeries K
-
-/-- **The named statement `HahnAlgClosed` holds** (Lemma 9.9.1, part 1, of the handbook). -/
-theorem hahnAlgClosed : T5CoefficientCriterion.HahnAlgClosed.{u} :=
-  fun K _ _ => isAlgClosed_hahnSeries K
 
 end T5HahnAlgClosed
 

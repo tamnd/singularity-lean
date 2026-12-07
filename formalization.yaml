@@ -38485,7 +38485,7 @@ status:
     - name: Singularity.T5HahnAlgClosed.isAlgClosed_hahnSeries
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 1, of the handbook, [Kap42] and MacLane. For an algebraically closed field K of any characteristic, HahnSeries R K is algebraically closed. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.9.1, part 1, of the handbook, [Kap42] and MacLane. For an algebraically closed field K of any characteristic, HahnSeries R K is algebraically closed. It is also Volume 10, Proposition 14.1.1(a), the algebraic part (Milestone M4, issue #1434), and the instance instIsAlgClosedHahnSeries is on the main line, so HahnSeries R K is also separably closed by instance. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5HahnAlgClosed.hahnAlgClosed
       kind: theorem
       status: proved
@@ -54562,6 +54562,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1 of the handbook: the hypotheses on the field of constants of the big field, algebraically closed and of infinite transcendence degree over k.'
+    - name: Singularity.Monomialization.IsBigFieldConstants.isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 14.1.1(a) of the handbook, the algebraic part: for a field of constants satisfying the hypotheses of Proposition 14.1.1, the big field HahnSeries R κ is algebraically closed, by Singularity.T5HahnAlgClosed.isAlgClosed_hahnSeries. The completeness part is not proved here. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.HasIsometricEmbeddings
       kind: definition
       status: proved

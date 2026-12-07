@@ -9,7 +9,7 @@ import Singularity.Valuation.T5KindOneM
 import Singularity.Valuation.T5ExchangeCellFour
 import Singularity.Valuation.T5FirstCoordinate
 import Singularity.Valuation.T5CoefficientCriterion
-import Singularity.Valuation.HahnAlgClosed.Basic
+import Singularity.Valuation.HahnAlgClosed.Consequences
 import Singularity.Valuation.EtaleExchange.ExchangeFailureHolds
 
 /-!
