@@ -48921,7 +48921,7 @@ status:
     - name: Singularity.T5SepNGTauTwo.ChangeOfValueBasis
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Definition 9.118.3, part 9, and Corollary 9.118.10, the change of value basis (BC) at tau = 2: a henselian good pair for a value basis y in N2 gives one for the basis x of the data. This is a definition of a proposition, not an axiom. It is proved in the handbook (Theorem 9.118.9) but not in Lean (formalization-open).'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Definition 9.118.3, part 9, and Corollary 9.118.10, the change of value basis (BC) at tau = 2: a henselian good pair for a value basis y in N2 gives one for the basis x of the data. This is a definition of a proposition, not an axiom. It is proved in the handbook (Theorem 9.118.9) but not in Lean (formalization-open). T5ChangeOfValueBasis.changeOfValueBasis_of_valuedBasisShift reduces it to the smaller statement T5ChangeOfValueBasis.ValuedBasisShift.'
     - name: Singularity.T5SepNGTauTwo.isClassOTwo_or_hasPropertyM_of_isNGBase
       kind: theorem
       status: proved
@@ -49154,3 +49154,47 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Example 11.63.7, the chart. In characteristic p, on the chart x₂ = y x₃, Φ₂^p = x₃^(p^2) (1 + y^(p(p - 1))), a unit times a monomial. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChangeOfValueBasis.ValuedBasisShift
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, part 2, with the translation (c) and Lemmas 9.118.6 to 9.118.8. For an HGP_y of N2 and eps in N2^m with v(eps_i) < 1, there is a valued automorphism sigma of Omega over k with sigma(N2) = N2 and sigma(y_i) = y_i (1 + eps_i). This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open): it needs the Kaplansky embedding into Hahn series [Kap42], pseudo Cauchy sequences of transcendental type and Theorem 9.113.15.'
+    - name: Singularity.T5ChangeOfValueBasis.exists_adjoin_range_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, step (a). If the values of y are free and the families y and z have the same value group, there is y'' with k(y'') = k(y) and v(y'') = v(z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChangeOfValueBasis.exists_residue_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, step (a). Each element of N2 of value 1 has a residue r in k^x, since N2 is immediate over k(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChangeOfValueBasis.henselization_map
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, step (e). The henselization in Omega commutes with a valued automorphism of Omega. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChangeOfValueBasis.IsHenselianGoodPairFor.map
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9, step (e). A valued automorphism sigma with sigma(N2) = N2 maps an HGP_y to an HGP_(sigma y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChangeOfValueBasis.IsHenselianGoodPairFor.congr
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9. An HGP_y depends only on the field k(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChangeOfValueBasis.changeOfValueBasis_of_valuedBasisShift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Theorem 9.118.9 and Corollary 9.118.10. ValuedBasisShift gives ChangeOfValueBasis (BC). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChangeOfValueBasis.classXEmpty_of_valuedBasisShift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Corollary 9.118.12, part 3. ValuedBasisShift and NarrowMGTwoFree give ClassXEmpty. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChangeOfValueBasis.classXEmpty_iff_narrowMGTwoFree_of_valuedBasisShift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Corollary 9.118.12, part 3. Under ValuedBasisShift, ClassXEmpty holds if and only if NarrowMGTwoFree holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChangeOfValueBasis.separableNoGoodPairTauTwo_of_valuedBasisShift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.118 of the handbook, Remark 9.118.18 and Corollary 9.118.12, part 3. ClassOTwoEmpty, ValuedBasisShift and NarrowMGTwoFree give SeparableNoGoodPairTauTwo (HR-NG2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChangeOfValueBasis.targetT5_of_valuedBasisShift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.105.53, part 2, Corollary 9.118.12, part 3, and Remark 9.118.18 of the handbook. T5SepNGTauTwo.targetT5_of_narrowMGTwoFree with ChangeOfValueBasis replaced by ValuedBasisShift. The axioms are propext, Classical.choice and Quot.sound.'
