@@ -52466,3 +52466,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Theorem 22.1.1 of Volume 10 (map node SG0V10010M), conditional form: Statements M_n(k), F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3). Steps 1 to 5 of the proof of Theorem 12.3.1 over k and the openness of regular loci over fields, which the book proves, are named hypotheses. The book assumes k F-finite of characteristic p; the Lean theorem holds for every field k.'
+    - name: Singularity.IsStrongResolutionOfPair.exists_isIso_compl
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Part of Proposition 8.1.4(1) of Volume 10: a strong resolution of a pair (X, B) is an isomorphism over the complement of B.'
+    - name: Singularity.ResolutionConclusionsOver.logResolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Corollary 22.2.1 of Volume 10 from the conclusions of Theorem 22.1.1 over k, applied to the pair (X, Sing X union E).'
+    - name: Singularity.ResolutionConclusionsOver.monomialPrincipalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Corollary 22.2.2 of Volume 10 from the conclusions of Theorem 22.1.1 over k, applied to the pair (X, V(I) union E union Sing X) and the ideal I.'
+    - name: Singularity.logResolution_of_statements
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Corollary 22.2.1 of Volume 10 (map node SG0V102203), log resolution, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 over k and the openness of regular loci over fields are named hypotheses, k may be any field, and properness of the blowup is stated separately.'
+    - name: Singularity.monomialPrincipalization_of_statements
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Corollary 22.2.2 of Volume 10 (map node SG0V102204), monomial principalization, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 over k and the openness of regular loci over fields are named hypotheses, k may be any field, and properness of the blowup is stated separately.'
