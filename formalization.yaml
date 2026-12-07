@@ -142,6 +142,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M0, issue #1438. Statement M over F-finite fields gives Statement M over perfect fields, since a perfect field is F-finite.'
+    - name: Singularity.IsAbsolutePBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M0, issue #1438. A finite p-basis of a field K of characteristic p: the monomials in the family with exponents below p form a basis of K over the subfield of p-th powers.'
+    - name: Singularity.IsAbsolutelyThick
+      kind: definition
+      status: proved
+      note: 'Milestone M0, issue #1438. A rank one valuation is absolutely thick when every additive derivation of the field is bounded for it.'
+    - name: Singularity.IsApproximateFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M0, issue #1438. A ring map from K to power series over K with constant term the identity is an approximate flow of radius r: its coefficients shrink at radius r, they compose like divided powers of a derivation up to a contraction, and r is the largest such radius.'
+    - name: Singularity.IsApproximateAdditiveFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M0, issue #1438. An approximate flow whose terms tend to zero at its radius and which is polynomial on a p-basis of K.'
+    - name: Singularity.ApproximateAdditiveFlowOver
+      kind: statement
+      status: open
+      note: 'Milestone M0, issue #1438. Statement F of the proof over a field k: a function field of transcendence degree at most n over k with an absolutely thick rank one valuation that is not an Abhyankar valuation carries an approximate additive flow. This is a definition of a proposition.'
+    - name: Singularity.ApproximateAdditiveFlowFFiniteInDim
+      kind: statement
+      status: open
+      note: 'Milestone M0, issue #1438. Statement F over every F-finite field of characteristic p.'
+    - name: Singularity.ApproximateAdditiveFlowPerfectInDim
+      kind: statement
+      status: open
+      note: 'Milestone M0, issue #1438. Statement F over every perfect field of characteristic p.'
+    - name: Singularity.ApproximateAdditiveFlowFFiniteInDim.perfect
+      kind: theorem
+      status: proved
+      note: 'Milestone M0, issue #1438. Statement F over F-finite fields gives Statement F over perfect fields.'
     - name: Singularity.completeTransform
       kind: definition
       status: proved
