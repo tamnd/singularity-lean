@@ -16,8 +16,14 @@ This file proves Theorem 4.6.4(a) and one direction of Corollary 4.6.5(a) of Vol
 * `Singularity.Monomialization.exists_isPseudoCauchy_isPseudoLimit`: Theorem 4.6.4(a). Let `(L, w) / (K, v)` be immediate and `x ∈ L \ K`. Then `x` is a limit of a pseudo-Cauchy sequence in `K` that has no limit in `K`.
 * `Singularity.Monomialization.ApproxRecord.noMaxOrder`: the first statement of Theorem 4.6.4(a), in the form used for the sequence: the set `w(x - K)` has no largest element.
 * `Singularity.Monomialization.isMaximallyComplete_of_forall_exists_isPseudoLimit`: Corollary 4.6.5(a), the direction "if". If every pseudo-Cauchy sequence in `K` has a limit in `K`, then `(K, v)` is maximal.
-* `Singularity.Monomialization.KaplanskyLimitExtension`: Theorem 4.6.4(c) and (d), as a named input. A pseudo-Cauchy sequence in `K` without a limit in `K` has a limit in an immediate extension of `K`.
 * `Singularity.Monomialization.isMaximallyComplete_iff`: Corollary 4.6.5(a), given the named input.
+* `Singularity.Monomialization.SatisfiesHypothesisA`: Definition 5.2.1, Kaplansky's hypothesis A.
+* `Singularity.Monomialization.IsMaximalImmediateExtension`: a maximal immediate extension.
+
+## Named inputs
+
+* `Singularity.Monomialization.KaplanskyLimitExtension`: Theorem 4.6.4(c) and (d). A pseudo-Cauchy sequence in `K` without a limit in `K` has a limit in an immediate extension of `K`.
+* `Singularity.Monomialization.KaplanskyUniqueness`: Kaplansky's uniqueness theorem, Appendix A.4.15 [Kap42, Theorem 5], cited by the book.
 
 ## The proof
 
@@ -25,7 +31,7 @@ The book takes a well-ordered cofinal subset of `w(x - K)`. Here the sequence is
 
 ## What is not proved
 
-Parts (b), (c) and (d) of Theorem 4.6.4 are not proved here. The direction "only if" of Corollary 4.6.5(a) uses (c) and (d) through the named input `KaplanskyLimitExtension`. Corollary 4.6.5(b) and (c) are not proved.
+Parts (b), (c) and (d) of Theorem 4.6.4 are not proved here. The direction "only if" of Corollary 4.6.5(a) uses (c) and (d) through the named input `KaplanskyLimitExtension`. Corollary 4.6.5(b) and (c) are not proved. Kaplansky's uniqueness theorem for maximal immediate extensions under hypothesis A [Kap42, Theorem 5] is cited by the book as Appendix A.4.15, and it is the named input `KaplanskyUniqueness`.
 
 ## References
 
@@ -324,5 +330,35 @@ theorem isMaximallyComplete_iff (v : Valuation K Γ₀) (hK : KaplanskyLimitExte
     ((isPseudoLimit_comap_iff _ _ _).mpr hx))
 
 end Kaplansky
+
+section Uniqueness
+
+variable {K : Type u} [Field K]
+
+/-- **Definition 5.2.1, hypothesis A** of Kaplansky, for a valued field `(K, v)` of characteristic `p`. The value group `Γ_v` is `p`-divisible, and every equation `X^{p^n} + b_{n-1} X^{p^{n-1}} + ⋯ + b_0 X + b = 0` with `n ≥ 1` and coefficients in `κ_v` has a root in `κ_v`. The value group is written multiplicatively, so `p`-divisible means that every element is a `p`-th power. -/
+def SatisfiesHypothesisA (V : ValuationSubring K) (p : ℕ) : Prop :=
+  (∀ γ : V.ValueGroupˣ, ∃ δ : V.ValueGroupˣ, δ ^ p = γ) ∧
+    ∀ n : ℕ, 1 ≤ n → ∀ (b : Fin n → ResidueField V) (c : ResidueField V),
+      ∃ x : ResidueField V, x ^ p ^ n + ∑ i : Fin n, b i * x ^ p ^ (i : ℕ) + c = 0
+
+/-- The valued field `(L, w)` is a maximal immediate extension of `(K, v)` (Section 4.6): `w` extends `v`, the extension is immediate, and `(L, w)` is maximal (Definition 4.6.3). -/
+def IsMaximalImmediateExtension {L : Type u} [Field L] [Algebra K L] (V : ValuationSubring K)
+    (W : ValuationSubring L) : Prop :=
+  IsExtension V W ∧ IsImmediate K W ∧ IsMaximallyComplete W
+
+/-- **Kaplansky's uniqueness theorem**, Appendix A.4.15 [Kap42, Theorem 5], stated in the book as Theorem 5.2.4. Let `(E, v)` be a valued field of characteristic `p` that satisfies hypothesis A (Definition 5.2.1, `SatisfiesHypothesisA`). Then any two maximal immediate extensions of `E` are isomorphic over `E` as valued fields, and every immediate extension of `E` embeds over `E`, as a valued field, into every maximal immediate extension of `E`. A valued isomorphism `σ` or embedding `φ` is one along which the valuation ring of the target pulls back to the valuation ring of the source. The book cites the first statement and derives the second from it and Corollary 4.6.5(c). Neither is in Mathlib. This is a definition of a proposition. -/
+def KaplanskyUniqueness : Prop :=
+  ∀ (E : Type u) [Field E] (p : ℕ) [Fact p.Prime] [CharP E p] (V : ValuationSubring E),
+    SatisfiesHypothesisA V p →
+      (∀ (M₁ M₂ : Type u) [Field M₁] [Algebra E M₁] [Field M₂] [Algebra E M₂]
+        (W₁ : ValuationSubring M₁) (W₂ : ValuationSubring M₂),
+        IsMaximalImmediateExtension V W₁ → IsMaximalImmediateExtension V W₂ →
+          ∃ σ : M₁ ≃ₐ[E] M₂, W₂.comap (σ : M₁ →+* M₂) = W₁) ∧
+      ∀ (L M : Type u) [Field L] [Algebra E L] [Field M] [Algebra E M]
+        (W : ValuationSubring L) (W' : ValuationSubring M),
+        IsExtension V W → IsImmediate E W → IsMaximalImmediateExtension V W' →
+          ∃ φ : L →ₐ[E] M, W'.comap (φ : L →+* M) = W
+
+end Uniqueness
 
 end Singularity.Monomialization
