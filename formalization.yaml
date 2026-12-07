@@ -55034,6 +55034,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.2.5 of the handbook: if for one affine model A_0 of a field K in the big field every finite set of non-zero elements is made monomial in a monomial chart with monomial denominators over A_0, then K has LM.'
+    - name: Singularity.Monomialization.absVal_coeff_mul_le_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook: for a Gauss element a over F, every term G_i a^i of a polynomial P over F has |G_i a^i| ≤ |P(a)|.'
+    - name: Singularity.Monomialization.exists_absVal_aeval_eq_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook: for a Gauss element a over F and a non-zero polynomial P over F, some term G_i a^i with G_i ≠ 0 has |P(a)| = |G_i a^i|.'
+    - name: Singularity.Monomialization.isGaussTuple_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook: the polynomial form of the Gauss property gives a Gauss element.'
+    - name: Singularity.Monomialization.transcendental_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 1: a non-zero Gauss element over F is transcendental over F.'
+    - name: Singularity.Monomialization.isGaussTuple_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 1: the inverse of a non-zero Gauss element of radius |a| is a Gauss element of radius |a^(-1)|.'
+    - name: Singularity.Monomialization.adjoinOne_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 1: F(a^(-1)) = F(a).'
+    - name: Singularity.Monomialization.gaussUnits
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook: the elements g a^n with g ∈ F and n ∈ ℤ of absolute value 1.'
+    - name: Singularity.Monomialization.exists_absVal_eq_of_mem_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 1: for a Gauss element a over F, every non-zero element of F(a) has the absolute value of some g a^n with g ∈ F^× and n ∈ ℤ.'
+    - name: Singularity.Monomialization.residue_mem_of_mem_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 3: for a Gauss element a over F, the residues of F(a) lie in the field generated over k by the residues of the elements g a^n of absolute value 1.'
     - name: Singularity.Monomialization.IsTerminalPair
       kind: definition
       status: proved
