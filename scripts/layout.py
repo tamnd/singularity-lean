@@ -24,7 +24,7 @@ TREES = [ROOT, ARCHIVE]
 IMPORT = re.compile(r"^import\s+(Singularity(?:\.\w+)*)\s*$", re.M)
 
 # The folders of the main line, one for each part of the book. Rule 4 allows the main line to use their modules.
-MAIN_FOLDERS = {"Statements", "Scheme", "Patching", "Frames", "Reduction", "Monomialization", "Flows", "Charts", "MainTheorem"}
+MAIN_FOLDERS = {"Statements", "Scheme", "Link", "Patching", "Frames", "Reduction", "Monomialization", "Flows", "Charts", "MainTheorem"}
 # The folders whose files all belong to the main line. `Singularity/Scheme` is not here, since some of its older files are not used by the main line yet.
 MAIN_ONLY = MAIN_FOLDERS - {"Scheme"}
 # Older modules outside these folders that the main line uses. A new entry needs a reason in the pull request.
