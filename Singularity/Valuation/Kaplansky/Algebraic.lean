@@ -90,6 +90,7 @@ namespace IsMinimalPoly
 variable {q : K[X]} (hq : IsMinimalPoly v a q)
 include hq
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem natDegree_pos : 0 < q.natDegree := by
   by_contra h
   push Not at h
@@ -107,9 +108,11 @@ omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem ne_zero : q ≠ 0 :=
   hq.monic.ne_zero
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem hasseConst : HasseConst v a q :=
   hasseConst_of_lt hq.valEventuallyConst_of_lt
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 /-- The polynomials of degree smaller than `deg q` have eventually constant values, and so have their Hasse derivatives. -/
 theorem hasseConst_of_lt {f : K[X]} (hf : f.natDegree < q.natDegree) : HasseConst v a f :=
   Kaplansky.hasseConst_of_lt fun g hg => hq.valEventuallyConst_of_lt g (hg.trans hf)
@@ -168,6 +171,7 @@ theorem natDegree_rep_lt (hq : IsMinimalPoly v a q) (y : AdjoinRoot q) :
   rw [rep_mk]
   exact natDegree_modByMonic_lt f hq.monic hq.ne_one
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem rep_mk_of_lt (hq : IsMinimalPoly v a q) {f : K[X]} (hf : f.natDegree < q.natDegree) :
     rep hq (AdjoinRoot.mk q f) = f := by
   rw [rep_mk, (modByMonic_eq_self_iff hq.monic).2 (degree_lt_degree hf)]
@@ -246,11 +250,13 @@ theorem isPseudoLimit_root [Fact (Irreducible q)] (ha : IsPseudoCauchy v a) (hq 
   rw [AdjoinRoot.algebraMap_eq, ← AdjoinRoot.mk_C, ← AdjoinRoot.mk_X, ← map_sub,
     adjoinRootValuation_mk ha hq (by rw [natDegree_X_sub_C]; exact h1), ha.evalVal_X_sub_C]
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 /-- The degree of `K[X] / (q)` over `K` is `deg q`. -/
 theorem finrank_adjoinRoot (hq : IsMinimalPoly v a q) :
     Module.finrank K (AdjoinRoot q) = q.natDegree := by
   rw [(AdjoinRoot.powerBasis hq.ne_zero).finrank, AdjoinRoot.powerBasis_dim]
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem finite_adjoinRoot (hq : IsMinimalPoly v a q) : Module.Finite K (AdjoinRoot q) :=
   (AdjoinRoot.powerBasis hq.ne_zero).finite
 

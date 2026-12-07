@@ -153,22 +153,20 @@ theorem eventually_eq_eventualVal {s : ι → Γ₀} (h : ∃ c, ∀ᶠ n in atT
 
 end EventualVal
 
-section Basic
+section EvalVal
 
-variable {ι K Γ₀ : Type*} [LinearOrder ι] [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] [Field K]
-  [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀} {a : ι → K}
+variable {ι K Γ₀ : Type*} [LinearOrder ι] [Nonempty ι] [Field K] [LinearOrderedCommGroupWithZero Γ₀]
+  {v : Valuation K Γ₀} {a : ι → K}
 
-omit [SuccOrder ι] [NoMaxOrder ι] in
 theorem evalVal_eq {f : K[X]} {c : Γ₀} (h : ∀ᶠ n in atTop, v (f.eval (a n)) = c) :
     evalVal v a f = c :=
   eventualVal_eq h
 
-omit [SuccOrder ι] [NoMaxOrder ι] in
 theorem ValEventuallyConst.eventually_eq {f : K[X]} (h : ValEventuallyConst v a f) :
     ∀ᶠ n in atTop, v (f.eval (a n)) = evalVal v a f :=
   eventually_eq_eventualVal h
 
-omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
+omit [Nonempty ι] in
 theorem valEventuallyConst_C (c : K) : ValEventuallyConst v a (C c) :=
   ⟨v c, Eventually.of_forall fun n => by simp⟩
 
@@ -192,7 +190,6 @@ theorem evalVal_add_le {f g : K[X]} (hf : ValEventuallyConst v a f)
   rw [← h1, ← h2, ← h3, eval_add]
   exact v.map_add _ _
 
-omit [SuccOrder ι] [NoMaxOrder ι] in
 theorem valEventuallyConst_iff_exists {f : K[X]} :
     ValEventuallyConst v a f ↔ ∃ N, ∀ n, N ≤ n → v (f.eval (a n)) = v (f.eval (a N)) := by
   constructor
@@ -208,6 +205,13 @@ theorem isTranscendentalType_iff :
       ∀ f : K[X], ∃ N, ∀ n, N ≤ n → v (f.eval (a n)) = v (f.eval (a N)) :=
   forall_congr' fun _ => valEventuallyConst_iff_exists
 
+end EvalVal
+
+section Basic
+
+variable {ι K Γ₀ : Type*} [LinearOrder ι] [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] [Field K]
+  [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀} {a : ι → K}
+
 omit [Nonempty ι] in
 /-- For a pseudo Cauchy sequence, `v (a σ - a ρ)` is the gap at `ρ` for each `σ > ρ`. -/
 theorem IsPseudoCauchy.valuation_sub_eq_gap (ha : IsPseudoCauchy v a) {ρ σ : ι} (h : ρ < σ) :
@@ -219,6 +223,7 @@ theorem IsPseudoCauchy.valuation_sub_eq_gap (ha : IsPseudoCauchy v a) {ρ σ : �
   · obtain rfl : σ = succ ρ := le_antisymm h' (succ_le_of_lt h)
     rfl
 
+omit [Nonempty ι] in
 /-- The gaps of a pseudo Cauchy sequence decrease strictly. -/
 theorem IsPseudoCauchy.gap_strictAnti (ha : IsPseudoCauchy v a) : StrictAnti (gap v a) :=
   fun m n hmn => by
@@ -226,9 +231,11 @@ theorem IsPseudoCauchy.gap_strictAnti (ha : IsPseudoCauchy v a) : StrictAnti (ga
     rw [ha.valuation_sub_eq_gap hmn] at h
     exact h
 
+omit [Nonempty ι] in
 theorem IsPseudoCauchy.gap_ne_zero (ha : IsPseudoCauchy v a) (n : ι) : gap v a n ≠ 0 :=
   ne_zero_of_strictAnti ha.gap_strictAnti n
 
+omit [Nonempty ι] in
 /-- A pseudo Cauchy sequence is injective. -/
 theorem IsPseudoCauchy.injective (ha : IsPseudoCauchy v a) : Function.Injective a := by
   intro m n hmn
@@ -241,6 +248,7 @@ theorem IsPseudoCauchy.injective (ha : IsPseudoCauchy v a) : Function.Injective 
     rw [hmn, sub_self, map_zero] at this
     exact ha.gap_ne_zero n this.symm
 
+omit [Nonempty ι] in
 /-- A pseudo limit is an element `x` with `v (x - a n) = gap v a n` for each `n`. -/
 theorem IsPseudoCauchy.isPseudoLimit_iff (ha : IsPseudoCauchy v a) {x : K} :
     IsPseudoLimit v a x ↔ ∀ n, v (x - a n) = gap v a n := by
