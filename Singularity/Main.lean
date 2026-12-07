@@ -76,6 +76,7 @@ import Singularity.Link.Restrict
 import Singularity.Link.ValuationRing
 import Singularity.General.G11Arcs.PthPower
 import Singularity.Monomialization.PBasis
+import Singularity.Monomialization.Valuation
 import Singularity.Flows.Radius
 import Singularity.Flows.Thick
 import Singularity.MainTheorem
@@ -99,6 +100,7 @@ A file of the main line goes in one folder for each part of the book (see `docs/
 * The abstract patching theorem of Chapter 10, `abstractPatchingTheorem` (`Singularity/Patching`).
 * Frames and property (R) on the link (`Singularity/Frames`).
 * The Frobenius, absolute `p`-bases, the `p`-degree, absolute derivations and F-finite rings of Chapter 3 (`Singularity/Monomialization/PBasis`).
+* Valuations, extensions, the henselization and immediate extensions of Chapter 4, as definitions (`Singularity/Monomialization/Valuation`).
 * The reduction to local statements of Chapter 8: strong resolutions of a pair, monomial principalization and boundary pairs (`Singularity/Reduction`).
 * The main theorem of Chapter 22 and the questions of Section 25.2 (`Singularity/MainTheorem`).
 * The arcs of `z ^ p = f` over a perfect field, `arc_lift_iff` (`Singularity/General/G11Arcs/PthPower.lean`). This file imports only Mathlib, and the main line imports it so that the record of each build has this theorem.
