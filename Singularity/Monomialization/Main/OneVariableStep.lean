@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Monomialization.Chart.Divisors
 import Singularity.Monomialization.Chart.Monomial
 import Singularity.Monomialization.Chart.OneModel
 import Singularity.Monomialization.Induction.Relative
@@ -13,13 +14,12 @@ import Singularity.Monomialization.Main.MeasureInduction
 
 Section 17.4 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))`: Theorem 17.4.1, the one variable property `OV_d` under Statements O and X, and Corollary 17.4.2, local monomialization in transcendence degree `n` under Statements O, X and `T_n`.
 
-The proof of Theorem 17.4.1 is the book's. By Proposition 14.3.5(b) (`oneVariableProperty_of_states` of `Induction/Relative.lean`, given Theorem 13.3.7) it is enough that `l(U)` has LM for every state `(l, U)` with `trdeg_k l = d` and `|U| < 1`. An affine model `A` of `l` gives the affine model `A_0 = A[U]` of `l(U)`, and by Lemma 13.2.5 (`hasLM_of_oneModel`) it is enough to make every finite `Ψ ⊆ l(U)^×` into monomials of one chart with monomial denominators over `A_0`. Each `g ∈ Ψ` is a quotient `G_g / H_g` of elements of `A_0`, and the product `P` of all of them is `ψ(U)` for a non-zero `ψ ∈ l[Y]`. Theorem 17.3.2 gives a resolving chart in which `P` is a monomial, and by Lemma 13.1.8 each factor `G_g`, `H_g` of `P` in `R_C` is a monomial, hence so is `g`.
+The proof of Theorem 17.4.1 is the book's. By Proposition 14.3.5(b) (`oneVariableProperty_of_states` of `Induction/Relative.lean`, given Theorem 13.3.7) it is enough that `l(U)` has LM for every state `(l, U)` with `trdeg_k l = d` and `|U| < 1`. An affine model `A` of `l` gives the affine model `A_0 = A[U]` of `l(U)`, and by Lemma 13.2.5 (`hasLM_of_oneModel`) it is enough to make every finite `Ψ ⊆ l(U)^×` into monomials of one chart with monomial denominators over `A_0`. Each `g ∈ Ψ` is a quotient `G_g / H_g` of elements of `A_0`, and the product `P` of all of them is `ψ(U)` for a non-zero `ψ ∈ l[Y]`. Theorem 17.3.2 gives a resolving chart in which `P` is a monomial, and by Lemma 13.1.8(d) (`isMonomial_of_mul_isMonomial` of `Chart/Divisors.lean`) each factor `G_g`, `H_g` of `P` in `R_C` is a monomial, hence so is `g`.
 
 The proof of Corollary 17.4.2 checks the hypotheses of Corollary 14.4.2. The one variable property `OV_d` for `1 ≤ d ≤ n - 1` is Theorem 17.4.1. A function field in `Ω` of positive corank and transcendence degree at most `n` has a terminal pair: by Theorem 17.2.3 if it does not have bounded derivations, and by Statement `T_n` if it does.
 
 ## Main definitions
 
-* `MonomialDivisors k κ`: Lemma 13.1.8(d), a factor in `R_C` of a monomial lying in `R_C` is a monomial.
 * `LMOfOneVariableTerminal k κ n`: Corollary 14.4.2.
 
 ## Main results
@@ -31,7 +31,7 @@ The proof of Corollary 17.4.2 checks the hypotheses of Corollary 14.4.2. The one
 
 ## What is not proved
 
-The two results above that are definitions are named inputs, and the book proves both of them. Theorem 17.2.3 is `exists_isTerminalPair_of_not_hasBoundedDerivations` of `Main/Dichotomy.lean`, from Theorem 17.1.6 and Proposition 17.2.2. Theorem 17.3.2 is `resolvingChartsExist_of_statements` of `Main/MeasureInduction.lean`, from the results of Chapter 15 in `MeasureInductionInputs`. Corollary 14.4.2 is proved from Theorem 13.4.5 in `Induction/Main.lean` (`lm_of_oneVariable_terminal`). Proposition 14.3.5(b) is proved from Theorem 13.3.7 (`HenselizationInvariance`) in `Induction/Relative.lean` (`oneVariableProperty_of_states`), and Theorem 13.3.7 is the hypothesis `h1337` here. Lemma 13.1.8 and Theorem 13.3.7 belong to Chapter 13, Corollary 14.4.2 to Chapter 14.
+The result above that is a definition is a named input, and the book proves it. Theorem 17.2.3 is `exists_isTerminalPair_of_not_hasBoundedDerivations` of `Main/Dichotomy.lean`, from Theorem 17.1.6 and Proposition 17.2.2. Theorem 17.3.2 is `resolvingChartsExist_of_statements` of `Main/MeasureInduction.lean`, from the results of Chapter 15 in `MeasureInductionInputs`. Corollary 14.4.2 is proved from Theorem 13.4.5 in `Induction/Main.lean` (`lm_of_oneVariable_terminal`). Proposition 14.3.5(b) is proved from Theorem 13.3.7 (`HenselizationInvariance`) in `Induction/Relative.lean` (`oneVariableProperty_of_states`), and Theorem 13.3.7 is the hypothesis `h1337` here. Theorem 13.3.7 belongs to Chapter 13, Corollary 14.4.2 to Chapter 14.
 -/
 
 open NNReal
@@ -43,11 +43,6 @@ namespace Singularity.Monomialization
 open Charts
 
 variable (k : Type u) [Field k] (κ : Type u) [Field κ] [Algebra k κ]
-
-/-- Lemma 13.1.8(d), with parts (a) and (c), in the big field `Ω = κ((t^ℝ))`: let `C` be a monomial chart of a subfield of `Ω`. If `f` and `g` lie in `R_C` and `f g` is a monomial of `C`, then `f` is a monomial of `C`. The book proves this from the regularity of `R_C`, and the main line does not prove it yet. -/
-def MonomialDivisors : Prop :=
-  ∀ (L : IntermediateField k (HahnSeries ℝ κ)) (C : Chart k κ), IsMonomialChart L C →
-    ∀ f g : HahnSeries ℝ κ, f ∈ C.ring → g ∈ C.ring → IsMonomial C (f * g) → IsMonomial C f
 
 
 /-- Corollary 14.4.2, the induction with Chapter 13, in the big field `Ω = κ((t^ℝ))`: fix `n ≥ 1`. If `OV_d` holds for `1 ≤ d ≤ n - 1` and every function field in `Ω` of positive corank and transcendence degree at most `n` has a terminal pair, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. The book proves this from Theorem 14.4.1 and Theorem 13.4.5, and so does `lm_of_oneVariable_terminal` of `Induction/Main.lean`, with Theorem 13.4.5 as a named input. -/
@@ -155,9 +150,8 @@ theorem exists_aeval_eq_of_mem_adjoin {l : IntermediateField k (HahnSeries ℝ �
 
 /-- Theorem 17.4.1, the one variable property: fix `d ≥ 1`. If Statements O and X hold in `Ω = κ((t^ℝ))` in transcendence degree `d`, then `OV_d` holds.
 
-The proof is the book's. Lemma 13.1.8 (`MonomialDivisors`), Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), and the inputs of Theorem 17.3.2 from Chapter 15 (`MeasureInductionInputs`) are the hypotheses `h1318`, `h1337` and `h1732`, Lemma 13.2.5 is `hasLM_of_oneModel` and Theorem 17.3.2 is `resolvingChartsExist_of_statements`. The characteristic enters through `2 ≤ p`. -/
+The proof is the book's. Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), and the inputs of Theorem 17.3.2 from Chapter 15 (`MeasureInductionInputs`) are the hypotheses `h1337` and `h1732`, Lemma 13.1.8(d) is `isMonomial_of_mul_isMonomial`, Lemma 13.2.5 is `hasLM_of_oneModel` and Theorem 17.3.2 is `resolvingChartsExist_of_statements`. The characteristic enters through `2 ≤ p`. -/
 theorem oneVariableProperty_of_statementO_X {p d : ℕ} (hp : 2 ≤ p)
-    (h1318 : MonomialDivisors k κ)
     (h1337 : HenselizationInvariance k κ) (h1732 : MeasureInductionInputs k κ p d)
     (hO : StatementOIn k κ p d)
     (hX : StatementXIn k κ p d) : OneVariableProperty k κ d := by
@@ -192,23 +186,24 @@ theorem oneVariableProperty_of_statementO_X {p d : ℕ} (hp : 2 ≤ p)
   have hPeq : ∏ g ∈ Ψ, (q g).1 * (q g).2 = (q g).1 * (q g).2 * ∏ g' ∈ Ψ.erase g, (q g').1 * (q g').2 :=
     (Finset.mul_prod_erase Ψ _ hg).symm
   have ha : IsMonomial C (q g).1 :=
-    h1318 _ C hC.isMonomialChart _ _ (hR _ (hq1 g hg)) (hR _ (mul_mem (hq2 g hg) hrest))
+    isMonomial_of_mul_isMonomial hC.isMonomialChart (hR _ (hq1 g hg))
+      (hR _ (mul_mem (hq2 g hg) hrest))
       (by rw [← mul_assoc, ← hPeq]; exact hPmono)
   have hb : IsMonomial C (q g).2 :=
-    h1318 _ C hC.isMonomialChart _ _ (hR _ (hq2 g hg)) (hR _ (mul_mem (hq1 g hg) hrest))
+    isMonomial_of_mul_isMonomial hC.isMonomialChart (hR _ (hq2 g hg))
+      (hR _ (mul_mem (hq1 g hg) hrest))
       (by rw [← mul_assoc, mul_comm (q g).2, ← hPeq]; exact hPmono)
   rw [hgq g hg, div_eq_mul_inv]
   exact isMonomial_mul hC.isMonomialChart.z_ne_zero ha (isMonomial_inv hb)
 
-/-- Corollary 17.4.2, local monomialization in transcendence degree `n`, in the big field `Ω = κ((t^ℝ))`: fix `n ≥ 1`. If Statements O and X hold in `Ω` in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds in `Ω`, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. Corollary 14.4.2 is the hypothesis `h1442`, the inputs of Theorem 17.2.3 are `h1716` and `h1722`, and the inputs of Theorem 17.4.1 are `h1318`, `h1337` and `h1732`. -/
+/-- Corollary 17.4.2, local monomialization in transcendence degree `n`, in the big field `Ω = κ((t^ℝ))`: fix `n ≥ 1`. If Statements O and X hold in `Ω` in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds in `Ω`, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. Corollary 14.4.2 is the hypothesis `h1442`, the inputs of Theorem 17.2.3 are `h1716` and `h1722`, and the inputs of Theorem 17.4.1 are `h1337` and `h1732`. -/
 theorem lm_of_statements [PerfectField k] {p n : ℕ} (hp : 2 ≤ p) (h1442 : LMOfOneVariableTerminal k κ n)
-    (h1318 : MonomialDivisors k κ)
     (h1337 : HenselizationInvariance k κ)
     (h1732 : ∀ d, 1 ≤ d → d ≤ n - 1 → MeasureInductionInputs k κ p d)
     (h1716 : BoundedOfPositiveDistances k κ) (h1722 : TerminalPairOfZeroDistance k κ)
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementOIn k κ p d ∧ StatementXIn k κ p d)
     (hT : StatementTIn k κ n) : ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m :=
-  h1442 (fun d hd hd' => oneVariableProperty_of_statementO_X hp h1318 h1337
+  h1442 (fun d hd hd' => oneVariableProperty_of_statementO_X hp h1337
       (h1732 d hd hd') (hOX d hd hd').1 (hOX d hd hd').2) fun L hL hn hc => by
     by_cases hb : HasBoundedDerivations L
     · exact hT L hL hn hc hb
