@@ -1871,6 +1871,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. A point of the link of X under a point of Y^beth is the restriction of a point of the link of Y.'
+    - name: Singularity.exists_lift_of_isIso_morphismRestrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. If p is an isomorphism over U, a morphism into X with image in U lifts to Y.'
+    - name: Singularity.eq_of_comp_eq_of_isIso_morphismRestrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. If p is an isomorphism over U, two morphisms into Y with the same composite with p and image over U are equal.'
+    - name: Singularity.BethPoint.exists_toSpec_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The valuative criterion at a point w of X^beth with nonzero value of the boundary, for p universally closed and an isomorphism off the boundary.'
+    - name: Singularity.LinkPoint.comap_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5, surjectivity: the restriction map from the link of Y to the link of X is surjective.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved

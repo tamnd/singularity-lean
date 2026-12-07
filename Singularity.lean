@@ -60,6 +60,7 @@ import Singularity.Link.Compact
 import Singularity.Link.Separation
 import Singularity.Link.Tubes
 import Singularity.Link.Restrict
+import Singularity.Link.Models
 import Singularity.Link.ValuationRing
 import Singularity.Monomialization.PBasis
 import Singularity.Algebra.Regular
