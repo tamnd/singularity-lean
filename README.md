@@ -31,6 +31,7 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Singularity/Statements/Control.lean` | Chapter 9 of Volume 10: log charts (`LogChart`), log Taylor maps, the Taylor coefficient ideal, normalized blowups, and control `ControlsAt` of an ideal at a point of the link |
 | `Singularity/Statements/Frame.lean` | link frames (`LinkFrame`, Definitions 11.1.1 and 11.1.4 of Volume 10), their stable ideals, invariants `n` and `j`, and level fibres |
 | `Singularity/Statements/GlobalR.lean` | global property (R) of a link frame (`LinkFrame.HasGlobalR`, Definition 11.1.9 of Volume 10) |
+| `Singularity/Statements/CubeFrame.lean` | cube frames of a link frame (`LinkFrame.CubeFrame`, Definition 11.1.7 of Volume 10), their coordinates and link sets, and the stable chart relation `LinkFrame.StableChartRel` (Definition 11.1.8) |
 | `Singularity/Statements/OneBlowup.lean` | Theorem 12.3.1 of Volume 10: global property (R) for trivial frames gives one blowup that resolves `X` and makes an ideal monomial (`StrongResolutionOfGlobalRFFiniteInDim`) |
 | `Singularity/Fidelity/Positive.lean` | check F2: the identity of a regular scheme is a resolution |
 | `Singularity/Fidelity/Negative.lean` | check F3: the codiagonal $X \sqcup X \to X$ is not a resolution |

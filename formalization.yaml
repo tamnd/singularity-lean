@@ -522,6 +522,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 12.3.1 gives a strong resolution of a variety whose singular locus is the support of an ideal sheaf with empty interior.'
+    - name: Singularity.LinkFrame.CubeFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7. A cube frame A_S of a link frame A for a finite set S of patching variables: a link frame on X times affine S-space with the pulled back boundary, the torus T times G_m^S, and the chain of A followed by the translations t_v to t_v + T of radius exp(-N_v). The structure lists the conditions and does not claim that a cube frame exists.'
+    - name: Singularity.LinkFrame.CubeFrame.logCoord
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7. The function l_v = log |t_v| on the link of a cube frame. The book uses log |(t_v) + pi^(N_v + 1)|, which agrees with it on the link set L_S.'
+    - name: Singularity.LinkFrame.CubeFrame.cubeLink
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7. The link set L_S of a cube frame: the points z with |t_v|_z >= exp(-N_v) for every v in S.'
+    - name: Singularity.flowCoeff
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.8. The coefficients of the composite of finitely many flows, each in its own variable.'
+    - name: Singularity.LinkFrame.StableChartRel
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.8. The stable chart relation rho(t, W; z): t is good at z, and at the centre of z on the normalized blowup of t the ideal W is obtained from t by substituting elements of absolute value less than the radii into finitely many flows of the chain, compared modulo every power of the maximal ideal. The book calls the relation a proposal. The substituted elements lie in the local ring, not in its completion.'
     - name: Singularity.completeTransform
       kind: definition
       status: proved
