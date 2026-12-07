@@ -42,6 +42,7 @@ import Singularity.Frames.BlowupTwist
 import Singularity.Frames.Descent
 import Singularity.Frames.Veronese
 import Singularity.Frames.Principalization
+import Singularity.Frames.OneBlowupUnit
 import Singularity.Algebra.Regular
 import Singularity.Algebra.RegularSystem
 import Singularity.Algebra.RegularComponent
