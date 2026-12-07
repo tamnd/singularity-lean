@@ -4,7 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
 - Add `Singularity/Valuation/T7ValuationChoice`, the Lean work on Section 11.63 for Target T7 (issue #685, box B7): the quantifier logic of Proposition 11.63.1, the monomial twists of Lemma 11.63.2 and the arithmetic of Theorem 11.63.3, Lemma 11.63.4, the algebra of Proposition 11.63.5, parts 2 to 5, Examples 11.63.6 and 11.63.7, and Exercises 1 to 5. The geometry enters as explicit hypotheses, and Problem 11.63.9 stays open.
+- Add `Singularity/Valuation/T5ChangeOfValueBasis.lean` for Target T5 (milestone S13, issue #678), Theorem 9.118.9 and Corollary 9.118.10 of the handbook. The Lean statement `ChangeOfValueBasis` ((BC), the change of value basis at `τ = 2`) is faithful to Corollary 9.118.10 and is not false. The module reduces it to the smaller named statement `ValuedBasisShift` (Theorem 9.118.9, part 2, with the translation (c) and Lemmas 9.118.6 to 9.118.8): a valued automorphism `σ` of `Ω` over `k` with `σ(N₂) = N₂` and `σ(y_i) = y_i (1 + ε_i)`. It proves all other steps of the handbook proof: the monomial basis `y'` with `k(y') = k(y)` and `v(y') = v(x)` (`exists_adjoin_range_eq`), the residues in `k^×` (`exists_residue_eq`), the transport of a henselian good pair by a valued automorphism (`IsHenselianGoodPairFor.map`, with `henselization_map`, `isGoodOver_map_equiv` and `transcendental_map_equiv`), and the invariance of a henselian good pair under a change of generators of `k(y)` (`IsHenselianGoodPairFor.congr`). `changeOfValueBasis_of_valuedBasisShift` gives (BC) from `ValuedBasisShift`, and `classXEmpty_of_valuedBasisShift`, `classXEmpty_iff_narrowMGTwoFree_of_valuedBasisShift`, `separableNoGoodPairTauTwo_of_valuedBasisShift` and `targetT5_of_valuedBasisShift` are the theorems of `T5SepNGTauTwo` with `ValuedBasisShift` in place of (BC). `ValuedBasisShift` is proved in the handbook but not in Lean: it needs the Kaplansky embedding into Hahn series, pseudo Cauchy sequences of transcendental type and Theorem 9.113.15. The module uses only the axioms propext, Classical.choice and Quot.sound.
 
 ## 0.10.46 - 2026-12-07
 
