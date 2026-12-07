@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Control.BoundarySection
+import Singularity.Control.ChartEquiv
 import Singularity.Control.Gauss
 import Singularity.Control.GaussPoint
 import Singularity.Control.Lifting
@@ -10,6 +11,7 @@ import Singularity.Control.LogRegular
 import Singularity.Control.Refinement
 import Singularity.Control.PowerSeriesAdic
 import Singularity.Control.Step
+import Singularity.Control.StepConstruction
 import Singularity.Control.StepFactorization
 import Singularity.Control.TaylorCoeff
 import Singularity.Control.Transfer
@@ -37,4 +39,7 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `controlsAt_trans`: transitivity of control (Proposition 9.3.7), given the remark after it as the named hypothesis `TaylorValueTransfer`.
 * `taylorValueTransfer`, `controlsAt_trans_of_stepFactorization`: the remark after Proposition 9.3.7 and Proposition 9.3.7 itself, from `KatoBoundarySections`, the lifting property at the local rings of the models (`ModelLogLifting`) and the named hypothesis `StepFactorization` for Propositions 9.3.5, 6.2.5(2) and 9.1.2(c).
 * `isPrincipal_of_controlsAt`: the step makes a controlled ideal principal (Proposition 9.3.5(3), "only if"), given the property `IsStepAt` of the step.
+* `LogChart.mapEquiv`, `taylorCoeffIdeal_mapEquiv`: log charts, log Taylor maps and Taylor coefficient ideals are transported along isomorphisms of local rings.
+* `exists_eq_span_singleton_of_mul_eq_span_singleton`: fact (b) of the proof of Proposition 6.1.6 in a local ring.
+* `exists_isStepAt`: the step exists and has the property `IsStepAt` at every point of the link (Proposition 9.3.5(1), (2)), from the named hypotheses `NormalizedBlowupUniversal`, `NormalizedBlowupComposition`, `NormalizedBlowupIsoOffSupport` and `TaylorIdealSheaf` for Propositions 6.2.5(1), (2), 6.2.10(1), the remark after Definition 6.2.2 and Proposition 9.3.5(1).
 -/

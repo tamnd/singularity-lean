@@ -9,13 +9,13 @@ import Singularity.Control.Transitivity
 
 This file proves the "only if" half of Proposition 9.3.5(3) of Volume 10 of the handbook: if `s ▷_w J`, then `J` is principal at the centre of `w` on the normalized blowup along the step `step(s, J)`.
 
-Let `R` be the local ring of the centre of `w` on `X_s` and `R'` the local ring of the centre of `w` on the step. The book proves the statement in two paragraphs. The first shows that `Tc_R(J) R'` is principal. It uses the construction of the step in Proposition 9.3.5(1) and (2), which glues the Taylor coefficient ideals to a coherent ideal `𝔗` on the log regular locus of `X_s` and blows it up, and the factorization of the step through `X_s` (Proposition 6.2.5). The package does not have these yet, so the property they give enters as the named hypothesis `IsStepAt`: there is a local homomorphism `R → R'` over `X` that preserves the values at `w` and makes `Tc_R(J) R'` principal.
+Let `R` be the local ring of the centre of `w` on `X_s` and `R'` the local ring of the centre of `w` on the step. The book proves the statement in two paragraphs. The first shows that `Tc_R(J) R'` is principal. It uses the construction of the step in Proposition 9.3.5(1) and (2), which glues the Taylor coefficient ideals to a coherent ideal `𝔗` on the log regular locus of `X_s` and blows it up, and the factorization of the step through `X_s` (Proposition 6.2.5). The property they give is `IsStepAt`: there is a local homomorphism `R → R'` over `X` that preserves the values at `w` and makes `Tc_R(J) R'` principal. The file `Singularity.Control.StepConstruction` derives it from Propositions 6.2.5, 6.2.10 and 9.3.5(1).
 
 The second paragraph is the value argument, which this file proves. Write `Tc_R(J) R' = m R'`. Since `J R ⊆ Tc_R(J)` (Lemma 9.1.5), `J R' = m J''` for the ideal `J'' = {x : m x ∈ J R'}`. Control says `|m|_w = |Tc_R(J)|_w ≤ |J|_w`, values are multiplicative, and `|J|_w > 0` for an admissible `J` at a point of the link, so `|J''|_w = 1`. A finitely generated ideal of value `1` is the unit ideal, because the seminorm is smaller than `1` on the maximal ideal. So `J R' = m R'`.
 
 ## Main definitions
 
-* `IsStepAt f π s J w`: the property of the step `f` at `w` that Propositions 9.3.5(1), 9.3.5(2) and 6.2.5 give, as a named hypothesis.
+* `IsStepAt p f π s J w`: the property of the step `f` at `w` that Propositions 9.3.5(1), 9.3.5(2) and 6.2.5 give.
 
 ## Main results
 
@@ -115,11 +115,14 @@ theorem LinkPoint.idealNorm_pos {π J : X.IdealSheafData} (w : LinkPoint X π)
     _ = w.seminorm (g ^ n) := (map_pow _ _ _).symm
     _ ≤ w.toBethPoint.idealNorm J := le_seminormIdeal w.le_one hn
 
-/-- The property of the normalized blowup `f : Y ⟶ X` along the step `step(s, J)` at the point `w` that the construction of the step gives (Proposition 9.3.5(1) and (2) with Proposition 6.2.5), as a named hypothesis. For every normalized blowup `g : Z ⟶ X` along `s`, every point `w₀` of `Z` over `w` with a log chart and a log Taylor map `τ` at its centre, and every point `w'` of `Y` over `w`, there is a ring homomorphism `φ` from the local ring `R` of `Z` at the centre of `w₀` to the local ring `R'` of `Y` at the centre of `w'` that preserves the values, maps `J R` onto the generators of `J R'`, and makes `Tc_R(J) R'` principal. It is not proved here. -/
-def IsStepAt (f : Y ⟶ X) (π s J : X.IdealSheafData) (w : BethPoint X) : Prop :=
+/-- The property of the normalized blowup `f : Y ⟶ X` along the step `step(s, J)` at the point `w` that the construction of the step gives (Proposition 9.3.5(1) and (2) with Proposition 6.2.5). For every normalized blowup `g : Z ⟶ X` along `s`, every point `w₀` of `Z` over `w` with a log chart, lifts `b` of an absolute `p`-basis of the residue field and a log Taylor map `τ` at its centre, and every point `w'` of `Y` over `w`, there is a ring homomorphism `φ` from the local ring `R` of `Z` at the centre of `w₀` to the local ring `R'` of `Y` at the centre of `w'` that preserves the values, maps `J R` onto the generators of `J R'`, and makes `Tc_R(J) R'` principal. The file `Singularity.Control.StepConstruction` constructs an admissible ideal whose normalized blowups have this property at every point of the link, from Propositions 6.2.5, 6.2.10 and 9.3.5(1). -/
+def IsStepAt (p : ℕ) (f : Y ⟶ X) (π s J : X.IdealSheafData) (w : BethPoint X) : Prop :=
   ∀ (Z : Scheme.{u}) (g : Z ⟶ X), IsNormalizedBlowup g s → ∀ w₀ : BethPoint Z, w₀.LiesOver g w →
     ∀ (C : LogChart (Z.presheaf.stalk w₀.centre) (pullbackIdealAt g π w₀.centre)) (n : ℕ)
-      (b : Fin n → Z.presheaf.stalk w₀.centre) τ, IsLogTaylorMap C b τ →
+      (b : Fin n → Z.presheaf.stalk w₀.centre),
+      (∃ _ : ExpChar (ResidueField (Z.presheaf.stalk w₀.centre)) p,
+        IsAbsolutePBasis p (fun m => residue _ (b m))) →
+      ∀ τ, IsLogTaylorMap C b τ →
     ∀ w' : BethPoint Y, w'.LiesOver f w →
       ∃ φ : Z.presheaf.stalk w₀.centre →+* Y.presheaf.stalk w'.centre,
         (∀ x, w'.seminorm (φ x) = w₀.seminorm x) ∧
@@ -130,11 +133,11 @@ def IsStepAt (f : Y ⟶ X) (π s J : X.IdealSheafData) (w : BethPoint X) : Prop 
 theorem isPrincipal_of_controlsAt [IsLocallyNoetherian Y] {p : ℕ} {f : Y ⟶ X}
     {π s J : X.IdealSheafData} {w : LinkPoint X π}
     (hJ : stalkIdeal π w.centre ≤ (stalkIdeal J w.centre).radical)
-    (hstep : IsStepAt f π s J w.toBethPoint) (hc : ControlsAt p π s J w.toBethPoint)
+    (hstep : IsStepAt p f π s J w.toBethPoint) (hc : ControlsAt p π s J w.toBethPoint)
     {w' : BethPoint Y} (hw' : w'.LiesOver f w.toBethPoint) :
     (pullbackIdealAt f J w'.centre).IsPrincipal := by
-  obtain ⟨Z, g, hg, w₀, hw₀, C, n, b, -, τ, hτ, hle⟩ := hc
-  obtain ⟨φ, hφ, hJφ, ⟨m, hm⟩⟩ := hstep Z g hg w₀ hw₀ C n b τ hτ w' hw'
+  obtain ⟨Z, g, hg, w₀, hw₀, C, n, b, hb, τ, hτ, hle⟩ := hc
+  obtain ⟨φ, hφ, hJφ, ⟨m, hm⟩⟩ := hstep Z g hg w₀ hw₀ C n b hb τ hτ w' hw'
   rw [Ideal.submodule_span_eq] at hm
   have hA : pullbackIdealAt f J w'.centre ≤ Ideal.span {m} := by
     rw [← hJφ, ← hm]
