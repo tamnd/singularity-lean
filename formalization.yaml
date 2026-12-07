@@ -910,7 +910,7 @@ status:
     - name: Singularity.OneBlowup.strongResolution_of_resolution_X1
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 12.2.6, descent of a resolution of X1: the blowup along J that makes pi invertible is the blowup of X along an ideal with the support of B. The scheme-level forms of Lemma 12.2.2 (g is the blowup along J) and Lemma 12.2.4 (ideals inside pi^s descend to X) are hypotheses, since they need Proj of a Rees algebra and the normalization of a scheme.'
+      note: 'Milestone M2, issue #1432. Proposition 12.2.6, descent of a resolution of X1: the blowup along J that makes pi invertible is the blowup of X along an ideal with the support of B. The scheme-level forms of Lemma 12.2.2 (g is the blowup along J) and Lemma 12.2.4 (ideals inside pi^s descend to X) are named hypotheses. Lemma 12.2.2 needs relative Proj over a non-affine base, which Mathlib lacks. Lemma 12.2.4 needs maps into the normalization: a morphism T to X that makes the inverse image of an ideal inside the conductor invertible lifts to the normalization, which takes gluing ring maps over affine opens of X (Mathlib only has maps out of the normalization).'
     - name: Singularity.OneBlowup.ne_zero_of_le_radical
       kind: theorem
       status: proved
