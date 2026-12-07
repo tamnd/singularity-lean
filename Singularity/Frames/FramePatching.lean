@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
 import Singularity.Statements.FramePatching
 import Singularity.Statements.GlobalR
+import Singularity.Patching.Main
 
 /-!
 # Global property (R) from the patching system of a frame
@@ -23,7 +24,7 @@ This file proves Proposition 11.3.6 (global property (R) from P1 to P8 and the a
 
 ## The proofs
 
-A stable ideal `J` has support inside the support of `π`, so `π` lies in the radical of `J`. At a point `w` of the link `|π|_w = e⁻¹ > 0`, so some germ `f` of `π` has `|f|_w > 0`, a power of `f` lies in `J`, and `|J|_w > 0`. So `log |a|_w - log |b|_w ≤ log x` is `|a|_w ≤ x |b|_w`, which turns the region of Definition 11.1.9 into the region of Theorem 10.2.1. The book uses Theorem 10.2.1 of the abstract patching theorem, which Lean has only from the open steps of its proof; Proposition 11.3.6 takes it as the hypothesis `Patching.AbstractPatchingTheorem`.
+A stable ideal `J` has support inside the support of `π`, so `π` lies in the radical of `J`. At a point `w` of the link `|π|_w = e⁻¹ > 0`, so some germ `f` of `π` has `|f|_w > 0`, a power of `f` lies in `J`, and `|J|_w > 0`. So `log |a|_w - log |b|_w ≤ log x` is `|a|_w ≤ x |b|_w`, which turns the region of Definition 11.1.9 into the region of Theorem 10.2.1. Proposition 11.3.6 then applies the abstract patching theorem, Theorem 10.2.1, which is `Patching.abstractPatchingTheorem`.
 -/
 
 open AlgebraicGeometry Topology
@@ -135,9 +136,8 @@ theorem log_sub_log_le_iff {a b : A.X.IdealSheafData} (ha : A.IsStable a) (hb : 
   rw [sub_le_iff_le_add, ← Real.log_mul hy.ne' hpb.ne',
     Real.log_le_log_iff hpa (mul_pos hy hpb)]
 
-/-- Proposition 11.3.6: if the patching system of `A` satisfies P1 to P8, then `A` has global property (R), given the abstract patching theorem (Theorem 10.2.1). Take `λ = log |J|`, `α = log |a|`, `β = log |b|`, the model `I₀` and the thresholds `log x' < log x`. The theorem gives a model `I` that sees `λ` everywhere, that is `I ▷ J` everywhere, and that matches `I₀` on a neighbourhood of `{α - β ≤ log x'}`, that is `I ∼ I₀` there. -/
-theorem hasGlobalR (hT : Patching.AbstractPatchingTheorem.{u, u}) {D : ℕ}
-    (hG : G.sys.Hypotheses D) : A.HasGlobalR p := by
+/-- Proposition 11.3.6: if the patching system of `A` satisfies P1 to P8, then `A` has global property (R), by the abstract patching theorem (Theorem 10.2.1). Take `λ = log |J|`, `α = log |a|`, `β = log |b|`, the model `I₀` and the thresholds `log x' < log x`. The theorem gives a model `I` that sees `λ` everywhere, that is `I ▷ J` everywhere, and that matches `I₀` on a neighbourhood of `{α - β ≤ log x'}`, that is `I ∼ I₀` there. -/
+theorem hasGlobalR {D : ℕ} (hG : G.sys.Hypotheses D) : A.HasGlobalR p := by
   intro J a b I₀ hJ ha hb hI₀ x' x hx' hxx' hcov
   obtain ⟨s₀, rfl⟩ := G.exists_ideal I₀ hI₀
   have hreg : ∀ y : ℝ, 0 < y → {z | Real.log ((G.link z).idealNorm a) -
@@ -158,7 +158,7 @@ theorem hasGlobalR (hT : Patching.AbstractPatchingTheorem.{u, u}) {D : ℕ}
     rw [G.vis_eq s₀ J hJ, G.vis_eq s₀ a ha, G.vis_eq s₀ b hb]
     refine ⟨⟨?_, ?_⟩, ?_⟩ <;> refine mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset hN ?_)
     exacts [fun y hy => hy.1, fun y hy => hy.2.1, fun y hy => hy.2.2]
-  obtain ⟨s, hs, hmt⟩ := hT G.sys D hG _ _ _ (G.log_mem_Φ hJ) (G.log_mem_Φ ha) (G.log_mem_Φ hb)
+  obtain ⟨s, hs, hmt⟩ := Patching.abstractPatchingTheorem.{u, u} G.sys D hG _ _ _ (G.log_mem_Φ hJ) (G.log_mem_Φ ha) (G.log_mem_Φ hb)
     (Real.log x') (Real.log x) (Real.log_lt_log hx' hxx') s₀ hsub
   rw [hreg x' hx'] at hmt
   refine ⟨G.ideal s, G.isStable_ideal s, fun w => ?_, G.link.symm ⁻¹' interior (G.sys.Mt s s₀),
