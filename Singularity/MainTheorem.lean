@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.MainTheorem.CenterChart
 import Singularity.MainTheorem.CenterLift
+import Singularity.MainTheorem.Compactification
 import Singularity.MainTheorem.Conditional
 import Singularity.MainTheorem.Corollaries
 import Singularity.MainTheorem.Inputs
@@ -21,6 +22,7 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 
 * `MainInputsOver`: the hypotheses of Theorem 22.1.1 for one field.
 * `ResolutionConclusionsOver`: the conclusions of Theorem 22.1.1 for one field.
+* `NagataCompactification`: Nagata's compactification theorem over a field, Appendix A.2.7, a cited input.
 * `QuestionEmbedded`, `QuestionNonSeparated`: Questions 25.2.6 and 25.2.11.
 
 ## Main results
@@ -35,4 +37,6 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `localUniformization_of_statements`: Corollary 22.2.5, local uniformization for valuations of any rank.
 * `statementM_one_and_statementF_one`: Proposition 22.3.1, Statements `M_1(k)` and `F_1(k)` for every field `k`.
 * `rankOneMonomializationOver_two`: Proposition 22.3.2 in the weak form, Statement `M_2(k)` for every field `k`, from the cited theorems [Lip78] and [CJS20, Theorem 0.3].
+* `regularCompactification_of_statements`: Corollary 25.1.1, regular compactification.
+* `smoothCompactification_of_statements`: Corollary 25.1.2(b), smooth compactification over perfect fields.
 -/

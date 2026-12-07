@@ -56010,6 +56010,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2 (map node SG0V102207) in the weak form of Section 8.3, Steps 1 to 3 of its proof: Statement M_2(k), with Laurent monomials in a whole regular system of parameters, from [Lip78] (LipmanSurfaceResolution) and [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves). The book states the form with rr(V) members of the system; Steps 4 to 6, which give it, are not formalized. The proof uses no assumption on k, so the theorem is for every field k.'
+    - name: Singularity.NagataCompactification
+      kind: statement
+      status: known
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.2.7, [Con07, Theorem 4.1], cited: every separated scheme of finite type over a field k is an open subscheme of a scheme proper over k. The book states it over a quasi-compact quasi-separated base; Corollary 25.1.1 uses only the case of a field. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.isReduced_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. The scheme-theoretic image of a quasi-compact morphism from a reduced scheme is reduced. Used by Corollary 25.1.1 of Volume 10.'
+    - name: Singularity.isIrreducible_preimage_of_subset_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. The preimage of an irreducible set in the range of an inducing map is irreducible. Used by Corollary 25.1.1 of Volume 10.'
+    - name: Singularity.topologicalKrullDim_le_of_dense
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. A reduced Noetherian scheme locally of finite type over a field has dimension at most that of each dense open subset. Used by Step 1 of the proof of Corollary 25.1.1 of Volume 10.'
+    - name: Singularity.ResolutionConclusionsOver.regularCompactification
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.1 (map node SG0V102501) from the conclusions of Theorem 22.1.1 over k and Nagata''s compactification theorem (NagataCompactification).'
+    - name: Singularity.regularCompactification_of_statements
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.1 (map node SG0V102501), regular compactification: under the hypotheses of Theorem 22.1.1, a regular separated scheme U of finite type over k with dim U <= n has an open immersion over k into a regular scheme W proper over k, with U dense and W minus U an snc divisor, and W smooth over k if k is perfect. Nagata''s compactification theorem (Appendix A.2.7) and Steps 1 to 5 of the proof of Theorem 12.3.1 over k are named hypotheses, and k may be any field.'
+    - name: Singularity.smoothCompactification_of_statements
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(b) (map node SG0V102502): over a perfect field k, under the hypotheses of Theorem 22.1.1, a smooth separated scheme U of finite type over k with dim U <= n is a dense open subscheme of a smooth proper scheme W over k with W minus U an snc divisor. Same named hypotheses as Corollary 25.1.1.'
     - name: Singularity.isSeparablyPlaced_iff
       kind: theorem
       status: proved
