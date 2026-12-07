@@ -55706,6 +55706,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.2.3 of the handbook in one big field over a perfect field: a function field in Omega without bounded derivations has a terminal pair, from Theorem 17.1.6 with Lemma 17.1.2 and Proposition 17.2.2. Used by Corollary 17.4.2.'
+    - name: Singularity.Monomialization.existsUnique_derivation_of_formallyEtale
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the fact (D1) of Section 17.1 of the handbook, general form: along a formally etale S-algebra T, every R-derivation of S into a T-module extends uniquely to T, from the Kaehler differentials of Mathlib.'
+    - name: Singularity.Monomialization.existsUnique_derivation_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the fact (D1) of Section 17.1 of the handbook: along a separable algebraic extension of fields F prime over F, every derivation of F into an F prime-module extends uniquely to F prime. Used by Lemma 17.1.2 and Theorem 17.1.6.'
+    - name: Singularity.Monomialization.existsUnique_derivation_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the fact (D1) of Section 17.1 of the handbook, for a localization: every derivation of S into a module over a localization T of S extends uniquely to T. Used by Lemma 17.1.2 for k[t] to k(t).'
     - name: Singularity.Monomialization.transcendental_of_distance_pos
       kind: lemma
       status: proved
