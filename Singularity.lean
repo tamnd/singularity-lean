@@ -57,6 +57,7 @@ import Singularity.Frames.Toric
 import Singularity.Link.Gauss
 import Singularity.Scheme.StalkIdeal
 import Singularity.Scheme.LocallyPrincipal
+import Singularity.Scheme.LiftGlue
 import Singularity.Scheme.IdealComap
 import Singularity.Link.IdealNorm
 import Singularity.Link.Seminorms
