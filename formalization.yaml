@@ -374,7 +374,15 @@ status:
     - name: Singularity.HahnField.exists_isPseudoLimit_addVal
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Theorem 5.1.5(a): in the Hahn field R((t^Gamma)) every pseudo Cauchy sequence has a limit. That the field is maximally complete in the sense of Definition 4.6.3 is Corollary 4.6.5(a), not proved here.'
+      note: 'Milestone M4, issue #1434. Theorem 5.1.5(a): in the Hahn field R((t^Gamma)) every pseudo Cauchy sequence has a limit.'
+    - name: Singularity.HahnField.isMaximallyComplete
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Theorem 5.1.5(a) for any valuation of the Hahn field that compares as the order: the Hahn field is maximally complete in the sense of Definition 4.6.3, by Corollary 4.6.5(a).'
+    - name: Singularity.HahnField.isMaximallyComplete_addVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Theorem 5.1.5(a): the Hahn field R((t^Gamma)) with HahnSeries.addVal is maximally complete in the sense of Definition 4.6.3.'
     - name: Singularity.Charts.absVal_le_iff
       kind: theorem
       status: proved
@@ -383,6 +391,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Theorem 5.1.5(a) for the field of Definition 5.2.2 with its absolute value: every pseudo Cauchy sequence has a limit.'
+    - name: Singularity.Charts.isMaximallyComplete_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Theorem 5.1.5(a) for the field of Definition 5.2.2 with its absolute value: it is maximally complete in the sense of Definition 4.6.3.'
     - name: Singularity.ApproximateAdditiveFlowFFiniteInDim.perfect
       kind: theorem
       status: proved
