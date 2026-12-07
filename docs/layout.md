@@ -45,6 +45,7 @@ The script `scripts/layout.py` checks the rules 1 to 3. The CI job "style, scan 
 | `Singularity/Portfolio` | Results of the research notes that have no handbook number yet | Research notes | S7 |
 | `Singularity/General` | The general targets G0 to G11 of the target tree: the index `Targets.lean` and one subfolder for each target (`G2Reductions`, `G3Known`, `G4LayerI`, `G5DegreeP`, `G6Defect`, `G7GroundField`, `G8Patching`, `G9Descent`, `G10Invariants` and `G11Arcs`) | Volume 10 | G0 to G11 |
 | `Singularity/Patching` | The abstract patching theorem: patching systems, the lemmas of Section 10.3 and the descending induction of Section 10.4 | Volume 10, Chapter 10 | M1 |
+| `Singularity/Frames` | Link frames, global property (R), the lexicographic induction and the one blowup theorem | Volume 10, Chapters 9, 11 and 12 | M2 |
 
 ## Planned folders
 
