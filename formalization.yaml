@@ -567,6 +567,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 11.1.5(3): every power of a stable ideal is stable.'
+    - name: Singularity.BethPoint.comap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The functoriality paragraph after Proposition 7.1.5: the restriction of a point of Y^beth along a morphism f, with centre f(c) and seminorm g to |f^* g|_w.'
+    - name: Singularity.BethPoint.liesOver_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A point of Y^beth lies over its restriction along f.'
+    - name: Singularity.pullbackIdealAt_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The inverse image of an ideal sheaf along a composite is the inverse image along the second map, then along the first.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.stalkIdeal_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the boundary of the cube frame A_T is the pullback along X_T to X_S of the boundary of A_S.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.support_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(2): the support of J O_{X_T} lies in the boundary of A_T if the support of J lies in the boundary of A_S.'
+    - name: Singularity.LinkFrame.CubeFrame.restrictLink
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definitions 11.1.7 and 11.3.1: the map p_ST from the link of A_T to the link of A_S, by restriction of seminorms.'
+    - name: Singularity.LinkFrame.CubeFrame.idealNorm_restrictLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(2), the norm part: |J O_{X_T}|_u = |J|_{p_ST(u)}.'
+    - name: Singularity.LinkFrame.CubeFrame.coordNorm_restrictLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: |t_v| is the same at u and at p_ST(u) for v in S.'
+    - name: Singularity.LinkFrame.CubeFrame.restrictLink_mem_cubeLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: p_ST maps the cube L_T into the cube L_S.'
     - name: Singularity.lex_induction
       kind: theorem
       status: proved
