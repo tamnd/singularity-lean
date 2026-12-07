@@ -53017,7 +53017,7 @@ status:
     - name: Singularity.ModelLogLifting
       kind: statement
       status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook at the local rings of the normalized blowups of admissible ideals: the lifting property for every log chart and every lift of a p-basis. When X is normal and of finite type over an F-finite field this is LogLifting for the models, but the package lacks the inverse image of the boundary as an ideal sheaf with the expected stalks, so it is stated for the models. This is a definition of a proposition.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook at the local rings of the normalized blowups of admissible ideals: the lifting property for every log chart and every lift of a p-basis. When X is of finite type over an F-finite field it follows from LogLifting by modelLogLifting_of_logLifting. This is a definition of a proposition.'
     - name: Singularity.StepFactorization
       kind: statement
       status: known
@@ -53158,6 +53158,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) and (2) of the handbook, the step, given NormalizedBlowupUniversal, NormalizedBlowupComposition, NormalizedBlowupIsoOffSupport and Proposition 9.3.5(1) in the form TaylorIdealOnLocus. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.ne_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.1.1 of the handbook: an ideal of a local ring that has a log chart is not zero, since it has the radical of a monomial, which is a nonzerodivisor. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.modelLogLifting_of_logLifting
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook at the local rings of the models: for X of finite type over an F-finite field, LogLifting applied to a normalized blowup and the inverse image of the boundary gives ModelLogLifting. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.taylorValueTransfer_of_logLifting
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook, TaylorValueTransfer, for X of finite type over an F-finite field, from KatoBoundarySections, LogLifting and StepFactorization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.controlsAt_trans_of_logLifting
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.7 of the handbook, transitivity of control, for X of finite type over an F-finite field, from KatoBoundarySections, LogLifting and StepFactorization. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pSubring_bot
       kind: theorem
       status: proved
