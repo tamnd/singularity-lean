@@ -13,5 +13,5 @@ import Singularity.Monomialization.OneVariable.Witness
 /-!
 # The one variable step
 
-Chapters 15 and 16 of Volume 10 of the handbook, as definitions: the disc of a state (`OneVariable/Disc.lean`), the potential, the root degree sum and the measure (`OneVariable/Measure.lean`), resolving charts and the property RC (`OneVariable/ResolvingChart.lean`), open disc witnesses and power approximants (`OneVariable/Witness.lean`), Krasner pairs with the three cases T, W-out and W-in (`OneVariable/Cases.lean`), dependent and independent Artin-Schreier defect, Definition 16.1.1 (`OneVariable/Defect.lean`), and the `q`-adic expansion and the MacLane degree, Definition 16.3.1 (`OneVariable/QAdic.lean`).
+Chapters 15 and 16 of Volume 10 of the handbook: the disc of a state and Lemma 15.1.3 (`OneVariable/Disc.lean`), the potential, the root degree sum and the measure, with Lemma 15.1.4 (`OneVariable/Measure.lean`), resolving charts and the property RC (`OneVariable/ResolvingChart.lean`), open disc witnesses and power approximants (`OneVariable/Witness.lean`), Krasner pairs with the three cases T, W-out and W-in (`OneVariable/Cases.lean`), dependent and independent Artin-Schreier defect, Definition 16.1.1 (`OneVariable/Defect.lean`), and the `q`-adic expansion and the MacLane degree, Definition 16.3.1 (`OneVariable/QAdic.lean`).
 -/
