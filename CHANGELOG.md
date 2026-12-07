@@ -4,6 +4,32 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.5 - 2026-12-08
+
+Theorem 17.5.1 is proved for each n from three narrower named inputs, and the hypothesis `MonomializationOfStatementsOXT` is gone. The Hahn field is maximally complete, so Theorem 5.1.5(a) holds in full. Star subdivisions of any projective fan are projective fans. Theorems 22.1.3 and 22.1.4 give resolution over perfect fields and over fields finitely generated over them, from Statements O, X and T. `PolyhedralSupportingFace` is proved, `TaylorIdealSheaf` follows from Proposition 9.3.5(1), and `ModelLogLifting` follows from `LogLifting`.
+
+### Added
+
+- Theorem 17.5.1 over a perfect field for one n, with the inputs Corollary 17.4.2, Proposition 14.1.1(b) and Theorem 13.1.11 bundled in `MonomializationInputs` (#1610). Theorems 22.1.3 and 22.1.4 (#1578, #1583).
+- Chapter 4: Proposition 4.1.4 (#1581), Kaplansky's Theorem 4.6.4(a) and Corollary 4.6.5(a) (#1592), and Abhyankar's inequality for function fields, Theorem 4.3.2, with its local form as named inputs (#1606).
+- Theorem 5.1.5(a): the Hahn field is maximally complete (#1598).
+- Toric: Theorem 6.4.5(1) and 6.5.3(1) for all fans (#1593, #1596) and the second half of 6.5.3(3) for all fans (#1601). Theorem 12.1.3, toric resolution of a log regular scheme, as a cited result (#1584).
+- Chapter 9: the step of Proposition 9.3.5 from normalized blowups (#1589), the extension of the Taylor ideal in 9.3.5(2) (#1600), and the lifting property on models from `LogLifting` (#1608).
+- Lemma 12.2.4: uniqueness of lifts (#1582), spreading the generator of an invertible inverse image (#1591), and gluing local lifts (#1603).
+- Cube frames: the cube L_S is compact (#1576) and X × 𝔸^S has the properties of Definition 11.1.7 (#1595).
+- Chapters 13 and 15: units and products of monomials (#1580), toric charts and toric refinement on the lattice (#1585, #1586), the chart of a toric refinement is monomial (#1604), Lemmas 15.1.3 and 15.1.4 with (H1) as the named hypothesis `HenselizationInClosure` (#1597), and Proposition 15.1.5(d), (e) (#1599).
+- Chapter 18: iterative Hasse-Schmidt maps (#1579), the exact group law of the Taylor map, Corollary 18.2.6(a) and Theorem 3.3.5(b) (#1590), and the equivalent form of Definition 18.2.2 with Corollary 18.2.6(b) (#1607).
+- Chapter 20: Lemma 20.1.3(a) (#1577), Lemma 20.1.9(a), (b) (#1587, #1594), the Hensel closure, Lemma 20.2.6(a) to (c) (#1602), and the group laws of Lemma 20.2.8 (#1609).
+- Chapter 23: Proposition 23.2.7(3) (#1588) and Lemma 23.1.2(c) (#1605).
+
+### Changed
+
+- `ConductorLifts` shrinks to the existence of lifts (#1582).
+
+### Removed
+
+- The named hypotheses `PolyhedralSupportingFace` (#1575), `TaylorIdealSheaf` (replaced by the narrower Proposition 9.3.5(1), #1600), `ModelLogLifting` (#1608) and `MonomializationOfStatementsOXT` (#1610).
+
 ## 0.11.4 - 2026-12-08
 
 Theorem 7.3.5 is proved in full and Proposition 7.3.8 holds for models. Statements O, X and T are stated, and Statements M_1 and F_1 are proved over every field with no hypotheses. Every simplicial fan has a projective regular subdivision. The hypotheses `TaylorValueTransfer` and `RegularLocusOpenOverFields` are gone, and `BlowupsDescend` shrinks to the lifting part of Lemma 12.2.4.
