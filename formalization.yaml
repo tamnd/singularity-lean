@@ -983,6 +983,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 12.3.1 over F-finite fields (StrongResolutionOfGlobalRFFiniteInDim) from OneBlowupInputsFFiniteInDim and RegularLocalRingsFactorial.'
+    - name: Singularity.oneBlowup_of_propertyRAt_of_inputs
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 8.5.1 with Theorem 12.3.1 taken from its proof: Statement P, OneBlowupInputsFFiniteInDim and RegularLocalRingsFactorial give ReductionFFiniteInDim.'
+    - name: Singularity.interior_compl_regularLocus_of_isReduced
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The singular locus of a reduced scheme has empty interior, through the generic points of the irreducible components, where the local rings are fields.'
+    - name: Singularity.OneBlowupMonomialInDim.exists_isStrongResolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Corollary 8.1.6: OB_n(k) and open regular loci give a strong resolution of every variety over k of dimension at most n, with the vanishing ideal of the singular locus as boundary.'
+    - name: Singularity.oneBlowup_of_statements
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Corollary 8.5.2, first part: Statements M, F and C with parts (a), (b) and (c) of Question 8.4.3, Statement P and the inputs of Theorem 12.3.1 give OB_n(k) for every F-finite field k of characteristic p.'
+    - name: Singularity.exists_isStrongResolution_of_statements
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Corollary 8.5.2, second part: under the same hypotheses and open regular loci, every variety of dimension at most n over an F-finite field of characteristic p has a strong resolution.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
