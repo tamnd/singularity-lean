@@ -659,6 +659,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Section 21.1: Statement C over F-finite fields in every transcendence degree gives a positive answer to Question 21.3.1, QuestionRadiusPos, by Corollary 21.1.5 in the finite transcendence degree of a finitely generated subfield.'
+    - name: Singularity.Charts.IsAffineModelIn.localRing_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.1.1: the local ring R_A of an affine model A of L at its centre lies in L.'
+    - name: Singularity.Charts.IsAffineModelIn.absVal_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.1.1: the elements of the local ring R_A of an affine model A have absolute value at most 1.'
+    - name: Singularity.Charts.IsMonomialChart.card_y_eq_cork
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(a): the number c of non-monomial coordinates of a monomial chart of L is the corank cork(L), Monomialization.corank of Definition 13.1.1.'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open

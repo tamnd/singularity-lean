@@ -94,6 +94,7 @@ import Singularity.Charts.Stable
 import Singularity.Charts.Questions
 import Singularity.Charts.HahnField
 import Singularity.Charts.RadiusPos
+import Singularity.Charts.MonomialChart
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.FU
