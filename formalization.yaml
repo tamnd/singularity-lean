@@ -1189,8 +1189,32 @@ status:
       note: 'Milestone M2, issue #1432. Theorem 6.5.3(3): every fan has a regular projective subdivision by a sequence of star subdivisions, in every characteristic. Not yet proved here. This is a definition of a proposition.'
     - name: Singularity.PerronZariskiBases
       kind: statement
-      status: open
-      note: 'Milestone M2, issue #1432. Theorem 6.5.5: Perron-Zariski bases, stated with the additive form l = -log lambda. Not yet proved here. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.5.5: Perron-Zariski bases, stated with the additive form l = -log lambda. Proved as Singularity.perronZariskiBases. This is a definition of a proposition.'
+    - name: Singularity.Toric.PerronZariski.Good
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. A state of the Perron-Zariski algorithm: a square integer matrix U with nonnegative real weights mu such that the map l is the weighted sum of the rows of U and every row of U is positive on S.'
+    - name: Singularity.Toric.PerronZariski.IsInjective
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. A real vector L is injective on integer vectors: the only integer vector a with sum of a_i L_i equal to 0 is a = 0.'
+    - name: Singularity.Toric.PerronZariski.step
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. One step of the Perron-Zariski algorithm: a state whose determinant is not a unit gives a state whose determinant has smaller absolute value, by replacing one row with a reduced adjugate row.'
+    - name: Singularity.Toric.PerronZariski.exists_unimodular
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The Perron-Zariski algorithm ends: from any state one reaches a state with unimodular matrix, by induction on the absolute value of the determinant.'
+    - name: Singularity.Toric.PerronZariski.core
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.5.5 for an injective map: if L is injective on Z^n and S is a finite set on which L is positive, there is a basis of Z^n with positive values under L whose coordinates are at least 1 on S.'
+    - name: Singularity.perronZariskiBases
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.5.5: Perron-Zariski bases, proved for every additive map from Z^m to the reals, by the injective case on the image of the map and a splitting of the kernel.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
