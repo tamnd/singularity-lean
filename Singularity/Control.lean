@@ -7,6 +7,7 @@ import Singularity.Control.ChartEquiv
 import Singularity.Control.Gauss
 import Singularity.Control.GaussPoint
 import Singularity.Control.Lifting
+import Singularity.Control.LogPBasis
 import Singularity.Control.LogRegular
 import Singularity.Control.Refinement
 import Singularity.Control.PowerSeriesAdic
@@ -31,6 +32,7 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `LogChart.exists_eq_unit_mul_mono`, `LogChart.exists_isInteriorElement_of_eq_span`: Lemma 9.1.8, given Kato's theorem `KatoBoundarySections`.
 * `isAdicComplete_varIdeal`: `R[[N]]` is complete and separated for the ideal of the variables.
 * `existsUnique_isLogTaylorMap_of_logLifting`: Theorem 9.1.4, existence and uniqueness of log Taylor maps, given its Step 3, the lifting property, as the named hypothesis `LogLifting`.
+* `LogChart.hasLogLifting_of_isLogPBasis`: Theorem 9.1.4, Step 3, the lifting property from a log `p`-basis (`LogChart.IsLogPBasis`, the relative Frobenius `F_*A ⊗_A R → R` is bijective).
 * `taylorCoeffIdeal_eq_span_generators`: Lemma 9.1.5.
 * `taylorCoeffIdeal_eq_of_isLogTaylorMap`: Lemma 9.1.6(1), the Taylor coefficient ideal does not depend on the choices.
 * `taylorCoeffIdeal_map_le`: Lemma 9.3.6, `Tc_{R'}(φ(J) R') ⊆ φ(Tc_R(J)) R'`.
