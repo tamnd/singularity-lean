@@ -7,11 +7,12 @@ import Mathlib.RingTheory.Valuation.ExtendToLocalization
 import Mathlib.RingTheory.Valuation.Quotient
 import Mathlib.RingTheory.Valuation.ValuationSubring
 import Singularity.Link.Separation
+import Singularity.Scheme.StalkIdeal
 
 /-!
 # Points of `X^beth` and morphisms from valuation rings
 
-This file proves the part of Proposition 7.1.5 of Volume 10 that the normalized link needs: a point `w` of `X^beth` is a morphism `Spec κ(ξ_w)° ⟶ X` from the spectrum of a valuation ring, and a morphism from the same valuation ring to a scheme `Y` over `X` gives a point of `Y^beth` over `w`.
+This file proves the part of Proposition 7.1.5 of Volume 10 that the normalized link needs, and the second half of Proposition 7.1.6(4): a point `w` of `X^beth` is a morphism `Spec κ(ξ_w)° ⟶ X` from the spectrum of a valuation ring, and a morphism from the same valuation ring to a scheme `Y` over `X` gives a point of `Y^beth` over `w`.
 
 A point `w` of `X^beth` (`Singularity.BethPoint`) is a centre `x` and a multiplicative seminorm on `𝒪_{X,x}`, bounded by `1` and smaller than `1` on the maximal ideal. Its kernel is a prime ideal `𝔭` of `𝒪_{X,x}`, the point `ξ_w`, and the seminorm is an absolute value on the field `κ(ξ_w) = Frac(𝒪_{X,x} / 𝔭)`. Its valuation ring `κ(ξ_w)°` contains the image of `𝒪_{X,x}`, and the map `𝒪_{X,x} → κ(ξ_w)°` is local because the seminorm is smaller than `1` on the maximal ideal. This gives the morphism `Spec κ(ξ_w)° ⟶ Spec 𝒪_{X,x} ⟶ X`.
 
@@ -31,6 +32,8 @@ A point `w` of `X^beth` (`Singularity.BethPoint`) is a centre `x` and a multipli
 * `Singularity.BethPoint.map_toSpec`: `Spec κ(ξ_w) ⟶ Spec κ(ξ_w)° ⟶ X` is `toSpecField w`.
 * `Singularity.BethPoint.liesOver_ofSpec`: if `l : Spec κ(ξ_w)° ⟶ Y` lifts `toSpec w` along `p : Y ⟶ X`, then `ofSpec w.valuation l` lies over `w`. This is the step from the valuative criterion to points of the link.
 * `Singularity.BethPoint.ofSpec_toSpec`: the point given by `toSpec w` is `w`.
+* `Singularity.BethPoint.idealNorm_eq_zero_iff_kernelPoint_mem`: Proposition 7.1.6(4), second half. `|J|_w = 0` exactly when the kernel point `ξ_w`, the image of `Spec κ(ξ_w) ⟶ X` (`Singularity.BethPoint.kernelPoint`), is in the support of `J`.
+* `Singularity.BethPoint.range_toSpecField_subset`: if `|J|_w ≠ 0`, then `Spec κ(ξ_w) ⟶ X` lands in the complement of the support of `J`. For a point of the normalized link and `J = π` this is the open set over which a blowup along `π` is an isomorphism.
 
 ## The choices
 
@@ -243,6 +246,79 @@ theorem ofSpec_toSpec : ofSpec w.valuation w.toSpec = w := by
   rw [seminorm_eq_valuation w, ← coe_toValuationRing,
     ← stalkClosedPointTo_germ_of_eq w w.toSpec rfl U.1 hU s]
   rfl
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The morphism `Spec κ(ξ_w) ⟶ X` through an affine open set `V` that contains the centre. -/
+theorem toSpecField_eq {V : X.Opens} (hV : IsAffineOpen V) (hc : w.centre ∈ V) :
+    w.toSpecField =
+      Spec.map (X.presheaf.germ V w.centre hc ≫ CommRingCat.ofHom w.toField) ≫ hV.fromSpec := by
+  rw [toSpecField, ← hV.fromSpecStalk_eq_fromSpecStalk hc, IsAffineOpen.fromSpecStalk,
+    Spec.map_comp, Category.assoc]
+
+/-- The kernel point `ξ_w` of `w`: the image of the point of `Spec κ(ξ_w)`. Its local ring is the
+localization of the local ring at the centre at the kernel of the seminorm. -/
+noncomputable def kernelPoint : X :=
+  w.toSpecField (closedPoint (CommRingCat.of w.ValuationField))
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The kernel point is the image under `Spec Γ(X, V) ⟶ X` of the inverse image of the zero ideal
+of `κ(ξ_w)`, for an affine open set `V` that contains the centre. -/
+theorem kernelPoint_eq {V : X.Opens} (hV : IsAffineOpen V) (hc : w.centre ∈ V) :
+    w.kernelPoint = hV.fromSpec (PrimeSpectrum.comap
+      (w.toField.comp (X.presheaf.germ V w.centre hc).hom)
+      (closedPoint (CommRingCat.of w.ValuationField))) := by
+  rw [kernelPoint, toSpecField_eq w hV hc]
+  rfl
+
+theorem toField_eq_zero_iff (a : X.presheaf.stalk w.centre) :
+    w.toField a = 0 ↔ w.seminorm a = 0 := by
+  rw [seminorm_eq_valuation, NNReal.coe_eq_zero, Valuation.zero_iff]
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The kernel point lies in every affine open set that contains the centre. -/
+theorem kernelPoint_mem {V : X.Opens} (hV : IsAffineOpen V) (hc : w.centre ∈ V) :
+    w.kernelPoint ∈ V := by
+  rw [w.kernelPoint_eq hV hc]
+  exact hV.range_fromSpec.subset (Set.mem_range_self _)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The kernel point lies in the basic open set of a section `f` over an affine open set that
+contains the centre exactly when `|f|_w ≠ 0`. -/
+theorem kernelPoint_mem_basicOpen_iff {V : X.Opens} (hV : IsAffineOpen V) (hc : w.centre ∈ V)
+    (f : Γ(X, V)) :
+    w.kernelPoint ∈ X.basicOpen f ↔ w.seminorm (X.presheaf.germ V w.centre hc f) ≠ 0 := by
+  rw [w.kernelPoint_eq hV hc, ← Scheme.Hom.mem_preimage, hV.fromSpec_preimage_basicOpen,
+    PrimeSpectrum.mem_basicOpen, PrimeSpectrum.comap_asIdeal, Ideal.mem_comap]
+  change w.toField (X.presheaf.germ V w.centre hc f) ∉ maximalIdeal w.ValuationField ↔ _
+  rw [IsLocalRing.maximalIdeal_eq_bot, Ideal.mem_bot, toField_eq_zero_iff]
+
+/-- Proposition 7.1.6(4), second half: `|J|_w = 0` exactly when the kernel point `ξ_w` is in the
+support of `J`. -/
+theorem idealNorm_eq_zero_iff_kernelPoint_mem (J : X.IdealSheafData) :
+    w.idealNorm J = 0 ↔ w.kernelPoint ∈ J.support := by
+  obtain ⟨V, hc⟩ := exists_affineOpens_mem w.centre
+  rw [idealNorm_eq_zero_iff, stalkIdeal_eq_map_germ J V hc,
+    Scheme.IdealSheafData.mem_support_iff_of_mem (w.kernelPoint_mem V.2 hc),
+    Scheme.mem_zeroLocus_iff]
+  simp_rw [w.kernelPoint_mem_basicOpen_iff V.2 hc, not_not]
+  constructor
+  · exact fun h f hf => h _ (Ideal.mem_map_of_mem _ hf)
+  · intro h g hg
+    refine Submodule.span_induction (fun _ ⟨f, hf, e⟩ => e ▸ h f hf) ?_ (fun a b _ _ ha hb => ?_)
+      (fun a b _ hb => ?_) hg
+    · exact map_zero w.seminorm
+    · exact le_antisymm ((seminorm_add_le_max w.seminorm w.le_one a b).trans
+        (by rw [ha, hb, max_self])) (apply_nonneg _ _)
+    · rw [smul_eq_mul, map_mul, hb, mul_zero]
+
+/-- If `|J|_w ≠ 0`, then the morphism `Spec κ(ξ_w) ⟶ X` lands in the complement of the support
+of `J`. -/
+theorem range_toSpecField_subset {J : X.IdealSheafData} (hJ : w.idealNorm J ≠ 0) :
+    Set.range w.toSpecField ⊆ (J.support : Set X)ᶜ := by
+  rintro _ ⟨q, rfl⟩
+  have hq : q = closedPoint (CommRingCat.of w.ValuationField) := Subsingleton.elim _ _
+  subst hq
+  exact fun h => hJ ((w.idealNorm_eq_zero_iff_kernelPoint_mem J).mpr h)
 
 end BethPoint
 
