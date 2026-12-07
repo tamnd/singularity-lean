@@ -22,6 +22,7 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 ## Main results
 
 * `resolution_of_statements`: Theorem 22.1.1.
+* `resolution_of_perfect_of_statements`: Theorem 22.1.3, over perfect fields from Statements O, X and T in place of Statement M.
 * `logResolution_of_statements`, `monomialPrincipalization_of_statements`: Corollaries 22.2.1 and 22.2.2.
 * `resolution_of_perfect`: Corollary 22.2.3.
 * `statementM_one_and_statementF_one`: Proposition 22.3.1, Statements `M_1(k)` and `F_1(k)` for every field `k`.

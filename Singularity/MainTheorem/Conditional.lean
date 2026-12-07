@@ -5,31 +5,36 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Frames.Reduction
 import Singularity.Frames.ReductionMain
 import Singularity.MainTheorem.Inputs
+import Singularity.Monomialization.Statements
 import Singularity.Reduction.Principalization
 import Singularity.Scheme.RegularLocus
 
 /-!
 # The main theorem, conditional form
 
-This file proves Theorem 22.1.1 of Volume 10: over an F-finite field `k`, Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)` and a positive answer to Question 8.4.3 for `k` and `n` give `OB_n(k)`, resolution of every variety of dimension at most `n` by one blowup along an ideal with the singular locus as support, and the monomial form of `OB_n(k)`.
+This file proves Theorem 22.1.1 of Volume 10: over an F-finite field `k`, Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)` and a positive answer to Question 8.4.3 for `k` and `n` give `OB_n(k)`, resolution of every variety of dimension at most `n` by one blowup along an ideal with the singular locus as support, and the monomial form of `OB_n(k)`. It also proves Theorem 22.1.3, the same conclusions over a perfect field with Statements O, X and T of Part IV in place of Statement M.
 
 The proof follows the book. The positive answer to Question 8.4.3 gives property (R) at every valuative point (`propertyRAtInDim_of_linkInputsOver`), Statement `P_n(k)` and Theorem 11.2.4 give global property (R) (`hasGlobalR_of_hasPropertyRAt_over`), Theorem 12.3.1 gives one blowup with the monomial clause (`OneBlowup.oneBlowupMonomialInDim_of_inputsOver`), and Corollaries 8.1.6 and 8.1.7 give the three conclusions.
 
 ## Main definitions
 
 * `ResolutionConclusionsOver n k`: conclusions (1), (2) and (3) of Theorem 22.1.1 for `k` and `n`.
+* `MonomializationOfStatementsOXT p n k`: Step 2 of the proof of Theorem 22.1.3, Statements O, X and `T_n` give `M_n(k)` over a perfect field `k`.
 
 ## Main results
 
 * `ResolutionConclusionsOver.of_oneBlowupMonomialInDim`: the three conclusions from Theorem 12.3.1 over `k`.
 * `oneBlowupMonomialInDim_of_mainInputsOver`: the hypotheses of Theorem 22.1.1 give the conclusion of Theorem 12.3.1 over `k`.
 * `resolution_of_statements`: Theorem 22.1.1.
+* `resolution_of_perfect_of_statements`: Theorem 22.1.3.
 
 ## The choices
 
 The book assumes that `k` is F-finite of characteristic `p`. The deduction does not use this, so `resolution_of_statements` holds for every field `k`.
 
 One hypothesis of `resolution_of_statements` is not a hypothesis of the book: `OneBlowup.OneBlowupInputsOver p n k`, Steps 1 to 5 of the proof of Theorem 12.3.1 over `k`, which the book proves and the main line does not prove yet. The singular locus of a variety is closed by `regularLocus_isOpen_of_field` (EGA IV 7.8.3).
+
+Theorem 22.1.3 has one hypothesis that is not a hypothesis of the book: `MonomializationOfStatementsOXT p n k`, the proof of Theorem 17.5.1 for one `n` (Corollary 17.4.2 and Theorem 13.1.11), which the book proves and the main line does not prove yet.
 
 A pair `(X, B)` over `k` is a variety `X` over `k` with an ideal sheaf `B` whose support contains the singular locus and has empty interior (Definition 8.1.1).
 -/
@@ -100,5 +105,25 @@ theorem resolution_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field 
     (h : MainInputsOver p n k) (hin : OneBlowup.OneBlowupInputsOver p n k) :
     ResolutionConclusionsOver n k :=
   .of_oneBlowupMonomialInDim (oneBlowupMonomialInDim_of_mainInputsOver h hin)
+
+/-- Step 2 of the proof of Theorem 22.1.3, the proof of Theorem 17.5.1 for one `n`. Let `k` be a perfect field of characteristic `p` and `n ≥ 0`. If Statements O and X hold in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds, then `M_n(k)` holds. For `n ≥ 1` the book gets local monomialization from Corollary 17.4.2 and then the conclusion of Statement M from Theorem 13.1.11; for `n = 0` there is no valuation ring of rank one to consider. The book proves this, and the main line does not prove it yet. -/
+def MonomializationOfStatementsOXT (p n : ℕ) (k : Type u) [Field k] [PerfectField k] [CharP k p] :
+    Prop :=
+  (∀ d, 1 ≤ d → d ≤ n - 1 → Monomialization.StatementO k p d ∧ Monomialization.StatementX k p d) →
+    Monomialization.StatementT k n → RankOneMonomializationOver k n
+
+/-- Theorem 22.1.3, perfect ground fields with the Statements of Part IV. Let `k` be a perfect field of characteristic `p` and `n ≥ 0`. Assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` (`hOX`, `hT`), assume Statements `F_n(k)`, `C_n(k)` and `P_n(k)` (`hF`, `hC`, `hP`), and assume that Question 8.4.3 has a positive answer for `k` and `n` (its parts `hQa`, `hQb` and `hQc`). Then conclusions (1), (2) and (3) of Theorem 22.1.1 hold over `k`.
+
+Two further hypotheses are results that the book proves and the main line does not prove yet: Step 2 of the proof, Statements O, X and `T_n` give `M_n(k)` (`hM`), and Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` (`hin`). Step 1 of the book, that a perfect field is F-finite, is not needed, since `resolution_of_statements` holds for every field. -/
+theorem resolution_of_perfect_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
+    [PerfectField k] [CharP k p]
+    (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 →
+      Monomialization.StatementO k p d ∧ Monomialization.StatementX k p d)
+    (hT : Monomialization.StatementT k n) (hF : ApproximateAdditiveFlowOver p k n)
+    (hC : StableChartOver k n) (hP : FramePatchingOver p n k)
+    (hQa : ChartNearFibreOfLinkInputsOver p n k) (hQb : ChartsOverBoxesOfLinkInputsOver p n k)
+    (hQc : NewFlowOfLinkInputsOver p n k) (hM : MonomializationOfStatementsOXT p n k)
+    (hin : OneBlowup.OneBlowupInputsOver p n k) : ResolutionConclusionsOver n k :=
+  resolution_of_statements k ⟨⟨hM hOX hT, hF, hC⟩, hQa, hQb, hQc, hP⟩ hin
 
 end Singularity
