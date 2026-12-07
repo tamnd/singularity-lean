@@ -15,6 +15,7 @@ This file states the main theorem of Chapter 12 (Theorem 12.3.1): if every trivi
 
 * `IsMonomialIn D 𝔤`: in a local ring, `D` is the ideal of a divisor with simple normal crossings and `𝔤` is a monomial in its components.
 * `GlobalRTrivialInDim p n k`: every trivial link frame over `k` of dimension at most `n` has global property (R).
+* `OneBlowupMonomialInDim n k`: the conclusion of Theorem 12.3.1 for varieties over `k` of dimension at most `n`.
 * `StrongResolutionOfGlobalRFFiniteInDim p n`: Theorem 12.3.1 over F-finite fields of characteristic `p`, for varieties of dimension at most `n`.
 
 ## The choices
@@ -39,17 +40,21 @@ def IsMonomialIn {R : Type*} [CommRing R] [IsLocalRing R] (D 𝔤 : Ideal R) : P
 def GlobalRTrivialInDim (p n : ℕ) (k : Type u) [Field k] : Prop :=
   ∀ A : LinkFrame.{u} k, A.IsTrivial → A.n ≤ n → A.HasGlobalR p
 
-/-- Theorem 12.3.1 over F-finite fields. Let `k` be an F-finite field of characteristic `p` such that every trivial link frame over `k` of dimension at most `n` has global property (R). Let `X` be a variety over `k` of dimension at most `n`, `B` an ideal sheaf whose support has empty interior and contains the singular locus, and `𝒥` an ideal sheaf supported on `B`. Then there is an ideal sheaf `𝔞` with the support of `B` whose blowup `π : W ⟶ X` is proper with `W` regular, such that the preimage of the support of `B` is the support of a divisor `E` with simple normal crossings and `𝒥 𝒪_W` is a monomial in the components of `E` at every point. -/
+/-- The conclusion of Theorem 12.3.1 over `k` in dimension at most `n`. Let `X` be a variety over `k` of dimension at most `n`, `B` an ideal sheaf whose support has empty interior and contains the singular locus, and `𝒥` an ideal sheaf supported on `B`. Then there is an ideal sheaf `𝔞` with the support of `B` whose blowup `π : W ⟶ X` is proper with `W` regular, such that the preimage of the support of `B` is the support of a divisor `E` with simple normal crossings and `𝒥 𝒪_W` is a monomial in the components of `E` at every point. -/
+def OneBlowupMonomialInDim (n : ℕ) (k : Type u) [Field k] : Prop :=
+  ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f], topologicalKrullDim X ≤ n →
+    ∀ B : X.IdealSheafData, (regularLocus X)ᶜ ⊆ (B.support : Set X) →
+      interior (B.support : Set X) = ∅ →
+      ∀ 𝒥 : X.IdealSheafData, (𝒥.support : Set X) ⊆ B.support →
+        ∃ (W : Scheme.{u}) (π : W ⟶ X) (𝔞 : X.IdealSheafData),
+          (𝔞.support : Set X) = B.support ∧ IsBlowup π 𝔞 ∧ IsRegularScheme W ∧ IsProper π ∧
+            ∃ E : W.IdealSheafData, (E.support : Set W) = π.base ⁻¹' (B.support : Set X) ∧
+              IsSncDivisor E ∧
+                ∀ y : W, IsMonomialIn (stalkIdeal E y) (pullbackIdealAt π 𝒥 y)
+
+/-- Theorem 12.3.1 over F-finite fields. Let `k` be an F-finite field of characteristic `p` such that every trivial link frame over `k` of dimension at most `n` has global property (R). Then the conclusion `OneBlowupMonomialInDim n k` holds: for a variety `X` over `k` of dimension at most `n`, a boundary `B` that contains the singular locus and an ideal sheaf `𝒥` supported on `B`, one blowup along an ideal sheaf with the support of `B` makes `X` regular, the preimage of `B` a divisor with simple normal crossings, and `𝒥` monomial along it. -/
 def StrongResolutionOfGlobalRFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
   ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p → GlobalRTrivialInDim p n k →
-    ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f], topologicalKrullDim X ≤ n →
-      ∀ B : X.IdealSheafData, (regularLocus X)ᶜ ⊆ (B.support : Set X) →
-        interior (B.support : Set X) = ∅ →
-        ∀ 𝒥 : X.IdealSheafData, (𝒥.support : Set X) ⊆ B.support →
-          ∃ (W : Scheme.{u}) (π : W ⟶ X) (𝔞 : X.IdealSheafData),
-            (𝔞.support : Set X) = B.support ∧ IsBlowup π 𝔞 ∧ IsRegularScheme W ∧ IsProper π ∧
-              ∃ E : W.IdealSheafData, (E.support : Set W) = π.base ⁻¹' (B.support : Set X) ∧
-                IsSncDivisor E ∧
-                  ∀ y : W, IsMonomialIn (stalkIdeal E y) (pullbackIdealAt π 𝒥 y)
+    OneBlowupMonomialInDim n k
 
 end Singularity

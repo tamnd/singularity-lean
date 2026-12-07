@@ -26,10 +26,12 @@ import Singularity.Statements.Codim
 import Singularity.Statements.PropertyR
 import Singularity.Statements.OneBlowup
 import Singularity.Statements.LinkPatching
+import Singularity.Statements.Reduction
 import Singularity.Frames.GlobalR
 import Singularity.Frames.Lex
 import Singularity.Frames.OneBlowup
 import Singularity.Frames.LinkPatching
+import Singularity.Frames.Reduction
 import Singularity.Algebra.Regular
 import Singularity.Algebra.RegularSystem
 import Singularity.Algebra.RegularComponent

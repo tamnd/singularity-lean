@@ -33,9 +33,10 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Singularity/Statements/GlobalR.lean` | global property (R) of a link frame (`LinkFrame.HasGlobalR`, Definition 11.1.9 of Volume 10) |
 | `Singularity/Statements/CubeFrame.lean` | cube frames of a link frame (`LinkFrame.CubeFrame`, Definition 11.1.7 of Volume 10), their coordinates and link sets, and the stable chart relation `LinkFrame.StableChartRel` (Definition 11.1.8) |
 | `Singularity/Statements/Codim.lean` | the orbit field and the codimension of a link frame (`LinkFrame.orbitTrdeg`, `LinkFrame.codim`, `LinkFrame.m`, Definition 11.1.10 of Volume 10) and the invariant `LinkFrame.mu` (Definition 11.2.2) |
-| `Singularity/Statements/PropertyR.lean` | property (R) at a point of the link of a frame (`LinkFrame.HasPropertyRAt`, Definition 8.4.1 of Volume 10) and Proposition 8.4.3 (`PropertyRAtOfLinkInputsFFiniteInDim`) |
+| `Singularity/Statements/PropertyR.lean` | property (R) at a point of the link of a frame (`LinkFrame.HasPropertyRAt`, Definition 8.4.1 of Volume 10) and Question 8.4.3 (`PropertyRAtOfLinkInputsFFiniteInDim`) |
 | `Singularity/Statements/OneBlowup.lean` | Theorem 12.3.1 of Volume 10: global property (R) for trivial frames gives one blowup that resolves `X` and makes an ideal monomial (`StrongResolutionOfGlobalRFFiniteInDim`) |
 | `Singularity/Statements/LinkPatching.lean` | the patching at the link (`LinkPatchingInDim`) and the statement that the inputs at the link give global property (R) for trivial link frames (`LinkInputsGiveGlobalRFFiniteInDim`, Volume 10) |
+| `Singularity/Statements/Reduction.lean` | Statement P on frame patching (`FramePatchingInDim`), Theorem 11.2.4 of Volume 10 (`GlobalROfPropertyRAtFFiniteInDim`) and Theorem 8.5.1 (`ReductionFFiniteInDim`) |
 | `Archive/Singularity/Fidelity/Positive.lean` | check F2: the identity of a regular scheme is a resolution |
 | `Archive/Singularity/Fidelity/Negative.lean` | check F3: the codiagonal $X \sqcup X \to X$ is not a resolution |
 | `Archive/Singularity/Fidelity/Core.lean` | the core problem P1 is a special case of the main statement |
@@ -47,6 +48,7 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Singularity/Frames/Lex.lean` | Lemma 11.2.1 of Volume 10: induction on an invariant in $\mathbb{N}^3$ with the lexicographic order (`lex_induction`) |
 | `Singularity/Frames/OneBlowup.lean` | Theorem 12.3.1 of Volume 10 gives a strong resolution when the singular locus is the support of an ideal sheaf |
 | `Singularity/Frames/LinkPatching.lean` | the field `linkPatching` of `PatchedKernelsInDim` from global property (R) for trivial frames and Theorem 12.3.1 of Volume 10, given that regular loci over fields are open (`linkPatchingInDim_of_globalR`) |
+| `Singularity/Frames/Reduction.lean` | Theorem 11.2.4 of Volume 10 from Statement P by lexicographic induction, Theorem 8.5.1 from Theorems 11.2.4 and 12.3.1, and the field `linkPatching` of `PatchedKernelsInDim` from Question 8.4.3, Statement P and Theorem 12.3.1 |
 | `Singularity/Algebra/Regular.lean` | regular local rings: the quotient by a parameter, a regular local ring is a domain, and in dimension 1 regular is the same as integrally closed |
 | `Singularity/Algebra/RegularSystem.lean` | Volume 1, Corollary 1.2.7 of the handbook. If $x_1, \dots, x_d$ generate the maximal ideal of a regular local ring of dimension $d$, then $R/(x_1, \dots, x_i)$ is regular of dimension $d - i$ for each $i \le d$ (`isRegularLocalRing_quotient_span_range`) |
 | `Singularity/Algebra/RegularComponent.lean` | Volume 1, Corollary 1.3.4 of the handbook, in affine form. If $A_\mathfrak{q}$ is a regular local ring, then exactly one minimal prime of $A$ is contained in $\mathfrak{q}$ (`existsUnique_minimalPrimes_le_of_isRegularLocalRing`) |

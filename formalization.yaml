@@ -515,6 +515,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Every trivial link frame over k of dimension at most n has global property (R).'
+    - name: Singularity.OneBlowupMonomialInDim
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The conclusion of Theorem 12.3.1 and of Theorem 8.5.1 over k in dimension at most n: one blowup along an ideal sheaf with the support of the boundary resolves a variety, makes the preimage of the boundary a divisor with simple normal crossings, and makes a given ideal sheaf monomial along it.'
     - name: Singularity.StrongResolutionOfGlobalRFFiniteInDim
       kind: statement
       status: open
@@ -530,7 +534,7 @@ status:
     - name: Singularity.LinkInputsGiveGlobalRFFiniteInDim
       kind: statement
       status: open
-      note: 'Milestone M2, issue #1432. Proposition 8.4.3 followed by Theorem 11.2.4: Statements M, F and C over F-finite fields give global property (R) for every trivial link frame of dimension at most n over every F-finite field. This is a definition of a proposition.'
+      note: 'Milestone M2, issue #1432. Question 8.4.3 followed by Theorem 11.2.4: Statements M, F and C over F-finite fields give global property (R) for every trivial link frame of dimension at most n over every F-finite field. This is a definition of a proposition.'
     - name: Singularity.RegularLocusOpenOverFields
       kind: statement
       status: proved
@@ -650,7 +654,39 @@ status:
     - name: Singularity.PropertyRAtOfLinkInputsFFiniteInDim
       kind: statement
       status: open
-      note: 'Milestone M2, issue #1432. Proposition 8.4.3 over F-finite fields: Statements M, F and C over F-finite fields give property (R) at every valuative point of every link frame of effective dimension at most n. This is a definition of a proposition.'
+      note: 'Milestone M2, issue #1432. Question 8.4.3 over F-finite fields: Statements M, F and C over F-finite fields give property (R) at every valuative point of every link frame of effective dimension at most n. This is a definition of a proposition.'
+    - name: Singularity.FramePatchingInDim
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Statement P (frame patching): the frame patching inputs of Chapter 11, Questions 11.3.4, 11.3.5, 11.4.2, 11.4.6, 11.4.7 and 11.4.9 and the round and closure frames, which no source proves. It is stated as the induction step of Theorem 11.2.4: property (R) at valuative points of all frames of effective dimension at most n and global property (R) of the frames of smaller invariant mu give global property (R). This is a definition of a proposition.'
+    - name: Singularity.GlobalROfPropertyRAtFFiniteInDim
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Theorem 11.2.4 over F-finite fields: property (R) at every valuative point of every link frame of effective dimension at most n gives global property (R) for all of them. Proved from Statement P by hasGlobalR_of_hasPropertyRAt. This is a definition of a proposition.'
+    - name: Singularity.ReductionFFiniteInDim
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Theorem 8.5.1 over F-finite fields: property (R) at every valuative point of every link frame of effective dimension at most n gives one blowup that resolves every variety of dimension at most n, with a given ideal monomial along the exceptional divisor. Proved from Statement P and Theorem 12.3.1 by oneBlowup_of_propertyRAt. This is a definition of a proposition.'
+    - name: Singularity.hasGlobalR_of_hasPropertyRAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P gives Theorem 11.2.4, by lexicographic induction on mu over the frames of effective dimension at most n.'
+    - name: Singularity.reduction_of_globalR
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorems 11.2.4 and 12.3.1 give Theorem 8.5.1.'
+    - name: Singularity.oneBlowup_of_propertyRAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P and Theorem 12.3.1 give Theorem 8.5.1.'
+    - name: Singularity.linkInputsGiveGlobalR_of_propertyRAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Question 8.4.3 and Theorem 11.2.4 give LinkInputsGiveGlobalRFFiniteInDim.'
+    - name: Singularity.linkPatchingInDim_of_propertyRAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Question 8.4.3, Statement P and Theorem 12.3.1 give the field linkPatching of PatchedKernelsInDim, under the hypothesis RegularLocusOpenOverFields.'
     - name: Singularity.completeTransform
       kind: definition
       status: proved
