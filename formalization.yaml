@@ -671,6 +671,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(a): the number c of non-monomial coordinates of a monomial chart of L is the corank cork(L), Monomialization.corank of Definition 13.1.1.'
+    - name: Singularity.Charts.IsCoordinateTranslation.toHasseSchmidtMap
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.9(a): a coordinate translation of a chart of L, as a Hasse-Schmidt map of L (Definition 18.2.1).'
+    - name: Singularity.Charts.IsCoordinateTranslation.radius
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.1.7(c) and Lemma 20.1.9(a): the radius r(alpha) of a coordinate translation, the radius of its Hasse-Schmidt map (Definition 18.3.2) for the absolute value of the big field restricted to L, in [0, infinity].'
+    - name: Singularity.Charts.IsCoordinateTranslation.isNormNonincreasingAt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.9(a): a coordinate translation of a regular local chart is norm-nonincreasing at rho exactly when rho is at most its radius r(alpha).'
+    - name: Singularity.Charts.IsCoordinateTranslation.radius_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.9(a): the radius of a coordinate translation along xi_l of a regular local chart is at most |xi_l| / |n_l|.'
+    - name: Singularity.Charts.IsCoordinateTranslation.radius_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.9(a): the radius of a coordinate translation of a regular local chart is at most 1.'
+    - name: Singularity.Charts.IsCoordinateTranslation.radius_le_absVal_y
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.9(a): the radius of a coordinate translation along a non-monomial coordinate y_j of a regular local chart is at most |y_j|, so less than 1.'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open
