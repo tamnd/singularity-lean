@@ -50,6 +50,7 @@ import Singularity.Frames.GradedPair
 import Singularity.Frames.PBasis
 import Singularity.Frames.Conductor
 import Singularity.Frames.ConductorDescent
+import Singularity.Frames.ConductorSheaf
 import Singularity.Frames.Twist
 import Singularity.Frames.BlowupTwist
 import Singularity.Frames.Descent
