@@ -8,11 +8,11 @@ import Singularity.Charts.Stable
 import Singularity.Monomialization.Chart.Toric
 
 /-!
-# The chart of a toric refinement
+# Toric refinement
 
-Part of Proposition 13.2.2(b) of Volume 10 of the handbook: the chart and the ring of a toric refinement. Let `C = (R_C; x; y; W)` be a monomial chart of `L` and `b_1, …, b_r` a basis of `ℤ^r`. The chart `C' = (R_{C'}; x'; y; W)` has the monomial coordinates `x'_j = x^{b_j}` and the ring `R_{C'}`, the local ring of `R_C[x']` at its centre (`Singularity.Charts.Chart.refine`). If `|x'_j| < 1` for all `j`, and each `x_i = x'^{α_i}` has all exponents `α_{ij} ≥ 1`, then `C'` is a monomial chart of `L` (`isMonomialChart_toricChart`).
+Proposition 13.2.2(b) of Volume 10 of the handbook, toric refinement. Let `C = (R_C; x; y; W)` be a monomial chart of `L` and `b_1, …, b_r` a basis of `ℤ^r`. The chart `C' = (R_{C'}; x'; y; W)` has the monomial coordinates `x'_j = x^{b_j}` and the ring `R_{C'}`, the local ring of `R_C[x']` at its centre (`Singularity.Charts.Chart.refine`). If `|x'_j| < 1` for all `j`, and each `x_i = x'^{α_i}` has all exponents `α_{ij} ≥ 1`, then `C'` is a monomial chart of `L` (`isMonomialChart_toricChart`). For a finite set `Ψ` of monomials of `C`, Proposition 13.2.2(a) gives a basis for which `C'` dominates `C`, has monomial denominators over `R_C`, and makes every `ψ ∈ Ψ` and every quotient `ψ / φ` with `|ψ / φ| ≤ 1` an adapted monomial (`exists_toricRefinement`).
 
-The proof follows the book. Every element of `B[x']` is congruent to an element of `B` modulo `(x')`, where `B` is the affine model of `C` (`exists_sub_isInCoordIdeal_refine`). So an element of `R_{C'}` of absolute value less than `1` lies in `(x, y) + (x') ⊆ (x', y)`, which is (C1). Its residue is the residue of an element of `R_C`, so (C3) passes from `C` to `C'`. The values `|x'_j|` are independent because the `b_j` form a basis, which is (C2).
+The proof follows the book. Every element of `B[x']` is congruent to an element of `B` modulo `(x')`, where `B` is the affine model of `C` (`exists_sub_isInCoordIdeal_refine`). So an element of `R_{C'}` of absolute value less than `1` lies in `(x, y) + (x') ⊆ (x', y)`, which is (C1). Its residue is the residue of an element of `R_C`, so (C3) passes from `C` to `C'`. The values `|x'_j|` are independent because the `b_j` form a basis, which is (C2). Every element `t` of `B[x']` has `t (x_1 ⋯ x_r)^M ∈ R_C` for `M` large, which gives the monomial denominators over `R_C`.
 
 ## Main definitions
 
@@ -24,6 +24,9 @@ The proof follows the book. Every element of `B[x']` is congruent to an element 
 ## Main results
 
 * `isMonomialChart_toricChart`: the chart `C'` of Proposition 13.2.2(b) is a monomial chart.
+* `hasMonomialDenominators_toricChart`: Proposition 13.2.2(b), item 2, `C'` has monomial denominators over `R_C`.
+* `isAdapted_toricChart`: Proposition 13.2.2(b), item 3, for one monomial.
+* `exists_toricRefinement`: Proposition 13.2.2(b).
 * `residue_mul`, `residue_div`: the residue is multiplicative on elements of absolute value at most `1`.
 -/
 
@@ -444,6 +447,210 @@ theorem isMonomialChart_toricChart (hC : IsMonomialChart L C)
       exact h
     r_eq := hC.r_eq
     s_eq := hC.s_eq }
+
+/-- Products `∏_j z_j^{α_j}` with all `α_j ≥ 0` of elements of `R_B` lie in `R_B`. -/
+theorem prod_zpow_mem_localRing {A : Subalgebra k (HahnSeries ℝ κ)} {ι : Type*} [Fintype ι]
+    {z : ι → HahnSeries ℝ κ} (hz : ∀ j, z j ∈ localRing A) {α : ι → ℤ} (hα : ∀ j, 0 ≤ α j) :
+    ∏ j, z j ^ α j ∈ localRing A :=
+  prod_mem_localRing _ fun j _ => by
+    rw [← Int.toNat_of_nonneg (hα j), zpow_natCast]
+    exact pow_mem_localRing (hz j) _
+
+/-- `|x^a| < 1` exactly when `ω(a) = ord(x^a) > 0`. -/
+theorem absVal_zMonomial_lt_one_iff (hz : ∀ i, C.z i ≠ 0) (a : Fin C.r → ℤ) :
+    absVal (zMonomial C a) < 1 ↔ 0 < zOrder C a := by
+  rw [absVal_of_ne_zero (zMonomial_ne_zero hz a), Real.toNNReal_lt_one, Real.exp_lt_one_iff,
+    order_zMonomial hz, neg_lt_zero]
+
+/-- `|x^a| = 1` exactly when `ω(a) = ord(x^a) = 0`. -/
+theorem absVal_zMonomial_eq_one_iff (hz : ∀ i, C.z i ≠ 0) (a : Fin C.r → ℤ) :
+    absVal (zMonomial C a) = 1 ↔ zOrder C a = 0 := by
+  rw [absVal_of_ne_zero (zMonomial_ne_zero hz a), Real.toNNReal_eq_one, Real.exp_eq_one_iff,
+    order_zMonomial hz, neg_eq_zero]
+
+/-- Every element `t` of `B[z']` has `t (x_1 ⋯ x_r)^N ∈ R_C` for all large `N`, when every `z'_j` has this property (proof of Proposition 13.2.2(b), monomial denominators). -/
+theorem exists_mul_pow_mem_of_refine {z' : Fin C.r → HahnSeries ℝ κ} {w' : Fin C.s → HahnSeries ℝ κ}
+    (hzmem : ∀ i, C.z i ∈ C.ring)
+    (hz' : ∀ j, ∃ M : ℕ, ∀ N, M ≤ N → z' j * (∏ i, C.z i) ^ N ∈ C.ring) {t : HahnSeries ℝ κ}
+    (ht : t ∈ (C.refine z' w').model) :
+    ∃ M : ℕ, ∀ N, M ≤ N → t * (∏ i, C.z i) ^ N ∈ C.ring := by
+  have hP : ∀ N, (∏ i, C.z i) ^ N ∈ C.ring := fun N =>
+    pow_mem_localRing (prod_mem_localRing _ fun i _ => hzmem i) N
+  induction ht using Algebra.adjoin_induction with
+  | mem x hx =>
+    rcases hx with hx | ⟨j, rfl⟩
+    · exact ⟨0, fun N _ => mul_mem_localRing (mem_localRing_of_mem hx) (hP N)⟩
+    · exact hz' j
+  | algebraMap c =>
+    exact ⟨0, fun N _ => mul_mem_localRing (mem_localRing_of_mem (C.model.algebraMap_mem c)) (hP N)⟩
+  | add x y _ _ hx hy =>
+    obtain ⟨M, hM⟩ := hx
+    obtain ⟨M', hM'⟩ := hy
+    refine ⟨max M M', fun N hN => ?_⟩
+    rw [add_mul]
+    exact add_mem_localRing (hM N (le_of_max_le_left hN)) (hM' N (le_of_max_le_right hN))
+  | mul x y _ _ hx hy =>
+    obtain ⟨M, hM⟩ := hx
+    obtain ⟨M', hM'⟩ := hy
+    refine ⟨M + M', fun N hN => ?_⟩
+    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hN
+    rw [show x * y * (∏ i, C.z i) ^ (M + M' + d) =
+      (x * (∏ i, C.z i) ^ (M + d)) * (y * (∏ i, C.z i) ^ M') by ring]
+    exact mul_mem_localRing (hM _ (by omega)) (hM' _ le_rfl)
+
+/-- Every Laurent monomial `x^a` has `x^a (x_1 ⋯ x_r)^N ∈ R_C` for all large `N`. -/
+theorem exists_zMonomial_mul_pow_mem (hz : ∀ i, C.z i ≠ 0) (hzmem : ∀ i, C.z i ∈ C.ring)
+    (a : Fin C.r → ℤ) : ∃ M : ℕ, ∀ N, M ≤ N → zMonomial C a * (∏ i, C.z i) ^ N ∈ C.ring := by
+  refine ⟨∑ i, (a i).natAbs, fun N hN => ?_⟩
+  have h : zMonomial C a * (∏ i, C.z i) ^ N = ∏ i, C.z i ^ (a i + N) := by
+    rw [zMonomial, ← Finset.prod_pow, ← Finset.prod_mul_distrib]
+    refine Finset.prod_congr rfl fun i _ => ?_
+    rw [zpow_add₀ (hz i), zpow_natCast]
+  rw [h]
+  refine prod_zpow_mem_localRing hzmem fun i => ?_
+  have hi : (a i).natAbs ≤ ∑ i, (a i).natAbs :=
+    Finset.single_le_sum (f := fun i => (a i).natAbs) (fun _ _ => Nat.zero_le _)
+      (Finset.mem_univ i)
+  omega
+
+/-- Proposition 13.2.2(b), item 2: the chart `C'` has monomial denominators over `R_C`. An element of `R_{C'}` is `t / u` with `t, u ∈ B[x']` and `|u| = 1`; for `M` large, `b = u (x_1 ⋯ x_r)^M` and `(t / u) b = t (x_1 ⋯ x_r)^M` lie in `R_C`, and `b` is a monomial of `C'`. -/
+theorem hasMonomialDenominators_toricChart (hC : IsMonomialChart L C)
+    (b : Module.Basis (Fin C.r) ℤ (Fin C.r → ℤ)) (hb : ∀ j, absVal (zMonomial C (b j)) < 1)
+    (hα : ∀ i j, 1 ≤ b.repr (Pi.single i 1) j) :
+    HasMonomialDenominators (toricChart C b) C.ring := by
+  have hz := hC.z_ne_zero
+  have hC' := isMonomialChart_toricChart hC b hb hα
+  have hz' := hC'.z_ne_zero
+  have hmon : ∀ i, IsMonomial (toricChart C b) (C.z i) := fun i =>
+    ⟨1, isUnitIn_one, b.repr (Pi.single i 1), by
+      rw [one_mul, ← zMonomial_single i]
+      exact zMonomial_basis hz b _⟩
+  have key : ∀ t ∈ (toricChart C b).model, ∃ M : ℕ, ∀ N, M ≤ N →
+      t * (∏ i, C.z i) ^ N ∈ C.ring := fun t ht =>
+    exists_mul_pow_mem_of_refine hC.z_mem
+      (fun j => exists_zMonomial_mul_pow_mem hz hC.z_mem (b j)) ht
+  refine ⟨ring_subset_refine, fun f hf => ?_⟩
+  obtain ⟨t, ht, u, hu, hu1, rfl⟩ := hf
+  obtain ⟨M, hM⟩ := key t ht
+  obtain ⟨M', hM'⟩ := key u hu
+  have hu0 : u ≠ 0 := by
+    rintro rfl
+    rw [map_zero] at hu1
+    exact zero_ne_one hu1
+  refine ⟨u * (∏ i, C.z i) ^ max M M', hM' _ (le_max_right _ _), ?_, ?_⟩
+  · exact isMonomial_mul hz' (isMonomial_of_isUnitIn ((isUnitIn_localRing_iff hC'.model.2.2.2).2
+      ⟨mem_localRing_of_mem hu, hu1⟩))
+      (isMonomial_pow hz' (isMonomial_prod hz' _ fun i _ => hmon i) _)
+  · rw [show t / u * (u * (∏ i, C.z i) ^ max M M') = t * (∏ i, C.z i) ^ max M M' by
+      field_simp]
+    exact hM _ (le_max_left _ _)
+
+/-- Proposition 13.2.2(b), adaptedness: a monomial `m = e x^a` of `C`, with `e` a unit of `R_C`, is an adapted monomial of `C'` when the coordinates of `a` in the basis `b` are at least `1` as soon as `|m| < 1`. If `|m| = 1` then `a = 0` by (C2), and `m = e` is a unit; if `|m| < 1` then `m = e x'^α` with `α` positive. -/
+theorem isAdapted_toricChart (hC : IsMonomialChart L C)
+    (b : Module.Basis (Fin C.r) ℤ (Fin C.r → ℤ)) (hb : ∀ j, absVal (zMonomial C (b j)) < 1)
+    (hα : ∀ i j, 1 ≤ b.repr (Pi.single i 1) j) {e : HahnSeries ℝ κ} (he : IsUnitIn C.ring e)
+    {a : Fin C.r → ℤ} (ha : 0 < zOrder C a → ∀ j, 1 ≤ b.repr a j) :
+    IsAdapted (toricChart C b) (e * zMonomial C a) := by
+  have hz := hC.z_ne_zero
+  have hC' := isMonomialChart_toricChart hC b hb hα
+  have hA := hC.model.2.2.2
+  have he' : IsUnitIn (toricChart C b).ring e :=
+    isUnitIn_of_ring_subset hA hC'.model.2.2.2 ring_subset_refine he
+  have hz'mem : ∀ j, zMonomial C (b j) ∈ (toricChart C b).ring := hC'.z_mem
+  have hz' : ∀ j, zMonomial C (b j) ≠ 0 := hC'.z_ne_zero
+  have hx : zMonomial C a = ∏ j, zMonomial C (b j) ^ b.repr a j := zMonomial_basis hz b a
+  have habs : absVal (e * zMonomial C a) = absVal (zMonomial C a) := by
+    rw [map_mul, ((isUnitIn_localRing_iff hA).1 he).2, one_mul]
+  refine ⟨⟨e, he', b.repr a, by rw [hx]; rfl⟩, fun h1 => ?_, fun h1 => ?_⟩
+  · rw [habs] at h1
+    rcases lt_or_eq_of_le h1 with h1 | h1
+    · rw [hx]
+      exact mul_mem_localRing he'.1 (prod_zpow_mem_localRing hz'mem fun j => by
+        linarith [ha ((absVal_zMonomial_lt_one_iff hz a).1 h1) j])
+    · have h0 : a = 0 := zOrder_injective hC.order_linearIndependent
+        (((absVal_zMonomial_eq_one_iff hz a).1 h1).trans (map_zero _).symm)
+      rw [h0, zMonomial_zero, mul_one]
+      exact he'.1
+  · rw [habs] at h1
+    have hpos := ha ((absVal_zMonomial_lt_one_iff hz a).1 h1)
+    show e * zMonomial C a / ∏ j, zMonomial C (b j) ∈ (toricChart C b).ring
+    have h : (∏ j, zMonomial C (b j) ^ b.repr a j) / ∏ j, zMonomial C (b j) =
+        ∏ j, zMonomial C (b j) ^ (b.repr a j - 1) := by
+      rw [← Finset.prod_div_distrib]
+      refine Finset.prod_congr rfl fun j _ => ?_
+      rw [zpow_sub_one₀ (hz' j), div_eq_mul_inv]
+    rw [hx, mul_div_assoc, h]
+    exact mul_mem_localRing he'.1 (prod_zpow_mem_localRing hz'mem fun j => by
+      linarith [hpos j])
+
+/-- Proposition 13.2.2(b), toric refinement: let `C = (R_C; x; y; W)` be a monomial chart of `L` and `Ψ` a finite set of monomials of `C`. There are a basis `b_1, …, b_r` of `ℤ^r` and the monomial chart `C' = (R_{C'}; x'; y; W)` of `L` with `x'_j = x^{b_j}`, the same corank and residue coordinates, and `R_{C'}` the local ring of `R_C[x']` at its centre (`toricChart C b`), such that:
+
+1. `R_C ⊆ R_{C'}` and `x_i = x'^{α_i}` with all entries of `α_i` at least `1`, so `C'` dominates `C`;
+2. `C'` has monomial denominators over `R_C`, hence over every subring over which `C` has monomial denominators;
+3. every `ψ ∈ Ψ` and every quotient `ψ / φ` with `ψ, φ ∈ Ψ` and `|ψ / φ| ≤ 1` is an adapted monomial of `C'`.
+
+The basis comes from Proposition 13.2.2(a) (`exists_basis_one_le_repr`) for `ω(a) = ord(x^a)` and the set `S⁺` of the unit vectors, the exponents of the `ψ` and the differences of these exponents with `ω > 0`. -/
+theorem exists_toricRefinement (hC : IsMonomialChart L C) (Ψ : Finset (HahnSeries ℝ κ))
+    (hΨ : ∀ ψ ∈ Ψ, IsMonomial C ψ) :
+    ∃ b : Module.Basis (Fin C.r) ℤ (Fin C.r → ℤ), IsMonomialChart L (toricChart C b) ∧
+      C.ring ⊆ (toricChart C b).ring ∧
+      (∀ i, C.z i = ∏ j, zMonomial C (b j) ^ b.repr (Pi.single i 1) j) ∧
+      (∀ i j, 1 ≤ b.repr (Pi.single i 1) j) ∧ (toricChart C b).Dominates C ∧
+      (∀ A : Subring (HahnSeries ℝ κ), HasMonomialDenominators C A →
+        HasMonomialDenominators (toricChart C b) A) ∧
+      (∀ ψ ∈ Ψ, IsAdapted (toricChart C b) ψ) ∧
+      ∀ ψ ∈ Ψ, ∀ φ ∈ Ψ, absVal (ψ / φ) ≤ 1 → IsAdapted (toricChart C b) (ψ / φ) := by
+  classical
+  have hz := hC.z_ne_zero
+  have hA := hC.model.2.2.2
+  have hΨ' : ∀ ψ : Ψ, ∃ e, IsUnitIn C.ring e ∧ ∃ m : Fin C.r → ℤ,
+      (ψ : HahnSeries ℝ κ) = e * zMonomial C m := fun ψ => hΨ ψ ψ.2
+  choose e he a ha using hΨ'
+  let S : Finset (Fin C.r → ℤ) := Finset.univ.image (fun i => Pi.single i 1) ∪
+    Finset.univ.image a ∪ Finset.univ.image (fun p : Ψ × Ψ => a p.1 - a p.2)
+  obtain ⟨b₀, hb₀, hb₀S⟩ := exists_basis_one_le_repr (zOrder C)
+    (zOrder_injective hC.order_linearIndependent) (S.filter fun x => 0 < zOrder C x)
+    (fun x hx => (Finset.mem_filter.1 hx).2)
+  let b := b₀.reindex (finCongr (Module.finrank_fin_fun ℤ))
+  have hbS : ∀ x ∈ S, 0 < zOrder C x → ∀ j, 1 ≤ b.repr x j := fun x hx hx0 j => by
+    rw [Module.Basis.repr_reindex_apply]
+    exact hb₀S x (Finset.mem_filter.2 ⟨hx, hx0⟩) _
+  have hb : ∀ j, absVal (zMonomial C (b j)) < 1 := fun j => by
+    rw [absVal_zMonomial_lt_one_iff hz, Module.Basis.reindex_apply]
+    exact hb₀ _
+  have hα : ∀ i j, 1 ≤ b.repr (Pi.single i 1) j := fun i =>
+    hbS _ (Finset.mem_union_left _ (Finset.mem_union_left _
+      (Finset.mem_image_of_mem _ (Finset.mem_univ i))))
+      ((absVal_zMonomial_lt_one_iff hz _).1 (by
+        rw [zMonomial_single]
+        exact hC.absVal_z_lt_one i))
+  have hC' := isMonomialChart_toricChart hC b hb hα
+  have hR : C.ring ⊆ (toricChart C b).ring := ring_subset_refine
+  have hx : ∀ i, C.z i = ∏ j, zMonomial C (b j) ^ b.repr (Pi.single i 1) j := fun i => by
+    rw [← zMonomial_basis hz b, zMonomial_single]
+  have hD := hasMonomialDenominators_toricChart hC b hb hα
+  have hmon : ∀ i, IsMonomial (toricChart C b) (C.z i) := fun i =>
+    ⟨1, isUnitIn_one, b.repr (Pi.single i 1), by rw [one_mul]; exact hx i⟩
+  have hadapt : ∀ u, IsUnitIn C.ring u → ∀ x ∈ S, IsAdapted (toricChart C b) (u * zMonomial C x) :=
+    fun u hu x hxS => isAdapted_toricChart hC b hb hα hu (hbS x hxS)
+  refine ⟨b, hC', hR, hx, hα, ⟨hD, hmon⟩, fun A hAm => ?_, fun ψ hψ => ?_,
+    fun ψ hψ φ hφ _ => ?_⟩
+  · exact hasMonomialDenominators_of_dominates hA hC'.model.2.2.2 hC'.z_ne_zero hR
+      (u := fun _ => 1) (fun _ => isUnitIn_one) (α := fun i j => b.repr (Pi.single i 1) j)
+      (fun i => by rw [one_mul]; exact hx i) hAm hD
+  · rw [show ψ = _ from ha ⟨ψ, hψ⟩]
+    exact hadapt _ (he _) _ (Finset.mem_union_left _ (Finset.mem_union_right _
+      (Finset.mem_image_of_mem _ (Finset.mem_univ _))))
+  · have hsub : zMonomial C (a ⟨ψ, hψ⟩ - a ⟨φ, hφ⟩) =
+        zMonomial C (a ⟨ψ, hψ⟩) / zMonomial C (a ⟨φ, hφ⟩) := by
+      rw [eq_div_iff (zMonomial_ne_zero hz _), ← zMonomial_add hz, sub_add_cancel]
+    rw [show ψ = _ from ha ⟨ψ, hψ⟩, show φ = _ from ha ⟨φ, hφ⟩,
+      show e ⟨ψ, hψ⟩ * zMonomial C (a ⟨ψ, hψ⟩) / (e ⟨φ, hφ⟩ * zMonomial C (a ⟨φ, hφ⟩)) =
+        (e ⟨ψ, hψ⟩ * (e ⟨φ, hφ⟩)⁻¹) * zMonomial C (a ⟨ψ, hψ⟩ - a ⟨φ, hφ⟩) by
+      rw [hsub, div_eq_mul_inv, div_eq_mul_inv, mul_inv]
+      ring]
+    exact hadapt _ (isUnitIn_mul (he _) (isUnitIn_inv (he _))) _
+      (Finset.mem_union_right _ (Finset.mem_image.2 ⟨(⟨ψ, hψ⟩, ⟨φ, hφ⟩), Finset.mem_univ _, rfl⟩))
 
 end ToricChart
 
