@@ -10,6 +10,7 @@ import Singularity.Frames.Toric.ProjectiveTrans
 import Singularity.Frames.Toric.RegularSubdivision
 import Singularity.Frames.Toric.StarFan
 import Singularity.Frames.Toric.StarSequence
+import Singularity.Frames.Toric.StarSequenceFan
 import Singularity.Frames.Toric.StarSubdivision
 import Singularity.Frames.Toric.SupportingFace
 import Singularity.Frames.Toric.Termination
@@ -32,4 +33,5 @@ This folder proves the combinatorial theorems of toric resolution, Sections 6.4 
 * `polyhedralSupportingFace`: rational supporting faces of rational polyhedral cones.
 * `starSubdivisionIsFan`: Theorem 6.4.5(1).
 * `starSubdivisionProjective`: Theorem 6.5.3(1).
+* `IsStarSequence.fan`: the second half of Theorem 6.5.3(3).
 -/

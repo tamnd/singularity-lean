@@ -2247,6 +2247,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 6.5.3(1): for a fan and a primitive vector v in its support, the star subdivision at v is projective over the fan.'
+    - name: Singularity.Toric.isProjectiveOver_self_of_isFan
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. A fan is projective over itself with support function 0, since every face of a cone of the fan is cut out by a rational form.'
+    - name: Singularity.IsStarSequence.fan
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Second half of Theorem 6.5.3(3) for all fans: along a star sequence of a fan F, each fan is a fan that subdivides F, is projective over F and keeps the regular cones of F.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
