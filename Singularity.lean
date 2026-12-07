@@ -7,6 +7,7 @@ import Singularity.Statements.FFinite
 import Singularity.Statements.StrongResolution
 import Singularity.Statements.FunctionField
 import Singularity.Statements.Monomialization
+import Singularity.Statements.Flow
 import Singularity.Statements.LocalUniformization
 import Singularity.Statements.Fundamental
 import Singularity.Statements.Principalization
