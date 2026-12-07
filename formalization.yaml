@@ -55078,6 +55078,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 14.4.2 of the handbook in one big field (LMOfOneVariableTerminal), from Theorem 14.4.1 and Theorem 13.4.5 (LMOfCorankZero).'
+    - name: Singularity.Monomialization.gaussNorm
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: the Gauss norm of a polynomial P at radius r, the maximum of |P_j| r^j.'
+    - name: Singularity.Monomialization.gaussIndex
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: the index iota_r(P), the largest j with |P_j| r^j equal to the Gauss norm.'
+    - name: Singularity.Monomialization.le_gaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: every term |P_j| r^j is at most the Gauss norm.'
+    - name: Singularity.Monomialization.gaussNorm_eq_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: a bound on all terms that one term attains is the Gauss norm.'
+    - name: Singularity.Monomialization.gaussNorm_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: the Gauss norm of a non-zero polynomial at a positive radius is positive.'
+    - name: Singularity.Monomialization.gaussIndex_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: the term at the index attains the Gauss norm, and later terms are smaller.'
+    - name: Singularity.Monomialization.gaussIndex_eq_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: an index whose term attains the Gauss norm, with all later terms smaller, is the index.'
+    - name: Singularity.Monomialization.gaussNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: the Gauss norm is multiplicative on non-zero polynomials.'
+    - name: Singularity.Monomialization.gaussIndex_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: the index is additive on non-zero polynomials.'
+    - name: Singularity.Monomialization.gaussNorm_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: the Gauss norm of a constant c is |c|.'
+    - name: Singularity.Monomialization.gaussIndex_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: the index of a non-zero constant is 0.'
+    - name: Singularity.Monomialization.gaussNorm_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: the Gauss norm of Y - tau is max(r, |tau|).'
+    - name: Singularity.Monomialization.gaussIndex_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: the index of Y - tau is 1 if |tau| <= r and 0 otherwise.'
+    - name: Singularity.Monomialization.prod_X_sub_C_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: a product of linear factors Y - tau_i is non-zero.'
+    - name: Singularity.Monomialization.gaussNorm_C_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: the Gauss norm of c times a product of Y - tau_i is |c| times the product of max(r, |tau_i|).'
+    - name: Singularity.Monomialization.gaussIndex_C_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: the index of c times a product of Y - tau_i is the number of tau_i in the disc D(0, r), counted with multiplicity.'
+    - name: Singularity.Monomialization.valuation_eval_eq_gaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: if |u - tau_i| = max(|u|, |tau_i|) for all i, then |P(u)| is the Gauss norm of P at radius |u|.'
     - name: Singularity.Monomialization.trdeg_le_of_le
       kind: lemma
       status: proved
