@@ -56262,3 +56262,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.6.5(c) of the handbook [Kap42, Theorem 4], [Kru32]: every valued field has a maximal immediate extension. It is proved from the named input KrullBound (Appendix A.4.14) and Zorn lemma, over a fixed algebraically closed field of large transcendence degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.absVal_aeval_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 4 of the proof of Proposition 13.4.2 of the handbook, the Gauss formula: if the orders of non-zero x_1, ..., x_r are linearly independent over Z and every non-zero coefficient has absolute value 1, then |P(x)| is the largest |P_a| |x|^a.'
+    - name: Singularity.Monomialization.isGaussTuple_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(c) of the handbook: a tuple of non-zero elements with orders linearly independent over Z is a Gauss tuple, with radii its absolute values, over a subfield on which the absolute value is trivial.'
+    - name: Singularity.Monomialization.absVal_eq_one_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Proposition 13.4.2 of the handbook: if |W_l| ≤ 1 and the residues of W are algebraically independent over k, then the absolute value is trivial on k(W).'
+    - name: Singularity.Monomialization.algebraicIndependent_sumElim
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Steps 2 and 4 of the proof of Proposition 13.4.2 of the handbook: elements x with orders independent over Z and elements W with |W| ≤ 1 and residues algebraically independent over k are together algebraically independent over k.'
+    - name: Singularity.Monomialization.lift_ratRank_add_residueTrdeg_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook for the absolute value of a subfield L of the big field, Abhyankar inequality: rr(L) + s(L) ≤ trdeg_k L. It is proved directly in the big field.'
+    - name: Singularity.Monomialization.ratRank_add_residueTrdeg_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook for a subfield L of the big field finitely generated over k: rr(L) and s(L) are finite and rr(L) + s(L) ≤ trdeg_k L as natural numbers.'
+    - name: Singularity.Monomialization.IsAbhyankarIn
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.4.1 of the handbook: a subfield L of the big field is Abhyankar if rr(L) + s(L) = trdeg_k L.'
+    - name: Singularity.Monomialization.isAbhyankarIn_iff_corank_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.4.1 of the handbook: a subfield of the big field finitely generated over k is Abhyankar if and only if its corank is 0.'
