@@ -4,6 +4,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.45 - 2026-12-07
+
+This release adds T7Rulings for Target T7 (milestone S14, issue #685), the algebraic, lattice, valuation and arithmetic parts of handbook Sections 11.61 and 11.62: rulings and one-term elements, the Hermitian example, least terms and residue lines. It also adds T5QThree for Target T5.
+
+All modules use only the standard axioms. PropertyMObstructedStep stays open.
+
 ### Added
 
 - Add `Singularity/Valuation/T5QFChain.lean` for Target T5 (milestone S13, issue #678), Lemma 9.100.5, Construction 9.96.9 and Corollary 9.100.17 of the handbook. It proves that `T5RSplit.QFSettingH` fails as soon as a level of `IsLevel` has an element that generates it over F and has a second conjugate over F (`not_qfSettingH_of_level`), and so under `LevelsHavePropertyM` whenever some element of F^h algebraic over B is not in F (`not_qfSettingH_of_levelsHavePropertyM`). The reason is that `QFSettingH` asks for the charts of every π with `v(π) < v(t - b)`, while a π with `v(π) < v(b - β')` makes the coefficients of Ψ_π non-integral; the handbook chooses `v(π) ≥ κ`. So `QFChainSettingH` can hold only when no such level exists, and the top theorems that take it as a hypothesis are vacuous in the situation of the handbook. The module states the corrected leaf in the handbook form `QFSettingHOne` and `QFChainSettingHOne` (one level with `IsQFLevelKappa` and one state) and in the weaker form `QFChainChoices` (`QFChartChoicesOne` on each field of the data of T5-R), proves `QFChainSettingHOne → QFChainChoices` (`qfChainChoices_of_settingHOne`), proves `CorollaryInputsQF` and `CorollaryInputs` from `QFChainChoices` and the completion statements (`corollaryInputsQF_of_qfChainChoices`, `corollaryInputs_of_qfChainChoices`), and gives Target T5 from the leaves with `QFChainChoices` in place of `QFChainSettingH` (`targetT5_of_qfChainChoices`, `targetT5_of_qfChainChoices'`). `QFChainChoices` stays open: it needs [Kuh10, Thm 1.1], [Kap42, Thm 3], [Mat, Thm 20.3] and [Mat, Thm 14.2] for the Krasner data of T5-R. The axioms are propext, Classical.choice and Quot.sound.
