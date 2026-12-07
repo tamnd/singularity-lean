@@ -1006,6 +1006,8 @@ import Singularity.Valuation.T8RelativeUniformization
 import Singularity.Valuation.T8ReductionSpine
 import Singularity.Valuation.T8GermsDE
 import Singularity.Valuation.T8CurveInvariant
+import Singularity.Valuation.T8ProductValuations
+import Singularity.Valuation.T8PreparationCusp
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction

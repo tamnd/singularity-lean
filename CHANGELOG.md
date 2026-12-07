@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T8ProductValuations.lean` and `Singularity/Valuation/T8PreparationCusp.lean` for Target T8 (milestone S16, issue #686), the finite algebra of handbook Sections 12.47 to 12.52. `T8ProductValuations` proves the exponent-face lemma of Remark 12.47.3 and the cusp example on `A^4`, the monomial rule of Section 12.48 as an order statement with Example 12.48.5, the projection-level non-cofinality argument of Proposition 12.49.1, the toric chart arithmetic of Remark 12.49.3 and Example 12.49.6 (determinant 1, the dual basis, the exponent vectors such as `(10, 11, 9, 1)`), and the `Z[1/p]` value group and delta-sum identities of Section 12.51 (Lemma 12.51.10, Proposition 12.51.11). `T8PreparationCusp` proves Example 12.52.4 for `H = (a^2 - u m - m^3)^2 + u m^5` (the weights `w = (4, 3, 2)`, the face, the G-coefficient `4b - 12`, the chart, the singular curve, the non-coset test), Proposition 12.52.5, Corollary 12.52.6, and the arithmetic of Remark 12.52.8. The scheme-theoretic statements are left out. The axioms are propext, Classical.choice and Quot.sound.
+
 ## 0.10.42 - 2026-12-07
 
 This release adds modules for Targets T7 and T5. For Target T7 it adds T7HenselianDescent, the algebraic and arithmetic core of descent inside the henselization, Hensel-Kummer towers and codimension one subfields (handbook Sections 11.59 and 11.60). For Target T5 it adds T5PerfectDensity, T5FirstLevelExtension and T5RSplit, new theorems on henselian good pairs, and removes two statements.
