@@ -6,6 +6,7 @@ import Singularity.Control.Gauss
 import Singularity.Control.GaussPoint
 import Singularity.Control.LogRegular
 import Singularity.Control.TaylorCoeff
+import Singularity.Control.Transitivity
 
 /-!
 # Control
@@ -20,4 +21,5 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `taylorGaussSeminorm`, `gaussValue_mul`: the Gauss point `η` is a multiplicative seminorm (Definition 9.2.1, Proposition 9.2.2(1)).
 * `gaussIdealValue_eq`, `norm_le_gaussIdealValue`: `|J|_η = |Tc(J)|_w ≥ |J|_w` (Proposition 9.2.2(4)).
 * `controls_iff_gaussIdealValue`: control is the equality `|J|_η = |J|_w` (Proposition 9.2.4).
+* `controlsAt_trans`: transitivity of control (Proposition 9.3.7), given the remark after it as the named hypothesis `TaylorValueTransfer`.
 -/
