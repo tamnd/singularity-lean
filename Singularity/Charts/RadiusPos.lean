@@ -3,8 +3,9 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.Algebra.AlgebraicCard
+import Mathlib.FieldTheory.FinTrdeg
 import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
-import Singularity.Statements.StableChart
+import Singularity.Charts.Questions
 
 /-!
 # Statement C gives positive radii
@@ -16,6 +17,7 @@ This file proves Corollary 21.1.5 of Volume 10: Statement C over `k` in transcen
 * `Charts.isGaussTuple_C`: elements of `κ` algebraically independent over the residues of `L` give a Gauss tuple of radius `1` over `L` (Theorem 5.2.6 of Volume 10, the case of radius `1`).
 * `Charts.exists_transcendental_residue`: when `κ` is large, some element of `κ` is transcendental over the residues of a finitely generated subfield.
 * `Charts.radius_pos_of_stableChartOver`: Corollary 21.1.5.
+* `questionRadiusPos_of_stableChartFFiniteInDim`: Statement C in every transcendence degree answers Question 21.3.1, `QuestionRadiusPos`, positively.
 
 ## The proof
 
@@ -261,5 +263,15 @@ theorem radius_pos_of_stableChartOver [IsAlgClosed κ] {n : ℕ} (hC : StableCha
   exact lt_irrefl _ hlt
 
 end Charts
+
+open Charts
+
+/-- Statement C over F-finite fields in every transcendence degree answers Question 21.3.1 positively (Volume 10, Section 21.1, the discussion of (H2)): a finitely generated subfield `K` has finite transcendence degree `n`, and Corollary 21.1.5 in degree `n` applies. -/
+theorem questionRadiusPos_of_stableChartFFiniteInDim {p : ℕ} [Fact p.Prime]
+    (h : ∀ n, StableChartFFiniteInDim.{u} p n) : QuestionRadiusPos.{u} p := by
+  intro k _ _ hk κ _ _ _ h0 h1 K hfg hfull hlm C hσ l α hα
+  have : Algebra.EssFiniteType k K := IntermediateField.essFiniteType_iff.2 hfg
+  obtain ⟨n, hn⟩ := Cardinal.lt_aleph0.1 (trdeg_lt_aleph0 k K)
+  exact radius_pos_of_stableChartOver (h n k hk) h0 h1 hfg hn.le hfull hlm hσ hα
 
 end Singularity
