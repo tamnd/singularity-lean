@@ -255,6 +255,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. An absolutely thick valuation is thick over every k.'
+    - name: Singularity.QuestionPositiveDistance
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434. Question 19.3.4, open: at a point of Statement F in transcendence degree at least 2, a separating transcendence basis x_1, ..., x_{n-1}, y with y at positive distance from the algebraic closure of k(x_1, ..., x_{n-1}) in the Hahn field.'
+    - name: Singularity.QuestionOverconvergent
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434. Question 19.3.5, open: over a perfect field every approximate additive flow at a point of Statement F is overconvergent.'
+    - name: Singularity.QuestionAbhyankarNoFlow
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434. Question 19.3.6, open: a thick rank one valuation of corank 0 carries no approximate additive flow.'
+    - name: Singularity.QuestionFToT
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434. Question 25.2.2, open: over a perfect field, Statement F_n(k) implies Statement T_n.'
     - name: Singularity.HahnField.orderTop_sub_eq
       kind: theorem
       status: proved
