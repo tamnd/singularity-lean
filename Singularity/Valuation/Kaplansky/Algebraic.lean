@@ -47,9 +47,11 @@ namespace Singularity.Kaplansky
 variable {ι K Γ₀ : Type*} [LinearOrder ι] [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] [Field K]
   [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀} {a : ι → K}
 
+omit [SuccOrder ι] [NoMaxOrder ι] in
 theorem evalVal_zero : evalVal v a 0 = 0 := by
   simpa using evalVal_C (v := v) (a := a) 0
 
+omit [SuccOrder ι] [NoMaxOrder ι] in
 theorem evalVal_one : evalVal v a 1 = 1 := by
   simpa using evalVal_C (v := v) (a := a) 1
 
@@ -60,6 +62,7 @@ structure IsMinimalPoly (q : K[X]) : Prop where
   not_valEventuallyConst : ¬ ValEventuallyConst v a q
   valEventuallyConst_of_lt : ∀ f : K[X], f.natDegree < q.natDegree → ValEventuallyConst v a f
 
+omit [SuccOrder ι] [NoMaxOrder ι] in
 /-- A sequence of algebraic type has a minimal polynomial. -/
 theorem exists_isMinimalPoly (h : IsAlgebraicType v a) : ∃ q, IsMinimalPoly v a q := by
   classical
@@ -98,6 +101,7 @@ theorem natDegree_pos : 0 < q.natDegree := by
   rw [eq_C_of_natDegree_eq_zero (Nat.le_zero.1 h)]
   exact valEventuallyConst_C _
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem ne_one : q ≠ 1 := by
   intro h
   have := hq.natDegree_pos

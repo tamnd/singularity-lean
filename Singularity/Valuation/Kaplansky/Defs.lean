@@ -354,6 +354,7 @@ section Lemma1Seq
 variable {ι K Γ₀ : Type*} [LinearOrder ι] [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] [Field K]
   [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀} {a : ι → K}
 
+omit [Nonempty ι] in
 /-- **Lemma 1 of [Kap42].** Let `a` be pseudo Cauchy. Each `y ∈ K` is a pseudo limit of `a`, or `v (y - a n)` is eventually a constant `c` that is larger than the gap at `n`. -/
 theorem IsPseudoCauchy.isPseudoLimit_or_eventually_const (ha : IsPseudoCauchy v a) (y : K) :
     IsPseudoLimit v a y ∨ ∃ M c, ∀ n, M ≤ n → v (y - a n) = c ∧ gap v a n < c := by
@@ -405,6 +406,7 @@ theorem gap_map (hu : Extends v u) (n : ι) :
   simp only [gap, ← map_sub]
   exact hu _
 
+omit [Nonempty ι] in
 /-- An element `x ∈ L` is a pseudo limit of the image of `a` if and only if `u (x - a n)` is the gap of `a` at `n` for each `n`. -/
 theorem IsPseudoCauchy.isPseudoLimit_map_iff (hu : Extends v u) (ha : IsPseudoCauchy v a)
     {x : L} : IsPseudoLimit u (fun n => algebraMap K L (a n)) x ↔

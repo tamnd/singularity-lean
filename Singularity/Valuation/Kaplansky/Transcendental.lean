@@ -91,6 +91,7 @@ noncomputable def polyValuation (ht : IsTranscendentalType v a) : Valuation K[X]
   map_mul' f g := evalVal_mul (ht f) (ht g)
   map_add_le_max' f g := evalVal_add_le (ht f) (ht g) (ht (f + g))
 
+omit [SuccOrder ι] [NoMaxOrder ι] in
 theorem polyValuation_apply (ht : IsTranscendentalType v a) (f : K[X]) :
     polyValuation ht f = evalVal v a f :=
   rfl
