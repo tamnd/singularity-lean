@@ -887,6 +887,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.8(b): if |g(f) - f| <= theta |f| on L with theta < 1, then g has the group law with constant 0.'
+    - name: Singularity.Charts.IsNearIdentityOn.symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(b): the inverse of an isometric automorphism near the identity on k is near the identity on k.'
+    - name: Singularity.Charts.FixesGround.symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(b): the inverse of an automorphism fixing k fixes k.'
+    - name: Singularity.Charts.image_symm_eq_of_image_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(b): if g maps a set onto itself, so does the inverse of g.'
+    - name: Singularity.Charts.IsGenericFlow.symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(b): the inverse of a generic flow over (L, a) is a generic flow over (L, a) when the class contains it.'
+    - name: Singularity.Charts.IsStableAt.symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(b): if an isometric automorphism is stable at a chart, so is its inverse.'
+    - name: Singularity.Charts.IsStableAt.symm_isGenericFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(b): the inverse of a stable generic flow near the identity on k is a stable generic flow.'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open
