@@ -2467,6 +2467,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Step (a) of the lifting in Lemma 12.2.4: on a locally Noetherian scheme, an invertible inverse image of D is generated on a small affine open W around each point by the image of one section of D, a nonzerodivisor of the sections on W.'
+    - name: Singularity.exists_lift_of_forall_exists_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Step (b) of the lifting in Lemma 12.2.4: lifts along nu on an open cover of T that are unique on open subschemes glue to a lift of g : T -> X.'
     - name: Singularity.BethPoint.idealNorm_comap
       kind: theorem
       status: proved
