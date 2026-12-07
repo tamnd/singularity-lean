@@ -707,6 +707,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 11.3.6: if the patching system of a frame satisfies P1 to P8, the frame has global property (R). The abstract patching theorem (Theorem 10.2.1) is a hypothesis.'
+    - name: Singularity.seminorm_add_le_max
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A multiplicative seminorm bounded by 1 is nonarchimedean. Used in Proposition 11.3.3.'
+    - name: Singularity.algebraicIndependent_of_linearIndependent_log
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Elements whose log seminorms are linearly independent over the rationals are algebraically independent. Used in Proposition 11.3.3.'
+    - name: Singularity.LinkFrame.trdeg_lt_aleph0
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The function field of a link frame has finite transcendence degree over the base field.'
+    - name: Singularity.LinkFrame.FrameSystem.rationalRank
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.3: the patching system of a frame satisfies P3 on its base level with the bound trdeg_k K.'
     - name: Singularity.reduction_of_globalR
       kind: theorem
       status: proved

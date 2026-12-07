@@ -41,6 +41,7 @@ import Singularity.Frames.OneBlowup
 import Singularity.Frames.LinkPatching
 import Singularity.Frames.Reduction
 import Singularity.Frames.FramePatching
+import Singularity.Frames.RationalRank
 
 /-!
 # The main line

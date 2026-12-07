@@ -51,7 +51,7 @@ An embedding of a subfield `L` is a map `Ω → Ω`, of which only the values on
 
 ## Why the statement is neither vacuous nor trivial
 
-Data of Statement C exist. For a perfect field `k`, Worked example 21.1.7 of the book gives a datum: `K₀ = k`, two torus flows on `K = k(x, y)` with `|x| = e^(-1)` and `|y| = e^(-√2)`, and one translation along `x`. The field `k` has LM at all embeddings in the Lean sense, through the chart with no coordinates on the affine model `k`. So the hypotheses of `StableChartOver` can be met and the statement is not vacuous.
+Data of Statement C exist. For a perfect field `k`, Example 21.1.9 of the book gives a datum: `K₀ = k`, two torus flows on `K = k(x, y)` with `|x| = e^(-1)` and `|y| = e^(-√2)`, and one translation along `x`. The field `k` has LM at all embeddings in the Lean sense, through the chart with no coordinates on the affine model `k`. So the hypotheses of `StableChartOver` can be met and the statement is not vacuous.
 
 The conclusion is strong. Corollary 21.1.5 of the book derives from Statement C that every coordinate translation of a regular local chart of a full field with LM at all embeddings has a positive radius, and its proof applies to the Lean statement word for word: clause (3a), the field `radius` of a solution, forces `0 < c_b < γ s` for every `s > 0` at which the translation is not norm-nonincreasing. Positivity of radii is an open question of the book (Question 21.3.1). Clause (3c), the field `visible`, forbids the trivial solution with a tiny radius, and when there are translations the map `ℓ` forces at least one new variable.
 
@@ -62,7 +62,7 @@ The conclusion is strong. Corollary 21.1.5 of the book derives from Statement C 
 * Hens(D) is the smallest subring of `Ω` that contains `D` and is closed under inverses of elements of absolute value `1` and under Hensel roots. The book asks `|D| ≤ 1`; the Lean definition does not, and it is only applied to rings `R[a]` with this property.
 * The group law (Definition 20.2.7) is asked for every choice of the automorphisms `j` that realize the moves. The book speaks of "the" move; the values of a move on `L` do not depend on the choice of `j`.
 * A chart of a subfield `L`, also a regular local chart of a translation, is based on an affine model of `L`, as in Definition 20.1.2. Definition 20.1.7 does not say where the ring of a regular local chart comes from; the Lean statement reads it as `R_A` for an affine model `A`.
-* The vocabulary is not tested in Lean against the examples of Chapter 20. In particular the claim above that Worked example 21.1.7 gives a datum is the book's computation, not a Lean proof.
+* The vocabulary is not tested in Lean against the examples of Chapter 20. In particular the claim above that Example 21.1.9 gives a datum is the book's computation, not a Lean proof.
 -/
 
 open NNReal
