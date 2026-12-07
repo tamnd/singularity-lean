@@ -18,6 +18,7 @@ Lemma 23.1.2(c), Definition 23.2.3, Proposition 23.2.4, Corollary 23.2.5 and Pro
 ## Main results
 
 * `mem_of_expansion`: Lemma 23.1.2(c). If `E` is separably placed in `K` and `B₀ ⊆ E` is `p`-independent in `K`, the coefficients `c_α` of an expansion `z = ∑ c_α^p b^α` of an element `z ∈ E` lie in `E`.
+* `exists_isPBasis_of_expansion`: a finite set `B₀ ⊆ F`, `p`-independent in `K`, is a `p`-basis of `F` when every element of `F` is `∑ c_α^p b^α` with `c_α ∈ F`.
 * `exists_isPBasis_pClosure`, `isFFiniteField_pClosure`, `finrank_pClosure`: Proposition 23.2.4(1). The set `B₀` is a `p`-basis of `K_{B₀}`, so `K_{B₀}` is F-finite with `[K_{B₀} : K_{B₀}^p] = p^|B₀|`.
 * `isSeparablyPlaced_pClosure`: Proposition 23.2.4(2), `K / K_{B₀}` is separable.
 * `le_pClosure`: Proposition 23.2.4(3), every subfield with `p`-basis `B₀` lies in `K_{B₀}`.
@@ -194,13 +195,12 @@ theorem exists_expansion_of_mem_pClosure [DecidableEq K]
   obtain ⟨d, hd, hd'⟩ := hexp (e + 1)
   exact eq_of_expansion hB (hc.symm.trans hd') ▸ hd α
 
-/-- **Proposition 23.2.4(1)**: `B₀` is a `p`-basis of `K_{B₀}`. -/
-theorem exists_isPBasis_pClosure (hB : IsPIndependent (⊥ : Subfield K) p B₀) :
-    ∃ B : Finset (pClosure p B₀), B.map (Function.Embedding.subtype _) = B₀ ∧
-      IsPBasis (⊥ : Subfield (pClosure p B₀)) p B := by
+/-- Let `B₀` be `p`-independent in `K`. A subfield `F ⊇ B₀` in which every element is `∑ c_α^p b^α` with all `c_α ∈ F` has `p`-basis `B₀`. -/
+theorem exists_isPBasis_of_expansion [DecidableEq K] {F : Subfield K} (hsub : (B₀ : Set K) ⊆ F)
+    (hB : IsPIndependent (⊥ : Subfield K) p B₀)
+    (hexp : ∀ y ∈ F, ∃ c : (B₀ → Fin p) → K, (∀ α, c α ∈ F) ∧ y = ∑ α, c α ^ p * pMonomial B₀ α) :
+    ∃ B : Finset F, B.map (Function.Embedding.subtype _) = B₀ ∧ IsPBasis (⊥ : Subfield F) p B := by
   classical
-  set F := pClosure p B₀
-  have hsub : (B₀ : Set K) ⊆ F := subset_pClosure
   refine ⟨B₀.subtype (· ∈ F), Finset.subtype_map_of_mem fun b hb => hsub hb, ?_⟩
   let e : B₀.subtype (· ∈ F) ≃ B₀ :=
     { toFun x := ⟨x.1, Finset.mem_subtype.1 x.2⟩
@@ -229,10 +229,18 @@ theorem exists_isPBasis_pClosure (hB : IsPIndependent (⊥ : Subfield K) p B₀)
       simp only [Equiv.symm_apply_apply, Pi.zero_apply, zero_pow hp.out.ne_zero, zero_mul,
         Finset.sum_const_zero]
       simpa [Subring.smul_def, ← hz, frobenius_def] using congrArg Subtype.val hg
-  · obtain ⟨c, hc, hyc⟩ := exists_expansion_of_mem_pClosure hB y.2
+  · obtain ⟨c, hc, hyc⟩ := hexp y y.2
     refine (Submodule.mem_span_range_iff_exists_fun _).2
       ⟨fun α => ⟨frobenius F p ⟨c (e' α), hc _⟩, _, rfl⟩, Subtype.ext ?_⟩
     simpa [Subring.smul_def, frobenius_def, hsum] using hyc.symm
+
+/-- **Proposition 23.2.4(1)**: `B₀` is a `p`-basis of `K_{B₀}`. -/
+theorem exists_isPBasis_pClosure (hB : IsPIndependent (⊥ : Subfield K) p B₀) :
+    ∃ B : Finset (pClosure p B₀), B.map (Function.Embedding.subtype _) = B₀ ∧
+      IsPBasis (⊥ : Subfield (pClosure p B₀)) p B := by
+  classical
+  exact exists_isPBasis_of_expansion subset_pClosure hB fun _ hy =>
+    exists_expansion_of_mem_pClosure hB hy
 
 /-- **Proposition 23.2.4(1)**: `K_{B₀}` is F-finite. -/
 theorem isFFiniteField_pClosure (hB : IsPIndependent (⊥ : Subfield K) p B₀) :
