@@ -8,7 +8,7 @@ import Singularity.Statements.LinkPatching
 /-!
 # The patching at the link from global property (R)
 
-This file proves the field `linkPatching` of `PatchedKernelsInDim` from two statements of Volume 10: the inputs at the link give global property (R) for the trivial frames (Proposition 8.4.3 and Theorem 11.2.4), and Theorem 12.3.1. It also uses that the singular locus of a variety is closed, as the hypothesis `RegularLocusOpenOverFields` (see `Singularity.Statements.LinkPatching`).
+This file proves the field `linkPatching` of `PatchedKernelsInDim` from two statements of Volume 10: the inputs at the link give global property (R) for the trivial frames (Question 8.4.3 and Theorem 11.2.4), and Theorem 12.3.1. It also uses that the singular locus of a variety is closed, as the hypothesis `RegularLocusOpenOverFields` (see `Singularity.Statements.LinkPatching`).
 
 ## Main results
 
@@ -56,7 +56,7 @@ theorem exists_isStrongResolution_of_globalR {p n : ℕ} [Fact p.Prime]
     simp [Z]
   exact h.isStrongResolution k hk hR X f hX _ hB (by rw [hB]; exact interior_compl_regularLocus X)
 
-/-- The patching at the link from global property (R). If the inputs at the link give global property (R) for the trivial frames (Proposition 8.4.3 and Theorem 11.2.4), then Theorem 12.3.1 gives the field `linkPatching` of `PatchedKernelsInDim`. -/
+/-- The patching at the link from global property (R). If the inputs at the link give global property (R) for the trivial frames (Question 8.4.3 and Theorem 11.2.4), then Theorem 12.3.1 gives the field `linkPatching` of `PatchedKernelsInDim`. -/
 theorem linkPatchingInDim_of_globalR {p n : ℕ} [Fact p.Prime]
     (hopen : RegularLocusOpenOverFields.{u}) (hR : LinkInputsGiveGlobalRFFiniteInDim.{u} p n)
     (h : StrongResolutionOfGlobalRFFiniteInDim.{u} p n) : LinkPatchingInDim.{u} p n :=

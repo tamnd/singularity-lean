@@ -10,7 +10,7 @@ import Singularity.Statements.LinkInputs
 /-!
 # Property (R) at a point
 
-This file states property (R) at a valuative point of the link of a frame (Definition 8.4.1), and Proposition 8.4.3, which derives it from Statements M, F and C.
+This file states property (R) at a valuative point of the link of a frame (Definition 8.4.1), and Question 8.4.3, which asks whether Statements M, F and C give it. The book treats Question 8.4.3 as open.
 
 ## Main definitions
 
@@ -20,7 +20,7 @@ This file states property (R) at a valuative point of the link of a frame (Defin
 * `LinkFrame.IsChainExtension A w θ Λ`: the flow `θ` of radius `Λ` can extend the chain of `A` near `w`.
 * `LinkFrame.HasPropertyRAt p A w`: the frame `A` has property (R) at `w`.
 * `PropertyRAtInDim p n k`: every link frame over `k` of effective dimension at most `n` has property (R) at every valuative point of its link.
-* `PropertyRAtOfLinkInputsFFiniteInDim p n`: Proposition 8.4.3 over F-finite fields of characteristic `p`.
+* `PropertyRAtOfLinkInputsFFiniteInDim p n`: Question 8.4.3 over F-finite fields of characteristic `p`.
 
 ## The choices
 
@@ -30,7 +30,7 @@ Clause (R2) speaks of the cube frames `A_{[i]}` and `A_{[i] ∪ U}`. A cube fram
 
 Clause (R3) asks for an approximate additive flow `θ` at a valuation `v` equivalent to `w`. The book asks that `θ` is compatible with `π` and normalized by the flows of the chain. The sources do not define normalization, and `LinkFrame` does not state it either, so it is left out. Compatibility with `π` and with the torus is `IsChainExtension`: `θ` maps `K_ℓ` into `K_{ℓ + m χ}` in degree `m` for a character `χ`, and `|θ_m(g)|_w Λ^m ≤ |π|_w` for the germs `g` of `π` at the centre of `w`. It is stated at `w` only, because `θ` is given at a valuation and not on `X`. The orbit field of the chain followed by `θ` must have larger transcendence degree than the orbit field of the chain, at the centre of `w`. The characteristic of `K` is `p` because `K` contains `k`, so `IsApproximateAdditiveFlow` is stated under the hypothesis `ExpChar K p`.
 
-Proposition 8.4.3 assumes Statements M, F and C for transcendence degree at most `n` over `k`. It is stated with `LinkInputsFFinite p n`, the three statements over all F-finite fields of characteristic `p`, as `LinkInputsGiveGlobalRFFiniteInDim` is.
+Question 8.4.3 assumes Statements M, F and C for transcendence degree at most `n` over `k`. It is stated with `LinkInputsFFinite p n`, the three statements over all F-finite fields of characteristic `p`, as `LinkInputsGiveGlobalRFFiniteInDim` is.
 -/
 
 open AlgebraicGeometry CategoryTheory NNReal PowerSeries
@@ -110,7 +110,7 @@ end LinkFrame
 def PropertyRAtInDim (p n : ℕ) (k : Type u) [Field k] : Prop :=
   ∀ A : LinkFrame.{u} k, A.n ≤ n → ∀ w : A.Link, w.IsValuative → A.HasPropertyRAt p w
 
-/-- Proposition 8.4.3 over F-finite fields. If Statements M, F and C hold over F-finite fields of characteristic `p` in transcendence degree at most `n`, then over every F-finite field `k` of characteristic `p` every link frame of effective dimension at most `n` has property (R) at every valuative point of its link. -/
+/-- Question 8.4.3 over F-finite fields, open in the book. If Statements M, F and C hold over F-finite fields of characteristic `p` in transcendence degree at most `n`, then over every F-finite field `k` of characteristic `p` every link frame of effective dimension at most `n` has property (R) at every valuative point of its link. -/
 def PropertyRAtOfLinkInputsFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
   LinkInputsFFinite.{u} p n →
     ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p → PropertyRAtInDim p n k
