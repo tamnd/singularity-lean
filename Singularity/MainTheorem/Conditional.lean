@@ -5,7 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Frames.Reduction
 import Singularity.Frames.ReductionMain
 import Singularity.MainTheorem.Inputs
-import Singularity.Monomialization.Statements
+import Singularity.Monomialization.Main.Monomialization
 import Singularity.Reduction.Principalization
 import Singularity.Scheme.RegularLocus
 
@@ -19,7 +19,6 @@ The proof follows the book. The positive answer to Question 8.4.3 gives property
 ## Main definitions
 
 * `ResolutionConclusionsOver n k`: conclusions (1), (2) and (3) of Theorem 22.1.1 for `k` and `n`.
-* `MonomializationOfStatementsOXT p n k`: Step 2 of the proof of Theorem 22.1.3, Statements O, X and `T_n` give `M_n(k)` over a perfect field `k`.
 * `MonomializationShift F k e n`, `FlowShift p F k r m`: Theorems 17.6.3 and 19.2.5, the dimension shifts of Statements M and F from a perfect field `F` to a field `k` finitely generated over `F`.
 
 ## Main results
@@ -36,7 +35,7 @@ The book assumes that `k` is F-finite of characteristic `p`. The deduction does 
 
 One hypothesis of `resolution_of_statements` is not a hypothesis of the book: `OneBlowup.OneBlowupInputsOver p n k`, Steps 1 to 5 of the proof of Theorem 12.3.1 over `k`, which the book proves and the main line does not prove yet. The singular locus of a variety is closed by `regularLocus_isOpen_of_field` (EGA IV 7.8.3).
 
-Theorem 22.1.3 has one hypothesis that is not a hypothesis of the book: `MonomializationOfStatementsOXT p n k`, the proof of Theorem 17.5.1 for one `n` (Corollary 17.4.2 and Theorem 13.1.11), which the book proves and the main line does not prove yet. Theorem 22.1.4 has three: the same Step 2 over `F`, and the shift theorems 17.6.3 and 19.2.5 (`MonomializationShift`, `FlowShift`), which the book proves and the main line does not prove yet.
+Step 2 of Theorem 22.1.3 is Theorem 17.5.1 for one `n`, `Monomialization.monomialization_of_perfect`. Its proof uses three results that the book proves and the main line does not prove yet, Corollary 17.4.2, Proposition 14.1.1(b) and Theorem 13.1.11 (`Monomialization.MonomializationInputs p n k`), and these are hypotheses of Theorem 22.1.3. Theorem 22.1.4 has the same over `F`, and the shift theorems 17.6.3 and 19.2.5 (`MonomializationShift`, `FlowShift`), which the book proves and the main line does not prove yet.
 
 A pair `(X, B)` over `k` is a variety `X` over `k` with an ideal sheaf `B` whose support contains the singular locus and has empty interior (Definition 8.1.1).
 -/
@@ -108,15 +107,9 @@ theorem resolution_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field 
     ResolutionConclusionsOver n k :=
   .of_oneBlowupMonomialInDim (oneBlowupMonomialInDim_of_mainInputsOver h hin)
 
-/-- Step 2 of the proof of Theorem 22.1.3, the proof of Theorem 17.5.1 for one `n`. Let `k` be a perfect field of characteristic `p` and `n ≥ 0`. If Statements O and X hold in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds, then `M_n(k)` holds. For `n ≥ 1` the book gets local monomialization from Corollary 17.4.2 and then the conclusion of Statement M from Theorem 13.1.11; for `n = 0` there is no valuation ring of rank one to consider. The book proves this, and the main line does not prove it yet. -/
-def MonomializationOfStatementsOXT (p n : ℕ) (k : Type u) [Field k] [PerfectField k] [CharP k p] :
-    Prop :=
-  (∀ d, 1 ≤ d → d ≤ n - 1 → Monomialization.StatementO k p d ∧ Monomialization.StatementX k p d) →
-    Monomialization.StatementT k n → RankOneMonomializationOver k n
-
 /-- Theorem 22.1.3, perfect ground fields with the Statements of Part IV. Let `k` be a perfect field of characteristic `p` and `n ≥ 0`. Assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` (`hOX`, `hT`), assume Statements `F_n(k)`, `C_n(k)` and `P_n(k)` (`hF`, `hC`, `hP`), and assume that Question 8.4.3 has a positive answer for `k` and `n` (its parts `hQa`, `hQb` and `hQc`). Then conclusions (1), (2) and (3) of Theorem 22.1.1 hold over `k`.
 
-Two further hypotheses are results that the book proves and the main line does not prove yet: Step 2 of the proof, Statements O, X and `T_n` give `M_n(k)` (`hM`), and Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` (`hin`). Step 1 of the book, that a perfect field is F-finite, is not needed, since `resolution_of_statements` holds for every field. -/
+Step 2 of the proof, Statements O, X and `T_n` give `M_n(k)`, is Theorem 17.5.1 (`Monomialization.monomialization_of_perfect`). Two further hypotheses are results that the book proves and the main line does not prove yet: Corollary 17.4.2, Proposition 14.1.1(b) and Theorem 13.1.11, which the proof of Theorem 17.5.1 uses (`hM`), and Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` (`hin`). Step 1 of the book, that a perfect field is F-finite, is not needed, since `resolution_of_statements` holds for every field. -/
 theorem resolution_of_perfect_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
     [PerfectField k] [CharP k p]
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 →
@@ -124,9 +117,10 @@ theorem resolution_of_perfect_of_statements {p n : ℕ} [Fact p.Prime] (k : Type
     (hT : Monomialization.StatementT k n) (hF : ApproximateAdditiveFlowOver p k n)
     (hC : StableChartOver k n) (hP : FramePatchingOver p n k)
     (hQa : ChartNearFibreOfLinkInputsOver p n k) (hQb : ChartsOverBoxesOfLinkInputsOver p n k)
-    (hQc : NewFlowOfLinkInputsOver p n k) (hM : MonomializationOfStatementsOXT p n k)
+    (hQc : NewFlowOfLinkInputsOver p n k) (hM : Monomialization.MonomializationInputs p n k)
     (hin : OneBlowup.OneBlowupInputsOver p n k) : ResolutionConclusionsOver n k :=
-  resolution_of_statements k ⟨⟨hM hOX hT, hF, hC⟩, hQa, hQb, hQc, hP⟩ hin
+  resolution_of_statements k
+    ⟨⟨Monomialization.monomialization_of_perfect k hOX hT hM, hF, hC⟩, hQa, hQb, hQc, hP⟩ hin
 
 /-- Theorem 17.6.3, the shift for Statement M. Let `F` be a perfect field, `k ⊇ F` a field finitely generated over `F` with `trdeg_F k = e`, and `n ≥ 0`. If `M_{n+e}(F)` holds, then `M_n(k)` holds. The book proves this, and the main line does not prove it yet. -/
 def MonomializationShift (F k : Type u) [Field F] [PerfectField F] [Field k] [Algebra F k]
@@ -142,7 +136,7 @@ def FlowShift (p : ℕ) [Fact p.Prime] (F k : Type u) [Field F] [PerfectField F]
 
 /-- Theorem 22.1.4, fields finitely generated over a perfect field. Let `F` be a perfect field of characteristic `p`, let `k ⊇ F` be a field finitely generated over `F` with `trdeg_F k = r` (`hk`, `hr`), and let `n ≥ 0`. Assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n + r - 1` and Statement `T_{n+r}`, all over `F` (`hOX`, `hT`); assume Statements `F_{n+r}(F)`, `C_n(k)` and `P_n(k)` (`hF`, `hC`, `hP`); and assume that Question 8.4.3 has a positive answer for `k` and `n` (its parts `hQa`, `hQb` and `hQc`). Then conclusions (1), (2) and (3) of Theorem 22.1.1 hold over `k`.
 
-Four further hypotheses are results that the book proves and the main line does not prove yet: Step 2 of the proof of Theorem 22.1.3 over `F` with `n + r` in place of `n` (`hM`), Theorem 17.6.3 (`hMs`), Theorem 19.2.5 (`hFs`), and Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` (`hin`). Step 1 of the book, that `k` is F-finite, is not needed, since `resolution_of_statements` holds for every field. -/
+Four further hypotheses are results that the book proves and the main line does not prove yet: the inputs of Theorem 17.5.1 over `F` with `n + r` in place of `n` (`hM`), which give `M_{n+r}(F)`, Theorem 17.6.3 (`hMs`), Theorem 19.2.5 (`hFs`), and Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` (`hin`). Step 1 of the book, that `k` is F-finite, is not needed, since `resolution_of_statements` holds for every field. -/
 theorem resolution_of_finiteType_over_perfect {p n r : ℕ} [Fact p.Prime] (F k : Type u) [Field F]
     [PerfectField F] [CharP F p] [Field k] [Algebra F k] (hk : IsFunctionField F k)
     (hr : Algebra.trdeg F k = r)
@@ -151,9 +145,11 @@ theorem resolution_of_finiteType_over_perfect {p n r : ℕ} [Fact p.Prime] (F k 
     (hT : Monomialization.StatementT F (n + r)) (hF : ApproximateAdditiveFlowOver p F (n + r))
     (hC : StableChartOver k n) (hP : FramePatchingOver p n k)
     (hQa : ChartNearFibreOfLinkInputsOver p n k) (hQb : ChartsOverBoxesOfLinkInputsOver p n k)
-    (hQc : NewFlowOfLinkInputsOver p n k) (hM : MonomializationOfStatementsOXT p (n + r) F)
+    (hQc : NewFlowOfLinkInputsOver p n k) (hM : Monomialization.MonomializationInputs p (n + r) F)
     (hMs : MonomializationShift F k r n) (hFs : FlowShift p F k r n)
     (hin : OneBlowup.OneBlowupInputsOver p n k) : ResolutionConclusionsOver n k :=
-  resolution_of_statements k ⟨⟨hMs hk hr (hM hOX hT), hFs hk hr hF, hC⟩, hQa, hQb, hQc, hP⟩ hin
+  resolution_of_statements k
+    ⟨⟨hMs hk hr (Monomialization.monomialization_of_perfect F hOX hT hM), hFs hk hr hF, hC⟩, hQa,
+      hQb, hQc, hP⟩ hin
 
 end Singularity
