@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 import Mathlib.RingTheory.Valuation.LocalSubring
+import Singularity.Monomialization.Chart.StatementM
 import Singularity.Monomialization.Induction.Main
 import Singularity.Statements.Monomialization
 
@@ -16,7 +17,6 @@ The proof follows the book. A valuation ring `V` of rank one of a function field
 
 ## Main definitions
 
-* `StatementMOfLM k`: Theorem 13.1.11, with the transfer of LM along an isometric embedding of Proposition 13.1.10(b).
 * `MonomializationInputs p n k`: the results of Chapters 13, 14 and 17 that the proof of Theorem 17.5.1 uses and the main line does not prove yet.
 
 ## Main results
@@ -28,11 +28,11 @@ The proof follows the book. A valuation ring `V` of rank one of a function field
 
 The book states Theorem 17.5.1 for all `n` at once, under Statements O and X in every transcendence degree and Statement T. For one `n` the proof uses Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and `T_n` only (Exercise 17.8.13), and this is the form proved here, the form Theorem 22.1.3 uses. Statements O, X and T over `k` ask for every big field; the proof uses them in one big field, the one of `exists_isBigFieldConstants`.
 
-The book reads Theorem 13.1.11 for the abstract valued field `(K, |·|)`. Local monomialization in Lean is defined for subfields of `Ω` (`Singularity.Charts.HasLM`), so `StatementMOfLM` asks that the image of an isometric `k`-embedding of `(K, |·|)` into `Ω` has LM, which is LM of `(K, |·|)` by Proposition 13.1.10(b).
+The book reads Theorem 13.1.11 for the abstract valued field `(K, |·|)`. Local monomialization in Lean is defined for subfields of `Ω` (`Singularity.Charts.HasLM`), so Theorem 13.1.11 (`statementM_of_hasLM` of `Chart/StatementM.lean`) asks that the image of an isometric `k`-embedding of `(K, |·|)` into `Ω` has LM, which is LM of `(K, |·|)` by Proposition 13.1.10(b).
 
 ## What is not proved
 
-The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Lemma 13.1.8 (`MonomialDivisors`), Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), Theorem 13.4.5 (`LMOfCorankZero`), which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`), the inputs of Theorem 17.2.3 (`exists_isTerminalPair_of_not_hasBoundedDerivations`), which are Theorem 17.1.6 (`BoundedOfPositiveDistances`) and Proposition 17.2.2 (`TerminalPairOfZeroDistance`), and the inputs of Theorem 17.3.2 (`resolvingChartsExist_of_statements`) from Chapter 15 (`MeasureInductionInputs`: Theorem 15.2.3, Lemma 15.4.4(a), Theorem 15.4.5, Lemmas 15.5.1(b) and 15.5.2 and Theorem 15.5.3), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`) and Theorem 13.1.11 (`StatementMOfLM`).
+The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Lemma 13.1.8 (`MonomialDivisors`), Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), Theorem 13.4.5 (`LMOfCorankZero`), which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`), the inputs of Theorem 17.2.3 (`exists_isTerminalPair_of_not_hasBoundedDerivations`), which are Theorem 17.1.6 (`BoundedOfPositiveDistances`) and Proposition 17.2.2 (`TerminalPairOfZeroDistance`), and the inputs of Theorem 17.3.2 (`resolvingChartsExist_of_statements`) from Chapter 15 (`MeasureInductionInputs`: Theorem 15.2.3, Lemma 15.4.4(a), Theorem 15.4.5, Lemmas 15.5.1(b) and 15.5.2 and Theorem 15.5.3), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`).
 -/
 
 open NNReal
@@ -43,20 +43,7 @@ namespace Singularity.Monomialization
 
 open Charts
 
-/-- Theorem 13.1.11, LM gives Statement M, with the transfer of Proposition 13.1.10(b): let `K/k` be a function field, `V` a valuation ring of `K` with `k ⊆ V`, `v` a real absolute value on `K` with valuation ring `V`, and `σ : K → Ω` a `k`-embedding with `|σ a| = v a` whose image has LM, so that `(K, v)` has LM. Then for every affine model `A ⊆ V` of `K/k` and every finite `Ψ ⊆ K^×` there is an affine model `B ⊆ V` with `A ⊆ B` whose local ring `R` at the centre of `V` is regular, with a regular system of parameters in which every `ψ ∈ Ψ` is a unit times a Laurent monomial: the conclusion of Statement M for `(K, V)`. The book proves this, and the main line does not prove it yet. -/
-def StatementMOfLM (k : Type u) [Field k] : Prop :=
-  ∀ (κ : Type u) [Field κ] [Algebra k κ] (K : Type u) [Field K] [Algebra k K],
-    IsFunctionField k K → ∀ (V : ValuationSubring K) (v : Valuation K ℝ≥0),
-      (∀ a, v a ≤ 1 ↔ a ∈ V) → (∀ c : k, algebraMap k K c ∈ V) →
-      ∀ σ : K →ₐ[k] HahnSeries ℝ κ, (∀ a, absVal (σ a) = v a) → HasLM σ.fieldRange →
-        ∀ (A : Subalgebra k K), IsAffineModel A → (∀ a ∈ A, a ∈ V) →
-          ∀ (Ψ : Finset K), (∀ ψ ∈ Ψ, ψ ≠ 0) →
-            ∃ (B : Subalgebra k K) (R : Subring K), A ≤ B ∧ IsAffineModel B ∧
-              (∀ b ∈ B, b ∈ V) ∧ (R : Set K) = centerLocalRing V B ∧
-              ∃ (_ : IsRegularLocalRing R) (s : Finset R), IsRegularSystemOfParameters s ∧
-                ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ s, (x : K) ^ e x
-
-/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Lemma 13.1.8, Theorems 13.3.7 and 13.4.5, Theorem 17.1.6, Proposition 17.2.2 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, then Proposition 14.1.1(b) and Theorem 13.1.11. -/
+/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Lemma 13.1.8, Theorems 13.3.7 and 13.4.5, Theorem 17.1.6, Proposition 17.2.2 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, then Proposition 14.1.1(b). -/
 structure MonomializationInputs (p n : ℕ) (k : Type u) [Field k] [PerfectField k] [CharP k p] :
     Prop where
   /-- Theorem 13.4.5 in every big field, which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`). -/
@@ -83,8 +70,6 @@ structure MonomializationInputs (p n : ℕ) (k : Type u) [Field k] [PerfectField
   /-- Proposition 14.1.1(b), isometric embeddings into every big field. -/
   hasIsometricEmbeddings :
     ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → HasIsometricEmbeddings k κ
-  /-- Theorem 13.1.11, LM gives the conclusion of Statement M. -/
-  statementMOfLM : StatementMOfLM k
 
 /-- A field `κ` as in Proposition 14.1.1 exists: the algebraic closure of the field of rational functions `k(x_1, x_2, ...)` in countably many variables is algebraically closed and of infinite transcendence degree over `k`. -/
 theorem exists_isBigFieldConstants (k : Type u) [Field k] :
@@ -102,7 +87,7 @@ theorem exists_isBigFieldConstants (k : Type u) [Field k] :
 
 /-- Theorem 17.5.1, Statement M over perfect fields, for one `n`. Let `k` be a perfect field of characteristic `p` and `n ≥ 0`. If Statements O and X hold in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds, then `M_n(k)` holds.
 
-The proof is the book's. A valuation ring `V` of rank one gives a real absolute value `v` with valuation ring `V`, trivial on `k` and nontrivial, so `K` is not algebraic over `k` and `1 ≤ trdeg_k K ≤ n`. An isometric embedding into the big field (Proposition 14.1.1(b)) has an image of the same transcendence degree, which has LM by Corollary 17.4.2 (`lm_of_statements`), and Theorem 13.1.11 gives the conclusion. The results that the book proves and the main line does not prove yet are the hypothesis `h`. -/
+The proof is the book's. A valuation ring `V` of rank one gives a real absolute value `v` with valuation ring `V`, trivial on `k` and nontrivial, so `K` is not algebraic over `k` and `1 ≤ trdeg_k K ≤ n`. An isometric embedding into the big field (Proposition 14.1.1(b)) has an image of the same transcendence degree, which has LM by Corollary 17.4.2 (`lm_of_statements`), and Theorem 13.1.11 (`statementM_of_hasLM`) gives the conclusion. The results that the book proves and the main line does not prove yet are the hypothesis `h`. -/
 theorem monomialization_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k] [PerfectField k]
     [CharP k p]
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
@@ -165,6 +150,6 @@ theorem monomialization_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Fiel
       (Algebra.trdeg k K).toNat
       (Nat.one_le_iff_ne_zero.2 fun h0 => hpos (by rw [hm, h0, Nat.cast_zero]))
       (by exact_mod_cast hm ▸ hn) _ hfun (htr.trans hm)
-  exact h.statementMOfLM κ K hK V v hvV hkV σ hσ hLM A hA hAV Ψ hΨ
+  exact statementM_of_hasLM V v hvV σ hσ hLM A hA hAV Ψ hΨ
 
 end Singularity.Monomialization

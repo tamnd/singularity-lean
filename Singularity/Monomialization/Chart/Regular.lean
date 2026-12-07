@@ -21,6 +21,7 @@ The proof follows the book. The local ring `R_B` of an affine model `B` is local
 * `essFiniteType_localRing`: `R_B` is essentially of finite type over `k`.
 * `residueHom`: the residue map `R_B → κ`, with kernel the maximal ideal (`residueHom_eq_zero_iff`).
 * `IsRegularLocalChart.isRegularLocalRing`, `IsRegularLocalChart.ringKrullDim_ring`, `IsRegularLocalChart.isRegularSystemOfParameters`: Lemma 13.1.8(a).
+* `IsRegularLocalChart.coords_injective`: the coordinates `z, y` are `r + c` distinct elements of `R`.
 * `IsRegularLocalChart.trdeg_residueField`: the residue field of `R` has transcendence degree `s` over `k`.
 -/
 
@@ -285,6 +286,19 @@ theorem isRegularSystemOfParameters [IsLocalRing C.ring] [DecidableEq C.ring] :
   rw [ringKrullDim_ring hC] at hge ⊢
   have : C.r + C.c ≤ (Finset.univ.image (coords hC)).card := by exact_mod_cast hge
   exact_mod_cast le_antisymm hle this
+
+/-- The coordinates `z, y` of a regular local chart are `r + c` distinct elements of its ring `R`, since they form a regular system of parameters of a ring of dimension `r + c` (Lemma 13.1.8(a)). -/
+theorem coords_injective : Function.Injective (coords hC) := by
+  classical
+  have := IsRegularLocalChart.isLocalRing hC
+  have h := (IsRegularLocalChart.isRegularSystemOfParameters hC).2
+  rw [IsRegularLocalChart.ringKrullDim_ring hC] at h
+  have hcard : (Finset.univ.image (IsRegularLocalChart.coords hC)).card =
+      (Finset.univ : Finset (Fin C.r ⊕ Fin C.c)).card := by
+    rw [Finset.card_univ, Fintype.card_sum, Fintype.card_fin, Fintype.card_fin]
+    exact_mod_cast h
+  exact fun a b hab => Finset.injOn_of_card_image_eq hcard (Finset.mem_coe.2 (Finset.mem_univ a))
+    (Finset.mem_coe.2 (Finset.mem_univ b)) hab
 
 end IsRegularLocalChart
 
