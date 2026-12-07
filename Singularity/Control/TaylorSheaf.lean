@@ -103,15 +103,14 @@ theorem taylorIdealSheaf_of_taylorIdealOnLocus [IsNoetherian X] {p : ℕ}
     rw [stalkIdeal_sup, h4, stalkIdeal_comap]
     exact sup_eq_left.mpr (le_taylorCoeffIdeal hτ.constantCoeff_eq _)
 
-/-- Proposition 9.3.5(1) and (2) of Volume 10 of the handbook, the step, with Proposition 9.3.5(1) in the form of the book. Let `X` be an integral normal Noetherian scheme, `π` an ideal sheaf whose support is nowhere dense, and `s` and `J` admissible ideals. Given Propositions 6.2.5(1), (2), 6.2.10(1) and Proposition 9.3.5(1), there is an admissible ideal `s'` such that every normalized blowup along `s'` has the property `IsStepAt` at every point of the link. -/
+/-- Proposition 9.3.5(1) and (2) of Volume 10 of the handbook, the step, with Proposition 9.3.5(1) in the form of the book. Let `X` be an integral normal Noetherian scheme, `π` an ideal sheaf whose support is nowhere dense, and `s` and `J` admissible ideals. Given Propositions 6.2.10(1) and 9.3.5(1), there is an admissible ideal `s'` such that every normalized blowup along `s'` has the property `IsStepAt` at every point of the link. -/
 theorem exists_isStepAt_of_taylorIdealOnLocus [IsIntegral X] [IsNoetherian X]
     (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     {p : ℕ} {π s J : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
     (hs : IsAdmissible π s) (hJ : IsAdmissible π J)
-    (hU : NormalizedBlowupUniversal.{u}) (hC : NormalizedBlowupComposition X)
-    (hT : TaylorIdealOnLocus p π s J) :
+    (hC : NormalizedBlowupComposition X) (hT : TaylorIdealOnLocus p π s J) :
     ∃ s' : X.IdealSheafData, IsAdmissible π s' ∧ ∀ (Y : Scheme.{u}) (f : Y ⟶ X),
       IsNormalizedBlowup f s' → ∀ w : LinkPoint X π, IsStepAt p f π s J w.toBethPoint :=
-  exists_isStepAt hnormal hπ hs hJ hU hC (taylorIdealSheaf_of_taylorIdealOnLocus hT)
+  exists_isStepAt hnormal hπ hs hJ hC (taylorIdealSheaf_of_taylorIdealOnLocus hT)
 
 end Singularity
