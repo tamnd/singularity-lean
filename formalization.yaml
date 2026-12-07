@@ -52990,6 +52990,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.7(2) of the handbook (map node SG0V10230B): every algebraic extension of an F-finite field is in class (FU).'
+    - name: Singularity.isFFiniteField_of_essFiniteType
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 3.2.4(c) of the handbook, used for Proposition 23.2.7(3): a finitely generated extension of an F-finite field is F-finite.'
+    - name: Singularity.isFU_of_separablyGenerated
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.7(3) of the handbook (map node SG0V10230B): a field containing a set T, of any cardinality, algebraically independent over an F-finite field F with K/F(T) separable algebraic is in class (FU).'
     - name: Singularity.pClosure
       kind: definition
       status: proved
