@@ -90,6 +90,7 @@ import Singularity.Flows.Thick
 import Singularity.Charts.Large
 import Singularity.Charts.Stable
 import Singularity.Charts.Questions
+import Singularity.Charts.HahnField
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.FU
@@ -114,7 +115,7 @@ A file of the main line goes in one folder for each part of the book (see `docs/
 * Valuations, extensions, the henselization and immediate extensions of Chapter 4, as definitions (`Singularity/Monomialization/Valuation`).
 * The big field `Ω` of Proposition 14.1.1 and function fields in it, Definition 13.1.1 (`Singularity/Monomialization/Basic`), the condition `LM_d(Ω)` of Definition 13.1.7 (`Singularity/Monomialization/Chart`), terminal pairs, one variable states and the one variable property, Definitions 14.2.1 to 14.3.2 (`Singularity/Monomialization/Induction`), the disc, the potential, resolving charts, power approximants and Krasner pairs of Chapter 15 (`Singularity/Monomialization/OneVariable`), bounded derivations, Definition 17.1.1 (`Singularity/Monomialization/Thick`), and the open Statements O, X and T, Statements 16.5.6, 16.6.4 and 17.2.9 (`Singularity/Monomialization/Statements`).
 * The reduction to local statements of Chapter 8: strong resolutions of a pair, monomial principalization and boundary pairs (`Singularity/Reduction`).
-* The vocabulary of stable charts of Chapters 20 and 21 beyond Statement C (`Singularity/Charts`).
+* The Hahn field of Chapter 5, and the vocabulary of stable charts of Chapters 20 and 21 beyond Statement C (`Singularity/Charts`).
 * The main theorem of Chapter 22 and the questions of Section 25.2 (`Singularity/MainTheorem`).
 * The arcs of `z ^ p = f` over a perfect field, `arc_lift_iff` (`Singularity/General/G11Arcs/PthPower.lean`). This file imports only Mathlib, and the main line imports it so that the record of each build has this theorem.
 -/
