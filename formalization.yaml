@@ -939,6 +939,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 12.3.1 for the unit ideal, from Propositions 12.1.4 and 12.2.6: the blowup of X along an ideal with the support of B is proper with regular source, the preimage of B is an snc divisor and the unit ideal is monomial along it. The conclusion of Proposition 12.1.4, where global property (R) enters, is a hypothesis, since it needs Proposition 12.1.2, the toric step and the composition lemma for normalized blowups.'
+    - name: Singularity.OneBlowup.isInvertibleInverseImage_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. An invertible inverse image stays invertible along a morphism that is injective on stalks into a scheme whose local rings are domains. Used in the proof of Proposition 8.1.10.'
+    - name: Singularity.OneBlowup.oneBlowup_of_integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 8.1.10, descent from the normalization: a strong resolution of X1 whose composite to the normalization is a blowup descends by Proposition 12.2.6 to a strong resolution of (X, B) by one blowup. The components of X1, the passage from normalized to honest blowups and the composition lemma for normalized blowups (Steps 1 to 3) are hypotheses.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
