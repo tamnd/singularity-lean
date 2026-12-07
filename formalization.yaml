@@ -53678,3 +53678,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.1.4(d) of the handbook: for a prime p of O with convex subgroup Delta, the localization O_p is the coarsening along Delta, its maximal ideal meets O in p, its value group is Gamma/Delta, the image O/p of O in kappa(p) is a valuation ring with value group Delta, and O is the preimage of O/p. The converse is Singularity.ValuationSubring.liftResidue. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_isPseudoCauchy_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(a) of the handbook (Kaplansky): an element x of an immediate extension (L, w) of (K, v) that is not in K is a limit of a pseudo-Cauchy sequence in K without a limit in K. The sequence is indexed by the records of a well-ordering of K, ApproxRecord K W x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isMaximallyComplete_of_forall_exists_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.6.5(a) of the handbook, the direction if: a valued field in which every pseudo-Cauchy sequence has a limit is maximal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.KaplanskyLimitExtension
+      kind: statement
+      status: known
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(c) and (d) of the handbook (Kaplansky, [Kap42, Theorems 2 and 3]), as a named input: a pseudo-Cauchy sequence without a limit in K has a limit in an immediate extension. The book proves (c) and cites (d); neither is proved in Lean. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.isMaximallyComplete_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.6.5(a) of the handbook: given the named input KaplanskyLimitExtension, a valued field is maximal if and only if every pseudo-Cauchy sequence in it has a limit in it. The axioms are propext, Classical.choice and Quot.sound.'
