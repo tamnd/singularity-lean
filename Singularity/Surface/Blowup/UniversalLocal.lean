@@ -33,11 +33,6 @@ the sense of the universal property [Stacks, Tag 0806], with the three fields of
 
 ## Main results
 
-* `Singularity.isInvertibleInverseImageAt_comp_iff`: for an open immersion `ι : T' ⟶ T`, the
-  condition of `Singularity.IsInvertibleInverseImage` for `ι ≫ g` at `t` is the condition for `g`
-  at `ι t`.
-* `Singularity.IsInvertibleInverseImage.comp_of_isOpenImmersion`: the restriction of an invertible
-  inverse image to an open subscheme is invertible.
 * `Singularity.idealChart_fg`, `Singularity.isNoetherianRing_idealChart`: the chart `A[I/x]` of a
   finitely generated ideal is a finitely generated `A`-algebra, and it is Noetherian if `A` is.
 * `Singularity.Algebra.isLocallyNoetherian_blowupScheme`: the blowup of a Noetherian affine scheme
@@ -68,39 +63,6 @@ universe u
 open AlgebraicGeometry CategoryTheory Limits
 
 namespace Singularity
-
-/-! ### The condition on an open subscheme -/
-
-section OpenImmersion
-
-variable {X T T' : Scheme.{u}}
-
-/-- Let `ι : T' ⟶ T` be an open immersion, let `g : T ⟶ X` be a morphism and let `D` be an ideal
-sheaf on `X`. At a point `t` of `T'`, the condition of `Singularity.IsInvertibleInverseImage` for
-`ι ≫ g` holds if and only if the condition for `g` holds at `ι t`. The reason is that the stalk map
-of `ι` at `t` is an isomorphism. -/
-theorem isInvertibleInverseImageAt_comp_iff (ι : T' ⟶ T) [IsOpenImmersion ι] (g : T ⟶ X)
-    (D : X.IdealSheafData) (t : T') :
-    (∃ a ∈ nonZeroDivisors (T'.presheaf.stalk t),
-      (stalkIdeal D ((ι ≫ g) t)).map ((ι ≫ g).stalkMap t).hom = Ideal.span {a}) ↔
-      ∃ a ∈ nonZeroDivisors (T.presheaf.stalk (ι t)),
-        (stalkIdeal D (g (ι t))).map (g.stalkMap (ι t)).hom = Ideal.span {a} := by
-  have e : (stalkIdeal D ((ι ≫ g) t)).map ((ι ≫ g).stalkMap t).hom =
-      ((stalkIdeal D (g (ι t))).map (g.stalkMap (ι t)).hom).map (ι.stalkMap t).hom := by
-    rw [Ideal.map_map, Scheme.Hom.stalkMap_comp]
-    rfl
-  rw [e]
-  exact exists_mem_nonZeroDivisors_map_equiv_iff
-    (asIso (ι.stalkMap t)).commRingCatIsoToRingEquiv _
-
-/-- Let `ι : T' ⟶ T` be an open immersion. If the inverse image of `D` under `g : T ⟶ X` is
-invertible, then the inverse image of `D` under `ι ≫ g` is invertible. -/
-theorem IsInvertibleInverseImage.comp_of_isOpenImmersion {g : T ⟶ X} {D : X.IdealSheafData}
-    (hg : IsInvertibleInverseImage g D) (ι : T' ⟶ T) [IsOpenImmersion ι] :
-    IsInvertibleInverseImage (ι ≫ g) D := fun t =>
-  (isInvertibleInverseImageAt_comp_iff ι g D t).2 (hg (ι t))
-
-end OpenImmersion
 
 /-! ### The charts of a finitely generated ideal are finitely generated algebras -/
 
