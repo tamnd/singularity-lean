@@ -120,6 +120,8 @@ import Singularity.Algebra.PurelyInseparableSurface
 import Singularity.Curves.Affine
 import Singularity.Scheme.Components
 import Singularity.Scheme.Reduction
+import Singularity.Scheme.OneBlowup
+import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.RegularLocus
 import Singularity.Scheme.SmoothRegular
 import Singularity.Scheme.RegularSmooth
