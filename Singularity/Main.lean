@@ -94,6 +94,7 @@ import Singularity.Charts.HahnField
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.FU
+import Singularity.AllFields.FUExamples
 import Singularity.AllFields.PClosure
 import Singularity.AllFields.Questions
 import Singularity.AllFields.SeparableDescent
