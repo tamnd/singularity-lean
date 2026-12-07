@@ -48954,3 +48954,203 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.105.53, part 2, Corollary 9.118.12, part 3, and Remark 9.118.18 of the handbook. Target T5 as in T5QFChain.targetT5_of_qfChainChoices'' (the leaves, with the corrected leaf QFChainChoices for R-L9100) with the leaf SeparableNoGoodPairTauTwo (HR-NG2) replaced by NarrowMGTwoFree and ChangeOfValueBasis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.localUniformizationPthRootStep_iff_forall_at
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.1, part 1, for Target T7. LocalUniformizationPthRootStep p n holds if and only if, for each field of the class and each valuation of rank one with residue field k that has local uniformization, the step holds for each a that is not a p-th power over that valuation. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.forall_valuation_of_localUniformizationPthRootStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.1, part 2, for Target T7. For a fixed field K and element a, Target T7 gives the step for a over each valuation of K of rank one with residue field k that has local uniformization. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.regularCenterPthRootStep_iff_forall_at
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.1, part 1, for Target T7 with a regular center. RegularCenterPthRootStep p n holds if and only if the step with a regular center holds over each valuation of the class. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.forall_valuation_of_regularCenterPthRootStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.1, part 2, for Target T7 with a regular center. For a fixed field K and element a, the statement gives the step for a over each valuation of K of rank one with residue field k. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.propertyMObstructedStep_iff_forall_at
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.1, part 1, for the open part of the form M. PropertyMObstructedStep p r holds if and only if the obstructed step holds over each valuation of the class with rational rank r and the property M. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.propertyMPthRootStep_iff_forall_at
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.1, part 1, for the form M of Target T7. For a prime p, PropertyMPthRootStep p r holds if and only if the obstructed step holds over each valuation of the class with rational rank r and the property M. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.forall_valuation_of_propertyMObstructedStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.1, part 2, for the open part of the form M. For a fixed field K and element a, the Prop gives the obstructed step for a over each valuation of the class. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.not_forall_of_exists
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.1, the logic. A statement P(V) for one V with H(V) does not give P(V) for each V with H(V). So a proof for one chosen valuation does not prove a statement that quantifies over each valuation. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.twist_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.2, part 1. The twists of K(t) over K with t to c t compose as a group homomorphism: the twist by c after the twist by d is the twist by c d. With twist_one and twist_inv this gives that each twist is an automorphism. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.monoTwist_X
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.2, part 1. The monomial twist sends t to x^n t. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.monoTwist_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.2, part 1. The monomial twists satisfy φ_n ∘ φ_m = φ_(n + m). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.monoTwist_neg
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.2, part 1. The inverse of φ_n is φ_(-n). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.comap_twist_apply_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.2, part 2. The twisted valuation ν ∘ φ agrees with ν on K, so ν_n(x_i) = ν(x_i). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.comap_monoTwist_X
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.2, part 2. In multiplicative notation, ν_n(t) is the product of ν(x_i)^(n_i) and ν(t), that is τ_n = w(n) + τ. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.range_comap_twist
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.2, part 2. For a ring automorphism φ of a field, ν ∘ φ has the same set of values as ν, so the value group does not change. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.twist_a
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.2, part 3. The twist by c sends a = (x₁^p + x₁)/(t^(p^2) - t) to (x₁^p + x₁)/((c t)^(p^2) - c t). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.twist_ne_pow_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.2, part 3. For a ring automorphism φ of a field, a is not a p-th power if and only if φ(a) is not a p-th power. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.memZInv_add_int
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.2, part 2. If c is in ℤ[1/p], then c + n is in ℤ[1/p] for each integer n. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.twistValue_mem_span_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Theorem 11.63.3, part 1. For γ₁, γ₂, γ₃ linearly independent over ℚ, τ_n is in ℚ γ₁ if and only if (n₂, n₃) = (-c₂, -c₃). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.twist_bad_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Theorem 11.63.3, part 1. For γ₁ > 0, τ_n > 0 and τ_n in ℚ γ₁ if and only if n₂ = -c₂, n₃ = -c₃ and n₁ > -c₁. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.twist_bad_empty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Theorem 11.63.3, part 1. If c₂ or c₃ is not an integer, no twist has τ_n in ℚ γ₁. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.exists_twist_avoiding_tie
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Theorem 11.63.3, part 4, the arithmetic. For positive γ₁, γ₂, γ₃ linearly independent over ℚ, there is a twist with τ_n > 0, τ_n not in ℚ γ₁ and the coordinates (c₂ + n₂, c₃ + n₃) off the line ℚ (0, 1). The step and the good ring of parts 3 and 4 are not in Lean. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.example_11_63_6_1
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Example 11.63.6, part 1. For τ = γ₁, the twists n = (0, 0, 1) and n = (0, 1, 0) move τ off ℚ γ₁. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.example_11_63_6_2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Example 11.63.6, part 2. For p ≥ 3 and c₂ = 2/p, c₂ + n₂ is never 0, so no twist has τ_n in ℚ γ₁. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.exercise_11_63_1
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Exercise 1. For p = 3 and n = (0, 0, 1), the twisted element is (x₁^3 + x₁)/((x₃ t)^9 - x₃ t), and φ_n ∘ φ_(-n) is the identity. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.exercise_11_63_2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Exercise 2. For τ = 2 γ₁ - γ₂ + 3 γ₃, τ_n > 0 and τ_n in ℚ γ₁ if and only if n = (n₁, 1, -3) with n₁ ≥ -1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.exercise_11_63_2_line
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Exercise 2, the tie line for n = 0. τ is not in ℚ γ₁, and the tie line ℚ (-1, 3) is not ℚ (0, 1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.minpoly_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.4, part 1. If b is not a p-th power, the minimal polynomial of b over K^p is X^p - b^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.coeff_unique
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.4, part 1. If b is not a p-th power, the coefficients c_j of the sum of c_j^p b^j for j < p are unique. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.derivation_eq_phiG_smul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.4, part 1. For each derivation δ, δ g = φ_g δ b for g the sum of c_j^p b^j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.kaehler_eq_phiG_smul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.4, part 1. dg = φ_g db in the Kähler differentials. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.phiG_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.4, part 1. If b is not a p-th power and g is not a p-th power, then φ_g is not 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.logJacobian_eq_map
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.4, part 2. J_D(g) = φ_g J_D(b) for each subring R and each set D of derivations. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.logJacobian_isPrincipal_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.4, part 2. J_D(g) is generated by one element if and only if J_D(b) is. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.adjoin_eq_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.4, part 3. If b is not a p-th power and g is in K^p(b) but not in K^p, then K^p(g) = K^p(b). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.exercise_11_63_4
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Exercise 4. For g = b^2 + c^p b, J_D(g) = (2 b + c^p) J_D(b), and for p ≥ 3 and b not a p-th power, J_D(g) is generated by one element if and only if J_D(b) is. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.span_pair_isPrincipal_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Exercise 3. For a local ring R with R → K injective, the R-module (α, β)R of K is generated by one element if and only if α is in Rβ or β is in Rα. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.span_pair_isPrincipal_iff_div
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Exercise 3, with quotients. (α, β)R is generated by one element if and only if α/β or β/α is in R. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.ValuationSubring.span_pair_isPrincipal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Over a valuation ring each module (α, β)A is generated by one element. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.exercise_11_63_3_example
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Exercise 3, the example. In the local ring of k[y₁, y₂] at the origin, the module (y₁, y₂)R is not generated by one element. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.span_deriv_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.5, part 2. If δ_jV is not 0 and δ_j''V/δ_jV is in R, the module generated by δ_j b, δ_j'' b and two zeros is δ_jV (Φ^p - ρ, Δ)R. The claim Δ ≠ 0 is not in Lean. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.prop_11_63_5_part3
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.5, part 3, the criterion. For a local ring R, the module J is generated by one element if and only if Φ^p = ρ, (Φ^p - ρ)/Δ is in R, or Δ/(Φ^p - ρ) is in R. The step and the good ring are not in Lean. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.prop_11_63_5_part4
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.5, part 4. Under explicit hypotheses on the values, v(Z₅) = 1, v(ρ) = v(x₃^(p^2)), the residue of ρ/x₃^(p^2) is 1, and Φ₂^p - ρ and Δ have values larger than that of x₃^(p^2) in additive notation. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.tail_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.5, part 4. If γ₂ > γ₃, the tail x₃^p x₂^(p(p - 1)) of Φ₂^p has a larger value than x₃^(p^2). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.residue_relation_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.5, part 4, the last claim. For an invertible matrix N over k, the relation of residues holds for N ω if and only if it holds for ω. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.exists_e3
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.5, part 5. If p^2 γ is in a subgroup G, there is e₃ ≥ 1 with e γ in G exactly when e₃ divides e, and e₃ is 1, p or p^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.Delta_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Exercise 5, the factor. Δ = M ε, and ε is a unit of the valuation ring when the residue of the minor is not 0 and v(w_Vj) = 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.span_pair_unit_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Exercise 5, the module. If Δ = ε M with a unit ε of R, then (α, Δ)R = (α, M)R. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.example_11_63_7_span
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Example 11.63.7. J_Y(b) = u₂ (Φ₂^p, u₁/u₂)R = (u₂ Φ₂^p, u₁)R. The non-divisibility of the two generators is not in Lean. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.example_11_63_7_chart
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Example 11.63.7, the chart. In characteristic p, on the chart x₂ = y x₃, Φ₂^p = x₃^(p^2) (1 + y^(p(p - 1))), a unit times a monomial. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'

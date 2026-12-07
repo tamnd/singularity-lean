@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+- Add `Singularity/Valuation/T7ValuationChoice`, the Lean work on Section 11.63 for Target T7 (issue #685, box B7): the quantifier logic of Proposition 11.63.1, the monomial twists of Lemma 11.63.2 and the arithmetic of Theorem 11.63.3, Lemma 11.63.4, the algebra of Proposition 11.63.5, parts 2 to 5, Examples 11.63.6 and 11.63.7, and Exercises 1 to 5. The geometry enters as explicit hypotheses, and Problem 11.63.9 stays open.
+
 ## 0.10.46 - 2026-12-07
 
 This release adds three modules for Target T5 (milestone S13, issue #678). T5QFChain proves that the old leaf QFChainSettingH fails in the setting of the handbook, and replaces it with the corrected leaf QFChainChoices. T5SepNGTauTwo reduces the leaf HR-NG2 to (O2) = ∅ and (MG)₂. T5SepCellTwoArithmetic proves the elementary arithmetic of handbook Section 9.120.
