@@ -242,6 +242,12 @@ theorem le_adjoinOne (L : IntermediateField k (HahnSeries ℝ κ)) (U : HahnSeri
 theorem mem_adjoinOne_self : U ∈ adjoinOne L U :=
   IntermediateField.subset_adjoin k _ (Or.inr ⟨(), rfl⟩)
 
+/-- If `L ⊆ M` and `a ∈ M`, then `L(a) ⊆ M`. -/
+theorem adjoinOne_le {M : IntermediateField k (HahnSeries ℝ κ)} (hL : L ≤ M) (ha : a ∈ M) :
+    adjoinOne L a ≤ M :=
+  IntermediateField.adjoin_le_iff.2 (Set.union_subset (fun _ hx => hL hx)
+    (Set.range_subset_iff.2 fun _ => ha))
+
 /-- Every element of `L(a)` is algebraic over `L` when `a` is. -/
 theorem isAlgebraic_of_mem_adjoinOne (ha : IsAlgebraic L a) {x : HahnSeries ℝ κ}
     (hx : x ∈ adjoinOne L a) : IsAlgebraic L x := by

@@ -13,6 +13,7 @@ The results hold for any subfields `F ⊆ F'` of `Ω` and any `U`; the book stat
 
 ## Main results
 
+* `isAlgebraic_of_mem_roots`: a root of `ψ ∈ F[Y]` in `Ω` is algebraic over `F`.
 * `pot_map_inclusion_le`: Proposition 15.1.5(d), `pot(F', U, ψ) ≤ pot(F, U, ψ)` for `F ⊆ F'`.
 * `disc_sub`: Proposition 15.1.5(e), `B_F(U - a) = B_F(U) - a` for `a ∈ F`.
 * `pot_comp_X_add_C`: Proposition 15.1.5(e), `pot(F, U - a, ψ(Y + a)) = pot(F, U, ψ)`.
@@ -37,6 +38,13 @@ theorem roots_comp_X_add_C (p : (HahnSeries ℝ κ)[X]) (b : HahnSeries ℝ κ) 
   simp only [map_one, one_mul] at h
   rw [← h, Multiset.map_map]
   simp
+
+/-- A root of `ψ ∈ F[Y]` in `Ω` is algebraic over `F`. -/
+theorem isAlgebraic_of_mem_roots {ψ : F[X]} {τ : HahnSeries ℝ κ}
+    (hτ : τ ∈ (ψ.map (algebraMap F (HahnSeries ℝ κ))).roots) : IsAlgebraic F τ := by
+  obtain ⟨hψ0, hroot⟩ := mem_roots'.1 hτ
+  exact ⟨ψ, fun h0 => hψ0 (by rw [h0, Polynomial.map_zero]),
+    by rw [aeval_def, eval₂_eq_eval_map]; exact hroot⟩
 
 /-- Proposition 15.1.5(d): if `F ⊆ F'`, then `pot(F', U, ψ) ≤ pot(F, U, ψ)` for `ψ ∈ F[Y]` read in `F'[Y]`. -/
 theorem pot_map_inclusion_le (h : F ≤ F') (ψ : F[X]) :

@@ -55525,11 +55525,19 @@ status:
     - name: Singularity.Monomialization.HenselizationInClosure
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H1) of the handbook, as a named hypothesis: when Omega is separably closed, as the book assumes, the henselization l^h lies in the closure of l for every subfield l. It can fail when Omega is not separably closed. The proposition is not proved here.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H1) of the handbook, as a named hypothesis: when kappa is algebraically closed, so that Omega is algebraically closed as the book assumes, the henselization l^h lies in the closure of l for every subfield l. It can fail for other kappa. The proposition is not proved here.'
     - name: Singularity.Monomialization.le_henselizationIn
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook: l lies in its henselization l^h.'
+    - name: Singularity.Monomialization.henselization_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 of the handbook, in part: for subfields F in F2 of a field Omega, the henselization F^h lies in F2^h. For a in F2 this gives the inclusion F^h(a) in F(a)^h of (H5).'
+    - name: Singularity.Monomialization.henselizationIn_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 of the handbook, in part, in the big field: F in F2 gives F^h in F2^h.'
     - name: Singularity.Monomialization.not_mem_henselizationIn
       kind: theorem
       status: proved
@@ -55537,11 +55545,11 @@ status:
     - name: Singularity.Monomialization.distance_henselizationIn
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.3(b) of the handbook: dist(U, l^h) = dist(U, l) for Omega separably closed, from (H1) as a named hypothesis.'
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.3(b) of the handbook: dist(U, l^h) = dist(U, l) for kappa algebraically closed, from (H1) as a named hypothesis.'
     - name: Singularity.Monomialization.IsState.disc_henselizationIn
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.3(c) of the handbook: B_l(U) = B_{l^h}(U) for a state (l, U) and Omega separably closed, from (H1) as a named hypothesis.'
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.1.3(c) of the handbook: B_l(U) = B_{l^h}(U) for a state (l, U) and kappa algebraically closed, from (H1) as a named hypothesis.'
     - name: Singularity.Monomialization.measure_wellFounded
       kind: theorem
       status: proved
@@ -55766,14 +55774,26 @@ status:
       kind: statement
       status: known
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.5.2 of the handbook in one big field, descent from l(a): small resolving charts over l(a) with U^q - a = beta r give RC(l, U, psi) when a is an isolated simple root of its minimal polynomial at radius rho. The book proves it. This is a definition of a proposition.'
-    - name: Singularity.Monomialization.TameStep
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.5.3 of the handbook in one big field, the tame step: under LM_d and RC for all states of smaller measure, a Krasner pair (a, 0) gives RC(l, U, psi) when the first measure entry is positive. The book proves it, with Lemma 17.3.1(c) as its measure drop. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.rootDegreeSum_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.4.4(b) of the handbook, progress: for kappa algebraically closed, with (H1), if a is algebraic over l with |U - a| < delta, a lies in l^h(tau) for every tau algebraic over l with |U - tau| < delta, and pot(l(a), U, psi) > 0, then rds(l(a), psi(Y + a)) < rds(l, psi).'
+    - name: Singularity.Monomialization.IsKrasnerPair.measure_comp_X_add_C_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.3.1(c) of the handbook, bookkeeping for case T: for kappa algebraically closed, with (H1), a Krasner pair (a, 0) and a positive first measure entry give mu(l(a), U - a, psi(Y + a)) < mu(l, U, psi).'
+    - name: Singularity.Monomialization.IsKrasnerPair.resolvingChartsExist
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Steps 5 and 6 of the proof of Theorem 15.5.3 of the handbook: resolving charts over l(a) with U^q - a = beta r and beta a monomial with |beta| < delta^q are made small by Lemma 15.5.1(b) and descend to RC(l, U, psi) by Lemma 15.5.2.'
+    - name: Singularity.Monomialization.IsKrasnerPair.resolvingChartsExist_of_tame
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.5.3 of the handbook in one big field, the tame step: for kappa algebraically closed, with (H1), under LM_d and RC for all states of smaller measure, a Krasner pair (a, 0) gives RC(l, U, psi) when the first measure entry is positive, from Lemmas 15.2.4, 15.5.1(b), 15.5.2 and 17.3.1(c).'
     - name: Singularity.Monomialization.MeasureInductionInputs
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results of Chapter 15 that the proof of Theorem 17.3.2 uses and the main line does not prove yet: Theorem 15.2.3, Lemma 15.4.4(a), Theorem 15.4.5, Lemmas 15.5.1(b) and 15.5.2 and Theorem 15.5.3.'
+      note: 'Milestone M3, issue #1433. Volume 10, the results of Chapter 15 that the proof of Theorem 17.3.2 uses and the main line does not prove yet: Theorem 15.2.3, Lemma 15.4.4(a), Theorem 15.4.5 and Lemmas 15.5.1(b) and 15.5.2.'
     - name: Singularity.Monomialization.aeval_map_inclusion
       kind: lemma
       status: proved
@@ -55805,7 +55825,7 @@ status:
     - name: Singularity.Monomialization.resolvingChartsExist_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.3.2 of the handbook in one big field, the measure induction: for 2 <= p, LM_d and Statements O and X in transcendence degree d give RC(l, U, psi) for every state (l, U) with trdeg_k l = d and every non-zero psi, from Theorem 15.2.3, Lemma 15.4.4(a), Theorem 15.4.5, Lemmas 15.5.1(b) and 15.5.2, Theorem 15.5.3 and Lemma 17.3.1(a) and (b). Used by Theorem 17.4.1.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.3.2 of the handbook in one big field, the measure induction: for 2 <= p, LM_d and Statements O and X in transcendence degree d give RC(l, U, psi) for every state (l, U) with trdeg_k l = d and every non-zero psi, for kappa algebraically closed, from Theorem 15.2.3, Lemma 15.4.4(a), Theorem 15.4.5, Lemmas 15.5.1(b) and 15.5.2, Theorem 15.5.3 (IsKrasnerPair.resolvingChartsExist_of_tame) with (H1) of Proposition 13.3.2, and Lemma 17.3.1(a) and (b). Used by Theorem 17.4.1.'
     - name: Singularity.Monomialization.IsSeparatingBasisIn
       kind: definition
       status: proved
@@ -55957,7 +55977,7 @@ status:
     - name: Singularity.Monomialization.MonomializationInputs
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Proposition 14.3.5(b), Corollary 14.4.2, Theorem 17.1.6, Proposition 17.2.2 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, and Proposition 14.1.1(b).'
+      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: the inclusion (H1) of Proposition 13.3.2, Proposition 14.3.5(b), Corollary 14.4.2, Theorem 17.1.6, Proposition 17.2.2 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, and Proposition 14.1.1(b).'
     - name: Singularity.Monomialization.exists_isBigFieldConstants
       kind: theorem
       status: proved
@@ -55993,7 +56013,7 @@ status:
     - name: Singularity.resolution_of_perfect_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.5 (which gives Corollary 14.4.2), Lemma 13.1.8(d), Proposition 14.3.5(b), the inputs of Theorem 17.3.2 from Chapter 15 (Theorems 15.2.3, 15.4.5 and 15.5.3 and Lemmas 15.4.4(a), 15.5.1(b) and 15.5.2), Theorem 17.1.6 with Lemma 17.1.2, Proposition 17.2.2, Proposition 14.1.1(b) and Theorem 13.1.11 (Monomialization.MonomializationInputs; Theorems 17.2.3 and 17.3.2 are proved from them) and Steps 1 to 5 of the proof of Theorem 12.3.1 over k, which the book proves, are named hypotheses.'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.5 (which gives Corollary 14.4.2), Lemma 13.1.8(d), Proposition 14.3.5(b), the inclusion (H1) of Proposition 13.3.2, the inputs of Theorem 17.3.2 from Chapter 15 (Theorems 15.2.3 and 15.4.5 and Lemmas 15.4.4(a), 15.5.1(b) and 15.5.2), Theorem 17.1.6 with Lemma 17.1.2, Proposition 17.2.2, Proposition 14.1.1(b) and Theorem 13.1.11 (Monomialization.MonomializationInputs; Theorems 17.2.3 and 17.3.2 are proved from them) and Steps 1 to 5 of the proof of Theorem 12.3.1 over k, which the book proves, are named hypotheses.'
     - name: Singularity.FlowShift
       kind: statement
       status: known
