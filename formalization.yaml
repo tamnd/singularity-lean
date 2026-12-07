@@ -1095,6 +1095,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.1.6(4): on a locally Noetherian scheme, |J|_w < 1 if and only if the centre of w is in the support of J. BethPoint has no kernel point, so the second half is idealNorm_eq_zero_iff: |J|_w = 0 if and only if the stalk of J is in the kernel of the seminorm.'
+    - name: Singularity.LinkPoint.compactSpace
+      kind: instance
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.4.1, compactness: for a quasi-compact locally Noetherian scheme X and an ideal sheaf pi, the normalized link L(X, pi) is compact for the topology given by the norms of ideal sheaves. The Hausdorff half of Theorem 7.4.1 is not proved.'
+    - name: Singularity.BethPoint.ofSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5(4) on an affine open set U: a multiplicative seminorm on Gamma(X, U) bounded by 1 gives a point of X^beth whose seminorm extends it (ofSeminorm_germ).'
     - name: Singularity.isCompact_range_coe_boundedSeminorm
       kind: theorem
       status: proved
