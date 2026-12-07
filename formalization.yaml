@@ -911,6 +911,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 12.2.6, descent of a resolution of X1: the blowup along J that makes pi invertible is the blowup of X along an ideal with the support of B. The scheme-level forms of Lemma 12.2.2 (g is the blowup along J) and Lemma 12.2.4 (ideals inside pi^s descend to X) are hypotheses, since they need Proj of a Rees algebra and the normalization of a scheme.'
+    - name: Singularity.OneBlowup.ne_zero_of_le_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. If an ideal with the radical of a nonzerodivisor lies in the radical of (g), then g is nonzero. A helper for Lemma 12.3.2.'
+    - name: Singularity.OneBlowup.pullbackIdealAt_eq_top_of_not_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Off the preimage of the support of pi, the inverse image of an ideal J with pi inside the radical of J is the unit ideal. The first case of Lemma 12.3.2.'
+    - name: Singularity.OneBlowup.exists_boundarySection_of_controls_everywhere
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 12.3.2 in boundary section form: if I controls J at every point of the link, the inverse image of J on the normalized blowup along step(I, J) is the unit ideal or a monomial of a log chart at every point. Lemma 8.2.4(3), the only if half of Proposition 9.3.5(3), and Proposition 9.1.2(c) with Lemma 9.1.8 are hypotheses, since the step and log blowups are not in the library.'
+    - name: Singularity.OneBlowup.principal_of_controls_everywhere
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 12.3.2: under the same hypotheses the inverse image of J on the normalized blowup along step(I, J) is invertible.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
