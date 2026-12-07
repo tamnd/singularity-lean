@@ -4,6 +4,30 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.0 - 2026-12-08
+
+This release closes milestone M0 of the new main line (issue #1438). Resolution in every dimension, in its one blowup form over F-finite fields, is assembled with no `sorry` from five named fields, and the three local statements and the link inputs are stated. The default build is now only the main line. It also starts milestones M1 (the abstract patching theorem, issue #1431) and M2 (frames and one blowup from property (R), issue #1432).
+
+### Added
+
+- Prove that resolution by one blowup gives a resolution, and the bridges from the integral F-finite form to the F-finite and perfect forms (#1442).
+- State stable charts over F-finite fields, Statement C, and the link inputs `LinkInputsFFinite` (#1444).
+- Add `PatchedKernelsInDim p n` with five fields and prove `resolutionInDim_of_patchedKernelsInDim` with no `sorry` (#1445).
+- State the abstract patching theorem and prove it from Propositions 10.4.2 to 10.4.4 (#1446). Prove the slicing lemma, Lemma 10.3.6 (#1448), and Proposition 10.4.2, spheres give joins (#1452). Propositions 10.4.3 and 10.4.4 are still hypotheses.
+- State frames, property (R) on the link, cube frames, the stable chart relation, the orbit field and the codimension of a link frame (#1447, #1449, #1453).
+- Prove that the regular locus is open over fields and wire the patching at the link to global property (R) (#1451).
+- State property (R) at a point and the step from Statements M, F and C to it, which is Question 8.4.3 of the handbook and is open (#1454).
+- State Theorems 11.2.4 and 8.5.1 and prove them from Statement P (frame patching), Question 8.4.3 and Theorem 12.3.1, given as named hypotheses (#1455). Statement P is coarser than in the handbook and will be split into its parts.
+- Add the patching system of a frame on the link, `LinkFrame.FrameSystem`, and prove Propositions 11.3.6 and 11.4.1 for it (#1457).
+
+### Changed
+
+- The default target `SingularityMain` builds only the import closure of `Singularity/Main.lean`, 47 modules. The 27 modules not on the main line move to `Archive/Singularity` with their names, behind the tag `archive/2026-12-07`, and the library `SingularityArchive` builds everything. A cold build of the main line takes about 200 s (#1450).
+
+### Fixed
+
+- Drop a step in `T9Family` that `gcongr` already closes, which broke the archive build since #770 (#1456).
+
 ### Changed
 
 - The default build is now the main line only: the library `SingularityMain`, the import closure of the new root `Singularity/Main.lean`, with 47 modules. The rest of the library is the archive, which `lake build SingularityArchive` builds. The folders `Bridge`, `Curves`, `Example`, `Fidelity`, `Known` and `Portfolio` moved to `Archive/Singularity` and keep their module names. The tag `archive/2026-12-07` marks the last commit before the change. `docs/layout.md` describes the layout (issue #1438, item L0.5).
