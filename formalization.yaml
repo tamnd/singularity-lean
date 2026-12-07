@@ -47421,7 +47421,7 @@ status:
     - name: Singularity.T5RSplit.QFSettingH
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Definition 9.96.1, Construction 9.96.9 and Lemma 9.100.5 of the handbook, leaf R-L9100. The open parts of Setting (H): a Krasner tower of t over B (IsKrasnerTower) and, for each level of IsQFLevel, the chart refinement with QFTaylorChoice and QFCoeffChoice (IsQFChartRefinement). This is a definition of a proposition, not an axiom. It is open in Lean.'
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.96.1, Construction 9.96.9 and Lemma 9.100.5 of the handbook, leaf R-L9100. The open parts of Setting (H): a Krasner tower of t over B (IsKrasnerTower) and, for each level of IsQFLevel, the chart refinement with QFTaylorChoice and QFCoeffChoice (IsQFChartRefinement). This is a definition of a proposition, not an axiom. It asks for the charts of every pi, so it fails as soon as a level has an element with a second conjugate over F (T5QFChain.not_qfSettingH_of_level). The corrected form is T5QFChain.QFSettingHOne.'
     - name: Singularity.T5RSplit.qfChartChoices_of_settingH
       kind: theorem
       status: proved
@@ -47445,7 +47445,7 @@ status:
     - name: Singularity.T5RSplit.QFChainSettingH
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Construction 9.96.9 and Theorem 9.100.12 of the handbook, leaf R-L9100. For each field of the data of T5-R in krasnerClassGeTwo there is a pair (E_j, t_i) of the data with QFSettingH. This is a definition of a proposition, not an axiom. It is open in Lean.'
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Construction 9.96.9 and Theorem 9.100.12 of the handbook, leaf R-L9100. For each field of the data of T5-R in krasnerClassGeTwo there is a pair (E_j, t_i) of the data with QFSettingH. This is a definition of a proposition, not an axiom. QFSettingH fails on each pair with a level of degree at least 2 (T5QFChain.not_qfSettingH_of_level), which the Krasner pair of the handbook has, so this statement can hold only in degenerate cases. The corrected forms are T5QFChain.QFChainSettingHOne and T5QFChain.QFChainChoices.'
     - name: Singularity.T5RSplit.corollaryInputsQF_of_settingH
       kind: theorem
       status: proved
@@ -47518,6 +47518,58 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, part 2, Corollary 9.105.51, part 4, Corollary 9.100.17, Theorem 9.87.5, Theorem 9.51.2, Corollary 9.99.15 and Theorem 9.112.9 of the handbook. Target T5 from the leaves only: ClassOTwoEmpty (R-CP1), ClassQThreeEmpty (Q3 is empty), ClassORBiM (R-CP3), QFChainSettingH (R-L9100), CompletionNormal, CompletionCoordinateIn (T5-HR.2), SeparableCellTwo (HR-SEP2) and SeparableNoGoodPairTauTwo (HR-NG2). (N1), CompletionKrullDim and SeparableNoGoodPairTauOne are not hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChain.exists_valuation_gt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Step 3, of the handbook. If B has nonzero elements of arbitrarily small value, then some element of B has value above the values of two given nonzero elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChain.not_qfSettingH_of_level
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Steps 3 and 5, and Lemma 9.96.6, part 2, of the handbook. T5RSplit.QFSettingH fails if a level of IsLevel has an element b that generates it over F and has a second conjugate over F. QFSettingH asks for the charts of every pi, and a pi with v(pi) < v(b - beta) in additive notation makes the coefficients of Psi_pi non-integral. The handbook chooses v(pi) at least kappa. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChain.not_qfSettingH_of_levelsHavePropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Theorem 4.1.1 of the handbook. Under LevelsHavePropertyM, T5RSplit.QFSettingH fails if some element of F^h that is algebraic over B does not lie in F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChain.QFSettingHOne
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9, Lemma 9.100.5 and Remark 9.100.6 of the handbook, leaf R-L9100 in its corrected form. For each finite set S of nonzero elements there are one level with IsQFLevelKappa (v(pi) at least kappa) and IsLevel, and one state IsQFState with QFTaylorChoiceOne and QFCoeffChoice. Unlike T5RSplit.QFSettingH it asks for one level and one pi. This is a definition of a proposition, not an axiom. It is open in Lean.'
+    - name: Singularity.T5QFChain.qfChartChoicesOne_of_settingHOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 of the handbook. QFSettingHOne gives QFChartChoicesOne. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChain.lemmaQFChoices_of_qfChartChoicesOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5 of the handbook. In rank one, with the residue field k, QFChartChoicesOne gives LemmaQFChoices. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChain.QFChainSettingHOne
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Construction 9.96.9 and Theorem 9.100.12 of the handbook, leaf R-L9100 in its corrected form. For each field of the data of T5-R in krasnerClassGeTwo there is a pair (E_j, t_i) of the data with QFSettingHOne. This is a definition of a proposition, not an axiom. It is open in Lean.'
+    - name: Singularity.T5QFChain.QFChainChoices
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5 and Construction 9.96.9 of the handbook, leaf R-L9100 in its corrected form. For each field of the data of T5-R in krasnerClassGeTwo, QFChartChoicesOne holds. It follows from QFChainSettingHOne. This is a definition of a proposition, not an axiom. It is open in Lean.'
+    - name: Singularity.T5QFChain.qfChainChoices_of_settingHOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). QFChainSettingHOne gives QFChainChoices. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChain.corollaryInputsQF_of_qfChainChoices
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5 and Theorem 9.87.5 of the handbook. QFChainChoices, CompletionNormal and CompletionKrullDim give CorollaryInputsQF. The state of F comes from the pair (E_2, t_1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChain.corollaryInputs_of_qfChainChoices
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.17 of the handbook. QFChainChoices, CompletionNormal and CompletionKrullDim give CorollaryInputs. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChain.targetT5_of_qfChainChoices
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, part 2, Corollary 9.100.17, Theorem 9.87.5, Theorem 9.51.2 and Corollary 9.99.15 of the handbook. T5RSplit.targetT5_of_classORBiM with QFChainChoices in place of QFChainSettingH. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QFChain.targetT5_of_qfChainChoices'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, part 2, Corollary 9.105.51, part 4, Corollary 9.100.17, Theorem 9.87.5, Theorem 9.51.2, Corollary 9.99.15 and Theorem 9.112.9 of the handbook. T5QThree.targetT5_of_classORBiM'' with QFChainChoices in place of QFChainSettingH. The hypotheses are ClassOTwoEmpty (R-CP1), ClassQThreeEmpty, ClassORBiM (R-CP3), QFChainChoices (R-L9100), CompletionNormal, CompletionCoordinateIn (T5-HR.2), SeparableCellTwo (HR-SEP2) and SeparableNoGoodPairTauTwo (HR-NG2). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5CompletionFlatness.CompletionNormal
       kind: statement
       status: open
@@ -48897,8 +48949,8 @@ status:
     - name: Singularity.T5SepNGTauTwo.targetT5_of_mgTwo
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.105.53, part 2, and Remark 9.118.18 of the handbook. Target T5 as in T5QThree.targetT5_of_classORBiM'' with the leaf SeparableNoGoodPairTauTwo (HR-NG2) replaced by MGTwo. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.105.53, part 2, and Remark 9.118.18 of the handbook. Target T5 as in T5QFChain.targetT5_of_qfChainChoices'' (the leaves, with the corrected leaf QFChainChoices for R-L9100) with the leaf SeparableNoGoodPairTauTwo (HR-NG2) replaced by MGTwo. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5SepNGTauTwo.targetT5_of_narrowMGTwoFree
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.105.53, part 2, Corollary 9.118.12, part 3, and Remark 9.118.18 of the handbook. Target T5 as in T5QThree.targetT5_of_classORBiM'' with the leaf SeparableNoGoodPairTauTwo (HR-NG2) replaced by NarrowMGTwoFree and ChangeOfValueBasis. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Corollary 9.105.53, part 2, Corollary 9.118.12, part 3, and Remark 9.118.18 of the handbook. Target T5 as in T5QFChain.targetT5_of_qfChainChoices'' (the leaves, with the corrected leaf QFChainChoices for R-L9100) with the leaf SeparableNoGoodPairTauTwo (HR-NG2) replaced by NarrowMGTwoFree and ChangeOfValueBasis. The axioms are propext, Classical.choice and Quot.sound.'

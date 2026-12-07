@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T5QThree
+import Singularity.Valuation.T5QFChain
 import Singularity.Valuation.T5SepOpen
 
 /-!
@@ -26,7 +27,7 @@ Let `(x, t₁, t₂)` be the data of T5-R for a valuation `V` of `F = k(x, t₁,
 4. `ngTwoEmpty_of_classXEmpty` (Corollary 9.113.10, part 1): if (O2) and `X` are empty, then each NG base has `τ = 1`.
 5. `separableNoGoodPairTauTwo_of_ngTwoEmpty` (Remark 9.118.18): then (SEP-NG) at `τ = 2` holds, since it is vacuous.
 
-So (SEP-NG) at `τ = 2` follows from (O2) = ∅ and (MG)₂ (`separableNoGoodPairTauTwo_of_mgTwo`), or from (O2) = ∅, narrow (MG)₂^free and (BC) (`separableNoGoodPairTauTwo_of_narrowMGTwoFree`). The hypothesis (O2) = ∅ is the leaf R-CP1 (`Singularity.T5ClassO.ClassOTwoEmpty`), which Target T5 already assumes (`Singularity.T5QThree.targetT5_of_classORBiM'`). So `targetT5_of_mgTwo` and `targetT5_of_narrowMGTwoFree` replace the leaf HR-NG2 by (MG)₂, or by narrow (MG)₂^free and (BC).
+So (SEP-NG) at `τ = 2` follows from (O2) = ∅ and (MG)₂ (`separableNoGoodPairTauTwo_of_mgTwo`), or from (O2) = ∅, narrow (MG)₂^free and (BC) (`separableNoGoodPairTauTwo_of_narrowMGTwoFree`). The hypothesis (O2) = ∅ is the leaf R-CP1 (`Singularity.T5ClassO.ClassOTwoEmpty`), which Target T5 already assumes (`Singularity.T5QThree.targetT5_of_classORBiM'` and `Singularity.T5QFChain.targetT5_of_qfChainChoices'`). So `targetT5_of_mgTwo` and `targetT5_of_narrowMGTwoFree` replace the leaf HR-NG2 by (MG)₂, or by narrow (MG)₂^free and (BC).
 
 ## Status of the named statements
 
@@ -287,29 +288,30 @@ section Top
 variable {p : ℕ}
 
 open T5QThree T5RSplit in
-/-- **Target T5 with the leaf HR-NG2 replaced by (MG)₂.** This is `Singularity.T5QThree.targetT5_of_classORBiM'` with (SEP-NG) at `τ = 2` from `separableNoGoodPairTauTwo_of_mgTwo`. The leaf (O2) = ∅ is used twice.
+/-- **Target T5 with the leaf HR-NG2 replaced by (MG)₂.** This is `Singularity.T5QFChain.targetT5_of_qfChainChoices'` (Target T5 from the leaves, with the corrected leaf `QFChainChoices` for R-L9100) with (SEP-NG) at `τ = 2` from `separableNoGoodPairTauTwo_of_mgTwo`. The leaf (O2) = ∅ is used twice.
 
 This is not a proof of Target T5: the hypotheses are not proved. -/
 theorem targetT5_of_mgTwo (hO2 : ClassOTwoEmpty.{u} p) (hQ3 : ClassQThreeEmpty.{u} p)
-    (hR : ClassORBiM.{u} p) (hQF : QFChainSettingH.{u} p)
+    (hR : ClassORBiM.{u} p) (hQF : T5QFChain.QFChainChoices.{u} p)
     (h5 : ∀ (k : Type u) [Field k], T5CompletionFlatness.CompletionNormal.{u, u} k)
     (hCC : T5ClosureCoordinate.CompletionCoordinateIn.{u} p)
     (hS : SeparableCellTwo.{u} p) (hMG : MGTwo.{u} p) :
     PropertyMSecondLevel.{u} p ∧ HenselianRationalTargetT5.{u} p :=
-  targetT5_of_classORBiM' hO2 hQ3 hR hQF h5 hCC hS (separableNoGoodPairTauTwo_of_mgTwo hO2 hMG)
+  T5QFChain.targetT5_of_qfChainChoices' hO2 hQ3 hR hQF h5 hCC hS
+    (separableNoGoodPairTauTwo_of_mgTwo hO2 hMG)
 
 open T5QThree T5RSplit in
-/-- **Target T5 with the leaf HR-NG2 replaced by narrow (MG)₂^free and (BC).** This is `Singularity.T5QThree.targetT5_of_classORBiM'` with (SEP-NG) at `τ = 2` from `separableNoGoodPairTauTwo_of_narrowMGTwoFree`.
+/-- **Target T5 with the leaf HR-NG2 replaced by narrow (MG)₂^free and (BC).** This is `Singularity.T5QFChain.targetT5_of_qfChainChoices'` (Target T5 from the leaves, with the corrected leaf `QFChainChoices` for R-L9100) with (SEP-NG) at `τ = 2` from `separableNoGoodPairTauTwo_of_narrowMGTwoFree`.
 
 This is not a proof of Target T5: the hypotheses are not proved. -/
 theorem targetT5_of_narrowMGTwoFree (hO2 : ClassOTwoEmpty.{u} p) (hQ3 : ClassQThreeEmpty.{u} p)
-    (hR : ClassORBiM.{u} p) (hQF : QFChainSettingH.{u} p)
+    (hR : ClassORBiM.{u} p) (hQF : T5QFChain.QFChainChoices.{u} p)
     (h5 : ∀ (k : Type u) [Field k], T5CompletionFlatness.CompletionNormal.{u, u} k)
     (hCC : T5ClosureCoordinate.CompletionCoordinateIn.{u} p)
     (hS : SeparableCellTwo.{u} p) (hBC : ChangeOfValueBasis.{u} p)
     (hN : NarrowMGTwoFree.{u} p) :
     PropertyMSecondLevel.{u} p ∧ HenselianRationalTargetT5.{u} p :=
-  targetT5_of_classORBiM' hO2 hQ3 hR hQF h5 hCC hS
+  T5QFChain.targetT5_of_qfChainChoices' hO2 hQ3 hR hQF h5 hCC hS
     (separableNoGoodPairTauTwo_of_narrowMGTwoFree hO2 hBC hN)
 
 end Top
