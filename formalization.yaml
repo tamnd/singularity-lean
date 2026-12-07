@@ -53742,6 +53742,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality for function fields: the residue field of an Abhyankar valuation is finitely generated over k, from Corollary 2.2.4 of Volume 3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.unitsValuation
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.1 of the handbook, a step: the value map from the units of L onto the value group of w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valueGroupImage
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.1 of the handbook, a step: the image of the value group of K in the value group of w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.unitsValuation_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.1 of the handbook, a step: the value map from the units of L is onto. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ramificationIndex_eq_card
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.1 of the handbook: the ramification index is the index of the image of the value group of K in the value group of w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_valueGroupImage
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, a step: the value of a nonzero element of K lies in the image of the value group of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_algebraMap_residueImage_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, a step: the residue of an element of K lies in the image of the residue field of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ramificationIndex_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, a step: for L/K finite the ramification index is positive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.inertiaDegree_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, a step: for L/K finite the inertia degree is positive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_le_finrank_of_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, the fundamental inequality for a finite family of distinct extensions, from Theorem 3.1.2 of Volume 3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.card_le_finrank_of_isExtension
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, a step: a finite set of extensions of v to L has at most [L:K] elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finite_setOf_isExtension
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook: v has only finitely many extensions to a finite extension L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ncard_setOf_isExtension_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook: v has at most [L:K] extensions to L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_le_finrank
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, the fundamental inequality: the sum of e_i f_i over the extensions of v to L is at most [L:K]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.FundamentalEquality
+      kind: statement
+      status: known
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, the case of equality, Appendix A.4.5 [Ser79, Chapter I, Section 4, Propositions 8 and 10], as a named input: for v discrete of rank one with integral closure finite over the valuation ring, the sum of e_i f_i is [L:K]. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_eq_finrank_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, the case of equality for v discrete of rank one and L/K separable, given the named input FundamentalEquality. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsExtension
       kind: definition
       status: proved
