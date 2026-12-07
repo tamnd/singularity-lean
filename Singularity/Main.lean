@@ -36,6 +36,7 @@ import Singularity.Scheme.OneBlowup
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
 import Singularity.Patching
+import Singularity.Control
 import Singularity.Frames.Lex
 import Singularity.Frames.GlobalR
 import Singularity.Frames.OneBlowup
