@@ -53402,6 +53402,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.4(2) of the handbook (map node SG0V102308): K/K_{B_0} is separable for a finite p-independent set B_0.'
+    - name: Singularity.exists_isPBasis_of_expansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.4(1) of the handbook (map node SG0V102308), the general step: if B_0 is a finite subset of a subfield F, p-independent in K, and every element of F is a sum of c_alpha^p b^alpha with c_alpha in F, then B_0 is a p-basis of F.'
     - name: Singularity.mem_of_expansion
       kind: theorem
       status: proved
@@ -53466,6 +53470,22 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 25.2.5 of the handbook: the series y, the sum over n >= 1 of t_n^{p^n} s^n, in K = L((s)).'
+    - name: Singularity.InfLaurent.ofPowerSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.9 of the handbook: the embedding of F_p[[s]] into K = L((s)).'
+    - name: Singularity.InfLaurent.isPIndependent_s
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Worked example 23.2.8(i) of the handbook with N = 0: the set {s} is p-independent in K = L((s)).'
+    - name: Singularity.InfLaurent.ofPowerSeries_mem_pClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.9 of the handbook (map node SG0V10230C): every element of F_p[[s]] lies in the closure K_{s} of K = L((s)).'
+    - name: Singularity.InfLaurent.subset_pClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.9 of the handbook, second claim (map node SG0V10230C): for every y in F_p[[s]], the set {s, y} lies in the closure K_{s}, which is F-finite with K/K_{s} separable.'
     - name: Singularity.QuestionOwnHull
       kind: statement
       status: open
