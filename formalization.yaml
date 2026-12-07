@@ -13729,6 +13729,10 @@ status:
       kind: theorem
       status: proved
       note: Map node SG0000002Y, a step. The topological Krull dimension of an open subset is the supremum of the coheights of its points.
+    - name: Singularity.topologicalKrullDim_eq_iSup_of_cover
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Proposition 23.1.3 of the handbook: the topological Krull dimension of a quasi-sober T0 space is the supremum of those of the members of an open cover.'
     - name: Singularity.topologicalKrullDim_isOpen_eq_of_isTopologicalBasis
       kind: theorem
       status: proved
@@ -54189,7 +54193,7 @@ status:
     - name: Singularity.resolution_of_FU
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(a) of the handbook (map node SG0V10010P): if K is in class (FU) and Res_n(k) holds for every F-finite subfield k of K with K/k separable, then Res_n(K) holds. Proposition 23.1.3 and Theorem 23.1.4 are the named hypotheses ExistsModelOverSubfield and StrongResolutionBaseChangeOfSeparable.'
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(a) of the handbook (map node SG0V10010P): if K is in class (FU) and Res_n(k) holds for every F-finite subfield k of K with K/k separable, then Res_n(K) holds. Proposition 23.1.3 is proved from the cited results SchemeOverFilteredUnion, FpqcDescentSeparated and KrullDimBaseChangeField of Appendix A.6, and Theorem 23.1.4 is the named hypothesis StrongResolutionBaseChangeOfSeparable.'
     - name: Singularity.resolution_of_FU_of_statements
       kind: theorem
       status: proved
@@ -56022,10 +56026,34 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M7, issue #1437. The morphism Spec K to Spec E of the inclusion of a subfield E of K, along which Chapter 23 of Volume 10 of the handbook takes base change.'
-    - name: Singularity.ExistsModelOverSubfield
+    - name: Singularity.specOfSubfield_faithfullyFlat
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Proposition 23.1.3 of the handbook: the morphism Spec K to Spec E of a subfield E of K is surjective, flat and quasi-compact.'
+    - name: Singularity.SchemeOverFilteredUnion
       kind: statement
       status: known
-      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.1.3 of the handbook: a reduced separated scheme X of finite type over K is defined over every subfield that contains a finite set S, and every model of finite type over a subfield is reduced and separated of the same dimension. The book proves it from Stacks Tags 01ZM, 02KU and 00P3. This is a definition of a proposition, a named hypothesis.'
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.1 of the handbook (Stacks Tag 01ZM, EGA4 8.8.2 and 8.10.5), for fields: a scheme of finite type over K is defined over a subfield finitely generated over a given subfield k. A cited result, used for Proposition 23.1.3. This is a definition of a proposition.'
+    - name: Singularity.FpqcDescentSeparated
+      kind: statement
+      status: known
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.2 of the handbook (Stacks Tag 02KU), for separated morphisms: separatedness descends along surjective flat quasi-compact morphisms. A cited result, used for Proposition 23.1.3. This is a definition of a proposition.'
+    - name: Singularity.KrullDimBaseChangeField
+      kind: statement
+      status: known
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.4 of the handbook, second claim (Stacks Tag 00P3): dim (A tensor_E K) = dim A for a finitely generated algebra A over a field E contained in K. A cited result, used for Proposition 23.1.3. This is a definition of a proposition.'
+    - name: Singularity.exists_model_over_subfield
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.1.3 of the handbook (map node SG0V102303), existence: a reduced separated scheme X of finite type over K has a model of finite type over every subfield that contains a finite set S. Proved from the cited result SchemeOverFilteredUnion (Appendix A.6.1).'
+    - name: Singularity.topologicalKrullDim_preimage_affineOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Proposition 23.1.3 of the handbook: for X = X_E x_E K, the preimage of an affine open V of X_E is Spec (Gamma(V) tensor_E K) and has the dimension of V, from the cited result KrullDimBaseChangeField (Appendix A.6.4).'
+    - name: Singularity.isVariety_of_isPullback_specOfSubfield
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.1.3 of the handbook (map node SG0V102303), models: a model X_E of finite type over a subfield E of a reduced separated scheme X of finite type over K is reduced and separated, and dim X_E = dim X. Proved from the cited results FpqcDescentSeparated (Appendix A.6.2) and KrullDimBaseChangeField (Appendix A.6.4).'
     - name: Singularity.StrongResolutionBaseChangeOfSeparable
       kind: statement
       status: known

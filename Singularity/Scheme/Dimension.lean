@@ -54,6 +54,15 @@ theorem topologicalKrullDim_isOpen_eq_iSup {U : Set T} (hU : IsOpen U) :
   exact iSup_congr fun x =>
     congrArg _ (hU.isOpenEmbedding_subtypeVal.coheight_eq Subtype.val).symm
 
+/-- Let `T` be a quasi-sober `T0` space covered by open subsets `U i`. Then the topological Krull dimension of `T` is the supremum of those of the `U i`. -/
+theorem topologicalKrullDim_eq_iSup_of_cover {ι : Type*} {U : ι → Set T} (hU : ∀ i, IsOpen (U i))
+    (hcov : ∀ x, ∃ i, x ∈ U i) : topologicalKrullDim T = ⨆ i, topologicalKrullDim (U i) := by
+  simp_rw [topologicalKrullDim_isOpen_eq_iSup (hU _), topologicalKrullDim_eq_iSup_coheight]
+  refine le_antisymm (iSup_le fun x => ?_) (iSup_le fun i => iSup₂_le fun x _ =>
+    le_iSup (fun y : T => (coheight y : WithBot ℕ∞)) x)
+  obtain ⟨i, hi⟩ := hcov x
+  exact le_iSup_of_le i (le_iSup₂ (f := fun y (_ : y ∈ U i) => (coheight y : WithBot ℕ∞)) x hi)
+
 /-- Let `T` be a quasi-sober `T0` space with a topological basis `B`. If each nonempty set of `B` has topological Krull dimension `d`, then each nonempty open subset of `T` has topological Krull dimension `d`. -/
 theorem topologicalKrullDim_isOpen_eq_of_isTopologicalBasis {B : Set (Set T)}
     (hB : IsTopologicalBasis B) {d : WithBot ℕ∞}

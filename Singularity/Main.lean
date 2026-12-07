@@ -125,8 +125,10 @@ import Singularity.Charts.ToricRefinement
 import Singularity.Charts.Ascent
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
+import Singularity.AllFields.BaseChange
 import Singularity.AllFields.FU
 import Singularity.AllFields.FUExamples
+import Singularity.AllFields.FieldOfDefinition
 import Singularity.AllFields.FiniteType
 import Singularity.AllFields.PClosure
 import Singularity.AllFields.Questions
