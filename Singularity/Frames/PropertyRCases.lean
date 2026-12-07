@@ -7,9 +7,11 @@ import Singularity.Statements.PropertyR
 /-!
 # Proved cases of Question 8.4.3
 
-Question 8.4.3 of Volume 10 asks whether Statements M, F and C give the three clauses of property (R) at a valuative point (Definition 8.4.1). The book answers some cases. This file proves clause (R2) for `i = 0`, at every point of the link of every frame (Step (5a) after Question 8.4.3).
+Question 8.4.3 of Volume 10 asks whether Statements M, F and C give the three clauses of property (R) at a valuative point (Definition 8.4.1). The book answers some cases. This file proves clause (R2) for `i = 0`, at every point of the link of every frame (Step (5a) after Question 8.4.3), and clause (R3) at the points of codimension `0` (Step 3), in particular at every point when `m(A) = 0`.
 
 For `i = 0` there are no cube coordinates. Take no auxiliary variables, the cube frame `C` itself, and `W = Ξ`. The hypothesis of (R2) says that `Ξ` controls `J` at every point over the level fibre. Control includes goodness (Definition 9.2.3), and `ρ(Ξ, Ξ; z)` holds with no flows at all (the remark after Definition 11.1.8).
+
+Clause (R3) asks for a new flow only when the codimension at the centre is positive, so it holds where the codimension is `0`. The centre of a point of the link lies in the support of `π`, since `|π|_w = e⁻¹ < 1`, and the codimension there is at most `m(A)`, the largest codimension on the support of `π`. So (R3) holds at every point of the link when `m(A) = 0`.
 
 The relation `ρ` asks for an embedding of the local ring of the normalized blowup at the centre of the point into the function field of `X`, over the local ring of `X`. The normalized blowup of an integral scheme along a nonzero ideal is integral and birational to it, but the library has no normalization of a scheme, so this embedding is the named hypothesis `NormalizedBlowupStalksEmbed`.
 
@@ -20,6 +22,8 @@ The relation `ρ` asks for an embedding of the local ring of the normalized blow
 * `LinkFrame.stableChartRel_self`: `ρ(t, t; z)` when `t` is good at `z`.
 * `LinkFrame.ChartsOverBoxesAtDepth`: clause (R2) for a fixed number `i` of cube variables.
 * `LinkFrame.chartsOverBoxesAtDepth_zero`: clause (R2) for `i = 0`.
+* `LinkFrame.newFlowAt_of_codim_nonpos`: clause (R3) at a point of codimension `0`.
+* `LinkFrame.newFlowAt_of_m_eq_zero`: clause (R3) at every point of the link when `m(A) = 0`.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -135,6 +139,38 @@ theorem chartsOverBoxesAtDepth_zero (hemb : NormalizedBlowupStalksEmbed.{u}) (w 
   simp only [pullbackIdealAt]
   simp
   exact (Ideal.map_id _).symm
+
+/-- Clause (R3) at a point whose centre has codimension `0` (Step 3 after Question 8.4.3): (R3) asks for nothing there. -/
+theorem newFlowAt_of_codim_nonpos {w : A.Link} (h : A.codim w.centre ≤ 0) : A.NewFlowAt p w :=
+  fun hpos => absurd h (not_le.2 hpos)
+
+/-- The centre of a point of the link lies in the support of the boundary: `|π|_w = e⁻¹ < 1`, while the unit ideal has norm `1`. -/
+theorem centre_mem_boundary_support (w : A.Link) : w.centre ∈ A.boundary.support := by
+  rw [← stalkIdeal_ne_top_iff]
+  intro htop
+  have h1 : 1 ≤ w.idealNorm A.boundary := w.one_le_norm (by rw [htop]; trivial)
+  rw [w.idealNorm_boundary] at h1
+  exact absurd h1 (not_le.2 ((Real.exp_lt_exp.2 (by norm_num)).trans_eq Real.exp_zero))
+
+/-- The codimension at a point of the support of the boundary is at most `m(A)`. -/
+theorem codim_le_m {z : A.X} (hz : z ∈ A.boundary.support) : A.codim z ≤ A.m := by
+  let := A.algebraFunctionField
+  have hbdd : BddAbove ((fun z => (A.codim z).toNat) '' (A.boundary.support : Set A.X)) := by
+    refine ⟨(Algebra.trdeg k A.X.functionField).toNat, ?_⟩
+    rintro _ ⟨z', -, rfl⟩
+    have : A.codim z' ≤ (Algebra.trdeg k A.X.functionField).toNat := by
+      simp only [codim]
+      omega
+    dsimp only
+    omega
+  have hle : (A.codim z).toNat ≤ A.m := le_csSup hbdd ⟨z, hz, rfl⟩
+  omega
+
+/-- Clause (R3) at every point of the link of a frame with `m(A) = 0`: every centre lies in the support of the boundary, where the codimension is at most `m(A) = 0`. -/
+theorem newFlowAt_of_m_eq_zero (h : A.m = 0) (w : A.Link) : A.NewFlowAt p w :=
+  A.newFlowAt_of_codim_nonpos (by
+    have := A.codim_le_m (A.centre_mem_boundary_support w)
+    omega)
 
 end LinkFrame
 
