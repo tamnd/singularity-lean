@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Valuation.T5RSplit
 import Singularity.Valuation.T5TwoAgainstOne
 import Singularity.Valuation.T5PerfectDensity
+import Singularity.Valuation.T5CompletionKrullDim
 
 /-!
 # The class Q3 and the statement (N1), for Target T5
@@ -29,8 +30,8 @@ A field of (O) with `F ⊆ cl(t₂)` and `F ⊄ cl(t₁)` lies in (O1) (fact (F2
 * `ClassQThreeEmpty`: the statement Q3 = ∅ (Corollary 9.105.51, part 2).
 * `classONOneCl_of_classQThreeEmpty`: (N1) from CP2' and Q3 = ∅ (Corollary 9.101.27, part 3, and Corollary 9.105.51, part 4).
 * `classQThreeEmpty_of_classONOneCl`, `classONOneCl_iff_classQThreeEmpty`: the converse, and the equivalence of Corollary 9.101.27, part 3.
-* `classONOneCl_of_settingH`: (N1) from the QF chain, the completion statements and Q3 = ∅.
-* `targetT5_of_classORBiM'`: Target T5 with leaf hypotheses only. (N1) is not a hypothesis, and (SEP-NG) at `τ = 1` is not a hypothesis (`T5PerfectDensity.separableNoGoodPairTauOne_holds`).
+* `classONOneCl_of_settingH`: (N1) from the QF chain, `T5CompletionFlatness.CompletionNormal` and Q3 = ∅.
+* `targetT5_of_classORBiM'`: Target T5 with leaf hypotheses only. (N1), `T5CompletionFlatness.CompletionKrullDim` (`T5CompletionKrullDim.completionKrullDim`) and (SEP-NG) at `τ = 1` (`T5PerfectDensity.separableNoGoodPairTauOne_holds`) are not hypotheses.
 
 ## What stays open
 
@@ -120,12 +121,12 @@ theorem classONOneCl_iff_classQThreeEmpty (h : CorollaryInputs.{u} p) :
     T5TauAlgebraic.ClassONOneCl.{u} p ↔ ClassQThreeEmpty.{u} p :=
   ⟨classQThreeEmpty_of_classONOneCl, classONOneCl_of_classQThreeEmpty h⟩
 
-/-- **(N1) from the QF chain and Q3 = ∅** (Volume 9, Corollary 9.105.51, part 4, of the handbook). The QF chain (`T5RSplit.QFChainSettingH`, leaf R-L9100) and the completion statements give CP2' (`T5RSplit.corollaryInputs_of_settingH`). With Q3 = ∅, (N1) holds. -/
+/-- **(N1) from the QF chain and Q3 = ∅** (Volume 9, Corollary 9.105.51, part 4, of the handbook). The QF chain (`T5RSplit.QFChainSettingH`, leaf R-L9100), `T5CompletionFlatness.CompletionNormal` and the proved statement `T5CompletionFlatness.CompletionKrullDim` (`T5CompletionKrullDim.completionKrullDim`) give CP2' (`T5RSplit.corollaryInputs_of_settingH`). With Q3 = ∅, (N1) holds. -/
 theorem classONOneCl_of_settingH (hQF : QFChainSettingH.{u} p)
     (h5 : ∀ (k : Type u) [Field k], T5CompletionFlatness.CompletionNormal.{u, u} k)
-    (hdim : T5CompletionFlatness.CompletionKrullDim.{u}) (hQ : ClassQThreeEmpty.{u} p) :
-    T5TauAlgebraic.ClassONOneCl.{u} p :=
-  classONOneCl_of_classQThreeEmpty (corollaryInputs_of_settingH hQF h5 hdim) hQ
+    (hQ : ClassQThreeEmpty.{u} p) : T5TauAlgebraic.ClassONOneCl.{u} p :=
+  classONOneCl_of_classQThreeEmpty
+    (corollaryInputs_of_settingH hQF h5 T5CompletionKrullDim.completionKrullDim) hQ
 
 end Reduction
 
@@ -135,13 +136,13 @@ section Top
 
 variable {p : ℕ}
 
-/-- **Target T5 from the leaves of the proof tree, with no (N1)** (Volume 9 of the handbook: Corollary 9.105.53, part 2, Corollary 9.105.51, part 4, Corollary 9.100.17, Theorem 9.87.5, Theorem 9.51.2, Corollary 9.99.15 and Theorem 9.112.9). This is `T5RSplit.targetT5_of_classORBiM` with (N1) from Q3 = ∅ (`classONOneCl_of_settingH`) and (SEP-NG) at `τ = 1` from `T5PerfectDensity.separableNoGoodPairTauOne_holds`. The hypotheses are the leaves that Lean does not prove:
+/-- **Target T5 from the leaves of the proof tree, with no (N1)** (Volume 9 of the handbook: Corollary 9.105.53, part 2, Corollary 9.105.51, part 4, Corollary 9.100.17, Theorem 9.87.5, Theorem 9.51.2, Corollary 9.99.15 and Theorem 9.112.9). This is `T5RSplit.targetT5_of_classORBiM` with (N1) from Q3 = ∅ (`classONOneCl_of_settingH`), `T5CompletionFlatness.CompletionKrullDim` from `T5CompletionKrullDim.completionKrullDim` and (SEP-NG) at `τ = 1` from `T5PerfectDensity.separableNoGoodPairTauOne_holds`. The hypotheses are the leaves that Lean does not prove:
 
 * `hO2`: (O2) is empty (`T5ClassO.ClassOTwoEmpty`, leaf R-CP1).
 * `hQ3`: Q3 is empty (`ClassQThreeEmpty`, Corollary 9.105.51, part 2, from Theorem 9.105.50).
 * `hR`: M on `R_bi` (`T5RSplit.ClassORBiM`, leaf R-CP3).
 * `hQF`: the QF chain (`T5RSplit.QFChainSettingH`, leaf R-L9100).
-* `h5` and `hdim`: the completion statements `T5CompletionFlatness.CompletionNormal` and `T5CompletionFlatness.CompletionKrullDim` (EGA IV 7.8.3, Matsumura 15.1, used by Theorem 9.87.5 in R-L9100).
+* `h5`: the completion statement `T5CompletionFlatness.CompletionNormal` (EGA IV 7.8.3, used by Theorem 9.87.5 in R-L9100).
 * `hCC`: the completion coordinate (`T5ClosureCoordinate.CompletionCoordinateIn`, leaf T5-HR.2).
 * `hS`: (SEP) on cell 2 (`T5TermSepHR.SeparableCellTwo`, leaf HR-SEP2).
 * `h₂`: (SEP-NG) at `τ = 2` (`T5SepNG.SeparableNoGoodPairTauTwo`, leaf HR-NG2).
@@ -150,12 +151,12 @@ This is not a proof of Target T5: the hypotheses are not proved. -/
 theorem targetT5_of_classORBiM' (hO2 : ClassOTwoEmpty.{u} p) (hQ3 : ClassQThreeEmpty.{u} p)
     (hR : ClassORBiM.{u} p) (hQF : QFChainSettingH.{u} p)
     (h5 : ∀ (k : Type u) [Field k], T5CompletionFlatness.CompletionNormal.{u, u} k)
-    (hdim : T5CompletionFlatness.CompletionKrullDim.{u})
     (hCC : T5ClosureCoordinate.CompletionCoordinateIn.{u} p)
     (hS : T5TermSepHR.SeparableCellTwo.{u} p) (h₂ : T5SepNG.SeparableNoGoodPairTauTwo.{u} p) :
     PropertyMSecondLevel.{u} p ∧ T5SepNG.HenselianRationalTargetT5.{u} p :=
-  targetT5_of_classORBiM hO2 (classONOneCl_of_settingH hQF h5 hdim hQ3) hR hQF h5 hdim hCC hS
-    h₂ (T5PerfectDensity.separableNoGoodPairTauOne_holds p)
+  targetT5_of_classORBiM hO2 (classONOneCl_of_settingH hQF h5 hQ3) hR hQF h5
+    T5CompletionKrullDim.completionKrullDim hCC hS h₂
+    (T5PerfectDensity.separableNoGoodPairTauOne_holds p)
 
 end Top
 

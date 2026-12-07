@@ -47514,11 +47514,11 @@ status:
     - name: Singularity.T5QThree.classONOneCl_of_settingH
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.51, part 4, of the handbook. QFChainSettingH, CompletionNormal, CompletionKrullDim and ClassQThreeEmpty give ClassONOneCl (N1). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.51, part 4, of the handbook. QFChainSettingH, CompletionNormal and ClassQThreeEmpty give ClassONOneCl (N1), with CompletionKrullDim from T5CompletionKrullDim.completionKrullDim. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5QThree.targetT5_of_classORBiM'
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, part 2, Corollary 9.105.51, part 4, Corollary 9.100.17, Theorem 9.87.5, Theorem 9.51.2, Corollary 9.99.15 and Theorem 9.112.9 of the handbook. Target T5 from the leaves only: ClassOTwoEmpty (R-CP1), ClassQThreeEmpty (Q3 is empty), ClassORBiM (R-CP3), QFChainSettingH (R-L9100), CompletionNormal and CompletionKrullDim, CompletionCoordinateIn (T5-HR.2), SeparableCellTwo (HR-SEP2) and SeparableNoGoodPairTauTwo (HR-NG2). (N1) and SeparableNoGoodPairTauOne are not hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, part 2, Corollary 9.105.51, part 4, Corollary 9.100.17, Theorem 9.87.5, Theorem 9.51.2, Corollary 9.99.15 and Theorem 9.112.9 of the handbook. Target T5 from the leaves only: ClassOTwoEmpty (R-CP1), ClassQThreeEmpty (Q3 is empty), ClassORBiM (R-CP3), QFChainSettingH (R-L9100), CompletionNormal, CompletionCoordinateIn (T5-HR.2), SeparableCellTwo (HR-SEP2) and SeparableNoGoodPairTauTwo (HR-NG2). (N1), CompletionKrullDim and SeparableNoGoodPairTauOne are not hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5CompletionFlatness.CompletionNormal
       kind: statement
       status: open
