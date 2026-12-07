@@ -47137,6 +47137,74 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5, parts 1 and 2, of the handbook. The level and the state for a valuation ring of dimension 1, with an element of B of value less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.QFSettingH
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.96.1, Construction 9.96.9 and Lemma 9.100.5 of the handbook, leaf R-L9100. The open parts of Setting (H): a Krasner tower of t over B (IsKrasnerTower) and, for each level of IsQFLevel, the chart refinement with QFTaylorChoice and QFCoeffChoice (IsQFChartRefinement). This is a definition of a proposition, not an axiom. It is open in Lean.'
+    - name: Singularity.T5RSplit.qfChartChoices_of_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5 of the handbook. In Setting (H) (t transcendental over B, F = B(t), small elements of B) QFSettingH gives QFChartChoices. This is the Setting (H) form of QFChartChoices, which is false as stated. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.lemmaQFChoices_of_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5 of the handbook. In rank one, with the residue field k, Setting (H) and QFSettingH give LemmaQFChoices. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.levelPair_facts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.98.5, part 2, of the handbook, for each m at least 1. For a pair (E_j, t_i) of the data of T5-R: M(E_j), t_i transcendental over E_j, F = E_j(t_i), and small elements of E_j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.hres_of_isRationalSecondLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.1.2, part 2, of the handbook. For the data of T5-R the residue field of F is k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.QFChainSettingH
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Construction 9.96.9 and Theorem 9.100.12 of the handbook, leaf R-L9100. For each field of the data of T5-R in krasnerClassGeTwo there is a pair (E_j, t_i) of the data with QFSettingH. This is a definition of a proposition, not an axiom. It is open in Lean.'
+    - name: Singularity.T5RSplit.corollaryInputsQF_of_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5 and Theorem 9.87.5 of the handbook. QFChainSettingH, CompletionNormal and CompletionKrullDim give CorollaryInputsQF. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.corollaryInputs_of_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.17 of the handbook. QFChainSettingH, CompletionNormal and CompletionKrullDim give CorollaryInputs. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.IsKrasnerInOneOrder
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.69.1 and Corollary 9.107.5 of the handbook. t1 is Krasner approximable over k(x, t2), or t2 over k(x, t1). Its negation is the class NK2.'
+    - name: Singularity.T5RSplit.IsClassRBi
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.101.1, part 2, and Corollary 9.105.53, part 3, of the handbook. The class R_bi: the fields of (O1-bi, disc) that are Krasner approximable in neither order.'
+    - name: Singularity.T5RSplit.ClassONTwoDiscKrasner
+      kind: statement
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.17 of the handbook, leaf R-CP2. M on the fields of (O1-bi, disc) that are Krasner approximable in one order. This is a definition of a proposition, not an axiom. classONTwoDiscKrasner_of_corollaryInputs proves it from CorollaryInputs.'
+    - name: Singularity.T5RSplit.ClassORBiM
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, part 2, of the handbook, leaf R-CP3. M on R_bi. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5RSplit.classONTwoDisc_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, parts 2 and 3, of the handbook. ClassONTwoDisc holds if and only if ClassONTwoDiscKrasner and ClassORBiM hold. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.classONTwoDiscKrasner_of_corollaryInputs
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.17 of the handbook, leaf R-CP2. CorollaryInputs gives M on the Krasner part of (O1-bi, disc), since m is at least 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.classONTwoDisc_of_corollaryInputs
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, part 2, of the handbook. CorollaryInputs and ClassORBiM give ClassONTwoDisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.propertyMSecondLevel_iff_classORBiM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, part 2, of the handbook, with (N1) as a hypothesis. Under CorollaryInputs, PropertyMSecondLevel holds if and only if ClassOTwoEmpty, ClassONOneCl and ClassORBiM hold. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.targetT5_of_classORBiM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, part 2, Corollary 9.100.17, Theorem 9.87.5, Theorem 9.51.2 and Corollary 9.99.15 of the handbook. Target T5 from ClassOTwoEmpty (R-CP1), ClassONOneCl (R-CP3.1), ClassORBiM (R-CP3), QFChainSettingH (R-L9100), CompletionNormal and CompletionKrullDim, CompletionCoordinateIn (T5-HR.2), SeparableCellTwo (HR-SEP2), SeparableNoGoodPairTauTwo (HR-NG2) and SeparableNoGoodPairTauOne (HR-NG1). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5CompletionFlatness.CompletionNormal
       kind: statement
       status: open

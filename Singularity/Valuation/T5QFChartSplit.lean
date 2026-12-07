@@ -355,7 +355,9 @@ def QFCoeffChoice {G : IntermediateField F Ω}
       algebraMap F Ω x = (chiInvPoly roots (algebraMap F Ω ϖ)).coeff n
 
 variable (k F) in
-/-- **The choices of `QFChartCore`, one by one** (Volume 9 of the handbook: Construction 9.96.9 and Lemma 9.100.5). For each finite set `Σ' ⊆ F^×` there are a field `G ∈ Ext(F)` and a level (`IsQFLevel`), and for this level a state `R_V` (`IsQFState`) with the Taylor data (`QFTaylorChoice`) and the coefficients (`QFCoeffChoice`). This is a named statement, not an axiom. -/
+/-- **The choices of `QFChartCore`, one by one** (Volume 9 of the handbook: Construction 9.96.9 and Lemma 9.100.5). For each finite set `Σ' ⊆ F^×` there are a field `G ∈ Ext(F)` and a level (`IsQFLevel`), and for this level a state `R_V` (`IsQFState`) with the Taylor data (`QFTaylorChoice`) and the coefficients (`QFCoeffChoice`). This is a named statement, not an axiom.
+
+This statement is false as stated: it fails if `F` is algebraic over `k` (`Singularity.T5QFLevelState.not_qfChartChoices_of_isAlgebraic`), because it has no data of Setting (H). No theorem of the library uses it as a hypothesis outside this file. Use its Setting (H) form, `Singularity.T5RSplit.qfChartChoices_of_settingH` and `Singularity.T5RSplit.lemmaQFChoices_of_settingH`. -/
 def QFChartChoices (W : ValuationSubring Ω) : Prop :=
   ∀ S : Finset F, (∀ s ∈ S, s ≠ 0) →
     ∃ G ∈ henselExt F W, ∃ (V : IntermediateField k G) (Φ : F[X]) (roots : Finset Ω) (b : V)
@@ -425,7 +427,7 @@ theorem qfChartCore_of_ringKrullDim [IsAlgClosed Ω] [Algebra.IsAlgebraic F Ω]
   qfChartCore_of_qfChartChoices (fun _ _ he hy => exists_valuation_pow_lt_of_comap_eq hW hV he hy)
     hres h
 
-/-- **Lemma 9.100.5, Steps 1 to 7, with Construction 9.96.9 and Theorem 9.85.14, in rank one** (Volume 9 of the handbook). Under the hypotheses of `qfChartCore_of_ringKrullDim`, `QFChartChoices` gives `T5CPTwoPrime.LemmaQFChoices`. -/
+/-- **Lemma 9.100.5, Steps 1 to 7, with Construction 9.96.9 and Theorem 9.85.14, in rank one** (Volume 9 of the handbook). Under the hypotheses of `qfChartCore_of_ringKrullDim`, `QFChartChoices` gives `T5CPTwoPrime.LemmaQFChoices`. Since `QFChartChoices` is false if `F` is algebraic over `k`, the Setting (H) form `Singularity.T5RSplit.lemmaQFChoices_of_settingH` is the form to use. -/
 theorem lemmaQFChoices_of_ringKrullDim [IsAlgClosed Ω] [Algebra.IsAlgebraic F Ω]
     {V : ValuationSubring F} (hW : W.comap (algebraMap F Ω) = V) (hV : ringKrullDim V = 1)
     (hres : ∀ x : F, W.valuation (algebraMap F Ω x) = 1 →
