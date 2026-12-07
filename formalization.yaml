@@ -2290,7 +2290,7 @@ status:
     - name: Singularity.RegularSubdivisionExists.simplicial
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Theorem 6.5.3(3) for fans of simplicial cones: a regular fan is reached by star subdivisions, and along every such sequence each fan is simplicial, subdivides F, is projective over F and keeps the regular cones of F. The general statement Singularity.RegularSubdivisionExists stays open.'
+      note: 'Milestone M2, issue #1432. Theorem 6.5.3(3) for fans of simplicial cones: a regular fan is reached by star subdivisions, and along every such sequence each fan is simplicial, subdivides F, is projective over F and keeps the regular cones of F. The general statement is proved as Singularity.regularSubdivisionExists.'
     - name: Singularity.Toric.farkas_step_dot
       kind: lemma
       status: proved
