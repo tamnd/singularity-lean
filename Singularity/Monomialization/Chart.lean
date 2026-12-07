@@ -6,9 +6,10 @@ import Singularity.Monomialization.Chart.LocalMonomialization
 import Singularity.Monomialization.Chart.Monomial
 import Singularity.Monomialization.Chart.Refinement
 import Singularity.Monomialization.Chart.Toric
+import Singularity.Monomialization.Chart.Trivial
 
 /-!
 # Charts and local monomialization
 
-Section 13.1 of Volume 10 of the handbook: the condition `LM_d(Ω)` of Definition 13.1.7 (`Chart/LocalMonomialization.lean`), and the units of a chart, Lemma 13.1.8(b), with products and powers of monomials (`Chart/Monomial.lean`), and the bookkeeping for toric charts, Lemma 13.2.1, with the lattice part of toric refinement, Proposition 13.2.2(a) (`Chart/Toric.lean`), and toric refinement, Proposition 13.2.2(b) (`Chart/Refinement.lean`). Charts, monomials and local monomialization of one field are `Singularity.Charts.Chart`, `Singularity.Charts.IsMonomialChart` and `Singularity.Charts.HasLM` of `Singularity/Statements/StableChart.lean`.
+Section 13.1 of Volume 10 of the handbook: the condition `LM_d(Ω)` of Definition 13.1.7 (`Chart/LocalMonomialization.lean`), and the units of a chart, Lemma 13.1.8(b), with products and powers of monomials (`Chart/Monomial.lean`), trivially valued fields, Proposition 13.1.9 (`Chart/Trivial.lean`), and the bookkeeping for toric charts, Lemma 13.2.1, with the lattice part of toric refinement, Proposition 13.2.2(a) (`Chart/Toric.lean`), and toric refinement, Proposition 13.2.2(b) (`Chart/Refinement.lean`). Charts, monomials and local monomialization of one field are `Singularity.Charts.Chart`, `Singularity.Charts.IsMonomialChart` and `Singularity.Charts.HasLM` of `Singularity/Statements/StableChart.lean`.
 -/

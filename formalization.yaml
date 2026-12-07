@@ -54718,6 +54718,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.2(b) of the handbook: toric refinement, a dominating monomial chart with monomial denominators over the old ring in which given monomials and their quotients of absolute value at most 1 are adapted.'
+    - name: Singularity.Monomialization.isSeparable_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.9 of the handbook: a k-algebra map of fields carries an element separable over a subfield to an element separable over the image of the subfield.'
+    - name: Singularity.Monomialization.absVal_le_one_of_trivial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.9 of the handbook: in a trivially valued field every element has absolute value at most 1.'
+    - name: Singularity.Monomialization.residueAlgHom
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.9 of the handbook: the residue map of a trivially valued field, a k-algebra map to the residue field of the big field.'
+    - name: Singularity.Monomialization.residueAlgHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.9 of the handbook: the residue map of a trivially valued field is the residue.'
+    - name: Singularity.Monomialization.residueAlgHom_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.9 of the handbook: the residue map of a trivially valued field is injective.'
+    - name: Singularity.Monomialization.mem_localRing_iff_of_trivial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.9 of the handbook: the local ring of an affine model of a trivially valued field is the field.'
+    - name: Singularity.Monomialization.trivialChart
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.9 of the handbook: the chart (R_A; ; ; w) with no monomial and no non-monomial coordinates.'
+    - name: Singularity.Monomialization.isUnitIn_trivialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.9 of the handbook: every non-zero element of a trivially valued field is a unit of the ring of the chart.'
+    - name: Singularity.Monomialization.isAdapted_trivialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.9 of the handbook: every non-zero element of a trivially valued field is an adapted monomial of the chart.'
+    - name: Singularity.Monomialization.hasMonomialDenominators_trivialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.9 of the handbook: the chart of a trivially valued field has monomial denominators over the affine model.'
+    - name: Singularity.Monomialization.isMonomialChart_trivialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.9 of the handbook: for a separating transcendence basis w, the chart (R_A; ; ; w) of a trivially valued field is a monomial chart.'
+    - name: Singularity.Monomialization.hasLM_of_isTranscendenceBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.9 of the handbook: a trivially valued field with a separating transcendence basis has LM.'
     - name: Singularity.Monomialization.IsTerminalPair
       kind: definition
       status: proved
