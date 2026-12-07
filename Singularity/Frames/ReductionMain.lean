@@ -10,7 +10,7 @@ import Singularity.Frames.Reduction
 
 This file proves Theorem 8.5.1 of Volume 10 with Theorem 12.3.1 taken from its proof in `Singularity/Frames/OneBlowupMain.lean`, and Corollary 8.5.2: Statements M, F and C give `OB_n(k)`, and every variety of dimension at most `n` over an F-finite field has a strong resolution by one blowup along an ideal with the singular locus as support.
 
-Corollary 8.5.2 is Proposition 8.4.3, Theorem 8.5.1 and Corollary 8.1.6. Proposition 8.4.3 enters as parts (a), (b) and (c) of Question 8.4.3, Theorem 8.5.1 as `oneBlowup_of_propertyRAt` with Statement P, and Theorem 12.3.1 through its named inputs `OneBlowupInputsFFiniteInDim` and `RegularLocalRingsFactorial`. Corollary 8.1.6 needs the singular locus of a variety to be closed, which is the hypothesis `RegularLocusOpenOverFields`, and to have empty interior. The second fact is proved here: a nonempty open set contains the generic point of an irreducible component, and the local ring there is a field, since the variety is reduced.
+Corollary 8.5.2 is Proposition 8.4.3, Theorem 8.5.1 and Corollary 8.1.6. Proposition 8.4.3 enters as parts (a), (b) and (c) of Question 8.4.3, Theorem 8.5.1 as `oneBlowup_of_propertyRAt` with Statement P, and Theorem 12.3.1 through its named input `OneBlowupInputsFFiniteInDim`. Corollary 8.1.6 needs the singular locus of a variety to be closed, which is the hypothesis `RegularLocusOpenOverFields`, and to have empty interior. The second fact is proved here: a nonempty open set contains the generic point of an irreducible component, and the local ring there is a field, since the variety is reduced.
 
 ## Main results
 
@@ -28,11 +28,11 @@ universe u
 
 namespace Singularity
 
-/-- Theorem 8.5.1 from Statement P, the abstract patching theorem and the inputs of Theorem 12.3.1: Steps 1 to 5 of its proof (`OneBlowupInputsFFiniteInDim`) and the factoriality of regular local rings. -/
+/-- Theorem 8.5.1 from Statement P, the abstract patching theorem and Steps 1 to 5 of the proof of Theorem 12.3.1 (`OneBlowupInputsFFiniteInDim`). -/
 theorem oneBlowup_of_propertyRAt_of_inputs {p n : ℕ} [Fact p.Prime]
-    (hP : FramePatchingInDim.{u} p n) (hfac : RegularLocalRingsFactorial.{u})
-    (hin : OneBlowup.OneBlowupInputsFFiniteInDim.{u} p n) : ReductionFFiniteInDim.{u} p n :=
-  oneBlowup_of_propertyRAt hP (OneBlowup.strongResolutionOfGlobalR_of_inputs hfac hin)
+    (hP : FramePatchingInDim.{u} p n) (hin : OneBlowup.OneBlowupInputsFFiniteInDim.{u} p n) :
+    ReductionFFiniteInDim.{u} p n :=
+  oneBlowup_of_propertyRAt hP (OneBlowup.strongResolutionOfGlobalR_of_inputs hin)
 
 /-- The singular locus of a reduced scheme has empty interior. A nonempty open set contains a point `x`, and with it the generic point of an irreducible component through `x`. The local ring at that generic point is a field, since the scheme is reduced, so it is regular. -/
 theorem interior_compl_regularLocus_of_isReduced (X : Scheme.{u}) [IsReduced X] :
@@ -72,9 +72,9 @@ theorem oneBlowup_of_statements {p n : ℕ} [Fact p.Prime] (hL : LinkInputsFFini
     (ha : ChartNearFibreOfLinkInputsFFiniteInDim.{u} p n)
     (hb : ChartsOverBoxesOfLinkInputsFFiniteInDim.{u} p n)
     (hc : NewFlowOfLinkInputsFFiniteInDim.{u} p n) (hP : FramePatchingInDim.{u} p n)
-    (hfac : RegularLocalRingsFactorial.{u}) (hin : OneBlowup.OneBlowupInputsFFiniteInDim.{u} p n)
-    (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) : OneBlowupMonomialInDim.{u} n k :=
-  oneBlowup_of_propertyRAt_of_inputs hP hfac hin k hk
+    (hin : OneBlowup.OneBlowupInputsFFiniteInDim.{u} p n) (k : Type u) [Field k] [CharP k p]
+    (hk : IsFFiniteField k p) : OneBlowupMonomialInDim.{u} n k :=
+  oneBlowup_of_propertyRAt_of_inputs hP hin k hk
     (propertyRAtInDim_of_linkInputs ha hb hc hL k hk)
 
 /-- Corollary 8.5.2, second part. Under the hypotheses of `oneBlowup_of_statements`, and given that regular loci over fields are open, every variety of dimension at most `n` over an F-finite field of characteristic `p` has a strong resolution: one blowup along an ideal with the singular locus as support (Corollary 8.1.6). -/
@@ -83,20 +83,19 @@ theorem exists_isStrongResolution_of_statements {p n : ℕ} [Fact p.Prime]
     (ha : ChartNearFibreOfLinkInputsFFiniteInDim.{u} p n)
     (hb : ChartsOverBoxesOfLinkInputsFFiniteInDim.{u} p n)
     (hc : NewFlowOfLinkInputsFFiniteInDim.{u} p n) (hP : FramePatchingInDim.{u} p n)
-    (hfac : RegularLocalRingsFactorial.{u}) (hin : OneBlowup.OneBlowupInputsFFiniteInDim.{u} p n)
+    (hin : OneBlowup.OneBlowupInputsFFiniteInDim.{u} p n)
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (X : Scheme.{u})
     (f : X ⟶ Spec (.of k)) [IsVariety X f] (hX : topologicalKrullDim X ≤ n) :
     ∃ (W : Scheme.{u}) (π : W ⟶ X) (J : X.IdealSheafData), IsStrongResolution π J :=
-  (oneBlowup_of_statements hL ha hb hc hP hfac hin k hk).exists_isStrongResolution hopen X f hX
+  (oneBlowup_of_statements hL ha hb hc hP hin k hk).exists_isStrongResolution hopen X f hX
 
 /-- The field `linkPatching` of `PatchedKernelsInDim` from Corollary 8.5.2. Given parts (a), (b) and (c) of Question 8.4.3, Statement P, the inputs of Theorem 12.3.1 and open regular loci over fields, Statements M, F and C give a strong resolution of every integral variety of dimension at most `n` over an F-finite field of characteristic `p`. -/
 theorem linkPatchingInDim_of_statements {p n : ℕ} [Fact p.Prime]
     (hopen : RegularLocusOpenOverFields.{u}) (ha : ChartNearFibreOfLinkInputsFFiniteInDim.{u} p n)
     (hb : ChartsOverBoxesOfLinkInputsFFiniteInDim.{u} p n)
     (hc : NewFlowOfLinkInputsFFiniteInDim.{u} p n) (hP : FramePatchingInDim.{u} p n)
-    (hfac : RegularLocalRingsFactorial.{u}) (hin : OneBlowup.OneBlowupInputsFFiniteInDim.{u} p n) :
-    LinkPatchingInDim.{u} p n :=
+    (hin : OneBlowup.OneBlowupInputsFFiniteInDim.{u} p n) : LinkPatchingInDim.{u} p n :=
   fun hL k _ _ hk X f _ _ hX =>
-    exists_isStrongResolution_of_statements hopen hL ha hb hc hP hfac hin k hk X f hX
+    exists_isStrongResolution_of_statements hopen hL ha hb hc hP hin k hk X f hX
 
 end Singularity
