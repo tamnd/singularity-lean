@@ -1007,6 +1007,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The field linkPatching of PatchedKernelsInDim from Corollary 8.5.2: parts (a), (b) and (c) of Question 8.4.3, Statement P, the inputs of Theorem 12.3.1 and open regular loci give LinkPatchingInDim.'
+    - name: Singularity.NormalizedBlowupStalksEmbed
+      kind: statement
+      status: known
+      note: 'Milestone M2, issue #1432. The local rings of the normalized blowup of an integral scheme embed into its function field over the local rings of the scheme. True because the normalized blowup is integral and birational; Lean lacks normalization of a scheme. Used for the stable chart relation with no flows. This is a definition of a proposition.'
+    - name: Singularity.BethPoint.norm_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The norm of an ideal at a point of X^beth is at most 1.'
+    - name: Singularity.BethPoint.one_le_norm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The norm of an ideal containing 1 at a point of X^beth is at least 1.'
+    - name: Singularity.isGoodAt_of_controlsAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 9.2.3: an ideal that controls some ideal at a point is good there.'
+    - name: Singularity.flowSubst_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The flow substitution with no flows is the identity.'
+    - name: Singularity.LinkFrame.stableChartRel_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The remark after Definition 11.1.8: the stable chart relation rho(t, t; z) holds with no flows when t is good at z, given NormalizedBlowupStalksEmbed.'
+    - name: Singularity.LinkFrame.ChartsOverBoxesAtDepth
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Clause (R2) of Definition 8.4.1 for a fixed number i of cube variables.'
+    - name: Singularity.LinkFrame.chartsOverBoxesAt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Clause (R2) of Definition 8.4.1 is ChartsOverBoxesAtDepth for every i.'
+    - name: Singularity.LinkFrame.chartsOverBoxesAtDepth_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Step (5a) after Question 8.4.3: clause (R2) for i = 0 holds at every point of the link of every frame, with no auxiliary variables and W the given ideal, given NormalizedBlowupStalksEmbed.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
