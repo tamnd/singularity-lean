@@ -40831,7 +40831,7 @@ status:
     - name: Singularity.T5TauAlgebraic.ClassONOneCl
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. The statement (N1) of Section 9.46 with τ as in Definition 9.8.1: the data of each field of (O) with τ(F) = 1 are bi-closed. This is a definition of a proposition, not an axiom. It gives T5ClassO.ClassONOne, and the two are equivalent under Theorem 9.8.4.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.60.1 of the handbook, τ along algebraic extensions. The statement (N1) of Section 9.46 with τ as in Definition 9.8.1: the data of each field of (O) with τ(F) = 1 are bi-closed. This is a definition of a proposition, not an axiom. It gives T5ClassO.ClassONOne, and the two are equivalent under Theorem 9.8.4. Under CorollaryInputs it is equivalent to T5QThree.ClassQThreeEmpty (Q3 is empty, Corollary 9.101.27, part 3), by T5QThree.classONOneCl_iff_classQThreeEmpty.'
     - name: Singularity.T5TauAlgebraic.isTauOneIn_fieldIn_iff
       kind: theorem
       status: proved
@@ -47281,6 +47281,34 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, part 2, Corollary 9.100.17, Theorem 9.87.5, Theorem 9.51.2 and Corollary 9.99.15 of the handbook. Target T5 from ClassOTwoEmpty (R-CP1), ClassONOneCl (R-CP3.1), ClassORBiM (R-CP3), QFChainSettingH (R-L9100), CompletionNormal and CompletionKrullDim, CompletionCoordinateIn (T5-HR.2), SeparableCellTwo (HR-SEP2), SeparableNoGoodPairTauTwo (HR-NG2) and SeparableNoGoodPairTauOne (HR-NG1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QThree.ClassQThreeEmpty
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.51, part 2, of the handbook, from Theorem 9.105.50 and the fact (F4) of Section 9.101. The class Q3 of Definition 9.101.1, part 1, is empty: for a field of (O) in one of the two orders with F in cl(t2) and not in cl(t1), t1 is Krasner approximable over k(x, t2) (Lemma 9.98.4). This is a definition of a proposition, not an axiom. It is open in Lean, because Lean has no form of Theorem 9.105.50 (the completion of F, its p-bases and the budget chi).'
+    - name: Singularity.T5QThree.hasPropertyM_of_isClassO_of_krasner
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.17 of the handbook with the fact (F7) of Section 9.101. Under CorollaryInputs, M holds on each field of (O) that is Krasner approximable in one order, since m is at least 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QThree.classONOneCl_of_classQThreeEmpty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.101.27, part 3, and Corollary 9.105.51, part 4, of the handbook. CorollaryInputs and ClassQThreeEmpty give ClassONOneCl (N1). The proof uses Lemma 9.8.5 with Theorem 9.8.4 proved, Corollary 9.100.17 and Corollary 9.46.3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QThree.classQThreeEmpty_of_classONOneCl
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.101.27, part 3, of the handbook. ClassONOneCl gives ClassQThreeEmpty with no further hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QThree.classONOneCl_iff_classQThreeEmpty
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.101.27, part 3, of the handbook. Under CorollaryInputs, ClassONOneCl holds if and only if ClassQThreeEmpty holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QThree.classONOneCl_of_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.51, part 4, of the handbook. QFChainSettingH, CompletionNormal, CompletionKrullDim and ClassQThreeEmpty give ClassONOneCl (N1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5QThree.targetT5_of_classORBiM'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, part 2, Corollary 9.105.51, part 4, Corollary 9.100.17, Theorem 9.87.5, Theorem 9.51.2, Corollary 9.99.15 and Theorem 9.112.9 of the handbook. Target T5 from the leaves only: ClassOTwoEmpty (R-CP1), ClassQThreeEmpty (Q3 is empty), ClassORBiM (R-CP3), QFChainSettingH (R-L9100), CompletionNormal and CompletionKrullDim, CompletionCoordinateIn (T5-HR.2), SeparableCellTwo (HR-SEP2) and SeparableNoGoodPairTauTwo (HR-NG2). (N1) and SeparableNoGoodPairTauOne are not hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5CompletionFlatness.CompletionNormal
       kind: statement
       status: open
