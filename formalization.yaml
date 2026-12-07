@@ -271,6 +271,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. One direction of Lemma 18.3.5: an approximate flow of radius Lambda has radius Lambda in the sense of Definition 18.3.2, by (F1) and (F3).'
+    - name: Singularity.sumSplit
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. The splitting of the exponents of X^I Y^J, with X indexed by sigma and Y by tau, into the pair (I, J).'
+    - name: Singularity.sumFlattenFun
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. The underlying function of sumFlatten.'
+    - name: Singularity.coeff_sumFlattenFun
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficients of sumFlattenFun.'
+    - name: Singularity.sumFlatten
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. The ring map from R[[X]][[Y]] to R[[X, Y]]: the coefficient of X^I Y^J is the coefficient of Y^J in the coefficient of X^I.'
+    - name: Singularity.coeff_sumFlatten
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficients of sumFlatten.'
+    - name: Singularity.sumFlatten_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. sumFlatten sends the monomial (c Y^J) X^I to c X^I Y^J.'
+    - name: Singularity.sumFlatten_C_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. sumFlatten fixes the constants.'
+    - name: Singularity.sumFlatten_C_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. sumFlatten sends the constant Y_j to the variable Y_j.'
+    - name: Singularity.sumFlatten_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. sumFlatten sends the variable X_i to the variable X_i.'
+    - name: Singularity.extendCoeffwise
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Section 18.2: the coefficientwise extension of a ring map theta from R to R[[Y]], a ring map from R[[X]] to R[[X, Y]].'
+    - name: Singularity.coeff_extendCoeffwise
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficient of X^I Y^J in the coefficientwise extension of theta is the coefficient of Y^J in theta(h_I).'
+    - name: Singularity.constantCoeff_extendCoeffwise
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The constant term of the coefficientwise extension.'
+    - name: Singularity.IsRingPBasis.taylor_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Corollary 18.2.6(a), Theorem 3.3.5(b): the exact group law of the Taylor map, T_B applied coefficientwise in Y to T_B(g) equals T_B(g) with X + Y substituted for X.'
     - name: Singularity.IsThick
       kind: definition
       status: proved
