@@ -643,6 +643,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. A flow can extend the chain of a frame near a point: it is equivariant for the torus up to a character and compatible with the boundary at the point. Normalization by the flows of the chain is not stated, since the sources do not define it.'
+    - name: Singularity.LinkFrame.ChartsOverBoxesAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 8.4.1, clause (R2) of property (R) at a point: charts over boxes on cube frames with the stable chart relation.'
     - name: Singularity.LinkFrame.HasPropertyRAt
       kind: definition
       status: proved
@@ -671,6 +675,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P gives Theorem 11.2.4, by lexicographic induction on mu over the frames of effective dimension at most n.'
+    - name: Singularity.Patching.PatchingSystem.LocalBoxAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. P4 of Definition 10.1.9 at one point of the base level of a patching system.'
+    - name: Singularity.Patching.PatchingSystem.ChartsNearFibreAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. P8 of Definition 10.1.9 at one point of the base level of a patching system.'
+    - name: Singularity.LinkFrame.FrameSystem
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.3.1 on the base level: a patching system whose base level is the link of the frame, whose models there are the stable ideals, whose log functions are the rational multiples of log norms of stable ideals, and whose visible sets are given by control. On the other levels it records that (R2) at a point gives P4 there.'
+    - name: Singularity.LinkFrame.idealNorm_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A stable ideal has positive norm at every point of the link, since the boundary lies in its radical.'
+    - name: Singularity.LinkFrame.FrameSystem.link_mem_levelFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The level fibres of the base level of the patching system of a frame lie in the level fibres of the link.'
+    - name: Singularity.LinkFrame.FrameSystem.chartsNearFibreAt_of_hasPropertyRAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.4.1 for P8: property (R) at a point of the link gives P8 there. Only (R1) is used.'
+    - name: Singularity.LinkFrame.FrameSystem.localBoxAt_of_hasPropertyRAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.4.1 for P4: property (R) at a point of the link gives P4 there. Only (R2) is used.'
+    - name: Singularity.LinkFrame.FrameSystem.hasGlobalR
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.6: if the patching system of a frame satisfies P1 to P8, the frame has global property (R). The abstract patching theorem (Theorem 10.2.1) is a hypothesis.'
     - name: Singularity.reduction_of_globalR
       kind: theorem
       status: proved

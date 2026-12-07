@@ -18,6 +18,7 @@ This file states property (R) at a valuative point of the link of a frame (Defin
 * `LinkFrame.CubeFrame.cubeCoords C i z`: the vector `(ℓ_l(z))_{l < i}` of the first `i` cube coordinates.
 * `LinkFrame.CubeFrame.IsOver C s z`: the point `z` of the link of the cube frame lies over a point of the set `s` of the link of `A`.
 * `LinkFrame.IsChainExtension A w θ Λ`: the flow `θ` of radius `Λ` can extend the chain of `A` near `w`.
+* `LinkFrame.ChartsOverBoxesAt p A w`: clause (R2) of property (R) at `w`.
 * `LinkFrame.HasPropertyRAt p A w`: the frame `A` has property (R) at `w`.
 * `PropertyRAtInDim p n k`: every link frame over `k` of effective dimension at most `n` has property (R) at every valuative point of its link.
 * `PropertyRAtOfLinkInputsFFiniteInDim p n`: Question 8.4.3 over F-finite fields of characteristic `p`.
@@ -72,16 +73,9 @@ def IsChainExtension (w : A.Link) (θ : A.X.functionField →+* PowerSeries A.X.
   ∀ g ∈ stalkIdeal A.boundary w.centre, ∀ m : ℕ, 0 < m →
     w.NormLE (coeff m (θ (algebraMap _ _ g))) (w.idealNorm A.boundary / (Λ : ℝ) ^ m)
 
-/-- The frame `A` has property (R) at the point `w` of its link (Definition 8.4.1). The book asks it at valuative points.
-
-* (R1) For every stable ideal `J` there are a stable ideal `I` and an open set `N ⊇ Fib(w)` such that `I ▷_{w'} J` for every `w' ∈ N`.
-* (R2) Let `i ≥ 0`, `Q ⊆ (-1, 0)^i` compact and nonempty, `B` a box, `C` a cube frame for `[i]`, and `Ξ` a stable ideal of `C` such that every point `z` over `Fib(w)` with `(ℓ_l(z))_{l < i} ∈ Q` lies in the interior of the good locus of `Ξ`. Let `J` be a stable ideal of `A`. Then there are a finite set `U` of auxiliary variables, values `c_u ∈ (-N_u, 0)`, a cube frame `C'` for `[i] ∪ U` over `C`, and a stable ideal `W` of `C'`, such that every point `z` over `Fib(w)` with `ℓ_U(z) = c` and `(ℓ_l(z))_{l < i} ∈ B` has `W ▷_z J`, and `ρ(Ξ|, W; z)` if moreover `(ℓ_l(z))_{l < i} ∈ Q`.
-* (R3) If the codimension at `w` is positive, there is an approximate additive flow `θ` at a valuation equivalent to `w` that can extend the chain, and whose orbit field at the centre of `w` has larger transcendence degree than that of the chain. -/
-structure HasPropertyRAt (p : ℕ) (w : A.Link) : Prop where
-  chartNearFibre : ∀ J : A.X.IdealSheafData, A.IsStable J →
-    ∃ I : A.X.IdealSheafData, A.IsStable I ∧ ∃ N : Set A.Link, IsOpen N ∧ A.levelFibre w ⊆ N ∧
-      ∀ w' ∈ N, ControlsAt p A.boundary I J w'.toBethPoint
-  chartsOverBoxes : ∀ (i : ℕ) (Q : Set (Fin i → ℝ)) (B : Patching.Box)
+/-- Clause (R2) of property (R) at the point `w` (Definition 8.4.1): charts over boxes on cube frames. Let `i ≥ 0`, `Q ⊆ (-1, 0)^i` compact and nonempty, `B` a box, `C` a cube frame for `[i]`, and `Ξ` a stable ideal of `C` such that every point `z` over `Fib(w)` with `(ℓ_l(z))_{l < i} ∈ Q` lies in the interior of the good locus of `Ξ`. Let `J` be a stable ideal of `A`. Then there are a finite set `U` of auxiliary variables, values `c_u ∈ (-N_u, 0)`, a cube frame `C'` for `[i] ∪ U` over `C`, and a stable ideal `W` of `C'`, such that every point `z` over `Fib(w)` with `ℓ_U(z) = c` and `(ℓ_l(z))_{l < i} ∈ B` has `W ▷_z J`, and `ρ(Ξ|, W; z)` if moreover `(ℓ_l(z))_{l < i} ∈ Q`. -/
+def ChartsOverBoxesAt (p : ℕ) (w : A.Link) : Prop :=
+  ∀ (i : ℕ) (Q : Set (Fin i → ℝ)) (B : Patching.Box)
     (C : A.CubeFrame (Patching.cubeVars i)) (Ξ : C.frame.X.IdealSheafData),
     IsCompact Q → Q.Nonempty → (∀ r ∈ Q, ∀ l, -1 < r l ∧ r l < 0) → C.frame.IsStable Ξ →
     (∀ z : C.frame.Link, C.IsOver (A.levelFibre w) z → C.cubeCoords i z ∈ Q →
@@ -97,6 +91,17 @@ structure HasPropertyRAt (p : ℕ) (w : A.Link) : Prop where
           (∀ l < i, C'.logCoordOf (Patching.Var.cube l) z ∈ Set.Icc (B.lo l) (B.hi l)) →
           ControlsAt p C'.frame.boundary W J' z.toBethPoint ∧
             (C'.cubeCoords i z ∈ Q → StableChartRel p C'.frame Ξ' W z)
+
+/-- The frame `A` has property (R) at the point `w` of its link (Definition 8.4.1). The book asks it at valuative points.
+
+* (R1) For every stable ideal `J` there are a stable ideal `I` and an open set `N ⊇ Fib(w)` such that `I ▷_{w'} J` for every `w' ∈ N`.
+* (R2) Charts over boxes on cube frames: `ChartsOverBoxesAt`.
+* (R3) If the codimension at `w` is positive, there is an approximate additive flow `θ` at a valuation equivalent to `w` that can extend the chain, and whose orbit field at the centre of `w` has larger transcendence degree than that of the chain. -/
+structure HasPropertyRAt (p : ℕ) (w : A.Link) : Prop where
+  chartNearFibre : ∀ J : A.X.IdealSheafData, A.IsStable J →
+    ∃ I : A.X.IdealSheafData, A.IsStable I ∧ ∃ N : Set A.Link, IsOpen N ∧ A.levelFibre w ⊆ N ∧
+      ∀ w' ∈ N, ControlsAt p A.boundary I J w'.toBethPoint
+  chartsOverBoxes : A.ChartsOverBoxesAt p w
   newFlow : 0 < A.codim w.centre →
     ∃ (v : Valuation A.X.functionField ℝ≥0)
       (θ : A.X.functionField →+* PowerSeries A.X.functionField) (Λ : ℝ≥0),
