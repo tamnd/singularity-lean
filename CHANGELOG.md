@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5QThree.lean` for Target T5 (milestone S13, issue #678), Corollary 9.101.27, part 3, and Corollary 9.105.51, parts 2 and 4, of the handbook. It states the named statement `ClassQThreeEmpty`: the class Q3 of Definition 9.101.1, part 1, is empty, so for a field of (O) with `F ⊆ cl(t_2)` and `F ⊄ cl(t_1)` the element `t_1` is Krasner approximable over `k(x, t_2)`. The handbook gets it from Theorem 9.105.50 and the fact (F4), and Lean has no form of Theorem 9.105.50. The module proves (N1), `T5TauAlgebraic.ClassONOneCl`, from `CorollaryInputs` and `ClassQThreeEmpty` (`classONOneCl_of_classQThreeEmpty`). The proof uses Lemma 9.8.5 with Theorem 9.8.4 proved (`T5TwoAgainstOne.hasTauOne_of_isInClosure`), Corollary 9.100.17 for M on the Krasner part (`hasPropertyM_of_isClassO_of_krasner`) and Corollary 9.46.3. It also proves the converse (`classQThreeEmpty_of_classONOneCl`, `classONOneCl_iff_classQThreeEmpty`), gives (N1) from the QF chain and `CompletionNormal` (`classONOneCl_of_settingH`), and states Target T5 from the leaves only, with no (N1), no `CompletionKrullDim` and no (SEP-NG) at `τ = 1` (`targetT5_of_classORBiM'`). `ClassQThreeEmpty` is not proved. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
 ## 0.10.44 - 2026-12-07
 
 This release adds three modules for Target T8. T8RankReduction proves the value group bookkeeping of handbook Section 12.53: the coarsening step, the largest proper convex subgroup, the additivity of rational rank, the convex subgroups of a lexicographic product, and Example 12.53.12. T8RegressTrees proves the finite tree arguments of Sections 12.50 and 12.54: the height drops along each edge, finite trees match invariants with strict descent, and induction along finite trees. T8DenseKeyPolynomial proves the algebra of Section 12.55: the denominators along the quadratic sequence, the value of a polynomial in a dense element, the adic expansion and the ramification count of Theorem 12.55.11, and Example 12.55.12.
