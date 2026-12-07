@@ -52242,3 +52242,75 @@ status:
       kind: statement
       status: open
       note: 'Milestone M6, issue #1436. Question 25.2.11 of Volume 10, strong resolution of a reduced non-separated scheme of finite type by one blowup, under MainInputsFFinite. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.ResolutionOver
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 23.1.1 of the handbook: Res_n(K), every reduced separated scheme of finite type over K with dimension at most n has a strong resolution by one blowup.'
+    - name: Singularity.strongResolutionInDim_iff_forall_resolutionOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.1 of the handbook: StrongResolutionInDim p n is Res_n(K) for every field K of characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsSeparablyPlaced
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.1 and Definition 3.2.2 of the handbook: the subfield E of K is separably placed in K, every finite subset of E linearly independent over E^p stays linearly independent over K^p.'
+    - name: Singularity.isSeparablyPlaced_iff_isTranscendentalSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.1 and Theorem 3.2.7 of the handbook: E is separably placed in K if and only if K/E is separable in the sense of Mathlib. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isSeparablyPlaced_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.1 of the handbook: K is separably placed in itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.sepHull
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 23.1.6 of the handbook: the separable hull C_K(S), the intersection of the subfields of K that contain S and are separably placed in K.'
+    - name: Singularity.subset_sepHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 23.1.6 of the handbook: S lies in C_K(S). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.sepHull_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 23.1.6 of the handbook: C_K(S) lies in every separably placed subfield that contains S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsFU
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 23.2.1 of the handbook: K is in class (FU), every finite subset of K lies in an F-finite subfield K_0 with K/K_0 separable.'
+    - name: Singularity.pClosure
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 23.2.3 of the handbook: the closure K_{B_0}, the intersection over e >= 1 of the subfields K^{p^e}(B_0).'
+    - name: Singularity.IsOwnHull
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 23.3.1 of the handbook: K is an own-hull field, K = C_K(S) for some finite subset S.'
+    - name: Singularity.InfRatFun
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook: the field L = F_p(t_1, t_2, ...) of rational functions in countably many variables.'
+    - name: Singularity.InfRatFun.t
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook: the variable t_i of L, for i >= 1.'
+    - name: Singularity.InfLaurent
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook: the field K = L((s)) of Laurent series over L = F_p(t_1, t_2, ...).'
+    - name: Singularity.InfLaurent.s
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook: the variable s of K = L((s)).'
+    - name: Singularity.hullExampleSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 25.2.5 of the handbook: the series y, the sum over n >= 1 of t_n^{p^n} s^n, in K = L((s)).'
+    - name: Singularity.QuestionOwnHull
+      kind: statement
+      status: open
+      note: 'Milestone M7, issue #1437. Volume 10, Question 23.3.8 of the handbook with a positive answer: Res_n(K) for every own-hull field K of characteristic p with [K : K^p] infinite. The book asks it for n >= 2. This is a definition of a proposition.'
+    - name: Singularity.QuestionHullExample
+      kind: statement
+      status: open
+      note: 'Milestone M7, issue #1437. Volume 10, Section 25.2 of the handbook: the question whether the separable hull of {s, y} in K = F_p(t_1, t_2, ...)((s)) is F-finite, with a positive answer. Proposition 25.2.5 answers it in the negative, which the package does not prove yet. This is a definition of a proposition.'

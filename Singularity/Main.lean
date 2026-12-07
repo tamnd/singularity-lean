@@ -76,6 +76,10 @@ import Singularity.Monomialization.PBasis
 import Singularity.Flows.Radius
 import Singularity.Flows.Thick
 import Singularity.MainTheorem
+import Singularity.AllFields.ResolutionOver
+import Singularity.AllFields.FU
+import Singularity.AllFields.PClosure
+import Singularity.AllFields.Questions
 
 /-!
 # The main line
