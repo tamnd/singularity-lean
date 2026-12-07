@@ -1375,6 +1375,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 6.5.5: Perron-Zariski bases, proved for every additive map from Z^m to the reals, by the injective case on the image of the map and a splitting of the kernel.'
+    - name: Singularity.Toric.IsSimplicialFan
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. A fan whose cones are all simplicial.'
+    - name: Singularity.Toric.mem_cone
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A point lies in the cone spanned by a finite set of integer vectors if and only if it is a combination of them with nonnegative real coefficients.'
+    - name: Singularity.Toric.IsFace.exists_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A face of the cone spanned by a finite set s of integer vectors is spanned by a subset of s.'
+    - name: Singularity.Toric.exists_face_functional
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. For linearly independent integer vectors s and a subset t, there is a rational linear form that vanishes on t, is 1 on the rest of s, and cuts the face spanned by t out of the cone spanned by s.'
+    - name: Singularity.Toric.isFace_cone_of_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A subset of a linearly independent set of integer vectors spans a face of the cone they span.'
+    - name: Singularity.Toric.isFace_sup_hull
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. If r is a face of t, t is a face of s, and x lies in s but not in t, then r + R x is a face of t + R x, where R x is the ray of x.'
+    - name: Singularity.Toric.mem_starSubdivision_of_isFace
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A face of a new cone of a star subdivision of a fan is again a cone of the star subdivision.'
+    - name: Singularity.Toric.sup_hull_inf_sup_hull
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. In a star subdivision of a fan at x, two new cones t + R x and t2 + R x meet in the cone on the intersection of t and t2 and x.'
+    - name: Singularity.Toric.exists_mem_starSubdivision
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. In a simplicial fan, every point of a cone that contains x lies in a new cone of the star subdivision at x.'
+    - name: Singularity.StarSubdivisionIsFan.simplicial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.4.5(1) for simplicial fans: for a fan of simplicial cones and a primitive vector v in its support, the star subdivision at v is a fan of simplicial cones that subdivides the fan.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved

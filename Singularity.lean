@@ -50,7 +50,7 @@ import Singularity.Frames.Integral
 import Singularity.Frames.OneBlowupMain
 import Singularity.Frames.ReductionMain
 import Singularity.Frames.PropertyRCases
-import Singularity.Frames.PerronZariski
+import Singularity.Frames.Toric
 import Singularity.Link.Gauss
 import Singularity.Scheme.StalkIdeal
 import Singularity.Link.IdealNorm
