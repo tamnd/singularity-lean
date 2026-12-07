@@ -28,7 +28,7 @@ MAIN_FOLDERS = {"Statements", "Scheme", "Link", "Patching", "Frames", "Reduction
 # The folders whose files all belong to the main line. `Singularity/Scheme` is not here, since some of its older files are not used by the main line yet.
 MAIN_ONLY = MAIN_FOLDERS - {"Scheme"}
 # Older modules outside these folders that the main line uses. A new entry needs a reason in the pull request.
-MAIN_MODULES = {"Singularity.Main", "Singularity.Algebra.Regular", "Singularity.Hypotheses.Integral"}
+MAIN_MODULES = {"Singularity.Main", "Singularity.Algebra.Regular", "Singularity.Hypotheses.Integral", "Singularity.General.G11Arcs.PthPower"}
 MAIN_ROOT = "Singularity.Main"
 
 

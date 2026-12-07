@@ -59,6 +59,7 @@ import Singularity.Scheme.StalkIdeal
 import Singularity.Link.IdealNorm
 import Singularity.Link.Seminorms
 import Singularity.Link.Compact
+import Singularity.General.G11Arcs.PthPower
 
 /-!
 # The main line
@@ -73,4 +74,5 @@ A file of the main line goes in one folder for each part of the book (see `docs/
 * The bridges of `Singularity/Scheme`: a strong resolution is a resolution (`Singularity/Scheme/OneBlowup.lean`), and the integral strong form over F-finite fields gives resolution over F-finite and over perfect fields (`Singularity/Scheme/FFiniteResolution.lean`), and the assembly of resolution in every dimension from the patched kernels, `resolutionInDim_of_patchedKernelsInDim` (`Singularity/Scheme/PatchedResolution.lean`).
 * The abstract patching theorem of Chapter 10, `abstractPatchingTheorem` (`Singularity/Patching`).
 * Frames and property (R) on the link (`Singularity/Frames`).
+* The arcs of `z ^ p = f` over a perfect field, `arc_lift_iff` (`Singularity/General/G11Arcs/PthPower.lean`). This file imports only Mathlib, and the main line imports it so that the record of each build has this theorem.
 -/
