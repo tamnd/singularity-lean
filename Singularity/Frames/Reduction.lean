@@ -18,8 +18,9 @@ This file proves Proposition 11.2.3(3), Theorem 11.2.4 from Statement P and the 
 * `hasGlobalR_of_hasPropertyRAt`: Statement P and the abstract patching theorem give Theorem 11.2.4.
 * `reduction_of_globalR`: Theorems 11.2.4 and 12.3.1 give Theorem 8.5.1.
 * `oneBlowup_of_propertyRAt`: Statement P, the abstract patching theorem and Theorem 12.3.1 give Theorem 8.5.1.
-* `linkInputsGiveGlobalR_of_propertyRAt`: Question 8.4.3 and Theorem 11.2.4 give `LinkInputsGiveGlobalRFFiniteInDim`.
-* `linkPatchingInDim_of_propertyRAt`: Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1 give `LinkPatchingInDim`, given that regular loci over fields are open.
+* `propertyRAtInDim_of_linkInputs`: positive answers to parts (a), (b) and (c) of Question 8.4.3 give property (R) at every valuative point.
+* `linkInputsGiveGlobalR_of_propertyRAt`: parts (a), (b) and (c) of Question 8.4.3 and Theorem 11.2.4 give `LinkInputsGiveGlobalRFFiniteInDim`.
+* `linkPatchingInDim_of_propertyRAt`: Corollary 8.5.2. Parts (a), (b) and (c) of Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1 give `LinkPatchingInDim`, given that regular loci over fields are open.
 
 ## The proof of Theorem 11.2.4
 
@@ -97,18 +98,29 @@ theorem oneBlowup_of_propertyRAt {p n : ℕ} [Fact p.Prime]
     (h12 : StrongResolutionOfGlobalRFFiniteInDim.{u} p n) : ReductionFFiniteInDim.{u} p n :=
   reduction_of_globalR (hasGlobalR_of_hasPropertyRAt hP) h12
 
-/-- Question 8.4.3 and Theorem 11.2.4 give global property (R) for the trivial frames from the inputs at the link. -/
-theorem linkInputsGiveGlobalR_of_propertyRAt {p n : ℕ} [Fact p.Prime]
-    (h8 : PropertyRAtOfLinkInputsFFiniteInDim.{u} p n) (h11 : GlobalROfPropertyRAtFFiniteInDim.{u} p n) :
-    LinkInputsGiveGlobalRFFiniteInDim.{u} p n :=
-  fun hL k _ _ hk A _ hA => h11 k hk (h8 hL k hk) A hA
+/-- Positive answers to parts (a), (b) and (c) of Question 8.4.3 give property (R) at every valuative point of every link frame of effective dimension at most `n`. -/
+theorem propertyRAtInDim_of_linkInputs {p n : ℕ} [Fact p.Prime]
+    (ha : ChartNearFibreOfLinkInputsFFiniteInDim.{u} p n)
+    (hb : ChartsOverBoxesOfLinkInputsFFiniteInDim.{u} p n)
+    (hc : NewFlowOfLinkInputsFFiniteInDim.{u} p n) (hL : LinkInputsFFinite.{u} p n)
+    (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) : PropertyRAtInDim p n k :=
+  fun A hA w hw => ⟨ha hL k hk A hA w hw, hb hL k hk A hA w hw, hc hL k hk A hA w hw⟩
 
-/-- The field `linkPatching` of `PatchedKernelsInDim` from Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1, given that regular loci over fields are open. -/
+/-- Parts (a), (b) and (c) of Question 8.4.3 and Theorem 11.2.4 give global property (R) for the trivial frames from the inputs at the link. -/
+theorem linkInputsGiveGlobalR_of_propertyRAt {p n : ℕ} [Fact p.Prime]
+    (ha : ChartNearFibreOfLinkInputsFFiniteInDim.{u} p n)
+    (hb : ChartsOverBoxesOfLinkInputsFFiniteInDim.{u} p n)
+    (hc : NewFlowOfLinkInputsFFiniteInDim.{u} p n) (h11 : GlobalROfPropertyRAtFFiniteInDim.{u} p n) :
+    LinkInputsGiveGlobalRFFiniteInDim.{u} p n :=
+  fun hL k _ _ hk A _ hA => h11 k hk (propertyRAtInDim_of_linkInputs ha hb hc hL k hk) A hA
+
+/-- Corollary 8.5.2 in the form of the field `linkPatching` of `PatchedKernelsInDim`: parts (a), (b) and (c) of Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1 give it, given that regular loci over fields are open. -/
 theorem linkPatchingInDim_of_propertyRAt {p n : ℕ} [Fact p.Prime]
-    (hopen : RegularLocusOpenOverFields.{u}) (h8 : PropertyRAtOfLinkInputsFFiniteInDim.{u} p n)
-    (hP : FramePatchingInDim.{u} p n)
+    (hopen : RegularLocusOpenOverFields.{u}) (ha : ChartNearFibreOfLinkInputsFFiniteInDim.{u} p n)
+    (hb : ChartsOverBoxesOfLinkInputsFFiniteInDim.{u} p n)
+    (hc : NewFlowOfLinkInputsFFiniteInDim.{u} p n) (hP : FramePatchingInDim.{u} p n)
     (h12 : StrongResolutionOfGlobalRFFiniteInDim.{u} p n) : LinkPatchingInDim.{u} p n :=
   linkPatchingInDim_of_globalR hopen
-    (linkInputsGiveGlobalR_of_propertyRAt h8 (hasGlobalR_of_hasPropertyRAt hP)) h12
+    (linkInputsGiveGlobalR_of_propertyRAt ha hb hc (hasGlobalR_of_hasPropertyRAt hP)) h12
 
 end Singularity
