@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Frames.Toric.PerronZariski
 import Singularity.Monomialization.Chart.Monomial
 
 /-!
@@ -15,15 +16,18 @@ Lemma 13.2.1 of Volume 10 of the handbook, for the charts `Singularity.Charts.Ch
 
 (c) Subcharts: if `R_S ⊆ R_C` and the monomial coordinates of `S` are monomials of `C`, then every monomial of `S` is a monomial of `C`.
 
+Proposition 13.2.2(a), the lattice part of toric refinement: for an injective homomorphism `ω : Λ → ℝ` on a free abelian group of finite rank and a finite set `S⁺` with `ω > 0`, there is a basis `b` of `Λ` with `ω(b_j) > 0` in which every element of `S⁺` has all coordinates at least `1`. It follows from Theorem 6.5.5 (`Singularity.perronZariskiBases`): the injectivity of `ω` forces the kernel part of the basis given there to be empty.
+
 ## Main results
 
 * `hasMonomialDenominators_trans`: Lemma 13.2.1(a).
 * `isMonomial_of_subchart`: Lemma 13.2.1(c).
 * `isMonomial_of_dominates`, `div_prod_mem_of_dominates`, `isAdapted_of_dominates`, `hasMonomialDenominators_of_dominates`: Lemma 13.2.1(b).
+* `exists_basis_one_le_repr`: Proposition 13.2.2(a).
 
 ## Choices
 
-The lemmas state the parts of a monomial chart that they use: `|b| ≤ 1` on the models, which every affine model satisfies, non-zero monomial coordinates, and for (b) that the monomial coordinates lie in the rings. Every monomial chart (`IsMonomialChart`) has these properties. "Positive" in (b) means that every entry of `α_i` is at least `1`, as in Proposition 13.2.2(a). The monomial denominators of Definition 13.1.6 are `HasMonomialDenominators`, with `f b ∈ A`.
+The lemmas state the parts of a monomial chart that they use: `|b| ≤ 1` on the models, which every affine model satisfies, non-zero monomial coordinates, and for (b) that the monomial coordinates lie in the rings. Every monomial chart (`IsMonomialChart`) has these properties. "Positive" in (b) means that every entry of `α_i` is at least `1`, as in Proposition 13.2.2(a). The monomial denominators of Definition 13.1.6 are `HasMonomialDenominators`, with `f b ∈ A`. Proposition 13.2.2(a) does not need the rank `r ≥ 1` of the book: for `r = 0` the empty basis will do.
 -/
 
 open NNReal
@@ -152,5 +156,35 @@ theorem hasMonomialDenominators_of_dominates {A : Subring (HahnSeries ℝ κ)}
     exact ⟨b, hbA, isMonomial_of_dominates hC hC' hz' hR hu hx hb, hdb⟩
 
 end Dominates
+
+/-- Proposition 13.2.2(a), toric refinement on the lattice: let `Λ` be a free abelian group of finite rank, `ω : Λ → ℝ` an injective homomorphism and `S⁺ ⊆ Λ` a finite set with `ω(a) > 0` for all `a ∈ S⁺`. Then there is a basis `b_1, …, b_r` of `Λ` with `ω(b_j) > 0` for all `j` such that every `a ∈ S⁺` has coordinates `α_j ≥ 1`. -/
+theorem exists_basis_one_le_repr {Λ : Type*} [AddCommGroup Λ] [Module.Free ℤ Λ]
+    [Module.Finite ℤ Λ] (ω : Λ →+ ℝ) (hω : Function.Injective ω) (S : Finset Λ)
+    (hS : ∀ a ∈ S, 0 < ω a) :
+    ∃ b : Module.Basis (Fin (Module.finrank ℤ Λ)) ℤ Λ,
+      (∀ j, 0 < ω (b j)) ∧ ∀ a ∈ S, ∀ j, 1 ≤ b.repr a j := by
+  classical
+  let e : Λ ≃ₗ[ℤ] (Fin (Module.finrank ℤ Λ) → ℤ) := (Module.finBasis ℤ Λ).equivFun
+  let ℓ : (Fin (Module.finrank ℤ Λ) → ℤ) →+ ℝ := ω.comp e.symm.toLinearMap.toAddMonoidHom
+  have hℓ : ∀ x, ℓ x = ω (e.symm x) := fun x => rfl
+  obtain ⟨r', b', -, hker, hpos, hS'⟩ := perronZariskiBases _ ℓ (S.image e) (by
+    intro x hx
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.1 hx
+    rw [hℓ, LinearEquiv.symm_apply_apply]
+    exact hS a ha)
+  have hr : ∀ j : Fin (Module.finrank ℤ Λ), j.val < r' := by
+    intro j
+    by_contra hj
+    have h0 : ℓ (b' j) = 0 := (hker _).2 fun i hi => by
+      rw [b'.repr_self, Finsupp.single_apply, ite_eq_right]
+      rintro rfl
+      exact hj hi
+    rw [hℓ, ← map_zero ω] at h0
+    exact b'.ne_zero j (e.symm.injective ((hω h0).trans e.symm.map_zero.symm))
+  refine ⟨b'.map e.symm, fun j => ?_, fun a ha j => ?_⟩
+  · rw [Module.Basis.map_apply, ← hℓ]
+    exact hpos j (hr j)
+  · rw [Module.Basis.map_repr, LinearEquiv.trans_apply, LinearEquiv.symm_symm]
+    exact hS' (e a) (Finset.mem_image_of_mem e ha) j (hr j)
 
 end Singularity.Monomialization

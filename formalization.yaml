@@ -53350,6 +53350,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.2.1(b) of the handbook: monomial denominators pass to a dominating chart.'
+    - name: Singularity.Monomialization.exists_basis_one_le_repr
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.2(a) of the handbook: toric refinement on the lattice, a basis on which an injective real form is positive and in which given positive vectors have all coordinates at least 1.'
     - name: Singularity.Monomialization.IsTerminalPair
       kind: definition
       status: proved
