@@ -52,7 +52,6 @@ import Singularity.Frames.ReductionMain
 import Singularity.Frames.PropertyRCases
 import Singularity.Frames.Toric
 import Singularity.Link.Gauss
-import Singularity.Scheme.IdealSheafComap
 import Singularity.Scheme.StalkIdeal
 import Singularity.Scheme.IdealComap
 import Singularity.Link.IdealNorm

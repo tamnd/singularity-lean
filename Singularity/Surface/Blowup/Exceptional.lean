@@ -4,7 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Surface.Blowup.Proj
 import Singularity.Surface.Blowup.IdealChart
-import Singularity.Scheme.IdealSheafComap
+import Singularity.Scheme.IdealComap
 
 /-!
 # The exceptional ideal sheaf of the blowup of an affine scheme
@@ -13,7 +13,7 @@ Handbook: Volume 4, Section 1.1 (Blowups).
 
 Let `A` be a commutative ring, let `I` be an ideal of `A` and let `X = Proj S` be the blowup of `Spec A` along `I` (`Singularity.Algebra.blowupScheme`). This file defines the inverse image of `I` on `X` as an ideal sheaf, with the pullback of ideal sheaves of Mathlib, and it proves that this ideal sheaf is locally principal. On the chart `Spec A[I/x]` of `x ∈ I` it is the ideal sheaf of the principal ideal `(x)`, and `x` is a nonzerodivisor of `A[I/x]`. This is the exceptional divisor `E` of Volume 4, Lemma 1.1.3, part 3 and Theorem 1.1.2, part 1 of the handbook, for an affine base.
 
-The proof has two steps. First, for a map of affine schemes `Spec B → Spec A` given by `φ : A → B`, the pullback of the ideal sheaf of an ideal `J` of `A` is the ideal sheaf of `J B` (`Singularity.comap_ofIdealTop_of_isAffine`, proved with the Galois connection between the pullback and the pushforward of ideal sheaves of Mathlib). Second, the chart `Spec A[I/x] → X` followed by the structure map `X → Spec A` is `Spec` of `A → A[I/x]` (`Singularity.Algebra.blowupSchemeChartι_toSpec`), and `I A[I/x] = (x)` (`Singularity.map_idealChart_eq_span`).
+The proof has two steps. First, for a map of affine schemes `Spec B → Spec A` given by `φ : A → B`, the pullback of the ideal sheaf of an ideal `J` of `A` is the ideal sheaf of `J B` (`Singularity.comap_ofIdealTop_eq_of_isAffine`, proved with the Galois connection between the pullback and the pushforward of ideal sheaves of Mathlib). Second, the chart `Spec A[I/x] → X` followed by the structure map `X → Spec A` is `Spec` of `A → A[I/x]` (`Singularity.Algebra.blowupSchemeChartι_toSpec`), and `I A[I/x] = (x)` (`Singularity.map_idealChart_eq_span`).
 
 ## Main results
 
@@ -52,7 +52,7 @@ noncomputable def specIdealSheaf (J : Ideal R) : (Spec (CommRingCat.of R)).Ideal
 /-- Let `φ : R → S` be a ring map and let `J` be an ideal of `R`. The pullback of the ideal sheaf of `J` along `Spec S → Spec R` is the ideal sheaf of `J S`. -/
 theorem comap_specIdealSheaf (φ : R →+* S) (J : Ideal R) :
     (specIdealSheaf J).comap (Spec.map (CommRingCat.ofHom φ)) = specIdealSheaf (J.map φ) := by
-  rw [specIdealSheaf, comap_ofIdealTop_of_isAffine, Ideal.map_map, specIdealSheaf, Ideal.map_map]
+  rw [specIdealSheaf, comap_ofIdealTop_eq_of_isAffine, Ideal.map_map, specIdealSheaf, Ideal.map_map]
   congr 2
   rw [← CommRingCat.hom_comp, ← Scheme.ΓSpecIso_inv_naturality]
   rfl

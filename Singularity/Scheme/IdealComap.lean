@@ -15,8 +15,6 @@ Mathlib defines the pullback `J.comap f` of an ideal sheaf `J` on `X` along `f :
 
 * `Singularity.ideal_comap`: `(J.comap f)(V) = J(U) Γ(Y, V)` for affine open sets `V ⊆ f⁻¹ U`.
 * `Singularity.stalkIdeal_comap`: the stalk of `J.comap f` at `y` is `pullbackIdealAt f J y`.
-
-The first steps repeat, for the main line, two lemmas on affine schemes of `Singularity/Surface/Blowup/Exceptional.lean` (`Singularity.Algebra.ofIdealTop_le_iff` and `Singularity.Algebra.comap_ofIdealTop_of_isAffine`), which is outside the main line.
 -/
 
 open AlgebraicGeometry CategoryTheory Scheme.IdealSheafData
