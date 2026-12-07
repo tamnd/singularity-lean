@@ -1000,6 +1000,8 @@ import Singularity.Valuation.T8CleanedFaces
 import Singularity.Valuation.T8ItemNineBlowupForm
 import Singularity.Valuation.T8RelativeUniformization
 import Singularity.Valuation.T8ReductionSpine
+import Singularity.Valuation.T8GermsDE
+import Singularity.Valuation.T8CurveInvariant
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction
