@@ -323,6 +323,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Corollary 18.2.6(a), Theorem 3.3.5(b): the exact group law of the Taylor map, T_B applied coefficientwise in Y to T_B(g) equals T_B(g) with X + Y substituted for X.'
+    - name: Singularity.constantCoeff_subst_of_constantCoeff_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. A substitution of series without constant terms keeps the constant term.'
+    - name: Singularity.coeff_subst_inl_add_inr
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficient of s^m t^l in f(s + t) is C(m + l, l) times the coefficient of u^(m + l) in f(u).'
+    - name: Singularity.HasseSchmidtMap.coeff_extendCoeffwise_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficient of s^l t^m in theta applied coefficientwise in t to theta(g) in s is theta_m(theta_l(g)).'
+    - name: Singularity.HasseSchmidtMap.isIterative_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Definition 18.2.2, the equivalent form: theta is iterative if and only if theta^(t) after theta^(s) equals theta^(s + t) as maps K to K[[s, t]].'
+    - name: Singularity.HasseSchmidtMap.isIterative_of_isRingPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Corollary 18.2.6(b): for a finite p-basis, the translation along a member with step lambda is iterative when it fixes lambda.'
     - name: Singularity.IsThick
       kind: definition
       status: proved
