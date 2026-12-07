@@ -213,7 +213,6 @@ theorem exists_valuation_eval_eq_of_le {c : ℕ → E} (h : IsTranscendentalPseu
       ≤ W.valuation (aeval t (hasseDeriv (i + 1) f)) *
         W.valuation (t - algebraMap E F (c N)) ^ (i + 1) := by
         gcongr
-        exact zero_le
     _ < W.valuation (aeval t f) := hlt (i + 1) (by omega)
 
 variable {Λ : Type*} [LinearOrder Λ]
