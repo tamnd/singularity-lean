@@ -82,13 +82,14 @@ private theorem pMonomial_update [DecidableEq K] (S : Finset K) (α : S → Fin 
   refine Finset.prod_congr rfl fun c hc => ?_
   rw [Function.update_of_ne (Finset.ne_of_mem_erase hc)]
 
-/-- The algebra `L[S]` is in the span of the `p`-monomials in `S`, because `b ^ p ∈ L`. -/
-theorem adjoin_le_span_pMonomial [Fact p.Prime] (S : Finset K) :
-    Subalgebra.toSubmodule (Algebra.adjoin (pSubring (K := K) k p) (S : Set K)) ≤
-      Submodule.span (pSubring (K := K) k p) (Set.range (pMonomial (p := p) S)) := by
+/-- For a subring `R` of `K` that contains `b ^ p` for each `b ∈ S`, the algebra `R[S]` is in the span of the `p`-monomials in `S`. -/
+theorem adjoin_le_span_pMonomial_of_pow_mem [Fact p.Prime] (R : Subring K) (S : Finset K)
+    (hS : ∀ b ∈ S, b ^ p ∈ R) :
+    Subalgebra.toSubmodule (Algebra.adjoin R (S : Set K)) ≤
+      Submodule.span R (Set.range (pMonomial (p := p) S)) := by
   classical
   have hp : p.Prime := Fact.out
-  set M := Submodule.span (pSubring (K := K) k p) (Set.range (pMonomial (p := p) S))
+  set M := Submodule.span R (Set.range (pMonomial (p := p) S))
   have h1 : (1 : K) ∈ M := by
     have : pMonomial S (fun _ => (⟨0, hp.pos⟩ : Fin p)) = 1 := by simp [pMonomial]
     exact this ▸ Submodule.subset_span ⟨_, rfl⟩
@@ -106,8 +107,7 @@ theorem adjoin_le_span_pMonomial [Fact p.Prime] (S : Finset K) :
       have := pMonomial_update S α b' ⟨0, hp.pos⟩
       rw [pow_zero, one_mul] at this
       rw [hα, ← mul_assoc, ← pow_succ', heq, ← this]
-      exact M.smul_mem (⟨b ^ p, pow_mem_pSubring b⟩ : pSubring (K := K) k p)
-        (Submodule.subset_span ⟨_, rfl⟩)
+      exact M.smul_mem (⟨b ^ p, hS b hb⟩ : R) (Submodule.subset_span ⟨_, rfl⟩)
   have hmul : ∀ b ∈ S, ∀ z ∈ M, b * z ∈ M := by
     intro b hb z hz
     induction hz using Submodule.span_induction with
@@ -115,7 +115,7 @@ theorem adjoin_le_span_pMonomial [Fact p.Prime] (S : Finset K) :
     | zero => simp
     | add x y _ _ hx hy => rw [mul_add]; exact add_mem hx hy
     | smul r x _ hx => rw [mul_smul_comm]; exact M.smul_mem r hx
-  have key : ∀ x ∈ Algebra.adjoin (pSubring (K := K) k p) (S : Set K), ∀ z ∈ M, x * z ∈ M := by
+  have key : ∀ x ∈ Algebra.adjoin R (S : Set K), ∀ z ∈ M, x * z ∈ M := by
     intro x hx
     induction hx using Algebra.adjoin_induction with
     | mem x hx => exact hmul x hx
@@ -128,6 +128,12 @@ theorem adjoin_le_span_pMonomial [Fact p.Prime] (S : Finset K) :
   intro x hx
   have := key x hx 1 h1
   rwa [mul_one] at this
+
+/-- The algebra `L[S]` is in the span of the `p`-monomials in `S`, because `b ^ p ∈ L`. -/
+theorem adjoin_le_span_pMonomial [Fact p.Prime] (S : Finset K) :
+    Subalgebra.toSubmodule (Algebra.adjoin (pSubring (K := K) k p) (S : Set K)) ≤
+      Submodule.span (pSubring (K := K) k p) (Set.range (pMonomial (p := p) S)) :=
+  adjoin_le_span_pMonomial_of_pow_mem _ S fun b _ => pow_mem_pSubring b
 
 /-- The span of the `p`-monomials in `S` over `L` is the algebra `L[S]`. -/
 theorem span_pMonomial_eq [Fact p.Prime] (S : Finset K) :

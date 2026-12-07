@@ -7766,6 +7766,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Lemma 6.2.2 of the handbook for finite sets.'
+    - name: Singularity.Algebra.adjoin_le_span_pMonomial_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Proposition 23.2.4 of the handbook: if the p-th powers of a finite set S lie in a subring R, then R[S] is spanned over R by the p-monomials of S.'
     - name: Singularity.RankTwoExample.v_pos_iff_constantCoeff_eq_zero
       kind: theorem
       status: proved
@@ -52658,6 +52662,38 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Definition 23.2.3 of the handbook: the closure K_{B_0}, the intersection over e >= 1 of the subfields K^{p^e}(B_0).'
+    - name: Singularity.exists_isPBasis_pClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.4(1) of the handbook (map node SG0V102308): for a finite p-independent set B_0 of K, B_0 is a p-basis of the closure K_{B_0}.'
+    - name: Singularity.isFFiniteField_pClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.4(1) of the handbook (map node SG0V102308): the closure K_{B_0} of a finite p-independent set is F-finite.'
+    - name: Singularity.finrank_pClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.4(1) of the handbook (map node SG0V102308): [K_{B_0} : K_{B_0}^p] = p^|B_0| for a finite p-independent set B_0.'
+    - name: Singularity.isSeparablyPlaced_pClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.4(2) of the handbook (map node SG0V102308): K/K_{B_0} is separable for a finite p-independent set B_0.'
+    - name: Singularity.le_pClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.4(3) of the handbook (map node SG0V102308): a subfield K_0 of K with p-basis B_0 lies in K_{B_0}. The separability of K/K_0 is not needed.'
+    - name: Singularity.pClosure_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.4 of the handbook (map node SG0V102308): K_{B_0} is the largest separably placed subfield of K with p-basis B_0.'
+    - name: Singularity.exists_fFinite_iff_exists_pClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Corollary 23.2.5 of the handbook: a set S lies in an F-finite subfield K_0 with K/K_0 separable if and only if S lies in K_{B_0} for some finite p-independent set B_0.'
+    - name: Singularity.isFU_iff_exists_pClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Corollary 23.2.5 of the handbook: K is in class (FU) if and only if every finite subset of K lies in K_{B_0} for some finite p-independent set B_0.'
     - name: Singularity.IsOwnHull
       kind: definition
       status: proved
