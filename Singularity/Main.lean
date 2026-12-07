@@ -50,6 +50,7 @@ import Singularity.Frames.Descent
 import Singularity.Frames.Veronese
 import Singularity.Frames.Principalization
 import Singularity.Frames.OneBlowupUnit
+import Singularity.Link.Gauss
 
 /-!
 # The main line
