@@ -47,6 +47,7 @@ import Singularity.Frames.Integral
 import Singularity.Link.Gauss
 import Singularity.Scheme.StalkIdeal
 import Singularity.Link.IdealNorm
+import Singularity.Link.Seminorms
 import Singularity.Algebra.Regular
 import Singularity.Algebra.RegularSystem
 import Singularity.Algebra.RegularComponent

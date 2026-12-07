@@ -956,7 +956,7 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Step 4 of Lemma 12.2.2, the Veronese identity: for the integral closures of the powers of J, the closure of J^(d m) is the m-th power of the closure of J^d once d is at least the degree m0 where the integral closure of the Rees algebra is generated.'
     - name: Singularity.gaussSeminorm
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Definition 7.2.2 and Theorem 7.2.4 for polynomials: the Gauss seminorm with positive radii r over an ultrametric multiplicative seminorm v, built from Mathlib MvPowerSeries.gaussNorm, as a MulRingSeminorm on MvPolynomial. The ring of restricted power series is not treated.'
     - name: Singularity.gaussSeminorm_mul
@@ -999,6 +999,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.1.6(4): on a locally Noetherian scheme, |J|_w < 1 if and only if the centre of w is in the support of J. BethPoint has no kernel point, so the second half is idealNorm_eq_zero_iff: |J|_w = 0 if and only if the stalk of J is in the kernel of the seminorm.'
+    - name: Singularity.isCompact_range_coe_boundedSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Lemma 7.4.2(1): the multiplicative seminorms on a ring A bounded by 1 form a compact subset of the functions A to R with the product topology, a closed subset of the cube [0, 1]^A (isClosed_range_coe_boundedSeminorm).'
+    - name: Singularity.extendAtCentre
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5(4), ring level: a seminorm v bounded by 1 has a prime centre {f | v f < 1} (centreIdeal) and extends to the localization at its centre by v(a / s) = v(a); the extension is bounded by 1 and smaller than 1 on the non-units (extendAtCentre_le_one, extendAtCentre_lt_one).'
     - name: Singularity.reduction_of_globalR
       kind: theorem
       status: proved
