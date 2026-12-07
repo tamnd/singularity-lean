@@ -10,6 +10,7 @@ import Singularity.Control.LogRegular
 import Singularity.Control.Refinement
 import Singularity.Control.PowerSeriesAdic
 import Singularity.Control.Step
+import Singularity.Control.StepFactorization
 import Singularity.Control.TaylorCoeff
 import Singularity.Control.Transfer
 import Singularity.Control.Transitivity
@@ -34,5 +35,6 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `gaussIdealValue_eq`, `norm_le_gaussIdealValue`: `|J|_η = |Tc(J)|_w ≥ |J|_w` (Proposition 9.2.2(4)).
 * `controls_iff_gaussIdealValue`: control is the equality `|J|_η = |J|_w` (Proposition 9.2.4).
 * `controlsAt_trans`: transitivity of control (Proposition 9.3.7), given the remark after it as the named hypothesis `TaylorValueTransfer`.
+* `taylorValueTransfer`, `controlsAt_trans_of_stepFactorization`: the remark after Proposition 9.3.7 and Proposition 9.3.7 itself, from `KatoBoundarySections`, the lifting property at the local rings of the models (`ModelLogLifting`) and the named hypothesis `StepFactorization` for Propositions 9.3.5, 6.2.5(2) and 9.1.2(c).
 * `isPrincipal_of_controlsAt`: the step makes a controlled ideal principal (Proposition 9.3.5(3), "only if"), given the property `IsStepAt` of the step.
 -/
