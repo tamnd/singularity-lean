@@ -56,7 +56,7 @@ theorem oneBlowup_of_integral {X X' X₁ W : Scheme.{u}} {ν : X' ⟶ X} {p : X�
     (hπ : (π.support : Set X') = ν.base ⁻¹' B.support) {s : ℕ} (hs : 1 ≤ s)
     (hQ : ∀ x, stalkIdeal Q x = stalkIdeal π x ^ s)
     (h𝔟 : ∀ x, stalkIdeal 𝔟 x = stalkIdeal Q x * stalkIdeal J x)
-    (hdesc : BlowupsDescend ν Q)
+    (hdesc : ConductorLifts ν Q)
     (hpπ : IsInvertibleInverseImage p π) (hW : IsRegularScheme W)
     (hinj : ∀ w, Function.Injective (h.stalkMap w).hom) {E : W.IdealSheafData}
     (hE : (E.support : Set W) = h.base ⁻¹' (p.base ⁻¹' π.support)) (hsnc : IsSncDivisor E)
