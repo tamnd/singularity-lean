@@ -8,10 +8,12 @@ import Singularity.Statements.PropertyR
 /-!
 # The patching system of a link frame
 
-This file states what Lean knows of the patching system `G(A)` of a link frame `A` (Definition 11.3.1): its base level `L_∅`, the log functions and models on it, and the reading of (R2) as P4. It also states P4 and P8 at one point of `L_∅`.
+This file states what Lean knows of the patching system `G(A)` of a link frame `A` (Definition 11.3.1): its base level `L_∅`, the log functions and models on it, and the reading of (R2) as P4. It also states P4 and P8 at one point of `L_∅`, and (V5), P1, P2, P5, P6 and P7 as named propositions, so that Statement P can name each input.
 
 ## Main definitions
 
+* `Patching.PatchingSystem.BaseChange G`: (V5) of Definition 10.1.2.
+* `Patching.PatchingSystem.Gluing G`, `SliceGluing G`, `Extension G`, `Thickening G`, `FamilyPrincipalization G`: P1, P2, P5, P6 and P7 of Definition 10.1.9, as named propositions.
 * `Patching.PatchingSystem.LocalBoxAt G w`: P4 of Definition 10.1.9 at the point `w` of `L_∅`.
 * `Patching.PatchingSystem.ChartsNearFibreAt G w`: P8 of Definition 10.1.9 at the point `w` of `L_∅`.
 * `LinkFrame.FrameSystem p A`: a patching system that is the patching system of `A` on `L_∅`.
@@ -34,6 +36,70 @@ namespace Patching
 namespace PatchingSystem
 
 variable (G : PatchingSystem.{u, v})
+
+/-- (V5) of Definition 10.1.2 (base change): visibility is inherited by restrictions. Every patching system satisfies it, since it is the field `vis_res`. -/
+def BaseChange : Prop :=
+  ∀ {S T : Finset Var} (h : S ⊆ T) (s : G.M S) {f : G.L S → ℝ}, f ∈ G.Φ S →
+    G.proj h ⁻¹' G.Vis s f ⊆ G.Vis (G.res h s) (fun z => f (G.proj h z))
+
+/-- P1 (gluing) of Definition 10.1.9: two models that match on a band of a PL function glue to one model. It is the hypothesis `gluing` of `Hypotheses`. -/
+def Gluing : Prop :=
+  ∀ {S : Finset Var} (C : Set (G.L S)) (ψ : G.PLFun S) (x y : ℝ) (s t : G.M S), x < y →
+    C ∩ {z | ψ.eval z ≤ y} ⊆ G.VisPL s ψ → C ∩ {z | x ≤ ψ.eval z} ⊆ G.VisPL t ψ →
+    C ∩ {z | x ≤ ψ.eval z ∧ ψ.eval z ≤ y} ⊆ G.Mt s t →
+    ∃ r : G.M S, C ∩ {z | ψ.eval z ≤ y} ⊆ G.Mt r s ∧ C ∩ {z | x ≤ ψ.eval z} ⊆ G.Mt r t
+
+/-- P2 (slice gluing) of Definition 10.1.9: a model on `L_{S ⊔ {v}}` gives a model on `L_S` along the slices `ℓ_v = ψ`. It is the hypothesis `sliceGluing` of `Hypotheses`. -/
+def SliceGluing : Prop :=
+  ∀ {S : Finset Var} (v : Var), v ∉ S → ∀ (α β f : G.L S → ℝ), α ∈ G.Φ S →
+    β ∈ G.Φ S → f ∈ G.Φ S → ∀ (Ξ : G.M (insert v S)) (s₁ s₂ : G.M S),
+    ∃ r : G.M S, ∀ w : G.L S, -v.bound < α w - β w → α w - β w < 0 →
+      {u | G.proj (Finset.subset_insert v S) u = w ∧
+          G.coord (insert v S) v u = α w - β w} ⊆
+        G.Vis Ξ (fun u => α (G.proj (Finset.subset_insert v S) u)) ∩
+          G.Vis Ξ (fun u => β (G.proj (Finset.subset_insert v S) u)) ∩
+          G.Vis Ξ (fun u => f (G.proj (Finset.subset_insert v S) u)) →
+      w ∈ G.Vis r f ∧ ∀ s ∈ ({s₁, s₂} : Set (G.M S)), w ∈ G.Vis s α → w ∈ G.Vis s β →
+        {u | G.proj (Finset.subset_insert v S) u = w ∧
+            G.coord (insert v S) v u = α w - β w} ⊆
+          G.Mt Ξ (G.res (Finset.subset_insert v S) s) →
+        w ∈ G.Mt r s
+
+/-- P5 (extension by a variable) of Definition 10.1.9. It is the hypothesis `extension` of `Hypotheses`. -/
+def Extension : Prop :=
+  ∀ {S : Finset Var} (t W : G.M S) (K₀ : Set (G.L S)), K₀ ⊆ G.Val t →
+    (∀ z ∈ K₀, G.radius t W z) →
+    ∃ (v : Var) (_ : v ∉ S) (l₀ l₁ : ℝ) (X : G.M (insert v S)),
+      -v.bound < l₀ ∧ l₀ < l₁ ∧ l₁ < -1 ∧ ∀ u : G.L (insert v S),
+        (G.proj (Finset.subset_insert v S) u ∈ K₀ → l₀ ≤ G.coord _ v u →
+          u ∈ G.Vis X (fun u => G.logFn t (G.proj (Finset.subset_insert v S) u))) ∧
+        (G.proj (Finset.subset_insert v S) u ∈ G.Val t → -1 ≤ G.coord _ v u →
+          u ∈ G.Mt X (G.res (Finset.subset_insert v S) t)) ∧
+        (G.proj (Finset.subset_insert v S) u ∈ K₀ → l₀ ≤ G.coord _ v u → G.coord _ v u ≤ l₁ →
+          u ∈ G.Mt X (G.res (Finset.subset_insert v S) W))
+
+/-- P6 (independent thickening) of Definition 10.1.9. It is the hypothesis `thickening` of `Hypotheses`. -/
+def Thickening : Prop :=
+  ∀ {S : Finset Var} (Z : G.M S) (ψ : G.L S → ℝ), ψ ∈ G.Φ S →
+    ∀ C : Set (G.L S), C ⊆ G.Vis Z ψ →
+    (∀ z ∈ C, ∃ f : Fin (S.card + 1) → (G.L S → ℝ), (∀ j, f j ∈ G.Φ S) ∧
+      (∀ j, z ∈ G.Vis Z (f j)) ∧ LinearIndependent ℚ (fun j => f j z)) →
+    ∃ Z' : G.M S, C ⊆ interior (G.Vis Z' ψ) ∧ G.Vis Z ψ ⊆ G.Mt Z' Z
+
+/-- P7 (family principalization) of Definition 10.1.9, on each level `L_{[i]}`. It is the hypothesis `familyPrincipalization` of `Hypotheses`. -/
+def FamilyPrincipalization : Prop :=
+  ∀ (i n : ℕ) (K₀ : Set (G.L (cubeVars i)))
+    (K : Fin n → Set (G.L (cubeVars i))) (ψ : G.PLFun (cubeVars i)) (a' a : ℝ)
+    (f : G.L (cubeVars i) → ℝ) (s₀ : G.M (cubeVars i)) (s : Fin n → G.M (cubeVars i)),
+    a' < a → f ∈ G.Φ (cubeVars i) → G.IsSaturated K₀ → (∀ l, G.IsSaturated (K l)) →
+    K₀ ⊆ interior (G.VisPL s₀ ψ) → (∀ l, K l ⊆ interior (G.VisPL (s l) ψ)) →
+    (∀ l, K l ∩ {z | ψ.eval z ≤ a} ⊆ K₀ ∩ interior (G.Mt (s l) s₀)) →
+    ∃ (t₀ : G.M (cubeVars i)) (t : Fin n → G.M (cubeVars i)),
+      (K₀ ⊆ interior (G.Vis t₀ f) ∩ interior (G.Vis t₀ (G.logFn s₀)) ∧
+        K₀ ∩ interior (G.Vis s₀ f) ⊆ interior (G.Vis s₀ (G.logFn t₀))) ∧
+      ∀ l, K l ⊆ interior (G.Vis (t l) f) ∩ interior (G.Vis (t l) (G.logFn (s l))) ∧
+        K l ∩ interior (G.Vis (s l) f) ⊆ interior (G.Vis (s l) (G.logFn (t l))) ∧
+        K l ∩ {z | ψ.eval z ≤ a'} ⊆ interior (G.Mt (t l) t₀)
 
 /-- P4 (local box condition) of Definition 10.1.9 at the point `w` of `L_∅`. The hypothesis `localBox` of `Hypotheses` is this condition at every point. -/
 def LocalBoxAt (w : G.L ∅) : Prop :=
