@@ -19,6 +19,7 @@ This file states property (R) at a valuative point of the link of a frame (Defin
 * `LinkFrame.CubeFrame.IsOver C s z`: the point `z` of the link of the cube frame lies over a point of the set `s` of the link of `A`.
 * `LinkFrame.IsChainExtension A w θ Λ`: the flow `θ` of radius `Λ` can extend the chain of `A` near `w`.
 * `LinkFrame.ChartNearFibreAt p A w`: clause (R1) of property (R) at `w`.
+* `LinkFrame.ChartsOverBoxesAtDepth p A w i`: clause (R2) of property (R) at `w` for `i` cube variables.
 * `LinkFrame.ChartsOverBoxesAt p A w`: clause (R2) of property (R) at `w`.
 * `LinkFrame.NewFlowAt p A w`: clause (R3) of property (R) at `w`.
 * `LinkFrame.HasPropertyRAt p A w`: the frame `A` has property (R) at `w`.
@@ -27,11 +28,11 @@ This file states property (R) at a valuative point of the link of a frame (Defin
 
 ## The choices
 
-The three clauses are stated as in the book. Control `I ▷_w J` is `ControlsAt` with the boundary of the frame, the level fibre is `LinkFrame.levelFibre`, and the stable chart relation is `LinkFrame.StableChartRel` (Definition 11.1.8).
+The three clauses are stated as in the book. Control `I ▷_w J` on the link of `A` is `ControlsAt` with the boundary of the frame, and control `I ▷_z J` on a cube frame `A_S` is `LinkFrame.CubeFrame.ControlsAt`, which measures it against the boundary `π_S = π ∏_{v ∈ S} t_v` at the rescaled point `ẑ` (the convention of Section 11.3). The level fibre is `LinkFrame.levelFibre`, and the stable chart relation is `LinkFrame.CubeFrame.StableChartRel` (Definition 11.1.8).
 
 Clause (R2) speaks of the cube frames `A_{[i]}` and `A_{[i] ∪ U}`. A cube frame is data that is unique up to isomorphism (see `Singularity.Statements.CubeFrame`). The clause takes any cube frame `C` for `[i]` and the stable ideal `Ξ` on it, and asks for a cube frame `C'` for `[i] ∪ U` with a map `q` to `C` that commutes with the projections and the coordinates. The restriction `Ξ|` of `Ξ` is the pullback of `Ξ` along `q`, and the ideal `J` of `A` is read on `C` and on `C'` as its pullbacks `J₀` and `J'` along the projections. All three are stated on stalks. A point of the link of `C` lies over `Fib(w)` if it lies over a point of `Fib(w)` for the projection.
 
-The hypothesis of (R2) asks that `Ξ` controls `J₀` on a neighbourhood of the points over `Fib(w)` with `(ℓ_l(z))_{l < i} ∈ Q`, and the interior is taken in the link of `C`. It does not ask only that these points lie in the interior of the good locus of `Ξ`. With that weaker hypothesis (R2) fails for the trivial frame of `(𝔸², V(x))` with `J = (x, y)` and `Ξ = 𝒪`.
+The hypothesis of (R2) asks that each point of `L_{[i]}` over `Fib(w)` with `(ℓ_l(z))_{l < i} ∈ Q` has a neighbourhood in the link of `C` that lies in `L_{[i]}` and on which `Ξ` controls `J₀`. As in the book, the interior is taken in the link of `C`. It does not ask only that these points lie in the interior of the good locus of `Ξ`. With that weaker hypothesis (R2) fails for the trivial frame of `(𝔸², V(x))` with `J = (x, y)` and `Ξ = 𝒪`.
 
 Clause (R3) asks for an approximate additive flow `θ` at a valuation `v` equivalent to `w`. The book asks that `θ` is compatible with `π` and normalized by the flows of the chain. The sources do not define normalization, and `LinkFrame` does not state it either, so it is left out. Compatibility with `π` and with the torus is `IsChainExtension`: `θ` maps `K_ℓ` into `K_{ℓ + m χ}` in degree `m` for a character `χ`, and `|θ_m(g)|_w Λ^m ≤ |π|_w` for the germs `g` of `π` at the centre of `w`. It is stated at `w` only, because `θ` is given at a valuation and not on `X`. The orbit field of the chain followed by `θ` must have larger transcendence degree than the orbit field of the chain, at the centre of `w`. The characteristic of `K` is `p` because `K` contains `k`, so `IsApproximateAdditiveFlow` is stated under the hypothesis `ExpChar K p`.
 
@@ -83,25 +84,28 @@ def ChartNearFibreAt (p : ℕ) (w : A.Link) : Prop :=
     ∃ I : A.X.IdealSheafData, A.IsStable I ∧ ∃ N : Set A.Link, IsOpen N ∧ A.levelFibre w ⊆ N ∧
       ∀ w' ∈ N, ControlsAt p A.boundary I J w'.toBethPoint
 
-/-- Clause (R2) of property (R) at the point `w` (Definition 8.4.1): charts over boxes on cube frames. Let `i ≥ 0`, `Q ⊆ (-1, 0)^i` compact and nonempty, `B` a box, `C` a cube frame for `[i]`, `Ξ` a stable ideal of `C` and `J` a stable ideal of `A`, read on `C` as its pullback `J₀` along the projection. Assume that every point `z` over `Fib(w)` with `(ℓ_l(z))_{l < i} ∈ Q` lies in the interior of the set where `Ξ` controls `J₀`. Then there are a finite set `U` of auxiliary variables, values `c_u ∈ (-N_u, 0)`, a cube frame `C'` for `[i] ∪ U` over `C`, and a stable ideal `W` of `C'`, such that every point `z` over `Fib(w)` with `ℓ_U(z) = c` and `(ℓ_l(z))_{l < i} ∈ B` has `W ▷_z J`, and `ρ(Ξ|, W; z)` if moreover `(ℓ_l(z))_{l < i} ∈ Q`. -/
-def ChartsOverBoxesAt (p : ℕ) (w : A.Link) : Prop :=
-  ∀ (i : ℕ) (Q : Set (Fin i → ℝ)) (B : Patching.Box)
+/-- Clause (R2) of property (R) at the point `w` (Definition 8.4.1) for `i` cube variables. Let `Q ⊆ (-1, 0)^i` be compact and nonempty, `B` a box, `C` a cube frame for `[i]`, `Ξ` a stable ideal of `C` and `J` a stable ideal of `A`, read on `C` as its pullback `J₀` along the projection. Assume that every point `z ∈ L_{[i]}` over `Fib(w)` with `(ℓ_l(z))_{l < i} ∈ Q` lies in the interior, taken in the link of `C`, of the set of points of `L_{[i]}` at which `Ξ` controls `J₀`. Then there are a finite set `U` of auxiliary variables, values `c_u ∈ (-N_u, 0)`, a cube frame `C'` for `[i] ∪ U` over `C`, and a stable ideal `W` of `C'`, such that every point `z ∈ L_{[i] ∪ U}` over `Fib(w)` with `ℓ_U(z) = c` and `(ℓ_l(z))_{l < i} ∈ B` has `W ▷_z J`, and `ρ(Ξ|, W; z)` if moreover `(ℓ_l(z))_{l < i} ∈ Q`. Control on the cube frames is `LinkFrame.CubeFrame.ControlsAt`: the boundary is `π ∏ t_v` and the point is rescaled. -/
+def ChartsOverBoxesAtDepth (p : ℕ) (w : A.Link) (i : ℕ) : Prop :=
+  ∀ (Q : Set (Fin i → ℝ)) (B : Patching.Box)
     (C : A.CubeFrame (Patching.cubeVars i)) (Ξ : C.frame.X.IdealSheafData)
     (J : A.X.IdealSheafData) (J₀ : C.frame.X.IdealSheafData),
     IsCompact Q → Q.Nonempty → (∀ r ∈ Q, ∀ l, -1 < r l ∧ r l < 0) → C.frame.IsStable Ξ →
     A.IsStable J → (∀ z, stalkIdeal J₀ z = pullbackIdealAt C.proj J z) →
-    (∀ z : C.frame.Link, C.IsOver (A.levelFibre w) z → C.cubeCoords i z ∈ Q →
-      z ∈ interior {z' : C.frame.Link | ControlsAt p C.frame.boundary Ξ J₀ z'.toBethPoint}) →
+    (∀ z ∈ C.cubeLink, C.IsOver (A.levelFibre w) z → C.cubeCoords i z ∈ Q →
+      z ∈ interior {z' | z' ∈ C.cubeLink ∧ C.ControlsAt p Ξ J₀ z'}) →
     ∃ (U : Finset Patching.Var) (c : Patching.Var → ℝ)
       (C' : A.CubeFrame (Patching.cubeVars i ∪ U)) (q : C'.frame.X ⟶ C.frame.X),
       (∀ u ∈ U, u.IsAux) ∧ (∀ u ∈ U, -u.bound < c u ∧ c u < 0) ∧ C'.Restricts C q ∧
       ∃ Ξ' J' W : C'.frame.X.IdealSheafData, C'.frame.IsStable W ∧
         (∀ z, stalkIdeal Ξ' z = pullbackIdealAt q Ξ z) ∧
         (∀ z, stalkIdeal J' z = pullbackIdealAt C'.proj J z) ∧
-        ∀ z : C'.frame.Link, C'.IsOver (A.levelFibre w) z → (∀ u ∈ U, C'.logCoordOf u z = c u) →
+        ∀ z ∈ C'.cubeLink, C'.IsOver (A.levelFibre w) z → (∀ u ∈ U, C'.logCoordOf u z = c u) →
           (∀ l < i, C'.logCoordOf (Patching.Var.cube l) z ∈ Set.Icc (B.lo l) (B.hi l)) →
-          ControlsAt p C'.frame.boundary W J' z.toBethPoint ∧
-            (C'.cubeCoords i z ∈ Q → StableChartRel p C'.frame Ξ' W z)
+          C'.ControlsAt p W J' z ∧ (C'.cubeCoords i z ∈ Q → C'.StableChartRel p Ξ' W z)
+
+/-- Clause (R2) of property (R) at the point `w` (Definition 8.4.1): charts over boxes on cube frames, for every number `i` of cube variables (`ChartsOverBoxesAtDepth`). -/
+def ChartsOverBoxesAt (p : ℕ) (w : A.Link) : Prop :=
+  ∀ i, A.ChartsOverBoxesAtDepth p w i
 
 /-- Clause (R3) of property (R) at the point `w` (Definition 8.4.1): a new flow. If the codimension at `w` is positive, there is an approximate additive flow `θ` at a valuation equivalent to `w` that can extend the chain, and whose orbit field at the centre of `w` has larger transcendence degree than that of the chain. -/
 def NewFlowAt (p : ℕ) (w : A.Link) : Prop :=

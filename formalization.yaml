@@ -575,14 +575,42 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7. The link set L_S of a cube frame: the points z with |t_v|_z >= exp(-N_v) for every v in S.'
+    - name: Singularity.BethPoint.rpow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3. The point |.|_w^s of X^beth for 0 < s <= 1, by subadditivity of t to t^s.'
+    - name: Singularity.LinkFrame.CubeFrame.cubeBoundary
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3. The boundary pi_S = pi times the product of the t_v on X_S, against which control on a cube frame is measured.'
+    - name: Singularity.LinkFrame.CubeFrame.shift
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3. The number c(z) = -sum of log |t_v|_z.'
+    - name: Singularity.LinkFrame.CubeFrame.shift_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3. c(z) >= 0, since |t_v|_z <= 1.'
+    - name: Singularity.LinkFrame.CubeFrame.rescale
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3. The rescaled point z-hat with |f| = |f|_z^(1/(1 + c(z))).'
+    - name: Singularity.LinkFrame.CubeFrame.ControlsAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The convention of Section 11.3: I controls J at z on a cube frame when I controls J at z-hat for the pair (X_S, pi_S). With the boundary pi O_{X_S} axiom (V1) fails, by the non-example at the start of Section 11.3.'
+    - name: Singularity.LinkFrame.CubeFrame.IsGoodAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The convention of Section 11.3: I is good at z on a cube frame when it controls the unit ideal there.'
     - name: Singularity.flowCoeff
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.8. The coefficients of the composite of finitely many flows, each in its own variable.'
-    - name: Singularity.LinkFrame.StableChartRel
+    - name: Singularity.LinkFrame.CubeFrame.StableChartRel
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 11.1.8. The stable chart relation rho(t, W; z): t is good at z, and at the centre of z on the normalized blowup of t the ideal W is obtained from t by substituting elements of absolute value less than the radii into finitely many flows of the chain, compared modulo every power of the maximal ideal. The book calls the relation a proposal. The substituted elements lie in the local ring, not in its completion.'
+      note: 'Milestone M2, issue #1432. Definition 11.1.8. The stable chart relation rho(Xi, W; z) on a cube frame: Xi is good at z on the cube, and in the local ring R of X_S at the centre of z the ideal W is obtained from Xi by substituting elements of the maximal ideal of absolute value less than the radii into finitely many flows of the chain that map R into its power series, compared modulo every power of the maximal ideal. The substituted elements lie in R, not in its completion.'
     - name: Singularity.LinkFrame.toStalk
       kind: definition
       status: proved
@@ -654,7 +682,7 @@ status:
     - name: Singularity.LinkFrame.ChartsOverBoxesAt
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 8.4.1, clause (R2) of property (R) at a point: charts over boxes on cube frames with the stable chart relation. The hypothesis is control of J by the stable ideal of the cube frame near the points over the level fibre, not the good locus of that ideal.'
+      note: 'Milestone M2, issue #1432. Definition 8.4.1, clause (R2) of property (R) at a point: ChartsOverBoxesAtDepth for every i. The hypothesis is control of J by the stable ideal of the cube frame at the points of L_[i] near the points over the level fibre, not the good locus of that ideal. Control on cube frames is read against pi_S at the rescaled point, as in Section 11.3.'
     - name: Singularity.LinkFrame.HasPropertyRAt
       kind: definition
       status: proved
@@ -1011,10 +1039,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The field linkPatching of PatchedKernelsInDim from Corollary 8.5.2: parts (a), (b) and (c) of Question 8.4.3, Statement P, the inputs of Theorem 12.3.1 and open regular loci give LinkPatchingInDim.'
-    - name: Singularity.NormalizedBlowupStalksEmbed
-      kind: statement
-      status: known
-      note: 'Milestone M2, issue #1432. The local rings of the normalized blowup of an integral scheme embed into its function field over the local rings of the scheme. True because the normalized blowup is integral and birational; Lean lacks normalization of a scheme. Used for the stable chart relation with no flows. This is a definition of a proposition.'
     - name: Singularity.BethPoint.norm_le_one
       kind: theorem
       status: proved
@@ -1031,22 +1055,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The flow substitution with no flows is the identity.'
-    - name: Singularity.LinkFrame.stableChartRel_self
+    - name: Singularity.LinkFrame.CubeFrame.stableChartRel_self
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. The remark after Definition 11.1.8: the stable chart relation rho(t, t; z) holds with no flows when t is good at z, given NormalizedBlowupStalksEmbed.'
+      note: 'Milestone M2, issue #1432. The remark after Definition 11.1.8: the stable chart relation rho(Xi, Xi; z) holds with no flows when Xi is good at z.'
     - name: Singularity.LinkFrame.ChartsOverBoxesAtDepth
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Clause (R2) of Definition 8.4.1 for a fixed number i of cube variables.'
-    - name: Singularity.LinkFrame.chartsOverBoxesAt_iff
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Clause (R2) of Definition 8.4.1 is ChartsOverBoxesAtDepth for every i.'
+      note: 'Milestone M2, issue #1432. Definition 8.4.1, clause (R2) for a fixed number i of cube variables, with control on the cube frames against pi_S at the rescaled point (Section 11.3).'
     - name: Singularity.LinkFrame.chartsOverBoxesAtDepth_zero
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Step (5a) after Question 8.4.3: clause (R2) for i = 0 holds at every point of the link of every frame, with no auxiliary variables and W the given ideal, given NormalizedBlowupStalksEmbed.'
+      note: 'Milestone M2, issue #1432. Step (5a) after Question 8.4.3: clause (R2) for i = 0 holds at every point of the link of every frame, with no auxiliary variables and W the given ideal.'
     - name: Singularity.LinkFrame.newFlowAt_of_codim_nonpos
       kind: theorem
       status: proved
