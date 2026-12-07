@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.MainTheorem.Conditional
+import Singularity.MainTheorem.Corollaries
 import Singularity.MainTheorem.Inputs
 import Singularity.MainTheorem.Questions
 
@@ -20,4 +21,5 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 ## Main results
 
 * `resolution_of_statements`: Theorem 22.1.1.
+* `logResolution_of_statements`, `monomialPrincipalization_of_statements`: Corollaries 22.2.1 and 22.2.2.
 -/
