@@ -267,6 +267,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The identity Hasse-Schmidt map has radius infinity.'
+    - name: Singularity.HasseSchmidtMap.sigma
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.3, sigma(theta) = sup over g != 0 and m >= 1 of (|theta_m g| / |g|)^(1/m), in [0, infinity].'
+    - name: Singularity.HasseSchmidtMap.rpow_le_inv_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. For Lambda > 0, g != 0 and m >= 1, (|theta_m g| / |g|)^(1/m) <= Lambda^(-1) if and only if |theta_m g| Lambda^m <= |g|.'
+    - name: Singularity.HasseSchmidtMap.isIsometricAt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.3: for Lambda > 0, Lambda lies in the set of Definition 18.3.2 if and only if sigma(theta) <= Lambda^(-1).'
+    - name: Singularity.HasseSchmidtMap.radius_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.3: the radius is sigma(theta)^(-1), with 0^(-1) = infinity and infinity^(-1) = 0.'
+    - name: Singularity.HasseSchmidtMap.radius_eq_top_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.3: the radius is infinity exactly when theta_m = 0 for all m >= 1, that is when theta is the identity.'
+    - name: Singularity.HasseSchmidtMap.isIsometricAt_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.3: a positive finite radius lies in the set of Definition 18.3.2.'
     - name: Singularity.IsApproximateFlow.radius_eq
       kind: theorem
       status: proved

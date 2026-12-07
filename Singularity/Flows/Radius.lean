@@ -2,26 +2,36 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Singularity.Flows.HasseSchmidt
 
 /-!
 # The radius of a Hasse-Schmidt map
 
-This file states Definition 18.3.2 of Volume 10. Let `v` be a rank one valuation of a field `K`, written multiplicatively, and `θ` a Hasse-Schmidt map of `K`. The radius of `θ` is
+This file states Definition 18.3.2 of Volume 10 and proves Lemma 18.3.3. Let `v` be a rank one valuation of a field `K`, written multiplicatively, and `θ` a Hasse-Schmidt map of `K`. The radius of `θ` is
 
   `r(θ) = sup {Λ > 0 : |θ_m g| Λ^m ≤ |g| for all g ∈ K and m ≥ 0}`,
 
-with `sup ∅ = 0`. It lies in `[0, ∞]`.
+with `sup ∅ = 0`. It lies in `[0, ∞]`. By Lemma 18.3.3 it is `σ(θ)⁻¹`, where
+
+  `σ(θ) = sup_{g ≠ 0, m ≥ 1} (|θ_m g| / |g|)^{1/m}`,
+
+with `0⁻¹ = ∞` and `∞⁻¹ = 0`.
 
 ## Main definitions
 
 * `Singularity.HasseSchmidtMap.IsIsometricAt v θ Λ`: `|θ_m g| Λ^m ≤ |g|` for all `g` and `m`, the condition of Definition 18.3.2.
 * `Singularity.HasseSchmidtMap.radius v θ`: Definition 18.3.2, the radius `r(θ)`.
+* `Singularity.HasseSchmidtMap.sigma v θ`: the quantity `σ(θ)` of Lemma 18.3.3.
 
 ## Main results
 
 * `Singularity.HasseSchmidtMap.IsIsometricAt.mono`: the set of Definition 18.3.2 is closed downwards.
 * `Singularity.HasseSchmidtMap.radius_refl`: the identity has radius `∞`.
+* `Singularity.HasseSchmidtMap.isIsometricAt_iff`: Lemma 18.3.3, for `Λ > 0` the condition of Definition 18.3.2 holds at `Λ` if and only if `σ(θ) ≤ Λ⁻¹`.
+* `Singularity.HasseSchmidtMap.radius_spec`: Lemma 18.3.3, `r(θ) = σ(θ)⁻¹`.
+* `Singularity.HasseSchmidtMap.radius_eq_top_iff`: Lemma 18.3.3, the radius is `∞` exactly when `θ_m = 0` for all `m ≥ 1`.
+* `Singularity.HasseSchmidtMap.isIsometricAt_radius`: Lemma 18.3.3, a positive finite radius belongs to the set of Definition 18.3.2.
 * `Singularity.IsApproximateFlow.radius_eq`: an approximate flow of radius `Λ` has radius `Λ` in the sense of Definition 18.3.2. Conditions (F1) and (F3) of Definition 18.3.4 give one direction of Lemma 18.3.5.
 -/
 
@@ -41,6 +51,10 @@ def IsIsometricAt (Λ : ℝ≥0) : Prop :=
 noncomputable def radius : ℝ≥0∞ :=
   ⨆ (Λ : ℝ≥0) (_ : 0 < Λ) (_ : θ.IsIsometricAt v Λ), (Λ : ℝ≥0∞)
 
+/-- The quantity `σ(θ) = sup_{g ≠ 0, m ≥ 1} (|θ_m g| / |g|)^{1/m}` of Lemma 18.3.3, in `[0, ∞]`. -/
+noncomputable def sigma : ℝ≥0∞ :=
+  ⨆ (g : K) (_ : g ≠ 0) (m : ℕ) (_ : 0 < m), (((v (θ.coeff m g) / v g) ^ (m : ℝ)⁻¹ : ℝ≥0) : ℝ≥0∞)
+
 variable {v θ}
 
 /-- The set of Definition 18.3.2 is closed downwards. -/
@@ -59,6 +73,49 @@ theorem le_radius {Λ : ℝ≥0} (h : θ.IsIsometricAt v Λ) : (Λ : ℝ≥0∞)
 theorem radius_le {R : ℝ≥0∞} (h : ∀ Λ : ℝ≥0, 0 < Λ → θ.IsIsometricAt v Λ → (Λ : ℝ≥0∞) ≤ R) :
     θ.radius v ≤ R :=
   iSup₂_le fun Λ hΛ => iSup_le (h Λ hΛ)
+
+/-- For `Λ > 0`, `g ≠ 0` and `m ≥ 1`, `(|θ_m g| / |g|)^{1/m} ≤ Λ⁻¹` if and only if `|θ_m g| Λ^m ≤ |g|`. -/
+theorem rpow_le_inv_iff {Λ : ℝ≥0} (hΛ : 0 < Λ) {g : K} (hg : g ≠ 0) {m : ℕ} (hm : 0 < m) :
+    (v (θ.coeff m g) / v g) ^ (m : ℝ)⁻¹ ≤ Λ⁻¹ ↔ v (θ.coeff m g) * Λ ^ m ≤ v g := by
+  rw [NNReal.rpow_inv_le_iff (Nat.cast_pos.2 hm), NNReal.rpow_natCast,
+    div_le_iff₀ (pos_iff_ne_zero.2 ((v.ne_zero_iff).2 hg)), inv_pow,
+    le_inv_mul_iff₀ (pow_pos hΛ m), mul_comm]
+
+/-- **Lemma 18.3.3.** For `Λ > 0`, `|θ_m g| Λ^m ≤ |g|` holds for all `g` and `m` if and only if `σ(θ) ≤ Λ⁻¹`. So the set of Definition 18.3.2 is empty if `σ(θ) = ∞`, all of `(0, ∞)` if `σ(θ) = 0`, and `(0, σ(θ)⁻¹]` otherwise. -/
+theorem isIsometricAt_iff {Λ : ℝ≥0} (hΛ : 0 < Λ) :
+    θ.IsIsometricAt v Λ ↔ θ.sigma v ≤ (Λ : ℝ≥0∞)⁻¹ := by
+  simp only [sigma, iSup_le_iff, ← ENNReal.coe_inv hΛ.ne', ENNReal.coe_le_coe]
+  refine ⟨fun h g hg m hm => (rpow_le_inv_iff hΛ hg hm).2 (h g m), fun h g m => ?_⟩
+  rcases Nat.eq_zero_or_pos m with rfl | hm
+  · rw [pow_zero, mul_one, coeff_zero_apply]
+  rcases eq_or_ne g 0 with rfl | hg
+  · simp
+  exact (rpow_le_inv_iff hΛ hg hm).1 (h g hg m hm)
+
+/-- **Lemma 18.3.3**, the radius: `r(θ) = σ(θ)⁻¹`, with `0⁻¹ = ∞` and `∞⁻¹ = 0`. -/
+theorem radius_spec : θ.radius v = (θ.sigma v)⁻¹ := by
+  refine le_antisymm (radius_le fun Λ hΛ h => ?_)
+    (ENNReal.le_of_forall_pos_nnreal_lt fun Λ hΛ hlt => le_radius ?_)
+  · exact ENNReal.le_inv_iff_le_inv.2 ((isIsometricAt_iff hΛ).1 h)
+  · exact (isIsometricAt_iff hΛ).2 (ENNReal.le_inv_iff_le_inv.1 hlt.le)
+
+/-- **Lemma 18.3.3**, the case `S = (0, ∞)`: the radius is `∞` exactly when `θ_m = 0` for all `m ≥ 1`, that is when `θ` is the identity. -/
+theorem radius_eq_top_iff : θ.radius v = ⊤ ↔ ∀ m, 0 < m → ∀ g, θ.coeff m g = 0 := by
+  rw [radius_spec, ENNReal.inv_eq_top]
+  simp only [sigma, ENNReal.iSup_eq_zero, ENNReal.coe_eq_zero]
+  refine ⟨fun h m hm g => ?_, fun h g _ m hm => ?_⟩
+  · rcases eq_or_ne g 0 with rfl | hg
+    · exact map_zero _
+    have h1 := h g hg m hm
+    rw [NNReal.rpow_eq_zero_iff] at h1
+    exact v.zero_iff.1 ((div_eq_zero_iff.1 h1.1).resolve_right ((v.ne_zero_iff).2 hg))
+  · rw [h m hm g, map_zero, zero_div, NNReal.zero_rpow (inv_ne_zero (Nat.cast_ne_zero.2 hm.ne'))]
+
+/-- **Lemma 18.3.3**: a positive finite radius is attained, in the sense that `|θ_m g| r(θ)^m ≤ |g|` for all `g` and `m`. -/
+theorem isIsometricAt_radius (h0 : 0 < θ.radius v) (ht : θ.radius v ≠ ⊤) :
+    θ.IsIsometricAt v (θ.radius v).toNNReal := by
+  rw [isIsometricAt_iff (ENNReal.toNNReal_pos h0.ne' ht), ENNReal.coe_toNNReal ht, radius_spec,
+    inv_inv]
 
 variable (v) in
 /-- The identity has radius `∞`: its coefficients `θ_m` with `m ≥ 1` are `0`. -/
