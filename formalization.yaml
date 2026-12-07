@@ -52610,6 +52610,94 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.5(d) of the handbook: a ring map from K to K[[T]] with constant term the identity fixes each element of a perfect subfield. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuationRank
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.1.2 of the handbook: the rank of a valuation ring, the number of convex subgroups of the value group other than the whole group, in ℕ∞.'
+    - name: Singularity.Monomialization.valuationRationalRank
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.1.2 of the handbook: the rational rank of a valuation ring, the dimension over ℚ of the value group tensored with ℚ.'
+    - name: Singularity.Monomialization.valuationResidueTrdeg
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.1.3 of the handbook: the residue transcendence degree s(v) over k of a valuation of K trivial on k, a point of the Zariski-Riemann space ZR(K/k).'
+    - name: Singularity.Monomialization.valuationCorank
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.3.1 of the handbook: the corank trdeg K - rr(v) - s(v) of a valuation of K trivial on k, as a natural number.'
+    - name: Singularity.Monomialization.IsAbhyankarValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.3.1 of the handbook: a valuation of K trivial on k is an Abhyankar valuation if its corank is 0.'
+    - name: Singularity.Monomialization.IsExtension
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.4 of the handbook: the valuation ring W of L extends the valuation ring V of K, W ∩ K = V.'
+    - name: Singularity.Monomialization.HasUniqueExtension
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.4 of the handbook: the valuation ring V of K has exactly one extension to L.'
+    - name: Singularity.Monomialization.ramificationIndex
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.1 of the handbook: the ramification index (Γ_w : Γ_v), as the index of K^× O_w^× in L^×.'
+    - name: Singularity.Monomialization.residueImage
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.1 of the handbook: the image of the residue field of the restriction of W to K in the residue field of W.'
+    - name: Singularity.Monomialization.inertiaDegree
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.1 of the handbook: the inertia degree [κ_w : κ_v].'
+    - name: Singularity.Monomialization.defect
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.2 of the handbook: the defect [L : K] / (e f), as a rational number.'
+    - name: Singularity.Monomialization.IsDefectlessExtension
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.2 of the handbook: the extension has defect 1.'
+    - name: Singularity.Monomialization.IsImmediate
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.2 of the handbook: the extension is immediate, e = f = 1.'
+    - name: Singularity.Monomialization.IsDefectless
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.2 of the handbook: a defectless henselian field, every finite extension is defectless.'
+    - name: Singularity.Monomialization.IsHenselian
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook: the valuation has exactly one extension to every algebraic extension.'
+    - name: Singularity.Monomialization.henselization
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook: the henselization of K inside a fixed field Ω, the fixed field of the decomposition group of the restriction of a valuation ring of Ω to the separable closure of K in Ω.'
+    - name: Singularity.Monomialization.IsPseudoCauchy
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.6.1 of the handbook: a pseudo-Cauchy sequence indexed by the ordinals below a limit ordinal.'
+    - name: Singularity.Monomialization.IsPseudoLimit
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.6.1 of the handbook: a limit of a pseudo-Cauchy sequence in an extension.'
+    - name: Singularity.Monomialization.IsAlgebraicType
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.6.2 of the handbook: a pseudo-Cauchy sequence of algebraic type.'
+    - name: Singularity.Monomialization.IsTranscendentalType
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.6.2 of the handbook: a pseudo-Cauchy sequence of transcendental type.'
+    - name: Singularity.Monomialization.IsMaximallyComplete
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.6.3 of the handbook: a maximal, or maximally complete, valued field, with no proper immediate extension.'
+    - name: Singularity.Monomialization.IsAlgebraicallyMaximal
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.6.3 of the handbook: an algebraically maximal valued field, with no proper immediate algebraic extension.'
     - name: Singularity.ResolutionConclusionsOver
       kind: definition
       status: proved

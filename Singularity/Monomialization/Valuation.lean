@@ -1,0 +1,12 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Monomialization.Valuation.Basic
+import Singularity.Monomialization.Valuation.Extension
+
+/-!
+# Valuations
+
+Chapter 4 of Volume 10 of the handbook, as definitions: valuation rings, rank, rational rank, residue transcendence degree and corank (`Valuation/Basic.lean`), and extensions, ramification index, inertia degree, defect, henselian fields, the henselization inside a fixed big field, pseudo-Cauchy sequences and maximal fields (`Valuation/Extension.lean`).
+-/
