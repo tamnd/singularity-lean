@@ -927,6 +927,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Lemma 12.3.2: under the same hypotheses the inverse image of J on the normalized blowup along step(I, J) is invertible.'
+    - name: Singularity.OneBlowup.isMonomialIn_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The unit ideal is a monomial along an snc divisor, with all exponents 0. Step 7 of Theorem 12.3.1 for the unit ideal.'
+    - name: Singularity.OneBlowup.pullbackIdealAt_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The inverse image of the unit ideal sheaf is the unit ideal at every point.'
+    - name: Singularity.OneBlowup.strongResolution_of_hasGlobalR_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 12.3.1 for the unit ideal, from Propositions 12.1.4 and 12.2.6: the blowup of X along an ideal with the support of B is proper with regular source, the preimage of B is an snc divisor and the unit ideal is monomial along it. The conclusion of Proposition 12.1.4, where global property (R) enters, is a hypothesis, since it needs Proposition 12.1.2, the toric step and the composition lemma for normalized blowups.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
