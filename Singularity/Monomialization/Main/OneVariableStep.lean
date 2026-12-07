@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Chart.Monomial
+import Singularity.Monomialization.Main.Dichotomy
 import Singularity.Monomialization.Main.MeasureInduction
 
 /-!
@@ -20,7 +21,6 @@ The proof of Corollary 17.4.2 checks the hypotheses of Corollary 14.4.2. The one
 * `OneModelSuffices k κ`: Lemma 13.2.5, one affine model suffices for LM.
 * `OneVariablePropertyOfStates k κ d`: Proposition 14.3.5(b), `OV_d` from LM of the fields `l(U)` of states.
 * `LMOfOneVariableTerminal k κ n`: Corollary 14.4.2.
-* `TerminalPairOfUnbounded k κ`: Theorem 17.2.3.
 
 ## Main results
 
@@ -31,7 +31,7 @@ The proof of Corollary 17.4.2 checks the hypotheses of Corollary 14.4.2. The one
 
 ## What is not proved
 
-The five results above that are definitions are named inputs, and the book proves each of them. Theorem 17.3.2 is `resolvingChartsExist_of_statements` of `Main/MeasureInduction.lean`, from the results of Chapter 15 in `MeasureInductionInputs`. Corollary 14.4.2 is proved from Theorem 13.4.5 in `Induction/Main.lean` (`lm_of_oneVariable_terminal`). Lemmas 13.1.8 and 13.2.5 belong to Chapter 13, Proposition 14.3.5 and Corollary 14.4.2 to Chapter 14, and Theorem 17.2.3 to Sections 17.1 and 17.2.
+The four results above that are definitions are named inputs, and the book proves each of them. Theorem 17.2.3 is `exists_isTerminalPair_of_not_hasBoundedDerivations` of `Main/Dichotomy.lean`, from Theorem 17.1.6 and Proposition 17.2.2. Theorem 17.3.2 is `resolvingChartsExist_of_statements` of `Main/MeasureInduction.lean`, from the results of Chapter 15 in `MeasureInductionInputs`. Corollary 14.4.2 is proved from Theorem 13.4.5 in `Induction/Main.lean` (`lm_of_oneVariable_terminal`). Lemmas 13.1.8 and 13.2.5 belong to Chapter 13, Proposition 14.3.5 and Corollary 14.4.2 to Chapter 14.
 -/
 
 open NNReal
@@ -72,11 +72,6 @@ def LMOfOneVariableTerminal (n : ℕ) : Prop :=
       Algebra.trdeg k L ≤ n → 0 < corank L →
         ∃ (l : IntermediateField k (HahnSeries ℝ κ)) (T : HahnSeries ℝ κ), IsTerminalPair L l T) →
       ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m
-
-/-- Theorem 17.2.3, unbounded derivations give a terminal pair, in the big field `Ω = κ((t^ℝ))`: a function field in `Ω` that does not have bounded derivations has a terminal pair. The book proves this from Theorem 17.1.6 and Proposition 17.2.2, and the main line does not prove it yet. -/
-def TerminalPairOfUnbounded : Prop :=
-  ∀ L : IntermediateField k (HahnSeries ℝ κ), IsFunctionFieldIn L → ¬ HasBoundedDerivations L →
-    ∃ (l : IntermediateField k (HahnSeries ℝ κ)) (T : HahnSeries ℝ κ), IsTerminalPair L l T
 
 variable {k κ}
 
@@ -219,18 +214,18 @@ theorem oneVariableProperty_of_statementO_X {p d : ℕ} (hp : 2 ≤ p)
   rw [hgq g hg, div_eq_mul_inv]
   exact isMonomial_mul hC.isMonomialChart.z_ne_zero ha (isMonomial_inv hb)
 
-/-- Corollary 17.4.2, local monomialization in transcendence degree `n`, in the big field `Ω = κ((t^ℝ))`: fix `n ≥ 1`. If Statements O and X hold in `Ω` in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds in `Ω`, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. Corollary 14.4.2 and Theorem 17.2.3 are the hypotheses `h1442` and `hTP`, and the inputs of Theorem 17.4.1 are `h1318`, `h1325`, `h1435` and `h1732`. -/
-theorem lm_of_statements {p n : ℕ} (hp : 2 ≤ p) (h1442 : LMOfOneVariableTerminal k κ n)
+/-- Corollary 17.4.2, local monomialization in transcendence degree `n`, in the big field `Ω = κ((t^ℝ))`: fix `n ≥ 1`. If Statements O and X hold in `Ω` in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds in `Ω`, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. Corollary 14.4.2 is the hypothesis `h1442`, the inputs of Theorem 17.2.3 are `h1716` and `h1722`, and the inputs of Theorem 17.4.1 are `h1318`, `h1325`, `h1435` and `h1732`. -/
+theorem lm_of_statements [PerfectField k] {p n : ℕ} (hp : 2 ≤ p) (h1442 : LMOfOneVariableTerminal k κ n)
     (h1318 : MonomialDivisors k κ) (h1325 : OneModelSuffices k κ)
     (h1435 : ∀ d, 1 ≤ d → d ≤ n - 1 → OneVariablePropertyOfStates k κ d)
     (h1732 : ∀ d, 1 ≤ d → d ≤ n - 1 → MeasureInductionInputs k κ p d)
-    (hTP : TerminalPairOfUnbounded k κ)
+    (h1716 : BoundedOfPositiveDistances k κ) (h1722 : TerminalPairOfZeroDistance k κ)
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementOIn k κ p d ∧ StatementXIn k κ p d)
     (hT : StatementTIn k κ n) : ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m :=
   h1442 (fun d hd hd' => oneVariableProperty_of_statementO_X hp h1318 h1325 (h1435 d hd hd')
       (h1732 d hd hd') (hOX d hd hd').1 (hOX d hd hd').2) fun L hL hn hc => by
     by_cases hb : HasBoundedDerivations L
     · exact hT L hL hn hc hb
-    · exact hTP L hL hb
+    · exact exists_isTerminalPair_of_not_hasBoundedDerivations h1716 h1722 hL hb
 
 end Singularity.Monomialization
