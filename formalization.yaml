@@ -2787,6 +2787,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.3.8(1) for models: the tube of a closed point of Y is open in the link of X.'
+    - name: Singularity.bijective_of_isIntegral_of_injective_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. An integral ring map from an integrally closed domain R to a ring S that embeds into the fraction field of R over R is bijective. Used for Theorem 7.3.5 for normalized blowups.'
+    - name: Singularity.isIntegrallyClosed_of_isAffineOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. On an integral scheme whose local rings are integrally closed, the ring of sections of a nonempty affine open set is integrally closed, by localization at maximal ideals.'
+    - name: Singularity.isIso_app_of_isIso_morphismRestrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. If a morphism of schemes is an isomorphism over an open set U, its map on sections over U is an isomorphism.'
+    - name: Singularity.presheaf_map_injective_of_subset_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. On a reduced scheme, restriction of sections from W to an open set whose closure contains W is injective.'
+    - name: Singularity.isIso_of_isIntegralHom_of_isIso_morphismRestrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. An integral morphism from a reduced scheme to an integral scheme with integrally closed local rings, which is an isomorphism over a nonempty open set with dense inverse image, is an isomorphism. Used for Theorem 7.3.5 for normalized blowups.'
+    - name: Singularity.IsNormalizedBlowup.isIso_restrict_supportCompl
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5 input for normalized blowups: a normalized blowup of an integral locally Noetherian scheme with integrally closed local rings along I is an isomorphism over the complement of the support of I. The blowup is an isomorphism there and the normalization is finite and birational onto a normal scheme.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved

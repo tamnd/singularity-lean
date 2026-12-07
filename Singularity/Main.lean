@@ -34,6 +34,7 @@ import Singularity.Statements.LinkPatching
 import Singularity.Statements.Reduction
 import Singularity.Statements.FramePatching
 import Singularity.Scheme.OneBlowup
+import Singularity.Scheme.NormalizedBlowupIso
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
 import Singularity.Patching
