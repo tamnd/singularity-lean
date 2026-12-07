@@ -12,6 +12,7 @@ import Singularity.Control.Refinement
 import Singularity.Control.PowerSeriesAdic
 import Singularity.Control.Step
 import Singularity.Control.StepConstruction
+import Singularity.Control.ModelLifting
 import Singularity.Control.StepFactorization
 import Singularity.Control.TaylorSheaf
 import Singularity.Control.TaylorCoeff
@@ -39,6 +40,7 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `controls_iff_gaussIdealValue`: control is the equality `|J|_η = |J|_w` (Proposition 9.2.4).
 * `controlsAt_trans`: transitivity of control (Proposition 9.3.7), given the remark after it as the named hypothesis `TaylorValueTransfer`.
 * `taylorValueTransfer`, `controlsAt_trans_of_stepFactorization`: the remark after Proposition 9.3.7 and Proposition 9.3.7 itself, from `KatoBoundarySections`, the lifting property at the local rings of the models (`ModelLogLifting`) and the named hypothesis `StepFactorization` for Propositions 9.3.5, 6.2.5(2) and 9.1.2(c).
+* `modelLogLifting_of_logLifting`, `controlsAt_trans_of_logLifting`: for `X` of finite type over an F-finite field the lifting property at the models follows from `LogLifting`, and Proposition 9.3.7 follows from `KatoBoundarySections`, `LogLifting` and `StepFactorization`.
 * `isPrincipal_of_controlsAt`: the step makes a controlled ideal principal (Proposition 9.3.5(3), "only if"), given the property `IsStepAt` of the step.
 * `LogChart.mapEquiv`, `taylorCoeffIdeal_mapEquiv`: log charts, log Taylor maps and Taylor coefficient ideals are transported along isomorphisms of local rings.
 * `exists_eq_span_singleton_of_mul_eq_span_singleton`: fact (b) of the proof of Proposition 6.1.6 in a local ring.

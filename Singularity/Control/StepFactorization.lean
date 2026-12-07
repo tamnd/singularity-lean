@@ -17,7 +17,7 @@ by Proposition 9.3.3 for the log refinement `t'` of `t` and by Lemma 9.3.6 for `
 The algebra in this argument is proved in `Singularity.Control.Refinement` and `Singularity.Control.Transfer`. Here it is assembled at the level of models. The inputs are:
 
 * `KatoBoundarySections`: the description of the boundary sections of a log regular local ring (Lemma 9.1.8), which comes from Step 1 of the proof of Theorem 9.1.4.
-* `ModelLogLifting p π`: the lifting property of Step 3 of the proof of Theorem 9.1.4 at the local rings of the normalized blowups of admissible ideals. These are local rings of normal schemes of finite type over `k` when `X` is one, so this is `LogLifting p` applied to them. The package does not yet have the inverse image of `π` as an ideal sheaf with the expected stalks, which is what deducing it from `LogLifting p` needs, so it is stated for the models directly.
+* `ModelLogLifting p π`: the lifting property of Step 3 of the proof of Theorem 9.1.4 at the local rings of the normalized blowups of admissible ideals. These are local rings of normal schemes of finite type over `k` when `X` is one, so this is `LogLifting p` applied to them and the inverse image of `π`. The file `Singularity.Control.ModelLifting` carries out this deduction (`modelLogLifting_of_logLifting`).
 * `p = 0` in the local rings of `X`.
 * `StepFactorization p π`: what Propositions 9.3.5, 6.2.5(2) and 9.1.2(c) give in the proof above, as a named hypothesis. Given `t ▷_w s`, points over `w` on normalized blowups of `t` and of `s`, and a chart of the local ring `R_t`, there is a normalized blowup of an admissible ideal `t'` with a point over `w` whose local ring `R'` is log regular, with a log refinement map `ψ : R_t → R'` in the sense of Proposition 9.1.2(c) and a ring map `φ : R_s → R'`, both preserving values and inverse images of ideal sheaves.
 
@@ -90,7 +90,7 @@ theorem natCast_stalk_eq_zero_of_hom {Y : Scheme.{u}} (f : Y ⟶ X) {p : ℕ}
 
 variable (p : ℕ) (π : X.IdealSheafData)
 
-/-- The lifting property of Step 3 of the proof of Theorem 9.1.4 at the local rings of the models of `(X, π)`: for every normalized blowup `f : Y ⟶ X` of an admissible ideal, every point `y` of `Y`, every log chart `C` of the local ring at `y` for the inverse image of `π`, and every family `b` that lifts an absolute `p`-basis of the residue field, the local ring has the lifting property for `C` and `b`. When `X` is a normal scheme of finite type over an F-finite field of characteristic `p`, so is `Y`, and this is `LogLifting p` for `Y` and the inverse image of `π`. -/
+/-- The lifting property of Step 3 of the proof of Theorem 9.1.4 at the local rings of the models of `(X, π)`: for every normalized blowup `f : Y ⟶ X` of an admissible ideal, every point `y` of `Y`, every log chart `C` of the local ring at `y` for the inverse image of `π`, and every family `b` that lifts an absolute `p`-basis of the residue field, the local ring has the lifting property for `C` and `b`. When `X` is of finite type over an F-finite field of characteristic `p`, so is `Y`, and this is `LogLifting p` for `Y` and the inverse image of `π` (`modelLogLifting_of_logLifting`). -/
 def ModelLogLifting : Prop :=
   ∀ (t : X.IdealSheafData), IsAdmissible π t → ∀ (Y : Scheme.{u}) (f : Y ⟶ X),
     IsNormalizedBlowup f t → ∀ (y : Y) (C : LogChart (Y.presheaf.stalk y) (pullbackIdealAt f π y))
