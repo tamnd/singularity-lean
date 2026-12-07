@@ -257,6 +257,7 @@ theorem isBlowup_blowupSchemeToSpec [IsNoetherianRing A] (I : Ideal A) :
   invertible := isInvertibleInverseImage_blowupSchemeToSpec I
   universal T _ g hg :=
     existsUnique_hom_blowupScheme_of_isLocallyNoetherian (IsNoetherian.noetherian I) T g hg
+  isProper := inferInstance
 
 end Universal
 

@@ -78,7 +78,7 @@ status:
     - name: Singularity.IsBlowup
       kind: definition
       status: proved
-      note: 'Target T8, issue #686, [CJS20] and Section 12.18 of Volume 9 of the handbook. The blowup of a scheme along an ideal sheaf, by the universal property of Stacks, Tag 0806, for locally Noetherian schemes. Mathlib has no construction of the blowup.'
+      note: 'Target T8, issue #686, [CJS20] and Section 12.18 of Volume 9 of the handbook. The blowup of a scheme along an ideal sheaf, by the universal property of Stacks, Tag 0806, for locally Noetherian schemes. Mathlib has no construction of the blowup. Milestone M1, issue #1431: the field isProper asks that the blowup is proper. Every blowup is projective, hence proper, and over a locally Noetherian X the other fields imply it (IsBlowupOver.isProper_of_top).'
     - name: Singularity.isBlowup_id_top
       kind: theorem
       status: proved
@@ -8144,6 +8144,18 @@ status:
       kind: definition
       status: proved
       note: 'Volume 4, Definition 1.1.1 of the handbook, for an affine base. The structure map from the blowup to Spec A.'
+    - name: Singularity.Algebra.isScalarTower_reesGrade_zero
+      kind: instance
+      status: proved
+      note: 'Milestone M1, issue #1431. The maps from A to the degree 0 part of the Rees algebra and on to the Rees algebra compose to the algebra map.'
+    - name: Singularity.Algebra.finiteType_reesGrade_zero
+      kind: instance
+      status: proved
+      note: 'Milestone M1, issue #1431. The Rees algebra of an ideal of a Noetherian ring A is of finite type over its degree 0 part, which is A.'
+    - name: Singularity.Algebra.isProper_blowupSchemeToSpec
+      kind: instance
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.1. The blowup Proj S of a Noetherian ring A along an ideal is proper over Spec A, by the properness of Proj over the degree 0 part for a finitely generated graded algebra in Mathlib.'
     - name: Singularity.Algebra.blowupSchemeChartOpen
       kind: definition
       status: proved
@@ -40989,7 +41001,19 @@ status:
     - name: Singularity.isBlowupOver_top_iff
       kind: theorem
       status: proved
-      note: 'Target T8, issue #686, step A5 of the blowup plan, part 1. The blowup over the open set X is IsBlowup.'
+      note: 'Target T8, issue #686, step A5 of the blowup plan, part 1. For a locally Noetherian X, the blowup over the open set X is IsBlowup. Milestone M1, issue #1431: the hypothesis that X is locally Noetherian gives the properness asked by IsBlowup.'
+    - name: Singularity.IsBlowup.isBlowupOver_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A blowup of X is a blowup over the open set X.'
+    - name: Singularity.IsBlowupOver.isBlowup_of_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A proper blowup over the open set X is a blowup of X.'
+    - name: Singularity.IsBlowupOver.isProper_of_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.1. A blowup over a locally Noetherian scheme X is proper. Over an affine open set U it is isomorphic, by uniqueness, to the blowup Proj S of the Noetherian ring of sections on U, which is proper. Properness is local on the target.'
     - name: Singularity.IsBlowupOver.hom_ext
       kind: theorem
       status: proved
@@ -41074,6 +41098,10 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. Volume 4, Theorem 1.1.2 of the handbook, for a locally Noetherian scheme. The blowups over the affine open sets glue to the blowup of X along D. The morphisms from the preimages of the affine open sets glue by the uniqueness.'
+    - name: Singularity.isBlowupOver_blowupGlueData_toBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The glued blowups over the affine open sets of X form a blowup over the open set X. With X locally Noetherian it is proper, which gives isBlowup_blowupGlueData_toBase.'
     - name: Singularity.schemeBlowup
       kind: definition
       status: proved

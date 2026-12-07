@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Surface.Blowup.ReesAwayChart
 import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 
 /-!
 # The blowup of an affine scheme as `Proj` of the Rees algebra
@@ -16,7 +17,7 @@ This file defines the blowup of `Spec A` along an ideal `I` as a scheme, and it 
 
 * `Singularity.Algebra.reesGradeZeroEquiv`: the ring isomorphism `A ≃ S₀`. The theorem `Singularity.Algebra.reesGrade_zero_eq_range` says that `S₀` is the image of `A` in `S`.
 * `Singularity.Algebra.blowupScheme I`: the blowup `Proj S` of `Spec A` along `I`.
-* `Singularity.Algebra.blowupSchemeToSpec I`: the structure map `Proj S → Spec A`.
+* `Singularity.Algebra.blowupSchemeToSpec I`: the structure map `Proj S → Spec A`. It is proper when `A` is Noetherian (`Singularity.Algebra.isProper_blowupSchemeToSpec`), because `S` is then a finitely generated algebra over `S₀ ≅ A`.
 * `Singularity.Algebra.blowupSchemeChartIso`: for `x ∈ I`, the isomorphism of schemes `D₊(x t) ≅ Spec A[I/x]`.
 * `Singularity.Algebra.blowupSchemeChartι`: the open immersion `Spec A[I/x] → Proj S` with image `D₊(x t)` (`Singularity.Algebra.opensRange_blowupSchemeChartι`).
 * `Singularity.Algebra.blowupSchemeChartι_toSpec`: this open immersion is a map over `Spec A`. On `Spec A[I/x]` the structure map is `Spec` of `A → A[I/x]`.
@@ -110,6 +111,23 @@ noncomputable abbrev blowupScheme : Scheme.{u} :=
 /-- The structure map `Proj S → Spec A` of the blowup. It is the structure map `Proj S → Spec S₀` of Mathlib, followed by `Spec S₀ ≅ Spec A`. -/
 noncomputable def blowupSchemeToSpec : blowupScheme I ⟶ Spec (CommRingCat.of A) :=
   Proj.toSpecZero (reesGrade I) ≫ Spec.map (reesGradeZeroHom I)
+
+/-- The maps `A ⟶ S₀ ⟶ S` from a ring to the degree 0 part of its Rees algebra `S` and on to `S`
+compose to the algebra map `A ⟶ S`. -/
+instance isScalarTower_reesGrade_zero : IsScalarTower A (reesGrade I 0) (reesAlgebra I) :=
+  IsScalarTower.of_algebraMap_eq (R := A) (S := reesGrade I 0) (A := reesAlgebra I) fun _ => rfl
+
+/-- The Rees algebra `S` of an ideal `I` of a Noetherian ring is of finite type over its degree 0
+part `S₀ ≅ A`. -/
+instance finiteType_reesGrade_zero [IsNoetherianRing A] :
+    _root_.Algebra.FiniteType (reesGrade I 0) (reesAlgebra I) :=
+  _root_.Algebra.FiniteType.of_restrictScalars_finiteType A (reesGrade I 0) (reesAlgebra I)
+
+/-- The blowup `Proj S ⟶ Spec A` of a Noetherian ring `A` along an ideal `I` is proper. The Rees
+algebra `S` is a finitely generated algebra over `S₀ ≅ A`, so `Proj S ⟶ Spec S₀` is proper. -/
+instance isProper_blowupSchemeToSpec [IsNoetherianRing A] : IsProper (blowupSchemeToSpec I) := by
+  unfold blowupSchemeToSpec
+  infer_instance
 
 variable {I} {x : A}
 

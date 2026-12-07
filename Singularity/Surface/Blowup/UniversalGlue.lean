@@ -47,7 +47,8 @@ the open subschemes of `T` is sufficient.
 ## Main results
 
 * `Singularity.blowupGlue_isPullback`: the restriction of `Y_V` to `U ⊆ V` is `Y_U`.
-* `Singularity.isBlowup_blowupGlueData_toBase`: the glued scheme is the blowup of `X`.
+* `Singularity.isBlowupOver_blowupGlueData_toBase`, `Singularity.isBlowup_blowupGlueData_toBase`: the
+  glued scheme is the blowup of `X`.
 * `Singularity.isBlowup_schemeBlowupTo` and `Singularity.exists_isBlowup`: the blowup of a locally
   Noetherian scheme along an ideal sheaf exists.
 
@@ -225,11 +226,11 @@ theorem blowupGlue_hom_ext {T : Scheme.{u}} [IsLocallyNoetherian T]
   · rw [hW]
     exact hg.comp_of_isOpenImmersion _
 
-/-- **Volume 4, Theorem 1.1.2 of the handbook, for a locally Noetherian scheme.** The blowups over
-the affine open sets of `X` glue to the blowup of `X` along `D`. -/
-theorem isBlowup_blowupGlueData_toBase : IsBlowup (blowupGlueData Y f hf).toBase D := by
+/-- **Volume 4, Theorem 1.1.2 of the handbook, for a locally Noetherian scheme, over the open set
+`X`.** The blowups over the affine open sets of `X` glue to a blowup over `X` along `D`. -/
+theorem isBlowupOver_blowupGlueData_toBase : IsBlowupOver (blowupGlueData Y f hf).toBase D ⊤ := by
   set d := blowupGlueData Y f hf
-  refine ⟨?_, ?_, fun T _ g hg => ?_⟩
+  refine ⟨?_, by simp, ?_, fun T _ g _ hg => ?_⟩
   · refine (isLocallyNoetherian_iff_openCover d.cover).2 fun U => ?_
     exact (hf U).locallyNoetherian
   · intro y
@@ -274,6 +275,12 @@ theorem isBlowup_blowupGlueData_toBase : IsBlowup (blowupGlueData Y f hf).toBase
     refine blowupGlue_hom_ext Y f hf ?_ (hh.trans hfac.symm)
     rw [hh]
     exact hg
+
+/-- **Volume 4, Theorem 1.1.2 of the handbook, for a locally Noetherian scheme.** The blowups over
+the affine open sets of a locally Noetherian scheme `X` glue to the blowup of `X` along `D`. -/
+theorem isBlowup_blowupGlueData_toBase [IsLocallyNoetherian X] :
+    IsBlowup (blowupGlueData Y f hf).toBase D :=
+  isBlowupOver_top_iff.1 (isBlowupOver_blowupGlueData_toBase Y f hf)
 
 end Glue
 
