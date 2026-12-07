@@ -15,10 +15,10 @@ This file proves Proposition 11.2.3(3), Theorem 11.2.4 from Statement P and the 
 ## Main results
 
 * `LinkFrame.mu_lt_of_mem_roundClass`, `LinkFrame.mu_lt_of_mem_closureClass`: Proposition 11.2.3(3).
-* `hasGlobalR_of_hasPropertyRAt`: Statement P and the abstract patching theorem give Theorem 11.2.4.
+* `hasGlobalR_of_hasPropertyRAt_over`, `hasGlobalR_of_hasPropertyRAt`: Statement P and the abstract patching theorem give Theorem 11.2.4, over one field and over all F-finite fields.
 * `reduction_of_globalR`: Theorems 11.2.4 and 12.3.1 give Theorem 8.5.1.
 * `oneBlowup_of_propertyRAt`: Statement P, the abstract patching theorem and Theorem 12.3.1 give Theorem 8.5.1.
-* `propertyRAtInDim_of_linkInputs`: positive answers to parts (a), (b) and (c) of Question 8.4.3 give property (R) at every valuative point.
+* `propertyRAtInDim_of_linkInputsOver`, `propertyRAtInDim_of_linkInputs`: positive answers to parts (a), (b) and (c) of Question 8.4.3 give property (R) at every valuative point.
 * `linkInputsGiveGlobalR_of_propertyRAt`: parts (a), (b) and (c) of Question 8.4.3 and Theorem 11.2.4 give `LinkInputsGiveGlobalRFFiniteInDim`.
 * `linkPatchingInDim_of_propertyRAt`: Corollary 8.5.2. Parts (a), (b) and (c) of Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1 give `LinkPatchingInDim`, given that regular loci over fields are open.
 
@@ -54,15 +54,14 @@ theorem mu_lt_of_mem_closureClass (hB : B ∈ A.closureClass) : B.mu < A.mu := b
 
 end LinkFrame
 
-/-- Theorem 11.2.4 from Statement P and the abstract patching theorem (Theorem 10.2.1). The induction is lexicographic induction on `μ(A) = (n(A), m(A), j(A))` (Lemma 11.2.1), over the frames of effective dimension at most `n`. For each frame, Statement P gives a patching system with clauses (a) to (g). With Propositions 11.3.3 (P3) and 11.4.1 (P4 and P8 at valuative points) it satisfies P1 to P8, and Proposition 11.3.6 gives global property (R). -/
-theorem hasGlobalR_of_hasPropertyRAt {p n : ℕ} [Fact p.Prime]
-    (hP : FramePatchingInDim.{u} p n) :
-    GlobalROfPropertyRAtFFiniteInDim.{u} p n := by
-  intro k _ _ hk hR A hA
+/-- Theorem 11.2.4 over the field `k`, from Statement `P_n(k)` and the abstract patching theorem (Theorem 10.2.1). The induction is lexicographic induction on `μ(A) = (n(A), m(A), j(A))` (Lemma 11.2.1), over the frames of effective dimension at most `n`. For each frame, Statement P gives a patching system with clauses (a) to (g). With Propositions 11.3.3 (P3) and 11.4.1 (P4 and P8 at valuative points) it satisfies P1 to P8, and Proposition 11.3.6 gives global property (R). -/
+theorem hasGlobalR_of_hasPropertyRAt_over {p n : ℕ} {k : Type u} [Field k]
+    (hP : FramePatchingOver p n k) (hR : PropertyRAtInDim p n k) (A : LinkFrame.{u} k)
+    (hA : A.n ≤ n) : A.HasGlobalR p := by
   refine lex_induction (F := {A : LinkFrame.{u} k // A.n ≤ n}) (fun B => B.1.mu)
     (P := fun B => B.1.HasGlobalR p) (fun B ih => ?_) ⟨A, hA⟩
   obtain ⟨A, hA⟩ := B
-  obtain ⟨G, -, hglue, hslice, hnv, hrd, hcz, hcl⟩ := hP k hk A hA
+  obtain ⟨G, -, hglue, hslice, hnv, hrd, hcz, hcl⟩ := hP A hA
   have hcl' : ∀ C ∈ A.closureClass, C.HasPropertyRAtValuative p ∧ C.HasGlobalR p :=
     fun C hC => ⟨hR C (hC.1.trans hA),
       ih ⟨C, hC.1.trans hA⟩ (LinkFrame.mu_lt_of_mem_closureClass hC)⟩
@@ -87,6 +86,12 @@ theorem hasGlobalR_of_hasPropertyRAt {p n : ℕ} [Fact p.Prime]
       familyPrincipalization := hext.2
       chartsNearFibres := fun w => (hpt w).2 }
 
+/-- Theorem 11.2.4 over F-finite fields, from Statement P over each F-finite field (`hasGlobalR_of_hasPropertyRAt_over`). -/
+theorem hasGlobalR_of_hasPropertyRAt {p n : ℕ} [Fact p.Prime]
+    (hP : FramePatchingInDim.{u} p n) :
+    GlobalROfPropertyRAtFFiniteInDim.{u} p n :=
+  fun k _ _ hk hR => hasGlobalR_of_hasPropertyRAt_over (hP k hk) hR
+
 /-- Theorem 8.5.1 from Theorems 11.2.4 and 12.3.1. Theorem 11.2.4 gives global property (R) for every frame of effective dimension at most `n`, in particular for the trivial ones, and Theorem 12.3.1 turns it into one blowup. -/
 theorem reduction_of_globalR {p n : ℕ} [Fact p.Prime] (h11 : GlobalROfPropertyRAtFFiniteInDim.{u} p n)
     (h12 : StrongResolutionOfGlobalRFFiniteInDim.{u} p n) : ReductionFFiniteInDim.{u} p n :=
@@ -98,13 +103,19 @@ theorem oneBlowup_of_propertyRAt {p n : ℕ} [Fact p.Prime]
     (h12 : StrongResolutionOfGlobalRFFiniteInDim.{u} p n) : ReductionFFiniteInDim.{u} p n :=
   reduction_of_globalR (hasGlobalR_of_hasPropertyRAt hP) h12
 
+/-- Positive answers to parts (a), (b) and (c) of Question 8.4.3 for `k` and `n`, with Statements `M_n(k)`, `F_n(k)` and `C_n(k)`, give property (R) at every valuative point of every link frame over `k` of effective dimension at most `n`. -/
+theorem propertyRAtInDim_of_linkInputsOver {p n : ℕ} [Fact p.Prime] {k : Type u} [Field k]
+    (ha : ChartNearFibreOfLinkInputsOver p n k) (hb : ChartsOverBoxesOfLinkInputsOver p n k)
+    (hc : NewFlowOfLinkInputsOver p n k) (hL : LinkInputsOver p k n) : PropertyRAtInDim p n k :=
+  fun A hA w hw => ⟨ha hL A hA w hw, hb hL A hA w hw, hc hL A hA w hw⟩
+
 /-- Positive answers to parts (a), (b) and (c) of Question 8.4.3 give property (R) at every valuative point of every link frame of effective dimension at most `n`. -/
 theorem propertyRAtInDim_of_linkInputs {p n : ℕ} [Fact p.Prime]
     (ha : ChartNearFibreOfLinkInputsFFiniteInDim.{u} p n)
     (hb : ChartsOverBoxesOfLinkInputsFFiniteInDim.{u} p n)
     (hc : NewFlowOfLinkInputsFFiniteInDim.{u} p n) (hL : LinkInputsFFinite.{u} p n)
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) : PropertyRAtInDim p n k :=
-  fun A hA w hw => ⟨ha hL k hk A hA w hw, hb hL k hk A hA w hw, hc hL k hk A hA w hw⟩
+  propertyRAtInDim_of_linkInputsOver (ha k hk) (hb k hk) (hc k hk) (hL.over k hk)
 
 /-- Parts (a), (b) and (c) of Question 8.4.3 and Theorem 11.2.4 give global property (R) for the trivial frames from the inputs at the link. -/
 theorem linkInputsGiveGlobalR_of_propertyRAt {p n : ℕ} [Fact p.Prime]

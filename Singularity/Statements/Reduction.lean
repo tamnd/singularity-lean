@@ -17,7 +17,8 @@ This file states the frame patching statement of Chapter 11, Theorem 11.2.4 (glo
 * `LinkFrame.HasPropertyRAtValuative p A`: `A` has property (R) at every valuative point of its link.
 * `LinkFrame.roundClass A` and `LinkFrame.closureClass A`: the classes `B_rd(A)` and `B_cl(A)` of frames used by Statement P.
 * `LinkFrame.FrameSystem.NonValuative`, `Round`, `CodimZero`, `Closure`: clauses (d) to (g) of Statement P for a patching system of a frame.
-* `FramePatchingInDim p n`: Statement P, the frame patching inputs of Chapter 11.
+* `FramePatchingOver p n k`: Statement `P_n(k)`, the frame patching inputs of Chapter 11 over `k`.
+* `FramePatchingInDim p n`: Statement P over every F-finite field of characteristic `p`.
 * `GlobalROfPropertyRAtFFiniteInDim p n`: Theorem 11.2.4 over F-finite fields of characteristic `p`.
 * `ReductionFFiniteInDim p n`: Theorem 8.5.1 over F-finite fields of characteristic `p`.
 
@@ -35,7 +36,7 @@ Statement P (map node SG0V10110G, Section 11.2, before Theorem 11.2.4) collects 
 
 Here `B_rd(A)` is the class of frames `B` with `n(B) = n(A)` and `m(B) < m(A)`, and `B_cl(A)` is the class of frames `B` with `n(B) ≤ n(A)`, `n(B) + j(B) < n(A) + j(A)` and `m(B) ≤ m(A)`. Every member of either class has `μ(B) < μ(A)` (Proposition 11.2.3(3)). The other inputs are proved: P3 (Proposition 11.3.3), P4 and P8 at valuative points (Proposition 11.4.1), and global (R) from P1 to P8 (Proposition 11.3.6). So Theorem 11.2.4 follows from Statement P and the abstract patching theorem by lexicographic induction on `μ(A) = (n(A), m(A), j(A))` (Lemma 11.2.1).
 
-Lean does not build `G(A)` yet. In `FramePatchingInDim` the patching system is a `LinkFrame.FrameSystem p A`: a patching system that agrees with Definition 11.3.1 on `L_∅` and reads (R2) as P4 (see `Singularity/Statements/FramePatching.lean`). Statement P asks for one such system with (a) to (g). Clause (a) holds for every patching system, since (V5) is the field `vis_res`; it is kept so that the statement lists the inputs of the book.
+Lean does not build `G(A)` yet. In `FramePatchingOver` the patching system is a `LinkFrame.FrameSystem p A`: a patching system that agrees with Definition 11.3.1 on `L_∅` and reads (R2) as P4 (see `Singularity/Statements/FramePatching.lean`). Statement P asks for one such system with (a) to (g). Clause (a) holds for every patching system, since (V5) is the field `vis_res`; it is kept so that the statement lists the inputs of the book.
 
 Theorem 8.5.1 concludes `OB_n(k)` together with the monomial form of the resolution. Both are `OneBlowupMonomialInDim n k`, the conclusion of Theorem 12.3.1.
 -/
@@ -86,12 +87,15 @@ end FrameSystem
 
 end LinkFrame
 
-/-- Statement P (frame patching, map node SG0V10110G), over F-finite fields of characteristic `p` in effective dimension at most `n`. Every link frame `A` over `k` with `n(A) ≤ n` has a patching system `G` of the frame (Definition 11.3.1, read as `LinkFrame.FrameSystem`) that satisfies (a) base change (V5), (b) gluing P1 (Question 11.3.4), (c) slice gluing P2 (Question 11.3.5), (d) the non-valuative fibres clause (Question 11.4.2), (e) the round frames clause (Question 11.4.6), (f) the codimension zero clause (Question 11.4.7) and (g) the closure frames clause (Question 11.4.9). -/
+/-- Statement `P_n(k)` (frame patching, map node SG0V10110G), over the field `k` in effective dimension at most `n`. Every link frame `A` over `k` with `n(A) ≤ n` has a patching system `G` of the frame (Definition 11.3.1, read as `LinkFrame.FrameSystem`) that satisfies (a) base change (V5), (b) gluing P1 (Question 11.3.4), (c) slice gluing P2 (Question 11.3.5), (d) the non-valuative fibres clause (Question 11.4.2), (e) the round frames clause (Question 11.4.6), (f) the codimension zero clause (Question 11.4.7) and (g) the closure frames clause (Question 11.4.9). -/
+def FramePatchingOver (p n : ℕ) (k : Type u) [Field k] : Prop :=
+  ∀ A : LinkFrame.{u} k, A.n ≤ n → ∃ G : A.FrameSystem p,
+    G.sys.BaseChange ∧ G.sys.Gluing ∧ G.sys.SliceGluing ∧ G.NonValuative ∧ G.Round ∧
+      G.CodimZero ∧ G.Closure
+
+/-- Statement P over F-finite fields of characteristic `p` in effective dimension at most `n`: Statement `P_n(k)` (`FramePatchingOver`) for every F-finite field `k` of characteristic `p`. -/
 def FramePatchingInDim (p n : ℕ) [Fact p.Prime] : Prop :=
-  ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
-    ∀ A : LinkFrame.{u} k, A.n ≤ n → ∃ G : A.FrameSystem p,
-      G.sys.BaseChange ∧ G.sys.Gluing ∧ G.sys.SliceGluing ∧ G.NonValuative ∧ G.Round ∧
-        G.CodimZero ∧ G.Closure
+  ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p → FramePatchingOver p n k
 
 /-- Theorem 11.2.4 over F-finite fields (global property (R) for all frames). Let `k` be an F-finite field of characteristic `p` such that every link frame over `k` of effective dimension at most `n` has property (R) at every valuative point of its link. Then every link frame over `k` of effective dimension at most `n` has global property (R). -/
 def GlobalROfPropertyRAtFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
