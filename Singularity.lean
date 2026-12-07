@@ -38,6 +38,7 @@ import Singularity.Frames.RationalRank
 import Singularity.Frames.Conductor
 import Singularity.Frames.ConductorDescent
 import Singularity.Frames.Twist
+import Singularity.Frames.BlowupTwist
 import Singularity.Frames.Veronese
 import Singularity.Algebra.Regular
 import Singularity.Algebra.RegularSystem
