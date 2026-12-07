@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Add `T5RSplit.not_qfChartChoicesOne_of_isAlgebraic` for Target T5 (issue #678): `T5QFTaylorCoeff.QFChartChoicesOne` is false if `F` is algebraic over `k`. The docstrings of `QFChartChoices` and `QFChartChoicesOne` now say that these statements are false as stated and point to the Setting (H) forms. No top theorem of Target T5 takes either statement as a hypothesis.
 - Add `Singularity/Valuation/T5RSplit.lean` for Target T5 (milestone S13, issue #678), Corollary 9.105.53, part 2, Corollary 9.100.17 and Lemma 9.100.5 of the handbook. It gives the Setting (H) form of `QFChartChoices`, which is false as stated (`qfChartChoices_of_settingH`, `lemmaQFChoices_of_settingH`, from the named statement `QFSettingH`). It proves `CorollaryInputsQF`, and so `CorollaryInputs`, from the QF chain `QFChainSettingH` with `CompletionNormal` and `CompletionKrullDim` (`corollaryInputsQF_of_settingH`). It splits (N2-disc) into its Krasner part, which Corollary 9.100.17 proves (`classONTwoDiscKrasner_of_corollaryInputs`), and M on `R_bi`, the named statement `ClassORBiM` (`classONTwoDisc_iff`). It states Corollary 9.105.53, part 2, with (N1) as a hypothesis (`propertyMSecondLevel_iff_classORBiM`), and Target T5 from the leaves R-CP1, R-CP3.1, R-CP3, R-L9100, T5-HR.2, HR-SEP2, HR-NG2 and HR-NG1 (`targetT5_of_classORBiM`). The axioms are propext, Classical.choice and Quot.sound.
 
 ## 0.10.41 - 2026-12-07
