@@ -55,8 +55,8 @@ theorem IsToricRefinement.isInCoordIdeal_z (hT : IsToricRefinement L C z' w' M) 
     rw [hT.z_eq i, ← Finset.mul_prod_erase _ _ (Finset.mem_univ j), hn, pow_succ]
     ring
   rw [he]
-  exact (Monomialization.isInCoordIdeal_z (C := C.refine z' w') j).mul_left (mul_mem_localRing
-    (pow_mem_localRing (hzR j) n) (prod_mem_localRing _ fun l _ => pow_mem_localRing (hzR l) _))
+  exact (Monomialization.isInCoordIdeal_z (C := C.refine z' w') j).mul_left (mul_mem
+    (pow_mem (hzR j) n) (prod_mem fun l _ => pow_mem (hzR l) _))
 
 /-- The orders of the new monomial coordinates of a toric refinement are linearly independent over `ℤ` when those of `z` are, which is (C2) for `C'` (proof of Lemma 20.3.3(a)). If `∑_j g_j ord(z'_j) = 0`, put `m = g M⁻¹`: then `∑_i m_i ord(z_i) = ∑_j (m M)_j ord(z'_j) = 0`, so `m = 0` and `g = m M = 0`. -/
 theorem IsToricRefinement.order_linearIndependent (hT : IsToricRefinement L C z' w' M)
@@ -155,8 +155,7 @@ theorem IsToricRefinement.isAdapted (hC : IsMonomialChart L C)
     field_simp
   show f / ∏ j, z' j ∈ (C.refine z' w').ring
   rw [he]
-  exact mul_mem_localRing (hR (hf.2.2 h))
-    (prod_mem_localRing _ fun j _ => pow_mem_localRing (hzR j) _)
+  exact mul_mem (hR (hf.2.2 h)) (prod_mem fun j _ => pow_mem (hzR j) _)
 
 /-- Each new monomial coordinate `z'_j` of a toric refinement is a Laurent monomial `z^a` in the coordinates of `C`, with `a` the row `j` of the inverse of the exponent matrix: the Laurent monomials in `z` form a group of units that contains each `z_i = ∏_l z'_l ^ M_il`, so it contains each `z'_j` (`Charts.mem_of_prod_pow_mem`). -/
 theorem IsToricRefinement.exists_eq_zMonomial (hT : IsToricRefinement L C z' w' M)

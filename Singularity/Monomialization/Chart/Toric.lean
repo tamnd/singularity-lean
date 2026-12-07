@@ -40,20 +40,10 @@ open Charts
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
-/-- Finite products of elements of `R_B` lie in `R_B`. -/
-theorem prod_mem_localRing {A : Subalgebra k (HahnSeries ℝ κ)} {ι : Type*} (s : Finset ι)
-    {f : ι → HahnSeries ℝ κ} (hf : ∀ i ∈ s, f i ∈ localRing A) : ∏ i ∈ s, f i ∈ localRing A := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using one_mem_localRing
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha]
-    exact mul_mem_localRing (hf a (Finset.mem_insert_self a s))
-      (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
-
 /-- Lemma 13.2.1(a), transitivity of monomial denominators: let `A` be a subring and `D` a set with `A ⊆ R_C`. If `C` has monomial denominators over `D`, and every `d ∈ D` has a monomial `b ∈ A` of `C` with `d b ∈ A`, then `C` has monomial denominators over `A`. -/
 theorem hasMonomialDenominators_trans {C : Chart k κ} (hz : ∀ i, C.z i ≠ 0)
-    {A : Subring (HahnSeries ℝ κ)} {D : Set (HahnSeries ℝ κ)} (hA : (A : Set _) ⊆ C.ring)
+    {A : Subring (HahnSeries ℝ κ)} {D : Set (HahnSeries ℝ κ)}
+    (hA : (A : Set (HahnSeries ℝ κ)) ⊆ C.ring)
     (hD : HasMonomialDenominators C D)
     (hDA : ∀ d ∈ D, ∃ b ∈ A, IsMonomial C b ∧ d * b ∈ A) : HasMonomialDenominators C A := by
   refine ⟨hA, fun f hf => ?_⟩
@@ -68,14 +58,14 @@ theorem hasMonomialDenominators_trans {C : Chart k κ} (hz : ∀ i, C.z i ≠ 0)
 
 /-- A unit of `R_S` that lies in `R_C` is a unit of `R_C` (proof of Lemma 13.2.1(b) and (c)), by Lemma 13.1.8(b) for both. -/
 theorem isUnitIn_of_ring_subset {S C : Chart k κ} (hS : ∀ a ∈ S.model, absVal a ≤ 1)
-    (hC : ∀ a ∈ C.model, absVal a ≤ 1) (hR : S.ring ⊆ C.ring) {e : HahnSeries ℝ κ}
+    (hC : ∀ a ∈ C.model, absVal a ≤ 1) (hR : S.ring ≤ C.ring) {e : HahnSeries ℝ κ}
     (he : IsUnitIn S.ring e) : IsUnitIn C.ring e :=
   (isUnitIn_localRing_iff hC).2 ⟨hR ((isUnitIn_localRing_iff hS).1 he).1,
     ((isUnitIn_localRing_iff hS).1 he).2⟩
 
 /-- Lemma 13.2.1(c), subcharts: if `R_S ⊆ R_C` and the monomial coordinates of `S` are monomials of `C`, then every monomial of `S` is a monomial of `C`. -/
 theorem isMonomial_of_subchart {S C : Chart k κ} (hS : ∀ a ∈ S.model, absVal a ≤ 1)
-    (hC : ∀ a ∈ C.model, absVal a ≤ 1) (hz : ∀ i, C.z i ≠ 0) (hR : S.ring ⊆ C.ring)
+    (hC : ∀ a ∈ C.model, absVal a ≤ 1) (hz : ∀ i, C.z i ≠ 0) (hR : S.ring ≤ C.ring)
     (hSz : ∀ i, IsMonomial C (S.z i)) {f : HahnSeries ℝ κ} (hf : IsMonomial S f) :
     IsMonomial C f := by
   obtain ⟨e, he, m, rfl⟩ := hf
@@ -85,7 +75,7 @@ theorem isMonomial_of_subchart {S C : Chart k κ} (hS : ∀ a ∈ S.model, absVa
 section Dominates
 
 variable {C C' : Chart k κ} (hC : ∀ a ∈ C.model, absVal a ≤ 1)
-  (hC' : ∀ a ∈ C'.model, absVal a ≤ 1) (hz' : ∀ j, C'.z j ≠ 0) (hR : C.ring ⊆ C'.ring)
+  (hC' : ∀ a ∈ C'.model, absVal a ≤ 1) (hz' : ∀ j, C'.z j ≠ 0) (hR : C.ring ≤ C'.ring)
   {u : Fin C.r → HahnSeries ℝ κ} (hu : ∀ i, IsUnitIn C'.ring (u i))
   {α : Fin C.r → Fin C'.r → ℤ} (hx : ∀ i, C.z i = u i * ∏ j, C'.z j ^ α i j)
 include hC hC' hz' hR hu hx
@@ -108,12 +98,12 @@ theorem z_div_prod_mem (hz'mem : ∀ j, C'.z j ∈ C'.ring) {i : Fin C.r} (hα :
     rw [← zpow_natCast, Int.toNat_of_nonneg (by linarith [hα j]), zpow_sub_one₀ (hz' j),
       div_eq_mul_inv]
   rw [this]
-  exact mul_mem_localRing (hu i).1
-    (prod_mem_localRing _ fun j _ => pow_mem_localRing (hz'mem j) _)
+  exact mul_mem (hu i).1
+    (prod_mem fun j _ => pow_mem (hz'mem j) _)
 
 omit hC hC' hR in
 /-- Lemma 13.2.1(b), a multiple of the full monomial of `C` is a multiple of the full monomial of `C'` when `r ≥ 1` and all entries of the `α_i` are at least `1`: if `f / (x_1 ⋯ x_r) ∈ R_C` then `f / (x'_1 ⋯ x'_{r'}) ∈ R_{C'}`. -/
-theorem div_prod_mem_of_dominates (hR : C.ring ⊆ C'.ring) (hz : ∀ i, C.z i ≠ 0)
+theorem div_prod_mem_of_dominates (hR : C.ring ≤ C'.ring) (hz : ∀ i, C.z i ≠ 0)
     (hzmem : ∀ i, C.z i ∈ C.ring) (hz'mem : ∀ j, C'.z j ∈ C'.ring) (hα : ∀ i j, 1 ≤ α i j)
     (hr : 1 ≤ C.r) {f : HahnSeries ℝ κ} (hf : f / ∏ i, C.z i ∈ C.ring) :
     f / ∏ j, C'.z j ∈ C'.ring := by
@@ -126,9 +116,9 @@ theorem div_prod_mem_of_dominates (hR : C.ring ⊆ C'.ring) (hz : ∀ i, C.z i �
     rw [← Finset.mul_prod_erase Finset.univ C.z (Finset.mem_univ i₀)]
     field_simp [hz i₀, hP, hP']
   rw [h]
-  exact mul_mem_localRing (mul_mem_localRing (hR hf)
+  exact mul_mem (mul_mem (hR hf)
     (z_div_prod_mem hz' hu hx hz'mem fun j => hα i₀ j))
-    (prod_mem_localRing _ fun i _ => hR (hzmem i))
+    (prod_mem fun i _ => hR (hzmem i))
 
 /-- Lemma 13.2.1(b), every adapted monomial of `C` is an adapted monomial of `C'`, when `R_C ⊆ R_{C'}`, `x_i = u_i x'^{α_i}` with `u_i ∈ R_{C'}^×` and all entries of the `α_i` at least `1`. -/
 theorem isAdapted_of_dominates (hz : ∀ i, C.z i ≠ 0) (hzmem : ∀ i, C.z i ∈ C.ring)
@@ -151,7 +141,7 @@ theorem isAdapted_of_dominates (hz : ∀ i, C.z i ≠ 0) (hzmem : ∀ i, C.z i �
 theorem hasMonomialDenominators_of_dominates {A : Subring (HahnSeries ℝ κ)}
     (hA : HasMonomialDenominators C A) (hC'R : HasMonomialDenominators C' C.ring) :
     HasMonomialDenominators C' A :=
-  hasMonomialDenominators_trans hz' (hA.1.trans hR) hC'R fun d hd => by
+  hasMonomialDenominators_trans hz' (hA.1.trans (SetLike.coe_subset_coe.2 hR)) hC'R fun d hd => by
     obtain ⟨b, hbA, hb, hdb⟩ := hA.2 d hd
     exact ⟨b, hbA, isMonomial_of_dominates hC hC' hz' hR hu hx hb, hdb⟩
 

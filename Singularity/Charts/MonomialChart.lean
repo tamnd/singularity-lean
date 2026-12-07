@@ -27,7 +27,7 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
 /-- The ring `R_A` of an affine model `A` of `L` lies in `L`. -/
 theorem IsAffineModelIn.localRing_subset {L : IntermediateField k (HahnSeries ℝ κ)}
-    {A : Subalgebra k (HahnSeries ℝ κ)} (h : IsAffineModelIn L A) : localRing A ⊆ L := by
+    {A : Subalgebra k (HahnSeries ℝ κ)} (h : IsAffineModelIn L A) : (localRing A : Set (HahnSeries ℝ κ)) ⊆ L := by
   rintro f ⟨a, ha, s, hs, -, rfl⟩
   exact div_mem (h.2.1 ha) (h.2.1 hs)
 
