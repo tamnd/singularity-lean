@@ -72,6 +72,8 @@ import Singularity.Link.Separation
 import Singularity.Link.Tubes
 import Singularity.General.G11Arcs.PthPower
 import Singularity.Monomialization.PBasis
+import Singularity.Flows.Radius
+import Singularity.Flows.Thick
 
 /-!
 # The main line
