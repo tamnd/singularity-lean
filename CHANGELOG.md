@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Add `Singularity/Valuation/T5RSplit.lean` for Target T5 (milestone S13, issue #678), Corollary 9.105.53, part 2, Corollary 9.100.17 and Lemma 9.100.5 of the handbook. It gives the Setting (H) form of `QFChartChoices`, which is false as stated (`qfChartChoices_of_settingH`, `lemmaQFChoices_of_settingH`, from the named statement `QFSettingH`). It proves `CorollaryInputsQF`, and so `CorollaryInputs`, from the QF chain `QFChainSettingH` with `CompletionNormal` and `CompletionKrullDim` (`corollaryInputsQF_of_settingH`). It splits (N2-disc) into its Krasner part, which Corollary 9.100.17 proves (`classONTwoDiscKrasner_of_corollaryInputs`), and M on `R_bi`, the named statement `ClassORBiM` (`classONTwoDisc_iff`). It states Corollary 9.105.53, part 2, with (N1) as a hypothesis (`propertyMSecondLevel_iff_classORBiM`), and Target T5 from the leaves R-CP1, R-CP3.1, R-CP3, R-L9100, T5-HR.2, HR-SEP2, HR-NG2 and HR-NG1 (`targetT5_of_classORBiM`). The axioms are propext, Classical.choice and Quot.sound.
+
 ## 0.10.41 - 2026-12-07
 
 This release adds modules for Targets T5 and T8 and the general programme. For Target T8 it adds T8RelativeUniformization and T8ItemNineBlowupForm, the finite algebra of Lemmas 12.38.15 and 12.44.5 and Theorem 14.42.4, and T8GermsDE and T8CurveInvariant, the finite algebra of handbook Sections 12.43 and 12.45: the weighted orders and charts of the D and E germs, the determinants of Example 12.43.12, and the drop arithmetic and chain bound of Corollary 12.45.6. For Target T5 it adds T5PerfectDescent, T5QFTaylorCoeff, T5KrasnerTower and T5CompletionCoordinate, and for the general programme it adds BaseChangeExcluded and TraceLemma.
