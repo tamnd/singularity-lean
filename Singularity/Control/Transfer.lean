@@ -20,6 +20,7 @@ The lifting property of `R` is the hypothesis `C.HasLogLifting p b`, given for n
 ## Main results
 
 * `exists_eq_prod_zpow`: a multiplicative map from a monoid `Q` that generates `ℤ^r` to a commutative group is `a ↦ ∏ w_i^(a_i)`.
+* `coeff_mem_map_taylorCoeffIdeal`: the core of Lemma 9.3.6 and Proposition 9.3.3, for a ring map `ψ : R → T[[M]]` that lifts `φ : R → T` and sends `e^a` to `φ(e^a)` times a multiplicative unit.
 * `taylorCoeffIdeal_map_le`: Lemma 9.3.6, `Tc_{R'}(φ(J) R') ⊆ φ(Tc_R(J)) R'`.
 * `seminormIdeal_taylorCoeffIdeal_map_le`: its consequence for seminorms bounded by `1`.
 * `taylorCoeffIdeal_eq_of_isLogTaylorMap`: Lemma 9.1.6(1), `Tc_R(J)` does not depend on the chart, the lifts of the `p`-basis and the log Taylor map.
@@ -173,33 +174,36 @@ theorem exists_transferUnit (hK : KatoBoundarySections.{u}) (hτ' : IsLogTaylorM
   rw [C.mono_zero, map_one, map_one, map_one, one_mul] at h
   exact h.symm
 
-/-- Lemma 9.3.6, the transfer of Taylor coefficient ideals. Let `φ : R → R'` be a ring map of local rings with log charts `C` and `C'`, log Taylor maps `τ` and `τ'` for lifts `b` and `b'` of `p`-bases, such that `P' ⊆ √(φ(e^a) R')` for every `a ∈ Q`. If `R` has the lifting property and the boundary sections of `R'` are as in Lemma 9.1.8, then `Tc_{R'}(φ(J) R') ⊆ φ(Tc_R(J)) R'` for every ideal `J` of `R`. -/
-theorem taylorCoeffIdeal_map_le (hK : KatoBoundarySections.{u}) (hL : C.HasLogLifting p b)
-    (hp : (p : R) = 0) (hτ : IsLogTaylorMap C b τ) (hτ' : IsLogTaylorMap C' b' τ')
-    (φ : R →+* R') (hφ : ∀ a : C.monoid, P' ≤ (Ideal.span {φ (C.mono a)}).radical)
-    (J : Ideal R) : taylorCoeffIdeal τ' (J.map φ) ≤ (taylorCoeffIdeal τ J).map φ := by
-  obtain ⟨W, hW, hW0, hWadd⟩ := exists_transferUnit hK hτ' φ hφ
+/-- The core of Lemma 9.3.6 and of Proposition 9.3.3. Let `R` have a log chart `C`, lifts `b` of a `p`-basis, a log Taylor map `τ` and the lifting property. Let `φ : R → T` be a ring map and `ψ : R → T[[M]]` a ring map with `ψ(f) ≡ φ(f)` modulo `(M)`, such that `ψ(e^a) = φ(e^a) W_a` with `W_a` a unit of constant coefficient `1` that is multiplicative in `a`. Then `ψ = σ ∘ τ` for a substitution `σ`, so every coefficient of `ψ(f)` with `f ∈ J` lies in `φ(Tc_R(J)) T`. -/
+theorem coeff_mem_map_taylorCoeffIdeal (hL : C.HasLogLifting p b) (hp : (p : R) = 0)
+    (hτ : IsLogTaylorMap C b τ) {T : Type u} [CommRing T] {M : Type} [Finite M]
+    (φ : R →+* T) (ψ : R →+* MvPowerSeries M T) (hψ : ∀ x, constantCoeff (ψ x) = φ x)
+    (W : C.monoid → oneUnits M T)
+    (hW : ∀ a, ψ (C.mono a) = MvPowerSeries.C (φ (C.mono a)) *
+      (((W a : oneUnits M T) : (MvPowerSeries M T)ˣ) : MvPowerSeries M T))
+    (hW0 : W 0 = 1) (hWadd : ∀ a a', W (a + a') = W a * W a') {J : Ideal R} {f : R}
+    (hf : f ∈ J) (n : M →₀ ℕ) : coeff n (ψ f) ∈ (taylorCoeffIdeal τ J).map φ := by
   obtain ⟨w, hw⟩ := exists_eq_prod_zpow C.isToric.closure_eq_top W hW0 hWadd
   -- the substitution
-  let a : Fin C.rank ⊕ Fin C.dim ⊕ Fin s → MvPowerSeries (C'.TaylorVars s') R' :=
-    Sum.elim (fun i => (((w i : oneUnits (C'.TaylorVars s') R') :
-        (MvPowerSeries (C'.TaylorVars s') R')ˣ) : MvPowerSeries (C'.TaylorVars s') R') - 1)
-      (Sum.elim (fun l => τ' (φ (C.param l)) - MvPowerSeries.C (φ (C.param l)))
-        (fun m => τ' (φ (b m)) - MvPowerSeries.C (φ (b m))))
-  have hw1 : ∀ i, constantCoeff (((w i : oneUnits (C'.TaylorVars s') R') :
-      (MvPowerSeries (C'.TaylorVars s') R')ˣ) :
-      MvPowerSeries (C'.TaylorVars s') R') = 1 := fun i => by
+  let a : Fin C.rank ⊕ Fin C.dim ⊕ Fin s → MvPowerSeries M T :=
+    Sum.elim (fun i => (((w i : oneUnits M T) :
+        (MvPowerSeries M T)ˣ) : MvPowerSeries M T) - 1)
+      (Sum.elim (fun l => ψ (C.param l) - MvPowerSeries.C (φ (C.param l)))
+        (fun m => ψ (b m) - MvPowerSeries.C (φ (b m))))
+  have hw1 : ∀ i, constantCoeff (((w i : oneUnits M T) :
+      (MvPowerSeries M T)ˣ) :
+      MvPowerSeries M T) = 1 := fun i => by
     have := congrArg Units.val (MonoidHom.mem_ker.mp (w i).2)
     simpa using this
   have ha0 : ∀ j, constantCoeff (a j) = 0 := by
     rintro (i | l | m)
     · simp [a, hw1]
-    · simp [a, hτ'.constantCoeff_eq]
-    · simp [a, hτ'.constantCoeff_eq]
+    · simp [a, hψ]
+    · simp [a, hψ]
   have ha : HasSubst a := hasSubst_of_constantCoeff_zero ha0
   let σ : MvPowerSeries (C.TaylorVars s) R →+*
-      MvPowerSeries (C'.TaylorVars s') R' :=
-    (substAlgHom (R := R') ha).toRingHom.comp (MvPowerSeries.map φ)
+      MvPowerSeries M T :=
+    (substAlgHom (R := T) ha).toRingHom.comp (MvPowerSeries.map φ)
   have hσ : ∀ g, σ g = subst a (MvPowerSeries.map φ g) := fun g => by
     simp [σ, coe_substAlgHom]
   have hσC : ∀ r, σ (MvPowerSeries.C r) = MvPowerSeries.C (φ r) := fun r => by
@@ -209,19 +213,19 @@ theorem taylorCoeffIdeal_map_le (hK : KatoBoundarySections.{u}) (hL : C.HasLogLi
   have hσ0 : ∀ g, constantCoeff g = 0 → constantCoeff (σ g) = 0 := fun g hg => by
     rw [hσ]
     exact constantCoeff_subst_eq_zero ha ha0 (by rw [constantCoeff_map, hg, map_zero])
-  -- `σ ∘ τ = τ' ∘ φ` by the lifting property of `R`
-  have hS : (p : MvPowerSeries (C'.TaylorVars s') R') = 0 := by
+  -- `σ ∘ τ = ψ` by the lifting property of `R`
+  have hS : (p : MvPowerSeries M T) = 0 := by
     rw [← map_natCast (MvPowerSeries.C.comp φ), hp, map_zero]
-  have hred : ∀ x : R', Ideal.Quotient.mk (varIdeal _ R') (τ' x) =
-      Ideal.Quotient.mk (varIdeal _ R') (MvPowerSeries.C x) := fun x =>
+  have hred : ∀ x : R, Ideal.Quotient.mk (varIdeal _ T) (ψ x) =
+      Ideal.Quotient.mk (varIdeal _ T) (MvPowerSeries.C (φ x)) := fun x =>
     Ideal.Quotient.eq.mpr
-      (sub_mem_varIdeal_iff.mpr (by rw [constantCoeff_C, hτ'.constantCoeff_eq]))
-  have huniq := hL _ (varIdeal _ R') isAdicComplete_varIdeal hS
-    ((Ideal.Quotient.mk _).comp (MvPowerSeries.C.comp φ)) (fun a => τ' (φ (C.mono a)))
-    (fun l => τ' (φ (C.param l))) (fun m => τ' (φ (b m)))
+      (sub_mem_varIdeal_iff.mpr (by rw [constantCoeff_C, hψ]))
+  have huniq := hL _ (varIdeal _ T) isAdicComplete_varIdeal hS
+    ((Ideal.Quotient.mk _).comp (MvPowerSeries.C.comp φ)) (fun a => ψ (C.mono a))
+    (fun l => ψ (C.param l)) (fun m => ψ (b m))
     (by simp [C.mono_zero]) (fun a a' => by simp [C.mono_add])
     (fun a => hred _) (fun l => hred _) (fun m => hred _)
-  have hcomp : σ.comp τ = τ'.comp φ := by
+  have hcomp : σ.comp τ = ψ := by
     refine huniq.unique ⟨?_, fun c => ?_, fun l => ?_, fun m => ?_⟩
       ⟨RingHom.ext fun x => hred _, fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
     · refine RingHom.ext fun x => Ideal.Quotient.eq.mpr (sub_mem_varIdeal_iff.mpr ?_)
@@ -232,8 +236,8 @@ theorem taylorCoeffIdeal_map_le (hK : KatoBoundarySections.{u}) (hL : C.HasLogLi
     · rw [RingHom.comp_apply, hτ.map_mono_eq, map_mul, hσC, hW c, hw c]
       congr 1
       have hU : Units.map σ.toMonoidHom (monoUnit Sum.inl (c : Fin C.rank → ℤ)) =
-          ∏ i, ((w i : oneUnits (C'.TaylorVars s') R') :
-            (MvPowerSeries (C'.TaylorVars s') R')ˣ) ^ ((c : Fin C.rank → ℤ) i) := by
+          ∏ i, ((w i : oneUnits M T) :
+            (MvPowerSeries M T)ˣ) ^ ((c : Fin C.rank → ℤ) i) := by
         simp only [monoUnit, map_prod, map_zpow]
         refine Finset.prod_congr rfl fun i _ => ?_
         congr 1
@@ -248,18 +252,23 @@ theorem taylorCoeffIdeal_map_le (hK : KatoBoundarySections.{u}) (hL : C.HasLogLi
     · rw [RingHom.comp_apply, hτ.map_pBasis, map_add, hσC, hσX]
       simp [a]
   -- the coefficients
-  have hcoeff : ∀ f ∈ J, ∀ n, coeff n (τ' (φ f)) ∈ (taylorCoeffIdeal τ J).map φ := by
-    intro f hf n
-    have h := congrArg (fun g => coeff n (g f)) hcomp
-    simp only [RingHom.comp_apply] at h
-    rw [← h, hσ, coeff_subst ha]
-    refine finsum_induction _ (Submodule.zero_mem _) (fun _ _ => Submodule.add_mem _) fun d => ?_
-    rw [coeff_map, smul_eq_mul]
-    exact Ideal.mul_mem_right _ _
-      (Ideal.mem_map_of_mem φ (Ideal.subset_span ⟨f, hf, d, rfl⟩))
+  have h := congrArg (fun g => coeff n (g f)) hcomp
+  simp only [RingHom.comp_apply] at h
+  rw [← h, hσ, coeff_subst ha]
+  refine finsum_induction _ (Submodule.zero_mem _) (fun _ _ => Submodule.add_mem _) fun d => ?_
+  rw [coeff_map, smul_eq_mul]
+  exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem φ (Ideal.subset_span ⟨f, hf, d, rfl⟩))
+
+/-- Lemma 9.3.6, the transfer of Taylor coefficient ideals. Let `φ : R → R'` be a ring map of local rings with log charts `C` and `C'`, log Taylor maps `τ` and `τ'` for lifts `b` and `b'` of `p`-bases, such that `P' ⊆ √(φ(e^a) R')` for every `a ∈ Q`. If `R` has the lifting property and the boundary sections of `R'` are as in Lemma 9.1.8, then `Tc_{R'}(φ(J) R') ⊆ φ(Tc_R(J)) R'` for every ideal `J` of `R`. -/
+theorem taylorCoeffIdeal_map_le (hK : KatoBoundarySections.{u}) (hL : C.HasLogLifting p b)
+    (hp : (p : R) = 0) (hτ : IsLogTaylorMap C b τ) (hτ' : IsLogTaylorMap C' b' τ')
+    (φ : R →+* R') (hφ : ∀ a : C.monoid, P' ≤ (Ideal.span {φ (C.mono a)}).radical)
+    (J : Ideal R) : taylorCoeffIdeal τ' (J.map φ) ≤ (taylorCoeffIdeal τ J).map φ := by
+  obtain ⟨W, hW, hW0, hWadd⟩ := exists_transferUnit hK hτ' φ hφ
   rw [Ideal.map, taylorCoeffIdeal_eq_span_generators, Ideal.span_le]
   rintro _ ⟨_, ⟨f, hf, rfl⟩, n, rfl⟩
-  exact hcoeff f hf n
+  exact coeff_mem_map_taylorCoeffIdeal hL hp hτ φ (τ'.comp φ)
+    (fun x => hτ'.constantCoeff_eq _) W hW hW0 hWadd hf n
 
 /-- Lemma 9.3.6, the inequality of values: for a seminorm `v` on `R'` bounded by `1`, `|Tc_{R'}(φ(J) R')|_v ≤ |φ(Tc_R(J)) R'|_v`. -/
 theorem seminormIdeal_taylorCoeffIdeal_map_le (hK : KatoBoundarySections.{u})
