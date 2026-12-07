@@ -4,6 +4,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.10.47 - 2026-12-07
+
+This release adds the Kaplansky folder for Target T5 (milestone S13, issue #678): the core of the theory of pseudo Cauchy sequences of Kaplansky for a valuation of any rank, with Lemmas 5 and 8 and Theorems 2 and 3, and a bridge to the existing statements. It also adds T5ChangeOfValueBasis, which reduces (BC) to the smaller statement ValuedBasisShift, and T7ValuationChoice for Target T7 (Section 11.63).
+
+All modules use only the standard axioms. QFChainChoices and ValuedBasisShift stay open: they also need Theorems 4 and 5 of Kaplansky, [Kuh10, Thm 1.1] and the Hahn embedding.
+
 ### Added
 
 - Add the folder `Singularity/Valuation/Kaplansky/` with the root file `Singularity/Valuation/Kaplansky.lean` for Target T5 (milestone S13, issue #678): the core of the theory of pseudo Cauchy sequences of Kaplansky [Kap42], for a valuation of any rank. `Defs` gives pseudo Cauchy sequences, pseudo limits, the transcendental and the algebraic type and immediate extensions. `Kaplansky.exists_eventually_dominant` is Lemma 5. `Kaplansky.IsPseudoCauchy.exists_eventually_valuation_eval_eq_mul_gap_pow` and `Kaplansky.IsPseudoCauchy.valEventuallyConst_or_eventually_strictAnti` are Lemma 8. `Kaplansky.exists_immediate_transcendental` is Theorem 2 (a sequence of transcendental type gives an immediate extension `K(X)`), and `Kaplansky.exists_algHom_ratFunc` is its uniqueness. `Kaplansky.exists_immediate_algebraic` is Theorem 3 (a sequence of algebraic type with no pseudo limit gives a proper immediate algebraic extension `K[X] / (q)`), and `Kaplansky.exists_algHom_adjoinRoot` is its uniqueness. `Kaplansky.IsAlgebraicallyMaximal.isTranscendentalType`, `Kaplansky.isTranscendentalType_of_isAlgebraicallyMaximalIn` and `Kaplansky.pseudoCauchyTranscendental_of_isAlgebraicallyMaximalIn` give the consequence for algebraically maximal fields, also in the forms of `PropertyM`, `KaplanskyAlgebraic` and `T1ApproximationType`. This is the input [Kap42, Thm 3] of `QFChainChoices` and the embedding step of Lemma 9.118.7 for `ValuedBasisShift`. Both leaves stay open: `QFChainChoices` also needs [Kuh10, Thm 1.1] and the theorems of Matsumura, and `ValuedBasisShift` also needs [Kap42, Thm 5], Lemmas 9.118.6 and 9.118.8 and the Hahn embedding. The modules use only the axioms propext, Classical.choice and Quot.sound.
