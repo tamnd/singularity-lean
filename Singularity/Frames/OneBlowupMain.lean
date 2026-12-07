@@ -10,13 +10,13 @@ import Singularity.Frames.OneBlowupUnit
 
 This file proves Theorem 12.3.1 of Volume 10 for a general ideal `𝒥` with `V(𝒥) ⊆ B`, and with it the statement `StrongResolutionOfGlobalRFFiniteInDim`, from named inputs for the steps that the library cannot reach yet.
 
-The proof in the book has seven steps. Steps 1 to 5 build a morphism `g : W ⟶ X̃` to the normalization of `X`: global property (R) gives a stable ideal `I` that controls the pullback `J` of `𝒥` at every point of the link, the step of Chapter 9 makes `J` principal (Lemma 12.3.2), the toric step makes the model regular, and Proposition 12.1.4 makes `g` a blowup of `X̃` along an ideal whose support lies in the support of `π`. These steps need log blowups, the step of Chapter 9, toric geometry, normalization and Proj, so their output enters as the hypothesis `OneBlowupInputsFFiniteInDim`, which also carries the scheme-level forms of Lemmas 12.2.2 and 12.2.4 used by Proposition 12.2.6.
+The proof in the book has seven steps. Steps 1 to 5 build a morphism `g : W ⟶ X̃` to the normalization of `X`: global property (R) gives a stable ideal `I` that controls the pullback `J` of `𝒥` at every point of the link, the step of Chapter 9 makes `J` principal (Lemma 12.3.2), the toric step makes the model regular, and Proposition 12.1.4 makes `g` a blowup of `X̃` along an ideal whose support lies in the support of `π`. These steps need log blowups, the step of Chapter 9, toric geometry, normalization and Proj, so their output enters as the hypothesis `OneBlowupInputsFFiniteInDim`, which also carries the scheme-level form of Lemma 12.2.2 used by Proposition 12.2.6. Lemma 12.2.4 is proved, since `X` is reduced and the normalization is surjective.
 
 Step 6 is Proposition 12.2.6 (`strongResolution_of_resolution_X1`). Step 7 is Lemma 12.3.3, the monomial generator: in a factorial local ring, an element whose zero set lies in the zero set of a product of primes is a unit times a monomial in them. The proof uses that a regular local ring is factorial, the theorem of Auslander and Buchsbaum (`Singularity.Algebra.uniqueFactorizationMonoid_of_isRegularLocalRing`), and that the members of a regular system of parameters are prime, which is proved here.
 
 ## Main definitions
 
-* `Singularity.OneBlowup.OneBlowupInputsOver`: Steps 1 to 5 of the proof of Theorem 12.3.1 over one field, with the scheme-level forms of Lemmas 12.2.2 and 12.2.4.
+* `Singularity.OneBlowup.OneBlowupInputsOver`: Steps 1 to 5 of the proof of Theorem 12.3.1 over one field, with the scheme-level form of Lemma 12.2.2.
 * `Singularity.OneBlowup.OneBlowupInputsFFiniteInDim`: the same over every F-finite field of characteristic `p`.
 
 ## Main results
@@ -147,14 +147,14 @@ theorem radical_pullbackIdealAt_le {X Y : Scheme.{u}} (f : Y ⟶ X) {I J : X.Ide
   (Ideal.radical_mono ((Ideal.map_mono (h (f y))).trans (Ideal.map_radical_le _))).trans
     (Ideal.radical_idem _).le
 
-/-- Theorem 12.3.1, one blowup from global property (R). Let `ν : X̃ ⟶ X` be proper and surjective, `π` an ideal sheaf on `X̃` with support `ν⁻¹(B)`, and `𝒥` an ideal sheaf on `X` with `V(𝒥) ⊆ B`. Let `g : W ⟶ X̃` be the output of Steps 1 to 5 of the proof: `g` is proper, `W` is regular, `g` is the blowup along an ideal `J` whose support lies in the support of `π`, the inverse images of `π` and `𝒥` on `W` are invertible, and `E` is an snc divisor on `W` with support the preimage of the support of `π` and with `E ⊆ √(B 𝒪_W)` at every point. Let `Q`, `𝔟`, `hQe` and `hdesc` be as in Proposition 12.2.6. Then `g ≫ ν` is the blowup of `X` along an ideal sheaf `𝔞` with the support of `B`, it is proper, the preimage of the support of `B` is the support of `E`, and `𝒥 𝒪_W` is a monomial in the components of `E` at every point (Lemma 12.3.3). This is the conclusion of `OneBlowupMonomialInDim`. -/
-theorem strongResolution_of_hasGlobalR {X X' W : Scheme.{u}} {ν : X' ⟶ X} {g : W ⟶ X'} [IsProper ν]
-    [IsAffineHom ν] [IsProper g]
+/-- Theorem 12.3.1, one blowup from global property (R). Let `X` be reduced, let `ν : X̃ ⟶ X` be proper and surjective, `π` an ideal sheaf on `X̃` with support `ν⁻¹(B)`, and `𝒥` an ideal sheaf on `X` with `V(𝒥) ⊆ B`. Let `g : W ⟶ X̃` be the output of Steps 1 to 5 of the proof: `g` is proper, `W` is regular, `g` is the blowup along an ideal `J` whose support lies in the support of `π`, the inverse images of `π` and `𝒥` on `W` are invertible, and `E` is an snc divisor on `W` with support the preimage of the support of `π` and with `E ⊆ √(B 𝒪_W)` at every point. Let `Q`, `𝔟` and `hQe` be as in Proposition 12.2.6. Then `g ≫ ν` is the blowup of `X` along an ideal sheaf `𝔞` with the support of `B`, it is proper, the preimage of the support of `B` is the support of `E`, and `𝒥 𝒪_W` is a monomial in the components of `E` at every point (Lemma 12.3.3). This is the conclusion of `OneBlowupMonomialInDim`. -/
+theorem strongResolution_of_hasGlobalR {X X' W : Scheme.{u}} {ν : X' ⟶ X} {g : W ⟶ X'}
+    [IsReduced X] [IsProper ν] [IsAffineHom ν] [IsProper g]
     (hν : Function.Surjective ν.base) {B : X.IdealSheafData} {π Q J 𝔟 : X'.IdealSheafData}
     (hπ : (π.support : Set X') = ν.base ⁻¹' B.support) {s : ℕ} (hs : 1 ≤ s)
     (hQ : ∀ x, stalkIdeal Q x = stalkIdeal π x ^ s)
     (h𝔟 : ∀ x, stalkIdeal 𝔟 x = stalkIdeal Q x * stalkIdeal J x)
-    (hQe : Q ≤ (conductorSheaf ν).comap ν) (hdesc : ConductorLifts ν Q)
+    (hQe : Q ≤ (conductorSheaf ν).comap ν)
     (hJ : (J.support : Set X') ⊆ π.support) (hg : IsBlowup g J)
     (hgπ : IsInvertibleInverseImage g π) (hW : IsRegularScheme W) {E : W.IdealSheafData}
     (hE : (E.support : Set W) = g.base ⁻¹' π.support) (hsnc : IsSncDivisor E)
@@ -166,18 +166,18 @@ theorem strongResolution_of_hasGlobalR {X X' W : Scheme.{u}} {ν : X' ⟶ X} {g 
         ∃ E : W.IdealSheafData, (E.support : Set W) = (g ≫ ν).base ⁻¹' B.support ∧
           IsSncDivisor E ∧ ∀ y, IsMonomialIn (stalkIdeal E y) (pullbackIdealAt (g ≫ ν) 𝒥 y) := by
   obtain ⟨𝔞, h𝔞, hbl, hpre⟩ :=
-    strongResolution_of_resolution_X1 hν hπ hs hQ h𝔟 hQe hdesc hJ hg hgπ
+    strongResolution_of_resolution_X1 hν hπ hs hQ h𝔟 hQe hJ hg hgπ
   refine ⟨𝔞, h𝔞, hbl, hW, inferInstance, E, by rw [hpre, hE], hsnc, fun y => ?_⟩
   have := hW y
   exact isMonomialIn_of_le_radical (hsnc y) (h𝒥 y) ((hEB y).trans
     (radical_pullbackIdealAt_le _ (stalkIdeal_le_radical_of_support_subset h𝒥B) y))
 
-/-- Steps 1 to 5 of the proof of Theorem 12.3.1, with the scheme-level forms of Lemmas 12.2.2 and 12.2.4, over the field `k` in dimension at most `n`. Let every trivial link frame over `k` of dimension at most `n` have global property (R), let `X` be a variety over `k` of dimension at most `n`, `B` a boundary that contains the singular locus and `𝒥` an ideal sheaf with `V(𝒥) ⊆ B`. Then there are a proper, affine and surjective `ν : X̃ ⟶ X` (the normalization), an ideal sheaf `π` on `X̃` with support `ν⁻¹(B)`, and a proper `g : W ⟶ X̃` with `W` regular such that:
+/-- Steps 1 to 5 of the proof of Theorem 12.3.1, with the scheme-level form of Lemma 12.2.2, over the field `k` in dimension at most `n`. Let every trivial link frame over `k` of dimension at most `n` have global property (R), let `X` be a variety over `k` of dimension at most `n`, `B` a boundary that contains the singular locus and `𝒥` an ideal sheaf with `V(𝒥) ⊆ B`. Then there are a proper, affine and surjective `ν : X̃ ⟶ X` (the normalization), an ideal sheaf `π` on `X̃` with support `ν⁻¹(B)`, and a proper `g : W ⟶ X̃` with `W` regular such that:
 
 * `g` is the blowup along an ideal `J` whose support lies in the support of `π` (Proposition 12.1.4 and Lemma 12.2.2);
 * the inverse images of `π` and `𝒥` on `W` are invertible (Steps 3 and 4);
 * the preimage of the support of `π` is the support of an snc divisor `E` that lies in the radical of `B 𝒪_W` (Step 4);
-* for `Q = π ^ s` with `s ≥ 1` and `𝔟 = Q J`, `Q` lies in `𝔢 𝒪_X̃` for the conductor ideal sheaf `𝔢` of `ν` (Lemma 12.2.1), and the lifting input of Lemma 12.2.4 holds for the ideal sheaves inside `Q` (`ConductorLifts ν Q`). -/
+* for `Q = π ^ s` with `s ≥ 1` and `𝔟 = Q J`, `Q` lies in `𝔢 𝒪_X̃` for the conductor ideal sheaf `𝔢` of `ν` (Lemma 12.2.1). The lifts of Lemma 12.2.4 need no input: `X` is reduced and `ν` is surjective (`exists_lift_of_le_comap_conductorSheaf`). -/
 def OneBlowupInputsOver (p n : ℕ) (k : Type u) [Field k] : Prop :=
   GlobalRTrivialInDim p n k →
     ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f], topologicalKrullDim X ≤ n →
@@ -190,8 +190,8 @@ def OneBlowupInputsOver (p n : ℕ) (k : Type u) [Field k] : Prop :=
             Function.Surjective ν.base ∧ (π.support : Set X') = ν.base ⁻¹' B.support ∧
             1 ≤ s ∧ (∀ x, stalkIdeal Q x = stalkIdeal π x ^ s) ∧
             (∀ x, stalkIdeal 𝔟 x = stalkIdeal Q x * stalkIdeal J x) ∧
-            Q ≤ (conductorSheaf ν).comap ν ∧ ConductorLifts ν Q ∧
-            (J.support : Set X') ⊆ π.support ∧ IsBlowup g J ∧ IsInvertibleInverseImage g π ∧
+            Q ≤ (conductorSheaf ν).comap ν ∧ (J.support : Set X') ⊆ π.support ∧
+            IsBlowup g J ∧ IsInvertibleInverseImage g π ∧
             IsRegularScheme W ∧ (E.support : Set W) = g.base ⁻¹' π.support ∧
             IsSncDivisor E ∧ (∀ y, stalkIdeal E y ≤ (pullbackIdealAt (g ≫ ν) B y).radical) ∧
             IsInvertibleInverseImage (g ≫ ν) 𝒥
@@ -204,10 +204,11 @@ def OneBlowupInputsFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
 theorem oneBlowupMonomialInDim_of_inputsOver {p n : ℕ} {k : Type u} [Field k]
     (h : OneBlowupInputsOver p n k) (hR : GlobalRTrivialInDim p n k) :
     OneBlowupMonomialInDim.{u} n k := by
-  intro X f _ hX B hB hint 𝒥 h𝒥B
-  obtain ⟨X', W, ν, g, _, _, _, π, Q, J, 𝔟, s, E, hν, hπ, hs, hQ, h𝔟, hQe, hdesc, hJ, hg, hgπ, hW,
+  intro X f hXv hX B hB hint 𝒥 h𝒥B
+  have := hXv.reduced
+  obtain ⟨X', W, ν, g, _, _, _, π, Q, J, 𝔟, s, E, hν, hπ, hs, hQ, h𝔟, hQe, hJ, hg, hgπ, hW,
     hE, hsnc, hEB, h𝒥⟩ := h hR X f hX B hB hint 𝒥 h𝒥B
-  exact ⟨W, g ≫ ν, strongResolution_of_hasGlobalR hν hπ hs hQ h𝔟 hQe hdesc hJ hg hgπ hW hE
+  exact ⟨W, g ≫ ν, strongResolution_of_hasGlobalR hν hπ hs hQ h𝔟 hQe hJ hg hgπ hW hE
     hsnc hEB h𝒥B h𝒥⟩
 
 /-- Theorem 12.3.1 over F-finite fields, from Steps 1 to 5 of its proof (`OneBlowupInputsFFiniteInDim`). -/
