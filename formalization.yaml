@@ -55038,6 +55038,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 14.4.2 of the handbook in one big field (LMOfOneVariableTerminal), from Theorem 14.4.1 and Theorem 13.4.5 (LMOfCorankZero).'
+    - name: Singularity.Monomialization.trdeg_le_of_le
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the transcendence degree over k grows with the intermediate field.'
+    - name: Singularity.Monomialization.exists_isAlgebraic_le
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, if G is algebraic over F, then F and G lie in a field algebraic over F.'
+    - name: Singularity.Monomialization.trdeg_le_of_isAlgebraic
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, if G is algebraic over F, then trdeg_k G is at most trdeg_k F.'
+    - name: Singularity.Monomialization.ratRank_mono
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the rational rank grows with the field in one big field.'
+    - name: Singularity.Monomialization.residueTrdeg_mono
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the residue transcendence degree grows with the field in one big field.'
+    - name: Singularity.Monomialization.ratRank_le_of_isAlgebraic
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, if G is algebraic over F, then rr(G) is at most rr(F).'
+    - name: Singularity.Monomialization.residueTrdeg_le_of_isAlgebraic
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, if G is algebraic over F, then s(G) is at most s(F).'
+    - name: Singularity.Monomialization.mem_henselization
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, a subfield of the big field lies in its henselization.'
+    - name: Singularity.Monomialization.isAlgebraic_of_mem_henselization
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the henselization of F in the big field is algebraic over F.'
+    - name: Singularity.Monomialization.isAlgebraic_of_henselization_eq
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, two subfields with the same henselization are algebraic over each other.'
+    - name: Singularity.Monomialization.adjoinOne_mul_eq
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, L(aU) = L(U) for a non-zero a in L.'
+    - name: Singularity.Monomialization.IsTerminalPair.transcendental
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.2.3 of the handbook: the variable T of a terminal pair (l, T) is transcendental over l.'
+    - name: Singularity.Monomialization.IsTerminalPair.ratRank_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.2.3 of the handbook: for a terminal pair (l, T), rr(l(T)) = rr(l).'
+    - name: Singularity.Monomialization.IsTerminalPair.residueTrdeg_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.2.3 of the handbook: for a terminal pair (l, T), s(l(T)) = s(l).'
+    - name: Singularity.Monomialization.IsTerminalPair.exists_isState
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemmas 14.2.4 and 14.3.4 of the handbook: a terminal pair (l, T) gives a state (l, U) with |U| < 1 and l(U) = l(T).'
+    - name: Singularity.Monomialization.HenselizationInvariance
+      kind: statement
+      status: known
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.3.7 of the handbook in one big field: if K and K prime are function fields with the same henselization and K has LM, then K prime has LM. The book proves it with etale charts. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.oneVariableProperty_of_states
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.3.5(b) of the handbook, the direction that is used, in one big field: under LM_d, if l(U) has LM for every state (l, U) with trdeg_k l = d and |U| < 1, then OV_d holds. From Lemma 14.3.4 and Theorem 13.3.7 (HenselizationInvariance).'
     - name: Singularity.Monomialization.disc
       kind: definition
       status: proved
@@ -55422,10 +55490,6 @@ status:
       kind: statement
       status: known
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(d) of the handbook, with parts (a) and (c), in one big field: in a monomial chart C, if f and g lie in R_C and f g is a monomial, then f is a monomial. The book proves it. This is a definition of a proposition.'
-    - name: Singularity.Monomialization.OneVariablePropertyOfStates
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.3.5(b) of the handbook, the direction that is used, in one big field: under LM_d, if l(U) has LM for every state (l, U) with trdeg_k l = d and |U| < 1, then OV_d holds. The book proves it from Lemma 14.3.4 and Theorem 13.3.7. This is a definition of a proposition.'
     - name: Singularity.Monomialization.absVal_le_one_of_mem_adjoin
       kind: lemma
       status: proved
