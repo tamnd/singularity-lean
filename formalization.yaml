@@ -1743,6 +1743,10 @@ status:
       kind: statement
       status: open
       note: 'Milestone M2, issue #1432. Theorem 6.5.3(3): every fan has a regular projective subdivision by a sequence of star subdivisions, in every characteristic. Proved for fans of simplicial cones as Singularity.RegularSubdivisionExists.simplicial; the general case is not yet proved here. This is a definition of a proposition.'
+    - name: Singularity.PolyhedralSupportingFace
+      kind: statement
+      status: proved
+      note: 'Milestone M2, issue #1432. A cone spanned by finitely many integer vectors has a rational supporting face through each boundary point x that misses v whenever x - eps v leaves the cone for all eps > 0. Proved as Singularity.polyhedralSupportingFace. This is a definition of a proposition.'
     - name: Singularity.PerronZariskiBases
       kind: statement
       status: proved
@@ -1939,6 +1943,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 6.5.3(3) for fans of simplicial cones: a regular fan is reached by star subdivisions, and along every such sequence each fan is simplicial, subdivides F, is projective over F and keeps the regular cones of F. The general statement Singularity.RegularSubdivisionExists stays open.'
+    - name: Singularity.Toric.farkas_step_dot
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. The correction step of Farkas lemma over the rationals: subtracting a multiple of m1 from m2 to make it vanish at w.'
+    - name: Singularity.Toric.farkas_fin
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. Farkas lemma over the rationals, proved by induction on the number of vectors: if y is not a nonnegative combination of finitely many vectors, some m is nonnegative at each of them and negative at y.'
+    - name: Singularity.Toric.farkas_finset
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. Farkas lemma over the rationals for a family indexed by a finite set.'
+    - name: Singularity.polyhedralSupportingFace
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A cone spanned by finitely many integer vectors has a rational supporting face through each boundary point x that misses v whenever x - eps v leaves the cone for all eps > 0.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
