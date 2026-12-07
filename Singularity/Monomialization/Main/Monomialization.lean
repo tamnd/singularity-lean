@@ -4,7 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 import Mathlib.RingTheory.Valuation.LocalSubring
-import Singularity.Monomialization.Statements
+import Singularity.Monomialization.Main.OneVariableStep
 import Singularity.Statements.Monomialization
 
 /-!
@@ -12,11 +12,10 @@ import Singularity.Statements.Monomialization
 
 Theorem 17.5.1 of Volume 10 of the handbook, for one `n`: over a perfect field `k` of characteristic `p`, Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` give `M_n(k)`.
 
-The proof follows the book. A valuation ring `V` of rank one of a function field `K/k` gives a real absolute value `|·|` on `K` with valuation ring `V`, trivial on `k` and nontrivial, so `K` is not algebraic over `k`. Proposition 14.1.1(b) embeds `(K, |·|)` isometrically into the big field `Ω = κ((t^ℝ))` as a function field `σ(K)` of the same transcendence degree `m`, with `1 ≤ m ≤ n`. Corollary 17.4.2 gives `LM_m(Ω)`, so `σ(K)` has LM, and Theorem 13.1.11 gives the conclusion of Statement M for `(K, V)`.
+The proof follows the book. A valuation ring `V` of rank one of a function field `K/k` gives a real absolute value `|·|` on `K` with valuation ring `V`, trivial on `k` and nontrivial, so `K` is not algebraic over `k`. Proposition 14.1.1(b) embeds `(K, |·|)` isometrically into the big field `Ω = κ((t^ℝ))` as a function field `σ(K)` of the same transcendence degree `m`, with `1 ≤ m ≤ n`. Corollary 17.4.2 (`lm_of_statements`) gives `LM_m(Ω)`, so `σ(K)` has LM, and Theorem 13.1.11 gives the conclusion of Statement M for `(K, V)`.
 
 ## Main definitions
 
-* `LocalMonomializationOfStatements p n k`: Corollary 17.4.2 in every big field.
 * `StatementMOfLM k`: Theorem 13.1.11, with the transfer of LM along an isometric embedding of Proposition 13.1.10(b).
 * `MonomializationInputs p n k`: the results of Chapters 13, 14 and 17 that the proof of Theorem 17.5.1 uses and the main line does not prove yet.
 
@@ -33,7 +32,7 @@ The book reads Theorem 13.1.11 for the abstract valued field `(K, |·|)`. Local 
 
 ## What is not proved
 
-Three results that the book proves are named inputs, collected in `MonomializationInputs`: Corollary 17.4.2 (`LocalMonomializationOfStatements`), Proposition 14.1.1(b) (`HasIsometricEmbeddings`) and Theorem 13.1.11 (`StatementMOfLM`).
+Five results that the book proves are named inputs, collected in `MonomializationInputs`: Corollary 14.4.2 (`LMOfOneVariableTerminal`), Theorem 17.4.1 (`OneVariablePropertyOfStatements`) and Theorem 17.2.3 (`TerminalPairOfUnbounded`), which give Corollary 17.4.2, then Proposition 14.1.1(b) (`HasIsometricEmbeddings`) and Theorem 13.1.11 (`StatementMOfLM`).
 -/
 
 open NNReal
@@ -43,13 +42,6 @@ universe u
 namespace Singularity.Monomialization
 
 open Charts
-
-/-- Corollary 17.4.2, local monomialization in transcendence degree `n`, in every big field: let `k` be a perfect field of characteristic `p`, `n ≥ 1` and `Ω = κ((t^ℝ))` a big field of Proposition 14.1.1. If Statements O and X hold in `Ω` in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds in `Ω`, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. The book proves this from Corollary 14.4.2, Theorem 17.4.1 and Theorem 17.2.3; the main line does not prove it yet. The last assertion of the corollary, on fields with an abstract absolute value, is the step through Proposition 14.1.1(b) and Theorem 13.1.11 in the proof of `monomialization_of_perfect`. -/
-def LocalMonomializationOfStatements (p n : ℕ) (k : Type u) [Field k] [PerfectField k]
-    [CharP k p] : Prop :=
-  ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ →
-    (∀ d, 1 ≤ d → d ≤ n - 1 → StatementOIn k κ p d ∧ StatementXIn k κ p d) →
-      StatementTIn k κ n → ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m
 
 /-- Theorem 13.1.11, LM gives Statement M, with the transfer of Proposition 13.1.10(b): let `K/k` be a function field, `V` a valuation ring of `K` with `k ⊆ V`, `v` a real absolute value on `K` with valuation ring `V`, and `σ : K → Ω` a `k`-embedding with `|σ a| = v a` whose image has LM, so that `(K, v)` has LM. Then for every affine model `A ⊆ V` of `K/k` and every finite `Ψ ⊆ K^×` there is an affine model `B ⊆ V` with `A ⊆ B` whose local ring `R` at the centre of `V` is regular, with a regular system of parameters in which every `ψ ∈ Ψ` is a unit times a Laurent monomial: the conclusion of Statement M for `(K, V)`. The book proves this, and the main line does not prove it yet. -/
 def StatementMOfLM (k : Type u) [Field k] : Prop :=
@@ -64,11 +56,19 @@ def StatementMOfLM (k : Type u) [Field k] : Prop :=
               ∃ (_ : IsRegularLocalRing R) (s : Finset R), IsRegularSystemOfParameters s ∧
                 ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ s, (x : K) ^ e x
 
-/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Corollary 17.4.2, Proposition 14.1.1(b) and Theorem 13.1.11. -/
+/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Corollary 14.4.2, Theorem 17.4.1 and Theorem 17.2.3, which give Corollary 17.4.2, then Proposition 14.1.1(b) and Theorem 13.1.11. -/
 structure MonomializationInputs (p n : ℕ) (k : Type u) [Field k] [PerfectField k] [CharP k p] :
     Prop where
-  /-- Corollary 17.4.2, `LM_m(Ω)` for `1 ≤ m ≤ n` from Statements O, X and `T_n`. -/
-  localMonomialization : LocalMonomializationOfStatements p n k
+  /-- Corollary 14.4.2 in every big field. -/
+  lmOfOneVariableTerminal :
+    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → LMOfOneVariableTerminal k κ n
+  /-- Theorem 17.4.1 in every big field, in transcendence degree `d` for `1 ≤ d ≤ n - 1`. -/
+  oneVariablePropertyOfStatements :
+    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ →
+      ∀ d, 1 ≤ d → d ≤ n - 1 → OneVariablePropertyOfStatements k κ p d
+  /-- Theorem 17.2.3 in every big field. -/
+  terminalPairOfUnbounded :
+    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → TerminalPairOfUnbounded k κ
   /-- Proposition 14.1.1(b), isometric embeddings into every big field. -/
   hasIsometricEmbeddings :
     ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → HasIsometricEmbeddings k κ
@@ -91,7 +91,7 @@ theorem exists_isBigFieldConstants (k : Type u) [Field k] :
 
 /-- Theorem 17.5.1, Statement M over perfect fields, for one `n`. Let `k` be a perfect field of characteristic `p` and `n ≥ 0`. If Statements O and X hold in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds, then `M_n(k)` holds.
 
-The proof is the book's. A valuation ring `V` of rank one gives a real absolute value `v` with valuation ring `V`, trivial on `k` and nontrivial, so `K` is not algebraic over `k` and `1 ≤ trdeg_k K ≤ n`. An isometric embedding into the big field (Proposition 14.1.1(b)) has an image of the same transcendence degree, which has LM by Corollary 17.4.2, and Theorem 13.1.11 gives the conclusion. These three results, which the book proves and the main line does not prove yet, are the hypothesis `h`. -/
+The proof is the book's. A valuation ring `V` of rank one gives a real absolute value `v` with valuation ring `V`, trivial on `k` and nontrivial, so `K` is not algebraic over `k` and `1 ≤ trdeg_k K ≤ n`. An isometric embedding into the big field (Proposition 14.1.1(b)) has an image of the same transcendence degree, which has LM by Corollary 17.4.2 (`lm_of_statements`), and Theorem 13.1.11 gives the conclusion. The results that the book proves and the main line does not prove yet are the hypothesis `h`. -/
 theorem monomialization_of_perfect {p n : ℕ} (k : Type u) [Field k] [PerfectField k] [CharP k p]
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
     (hT : StatementT k n) (h : MonomializationInputs p n k) : RankOneMonomializationOver k n := by
@@ -144,8 +144,10 @@ theorem monomialization_of_perfect {p n : ℕ} (k : Type u) [Field k] [PerfectFi
     rw [AlgHom.fieldRange_eq_map, ← ht, IntermediateField.adjoin_map]
     exact IntermediateField.fg_adjoin_of_finite (t.finite_toSet.image σ)
   have hLM : HasLM σ.fieldRange :=
-    h.localMonomialization κ hκ (fun d hd hd' => ⟨(hOX d hd hd').1 κ hκ, (hOX d hd hd').2 κ hκ⟩)
-      (hT κ hκ) (Algebra.trdeg k K).toNat
+    lm_of_statements (h.lmOfOneVariableTerminal κ hκ) (h.oneVariablePropertyOfStatements κ hκ)
+      (h.terminalPairOfUnbounded κ hκ)
+      (fun d hd hd' => ⟨(hOX d hd hd').1 κ hκ, (hOX d hd hd').2 κ hκ⟩) (hT κ hκ)
+      (Algebra.trdeg k K).toNat
       (Nat.one_le_iff_ne_zero.2 fun h0 => hpos (by rw [hm, h0, Nat.cast_zero]))
       (by exact_mod_cast hm ▸ hn) _ hfun (htr.trans hm)
   exact h.statementMOfLM κ K hK V v hvV hkV σ hσ hLM A hA hAV Ψ hΨ
