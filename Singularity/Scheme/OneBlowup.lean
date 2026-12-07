@@ -20,8 +20,12 @@ Let `U` be the open complement of the support of `J`. The proof has three steps.
 
 * `isInvertibleInverseImage_of_range_subset`: a morphism with image outside the support of `D` has an invertible inverse image of `D`.
 * `IsBlowup.isIso_restrict_supportCompl`: a blowup along `J` is an isomorphism over the complement of the support of `J`.
+* `isReduced_of_isRegularScheme`: a regular scheme is reduced.
+* `isIntegral_of_isIso_over`: a regular scheme with a map to an integral scheme that is an isomorphism over a nonempty open set with dense preimage is integral.
+* `IsBlowup.isRegularLocalRing_stalk_iff`: over the complement of the support of `J`, a blowup along `J` is regular exactly where `X` is.
+* `IsBlowup.supportCompl_subset_regularLocus`: if the blowup is regular, then the complement of the support of `J` is regular.
 * `IsStrongResolution.regularLocus_eq`: for a strong resolution with center `J`, the regular locus is the complement of the support of `J`.
-* `IsStrongResolution.dense_preimage_supportCompl`: the preimage of the complement of the support of `J` is dense.
+* `IsBlowup.dense_preimage_supportCompl`: if the blowup is regular, then the preimage of the complement of the support of `J` is dense.
 * `IsStrongResolution.isResolution`: a strong resolution of a locally Noetherian scheme is a resolution.
 * `StrongResolutionInDim.resolutionInDim`: `StrongResolutionInDim p n` gives `ResolutionInDim p n`.
 
@@ -70,30 +74,63 @@ theorem IsBlowup.isIso_restrict_supportCompl [IsLocallyNoetherian X] (hπ : IsBl
   · rw [← cancel_mono U.ι, Category.assoc, morphismRestrict_ι, IsOpenImmersion.lift_fac_assoc, hh,
       Category.id_comp]
 
-/-- For a strong resolution with center `J`, the regular locus of `X` is the complement of the support of `J`. Over this complement `π` is an isomorphism and `W` is regular. -/
-theorem IsStrongResolution.regularLocus_eq [IsLocallyNoetherian X] (h : IsStrongResolution π J) :
-    regularLocus X = (supportCompl J : Set X) := by
-  have := h.isBlowup.isIso_restrict_supportCompl
-  refine Set.Subset.antisymm (fun x hx hxJ => h.support_subset hxJ hx) fun x hx => ?_
+/-- A regular scheme is reduced: its local rings are regular, so they are domains. -/
+theorem isReduced_of_isRegularScheme (hW : IsRegularScheme W) : IsReduced W := by
+  have : ∀ w : W, _root_.IsReduced (W.presheaf.stalk w) := fun w => by
+    have : IsRegularLocalRing (W.presheaf.stalk w) := hW w
+    have := Algebra.isDomain_of_isRegularLocalRing (W.presheaf.stalk w)
+    infer_instance
+  exact isReduced_of_isReduced_stalk W
+
+/-- **The source is integral.** Let `σ : W ⟶ X` be a map to an integral scheme that is an isomorphism over a nonempty open set `O`, with a dense preimage of `O`. If `W` is regular, then `W` is integral. The preimage of `O` is irreducible and dense, and the stalks of `W` are domains. -/
+theorem isIntegral_of_isIso_over (σ : W ⟶ X) (O : X.Opens) [IsIntegral X] [IsIso (σ ∣_ O)]
+    (hO : (O : Set X).Nonempty) (hdense : Dense (σ.base ⁻¹' O)) (hreg : IsRegularScheme W) :
+    IsIntegral W := by
+  have := isReduced_of_isRegularScheme hreg
+  have : IrreducibleSpace W := by
+    obtain ⟨x, hx⟩ := hO
+    have : Nonempty O := ⟨⟨x, hx⟩⟩
+    have : IsIntegral O.toScheme := isIntegral_of_isOpenImmersion O.ι
+    have : IsIntegral (σ ⁻¹ᵁ O).toScheme := IsIntegral.of_isIso (inv (σ ∣_ O))
+    have hirr : IsIrreducible (σ.base ⁻¹' O) :=
+      isIrreducible_iff_irreducibleSpace.mpr
+        (inferInstanceAs (IrreducibleSpace (σ ⁻¹ᵁ O).toScheme))
+    rw [irreducibleSpace_def, Set.top_eq_univ, ← hdense.closure_eq]
+    exact hirr.closure
+  exact isIntegral_of_irreducibleSpace_of_isReduced W
+
+/-- Over the complement of the support of `J`, a blowup along `J` has stalk maps that are isomorphisms. So `W` is regular at a point `w` over this complement if and only if `X` is regular at `π w`. -/
+theorem IsBlowup.isRegularLocalRing_stalk_iff [IsLocallyNoetherian X] (hπ : IsBlowup π J) {w : W}
+    (hw : π w ∈ supportCompl J) :
+    IsRegularLocalRing (W.presheaf.stalk w) ↔ IsRegularLocalRing (X.presheaf.stalk (π w)) := by
+  have := hπ.isIso_restrict_supportCompl
+  have := Reduction.isIso_stalkMap_of_isIso_restrict π (supportCompl J) w hw
+  let e := (asIso (π.stalkMap w)).commRingCatIsoToRingEquiv
+  exact ⟨fun _ => .of_ringEquiv e.symm, fun _ => .of_ringEquiv e⟩
+
+/-- If the blowup `W` of `X` along `J` is regular, then the complement of the support of `J` lies in the regular locus of `X`: the blowup is an isomorphism over it. -/
+theorem IsBlowup.supportCompl_subset_regularLocus [IsLocallyNoetherian X] (hπ : IsBlowup π J)
+    (hW : IsRegularScheme W) : (supportCompl J : Set X) ⊆ regularLocus X := fun x hx => by
+  have := hπ.isIso_restrict_supportCompl
   obtain ⟨w, hw⟩ := (π ∣_ supportCompl J).surjective ⟨x, hx⟩
   have hπw : π ((π ⁻¹ᵁ supportCompl J).ι w) = x := by
     rw [← Scheme.Hom.comp_apply, ← morphismRestrict_ι, Scheme.Hom.comp_apply, hw]
     rfl
   subst hπw
-  have := Reduction.isIso_stalkMap_of_isIso_restrict π (supportCompl J) _ hx
-  have : IsRegularLocalRing (W.presheaf.stalk ((π ⁻¹ᵁ supportCompl J).ι w)) := h.regular _
-  exact IsRegularLocalRing.of_ringEquiv (asIso (π.stalkMap _)).commRingCatIsoToRingEquiv.symm
+  exact (hπ.isRegularLocalRing_stalk_iff hx).1 (hW _)
 
-/-- For a strong resolution with center `J`, the preimage of the complement of the support of `J` is dense in `W`. At a point `w` of `W`, some section `s` of `J` near `π w` has a germ at `w` that is not zero, because the inverse image of `J` is generated by a non-zero-divisor. The scheme `W` is reduced, so in each neighbourhood of `w` the section `s` is invertible at some point, and that point lies over the complement of the support of `J`. -/
-theorem IsStrongResolution.dense_preimage_supportCompl (h : IsStrongResolution π J) :
+/-- For a strong resolution with center `J`, the regular locus of `X` is the complement of the support of `J`. Over this complement `π` is an isomorphism and `W` is regular. -/
+theorem IsStrongResolution.regularLocus_eq [IsLocallyNoetherian X] (h : IsStrongResolution π J) :
+    regularLocus X = (supportCompl J : Set X) :=
+  Set.Subset.antisymm (fun _ hx hxJ => h.support_subset hxJ hx)
+    (h.isBlowup.supportCompl_subset_regularLocus h.regular)
+
+/-- If the blowup `W` of `X` along `J` is regular, then the preimage of the complement of the support of `J` is dense in `W`. At a point `w` of `W`, some section `s` of `J` near `π w` has a germ at `w` that is not zero, because the inverse image of `J` is generated by a non-zero-divisor. The scheme `W` is reduced, so in each neighbourhood of `w` the section `s` is invertible at some point, and that point lies over the complement of the support of `J`. -/
+theorem IsBlowup.dense_preimage_supportCompl (hπ : IsBlowup π J) (hW : IsRegularScheme W) :
     Dense (π.base ⁻¹' (supportCompl J : Set X)) := by
-  have : ∀ w : W, _root_.IsReduced (W.presheaf.stalk w) := fun w => by
-    have : IsRegularLocalRing (W.presheaf.stalk w) := h.regular w
-    have := Algebra.isDomain_of_isRegularLocalRing (W.presheaf.stalk w)
-    infer_instance
-  have : IsReduced W := isReduced_of_isReduced_stalk W
+  have := isReduced_of_isRegularScheme hW
   refine fun w => mem_closure_iff.2 fun o ho hwo => ?_
-  obtain ⟨a, ha, hJ⟩ := h.isBlowup.invertible w
+  obtain ⟨a, ha, hJ⟩ := hπ.invertible w
   obtain ⟨V, hV, s, hs, hne⟩ : ∃ (V : X.affineOpens) (hV : π w ∈ V.1) (s : Γ(X, V.1)),
       s ∈ J.ideal V ∧ π.stalkMap w (X.presheaf.germ V.1 (π w) hV s) ≠ 0 := by
     by_contra! H
@@ -124,7 +161,7 @@ theorem IsStrongResolution.isResolution [IsLocallyNoetherian X] (h : IsStrongRes
   isIso_over := ⟨supportCompl J, h.regularLocus_eq.symm, h.isBlowup.isIso_restrict_supportCompl⟩
   dense := by
     rw [h.regularLocus_eq]
-    exact h.dense_preimage_supportCompl
+    exact h.isBlowup.dense_preimage_supportCompl h.regular
 
 /-- `StrongResolutionInDim p n` gives `ResolutionInDim p n`: a variety is Noetherian, so a strong resolution of a variety is a resolution. -/
 theorem StrongResolutionInDim.resolutionInDim {p n : ℕ} (h : StrongResolutionInDim.{u} p n) :

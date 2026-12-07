@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Valuation.T8TraceIdeal
 import Singularity.Scheme.Dimension
 import Singularity.Algebra.Regular
+import Singularity.Scheme.OneBlowup
 
 /-!
 # K1 on the scheme of a regular model
@@ -20,7 +21,6 @@ This file is a part of the Lean work on Target T8. It proves the scheme side of 
 * `topologicalKrullDim_modelScheme`: the dimension of the scheme of a model is `trdeg_k K`.
 * `exists_isWeakPrincipalization`: Step 1. K1 gives a weak principalization of the trace ideal sheaf on the scheme of a regular model.
 * `isKMap_of_genericPoint`: a map of integral schemes that is the identity in `K` on the stalk at the generic point is the identity in `K` on all stalks (`Singularity.T8ModelSchemeData.IsKMap`).
-* `isIntegral_of_isIso_over`: a regular scheme over an integral scheme, with a map that is an isomorphism over a nonempty open set with dense preimage, is integral.
 * `functionFieldEquivOfIsIso`, `isKMap_functionFieldEquivOfIsIso`: Step 2. The isomorphism of the function field of `W` with `K`, and the fact that `σ` is a `K`-map for it.
 * `exists_functionFieldEquiv_of_isWeakPrincipalization`: Step 3 (Corollary 12.14.17). For a weak principalization of the trace ideal sheaf, `F` is principal in each stalk of `W`.
 * `exists_integral_weakPrincipalization`: Steps 1 to 3 together.
@@ -145,25 +145,6 @@ theorem exists_preimage_of_mem [IsIso (σ ∣_ O)] {x : X} (hx : x ∈ O) :
     ∃ w ∈ σ ⁻¹ᵁ O, σ w = x := by
   obtain ⟨w, hw⟩ := (σ ∣_ O).homeomorph.surjective ⟨x, hx⟩
   exact ⟨w.1, w.2, (morphismRestrict_base_coe σ O w).symm.trans (congrArg Subtype.val hw)⟩
-
-/-- **The source is integral.** Let `σ : W ⟶ X` be a map to an integral scheme that is an isomorphism over a nonempty open set `O`, with a dense preimage of `O`. If `W` is regular, then `W` is integral. The preimage of `O` is irreducible and dense, and the stalks of `W` are domains. -/
-theorem isIntegral_of_isIso_over [IsIntegral X] [IsIso (σ ∣_ O)] (hO : (O : Set X).Nonempty)
-    (hdense : Dense (σ.base ⁻¹' O)) (hreg : IsRegularScheme W) : IsIntegral W := by
-  have : ∀ w : W, IsDomain (W.presheaf.stalk w) := fun w =>
-    have := hreg w
-    Algebra.isDomain_of_isRegularLocalRing _
-  have : IsReduced W := isReduced_of_isReduced_stalk W
-  have : IrreducibleSpace W := by
-    obtain ⟨x, hx⟩ := hO
-    have : Nonempty O := ⟨⟨x, hx⟩⟩
-    have : IsIntegral O.toScheme := isIntegral_of_isOpenImmersion O.ι
-    have : IsIntegral (σ ⁻¹ᵁ O).toScheme := IsIntegral.of_isIso (inv (σ ∣_ O))
-    have hirr : IsIrreducible (σ.base ⁻¹' O) :=
-      isIrreducible_iff_irreducibleSpace.mpr
-        (inferInstanceAs (IrreducibleSpace (σ ⁻¹ᵁ O).toScheme))
-    rw [irreducibleSpace_def, Set.top_eq_univ, ← hdense.closure_eq]
-    exact hirr.closure
-  exact isIntegral_of_irreducibleSpace_of_isReduced W
 
 /-- The generic point of `W` lies over `O`, if the preimage of `O` is dense. -/
 theorem genericPoint_mem_preimage [IsIntegral W] (hdense : Dense (σ.base ⁻¹' O)) :

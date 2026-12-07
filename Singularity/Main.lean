@@ -58,6 +58,9 @@ import Singularity.Frames.OneBlowupMain
 import Singularity.Frames.ReductionMain
 import Singularity.Frames.PropertyRCases
 import Singularity.Frames.PerronZariski
+import Singularity.Reduction.StrongResolution
+import Singularity.Reduction.Principalization
+import Singularity.Reduction.BoundaryPair
 import Singularity.Link.Gauss
 import Singularity.Scheme.StalkIdeal
 import Singularity.Link.IdealNorm
@@ -82,5 +85,6 @@ A file of the main line goes in one folder for each part of the book (see `docs/
 * The abstract patching theorem of Chapter 10, `abstractPatchingTheorem` (`Singularity/Patching`).
 * Frames and property (R) on the link (`Singularity/Frames`).
 * The Frobenius, absolute `p`-bases, the `p`-degree, absolute derivations and F-finite rings of Chapter 3 (`Singularity/Monomialization/PBasis`).
+* The reduction to local statements of Chapter 8: strong resolutions of a pair, monomial principalization and boundary pairs (`Singularity/Reduction`).
 * The arcs of `z ^ p = f` over a perfect field, `arc_lift_iff` (`Singularity/General/G11Arcs/PthPower.lean`). This file imports only Mathlib, and the main line imports it so that the record of each build has this theorem.
 -/
