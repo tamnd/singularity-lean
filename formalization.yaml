@@ -1083,14 +1083,14 @@ status:
       kind: statement
       status: known
       note: 'Milestone M2, issue #1432. Proposition 7.3.8(1) for normalized blowups along stable ideals: the tube of a closed point is open in the link. The book proves it; Lean lacks the reduction map. This is a definition of a proposition.'
-    - name: Singularity.LevelFibreOfTrivial
-      kind: statement
-      status: known
-      note: 'Milestone M2, issue #1432. Lemma 8.4.5: the level fibres of a frame with the trivial torus and the trivial chain are points. The book proves it by separation of link points; Lean lacks the separation. This is a definition of a proposition.'
+    - name: Singularity.LinkFrame.levelFibre_eq_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Lemma 8.4.5: the level fibres of a frame with the trivial torus and the trivial chain are points. Every ideal sheaf is then invariant (isInvariant_of_rank_eq_zero), so the stable ideals are the ideal sheaves with support in the boundary, and these separate the points of the link by Theorem 7.3.7 (LinkPoint.eq_of_idealNorm_eq). This replaces the named hypothesis LevelFibreOfTrivial.'
     - name: Singularity.LinkFrame.chartNearFibreAt_of_hasClosedChartsAt
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 8.4.8, part 2: clause (R1) holds at w for the trivial frame under HasClosedChartsAt, from TubesOfClosedPointsOpen and LevelFibreOfTrivial.'
+      note: 'Milestone M2, issue #1432. Proposition 8.4.8, part 2: clause (R1) holds at w for the trivial frame under HasClosedChartsAt, from TubesOfClosedPointsOpen and Lemma 8.4.5 (LinkFrame.levelFibre_eq_singleton).'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
