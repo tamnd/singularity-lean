@@ -53522,6 +53522,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof (MonomializationOfStatementsOXT) and Steps 1 to 5 of the proof of Theorem 12.3.1 over k, which the book proves, are named hypotheses.'
+    - name: Singularity.MonomializationShift
+      kind: statement
+      status: known
+      note: 'Milestone M6, issue #1436. Theorem 17.6.3 of Volume 10, the shift for Statement M: for a perfect field F and a field k finitely generated over F with trdeg_F k = e, M_{n+e}(F) gives M_n(k). The book proves it. This is a definition of a proposition.'
+    - name: Singularity.FlowShift
+      kind: statement
+      status: known
+      note: 'Milestone M6, issue #1436. Theorem 19.2.5 of Volume 10, the shift for Statement F: for a perfect field F and a field k finitely generated over F with trdeg_F k = r, F_{m+r}(F) gives F_m(k). The book proves it. This is a definition of a proposition.'
+    - name: Singularity.resolution_of_finiteType_over_perfect
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Theorem 22.1.4 of Volume 10 (map node SG0V102202): for a perfect field F of characteristic p and a field k finitely generated over F with trdeg_F k = r, Statements O and X in transcendence degree d for 1 <= d <= n + r - 1 and T_{n+r} over F, F_{n+r}(F), C_n(k), P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1 over k. Step 2 of the proof of Theorem 22.1.3 over F, Theorems 17.6.3 and 19.2.5 and Steps 1 to 5 of the proof of Theorem 12.3.1 over k, which the book proves, are named hypotheses.'
     - name: Singularity.IsStrongResolutionOfPair.exists_isIso_compl
       kind: theorem
       status: proved
