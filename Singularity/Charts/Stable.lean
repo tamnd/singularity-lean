@@ -2,12 +2,12 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Statements.StableChart
+import Singularity.Charts.HensClosure
 
 /-!
-# Toric refinements
+# Toric refinements and stability
 
-This file states Definition 20.3.2 of Volume 10, the toric refinements of a monomial chart. Stability of a generic flow at a chart (Definition 20.3.1) is `Charts.IsStableAt` in `Singularity.Statements.StableChart`, which Statement C uses. A toric refinement of a chart `C = (R; z; y; w)` with `r` monomial coordinates is a chart `C' = (R'; z'; y; w')` with the same non-monomial coordinates such that:
+This file states Definition 20.3.2 of Volume 10, the toric refinements of a monomial chart, and proves Lemma 20.3.3(b): the inverse of a generic flow that is stable at a chart is a generic flow stable at the chart (`Charts.IsGenericFlow.symm`, `Charts.IsStableAt.symm`, `Charts.IsStableAt.symm_isGenericFlow`). Stability of a generic flow at a chart (Definition 20.3.1) is `Charts.IsStableAt` in `Singularity.Statements.StableChart`, which Statement C uses. A toric refinement of a chart `C = (R; z; y; w)` with `r` monomial coordinates is a chart `C' = (R'; z'; y; w')` with the same non-monomial coordinates such that:
 
 * (T1) `z'_1, …, z'_r ∈ L` have `|z'_j| < 1`, and `z_i = ∏_j z'_j ^ M_ij` for a matrix `M ∈ ℕ^(r × r)` with `det M = ±1`;
 * (T2) `R'` is the local ring of `R[z']` at its centre `{f ∈ R[z'] : |f| < 1}`;
@@ -63,6 +63,57 @@ structure IsToricRefinement (L : IntermediateField k (HahnSeries ℝ κ)) (C : C
   residue_algebraicIndependent : AlgebraicIndependent k fun l => residue (w' l)
   residue_isSeparable : ∀ f ∈ (C.refine z' w').ring,
     IsSeparable (IntermediateField.adjoin k (Set.range fun l => residue (w' l))) (residue f)
+
+/-- The inverse of an isometric automorphism near the identity on `k` is near the identity on `k`, with the same `ϑ`: `|g⁻¹(c) - c| = |c - g(c)|`. -/
+theorem IsNearIdentityOn.symm {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (hg : IsIsometric g)
+    (h : IsNearIdentityOn k g) : IsNearIdentityOn k g.symm := by
+  obtain ⟨ϑ, hϑ, hle⟩ := h
+  refine ⟨ϑ, hϑ, fun c => ?_⟩
+  rw [← hg, map_sub, RingEquiv.apply_symm_apply, Valuation.map_sub_swap]
+  exact hle c
+
+/-- The inverse of an automorphism fixing `k` fixes `k`. -/
+theorem FixesGround.symm {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (h : FixesGround k g) :
+    FixesGround k g.symm := fun c => (RingEquiv.symm_apply_eq g).2 (h c).symm
+
+/-- If `g '' S = S` for an automorphism `g`, then `g⁻¹ '' S = S`. -/
+theorem image_symm_eq_of_image_eq {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ}
+    {S : Set (HahnSeries ℝ κ)} (h : g '' S = S) : g.symm '' S = S := by
+  conv_lhs => rw [← h]
+  rw [Set.image_image]
+  simp
+
+/-- Lemma 20.3.3(b) of Volume 10, first half: the inverse of a generic flow over `(L, a)` is a generic flow over `(L, a)` when the class `G` contains it. -/
+theorem IsGenericFlow.symm {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+    {L : IntermediateField k (HahnSeries ℝ κ)} {N : ℕ} {a : Fin N → HahnSeries ℝ κ}
+    {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (h : IsGenericFlow G L a g) (hG : G g.symm) :
+    IsGenericFlow G L a g.symm :=
+  ⟨hG, fun i => (RingEquiv.symm_apply_eq g).2 (h.2.1 i).symm, image_symm_eq_of_image_eq h.2.2⟩
+
+/-- Lemma 20.3.3(b) of Volume 10: if an isometric automorphism `g` is stable at the chart `C`, so is `g⁻¹`. With `u_i = g(z_i) / z_i ∈ H(C, a)`, one has `g⁻¹(z_i) / z_i = g⁻¹(u_i)⁻¹`, and `g⁻¹(u_i) ∈ H(C, a)` has absolute value `1`, so its inverse lies in the Hensel closed ring `H(C, a)`. -/
+theorem IsStableAt.symm {C : Chart k κ} {N : ℕ} {a : Fin N → HahnSeries ℝ κ}
+    {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (hg : IsIsometric g) (h : IsStableAt C a g) :
+    IsStableAt C a g.symm := by
+  refine ⟨image_symm_eq_of_image_eq h.1, fun i => ?_⟩
+  rcases eq_or_ne (C.z i) 0 with hz | hz
+  · rw [hz, div_zero]
+    exact (hensClosure _).zero_mem
+  have hu : g.symm (g (C.z i) / C.z i) ∈ chartHensel C a := by
+    rw [← image_symm_eq_of_image_eq h.1]
+    exact Set.mem_image_of_mem _ (h.2 i)
+  have habs : absVal (g.symm (g (C.z i) / C.z i)) = 1 := by
+    rw [hg.symm, map_div₀, hg, div_self ((Valuation.ne_zero_iff _).2 hz)]
+  have := (isHenselClosed_hensClosure _).1 _ hu habs
+  rwa [map_div₀, RingEquiv.symm_apply_apply, inv_div] at this
+
+/-- Lemma 20.3.3(b) of Volume 10: if a generic flow `g` over `(L, a)`, for the class of isometric automorphisms near the identity on `k`, is stable at `C`, then so is `g⁻¹`. -/
+theorem IsStableAt.symm_isGenericFlow {L : IntermediateField k (HahnSeries ℝ κ)} {C : Chart k κ}
+    {N : ℕ} {a : Fin N → HahnSeries ℝ κ} {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ}
+    (hgen : IsGenericFlow (fun g => IsIsometric g ∧ IsNearIdentityOn k g) L a g)
+    (h : IsStableAt C a g) :
+    IsGenericFlow (fun g => IsIsometric g ∧ IsNearIdentityOn k g) L a g.symm ∧
+      IsStableAt C a g.symm :=
+  ⟨hgen.symm ⟨hgen.1.1.symm, hgen.1.2.symm hgen.1.1⟩, h.symm hgen.1.1⟩
 
 end Charts
 
