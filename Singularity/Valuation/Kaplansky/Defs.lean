@@ -258,6 +258,18 @@ theorem IsPseudoCauchy.isPseudoLimit_iff (ha : IsPseudoCauchy v a) {x : K} :
   · intro h ρ σ hρσ
     rw [h ρ, ha.valuation_sub_eq_gap hρσ]
 
+omit [Nonempty ι] in
+/-- It is enough that `v (x - a n)` is the gap at `n` for each `n ≥ N`: then `x` is a pseudo limit. -/
+theorem IsPseudoCauchy.isPseudoLimit_of_le (ha : IsPseudoCauchy v a) {x : K} {N : ι}
+    (h : ∀ n, N ≤ n → v (x - a n) = gap v a n) : IsPseudoLimit v a x := by
+  refine ha.isPseudoLimit_iff.2 fun n => ?_
+  have hm : n < max N (succ n) := (lt_succ n).trans_le (le_max_right _ _)
+  have hlt : v (x - a (max N (succ n))) < v (a (max N (succ n)) - a n) := by
+    rw [h _ (le_max_left _ _), ha.valuation_sub_eq_gap hm]
+    exact ha.gap_strictAnti hm
+  rw [← sub_add_sub_cancel x (a (max N (succ n))), v.map_add_eq_of_lt_right hlt,
+    ha.valuation_sub_eq_gap hm]
+
 /-- A nonzero polynomial is not eventually zero along a pseudo Cauchy sequence. -/
 theorem IsPseudoCauchy.not_eventually_eval_eq_zero (ha : IsPseudoCauchy v a) {f : K[X]}
     (hf : f ≠ 0) : ¬ ∀ᶠ n in atTop, f.eval (a n) = 0 := by
