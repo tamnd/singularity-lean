@@ -158,8 +158,8 @@ theorem monomialization_shift (F k : Type u) [Field F] [Field k] [Algebra F k] {
   exact ⟨B, R, hAB, hB, hBV, hR.trans hcenter.symm, hreg⟩
 
 /-- Corollary 17.6.4, Statement M over a field finitely generated over a perfect field. Let `F` be a perfect field of characteristic `p`, let `k ⊇ F` be a field finitely generated over `F` with `trdeg_F k = r`, and let `n ≥ 0`. If Statements O and X hold over `F` in transcendence degree `d` for `1 ≤ d ≤ n + r - 1` and Statement `T_{n+r}` holds over `F`, then `M_n(k)` holds. The inputs of Theorem 17.5.1 over `F` (`h`) are a hypothesis. -/
-theorem monomialization_of_finiteType_over_perfect {p n r : ℕ} (F k : Type u) [Field F]
-    [PerfectField F] [CharP F p] [Field k] [Algebra F k] (hk : IsFunctionField F k)
+theorem monomialization_of_finiteType_over_perfect {p n r : ℕ} [Fact p.Prime] (F k : Type u)
+    [Field F] [PerfectField F] [CharP F p] [Field k] [Algebra F k] (hk : IsFunctionField F k)
     (hr : Algebra.trdeg F k = r)
     (hOX : ∀ d, 1 ≤ d → d ≤ n + r - 1 → StatementO F p d ∧ StatementX F p d)
     (hT : StatementT F (n + r)) (h : MonomializationInputs p (n + r) F) :

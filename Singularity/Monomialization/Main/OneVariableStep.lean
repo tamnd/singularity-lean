@@ -3,8 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Chart.Monomial
-import Singularity.Monomialization.OneVariable.AdjoinAlgebraic
-import Singularity.Monomialization.Statements
+import Singularity.Monomialization.Main.MeasureInduction
 
 /-!
 # The one variable step
@@ -22,7 +21,6 @@ The proof of Corollary 17.4.2 checks the hypotheses of Corollary 14.4.2. The one
 * `OneVariablePropertyOfStates k κ d`: Proposition 14.3.5(b), `OV_d` from LM of the fields `l(U)` of states.
 * `LMOfOneVariableTerminal k κ n`: Corollary 14.4.2.
 * `TerminalPairOfUnbounded k κ`: Theorem 17.2.3.
-* `ResolvingChartsOfStatements k κ p d`: Theorem 17.3.2.
 
 ## Main results
 
@@ -33,7 +31,7 @@ The proof of Corollary 17.4.2 checks the hypotheses of Corollary 14.4.2. The one
 
 ## What is not proved
 
-The six results above that are definitions are named inputs, and the book proves each of them. Corollary 14.4.2 is proved from Theorem 13.4.5 in `Induction/Main.lean` (`lm_of_oneVariable_terminal`). Lemmas 13.1.8 and 13.2.5 belong to Chapter 13, Proposition 14.3.5 and Corollary 14.4.2 to Chapter 14, and Theorems 17.2.3 and 17.3.2 to Sections 17.1 to 17.3.
+The five results above that are definitions are named inputs, and the book proves each of them. Theorem 17.3.2 is `resolvingChartsExist_of_statements` of `Main/MeasureInduction.lean`, from the results of Chapter 15 in `MeasureInductionInputs`. Corollary 14.4.2 is proved from Theorem 13.4.5 in `Induction/Main.lean` (`lm_of_oneVariable_terminal`). Lemmas 13.1.8 and 13.2.5 belong to Chapter 13, Proposition 14.3.5 and Corollary 14.4.2 to Chapter 14, and Theorem 17.2.3 to Sections 17.1 and 17.2.
 -/
 
 open NNReal
@@ -79,12 +77,6 @@ def LMOfOneVariableTerminal (n : ℕ) : Prop :=
 def TerminalPairOfUnbounded : Prop :=
   ∀ L : IntermediateField k (HahnSeries ℝ κ), IsFunctionFieldIn L → ¬ HasBoundedDerivations L →
     ∃ (l : IntermediateField k (HahnSeries ℝ κ)) (T : HahnSeries ℝ κ), IsTerminalPair L l T
-
-/-- Theorem 17.3.2, the measure induction, in the big field `Ω = κ((t^ℝ))`: fix `d ≥ 1`. If `LM_d(Ω)` holds and Statements O and X hold in `Ω` in transcendence degree `d`, then `RC(l, U, ψ)` holds for every state `(l, U)` with `trdeg_k l = d` and every non-zero `ψ ∈ l[Y]`. The book proves this from Chapters 15 and 16, and the main line does not prove it yet. -/
-def ResolvingChartsOfStatements (p d : ℕ) : Prop :=
-  LMInDim k κ d → StatementOIn k κ p d → StatementXIn k κ p d →
-    ∀ (l : IntermediateField k (HahnSeries ℝ κ)) (U : HahnSeries ℝ κ), IsState l U →
-      Algebra.trdeg k l = d → ∀ ψ : Polynomial l, ψ ≠ 0 → ResolvingChartsExist l U ψ
 
 variable {k κ}
 
@@ -183,10 +175,10 @@ theorem exists_aeval_eq_of_mem_adjoin {l : IntermediateField k (HahnSeries ℝ �
 
 /-- Theorem 17.4.1, the one variable property: fix `d ≥ 1`. If Statements O and X hold in `Ω = κ((t^ℝ))` in transcendence degree `d`, then `OV_d` holds.
 
-The proof is the book's. Lemma 13.1.8 (`MonomialDivisors`), Lemma 13.2.5 (`OneModelSuffices`), Proposition 14.3.5(b) (`OneVariablePropertyOfStates`) and Theorem 17.3.2 (`ResolvingChartsOfStatements`) are the hypotheses `h1318`, `h1325`, `h1435` and `h1732`. -/
-theorem oneVariableProperty_of_statementO_X {p d : ℕ} (h1318 : MonomialDivisors k κ)
-    (h1325 : OneModelSuffices k κ) (h1435 : OneVariablePropertyOfStates k κ d)
-    (h1732 : ResolvingChartsOfStatements k κ p d) (hO : StatementOIn k κ p d)
+The proof is the book's. Lemma 13.1.8 (`MonomialDivisors`), Lemma 13.2.5 (`OneModelSuffices`), Proposition 14.3.5(b) (`OneVariablePropertyOfStates`) and the inputs of Theorem 17.3.2 from Chapter 15 (`MeasureInductionInputs`) are the hypotheses `h1318`, `h1325`, `h1435` and `h1732`, and Theorem 17.3.2 is `resolvingChartsExist_of_statements`. The characteristic enters through `2 ≤ p`. -/
+theorem oneVariableProperty_of_statementO_X {p d : ℕ} (hp : 2 ≤ p)
+    (h1318 : MonomialDivisors k κ) (h1325 : OneModelSuffices k κ)
+    (h1435 : OneVariablePropertyOfStates k κ d) (h1732 : MeasureInductionInputs k κ p d) (hO : StatementOIn k κ p d)
     (hX : StatementXIn k κ p d) : OneVariableProperty k κ d := by
   classical
   intro hLM
@@ -208,7 +200,7 @@ theorem oneVariableProperty_of_statementO_X {p d : ℕ} (h1318 : MonomialDivisor
   obtain ⟨ψ, hψ⟩ := exists_aeval_eq_of_mem_adjoin hA.2.1 (hPA Ψ subset_rfl)
   have hψ0 : ψ ≠ 0 := by rintro rfl; rw [← hψ, map_zero] at hP0; exact hP0 rfl
   -- Step 3: a resolving chart for `(l, U, ψ; A, ∅)`, small for `h = 0`.
-  obtain ⟨C, hC, -⟩ := h1732 hLM hO hX l U hU hd ψ hψ0 0 ⟨fun i => by simp, by simp⟩ A hA ∅
+  obtain ⟨C, hC, -⟩ := resolvingChartsExist_of_statements hp h1732 hLM hO hX l U hU hd ψ hψ0 0 ⟨fun i => by simp, by simp⟩ A hA ∅
     (by simp)
   refine ⟨C, hC.isMonomialChart, hC.hasMonomialDenominators, fun g hg => ?_⟩
   -- Step 4: the factors of `P` in `R_C` are monomials.
@@ -228,14 +220,14 @@ theorem oneVariableProperty_of_statementO_X {p d : ℕ} (h1318 : MonomialDivisor
   exact isMonomial_mul hC.isMonomialChart.z_ne_zero ha (isMonomial_inv hb)
 
 /-- Corollary 17.4.2, local monomialization in transcendence degree `n`, in the big field `Ω = κ((t^ℝ))`: fix `n ≥ 1`. If Statements O and X hold in `Ω` in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds in `Ω`, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. Corollary 14.4.2 and Theorem 17.2.3 are the hypotheses `h1442` and `hTP`, and the inputs of Theorem 17.4.1 are `h1318`, `h1325`, `h1435` and `h1732`. -/
-theorem lm_of_statements {p n : ℕ} (h1442 : LMOfOneVariableTerminal k κ n)
+theorem lm_of_statements {p n : ℕ} (hp : 2 ≤ p) (h1442 : LMOfOneVariableTerminal k κ n)
     (h1318 : MonomialDivisors k κ) (h1325 : OneModelSuffices k κ)
     (h1435 : ∀ d, 1 ≤ d → d ≤ n - 1 → OneVariablePropertyOfStates k κ d)
-    (h1732 : ∀ d, 1 ≤ d → d ≤ n - 1 → ResolvingChartsOfStatements k κ p d)
+    (h1732 : ∀ d, 1 ≤ d → d ≤ n - 1 → MeasureInductionInputs k κ p d)
     (hTP : TerminalPairOfUnbounded k κ)
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementOIn k κ p d ∧ StatementXIn k κ p d)
     (hT : StatementTIn k κ n) : ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m :=
-  h1442 (fun d hd hd' => oneVariableProperty_of_statementO_X h1318 h1325 (h1435 d hd hd')
+  h1442 (fun d hd hd' => oneVariableProperty_of_statementO_X hp h1318 h1325 (h1435 d hd hd')
       (h1732 d hd hd') (hOX d hd hd').1 (hOX d hd hd').2) fun L hL hn hc => by
     by_cases hb : HasBoundedDerivations L
     · exact hT L hL hn hc hb
