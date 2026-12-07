@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 import Singularity.Frames.BlowupTwist
 
 /-!
@@ -16,9 +17,15 @@ Let `ν : X̃ ⟶ X` be the normalization, `π` the pullback of the ideal of `B`
 3. For `s` large, `π ^ s` lies in the conductor, and so does `𝔟`. Lemma 12.2.4 gives an ideal `𝔞` on `X` whose blowup is `g ≫ ν`, with support `ν(V(𝔟))`.
 4. For `s ≥ 1` the support of `𝔟` is the support of `π`, which is `ν⁻¹(B)`. Since `ν` is surjective, the support of `𝔞` is `B`, and the preimage of `B` in `W` is the preimage of the support of `π`.
 
-Lean has the algebra of Lemmas 12.2.2 and 12.2.4 (`veronese_eq_pow`, `comap_pow_of_le_map_conductor`) but not their scheme-level forms. Lemma 12.2.2 needs relative Proj over a non-affine base, which Mathlib does not have. Lemma 12.2.4 needs maps into the normalization: a morphism `T ⟶ X` that makes the inverse image of an ideal inside the conductor invertible lifts to `X̃`, by gluing ring maps over the affine opens of `X`. Mathlib's `Scheme.Hom.normalization` only has the universal property for maps out of it. So Step 1 enters as the hypothesis that `g` is the blowup along `J`, and Steps 3 and 4 enter as the hypothesis that every ideal inside `π ^ s` descends to `X` in the sense of Lemma 12.2.4. The rest of the proof is here.
+Lean has the algebra of Lemmas 12.2.2 and 12.2.4 (`veronese_eq_pow`, `comap_pow_of_le_map_conductor`) but not their scheme-level forms. Lemma 12.2.2 needs relative Proj over a non-affine base, which Mathlib does not have. Lemma 12.2.4 needs maps into the normalization: a morphism `T ⟶ X` that makes the inverse image of an ideal inside the conductor invertible lifts to `X̃`, by gluing ring maps over the affine opens of `X`. Mathlib's `Scheme.Hom.normalization` only has the universal property for maps out of it. So Step 1 enters as the hypothesis that `g` is the blowup along `J`. Step 3 enters as the hypothesis `BlowupsDescend ν Q`: for every ideal sheaf `𝔟` inside `π ^ s`, a blowup along `𝔟` followed by `ν` is the blowup of `X` along the pushforward `𝔟.map ν`, the ideal `ν_* 𝔟 ∩ 𝒪_X` of the book. The support claim of Lemma 12.2.4 holds for every proper `ν` (`support_map_of_isProper`). The rest of the proof is here.
+
+## Main definitions
+
+* `Singularity.OneBlowup.BlowupsDescend`: the blowup part of Lemma 12.2.4, as a named hypothesis.
 
 ## Main results
+
+* `Singularity.OneBlowup.support_map_of_isProper`: the support of the pushforward of an ideal sheaf along a proper morphism is the image of its support. This is the support claim of Lemma 12.2.4.
 
 * `Singularity.OneBlowup.support_eq_union_of_stalkIdeal_eq_mul`: the support of a product of ideal sheaves is the union of the supports.
 * `Singularity.OneBlowup.support_eq_of_stalkIdeal_eq_pow`: a positive power has the same support.
@@ -87,27 +94,38 @@ theorem isInvertibleInverseImage_of_pow {T : Scheme.{u}} (g : T ⟶ Z) {π Q : Z
     exact IsPrincipalRegular.pow (h t) s
   exact this
 
-/-- Proposition 12.2.6, descent of a resolution of `X₁`. Let `ν : X̃ ⟶ X` be surjective and `π` an ideal sheaf on `X̃` with support `ν⁻¹(B)`. Let `g : W ⟶ X̃` be the blowup along `J`, with the support of `J` inside the support of `π` and the inverse image of `π` on `W` invertible (Lemma 12.2.2 and the factorization through `X₁`). Let `Q` be `π ^ s` with `s ≥ 1`, and assume that every ideal sheaf inside `Q` descends to `X` as in Lemma 12.2.4, which holds once `π ^ s` lies in the conductor. Then there is an ideal sheaf `𝔞` on `X` with the support of `B` such that `g ≫ ν` is the blowup of `X` along `𝔞`, and the preimage of `B` in `W` is the preimage of the support of `π`. -/
+/-- The support of the pushforward `𝔟.map ν` of an ideal sheaf along a proper morphism is the image of the support of `𝔟`. By `Scheme.IdealSheafData.support_map` it is the closure of the image, and a proper morphism is closed. This is the support claim `V(𝔞) = ν(V(𝔟))` of Lemma 12.2.4. -/
+theorem support_map_of_isProper {X Y : Scheme.{u}} (ν : Y ⟶ X) [IsProper ν] (𝔟 : Y.IdealSheafData) :
+    ((𝔟.map ν).support : Set X) = ν.base '' 𝔟.support := by
+  rw [Scheme.IdealSheafData.support_map, TopologicalSpace.Closeds.coe_closure]
+  exact (ν.isClosedMap _ 𝔟.support.isClosed).closure_eq
+
+/-- The blowup part of the conductor lemma, Lemma 12.2.4: for every ideal sheaf `𝔟` on `X̃` whose stalks lie in those of `Q`, a blowup `h` of `X̃` along `𝔟` gives the blowup `h ≫ ν` of `X` along the pushforward `𝔟.map ν`. For the normalization `ν` and `Q` inside the conductor, `𝔟.map ν` is the ideal `ν_* 𝔟` of `𝒪_X` of the book.
+
+Lean lacks this statement. The book compares the Rees algebras of `𝔟.map ν` and `𝔟`, which agree in positive degrees (`comap_pow_of_le_map_conductor`), and takes their relative Proj over `X`, which Mathlib does not have over a non-affine base. The proof by the universal property needs that a morphism `T ⟶ X` that makes the inverse image of `𝔟.map ν` invertible lifts to `X̃`, by gluing ring maps over the affine opens of `X`, while Mathlib's `Scheme.Hom.normalization` only has the universal property for maps out of it. -/
+def BlowupsDescend {X X' : Scheme.{u}} (ν : X' ⟶ X) (Q : X'.IdealSheafData) : Prop :=
+  ∀ 𝔟 : X'.IdealSheafData, (∀ x, stalkIdeal 𝔟 x ≤ stalkIdeal Q x) →
+    ∀ {Y : Scheme.{u}} (h : Y ⟶ X'), IsBlowup h 𝔟 → IsBlowup (h ≫ ν) (𝔟.map ν)
+
+/-- Proposition 12.2.6, descent of a resolution of `X₁`. Let `ν : X̃ ⟶ X` be surjective and `π` an ideal sheaf on `X̃` with support `ν⁻¹(B)`. Let `g : W ⟶ X̃` be the blowup along `J`, with the support of `J` inside the support of `π` and the inverse image of `π` on `W` invertible (Lemma 12.2.2 and the factorization through `X₁`). Let `Q` be `π ^ s` with `s ≥ 1`, and assume that blowups along ideal sheaves inside `Q` descend to `X` as in Lemma 12.2.4 (`BlowupsDescend ν Q`), which holds once `π ^ s` lies in the conductor. Then there is an ideal sheaf `𝔞` on `X` with the support of `B` such that `g ≫ ν` is the blowup of `X` along `𝔞`, and the preimage of `B` in `W` is the preimage of the support of `π`. -/
 theorem strongResolution_of_resolution_X1 {X X' W : Scheme.{u}} {ν : X' ⟶ X} {g : W ⟶ X'}
-    (hν : Function.Surjective ν.base) {B : X.IdealSheafData} {π Q J 𝔟 : X'.IdealSheafData}
+    [IsProper ν] (hν : Function.Surjective ν.base) {B : X.IdealSheafData} {π Q J 𝔟 : X'.IdealSheafData}
     (hπ : (π.support : Set X') = ν.base ⁻¹' B.support) {s : ℕ} (hs : 1 ≤ s)
     (hQ : ∀ x, stalkIdeal Q x = stalkIdeal π x ^ s)
     (h𝔟 : ∀ x, stalkIdeal 𝔟 x = stalkIdeal Q x * stalkIdeal J x)
-    (hdesc : ∀ 𝔟' : X'.IdealSheafData, (∀ x, stalkIdeal 𝔟' x ≤ stalkIdeal Q x) →
-      ∃ 𝔞 : X.IdealSheafData, (𝔞.support : Set X) = ν.base '' 𝔟'.support ∧
-        ∀ {Y : Scheme.{u}} (h : Y ⟶ X'), IsBlowup h 𝔟' → IsBlowup (h ≫ ν) 𝔞)
+    (hdesc : BlowupsDescend ν Q)
     (hJ : (J.support : Set X') ⊆ π.support) (hg : IsBlowup g J)
     (hgπ : IsInvertibleInverseImage g π) :
     ∃ 𝔞 : X.IdealSheafData, (𝔞.support : Set X) = B.support ∧ IsBlowup (g ≫ ν) 𝔞 ∧
       (g ≫ ν).base ⁻¹' B.support = g.base ⁻¹' π.support := by
-  obtain ⟨𝔞, h𝔞, hbl⟩ := hdesc 𝔟 fun x => by
+  have h𝔟Q : ∀ x, stalkIdeal 𝔟 x ≤ stalkIdeal Q x := fun x => by
     rw [h𝔟]
     exact Ideal.mul_le_left
   have hsupp : (𝔟.support : Set X') = π.support := by
     rw [support_eq_union_of_stalkIdeal_eq_mul h𝔟, support_eq_of_stalkIdeal_eq_pow hs hQ,
       Set.union_eq_left.2 hJ]
-  refine ⟨𝔞, ?_, hbl g (hg.of_mul (isInvertibleInverseImage_of_pow g hQ hgπ) h𝔟), ?_⟩
-  · rw [h𝔞, hsupp, hπ, Set.image_preimage_eq _ hν]
+  refine ⟨𝔟.map ν, ?_, hdesc 𝔟 h𝔟Q g (hg.of_mul (isInvertibleInverseImage_of_pow g hQ hgπ) h𝔟), ?_⟩
+  · rw [support_map_of_isProper, hsupp, hπ, Set.image_preimage_eq _ hν]
   · rw [hπ]
     rfl
 
