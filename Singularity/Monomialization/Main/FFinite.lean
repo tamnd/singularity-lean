@@ -1,0 +1,169 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Monomialization.Main.Monomialization
+
+/-!
+# Statement M over a field finitely generated over a perfect field
+
+Section 17.6 of Volume 10 of the handbook: Theorem 17.6.3, the shift for Statement M, and Corollary 17.6.4.
+
+Let `F` be a field and `k ⊇ F` a field finitely generated over `F` with `trdeg_F k = e`. Theorem 17.6.3 says that `M_{n+e}(F)` gives `M_n(k)`. The proof follows Steps 1 to 5 of the book. A function field `K` over `k` is a function field over `F`, with `trdeg_F K = trdeg_k K + e`. Let `c` generate `k` over `F` and let `a` generate the affine model `A` over `k`. Then `A₀ = F[c, a]` is an affine model of `K/F` in `V`. Statement `M_{n+e}(F)` gives an affine model `B₀ ⊇ A₀`, and `B = k[B₀]` has the same local ring at the center of `V`. This holds since `k` lies in that local ring: an element of `k` is `f(c) / g(c)` with `g(c)` a nonzero element of `k`, so `g(c)` is a unit of `V`.
+
+Corollary 17.6.4 says that over a field `k` finitely generated over a perfect field `F` of characteristic `p` with `trdeg_F k = r`, Statements O, X and T over `F` give `M_n(k)`. It is Theorem 17.5.1 for `n + r` followed by Theorem 17.6.3.
+
+## Main results
+
+* `monomialization_shift`: Theorem 17.6.3.
+* `monomialization_of_finiteType_over_perfect`: Corollary 17.6.4.
+
+## The choices
+
+The book asks that `F` be perfect. The proof of Theorem 17.6.3 does not use it, so `monomialization_shift` holds for every field `F`. Corollary 17.6.4 keeps the inputs of Theorem 17.5.1 over `F` (`MonomializationInputs`) as a hypothesis.
+-/
+
+universe u
+
+namespace Singularity.Monomialization
+
+/-- Theorem 17.6.3, the shift for Statement M. Let `F` be a field, `k ⊇ F` a field finitely generated over `F` with `trdeg_F k = e`, and `n ≥ 0`. If `M_{n+e}(F)` holds, then `M_n(k)` holds. The book asks that `F` be perfect; the proof does not use it. -/
+theorem monomialization_shift (F k : Type u) [Field F] [Field k] [Algebra F k] {e n : ℕ}
+    (hk : IsFunctionField F k) (he : Algebra.trdeg F k = e)
+    (hM : RankOneMonomializationOver F (n + e)) : RankOneMonomializationOver k n := by
+  classical
+  intro K _ _ hK hn V hV hkV A hA hAV Ψ hΨ
+  let : Algebra F K := ((algebraMap k K).comp (algebraMap F k)).toAlgebra
+  have : IsScalarTower F k K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  obtain ⟨tc, htc⟩ := hk
+  obtain ⟨ta, hta⟩ := hA.1
+  let f : k →ₐ[F] K := IsScalarTower.toAlgHom F k K
+  let St : Finset K := tc.image f ∪ ta
+  let A₀ : Subalgebra F K := Algebra.adjoin F (St : Set K)
+  have hta₀ : ∀ x ∈ ta, x ∈ A₀ := fun x hx =>
+    Algebra.subset_adjoin (Finset.mem_coe.2 (Finset.mem_union_right _ hx))
+  -- Step 4: an element of `k` is a fraction of `A₀` whose denominator is a unit of `V`.
+  have hkA₀ : ∀ c : k, c ≠ 0 →
+      ∃ a ∈ A₀, ∃ s ∈ A₀, s ≠ 0 ∧ s⁻¹ ∈ V ∧ algebraMap k K c = a / s := by
+    intro c hc
+    have hc' : c ∈ IntermediateField.adjoin F (tc : Set k) := htc ▸ IntermediateField.mem_top
+    obtain ⟨a, ha, s, hs, rfl⟩ := IntermediateField.mem_adjoin_iff_div.1 hc'
+    have hs0 : s ≠ 0 := by rintro rfl; simp at hc
+    have hle : ∀ x ∈ Algebra.adjoin F (tc : Set k), f x ∈ A₀ := fun x hx => by
+      refine Algebra.adjoin_mono (s := f '' (tc : Set k)) ?_ ?_
+      · rintro _ ⟨y, hy, rfl⟩
+        exact Finset.mem_coe.2 (Finset.mem_union_left _ (Finset.mem_image_of_mem f hy))
+      · rw [Algebra.adjoin_image]
+        exact Subalgebra.mem_map.2 ⟨x, hx, rfl⟩
+    refine ⟨f a, hle a ha, f s, hle s hs, (map_ne_zero f).2 hs0, ?_, by simp [f]⟩
+    rw [← map_inv₀]
+    exact hkV _
+  -- Steps 1 and 2: every element of `K` is a fraction of `A₀`.
+  have hfrac : ∀ x : K, ∃ a ∈ A₀, ∃ s ∈ A₀, x = a / s := by
+    let L₀ : IntermediateField F K := IntermediateField.adjoin F (St : Set K)
+    have hA₀L : ∀ x ∈ A₀, x ∈ L₀ := fun x hx =>
+      IntermediateField.algebra_adjoin_le_adjoin F _ hx
+    have hkL : ∀ c : k, algebraMap k K c ∈ L₀ := fun c => by
+      rcases eq_or_ne c 0 with rfl | hc
+      · simp
+      obtain ⟨a, ha, s, hs, -, -, h⟩ := hkA₀ c hc
+      rw [h]
+      exact div_mem (hA₀L a ha) (hA₀L s hs)
+    let Lk : Subalgebra k K := { L₀.toSubalgebra.toSubsemiring with algebraMap_mem' := hkL }
+    have hALk : A ≤ Lk := by
+      rw [← hta, Algebra.adjoin_le_iff]
+      intro x hx
+      exact hA₀L x (hta₀ x hx)
+    intro x
+    have := hA.2
+    obtain ⟨y, z, -, rfl⟩ := IsFractionRing.div_surjective (A := A) x
+    have hy : (y : K) ∈ L₀ := hALk y.2
+    have hz : (z : K) ∈ L₀ := hALk z.2
+    exact IntermediateField.mem_adjoin_iff_div.1 (div_mem hy hz)
+  have hFK : IsFunctionField F K := ⟨St, eq_top_iff.2 fun x _ => by
+    obtain ⟨a, ha, s, hs, rfl⟩ := hfrac x
+    exact div_mem (IntermediateField.algebra_adjoin_le_adjoin F _ ha)
+      (IntermediateField.algebra_adjoin_le_adjoin F _ hs)⟩
+  have htr : Algebra.trdeg F K ≤ ((n + e : ℕ) : Cardinal) := by
+    rw [← trdeg_add_eq (R := F) (S := k) (A := K), he, Nat.cast_add,
+      add_comm (n : Cardinal)]
+    exact add_le_add_right hn _
+  have hFV : ∀ c : F, algebraMap F K c ∈ V := fun c => hkV (algebraMap F k c)
+  have hA₀ : IsAffineModel A₀ := by
+    refine ⟨⟨St, rfl⟩, ?_⟩
+    have : FaithfulSMul A₀ K :=
+      (faithfulSMul_iff_algebraMap_injective A₀ K).2 Subtype.val_injective
+    refine IsFractionRing.of_field A₀ K fun z => ?_
+    obtain ⟨a, ha, s, hs, rfl⟩ := hfrac z
+    exact ⟨⟨a, ha⟩, ⟨s, hs⟩, rfl⟩
+  have hA₀V : ∀ a ∈ A₀, a ∈ V := by
+    let W : Subalgebra F K := { V.toSubring with algebraMap_mem' := hFV }
+    have hle : A₀ ≤ W := by
+      refine Algebra.adjoin_le fun x hx => ?_
+      rcases Finset.mem_union.1 (Finset.mem_coe.1 hx) with hx | hx
+      · obtain ⟨c, -, rfl⟩ := Finset.mem_image.1 hx
+        exact hkV c
+      · exact hAV x (hta ▸ Algebra.subset_adjoin hx)
+    exact fun a ha => hle ha
+  -- Step 3: Statement `M_{n+e}(F)`.
+  obtain ⟨B₀, R, hAB₀, hB₀, hB₀V, hR, hreg⟩ := hM K hFK htr V hV hFV A₀ hA₀ hA₀V Ψ hΨ
+  -- Steps 4 and 5: the affine model `B = k[B₀]` has the same local ring at the center of `V`.
+  let B : Subalgebra k K := Algebra.adjoin k (B₀ : Set K)
+  have hB₀B : ∀ x ∈ B₀, x ∈ B := fun x hx => Algebra.subset_adjoin hx
+  have hmemR : ∀ x, x ∈ centerLocalRing V B₀ → x ∈ R := fun x hx => by
+    rw [← SetLike.mem_coe, hR]
+    exact hx
+  have hkR : ∀ c : k, algebraMap k K c ∈ R := fun c => by
+    rcases eq_or_ne c 0 with rfl | hc
+    · simp
+    obtain ⟨a, ha, s, hs, hs0, hsV, h⟩ := hkA₀ c hc
+    exact hmemR _ ⟨a, hAB₀ ha, s, hAB₀ hs, hs0, hsV, h⟩
+  let Rk : Subalgebra k K := { R with algebraMap_mem' := hkR }
+  have hBR : B ≤ Rk := Algebra.adjoin_le fun x hx =>
+    hmemR x ⟨x, hx, 1, B₀.one_mem, one_ne_zero, by simp, (div_one x).symm⟩
+  have hcenter : centerLocalRing V B = centerLocalRing V B₀ := by
+    refine Set.Subset.antisymm ?_ fun z ⟨a, ha, s, hs, hs0, hsV, h⟩ =>
+      ⟨a, hB₀B a ha, s, hB₀B s hs, hs0, hsV, h⟩
+    rintro z ⟨a, ha, s, hs, hs0, hsV, rfl⟩
+    have hsR : s ∈ centerLocalRing V B₀ := by
+      rw [← hR]
+      exact hBR hs
+    have hsR' : s⁻¹ ∈ R := by
+      obtain ⟨b, hb, t, ht, ht0, htV, rfl⟩ := hsR
+      have hb0 : b ≠ 0 := by rintro rfl; simp at hs0
+      refine hmemR _ ⟨t, ht, b, hb, hb0, ?_, by rw [inv_div]⟩
+      have hb : b⁻¹ = (b / t)⁻¹ * t⁻¹ := by field_simp
+      rw [hb]
+      exact mul_mem hsV htV
+    rw [← hR, SetLike.mem_coe, div_eq_mul_inv]
+    exact R.mul_mem (hBR ha) hsR'
+  have hAB : A ≤ B := by
+    rw [← hta, Algebra.adjoin_le_iff]
+    exact fun x hx => hB₀B x (hAB₀ (hta₀ x hx))
+  have hB : IsAffineModel B := by
+    obtain ⟨tB, htB⟩ := hB₀.1
+    refine ⟨⟨tB, ?_⟩, ?_⟩
+    · show Algebra.adjoin k (tB : Set K) = Algebra.adjoin k (B₀ : Set K)
+      rw [← htB, Algebra.adjoin_adjoin_of_tower]
+    have := hB₀.2
+    have : FaithfulSMul B K :=
+      (faithfulSMul_iff_algebraMap_injective B K).2 Subtype.val_injective
+    refine IsFractionRing.of_field B K fun z => ?_
+    obtain ⟨x, y, -, h⟩ := IsFractionRing.div_surjective (A := B₀) z
+    exact ⟨⟨x, hB₀B _ x.2⟩, ⟨y, hB₀B _ y.2⟩, h.symm⟩
+  have hBV : ∀ b ∈ B, b ∈ V := by
+    let W : Subalgebra k K := { V.toSubring with algebraMap_mem' := hkV }
+    have hle : B ≤ W := Algebra.adjoin_le fun x hx => hB₀V x hx
+    exact fun b hb => hle hb
+  exact ⟨B, R, hAB, hB, hBV, hR.trans hcenter.symm, hreg⟩
+
+/-- Corollary 17.6.4, Statement M over a field finitely generated over a perfect field. Let `F` be a perfect field of characteristic `p`, let `k ⊇ F` be a field finitely generated over `F` with `trdeg_F k = r`, and let `n ≥ 0`. If Statements O and X hold over `F` in transcendence degree `d` for `1 ≤ d ≤ n + r - 1` and Statement `T_{n+r}` holds over `F`, then `M_n(k)` holds. The inputs of Theorem 17.5.1 over `F` (`h`) are a hypothesis. -/
+theorem monomialization_of_finiteType_over_perfect {p n r : ℕ} (F k : Type u) [Field F]
+    [PerfectField F] [CharP F p] [Field k] [Algebra F k] (hk : IsFunctionField F k)
+    (hr : Algebra.trdeg F k = r)
+    (hOX : ∀ d, 1 ≤ d → d ≤ n + r - 1 → StatementO F p d ∧ StatementX F p d)
+    (hT : StatementT F (n + r)) (h : MonomializationInputs p (n + r) F) :
+    RankOneMonomializationOver k n :=
+  monomialization_shift F k hk hr (monomialization_of_perfect F hOX hT h)
+
+end Singularity.Monomialization
