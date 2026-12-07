@@ -153,7 +153,7 @@ theorem strongResolution_of_hasGlobalR {X X' W : Scheme.{u}} {ν : X' ⟶ X} {g 
     (hπ : (π.support : Set X') = ν.base ⁻¹' B.support) {s : ℕ} (hs : 1 ≤ s)
     (hQ : ∀ x, stalkIdeal Q x = stalkIdeal π x ^ s)
     (h𝔟 : ∀ x, stalkIdeal 𝔟 x = stalkIdeal Q x * stalkIdeal J x)
-    (hdesc : BlowupsDescend ν Q)
+    (hdesc : ConductorLifts ν Q)
     (hJ : (J.support : Set X') ⊆ π.support) (hg : IsBlowup g J)
     (hgπ : IsInvertibleInverseImage g π) (hW : IsRegularScheme W) {E : W.IdealSheafData}
     (hE : (E.support : Set W) = g.base ⁻¹' π.support) (hsnc : IsSncDivisor E)
@@ -176,7 +176,7 @@ theorem strongResolution_of_hasGlobalR {X X' W : Scheme.{u}} {ν : X' ⟶ X} {g 
 * `g` is the blowup along an ideal `J` whose support lies in the support of `π` (Proposition 12.1.4 and Lemma 12.2.2);
 * the inverse images of `π` and `𝒥` on `W` are invertible (Steps 3 and 4);
 * the preimage of the support of `π` is the support of an snc divisor `E` that lies in the radical of `B 𝒪_W` (Step 4);
-* for `Q = π ^ s` with `s ≥ 1` and `𝔟 = Q J`, blowups along ideal sheaves inside `Q` descend to `X` as in Lemma 12.2.4 (`BlowupsDescend ν Q`). -/
+* for `Q = π ^ s` with `s ≥ 1` and `𝔟 = Q J`, the inputs of Lemma 12.2.4 hold for the ideal sheaves inside `Q` (`ConductorLifts ν Q`). -/
 def OneBlowupInputsOver (p n : ℕ) (k : Type u) [Field k] : Prop :=
   GlobalRTrivialInDim p n k →
     ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f], topologicalKrullDim X ≤ n →
@@ -188,7 +188,7 @@ def OneBlowupInputsOver (p n : ℕ) (k : Type u) [Field k] : Prop :=
             Function.Surjective ν.base ∧ (π.support : Set X') = ν.base ⁻¹' B.support ∧
             1 ≤ s ∧ (∀ x, stalkIdeal Q x = stalkIdeal π x ^ s) ∧
             (∀ x, stalkIdeal 𝔟 x = stalkIdeal Q x * stalkIdeal J x) ∧
-            BlowupsDescend ν Q ∧
+            ConductorLifts ν Q ∧
             (J.support : Set X') ⊆ π.support ∧ IsBlowup g J ∧ IsInvertibleInverseImage g π ∧
             IsRegularScheme W ∧ (E.support : Set W) = g.base ⁻¹' π.support ∧
             IsSncDivisor E ∧ (∀ y, stalkIdeal E y ≤ (pullbackIdealAt (g ≫ ν) B y).radical) ∧
