@@ -4,6 +4,34 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.6 - 2026-12-08
+
+Eleven named inputs are gone: `ConductorLifts`, `MonomializationShift`, `NormalizedBlowupIsoOffSupport`, `LocalMonomializationOfStatements`, `TubesOfClosedPointsOpen`, `OneVariablePropertyOfStatements`, `LMOfOneVariableTerminal`, `NormalizedBlowupUniversal`, `ResolvingChartsOfStatements`, `TerminalPairOfUnbounded` and `OneModelSuffices`. Proposition 6.2.5, the universal property of the normalized blowup, is proved in full. Theorems 17.4.1, 17.3.2 and 17.2.3 and Corollary 17.4.2 are proved from narrower inputs, and Corollary 22.2.5 gives local uniformization for valuations of any rank. Section 20.3 on stability is complete.
+
+### Added
+
+- Chapter 4: the fundamental inequality, Theorem 4.4.3 (#1619), Step 1 of Ostrowski's lemma, Theorem 4.4.4 (#1629), and the existence of a maximal immediate extension, Corollary 4.6.5(c), from the cited Krull bound A.4.14 (#1662). Definition 5.2.1 and Kaplansky's uniqueness theorem as the cited input `KaplanskyUniqueness` (A.4.15) (#1640).
+- Chapter 6: Proposition 6.2.5(1) and (2) (#1633, #1637, #1639, #1648, #1656), and Theorem 6.2.4 for integral schemes of finite type over a field (#1654).
+- Chapter 7: normalized blowups of normal schemes are isomorphisms off the centre (#1620), and Proposition 7.3.8(1) for normalized blowups (#1627).
+- Lemma 8.2.4(3) from the cited result A.1.16 on dominating discrete valuation rings (#1643).
+- Chapter 9: Step 3 of Theorem 9.1.4, from a log p-basis (#1647).
+- Chapters 11 and 12: the cube frame, with the weights of the torus, the graded sections and the flows and translations (#1617, #1638, #1653, #1667); the trivial frames, Definition 12.1.1 (#1632), the log regular model, Proposition 12.1.2 (#1651), and the existence of lifts in Lemma 12.2.4 (#1618).
+- Chapter 13: toric refinement, Proposition 13.2.2(b) (#1614), Proposition 13.1.9 (#1660), Lemma 13.1.8(a) (#1664) and Lemma 13.2.5 (#1666).
+- Chapters 14 and 15: Theorem 14.4.1, Corollary 14.4.2 and Lemma 14.1.2 (#1642), Proposition 15.1.5(a) to (c) (#1623), Lemma 15.2.4 (#1631), and (H1) for a separably closed Ω (#1628).
+- Chapter 17: Theorem 17.6.3 and Corollary 17.6.4 (#1616), Corollary 17.4.2 (#1626), Theorem 17.4.1 (#1634), Lemma 17.3.1(a), (b) (#1646), Theorem 17.3.2 from the Chapter 15 inputs in `MeasureInductionInputs` (#1652), and Theorem 17.2.3 (#1658).
+- Lemma 18.3.3, the radius of a Hasse-Schmidt map (#1621).
+- Chapter 20: Lemma 20.3.3 in full (#1613, #1624, #1635, #1641), and Propositions 20.4.2 and 20.4.3 (#1644, #1663).
+- Chapter 22: Corollary 22.2.5 (#1622, #1636, #1649), with Statement M from a regular model shared with Proposition 22.3.2 (#1657).
+- Chapter 23: Propositions 23.2.9 and 23.2.10 and Example 23.2.8(i) with N = 0 (#1630, #1645, #1665).
+
+### Changed
+
+- The ring of an affine model is a k-subalgebra of Ω (#1650). `HenselizationInClosure` assumes Ω separably closed, as the book does (#1628).
+
+### Removed
+
+- The named inputs listed above (#1616, #1618, #1625, #1626, #1627, #1634, #1642, #1652, #1658, #1659, #1666).
+
 ## 0.11.5 - 2026-12-08
 
 Theorem 17.5.1 is proved for each n from three narrower named inputs, and the hypothesis `MonomializationOfStatementsOXT` is gone. The Hahn field is maximally complete, so Theorem 5.1.5(a) holds in full. Star subdivisions of any projective fan are projective fans. Theorems 22.1.3 and 22.1.4 give resolution over perfect fields and over fields finitely generated over them, from Statements O, X and T. `PolyhedralSupportingFace` is proved, `TaylorIdealSheaf` follows from Proposition 9.3.5(1), and `ModelLogLifting` follows from `LogLifting`.
