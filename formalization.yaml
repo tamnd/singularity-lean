@@ -1821,8 +1821,8 @@ status:
       note: 'Milestone M2, issue #1432. A sequence of star subdivisions at primitive vectors in the relative interiors of cones that are not regular, as in Theorem 6.5.3(3).'
     - name: Singularity.StarSubdivisionIsFan
       kind: statement
-      status: open
-      note: 'Milestone M2, issue #1432. Theorem 6.4.5(1), combinatorial part: the star subdivision at a primitive vector of the support is a fan that subdivides the fan. Not yet proved here. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.4.5(1), combinatorial part: the star subdivision at a primitive vector of the support is a fan that subdivides the fan. Proved as Singularity.starSubdivisionIsFan. This is a definition of a proposition.'
     - name: Singularity.StarSubdivisionProjective
       kind: statement
       status: open
@@ -2051,6 +2051,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. A cone spanned by finitely many integer vectors has a rational supporting face through each boundary point x that misses v whenever x - eps v leaves the cone for all eps > 0.'
+    - name: Singularity.Toric.exists_linearIndepOn_mem_cone
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. Caratheodory theorem for cones: a point of the cone spanned by finitely many integer vectors lies in the cone spanned by a linearly independent subset.'
+    - name: Singularity.Toric.isClosed_cone_of_linearIndepOn
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. The cone spanned by linearly independent integer vectors is closed, as the image of the closed orthant under an injective linear map.'
+    - name: Singularity.Toric.isClosed_cone
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. The cone spanned by finitely many integer vectors is closed.'
+    - name: Singularity.Toric.exists_greatest_of_pointed
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. In a cone with no line that contains v and u there is a largest b at least 0 with u - b v in the cone.'
+    - name: Singularity.Toric.faceOf
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The face of a cone cut out by a linear form.'
+    - name: Singularity.Toric.mem_faceOf
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. The points of the face of a cone cut out by a linear form.'
+    - name: Singularity.Toric.isFace_faceOf
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. A form in the dual cone cuts out a face.'
+    - name: Singularity.Toric.exists_mem_starSubdivision_of_isFan
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. In a fan, every point of a cone that contains v lies in a new cone of the star subdivision at v.'
+    - name: Singularity.starSubdivisionIsFan
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.4.5(1): for a fan and a primitive vector v in its support, the star subdivision at v is a fan that subdivides the fan.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
