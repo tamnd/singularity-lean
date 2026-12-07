@@ -104,7 +104,8 @@ theorem chartsOverBoxesAtDepth_zero (w : A.Link) : A.ChartsOverBoxesAtDepth p w 
       exact (interior_subset (hΞ z hzL hz (Subsingleton.elim r (C.cubeCoords 0 z) ▸ hr))).2
   refine ⟨∅, fun _ => 0, ?_⟩
   rw [Finset.union_empty]
-  refine ⟨C, 𝟙 _, by simp, by simp, ⟨subset_rfl, Category.id_comp _, fun v => by simp⟩, Ξ, J₀, Ξ,
+  refine ⟨C, 𝟙 _, by simp, by simp, ⟨subset_rfl, Category.id_comp _, fun v => by simp, RingHom.id _,
+    fun z => by ext; simp; rfl⟩, Ξ, J₀, Ξ,
     hΞst, fun z => ?_, hJ₀, fun z hzL hz _ _ => ⟨hctrl z hzL hz, fun _ =>
       C.stableChartRel_self (isGoodAt_of_controlsAt (hctrl z hzL hz))⟩⟩
   simp only [pullbackIdealAt]

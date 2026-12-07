@@ -747,6 +747,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: p_ST maps the cube L_T into the cube L_S.'
+    - name: Singularity.BethPoint.NormLE.comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(2): a bound |y| <= c at the restriction of w along f gives |kappa y|_w <= c, for a map kappa of function fields that extends the map of local rings at the centre of w.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.comp_ι
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the map K_S -> K_T induced by q extends the map K -> K_S to the map K -> K_T.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.map_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the map K_S -> K_T induced by q sends t_v to t_v.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.flow_cases
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(2), step 3 of the proof: on K_S each flow of A_T is a flow of A_S with the same radius, or the identity.'
+    - name: Singularity.LinkFrame.CubeFrame.PullbackIsInvariant
+      kind: statement
+      status: known
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.3.2(2) of the handbook, the invariance part: J O_{X_T} is torus invariant on A_T if J is torus invariant on A_S. The book argues that pullbacks of homogeneous generators are homogeneous. Lean has no torus actions on schemes and no quasi-coherent pullback on affine open sets, and the cube frame structure does not relate the torus stable open sets of A_S and A_T, so the main line takes it as a named hypothesis. This is a definition of a proposition.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.isStable
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(2): if J is stable on A_S, then J O_{X_T} is stable on A_T, given the invariance part PullbackIsInvariant as a hypothesis.'
     - name: Singularity.lex_induction
       kind: theorem
       status: proved
