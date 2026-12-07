@@ -41,6 +41,14 @@ theorem iSupIndep.eq_zero_of_sum_eq_zero {ι κ G : Type*} [AddCommGroup G]
       (fun e => Finset.ne_of_mem_erase hj (hf hjs hi e)) (hv j hjs))
   exact (AddSubgroup.mem_bot).1 ((h (f i)).le_bot (AddSubgroup.mem_inf.2 ⟨hv i hi, hmem⟩))
 
+/-- The map from the sections on `U` to the function field through the stalk at `x ∈ U` is the germ at the generic point. -/
+theorem sectionsToFunctionField_apply {X : Scheme.{u}} [IsIntegral X] (U : X.Opens) [Nonempty U]
+    (x : X) (hx : x ∈ U) (r : Γ(X, U)) :
+    sectionsToFunctionField U x hx r = algebraMap Γ(X, U) X.functionField r := by
+  show (X.presheaf.stalkSpecializes _).hom ((X.presheaf.germ U x hx).hom r) =
+    (X.presheaf.germ U (genericPoint X) _).hom r
+  rw [← CommRingCat.comp_apply, TopCat.Presheaf.germ_stalkSpecializes]
+
 namespace LinkFrame
 
 variable {k : Type u} [Field k] (A : LinkFrame.{u} k)
@@ -120,13 +128,6 @@ theorem algebraicIndependent_of_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank
     · exact absurd h (Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (ht0 i))
   · simpa [MvPolynomial.notMem_support_iff] using he
 
-/-- The map from the sections on `U` to the function field through the stalk at `x ∈ U` is the germ at the generic point. -/
-theorem sectionsToFunctionField_apply (U : A.X.Opens) [Nonempty U] (x : A.X) (hx : x ∈ U)
-    (r : Γ(A.X, U)) : sectionsToFunctionField U x hx r = algebraMap Γ(A.X, U) A.X.functionField r := by
-  show (A.X.presheaf.stalkSpecializes _).hom ((A.X.presheaf.germ U x hx).hom r) =
-    (A.X.presheaf.germ U (genericPoint A.X) _).hom r
-  rw [← CommRingCat.comp_apply, TopCat.Presheaf.germ_stalkSpecializes]
-
 /-- Lemma 11.1.2(4): nonzero elements `t_i ∈ K_{ℓ_i}`, for a basis `ℓ_1, ..., ℓ_j` of the weight lattice `M_X`, form a transcendence basis of `K` over `K^T`. A nonzero `f ∈ K_ℓ` is `c t^a / t^b` with `c ∈ K^T`; a section of a torus stable affine open set is a sum of such elements; and `K` is the fraction field of this ring of sections. So every element of `K` is a quotient of two elements of `K^T[t]`. -/
 theorem isTranscendenceBasis_of_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ}
     (hℓ : LinearIndependent ℤ ℓ)
@@ -179,7 +180,7 @@ theorem isTranscendenceBasis_of_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank
     intro r
     have hr : sectionsToFunctionField U x (A.mem_stableOpen x) r ∈
         (sectionsToFunctionField U x (A.mem_stableOpen x)).range.toAddSubgroup := ⟨r, rfl⟩
-    rw [A.graded x, A.sectionsToFunctionField_apply] at hr
+    rw [A.graded x, sectionsToFunctionField_apply] at hr
     exact AddSubgroup.iSup_induction (C := fun y => ∃ s ∈ S, s ≠ 0 ∧ y * s ∈ S) _ hr (fun ℓ' f hf => hhom ℓ' f (AddSubgroup.mem_inf.1 hf).2)
       ⟨1, S.one_mem, one_ne_zero, by simp⟩ hadd
   have hfrac : ∀ y : A.X.functionField, ∃ s ∈ S, s ≠ 0 ∧ y * s ∈ S := by

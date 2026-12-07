@@ -1439,6 +1439,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: the subgroups K_ℓ t^a of K_S are independent.'
+    - name: Singularity.sectionsToFunctionField_affineSpaceSections
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: in K_S, the section of X_S over U × 𝔸^S given by P ∈ B[t] is P(t) with the coefficients read in K.'
+    - name: Singularity.LinkFrame.cubeStableOpen
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the torus stable affine open set U_x × 𝔸^S of X_S at a point over x.'
+    - name: Singularity.LinkFrame.mem_cubeStableOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: a point lies in its torus stable affine open set U_x × 𝔸^S.'
+    - name: Singularity.LinkFrame.mul_mem_iSup_cubeWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: ι(y) t^m is a sum of homogeneous elements when y is.'
+    - name: Singularity.LinkFrame.isGradedBy_cubeWeight_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the ring B[t] of sections over U_x × 𝔸^S is graded by the weights K_ℓ t^a.'
+    - name: Singularity.LinkFrame.isGradedBy_cubeWeight_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the ideal π B[t] of the boundary over U_x × 𝔸^S is graded by the weights K_ℓ t^a.'
     - name: Singularity.BethPoint.NormLE.comap
       kind: theorem
       status: proved
@@ -1831,10 +1855,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Lemma 11.1.2(3): nonzero elements t_i of K_{l_i} for linearly independent weights l_i are algebraically independent over K^T.'
-    - name: Singularity.LinkFrame.sectionsToFunctionField_apply
+    - name: Singularity.sectionsToFunctionField_apply
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. The map from the sections on a torus stable open set to the function field is the germ at the generic point.'
+      note: 'Milestone M2, issue #1432. The map from the sections on an open set to the function field through a stalk is the germ at the generic point.'
     - name: Singularity.LinkFrame.isTranscendenceBasis_of_mem_weight
       kind: theorem
       status: proved
