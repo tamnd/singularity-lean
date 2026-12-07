@@ -55630,6 +55630,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.2.3 of the handbook in one big field over a perfect field: a function field in Omega without bounded derivations has a terminal pair, from Theorem 17.1.6 with Lemma 17.1.2 and Proposition 17.2.2. Used by Corollary 17.4.2.'
+    - name: Singularity.Monomialization.transcendental_of_distance_pos
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.1.4 of the handbook: if C is an algebraically closed subfield of Omega and dist(T, C) > 0, then T is transcendental over C.'
+    - name: Singularity.Monomialization.distance_mul_absVal_aeval_derivative_prod_le
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.1.4 of the handbook, the product step: for a product f of linear factors X - c with c in C, dist(T, C) |f prime(T)| <= |f(T)|.'
+    - name: Singularity.Monomialization.distance_mul_absVal_aeval_derivative_le
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.1.4 of the handbook for g = P(T): dist(T, C) |P prime(T)| <= |P(T)| for every polynomial P over an algebraically closed subfield C.'
+    - name: Singularity.Monomialization.distance_mul_absVal_aeval_derivative_le_of_le
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.1.4 of the handbook for g = P(T) with P over a subfield M of C.'
+    - name: Singularity.Monomialization.evalAdjoinOne
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 17.1 of the handbook: evaluation at T of polynomials over M, with values in M(T).'
+    - name: Singularity.Monomialization.coe_evalAdjoinOne
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 17.1 of the handbook: the value of evalAdjoinOne M T P in Omega is P(T).'
+    - name: Singularity.Monomialization.derivation_evalAdjoinOne
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.1.4 of the handbook, the derivation is d/dT on polynomials: a k-derivation of M(T) that vanishes on M and maps T to 1 maps P(T) to P prime(T).'
+    - name: Singularity.Monomialization.distance_mul_absVal_derivation_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.1.4 of the handbook: for C algebraically closed, M a subfield of C and D a k-derivation of M(T) to Omega that vanishes on M and maps T to 1, dist(T, C) |D g| <= |g| for every g in M(T). Used by Theorem 17.1.6.'
     - name: Singularity.Monomialization.LMOfOneVariableTerminal
       kind: statement
       status: known
