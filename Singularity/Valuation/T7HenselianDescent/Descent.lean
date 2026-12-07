@@ -86,7 +86,7 @@ theorem exists_mem_map_eq_span_singleton [IsLocalRing T] {I : Ideal S} {g : T}
       have h3 : g * (1 - z) = 0 := by rw [mul_sub, mul_one, hgz, sub_self]
       exact (hu.mul_left_eq_zero).1 h3
     rw [hg, hg0, map_zero]
-  · push_neg at h
+  · push Not at h
     obtain ⟨a, ha, hnot⟩ := h
     refine ⟨a, ha, ?_⟩
     have hmem : algebraMap S T a ∈ Ideal.span {g} :=
@@ -95,9 +95,10 @@ theorem exists_mem_map_eq_span_singleton [IsLocalRing T] {I : Ideal S} {g : T}
     have hdu : IsUnit d := by
       by_contra hdu
       apply hnot
-      rw [← hd, mul_comm]
-      exact Ideal.mul_mem_mul (Ideal.mem_span_singleton_self g)
+      rw [← hd]
+      have hmul := Ideal.mul_mem_mul (Ideal.mem_span_singleton_self g)
         ((mem_maximalIdeal _).2 (mem_nonunits_iff.2 hdu))
+      rwa [mul_comm g d] at hmul
     rw [hg, ← hd, Ideal.span_singleton_mul_left_unit hdu]
 
 /-- **Theorem 11.59.2, part 2, principal ideals descend** (Volume 9 of the handbook). For a flat local map `S → T` of local rings, if `I T` is principal, then `I` is principal. This is the case of one generator of the claim that `I` and `I T` need the same number of generators. -/
@@ -173,6 +174,7 @@ theorem chart_logVector {A N : Type*} [CommRing A] [AddCommGroup N] [Module A N]
   congr 2
   exact Finset.sum_congr rfl fun i _ => by rw [mul_comm]
 
+omit [Fintype ι] in
 /-- **Lemma 11.59.4, part 3** (Volume 9 of the handbook). Let `A` be a local ring, the ring `R'` of the handbook. The old log vector is `φ_j = φ_(i_0) c_j` for `j` in `ι` and for the index `none` of `t`, with `c_(i_0) = 1`. The new log vector is `φ'_i = φ_i + e_i φ_(m+1)` and `φ'_(m+1) = X φ_(m+1)`, with `e_(i_0) ∈ m_(R')`. Then the components of `φ'` generate `φ_(i_0) R'`. In the handbook `e_i = x_i ∂_(x_i) h + a_i x^a t'`, which lies in `m_(R')` because `h ∈ (x)` and `a ≠ 0`. -/
 theorem chart_span {A : Type*} [CommRing A] [IsLocalRing A] (φ0 X : A) (c : Option ι → A)
     (e : ι → A) {i0 : ι} (hc : c (some i0) = 1) (he : e i0 ∈ maximalIdeal A) :
@@ -221,10 +223,13 @@ theorem derivation_mem_span (δ : Derivation R A A) (x : ι → A) (t' : A)
   induction hy using Submodule.span_induction with
   | mem z hz =>
     rcases hz with rfl | ⟨j, rfl⟩
-    · rw [Derivation.leibniz_pow]
-      refine Submodule.smul_mem _ _ ?_
-      simp only [Nat.add_one_sub_one, pow_one, smul_eq_mul]
-      exact Ideal.mul_mem_left _ _ (Ideal.subset_span (Set.mem_insert _ _))
+    · have e : δ (t' ^ 2) = t' * (2 * δ t') := by
+        rw [Derivation.leibniz_pow, show (2 : ℕ) - 1 = 1 from rfl, pow_one, nsmul_eq_mul,
+          smul_eq_mul]
+        push_cast
+        ring
+      rw [e]
+      exact Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_insert _ _))
     · rw [hx j]
       exact Submodule.zero_mem _
   | zero => simp
@@ -297,26 +302,21 @@ theorem span_insert_eq_maximalIdeal [IsLocalRing A] (x : ι → A) (t' t g : A)
 theorem pow_mul_ne_of_val {K : Type*} [Field K] (v : AddValuation K (WithTop ℤ)) {g q : K}
     (hg : v g = 1) (hq : v q = 0) {n : ℕ} (hn : 2 ≤ n) (z : K) : z ^ n * q ≠ g := by
   intro h
+  by_cases hz0 : z = 0
+  · rw [hz0, zero_pow (by omega), zero_mul] at h
+    rw [← h, AddValuation.map_zero] at hg
+    exact absurd hg (by simp)
   have h1 := congrArg v h
   rw [AddValuation.map_mul, AddValuation.map_pow, hq, hg, add_zero] at h1
-  cases hz : v z with
-  | top =>
-    rw [hz] at h1
-    have h2 : n • (⊤ : WithTop ℤ) = ⊤ := by
-      rw [nsmul_eq_mul]
-      exact WithTop.mul_top (by exact_mod_cast (show n ≠ 0 by omega))
-    rw [h2] at h1
-    exact WithTop.top_ne_coe h1
-  | coe m =>
-    rw [hz] at h1
+  obtain ⟨m, hz⟩ := WithTop.ne_top_iff_exists.1 ((AddValuation.top_iff v).not.2 hz0)
+  · rw [← hz] at h1
     have h2 : ((n : ℤ) * m : ℤ) = 1 := by
       have h3 : n • ((m : ℤ) : WithTop ℤ) = ((n • m : ℤ) : WithTop ℤ) := by
         rw [WithTop.coe_nsmul]
       rw [h3] at h1
       have h4 : (n • m : ℤ) = 1 := by exact_mod_cast h1
       rwa [nsmul_eq_mul] at h4
-    have h5 : IsUnit (n : ℤ) := isUnit_of_mul_eq_one _ _ h2
-    rcases Int.isUnit_iff.1 h5 with h6 | h6 <;> omega
+    rcases Int.eq_one_or_neg_one_of_mul_eq_one h2 with h6 | h6 <;> omega
 
 end LogEtale
 
