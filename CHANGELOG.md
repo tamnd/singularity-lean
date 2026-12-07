@@ -4,6 +4,35 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.4 - 2026-12-08
+
+Theorem 7.3.5 is proved in full and Proposition 7.3.8 holds for models. Statements O, X and T are stated, and Statements M_1 and F_1 are proved over every field with no hypotheses. Every simplicial fan has a projective regular subdivision. The hypotheses `TaylorValueTransfer` and `RegularLocusOpenOverFields` are gone, and `BlowupsDescend` shrinks to the lifting part of Lemma 12.2.4.
+
+### Added
+
+- Theorem 7.3.5, the restriction map of normalized links is a homeomorphism (#1538, #1544, #1553), and Proposition 7.3.8 for models (#1559).
+- The remark after Proposition 9.3.7 from the inputs of Theorem 9.1.4 and the named hypothesis `StepFactorization` (#1539).
+- The absolute Jacobian matrix and the regular half of Theorem 3.3.6 (#1540), Kunz's theorems 3.4.4 and 3.4.5 as cited inputs (#1545), and coefficient fields, Theorem 3.5.3(a) and (b) (#1556).
+- Chapter 4 valuation definitions (#1542), Statement T and the setting of Part IV (#1549), Statements O and X with the one variable definitions (#1562), thick valuations and the p-th power criterion (#1566), Artin-Schreier defect and the q-adic expansion (#1573).
+- Lemma 12.2.4: the explicit descended ideal and its support (#1543), the blowup part (#1548), and the conductor ideal sheaf with Step 1 (#1557).
+- Toric: star subdivisions of a simplicial fan end in a regular fan (#1551), Theorem 6.5.3(2) for all fans (#1561) and Theorem 6.5.3(3) for simplicial fans (#1563).
+- Cube frames: the maps between cube frames and the D1 part of the patching system (#1555, #1567).
+- Pseudo-Cauchy sequences in the Hahn field have limits, Theorem 5.1.5(a) (#1564), and the open questions on flows (#1570).
+- Definitions 20.2.3(b) and 20.3.2 (#1550), Questions 21.3.1 to 21.3.3 (#1552), Corollary 21.1.5 (#1568) and Question 21.3.1 from Statement C (#1572).
+- Corollary 22.2.3 over perfect fields (#1546) and Proposition 22.3.1, Statements M_1 and F_1 over every field (#1571).
+- Theorem 23.2.2 over fields of class (FU) (#1541), Propositions 23.2.4, 23.2.6 and 23.2.7(1), (2) and Corollary 23.2.5 (#1558, #1565, #1569).
+
+### Changed
+
+- The main theorem files drop the separate properness clause, which `IsBlowup` now carries (#1547).
+
+### Removed
+
+- The hypothesis `TaylorValueTransfer`, now proved (#1539).
+- The hypothesis `RegularLocusOpenOverFields`, now proved on the main line (#1546).
+- The hypothesis `BlowupsDescend`, replaced by the smaller `ConductorLifts` (#1548, #1557).
+- A duplicate file of ideal sheaf pullback lemmas (#1560).
+
 ## 0.11.3 - 2026-12-08
 
 Theorem 22.1.1, the conditional main theorem, is stated and proved over every field from per-field inputs, with Corollaries 22.2.1 and 22.2.2. The p-basis layer of Chapter 3 is in, the named hypotheses `RegularLocalRingsFactorial` and `PullbackIsInvariant` are gone, and the toric resolution of simplicial fans is under way.
