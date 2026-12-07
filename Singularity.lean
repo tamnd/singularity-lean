@@ -359,6 +359,7 @@ import Singularity.Valuation.T7ConstantHeight
 import Singularity.Valuation.T7TranscendentalType
 import Singularity.Valuation.T7KummerChart
 import Singularity.Valuation.T7AbhyankarSubfield
+import Singularity.Valuation.T7HenselianDescent
 import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof
@@ -844,6 +845,9 @@ import Singularity.Valuation.T5SepOpen
 import Singularity.Valuation.ClosurePerturbation
 import Singularity.Valuation.T5ClosureCoordinate
 import Singularity.Valuation.T5CompletionCoordinate
+import Singularity.Valuation.T5PerfectDescent
+import Singularity.Valuation.T5FirstLevelExtension
+import Singularity.Valuation.T5PerfectDensity
 import Singularity.Valuation.BoundedDerivationExtension
 import Singularity.Valuation.T5DensePurelyInseparable
 import Singularity.Valuation.T5FrobeniusLadder
@@ -886,6 +890,7 @@ import Singularity.Valuation.T5QFChartSplit
 import Singularity.Valuation.T5QFLevelState
 import Singularity.Valuation.T5QFTaylorCoeff
 import Singularity.Valuation.T5KrasnerTower
+import Singularity.Valuation.T5RSplit
 import Singularity.Valuation.T5KindOne
 import Singularity.Valuation.T5FullGoodRing
 import Singularity.Valuation.T5KindOneM
@@ -1000,6 +1005,10 @@ import Singularity.Valuation.T8CleanedFaces
 import Singularity.Valuation.T8ItemNineBlowupForm
 import Singularity.Valuation.T8RelativeUniformization
 import Singularity.Valuation.T8ReductionSpine
+import Singularity.Valuation.T8GermsDE
+import Singularity.Valuation.T8CurveInvariant
+import Singularity.Valuation.T8ProductValuations
+import Singularity.Valuation.T8PreparationCusp
 import Singularity.Valuation.T6AbhyankarCell
 import Singularity.Valuation.T6RankReductionSteps
 import Singularity.Valuation.T6RankReduction

@@ -35400,8 +35400,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Proposition 9.48.8, part (b). If h(k(X, s1)) is separable-algebraically maximal and N2 = h(k(X, s1, s)), then s is good over h(k(X, s1)). It rests on Lemma 2.6.11 ([ER2, Lemma 4.6]). This is a named statement, not an axiom.'
     - name: Singularity.T5FarFirstCoordinate.FirstLevelOfFiniteExtension
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Proposition 9.24.26, part 2, at the base N1, relative to Theorem 4.1.2. A finite immediate extension L of N1 is h(k(x, y)) for some y transcendental over K0. This is a named statement, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook, the far first coordinate. Proposition 9.24.26, part 2, at the base N1, relative to Theorem 4.1.2. A finite immediate extension L of N1 is h(k(x, y)) for some y transcendental over K0. This is a named statement, not an axiom. Proved as T5FirstLevelExtension.firstLevelOfFiniteExtension_holds (issue #678).'
     - name: Singularity.T5FarFirstCoordinate.goodPairOfSecondGenerator_of_sep
       kind: theorem
       status: proved
@@ -43051,14 +43051,6 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FarFirstCoordinate.not_isSepAlgMaximal_of_isHenselianPresentation with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5Unconditional.FarFirstCoordinate.not_finAtE_and_centerConditionE
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FarFirstCoordinate.not_finAtE_and_centerConditionE with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5Unconditional.FarFirstCoordinate.end_of_isCenterChain_of_finAtE
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5FarFirstCoordinate.end_of_isCenterChain_of_finAtE with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.FirstCoordinate.dichotomy
       kind: theorem
       status: proved
@@ -43233,8 +43225,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. The statement (SEP-NG) of Definition 9.99.1, part 3: for each NG base, each finite separable immediate extension L of N2 is h(k(x, t1'', t2'')) with t1'', t2'' in L. This is a definition of a proposition, not an axiom. It is open.'
     - name: Singularity.T5SepNG.SeparableNoGoodPairTauOne
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. The statement (SEP-NG) at tau = 1 (Question 9.99.18). The field F_ex is such a base, so the statement is not vacuous. This is a definition of a proposition, not an axiom. It is open in the handbook (research-open).'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. The statement (SEP-NG) at tau = 1 (Question 9.99.18). The field F_ex is such a base, so the statement is not vacuous. Theorem 9.112.9 of the handbook gives it, and in Lean it follows from the smaller named statements T5PerfectDescent.PerfectDensityOfClosure and T5FarFirstCoordinate.FirstLevelOfFiniteExtension (T5PerfectDescent.separableNoGoodPairTauOne_of_perfectDensity). FirstLevelOfFiniteExtension is proved, so PerfectDensityOfClosure alone gives it (T5FirstLevelExtension.separableNoGoodPairTauOne_of_perfectDensityOfClosure). PerfectDensityOfClosure is proved too. This is a definition of a proposition, not an axiom. Proved as T5PerfectDensity.separableNoGoodPairTauOne_holds (issue #678).'
     - name: Singularity.T5SepNG.SeparableNoGoodPairTauTwo
       kind: statement
       status: open
@@ -43479,6 +43471,142 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.99 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), CoordinateStepIn, (SEP), (SEP-NG) at tau = 2 and (SEP-NG) at tau = 1. This is not a proof of Target T5: the hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDescent.frobenius_monic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Fact (Frob): in characteristic p, (beta^d + sum b_i beta^i)^(p^n) = (beta^(p^n))^d + sum b_i^(p^n) (beta^(p^n))^i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDescent.exists_adjoin_eq_of_perfectDensity
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Lemma 9.112.3 (perfect descent) inside Omega: if N is henselian, A <= N is perfectly dense in N and alpha is separable over N, then N(alpha) = N(beta) for some beta integral over A. The proof uses Lemma 3.55.1, the Krasner lemma over N(b_0, ..., b_(d-1)) and the Frobenius map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDescent.exists_eq_sup_adjoin_of_perfectDensity
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Lemma 9.112.3 for a finite separable extension L of N: L = N(beta) for some beta integral over A, with a primitive element. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDescent.isRationalSecondLevel_swap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. If (x, t1, t2) are data of T5-R and the distance of t1 from k(x, t2) is finite, then (x, t2, t1) are data of T5-R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDescent.isRationalSecondLevel_swap_of_isNGBase
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. The swapped data (x, t2, t1) of an NG base are data of T5-R: else (t2, t1) is a good pair that generates F (Lemma 9.99.2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDescent.isNGBase_swap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. The swapped data (x, t2, t1) of an NG base are an NG base. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDescent.PerfectDensityOfClosure
+      kind: statement
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Proposition 9.112.7 after its first sentence, inside Omega: if (x, t1, t2) are data of T5-R and F is in the closure of k(x, t2), then each z in N2 = h(F) is a limit of elements b of Omega with b^(p^e) in N2 and algebraic over k(x, t2). In the handbook this is N2 in P(A-hat). The proof in the handbook uses Lemma 9.102.20 and Theorem 9.103.4 in the completion. This is a definition of a proposition, not an axiom. Proved as T5PerfectDensity.perfectDensityOfClosure_holds (issue #678).'
+    - name: Singularity.T5PerfectDescent.exists_isHenselizationIn_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Theorem 9.112.6 with i = 2, in the form of the proof of Theorem 9.112.9: with Proposition 9.24.26, part 2 (T5FarFirstCoordinate.FirstLevelOfFiniteExtension), if beta is algebraic over k(x, b) and N2(beta) is immediate over N2, then N2(beta) = h(k(x, y, a)) for some y in N2(beta). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDescent.exists_isHenselizationIn_of_isInClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Theorem 9.112.9 for one order: with PerfectDensityOfClosure and FirstLevelOfFiniteExtension, if F is in the closure of k(x, b), then each finite separable immediate extension L of N2 is h(k(x, y, a)) for some y in L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDescent.separableNoGoodPairTauOne_of_perfectDensity
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Theorem 9.112.9: PerfectDensityOfClosure and T5FarFirstCoordinate.FirstLevelOfFiniteExtension give T5SepNG.SeparableNoGoodPairTauOne. Both hypotheses are proved, in T5PerfectDensity and T5FirstLevelExtension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDescent.targetT5HR_of_sep_of_perfectDensity
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Corollary 9.99.15, (b) implies (a), from (SEP), (SEP-NG) at tau = 2, CoordinateStepIn, PerfectDensityOfClosure and FirstLevelOfFiniteExtension. The hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDescent.targetT5_of_sep_of_perfectDensity
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), CoordinateStepIn, (SEP), (SEP-NG) at tau = 2, PerfectDensityOfClosure and FirstLevelOfFiniteExtension. This is not a proof of Target T5: the hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDescent.targetT5HR_of_sep_of_completion_of_perfectDensity
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Corollary 9.99.15, (b) implies (a), from (SEP), (SEP-NG) at tau = 2, CompletionCoordinateIn, PerfectDensityOfClosure and FirstLevelOfFiniteExtension. The hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDescent.targetT5_of_sep_of_completion_of_perfectDensity
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), CompletionCoordinateIn, (SEP), (SEP-NG) at tau = 2, PerfectDensityOfClosure and FirstLevelOfFiniteExtension. This is not a proof of Target T5: the hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.henselianLocalRing_comap_toAlgHom
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9 of the handbook. If S is an intermediate field of Omega over K that contains every element separable over S, and H is an intermediate field over k that is henselian for W, then the field H inside S is henselian for the restriction of W to S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.exists_le_henselization_of_isT1Setting
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 4.1.2 of the handbook (the T1 descent) in a form for Proposition 9.24.26, part 2. In a T1 setting with a value basis x, there is an element s such that s and x are algebraically independent over k and the field is in the henselization of k(s, x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.exists_generator_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Proposition 9.24.26, part 2, of the handbook. A finite immediate extension L of N1 is h(k(x, y)) for some y in L transcendental over K0. The proof applies the T1 descent to the relative algebraic closure in Omega of a function field F1 with L in its henselization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.firstLevelOfFiniteExtension_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Proposition 9.24.26, part 2, of the handbook. The named statement T5FarFirstCoordinate.FirstLevelOfFiniteExtension holds for each p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.separableNoGoodPairTauOne_of_perfectDensityOfClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Theorem 9.112.9: T5PerfectDescent.PerfectDensityOfClosure gives T5SepNG.SeparableNoGoodPairTauOne. T5PerfectDensity.perfectDensityOfClosure_holds proves the hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.targetT5HR_of_sep_of_perfectDensityOfClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Corollary 9.99.15, (b) implies (a), from (SEP), (SEP-NG) at tau = 2, CoordinateStepIn and PerfectDensityOfClosure. The hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.targetT5_of_sep_of_perfectDensityOfClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), CoordinateStepIn, (SEP), (SEP-NG) at tau = 2 and PerfectDensityOfClosure. This is not a proof of Target T5: the hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.targetT5HR_of_sep_of_completion_of_perfectDensityOfClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Corollary 9.99.15, (b) implies (a), from (SEP), (SEP-NG) at tau = 2, CompletionCoordinateIn and PerfectDensityOfClosure. The hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.targetT5_of_sep_of_completion_of_perfectDensityOfClosure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), CompletionCoordinateIn, (SEP), (SEP-NG) at tau = 2 and PerfectDensityOfClosure. This is not a proof of Target T5: the hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.exists_isHenselianGoodPair_of_isCenterChain
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook. Proposition 9.63.6, part 2, the end of the chain: T5FarFirstCoordinate.exists_isHenselianGoodPair_of_isCenterChain without the hypothesis FirstLevelOfFiniteExtension, which is proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.exists_isHenselianGoodPair_of_finAtE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook. Proposition 9.63.6, part 2: with FIN at E and (CN_E), N2 has a henselian good pair. This is T5FarFirstCoordinate.exists_isHenselianGoodPair_of_finAtE without the hypothesis FirstLevelOfFiniteExtension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.not_finAtE_and_centerConditionE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook. Corollary 9.63.7, part 1, on side E: for F in (O2), FIN at E and (CN_E) do not both hold. This is T5FarFirstCoordinate.not_finAtE_and_centerConditionE without the hypotheses TwoAgainstOne and FirstLevelOfFiniteExtension, which are proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5FirstLevelExtension.end_of_isCenterChain_of_finAtE
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.63 of the handbook. Corollary 9.63.7, part 2, on side E. This is T5FarFirstCoordinate.end_of_isCenterChain_of_finAtE without the hypotheses TwoAgainstOne and FirstLevelOfFiniteExtension, which are proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.exists_valuation_sub_le_mul_of_le_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Lemma 9.103.3 of the handbook (the lemma of Ax), in the trace form. Let F be perfect, let alpha be integral over F, let each conjugate beta of alpha over F have v(beta - alpha) at most delta, and let conjugate elements of F(alpha) have the same value. If l is at least 1 and each value is at most a power of l, then some a in F has v(alpha - a) at most l delta. The values are in a linearly ordered commutative group with zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.perfectDensityOfClosure_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Proposition 9.112.7 of the handbook, after its first sentence, with Lemma 9.102.20, Lemma 9.103.3 and Theorem 9.103.4. The named statement T5PerfectDescent.PerfectDensityOfClosure holds for each p. The proof stays inside Omega: an element z of N2 is near some alpha algebraic over k(x, t2), the conjugates of alpha over the perfect closure K of A are conjugates over the henselian field N2, and the lemma of Ax gives an element of K near alpha. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.separableNoGoodPairTauOne_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.112.9 of the handbook. The named statement T5SepNG.SeparableNoGoodPairTauOne, (SEP-NG) at tau = 1, holds for each p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.targetT5HR_of_sep_of_coordinateStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Corollary 9.99.15, (b) implies (a), from (SEP), (SEP-NG) at tau = 2 and CoordinateStepIn. The hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.targetT5_of_sep_of_coordinateStep
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), CoordinateStepIn, (SEP) and (SEP-NG) at tau = 2. This is not a proof of Target T5: the hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.targetT5HR_of_sep_of_completion
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Corollary 9.99.15, (b) implies (a), from (SEP), (SEP-NG) at tau = 2 and CompletionCoordinateIn. The hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.targetT5_of_sep_of_completion
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), CompletionCoordinateIn, (SEP) and (SEP-NG) at tau = 2. This is not a proof of Target T5: the hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.ChartZariskiMain.finite_quotient
       kind: theorem
       status: proved
@@ -44005,6 +44133,216 @@ status:
       target: G5.2
       status: proved
       note: 'Sub-target G5.2 of the general target tree (G5.2-10, issue #1393). The field Y of note 48, Section 3, in the flag parameters u = (x, V, x - w + V, Q), has the components of classB_F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.fieldDerivation
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: the derivation sum_i F_i d_i of k[[z_1, z_2, z_3, z_4]] with D(z_i) = F_i (note 51, Section 3).'
+    - name: Singularity.General.G5DegreeP.fieldDerivation_apply
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). D(g) = sum_i F_i dg/dz_i for the field with components F_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.fieldDerivation_X
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). D(z_i) = F_i for the field with components F_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.linearCoeffMatrix
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: the matrix of the linear coefficients [z_j] z_i of four power series, used to say that z is a regular system of parameters.'
+    - name: Singularity.General.G5DegreeP.IsFlagIn
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: a formal flag of type (4) in the parameters z (note 51, Section 3; note 48, Section 1.3): z(0) = 0, the linear coefficient matrix of z is invertible, D(z_i) = sum over j at least i of a_ij z_j, a_(i,i+1)(0) nonzero and a_ii(0) = 0.'
+    - name: Singularity.General.G5DegreeP.linearCoeffMatrix_X
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). The linear coefficient matrix of the coordinates is the identity. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.isFlagIn_X_iff
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). A formal flag in the coordinates z = X is the same as IsFlagAdapted of TraceLemma.lean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.degTwoObstruction
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: the degree 2 obstruction of phi (note 51, Section 3): ([z_1^2] phi, [z_1 z_3] phi - [z_2^2] phi).'
+    - name: Singularity.General.G5DegreeP.degTwoObstruction_eq_zero_of_invariant
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: if ord phi is at least 2 and a power series y with y(0) = 0 and a nonzero linear part has D(y) = a y for D = z_2 d_1 + z_3 d_2 + z_4 d_3 + phi d_4, then the degree 2 obstruction of phi is 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.degTwoObstruction_eq_zero_of_isFlagIn
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: if D = z_2 d_1 + z_3 d_2 + z_4 d_3 + phi d_4 with ord phi at least 2 has a formal flag, then the degree 2 obstruction of phi is 0 (the last flag parameter defines a smooth invariant hypersurface). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.phiSeven
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: phi_7 = z_1 z_3 + 4 z_2^2 + 2 z_1^3, the last component of the example D_7 of note 51, Section 3.'
+    - name: Singularity.General.G5DegreeP.fieldSeven
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: the components (z_2, z_3, z_4, phi_7) of D_7 (note 51, Section 3).'
+    - name: Singularity.General.G5DegreeP.derivSeven
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: the derivation D_7 = z_2 d_1 + z_3 d_2 + z_4 d_3 + (z_1 z_3 + 4 z_2^2 + 2 z_1^3) d_4 of note 51, Section 3.'
+    - name: Singularity.General.G5DegreeP.two_le_order_phiSeven
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). ord phi_7 is at least 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.degTwoObstruction_phiSeven
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: the degree 2 obstruction of phi_7 is (0, -3). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.not_invariant_fieldSeven
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: if 3 is nonzero in k, then D_7 has no invariant power series y with y(0) = 0 and a nonzero linear part (no smooth invariant formal hypersurface through 0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.not_isFlagIn_fieldSeven
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: if 3 is nonzero in k, then D_7 has no formal flag of type (4) in any parameters. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.not_isFlagAdapted_fieldSeven
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: if 3 is nonzero in k, then D_7 is not flag adapted in the coordinates for any coefficients a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.three_ne_zero_of_charP_seven
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). 3 is nonzero in a field of characteristic 7. The axioms are propext and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.iterate_derivation_mul
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). The Leibniz rule for the n-th iterate of a derivation: D^n(ab) = sum over i + j = n of (n choose i) D^i(a) D^j(b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.iterate_derivation_mul_charP
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). In characteristic p, D^p(ab) = D^p(a) b + a D^p(b) for a derivation D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.iterate_derivSeven_eq_zero
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: in characteristic 7, D_7^7 = 0 on k[[z_1, z_2, z_3, z_4]]. On polynomials by the Leibniz rule in characteristic 7, and on power series by a weighted truncation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.isPClosedDerivation_derivSeven
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Section 3: in characteristic 7, D_7 is 7-closed (D_7^7 = 0 D_7). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.isSemisimple_of_pow_eq_smul
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Lemma 1.1: in characteristic p, an endomorphism L of a vector space with L^p = c L and c nonzero is semisimple (t^p - c t is separable). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.isNilpotent_or_isSemisimple_of_pow_eq_smul
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Lemma 1.1: in characteristic p, an endomorphism L with L^p = c L is nilpotent or semisimple. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.eq_zero_of_jordanChain
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Lemma 1.1: in characteristic p, if L^p = c L and L has a Jordan chain of length r at least 2 for the eigenvalue mu, then c = 0, mu = 0, L^p = 0 and r is at most p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.eq_zero_of_typeThreeOne
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Lemma 1.1, type (3,1): in characteristic p, if L^p = c L, L has a Jordan block of size 3 for mu and an eigenvector for nu, then mu = nu = 0, L^p = 0 and p is at least 3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.linearPart_isNilpotent_or_isSemisimple
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Lemma 1.1: the linear part of a p-closed derivation of k[[x_1, ..., x_n]] on I/mI (on m/m^2 for I = m) is nilpotent or semisimple, in characteristic p. Saturation is not used. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.linearPart_eq_zero_of_jordanChain
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Lemma 1.1: for the linear part L of a p-closed derivation of k[[x_1, ..., x_n]], a Jordan chain of length r at least 2 for mu gives mu = 0, L^p = 0 and r at most p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.linearPart_eq_zero_of_typeThreeOne
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Lemma 1.1, type (3,1): for the linear part L of a p-closed derivation of k[[x_1, ..., x_n]], a Jordan block of size 3 for mu and an eigenvector for nu give mu = nu = 0, L^p = 0 and p at least 3. So type (3,1) means J_3(0) + J_1(0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.IsFlagThreeOne
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: a (3,1) flag in the coordinates (note 51, Definition 1.2): D(z_1) = a_11 z_1 + a_12 z_2 + a_13 z_3, D(z_2) = a_22 z_2 + a_23 z_3, D(z_3) = a_33 z_3, D(w) = b w with a_12(0) = a_23(0) = 1.'
+    - name: Singularity.General.G5DegreeP.coeff_restrictAxis_jacobianTrace_threeOne
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, proof of Corollary 2.6: for a (3,1) flag, the coefficient of x^n in div(D) along the head curve C = V(z_2, z_3, w) is (n+1) [x^n] psi_1 + [x^n] psi_2 + [x^n] psi_3 + [x^n] psi_w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.restrictAxis_threeOne_zero
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6: for a (3,1) flag, D(z_1) restricted to the head curve is x psi_1(x, 0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.restrictAxis_threeOne_eq_zero
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Definition 1.2: for a (3,1) flag, D(z_2), D(z_3) and D(w) vanish on the head curve, so the head curve is invariant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.X_pow_dvd_restrictAxis_threeOne_zero
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6: for a (3,1) flag with psi_1(x, 0) in (x^K), D restricted to the head curve lies in x^(K+1) k[[x]] d_x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.X_pow_dvd_restrictAxis_jacobianTrace_threeOne
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6, lower terms: for a (3,1) flag with all psi_v(x, 0) in (x^K), div(D) along the head curve lies in (x^K). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.coeff_restrictAxis_jacobianTrace_threeOne_flagOrder
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6: for a (3,1) flag with K = min ord psi_v(x, 0) finite, the coefficient of x^K in div(D) along the head curve is (K+1) c_1 + c_2 + c_3 + c_w (traceLeading). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.X_pow_dvd_restrictAxis_jacobianTrace_threeOne_flagOrder
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6, lower terms: for a (3,1) flag with K = min ord psi_v(x, 0) finite, div(D) along the head curve lies in (x^K). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.IsTiePatternThreeOne
+      kind: definition
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Definition: the tie patterns of note 51, Theorem 2.4: c_3 = c_w = 0, c_1 nonzero and either (i) K = -1 and c_2 = 0, or (ii) 2K + 1 = 0 and 2 c_2 + c_1 = 0 in k.'
+    - name: Singularity.General.G5DegreeP.sum_eq_zero_of_isTiePatternThreeOne
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6: in the tie patterns (i) and (ii), (K+1) c_1 + c_2 + c_3 + c_w = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.not_isTiePatternThreeOne_of_coeff_ne_zero
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6: for a (3,1) flag, if the coefficient of x^K in div(D) along the head curve is nonzero, then (K, c) with c_v = [x^K] psi_v(x, 0) is not a tie pattern. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G5DegreeP.not_isTiePatternThreeOne_of_order_eq
+      kind: theorem
+      target: G5.2
+      status: proved
+      note: 'Sub-target G5.2 of the general target tree (G5.2-11, issue #1409). Note 51, Corollary 2.6: for a (3,1) flag, if ord_x div(D) along the head curve is K, then (K, c) with c_v = [x^K] psi_v(x, 0) is not a tie pattern. Theorem 2.4 (the blowups) and Lemma 2.5 (independence of the parameters) are not formalized. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.General.G7GroundField.exists_sub_mem_pow
       kind: theorem
       target: G7.2.1
@@ -47081,6 +47419,78 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5, parts 1 and 2, of the handbook. The level and the state for a valuation ring of dimension 1, with an element of B of value less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.QFSettingH
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.96.1, Construction 9.96.9 and Lemma 9.100.5 of the handbook, leaf R-L9100. The open parts of Setting (H): a Krasner tower of t over B (IsKrasnerTower) and, for each level of IsQFLevel, the chart refinement with QFTaylorChoice and QFCoeffChoice (IsQFChartRefinement). This is a definition of a proposition, not an axiom. It is open in Lean.'
+    - name: Singularity.T5RSplit.qfChartChoices_of_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5 of the handbook. In Setting (H) (t transcendental over B, F = B(t), small elements of B) QFSettingH gives QFChartChoices. This is the Setting (H) form of QFChartChoices, which is false as stated. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.lemmaQFChoices_of_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5 of the handbook. In rank one, with the residue field k, Setting (H) and QFSettingH give LemmaQFChoices. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.not_qfChartChoicesOne_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 of the handbook. If F is algebraic over k, then QFChartChoicesOne is false, because a level needs an element that is transcendental over V. So QFChartChoicesOne is false as stated, and the Setting (H) forms are the forms to use. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.levelPair_facts
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.98.5, part 2, of the handbook, for each m at least 1. For a pair (E_j, t_i) of the data of T5-R: M(E_j), t_i transcendental over E_j, F = E_j(t_i), and small elements of E_j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.hres_of_isRationalSecondLevel
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.1.2, part 2, of the handbook. For the data of T5-R the residue field of F is k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.QFChainSettingH
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5, Construction 9.96.9 and Theorem 9.100.12 of the handbook, leaf R-L9100. For each field of the data of T5-R in krasnerClassGeTwo there is a pair (E_j, t_i) of the data with QFSettingH. This is a definition of a proposition, not an axiom. It is open in Lean.'
+    - name: Singularity.T5RSplit.corollaryInputsQF_of_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Lemma 9.100.5 and Theorem 9.87.5 of the handbook. QFChainSettingH, CompletionNormal and CompletionKrullDim give CorollaryInputsQF. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.corollaryInputs_of_settingH
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.17 of the handbook. QFChainSettingH, CompletionNormal and CompletionKrullDim give CorollaryInputs. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.IsKrasnerInOneOrder
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.69.1 and Corollary 9.107.5 of the handbook. t1 is Krasner approximable over k(x, t2), or t2 over k(x, t1). Its negation is the class NK2.'
+    - name: Singularity.T5RSplit.IsClassRBi
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Definition 9.101.1, part 2, and Corollary 9.105.53, part 3, of the handbook. The class R_bi: the fields of (O1-bi, disc) that are Krasner approximable in neither order.'
+    - name: Singularity.T5RSplit.ClassONTwoDiscKrasner
+      kind: statement
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.17 of the handbook, leaf R-CP2. M on the fields of (O1-bi, disc) that are Krasner approximable in one order. This is a definition of a proposition, not an axiom. classONTwoDiscKrasner_of_corollaryInputs proves it from CorollaryInputs.'
+    - name: Singularity.T5RSplit.ClassORBiM
+      kind: statement
+      status: open
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, part 2, of the handbook, leaf R-CP3. M on R_bi. This is a definition of a proposition, not an axiom. It is open.'
+    - name: Singularity.T5RSplit.classONTwoDisc_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, parts 2 and 3, of the handbook. ClassONTwoDisc holds if and only if ClassONTwoDiscKrasner and ClassORBiM hold. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.classONTwoDiscKrasner_of_corollaryInputs
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.100.17 of the handbook, leaf R-CP2. CorollaryInputs gives M on the Krasner part of (O1-bi, disc), since m is at least 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.classONTwoDisc_of_corollaryInputs
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, part 2, of the handbook. CorollaryInputs and ClassORBiM give ClassONTwoDisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.propertyMSecondLevel_iff_classORBiM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, part 2, of the handbook, with (N1) as a hypothesis. Under CorollaryInputs, PropertyMSecondLevel holds if and only if ClassOTwoEmpty, ClassONOneCl and ClassORBiM hold. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5RSplit.targetT5_of_classORBiM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Corollary 9.105.53, part 2, Corollary 9.100.17, Theorem 9.87.5, Theorem 9.51.2 and Corollary 9.99.15 of the handbook. Target T5 from ClassOTwoEmpty (R-CP1), ClassONOneCl (R-CP3.1), ClassORBiM (R-CP3), QFChainSettingH (R-L9100), CompletionNormal and CompletionKrullDim, CompletionCoordinateIn (T5-HR.2), SeparableCellTwo (HR-SEP2), SeparableNoGoodPairTauTwo (HR-NG2) and SeparableNoGoodPairTauOne (HR-NG1). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5CompletionFlatness.CompletionNormal
       kind: statement
       status: open
@@ -47413,3 +47823,407 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Construction 9.96.9 and Lemma 9.100.5 of the handbook. The same from HasKrasnerApproxKappa, LevelsHavePropertyM, dense values and IsLevelChart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.isUnit_of_val_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Lemma 11.59.1, part 2, the step R'' ⊆ T (Volume 9 of the handbook). Let T be a local ring dominated by a valuation ν: each element of the maximal ideal has a positive value. Then an element of value 0 is a unit of T. In the handbook the element lies in the integral closure of B in F and outside the center of ν, so it lies in 𝒪_ν with value 0. The valuation is a function v here, since only domination is used. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.comap_map_of_flat
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.2, part 2, I T ∩ S = I (Volume 9 of the handbook). A flat local map of local rings is faithfully flat, so the contraction of the extension of an ideal is the ideal. The flatness of S → T is Lemma 11.25.2, part 1, in the handbook, and it is a hypothesis here. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.exists_mem_map_eq_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.2, part 2, a generator from the ideal. Let T be a local ring and let I T = (g) be principal. Then one element a ∈ I already has I T = (a). If each element of I lies in m_T g, then g = g z with z ∈ m_T, so g = 0. Otherwise some a = g d with a unit d. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.isPrincipal_of_map_isPrincipal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.2, part 2, principal ideals descend (Volume 9 of the handbook). For a flat local map S → T of local rings, if I T is principal, then I is principal. This is the case of one generator of the claim that I and I T need the same number of generators. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.isPrincipal_map_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.2, part 2, both directions. For a flat local map of local rings, I is principal if and only if I T is principal. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.logJacobian_descent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.2, part 3 (Volume 9 of the handbook). Let S → T be a flat local map of local rings, and let J_S, J_T be ideals with J_T = J_S T. Then J_T ∩ S = J_S, and J_T is principal if and only if J_S is principal. In the handbook J_S = J_(D_S)(f) and J_T = J_(D_T)(f), and the equality J_T = J_S T is Lemma 11.25.2, part 4, with s_j T = x''_j T. That equality and the flatness are hypotheses here. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.derivation_monomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Lemma 11.59.4, part 2, the monomial. d(x^a) = ∑_i a_i x^a dx_i / x_i for nonzero x_i. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.chart_dt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Lemma 11.59.4, part 2, the form dt (Volume 9 of the handbook). Let t = h + x^a t'', and let D h = ∑_i h_i dx_i / x_i, so that h_i = x_i ∂_(x_i) h for a polynomial h in x. Then dt = ∑_i (h_i + a_i x^a t'') dx_i / x_i + x^a dt''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.chart_logVector
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Lemma 11.59.4, part 2, the chart formula (Volume 9 of the handbook). Let dt = ∑_i c_i u_i + X dt'' in a module, where u_i = dx_i / x_i. Then ∑_i φ_i u_i + φ_(m+1) dt = ∑_i (φ_i + c_i φ_(m+1)) u_i + (X φ_(m+1)) dt''. With c_i = x_i ∂_(x_i) h + a_i x^a t'' and X = x^a from chart_dt, this is the formula of the handbook. That dx_1, …, dx_m, dt'' is a basis of Ω_F, so that these are the components of φ'', is Lemma 11.4.1 and is not used here. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.chart_span
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Lemma 11.59.4, part 3 (Volume 9 of the handbook). Let A be a local ring, the ring R'' of the handbook. The old log vector is φ_j = φ_(i_0) c_j for j in ι and for the index none of t, with c_(i_0) = 1. The new log vector is φ''_i = φ_i + e_i φ_(m+1) and φ''_(m+1) = X φ_(m+1), with e_(i_0) ∈ m_(R''). Then the components of φ'' generate φ_(i_0) R''. In the handbook e_i = x_i ∂_(x_i) h + a_i x^a t'', which lies in m_(R'') because h ∈ (x) and a ≠ 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.IsLogEtaleUnit
+      kind: structure
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Definition 11.59.5, the algebraic part (Volume 9 of the handbook). Let T'' be a ring with elements x''_1, …, x''_m and a derivation ∂ (the derivation ∂_(t'') of the handbook). The family x_1, …, x_m, t of elements of T'' is *log-étale for ∂* if each x_i is a monomial x''^(b_i) times a unit, and ∂ t is a unit. That T'' is a good ring with the parameters (x''; t'') and that ∂ is dual to dx'', dt'' are not part of this structure.'
+    - name: Singularity.T7HenselianDescent.derivation_mem_span
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Proposition 11.59.6, the derivation step. Let δ be a derivation with δ x_j = 0 for each j. Then δ maps the ideal (x, t''^2) into the ideal (x, t''). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.not_mem_span_sq_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Proposition 11.59.6, t ∉ (x'', t''^2) (Volume 9 of the handbook). Let A be a local ring, the ring T'' of the handbook, with x''_j, t'' ∈ m_A, and let δ = ∂_(t'') with δ x''_j = 0. If δ t is a unit, then t ∉ (x'', t''^2). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.span_insert_eq_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Proposition 11.59.6, (x'', g) generates the maximal ideal (Volume 9 of the handbook). Let A be a local ring with m_A = (x'', t''), let t ∈ m_A \ (x'', t''^2), and let g - t ∈ (x''). Then m_A = (x'', g). In the handbook g = x^a u + t, and x^a u ∈ (x'') because each x_i is x''^(b_i) times a unit with b_i ≠ 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.pow_mul_ne_of_val
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Proposition 11.59.6, the last step (Volume 9 of the handbook). Let v be a discrete valuation of a field K with v(g) = 1 and v(q) = 0. Then for n ≥ 2 no z ∈ K has z^n q = g. In the handbook K = L(T''), v = v_q for the prime q = g T''^h, q = x^a u, and z is the root of Z^n = g / (x^a u). That T''^h is regular, that q is a prime of height one, and that v_q(x^a u) = 0 are not proved here: they are the hypotheses on v. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.logForm_sq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Example 11.59.7, part 1, the log vector (Volume 9 of the handbook). If θ^2 = x_1 with θ ≠ 0, then dx_1 / x_1 = 2 dθ / θ. So the component φ_1 of the log vector becomes 2 φ_1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.example_logVector
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Example 11.59.7, part 3, the form dt (Volume 9 of the handbook). In the chart R'' of Lemma 11.59.4 over R'''''' with h = 0 and x^a = θ^2 = x_1, so that t = x_1 t'', we have dt = (2 x_1 t'') dθ / θ + x_1 dt''. So φ_D(t) = (2 x_1 t'', 0, …, 0, x_1) on R''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.example_span
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Example 11.59.7, part 3, the ideal (Volume 9 of the handbook). The components 2 x_1 t'' and x_1 generate the ideal x_1 S: J_(D_S)(t) = x_1 S. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.example_root_sq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Example 11.59.7, the root ρ (Volume 9 of the handbook). If y^2 = x_1 + t and θ^2 = x_1 ≠ 0, then ρ = y / θ has ρ^2 = 1 + t / x_1. So ρ is the root with the residue 1 of Z^2 = (x_1 + t) / x_1, the root z of Proposition 11.59.6 for x^a = θ^2, u = 1, g = x_1 + t and n = 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.algEquiv_apply_eq_of_pow_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.8, part 1, the roots of unity are fixed. If F contains a primitive m-th root of unity, then each automorphism of L over F fixes each m-th root of unity of L. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.kummer_ratio_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.8, part 1, the Kummer ratio. If X_i ^ n_i = s_i ∈ F, then σ(X_i) / X_i is an n_i-th root of unity. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.kummerHom
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.8, part 1, the Kummer map (Volume 9 of the handbook). The homomorphism σ ↦ (σ(X_i) / X_i)_i of Gal(L/F) to ∏_i μ_(n_i)(L). It is a homomorphism because the roots of unity lie in F, so σ fixes them.'
+    - name: Singularity.T7HenselianDescent.kummerHom_injective
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.8, part 1, the Kummer map is injective (Volume 9 of the handbook). If the X_i generate L over F, then an automorphism with σ(X_i) = X_i for each i is the identity. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.card_aut_dvd_prod
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.8, part 1, the order of the group (Volume 9 of the handbook). The order of Gal(L/F) divides n_1 ⋯ n_r. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.isSplittingField_kummer
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.8, part 1, the splitting field (Volume 9 of the handbook). L is the splitting field over F of ∏_i (Y^(n_i) - s_i). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.isSeparable_kummer
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.8, part 1, separability (Volume 9 of the handbook). If p ∤ n_i and s_i ≠ 0, then L/F is separable. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.ne_zero_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.8, part 1, a helper. A radical ξ_i with ξ_i ^ n_i = s_i ≠ 0 is not zero. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.isGalois_kummer
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.8, part 1, the Galois extension. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.finrank_dvd_prod
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.8, part 1, the local degree (Volume 9 of the handbook). Let F contain a primitive n_i-th root of unity for each i, let p ∤ n_i, and let L be generated over F by elements X_i with X_i ^ n_i = s_i ∈ F^×. Then [L : F] divides n_1 ⋯ n_r. In the handbook F = E_1^h, L = E^h, and the radicands s_i lie in E_2 ⊆ E_1^h. The inclusion E_2 ⊆ E_1^h by the lemma of Hensel, the roots of unity in E_1^h and the equality E^h = E_1^h(X_1, …, X_r) are the hypotheses here. This is Kummer theory [Lan02, Chapter VI, Section 8]. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.not_pow_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.8, part 2, f ∉ E^p (Volume 9 of the handbook). Let E/E_1 be separable, and let f ∈ E_1 not be a p-th power in E_1. Then f is not a p-th power in E: an element of E whose p-th power lies in E_1 is separable and purely inseparable over E_1, so it lies in E_1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.zmon_dictionary
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. The dictionary (11.59.1) (Volume 9 of the handbook). If det(u, v) = 1, then n = det(n, v) u + det(u, n) v, so z^n = X^(det(n, v)) y^(det(u, n)) with X = z^u and y = z^v. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.det2_neg_right
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.9, the sign of v. Replacing v by -v replaces each det(s, v) by its negative, so condition (D) still holds. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.exists_det2_eq_one_isCoprime
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.9, part 3, a primitive dominant exponent (Volume 9 of the handbook). If s* is primitive, there is v with det(s*, v) = 1, and v is primitive. So condition (D) holds with d = 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.existsUnique_min_of_independent
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.9, part 3, the unique dominant exponent (Volume 9 of the handbook). If the coefficients lie in k^×, then ν(a_s z^s) = s_1 γ_2 + s_2 γ_3. If γ_2, γ_3 are linearly independent over ℚ, these values are distinct, so the least value is taken at exactly one s*. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.zmon_of_conditionD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.9, the monomials (Volume 9 of the handbook). Under condition (D), det(s, v) = (k_s + 1) d, so z^s = X^((k_s + 1) d) y^(β_s) with β_s = det(u, s). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.pow_d_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.9, (11.59.2) (Volume 9 of the handbook). With η = a_(s*) z^(s*) / Φ and d = det(s*, v), we have X^d = η Φ / (a_(s*) y^(β*)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.eq_zero_of_conditionD_self
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.9, k_(s*) = 0. If d = (k + 1) d and d ≠ 0, then k = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.kappa_mul_eta_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.9, κ_s η^(k_s + 1) = a_s z^s / Φ (Volume 9 of the handbook). Let η = a_(s*) z^(s*) / Φ, d = det(s*, v), det(s, v) = (k_s + 1) d, β_s = det(u, s), β* = β_(s*), and κ_s = (a_s / a_(s*)) (Φ / a_(s*))^(k_s) y^(β_s - (k_s + 1) β*). Then κ_s η^(k_s + 1) = a_s z^s / Φ. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.kappa_self
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.9, κ_(s*) = 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.sum_kappa_mul_eta_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.9, ∑_s κ_s η^(k_s + 1) = 1 (Volume 9 of the handbook). If Φ = ∑_(s ∈ S) a_s z^s and each s ∈ S has det(s, v) = (k_s + 1) d, then the sum of the terms κ_s η^(k_s + 1) is 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.hensel_polynomial_eval
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.9, P(η) = 0 (Volume 9 of the handbook). If η + ∑_(s ≠ s*) κ_s η^(k_s + 1) = 1, then P(η) = η^N (η + ∑_(s ≠ s*) κ_s η^(k_s + 1) - 1) = 0. The first identity is sum_kappa_mul_eta_pow with the term κ_(s*) η = η split off. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.residue_polynomial_simple_root
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Theorem 11.59.9, the residue polynomial (Volume 9 of the handbook). 1 is a simple root of Y^N (Y - 1): it is a root, and the derivative at 1 is 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.phi4_regimes
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Corollary 11.59.10, the three regimes (Volume 9 of the handbook). The values of the terms of Φ_4 are 3 γ_2, 3 γ_3 and γ_2 + γ_3. The value 3 γ_2 is the least if γ_3 > 2 γ_2, 3 γ_3 is the least if γ_2 > 2 γ_3, and γ_2 + γ_3 is the least in the middle regime. The values are positive, as in the handbook. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.phi4_conditionD_part1
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Corollary 11.59.10, part 1, condition (D). For v = (-2, 1): det((3, 0), v) = 3, det((0, 3), v) = 6, det((1, 1), v) = 3. So d = 3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.phi4_conditionD_part2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Corollary 11.59.10, part 2, condition (D). det((1, 1), (0, 1)) = 1, so d = 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.phi4_conditionD_part3
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Corollary 11.59.10, part 3, condition (D). For v = (1, -2): det((0, 3), v) = -3, det((3, 0), v) = -6, det((1, 1), v) = -3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.corollary_part1_eval
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Corollary 11.59.10, part 1, P(η) = 0 (Volume 9 of the handbook). With Φ_4 = x_2^3 + x_3^3 + x_2 x_3, y = x_3 / x_2^2 and η = x_2^3 / Φ_4, we have Φ_4 y^3 η^2 + (1 + y) η - 1 = 0 and x_2^3 = η Φ_4. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.exercise1_root
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Exercise 1, the root (Volume 9 of the handbook). x_2 is a root of y^3 X^6 + (1 + y) X^3 - Φ_4 with y = x_3 / x_2^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.exercise1_discrim
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Exercise 1, the discriminant. The discriminant of P = Φ_4 y^3 Y^2 + (1 + y) Y - 1 is (1 + y)^2 + 4 y^3 Φ_4. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.corollary_part2_eval
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Corollary 11.59.10, part 2, P(η) = 0 (Volume 9 of the handbook). With y = x_3 and η = x_2 x_3 / Φ_4, we have Φ_4^2 y^(-3) η^3 + η + Φ_4^(-1) y^3 - 1 = 0. This is also the first claim of Exercise 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.exercise2_x2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Exercise 2, x_2 = η Φ_4 / y. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.exercise2_root
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Exercise 2, the root. x_2 is a root of X^3 + x_3 X + x_3^3 - Φ_4. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.example_part1_not_conditionD
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Example 11.59.11, part 1 (Volume 9 of the handbook). For s* = (3, 0) and the support {(3, 0), (0, 1), (1, 1)}, if d = det(s*, v) divides det((0, 1), v) and det((1, 1), v), then d = 0. So condition (D) fails for each p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.example_part1_regimes
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Example 11.59.11, part 1, the regimes (Volume 9 of the handbook). The values of the terms of x_2^3 + x_3 + x_2 x_3 are 3 γ_2, γ_3 and γ_2 + γ_3. For γ_2 > 0 the term x_2 x_3 is never dominant. If γ_3 < 3 γ_2, then x_3 is dominant, and if γ_3 > 3 γ_2, then x_2^3 is dominant. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.dvd_det2_of_mem_pZ2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.59. Example 11.59.11, part 2, and the limit of the method (Volume 9 of the handbook). If the dominant exponent lies in p ℤ^2, then p divides det(s*, v) for each v, so condition (D) fails. For s* = (0, p) this is det((0, p), v) = -p v_1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.eq_zero_of_forall_pow_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. If p^k divides n for each k, and 2 ≤ p, then n = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.eq_zero_of_pDivisible
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Theorem 11.60.1, part 1, the final step. Let δ : G → ℚ be additive on a p-divisible group G with 2 ≤ p. Assume that for some e > 0 and some c each value δ (e • g) lies in ℤ c. Then δ = 0. In the handbook G = Γ_E, e = [Γ_E : Γ_L] and c = δ(γ). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.mem_zmultiples_of_closure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Theorem 11.60.1, part 1, the step from the linear factors to K[y]. If δ takes only the values 0 and c on a set S, then it takes values in ℤ c on the subgroup generated by S. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.val_sub_eq_min
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Theorem 11.60.1, part 1. If ν(a₀ - a) ≠ γ = ν(y - a₀), then ν(y - a) = min(γ, ν(a₀ - a)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.not_dvd_card_of_pDivisible
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. A finite p-divisible group has an order prime to p. Multiplication by p is surjective, so it is injective, and the group has no element of order p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.not_dvd_index_of_pDivisible
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Theorem 11.60.1, part 2. A subgroup of finite index of a p-divisible group has an index prime to p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.pDivisible_of_finiteIndex
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Theorem 11.60.1, part 2. A subgroup of finite index of a p-divisible group is p-divisible. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.dvd_iff_of_eq_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Theorem 11.60.1, part 2. If the local degree is n = e p^s with p ∤ e, then p ∣ n if and only if the defect p^s is nontrivial. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.eq_of_eq_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Theorem 11.60.1, part 2. If the local degree e p^s with p ∤ e is a power p^t, then e = 1 and s = t, so the extension is immediate with the defect p^t. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.adjoin_sub_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Corollary 11.60.2, part 1. Translation by a constant keeps the field: K(y - c) = K(y). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.adjoin_inv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Corollary 11.60.2, part 2. Inversion keeps the field: K(y⁻¹) = K(y). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.sub_algebraMap_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Corollary 11.60.2, part 1. If y is transcendental over K, then y - c ≠ 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.mul_zpow_inv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Corollary 11.60.2, part 2. The set y^ℤ K^× does not change when y is replaced by y⁻¹. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.one_lt_val_inv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Corollary 11.60.2, part 2. If ν(y) < 0, then ν(y⁻¹) > 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.mobius_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Corollary 11.60.4. For Φ = (A + B w)/(C + D w), D Φ - B = (A D - B C)/(C + D w). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.mobius_inv
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Corollary 11.60.4. If A D - B C ≠ 0, then w = (A - C Φ)/(D Φ - B). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.adjoin_insert_mobius
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Corollary 11.60.4. If A, B, C, D lie in F(S), then F(S, Φ) = F(S, w). In the handbook F = F''_1, S = {z^{n''}} and w = z^n, so E'' = F''_1(z^n, z^{n''}) = F''_1(Φ, z^{n''}). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.mobius_denom_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Corollary 11.60.4. If w is transcendental over M and (C, D) ≠ (0, 0), then C + D w ≠ 0, so Φ is defined. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.example_x3
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Example 11.60.5. For Φ₁ = x₂³ + x₃ + x₂ x₃, x₃ = (Φ₁ - x₂³)/(1 + x₂). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.not_pow_of_derivation
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. A p-th power has a zero differential in characteristic p. So an element b with D b ≠ 0 is not a p-th power. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.example_b_not_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Example 11.60.5. If D U = 1 and D V = 0, then D (U + Φ^p V) = 1, so U + Φ^p V is not a p-th power. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.curve_w
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.6, part 2. For w = x₃/x₂, w^p + w = (x₃^p + x₂^{p-1} x₃)/x₂^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.curve_x2_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.6, part 2. x₂^p = Φ₂/(w^p + w), so E'' = K₀(w)(x₂) is purely inseparable over K₀(w). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.curve_local_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.6, part 1. On the curve, x₃^p - Φ₂ = -x₂^{p-1} x₃. So the maximal ideal (x₂, x₃^p - Φ₂) of the point with x₂ = 0 is (x₂). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.curve_sub_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.6, part 2. In characteristic p, with c^p = Φ₂, (x₃ - c)^p = -x₂^{p-1} x₃. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.curve_s_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.6, part 2. For s = (x₃ - c)/x₂, s^p = -w. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.curve_x2_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.6, part 2. x₂ (s^p + s) = -c. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.curve_x2_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.6, part 2. x₂ = -c/(s^p + s). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.curve_x3_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.6, part 2. x₃ = c s^{p-1}/(s^{p-1} + 1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.curve_singular
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.6, part 2. Over K₀(c) the curve x₃^p + x₂^{p-1} x₃ - c^p has the point (0, c), where it and both partial derivatives vanish. So it is not smooth. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.one_le_genus
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.6, part 1. The arithmetic genus (p - 1)(p - 2)/2 is at least 1 for p ≥ 3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.derivation_zpow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. The differential of y^j for an integer j: D (y^j) = y^j (j (y⁻¹ D y)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.derivation_eq_zero_of_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. The elements with D x = 0 form a subfield. So if D kills all p-th powers and b, it kills each element of the field E^p(b). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.dvd_of_derivation_mul_zpow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.6, part 3, the step p ∣ j. Let D be a derivation with D g = 0 and D y = 1, for example the derivative in y over K. If D (g y^j) = 0, then p ∣ j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.curve_part3_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.6, part 3, b_R ∉ E''^p and p ∣ j together. If D kills K ∋ U, V, g, D y = 1, and g y^j lies in the field generated by the p-th powers and b_R = U + r^p V, then p ∣ j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.curve_part3_ratio
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.6, part 3, the ratio r^p = β/α. Let D₁, D₂ be derivations with D_i y = 0, D₁ U = 1, D₁ V = 0, D₂ U = 0, D₂ V = 1, and let D_i f₀ = λ D_i b_R with λ ≠ 0 for f₀ = g y^j and b_R = U + r^p V. Then D₁ g ≠ 0 and r^p D₁ g = D₂ g. In the handbook D_i are the coordinates on dU, dV of the basis of Ω_{E''}, so D_i g ∈ K and r^p ∈ K. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.ruling_phi2
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.7, part 1. With x₂ = ξ y and x₃ = y, Φ₂ = x₃ (x₂^{p-1} + x₃^{p-1}) = (1 + ξ^{p-1}) y^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.ruling_b5
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.7, part 1. b₅ = U + Φ₂^p V = U + η₀^p V y^{p²} with η₀ = 1 + ξ^{p-1}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.val_eta0
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.7, part 1. If ν(ξ) > 0, that is v ξ < 1 multiplicatively, then ν(η₀) = 0 for η₀ = 1 + ξ^{p-1} and p ≥ 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.zsmul_mem_iff_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.7, part 2. If d > 0 is least with d • γ ∈ H, then the integers N with N • γ ∈ H are the multiples of d. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.pSq_mem_iff_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.7, part 2. p² γ₃ ∈ Γ_K if and only if d ∣ p². So if d ∤ p², the last coordinates 0 and p² are not congruent modulo d. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.mem_sup_zmultiples_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.7, part 3. x ∈ H + ℤ u if and only if x - j u ∈ H for some j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.ruling_part3
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.7, part 3. If Γ_K = Γ_{F''_1} + ℤ (γ₂ - γ₃), then p² γ₃ ∈ Γ_K if and only if -j γ₂ + (p² + j) γ₃ ∈ Γ_{F''_1} for some j ∈ ℤ. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.ruling_j_unique
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.7, part 3. The vectors (-j, p² + j) and (-j'', p² + j'') are proportional if and only if j = j'', so j is determined by the line ℓ. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.ruling_line
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.7, part 3. On the line ℚ(p - 1, 1) we have j = -p(p - 1), the vector (-j, p² + j) is p (p - 1, 1), and the condition reads p((p - 1) γ₂ + γ₃) ∈ Γ_{F''_1}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7HenselianDescent.card_le_two_of_lastCoord
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.60. Proposition 11.60.7, part 4. If the last coordinates of the elements of T are pairwise distinct and lie in {0, q}, then T has at most two elements. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
