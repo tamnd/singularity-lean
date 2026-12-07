@@ -6,9 +6,10 @@ import Singularity.Monomialization.PBasis.Basic
 import Singularity.Monomialization.PBasis.MacLane
 import Singularity.Monomialization.PBasis.Degree
 import Singularity.Monomialization.PBasis.DegreeCount
+import Singularity.Monomialization.PBasis.Taylor
 
 /-!
 # `p`-bases
 
-Chapter 3 of Volume 10 of the handbook: the Frobenius, absolute `p`-bases, the `p`-degree, absolute derivations, F-finite rings, Mac Lane's separability criterion and the `p`-degree under algebraic extensions and the count of the `p`-degree.
+Chapter 3 of Volume 10 of the handbook: the Frobenius, absolute `p`-bases, the `p`-degree, absolute derivations, F-finite rings, Mac Lane's separability criterion and the `p`-degree under algebraic extensions, the count of the `p`-degree, lifting along thickenings and the absolute Taylor map.
 -/
