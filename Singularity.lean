@@ -59,6 +59,7 @@ import Singularity.Link.Seminorms
 import Singularity.Link.Compact
 import Singularity.Link.Separation
 import Singularity.Link.Tubes
+import Singularity.Link.Restrict
 import Singularity.Link.ValuationRing
 import Singularity.Monomialization.PBasis
 import Singularity.Algebra.Regular
