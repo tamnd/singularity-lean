@@ -1171,6 +1171,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Lemma 11.1.2(4): trdeg_k K = n(X) + j(X), by the tower law for transcendence degrees.'
+    - name: Singularity.exists_hasseSchmidt_of_pBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.11(1): the unique Hasse-Schmidt map with theta(y) = y + eps and theta(b) = b for the other b in a finite p-basis B, from Theorem 3.3.5(c) with one variable.'
+    - name: Singularity.map_algebraMap_eq_C_of_isPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.11(1), last claim: a ring map K -> K[[T]] with constant term the identity that fixes the image of a finite p-basis of a subfield k fixes k. It extends Theorem 3.3.5(d).'
     - name: Singularity.OneBlowup.conductor
       kind: definition
       status: proved
