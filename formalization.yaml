@@ -49965,6 +49965,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.5(b) of the handbook, gluing along a level of a universally seen PL function over a compact set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.isOpen_sliceSet_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.6(a) of the handbook: the points whose slices lie in an open set form an open set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.slice_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.6 of the handbook for one variable, with two models, in the plain and the interior form. It is the slice gluing hypothesis P2 with the slicing function dominated by the log function. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.slice
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.6 of the handbook, slicing along several variables one at a time, in the plain and the interior form. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.slice_interior
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.6(b) of the handbook, the interior form of slicing over a set and a subset. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.SphereFilling
       kind: definition
       status: proved
@@ -49984,7 +50000,7 @@ status:
     - name: Singularity.Patching.HypersurfaceJoinOfSphereFilling
       kind: statement
       status: open
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.2 of the handbook: Sph(i, k + 1) implies Hyp(i, k). This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open). It needs Lemma 10.3.6, the slicing lemma, which is not formalized.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.2 of the handbook: Sph(i, k + 1) implies Hyp(i, k). This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open). Lemma 10.3.6, the slicing lemma, which it needs, is proved as Singularity.Patching.PatchingSystem.slice_one and Singularity.Patching.PatchingSystem.slice.'
     - name: Singularity.Patching.SphereFillingOfPointFilling
       kind: statement
       status: open
@@ -49992,7 +50008,7 @@ status:
     - name: Singularity.Patching.PointFillingHolds
       kind: statement
       status: open
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook: Pt(i, k) holds for i + 1 at most k. This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open). It needs Lemma 10.3.6, the slicing lemma, which is not formalized.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook: Pt(i, k) holds for i + 1 at most k. This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open). Lemma 10.3.6, the slicing lemma, which it needs, is proved as Singularity.Patching.PatchingSystem.slice_one and Singularity.Patching.PatchingSystem.slice.'
     - name: Singularity.Patching.PatchingSystem.sphereFilling_of_le
       kind: theorem
       status: proved
