@@ -78,6 +78,8 @@ import Singularity.General.G11Arcs.PthPower
 import Singularity.Monomialization.PBasis
 import Singularity.Flows.Radius
 import Singularity.Flows.Thick
+import Singularity.Charts.Large
+import Singularity.Charts.Stable
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.FU
@@ -100,6 +102,7 @@ A file of the main line goes in one folder for each part of the book (see `docs/
 * Frames and property (R) on the link (`Singularity/Frames`).
 * The Frobenius, absolute `p`-bases, the `p`-degree, absolute derivations and F-finite rings of Chapter 3 (`Singularity/Monomialization/PBasis`).
 * The reduction to local statements of Chapter 8: strong resolutions of a pair, monomial principalization and boundary pairs (`Singularity/Reduction`).
+* The vocabulary of stable charts of Chapters 20 and 21 beyond Statement C (`Singularity/Charts`).
 * The main theorem of Chapter 22 and the questions of Section 25.2 (`Singularity/MainTheorem`).
 * The arcs of `z ^ p = f` over a perfect field, `arc_lift_iff` (`Singularity/General/G11Arcs/PthPower.lean`). This file imports only Mathlib, and the main line imports it so that the record of each build has this theorem.
 -/
