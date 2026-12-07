@@ -121,6 +121,7 @@ omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem hasseConst_of_lt {f : K[X]} (hf : f.natDegree < q.natDegree) : HasseConst v a f :=
   Kaplansky.hasseConst_of_lt fun g hg => hq.valEventuallyConst_of_lt g (hg.trans hf)
 
+omit [SuccOrder ι] [NoMaxOrder ι] in
 /-- **The minimal polynomial is irreducible.** -/
 theorem irreducible : Irreducible q := by
   rw [hq.monic.irreducible_iff_natDegree]
@@ -169,6 +170,7 @@ omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem mk_rep (hq : IsMinimalPoly v a q) (y : AdjoinRoot q) : AdjoinRoot.mk q (rep hq y) = y :=
   AdjoinRoot.mk_leftInverse hq.monic y
 
+omit [SuccOrder ι] [NoMaxOrder ι] [Nonempty ι] in
 theorem natDegree_rep_lt (hq : IsMinimalPoly v a q) (y : AdjoinRoot q) :
     (rep hq y).natDegree < q.natDegree := by
   obtain ⟨f, rfl⟩ := AdjoinRoot.mk_surjective y

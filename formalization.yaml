@@ -52838,6 +52838,10 @@ status:
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). A pseudo limit x of a sequence a: v(x - a rho) = v(a sigma - a rho) for rho < sigma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.IsPseudoCauchy.isPseudoLimit_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). If v(x - a n) is the gap at n for each n from some index on, then x is a pseudo limit. Used by Milestone M3, issue #1433. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Kaplansky.IsTranscendentalType
       kind: definition
       status: proved
@@ -56026,14 +56030,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.6.5(a) of the handbook, the direction if: a valued field in which every pseudo-Cauchy sequence has a limit is maximal. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Monomialization.KaplanskyLimitExtension
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(c) and (d) of the handbook (Kaplansky, [Kap42, Theorems 2 and 3]), as a named input: a pseudo-Cauchy sequence without a limit in K has a limit in an immediate extension. The book proves (c) and cites (d); neither is proved in Lean. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.isPseudoCauchy_iff_kaplansky
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.6 of the handbook: a pseudo-Cauchy sequence of Definition 4.6.1 is a pseudo Cauchy sequence of Kaplansky in Volume 3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valEventuallyConst_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.6 of the handbook: the value v(f(a rho)) is eventually constant in the sense of Volume 3 if and only if it is constant from some index on. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isTranscendentalType_iff_kaplansky
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.6.2 of the handbook: a sequence of transcendental type is one in the sense of Volume 3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isTranscendentalType_iff_of_isEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.6.2 of the handbook: equivalent valuations have the same sequences of transcendental type. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isPseudoLimit_of_kaplansky
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.6.1 of the handbook: a limit in the sense of Volume 3 is a limit in the sense of the book. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsPseudoLimit.kaplansky
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.6 of the handbook, fact (ii): for a pseudo-Cauchy sequence, a limit x satisfies u(x - a rho) = u(a sigma - a rho) for all rho < sigma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isPseudoLimit_of_extends
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.6.1 of the handbook: a limit for an extension with the same values that lies in K is a limit in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isExtension_valuationSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.4 of the handbook: a valuation of L that extends v with the same values gives an extension of valuation rings. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isImmediate_valuationSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.2 of the handbook: an immediate extension in the sense of Volume 3 is immediate in the sense of the book. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsPseudoCauchy.eventually_eq_or_strictAntiOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(b) of the handbook (Kaplansky, [Kap42, Lemma 8]): along a pseudo-Cauchy sequence, v(q(a rho)) is eventually constant or eventually strictly increasing in additive notation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsPseudoCauchy.isTranscendentalType_iff_not_isAlgebraicType
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(b) of the handbook: a pseudo-Cauchy sequence is of transcendental type if and only if it is not of algebraic type. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsPseudoCauchy.isAlgebraicType_of_not
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(b) of the handbook: a pseudo-Cauchy sequence that is not of transcendental type is of algebraic type. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_ratFunc_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(c) of the handbook (Kaplansky, [Kap42, Theorem 2]): for a sequence of transcendental type, K(T) has a valuation extending v for which the extension is immediate and T is a limit, with w(q) the eventual value of v(q(a rho)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.transcendental_of_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(c) of the handbook: a limit of a sequence of transcendental type in any extension is transcendental over K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_isPseudoLimit_root
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(d) of the handbook (Kaplansky, [Kap42, Theorem 3]): for a sequence of algebraic type without a limit in K, a polynomial q of least degree with v(q(a rho)) eventually strictly increasing is irreducible, and K(a) for a root a of q has a valuation extending v for which the extension is immediate and a is a limit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_isImmediate_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(c) and (d) of the handbook: a pseudo-Cauchy sequence without a limit in K has a limit in an immediate extension. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.isMaximallyComplete_iff
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.6.5(a) of the handbook: given the named input KaplanskyLimitExtension, a valued field is maximal if and only if every pseudo-Cauchy sequence in it has a limit in it. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.6.5(a) of the handbook (Kaplansky, [Kap42, Theorem 4]): a valued field is maximal if and only if every pseudo-Cauchy sequence in it has a limit in it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isAlgebraicallyMaximal_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.6.5(b) of the handbook: a valued field is algebraically maximal if and only if every pseudo-Cauchy sequence of algebraic type in it has a limit in it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.SatisfiesHypothesisA
       kind: definition
       status: proved

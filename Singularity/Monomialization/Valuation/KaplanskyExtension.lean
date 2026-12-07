@@ -246,8 +246,9 @@ theorem isAlgebraicallyMaximal_iff (v : Valuation K Γ₀) :
   · intro hmax ι _ _ _ _ _ a ha hal
     by_contra hno
     push Not at hno
-    obtain ⟨-, -, -, -, L, _, _, w, x, hw, hW, -, -, -, hx⟩ := exists_isPseudoLimit_root ha hal hno
-    obtain ⟨y, rfl⟩ := hmax L (Algebra.IsAlgebraic.of_finite K L) _
+    obtain ⟨-, -, -, -, L, _, _, w, x, hw, hW, hfin, -, -, hx⟩ :=
+      exists_isPseudoLimit_root ha hal hno
+    obtain ⟨y, rfl⟩ := hmax L (@Algebra.IsAlgebraic.of_finite K L _ _ _ _ hfin) _
       (isExtension_valuationSubring hw) hW x
     exact hno y (isPseudoLimit_of_extends hw hx)
   · intro h L _ _ halg W hext hW x
