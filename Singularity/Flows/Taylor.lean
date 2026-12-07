@@ -3,18 +3,19 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.MvPowerSeries.Substitution
+import Singularity.Flows.HasseSchmidt
 import Singularity.Monomialization.PBasis.Taylor
 
 /-!
 # The exact group law of the Taylor map
 
-This file proves Corollary 18.2.6(a) of Volume 10, which is Theorem 3.3.5(b). Let `B` be a finite `p`-basis of a field `K` and `T_B : K → K[[X]]` its Taylor map (`Singularity.IsRingPBasis.taylor`). Applying `T_B` coefficientwise in new variables `Y` to `T_B(g)` gives the same as substituting `X + Y` for `X` in `T_B(g)`:
+This file proves Corollary 18.2.6(a) and (b) of Volume 10 and the equivalent form of Definition 18.2.2. Corollary 18.2.6(a) is Theorem 3.3.5(b). Let `B` be a finite `p`-basis of a field `K` and `T_B : K → K[[X]]` its Taylor map (`Singularity.IsRingPBasis.taylor`). Applying `T_B` coefficientwise in new variables `Y` to `T_B(g)` gives the same as substituting `X + Y` for `X` in `T_B(g)`:
 
   `T_B^{(Y)} ∘ T_B^{(X)} = T_B^{(X + Y)}`.
 
 Both sides are ring maps `K → K[[X, Y]]` with constant term the identity that send `b ∈ B` to `b + X_b + Y_b`, so they agree by the uniqueness in Theorem 3.3.5(c) with `2|B|` variables.
 
-The variables `X, Y` are indexed by `ι ⊕ ι`, with `X_i = X (inl i)` and `Y_i = X (inr i)`. The equivalent identity of Hasse derivatives, `D^{(J)} D^{(I)} = C(I + J, I) D^{(I + J)}`, needs the coefficients of the substitution `X ↦ X + Y` and is not proved here.
+The variables `X, Y` are indexed by `ι ⊕ ι`, with `X_i = X (inl i)` and `Y_i = X (inr i)`. In one variable the coefficient of `s^m t^l` in `f(s + t)` is `C(m + l, l)` times the coefficient of `u^{m + l}` in `f(u)` (`Singularity.coeff_subst_inl_add_inr`). This gives the equivalence of Definition 18.2.2: a Hasse-Schmidt map `θ` satisfies `θ_m θ_l = C(m + l, l) θ_{m + l}` if and only if `θ^{(t)} ∘ θ^{(s)} = θ^{(s + t)}`. Corollary 18.2.6(b) follows by the uniqueness in Theorem 3.3.5(c) with two variables. The identity of Hasse derivatives in several variables, `D^{(J)} D^{(I)} = C(I + J, I) D^{(I + J)}`, is not proved here.
 
 ## Main definitions
 
@@ -24,6 +25,8 @@ The variables `X, Y` are indexed by `ι ⊕ ι`, with `X_i = X (inl i)` and `Y_i
 ## Main results
 
 * `Singularity.IsRingPBasis.taylor_comp`: Corollary 18.2.6(a), the exact group law of the Taylor map.
+* `Singularity.HasseSchmidtMap.isIterative_iff`: the equivalent form of Definition 18.2.2.
+* `Singularity.HasseSchmidtMap.isIterative_of_isRingPBasis`: Corollary 18.2.6(b), a translation along a member of a finite `p`-basis that fixes its step is iterative.
 -/
 
 open MvPowerSeries
@@ -148,6 +151,98 @@ theorem constantCoeff_extendCoeffwise (θ : R →+* MvPowerSeries τ R) (f : MvP
 
 end Flatten
 
+section Subst
+
+variable {σ τ R : Type*} [CommRing R]
+
+/-- A substitution of series without constant terms keeps the constant term. -/
+theorem constantCoeff_subst_of_constantCoeff_zero {a : σ → MvPowerSeries τ R} (ha : HasSubst a)
+    (ha' : ∀ i, constantCoeff (a i) = 0) (f : MvPowerSeries σ R) :
+    constantCoeff (subst a f) = constantCoeff f := by
+  have hf : constantCoeff (f - C (constantCoeff f)) = 0 := by
+    rw [map_sub, constantCoeff_C, sub_self]
+  rw [← add_sub_cancel (C (constantCoeff f)) f, subst_add ha, subst_C, map_add,
+    constantCoeff_subst_eq_zero ha ha' hf, constantCoeff_C, add_zero, add_sub_cancel]
+
+/-- The coefficient of `s^m t^l` in `f(s + t)` is `C(m + l, l)` times the coefficient of `u^{m + l}` in `f(u)`. The variable `s` is `X (inl ())` and `t` is `X (inr ())`. -/
+theorem coeff_subst_inl_add_inr (f : MvPowerSeries Unit R) (m l : ℕ) :
+    coeff ((sumSplit Unit Unit).symm (Finsupp.single () m, Finsupp.single () l))
+        (subst (fun _ => (X (Sum.inl ()) + X (Sum.inr ()) : MvPowerSeries (Unit ⊕ Unit) R)) f) =
+      ((m + l).choose l : R) * coeff (Finsupp.single () (m + l)) f := by
+  classical
+  have ha : HasSubst (fun _ : Unit => (X (Sum.inl ()) + X (Sum.inr ()) :
+      MvPowerSeries (Unit ⊕ Unit) R)) := hasSubst_of_constantCoeff_zero fun _ => by simp
+  have hn : (sumSplit Unit Unit).symm (Finsupp.single () m, Finsupp.single () l) =
+      Finsupp.single (Sum.inl ()) m + Finsupp.single (Sum.inr ()) l := by
+    rw [AddEquiv.symm_apply_eq]
+    ext <;> simp [sumSplit]
+  have key : ∀ a b : ℕ, Finsupp.single (Sum.inl ()) a + Finsupp.single (Sum.inr ()) b =
+      Finsupp.single (Sum.inl ()) m + Finsupp.single (Sum.inr ()) l ↔ a = m ∧ b = l := by
+    refine fun a b => ⟨fun h => ⟨?_, ?_⟩, fun h => by rw [h.1, h.2]⟩
+    · simpa using DFunLike.congr_fun h (Sum.inl ())
+    · simpa using DFunLike.congr_fun h (Sum.inr ())
+  have hpow : ∀ k, coeff (Finsupp.single (Sum.inl ()) m + Finsupp.single (Sum.inr ()) l)
+      ((X (Sum.inl ()) + X (Sum.inr ()) : MvPowerSeries (Unit ⊕ Unit) R) ^ k) =
+      if k = m + l then ((m + l).choose l : R) else 0 := by
+    intro k
+    rw [add_pow, map_sum]
+    simp_rw [X_pow_eq, monomial_mul_monomial, one_mul, ← map_natCast (C (σ := Unit ⊕ Unit) (R := R)),
+      coeff_mul_C, coeff_monomial, eq_comm (a := Finsupp.single (Sum.inl ()) m + _), key,
+      ite_mul, one_mul, zero_mul]
+    split_ifs with hk
+    · subst hk
+      rw [Finset.sum_eq_single m]
+      · rw [Nat.choose_symm_add]
+        simp
+      · intro b _ hb
+        simp [hb]
+      · intro hm
+        simp at hm
+    · refine Finset.sum_eq_zero fun j hj => ite_eq_right_iff.mpr ?_
+      rintro ⟨rfl, h⟩
+      rw [Finset.mem_range] at hj
+      exact absurd (by omega) hk
+  rw [hn, coeff_subst ha, finsum_eq_single _ (Finsupp.single () (m + l))]
+  · rw [Finsupp.prod_single_index (by simp), hpow, ite_eq_left rfl, smul_eq_mul, mul_comm]
+  · intro d hd
+    rw [Finsupp.unique_single d, Finsupp.prod_single_index (by simp), hpow, smul_eq_mul]
+    split_ifs with h
+    · exact absurd (by rw [Finsupp.unique_single d, h]) hd
+    · rw [mul_zero]
+
+end Subst
+
+namespace HasseSchmidtMap
+
+variable {K : Type*} [CommRing K] (θ : HasseSchmidtMap K)
+
+/-- The coefficient of `s^l t^m` in `θ^{(t)}(θ^{(s)}(g))` is `θ_m(θ_l(g))`. The variable `s` is `X (inl ())`, and `θ^{(t)}` is `θ` applied coefficientwise with values in the variable `t = X (inr ())`. -/
+theorem coeff_extendCoeffwise_apply (g : K) (l m : ℕ) :
+    MvPowerSeries.coeff ((sumSplit Unit Unit).symm (Finsupp.single () l, Finsupp.single () m))
+        (extendCoeffwise θ.toRingHom (θ.toRingHom g)) = θ.coeff m (θ.coeff l g) := by
+  rw [coeff_extendCoeffwise, AddEquiv.apply_symm_apply, θ.coeff_apply, θ.coeff_apply]
+  rfl
+
+/-- **Definition 18.2.2**, the equivalent form. A Hasse-Schmidt map `θ` is iterative if and only if `θ^{(t)} ∘ θ^{(s)} = θ^{(s + t)}` as maps `K → K[[s, t]]`, where `θ^{(t)}` is applied coefficientwise to `θ^{(s)}(g)`. The variables are `s = X (inl ())` and `t = X (inr ())`. -/
+theorem isIterative_iff : θ.IsIterative ↔ ∀ g, extendCoeffwise θ.toRingHom (θ.toRingHom g) =
+    subst (fun _ => (X (Sum.inl ()) + X (Sum.inr ()) : MvPowerSeries (Unit ⊕ Unit) K))
+      (θ.toRingHom g) := by
+  refine ⟨fun h g => MvPowerSeries.ext fun n => ?_, fun h m l g => ?_⟩
+  · have hn : n = (sumSplit Unit Unit).symm
+        (Finsupp.single () (n (Sum.inl ())), Finsupp.single () (n (Sum.inr ()))) := by
+      rw [AddEquiv.eq_symm_apply]
+      ext <;> simp [sumSplit]
+    rw [hn, θ.coeff_extendCoeffwise_apply, coeff_subst_inl_add_inr, h,
+      add_comm (n (Sum.inl ())), Nat.choose_symm_add]
+    rfl
+  · have := congrArg (MvPowerSeries.coeff
+      ((sumSplit Unit Unit).symm (Finsupp.single () l, Finsupp.single () m))) (h g)
+    rw [θ.coeff_extendCoeffwise_apply, coeff_subst_inl_add_inr] at this
+    rw [this, add_comm l m, Nat.choose_symm_add]
+    rfl
+
+end HasseSchmidtMap
+
 section Taylor
 
 variable {K : Type*} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p] {ι : Type*} [Fintype ι]
@@ -167,14 +262,52 @@ theorem IsRingPBasis.taylor_comp (hx : IsRingPBasis p x) (g : K) :
       simp [extendCoeffwise, hx.taylor_coord]
       ring⟩
   have h2 : (substAlgHom ha).toRingHom.comp hx.taylor = θ := hθ _ ⟨fun f => by
-      have hf : constantCoeff (hx.taylor f - C f) = 0 := by
-        rw [map_sub, hx.taylor_constantCoeff, constantCoeff_C, sub_self]
       rw [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, coe_substAlgHom,
-        ← add_sub_cancel (C f) (hx.taylor f), subst_add ha, subst_C, map_add,
-        constantCoeff_subst_eq_zero ha (fun i => by simp) hf, constantCoeff_C, add_zero], fun i => by
+        constantCoeff_subst_of_constantCoeff_zero ha (fun i => by simp),
+        hx.taylor_constantCoeff], fun i => by
       rw [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, coe_substAlgHom,
         hx.taylor_coord, subst_add ha, subst_C, subst_X ha, add_assoc]⟩
   have h := congrArg (fun φ : K →+* MvPowerSeries (ι ⊕ ι) K => φ g) (h1.trans h2.symm)
+  simpa using h
+
+/-- **Corollary 18.2.6(b).** Let `x` be a finite `p`-basis of `K`, `i₀` an index and `λ ∈ K`. The translation along `x i₀` with step `λ`, the Hasse-Schmidt map `θ` with `θ(x i₀) = x i₀ + λ t` and `θ(x j) = x j` for `j ≠ i₀`, is iterative if `θ(λ) = λ`. -/
+theorem HasseSchmidtMap.isIterative_of_isRingPBasis (hx : IsRingPBasis p x) (θ : HasseSchmidtMap K)
+    (i₀ : ι) (lam : K)
+    (h₀ : θ.toRingHom (x i₀) = PowerSeries.C (x i₀) + PowerSeries.C lam * PowerSeries.X)
+    (h₁ : ∀ j, j ≠ i₀ → θ.toRingHom (x j) = PowerSeries.C (x j))
+    (hlam : θ.toRingHom lam = PowerSeries.C lam) : θ.IsIterative := by
+  have ha : HasSubst (fun _ : Unit => (X (Sum.inl ()) + X (Sum.inr ()) :
+      MvPowerSeries (Unit ⊕ Unit) K)) := hasSubst_of_constantCoeff_zero fun _ => by simp
+  have hc (f : K) : MvPowerSeries.constantCoeff (σ := Unit) (θ.toRingHom f) = f := θ.constantCoeff_apply' f
+  obtain ⟨φ, -, hφ⟩ := hx.existsUnique_ringHom_mvPowerSeries (σ := Unit ⊕ Unit)
+    (fun i => if i = i₀ then C (x i₀) + C lam * (X (Sum.inl ()) + X (Sum.inr ()))
+      else (C (x i) : MvPowerSeries (Unit ⊕ Unit) K)) fun i => by
+    split_ifs with h
+    · simp [h]
+    · simp
+  have h1 : (extendCoeffwise θ.toRingHom).comp θ.toRingHom = φ := hφ _ ⟨fun f => by
+      rw [RingHom.comp_apply, constantCoeff_extendCoeffwise, hc, hc], fun i => by
+      rw [RingHom.comp_apply]
+      split_ifs with h
+      · subst h
+        simp only [h₀, hlam, PowerSeries.C_apply, PowerSeries.X_apply, extendCoeffwise,
+          RingHom.comp_apply, map_add, map_mul, map_C, map_X, sumFlatten_C_C, sumFlatten_C_X,
+          sumFlatten_X]
+        ring
+      · simp only [h₁ i h, PowerSeries.C_apply, extendCoeffwise, RingHom.comp_apply, map_C,
+          sumFlatten_C_C]⟩
+  have h2 : (substAlgHom ha).toRingHom.comp θ.toRingHom = φ := hφ _ ⟨fun f => by
+      rw [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, coe_substAlgHom,
+        constantCoeff_subst_of_constantCoeff_zero ha (fun _ => by simp), hc], fun i => by
+      rw [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
+      split_ifs with h
+      · subst h
+        rw [h₀, PowerSeries.C_apply, PowerSeries.C_apply, PowerSeries.X_apply, map_add, map_mul,
+          coe_substAlgHom, subst_C, subst_C, subst_X ha]
+      · rw [h₁ i h, PowerSeries.C_apply, coe_substAlgHom, subst_C]⟩
+  rw [θ.isIterative_iff]
+  intro g
+  have h := congrArg (fun ψ : K →+* MvPowerSeries (Unit ⊕ Unit) K => ψ g) (h1.trans h2.symm)
   simpa using h
 
 end Taylor
