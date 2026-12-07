@@ -47497,8 +47497,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), part of (S5) of Section 9.87 of the handbook. The completion of a normal local domain essentially of finite type over a field is a normal domain [EGA4, Scholie 7.8.3 (v)], [Mat, Section 32]. This is a definition of a proposition, not an axiom. Mathlib has no excellent rings.'
     - name: Singularity.T5CompletionFlatness.CompletionKrullDim
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678). The m-adic completion of a Noetherian local ring A has dimension dim A [Mat, Theorem 15.1], [AM, Corollary 11.19]. This is a definition of a proposition, not an axiom. Mathlib has no dimension theory of the completion.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The m-adic completion of a Noetherian local ring A has dimension dim A [Mat, Theorem 15.1], [AM, Corollary 11.19]. This is a definition of a proposition, not an axiom. Proved as T5CompletionKrullDim.completionKrullDim.'
     - name: Singularity.T5CompletionFlatness.mem_smul_top_pi_iff
       kind: theorem
       status: proved
@@ -47567,6 +47567,42 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Theorem 9.87.5 of the handbook with the repair R2 (b). CompletionNormal and CompletionKrullDim give IsolationCriterion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CompletionKrullDim.pow_le_comap_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). If a ring map A → B sends I into J, then it sends I^n into J^n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CompletionKrullDim.adicMap
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The map of completions for a ring map A → B that sends I into J.'
+    - name: Singularity.T5CompletionKrullDim.algebraMap_adicCompletion_apply
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The algebra map A → B̂ is the composite of A → B and B → B̂. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CompletionKrullDim.adicMap_surjective
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), (S4) of Section 9.87 of the handbook. If B is Noetherian and local, I is finitely generated, I B = m_B and the residue field of B is the image of A, then the map of completions is surjective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CompletionKrullDim.isNoetherianRing_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The completion of a Noetherian local ring is Noetherian [Mat, Theorem 8.12], [AM, Theorem 10.26]. It is a quotient of a ring of power series over the ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CompletionKrullDim.ringKrullDim_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the proof of Theorem 9.87.5 of the handbook. A Noetherian local ring and its completion have the same dimension [Mat, Theorem 15.1], [Stacks, Tag 07NV], by the dimension formula for the flat map A → Â. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CompletionKrullDim.completionKrullDim
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The named statement CompletionKrullDim holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CompletionKrullDim.completionFlatness_of_completionNormal'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the completion step of the proof of Theorem 9.87.5 of the handbook. CompletionNormal alone gives CompletionFlatness. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CompletionKrullDim.isolationCriterion_of_completionNormal'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Theorem 9.87.5 of the handbook with the repair R2 (b). CompletionNormal alone gives IsolationCriterion. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7AbhyankarSubfield.theorem2_part1
       kind: theorem
       status: proved
