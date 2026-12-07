@@ -50418,6 +50418,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.2 of the handbook: the statement HypersurfaceJoinOfSphereFilling holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.exists_collarFn
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.4 of the handbook with the collar function written out as a minimum of band functions over rational bounds inside the box. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.FillInv
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, proof of Proposition 10.4.4 of the handbook: the state of the filling after the auxiliary variables are frozen at given values.'
+    - name: Singularity.Patching.PatchingSystem.exists_fillInv_start
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook, Steps 1 to 5: the local chart of P4, the homotopy of P5, slicing and gluing give a model over the box at frozen values of the auxiliary variables. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.fillInv_erase
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook, Step 6: an auxiliary variable whose value is a rational combination of the others is removed by slicing. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.exists_reduction
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook, Step 6: a rational dependence among the values of the log functions and the frozen values gives a dominated PL function equal to one frozen value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.exists_fill_of_fillInv
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook, Steps 7 and 8: thickening by P6 and slicing at rational values near the frozen values. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.pointFilling
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook: under P1, P2, P4, P5 and P6, Pt(i, k) holds whenever i + 1 is at most k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.pointFillingHolds
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook: the statement PointFillingHolds holds. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.SphereFilling
       kind: definition
       status: proved
@@ -50444,8 +50476,8 @@ status:
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook: Pt(i, k) and Hyp(i + 1, k) imply Sph(i, k). This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open).'
     - name: Singularity.Patching.PointFillingHolds
       kind: statement
-      status: open
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook: Pt(i, k) holds for i + 1 at most k. This is a definition of a proposition, not an axiom. It is proved in the handbook but not in Lean (formalization-open). Lemma 10.3.6, the slicing lemma, which it needs, is proved as Singularity.Patching.PatchingSystem.slice_one and Singularity.Patching.PatchingSystem.slice.'
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook: Pt(i, k) holds for i + 1 at most k. This is a definition of a proposition, not an axiom. It is proved as Singularity.Patching.pointFillingHolds.'
     - name: Singularity.Patching.PatchingSystem.sphereFilling_of_le
       kind: theorem
       status: proved

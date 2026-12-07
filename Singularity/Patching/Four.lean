@@ -136,7 +136,7 @@ def SphereFillingOfPointFilling : Prop :=
   ∀ (G : PatchingSystem.{u, v}) (D : ℕ), G.Hypotheses D → ∀ i k : ℕ,
     G.PointFilling i k → G.HypersurfaceJoin (i + 1) k → G.SphereFilling i k
 
-/-- The statement of Proposition 10.4.4 (filling near a level fibre): `Pt(i, k)` holds whenever `i + 1 ≤ k`. The book proves it from P1, P2, P4, P5 and P6 with Lemmas 10.3.1(a), 10.3.1(d) and 10.3.6. It is not yet formalized and is a hypothesis of `Patching.abstractPatchingTheorem_of_steps`. -/
+/-- The statement of Proposition 10.4.4 (filling near a level fibre): `Pt(i, k)` holds whenever `i + 1 ≤ k`. The book proves it from P1, P2, P4, P5 and P6 with Lemmas 10.3.1(a), 10.3.1(d) and 10.3.6. It is proved as `Patching.pointFillingHolds` in `Singularity.Patching.PointFilling`. -/
 def PointFillingHolds : Prop :=
   ∀ (G : PatchingSystem.{u, v}) (D : ℕ), G.Hypotheses D → ∀ i k : ℕ, i + 1 ≤ k →
     G.PointFilling i k

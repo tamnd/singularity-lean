@@ -20,6 +20,7 @@ This file proves the facts on boxes that the proof uses and Lemma 10.3.4 of Volu
 * `PatchingSystem.isCompact_boxSet`: box sets over compact sets are compact.
 * `PatchingSystem.IsSaturated.boxSet`: box sets over saturated sets are saturated.
 * `PatchingSystem.exists_collar`: Lemma 10.3.4.
+* `PatchingSystem.exists_collarFn`: Lemma 10.3.4 with the collar function written out.
 -/
 
 universe u v
@@ -214,16 +215,21 @@ theorem exists_pos_forall_lt {P : ℕ → ℝ → Prop} (n : ℕ)
     · rw [show l = n by omega]
       exact h₂ d' hd' (hle.trans (min_le_right _ _))
 
-/-- Lemma 10.3.4, collars. Let `K ⊆ L_∅` be compact, `B` a box and `N` an open neighbourhood of `∂Box_{i+1}(K, B)`. There are a universally seen PL function `θ` of the cube coordinates and `f₀ > 0` such that `θ ≤ 0` on `∂Box_{i+1}(K', B)` for every `K'`, `Box_{i+1}(K, B) ∩ {θ ≤ f₀} ⊆ N`, and for `0 < f ≤ f₀` there is a box `B_f` with `Box_{i+1}(K', B) ∩ {θ ≥ f} = Box_{i+1}(K', B_f)` and `Box_{i+1}(K', B) ∩ {θ = f} = ∂Box_{i+1}(K', B_f)` for every `K'`. -/
-theorem exists_collar (i : ℕ) {K : Set (G.L ∅)} (hK : IsCompact K) (B : Box)
+/-- Lemma 10.3.4 with the collar function written out: the function `θ` of `exists_collar` can be taken to be `collarFn (i + 1) a b i` for rational ends `a`, `b` with `lo_l < a_l` and `b_l < hi_l`. -/
+theorem exists_collarFn (i : ℕ) {K : Set (G.L ∅)} (hK : IsCompact K) (B : Box)
     {N : Set (G.L (cubeVars (i + 1)))} (hN : IsOpen N) (hKN : G.boxBoundary (i + 1) K B ⊆ N) :
-    ∃ (θ : G.PLFun (cubeVars (i + 1))) (f₀ : ℝ), θ.IsUnivSeen ∧ 0 < f₀ ∧
+    ∃ (a b : ℕ → ℚ) (f₀ : ℝ), 0 < f₀ ∧ (∀ l, B.lo l < a l ∧ (b l : ℝ) < B.hi l) ∧
       (∀ (K' : Set (G.L ∅)) (z : G.L (cubeVars (i + 1))), z ∈ G.boxBoundary (i + 1) K' B →
-        θ.eval z ≤ 0) ∧
-      G.boxSet (i + 1) K B ∩ {z | θ.eval z ≤ f₀} ⊆ N ∧
+        (collarFn (i + 1) a b i : G.PLFun (cubeVars (i + 1))).eval z ≤ 0) ∧
+      G.boxSet (i + 1) K B ∩
+          {z | (collarFn (i + 1) a b i : G.PLFun (cubeVars (i + 1))).eval z ≤ f₀} ⊆ N ∧
       ∀ f : ℝ, 0 < f → f ≤ f₀ → ∃ Bf : Box, ∀ K' : Set (G.L ∅),
-        G.boxSet (i + 1) K' B ∩ {z | f ≤ θ.eval z} = G.boxSet (i + 1) K' Bf ∧
-        G.boxSet (i + 1) K' B ∩ {z | θ.eval z = f} = G.boxBoundary (i + 1) K' Bf := by
+        G.boxSet (i + 1) K' B ∩
+            {z | f ≤ (collarFn (i + 1) a b i : G.PLFun (cubeVars (i + 1))).eval z} =
+          G.boxSet (i + 1) K' Bf ∧
+        G.boxSet (i + 1) K' B ∩
+            {z | (collarFn (i + 1) a b i : G.PLFun (cubeVars (i + 1))).eval z = f} =
+          G.boxBoundary (i + 1) K' Bf := by
   have hAc : IsCompact (G.boxSet (i + 1) K B) := isCompact_boxSet G (i + 1) hK B
   have hP : ∀ l < i + 1, ∃ d > 0, ∀ d', 0 < d' → d' ≤ d →
       (G.boxSet (i + 1) K B ∩ {z | G.coord _ (Var.cube l) z - B.lo l ≤ d'} ⊆ N ∧
@@ -259,7 +265,7 @@ theorem exists_collar (i : ℕ) {K : Set (G.L ∅)} (hK : IsCompact K) (B : Box)
     fun l => exists_rat_btwn (by linarith)
   choose a ha₁ ha₂ using hlo
   choose b hb₁ hb₂ using hhi
-  refine ⟨collarFn (i + 1) a b i, d / 2, isUnivSeen_collarFn _ _ _ _, half_pos hd, ?_, ?_, ?_⟩
+  refine ⟨a, b, d / 2, half_pos hd, fun l => ⟨ha₁ l, hb₂ l⟩, ?_, ?_, ?_⟩
   · intro K' z hz
     obtain ⟨l, hl, hlz⟩ := hz.2
     rw [collarFn_le_iff]
@@ -360,6 +366,19 @@ theorem exists_collar (i : ℕ) {K : Set (G.L ∅)} (hK : IsCompact K) (B : Box)
       rcases hlz with h | h
       · exact (min_le_left _ _).trans (le_of_eq (by rw [h]; ring))
       · exact (min_le_right _ _).trans (le_of_eq (by rw [h]; ring))
+
+/-- Lemma 10.3.4, collars. Let `K ⊆ L_∅` be compact, `B` a box and `N` an open neighbourhood of `∂Box_{i+1}(K, B)`. There are a universally seen PL function `θ` of the cube coordinates and `f₀ > 0` such that `θ ≤ 0` on `∂Box_{i+1}(K', B)` for every `K'`, `Box_{i+1}(K, B) ∩ {θ ≤ f₀} ⊆ N`, and for `0 < f ≤ f₀` there is a box `B_f` with `Box_{i+1}(K', B) ∩ {θ ≥ f} = Box_{i+1}(K', B_f)` and `Box_{i+1}(K', B) ∩ {θ = f} = ∂Box_{i+1}(K', B_f)` for every `K'`. -/
+theorem exists_collar (i : ℕ) {K : Set (G.L ∅)} (hK : IsCompact K) (B : Box)
+    {N : Set (G.L (cubeVars (i + 1)))} (hN : IsOpen N) (hKN : G.boxBoundary (i + 1) K B ⊆ N) :
+    ∃ (θ : G.PLFun (cubeVars (i + 1))) (f₀ : ℝ), θ.IsUnivSeen ∧ 0 < f₀ ∧
+      (∀ (K' : Set (G.L ∅)) (z : G.L (cubeVars (i + 1))), z ∈ G.boxBoundary (i + 1) K' B →
+        θ.eval z ≤ 0) ∧
+      G.boxSet (i + 1) K B ∩ {z | θ.eval z ≤ f₀} ⊆ N ∧
+      ∀ f : ℝ, 0 < f → f ≤ f₀ → ∃ Bf : Box, ∀ K' : Set (G.L ∅),
+        G.boxSet (i + 1) K' B ∩ {z | f ≤ θ.eval z} = G.boxSet (i + 1) K' Bf ∧
+        G.boxSet (i + 1) K' B ∩ {z | θ.eval z = f} = G.boxBoundary (i + 1) K' Bf := by
+  obtain ⟨a, b, f₀, hf₀, -, h₁, h₂, h₃⟩ := exists_collarFn i hK B hN hKN
+  exact ⟨_, f₀, isUnivSeen_collarFn _ _ _ _, hf₀, h₁, h₂, h₃⟩
 
 end PatchingSystem
 
