@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Main.Bookkeeping
+import Singularity.Monomialization.Main.Dichotomy
 import Singularity.Monomialization.Main.FFinite
 import Singularity.Monomialization.Main.MeasureInduction
 import Singularity.Monomialization.Main.Monomialization
@@ -11,5 +12,5 @@ import Singularity.Monomialization.Main.OneVariableStep
 /-!
 # Local monomialization over a perfect field
 
-Chapter 17 of Volume 10 of the handbook: Lemma 17.3.1(a) and (b), bookkeeping for the measure induction (`Main/Bookkeeping.lean`), Theorem 17.3.2, the measure induction (`Main/MeasureInduction.lean`), Corollary 17.4.2, local monomialization in one big field (`Main/OneVariableStep.lean`), Theorem 17.5.1, Statements O, X and T give Statement M over a perfect field (`Main/Monomialization.lean`), and Theorem 17.6.3 and Corollary 17.6.4, Statement M over a field finitely generated over a perfect field (`Main/FFinite.lean`).
+Chapter 17 of Volume 10 of the handbook: Theorem 17.2.3, unbounded derivations give a terminal pair (`Main/Dichotomy.lean`), Lemma 17.3.1(a) and (b), bookkeeping for the measure induction (`Main/Bookkeeping.lean`), Theorem 17.3.2, the measure induction (`Main/MeasureInduction.lean`), Corollary 17.4.2, local monomialization in one big field (`Main/OneVariableStep.lean`), Theorem 17.5.1, Statements O, X and T give Statement M over a perfect field (`Main/Monomialization.lean`), and Theorem 17.6.3 and Corollary 17.6.4, Statement M over a field finitely generated over a perfect field (`Main/FFinite.lean`).
 -/

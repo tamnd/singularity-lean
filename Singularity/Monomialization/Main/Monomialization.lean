@@ -32,7 +32,7 @@ The book reads Theorem 13.1.11 for the abstract valued field `(K, |·|)`. Local 
 
 ## What is not proved
 
-The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Lemma 13.1.8 (`MonomialDivisors`), Lemma 13.2.5 (`OneModelSuffices`), Proposition 14.3.5(b) (`OneVariablePropertyOfStates`), Theorem 13.4.5 (`LMOfCorankZero`), which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`), Theorem 17.2.3 (`TerminalPairOfUnbounded`) and the inputs of Theorem 17.3.2 (`resolvingChartsExist_of_statements`) from Chapter 15 (`MeasureInductionInputs`: Theorem 15.2.3, Lemma 15.4.4(a), Theorem 15.4.5, Lemmas 15.5.1(b) and 15.5.2 and Theorem 15.5.3), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`) and Theorem 13.1.11 (`StatementMOfLM`).
+The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Lemma 13.1.8 (`MonomialDivisors`), Lemma 13.2.5 (`OneModelSuffices`), Proposition 14.3.5(b) (`OneVariablePropertyOfStates`), Theorem 13.4.5 (`LMOfCorankZero`), which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`), the inputs of Theorem 17.2.3 (`exists_isTerminalPair_of_not_hasBoundedDerivations`), which are Theorem 17.1.6 (`BoundedOfPositiveDistances`) and Proposition 17.2.2 (`TerminalPairOfZeroDistance`), and the inputs of Theorem 17.3.2 (`resolvingChartsExist_of_statements`) from Chapter 15 (`MeasureInductionInputs`: Theorem 15.2.3, Lemma 15.4.4(a), Theorem 15.4.5, Lemmas 15.5.1(b) and 15.5.2 and Theorem 15.5.3), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`) and Theorem 13.1.11 (`StatementMOfLM`).
 -/
 
 open NNReal
@@ -56,7 +56,7 @@ def StatementMOfLM (k : Type u) [Field k] : Prop :=
               ∃ (_ : IsRegularLocalRing R) (s : Finset R), IsRegularSystemOfParameters s ∧
                 ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ s, (x : K) ^ e x
 
-/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Lemmas 13.1.8 and 13.2.5, Theorem 13.4.5, Proposition 14.3.5(b), Theorem 17.2.3 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, then Proposition 14.1.1(b) and Theorem 13.1.11. -/
+/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Lemmas 13.1.8 and 13.2.5, Theorem 13.4.5, Proposition 14.3.5(b), Theorem 17.1.6, Proposition 17.2.2 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, then Proposition 14.1.1(b) and Theorem 13.1.11. -/
 structure MonomializationInputs (p n : ℕ) (k : Type u) [Field k] [PerfectField k] [CharP k p] :
     Prop where
   /-- Theorem 13.4.5 in every big field, which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`). -/
@@ -76,9 +76,14 @@ structure MonomializationInputs (p n : ℕ) (k : Type u) [Field k] [PerfectField
   measureInductionInputs :
     ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ →
       ∀ d, 1 ≤ d → d ≤ n - 1 → MeasureInductionInputs k κ p d
-  /-- Theorem 17.2.3 in every big field. -/
-  terminalPairOfUnbounded :
-    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → TerminalPairOfUnbounded k κ
+  /-- Theorem 17.1.6 with Lemma 17.1.2 in every big field. -/
+  boundedOfPositiveDistances :
+    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ →
+      BoundedOfPositiveDistances k κ
+  /-- Proposition 17.2.2 in every big field. -/
+  terminalPairOfZeroDistance :
+    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ →
+      TerminalPairOfZeroDistance k κ
   /-- Proposition 14.1.1(b), isometric embeddings into every big field. -/
   hasIsometricEmbeddings :
     ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → HasIsometricEmbeddings k κ
@@ -158,7 +163,8 @@ theorem monomialization_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Fiel
     lm_of_statements (Fact.out : p.Prime).two_le
       (lm_of_oneVariable_terminal (h.lmOfCorankZero κ hκ) n)
       (h.monomialDivisors κ hκ) (h.oneModelSuffices κ hκ) (h.oneVariablePropertyOfStates κ hκ)
-      (h.measureInductionInputs κ hκ) (h.terminalPairOfUnbounded κ hκ)
+      (h.measureInductionInputs κ hκ) (h.boundedOfPositiveDistances κ hκ)
+      (h.terminalPairOfZeroDistance κ hκ)
       (fun d hd hd' => ⟨(hOX d hd hd').1 κ hκ, (hOX d hd hd').2 κ hκ⟩) (hT κ hκ)
       (Algebra.trdeg k K).toNat
       (Nat.one_le_iff_ne_zero.2 fun h0 => hpos (by rw [hm, h0, Nat.cast_zero]))
