@@ -630,7 +630,7 @@ status:
     - name: Singularity.QuestionRadiusPos
       kind: statement
       status: open
-      note: 'Milestone M5, issue #1435. Volume 10, Question 21.3.1 with a positive answer: over an F-finite k, every coordinate translation of a regular local chart of a finitely generated full subfield K with LM at all embeddings is norm-nonincreasing at some s > 0, so has positive radius. This is a definition of a proposition.'
+      note: 'Milestone M5, issue #1435. Volume 10, Question 21.3.1 with a positive answer: over an F-finite k, every coordinate translation of a regular local chart of a finitely generated full subfield K with LM at all embeddings is norm-nonincreasing at some s > 0, so has positive radius. This is a definition of a proposition. Statement C in every degree implies it (questionRadiusPos_of_stableChartFFiniteInDim, #1435).'
     - name: Singularity.QuestionShift
       kind: statement
       status: open
@@ -655,6 +655,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Corollary 21.1.5: StableChartOver k n, the Statement C used by the main theorem, gives every coordinate translation of a regular local chart of a finitely generated full subfield K with LM at all embeddings and trdeg_k K at most n a radius s > 0 at which it is norm-nonincreasing.'
+    - name: Singularity.questionRadiusPos_of_stableChartFFiniteInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 21.1: Statement C over F-finite fields in every transcendence degree gives a positive answer to Question 21.3.1, QuestionRadiusPos, by Corollary 21.1.5 in the finite transcendence degree of a finitely generated subfield.'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open
