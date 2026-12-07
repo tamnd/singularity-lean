@@ -107,7 +107,7 @@ def LocalBoxAt (w : G.L ∅) : Prop :=
     ∀ (Q : Set (Fin i → ℝ)) (B : Box), IsCompact Q → Q.Nonempty →
     (∀ r ∈ Q, ∀ l, -1 < r l ∧ r l < 0) →
     (∀ z : G.L (cubeVars i), G.base z ∈ G.levelFibre w → G.cubeCoords i z ∈ Q →
-      z ∈ interior (G.Val Ξ)) →
+      z ∈ interior (G.Vis Ξ (fun z => f (G.base z)))) →
     ∃ (U : Finset Var) (c : Var → ℝ) (W : G.M (cubeVars i ∪ U)),
       (∀ u ∈ U, u.IsAux) ∧ (∀ u ∈ U, -u.bound < c u ∧ c u < 0) ∧
       ∀ z : G.L (cubeVars i ∪ U), G.base z ∈ G.levelFibre w →
