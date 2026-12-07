@@ -579,6 +579,50 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.8. The stable chart relation rho(t, W; z): t is good at z, and at the centre of z on the normalized blowup of t the ideal W is obtained from t by substituting elements of absolute value less than the radii into finitely many flows of the chain, compared modulo every power of the maximal ideal. The book calls the relation a proposal. The substituted elements lie in the local ring, not in its completion.'
+    - name: Singularity.LinkFrame.toStalk
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The map from k to the local ring of a link frame at a point.'
+    - name: Singularity.LinkFrame.Completion
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The completion of the local ring of a link frame at a point.'
+    - name: Singularity.LinkFrame.OrbitChoice
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.10. The choices that present the orbit field at a point: a coefficient field of the completed local ring containing k, the map from the function field to the fraction ring of the completion, semi-invariant units whose weights are a basis of the weights of semi-invariant units, and the characters of the boundary. The book describes the orbit field in words, and these choices make it precise.'
+    - name: Singularity.LinkFrame.OrbitChoice.algebraFrac
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The fraction ring of the completed local ring as an algebra over k.'
+    - name: Singularity.LinkFrame.OrbitChoice.generators
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.10. The generators of the orbit field: the coefficient field, the orbit units, the characters of the boundary, and the coefficients of the flows applied to the elements of the local ring whose image lies in the coefficient field.'
+    - name: Singularity.LinkFrame.OrbitChoice.trdeg
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.10. The transcendence degree over k of the orbit field for given choices and flows.'
+    - name: Singularity.LinkFrame.orbitTrdeg
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.10. The transcendence degree of the orbit field, the largest over all choices, and 0 if there is none.'
+    - name: Singularity.LinkFrame.algebraFunctionField
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The function field of a link frame as an algebra over k.'
+    - name: Singularity.LinkFrame.codim
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.10. The codimension of a link frame at a point: the transcendence degree of the function field minus that of the orbit field of the chain.'
+    - name: Singularity.LinkFrame.m
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.10. The codimension m(A) of a link frame: the largest codimension at a point of the support of the boundary.'
+    - name: Singularity.LinkFrame.mu
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.2.2. The invariant mu(A) = (n(A), m(A), j(A)) of a link frame, ordered lexicographically.'
     - name: Singularity.completeTransform
       kind: definition
       status: proved
