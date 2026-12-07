@@ -54533,11 +54533,11 @@ status:
     - name: Singularity.Monomialization.ratRank_eq_of_isAlgebraic
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, If F is contained in G and G is algebraic over F, then rr(G) = rr(F); used for Proposition 15.1.5(a) of the handbook.'
+      note: 'Milestone M3, issue #1433. Volume 10: if F is contained in G and G is algebraic over F, then rr(G) = rr(F); used for Proposition 15.1.5(a) of the handbook.'
     - name: Singularity.Monomialization.residueTrdeg_eq_of_isAlgebraic
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, If F is contained in G and G is algebraic over F, then s(G) = s(F); used for Proposition 15.1.5(a) of the handbook.'
+      note: 'Milestone M3, issue #1433. Volume 10: if F is contained in G and G is algebraic over F, then s(G) = s(F); used for Proposition 15.1.5(a) of the handbook.'
     - name: Singularity.Monomialization.isFunctionFieldIn_adjoinOne
       kind: theorem
       status: proved
@@ -54578,6 +54578,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 15.2.2(c) of the handbook: the property RC(l, U, psi).'
+    - name: Singularity.Monomialization.mul_pow_mem_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: if a_2 a = a_1 with a_1, a_2 in A, every element of A[U - a] times a power of a_2 lies in A[U]; used in the proof of Lemma 15.2.4 of the handbook.'
+    - name: Singularity.Monomialization.resolvingChart_recentre
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.2.4 of the handbook, recentring: resolving charts for (l, U - a, psi(Y + a)) give a resolving chart for (l, U, psi) and a monomial beta with |beta| < rho and (U - a)/beta in the ring, when |U - a| < rho <= |U| <= 1.'
     - name: Singularity.Monomialization.IsOpenDiscWitness
       kind: definition
       status: proved
