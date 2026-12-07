@@ -63,8 +63,8 @@ theorem compl_regularLocus_subset (h : IsStrongResolutionOfPair π J B) :
   fun _ hx => Classical.not_not.1 fun hxJ =>
     hx (h.isBlowup.supportCompl_subset_regularLocus h.regular hxJ)
 
-/-- If the support of `B` has empty interior, then the complement of the support of the center `J` is nonempty in a nonempty scheme. -/
 omit [IsLocallyNoetherian X] in
+/-- If the support of `B` has empty interior, then the complement of the support of the center `J` is nonempty in a nonempty scheme. -/
 theorem nonempty_supportCompl [Nonempty X] (h : IsStrongResolutionOfPair π J B)
     (hint : interior (B.support : Set X) = ∅) : (supportCompl J : Set X).Nonempty := by
   obtain ⟨x, hx⟩ := (interior_eq_empty_iff_dense_compl.1 hint).nonempty
