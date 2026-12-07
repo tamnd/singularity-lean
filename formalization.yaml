@@ -1047,6 +1047,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): a toric refinement of a toric refinement of a chart is a toric refinement of the chart, with the product of the exponent matrices.'
+    - name: Singularity.Charts.hasLM_of_trivial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.2: over a perfect k, a subfield finitely generated over k with the trivial absolute value has LM.'
     - name: Singularity.Charts.fg_fieldRange
       kind: theorem
       status: proved
