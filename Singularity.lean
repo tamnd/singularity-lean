@@ -48,6 +48,7 @@ import Singularity.Frames.RationalRank
 import Singularity.Frames.Conductor
 import Singularity.Frames.ConductorDescent
 import Singularity.Frames.ConductorSheaf
+import Singularity.Frames.ConductorSupport
 import Singularity.Frames.Twist
 import Singularity.Frames.BlowupTwist
 import Singularity.Frames.Descent
