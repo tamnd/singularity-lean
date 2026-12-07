@@ -4,6 +4,33 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.3 - 2026-12-08
+
+Theorem 22.1.1, the conditional main theorem, is stated and proved over every field from per-field inputs, with Corollaries 22.2.1 and 22.2.2. The p-basis layer of Chapter 3 is in, the named hypotheses `RegularLocalRingsFactorial` and `PullbackIsInvariant` are gone, and the toric resolution of simplicial fans is under way.
+
+### Added
+
+- Absolute p-bases, the p-degree and F-finite rings (#1504), the criterion of Mac Lane, Theorem 3.2.7 (#1510), Theorem 3.2.4 (#1513, #1515), Lemma 3.2.11 and Theorem 3.3.5(a), (c), (d) (#1527).
+- Hasse-Schmidt maps, their radius and relative thickness, Definitions 18.2.1, 18.3.2 and 17.1.1 (#1514), and Lemma 11.1.11(1), translations along a p-basis (#1533).
+- Perron-Zariski bases, Theorem 6.5.5 (#1506), star subdivisions of simplicial fans, Theorem 6.4.5(1) (#1511), their projectivity, Theorem 6.5.3(1) (#1517), star sequences (#1520) and the termination measure for Theorem 6.5.3(3) (#1535).
+- Points of the Berkovich space and morphisms from valuation rings, Proposition 7.1.5 (#1522), the kernel point, Proposition 7.1.6(4) (#1525), and the pullback of an ideal sheaf on affines and at stalks (#1532).
+- The Gauss point of a log Taylor map, Propositions 9.2.2 and 9.2.4 (#1502), Proposition 9.3.7 (#1503), Lemma 9.1.8 and half of Proposition 9.3.5(3) (#1508), Theorem 9.1.4 from its lifting step with Lemmas 9.3.6 and 9.1.6(1) (#1523), and Proposition 9.3.3 in algebraic form (#1529).
+- Proposition 11.1.5 and condition (C2) of a link frame (#1505), (C2) from (C3) (#1524), Lemma 11.1.2(3) and (4) (#1512), and Proposition 11.3.2(2) (#1509, #1518, #1531).
+- Chapter 8 reduction lemmas: strong resolutions of a pair, monomial principalization and boundary pairs (#1507).
+- Per-field forms of Statement P, Question 8.4.3 and the inputs of Theorem 12.3.1 (#1528), Questions 25.2.6 and 25.2.11 (#1521), Theorem 22.1.1 over one field (#1530), and Corollaries 22.2.1 and 22.2.2 (#1534).
+- Chapter 23 definitions: Res_n(K), separably placed subfields, the separable hull, class (FU) and own-hull fields (#1526).
+
+### Changed
+
+- Restate (R2) with control on cubes against pi_S at the rescaled point (#1501).
+- `IsBlowup` and `IsNormalization` now ask for properness and finiteness; blowups of locally Noetherian schemes and normalized blowups are proper (#1516, #1519).
+- Cube frames carry their torus stable open sets and weights (#1531).
+
+### Removed
+
+- The hypothesis `RegularLocalRingsFactorial`, now proved (#1500).
+- The hypothesis `PullbackIsInvariant`, now proved (#1531).
+
 ## 0.11.2 - 2026-12-08
 
 Theorem 12.3.1 is proved for a general ideal from two named inputs, Theorem 8.5.1 and Corollary 8.5.2 are proved, and the normalized link is a compact Hausdorff space. The toric statements of Part II and the first control results of Chapter 9 are in.
