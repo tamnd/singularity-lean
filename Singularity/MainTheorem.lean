@@ -10,6 +10,7 @@ import Singularity.MainTheorem.Inputs
 import Singularity.MainTheorem.LocalUniformization
 import Singularity.MainTheorem.Questions
 import Singularity.MainTheorem.SmallDim
+import Singularity.MainTheorem.SmallDimTwo
 
 /-!
 # The main theorem
@@ -33,4 +34,5 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `exists_stalk_equiv_centerLocalRing`: the stalk at the center is the local ring of an affine model `B ⊆ V` at the center of `V`, Step 4 of the proof of Corollary 22.2.5.
 * `localUniformization_of_statements`: Corollary 22.2.5, local uniformization for valuations of any rank.
 * `statementM_one_and_statementF_one`: Proposition 22.3.1, Statements `M_1(k)` and `F_1(k)` for every field `k`.
+* `rankOneMonomializationOver_two`: Proposition 22.3.2 in the weak form, Statement `M_2(k)` for every field `k`, from the cited theorems [Lip78] and [CJS20, Theorem 0.3].
 -/

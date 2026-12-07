@@ -35,7 +35,7 @@ For Statement `F_1(k)` the book cites Proposition 19.2.1, that a valuation in tr
 
 ## What is not proved
 
-Proposition 22.3.2, Statement `M_2(k)`, is not here. Its proof uses the resolution of excellent surfaces [Lip78], embedded resolution of curves on regular surfaces [CJS20, Theorem 0.3], the factoriality of regular local rings, the uniqueness of the center of a valuation on a proper birational model, and a Euclidean algorithm by monomial blowups (Steps 1 and 2 of the proof of Proposition 6.3.7). The main line has none of the geometric inputs yet.
+Proposition 22.3.2, Statement `M_2(k)`, is in `Singularity.MainTheorem.SmallDimTwo`, in the weak form of Section 8.3 and from the cited theorems [Lip78] and [CJS20, Theorem 0.3]. Steps 4 to 6 of its proof, a Euclidean algorithm by monomial blowups that gives the form with `rr(V)` parameters, are not formalized.
 -/
 
 open IsLocalRing
