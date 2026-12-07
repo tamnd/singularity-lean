@@ -9,6 +9,7 @@ import Singularity.Valuation.T9Immediate
 import Singularity.Valuation.T9Kaplansky
 import Singularity.Valuation.T9Subfield
 import Singularity.Valuation.T9Tower
+import Singularity.Charts.MaximallyComplete
 
 /-!
 # Target T9 for a pseudo Cauchy sequence with any index set
@@ -19,7 +20,7 @@ The valuations are multiplicative, as in `Singularity/Valuation/PropertyM.lean`.
 
 ## Main definitions
 
-* `Singularity.IsPseudoCauchyFamily`, `Singularity.IsPseudoLimitFamily` and `Singularity.IsTranscendentalTypeFamily`: a pCs indexed by `Λ`, a limit of it, and the transcendental type (Volume 9, Definition 3.58.1, Definition 10.3.3). For `Λ = ℕ` they are `IsPseudoCauchySeq`, `IsPseudoLimit` and `IsTranscendentalType` (`isPseudoCauchyFamily_nat_iff` and the two lemmas after it).
+* `Singularity.IsTranscendentalTypeFamily`: the transcendental type of a pCs indexed by `Λ` (Volume 9, Definition 3.58.1, Definition 10.3.3). The pCs `Singularity.IsPseudoCauchyFamily` and its limit `Singularity.IsPseudoLimitFamily` are in `Singularity/Charts/MaximallyComplete.lean`. For `Λ = ℕ` they are `IsPseudoCauchySeq`, `IsPseudoLimit` and `IsTranscendentalType` (`isPseudoCauchyFamily_nat_iff` and the two lemmas after it).
 * `Singularity.PropertyMPseudoLimitStepFamily`: the statement of Target T9 for each index set.
 
 ## Main results
@@ -62,14 +63,6 @@ namespace Singularity
 section Definitions
 
 variable {K : Type*} [Field K] {Λ : Type*} [LinearOrder Λ]
-
-/-- **A pseudo Cauchy sequence indexed by `Λ`** (Volume 9, Definition 3.58.1, part 1, and Definition 10.3.3, part 1). For `ρ < σ < τ` in `Λ`, the value `v(c τ - c σ)` is less than `v(c σ - c ρ)`. In additive notation this is `ν(c_σ - c_ρ) < ν(c_τ - c_σ)`. -/
-def IsPseudoCauchyFamily (V : ValuationSubring K) (c : Λ → K) : Prop :=
-  ∀ ρ σ τ : Λ, ρ < σ → σ < τ → V.valuation (c τ - c σ) < V.valuation (c σ - c ρ)
-
-/-- **A limit of a pseudo Cauchy sequence indexed by `Λ`** (Definition 10.3.3, part 2). The element `t` is a limit of `c`: `v(t - c ρ) = v(c σ - c ρ)` for `ρ < σ`. -/
-def IsPseudoLimitFamily (V : ValuationSubring K) (c : Λ → K) (t : K) : Prop :=
-  ∀ ρ σ : Λ, ρ < σ → V.valuation (t - c ρ) = V.valuation (c σ - c ρ)
 
 /-- **A family of transcendental type** (Volume 9, Definition 3.58.1, part 3). The family `c` in `E` is of transcendental type for the valuation subring `W` of `F`: for each polynomial `f` over `E`, the value `v(f(c ρ))` is constant from some index `ρ₀` on. The values are taken in `F`. -/
 def IsTranscendentalTypeFamily {E F : Type*} [Field E] [Field F] [Algebra E F]

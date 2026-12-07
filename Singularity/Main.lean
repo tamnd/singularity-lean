@@ -78,6 +78,7 @@ import Singularity.General.G11Arcs.PthPower
 import Singularity.Monomialization.PBasis
 import Singularity.Flows.Radius
 import Singularity.Flows.Thick
+import Singularity.Charts.HahnField
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.FU

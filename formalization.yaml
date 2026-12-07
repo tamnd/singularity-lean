@@ -255,6 +255,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. An absolutely thick valuation is thick over every k.'
+    - name: Singularity.IsMaximallyComplete
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Definition 4.6.3, in the form of Corollary 4.6.5(a): every pseudo Cauchy family indexed by a totally ordered set with no largest element has a limit.'
+    - name: Singularity.HahnField.IsPseudoCauchyOrder
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. The pseudo Cauchy condition for the order of Hahn series: v(a sigma - a rho) < v(a tau - a sigma) for rho < sigma < tau.'
+    - name: Singularity.HahnField.limit
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. The limit of a pseudo Cauchy family of Hahn series, built coefficient by coefficient in the proof of Theorem 5.1.5(a).'
+    - name: Singularity.HahnField.orderTop_limit_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Theorem 5.1.5(a): v(limit - a rho) = v(a sigma - a rho) for rho < sigma, when the index set has no largest element.'
+    - name: Singularity.HahnField.exists_orderTop_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Theorem 5.1.5(a) for the order of Hahn series over any ring of coefficients: a pseudo Cauchy family has a limit.'
+    - name: Singularity.HahnField.valuationSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. The valuation ring of the Hahn field R((t^Gamma)) for the valuation HahnSeries.addVal.'
+    - name: Singularity.HahnField.valuation_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The valuation of the Hahn field compares as the order, reversed.'
+    - name: Singularity.HahnField.mem_valuationSubring_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. A Hahn series is in the valuation ring exactly when its order is at least 0.'
+    - name: Singularity.HahnField.isMaximallyComplete
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Theorem 5.1.5(a): the Hahn field R((t^Gamma)) is maximally complete.'
+    - name: Singularity.Charts.valuationSubring_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The absolute value exp(-ord f) of the field of Definition 5.2.2 has the valuation ring of HahnSeries.addVal.'
+    - name: Singularity.Charts.isMaximallyComplete_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Theorem 5.1.5(a) for the field of Definition 5.2.2 with its absolute value: it is maximally complete.'
     - name: Singularity.ApproximateAdditiveFlowFFiniteInDim.perfect
       kind: theorem
       status: proved
@@ -29753,11 +29797,11 @@ status:
     - name: Singularity.IsPseudoCauchyFamily
       kind: definition
       status: proved
-      note: 'Part of the work on Target T9, issue #763. Volume IX, Definition 3.58.1, part 1, and Definition 10.3.3 of the handbook. A pseudo Cauchy sequence indexed by a totally ordered set Lambda.'
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Definition 3.58.1, part 1, and Definition 10.3.3 of the handbook, and Volume 10, Definition 4.6.1. A pseudo Cauchy sequence indexed by a totally ordered set Lambda. Declared in Singularity/Charts/MaximallyComplete.lean.'
     - name: Singularity.IsPseudoLimitFamily
       kind: definition
       status: proved
-      note: 'Part of the work on Target T9, issue #763. Volume IX, Definition 10.3.3, part 2 of the handbook. A limit of a pseudo Cauchy sequence indexed by Lambda.'
+      note: 'Part of the work on Target T9, issue #763. Volume IX, Definition 10.3.3, part 2 of the handbook, and Volume 10, Definition 4.6.1. A limit of a pseudo Cauchy sequence indexed by Lambda. Declared in Singularity/Charts/MaximallyComplete.lean.'
     - name: Singularity.IsTranscendentalTypeFamily
       kind: definition
       status: proved
