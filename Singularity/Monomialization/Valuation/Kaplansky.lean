@@ -31,7 +31,7 @@ The book takes a well-ordered cofinal subset of `w(x - K)`. Here the sequence is
 
 ## What is not proved
 
-Parts (b), (c) and (d) of Theorem 4.6.4 are not proved here. The direction "only if" of Corollary 4.6.5(a) uses (c) and (d) through the named input `KaplanskyLimitExtension`. Corollary 4.6.5(b) and (c) are not proved. Kaplansky's uniqueness theorem for maximal immediate extensions under hypothesis A [Kap42, Theorem 5] is cited by the book as Appendix A.4.15, and it is the named input `KaplanskyUniqueness`.
+Parts (b), (c) and (d) of Theorem 4.6.4 are not proved here. The direction "only if" of Corollary 4.6.5(a) uses (c) and (d) through the named input `KaplanskyLimitExtension`. Corollary 4.6.5(b) is not proved. Corollary 4.6.5(c) is in `Singularity/Monomialization/Valuation/MaximalImmediate.lean`. Kaplansky's uniqueness theorem for maximal immediate extensions under hypothesis A [Kap42, Theorem 5] is cited by the book as Appendix A.4.15, and it is the named input `KaplanskyUniqueness`.
 
 ## References
 
