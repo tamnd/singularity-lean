@@ -935,6 +935,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(b): the inverse of a stable generic flow near the identity on k is a stable generic flow.'
+    - name: Singularity.Charts.mem_of_prod_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(c): if the products of the x_j to the powers M_ij lie in a subgroup for a matrix M with determinant 1 or -1, each x_j lies in it.'
+    - name: Singularity.Charts.Chart.ring_subset_refine
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(a): the ring of a chart lies in the ring of its refinement.'
+    - name: Singularity.Charts.map_mem_of_mem_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(c): an isometric automorphism mapping an affine model into a Hensel closed ring maps its local ring into it.'
+    - name: Singularity.Charts.IsToricRefinement.image_chartHensel_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(c): an isometric h with h(R[a]) and h(z_i)/z_i in H(C2, a) for a toric refinement C2 maps H(C2, a) into itself and has h(z2_j)/z2_j in H(C2, a).'
+    - name: Singularity.Charts.IsToricRefinement.isStableAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(c): if g and its inverse map R[a] into H(C2, a) and z_i to z_i times an element of H(C2, a), then g is stable at the toric refinement C2.'
+    - name: Singularity.Charts.IsStableAt.toricRefinement
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(d): a flow stable at a chart is stable at each toric refinement of the chart.'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open

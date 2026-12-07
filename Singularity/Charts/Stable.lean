@@ -7,7 +7,7 @@ import Singularity.Charts.HensClosure
 /-!
 # Toric refinements and stability
 
-This file states Definition 20.3.2 of Volume 10, the toric refinements of a monomial chart, and proves Lemma 20.3.3(b): the inverse of a generic flow that is stable at a chart is a generic flow stable at the chart (`Charts.IsGenericFlow.symm`, `Charts.IsStableAt.symm`, `Charts.IsStableAt.symm_isGenericFlow`). Stability of a generic flow at a chart (Definition 20.3.1) is `Charts.IsStableAt` in `Singularity.Statements.StableChart`, which Statement C uses. A toric refinement of a chart `C = (R; z; y; w)` with `r` monomial coordinates is a chart `C' = (R'; z'; y; w')` with the same non-monomial coordinates such that:
+This file states Definition 20.3.2 of Volume 10, the toric refinements of a monomial chart, and proves Lemma 20.3.3(b) to (d): the inverse of a generic flow that is stable at a chart is a generic flow stable at the chart (`Charts.IsGenericFlow.symm`, `Charts.IsStableAt.symm`, `Charts.IsStableAt.symm_isGenericFlow`), stability at a toric refinement follows from the conditions on generators of (c) (`Charts.IsToricRefinement.isStableAt`), and a flow stable at a chart is stable at each of its toric refinements (`Charts.IsStableAt.toricRefinement`). Stability of a generic flow at a chart (Definition 20.3.1) is `Charts.IsStableAt` in `Singularity.Statements.StableChart`, which Statement C uses. A toric refinement of a chart `C = (R; z; y; w)` with `r` monomial coordinates is a chart `C' = (R'; z'; y; w')` with the same non-monomial coordinates such that:
 
 * (T1) `z'_1, …, z'_r ∈ L` have `|z'_j| < 1`, and `z_i = ∏_j z'_j ^ M_ij` for a matrix `M ∈ ℕ^(r × r)` with `det M = ±1`;
 * (T2) `R'` is the local ring of `R[z']` at its centre `{f ∈ R[z'] : |f| < 1}`;
@@ -114,6 +114,160 @@ theorem IsStableAt.symm_isGenericFlow {L : IntermediateField k (HahnSeries ℝ �
     IsGenericFlow (fun g => IsIsometric g ∧ IsNearIdentityOn k g) L a g.symm ∧
       IsStableAt C a g.symm :=
   ⟨hgen.symm ⟨hgen.1.1.symm, hgen.1.2.symm hgen.1.1⟩, h.symm hgen.1.1⟩
+
+/-- In a commutative group, if the products `∏_j x_j ^ M_ij` lie in a subgroup `S` for a square matrix `M` over `ℕ` with determinant `±1`, then each `x_j` lies in `S`: with `N = M⁻¹` over `ℤ`, `x_j = ∏_i (∏_l x_l ^ M_il) ^ N_ji`. -/
+theorem mem_of_prod_pow_mem {G : Type*} [CommGroup G] {S : Subgroup G} {r : ℕ} {x : Fin r → G}
+    {M : Matrix (Fin r) (Fin r) ℕ} (hM : IsUnit (M.map (Nat.cast : ℕ → ℤ)).det)
+    (h : ∀ i, ∏ j, x j ^ M i j ∈ S) (j : Fin r) : x j ∈ S := by
+  set M' := M.map (Nat.cast : ℕ → ℤ)
+  have zs : ∀ (b : G) (s : Finset (Fin r)) (f : Fin r → ℤ), b ^ (∑ i ∈ s, f i) = ∏ i ∈ s, b ^ f i := by
+    intro b s f
+    induction s using Finset.cons_induction with
+    | empty => simp
+    | cons i s _ ih => rw [Finset.sum_cons, Finset.prod_cons, zpow_add, ih]
+  have key : x j = ∏ i, (∏ l, x l ^ M i l) ^ (M'⁻¹ j i) := by
+    calc x j = ∏ l, x l ^ ((1 : Matrix (Fin r) (Fin r) ℤ) j l) := by
+          rw [Fintype.prod_eq_single j fun l hl => by rw [Matrix.one_apply_ne' hl, zpow_zero],
+            Matrix.one_apply_eq, zpow_one]
+      _ = ∏ l, x l ^ ((M'⁻¹ * M') j l) := by rw [Matrix.nonsing_inv_mul M' hM]
+      _ = ∏ i, (∏ l, x l ^ M i l) ^ (M'⁻¹ j i) := by
+          simp_rw [Matrix.mul_apply, zs, ← Finset.prod_zpow]
+          rw [Finset.prod_comm]
+          refine Finset.prod_congr rfl fun i _ => Finset.prod_congr rfl fun l _ => ?_
+          rw [← zpow_natCast, ← zpow_mul, mul_comm]
+          simp [M']
+  rw [key]
+  exact Subgroup.prod_mem _ fun i _ => Subgroup.zpow_mem _ (h i) _
+
+/-- Lemma 20.3.3(a) of Volume 10, first part: the ring `R` of `C` lies in the ring `R'` of `C.refine z' w'`. -/
+theorem Chart.ring_subset_refine (C : Chart k κ) (z' : Fin C.r → HahnSeries ℝ κ)
+    (w' : Fin C.s → HahnSeries ℝ κ) : C.ring ⊆ (C.refine z' w').ring := by
+  rintro f ⟨a, ha, s, hs, h1, rfl⟩
+  exact ⟨a, Algebra.subset_adjoin (Or.inl ha), s, Algebra.subset_adjoin (Or.inl hs), h1, rfl⟩
+
+/-- An isometric automorphism `g` that maps an affine model `A` into a Hensel closed subring `H` maps the local ring `R_A` into `H`: for `f / u` with `|u| = 1`, `g(u) ∈ H` has absolute value `1`, so `g(u)⁻¹ ∈ H`. -/
+theorem map_mem_of_mem_localRing {A : Subalgebra k (HahnSeries ℝ κ)}
+    {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (hg : IsIsometric g) {H : Subring (HahnSeries ℝ κ)}
+    (hH : IsHenselClosed H) (hA : ∀ x ∈ A, g x ∈ H) {f : HahnSeries ℝ κ} (hf : f ∈ localRing A) :
+    g f ∈ H := by
+  obtain ⟨a, ha, s, hs, h1, rfl⟩ := hf
+  rw [map_div₀, div_eq_mul_inv]
+  exact H.mul_mem (hA a ha) (hH.1 _ (hA s hs) (by rw [hg, h1]))
+
+/-- Lemma 20.3.3(c) of Volume 10, for one automorphism: let `C.refine z' w'` be a toric refinement of `C` with `z_i ≠ 0`, put `H' = H(C.refine z' w', a)`, and let `h` be an isometric automorphism with `h(R ∪ a) ⊆ H'` and `h(z_i) / z_i ∈ H'` for all `i`. Then `h(H') ⊆ H'` and `h(z'_j) / z'_j ∈ H'` for all `j`. The quotients `h(z'_j) / z'_j = ∏_i (h(z_i) / z_i) ^ N_ji` lie in `H'` because the elements `x ≠ 0` with `h(x) / x ∈ H'` form a group (`mem_of_prod_pow_mem`). -/
+theorem IsToricRefinement.image_chartHensel_subset {L : IntermediateField k (HahnSeries ℝ κ)}
+    {C : Chart k κ} {z' : Fin C.r → HahnSeries ℝ κ} {w' : Fin C.s → HahnSeries ℝ κ}
+    {M : Matrix (Fin C.r) (Fin C.r) ℕ} (hT : IsToricRefinement L C z' w' M) (hz : ∀ i, C.z i ≠ 0)
+    {N : ℕ} {a : Fin N → HahnSeries ℝ κ} {h : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ}
+    (hh : IsIsometric h) (hR : ∀ f ∈ C.ring ∪ Set.range a, h f ∈ chartHensel (C.refine z' w') a)
+    (hq : ∀ i, h (C.z i) / C.z i ∈ chartHensel (C.refine z' w') a) :
+    h '' chartHensel (C.refine z' w') a ⊆ chartHensel (C.refine z' w') a ∧
+      ∀ j, h (z' j) / z' j ∈ chartHensel (C.refine z' w') a := by
+  obtain ⟨H, hH⟩ : ∃ H, H = hensClosure (Subring.closure ((C.refine z' w').ring ∪ Set.range a)) :=
+    ⟨_, rfl⟩
+  have hcs : chartHensel (C.refine z' w') a = H := by rw [hH]; rfl
+  rw [hcs] at hR hq ⊢
+  have hHc : IsHenselClosed H := by rw [hH]; exact isHenselClosed_hensClosure _
+  have hD : ∀ f ∈ (C.refine z' w').ring ∪ Set.range a, f ∈ H := fun f hf => by
+    rw [hH]; exact le_hensClosure _ (Subring.subset_closure hf)
+  have hzR : ∀ j, z' j ∈ (C.refine z' w').ring := fun j =>
+    ⟨z' j, Algebra.subset_adjoin (Or.inr ⟨j, rfl⟩), 1, Subalgebra.one_mem _, by simp, by simp⟩
+  have hz' : ∀ j, z' j ≠ 0 := by
+    intro j hj
+    have hcol : ∀ i, M i j = 0 := by
+      intro i
+      by_contra hne
+      exact hz i (by
+        rw [hT.z_eq i]
+        exact Finset.prod_eq_zero (Finset.mem_univ j) (by rw [hj, zero_pow hne]))
+    have hdet := hT.isUnit_det
+    rw [Matrix.det_eq_zero_of_column_eq_zero j fun i => by simp [hcol i]] at hdet
+    exact not_isUnit_zero hdet
+  let S : Subgroup (HahnSeries ℝ κ)ˣ :=
+    { carrier := {v | h (v : HahnSeries ℝ κ) / v ∈ H}
+      mul_mem' := fun {u v} hu hv => by
+        simp only [Set.mem_ofPred_eq, Units.val_mul, map_mul] at hu hv ⊢
+        rw [mul_div_mul_comm]
+        exact H.mul_mem hu hv
+      one_mem' := by
+        simp only [Set.mem_ofPred_eq, Units.val_one, map_one, div_one]
+        exact H.one_mem
+      inv_mem' := fun {v} hv => by
+        simp only [Set.mem_ofPred_eq, Units.val_inv_eq_inv_val, map_inv₀] at hv ⊢
+        rw [inv_div_inv, ← inv_div]
+        refine hHc.1 _ hv ?_
+        rw [map_div₀, hh, div_self ((Valuation.ne_zero_iff _).2 v.ne_zero)] }
+  have hq' : ∀ j, h (z' j) / z' j ∈ H := by
+    intro j
+    have := mem_of_prod_pow_mem (S := S) (x := fun j => Units.mk0 (z' j) (hz' j))
+      hT.isUnit_det (fun i => by
+        show h ((∏ j, Units.mk0 (z' j) (hz' j) ^ M i j : (HahnSeries ℝ κ)ˣ) : HahnSeries ℝ κ) /
+          ((∏ j, Units.mk0 (z' j) (hz' j) ^ M i j : (HahnSeries ℝ κ)ˣ) : HahnSeries ℝ κ) ∈ H
+        simp only [Units.coe_prod, Units.val_pow_eq_pow_val, Units.val_mk0]
+        rw [← hT.z_eq i]
+        exact hq i) j
+    exact this
+  have hmodel : ∀ x ∈ (C.refine z' w').model, h x ∈ H := by
+    intro x hx
+    change x ∈ Algebra.adjoin k _ at hx
+    induction hx using Algebra.adjoin_induction with
+    | mem x hx =>
+      rcases hx with hx | ⟨j, rfl⟩
+      · exact hR x (Or.inl ⟨x, hx, 1, Subalgebra.one_mem _, by simp, by simp⟩)
+      · rw [← div_mul_cancel₀ (h (z' j)) (hz' j)]
+        exact H.mul_mem (hq' j) (hD _ (Or.inl (hzR j)))
+    | algebraMap c =>
+      exact hR _ (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, 1, Subalgebra.one_mem _, by simp,
+        by simp⟩)
+    | add x y _ _ hx hy => rw [map_add]; exact H.add_mem hx hy
+    | mul x y _ _ hx hy => rw [map_mul]; exact H.mul_mem hx hy
+  have hcl : Subring.closure ((C.refine z' w').ring ∪ Set.range a) ≤
+      H.map (h.symm : HahnSeries ℝ κ →+* HahnSeries ℝ κ) := by
+    refine Subring.closure_le.2 fun f hf => ?_
+    rw [SetLike.mem_coe, Subring.mem_map_equiv, RingEquiv.symm_symm]
+    rcases hf with hf | ⟨i, rfl⟩
+    · exact map_mem_of_mem_localRing hh hHc hmodel hf
+    · exact hR _ (Or.inr ⟨i, rfl⟩)
+  have hle := hensClosure_le hcl (hHc.map hh.symm)
+  rw [← hH] at hle
+  refine ⟨?_, hq'⟩
+  rintro _ ⟨x, hx, rfl⟩
+  have := hle hx
+  rwa [Subring.mem_map_equiv, RingEquiv.symm_symm] at this
+
+/-- Lemma 20.3.3(c) of Volume 10: let `C.refine z' w'` be a toric refinement of `C` with `z_i ≠ 0`, and let `g` be an isometric automorphism such that, for `h = g` and `h = g⁻¹`, `h(R[a]) ⊆ H(C.refine z' w', a)` and `h(z_i) / z_i ∈ H(C.refine z' w', a)` for every `i`. Then `g` is stable at `C.refine z' w'`. -/
+theorem IsToricRefinement.isStableAt {L : IntermediateField k (HahnSeries ℝ κ)} {C : Chart k κ}
+    {z' : Fin C.r → HahnSeries ℝ κ} {w' : Fin C.s → HahnSeries ℝ κ}
+    {M : Matrix (Fin C.r) (Fin C.r) ℕ} (hT : IsToricRefinement L C z' w' M) (hz : ∀ i, C.z i ≠ 0)
+    {N : ℕ} {a : Fin N → HahnSeries ℝ κ} {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ}
+    (hg : IsIsometric g)
+    (hR : ∀ f ∈ C.ring ∪ Set.range a, g f ∈ chartHensel (C.refine z' w') a)
+    (hR' : ∀ f ∈ C.ring ∪ Set.range a, g.symm f ∈ chartHensel (C.refine z' w') a)
+    (hq : ∀ i, g (C.z i) / C.z i ∈ chartHensel (C.refine z' w') a)
+    (hq' : ∀ i, g.symm (C.z i) / C.z i ∈ chartHensel (C.refine z' w') a) :
+    IsStableAt (C.refine z' w') a g := by
+  obtain ⟨h1, h2⟩ := hT.image_chartHensel_subset hz hg hR hq
+  obtain ⟨h1', -⟩ := hT.image_chartHensel_subset hz hg.symm hR' hq'
+  exact ⟨subset_antisymm h1 fun x hx => ⟨g.symm x, h1' ⟨x, hx, rfl⟩, g.apply_symm_apply x⟩, h2⟩
+
+/-- Lemma 20.3.3(d) of Volume 10: if an isometric automorphism `g` is stable at the chart `C` with `z_i ≠ 0`, it is stable at every toric refinement `C.refine z' w'` of `C`. Since `R ⊆ R'`, `H(C, a) ⊆ H(C.refine z' w', a)`, and by Lemma 20.3.3(b) the hypotheses of (c) hold for `g` and `g⁻¹`. -/
+theorem IsStableAt.toricRefinement {L : IntermediateField k (HahnSeries ℝ κ)} {C : Chart k κ}
+    {z' : Fin C.r → HahnSeries ℝ κ} {w' : Fin C.s → HahnSeries ℝ κ}
+    {M : Matrix (Fin C.r) (Fin C.r) ℕ} (hT : IsToricRefinement L C z' w' M) (hz : ∀ i, C.z i ≠ 0)
+    {N : ℕ} {a : Fin N → HahnSeries ℝ κ} {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ}
+    (hg : IsIsometric g) (h : IsStableAt C a g) : IsStableAt (C.refine z' w') a g := by
+  have hsub : chartHensel C a ⊆ chartHensel (C.refine z' w') a :=
+    hensClosure_mono (Subring.closure_mono
+      (Set.union_subset_union_left _ (C.ring_subset_refine z' w')))
+  have hRH : ∀ f ∈ C.ring ∪ Set.range a, f ∈ chartHensel C a := fun f hf =>
+    le_hensClosure _ (Subring.subset_closure hf)
+  have hs := h.symm hg
+  refine hT.isStableAt hz hg (fun f hf => hsub ?_) (fun f hf => hsub ?_) (fun i => hsub (h.2 i))
+    (fun i => hsub (hs.2 i))
+  · rw [← h.1]
+    exact Set.mem_image_of_mem _ (hRH f hf)
+  · rw [← hs.1]
+    exact Set.mem_image_of_mem _ (hRH f hf)
 
 end Charts
 
