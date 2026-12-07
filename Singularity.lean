@@ -31,6 +31,7 @@ import Singularity.Statements.Reduction
 import Singularity.Statements.FramePatching
 import Singularity.Frames.GlobalR
 import Singularity.Frames.StableIdeals
+import Singularity.Frames.CubeMaps
 import Singularity.Frames.CubeRestrict
 import Singularity.Frames.Lex
 import Singularity.Frames.OneBlowup
