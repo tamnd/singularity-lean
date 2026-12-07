@@ -12,7 +12,7 @@ import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 Let `A` be a Noetherian ring, let `q` be a prime ideal such that `A_q` is regular, and let `F_0, ..., F_{r-1} ∈ q`. Let `D_0, ..., D_{r-1}` be derivations of `A` with `D_i F_j = 0` for `j < i` and `D_i F_i ∉ q`. Then `A_q / (F_0, ..., F_{r-1})` is a regular local ring. This is the local form of the Jacobian criterion ([Mat89, Theorem 30.3]). The proof is an induction on `r`. The derivations `D_1, ..., D_{r-1}` descend to `A / (F_0)`, and the case of one equation (`Singularity.Algebra.isRegularLocalRing_localization_quotient_of_derivation`) starts the induction.
 
-For a polynomial ring `k[X_i : i ∈ σ]` over a field, take the `r × r` Jacobian matrix `J = (∂F_i/∂X_{e j})`. The derivations `D_i = ∑_l adj(J)_{l i} ∂/∂X_{e l}` have `D_i F_j = det J` if `j = i` and `D_i F_j = 0` otherwise.
+For derivations `δ_0, ..., δ_{r-1}` of `A`, take the matrix `M = (δ_j F_i)`. The derivations `D_i = ∑_l adj(M)_{l i} δ_l` have `D_i F_j = det M` if `j = i` and `D_i F_j = 0` otherwise. For a polynomial ring `k[X_i : i ∈ σ]` over a field, take the `r × r` Jacobian matrix `J = (∂F_i/∂X_{e j})`. The derivations `D_i = ∑_l adj(J)_{l i} ∂/∂X_{e l}` have `D_i F_j = det J` if `j = i` and `D_i F_j = 0` otherwise.
 
 ## Main results
 
@@ -21,6 +21,9 @@ For a polynomial ring `k[X_i : i ∈ σ]` over a field, take the `r × r` Jacobi
 * `Singularity.Algebra.isRegularLocalRing_quotient_of_derivations`: the ring `A_q / (F_0, ..., F_{r-1})` is a regular local ring.
 * `Singularity.Algebra.isRegularLocalRing_localization_quotient_of_derivations`: the localization of `A / (F_0, ..., F_{r-1})` at the image of `q` is a regular local ring.
 * `Singularity.Algebra.mem_regularLocus_quotient_of_derivations`: if `A` is a regular ring, then each prime of `A / (F_0, ..., F_{r-1})` that contains no image of `D_i F_i` is in the regular locus.
+* `Singularity.Algebra.derivation_sum_apply`: a finite sum of derivations is evaluated termwise.
+* `Singularity.Algebra.adjugateDerivation`: for derivations `δ_j` and elements `F_i`, the derivations `D_i = ∑_l adj(M)_{l i} δ_l` with `M = (δ_j F_i)` have `D_i F_j = det M` if `j = i` and `0` otherwise.
+* `Singularity.Algebra.regularLocus_quotient_of_derivationMatrix`: if `A` is a regular ring, then each prime of `A / (F_0, ..., F_{r-1})` that does not contain the image of `det (δ_j F_i)` is in the regular locus.
 * `Singularity.Algebra.regularLocus_quotient_of_jacobian`: each prime of `k[X] / (F_0, ..., F_{r-1})` that does not contain the image of an `r × r` minor of the Jacobian matrix is in the regular locus.
 
 ## References
@@ -166,6 +169,51 @@ theorem mem_regularLocus_quotient_of_derivations [IsRegularRing A] {r : ℕ} (F 
   intro _ h
   exact h
 
+/-- A finite sum of derivations is evaluated termwise. -/
+theorem derivation_sum_apply {M : Type*} [AddCommGroup M] [Module A M] [Module k M]
+    [IsScalarTower k A M] {ι : Type*} (s : Finset ι) (f : ι → Derivation k A M) (x : A) :
+    (∑ l ∈ s, f l) x = ∑ l ∈ s, f l x := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, Derivation.add_apply, ih]
+
+/-- The matrix of the values `δ_j (F_i)` of derivations `δ_0, ..., δ_{r-1}` on elements `F_0, ..., F_{r-1}`. The entry at `(i, j)` is `δ_j (F_i)`. -/
+def derivationMatrix {r : ℕ} (δ : Fin r → Derivation k A A) (F : Fin r → A) :
+    Matrix (Fin r) (Fin r) A :=
+  Matrix.of fun i j => δ j (F i)
+
+/-- The derivation `D_i = ∑_l adj(M)_{l i} δ_l`, where `M` is the matrix of the values `δ_j (F_i)`. -/
+noncomputable def adjugateDerivation {r : ℕ} (δ : Fin r → Derivation k A A) (F : Fin r → A)
+    (i : Fin r) : Derivation k A A :=
+  ∑ l, (derivationMatrix δ F).adjugate l i • δ l
+
+/-- The derivation `D_i` sends `F_j` to the determinant of the matrix `δ_l (F_m)` if `j = i`, and to `0` if `j ≠ i`. -/
+theorem adjugateDerivation_apply {r : ℕ} (δ : Fin r → Derivation k A A) (F : Fin r → A)
+    (i j : Fin r) :
+    adjugateDerivation δ F i (F j) = if j = i then (derivationMatrix δ F).det else 0 := by
+  have h := congrFun (congrFun (Matrix.mul_adjugate (derivationMatrix δ F)) j) i
+  rw [Matrix.mul_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_one,
+    mul_zero] at h
+  rw [← h, adjugateDerivation, derivation_sum_apply]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  rw [Derivation.smul_apply, smul_eq_mul, mul_comm]
+  rfl
+
+/-- The Jacobian criterion for derivations. Let `A` be a regular ring, let `F_0, ..., F_{r-1} ∈ A` and let `δ_0, ..., δ_{r-1}` be derivations of `A`. Each prime of `A / (F_0, ..., F_{r-1})` that does not contain the image of the determinant of the matrix `δ_j (F_i)` is in the regular locus of `A / (F_0, ..., F_{r-1})`. -/
+theorem regularLocus_quotient_of_derivationMatrix [IsRegularRing A] {r : ℕ}
+    (δ : Fin r → Derivation k A A) (F : Fin r → A) :
+    (PrimeSpectrum.basicOpen (Ideal.Quotient.mk (span (Set.range F))
+      (derivationMatrix δ F).det) : Set (PrimeSpectrum (A ⧸ span (Set.range F)))) ⊆
+      regularLocus (A ⧸ span (Set.range F)) := by
+  intro P hP
+  rw [SetLike.mem_coe, PrimeSpectrum.mem_basicOpen] at hP
+  refine mem_regularLocus_quotient_of_derivations F (adjugateDerivation δ F)
+    (fun i j hij => ?_) P (fun i => ?_)
+  · rw [adjugateDerivation_apply, ite_eq_right (ne_of_lt hij)]
+  · rw [adjugateDerivation_apply, ite_eq_left rfl]
+    exact hP
+
 end Derivations
 
 section Polynomial
@@ -177,44 +225,26 @@ variable {k : Type*} [Field k] {σ : Type*}
 /-- The Jacobian matrix of `F_0, ..., F_{r-1}` for the variables `X_{e 0}, ..., X_{e (r-1)}`. The entry at `(i, j)` is `∂F_i/∂X_{e j}`. -/
 noncomputable def jacobianMatrix {r : ℕ} (F : Fin r → MvPolynomial σ k) (e : Fin r → σ) :
     Matrix (Fin r) (Fin r) (MvPolynomial σ k) :=
-  Matrix.of fun i j => pderiv (e j) (F i)
+  derivationMatrix (fun j => pderiv (e j)) F
 
 /-- The derivation `D_i = ∑_l adj(J)_{l i} ∂/∂X_{e l}` of `k[X]`, where `J` is the Jacobian matrix of `F` for the variables `X_{e l}`. -/
 noncomputable def jacobianDerivation {r : ℕ} (F : Fin r → MvPolynomial σ k) (e : Fin r → σ)
     (i : Fin r) : Derivation k (MvPolynomial σ k) (MvPolynomial σ k) :=
-  ∑ l, (jacobianMatrix F e).adjugate l i • pderiv (e l)
+  adjugateDerivation (fun j => pderiv (e j)) F i
 
 /-- The derivation `D_i` sends `F_j` to the Jacobian determinant if `j = i`, and to `0` if `j ≠ i`. -/
 theorem jacobianDerivation_apply {r : ℕ} (F : Fin r → MvPolynomial σ k) (e : Fin r → σ)
     (i j : Fin r) :
-    jacobianDerivation F e i (F j) = if j = i then (jacobianMatrix F e).det else 0 := by
-  have hsum : ∀ (s : Finset (Fin r)) (f : Fin r → Derivation k (MvPolynomial σ k)
-      (MvPolynomial σ k)) (x : MvPolynomial σ k), (∑ l ∈ s, f l) x = ∑ l ∈ s, f l x := by
-    intro s f x
-    induction s using Finset.induction_on with
-    | empty => simp
-    | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, Derivation.add_apply, ih]
-  have h := congrFun (congrFun (Matrix.mul_adjugate (jacobianMatrix F e)) j) i
-  rw [Matrix.mul_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_one,
-    mul_zero] at h
-  rw [← h, jacobianDerivation, hsum]
-  refine Finset.sum_congr rfl fun l _ => ?_
-  rw [Derivation.smul_apply, smul_eq_mul, mul_comm]
-  rfl
+    jacobianDerivation F e i (F j) = if j = i then (jacobianMatrix F e).det else 0 :=
+  adjugateDerivation_apply _ F i j
 
 /-- The Jacobian criterion for several equations in affine space. Let `k` be a field, let `σ` be a finite set, let `F_0, ..., F_{r-1} ∈ k[X_i : i ∈ σ]`, and let `e 0, ..., e (r-1) ∈ σ`. Each prime of `k[X] / (F_0, ..., F_{r-1})` that does not contain the image of the minor `det (∂F_i/∂X_{e j})` is in the regular locus of `k[X] / (F_0, ..., F_{r-1})`. -/
 theorem regularLocus_quotient_of_jacobian [Finite σ] {r : ℕ} (F : Fin r → MvPolynomial σ k)
     (e : Fin r → σ) :
     (PrimeSpectrum.basicOpen (Ideal.Quotient.mk (span (Set.range F))
       (jacobianMatrix F e).det) : Set (PrimeSpectrum (MvPolynomial σ k ⧸ span (Set.range F)))) ⊆
-      regularLocus (MvPolynomial σ k ⧸ span (Set.range F)) := by
-  intro P hP
-  rw [SetLike.mem_coe, PrimeSpectrum.mem_basicOpen] at hP
-  refine mem_regularLocus_quotient_of_derivations F (jacobianDerivation F e)
-    (fun i j hij => ?_) P (fun i => ?_)
-  · rw [jacobianDerivation_apply, ite_eq_right (ne_of_lt hij)]
-  · rw [jacobianDerivation_apply, ite_eq_left rfl]
-    exact hP
+      regularLocus (MvPolynomial σ k ⧸ span (Set.range F)) :=
+  regularLocus_quotient_of_derivationMatrix _ F
 
 end Polynomial
 

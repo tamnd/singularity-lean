@@ -51,8 +51,8 @@ theorem isRegularRing_of_submersivePresentation {ι σ : Type*} [Finite ι] [Fin
   have hdet : (jacobianMatrix F e).det = P.jacobiMatrix.det := by
     have hJ : jacobianMatrix F e = (P.jacobiMatrix.reindex eσ.symm eσ.symm).transpose := by
       ext i j
-      simp only [jacobianMatrix, Matrix.of_apply, Matrix.transpose_apply, Matrix.reindex_apply,
-        Matrix.submatrix_apply, Equiv.symm_symm, P.jacobiMatrix_apply, F, e]
+      simp only [jacobianMatrix, derivationMatrix, Matrix.of_apply, Matrix.transpose_apply,
+        Matrix.reindex_apply, Matrix.submatrix_apply, Equiv.symm_symm, P.jacobiMatrix_apply, F, e]
     rw [hJ, Matrix.det_transpose, Matrix.det_reindex_self]
   let φ : (MvPolynomial ι k ⧸ span (Set.range F)) ≃+* S :=
     (Ideal.quotEquivOfEq hF).trans P.quotientEquiv.toRingEquiv
