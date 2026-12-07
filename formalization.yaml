@@ -1219,6 +1219,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.1.6(4): on a locally Noetherian scheme, |J|_w < 1 if and only if the centre of w is in the support of J. BethPoint has no kernel point, so the second half is idealNorm_eq_zero_iff: |J|_w = 0 if and only if the stalk of J is in the kernel of the seminorm.'
+    - name: Singularity.LinkPoint.isOpen_tube_of_isClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.8(1) for the identity model W = X: on a locally Noetherian scheme, the points of the normalized link centred in a closed set F form an open set, namely the set where the vanishing ideal of F has norm less than 1. Other models need Theorem 7.3.5.'
+    - name: Singularity.LinkPoint.isClosed_tube_of_isOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.8(2) for the identity model W = X: the points of the normalized link centred in an open set form a closed set.'
     - name: Singularity.LinkPoint.eq_of_idealNorm_eq
       kind: theorem
       status: proved
