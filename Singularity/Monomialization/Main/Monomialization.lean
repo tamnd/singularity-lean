@@ -4,7 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 import Mathlib.RingTheory.Valuation.LocalSubring
-import Singularity.Monomialization.Main.OneVariableStep
+import Singularity.Monomialization.Induction.Main
 import Singularity.Statements.Monomialization
 
 /-!
@@ -32,7 +32,7 @@ The book reads Theorem 13.1.11 for the abstract valued field `(K, |·|)`. Local 
 
 ## What is not proved
 
-The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Lemma 13.1.8 (`MonomialDivisors`), Lemma 13.2.5 (`OneModelSuffices`), Proposition 14.3.5(b) (`OneVariablePropertyOfStates`), Corollary 14.4.2 (`LMOfOneVariableTerminal`), Theorem 17.2.3 (`TerminalPairOfUnbounded`) and Theorem 17.3.2 (`ResolvingChartsOfStatements`), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`) and Theorem 13.1.11 (`StatementMOfLM`).
+The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Lemma 13.1.8 (`MonomialDivisors`), Lemma 13.2.5 (`OneModelSuffices`), Proposition 14.3.5(b) (`OneVariablePropertyOfStates`), Theorem 13.4.5 (`LMOfCorankZero`), which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`), Theorem 17.2.3 (`TerminalPairOfUnbounded`) and Theorem 17.3.2 (`ResolvingChartsOfStatements`), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`) and Theorem 13.1.11 (`StatementMOfLM`).
 -/
 
 open NNReal
@@ -56,12 +56,12 @@ def StatementMOfLM (k : Type u) [Field k] : Prop :=
               ∃ (_ : IsRegularLocalRing R) (s : Finset R), IsRegularSystemOfParameters s ∧
                 ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ s, (x : K) ^ e x
 
-/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Lemmas 13.1.8 and 13.2.5, Proposition 14.3.5(b), Corollary 14.4.2 and Theorems 17.2.3 and 17.3.2, which give Corollary 17.4.2, then Proposition 14.1.1(b) and Theorem 13.1.11. -/
+/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Lemmas 13.1.8 and 13.2.5, Theorem 13.4.5, Proposition 14.3.5(b) and Theorems 17.2.3 and 17.3.2, which give Corollary 17.4.2, then Proposition 14.1.1(b) and Theorem 13.1.11. -/
 structure MonomializationInputs (p n : ℕ) (k : Type u) [Field k] [PerfectField k] [CharP k p] :
     Prop where
-  /-- Corollary 14.4.2 in every big field. -/
-  lmOfOneVariableTerminal :
-    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → LMOfOneVariableTerminal k κ n
+  /-- Theorem 13.4.5 in every big field, which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`). -/
+  lmOfCorankZero :
+    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → LMOfCorankZero k κ
   /-- Lemma 13.1.8(d) in every big field. -/
   monomialDivisors :
     ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → MonomialDivisors k κ
@@ -154,8 +154,8 @@ theorem monomialization_of_perfect {p n : ℕ} (k : Type u) [Field k] [PerfectFi
     rw [AlgHom.fieldRange_eq_map, ← ht, IntermediateField.adjoin_map]
     exact IntermediateField.fg_adjoin_of_finite (t.finite_toSet.image σ)
   have hLM : HasLM σ.fieldRange :=
-    lm_of_statements (h.lmOfOneVariableTerminal κ hκ) (h.monomialDivisors κ hκ)
-      (h.oneModelSuffices κ hκ) (h.oneVariablePropertyOfStates κ hκ)
+    lm_of_statements (lm_of_oneVariable_terminal (h.lmOfCorankZero κ hκ) n)
+      (h.monomialDivisors κ hκ) (h.oneModelSuffices κ hκ) (h.oneVariablePropertyOfStates κ hκ)
       (h.resolvingChartsOfStatements κ hκ) (h.terminalPairOfUnbounded κ hκ)
       (fun d hd hd' => ⟨(hOX d hd hd').1 κ hκ, (hOX d hd hd').2 κ hκ⟩) (hT κ hκ)
       (Algebra.trdeg k K).toNat

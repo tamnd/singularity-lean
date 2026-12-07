@@ -33,7 +33,7 @@ The proof of Corollary 17.4.2 checks the hypotheses of Corollary 14.4.2. The one
 
 ## What is not proved
 
-The six results above that are definitions are named inputs, and the book proves each of them. Lemmas 13.1.8 and 13.2.5 belong to Chapter 13, Proposition 14.3.5 and Corollary 14.4.2 to Chapter 14, and Theorems 17.2.3 and 17.3.2 to Sections 17.1 to 17.3.
+The six results above that are definitions are named inputs, and the book proves each of them. Corollary 14.4.2 is proved from Theorem 13.4.5 in `Induction/Main.lean` (`lm_of_oneVariable_terminal`). Lemmas 13.1.8 and 13.2.5 belong to Chapter 13, Proposition 14.3.5 and Corollary 14.4.2 to Chapter 14, and Theorems 17.2.3 and 17.3.2 to Sections 17.1 to 17.3.
 -/
 
 open NNReal
@@ -67,7 +67,7 @@ def OneVariablePropertyOfStates (d : ℕ) : Prop :=
       Algebra.trdeg k l = d → absVal U < 1 → HasLM (adjoinOne l U)) →
     OneVariableProperty k κ d
 
-/-- Corollary 14.4.2, the induction with Chapter 13, in the big field `Ω = κ((t^ℝ))`: fix `n ≥ 1`. If `OV_d` holds for `1 ≤ d ≤ n - 1` and every function field in `Ω` of positive corank and transcendence degree at most `n` has a terminal pair, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. The book proves this from Theorem 14.4.1 and Theorem 13.4.5, and the main line does not prove it yet. -/
+/-- Corollary 14.4.2, the induction with Chapter 13, in the big field `Ω = κ((t^ℝ))`: fix `n ≥ 1`. If `OV_d` holds for `1 ≤ d ≤ n - 1` and every function field in `Ω` of positive corank and transcendence degree at most `n` has a terminal pair, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. The book proves this from Theorem 14.4.1 and Theorem 13.4.5, and so does `lm_of_oneVariable_terminal` of `Induction/Main.lean`, with Theorem 13.4.5 as a named input. -/
 def LMOfOneVariableTerminal (n : ℕ) : Prop :=
   (∀ d, 1 ≤ d → d ≤ n - 1 → OneVariableProperty k κ d) →
     (∀ L : IntermediateField k (HahnSeries ℝ κ), IsFunctionFieldIn L →
