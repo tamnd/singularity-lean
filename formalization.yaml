@@ -52638,3 +52638,23 @@ status:
       kind: statement
       status: known
       note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.1.4 of the handbook: for K / K_0 separable, X = X_0 x_{K_0} K is reduced, separated, of finite type and of the same dimension, Sing X = q^{-1}(Sing X_0), and the base change of a strong resolution of X_0 is a strong resolution of X. The book proves it from Stacks Tags 07EQ, 030U and 0805 and from Matsumura, Theorems 15.1 and 23.7. This is a definition of a proposition, a named hypothesis.'
+    - name: Singularity.coeffDerivation
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 3.3.3 of the handbook: a derivation of k over the integers, applied to the coefficients, is a derivation of k[T]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.absoluteDerivation
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 3.3.3 of the handbook: the absolute derivations of k[T], the partial derivatives and the derivations of a finite p-basis of k applied to the coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.derivation_apply_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Theorem 3.3.6 of the handbook: each derivation of k[T] over the integers into a k[T]-module is the sum of the absolute derivations times its values on the T_i and the b_m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.absoluteJacobianMatrix
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 3.3.3 of the handbook: the absolute Jacobian matrix of g_1, ..., g_r in k[T]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.regularLocus_quotient_of_absoluteJacobian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.6 of the handbook, the regular half for r equations: a prime of k[T]/(g_1, ..., g_r) that does not contain an r by r minor of the absolute Jacobian matrix is in the regular locus. The converse and the Fitting ideal description are not proved. The axioms are propext, Classical.choice and Quot.sound.'
