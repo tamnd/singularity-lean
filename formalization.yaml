@@ -52354,3 +52354,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Positive answers to parts (a), (b) and (c) of Question 8.4.3 for k and n, with Statements M_n(k), F_n(k) and C_n(k), give property (R) at every valuative point of every link frame over k of effective dimension at most n.'
+    - name: Singularity.IsPBasis.isRingPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 3.2 of the handbook: a finite p-basis B of a field K is a p-basis of the ring K, each element is a sum of g_c^p b^c with unique coefficients g_c^p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.existsUnique_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 3.2.11 of the handbook: for a surjection A to A1 of rings of characteristic p whose kernel has a^p = 0, a ring map from K to A1 with prescribed lifts of the p-basis lifts uniquely to A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.orderIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.5 of the handbook: the ideal of the power series of order at least n, the ideal (T)^n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.existsUnique_ringHom_mvPowerSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.5(c) of the handbook: for a finite p-basis x of K and power series P_i with constant terms x_i there is a unique ring map from K to K[[T]] with constant term the identity sending x_i to P_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.ringHomEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.5(c) of the handbook, as a bijection between the ring maps from K to K[[T]] with constant term the identity and the families with constant terms x_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.taylor
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 3.3.2 of the handbook: the absolute Taylor map T_B from K to K[[X_b]], the ring map with constant term the identity and T_B(b) = b + X_b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.eq_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.5(a) of the handbook: uniqueness of the absolute Taylor map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.coeff_single_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.5(a) of the handbook: the coefficient of X_b in T_B(f) is the derivative of f along b for the p-basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.map_eq_C_of_perfectRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.5(d) of the handbook: a ring map from K to K[[T]] with constant term the identity fixes each element of a perfect subfield. The axioms are propext, Classical.choice and Quot.sound.'
