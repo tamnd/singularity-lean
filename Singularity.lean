@@ -68,6 +68,7 @@ import Singularity.Frames.RegularParameters
 import Singularity.Frames.OneBlowupMain
 import Singularity.Frames.ReductionMain
 import Singularity.Frames.PropertyRCases
+import Singularity.Frames.TorusReduction
 import Singularity.Frames.TrivialFrames
 import Singularity.Frames.LogRegularModel
 import Singularity.Frames.NormalModel

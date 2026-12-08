@@ -5006,6 +5006,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 8.4.8, part 2: clause (R1) holds at w for the trivial frame under HasClosedChartsAt, from Proposition 7.3.8(1) (LinkFrame.isOpen_tube) and Lemma 8.4.5 (LinkFrame.levelFibre_eq_singleton).'
+    - name: Singularity.gradedValue
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4 (node SG0V10080K): the graded value max_l v(f_l) of f for a graded ring and a seminorm v, the formula for |f|_{w^T}.'
+    - name: Singularity.gradedValue_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(1) (node SG0V10080K): the graded value is multiplicative when v is bounded by 1, for any injective additive map of the weights into a linearly ordered cancellative monoid. The proof follows the book: the component of fg of weight l0 + m0, for the largest weights l0 and m0 where f and g reach their graded values, has value |f| |g|.'
+    - name: Singularity.gradedSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(1) (node SG0V10080K): the graded value as a multiplicative seminorm.'
+    - name: Singularity.seminormIdeal_gradedSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(2) (node SG0V10080K): an ideal that contains the homogeneous components of its elements has the same norm for the graded seminorm and for v. This replaces the finite homogeneous generators of the book: the norm of an ideal is the supremum over its elements, and each element has graded value equal to the value of one of its components.'
+    - name: Singularity.BethPoint.isValuative_ofSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(3) (node SG0V10080K): the point of X^beth given by a multiplicative norm on the sections over an affine open set (Proposition 7.1.5(4)) is valuative.'
+    - name: Singularity.LinkFrame.sectionWeight
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4 (node SG0V10080K): the sections B_l of weight l over the torus stable affine open set U_x, the sections whose image in the function field lies in K_l.'
+    - name: Singularity.LinkFrame.isInternal_sectionWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4 (node SG0V10080K): the grading B = sum of the B_l of the sections over U_x, from the graded image of B in K and the independence of the K_l.'
+    - name: Singularity.LinkFrame.decompose_mem_of_isGradedBy
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(2) (node SG0V10080K): an additive subgroup of B whose image in K is graded contains the homogeneous components of its elements, so a T-stable ideal of B is a graded ideal.'
+    - name: Singularity.LinkFrame.weightLex
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(1) (node SG0V10080K): the lexicographic order on the weights Z^r, an additive equivalence with Lex (Fin r ->0 Z), the total order compatible with addition of the proof of multiplicativity.'
+    - name: Singularity.LinkFrame.sectionSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4 (node SG0V10080K): the seminorm f -> |f|_w on the sections over U_x, for the centre x of w.'
+    - name: Singularity.LinkFrame.torusSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(1) (node SG0V10080K): the seminorm |f|_{w^T} = max_l |f_l|_w on the sections over U_x at the centre x of w, with the lexicographic order on Z^r.'
+    - name: Singularity.LinkFrame.torusSeminorm_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(1) (node SG0V10080K): w^T is bounded by 1, so it is trivial on k, since k is a field.'
+    - name: Singularity.LinkFrame.eq_zero_of_torusSeminorm_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(1) (node SG0V10080K): w^T is a norm when w is valuative.'
+    - name: Singularity.LinkFrame.torusPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4 (node SG0V10080K): the point w^T of X^beth given by the seminorm w^T on the sections over U_x (Proposition 7.1.5(4)).'
+    - name: Singularity.LinkFrame.idealNorm_torusPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(2) (node SG0V10080K): |J|_{w^T} = |J|_w for every torus invariant ideal sheaf J.'
+    - name: Singularity.LinkFrame.torusLink
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(3) (node SG0V10080K): w^T as a point of the link, with |pi|_{w^T} = |pi|_w = e^(-1) from part 2.'
+    - name: Singularity.LinkFrame.isValuative_torusLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(3) (node SG0V10080K): w^T is valuative when w is.'
+    - name: Singularity.LinkFrame.torusLink_mem_levelFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(3) (node SG0V10080K): w^T lies in the level fibre Fib(w), since every stable ideal is torus invariant. Part 4, the Gauss norm description of w^T on K, needs Lemma 11.1.2(2) and is not proved.'
     - name: Singularity.LinkFrame.isGradedBy_top
       kind: theorem
       status: proved
