@@ -651,6 +651,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Corollary 18.4.2: the leading coefficient D of an approximate flow of radius Lambda is a nonzero derivation with |D g| Lambda^(m0) < |g| for g nonzero, and m0 is a power of p if the flow is iterative.'
+    - name: Singularity.IsApproximateFlow.leadingDerivation_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Corollary 18.4.2: the leading derivation D = theta_(m0) of an approximate flow of radius Lambda, at its leading index m0, satisfies |D g| Lambda^(m0) < |g| for g nonzero.'
+    - name: Singularity.IsApproximateFlow.leadingDerivation_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Corollary 18.4.2 with the leading index named: m0 is positive, D = theta_(m0) is a nonzero derivation with |D g| Lambda^(m0) < |g| for g nonzero, and m0 is a power of p if the flow is iterative.'
     - name: Singularity.IsThick
       kind: definition
       status: proved
