@@ -2407,6 +2407,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Definition 8.2.1 of Volume 10, a boundary pair: a normal integral variety with a nonzero boundary ideal whose complement is regular.'
+    - name: Singularity.IsBoundaryPair.isNowhereDense_support
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The support of the boundary ideal of a boundary pair is nowhere dense.'
+    - name: Singularity.IsBoundaryPair.blowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 8.2.4(1) of Volume 10: a blowup of a boundary pair along an ideal supported in the boundary is integral, projective and an isomorphism off the boundary.'
     - name: Singularity.IsBlowup.isRegularScheme_iff
       kind: theorem
       status: proved
