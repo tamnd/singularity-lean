@@ -183,8 +183,9 @@ theorem linearIndependent_completion_of_le [hp : Fact p.Prime] [CharP k p] {ι :
 theorem IsThicknessConstant.linearIndependent_completion [Fact p.Prime] [CharP k p]
     {B : Finset L} {C : ℝ≥0} (hB : IsPBasis k p B) (hC : IsThicknessConstant L p B C) :
     LinearIndependent (pthPowers (UniformSpace.Completion L) p)
-      fun α : B → Fin p => ((pMonomial B α : L) : UniformSpace.Completion L) :=
-  linearIndependent_completion_of_le hB.1.ne_zero hC.1 hC.2
+      fun α : B → Fin p => ((pMonomial B α : L) : UniformSpace.Completion L) := by
+  classical
+  exact linearIndependent_completion_of_le hB.1.ne_zero hC.1 hC.2
 
 /-- Theorem 16.4.2 of Volume 10, (iii) implies (i): if the `p`-monomials of the finite `p`-basis `B` of `L` are linearly independent over `L̂^p`, then the valuation of `L` has a thickness constant for `B`. -/
 theorem exists_isThicknessConstant_of_linearIndependent_completion [Fact p.Prime] [CharP k p]
