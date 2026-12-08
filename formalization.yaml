@@ -38179,6 +38179,10 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box C1 with models (Volume 9, Theorem 12.4.3, Step 1). Finitely many models, proper and birational over X, give a regular center to each valuation with a center on X, if each of these valuations has local uniformization.'
+    - name: Singularity.ZariskiReduction.isRegularModel_awayChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 24.7.1 of the handbook (map node SG0V102404), a step of the proof. If the basic open set D(b) of an affine model A lies in the regular locus, the chart A[1/b] is regular.'
     - name: Singularity.ZariskiReduction.exists_awayChart_isRegularModel
       kind: theorem
       status: proved

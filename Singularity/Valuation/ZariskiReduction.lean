@@ -12,6 +12,7 @@ This file proves Proposition 24.7.1 of Volume 10 of the handbook (node SG0V10240
 
 ## Main results
 
+* `isRegularModel_awayChart`: if the basic open set `D(b)` of an affine model `A` lies in the regular locus, then the chart `A[1/b]` is regular.
 * `exists_awayChart_isRegularModel`: let `A ⊆ V` be an affine model whose local ring at the centre of `V` is regular. Then there is `f ∈ A` with `1/f ∈ V` such that the chart `A[1/f]` is regular. This is the step of the proof that uses the openness of the regular locus.
 * `exists_finset_isRegularModel_chart`: Proposition 24.7.1.
 
