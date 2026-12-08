@@ -14,7 +14,8 @@ import Singularity.Valuation.GroundFieldTrdeg
 Proposition 17.2.12 of Volume 10 of the handbook, for `Ω` algebraically closed. Let
 `C = (R; x; y; W)` be a monomial chart of a function field `K` in `Ω` with `c ≥ 1` corank
 coordinates. By Lemma 13.3.3(c) the ring `R` is the local ring at the centre of `k[z, θ]`, where
-`z = (x, y, W)` and `θ ∈ R` is a root of a monic `G ∈ k[z][X]` with `|G'(θ)| = 1`. Setting the
+`z = (x, y, W)` and `θ ∈ R` is a root of a monic `G ∈ k[z][X]` with `|G'(θ)| = 1`. As in the
+book, `θ` and `G` may be any such pair. Setting the
 `x` and `y` equal to `0` in the coefficients of `G` gives a monic `G₀ ∈ k[W][X]`, with a Hensel
 root `θ₀ ∈ K^h` near `θ`. Then `l = k(x, y_1, …, y_{c - 1}, W, θ₀)` and `T = y_c` form a terminal
 pair for `K`, with `l ⊆ K^h` and `cork(l) = c - 1`.
@@ -25,7 +26,10 @@ pair for `K`, with `l ⊆ K^h` and `cork(l) = c - 1`.
 * `eq_of_eval_eq_zero_of_absVal_sub_lt_one`: a root `θ` of `G` with `|G'(θ)| = 1` is the only
   root of `G` in the open disc of radius `1` around `θ`.
 * `c_eq_corank_of_isMonomialChart`: condition (C4), `c = cork(K)`.
-* `exists_isTerminalPair_of_isMonomialChart`: Proposition 17.2.12.
+* `exists_isTerminalPair_of_isMonomialChart_of_root`: Proposition 17.2.12, for every `θ` and `G`
+  as in Lemma 13.3.3(c).
+* `exists_isTerminalPair_of_isMonomialChart`: Proposition 17.2.12 for the `θ` and `G` that
+  Lemma 13.3.3(c) constructs.
 * `exists_isTerminalPair_of_corank_pos_of_isMonomialChart`: a function field of positive corank
   with a monomial chart has a terminal pair.
 
@@ -175,19 +179,19 @@ variable [IsAlgClosed (HahnSeries ℝ κ)] {K : IntermediateField k (HahnSeries 
 in `Ω` and `C = (R; x_1, …, x_r; y_1, …, y_c; W_1, …, W_s)` a monomial chart of `K` with `c ≥ 1`.
 Let `θ` and `G` be as in Lemma 13.3.3(c): `θ ∈ R`, `G` is monic with coefficients in
 `k[z] = k[x, y, W]`, `G(θ) = 0`, `|G'(θ)| = 1` and `R` is the local ring at the centre of
-`k[z, θ]`. Here `G` is `q` evaluated at `z`, for a monic `q` with coefficients in the polynomial
+`k[z, θ]`. Here `G` is `q` evaluated at `z`, for any monic `q` with coefficients in the polynomial
 ring over `k` in the coordinates, and `G₀ ∈ k[W][X]` is `q` evaluated at `(0, 0, W)`, the
 polynomial obtained from `G` by setting the `x_i` and `y_j` equal to `0` in its coefficients.
 Then `G₀` has a Hensel root `θ₀` near `θ` over `k[z, θ]`, with `|θ₀ - θ| < 1`; it lies in `K^h`
 and is separable algebraic over `k(W)`. The field
 `l = k(x_1, …, x_r, y_1, …, y_{c - 1}, W_1, …, W_s, θ₀)` and `T = y_c` form a terminal pair
 `(l, T)` for `K`, with `l ⊆ K^h` and `cork(l) = c - 1`. -/
-theorem exists_isTerminalPair_of_isMonomialChart (hK : IsFunctionFieldIn K)
-    (hC : IsMonomialChart K C) (hc : 0 < C.c) :
-    ∃ θ ∈ C.ring, ∃ q : (MvPolynomial C.Idx k)[X], q.Monic ∧
-      (q.map (MvPolynomial.aeval C.coord).toRingHom).eval θ = 0 ∧
-      absVal ((q.map (MvPolynomial.aeval C.coord).toRingHom).derivative.eval θ) = 1 ∧
-      C.ring = localRing (Algebra.adjoin k (insert θ (Set.range C.coord))) ∧
+theorem exists_isTerminalPair_of_isMonomialChart_of_root (hK : IsFunctionFieldIn K)
+    (hC : IsMonomialChart K C) (hc : 0 < C.c) {θ : HahnSeries ℝ κ} (hθR : θ ∈ C.ring)
+    {q : (MvPolynomial C.Idx k)[X]} (hqm : q.Monic)
+    (hGθ : (q.map (MvPolynomial.aeval C.coord).toRingHom).eval θ = 0)
+    (hG'θ : absVal ((q.map (MvPolynomial.aeval C.coord).toRingHom).derivative.eval θ) = 1)
+    (hring : C.ring = localRing (Algebra.adjoin k (insert θ (Set.range C.coord)))) :
     ∃ θ₀ ∈ henselizationIn K,
       IsHenselRootNear (Algebra.adjoin k (insert θ (Set.range C.coord)))
         (q.map (MvPolynomial.aeval
@@ -209,34 +213,17 @@ theorem exists_isTerminalPair_of_isMonomialChart (hK : IsFunctionFieldIn K)
     hR.model.absVal_le_one (IsRegularLocalChart.coord_mem hR m)
   have hS1 : ∀ a ∈ S, absVal a ≤ 1 := fun a ha =>
     hR.model.absVal_le_one (IsRegularLocalChart.adjoin_coord_le hR ha)
-  -- Lemma 13.3.3(c): the element `θ` and its polynomial `G`.
-  obtain ⟨θ, hθR, hcoeff, hd, hring⟩ := IsRegularLocalChart.exists_minpoly_root hR
-  set F := IntermediateField.adjoin k (Set.range C.coord)
-  have hint : IsIntegral F θ := by
-    by_contra h
-    rw [minpoly.eq_zero h] at hd
-    simp at hd
-  obtain ⟨q, hq, -, hqm⟩ := lifts_and_degree_eq_and_monic (f := algebraMap S (HahnSeries ℝ κ))
-    ((lifts_iff_coeff_lifts _).2 fun n => ⟨⟨_, hcoeff n⟩, by rw [coeff_map]; rfl⟩)
-    ((minpoly.monic hint).map (algebraMap F (HahnSeries ℝ κ)))
-  set G := q.map (algebraMap S (HahnSeries ℝ κ)) with hGdef
-  have hGθ : G.eval θ = 0 := by rw [hq, eval_map, ← aeval_def, minpoly.aeval]
-  have hG'θ : absVal (G.derivative.eval θ) = 1 := by
-    rw [hq, derivative_map, eval_map, ← aeval_def]
-    exact hd
-  have hGcoeff : ∀ i, G.coeff i = (q.coeff i : HahnSeries ℝ κ) := fun i => by
-    rw [coeff_map]
-    rfl
-  have hG1 : ∀ i, absVal (G.coeff i) ≤ 1 := fun i => by
-    rw [hGcoeff]
-    exact hS1 _ (q.coeff i).2
+  -- The polynomial `G` and its coefficients in `k[z]`.
+  set G := q.map (MvPolynomial.aeval C.coord).toRingHom
+  have hGcoeff : ∀ i, G.coeff i = MvPolynomial.aeval C.coord (q.coeff i) := fun i =>
+    coeff_map _ _
+  have hGS : ∀ i, G.coeff i ∈ S := fun i => by
+    rw [hGcoeff, hS, Algebra.adjoin_range_eq_range_aeval]
+    exact AlgHom.mem_range_self _ _
+  have hG1 : ∀ i, absVal (G.coeff i) ≤ 1 := fun i => hS1 _ (hGS i)
   -- The polynomial `G₀`: the coordinates `x` and `y` are set equal to `0`.
   have hind := IsRegularLocalChart.algebraicIndependent_coord hR
   set w' : C.Idx → HahnSeries ℝ κ := Sum.elim 0 (Sum.elim 0 C.w) with hw'
-  let φ : S →ₐ[k] HahnSeries ℝ κ := (MvPolynomial.aeval w').comp hind.aevalEquiv.symm.toAlgHom
-  have hφ : ∀ s : S, (s : HahnSeries ℝ κ) = MvPolynomial.aeval C.coord (hind.aevalEquiv.symm s) ∧
-      φ s = MvPolynomial.aeval w' (hind.aevalEquiv.symm s) := fun s =>
-    ⟨by rw [← hind.algebraMap_aevalEquiv, AlgEquiv.apply_symm_apply]; rfl, rfl⟩
   have hw'1 : ∀ m, absVal (w' m) ≤ 1 := by
     rintro (i | j | j)
     · simp [hw']
@@ -247,26 +234,23 @@ theorem exists_isTerminalPair_of_isMonomialChart (hK : IsFunctionFieldIn K)
     · simpa [hw', Chart.coord] using hR.absVal_z_lt_one i
     · simpa [hw', Chart.coord] using hR.absVal_y_lt_one j
     · simp [hw', Chart.coord]
-  have hφlt : ∀ s : S, absVal ((s : HahnSeries ℝ κ) - φ s) < 1 := fun s => by
-    rw [(hφ s).1, (hφ s).2]
-    exact absVal_aeval_sub_aeval_lt_one hcoord1 hw'1 hdiff _
-  have hφW : ∀ s : S, φ s ∈ Algebra.adjoin k (Set.range C.w) := fun s => by
-    have hmem : φ s ∈ Algebra.adjoin k (Set.range w') := by
-      rw [(hφ s).2, Algebra.adjoin_range_eq_range_aeval]
+  have hw'W : ∀ P : MvPolynomial C.Idx k,
+      MvPolynomial.aeval w' P ∈ Algebra.adjoin k (Set.range C.w) := fun P => by
+    have hmem : MvPolynomial.aeval w' P ∈ Algebra.adjoin k (Set.range w') := by
+      rw [Algebra.adjoin_range_eq_range_aeval]
       exact AlgHom.mem_range_self _ _
     refine Algebra.adjoin_le ?_ hmem
     rintro _ ⟨i | j | j, rfl⟩
     · exact zero_mem _
     · exact zero_mem _
     · exact Algebra.subset_adjoin ⟨j, rfl⟩
-  set G₀ := q.map (φ : S →+* HahnSeries ℝ κ) with hG₀def
-  have hG₀coeff : ∀ i, G₀.coeff i = φ (q.coeff i) := fun i => by
-    rw [coeff_map]
-    rfl
+  set G₀ := q.map (MvPolynomial.aeval w').toRingHom
+  have hG₀coeff : ∀ i, G₀.coeff i = MvPolynomial.aeval w' (q.coeff i) := fun i =>
+    coeff_map _ _
   have hG₀m : G₀.Monic := hqm.map _
   have hGG₀ : ∀ i, absVal (G.coeff i - G₀.coeff i) < 1 := fun i => by
     rw [hGcoeff, hG₀coeff]
-    exact hφlt _
+    exact absVal_aeval_sub_aeval_lt_one hcoord1 hw'1 hdiff _
   have hG₀G : ∀ i, absVal (G₀.coeff i - G.coeff i) < 1 := fun i => by
     rw [Valuation.map_sub_swap]
     exact hGG₀ i
@@ -279,7 +263,7 @@ theorem exists_isTerminalPair_of_isMonomialChart (hK : IsFunctionFieldIn K)
   have hWK : Algebra.adjoin k (Set.range C.w) ≤ K.toSubalgebra :=
     Algebra.adjoin_le (by rintro _ ⟨j, rfl⟩; exact hcoordK (Sum.inr (Sum.inr j)))
   obtain ⟨θ₀, hθ₀K, hG₀θ₀, hθ₀θ⟩ := exists_root_henselizationIn K hG₀m
-    (fun i => le_henselizationIn K (by rw [hG₀coeff]; exact hWK (hφW _))) hG₀1
+    (fun i => le_henselizationIn K (by rw [hG₀coeff]; exact hWK (hw'W _))) hG₀1
     (le_henselizationIn K hθK) hθ1
     (by
       have := absVal_eval_sub_eval_lt_one hG₀G hθ1
@@ -304,7 +288,7 @@ theorem exists_isTerminalPair_of_isMonomialChart (hK : IsFunctionFieldIn K)
     exact IntermediateField.subset_adjoin k _ ⟨⟨Sum.inr (Sum.inr j), by simp [hlast]⟩, rfl⟩)
   have hθ₀E : IsAlgebraic E θ₀ := by
     obtain ⟨p, hp⟩ := (mem_lifts G₀).1 ((lifts_iff_coeff_lifts (f := algebraMap E _) G₀).2
-      fun n => ⟨⟨G₀.coeff n, by rw [hG₀coeff]; exact hWE (hφW _)⟩, rfl⟩)
+      fun n => ⟨⟨G₀.coeff n, by rw [hG₀coeff]; exact hWE (hw'W _)⟩, rfl⟩)
     refine ⟨p, fun h0 => hG₀m.ne_zero (by rw [← hp, h0, Polynomial.map_zero]), ?_⟩
     rw [aeval_def, ← eval_map, hp, hG₀θ₀]
   have hEl : E ≤ l := IntermediateField.adjoin.mono k _ _ (Set.subset_insert _ _)
@@ -353,7 +337,7 @@ theorem exists_isTerminalPair_of_isMonomialChart (hK : IsFunctionFieldIn K)
   have hSM : S ≤ M.toSubalgebra := Algebra.adjoin_le (by rintro _ ⟨m, rfl⟩; exact hcoordM m)
   have hG'int : ∀ i, G.coeff i ∈ (absVal (κ := κ)).integer := hG1
   obtain ⟨θ', hθ'M, hGθ', hθ'θ₀⟩ := exists_root_henselizationIn M (hqm.map _)
-    (fun i => hMH (by rw [hGcoeff]; exact hSM (q.coeff i).2)) hG1
+    (fun i => hMH (hSM (hGS i))) hG1
     (hMH (le_adjoinOne l T hθ₀l)) hθ₀1
     (by
       have := absVal_eval_sub_eval_lt_one hGG₀ hθ₀1
@@ -414,15 +398,6 @@ theorem exists_isTerminalPair_of_isMonomialChart (hK : IsFunctionFieldIn K)
     rw [corank, htl, hrr, hss, ← hC.r_eq, ← hC.s_eq]
     simp only [Cardinal.toNat_natCast]
     omega
-  -- The polynomials `G` and `G₀` from one polynomial `q'` over the polynomial ring.
-  set q' := q.map (hind.aevalEquiv.symm : S →+* MvPolynomial C.Idx k) with hq'
-  have hGq : q'.map (MvPolynomial.aeval C.coord).toRingHom = G := by
-    rw [hq', Polynomial.map_map, hGdef]
-    congr 1
-    exact RingHom.ext fun s => ((hφ s).1).symm
-  have hG₀q : q'.map (MvPolynomial.aeval w').toRingHom = G₀ := by
-    rw [hq', Polynomial.map_map, hG₀def]
-    rfl
   -- Step 2, the rest: `θ₀` is a Hensel root of `G₀` near `θ`, a simple root, and separable over
   -- `k(W)`.
   have hG₀'θ : absVal (G₀.derivative.eval θ) = 1 :=
@@ -438,7 +413,7 @@ theorem exists_isTerminalPair_of_isMonomialChart (hK : IsFunctionFieldIn K)
       rintro _ ⟨j, rfl⟩
       exact Set.mem_insert_of_mem _ ⟨Sum.inr (Sum.inr j), rfl⟩)
   have hHR : IsHenselRootNear A G₀ θ θ₀ :=
-    ⟨fun i => by rw [hG₀coeff]; exact hWA (hφW _), hG₀m, Algebra.subset_adjoin (Set.mem_insert _ _),
+    ⟨fun i => by rw [hG₀coeff]; exact hWA (hw'W _), hG₀m, Algebra.subset_adjoin (Set.mem_insert _ _),
       by
         rw [hG₀'θ, one_pow]
         have := absVal_eval_sub_eval_lt_one hG₀G hθ1
@@ -448,7 +423,7 @@ theorem exists_isTerminalPair_of_isMonomialChart (hK : IsFunctionFieldIn K)
   have hWEW : Algebra.adjoin k (Set.range C.w) ≤ EW.toSubalgebra :=
     IntermediateField.algebra_adjoin_le_adjoin k _
   obtain ⟨pW, hpW⟩ := (mem_lifts G₀).1 ((lifts_iff_coeff_lifts (f := algebraMap EW _) G₀).2
-    fun n => ⟨⟨G₀.coeff n, by rw [hG₀coeff]; exact hWEW (hφW _)⟩, rfl⟩)
+    fun n => ⟨⟨G₀.coeff n, by rw [hG₀coeff]; exact hWEW (hw'W _)⟩, rfl⟩)
   have hsep : IsSeparable EW θ₀ := by
     have hpW0 : pW ≠ 0 := fun h0 => hG₀m.ne_zero (by rw [← hpW, h0, Polynomial.map_zero])
     have hroot : aeval θ₀ pW = 0 := by rw [aeval_def, ← eval_map, hpW, hG₀θ₀]
@@ -461,9 +436,59 @@ theorem exists_isTerminalPair_of_isMonomialChart (hK : IsFunctionFieldIn K)
     rw [aeval_def, ← eval_map, ← derivative_map, hpW] at hd
     rw [hd, map_zero] at hG₀'θ₀
     exact zero_ne_one hG₀'θ₀
-  refine ⟨θ, hθR, q', hqm.map _, by rw [hGq]; exact hGθ, by rw [hGq]; exact hG'θ, hring, θ₀,
-    hθ₀K, by rw [hG₀q]; exact hHR, hθ₀θ, hsep, l, rfl, ⟨hlfun, htrdeg, ?_, hrr, hss⟩, hlK, hcork⟩
+  refine ⟨θ₀, hθ₀K, hHR, hθ₀θ, hsep, l, rfl, ⟨hlfun, htrdeg, ?_, hrr, hss⟩, hlK, hcork⟩
   rw [henselization_eq_henselizationIn, henselization_eq_henselizationIn, hhens]
+
+
+/-- **Proposition 17.2.12** for the element `θ` and the polynomial `G` given by Lemma 13.3.3(c),
+with `G` the image of the minimal polynomial of `θ` over `k(z)`: such `θ` and `G` exist, and
+`exists_isTerminalPair_of_isMonomialChart_of_root` applies to them. -/
+theorem exists_isTerminalPair_of_isMonomialChart (hK : IsFunctionFieldIn K)
+    (hC : IsMonomialChart K C) (hc : 0 < C.c) :
+    ∃ θ ∈ C.ring, ∃ q : (MvPolynomial C.Idx k)[X], q.Monic ∧
+      (q.map (MvPolynomial.aeval C.coord).toRingHom).eval θ = 0 ∧
+      absVal ((q.map (MvPolynomial.aeval C.coord).toRingHom).derivative.eval θ) = 1 ∧
+      C.ring = localRing (Algebra.adjoin k (insert θ (Set.range C.coord))) ∧
+    ∃ θ₀ ∈ henselizationIn K,
+      IsHenselRootNear (Algebra.adjoin k (insert θ (Set.range C.coord)))
+        (q.map (MvPolynomial.aeval
+          (Sum.elim 0 (Sum.elim 0 C.w) : C.Idx → HahnSeries ℝ κ)).toRingHom) θ θ₀ ∧
+      absVal (θ₀ - θ) < 1 ∧ IsSeparable (IntermediateField.adjoin k (Set.range C.w)) θ₀ ∧
+    ∃ l : IntermediateField k (HahnSeries ℝ κ),
+      l = IntermediateField.adjoin k (insert θ₀ (Set.range fun m :
+        {m : C.Idx // m ≠ Sum.inr (Sum.inl ⟨C.c - 1, by omega⟩)} => C.coord m)) ∧
+      IsTerminalPair K l (C.y ⟨C.c - 1, by omega⟩) ∧ l ≤ henselizationIn K ∧
+      corank l = C.c - 1 := by
+  classical
+  have hR := hC.toIsRegularLocalChart
+  set S := Algebra.adjoin k (Set.range C.coord)
+  -- Lemma 13.3.3(c): the element `θ` and its polynomial `G`.
+  obtain ⟨θ, hθR, hcoeff, hd, hring⟩ := IsRegularLocalChart.exists_minpoly_root hR
+  set F := IntermediateField.adjoin k (Set.range C.coord)
+  have hint : IsIntegral F θ := by
+    by_contra h
+    rw [minpoly.eq_zero h] at hd
+    simp at hd
+  obtain ⟨q, hq, -, hqm⟩ := lifts_and_degree_eq_and_monic (f := algebraMap S (HahnSeries ℝ κ))
+    ((lifts_iff_coeff_lifts _).2 fun n => ⟨⟨_, hcoeff n⟩, by rw [coeff_map]; rfl⟩)
+    ((minpoly.monic hint).map (algebraMap F (HahnSeries ℝ κ)))
+  -- The same polynomial with coefficients in the polynomial ring in the coordinates.
+  have hind := IsRegularLocalChart.algebraicIndependent_coord hR
+  set q' := q.map (hind.aevalEquiv.symm : S →+* MvPolynomial C.Idx k) with hq'
+  have hGq : q'.map (MvPolynomial.aeval C.coord).toRingHom = q.map (algebraMap S _) := by
+    rw [hq', Polynomial.map_map]
+    congr 1
+    refine RingHom.ext fun s => ?_
+    change MvPolynomial.aeval C.coord (hind.aevalEquiv.symm s) = (s : HahnSeries ℝ κ)
+    rw [← hind.algebraMap_aevalEquiv, AlgEquiv.apply_symm_apply]
+    rfl
+  have hGθ : (q'.map (MvPolynomial.aeval C.coord).toRingHom).eval θ = 0 := by
+    rw [hGq, hq, eval_map, ← aeval_def, minpoly.aeval]
+  have hG'θ : absVal ((q'.map (MvPolynomial.aeval C.coord).toRingHom).derivative.eval θ) = 1 := by
+    rw [hGq, hq, derivative_map, eval_map, ← aeval_def]
+    exact hd
+  exact ⟨θ, hθR, q', hqm.map _, hGθ, hG'θ, hring,
+    exists_isTerminalPair_of_isMonomialChart_of_root hK hC hc hθR (hqm.map _) hGθ hG'θ hring⟩
 
 /-- Proposition 17.2.12, the form used for Statement T: a function field `K` in `Ω` with
 `cork(K) ≥ 1` and a monomial chart has a terminal pair `(l, T)`, with `l ⊆ K^h` and
