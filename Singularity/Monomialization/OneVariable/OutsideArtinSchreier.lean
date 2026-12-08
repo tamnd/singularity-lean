@@ -199,8 +199,7 @@ theorem absVal_sub_inv_artinSchreierExample [hp : Fact p.Prime] [CharP κ p]
     refine absVal_one_add_of_absVal_lt_one
       (lt_of_le_of_lt ((absVal (κ := κ)).map_add _ _) (max_lt hxτ ?_))
     rw [map_mul, map_pow]
-    exact mul_lt_one_of_nonneg_of_lt_one_left (zero_le _) hx1
-      (pow_le_one₀ (zero_le _) hf.le)
+    exact lt_of_le_of_lt (mul_le_of_le_one_right zero_le (pow_le_one₀ zero_le hf.le)) hx1
   have hU0 : U ≠ 0 := by
     intro h0
     rw [h0, zero_pow hp0, zero_div, map_zero] at hζ
@@ -216,7 +215,7 @@ theorem absVal_sub_inv_artinSchreierExample [hp : Fact p.Prime] [CharP κ p]
   have hp2 : 2 ≤ p := hp.out.two_le
   have hpow : absVal ((x / U) ^ (p - 1)) < 1 := by
     rw [map_pow]
-    exact pow_lt_one₀ (zero_le _) hx'1 (by omega)
+    exact pow_lt_one₀ zero_le hx'1 (by omega)
   have h1 : absVal (1 - (x / U) ^ (p - 1)) = 1 := by
     rw [sub_eq_add_neg]
     exact absVal_one_add_of_absVal_lt_one (by rwa [Valuation.map_neg])
