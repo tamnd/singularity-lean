@@ -11,12 +11,11 @@ import Singularity.Monomialization.OneVariable.Conjugates
 /-!
 # Positive distances give bounded derivations
 
-Theorem 17.1.6 of Volume 10 of the handbook, with Lemma 17.1.2, in one big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed: if a function field `L` in `Ω` has a separating transcendence basis whose coordinate distances are all positive, then `L` has bounded derivations. With Proposition 17.2.2 this gives Theorem 17.2.3, a function field in `Ω` without bounded derivations has a terminal pair.
+Theorem 17.1.6 of Volume 10 of the handbook, with Lemma 17.1.2, in one big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed: if a function field `L` in `Ω` has a separating transcendence basis whose coordinate distances are all positive, then `L` has bounded derivations. With Proposition 17.2.2 this gives Theorem 17.2.3, a function field in `Ω` without bounded derivations has a terminal pair (`Main/ZeroDistance.lean`).
 
 ## Main results
 
 * `hasBoundedDerivations_of_coordinateDistance_pos`: Theorem 17.1.6 with Lemma 17.1.2.
-* `exists_isTerminalPair_of_not_hasBoundedDerivations`: Theorem 17.2.3.
 
 ## The proof
 
@@ -330,19 +329,5 @@ theorem hasBoundedDerivations_of_coordinateDistance_pos [IsAlgClosed (HahnSeries
     (hs : IsSeparatingBasisIn L s) (hpos : ∀ x ∈ s, 0 < coordinateDistance s x) :
     HasBoundedDerivations L :=
   (hasBoundedDerivations_iff hs).2 fun x => exists_bound_partialDerivative hL hs x (hpos x x.2)
-
-/-- **Theorem 17.2.3**, unbounded derivations give a terminal pair, in the big field `Ω = κ((t^ℝ))` over a perfect field `k`, with `Ω` algebraically closed: a function field in `Ω` that does not have bounded derivations has a terminal pair. Proposition 17.2.2 is the hypothesis `h1722`. -/
-theorem exists_isTerminalPair_of_not_hasBoundedDerivations [PerfectField k]
-    [IsAlgClosed (HahnSeries ℝ κ)] (h1722 : TerminalPairOfZeroDistance k κ)
-    {L : IntermediateField k (HahnSeries ℝ κ)} (hL : IsFunctionFieldIn L)
-    (hb : ¬ HasBoundedDerivations L) :
-    ∃ (l : IntermediateField k (HahnSeries ℝ κ)) (T : HahnSeries ℝ κ), IsTerminalPair L l T := by
-  obtain ⟨s, hs⟩ := exists_isSeparatingBasisIn hL
-  by_cases h : ∀ x ∈ s, 0 < coordinateDistance s x
-  · exact absurd (hasBoundedDerivations_of_coordinateDistance_pos hL hs h) hb
-  · push Not at h
-    obtain ⟨x, hx, h0⟩ := h
-    obtain ⟨l, hl⟩ := h1722 L hL s hs x hx (nonpos_iff_eq_zero.1 h0)
-    exact ⟨l, x, hl⟩
 
 end Singularity.Monomialization
