@@ -35,7 +35,7 @@ Proposition 14.1.1(a), that `Ω` is algebraically closed and complete, is `IsAlg
 
 ## What is not proved
 
-Proposition 14.1.1(b) is not proved here: its proof needs Kaplansky's embedding theorem, and a result that uses it takes `HasIsometricEmbeddings k κ` as a named hypothesis.
+Proposition 14.1.1(b) is not proved here, and a result that uses it takes `HasIsometricEmbeddings k κ` as a named hypothesis. It is proved in `Singularity/Charts/IsometricEmbedding.lean` (`IsBigFieldConstants.hasIsometricEmbeddings`) for `k` of characteristic `p`, from the named inputs `KaplanskyUniqueness` and `KrullBound`.
 -/
 
 open NNReal

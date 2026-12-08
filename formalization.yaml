@@ -1403,6 +1403,210 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.5(b) of the handbook: for K complete and F an algebraically closed subfield, the closure of F is an algebraically closed subfield. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_ne_valuation_eq_of_aeval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.2.5(a) of the handbook: if a nonzero polynomial p over K vanishes at a nonzero element x of L, then two different nonzero terms a_i x^i and a_j x^j of p(x) have the same value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_pow_valuation_eq_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.2.5(a) of the handbook: the value of a nonzero element x of L that is algebraic over K has a positive power in the value group of K: u(x^n) = u(c) for some n ≥ 1 and some nonzero c ∈ K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.valuation_algebraMap_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.2.5(a) of the handbook: the valuation of a valuation ring W of L with W ∩ K = O_v, pulled back to K, is equivalent to v: u(a) ≤ u(b) if and only if v(a) ≤ v(b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.realExtensionFun
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.2.5(a) of the handbook: the extension w(x) = v(c)^(1/n) of v to the algebraic extension L, where u(x^n) = u(c) with n ≥ 1 and c ∈ K for the valuation u of a valuation ring W of L over O_v. It is 0 at 0.'
+    - name: Singularity.Charts.rpow_inv_eq_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.2.5(a) of the handbook: two powers of nonnegative reals: if a^n = b^m with n, m ≥ 1, then a^(1/m) = b^(1/n). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.realExtensionFun_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.2.5(a) of the handbook: the extension is computed by any pair (n, c) with n ≥ 1 and u(x^n) = u(c): then w(x) = v(c)^(1/n). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_common_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.2.5(a) of the handbook: a power of x and a power of y with the same exponent lie in the value group of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.realExtensionFun_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.2.5(a) of the handbook: the extension is positive at nonzero elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.realExtensionFun_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.2.5(a) of the handbook: the extension compares as the valuation u of W: w(x) ≤ w(y) if and only if u(x) ≤ u(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.realExtensionFun_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.2.5(a) of the handbook: the extension is multiplicative. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.realExtension
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.2.5(a) of the handbook: the extension of v to the algebraic extension L along a valuation ring W of L with W ∩ K = O_v, as a real valuation.'
+    - name: Singularity.Charts.realExtension_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.2.5(a) of the handbook: the extension realExtension restricts to v on K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_comap_eq_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.2.5(a) of the handbook: a real valuation v of K extends to a real valuation w of every algebraic extension L of K: w(a) = v(a) for a ∈ K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.valuation_eq_one_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 2 of the proof of Theorem 5.2.5(a) of the handbook: if the real valuation w is trivial on the intermediate field F, it is trivial on the nonzero elements of L that are algebraic over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_of_maximal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 2 of the proof of Theorem 5.2.5(a) of the handbook: if F is maximal among the intermediate fields on which w is trivial, and w is trivial on F(x), then x ∈ F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_of_isAlgebraic_of_maximal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 2 of the proof of Theorem 5.2.5(a) of the handbook: a maximal intermediate field F on which w is trivial contains every element of L that is algebraic over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isAlgClosed_of_maximal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 2 of the proof of Theorem 5.2.5(a) of the handbook: a maximal intermediate field F on which w is trivial is algebraically closed when L is. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_valuation_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 2 of the proof of Theorem 5.2.5(a) of the handbook: let F be a maximal intermediate field on which w is trivial, with L algebraically closed. Every y with w(y) ≤ 1 is congruent to an element of F: w(y - c) < 1 for some c ∈ F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_fieldOfRepresentatives
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 2 of the proof of Theorem 5.2.5(a) of the handbook: a field of representatives. Let L ⊇ k be algebraically closed, with a real valuation w that is trivial on k. There is an algebraically closed intermediate field F on which w is trivial, such that every y with w(y) ≤ 1 is congruent to an element c of F: w(y - c) < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isAlgClosed_residueField_of_representatives
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: if a ring homomorphism from an algebraically closed field F lands in the valuation ring and every element of the valuation ring is congruent to an image of F, then the residue field is isomorphic to F, so it is algebraically closed. The proof of Target T1 uses it too. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.logValue
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 3 of the proof of Theorem 5.2.5(a) of the handbook: the homomorphism x ↦ -log w(x) from the multiplicative group L^×, written additively, to ℝ.'
+    - name: Singularity.Charts.valueGroup
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 3 of the proof of Theorem 5.2.5(a) of the handbook: the additive value group Γ ⊆ ℝ of w: the numbers -log w(x) for x ≠ 0.'
+    - name: Singularity.Charts.valuation_eq_exp_logValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 3 of the proof of Theorem 5.2.5(a) of the handbook: the value of a unit x is e^{-γ} with γ = -log w(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_mem_valueGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 3 of the proof of Theorem 5.2.5(a) of the handbook: the value of a nonzero element x is e^{-γ} for some γ in the value group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_nsmul_eq_of_mem_ker
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 3 of the proof of Theorem 5.2.5(a) of the handbook: an n-th root, n ≥ 1, of a unit of value 1 has value 1: the kernel of logValue is divisible. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.div_mem_valueGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 3 of the proof of Theorem 5.2.5(a) of the handbook: the value group of an algebraically closed field is divisible: γ / n ∈ Γ for γ ∈ Γ and n ≥ 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_valueSection
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 3 of the proof of Theorem 5.2.5(a) of the handbook: a section of the valuation. If L is algebraically closed, there is a group homomorphism s from the value group Γ of w, written multiplicatively, to L^× with w(s(γ)) = e^{-γ} for all γ ∈ Γ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hahnMonomial
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the monomials γ ↦ t^γ of F((t^Γ)), as a homomorphism from Γ, written multiplicatively.'
+    - name: Singularity.Charts.toHahn
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the embedding t^γ ↦ t^γ of the group algebra F[Γ] into the Hahn field F((t^Γ)).'
+    - name: Singularity.Charts.hahnVal
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the absolute value |f| = e^{-ord f} of F((t^Γ)) for a subgroup Γ ⊆ ℝ: the absolute value of the Hahn field F((t^ℝ)) (Charts.absVal) along the inclusion.'
+    - name: Singularity.Charts.coeff_toHahn
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the coefficients of the image of a ∈ F[Γ] in F((t^Γ)) are those of a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.toHahn_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the image of the monomial c t^γ of F[Γ] in F((t^Γ)) is c t^γ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.toHahn_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the embedding of F[Γ] into F((t^Γ)) is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.order_toHahn
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the order of the image of a ≠ 0 in F((t^Γ)) is the least exponent of a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hahnVal_of_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the absolute value of a nonzero series of order γ is e^{-γ}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hahnVal_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the absolute value of F((t^Γ)) compares as the order, reversed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hahnVal_lt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the absolute value of F((t^Γ)) compares as the order, reversed, strictly. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.lt_orderTop_sub_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: subtracting the term c t^γ with c the coefficient of t^γ, from a series of order at least γ, raises the order above γ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ofSection
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the map t^γ ↦ s(γ) from the group algebra F[Γ] to L, for a homomorphism s from the value group Γ of w to L^×.'
+    - name: Singularity.Charts.valuation_ofSection
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: if s is a section of the valuation and w = 1 on F^×, then the value of the image of a ≠ 0 in L is e^{-γ_0}, where γ_0 is the least exponent of a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.valuation_ofSection_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the two images of a ∈ F[Γ], in L and in F((t^Γ)), have the same value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ofSection_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the map t^γ ↦ s(γ) from F[Γ] to L is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_pow_add_sum_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: a polynomial X^{p^n} + b_{n-1} X^{p^{n-1}} + ⋯ + b_0 X + c over an algebraically closed field has a root, for p ≥ 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_absVal_eq_of_representatives
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the embedding into the Hahn field. Let L be an algebraically closed field of characteristic p with a real valuation w, and F ⊆ L an algebraically closed field of representatives: w = 1 on F^×, and every y with w(y) ≤ 1 has c ∈ F with w(y - c) < 1. Given the Kaplansky Theorem 5.2.4 and Krulls bound, the named inputs KaplanskyUniqueness and KrullBound, there is an embedding φ : L → F((t^ℝ)) over F with |φ(y)| = w(y) for all y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.nonempty_algHom_of_finTrdeg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.2.5(a) of the handbook for function fields, Proposition 14.1.1(b): a field F of finite transcendence degree over k has a k-embedding into every algebraically closed field κ ⊇ k of infinite transcendence degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mapCoeff
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.2.5(a) of the handbook for function fields, Proposition 14.1.1(b): the map F((t^ℝ)) → κ((t^ℝ)) that applies a field embedding ι : F → κ to the coefficients.'
+    - name: Singularity.Charts.mapCoeff_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.2.5(a) of the handbook for function fields, Proposition 14.1.1(b): applying ι to the coefficients of a constant c gives the constant ι(c). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.coeff_mapCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.2.5(a) of the handbook for function fields, Proposition 14.1.1(b): the coefficients of ι(f) are the images under ι of the coefficients of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.orderTop_mapCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.2.5(a) of the handbook for function fields, Proposition 14.1.1(b): applying an embedding to the coefficients keeps the order. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_mapCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.2.5(a) of the handbook for function fields, Proposition 14.1.1(b): applying an embedding to the coefficients keeps the absolute value: |ι(f)| = |f|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsBigFieldConstants.hasIsometricEmbeddings
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.2.5(a) of the handbook for function fields, Proposition 14.1.1(b): let k have characteristic p and let κ ⊇ k be algebraically closed of infinite transcendence degree. Given the Kaplansky Theorem 5.2.4 and Krulls bound on immediate extensions, the named inputs KaplanskyUniqueness and KrullBound, every field finitely generated over k with a real absolute value trivial on k has an isometric k-embedding into Ω = κ((t^ℝ)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AdditiveSeries.ConvergesOn.image_closedDisc_eq
       kind: theorem
       status: proved
@@ -2234,7 +2438,7 @@ status:
     - name: Singularity.Charts.absVal
       kind: definition
       status: proved
-      note: 'Milestone M0, issue #1438. The absolute value of the Hahn field HahnSeries ℝ κ: |f| = exp (-ord f) for f ≠ 0, where ord f is the least exponent of f, and |0| = 0.'
+      note: 'Milestone M0, issue #1438. Volume 10, Definition 5.2.2 of the handbook, the universal Hahn field: the absolute value of the Hahn field HahnSeries ℝ κ: |f| = exp (-ord f) for f ≠ 0, where ord f is the least exponent of f, and |0| = 0. The conditions of Definition 5.2.2 on κ are not part of the definition; the weaker ones of Proposition 14.1.1 are Singularity.Monomialization.IsBigFieldConstants.'
     - name: Singularity.Charts.residue
       kind: definition
       status: proved
@@ -2242,7 +2446,7 @@ status:
     - name: Singularity.Charts.IsIsometric
       kind: definition
       status: proved
-      note: 'Milestone M0, issue #1438. A ring automorphism of Ω is isometric if it keeps the absolute value.'
+      note: 'Milestone M0, issue #1438. Volume 10, Definition 5.2.2 of the handbook: a ring automorphism of Ω is isometric if it keeps the absolute value.'
     - name: Singularity.Charts.adjoinTuple
       kind: definition
       status: proved
@@ -2442,7 +2646,7 @@ status:
     - name: Singularity.Charts.IsGaussTuple
       kind: definition
       status: proved
-      note: 'Milestone M0, issue #1438. The tuple a is a Gauss tuple of radii c over the subfield L (Definition 20.2.3): |P(a)| = max_d |P_d| c^d for every polynomial P = ∑ P_d Y^d with coefficients in L.'
+      note: 'Milestone M0, issue #1438. Volume 10, Definition 5.2.3 of the handbook: the tuple a is a Gauss tuple of radii c over the subfield L (Definition 20.2.3): |P(a)| = max_d |P_d| c^d for every polynomial P = ∑ P_d Y^d with coefficients in L.'
     - name: Singularity.Charts.henselization
       kind: definition
       status: proved
@@ -30396,10 +30600,6 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Proposition 4.5.14, part 2, step (c) of the proof in the handbook. If M is finite and Galois over N and the tame part of M is absorbed by N(y), then M(y) is finite and Galois over N(y) and its Galois group is a p-group.'
-    - name: Singularity.T1ChainTower.isAlgClosed_residueField
-      kind: theorem
-      status: proved
-      note: 'Part of the proof of Target T1. If an algebraically closed field k is in the valuation ring and each element of the valuation ring is near an element of k, the residue field is algebraically closed.'
     - name: Singularity.T1ChainTower.chainTower_holds
       kind: theorem
       status: proved
@@ -62643,7 +62843,7 @@ status:
     - name: Singularity.Monomialization.HasIsometricEmbeddings
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1(b) of the handbook, as a named hypothesis: every function field over k with a real absolute value trivial on k has an isometric k-embedding in the big field. The proposition is not proved here.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1(b) of the handbook, as a named hypothesis: every function field over k with a real absolute value trivial on k has an isometric k-embedding in the big field. It is proved for k of characteristic p from the named inputs KaplanskyUniqueness and KrullBound as Singularity.Monomialization.IsBigFieldConstants.hasIsometricEmbeddings.'
     - name: Singularity.Monomialization.IsFunctionFieldIn
       kind: definition
       status: proved
