@@ -5831,6 +5831,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.1.6(3) of Volume 10: the integral closure of the d-th power of J has norm the d-th power of the norm of J, so the integral closure of J has the norm of J.'
+    - name: Singularity.AnPoint.absValue_algebraMap_eq_one_of_isEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.4(2) of Volume 10, trivial on k: if v_w is equivalent to a valuation trivial on k, then the absolute value of w is 1 on the nonzero elements of k.'
+    - name: Singularity.AnPoint.exists_isEquiv_valuation_of_isTrivialOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.4(2) of Volume 10: a valuation of rank at most one trivial on k is equivalent to v_w for a point w over xi trivial on k.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
