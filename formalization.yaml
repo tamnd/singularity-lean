@@ -54978,6 +54978,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 2, of the handbook, surjectivity: for a Noetherian local ring of characteristic p with a log chart and F_*R finite, and b lifting an absolute p-basis of the residue field, the relative Frobenius from F_*A tensor_A R to R is surjective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.modRep
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 2, of the handbook: a representative in the chart monoid Q of a class of Z^r modulo p, if the class meets Q, and 0 otherwise.'
+    - name: Singularity.LogChart.exists_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 2, of the handbook: every element of Z^r is a difference of two elements of the chart monoid Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.exists_add_nsmul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 2, of the handbook: each q in Q satisfies q + p w'' = u + p w with w, w'' in Q, where u is the representative of the class of q modulo p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.injective_relativeFrobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 2, of the handbook, injectivity: for a domain R of characteristic p with a log chart, flat over F_p[Q], with [K : K^p] = p^(r + c + s) for its fraction field K, if the relative Frobenius from F_*A tensor_A R to R is surjective, then it is injective. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.IsLogPBasis
       kind: definition
       status: proved
