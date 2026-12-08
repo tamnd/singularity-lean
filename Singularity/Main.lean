@@ -207,6 +207,7 @@ import Singularity.Flows.AdditiveDiscs
 import Singularity.Flows.AdditiveSeriesDiscs
 import Singularity.Flows.Translation
 import Singularity.Flows.TranslationPBasis
+import Singularity.Flows.TruncatedExp
 import Singularity.Flows.CorankOne
 import Singularity.Flows.CorankOneInvariants
 import Singularity.Flows.CorankOneFrobenius

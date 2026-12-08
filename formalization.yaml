@@ -2063,6 +2063,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.1: the translation on k(x) with v = ord_x is not an approximate flow of any radius, since its radius |x| is attained at g = x, m = 1.'
+    - name: Singularity.HasseSchmidtMap.IsIterative.iterate_coeff_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.1.1 and the remark after Definition 18.2.2: for an iterative Hasse-Schmidt map, theta_1^n = n! theta_n.'
+    - name: Singularity.RatFuncTranslation.iterate_derivY_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.1.1: in characteristic p, D^p = 0 for D = d/dx on k(x).'
+    - name: Singularity.RatFuncTranslation.truncExp_mul_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.1.1: the truncated exponential E(g) = sum over m < p of D^m(g) t^m / m! is not multiplicative, E(x^(p-1)) E(x) is not E(x^p).'
+    - name: Singularity.RatFuncTranslation.not_forall_sum_iterate_derivY_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.1.1: no operator sum_i c_i D^i with c_i in k(x) agrees with D^(p), since D^(p)(x^p) = 1 and D^(p)(1) = 0 while D kills both.'
     - name: Singularity.CorankOne.translation_isApproximateAdditiveFlow
       kind: theorem
       status: proved
