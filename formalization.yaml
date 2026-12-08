@@ -3698,18 +3698,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 12.3.1, one blowup from global property (R), for a general ideal with V(J) inside B: Steps 6 and 7 of the proof, by Proposition 12.2.6 and Lemma 12.3.3, from the output of Steps 1 to 5, which are hypotheses.'
-    - name: Singularity.OneBlowup.OneBlowupInputsFFiniteInDim
-      kind: statement
-      status: known
-      note: 'Milestone M2, issue #1432. Steps 1 to 5 of the proof of Theorem 12.3.1 with the scheme-level forms of Lemmas 12.2.2 and 12.2.4: global property (R), the step of Chapter 9, the toric step and Proposition 12.1.4 give a regular W over the normalization with the properties used by Proposition 12.2.6 and Lemma 12.3.3. The book proves it; Lean lacks log blowups, the step, toric geometry, normalization and Proj. This is a definition of a proposition.'
-    - name: Singularity.OneBlowup.strongResolutionOfGlobalR_of_inputs
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Theorem 12.3.1 over F-finite fields (StrongResolutionOfGlobalRFFiniteInDim) from OneBlowupInputsFFiniteInDim.'
     - name: Singularity.oneBlowup_of_propertyRAt_of_inputs
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Theorem 8.5.1 with Theorem 12.3.1 taken from its proof: Statement P and OneBlowupInputsFFiniteInDim give ReductionFFiniteInDim.'
+      note: 'Milestone M2, issue #1432. Theorem 8.5.1 with Theorem 12.3.1: Statement P and OneBlowupInputs give ReductionFFiniteInDim.'
     - name: Singularity.interior_compl_regularLocus_of_isReduced
       kind: theorem
       status: proved
@@ -3914,6 +3906,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 12.3.1 over a field k from global property (R) of the trivial frames, KatoChartNear, KatoBoundarySections, LogPBasisAt, DominatingDVR and ToricResolutionOfLogRegular: Steps 1 to 5 on each component of the normalization (exists_isNormalization_sigmaDesc), glued by exists_comap_eq_of_isOpenImmersion and IsBlowup.isBlowupOver_comp, then Proposition 12.2.6 and Lemma 12.3.3 (strongResolution_of_hasGlobalR).'
+    - name: Singularity.OneBlowup.OneBlowupInputs
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The inputs of the proof of Theorem 12.3.1 in characteristic p that the library does not prove, as a structure with five fields: katoChartNear (KatoChartNear, A.3.2, cited), logPBasisAt (LogPBasisAt, Step 2 of Theorem 9.1.4, which the book proves), katoBoundarySections (KatoBoundarySections, [Kat94, (11.6)], cited), the inputs of Proposition 9.3.5(1); dominatingDVR (DominatingDVR, A.1.16, cited) and toricResolution (ToricResolutionOfLogRegular, Theorem 12.1.3 and A.3.4, cited). It replaces OneBlowupInputsOver and OneBlowupInputsFFiniteInDim.'
+    - name: Singularity.OneBlowup.OneBlowupInputs.oneBlowupMonomialInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 12.3.1 over an F-finite field k from OneBlowupInputs and global property (R) of the trivial frames, by GlobalRTrivialInDim.oneBlowupMonomialInDim.'
+    - name: Singularity.OneBlowup.strongResolutionOfGlobalR_of_inputs
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 12.3.1 over F-finite fields (StrongResolutionOfGlobalRFFiniteInDim) from OneBlowupInputs.'
     - name: Singularity.Toric.cone
       kind: definition
       status: proved
@@ -57583,7 +57587,7 @@ status:
     - name: Singularity.resolution_of_FU_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(b) of the handbook (map node SG0V10010P): over a field of class (FU), the hypotheses of Theorem 22.1.1 for every F-finite separably placed subfield give a strong resolution by one blowup of every reduced separated scheme of finite type of dimension at most n. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 are a named hypothesis.'
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(b) of the handbook (map node SG0V10010P): over a field of class (FU), the hypotheses of Theorem 22.1.1 for every F-finite separably placed subfield give a strong resolution by one blowup of every reduced separated scheme of finite type of dimension at most n. As in resolution_of_statements, the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis.'
     - name: Singularity.FFiniteToAllFieldsInDim
       kind: definition
       status: proved
@@ -57968,14 +57972,6 @@ status:
       kind: statement
       status: open
       note: 'Milestone M6, issue #1436. Statement P_n(k) (frame patching, map node SG0V10110G) over one field k: every link frame over k with n(A) at most n has a patching system of the frame with clauses (a) to (g). FramePatchingInDim is this statement for every F-finite field of characteristic p. This is a definition of a proposition.'
-    - name: Singularity.OneBlowup.OneBlowupInputsOver
-      kind: statement
-      status: known
-      note: 'Milestone M6, issue #1436. Steps 1 to 5 of the proof of Theorem 12.3.1 over one field k, with the scheme-level form of Lemma 12.2.2 and the inclusion of pi ^ s in the conductor. Lemma 12.2.4 is proved and is not part of it. OneBlowupInputsFFiniteInDim is this statement for every F-finite field of characteristic p. The book proves it. This is a definition of a proposition.'
-    - name: Singularity.OneBlowup.oneBlowupMonomialInDim_of_inputsOver
-      kind: theorem
-      status: proved
-      note: 'Milestone M6, issue #1436. Theorem 12.3.1 over one field k from Steps 1 to 5 of its proof.'
     - name: Singularity.hasGlobalR_of_hasPropertyRAt_over
       kind: theorem
       status: proved
@@ -60631,15 +60627,15 @@ status:
     - name: Singularity.oneBlowupMonomialInDim_of_mainInputsOver
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. The hypotheses of Theorem 22.1.1 for k and n, with Steps 1 to 5 of the proof of Theorem 12.3.1 over k, give the conclusion of Theorem 12.3.1 over k: Question 8.4.3, Theorem 11.2.4 under Statement P_n(k), and Theorem 12.3.1.'
+      note: 'Milestone M6, issue #1436. The hypotheses of Theorem 22.1.1 for k and n, for k F-finite of characteristic p, with the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs), give the conclusion of Theorem 12.3.1 over k: Question 8.4.3, Theorem 11.2.4 under Statement P_n(k), and Theorem 12.3.1.'
     - name: Singularity.resolution_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.1 of Volume 10 (map node SG0V10010M), conditional form: Statements M_n(k), F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3). Steps 1 to 5 of the proof of Theorem 12.3.1 over k, which the book proves, are a named hypothesis. The book assumes k F-finite of characteristic p; the Lean theorem holds for every field k.'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.1 of Volume 10 (map node SG0V10010M), conditional form: Statements M_n(k), F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3). As in the book, k is F-finite of characteristic p. The inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis.'
     - name: Singularity.resolution_of_perfect_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.5 (which gives Corollary 14.4.2), Lemma 13.1.8(d), Proposition 14.3.5(b), the inputs of Theorem 17.3.2 from Chapter 15 (Theorems 15.2.3 and 15.3.5, which gives Theorem 15.4.5, and Lemma 15.5.2), Theorem 17.1.6 with Lemma 17.1.2, Proposition 17.2.2, Proposition 14.1.1(b) and Theorem 13.1.11 (Monomialization.MonomializationInputs; Theorems 17.2.3 and 17.3.2 are proved from them) and Steps 1 to 5 of the proof of Theorem 12.3.1 over k, which the book proves, are named hypotheses.'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.5 (which gives Corollary 14.4.2), Lemma 13.1.8(d), Proposition 14.3.5(b), the inputs of Theorem 17.3.2 from Chapter 15 (Theorems 15.2.3 and 15.3.5, which gives Theorem 15.4.5, and Lemma 15.5.2), Theorem 17.1.6 with Lemma 17.1.2, Proposition 17.2.2, Proposition 14.1.1(b) and Theorem 13.1.11 (Monomialization.MonomializationInputs; Theorems 17.2.3 and 17.3.2 are proved from them) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_perfectRing.'
     - name: Singularity.frobeniusDefect
       kind: definition
       status: proved
@@ -60659,7 +60655,7 @@ status:
     - name: Singularity.resolution_of_finiteType_over_perfect
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.4 of Volume 10 (map node SG0V102202): for a perfect field F of characteristic p and a field k finitely generated over F with trdeg_F k = r, Statements O and X in transcendence degree d for 1 <= d <= n + r - 1 and T_{n+r} over F, F_{n+r}(F), C_n(k), P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1 over k. Statement M_n(k) comes from Corollary 17.6.4 (Monomialization.monomialization_of_finiteType_over_perfect). Statement F_n(k) comes from Theorem 19.2.5 (ApproximateAdditiveFlowOver.shift). The inputs of Theorem 17.5.1 over F (Monomialization.MonomializationInputs) and Steps 1 to 5 of the proof of Theorem 12.3.1 over k, which the book proves, are named hypotheses.'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.4 of Volume 10 (map node SG0V102202): for a perfect field F of characteristic p and a field k finitely generated over F with trdeg_F k = r, Statements O and X in transcendence degree d for 1 <= d <= n + r - 1 and T_{n+r} over F, F_{n+r}(F), C_n(k), P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1 over k. Statement M_n(k) comes from Corollary 17.6.4 (Monomialization.monomialization_of_finiteType_over_perfect). Statement F_n(k) comes from Theorem 19.2.5 (ApproximateAdditiveFlowOver.shift). The inputs of Theorem 17.5.1 over F (Monomialization.MonomializationInputs) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_essFiniteType over the perfect field F.'
     - name: Singularity.IsStrongResolutionOfPair.exists_isIso_compl
       kind: theorem
       status: proved
@@ -60675,11 +60671,11 @@ status:
     - name: Singularity.logResolution_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Corollary 22.2.1 of Volume 10 (map node SG0V102203), log resolution, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 over k are a named hypothesis, and k may be any field.'
+      note: 'Milestone M6, issue #1436. Corollary 22.2.1 of Volume 10 (map node SG0V102203), log resolution, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis.'
     - name: Singularity.monomialPrincipalization_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Corollary 22.2.2 of Volume 10 (map node SG0V102204), monomial principalization, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 over k are a named hypothesis, and k may be any field.'
+      note: 'Milestone M6, issue #1436. Corollary 22.2.2 of Volume 10 (map node SG0V102204), monomial principalization, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis.'
     - name: Singularity.isRegularScheme_subscheme_of_isSncDivisor
       kind: theorem
       status: proved
@@ -60707,7 +60703,7 @@ status:
     - name: Singularity.resolution_of_perfect
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Corollary 22.2.3 of Volume 10 (map node SG0V10010N), perfect ground fields: under the hypotheses of Theorem 22.1.1 over a perfect field k, the conclusions of Theorem 22.1.1 hold, and every regular W proper over a variety over k is smooth over k with the components of each snc divisor on it smooth over k. This covers W and the divisor of each conclusion of Theorem 22.1.1 and Corollaries 22.2.1 and 22.2.2. Steps 1 to 5 of the proof of Theorem 12.3.1 over k and Lemma 8.1.2(1) are named hypotheses.'
+      note: 'Milestone M6, issue #1436. Corollary 22.2.3 of Volume 10 (map node SG0V10010N), perfect ground fields: under the hypotheses of Theorem 22.1.1 over a perfect field k, the conclusions of Theorem 22.1.1 hold, and every regular W proper over a variety over k is smooth over k with the components of each snc divisor on it smooth over k. This covers W and the divisor of each conclusion of Theorem 22.1.1 and Corollaries 22.2.1 and 22.2.2. The inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis, and Lemma 8.1.2(1) is isRegularScheme_subscheme_of_isSncDivisor.'
     - name: Singularity.exists_valuationSubring_lift
       kind: theorem
       status: proved
@@ -60759,7 +60755,7 @@ status:
     - name: Singularity.localUniformization_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Corollary 22.2.5 of Volume 10, local uniformization, from Statements M_n(k), F_n(k), C_n(k), P_n(k) and Question 8.4.3 for k of characteristic p. Parts (1) and (2) are combined; (1) is the case Psi empty. K is a function field and k is in V because A is an affine model in V. B is an affine model containing A, which is the same as a finitely generated A-algebra with fraction field K. The monomials are in the whole regular system of parameters, the weaker form of Section 8.3. Steps 1 to 5 of the proof of Theorem 12.3.1 over k are a named hypothesis, as in resolution_of_statements, and k may be any field.'
+      note: 'Milestone M6, issue #1436. Corollary 22.2.5 of Volume 10, local uniformization, from Statements M_n(k), F_n(k), C_n(k), P_n(k) and Question 8.4.3 for k of characteristic p. Parts (1) and (2) are combined; (1) is the case Psi empty. K is a function field and k is in V because A is an affine model in V. B is an affine model containing A, which is the same as a finitely generated A-algebra with fraction field K. The monomials are in the whole regular system of parameters, the weaker form of Section 8.3. The inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis, as in resolution_of_statements.'
     - name: Singularity.isAffineModel_integralClosureModel
       kind: theorem
       status: proved
@@ -60887,7 +60883,7 @@ status:
     - name: Singularity.regularCompactification_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.1 (map node SG0V102501), regular compactification: under the hypotheses of Theorem 22.1.1, a regular separated scheme U of finite type over k with dim U <= n has an open immersion over k into a regular scheme W proper over k, with U dense and W minus U an snc divisor, and W smooth over k if k is perfect. Nagata''s compactification theorem (Appendix A.2.7) and Steps 1 to 5 of the proof of Theorem 12.3.1 over k are named hypotheses, and k may be any field.'
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.1 (map node SG0V102501), regular compactification: under the hypotheses of Theorem 22.1.1, a regular separated scheme U of finite type over k with dim U <= n has an open immersion over k into a regular scheme W proper over k, with U dense and W minus U an snc divisor, and W smooth over k if k is perfect. Nagata''s compactification theorem (Appendix A.2.7) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses.'
     - name: Singularity.smoothCompactification_of_statements
       kind: theorem
       status: proved
@@ -60911,7 +60907,7 @@ status:
     - name: Singularity.smoothProperModel_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(a) (map node SG0V102502): over a perfect field k, under the hypotheses of Theorem 22.1.1, every function field K/k with trdeg <= n has a smooth proper model, an integral scheme smooth and proper over k with function field K. The book asks for a projective model; Mathlib has no projective morphisms, so the model is proper, and Nagata''s theorem (Appendix A.2.7) replaces the projective closure. Steps 1 to 5 of the proof of Theorem 12.3.1 over k are a named hypothesis.'
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(a) (map node SG0V102502): over a perfect field k, under the hypotheses of Theorem 22.1.1, every function field K/k with trdeg <= n has a smooth proper model, an integral scheme smooth and proper over k with function field K. The book asks for a projective model; Mathlib has no projective morphisms, so the model is proper, and Nagata''s theorem (Appendix A.2.7) replaces the projective closure. The inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis.'
     - name: Singularity.isSeparablyPlaced_iff
       kind: theorem
       status: proved

@@ -2,15 +2,15 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Frames.OneBlowupMain
+import Singularity.Frames.OneBlowupGlue
 import Singularity.Frames.Reduction
 
 /-!
 # The reduction theorem and its corollary
 
-This file proves Theorem 8.5.1 of Volume 10 with Theorem 12.3.1 taken from its proof in `Singularity/Frames/OneBlowupMain.lean`, and Corollary 8.5.2: Statements M, F and C give `OB_n(k)`, and every variety of dimension at most `n` over an F-finite field has a strong resolution by one blowup along an ideal with the singular locus as support.
+This file proves Theorem 8.5.1 of Volume 10 with Theorem 12.3.1 from `Singularity/Frames/OneBlowupGlue.lean`, and Corollary 8.5.2: Statements M, F and C give `OB_n(k)`, and every variety of dimension at most `n` over an F-finite field has a strong resolution by one blowup along an ideal with the singular locus as support.
 
-Corollary 8.5.2 is Proposition 8.4.3, Theorem 8.5.1 and Corollary 8.1.6. Proposition 8.4.3 enters as parts (a), (b) and (c) of Question 8.4.3, Theorem 8.5.1 as `oneBlowup_of_propertyRAt` with Statement P, and Theorem 12.3.1 through its named input `OneBlowupInputsFFiniteInDim`. Corollary 8.1.6 needs the singular locus of a variety to be closed, which is the hypothesis `RegularLocusOpenOverFields`, and to have empty interior. The second fact is proved here: a nonempty open set contains the generic point of an irreducible component, and the local ring there is a field, since the variety is reduced.
+Corollary 8.5.2 is Proposition 8.4.3, Theorem 8.5.1 and Corollary 8.1.6. Proposition 8.4.3 enters as parts (a), (b) and (c) of Question 8.4.3, Theorem 8.5.1 as `oneBlowup_of_propertyRAt` with Statement P, and Theorem 12.3.1 through its inputs `OneBlowup.OneBlowupInputs`. Corollary 8.1.6 needs the singular locus of a variety to be closed, which is the hypothesis `RegularLocusOpenOverFields`, and to have empty interior. The second fact is proved here: a nonempty open set contains the generic point of an irreducible component, and the local ring there is a field, since the variety is reduced.
 
 ## Main results
 
@@ -28,9 +28,10 @@ universe u
 
 namespace Singularity
 
-/-- Theorem 8.5.1 from Statement P, the abstract patching theorem and Steps 1 to 5 of the proof of Theorem 12.3.1 (`OneBlowupInputsFFiniteInDim`). -/
+/-- Theorem 8.5.1 from Statement P, the abstract patching theorem and the inputs of Theorem 12.3.1 in characteristic `p` (`OneBlowup.OneBlowupInputs`). -/
 theorem oneBlowup_of_propertyRAt_of_inputs {p n : ℕ} [Fact p.Prime]
-    (hP : FramePatchingInDim.{u} p n) (hin : OneBlowup.OneBlowupInputsFFiniteInDim.{u} p n) :
+    (hP : FramePatchingInDim.{u} p n)
+    (hin : OneBlowup.OneBlowupInputs.{u} p) :
     ReductionFFiniteInDim.{u} p n :=
   oneBlowup_of_propertyRAt hP (OneBlowup.strongResolutionOfGlobalR_of_inputs hin)
 
@@ -72,7 +73,8 @@ theorem oneBlowup_of_statements {p n : ℕ} [Fact p.Prime] (hL : LinkInputsFFini
     (ha : ChartNearFibreOfLinkInputsFFiniteInDim.{u} p n)
     (hb : ChartsOverBoxesOfLinkInputsFFiniteInDim.{u} p n)
     (hc : NewFlowOfLinkInputsFFiniteInDim.{u} p n) (hP : FramePatchingInDim.{u} p n)
-    (hin : OneBlowup.OneBlowupInputsFFiniteInDim.{u} p n) (k : Type u) [Field k] [CharP k p]
+    (hin : OneBlowup.OneBlowupInputs.{u} p)
+    (k : Type u) [Field k] [CharP k p]
     (hk : IsFFiniteField k p) : OneBlowupMonomialInDim.{u} n k :=
   oneBlowup_of_propertyRAt_of_inputs hP hin k hk
     (propertyRAtInDim_of_linkInputs ha hb hc hL k hk)
@@ -83,7 +85,7 @@ theorem exists_isStrongResolution_of_statements {p n : ℕ} [Fact p.Prime]
     (ha : ChartNearFibreOfLinkInputsFFiniteInDim.{u} p n)
     (hb : ChartsOverBoxesOfLinkInputsFFiniteInDim.{u} p n)
     (hc : NewFlowOfLinkInputsFFiniteInDim.{u} p n) (hP : FramePatchingInDim.{u} p n)
-    (hin : OneBlowup.OneBlowupInputsFFiniteInDim.{u} p n)
+    (hin : OneBlowup.OneBlowupInputs.{u} p)
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (X : Scheme.{u})
     (f : X ⟶ Spec (.of k)) [IsVariety X f] (hX : topologicalKrullDim X ≤ n) :
     ∃ (W : Scheme.{u}) (π : W ⟶ X) (J : X.IdealSheafData), IsStrongResolution π J :=
@@ -94,7 +96,8 @@ theorem linkPatchingInDim_of_statements {p n : ℕ} [Fact p.Prime]
     (hopen : RegularLocusOpenOverFields.{u}) (ha : ChartNearFibreOfLinkInputsFFiniteInDim.{u} p n)
     (hb : ChartsOverBoxesOfLinkInputsFFiniteInDim.{u} p n)
     (hc : NewFlowOfLinkInputsFFiniteInDim.{u} p n) (hP : FramePatchingInDim.{u} p n)
-    (hin : OneBlowup.OneBlowupInputsFFiniteInDim.{u} p n) : LinkPatchingInDim.{u} p n :=
+    (hin : OneBlowup.OneBlowupInputs.{u} p) :
+    LinkPatchingInDim.{u} p n :=
   fun hL k _ _ hk X f _ _ hX =>
     exists_isStrongResolution_of_statements hopen hL ha hb hc hP hin k hk X f hX
 

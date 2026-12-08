@@ -22,7 +22,7 @@ Definition 23.2.1 and Theorem 23.2.2 of Volume 10 of the handbook, which are Def
 
 ## The proof
 
-The proof of the book uses Proposition 23.1.3 and Theorem 23.1.4. Proposition 23.1.3 is `exists_model_over_subfield` and `isVariety_of_isPullback_specOfSubfield` of `Singularity/AllFields/FieldOfDefinition.lean`, which take Appendices A.6.1, A.6.2 and A.6.4 as hypotheses. Theorem 23.1.4 is `isVariety_baseChange_of_separable` and `strongResolution_baseChange_of_separable` of `Singularity/AllFields/SeparableDescent.lean`, which take Appendices A.6.3, A.6.4 and A.6.5 as hypotheses. Part (b) uses Theorem 22.1.1(2) in the conditional form `resolution_of_statements`, so it also takes Steps 1 to 5 of the proof of Theorem 12.3.1 over each `k` as a hypothesis, as that theorem does.
+The proof of the book uses Proposition 23.1.3 and Theorem 23.1.4. Proposition 23.1.3 is `exists_model_over_subfield` and `isVariety_of_isPullback_specOfSubfield` of `Singularity/AllFields/FieldOfDefinition.lean`, which take Appendices A.6.1, A.6.2 and A.6.4 as hypotheses. Theorem 23.1.4 is `isVariety_baseChange_of_separable` and `strongResolution_baseChange_of_separable` of `Singularity/AllFields/SeparableDescent.lean`, which take Appendices A.6.3, A.6.4 and A.6.5 as hypotheses. Part (b) uses Theorem 22.1.1(2) in the conditional form `resolution_of_statements`, so it also takes the inputs of Theorem 12.3.1 as a hypothesis, as that theorem does.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits
@@ -52,16 +52,16 @@ theorem resolution_of_FU (hmod : SchemeOverFilteredUnion.{u}) (hsep : FpqcDescen
   exact ⟨_, _, _, strongResolution_baseChange_of_separable hreg hbl hK₀ hq hJ₀
     (IsPullback.of_hasPullback π₀ q)⟩
 
-/-- **Resolution over fields of class (FU)** (Theorem 23.2.2(b)). Let `K` be a field of characteristic `p` in class (FU). Assume the hypotheses of Theorem 22.1.1 for `n` and every F-finite subfield `k ⊆ K` such that `K / k` is separable: Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)` and a positive answer to Question 8.4.3, with Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` (`MainInputsOver p n k` and `OneBlowup.OneBlowupInputsOver p n k`). Then every reduced separated scheme of finite type over `K` of dimension at most `n` has a strong resolution by one blowup. The hypotheses `hmod`, `hsep`, `hdim`, `hreg` and `hbl` are those of `resolution_of_FU`. -/
+/-- **Resolution over fields of class (FU)** (Theorem 23.2.2(b)). Let `K` be a field of characteristic `p` in class (FU). Assume the hypotheses of Theorem 22.1.1 for `n` and every F-finite subfield `k ⊆ K` such that `K / k` is separable: Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)` and a positive answer to Question 8.4.3 (`MainInputsOver p n k`), and the inputs of Theorem 12.3.1 (`OneBlowup.OneBlowupInputs p`). Then every reduced separated scheme of finite type over `K` of dimension at most `n` has a strong resolution by one blowup. The hypotheses `hmod`, `hsep`, `hdim`, `hreg` and `hbl` are those of `resolution_of_FU`. -/
 theorem resolution_of_FU_of_statements (hmod : SchemeOverFilteredUnion.{u})
     (hsep : FpqcDescentSeparated.{u}) (hdim : KrullDimBaseChangeField.{u})
     (hreg : SeparableGeometricallyRegular.{u}) (hbl : BlowupFlatBaseChange.{u}) (hK : IsFU p K)
-    (h : ∀ k : Subfield K, IsFFiniteField k p → IsSeparablyPlaced p k →
-      MainInputsOver p n k ∧ OneBlowup.OneBlowupInputsOver p n k) :
+    (h : ∀ k : Subfield K, IsFFiniteField k p → IsSeparablyPlaced p k → MainInputsOver p n k)
+    (hin : OneBlowup.OneBlowupInputs.{u} p) :
     ResolutionOver n K := by
   refine resolution_of_FU hmod hsep hdim hreg hbl hK fun k hF hk X f _ hX => ?_
   obtain ⟨W, π, J, -, hJ, -⟩ :=
-    (resolution_of_statements k (h k hF hk).1 (h k hF hk).2).resolution X f hX
+    (resolution_of_statements k hF (h k hF hk) hin).resolution X f hX
   exact ⟨W, π, J, hJ⟩
 
 end Singularity

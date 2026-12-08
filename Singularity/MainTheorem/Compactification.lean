@@ -28,7 +28,7 @@ Let `U` be a regular separated scheme of finite type over `k`. Nagata's theorem 
 
 ## The choices
 
-The open immersion `U ⊆ W` of the book is an open immersion `j : U ⟶ W` over `k`, and the snc divisor `W ∖ U` is an ideal sheaf on `W` with support the complement of the range of `j`. As in `resolution_of_statements`, Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` are a named hypothesis, and `k` may be any field.
+The open immersion `U ⊆ W` of the book is an open immersion `j : U ⟶ W` over `k`, and the snc divisor `W ∖ U` is an ideal sheaf on `W` with support the complement of the range of `j`. As in `resolution_of_statements`, the inputs of Theorem 12.3.1 are a named hypothesis.
 
 Corollary 25.1.2(a) asks for a projective model of a function field. Mathlib has no projective morphisms, so the model is proper over `k`, as in `Statements/Fundamental.lean`, and the proof compactifies the regular locus of an affine model by Corollary 25.1.1 in place of taking a closure in a projective space.
 
@@ -176,9 +176,10 @@ theorem ResolutionConclusionsOver.regularCompactification {n : ℕ} {k : Type u}
 
 /-- Corollary 25.1.1, regular compactification. Let `k` be an F-finite field of characteristic `p > 0` and `n ≥ 0`. Assume Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)`, and assume that Question 8.4.3 has a positive answer for `k` and `n`. Let `U` be a regular separated scheme of finite type over `k` with `dim U ≤ n`. Then there is an open immersion `U ⊆ W` into a regular scheme `W` proper over `k` such that `U` is dense in `W` and `W ∖ U` is an snc divisor of `W`. If `k` is perfect, `W` is smooth over `k`.
 
-The open immersion is `j : U ⟶ W` over `k`, and the divisor is an ideal sheaf on `W` with support the complement of the range of `j`. Nagata's compactification theorem (`hN`) is a cited input, Appendix A.2.7. As in `resolution_of_statements`, Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` (`hin`) are a named hypothesis, and `k` may be any field. -/
+The open immersion is `j : U ⟶ W` over `k`, and the divisor is an ideal sheaf on `W` with support the complement of the range of `j`. Nagata's compactification theorem (`hN`) is a cited input, Appendix A.2.7. As in `resolution_of_statements`, the inputs of Theorem 12.3.1 (`hin`) are a named hypothesis. -/
 theorem regularCompactification_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
-    (h : MainInputsOver p n k) (hin : OneBlowup.OneBlowupInputsOver p n k)
+    [CharP k p] (hk : IsFFiniteField k p) (h : MainInputsOver p n k)
+    (hin : OneBlowup.OneBlowupInputs.{u} p)
     (hN : NagataCompactification.{u}) (U : Scheme.{u}) (f : U ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (hU : IsRegularScheme U)
     (hdim : topologicalKrullDim U ≤ n) :
@@ -186,20 +187,21 @@ theorem regularCompactification_of_statements {p n : ℕ} [Fact p.Prime] (k : Ty
       IsProper g ∧ IsRegularScheme W ∧ Dense (Set.range j) ∧
         (∃ D : W.IdealSheafData, (D.support : Set W) = (Set.range j)ᶜ ∧ IsSncDivisor D) ∧
           (PerfectField k → Smooth g) :=
-  (resolution_of_statements k h hin).regularCompactification hN U f hU hdim
+  (resolution_of_statements k hk h hin).regularCompactification hN U f hU hdim
 
 /-- Corollary 25.1.2(b), smooth compactification over perfect fields. Let `k` be a perfect field of characteristic `p > 0` and `n ≥ 0`. Assume Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)`, and assume that Question 8.4.3 has a positive answer for `k` and `n`. Then every smooth separated scheme `U` of finite type over `k` with `dim U ≤ n` is a dense open subscheme of a smooth proper scheme `W` over `k` such that `W ∖ U` is an snc divisor.
 
 A smooth scheme over a field is regular (`regularLocus_eq_univ_of_smooth`), so Corollary 25.1.1 applies. The hypotheses are those of `regularCompactification_of_statements`. -/
 theorem smoothCompactification_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
-    [PerfectField k] (h : MainInputsOver p n k) (hin : OneBlowup.OneBlowupInputsOver p n k)
+    [PerfectField k] [CharP k p] (h : MainInputsOver p n k)
+    (hin : OneBlowup.OneBlowupInputs.{u} p)
     (hN : NagataCompactification.{u}) (U : Scheme.{u}) (f : U ⟶ Spec (.of k)) [Smooth f]
     [QuasiCompact f] [IsSeparated f] (hdim : topologicalKrullDim U ≤ n) :
     ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of k)) (j : U ⟶ W), IsOpenImmersion j ∧ j ≫ g = f ∧
       IsProper g ∧ Smooth g ∧ Dense (Set.range j) ∧
         ∃ D : W.IdealSheafData, (D.support : Set W) = (Set.range j)ᶜ ∧ IsSncDivisor D := by
-  obtain ⟨W, g, j, hj, hjg, hg, -, hd, hD, hsm⟩ := regularCompactification_of_statements k h hin hN
-    U f ((regularLocus_eq_univ_iff U).1 (regularLocus_eq_univ_of_smooth U f)) hdim
+  obtain ⟨W, g, j, hj, hjg, hg, -, hd, hD, hsm⟩ := regularCompactification_of_statements k
+    (isFFiniteField_of_perfectRing k p) h hin hN U f ((regularLocus_eq_univ_iff U).1 (regularLocus_eq_univ_of_smooth U f)) hdim
   exact ⟨W, g, j, hj, hjg, hg, hsm ‹_›, hd, hD⟩
 
 /-- A function field `K/k` has an affine model: if `K = k(a_1, ..., a_m)`, then `k[a_1, ..., a_m]` is finitely generated over `k` with fraction field `K`. -/
@@ -314,16 +316,18 @@ theorem ResolutionConclusionsOver.regularProperModel {n : ℕ} {k : Type u} [Fie
 
 /-- Corollary 25.1.2(a), smooth models of function fields over perfect fields. Let `k` be a perfect field of characteristic `p > 0` and `n ≥ 0`. Assume Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)`, and assume that Question 8.4.3 has a positive answer for `k` and `n`. Then every function field `K/k` with `trdeg_k K ≤ n` has a smooth proper model: an integral scheme `W`, smooth and proper over `k`, with function field `K`.
 
-The book asks for a projective model. Mathlib has no projective morphisms, so `W` is proper over `k`, as in `Statements/Fundamental.lean`; the proof of the book gives a projective model from the closure of an affine model in a projective space, and this proof uses Nagata's theorem (`hN`, Appendix A.2.7) in its place. The function field `K(W)` is a `k`-algebra through `g` (`functionFieldAlgebra`). As in `resolution_of_statements`, Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` (`hin`) are a named hypothesis, and `k` may be any perfect field. -/
+The book asks for a projective model. Mathlib has no projective morphisms, so `W` is proper over `k`, as in `Statements/Fundamental.lean`; the proof of the book gives a projective model from the closure of an affine model in a projective space, and this proof uses Nagata's theorem (`hN`, Appendix A.2.7) in its place. The function field `K(W)` is a `k`-algebra through `g` (`functionFieldAlgebra`). As in `resolution_of_statements`, the inputs of Theorem 12.3.1 (`hin`) are a named hypothesis, and `k` is F-finite since it is perfect (`isFFiniteField_of_perfectRing`). -/
 theorem smoothProperModel_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
-    [PerfectField k] (h : MainInputsOver p n k) (hin : OneBlowup.OneBlowupInputsOver p n k)
+    [PerfectField k] [CharP k p] (h : MainInputsOver p n k)
+    (hin : OneBlowup.OneBlowupInputs.{u} p)
     (hN : NagataCompactification.{u}) {K : Type u} [Field K] [Algebra k K]
     (hK : IsFunctionField k K) (htr : Algebra.trdeg k K ≤ n) :
     ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of k)) (_ : IsIntegral W), Smooth g ∧ IsProper g ∧
       letI := functionFieldAlgebra g
       Nonempty (W.functionField ≃ₐ[k] K) := by
   obtain ⟨W, g, hi, hg, -, hsm, he⟩ :=
-    (resolution_of_statements k h hin).regularProperModel hN hK htr
+    (resolution_of_statements k (isFFiniteField_of_perfectRing k p) h hin).regularProperModel hN
+      hK htr
   exact ⟨W, g, hi, hsm ‹_›, hg, he⟩
 
 end Singularity

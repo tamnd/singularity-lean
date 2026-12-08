@@ -211,15 +211,16 @@ end ResolutionConclusionsOver
 1. There is a finitely generated `A`-algebra `B ⊆ V` with fraction field `K` whose local ring `B_{𝔪_V ∩ B}` at the centre of `V` is regular.
 2. For every finite set `Ψ ⊆ Kˣ`, the algebra `B` in (1) can be chosen so that, for some regular system of parameters `z_1, …, z_d` of `R = B_{𝔪_V ∩ B}`, every `ψ ∈ Ψ` is a unit of `R` times a Laurent monomial in `z_1, …, z_d`.
 
-The statement gives (2), and (1) is its case `Ψ = ∅`. The algebra `A` is an affine model (`IsAffineModel`), so `K` is a function field over `k`, and `k ⊆ A ⊆ V`; these hypotheses of the book are not repeated. The algebra `B` is an affine model of `K/k` with `A ⊆ B`, which is the same as a finitely generated `A`-algebra with fraction field `K`. The local ring `R` is a subring of `K`, as in `RankOneMonomializationOver`. The monomials are in the whole regular system of parameters, the weaker form of Statement M of Section 8.3, as the book remarks. As in `resolution_of_statements`, Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` (`hin`) are a named hypothesis, and `k` may be any field. -/
+The statement gives (2), and (1) is its case `Ψ = ∅`. The algebra `A` is an affine model (`IsAffineModel`), so `K` is a function field over `k`, and `k ⊆ A ⊆ V`; these hypotheses of the book are not repeated. The algebra `B` is an affine model of `K/k` with `A ⊆ B`, which is the same as a finitely generated `A`-algebra with fraction field `K`. The local ring `R` is a subring of `K`, as in `RankOneMonomializationOver`. The monomials are in the whole regular system of parameters, the weaker form of Statement M of Section 8.3, as the book remarks. As in `resolution_of_statements`, the inputs of Theorem 12.3.1 (`hin`) are a named hypothesis. -/
 theorem localUniformization_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
-    (h : MainInputsOver p n k) (hin : OneBlowup.OneBlowupInputsOver p n k) {K : Type u} [Field K]
-    [Algebra k K] (hK : Algebra.trdeg k K ≤ n) (V : ValuationSubring K) (A : Subalgebra k K)
+    [CharP k p] (hk : IsFFiniteField k p) (h : MainInputsOver p n k)
+    (hin : OneBlowup.OneBlowupInputs.{u} p) {K : Type u} [Field K] [Algebra k K]
+    (hK : Algebra.trdeg k K ≤ n) (V : ValuationSubring K) (A : Subalgebra k K)
     (hA : IsAffineModel A) (hAV : ∀ a ∈ A, a ∈ V) (Ψ : Finset K) (hΨ : ∀ ψ ∈ Ψ, ψ ≠ 0) :
     ∃ (B : Subalgebra k K) (R : Subring K), A ≤ B ∧ IsAffineModel B ∧ (∀ b ∈ B, b ∈ V) ∧
       (R : Set K) = centerLocalRing V B ∧
       ∃ (_ : IsRegularLocalRing R) (s : Finset R), IsRegularSystemOfParameters s ∧
         ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ s, (x : K) ^ e x :=
-  (resolution_of_statements k h hin).localUniformization hK V A hA hAV Ψ hΨ
+  (resolution_of_statements k hk h hin).localUniformization hK V A hA hAV Ψ hΨ
 
 end Singularity
