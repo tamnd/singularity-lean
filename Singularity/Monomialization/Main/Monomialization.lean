@@ -32,7 +32,7 @@ The book reads Theorem 13.1.11 for the abstract valued field `(K, |·|)`. Local 
 
 ## What is not proved
 
-The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), Theorem 13.4.5 (`LMOfCorankZero`), which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`), and the inputs of Theorem 17.3.2 (`resolvingChartsExist_of_statements`) from Chapter 15 (`MeasureInductionInputs`: Theorem 15.2.3, Theorem 15.3.5, which gives Theorem 15.4.5 (`exists_krasnerPair`), and Proposition 13.3.4(c), `RescaledRootDescent`, which gives Lemma 15.5.2), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`).
+The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), Theorem 13.4.5 (`LMOfCorankZero`), which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`), and the inputs of Theorem 17.3.2 (`resolvingChartsExist_of_statements`) (`MeasureInductionInputs`: Theorem 15.2.3 and Proposition 13.3.4(c), `RescaledRootDescent`, which gives Lemma 15.5.2), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`).
 -/
 
 open NNReal
@@ -43,7 +43,7 @@ namespace Singularity.Monomialization
 
 open Charts
 
-/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Theorems 13.3.7 and 13.4.5 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, then Proposition 14.1.1(b). -/
+/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Theorems 13.3.7 and 13.4.5 and the inputs of Theorem 17.3.2, which give Corollary 17.4.2, then Proposition 14.1.1(b). -/
 structure MonomializationInputs (p n : ℕ) (k : Type u) [Field k] [PerfectField k] [CharP k p] :
     Prop where
   /-- Theorem 13.4.5 in every big field, which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`). -/
@@ -52,9 +52,9 @@ structure MonomializationInputs (p n : ℕ) (k : Type u) [Field k] [PerfectField
   /-- Theorem 13.3.7 in every big field, which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`). -/
   henselizationInvariance :
     ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → HenselizationInvariance k κ
-  /-- The inputs of Theorem 17.3.2 from Chapter 15 in every big field. -/
+  /-- The inputs of Theorem 17.3.2 in every big field. -/
   measureInductionInputs :
-    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → MeasureInductionInputs k κ p
+    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → MeasureInductionInputs k κ
   /-- Proposition 14.1.1(b), isometric embeddings into every big field. -/
   hasIsometricEmbeddings :
     ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → HasIsometricEmbeddings k κ
