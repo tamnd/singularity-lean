@@ -213,14 +213,15 @@ theorem ordSeminorm_apply (f : R) : ordSeminorm R c f = ordExp R c f :=
 
 /-- In a discrete valuation ring, `f ∈ 𝔪^n` if and only if `ord(f) ≥ n`. -/
 theorem mem_maximalIdeal_pow_iff_le_addVal {f : R} (n : ℕ) :
-    f ∈ maximalIdeal R ^ n ↔ (n : ℕ∞) ≤ addVal R f := by
+    f ∈ IsLocalRing.maximalIdeal R ^ n ↔ (n : ℕ∞) ≤ addVal R f := by
   obtain ⟨ϖ, hϖ⟩ := exists_irreducible R
   rw [hϖ.maximalIdeal_eq, Ideal.span_singleton_pow, Ideal.mem_span_singleton, ← addVal_le_iff_dvd,
     addVal_pow, addVal_uniformizer hϖ, nsmul_one]
 
 /-- On `𝔪^n \ 𝔪^(n + 1)` the seminorm `exp(-ord / c)` is `exp(-n / c)`. -/
-theorem ordSeminorm_of_mem_pow {f : R} {n : ℕ} (hf : f ∈ maximalIdeal R ^ n)
-    (hf' : f ∉ maximalIdeal R ^ (n + 1)) : ordSeminorm R c f = Real.exp (-(n / c)) := by
+theorem ordSeminorm_of_mem_pow {f : R} {n : ℕ} (hf : f ∈ IsLocalRing.maximalIdeal R ^ n)
+    (hf' : f ∉ IsLocalRing.maximalIdeal R ^ (n + 1)) :
+    ordSeminorm R c f = Real.exp (-(n / c)) := by
   have hf0 : f ≠ 0 := by
     rintro rfl
     exact hf' (zero_mem _)
@@ -231,12 +232,12 @@ theorem ordSeminorm_of_mem_pow {f : R} {n : ℕ} (hf : f ∈ maximalIdeal R ^ n)
   rw [ordSeminorm_apply, ordExp, ite_eq_right hf0, le_antisymm hle hf, ENat.toNat_natCast]
 
 /-- For `c ≠ 0` the seminorm `exp(-ord / c)` is smaller than `1` on the maximal ideal. -/
-theorem ordSeminorm_lt_one (hc : c ≠ 0) {f : R} (hf : f ∈ maximalIdeal R) :
+theorem ordSeminorm_lt_one (hc : c ≠ 0) {f : R} (hf : f ∈ IsLocalRing.maximalIdeal R) :
     ordSeminorm R c f < 1 := by
   rw [ordSeminorm_apply, ordExp]
   split_ifs with hf0
   · exact zero_lt_one
-  rw [← pow_one (maximalIdeal R), mem_maximalIdeal_pow_iff_le_addVal] at hf
+  rw [← pow_one (IsLocalRing.maximalIdeal R), mem_maximalIdeal_pow_iff_le_addVal] at hf
   have h1 := ENat.toNat_le_toNat hf (addVal_eq_top_iff.not.mpr hf0)
   rw [ENat.toNat_natCast] at h1
   refine Real.exp_lt_one_iff.mpr (neg_neg_iff_pos.mpr (div_pos ?_ ?_))
@@ -245,7 +246,7 @@ theorem ordSeminorm_lt_one (hc : c ≠ 0) {f : R} (hf : f ∈ maximalIdeal R) :
 
 /-- For `c ≠ 0` the seminorm `exp(-ord / c)` gives `𝔪^c` the norm `e⁻¹`. -/
 theorem seminormIdeal_ordSeminorm (hc : c ≠ 0) :
-    seminormIdeal (ordSeminorm R c) (maximalIdeal R ^ c) = Real.exp (-1) := by
+    seminormIdeal (ordSeminorm R c) (IsLocalRing.maximalIdeal R ^ c) = Real.exp (-1) := by
   obtain ⟨ϖ, hϖ⟩ := exists_irreducible R
   rw [hϖ.maximalIdeal_eq, Ideal.span_singleton_pow, ← Finset.coe_singleton,
     seminormIdeal_span ordExp_le_one _ (Finset.singleton_nonempty _), Finset.sup'_singleton,
