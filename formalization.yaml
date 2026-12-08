@@ -65131,7 +65131,7 @@ status:
     - name: Singularity.Monomialization.isAbsolutelyThick_tfae_completion
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(a) of the handbook, all six forms: for a field K of characteristic p with a nontrivial valuation of rank one and a finite p-basis B over a perfect subfield, (i) the bound C max |c_α^p B^α| ≤ |∑ c_α^p B^α|, (ii) [K̂ : K̂^p] = [K : K^p], (iii) linear independence of the p-monomials over K̂^p, (iv) K̂/K separable, (v) bounded partial derivatives and (vi) absolute thickness are equivalent. Part (b) is not formalized.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(a) of the handbook, all six forms: for a field K of characteristic p with a nontrivial valuation of rank one and a finite p-basis B over a perfect subfield, (i) the bound C max |c_α^p B^α| ≤ |∑ c_α^p B^α|, (ii) [K̂ : K̂^p] = [K : K^p], (iii) linear independence of the p-monomials over K̂^p, (iv) K̂/K separable, (v) bounded partial derivatives and (vi) absolute thickness are equivalent. Part (b) is Singularity.Monomialization.Curve.isAbsolutelyThick_of_trdeg_eq_one.'
     - name: Singularity.Monomialization.monomialization_shift
       kind: theorem
       status: proved
@@ -65140,6 +65140,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.6.4 of the handbook: for a perfect field F of characteristic p and a field k finitely generated over F with trdeg_F k = r, Statements O and X over F in transcendence degree d for 1 <= d <= n + r - 1 and T_{n+r} over F give M_n(k), from Theorems 17.5.1 and 17.6.3. The inputs of Theorem 17.5.1 over F (MonomializationInputs) are a hypothesis. Used by Theorem 22.1.4.'
+    - name: Singularity.Monomialization.Curve.valuation_aeval_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(b) of the handbook, a step of the proof: for a valuation of K trivial on k and t in K with 0 < |t| < 1, a nonzero polynomial f over k has |f(t)| = |t|^m, where m is the order of f at 0.'
+    - name: Singularity.Monomialization.Curve.exists_valuation_eq_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(b) of the handbook, a step of the proof: for 0 < |t| < 1, the values of the nonzero elements of k(t) are the powers of |t|.'
+    - name: Singularity.Monomialization.Curve.exists_valuation_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(b) of the handbook, a step of the proof: for 0 < |t| < 1, an element x of k(t) with |x| ≤ 1 has c in k with |x - c| < 1, so the residue field of k(t) is k.'
+    - name: Singularity.Monomialization.Curve.finiteDimensional_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(b) of the handbook, a step of the proof: a function field K of transcendence degree 1 over k is finite over k(t) for t transcendental over k.'
+    - name: Singularity.Monomialization.Curve.exists_pow_eq_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(b) of the handbook, the fundamental inequality for the values: if K is finite of degree n over a subfield E whose values are powers of |t|, then for x ≠ 0 some |x|^N with 1 ≤ N ≤ n is a power of |t|.'
+    - name: Singularity.Monomialization.Curve.exists_uniformizer_of_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(b) of the handbook, a step of the proof: if |x|^M is a power of |t| for all x ≠ 0, with M > 0 and 0 < |t| < 1, then the values of K are the powers of one value |π| < 1, since the subgroups of the integers are cyclic.'
+    - name: Singularity.Monomialization.Curve.exists_uniformizer
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(b) of the handbook, the valuation is discrete: if K is finite over a subfield whose values are powers of |t|, with 0 < |t| < 1, then the values of K are the powers of one value |π| < 1.'
+    - name: Singularity.Monomialization.Curve.residueAlgebra
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(b) of the handbook: the residue field of a valuation trivial on k is an algebra over k.'
+    - name: Singularity.Monomialization.Curve.liftMonomial
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(b) of the handbook: the products π^i ∏_{y ∈ T} ℓ(y)^{β(y)} for a uniformizer π, a lift ℓ of the residues and a subset T of the residue field, the p-monomials of the p-basis {π} ∪ ℓ(T).'
+    - name: Singularity.Monomialization.Curve.exists_valuation_sum_pow_mul_prod_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(b) of the handbook, the residue step, as in Step 2 of Proposition 16.4.3: for T p-independent in the residue field and ℓ a lift of the residues, the sum ∑_β a_β^p ∏_y ℓ(y)^{β(y)} has absolute value |d|^p, with d a coefficient of largest absolute value.'
+    - name: Singularity.Monomialization.Curve.le_valuation_sum_liftMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(b) of the handbook, the inequality of form (i) with the constant 1: for a discrete valuation with uniformizer π and T p-independent in the residue field, every sum ∑_j c_j^p x_j of the products x_j = π^i ∏ ℓ(y)^{β(y)} has absolute value at least that of each term.'
+    - name: Singularity.Monomialization.Curve.isAbsolutelyThick_of_isPBasis_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(b) of the handbook, the end of the proof: a discrete valuation whose residue field has a finite p-basis T with pdeg K = |T| + 1 is absolutely thick, since {π} ∪ ℓ(T) is a p-basis of K that satisfies form (i) of Proposition 17.6.2(a) with the constant 1. The book uses form (ii) with the completion instead.'
+    - name: Singularity.Monomialization.Curve.isAbsolutelyThick_of_trdeg_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(b) of the handbook: for an F-finite field k of characteristic p, a function field K of transcendence degree 1 over k and a nontrivial valuation v : K → ℝ≥0 trivial on k, v is absolutely thick.'
     - name: Singularity.ResolutionConclusionsOver
       kind: definition
       status: proved
