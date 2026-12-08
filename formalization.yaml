@@ -54810,6 +54810,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: if M is finitely generated and embeds in Z^n, then the localization of k[M] at a prime has dimension at most n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.adicCompletionAtPrimeEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: for a maximal ideal P of A, the completion of the localization of A at P is isomorphic to the P-adic completion of A.'
+    - name: Singularity.Algebra.eq_single_zero_of_isDegHomog_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: if deg vanishes only at 0, an element of k[M] homogeneous of degree 0 is a constant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isMaximal_degIdeal_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: over a field, if deg vanishes only at 0, the ideal S_1 of k[M] is maximal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isDomain_adicCompletion_atPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: over a field, the completion of the localization of k[M] at S_1 is a domain, when k[M] is a domain, M is finitely generated and deg vanishes only at 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.prodInclAlgHom
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the map R[M] to k[M x N] sending r e^m to r e^(m, 0).'
+    - name: Singularity.Algebra.prodInclAlgHom_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the map R[M] to k[M x N] on a monomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.flat_prodInclAlgHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: if k is flat over R, then k[M x N] is flat over R[M], as the base change of k[N] from R to R[M]; so the ring k[Q + N^c] is flat over F_p[Q]. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.CoordRing
       kind: definition
       status: proved
