@@ -91,8 +91,11 @@ theorem restricts_selfCube {S : Finset Patching.Var} (C : A.CubeFrame S) :
 
 /-- The boundary `π ∏ t_v` of the cube frame `A` for `∅` is `π`. -/
 theorem cubeBoundary_selfCube : A.selfCube.cubeBoundary = A.boundary := by
-  have h (z : A.X) : stalkIdeal A.selfCube.cubeBoundary z = stalkIdeal A.boundary z := by
-    simp [CubeFrame.cubeBoundary, stalkIdeal_mul, stalkIdeal_ofIdealTop_span_singleton]
+  have h (z : A.selfCube.frame.X) :
+      stalkIdeal A.selfCube.cubeBoundary z = stalkIdeal A.boundary z := by
+    rw [CubeFrame.cubeBoundary, stalkIdeal_mul, Finset.prod_of_isEmpty,
+      stalkIdeal_ofIdealTop_span_singleton, map_one, Ideal.span_singleton_one, Ideal.mul_top]
+    rfl
   exact le_antisymm (le_of_stalkIdeal_le fun z => (h z).le) (le_of_stalkIdeal_le fun z => (h z).ge)
 
 /-- The rescaled point `ẑ` of the cube frame `A` for `∅` is `z`, since `c(z) = 0`. -/
@@ -107,7 +110,9 @@ variable {A} in
 /-- Control on the cube frame `A` for `∅` is control for `(X, π)`. -/
 theorem controlsAt_selfCube_iff {p : ℕ} {I J : A.X.IdealSheafData} (z : A.Link) :
     A.selfCube.ControlsAt p I J z ↔ ControlsAt p A.boundary I J z.toBethPoint := by
-  rw [CubeFrame.ControlsAt, cubeBoundary_selfCube, rescale_selfCube]
+  change Singularity.ControlsAt p A.selfCube.cubeBoundary I J (A.selfCube.rescale z) ↔ _
+  rw [cubeBoundary_selfCube, rescale_selfCube]
+  exact Iff.rfl
 
 /-- The homeomorphism `L_∅ ≃ L(A)` of the level `∅` of the patching system `G(A)` with the link of `A`, through the isomorphism of the cube frame `A_∅` with `A`. -/
 noncomputable def frameCubeEmptyHomeomorph : A.frameCube ∅ ≃ₜ A.Link :=
