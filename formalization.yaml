@@ -4043,6 +4043,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. For Proposition 6.2.10 of Volume 10: for the normalized blowup g along J of an integral normal scheme, V(J) union g(S) is nowhere dense for S closed and nowhere dense.'
+    - name: Singularity.IsNormalizedBlowup.mul_comap_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. If the inverse image of J along p is invertible, a normalized blowup along J1 is also the normalized blowup along (J O)^d J1. Used for Proposition 6.2.10(3) of Volume 10.'
+    - name: Singularity.IsNormalizedBlowup.comp_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10(3) of Volume 10: if J2 O = (J O)^d J1 and V(J2) lies in V(J) union p(V(J1)), the normalized blowup along J1 followed by p is the normalized blowup along J J2.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
