@@ -6,10 +6,11 @@ import Singularity.Flows.Known.Discrete
 import Singularity.Flows.Known.FrobeniusDefect
 import Singularity.Flows.Known.Shape
 import Singularity.Flows.Known.Shift
+import Singularity.Flows.Known.Tame
 import Singularity.Flows.Known.TrdegOne
 
 /-!
 # The known cases of the flow theorem
 
-Section 19.2 of Volume 10 of the handbook: transcendence degree one, Proposition 19.2.1 (`Known/TrdegOne.lean`), discrete value groups, Proposition 19.2.2 (`Known/Discrete.lean`), the Frobenius defect, Definition 19.2.3 and Proposition 19.2.4 (`Known/FrobeniusDefect.lean`), the dimension shift of Statement F, Theorem 19.2.5 (`Known/Shift.lean`), and the shape of its hypotheses in transcendence degree at most four, Proposition 19.2.9 (`Known/Shape.lean`).
+Section 19.2 of Volume 10 of the handbook: transcendence degree one, Proposition 19.2.1 (`Known/TrdegOne.lean`), discrete value groups, Proposition 19.2.2 (`Known/Discrete.lean`), the Frobenius defect, Definition 19.2.3 and Proposition 19.2.4 (`Known/FrobeniusDefect.lean`), the dimension shift of Statement F, Theorem 19.2.5 (`Known/Shift.lean`), the tame coordinate theorem for `K = M(y)`, Theorem 19.2.6 (`Known/Tame.lean`), and the shape of its hypotheses in transcendence degree at most four, Proposition 19.2.9 (`Known/Shape.lean`).
 -/
