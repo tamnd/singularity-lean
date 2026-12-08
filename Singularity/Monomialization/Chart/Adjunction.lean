@@ -75,6 +75,35 @@ theorem absVal_adjMonomial_eq_one_iff (hU : U ≠ 0) (hz : ∀ i, C.z i ≠ 0)
   rw [absVal_of_ne_zero (adjMonomial_ne_zero hU hz a), Real.toNNReal_eq_one, Real.exp_eq_one_iff,
     order_adjMonomial hU hz, neg_eq_zero]
 
+theorem adjMonomial_zero : adjMonomial C U 0 = 1 := by
+  simp [adjMonomial, zMonomial_zero]
+
+theorem adjMonomial_add (hU : U ≠ 0) (hz : ∀ i, C.z i ≠ 0) (a a' : ℤ × (Fin C.r → ℤ)) :
+    adjMonomial C U (a + a') = adjMonomial C U a * adjMonomial C U a' := by
+  simp only [adjMonomial, Prod.fst_add, Prod.snd_add, zpow_add₀ hU, zMonomial_add hz]
+  ring
+
+theorem adjMonomial_zsmul (n : ℤ) (a : ℤ × (Fin C.r → ℤ)) :
+    adjMonomial C U (n • a) = adjMonomial C U a ^ n := by
+  simp only [adjMonomial, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, zMonomial_zsmul, mul_zpow,
+    zpow_mul']
+
+theorem adjMonomial_sum (hU : U ≠ 0) (hz : ∀ i, C.z i ≠ 0) {ι : Type*} (s : Finset ι)
+    (a : ι → ℤ × (Fin C.r → ℤ)) :
+    adjMonomial C U (∑ j ∈ s, a j) = ∏ j ∈ s, adjMonomial C U (a j) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [adjMonomial_zero]
+  | insert j s hj ih => rw [Finset.sum_insert hj, Finset.prod_insert hj, adjMonomial_add hU hz, ih]
+
+/-- In a basis `B` of `ℤ × ℤ^r`, `(U, x)^a = ∏_o ((U, x)^{B_o})^{c_o}` with `c` the coordinates of `a`. -/
+theorem adjMonomial_basis (hU : U ≠ 0) (hz : ∀ i, C.z i ≠ 0) {ι : Type*} [Fintype ι]
+    (B : Module.Basis ι ℤ (ℤ × (Fin C.r → ℤ))) (a : ℤ × (Fin C.r → ℤ)) :
+    adjMonomial C U a = ∏ o, adjMonomial C U (B o) ^ B.repr a o := by
+  conv_lhs => rw [← B.sum_repr a]
+  rw [adjMonomial_sum hU hz]
+  simp only [adjMonomial_zsmul]
+
 variable {l : IntermediateField k (HahnSeries ℝ κ)}
 
 /-- Proof of Proposition 13.2.3, Step 1: if `rr(l(U)) = rr(l)`, then `N ord(U) = ∑_i γ_i ord(x_i)` for some integer `N ≠ 0` and some `γ ∈ ℤ^r`, so `|U|^N = |x^γ|`. -/
@@ -208,5 +237,88 @@ theorem isAlgebraic_residue_adjMonomial (hC : IsMonomialChart l C)
   change _ ≤ lift (residueTrdeg (adjoinOne l U)) at hle
   rw [hs, ← hC.s_eq, Cardinal.mk_option, Cardinal.mk_fin] at hle
   simp at hle
+
+/-- Proof of Proposition 13.2.3, Step 3, on the lattice: let `Λ` be a free abelian group of finite rank, `ω : Λ → ℝ` a homomorphism with kernel `ℤν` for some `ν ≠ 0`, and `S ⊆ Λ` a finite set with `ω > 0` on `S`. Then there is a basis `ν, b_1, …, b_m` of `Λ` with `ω(b_j) > 0` in which every `a ∈ S` has coordinates at least `1` along the `b_j`. It comes from Proposition 13.2.2(a) on `Λ / ℤν`, where `ω` is injective, by lifting the basis. -/
+theorem exists_basis_option_one_le_repr {Λ : Type*} [AddCommGroup Λ] [Module.Free ℤ Λ]
+    [Module.Finite ℤ Λ] (ω : Λ →+ ℝ) {ν : Λ} (hν : ν ≠ 0)
+    (hker : ∀ a, ω a = 0 ↔ ∃ t : ℤ, a = t • ν) (S : Finset Λ) (hS : ∀ a ∈ S, 0 < ω a) :
+    ∃ (m : ℕ) (B : Module.Basis (Option (Fin m)) ℤ Λ), B none = ν ∧
+      (∀ j, 0 < ω (B (some j))) ∧ ∀ a ∈ S, ∀ j, 1 ≤ B.repr a (some j) := by
+  classical
+  let N : Submodule ℤ Λ := Submodule.span ℤ {ν}
+  have hN : N = LinearMap.ker ω.toIntLinearMap := by
+    ext a
+    rw [Submodule.mem_span_singleton, LinearMap.mem_ker, AddMonoidHom.coe_toIntLinearMap, hker]
+    exact ⟨fun ⟨t, ht⟩ => ⟨t, ht.symm⟩, fun ⟨t, ht⟩ => ⟨t, ht.symm⟩⟩
+  let f : (Λ ⧸ N) →ₗ[ℤ] ℝ := N.liftQ ω.toIntLinearMap hN.le
+  have hf : Function.Injective f := LinearMap.ker_eq_bot.1 (Submodule.ker_liftQ_eq_bot' _ _ hN)
+  have hfa : ∀ a, f (N.mkQ a) = ω a := fun a => rfl
+  have : Module.IsTorsionFree ℤ (Λ ⧸ N) := hf.moduleIsTorsionFree _ fun c x => f.map_smul c x
+  obtain ⟨b, hbpos, hbS⟩ := exists_basis_one_le_repr f.toAddMonoidHom hf (S.image N.mkQ) (by
+    intro x hx
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.1 hx
+    exact (hfa a).symm ▸ hS a ha)
+  choose c hc using fun j => N.mkQ_surjective (b j)
+  let v : Option (Fin (Module.finrank ℤ (Λ ⧸ N))) → Λ := fun o => o.elim ν c
+  have hπν : N.mkQ ν = 0 :=
+    (Submodule.Quotient.mk_eq_zero N).2 (Submodule.mem_span_singleton_self ν)
+  have hli : LinearIndependent ℤ v := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg
+    have hπ := congrArg N.mkQ hg
+    rw [map_sum, Fintype.sum_option, map_zero] at hπ
+    simp only [v, Option.elim, LinearMap.map_smul, hπν, smul_zero, zero_add, hc] at hπ
+    have hsome : ∀ j, g (some j) = 0 :=
+      Fintype.linearIndependent_iff.1 b.linearIndependent (fun j => g (some j)) hπ
+    rw [Fintype.sum_option] at hg
+    simp only [v, Option.elim, hsome, zero_smul, Finset.sum_const_zero, add_zero] at hg
+    intro o
+    cases o with
+    | none => exact (smul_eq_zero.1 hg).resolve_right hν
+    | some j => exact hsome j
+  have hsp : ⊤ ≤ Submodule.span ℤ (Set.range v) := by
+    rintro a -
+    have h1 : a - ∑ j, b.repr (N.mkQ a) j • c j ∈ N := by
+      rw [← Submodule.Quotient.mk_eq_zero, ← N.mkQ_apply, map_sub, map_sum]
+      simp only [LinearMap.map_smul, hc]
+      rw [b.sum_repr, sub_self]
+    obtain ⟨t, ht⟩ := Submodule.mem_span_singleton.1 h1
+    have ha : a = t • v none + ∑ j, b.repr (N.mkQ a) j • v (some j) := by
+      show a = t • ν + ∑ j, b.repr (N.mkQ a) j • c j
+      rw [ht, sub_add_cancel]
+    rw [ha]
+    exact add_mem (Submodule.smul_mem _ _ (Submodule.subset_span ⟨none, rfl⟩))
+      (sum_mem fun j _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨some j, rfl⟩))
+  let B := Module.Basis.mk hli hsp
+  have hB : ∀ o, B o = v o := fun o => Module.Basis.mk_apply hli hsp o
+  have hrepr : ∀ a j, B.repr a (some j) = b.repr (N.mkQ a) j := by
+    intro a j
+    have h : N.mkQ a = b.equivFun.symm fun j => B.repr a (some j) := by
+      conv_lhs => rw [← B.sum_repr a]
+      rw [map_sum, Fintype.sum_option, b.equivFun_symm_apply]
+      simp only [hB, v, Option.elim, LinearMap.map_smul, hπν, smul_zero, zero_add, hc]
+    rw [← b.equivFun_apply, h, LinearEquiv.apply_symm_apply]
+  refine ⟨_, B, hB none, fun j => ?_, fun a ha j => ?_⟩
+  · rw [hB, ← hfa]
+    show 0 < f (N.mkQ (c j))
+    rw [hc]
+    exact hbpos j
+  · rw [hrepr]
+    exact hbS _ (Finset.mem_image_of_mem _ ha) j
+
+/-- Proof of Proposition 13.2.3, Step 3: if the kernel of `ω = adjOrder C U` is `ℤν` with `ν ≠ 0`, and `S ⊆ ℤ × ℤ^r` is a finite set with `ω > 0` on `S`, then `ℤ × ℤ^r` has a basis `ν, b_1, …, b_r` with `|(U, x)^{b_j}| < 1` in which every `a ∈ S` has coordinates at least `1` along the `b_j`. With `x'_j = (U, x)^{b_j}` and `ζ = (U, x)^ν`, each `(U, x)^a` is `x'^α ζ^β` (`adjMonomial_basis`). -/
+theorem exists_adjBasis {ν : ℤ × (Fin C.r → ℤ)} (hν : ν ≠ 0)
+    (hker : ∀ a, adjOrder C U a = 0 ↔ ∃ t : ℤ, a = t • ν) (S : Finset (ℤ × (Fin C.r → ℤ)))
+    (hS : ∀ a ∈ S, 0 < adjOrder C U a) :
+    ∃ B : Module.Basis (Option (Fin C.r)) ℤ (ℤ × (Fin C.r → ℤ)), B none = ν ∧
+      (∀ j, 0 < adjOrder C U (B (some j))) ∧ ∀ a ∈ S, ∀ j, 1 ≤ B.repr a (some j) := by
+  obtain ⟨m, B, h1, h2, h3⟩ := exists_basis_option_one_le_repr (adjOrder C U) hν hker S hS
+  have hm : m = C.r := by
+    have h := Module.finrank_eq_card_basis B
+    rw [Module.finrank_prod, Module.finrank_self, Module.finrank_fin_fun, Fintype.card_option,
+      Fintype.card_fin] at h
+    omega
+  subst hm
+  exact ⟨B, h1, h2, h3⟩
 
 end Singularity.Monomialization
