@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.AlgebraicGeometry.ValuativeCriterion
 import Singularity.Link.Restrict
 import Singularity.Link.ValuationRing
+import Singularity.Statements.Blowup
 
 /-!
 # Points of the link over a model
@@ -26,6 +27,8 @@ The homeomorphism is a continuous bijection from a compact space to a Hausdorff 
 * `Singularity.BethPoint.eq_ofSpec_of_lift`: a point of `Y^beth` is determined by its restriction.
 * `Singularity.LinkPoint.comap_injective`, `Singularity.LinkPoint.comap_bijective`: the restriction map is injective, hence bijective.
 * `Singularity.LinkPoint.comapHomeomorph`: the restriction map is a homeomorphism.
+* `Singularity.IsPair`, `Singularity.IsModel`: Definition 7.3.1, pairs and models.
+* `Singularity.IsModel.comap_bijective`, `Singularity.IsModel.comapHomeomorph`: Theorem 7.3.5(3) for a model of a pair.
 * `Singularity.LinkPoint.isOpen_setOf_liesOver_centre_mem`, `Singularity.LinkPoint.isClosed_setOf_liesOver_centre_mem`: Proposition 7.3.8 for models, the tube of a closed set of `Y` is open and the tube of an open set is closed.
 -/
 
@@ -403,5 +406,59 @@ theorem isOpen_setOf_liesOver_centre_eq {y₀ : Y} (hy₀ : IsClosed ({y₀} : S
 end LinkPoint
 
 end Tubes
+
+section Model
+
+/-- Definition 7.3.1, pair: `(X, π)` is a pair over the field `k`, for the structure morphism
+`f : X ⟶ Spec k`. The scheme `X` is reduced, separated and of finite type over `k`, the boundary
+`V(π)` has empty interior, and it contains the singular locus of `X`. -/
+structure IsPair {k : Type u} [Field k] (f : X ⟶ Spec (CommRingCat.of k))
+    (π : X.IdealSheafData) : Prop where
+  isReduced : IsReduced X
+  isSeparated : IsSeparated f
+  locallyOfFiniteType : LocallyOfFiniteType f
+  quasiCompact : QuasiCompact f
+  interior_support : interior (π.support : Set X) = ∅
+  compl_regularLocus_subset : (regularLocus X)ᶜ ⊆ π.support
+
+/-- Definition 7.3.1, model: `p : Y ⟶ X` is a model of `(X, π)`. The map `p` is proper, `Y` is
+reduced, `p` is an isomorphism over the complement `U` of `V(π)`, and `p⁻¹(U)` is dense in `Y`. -/
+structure IsModel (p : Y ⟶ X) (π : X.IdealSheafData) : Prop where
+  isProper : IsProper p
+  isReduced : IsReduced Y
+  isIso_restrict : IsIso (p ∣_ supportCompl π)
+  dense_preimage : Dense ((p ⁻¹ᵁ supportCompl π : Y.Opens) : Set Y)
+
+namespace IsModel
+
+variable {p : Y ⟶ X} {π : X.IdealSheafData}
+
+/-- Theorem 7.3.5 for a model `p` of `(X, π)`: the restriction map `L(Y, π 𝒪_Y) → L(X, π)` is a
+bijection. -/
+theorem comap_bijective (hp : IsModel p π) : Function.Bijective (LinkPoint.comap (π := π) p) :=
+  haveI := hp.isProper
+  haveI := hp.isIso_restrict
+  LinkPoint.comap_bijective p (U := supportCompl π) fun _ hx => hx
+
+/-- Theorem 7.3.5(3) for a model `p` of `(X, π)` with `X` quasi-compact and locally Noetherian: the
+restriction map is a homeomorphism `L(Y, π 𝒪_Y) ≃ L(X, π)`. The scheme `Y` is quasi-compact and
+locally Noetherian, being proper over `X`. -/
+noncomputable def comapHomeomorph (hp : IsModel p π) [CompactSpace X] [IsLocallyNoetherian X] :
+    LinkPoint Y (π.comap p) ≃ₜ LinkPoint X π :=
+  haveI := hp.isProper
+  haveI := hp.isIso_restrict
+  haveI : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace p
+  haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian p
+  LinkPoint.comapHomeomorph p (U := supportCompl π) fun _ hx => hx
+
+/-- The homeomorphism of Theorem 7.3.5 for a model is the restriction map. -/
+@[simp]
+theorem comapHomeomorph_apply (hp : IsModel p π) [CompactSpace X] [IsLocallyNoetherian X]
+    (v : LinkPoint Y (π.comap p)) : hp.comapHomeomorph v = LinkPoint.comap p v :=
+  rfl
+
+end IsModel
+
+end Model
 
 end Singularity
