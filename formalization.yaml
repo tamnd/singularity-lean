@@ -60106,3 +60106,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(b) of the handbook: for k perfect, the big field algebraically closed and K a finitely generated subfield of corank 0, there is a finitely generated trivially valued subfield κ₀ = k(W, θ) of K^h with the residue field of K.'
+    - name: Singularity.Monomialization.mem_adjoin_insert_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Proposition 13.3.4 of the handbook: the elements of R[Z] are the p(Z) with p a polynomial over R.'
+    - name: Singularity.Monomialization.aeval_eq_eval_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Proposition 13.3.4 of the handbook: p(Z) for p over R is the value at Z of p mapped into the Hahn field.'
+    - name: Singularity.Monomialization.absVal_eval_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Proposition 13.3.4 of the handbook: if |g(0)| = 1, |x| < 1 and the coefficients of g have absolute value at most 1, then |g(x)| = 1.'
+    - name: Singularity.Monomialization.absVal_le_one_of_mem_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Proposition 13.3.4 of the handbook: if |f| <= 1 on R and |Z| <= 1, then |f| <= 1 on R[Z].'
+    - name: Singularity.Monomialization.le_localRing_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Proposition 13.3.4 of the handbook: R lies in the local ring R'' at the centre of R[Z].'
+    - name: Singularity.Monomialization.faithfullyFlat_localRing_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Proposition 13.3.4 of the handbook: for a unit Hensel datum H over R = R_A with root Z, such that every polynomial over R vanishing at Z becomes a multiple of H after multiplication by a nonzero element of R, the map from R to the local ring R'' at the centre of R[Z] is faithfully flat. The proof goes through the étale algebra R[X][1/H'']/(H) instead of [Mat, Theorem 22.5].'
+    - name: Singularity.Monomialization.exists_eq_sum_of_eq_sum_localRing_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Proposition 13.3.4 of the handbook, [Mat, Theorem 7.5]: an element of R that is a combination of elements v_i of R with coefficients in R'' is a combination of the v_i with coefficients in R.'
+    - name: Singularity.Monomialization.div_mem_of_div_mem_localRing_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Proposition 13.3.4 of the handbook: R'' meets the fraction field of R in R.'
