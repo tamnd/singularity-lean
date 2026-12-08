@@ -111,6 +111,7 @@ theorem pullbackIdealAt_id (J : X.IdealSheafData) (z : X) :
     pullbackIdealAt (𝟙 X) J z = stalkIdeal J z := by
   rw [pullbackIdealAt, Scheme.Hom.stalkMap_id]
   erw [CommRingCat.hom_id, Ideal.map_id]
+  rfl
 
 /-- If `J'` has the stalks of `J 𝒪_{X'}` for an isomorphism `e : X' ≅ X`, then `J` has the stalks of `J' 𝒪_X` along the inverse. -/
 theorem stalkIdeal_eq_pullbackIdealAt_inv (e : X' ≅ X) {J : X.IdealSheafData}
@@ -316,10 +317,12 @@ theorem stableChartRel_restrictLink_iff {q' : C₂.frame.X ⟶ C₁.frame.X} (hq
   constructor
   · exact StableChartRel.transfer e (fun r => rfl) κ hκe (hq.flow_inv hq' hκ hκ') (hmem hΞ)
       (hmem hW) hgood.1
-  · refine StableChartRel.transfer e.symm (fun r => by rw [← e.apply_symm_apply r]; rfl) κ' hκe'
-      (hq'.flow_inv hq hκ' hκ) (fun r => ?_) (fun r => ?_) hgood.2
-    · rw [← hmem hΞ, e.apply_symm_apply]
-    · rw [← hmem hW, e.apply_symm_apply]
+  · refine StableChartRel.transfer e.symm (fun r => congrArg u.seminorm (e.apply_symm_apply r)) κ'
+      hκe' (hq'.flow_inv hq hκ' hκ) (fun r => ?_) (fun r => ?_) hgood.2
+    · have h := (hmem hΞ (e.symm r)).symm
+      rwa [e.apply_symm_apply] at h
+    · have h := (hmem hW (e.symm r)).symm
+      rwa [e.apply_symm_apply] at h
 
 end IsIso
 
