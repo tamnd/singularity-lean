@@ -63316,6 +63316,86 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.4 of the handbook in rank one: over a perfect field K of characteristic p with a valuation of rank one, every Artin-Schreier defect extension has distance 0^-. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: the facts about the perfect hull of k(x), its subfields k(x^(1/p^m)), its henselization and the root theta of T^p - T - 1/x that the proof uses, as hypotheses. The construction of these fields is not formalized.'
+    - name: Singularity.Monomialization.e3PartialSum
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: the partial sums a_m, the sum of x^(-1/p^i) for i from 1 to m.'
+    - name: Singularity.Monomialization.e3PartialSum_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: a_0 = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.e3PartialSum_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: a_(m+1) = a_m + x^(-1/p^(m+1)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum.partialSum_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 4.7.5(a) of the handbook: a_m lies in k(x^(1/p^m)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.hullVal_eq_of_pow_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 4.6.6 and Proposition 4.7.5(a) of the handbook: if u^p - u = y with w(y) < 0, then u is not zero and p w(u) = w(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum.ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: x^(1/p^m) is not zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum.nsmul_hullVal_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: p w(x^(1/p^(m+1))) = w(x^(1/p^m)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum.hullVal_t_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: w(x^(1/p^m)) > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum.hullVal_succ_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: w(x^(1/p^(m+1))) < w(x^(1/p^m)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum.pow_nsmul_hullVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: p^m w(x^(1/p^m)) = w(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum.sub_partialSum_pow_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(a) of the handbook: theta_m^p - theta_m = x^(-1/p^m), where theta_m = theta - a_m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum.hullVal_sub_partialSum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(a) of the handbook: w(theta_m) = -1/p^(m+1), as -w(x^(1/p^(m+1))). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum.hullVal_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(a) of the handbook: w(theta - c) is at most -1/p^(m+1) for c in k(x^(1/p^m)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum.hullVal_sub_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(b) of the handbook: w(theta - c) < 0 for every c in L^h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum.not_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(b) of the handbook: theta is not in L^h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum.exists_lt_hullVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 4.7.5(b) of the handbook: the values w(theta - a_m) come arbitrarily close to 0 when the value group is archimedean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum.distanceCut_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(b) of the handbook: dist(theta, L^h) = 0^-. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum.isArtinSchreierDefectExtension
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(c) of the handbook: L^h(theta)/L^h has degree p, e = f = 1 and d = p, so it is an Artin-Schreier defect extension. The proof uses Theorem 4.4.4, so it takes the named input RamificationTheory, Theorem 4.5.3, which the book cites as Appendix A.4.12. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsE3Datum.isIndependentDefectExtension
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(d) of the handbook: L^h(theta)/L^h is an independent Artin-Schreier defect extension, with distance 0^-. The proof takes the named input RamificationTheory through Proposition 4.7.5(c). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsBigFieldConstants
       kind: definition
       status: proved
