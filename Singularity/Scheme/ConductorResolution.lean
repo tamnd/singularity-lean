@@ -123,22 +123,6 @@ theorem IsNormalization.preservesGenericPoints [IsLocallyNoetherian X] {ν : Y �
   exact closure_mem_irreducibleComponents_of_isIso_restrict ν U
     (mem_of_dense_of_closure_mem_irreducibleComponents hη (ν ⁻¹ᵁ U).isOpen hdense) hη
 
-/-- The stalk of the vanishing ideal of a closed set is a radical ideal. -/
-theorem isRadical_stalkIdeal_vanishingIdeal (T : Closeds Y) (z : Y) :
-    (stalkIdeal (Scheme.IdealSheafData.vanishingIdeal T) z).IsRadical := by
-  obtain ⟨U, hzU⟩ := exists_affineOpens_mem z
-  let := Y.presheaf.algebra_section_stalk (U := U.1) ⟨z, hzU⟩
-  have := U.2.isLocalization_stalk ⟨z, hzU⟩
-  have hrad : ((Scheme.IdealSheafData.vanishingIdeal T).ideal U).IsRadical := by
-    rw [Scheme.IdealSheafData.vanishingIdeal_ideal]
-    exact PrimeSpectrum.isRadical_vanishingIdeal _
-  rw [stalkIdeal_eq_map_germ _ U hzU]
-  change (((Scheme.IdealSheafData.vanishingIdeal T).ideal U).map
-    (algebraMap Γ(Y, U.1) (Y.presheaf.stalk z))).IsRadical
-  rw [← hrad.radical, IsLocalization.map_radical (U.2.primeIdealOf ⟨z, hzU⟩).asIdeal.primeCompl
-    (Y.presheaf.stalk z)]
-  exact Ideal.radical_isRadical _
-
 /-- The stalk of an ideal sheaf at a point is nonzero if the point is a specialization of a point off the support: the stalk there is the image of the stalk at the special point, and it is the unit ideal. -/
 theorem stalkIdeal_ne_bot_of_specializes {D : Y.IdealSheafData} {η z : Y} (h : η ⤳ z)
     (hη : η ∉ D.support) : stalkIdeal D z ≠ ⊥ := fun h0 => by

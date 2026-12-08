@@ -15,6 +15,7 @@ import Singularity.Statements.Embedded
 * `Singularity.stalkIdeal_sup`, `Singularity.stalkIdeal_mul`, `Singularity.stalkIdeal_pow`: the stalk of a sum, a product or a power of ideal sheaves.
 * `Singularity.ideal_le_of_map_germ_le`: an ideal of the sections on an affine open is determined by its germs.
 * `Singularity.le_of_stalkIdeal_le`: an ideal sheaf lies in another if it does at every stalk.
+* `Singularity.isRadical_stalkIdeal_vanishingIdeal`: the stalk of the vanishing ideal of a closed set is a radical ideal.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -122,5 +123,21 @@ theorem le_of_stalkIdeal_le {I J : Z.IdealSheafData} (h : ∀ z, stalkIdeal I z 
   Scheme.IdealSheafData.le_def.2 fun U => ideal_le_of_map_germ_le U.2 fun z hz => by
     rw [← stalkIdeal_eq_map_germ I U hz, ← stalkIdeal_eq_map_germ J U hz]
     exact h z
+
+/-- The stalk of the vanishing ideal of a closed set is a radical ideal. -/
+theorem isRadical_stalkIdeal_vanishingIdeal (T : TopologicalSpace.Closeds Z) (z : Z) :
+    (stalkIdeal (Scheme.IdealSheafData.vanishingIdeal T) z).IsRadical := by
+  obtain ⟨U, hzU⟩ := exists_affineOpens_mem z
+  let := Z.presheaf.algebra_section_stalk (U := U.1) ⟨z, hzU⟩
+  have := U.2.isLocalization_stalk ⟨z, hzU⟩
+  have hrad : ((Scheme.IdealSheafData.vanishingIdeal T).ideal U).IsRadical := by
+    rw [Scheme.IdealSheafData.vanishingIdeal_ideal]
+    exact PrimeSpectrum.isRadical_vanishingIdeal _
+  rw [stalkIdeal_eq_map_germ _ U hzU]
+  change (((Scheme.IdealSheafData.vanishingIdeal T).ideal U).map
+    (algebraMap Γ(Z, U.1) (Z.presheaf.stalk z))).IsRadical
+  rw [← hrad.radical, IsLocalization.map_radical (U.2.primeIdealOf ⟨z, hzU⟩).asIdeal.primeCompl
+    (Z.presheaf.stalk z)]
+  exact Ideal.radical_isRadical _
 
 end Singularity
