@@ -3959,6 +3959,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 1: u = z''_1^(1 + m (l - 1)) z''_2^(1 + (m + 1)(l - 1)) is an adapted monomial of C.'
+    - name: Singularity.Charts.logDual_div_eq_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(a) (SG0V10200V): for a monomial f = e z''^a of a regular local chart C'' of L, with e a unit of R'', the log-dual derivation d_m of C'' has d_m(f) / f = d_m(e) / e + a_m, with a_m = 0 unless the coordinate m of C'' is monomial.'
+    - name: Singularity.Charts.Chart.Dominates.logJacobian_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(a) (SG0V10200V): if a regular local chart C'' of L dominates a regular local chart C, every entry n''_m ∂''_m(ξ_l) / n_l of the logarithmic Jacobian matrix lies in the ring R'' of C''. The book states it for monomial charts; only regularity is used.'
+    - name: Singularity.Charts.Chart.Dominates.det_logJacobian_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(a) (SG0V10200V): the logarithmic Jacobian det (n''_m ∂''_m(ξ_l) / n_l) of C with respect to a dominating chart C'' lies in R''.'
+    - name: Singularity.Charts.Chart.Dominates.absVal_det_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(a) (SG0V10200V): |logJac(C, C'')| ≤ 1 for every logarithmic Jacobian matrix (IsLogJacobianMatrix) of C with respect to a dominating chart C''.'
     - name: Singularity.Charts.localRing_eq_of_le
       kind: theorem
       status: proved
