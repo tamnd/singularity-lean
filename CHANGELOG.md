@@ -4,6 +4,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.37 - 2026-12-09
+
+Proposition 13.3.2 is proved in full, including the converse of (H3), so all of Section 13.3 is in Lean. Proposition 14.3.5 no longer takes henselization invariance as an argument. Theorem 5.2.5(b) is assembled from its four steps, and Proposition 11.3.3 has the book's bound.
+
+### Added
+
+- Chapter 4: Lemma 4.4.7, valuation bases, and Corollary 4.4.8, best approximation in defectless extensions (#2083).
+- Chapter 5: Theorem 5.2.5(b), isometric embeddings of subfields of countable transcendence degree extend to isometric automorphisms of the model, with KaplanskyUniqueness and ConjugationTheorem as named inputs (#2081).
+- Chapter 11: Proposition 11.3.3 with the bound max(1, n(A) + j(A)), and the bound m(A) <= n(A) + j(A) of Definition 11.1.10 (#2080).
+- Chapter 13: Proposition 13.1.10(b), isometric isomorphisms keep local monomialization (#2079); Proposition 13.3.2 (H3), henselian subfields of the big field by conjugates, both directions (#2078).
+- Chapter 14: Proposition 14.3.5, parts (a) and (b) in both directions (#2082).
+
+### Changed
+
+- `oneVariableProperty_of_states` no longer takes `HenselizationInvariance` as an argument; it uses Theorem 13.3.7 (#2082).
+
 ## 0.11.36 - 2026-12-09
 
 Theorem 13.3.7, henselization invariance, is proved, and the named input henselizationInvariance is gone from the hypotheses of local monomialization. Proposition 13.3.4 and Proposition 13.4.2(a), (b) now have the book's form. Proposition 17.6.2(a) is complete, and Lemma 8.4.4 parts 1 to 3 are proved.
