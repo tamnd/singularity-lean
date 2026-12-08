@@ -1963,6 +1963,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.2(a): if kappa is algebraically closed, then the model HahnSeries R kappa is algebraically closed, by Theorem 5.1.6(a), hence perfect.'
+    - name: Singularity.Charts.absVal_single_neg_log
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(c), (I2): for every real c > 0 the element t^(-log c) of the model has absolute value c.'
     - name: Singularity.Charts.exists_absVal_eq
       kind: theorem
       status: proved
