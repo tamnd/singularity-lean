@@ -4234,10 +4234,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The effective dimension n(A) of a link frame is at most the dimension of its variety, from trdeg_k K = n(A) + j(A) (Lemma 11.1.2(4)) and dim X = trdeg_k K. Used for the trivial frames in Exercise 12.6.1 and Step 1 of the proof of Theorem 8.5.1.'
-    - name: Singularity.GlobalRTrivialInDim.exists_controls
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. The absolute form of global property (R) for the trivial frame on (Y, pi), Y of dimension at most n: every ideal J supported in V(pi) is controlled at every point of the link L(Y, pi) by one ideal I supported in V(pi). This is how global property (R) enters Proposition 12.1.2 and Step 2 of the proof of Theorem 12.3.1.'
     - name: Singularity.LinkFrame.exists_controls_of_trivialFrame
       kind: theorem
       status: proved
@@ -4262,14 +4258,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Step 2 of the proof of Theorem 12.3.1: a normalized blowup of a locally Noetherian integral scheme along an ideal that is good at every point of the link is log regular for pi over V(pi) and regular elsewhere, from Proposition 6.2.5 and Appendix A.1.16 (DominatingDVR).'
-    - name: Singularity.GlobalRTrivialInDim.exists_logRegular_model
+    - name: Singularity.LinkFrame.exists_logRegular_model_of_trivialFrame
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 12.1.2 of Volume 10, the log regular model: from global property (R) of the trivial frames, Proposition 6.2.5 (IsNormalizedBlowup.universalProperty) and Appendix A.1.16 (DominatingDVR), an ideal I supported in V(pi) such that every normalized blowup along I is log regular for pi over V(pi) and regular elsewhere.'
-    - name: Singularity.GlobalRTrivialInDim.exists_toric_model
+      note: 'Milestone M2, issue #1432. Proposition 12.1.2 of Volume 10, the log regular model, in the form of the book: if the trivial frame on (Y, pi) has global property (R), then from Proposition 6.2.5 (IsNormalizedBlowup.universalProperty) and Appendix A.1.16 (DominatingDVR) there is a stable ideal I, supported in V(pi), such that every normalized blowup along I is log regular for pi over V(pi) and regular elsewhere.'
+    - name: Singularity.LinkFrame.exists_toric_model_of_trivialFrame
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Step 1 of the proof of Proposition 12.1.4 on one component: from global property (R) of the trivial frames, an ideal I supported in V(pi) such that every normalized blowup Y along I has a normalized blowup Y2 along an ideal I2 supported over V(pi), with Y2 regular and the preimage of V(pi) the support of an snc divisor. The inputs are Proposition 12.1.2 with Appendix A.1.16 (DominatingDVR) and the cited Theorem 12.1.3 (ToricResolutionOfLogRegular).'
+      note: 'Milestone M2, issue #1432. Step 1 of the proof of Proposition 12.1.4 on one component: if the trivial frame on (Y, pi) has global property (R), there is an ideal I supported in V(pi) such that every normalized blowup Y1 along I has a normalized blowup Y2 along an ideal I2 supported over V(pi), with Y2 regular and the preimage of V(pi) the support of an snc divisor. The inputs are Proposition 12.1.2 with Appendix A.1.16 (DominatingDVR) and the cited Theorem 12.1.3 (ToricResolutionOfLogRegular).'
+    - name: Singularity.TrivialFramesHaveGlobalR.exists_isBlowup_toric
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Steps 1 and 2 of the proof of Proposition 12.1.4 on one component Y of the normalization: from global property (R) of the trivial frames over (Y, D), DominatingDVR and ToricResolutionOfLogRegular, a blowup W of Y along an ideal supported in V(D), with W regular, D O_W invertible and the preimage of V(D) the support of an snc divisor. Proposition 6.2.10 composes the normalized blowups and Proposition 6.2.9(3) makes the composite a blowup.'
+    - name: Singularity.HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 12.1.4 of Volume 10: if every trivial frame of a pair (X, B) has global property (R), there is an ideal J on the normalization with V(J) in V(pi) whose normalized blowup W is regular, factors through every normalized blowup X1 along pi (Proposition 6.2.5(2)), and has V(pi O_W) the support of an snc divisor. The inputs are DominatingDVR and the cited Theorem 12.1.3 (ToricResolutionOfLogRegular); the components are glued by exists_isBlowup_sigma.'
     - name: Singularity.IsNormalization.isIntegral
       kind: theorem
       status: proved
@@ -4293,7 +4297,7 @@ status:
     - name: Singularity.exists_normalizedBlowup_model
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. The normalized blowup X1 along the boundary, from Theorem 6.2.4 (exists_isNormalizedBlowup): the inverse image of the boundary on X1 is invertible, and X1 is an integral normal variety of no larger dimension, regular off it. These are the hypotheses of exists_toric_model.'
+      note: 'Milestone M2, issue #1432. The normalized blowup X1 along the boundary, from Theorem 6.2.4 (exists_isNormalizedBlowup): the inverse image of the boundary on X1 is invertible, and X1 is an integral normal variety of no larger dimension, regular off it. These are the hypotheses of exists_isBlowup_toric.'
     - name: Singularity.IsGeneratedByBoundarySections
       kind: definition
       status: proved
