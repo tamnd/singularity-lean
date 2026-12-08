@@ -100,6 +100,8 @@ An entry of `status.main_results` whose declaration is in a module of `Archive` 
 
 The script `scripts/layout.py` checks the rules 1 to 5. It reads the import lines and `lakefile.toml` and needs no Lean, so it takes less than a second.
 
+The script `scripts/duplicates.py` checks that no full declaration name is declared in two Lean files of either tree. The build on each pull request builds the main line only, and each file can build on its own, so two pull requests that add the same name break only the umbrella `Singularity.lean`, or a later file that imports both. The script reads the files without Lean and takes a few seconds.
+
 ## Builds and CI
 
 | What | Command | When |
@@ -107,6 +109,7 @@ The script `scripts/layout.py` checks the rules 1 to 5. It reads the import line
 | The main line | `lake build`, the same as `lake build SingularityMain` | Each pull request and each push to main, in the workflow `build` |
 | Everything | `lake build SingularityArchive`, or `lake build Singularity` | Each Sunday and on demand, in the workflow `archive`, and in the weekly workflow `trust` |
 | The layout and the separation | `python3 scripts/layout.py` | Each pull request, in the workflow `check` |
+| No name declared in two files | `python3 scripts/duplicates.py` | Each pull request, in the workflow `check` |
 
 The workflow `build` gets the Mathlib cache with `lake exe cache get`, restores `.lake/build` with `actions/cache` under a key made of the toolchain, the manifest and a hash of the Lean files of `Singularity`, and builds `SingularityMain`. When the key does not match, it restores the newest cache with the same toolchain and manifest, and Lake rebuilds only what changed. Then it writes the record of the main line with `scripts/Export.lean` and checks the axioms. The workflow `archive` does the same for everything, with its own cache, and uploads the full record as `lean-record-full`. The workflow `trust` builds `SingularityArchive` and checks every module with leanchecker, lean4lean, nanoda and the comparator, so its checks still cover the archive.
 

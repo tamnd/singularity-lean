@@ -1,6 +1,6 @@
 name: check
 
-# Check the writing rules, the escape hatches of the main tree, the layout of the library and the separation of the main line from the archive, the hashes of the statement files, the file formalization.yaml and the workflows. These checks are fast and do not need Lean.
+# Check the writing rules, the escape hatches of the main tree, the layout of the library and the separation of the main line from the archive, that no name is declared in two files, the hashes of the statement files, the file formalization.yaml and the workflows. These checks are fast and do not need Lean.
 on:
   push:
     branches: [main]
@@ -31,6 +31,9 @@ jobs:
       # This step also checks, without Lean, that the main line (the import closure of Singularity/Main.lean) imports nothing from the archive.
       - name: library layout and the main line
         run: python3 scripts/layout.py
+      # Two files that declare the same full name break the build of the umbrella `Singularity.lean`, even when each file builds on its own.
+      - name: names declared in two files
+        run: python3 scripts/duplicates.py
       - name: statement hashes
         run: sha256sum --check --strict manifests/statements.sha256
       - name: formalization.yaml

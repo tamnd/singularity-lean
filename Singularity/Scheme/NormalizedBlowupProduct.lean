@@ -18,7 +18,7 @@ The isomorphism holds over every locally Noetherian scheme (`IsNormalizedBlowup.
 
 * `Singularity.IsNormalization.iso_hom_comp`, `Singularity.IsNormalizedBlowup.iso_hom_comp`: a normalization or a normalized blowup composed with an isomorphism is one.
 * `Singularity.IsNormalizedBlowup.closure_mem_irreducibleComponents`: Proposition 6.2.5(1), the precise form: a point over a generic point is a generic point.
-* `Singularity.PreservesGenericPoints.comp`, `Singularity.IsNormalizedBlowup.preservesGenericPoints_of_comp`: composites and lifts of morphisms that preserve generic points.
+* `Singularity.PreservesGenericPoints.comp'`, `Singularity.IsNormalizedBlowup.preservesGenericPoints_of_comp`: composites and lifts of morphisms that preserve generic points.
 * `Singularity.IsNormalizedBlowup.isNowhereDense_support_comap`: the first claim of Proposition 6.2.5(3).
 * `Singularity.IsNormalizedBlowup.exists_iso_comp`: Proposition 6.2.5(3), `Bl^ν_{IJ} X ≅ Bl^ν_{J𝒪_{X₁}} X₁` over `X`.
 * `Singularity.IsNormalizedBlowup.comp`: Proposition 6.2.5(3) for integral Noetherian schemes locally of finite type over a field: `q ≫ p` is the normalized blowup along `I J`.
@@ -63,7 +63,7 @@ theorem IsNormalizedBlowup.iso_hom_comp {Y' : Scheme.{u}} (e : Y' ≅ Y) {ρ : Y
   exact ⟨B, b, e.hom ≫ ν, hb, hν.iso_hom_comp e, Category.assoc _ _ _⟩
 
 /-- A composite of morphisms that preserve generic points preserves generic points. -/
-theorem PreservesGenericPoints.comp {Z : Scheme.{u}} {f : W ⟶ Y} {g : Y ⟶ Z}
+theorem PreservesGenericPoints.comp' {Z : Scheme.{u}} {f : W ⟶ Y} {g : Y ⟶ Z}
     (hf : PreservesGenericPoints f) (hg : PreservesGenericPoints g) :
     PreservesGenericPoints (f ≫ g) := fun w hw => by
   rw [Scheme.Hom.comp_apply]
@@ -154,7 +154,7 @@ theorem IsNormalizedBlowup.exists_iso_comp [IsLocallyNoetherian X]
   have : IsReduced Y := isReduced_of_isDomain_stalk fun w => (hNY w).1
   have hgq := hq.preservesGenericPoints
   have hgρ := hρ.preservesGenericPoints
-  have hg₂ : PreservesGenericPoints (q ≫ p) := hgq.comp hp.preservesGenericPoints
+  have hg₂ : PreservesGenericPoints (q ≫ p) := hgq.comp' hp.preservesGenericPoints
   -- The inverse image of `I J` on `X₂` is invertible, which gives `α : X₂ ⟶ Y`.
   have hJq := hq.isInvertibleInverseImage hJ₁
   have hI₂ : IsInvertibleInverseImage (q ≫ p) I :=
