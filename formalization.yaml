@@ -1131,6 +1131,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.3(c) of the handbook: every non-zero root tau of a split polynomial lies on an edge, of slope log |tau|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.gaussNorm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.1 of the handbook: the Gauss norm of P at r is at most every common bound of the terms |P_j| r^j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.gaussNorm_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.1 of the handbook: the Gauss norm of P at r is monotone in r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.gaussNorm_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.1 of the handbook: the Gauss norm of -P equals that of P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.gaussNorm_sub_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 3 of the proof of Theorem 5.3.5 of the handbook: a perturbation H of Gauss norm below that of P changes neither the Gauss norm of P at r nor the index I_r(P). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.rel_of_card_filter_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 2 of the proof of Theorem 5.3.5 of the handbook: two multisets of the same size with as many elements in every class of an equivalence relation can be numbered so that corresponding elements are related. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.gaussNorm_taylor_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 3 of the proof of Theorem 5.3.5 of the handbook: for |a| at most 1 the shift P(Y + a) has norm at most the norm of P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuation_le_one_of_mem_roots
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.3.5 of the handbook: a monic split polynomial with coefficients in D(0, 1) has its roots in D(0, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.rel_roots_of_gaussNorm_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.5(a) of the handbook, continuity of roots: for f and g monic of degree n, split, with coefficients in D(0, 1) and norm of f - g at most delta^n, the roots of f and g can be numbered with |alpha_j - beta_j| at most delta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuationClosure
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.5(b) of the handbook: the closure of a set for the absolute value.'
+    - name: Singularity.Monomialization.exists_isRoot_mem_valuationClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.5(b) of the handbook: for K complete and F an algebraically closed subfield, every monic polynomial of positive degree with coefficients in the closure of F has a root in the closure of F. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AdditiveSeries.ConvergesOn.image_closedDisc_eq
       kind: theorem
       status: proved

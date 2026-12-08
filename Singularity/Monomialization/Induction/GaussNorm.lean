@@ -23,6 +23,7 @@ Item (H10) of Proposition 14.1.4 of Volume 10 of the handbook, for a field `K` w
 * `gaussNorm_mul`, `gaussIndex_mul`: `‖PQ‖_r = ‖P‖_r ‖Q‖_r` and `ι_r(PQ) = ι_r(P) + ι_r(Q)` for non-zero `P` and `Q`.
 * `gaussNorm_C_mul_prod`, `gaussIndex_C_mul_prod`: if `P = c ∏_i (Y - τ_i)` with `c ≠ 0`, then `‖P‖_r = |c| ∏_i max(r, |τ_i|)` and `ι_r(P)` is the number of the `τ_i` in the disc `D(0, r)`, counted with multiplicity.
 * `gaussIndexMin_mul`, `gaussIndexMin_C_mul_prod`: Theorem 5.3.3(a) for the smallest index, `i_r(PQ) = i_r(P) + i_r(Q)`, and `i_r(c ∏_i (Y - τ_i))` is the number of the `τ_i` in the open disc `D^-(0, r)`.
+* `gaussNorm_sub_of_lt`: a perturbation `H` with `‖H‖_r < ‖P‖_r` changes neither `‖P‖_r` nor `ι_r(P)`.
 * `valuation_eval_eq_gaussNorm`: if moreover `u ≠ 0` and `|u - τ_i| = max(|u|, |τ_i|)` for all `i`, then `|P(u)| = ‖P‖_{|u|}`.
 
 ## The proof
@@ -372,5 +373,60 @@ theorem gaussIndexMin_C_mul_prod (hr : 0 < r) {c : K} (hc : c ≠ 0) (s : Multis
     rw [Multiset.map_cons, Multiset.prod_cons, gaussIndexMin_mul hr (X_sub_C_ne_zero τ)
       (prod_X_sub_C_ne_zero s), gaussIndexMin_X_sub_C, ih, Multiset.filter_cons]
     split_ifs <;> simp [add_comm]
+
+
+/-! ### Bounds and perturbations -/
+
+/-- The Gauss norm `‖P‖_r` is at most every common bound of the terms `|P_j| r^j`. -/
+theorem gaussNorm_le {P : K[X]} {m : ℝ≥0} (h : ∀ j, v (P.coeff j) * r ^ j ≤ m) :
+    gaussNorm v r P ≤ m :=
+  Finset.sup_le fun j _ => h j
+
+/-- The Gauss norm `‖P‖_r` is monotone in `r`. -/
+theorem gaussNorm_mono {r' : ℝ≥0} (h : r ≤ r') (P : K[X]) :
+    gaussNorm v r P ≤ gaussNorm v r' P :=
+  gaussNorm_le fun j =>
+    (mul_le_mul' le_rfl (pow_le_pow_left₀ zero_le h j)).trans (le_gaussNorm P j)
+
+/-- `‖-P‖_r = ‖P‖_r`. -/
+theorem gaussNorm_neg (P : K[X]) : gaussNorm v r (-P) = gaussNorm v r P :=
+  le_antisymm (gaussNorm_le fun j => by simpa using le_gaussNorm (v := v) (r := r) P j)
+    (gaussNorm_le fun j => by simpa using le_gaussNorm (v := v) (r := r) (-P) j)
+
+/-- Step 3 of the proof of Theorem 5.3.5: a perturbation `H` with `‖H‖_r < ‖P‖_r` changes neither the Gauss norm nor the index, `‖P - H‖_r = ‖P‖_r` and `ι_r(P - H) = ι_r(P)`. -/
+theorem gaussNorm_sub_of_lt (hr : 0 < r) {P H : K[X]} (hH : gaussNorm v r H < gaussNorm v r P) :
+    gaussNorm v r (P - H) = gaussNorm v r P ∧ gaussIndex v r (P - H) = gaussIndex v r P := by
+  have hP : P ≠ 0 := by
+    rintro rfl
+    simp [gaussNorm] at hH
+  obtain ⟨h1, h2⟩ := gaussIndex_spec hr hP
+  set a := gaussIndex v r P
+  have hterm : ∀ j, v ((P - H).coeff j) * r ^ j ≤ v (P.coeff j) * r ^ j ∨
+      v ((P - H).coeff j) * r ^ j ≤ v (H.coeff j) * r ^ j := fun j => by
+    rw [coeff_sub]
+    rcases le_max_iff.1 (Valuation.map_sub v (P.coeff j) (H.coeff j)) with h | h
+    · exact Or.inl (mul_le_mul' h le_rfl)
+    · exact Or.inr (mul_le_mul' h le_rfl)
+  have hHj : ∀ j, v (H.coeff j) * r ^ j < gaussNorm v r P := fun j =>
+    (le_gaussNorm H j).trans_lt hH
+  have hle : ∀ j, v ((P - H).coeff j) * r ^ j ≤ gaussNorm v r P := fun j =>
+    (hterm j).elim (fun h => h.trans (le_gaussNorm P j)) fun h => h.trans (hHj j).le
+  have ha : v ((P - H).coeff a) * r ^ a = gaussNorm v r P := by
+    refine le_antisymm (hle a) ?_
+    rw [← h1, coeff_sub]
+    refine mul_le_mul' ?_ le_rfl
+    have hsum := Valuation.map_add v ((P - H).coeff a) (H.coeff a)
+    rw [coeff_sub, sub_add_cancel] at hsum
+    rcases le_max_iff.1 hsum with h | h
+    · exact h
+    · exact absurd ((mul_le_mul' h le_rfl).trans_lt (hHj a)) (by rw [h1]; exact lt_irrefl _)
+  have hnorm : gaussNorm v r (P - H) = gaussNorm v r P := gaussNorm_eq_of hle ha
+  have hne : P - H ≠ 0 := by
+    intro h0
+    rw [h0] at hnorm
+    exact (gaussNorm_pos (v := v) hr hP).ne' (by simpa [gaussNorm] using hnorm.symm)
+  refine ⟨hnorm, gaussIndex_eq_of hr hne (ha.trans hnorm.symm) fun j hj => ?_⟩
+  rw [hnorm]
+  exact (hterm j).elim (fun h => h.trans_lt (h2 j hj)) fun h => h.trans_lt (hHj j)
 
 end Singularity.Monomialization
