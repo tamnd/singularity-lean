@@ -148,15 +148,13 @@ theorem exists_hasLM_of_trdeg_le_two [IsAlgClosed (HahnSeries ℝ κ)]
 theorem lmInDim_le_three_of_statementOIn_two {p : ℕ} [Fact p.Prime] [CharP k p]
     (hL : LipmanSurfaceResolution.{u}) (hC : EmbeddedResolutionOfCurves.{u})
     (hCP : ThreefoldResolution.{u}) (hE : EmbeddedResolutionOfDivisors.{u})
-    (hM : MonomialChartsFromResolution k) (hκ : IsBigFieldConstants k κ)
-    (hS : GeneralizedStability k κ)
+    (hκ : IsBigFieldConstants k κ) (hS : GeneralizedStability k κ)
     (hO : StatementOIn k κ p 2) (hX : StatementXIn k κ p 2) :
     ∀ m, 1 ≤ m → m ≤ 3 → LMInDim k κ m := by
   haveI := hκ.1
   haveI : ExpChar k p := ExpChar.prime Fact.out
   have hp : p.Prime := Fact.out
-  refine lm_of_statements hp.two_le hS (fun d hd hd' => ?_)
-    (statementT_three p hL hCP hE hM κ hκ)
+  refine lm_of_statements hp.two_le hS (fun d hd hd' => ?_) (statementT_three p hL hCP hE κ hκ)
   obtain rfl | rfl : d = 1 ∨ d = 2 := by omega
   · exact ⟨statementOIn_one hL hC hS hp.pos, statementXIn_one hL hC hS p⟩
   · exact ⟨hO, hX⟩
@@ -166,10 +164,10 @@ variable (k) in
 theorem monomialization_three_of_statementO_two {p : ℕ} [Fact p.Prime] [CharP k p]
     (hL : LipmanSurfaceResolution.{u}) (hC : EmbeddedResolutionOfCurves.{u})
     (hCP : ThreefoldResolution.{u}) (hE : EmbeddedResolutionOfDivisors.{u})
-    (hM : MonomialChartsFromResolution k) (hO : StatementO k p 2) (hX : StatementX k p 2)
+    (hO : StatementO k p 2) (hX : StatementX k p 2)
     (h : MonomializationInputs p 3 k) : RankOneMonomializationOver k 3 := by
   have hp : p.Prime := Fact.out
-  refine monomialization_of_perfect k (fun d hd hd' => ?_) (statementT_three p hL hCP hE hM) h
+  refine monomialization_of_perfect k (fun d hd hd' => ?_) (statementT_three p hL hCP hE) h
   obtain rfl | rfl : d = 1 ∨ d = 2 := by omega
   · exact ⟨statementO_one k hL hC h.generalizedStability hp.pos,
       statementX_one k hL hC h.generalizedStability p⟩

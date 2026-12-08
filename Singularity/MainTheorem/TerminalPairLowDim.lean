@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.MainTheorem.MonomialFromResolution
+import Singularity.MainTheorem.MonomialChartFromResolution
 import Singularity.Monomialization.Abhyankar.Inequality
 import Singularity.Monomialization.Main.ChartTerminalPair
 import Singularity.Monomialization.Statements.StatementT
@@ -25,26 +25,18 @@ bounded derivations; Statements `T_2` and `T_3`, which also assume bounded deriv
   characteristic.
 * `EmbeddedResolutionOfDivisors`: [CJS20, Corollary 0.4], Appendix A.7.2(b), for integral
   varieties over a field.
-* `Monomialization.MonomialChartsFromResolution`: Proposition 17.2.13, a named input.
 
 ## Main results
 
 * `Monomialization.resolvesIntegralAffine_of_resolution`: the first paragraph of the proof of
   Corollary 17.2.14, a resolution of an integral affine scheme of finite type gives property (a).
-* `Monomialization.exists_isTerminalPair_of_monomialChartsFromResolution`: Propositions 17.2.12
-  and 17.2.13 together.
+* `Monomialization.exists_isTerminalPair_of_resolves`: Propositions 17.2.12 and 17.2.13
+  together.
 * `Monomialization.exists_isTerminalPair_of_trdeg_le_two`,
   `Monomialization.exists_isTerminalPair_of_trdeg_le_three`: Corollary 17.2.14 in the book's form,
   a terminal pair for every function field of positive corank, with no bounded derivations.
 * `Monomialization.statementT_two`, `Monomialization.statementT_three`: Corollary 17.2.14 as
   Statements `T_2` and `T_3`.
-
-## What is not proved
-
-Proposition 17.2.13 is a named input (`MonomialChartsFromResolution`). Its proof passes from the
-schemes of the cited theorems to a monomial chart in `Ω`: the centre of the valuation on a regular
-model, the dimension formula, a factorial local ring and a regular system of parameters adapted to
-an snc divisor. These steps are not formalized here.
 
 ## Choices
 
@@ -115,20 +107,7 @@ open Charts
 
 section Schemes
 
-variable (k : Type u) [Field k]
-
-/-- **Proposition 17.2.13** (monomial charts from resolution), a named input. Let `k` be perfect,
-`n ≥ 1`, and assume property (a) in dimension `n`. Then every function field `K` in `Ω` of
-transcendence degree `n` has a monomial chart, if property (b) in dimension `n` holds or
-`rr(K) = 1`. -/
-def MonomialChartsFromResolution [PerfectField k] : Prop :=
-  ∀ n : ℕ, 1 ≤ n → ResolvesIntegralAffine k n →
-    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ →
-      ∀ K : IntermediateField k (HahnSeries ℝ κ), IsFunctionFieldIn K →
-        Algebra.trdeg k K = n → (ResolvesDivisors k n ∨ ratRank K = 1) →
-          ∃ C : Chart k κ, IsMonomialChart K C
-
-variable {k}
+variable {k : Type u} [Field k]
 
 /-- The first paragraph of the proof of Corollary 17.2.14: if every variety over `k` of dimension
 at most `n` has a resolution, then property (a) of Proposition 17.2.13 holds in dimension `n`.
@@ -212,15 +191,12 @@ theorem exists_trdeg_eq_ratRank_eq_of_corank_pos (hK : IsFunctionFieldIn K) (hc 
 /-- Propositions 17.2.12 and 17.2.13 together: over a perfect field, a function field `K` in `Ω` of
 transcendence degree `n` and positive corank has a terminal pair, if property (a) of Proposition
 17.2.13 holds in dimension `n`, and property (b) holds in dimension `n` or `rr(K) = 1`. -/
-theorem exists_isTerminalPair_of_monomialChartsFromResolution [PerfectField k]
-    (h : MonomialChartsFromResolution k) (hκ : IsBigFieldConstants k κ) (hK : IsFunctionFieldIn K)
-    (hc : 0 < corank K) {n : ℕ} (hn : Algebra.trdeg k K = n) (ha : ResolvesIntegralAffine k n)
-    (hb : ResolvesDivisors k n ∨ ratRank K = 1) :
+theorem exists_isTerminalPair_of_resolves [PerfectField k] (hκ : IsBigFieldConstants k κ)
+    (hK : IsFunctionFieldIn K) (hc : 0 < corank K) {n : ℕ} (hn : Algebra.trdeg k K = n)
+    (ha : ResolvesIntegralAffine k n) (hb : ResolvesDivisors k n ∨ ratRank K = 1) :
     ∃ (l : IntermediateField k (HahnSeries ℝ κ)) (T : HahnSeries ℝ κ), IsTerminalPair K l T := by
   have := hκ.isAlgClosed
-  obtain ⟨t, r, ht, -, hr0, hrt⟩ := exists_trdeg_eq_ratRank_eq_of_corank_pos hK hc
-  have htn : t = n := by exact_mod_cast ht.symm.trans hn
-  obtain ⟨C, hC⟩ := h n (by omega) ha κ hκ K hK hn hb
+  obtain ⟨C, hC⟩ := exists_isMonomialChart_of_resolves ha hK hn hb
   obtain ⟨l, T, hlT, -⟩ := exists_isTerminalPair_of_corank_pos_of_isMonomialChart hK hC hc
   exact ⟨l, T, hlT⟩
 
@@ -245,21 +221,19 @@ in `Ω` of transcendence degree at most `2` and positive corank has a terminal p
 derivations are needed. The proof uses the resolution of surfaces (Appendix A.7.1) and Proposition
 17.2.13, and not Statement F. -/
 theorem exists_isTerminalPair_of_trdeg_le_two [PerfectField k] (hL : LipmanSurfaceResolution.{u})
-    (h : MonomialChartsFromResolution k) {κ : Type u} [Field κ] [Algebra k κ]
+    {κ : Type u} [Field κ] [Algebra k κ]
     (hκ : IsBigFieldConstants k κ) {K : IntermediateField k (HahnSeries ℝ κ)}
     (hK : IsFunctionFieldIn K) (h2 : Algebra.trdeg k K ≤ (2 : ℕ)) (hc : 0 < corank K) :
     ∃ (l : IntermediateField k (HahnSeries ℝ κ)) (T : HahnSeries ℝ κ), IsTerminalPair K l T := by
   obtain ⟨h2', hr⟩ := trdeg_eq_two_of_corank_pos hK h2 hc
-  exact exists_isTerminalPair_of_monomialChartsFromResolution h hκ hK hc h2'
-    (resolvesIntegralAffine_two hL) (Or.inr hr)
+  exact exists_isTerminalPair_of_resolves hκ hK hc h2' (resolvesIntegralAffine_two hL) (Or.inr hr)
 
 /-- **Corollary 17.2.14(a)** (Statement `T_2`). Over a perfect field `k`, every function field in
 `Ω` of transcendence degree at most `2` and positive corank has a terminal pair. Statement `T_2`
 also assumes bounded derivations, which the proof does not use
 (`exists_isTerminalPair_of_trdeg_le_two`). -/
-theorem statementT_two [PerfectField k] (hL : LipmanSurfaceResolution.{u})
-    (h : MonomialChartsFromResolution k) : StatementT k 2 :=
-  fun _ _ _ hκ _ hK h2 hc _ => exists_isTerminalPair_of_trdeg_le_two hL h hκ hK h2 hc
+theorem statementT_two [PerfectField k] (hL : LipmanSurfaceResolution.{u}) : StatementT k 2 :=
+  fun _ _ _ hκ _ hK h2 hc _ => exists_isTerminalPair_of_trdeg_le_two hL hκ hK h2 hc
 
 /-- **Corollary 17.2.14(b)**, the book's form. Over a perfect field `k` of characteristic `p > 0`,
 every function field `K` in `Ω` of transcendence degree at most `3` and positive corank has a
@@ -269,8 +243,8 @@ and embedded resolution on regular threefolds (Appendix A.7.2(b)) in transcenden
 with Proposition 17.2.13. -/
 theorem exists_isTerminalPair_of_trdeg_le_three [PerfectField k] (p : ℕ) [Fact p.Prime]
     [CharP k p] (hL : LipmanSurfaceResolution.{u}) (hCP : ThreefoldResolution.{u})
-    (hE : EmbeddedResolutionOfDivisors.{u}) (h : MonomialChartsFromResolution k) {κ : Type u}
-    [Field κ] [Algebra k κ] (hκ : IsBigFieldConstants k κ)
+    (hE : EmbeddedResolutionOfDivisors.{u}) {κ : Type u} [Field κ] [Algebra k κ]
+    (hκ : IsBigFieldConstants k κ)
     {K : IntermediateField k (HahnSeries ℝ κ)} (hK : IsFunctionFieldIn K)
     (h3 : Algebra.trdeg k K ≤ (3 : ℕ)) (hc : 0 < corank K) :
     ∃ (l : IntermediateField k (HahnSeries ℝ κ)) (T : HahnSeries ℝ κ), IsTerminalPair K l T := by
@@ -280,9 +254,9 @@ theorem exists_isTerminalPair_of_trdeg_le_three [PerfectField k] (p : ℕ) [Fact
     exact_mod_cast h3
   by_cases ht3 : t = 3
   · subst ht3
-    exact exists_isTerminalPair_of_monomialChartsFromResolution h hκ hK hc ht
-      (resolvesIntegralAffine_three p hCP) (Or.inl (resolvesDivisors_three hE))
-  · exact exists_isTerminalPair_of_trdeg_le_two hL h hκ hK
+    exact exists_isTerminalPair_of_resolves hκ hK hc ht (resolvesIntegralAffine_three p hCP)
+      (Or.inl (resolvesDivisors_three hE))
+  · exact exists_isTerminalPair_of_trdeg_le_two hL hκ hK
       (by rw [ht]; exact_mod_cast (by omega : t ≤ 2)) hc
 
 /-- **Corollary 17.2.14(b)** (Statement `T_3`). Over a perfect field `k` of characteristic `p > 0`,
@@ -291,9 +265,8 @@ pair. Statement `T_3` also assumes bounded derivations, which the proof does not
 (`exists_isTerminalPair_of_trdeg_le_three`). -/
 theorem statementT_three [PerfectField k] (p : ℕ) [Fact p.Prime] [CharP k p]
     (hL : LipmanSurfaceResolution.{u}) (hCP : ThreefoldResolution.{u})
-    (hE : EmbeddedResolutionOfDivisors.{u}) (h : MonomialChartsFromResolution k) :
-    StatementT k 3 :=
-  fun _ _ _ hκ _ hK h3 hc _ => exists_isTerminalPair_of_trdeg_le_three p hL hCP hE h hκ hK h3 hc
+    (hE : EmbeddedResolutionOfDivisors.{u}) : StatementT k 3 :=
+  fun _ _ _ hκ _ hK h3 hc _ => exists_isTerminalPair_of_trdeg_le_three p hL hCP hE hκ hK h3 hc
 
 end Monomialization
 

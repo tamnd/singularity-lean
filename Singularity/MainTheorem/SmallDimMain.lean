@@ -30,7 +30,7 @@ These theorems carry, besides the cited inputs, the hypotheses that are open in 
 They also carry named inputs that the book proves or cites and the main line does not prove yet.
 
 * The inputs of Theorem 12.3.1 (`OneBlowup.OneBlowupInputs`), as in `resolution_of_statements`.
-* For `n = 3`, Proposition 17.2.13 (`Monomialization.MonomialChartsFromResolution`) and the inputs of Theorem 17.5.1 (`Monomialization.MonomializationInputs`). The latter contain Theorem 13.4.3 and Proposition 14.1.1(b).
+* For `n = 3`, the inputs of Theorem 17.5.1 (`Monomialization.MonomializationInputs`). They contain Theorem 13.4.3 and Proposition 14.1.1(b).
 -/
 
 universe u
@@ -64,11 +64,10 @@ theorem resolution_two_of_perfect {p : ℕ} [Fact p.Prime] (k : Type u) [Field k
 
 /-- **Theorem 22.1.3 for `n = 3`.** Let `k` be a perfect field of characteristic `p > 0`. Assume Statements O and X in transcendence degree two (`hO`, `hX`), assume Statements `F_3(k)`, `C_3(k)` and `P_3(k)` (`hF`, `hC`, `hP`), and assume that Question 8.4.3 has a positive answer for `k` and `n = 3` (its parts `hQa`, `hQb` and `hQc`). Then conclusions (1), (2) and (3) of Theorem 22.1.1 hold over `k` in dimension three.
 
-Statement `M_3(k)` is Theorem 17.5.1 for `n = 3` (`Monomialization.monomialization_three_of_statementO_two`). Statements O and X in transcendence degree one there come from Corollary 22.3.5, from [Lip78] (`hL`) and [CJS20, Theorem 0.3] (`hCJS`). Statement `T_3` comes from Corollary 17.2.14(b), from [CP08, CP09] (`hCP`, A.7.3) and [CJS20, Corollary 0.4] (`hDiv`, A.7.2(b)). The named inputs are Proposition 17.2.13 (`hMC`), the inputs of Theorem 17.5.1 (`hM`) and those of Theorem 12.3.1 (`hin`). -/
+Statement `M_3(k)` is Theorem 17.5.1 for `n = 3` (`Monomialization.monomialization_three_of_statementO_two`). Statements O and X in transcendence degree one there come from Corollary 22.3.5, from [Lip78] (`hL`) and [CJS20, Theorem 0.3] (`hCJS`). Statement `T_3` comes from Corollary 17.2.14(b), from [CP08, CP09] (`hCP`, A.7.3) and [CJS20, Corollary 0.4] (`hDiv`, A.7.2(b)). The named inputs are the inputs of Theorem 17.5.1 (`hM`) and those of Theorem 12.3.1 (`hin`). -/
 theorem resolution_three_of_perfect {p : ℕ} [Fact p.Prime] (k : Type u) [Field k] [PerfectField k]
     [CharP k p] (hL : LipmanSurfaceResolution.{u}) (hCJS : EmbeddedResolutionOfCurves.{u})
     (hCP : ThreefoldResolution.{u}) (hDiv : EmbeddedResolutionOfDivisors.{u})
-    (hMC : Monomialization.MonomialChartsFromResolution k)
     (hO : Monomialization.StatementO k p 2) (hX : Monomialization.StatementX k p 2)
     (hF : ApproximateAdditiveFlowOver p k 3) (hC : StableChartOver k 3)
     (hP : FramePatchingOver p 3 k) (hQa : ChartNearFibreOfLinkInputsOver p 3 k)
@@ -76,7 +75,7 @@ theorem resolution_three_of_perfect {p : ℕ} [Fact p.Prime] (k : Type u) [Field
     (hM : Monomialization.MonomializationInputs p 3 k) (hin : OneBlowup.OneBlowupInputs.{u} p) :
     ResolutionConclusionsOver 3 k :=
   resolution_of_statements k (isFFiniteField_of_perfectRing k p)
-    ⟨⟨Monomialization.monomialization_three_of_statementO_two k hL hCJS hCP hDiv hMC hO hX hM,
+    ⟨⟨Monomialization.monomialization_three_of_statementO_two k hL hCJS hCP hDiv hO hX hM,
       hF, hC⟩, hQa, hQb, hQc, hP⟩ hin
 
 end Singularity
