@@ -799,6 +799,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.5.4: the extension sends z to z + lambda t exactly when theta(h) = h - lambda t + lambda^p t^p.'
+    - name: Singularity.IsAdditivePoly
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1: a polynomial A is additive if A(X + Y) = A(X) + A(Y) in K[X][Y].'
+    - name: Singularity.IsPPolynomial
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1: a p-polynomial, every exponent is a power of p.'
+    - name: Singularity.isAdditivePoly_iff_hasseDeriv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. A polynomial is additive exactly when A(0) = 0 and its Hasse derivatives D_n A are the constants a_n for n at least 1, by the Taylor expansion.'
+    - name: Singularity.hasseDeriv_eq_C_coeff_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The Hasse derivative D_n A is the constant a_n exactly when C(j + n, n) a_(j + n) = 0 for every j at least 1.'
+    - name: Singularity.isAdditivePoly_iff_isPPolynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.2(a) of Ore: over a field of characteristic p a polynomial is additive exactly when it is a p-polynomial.'
+    - name: Singularity.isPPolynomial_of_eval_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Over an infinite field of characteristic p a polynomial that is additive as a function is a p-polynomial.'
+    - name: Singularity.isAdditivePoly_iff_eval_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.2(a) of Ore: over an infinite field of characteristic p a polynomial is additive exactly when it is additive as a function.'
     - name: Singularity.QuestionPositiveDistance
       kind: statement
       status: open
