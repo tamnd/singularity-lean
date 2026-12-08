@@ -12,6 +12,7 @@ import Singularity.MainTheorem.Corollaries
 import Singularity.MainTheorem.Inputs
 import Singularity.MainTheorem.LocalUniformization
 import Singularity.MainTheorem.MonomialChart
+import Singularity.MainTheorem.MonomialChartFromResolution
 import Singularity.MainTheorem.MonomialFromResolution
 import Singularity.MainTheorem.Questions
 import Singularity.MainTheorem.SmallDim
@@ -35,7 +36,6 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `NagataCompactification`: Nagata's compactification theorem over a field, Appendix A.2.7, a cited input.
 * `QuestionEmbedded`, `QuestionNonSeparated`: Questions 25.2.6 and 25.2.11.
 * `ThreefoldResolution`, `EmbeddedResolutionOfDivisors`: [CP08, CP09] and [CJS20, Corollary 0.4], Appendix A.7.3 and A.7.2(b), cited inputs.
-* `Monomialization.MonomialChartsFromResolution`: Proposition 17.2.13, a named input.
 
 ## Main results
 
@@ -54,6 +54,7 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `exists_isRegularScheme_affineModel`, `exists_unitsMulZPowers_of_isRegularScheme`: Steps 2 to 6 of the proof of Proposition 22.3.4, a regular affine model in `V` and a model over it whose local ring at the center has a parameter `z` making a finite set units times powers of `z`, with denominators of the same form.
 * `lmInDim_two`: Proposition 22.3.4, `LM_2(Ω)` over perfect fields, from [Lip78], [CJS20, Theorem 0.3] and Theorem 13.4.5, given Theorem 13.4.3.
 * `Monomialization.exists_monomial_of_resolves`: Steps 2 and 3 of the proof of Proposition 17.2.13, a regular local ring at the centre of a valuation of any rank on an affine model, with a regular system of parameters making a finite set units times Laurent monomials.
+* `Monomialization.exists_isMonomialChart_of_resolves`: Proposition 17.2.13, a monomial chart in `Ω` of a function field of transcendence degree `n` from properties (a) and (b) in dimension `n`, or from (a) alone when the rational rank is `1`.
 * `Monomialization.exists_isTerminalPair_of_trdeg_le_two`, `Monomialization.exists_isTerminalPair_of_trdeg_le_three`, `Monomialization.statementT_two`, `Monomialization.statementT_three`: Corollary 17.2.14, terminal pairs with no bounded derivations, and Statements `T_2` and `T_3`, from Propositions 17.2.12 and 17.2.13 and the cited resolution theorems.
 * `resolvingChartsExist_of_trdeg_eq_one`, `statementO_one`, `statementX_one`: Corollary 22.3.5, `RC(l, U, ψ)` for states of transcendence degree one and Statements O and X in transcendence degree one over perfect fields.
 * `exists_hasLM_of_lmInDim`, `exists_hasLM_of_trdeg_le_one`: the last sentence of Theorem 14.4.1, LM for function fields outside `Ω` from `LM_m(Ω)` through an isometric embedding into `Ω`, and Corollary 14.4.3 for fields outside `Ω` of transcendence degree at most one.

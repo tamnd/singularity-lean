@@ -68528,7 +68528,7 @@ status:
     - name: Singularity.resolution_three_of_perfect
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 for n = 3 (map node SG0V102201), the remark after it and the remark after Corollary 22.3.5: over a perfect field k of characteristic p > 0, Statements O and X in transcendence degree two, Statements F_3(k), C_3(k) and P_3(k) and a positive answer to Question 8.4.3 for k and n = 3 give conclusions (1) to (3). Statement M_3(k) is monomialization_three_of_statementO_two, with O and X in transcendence degree one from Corollary 22.3.5 and T_3 from Corollary 17.2.14(b) ([CP08, CP09] and [CJS20, Corollary 0.4]). Named inputs: Proposition 17.2.13 (MonomialChartsFromResolution), the inputs of Theorem 17.5.1 (MonomializationInputs) and of Theorem 12.3.1 (OneBlowupInputs).'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 for n = 3 (map node SG0V102201), the remark after it and the remark after Corollary 22.3.5: over a perfect field k of characteristic p > 0, Statements O and X in transcendence degree two, Statements F_3(k), C_3(k) and P_3(k) and a positive answer to Question 8.4.3 for k and n = 3 give conclusions (1) to (3). Statement M_3(k) is monomialization_three_of_statementO_two, with O and X in transcendence degree one from Corollary 22.3.5 and T_3 from Corollary 17.2.14(b) ([CP08, CP09] and [CJS20, Corollary 0.4]). Named inputs: the inputs of Theorem 17.5.1 (MonomializationInputs) and of Theorem 12.3.1 (OneBlowupInputs).'
     - name: Singularity.RankOneMonomializationOver.ratRank
       kind: theorem
       status: proved
@@ -68557,10 +68557,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Steps 2 and 3 of the proof of Proposition 17.2.13, for a valuation ring V of any rank of a function field K/k of transcendence degree n: from properties (a) and (b) in dimension n, every affine model A in V lies in an affine model B in V whose local ring at the centre of V is regular, with a regular system of parameters in which each element of a finite set Psi of nonzero elements of K is a unit times a Laurent monomial. Property (a) alone suffices when Psi is empty. Step 3 is exists_monomial_of_isIso_over, shared with Proposition 22.3.2.'
-    - name: Singularity.Monomialization.MonomialChartsFromResolution
-      kind: definition
+    - name: Singularity.Monomialization.order_eq_sum_of_eq_mul_prod
+      kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.2.13 (monomial charts from resolution) of the handbook, as a named hypothesis: over a perfect field, property (a) in dimension n gives a monomial chart of every function field in Omega of transcendence degree n, if property (b) in dimension n holds or rr(K) = 1. The proposition is not proved here: the passage from schemes to a chart in Omega is not formalized.'
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 17.2.13: if |w| = 1, the order of w times a Laurent monomial in g_i with exponents e_i is the sum of e_i ord(g_i).'
+    - name: Singularity.Monomialization.exists_isMonomialChart_of_resolves
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.2.13 (monomial charts from resolution): over a perfect field, if property (a) holds in dimension n, then every function field K in Omega of transcendence degree n has a monomial chart, if property (b) holds in dimension n or rr(K) = 1. Steps 2 and 3 are exists_monomial_of_resolves, Steps 4 and 5 are exists_isMonomialChart_of_isRegularSystemOfParameters.'
     - name: Singularity.Monomialization.resolvesIntegralAffine_of_resolution
       kind: theorem
       status: proved
@@ -68585,7 +68589,7 @@ status:
       kind: lemma
       status: proved
       note: 'Milestone M3, issue #1433. A function field in Omega of positive corank has finite transcendence degree t and rational rank r with 1 <= r < t.'
-    - name: Singularity.Monomialization.exists_isTerminalPair_of_monomialChartsFromResolution
+    - name: Singularity.Monomialization.exists_isTerminalPair_of_resolves
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Propositions 17.2.12 and 17.2.13 together: a function field in Omega of transcendence degree n and positive corank has a terminal pair, if property (a) holds in dimension n and property (b) holds or rr(K) = 1.'
@@ -68596,19 +68600,19 @@ status:
     - name: Singularity.Monomialization.exists_isTerminalPair_of_trdeg_le_two
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(a) in the book''s form: over every perfect field, every function field in Omega of transcendence degree at most 2 and positive corank has a terminal pair, with no bounded derivations. From [Lip78] (LipmanSurfaceResolution) and Proposition 17.2.13 (MonomialChartsFromResolution). Proved modulo Appendix A.7.1 and Proposition 17.2.13.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(a) in the book''s form: over every perfect field, every function field in Omega of transcendence degree at most 2 and positive corank has a terminal pair, with no bounded derivations. From [Lip78] (LipmanSurfaceResolution) and Proposition 17.2.13 (exists_isMonomialChart_of_resolves). Proved modulo Appendix A.7.1.'
     - name: Singularity.Monomialization.exists_isTerminalPair_of_trdeg_le_three
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(b) in the book''s form: over every perfect field of characteristic p > 0, every function field in Omega of transcendence degree at most 3 and positive corank has a terminal pair, with no bounded derivations. From [Lip78] (LipmanSurfaceResolution), [CP08, CP09] (ThreefoldResolution), [CJS20, Corollary 0.4] (EmbeddedResolutionOfDivisors) and Proposition 17.2.13 (MonomialChartsFromResolution). Proved modulo Appendices A.7.1, A.7.2 and A.7.3 and Proposition 17.2.13.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(b) in the book''s form: over every perfect field of characteristic p > 0, every function field in Omega of transcendence degree at most 3 and positive corank has a terminal pair, with no bounded derivations. From [Lip78] (LipmanSurfaceResolution), [CP08, CP09] (ThreefoldResolution), [CJS20, Corollary 0.4] (EmbeddedResolutionOfDivisors) and Proposition 17.2.13 (exists_isMonomialChart_of_resolves). Proved modulo Appendices A.7.1, A.7.2 and A.7.3.'
     - name: Singularity.Monomialization.statementT_two
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(a): Statement T_2 over every perfect field, from [Lip78] (LipmanSurfaceResolution) and Proposition 17.2.13 (MonomialChartsFromResolution). It uses neither Statement F nor bounded derivations: it follows from exists_isTerminalPair_of_trdeg_le_two, the book''s form.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(a): Statement T_2 over every perfect field, from [Lip78] (LipmanSurfaceResolution) and Proposition 17.2.13 (exists_isMonomialChart_of_resolves). It uses neither Statement F nor bounded derivations: it follows from exists_isTerminalPair_of_trdeg_le_two, the book''s form.'
     - name: Singularity.Monomialization.statementT_three
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(b): Statement T_3 over every perfect field of characteristic p > 0, from [Lip78] (LipmanSurfaceResolution), [CP08, CP09] (ThreefoldResolution), [CJS20, Corollary 0.4] (EmbeddedResolutionOfDivisors) and Proposition 17.2.13 (MonomialChartsFromResolution). It does not use bounded derivations: it follows from exists_isTerminalPair_of_trdeg_le_three, the book''s form.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(b): Statement T_3 over every perfect field of characteristic p > 0, from [Lip78] (LipmanSurfaceResolution), [CP08, CP09] (ThreefoldResolution), [CJS20, Corollary 0.4] (EmbeddedResolutionOfDivisors) and Proposition 17.2.13 (exists_isMonomialChart_of_resolves). It does not use bounded derivations: it follows from exists_isTerminalPair_of_trdeg_le_three, the book''s form.'
     - name: Singularity.rankOneMonomializationRatRankOver_one
       kind: theorem
       status: proved
