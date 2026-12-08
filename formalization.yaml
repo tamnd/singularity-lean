@@ -1647,6 +1647,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(c): if for every i some generic flow over (K0(T), a), for a class of isometric automorphisms, is a torus flow for T_i over K0, then T is a Gauss tuple of radii |T_i| over K0.'
+    - name: Singularity.Charts.prod_eq_prod_fst_mul_prod_snd
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, the product over a monomial in the variables of a sum type splits into the products over its two parts (proof of (G2)).'
+    - name: Singularity.Charts.coeff_sum_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, the coefficient of a sum of monomials with distinct exponents at one of them (proof of (G2)).'
+    - name: Singularity.Charts.IsGaussTuple.sumElim
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, (G2) of Section 20.2 and Lemma 21.1.7(a): if a is a Gauss tuple of radii c over F and b is a Gauss tuple of radii c'' over F(a), then (a, b) is a Gauss tuple of radii (c, c'') over F.'
+    - name: Singularity.Charts.IsGaussTuple.of_sumElim
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, (G2) of Section 20.2 and Lemma 21.1.7(a), converse: if (a, b) is a Gauss tuple of radii (c, c'') over F, then b is a Gauss tuple of radii c'' over F(a).'
+    - name: Singularity.Charts.IsGaussTuple.of_sumElim_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(a), converse over the henselization: if (a, b) is a Gauss tuple of radii (c, c'') over F, then b is a Gauss tuple of radii c'' over F(a)^h.'
     - name: Singularity.Charts.Chart.refine
       kind: definition
       status: proved
