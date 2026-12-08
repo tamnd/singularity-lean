@@ -5309,7 +5309,7 @@ status:
     - name: Singularity.BethPoint.idealNorm_comap
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. The value of J at the restriction of a point w of Y^beth along f is the value of the pullback of J at w.'
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5(2) of Volume 10, for any morphism f: the value of J at the restriction of a point w of Y^beth along f is the value of the pullback of J at w.'
     - name: Singularity.BethPoint.LiesOver.eq
       kind: theorem
       status: proved
@@ -6383,6 +6383,26 @@ status:
       kind: statement
       status: known
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.3.4(2) in the form used in Theorem 7.4.1: for a separated quasi-compact locally Noetherian scheme the topology of ideal norms on X beth is the topology induced from X^an. The book proves it; the proof needs the surjectivity of the map from the tensor product of the sections over two affine open sets to the sections over their intersection, which is not formalized yet. The package does not prove it. This is a definition of a proposition.'
+    - name: Singularity.mem_interior_support_of_stalkIdeal_eq_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Proposition 7.3.6(4) of Volume 10: if the stalk of J at x is zero, then x is an interior point of V(J).'
+    - name: Singularity.stalkIdeal_ne_bot_of_interior_eq_empty
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Proposition 7.3.6(4) of Volume 10: if V(J) has empty interior, the stalks of J are not zero.'
+    - name: Singularity.BethPoint.exists_linkPoint_centre_of_not_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(4) of Volume 10, main step, from A.1.16: if x is in V(pi) and q is a prime of the local ring at x not containing the stalk of pi, then x is the centre of a point of the link.'
+    - name: Singularity.BethPoint.exists_linkPoint_centre_of_isReduced
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(4) of Volume 10, from A.1.16: if the local ring at x in V(pi) is reduced and the stalk of pi is not zero, then x is the centre of a point of the link.'
+    - name: Singularity.IsPair.range_centre
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(4) of Volume 10, from A.1.16: for a pair (X, pi), the centres of the points of the normalized link are exactly the points of V(pi).'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved

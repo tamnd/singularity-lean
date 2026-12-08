@@ -119,6 +119,7 @@ import Singularity.Link.Restrict
 import Singularity.Link.Models
 import Singularity.Link.ModelIndependence
 import Singularity.Link.Orbits
+import Singularity.Link.BoundaryCentres
 import Singularity.Link.ValuationRing
 import Singularity.Link.DominatingDVR
 import Singularity.Link.SeminormKernel
