@@ -1267,6 +1267,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(a): the number c of non-monomial coordinates of a monomial chart of L is the corank cork(L), Monomialization.corank of Definition 13.1.1.'
+    - name: Singularity.Charts.IsMonomialChart.isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(b): the ring R of a monomial chart is a regular local ring, by Lemma 13.1.8(a).'
+    - name: Singularity.Charts.IsMonomialChart.ringKrullDim_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(b): the ring R of a monomial chart has dimension r + c, by Lemma 13.1.8(a).'
+    - name: Singularity.Charts.IsMonomialChart.isRegularSystemOfParameters
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(b): the coordinates z, y of a monomial chart form a regular system of parameters of R, by Lemma 13.1.8(a).'
+    - name: Singularity.Charts.IsMonomialChart.uniqueFactorizationMonoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(b): the ring R of a monomial chart is factorial, by the theorem of Auslander and Buchsbaum.'
+    - name: Singularity.Charts.IsMonomialChart.isUnit_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(b): the units of the ring R of a monomial chart are its elements f with |f| = 1, by Lemma 13.1.8(b).'
     - name: Singularity.Charts.IsCoordinateTranslation.toHasseSchmidtMap
       kind: definition
       status: proved
