@@ -138,37 +138,6 @@ theorem isQuasiProjectiveOver_of_isAffine (X : Scheme.{u}) [IsAffine X] [IsInteg
 
 end Affine
 
-/-! ### Lemmas on stalks -/
-
-section Stalks
-
-variable {X Y : Scheme.{u}}
-
-/-- If the stalk map of `φ` at `y` is an isomorphism and `φ y` is a regular point, then `y` is a regular point. -/
-lemma mem_regularLocus_of_isIso_stalkMap (φ : Y ⟶ X) (y : Y) [IsIso (φ.stalkMap y)]
-    (h : φ y ∈ regularLocus X) : y ∈ regularLocus Y := by
-  have : IsRegularLocalRing (X.presheaf.stalk (φ y)) := h
-  exact IsRegularLocalRing.of_ringEquiv (asIso (φ.stalkMap y)).commRingCatIsoToRingEquiv
-
-/-- If the stalk map of `φ` at `y` is an isomorphism and `y` is a regular point, then `φ y` is a regular point. -/
-lemma mem_regularLocus_of_isIso_stalkMap' (φ : Y ⟶ X) (y : Y) [IsIso (φ.stalkMap y)]
-    (h : y ∈ regularLocus Y) : φ y ∈ regularLocus X := by
-  have : IsRegularLocalRing (Y.presheaf.stalk y) := h
-  exact IsRegularLocalRing.of_ringEquiv (asIso (φ.stalkMap y)).commRingCatIsoToRingEquiv.symm
-
-/-- If `φ` is an isomorphism over `U`, then the preimage of `U ∩ Reg X` is in the regular locus of `Y`. -/
-lemma mem_regularLocus_of_isIso_restrict (φ : Y ⟶ X) (U : X.Opens) [IsIso (φ ∣_ U)] (y : Y)
-    (hy : φ y ∈ U) (h : φ y ∈ regularLocus X) : y ∈ regularLocus Y := by
-  have := isIso_stalkMap_of_isIso_restrict φ U y hy
-  exact mem_regularLocus_of_isIso_stalkMap φ y h
-
-/-- A point of an open subscheme `U` is regular if and only if its image in `X` is regular. -/
-lemma mem_regularLocus_opens_iff (U : X.Opens) (x : (U : Scheme.{u})) :
-    x ∈ regularLocus U ↔ U.ι x ∈ regularLocus X :=
-  ⟨mem_regularLocus_of_isIso_stalkMap' U.ι x, mem_regularLocus_of_isIso_stalkMap U.ι x⟩
-
-end Stalks
-
 /-! ### Step 2: the integral case -/
 
 section Integral
@@ -180,14 +149,6 @@ lemma compactSpace_of_isVariety {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVar
     CompactSpace X := by
   have : IsNoetherian X := isNoetherian_of_isVariety f
   infer_instance
-
-/-- An integral scheme `Z` with a proper morphism `π : Z ⟶ X` to a variety `X` over `k` is a variety over `k`. -/
-lemma isVariety_comp {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVariety X f] [IsIntegral Z]
-    (π : Z ⟶ X) [IsProper π] : IsVariety Z (π ≫ f) := by
-  have := IsVariety.finiteType (f := f)
-  have := IsVariety.quasiCompact (f := f)
-  have := IsVariety.separated (f := f)
-  exact ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
 
 /-- A nonempty open set `U` of an integral variety `Z` over `k` is a variety over `k`, if `U` is quasi-compact. -/
 lemma isVariety_opens {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k)) [IsVariety Z g] [IsIntegral Z]
@@ -215,17 +176,6 @@ lemma stepInvariant_empty (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X
   have : IsAffine ((𝟙 X) ⁻¹ᵁ W.1) := W.2.preimage_of_isIso (𝟙 X)
   have : Nonempty ((𝟙 X) ⁻¹ᵁ W.1) := hW.to_subtype
   exact isQuasiProjectiveOver_of_isAffine _ _
-
-/-- The topological Krull dimension of `Z` is at most that of `X`, if `Z` is integral, locally of finite type over `k`, and `π : Z ⟶ X` is an isomorphism over a nonempty open set `U`. -/
-lemma topologicalKrullDim_le_of_isIso_restrict {X Z : Scheme.{u}} [IsIntegral Z]
-    (g : Z ⟶ Spec (.of k)) [LocallyOfFiniteType g] (π : Z ⟶ X) (U : X.Opens) [IsIso (π ∣_ U)]
-    (hU : (U : Set X).Nonempty) : topologicalKrullDim Z ≤ topologicalKrullDim X := by
-  obtain ⟨x, hx⟩ := hU
-  obtain ⟨z, hz⟩ := (π ∣_ U).surjective ⟨x, hx⟩
-  have : Nonempty (π ⁻¹ᵁ U) := ⟨z⟩
-  rw [← topologicalKrullDim_opens_eq g (π ⁻¹ᵁ U)]
-  exact (π ∣_ U).isOpenEmbedding.isInducing.topologicalKrullDim_le.trans
-    U.ι.isOpenEmbedding.isInducing.topologicalKrullDim_le
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **The step of the induction.** -/

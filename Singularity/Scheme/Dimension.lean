@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Scheme.AffineDimension
 import Mathlib.AlgebraicGeometry.FunctionField
 import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
+import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 import Mathlib.Topology.KrullDimension
 
 /-!
@@ -26,6 +27,7 @@ The affine open sets of `X` are a basis. Let `V` be a nonempty affine open set. 
 * `Singularity.topologicalKrullDim_eq_toENat_trdeg`: the dimension of `X` is `trdeg_k K(X)`.
 * `Singularity.topologicalKrullDim_isOpen_eq`: each nonempty open subset of `X` has the dimension of `X`.
 * `Singularity.topologicalKrullDim_opens_eq`: the same claim for a nonempty open set `U : X.Opens`.
+* `Singularity.topologicalKrullDim_le_of_isIso_restrict`: an integral scheme of finite type over `k` that is isomorphic over a nonempty open set of `X` has dimension at most that of `X`.
 -/
 
 open AlgebraicGeometry CategoryTheory Order Topology TopologicalSpace
@@ -178,5 +180,17 @@ theorem topologicalKrullDim_opens_eq [LocallyOfFiniteType f] (U : X.Opens) [None
   topologicalKrullDim_isOpen_eq f U.isOpen (Set.nonempty_coe_sort.mp ‹_›)
 
 end Scheme
+
+/-- The topological Krull dimension of `Z` is at most that of `X`, if `Z` is integral, locally of finite type over `k`, and `π : Z ⟶ X` is an isomorphism over a nonempty open set `U`. -/
+theorem topologicalKrullDim_le_of_isIso_restrict {k : Type u} [Field k] {X Z : Scheme.{u}}
+    [IsIntegral Z] (g : Z ⟶ Spec (.of k)) [LocallyOfFiniteType g] (π : Z ⟶ X) (U : X.Opens)
+    [IsIso (π ∣_ U)] (hU : (U : Set X).Nonempty) :
+    topologicalKrullDim Z ≤ topologicalKrullDim X := by
+  obtain ⟨x, hx⟩ := hU
+  obtain ⟨z, hz⟩ := (π ∣_ U).surjective ⟨x, hx⟩
+  have : Nonempty (π ⁻¹ᵁ U) := ⟨z⟩
+  rw [← topologicalKrullDim_opens_eq g (π ⁻¹ᵁ U)]
+  exact (π ∣_ U).isOpenEmbedding.isInducing.topologicalKrullDim_le.trans
+    U.ι.isOpenEmbedding.isInducing.topologicalKrullDim_le
 
 end Singularity
