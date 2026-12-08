@@ -29,7 +29,6 @@ The stable ideals of a trivial frame are the ideal sheaves whose support lies in
 * `Singularity.LinkFrame.isTrivial_trivialFrame`: the trivial frame has the trivial torus and the trivial chain.
 * `Singularity.LinkFrame.n_le_of_topologicalKrullDim_le`: `n(A) ≤ dim X` for every link frame.
 * `Singularity.LinkFrame.exists_controls_of_trivialFrame`: global property (R) of the trivial frame on `(Y, π)` gives an ideal sheaf that controls `J` at every point of the link.
-* `Singularity.GlobalRTrivialInDim.exists_controls`: the same from global property (R) of all trivial frames of bounded dimension.
 -/
 
 open AlgebraicGeometry
@@ -124,19 +123,5 @@ def TrivialFramesHaveGlobalR (p : ℕ) {k : Type u} [Field k] {Y : Scheme.{u}}
         stalkIdeal (D.comap p₁) y = Ideal.span {a})
       (hreg : ((D.comap p₁).support : Set X₁)ᶜ ⊆ regularLocus X₁),
       (LinkFrame.trivialFrame X₁ (p₁ ≫ f) hX₁ (D.comap p₁) hπ hreg).HasGlobalR p
-
-/-- Global property (R) of the trivial frames, in its absolute form (the Remark after Definition 11.1.9), for a normal integral variety `Y` of dimension at most `n` with an invertible ideal sheaf `π` such that `Y` is regular off the support of `π`. For every ideal sheaf `J` whose support lies in the support of `π` there is an ideal sheaf `I` whose support lies in the support of `π` and which controls `J` at every point of the link `L(Y, π)`. -/
-theorem GlobalRTrivialInDim.exists_controls {p n : ℕ} {k : Type u} [Field k]
-    (hR : GlobalRTrivialInDim p n k) (Y : Scheme.{u}) (f : Y ⟶ Spec (.of k)) [IsVariety Y f]
-    [IsIntegral Y] (hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y))
-    (hdim : topologicalKrullDim Y ≤ n) (π : Y.IdealSheafData)
-    (hπ : ∀ y : Y, ∃ a ∈ nonZeroDivisors (Y.presheaf.stalk y), stalkIdeal π y = Ideal.span {a})
-    (hreg : (π.support : Set Y)ᶜ ⊆ regularLocus Y) {J : Y.IdealSheafData}
-    (hJ : (J.support : Set Y) ⊆ π.support) :
-    ∃ I : Y.IdealSheafData, (I.support : Set Y) ⊆ π.support ∧
-      ∀ w : LinkPoint Y π, ControlsAt p π I J w.toBethPoint :=
-  LinkFrame.exists_controls_of_trivialFrame
-    (hR _ (LinkFrame.isTrivial_trivialFrame Y f hY π hπ hreg)
-      ((LinkFrame.trivialFrame Y f hY π hπ hreg).n_le_of_topologicalKrullDim_le hdim)) hJ
 
 end Singularity
