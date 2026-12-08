@@ -66012,14 +66012,22 @@ status:
       kind: lemma
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, from the proof of Corollary 17.2.14(a): a function field in Omega of transcendence degree at most 2 and positive corank has transcendence degree 2 and rational rank 1.'
+    - name: Singularity.Monomialization.exists_isTerminalPair_of_trdeg_le_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(a) in the book''s form: over every perfect field, every function field in Omega of transcendence degree at most 2 and positive corank has a terminal pair, with no bounded derivations. From [Lip78] (LipmanSurfaceResolution) and Proposition 17.2.13 (MonomialChartsFromResolution). Proved modulo Appendix A.7.1 and Proposition 17.2.13.'
+    - name: Singularity.Monomialization.exists_isTerminalPair_of_trdeg_le_three
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(b) in the book''s form: over every perfect field of characteristic p > 0, every function field in Omega of transcendence degree at most 3 and positive corank has a terminal pair, with no bounded derivations. From [Lip78] (LipmanSurfaceResolution), [CP08, CP09] (ThreefoldResolution), [CJS20, Corollary 0.4] (EmbeddedResolutionOfDivisors) and Proposition 17.2.13 (MonomialChartsFromResolution). Proved modulo Appendices A.7.1, A.7.2 and A.7.3 and Proposition 17.2.13.'
     - name: Singularity.Monomialization.statementT_two
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(a): Statement T_2 over every perfect field, from [Lip78] (LipmanSurfaceResolution) and Proposition 17.2.13 (MonomialChartsFromResolution). It uses neither Statement F nor bounded derivations.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(a): Statement T_2 over every perfect field, from [Lip78] (LipmanSurfaceResolution) and Proposition 17.2.13 (MonomialChartsFromResolution). It uses neither Statement F nor bounded derivations: it follows from exists_isTerminalPair_of_trdeg_le_two, the book''s form.'
     - name: Singularity.Monomialization.statementT_three
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(b): Statement T_3 over every perfect field of characteristic p > 0, from [Lip78] (LipmanSurfaceResolution), [CP08, CP09] (ThreefoldResolution), [CJS20, Corollary 0.4] (EmbeddedResolutionOfDivisors) and Proposition 17.2.13 (MonomialChartsFromResolution).'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(b): Statement T_3 over every perfect field of characteristic p > 0, from [Lip78] (LipmanSurfaceResolution), [CP08, CP09] (ThreefoldResolution), [CJS20, Corollary 0.4] (EmbeddedResolutionOfDivisors) and Proposition 17.2.13 (MonomialChartsFromResolution). It does not use bounded derivations: it follows from exists_isTerminalPair_of_trdeg_le_three, the book''s form.'
     - name: Singularity.rankOneMonomializationRatRankOver_one
       kind: theorem
       status: proved

@@ -16,6 +16,8 @@ resolution of surfaces [Lip78], and Statement `T_3` over every perfect field of 
 `p > 0`, from the resolution of threefolds [CP08, CP09] and embedded resolution on regular
 threefolds [CJS20, Corollary 0.4]. The proof is the book's: by Proposition 17.2.12 a monomial
 chart gives a terminal pair, and by Proposition 17.2.13 the cited theorems give monomial charts.
+As in the book, the terminal pair exists for every function field of positive corank, with no
+bounded derivations; Statements `T_2` and `T_3`, which also assume bounded derivations, follow.
 
 ## Main definitions
 
@@ -33,8 +35,11 @@ chart gives a terminal pair, and by Proposition 17.2.13 the cited theorems give 
   Corollary 17.2.14, a resolution of an integral affine scheme of finite type gives property (a).
 * `Monomialization.exists_isTerminalPair_of_monomialChartsFromResolution`: Propositions 17.2.12
   and 17.2.13 together.
-* `Monomialization.statementT_two`: Corollary 17.2.14(a).
-* `Monomialization.statementT_three`: Corollary 17.2.14(b).
+* `Monomialization.exists_isTerminalPair_of_trdeg_le_two`,
+  `Monomialization.exists_isTerminalPair_of_trdeg_le_three`: Corollary 17.2.14 in the book's form,
+  a terminal pair for every function field of positive corank, with no bounded derivations.
+* `Monomialization.statementT_two`, `Monomialization.statementT_three`: Corollary 17.2.14 as
+  Statements `T_2` and `T_3`.
 
 ## What is not proved
 
@@ -257,27 +262,40 @@ end Fields
 
 variable {k : Type u} [Field k]
 
-/-- **Corollary 17.2.14(a)** (Statement `T_2`). Over a perfect field `k`, every function field in
-`Ω` of transcendence degree at most `2` and positive corank has a terminal pair. The proof uses the
-resolution of surfaces (Appendix A.7.1) and Proposition 17.2.13, and neither Statement F nor
-bounded derivations. -/
-theorem statementT_two [PerfectField k] (hL : LipmanSurfaceResolution.{u})
-    (h : MonomialChartsFromResolution k) : StatementT k 2 := by
-  intro κ _ _ hκ K hK h2 hc _
+/-- **Corollary 17.2.14(a)**, the book's form. Over a perfect field `k`, every function field `K`
+in `Ω` of transcendence degree at most `2` and positive corank has a terminal pair. No bounded
+derivations are needed. The proof uses the resolution of surfaces (Appendix A.7.1) and Proposition
+17.2.13, and not Statement F. -/
+theorem exists_isTerminalPair_of_trdeg_le_two [PerfectField k] (hL : LipmanSurfaceResolution.{u})
+    (h : MonomialChartsFromResolution k) {κ : Type u} [Field κ] [Algebra k κ]
+    (hκ : IsBigFieldConstants k κ) {K : IntermediateField k (HahnSeries ℝ κ)}
+    (hK : IsFunctionFieldIn K) (h2 : Algebra.trdeg k K ≤ (2 : ℕ)) (hc : 0 < corank K) :
+    ∃ (l : IntermediateField k (HahnSeries ℝ κ)) (T : HahnSeries ℝ κ), IsTerminalPair K l T := by
   obtain ⟨h2', hr⟩ := trdeg_eq_two_of_corank_pos hK h2 hc
   exact exists_isTerminalPair_of_monomialChartsFromResolution h hκ hK hc h2'
     (resolvesIntegralAffine_two hL) (Or.inr hr)
 
-/-- **Corollary 17.2.14(b)** (Statement `T_3`). Over a perfect field `k` of characteristic `p > 0`,
-every function field in `Ω` of transcendence degree at most `3` and positive corank has a terminal
-pair. The proof uses the resolution of surfaces (Appendix A.7.1) in transcendence degree `2`, and
-the resolution of threefolds (Appendix A.7.3) and embedded resolution on regular threefolds
-(Appendix A.7.2(b)) in transcendence degree `3`, with Proposition 17.2.13. -/
-theorem statementT_three [PerfectField k] (p : ℕ) [Fact p.Prime] [CharP k p]
-    (hL : LipmanSurfaceResolution.{u}) (hCP : ThreefoldResolution.{u})
-    (hE : EmbeddedResolutionOfDivisors.{u}) (h : MonomialChartsFromResolution k) :
-    StatementT k 3 := by
-  intro κ _ _ hκ K hK h3 hc _
+/-- **Corollary 17.2.14(a)** (Statement `T_2`). Over a perfect field `k`, every function field in
+`Ω` of transcendence degree at most `2` and positive corank has a terminal pair. Statement `T_2`
+also assumes bounded derivations, which the proof does not use
+(`exists_isTerminalPair_of_trdeg_le_two`). -/
+theorem statementT_two [PerfectField k] (hL : LipmanSurfaceResolution.{u})
+    (h : MonomialChartsFromResolution k) : StatementT k 2 :=
+  fun _ _ _ hκ _ hK h2 hc _ => exists_isTerminalPair_of_trdeg_le_two hL h hκ hK h2 hc
+
+/-- **Corollary 17.2.14(b)**, the book's form. Over a perfect field `k` of characteristic `p > 0`,
+every function field `K` in `Ω` of transcendence degree at most `3` and positive corank has a
+terminal pair. No bounded derivations are needed. The proof uses the resolution of surfaces
+(Appendix A.7.1) in transcendence degree `2`, and the resolution of threefolds (Appendix A.7.3)
+and embedded resolution on regular threefolds (Appendix A.7.2(b)) in transcendence degree `3`,
+with Proposition 17.2.13. -/
+theorem exists_isTerminalPair_of_trdeg_le_three [PerfectField k] (p : ℕ) [Fact p.Prime]
+    [CharP k p] (hL : LipmanSurfaceResolution.{u}) (hCP : ThreefoldResolution.{u})
+    (hE : EmbeddedResolutionOfDivisors.{u}) (h : MonomialChartsFromResolution k) {κ : Type u}
+    [Field κ] [Algebra k κ] (hκ : IsBigFieldConstants k κ)
+    {K : IntermediateField k (HahnSeries ℝ κ)} (hK : IsFunctionFieldIn K)
+    (h3 : Algebra.trdeg k K ≤ (3 : ℕ)) (hc : 0 < corank K) :
+    ∃ (l : IntermediateField k (HahnSeries ℝ κ)) (T : HahnSeries ℝ κ), IsTerminalPair K l T := by
   obtain ⟨t, r, ht, -, hr0, hrt⟩ := exists_trdeg_eq_ratRank_eq_of_corank_pos hK hc
   have h3' : t ≤ 3 := by
     rw [ht] at h3
@@ -286,10 +304,18 @@ theorem statementT_three [PerfectField k] (p : ℕ) [Fact p.Prime] [CharP k p]
   · subst ht3
     exact exists_isTerminalPair_of_monomialChartsFromResolution h hκ hK hc ht
       (resolvesIntegralAffine_three p hCP) (Or.inl (resolvesDivisors_three hE))
-  · obtain ⟨h2', hr⟩ := trdeg_eq_two_of_corank_pos hK
+  · exact exists_isTerminalPair_of_trdeg_le_two hL h hκ hK
       (by rw [ht]; exact_mod_cast (by omega : t ≤ 2)) hc
-    exact exists_isTerminalPair_of_monomialChartsFromResolution h hκ hK hc h2'
-      (resolvesIntegralAffine_two hL) (Or.inr hr)
+
+/-- **Corollary 17.2.14(b)** (Statement `T_3`). Over a perfect field `k` of characteristic `p > 0`,
+every function field in `Ω` of transcendence degree at most `3` and positive corank has a terminal
+pair. Statement `T_3` also assumes bounded derivations, which the proof does not use
+(`exists_isTerminalPair_of_trdeg_le_three`). -/
+theorem statementT_three [PerfectField k] (p : ℕ) [Fact p.Prime] [CharP k p]
+    (hL : LipmanSurfaceResolution.{u}) (hCP : ThreefoldResolution.{u})
+    (hE : EmbeddedResolutionOfDivisors.{u}) (h : MonomialChartsFromResolution k) :
+    StatementT k 3 :=
+  fun _ _ _ hκ _ hK h3 hc _ => exists_isTerminalPair_of_trdeg_le_three p hL hCP hE h hκ hK h3 hc
 
 end Monomialization
 
