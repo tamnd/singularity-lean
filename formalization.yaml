@@ -59305,6 +59305,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(a) of the handbook: the coordinates z of a regular local chart of L form a separating transcendence basis, L is separable over k(z), since the dz generate the differentials of L over k.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.linearIndependent_D_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(a) of the handbook: the differentials dz of the coordinates of a regular local chart are linearly independent over R, by the partial derivatives of L along the separating transcendence basis z.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.basisD
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(a) of the handbook: the basis dz of the module of Kähler differentials of the ring of a regular local chart over k.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.basisD_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(a) of the handbook: the basis vectors of basisD are the differentials dz of the coordinates.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.free_kaehlerDifferential
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(a) of the handbook: the module of Kähler differentials of the ring of a regular local chart over k is free.'
     - name: Singularity.Monomialization.IsRegularLocalChart.prime_z
       kind: theorem
       status: proved
