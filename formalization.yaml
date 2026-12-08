@@ -59046,3 +59046,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Proposition 13.3.4 of the handbook: each element of R[X][1/g]/(f) is p(X) / g(X)^n.'
+    - name: Singularity.Monomialization.mem_awayIn_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Newton''s lemma of Section 13.3 of the handbook: the elements of A[1/e] are the b / e^m with b in A.'
+    - name: Singularity.Monomialization.pow_mul_eval_div_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Newton''s lemma of Section 13.3 and Step 7 of the proof of Proposition 13.3.4 of the handbook: e^M Q(a / e) lies in A for a, e in A and Q over A of degree at most M.'
+    - name: Singularity.Monomialization.exists_newton_iterate
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Newton''s lemma of Section 13.3 of the handbook, parts 1 and 2: for a unit Hensel datum H over A, the Newton iterate Z_n is a_n / e_n with a_n, e_n in A and |e_n| = 1, Z_n in H(0) A[1/e_n] and H(Z_n) in H(0)^(2^n) A[1/e_n].'
+    - name: Singularity.Monomialization.exists_eval_sub_eval_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the identity (*) of Step 1 of the proof of Proposition 13.3.4 of the handbook: for a root Z of H and w with |Z - w| < 1 and |H''(w)| = 1, Q(Z) - Q(w) lies in H(w) R.'
