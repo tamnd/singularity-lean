@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.39 - 2026-12-09
+
+Definition 7.6.1 is proved: the divisorial point of a prime divisor exists and is unique. Proposition 20.2.4 is proved: the model over a Hahn field is large. Definition 8.3.1 now works over any commutative ring.
+
+### Added
+
+- Chapter 7: the divisorial point w_E of Definition 7.6.1, built from the valuation ring at the generic point of E (#2093); the toric variety of a regular fan, glued from its affine charts, toward Proposition 7.5.4(3) (#2092).
+- Chapter 20: Proposition 20.2.4, the model is large, with the cited Kaplansky uniqueness theorem (A.4.15) and conjugation theorem (A.4.8) (#2094).
+
+### Changed
+
+- Definition 8.3.1: unit monomials over any commutative ring, so the regular local ring of the book is covered (#2095).
+
 ## 0.11.38 - 2026-12-09
 
 Theorem 7.6.3 is proved in full: blowups and normalized blowups are models, with the homeomorphism of links. Proposition 17.6.2 is complete. Theorem 7.2.3(1) and (2), Proposition 8.2.2(3) with its isomorphism claims, Corollary 4.5.4 and Proposition 4.6.7 are proved.
