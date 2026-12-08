@@ -4,6 +4,24 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.9 - 2026-12-08
+
+One more named input is gone: `CloserAlgebraicExists`, by Lemmas 14.1.3 and 15.4.4(a). Proposition 6.2.9(3) is proved for schemes: a normalized blowup is the blowup along the integral closure of a power. Corollary 6.2.7 is proved, and Step 2 of Theorem 9.1.4 now has its injectivity half.
+
+### Added
+
+- Chapter 6: Proposition 6.2.9, Steps 2, 3 and 5 for ideal sheaves (#1763) and part (3) (#1772), and Corollary 6.2.7 (#1770).
+- Chapter 9: Theorem 9.1.4, Step 1, the maximal ideal n, the completion at n and flatness (#1766), and Step 2, F_*A tensor R has no R-torsion (#1765) and injectivity of the relative Frobenius for a log chart (#1774); the gluing of ideal sheaves from their stalks in Proposition 9.3.5(1) (#1769).
+- Chapter 12: the normalization of a variety as the disjoint union of the normalizations of its components (#1761).
+- Chapter 13: the centre h(zeta) and (C1) of the chart of toric adjunction in Proposition 13.2.3(c) (#1767), and Proposition 13.2.4, Step 8 in Case 1 (#1762).
+- Chapters 14 and 15: Lemma 14.1.3 and Lemma 15.4.4(a) (#1768).
+- Chapter 18: Proposition 18.4.4, forms (i) to (iii) of thickness (#1771).
+- Chapter 23: Worked example 23.2.8(iii) (#1764).
+
+### Removed
+
+- The named input `CloserAlgebraicExists` (#1768).
+
 ## 0.11.8 - 2026-12-08
 
 One more named input is gone: `SmallChartsOfPowerApproximation`, by Lemma 15.5.1. Theorem 6.2.6, the valuative criterion for integral closure of ideals, is proved, and so are Theorem 3.2.4(d) and Propositions 6.1.6, 6.1.7(2), 6.2.5(3) and 18.4.1. A new check, `scripts/duplicates.py`, makes CI fail when two files declare the same name, so the root `Singularity.lean` stays buildable.
