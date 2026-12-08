@@ -58571,7 +58571,11 @@ status:
     - name: Singularity.GaussPointOnLink
       kind: structure
       status: known
-      note: 'Milestone M2, issue #1432. Volume 10, Definition 9.2.1 and Propositions 9.2.2(2), 9.2.2(3), 9.2.2(4) and 9.2.5(5) of the handbook: the Gauss point of a good admissible ideal at a point of the link is a point of the link, it keeps the values of boundary sections, its value on every ideal J is the value of the Taylor coefficient ideal of J at any point over w on any normalized blowup along I for any choice of chart, p-basis and log Taylor map, and a good ideal controls itself. Proposition 9.2.4 and parts (1), (2), (3) and (5) of Proposition 9.2.5 are proved from the fields (Milestone M1, issue #1431). The book proves them from Lemmas 9.1.6(1) and 9.1.8, and GaussPointOnLink.ofLogPBasisAt constructs the structure for an integral normal scheme of finite type over an F-finite field with pi invertible, given KatoBoundarySections and LogPBasisAt (Milestone M1, issue #1431). It is a structure, not an axiom.'
+      note: 'Milestone M2, issue #1432. Volume 10, Definition 9.2.1 and Propositions 9.2.2(2), 9.2.2(3), 9.2.2(4) and 9.2.5(5) of the handbook: the Gauss point of a good admissible ideal at a point of the link is a point of the link, it keeps the values of boundary sections, it is the restriction of a point of the normalized blowup whose centre is a generization of the centre of a point over w, its value on every ideal J is the value of the Taylor coefficient ideal of J at any point over w on any normalized blowup along I for any choice of chart, p-basis and log Taylor map, and a good ideal controls itself. Proposition 9.2.4 and parts (1), (2), (3) and (5) of Proposition 9.2.5 are proved from the fields (Milestone M1, issue #1431). The book proves them from Lemmas 9.1.6(1) and 9.1.8, and GaussPointOnLink.ofLogPBasisAt constructs the structure for an integral normal scheme of finite type over an F-finite field with pi invertible, given KatoBoundarySections and LogPBasisAt (Milestone M1, issue #1431). It is a structure, not an axiom.'
+    - name: Singularity.GaussPointOnLink.centre_point_specializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(3) of the handbook: the centre of the Gauss point is a generization of the centre of w, given the structure GaussPointOnLink. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.GaussPointOnLink.idealNorm_eq_of_isGoodAt
       kind: theorem
       status: proved
@@ -58692,6 +58696,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 9.2 of the handbook: the value of an ideal sheaf J at ofStalk x eta is the norm of the stalk J_x for eta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BethPoint.centre_ofSeminorm_comapSeminorm_specializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, proof of Proposition 9.2.2(3) of the handbook: the centre of the point ofSeminorm of f to eta(f_x) on an affine open set around x is a generization of x, since a section whose germ at x is a unit has value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BethPoint.centre_ofStalk_specializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, proof of Proposition 9.2.2(3) of the handbook: the centre of ofStalk x eta is a generization of x. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.GaussChoice
       kind: definition
       status: proved
@@ -58724,6 +58736,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(4) of the handbook: the value of J at w is at most its value at the Gauss point, since J R is contained in Tc_R(J R). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussChoice.exists_liesOver_gaussBeth
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(3) of the handbook: the Gauss point of a choice of data is the restriction of a point of the normalized blowup whose centre is a generization of the centre of the point over w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussChoice.gaussBeth_centre_specializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(3) of the handbook: the centre of the Gauss point of a choice of data is a generization of the centre of w. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.GaussChoice.idealNorm_gaussBeth_eq
       kind: theorem
       status: proved
