@@ -66789,6 +66789,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10: the nonzero elements of k have order 0 in the big field; used in the proof of Lemma 14.1.2 of the handbook.'
+    - name: Singularity.Monomialization.valuation_eq_one_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.1.2(a) of the handbook: for a field E with an absolute value trivial on a subfield F, a nonzero element of E algebraic over F has absolute value 1; the absolute value is a valuation with values in any linearly ordered commutative group with zero.'
     - name: Singularity.Monomialization.absVal_eq_one_of_isAlgebraic
       kind: theorem
       status: proved
