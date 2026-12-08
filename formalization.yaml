@@ -57294,6 +57294,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: if |u - tau_i| = max(|u|, |tau_i|) for all i, then |P(u)| is the Gauss norm of P at radius |u|.'
+    - name: Singularity.Monomialization.valuation_comap_lt_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, for E in Omega henselian and N an extension of E in Omega: for the inverse image O of the valuation ring of Omega under a field map f : N -> Omega, an element y has value less than 1 for O if and only if |f(y)| < 1.'
+    - name: Singularity.Monomialization.absVal_algEquiv_le_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, for E in Omega henselian and N an extension of E in Omega: for N algebraic over E, every E-automorphism of N maps O_N onto O_N.'
+    - name: Singularity.Monomialization.mem_inertiaGroup_iff_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, for E in Omega henselian and N an extension of E in Omega: for N algebraic over E, the inertia group of O_N is the group of the automorphisms sigma with |sigma(a) - a| < 1 for all a in O_N.'
+    - name: Singularity.Monomialization.inertiaGroup_normal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, for E in Omega henselian and N an extension of E in Omega: for N algebraic over E, the inertia group is a normal subgroup.'
+    - name: Singularity.Monomialization.isSeparable_and_finrank_residueField_inertiaField_of_isHenselian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, for E in Omega henselian and N an extension of E in Omega: for N finite Galois over E with inertia field T, the residue field of T is separable over that of E, and [kappa_T : kappa_E] = [T : E].'
     - name: Singularity.Monomialization.trdeg_le_of_le
       kind: lemma
       status: proved
