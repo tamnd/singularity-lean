@@ -1963,6 +1963,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: condition (C3) for the translation τ_v of the cube frame, for any radius 0 < Λ ≤ 1.'
+    - name: Singularity.IsGradedBy.comp_equiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: a subgroup graded by the K_λ is graded by the K_(e μ) for an equivalence e.'
+    - name: Singularity.Patching.Var.bound_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the bound N_v of a variable is nonnegative, so the radius e^(-N_v) of the translation τ_v is at most 1.'
+    - name: Singularity.LinkFrame.cubeIndexEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the identification of the characters ℤ^(r + |S|) of the cube frame with ℤ^r × ℤ^S.'
+    - name: Singularity.LinkFrame.cubeLinkFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the cube frame A_S on X × 𝔸^S is a link frame: boundary π𝒪, weights K_ℓ t^a, stable affine open sets U_x × 𝔸^S, and the chain of A extended by fixing the t_v followed by the translations τ_v of radius e^(-N_v).'
+    - name: Singularity.LinkFrame.cubeLinkFrame_flow_castAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the first steps of the chain of A_S are the flows θ_i^S of A extended by fixing the t_v.'
+    - name: Singularity.LinkFrame.cubeLinkFrame_flow_natAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the last |S| steps of the chain of A_S are the translations τ_v in the order of S.'
+    - name: Singularity.LinkFrame.cubeLinkFrame_radius_castAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the first radii of the chain of A_S are the radii of A.'
+    - name: Singularity.LinkFrame.cubeLinkFrame_radius_natAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the radius of the translation τ_v in the chain of A_S is e^(-N_v).'
+    - name: Singularity.LinkFrame.cubeFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: every link frame A has a cube frame A_S for every finite set S of patching variables.'
     - name: Singularity.BethPoint.NormLE.comap
       kind: theorem
       status: proved
