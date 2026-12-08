@@ -4,26 +4,22 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Chart.LocalMonomialization
 import Singularity.Monomialization.Main.Bookkeeping
+import Singularity.Monomialization.OneVariable.Descent
 import Singularity.Monomialization.OneVariable.Recentre
-import Singularity.Monomialization.OneVariable.Smallness
 
 /-!
 # The tame step
 
 Section 15.5 of Volume 10 of the handbook, in the big field `Ω = κ((t^ℝ))`: Theorem 15.5.3, the tame step. If `(a, 0)` is a Krasner pair for the state `(l, U)`, the induction hypothesis for the state `(l(a), U - a)` of smaller measure gives resolving charts over `l(a)`, recentring (Lemma 15.2.4) moves them to `U`, Lemma 15.5.1(b) makes them small, and Lemma 15.5.2 descends from `l(a)` to `l`.
 
-## Main definitions
-
-* `DescentFromAdjoin k κ p`: Lemma 15.5.2.
-
 ## Main results
 
-* `IsKrasnerPair.resolvingChartsExist`: Steps 5 and 6 of Theorem 15.5.3, from Lemma 15.5.1(b) (`resolvingChart_isSmallFor`) and Lemma 15.5.2, for a Krasner pair `(a, j)` of any level. The proof of Theorem 17.3.2 uses it in case W-out.
+* `IsKrasnerPair.resolvingChartsExist`: Steps 5 and 6 of Theorem 15.5.3, from Lemma 15.5.1(b) (`resolvingChart_isSmallFor`) and Lemma 15.5.2 (`resolvingChartsExist_of_adjoin`), for a Krasner pair `(a, j)` of any level. The proof of Theorem 17.3.2 uses it in case W-out.
 * `IsKrasnerPair.resolvingChartsExist_of_tame`: Theorem 15.5.3, for `κ` algebraically closed, using (H1).
 
 ## What is not proved
 
-Lemma 15.5.2 is a named input, and the book proves it. The tame step takes it as a hypothesis. It uses the inclusion (H1) of Proposition 13.3.2 (`exists_absVal_sub_lt_of_mem_henselizationIn`).
+Lemma 15.5.2 is proved from Proposition 13.3.4(c) (`RescaledRootDescent`), a named input that the book proves. The tame step takes it as a hypothesis. It uses the inclusion (H1) of Proposition 13.3.2 (`exists_absVal_sub_lt_of_mem_henselizationIn`).
 -/
 
 open NNReal Polynomial
@@ -36,25 +32,6 @@ open Charts
 
 variable (k : Type u) [Field k] (κ : Type u) [Field κ] [Algebra k κ]
 
-/-- Lemma 15.5.2, descent from `l(a)`, in the big field `Ω = κ((t^ℝ))`: let `(l, U)` be a state such that `l` has LM, and `ψ ∈ l[Y]` non-zero. Let `a ∈ Ω` be separable over `l`, with the same minimal polynomial `f` over `l` and over `l^h`. Let `ρ ≤ 1` be such that `a` is an isolated simple root of `f` at radius `ρ`, and let `q = p^j` with `|U^q - a| < ρ`. Assume that for every `h ∈ l[Y]` small integral at `U`, every affine model `A'` of `l(a)` and every finite `Ψ' ⊆ l(a)^×` there are a resolving chart `C'` for `(l(a), U, ψ; A', Ψ')`, small for `h`, and a monomial `β` of `C'` with `|β| < ρ` and `(U^q - a) / β ∈ R_{C'}`. Then `RC(l, U, ψ)` holds. The book proves it, and the main line does not prove it yet. -/
-def DescentFromAdjoin (p : ℕ) : Prop :=
-  ∀ (l : IntermediateField k (HahnSeries ℝ κ)) (U : HahnSeries ℝ κ), IsState l U → HasLM l →
-    ∀ ψ : Polynomial l, ψ ≠ 0 → ∀ a : HahnSeries ℝ κ, IsSeparable l a →
-      (minpoly (henselizationIn l) a).natDegree = (minpoly l a).natDegree →
-      ∀ (ρ : ℝ≥0) (j : ℕ), ρ ≤ 1 →
-        IsIsolatedSimpleRoot ((minpoly l a).map (algebraMap l (HahnSeries ℝ κ))) a ρ →
-        absVal (U ^ p ^ j - a) < ρ →
-        (∀ h : Polynomial l, IsSmallIntegral l U h →
-          ∀ A' : Subalgebra k (HahnSeries ℝ κ), IsAffineModelIn (adjoinOne l a) A' →
-            ∀ Ψ' : Finset (HahnSeries ℝ κ), (∀ f ∈ Ψ', f ∈ adjoinOne l a ∧ f ≠ 0) →
-              ∃ (C' : Chart k κ) (β : HahnSeries ℝ κ),
-                IsResolvingChart (adjoinOne l a) U
-                  (ψ.map (IntermediateField.inclusion (le_adjoinOne l a) : l →+* adjoinOne l a))
-                  A' Ψ' C' ∧
-                IsSmallFor C' (Polynomial.aeval U h) ∧ IsMonomial C' β ∧ absVal β < ρ ∧
-                (U ^ p ^ j - a) / β ∈ C'.ring) →
-        ResolvingChartsExist l U ψ
-
 variable {k κ}
 
 variable {F F' l : IntermediateField k (HahnSeries ℝ κ)} {U : HahnSeries ℝ κ}
@@ -64,10 +41,10 @@ theorem IsSmallIntegral.map_inclusion {g : Polynomial F} (hg : IsSmallIntegral F
     (h : F ≤ F') : IsSmallIntegral F' U (g.map (IntermediateField.inclusion h : F →+* F')) :=
   ⟨fun i => by rw [Polynomial.coeff_map]; exact hg.1 i, by rw [aeval_map_inclusion]; exact hg.2⟩
 
-/-- Steps 5 and 6 of Theorem 15.5.3, smallness and descent, for a Krasner pair `(a, j)` of any level, with `δ = dist(U, l)`, `q = p^j` and `l` with LM: if for every affine model `A'` of `l(a)` and every finite `Ψ' ⊆ l(a)^×` there are a resolving chart `C` for `(l(a), U, ψ; A', Ψ')` and a monomial `β` of `C` with `|β| < δ^q` and `(U^q - a) / β ∈ R_C`, then `RC(l, U, ψ)` holds. Lemma 15.5.1(b) makes the charts small, and Lemma 15.5.2 descends from `l(a)` to `l`. -/
-theorem IsKrasnerPair.resolvingChartsExist {p j : ℕ} [ExpChar k p] {a : HahnSeries ℝ κ}
-    (h152 : DescentFromAdjoin k κ p)
-    (hK : IsKrasnerPair p l U a j) (hLM : HasLM l) {ψ : Polynomial l} (hψ : ψ ≠ 0)
+/-- Steps 5 and 6 of Theorem 15.5.3, smallness and descent, for a Krasner pair `(a, j)` of any level, with `δ = dist(U, l)`, `q = p^j` and `l` with LM: if for every affine model `A'` of `l(a)` and every finite `Ψ' ⊆ l(a)^×` there are a resolving chart `C` for `(l(a), U, ψ; A', Ψ')` and a monomial `β` of `C` with `|β| < δ^q` and `(U^q - a) / β ∈ R_C`, then `RC(l, U, ψ)` holds. Lemma 15.5.1(b) makes the charts small, and Lemma 15.5.2, from Proposition 13.3.4(c), descends from `l(a)` to `l`. -/
+theorem IsKrasnerPair.resolvingChartsExist [IsAlgClosed (HahnSeries ℝ κ)] {p j : ℕ} [ExpChar k p]
+    {a : HahnSeries ℝ κ} (h1334 : RescaledRootDescent k κ)
+    (hK : IsKrasnerPair p l U a j) (hLM : HasLM l) {ψ : Polynomial l}
     (hC : ∀ A' : Subalgebra k (HahnSeries ℝ κ), IsAffineModelIn (adjoinOne l a) A' →
       ∀ Ψ' : Finset (HahnSeries ℝ κ), (∀ f ∈ Ψ', f ∈ adjoinOne l a ∧ f ≠ 0) →
         ∃ (C : Chart k κ) (β : HahnSeries ℝ κ), IsResolvingChart (adjoinOne l a) U
@@ -83,16 +60,16 @@ theorem IsKrasnerPair.resolvingChartsExist {p j : ℕ} [ExpChar k p] {a : HahnSe
   have hsmall := fun h => resolvingChart_isSmallFor p hU1 _ hK.isMinimalPowerApproximation
     hs.distance_eq_one hC (h := h)
   -- Step 6: Lemma 15.5.2, at radius `δ^q`.
-  refine h152 l U hs hLM ψ hψ a hK.isSeparable hK.natDegree_minpoly_henselizationIn
-    (distance l U ^ p ^ j) j (pow_le_one₀ (by positivity) hδ1) hK.isIsolatedSimpleRoot
+  refine resolvingChartsExist_of_adjoin h1334 hs hLM hK.isSeparable
+    hK.natDegree_minpoly_henselizationIn (pow_le_one₀ (by positivity) hδ1) hK.isIsolatedSimpleRoot
     hK.isMinimalPowerApproximation.2.1.2 fun g hg A' hA' Ψ' hΨ' => ?_
   obtain ⟨C, β, hC', hCg, hβ⟩ := hsmall _ (hg.map_inclusion hle) A' hA' Ψ' hΨ'
   rw [aeval_map_inclusion] at hCg
   exact ⟨C, β, hC', hCg, hβ⟩
 
-/-- Theorem 15.5.3, the tame step, for `κ` algebraically closed, with Lemma 15.5.2: let `(l, U)` be a state with `trdeg_k l = d`, let `ψ ∈ l[Y]` be non-zero with positive first measure entry, and let `(a, 0)` be a Krasner pair for `(l, U)`. Assume `LM_d(Ω)`, and `RC(l', U', ψ')` for every state `(l', U')` with `trdeg_k l' = d` and every non-zero `ψ' ∈ l'[Y]` with `μ(l', U', ψ') < μ(l, U, ψ)`. Then `RC(l, U, ψ)` holds. -/
+/-- Theorem 15.5.3, the tame step, for `κ` algebraically closed, with Proposition 13.3.4(c): let `(l, U)` be a state with `trdeg_k l = d`, let `ψ ∈ l[Y]` be non-zero with positive first measure entry, and let `(a, 0)` be a Krasner pair for `(l, U)`. Assume `LM_d(Ω)`, and `RC(l', U', ψ')` for every state `(l', U')` with `trdeg_k l' = d` and every non-zero `ψ' ∈ l'[Y]` with `μ(l', U', ψ') < μ(l, U, ψ)`. Then `RC(l, U, ψ)` holds. -/
 theorem IsKrasnerPair.resolvingChartsExist_of_tame [IsAlgClosed κ]
-    {p d : ℕ} [ExpChar k p] (h152 : DescentFromAdjoin k κ p) (hLM : LMInDim k κ d)
+    {p d : ℕ} [ExpChar k p] (h1334 : RescaledRootDescent k κ) (hLM : LMInDim k κ d)
     {a : HahnSeries ℝ κ}
     (hK : IsKrasnerPair p l U a 0) (hd : Algebra.trdeg k l = d) {ψ : Polynomial l}
     (hψ : ψ ≠ 0) (hn : 0 < (ofLex (measure l U ψ)).1)
@@ -113,8 +90,7 @@ theorem IsKrasnerPair.resolvingChartsExist_of_tame [IsAlgClosed κ]
     (comp_X_add_C_ne_zero_iff.2 ((Polynomial.map_ne_zero_iff (RingHom.injective _)).2 hψ))
     (hK.measure_comp_X_add_C_lt hn)
   -- Step 4: recentring at radius `δ`.
-  refine hK.resolvingChartsExist h152 (hLM l hs.isFunctionFieldIn hd) hψ
-    fun A' hA' Ψ' hΨ' => ?_
+  refine hK.resolvingChartsExist h1334 (hLM l hs.isFunctionFieldIn hd) fun A' hA' Ψ' hΨ' => ?_
   obtain ⟨C, hC, β, hβ, hβδ, hUβ⟩ := resolvingChart_recentre
     (transcendental_adjoinOne hs.transcendental ha) _ ⟨a, mem_adjoinOne_self⟩ hUa
     distance_le_absVal hU1
