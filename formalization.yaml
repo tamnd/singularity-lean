@@ -61460,7 +61460,7 @@ status:
     - name: Singularity.Monomialization.exists_coeff_bound
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.1.5 of the handbook, the coefficient bound: for g separable over F of degree d, with conjugates over F of equal absolute value (H3 for F henselian), there is K >= 1 with |P_j| <= K |P(g)| for every P in F[X] of degree less than d. Proved by Lagrange interpolation at the conjugates.'
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.1.5 of the handbook, the coefficient bound: for g separable over F of degree d, with conjugates over F of equal absolute value (H3 for F henselian), there is K >= 1 with |P_j| <= K |P(g)| for every P in F[X] of degree less than d, with the book''s K = max(1, max |e_ij|). Proved by Lagrange interpolation at the conjugates.'
     - name: Singularity.Monomialization.absVal_nsmul_le
       kind: theorem
       status: proved
@@ -61468,7 +61468,7 @@ status:
     - name: Singularity.Monomialization.absVal_derivation_le_of_coeff_bound
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.1.5 of the handbook, the bound on the derivation: a derivation D of F(g) into Omega with |D c| <= B |c| on F satisfies |D z| <= K sum_{j<d} (B |g|^j + |g|^(j-1) |D g|) |z|. The book has maxima in place of the sums.'
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.1.5 of the handbook, the bound on the derivation: a derivation D of F(g) into Omega with |D c| <= B |c| on F satisfies |D z| <= K max(B max_{j<d} |g|^j, max_{1<=j<d} |g|^(j-1) |D g|) |z|, the book''s constant.'
     - name: Singularity.Monomialization.transcendental_of_distance_pos
       kind: lemma
       status: proved
@@ -61525,10 +61525,10 @@ status:
       kind: theorem
       status: proved
       note: 'Step 4 of Theorem 17.1.6: two derivations of a field L in Omega that agree on a subfield F, over which L is separable, are equal.'
-    - name: Singularity.Monomialization.exists_isSeparable_le_adjoin
+    - name: Singularity.Monomialization.exists_le_adjoin_simple
       kind: theorem
       status: proved
-      note: 'The primitive element in Step 3 of Theorem 17.1.6: a finitely generated field L in Omega, separable over a subfield F, lies in F(g) for some g separable over F.'
+      note: 'The primitive element of Theorem 17.1.6: a finitely generated field L in Omega containing a subfield F, with L separable over F, is F(g) for some g in L.'
     - name: Singularity.Monomialization.exists_aeval_eq_of_mem_adjoin_simple
       kind: theorem
       status: proved
@@ -61537,14 +61537,6 @@ status:
       kind: theorem
       status: proved
       note: 'The extension in Step 3 of Theorem 17.1.6, by (D1): a derivation of a field E in Omega extends to E(g) for g separable over E.'
-    - name: Singularity.Monomialization.exists_bounded_derivation_adjoin_simple
-      kind: theorem
-      status: proved
-      note: 'Step 3 of Theorem 17.1.6 with Lemma 17.1.5: a bounded derivation of E extends to a bounded derivation of E(g) when the conjugates of g over E do not change absolute values.'
-    - name: Singularity.Monomialization.exists_bound_of_bound_on_subfield
-      kind: theorem
-      status: proved
-      note: 'Steps 2 to 4 of Theorem 17.1.6: a derivation of a finitely generated field L in Omega is bounded once it is bounded on a subfield F over which L is separable. Uses Step 2, (H1), (D1), Lemma 17.1.5 and (H3).'
     - name: Singularity.Monomialization.isAlgClosed_algebraicClosure
       kind: theorem
       status: proved
@@ -61557,10 +61549,14 @@ status:
       kind: theorem
       status: proved
       note: 'A field L in Omega separable over k(s) for a set s in L is separable over every field containing s. Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.absVal_partialDerivative_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.1.6 of the handbook for one coordinate with the book''s constant: for L = k(s)(g) with g in L, d the degree of g over k(s)^h and K the constant of Lemma 17.1.5 over k(s)^h, |d/dx z| <= B |z| with B = K max(rho^-1 max_{j<d} |g|^j, max_{1<=j<d} |g|^(j-1) |d/dx g|), where rho > 0 is the coordinate distance of x. Proved by Steps 1 to 4: Lemma 17.1.4, Step 2 with (H1), (D1) with Lemma 17.1.5, and (D1) again.'
     - name: Singularity.Monomialization.exists_bound_partialDerivative
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.1.6 of the handbook for one coordinate: if the coordinate distance of x in a separating transcendence basis of a function field L is positive, the derivation d/dx of L is bounded. From Step 1 and Steps 2 to 4.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.1.6 of the handbook for one coordinate: if the coordinate distance of x in a separating transcendence basis of a function field L is positive, the derivation d/dx of L is bounded, from absVal_partialDerivative_le with a primitive element g and the constant K of Lemma 17.1.5.'
     - name: Singularity.Monomialization.hasBoundedDerivations_of_coordinateDistance_pos
       kind: theorem
       status: proved
