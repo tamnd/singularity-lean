@@ -1683,6 +1683,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: condition (C1) for the translation τ_v of the cube frame, with character (0, -e_v).'
+    - name: Singularity.BethPoint.IsBoundedSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: a power series is bounded by c at a point w for the radius Λ if its coefficient of ε^m has norm at most c Λ^(-m).'
+    - name: Singularity.BethPoint.isBoundedSeries_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: a constant of norm at most c is a series bounded by c.'
+    - name: Singularity.BethPoint.normLE_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: 1 has norm at most 1.'
+    - name: Singularity.BethPoint.isBoundedSeries_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: ε is a series bounded by 1 for a radius 0 < Λ ≤ 1.'
+    - name: Singularity.BethPoint.IsBoundedSeries.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: a sum of series bounded by c is bounded by c.'
+    - name: Singularity.BethPoint.IsBoundedSeries.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the Leibniz formula: a product of series bounded by c and c'' is bounded by c c''.'
+    - name: Singularity.BethPoint.IsBoundedSeries.of_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: if P Q = 1, P is bounded by 1 and the inverse of its constant term has norm at most 1, then Q is bounded by 1.'
+    - name: Singularity.BethPoint.normLE_inv_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the inverse of a unit of the local ring at the centre has norm at most 1.'
+    - name: Singularity.affineSpaceFieldMap_algebraMap_stalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: ι maps the image of a germ of X to the image of its pullback to X × 𝔸^n.'
+    - name: Singularity.normLE_affineSpaceVar
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: the coordinates t_u have norm at most 1 at every point of (X × 𝔸^n)^beth.'
+    - name: Singularity.isBoundedSeries_algebraMap_stalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: (11.1.1): a ring map K(t) → K(t)⟦ε⟧ with constant term the identity maps the local ring of X × 𝔸^n at the centre of w to series bounded by 1, if it does so on the germs of X and on the t_v.'
+    - name: Singularity.isBoundedSeries_algebraMap_stalkIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: such a ring map maps the germs of J 𝒪 to series bounded by c, if it does so on the germs of J.'
+    - name: Singularity.LinkFrame.cubeFlow_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: condition (C3) for the flow θ_i^S of the cube frame.'
+    - name: Singularity.LinkFrame.cubeTranslation_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.7: condition (C3) for the translation τ_v of the cube frame, for any radius 0 < Λ ≤ 1.'
     - name: Singularity.BethPoint.NormLE.comap
       kind: theorem
       status: proved
