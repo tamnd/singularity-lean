@@ -15,6 +15,8 @@ The first step of the proof of Proposition 20.2.4(c) in Volume 10 of the handboo
 
 * `Charts.gaussNorm_eq_zero_iff`: the Gauss norm of radii `c > 0` vanishes only at `0`.
 * `Charts.IsGaussTuple.algebraicIndependent`: a Gauss tuple of positive radii is algebraically independent.
+* `Charts.exists_isIsometricEmbedding_adjoinTuple_of_algebraicIndependent`: the same for any
+  algebraically independent tuple `a` with `|P^σ(a')| = |P(a)|` for every polynomial `P`.
 * `Charts.exists_isIsometricEmbedding_adjoinTuple`: the isometric embedding of `F(a)` with `F ↦ σ(F)` and `a ↦ a'`.
 
 ## The choices
@@ -56,21 +58,21 @@ theorem IsGaussTuple.algebraicIndependent {a : ι → HahnSeries ℝ κ} {c : ι
     rw [hP, map_zero] at this
     exact this.symm
 
-/-- **Isometric embeddings along Gauss tuples** (Volume 10, the proof of Proposition 20.2.4(c), and Steps 2 and 3 of the proof of Theorem 5.2.5(b)). Let `σ : F → Ω` be an embedding, which need not fix `k`, `a` a Gauss tuple of radii `c > 0` over `F`, and `a'` a tuple with `|P^σ(a')| = ‖P‖_c` for every polynomial `P` over `F`. Taking `P` constant shows that `σ` is isometric, so this is not a separate hypothesis. Then there is an isometric embedding `τ` of `F(a)` that extends `σ` and sends `a` to `a'`. -/
-theorem exists_isIsometricEmbedding_adjoinTuple {σ : F →+* HahnSeries ℝ κ}
-    {a a' : ι → HahnSeries ℝ κ} {c : ι → ℝ≥0}
-    (ha : IsGaussTuple F a c) (hc : ∀ i, 0 < c i)
-    (ha' : ∀ P : MvPolynomial ι F, absVal (MvPolynomial.eval₂ σ a' P) = gaussNorm P c) :
+/-- **Isometric embeddings along algebraically independent tuples.** Let `σ : F → Ω` be an
+embedding, which need not fix `k`, `a` a tuple algebraically independent over `F`, and `a'` a tuple
+with `|P^σ(a')| = |P(a)|` for every polynomial `P` over `F`. Then there is an isometric embedding
+`τ` of `F(a)` that extends `σ` and sends `a` to `a'`. -/
+theorem exists_isIsometricEmbedding_adjoinTuple_of_algebraicIndependent
+    {σ : F →+* HahnSeries ℝ κ} {a a' : ι → HahnSeries ℝ κ} (hind : AlgebraicIndependent F a)
+    (ha' : ∀ P : MvPolynomial ι F,
+      absVal (MvPolynomial.eval₂ σ a' P) = absVal (MvPolynomial.aeval a P)) :
     ∃ τ : adjoinTuple F a →+* HahnSeries ℝ κ, IsIsometricEmbedding τ ∧
       (∀ f : F, τ ⟨f, IntermediateField.subset_adjoin k _ (Or.inl f.2)⟩ = σ f) ∧
       ∀ i, τ ⟨a i, IntermediateField.subset_adjoin k _ (Or.inr ⟨i, rfl⟩)⟩ = a' i := by
-  have hind := ha.algebraicIndependent hc
   set ψ : MvPolynomial ι F →+* HahnSeries ℝ κ := MvPolynomial.eval₂Hom σ a'
   have hψ : Function.Injective ψ := (injective_iff_map_eq_zero ψ).2 fun P hP =>
-    (gaussNorm_eq_zero_iff hc).1 <| by
-      have := ha' P
-      rw [show MvPolynomial.eval₂ σ a' P = ψ P from rfl, hP, map_zero] at this
-      exact this.symm
+    algebraicIndependent_iff.1 hind P <| (Valuation.zero_iff _).1 <| by
+      rw [← ha' P, show MvPolynomial.eval₂ σ a' P = ψ P from rfl, hP, map_zero]
   set Fa := IntermediateField.adjoin F (Set.range a)
   have hle : adjoinTuple F a ≤ Fa.restrictScalars k := by
     rw [adjoinTuple, ← IntermediateField.restrictScalars_adjoin]
@@ -88,7 +90,7 @@ theorem exists_isIsometricEmbedding_adjoinTuple {σ : F →+* HahnSeries ℝ κ}
     rw [← hPQ, IsFractionRing.lift_mk',
       IsFractionRing.lift_mk' (algebraicIndependent_iff_injective_aeval.2 hind), map_div₀,
       map_div₀]
-    exact congrArg₂ (· / ·) ((ha' P).trans (ha P).symm) ((ha' Q).trans (ha Q).symm)
+    exact congrArg₂ (· / ·) (ha' P) (ha' Q)
   let e : adjoinTuple F a →+* Fa :=
     { toFun := fun x => ⟨x.1, hle x.2⟩
       map_one' := rfl
@@ -113,5 +115,16 @@ theorem exists_isIsometricEmbedding_adjoinTuple {σ : F →+* HahnSeries ℝ κ}
     rw [RingHom.comp_apply, RingHom.comp_apply, h1, RingHom.coe_coe, h2,
       IsFractionRing.lift_algebraMap]
     simp [ψ]
+
+/-- **Isometric embeddings along Gauss tuples** (Volume 10, the proof of Proposition 20.2.4(c), and Steps 2 and 3 of the proof of Theorem 5.2.5(b)). Let `σ : F → Ω` be an embedding, which need not fix `k`, `a` a Gauss tuple of radii `c > 0` over `F`, and `a'` a tuple with `|P^σ(a')| = ‖P‖_c` for every polynomial `P` over `F`. Taking `P` constant shows that `σ` is isometric, so this is not a separate hypothesis. Then there is an isometric embedding `τ` of `F(a)` that extends `σ` and sends `a` to `a'`. -/
+theorem exists_isIsometricEmbedding_adjoinTuple {σ : F →+* HahnSeries ℝ κ}
+    {a a' : ι → HahnSeries ℝ κ} {c : ι → ℝ≥0}
+    (ha : IsGaussTuple F a c) (hc : ∀ i, 0 < c i)
+    (ha' : ∀ P : MvPolynomial ι F, absVal (MvPolynomial.eval₂ σ a' P) = gaussNorm P c) :
+    ∃ τ : adjoinTuple F a →+* HahnSeries ℝ κ, IsIsometricEmbedding τ ∧
+      (∀ f : F, τ ⟨f, IntermediateField.subset_adjoin k _ (Or.inl f.2)⟩ = σ f) ∧
+      ∀ i, τ ⟨a i, IntermediateField.subset_adjoin k _ (Or.inr ⟨i, rfl⟩)⟩ = a' i :=
+  exists_isIsometricEmbedding_adjoinTuple_of_algebraicIndependent (ha.algebraicIndependent hc)
+    fun P => (ha' P).trans (ha P).symm
 
 end Singularity.Charts
