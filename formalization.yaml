@@ -3162,6 +3162,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The normalization of a possibly reducible variety X, the map nu of Theorem 12.3.1: the disjoint union of normalizations of the irreducible components of X, each by the theorem of E. Noether, is a normalization of X.'
+    - name: Singularity.IsNormalizedBlowup.exists_comp_of_support_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Step 2 of Proposition 12.1.4, one application of Proposition 6.2.10: on an integral normal Noetherian scheme locally of finite type over a field, a normalized blowup along an ideal supported in a closed nowhere dense F followed by one along an ideal supported in the preimage of F is one normalized blowup along an ideal supported in F, from 6.2.10(1) (normalizedBlowupComposition) and 6.2.10(3) (comp_of_comap_eq).'
+    - name: Singularity.GlobalRTrivialInDim.exists_oneNormalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Steps 4 and 5 of Theorem 12.3.1 on one component: for the normalized blowup X1 of the normalization along pi and I1 from Step 3, one normalized blowup W of the normalization along an ideal supported in the support of pi, factoring through X1, with W regular, the preimage of pi an snc divisor, and pi and J invertible on W. Three applications of exists_comp_of_support_subset to the chain of Step 4; no named input for Proposition 6.2.10.'
     - name: Singularity.Toric.cone
       kind: definition
       status: proved
