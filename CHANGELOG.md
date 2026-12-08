@@ -4,6 +4,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.34 - 2026-12-08
+
+Lemma 13.3.5 and Proposition 13.3.4 are complete. The named input KaplanskyUniqueness is now only the uniqueness half of Theorem 5.2.4, and the embedding half is proved from it. Theorem 5.2.5(c), Lemma 5.2.6 for every radius and Proposition 7.1.5(5) are proved.
+
+### Added
+
+- Chapter 5: Theorem 5.2.5(c), t^(-log c) has absolute value c (#2052); Lemma 5.2.6, Gauss tuples of every radius (#2053); the passage from Steps 1 to 3 to Step 4 of Theorem 5.2.5(b), value group and residue field of algebraically closed subfields of the model (#2055).
+- Chapter 7: Proposition 7.1.5(5) for points of U^an (#2056); Proposition 7.2.5, maximality of monomial points, for positive weights (#2057).
+- Chapter 9: Proposition 9.4.2(b), the valid locus of three lines is not open (#2050).
+- Chapter 13: Proposition 13.3.4(a), ascent along the root of a unit Hensel datum (#2049); Lemma 13.3.5(a), Hensel up (#2051).
+
+### Changed
+
+- `KaplanskyUniqueness` is the cited uniqueness half of Theorem 5.2.4 only, and the embedding half is the theorem `KaplanskyUniqueness.exists_algHom`, from Corollary 4.6.5(c) (#2054).
+
 ## 0.11.33 - 2026-12-08
 
 Theorem 22.1.1 in dimension two and Theorem 22.1.3 in dimensions two and three are stated in Lean, each with exactly the statements still open in its dimension as hypotheses. Theorem 16.3.2 and Corollary 16.3.3 are proved, so Proposition 16.6.3 no longer needs the count as a hypothesis, and Definitions 16.5.3(d) and 16.6.2(b) to (d) are in Lean. Forty-four unused declarations are removed.
