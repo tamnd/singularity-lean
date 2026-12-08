@@ -875,6 +875,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.4 of the handbook: for such a field and a p-basis containing x and y over a perfect field, the dual derivations are not bounded.'
+    - name: Singularity.Monomialization.derivation_sub_sum_pow_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.4 of the handbook: a derivation D with D x = 0 and D y = 1 has D(y - sum_j g_j^p x^j) = 1.'
+    - name: Singularity.Monomialization.not_bounded_derivation_of_map_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.4 of the handbook: the derivation d/dy, or any derivation D with D x = 0 and D y = 1, is unbounded on L.'
+    - name: Singularity.Monomialization.absVal_single_one_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.4 of the handbook, a step: the values |t^a| = e^(-a) determine a.'
+    - name: Singularity.Monomialization.single_one_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.4 of the handbook, a step: (t^1)^n = t^n in the Hahn field for every integer n.'
+    - name: Singularity.Monomialization.forall_exists_absVal_sub_lt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.4 of the handbook: if the elements of L lie in k((x)), a series is a limit of elements of L exactly when it lies in k((x)), so the completion of L is k((x)).'
+    - name: Singularity.Monomialization.finrank_completion_eq_of_coeff_natCast
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.4 of the handbook: for a p-basis of L made of x and y, with L in the integer supported series, the completion has [L-hat : L-hat^p] = p.'
     - name: Singularity.Monomialization.not_forall_le_pPowerDistance_of_coeff_natCast
       kind: theorem
       status: proved
