@@ -754,11 +754,31 @@ status:
     - name: Singularity.Monomialization.pSubring_eq_pthPowers
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook: over a perfect field k of characteristic p, the ring k K^p is the field K^p.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 and Proposition 17.6.2 of the handbook: for a field K of characteristic p over a perfect field k, the ring k K^p is the field K^p.'
     - name: Singularity.Monomialization.finrank_pthPowers_eq
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook: for a finite p-basis B of L over a perfect field, [L : L^p] = p^|B|.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 and Proposition 17.6.2 of the handbook: for a field K of characteristic p with a finite p-basis B over a perfect field, [K : K^p] = p^|B|.'
+    - name: Singularity.Monomialization.ValuedCompletion.linearIndependent_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 and Proposition 17.6.2(a) of the handbook, the proof that (i) implies (iii), for a field K of characteristic p with a nontrivial valuation of rank one: nonzero x_i in K with C max |c_i^p x_i| ≤ |∑ c_i^p x_i| for all c_i in K, C > 0, are linearly independent over the p-th powers of the completion.'
+    - name: Singularity.Monomialization.ValuedCompletion.exists_le_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 and Proposition 17.6.2(a) of the handbook, (iii) implies (i), for a field K of characteristic p with a nontrivial valuation of rank one: if finitely many x_i in K are linearly independent over the p-th powers of the completion, there is C > 0 with C max |c_i^p x_i| ≤ |∑ c_i^p x_i| for all c_i in K.'
+    - name: Singularity.Monomialization.ValuedCompletion.span_pMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 and Proposition 17.6.2(a) of the handbook, a step of the proof: for a field K of characteristic p with a nontrivial valuation of rank one and a finite p-basis over a perfect field, the p-monomials span the completion over its p-th powers.'
+    - name: Singularity.Monomialization.ValuedCompletion.finrank_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 and Proposition 17.6.2(a) of the handbook, (ii) is equivalent to (iii), for a field K of characteristic p with a nontrivial valuation of rank one and a finite p-basis B over a perfect field: [K̂ : K̂^p] = [K : K^p] exactly when the p-monomials of B are linearly independent over K̂^p.'
+    - name: Singularity.Monomialization.ValuedCompletion.linearIndependent_iff_preservesPIndep
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 and Proposition 17.6.2(a) of the handbook, (iii) is equivalent to (iv), for a field K of characteristic p with a valuation of rank one and a finite p-basis B over a perfect field: the p-monomials of B are linearly independent over K̂^p exactly when K̂/K is separable in the sense of Definition 3.2.2.'
     - name: Singularity.Monomialization.span_pMonomial_completion
       kind: theorem
       status: proved
@@ -65103,7 +65123,15 @@ status:
     - name: Singularity.Monomialization.isAbsolutelyThick_tfae
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(a) of the handbook, forms (i), (v) and (vi): for a finite p-basis B of K over a perfect subfield k, absolute thickness, bounded partial derivatives and the coefficient bound are equivalent, from Singularity.isThick_tfae and isThick_iff_isAbsolutelyThick. Forms (ii) to (iv), about the completion, and part (b) are not formalized.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(a) of the handbook, forms (i), (v) and (vi): for a finite p-basis B of K over a perfect subfield k, absolute thickness, bounded partial derivatives and the coefficient bound are equivalent, from Singularity.isThick_tfae and isThick_iff_isAbsolutelyThick. Forms (ii) to (iv), about the completion, are in isAbsolutelyThick_tfae_completion.'
+    - name: Singularity.Monomialization.exists_repr_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(a) of the handbook, the two shapes of form (i): for a finite p-basis B of K over a perfect subfield, a bound |c_α B^α| ≤ C |g| on the coordinates of every g is equivalent to C max |c_α^p B^α| ≤ |∑ c_α^p B^α| for all families c_α in K, with C > 0.'
+    - name: Singularity.Monomialization.isAbsolutelyThick_tfae_completion
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(a) of the handbook, all six forms: for a field K of characteristic p with a nontrivial valuation of rank one and a finite p-basis B over a perfect subfield, (i) the bound C max |c_α^p B^α| ≤ |∑ c_α^p B^α|, (ii) [K̂ : K̂^p] = [K : K^p], (iii) linear independence of the p-monomials over K̂^p, (iv) K̂/K separable, (v) bounded partial derivatives and (vi) absolute thickness are equivalent. Part (b) is not formalized.'
     - name: Singularity.Monomialization.monomialization_shift
       kind: theorem
       status: proved
