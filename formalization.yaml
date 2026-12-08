@@ -56534,6 +56534,26 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 13.3.1(b) of the handbook: Z is the root of the unit Hensel datum H: the root of H in the open unit disc.'
+    - name: Singularity.Monomialization.coeff_prod_X_sub_C_mem_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 of the handbook, Step 4 of the proof: a product of linear factors X - f(a) with |f(a)| <= 1 has coefficients of absolute value at most 1.'
+    - name: Singularity.Monomialization.absVal_eval_sub_eval_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 of the handbook, Step 4 of the proof: a polynomial with coefficients of absolute value at most 1 is 1-Lipschitz on the closed unit disc of Omega.'
+    - name: Singularity.Monomialization.coeff_derivative_mem_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 of the handbook, Step 4 of the proof: the derivative of a polynomial with coefficients of absolute value at most 1 has coefficients of absolute value at most 1.'
+    - name: Singularity.Monomialization.exists_primitive_element_of_subset_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 of the handbook, Step 4 of the proof: for Omega algebraically closed and a finite subset S of F^h, F(S) = F(theta1) for some theta1 in F^h.'
+    - name: Singularity.Monomialization.exists_isHenselRootNear_of_subset_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H8) of the handbook, for Omega algebraically closed: every finite subset S of F^h lies in F(theta) for a Hensel root theta near 0 over a finitely generated k-subalgebra A of F with |A| <= 1, of a monic G in A[X] with deg G = [F(theta) : F]. The book assumes F finitely generated over k; the proof does not use it.'
     - name: Singularity.Monomialization.le_henselizationIn
       kind: theorem
       status: proved
