@@ -56510,6 +56510,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.3.3(c) of the handbook (map node SG0V10230G): the field K = F_p(t_1, t_2, ...)((s)) is not in class (FU). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassJ
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, the curve W(j) of Proposition 23.3.5 (map node SG0V10230H): the Weierstrass equation y^2 + xy = x^3 - 36/(j - 1728) x - 1/(j - 1728).'
+    - name: Singularity.weierstrassJ_Δ
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.9(a) as used in Proposition 23.3.5 of the handbook (map node SG0V10230H): for j != 1728 the discriminant of W(j) is j^2/(j - 1728)^3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isElliptic_weierstrassJ
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.9(a) as used in Proposition 23.3.5 of the handbook (map node SG0V10230H): for j != 0, 1728 the equation of W(j) defines an elliptic curve. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassJ_j
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.9(a) as used in Proposition 23.3.5 of the handbook (map node SG0V10230H): for j != 0, 1728 the j-invariant of W(j) is j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsSeparablyPlaced.of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook, Step 5 of the proof (map node SG0V10230H): a finite extension k_1 inside K of an F-finite subfield k_0 with K/k_0 separable is F-finite with K/k_1 separable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsSeparablyPlaced.exists_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook, Step 5 of the proof (map node SG0V10230H): a finite set S algebraic over an F-finite subfield k_0 with K/k_0 separable lies in an F-finite subfield k_1 = k_0(S) with K/k_1 separable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfLaurent.s_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook (map node SG0V10230H): s != 0, so W(s) is defined. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfLaurent.s_ne_1728
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook (map node SG0V10230H): s != 1728, so W(s) is defined. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfLaurent.a_zero_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook (map node SG0V10230H): a_0 != 0, so W(a_0) is defined. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfLaurent.a_zero_ne_1728
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook (map node SG0V10230H): a_0 != 1728, so W(a_0) is defined. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfLaurent.not_isAlgebraic_s_a
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook, the end of the proof (map node SG0V10230H): no F-finite subfield k_0 of K = F_p(t_1, t_2, ...)((s)) with K/k_0 separable has s and a_0 both algebraic over it. Proposition 23.3.5 itself is open: Steps 1 to 4 need projective Weierstrass schemes, the genus as dim H^1 and fpqc descent of smooth and proper, none of which Mathlib has. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_isOwnHull_not_isFFiniteField
       kind: theorem
       status: proved

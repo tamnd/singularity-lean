@@ -156,6 +156,7 @@ import Singularity.AllFields.FU
 import Singularity.AllFields.FUExamples
 import Singularity.AllFields.FieldOfDefinition
 import Singularity.AllFields.FiniteType
+import Singularity.AllFields.NoDescent
 import Singularity.AllFields.OutsideFU
 import Singularity.AllFields.PClosure
 import Singularity.AllFields.Questions
