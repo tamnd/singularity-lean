@@ -4,6 +4,26 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.38 - 2026-12-09
+
+Theorem 7.6.3 is proved in full: blowups and normalized blowups are models, with the homeomorphism of links. Proposition 17.6.2 is complete. Theorem 7.2.3(1) and (2), Proposition 8.2.2(3) with its isomorphism claims, Corollary 4.5.4 and Proposition 4.6.7 are proved.
+
+### Added
+
+- Chapter 4: Corollary 4.5.4, tame extensions, and Proposition 4.6.7, algebraically maximal and defectless fields, with the named input HenselizationProperties for 4.6.7(a) (#2089).
+- Chapter 7: Theorem 7.2.3(1) and (2), monomial seminorms on a regular local ring are valuations, with the Cohen expansion proved (#2085); Theorem 7.6.3, blowups and normalized blowups are models (#2086).
+- Chapter 8: Proposition 8.2.2(3) and the isomorphism claims, for any pair (#2076).
+- Chapter 11: the cube frame of a link frame for no variables (#2090).
+- Chapter 17: Proposition 17.6.2(b), absolute thickness in transcendence degree one (#2077).
+
+### Changed
+
+- The named input `RamificationTheory` also states parts (c) and (d) of Theorem 4.5.3 (#2089).
+
+### Fixed
+
+- The statement hashes of `Statements/Codim.lean` and `Statements/PropertyR.lean` (#2088).
+
 ## 0.11.37 - 2026-12-09
 
 Proposition 13.3.2 is proved in full, including the converse of (H3), so all of Section 13.3 is in Lean. Proposition 14.3.5 no longer takes henselization invariance as an argument. Theorem 5.2.5(b) is assembled from its four steps, and Proposition 11.3.3 has the book's bound.
