@@ -2,7 +2,8 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Patching.Elementary
+import Singularity.Patching.Glue
+import Singularity.Patching.Slice
 
 /-!
 # The four statements of the proof
@@ -126,9 +127,9 @@ end PatchingSystem
 
 open PatchingSystem
 
-/-- The statement of Proposition 10.4.2 (spheres give joins): `Sph(i, k + 1)` implies `Hyp(i, k)`. The book proves it from P1 and P2 with Lemmas 10.3.1(c), 10.3.5(a) and 10.3.6. It is proved as `Patching.hypersurfaceJoinOfSphereFilling` in `Singularity.Patching.HypersurfaceJoin`. -/
+/-- The statement of Proposition 10.4.2 (spheres give joins): for a patching system that satisfies P1 and P2, `Sph(i, k + 1)` implies `Hyp(i, k)`. The book proves it with Lemmas 10.3.1(c), 10.3.5(a) and 10.3.6. It is proved as `Patching.hypersurfaceJoinOfSphereFilling` in `Singularity.Patching.HypersurfaceJoin`. -/
 def HypersurfaceJoinOfSphereFilling : Prop :=
-  ∀ (G : PatchingSystem.{u, v}) (D : ℕ), G.Hypotheses D → ∀ i k : ℕ,
+  ∀ G : PatchingSystem.{u, v}, G.GluingProperty → G.SliceGluingProperty → ∀ i k : ℕ,
     G.SphereFilling i (k + 1) → G.HypersurfaceJoin i k
 
 /-- The statement of Proposition 10.4.3 (point fillings and joins give spheres): `Pt(i, k)` and `Hyp(i + 1, k)` imply `Sph(i, k)`. The book proves it from P1 and P7 with Lemmas 10.3.1(e), 10.3.2, 10.3.4 and 10.3.5. It is proved as `Patching.sphereFillingOfPointFilling` in `Singularity.Patching.SphereFilling`. -/

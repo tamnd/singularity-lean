@@ -62077,18 +62077,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.6(a) of the handbook: the points whose slices lie in an open set form an open set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.SliceGluingProperty
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.6 of the handbook: the slice gluing hypothesis P2 of Definition 10.1.9 on its own.'
     - name: Singularity.Patching.PatchingSystem.slice_one
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.6 of the handbook for one variable, with two models, in the plain and the interior form. It is the slice gluing hypothesis P2 with the slicing function dominated by the log function. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.6 of the handbook for one variable, with two models, in the plain and the interior form, from P2 alone. It is the slice gluing hypothesis P2 with the slicing function dominated by the log function. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.slice
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.6 of the handbook, slicing along several variables one at a time, in the plain and the interior form. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.6 of the handbook, slicing along several variables one at a time, in the plain and the interior form, from P2 alone. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.slice_interior
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.6(b) of the handbook, the interior form of slicing over a set and a subset. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.6(b) of the handbook, the interior form of slicing over a set and a subset, from P2 alone. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.mem_boxSet_succ
       kind: theorem
       status: proved
@@ -62100,11 +62104,11 @@ status:
     - name: Singularity.Patching.PatchingSystem.hypersurfaceJoin_of_sphereFilling
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.2 of the handbook: under P1 and P2, Sph(i, k + 1) implies Hyp(i, k). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.2 of the handbook (map node SG0V10100K): for a patching system that satisfies P1 (GluingProperty) and P2 (SliceGluingProperty), with no other hypothesis, Sph(i, k + 1) implies Hyp(i, k). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.hypersurfaceJoinOfSphereFilling
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.2 of the handbook: the statement HypersurfaceJoinOfSphereFilling holds. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.2 of the handbook (map node SG0V10100K): the statement HypersurfaceJoinOfSphereFilling holds, from P1 and P2 alone. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.exists_collarFn
       kind: theorem
       status: proved
@@ -62180,7 +62184,7 @@ status:
     - name: Singularity.Patching.HypersurfaceJoinOfSphereFilling
       kind: statement
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.2 of the handbook: Sph(i, k + 1) implies Hyp(i, k). This is a definition of a proposition, not an axiom. It is proved as Singularity.Patching.hypersurfaceJoinOfSphereFilling.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.2 of the handbook (map node SG0V10100K): for a patching system that satisfies P1 and P2, Sph(i, k + 1) implies Hyp(i, k). This is a definition of a proposition, not an axiom. It is proved as Singularity.Patching.hypersurfaceJoinOfSphereFilling.'
     - name: Singularity.Patching.SphereFillingOfPointFilling
       kind: statement
       status: proved

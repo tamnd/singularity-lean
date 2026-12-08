@@ -314,7 +314,7 @@ theorem exists_fillInv_start (hG : G.Hypotheses D) {i : ℕ} {w : G.L ∅} (B : 
     exact max_eq_left ((min_le_right _ _).trans (by linarith))
   have hmb : ∀ z, -v.bound < m.eval z ∧ m.eval z < 0 := fun z =>
     ⟨by linarith [(hm1 z).1], by linarith [(hm1 z).2]⟩
-  obtain ⟨W₁, hW₁, -⟩ := slice_one hG hv (Finset.subset_insert v _) rfl (G.logFn_mem t) m
+  obtain ⟨W₁, hW₁, -⟩ := slice_one hG.sliceGluing hv (Finset.subset_insert v _) rfl (G.logFn_mem t) m
     (hmu.isDominated (G.logFn_mem t)) X t W
   have hsl : ∀ w' u, u ∈ G.sliceSet (Finset.subset_insert v _) {v} (fun _ => m.eval) w' →
       G.proj (Finset.subset_insert v _) u = w' ∧ G.coord _ v u = m.eval w' :=
@@ -407,7 +407,7 @@ theorem fillInv_erase (hG : G.Hypotheses D) {R : Finset Var} {A A' N : Set (G.L 
     (Finset.mem_union.1 h).elim huR (Finset.notMem_erase u V)
   have hFS : (fun z => F (G.base z)) ∈ G.Φ (R ∪ V.erase u) := comp_base_mem hF
   have hFT : (fun z => F (G.base z)) ∈ G.Φ (R ∪ V) := comp_base_mem hF
-  obtain ⟨W', hW', -⟩ := slice_one hG huS hST hT hFS m hm Z
+  obtain ⟨W', hW', -⟩ := slice_one hG.sliceGluing huS hST hT hFS m hm Z
     (G.res Finset.subset_union_left Ξ) (G.res Finset.subset_union_left Ξ)
   have hsl : ∀ w' z, z ∈ G.sliceSet hST {u} (fun _ => m.eval) w' →
       G.proj Finset.subset_union_left z = G.proj Finset.subset_union_left w' ∧
@@ -609,7 +609,7 @@ theorem exists_fill_of_fillInv (hG : G.Hypotheses D) {R : Finset Var} {A A' N : 
     ⟨hz.1, fun y hy => by
       rw [hz.2 y (Finset.mem_sdiff.2 ⟨Finset.mem_union_right _ hy, Finset.disjoint_right.1 hRV hy⟩)]
       simp only [eval_const]⟩
-  obtain ⟨Ξ', h1, h2⟩ := slice_interior hG hRV' (comp_base_mem hF) (fun y => const (q y))
+  obtain ⟨Ξ', h1, h2⟩ := slice_interior hG.sliceGluing hRV' (comp_base_mem hF) (fun y => const (q y))
     (fun y _ => (isUnivSeen_const _).isDominated (comp_base_mem hF)) Z₂ Ξ hA'A
     (fun w' _ y hy => by
       have hyV : y ∈ V := (Finset.mem_union.1 (Finset.mem_sdiff.1 hy).1).resolve_left
