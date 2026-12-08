@@ -53986,6 +53986,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook: a local ring of a normal scheme of finite type over an F-finite field, with a log chart and lifts of an absolute p-basis of the residue field, has exactly one log Taylor map, given LogPBasisAt. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_nat_mul_eq_intCast
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook, clearing denominators: for finitely many rationals c_i there is a positive integer D with every D c_i an integer. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_pos_dotProduct_of_fg
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: a finitely generated submonoid of Z^r whose only unit is 0 has an integral linear form that is positive on its nonzero elements, by the lemma of Farkas. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.eq_zero_of_neg_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.1 of the handbook: the monoid Q of a log chart has no units other than 0, since e^a would be a unit of R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.exists_pos_dotProduct
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the monoid Q of a log chart has an integral linear form l that is positive on Q minus 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_eq_prod_zpow
       kind: theorem
       status: proved
