@@ -1160,6 +1160,7 @@ import Singularity.Valuation.T8BlowupModelScale
 import Singularity.Valuation.T8LemmaSixModel
 import Singularity.Valuation.T8RegularLocalUFD
 import Singularity.Valuation.T8LemmaSevenModel
+import Singularity.Valuation.ZariskiReduction
 import Singularity.Valuation.T8ProjNormalChart
 import Singularity.Valuation.T8ProjGraded
 import Singularity.Valuation.T8ProjSchemeModel
