@@ -55198,6 +55198,114 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.5 of the handbook along a ring map g: if tau prime of g(f) is tau(f) with g applied to the coefficients, then Tc for tau prime of the extension of J is the extension of Tc_tau(J). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.pow_mul_eq_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: if c x = c y then c^n x = c^n y for every nonzero n. It depends on no axioms.'
+    - name: Singularity.Algebra.relativeFrobenius_one_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the relative Frobenius sends 1 tensor g to g^p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.relativeFrobenius_one_tmul_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the relative Frobenius sends (1 tensor c) y to c^p times the image of y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.tensorMap
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the map from F_*A tensor R to F_*A tensor R2 of an A-algebra map from R to R2.'
+    - name: Singularity.Algebra.tensorMap_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the map of tensor products sends a tensor g to a tensor the image of g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.relativeFrobenius_tensorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the relative Frobenius commutes with base change along a ring map from R to R2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isLocalization_tensorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: F_*A tensor a localization of R is the localization of F_*A tensor R at the elements 1 tensor s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.surjective_relativeFrobenius_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: if for every r some s in S has s^p r in the image of the relative Frobenius of R, then the relative Frobenius is surjective on the localization of R at S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.injective_relativeFrobenius_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: if every element of the kernel of the relative Frobenius of R is killed by some 1 tensor s with s in S, then the relative Frobenius is injective on the localization of R at S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.bijective_relativeFrobenius_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: if the relative Frobenius is bijective on R, it is bijective on every localization of R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_pow_mul_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: if r is in the image of the relative Frobenius on the localization of R at S, then s^p r is in the image of the relative Frobenius of R for some s in S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: if the relative Frobenius is injective on the localization of R at S, every element of its kernel on R is killed by some 1 tensor s with s in S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_relativeFrobenius_spread
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: if F_*R is a finite R-module, the kernel of the relative Frobenius of R is finitely generated and the relative Frobenius is bijective on the localization of R at S, then it is bijective on R_f for one f in S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.CoordRing
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the ring F_p[Q][Y, B] of Taylor data.'
+    - name: Singularity.TaylorData.monoHom
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the monomials of Taylor data as a multiplicative map from the monoid Q.'
+    - name: Singularity.TaylorData.coordLift
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the ring map out of F_p[Q][Y, B] with given values on the monomials, the Y_l and the B_m, for a ring T with p = 0.'
+    - name: Singularity.TaylorData.coordLift_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the ring map out of F_p[Q][Y, B] sends e^a to its given value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.coordLift_param
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the ring map out of F_p[Q][Y, B] sends Y_l to its given value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.coordLift_pBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the ring map out of F_p[Q][Y, B] sends B_m to its given value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.ringHom_ext_coordRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: a ring map out of F_p[Q][Y, B] is determined by its values on the e^a, the Y_l and the B_m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.coordMap
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the ring map from F_p[Q][Y, B] to R of Taylor data on R.'
+    - name: Singularity.TaylorData.IsPBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: Taylor data form a p-basis of R when the relative Frobenius of the map from F_p[Q][Y, B] to R is bijective.'
+    - name: Singularity.TaylorData.coordMap_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the map from F_p[Q][Y, B] of the image of Taylor data under a ring map phi is phi after the map of the data. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.hasLifting_of_isPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: Theorem 9.1.4, Step 3, for Taylor data: a p-basis has the lifting property. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.isPBasis_toTaylorData_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the Taylor data of a log chart and lifts of a p-basis form a p-basis exactly when they form a log p-basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.isPBasis_map_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: a p-basis stays one in every localization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.exists_isPBasis_away
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: on a Noetherian ring with F_*R finite, Taylor data with finitely generated monoid that form a p-basis at a prime p0 form a p-basis on R_f for some f outside p0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.toTaylorData
       kind: definition
       status: proved
