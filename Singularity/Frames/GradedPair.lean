@@ -18,7 +18,7 @@ Let `t_i ∈ K_{ℓ_i}` be nonzero for linearly independent weights `ℓ_i`. A m
 
 If the `ℓ_i` span `M_X`, every nonzero `f ∈ K_ℓ` is `c t^a / t^b` for `c ∈ K^T` and exponents `a`, `b` with `ℓ = Σ (a_i - b_i) ℓ_i`. A section of the ring `B` of a torus stable affine open set is a sum of such elements, and `K` is the fraction field of `B`. So every element of `K` is a quotient of two elements of `K^T[t]`, and `K` is algebraic over `K^T[t]` (`LinkFrame.isTranscendenceBasis_of_mem_weight`). The tower law for transcendence degrees finishes the proof.
 
-With `trdeg_k K = n(X) + j(X)`, the bound `trdeg_k K` of `LinkFrame.FrameSystem.rationalRank` becomes the bound `D = max(1, n(A) + j(A))` of Proposition 11.3.3 (`LinkFrame.FrameSystem.rationalRank_le_max`).
+With `trdeg_k K = n(X) + j(X)`, the bound `trdeg_k K` of `LinkFrame.FrameSystem.rationalRank` becomes the bound `D = max(1, n(A) + j(A))` of Proposition 11.3.3 (`LinkFrame.FrameSystem.rationalRank_le_max`). It also gives the bound `m(A) ≤ n(A) + j(A)` of Definition 11.1.10 (`LinkFrame.m_le_n_add_j`).
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -240,6 +240,15 @@ theorem trdeg_eq :
     (Cardinal.cast_toNat_of_lt_aleph0 ((self_le_add_right _ _).trans_lt
       (h.symm ▸ A.trdeg_lt_aleph0))).symm
   rw [← h, hn, hj]
+
+/-- Definition 11.1.10: the codimension of a frame satisfies `m(A) ≤ n(A) + j(A)`, since `codim_A(z) ≤ trdeg_k K = n(A) + j(A)` at every point `z`. -/
+theorem m_le_n_add_j : A.m ≤ A.n + A.j := by
+  refine csSup_le' ?_
+  rintro _ ⟨z, -, rfl⟩
+  have h : A.codim z ≤
+      (letI := A.algebraFunctionField; (Algebra.trdeg k A.X.functionField).toNat) :=
+    Nat.sub_le _ _
+  rwa [A.trdeg_eq, ← Nat.cast_add, Cardinal.toNat_natCast] at h
 
 namespace FrameSystem
 
