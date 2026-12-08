@@ -17,7 +17,7 @@ Lemma 21.1.7(b): let `Ω` be large over `k`, `F` a subfield with `trdeg_k F ≤ 
 
 Lemma 21.1.7(c): torus flows `T_i ↦ T_i (1 + a_l)` over `K₀` for a Gauss tuple `T` over `K₀` (`Charts.exists_isTorusFlow_of_isGaussTuple`), extensions of generic flows that fix a Gauss tuple `u` (`Charts.IsGenericFlow.exists_extend_fixing`), and torus flows `u_b ↦ u_b (1 + a_l)` (`Charts.exists_isTorusFlow`).
 
-Lemma 21.1.7(d): let `C` be a chart whose ring `R` is the localization of a subring `D ⊆ R` at `D ∩ 𝔪_R`, and let `g` be an isometric automorphism of `Ω` that fixes every `a_i`, with `g(D) ⊆ H(C, a)` and `g⁻¹(D) ⊆ H(C, a)`. Then `g(H(C, a)) = H(C, a)` (`Charts.image_chartHensel_eq_of_le_localRing`).
+Lemma 21.1.7(d): let `C` be a chart whose ring `R` is the localization of a subring `D ⊆ R` at `D ∩ 𝔪_R`, and let `g` be an isometric automorphism of `Ω` that fixes every `a_i`, with `g(D) ⊆ H(C, a)` and `g⁻¹(D) ⊆ H(C, a)`. Then `g(H(C, a)) = H(C, a)` (`Charts.image_chartHensel_eq_of_le_localRing`). For a chart with affine model `k[S]`, it is enough that `g` multiplies each `s ∈ S` by an element of `H(C, a)` of absolute value `1` that it fixes, and then `g` is stable at `C` when also `g(z_j) / z_j ∈ H(C, a)` (`Charts.isStableAt_of_model_eq_adjoin`).
 
 ## The proofs
 
@@ -70,6 +70,45 @@ theorem image_chartHensel_eq_of_le_localRing (hD : C.ring ≤ localRing D) (hg :
   refine subset_antisymm (image_chartHensel_subset_of_le_localRing hD hg ha hgD) fun x hx => ?_
   refine ⟨g.symm x, image_chartHensel_subset_of_le_localRing hD hg.symm
     (fun i => (RingEquiv.symm_apply_eq g).2 (ha i).symm) hgD' ⟨x, hx, rfl⟩, g.apply_symm_apply x⟩
+
+/-- Lemma 21.1.7(d) for a chart whose affine model is `k[S]`, with `D = k[S]`. Let `g` be an isometric automorphism of `Ω` that fixes `k` and every `a_i`, and let each `s ∈ S` have `g(s) = s ε` for some `ε ∈ H(C, a)` with `|ε| = 1` and `g(ε) = ε`. If also `g(z_j) / z_j ∈ H(C, a)` for every monomial coordinate, then `g` is stable at `C`: `g⁻¹(s) = s ε⁻¹` with `ε⁻¹ ∈ H(C, a)`, so `g` and `g⁻¹` map `k[S]` into `H(C, a)`. -/
+theorem isStableAt_of_model_eq_adjoin {S : Set (HahnSeries ℝ κ)}
+    (hC : C.model = Algebra.adjoin k S) (hg : IsIsometric g) (hk : FixesGround k g)
+    (ha : ∀ i, g (a i) = a i)
+    (hS : ∀ s ∈ S, ∃ ε ∈ chartHensel C a, absVal ε = 1 ∧ g ε = ε ∧ g s = s * ε)
+    (hz : ∀ j, g (C.z j) / C.z j ∈ chartHensel C a) : IsStableAt C a g := by
+  set H := hensClosure (Subring.closure ((C.ring : Set (HahnSeries ℝ κ)) ∪ Set.range a))
+  have hHc : IsHenselClosed H := isHenselClosed_hensClosure _
+  have hH : ∀ f ∈ C.ring, f ∈ H := fun f hf =>
+    le_hensClosure _ (Subring.subset_closure (Or.inl hf))
+  have hmap : ∀ h : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ, FixesGround k h →
+      (∀ s ∈ S, ∃ η ∈ H, h s = s * η) → ∀ f ∈ C.model, h f ∈ chartHensel C a := by
+    intro h hk hη f hf
+    rw [hC] at hf
+    induction hf using Algebra.adjoin_induction with
+    | mem f hf =>
+      obtain ⟨η, hηH, hfη⟩ := hη f hf
+      rw [hfη]
+      refine H.mul_mem (hH _ (Monomialization.mem_localRing_of_mem ?_)) hηH
+      rw [hC]
+      exact Algebra.subset_adjoin hf
+    | algebraMap c =>
+      rw [hk c]
+      exact hH _ (Subalgebra.algebraMap_mem _ c)
+    | add f f' _ _ hf hf' =>
+      rw [map_add]
+      exact H.add_mem hf hf'
+    | mul f f' _ _ hf hf' =>
+      rw [map_mul]
+      exact H.mul_mem hf hf'
+  refine ⟨image_chartHensel_eq_of_le_localRing le_rfl hg ha (hmap g hk fun s hs => ?_)
+    (hmap g.symm hk.symm fun s hs => ?_), hz⟩
+  · obtain ⟨ε, hε, -, -, hgs⟩ := hS s hs
+    exact ⟨ε, hε, hgs⟩
+  · obtain ⟨ε, hε, hε1, hgε, hgs⟩ := hS s hs
+    have hε0 : ε ≠ 0 := fun h0 => by simp [h0] at hε1
+    refine ⟨ε⁻¹, hHc.1 ε hε hε1, ?_⟩
+    rw [RingEquiv.symm_apply_eq, map_mul, map_inv₀, hgs, hgε, mul_inv_cancel_right₀ hε0]
 
 section Extension
 

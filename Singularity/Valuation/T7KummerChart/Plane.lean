@@ -576,7 +576,7 @@ theorem isUnitMonomial_radicand {A : Subalgebra k L} [IsLocalRing A] {x : ι →
   have hu : IsUnit (1 + ∑ l, κ l : A) :=
     isUnit_add_of_mem_maximalIdeal isUnit_one (Ideal.sum_mem _ fun l _ => hκ l)
   have h := IsUnitMonomial.of_isUnit (x := x) hu
-  have e : ((1 + ∑ l, κ l : A) : L) = 1 + ∑ l, (κ l : L) := by simp
+  have e : algebraMap A L (1 + ∑ l, κ l) = 1 + ∑ l, (κ l : L) := by simp
   rw [e] at h
   exact hg.mul hx (h.zpow ε)
 

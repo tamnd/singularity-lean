@@ -184,27 +184,7 @@ theorem exists_isCenter_of_isCenterAlong [IsProper π] {V : ValuationSubring X'.
       X'.fromSpecStalk (genericPoint X') := l.fac_left
   have hg' : g ≫ π = specToCenterAlong hx h := l.fac_right
   refine ⟨g (closedPoint (CommRingCat.of V)), ?_, ?_⟩
-  · set y := g (closedPoint (CommRingCat.of V))
-    let φ : X'.presheaf.stalk y ⟶ CommRingCat.of V :=
-      AlgebraicGeometry.Scheme.stalkClosedPointTo g
-    have hφ : IsLocalHom φ.hom := AlgebraicGeometry.Scheme.isLocalHom_stalkClosedPointTo g
-    have hspec : X'.presheaf.stalkSpecializes ((genericPoint_spec X').specializes trivial) =
-        CommRingCat.ofHom (algebraMap (X'.presheaf.stalk y) X'.functionField) := by
-      ext a
-      rfl
-    have key : φ ≫ CommRingCat.ofHom (algebraMap V X'.functionField) =
-        CommRingCat.ofHom (algebraMap (X'.presheaf.stalk y) X'.functionField) := by
-      apply Spec.map_injective
-      rw [← cancel_mono (X'.fromSpecStalk y), Spec.map_comp, Category.assoc,
-        AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk, hg, ← hspec,
-        AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
-    have heq : ∀ s : X'.presheaf.stalk y,
-        algebraMap (X'.presheaf.stalk y) X'.functionField s = ((φ.hom s : V) : X'.functionField) :=
-      fun s => (congrArg (fun ψ => ψ.hom s) key).symm
-    refine ⟨fun s => heq s ▸ (φ.hom s).2, fun s hs => ?_⟩
-    rw [heq s]
-    exact (ValuationSubring.valuation_lt_one_iff V (φ.hom s)).1
-      (map_nonunit φ.hom s ((mem_maximalIdeal s).mp hs))
+  · exact isCenter_of_fac g hg
   · calc π (g (closedPoint (CommRingCat.of V)))
         = (g ≫ π) (closedPoint (CommRingCat.of V)) := rfl
       _ = specToCenterAlong hx h (closedPoint (CommRingCat.of V)) := by rw [hg']

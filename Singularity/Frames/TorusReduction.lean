@@ -11,13 +11,14 @@ import Singularity.Frames.GradedPair
 /-!
 # Torus reduction
 
-This file proves parts 1 to 3 of Lemma 8.4.4 of Volume 10 (torus reduction). Let `A` be a link frame with torus `T`, let `w` be a point of the link and let `U = Spec B` be a torus stable affine open set containing the centre of `w`, with grading `B = ⨁ B_ℓ`. For `f = Σ f_ℓ` in `B` put `|f|_{w^T} = max_ℓ |f_ℓ|_w`. Then:
+This file proves Lemma 8.4.4 of Volume 10 (torus reduction). Let `A` be a link frame with torus `T`, let `w` be a point of the link and let `U = Spec B` be a torus stable affine open set containing the centre of `w`, with grading `B = ⨁ B_ℓ`. For `f = Σ f_ℓ` in `B` put `|f|_{w^T} = max_ℓ |f_ℓ|_w`. Then:
 
 1. `w^T` is a multiplicative seminorm on `B` bounded by `1`, and a norm when `w` is valuative;
 2. `|J|_{w^T} = |J|_w` for every torus invariant ideal sheaf `J`, and `|π|_{w^T} = e⁻¹`;
-3. `w^T` is a point of the link, valuative when `w` is, and it lies in the level fibre `Fib(w)`.
+3. `w^T` is a point of the link, valuative when `w` is, and it lies in the level fibre `Fib(w)`;
+4. for valuative `w`, the extension of `w^T` to `K` is the Gauss norm over the restriction of `w` to `K^T`, with radii `|t_i|_w` for nonzero `t_i ∈ K_{ℓ_i}` and linearly independent weights `ℓ_i`.
 
-Part 4, that `w^T` is the Gauss norm in the torus coordinates over the restriction of `w` to `K^T`, needs part 2 of Lemma 11.1.2 and is not proved here.
+Part 4 uses part 5 of Lemma 11.1.2 for the torus stable affine open set `U_x`, which is a special case of `LinkFrame.exists_mul_eq_of_mem_weight_of_isTorusStable` in `Singularity.Frames.GradedPair`.
 
 ## The choices
 
@@ -25,11 +26,15 @@ The torus stable affine open sets of a frame are the sets `U_x` (`LinkFrame.stab
 
 The point `w^T` of `X^beth` is the point given by the seminorm `|·|_{w^T}` on `B` (Proposition 7.1.5(4), `BethPoint.ofSeminorm`). Its centre is the prime `{f | |f|_{w^T} < 1}` of `B`, which can differ from the centre of `w`. A seminorm bounded by `1` on a ring containing `k` is trivial on `k`, so the triviality on `k` asked in part 1 needs no proof.
 
+A valuative point `w` gives a valuation of `K`, the extension of `|·|_w` from the local ring at the centre to its fraction field `K` (`BethPoint.functionFieldValuation`). Part 4 is stated for this valuation of `w^T`, on the elements `Σ_i g_i` of `K` with `g_i ∈ K_{ℓ_i}` for distinct `ℓ_i`. These are the elements `Σ_e c_e t^e` of `K^T[t^{±1}]`, and they determine the valuation on `K`, which is the fraction field of the sections over `U_x`.
+
 ## The proof
 
 The seminorm part is algebra on a graded ring `R = ⨁ R_ℓ` with a multiplicative seminorm `v ≤ 1` (`gradedValue`). The bound by `1`, the ultrametric inequality and `v(f) ≤ |f|_{w^T}` hold componentwise. For multiplicativity, fix an injective additive map `o` from the weights to a linearly ordered cancellative monoid; for `ℤ^r` this is the lexicographic order. For nonzero `|f|_{w^T}` and `|g|_{w^T}` let `λ₀` be the largest weight with `|f_{λ₀}| = |f|_{w^T}` and `μ₀` the largest weight with `|g_{μ₀}| = |g|_{w^T}`. In the component `(fg)_{λ₀+μ₀} = Σ_{λ+μ=λ₀+μ₀} f_λ g_μ`, every term other than `f_{λ₀} g_{μ₀}` has `λ > λ₀` or `μ > μ₀`, so it has norm less than `|f|_{w^T} |g|_{w^T}`. The term `f_{λ₀} g_{μ₀}` has norm exactly that, so the component has it too (`gradedValue_mul`).
 
 For part 2, the sections of an invariant ideal sheaf `J` on `U_x` form an ideal of `B` that contains the homogeneous components of its elements (`LinkFrame.decompose_mem_of_isGradedBy`). The norm of `J` at either point is the supremum over the sections of `J` on `U_x` (`seminormIdeal_map_eq`), and the two suprema agree: each `|f|_{w^T}` is some `|f_ℓ|_w` with `f_ℓ` in `J`, and `|f|_w ≤ |f|_{w^T}`. The boundary `π` is invariant (`LinkFrame.boundary_graded`). Part 3 follows from parts 1 and 2, since every stable ideal is invariant.
+
+For part 4, the valuations of `w^T` and `w` agree on homogeneous sections, and so on each `K_ℓ`, because every element of `K_ℓ` is a quotient of homogeneous sections (Lemma 11.1.2(5), `LinkFrame.exists_mul_eq_of_mem_weight`). This gives `|Σ_i g_i|_{w^T} ≤ max_i |g_i|_w`. For the converse, the product `d` of homogeneous denominators of the `g_i` has some weight `ν`, and each `g_i d` is a section of weight `ℓ_i + ν`. These weights are distinct, so the `g_i d` are the homogeneous components of the section `(Σ_i g_i) d`, and `|Σ_i g_i|_{w^T} |d|_w = max_i |g_i|_w |d|_w`. For `t_i ∈ K_{ℓ_i}` with linearly independent `ℓ_i`, distinct exponents `e ∈ ℤ^m` give distinct weights `Σ_i e_i ℓ_i`, and this is the Gauss form.
 
 ## Main definitions
 
@@ -39,17 +44,22 @@ For part 2, the sections of an invariant ideal sheaf `J` on `U_x` form an ideal 
 * `LinkFrame.torusSeminorm A w`: the seminorm `|·|_{w^T}` on the sections over `U_x`, for the centre `x` of `w`.
 * `LinkFrame.torusPoint A w`: the point `w^T` of `X^beth`.
 * `LinkFrame.torusLink A w`: the point `w^T` of the link `L(A)`.
+* `BethPoint.functionFieldValuation w hw`: the valuation of `K` given by a valuative point `w`.
 
 ## Main results
 
 * `gradedValue_mul`: Lemma 8.4.4(1), multiplicativity.
 * `LinkFrame.isInternal_sectionWeight`: the ring of sections on `U_x` is graded by the `B_ℓ`.
+* `LinkFrame.exists_mul_eq_of_mem_weight`: Lemma 11.1.2(5) for `U_x`, every `f ∈ K_ℓ` is a quotient `a / b` of homogeneous sections over `U_x`.
 * `LinkFrame.torusSeminorm_le_one`, `LinkFrame.eq_zero_of_torusSeminorm_eq_zero`: Lemma 8.4.4(1), the bound by `1` and, for valuative `w`, the norm property.
 * `LinkFrame.idealNorm_torusPoint`: Lemma 8.4.4(2), `|J|_{w^T} = |J|_w` for invariant `J`.
 * `LinkFrame.isValuative_torusLink`, `LinkFrame.torusLink_mem_levelFibre`: Lemma 8.4.4(3).
+* `LinkFrame.torusValuation_of_mem`, `LinkFrame.torusValuation_sum`, `LinkFrame.torusValuation_gauss`: Lemma 8.4.4(4), the valuation of `w^T` on `K` agrees with that of `w` on each `K_ℓ`, is `max_i |g_i|_w` at `Σ_i g_i` with `g_i ∈ K_{ℓ_i}`, and is the Gauss norm `max_e |c_e|_w |t|_w^e` at `Σ_e c_e t^e`.
 -/
 
 open AlgebraicGeometry DirectSum
+
+open scoped NNReal
 
 universe u
 
@@ -232,6 +242,34 @@ end GradedValue
 
 namespace BethPoint
 
+section FunctionFieldValuation
+
+variable {X : Scheme.{u}} [IsIntegral X] (w : BethPoint X) (hw : w.IsValuative)
+
+/-- The valuation of the function field `K` given by a valuative point `w`: it is `|a|_w / |s|_w`
+at `a / s`, for `a` and `s ≠ 0` in the local ring at the centre. -/
+noncomputable def functionFieldValuation : Valuation X.functionField ℝ≥0 :=
+  w.stalkValuation.extendToLocalization (S := nonZeroDivisors (X.presheaf.stalk w.centre))
+    (show _ ≤ w.stalkValuation.supp.primeCompl from fun s hs h => nonZeroDivisors.ne_zero hs
+      (hw s (by rw [← coe_stalkValuation, show w.stalkValuation s = 0 from h, NNReal.coe_zero])))
+    X.functionField
+
+theorem functionFieldValuation_algebraMap (a : X.presheaf.stalk w.centre) :
+    (w.functionFieldValuation hw (algebraMap _ X.functionField a) : ℝ) = w.seminorm a := by
+  rw [functionFieldValuation, Valuation.extendToLocalization_apply_map_apply, coe_stalkValuation]
+
+/-- The valuation of `w` at the image in `K` of a section over an open set containing the centre
+is the seminorm of its germ. -/
+theorem functionFieldValuation_sectionsToFunctionField {U : X.Opens} {x : X} (hx : x ∈ U)
+    (hc : w.centre ∈ U) (a : Γ(X, U)) :
+    (w.functionFieldValuation hw (sectionsToFunctionField U x hx a) : ℝ) =
+      w.seminorm (X.presheaf.germ U w.centre hc a) := by
+  have : Nonempty U := ⟨⟨x, hx⟩⟩
+  rw [sectionsToFunctionField_apply, ← sectionsToFunctionField_apply U w.centre hc]
+  exact w.functionFieldValuation_algebraMap hw _
+
+end FunctionFieldValuation
+
 variable {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) (v : MulRingSeminorm Γ(X, U))
   (hv : ∀ f, v f ≤ 1)
 
@@ -343,6 +381,16 @@ theorem decompose_mem_of_isGradedBy {S : AddSubgroup Γ(A.X, A.stableOpen x)}
   rw [A.stableSectionsMap_injective x hg] at hgS
   exact hgS ℓ
 
+/-- Lemma 11.1.2(5) for the torus stable affine open set `U_x`: every `f ∈ K_ℓ` is a quotient
+`a / b` of sections `a ∈ B_{ℓ+ν}` and `b ∈ B_ν` over `U_x`, with `b ≠ 0`. This is
+`LinkFrame.exists_mul_eq_of_mem_weight_of_isTorusStable` for `U_x`. -/
+theorem exists_mul_eq_of_mem_weight {ℓ : Fin A.rank → ℤ} {f : A.X.functionField}
+    (hf : f ∈ A.weight ℓ) : ∃ ν, ∃ a ∈ A.sectionWeight x (ℓ + ν), ∃ b ∈ A.sectionWeight x ν,
+      b ≠ 0 ∧ f * A.stableSectionsMap x b = A.stableSectionsMap x a := by
+  obtain ⟨ν, a, b, ha, hb, hb0, h⟩ := A.exists_mul_eq_of_mem_weight_of_isTorusStable
+    (A.isTorusStable_stableOpen x) (A.mem_stableOpen x) hf
+  exact ⟨ν, a, ha, b, hb, hb0, h⟩
+
 end Grading
 
 /-- The lexicographic order on the weights `ℤ^r`, through `Lex (Fin r →₀ ℤ)`. -/
@@ -428,6 +476,124 @@ theorem isValuative_torusLink {w : A.Link} (hw : w.IsValuative) : (torusLink w).
 /-- Lemma 8.4.4(3): `w^T` lies in the level fibre of `w`, since every stable ideal is invariant. -/
 theorem torusLink_mem_levelFibre (w : A.Link) : torusLink w ∈ A.levelFibre w :=
   fun _ hJ => idealNorm_torusPoint _ hJ.1
+
+section TorusValuation
+
+variable {w : A.Link} (hw : w.IsValuative)
+
+/-- The valuation of `w^T` on `K` at the image of a section over `U_x` is `|·|_{w^T}`. -/
+theorem torusValuation_stableSectionsMap (a : Γ(A.X, A.stableOpen w.centre)) :
+    ((torusLink w).functionFieldValuation (isValuative_torusLink hw)
+      (A.stableSectionsMap w.centre a) : ℝ) = A.torusSeminorm w.toBethPoint a :=
+  ((torusLink w).functionFieldValuation_sectionsToFunctionField (isValuative_torusLink hw)
+    (A.mem_stableOpen _) (BethPoint.ofSeminorm_centre_mem (A.stableOpen w.centre).2
+      (A.torusSeminorm w.toBethPoint) (torusSeminorm_le_one w.toBethPoint)) a).trans
+    (BethPoint.ofSeminorm_germ (A.stableOpen w.centre).2 (A.torusSeminorm w.toBethPoint)
+      (torusSeminorm_le_one w.toBethPoint) _ a)
+
+/-- `w^T` and `w` have the same valuation at the image of a homogeneous section over `U_x`. -/
+theorem torusValuation_stableSectionsMap_of_mem {ℓ : Fin A.rank → ℤ}
+    {a : Γ(A.X, A.stableOpen w.centre)} (ha : a ∈ A.sectionWeight w.centre ℓ) :
+    (torusLink w).functionFieldValuation (isValuative_torusLink hw)
+        (A.stableSectionsMap w.centre a) =
+      w.functionFieldValuation hw (A.stableSectionsMap w.centre a) :=
+  NNReal.eq ((torusValuation_stableSectionsMap hw a).trans ((torusSeminorm_of_mem _ ha).trans
+    (w.functionFieldValuation_sectionsToFunctionField hw (A.mem_stableOpen _) (A.mem_stableOpen _)
+      a).symm))
+
+/-- Lemma 8.4.4(4) on `K_ℓ`: the valuations of `w^T` and `w` agree on `K_ℓ`. An element of `K_ℓ`
+is a quotient of homogeneous sections over `U_x` (Lemma 11.1.2(5)), and the two valuations agree on
+homogeneous sections. -/
+theorem torusValuation_of_mem {ℓ : Fin A.rank → ℤ} {f : A.X.functionField}
+    (hf : f ∈ A.weight ℓ) :
+    (torusLink w).functionFieldValuation (isValuative_torusLink hw) f =
+      w.functionFieldValuation hw f := by
+  obtain ⟨ν, a, ha, b, hb, hb0, heq⟩ := A.exists_mul_eq_of_mem_weight w.centre hf
+  have hb' : w.functionFieldValuation hw (A.stableSectionsMap w.centre b) ≠ 0 :=
+    (Valuation.ne_zero_iff _).2 ((map_ne_zero_iff _ (A.stableSectionsMap_injective _)).2 hb0)
+  have h1 := congrArg ((torusLink w).functionFieldValuation (isValuative_torusLink hw)) heq
+  have h2 := congrArg (w.functionFieldValuation hw) heq
+  rw [map_mul, torusValuation_stableSectionsMap_of_mem hw hb,
+    torusValuation_stableSectionsMap_of_mem hw ha] at h1
+  rw [map_mul] at h2
+  exact mul_right_cancel₀ hb' (h1.trans h2.symm)
+
+/-- Lemma 8.4.4(4): for a valuative point `w` of the link and `f = Σ_i g_i` with `g_i ∈ K_{ℓ_i}`
+for distinct weights `ℓ_i`, the valuation of `w^T` at `f` is `max_i |g_i|_w`. The bound `≤` holds
+because `w^T` agrees with `w` on each `K_{ℓ_i}`. For `≥`, a product `d` of homogeneous
+denominators of the `g_i` (Lemma 11.1.2(5)) has weight `ν` and makes each `g_i d` a section of
+weight `ℓ_i + ν`, so the components of the section `f d` are the `g_i d`, and
+`|f|_{w^T} |d|_w = |f d|_{w^T} = max_i |g_i d|_w`. -/
+theorem torusValuation_sum {ι : Type*} {s : Finset ι} {ℓ : ι → Fin A.rank → ℤ}
+    (hℓ : Set.InjOn ℓ s) {g : ι → A.X.functionField} (hg : ∀ i ∈ s, g i ∈ A.weight (ℓ i)) :
+    (torusLink w).functionFieldValuation (isValuative_torusLink hw) (∑ i ∈ s, g i) =
+      s.sup fun i => w.functionFieldValuation hw (g i) := by
+  classical
+  refine le_antisymm (Valuation.map_sum_le _ fun i hi => ?_) (Finset.sup_le fun i hi => ?_)
+  · rw [torusValuation_of_mem hw (hg i hi)]
+    exact Finset.le_sup (f := fun i => w.functionFieldValuation hw (g i)) hi
+  obtain ⟨ν, d, hd, hd0, c, hc, hgc⟩ : ∃ ν, ∃ d ∈ A.sectionWeight w.centre ν,
+      A.stableSectionsMap w.centre d ≠ 0 ∧ ∃ c : ι → Γ(A.X, A.stableOpen w.centre),
+        (∀ j ∈ s, c j ∈ A.sectionWeight w.centre (ℓ j + ν)) ∧
+          ∀ j ∈ s, g j * A.stableSectionsMap w.centre d = A.stableSectionsMap w.centre (c j) := by
+    choose! μ a ha b hb hb0 heq using fun j (hj : j ∈ s) =>
+      A.exists_mul_eq_of_mem_weight w.centre (hg j hj)
+    refine ⟨∑ j ∈ s, μ j, ∏ j ∈ s, b j, SetLike.prod_mem_graded _ _ _ hb, ?_,
+      fun j => a j * ∏ m ∈ s.erase j, b m, fun j hj => ?_, fun j hj => ?_⟩
+    · rw [map_prod]
+      exact Finset.prod_ne_zero_iff.2 fun j hj =>
+        (map_ne_zero_iff _ (A.stableSectionsMap_injective _)).2 (hb0 j hj)
+    · have h := SetLike.mul_mem_graded (ha j hj)
+        (SetLike.prod_mem_graded _ _ _ (F := s.erase j) fun m hm =>
+          hb m (Finset.mem_of_mem_erase hm))
+      rwa [add_assoc, Finset.add_sum_erase s μ hj] at h
+    · dsimp only
+      rw [← Finset.mul_prod_erase s b hj, map_mul, ← mul_assoc, heq j hj, map_mul]
+  have hF : (∑ j ∈ s, g j) * A.stableSectionsMap w.centre d =
+      A.stableSectionsMap w.centre (∑ j ∈ s, c j) := by
+    rw [Finset.sum_mul, map_sum]
+    exact Finset.sum_congr rfl hgc
+  have hdec : (decompose (A.sectionWeight w.centre) (∑ j ∈ s, c j) (ℓ i + ν) :
+      Γ(A.X, A.stableOpen w.centre)) = c i := by
+    rw [← GradedRing.proj_apply, map_sum, Finset.sum_eq_single_of_mem i hi fun j hj hji => by
+        rw [GradedRing.proj_apply,
+          decompose_of_mem_ne _ (hc j hj) fun h => hji (hℓ hj hi (add_right_cancel h))],
+      GradedRing.proj_apply, decompose_of_mem_same _ (hc i hi)]
+  have hle := le_gradedValue (𝒜 := A.sectionWeight w.centre) (sectionSeminorm_le_one w.toBethPoint)
+    (∑ j ∈ s, c j) (ℓ i + ν)
+  rw [hdec] at hle
+  refine le_of_mul_le_mul_right (a := w.functionFieldValuation hw (A.stableSectionsMap w.centre d))
+    ?_ (pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 hd0))
+  rw [← map_mul, hgc i hi, ← torusValuation_stableSectionsMap_of_mem hw hd, ← map_mul, hF,
+    ← NNReal.coe_le_coe, torusValuation_stableSectionsMap hw,
+    w.functionFieldValuation_sectionsToFunctionField hw (A.mem_stableOpen _) (A.mem_stableOpen _),
+    torusSeminorm_apply]
+  exact hle
+
+/-- Lemma 8.4.4(4), the Gauss form: let `t_i ∈ K_{ℓ_i}` for linearly independent weights `ℓ_i`,
+for instance nonzero elements for a basis of `M_X`. For `f = Σ_e c_e t^e` with `c_e ∈ K^T` and
+`e ∈ ℤ^m`, the valuation of `w^T` at `f` is `max_e |c_e|_w |t|_w^e`. So the extension of `w^T` to
+`K` is the Gauss norm over the restriction of `w` to `K^T` with radii `|t_i|_w`. -/
+theorem torusValuation_gauss {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ} (hℓ : LinearIndependent ℤ ℓ)
+    {t : Fin m → A.X.functionField} (ht : ∀ i, t i ∈ A.weight (ℓ i)) (s : Finset (Fin m → ℤ))
+    {c : (Fin m → ℤ) → A.X.functionField} (hc : ∀ e ∈ s, c e ∈ A.invariantField) :
+    (torusLink w).functionFieldValuation (isValuative_torusLink hw)
+        (∑ e ∈ s, c e * ∏ i, t i ^ e i) =
+      s.sup fun e => w.functionFieldValuation hw (c e) *
+        ∏ i, w.functionFieldValuation hw (t i) ^ e i := by
+  refine (torusValuation_sum hw (ℓ := fun e => ∑ i, e i • ℓ i)
+    (g := fun e => c e * ∏ i, t i ^ e i) (fun e _ e' _ h => ?_) fun e he => ?_).trans ?_
+  · have h0 := Fintype.linearIndependent_iff.1 hℓ (fun i => e i - e' i) (by
+      simp only [sub_smul, Finset.sum_sub_distrib]
+      exact sub_eq_zero.2 h)
+    funext i
+    have := h0 i
+    omega
+  · have h := A.mul_mem_weight _ _ _ _ (hc e he) (A.prod_zpow_mem_weight ht e)
+    rwa [zero_add] at h
+  · simp only [map_mul, map_prod, map_zpow₀]
+
+end TorusValuation
 
 end LinkFrame
 

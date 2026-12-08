@@ -58,7 +58,7 @@ theorem exists_eq_span_singleton_of_isPrincipal {R : Type*} [CommRing R] [IsLoca
 variable {X : Scheme.{u}} {p : ℕ}
 
 /-- Proposition 9.3.5(3) of Volume 10 of the handbook, the first claim. Let `X` be of finite type over an F-finite field `k` of characteristic `p`, `J` admissible for `π`, `w` a point of the link, and `f : Y ⟶ X` with the property `IsStepAt` of the step `step(s, J)` at `w`. Let `g : Z ⟶ X` be a normalized blowup along `s`, `w₀` a point of `Z` over `w` whose centre has a log chart `C` for `π R`, with lifts `b` of an absolute `p`-basis and a log Taylor map `τ`, and `w'` a point of `Y` over `w`. Then for the map `φ : R → R'` of the step, `Tc_R(J) R' = φ(e^a) R'` for a monomial `e^a` of `C` in `Tc_R(J)`, a boundary section of `R`. -/
-theorem exists_mono_eq_span_of_isStepAt [Fact p.Prime] (hP : LogPBasisAt.{u} p) (k : Type u)
+theorem exists_mono_eq_span_of_isStepAt [Fact p.Prime] (k : Type u)
     [Field k] [CharP k p] (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k))
     [LocallyOfFiniteType h] [QuasiCompact h] {Y : Scheme.{u}} {f : Y ⟶ X}
     {π s J : X.IdealSheafData} {w : LinkPoint X π} (hJ : IsAdmissible π J)
@@ -79,7 +79,7 @@ theorem exists_mono_eq_span_of_isStepAt [Fact p.Prime] (hP : LogPBasisAt.{u} p) 
   have := hg.isLocallyNoetherian
   have := hg.isProper
   obtain ⟨φ, hφ, hJφ, hprin⟩ := hstep Z g hg w₀ hw₀ C n b hb τ hτ w' hw'
-  have he := taylorCoeffIdeal_eq_span_mono hP k hk (g ≫ h) hg.isNormal g π _ C b hb hτ
+  have he := taylorCoeffIdeal_eq_span_mono k hk (g ≫ h) hg.isNormal g π _ C b hb hτ
     (pullbackIdealAt g J w₀.centre)
   set T := taylorCoeffIdeal τ (pullbackIdealAt g J w₀.centre) with hT
   set S := {e | e ∈ T ∧ ∃ a, C.mono a = e} with hS

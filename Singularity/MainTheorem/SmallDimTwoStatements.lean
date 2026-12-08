@@ -15,7 +15,7 @@ Corollary 22.3.5 of Volume 10 of the handbook. Over a perfect field `k`, Proposi
 
 The remark after Corollary 22.3.5 notes that Proposition 20.4.5 for `n = 2` now holds with no open hypothesis: `LM_1(Ω)` (Corollary 14.4.3) and `LM_2(Ω)` (Proposition 22.3.4) replace Corollary 17.4.2 and its Statements O, X and T. In transcendence degree three, Corollary 17.4.2 and Theorem 17.5.1 need only Statements O and X in transcendence degree two, since Statement `T_3` holds for `p > 0` by Corollary 17.2.14(b).
 
-The same two results give Step 9 of the proof of Proposition 22.3.4, for function fields `K/k` outside `Ω` of transcendence degree at most two with a real absolute value trivial on `k`. Local monomialization in Lean is defined for subfields of `Ω`, so `K` having LM is read through an isometric `k`-embedding into `Ω` whose image has LM (Proposition 13.1.10), with the embedding from the named input `HasIsometricEmbeddings` (Proposition 13.1.10(a)).
+The last sentence of Theorem 14.4.1 passes from `LM_m(Ω)` for `1 ≤ m ≤ n` to function fields `K/k` outside `Ω` with `trdeg_k K ≤ n` and a real absolute value trivial on `k` (`exists_hasLM_of_lmInDim`). Local monomialization in Lean is defined for subfields of `Ω`, so `K` having LM is read through an isometric `k`-embedding into `Ω` whose image has LM (Proposition 13.1.10(b)), with the embedding from the named input `HasIsometricEmbeddings` (Proposition 14.1.1(b), which is also Proposition 13.1.10(a)). With `n = 1` and `LM_1(Ω)` this is the second sentence of Corollary 14.4.3 (`exists_hasLM_of_trdeg_le_one`), and with `n = 2` and `LM_2(Ω)` it is Step 9 of the proof of Proposition 22.3.4 (`exists_hasLM_of_trdeg_le_two`).
 
 ## Main results
 
@@ -23,10 +23,16 @@ The same two results give Step 9 of the proof of Proposition 22.3.4, for functio
 * `statementOIn_one`, `statementXIn_one`: Statements O and X in transcendence degree one in the big field `Ω = κ((t^ℝ))`.
 * `statementO_one`, `statementX_one`: Statements O and X in transcendence degree one over `k`, for every big field of constants `κ`.
 * `lmInDim_one`: Corollary 14.4.3 in `Ω`, `LM_1(Ω)`, from Theorem 13.4.5.
+* `exists_hasLM_of_lmInDim`: the last sentence of Theorem 14.4.1, LM for function fields outside `Ω` through an isometric embedding.
+* `exists_hasLM_of_trdeg_le_one`: Corollary 14.4.3 for fields outside `Ω`, of transcendence degree at most one.
+* `lmInDim_le_two`: `LM_1(Ω)` and `LM_2(Ω)` together.
 * `hasLMAtAllEmbeddings_of_trdeg_le_two`: Proposition 20.4.5 for `n = 2` with no open hypothesis, from `LM_1(Ω)` and `LM_2(Ω)`.
-* `exists_hasLM_of_trdeg_le_two`: Step 9 of Proposition 22.3.4, LM for function fields of transcendence degree at most two outside `Ω`, through an isometric embedding (Proposition 13.1.10).
+* `exists_hasLM_of_trdeg_le_two`: Step 9 of Proposition 22.3.4, LM for function fields of transcendence degree at most two outside `Ω`, through an isometric embedding (Proposition 13.1.10(b)).
 * `lmInDim_le_three_of_statementOIn_two`, `monomialization_three_of_statementO_two`: Corollary 17.4.2 and Theorem 17.5.1 in transcendence degree three from Statements O and X in transcendence degree two only, with Statement `T_3` from Corollary 17.2.14(b).
 -/
+
+-- With all of Mathlib imported, `HahnSeries.powerSeriesAlgebra` gives a second `Algebra k (HahnSeries ℝ κ)`; the fields of `Ω` use `HahnSeries.instAlgebra`.
+attribute [-instance] HahnSeries.powerSeriesAlgebra
 
 universe u
 
@@ -85,22 +91,10 @@ theorem lmInDim_one [IsAlgClosed (HahnSeries ℝ κ)] (hS : GeneralizedStability
   rw [corank, htr, Cardinal.toNat_natCast]
   omega
 
-/-- **Proposition 20.4.5 for `n = 2`**, with no open hypothesis. Over a perfect field `k`, every subfield `K₀ ⊆ Ω` finitely generated over `k` with `trdeg_k K₀ ≤ 2` has LM at all embeddings. Here `LM_1(Ω)` is Corollary 14.4.3 (`lmInDim_one`) and `LM_2(Ω)` is Proposition 22.3.4 (`lmInDim_two`), in place of Corollary 17.4.2. -/
-theorem hasLMAtAllEmbeddings_of_trdeg_le_two [IsAlgClosed (HahnSeries ℝ κ)]
-    (hL : LipmanSurfaceResolution.{u}) (hC : EmbeddedResolutionOfCurves.{u})
-    (hS : GeneralizedStability k κ)
-    {K₀ : IntermediateField k (HahnSeries ℝ κ)} (hK : K₀.FG) (hn : Algebra.trdeg k K₀ ≤ 2) :
-    Charts.HasLMAtAllEmbeddings K₀ :=
-  Charts.hasLMAtAllEmbeddings_of_lmInDim (n := 2) (fun m hm1 hm2 => by
-    obtain rfl | rfl : m = 1 ∨ m = 2 := by omega
-    · exact lmInDim_one hS
-    · exact lmInDim_two hL hC hS) hK (by exact_mod_cast hn)
-
-/-- **Proposition 22.3.4, Step 9**, fields outside `Ω`. Let `k` be perfect, `K/k` a function field with `trdeg_k K ≤ 2` and `v` a real absolute value on `K` trivial on `k`, and assume Proposition 13.1.10(a) (the named input `hE`). Then `(K, v)` has LM: some isometric `k`-embedding `σ : K → Ω` has an image with LM, which is how Proposition 13.1.10(b) reads LM of `(K, v)` (`statementM_of_hasLM`). The image `σ(K)` is finitely generated over `k` with the transcendence degree of `K`, so it has LM by Proposition 20.4.5 for `n = 2` at its inclusion into `Ω`: by Proposition 20.4.2 if its absolute value is trivial, and otherwise by Corollary 14.4.3 or Steps 1 to 8, since its transcendence degree is not `0`. -/
-theorem exists_hasLM_of_trdeg_le_two [IsAlgClosed (HahnSeries ℝ κ)]
-    (hE : HasIsometricEmbeddings k κ) (hL : LipmanSurfaceResolution.{u})
-    (hC : EmbeddedResolutionOfCurves.{u}) (hS : GeneralizedStability k κ) {K : Type u} [Field K] [Algebra k K]
-    (hK : IsFunctionField k K) (hn : Algebra.trdeg k K ≤ 2) (v : Valuation K ℝ≥0)
+/-- **Theorem 14.4.1, the last sentence.** Assume Proposition 14.1.1(b) (the named input `hE`) and `LM_m(Ω)` for `1 ≤ m ≤ n`. Let `K/k` be a function field with `trdeg_k K ≤ n` and `v` a real absolute value on `K` trivial on `k`. Then `(K, v)` has LM: some isometric `k`-embedding `σ : K → Ω` has an image with LM, which is how Proposition 13.1.10(b) reads LM of `(K, v)` (`statementM_of_hasLM`). The image `σ(K)` is finitely generated over `k` with the transcendence degree of `K`. It has LM by Proposition 13.1.9 (`Charts.hasLM_of_trivial`) if its absolute value is trivial, and otherwise it is a function field in `Ω` of transcendence degree between `1` and `n` (`Charts.hasLMAtAllEmbeddings_of_lmInDim`). -/
+theorem exists_hasLM_of_lmInDim (hE : HasIsometricEmbeddings k κ) {n : ℕ}
+    (hLM : ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m) {K : Type u} [Field K] [Algebra k K]
+    (hK : IsFunctionField k K) (hn : Algebra.trdeg k K ≤ n) (v : Valuation K ℝ≥0)
     (hv : ∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) :
     ∃ σ : K →ₐ[k] HahnSeries ℝ κ, (∀ a, Charts.absVal (σ a) = v a) ∧ Charts.HasLM σ.fieldRange := by
   obtain ⟨σ, hσ⟩ := hE K hK v hv
@@ -110,10 +104,45 @@ theorem exists_hasLM_of_trdeg_le_two [IsAlgClosed (HahnSeries ℝ κ)]
     exact IntermediateField.fg_adjoin_of_finite (t.finite_toSet.image σ)
   have htr : Algebra.trdeg k σ.fieldRange = Algebra.trdeg k K :=
     (AlgEquiv.ofInjectiveField σ).trdeg_eq.symm
-  have h := hasLMAtAllEmbeddings_of_trdeg_le_two hL hC hS hfg (htr.trans_le hn)
-    σ.fieldRange.val
+  have h := Charts.hasLMAtAllEmbeddings_of_lmInDim hLM hfg (htr.trans_le hn) σ.fieldRange.val
   rw [IntermediateField.fieldRange_val] at h
   exact ⟨σ, hσ, h⟩
+
+/-- **Corollary 14.4.3, fields outside `Ω`.** Let `k` be perfect and assume Proposition 14.1.1(b) (the named input `hE`). A function field `K/k` with `trdeg_k K ≤ 1` and a real absolute value `v` trivial on `k` has LM, read through an isometric `k`-embedding into `Ω` whose image has LM (Proposition 13.1.10(b)). This is the last sentence of Theorem 14.4.1 for `n = 1` (`exists_hasLM_of_lmInDim`), with `LM_1(Ω)` from the first sentence of the Corollary (`lmInDim_one`). -/
+theorem exists_hasLM_of_trdeg_le_one [IsAlgClosed (HahnSeries ℝ κ)]
+    (hE : HasIsometricEmbeddings k κ) (hS : GeneralizedStability k κ) {K : Type u} [Field K]
+    [Algebra k K] (hK : IsFunctionField k K) (hn : Algebra.trdeg k K ≤ 1) (v : Valuation K ℝ≥0)
+    (hv : ∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) :
+    ∃ σ : K →ₐ[k] HahnSeries ℝ κ, (∀ a, Charts.absVal (σ a) = v a) ∧ Charts.HasLM σ.fieldRange :=
+  exists_hasLM_of_lmInDim hE (n := 1) (fun m hm1 hm2 => by
+    obtain rfl : m = 1 := by omega
+    exact lmInDim_one hS) hK (by exact_mod_cast hn) v hv
+
+/-- `LM_1(Ω)` and `LM_2(Ω)` over a perfect field, from Corollary 14.4.3 (`lmInDim_one`) and Proposition 22.3.4 (`lmInDim_two`). -/
+theorem lmInDim_le_two [IsAlgClosed (HahnSeries ℝ κ)] (hL : LipmanSurfaceResolution.{u})
+    (hC : EmbeddedResolutionOfCurves.{u}) (hS : GeneralizedStability k κ) :
+    ∀ m, 1 ≤ m → m ≤ 2 → LMInDim k κ m := by
+  intro m hm1 hm2
+  obtain rfl | rfl : m = 1 ∨ m = 2 := by omega
+  · exact lmInDim_one hS
+  · exact lmInDim_two hL hC hS
+
+/-- **Proposition 20.4.5 for `n = 2`**, with no open hypothesis. Over a perfect field `k`, every subfield `K₀ ⊆ Ω` finitely generated over `k` with `trdeg_k K₀ ≤ 2` has LM at all embeddings. Here `LM_1(Ω)` is Corollary 14.4.3 (`lmInDim_one`) and `LM_2(Ω)` is Proposition 22.3.4 (`lmInDim_two`), in place of Corollary 17.4.2. -/
+theorem hasLMAtAllEmbeddings_of_trdeg_le_two [IsAlgClosed (HahnSeries ℝ κ)]
+    (hL : LipmanSurfaceResolution.{u}) (hC : EmbeddedResolutionOfCurves.{u})
+    (hS : GeneralizedStability k κ)
+    {K₀ : IntermediateField k (HahnSeries ℝ κ)} (hK : K₀.FG) (hn : Algebra.trdeg k K₀ ≤ 2) :
+    Charts.HasLMAtAllEmbeddings K₀ :=
+  Charts.hasLMAtAllEmbeddings_of_lmInDim (lmInDim_le_two hL hC hS) hK (by exact_mod_cast hn)
+
+/-- **Proposition 22.3.4, Step 9**, fields outside `Ω`. Let `k` be perfect, `K/k` a function field with `trdeg_k K ≤ 2` and `v` a real absolute value on `K` trivial on `k`, and assume Proposition 14.1.1(b) (the named input `hE`). Then `(K, v)` has LM: some isometric `k`-embedding `σ : K → Ω` has an image with LM, which is how Proposition 13.1.10(b) reads LM of `(K, v)`. This is the last sentence of Theorem 14.4.1 for `n = 2` (`exists_hasLM_of_lmInDim`), with `LM_1(Ω)` from Corollary 14.4.3 and `LM_2(Ω)` from Steps 1 to 8. -/
+theorem exists_hasLM_of_trdeg_le_two [IsAlgClosed (HahnSeries ℝ κ)]
+    (hE : HasIsometricEmbeddings k κ) (hL : LipmanSurfaceResolution.{u})
+    (hC : EmbeddedResolutionOfCurves.{u}) (hS : GeneralizedStability k κ) {K : Type u} [Field K] [Algebra k K]
+    (hK : IsFunctionField k K) (hn : Algebra.trdeg k K ≤ 2) (v : Valuation K ℝ≥0)
+    (hv : ∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) :
+    ∃ σ : K →ₐ[k] HahnSeries ℝ κ, (∀ a, Charts.absVal (σ a) = v a) ∧ Charts.HasLM σ.fieldRange :=
+  exists_hasLM_of_lmInDim hE (lmInDim_le_two hL hC hS) hK (by exact_mod_cast hn) v hv
 
 /-- **Corollary 17.4.2 in transcendence degree three**, from the remark after Corollary 22.3.5. Let `k` be perfect of characteristic `p > 0` and `κ` a big field of constants. Statements O and X in transcendence degree one hold by Corollary 22.3.5, and Statement `T_3` holds by Corollary 17.2.14(b) (`statementT_three`). So Statements O and X in transcendence degree two give `LM_m(Ω)` for `1 ≤ m ≤ 3`. -/
 theorem lmInDim_le_three_of_statementOIn_two {p : ℕ} [Fact p.Prime] [CharP k p]

@@ -10,7 +10,7 @@ import Singularity.Patching.Main
 /-!
 # Global property (R) from the patching system of a frame
 
-This file proves Proposition 11.3.6 (global property (R) from P1 to P8 and the abstract patching theorem) and Proposition 11.4.1 (P4 and P8 at a point where property (R) holds) for the patching system of a link frame.
+This file proves Proposition 11.3.6 (global property (R) from P1 to P8 and the abstract patching theorem) and the P8 part of Proposition 11.4.1 (P8 at a point where (R1) holds; P4 is in `Singularity.Frames.LocalBox`) for the patching system of a link frame.
 
 ## Main results
 
@@ -19,7 +19,6 @@ This file proves Proposition 11.3.6 (global property (R) from P1 to P8 and the a
 * `LinkFrame.idealNorm_pos`: a stable ideal has positive norm at every point of the link.
 * `LinkFrame.FrameSystem.link_mem_levelFibre`: the level fibres of `L_∅` lie in the level fibres of the link.
 * `LinkFrame.FrameSystem.chartsNearFibreAt`: (R1) at a point gives P8 there (Proposition 11.4.1).
-* `LinkFrame.FrameSystem.localBoxAt_of_hasPropertyRAt`: (R2) at a point gives P4 there (Proposition 11.4.1).
 * `LinkFrame.FrameSystem.hasGlobalR`: P1 to P8 and the abstract patching theorem give global property (R) (Proposition 11.3.6).
 
 ## The proofs
@@ -120,11 +119,6 @@ theorem chartsNearFibreAt {z : G.sys.L ∅}
 theorem chartsNearFibreAt_of_hasPropertyRAt {z : G.sys.L ∅} (h : A.HasPropertyRAt p (G.link z)) :
     G.sys.ChartsNearFibreAt z :=
   G.chartsNearFibreAt h.chartNearFibre
-
-/-- Proposition 11.4.1, P4: property (R) at the image of `z` in the link gives P4 at `z`. Only (R2) is used, through the field `localBoxAt`. -/
-theorem localBoxAt_of_hasPropertyRAt {z : G.sys.L ∅} (h : A.HasPropertyRAt p (G.link z)) :
-    G.sys.LocalBoxAt z := by
-  simpa using G.localBoxAt _ h.chartsOverBoxes
 
 /-- At a point of `L_∅`, `log |a| - log |b| ≤ log y` if and only if `|a| ≤ y |b|`, for stable ideals `a`, `b` and `y > 0`. -/
 theorem log_sub_log_le_iff {a b : A.X.IdealSheafData} (ha : A.IsStable a) (hb : A.IsStable b)

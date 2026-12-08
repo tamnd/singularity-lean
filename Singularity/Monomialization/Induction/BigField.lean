@@ -19,7 +19,7 @@ An element `f ≠ 0` of `Ω` algebraic over `k` has its order in the `ℚ`-span 
 
 ## What is not proved
 
-Proposition 14.1.1(b) is not proved: its proof needs the uniqueness of maximal immediate extensions of Kaplansky [Kap42, Theorem 5], and it is the named input `HasIsometricEmbeddings`. Lemma 14.1.2(a) for a general base field is not proved here, and Lemma 14.1.3 is `exists_isAlgebraic_absVal_sub_lt` of `OneVariable/Approximant.lean`.
+Proposition 14.1.1(b) is the named input `HasIsometricEmbeddings` here. It is proved in `Singularity/Charts/IsometricEmbedding.lean` (`IsBigFieldConstants.hasIsometricEmbeddings`) for `k` of characteristic `p`, from the uniqueness of maximal immediate extensions of Kaplansky [Kap42, Theorem 5] and Krull's bound, the named inputs `KaplanskyUniqueness` and `KrullBound`. Lemma 14.1.2(a) for a general base field is not proved here, and Lemma 14.1.3 is `exists_isAlgebraic_absVal_sub_lt` of `OneVariable/Approximant.lean`.
 -/
 
 universe u

@@ -18,7 +18,8 @@ This file develops the PL functions of a patching system (Definition 10.1.4 of V
 
 ## Main results
 
-* `PatchingSystem.visPL_add`, `PatchingSystem.visPL_sup`, `PatchingSystem.visPL_const`: a model sees the presentations produced by the operations.
+* `PatchingSystem.visPL_add`, `PatchingSystem.visPL_sub`, `PatchingSystem.visPL_negate`, `PatchingSystem.visPL_smul`, `PatchingSystem.visPL_sup`, `PatchingSystem.visPL_inf`, `PatchingSystem.val_subset_visPL_const`: a model sees the presentations produced by the operations (Lemma 10.1.5).
+* `PatchingSystem.plSubmodule`, `PatchingSystem.max_mem_plSubmodule`, `PatchingSystem.min_mem_plSubmodule`, `PatchingSystem.const_mem_plSubmodule`, `PatchingSystem.continuous_of_mem_plSubmodule`: the functions defined by PL functions form a `ℚ`-vector lattice of continuous functions that contains the rational constants (Lemma 10.1.5).
 * `PatchingSystem.vis_weight_iff`: seeing `λ'` means seeing `λ` and `ψ`.
 * `PLFun.eval_const_on_levelFibre`: PL functions are constant on level fibres.
 * The closure properties of universally seen and dominated functions.
@@ -193,6 +194,61 @@ theorem visPL_sup (s : G.M S) (ψ φ : G.PLFun S) :
 theorem val_subset_visPL_const (s : G.M S) (q : ℚ) : G.Val s ⊆ G.VisPL s (const q) :=
   fun _ hz => ⟨G.val_subset_const s _ (min_le_right _ _) hz,
     G.val_subset_const s _ (min_le_right _ _) hz⟩
+
+/-- A model sees the presentation of a difference exactly where it sees both functions. -/
+theorem visPL_sub (s : G.M S) (ψ φ : G.PLFun S) :
+    G.VisPL s (PLFun.sub ψ φ) = G.VisPL s ψ ∩ G.VisPL s φ := by
+  rw [PLFun.sub, visPL_add, visPL_negate]
+
+/-- A model sees the presentation of a minimum where it sees both arguments. -/
+theorem visPL_inf (s : G.M S) (ψ φ : G.PLFun S) :
+    G.VisPL s ψ ∩ G.VisPL s φ ⊆ G.VisPL s (PLFun.inf ψ φ) := by
+  intro z hz
+  show z ∈ G.VisPL s (negate (PLFun.sup (negate ψ) (negate φ)))
+  rw [visPL_negate]
+  exact visPL_sup s _ _ (by rwa [visPL_negate, visPL_negate])
+
+variable (G S) in
+/-- The functions on `L_S` defined by PL functions, a `ℚ`-subspace of the real functions (Lemma 10.1.5). -/
+def plSubmodule : Submodule ℚ (G.L S → ℝ) where
+  carrier := Set.range fun ψ : G.PLFun S => ψ.eval
+  add_mem' := by
+    rintro _ _ ⟨ψ, rfl⟩ ⟨φ, rfl⟩
+    exact ⟨add ψ φ, funext (eval_add ψ φ)⟩
+  zero_mem' := ⟨const 0, funext fun z => by simp⟩
+  smul_mem' := by
+    rintro q _ ⟨ψ, rfl⟩
+    rcases lt_trichotomy q 0 with hq | rfl | hq
+    · exact ⟨negate (smul (-q) (neg_pos.mpr hq) ψ), funext fun z => by simp [Rat.smul_def]⟩
+    · exact ⟨const 0, funext fun z => by simp⟩
+    · exact ⟨smul q hq ψ, funext fun z => by simp [Rat.smul_def]⟩
+
+theorem mem_plSubmodule {f : G.L S → ℝ} : f ∈ G.plSubmodule S ↔ ∃ ψ : G.PLFun S, ψ.eval = f :=
+  Iff.rfl
+
+/-- The PL functions are closed under maxima, through the presentation `PLFun.sup`. -/
+theorem max_mem_plSubmodule {f g : G.L S → ℝ} (hf : f ∈ G.plSubmodule S)
+    (hg : g ∈ G.plSubmodule S) : (fun z => max (f z) (g z)) ∈ G.plSubmodule S := by
+  obtain ⟨ψ, rfl⟩ := hf
+  obtain ⟨φ, rfl⟩ := hg
+  exact ⟨PLFun.sup ψ φ, funext (eval_sup ψ φ)⟩
+
+/-- The PL functions are closed under minima, through the presentation `PLFun.inf`. -/
+theorem min_mem_plSubmodule {f g : G.L S → ℝ} (hf : f ∈ G.plSubmodule S)
+    (hg : g ∈ G.plSubmodule S) : (fun z => min (f z) (g z)) ∈ G.plSubmodule S := by
+  obtain ⟨ψ, rfl⟩ := hf
+  obtain ⟨φ, rfl⟩ := hg
+  exact ⟨PLFun.inf ψ φ, funext (eval_inf ψ φ)⟩
+
+/-- The rational constants are PL functions. -/
+theorem const_mem_plSubmodule (q : ℚ) : (fun _ => (q : ℝ)) ∈ G.plSubmodule S :=
+  ⟨const q, funext (eval_const q)⟩
+
+/-- The functions defined by PL functions are continuous. -/
+theorem continuous_of_mem_plSubmodule {f : G.L S → ℝ} (hf : f ∈ G.plSubmodule S) :
+    Continuous f := by
+  obtain ⟨ψ, rfl⟩ := hf
+  exact ψ.continuous_eval
 
 /-- The log function `λ' = λ + ψ⁺ + ψ⁻` of Section 10.4. -/
 def weight (lam : G.L S → ℝ) (ψ : G.PLFun S) : G.L S → ℝ :=

@@ -117,7 +117,7 @@ section Krasner
 variable {N Ω Γ₀ : Type*} [Field N] [Field Ω] [IsAlgClosed Ω] [Algebra N Ω]
   [LinearOrderedCommGroupWithZero Γ₀]
 
-/-- **Krasner's lemma inside `Ω`** (Volume 9, Section 3.45, fact (c) of the handbook). Let `Ω` be algebraically closed with a valuation `w`, and let `N` be a subfield whose valuation ring `w ∩ N` is henselian. Let `α` be separable over `N`, and let `β` be algebraic over `N` with `w(α - β) < w(α - α')` for each conjugate `α' ≠ α` of `α` over `N`, in multiplicative notation. Then `α ∈ N(β)`. The proof is the proof of `Singularity.krasner_of_valuation_invariant`. It uses that conjugates over the henselian field `N(β)` have the same values (`Singularity.valuation_aeval_eq_of_isConjRoot`). -/
+/-- **Krasner's lemma inside `Ω`** (Volume 9, Section 3.45, fact (c) of the handbook). Let `Ω` be algebraically closed with a valuation `w`, and let `N` be a subfield whose valuation ring `w ∩ N` is henselian. Let `α` be separable over `N`, and let `β` be algebraic over `N` with `w(α - β) < w(α - α')` for each conjugate `α' ≠ α` of `α` over `N`, in multiplicative notation. Then `α ∈ N(β)`. The proof is the proof of `Singularity.krasner_of_valuation_invariant`. It uses that conjugates over the henselian field `N(β)` have the same values (`Singularity.valuation_aeval_eq_of_isConjRoot`). This is also Theorem 5.3.4 of Volume 10, Krasner's lemma, with the algebraic closure `K̄` of the henselian field `K = N` taken inside `Ω`. -/
 theorem mem_adjoin_of_valuation_sub_lt (w : Valuation Ω Γ₀)
     [HenselianLocalRing (w.valuationSubring.comap (algebraMap N Ω))] {α β : Ω}
     (hα : IsSeparable N α) (hβ : IsAlgebraic N β)

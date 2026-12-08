@@ -4,6 +4,268 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.55 - 2026-12-09
+
+This release proves Propositions 1.2.10, 2.2.1 and 6.1.5, Corollary 6.1.8, Lemma 10.1.5, Proposition 9.4.2(b) and the bound j(Z) ≤ j(A) for closure frames.
+
+### Added
+- Proposition 1.2.10: an invertible ideal with snc support is a unit times a monomial with every exponent at least 1 (`OneBlowup.exists_eq_unit_mul_prod_pow_of_radical_eq`, `Frames/OneBlowupMain.lean`) (#2197).
+- Proposition 2.2.1: the Zariski-Riemann space is not Hausdorff (`ZariskiRiemann.not_t2Space_of_lt`, `Valuation/NotHausdorff.lean`) (#2200).
+- Proposition 6.1.5: the presentation of a chart of a blowup (`idealChartPresentation_surjective`, `idealChartPresentation_eq_zero_iff`, `Scheme/BlowupChartPresentation.lean`) (#2199).
+- Corollary 6.1.8: a sequence of blowups is one blowup (`IsBlowupSequenceIn.exists_isBlowup`, `Scheme/BlowupSequenceComposite.lean`) (#2201).
+- Proposition 9.4.2(b): the valid locus of three lines is the set of points not centred at the origin, contains w₀ and is not open (`validLocus_top_threeLines`, `not_isOpen_validLocus_top_threeLines`, `Control/ThreeLinesValid.lean`) (#2195).
+- Lemma 10.1.5: the PL functions form a rational vector lattice (`PatchingSystem.plSubmodule`, `Patching/PL.lean`) (#2198).
+- Proposition 11.2.3(2): j(Z) ≤ j(A) for closure frames (`ClosureFrame.j_le`, `Frames/ClosureFrame.lean`) (#2196).
+
+## 0.11.54 - 2026-12-09
+
+This release proves Theorem 3.3.4(a), Lemma 13.1.8(e) and Proposition 11.2.3(1), Theorem 19.2.6 for K = M(y), and the distance and power approximation of Example 15.3.8.
+
+### Added
+- Theorem 3.3.4(a): a finite p-basis B of K gives the basis db of Ω_K, Der(K, M) = M^B and dim Ω_K = pdeg K (`IsPBasis.kaehlerBasis`, `IsPBasis.derivationEquiv`, `IsPBasis.pDegree_eq_finrank_kaehlerDifferential`, `PBasis/Differentials.lean`) (#2190).
+- Proposition 11.2.3(1): n and j of cube frames and round frames (`Frames/CubeInvariants.lean`) (#2193).
+- Lemma 13.1.8(e): the exponents of a monomial in a monomial chart (`IsMonomialChart.mul_prod_zpow_mem_ring_iff`, `IsMonomialChart.isAdapted_mul_prod_zpow_iff`, `Chart/MonomialExponents.lean`) (#2191).
+- Example 15.3.8: δ = |x|^{1/p} is not in the value group, the power approximations (x, 1) and (x^p, 2), and pot = p (`distance_eq_rpow_rootExample`, `pot_rootExample`, `OneVariable/RootExample.lean`); the state, rds and μ are not yet in Lean (#2192).
+- Theorem 19.2.6 for K = M(y): Step 5 and the approximate additive flow of radius ρ (`tameCoordinate_isApproximateAdditiveFlow`, `Flows/Known/Tame.lean`); K finite separable over M(y) is not yet in Lean (#2189).
+
+## 0.11.53 - 2026-12-09
+
+This release proves Proposition 23.3.5 from the genus one facts cited in Appendix A, adds the computations of Example 16.5.5 and the bound n(Z) ≤ n(A) for closure frames, and removes the bare `import Mathlib` from every file but one.
+
+### Added
+- Example 16.5.5, the ramified Artin-Schreier example of the outside case, computations of steps 2 and 5 to 9 (`eval_eq_mul_sub_inv`, `absVal_sub_inv_artinSchreierExample`, `OneVariable/OutsideArtinSchreier.lean`) (#2184).
+- Proposition 23.3.5: W(s) ⊔ W(a₀) has no model over an F-finite separably placed subfield (`InfLaurent.not_descends_ellipticPair`, `exists_weierstrassModels_of_isPullback`, `AllFields/NoDescentSteps.lean`), from the cited A.6.4, A.6.8(a) to (c) and A.6.9(c) to (f) (#2185).
+- Proposition 11.2.3(2) for closure frames, n(Z) ≤ n(A) (`LinkFrame.ClosureFrame.n_le`, `Frames/ClosureFrame.lean`); m(Z) ≤ m(A) stays open (#2186).
+
+### Changed
+- Every file except `Algebra/CompletionCores.lean` imports the Mathlib modules it uses instead of `import Mathlib` (#2174).
+
+### Fixed
+- `Link/Divisorial.lean` names `IsLocalRing.maximalIdeal` in full, so it builds when its imports reach all of Mathlib (#2187).
+
+## 0.11.52 - 2026-12-09
+
+This release proves Proposition 13.5.1, the first claims of Proposition 19.3.2, the computations of Example 16.5.4, and the level 0 part of Worked example 20.4.6.
+
+### Added
+- Proposition 13.5.1: the rank one valuation O_w = (O_v)_q below a valuation of a function field (`exists_smallest_prime_ne_bot`, `le_ofPrime_of_ne_top`, `valuation_composite`, `Abhyankar/RankOne.lean`) (#2179).
+- Example 16.5.4, the p-th root example of the outside case, computations only (`secondCoord_eq`, `residue_secondCoord`, `absVal_div_sub_one`, `OneVariable/OutsideRoot.lean`) (#2180).
+- Proposition 19.3.2(a), (b) and the first claim of (c): initial-form p-bases (`exists_isInitialFormPBasis`, `valuation_sum_initialMonomial`, `linearIndependent_initialMonomial`, `Flows/PBasis.lean`); the extension to a p-basis, (d) and (e) stay open (#2181).
+- Worked example 20.4.6 at level 0: the chart C_0, its toric refinement, the torus flow and the rescaled translation (`Charts/Examples/CorankOneLevelZero.lean`) (#2182).
+
+## 0.11.51 - 2026-12-09
+
+This release proves Theorem 4.2.3, completes Proposition 9.3.8 from its cited inputs, adds the round frame and closure frames of Section 11.4, proves Example 18.5.3, and shows that the model of Statement C is large for every admissible field.
+
+### Added
+- Definition 11.4.5, the round frame A(θ, r) (`LinkFrame.roundFrame`, `isStable_roundFrame_of_le_criticalRadius`, `Frames/RoundFrame.lean`); Question 11.4.6 stays a hypothesis (#2169).
+- Definition 11.4.8, closure frames (`LinkFrame.ClosureFrame`, `Frames/ClosureFrame.lean`), and n(Z) + j(Z) < n(A) + j(A) (`ClosureFrame.n_add_j_lt`, Proposition 11.2.3(2)); n(Z) ≤ n(A) and m(Z) ≤ m(A) are not proved (#2171).
+- Theorem 4.2.3, valuative criteria for centres on models (`subsingleton_isCenter_of_isSeparated`, `existsUnique_isCenter_of_isProper`, `Valuation/ValuativeCriterion.lean`) (#2172).
+- Example 18.5.3: the radius drops through an Artin-Schreier extension (`CorankOne.radius_artinSchreierExtend_asElement`, `Flows/ArtinSchreierDrop.lean`) (#2173).
+- Lemma 8.4.7: a chart ring as a local ring of a normalized blowup (`Frames/ChartBlowup.lean`) (#2177).
+
+### Changed
+- Proposition 20.2.4: `isLarge_model` and `exists_isIsometric_of_isGaussTuple` take `[CharP k p]`, so they apply to every κ of Definition 20.2.1 (#2170).
+- Proposition 9.3.8(a): `exists_commonLogRefinement` now includes the factorization near the centres, so 9.3.8 is proved from its cited inputs (#2176).
+
+### Fixed
+- One `valuation_comap_lt_one_iff`, in `Valuation/DecompositionField.lean`; the copies in `CenterBlowup` and `InertiaField` are removed (#2175).
+
+## 0.11.50 - 2026-12-09
+
+This release proves Propositions 19.2.2, 18.4.4, 9.3.8 and 4.2.4(a), proves Proposition 4.7.5 from the hypotheses of its datum, and proves Steps 2 to 4 of Proposition 23.3.5 for one component.
+
+### Added
+- Proposition 19.2.2: a thick valuation with discrete value group is Abhyankar (`rank_add_trdeg_eq_of_isAbsolutelyThick_of_discrete`, `Flows/Known/Discrete.lean`) (#2162).
+- Proposition 18.4.4: the seven forms of absolute thickness for the completion (`isThick_tfae_completion`, `Flows/ThickCompletion.lean`) (#2163).
+- Proposition 9.3.8: common log refinements (`exists_commonLogRefinement`, `Control/CommonRefinement.lean`) (#2164).
+- Proposition 4.7.5, parts (a) to (d), from the hypotheses of `IsE3Datum` (`Valuation/PerfectHullDefect.lean`); the construction of the perfect hull, its henselization and the completion is not formalized, and parts (c) and (d) use `RamificationTheory` (A.4.12) (#2165).
+- Proposition 4.2.4: centres under blowups (`Monomialization/Valuation/CenterBlowup.lean`); part (a) in full, part (b) for the charts as subrings of the function field (#2166).
+- Proposition 23.3.5, Steps 2 to 4 for one component (`exists_isPullback_of_isClosed_range`, `exists_variableChange_of_isPullback`, `AllFields/NoDescentSteps.lean`), with no new named inputs (#2167).
+
+## 0.11.49 - 2026-12-09
+
+This release proves Propositions 9.3.5(1) and (2) and Proposition 4.7.4, Steps 1 to 7 of Example 21.1.9, the criterion m(A) = 0 of Section 11.4, and the base change of the projective Weierstrass cubic used in Proposition 23.3.5.
+
+### Added
+- Section 11.4: m(A) = 0 if and only if trdeg_k K is at most the orbit rank on V(π) (`m_eq_zero_iff`); Question 11.4.7 stays a hypothesis (#2155).
+- Example 21.1.9, Steps 1 to 7 (`Charts/Examples/AbhyankarPoint.lean`), with general monomial chart results and `Charts.isStableAt_of_model_eq_adjoin` (Lemma 21.1.7(d) checked on generators); the construction of the datum is not formalized; no named inputs (#2156).
+- Propositions 9.3.5(1) and (2) in book form: the step is an admissible log refinement (`Control/StepRefinement.lean`) (#2157).
+- Proposition 4.7.4: a perfect field has only independent defect, and in rank one the distance is 0⁻ (`isIndependentDefectExtension_of_perfectRing`, `distanceCut_eq_Iio_of_perfectRing`) (#2158).
+- Section 23.3: the projective Weierstrass cubic commutes with base change (`isPullback_weierstrassBaseChange`, `AllFields/WeierstrassBaseChange.lean`), for Steps 2 to 4 of Proposition 23.3.5; no named inputs (#2159).
+
+### Fixed
+- formalization.yaml records the critical radius results of Definition 11.4.3, the codimension zero reading `m_eq_zero_iff` with Question 11.4.7 as its hypothesis, and `frameSystemOf` (#2160).
+
+## 0.11.48 - 2026-12-09
+
+This release proves Theorem 4.1.5, Proposition 20.2.2(c), Proposition 6.2.11(1) for any ring, the transcendence degree of the exchanged field, that the patching system of a frame is a frame system, and adds the critical radius and the cited genus one inputs of Section 23.3.
+
+### Added
+- Proposition 20.2.2(c): isometric embeddings of fields of countable transcendence degree into the model (`Charts.exists_algHom_absVal_eq`, with the general `Charts.nonempty_algHom_of_trdeg_le`) (#2147).
+- Theorem 4.1.5, Chevalley's extension theorem in the form of the book (#2148).
+- Definition 16.6.2: the exchanged field has transcendence degree d (`trdeg_insideExchangedField`) (#2149).
+- The patching system of a frame is a frame system (`frameSystemOf`, `Frames/FrameSystemExists.lean`) (#2150).
+- Section 23.3: the genus as dim H^0(Omega^1), the point at infinity of a Weierstrass curve, and the cited inputs A.6.8(a) to (c) and A.6.9(c) to (f) (`AllFields/GenusOne.lean`) (#2151).
+- Proposition 6.2.11(1) for any ring R, in isomorphism form (`exists_iso_blowupScheme_subalgebra`); the `IsBlowup` forms keep R Noetherian and are derived from it (#2152).
+- Definition 11.4.3, the critical radius (`Frames/CriticalRadius.lean`) (#2153).
+
+## 0.11.47 - 2026-12-09
+
+This release completes Sections 4.3 to 4.7 with Theorem 4.6.4(c), proves Theorem 5.3.7 from the inputs of (I1), Proposition 19.2.9, part P4 of Proposition 11.4.1 and the value equality of Proposition 9.3.3.
+
+### Added
+- Proposition 9.3.3, the value equality |Tc_{I'}(J)|_w = |Tc_I(J)|_w (`norm_taylorCoeffIdeal_eq_of_isLogRefinement`) (#2142).
+- Proposition 6.1.4(1) over an affine base for an ideal of finite type, with no Noetherian hypothesis (`isProjOver_blowupSchemeToSpec_of_fg`), and documentation of why the blowup statements keep X locally Noetherian (#2124).
+- Proposition 11.4.1, P4 from (R2) for the patching system of a frame (`LinkFrame.FrameSystem.localBoxAt`, `Frames/LocalBox.lean`) (#2143).
+- Theorem 5.3.7, Ax, Sen and Tate in characteristic p (`Charts/AxSenTate.lean`), under the named inputs of (I1) (#2123).
+- Proposition 19.2.9, the shape of the hypotheses of Statement F in small dimension (`shape_of_rank_add_trdeg_lt`, `Flows/Known/Shape.lean`) (#2144).
+- Theorem 4.6.4(c): the isomorphism of valued fields K(T) onto K(b) and the uniqueness of the valuation of K(T) (`Valuation/KaplanskyExtension.lean`) (#2145).
+
+### Changed
+- `LinkFrame.FrameSystem` drops the field `localBoxAt`, now proved, and gains the pin `link_proj` (#2143).
+
+## 0.11.46 - 2026-12-09
+
+This release completes Section 4.7, proves Lemma 11.1.2, Proposition 6.2.11(3) from cited inputs and the precise form of Proposition 19.2.1, and adds the discs of Section 5.3.
+
+### Added
+- Definition 4.7.2 does not depend on the generator (`Valuation/Distance.lean`), and Definition 16.1.1 agrees with Definition 4.7.2 in rank one (`OneVariable/Defect.lean`) (#2137).
+- Lemma 11.1.2(3) and (5): the Laurent ring and quotients over torus stable affine opens. Parts (1) and the directness in (2) are fields of `LinkFrame`, proved by each constructor (#2138).
+- Proposition 6.2.11(3) (`IsNormalization.exists_isBlowup`, `Scheme/NormalizationIsBlowup.lean`): the finite normalization of an integral scheme quasi-projective over a Noetherian ring is a blowup, from the cited inputs `ProjectiveBirationalIsBlowup` (Proposition 6.1.9, A.2.2) and `FiniteIsProjectiveHom` (A.2.3) (#2139).
+- Proposition 19.2.1, precise form (`rank_add_trdeg_eq_of_trdeg_le_one`, `Flows/Known/TrdegOne.lean`): corank zero in transcendence degree at most one (#2140).
+- Definition 5.3.2, the closed and open discs; Theorem 5.3.4 pointed to Lean; Theorem 5.3.6(a) for every radius R at least rho' (#2110).
+
+## 0.11.45 - 2026-12-09
+
+This release proves Theorem 3.2.7(ii), the last clause of Proposition 6.1.7, Proposition 18.4.5 and Proposition 19.2.4(b), and fixes the statement hash of StableChart.
+
+### Added
+- Theorem 3.2.7(ii) (`PBasis/MacLane.lean`): K/k is separable if and only if K tensor k^(1/p) is reduced (#2131).
+- Proposition 6.1.7, last clause (`IsBlowup.map_compositeIdeal_ideal`, `Scheme/BlowupPushforward.lean`): the ideal of a composite of blowups, with p_*O = O on affine opens (`IsBlowup.bijective_app`) (#2133).
+- Proposition 19.2.4(b) (`Flows/FrobeniusExtension.lean`): uniqueness of the extension, the defect under the hypotheses of the book, nonnegativity of the defect, and the defectless criterion (#2134).
+- Proposition 18.4.5 (`Flows/Divisorial.lean`): divisorial valuations of fields in Omega over a perfect field have rational rank one, are discrete of rank one, are thick, and have bounded derivations (#2135).
+
+### Fixed
+- The statement hash of `Statements/StableChart.lean` after the restatement of fullness with the logarithmic Jacobian in Kähler differentials in #2106 (#2132).
+
+## 0.11.44 - 2026-12-09
+
+This release proves Steps 2 to 5 of Proposition 17.2.13 and the first part of Lemma 8.2.4.
+
+### Added
+- Proposition 17.2.13, Steps 2 and 3 (`Monomialization.exists_monomial_of_resolves`, `MainTheorem/MonomialFromResolution.lean`): an affine model in V with regular local ring at the centre, where each element of a finite set is a unit times a Laurent monomial (#2127).
+- Lemma 8.2.4(1) (`IsBoundaryPair.blowup`): the blowup of a boundary pair along an ideal in the boundary is integral, projective, and an isomorphism off the boundary (#2128).
+- Proposition 17.2.13, Steps 4 and 5 (`Monomialization.exists_isMonomialChart_of_isRegularSystemOfParameters`, `Monomialization/Chart/FromRegular.lean`): a monomial chart from a regular system of parameters whose values span the rational rank, given elements with independent residues (#2129).
+
+## 0.11.43 - 2026-12-09
+
+Theorem 5.2.5(a) and Proposition 14.1.1(b) are proved: isometric embeddings into the Hahn field, under the cited Kaplansky uniqueness theorem and Krull's bound. Theorem 18.2.4 is proved for a p-basis of any cardinality, and Theorem 4.7.3 is complete in general rank. Proposition 7.5.4(3) is stated.
+
+### Added
+
+- Chapter 3: Corollary 3.2.10, separably generated extensions are separable (#2122).
+- Chapter 4: Theorem 4.7.3(b) and (c), the classification of Artin-Schreier defect extensions, with (c) under the cited ramification theory (#2119).
+- Chapter 5: Theorem 5.2.5(a), with Proposition 14.1.1(b) (#2114).
+- Chapter 7: the statement of Proposition 7.5.4(3), `ToricResolution`, not yet proved (#2125).
+- Chapter 16: Definition 16.5.3, the basis check and algebraic independence of the exchanged coordinates (#2121).
+- Chapter 18: Theorem 18.2.4 for a p-basis of any cardinality (#2120).
+
+## 0.11.42 - 2026-12-09
+
+Step 2 of Theorem 9.1.4 is proved, so the named hypothesis LogPBasisAt is gone. Proposition 3.2.5, Lemma 8.4.4 and Example 19.2.8 are proved in full, and Lemma 11.1.2 has parts (2) and (5).
+
+### Added
+
+- Chapter 3: Proposition 3.2.5, p-bases over a perfect field are separating transcendence bases, and pdeg equals the transcendence degree (#2109).
+- Chapter 4: Definitions 4.7.1 and 4.7.2 and Theorem 4.7.3(a) in general rank, with no named input (#2108).
+- Chapter 8: Lemma 8.4.4(4), so Lemma 8.4.4 is complete (#2117).
+- Chapter 11: Lemma 11.1.2(2) and (5), the weight spaces are lines over K^T (#2111).
+- Chapter 18: a p-basis of any cardinality has bijective relative Frobenius, the first step of Theorem 18.2.4 for an infinite p-basis (#2113).
+- Chapter 19: Example 19.2.8, the degree and defect of K over K^p, with the defect formula of Proposition 19.2.4(b) (#2112).
+
+### Changed
+
+- Theorem 9.1.4, Step 2 is proved at the stalks, and the named hypothesis `LogPBasisAt` is deleted (#2115).
+- `scripts/layout.py` checks that `Singularity/Patching` imports only Mathlib and other Patching modules (#2116).
+
+## 0.11.41 - 2026-12-09
+
+Appendix A.1.16 is proved: a Noetherian local domain that is not a field is dominated by a discrete valuation ring. Proposition 8.2.2(2) is proved under the cited Appendix A.2.3. Definition 8.3.4 holds over any field with a rank one absolute value, and the second sentence of Corollary 14.4.3 is proved.
+
+### Added
+
+- Appendix A: A.1.16, through valuation rings over Noetherian domains of dimension at most one (#2104, #2105).
+- Chapter 8: Proposition 8.2.2(2), rho is projective, under the named hypothesis `FiniteCompProjOver` for the cited Appendix A.2.3 [EGA2, (6.1.11) and 5.5.5(ii)] (#2101); the vocabulary of Definition 8.3.4 for any field over k with a rank one absolute value trivial on k (#2106).
+- Chapter 14: the second sentence of Corollary 14.4.3 and the last sentence of Theorem 14.4.1 (#2087).
+
+### Fixed
+
+- `IsFull` now uses the log-Jacobian matrix in Kähler differentials as in Definition 8.3.4. It used the inverse matrix before, and `isFull_iff_logDual` relates it to the dual derivation form of 20.1.6(b) (#2106).
+
+## 0.11.40 - 2026-12-09
+
+Proposition 17.2.12 is proved for every theta and G satisfying Lemma 13.3.3(c), and Corollary 17.2.14 is stated in the book's form. Proposition 6.1.4(1) is proved: blowups are projective. Example 21.2.2 no longer needs the hypothesis |1 + a_l| = 1.
+
+### Added
+
+- Chapter 6: projective morphisms over an affine base and locally, with Proposition 6.1.4(1), blowups are projective (#2096).
+- Chapter 7: the toric morphism from the toric variety of a regular fan to U_sigma, toward Proposition 7.5.4(3) (#2100).
+- Chapter 17: Corollary 17.2.14 in the book's form, with no bounded derivations, from the cited A.7.1, A.7.2 and A.7.3 and from Lemma 17.2.13 (#2099); Proposition 17.2.12 for every theta and G satisfying Lemma 13.3.3(c) (#2102).
+
+### Changed
+
+- Example 21.2.2: Step 4 derives |1 + a_l| = 1 from the isometry, so the hypothesis is dropped (#2098).
+
+## 0.11.39 - 2026-12-09
+
+Definition 7.6.1 is proved: the divisorial point of a prime divisor exists and is unique. Proposition 20.2.4 is proved: the model over a Hahn field is large. Definition 8.3.1 now works over any commutative ring.
+
+### Added
+
+- Chapter 7: the divisorial point w_E of Definition 7.6.1, built from the valuation ring at the generic point of E (#2093); the toric variety of a regular fan, glued from its affine charts, toward Proposition 7.5.4(3) (#2092).
+- Chapter 20: Proposition 20.2.4, the model is large, with the cited Kaplansky uniqueness theorem (A.4.15) and conjugation theorem (A.4.8) (#2094).
+
+### Changed
+
+- Definition 8.3.1: unit monomials over any commutative ring, so the regular local ring of the book is covered (#2095).
+
+## 0.11.38 - 2026-12-09
+
+Theorem 7.6.3 is proved in full: blowups and normalized blowups are models, with the homeomorphism of links. Proposition 17.6.2 is complete. Theorem 7.2.3(1) and (2), Proposition 8.2.2(3) with its isomorphism claims, Corollary 4.5.4 and Proposition 4.6.7 are proved.
+
+### Added
+
+- Chapter 4: Corollary 4.5.4, tame extensions, and Proposition 4.6.7, algebraically maximal and defectless fields, with the named input HenselizationProperties for 4.6.7(a) (#2089).
+- Chapter 7: Theorem 7.2.3(1) and (2), monomial seminorms on a regular local ring are valuations, with the Cohen expansion proved (#2085); Theorem 7.6.3, blowups and normalized blowups are models (#2086).
+- Chapter 8: Proposition 8.2.2(3) and the isomorphism claims, for any pair (#2076).
+- Chapter 11: the cube frame of a link frame for no variables (#2090).
+- Chapter 17: Proposition 17.6.2(b), absolute thickness in transcendence degree one (#2077).
+
+### Changed
+
+- The named input `RamificationTheory` also states parts (c) and (d) of Theorem 4.5.3 (#2089).
+
+### Fixed
+
+- The statement hashes of `Statements/Codim.lean` and `Statements/PropertyR.lean` (#2088).
+
+## 0.11.37 - 2026-12-09
+
+Proposition 13.3.2 is proved in full, including the converse of (H3), so all of Section 13.3 is in Lean. Proposition 14.3.5 no longer takes henselization invariance as an argument. Theorem 5.2.5(b) is assembled from its four steps, and Proposition 11.3.3 has the book's bound.
+
+### Added
+
+- Chapter 4: Lemma 4.4.7, valuation bases, and Corollary 4.4.8, best approximation in defectless extensions (#2083).
+- Chapter 5: Theorem 5.2.5(b), isometric embeddings of subfields of countable transcendence degree extend to isometric automorphisms of the model, with KaplanskyUniqueness and ConjugationTheorem as named inputs (#2081).
+- Chapter 11: Proposition 11.3.3 with the bound max(1, n(A) + j(A)), and the bound m(A) <= n(A) + j(A) of Definition 11.1.10 (#2080).
+- Chapter 13: Proposition 13.1.10(b), isometric isomorphisms keep local monomialization (#2079); Proposition 13.3.2 (H3), henselian subfields of the big field by conjugates, both directions (#2078).
+- Chapter 14: Proposition 14.3.5, parts (a) and (b) in both directions (#2082).
+
+### Changed
+
+- `oneVariableProperty_of_states` no longer takes `HenselizationInvariance` as an argument; it uses Theorem 13.3.7 (#2082).
+
 ## 0.11.36 - 2026-12-09
 
 Theorem 13.3.7, henselization invariance, is proved, and the named input henselizationInvariance is gone from the hypotheses of local monomialization. Proposition 13.3.4 and Proposition 13.4.2(a), (b) now have the book's form. Proposition 17.6.2(a) is complete, and Lemma 8.4.4 parts 1 to 3 are proved.

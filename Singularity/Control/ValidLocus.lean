@@ -88,7 +88,7 @@ theorem isOpen_logRegularLocus_comap {p : ℕ} [Fact p.Prime] (hK : KatoChartNea
   exact Set.univ_nonempty.ne_empty hn
 
 /-- Proposition 9.4.2(a) of Volume 10 of the handbook, the second claim: for a normalized blowup `g : X_I ⟶ X` along `I`, the valid locus `Val(I)` is the set of points `w` of `L(X, π)` whose centre on `X_I` lies in the log regular locus `U` of `X_I` for `π 𝒪_{X_I}`, that is, `Val(I) = red_{X_I}⁻¹(U)`. By Proposition 9.2.5(4) (`isGoodAt_iff_isLogRegular`) `I` is good at `w` if and only if the centre of a point over `w` on some normalized blowup along `I` is log regular, and two normalized blowups are isomorphic over `X` (`IsNormalizedBlowup.exists_iso`). -/
-theorem validLocus_eq_setOf_liesOver {p : ℕ} [Fact p.Prime] (hP : LogPBasisAt.{u} p)
+theorem validLocus_eq_setOf_liesOver {p : ℕ} [Fact p.Prime]
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k))
     [LocallyOfFiniteType h] [QuasiCompact h] [IsLocallyNoetherian X] {π I : X.IdealSheafData}
     (hπ : IsNowhereDense (π.support : Set X)) (hI : IsAdmissible π I) {Z : Scheme.{u}}
@@ -97,7 +97,7 @@ theorem validLocus_eq_setOf_liesOver {p : ℕ} [Fact p.Prime] (hP : LogPBasisAt.
       v.centre ∈ logRegularLocus (π.comap g)} := by
   ext w
   change IsGoodAt p π I w.toBethPoint ↔ _
-  rw [isGoodAt_iff_isLogRegular hP k hk h]
+  rw [isGoodAt_iff_isLogRegular k hk h]
   constructor
   · rintro ⟨Y, f, hf, w', hw', hR⟩
     obtain ⟨e, he⟩ := hf.exists_iso (hπ.mono hI) hg
@@ -114,7 +114,7 @@ theorem validLocus_eq_setOf_liesOver {p : ℕ} [Fact p.Prime] (hP : LogPBasisAt.
 
 /-- Proposition 9.4.2(a) of Volume 10 of the handbook: the valid locus `Val(I)` is closed in `L(X, π)`, for `X` an integral normal locally Noetherian scheme of finite type over an F-finite field of characteristic `p`, `π` with nowhere dense support and `I` admissible for `π`. Take a normalized blowup `g : X_I ⟶ X` along `I` (Theorem 6.2.4). Then `Val(I) = red_{X_I}⁻¹(U)` with `U` open (`validLocus_eq_setOf_liesOver`, `isOpen_logRegularLocus_comap`), and `g` is proper and an isomorphism off `V(π)`, so the tube of `U` is closed (Proposition 7.3.8(2), `LinkPoint.isClosed_setOf_liesOver_centre_mem`). -/
 theorem isClosed_validLocus {p : ℕ} [Fact p.Prime] (hK : KatoChartNear.{u} p)
-    (hP : LogPBasisAt.{u} p) (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p)
+    (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p)
     (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] [QuasiCompact h] [IsIntegral X]
     [IsLocallyNoetherian X] (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x))
     {π I : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X)) (hI : IsAdmissible π I) :
@@ -127,7 +127,7 @@ theorem isClosed_validLocus {p : ℕ} [Fact p.Prime] (hK : KatoChartNear.{u} p)
   have := hg.isIso_restrict_supportCompl hX
   have : CompactSpace Z := QuasiCompact.compactSpace_of_compactSpace g
   have hsub : (π.support : Set X)ᶜ ⊆ supportCompl I := fun x hx hxI => hx (hI hxI)
-  rw [validLocus_eq_setOf_liesOver hP k hk h hπ hI hg]
+  rw [validLocus_eq_setOf_liesOver k hk h hπ hI hg]
   exact LinkPoint.isClosed_setOf_liesOver_centre_mem g hsub
     (isOpen_logRegularLocus_comap hK k hk h hπ hg)
 

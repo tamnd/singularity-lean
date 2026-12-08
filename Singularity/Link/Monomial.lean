@@ -14,7 +14,7 @@ In the book, `S` is the localization `R_{𝔭_α}` of a regular local ring `R` c
 
 We define `|f|_α` directly as the infimum of `e^{-t}` over the `t ≥ 0` with `f ∈ I_t`. The set of such `t` contains `0`, since `I_0` contains the empty monomial `1`, so this infimum is `e^{-ν_α(f)}`, and it is `0` when `ν_α(f) = ∞`.
 
-That `|·|_α` is a multiplicative seminorm when `S` is as in the book is Theorem 7.2.3.
+That `|·|_α` is a multiplicative seminorm when `S` is as in the book is Theorem 7.2.3. Its parts (1) and (2) are proved in `Singularity/Link/MonomialValuation.lean`: for a regular system of parameters `z` of a regular local ring `R` containing a field, `|·|_α` is multiplicative and ultrametric on `R` (`monomialNorm_mul_of_hasPowerSeriesExpansion`) and on `S = R_{𝔭_α}` (`monomialSeminorm`), and it extends to an absolute value of the fraction field (`monomialAbsoluteValue`).
 
 ## Main definitions
 

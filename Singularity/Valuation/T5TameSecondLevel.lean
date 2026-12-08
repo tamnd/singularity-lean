@@ -715,7 +715,7 @@ theorem exists_artinSchreier_tower (hp : p.Prime) (hW : W.comap (algebraMap F Ω
     let ιN : k →+* N' := (algebraMap k Ω).codRestrict N' fun e => (N ⊔ Y).algebraMap_mem e
     have : IsAlgClosed (IsLocalRing.ResidueField
         (W.valuation.comap (algebraMap N' Ω)).valuationSubring) := by
-      refine isAlgClosed_residueField _ ιN (fun e => ?_) fun u hu => ?_
+      refine Charts.isAlgClosed_residueField_of_representatives _ ιN (fun e => ?_) fun u hu => ?_
       · rcases eq_or_ne e 0 with rfl | he
         · rw [map_zero, map_zero]
           exact zero_le_one

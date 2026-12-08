@@ -330,7 +330,7 @@ theorem hasPropertyM_of_pow_eq {k K L : Type u} [Field k] [IsAlgClosed k] [Field
     obtain ⟨u, a, hu, hwu, -⟩ := hZB w (Finset.mem_union_left _ hw)
     have heu : IsUnit (⟨e, he⟩ : B) := hBst.isUnit_of_valuation_eq_one hev
     refine IsUnitMonomial.isMonomial hinj' ⟨(hu.mul heu).unit, a, ?_⟩
-    rw [IsUnit.unit_spec, Subalgebra.coe_mul, hwu]
+    rw [IsUnit.unit_spec, map_mul, Subalgebra.algebraMap_apply, Subalgebra.algebraMap_apply, hwu]
     show (u : L) * laurentMonomial (fun i => (x' i : L)) a * e =
       (u : L) * e * laurentMonomial (fun i => (x' i : L)) a
     ring

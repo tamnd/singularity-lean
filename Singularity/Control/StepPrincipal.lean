@@ -15,7 +15,7 @@ Let `g : Z ⟶ X` be a normalized blowup along `s`, `T` an ideal sheaf on `Z` wh
 2. If `J R' = (a)`, then `a` is a boundary section of `R'` because `J` is admissible, so `Tc_{R'}(J R') = J R'` (Lemma 9.3.1(i), `taylorCoeffIdeal_span_singleton`).
 3. By Proposition 9.3.3, `Tc_{R'}(J R') = Tc_R(J) R'`, and the map `R → R'` preserves values, so `|Tc_R(J)|_w = |Tc_{R'}(J R')|_w = |J R'|_w = |J R|_w`, which is `s ▷_w J`.
 
-The inputs are the ones of `taylorValueTransfer`: Kato's results `KatoBoundarySections` (Lemma 9.1.8) and `KatoLogRefinement` (Proposition 9.1.2(c)), and Step 2 of the proof of Theorem 9.1.4 as `LogPBasisAt p`, which also gives Lemma 9.1.6(3).
+The inputs are the ones of `taylorValueTransfer`: Kato's results `KatoBoundarySections` (Lemma 9.1.8) and `KatoLogRefinement` (Proposition 9.1.2(c)); Theorem 9.1.4 (`hasLogLifting_comap`) and Lemma 9.1.6(3) are proved.
 
 ## Main results
 
@@ -33,7 +33,7 @@ variable {X : Scheme.{u}} {p : ℕ}
 /-- Proposition 9.3.5(3) of Volume 10 of the handbook, the "if" half. Let `X` be a Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `J` admissible for `π`, `g : Z ⟶ X` a normalized blowup along `s`, `T` an ideal sheaf on `Z` whose stalk at every point with a log chart is the Taylor coefficient ideal of `J` (Proposition 9.3.5(1)), `ρ : Y ⟶ Z` a normalized blowup along `T`, and `w'` a point of `Y` over `w`. If the local ring `R` of `Z` at the image of the centre of `w'` has a log chart, that is `R` is log regular, and the inverse image `J R'` at the centre of `w'` is principal, then `s ▷_w J`. -/
 theorem controlsAt_of_isPrincipal [Fact p.Prime] [IsNoetherian X] (k : Type u) [Field k]
     [CharP k p] (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h]
-    [QuasiCompact h] (hK : KatoBoundarySections.{u}) (hP : LogPBasisAt.{u} p)
+    [QuasiCompact h] (hK : KatoBoundarySections.{u})
     (hR : KatoLogRefinement.{u})
     {π s J : X.IdealSheafData} (hJ : IsAdmissible π J) {w : BethPoint X} {Z : Scheme.{u}}
     {g : Z ⟶ X} (hg : IsNormalizedBlowup g s) {T : Z.IdealSheafData}
@@ -58,16 +58,16 @@ theorem controlsAt_of_isPrincipal [Fact p.Prime] [IsNoetherian X] (k : Type u) [
     exact BethPoint.liesOver_comap g _
   -- Lifts of `p`-bases, the lifting property and the log Taylor map of `R`.
   obtain ⟨n, b, hb⟩ := exists_isAbsolutePBasis_lift k hk (g ≫ h) (ρ w'.centre)
-  have hL := hasLogLifting_of_logPBasisAt_comap hP k hk (g ≫ h) hg.isNormal g π _ C b hb
+  have hL := hasLogLifting_comap k hk (g ≫ h) (fun y => (hg.isNormal y).1) g π _ C b hb
   obtain ⟨τ, hτ, -⟩ := C.existsUnique_isLogTaylorMap hL (natCast_eq_zero_stalk k (g ≫ h) _)
   -- Step 1: `R → R'` is a log refinement map.
   have hTτ := hT _ C n b hb τ hτ
   obtain ⟨C', hψ⟩ := hR Z hg.isNormal g π T Y ρ hρ w'.centre C
     {e | e ∈ taylorCoeffIdeal τ (pullbackIdealAt g J (ρ w'.centre)) ∧ ∃ a, C.mono a = e}
     (by rintro _ ⟨-, a, rfl⟩; exact C.le_radical_span_mono a)
-    (by rw [hTτ]; exact taylorCoeffIdeal_eq_span_mono hP k hk (g ≫ h) hg.isNormal g π _ C b hb hτ _)
+    (by rw [hTτ]; exact taylorCoeffIdeal_eq_span_mono k hk (g ≫ h) hg.isNormal g π _ C b hb hτ _)
   obtain ⟨n', b', hb'⟩ := exists_isAbsolutePBasis_lift k hk (ρ ≫ g ≫ h) w'.centre
-  have hL' := hasLogLifting_of_logPBasisAt_comap hP k hk (ρ ≫ g ≫ h) hρ.isNormal (ρ ≫ g) π _ C'
+  have hL' := hasLogLifting_comap k hk (ρ ≫ g ≫ h) (fun y => (hρ.isNormal y).1) (ρ ≫ g) π _ C'
     b' hb'
   obtain ⟨τ', hτ', -⟩ := C'.existsUnique_isLogTaylorMap hL'
     (natCast_eq_zero_stalk k (ρ ≫ g ≫ h) _)

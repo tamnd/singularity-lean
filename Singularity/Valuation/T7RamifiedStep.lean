@@ -26,6 +26,7 @@ The setting is the setting of Section 3.50 of the handbook: `k` is an algebraica
 * `Singularity.GoodRingMonomialOfPropertyM`: Lemma 3.50.6 of the handbook for `A = k`. The property M gives a good ring on which each element of a finite set `Z` is a monomial in `x` times a unit.
 * `Singularity.PropertyMOfGoodRing`: Proposition 3.50.7 of the handbook, statement 2 gives statement 1. A good ring gives the property M. This is Proposition 3.50.5 with Lemma 3.45.8 and Theorem 3.47.2.
 * `Singularity.GoodRingLeHenselization`: Proposition 3.50.5 of the handbook, the embedding. If `A` is a good ring of `K` with parameters `(x, t)`, then `K` lies in the henselization of `k(x, t)`.
+* `Singularity.T7RamifiedStep.IsUnitMonomial`: Definition 8.3.1 of Volume 10. An element of `L` is a unit of a ring `R` times a Laurent monomial in `x`. The ring `R` is any commutative ring with a map to `L`.
 
 ## Main results
 
@@ -191,56 +192,63 @@ end Monomials
 
 section UnitMonomials
 
-variable {k L : Type*} [Field k] [Field L] [Algebra k L] {ι : Type*} [Fintype ι]
-  {A : Subalgebra k L} {x : ι → L}
+variable {L : Type*} [Field L] {ι : Type*} [Fintype ι] {R : Type*} [CommRing R] [Algebra R L]
+  {x : ι → L}
 
-/-- The element `y` of `L` is a unit of `A` times a Laurent monomial in `x`: `y = w x ^ e` with `w ∈ Aˣ` and `e ∈ ℤ ^ ι`. -/
-def IsUnitMonomial (A : Subalgebra k L) (x : ι → L) (y : L) : Prop :=
-  ∃ (w : Aˣ) (e : ι → ℤ), y = ((w : A) : L) * laurentMonomial x e
+/-- **Definition 8.3.1 of Volume 10, the units times Laurent monomials.** Let `R` be a commutative ring with a map to the field `L`. The element `y` of `L` is a unit of `R` times a Laurent monomial in `x`: `y = w x ^ e` with `w ∈ Rˣ` and `e ∈ ℤ ^ ι`. In the book `R` is a regular local ring with fraction field `L` and `x` is a regular system of parameters of `R`. The definition needs neither. For a `k`-subalgebra `A` of `L`, the map `A → L` is the inclusion (`Subalgebra.algebraMap_apply`). -/
+def IsUnitMonomial (R : Type*) [CommRing R] [Algebra R L] (x : ι → L) (y : L) : Prop :=
+  ∃ (w : Rˣ) (e : ι → ℤ), y = algebraMap R L w * laurentMonomial x e
 
-/-- The image in `L` of a power of a unit of `A` is the power of the image. -/
-theorem coe_units_zpow (w : Aˣ) (n : ℤ) : (((w ^ n : Aˣ) : A) : L) = ((w : A) : L) ^ n := by
-  have h := congrArg Units.val (map_zpow (Units.map (A.val : A →* L)) w n)
+/-- The image in `L` of a power of a unit of `R` is the power of the image. -/
+theorem algebraMap_units_zpow (w : Rˣ) (n : ℤ) :
+    algebraMap R L ((w ^ n : Rˣ) : R) = algebraMap R L (w : R) ^ n := by
+  have h := congrArg Units.val (map_zpow (Units.map (algebraMap R L : R →* L)) w n)
   rw [Units.val_zpow_eq_zpow_val, Units.coe_map, Units.coe_map] at h
   exact h
 
-theorem IsUnitMonomial.of_isUnit {w : A} (hw : IsUnit w) : IsUnitMonomial A x (w : L) :=
+/-- The image in `L` of a power of a unit of a subalgebra `A` is the power of the image. -/
+theorem coe_units_zpow {k : Type*} [Field k] [Algebra k L] {A : Subalgebra k L} (w : Aˣ) (n : ℤ) :
+    (((w ^ n : Aˣ) : A) : L) = ((w : A) : L) ^ n :=
+  algebraMap_units_zpow (R := A) w n
+
+theorem IsUnitMonomial.of_isUnit {w : R} (hw : IsUnit w) :
+    IsUnitMonomial R x (algebraMap R L w) :=
   ⟨hw.unit, 0, by rw [laurentMonomial_zero, mul_one, IsUnit.unit_spec]⟩
 
-theorem IsUnitMonomial.one : IsUnitMonomial A x 1 := by
-  simpa using IsUnitMonomial.of_isUnit (A := A) (x := x) isUnit_one
+theorem IsUnitMonomial.one : IsUnitMonomial R x 1 :=
+  ⟨1, 0, by rw [laurentMonomial_zero, Units.val_one, map_one, mul_one]⟩
 
-theorem IsUnitMonomial.single [DecidableEq ι] (i : ι) : IsUnitMonomial A x (x i) :=
-  ⟨1, Pi.single i 1, by rw [laurentMonomial_single, Units.val_one, OneMemClass.coe_one, one_mul]⟩
+theorem IsUnitMonomial.single [DecidableEq ι] (i : ι) : IsUnitMonomial R x (x i) :=
+  ⟨1, Pi.single i 1, by rw [laurentMonomial_single, Units.val_one, map_one, one_mul]⟩
 
-theorem IsUnitMonomial.mul (hx : ∀ i, x i ≠ 0) {y y' : L} (h : IsUnitMonomial A x y)
-    (h' : IsUnitMonomial A x y') : IsUnitMonomial A x (y * y') := by
+theorem IsUnitMonomial.mul (hx : ∀ i, x i ≠ 0) {y y' : L} (h : IsUnitMonomial R x y)
+    (h' : IsUnitMonomial R x y') : IsUnitMonomial R x (y * y') := by
   obtain ⟨w, e, rfl⟩ := h
   obtain ⟨w', e', rfl⟩ := h'
   refine ⟨w * w', e + e', ?_⟩
-  rw [laurentMonomial_add hx, Units.val_mul, Subalgebra.coe_mul]
+  rw [laurentMonomial_add hx, Units.val_mul, map_mul]
   ring
 
-theorem IsUnitMonomial.zpow {y : L} (h : IsUnitMonomial A x y) (n : ℤ) :
-    IsUnitMonomial A x (y ^ n) := by
+theorem IsUnitMonomial.zpow {y : L} (h : IsUnitMonomial R x y) (n : ℤ) :
+    IsUnitMonomial R x (y ^ n) := by
   obtain ⟨w, e, rfl⟩ := h
   refine ⟨w ^ n, n • e, ?_⟩
-  rw [laurentMonomial_zsmul, mul_zpow, coe_units_zpow]
+  rw [laurentMonomial_zsmul, mul_zpow, algebraMap_units_zpow]
 
-theorem IsUnitMonomial.pow {y : L} (h : IsUnitMonomial A x y) (n : ℕ) :
-    IsUnitMonomial A x (y ^ n) := by
+theorem IsUnitMonomial.pow {y : L} (h : IsUnitMonomial R x y) (n : ℕ) :
+    IsUnitMonomial R x (y ^ n) := by
   simpa using h.zpow n
 
-theorem IsUnitMonomial.inv {y : L} (h : IsUnitMonomial A x y) : IsUnitMonomial A x y⁻¹ := by
+theorem IsUnitMonomial.inv {y : L} (h : IsUnitMonomial R x y) : IsUnitMonomial R x y⁻¹ := by
   simpa using h.zpow (-1)
 
-theorem IsUnitMonomial.div (hx : ∀ i, x i ≠ 0) {y y' : L} (h : IsUnitMonomial A x y)
-    (h' : IsUnitMonomial A x y') : IsUnitMonomial A x (y / y') := by
+theorem IsUnitMonomial.div (hx : ∀ i, x i ≠ 0) {y y' : L} (h : IsUnitMonomial R x y)
+    (h' : IsUnitMonomial R x y') : IsUnitMonomial R x (y / y') := by
   rw [div_eq_mul_inv]
   exact h.mul hx h'.inv
 
 theorem IsUnitMonomial.prod (hx : ∀ i, x i ≠ 0) {κ : Type*} (s : Finset κ) {y : κ → L}
-    (h : ∀ j ∈ s, IsUnitMonomial A x (y j)) : IsUnitMonomial A x (∏ j ∈ s, y j) := by
+    (h : ∀ j ∈ s, IsUnitMonomial R x (y j)) : IsUnitMonomial R x (∏ j ∈ s, y j) := by
   classical
   induction s using Finset.induction_on with
   | empty => rw [Finset.prod_empty]; exact IsUnitMonomial.one
@@ -251,9 +259,11 @@ theorem IsUnitMonomial.prod (hx : ∀ i, x i ≠ 0) {κ : Type*} (s : Finset κ)
 
 /-- A Laurent monomial in elements of the form `w x ^ e` has this form. -/
 theorem IsUnitMonomial.laurentMonomial_of (hx : ∀ i, x i ≠ 0) {κ : Type*} [Fintype κ] {y : κ → L}
-    (h : ∀ j, IsUnitMonomial A x (y j)) (a : κ → ℤ) :
-    IsUnitMonomial A x (Singularity.laurentMonomial y a) :=
+    (h : ∀ j, IsUnitMonomial R x (y j)) (a : κ → ℤ) :
+    IsUnitMonomial R x (Singularity.laurentMonomial y a) :=
   IsUnitMonomial.prod hx Finset.univ fun j _ => (h j).zpow (a j)
+
+variable {k : Type*} [Field k] [Algebra k L] {A : Subalgebra k L}
 
 open scoped Classical in
 /-- Let `ξ` be injective. An element `w ξ ^ e` is a monomial of `(A, D)` for the set `D` of the `ξ_i`. -/
@@ -261,7 +271,7 @@ theorem IsUnitMonomial.isMonomial {ξ : ι → A} (hξ : Function.Injective ξ) 
     (h : IsUnitMonomial A (fun i => (ξ i : L)) y) : IsMonomial A (Finset.univ.image ξ) y := by
   obtain ⟨w, e, rfl⟩ := h
   refine ⟨w, w.isUnit, fun d => ∑ i, if ξ i = d then e i else 0, ?_⟩
-  rw [Finset.prod_image fun i _ j _ hij => hξ hij, Singularity.laurentMonomial]
+  rw [Subalgebra.algebraMap_apply, Finset.prod_image fun i _ j _ hij => hξ hij, Singularity.laurentMonomial]
   congr 1
   refine Finset.prod_congr rfl fun j _ => ?_
   congr 1
@@ -767,7 +777,8 @@ theorem exists_isGoodRing_of_pow_eq {V : ValuationSubring K} [Algebra k V] [IsSc
     intro i
     obtain ⟨w, hw, hwx⟩ := hxtx i
     refine ⟨(hw.map φ).unit, C i, ?_⟩
-    rw [IsUnit.unit_spec, hφ, hwx, Subalgebra.coe_mul, map_mul]
+    rw [IsUnit.unit_spec, show algebraMap A' L (φ w) = (φ w : L) from rfl, hφ, hwx,
+      Subalgebra.coe_mul, map_mul]
     congr 1
     exact congrFun hXtC i
   have hXmono : ∀ a' : Fin m → ℤ,
@@ -777,7 +788,7 @@ theorem exists_isGoodRing_of_pow_eq {V : ValuationSubring K} [Algebra k V] [IsSc
     exact IsUnitMonomial.laurentMonomial_of hU0 hxmono a'
   have hz₁mono : IsUnitMonomial A' U z₁ :=
     ⟨1, fun l => (cz l : ℤ), by
-      rw [hz₁U, Units.val_one, OneMemClass.coe_one, one_mul, laurentMonomial]
+      rw [hz₁U, Units.val_one, map_one, one_mul, laurentMonomial]
       simp only [zpow_natCast]⟩
   have humono : IsUnitMonomial A' U (algebraMap K L (u : K)) :=
     IsUnitMonomial.of_isUnit (x := U) (hu.map φ)

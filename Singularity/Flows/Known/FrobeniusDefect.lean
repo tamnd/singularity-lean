@@ -19,7 +19,7 @@ Part (a) says `e'(v) ≤ rr(v)` and `s'(v) ≤ s(v) + pdeg k`. For the first, el
 
 Part (c) says `δ(v) ≥ cork(v) = n - rr(v) - s(v)`, which follows from (a), and that `δ(v) > 0` exactly when `cork(v) > 0`, that is, when `rr(v) + s(v) < n`. If the corank is `0`, the case of equality of Abhyankar's inequality (Theorem 4.3.2) gives `Γ_v ≅ ℤ^{rr(v)}` and `κ_v` finitely generated over `k`, so `e'(v) = rr(v)` and `s'(v) = s(v) + pdeg k`, and `δ(v) = 0`.
 
-The book takes `v` of rank one; the proofs do not use it. Part (b), the defect of `K / K^p`, is not proved here.
+The book takes `v` of rank one; the proofs do not use it. Part (b), the defect of `K / K^p`, is in `Singularity/Flows/FrobeniusExtension.lean`, which uses `finite_modN_of_rank_lt_aleph0`: `Γ_v / pΓ_v` is finite when `rr(v)` is.
 
 ## Main definitions
 
@@ -29,6 +29,7 @@ The book takes `v` of rank one; the proofs do not use it. Part (b), the defect o
 ## Main results
 
 * `Singularity.linearIndependent_int_of_modN`: in a torsion free group, elements that are independent modulo `p` are independent over `ℤ`.
+* `Singularity.finite_modN_of_rank_lt_aleph0`: for `G` torsion free of finite rank, `G / pG` is finite dimensional over `𝔽_p`.
 * `Singularity.frobeniusValueNumber_le`: Proposition 19.2.4(a), `e'(v) ≤ rr(v)`.
 * `Singularity.pDegree_le_trdeg_add`: Proposition 19.2.4(a), `pdeg κ ≤ trdeg_k κ + pdeg k`.
 * `Singularity.sub_le_frobeniusDefect`: Proposition 19.2.4(c), `cork(v) ≤ δ(v)`.
@@ -85,6 +86,18 @@ theorem finrank_modN_le_rank :
     simpa using hli.cardinal_lift_le_rank
   · rw [Module.finrank_of_not_finite hfin, Nat.cast_zero]
     exact zero_le
+
+/-- Let `G` be a torsion free abelian group of finite rank. Then `G / pG` is finite dimensional over `𝔽_p`: by `linearIndependent_int_of_modN`, its dimension is at most `rank_ℤ G`. -/
+theorem finite_modN_of_rank_lt_aleph0 (hG : Module.rank ℤ G < Cardinal.aleph0) :
+    Module.Finite (ZMod p) (ModN G p) := by
+  obtain ⟨r, hr⟩ := Cardinal.lt_aleph0.mp hG
+  refine Module.rank_lt_aleph0_iff.mp ((rank_le (n := r) fun s hs => ?_).trans_lt
+    (Cardinal.natCast_lt_aleph0))
+  choose γ hγ using fun i : s => Submodule.mkQ_surjective _ (i : ModN G p)
+  have hli : LinearIndependent ℤ γ := linearIndependent_int_of_modN (p := p) (by
+    convert hs
+    exact hγ _)
+  simpa [hr] using hli.cardinal_le_rank
 
 omit [IsAddTorsionFree G] in
 variable (p) in

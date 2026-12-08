@@ -6,6 +6,7 @@ import Singularity.Monomialization.Chart.Divisors
 import Singularity.Monomialization.Chart.Monomial
 import Singularity.Monomialization.Chart.OneModel
 import Singularity.Monomialization.Induction.Main
+import Singularity.Monomialization.Induction.RelativeStatement
 import Singularity.Monomialization.Main.MeasureInduction
 import Singularity.Monomialization.Main.ZeroDistance
 
@@ -14,7 +15,7 @@ import Singularity.Monomialization.Main.ZeroDistance
 
 Section 17.4 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))`: Theorem 17.4.1, the one variable property `OV_d` under Statements O and X, and Corollary 17.4.2, local monomialization in transcendence degree `n` under Statements O, X and `T_n`.
 
-The proof of Theorem 17.4.1 is the book's. By Proposition 14.3.5(b) (`oneVariableProperty_of_states` of `Induction/Relative.lean`, with Theorem 13.3.7, `henselizationInvariance`) it is enough that `l(U)` has LM for every state `(l, U)` with `trdeg_k l = d` and `|U| < 1`. An affine model `A` of `l` gives the affine model `A_0 = A[U]` of `l(U)`, and by Lemma 13.2.5 (`hasLM_of_oneModel`) it is enough to make every finite `Ψ ⊆ l(U)^×` into monomials of one chart with monomial denominators over `A_0`. Each `g ∈ Ψ` is a quotient `G_g / H_g` of elements of `A_0`, and the product `P` of all of them is `ψ(U)` for a non-zero `ψ ∈ l[Y]`. Theorem 17.3.2 gives a resolving chart in which `P` is a monomial, and by Lemma 13.1.8(d) (`isMonomial_of_mul_isMonomial` of `Chart/Divisors.lean`) each factor `G_g`, `H_g` of `P` in `R_C` is a monomial, hence so is `g`.
+The proof of Theorem 17.4.1 is the book's. By Proposition 14.3.5(b) (`oneVariableProperty_of_states` of `Induction/RelativeStatement.lean`, from Theorem 13.3.7, `henselizationInvariance`) it is enough that `l(U)` has LM for every state `(l, U)` with `trdeg_k l = d` and `|U| < 1`. An affine model `A` of `l` gives the affine model `A_0 = A[U]` of `l(U)`, and by Lemma 13.2.5 (`hasLM_of_oneModel`) it is enough to make every finite `Ψ ⊆ l(U)^×` into monomials of one chart with monomial denominators over `A_0`. Each `g ∈ Ψ` is a quotient `G_g / H_g` of elements of `A_0`, and the product `P` of all of them is `ψ(U)` for a non-zero `ψ ∈ l[Y]`. Theorem 17.3.2 gives a resolving chart in which `P` is a monomial, and by Lemma 13.1.8(d) (`isMonomial_of_mul_isMonomial` of `Chart/Divisors.lean`) each factor `G_g`, `H_g` of `P` in `R_C` is a monomial, hence so is `g`.
 
 The proof of Corollary 17.4.2 checks the hypotheses of Corollary 14.4.2. The one variable property `OV_d` for `1 ≤ d ≤ n - 1` is Theorem 17.4.1. A function field in `Ω` of positive corank and transcendence degree at most `n` has a terminal pair: by Theorem 17.2.3 if it does not have bounded derivations, and by Statement `T_n` if it does.
 
@@ -60,7 +61,7 @@ theorem oneVariableProperty_of_statementO_X [PerfectField k] [IsAlgClosed κ] {p
     (hX : StatementXIn k κ p d) : OneVariableProperty k κ d := by
   classical
   intro hLM
-  refine oneVariableProperty_of_states (henselizationInvariance k κ) (fun _ l U hU hd hU1 => ?_) hLM
+  refine oneVariableProperty_of_states (fun _ l U hU hd hU1 => ?_) hLM
   obtain ⟨A, hA⟩ := exists_isAffineModelIn hU.isFunctionFieldIn.1
   have hA₀ := isAffineModelIn_adjoin_insert hA hU1.le
   set A₀ := Algebra.adjoin k (insert U (A : Set (HahnSeries ℝ κ)))

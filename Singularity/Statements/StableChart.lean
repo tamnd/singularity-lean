@@ -13,6 +13,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.RingTheory.AlgebraicIndependent.Basic
 import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.RingTheory.HahnSeries.Summable
+import Mathlib.RingTheory.Kaehler.Basic
 import Mathlib.RingTheory.PowerSeries.Basic
 import Singularity.Statements.FFinite
 import Singularity.Statements.FunctionField
@@ -26,7 +27,7 @@ This file states Statement C of the proof (Volume 10, Chapter 21, Section 21.1),
 
 * `Charts.absVal`: the absolute value `|f| = exp (-ord f)` of the Hahn field `HahnSeries ℝ κ`.
 * `Charts.IsAffineModelIn`, `Charts.Chart`, `Charts.IsRegularLocalChart`, `Charts.IsMonomialChart`: affine models and charts of a subfield (Definitions 20.1.1, 20.1.2 and 20.1.7).
-* `Charts.IsMonomial`, `Charts.IsAdapted`, `Charts.HasMonomialDenominators`, `Charts.HasLM`, `Charts.HasLMAtAllEmbeddings`, `Charts.Chart.Dominates`, `Charts.IsFull`: Definitions 20.1.4 to 20.1.6.
+* `Charts.IsMonomial`, `Charts.IsAdapted`, `Charts.HasMonomialDenominators`, `Charts.HasLM`, `Charts.HasLMAtAllEmbeddings`, `Charts.Chart.Dominates`, `Charts.IsLogJacobianMatrix`, `Charts.IsFull`: Definitions 20.1.4 to 20.1.6.
 * `Charts.IsCoordinateTranslation`, `Charts.IsNormNonincreasingAt`: Definition 20.1.7.
 * `Charts.IsGaussTuple`, `Charts.henselization`, `Charts.hensClosure`, `Charts.IsGenericFlow`, `Charts.HasGroupLaw`, `Charts.IsTorusFlow`, `Charts.IsStableAt`, `Charts.IsNearIdentityOn`: Definitions 20.2.3, 20.2.5, 20.2.7, 20.3.1 and 20.3.6.
 * `Charts.Datum`, `Charts.Datum.IsDatum`, `Charts.Datum.Solution`, `Charts.Datum.Solution.IsSolution`: the data and the solutions of Statement C (Definition 21.1.2).
@@ -58,7 +59,7 @@ The conclusion is strong. Corollary 21.1.5 of the book derives from Statement C 
 ## Where the Lean statement differs from the book
 
 * The book fixes one algebraically closed `κ` of transcendence degree over `k` larger than `ℵ₀` and than the cardinality of `k`. The Lean statement asks the conclusion for every such `κ` in the universe of `k`. This is stronger in form; the book uses no property of `κ` beyond these two bounds.
-* Fullness (Definition 20.1.6) uses the derivations dual to the coordinates. The Lean definition asks for `k`-derivations of `L` dual to the coordinates of the chart. These exist and are unique for every regular local chart, over every `k`, by `Charts.IsRegularLocalChart.existsUnique_derivation_dual`, so they are the book's derivations of Lemma 20.1.3(c). Over an F-finite `k` they are also the derivations dual to the coordinates in the `p`-basis `B_k ∪ ξ` of `L` that vanish on `B_k`, by `Charts.IsRegularLocalChart.isPBasis_union_coord`, since a derivation that vanishes on `B_k` vanishes on `k` (`Singularity.derivation_algebraMap_eq_zero_of_isPBasis`). The infimum over dominating charts is stated as a uniform lower bound `ε > 0` for the determinant, taken after any bijection of the coordinates of the two charts, so that the sign does not matter.
+* Fullness (Definitions 8.3.4(3) and 20.1.6) is stated with the logarithmic Jacobian of the coordinates of `C` with respect to those of the dominating chart `C'`, taken in `Ω_{L/k}`, as in Section 8.3, so no `p`-basis of `k` enters. Definition 20.1.6(b) computes it with the `k`-derivations dual to the coordinates of `C'`; `Charts.isFull_iff_logDual` shows that the two forms agree, with the dual derivations of Lemma 20.1.3(c) (`Charts.IsRegularLocalChart.existsUnique_derivation_dual`). The infimum over dominating charts is stated as a uniform lower bound `ε > 0` for the determinant, taken after any bijection of the coordinates of the two charts, so that the sign does not matter.
 * Hens(D) is the smallest subring of `Ω` that contains `D` and is closed under inverses of elements of absolute value `1` and under Hensel roots. The book asks `|D| ≤ 1`; the Lean definition does not, and it is only applied to rings `R[a]` with this property.
 * The group law (Definition 20.2.7) is asked for every choice of the automorphisms `j` that realize the moves. The book speaks of "the" move; the values of a move on `L` do not depend on the choice of `j`.
 * A chart of a subfield `L`, also a regular local chart of a translation, is based on an affine model of `L`, as in Definition 20.1.2. Definition 20.1.7 does not say where the ring of a regular local chart comes from; the Lean statement reads it as `R_A` for an affine model `A`.
@@ -259,13 +260,18 @@ def HasLMAtAllEmbeddings (L : IntermediateField k (HahnSeries ℝ κ)) : Prop :=
 def Chart.Dominates (C' C : Chart k κ) : Prop :=
   HasMonomialDenominators C' C.ring ∧ ∀ i, IsMonomial C' (C.z i)
 
-/-- The subfield `L` is full (Definition 20.1.6): some monomial chart `C` of `L` has `k`-derivations `∂_l` of `L` dual to its coordinates, and a bound `ε > 0` with `ε ≤ |logJac(C, C')|` for every monomial chart `C'` of `L` that dominates `C`. Here `logJac(C, C') = det (∂_l ξ'_m / n'_m)`, computed after a bijection of the coordinates of `C'` with those of `C`. -/
+/-- The logarithmic Jacobian matrix of the chart `C` with respect to the chart `C'` (Definitions 8.3.4(3) and 20.1.6(b)), after a bijection `e` of the coordinates of `C` with those of `C'`: the matrix `M` that expresses the logarithmic differentials `dξ_l / n_l` of the coordinates of `C` in the logarithmic differentials `dξ'_m / n'_m` of the coordinates of `C'`, in the module `Ω_{L/k}` of Kähler differentials. -/
+def IsLogJacobianMatrix (L : IntermediateField k (HahnSeries ℝ κ)) (C C' : Chart k κ)
+    (e : C.Idx ≃ C'.Idx) (M : Matrix C.Idx C.Idx L) : Prop :=
+  ∀ l, (ofAmbient L (C.normalizer l))⁻¹ • KaehlerDifferential.D k L (ofAmbient L (C.coord l)) =
+    ∑ m, M l m • ((ofAmbient L (C'.normalizer (e m)))⁻¹ •
+      KaehlerDifferential.D k L (ofAmbient L (C'.coord (e m))))
+
+/-- The subfield `L` is full (Definitions 8.3.4(3) and 20.1.6): some monomial chart `C` of `L` has a bound `ε > 0` with `ε ≤ |logJac(C, C')|` for every monomial chart `C'` of `L` that dominates `C`. Here `logJac(C, C')` is the determinant of the matrix that expresses the logarithmic differentials of the coordinates of `C` in those of `C'` in `Ω_{L/k}` (`Charts.IsLogJacobianMatrix`), computed after a bijection of the coordinates of `C` with those of `C'`. The differentials of the coordinates of a monomial chart form a basis of `Ω_{L/k}` (Lemma 20.1.3(c)), so this matrix exists and is unique; `Charts.isFull_iff_logDual` gives the form of Definition 20.1.6(b), with the `k`-derivations dual to the coordinates of `C'`. -/
 def IsFull (L : IntermediateField k (HahnSeries ℝ κ)) : Prop :=
-  ∃ C : Chart k κ, IsMonomialChart L C ∧ ∃ D : C.Idx → Derivation k L L,
-    (∀ l m, D l (ofAmbient L (C.coord m)) = if l = m then 1 else 0) ∧
-    ∃ ε : ℝ≥0, 0 < ε ∧ ∀ C' : Chart k κ, IsMonomialChart L C' → C'.Dominates C →
-      ∀ e : C.Idx ≃ C'.Idx, ε ≤ absVal (Matrix.det (Matrix.of fun l m : C.Idx =>
-        ((D l (ofAmbient L (C'.coord (e m))) : L) : HahnSeries ℝ κ) / C'.normalizer (e m)))
+  ∃ C : Chart k κ, IsMonomialChart L C ∧ ∃ ε : ℝ≥0, 0 < ε ∧ ∀ C' : Chart k κ,
+    IsMonomialChart L C' → C'.Dominates C → ∀ (e : C.Idx ≃ C'.Idx) (M : Matrix C.Idx C.Idx L),
+      IsLogJacobianMatrix L C C' e M → ε ≤ absVal ((M.det : L) : HahnSeries ℝ κ)
 
 /-- The map `α : L → L⟦X⟧` is a coordinate translation along the coordinate `ξ_l` of the chart `C` (Definition 20.1.7): a `k`-algebra map with constant coefficient the identity, `α(ξ_l) = ξ_l + n_l X`, and `α(ξ_m) = ξ_m` for `m ≠ l`. -/
 structure IsCoordinateTranslation (L : IntermediateField k (HahnSeries ℝ κ)) (C : Chart k κ)

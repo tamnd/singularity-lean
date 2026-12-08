@@ -13,6 +13,8 @@ import Singularity.Monomialization.OneVariable.Witness
 
 Proposition 15.3.4, Theorem 15.3.5, Corollary 15.3.6 and Proposition 15.3.7 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed and `p` the characteristic exponent of `k`. Let `g ∈ E[Y]` be monic of degree `m = q m'` with `q = p^j` and `p ∤ m'`, with roots `τ_i`. For `c ∈ E` farther from `U` than every root, the Frobenius barycentre `b = binom(m, q)⁻¹ e_q(τ - c) + c^q` lies in `E` and approximates `U^q`.
 
+The same statements are Theorem 5.3.6 of Chapter 5: Proposition 15.3.4 is Theorem 5.3.6(a), for `c ∈ E` with `|U - c| ≥ ρ'`, and Theorem 15.3.5 with Corollary 15.3.6(a) is Theorem 5.3.6(b), the latter giving `j ≥ 1`.
+
 ## Main results
 
 * `choose_pow_mul_pow_eq`: `binom(p^j m, p^j) = m` in characteristic exponent `p`.
@@ -91,12 +93,12 @@ noncomputable def frobeniusBarycentre {E : IntermediateField k (HahnSeries ℝ �
 
 variable [IsAlgClosed (HahnSeries ℝ κ)]
 
-/-- **Proposition 15.3.4**, the Frobenius barycentre estimate: let `Ω` be algebraically closed and `p` the characteristic exponent of `k`, and let `g ∈ E[Y]` be monic of degree `m = p^j m'` with `p ∤ m'` and roots `τ_i`. If `|U - τ_i| ≤ ρ'` for every `i` and `c ∈ E` has `R = |U - c| > ρ'`, then the Frobenius barycentre `b = binom(m, q)⁻¹ e_q(τ_1 - c, …, τ_m - c) + c^q`, `q = p^j`, lies in `E` and has `|U^q - b| ≤ R^(q - 1) ρ'`. -/
+/-- **Proposition 15.3.4** (Theorem 5.3.6(a)), the Frobenius barycentre estimate: let `Ω` be algebraically closed and `p` the characteristic exponent of `k`, and let `g ∈ E[Y]` be monic of degree `m = p^j m'` with `p ∤ m'` and roots `τ_i`. If `|U - τ_i| ≤ ρ'` for every `i` and `c ∈ E` has `R = |U - c| ≥ ρ'`, then the Frobenius barycentre `b = binom(m, q)⁻¹ e_q(τ_1 - c, …, τ_m - c) + c^q`, `q = p^j`, lies in `E` and has `|U^q - b| ≤ R^(q - 1) ρ'`. -/
 theorem frobeniusBarycentre_estimate (p : ℕ) [ExpChar k p]
     {E : IntermediateField k (HahnSeries ℝ κ)} {U : HahnSeries ℝ κ} {g : E[X]} (hg : g.Monic)
     {j m : ℕ} (hdeg : g.natDegree = p ^ j * m) (hm : ¬ p ∣ m) {ρ' : ℝ≥0}
     (hroots : ∀ τ ∈ (g.map (algebraMap E (HahnSeries ℝ κ))).roots, absVal (U - τ) ≤ ρ')
-    {c : HahnSeries ℝ κ} (hc : c ∈ E) (hR : ρ' < absVal (U - c)) :
+    {c : HahnSeries ℝ κ} (hc : c ∈ E) (hR : ρ' ≤ absVal (U - c)) :
     frobeniusBarycentre g c (p ^ j) ∈ E ∧
       absVal (U ^ p ^ j - frobeniusBarycentre g c (p ^ j)) ≤
         absVal (U - c) ^ (p ^ j - 1) * ρ' := by
@@ -160,7 +162,6 @@ theorem frobeniusBarycentre_estimate (p : ℕ) [ExpChar k p]
     conv_lhs => rw [← sub_add_cancel U c, add_pow_expChar_pow]
     rw [mul_sub, ← mul_assoc, inv_mul_cancel₀ hm0, one_mul]
     ring
-  have hR0 : 0 < absVal (U - c) := zero_le.trans_lt hR
   have hpow : absVal (U - c) ^ p ^ j * ρ' = absVal (U - c) ^ (p ^ j - 1) * ρ' * absVal (U - c) := by
     conv_lhs => rw [← Nat.sub_add_cancel hq, pow_succ]
     ring
@@ -168,12 +169,22 @@ theorem frobeniusBarycentre_estimate (p : ℕ) [ExpChar k p]
   refine absVal_multiset_sum_le fun x hx => ?_
   obtain ⟨I, hI, rfl⟩ := Multiset.mem_map.1 hx
   obtain ⟨hIle, hIcard⟩ := Multiset.mem_powersetCard.1 hI
-  have := absVal_prod_sub_pow_mul_le (s := I) (y := U - c) le_rfl hR.le
+  rcases (zero_le : 0 ≤ absVal (U - c)).eq_or_lt with h0 | hR0
+  · -- If `R = 0`, then `ρ' = 0`, every `t` in `I` is `U - c`, and the term is `0`.
+    have hρ0 : ρ' = 0 := le_antisymm (hR.trans h0.symm.le) zero_le
+    have hIrep : I = Multiset.replicate (p ^ j) (U - c) := by
+      refine Multiset.eq_replicate.2 ⟨hIcard, fun t htI => ?_⟩
+      have h1 := ht t (Multiset.mem_of_le hIle htI)
+      rw [hρ0, nonpos_iff_eq_zero, map_eq_zero, sub_eq_zero] at h1
+      exact h1
+    rw [hIrep, Multiset.prod_replicate, sub_self, map_zero]
+    exact zero_le
+  have := absVal_prod_sub_pow_mul_le (s := I) (y := U - c) le_rfl hR
     fun t htI => ht t (Multiset.mem_of_le hIle htI)
   rw [hIcard] at this
   exact le_of_mul_le_mul_right (this.trans_eq hpow) hR0
 
-/-- **Theorem 15.3.5**, the Frobenius barycentre: let `Ω` be algebraically closed and `p` the characteristic exponent of `k`, let `ρ = dist(U, E) > 0`, and let `g` be an open disc witness for `U` over `E` of degree `p^j m` with `p ∤ m`. Then `E` contains a level `j` approximant of `U`: some `b ∈ E` has `|U^q - b| < ρ^q`, `q = p^j`. -/
+/-- **Theorem 15.3.5** (Theorem 5.3.6(b)), the Frobenius barycentre: let `Ω` be algebraically closed and `p` the characteristic exponent of `k`, let `ρ = dist(U, E) > 0`, and let `g` be an open disc witness for `U` over `E` of degree `p^j m` with `p ∤ m`. Then `E` contains a level `j` approximant of `U`: some `b ∈ E` has `|U^q - b| < ρ^q`, `q = p^j`. -/
 theorem exists_frobeniusBarycentre (p : ℕ) [ExpChar k p]
     {E : IntermediateField k (HahnSeries ℝ κ)} {U : HahnSeries ℝ κ} {g : E[X]} {j m : ℕ}
     (hw : IsOpenDiscWitness E U g) (hdeg : g.natDegree = p ^ j * m) (hm : ¬ p ∣ m) :
@@ -197,7 +208,7 @@ theorem exists_frobeniusBarycentre (p : ℕ) [ExpChar k p]
     (self_mem_nhdsWithin (s := Set.Ioi (distance E U)))).exists
   obtain ⟨c, hc, hcR'⟩ := exists_lt_of_distance_lt hR'ρ
   obtain ⟨hb, hbU⟩ :=
-    frobeniusBarycentre_estimate p hg hdeg hm hle hc (hρ'.trans_le (distance_le hc))
+    frobeniusBarycentre_estimate p hg hdeg hm hle hc (hρ'.trans_le (distance_le hc)).le
   exact ⟨_, hb, hbU.trans_lt ((mul_le_mul_of_nonneg_right
     (pow_le_pow_left₀ zero_le hcR'.le _) zero_le).trans_lt hR')⟩
 
