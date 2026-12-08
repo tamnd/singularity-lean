@@ -72,6 +72,7 @@ import Singularity.Frames.NormalModel
 import Singularity.Frames.ComponentNormalization
 import Singularity.Frames.RegularModel
 import Singularity.Frames.OneNormalizedBlowup
+import Singularity.Frames.OneBlowupGlue
 import Singularity.Frames.ToricModel
 import Singularity.Frames.Toric
 import Singularity.Link.Gauss
