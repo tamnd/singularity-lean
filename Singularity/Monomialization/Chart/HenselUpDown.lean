@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Monomialization.Chart.EtaleAscent
 import Singularity.Monomialization.Chart.EtaleDescent
 import Singularity.Monomialization.Chart.OneModel
 import Singularity.Monomialization.Chart.RescaledRoot
@@ -12,6 +13,7 @@ import Singularity.Monomialization.OneVariable.Progress
 
 Lemma 13.3.5 of Volume 10 of the handbook, in the big field `Ω = κ((t^ℝ))`. Let `K` be a function field in `Ω`, `A ⊆ K` a finitely generated `k`-subalgebra with `|A| ≤ 1`, and `θ` the Hensel root over `A` of a monic `G ∈ A[X]` near `θ₀ ∈ A`.
 
+* Part (a): if `K` has LM, then `K(θ)` has LM.
 * Part (b): if `deg G = [K(θ) : K]` and `K(θ)` has LM, then `K` has LM.
 
 ## Main results
@@ -20,11 +22,15 @@ Lemma 13.3.5 of Volume 10 of the handbook, in the big field `Ω = κ((t^ℝ))`. 
 * `IsHenselRootNear.exists_isUnitHenselDatumRoot`: the unit Hensel datum `H(X) = G(θ₀ + gX) / g^2` over `A_1 = A[G(θ₀) / g^2]`, with `g = G'(θ₀)`, whose root is `Z = (θ - θ₀) / g`, as after Definition 13.3.1.
 * `exists_isAffineModelIn_le`: an affine model of `K` containing `A`.
 * `relfinrank_adjoinOne_eq_finrank`: `[K(x) : K]` read over `k` is `[K⟮x⟯ : K]`.
+* `hasLM_adjoinOne_of_isUnitHenselDatumRoot`: Lemma 13.3.5(a) for the root `Z` of a unit Hensel datum over an affine model.
+* `hasLM_adjoinOne_of_hasLM`: Lemma 13.3.5(a).
 * `hasLM_of_hasLM_adjoinOne`: Lemma 13.3.5(b).
 
 ## The proof
 
-The proof is the book's. Part (b) applies LM of `K(θ) = K(Z)` to the affine model `A_0[Z]`, for an affine model `A_0 ⊇ A_1` of `K`, and to `Ψ` together with `H(0)`. In the chart `C'` of `K(Z)` so obtained, `H(0)` is a multiple of the full monomial, and Proposition 13.3.4(b) (`exists_isMonomialChart_descent`) gives a chart of `K` with monomial denominators over `A_0` with the same monomials in `K`. Lemma 13.2.5 (`hasLM_of_oneModel`) concludes.
+The proof is the book's. Part (a) writes each `ψ` of a finite set `Ψ' ⊆ K(Z)^×` as a quotient of two elements `P(Z)` of the affine model `A_0[Z]`, with `P` over `A_0`. A Newton iterate `Z_n` (`exists_newton_iterate`) with `|H(Z_n)| < |P(Z)|` for all these `P` gives `|P(Z_n)| = |P(Z)|`, by the identity `(*)` of Proposition 13.3.4. LM of `K` gives a chart `C` of `K` with monomial denominators over `A_0` in which the `P(Z_n)` and the quotients `H(Z_n) / P(Z_n)` are adapted monomials. Proposition 13.3.4(a) (`isMonomialChart_rootChart`) lifts `C` to a chart `C'` of `K(Z)` with monomial denominators over `A_0[Z]` and the same monomials in `K`, and `(*)` in `R_{C'}` gives `P(Z) = P(Z_n) (1 + (H(Z_n) / P(Z_n)) t)` with `t ∈ R_{C'}`, a monomial times a unit. So each `ψ` is a monomial of `C'`, and Lemma 13.2.5 (`hasLM_of_oneModel`) concludes. The book writes `ψ = P(Z) / b` with `b ∈ A_0`; a quotient of two elements of `A_0[Z]` serves as well, since quotients of monomials are monomials.
+
+Part (b) applies LM of `K(θ) = K(Z)` to the affine model `A_0[Z]`, for an affine model `A_0 ⊇ A_1` of `K`, and to `Ψ` together with `H(0)`. In the chart `C'` of `K(Z)` so obtained, `H(0)` is a multiple of the full monomial, and Proposition 13.3.4(b) (`exists_isMonomialChart_descent`) gives a chart of `K` with monomial denominators over `A_0` with the same monomials in `K`. Lemma 13.2.5 (`hasLM_of_oneModel`) concludes.
 -/
 
 open Polynomial
@@ -180,5 +186,169 @@ theorem hasLM_of_hasLM_adjoinOne (hK : K.FG) (hA : IsHenselBase K A)
   obtain ⟨C, hC, hD, -, hCC'⟩ := exists_isMonomialChart_descent hA₀.1 hA₀.2.1 hA₀.2.2.2
     (hH.mono hA₁A₀) hdeg' hC' hD' hH0
   exact ⟨C, hC, hD, fun ψ hψ => ((hCC' ψ (hΨ ψ hψ).1).1).2 (hΨC' ψ (hΨΨ' hψ)).1⟩
+
+/-- **Lemma 13.3.5(a)** of Volume 10, Hensel up, for the root of a unit Hensel datum: let `A_0` be an affine model of `K` and `Z` the root of a unit Hensel datum `H` over `A_0`. If `K` has LM, then `K(Z)` has LM. -/
+theorem hasLM_adjoinOne_of_isUnitHenselDatumRoot {A₀ : Subalgebra k (HahnSeries ℝ κ)}
+    {H : (HahnSeries ℝ κ)[X]} {Z : HahnSeries ℝ κ} (hA₀ : IsAffineModelIn K A₀)
+    (hH : IsUnitHenselDatumRoot A₀ H Z) (hLM : HasLM K) : HasLM (adjoinOne K Z) := by
+  classical
+  obtain ⟨⟨hHc, hH0, hH1⟩, hHZ, hZ1⟩ := hH
+  set B₀ := Algebra.adjoin k (insert Z (A₀ : Set (HahnSeries ℝ κ))) with hB₀def
+  have hB₀ : IsAffineModelIn (adjoinOne K Z) B₀ := isAffineModelIn_adjoin_insert hA₀ hZ1.le
+  have hA₀1 : ∀ a ∈ A₀, absVal a ≤ 1 := hA₀.2.2.2
+  have hA₀K : ∀ a ∈ A₀, a ∈ K := fun a ha => hA₀.2.1 ha
+  have hA₀B₀ : A₀ ≤ B₀ := fun x hx => Algebra.subset_adjoin (Set.mem_insert_of_mem _ hx)
+  have hint : ∀ i, H.coeff i ∈ (absVal (κ := κ)).integer := fun i => hA₀1 _ (hHc i)
+  -- the key step: finitely many nonzero elements of `A_0[Z]` are monomials of one chart
+  have key : ∀ S : Finset (HahnSeries ℝ κ), (∀ s ∈ S, s ∈ B₀ ∧ s ≠ 0) →
+      ∃ C' : Chart k κ, IsMonomialChart (adjoinOne K Z) C' ∧ HasMonomialDenominators C' B₀ ∧
+        ∀ s ∈ S, IsMonomial C' s := by
+    intro S hS
+    have hpoly : ∀ s ∈ S, ∃ Q : (HahnSeries ℝ κ)[X], (∀ i, Q.coeff i ∈ A₀) ∧ Q.eval Z = s := by
+      intro s hs
+      obtain ⟨p, hp⟩ := mem_adjoin_insert_iff.1 (hS s hs).1
+      exact ⟨p.map (algebraMap A₀ (HahnSeries ℝ κ)), fun i => by
+        rw [coeff_map]
+        exact (p.coeff i).2, by rw [← hp, aeval_eq_eval_map]⟩
+    choose! Q hQA hQZ using hpoly
+    have hpos : ∀ s ∈ S, 0 < absVal s := fun s hs =>
+      pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 (hS s hs).2)
+    -- the Newton iterate `w = Z_N` with `|H(w)| < |s|` for `s ∈ S`
+    obtain ⟨N, hN⟩ : ∃ N : ℕ, ∀ s ∈ S, absVal (H.eval 0) ^ N < absVal s := by
+      choose! n hn using fun s (hs : s ∈ S) => exists_pow_lt_of_lt_one (hpos s hs) hH0
+      exact ⟨S.sup n, fun s hs =>
+        (pow_le_pow_of_le_one zero_le hH0.le (Finset.le_sup hs)).trans_lt (hn s hs)⟩
+    obtain ⟨a, ha, e, he, he1, ⟨s₁, hs₁, hw⟩, ⟨s₂, hs₂, hHw⟩⟩ :=
+      exists_newton_iterate hA₀1 ⟨hHc, hH0, hH1⟩ N
+    set w := a / e with hwdef
+    have hw1 : absVal w < 1 := by
+      rw [hw, map_mul]
+      exact (mul_le_of_le_one_right zero_le
+        (absVal_le_one_of_mem_awayIn hA₀1 he he1 hs₁)).trans_lt hH0
+    have hHwS : ∀ s ∈ S, absVal (H.eval w) < absVal s := fun s hs => by
+      rw [hHw, map_mul, map_pow]
+      refine (mul_le_of_le_one_right zero_le
+        (absVal_le_one_of_mem_awayIn hA₀1 he he1 hs₂)).trans_lt ?_
+      exact (pow_le_pow_of_le_one zero_le hH0.le (Nat.lt_two_pow_self (n := N)).le).trans_lt
+        (hN s hs)
+    have hH'w : absVal (H.derivative.eval w) = 1 := by
+      have h := absVal_eval_sub_eval_le H.derivative (coeff_derivative_mem_integer hint) (y := 0)
+        hw1.le (by simp)
+      rw [sub_zero] at h
+      rw [← hH1]
+      exact Valuation.map_eq_of_sub_lt _ (h.trans_lt (hw1.trans_eq hH1.symm))
+    have hZw : absVal (Z - w) < 1 := (Valuation.map_sub _ _ _).trans_lt (max_lt hZ1 hw1)
+    have hwK : w ∈ K := div_mem (hA₀K _ ha) (hA₀K _ he)
+    have hQwK : ∀ s ∈ S, (Q s).eval w ∈ K := fun s hs =>
+      eval_mem_of_coeff_mem (S := K.toSubalgebra) (fun i => hA₀K _ (hQA s hs i)) hwK
+    have hHwK : H.eval w ∈ K :=
+      eval_mem_of_coeff_mem (S := K.toSubalgebra) (fun i => hA₀K _ (hHc i)) hwK
+    -- `|P(w)| = |P(Z)|`, by `(*)` in `R_{A_0[Z]}`
+    have hB₀1 : ∀ x ∈ localRing B₀, absVal x ≤ 1 := fun x hx =>
+      absVal_le_one_of_mem_localRing hB₀.2.2.2 hx
+    have hwA₀ : w ∈ localRing A₀ := ⟨a, ha, e, he, he1, rfl⟩
+    have hQw : ∀ s ∈ S, absVal ((Q s).eval w) = absVal s := fun s hs => by
+      obtain ⟨t, ht, hdiff⟩ := exists_eval_sub_eval_eq_mul (R := localRing B₀) hB₀1
+        (fun x hx h1 => inv_mem_localRing hx h1) (fun i => mem_localRing_of_mem (hA₀B₀ (hHc i)))
+        (fun i => mem_localRing_of_mem (hA₀B₀ (hQA s hs i)))
+        (mem_localRing_of_mem (Algebra.subset_adjoin (Set.mem_insert _ _)))
+        (localRing_mono hA₀B₀ hwA₀) hHZ hH'w hZw
+      rw [hQZ s hs] at hdiff
+      refine Valuation.map_eq_of_sub_lt _ ?_
+      rw [show (Q s).eval w - s = -(H.eval w * t) by rw [← hdiff]; ring, Valuation.map_neg,
+        map_mul]
+      exact (mul_le_of_le_one_right zero_le (hB₀1 t ht)).trans_lt (hHwS s hs)
+    have hQw0 : ∀ s ∈ S, (Q s).eval w ≠ 0 := fun s hs h => by
+      have h' := hQw s hs
+      rw [h, map_zero] at h'
+      exact (hS s hs).2 ((Valuation.zero_iff _).1 h'.symm)
+    -- LM of `K` for the values `P(w)` and the quotients `H(w) / P(w)`
+    set Ψ : Finset (HahnSeries ℝ κ) := (S.image (fun s => (Q s).eval w) ∪
+      S.image (fun s => H.eval w / (Q s).eval w)).filter (· ≠ 0) with hΨdef
+    have hΨ : ∀ ψ ∈ Ψ, ψ ∈ K ∧ ψ ≠ 0 := by
+      intro ψ hψ
+      rw [hΨdef, Finset.mem_filter, Finset.mem_union, Finset.mem_image, Finset.mem_image] at hψ
+      obtain ⟨⟨s, hs, rfl⟩ | ⟨s, hs, rfl⟩, h0⟩ := hψ
+      · exact ⟨hQwK s hs, h0⟩
+      · exact ⟨div_mem hHwK (hQwK s hs), h0⟩
+    obtain ⟨C, hC, hD, hΨC⟩ := hLM A₀ hA₀ Ψ hΨ
+    have hmem₁ : ∀ s ∈ S, (Q s).eval w ∈ Ψ := fun s hs =>
+      Finset.mem_filter.2 ⟨Finset.mem_union_left _ (Finset.mem_image_of_mem _ hs), hQw0 s hs⟩
+    have hmem₂ : ∀ s ∈ S, H.eval w ≠ 0 → H.eval w / (Q s).eval w ∈ Ψ := fun s hs h0 =>
+      Finset.mem_filter.2 ⟨Finset.mem_union_right _ (Finset.mem_image_of_mem _ hs),
+        div_ne_zero h0 (hQw0 s hs)⟩
+    -- the ascent, Proposition 13.3.4(a)
+    have hA₀C : A₀ ≤ C.ring := fun x hx => hD.1 hx
+    obtain ⟨hC', hR', -, -, -, -, hmono, hden⟩ :=
+      isMonomialChart_rootChart hC (H := H) ⟨⟨fun i => hA₀C (hHc i), hH0, hH1⟩, hHZ, hZ1⟩
+    refine ⟨rootChart C Z, hC', hden A₀ hD, fun s hs => ?_⟩
+    have hC1 : ∀ x ∈ C.ring, absVal x ≤ 1 := fun x hx =>
+      absVal_le_one_of_mem_localRing hC.model.2.2.2 hx
+    have hT1 : ∀ x ∈ Algebra.adjoin k (insert Z (C.ring : Set (HahnSeries ℝ κ))), absVal x ≤ 1 :=
+      fun x hx => absVal_le_one_of_mem_adjoin_insert hC1 hZ1.le hx
+    have hCR : C.ring ≤ (rootChart C Z).ring := by
+      rw [hR']
+      exact le_localRing_adjoin_insert
+    have hR'1 : ∀ x ∈ (rootChart C Z).ring, absVal x ≤ 1 := fun x hx => by
+      rw [hR'] at hx
+      exact absVal_le_one_of_mem_localRing hT1 hx
+    have hR'u : ∀ x ∈ (rootChart C Z).ring, absVal x = 1 → x⁻¹ ∈ (rootChart C Z).ring :=
+      fun x hx h1 => by
+        rw [hR'] at hx ⊢
+        exact inv_mem_localRing hx h1
+    have hZC' : Z ∈ (rootChart C Z).ring := by
+      rw [hR']
+      exact mem_localRing_of_mem (Algebra.subset_adjoin (Set.mem_insert _ _))
+    have hwC : w ∈ C.ring := by
+      rw [hwdef, div_eq_mul_inv]
+      exact mul_mem (hA₀C ha) (inv_mem_localRing (hA₀C he) he1)
+    have hQwM : IsMonomial (rootChart C Z) ((Q s).eval w) :=
+      (hmono _ (hQwK s hs)).1.1 (hΨC _ (hmem₁ s hs)).1
+    -- `(*)` in `R_{C'}`: `P(Z) = P(w) + H(w) t`
+    obtain ⟨t, ht, hdiff⟩ := exists_eval_sub_eval_eq_mul hR'1 hR'u
+      (fun i => hCR (hA₀C (hHc i))) (fun i => hCR (hA₀C (hQA s hs i))) hZC' (hCR hwC) hHZ hH'w
+      hZw
+    rw [hQZ s hs] at hdiff
+    by_cases h0 : H.eval w = 0
+    · rw [h0, zero_mul, sub_eq_zero] at hdiff
+      rw [hdiff]
+      exact hQwM
+    · set q := H.eval w / (Q s).eval w with hqdef
+      have hq := hΨC q (hmem₂ s hs h0)
+      have hq1 : absVal q < 1 := by
+        rw [hqdef, map_div₀, hQw s hs]
+        exact (div_lt_one (hpos s hs)).2 (hHwS s hs)
+      have hqt : absVal (q * t) < 1 := by
+        rw [map_mul]
+        exact (mul_le_of_le_one_right zero_le (hR'1 t ht)).trans_lt hq1
+      have hu : 1 + q * t ∈ (rootChart C Z).ring :=
+        add_mem (one_mem _) (mul_mem (hCR (hq.2.1 hq1.le)) ht)
+      have hu1 : absVal (1 + q * t) = 1 := Valuation.map_one_add_of_lt _ hqt
+      have huC' : IsUnitIn (rootChart C Z).ring (1 + q * t) :=
+        ⟨hu, fun h => by rw [h, map_zero] at hu1; exact zero_ne_one hu1, hR'u _ hu hu1⟩
+      have hmul : (Q s).eval w * q = H.eval w := mul_div_cancel₀ _ (hQw0 s hs)
+      have hs_eq : s = (Q s).eval w * (1 + q * t) := by linear_combination hdiff - t * hmul
+      rw [hs_eq]
+      exact isMonomial_mul hC'.z_ne_zero hQwM (isMonomial_of_isUnitIn huC')
+  refine hasLM_of_oneModel hB₀ fun Ψ' hΨ' => ?_
+  choose! num hnum den hden hden0 hnd using fun ψ (hψ : ψ ∈ Ψ') => hB₀.2.2.1 ψ (hΨ' ψ hψ).1
+  obtain ⟨C', hC', hD', hS⟩ := key (Ψ'.image num ∪ Ψ'.image den) (by
+    intro s hs
+    rcases Finset.mem_union.1 hs with h | h <;> obtain ⟨ψ, hψ, rfl⟩ := Finset.mem_image.1 h
+    · refine ⟨hnum ψ hψ, fun h0 => (hΨ' ψ hψ).2 ?_⟩
+      rw [hnd ψ hψ, h0, zero_div]
+    · exact ⟨hden ψ hψ, hden0 ψ hψ⟩)
+  refine ⟨C', hC', hD', fun ψ hψ => ?_⟩
+  rw [hnd ψ hψ, div_eq_mul_inv]
+  exact isMonomial_mul hC'.z_ne_zero (hS _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hψ)))
+    (isMonomial_inv (hS _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hψ))))
+
+/-- **Lemma 13.3.5(a)** of Volume 10, Hensel up: let `K` be finitely generated over `k`, `A ⊆ K` a finitely generated `k`-subalgebra with `|A| ≤ 1`, and `θ` the Hensel root over `A` of a monic `G ∈ A[X]` near `θ₀ ∈ A`. If `K` has LM, then `K(θ)` has LM. -/
+theorem hasLM_adjoinOne_of_hasLM (hK : K.FG) (hA : IsHenselBase K A)
+    (hθ : IsHenselRootNear A G θ₀ θ) (hLM : HasLM K) : HasLM (adjoinOne K θ) := by
+  obtain ⟨A₁, H, Z, hA₁, -, hH, -, hKZ⟩ := hθ.exists_isUnitHenselDatumRoot hA
+  obtain ⟨A₀, hA₀, hA₁A₀⟩ := exists_isAffineModelIn_le hK hA₁
+  rw [← hKZ]
+  exact hasLM_adjoinOne_of_isUnitHenselDatumRoot hA₀ (hH.mono hA₁A₀) hLM
 
 end Singularity.Monomialization

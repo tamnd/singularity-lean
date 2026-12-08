@@ -63088,6 +63088,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.5(b) of the handbook in one big field, Hensel down: if theta is a Hensel root over A in K of a monic G with deg G = [K(theta) : K] and K(theta) has LM, then K has LM, from Proposition 13.3.4(b) (exists_isMonomialChart_descent) and Lemma 13.2.5 (hasLM_of_oneModel).'
+    - name: Singularity.Monomialization.hasLM_adjoinOne_of_isUnitHenselDatumRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.5(a) of the handbook in one big field, Hensel up, for the root Z of a unit Hensel datum H over an affine model A0 of K: if K has LM, then K(Z) has LM. A Newton iterate Z_n with |H(Z_n)| < |P(Z)| gives |P(Z_n)| = |P(Z)| for P over A0, LM of K makes the P(Z_n) and H(Z_n)/P(Z_n) adapted monomials, Proposition 13.3.4(a) (isMonomialChart_rootChart) lifts the chart to K(Z), and Lemma 13.2.5 (hasLM_of_oneModel) concludes.'
+    - name: Singularity.Monomialization.hasLM_adjoinOne_of_hasLM
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.5(a) of the handbook in one big field, Hensel up: if theta is a Hensel root over A in a function field K and K has LM, then K(theta) has LM.'
     - name: Singularity.Monomialization.le_henselizationIn
       kind: theorem
       status: proved
