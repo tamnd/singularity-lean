@@ -65801,6 +65801,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.1.2(b) of the handbook: a function field in the big field has transcendence degree at least 1 over k.'
+    - name: Singularity.Monomialization.IsBigFieldConstants.exists_isometric_invariants
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1(b) of the handbook with its last sentence: for k of characteristic p and κ algebraically closed of infinite transcendence degree over k, from the named inputs KaplanskyUniqueness and KrullBound, a function field K over k with a real absolute value v trivial on k has an isometric k-embedding σ into Ω, and if v is nontrivial then σ(K) is a function field in Ω with the transcendence degree, rational rank and residue transcendence degree of (K, v), by invariants_fieldRange (Proposition 13.1.10(a), second sentence).'
     - name: Singularity.Monomialization.IsTerminalPair.trdeg_eq_sub_one
       kind: theorem
       status: proved
