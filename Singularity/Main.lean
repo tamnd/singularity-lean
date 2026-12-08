@@ -134,6 +134,7 @@ import Singularity.Link.BasicOpen
 import Singularity.Link.AnalytificationTopology
 import Singularity.Link.RankOne
 import Singularity.Link.CentreCriterion
+import Singularity.Link.CentreStalk
 import Singularity.General.G11Arcs.PthPower
 import Singularity.Threefold.Moh.Bound
 import Singularity.Monomialization.PBasis

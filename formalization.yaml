@@ -6791,6 +6791,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Corollary 7.4.3(2): on a quasi-compact locally Noetherian scheme the topology of the normalized link is the coarsest topology for which the norms of the ideal sheaves J with V(J) contained in V(pi) are continuous.'
+    - name: Singularity.stalkToResidueField
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. The map from the local ring at x to the residue field of a generization of x, used in Proposition 7.1.5(1) of Volume 10.'
+    - name: Singularity.stalkToResidueField_germ
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The image of a germ at x in the residue field of a generization xi is the value of the section at xi.'
+    - name: Singularity.stalkClosedPointTo_Spec_map_germ_of_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Proposition 7.1.5(1) of Volume 10: germs on Spec R under Spec of a map of local rings.'
+    - name: Singularity.stalkClosedPointTo_comp_germ
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Proposition 7.1.5(1) of Volume 10: the map on stalks of Spec S to Spec R to X, for a map of local rings that need not be local.'
+    - name: Singularity.stalkClosedPointTo_germ_of_eq_fromSpecResidueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Proposition 7.1.5(1) of Volume 10: the map on stalks of Spec of the residue field at xi to X sends a germ to the value at xi.'
+    - name: Singularity.AnPoint.IsCentre
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. The three conditions of Proposition 7.1.5(1) of Volume 10 for x to be the centre of a point w of X^an.'
+    - name: Singularity.AnPoint.absValue_lt_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. An element of the valuation ring of w has value smaller than 1 exactly when it is in the maximal ideal.'
+    - name: Singularity.AnPoint.exists_isExtension_iff_isCentre
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5(1) of Volume 10: Spec of the residue field at xi_w extends to Spec of its valuation ring with the closed point sent to x exactly when the three conditions hold.'
+    - name: Singularity.AnPoint.isBeth_iff_exists_isCentre
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5(1) of Volume 10: w lies in X^beth exactly when some point satisfies the three conditions.'
+    - name: Singularity.AnPoint.red_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5(2) of Volume 10: for X separated, x is the centre of w exactly when the three conditions of (1) hold.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
