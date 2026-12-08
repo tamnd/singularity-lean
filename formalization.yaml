@@ -7234,7 +7234,7 @@ status:
     - name: Singularity.SncLinkDeformationRetract
       kind: statement
       status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.5 (Thuillier): for an snc pair over a perfect field the skeleton is a strong deformation retract of the link, by a homotopy that ends at the retraction of Definition 7.5.2. This is a definition of a proposition. The book cites it and does not use it in any proof.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.5 (Thuillier): for an snc pair over a perfect field the skeleton is a strong deformation retract of the link, by a homotopy that ends at the retraction of Definition 7.5.2. This is a definition of a proposition. The book cites it and does not use it in any proof. It is a cited result: the book cites Thuillier [Thu07], gives no proof, and the package does not prove it.'
     - name: Singularity.Toric.toricRing
       kind: definition
       status: proved
@@ -7263,6 +7263,22 @@ status:
       kind: statement
       status: known
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(1) and (2): for a full-dimensional cone sigma and m_0 in the interior of the dual cone, the seminorms |.|_n for n in P_sigma give a closed embedding of the compact convex set P_sigma into the link of (U_sigma, (chi^{m_0})), and w to n(w) is a continuous retraction of the link onto it. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.seminorm_eq_one_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, auxiliary: a multiplicative seminorm bounded by 1 has value 1 at a unit.'
+    - name: Singularity.exists_maximalIdeal_eq_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, auxiliary: the maximal ideal of a regular local ring of dimension 1, a discrete valuation ring, is principal.'
+    - name: Singularity.seminorm_eq_exp_of_mem_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1: a multiplicative seminorm bounded by 1 on a discrete valuation ring with |m^c| = e^(-1) is exp(-n / c) on m^n minus m^(n + 1), that is exp(-ord / c).'
+    - name: Singularity.seminorm_ext_of_mem_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, auxiliary: two seminorms on a regular local ring that agree on every m^n minus m^(n + 1) are equal, by the Krull intersection theorem.'
     - name: Singularity.LinkPoint.IsDivisorialPoint
       kind: definition
       status: proved
@@ -7271,6 +7287,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1: a point of the link L(X, pi) is divisorial if it is the restriction of the divisorial point of a prime divisor of a model of (X, pi).'
+    - name: Singularity.LinkPoint.IsDivisorialPoint.eq_of_centre_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, uniqueness: the divisorial point w_E is the only point of the link centred at the generic point of E.'
     - name: Singularity.LinkPoint.tubeOver
       kind: definition
       status: proved
@@ -7291,10 +7311,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.2: the reduction of the restriction of a point v of the link of W is the centre of v.'
+    - name: Singularity.LinkPoint.lift
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.3.5 as used in Section 7.6: the lift of a point of L(X, pi) to L(W, pi O_W) for a model p : W -> X.'
+    - name: Singularity.LinkPoint.comap_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.3.5: the restriction of the lift of w along a model is w.'
+    - name: Singularity.LinkPoint.reduction_eq_centre_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.2: red_W(w) is the centre of the lift of w.'
+    - name: Singularity.LinkPoint.apply_reduction
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3(2), for every model p : W -> X: p(red_W(w)) = red_X(w), the centre of w.'
+    - name: Singularity.LinkPoint.idealNorm_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3(3), for every model p : W -> X: for every ideal sheaf J on X, |J O_W| at the lift of w equals |J|_w.'
     - name: Singularity.LinkPoint.mem_tubeOver_iff
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.2: for a model the tube of y is the fibre of the reduction map over y.'
+    - name: Singularity.LinkPoint.lift_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.3.5: the lift along a model of the restriction of a point v of the link of W is v.'
+    - name: Singularity.LinkPoint.reduction_eq_apply_reduction
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.2: red_W = q o red_W'' for a morphism q : W'' -> W of models over X, so the tube partition of W'' refines that of W.'
     - name: Singularity.LinkPoint.range_reduction
       kind: theorem
       status: proved
@@ -7310,7 +7358,7 @@ status:
     - name: Singularity.IsNormalizedBlowup.isHomeomorph_comap
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3(1) for normalized blowups of an integral scheme with integrally closed local rings: the normalized blowup along J with V(J) contained in V(pi) induces a homeomorphism of normalized links.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3(1) for normalized blowups of an integral scheme with integrally closed local rings: the normalized blowup along J with V(J) contained in V(pi) induces a homeomorphism of normalized links. The book gets the isomorphism off V(J) from the pair condition; the package lemma IsNormalizedBlowup.isIso_restrict_supportCompl asks X to be integral with integrally closed local rings, so the normalized case carries these hypotheses.'
     - name: Singularity.StratumBlowupSubdivides
       kind: statement
       status: known
@@ -7330,7 +7378,7 @@ status:
     - name: Singularity.BethPoint.exists_valuation_le_of_idealNorm_eq
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6, the main step: if |I| = |J| on the link and v is a discrete valuation dominating the local ring at a point x of V(pi), then every element of I_x has value at most that of some element of J_x.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6, the main step: if |I| = |J| on the link and v is a discrete valuation dominating the local ring at a point x of V(pi), then every element of I_x has value at most that of some element of J_x. The book uses the point exp(-v/c) of the link with c = v(pi_x); here the point 2^(log v) lies in the band 0 < |pi| < 1 and is moved onto the link by Proposition 7.3.6(3), which keeps |I| = |J|.'
     - name: Singularity.IsPair.exists_valuation_le_of_idealNorm_eq
       kind: theorem
       status: proved
@@ -7342,11 +7390,11 @@ status:
     - name: Singularity.IsPair.isIntegralOverIdeal_of_idealNorm_eq
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6, from the cited result A.1.16: for a pair with X integral and V(I), V(J) contained in V(pi), if |I| = |J| on the link, then I and J have the same integral closure.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6, from the cited result A.1.16: for a pair with X integral and V(I), V(J) contained in V(pi), if |I| = |J| on the link, then I and J have the same integral closure. The book uses the point exp(-v/c) of the link with c = v(pi_x); here the point 2^(log v) lies in the band 0 < |pi| < 1 and is moved onto the link by Proposition 7.3.6(3), which keeps |I| = |J|.'
     - name: Singularity.IsPair.exists_iso_of_idealNorm_eq
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6, from the cited result A.1.16: for a pair with X integral and V(I), V(J) contained in V(pi), if |I| = |J| on the link, then the normalized blowups along I and J are isomorphic over X.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6, from the cited result A.1.16: for a pair with X integral and V(I), V(J) contained in V(pi), if |I| = |J| on the link, then the normalized blowups along I and J are isomorphic over X. The book uses the point exp(-v/c) of the link with c = v(pi_x); here the point 2^(log v) lies in the band 0 < |pi| < 1 and is moved onto the link by Proposition 7.3.6(3), which keeps |I| = |J|.'
     - name: Singularity.LinkPoint.isInducing_idealNorm_support_le
       kind: theorem
       status: proved
