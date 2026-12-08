@@ -4,6 +4,16 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.14 - 2026-12-08
+
+Chapter 20 moves forward: Proposition 20.2.2(a) and (b), Lemma 20.2.6(d) and (e), Lemma 20.2.9(b), (G1) and (G3) of Gauss tuples, and the tight case of Lemma 20.1.9(a) are proved. The Gauss point on the link and on a cube frame is proved from one new named input, `GaussPointOnLink`, whose fields are results of Section 9.2. The parts of Proposition 23.3.5 that Mathlib supports are proved.
+
+### Added
+
+- Chapters 9 and 11: the Gauss point on the link and on a cube frame (#1817). The new named input `GaussPointOnLink` collects Propositions 9.2.2(3), 9.2.2(4), 9.2.4 and 9.2.5(5), which are not proved yet.
+- Chapter 20: the tight case of Lemma 20.1.9(a) (#1819), Proposition 20.2.2(a) and (b), the model over a Hahn field (#1820), (G1) and (G3) of Gauss tuples and Lemma 20.2.9(b) (#1821), and Lemma 20.2.6(d) and (e), the henselization is a field and contains the Hensel closure (#1822).
+- Chapter 23: the parts of Proposition 23.3.5 that Mathlib supports, including Step 5 and Lemma A.6.9(a) (#1818). Steps 1 to 4 need projective Weierstrass schemes and the genus, which Mathlib does not have.
+
 ## 0.11.13 - 2026-12-08
 
 Proposition 13.2.4 is proved in full: F(a) has LM for a Gauss element a over a finitely generated field F with LM. Theorem 5.4.2 of Ore is proved in full, Theorem 16.4.6 is proved, and Proposition 6.2.11(2) now includes the claim that the conductor cuts out the non-normal locus.
