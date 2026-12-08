@@ -3,6 +3,8 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.Algebra.CharP.Algebra
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Topology.Order.Lattice
 import Singularity.Charts.HahnComplete
 
 /-!
@@ -27,6 +29,10 @@ The remarks after the definition are proved as well. If `S` converges on `D(0, r
 * `Singularity.AdditiveSeries.ConvergesOn.hasValue_eval`: for `|z| ≤ r` the series `S(z)` converges, by Theorem 5.1.5(b).
 * `Singularity.AdditiveSeries.ConvergesOn.eval_add`: `S(z + w) = S(z) + S(w)`.
 * `Singularity.AdditiveSeries.ConvergesOn.absVal_eval_le`: `|S(z)| ≤ ρ_S(|z|)`.
+* `Singularity.AdditiveSeries.ConvergesOn.radius_lt`: if `a_0 ≠ 0`, then `ρ_S` is strictly increasing.
+* `Singularity.AdditiveSeries.ConvergesOn.radius_rpow_mul_rpow_le`: `log ρ_S` is a convex function of `log r`.
+* `Singularity.AdditiveSeries.ConvergesOn.exists_radius_eq_sup`: away from `0`, `ρ_S` is a maximum of finitely many terms, so `log ρ_S` is piecewise linear in `log r`.
+* `Singularity.AdditiveSeries.ConvergesOn.continuousOn_radius`: if `a_0 ≠ 0`, then `ρ_S` is continuous on `(0, r]`.
 
 ## The proof
 
@@ -171,5 +177,88 @@ theorem ConvergesOn.absVal_eval_le (h : ConvergesOn p a r) {z : HahnSeries ℝ �
   have key := Valuation.map_sub absVal (partialSum p a z N) (partialSum p a z N - eval p a z)
   rw [sub_sub_cancel] at key
   exact lt_irrefl _ (key.trans_lt (max_lt ((hs N).trans_lt hlt) (hN N le_rfl)))
+
+/-! ### The radius function -/
+
+/-- If `S` converges on `D(0, r)` and `s ≤ s' ≤ r`, then `ρ_S(s) ≤ ρ_S(s')`. -/
+theorem ConvergesOn.radius_mono (h : ConvergesOn p a r) {s s' : ℝ≥0} (hs : s ≤ s')
+    (hs' : s' ≤ r) : radius p a s ≤ radius p a s' := by
+  obtain ⟨i, hi⟩ := (h.mono (hs.trans hs')).exists_radius_eq
+  rw [hi]
+  calc absVal (a i) * s ^ p ^ i ≤ absVal (a i) * s' ^ p ^ i := by gcongr
+    _ ≤ radius p a s' := (h.mono hs').le_radius i
+
+/-- **Definition 5.4.3.** If `a_0 ≠ 0` and `S` converges on `D(0, r)`, then `ρ_S` is strictly increasing on `[0, r]`. -/
+theorem ConvergesOn.radius_lt [hp : Fact p.Prime] (h : ConvergesOn p a r) (ha : a 0 ≠ 0)
+    {s s' : ℝ≥0} (hs : s < s') (hs' : s' ≤ r) : radius p a s < radius p a s' := by
+  have h' := h.mono hs'
+  obtain ⟨i, hi⟩ := (h'.mono hs.le).exists_radius_eq
+  rw [hi]
+  by_cases hai : a i = 0
+  · rw [hai, map_zero, zero_mul]
+    refine lt_of_lt_of_le ?_ (h'.le_radius 0)
+    rw [pow_zero, pow_one]
+    exact mul_pos ((Valuation.pos_iff _).2 ha) (zero_le.trans_lt hs)
+  · calc absVal (a i) * s ^ p ^ i < absVal (a i) * s' ^ p ^ i :=
+          mul_lt_mul_of_pos_left (pow_lt_pow_left₀ hs zero_le (pow_ne_zero _ hp.out.ne_zero))
+            ((Valuation.pos_iff _).2 hai)
+      _ ≤ radius p a s' := h'.le_radius i
+
+/-- **Definition 5.4.3, convexity.** The function `log ρ_S(r)` is a convex function of `log r`: if `S` converges on `D(0, r)` and on `D(0, s)` and `0 ≤ θ ≤ 1`, then `ρ_S(r^{1 - θ} s^θ) ≤ ρ_S(r)^{1 - θ} ρ_S(s)^θ`. Each term `log(|a_i| r^{p^i})` is a linear function of `log r`, and a supremum of linear functions is convex. -/
+theorem ConvergesOn.radius_rpow_mul_rpow_le (hr : ConvergesOn p a r) {s : ℝ≥0}
+    (hs : ConvergesOn p a s) {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ ≤ 1) :
+    radius p a (r ^ (1 - θ) * s ^ θ) ≤ radius p a r ^ (1 - θ) * radius p a s ^ θ := by
+  refine ciSup_le fun i => ?_
+  have key : absVal (a i) * (r ^ (1 - θ) * s ^ θ) ^ p ^ i =
+      (absVal (a i) * r ^ p ^ i) ^ (1 - θ) * (absVal (a i) * s ^ p ^ i) ^ θ := by
+    rw [NNReal.mul_rpow, NNReal.mul_rpow, mul_mul_mul_comm, ← NNReal.rpow_add' (by simp),
+      sub_add_cancel, NNReal.rpow_one, mul_pow, ← NNReal.rpow_natCast_mul,
+      ← NNReal.rpow_natCast_mul, ← NNReal.rpow_mul_natCast, ← NNReal.rpow_mul_natCast,
+      mul_comm (1 - θ), mul_comm θ]
+  rw [key]
+  exact mul_le_mul' (NNReal.rpow_le_rpow (hr.le_radius i) (by linarith))
+    (NNReal.rpow_le_rpow (hs.le_radius i) h0)
+
+/-- **Definition 5.4.3, piecewise linearity.** Let `a_0 ≠ 0`, let `S` converge on `D(0, r)` and let `s₀ > 0`. Then there is `M` with `ρ_S(s) = max_{i ≤ M} |a_i| s^{p^i}` for all `s ∈ [s₀, r]`: only finitely many `i` have `|a_i| r^{p^i} ≥ |a_0| s₀`, and the other terms are smaller than `|a_0| s`. So on `[s₀, r]` the function `log ρ_S` is the maximum of finitely many linear functions of `log s`, with slopes `p^i`. -/
+theorem ConvergesOn.exists_radius_eq_sup (h : ConvergesOn p a r) (ha : a 0 ≠ 0) {s₀ : ℝ≥0}
+    (hs₀ : 0 < s₀) : ∃ M, ∀ s ∈ Set.Icc s₀ r,
+      radius p a s = (Finset.range (M + 1)).sup fun i => absVal (a i) * s ^ p ^ i := by
+  obtain ⟨M, hM⟩ := eventually_atTop.1
+    (h.eventually (gt_mem_nhds (mul_pos ((Valuation.pos_iff _).2 ha) hs₀)))
+  refine ⟨M, fun s hs => le_antisymm (ciSup_le fun i => ?_)
+    (Finset.sup_le fun i _ => (h.mono hs.2).le_radius i)⟩
+  set f : ℕ → ℝ≥0 := fun i => absVal (a i) * s ^ p ^ i
+  by_cases hi : i < M + 1
+  · exact Finset.le_sup (f := f) (Finset.mem_range.2 hi)
+  refine le_trans ?_ (Finset.le_sup (f := f) (Finset.mem_range.2 (Nat.succ_pos M)))
+  calc absVal (a i) * s ^ p ^ i ≤ absVal (a i) * r ^ p ^ i := by gcongr; exact hs.2
+    _ ≤ absVal (a 0) * s₀ := (hM i (by omega)).le
+    _ ≤ f 0 := by
+      simp only [f, pow_zero, pow_one]
+      gcongr
+      exact hs.1
+
+/-- **Definition 5.4.3, continuity.** If `a_0 ≠ 0` and `S` converges on `D(0, r)`, then `ρ_S` is continuous on `(0, r]`. Near each `s > 0` it is a maximum of finitely many continuous functions (`Singularity.AdditiveSeries.ConvergesOn.exists_radius_eq_sup`). -/
+theorem ConvergesOn.continuousOn_radius (h : ConvergesOn p a r) (ha : a 0 ≠ 0) :
+    ContinuousOn (radius p a) (Set.Ioc 0 r) := by
+  intro s hs
+  obtain ⟨M, hM⟩ := h.exists_radius_eq_sup ha (half_pos hs.1)
+  have hc : ContinuousOn (radius p a) (Set.Icc (s / 2) r) :=
+    (Continuous.continuousOn (Continuous.finset_sup_apply
+      (f := fun i (t : ℝ≥0) => absVal (a i) * t ^ p ^ i)
+      fun i _ => continuous_const.mul (continuous_id.pow _))).congr hM
+  refine (hc s ⟨half_le_self_iff.2 zero_le, hs.2⟩).mono_of_mem_nhdsWithin
+    (mem_nhdsWithin.2 ⟨Set.Ioi (s / 2), isOpen_Ioi, half_lt_self hs.1, ?_⟩)
+  exact fun t ht => ⟨le_of_lt ht.1, ht.2.2⟩
+
+/-- If `a_0 ≠ 0`, `S` converges on `D(0, r)`, `r > 0` and `x < ρ_S(r)`, then `x < ρ_S(s)` for some `0 < s < r`, by the continuity of `ρ_S`. -/
+theorem ConvergesOn.exists_lt_radius (h : ConvergesOn p a r) (ha : a 0 ≠ 0) (hr : 0 < r)
+    {x : ℝ≥0} (hx : x < radius p a r) : ∃ s, 0 < s ∧ s < r ∧ x < radius p a s := by
+  have : (𝓝[Set.Ioo 0 r] r).NeBot := mem_closure_iff_nhdsWithin_neBot.1
+    (by rw [closure_Ioo hr.ne]; exact ⟨zero_le, le_rfl⟩)
+  have hcont : ContinuousWithinAt (radius p a) (Set.Ioo 0 r) r :=
+    (h.continuousOn_radius ha r ⟨hr, le_rfl⟩).mono Set.Ioo_subset_Ioc_self
+  obtain ⟨s, hs, hs'⟩ := ((hcont.eventually (lt_mem_nhds hx)).and self_mem_nhdsWithin).exists
+  exact ⟨s, hs'.1, hs'.2, hs⟩
 
 end Singularity.AdditiveSeries

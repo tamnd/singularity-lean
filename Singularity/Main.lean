@@ -146,6 +146,8 @@ import Singularity.Flows.Bridge
 import Singularity.Flows.ArtinSchreier
 import Singularity.Flows.Additive
 import Singularity.Flows.AdditiveSeries
+import Singularity.Flows.AdditiveDiscs
+import Singularity.Flows.AdditiveSeriesDiscs
 import Singularity.Flows.Translation
 import Singularity.Flows.CorankOne
 import Singularity.Flows.Questions
