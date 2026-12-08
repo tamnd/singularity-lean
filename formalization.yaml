@@ -839,6 +839,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.2(a) of Ore: over an infinite field of characteristic p a polynomial is additive exactly when it is additive as a function.'
+    - name: Singularity.prod_X_sub_C_comp_X_add_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The polynomial P_W of a finite additive subgroup W is invariant under translation by each element of W.'
+    - name: Singularity.isAdditivePoly_prod_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.2(c) of Ore: for a finite additive subgroup W of a field, P_W is additive.'
+    - name: Singularity.separable_prod_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.2(c) of Ore: P_W is separable.'
+    - name: Singularity.isPPolynomial_prod_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.2(c) of Ore: in characteristic p, P_W is a p-polynomial and the order of W is a power of p. The Galois descent of (c) is not formalized.'
+    - name: Singularity.IsPPolynomial.add_mem_roots
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The roots of a p-polynomial are closed under addition.'
+    - name: Singularity.IsPPolynomial.eq_C_mul_prod_roots
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.2(b) of Ore: a split p-polynomial with nonzero linear coefficient has deg A distinct roots and is its leading coefficient times the product of T - w over its roots.'
     - name: Singularity.QuestionPositiveDistance
       kind: statement
       status: open
