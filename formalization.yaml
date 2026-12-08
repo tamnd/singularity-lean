@@ -3422,6 +3422,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. For a domain A of finite type over a field and a nonzero ideal I, the integral closure of A[It] in A[t] is a finite A[It]-module.'
+    - name: Singularity.Algebra.exists_pow_add_sum_eq_zero_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 4 of the handbook. An element integral over R satisfies a monic equation with coefficients from R, written as a sum over the range of the degree.'
+    - name: Singularity.Algebra.isIntegrallyClosed_of_subalgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 4 of the handbook. A subalgebra B of an integrally closed domain T is integrally closed if each element of T is a fraction of B and each element of T integral over B lies in B.'
+    - name: Singularity.Algebra.mem_idealChart_of_mem_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 4 of the handbook. For c in L^k, the fraction c / f^k lies in the chart A[L/f].'
+    - name: Singularity.Algebra.exists_mul_pow_eq_of_mem_idealChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 4 of the handbook. Each element of the chart A[L/f] is c / f^k for some k and some c in L^k.'
+    - name: Singularity.Algebra.mem_idealChart_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 4 of the handbook. If the powers of L are integrally closed, an element of A_f integral over the chart A[L/f] lies in the chart.'
+    - name: Singularity.Algebra.isIntegrallyClosed_idealChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 4 of the handbook. If A is an integrally closed domain and the powers of L are integrally closed, the chart A[L/f] is integrally closed for nonzero f in L.'
     - name: Singularity.isIntegrallyClosed_stalk_of_isAffineOpen
       kind: theorem
       status: proved
