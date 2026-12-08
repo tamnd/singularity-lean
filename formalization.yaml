@@ -7291,6 +7291,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.1.5(2) of Volume 10: for X separated, x is the centre of w exactly when the three conditions of (1) hold.'
+    - name: Singularity.exists_mul_evaluation_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Every element of the residue field at a point of an affine open set is a quotient of values of sections, used in Proposition 7.1.5(4) of Volume 10.'
+    - name: Singularity.fromSpecStalk_eq_of_forall_mem_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A point of Spec of the local ring at x whose prime is the kernel of the map to the residue field of a generization maps to that generization.'
+    - name: Singularity.AnPoint.ext_of_absValue_stalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Proposition 7.1.5(4) of Volume 10: two points of X^an over the same point agree if their absolute values agree on a local ring.'
+    - name: Singularity.BethPoint.absValue_toAnPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The absolute value of the point of X^an of a point of X^beth, on the local ring at the centre, is its seminorm.'
+    - name: Singularity.BethPoint.toAnPoint_isCentre
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The centre of a point of X^beth satisfies the conditions of Proposition 7.1.5(1) of Volume 10.'
+    - name: Singularity.BethPoint.toAnPoint_isBeth
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The point of X^an of a point of X^beth lies in X^beth.'
+    - name: Singularity.BethPoint.red_toAnPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For X separated, the centre of the point of X^an of a point of X^beth is its centre.'
+    - name: Singularity.AnPoint.stalkSeminorm
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. The seminorm of a point of X^an on the local ring at a specialization of its point.'
+    - name: Singularity.AnPoint.stalkSeminorm_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Unfolds AnPoint.stalkSeminorm.'
+    - name: Singularity.AnPoint.toBethPoint
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. The pair of Proposition 7.1.5(4) of Volume 10 for a point of X^an and a point satisfying the conditions of 7.1.5(1).'
+    - name: Singularity.AnPoint.toBethPoint_centre
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The centre of AnPoint.toBethPoint.'
+    - name: Singularity.AnPoint.toBethPoint_toAnPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Surjectivity in Proposition 7.1.5(4) of Volume 10.'
+    - name: Singularity.AnPoint.isBeth_iff_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. X^beth is the image of BethPoint.toAnPoint.'
+    - name: Singularity.BethPoint.toAnPoint_toBethPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Injectivity in Proposition 7.1.5(4) of Volume 10.'
+    - name: Singularity.AnPoint.bethEquiv
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5(4) of Volume 10: for X separated, the bijection from X^beth onto the pairs of a point and a bounded seminorm on its local ring.'
+    - name: Singularity.AnPoint.bethEquiv_centre
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5(4) of Volume 10: the centre of the image of w is the reduction of w.'
+    - name: Singularity.AnPoint.bethEquiv_seminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5(4) of Volume 10: the seminorm of the image of w is the absolute value of w on the local ring.'
+    - name: Singularity.BethPoint.toAnPoint_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For X separated, a point of X^beth is determined by its point of X^an.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved

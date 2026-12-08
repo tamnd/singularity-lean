@@ -115,6 +115,7 @@ import Singularity.Link.AnalytificationTopology
 import Singularity.Link.RankOne
 import Singularity.Link.CentreCriterion
 import Singularity.Link.CentreStalk
+import Singularity.Link.CentreBijection
 import Singularity.Monomialization.PBasis
 import Singularity.Algebra.Regular
 import Singularity.Algebra.RegularSystem
