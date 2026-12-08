@@ -1,0 +1,206 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.RingTheory.MvPolynomial.Basic
+import Singularity.Algebra.RelativeFrobenius
+import Singularity.Monomialization.PBasis.Infinite
+
+/-!
+# The relative Frobenius of a `p`-basis of any cardinality
+
+Let `p` be a prime, `K` a field of characteristic `p` and `B ⊆ K` a subset, finite or not. Put `A = 𝔽_p[X_b : b ∈ B]` and make `K` an `A`-algebra by `X_b ↦ b`. Before Theorem 9.1.4, Volume 10 of the handbook says that the generators of `A` form a log `p`-basis when the relative Frobenius `Φ : F_*A ⊗_A K → K`, `a ⊗ g ↦ a g^p`, is bijective. This file shows that a `p`-basis in the sense of Definition 3.2.1 (`IsPBasisSet`) satisfies this condition. It is the first step of the proof of Theorem 18.2.4 for a `p`-basis that need not be finite: the lifting theorem `Singularity.Algebra.existsUnique_lift_of_bijective_relativeFrobenius` then applies.
+
+## Main definitions
+
+* `Singularity.pBasisEval p B`: the ring map `𝔽_p[X_b : b ∈ B] → K`, `X_b ↦ b`.
+* `Singularity.pBasisAlgebra p B`: `K` as an algebra over `𝔽_p[X_b : b ∈ B]` through `pBasisEval p B`.
+
+## Main results
+
+* `Singularity.exists_eq_sum_monomial_tmul`: each element of `F_*A ⊗_A K` is a finite sum `∑_r X^r ⊗ g_r` over reduced exponents `r`, that is `r_b < p` for all `b`.
+* `Singularity.relativeFrobenius_sum_monomial_tmul`: `Φ (∑_r X^r ⊗ g_r) = ∑_r b^r g_r^p`.
+* `Singularity.IsPIndependentSet.eq_zero_of_sum_eq_zero`: if `B` is `p`-independent and `∑_r b^r g_r^p = 0` for finitely many reduced exponents `r`, then all `g_r` vanish.
+* `Singularity.IsPIndependentSet.injective_relativeFrobenius`: if `B` is `p`-independent, then `Φ` is injective.
+* `Singularity.IsPBasisSet.surjective_relativeFrobenius`: if `K = K^p(B)`, then `Φ` is surjective.
+* `Singularity.IsPBasisSet.bijective_relativeFrobenius`: if `B` is a `p`-basis, then `Φ` is bijective.
+
+## The proof
+
+Write an exponent `e` as `p q + r` with `r` reduced. As `c^p = c` in `𝔽_p`, `c X^e = (c X^q)^p X^r`, so `c X^e ⊗ g = X^r ⊗ (c b^q) g` in `F_*A ⊗_A K`. Hence each element of `F_*A ⊗_A K` is `∑_r X^r ⊗ g_r` with `r` reduced, and its image is `∑_r b^r g_r^p`. The monomials `b^r` that occur involve finitely many elements of `B`, and they are linearly independent over `K^p` by the `p`-independence of this finite set. So the image vanishes only if every `g_r` does. The image of `Φ` is a subring of `K` that contains `K^p` and `B`, so it is `K^p[B] = K^p(B)`.
+-/
+
+open TensorProduct MvPolynomial Singularity.Algebra
+
+namespace Singularity
+
+variable {K : Type*} [Field K] (p : ℕ) [hp : Fact p.Prime] [CharP K p]
+
+/-- The ring map `𝔽_p[X_b : b ∈ B] → K`, `X_b ↦ b`. -/
+noncomputable def pBasisEval (B : Set K) : MvPolynomial B (ZMod p) →+* K :=
+  eval₂Hom (ZMod.castHom dvd_rfl K) (↑)
+
+variable {p}
+
+@[simp]
+theorem pBasisEval_X {B : Set K} (b : B) : pBasisEval p B (X b) = b :=
+  eval₂Hom_X' _ _ b
+
+theorem pBasisEval_monomial {B : Set K} (r : B →₀ ℕ) :
+    pBasisEval p B (monomial r 1) = r.prod fun b n => (b : K) ^ n := by
+  rw [pBasisEval, eval₂Hom_monomial, map_one, one_mul]
+
+omit [CharP K p] in
+/-- **`p`-independence of the reduced monomials.** Let `B` be `p`-independent. If `∑_r b^r g_r^p = 0`, the sum over a finite set of exponents `r` with `r_b < p` for all `b`, then each `g_r` vanishes. The exponents involve a finite subset `F` of `B`, and the monomials `b^r` are distinct `p`-monomials in `F`. -/
+theorem IsPIndependentSet.eq_zero_of_sum_eq_zero {B : Set K}
+    (hB : IsPIndependentSet (⊥ : Subfield K) p B) (s : Finset (B →₀ ℕ))
+    (hs : ∀ r ∈ s, ∀ b, r b < p) (g : (B →₀ ℕ) → K)
+    (h : ∑ r ∈ s, (r.prod fun b n => (b : K) ^ n) * g r ^ p = 0) : ∀ r ∈ s, g r = 0 := by
+  classical
+  let S : Finset B := s.biUnion Finsupp.support
+  let F : Finset K := S.map (Function.Embedding.subtype _)
+  have hFB : ∀ x ∈ F, x ∈ B := fun x hx => by
+    obtain ⟨b, -, rfl⟩ := Finset.mem_map.mp hx
+    exact b.2
+  have hF : IsPIndependent (⊥ : Subfield K) p F := hB F fun x hx => hFB x hx
+  have hsub : ∀ r ∈ s, r.support ⊆ S := fun r hr => Finset.subset_biUnion_of_mem _ hr
+  let φ : s → F → Fin p := fun r x => ⟨r.1 ⟨x.1, hFB x.1 x.2⟩, hs r.1 r.2 _⟩
+  have hφ : Function.Injective φ := by
+    rintro ⟨r, hr⟩ ⟨r', hr'⟩ hrr
+    refine Subtype.ext (Finsupp.ext fun b => ?_)
+    by_cases hb : b ∈ S
+    · exact congrArg Fin.val (congrFun hrr ⟨b.1, Finset.mem_map_of_mem _ hb⟩)
+    · rw [Finsupp.notMem_support_iff.mp fun h => hb (hsub r hr h),
+        Finsupp.notMem_support_iff.mp fun h => hb (hsub r' hr' h)]
+  have hmon : ∀ r : s, pMonomial (p := p) F (φ r) = r.1.prod fun b n => (b : K) ^ n := by
+    rintro ⟨r, hr⟩
+    let f : K → K := fun y => if hy : y ∈ B then y ^ r ⟨y, hy⟩ else 1
+    calc pMonomial (p := p) F (φ ⟨r, hr⟩) = ∏ x : F, f x :=
+          Finset.prod_congr rfl fun x _ =>
+            (dite_eq_left (hFB x.1 x.2) : f x = (x : K) ^ r ⟨x, hFB x.1 x.2⟩).symm
+      _ = ∏ b ∈ S, f b := (Finset.prod_coe_sort F f).trans (Finset.prod_map S _ f)
+      _ = ∏ b ∈ S, (b : K) ^ r b := Finset.prod_congr rfl fun b _ => dite_eq_left b.2
+      _ = r.prod fun b n => (b : K) ^ n :=
+          (Finsupp.prod_of_support_subset r (hsub r hr) _ fun _ _ => pow_zero _).symm
+  have hli : LinearIndependent (pSubring (K := K) (⊥ : Subfield K) p)
+      fun r : s => r.1.prod fun b n => (b : K) ^ n := by
+    have := LinearIndependent.comp hF φ hφ
+    rwa [show pMonomial (p := p) F ∘ φ = fun r : s => r.1.prod fun b n => (b : K) ^ n from
+      funext hmon] at this
+  intro r hr
+  have key := Fintype.linearIndependent_iff.mp hli
+    (fun r => ⟨g r ^ p, pow_mem_pSubring _⟩) ?_ ⟨r, hr⟩
+  · exact (pow_eq_zero_iff hp.out.ne_zero).mp (Subtype.ext_iff.mp key)
+  · rw [← h, ← Finset.sum_coe_sort s]
+    refine Finset.sum_congr rfl fun r _ => ?_
+    rw [Subring.smul_def, smul_eq_mul]
+    exact mul_comm _ _
+
+variable (p) in
+/-- `K` as an algebra over `A = 𝔽_p[X_b : b ∈ B]` through `X_b ↦ b`. -/
+noncomputable abbrev pBasisAlgebra (B : Set K) : Algebra (MvPolynomial B (ZMod p)) K :=
+  (pBasisEval p B).toAlgebra
+
+section Frobenius
+
+attribute [local instance] pBasisAlgebra
+
+variable (B : Set K)
+
+/-- Each element of `F_*A ⊗_A K` is a finite sum `∑_r X^r ⊗ g_r` over reduced exponents `r`, that is `r_b < p` for all `b`. For a monomial `c X^e` with `e = p q + r` and `r` reduced, `c X^e = (c X^q)^p X^r`, as `c^p = c` in `𝔽_p`, so `c X^e ⊗ g = X^r ⊗ (c b^q) g`. -/
+theorem exists_eq_sum_monomial_tmul
+    (t : FrobeniusPushforward (MvPolynomial B (ZMod p)) p ⊗[MvPolynomial B (ZMod p)] K) :
+    ∃ c : (B →₀ ℕ) →₀ K, (∀ r ∈ c.support, ∀ b, r b < p) ∧
+      t = c.sum fun r g => FrobeniusPushforward.of _ p (monomial r 1) ⊗ₜ g := by
+  classical
+  let P : FrobeniusPushforward (MvPolynomial B (ZMod p)) p ⊗[MvPolynomial B (ZMod p)] K → Prop :=
+    fun t => ∃ c : (B →₀ ℕ) →₀ K, (∀ r ∈ c.support, ∀ b, r b < p) ∧
+      t = c.sum fun r g => FrobeniusPushforward.of _ p (monomial r 1) ⊗ₜ g
+  have hadd : ∀ t t', P t → P t' → P (t + t') := by
+    rintro t t' ⟨c, hc, rfl⟩ ⟨c', hc', rfl⟩
+    refine ⟨c + c', fun r hr => ?_, ?_⟩
+    · rcases Finset.mem_union.mp (Finsupp.support_add hr) with h | h
+      exacts [hc r h, hc' r h]
+    · rw [Finsupp.sum_add_index' (fun _ => tmul_zero _ _) fun _ _ _ => tmul_add _ _ _]
+  have hmono : ∀ (e : B →₀ ℕ) (a : ZMod p) (g : K),
+      P (FrobeniusPushforward.of _ p (monomial e a) ⊗ₜ g) := by
+    intro e a g
+    let q : B →₀ ℕ := e.mapRange (· / p) (Nat.zero_div p)
+    let r : B →₀ ℕ := e.mapRange (· % p) (Nat.zero_mod p)
+    have he : monomial e a = monomial q a ^ p * monomial r (1 : ZMod p) := by
+      rw [monomial_pow, monomial_mul_monomial, ZMod.pow_card, mul_one]
+      refine congrArg (fun e' => monomial e' a) (Finsupp.ext fun b => ?_)
+      simp only [Finsupp.coe_add, Finsupp.coe_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+        Finsupp.mapRange_apply, q, r]
+      exact (Nat.div_add_mod _ _).symm
+    refine ⟨Finsupp.single r (algebraMap _ K (monomial q a) * g), fun r' hr' b => ?_, ?_⟩
+    · rw [Finsupp.mem_support_iff, Finsupp.single_apply, ne_eq, ite_eq_right_iff, not_forall] at hr'
+      obtain ⟨rfl, -⟩ := hr'
+      exact Nat.mod_lt _ hp.out.pos
+    · rw [Finsupp.sum_single_index, he, ← FrobeniusPushforward.smul_of, smul_tmul, Algebra.smul_def]
+      exact tmul_zero _ _
+  induction t using TensorProduct.inductionOn with
+  | add x y hx hy => exact hadd _ _ hx hy
+  | tmul x g =>
+    obtain ⟨a, rfl⟩ := (FrobeniusPushforward.of _ p).surjective x
+    induction a using MvPolynomial.induction_on' with
+    | monomial e c => exact hmono e c g
+    | add a a' ha ha' =>
+      rw [map_add, add_tmul]
+      exact hadd _ _ ha ha'
+
+/-- `Φ (∑_r X^r ⊗ g_r) = ∑_r b^r g_r^p`. -/
+theorem relativeFrobenius_sum_monomial_tmul (c : (B →₀ ℕ) →₀ K) :
+    relativeFrobenius p (MvPolynomial B (ZMod p)) K
+        (c.sum fun r g => FrobeniusPushforward.of _ p (monomial r 1) ⊗ₜ g) =
+      ∑ r ∈ c.support, (r.prod fun b n => (b : K) ^ n) * c r ^ p := by
+  rw [Finsupp.sum, map_sum]
+  refine Finset.sum_congr rfl fun r _ => ?_
+  rw [relativeFrobenius_tmul, RingHom.algebraMap_toAlgebra, pBasisEval_monomial]
+
+variable {B}
+
+/-- If `B` is `p`-independent, then the relative Frobenius `Φ : F_*A ⊗_A K → K` of `A = 𝔽_p[X_b : b ∈ B]` is injective. -/
+theorem IsPIndependentSet.injective_relativeFrobenius
+    (hB : IsPIndependentSet (⊥ : Subfield K) p B) :
+    Function.Injective (relativeFrobenius p (MvPolynomial B (ZMod p)) K) := by
+  rw [injective_iff_map_eq_zero]
+  intro t ht
+  obtain ⟨c, hc, rfl⟩ := exists_eq_sum_monomial_tmul B t
+  rw [relativeFrobenius_sum_monomial_tmul] at ht
+  have hc0 : c = 0 := Finsupp.support_eq_empty.mp <| Finset.eq_empty_of_forall_notMem fun r hr =>
+    Finsupp.mem_support_iff.mp hr (hB.eq_zero_of_sum_eq_zero c.support hc c ht r hr)
+  rw [hc0, Finsupp.sum_zero_index]
+
+/-- If `K = K^p(B)`, then the relative Frobenius `Φ : F_*A ⊗_A K → K` of `A = 𝔽_p[X_b : b ∈ B]` is surjective: its image is a subring that contains `K^p` and `B`, and `K^p(B) = K^p[B]`. -/
+theorem IsPBasisSet.surjective_relativeFrobenius (hB : IsPBasisSet (⊥ : Subfield K) p B) :
+    Function.Surjective (relativeFrobenius p (MvPolynomial B (ZMod p)) K) := by
+  have htop : Algebra.adjoin (pSubring (K := K) (⊥ : Subfield K) p) B = ⊤ := by
+    rw [← adjoin_toSubalgebra_pSubring, hB.2, IntermediateField.top_toSubalgebra]
+  suffices h : ∀ x, x ∈ (relativeFrobenius p (MvPolynomial B (ZMod p)) K).range from
+    fun x => RingHom.mem_range.mp (h x)
+  intro x
+  have hx : x ∈ Algebra.adjoin (pSubring (K := K) (⊥ : Subfield K) p) B := by
+    rw [htop]
+    exact Algebra.mem_top
+  induction hx using Algebra.adjoin_induction with
+  | mem x hx =>
+    have := algebraMap_mem_range_relativeFrobenius (p := p) (R := K) (X (R := ZMod p) (⟨x, hx⟩ : B))
+    rwa [RingHom.algebraMap_toAlgebra, pBasisEval_X] at this
+  | algebraMap c =>
+    obtain ⟨a, ha⟩ := (SetLike.ext_iff.mp (pSubring_bot p (K := K)) (c : K)).mp c.2
+    change (c : K) ∈ _
+    rw [← ha, frobenius_def]
+    exact pow_mem_range_relativeFrobenius a
+  | add x y _ _ hx hy => exact Subring.add_mem _ hx hy
+  | mul x y _ _ hx hy => exact Subring.mul_mem _ hx hy
+
+/-- **The relative Frobenius of a `p`-basis of any cardinality.** If `B` is a `p`-basis of `K` (Definition 3.2.1 of Volume 10 of the handbook), then the relative Frobenius `Φ : F_*A ⊗_A K → K`, `a ⊗ g ↦ a g^p`, of `A = 𝔽_p[X_b : b ∈ B]` with `X_b ↦ b` is bijective. -/
+theorem IsPBasisSet.bijective_relativeFrobenius (hB : IsPBasisSet (⊥ : Subfield K) p B) :
+    Function.Bijective (relativeFrobenius p (MvPolynomial B (ZMod p)) K) :=
+  ⟨hB.1.injective_relativeFrobenius, hB.surjective_relativeFrobenius⟩
+
+end Frobenius
+
+end Singularity
