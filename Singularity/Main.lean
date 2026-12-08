@@ -136,6 +136,7 @@ import Singularity.Flows.ArtinSchreier
 import Singularity.Flows.Additive
 import Singularity.Flows.Questions
 import Singularity.Charts.Large
+import Singularity.Charts.GaussTuple
 import Singularity.Charts.Stable
 import Singularity.Charts.Questions
 import Singularity.Charts.HahnField
