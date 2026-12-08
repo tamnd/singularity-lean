@@ -5551,6 +5551,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.1.3(4) of Volume 10: the topology of the analytification of Spec R is the topology of pointwise convergence, induced by the map from w to the function f to the value of f at w.'
+    - name: Singularity.absValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.4(1) of Volume 10: the valuation with values in the nonnegative reals given by an ultrametric absolute value.'
+    - name: Singularity.mem_valuationSubring_absValuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.4(1) of Volume 10: the valuation ring of the valuation of an ultrametric absolute value v is the set of a with v a at most 1.'
+    - name: Singularity.absoluteValueOfRankLeOne
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Proposition 7.1.4(2) of Volume 10: the ultrametric absolute value of a valuation of rank at most one, through the embedding of its value group in the nonnegative reals.'
+    - name: Singularity.isEquiv_absValuation_absoluteValueOfRankLeOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.4(2) of Volume 10: every valuation of rank at most one is equivalent to the valuation of an ultrametric absolute value.'
+    - name: Singularity.valuationSubring_absValuation_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.4(3) of Volume 10: two ultrametric absolute values give the same valuation ring if and only if one is a positive real power of the other.'
+    - name: Singularity.AnPoint.valuation
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.4(1) of Volume 10: the valuation of the residue field given by a point of the analytification.'
+    - name: Singularity.AnPoint.exists_isEquiv_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.4(2) of Volume 10: every valuation of rank at most one of a residue field is equivalent to the valuation of a point of the analytification over that point.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
