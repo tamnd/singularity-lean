@@ -4,6 +4,15 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.44 - 2026-12-09
+
+This release proves Steps 2 to 5 of Proposition 17.2.13 and the first part of Lemma 8.2.4.
+
+### Added
+- Proposition 17.2.13, Steps 2 and 3 (`Monomialization.exists_monomial_of_resolves`, `MainTheorem/MonomialFromResolution.lean`): an affine model in V with regular local ring at the centre, where each element of a finite set is a unit times a Laurent monomial (#2127).
+- Lemma 8.2.4(1) (`IsBoundaryPair.blowup`): the blowup of a boundary pair along an ideal in the boundary is integral, projective, and an isomorphism off the boundary (#2128).
+- Proposition 17.2.13, Steps 4 and 5 (`Monomialization.exists_isMonomialChart_of_isRegularSystemOfParameters`, `Monomialization/Chart/FromRegular.lean`): a monomial chart from a regular system of parameters whose values span the rational rank, given elements with independent residues (#2129).
+
 ## 0.11.43 - 2026-12-09
 
 Theorem 5.2.5(a) and Proposition 14.1.1(b) are proved: isometric embeddings into the Hahn field, under the cited Kaplansky uniqueness theorem and Krull's bound. Theorem 18.2.4 is proved for a p-basis of any cardinality, and Theorem 4.7.3 is complete in general rank. Proposition 7.5.4(3) is stated.
