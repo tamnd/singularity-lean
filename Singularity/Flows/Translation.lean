@@ -7,16 +7,19 @@ import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.FieldTheory.RatFunc.Basic
 import Mathlib.RingTheory.PowerSeries.Inverse
 import Singularity.Flows.Additive
+import Singularity.Flows.Radius
 import Singularity.Flows.Taylor
 
 /-!
 # The translation along a transcendental element
 
-This file proves Steps 2 and 3 of Example 18.3.9 of Volume 10 in an abstract form. Let `F` be a field and `F(Y)` the rational function field. The translation `θ(g)(t) = g(Y + t)` is a Hasse-Schmidt map of `F(Y)` (`Singularity.RatFuncTranslation.translation`). It is the identity on `F`, it sends `Y` to `Y + t`, its coefficients on polynomials are the Hasse derivatives, and it is iterative.
+This file proves Steps 2, 3 and 4 of Example 18.3.9 of Volume 10 in an abstract form. Let `F` be a field and `F(Y)` the rational function field. The translation `θ(g)(t) = g(Y + t)` is a Hasse-Schmidt map of `F(Y)` (`Singularity.RatFuncTranslation.translation`). It is the identity on `F`, it sends `Y` to `Y + t`, its coefficients on polynomials are the Hasse derivatives, and it is iterative.
 
 Let `Ω` be an algebraically closed field with a valuation `v : Ω → ℝ≥0`, let `φ : F → Ω` be a ring map and `y ∈ Ω` an element with `P(y) ≠ 0` for every nonzero `P ∈ F[Y]`. Then `g ↦ g(y)` embeds `F(Y)` in `Ω` (`Singularity.RatFuncTranslation.ev`), and `F(Y)` gets the valuation `|g| = v(g(y))`. Suppose that every root `α ∈ Ω` of every nonzero `P^φ` has `|y - α| > ρ`. Then for each `g ≠ 0` there is `c > ρ` with `|θ_m g| c^m ≤ |g|` for all `m`. So `θ` satisfies (F1) and (F4) at `ρ`. In Example 18.3.9, `F = k(x)`, `Ω` is the Hahn field and `ρ = e^{-1}`.
 
 The proof is Step 3 of the book. Write `g = P/Q` and factor `P^φ = a ∏_i (Y - α_i)` over `Ω`. Then `P^φ(y + t) = a ∏_i ((y - α_i) + t)`. A power series `S` is dominated at `c` (`Singularity.RatFuncTranslation.IsDominated`) if `|S_m| c^m ≤ |S_0|` for all `m`. The factor `(y - α_i) + t` is dominated at each `c ≤ |y - α_i|`, and dominated series are closed under products. A quotient `S = U / T` of dominated series is dominated too, by induction on the index (`Singularity.RatFuncTranslation.IsDominated.of_mul`). So the translate `θ(g)(y) = P^φ(y + t) / Q^φ(y + t)` is dominated at `c`.
+
+Step 4 is the sharpness (F3). If a root `α₀` of `P^φ` is strictly nearer to `y` than the other roots, write `P^φ = (Y - α₀) R`. Then `R(y + t)` is dominated at some `c > |y - α₀|`, so `|P(y)| = |y - α₀| |P'(y)|` (`Singularity.RatFuncTranslation.valuation_eval_eq_mul_derivative`). If such `P` and `α₀` exist with `|y - α₀| ≤ Λ₁` for every `Λ₁ > ρ`, then `θ` is an approximate flow of radius `ρ`.
 
 ## Main definitions
 
@@ -30,6 +33,7 @@ The proof is Step 3 of the book. Write `g = P/Q` and factor `P^φ = a ∏_i (Y -
 * `Singularity.RatFuncTranslation.translation_isIterative`: Example 18.3.9(2), the translation is iterative.
 * `Singularity.RatFuncTranslation.exists_isDominated`: Example 18.3.9(3), for `g ≠ 0` there is `c > ρ` with `|θ_m g| c^m ≤ |g|` for all `m`.
 * `Singularity.RatFuncTranslation.translation_lt` and `Singularity.RatFuncTranslation.translation_tendsto`: (F1) and (F4) at `ρ`.
+* `Singularity.RatFuncTranslation.translation_isApproximateFlow` and `Singularity.RatFuncTranslation.translation_radius`: Example 18.3.9(4), the translation is an approximate flow of radius `ρ`.
 -/
 
 open Polynomial Filter Topology NNReal
@@ -234,14 +238,14 @@ theorem IsDominated.of_mul {c : ℝ≥0} {S T : PowerSeries Ω} (hST : IsDominat
           mul_mul_mul_comm]
         exact mul_le_mul' (ih i him) (hT _)
 
-/-- Over an algebraically closed field, `P(y + t)` is dominated at `c` when `c ≤ |y - α|` for every root `α` of `P`: it is `a ∏_α ((y - α) + t)`. -/
-theorem isDominated_taylor [IsAlgClosed Ω] {c : ℝ≥0} (P : Ω[X]) (y : Ω)
-    (h : ∀ α ∈ P.roots, c ≤ v (y - α)) : IsDominated v c ((taylor y P : Ω[X]) : PowerSeries Ω) := by
-  have hfac := C_leadingCoeff_mul_prod_multiset_X_sub_C (p := P)
-    IsAlgClosed.card_roots_eq_natDegree
-  have hP : taylor y P = C P.leadingCoeff * (P.roots.map fun α => X + C (y - α)).prod := by
+/-- The series `a ∏_{α ∈ s} ((y - α) + t)`, the polynomial `a ∏_{α ∈ s} (Y - α)` at `y + t`, is dominated at each `c ≤ |y - α|` for all `α ∈ s`. -/
+theorem isDominated_taylor_C_mul_prod {c : ℝ≥0} (a y : Ω) (s : Multiset Ω)
+    (h : ∀ α ∈ s, c ≤ v (y - α)) :
+    IsDominated v c ((taylor y (C a * (s.map fun α => X - C α).prod) : Ω[X]) : PowerSeries Ω) := by
+  have hP : taylor y (C a * (s.map fun α => X - C α).prod) =
+      C a * (s.map fun α => X + C (y - α)).prod := by
     have ht : ∀ Q, taylor y Q = taylorAlgHom y Q := fun _ => rfl
-    conv_lhs => rw [← hfac, ht, map_mul, map_multiset_prod, Multiset.map_map, ← ht, taylor_C]
+    rw [ht, map_mul, map_multiset_prod, Multiset.map_map, ← ht, taylor_C]
     congr 2
     refine Multiset.map_congr rfl fun α _ => ?_
     simp only [Function.comp_apply, map_sub, ← ht, taylor_X, taylor_C]
@@ -252,6 +256,12 @@ theorem isDominated_taylor [IsAlgClosed Ω] {c : ℝ≥0} (P : Ω[X]) (y : Ω)
     exact isDominated_C c _
   · obtain ⟨α, hα, rfl⟩ := Multiset.mem_map.1 hS
     exact isDominated_X_add_C (h α hα)
+
+/-- Over an algebraically closed field, `P(y + t)` is dominated at `c` when `c ≤ |y - α|` for every root `α` of `P`: it is `a ∏_α ((y - α) + t)`. -/
+theorem isDominated_taylor [IsAlgClosed Ω] {c : ℝ≥0} (P : Ω[X]) (y : Ω)
+    (h : ∀ α ∈ P.roots, c ≤ v (y - α)) : IsDominated v c ((taylor y P : Ω[X]) : PowerSeries Ω) := by
+  rw [← C_leadingCoeff_mul_prod_multiset_X_sub_C (p := P) IsAlgClosed.card_roots_eq_natDegree]
+  exact isDominated_taylor_C_mul_prod _ y _ h
 
 end Dominated
 
@@ -317,6 +327,38 @@ theorem exists_lt_le_of_multiset (ρ : ℝ≥0) (s : Multiset Ω) (h : ∀ α �
     · exact min_le_right _ _
     · exact (min_le_left _ _).trans (hcs α hα)
 
+/-- If the root `α₀` of `P` is strictly nearer to `y` than the other roots, then `|P(y)| = |y - α₀| |P'(y)|`. Write `P = (Y - α₀) R`. Then `P' = R + (Y - α₀) R'`, and `R(y + t)` is dominated at some `c > |y - α₀|`, so `|(y - α₀) R'(y)| < |R(y)|`. -/
+theorem valuation_eval_eq_mul_derivative [IsAlgClosed Ω] [DecidableEq Ω] (P : Ω[X]) {α₀ : Ω}
+    (hα₀ : α₀ ∈ P.roots) (hfar : ∀ α ∈ P.roots.erase α₀, v (y - α₀) < v (y - α)) :
+    v (P.eval y) = v (y - α₀) * v ((derivative P).eval y) := by
+  obtain ⟨R, hR⟩ : ∃ R, R = C P.leadingCoeff * ((P.roots.erase α₀).map fun α => X - C α).prod :=
+    ⟨_, rfl⟩
+  have hPR : P = (X - C α₀) * R := by
+    rw [hR]
+    conv_lhs => rw [← C_leadingCoeff_mul_prod_multiset_X_sub_C (p := P)
+      IsAlgClosed.card_roots_eq_natDegree, ← Multiset.cons_erase hα₀, Multiset.map_cons,
+      Multiset.prod_cons]
+    ring
+  obtain ⟨c, hc, hcs⟩ := exists_lt_le_of_multiset (v (y - α₀)) _ hfar
+  have hdom : IsDominated v c ((taylor y R : Ω[X]) : PowerSeries Ω) := by
+    rw [hR]
+    exact isDominated_taylor_C_mul_prod _ y _ hcs
+  have h1 := hdom 1
+  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, Polynomial.coeff_coe,
+    Polynomial.coeff_coe, taylor_coeff_one, taylor_coeff_zero, pow_one] at h1
+  have hlt : v ((y - α₀) * (derivative R).eval y) < v (R.eval y) ∨ (derivative R).eval y = 0 := by
+    rcases eq_or_ne ((derivative R).eval y) 0 with h0 | h0
+    · exact Or.inr h0
+    · refine Or.inl ?_
+      rw [map_mul, mul_comm]
+      exact (mul_lt_mul_of_pos_left hc (v.pos_iff.2 h0)).trans_le h1
+  simp only [hPR, derivative_mul, derivative_sub, derivative_X, derivative_C, sub_zero, one_mul,
+    eval_add, eval_mul, eval_sub, eval_X, eval_C, map_mul]
+  congr 1
+  rcases hlt with hlt | h0
+  · rw [v.map_add_eq_of_lt_left hlt]
+  · rw [h0, mul_zero, add_zero]
+
 variable (hy) {ρ : ℝ≥0}
 
 /-- Example 18.3.9(3): if every root `α` of every nonzero `P^φ` has `|y - α| > ρ`, then for each `g` there is `c > ρ` with `|θ_m g| c^m ≤ |g|` for all `m`, where `|g| = v(g(y))`. -/
@@ -360,6 +402,44 @@ theorem translation_tendsto [IsAlgClosed Ω]
       = v (ev φ y hy (translation.coeff m f)) * c ^ m * (ρ / c) ^ m := by
         rw [mul_assoc, ← mul_pow, mul_div_cancel₀ _ hc0.ne']
     _ ≤ v (ev φ y hy f) * (ρ / c) ^ m := mul_le_mul_left (h m) _
+
+/-- Example 18.3.9, Steps 2 to 4: the translation is an approximate flow of radius `ρ` for `|g| = v(g(y))`. Condition (F3) holds when, for each `Λ₁ > ρ`, some nonzero `P` has a root `α₀` with `|y - α₀| ≤ Λ₁` strictly nearer to `y` than its other roots: then `|P| = |y - α₀| |θ_1 P| ≤ |θ_1 P| Λ₁`. -/
+theorem translation_isApproximateFlow [IsAlgClosed Ω] [DecidableEq Ω] (hρ : 0 < ρ)
+    (hdist : ∀ P : F[X], P ≠ 0 → ∀ α ∈ (P.map φ).roots, ρ < v (y - α))
+    (hsharp : ∀ Λ₁, ρ < Λ₁ → ∃ P : F[X], P ≠ 0 ∧ ∃ α₀ ∈ (P.map φ).roots, v (y - α₀) ≤ Λ₁ ∧
+      ∀ α ∈ (P.map φ).roots.erase α₀, v (y - α₀) < v (y - α)) :
+    IsApproximateFlow (v.comap (ev φ y hy)) translate ρ where
+  pos := hρ
+  constantCoeff_eq := constantCoeff_translate
+  lt _ hg _ hm := translation_lt hy hdist hg hm
+  almostAdditive := ⟨0, zero_lt_one, fun g l m => by
+    have h := translation_isIterative m l g
+    rw [HasseSchmidtMap.coeff_apply, HasseSchmidtMap.coeff_apply, HasseSchmidtMap.coeff_apply,
+      translation_toRingHom] at h
+    rw [h, sub_self, map_zero, zero_mul, zero_mul]⟩
+  sharp Λ₁ hΛ := by
+    obtain ⟨P, hP, α₀, hα₀, hle, hfar⟩ := hsharp Λ₁ hΛ
+    refine ⟨algebraMap F[X] (RatFunc F) P, IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors
+      (mem_nonZeroDivisors_of_ne_zero hP), 1, one_pos, ?_⟩
+    have h := translation_coeff_algebraMap 1 P
+    rw [HasseSchmidtMap.coeff_apply, translation_toRingHom] at h
+    rw [Valuation.comap_apply, Valuation.comap_apply, h, ev_algebraMap, ev_algebraMap, pow_one,
+      hasseDeriv_one', ← eval_map, ← eval_map, ← derivative_map,
+      valuation_eval_eq_mul_derivative _ hα₀ hfar, mul_comm (v (y - α₀))]
+    exact mul_le_mul_right hle _
+
+/-- Example 18.3.9: under the hypotheses of `translation_isApproximateFlow`, the radius of the translation is `ρ`. -/
+theorem translation_radius [IsAlgClosed Ω] [DecidableEq Ω] (hρ : 0 < ρ)
+    (hdist : ∀ P : F[X], P ≠ 0 → ∀ α ∈ (P.map φ).roots, ρ < v (y - α))
+    (hsharp : ∀ Λ₁, ρ < Λ₁ → ∃ P : F[X], P ≠ 0 ∧ ∃ α₀ ∈ (P.map φ).roots, v (y - α₀) ≤ Λ₁ ∧
+      ∀ α ∈ (P.map φ).roots.erase α₀, v (y - α₀) < v (y - α)) :
+    translation.radius (v.comap (ev φ y hy)) = ρ := by
+  have h := translation_isApproximateFlow hy hρ hdist hsharp
+  refine ((HasseSchmidtMap.isApproxFlow_radius_iff hρ).1 ⟨fun g hg m hm => ?_, fun Λ₁ hΛ => ?_⟩).1
+  · rw [HasseSchmidtMap.coeff_apply, translation_toRingHom]
+    exact h.lt g hg m hm
+  · simp only [HasseSchmidtMap.coeff_apply, translation_toRingHom]
+    exact h.sharp Λ₁ hΛ
 
 end Valued
 
