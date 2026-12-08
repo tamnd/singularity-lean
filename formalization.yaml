@@ -55846,6 +55846,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the monoid Q of a log chart has an integral linear form l that is positive on Q minus 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.ExtMonoid
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the monoid Q + N^c of a log chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.dotProduct_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: a form l positive on Q minus 0 is nonnegative on Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.extDeg
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the grading (a, t) -> l(a) + sum t of Q + N^c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.extDeg_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the value of the grading of Q + N^c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.eq_zero_of_extDeg_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the grading of Q + N^c vanishes only at 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.extEmb
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the embedding of Q + N^c in Z^(r + c). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.extEmb_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the embedding of Q + N^c in Z^(r + c) is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.addMonoidFG
+      kind: instance
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the monoid Q of a log chart is finitely generated. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.extMono
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the monomials e^a y^t of R for (a, t) in Q + N^c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.extMono_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the value of the monomial e^a y^t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.param_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the parameters y_l of a log chart lie in the maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.extMono_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the monomial e^a y^t lies in the maximal ideal for (a, t) nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.monoMap
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the ring map F_p[Q] -> R, e^a -> e^a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.flat_monoMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: a Noetherian local ring R of characteristic p with a log chart is flat over F_p[Q]. The completion of R is flat over k[Q + N^c] for a coefficient field k (flat_of_map_degIdeal_eq), k[Q + N^c] is flat over F_p[Q], and the completion is faithfully flat over R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.flat_coordMap_comp_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: R is flat over F_p[Q] by the map F_p[Q] -> A -> R of coordMap, the hypothesis hflat of injective_relativeFrobenius. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_eq_prod_zpow
       kind: theorem
       status: proved
