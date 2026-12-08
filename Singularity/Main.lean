@@ -99,6 +99,7 @@ import Singularity.Frames.TorusReduction
 import Singularity.Frames.TrivialFrames
 import Singularity.Frames.LogRegularModel
 import Singularity.Frames.NormalModel
+import Singularity.Frames.TrivialFrameIso
 import Singularity.Frames.ComponentGlue
 import Singularity.Frames.ComponentNormalization
 import Singularity.Frames.RegularModel
