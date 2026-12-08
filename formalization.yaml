@@ -4011,6 +4011,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.2.5(3): on an integral normal locally Noetherian scheme, the normalized blowup along K is the normalized blowup along L K for invertible L.'
+    - name: Singularity.IsIntegralOverIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 6.2.1 of Volume 10: f is integral over the ideal I, with an equation f^N + a_1 f^(N-1) + ... + a_N = 0 and a_i in I^i.'
+    - name: Singularity.isIntegralOverIdeal_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 6.2.1: zero is integral over every ideal.'
+    - name: Singularity.valuation_mul_inv_lt_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For a valuation v and y nonzero, v(x y^(-1)) < 1 if and only if v(x) < v(y).'
+    - name: Singularity.IsIntegralOverIdeal.exists_valuation_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 6.2.1(f): if f is integral over I, then v(f) is at most v(g) for some g in I, for each valuation of a field receiving the ring.'
+    - name: Singularity.exists_subring_of_not_isIntegralOverIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 6.2.6, proof: the ring R[I/f] and a proper ideal containing the maximal ideal of R and I/f, when f is not integral over I.'
+    - name: Singularity.algebraMap_ne_zero_of_not_isIntegralOverIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. An element that is not integral over an ideal is nonzero in the fraction field.'
+    - name: Singularity.isIntegralOverIdeal_iff_forall_valuationSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 6.2.6 for valuation rings: f is integral over I if and only if v(f) is at most max v(g) over g in I for every valuation ring dominating the local domain R.'
+    - name: Singularity.isIntegralOverIdeal_iff_forall_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 6.2.6 of Volume 10, the dominating valuative criterion: for a Noetherian local domain and I nonzero, f is integral over I if and only if the inequality holds for every dominating discrete valuation. Uses DominatingDVR (A.1.16).'
     - name: Singularity.idealSheaf_comap_mul
       kind: theorem
       status: proved
