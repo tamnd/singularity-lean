@@ -22,6 +22,7 @@ import Singularity.Control.PowerSeriesAdic
 import Singularity.Control.Step
 import Singularity.Control.StepConstruction
 import Singularity.Control.StepPrincipal
+import Singularity.Control.StepRefinement
 import Singularity.Control.StepMonomial
 import Singularity.Control.NormalizedBlowupComposition
 import Singularity.Control.ModelLifting
@@ -96,6 +97,8 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `exists_taylorIdeal_logRegularLocus`: Proposition 9.3.5(1), the ideal sheaf on the log regular locus whose stalks are the Taylor coefficient ideals, for a Noetherian normal scheme of finite type over an F-finite field, from `KatoChartNear` and `KatoBoundarySections`.
 * `taylorIdealSheaf_of_locus`: the extension of the Taylor ideal from the log regular locus in the proof of Proposition 9.3.5(2).
 * `taylorIdealSheaf_of_finiteType`, `exists_isStepAt_of_finiteType`: Proposition 9.3.5(1) with that extension, and the step of Proposition 9.3.5(1) and (2), for a scheme of finite type over an F-finite field from `KatoChartNear` and `KatoBoundarySections`.
+* `IsBlowup.morphismRestrict`, `IsNormalization.morphismRestrict`, `IsNormalizedBlowup.morphismRestrict`: blowups, normalizations and normalized blowups restrict to open sets of the base.
+* `exists_step_taylorIdeal`, `exists_isLogRefinement_step`: Proposition 9.3.5(1) and (2) in the form of the book, the step `step(s, J)` is an admissible log refinement of `s`, with `q⁻¹(U) ⟶ U` the normalized blowup along the ideal sheaf `𝔗` whose stalks are the Taylor coefficient ideals of `J`, for a scheme of finite type over an F-finite field from `KatoChartNear` and `KatoBoundarySections`.
 * `validLocus`, `visibleSet`, `validLocus_eq_setOf_liesOver`, `isClosed_validLocus`: Definition 9.4.1, the valid locus `Val(I)` and the visible set `Vis_I(J)`, and Proposition 9.4.2(a), the log regular locus `U` of `X_I` is open, `Val(I)` is the tube of `U` and is closed in `L(X, π)`, given `KatoChartNear`.
 * `setOf_liesOver_centre_mem_support_eq`, `isOpen_setOf_liesOver_idealNorm_lt_one`: Lemma 9.4.3, the tube of a closed set `Z` of a normalized blowup `X_I` is `{w : |I_Z|_w < 1}` and is open in `L(X, π)`.
 * `setOf_liesOver_centre_mem_subset_interior_visibleSet`: Lemma 9.4.4, if the local rings of `X_I` along a closed set `Z` are log regular and `J` is generated there by boundary sections, the tube of `Z` lies in the interior of `Vis_I(J)`, given `KatoBoundarySections`.
