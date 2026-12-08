@@ -39,7 +39,7 @@ Since `Ω_{R/k}` is free on `dz`, the coordinate functional of `dz_j` is a deriv
 ## What is not proved
 
 The formula `d_j(θ) = -ν_j (∂_{z_j} G)(θ) / G'(θ)` for the element `θ` of Lemma 13.3.3(c) is not
-here, since it rests on the named input `StandardEtalePresentation`.
+here.
 -/
 
 universe u
