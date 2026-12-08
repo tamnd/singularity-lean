@@ -415,6 +415,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Corollary 18.2.6(a), the binomial form, Theorem 3.3.5(b): D^(J) D^(I) = C(I + J, I) D^(I + J) for the Hasse derivatives along a finite p-basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.eq_sumSplit_symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. An exponent n in the two variables s and t is the exponent of s^(n_s) t^(n_t).'
     - name: Singularity.HasseSchmidtMap.coeff_extendCoeffwise_apply
       kind: theorem
       status: proved
@@ -503,6 +507,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Lemma 18.3.8(b): such a perturbation of an approximate flow of radius Lambda, with psi_0 the identity, is an approximate flow of radius Lambda once it satisfies (F3).'
+    - name: Singularity.prod_pow_eq_pow_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The weight of an exponent n in two variables of the same weight c is c^(n_t + n_s).'
+    - name: Singularity.HasseSchmidtMap.groupLawDefect
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. The series theta^(s) theta^(t)(g) - theta^(s+t)(g) in K[[s, t]] of Proposition 18.3.6(c).'
+    - name: Singularity.HasseSchmidtMap.coeff_groupLawDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficient of s^l t^m in theta^(s) theta^(t)(g) - theta^(s+t)(g) is theta_m theta_l g - binom(m + l, l) theta_(m+l) g.'
+    - name: Singularity.HasseSchmidtMap.coeff_extendCoeffwise_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficient of s^l t^m in the coefficientwise extension of theta to K[[s]] is theta_m(h_l).'
+    - name: Singularity.HasseSchmidtMap.IsIsometricAt.hasGaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.3.6(a): if |theta_m g| Lambda^m <= |g| for all g and m, then theta(g) has finite Gauss norm.'
+    - name: Singularity.HasseSchmidtMap.IsIsometricAt.gaussNorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.3.6(a): if |theta_m g| Lambda^m <= |g| for all g and m, then the Gauss norm of theta(g) is |g|.'
+    - name: Singularity.HasseSchmidtMap.IsIsometricAt.gaussNorm_extendCoeffwise
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.3.6(a): the coefficientwise extension K[[s]] -> K[[s, t]] of such a theta keeps the Gauss norm of a series of finite norm.'
+    - name: Singularity.HasseSchmidtMap.gaussNorm_sub_C_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.3.6(b): under (F1) and (F4) at Lambda, the Gauss norm of theta(g) - g is less than |g| for g nonzero.'
+    - name: Singularity.HasseSchmidtMap.IsIsometricAt.almostAdditive_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. If |theta_m g| Lambda^m <= |g| for all g and m, each term of (F2) is at most |g|.'
+    - name: Singularity.HasseSchmidtMap.IsIsometricAt.hasGaussNorm_groupLawDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. If |theta_m g| Lambda^m <= |g| for all g and m, then theta^(s) theta^(t)(g) - theta^(s+t)(g) has finite Gauss norm.'
+    - name: Singularity.HasseSchmidtMap.IsIsometricAt.approxFlow_groupLaw_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.3.6(c): (F2) holds with the constant c0 if and only if the Gauss norm of theta^(s) theta^(t)(g) - theta^(s+t)(g) in s and t is at most c0 |g| for all g.'
     - name: Singularity.IsThick
       kind: definition
       status: proved

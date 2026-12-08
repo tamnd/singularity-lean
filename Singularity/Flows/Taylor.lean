@@ -283,6 +283,12 @@ theorem coeff_subst_X_inl_add_X_inr [Fintype σ] (f : MvPowerSeries σ R) (I J :
 
 end Subst
 
+/-- An exponent `n` in the two variables `s = X (inl ())` and `t = X (inr ())` is the exponent of `s^{n_s} t^{n_t}`. -/
+theorem eq_sumSplit_symm (n : Unit ⊕ Unit →₀ ℕ) : n = (sumSplit Unit Unit).symm
+    (Finsupp.single () (n (Sum.inl ())), Finsupp.single () (n (Sum.inr ()))) := by
+  rw [AddEquiv.eq_symm_apply]
+  ext <;> simp [sumSplit]
+
 namespace HasseSchmidtMap
 
 variable {K : Type*} [CommRing K] (θ : HasseSchmidtMap K)
@@ -299,11 +305,7 @@ theorem isIterative_iff : θ.IsIterative ↔ ∀ g, extendCoeffwise θ.toRingHom
     subst (fun _ => (X (Sum.inl ()) + X (Sum.inr ()) : MvPowerSeries (Unit ⊕ Unit) K))
       (θ.toRingHom g) := by
   refine ⟨fun h g => MvPowerSeries.ext fun n => ?_, fun h m l g => ?_⟩
-  · have hn : n = (sumSplit Unit Unit).symm
-        (Finsupp.single () (n (Sum.inl ())), Finsupp.single () (n (Sum.inr ()))) := by
-      rw [AddEquiv.eq_symm_apply]
-      ext <;> simp [sumSplit]
-    rw [hn, θ.coeff_extendCoeffwise_apply, coeff_subst_inl_add_inr, h,
+  · rw [eq_sumSplit_symm n, θ.coeff_extendCoeffwise_apply, coeff_subst_inl_add_inr, h,
       add_comm (n (Sum.inl ())), Nat.choose_symm_add]
     rfl
   · have := congrArg (MvPowerSeries.coeff
